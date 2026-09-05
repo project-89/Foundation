@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-P",
+    "-B",
+    "-S",
+    "-c",
+    "import hashlib,subprocess,sys; c=sys.argv[1]; p='experiments/lm_core/formalization/il01_verifier_repair_v1/test_verifier.py'; b=subprocess.check_output(['git','show',c+':'+p]); assert hashlib.sha256(b).hexdigest()=='48f6330d41cf1d77f50e85d1e6c793bcb7d4521fe8c64dc83caf864b4c6d1516'; sys.argv=[p,c]; exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})",
+    "cfa89417787df44a98a499437aa332514aba7e30"
+  ],
+  "authority_commit": "d6eb939b186da348068da46d23cbc1dfa99cd90e",
+  "authority_tree": "c2275f9af35629b6093512c6697b21adcc6298e3",
+  "command_id": "QUALIFY_IL01_VERIFIER_REPAIR_SYNTHETIC_V1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "79a4c1650793eb44fee51b6c8aa01f593417ec334aa56863a541d2c191ffa936",
+    "role": "producer",
+    "session_id": "20260905T171154Z-codex-retention-builder-v1-4-bb6e7bfc"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 927,
+    "sha256": "5758309db8eccd77a7a8979a21b84ced8537247c0b03cb9e99183f2cbde8c664"
+  },
+  "stdout": {
+    "bytes": 461,
+    "sha256": "f21c1700cd39d5419fd9cd5432e497a44561cba61ea281b5b2085d577652b4fe"
+  },
+  "work_id": "lmw2-99d1dba21765cd00090f223cf3571856",
+  "work_spec_sha256": "886432e567acf7def87f017d8f4cb49e5ebdd9e35295f2b5393859b3cabf1daf"
+}

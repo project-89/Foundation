@@ -1,0 +1,59 @@
+{
+  "causal_inputs": [
+    "7d17530e3993b9c4e4c51b15c17da7be8a25a8a70b3b0ffa73761577c3f6d6b7",
+    "7e373c4468852c6eb667f6557ff3c039a9f17bc162f5d05465ae708c6a73962d",
+    "886432e567acf7def87f017d8f4cb49e5ebdd9e35295f2b5393859b3cabf1daf"
+  ],
+  "correction_edges": [],
+  "credit_effects": [],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "a1680961b9b4493e35dbd31338384855b218e476f8dc1ca24050cb0685d594f6",
+    "role": "decision_maker",
+    "session_id": "20260905T172633Z-fresh-lm-core-evidence-adjudicator-aaf2bf53"
+  },
+  "display_id": "LMENG_IL01_VERIFIER_REPAIR_SYNTHETIC_V1",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260905T170850Z-codex-retention-sensitivity-v12-author-d7a1d1ae",
+      "20260905T171154Z-codex-retention-builder-v1-4-bb6e7bfc",
+      "20260905T171620Z-fresh-lm-core-software-referee-cadf8091"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-99d1dba21765cd00090f223cf3571856"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-99d1dba21765cd00090f223cf3571856"
+    ]
+  },
+  "object_sha256": "8791e6c99379a959b868ddec5fb34d87011fda191c474c167cbed6081b62129d",
+  "object_type": "decision",
+  "prepublication_commit": "37ae3501b676fa27b96840af663ec249863fb47c",
+  "prepublication_tree": "516bc9db1a8a72c8fb5b0d6431269f4bc006bfb3",
+  "report": {
+    "bytes": 5933,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-99d1dba21765cd00090f223cf3571856/decisions/IL01_VERIFIER_REPAIR_V1_BLOCKED_DECISION_2026-09-05.md",
+    "sha256": "99919917ca54e9b9dc2f62588f8d859e678e9aa9ab89460cf01a8f144faa4818"
+  },
+  "review_sha256s": [
+    "7e373c4468852c6eb667f6557ff3c039a9f17bc162f5d05465ae708c6a73962d"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-99d1dba21765cd00090f223cf3571856",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "886432e567acf7def87f017d8f4cb49e5ebdd9e35295f2b5393859b3cabf1daf"
+}

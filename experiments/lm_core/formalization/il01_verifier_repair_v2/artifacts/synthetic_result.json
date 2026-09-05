@@ -1,0 +1,69 @@
+{
+  "audit_sha256": "594ddf568780a319c88bca03a1411616cd76be8864fa4851abe6a2d881c0d06c",
+  "cases": [
+    {
+      "case": "positive",
+      "expected_rejection": null,
+      "passed": true,
+      "stdout_sha256": "084b36a65aff4002cc94b1bee7d666382024b8398f92cdb059491845d4297aca"
+    },
+    {
+      "case": "historical_alias_failure",
+      "passed": true,
+      "stdout_sha256": "452c0e47d389869db3397c76cd543d188cebd6d0c0085a03892d2b7c8adeba5c"
+    },
+    {
+      "case": "new_axiom",
+      "expected_rejection": "New axiom declaration is forbidden",
+      "passed": true,
+      "stdout_sha256": "abf93ad0ce66407e7d29073bce1ac731ac81c469670bdb154d95dc846b848497"
+    },
+    {
+      "case": "transitive_axiom",
+      "expected_rejection": "Forbidden transitive axiom",
+      "passed": true,
+      "stdout_sha256": "2a67b0b62699d4741a1ac8938ed096845ca094b9d393ba06fb386f22af09ea5d"
+    },
+    {
+      "case": "namespace_escape",
+      "expected_rejection": "Owner declaration escapes the sole namespace",
+      "passed": true,
+      "stdout_sha256": "1f1df30d86a21cdda57a7e4c0ac59169d2d3f7d1d4592c039bf2ef2bc9044fa6"
+    },
+    {
+      "case": "private_escape",
+      "expected_rejection": "Owner declaration escapes the sole namespace",
+      "passed": true,
+      "stdout_sha256": "ad298151e9f26c4d67b5948f87a3a26668f4b602d0631d050d60e3121557cc8c"
+    },
+    {
+      "case": "required_definition",
+      "expected_rejection": "Required declaration is not a theorem",
+      "passed": true,
+      "stdout_sha256": "0d19c0b77237cc131a943ec51ed21b8875597900242c531c3d4411a61c88ab12"
+    },
+    {
+      "case": "missing_required",
+      "expected_rejection": "Required theorem has wrong owner",
+      "passed": true,
+      "stdout_sha256": "602e8c0d593ef4c6af7853ed76ecf59604b3b3ee3b26ca60db305afb143b7ff3"
+    },
+    {
+      "case": "wrong_owner",
+      "expected_rejection": "Required theorem has wrong owner",
+      "passed": true,
+      "stdout_sha256": "602e8c0d593ef4c6af7853ed76ecf59604b3b3ee3b26ca60db305afb143b7ff3"
+    },
+    {
+      "case": "forbidden_sorry",
+      "expected_rejection": "Forbidden transitive axiom",
+      "passed": true,
+      "stdout_sha256": "f8114cb05926aa842696afb8aa85c51b1009018fc378aaeb5838d4cbae94b655"
+    }
+  ],
+  "credit": false,
+  "historical_audit_sha256": "0ba7445dbae40c3b5320f8f47717f4fe7404e67f7db18722cfd9eaee152b7b70",
+  "real_owner_compiler_calls": 0,
+  "source_commit": "e2813d43832f50b5a071d18efce70c5991d38681",
+  "status": "PASS"
+}

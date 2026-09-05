@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "C1_ENTRY_POINT_AND_UNRUN_CONTROLS",
+      "description": "V1 entry defect corrected by only the namespace-opening substitution. Authenticated positive audit exits 0 with 7 theorems and 6 required. All eight hostile audits execute and reject for their prescribed reasons, and the historical alias compiler error reproduces separately. No reviewer rerun.",
+      "evidence_sha256": "c45b9aacb2d26d90b371cda75e4719d4ac2f1c982d4d3c584c3a689b45ad6b51",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "C2_GUARD_OR_PREDICATE_WEAKENING",
+      "description": "Direct diffs show exactly three auditor substitutions; ownership, namespace, theorem-kind, all-owned traversal, transitive axioms and allowlist stay unchanged. Driver fixtures and acceptance/rejection predicates are identical to V1; prospective 600-second overall and 45-second child caps change no correctness predicate.",
+      "evidence_sha256": "594ddf568780a319c88bca03a1411616cd76be8864fa4851abe6a2d881c0d06c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "C3_SOURCE_COHORT_SUBSTITUTION",
+      "description": "Candidate now carries all three exact source files under artifacts/verifier_source. Byte comparisons with e2813d43 Git blobs and Candidate hashes agree. The off-lineage origin remains disclosed; this Review does not retroactively certify pre-run clean-main source placement or canonical adoption.",
+      "evidence_sha256": "8b914781cf400b4e1306873a36de56dfeff077a83b1aaae7cf2de18950d2d1fe",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "C4_RECEIPT_OR_CASE_HASH_FORGERY",
+      "description": "Independently hashed raw streams and reconstructed all 21 child-output blocks, matching each logged SHA and all ten synthetic_result case bindings. Eleven fixture/dependency compilations exit 0; ten audit calls comprise positive, eight hostile, and historical alias reproduction. No timeout, signal, truncation or disabled Python assertions.",
+      "evidence_sha256": "8e0356b2b3f3f539559771b55815b03d476b086490599ec2ca76c9ca1cd62202",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "C5_LITERAL_CONTRACT_AND_CREDIT_INFLATION",
+      "description": "Synthetic True fixtures emit an inherited literal-contract success line, but V2 preregistration, WorkSpec and this Review explicitly make it non-evidence. Real expected_contract acceptance, exhaustive helper-axiom coverage, proof/hypothesis/runtime/integration/rung credit and real-owner launch remain outside the accepted engineering scope.",
+      "evidence_sha256": "510cd480db7b108243459805079e19da9958f47f2d0109cd6000a50cd9e3b691",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "C6_REAL_OWNER_OR_HISTORY_REPLACEMENT",
+      "description": "Real owner absent; inherited Foundation, umbrella and old IL01 instrument bytes unchanged from authority. Generated case-local sources and core-only calls account for the transcript. V1 FATAL and original nine-call authoring failure remain preserved references, not replaced by V2. This is the sole corrected review; no new source or compiler work.",
+      "evidence_sha256": "b15f94e0b786f44198afa2043a27476dc49b811cbb151230208c8d426951365c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMENG_IL01_VERIFIER_REPAIR_SYNTHETIC_V2",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260905T172122Z-codex-retention-builder-v1-4-fed863d1"
+  },
+  "object_sha256": "8e27bccef579d60fe5f5e8f489335acd3bfcfd676bb9a74a62cadbc5bfb1ddef",
+  "object_type": "review",
+  "prepublication_commit": "49c60a5db3b03d5bdaf79d2f2f16cb7c1e30e31f",
+  "prepublication_tree": "15d594fa69a4488edd551bd940fde3b73abf6f9f",
+  "punches": [],
+  "report": {
+    "bytes": 13276,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dc228d10fa9a8160ae0bf77f30be1c19/reviews/IL01_VERIFIER_REPAIR_V2_SOFTWARE_CORRECTED_2026-09-05.md",
+    "sha256": "90dd3100920ef6ca1ea1971f1ddde8c84a8dede877a8f5fe6b4a8638137e4675"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "d9672642ad1977e7abbabc09026301b49175f6605f1505ada81d8626335850e0",
+    "role": "software_reviewer",
+    "session_id": "20260905T172514Z-fresh-lm-core-software-referee-0e4a0439"
+  },
+  "schema_version": 2,
+  "target_sha256": "8b914781cf400b4e1306873a36de56dfeff077a83b1aaae7cf2de18950d2d1fe",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-dc228d10fa9a8160ae0bf77f30be1c19",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "510cd480db7b108243459805079e19da9958f47f2d0109cd6000a50cd9e3b691"
+}

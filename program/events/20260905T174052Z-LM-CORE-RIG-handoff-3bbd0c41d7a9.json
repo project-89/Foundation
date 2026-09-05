@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-05T17:40:52.940191Z",
+  "branch": "codex/il01-frozen-source-validation-20260905",
+  "commit": "a1a090547f7f822b93ec6adb93120488192bab90",
+  "content_sha256": "3bbd0c41d7a90c6749856fb16d9b4016121c6374e130050524556f48511ba44d",
+  "id": "20260905T174052Z-LM-CORE-RIG-handoff-3bbd0c41d7a9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preflight a suitable cache, then obtain separately authorized replacement qualification preserving this failure"
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260905T172824Z-codex-retention-builder-v1-4-95aa6626",
+    "status": "blocked",
+    "summary": "One frozen owner-validation invocation failed before begin: canonical main .lake absent. Zero Lean/Lake calls and no source/cache changes. Preserve protocol and failure; no retry. Synthetic verifier acceptance is unchanged and not real-source acceptance.",
+    "validation": [
+      "Terminal exit1 cache assertion; cache and receipt directories absent; original source hash verified; git diff --check"
+    ]
+  },
+  "schema_version": 1
+}

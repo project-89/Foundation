@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-05T17:37:31.270508Z",
+  "branch": "codex/il01-verifier-decisions-20260905",
+  "commit": "b66090791344d64f790537c6689f85bbb2a577c8",
+  "content_sha256": "7c93e16ecd27efd9ad9c1e2d647d36de53b3abaafd8e483905943998b327cee8",
+  "id": "20260905T173731Z-LM-CORE-RIG-handoff-7c93e16ecd27",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve exact complete V1/V2 ancestry during authorized instrument adoption. Any real-owner qualification needs its own exact authority and immutable evidence; the historical authoring attempt remains frozen and withdrawn."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260905T173232Z-fresh-lm-core-evidence-adjudicator-ac1263ff",
+    "status": "complete",
+    "summary": "Published independent empty-credit COMPLETE Decision da8001ec8c63fcfdabe53202131d8ff0906a4db912ac398ddd39ab5794a9cb7f for V2 Work lmw2-dc228d10fa9a8160ae0bf77f30be1c19 binding Candidate 8b914781cf400b4e1306873a36de56dfeff077a83b1aaae7cf2de18950d2d1fe and corrected PASS Review 8e27bccef579d60fe5f5e8f489335acd3bfcfd676bb9a74a62cadbc5bfb1ddef. Scope only exact archived verifier adoption, audit SHA256 594ddf568780a319c88bca03a1411616cd76be8864fa4851abe6a2d881c0d06c. Verified 21 child-output hashes and ten case bindings by read-only analysis. Preserved V1 BLOCKED Decision 8791e6c99379a959b868ddec5fb34d87011fda191c474c167cbed6081b62129d and all failures by ancestry. No real-owner authority, proof acceptance, source changes, experiment/test/compiler/CI run, main mutation or credit grant.",
+    "validation": [
+      "./foundationctl lm-work-object-check --work lmw2-dc228d10fa9a8160ae0bf77f30be1c19 --object-sha da8001ec8c63fcfdabe53202131d8ff0906a4db912ac398ddd39ab5794a9cb7f: PASS; complete; no blockers"
+    ]
+  },
+  "schema_version": 1
+}
