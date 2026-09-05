@@ -203,6 +203,7 @@ NURSERY_CUE_ASSOCIATION_PACKAGE = (
 )
 NURSERY_CUE_ASSOCIATION_BASE_PACKAGE: str | None = None
 NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE = "v1"
+NURSERY_CUE_ASSOCIATION_PREREG_STATUS = "source-donor-frozen"
 NURSERY_CUE_ASSOCIATION_RUNNER = (
     "experiments/lm_core/nursery_cue_association_frontier_v1/runner.py"
 )
@@ -392,6 +393,7 @@ class _CueAssociationPublisherBinding:
     complete_schema: str
     required_dependencies: tuple[Mapping[str, str], ...]
     base_model_attribute: str = "v1"
+    prereg_status: str = "source-donor-frozen"
 
 
 NURSERY_CUE_ASSOCIATION_V1_BINDING = _CueAssociationPublisherBinding(
@@ -467,6 +469,7 @@ NURSERY_CUE_ASSOCIATION_V1_4_BINDING = _CueAssociationPublisherBinding(
     package="experiments.lm_core.nursery_cue_association_frontier_v1_4",
     base_package=NURSERY_CUE_ASSOCIATION_V1_2_PACKAGE,
     base_model_attribute="v1_2",
+    prereg_status="source-only-unregistered",
     runner="experiments/lm_core/nursery_cue_association_frontier_v1_4/runner.py",
     validator="experiments/lm_core/nursery_cue_association_frontier_v1_4/validate_results.py",
     executable_python_paths=(
@@ -3235,6 +3238,7 @@ def _use_nursery_cue_association_binding(
         "NURSERY_CUE_ASSOCIATION_PACKAGE": binding.package,
         "NURSERY_CUE_ASSOCIATION_BASE_PACKAGE": binding.base_package,
         "NURSERY_CUE_ASSOCIATION_BASE_MODEL_ATTRIBUTE": binding.base_model_attribute,
+        "NURSERY_CUE_ASSOCIATION_PREREG_STATUS": binding.prereg_status,
         "NURSERY_CUE_ASSOCIATION_RUNNER": binding.runner,
         "NURSERY_CUE_ASSOCIATION_VALIDATOR": binding.validator,
         "NURSERY_CUE_ASSOCIATION_EXECUTABLE_PYTHON_PATHS": (
@@ -3617,7 +3621,7 @@ def _validate_nursery_cue_association_frontier_bound(
         != NURSERY_CUE_ASSOCIATION_PREREG_SCHEMA
         or prereg.get("experiment_id") != NURSERY_CUE_ASSOCIATION_EXPERIMENT_ID
         or prereg.get("protocol_evidence_id") != NURSERY_CUE_ASSOCIATION_PROTOCOL_ID
-        or prereg.get("status") != "source-donor-frozen"
+        or prereg.get("status") != NURSERY_CUE_ASSOCIATION_PREREG_STATUS
         or prereg.get("hypothesis_id") != "LMHYP-0035"
         or prereg.get("execution", {}).get("command_id")
         != NURSERY_CUE_ASSOCIATION_COMMAND_ID
