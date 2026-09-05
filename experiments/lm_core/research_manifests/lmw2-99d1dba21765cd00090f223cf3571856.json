@@ -1,0 +1,50 @@
+{
+  "claim": {
+    "claim_id": "il01-verifier-two-name-synthetic-repair-only",
+    "max_rung": 0,
+    "statement": "Engineering-only qualification of an exactly two-name repair and preserved audit guards. No real IL01 owner execution, proof acceptance, authoring restart, historical receipt replacement, hypothesis support, scientific result, NodeMeta, umbrella, architecture, runtime, integration or rung credit. Exact source adoption requires independent software Review and distinct credit-false Decision."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-P",
+      "-B",
+      "-S",
+      "-c",
+      "import hashlib,subprocess,sys; c=sys.argv[1]; p='experiments/lm_core/formalization/il01_verifier_repair_v1/test_verifier.py'; b=subprocess.check_output(['git','show',c+':'+p]); assert hashlib.sha256(b).hexdigest()=='48f6330d41cf1d77f50e85d1e6c793bcb7d4521fe8c64dc83caf864b4c6d1516'; sys.argv=[p,c]; exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})",
+      "cfa89417787df44a98a499437aa332514aba7e30"
+    ],
+    "command_id": "QUALIFY_IL01_VERIFIER_REPAIR_SYNTHETIC_V1",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "LMENG_IL01_VERIFIER_REPAIR_SYNTHETIC_V1",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "151df97ad683d771f9f4279c9ea3c5a5f2651b436950693a58deb47aaf5282e2",
+      "hypothesis_id": "LMHYP-0040",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RSCH-cde8c2cc8c0a75add921:IL01_VERIFIER_REPAIR_V1",
+  "question": "Qualify prospective repair source cfa89417787df44a98a499437aa332514aba7e30 in one 300-second synthetic-only invocation. Exactly two exported-alias references change in a new auditor copy. Require one valid owner to pass, eight hostile owners to be rejected by their exact guard, and the historical alias failure to reproduce. The real frozen IL01 owner remains absent and is never compiled; no Lake or cache cloning. Preserve the withdrawn authoring Work and all nine calls. Request adoption only of this exact instrument after independent software Review and distinct empty-credit Decision. No retry.",
+  "question_key": "ENGINEERING:IL01:VERIFIER_ROOTED_ALIAS_REPAIR_V1",
+  "read_paths": [
+    "experiments/lm_core/formalization/il01_learning_liveness",
+    "experiments/lm_core/formalization/il01_verifier_repair_v1",
+    "lean-toolchain",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "engineering-il01-verifier-repair",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/il01_verifier_repair_v1/artifacts"
+  ]
+}
