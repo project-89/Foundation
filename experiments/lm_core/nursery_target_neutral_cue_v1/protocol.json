@@ -1,0 +1,23 @@
+{
+  "schema": "nursery-target-neutral-cue-development-v1",
+  "tier": "toy-development-only",
+  "prefix": 5,
+  "seed_text": ["2026090511", "2026090512", "2026090513", "2026090514"],
+  "initial_states_per_seed": 16,
+  "initial_distribution": "independent uniform[-pi,pi) phases on all 14 nodes; one bank reused byte-identically across targets and arms; no filtering",
+  "arms": ["learned_correct", "learned_no_cue", "untrained_correct", "learned_wrong", "target_specific_oracle"],
+  "pulse_duration": 20.0,
+  "release_duration": 20.0,
+  "dt": 0.005,
+  "cue_strength": 8.0,
+  "association_strength": 8.0,
+  "accuracy_min": 0.75,
+  "median_error_max": 0.25,
+  "accuracy_drop_max": 0.05,
+  "accuracy_advantage_min": 0.30,
+  "wrong_requested_accuracy_max": 0.25,
+  "selection_budget_all_arms": 0,
+  "internal_timeout_seconds": 840,
+  "terminal_priority": ["VEHICLE_ORACLE_FAILED", "CUE_SPECIFICITY_FAILED", "NO_TARGET_NEUTRAL_ENTRY", "ENTRY_WITHOUT_RELEASE_RETENTION", "NO_ACCURACY_ADVANTAGE", "TARGET_NEUTRAL_CUE_RECALL_SUPPORTED_DEVELOPMENT"],
+  "claim_ceiling": "One finite P5 development probe on supplied harmonic patterns and the frozen complex NLMS association trainer. Initial-state distribution is independent of requested target, not guaranteed geometrically orthogonal to every memory. No scientific validation, arbitrary cue remapping, EP learning, carrier memory write, restart, continual learning, physical precision, architecture or capability credit."
+}
