@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-05T09:17:15.674865Z",
+  "branch": "codex/register-c9bc60db-0f1eed1f",
+  "commit": "7ae1432c2b28406ee25cfcbb95570c1fb4c9ff40",
+  "content_sha256": "d369c107b679746b9549ba8689db0b564df431a9022fec94d132b5cf3c569a3a",
+  "id": "20260905T091715Z-LM-CORE-RIG-handoff-d369c107b679",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-c8b415d9a39bacbb4b9d8f4bc9bc60db"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T091710Z-codex-retention-sensitivity-v12-author-2da0db8f",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_IL01_SQUARE_CHAIN_LIVENESS_AUTHORING_001 (lmw2-c8b415d9a39bacbb4b9d8f4bc9bc60db).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

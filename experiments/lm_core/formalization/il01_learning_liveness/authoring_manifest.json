@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "display_id": "LMFORMAL_IL01_SQUARE_CHAIN_LIVENESS_AUTHORING_001",
+  "experiment_type": "formal",
+  "question_key": "FORMAL:IL01:SQUARE_CHAIN_LIVENESS:AUTHORING_V1",
+  "question": "Author all six literal IL-01 obligation groups and exact readout/word/event definitions in the independently frozen PREREG.md and expected_contract.lean. Prove same-law almost-sure arrival of every finite prescribed prefix for each fixed deterministic GoodAt 0 initial state, actual accepted-write monotonicity, uniform concrete forcing coverage, complete replay, marked product-clock recurrence, and frozen/finite-budget/no-deadline/outside-domain controls. Do not assume successful forcing, recurrence, eventual progress, or positive conditional bounds. Exactly one 120-minute/72-individual-compiler-build-audit-invocation attempt; the earlier of first proof edit or invocation starts its immutable clock. No weakening or reset. Branch-local source authoring only; later exact-source qualification remains separate.",
+  "protocol_evidence_id": "RSCH-cde8c2cc8c0a75add921:IL01_SAME_LAW_LIVENESS_AUTHORING_V1",
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0040",
+      "hypothesis_definition_sha256": "151df97ad683d771f9f4279c9ea3c5a5f2651b436950693a58deb47aaf5282e2",
+      "role": "primary",
+      "relation": "formalize"
+    }
+  ],
+  "claim": {
+    "claim_id": "il01-square-chain-liveness-authoring-only",
+    "max_rung": 0,
+    "statement": "Branch-local formal authoring of qualitative liveness for the unchanged Phase51 q=4 half-line square-chain process, actual clock law, thermal rates and observed-mask CLR actuator on the inherited GoodAt 0 domain. One almost-sure event covers all finite prefixes for each fixed deterministic initial state. Allowed transitive axioms only propext, Classical.choice, Quot.sound. No sorry/admit/new axioms/unsafe proof escape or success hypotheses. Only SquareChainLearningLiveness.lean may change under Foundation; Foundation.lean and all inherited sources remain read-only. No NodeMeta/umbrella change, canonical qualification, formal-registry acceptance, deterministic deadline, expected time, uniform speed, arbitrary useful acquisition/retention/transfer, new domain, energy/device/runtime/architecture/rung credit; explicitly unassigned architecture. No IL-02/IL-03 or original Phase52-54 execution."
+  },
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation",
+    "Foundation.lean",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "docs/intake/INFINITE_LEARNING_2026-09-04",
+    "experiments/lm_core/formalization/il01_learning_liveness",
+    "experiments/lm_core/formalization/phase51_infinite_volume",
+    "experiments/lm_core/hypotheses/LMHYP-0039.json",
+    "experiments/lm_core/hypotheses/LMHYP-0040.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f",
+    "program/living_mind/work_objects/lmw2-431985795c7723aee9bfcd5638bef25f",
+    "program/packets/LM-CORE-RIG.json",
+    "program/research_backlog/RSCH-cde8c2cc8c0a75add921.json"
+  ],
+  "write_paths": [
+    "Foundation/Rung0_Substrate/SquareChainLearningLiveness.lean",
+    "experiments/lm_core/formalization/il01_learning_liveness"
+  ],
+  "command": {
+    "argv": [
+      "bash",
+      "experiments/lm_core/formalization/il01_learning_liveness/check.sh"
+    ],
+    "command_id": "CHECK_IL01_SQUARE_CHAIN_LIVENESS_AUTHORING",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-431985795c7723aee9bfcd5638bef25f",
+      "work_spec_sha256": "dac90bf1b2e0861fc9e0b51923ef4768988961b3d5acdd24a78c1e27134e96cc",
+      "decision_sha256": "99e0cd3fa4b9e0e1e1d465f2446d55547bcd2ad09a40bcf1addeb36cdef7c242"
+    }
+  ],
+  "scheduling": {
+    "priority": "P1",
+    "concurrency_group": "formal-il01-square-chain-liveness-authoring",
+    "resource_class": "formalization",
+    "conflicts_with": []
+  }
+}

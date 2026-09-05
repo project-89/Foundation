@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import selectors
 import shutil
 import signal
 import subprocess
@@ -576,10 +577,77 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         stdout = bytes(range(256)) + b"\x00stdout\xff"
         stderr = bytes(reversed(range(256))) + b"\x00stderr\xff"
         code = (
-            "import os,time;"
-            f"os.write(1,{stdout!r});os.write(2,{stderr!r});time.sleep(.16)"
+            "import os,sys;"
+            f"os.write(1,{stdout!r});os.write(2,{stderr!r});"
+            "sys.exit(0 if os.read(0,1)==b'x' else 17)"
         )
-        completed, receipt, _ = self.run_gate(code, label="fixture-binary")
+        temporary = self.new_temporary()
+        argv = self.gate_argv(
+            temporary, [str(PYTHON), "-c", code], label="fixture-binary"
+        )
+        # Keep the child alive until two frames are actually observed. A fixed
+        # sleep cannot guarantee how often the observer is scheduled or how
+        # long its synchronous RSS samples take. The bound is a failure guard,
+        # not a substitute for observing both heartbeats.
+        deadline = time.monotonic() + 10.0
+        proc = subprocess.Popen(
+            argv, cwd=REPO, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, start_new_session=True,
+        )
+        streams = {"stdout": bytearray(), "stderr": bytearray()}
+        released = False
+        finished = False
+        try:
+            with selectors.DefaultSelector() as selector:
+                for name in streams:
+                    pipe = getattr(proc, name)
+                    self.assertIsNotNone(pipe)
+                    os.set_blocking(pipe.fileno(), False)
+                    selector.register(pipe, selectors.EVENT_READ, name)
+                while selector.get_map() or proc.poll() is None:
+                    remaining = deadline - time.monotonic()
+                    self.assertGreater(remaining, 0, "heartbeat fixture timed out")
+                    for key, _ in selector.select(min(0.05, remaining)):
+                        try:
+                            block = os.read(key.fd, 65536)
+                        except (BlockingIOError, InterruptedError):
+                            continue
+                        if not block:
+                            selector.unregister(key.fileobj)
+                            continue
+                        streams[key.data].extend(block)
+                        self.assertLessEqual(
+                            sum(map(len, streams.values())), 1024 * 1024,
+                            "heartbeat fixture output exceeded its bound",
+                        )
+                    if not released and len(FRAME.findall(streams["stderr"])) >= 2:
+                        self.assertIsNotNone(proc.stdin)
+                        proc.stdin.write(b"x")
+                        proc.stdin.flush()
+                        proc.stdin.close()
+                        released = True
+            self.assertTrue(released, "fixture exited before two heartbeat frames")
+            completed = subprocess.CompletedProcess(
+                argv, proc.wait(timeout=1), bytes(streams["stdout"]),
+                bytes(streams["stderr"]),
+            )
+            finished = True
+        finally:
+            if not finished:
+                # The fixture owns this new process group; failure must not
+                # leave the stdin-blocked child or its observer behind.
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                proc.wait(timeout=5)
+            for pipe in (proc.stdin, proc.stdout, proc.stderr):
+                if pipe is not None:
+                    pipe.close()
+        receipts = list(temporary.glob("gate-*.json"))
+        self.assertEqual(len(receipts), 1, completed.stderr.decode(errors="replace"))
+        receipt = json.loads(receipts[0].read_text())
+        self.assertEqual(completed.returncode, 0)
         self.assertEqual(completed.stdout, stdout)
         self.assertEqual(FRAME.sub(b"", completed.stderr), stderr)
         self.assertGreaterEqual(receipt["heartbeats"]["count"], 2)

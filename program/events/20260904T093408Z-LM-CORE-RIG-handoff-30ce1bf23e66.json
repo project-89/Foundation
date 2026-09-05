@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-04T09:34:08.088522Z",
+  "branch": "codex/il01-learning-liveness-preparation-20260904",
+  "commit": "a96f3d061522e710c36caf3a2f84520d84601ff2",
+  "content_sha256": "30ce1bf23e662f96e7de9bd9293c0420b8bdea27249d6fd48d1c85d8ee1055fc",
+  "id": "20260904T093408Z-LM-CORE-RIG-handoff-30ce1bf23e66",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Builder drafts fixed-budget receipt runner and combined checker/audit; after Phase51 actual cutover finish one combined engineering preparation qualification and independent review before any source grant or proof attempt."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260904T092727Z-codex-retention-sensitivity-v12-author-78e6a813",
+    "status": "complete",
+    "summary": "Drafted prospective IL01 prereg, schema-v2 authoring manifest template and literal definition/type assertion snippet on a separate branch while Phase51 integration gate runs. This is uncompiled nonexecuting preparation: no new Lean owner, source aperture, registration or attempt clock. No changes to frozen Phase51 candidate.",
+    "validation": [
+      "git diff --check passed; source APIs inspected only; no Lean/Lake/actual audit/registration/attempt invoked forIL01."
+    ]
+  },
+  "schema_version": 1
+}
