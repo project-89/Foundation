@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-05T17:23:37.408420Z",
+  "branch": "codex/register-8356c8b9-9380e31c",
+  "commit": "a9e3edae4c46bbe9c279771b4134ae7e48e7e283",
+  "content_sha256": "b22ef00b6e65e44cf256d44daf7e1af62807856ca925381432f7d190a9972f76",
+  "id": "20260905T172337Z-LM-CORE-RIG-handoff-b22ef00b6e65",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Resolve exact imported-path custody and publisher prereg status defect before science."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260905T172114Z-codex-sol-787eb54b",
+    "status": "failed",
+    "summary": "Integration merge imported concurrent registration paths outside initial lease. Merge safely reverted on branch, preserving its commit and both histories. Reopen exact integration scope; source and science untouched.",
+    "validation": [
+      "Main unchanged by this integration attempt; no scientific execution."
+    ]
+  },
+  "schema_version": 1
+}
