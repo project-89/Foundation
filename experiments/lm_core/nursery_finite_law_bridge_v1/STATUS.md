@@ -238,3 +238,24 @@ The Lake/main-publication coordination hold was released; the separate Phase51
 lease was not modified. No qualification was registered or run. A repair to the
 historical-projection fixture requires separately scoped direction; never
 delete either failed fuse or retry either consumed candidate.
+## V3 integration resumed on current Phase51 main (2026-09-05 UTC)
+
+The prepared V3 scope commits `88886f09` and `993710f9` are retained on
+`codex/nursery-finite-law-bridge-v3-20260904`. The integration branch starts
+from canonical main `12548631868946006267cf80f4605cb5f1dc00e8` and preserves
+non-fast-forward ancestry of the nursery rollup `2f1b505b`, the independent
+historical fixture repair archive `63cb99f1`, and the sealed V2 review archive
+`73080019`. No earlier fuse or review result is retried or reclassified.
+
+Both reviewed fixture repairs are now present. All ten pinned Lean source
+hashes match. The reviewed implementation, protocol, source map and manifest
+remain byte-identical to `272da4e2`; no new census or learning assay was run
+during source assembly. Current-main formal sources are preserved.
+
+Next: regenerate deterministic projections, require a clean exact green
+owner-readiness receipt, obtain independent V3 integration custody review,
+then use the single-use gate and its guarded cutover if green. The reserved
+report is `docs/referee_transcripts/NURSERY_FINITE_LAW_BRIDGE_V3_2026-09-04.md`.
+Until cutover succeeds, this remains an unadopted engineering candidate.
+Registered finite qualification and any later scientific learning experiment
+remain separate obligations.
