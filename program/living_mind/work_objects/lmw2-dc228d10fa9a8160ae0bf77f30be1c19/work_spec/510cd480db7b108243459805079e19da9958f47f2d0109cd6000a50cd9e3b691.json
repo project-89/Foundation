@@ -1,0 +1,105 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "dc228d10fa9a8160ae0bf77f30be1c1986dbfe90c1480172efae73c171812669",
+    "role": "author",
+    "session_id": "20260905T171838Z-codex-retention-sensitivity-v12-author-80f1510a"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "il01-verifier-three-reference-synthetic-correction-only",
+      "max_rung": 0,
+      "statement": "Engineering-only qualification of two alias fixes plus one namespace-opening correction; all audit predicates unchanged. Synthetic child literal-contract marker is not evidence for actual expected_contract.lean, which must accompany a separate real-owner qualification. No real IL01 owner call/edit, authoring restart, historical receipt replacement, proof acceptance, hypothesis support, scientific result, NodeMeta, umbrella, architecture, runtime, integration or rung credit. Adoption requires independent software Review and distinct credit-false Decision."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "engineering-il01-verifier-repair",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "infrastructure"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMENG_IL01_VERIFIER_REPAIR_SYNTHETIC_V2",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-P",
+        "-B",
+        "-S",
+        "-c",
+        "import hashlib,subprocess,sys; c=sys.argv[1]; p='experiments/lm_core/formalization/il01_verifier_repair_v2/test_verifier.py'; b=subprocess.check_output(['git','show',c+':'+p]); assert hashlib.sha256(b).hexdigest()=='823577c089e0cd109e405fca4447c69debf07def12bad7b706716ae5b251c2fe'; sys.argv=[p,c]; exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})\nfrom pathlib import Path\nq=Path('experiments/lm_core/formalization/il01_verifier_repair_v2/artifacts/verifier_source'); q.mkdir(parents=True,exist_ok=False)\nfor n in ('PREREG.md','axiom_audit.lean','test_verifier.py'):\n raw=subprocess.check_output(['git','show',c+':experiments/lm_core/formalization/il01_verifier_repair_v2/'+n])\n with (q/n).open('xb') as f: f.write(raw)\nprint('IL01_V2_VERIFIER_SOURCE_SNAPSHOT_CARRIED credit=false')",
+        "e2813d43832f50b5a071d18efce70c5991d38681"
+      ],
+      "command_id": "QUALIFY_IL01_VERIFIER_REPAIR_SYNTHETIC_V2",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "510cd480db7b108243459805079e19da9958f47f2d0109cd6000a50cd9e3b691",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "cb3258213d1b9b58c478e6f1759186d407d7f3ef",
+  "prepublication_tree": "6e29cd4ce6ac67239fee44622a784d7a2207e387",
+  "question": {
+    "protocol_evidence_id": "RSCH-cde8c2cc8c0a75add921:IL01_VERIFIER_REPAIR_V2",
+    "question_key": "ENGINEERING:IL01:VERIFIER_NAMESPACE_CORRECTION_V2",
+    "statement": "One corrected synthetic engineering qualification after failed V1 Work lmw2-99d1dba21765cd00090f223cf3571856, Candidate7d17530e3993b9c4e4c51b15c17da7be8a25a8a70b3b0ffa73761577c3f6d6b7 and operational receipt5a4195ec9b66ed4d3c44f985711786e910ba60054c0244aa35afb0619f31c31d. Qualify exact e2813d43832f50b5a071d18efce70c5991d38681: two rooted-alias replacements plus remove _root_ only from the namespace-opening command to close its scope before main. All guard logic stays identical. Same ten synthetic outcomes, one command capped600 seconds, child45 seconds, no retry. Synthetic literal-contract marker is explicitly not real contract evidence. Preserve V1 and original frozen nine-call proof attempt. Request exact instrument adoption only after independent corrected review and distinct empty-credit Decision."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/formalization/il01_learning_liveness",
+      "experiments/lm_core/formalization/il01_verifier_repair_v2",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dc228d10fa9a8160ae0bf77f30be1c19",
+      "experiments/lm_core/research_manifests/lmw2-dc228d10fa9a8160ae0bf77f30be1c19.json",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-99d1dba21765cd00090f223cf3571856",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/il01_verifier_repair_v2/artifacts",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dc228d10fa9a8160ae0bf77f30be1c19"
+    ]
+  },
+  "work_id": "lmw2-dc228d10fa9a8160ae0bf77f30be1c19"
+}
