@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "d00aa18150b7e9bf3fed034b59d773f21b57640fed018dad6a52e3c97a91e614",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P1",
+  "proposal_id": "RSCH-d00aa18150b7e9bf3fed",
+  "risks": [
+    "A floating-point backend contract must be established before a real-valued quantizer theorem can certify actual GPU execution.",
+    "Even an FP32 accumulator can discard smaller updates; it does not remove all rounding or guarantee monotone optimization.",
+    "FP32 master state costs four extra bytes per active repair parameter, plus explicit masks and optional diagnostic snapshots; this is repair fidelity, not an inference speedup.",
+    "The deployed helper is opt-in, call-local, and not yet wired to continuous-CLR prune-mask construction or validated on pretrained knowledge."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "causal_geometry",
+  "submitted_at": "2026-09-05T01:18:59.696440Z",
+  "submitted_by": {
+    "actor": "foundation-intake-author",
+    "commit": "12548631868946006267cf80f4605cb5f1dc00e8",
+    "provider": "openai",
+    "tree": "e68aa6b8c0f947a23e262b28d5613314119db1a7"
+  },
+  "success_criteria": [
+    "A mask-consistency interface must separately bind gradient masking, FP32 moments, master parameters and published weights; a zeroed published tensor alone is insufficient to prevent hidden-state resurrection.",
+    "Derive an accounting distinction among proposed update, attempted stored delta, and final accepted net delta after checkpoint and transaction gates.",
+    "Derive the direct no-change result for the actual two-stage cast-before-add map, and an accumulator crossing condition paying finite intermediate-rounding error. Do not smuggle final change into a hypothesis.",
+    "Formalize quantizer cells and state tie policy, signed values, nonuniform spacing, overflow, subnormal and exceptional-value premises. Do not use one global epsilon as an absolute no-change threshold.",
+    "Keep scalar rounded arithmetic, concrete Python/IEEE conformance, physical/Shannon interpretation, and pretrained knowledge repair as separate claims. Prove only the justified mathematical layer.",
+    "State rollback as rebase to the restored stored weights and zeroed moments, discarding fractional carry from rejected paths. Do not assert exact continuation of a saved optimizer trajectory when its hidden state was not archived.",
+    "Use a separately authorized formal lane, exact-donor cold build and axiom audit, followed by a fresh FATAL-capable review. This inert proposal does not grant execution or theorem credit."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/FlatFoldRuntime.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/RecoveryRoundingCell.lean"
+  ],
+  "summary": "Creditless formal intake from Wayfaring compression. Identify the exact numerical map before proving an optimizer result. Legacy recovery publishes stored weights using cast-before-add: idealized Q(w-Q(u)), not simply Q(w-u). The new opt-in mode evolves an FP32 accumulator a_next=R32(a-u) then publishes Q(a_next). Both use the same FP32 shaped-gradient/momentum/Adam update upstream; neither is unrounded real arithmetic. Derive a strict rounding-cell no-change condition for direct publication, distinguish nonzero gradient/proposal from stored change, and give a sufficient finite accumulated-displacement condition to leave the cell with explicit FP32 error allowance. Keep masks, master state, moments, and rollback as separately testable implementation obligations. Source: Wayfaring codex/fold-shannon-recovery compression/clr_optimize/clr_optimize/recovery_precision.py SHA256 5ccfb721e001239919d3495394deb52c51a58bb4576418fd30c381546248a914; shannon_recovery.py SHA256 caea410f25cc89d471e9d1998c47352ded8ed22fddbd82af316c6ecd1af07065; integration tests SHA256 8d9e77175b2ba82d9adfa50e4327a1a77c3f578c7a61970c0399e9013f89cf2c. A matched, frozen FP32 gradient/moment-tape development replay on random tiny Llama has summary seal de78cb051a8ab59f9a146ac835ec8fa2a53e03a2970b7d13aece7eef889020e7. No pretrained repair, historical causal attribution, task-quality gain, speedup, or Shannon-information claim is licensed. The earlier effective-update audit changed momentum precision too; its 18x toy loss-improvement ratio must not be attributed solely to weight accumulation.",
+  "title": "Derive rounding-cell update accounting with mask and rollback boundaries",
+  "work_kind": "formal"
+}

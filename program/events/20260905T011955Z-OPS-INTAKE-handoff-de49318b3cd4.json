@@ -1,0 +1,30 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-05T01:19:55.400239Z",
+  "branch": "codex/compression-fidelity-precision-intake-20260904",
+  "commit": "12548631868946006267cf80f4605cb5f1dc00e8",
+  "content_sha256": "de49318b3cd407711217ad5f1d5209583337199cd00369fe82a6e724156512ca",
+  "id": "20260905T011955Z-OPS-INTAKE-handoff-de49318b3cd4",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "?? docs/intake/compression-fidelity-precision-20260904/",
+      "?? program/research_backlog/RSCH-7c79023e86b8c993dbd9.json",
+      "?? program/research_backlog/RSCH-d00aa18150b7e9bf3fed.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Review isolated donor and adopt the two queued proposals through normal Foundation intake review before scoping separately authorized formal lanes. No scientific or execution credit granted."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T011530Z-foundation-intake-author-4cef0de3",
+    "status": "complete",
+    "summary": "Register two creditless compression bridge proposals: finite query-local softmax attention error and rounding-cell parameter-update accounting. No Lean, theorem registry, result, runtime, canonical main or execution authority mutation.",
+    "validation": [
+      "researchctl intake check: valid, 61 records; source proposal dry runs pass; foundationctl check --strict passes"
+    ]
+  },
+  "schema_version": 1
+}

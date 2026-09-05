@@ -1,0 +1,48 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "7c79023e86b8c993dbd9f1d4801e623d00f3f764bdd9f0eb23bbd763e61d65c7",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P1",
+  "proposal_id": "RSCH-7c79023e86b8c993dbd9",
+  "risks": [
+    "Foundation registration is not automatic execution or canonical acceptance.",
+    "Large query norms or broad key radii can make the bound valid but unusably loose; no useful compression ratio is promised.",
+    "Runtime Fold may summarize keys before positional rotation or use different mass/mask semantics; conformance remains an independent receipt-bound obligation.",
+    "The displayed real-arithmetic bound is a candidate to prove, not a premise, accepted theorem, or floating-point error budget."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "transformer_dynamics",
+  "submitted_at": "2026-09-05T01:18:59.542151Z",
+  "submitted_by": {
+    "actor": "foundation-intake-author",
+    "commit": "12548631868946006267cf80f4605cb5f1dc00e8",
+    "provider": "openai",
+    "tree": "e68aa6b8c0f947a23e262b28d5613314119db1a7"
+  },
+  "success_criteria": [
+    "Exploit weighted value-residual cancellation and the identity N-Z*yhat=sum_c [(Z_c-Zhat_c)(vbar_c-yhat)+residual_c]; derive the displayed finite norm bound, not an asymptotic expansion.",
+    "In a separately authorized formal lane, cold elaborate the exact donor, audit every public theorem's axioms, and preserve a FATAL-capable independent review before any integration or theorem credit. This proposal itself supplies none of these.",
+    "Preserve the counterexample q=1, keys=(-1,+1): values=(-1,+1) give +tanh(1), swapped values give -tanh(1), while the two centroid/radius summaries agree. Marginal key/value geometry does not determine attention transport.",
+    "Prove within-bin logit deviation by Cauchy-Schwarz and Z_c >= Zhat_c by weighted Jensen, with positive total mass and all normalization premises explicit.",
+    "Prove zero-query exactness and identical-within-cluster-key exactness, including nonuniform masses and singleton clusters.",
+    "Reuse applicable finite mass/centering lemmas from the existing Fold foundation; do not identify scalar phase aggregation with softmax attention by naming convention.",
+    "Separately derive the all-target one-token NLL bound from an explicitly assumed finite-region downstream Lipschitz constant. A sampled local Jacobian, real-valued theorem, or one-token statement must not be promoted to finite-region certification, IEEE parity, or free-running sequence dominance."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/ApproximateLockedQuotient.lean",
+    "Foundation/Rung0_Substrate/FlatFoldRuntime.lean",
+    "Foundation/Rung0_Substrate/MassWeightedModeMap.lean",
+    "Foundation/Rung0_Substrate/TopOneMarginStability.lean"
+  ],
+  "suggested_write_paths": [
+    "Foundation/Rung0_Substrate/FoldAttentionFiniteError.lean"
+  ],
+  "summary": "Creditless formal intake from Wayfaring compression. For finite strictly positive-mass leaves partitioned into nonempty clusters, let M_c, kbar_c, vbar_c be mass and weighted key/value means, Rk_c=max_i ||k_i-kbar_c|| and rhoV_c=weighted_mean_i ||v_i-vbar_c||. Keys must already be in the positional coordinates consumed by attention. For dimension d>0, eps_c=||q||Rk_c/sqrt(d), Zhat_c=M_c exp(<q,kbar_c>/sqrt(d)), phat_c=Zhat_c/sum Zhat and yhat=sum phat_c vbar_c, derive ||y_exact-yhat|| <= sum_c phat_c (exp(eps_c)-1)(||vbar_c-yhat||+rhoV_c). Derive the inequality rather than assuming it in a bridge witness. A separate conditional finite downstream L2-to-Linfinity Lipschitz bound L implies per-target one-token NLL perturbation <=2L times this attention error. This is not a Lohe, semantic correctness, IEEE, deployed Fold conformance, or speed theorem. Source: Wayfaring branch codex/fold-shannon-recovery, compression/scripts/analysis/fold_attention_error_bound.py SHA256 53106fb93edda13d0a227fa6f053df36f2242e60912e6344d3174b8c56cb4d74; development protocol seal 37ec1b373e98310d7776ad944f6cc92907100a7e6189c71df05034480bb7b339; result seal 980df1fbc1ec5ce906648672292683ac4bd13a261b1771a183068b9d6bf71493. All 122 numerical development fixtures passed with tolerance 1e-10, not a formal certificate; broad key clouds produced loose bounds. This intake does not inspect or credit R48 outcomes.",
+  "title": "Derive a query-local finite softmax attention folding-error bound",
+  "work_kind": "formal"
+}
