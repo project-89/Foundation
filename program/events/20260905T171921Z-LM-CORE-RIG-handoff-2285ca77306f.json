@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-05T17:19:21.571073Z",
+  "branch": "codex/nursery-cue-v13-launch-prep-20260904",
+  "commit": "0428c86dda2bd7ee8979fe02f3c230cc0ed145d5",
+  "content_sha256": "2285ca77306f26721ed64ca5a7187b068d54dd88886969044c2674c4c0094622",
+  "id": "20260905T171921Z-LM-CORE-RIG-handoff-2285ca77306f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register manifest and seal pre-execution readiness Candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T171411Z-codex-retention-sensitivity-v12-author-b76779c5",
+    "status": "complete",
+    "summary": "Frozen V1.4 scientific manifest with exact approved source activation dependency; no scientific execution.",
+    "validation": [
+      "Activated main source preserved; frozen preregistration unchanged."
+    ]
+  },
+  "schema_version": 1
+}
