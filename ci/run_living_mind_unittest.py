@@ -4,8 +4,8 @@
 The result-publisher tests exercise a production runtime boundary that accepts
 only Foundation's authenticated, isolated CPython.  They are represented in
 this ordinary suite by the small proxy in
-``test_scientific_result_publisher_runtime``; that proxy launches the original
-module through the exact runtime wrapper.
+``test_scientific_result_publisher_runtime``; that single proxy launches both
+protected modules through the exact runtime wrapper.
 """
 
 from __future__ import annotations
@@ -18,7 +18,10 @@ import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TEST_DIRECTORY = REPO_ROOT / "experiments/lm_core/tests"
-EXACT_RUNTIME_MODULE = "test_scientific_result_publisher"
+EXACT_RUNTIME_MODULES = (
+    "test_scientific_result_publisher",
+    "test_cue_v14_publisher_binding",
+)
 EXACT_RUNTIME_PROXY = (
     "test_scientific_result_publisher_runtime."
     "ScientificResultPublisherRuntimeTests.test_exact_publisher_suite"
@@ -41,6 +44,8 @@ def _iter_tests(suite: unittest.TestSuite) -> Iterable[unittest.TestCase]:
 
 
 def _ordinary_suite() -> unittest.TestSuite:
+    if not EXACT_RUNTIME_MODULES or len(set(EXACT_RUNTIME_MODULES)) != len(EXACT_RUNTIME_MODULES):
+        raise RuntimeError("exact publisher module configuration is empty or duplicated")
     for path in (TEST_DIRECTORY, REPO_ROOT):
         path_text = str(path)
         if path_text not in sys.path:
@@ -48,15 +53,19 @@ def _ordinary_suite() -> unittest.TestSuite:
     discovered_modules = [
         path.stem for path in sorted(TEST_DIRECTORY.glob("test_*.py"))
     ]
-    if discovered_modules.count(EXACT_RUNTIME_MODULE) != 1:
-        raise RuntimeError("exact result-publisher test module is not unique")
+    for module in EXACT_RUNTIME_MODULES:
+        if discovered_modules.count(module) != 1:
+            raise RuntimeError(f"exact publisher test module is missing or duplicated: {module}")
     ordinary_modules = [
-        module for module in discovered_modules if module != EXACT_RUNTIME_MODULE
+        module for module in discovered_modules if module not in EXACT_RUNTIME_MODULES
     ]
     ordinary = unittest.defaultTestLoader.loadTestsFromNames(ordinary_modules)
+    protected_names = set(EXACT_RUNTIME_MODULES) | {
+        f"experiments.lm_core.tests.{module}" for module in EXACT_RUNTIME_MODULES
+    }
     proxy_count = 0
     for test in _iter_tests(ordinary):
-        if test.__class__.__module__ == EXACT_RUNTIME_MODULE:
+        if test.__class__.__module__ in protected_names:
             raise RuntimeError("exact result-publisher tests entered ambient suite")
         if test.id() == EXACT_RUNTIME_PROXY:
             proxy_count += 1
