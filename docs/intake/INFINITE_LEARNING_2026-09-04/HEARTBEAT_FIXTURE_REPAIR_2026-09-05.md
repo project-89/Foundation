@@ -61,3 +61,33 @@ LM-CORE-RIG stays at preimage SHA-256
 `cf0a0f12c8d34ff493b536136d2d7130a8854d98bd84033a21f8169037b0400e`.
 The future Lean owner, real attempt directory, start anchor and runner lock
 remain absent. The IL-01 proof budget has not started.
+
+## Implemented repair and focused owner result
+
+The binary fixture now blocks on one stdin acknowledgement instead of sleeping.
+Its harness uses a selector to drain stdout and stderr independently and sends
+the acknowledgement only after matching two complete heartbeat frames. It then
+drains to EOF and reaps the observer. A 10-second monotonic waiting guard and
+1 MiB aggregate capture cap fail explicitly; failure kills the fixture's own
+new process group and reaps its parent with a bounded wait. A zero-exit assertion
+was added; every original assertion remains unchanged.
+
+The test file's SHA-256 is
+`e635c5c0b3735cb259c7b2ff5c02fe45c4dcae09cbd4d9d8f663916351162d2f`.
+Only the selector import and the one binary/heartbeat fixture changed. Production
+observer code and the entire frozen IL-01 preparation are byte-identical to the
+failed candidate. No scientific instrument was repaired or requalified here.
+
+The owner ran the focused module once using the existing certificate runtime
+(`/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python`):
+
+```text
+python -B -m unittest experiments.lm_core.tests.test_control_plane_measurement
+Ran 37 tests in 37.003s
+OK
+```
+
+`git diff --check` passed. This focused result does not certify the complete
+release. Fresh independent attack/review, generated-view settlement, exact
+owner readiness and a new fused release remain required. The failed v1 release
+is not rerun or relabelled.
