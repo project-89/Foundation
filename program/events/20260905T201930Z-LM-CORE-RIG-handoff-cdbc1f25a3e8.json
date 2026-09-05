@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-05T20:19:30.014473Z",
+  "branch": "codex/nursery-arbitrary-association-v1-20260905",
+  "commit": "5028871e6712299f8591cb4f22e20e1feeac3b03",
+  "content_sha256": "cdbc1f25a3e8d11abd0cbca579e0f9baaa1bfb9c2c435d1f180a423a8421bfbc",
+  "id": "20260905T201930Z-LM-CORE-RIG-handoff-cdbc1f25a3e8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Independent source review of exact implementation before registration"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T201420Z-codex-retention-sensitivity-v12-author-23335723",
+    "status": "complete",
+    "summary": "Implemented frozen arbitrary association toy after protocol 7a0e73cd; seven pure contract tests pass. No training, evaluation RNG or science executed. Source-only lease; own handoff event is canonical session-owned exception. Candidate requires independent source review, clean-main registration, one run, results Review and separate Decision; development credit only.",
+    "validation": [
+      "7 pure contract tests PASS, git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
