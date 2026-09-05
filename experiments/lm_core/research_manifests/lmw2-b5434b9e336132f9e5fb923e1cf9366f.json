@@ -1,0 +1,66 @@
+{
+  "claim": {
+    "claim_id": "il01-liveness-instrument-and-future-source-aperture-only",
+    "max_rung": 0,
+    "statement": "Engineering-only static qualification of the frozen IL-01 contract/checker inventory and prospective single-owner source aperture. Candidate packet edit is not a self-grant: independent software Review and a distinct credit-false COMPLETE Decision authorize adoption. The sole future owner stays absent, inherited Foundation tree and build/umbrella/axiom controls remain unchanged, and no real proof attempt begins. No scientific hypothesis support, formal proof acceptance, architecture assignment, NodeMeta or umbrella promotion, runtime result, infinite-learning capability, or rung credit."
+  },
+  "command": {
+    "argv": [
+      "python3",
+      "-P",
+      "-B",
+      "-S",
+      "experiments/lm_core/formalization/il01_learning_liveness/prepare_source_aperture.py",
+      "--apply"
+    ],
+    "command_id": "PREPARE_IL01_SOURCE_APERTURE",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "99e0cd3fa4b9e0e1e1d465f2446d55547bcd2ad09a40bcf1addeb36cdef7c242",
+      "work_id": "lmw2-431985795c7723aee9bfcd5638bef25f",
+      "work_spec_sha256": "dac90bf1b2e0861fc9e0b51923ef4768988961b3d5acdd24a78c1e27134e96cc"
+    }
+  ],
+  "display_id": "LMENG_IL01_LIVENESS_INSTRUMENT_APERTURE_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "151df97ad683d771f9f4279c9ea3c5a5f2651b436950693a58deb47aaf5282e2",
+      "hypothesis_id": "LMHYP-0040",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RSCH-cde8c2cc8c0a75add921:IL01_INSTRUMENT_APERTURE_PREPARATION_V1",
+  "question": "Qualify the exact seven-file IL-01 same-law learning-liveness contract and fixed-budget authoring instrument, using exactly one fake-process-only test suite invocation capped at 60 seconds and a closed static inherited-source/packet check. In the isolated native engineering candidate only, append Foundation/Rung0_Substrate/SquareChainLearningLiveness.lean exactly once to the unchanged LM-CORE-RIG scope. Require the owner and all real attempt artifacts absent before and after. Preserve all other packet fields, existing scope order, byte preimage and mode. This one Work covers instrument qualification plus future path authorization; only an independent Review and distinct credit-false COMPLETE Decision can grant adoption. No Lean/Lake invocation, proof-source edit, attempt begin, formal execution or scientific credit.",
+  "question_key": "ENGINEERING:IL01:LIVENESS_INSTRUMENT_AND_APERTURE_V1",
+  "read_paths": [
+    "AXIOM_ALLOWLIST.txt",
+    "Foundation",
+    "Foundation.lean",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "docs/intake/INFINITE_LEARNING_2026-09-04",
+    "experiments/lm_core/formalization/il01_learning_liveness",
+    "experiments/lm_core/formalization/phase51_infinite_volume",
+    "experiments/lm_core/hypotheses/LMHYP-0039.json",
+    "experiments/lm_core/hypotheses/LMHYP-0040.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f",
+    "program/living_mind/work_objects/lmw2-431985795c7723aee9bfcd5638bef25f",
+    "program/packets/LM-CORE-RIG.json",
+    "program/research_backlog/RSCH-cde8c2cc8c0a75add921.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "engineering-il01-liveness-preparation",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "infrastructure"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ]
+}
