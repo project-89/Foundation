@@ -1,0 +1,25 @@
+{
+  "actor": "fresh-fixture-referee",
+  "at": "2026-09-04T04:54:01.486452Z",
+  "branch": "codex/historical-formal-fixture-review-20260904",
+  "commit": "51be1bb6f5b816e167f31617224d7c9c53ddd6fa",
+  "content_sha256": "f9ba3b56dcd24b8bda2ac7d814f4a0b17c40a2c28c55b26efbab3028430b1da2",
+  "id": "20260904T045401Z-OPS-DETACHED-FIXTURE-REPAIR-referee-f9ba3b56dcd2",
+  "kind": "referee",
+  "packet": "OPS-DETACHED-FIXTURE-REPAIR",
+  "payload": {
+    "artifact_receipt_ids": [],
+    "bytes": 5820,
+    "independence": "Separate referee context and worktree from author/builder. Static source and call-site review plus distinct in-memory historical-loader mutation and malformed-input probes; no owner developer test, projector/generator, full CI, Lean, readiness, fused review, or nursery census was run by this referee.",
+    "punch_closure_receipt_ids": [],
+    "report": "docs/referee_transcripts/HISTORICAL_FORMAL_FIXTURE_REPAIR_2026-09-04.md",
+    "review_kind": "software",
+    "reviewed_commit": "51be1bb6f5b816e167f31617224d7c9c53ddd6fa",
+    "role": "referee",
+    "session": "20260904T044820Z-fresh-fixture-referee-4ecc467b",
+    "sha256": "548773dff41b49519eaceae58afd8c379cedb2030899df608437417278854702",
+    "summary": "Narrow historical projection fixture PASS for source e8ae9f65f567f2e21b45a416fb51774ffe338792, tree b7c7a7d78470cb44592a923248f219897cd6fd5f, test blob a4aa35b45d89952e22b1d5ce86121f04d9a76b82. All five historical context groups are snapshot-bound; independent mutation-isolation probe and four malformed-loader negatives passed. Three original invariant assertions and all unrelated module code are AST-preserved. Owner reproduced the old KeyError once and reports four focused developer tests passing; referee did not duplicate them. Existing V1/V2 RED records remain intact. reviewed_commit binds a later report-only archive, not an integration candidate. No production changes, adoption, qualification, or credit.",
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

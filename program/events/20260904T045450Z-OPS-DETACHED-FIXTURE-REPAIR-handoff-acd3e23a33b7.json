@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-fixture-referee",
+  "at": "2026-09-04T04:54:50.547531Z",
+  "branch": "codex/historical-formal-fixture-review-20260904",
+  "commit": "c7d4bf84d37ba18a3e429824d571023eb8e19c13",
+  "content_sha256": "acd3e23a33b7fb1ab402f15e43728ac919cb7f12308861080e7bb10d15ced478",
+  "id": "20260904T045450Z-OPS-DETACHED-FIXTURE-REPAIR-handoff-acd3e23a33b7",
+  "kind": "handoff",
+  "packet": "OPS-DETACHED-FIXTURE-REPAIR",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve this archive branch and commits for later ancestry merge. Source integration remains blocked by disk exhaustion; perform no further work or candidate certification without renewed owner direction and adequate storage. Both consumed nursery reviews remain immutable RED."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260904T044820Z-fresh-fixture-referee-4ecc467b",
+    "status": "complete",
+    "summary": "Completed the narrow historical fixture source PASS archive. Report commit 51be1bb6f5b816e167f31617224d7c9c53ddd6fa is bound by committed referee event 20260904T045401Z-OPS-DETACHED-FIXTURE-REPAIR-referee-f9ba3b56dcd2. The initial record-referee attempt failed before publication with ENOSPC; after owner reclaimed its clean temporary checkout, one authorized retry succeeded without changing report bytes. Sent release notice 20260904T045436Z-fresh-fixture-referee-8d9c345f to foundation-intake-author: nursery main/Lake hold RELEASED because source integration is blocked by disk exhaustion. Main remains 12548631868946006267cf80f4605cb5f1dc00e8. Closing only the reserved-report lease; no production/source changes, generation, tests, readiness, fused gate, qualification or main movement.",
+    "validation": [
+      "Exact report-only HEAD was clean and no event existed after the pre-lock storage failure. One canonical software/PASS recording retry and the release message succeeded. No extra tests, generation, copies or broad checks were run during bookkeeping recovery."
+    ]
+  },
+  "schema_version": 1
+}

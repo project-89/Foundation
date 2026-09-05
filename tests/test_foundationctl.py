@@ -9494,8 +9494,50 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
                     next_source,
                 )
 
+    def historical_projection_context(self, revision):
+        """Load every projector input from one Git snapshot, never live records."""
+        directories = {
+            "claims": "program/claims",
+            "packets": "program/packets",
+            "events": "program/events",
+        }
+        proof_path = "generated/registry.yaml"
+        registry_path = "program/living_mind/work_registry.json"
+        paths = CTL.run_git(
+            "ls-tree", "-r", "--name-only", revision, "--",
+            *directories.values(), proof_path, registry_path,
+        ).splitlines()
+        self.assertEqual(
+            CTL.preload_committed_object_pairs(
+                ((revision, path) for path in paths), label="historical projection fixture"
+            ),
+            [],
+        )
+
+        def contents(path):
+            data = CTL.committed_file_bytes(revision, path)
+            self.assertIsNotNone(data, (revision, path))
+            return data
+
+        context = {}
+        for key, directory in directories.items():
+            records = {}
+            for path in paths:
+                if Path(path).parent.as_posix() != directory or not path.endswith(".json"):
+                    continue
+                record = json.loads(contents(path), object_pairs_hook=CTL.reject_duplicate_json_keys)
+                self.assertEqual(record["id"], Path(path).stem)
+                self.assertNotIn(record["id"], records)
+                records[record["id"]] = {**record, "_path": path}
+            self.assertTrue(records, (revision, directory))
+            context[key] = records
+        context["proof_decls"] = CTL.parse_proof_registry_bytes(contents(proof_path), proof_path)
+        context["living_mind_work_registry"] = json.loads(
+            contents(registry_path), object_pairs_hook=CTL.reject_duplicate_json_keys
+        )
+        return context
+
     def test_formal_projection_is_identical_across_pinned_generated_only_descendants(self):
-        _errors, _warnings, context = CTL.validate_program(strict=True)
         parent = "2acbfb6ed14948de9670cae06eb9696210062ed1"
         head = "4448ea2a6e243a6a20df29faeb1475b03301a8eb"
         changed_paths = set(
@@ -9517,10 +9559,65 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             CTL.formal_frontier_source_snapshot_commit(parent),
         )
         with mock.patch.object(CTL, "validation_head", return_value=parent):
-            before = CTL.stable_json(CTL.living_mind_formal_frontier(context))
+            before = CTL.stable_json(
+                CTL.living_mind_formal_frontier(self.historical_projection_context(parent))
+            )
         with mock.patch.object(CTL, "validation_head", return_value=head):
-            after = CTL.stable_json(CTL.living_mind_formal_frontier(context))
+            after = CTL.stable_json(
+                CTL.living_mind_formal_frontier(self.historical_projection_context(head))
+            )
         self.assertEqual(before, after)
+
+    def test_historical_projection_fixture_rejects_later_packet_contamination(self):
+        revision = "2acbfb6ed14948de9670cae06eb9696210062ed1"
+        later_revision = "9cdc3e689ca4db564977983345015433fd361bb3"
+        packet_id = "OPS-DETACHED-FIXTURE-REPAIR"
+        packet_path = f"program/packets/{packet_id}.json"
+        historical = self.historical_projection_context(revision)
+        self.assertIsNone(CTL.committed_file_bytes(revision, packet_path))
+        later_bytes = CTL.committed_file_bytes(later_revision, packet_path)
+        self.assertIsNotNone(later_bytes)
+        contaminated = copy.deepcopy(historical)
+        contaminated["packets"][packet_id] = {**json.loads(later_bytes), "_path": packet_path}
+        with mock.patch.object(CTL, "validation_head", return_value=revision):
+            # This is the actual failure mechanism, not permission to ignore a
+            # missing authority in production or silently filter live records.
+            with self.assertRaisesRegex(KeyError, packet_path):
+                CTL.living_mind_formal_frontier(contaminated)
+            with mock.patch.object(
+                CTL, "validate_program", return_value=([], [], contaminated)
+            ) as live_validation, mock.patch.object(
+                CTL, "load_records", side_effect=AssertionError("read live records")
+            ):
+                restored = self.historical_projection_context(revision)
+                actual = CTL.living_mind_formal_frontier(restored)
+            live_validation.assert_not_called()
+            self.assertEqual(restored, historical)
+            self.assertNotIn(packet_id, restored["packets"])
+            self.assertEqual(actual, CTL.living_mind_formal_frontier(historical))
+        for key in ("claims", "packets", "events"):
+            paths = CTL.run_git(
+                "ls-tree", "--name-only", revision, f"program/{key}/"
+            ).splitlines()
+            self.assertEqual(
+                {row["_path"] for row in historical[key].values()},
+                {path for path in paths if path.endswith(".json")},
+            )
+            for row in historical[key].values():
+                self.assertEqual(
+                    CTL.clean_record(row),
+                    json.loads(CTL.committed_file_bytes(revision, row["_path"])),
+                )
+        self.assertEqual(
+            historical["proof_decls"],
+            CTL.parse_proof_registry_bytes(
+                CTL.committed_file_bytes(revision, "generated/registry.yaml"), "historical proof"
+            ),
+        )
+        self.assertEqual(
+            historical["living_mind_work_registry"],
+            json.loads(CTL.committed_file_bytes(revision, "program/living_mind/work_registry.json")),
+        )
 
     def durable_submission_fixture(self):
         errors, warnings, context = CTL.validate_program(strict=True)
