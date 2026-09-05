@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-05T19:03:54.375126Z",
+  "branch": "codex/nursery-target-neutral-cue-v1-20260905",
+  "commit": "a79c2d2f9ee5388f61c2a1344311325d086229b2",
+  "content_sha256": "754cc8989e248944300c67c06d3003c544128a757c3b34ad9e88d29b54720d1f",
+  "id": "20260905T190354Z-LM-CORE-RIG-handoff-754cc8989e24",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Independent source referee on exact new-folder bytes; no experiment until reviewed source is prepared on main and registered."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260905T185820Z-codex-retention-sensitivity-v12-author-fc053946",
+    "status": "complete",
+    "summary": "New target-neutral cue development source only. Protocol frozen before implementation, no training/RNG/assay. Six pure tests pass after a disclosed static-test false positive. Exact V1.4 carrier/NLMS reused, P5, four fixed banks, no target-dependent initialization, accuracy-gain gate. Source requires independent pre-run review before clean-main preparation and registered toy execution; no scientific/capability credit.",
+    "validation": [
+      "6 pure contract fixtures PASS; git diff --check PASS; failed static string detector and correction preserved in QUALIFICATION.md"
+    ]
+  },
+  "schema_version": 1
+}
