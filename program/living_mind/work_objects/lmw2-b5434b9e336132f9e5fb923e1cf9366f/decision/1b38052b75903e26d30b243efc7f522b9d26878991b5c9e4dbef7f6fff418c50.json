@@ -1,0 +1,76 @@
+{
+  "causal_inputs": [
+    "2f46ced3540ad63a3728154454823337ca0f7825558d66508f8733c303264f3f",
+    "2fc31f91a7fc6261f1a5e1305e104b8e28c2960db7c57c288684a41646315afd",
+    "ec0f3f3b03e4694cb1039a337aca9eda6c5b7bf9e7d7cafa43ac4df121c4cd49"
+  ],
+  "correction_edges": [],
+  "credit_effects": [],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "e0ce09863927425b9fb33bfaea0caf93cadaf09c97c3e87dc24c6a56c22fc078",
+    "role": "decision_maker",
+    "session_id": "20260905T070216Z-fresh-lm-core-evidence-adjudicator-45dbdbed"
+  },
+  "display_id": "LMENG_IL01_LIVENESS_INSTRUMENT_APERTURE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260905T064646Z-codex-retention-sensitivity-v12-author-9d7de544",
+      "20260905T065007Z-codex-retention-builder-v1-4-e4de8c29",
+      "20260905T065230Z-fresh-lm-core-software-referee-f87bfb76"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "9364e3f24bb072364fa5124dac288ce7cf334cc0",
+  "integration_tree": "dc56d4f8d25b63200a500b9a7af6ef5d42f034bf",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "Foundation.lean",
+      "docs/intake/INFINITE_LEARNING_2026-09-04",
+      "experiments/lm_core/formalization/il01_learning_liveness",
+      "experiments/lm_core/formalization/phase51_infinite_volume",
+      "experiments/lm_core/hypotheses/LMHYP-0039.json",
+      "experiments/lm_core/hypotheses/LMHYP-0040.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-431985795c7723aee9bfcd5638bef25f",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b5434b9e336132f9e5fb923e1cf9366f",
+      "experiments/lm_core/research_manifests/lmw2-b5434b9e336132f9e5fb923e1cf9366f.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-431985795c7723aee9bfcd5638bef25f",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-cde8c2cc8c0a75add921.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b5434b9e336132f9e5fb923e1cf9366f",
+      "program/packets/LM-CORE-RIG.json"
+    ]
+  },
+  "object_sha256": "1b38052b75903e26d30b243efc7f522b9d26878991b5c9e4dbef7f6fff418c50",
+  "object_type": "decision",
+  "prepublication_commit": "1e137e7a3c4b8d30ede435383b8f2b3c161bce43",
+  "prepublication_tree": "5f00c8a7cd9d13fd572ad3aaadce1cefb82b54ea",
+  "report": {
+    "bytes": 10080,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b5434b9e336132f9e5fb923e1cf9366f/decisions/IL01_PREPARATION_COMPLETE_2026-09-05.md",
+    "sha256": "5372533035407c65c099599dba45f62ede0000bc56152ec2b6dd7a4b28d0c969"
+  },
+  "review_sha256s": [
+    "2f46ced3540ad63a3728154454823337ca0f7825558d66508f8733c303264f3f"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-b5434b9e336132f9e5fb923e1cf9366f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2fc31f91a7fc6261f1a5e1305e104b8e28c2960db7c57c288684a41646315afd"
+}
