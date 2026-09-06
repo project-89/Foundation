@@ -1,0 +1,122 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "b1f7358cff7275538e03aa8bde82028364b9feeb3497783bf5987004a0f06fc6",
+    "role": "author",
+    "session_id": "20260906T000934Z-codex-retention-sensitivity-v12-author-36251a81"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "il01-exact-repaired-qualitative-liveness-qualification",
+      "max_rung": 0,
+      "statement": "Credit-false exact-source formal qualification: for each fixed deterministic GoodAt0 initial state under the unchanged Phase51 q=4 half-line marked thermal/observed CLR process, almost surely every finite prescribed curriculum prefix is eventually reached, with all six literal obligation groups and frozen boundary controls. Exact repaired owner only; actual all-owned namespace/ownership/transitive-axiom audit and literal types, ordinary pinned Lean and verified compiled-cache trust, not hermetic adversarial-host attestation. No deterministic deadline, expected time, uniform speed, arbitrary useful acquisition, retention, transfer, resource advantage, energy/device/runtime/architecture/capability/rung credit. Architecture unassigned. No NodeMeta, umbrella or formal-registry acceptance, no automatic LMHYP-0040 promotion. Execution success is not independent Review or Decision."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-il01-exact-repaired-source-qualification",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "99e0cd3fa4b9e0e1e1d465f2446d55547bcd2ad09a40bcf1addeb36cdef7c242",
+      "work_id": "lmw2-431985795c7723aee9bfcd5638bef25f",
+      "work_spec_sha256": "dac90bf1b2e0861fc9e0b51923ef4768988961b3d5acdd24a78c1e27134e96cc"
+    },
+    {
+      "decision_sha256": "da8001ec8c63fcfdabe53202131d8ff0906a4db912ac398ddd39ab5794a9cb7f",
+      "work_id": "lmw2-dc228d10fa9a8160ae0bf77f30be1c19",
+      "work_spec_sha256": "510cd480db7b108243459805079e19da9958f47f2d0109cd6000a50cd9e3b691"
+    }
+  ],
+  "display_id": "LMFORMAL_IL01_EXACT_REPAIRED_QUALIFICATION_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/lm_core/formalization/il01_proof_script_repair_v1/canonical/qualify_once.py",
+        "229267bdde3819a0ce731553620688c8a26ce5f51438f82ae02213b8e45bbcd3"
+      ],
+      "command_id": "QUALIFY_IL01_EXACT_SOURCE_V1",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "e25fe1bce90d1d49148cb8638e1eaae27af3c5ea6e9ba68b3a8d920067990403",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "809eb966298d30b4bb0ba771ad8608c5c879b754",
+  "prepublication_tree": "0bdc9758e5f7b32be23b6a2632b29ae6f57ab2ab",
+  "question": {
+    "protocol_evidence_id": "RSCH-cde8c2cc8c0a75add921:IL01_EXACT_REPAIRED_QUALIFICATION_V1",
+    "question_key": "FORMAL:IL01:EXACT_REPAIRED_SOURCE:QUALIFICATION_V1",
+    "statement": "Qualify exactly once after independently reviewed clean-main adoption the IL01 repaired owner SHA234537ab6687debca07fb0ea5c9af95b92b4857742d9f338615ee1dd454830d4, Foundation tree17a4ecd8648deaa00c7c1c916b251760838827e6. All six original literal obligation groups and strict all-owned auditor remain unchanged; the only repair is the prospectively frozen one-conjunct substitution. Use the new canonical/PROTOCOL.md and fourteen-input seal 229267bdde3819a0ce731553620688c8a26ce5f51438f82ae02213b8e45bbcd3. Require the runtime verified_copy_on_write cache record, absent owner products before a fresh focused build, the actual unchanged combined literal/all-owned audit with144ownedtheorems/required6/forbidden0, unchanged source/tracked state and pre/post product hashes, and full immutable logs. One command, two Lake calls, one Candidate, no retry. Every started Lake group is unconditionally terminated and verified quiescent before raw-log sealing, including exited leaders. The 16 MiB log limit is a polled failure threshold, not a strict disk-allocation cap; transient overshoot cannot pass. Coordinator must use researchctl run --timeout 1200 --max-output-mb 16 --min-free-gb 5; driver internal deadline1100seconds. Cache/worktree preparation precedes and is not included in the child timeout. No old check.sh, run_focused.py, validate_once.py or verify_once.py is invoked/imported. Preserve withdrawn authoring, every failed local check and FATAL, accepted synthetic-only instrument and successful local repair as distinct history. Require one independent software Review and distinct terminal Decision with empty credit effects. This is exact integrated/qualified evidence only, not a new registry node, hypothesis promotion or capability result; no IL02/IL03 or original Phase52-54 execution."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "Foundation.lean",
+      "experiments/lm_core/formalization/il01_frozen_source_validation_v2",
+      "experiments/lm_core/formalization/il01_learning_liveness",
+      "experiments/lm_core/formalization/il01_proof_script_repair_v1",
+      "experiments/lm_core/hypotheses/LMHYP-0040.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b1f7358cff7275538e03aa8bde820283",
+      "experiments/lm_core/research_manifests/lmw2-b1f7358cff7275538e03aa8bde820283.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-431985795c7723aee9bfcd5638bef25f",
+      "program/living_mind/work_objects/lmw2-dc228d10fa9a8160ae0bf77f30be1c19",
+      "program/packets/LM-CORE-RIG.json",
+      "program/research_backlog/RSCH-cde8c2cc8c0a75add921.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/il01_proof_script_repair_v1/canonical/output",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b1f7358cff7275538e03aa8bde820283"
+    ]
+  },
+  "work_id": "lmw2-b1f7358cff7275538e03aa8bde820283"
+}
