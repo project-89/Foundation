@@ -1,0 +1,62 @@
+{
+  "causal_inputs": [
+    "088cc5847b51652632a7dfa12bee3b129fa845cda3b1cada95a06244e493599a",
+    "c4280fe137b667028fd02f55366e3fc72bb6552b17dcb5d79fe8ab245e917f3b",
+    "e25fe1bce90d1d49148cb8638e1eaae27af3c5ea6e9ba68b3a8d920067990403"
+  ],
+  "correction_edges": [],
+  "credit_effects": [],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "62fc4d988520f91af1bed989978e4a852317455dfa015d70d15ee04bc94e6fa7",
+    "role": "decision_maker",
+    "session_id": "20260906T004345Z-fresh-lm-core-evidence-adjudicator-a7340e4f"
+  },
+  "display_id": "LMFORMAL_IL01_EXACT_REPAIRED_QUALIFICATION_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260906T000934Z-codex-retention-sensitivity-v12-author-36251a81",
+      "20260906T001357Z-codex-retention-builder-v1-4-ba8c51d7",
+      "20260906T002847Z-fresh-lm-core-software-referee-8a3d6de2"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "aef0079520c80c29ce2fa5d6f9b01b642785c6f0",
+  "integration_tree": "9eb7a596a8ec0b966db5306dad6e52d1d60969b1",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/SquareChainLearningLiveness.lean",
+      "experiments/lm_core/formalization/il01_proof_script_repair_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b1f7358cff7275538e03aa8bde820283"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/il01_proof_script_repair_v1/canonical/output",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b1f7358cff7275538e03aa8bde820283"
+    ]
+  },
+  "object_sha256": "906b639cbd4a669e38e6c4334e90f7a73e5d0b99b29029a299d1dd9840709719",
+  "object_type": "decision",
+  "prepublication_commit": "c09e747cee4d787bfad7817f0839ed3a0ae78a8b",
+  "prepublication_tree": "c162e5aaa2b4825dcc04bad04335179c2ab9da32",
+  "report": {
+    "bytes": 9267,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b1f7358cff7275538e03aa8bde820283/decisions/IL01_EXACT_REPAIRED_QUALIFICATION_DECISION_2026-09-06.md",
+    "sha256": "c847780d67b26a55611baba274752a2129a64fe14f446b3ede64155222ffc75c"
+  },
+  "review_sha256s": [
+    "088cc5847b51652632a7dfa12bee3b129fa845cda3b1cada95a06244e493599a"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-b1f7358cff7275538e03aa8bde820283",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e25fe1bce90d1d49148cb8638e1eaae27af3c5ea6e9ba68b3a8d920067990403"
+}
