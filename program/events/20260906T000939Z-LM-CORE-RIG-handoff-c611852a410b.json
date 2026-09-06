@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-06T00:09:39.826588Z",
+  "branch": "codex/register-de820283-d2f7a003",
+  "commit": "e64c29cccb3f3fa57b38e7cfc15eea347cd668bb",
+  "content_sha256": "c611852a410bd29940f6b5d510309810efa050b16835f8a332ef693aee6f06d1",
+  "id": "20260906T000939Z-LM-CORE-RIG-handoff-c611852a410b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-b1f7358cff7275538e03aa8bde820283"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260906T000934Z-codex-retention-sensitivity-v12-author-36251a81",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_IL01_EXACT_REPAIRED_QUALIFICATION_001 (lmw2-b1f7358cff7275538e03aa8bde820283).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
