@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "--run",
+    "experiments/lm_core/formalization/il01_proof_script_repair_v1/receipt/combined_audit.lean"
+  ],
+  "cleanup": {
+    "group_quiescent": true,
+    "leader_exit_code": 0
+  },
+  "cwd": "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260906T001250Z-de820283-qualify-il01-exact-sourc-32d3178a/worktree",
+  "exit_code": 0,
+  "finished_at": "2026-09-06T00:18:19.313914+00:00",
+  "label": "02_actual_literal_and_all_owned_audit",
+  "raw_bytes": 132,
+  "raw_sha256": "cc1fb44c33e74588474ed8d55bb99b1672bb26142f883a84ff3781cba86afb44",
+  "started_at": "2026-09-06T00:14:33.279920+00:00"
+}

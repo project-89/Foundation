@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "python3",
+    "-B",
+    "experiments/lm_core/formalization/il01_proof_script_repair_v1/canonical/qualify_once.py",
+    "229267bdde3819a0ce731553620688c8a26ce5f51438f82ae02213b8e45bbcd3"
+  ],
+  "authority_commit": "4ff4fc6352d4f3ae963b7082c059e54349dee665",
+  "authority_tree": "25407357e41149d7b5f13cd16f0c324349f0f27d",
+  "command_id": "QUALIFY_IL01_EXACT_SOURCE_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "cb1c9e20f8f1047d3762e1a228ed1f4e7d1a94f63947da5012150a7336119180",
+    "role": "producer",
+    "session_id": "20260906T001357Z-codex-retention-builder-v1-4-ba8c51d7"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1293,
+    "sha256": "d37e0b77c3efabf4367f7d313a8e4a222010d1c295aea86aa6326f84176e7bbe"
+  },
+  "work_id": "lmw2-b1f7358cff7275538e03aa8bde820283",
+  "work_spec_sha256": "e25fe1bce90d1d49148cb8638e1eaae27af3c5ea6e9ba68b3a8d920067990403"
+}

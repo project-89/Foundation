@@ -1,0 +1,98 @@
+{
+  "credit": false,
+  "finished_at": "2026-09-06T00:18:19.527162+00:00",
+  "forbidden": 0,
+  "fresh_owner_products": [
+    {
+      "bytes": 39487,
+      "path": ".lake/build/ir/Foundation/Rung0_Substrate/SquareChainLearningLiveness.c",
+      "sha256": "675f2ab3a5fe2c0b1b24b025c85a4750dc3c8d67bc77006dff9e6c78201084e8"
+    },
+    {
+      "bytes": 16,
+      "path": ".lake/build/ir/Foundation/Rung0_Substrate/SquareChainLearningLiveness.c.hash",
+      "sha256": "bc86b384e82636760cb6f1dfa46b9cd7f26f11ba0c4688ced43cea30389d89f6"
+    },
+    {
+      "bytes": 8893959,
+      "path": ".lake/build/ir/Foundation/Rung0_Substrate/SquareChainLearningLiveness.setup.json",
+      "sha256": "d0353fec93eba852d21d5603cb1adcc49311c98f1be3938188989ccfeb75c4c4"
+    },
+    {
+      "bytes": 216208,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.ilean",
+      "sha256": "f2743057a551e39bdc45799ff8f84a0c08069518e7f39c4f4a31ecff6c20318f"
+    },
+    {
+      "bytes": 16,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.ilean.hash",
+      "sha256": "b7b4b5b104c45d06c3ef27ddd96527bc8730c0845e404533bed81e0f1af6d0b4"
+    },
+    {
+      "bytes": 3854256,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.olean",
+      "sha256": "0be89f5f2a4125a2beb37da5ed5b4008e2a608a5769fc451a17c76a2f5f0da1d"
+    },
+    {
+      "bytes": 16,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.olean.hash",
+      "sha256": "b0a5949f5bc7dee1627b2d0a215ee08cb0ec6cb89b20ed9c06c9e576f118c502"
+    },
+    {
+      "bytes": 6874,
+      "path": ".lake/build/lib/lean/Foundation/Rung0_Substrate/SquareChainLearningLiveness.trace",
+      "sha256": "5a99b0fe7d551bdef369b9833807c139d45268f418c26399a73e037158b3e275"
+    }
+  ],
+  "input_seal_sha256": "229267bdde3819a0ce731553620688c8a26ce5f51438f82ae02213b8e45bbcd3",
+  "kind": "canonical_exact_source_qualification",
+  "owned_theorems": 144,
+  "owner_sha256": "234537ab6687debca07fb0ea5c9af95b92b4857742d9f338615ee1dd454830d4",
+  "required": 6,
+  "source_head": "4ff4fc6352d4f3ae963b7082c059e54349dee665",
+  "source_tree": "25407357e41149d7b5f13cd16f0c324349f0f27d",
+  "started_at": "2026-09-06T00:14:00.680552+00:00",
+  "status": "PASS",
+  "steps": [
+    {
+      "argv": [
+        "lake",
+        "--rehash",
+        "--no-cache",
+        "build",
+        "Foundation.Rung0_Substrate.SquareChainLearningLiveness"
+      ],
+      "cleanup": {
+        "group_quiescent": true,
+        "leader_exit_code": 0
+      },
+      "cwd": "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260906T001250Z-de820283-qualify-il01-exact-sourc-32d3178a/worktree",
+      "exit_code": 0,
+      "finished_at": "2026-09-06T00:14:33.224901+00:00",
+      "label": "01_fresh_owner_build",
+      "raw_bytes": 59209,
+      "raw_sha256": "b8ac9d1ed942af5aea683a444ff5182da82603f4905a3e1099c28da7894080c1",
+      "started_at": "2026-09-06T00:14:00.723984+00:00"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--run",
+        "experiments/lm_core/formalization/il01_proof_script_repair_v1/receipt/combined_audit.lean"
+      ],
+      "cleanup": {
+        "group_quiescent": true,
+        "leader_exit_code": 0
+      },
+      "cwd": "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260906T001250Z-de820283-qualify-il01-exact-sourc-32d3178a/worktree",
+      "exit_code": 0,
+      "finished_at": "2026-09-06T00:18:19.313914+00:00",
+      "label": "02_actual_literal_and_all_owned_audit",
+      "raw_bytes": 132,
+      "raw_sha256": "cc1fb44c33e74588474ed8d55bb99b1672bb26142f883a84ff3781cba86afb44",
+      "started_at": "2026-09-06T00:14:33.279920+00:00"
+    }
+  ]
+}
