@@ -1,0 +1,53 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "e088235617d7c35e08c721a5e6f0c6a5c443b6546ec05e5625ab53ca56dcf406",
+  "credit": false,
+  "domain_id": "formal_foundations",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P1",
+  "proposal_id": "RSCH-e088235617d7c35e08c7",
+  "risks": [
+    "A supplied linear map can make representation look like learning.",
+    "Ambiguous or noninjective successors require a declared prediction distribution or abstention rule.",
+    "Fixed temporal ports do not establish the broader hypothesis of generalization beyond supplied direction channels."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "memory_capacity",
+  "submitted_at": "2026-09-06T20:45:45.320615Z",
+  "submitted_by": {
+    "actor": "foundation-intake-author",
+    "commit": "52a6d53814af16d44254d5154589a188e9854e59",
+    "provider": "openai",
+    "tree": "e43c1d3e39f779cc64b5dd2103021640619380b1"
+  },
+  "success_criteria": [
+    "Construct previous/live timing and observation ports causally. Update from subsequently observed outcomes, not future evaluator truth, private task identifiers, desired write addresses or a supplied correct map at inference.",
+    "Inspect the registered teacher/student and successor-capacity lineages before preparing execution; reuse equivalent work and preserve failed/VOID histories. No new attempt is licensed by this serial planning label.",
+    "Prove a finite acquisition/convergence or prediction-error bound for one explicit deterministic or stochastic transition family, with exposure/coverage, cue separation, noise, gain and capacity assumptions stated. Freeze the training and held-out query distributions before outcomes.",
+    "Require no-learning, shuffled-transition and one-sided slot/port-swap controls with a nondegeneracy witness. Simultaneously swapping slots and ports is covariance, not a destructive null.",
+    "Serial gate SH-02: scope execution only after SH-01 has accepted mechanism evidence at the required tier. Bind the exact accepted learner and predecessor Decision in the future WorkSpec; an intake row or green command is insufficient.",
+    "Test fresh starts and held-out cue perturbations or declared recombinations separately from unobserved-edge discovery. No result may infer arbitrary novel-transition prediction merely from memorizing observed transitions.",
+    "Use ReciprocalTwoSlotSuccessorRepresentation only for representability: derive the useful map from the SH-01 update rather than reuse hT as a learning premise. Typed temporal ports may be fixed architecture; do not claim learned delay discovery or fixed-slot-free generalization from that fact."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/AddressedTransitionBank.lean",
+    "Foundation/Rung0_Substrate/ReciprocalTwoSlotSuccessorRepresentation.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/README.md",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json",
+    "experiments/lm_core/hypotheses/LMHYP-0004.json",
+    "experiments/lm_core/hypotheses/LMHYP-0005.json",
+    "program/research_backlog/RSCH-1a61f326538005b84e11.json",
+    "program/research_backlog/RSCH-aa2eff2226f0a9adcf98.json",
+    "program/research_backlog/RSCH-d52f196559117e4cef6f.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/formalization/substrate_hybrid/sh02"
+  ],
+  "summary": "Stage 2 of the user-directed Substrate-to-hybrid learning closure milestone, strictly after SH-01. Can lawful previous/current observations acquire the successor map instead of assuming it? This is a creditless formal/mechanism scoping question, not a runnable WorkSpec, scientific result or new attempt. The stage uses one concrete learner across the series; source reuse and the acceptance gate are recorded in docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json. Architecture assignment is explicitly unassigned.",
+  "title": "SH-02: Learn successor associations from causal observations",
+  "work_kind": "formal"
+}

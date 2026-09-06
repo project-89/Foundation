@@ -1,0 +1,54 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "0d90004543761188eea99a66164ceccc604dee55dfdfab0e3b970b46c6d03636",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P1",
+  "proposal_id": "RSCH-0d90004543761188eea9",
+  "risks": [
+    "A physical trace can persist without being selectively readable.",
+    "Capacity expansion can move failure into unreported time, state size or interference.",
+    "Protecting old answers can obstruct legitimate revision unless revised and protected cohorts are distinguished."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "continual_learning",
+  "submitted_at": "2026-09-06T20:45:46.347311Z",
+  "submitted_by": {
+    "actor": "foundation-intake-author",
+    "commit": "52a6d53814af16d44254d5154589a188e9854e59",
+    "provider": "openai",
+    "tree": "e43c1d3e39f779cc64b5dd2103021640619380b1"
+  },
+  "success_criteria": [
+    "Charge active substrate, bytes, cue/association count, effective/protected rank, update magnitude, latency and cumulative interference separately. A sum of per-step allowances is not uniform lifelong retention; saturation must produce a declared bounded behavior or abstention.",
+    "Derive noisy/nonorthogonal cue readability and readout-margin bounds for actual oscillator state and writes. A persistent correlation, supplied orthonormal bank or assumed TaskReadabilityBridge cannot substitute for the task-readability mechanism.",
+    "Establish A then restart then B on one lineage without restoring an older checkpoint, followed by selective revision from a permitted mismatch. State exactly what physical/persisted state survives restart and what transient state resets.",
+    "Instantiate the existing IL-03 competence contract for this learner: independent query/readout loss, acquisition improvement, all earlier unrevised task bounds, a changed relation, disjoint unchanged/transfer cohorts, and explicit failure/abstention scoring.",
+    "Keep geometric growth optional until a measured or proved capacity obstruction requires it. More nodes, coupling depth, NPD, power-law correlation or accumulated writes cannot count as learned competence by themselves.",
+    "Reuse existing Nursery, successor-capacity and metaplasticity lineages before preparing a run. Require no-write, carrier-reset, consequence-shuffled, unchanged-world and replay/lookup controls, with matched resource and selection budgets.",
+    "Serial gate SH-05: depend on accepted SH-04a and SH-04b, preserving the same learner identity. Basic readout and collateral-error checks are mandatory in SH-01 through SH-04; this stage strengthens them to continuing acquisition, persistence and selective revision."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/README.md",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json",
+    "experiments/lm_core/formalization/infinite_learning_successors/IL03_COMPETENCE_CONTRACT.md",
+    "experiments/lm_core/hypotheses/LMHYP-0009.json",
+    "experiments/lm_core/hypotheses/LMHYP-0010.json",
+    "experiments/lm_core/hypotheses/LMHYP-0013.json",
+    "program/research_backlog/RSCH-82a6dc4829ecbace9b59.json",
+    "program/research_backlog/RSCH-aa2eff2226f0a9adcf98.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/formalization/substrate_hybrid/sh05"
+  ],
+  "summary": "Stage 5 of the user-directed Substrate-to-hybrid learning closure milestone, strictly after SH-04. Does the learner accumulate selectively readable competence within finite capacity and interference budgets? This is a creditless formal/mechanism scoping question, not a runnable WorkSpec, scientific result or new attempt. The stage uses one concrete learner across the series; source reuse and the acceptance gate are recorded in docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json. Architecture assignment is explicitly unassigned.",
+  "title": "SH-05: Preserve readable competence through continued learning and revision",
+  "work_kind": "formal"
+}

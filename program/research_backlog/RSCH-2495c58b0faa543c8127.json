@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "2495c58b0faa543c81273402cd7e1c14c392670b19ffeb76173bc7330ba301e1",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P1",
+  "proposal_id": "RSCH-2495c58b0faa543c8127",
+  "risks": [
+    "A controller that changes its own transition law invalidates stationary learning assumptions.",
+    "A useful temporal learning signal may require information or compute forbidden by the intended online-local architecture.",
+    "One-step guarantees can fail on states produced by previous errors."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "temporal_credit",
+  "submitted_at": "2026-09-06T20:45:46.049197Z",
+  "submitted_by": {
+    "actor": "foundation-intake-author",
+    "commit": "52a6d53814af16d44254d5154589a188e9854e59",
+    "provider": "openai",
+    "tree": "e43c1d3e39f779cc64b5dd2103021640619380b1"
+  },
+  "success_criteria": [
+    "Keep sequence replay, composition, delayed reward learning and goal-directed planning separate. Planning/counterfactual search is not credited by a trajectory-following result. A failed delayed-credit gate remains visible even if sequence following succeeds.",
+    "SH-04a: compose the same learned transition/actuation law for a frozen finite horizon. Derive accumulated state error, failure probability, latency and resource bounds from per-hop guarantees that hold along the actual reached histories, not just the original training distribution.",
+    "SH-04a: distinguish a frozen transition law from co-adaptation. If learner/controller updates change the transition kernel, freeze epochs or prove an explicit drift/stability bound; fixed-kernel assumptions may not silently survive policy changes.",
+    "SH-04b: construct a forward causal eligibility state and permitted later learning signal. State every information dependency, truncation/approximation and memory cost; no reverse-time traversal or exact future adjoint may be renamed a local online rule.",
+    "SH-04b: discriminate correct-event credit from wrong-event, shuffled-consequence, passive-carry, no-write and one-step-only controls. Include BPTT as a diagnostic ceiling only, never as part of the claimed local learner. Freeze delay/horizon ladder and all arm-selection budgets before outcomes.",
+    "SH-04b: preserve NullBroadcast's exact scope: a global scalar multiplying the specified antisymmetric XY trace is null on symmetric trainable couplings. Derive an active signal for the chosen law and prove useful alignment, bias control or task improvement; nonzero alone is insufficient.",
+    "Serial gate SH-04: begin only after accepted SH-03. Keep two separately falsifiable subgates in order: SH-04a finite trajectory following, then SH-04b delayed-consequence credit. Success at a cannot stand in for b or unlock SH-05 as full SH-04 completion."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/NullBroadcast.lean",
+    "docs/OVERLAY_LEARNING_LAW_2026-07-10.md",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/README.md",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json",
+    "experiments/lm_core/hypotheses/LMHYP-0008.json",
+    "program/architecture/living_mind.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/formalization/substrate_hybrid/sh04"
+  ],
+  "summary": "Stage 4 of the user-directed Substrate-to-hybrid learning closure milestone, strictly after SH-03. Can learned transitions compose, and can later consequences improve the responsible earlier choices? This is a creditless formal/mechanism scoping question, not a runnable WorkSpec, scientific result or new attempt. The stage uses one concrete learner across the series; source reuse and the acceptance gate are recorded in docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json. Architecture assignment is explicitly unassigned.",
+  "title": "SH-04: Compose learned trajectories and establish delayed local credit",
+  "work_kind": "formal"
+}

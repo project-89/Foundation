@@ -1,0 +1,51 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "3ce5b756d4842db95880954652729abf1662b6c54ddeb2fa9cf18f06dec18137",
+  "credit": false,
+  "domain_id": "formal_foundations",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P0",
+  "proposal_id": "RSCH-3ce5b756d4842db95880",
+  "risks": [
+    "An apparently local rule can hide a global projection, supplied target location or decoder oracle.",
+    "Smaller nudges can amplify estimator error; finite execution must pay its actual error and latency.",
+    "The exact thermal loss gradient need not align with the desired protected correction."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "dynamical_systems",
+  "submitted_at": "2026-09-06T20:45:44.973417Z",
+  "submitted_by": {
+    "actor": "foundation-intake-author",
+    "commit": "52a6d53814af16d44254d5154589a188e9854e59",
+    "provider": "openai",
+    "tree": "e43c1d3e39f779cc64b5dd2103021640619380b1"
+  },
+  "success_criteria": [
+    "Before authoring, choose exact new source paths, literal theorem inventory, axiom audit, focused command, wall-clock/invocation/disk bounds and review contract. Reuse existing source without relabeling supplied premises as derived physics.",
+    "Construct the update from permitted observations. Identify any protected-direction computation, projection, target nudging or scalar calibration and prove that its information and write support obey the selected locality model; a globally supplied ideal correction is not an implementation.",
+    "For the selected centered-EP route, discharge or quantitatively bound the separate gradient-to-task alignment, finite nudge, settling, sampling, calibration, observation, projection and write residuals. Prove improvement only on a nonvacuous domain where the bound is smaller than the claimed progress margin. An exact derivative or an error decomposition alone cannot pass.",
+    "Freeze one finite learner, admissible initial states, task family, observation/readout maps, local information boundary, parameter partition, loss, update rule and bounded resource ledger. At least two distinguishable associations and a nonzero-error case must be expressible; performance is an output, not a constructor field.",
+    "Require a planted learnable case and zero-write, sign-reversed, target-shuffled and excessive-step controls, with the correct noise/finite-precision interpretation. A bounded counterexample or obstruction is a valuable terminal result but does not unlock SH-02 as a successful learner.",
+    "Separate reciprocal measurement epochs from directed actuation and parameter updates. Preserve the exact scheduler assumptions of the chosen gradient identity; do not apply reciprocal Gibbs EP to an out-of-energy drive.",
+    "Serial gate SH-01: first scoping target after the closed IL-01 qualification; no proof search, build, simulation or executable Work is authorized by this intake."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean",
+    "Foundation/Rung0_Substrate/EngineRuntimeBridge.lean",
+    "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/OscillatorLearningRealizationBridge.lean",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/README.md",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json",
+    "program/research_backlog/RSCH-e53b31c84a032833471a.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/formalization/substrate_hybrid/sh01"
+  ],
+  "summary": "Stage 1 of the user-directed Substrate-to-hybrid learning closure milestone, strictly after the completed IL-01 boundary. Does an implementable local update improve a specified task on one finite oscillator learner? This is a creditless formal/mechanism scoping question, not a runnable WorkSpec, scientific result or new attempt. The stage uses one concrete learner across the series; source reuse and the acceptance gate are recorded in docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json. Architecture assignment is explicitly unassigned.",
+  "title": "SH-01: Construct one local task-aligned substrate update",
+  "work_kind": "formal"
+}

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "kind": "creditless_serial_intake_registration",
+  "milestone_label": "SH",
+  "source_commit": "52a6d53814af16d44254d5154589a188e9854e59",
+  "source_tree": "e43c1d3e39f779cc64b5dd2103021640619380b1",
+  "branch": "codex/substrate-hybrid-roadmap-20260906",
+  "baseline_main": "547c46d8e7777822f5dff88f9a932fda40ac6f16",
+  "authority": {
+    "action_authorized": false,
+    "execution_authorized": false,
+    "credit": false,
+    "scheduler_enforced": false,
+    "adoption": "pending_normal_review"
+  },
+  "parent": {
+    "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/00_milestone.proposal.json",
+    "content_sha256": "de4515695421a79ca004883e728f6da8b8a16ecd71c586ccc742234314cb89e5",
+    "path": "program/research_backlog/RSCH-de4515695421a79ca004.json",
+    "proposal_id": "RSCH-de4515695421a79ca004",
+    "status": "queued_for_scoping"
+  },
+  "serial_entries": [
+    {
+      "label": "SH-01",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/01_local_task_aligned_update.proposal.json",
+      "content_sha256": "3ce5b756d4842db95880954652729abf1662b6c54ddeb2fa9cf18f06dec18137",
+      "path": "program/research_backlog/RSCH-3ce5b756d4842db95880.json",
+      "proposal_id": "RSCH-3ce5b756d4842db95880",
+      "status": "queued_for_scoping",
+      "depends_on": [],
+      "depends_on_labels": [],
+      "requires_parent_milestone": "RSCH-de4515695421a79ca004",
+      "requires_accepted_predecessor_evidence": true
+    },
+    {
+      "label": "SH-02",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/02_observed_successor_learning.proposal.json",
+      "content_sha256": "e088235617d7c35e08c721a5e6f0c6a5c443b6546ec05e5625ab53ca56dcf406",
+      "path": "program/research_backlog/RSCH-e088235617d7c35e08c7.json",
+      "proposal_id": "RSCH-e088235617d7c35e08c7",
+      "status": "queued_for_scoping",
+      "depends_on": [
+        "RSCH-3ce5b756d4842db95880"
+      ],
+      "depends_on_labels": [
+        "SH-01"
+      ],
+      "requires_parent_milestone": "RSCH-de4515695421a79ca004",
+      "requires_accepted_predecessor_evidence": true
+    },
+    {
+      "label": "SH-03",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/03_prediction_to_actuation.proposal.json",
+      "content_sha256": "b5eb1b01318225eb618e23590d72462500f79fc2f9d312798f2d6b34bf4e28f6",
+      "path": "program/research_backlog/RSCH-b5eb1b01318225eb618e.json",
+      "proposal_id": "RSCH-b5eb1b01318225eb618e",
+      "status": "queued_for_scoping",
+      "depends_on": [
+        "RSCH-e088235617d7c35e08c7"
+      ],
+      "depends_on_labels": [
+        "SH-02"
+      ],
+      "requires_parent_milestone": "RSCH-de4515695421a79ca004",
+      "requires_accepted_predecessor_evidence": true
+    },
+    {
+      "label": "SH-04",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/04_trajectory_and_delayed_credit.proposal.json",
+      "content_sha256": "2495c58b0faa543c81273402cd7e1c14c392670b19ffeb76173bc7330ba301e1",
+      "path": "program/research_backlog/RSCH-2495c58b0faa543c8127.json",
+      "proposal_id": "RSCH-2495c58b0faa543c8127",
+      "status": "queued_for_scoping",
+      "depends_on": [
+        "RSCH-b5eb1b01318225eb618e"
+      ],
+      "depends_on_labels": [
+        "SH-03"
+      ],
+      "requires_parent_milestone": "RSCH-de4515695421a79ca004",
+      "requires_accepted_predecessor_evidence": true
+    },
+    {
+      "label": "SH-05",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/05_readable_continual_memory.proposal.json",
+      "content_sha256": "0d90004543761188eea99a66164ceccc604dee55dfdfab0e3b970b46c6d03636",
+      "path": "program/research_backlog/RSCH-0d90004543761188eea9.json",
+      "proposal_id": "RSCH-0d90004543761188eea9",
+      "status": "queued_for_scoping",
+      "depends_on": [
+        "RSCH-2495c58b0faa543c8127"
+      ],
+      "depends_on_labels": [
+        "SH-04"
+      ],
+      "requires_parent_milestone": "RSCH-de4515695421a79ca004",
+      "requires_accepted_predecessor_evidence": true
+    },
+    {
+      "label": "SH-06",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/06_frozen_transformer_hybrid.proposal.json",
+      "content_sha256": "db97b5b066a944399817f3bc882639ef2086f7a8874722000344e4bcd390e0c2",
+      "path": "program/research_backlog/RSCH-db97b5b066a944399817.json",
+      "proposal_id": "RSCH-db97b5b066a944399817",
+      "status": "queued_for_scoping",
+      "depends_on": [
+        "RSCH-0d90004543761188eea9"
+      ],
+      "depends_on_labels": [
+        "SH-05"
+      ],
+      "requires_parent_milestone": "RSCH-de4515695421a79ca004",
+      "requires_accepted_predecessor_evidence": true
+    }
+  ],
+  "subgate_order": {
+    "SH-04": [
+      "SH-04a",
+      "SH-04b"
+    ]
+  },
+  "next_scoping": {
+    "label": "SH-01",
+    "proposal_id": "RSCH-3ce5b756d4842db95880"
+  },
+  "existing_intake_reuse": [
+    "RSCH-1a61f326538005b84e11",
+    "RSCH-1ecbdb8bf015b90ed77f",
+    "RSCH-82a6dc4829ecbace9b59",
+    "RSCH-aa2eff2226f0a9adcf98",
+    "RSCH-cde8c2cc8c0a75add921",
+    "RSCH-d52f196559117e4cef6f",
+    "RSCH-e53b31c84a032833471a"
+  ],
+  "registered_exactly_once": true,
+  "validation_at_registration": {
+    "intake_count": 67,
+    "intake_snapshot_sha256": "2dd8aed6dccb052685aeb450fb168051286a1e3e0fe60e6d5ada3efc4f47b45a"
+  },
+  "execution_boundary": "These dependencies are inert planning metadata. No WorkSpec, command, Candidate, Review, RunReceipt, Decision, hypothesis synthesis or capability edge is created. Future executable registration must bind the exact accepted predecessor evidence and native dependencies."
+}

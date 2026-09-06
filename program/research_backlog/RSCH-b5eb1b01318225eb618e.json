@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "b5eb1b01318225eb618e23590d72462500f79fc2f9d312798f2d6b34bf4e28f6",
+  "credit": false,
+  "domain_id": "formal_foundations",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P1",
+  "proposal_id": "RSCH-b5eb1b01318225eb618e",
+  "risks": [
+    "A bulk target overwrite can hide missing native steering.",
+    "Generic stability certificates can remain conditional on the very basin geometry that needs construction.",
+    "Prediction can be correct while the drive never reaches the target state."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "dynamical_systems",
+  "submitted_at": "2026-09-06T20:45:45.748158Z",
+  "submitted_by": {
+    "actor": "foundation-intake-author",
+    "commit": "52a6d53814af16d44254d5154589a188e9854e59",
+    "provider": "openai",
+    "tree": "e43c1d3e39f779cc64b5dd2103021640619380b1"
+  },
+  "success_criteria": [
+    "Choose explicit state labels and prove their meaning for the selected dynamics. If using basins, establish concrete roots/stability and the required invariant regions or controlled crossing conditions; neither a cluster label nor a sampled energy chord certifies a basin/barrier.",
+    "Construct a bounded non-oracular actuator that consumes the learned prediction and permitted state information, not private destination truth or a full-state target overwrite. Derive destination correctness or an explicit abstention/failure outcome.",
+    "Inspect prior steering vehicles and any accepted successor-commit Work before scoping a command. A correct prediction with no realizable destination is an explicit failure, not a routing PASS.",
+    "Instantiate selection margins, state/score perturbation bounds, actuation support, time and update/energy ledgers on the same learner. Supplied generic margin theorems alone do not establish the margin of this device or simulation.",
+    "Keep reciprocal learning and out-of-energy steering separate. Demonstrate drive-off identity and causal actuation, with sign reversal, symmetric/zero-drive, random target, no-actuation and bulk-actuation controls at matched resource and selection budgets.",
+    "Reuse the existing Physical Nursery transaction boundary for commit, failure, rollback/quarantine and protected readouts at the exact object. Barrier-to-rate results are prerequisites only if the selected finite vehicle needs them; no general Kramers or hardware program is an automatic dependency.",
+    "Serial gate SH-03: depend on accepted SH-02 learning evidence and the same SH-01 learner identity. This new formal composition scope reuses existing basin-label successor/commit intake RSCH-1ecbdb8bf015b90ed77f rather than authorizing its rerun."
+  ],
+  "suggested_read_paths": [
+    "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+    "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Foundation/Rung0_Substrate/StrongPLMBasin.lean",
+    "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/04b_basin_label_successor_commit.json",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/README.md",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json",
+    "experiments/lm_core/hypotheses/LMHYP-0007.json",
+    "program/research_backlog/RSCH-1ecbdb8bf015b90ed77f.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/formalization/substrate_hybrid/sh03"
+  ],
+  "summary": "Stage 3 of the user-directed Substrate-to-hybrid learning closure milestone, strictly after SH-02. Does a learned successor prediction cause the intended actual transition? This is a creditless formal/mechanism scoping question, not a runnable WorkSpec, scientific result or new attempt. The stage uses one concrete learner across the series; source reuse and the acceptance gate are recorded in docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json. Architecture assignment is explicitly unassigned.",
+  "title": "SH-03: Bind learned prediction to bounded physical actuation",
+  "work_kind": "formal"
+}
