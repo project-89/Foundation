@@ -1,0 +1,37 @@
+{
+  "title": "SH-03: Bind learned prediction to bounded physical actuation",
+  "summary": "Stage 3 of the user-directed Substrate-to-hybrid learning closure milestone, strictly after SH-02. Does a learned successor prediction cause the intended actual transition? This is a creditless formal/mechanism scoping question, not a runnable WorkSpec, scientific result or new attempt. The stage uses one concrete learner across the series; source reuse and the acceptance gate are recorded in docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json. Architecture assignment is explicitly unassigned.",
+  "domain_id": "formal_foundations",
+  "subdomain_id": "dynamical_systems",
+  "work_kind": "formal",
+  "priority": "P1",
+  "hypothesis_ids": [],
+  "success_criteria": [
+    "Serial gate SH-03: depend on accepted SH-02 learning evidence and the same SH-01 learner identity. This new formal composition scope reuses existing basin-label successor/commit intake RSCH-1ecbdb8bf015b90ed77f rather than authorizing its rerun.",
+    "Choose explicit state labels and prove their meaning for the selected dynamics. If using basins, establish concrete roots/stability and the required invariant regions or controlled crossing conditions; neither a cluster label nor a sampled energy chord certifies a basin/barrier.",
+    "Construct a bounded non-oracular actuator that consumes the learned prediction and permitted state information, not private destination truth or a full-state target overwrite. Derive destination correctness or an explicit abstention/failure outcome.",
+    "Instantiate selection margins, state/score perturbation bounds, actuation support, time and update/energy ledgers on the same learner. Supplied generic margin theorems alone do not establish the margin of this device or simulation.",
+    "Keep reciprocal learning and out-of-energy steering separate. Demonstrate drive-off identity and causal actuation, with sign reversal, symmetric/zero-drive, random target, no-actuation and bulk-actuation controls at matched resource and selection budgets.",
+    "Reuse the existing Physical Nursery transaction boundary for commit, failure, rollback/quarantine and protected readouts at the exact object. Barrier-to-rate results are prerequisites only if the selected finite vehicle needs them; no general Kramers or hardware program is an automatic dependency.",
+    "Inspect prior steering vehicles and any accepted successor-commit Work before scoping a command. A correct prediction with no realizable destination is an explicit failure, not a routing PASS."
+  ],
+  "risks": [
+    "Prediction can be correct while the drive never reaches the target state.",
+    "A bulk target overwrite can hide missing native steering.",
+    "Generic stability certificates can remain conditional on the very basin geometry that needs construction."
+  ],
+  "suggested_read_paths": [
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/README.md",
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json",
+    "Foundation/Rung0_Substrate/MarginStablePhysicalSelection.lean",
+    "Foundation/Rung0_Substrate/StrongPLMBasin.lean",
+    "Foundation/Rung0_Substrate/PhysicalNurseryGrowthRefinement.lean",
+    "Foundation/Rung0_Substrate/LangevinEstimatorRefinement.lean",
+    "docs/intake/SEQUENTIAL_CRITICAL_PHYSICAL_LEARNING_2026-08-20/04b_basin_label_successor_commit.json",
+    "program/research_backlog/RSCH-1ecbdb8bf015b90ed77f.json",
+    "experiments/lm_core/hypotheses/LMHYP-0007.json"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/formalization/substrate_hybrid/sh03"
+  ]
+}

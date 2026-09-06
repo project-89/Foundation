@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "kind": "creditless_serial_milestone_plan",
+  "milestone_label": "SH",
+  "title": "Substrate-to-hybrid learning closure",
+  "baseline_commit": "547c46d8e7777822f5dff88f9a932fda40ac6f16",
+  "architecture_assignment": "explicitly_unassigned",
+  "priority": "next_after_IL01_toward_IL03",
+  "predecessor": {
+    "label": "IL-01",
+    "work_id": "lmw2-b1f7358cff7275538e03aa8bde820283",
+    "decision_sha256": "906b639cbd4a669e38e6c4334e90f7a73e5d0b99b29029a299d1dd9840709719",
+    "accepted_scope": "Prescribed square-chain finite-prefix liveness; not arbitrary learned routing or retention."
+  },
+  "authority": {
+    "action_authorized": false,
+    "execution_authorized": false,
+    "credit": false,
+    "scheduler_enforced": false
+  },
+  "next_scoping_label": "SH-01",
+  "max_simultaneous_scientific_stages": 1,
+  "serial_order": [
+    "SH-01",
+    "SH-02",
+    "SH-03",
+    "SH-04",
+    "SH-05",
+    "SH-06"
+  ],
+  "stages": [
+    {
+      "label": "SH-01",
+      "title": "Construct one local task-aligned substrate update",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/01_local_task_aligned_update.proposal.json",
+      "depends_on": [],
+      "subgates": [],
+      "exit_criterion": "One instantiated local update with nonvacuous task improvement and explicit implementation-error/locality bounds.",
+      "reuse_intake_ids": [
+        "RSCH-e53b31c84a032833471a"
+      ]
+    },
+    {
+      "label": "SH-02",
+      "title": "Learn successor associations from causal observations",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/02_observed_successor_learning.proposal.json",
+      "depends_on": [
+        "SH-01"
+      ],
+      "subgates": [],
+      "exit_criterion": "The same learner acquires an observed successor relation with explicit finite prediction and capacity bounds.",
+      "reuse_intake_ids": [
+        "RSCH-1a61f326538005b84e11",
+        "RSCH-d52f196559117e4cef6f",
+        "RSCH-aa2eff2226f0a9adcf98"
+      ]
+    },
+    {
+      "label": "SH-03",
+      "title": "Bind learned prediction to bounded physical actuation",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/03_prediction_to_actuation.proposal.json",
+      "depends_on": [
+        "SH-02"
+      ],
+      "subgates": [],
+      "exit_criterion": "One learned successor is physically realized or fails closed, with a bounded and causally necessary actuator.",
+      "reuse_intake_ids": [
+        "RSCH-1ecbdb8bf015b90ed77f"
+      ]
+    },
+    {
+      "label": "SH-04",
+      "title": "Compose learned trajectories and establish delayed local credit",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/04_trajectory_and_delayed_credit.proposal.json",
+      "depends_on": [
+        "SH-03"
+      ],
+      "subgates": [
+        "SH-04a",
+        "SH-04b"
+      ],
+      "exit_criterion": "Both bounded multihop composition and causally correct delayed local credit on the same declared learner.",
+      "reuse_intake_ids": []
+    },
+    {
+      "label": "SH-05",
+      "title": "Preserve readable competence through continued learning and revision",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/05_readable_continual_memory.proposal.json",
+      "depends_on": [
+        "SH-04"
+      ],
+      "subgates": [],
+      "exit_criterion": "Readable acquisition, old-competence retention, restart persistence and selective revision under explicit finite budgets.",
+      "reuse_intake_ids": [
+        "RSCH-aa2eff2226f0a9adcf98",
+        "RSCH-82a6dc4829ecbace9b59",
+        "RSCH-cde8c2cc8c0a75add921"
+      ]
+    },
+    {
+      "label": "SH-06",
+      "title": "Refine the executable learner and close a bounded frozen-transformer hybrid",
+      "proposal_path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/06_frozen_transformer_hybrid.proposal.json",
+      "depends_on": [
+        "SH-05"
+      ],
+      "subgates": [],
+      "exit_criterion": "A bounded frozen-transformer hybrid with a validated causal substrate contribution; comparative advantage is separately reported.",
+      "reuse_intake_ids": []
+    }
+  ],
+  "advancement_rule": "Require accepted same-object evidence at the stage's required tier and bind exact predecessor Decisions/dependencies in future native WorkSpecs. Source inspection, intake registration and a green command do not satisfy an exit. Failed/VOID/infeasible results halt the positive route.",
+  "deferred_tracks": [
+    {
+      "label": "IL-02",
+      "reason": "Quantitative progress on the unchanged infinite square-chain law; not prerequisite to the selected finite hybrid learner."
+    },
+    {
+      "label": "original Phase52-54",
+      "reason": "Continuous realization, energetic ledger and physical device protocol retain their original identities and require separate scope."
+    }
+  ],
+  "registration_crosswalk": "REGISTRATION.json"
+}

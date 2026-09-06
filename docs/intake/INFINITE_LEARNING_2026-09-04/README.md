@@ -1,5 +1,18 @@
 # Infinite learning: a bounded continuation after Phase51
 
+## 2026-09-06 next-milestone routing
+
+The user-directed next priority is the finite
+[Substrate-to-hybrid learning closure](../SUBSTRATE_HYBRID_LEARNING_2026-09-06/README.md),
+with six serial gates SH-01 through SH-06 toward IL-03. Only SH-01 is next
+for scoping; registration does not authorize execution. The new roadmap
+binds the completed IL-01 exact-source qualification and preserves its
+prescribed-curriculum-only scope. IL-02 remains a separate deferred rate
+question, and original Phase52-54 retain their identities. The dated
+planning text below is preserved as history, not a current launch order.
+
+## Original 2026-09-04 planning record
+
 2026-09-04 UTC. Planning proposal, not a theorem, executable WorkSpec, or
 capability claim. Architecture assignment: explicitly unassigned; LEARNING-3
 and the existing Nursery acquisition/retention gates are later comparison
