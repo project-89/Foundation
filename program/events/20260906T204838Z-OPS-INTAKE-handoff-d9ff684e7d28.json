@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-06T20:48:38.470872Z",
+  "branch": "codex/substrate-hybrid-roadmap-20260906",
+  "commit": "a42fdf870bc0848ff765d4c2870def64f9bf586f",
+  "content_sha256": "d9ff684e7d2843cd57166cdb7b9c7238a552258e7a2f8eaa232a401c02cc0bcf",
+  "id": "20260906T204838Z-OPS-INTAKE-handoff-d9ff684e7d28",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Review/adopt codex/substrate-hybrid-roadmap-20260906 through the normal planning boundary, then scope SH-01 on one finite learner with exact local update, task/readout, residual budgets, source authority, controls and bounded execution contract. Do not run later stages or revive an existing attempt from this intake."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260906T203853Z-foundation-intake-author-d2fe4f4d",
+    "status": "complete",
+    "summary": "Roadmapped and registered the user-directed Substrate-to-hybrid learning closure as parent RSCH-de4515695421a79ca004 plus six serial creditless stage intakes. SH-01 RSCH-3ce5b756d4842db95880 is next for scoping; SH-04a and SH-04b remain distinct. Exact source proposals are at 52a6d53814af16d44254d5154589a188e9854e59 and native registrations/crosswalk at a42fdf87. The existing IL roadmap points to the series, original Phase52-54 and IL-02 are preserved, and all prior records and scientific sources are unchanged. Planning branch only: no main adoption, independent review, executable Work, proof search, experiment, retry or scientific credit.",
+    "validation": [
+      "researchctl intake check valid: 67 entries; seven committed proposal/native matches; six serial links and two SH-04 subgates checked; 27 local links resolve; foundationctl check --strict PASS; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
