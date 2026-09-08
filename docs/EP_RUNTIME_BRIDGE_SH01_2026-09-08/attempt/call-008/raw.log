@@ -1,0 +1,117 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:478:77: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Fintype.card { u // ↑u < t }
+in the target expression
+  ↑(Fintype.card ↑{u | ↑u < t}) / ↑(Fintype.card (Fin n)) = ↑t / ↑n
+
+n : ℕ
+inst✝ : NeZero n
+t : ℕ
+ht : t ≤ n
+e : { u // ↑u < t } ≃ Fin t :=
+  { toFun := fun u => ⟨↑↑u, ⋯⟩, invFun := fun u => ⟨⟨↑u, ⋯⟩, ⋯⟩, left_inv := ⋯, right_inv := ⋯ }
+hc : Fintype.card { u // ↑u < t } = t
+⊢ ↑(Fintype.card ↑{u | ↑u < t}) / ↑(Fintype.card (Fin n)) = ↑t / ↑n
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:495:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (∑ a_1, if resample a a_1 = true then 65536⁻¹ else 0).toReal = ↑(cutoff a).toNat / 65536
+but is expected to have type
+  (∑ a_1, if resample a a_1 = true then 65536⁻¹ else 0).toReal = ↑(cutoff a) / 65536
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:507:8: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  simp [̵F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵b̵o̵o̵l̵,̵ ̵s̵i̵g̵n̵,̵[̲s̲i̲g̲n̲,̲ lawMean, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:562:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp z
+in the target expression
+  2 * gibbsProbability z - 1 = (Real.exp (z / 2) - (Real.exp (z / 2))⁻¹) / (Real.exp (z / 2) + (Real.exp (z / 2))⁻¹)
+
+z : ℝ
+he : Real.exp z = Real.exp (z / 2) * Real.exp (z / 2)
+⊢ 2 * gibbsProbability z - 1 = (Real.exp (z / 2) - (Real.exp (z / 2))⁻¹) / (Real.exp (z / 2) + (Real.exp (z / 2))⁻¹)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:577:57: error: unsolved goals
+case false
+d : ℝ
+y plus : Bool
+⊢ -d +
+      (if y = true then (if plus = true then 1 else -1) * (1 / 2) else (if plus = true then 1 else -1) * (-1 / 2)) *
+        (1 / 2) =
+    -d + (if y = true then -if plus = true then 1 else -1 else if plus = true then 1 else -1) * (-1 / 4)
+
+case true
+d : ℝ
+y plus : Bool
+⊢ d +
+      (if y = true then (if plus = true then 1 else -1) * (1 / 2) else (if plus = true then 1 else -1) * (-1 / 2)) *
+        (1 / 2) =
+    d + (if y = true then if plus = true then 1 else -1 else -if plus = true then 1 else -1) * (1 / 4)
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:582:2: error: linarith failed to find a contradiction
+case h1
+d : ℝ
+c y plus : Bool
+he : (2 * d * sign c + sign plus / 2 * sign y) / 2 = sign c * (d + sign plus * sign (alignment c y) / 4)
+hs : sign c ^ 2 = 1
+a✝ :
+  sign c * (sign c * Real.tanh (d + sign plus * sign (alignment c y) / 4)) <
+    Real.tanh (d + sign plus * sign (alignment c y) / 4)
+⊢ False
+failed
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:629:18: error: linarith failed to find a contradiction
+case left
+k : ℤ
+hk : |k| ≤ 32768
+c y : Bool
+m p : Observations
+hm : |↑(total m) / 16384 - branchMean k c y false| ≤ 1 / 16
+hp : |↑(total p) / 16384 - branchMean k c y true| ≤ 1 / 16
+hm' : -(1 / 16) ≤ ↑(total m) / 16384 - branchMean k c y false ∧ ↑(total m) / 16384 - branchMean k c y false ≤ 1 / 16
+hp' : -(1 / 16) ≤ ↑(total p) / 16384 - branchMean k c y true ∧ ↑(total p) / 16384 - branchMean k c y true ≤ 1 / 16
+bm :
+  Real.tanh (decode k + (if alignment c y = true then -1 else 1) / 4) ≤ 513 / 16384 + branchMean k c y false ∧
+    branchMean k c y false ≤ 513 / 16384 + Real.tanh (decode k + (if alignment c y = true then -1 else 1) / 4)
+bp :
+  Real.tanh (decode k + (if alignment c y = true then 1 else -1) / 4) ≤ 513 / 16384 + branchMean k c y true ∧
+    branchMean k c y true ≤ 513 / 16384 + Real.tanh (decode k + (if alignment c y = true then 1 else -1) / 4)
+a✝ :
+  ↑(total m) / 16384 - ↑(total p) / 16384 -
+      (Real.tanh (decode k + -(sign (alignment c y) / 4)) - Real.tanh (decode k + sign (alignment c y) / 4)) <
+    -(3 / 16 + 1 / 8192)
+⊢ False
+failed
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:629:18: error: linarith failed to find a contradiction
+case right
+k : ℤ
+hk : |k| ≤ 32768
+c y : Bool
+m p : Observations
+hm : |↑(total m) / 16384 - branchMean k c y false| ≤ 1 / 16
+hp : |↑(total p) / 16384 - branchMean k c y true| ≤ 1 / 16
+hm' : -(1 / 16) ≤ ↑(total m) / 16384 - branchMean k c y false ∧ ↑(total m) / 16384 - branchMean k c y false ≤ 1 / 16
+hp' : -(1 / 16) ≤ ↑(total p) / 16384 - branchMean k c y true ∧ ↑(total p) / 16384 - branchMean k c y true ≤ 1 / 16
+bm :
+  Real.tanh (decode k + (if alignment c y = true then -1 else 1) / 4) ≤ 513 / 16384 + branchMean k c y false ∧
+    branchMean k c y false ≤ 513 / 16384 + Real.tanh (decode k + (if alignment c y = true then -1 else 1) / 4)
+bp :
+  Real.tanh (decode k + (if alignment c y = true then 1 else -1) / 4) ≤ 513 / 16384 + branchMean k c y true ∧
+    branchMean k c y true ≤ 513 / 16384 + Real.tanh (decode k + (if alignment c y = true then 1 else -1) / 4)
+a✝ :
+  3 / 16 + 1 / 8192 <
+    ↑(total m) / 16384 - ↑(total p) / 16384 -
+      (Real.tanh (decode k + -(sign (alignment c y) / 4)) - Real.tanh (decode k + sign (alignment c y) / 4))
+⊢ False
+failed

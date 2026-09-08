@@ -1,0 +1,32 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:981:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.map ?m.65 (PMF.toMeasure ?m.75)
+in the target expression
+  Measure.map (replay a true) (historyLaw 6).toMeasure = (trialLaw a 6).toMeasure
+
+a : ℤ
+j : Fin 16384
+⊢ Measure.map (replay a true) (historyLaw 6).toMeasure = (trialLaw a 6).toMeasure
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1010:65: error: unsolved goals
+S : Set (List Innovation) := {ws | ws.length = 6}
+hs : (historyLaw 6).toMeasure S = 1
+he : {w | ∀ (plus : Bool) (j : Fin 16384), (w plus j).length = 6} = Set.univ.pi fun x => Set.univ.pi fun x => S
+⊢ (Measure.pi fun x => Measure.pi fun x => (historyLaw 6).toMeasure)
+      ((Function.eval false ⁻¹' Set.univ.pi fun x => S) ∩ Function.eval true ⁻¹' Set.univ.pi fun x => S) =
+    1
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1020:43: warning: This simp argument is unused:
+  Measure.pi_pi
+
+Hint: Omit it from the simp argument list.
+  simp [rawBatchMeasure, rawBranchMeasure, M̵e̵a̵s̵u̵r̵e̵.̵p̵i̵_̵p̵i̵,̵ ̵hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1020:58: warning: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  simp [rawBatchMeasure, rawBranchMeasure, Measure.pi_pi,̵ ̵h̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

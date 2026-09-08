@@ -1,0 +1,23 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:195:11: error: Type mismatch
+  Real.tanh_eq_sinh_div_cosh
+has type
+  ∀ (x : ℝ), Real.tanh x = Real.sinh x / Real.cosh x
+but is expected to have type
+  Real.tanh y = (Real.sinh / Real.cosh) y
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:227:65: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ interior (Set.Icc (-(1 / 2)) (1 / 2))
+but is expected to have type
+  x ≤ 1 / 2 ∈ interior (And (-(1 / 2) ≤ x))
+in the application
+  interior_subset hx
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:238:51: error: linarith failed to find a contradiction
+case false
+d : ℝ
+hd : |d| ≤ 1 / 4
+hd' : -(1 / 4) ≤ d ∧ d ≤ 1 / 4
+h : (d + 1 / 4 - (d - 1 / 4)) / 2 ≤ Real.tanh (d + 1 / 4) - Real.tanh (d - 1 / 4)
+a✝ : Real.tanh (d + 1 / 4) - Real.tanh (d + -(1 / 4)) < 1 / 4
+⊢ False
+failed

@@ -1,0 +1,46 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1365:71: error: unsolved goals
+b : Bool
+⊢ ↑16384 * signZ b = 16384 * signZ b
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1442:2: error: `simp` made no progress
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1468:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.map (?m.23 ∘ ?m.30) ?m.14
+in the target expression
+  Measure.map (fun w => rawOutputs k c y (wordHistories w)) trainingMeasure = batchMeasure k c y
+
+k : ℤ
+c y : Bool
+⊢ Measure.map (fun w => rawOutputs k c y (wordHistories w)) trainingMeasure = batchMeasure k c y
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1517:2: error: linarith failed to find a contradiction
+k : State
+hk : Initial k
+i : Cell
+c tau : Bool
+w : TrainingWords
+hw : GoodTraining (k i) c (alignment (!tau) c) w
+h :
+  ∀ (c_1 : Bool),
+    (predictionRisk
+        (write k i (trainingObservations (k i) c (alignment (!tau) c) false (w false))
+          (trainingObservations (k i) c (alignment (!tau) c) true (w true)) i)
+        c_1 !tau) ≤
+      (predictionRisk (k i) c_1 !tau) - 1 / 2048
+e : Bool
+he :
+  1 -
+      predictionRisk
+        (write k i (trainingObservations (k i) c (alignment (!tau) c) false (w false))
+          (trainingObservations (k i) c (alignment (!tau) c) true (w true)) i)
+        e tau ≤
+    1 - predictionRisk (k i) e tau - 1 / 2048
+a✝ : predictionRisk (train k i c (alignment (!tau) c) w i) e tau < predictionRisk (k i) e tau + 1 / 2048
+⊢ False
+failed

@@ -1,0 +1,81 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1297:35: error: unexpected identifier; expected ':='
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1297:8: error(lean.unknownIdentifier): Unknown identifier `apply`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1297:8: error: invalid 'calc' step, left-hand side is
+  true : Bool
+but previous right-hand side is
+  ∏ j, innovationLaw (ws.get j) : ℝ≥0∞
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1296:86: error: unsolved goals
+ws : List Innovation
+he : List.ofFn ⁻¹' {ws} = {ws.get}
+⊢ ∏ j, innovationLaw.toMeasure {ws.get j} = ∏ j, innovationLaw (ws.get j)
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1280:71: error: unsolved goals
+case neg
+n : ℕ
+ws : List Innovation
+h : ¬ws.length = n
+⊢ (stepProductMeasure n) (List.ofFn ⁻¹' {ws}) = (historyLaw n) ws
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1343:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  List.replicate 6 (forcedWord s) ∈ (historyLaw 6).support
+but is expected to have type
+  (historyLaw 6) (List.replicate 6 (forcedWord s)) ≠ 0
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1349:2: error: failed to synthesize
+  PosMulStrictMono ℝ≥0∞
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1371:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  outputObservations ?c (rawOutputs k ?c ?y (extremeRaw ?c) ?plus)
+in the target expression
+  extremeRaw c ∈
+    {w |
+      total (outputObservations c (rawOutputs k c y w false)) = -16384 ∧
+        total (outputObservations c (rawOutputs k c y w true)) = 16384}
+
+k : ℤ
+hk : |k| ≤ 32768
+c y : Bool
+he : extremeRaw c = extremeRaw c
+⊢ extremeRaw c ∈
+    {w |
+      total (outputObservations c (rawOutputs k c y w false)) = -16384 ∧
+        total (outputObservations c (rawOutputs k c y w true)) = 16384}
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1385:29: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1380:105: error: unsolved goals
+w : RawBatch
+hw :
+  w ∈
+    {w |
+      total (outputObservations true (rawOutputs 32768 true true w false)) = -16384 ∧
+        total (outputObservations true (rawOutputs 32768 true true w true)) = 16384}
+⊢ (1 / 2 -
+        (32768 -
+            2 *
+              (↑(total (outputObservations true (rawOutputs 32768 true true w false))) -
+                ↑(total (outputObservations true (rawOutputs 32768 true true w true))))) /
+          131072) /
+      4 <
+    0
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1385:51: warning: This simp argument is unused:
+  hw.1
+
+Hint: Omit it from the simp argument list.
+  simp only [excessiveWrite, Function.update_same, hw.1̵,̵ ̵h̵w̵.̵2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1385:57: warning: This simp argument is unused:
+  hw.2
+
+Hint: Omit it from the simp argument list.
+  simp only [excessiveWrite, Function.update_same, hw.1,̵ ̵h̵w̵.̵2̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

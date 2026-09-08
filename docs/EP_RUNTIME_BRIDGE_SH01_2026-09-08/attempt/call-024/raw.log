@@ -1,0 +1,24 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:737:60: error: No goals to be solved
+Foundation.Rung0.BoundedLocalAssociationLearning.sh01_learning_probability (k : State) (hk : Initial k) (i : Cell)
+  (c : Bool) (tau : Cell → Bool) :
+  31 / 32 ≤
+    trainingMeasure
+      {w |
+        Physical (train k i c (alignment (tau i) c) w) ∧
+          (∀ (e : Bool),
+              predictionRisk (train k i c (alignment (tau i) c) w i) e (tau i) ≤
+                predictionRisk (k i) e (tau i) - 1 / 2048) ∧
+            (∀ (j : Cell), j ≠ i → train k i c (alignment (tau i) c) w j = k j) ∧
+              bankRisk (train k i c (alignment (tau i) c) w) tau ≤ bankRisk k tau - 1 / 4096}
+Foundation.Rung0.BoundedLocalAssociationLearning.shuffled_teacher_zero_mean_write (k : State) (i : Cell) (c y : Bool) :
+  ∫ (r : Bool × TrainingWords),
+      decode (train k i c (if r.1 = true then y else !y) r.2 i) -
+        decode (k i) ∂(PMF.uniformOfFintype Bool).toMeasure.prod trainingMeasure =
+    0
+Foundation.Rung0.BoundedLocalAssociationLearning.excessive_step_positive_mass_failure :
+  0 <
+    rawBatchMeasure
+      {w |
+        have m := outputObservations true (rawOutputs 32768 true true w false);
+        have p := outputObservations true (rawOutputs 32768 true true w true);
+        localCoupling (decode (excessiveWrite (fun x => 32768) 0 m p 0)) 1 2 < 0}

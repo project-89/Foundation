@@ -1,0 +1,96 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1078:2: error: unsolved goals
+case right
+tau : Cell → Bool
+⊢ 1 / 2 + (if alignment (tau 0) true = true then 1 else -1) * (-1 / 512) +
+          (if alignment (tau 0) false = true then 1 else -1) * (-1 / 512) +
+        (if alignment (tau 1) true = true then 1 else -1) * (-1 / 512) +
+      (if alignment (tau 1) false = true then 1 else -1) * (-1 / 512) =
+    1 / 2
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1079:6: warning: This simp argument is unused:
+  alignment_sign
+
+Hint: Omit it from the simp argument list.
+  simp only [bankRisk, zero_predictionRisk, Fin.sum_univ_succ, Fintype.sum_bool, a̵l̵i̵g̵n̵m̵e̵n̵t̵_̵s̵i̵g̵n̵,̵ ̵sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1089:86: error: unsolved goals
+k : State
+hk : Physical k
+⊢ ↑⟨0, ⋯⟩ * 10 + ↑⟨1 / 8 + decode (k 0) * (1 / 4), ⋯⟩ * 2 + ↑⟨1 / 8 + decode (k 0) * (-1 / 4), ⋯⟩ * 2 +
+        ↑⟨1 / 8 + decode (k 1) * (1 / 4), ⋯⟩ * 2 +
+      ↑⟨1 / 8 + decode (k 1) * (-1 / 4), ⋯⟩ * 2 =
+    1
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1094:55: error: Application type mismatch: The argument
+  v
+has type
+  Fin ?m.1
+but is expected to have type
+  Cell × Fin 3
+in the application
+  primitiveCoupling k hk v
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1095:57: error: unsolved goals
+k : State
+hk : Physical k
+c s : Cell → Bool
+⊢ 0 = -(decode (k 1) * sign (c 1) * sign (s 1)) - decode (k 0) * sign (c 0) * sign (s 0)
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1096:24: warning: This simp argument is unused:
+  sixPhases
+
+Hint: Omit it from the simp argument list.
+  simp [kuramotoEnergy, s̵i̵x̵P̵h̵a̵s̵e̵s̵,̵ ̵primitiveCoupling, Fintype.sum_prod_type, Fin.sum_univ_succ, localCoupling,
+  ̲  ̲ ̲ ̲cellPhase, cos_phase_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1096:54: warning: This simp argument is unused:
+  Fintype.sum_prod_type
+
+Hint: Omit it from the simp argument list.
+  simp [kuramotoEnergy, sixPhases, primitiveCoupling, F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵p̵r̵o̵d̵_̵t̵y̵p̵e̵,̵Fin.sum_univ_succ, localCoupling, cellPhase,
+  ̲  ̲ ̲ ̲cos_phase_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1097:38: warning: This simp argument is unused:
+  cellPhase
+
+Hint: Omit it from the simp argument list.
+  simp [kuramotoEnergy, sixPhases, primitiveCoupling, Fintype.sum_prod_type,
+  ̵  ̵ ̵ ̵Fin.sum_univ_succ,
+  ̲  ̲ ̲ ̲localCoupling, ce̵l̵l̵P̵h̵a̵s̵e̵,̵ ̵c̵os_phase_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1097:49: warning: This simp argument is unused:
+  cos_phase_sub
+
+Hint: Omit it from the simp argument list.
+  simp [kuramotoEnergy, sixPhases, primitiveCoupling, Fintype.sum_prod_type,
+  ̵  ̵ ̵ ̵Fin.sum_univ_succ,
+  ̲  ̲ ̲ ̲localCoupling, cellPhase,̵ ̵c̵o̵s̵_̵p̵h̵a̵s̵e̵_̵s̵u̵b̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

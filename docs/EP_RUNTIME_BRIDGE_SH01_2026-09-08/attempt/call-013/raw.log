@@ -1,0 +1,15 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:838:15: error(lean.unknownIdentifier): Unknown constant `ENNReal.toReal_eq_toReal`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:839:8: error: No goals to be solved
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:940:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  PMF.bind ?p (?q ∘ ?f)
+in the target expression
+  ((historyLaw n).bind fun a_1 => stepLaw a (replay a true a_1)) = trialLaw a (n + 1)
+
+case succ
+a : ℤ
+n : ℕ
+ih : PMF.map (replay a true) (historyLaw n) = trialLaw a n
+⊢ ((historyLaw n).bind fun a_1 => stepLaw a (replay a true a_1)) = trialLaw a (n + 1)

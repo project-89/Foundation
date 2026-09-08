@@ -1,0 +1,41 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:467:71: error: expected token
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:481:8: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:506:8: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  simp [̵F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵b̵o̵o̵l̵,̵ ̵s̵i̵g̵n̵,̵[̲s̲i̲g̲n̲,̲ lawMean, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:526:4: error: Type mismatch
+  PMF.map_const
+has type
+  ∀ (p : PMF ?m.49) (b : ?m.50), PMF.map (Function.const ?m.49 b) p = PMF.pure b
+but is expected to have type
+  PMF.map (fun x => s) (PMF.uniformOfFintype (Fin 65536)) = PMF.pure s
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:529:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((resampleLaw a) true).toReal
+in the target expression
+  ((PMF.uniformOfFintype Bool) false).toReal *
+        ((PMF.map (fun u => resample a u) (PMF.uniformOfFintype (Fin 65536))) true).toReal +
+      ((PMF.uniformOfFintype Bool) true).toReal * ((PMF.pure s) true).toReal =
+    (if s = true then 1 else 0) / 2 + samplerProbability a / 2
+
+a : ℤ
+ha : |a| ≤ 65536
+s : Bool
+hm : PMF.map (fun x => s) (PMF.uniformOfFintype (Fin 65536)) = PMF.pure s
+⊢ ((PMF.uniformOfFintype Bool) false).toReal *
+        ((PMF.map (fun u => resample a u) (PMF.uniformOfFintype (Fin 65536))) true).toReal +
+      ((PMF.uniformOfFintype Bool) true).toReal * ((PMF.pure s) true).toReal =
+    (if s = true then 1 else 0) / 2 + samplerProbability a / 2
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:541:2: error: linarith failed to find a contradiction
+case h1
+a : ℤ
+ha : |a| ≤ 65536
+p : PMF Bool
+a✝ :
+  2 * ((p false).toReal * (samplerProbability a / 2) + (p true).toReal * (1 / 2 + samplerProbability a / 2)) - 1 <
+    (2 * (p true).toReal - 1) / 2 + (2 * samplerProbability a - 1) / 2
+⊢ False
+failed

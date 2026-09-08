@@ -1,0 +1,89 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:816:92: error: unsolved goals
+k : ℤ
+c y plus : Bool
+S : Set (Fin 16384 → Bool) := {w | 1 / 16 ≤ |sampleMean (fun s => sign (alignment c s)) w - branchMean k c y plus|}
+hm : MeasurePreserving (Function.eval plus) (Measure.pi fun plus => branchMeasure k c y plus) (branchMeasure k c y plus)
+⊢ (batchMeasure k c y) (Function.eval plus ⁻¹' S) =
+    (Measure.pi fun plus => branchMeasure k c y plus) (Function.eval plus ⁻¹' S)
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:836:18: error: unsolved goals
+k : ℤ
+c y : Bool
+G : Set OutputBatch := {w | GoodBatch k c y w}
+μ : Measure OutputBatch := batchMeasure k c y
+he :
+  Gᶜ =
+    {w | 1 / 16 ≤ |sampleMean (fun s => sign (alignment c s)) (w false) - branchMean k c y false|} ∪
+      {w | 1 / 16 ≤ |sampleMean (fun s => sign (alignment c s)) (w true) - branchMean k c y true|}
+⊢ 64⁻¹ + 64⁻¹ = 32⁻¹
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:843:35: error: unsolved goals
+k : ℤ
+c y : Bool
+G : Set OutputBatch := {w | GoodBatch k c y w}
+μ : Measure OutputBatch := batchMeasure k c y
+hbad : μ Gᶜ ≤ 1 / 32
+hsum : μ G + μ Gᶜ = 1
+hs : (μ G).toReal + (μ Gᶜ).toReal = 1
+hb : (μ Gᶜ).toReal ≤ 1 / 32
+⊢ ¬31 / 32 = ∞
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:882:4: error: linarith failed to find a contradiction
+case «0»
+k l : State
+tau : Cell → Bool
+hi :
+  ∀ (c : Bool),
+    predictionRisk (l ((fun i => i) ⟨0, ⋯⟩)) c (tau ((fun i => i) ⟨0, ⋯⟩)) ≤
+      predictionRisk (k ((fun i => i) ⟨0, ⋯⟩)) c (tau ((fun i => i) ⟨0, ⋯⟩)) - 1 / 2048
+hj : ∀ (j : Cell), j ≠ (fun i => i) ⟨0, ⋯⟩ → l j = k j
+ht :
+  predictionRisk (l ((fun i => i) ⟨0, ⋯⟩)) true (tau ((fun i => i) ⟨0, ⋯⟩)) ≤
+    predictionRisk (k ((fun i => i) ⟨0, ⋯⟩)) true (tau ((fun i => i) ⟨0, ⋯⟩)) - 1 / 2048
+hf :
+  predictionRisk (l ((fun i => i) ⟨0, ⋯⟩)) false (tau ((fun i => i) ⟨0, ⋯⟩)) ≤
+    predictionRisk (k ((fun i => i) ⟨0, ⋯⟩)) false (tau ((fun i => i) ⟨0, ⋯⟩)) - 1 / 2048
+ho : l 1 = k 1
+a✝ :
+  (predictionRisk (k 0) true (tau 0) + predictionRisk (k 0) false (tau 0) +
+          (predictionRisk (k 1) true (tau 1) + predictionRisk (k 1) false (tau 1))) /
+        4 -
+      1 / 4096 <
+    (predictionRisk (l 0) true (tau 0) + predictionRisk (l 0) false (tau 0) +
+        (predictionRisk (l 1) true (tau 1) + predictionRisk (l 1) false (tau 1))) /
+      4
+⊢ False
+failed
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:886:4: error: linarith failed to find a contradiction
+case «1»
+k l : State
+tau : Cell → Bool
+hi :
+  ∀ (c : Bool),
+    predictionRisk (l ((fun i => i) ⟨1, ⋯⟩)) c (tau ((fun i => i) ⟨1, ⋯⟩)) ≤
+      predictionRisk (k ((fun i => i) ⟨1, ⋯⟩)) c (tau ((fun i => i) ⟨1, ⋯⟩)) - 1 / 2048
+hj : ∀ (j : Cell), j ≠ (fun i => i) ⟨1, ⋯⟩ → l j = k j
+ht :
+  predictionRisk (l ((fun i => i) ⟨1, ⋯⟩)) true (tau ((fun i => i) ⟨1, ⋯⟩)) ≤
+    predictionRisk (k ((fun i => i) ⟨1, ⋯⟩)) true (tau ((fun i => i) ⟨1, ⋯⟩)) - 1 / 2048
+hf :
+  predictionRisk (l ((fun i => i) ⟨1, ⋯⟩)) false (tau ((fun i => i) ⟨1, ⋯⟩)) ≤
+    predictionRisk (k ((fun i => i) ⟨1, ⋯⟩)) false (tau ((fun i => i) ⟨1, ⋯⟩)) - 1 / 2048
+ho : l 0 = k 0
+a✝ :
+  (predictionRisk (k 0) true (tau 0) + predictionRisk (k 0) false (tau 0) +
+          (predictionRisk (k 1) true (tau 1) + predictionRisk (k 1) false (tau 1))) /
+        4 -
+      1 / 4096 <
+    (predictionRisk (k 0) true (tau 0) + predictionRisk (k 0) false (tau 0) +
+        (predictionRisk (l 1) true (tau 1) + predictionRisk (l 1) false (tau 1))) /
+      4
+⊢ False
+failed
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:880:62: warning: This simp argument is unused:
+  ho
+
+Hint: Omit it from the simp argument list.
+  simp only [bankRisk, Fin.sum_univ_succ, Fintype.sum_bool,̵ ̵h̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

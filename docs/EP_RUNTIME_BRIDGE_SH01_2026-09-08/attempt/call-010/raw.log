@@ -1,0 +1,32 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:662:4: error: Type mismatch
+  Eq.symm
+    (integral_map (Measurable.aemeasurable hm.measurable) (Measurable.aestronglyMeasurable (measurable_of_finite X)))
+has type
+  ∫ (x : Fin n → Ω), X (Function.eval j x) ∂?m.84 = ∫ (y : Ω), X y ∂Measure.map (Function.eval j) ?m.84
+but is expected to have type
+  (∫ (w : Fin n → Ω), X (w j) ∂Measure.pi fun x => Measure.map (Function.eval j) (Measure.pi fun x => μ)) =
+    ∫ (x : Ω), X x ∂Measure.map (Function.eval j) (Measure.pi fun x => μ)
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:677:14: error: typeclass instance problem is stuck
+  IsProbabilityMeasure ?m.122
+
+Note: Lean will not try to resolve this typeclass instance problem because the third type argument to `IsProbabilityMeasure` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:684:4: error: Type mismatch: After simplification, term
+  variance_sum_pi fun x => hmem
+ has type
+  Var[∑ i, fun ω => X (ω i); Measure.pi fun x => μ] = ∑ i, Var[X; μ]
+but is expected to have type
+  Var[fun w => ∑ j, X (w j); Measure.pi fun x => μ] = ∑ x, Var[X; μ]
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:716:23: error: unsolved goals
+case e'_4
+k : ℤ
+c y plus : Bool
+h :
+  (Measure.pi fun x => (trialLaw (trainingArgument k c y plus) 6).toMeasure)
+      {w |
+        1 / 16 ≤
+          |sampleMean (fun s => sign (alignment c s)) w -
+              ∫ (s : Bool), sign (alignment c s) ∂(trialLaw (trainingArgument k c y plus) 6).toMeasure|} ≤
+    ENNReal.ofReal (1 / 64)
+⊢ 64⁻¹ = ENNReal.ofReal (1 / 64)

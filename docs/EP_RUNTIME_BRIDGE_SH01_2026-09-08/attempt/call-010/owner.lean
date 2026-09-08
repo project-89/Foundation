@@ -1,0 +1,724 @@
+/-
+SH-01: one bounded local two-cell association learner.
+
+Branch-local, unreviewed formal candidate. No NodeMeta or capability promotion.
+The full finite-sample learning headline remains an obligation until proved;
+intermediate lemmas do not constitute its acceptance. No supplied-success field.
+-/
+import Mathlib
+import Foundation.Rung0_Substrate.Primitives
+import Foundation.Rung0_Substrate.Kuramoto
+import Foundation.Rung0_Substrate.FiniteTempEP
+
+namespace Foundation.Rung0.BoundedLocalAssociationLearning
+
+open Finset
+noncomputable section
+
+abbrev Cell := Fin 2
+abbrev State := Cell → ℤ
+abbrev Observations := Fin 16384 → Bool
+
+def signZ (b : Bool) : ℤ := if b then 1 else -1
+def sign (b : Bool) : ℝ := if b then 1 else -1
+def phase (b : Bool) : ℝ := if b then 0 else Real.pi
+def decode (k : ℤ) : ℝ := (k : ℝ) / 131072
+def Initial (k : State) : Prop := ∀ i, |k i| ≤ 32768
+def Physical (k : State) : Prop := ∀ i, |k i| ≤ 65536
+
+@[simp] theorem signZ_cast (b : Bool) : (signZ b : ℝ) = sign b := by
+  cases b <;> norm_num [signZ, sign]
+@[simp] theorem abs_signZ (b : Bool) : |signZ b| = 1 := by
+  cases b <;> norm_num [signZ]
+@[simp] theorem abs_sign (b : Bool) : |sign b| = 1 := by
+  cases b <;> norm_num [sign]
+@[simp] theorem sign_sq (b : Bool) : sign b ^ 2 = 1 := by
+  cases b <;> norm_num [sign]
+@[simp] theorem sign_not (b : Bool) : sign (!b) = - sign b := by
+  cases b <;> norm_num [sign]
+
+theorem cos_phase_sub (b c : Bool) :
+    Real.cos (phase b - phase c) = sign b * sign c := by
+  cases b <;> cases c <;> simp [phase, sign, Real.cos_neg]
+
+def oscillator (b : Bool) : Oscillator := ⟨(phase b : Real.Angle), 1⟩
+
+def localCoupling (d : ℝ) (p q : Fin 3) : ℝ :=
+  if (p = 0 ∧ q = 2) ∨ (p = 2 ∧ q = 0) then (1/2 + d)/4
+  else if (p = 1 ∧ q = 2) ∨ (p = 2 ∧ q = 1) then (1/2 - d)/4
+  else 0
+
+theorem localCoupling_symmetric (d : ℝ) (p q : Fin 3) :
+    localCoupling d p q = localCoupling d q p := by
+  fin_cases p <;> fin_cases q <;> simp [localCoupling]
+
+theorem localCoupling_nonneg (d : ℝ) (hd : |d| ≤ 1/2) (p q : Fin 3) :
+    0 ≤ localCoupling d p q := by
+  have h := abs_le.mp hd
+  unfold localCoupling
+  split_ifs <;> linarith
+
+theorem localCoupling_mass (d : ℝ) :
+    ∑ p : Fin 3, ∑ q : Fin 3, localCoupling d p q = 1/2 := by
+  simp [Fin.sum_univ_succ, localCoupling]
+  ring
+
+def cellPhase (c s : Bool) (p : Fin 3) : ℝ :=
+  if p = 0 then phase c else if p = 1 then phase (!c) else phase s
+
+def localPhases (c s : Bool) : EuclideanSpace ℝ (Fin 3) :=
+  WithLp.toLp 2 (cellPhase c s)
+
+theorem local_energy (d : ℝ) (c s : Bool) :
+    kuramotoEnergy (localCoupling d) (localPhases c s) = -d * sign c * sign s := by
+  simp [kuramotoEnergy, localPhases, cellPhase, localCoupling, Fin.sum_univ_succ,
+    cos_phase_sub]
+  ring
+
+theorem decode_bound (k : ℤ) (hk : |k| ≤ 65536) : |decode k| ≤ 1/2 := by
+  have h : |(k : ℝ)| ≤ 65536 := by exact_mod_cast hk
+  calc |decode k| = |(k : ℝ)| / 131072 := by simp [decode, abs_div]
+    _ ≤ 65536/131072 := div_le_div_of_nonneg_right h (by norm_num)
+    _ = 1/2 := by norm_num
+
+theorem decode_initial_bound (k : ℤ) (hk : |k| ≤ 32768) : |decode k| ≤ 1/4 := by
+  have h : |(k : ℝ)| ≤ 32768 := by exact_mod_cast hk
+  calc |decode k| = |(k : ℝ)| / 131072 := by simp [decode, abs_div]
+    _ ≤ 32768/131072 := div_le_div_of_nonneg_right h (by norm_num)
+    _ = 1/4 := by norm_num
+
+def primitiveCoupling (k : State) (hk : Physical k) : Coupling (Cell × Fin 3) :=
+  fun v w => if v.1 = w.1 then
+    ⟨localCoupling (decode (k v.1)) v.2 w.2,
+      localCoupling_nonneg _ (decode_bound _ (hk v.1)) _ _⟩ else 0
+
+theorem primitiveCoupling_reciprocal (k : State) (hk : Physical k)
+    (v w : Cell × Fin 3) : primitiveCoupling k hk v w = primitiveCoupling k hk w v := by
+  apply Subtype.ext
+  rcases v with ⟨i, p⟩
+  rcases w with ⟨j, q⟩
+  by_cases h : i = j
+  · subst j
+    simpa only [primitiveCoupling, ↓reduceIte] using localCoupling_symmetric (decode (k i)) p q
+  · simp [primitiveCoupling, h, Ne.symm h]
+
+theorem primitiveCoupling_cross_cell (k : State) (hk : Physical k)
+    (v w : Cell × Fin 3) (h : v.1 ≠ w.1) : primitiveCoupling k hk v w = 0 := by
+  simp [primitiveCoupling, h]
+
+def total (o : Observations) : ℤ := ∑ j, signZ (o j)
+
+theorem sign_sum_bound {n : ℕ} (o : Fin n → Bool) : |∑ j, signZ (o j)| ≤ (n : ℤ) := by
+  have hl : ∑ j : Fin n, (-1 : ℤ) ≤ ∑ j : Fin n, signZ (o j) := by
+    apply Finset.sum_le_sum
+    intro j _
+    have := (abs_le.mp (le_of_eq (abs_signZ (o j)))).1
+    exact this
+  have hu : ∑ j : Fin n, signZ (o j) ≤ ∑ j : Fin n, (1 : ℤ) := by
+    apply Finset.sum_le_sum
+    intro j _
+    exact (abs_le.mp (le_of_eq (abs_signZ (o j)))).2
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    mul_neg_one, mul_one] at hl hu
+  exact abs_le.mpr ⟨hl, hu⟩
+
+theorem total_bound (o : Observations) : |total o| ≤ 16384 := sign_sum_bound o
+
+def contrast (m p : Observations) : ℝ := (total m : ℝ)/16384 - (total p : ℝ)/16384
+def write (k : State) (i : Cell) (m p : Observations) : State :=
+  Function.update k i (k i - (total m - total p))
+
+@[simp] theorem write_selected (k : State) (i : Cell) (m p : Observations) :
+    write k i m p i = k i - (total m - total p) := by simp [write]
+
+theorem write_other (k : State) (i j : Cell) (m p : Observations) (h : j ≠ i) :
+    write k i m p j = k j := by simp [write, h]
+
+theorem update_physical (k : State) (hk : Initial k) (i : Cell) (m p : Observations) :
+    Physical (write k i m p) := by
+  intro j
+  have h0 := abs_le.mp (hk j)
+  have hm := abs_le.mp (total_bound m)
+  have hp := abs_le.mp (total_bound p)
+  by_cases h : j = i
+  · subst j
+    rw [write_selected]
+    apply abs_le.mpr
+    omega
+  · rw [write_other _ _ _ _ _ h]
+    exact (hk j).trans (by norm_num)
+
+theorem write_step (k : State) (i : Cell) (m p : Observations) :
+    decode (write k i m p i) = decode (k i) - (1/8)*contrast m p := by
+  simp only [write_selected, decode, contrast, Int.cast_sub]
+  ring
+
+theorem write_tick_displacement (k : State) (i : Cell) (m p : Observations) :
+    |write k i m p i - k i| ≤ 32768 := by
+  have hm := abs_le.mp (total_bound m)
+  have hp := abs_le.mp (total_bound p)
+  rw [write_selected]
+  apply abs_le.mpr
+  omega
+
+theorem write_decoded_displacement (k : State) (i : Cell) (m p : Observations) :
+    |decode (write k i m p i) - decode (k i)| ≤ 1/4 := by
+  have h := decode_initial_bound _ (write_tick_displacement k i m p)
+  simpa [decode, Int.cast_sub, sub_div] using h
+
+theorem zero_write (k : State) (i : Cell) (o : Observations) : write k i o o = k := by
+  ext j
+  by_cases h : j = i
+  · subst j; simp
+  · exact write_other _ _ _ _ _ h
+
+theorem local_write_ext (k l : State) (i : Cell) (m p : Observations) (h : k i = l i) :
+    write k i m p i = write l i m p i := by simp [h]
+
+theorem excessive_step_counterexample :
+    let d : ℝ := (32768 - 2*((-16384)-16384) : ℤ) / 131072
+    d = 3/4 ∧ localCoupling d 1 2 < 0 := by
+  norm_num [localCoupling, Fin.ext_iff]
+
+theorem fixed_resource_counts :
+    2 * 16384 * 6 = (196608 : ℕ) ∧
+    2 * 16384 * 6 * 17 = (3342336 : ℕ) := by norm_num
+
+/- The ideal thermal derivative and finite-nudge direction are derived here;
+   no task-improvement hypothesis is used in either theorem. -/
+
+theorem hasDerivAt_tanh (x : ℝ) :
+    HasDerivAt Real.tanh (1 - Real.tanh x ^ 2) x := by
+  have h := (Real.hasDerivAt_sinh x).div (Real.hasDerivAt_cosh x)
+    (ne_of_gt (Real.cosh_pos x))
+  convert h using 1
+  · ext y; exact Real.tanh_eq_sinh_div_cosh y
+  · rw [Real.tanh_eq_sinh_div_cosh]
+    field_simp
+
+theorem tanh_derivative_norm_le (x : ℝ) : |1 - Real.tanh x ^ 2| ≤ 1 := by
+  have h := Real.tanh_sq_lt_one x
+  rw [abs_of_nonneg (by linarith)]
+  nlinarith [sq_nonneg (Real.tanh x)]
+
+theorem abs_tanh_le_abs (x : ℝ) : |Real.tanh x| ≤ |x| := by
+  have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+    (s := Set.univ) (x := (0 : ℝ)) (y := x)
+    (fun z _ => (hasDerivAt_tanh z).hasDerivWithinAt)
+    (fun z _ => by simpa only [Real.norm_eq_abs] using tanh_derivative_norm_le z)
+    convex_univ (Set.mem_univ _) (Set.mem_univ _)
+  simpa using h
+
+theorem tanh_derivative_lower (x : ℝ) (hx : |x| ≤ 1/2) :
+    1/2 ≤ 1 - Real.tanh x ^ 2 := by
+  have h := abs_le.mp ((abs_tanh_le_abs x).trans hx)
+  have hp : 0 ≤ (1/2 - Real.tanh x) * (Real.tanh x + 1/2) :=
+    mul_nonneg (by linarith) (by linarith)
+  nlinarith
+
+theorem tanh_increase (a b : ℝ) (ha : -(1/2 : ℝ) ≤ a) (hb : b ≤ 1/2)
+    (hab : a ≤ b) : (b-a)/2 ≤ Real.tanh b - Real.tanh a := by
+  have hd : Differentiable ℝ Real.tanh := fun x => (hasDerivAt_tanh x).differentiableAt
+  have h := (convex_Icc (-(1/2 : ℝ)) (1/2)).mul_sub_le_image_sub_of_le_deriv
+    hd.continuous.continuousOn hd.differentiableOn
+    (C := (1/2 : ℝ)) (fun x hx => by
+      rw [(hasDerivAt_tanh x).deriv]
+      have hx' : x ∈ Set.Icc (-(1/2 : ℝ)) (1/2) := interior_subset hx
+      exact tanh_derivative_lower x (abs_le.mpr hx'))
+    a ⟨ha, by linarith⟩ b ⟨by linarith, hb⟩ hab
+  linarith
+
+def idealContrast (d : ℝ) (tau : Bool) : ℝ :=
+  Real.tanh (d-sign tau/4) - Real.tanh (d+sign tau/4)
+
+theorem finite_nudge_alignment (d : ℝ) (hd : |d| ≤ 1/4) (tau : Bool) :
+    1/4 ≤ -sign tau * idealContrast d tau := by
+  have hd' := abs_le.mp hd
+  have h := tanh_increase (d-1/4) (d+1/4) (by linarith) (by linarith) (by linarith)
+  cases tau <;> norm_num [idealContrast, sign, sub_eq_add_neg] at * <;> linarith
+
+theorem estimated_direction (d g : ℝ) (hd : |d| ≤ 1/4) (tau : Bool)
+    (herr : |g - idealContrast d tau| ≤ 3/16 + 1/8192) :
+    1/32 ≤ -sign tau * g := by
+  have h := finite_nudge_alignment d hd tau
+  have he := abs_le.mp herr
+  cases tau <;> norm_num [sign] at * <;> linarith
+
+def equilibriumRisk (d : ℝ) (tau : Bool) : ℝ := (1-sign tau*Real.tanh d)/2
+
+theorem ideal_risk_improves (d d' : ℝ) (hd : |d| ≤ 1/2) (hd' : |d'| ≤ 1/2)
+    (tau : Bool) (hstep : 1/256 ≤ sign tau * (d'-d)) :
+    equilibriumRisk d' tau ≤ equilibriumRisk d tau - 1/1024 := by
+  have hb := abs_le.mp hd
+  have hb' := abs_le.mp hd'
+  cases tau
+  · norm_num [sign] at hstep
+    have h := tanh_increase d' d hb'.1 hb.2 (by linarith)
+    norm_num [equilibriumRisk, sign]
+    linarith
+  · norm_num [sign] at hstep
+    have h := tanh_increase d d' hb.1 hb'.2 (by linarith)
+    norm_num [equilibriumRisk, sign]
+    linarith
+
+theorem empirical_update_improves_equilibrium (k : State) (hk : Initial k)
+    (i : Cell) (m p : Observations) (tau : Bool)
+    (herr : |contrast m p - idealContrast (decode (k i)) tau| ≤ 3/16 + 1/8192) :
+    equilibriumRisk (decode (write k i m p i)) tau ≤ equilibriumRisk (decode (k i)) tau - 1/1024 := by
+  have hd := decode_initial_bound _ (hk i)
+  have hdir := estimated_direction _ _ hd tau herr
+  apply ideal_risk_improves _ _ (hd.trans (by norm_num))
+    (decode_bound _ (update_physical k hk i m p i)) tau
+  rw [write_step]
+  nlinarith
+
+/- The actual integer approximation to the Gibbs resampling probability. -/
+
+def polynomialNum (a : ℤ) : ℤ :=
+  ∑ j ∈ Finset.range 13, ((Nat.factorial 12 / Nat.factorial j : ℕ) : ℤ) *
+    a^j * 65536^(12-j)
+def polynomialDen : ℤ := (Nat.factorial 12 : ℤ) * 65536^12
+def expPolynomial (z : ℝ) : ℝ := ∑ j ∈ Finset.range 13, z^j / (Nat.factorial j : ℝ)
+def cutoff (a : ℤ) : ℤ := 65536 * polynomialNum a / (polynomialDen + polynomialNum a)
+def samplerProbability (a : ℤ) : ℝ := (cutoff a : ℝ) / 65536
+def gibbsProbability (z : ℝ) : ℝ := Real.exp z / (1 + Real.exp z)
+
+theorem polynomialDen_pos : 0 < polynomialDen := by norm_num [polynomialDen, Nat.factorial]
+
+theorem polynomial_identity (a : ℤ) :
+    (polynomialNum a : ℝ) / (polynomialDen : ℝ) = expPolynomial ((a : ℝ)/65536) := by
+  norm_num [polynomialNum, polynomialDen, expPolynomial, Finset.sum_range_succ, Nat.factorial]
+  ring
+
+theorem polynomial_error (z : ℝ) (hz : |z| ≤ 1) :
+    |expPolynomial z - Real.exp z| ≤ 3 / (Nat.factorial 13 : ℝ) := by
+  have h := Real.exp_bound (n := 13) hz (by norm_num)
+  have hp : |z|^13 ≤ 1 := pow_le_one₀ (abs_nonneg z) hz
+  change |Real.exp z - expPolynomial z| ≤ _ at h
+  rw [abs_sub_comm]
+  apply h.trans
+  have hm := mul_le_mul_of_nonneg_right hp
+    (by norm_num : (0 : ℝ) ≤ (14 / ((Nat.factorial 13 : ℝ) * 13)))
+  norm_num [Nat.factorial] at hm ⊢
+  linarith
+
+theorem exp_interval (z : ℝ) (hz : |z| ≤ 1) : 1/3 < Real.exp z ∧ Real.exp z < 3 := by
+  have h := abs_le.mp hz
+  have hm : Real.exp 1 * Real.exp (-1) = 1 := by rw [← Real.exp_add]; norm_num
+  have ht := mul_lt_mul_of_pos_right Real.exp_one_lt_three (Real.exp_pos (-1))
+  rw [hm] at ht
+  have hlo := Real.exp_le_exp.mpr h.1
+  have hhi := Real.exp_le_exp.mpr h.2
+  constructor <;> linarith [Real.exp_one_lt_three]
+
+theorem polynomial_interval (z : ℝ) (hz : |z| ≤ 1) :
+    1/4 < expPolynomial z ∧ expPolynomial z < 4 := by
+  have he := exp_interval z hz
+  have hp := abs_le.mp (polynomial_error z hz)
+  norm_num [Nat.factorial] at hp
+  constructor <;> linarith
+
+theorem polynomialNum_pos (a : ℤ) (ha : |a| ≤ 65536) : 0 < polynomialNum a := by
+  have ha' : |(a : ℝ)| ≤ 65536 := by exact_mod_cast ha
+  have hz : |(a : ℝ)/65536| ≤ 1 := by rw [abs_div]; norm_num; linarith
+  have hp := (polynomial_interval _ hz).1
+  rw [← polynomial_identity] at hp
+  have hd : (0 : ℝ) < (polynomialDen : ℝ) := by exact_mod_cast polynomialDen_pos
+  have hpos : (0 : ℝ) < (polynomialNum a : ℝ) :=
+    (div_pos_iff_of_pos_right hd).mp (by linarith : 0 < (polynomialNum a : ℝ)/(polynomialDen : ℝ))
+  exact_mod_cast hpos
+
+theorem ratio_lipschitz (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    |x/(1+x) - y/(1+y)| ≤ |x-y| := by
+  have hdx : 0 < 1+x := by linarith
+  have hdy : 0 < 1+y := by linarith
+  have hid : x/(1+x) - y/(1+y) = (x-y)/((1+x)*(1+y)) := by field_simp; ring
+  rw [hid, abs_div, abs_of_pos (mul_pos hdx hdy)]
+  apply (div_le_iff₀ (mul_pos hdx hdy)).mpr
+  have hd : 1 ≤ (1+x)*(1+y) := by nlinarith [mul_nonneg hx hy]
+  nlinarith [mul_le_mul_of_nonneg_left hd (abs_nonneg (x-y))]
+
+theorem integer_division_bounds (a b : ℤ) (hb : 0 < b) :
+    ((a/b : ℤ) : ℝ) ≤ (a : ℝ)/(b : ℝ) ∧
+    (a : ℝ)/(b : ℝ) < ((a/b : ℤ) : ℝ)+1 := by
+  have hb' : (0 : ℝ) < (b : ℝ) := by exact_mod_cast hb
+  constructor
+  · apply (le_div_iff₀ hb').mpr
+    exact_mod_cast Int.ediv_mul_le a (ne_of_gt hb)
+  · apply (div_lt_iff₀ hb').mpr
+    exact_mod_cast Int.lt_ediv_add_one_mul_self a hb
+
+theorem ratio_polynomial_identity (a : ℤ) (ha : |a| ≤ 65536) :
+    (polynomialNum a : ℝ) / ((polynomialDen : ℝ) + (polynomialNum a : ℝ)) =
+    expPolynomial ((a : ℝ)/65536) / (1 + expPolynomial ((a : ℝ)/65536)) := by
+  have hd : (0 : ℝ) < (polynomialDen : ℝ) := by exact_mod_cast polynomialDen_pos
+  have he : (0 : ℝ) < (polynomialNum a : ℝ) := by exact_mod_cast polynomialNum_pos a ha
+  rw [← polynomial_identity]
+  field_simp
+
+theorem cutoff_quantization (a : ℤ) (ha : |a| ≤ 65536) :
+    |samplerProbability a - (polynomialNum a : ℝ)/((polynomialDen : ℝ)+(polynomialNum a : ℝ))| ≤ 1/65536 := by
+  have hden : 0 < polynomialDen + polynomialNum a :=
+    add_pos polynomialDen_pos (polynomialNum_pos a ha)
+  have h := integer_division_bounds (65536 * polynomialNum a) (polynomialDen + polynomialNum a) hden
+  change (cutoff a : ℝ) ≤ _ ∧ _ < (cutoff a : ℝ)+1 at h
+  push_cast at h
+  have heq : (65536*(polynomialNum a : ℝ))/((polynomialDen : ℝ)+(polynomialNum a : ℝ)) =
+      65536*((polynomialNum a : ℝ)/((polynomialDen : ℝ)+(polynomialNum a : ℝ))) := by ring
+  rw [heq] at h
+  unfold samplerProbability
+  apply abs_le.mpr
+  constructor <;> linarith
+
+theorem sampler_error (a : ℤ) (ha : |a| ≤ 65536) :
+    |samplerProbability a - gibbsProbability ((a : ℝ)/65536)| ≤ 1/32768 := by
+  have ha' : |(a : ℝ)| ≤ 65536 := by exact_mod_cast ha
+  have hz : |(a : ℝ)/65536| ≤ 1 := by rw [abs_div]; norm_num; linarith
+  have hp := polynomial_interval _ hz
+  have hq := cutoff_quantization a ha
+  rw [ratio_polynomial_identity a ha] at hq
+  have hr := ratio_lipschitz (expPolynomial ((a : ℝ)/65536)) (Real.exp ((a : ℝ)/65536))
+    (by linarith) (Real.exp_nonneg _)
+  have herr := polynomial_error _ hz
+  have ht := abs_sub_le (samplerProbability a)
+    (expPolynomial ((a : ℝ)/65536)/(1+expPolynomial ((a : ℝ)/65536)))
+    (gibbsProbability ((a : ℝ)/65536))
+  unfold gibbsProbability at ht ⊢
+  norm_num [Nat.factorial] at herr
+  linarith
+
+theorem gibbs_interval (z : ℝ) (hz : |z| ≤ 1) :
+    1/4 < gibbsProbability z ∧ gibbsProbability z < 3/4 := by
+  have he := exp_interval z hz
+  have hd : 0 < 1+Real.exp z := by positivity
+  unfold gibbsProbability
+  constructor
+  · apply (lt_div_iff₀ hd).mpr; linarith
+  · apply (div_lt_iff₀ hd).mpr; linarith
+
+theorem cutoff_interior (a : ℤ) (ha : |a| ≤ 65536) : 0 < cutoff a ∧ cutoff a < 65536 := by
+  have ha' : |(a : ℝ)| ≤ 65536 := by exact_mod_cast ha
+  have hz : |(a : ℝ)/65536| ≤ 1 := by rw [abs_div]; norm_num; linarith
+  have h := gibbs_interval _ hz
+  have he := abs_le.mp (sampler_error a ha)
+  unfold samplerProbability at he
+  have hlo : (0 : ℝ) < (cutoff a : ℝ) := by linarith
+  have hhi : (cutoff a : ℝ) < (65536 : ℝ) := by linarith
+  constructor
+  · exact_mod_cast hlo
+  · exact_mod_cast hhi
+
+def trainingArgument (k : ℤ) (c y plus : Bool) : ℤ :=
+  k * signZ c + 32768 * signZ plus * signZ y
+
+theorem trainingArgument_identity (k : ℤ) (c y plus : Bool) :
+    (trainingArgument k c y plus : ℝ)/65536 =
+      2*decode k*sign c + (sign plus/2)*sign y := by
+  simp only [trainingArgument, Int.cast_add, Int.cast_mul, Int.cast_ofNat, signZ_cast, decode]
+  ring
+
+theorem trainingArgument_bound (k : ℤ) (hk : |k| ≤ 32768) (c y plus : Bool) :
+    |trainingArgument k c y plus| ≤ 65536 := by
+  have h := abs_le.mp hk
+  cases c <;> cases y <;> cases plus <;> norm_num [trainingArgument, signZ] <;>
+    apply abs_le.mpr <;> omega
+
+abbrev Innovation := Bool × Fin 65536
+def resample (a : ℤ) (u : Fin 65536) : Bool := decide ((u.val : ℤ) < cutoff a)
+def lazyStep (a : ℤ) (s : Bool) (w : Innovation) : Bool := if w.1 then s else resample a w.2
+def replay (a : ℤ) (s : Bool) (words : List Innovation) : Bool :=
+  words.foldl (lazyStep a) s
+def endpoint (a : ℤ) (words : Fin 6 → Innovation) : Bool := replay a true (List.ofFn words)
+def alignment (c s : Bool) : Bool := c == s
+
+theorem alignment_sign (c s : Bool) : sign (alignment c s) = sign c * sign s := by
+  cases c <;> cases s <;> norm_num [alignment, sign]
+
+def trainingObservations (k : ℤ) (c y plus : Bool)
+    (words : Fin 16384 → Fin 6 → Innovation) : Observations :=
+  fun j => alignment c (endpoint (trainingArgument k c y plus) (words j))
+
+def train (k : State) (i : Cell) (c y : Bool)
+    (words : Bool → Fin 16384 → Fin 6 → Innovation) : State :=
+  write k i (trainingObservations (k i) c y false (words false))
+    (trainingObservations (k i) c y true (words true))
+
+theorem train_physical_all_paths (k : State) (hk : Initial k) (i : Cell) (c y : Bool)
+    (words : Bool → Fin 16384 → Fin 6 → Innovation) : Physical (train k i c y words) :=
+  update_physical k hk i _ _
+
+theorem train_other_cell (k : State) (i j : Cell) (h : j ≠ i) (c y : Bool)
+    (words : Bool → Fin 16384 → Fin 6 → Innovation) : train k i c y words j = k j :=
+  write_other k i j _ _ h
+
+theorem resample_low_word (a : ℤ) (ha : |a| ≤ 65536) : resample a 0 = true := by
+  have h := (cutoff_interior a ha).1
+  simp [resample, h]
+
+theorem resample_high_word (a : ℤ) (ha : |a| ≤ 65536) :
+    resample a ⟨65535, by norm_num⟩ = false := by
+  have h := (cutoff_interior a ha).2
+  have hn : ¬ (65535 : ℤ) < cutoff a := by omega
+  simp [resample, hn]
+
+open MeasureTheory ProbabilityTheory
+open scoped ENNReal
+
+theorem uniform_fin_threshold (n : ℕ) [NeZero n] (t : ℕ) (ht : t ≤ n) :
+    (PMF.uniformOfFintype (Fin n)).toMeasure {u | u.val < t} = (t : ℝ≥0∞)/(n : ℝ≥0∞) := by
+  classical
+  let e : {u : Fin n // u.val < t} ≃ Fin t := {
+    toFun := fun u => ⟨u.val.val, u.property⟩
+    invFun := fun u => ⟨⟨u.val, lt_of_lt_of_le u.isLt ht⟩, u.isLt⟩
+    left_inv := by intro u; rfl
+    right_inv := by intro u; rfl
+  }
+  have hc : Fintype.card {u : Fin n // u.val < t} = t :=
+    (Fintype.card_congr e).trans (Fintype.card_fin t)
+  rw [PMF.toMeasure_uniformOfFintype_apply _ (Set.toFinite _).measurableSet, Fintype.card_fin]
+  exact congrArg (fun m : ℕ => (m : ℝ≥0∞)/(n : ℝ≥0∞)) hc
+
+def resampleLaw (a : ℤ) : PMF Bool := (PMF.uniformOfFintype (Fin 65536)).map (resample a)
+
+theorem resampleLaw_true (a : ℤ) (ha : |a| ≤ 65536) :
+    (resampleLaw a true).toReal = samplerProbability a := by
+  have ht := cutoff_interior a ha
+  have htN : (cutoff a).toNat ≤ 65536 := by omega
+  have heq : (resample a) ⁻¹' ({true} : Set Bool) = {u : Fin 65536 | u.val < (cutoff a).toNat} := by
+    ext u
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, resample, decide_eq_true_eq, Set.mem_setOf_eq]
+    omega
+  have hm := PMF.toMeasure_map_apply (resample a) (PMF.uniformOfFintype (Fin 65536))
+    {true} (measurable_of_finite _) (measurableSet_singleton true)
+  rw [heq, uniform_fin_threshold 65536 (cutoff a).toNat htN] at hm
+  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton true)] at hm
+  have h := congrArg ENNReal.toReal hm
+  norm_num only [ENNReal.toReal_div, ENNReal.toReal_natCast] at h
+  change ((resampleLaw a) true).toReal = ((cutoff a).toNat : ℝ)/65536 at h
+  have hc : ((cutoff a).toNat : ℝ) = (cutoff a : ℝ) := by
+    exact_mod_cast Int.toNat_of_nonneg ht.1.le
+  rw [hc] at h
+  exact h
+
+def lawMean (p : PMF Bool) : ℝ := 2*(p true).toReal-1
+
+theorem pmf_bool_mass (p : PMF Bool) : (p false).toReal + (p true).toReal = 1 := by
+  have h : p false + p true = 1 := by
+    simpa [tsum_fintype, Fintype.sum_bool, add_comm] using p.tsum_coe
+  have ht := congrArg ENNReal.toReal h
+  simpa [ENNReal.toReal_add (p.apply_ne_top false) (p.apply_ne_top true)] using ht
+
+theorem lawMean_integral (p : PMF Bool) : (∫ b, sign b ∂p.toMeasure) = lawMean p := by
+  rw [PMF.integral_eq_sum]
+  simp [sign, lawMean, smul_eq_mul]
+  linarith [pmf_bool_mass p]
+
+theorem bind_true_real (p : PMF Bool) (f : Bool → PMF Bool) :
+    ((p.bind f) true).toReal =
+      (p false).toReal * (f false true).toReal + (p true).toReal * (f true true).toReal := by
+  rw [PMF.bind_apply, tsum_fintype, Fintype.sum_bool]
+  rw [ENNReal.toReal_add]
+  · simp [ENNReal.toReal_mul, add_comm]
+  · exact ENNReal.mul_ne_top (p.apply_ne_top _) ((f _).apply_ne_top _)
+  · exact ENNReal.mul_ne_top (p.apply_ne_top _) ((f _).apply_ne_top _)
+
+def stepLaw (a : ℤ) (s : Bool) : PMF Bool :=
+  (PMF.uniformOfFintype Bool).bind fun hold =>
+    (PMF.uniformOfFintype (Fin 65536)).map fun u => lazyStep a s (hold, u)
+
+theorem stepLaw_true (a : ℤ) (ha : |a| ≤ 65536) (s : Bool) :
+    (stepLaw a s true).toReal = (if s then 1 else 0)/2 + samplerProbability a/2 := by
+  rw [stepLaw, bind_true_real]
+  have hm : (PMF.uniformOfFintype (Fin 65536)).map (fun _ => s) = PMF.pure s :=
+    PMF.map_const _ s
+  simp only [lazyStep, Bool.false_eq_true, ↓reduceIte, hm]
+  change ((PMF.uniformOfFintype Bool) false).toReal * ((resampleLaw a) true).toReal +
+    ((PMF.uniformOfFintype Bool) true).toReal * ((PMF.pure s) true).toReal = _
+  rw [resampleLaw_true a ha]
+  cases s <;> norm_num [PMF.uniformOfFintype_apply, PMF.pure_apply, Fintype.card_bool] <;> ring
+
+def trialLaw (a : ℤ) : ℕ → PMF Bool
+  | 0 => PMF.pure true
+  | n+1 => (trialLaw a n).bind (stepLaw a)
+
+theorem step_lawMean (a : ℤ) (ha : |a| ≤ 65536) (p : PMF Bool) :
+    lawMean (p.bind (stepLaw a)) = lawMean p/2 + (2*samplerProbability a-1)/2 := by
+  unfold lawMean
+  rw [bind_true_real, stepLaw_true a ha false, stepLaw_true a ha true]
+  norm_num
+  have hp : (p false).toReal = 1 - (p true).toReal := by linarith [pmf_bool_mass p]
+  rw [hp]
+  ring
+
+theorem trial_lawMean (a : ℤ) (ha : |a| ≤ 65536) (n : ℕ) :
+    lawMean (trialLaw a n) = (1/2 : ℝ)^n + (1-(1/2 : ℝ)^n)*(2*samplerProbability a-1) := by
+  induction n with
+  | zero => norm_num [trialLaw, lawMean, PMF.pure_apply]
+  | succ n ih => rw [trialLaw, step_lawMean a ha, ih, pow_succ]; ring
+
+theorem six_step_mean (a : ℤ) (ha : |a| ≤ 65536) :
+    (∫ s, sign s ∂(trialLaw a 6).toMeasure) =
+      1/64 + (63/64)*(2*samplerProbability a-1) := by
+  rw [lawMean_integral, trial_lawMean a ha]
+  norm_num
+
+theorem gibbs_mean (z : ℝ) : 2*gibbsProbability z-1 = Real.tanh (z/2) := by
+  have he : Real.exp z = Real.exp (z/2) * Real.exp (z/2) := by
+    rw [← Real.exp_add]; congr 1; ring
+  unfold gibbsProbability
+  rw [Real.tanh_eq, Real.exp_neg, he]
+  have h : Real.exp (z/2) ≠ 0 := ne_of_gt (Real.exp_pos _)
+  field_simp
+  ring
+
+theorem tanh_sign (b : Bool) (x : ℝ) : Real.tanh (sign b*x) = sign b*Real.tanh x := by
+  cases b <;> simp [sign, Real.tanh_neg]
+
+theorem gibbs_alignment (d : ℝ) (c y plus : Bool) :
+    sign c * (2*gibbsProbability (2*d*sign c + (sign plus/2)*sign y)-1) =
+      Real.tanh (d + sign plus*sign (alignment c y)/4) := by
+  rw [gibbs_mean]
+  have he : (2*d*sign c + (sign plus/2)*sign y)/2 =
+      sign c * (d + sign plus*sign (alignment c y)/4) := by
+    rw [alignment_sign]
+    cases c <;> cases y <;> cases plus <;> norm_num [sign] <;> ring
+  rw [he, tanh_sign]
+  rw [← mul_assoc, ← pow_two, sign_sq, one_mul]
+
+def branchMean (k : ℤ) (c y plus : Bool) : ℝ :=
+  ∫ s, sign (alignment c s) ∂(trialLaw (trainingArgument k c y plus) 6).toMeasure
+
+theorem branchMean_formula (k : ℤ) (hk : |k| ≤ 32768) (c y plus : Bool) :
+    branchMean k c y plus = sign c *
+      (1/64 + (63/64)*(2*samplerProbability (trainingArgument k c y plus)-1)) := by
+  simp only [branchMean, alignment_sign, integral_const_mul]
+  rw [six_step_mean _ (trainingArgument_bound k hk c y plus)]
+
+theorem settling_error_bound (p q : ℝ) (hq : 0 ≤ q ∧ q ≤ 1)
+    (he : |p-q| ≤ 1/32768) :
+    |1/64 + (63/64)*(2*p-1) - (2*q-1)| ≤ 1/32 + 1/16384 := by
+  have h := abs_le.mp he
+  apply abs_le.mpr
+  constructor <;> linarith
+
+theorem branchMean_bias (k : ℤ) (hk : |k| ≤ 32768) (c y plus : Bool) :
+    |branchMean k c y plus - Real.tanh (decode k + sign plus*sign (alignment c y)/4)| ≤
+      1/32 + 1/16384 := by
+  let a := trainingArgument k c y plus
+  have ha : |a| ≤ 65536 := trainingArgument_bound k hk c y plus
+  have hae : |(a : ℝ)| ≤ 65536 := by exact_mod_cast ha
+  have hz : |(a : ℝ)/65536| ≤ 1 := by rw [abs_div]; norm_num; linarith
+  have hq := gibbs_interval _ hz
+  have hbound := settling_error_bound (samplerProbability a) (gibbsProbability ((a : ℝ)/65536))
+    ⟨by linarith, by linarith⟩ (sampler_error a ha)
+  rw [branchMean_formula k hk, ← gibbs_alignment (decode k) c y plus,
+    ← trainingArgument_identity k c y plus]
+  change |sign c * _ - sign c * _| ≤ _
+  rw [← mul_sub, abs_mul, abs_sign, one_mul]
+  exact hbound
+
+theorem empirical_contrast_error (k : ℤ) (hk : |k| ≤ 32768) (c y : Bool)
+    (m p : Observations)
+    (hm : |(total m : ℝ)/16384 - branchMean k c y false| ≤ 1/16)
+    (hp : |(total p : ℝ)/16384 - branchMean k c y true| ≤ 1/16) :
+    |contrast m p - idealContrast (decode k) (alignment c y)| ≤ 3/16 + 1/8192 := by
+  have bm := abs_le.mp (branchMean_bias k hk c y false)
+  have bp := abs_le.mp (branchMean_bias k hk c y true)
+  have hm' := abs_le.mp hm
+  have hp' := abs_le.mp hp
+  unfold contrast idealContrast
+  cases hcy : alignment c y <;> norm_num [hcy, sign, sub_eq_add_neg] at bm bp ⊢ <;>
+    apply abs_le.mpr <;> constructor <;> linarith
+
+/- Finite independent reset trials: variance and Chebyshev are derived from
+   the product law. No concentration or equilibrium sampling premise. -/
+
+def sampleMean {Ω : Type*} {n : ℕ} (X : Ω → ℝ) (w : Fin n → Ω) : ℝ :=
+  (1/(n : ℝ)) * ∑ j, X (w j)
+
+theorem sampleMean_bounded {Ω : Type*} {n : ℕ} [NeZero n]
+    (X : Ω → ℝ) (hX : ∀ x, |X x| ≤ 1) (w : Fin n → Ω) : |sampleMean X w| ≤ 1 := by
+  have hn : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (Nat.pos_of_ne_zero (NeZero.ne n))
+  have hl : ∑ j : Fin n, (-1 : ℝ) ≤ ∑ j : Fin n, X (w j) :=
+    Finset.sum_le_sum (fun j _ => (abs_le.mp (hX (w j))).1)
+  have hu : ∑ j : Fin n, X (w j) ≤ ∑ j : Fin n, (1 : ℝ) :=
+    Finset.sum_le_sum (fun j _ => (abs_le.mp (hX (w j))).2)
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    mul_neg_one, mul_one] at hl hu
+  have hs : |∑ j : Fin n, X (w j)| ≤ (n : ℝ) := abs_le.mpr ⟨hl, hu⟩
+  rw [sampleMean, abs_mul, abs_of_pos (one_div_pos.mpr hn)]
+  calc (1/(n : ℝ))*|∑ j : Fin n, X (w j)| ≤ (1/(n : ℝ))*(n : ℝ) :=
+      mul_le_mul_of_nonneg_left hs (le_of_lt (one_div_pos.mpr hn))
+    _ = 1 := by field_simp
+
+theorem sampleMean_expectation {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω]
+    [MeasurableSingletonClass Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {n : ℕ} [NeZero n] (X : Ω → ℝ) :
+    (∫ w, sampleMean X w ∂Measure.pi (fun _ : Fin n => μ)) = ∫ x, X x ∂μ := by
+  have hi (j : Fin n) :
+      (∫ w : Fin n → Ω, X (w j) ∂Measure.pi (fun _ : Fin n => μ)) = ∫ x, X x ∂μ := by
+    have hm := measurePreserving_eval (fun _ : Fin n => μ) j
+    rw [← hm.map_eq]
+    exact (integral_map hm.measurable.aemeasurable
+      (measurable_of_finite X).aestronglyMeasurable).symm
+  unfold sampleMean
+  rw [integral_const_mul, integral_finsetSum _ (fun _ _ => Integrable.of_finite)]
+  simp only [hi, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  have hn : (n : ℝ) ≠ 0 := by exact_mod_cast (NeZero.ne n)
+  field_simp
+
+theorem sampleMean_variance {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω]
+    [MeasurableSingletonClass Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {n : ℕ} [NeZero n] (X : Ω → ℝ) (hX : ∀ x, |X x| ≤ 1) :
+    variance (sampleMean (n := n) X) (Measure.pi (fun _ : Fin n => μ)) ≤ 1/(n : ℝ) := by
+  have hmem : MemLp X 2 μ := MemLp.of_bound (measurable_of_finite X).aestronglyMeasurable 1
+    (Filter.Eventually.of_forall (fun x => by simpa only [Real.norm_eq_abs] using hX x))
+  have hv : variance X μ ≤ 1 := by
+    have h := variance_le_sq_of_bounded
+      (Filter.Eventually.of_forall (fun x => abs_le.mp (hX x)))
+      (measurable_of_finite X).aemeasurable
+    norm_num at h
+    exact h
+  have hs : variance (fun w : Fin n → Ω => ∑ j, X (w j))
+      (Measure.pi (fun _ : Fin n => μ)) = ∑ _ : Fin n, variance X μ := by
+    simpa only [Finset.sum_apply] using
+      (variance_sum_pi (μ := fun _ : Fin n => μ) (X := fun _ => X) (fun _ => hmem))
+  have hb : (∑ _ : Fin n, variance X μ) ≤ (n : ℝ) := by
+    calc (∑ _ : Fin n, variance X μ) ≤ ∑ _ : Fin n, (1 : ℝ) :=
+        Finset.sum_le_sum (fun _ _ => hv)
+      _ = n := by simp
+  unfold sampleMean
+  rw [variance_const_mul, hs]
+  calc (1/(n : ℝ))^2 * (∑ _ : Fin n, variance X μ) ≤ (1/(n : ℝ))^2*(n : ℝ) :=
+      mul_le_mul_of_nonneg_left hb (sq_nonneg _)
+    _ = 1/(n : ℝ) := by field_simp
+
+theorem sampleMean_chebyshev {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω]
+    [MeasurableSingletonClass Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {n : ℕ} [NeZero n] (X : Ω → ℝ) (hX : ∀ x, |X x| ≤ 1) :
+    (Measure.pi (fun _ : Fin n => μ))
+      {w | (1/16 : ℝ) ≤ |sampleMean X w - ∫ x, X x ∂μ|} ≤
+      ENNReal.ofReal ((1/(n : ℝ))/(1/16 : ℝ)^2) := by
+  let ν := Measure.pi (fun _ : Fin n => μ)
+  have hm : MemLp (sampleMean (n := n) X) 2 ν :=
+    MemLp.of_bound (measurable_of_finite _).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall (fun w => by
+        simpa only [Real.norm_eq_abs] using sampleMean_bounded X hX w))
+  have h := meas_ge_le_variance_div_sq hm (c := (1/16 : ℝ)) (by norm_num)
+  rw [sampleMean_expectation μ X] at h
+  apply h.trans
+  apply ENNReal.ofReal_le_ofReal
+  exact div_le_div_of_nonneg_right (sampleMean_variance μ X hX) (sq_nonneg _)
+
+theorem branch_sample_error_probability (k : ℤ) (c y plus : Bool) :
+    (Measure.pi (fun _ : Fin 16384 => (trialLaw (trainingArgument k c y plus) 6).toMeasure))
+      {w | (1/16 : ℝ) ≤ |sampleMean (fun s => sign (alignment c s)) w - branchMean k c y plus|} ≤
+      (1/64 : ℝ≥0∞) := by
+  have h := sampleMean_chebyshev (n := 16384)
+    (trialLaw (trainingArgument k c y plus) 6).toMeasure
+    (fun s => sign (alignment c s)) (fun s => le_of_eq (abs_sign _))
+  norm_num only [show ((1/(16384 : ℝ))/(1/16 : ℝ)^2) = 1/64 by norm_num] at h
+  convert h using 1 <;> norm_num [branchMean]
+
+end
+end Foundation.Rung0.BoundedLocalAssociationLearning

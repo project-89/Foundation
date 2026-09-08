@@ -1,0 +1,127 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:837:18: error: unsolved goals
+k : ℤ
+c y : Bool
+G : Set OutputBatch := {w | GoodBatch k c y w}
+μ : Measure OutputBatch := batchMeasure k c y
+he :
+  Gᶜ =
+    {w | 1 / 16 ≤ |sampleMean (fun s => sign (alignment c s)) (w false) - branchMean k c y false|} ∪
+      {w | 1 / 16 ≤ |sampleMean (fun s => sign (alignment c s)) (w true) - branchMean k c y true|}
+⊢ (64⁻¹ + 64⁻¹).toReal = 1 / 32
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:958:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace RawBranch
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:959:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (List Innovation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:959:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fin 16384 → MeasurableSpace (List Innovation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:961:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:961:27: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:961:2: warning: 'unfold rawBranchMeasure' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:961:27: warning: 'infer_instance' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:962:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace RawBatch
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:964:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:964:26: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:964:2: warning: 'unfold rawBatchMeasure' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:964:26: warning: 'infer_instance' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:970:8: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:974:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:975:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:976:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:977:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:973:2: warning: 'unfold rawBranchMeasure rawBranchOutputs' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:974:2: warning: 'rw [Measure.pi_map_pi (fun _ => (measurable_of_countable _).aemeasurable)]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:975:2: warning: 'congr 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:976:2: warning: 'funext j' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:977:2: warning: 'rw [PMF.toMeasure_map _ (measurable_of_countable _), history_replay_law]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:979:8: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:982:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:983:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:984:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:985:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:981:2: warning: 'unfold rawBatchMeasure rawOutputs batchMeasure' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:982:2: warning: 'rw [Measure.pi_map_pi (fun _ => (measurable_of_countable _).aemeasurable)]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:983:2: warning: 'congr 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:984:2: warning: 'funext plus' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:985:2: warning: 'exact rawBranch_map_outputs _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:993:8: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1003:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1003:2: warning: 'exact h' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1008:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (List Innovation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1009:5: error: Function expected at
+  PMF.toMeasure_apply_eq_one_iff ?m.31 ?m.33
+but this term has type
+  (PMF.toMeasure ?m.31) ?m.32 = 1 ↔ PMF.support ?m.31 ⊆ ?m.32
+
+Note: Expected a function because this term is being applied to the argument
+  (Set.to_countable S).measurableSet

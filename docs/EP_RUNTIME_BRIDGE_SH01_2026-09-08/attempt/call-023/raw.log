@@ -1,0 +1,29 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1709:18: error: Tactic `decide` failed for proposition
+  Fintype.card { e // selectedFourEdges ((fun i => i) ⟨0, ⋯⟩) e.1 e.2 } = 4
+because its `Decidable` instance
+  instDecidableEqNat (Fintype.card { e // selectedFourEdges ((fun i => i) ⟨0, ⋯⟩) e.1 e.2 }) 4
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+  match h : (Fintype.card { e // selectedFourEdges ((fun i => i) ⟨0, ⋯⟩) e.1 e.2 }).beq 4 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1709:18: error: Tactic `decide` failed for proposition
+  Fintype.card { e // selectedFourEdges ((fun i => i) ⟨1, ⋯⟩) e.1 e.2 } = 4
+because its `Decidable` instance
+  instDecidableEqNat (Fintype.card { e // selectedFourEdges ((fun i => i) ⟨1, ⋯⟩) e.1 e.2 }) 4
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+  match h : (Fintype.card { e // selectedFourEdges ((fun i => i) ⟨1, ⋯⟩) e.1 e.2 }).beq 4 with
+  | true => isTrue ⋯
+  | false => isFalse ⋯

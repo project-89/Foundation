@@ -1,0 +1,43 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1601:94: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.map (Function.eval plus) (Measure.pi fun b => branchMeasure k c y b)
+in the target expression
+  ∫ (u : Fin 16384 → Bool),
+      sampleMean (fun s => sign (alignment c s)) u ∂Measure.map (Function.eval plus) (batchMeasure k c y) =
+    ∫ (u : Fin 16384 → Bool), sampleMean (fun s => sign (alignment c s)) u ∂branchMeasure k c y plus
+
+k : ℤ
+c y plus : Bool
+hm : MeasurePreserving (Function.eval plus) (Measure.pi fun b => branchMeasure k c y b) (branchMeasure k c y plus)
+⊢ ∫ (u : Fin 16384 → Bool),
+      sampleMean (fun s => sign (alignment c s)) u ∂Measure.map (Function.eval plus) (batchMeasure k c y) =
+    ∫ (u : Fin 16384 → Bool), sampleMean (fun s => sign (alignment c s)) u ∂branchMeasure k c y plus
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1615:8: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1634:2: error: linarith failed to find a contradiction
+case h1
+k : ℤ
+c y : Bool
+h : (branchMean k c y false - branchMean k c y true + (branchMean k c (!y) false - branchMean k c (!y) true)) / 2 = 0
+a✝ :
+  1 / 2 * ∫ (y_1 : TrainingWords), trainingContrast k c y y_1 ∂trainingMeasure +
+      1 / 2 * ∫ (y_1 : TrainingWords), trainingContrast k c (!y) y_1 ∂trainingMeasure <
+    0
+⊢ False
+failed
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1630:31: warning: This simp argument is unused:
+  trainingContrast_expectation
+
+Hint: Omit it from the simp argument list.
+  simp only [shuffledContrast,̵ ̵t̵r̵a̵i̵n̵i̵n̵g̵C̵o̵n̵t̵r̵a̵s̵t̵_̵e̵x̵p̵e̵c̵t̵a̵t̵i̵o̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

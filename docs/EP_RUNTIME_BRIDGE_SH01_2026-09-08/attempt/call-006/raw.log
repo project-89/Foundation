@@ -1,0 +1,32 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:358:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:358:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:408:33: error: Tactic `assumption` failed
+
+a : ℤ
+ha : |a| ≤ 65536
+ha' : |↑a| ≤ 65536
+hz : |↑a / 65536| ≤ 1
+h : 1 / 4 < gibbsProbability (↑a / 65536) ∧ gibbsProbability (↑a / 65536) < 3 / 4
+he :
+  -(1 / 32768) ≤ ↑(cutoff a) / 65536 - gibbsProbability (↑a / 65536) ∧
+    ↑(cutoff a) / 65536 - gibbsProbability (↑a / 65536) ≤ 1 / 32768
+hlo : 0 < ↑(cutoff a)
+hhi : ↑(cutoff a) < 65536
+⊢ 0 < cutoff a
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:408:33: error: Tactic `assumption` failed
+
+a : ℤ
+ha : |a| ≤ 65536
+ha' : |↑a| ≤ 65536
+hz : |↑a / 65536| ≤ 1
+h : 1 / 4 < gibbsProbability (↑a / 65536) ∧ gibbsProbability (↑a / 65536) < 3 / 4
+he :
+  -(1 / 32768) ≤ ↑(cutoff a) / 65536 - gibbsProbability (↑a / 65536) ∧
+    ↑(cutoff a) / 65536 - gibbsProbability (↑a / 65536) ≤ 1 / 32768
+hlo : 0 < ↑(cutoff a)
+hhi : ↑(cutoff a) < 65536
+⊢ cutoff a < 65536

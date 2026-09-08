@@ -1,0 +1,27 @@
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:736:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1052:68: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1343:12: error(lean.unknownIdentifier): Unknown constant `PMF.mem_support_iff.mp`
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1340:95: error: unsolved goals
+s : Bool
+⊢ (historyLaw 6) (forcedHistory s) ≠ 0
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1365:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1380:8: error: (kernel) unknown constant 'Foundation.Rung0.BoundedLocalAssociationLearning.extreme_counts_positive'
+Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1437:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.map (fun x i => ?m.17 i (x i)) (Measure.pi ?m.15)
+in the target expression
+  Measure.map (fun w plus j => List.ofFn (w plus j)) (Measure.pi fun x => trialProductMeasure) =
+    Measure.pi fun x => rawBranchMeasure
+
+⊢ Measure.map (fun w plus j => List.ofFn (w plus j)) (Measure.pi fun x => trialProductMeasure) =
+    Measure.pi fun x => rawBranchMeasure

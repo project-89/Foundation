@@ -1,0 +1,276 @@
+/-
+SH-01: one bounded local two-cell association learner.
+
+Branch-local, unreviewed formal candidate. No NodeMeta or capability promotion.
+The full finite-sample learning headline remains an obligation until proved;
+intermediate lemmas do not constitute its acceptance. No supplied-success field.
+-/
+import Mathlib
+import Foundation.Rung0_Substrate.Primitives
+import Foundation.Rung0_Substrate.Kuramoto
+import Foundation.Rung0_Substrate.FiniteTempEP
+
+namespace Foundation.Rung0.BoundedLocalAssociationLearning
+
+open Finset
+noncomputable section
+
+abbrev Cell := Fin 2
+abbrev State := Cell → ℤ
+abbrev Observations := Fin 16384 → Bool
+
+def signZ (b : Bool) : ℤ := if b then 1 else -1
+def sign (b : Bool) : ℝ := if b then 1 else -1
+def phase (b : Bool) : ℝ := if b then 0 else Real.pi
+def decode (k : ℤ) : ℝ := (k : ℝ) / 131072
+def Initial (k : State) : Prop := ∀ i, |k i| ≤ 32768
+def Physical (k : State) : Prop := ∀ i, |k i| ≤ 65536
+
+@[simp] theorem signZ_cast (b : Bool) : (signZ b : ℝ) = sign b := by
+  cases b <;> norm_num [signZ, sign]
+@[simp] theorem abs_signZ (b : Bool) : |signZ b| = 1 := by
+  cases b <;> norm_num [signZ]
+@[simp] theorem abs_sign (b : Bool) : |sign b| = 1 := by
+  cases b <;> norm_num [sign]
+@[simp] theorem sign_sq (b : Bool) : sign b ^ 2 = 1 := by
+  cases b <;> norm_num [sign]
+@[simp] theorem sign_not (b : Bool) : sign (!b) = - sign b := by
+  cases b <;> norm_num [sign]
+
+theorem cos_phase_sub (b c : Bool) :
+    Real.cos (phase b - phase c) = sign b * sign c := by
+  cases b <;> cases c <;> simp [phase, sign, Real.cos_neg]
+
+def oscillator (b : Bool) : Oscillator := ⟨(phase b : Real.Angle), 1⟩
+
+def localCoupling (d : ℝ) (p q : Fin 3) : ℝ :=
+  if (p = 0 ∧ q = 2) ∨ (p = 2 ∧ q = 0) then (1/2 + d)/4
+  else if (p = 1 ∧ q = 2) ∨ (p = 2 ∧ q = 1) then (1/2 - d)/4
+  else 0
+
+theorem localCoupling_symmetric (d : ℝ) (p q : Fin 3) :
+    localCoupling d p q = localCoupling d q p := by
+  fin_cases p <;> fin_cases q <;> simp [localCoupling]
+
+theorem localCoupling_nonneg (d : ℝ) (hd : |d| ≤ 1/2) (p q : Fin 3) :
+    0 ≤ localCoupling d p q := by
+  have h := abs_le.mp hd
+  unfold localCoupling
+  split_ifs <;> linarith
+
+theorem localCoupling_mass (d : ℝ) :
+    ∑ p : Fin 3, ∑ q : Fin 3, localCoupling d p q = 1/2 := by
+  simp [Fin.sum_univ_succ, localCoupling]
+  ring
+
+def cellPhase (c s : Bool) (p : Fin 3) : ℝ :=
+  if p = 0 then phase c else if p = 1 then phase (!c) else phase s
+
+def localPhases (c s : Bool) : EuclideanSpace ℝ (Fin 3) :=
+  WithLp.toLp 2 (cellPhase c s)
+
+theorem local_energy (d : ℝ) (c s : Bool) :
+    kuramotoEnergy (localCoupling d) (localPhases c s) = -d * sign c * sign s := by
+  simp [kuramotoEnergy, localPhases, cellPhase, localCoupling, Fin.sum_univ_succ,
+    cos_phase_sub]
+  ring
+
+theorem decode_bound (k : ℤ) (hk : |k| ≤ 65536) : |decode k| ≤ 1/2 := by
+  have h : |(k : ℝ)| ≤ 65536 := by exact_mod_cast hk
+  calc |decode k| = |(k : ℝ)| / 131072 := by simp [decode, abs_div]
+    _ ≤ 65536/131072 := div_le_div_of_nonneg_right h (by norm_num)
+    _ = 1/2 := by norm_num
+
+theorem decode_initial_bound (k : ℤ) (hk : |k| ≤ 32768) : |decode k| ≤ 1/4 := by
+  have h : |(k : ℝ)| ≤ 32768 := by exact_mod_cast hk
+  calc |decode k| = |(k : ℝ)| / 131072 := by simp [decode, abs_div]
+    _ ≤ 32768/131072 := div_le_div_of_nonneg_right h (by norm_num)
+    _ = 1/4 := by norm_num
+
+def primitiveCoupling (k : State) (hk : Physical k) : Coupling (Cell × Fin 3) :=
+  fun v w => if v.1 = w.1 then
+    ⟨localCoupling (decode (k v.1)) v.2 w.2,
+      localCoupling_nonneg _ (decode_bound _ (hk v.1)) _ _⟩ else 0
+
+theorem primitiveCoupling_reciprocal (k : State) (hk : Physical k)
+    (v w : Cell × Fin 3) : primitiveCoupling k hk v w = primitiveCoupling k hk w v := by
+  apply Subtype.ext
+  rcases v with ⟨i, p⟩
+  rcases w with ⟨j, q⟩
+  by_cases h : i = j
+  · subst j
+    simpa only [primitiveCoupling, ↓reduceIte] using localCoupling_symmetric (decode (k i)) p q
+  · simp [primitiveCoupling, h, Ne.symm h]
+
+theorem primitiveCoupling_cross_cell (k : State) (hk : Physical k)
+    (v w : Cell × Fin 3) (h : v.1 ≠ w.1) : primitiveCoupling k hk v w = 0 := by
+  simp [primitiveCoupling, h]
+
+def total (o : Observations) : ℤ := ∑ j, signZ (o j)
+
+theorem sign_sum_bound {n : ℕ} (o : Fin n → Bool) : |∑ j, signZ (o j)| ≤ (n : ℤ) := by
+  have hl : ∑ j : Fin n, (-1 : ℤ) ≤ ∑ j : Fin n, signZ (o j) := by
+    apply Finset.sum_le_sum
+    intro j _
+    have := (abs_le.mp (le_of_eq (abs_signZ (o j)))).1
+    exact this
+  have hu : ∑ j : Fin n, signZ (o j) ≤ ∑ j : Fin n, (1 : ℤ) := by
+    apply Finset.sum_le_sum
+    intro j _
+    exact (abs_le.mp (le_of_eq (abs_signZ (o j)))).2
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    mul_neg_one, mul_one] at hl hu
+  exact abs_le.mpr ⟨hl, hu⟩
+
+theorem total_bound (o : Observations) : |total o| ≤ 16384 := sign_sum_bound o
+
+def contrast (m p : Observations) : ℝ := (total m : ℝ)/16384 - (total p : ℝ)/16384
+def write (k : State) (i : Cell) (m p : Observations) : State :=
+  Function.update k i (k i - (total m - total p))
+
+@[simp] theorem write_selected (k : State) (i : Cell) (m p : Observations) :
+    write k i m p i = k i - (total m - total p) := by simp [write]
+
+theorem write_other (k : State) (i j : Cell) (m p : Observations) (h : j ≠ i) :
+    write k i m p j = k j := by simp [write, h]
+
+theorem update_physical (k : State) (hk : Initial k) (i : Cell) (m p : Observations) :
+    Physical (write k i m p) := by
+  intro j
+  have h0 := abs_le.mp (hk j)
+  have hm := abs_le.mp (total_bound m)
+  have hp := abs_le.mp (total_bound p)
+  by_cases h : j = i
+  · subst j
+    rw [write_selected]
+    apply abs_le.mpr
+    omega
+  · rw [write_other _ _ _ _ _ h]
+    exact (hk j).trans (by norm_num)
+
+theorem write_step (k : State) (i : Cell) (m p : Observations) :
+    decode (write k i m p i) = decode (k i) - (1/8)*contrast m p := by
+  simp only [write_selected, decode, contrast, Int.cast_sub]
+  ring
+
+theorem write_tick_displacement (k : State) (i : Cell) (m p : Observations) :
+    |write k i m p i - k i| ≤ 32768 := by
+  have hm := abs_le.mp (total_bound m)
+  have hp := abs_le.mp (total_bound p)
+  rw [write_selected]
+  apply abs_le.mpr
+  omega
+
+theorem write_decoded_displacement (k : State) (i : Cell) (m p : Observations) :
+    |decode (write k i m p i) - decode (k i)| ≤ 1/4 := by
+  have h := decode_initial_bound _ (write_tick_displacement k i m p)
+  simpa [decode, Int.cast_sub, sub_div] using h
+
+theorem zero_write (k : State) (i : Cell) (o : Observations) : write k i o o = k := by
+  ext j
+  by_cases h : j = i
+  · subst j; simp
+  · exact write_other _ _ _ _ _ h
+
+theorem local_write_ext (k l : State) (i : Cell) (m p : Observations) (h : k i = l i) :
+    write k i m p i = write l i m p i := by simp [h]
+
+theorem excessive_step_counterexample :
+    let d : ℝ := (32768 - 2*((-16384)-16384) : ℤ) / 131072
+    d = 3/4 ∧ localCoupling d 1 2 < 0 := by
+  norm_num [localCoupling, Fin.ext_iff]
+
+theorem fixed_resource_counts :
+    2 * 16384 * 6 = (196608 : ℕ) ∧
+    2 * 16384 * 6 * 17 = (3342336 : ℕ) := by norm_num
+
+/- The ideal thermal derivative and finite-nudge direction are derived here;
+   no task-improvement hypothesis is used in either theorem. -/
+
+theorem hasDerivAt_tanh (x : ℝ) :
+    HasDerivAt Real.tanh (1 - Real.tanh x ^ 2) x := by
+  have h := (Real.hasDerivAt_sinh x).div (Real.hasDerivAt_cosh x)
+    (ne_of_gt (Real.cosh_pos x))
+  convert h using 1
+  · ext y; exact Real.tanh_eq_sinh_div_cosh
+  · rw [Real.tanh_eq_sinh_div_cosh]
+    field_simp
+    <;> ring
+
+theorem tanh_derivative_norm_le (x : ℝ) : |1 - Real.tanh x ^ 2| ≤ 1 := by
+  have h := Real.tanh_sq_lt_one x
+  rw [abs_of_nonneg (by linarith)]
+  nlinarith [sq_nonneg (Real.tanh x)]
+
+theorem abs_tanh_le_abs (x : ℝ) : |Real.tanh x| ≤ |x| := by
+  have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+    (s := Set.univ) (x := (0 : ℝ)) (y := x)
+    (fun z _ => (hasDerivAt_tanh z).hasDerivWithinAt)
+    (fun z _ => by simpa only [Real.norm_eq_abs] using tanh_derivative_norm_le z)
+    convex_univ (Set.mem_univ _) (Set.mem_univ _)
+  simpa using h
+
+theorem tanh_derivative_lower (x : ℝ) (hx : |x| ≤ 1/2) :
+    1/2 ≤ 1 - Real.tanh x ^ 2 := by
+  have h := abs_le.mp ((abs_tanh_le_abs x).trans hx)
+  have hp : 0 ≤ (1/2 - Real.tanh x) * (Real.tanh x + 1/2) :=
+    mul_nonneg (by linarith) (by linarith)
+  nlinarith
+
+theorem tanh_increase (a b : ℝ) (ha : -(1/2 : ℝ) ≤ a) (hb : b ≤ 1/2)
+    (hab : a ≤ b) : (b-a)/2 ≤ Real.tanh b - Real.tanh a := by
+  have hd : Differentiable ℝ Real.tanh := fun x => (hasDerivAt_tanh x).differentiableAt
+  have h := (convex_Icc (-(1/2 : ℝ)) (1/2)).mul_sub_le_image_sub_of_le_deriv
+    hd.continuous.continuousOn hd.differentiableOn
+    (C := (1/2 : ℝ)) (fun x hx => by
+      rw [(hasDerivAt_tanh x).deriv]
+      exact tanh_derivative_lower x (abs_le.mpr (interior_subset hx)))
+    a ⟨ha, by linarith⟩ b ⟨by linarith, hb⟩ hab
+  linarith
+
+def idealContrast (d : ℝ) (tau : Bool) : ℝ :=
+  Real.tanh (d-sign tau/4) - Real.tanh (d+sign tau/4)
+
+theorem finite_nudge_alignment (d : ℝ) (hd : |d| ≤ 1/4) (tau : Bool) :
+    1/4 ≤ -sign tau * idealContrast d tau := by
+  have hd' := abs_le.mp hd
+  have h := tanh_increase (d-1/4) (d+1/4) (by linarith) (by linarith) (by linarith)
+  cases tau <;> norm_num [idealContrast, sign] <;> linarith
+
+theorem estimated_direction (d g : ℝ) (hd : |d| ≤ 1/4) (tau : Bool)
+    (herr : |g - idealContrast d tau| ≤ 3/16 + 1/8192) :
+    1/32 ≤ -sign tau * g := by
+  have h := finite_nudge_alignment d hd tau
+  have he := abs_le.mp herr
+  cases tau <;> norm_num [sign] at * <;> linarith
+
+def equilibriumRisk (d : ℝ) (tau : Bool) : ℝ := (1-sign tau*Real.tanh d)/2
+
+theorem ideal_risk_improves (d d' : ℝ) (hd : |d| ≤ 1/2) (hd' : |d'| ≤ 1/2)
+    (tau : Bool) (hstep : 1/256 ≤ sign tau * (d'-d)) :
+    equilibriumRisk d' tau ≤ equilibriumRisk d tau - 1/1024 := by
+  have hb := abs_le.mp hd
+  have hb' := abs_le.mp hd'
+  cases tau
+  · norm_num [sign] at hstep
+    have h := tanh_increase d' d hb'.1 hb.2 (by linarith)
+    norm_num [equilibriumRisk, sign]
+    linarith
+  · norm_num [sign] at hstep
+    have h := tanh_increase d d' hb.1 hb'.2 (by linarith)
+    norm_num [equilibriumRisk, sign]
+    linarith
+
+theorem empirical_update_improves_equilibrium (k : State) (hk : Initial k)
+    (i : Cell) (m p : Observations) (tau : Bool)
+    (herr : |contrast m p - idealContrast (decode (k i)) tau| ≤ 3/16 + 1/8192) :
+    equilibriumRisk (decode (write k i m p i)) tau ≤ equilibriumRisk (decode (k i)) tau - 1/1024 := by
+  have hd := decode_initial_bound _ (hk i)
+  have hdir := estimated_direction _ _ hd tau herr
+  apply ideal_risk_improves _ _ (hd.trans (by norm_num))
+    (decode_bound _ (update_physical k hk i m p i)) tau
+  rw [write_step]
+  nlinarith
+
+end
+end Foundation.Rung0.BoundedLocalAssociationLearning
