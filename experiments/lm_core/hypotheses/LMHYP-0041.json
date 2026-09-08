@@ -1,0 +1,28 @@
+{
+  "$schema": "../hypothesis.schema.json",
+  "schema_version": 1,
+  "hypothesis_id": "LMHYP-0041",
+  "definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+  "domain_id": "formal_foundations",
+  "subdomain_id": "dynamical_systems",
+  "title": "A bounded local thermal update improves two-cell association prediction",
+  "statement": "For every initial pair of integer ticks k with abs(k[i]) <= 32768, decode d[i]=k[i]/131072 in two disjoint three-oscillator cells with reciprocal couplings (1/2+d[i])/4 and (1/2-d[i])/4. For any independently specified task map tau : Fin 2 -> {-1,+1}, selected cell i and cue sign c, observe y=tau[i]*c without exposing tau to the implementation. Run two frozen-coupling nudge branches lambda=-1/2,+1/2, each with 16384 independent trials reset to live sign +1 and exactly six lazy heat-bath steps. A step uses an independent fair hold bit and a uniform 16-bit word, with positive-output cutoff floor(65536*E/(D+E)), D=12!*65536^12 and E=sum_(j=0..12)(12!/j!)*a^j*65536^(12-j), a=65536*(2*d[i]*c+lambda*y). Record final local alignment sums S_minus and S_plus and write k_after[i]=k[i]-(S_minus-S_plus), leaving the other cell unchanged. Derive that all paths preserve abs(k_after[j])<=65536 and local nonnegative reciprocal support. With probability at least 31/32 under the actual product random-word law, for both cue polarities the selected cell's expected 0/1 prediction error after six fresh free lazy steps of the same integer sampler decreases by at least 1/2048; the unchanged other cell makes uniform four-cue bank risk decrease by at least 1/4096. Prove physical embedding, conditional Gibbs/finite-nudge task alignment, polynomial/floor sampling error, finite settling, concentration, exact local write, resource bounds, nonvacuity and the declared controls; none of these conclusions may be supplied as successful-learner premises.",
+  "kind": "formal",
+  "state": "open",
+  "state_authority": "reviewed_synthesis_only",
+  "claim_ceiling": {
+    "max_rung": 0,
+    "statement": "One supervised local update on a finite addressed two-cell oscillator reference with two independent task bits and explicit random-bit, reset, arithmetic and sampling costs. Probability concerns expected fresh finite-time prediction risk, not certain answers. No unlimited repeated-update domain, arbitrary association capacity, learned addressing, causal successor discovery, trajectory or delayed-credit result, continual learning, infinite-volume/liveness result, continuous dynamics, physical device, compiled engine conformance, transformer hybrid, efficiency advantage, architecture assignment or rung credit. This open hypothesis is not a WorkSpec or attempt."
+  },
+  "strongest_falsifier": "An admissible initial tick pair and valid task/cue for which physical-domain preservation fails on any sample path, or for which the probability of the stated actual finite-time risk decrease is below 31/32, refutes the corresponding headline. A positive-probability single-update failure is allowed within the 1/32 bound and does not alone refute it. Failure of the proposed Taylor/variance proof, missing Lean lemmas, a red checker, or exhausted authoring budget is route failure or incomplete proof, not mathematical refutation. No-write, sign-reversed, wrong/shuffled-teacher, unchanged-cell and positive-mass excessive-step controls must use the declared sampler; do not weaken constants, replace the law or broaden the initial domain after failure.",
+  "synthesis_note": "Open, unproved SH-01 scoping candidate prepared on 2026-09-07 local date after the registered Substrate-to-hybrid roadmap. The proposed learner deliberately differs from the completed IL-01 square-chain law, so no formal parent support is inferred. Independent scope review, literal theorem/instrument freeze, native engineering qualification, source-aperture adoption and one bounded executable registration remain prerequisites. No proof source, compiler run, simulation, scientific evidence or main adoption is supplied by this record.",
+  "parent_hypothesis_ids": [],
+  "competing_hypothesis_ids": [],
+  "links": {
+    "work_ids": [],
+    "claim_ids": [],
+    "lean_declarations": [],
+    "architecture_ids": [],
+    "evidence": []
+  }
+}
