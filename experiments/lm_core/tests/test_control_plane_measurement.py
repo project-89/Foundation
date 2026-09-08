@@ -102,6 +102,38 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         self.addCleanup(shutil.rmtree, temporary, True)
         return temporary
 
+    def new_repository(self) -> Path:
+        """Own intentional Git drift outside the enclosing review checkout."""
+        repo = (self.new_temporary() / "repository").resolve()
+        self.assertFalse(repo.is_relative_to(REPO.resolve()))
+        # The observer authenticates audit-event introduction commits. Retain
+        # that real history through read-only object alternates, but give the
+        # fixture its own Git directory, index, and sparse working files.
+        subprocess.run(
+            ["git", "clone", "--shared", "--no-checkout", "-q", "--",
+             str(REPO), str(repo)],
+            check=True, capture_output=True,
+        )
+        git = [
+            "git", "-C", str(repo),
+            "-c", "core.hooksPath=/dev/null",
+            "-c", "gc.auto=0",
+        ]
+        for command in (
+            ["sparse-checkout", "set", "--no-cone",
+             "/generated/registry.yaml",
+             "/experiments/lm_core/reconciliation/control_plane_cost_baseline.json",
+             "/experiments/lm_core/reconciliation/CONTROL_PLANE_INVARIANT_COST_AUDIT_2026-08-13.md",
+             "/program/living_mind/work_registry.json",
+             "/program/events/20260814T012514Z-LM-CORE-RIG-decision-f297e2844084.json",
+             "/program/events/20260814T013455Z-LM-CORE-RIG-referee-0753d3406e7e.json",
+             "/program/events/20260814T013940Z-LM-CORE-RIG-decision-905bb5df88d8.json"],
+            ["checkout", "-q", "--detach", "HEAD"],
+        ):
+            subprocess.run([*git, *command], check=True, capture_output=True)
+        self.assertTrue((repo / ".git").is_dir())
+        return repo
+
     def synthetic_verify_run(
         self,
         *,
@@ -486,6 +518,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         label: str = "fixture-pass",
         heartbeat: float = 0.05,
         timeout: float | None = None,
+        repo: Path = REPO,
     ) -> list[str]:
         argv = [
             str(PYTHON),
@@ -497,7 +530,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
             "--output-dir",
             str(temporary),
             "--repo",
-            str(REPO),
+            str(repo),
             "--heartbeat-seconds",
             str(heartbeat),
             "--rss-interval-ms",
@@ -516,6 +549,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         heartbeat: float = 0.05,
         timeout: float | None = None,
         env: dict[str, str] | None = None,
+        repo: Path = REPO,
     ) -> tuple[subprocess.CompletedProcess[bytes], dict, Path]:
         temporary = self.new_temporary()
         argv = self.gate_argv(
@@ -524,10 +558,11 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
             label=label,
             heartbeat=heartbeat,
             timeout=timeout,
+            repo=repo,
         )
         completed = subprocess.run(
             argv,
-            cwd=REPO,
+            cwd=repo,
             env=env,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -546,6 +581,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         timeout: float | None = None,
         extra_argv: tuple[str, ...] = (),
         env: dict[str, str] | None = None,
+        repo: Path = REPO,
     ) -> tuple[subprocess.CompletedProcess[bytes], dict, Path]:
         return self.run_command(
             [str(PYTHON), "-c", code, *extra_argv],
@@ -553,6 +589,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
             heartbeat=heartbeat,
             timeout=timeout,
             env=env,
+            repo=repo,
         )
 
     def test_write_all_retries_eintr_and_partial_writes(self) -> None:
@@ -1983,10 +2020,34 @@ fi
         )
         self.assertEqual(direct.returncode, 9, direct.stderr)
 
+    def test_explicit_repository_binds_observer_and_child(self) -> None:
+        repo = self.new_repository()
+        head = subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+        ).strip()
+        completed, receipt, _ = self.run_gate(
+            "from pathlib import Path;print(Path.cwd())", repo=repo,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(completed.stdout, os.fsencode(str(repo)) + b"\n")
+        encoded = os.fsencode(str(repo))
+        self.assertEqual(
+            receipt["repository"]["root_binding"],
+            {
+                "bytes": len(encoded),
+                "sha256": hashlib.sha256(encoded).hexdigest(),
+                "relation": "unclassified",
+                "raw_value_persisted": False,
+            },
+        )
+        self.assertEqual(receipt["repository"]["before"]["head"], head)
+        self.assertEqual(receipt["repository"]["after"]["head"], head)
+        self.assertTrue(receipt["repository"]["clean_precondition_met"])
+        self.assertTrue(receipt["instrumentation"]["valid"])
+
     def test_output_directory_must_be_precreated_external_and_private(self) -> None:
-        repo_local = REPO / ".lmwork0056-telemetry-must-not-be-created"
-        repo_local.unlink(missing_ok=True)
-        self.addCleanup(lambda: repo_local.unlink(missing_ok=True))
+        repo = self.new_repository()
+        repo_local = repo / ".lmwork0056-telemetry-must-not-be-created"
         child_marker = self.new_temporary() / "child-ran"
         completed = subprocess.run(
             self.gate_argv(
@@ -1996,8 +2057,9 @@ fi
                     "open(__import__('sys').argv[1],'w').write('x')",
                     str(child_marker),
                 ],
+                repo=repo,
             ),
-            cwd=REPO,
+            cwd=repo,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             check=False,
@@ -2010,8 +2072,10 @@ fi
         public.chmod(0o755)
         self.addCleanup(public.chmod, 0o700)
         completed = subprocess.run(
-            self.gate_argv(public, [str(PYTHON), "-c", "raise SystemExit(0)"]),
-            cwd=REPO,
+            self.gate_argv(
+                public, [str(PYTHON), "-c", "raise SystemExit(0)"], repo=repo,
+            ),
+            cwd=repo,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             check=False,
@@ -2020,24 +2084,27 @@ fi
         self.assertFalse(list(public.glob("gate-*.json")))
 
     def test_repository_drift_is_integrity_failure_without_rewriting_child(self) -> None:
-        untracked = REPO / ".lmwork0056-untracked-drift-fixture"
+        repo = self.new_repository()
+        untracked = repo / ".lmwork0056-untracked-drift-fixture"
         self.addCleanup(lambda: untracked.unlink(missing_ok=True))
         completed, receipt, _ = self.run_gate(
             "from pathlib import Path;Path('.lmwork0056-untracked-drift-fixture').write_text('x')",
             label="fixture-pass",
+            repo=repo,
         )
         self.assertEqual(completed.returncode, 0)
         self.assertFalse(receipt["instrumentation"]["valid"])
         self.assertFalse(receipt["repository"]["tracked_status_identity"])
         untracked.unlink()
 
-        tracked = REPO / "generated/registry.yaml"
+        tracked = repo / "generated/registry.yaml"
         original = tracked.read_bytes()
         try:
             completed, receipt, _ = self.run_gate(
                 "from pathlib import Path;p=Path('generated/registry.yaml');"
                 "p.write_bytes(p.read_bytes()+b'\\n')",
                 label="fixture-pass",
+                repo=repo,
             )
         finally:
             tracked.write_bytes(original)

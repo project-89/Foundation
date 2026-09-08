@@ -62,3 +62,21 @@ repair/retry or authoring restart is authorized by this note.
 The packet adds only the exact test path, fresh report path, and already
 committed archive-event paths needed for this user-authorized repair/review.
 Its role assignments, stage, claims and scientific authority are unchanged.
+
+## Owner preparation: fixture construction refinement
+
+The initial three-test preparation run returned two failures because a new,
+history-free repository cannot satisfy the unchanged observer's mandatory
+LMWORK-0052 audit binding. The output-directory rejection control passed.
+The failures occurred before a receipt/child run; a before/after identity
+snapshot confirmed the enclosing checkout, index, proof owners and production
+observer/controller bytes were unchanged. This was an owner preparation check,
+not a consumed release attempt.
+
+The fixture now uses a disposable sparse clone with its own Git directory,
+index and working files. Git object alternates provide read-only access to
+the actual history, preserving exact event-introduction authentication.
+Only the tracked registry fixture and six required historical audit files are
+checked out. No audit check is mocked, bypassed or weakened; no full Foundation
+checkout or Lean cache is copied. All three focused checks then passed
+(3 tests, 1.894 seconds). Full-module and clean-candidate verification follow.
