@@ -25,6 +25,10 @@ fresh independent attack (with at most one corrected recheck); run one fused
 release gate; fast-forward canonical main only with its green attestation.
 No direct full-CI retries or authoring-driver resets are authorized by this note.
 
+The first fused gate failed on stale live umbrella custody. Its red attestation
+is retained; see `CUSTODY_CORRECTION.md` for the one narrow owner correction,
+the unchanged scientific sources, and the fresh-candidate review boundary.
+
 Projection ordering matters: commit authority edits (packet, events and compiled
 registry) first. Then regenerate the formal declaration map, render program
 views, and commit the projection-only outputs. The formal projector binds the

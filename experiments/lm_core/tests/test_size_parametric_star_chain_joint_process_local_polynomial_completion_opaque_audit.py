@@ -287,11 +287,11 @@ class Phase46LocalPolynomialOpaqueAuditTests(unittest.TestCase):
 
     def test_historical_umbrella_and_phase45_test_custody_are_rebound(self) -> None:
         expected_root = {
-            "bytes": 11904,
-            "git_blob_oid": "33d9531c788c6860e8fc8a87f0f5bb09204f7536",
+            "bytes": 11970,
+            "git_blob_oid": "dc1e0640e7e858455e41bf0170c617fbea913913",
             "path": "Foundation.lean",
             "sha256":
-                "a4b0b1c7724ff8b061313d71d1af63bb5c618e4bd690ed49ce4cb3ee9be0cf1f",
+                "bc0751ad84aa9389d6b069afb7253b9fb7a678d2aac61188b9c21d6a27574f92",
         }
         for path in (
             PHASE43_MANIFEST_PATH,
@@ -315,10 +315,10 @@ class Phase46LocalPolynomialOpaqueAuditTests(unittest.TestCase):
             phase45_test,
             {
                 "bytes": 17025,
-                "git_blob_oid": "e2fcf07ef292937f8997027ce266df36222eaba7",
+                "git_blob_oid": "153469f17cab4ce5322276a8488666a2f3b4c031",
                 "path": PHASE45_TEST_PATH,
                 "sha256":
-                    "b7bfd025ea8895143086f3dd640b552d9f28e0ff8ddc1afe9a63aa11b2f3f39e",
+                    "7279269f4a15fbf36b613d3f29feb2f6d01937f9f74c9572f0df063ea8859e54",
             },
         )
 
