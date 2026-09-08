@@ -218,7 +218,11 @@ theorem query_prefix_reset (k : State) (x : FreePhases) (previous c : Bool)
 
 theorem query_prefix_endpoint (k : State) (x : FreePhases) (previous c : Bool)
     (w : Fin 6 → Innovation) : queryPrefix k x previous c w 6 = queried k x previous c w := by
-  simp [queryPrefix, queried, predict, endpoint, List.take_of_length_le]
+  change Function.update x (address previous)
+      (target (replay (k (address previous)*signZ c) true ((List.ofFn w).take 6))) =
+    Function.update x (address previous)
+      (target (replay (k (address previous)*signZ c) true (List.ofFn w)))
+  rw [List.take_of_length_le (by simp)]
 
 theorem native_query_phase_range (k : State) (x : FreePhases) (previous c : Bool)
     (w : Fin 6 → Innovation) (n : ℕ) :

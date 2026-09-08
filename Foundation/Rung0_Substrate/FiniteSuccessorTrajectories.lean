@@ -69,9 +69,10 @@ theorem safe_hop_rejects_domain (k : State) (s : Reached) (r : Query) (e : Error
 
 theorem safe_hop_rejects_winding (k : State) (s : Reached) :
     safeHop k s (true, fun _ => (true,0)) ![0,-1] = none := by
+  have hp : predict (k (address s.current)) true (fun _ => (true,0)) = true := rfl
+  have hr : readSuccessor k s.current true (fun _ => (true,0)) = true := rfl
   apply safe_hop_rejects_domain
-  norm_num [hop, physicalHop, move, queried, readSuccessor, predict, endpoint,
-    replay, List.ofFn_succ, lazyStep, alignment, actuate, servoStep, target, Admissible]
+  norm_num [hop, physicalHop, move, queried, hp, hr, actuate, servoStep, target, Admissible]
 
 theorem safe_run_equals_physical (k : State) (s : Reached) (r : ℕ → Query)
     (e : ℕ → Errors) (he : ∀ n, SmallErrors (e n)) (n : ℕ) :
