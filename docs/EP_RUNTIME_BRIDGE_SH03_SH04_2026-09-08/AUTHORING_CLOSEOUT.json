@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "closed",
+  "scope": "three-owner bounded formal component authoring; SH04b preparatory only",
+  "source_commit": "e486fda29719d3c571d77b290eba2ad66c5423ce",
+  "source_tree": "c1551f2bd083a1e14b0c4e1b60e521b669dfdf75",
+  "owners": {
+    "BoundedSuccessorActuation": "a1d0cce21db76945c895f2d84163d2b4799ea8414d06623e30e9fe5dac77cd91",
+    "FiniteSuccessorTrajectories": "1e9e1111863a795f57eb9b2c4059baab009e5de7cf9f02ed2bffcc5bb37b595f",
+    "DelayedSuccessorEligibility": "8c6598666ab223127139a9f8dfe89c7b3d3ec5380cd3207d5daf7b5252d1ecf8"
+  },
+  "explicit_named_new_theorems": 90,
+  "all_owned_theorem_counts": [304, 76, 68, 57, 37],
+  "all_owned_forbidden_axioms": 0,
+  "compiler_audit_calls_used": 25,
+  "compiler_audit_calls_limit": 90,
+  "seconds_to_final_audit": 2793.472179889679,
+  "original_seconds_limit": 7200,
+  "failed_calls_preserved": [1, 3, 5, 7, 9, 12, 16, 18, 21],
+  "timeout_calls": [],
+  "final_build_calls": [22, 23, 24],
+  "final_audit_call": 25,
+  "final_audit_exit_code": 0,
+  "final_audit_seconds": 289.50214195251465,
+  "final_audit_log_sha256": "c87f66dfb92eb15974012b7e10844b33be66c55c78e099a3d97f6d4a045ad357",
+  "independent_source_review": {
+    "actor": "fresh-runtime-referee",
+    "verdict": "PASS-with-punches for narrow formal source review",
+    "semantic_passes": 2,
+    "original_fatal_preserved": true,
+    "reserved_archive": "docs/referee_transcripts/SUBSTRATE_HYBRID_SH03_SH04_BUNDLE_2026-09-08.md"
+  },
+  "new_scientific_attempt": false,
+  "native_stage_acceptance": false,
+  "scientific_credit": false,
+  "registry_adoption": false,
+  "main_updated": false,
+  "release_fuse_consumed": false,
+  "next_action": "Archive the existing independent review, then carry the three exact owners into one later bulk source-integration boundary. Do not restart this closed authoring driver or count preparatory delayed labels as full SH04b."
+}

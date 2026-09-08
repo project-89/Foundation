@@ -1,0 +1,44 @@
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:42:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:50:4: error: Type mismatch
+  actuation_invariant (queried k s.phase s.current r.1 r.2 (address s.current))
+    (queried_selected_admissible k s.phase s.current r.1 r.2) ?m.27 e he
+has type
+  Admissible (actuate (queried k s.phase s.current r.1 r.2 (address s.current)) ?m.27 e)
+but is expected to have type
+  Admissible ((hop k s r e).phase (address s.current))
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:93:2: error: unsolved goals
+p : PMF Bool
+f : Bool → PMF Bool
+y : Bool
+⊢ (p true).toReal * ((f true) y).toReal + (p false).toReal * ((f false) y).toReal =
+    (p false).toReal * ((f false) y).toReal + (p true).toReal * ((f true) y).toReal
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:155:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  PMF.map (Function.const ?m.130 ?b) ?p
+in the target expression
+  PMF.map (fun x => false) (traceLaw k n actual) = PMF.pure false
+
+case neg
+k : State
+next : Successor
+n : ℕ
+ih : ∀ (previous : Bool), PMF.map (correctTrace next previous) (traceLaw k n previous) = survival k next n previous
+previous actual : Bool
+ha : ¬actual = next (address previous)
+hf : correctTrace next previous ∘ List.cons actual = fun x => false
+⊢ PMF.map (fun x => false) (traceLaw k n actual) = PMF.pure false
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:154:16: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵,̵ ̵c̵o̵r̵r̵e̵c̵t̵T̵r̵a̵c̵e̵,̵[̲c̲o̲r̲r̲e̲c̲t̲T̲r̲a̲c̲e̲,̲ ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:162:46: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp [h̵,̵ ̵PMF.pure_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

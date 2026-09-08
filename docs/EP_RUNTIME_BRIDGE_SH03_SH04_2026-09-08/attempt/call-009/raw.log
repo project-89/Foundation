@@ -1,0 +1,12 @@
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:118:9: error: unsolved goals
+case zero
+k : State
+s : Reached
+r : ℕ → Query
+e : ℕ → Errors
+he : ∀ (n : ℕ), SmallErrors (e n)
+i : Cell
+⊢ 0 ≤ 3 / 64
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:212:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

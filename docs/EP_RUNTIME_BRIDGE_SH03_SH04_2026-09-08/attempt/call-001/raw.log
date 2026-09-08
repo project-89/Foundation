@@ -1,0 +1,39 @@
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:88:2: error: unsolved goals
+case false
+x : ℝ
+h : 0 < x - 1 / 2
+this : ¬x < 1 / 2
+⊢ 2⁻¹ ≤ x
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:90:2: error: unsolved goals
+case true
+x : ℝ
+h : 0 < 1 / 2 - x
+this : x < 1 / 2
+⊢ x < 2⁻¹
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:89:21: warning: This simp argument is unused:
+  this
+
+Hint: Omit it from the simp argument list.
+  simp [readLabel,̵ ̵t̵h̵i̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:91:21: warning: This simp argument is unused:
+  this
+
+Hint: Omit it from the simp argument list.
+  simp [readLabel,̵ ̵t̵h̵i̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:125:8: error(lean.unknownIdentifier): Unknown constant `WithLp.ext`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:126:2: error: No goals to be solved
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:262:68: error: unsolved goals
+q : Bool
+j : Fin 2
+⊢ |?m.42 j| ≤ 1 / 32
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:262:4: error: Type mismatch
+  actuation_reaches_prediction (target ?m.40) (target_admissible ?m.40) ?m.41 ?m.42 fun j => ?m.44
+has type
+  readLabel (actuate (target ?m.40) ?m.41 ?m.42) = ?m.41
+but is expected to have type
+  readLabel (drive true (target !q) q fun x => 0) = q
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:289:22: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`

@@ -1,0 +1,19 @@
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:60:29: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean:47:80: error: unsolved goals
+k : State
+s : Reached
+r : Query
+e : Errors
+he : SmallErrors e
+hm :
+  11 / 64 ≤
+    signedMargin (readSuccessor k s.current r.1 r.2)
+      (actuate (queried k s.phase s.current r.1 r.2 (address s.current)) (readSuccessor k s.current r.1 r.2) e)
+hg : 7 / 64 ≤ signedMargin (readSuccessor k s.current r.1 r.2) ((hop k s r e).phase (address s.current))
+ha : Admissible ((hop k s r e).phase (address s.current))
+⊢ (if
+        Admissible ((hop k s r e).phase (address s.current)) ∧
+          7 / 64 ≤ signedMargin (readSuccessor k s.current r.1 r.2) ((hop k s r e).phase (address s.current)) then
+      some (hop k s r e)
+    else none) =
+    some (hop k s r e)

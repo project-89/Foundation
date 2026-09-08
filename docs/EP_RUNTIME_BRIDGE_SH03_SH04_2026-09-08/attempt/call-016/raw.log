@@ -1,0 +1,58 @@
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:270:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (Admissible observed ∧ 7 / 64 ≤ signedMargin q observed)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:279:6: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:274:8: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:280:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:280:2: warning: 'exact ⟨rfl, actuation_reaches_prediction x hx q e he⟩' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:286:6: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:282:8: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:287:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:288:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:289:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:287:2: warning: 'by_cases he : observed = before' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:288:2: warning: '· rw [dif_pos he]; rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:289:2: warning: '· rw [dif_neg he]; rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:295:6: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:291:8: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:292:44: warning: Variable name `hne` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:296:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:296:2: warning: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:303:6: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:298:8: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:299:33: warning: Variable name `hne` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:304:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean:304:2: warning: 'exact ⟨rfl, rfl⟩' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
