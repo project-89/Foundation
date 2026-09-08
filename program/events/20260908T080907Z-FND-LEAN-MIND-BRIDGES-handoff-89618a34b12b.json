@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-runtime-referee",
+  "at": "2026-09-08T08:09:07.479932Z",
+  "branch": "codex/sh01-preparation-20260907",
+  "commit": "304340d4cd8fc79f4ef86ba68bc85a708bb6152e",
+  "content_sha256": "89618a34b12b570eaa9f7f8af02053750ea0503f3bf6a0e04c90531bb643fc11",
+  "id": "20260908T080907Z-FND-LEAN-MIND-BRIDGES-handoff-89618a34b12b",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Stop after committing this archival handoff event alone. Any disposable-repository test isolation repair or new review requires separate explicit authorization; do not relax the strict controller, rerun either consumed fuse, restart authoring, or cut over canonical main."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260908T075937Z-fresh-runtime-referee-b58c65fa",
+    "status": "complete",
+    "summary": "Archival work only is complete: independent SH-01/SH-02 failure report committed alone as 304340d4cd8fc79f4ef86ba68bc85a708bb6152e. Overall review remains FAIL and source adoption is blocked. Scoped semantic PASS and corrected-delta PASS do not override RED sh01-sh02-source-adoption-20260908-v1 or RED sh01-sh02-source-adoption-20260908-v2. V2 attested positive exit_status is null after repository-identity guard abort; the outer controller exited 1. Both immutable red histories and consumed non-retry fuses are preserved. This is a non-gated owner-branch archive, not a new review candidate; no cutover, record-referee, promotion, generated rendering, scientific or harness edits, compiler, test, or gate invocation occurred during archival work.",
+    "validation": [
+      "Read-only archive boundary checks verified report-only commit, clean checkout, canonical main unchanged at 547c46d8e7777822f5dff88f9a932fda40ac6f16, prior integrator FAILED event, and exact red receipts. Report SHA256 166dd84d76e0ab7673fa24d0bc365e311843505fb8e7c42d75ccb6f1a258c2b9; Git blob fdf997e7edaf0bf7bc67bd163924db11c9b5284b. Staged whitespace check passed before the report-only commit. No new test or certification result is claimed."
+    ]
+  },
+  "schema_version": 1
+}
