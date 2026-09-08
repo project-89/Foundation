@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-08T23:03:44.981576Z",
+  "branch": "codex/sh03-sh04-proof-bundle-20260908",
+  "commit": "0237f33f9e630aeb378b8d981dfac89bb75d04ba",
+  "content_sha256": "4571b9d0d4691e75ba5f2ceb066d12c1f7a34b11a6ee1a3b9079ef63062cda11",
+  "id": "20260908T230344Z-FND-LEAN-MIND-BRIDGES-handoff-4571b9d0d469",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this non-rendering event alone. Independent referee archives its completed integration review and authenticates final gate/cutover under the reserved exact report path; close its lease, leave clean, and stop. Do not restart the closed authoring driver or advance full SH04b/SH05."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260908T210712Z-codex-sol-17be420c",
+    "status": "complete",
+    "summary": "Completed one SH03/SH04 bulk source integration. Independent exact-candidate integration PASS-with-punches; green single-use sh03-sh04-component-integration-20260908-v1 attestation and all three suites exit0; guarded canonical main cutover caf65b78 to3e7c99c10e826dd7009fae8f342e79195aae9597. Five scoped registry nodes,544 total;90 named new theorems. Full SH04b/SH05 and native capabilities remain open. Post-cutover result archive is documentary, not an extra certified candidate.",
+    "validation": [
+      "Authenticated all three raw-log hashes and green attestation b629079c346d4fd2db939e0b80e55167d8ba6ea10087e09c78405dc2e0498ca6; cutover receipt2b8fa8bc605a49231d7814d582f75d5c2532584500a2febb0164d019ecb57dd1; main clean at exact attested commit/tree; all five owners/umbrella unchanged; git diff --check."
+    ]
+  },
+  "schema_version": 1
+}
