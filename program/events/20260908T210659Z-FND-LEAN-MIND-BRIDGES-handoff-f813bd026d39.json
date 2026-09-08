@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-08T21:06:59.948963Z",
+  "branch": "codex/sh03-sh04-proof-bundle-20260908",
+  "commit": "729e03fb4cf30a49c19c2928bf12e3de9c885f6e",
+  "content_sha256": "f813bd026d39b418df49679135195532313d10a7bb9d2a6163218a385a6ff0e6",
+  "id": "20260908T210659Z-FND-LEAN-MIND-BRIDGES-handoff-f813bd026d39",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this event alone, then claim exact integration paths and register the three unchanged audited owners for one readiness/review/fused-gate boundary."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260908T210616Z-codex-sol-7c866d70",
+    "status": "complete",
+    "summary": "Scoped one user-authorized SH03/SH04 bulk source integration and exact carried archive events. No proof, registry, stage, runtime or main change.",
+    "validation": [
+      "Initial structural check PASS1941events539nodes; scope-only diff and git diff --check."
+    ]
+  },
+  "schema_version": 1
+}
