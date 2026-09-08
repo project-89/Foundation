@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-08T07:56:17.087937Z",
+  "branch": "codex/sh01-preparation-20260907",
+  "commit": "69d92e59ac46b3c0959375f22305af106bc1bc6e",
+  "content_sha256": "53c5c04871e9907a09876835b2a99a4152e35313a190311f335d44edf93b265b",
+  "id": "20260908T075617Z-FND-LEAN-MIND-BRIDGES-handoff-53c5c04871e9",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Archive independent overall FAIL report and ask user whether to authorize an isolated-fixture repair and a fresh review. Do not restart SH01/SH02 authoring, reuse either consumed review ID/candidate, weaken the outer guard, or cut over main on either red."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260908T065417Z-codex-sol-8c1c6bf0",
+    "status": "failed",
+    "summary": "SH01/SH02 source adoption is blocked, not merged. Candidate 69d92e59ac46b3c0959375f22305af106bc1bc6e tree 25c95b1667f097de470f71dc591667b3d104e598 passed exact owner readiness and the sole independent corrected recheck. Its six-file custody rebind closed F1 without changing Lean sources or check logic. Single-use v2 then went RED when the positive-checkout identity guard observed .lmwork0056-untracked-drift-fixture during an existing Living Mind self-test. Attested positive exit_status is null because the guard aborted; outer controller exited 1. Negative suites were not invoked. Test/control-plane files are unchanged from main. Both red attestations, fuses, logs and failed worktrees remain intact. No further correction or retry was attempted; canonical main remains 547c46d8e7777822f5dff88f9a932fda40ac6f16.",
+    "validation": [
+      "77 focused opaque tests PASS; seven readiness checks PASS; independent corrected-delta PASS; v2 Lean/GenViews PASS; controller suite 219 tests, zero failures/errors, one optional skip; v2 red attestation SHA256 67eabe2c4a8a8b76e7d6ae95d52fe096c475845257e6d01cfb5a308d5acc6979 and positive raw log SHA256 c6ef701c7ddcac6da3b179e77de5ccd20eb37d9b17a2f91e942169c16a5eaf12."
+    ]
+  },
+  "schema_version": 1
+}
