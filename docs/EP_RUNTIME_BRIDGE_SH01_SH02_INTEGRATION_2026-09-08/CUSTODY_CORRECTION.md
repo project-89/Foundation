@@ -85,8 +85,16 @@ Owner-side focused regressions passed: the pinned certificate Python ran
 77 tests in 1.289 seconds, no failures, errors, or skips. This is a focused
 compatibility check, not a rerun of the consumed full release gate.
 
-The corrected candidate needs focused opaque-audit regressions, exact owner
-readiness, and the one allowed independent corrected recheck. Under
+The repeatable readiness check on correction commit `9493664d00aff604807bb45e7aafffe52ee64ab4`
+passed strict validation, then stopped on the now-stale committed-source
+inventory. The formal declaration map remained current. The official program
+renderer refreshed only the Git blob and SHA-256 fields for these six files
+in `generated/living_mind_inventory.json` (twelve value substitutions); no
+claim, count, credit, or formal-source snapshot changed. Those projection
+updates are committed after their source correction, before new readiness.
+
+The corrected candidate still needs exact owner readiness and the one allowed
+independent corrected recheck. Under
 `docs/REVIEW_GATE_PROTOCOL.md`, only a new clean commit with new readiness may
 enter a new single-use review ID. The old ID/candidate may never be rerun.
 There is still at most one eventual bulk source cutover, and only a green
