@@ -31,11 +31,12 @@ def sampledRun (k : State) (start : Bool) (r : ℕ → Query) : ℕ → Bool
   | 0 => start
   | n+1 => readSuccessor k (sampledRun k start r n) (r n).1 (r n).2
 
-/-- Runtime-facing admission uses only predicted versus observed phase margin.
-Failure produces no next active state; the canonical settle retains its disposition. -/
+/-- Exact-phase admission checks the decoder domain and prediction margin.
+Failure produces no next active state. This is not a noisy-sensor or full Nursery runtime. -/
 def safeHop (k : State) (s : Reached) (r : Query) (e : Errors) : Option Reached :=
   let after := hop k s r e
-  if 7/64 ≤ signedMargin (readSuccessor k s.current r.1 r.2)
+  if Admissible (after.phase (address s.current)) ∧
+      7/64 ≤ signedMargin (readSuccessor k s.current r.1 r.2)
       (after.phase (address s.current)) then some after else none
 
 def safeRun (k : State) (s : Reached) (r : ℕ → Query) (e : ℕ → Errors) : ℕ → Option Reached
@@ -52,7 +53,25 @@ theorem safe_hop_admits_bounded (k : State) (s : Reached) (r : Query)
       (readSuccessor k s.current r.1 r.2)
       (actuate (queried k s.phase s.current r.1 r.2 (address s.current))
         (readSuccessor k s.current r.1 r.2) e) by linarith)
-  simp [safeHop, hg]
+  have ha : Admissible ((hop k s r e).phase (address s.current)) := by
+    simpa [hop, physicalHop, move] using
+      actuation_invariant _ (queried_selected_admissible k s.phase s.current r.1 r.2)
+        (readSuccessor k s.current r.1 r.2) e he
+  exact if_pos (And.intro ha hg)
+
+theorem safe_hop_rejects_domain (k : State) (s : Reached) (r : Query) (e : Errors)
+    (h : ¬ Admissible ((hop k s r e).phase (address s.current))) :
+    safeHop k s r e = none := by
+  have hg : ¬ (Admissible ((hop k s r e).phase (address s.current)) ∧
+      7/64 ≤ signedMargin (readSuccessor k s.current r.1 r.2)
+        ((hop k s r e).phase (address s.current))) := fun hg => h hg.1
+  exact if_neg hg
+
+theorem safe_hop_rejects_winding (k : State) (s : Reached) :
+    safeHop k s (true, fun _ => (true,0)) ![0,-1] = none := by
+  apply safe_hop_rejects_domain
+  norm_num [hop, physicalHop, move, queried, readSuccessor, predict, endpoint,
+    replay, List.ofFn_succ, lazyStep, alignment, actuate, servoStep, target, Admissible]
 
 theorem safe_run_equals_physical (k : State) (s : Reached) (r : ℕ → Query)
     (e : ℕ → Errors) (he : ∀ n, SmallErrors (e n)) (n : ℕ) :

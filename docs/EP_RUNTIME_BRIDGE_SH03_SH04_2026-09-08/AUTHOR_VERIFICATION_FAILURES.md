@@ -40,3 +40,20 @@ actuator, error tolerance, learning law or axiom policy is authorized. The
 one semantic correction/recheck pass remains on this same authoring clock.
 Final review and verification outcomes are recorded separately after they
 actually complete.
+
+## Single semantic correction pass
+
+The completed independent first pass returned FATAL for source candidate
+41a59037a60d1f32038cdd4d2f847c63f6ab5883 as written, with the domain check as
+its one required semantic repair. It also retained the scalar-port/full-
+Nursery distinction, per-hop versus whole-array law distinction, strict
+delay < lifetime boundary, exact-phase versus sensor-noise distinction, and
+the preparatory delayed-label ceiling. BUNDLE.md states each limitation.
+
+The correction adds Admissible to both admission guards, preserves the
+bounded-error positive theorems, and adds rejection proofs for the actual
+all-hold-query / errors (0,-1) counterexample. Compiler call 016 failed because
+the new named predicate needed its explicit Decidable instance; Lean emitted
+error-recovery sorry warnings in that FAILED build, not authored proof escapes.
+Call 017 compiles the corrected SH-03 owner cleanly. The original audit is
+unchanged, and the failure records remain on the original shared clock.

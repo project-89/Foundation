@@ -19,6 +19,8 @@ abbrev Errors := Fin 2 → ℝ
 /-- Absolute output phase in units of pi; not the query's relative polarity. -/
 def target (q : Bool) : ℝ := if q then 0 else 1
 def Admissible (x : ℝ) : Prop := -(1/8 : ℝ) ≤ x ∧ x ≤ 9/8
+instance (x : ℝ) : Decidable (Admissible x) :=
+  inferInstanceAs (Decidable (-(1/8 : ℝ) ≤ x ∧ x ≤ 9/8))
 def SmallErrors (e : Errors) : Prop := ∀ j, |e j| ≤ 1/32
 def servoStep (x : ℝ) (q : Bool) (e : ℝ) : ℝ := (x + target q)/2 + e
 def actuate (x : ℝ) (q : Bool) (e : Errors) : ℝ :=
@@ -267,7 +269,7 @@ theorem learned_physical_error_improves (next : Successor) (cue : Cell → Bool)
 /-- This checks realization of the prediction, never the evaluator's private truth. -/
 def settle (q : Bool) (before observed : ℝ) :
     TransactionalGrowthOutcome Bool ℝ before observed :=
-  if 7/64 ≤ signedMargin q observed then .committed (readLabel observed)
+  if Admissible observed ∧ 7/64 ≤ signedMargin q observed then .committed (readLabel observed)
   else if h : observed = before then .restored (readLabel before) ⟨h⟩
   else .quarantined (readLabel before)
 
@@ -276,13 +278,14 @@ theorem settle_commits_derived (x : ℝ) (hx : Admissible x) (q : Bool) (e : Err
       (settle q x (actuate x q e)).logicalState = q := by
   have hm : 7/64 ≤ signedMargin q (actuate x q e) := by
     linarith [actuation_margin x hx q e he]
-  rw [settle, if_pos hm]
+  rw [settle, if_pos ⟨actuation_invariant x hx q e he, hm⟩]
   exact ⟨rfl, actuation_reaches_prediction x hx q e he⟩
 
 theorem failed_settle_retains_logical (q : Bool) (before observed : ℝ)
     (h : ¬ 7/64 ≤ signedMargin q observed) :
     (settle q before observed).logicalState = readLabel before := by
-  rw [settle, if_neg h]
+  have hg : ¬ (Admissible observed ∧ 7/64 ≤ signedMargin q observed) := fun hg => h hg.2
+  rw [settle, if_neg hg]
   by_cases he : observed = before
   · rw [dif_pos he]; rfl
   · rw [dif_neg he]; rfl
@@ -290,8 +293,26 @@ theorem failed_settle_retains_logical (q : Bool) (before observed : ℝ)
 theorem failed_unrestored_quarantined (q : Bool) (before observed : ℝ)
     (h : ¬ 7/64 ≤ signedMargin q observed) (hne : observed ≠ before) :
     (settle q before observed).kind = .quarantined := by
-  rw [settle, if_neg h, dif_neg hne]
+  have hg : ¬ (Admissible observed ∧ 7/64 ≤ signedMargin q observed) := fun hg => h hg.2
+  rw [settle, if_neg hg, dif_neg hne]
   rfl
+
+theorem out_of_domain_quarantined (q : Bool) (before observed : ℝ)
+    (h : ¬ Admissible observed) (hne : observed ≠ before) :
+    (settle q before observed).kind = .quarantined ∧
+      (settle q before observed).logicalState = readLabel before := by
+  have hg : ¬ (Admissible observed ∧ 7/64 ≤ signedMargin q observed) := fun hg => h hg.1
+  rw [settle, if_neg hg, dif_neg hne]
+  exact ⟨rfl,rfl⟩
+
+/-- The first review's winding-alias counterexample now fails closed. -/
+theorem rejected_winding_witness :
+    actuate 0 true ![0,-1] = -1 ∧ signedMargin true (-1) = 3/2 ∧
+      Real.cos (Real.pi*(-1)) = -1 ∧
+      (settle true 0 (-1)).kind = .quarantined := by
+  refine ⟨by norm_num [actuate, servoStep, target], by norm_num [signedMargin],
+    by simp, ?_⟩
+  exact (out_of_domain_quarantined true 0 (-1) (by norm_num [Admissible]) (by norm_num)).1
 
 def drive (enabled : Bool) (x : ℝ) (q : Bool) (e : Errors) : ℝ :=
   if enabled then actuate x q e else x
