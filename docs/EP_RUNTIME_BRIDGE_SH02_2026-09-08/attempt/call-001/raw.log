@@ -1,0 +1,37 @@
+Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:95:50: error: Tactic `rfl` failed: The left-hand side
+  loss false (alignment false false)
+is not definitionally equal to the right-hand side
+  loss (alignment false false) false
+
+case false.false.false
+⊢ loss false (alignment false false) = loss (alignment false false) false
+Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:95:50: error: Tactic `rfl` failed: The left-hand side
+  loss false (alignment false true)
+is not definitionally equal to the right-hand side
+  loss (alignment false false) true
+
+case false.false.true
+⊢ loss false (alignment false true) = loss (alignment false false) true
+Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:95:50: error: Tactic `rfl` failed: The left-hand side
+  loss true (alignment false false)
+is not definitionally equal to the right-hand side
+  loss (alignment true false) false
+
+case true.false.false
+⊢ loss true (alignment false false) = loss (alignment true false) false
+Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:95:50: error: Tactic `rfl` failed: The left-hand side
+  loss true (alignment false true)
+is not definitionally equal to the right-hand side
+  loss (alignment true false) true
+
+case true.false.true
+⊢ loss true (alignment false true) = loss (alignment true false) true
+Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:102:66: error: unsolved goals
+k : State
+i : Cell
+c target : Bool
+w : Fin 6 → Innovation
+⊢ (if target = alignment c (predict (k i) c w) then 0 else 1) =
+    if alignment c (predict (k i) c w) = target then 0 else 1
+Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:188:16: error: expected token
+Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:226:16: error: expected token

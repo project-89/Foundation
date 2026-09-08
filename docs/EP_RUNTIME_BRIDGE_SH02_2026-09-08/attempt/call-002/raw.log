@@ -1,0 +1,32 @@
+Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:194:55: error: unsolved goals
+next : Successor
+cue : Cell → Bool
+hs :
+  {words | GoodAcquisition next cue words} =
+    Set.univ.pi fun i => {w | GoodTraining 0 (cue i) (alignment (next i) (cue i)) w}
+⊢ 15 / 16 ≤ (31 / 32) ^ 2
+Foundation.Rung0.ObservedSuccessorAssociationLearning.sh02_observed_successor_probability (next : Successor)
+  (cue : Cell → Bool) :
+  15 / 16 ≤
+    acquisitionMeasure
+      {words |
+        Initial (learned next cue words) ∧
+          Physical (learned next cue words) ∧
+            (∀ (i : Cell) (e : Bool),
+                predictionRisk (learned next cue words i) e (next i) ≤ predictionRisk 0 e (next i) - 1 / 2048) ∧
+              bankRisk (learned next cue words) next ≤ 1 / 2 - 1 / 2048}
+Foundation.Rung0.ObservedSuccessorAssociationLearning.fresh_readout_error (k : State) (i : Cell) (c target : Bool) :
+  ∫ (w : Fin 6 → Innovation), if readSuccessor k (symbol i) c w = target then 0 else 1 ∂stepProductMeasure 6 =
+    predictionRisk (k i) c target
+Foundation.Rung0.ObservedSuccessorAssociationLearning.one_sided_swap_strictly_worse (c : Bool) (w : TrainingWords)
+  (hg : GoodTraining 0 c (alignment true c) w) (e : Bool) :
+  predictionRisk (episode zero (false, true) c w 0) e true + 1 / 2048 ≤
+    predictionRisk (portedEpisode zero true (false, true) c w 0) e true
+Foundation.Rung0.ObservedSuccessorAssociationLearning.simultaneous_slot_port_swap_covariance (k : State)
+  (pair : ObservedPair) (c : Bool) (w : TrainingWords) : portedEpisode k true (swapSlots pair) c w = episode k pair c w
+Foundation.Rung0.ObservedSuccessorAssociationLearning.shuffled_transition_zero_mean_write (k : State)
+  (pair : ObservedPair) (c : Bool) :
+  ∫ (r : Bool × TrainingWords),
+      decode (shuffledEpisode k pair c r (address pair.1)) -
+        decode (k (address pair.1)) ∂(PMF.uniformOfFintype Bool).toMeasure.prod trainingMeasure =
+    0
