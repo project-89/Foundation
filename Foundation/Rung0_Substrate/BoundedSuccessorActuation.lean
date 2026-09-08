@@ -276,19 +276,22 @@ theorem settle_commits_derived (x : ℝ) (hx : Admissible x) (q : Bool) (e : Err
       (settle q x (actuate x q e)).logicalState = q := by
   have hm : 7/64 ≤ signedMargin q (actuate x q e) := by
     linarith [actuation_margin x hx q e he]
-  simp [settle, hm, TransactionalGrowthOutcome.kind, TransactionalGrowthOutcome.logicalState,
-    actuation_reaches_prediction x hx q e he]
+  rw [settle, if_pos hm]
+  exact ⟨rfl, actuation_reaches_prediction x hx q e he⟩
 
 theorem failed_settle_retains_logical (q : Bool) (before observed : ℝ)
     (h : ¬ 7/64 ≤ signedMargin q observed) :
     (settle q before observed).logicalState = readLabel before := by
-  simp only [settle, if_neg h]
-  split_ifs <;> rfl
+  rw [settle, if_neg h]
+  by_cases he : observed = before
+  · rw [dif_pos he]; rfl
+  · rw [dif_neg he]; rfl
 
 theorem failed_unrestored_quarantined (q : Bool) (before observed : ℝ)
     (h : ¬ 7/64 ≤ signedMargin q observed) (hne : observed ≠ before) :
     (settle q before observed).kind = .quarantined := by
-  simp [settle, h, hne, TransactionalGrowthOutcome.kind]
+  rw [settle, if_neg h, dif_neg hne]
+  rfl
 
 def drive (enabled : Bool) (x : ℝ) (q : Bool) (e : Errors) : ℝ :=
   if enabled then actuate x q e else x
