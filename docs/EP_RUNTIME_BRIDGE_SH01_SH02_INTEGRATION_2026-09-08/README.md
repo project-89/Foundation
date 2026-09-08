@@ -25,6 +25,12 @@ fresh independent attack (with at most one corrected recheck); run one fused
 release gate; fast-forward canonical main only with its green attestation.
 No direct full-CI retries or authoring-driver resets are authorized by this note.
 
+Projection ordering matters: commit authority edits (packet, events and compiled
+registry) first. Then regenerate the formal declaration map, render program
+views, and commit the projection-only outputs. The formal projector binds the
+latest committed authority snapshot, so generating a map before committing its
+authority inputs leaves stale commit bindings even if the numerical counts agree.
+
 The referee must examine SH-01 before SH-02, all negative controls, the SH-02
 audit timeout and its single additive instrumentation repair, and the limits of
 the successor model. The reserved report is
