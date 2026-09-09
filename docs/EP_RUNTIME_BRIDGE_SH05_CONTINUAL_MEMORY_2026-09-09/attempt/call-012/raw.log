@@ -1,0 +1,61 @@
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:75:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sense (cue 0 e)
+in the target expression
+  (if ?i = 0 ∧ old ≠ !old then
+      { decoded := some ?i, prediction := some old, observed := some !old, permitted := true, remaining := 8 }
+    else emptyControl) =
+    fullPermission !old
+
+e : ℝ
+he : |e| ≤ 1 / 16
+old : Bool
+⊢ (if ?i = 0 ∧ old ≠ !old then
+      { decoded := some ?i, prediction := some old, observed := some !old, permitted := true, remaining := 8 }
+    else emptyControl) =
+    fullPermission !old
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:100:14: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:108:21: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:136:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (Option Bool)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:138:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (Option Bool)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:165:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace Scenario
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:166:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (Tape 8)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:166:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (Query × Tape 8)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:168:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:169:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:168:2: warning: 'unfold scenarioMeasure' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:169:2: warning: 'infer_instance' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:178:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite ↑A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

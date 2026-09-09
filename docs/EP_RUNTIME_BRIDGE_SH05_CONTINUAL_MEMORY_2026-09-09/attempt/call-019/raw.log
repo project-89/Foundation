@@ -1,0 +1,107 @@
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:244:40: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:635:12: error: Tactic `rfl` failed: The left-hand side
+  match some i with
+  | none => none
+  | some i => Option.map (fun y => readLabel (actuate 0 y fun x => 0)) (l i)
+is not definitionally equal to the right-hand side
+  none
+
+case none
+l : Lookup
+i : Cell
+e : ℝ
+he : |e| ≤ 1 / 16
+h : l i = none
+⊢ (match some i with
+    | none => none
+    | some i => Option.map (fun y => readLabel (actuate 0 y fun x => 0)) (l i)) =
+    none
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:639:4: error: Type mismatch
+  actuation_reaches_prediction 0
+    (of_eq_true
+      (Eq.trans
+        (Eq.trans
+          (congr
+            (congrArg And
+              (eq_true
+                (Mathlib.Meta.NormNum.isRat_le_true
+                  (Mathlib.Meta.NormNum.isRat_neg (Eq.refl Neg.neg)
+                    (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+                      (Mathlib.Meta.NormNum.isNNRat_div
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+                          (Eq.refl (Nat.mul 1 1)) (Eq.refl 8))))
+                    (Eq.refl (Int.negOfNat 1)))
+                  (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+                  (Eq.refl true))))
+            (eq_true
+              (Mathlib.Meta.NormNum.isRat_le_true
+                (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+                (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9)))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+                      (Eq.refl (Nat.mul 9 1)) (Eq.refl 8))))
+                (Eq.refl true))))
+          (and_self True))
+        (eq_true True.intro)))
+    y (fun x => 0) fun j =>
+    Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+          (Mathlib.Meta.NormNum.isNat_abs_nonneg (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 32))))
+            (Eq.refl (Nat.mul 1 1)) (Eq.refl 32))))
+      (Eq.refl true)
+has type
+  readLabel (actuate 0 y fun x => 0) = y
+but is expected to have type
+  Option.map (fun y => readLabel (actuate 0 y fun x => 0)) (l i) = some y
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:637:15: warning: This simp argument is unused:
+  Option.map_some
+
+Hint: Omit it from the simp argument list.
+  simp only ̵[̵O̵p̵t̵i̵o̵n̵.̵m̵a̵p̵_̵s̵o̵m̵e̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:702:24: error: Application type mismatch: The argument
+  neutral_abstains
+has type
+  sense neutralCue = none
+of sort `Prop` but is expected to have type
+  Fin 6 → Innovation
+of sort `Type` in the application
+  read_abstains ?m.7 ?m.8 neutral_abstains
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:701:50: error: unsolved goals
+k : State
+tau c : Bool
+w : Fin 6 → Innovation
+⊢ answerLoss tau (NoisyOscillatorCueReadout.read k neutralCue c w) = 1
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:741:83: warning: This simp argument is unused:
+  List.ofFn_const
+
+Hint: Omit it from the simp argument list.
+  simp [wordHistories, branchHistories, forcedTraining, extremeRaw, forcedHistory,̵ ̵L̵i̵s̵t̵.̵o̵f̵F̵n̵_̵c̵o̵n̵s̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:745:50: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:748:2: error: No goals to be solved
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:758:46: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  train fullCell 0 false y (forcedTraining false) 0
+in the target expression
+  saturated fullCell 0 false y (forcedTraining false)
+
+y : Bool
+hp : train fullCell 0 false y (forcedTraining false) 0 = 65536
+⊢ saturated fullCell 0 false y (forcedTraining false)

@@ -1,0 +1,56 @@
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:29:63: error: unsolved goals
+case «0»
+⊢ Real.sin (-Real.pi / 6) = -2⁻¹
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:30:44: warning: This simp argument is unused:
+  Real.sin_neg
+
+Hint: Omit it from the simp argument list.
+  simp [cue_sine, cuePhase, Real.sin_n̵e̵g̵,̵ ̵R̵e̵a̵l̵.̵s̵i̵n̵_̵pi_div_six]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:58:2: error: unsolved goals
+case «0»
+o : Oscillator
+hm : 0 < margin ((fun i => i) ⟨0, ⋯⟩) o
+h : o.phase.sin < -(1 / 4)
+⊢ o.phase.sin < -4⁻¹
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:60:2: error: unsolved goals
+case «1»
+o : Oscillator
+hm : 0 < margin ((fun i => i) ⟨1, ⋯⟩) o
+h : 1 / 4 < o.phase.sin
+hn : ¬o.phase.sin < -(1 / 4)
+⊢ (if o.phase.sin < -4⁻¹ then some 0 else if 4⁻¹ < o.phase.sin then some 1 else none) = some 1
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:59:17: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp [sense,̵ ̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:62:17: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp [sense, h,̵ ̵h̵n]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:62:20: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  simp [sense, h,̵ ̵h̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:97:33: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case some
+tau b : Bool
+⊢ (0 ≤
+      match some b with
+      | none => 1
+      | some b => if b = tau then 0 else 1) ∧
+    (match some b with
+      | none => 1
+      | some b => if b = tau then 0 else 1) ≤
+      1

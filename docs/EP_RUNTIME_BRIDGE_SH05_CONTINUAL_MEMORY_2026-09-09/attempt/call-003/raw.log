@@ -1,0 +1,10 @@
+Foundation/Rung0_Substrate/RepeatedAssociationAdmission.lean:274:4: error: Type mismatch: After simplification, term
+  physical_write_support k hk i (trainingObservations (k i) c y false (w false))
+    (trainingObservations (k i) c y true (w true)) v u h
+ has type
+  @Eq NNReal
+    (primitiveCoupling
+      (write k i (trainingObservations (k i) c y false (w false)) (trainingObservations (k i) c y true (w true))) ⋯ v u)
+    (primitiveCoupling k ⋯ v u)
+but is expected to have type
+  @Eq NNReal (primitiveCoupling (train k i c y w) ⋯ v u) (primitiveCoupling k ⋯ v u)

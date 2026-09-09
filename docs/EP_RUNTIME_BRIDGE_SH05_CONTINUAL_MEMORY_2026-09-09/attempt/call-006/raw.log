@@ -1,0 +1,13 @@
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:58:2: error: unsolved goals
+case «0»
+o : Oscillator
+hm : 0 < margin ((fun i => i) ⟨0, ⋯⟩) o
+h : o.phase.sin < -(1 / 4)
+⊢ some 0 = some ⟨0, ⋯⟩
+Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean:60:2: error: unsolved goals
+case «1»
+o : Oscillator
+hm : 0 < margin ((fun i => i) ⟨1, ⋯⟩) o
+h : 1 / 4 < o.phase.sin
+hn : ¬o.phase.sin < -(1 / 4)
+⊢ some 1 = some ⟨1, ⋯⟩

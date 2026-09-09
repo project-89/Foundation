@@ -1,0 +1,391 @@
+/- SH05: observed mismatch ownership, actual joint law, controls and finite census.
+Unreviewed author candidate. No reward-only, novelty or runtime promotion. -/
+import Foundation.Rung0_Substrate.ContinualAssociationLineage
+
+namespace Foundation.Rung0.ContinualAssociationControls
+
+open BoundedLocalAssociationLearning ObservedSuccessorAssociationLearning
+open BoundedSuccessorActuation FiniteSuccessorTrajectories SuccessorTrajectoryPushforward
+open RepeatedAssociationAdmission NoisyOscillatorCueReadout ContinualAssociationLineage
+open MeasureTheory
+open scoped BigOperators ENNReal
+noncomputable section
+
+local instance : MeasurableSpace (Option Bool) := ⊤
+local instance : MeasurableSingletonClass (Option Bool) := ⟨fun _ => trivial⟩
+local instance : MeasurableSpace (Tape 3) := tapeMeasurable 3
+local instance : MeasurableSpace (Tape 8) := tapeMeasurable 8
+local instance : Finite (Tape 3) := tapeFinite 3
+local instance : Finite (Tape 8) := tapeFinite 8
+local instance : MeasurableSingletonClass (Tape 3) := tapeSingleton 3
+local instance : MeasurableSingletonClass (Tape 8) := tapeSingleton 8
+local instance : IsProbabilityMeasure (tapeMeasure 3) := tapeProbability 3
+local instance : IsProbabilityMeasure (tapeMeasure 8) := tapeProbability 8
+
+/-- Frozen protocol fields. Integer counters are encoded by their bounded ranges. -/
+structure Control where
+  decoded : Option Cell := none
+  probe : Bool := false
+  prediction : Option Bool := none
+  observed : Option Bool := none
+  permitted : Bool := false
+  remaining : Fin 9 := 0
+  saturation : Bool := false
+  boundary : Fin 14 := 0
+  branch : Bool := false
+  trial : Fin 16385 := 0
+  step : Fin 7 := 0
+  polynomial : Fin 14 := 0
+  minusTotal : Fin 32769 := 16384
+  plusTotal : Fin 32769 := 16384
+  contrastNumerator : Fin 65537 := 32768
+  proposal : Fin 131073 := 65536
+
+def emptyControl : Control := {}
+
+/-- Only the observed port, own prediction and subsequently observed outcome enter. -/
+def grant (o : Oscillator) (prediction : Option Bool) (outcome : Bool) : Control :=
+  match sense o, prediction with
+  | some i, some p =>
+    if i = 0 ∧ p ≠ outcome then
+      { decoded := some i, prediction := some p, observed := some outcome,
+        permitted := true, remaining := 8 }
+    else emptyControl
+  | _, _ => emptyControl
+
+def fullPermission (outcome : Bool) : Control :=
+  { decoded := some 0, prediction := some (!outcome), observed := some outcome,
+    permitted := true, remaining := 8 }
+
+def writeTick (k : State) (c : Control) (w : TrainingWords) : State × Control :=
+  if c.permitted ∧ 0 < c.remaining.val then
+    match c.decoded, c.observed with
+    | some i, some y =>
+      if i = 0 then
+        let flag := decide (32768 < |train k i false (alignment y false) w i|)
+        let next : Control := if c.remaining.val = 1 then { saturation := flag }
+          else { c with remaining := ⟨c.remaining.val-1, by have h := c.remaining.isLt; omega⟩,
+                        saturation := flag }
+        (execute k (i,y) w, next)
+      else (k, emptyControl)
+    | _, _ => (k, emptyControl)
+  else (k, emptyControl)
+
+def writeSeries : (n : ℕ) → State → Control → Tape n → State × Control
+  | 0, k, c, _ => (k,c)
+  | n+1, k, c, w =>
+    let next := writeTick k c w.1
+    writeSeries n next.1 next.2 w.2
+
+theorem matched_success_no_permission (i : Cell) (e : ℝ) (he : |e| ≤ 1/16) (y : Bool) :
+    grant (cue i e) (some y) y = emptyControl := by
+  simp only [grant, sense_cue i e he, ne_eq, not_true_eq_false, and_false, if_false]
+
+theorem mismatch_opens (e : ℝ) (he : |e| ≤ 1/16) (old : Bool) :
+    grant (cue 0 e) (some old) (!old) = fullPermission (!old) := by
+  unfold grant
+  rw [sense_cue 0 e he]
+  cases old <;> rfl
+
+theorem other_port_no_permission (e : ℝ) (he : |e| ≤ 1/16) (p y : Bool) :
+    grant (cue 1 e) (some p) y = emptyControl := by
+  simp only [grant, sense_cue 1 e he]
+  norm_num
+
+theorem absent_prediction_no_permission (o : Oscillator) (y : Bool) :
+    grant o none y = emptyControl := by cases h : sense o <;> simp [grant, h]
+
+theorem ambiguous_port_no_permission (p : Option Bool) (y : Bool) :
+    grant neutralCue p y = emptyControl := by simp only [grant, neutral_abstains]
+
+theorem empty_tick (k : State) (w : TrainingWords) :
+    writeTick k emptyControl w = (k,emptyControl) := rfl
+
+theorem empty_series (n : ℕ) (k : State) (w : Tape n) :
+    (writeSeries n k emptyControl w).1 = k := by
+  induction n generalizing k with
+  | zero => rfl
+  | succ n ih => simpa only [writeSeries, empty_tick] using ih k w.2
+
+def readyControl (y : Bool) (n : Fin 9) (flag : Bool) : Control :=
+  { decoded := some 0, prediction := some (!y), observed := some y,
+    permitted := true, remaining := n, saturation := flag }
+def doneControl (flag : Bool) : Control := { saturation := flag }
+def saturationFlag (k : State) (y : Bool) (w : TrainingWords) : Bool :=
+  decide (32768 < |train k 0 false (alignment y false) w 0|)
+
+theorem ready_tick_one (k : State) (y flag : Bool) (w : TrainingWords) :
+    writeTick k (readyControl y 1 flag) w =
+      (execute k (0,y) w, doneControl (saturationFlag k y w)) := rfl
+
+theorem ready_tick_more (n : ℕ) (hn : n+2 < 9) (k : State) (y flag : Bool) (w : TrainingWords) :
+    writeTick k (readyControl y ⟨n+2,hn⟩ flag) w =
+      (execute k (0,y) w,
+        readyControl y ⟨n+1, by omega⟩ (saturationFlag k y w)) := by
+  have hp : 0 < n+2 := by omega
+  have he : n+2 ≠ 1 := by omega
+  simp [writeTick, readyControl, hp, he, saturationFlag]
+
+theorem ready_series_memory (n : ℕ) (hn : n+1 < 9) (k : State) (y flag : Bool)
+    (w : Tape (n+1)) :
+    (writeSeries (n+1) k (readyControl y ⟨n+1,hn⟩ flag) w).1 =
+      run (n+1) k (revisionJobs (n+1) y) w := by
+  induction n generalizing k flag with
+  | zero =>
+    change (writeTick k (readyControl y 1 flag) w.1).1 = execute k (0,y) w.1
+    rw [ready_tick_one]
+  | succ n ih =>
+    rw [writeSeries, ready_tick_more n hn]
+    exact ih (by omega) (execute k (0,y) w.1) (saturationFlag k y w.1) w.2
+
+theorem ready_series_done (n : ℕ) (hn : n+1 < 9) (k : State) (y flag : Bool)
+    (w : Tape (n+1)) :
+    ∃ b, (writeSeries (n+1) k (readyControl y ⟨n+1,hn⟩ flag) w).2 = doneControl b := by
+  induction n generalizing k flag with
+  | zero =>
+    refine ⟨saturationFlag k y w.1, ?_⟩
+    change (writeTick k (readyControl y 1 flag) w.1).2 = _
+    rw [ready_tick_one]
+  | succ n ih =>
+    rw [writeSeries, ready_tick_more n hn]
+    exact ih (by omega) (execute k (0,y) w.1) (saturationFlag k y w.1) w.2
+
+theorem permitted_eight_refines (k : State) (y : Bool) (w : Tape 8) :
+    (writeSeries 8 k (fullPermission y) w).1 = run 8 k (revisionJobs 8 y) w :=
+  ready_series_memory 7 (by norm_num) k y false w
+
+theorem permission_consumed (k : State) (y : Bool) (w : Tape 8) :
+    (writeSeries 8 k (fullPermission y) w).2.permitted = false ∧
+    (writeSeries 8 k (fullPermission y) w).2.remaining = 0 ∧
+    (writeSeries 8 k (fullPermission y) w).2.decoded = none ∧
+    (writeSeries 8 k (fullPermission y) w).2.observed = none ∧
+    (writeSeries 8 k (fullPermission y) w).2.prediction = none := by
+  obtain ⟨b,hb⟩ := ready_series_done 7 (by norm_num) k y false w
+  change (writeSeries 8 k (fullPermission y) w).2 = doneControl b at hb
+  rw [hb]
+  exact ⟨rfl,rfl,rfl,rfl,rfl⟩
+
+def changedLineage (target : Successor) (w : Tape 3) (q : Query) (r : Tape 8) : State × Control :=
+  writeSeries 8 (afterB target w)
+    (grant (cue 0 0) (freshAnswer (afterB target w) (cue 0 0) q) (!(target 0))) r
+
+def unchangedTwin (target : Successor) (w : Tape 3) (q : Query) (r : Tape 8) : State × Control :=
+  writeSeries 8 (afterB target w)
+    (grant (cue 0 0) (freshAnswer (afterB target w) (cue 0 0) q) (target 0)) r
+
+def Detected (target : Successor) (w : Tape 3) (q : Query) : Prop :=
+  freshAnswer (afterB target w) (cue 0 0) q = some (target 0)
+
+theorem changed_refines (target : Successor) (w : Tape 3) (q : Query) (r : Tape 8)
+    (hd : Detected target w q) :
+    (changedLineage target w q r).1 = run 8 (afterB target w) (revisionJobs 8 (!(target 0))) r := by
+  unfold changedLineage
+  rw [hd, mismatch_opens 0 (by norm_num), permitted_eight_refines]
+
+theorem unchanged_twin_exact (target : Successor) (w : Tape 3) (q : Query) (r : Tape 8)
+    (hd : Detected target w q) : (unchangedTwin target w q r).1 = afterB target w := by
+  unfold unchangedTwin
+  rw [hd, matched_success_no_permission 0 0 (by norm_num), empty_series]
+
+theorem raw_correct_mass (k : State) (i : Cell) (e : ℝ) (he : |e| ≤ 1/16) (tau : Bool) :
+    rawQuery.toMeasure {q | freshAnswer k (cue i e) q = some tau} = kernel k (symbol i) tau := by
+  calc
+    rawQuery.toMeasure {q | freshAnswer k (cue i e) q = some tau} =
+        (freshLaw k (cue i e)).toMeasure {some tau} :=
+      (PMF.toMeasure_map_apply _ _ _ (measurable_of_finite _) (measurableSet_singleton _)).symm
+    _ = ((kernel k (symbol i)).map some).toMeasure {some tau} := by rw [fresh_law_exact k i e he]
+    _ = (kernel k (symbol i)).toMeasure {tau} := by
+      rw [PMF.toMeasure_map_apply _ _ _ (measurable_of_finite _) (measurableSet_singleton _)]
+      congr 1
+      ext b
+      simp
+    _ = kernel k (symbol i) tau := PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)
+
+theorem raw_correct_real (k : State) (i : Cell) (e : ℝ) (he : |e| ≤ 1/16) (tau : Bool) :
+    (rawQuery.toMeasure {q | freshAnswer k (cue i e) q = some tau}).toReal =
+      1-balancedRisk (k i) tau := by
+  rw [raw_correct_mass k i e he]
+  have h := balanced_kernel_error k (symbol i) tau
+  rw [address_symbol] at h
+  change 1-(kernel k (symbol i) tau).toReal = balancedRisk (k i) tau at h
+  linarith
+
+theorem detection_probability (target : Successor) (w : Tape 3) (hg : GoodLearning target w) :
+    (1/2 : ℝ≥0∞) ≤ rawQuery.toMeasure {q | Detected target w q} := by
+  apply (ENNReal.toReal_le_toReal (by finiteness) (by finiteness)).mp
+  change (1/2 : ℝ≥0∞).toReal ≤
+    (rawQuery.toMeasure {q | freshAnswer (afterB target w) (cue 0 0) q = some (target 0)}).toReal
+  rw [raw_correct_real _ 0 0 (by norm_num), B_retains_A]
+  norm_num
+  linarith [second_A_score target w hg]
+
+abbrev Scenario := Tape 3 × (Query × Tape 8)
+def scenarioMeasure : Measure Scenario :=
+  (tapeMeasure 3).prod (rawQuery.toMeasure.prod (tapeMeasure 8))
+instance scenarioProbability : IsProbabilityMeasure scenarioMeasure := by
+  unfold scenarioMeasure
+  infer_instance
+
+def Successful (target : Successor) (s : Scenario) : Prop :=
+  GoodLearning target s.1 ∧ Detected target s.1 s.2.1 ∧
+    GoodRun 8 (afterB target s.1) (revisionJobs 8 (!(target 0))) s.2.2
+
+theorem joint_success_probability (target : Successor) :
+    (87/256 : ℝ≥0∞) ≤ scenarioMeasure {s | Successful target s} := by
+  let A : Set (Tape 3) := {w | GoodLearning target w}
+  have hA : MeasurableSet A := (Set.toFinite _).measurableSet
+  have hp : (29/32 : ℝ≥0∞) ≤ tapeMeasure 3 A := acquisition_probability target
+  unfold scenarioMeasure
+  rw [Measure.prod_apply (Set.toFinite _).measurableSet]
+  calc
+    (87/256 : ℝ≥0∞) = (3/8 : ℝ≥0∞)*(29/32) := by
+      apply le_antisymm <;>
+        apply (ENNReal.toReal_le_toReal (by finiteness) (by finiteness)).mp <;> norm_num
+    _ ≤ (3/8 : ℝ≥0∞)*tapeMeasure 3 A := mul_le_mul_left' hp _
+    _ = ∫⁻ w, A.indicator (fun _ => (3/8 : ℝ≥0∞)) w ∂tapeMeasure 3 :=
+      (lintegral_indicator_const hA _).symm
+    _ ≤ ∫⁻ w, (rawQuery.toMeasure.prod (tapeMeasure 8))
+        (Prod.mk w ⁻¹' {s | Successful target s}) ∂tapeMeasure 3 := by
+      apply lintegral_mono
+      intro w
+      by_cases hw : w ∈ A
+      · rw [Set.indicator_of_mem hw]
+        change (3/8 : ℝ≥0∞) ≤ (rawQuery.toMeasure.prod (tapeMeasure 8))
+          (Prod.mk w ⁻¹' {s | Successful target s})
+        have he : Prod.mk w ⁻¹' {s | Successful target s} =
+            {q | Detected target w q} ×ˢ
+              {r | GoodRun 8 (afterB target w) (revisionJobs 8 (!(target 0))) r} := by
+          ext qr
+          simp only [Set.mem_preimage, Set.mem_setOf_eq, Successful, Set.mem_prod]
+          exact and_iff_right hw
+        rw [he, Measure.prod_prod]
+        calc
+          (3/8 : ℝ≥0∞) = (1/2 : ℝ≥0∞)*(3/4) := by
+            apply le_antisymm <;>
+              apply (ENNReal.toReal_le_toReal (by finiteness) (by finiteness)).mp <;> norm_num
+          _ ≤ rawQuery.toMeasure {q | Detected target w q} *
+              tapeMeasure 8 {r | GoodRun 8 (afterB target w) (revisionJobs 8 (!(target 0))) r} :=
+            mul_le_mul' (detection_probability target w hw)
+              (eight_probability _ (afterB_initial target w) _)
+      · rw [Set.indicator_of_notMem hw]
+        exact bot_le
+
+theorem actual_changed_score (target : Successor) (s : Scenario) (hs : Successful target s) :
+    balancedRisk ((changedLineage target s.1 s.2.1 s.2.2).1 0) (!(target 0)) ≤ 1/2-1/2048 := by
+  rw [changed_refines target s.1 s.2.1 s.2.2 hs.2.1]
+  exact revised_A_score target s.1 hs.1 s.2.2 hs.2.2
+
+theorem actual_protected_B (target : Successor) (s : Scenario) (hs : Successful target s) :
+    (changedLineage target s.1 s.2.1 s.2.2).1 1 = afterB target s.1 1 := by
+  rw [changed_refines target s.1 s.2.1 s.2.2 hs.2.1]
+  exact every_revision_prefix_retains_B 8 _ _ _
+
+theorem actual_revision_nonempty (target : Successor) (s : Scenario) (hs : Successful target s) :
+    (changedLineage target s.1 s.2.1 s.2.2).1 ≠ afterB target s.1 := by
+  intro he
+  have hnew := actual_changed_score target s hs
+  rw [he, balanced_opposite, B_retains_A] at hnew
+  have hold := second_A_score target s.1 hs.1
+  linarith
+
+theorem tick_memory_cases (k : State) (c : Control) (w : TrainingWords) :
+    (writeTick k c w).1 = k ∨ ∃ y, (writeTick k c w).1 = execute k (0,y) w := by
+  by_cases hg : c.permitted ∧ 0 < c.remaining.val
+  · cases ha : c.decoded with
+    | none => left; simp [writeTick, hg, ha]
+    | some i =>
+      cases ho : c.observed with
+      | none => left; simp [writeTick, hg, ha, ho]
+      | some y =>
+        by_cases hi : i = 0
+        · subst i
+          right
+          refine ⟨y, ?_⟩
+          simp [writeTick, hg, ha, ho]
+        · left
+          simp [writeTick, hg, ha, ho, hi]
+  · left
+    simp [writeTick, hg]
+
+theorem tick_initial (k : State) (hk : Initial k) (c : Control) (w : TrainingWords) :
+    Initial (writeTick k c w).1 := by
+  rcases tick_memory_cases k c w with h | ⟨y,h⟩
+  · rw [h]; exact hk
+  · rw [h]; exact execute_initial k hk (0,y) w
+
+theorem tick_B_exact (k : State) (c : Control) (w : TrainingWords) :
+    (writeTick k c w).1 1 = k 1 := by
+  rcases tick_memory_cases k c w with h | ⟨y,h⟩
+  · rw [h]
+  · rw [h, execute_other _ _ _ 1 (by norm_num)]
+
+theorem series_initial (n : ℕ) (k : State) (hk : Initial k) (c : Control) (w : Tape n) :
+    Initial (writeSeries n k c w).1 := by
+  induction n generalizing k c with
+  | zero => exact hk
+  | succ n ih => exact ih _ (tick_initial k hk c w.1) _ w.2
+
+theorem series_B_exact (n : ℕ) (k : State) (c : Control) (w : Tape n) :
+    (writeSeries n k c w).1 1 = k 1 := by
+  induction n generalizing k c with
+  | zero => rfl
+  | succ n ih =>
+    exact (ih (writeTick k c w.1).1 (writeTick k c w.1).2 w.2).trans (tick_B_exact k c w.1)
+
+theorem changed_initial_all_paths (target : Successor) (w : Tape 3) (q : Query) (r : Tape 8) :
+    Initial (changedLineage target w q r).1 :=
+  series_initial 8 _ (afterB_initial target w) _ r
+
+theorem changed_B_all_paths (target : Successor) (w : Tape 3) (q : Query) (r : Tape 8) :
+    (changedLineage target w q r).1 1 = afterB target w 1 := series_B_exact 8 _ _ r
+
+structure Live where
+  memory : State
+  initial : Initial memory
+  phases : Cell × Fin 3 → Real.Angle
+  control : Control
+
+def checkpoint (s : Live) : Stored := pack s.memory s.initial
+def restore (p : Stored) : Live := ⟨unpack p, unpack_initial p, fun _ => 0, emptyControl⟩
+def reboot (s : Live) : Live := restore (checkpoint s)
+
+theorem reboot_memory (s : Live) : (reboot s).memory = s.memory := unpack_pack s.memory s.initial
+theorem reboot_phases (s : Live) (i : Cell × Fin 3) : (reboot s).phases i = 0 := rfl
+theorem reboot_control (s : Live) : (reboot s).control = emptyControl := rfl
+theorem reboot_query (s : Live) (o : Oscillator) (tau : Bool) :
+    queryRisk (reboot s).memory o tau = queryRisk s.memory o tau := by rw [reboot_memory]
+
+abbrev Wire := Fin (2^34)
+def encodeStored (s : Stored) : Wire :=
+  ⟨(s 0 : ℕ)*131072+(s 1 : ℕ), by
+    have h0 := (s 0).isLt
+    have h1 := (s 1).isLt
+    norm_num
+    omega⟩
+
+def decodeWire (w : Wire) : Option Stored :=
+  if h : w.val/131072 < 65537 ∧ w.val%131072 < 65537 then
+    some (fun i => if i = 0 then ⟨w.val/131072,h.1⟩ else ⟨w.val%131072,h.2⟩)
+  else none
+
+theorem wire_round_trip (s : Stored) : decodeWire (encodeStored s) = some s := by
+  have h0 := (s 0).isLt
+  have h1 := (s 1).isLt
+  have hq : ((s 0 : ℕ)*131072+(s 1 : ℕ))/131072 = (s 0 : ℕ) := by omega
+  have hr : ((s 0 : ℕ)*131072+(s 1 : ℕ))%131072 = (s 1 : ℕ) := by omega
+  simp only [decodeWire, encodeStored, hq, hr]
+  rw [dif_pos ⟨h0,h1⟩]
+  apply congrArg some
+  funext i
+  fin_cases i <;> rfl
+
+def checkpointWire (s : Live) : Wire := encodeStored (checkpoint s)
+def restoreWire (w : Wire) : Option Live := (decodeWire w).map restore
+
+theorem wire_current_memory (s : Live) :
+    (restoreWire (checkpointWire s)).map (fun t => t.memory) = some s.memory := by
+  simp only [restoreWire, checkpointWire, wire_round_trip, Option.map_some]
+  exact congrArg some (reboot_memory s)
+
+end
+end Foundation.Rung0.ContinualAssociationControls

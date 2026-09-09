@@ -1,0 +1,41 @@
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:104:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Measure.prod ?m.106 ?m.107) ?m.116
+in the target expression
+  (31 / 32) ^ (n + 1) ≤ (trainingMeasure.prod (tapeMeasure n)) {w | GoodRun (n + 1) k jobs w}
+
+case succ
+n : ℕ
+ih : ∀ (k : State), Initial k → ∀ (jobs : Fin n → Job), (31 / 32) ^ n ≤ (tapeMeasure n) {w | GoodRun n k jobs w}
+k : State
+hk : Initial k
+jobs : Fin (n + 1) → Job
+A : Set TrainingWords := {w | GoodTraining (k (jobs 0).1) false (alignment (jobs 0).2 false) w}
+hA : MeasurableSet A
+hp : 31 / 32 ≤ trainingMeasure A
+hi :
+  ∀ (w : TrainingWords), (31 / 32) ^ n ≤ (tapeMeasure n) {v | GoodRun n (execute k (jobs 0) w) (fun i => jobs i.succ) v}
+⊢ (31 / 32) ^ (n + 1) ≤ (trainingMeasure.prod (tapeMeasure n)) {w | GoodRun (n + 1) k jobs w}
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    trainingMeasure.prod (tapeMeasure n)
+  has type
+    @Measure (TrainingWords × Tape n) Prod.instMeasurableSpace
+  but is expected to have type
+    @Measure (Tape (n + 1)) (tapeMeasurable (n + 1))
+  in the application
+    ⇑(trainingMeasure.prod (tapeMeasure n))
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:127:63: error: unsolved goals
+k : State
+hk : Initial k
+jobs : Fin 3 → Job
+⊢ 29 / 32 ≤ (31 / 32) ^ 3
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:132:61: error: unsolved goals
+k : State
+hk : Initial k
+jobs : Fin 8 → Job
+⊢ 3 / 4 ≤ (31 / 32) ^ 8
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:143:12: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

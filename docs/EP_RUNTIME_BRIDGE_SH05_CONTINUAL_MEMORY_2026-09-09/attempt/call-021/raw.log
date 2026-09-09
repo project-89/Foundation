@@ -1,0 +1,31 @@
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:244:40: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:742:83: warning: This simp argument is unused:
+  List.ofFn_const
+
+Hint: Omit it from the simp argument list.
+  simp [wordHistories, branchHistories, forcedTraining, extremeRaw, forcedHistory,̵ ̵L̵i̵s̵t̵.̵o̵f̵F̵n̵_̵c̵o̵n̵s̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:803:14: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:913:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:920:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:949:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  grant (cue 0 0) (some ?old) !?old
+in the target expression
+  (grant (cue 0 0) (some !!!t 0) !!t 0) = fullPermission !!t 0
+
+t : Successor
+w : Tape 3
+q : Query
+hm : freshAnswer (afterB t w) (cue 0 0) q = some !t 0
+⊢ (grant (cue 0 0) (some !!!t 0) !!t 0) = fullPermission !!t 0
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:954:2: error: failed to synthesize
+  PosMulStrictMono ℝ≥0∞
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

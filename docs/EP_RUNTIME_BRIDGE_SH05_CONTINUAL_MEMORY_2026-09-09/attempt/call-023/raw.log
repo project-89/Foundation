@@ -1,0 +1,11 @@
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:244:40: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:742:83: warning: This simp argument is unused:
+  List.ofFn_const
+
+Hint: Omit it from the simp argument list.
+  simp [wordHistories, branchHistories, forcedTraining, extremeRaw, forcedHistory,̵ ̵L̵i̵s̵t̵.̵o̵f̵F̵n̵_̵c̵o̵n̵s̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:803:14: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

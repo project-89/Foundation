@@ -1,0 +1,28 @@
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:244:40: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:625:57: error(lean.unknownIdentifier): Unknown identifier `zeroErrors`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:639:70: error(lean.unknownIdentifier): Unknown identifier `zeroErrors`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:640:25: error(lean.unknownIdentifier): Unknown identifier `zeroErrors`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:639:82: error: unsolved goals
+l : Lookup
+i : Cell
+e : ℝ
+he : |e| ≤ 1 / 16
+y : Bool
+h : l i = some y
+j : Fin 2
+⊢ |sorry () j| ≤ 1 / 32
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:633:6: warning: declaration uses `sorry`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:637:15: warning: This simp argument is unused:
+  Option.map_some
+
+Hint: Omit it from the simp argument list.
+  simp only ̵[̵O̵p̵t̵i̵o̵n̵.̵m̵a̵p̵_̵s̵o̵m̵e̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:663:9: error: Function expected at
+  if true = true then ?m.34 else ?m.35
+but this term has type
+  ?m.32
+
+Note: Expected a function because this term is being applied to the argument
+  i

@@ -1,0 +1,31 @@
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:109:50: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:123:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Prod.mk w ⁻¹' {t | GoodRun (n + 1) k jobs t}
+in the target expression
+  (31 / 32) ^ n ≤ (fun a => (tapeMeasure n) (Prod.mk a ⁻¹' {t | GoodRun (n + 1) k jobs t})) w
+
+case pos
+n : ℕ
+ih : ∀ (k : State), Initial k → ∀ (jobs : Fin n → Job), (31 / 32) ^ n ≤ (tapeMeasure n) {w | GoodRun n k jobs w}
+k : State
+hk : Initial k
+jobs : Fin (n + 1) → Job
+A : Set TrainingWords := {w | GoodTraining (k (jobs 0).1) false (alignment (jobs 0).2 false) w}
+hA : MeasurableSet A
+hp : 31 / 32 ≤ trainingMeasure A
+hi :
+  ∀ (w : TrainingWords), (31 / 32) ^ n ≤ (tapeMeasure n) {v | GoodRun n (execute k (jobs 0) w) (fun i => jobs i.succ) v}
+w : TrainingWords
+hw : w ∈ A
+he : Prod.mk w ⁻¹' {t | GoodRun (n + 1) k jobs t} = {v | GoodRun n (execute k (jobs 0) w) (fun i => jobs i.succ) v}
+⊢ (31 / 32) ^ n ≤ (fun a => (tapeMeasure n) (Prod.mk a ⁻¹' {t | GoodRun (n + 1) k jobs t})) w
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:126:16: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.347
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:147:12: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

@@ -1,0 +1,16 @@
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:109:50: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:148:12: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:201:41: error: Expected type must not contain free variables
+  1 ≠ (0, target 0).1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:202:30: error: Expected type must not contain free variables
+  1 ≠ (0, target 0).1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:265:39: error: Expected type must not contain free variables
+  0 ≠ (1, target 1).1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables

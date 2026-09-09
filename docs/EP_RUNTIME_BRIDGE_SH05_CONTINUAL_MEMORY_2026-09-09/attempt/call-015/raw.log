@@ -1,0 +1,31 @@
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:244:40: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:307:2: error: unsolved goals
+case neg
+k : State
+c : Control
+w : TrainingWords
+hg : ¬(c.permitted = true ∧ 0 < ↑c.remaining)
+⊢ (if c.permitted = true ∧ 0 < c.remaining then
+        match c.decoded, c.observed with
+        | some i, some y =>
+          if i = 0 then
+            (execute k (i, y) w,
+              if ↑c.remaining = 1 then { saturation := decide (32768 < |train k i false (alignment y false) w i|) }
+              else
+                { decoded := c.decoded, probe := c.probe, prediction := c.prediction, observed := c.observed,
+                  permitted := c.permitted, remaining := ⟨↑c.remaining - 1, ⋯⟩,
+                  saturation := decide (32768 < |train k i false (alignment y false) w i|), boundary := c.boundary,
+                  branch := c.branch, trial := c.trial, step := c.step, polynomial := c.polynomial,
+                  minusTotal := c.minusTotal, plusTotal := c.plusTotal, contrastNumerator := c.contrastNumerator,
+                  proposal := c.proposal })
+          else (k, emptyControl)
+        | x, x_1 => (k, emptyControl)
+      else (k, emptyControl)).1 =
+    k
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:308:21: warning: This simp argument is unused:
+  hg
+
+Hint: Omit it from the simp argument list.
+  simp [writeTick,̵ ̵h̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

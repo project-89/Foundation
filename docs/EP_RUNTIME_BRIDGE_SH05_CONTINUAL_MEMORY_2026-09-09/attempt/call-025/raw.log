@@ -1,0 +1,10 @@
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:244:40: warning: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:744:2: error: Type mismatch
+  List.ofFn_const ?m.27
+has type
+  ∀ (c : ?m.26), (List.ofFn fun x => c) = List.replicate ?m.27 c
+but is expected to have type
+  (List.ofFn fun x => forcedWord (alignment c plus)) = List.replicate 6 (forcedWord (alignment c plus))
+Foundation/Rung0_Substrate/ContinualAssociationControls.lean:805:14: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

@@ -1,0 +1,16 @@
+Foundation/Rung0_Substrate/RepeatedAssociationAdmission.lean:66:77: error: unsolved goals
+k l : State
+i : Cell
+c y : Bool
+w : TrainingWords
+h : k i = l i
+hp : train k i c y w i = train l i c y w i
+⊢ (if |train l i c y w i| ≤ 32768 then train k i c y w else k) i =
+    (if |train l i c y w i| ≤ 32768 then train l i c y w else l) i
+Foundation/Rung0_Substrate/RepeatedAssociationAdmission.lean:68:31: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp only [guardedTrain, hp,̵ ̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
