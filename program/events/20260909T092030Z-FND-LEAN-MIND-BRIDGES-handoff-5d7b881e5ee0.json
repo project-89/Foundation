@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-09T09:20:30.574472Z",
+  "branch": "codex/sh05-continual-memory-20260909",
+  "commit": "9be8638415b2f0bbefd951fe172bf6571f4e0843",
+  "content_sha256": "5d7b881e5ee0406208270e062541b26bbd7a03e0fb283d23c8f538290fee999f",
+  "id": "20260909T092030Z-FND-LEAN-MIND-BRIDGES-handoff-5d7b881e5ee0",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Lease exact packet JSON, integration docs and generated projection paths; append only existing handoff event paths to packet scope, preserve roles/stage/criteria, regenerate projections sequentially, then repeat owner readiness before independent review."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260909T091919Z-codex-sol-f7fde136",
+    "status": "complete",
+    "summary": "Recorded and committed SH05 handoff guard checkpoint at 9be86384. First read-only owner readiness returned blocked before running checks: ten exact main-relative handoff event paths are absent from packet write_scope. No source or release failure; no fuse consumed. Close this documentation-only lease so normal integration ownership can include packet scope and deterministic projections.",
+    "validation": [
+      "First readiness receipt for 9be8638415b2f0bbefd951fe172bf6571f4e0843 preserved in foundation-review-control-v1; sole blocker candidate_paths_out_of_scope; checks empty."
+    ]
+  },
+  "schema_version": 1
+}
