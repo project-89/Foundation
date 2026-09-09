@@ -1,15 +1,16 @@
 /-
-SH-01 / SH-02 / SH-03 / bounded SH-04 source-adoption registration.
+SH-01 / SH-02 / SH-03 / bounded SH-04 / finite SH-05 source-adoption registration.
 
-This wrapper leaves all nine audited proof owners unchanged. These nodes register
+This wrapper leaves all thirteen audited proof owners unchanged. These nodes register
 finite, conditional mathematical results only. They do not discharge a native
-WorkSpec, promote a hypothesis or capability, or establish continual learning,
+WorkSpec, promote a hypothesis or capability, or establish unbounded continual learning,
 autonomous oscillator routing, general recurrent causal credit, or transformer integration.
 -/
 import Foundation.Meta
 import Foundation.Rung0_Substrate.ObservedSuccessorAssociationLearning
 import Foundation.Rung0_Substrate.DelayedSuccessorEligibility
 import Foundation.Rung0_Substrate.RewardCreditAlignment
+import Foundation.Rung0_Substrate.ContinualAssociationControls
 
 namespace Foundation.Rung0.SubstrateHybridLearningRegistry
 
@@ -119,5 +120,61 @@ def node_sh04b_sameBankPhysicalDeployment : NodeMeta :=
     kind := .proven
     title := "SH-04b SAME-BANK DEPLOYMENT: a successful reward-acquired bank on CommonGood with delay at most 8 satisfies the frozen physical all-correct trajectory bound under SmallErrors"
     paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; terminal success and good training event are explicit premises; finite deployment only, no repeated-learning retention, native stage promotion or SH-05 readiness" }
+
+def node_sh05_finiteContinualMemory : NodeMeta :=
+  { decl := ``Foundation.Rung0.ContinualAssociationControls.sh05_same_learner_finite_contract
+    rung := 0
+    kind := .proven
+    title := "SH-05 FINITE OBSERVED-OUTCOME MEMORY: the specified A/reinforcement/current-restart/B/mismatch/eight-proposal lineage has successful-event probability at least 87/256, with unrevised retention and final pointwise fresh-risk bound 1/2-1/2048"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/RESULT.md; explicit admission and physical cue decoder, richer SH02 supervision rather than SH04 reward-only; event probability is not accuracy or unconditional gain, twin no-write is conditional, no infinite-learning or native acceptance" }
+
+def node_sh05_noisyCueMargin : NodeMeta :=
+  { decl := ``Foundation.Rung0.NoisyOscillatorCueReadout.selection_margin
+    rung := 0
+    kind := .proven
+    title := "SH-05 NOISY INPUT CUE: the declared unit oscillator phases at plus/minus pi/6 retain sine-threshold selection margin at least 3/16 for absolute phase error at most 1/16"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/RESULT.md; added exact sensing boundary with two fixed classes, not learned semantic addressing, arbitrary overlap capacity or autonomous analog routing" }
+
+def node_sh05_guardedRepeatedSafety : NodeMeta :=
+  { decl := ``Foundation.Rung0.RepeatedAssociationAdmission.initial_all_paths
+    rung := 0
+    kind := .proven
+    title := "SH-05 GUARDED WRITE SAFETY: from Initial memory, committing the unchanged sampled proposal only inside the original coordinate interval preserves Initial on every draw"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/RESULT.md; explicit reject-and-retain wrapper, not unconditional safety of unguarded repeated SH01 writes; rejected proposals still cost work and do not imply acquisition" }
+
+def node_sh05_currentCheckpoint : NodeMeta :=
+  { decl := ``Foundation.Rung0.ContinualAssociationControls.wire_current_memory
+    rung := 0
+    kind := .proven
+    title := "SH-05 CURRENT MEMORY CHECKPOINT: encoding the current bounded coordinates into the specified 34-bit wire and restoring it returns exactly that current memory"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/RESULT.md; no older checkpoint selection; reference code round trip, not deployed serializer size, process-kill recovery or device persistence" }
+
+def node_sh05_unrevisedReadoutRetention : NodeMeta :=
+  { decl := ``Foundation.Rung0.ContinualAssociationControls.every_B_boundary_same_fresh_law
+    rung := 0
+    kind := .proven
+    title := "SH-05 UNREVISED B RETENTION: every declared boundary from B acquisition onward has exactly the same noisy-cue fresh physical readout law for B, for every word realization"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/RESULT.md; fixed cell-0 revision support and two independent coordinates; equality does not itself assert successful B acquisition or arbitrary overlapping-bank retention" }
+
+def node_sh05_lookupDominance : NodeMeta :=
+  { decl := ``Foundation.Rung0.ContinualAssociationControls.lookup_strictly_beats_final_sampled
+    rung := 0
+    kind := .proven
+    title := "SH-05 THREATENING CONTROL WINS: the matched observed-label lookup has strictly lower final error than the sampled learner at every declared physical cohort point and every word realization"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/RESULT.md; same noisy decoder and actuator, zero selection budget and common reference ceiling; this rules out an oscillator-advantage reading of the finite observed-relation result" }
+
+def node_sh05_finiteCollisionObstruction : NodeMeta :=
+  { decl := ``Foundation.Rung0.ContinualAssociationControls.collision_cannot_both_learn
+    rung := 0
+    kind := .proven
+    title := "SH-05 CAPACITY OBSTRUCTION: the specified distinct third physical cue aliases B, so opposite target relations on those cues cannot both have fresh expected error below one half"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/RESULT.md; two fixed sensing classes, no new cells or geometry; jitter transfer is not independent novel-task competence" }
+
+def node_sh05_referenceStorage : NodeMeta :=
+  { decl := ``Foundation.Rung0.ContinualAssociationControls.reference_storage_census
+    rung := 0
+    kind := .proven
+    title := "SH-05 REFERENCE ALLOCATION ARITHMETIC ONLY: the declared training/query buffers, scratch, protocol and three current-K codes total 3379533 bits or 422442 packed bytes, within 512 KiB"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/RESULT.md; concrete allocation arithmetic, not a compiled runtime/register refinement, Lean heap bound, hardware byte count, analog precision, latency or energy claim" }
 
 end Foundation.Rung0.SubstrateHybridLearningRegistry
