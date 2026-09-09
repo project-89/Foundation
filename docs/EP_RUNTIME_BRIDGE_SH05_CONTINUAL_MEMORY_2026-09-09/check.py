@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import resource
 import shutil
 import signal
 import subprocess
@@ -53,6 +54,12 @@ FROZEN.update({
   ]
 })
 MAX_SECONDS, MAX_CALLS = 14400, 96
+ABSOLUTE_DEADLINE = 1788966000  # 2026-09-09 15:00 UTC / 08:00 Vancouver
+MAX_ARTIFACT_BYTES = 2 * 1024**3
+MIN_FREE_BYTES = 20 * 1024**3
+WRITE_HEADROOM = 256 * 1024**2
+MAX_CHILD_FILE_BYTES = 16 * 1024**2
+MAX_OWNER_BYTES = 1024**2
 
 
 def digest(p):
@@ -66,19 +73,66 @@ def put(p, value):
 
 
 def inputs():
-    return {n: digest(BASE / n) for n in ('ATTEMPT.md', 'check.py', 'axiom_audit.lean')}
+    return {n: digest(BASE / n)
+            for n in ('ATTEMPT.md', 'check.py', 'axiom_audit.lean', '.gitignore')}
+
+
+def resource_state():
+    return {
+        'free_bytes': shutil.disk_usage(ROOT).free,
+        'artifact_bytes': sum(p.stat().st_size for p in ATTEMPT.rglob('*')
+                              if not p.is_symlink() and p.is_file()),
+        'observed_unix': time.time()}
+
+
+def resource_reason(state):
+    if state['observed_unix'] >= ABSOLUTE_DEADLINE:
+        return 'absolute_overnight_deadline'
+    if state['free_bytes'] < MIN_FREE_BYTES + WRITE_HEADROOM:
+        return 'disk_reserve_headroom'
+    if state['artifact_bytes'] > MAX_ARTIFACT_BYTES - WRITE_HEADROOM:
+        return 'artifact_budget_headroom'
+    return None
+
+
+def stop_before_launch(reason, state=None):
+    receipt = {'stop_reason': reason, 'resources': state or resource_state(),
+               'compiler_launched': False, 'stopped_unix': time.time()}
+    if ATTEMPT.exists():
+        put(ATTEMPT / ('stop-' + str(time.time_ns()) + '.json'), receipt)
+    print(json.dumps(receipt, sort_keys=True))
+    raise SystemExit('SH05 stopped before launch: ' + reason)
 
 
 def gate():
-    if shutil.disk_usage(ROOT).free < 20 * 1024**3:
-        raise SystemExit('Free disk reserve reached.')
-    if sum(p.stat().st_size for p in ATTEMPT.rglob('*')
-           if p.is_file() and not p.is_symlink()) >= 2 * 1024**3:
-        raise SystemExit('New artifact budget reached.')
+    state = resource_state()
+    reason = resource_reason(state)
+    if reason:
+        stop_before_launch(reason, state)
     for name, (source, olean) in FROZEN.items():
         p = Path('Foundation/Rung0_Substrate') / (name + '.lean')
         if digest(ROOT / p) != source or digest(CACHE / p.with_suffix('.olean')) != olean:
             raise SystemExit('Frozen inherited owner/cache changed: ' + name)
+
+
+def child_file_limit():
+    resource.setrlimit(resource.RLIMIT_FSIZE,
+                       (MAX_CHILD_FILE_BYTES, MAX_CHILD_FILE_BYTES))
+
+
+def terminate_group(proc):
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+    except ProcessLookupError:
+        pass
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait()
 
 
 def overlay(source, destination, relative=Path()):
@@ -98,7 +152,11 @@ def main():
     if args not in [['begin'], ['audit']] + [['build', k] for k in OWNERS]:
         raise SystemExit('Usage: check.py begin | build admission|cue|lineage|controls | audit')
     mode, key = args[0], args[1] if len(args) > 1 else None
-    with (BASE / '.check.lock').open('a') as lock:
+    common = Path(subprocess.check_output(
+        ['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'],
+        cwd=ROOT, text=True).strip())
+    lock_path = common / 'foundation-coordination-v1' / 'sh05-continual-memory.lock'
+    with lock_path.open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         gate()
         if mode == 'begin':
@@ -110,6 +168,10 @@ def main():
             put(ATTEMPT / 'begin.json', {
                 'started_unix': time.time(), 'budget_seconds': MAX_SECONDS,
                 'max_calls': MAX_CALLS, 'frozen_inputs': inputs(),
+                'absolute_deadline_unix': ABSOLUTE_DEADLINE,
+                'max_artifact_bytes': MAX_ARTIFACT_BYTES,
+                'min_free_bytes': MIN_FREE_BYTES, 'write_headroom_bytes': WRITE_HEADROOM,
+                'max_child_file_bytes': MAX_CHILD_FILE_BYTES,
                 'base_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'],
                                                        cwd=ROOT, text=True).strip(),
                 'inherited': FROZEN, 'owners': {k: str(v) for k, v in OWNERS.items()},
@@ -119,10 +181,11 @@ def main():
         start = json.loads((ATTEMPT / 'begin.json').read_text())
         if start['frozen_inputs'] != inputs():
             raise SystemExit('Frozen contract/driver/audit changed.')
-        remaining = MAX_SECONDS - (time.time() - start['started_unix'])
+        remaining = min(MAX_SECONDS - (time.time() - start['started_unix']),
+                        ABSOLUTE_DEADLINE - time.time())
         slots = sorted(ATTEMPT.glob('call-*'))
         if remaining <= 0 or len(slots) >= MAX_CALLS:
-            raise SystemExit('Shared attempt budget exhausted.')
+            stop_before_launch('shared_attempt_budget_exhausted')
         required = list(OWNERS) if mode == 'audit' else list(OWNERS)[:list(OWNERS).index(key)]
         for k in required:
             built = json.loads((ATTEMPT / ('latest-' + k + '.json')).read_text())
@@ -143,6 +206,11 @@ def main():
         lean = '/Users/parzival/.elan/bin/lean'
         argv = ([lean, '-o', str(output), str(OWNERS[key])] if key
                 else [lean, '--run', str(BASE / 'axiom_audit.lean')])
+        for p in OWNERS.values():
+            if (ROOT / p).exists() and (ROOT / p).stat().st_size > MAX_OWNER_BYTES:
+                stop_before_launch('owner_snapshot_size_limit')
+        # Reserve before parent-side snapshots as well as before child output.
+        gate()
         slot = ATTEMPT / f'call-{len(slots)+1:03d}'
         slot.mkdir()
         sources = {}
@@ -151,22 +219,44 @@ def main():
                 shutil.copyfile(ROOT / p, slot / p.name)
                 sources[k] = digest(ROOT / p)
         record = {'mode': mode, 'owner': key, 'sources': sources, 'argv': argv,
-                  'started_unix': time.time(), 'slot': len(slots)+1}
+                  'started_unix': time.time(), 'slot': len(slots)+1,
+                  'resources_before': resource_state(),
+                  'max_child_file_bytes': MAX_CHILD_FILE_BYTES}
         put(slot / 'start.json', record)
+        stop_reason = resource_reason(resource_state())
+        deadline = min(start['started_unix'] + MAX_SECONDS, ABSOLUTE_DEADLINE,
+                       time.time() + (300 if key else 900))
         with (slot / 'raw.log').open('xb') as log:
-            proc = subprocess.Popen(argv, cwd=ROOT, env=env, stdout=log,
-                                    stderr=subprocess.STDOUT, start_new_session=True)
+            proc = None
+            code = 125
             try:
-                code = proc.wait(timeout=min(300 if key else 900, max(1, int(remaining))))
-            except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGTERM)
-                try:
-                    proc.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                    proc.wait()
-                code = 124
-        record.update(exit_code=code, ended_unix=time.time(), log_sha256=digest(slot / 'raw.log'))
+                if not stop_reason:
+                    proc = subprocess.Popen(argv, cwd=ROOT, env=env, stdout=log,
+                                            stderr=subprocess.STDOUT, start_new_session=True,
+                                            preexec_fn=child_file_limit)
+                    while proc.poll() is None:
+                        state = resource_state()
+                        stop_reason = resource_reason(state)
+                        if not stop_reason and time.time() >= deadline:
+                            stop_reason = 'call_or_shared_wall_time_limit'
+                        if stop_reason:
+                            terminate_group(proc)
+                            break
+                        time.sleep(0.2)
+                    code = proc.wait()
+                    if code == -signal.SIGXFSZ:
+                        stop_reason = 'child_file_size_limit'
+                    stop_reason = stop_reason or resource_reason(resource_state())
+                    if stop_reason:
+                        code = 124 if 'time' in stop_reason or 'deadline' in stop_reason else 125
+            except BaseException as error:
+                if proc is not None:
+                    terminate_group(proc)
+                stop_reason = 'driver_exception:' + type(error).__name__
+                code = 125
+        record.update(exit_code=code, stop_reason=stop_reason, ended_unix=time.time(),
+                      compiler_launched=proc is not None, resources_after=resource_state(),
+                      log_sha256=digest(slot / 'raw.log'))
         if code == 0 and key:
             record['olean_sha256'] = digest(output)
         put(slot / 'result.json', record)
