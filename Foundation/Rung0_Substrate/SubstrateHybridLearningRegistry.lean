@@ -1,14 +1,15 @@
 /-
-SH-01 / SH-02 / SH-03 / SH-04 component source-adoption registration.
+SH-01 / SH-02 / SH-03 / bounded SH-04 source-adoption registration.
 
-This wrapper leaves all five audited proof owners unchanged. These nodes register
+This wrapper leaves all nine audited proof owners unchanged. These nodes register
 finite, conditional mathematical results only. They do not discharge a native
 WorkSpec, promote a hypothesis or capability, or establish continual learning,
-autonomous oscillator routing, full delayed causal credit, or transformer integration.
+autonomous oscillator routing, general recurrent causal credit, or transformer integration.
 -/
 import Foundation.Meta
 import Foundation.Rung0_Substrate.ObservedSuccessorAssociationLearning
 import Foundation.Rung0_Substrate.DelayedSuccessorEligibility
+import Foundation.Rung0_Substrate.RewardCreditAlignment
 
 namespace Foundation.Rung0.SubstrateHybridLearningRegistry
 
@@ -62,5 +63,61 @@ def node_sh04b_preparatoryDelayedImprovement : NodeMeta :=
     kind := .proven
     title := "SH-04b PREPARATION ONLY: from zero memory, one matching delayed observed episode before expiry improves fresh expected readout error with probability at least 31/32"
     paper := "docs/EP_RUNTIME_BRIDGE_SH03_SH04_2026-09-08/RESULT.md; clean supplied label, delay below lifetime, one write; 31/32 is probability of improvement, not readout accuracy; no repeated-learning safety or SH-05 advancement" }
+
+def node_sh04a_wholePhysicalTraceLaw : NodeMeta :=
+  { decl := ``Foundation.Rung0.SuccessorTrajectoryPushforward.whole_physical_trace_law
+    rung := 0
+    kind := .proven
+    title := "SH-04a WHOLE PHYSICAL TRACE: independent raw query lists pushed through the actual reached-history physical recurrence have exactly the frozen successor trace law under SmallErrors"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; joint law, not merely one-hop marginals; K and error schedule fixed, added discrete servo, no co-adaptation or autonomous Kuramoto claim" }
+
+def node_sh04a_wholePhysicalPathBound : NodeMeta :=
+  { decl := ``Foundation.Rung0.SuccessorTrajectoryPushforward.learned_raw_physical_path_bound
+    rung := 0
+    kind := .proven
+    title := "SH-04a FINITE PHYSICAL PATH: conditional on GoodAcquisition and SmallErrors, the actual raw-word physical all-correct length-H probability is at least (1025/2048)^H"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; frozen learned K and actual reached histories; H=8 lower bound about 0.394 percent, not reliable planning" }
+
+def node_sh04b_liveTerminalPermissions : NodeMeta :=
+  { decl := ``Foundation.Rung0.RewardGatedSuccessorCredit.live_permissions
+    rung := 0
+    kind := .proven
+    title := "SH-04b BOUNDED FORWARD ELIGIBILITY: lifetime-18 local traces at actual ages 9+delay and delay authorize both stored-action jobs when delay is at most 8"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; terminal snapshot consumes latches before serial training; serialized correctly delivered return only, not stale-return authentication or affine job ownership" }
+
+def node_sh04b_literalRewardImprovement : NodeMeta :=
+  { decl := ``Foundation.Rung0.RewardCreditControls.literal_physical_reward_improvement
+    rung := 0
+    kind := .proven
+    title := "SH-04b TWO-EVENT REWARD LEARNING: under SmallErrors and delay at most 8, probability at least 7/8 over training words that every fixed task has expected fresh bank error at most 1/2-1/8192 after actual physical acquisition"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; zero K, two controlled starts, fresh fair exploration, independently fixed training cues and one conjunctive Boolean return; 1/4 episode success, not 7/8 accuracy or general reward identifiability" }
+
+def node_sh04b_strongestCreditControls : NodeMeta :=
+  { decl := ``Foundation.Rung0.RewardCreditControls.treatment_beats_strongest_null
+    rung := 0
+    kind := .proven
+    title := "SH-04b NONLINEAR CREDIT CONTROLS: on CommonGood and delay at most 8, treatment beats genuine-return wrong-owner credit and frequency-matched shuffled consequence by at least 1/8192 in fixed four-task mean fresh error"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; zero tuning budget; null equalities hold for every word bank, not inferred from mean K; constant maps can tie and direct supervision is stronger, no oscillator advantage" }
+
+def node_sh04b_activeReciprocalWrite : NodeMeta :=
+  { decl := ``Foundation.Rung0.RewardCreditAlignment.actual_rewarded_symmetric_active
+    rung := 0
+    kind := .proven
+    title := "SH-04b ACTIVE RECIPROCAL CREDIT: a successful two-event reward-gated local EP update on CommonGood with delay at most 8 changes a physical reciprocal bond"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; the exact same bank has a separate fresh-risk improvement proof; original scalar-times-antisymmetric XY null remains intact; one episode only" }
+
+def node_sh04b_idealDerivativeDiagnostic : NodeMeta :=
+  { decl := ``Foundation.Rung0.RewardCreditAlignment.ideal_bptt_diagnostic
+    rung := 0
+    kind := .proven
+    title := "SH-04b IDEAL-OBJECT DIAGNOSTIC ONLY: at zero, the coordinate derivative of the two-decision ideal Gibbs return equals the forward reward-score expectation"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; not a derivative of the quantized sampler, recurrent BPTT, or equality with EP update magnitude; diagnostic never enters the student" }
+
+def node_sh04b_sameBankPhysicalDeployment : NodeMeta :=
+  { decl := ``Foundation.Rung0.RewardCreditControls.reward_acquired_physical_trajectory
+    rung := 0
+    kind := .proven
+    title := "SH-04b SAME-BANK DEPLOYMENT: a successful reward-acquired bank on CommonGood with delay at most 8 satisfies the frozen physical all-correct trajectory bound under SmallErrors"
+    paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; terminal success and good training event are explicit premises; finite deployment only, no repeated-learning retention, native stage promotion or SH-05 readiness" }
 
 end Foundation.Rung0.SubstrateHybridLearningRegistry
