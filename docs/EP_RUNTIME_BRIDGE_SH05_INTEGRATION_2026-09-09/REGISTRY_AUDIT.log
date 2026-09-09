@@ -1,0 +1,7 @@
+^DTools/GenViews.lean:24:18: warning: `String.trim` has been deprecated: Use `String.trimAscii` instead
+
+Note: The updated constant has a different type:
+  String → String.Slice
+instead of
+  String → String
+gen_views OK — 560 nodes; all `proven` nodes ⊆ allowlist, no sorry; rung-clean (no cross-rung leaks).
