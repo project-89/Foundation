@@ -152,4 +152,3 @@ documentary descendants. They are not extra bytes falsely covered by the
 consumed candidate receipt. Archival COMPLETE closes actor sessions only;
 it does not promote native scientific state. No further Lean authoring,
 release attempt or experiment is authorized by this archive.
-
