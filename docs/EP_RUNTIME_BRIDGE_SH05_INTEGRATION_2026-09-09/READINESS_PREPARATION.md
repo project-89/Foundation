@@ -31,3 +31,9 @@ use FORMAL_MAP_SCOPE.log and PROGRAM_RENDER_SCOPE.log; prior logs and failures
 are preserved. Final exact readiness must pass after these preparations.
 The integrator lease may remain open for documentary custody while the
 independent integration referee operates read-only; there is still one writer.
+
+Both scope-update generation commands returned exit 0. Packet inputs were
+committed at d9e5aa2d; the formal-map output and transcript at 9c320904.
+Only the map JSON required changed bindings; TSV and report stayed current.
+Program rendering then refreshed all four views sequentially. No generator
+guard fired in this scope-update preparation, and no Lean call was made.
