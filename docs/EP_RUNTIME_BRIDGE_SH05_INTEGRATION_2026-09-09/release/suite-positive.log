@@ -1,0 +1,2235 @@
+== Runtime: cert Python ==
+/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python python=3.11.7 numpy=2.3.4 scipy=1.16.2
+All targets up-to-date (8492 jobs).
+Mathlib cache verified: foundation-lean-v1-df08ccf6cac815b98a3b46808ae606bbac69569ab23d803a8f8f155756a5d7c9 (8113 artifacts)
+== Gate -1: cheap program/currentness preflight ==
+PROGRAM CHECK PASS: 31 claims, 21 packets, 1958 events, 18 organs, 560 Lean nodes
+FOUNDATION_TELEMETRY_HEARTBEAT item=program-views elapsed_seconds=25.002
+PROGRAM VIEWS CURRENT
+{
+  "count": 41,
+  "status": "valid"
+}
+{
+  "count": 52,
+  "status": "valid"
+}
+LM CORE STATUS CURRENT
+== Gate 0: lake build (the compiler is the source of truth) ==
+⚠ [8493/8723] Replayed Foundation.Rung0_Substrate.FinitePushedRateJumpProcess
+warning: Foundation/Rung0_Substrate/FinitePushedRateJumpProcess.lean:43:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FinitePushedRateJumpProcess.RateSystem.exitIntensity_nonnegative`:
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FinitePushedRateJumpProcess.lean:48:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FinitePushedRateJumpProcess.RateSystem.exitIntensity_positive`:
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FinitePushedRateJumpProcess.lean:52:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FinitePushedRateJumpProcess.RateSystem.exitIntensity_stopped`:
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8522/8723] Replayed Foundation.Rung0_Substrate.Kuramoto
+warning: Foundation/Rung0_Substrate/Kuramoto.lean:43:10: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+warning: Foundation/Rung0_Substrate/Kuramoto.lean:43:46: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+⚠ [8529/8723] Replayed Foundation.Rung0_Substrate.BindingContraction
+warning: Foundation/Rung0_Substrate/BindingContraction.lean:105:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.fixedpoints_ne_of_nondegen`:
+  [InnerProductSpace ℝ F]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℝ F] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/BindingContraction.lean:107:5: Variable name `hA` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/BindingContraction.lean:120:35: Variable name `hmonoB` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/BindingContraction.lean:121:17: Variable name `hCA` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/BindingContraction.lean:121:32: Variable name `hCB` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8535/8723] Replayed Foundation.Rung0_Substrate.MassWeightedModeMap
+warning: Foundation/Rung0_Substrate/MassWeightedModeMap.lean:82:4: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Foundation/Rung0_Substrate/MassWeightedModeMap.lean:107:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [8576/8723] Replayed Foundation.Rung0_Substrate.UniformTorusGeneratorConsistency
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:177:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.thermalWeight_remainder_bound_of_increment`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:258:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:364:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:422:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.uniformDiffusionErrorMajorant_nonnegative`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:440:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.uniformDriftErrorMajorant_nonnegative`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:670:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.eventually_smallThermalMesh`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:766:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.multivariateForwardRate_positive`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/UniformTorusGeneratorConsistency.lean:775:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.UniformTorusGeneratorConsistency.multivariateBackwardRate_positive`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8577/8723] Replayed Foundation.Rung0_Substrate.FiniteFourierTaylorEnvelope
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:86:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.FiniteFourierPolynomial.modePhase_update`:
+  [Fintype Mode]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:137:48: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:137:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:244:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.FiniteFourierPolynomial.derivativeMoment_nonnegative`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:251:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.FiniteFourierPolynomial.abs_coordinateIteratedDerivative_le`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:335:33: Variable name `hbound_nonnegative` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:511:37: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:511:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:737:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.addCircleFourierSubalgebra_separatesPoints`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierTaylorEnvelope.lean:744:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierTaylorEnvelope.addCircleFourierSpan_dense`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8582/8723] Replayed Foundation.Rung0_Substrate.FiniteFourierGeneratorAlgebra
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:63:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_smul`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:93:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_add`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:121:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_firstCoordinateDerivative`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:141:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_secondCoordinateDerivative`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:181:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.mul_modePhase`:
+  [DecidableEq Coordinate]
+  [Fintype ObservableMode]
+  [Fintype OtherMode]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] [Fintype ObservableMode] [Fintype OtherMode] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:271:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FiniteFourierGeneratorAlgebra.FourierPolynomial.eval_coordinateSum`:
+  [DecidableEq Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:320:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/FiniteFourierGeneratorAlgebra.lean:505:8: automatically included section variable(s) unused in theorem `_private.Foundation.Rung0_Substrate.FiniteFourierGeneratorAlgebra.0.Foundation.Rung0.FiniteFourierGeneratorAlgebra.periodicCoordinateFunction_ext`:
+  [Fintype Coordinate]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Coordinate] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8594/8723] Replayed Foundation.Rung0_Substrate.OrderedArrivalFiniteShadow
+warning: Foundation/Rung0_Substrate/OrderedArrivalFiniteShadow.lean:234:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.OrderedArrivalFiniteShadow.measurable_orderedArrivalShadow`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/OrderedArrivalFiniteShadow.lean:310:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.OrderedArrivalFiniteShadow.sortedTimedFiniteWordMeasure_map_forgetTimes`:
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8595/8723] Replayed Foundation.Rung0_Substrate.OrderedArrivalOrderStatistics
+warning: Foundation/Rung0_Substrate/OrderedArrivalOrderStatistics.lean:47:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: Foundation/Rung0_Substrate/OrderedArrivalOrderStatistics.lean:103:57: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/OrderedArrivalOrderStatistics.lean:150:55: Variable name `htime` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/OrderedArrivalOrderStatistics.lean:282:23: Variable name `hfrequency` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8599/8723] Replayed Foundation.Rung0_Substrate.TimedFiniteWordLawFullProjectivity
+warning: Foundation/Rung0_Substrate/TimedFiniteWordLawFullProjectivity.lean:441:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.TimedFiniteWordLawFullProjectivity.attachTimesKernel_map_restrictHorizon_eq_labelSum`:
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8600/8723] Replayed Foundation.Rung0_Substrate.TimedFiniteWordLawFinalProjectivity
+warning: Foundation/Rung0_Substrate/TimedFiniteWordLawFinalProjectivity.lean:126:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.TimedFiniteWordLawFinalProjectivity.labelSum_eq_survivorCountSum`:
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/TimedFiniteWordLawFinalProjectivity.lean:161:13: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  simp only ̵[̵F̵i̵n̵.̵v̵a̵l̵_̵m̵k̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/TimedFiniteWordLawFinalProjectivity.lean:263:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.TimedFiniteWordLawFinalProjectivity.timedFiniteWordMeasure_map_restrictHorizon`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8603/8723] Replayed Foundation.Rung0_Substrate.PhysicalTimeDynkinLaw
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:141:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.measurable_fixedElapsedIndex`:
+  [MeasurableSpace State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:171:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.fixedElapsedIndex_eq_card_filter`:
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:206:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.stateAt_insertTimes_eq_fixedElapsedIndex`:
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:214:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.integrable_fixedWordState_product`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:306:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.fixedWord_stateAt_expectation`:
+  [Fintype State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:516:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.integrable_physicalOccupation`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:717:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.integrable_clockedMeanOccupation`:
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:734:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.integrable_clockedPrefixIntegral`:
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:767:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.clocked_countFiber_mean_eq_prefix_succ`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:883:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.clockedPrefixCountFiber_zero`:
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:894:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.summable_clockedPrefixCountFiber`:
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:1044:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.clockedPrefixIntegral_rateGenerator`:
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:1093:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.integrable_timedSkeletonEndpointIncrement`:
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:1107:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.integrable_clockedEndpointIncrement`:
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:1120:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.clockedRateCompensated_eq_endpoint_sub_prefix`:
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:1213:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.timedFiniteWord_stateAt_endpoints_ae`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/PhysicalTimeDynkinLaw.lean:1351:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.PhysicalTimeDynkinLaw.physicalOccupation_zero`:
+  [Fintype State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8609/8723] Replayed Foundation.Rung0_Substrate.CLRCouplingFieldDynamics
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:44:19: Variable name `hij` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:50:19: Variable name `hij` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:93:45: Variable name `hij` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:133:31: This simp argument is unused:
+  hother
+
+Hint: Omit it from the simp argument list.
+  simp [setReciprocalBond, h̵o̵t̵h̵e̵r,̵ ̵r̵eciprocalBondCue, hforward, hreverse]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:143:82: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:144:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:153:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/CLRCouplingFieldDynamics.lean:155:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8610/8723] Replayed Foundation.Rung0_Substrate.ExplicitCLRCouplingLearningWitness
+warning: Foundation/Rung0_Substrate/ExplicitCLRCouplingLearningWitness.lean:292:2: Try `simp at this` instead of `simpa using this`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/ExplicitCLRCouplingLearningWitness.lean:545:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/ExplicitCLRCouplingLearningWitness.lean:569:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/ExplicitCLRCouplingLearningWitness.lean:582:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/ExplicitCLRCouplingLearningWitness.lean:590:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8630/8723] Replayed Foundation.Rung0_Substrate.FinitePushedRateJumpProcessClock
+info: Foundation/Rung0_Substrate/FinitePushedRateJumpProcessClock.lean:523:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Foundation/Rung0_Substrate/FinitePushedRateJumpProcessClock.lean:681:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/FinitePushedRateJumpProcessClock.lean:881:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.FinitePushedRateJumpProcessClock.measurableSet_crosses`:
+  [Nonempty State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8639/8723] Replayed Foundation.Rung0_Substrate.Growth
+warning: Foundation/Rung0_Substrate/Growth.lean:235:47: Variable name `ha` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8651/8723] Replayed Foundation.Rung0_Substrate.CurrentMemorySeparation
+info: Foundation/Rung0_Substrate/CurrentMemorySeparation.lean:273:49: Application type mismatch: The argument
+  current
+has type
+  DirectedCurrent n
+but is expected to have type
+  ReciprocalMemory n
+in the application
+  separatedCurrentMemoryState phase current
+info: Foundation/Rung0_Substrate/CurrentMemorySeparation.lean:273:0: separatedCurrentMemoryState phase sorry sorry : CurrentMemoryState n
+⚠ [8656/8723] Replayed Foundation.Rung0_Substrate.StuartLandauReciprocalCLR
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:109:38: This simp argument is unused:
+  Finset.sum_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [slRadialGradient, toDual_apply_apply, sum_inner, real_inner_smul_left,
+        EuclideanSpace.inner_single_left, map_one, one_mul, ContinuousLinearMap.sum_apply,
+        ContinuousLinearMap.smul_apply, F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵,̵ ̵EuclideanSpace.coe_proj, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:203:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:184:79: This simp argument is unused:
+  PiLp.sub_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+            ContinuousLinearMap.sub_apply, EuclideanSpace.coe_proj, smul_eq_mul,̵ ̵P̵i̵L̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:201:39: This simp argument is unused:
+  Finset.sum_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply,
+          ContinuousLinearMap.sub_apply, F̵i̵n̵se̵t̵.̵s̵u̵m_̵a̵p̵p̵l̵y̵,̵ ̵s̵m̵ul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:212:69: This simp argument is unused:
+  Finset.sum_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [slCouplingGradient, toDual_apply_apply, sum_inner, real_inner_smul_left,
+        EuclideanSpace.inner_single_left, map_one, one_mul, ContinuousLinearMap.sum_apply,
+        ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply, F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵EuclideanSpace.coe_proj,
+  ̲  ̲ ̲ ̲ ̲ ̲smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:198:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:199:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:201:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:202:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:379:2: Try `simp at hp` instead of `simpa using hp`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:388:2: Try `simp at hp` instead of `simpa using hp`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:397:2: Try `simp at hp` instead of `simpa using hp`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8658/8723] Replayed Foundation.Rung0_Substrate.StuartLandauNoPotential
+warning: Foundation/Rung0_Substrate/StuartLandauNoPotential.lean:165:67: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Foundation/Rung0_Substrate/StuartLandauNoPotential.lean:153:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/StuartLandauNoPotential.lean:165:67: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8663/8723] Replayed Foundation.Upstream.QuaternionSU2
+warning: Foundation/Upstream/QuaternionSU2.lean:52:53: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val_̲z̲e̲r̲o̲, Matrix.cons_val_z̵o̲n̲er̵o̵,
+        Matrix.c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵head_cons, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+        Matrix.cons_val_fin_one, Matrix.head_fin_const, Complex.ext_iff, Complex.add_re,
+        Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im,
+        Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:53:27: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.h̵e̵a̵d̵_̵c̵on̵s̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵f_apply, Matrix.cons_val', Matrix.empty_val',
+        Matrix.cons_val_fin_one, Matrix.head_fin_const, Complex.ext_iff, Complex.add_re,
+        Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im,
+        Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:54:31: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+        Matrix.cons_val_fin_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵f̵i̵n̵_̵c̵o̵n̵s̵t̵,̵ ̵Complex.ext_iff, Complex.add_re, Complex.add_im, Complex.mul_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.mul_im, Complex.neg_re, Complex.neg_im, Quaternion.re_mul, Quaternion.imI_mul,
+  ̲  ̲ ̲ ̲ ̲ ̲Quaternion.imJ_mul, Quaternion.imK_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:55:54: This simp argument is unused:
+  Complex.neg_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+        Matrix.cons_val_fin_one, Matrix.head_fin_const, Complex.ext_iff, Complex.add_re,
+        Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.neg_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵im,
+  ̵  ̵ ̵ ̵ ̵ ̵Quaternion.re_mul,
+  ̲  ̲ ̲ ̲ ̲ ̲Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:55:70: This simp argument is unused:
+  Complex.neg_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+        Matrix.cons_val_fin_one, Matrix.head_fin_const, Complex.ext_iff, Complex.add_re,
+        Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.neg_re, C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵i̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵Quaternion.re_mul,
+  ̲  ̲ ̲ ̲ ̲ ̲Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:63:24: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [toMatrixℂFun, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵Complex.ext_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:74:70: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂFun, Fin.isValue, Fin.mk_zero, Fin.mk_one, M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵,̵Matrix.cons_val_zero,
+          Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Matrix.cons_val_fin_one, Matrix.head_fin_const, Matrix.add_apply, Quaternion.re_add,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Quaternion.imI_add, Quaternion.imJ_add, Quaternion.imK_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:75:51: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂFun, Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.h̵e̵a̵d̵_̵c̵on̵s̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵f_apply,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Matrix.cons_val',
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Matrix.add_apply,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Quaternion.re_add, Quaternion.imI_add, Quaternion.imJ_add,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Quaternion.imK_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:76:70: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂFun, Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply,
+          Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.h̵e̵ad̵_̵f̵i̵n̵_̵c̵o̵n̵s̵t̵d̲d̲_̲a̲p̲p̲l̲y̲,
+          M̵a̵t̵r̵i̵x̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵ ̵Quaternion.re_add, Quaternion.imI_add, Quaternion.imJ_add,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Quaternion.imK_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:80:50: This simp argument is unused:
+  Complex.neg_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.add_re, Complex.add_im, Complex.neg_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:80:66: This simp argument is unused:
+  Complex.neg_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.add_re, Complex.add_im, Complex.neg_re,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵i̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:83:58: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [toMatrixℂFun, Algebra.algebraMap_eq_smul_one, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵Complex.ext_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:78:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Upstream/QuaternionSU2.lean:99:56: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val_̲z̲e̲r̲o̲, Matrix.cons_val_z̵o̲n̲er̵o̵,
+          Matrix.c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵head_cons, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+          Matrix.cons_val_fin_one, Matrix.head_fin_const, Matrix.smul_apply, Matrix.one_apply,
+          smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:100:29: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero,
+          Matrix.cons_val_one, Matrix.h̵e̵a̵d̵_̵c̵on̵s̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵f_apply, Matrix.cons_val', Matrix.empty_val',
+          Matrix.cons_val_fin_one, Matrix.head_fin_const, Matrix.smul_apply, Matrix.one_apply,
+          smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:101:33: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero,
+          Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+          Matrix.cons_val_fin_one, Matrix.h̵e̵a̵d̵_̵f̵i̵n̵_̵c̵o̵n̵st̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵s̵mul_apply, Matrix.one_apply,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:104:51: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.reduceEq, if_true, if_false, i̵t̵e̵_̵t̵r̵u̵e̵,̵ ̵ite_false, Complex.add_re, Complex.add_im,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.one_re, Complex.one_im, Complex.zero_re, Complex.zero_im,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲normSq_def']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:104:61: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.reduceEq, if_true, if_false, ite_true, i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵ ̵Complex.add_re, Complex.add_im,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.one_re, Complex.one_im, Complex.zero_re, Complex.zero_im,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲normSq_def']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:105:57: This simp argument is unused:
+  Complex.neg_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.reduceEq, if_true, if_false, ite_true, ite_false, Complex.add_re,
+           Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.neg_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵im,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.one_re, Complex.one_im, Complex.zero_re,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵Complex.zero_im,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲normSq_def']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:105:73: This simp argument is unused:
+  Complex.neg_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.reduceEq, if_true, if_false, ite_true, ite_false, Complex.add_re,
+           Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.n̵e̵g̵_̵i̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵C̵om̵p̵l̵e̵x̵.̵o̵fReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.one_re, Complex.one_im, Complex.zero_re,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵Complex.zero_im,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲normSq_def']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:110:83: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.conjTranspose_apply, ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵,̵
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply,
+          Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
+          Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im, Complex.neg_re,
+          Complex.neg_im, neg_neg, and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:111:51: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.conjTranspose_apply, Matrix.cons_val,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.h̵e̵a̵d̵_̵c̵on̵s̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵f_apply,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Matrix.cons_val',
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Complex.ext_iff,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.star_def, Complex.conj_re, Complex.conj_im, Complex.neg_re,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Complex.neg_im, neg_neg,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:112:70: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.conjTranspose_apply, Matrix.cons_val,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply,
+          Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵f̵i̵n̵_̵c̵o̵n̵s̵t̵,̵Complex.ext_iff,
+          Complex.star_def, Complex.conj_re, Complex.conj_im, Complex.neg_re, Complex.neg_im, neg_neg,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:113:77: This simp argument is unused:
+  Complex.neg_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.conjTranspose_apply, Matrix.cons_val,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply,
+          Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
+          Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im, Complex.neg_r̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵im,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲neg_neg, and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:114:8: This simp argument is unused:
+  Complex.neg_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.conjTranspose_apply, Matrix.cons_val,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply,
+          Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
+          Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im, Complex.neg_re,
+          C̵o̵m̵p̵l̵e̵x̵.̵neg_i̵m̵,̵ ̵neg_̵n̵e̵g̵, and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:114:43: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.conjTranspose_apply, Matrix.cons_val,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply,
+          Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
+          Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im, Complex.neg_re,
+          Complex.neg_im, neg_neg, and_self, t̵r̵u̵e̵_̵and,̵ ̵a̵n̵d̵_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:114:53: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Matrix.conjTranspose_apply, Matrix.cons_val,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.of_apply,
+          Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
+          Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im, Complex.neg_re,
+          Complex.neg_im, neg_neg, and_self, true_and,̵ ̵a̵n̵d̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:102:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Upstream/QuaternionSU2.lean:120:25: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵ ̵Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one,
+  ̲  ̲ ̲ ̲Matrix.of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:120:43: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵f̵i̵n̵_̵c̵o̵n̵s̵t̵,̵ ̵Matrix.empty_val', Matrix.cons_val_fin_one,
+  ̲  ̲ ̲ ̲Matrix.of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:124:6: This simp argument is unused:
+  Complex.neg_re
+
+Hint: Omit it from the simp argument list.
+  simp only [normSq_def', Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im,
+        Complex.neg_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵im, Complex.ofReal_re, Complex.ofReal_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:124:22: This simp argument is unused:
+  Complex.neg_im
+
+Hint: Omit it from the simp argument list.
+  simp only [normSq_def', Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im,
+        Complex.neg_re, Complex.n̵e̵g̵_̵i̵m̵,̵ ̵C̵om̵p̵l̵e̵x̵.̵o̵fReal_re, Complex.ofReal_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:145:25: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_c̵o̵n̵s̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵fin_const, Matrix.empty_val',
+      Matrix.cons_val_fin_one] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:145:43: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons, Matrix.h̵ea̵d̵_̵f̵i̵n̵_̵c̵o̵n̵s̵t̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵e̵mpty_val',
+  ̵  ̵ ̵ ̵Matrix.cons_val_fin_one] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:197:64: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.star_apply, Fin.isValue, Matrix.of_apply, Matrix.cons_val,̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_v̵a̵l̵_̵zero,
+        Matrix.cons_val_one, Matrix.head_cons, RCLike.star_def] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:198:27: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.star_apply, Fin.isValue, Matrix.of_apply, Matrix.cons_val,
+  ̲  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵ ̵RCLike.star_def] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:203:64: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.star_apply, Fin.isValue, Matrix.of_apply, Matrix.cons_val,̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_v̵a̵l̵_̵zero,
+        Matrix.cons_val_one, Matrix.head_cons, RCLike.star_def] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:204:27: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.star_apply, Fin.isValue, Matrix.of_apply, Matrix.cons_val,
+  ̲  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵ ̵RCLike.star_def] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:211:8: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Fin.mk_zero, Fin.mk_one,
+          Matrix.cons_val,̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_v̵a̵l̵_̵zero, Matrix.cons_val_one, Matrix.head_cons,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Matrix.of_apply,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Matrix.head_fin_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:211:68: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Fin.mk_zero, Fin.mk_one,
+          Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.h̵e̵a̵d̵_̵c̵on̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵f_apply,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵Matrix.head_fin_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:213:8: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Fin.mk_zero, Fin.mk_one,
+          Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+          Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵f̵i̵n̵_̵c̵o̵n̵s̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:243:18: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.conjTranspose_apply, Fin.isValue, Fin.mk_zero,
+        Fin.mk_one, Matrix.cons_val,̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_v̵a̵l̵_̵zero, Matrix.cons_val_one, Matrix.head_cons,
+  ̵  ̵ ̵ ̵ ̵ ̵Matrix.of_apply,
+  ̲  ̲ ̲ ̲ ̲ ̲Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+  ̵  ̵ ̵ ̵ ̵ ̵Matrix.head_fin_const,
+  ̲  ̲ ̲ ̲ ̲ ̲Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+  ̵  ̵ ̵ ̵ ̵ ̵Quaternion.imK_star,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
+  ̵  ̵ ̵ ̵ ̵ ̵Complex.neg_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.neg_im, neg_neg, and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:243:78: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.conjTranspose_apply, Fin.isValue, Fin.mk_zero,
+        Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.h̵e̵a̵d̵_̵c̵on̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵f_apply,
+  ̲  ̲ ̲ ̲ ̲ ̲Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+  ̵  ̵ ̵ ̵ ̵ ̵Matrix.head_fin_const,
+  ̲  ̲ ̲ ̲ ̲ ̲Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+  ̵  ̵ ̵ ̵ ̵ ̵Quaternion.imK_star,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
+  ̵  ̵ ̵ ̵ ̵ ̵Complex.neg_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.neg_im, neg_neg, and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:245:6: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.conjTranspose_apply, Fin.isValue, Fin.mk_zero,
+        Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+        M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵f̵i̵n̵_̵c̵o̵n̵s̵t̵,̵ ̵Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+  ̵  ̵ ̵ ̵ ̵ ̵Quaternion.imK_star,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
+  ̵  ̵ ̵ ̵ ̵ ̵Complex.neg_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.neg_im, neg_neg, and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:247:6: This simp argument is unused:
+  Complex.neg_re
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.conjTranspose_apply, Fin.isValue, Fin.mk_zero,
+        Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+        Matrix.head_fin_const, Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+        Quaternion.imK_star, Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
+        Complex.neg_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵im, neg_neg, and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:247:22: This simp argument is unused:
+  Complex.neg_im
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.conjTranspose_apply, Fin.isValue, Fin.mk_zero,
+        Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+        Matrix.head_fin_const, Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+        Quaternion.imK_star, Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
+        Complex.neg_re, C̵o̵m̵p̵l̵e̵x̵.̵neg_i̵m̵,̵ ̵neg_̵n̵e̵g̵, and_self, true_and, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:247:57: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.conjTranspose_apply, Fin.isValue, Fin.mk_zero,
+        Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+        Matrix.head_fin_const, Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+        Quaternion.imK_star, Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
+        Complex.neg_re, Complex.neg_im, neg_neg, and_self, t̵r̵u̵e̵_̵and,̵ ̵a̵n̵d̵_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:247:67: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Matrix.conjTranspose_apply, Fin.isValue, Fin.mk_zero,
+        Fin.mk_one, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+        Matrix.head_fin_const, Quaternion.re_star, Quaternion.imI_star, Quaternion.imJ_star,
+        Quaternion.imK_star, Complex.ext_iff, Complex.star_def, Complex.conj_re, Complex.conj_im,
+        Complex.neg_re, Complex.neg_im, neg_neg, and_self, true_and,̵ ̵a̵n̵d̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:255:25: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵ ̵Matrix.head_fin_const, Matrix.empty_val', Matrix.cons_val_fin_one,
+  ̲  ̲ ̲ ̲Matrix.of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Upstream/QuaternionSU2.lean:255:43: This simp argument is unused:
+  Matrix.head_fin_const
+
+Hint: Omit it from the simp argument list.
+  simp only [toMatrixℂ_apply, toMatrixℂFun, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵f̵i̵n̵_̵c̵o̵n̵s̵t̵,̵ ̵Matrix.empty_val', Matrix.cons_val_fin_one,
+  ̲  ̲ ̲ ̲Matrix.of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8668/8723] Replayed Foundation.Rung0_Substrate.SelectionFlowCommutation
+info: Foundation/Rung0_Substrate/SelectionFlowCommutation.lean:55:32: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Foundation/Rung0_Substrate/SelectionFlowCommutation.lean:55:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [8672/8723] Replayed Foundation.Rung0_Substrate.GaugeCycleExactness
+info: Foundation/Rung0_Substrate/GaugeCycleExactness.lean:140:0: 'Foundation.Rung0.exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Foundation/Rung0_Substrate/GaugeCycleExactness.lean:141:0: 'Foundation.Rung0.finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Foundation/Rung0_Substrate/GaugeCycleExactness.lean:142:0: 'Foundation.Rung0.exactRealTwist_closedWalk_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Foundation/Rung0_Substrate/GaugeCycleExactness.lean:143:0: 'Foundation.Rung0.triangleCurvatureWitness_not_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8673/8723] Replayed Foundation.Rung0_Substrate.BridgeLohe
+info: Foundation/Rung0_Substrate/BridgeLohe.lean:229:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [8674/8723] Replayed Foundation.Rung0_Substrate.NetworkComposition
+warning: Foundation/Rung0_Substrate/NetworkComposition.lean:238:12: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  simp [F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/NetworkComposition.lean:256:27: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  simp only [ha, hb, e̵q̵_̵s̵e̵l̵f̵_̵i̵f̵f̵_̵t̵r̵u̵e̵,̵ ̵and_self, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/NetworkComposition.lean:260:27: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  simp only [ha, hb, e̵q̵_̵s̵e̵l̵f̵_̵i̵f̵f̵_̵t̵r̵u̵e̵,̵ ̵if_true, if_false, and_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/NetworkComposition.lean:264:27: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  simp only [ha, hb, e̵q̵_̵s̵e̵l̵f̵_̵i̵f̵f̵_̵t̵r̵u̵e̵,̵ ̵if_true, if_false, false_and, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/NetworkComposition.lean:386:12: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  simp [F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/NetworkComposition.lean:397:27: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  simp only [ha, hb, e̵q̵_̵s̵e̵l̵f̵_̵i̵f̵f̵_̵t̵r̵u̵e̵,̵ ̵and_self, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/NetworkComposition.lean:400:27: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  simp only [ha, hb, e̵q̵_̵s̵e̵l̵f̵_̵i̵f̵f̵_̵t̵r̵u̵e̵,̵ ̵if_true, if_false, and_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/NetworkComposition.lean:404:27: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  simp only [ha, hb, e̵q̵_̵s̵e̵l̵f̵_̵i̵f̵f̵_̵t̵r̵u̵e̵,̵ ̵if_true, if_false, false_and, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8692/8723] Replayed Foundation.Rung0_Substrate.BoundedDegreeLearningGadgets
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgets.lean:55:17: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  simp [support,̵ ̵e̵q̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgets.lean:92:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8693/8723] Replayed Foundation.Rung0_Substrate.BoundedDegreeLearningGadgetCascade
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean:78:38: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [edgeCue, reciprocalBondCue, P̵i̵L̵p̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵(g.edge_lt edge).ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean:81:38: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [edgeCue, reciprocalBondCue, Pi̵L̵p̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵P̵rod.mk.injEq, heq, hn.1, hn.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetCascade.lean:110:32: This simp argument is unused:
+  Finset.sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [mul_ite, mul_zero,̵ ̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵i̵t̵e̵_̵e̵q̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8694/8723] Replayed Foundation.Rung0_Substrate.BoundedDegreeLearningGadgetProcess
+warning: Foundation/Rung0_Substrate/BoundedDegreeLearningGadgetProcess.lean:48:16: Variable name `g` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8696/8723] Replayed Foundation.Rung0_Substrate.SquareChainLocalLearning
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:270:24: This simp argument is unused:
+  Finset.card_filter_eq_zero_iff
+
+Hint: Omit it from the simp argument list.
+  simp [upperCount,̵ ̵F̵i̵n̵s̵e̵t̵.̵c̵a̵r̵d̵_̵f̵i̵l̵t̵e̵r̵_̵e̵q̵_̵z̵e̵r̵o̵_̵i̵f̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:407:24: This simp argument is unused:
+  Function.update_of_ne he
+
+Hint: Omit it from the simp argument list.
+  simp [ht, he,̵ ̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:425:28: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_cons,̵ ̵L̵i̵s̵t̵.̵m̵e̵m̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:590:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:635:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:687:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:719:40: This simp argument is unused:
+  binaryLevel
+
+Hint: Omit it from the simp argument list.
+  simp [bi̵n̵a̵r̵y̵L̵e̵v̵e̵l̵,̵ ̵b̵_gt_a.ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:746:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:996:51: This simp argument is unused:
+  hprev
+
+Hint: Omit it from the simp argument list.
+  simp [localRepresentative, localCoordinates, hp̵r̵ev̵,̵ ̵h̵e̵q]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:1275:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:1310:79: This simp argument is unused:
+  b_gt_a.ne'
+
+Hint: Omit it from the simp argument list.
+  simp [bits, h, binaryLevel, b_gt_a.ne,̵ ̵b̵_̵g̵t̵_̵a̵.̵n̵e̵'̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:1459:46: This simp argument is unused:
+  Function.update_of_ne hv
+
+Hint: Omit it from the simp argument list.
+  simp [̵c̵h̵a̵n̵g̵e̵d̵P̵h̵a̵s̵e̵,̵a̵m̵b̵i̵e̵n̵t̵C̵o̵n̵t̵r̵o̵l̵P̵h̵a̵s̵e̵,̵h̵v̵,̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵[̲c̲h̲a̲n̲g̲e̲d̲P̲h̲a̲s̲e̲,̲ ̲a̲m̲b̲i̲e̲n̲t̲C̲o̲n̲t̲r̲o̲l̲P̲h̲a̲s̲e̲,̲ hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainLocalLearning.lean:1475:8: This simp argument is unused:
+  ambientNearField
+
+Hint: Omit it from the simp argument list.
+  simp [̵a̵m̵b̵i̵e̵n̵t̵N̵e̵a̵r̵F̵i̵e̵l̵d̵,̵b̵i̵n̵a̵r̵y̵L̵e̵v̵e̵l̵,̵h̵n̵e̵,̵t̵a̵s̵k̵B̵a̵s̵e̵N̵a̵t̵,̵t̵a̵s̵k̵E̵v̵e̵n̵]̵[̲b̲i̲n̲a̲r̲y̲L̲e̲v̲e̲l̲,̲ ̲h̲n̲e̲,̲ ̲t̲a̲s̲k̲B̲a̲s̲e̲N̲a̲t̲,̲ ̲t̲a̲s̲k̲E̲v̲e̲n̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8697/8723] Replayed Foundation.Rung0_Substrate.CountableMarkedLocalClocks
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:464:15: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [Set.mem_s̵e̵t̵O̵f̵_̵e̵q̵,̵ ̵S̵e̵t̵.̵m̵e̵m̵_̵iUnion]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:518:13: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  simp only ̵[̵F̵i̵n̵.̵v̵a̵l̵_̵m̵k̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:661:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.mem_wordPattern`:
+  [MeasurableSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:807:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FirstAccepted.searchExists`:
+  [MeasurableSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:906:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FirstAccepted.block_piece`:
+  [MeasurableSpace S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1025:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FirstAccepted.firstMarkBox_univ_iff`:
+  [MeasurableSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1091:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FirstAccepted.output_survival`:
+  [MeasurableSpace S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1109:15: This simp argument is unused:
+  Set.mem_setOf_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [Set.mem_s̵e̵t̵O̵f̵_̵e̵q̵,̵ ̵S̵e̵t̵.̵m̵e̵m̵_̵iUnion]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1171:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FirstAccepted.firstMarkBox_iff`:
+  [MeasurableSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1505:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteAddressThinning.measurable_accepted`:
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1508:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteAddressThinning.measurable_destination`:
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1541:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1541:51: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1548:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteAddressThinning.proposalIntensity_positive`:
+  [MeasurableSpace A]
+  [MeasurableSingletonClass A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace A] [MeasurableSingletonClass A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1570:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteAddressThinning.pushed_sum_on`:
+  [Nonempty A]
+  [MeasurableSpace A]
+  [MeasurableSingletonClass A]
+  [MeasurableSpace D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty A] [MeasurableSpace A] [MeasurableSingletonClass A] [MeasurableSpace D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1610:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteAddressThinning.pushed_total_eq_exit`:
+  [Nonempty D]
+  [MeasurableSingletonClass D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty D] [MeasurableSingletonClass D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1629:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1629:47: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1760:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteConsumption.measurable_extendHistory`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1788:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteConsumption.historyStream_good`:
+  [Fintype State]
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+  [MeasurableSpace Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  State] [Nonempty
+  State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] [MeasurableSpace Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1837:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteConsumption.historyKernel_apply`:
+  [Nonempty State]
+  [DecidableEq State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [DecidableEq State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1937:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteConsumption.historyStream_state_coherent`:
+  [Fintype State]
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+  [MeasurableSpace Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  State] [Nonempty
+  State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] [MeasurableSpace Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1954:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteConsumption.historyStream_seed_coherent`:
+  [Fintype State]
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+  [MeasurableSpace Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  State] [Nonempty
+  State] [DecidableEq State] [MeasurableSpace State] [MeasurableSingletonClass State] [MeasurableSpace Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:1986:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteConsumption.measurable_seededPrefix`:
+  [Fintype State]
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype State] [Nonempty State] [DecidableEq State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2052:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.FiniteConsumption.measurable_historyToIicPairs`:
+  [Fintype State]
+  [Nonempty State]
+  [DecidableEq State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype State] [Nonempty State] [DecidableEq State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2598:10: This simp argument is unused:
+  PMF.toMeasure_apply_singleton
+
+Hint: Omit it from the simp argument list.
+  simp [̵P̵M̵F̵.̵t̵o̵M̵e̵a̵s̵u̵r̵e̵_̵a̵p̵p̵l̵y̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵,̵P̵M̵F̵.̵u̵n̵i̵f̵o̵r̵m̵O̵f̵F̵i̵n̵s̵e̵t̵_̵a̵p̵p̵l̵y̵,̵h̵c̵]̵[̲P̲M̲F̲.̲u̲n̲i̲f̲o̲r̲m̲O̲f̲F̲i̲n̲s̲e̲t̲_̲a̲p̲p̲l̲y̲,̲ ̲h̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2659:36: This simp argument is unused:
+  Fin.le_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵w̵i̵n̵d̵o̵w̵R̵e̵m̵a̵i̵n̵i̵n̵g̵,̵w̵i̵n̵d̵o̵w̵S̵t̵a̵g̵e̵,̵F̵i̵n̵.̵l̵e̵_̵d̵e̵f̵]̵[̲w̲i̲n̲d̲o̲w̲R̲e̲m̲a̲i̲n̲i̲n̲g̲,̲ ̲w̲i̲n̲d̲o̲w̲S̲t̲a̲g̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2672:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2696:69: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵P̵M̵F̵.̵u̵n̵i̵f̵o̵r̵m̵O̵f̵F̵i̵n̵s̵e̵t̵_̵a̵p̵p̵l̵y̵,̵e̵q̵_̵c̵o̵m̵m̵,̵h̵x̵,̵P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵]̵[̲P̲M̲F̲.̲u̲n̲i̲f̲o̲r̲m̲O̲f̲F̲i̲n̲s̲e̲t̲_̲a̲p̲p̲l̲y̲,̲ ̲e̲q̲_̲c̲o̲m̲m̲,̲ ̲h̲x̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2746:4: 'change
+  poissonWordLaw cellMean ((Measure.dirac (windowStage n i.val)).prod ν) =
+    poissonWordLaw cellMean ((Measure.dirac i.castSucc).prod ν)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2825:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.concatWords_list`:
+  [MeasurableSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:2995:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.timedWordFold_eq_filter`:
+  [MeasurableSpace S]
+  [MeasurableSpace P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace S] [MeasurableSpace P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:3546:76: This simp argument is unused:
+  Measure.map_id
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵p̵a̵n̵M̵a̵r̵k̵e̵d̵L̵a̵w̵,̵s̵p̵a̵n̵T̵i̵m̵e̵L̵a̵w̵,̵t̵s̵u̵b̵_̵z̵e̵r̵o̵,̵N̵N̵R̵e̵a̵l̵.̵c̵o̵e̵_̵z̵e̵r̵o̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵M̵e̵a̵s̵u̵r̵e̵.̵m̵a̵p̵_̵i̵d̵]̵[̲s̲p̲a̲n̲M̲a̲r̲k̲e̲d̲L̲a̲w̲,̲ ̲s̲p̲a̲n̲T̲i̲m̲e̲L̲a̲w̲,̲ ̲t̲s̲u̲b̲_̲z̲e̲r̲o̲,̲ ̲N̲N̲R̲e̲a̲l̲.̲c̲o̲e̲_̲z̲e̲r̲o̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:3616:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.measurable_finiteClockConsume`:
+  [Nonempty State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/CountableMarkedLocalClocks.lean:3630:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.CountableMarkedLocalClocks.finiteClockConsume_preserves`:
+  [Nonempty A]
+  [MeasurableSingletonClass A]
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty
+  A] [MeasurableSingletonClass
+  A] [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8698/8723] Replayed Foundation.Rung0_Substrate.FiniteRangeLineGraphicalProcess
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:88:80: This simp argument is unused:
+  Bool.true_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [replay, List.foldl_cons, List.filter_cons, hleft, decide_true, B̵o̵o̵l̵.̵t̵r̵u̵e̵_̵e̵q̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:97:8: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [replay, List.foldl_cons, List.filter_cons, hleft, decide_false, Bool.false_eq,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵i̵f̵_̵f̵a̵l̵s̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:602:22: Variable name `hduration` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:769:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  simp [L̵i̵s̵t̵.̵f̵i̵l̵t̵e̵r̵_̵c̵o̵n̵s̵,̵ ̵h, hother, ho]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:772:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  simp [L̵i̵s̵t̵.̵f̵i̵l̵t̵e̵r̵_̵c̵o̵n̵s̵,̵ ̵h, hother, ho]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:784:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  simp [L̵i̵s̵t̵.̵f̵i̵l̵t̵e̵r̵_̵c̵o̵n̵s̵,̵ ̵h, hother, ho]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:788:12: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  simp [L̵i̵s̵t̵.̵f̵i̵l̵t̵e̵r̵_̵c̵o̵n̵s̵,̵ ̵h, hother, ho]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:944:10: Try `simp at hmem` instead of `simpa using hmem`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:1005:14: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  simp [L̵i̵s̵t̵.̵f̵i̵l̵t̵e̵r̵_̵c̵o̵n̵s̵,̵ ̵hs, hk, hn, ih']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:1013:16: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  simp [L̵i̵s̵t̵.̵f̵i̵l̵t̵e̵r̵_̵c̵o̵n̵s̵,̵ ̵hs, hk, hlt, ih', hnil]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:1014:16: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  simp [L̵i̵s̵t̵.̵f̵i̵l̵t̵e̵r̵_̵c̵o̵n̵s̵,̵ ̵hs, hk, hlt, ih']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:1037:14: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  simp [L̵i̵s̵t̵.̵f̵i̵l̵t̵e̵r̵_̵c̵o̵n̵s̵,̵ ̵hle, hlt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:1040:14: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  simp [L̵i̵s̵t̵.̵f̵i̵l̵t̵e̵r̵_̵c̵o̵n̵s̵,̵ ̵hlt, hlt.le, heq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:1405:93: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:1405:93: 'rfl' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Foundation/Rung0_Substrate/FiniteRangeLineGraphicalProcess.lean:1448:62: Variable name `hduration` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8699/8723] Replayed Foundation.Rung0_Substrate.SquareChainInfiniteVolume
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:271:21: This simp argument is unused:
+  hfront
+
+Hint: Omit it from the simp argument list.
+  simp [hnext, h̵f̵r̵o̵n̵t̵,̵ ̵show 3 * front ≤ edge ∧ edge ≤ 3 * front + 3 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:364:27: Variable name `state` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:364:33: Variable name `other` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:750:45: This simp argument is unused:
+  b_gt_a.ne'
+
+Hint: Omit it from the simp argument list.
+  simp [bits, h, binaryLevel, b_gt_a.ne,̵ ̵b̵_̵g̵t̵_̵a̵.̵n̵e̵'̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:1085:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.SquareChainInfiniteVolume.directArrival_mono`:
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:1090:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.SquareChainInfiniteVolume.directCount_interval`:
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:1123:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.SquareChainInfiniteVolume.directArrival_finite_active`:
+  [Nonempty State]
+  [MeasurableSpace State]
+  [MeasurableSingletonClass State]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty State] [MeasurableSpace State] [MeasurableSingletonClass State] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:1244:4: 'change proposals - offset < _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:1455:45: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵o̵m̵p̵a̵r̵i̵s̵o̵n̵F̵i̵e̵l̵d̵_̵r̵u̵n̵g̵,̵i̵f̵_̵n̵e̵g̵ ̵h̵n̵k̵,̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵]̵[̲c̲o̲m̲p̲a̲r̲i̲s̲o̲n̲F̲i̲e̲l̲d̲_̲r̲u̲n̲g̲,̲ ̲i̲f̲_̲n̲e̲g̲ ̲h̲n̲k̲]̲ at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:1932:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:1932:46: 'omega' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:1965:34: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵i̵n̵i̵t̵e̵R̵a̵w̵M̵a̵r̵k̵T̵o̵C̵o̵l̵u̵m̵n̵,̵f̵,̵e̵,̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵]̵[̲f̲i̲n̲i̲t̲e̲R̲a̲w̲M̲a̲r̲k̲T̲o̲C̲o̲l̲u̲m̲n̲,̲ ̲f̲,̲ ̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:2095:24: This simp argument is unused:
+  witnessEvent0
+
+Hint: Omit it from the simp argument list.
+  simp [w̵i̵t̵n̵e̵s̵s̵E̵v̵e̵n̵t̵0̵,̵h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:2096:24: This simp argument is unused:
+  witnessEvent1
+
+Hint: Omit it from the simp argument list.
+  simp [w̵i̵t̵n̵e̵s̵s̵E̵v̵e̵n̵t̵1̵,̵h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:2437:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.SquareChainInfiniteVolume.measurable_queryPhysical`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:2449:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.SquareChainInfiniteVolume.measurable_finiteRawClockQuery`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Foundation/Rung0_Substrate/SquareChainInfiniteVolume.lean:2456:0: automatically included section variable(s) unused in theorem `Foundation.Rung0.SquareChainInfiniteVolume.finiteRawClockQuery_law`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [8700/8723] Replayed Foundation.Rung0_Substrate.BoundedLocalAssociationLearning
+info: Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1716:0: Foundation.Rung0.BoundedLocalAssociationLearning.sh01_learning_probability (k : State) (hk : Initial k) (i : Cell)
+  (c : Bool) (tau : Cell → Bool) :
+  31 / 32 ≤
+    trainingMeasure
+      {w |
+        Physical (train k i c (alignment (tau i) c) w) ∧
+          (∀ (e : Bool),
+              predictionRisk (train k i c (alignment (tau i) c) w i) e (tau i) ≤
+                predictionRisk (k i) e (tau i) - 1 / 2048) ∧
+            (∀ (j : Cell), j ≠ i → train k i c (alignment (tau i) c) w j = k j) ∧
+              bankRisk (train k i c (alignment (tau i) c) w) tau ≤ bankRisk k tau - 1 / 4096}
+info: Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1717:0: Foundation.Rung0.BoundedLocalAssociationLearning.shuffled_teacher_zero_mean_write (k : State) (i : Cell) (c y : Bool) :
+  ∫ (r : Bool × TrainingWords),
+      decode (train k i c (if r.1 = true then y else !y) r.2 i) -
+        decode (k i) ∂(PMF.uniformOfFintype Bool).toMeasure.prod trainingMeasure =
+    0
+info: Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean:1718:0: Foundation.Rung0.BoundedLocalAssociationLearning.excessive_step_positive_mass_failure :
+  0 <
+    rawBatchMeasure
+      {w |
+        have m := outputObservations true (rawOutputs 32768 true true w false);
+        have p := outputObservations true (rawOutputs 32768 true true w true);
+        localCoupling (decode (excessiveWrite (fun x => 32768) 0 m p 0)) 1 2 < 0}
+ℹ [8701/8723] Replayed Foundation.Rung0_Substrate.ObservedSuccessorAssociationLearning
+info: Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:448:0: Foundation.Rung0.ObservedSuccessorAssociationLearning.sh02_observed_successor_probability (next : Successor)
+  (cue : Cell → Bool) :
+  15 / 16 ≤
+    acquisitionMeasure
+      {words |
+        Initial (learned next cue words) ∧
+          Physical (learned next cue words) ∧
+            (∀ (i : Cell) (e : Bool),
+                predictionRisk (learned next cue words i) e (next i) ≤ predictionRisk 0 e (next i) - 1 / 2048) ∧
+              bankRisk (learned next cue words) next ≤ 1 / 2 - 1 / 2048}
+info: Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:449:0: Foundation.Rung0.ObservedSuccessorAssociationLearning.sh02_literal_fresh_readout_probability (next : Successor)
+  (cue : Cell → Bool) :
+  15 / 16 ≤
+    acquisitionMeasure
+      {words |
+        Physical (learned next cue words) ∧
+          (∀ (i : Cell) (e : Bool),
+              ∫ (v : Fin 6 → Innovation),
+                  if readSuccessor (learned next cue words) (symbol i) e v = next i then 0
+                  else 1 ∂stepProductMeasure 6 ≤
+                ∫ (v : Fin 6 → Innovation),
+                    if readSuccessor zero (symbol i) e v = next i then 0 else 1 ∂stepProductMeasure 6 -
+                  1 / 2048) ∧
+            bankRisk (learned next cue words) next ≤ 1 / 2 - 1 / 2048}
+info: Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:450:0: Foundation.Rung0.ObservedSuccessorAssociationLearning.fresh_readout_error (k : State) (i : Cell) (c target : Bool) :
+  ∫ (w : Fin 6 → Innovation), if readSuccessor k (symbol i) c w = target then 0 else 1 ∂stepProductMeasure 6 =
+    predictionRisk (k i) c target
+info: Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:451:0: Foundation.Rung0.ObservedSuccessorAssociationLearning.one_sided_swap_strictly_worse (c : Bool) (w : TrainingWords)
+  (hg : GoodTraining 0 c (alignment true c) w) (e : Bool) :
+  predictionRisk (episode zero (false, true) c w 0) e true + 1 / 2048 ≤
+    predictionRisk (portedEpisode zero true (false, true) c w 0) e true
+info: Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:452:0: Foundation.Rung0.ObservedSuccessorAssociationLearning.simultaneous_slot_port_swap_covariance (k : State)
+  (pair : ObservedPair) (c : Bool) (w : TrainingWords) : portedEpisode k true (swapSlots pair) c w = episode k pair c w
+info: Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean:453:0: Foundation.Rung0.ObservedSuccessorAssociationLearning.shuffled_transition_zero_mean_write (k : State)
+  (pair : ObservedPair) (c : Bool) :
+  ∫ (r : Bool × TrainingWords),
+      decode (shuffledEpisode k pair c r (address pair.1)) -
+        decode (k (address pair.1)) ∂(PMF.uniformOfFintype Bool).toMeasure.prod trainingMeasure =
+    0
+⚠ [8711/8723] Replayed Foundation.Rung0_Substrate.ContinualAssociationLineage
+warning: Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:109:50: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+warning: Foundation/Rung0_Substrate/ContinualAssociationLineage.lean:148:12: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8712/8723] Replayed Foundation.Rung0_Substrate.ContinualAssociationControls
+warning: Foundation/Rung0_Substrate/ContinualAssociationControls.lean:244:40: `mul_le_mul_left'` has been deprecated: Use `mul_le_mul_right` instead
+warning: Foundation/Rung0_Substrate/ContinualAssociationControls.lean:811:14: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8717/8723] Replayed Foundation.Rung2_Matter_3D.DiracVelocity
+warning: Foundation/Rung2_Matter_3D/DiracVelocity.lean:61:70: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [σx, σy, σz, chiralΓ, Matrix.add_apply, Matrix.smul_apply,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung2_Matter_3D/DiracVelocity.lean:65:31: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  simp [σx, σy, σz, chiralΓ, M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply,
+  ̲  ̲ ̲ ̲ ̲ ̲Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung2_Matter_3D/DiracVelocity.lean:66:6: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [σx, σy, σz, chiralΓ, Matrix.mul_apply, Matrix.sub_apply, Matrix.smul_apply,
+        M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Foundation/Rung2_Matter_3D/DiracVelocity.lean:66:24: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  simp [σx, σy, σz, chiralΓ, Matrix.mul_apply, Matrix.sub_apply, Matrix.smul_apply,
+        Matrix.one_apply,̵ ̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵t̵w̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (8723 jobs).
+== Gate 1/2/3: gen_views axiom gate (no undeclared sorry; basis ⊆ allowlist; proven is real) ==
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=25.002
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=50.004
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=75.006
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=100.008
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=125.010
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=150.012
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=175.016
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=200.018
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=225.020
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=250.023
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=275.025
+FOUNDATION_TELEMETRY_HEARTBEAT item=genviews-axiom elapsed_seconds=300.026
+Tools/GenViews.lean:24:18: warning: `String.trim` has been deprecated: Use `String.trimAscii` instead
+
+Note: The updated constant has a different type:
+  String → String.Slice
+instead of
+  String → String
+gen_views OK — 560 nodes; all `proven` nodes ⊆ allowlist, no sorry; rung-clean (no cross-rung leaks).
+== Gate 3.5: Foundation and Living Mind regression corpora ==
+........FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.FormalFrontierStatusV2Tests.test_A09_A13_durable_request_revalidates_every_authority_axis elapsed_seconds=25.287
+................FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.FormalFrontierStatusV2Tests.test_A30_generated_surfaces_are_byte_current elapsed_seconds=230.380
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.FormalFrontierStatusV2Tests.test_A30_generated_surfaces_are_byte_current elapsed_seconds=255.381
+..........FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.FormalFrontierStatusV2Tests.test_historical_submission_fixture_excludes_all_later_real_submissions elapsed_seconds=339.426
+.......................................FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_event_introduction_bytes_and_candidate_ancestry_are_immutable elapsed_seconds=492.423
+..............FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_future_review_cannot_justify_an_earlier_transition elapsed_seconds=578.505
+...FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_handoff_audit_records_still_require_session_shape elapsed_seconds=642.398
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_handoff_quarantine_policy_is_inert_audit_annotation elapsed_seconds=682.045
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_handoff_quarantine_policy_is_inert_audit_annotation elapsed_seconds=707.047
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_handoff_quarantine_policy_is_inert_audit_annotation elapsed_seconds=732.052
+...............FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_living_mind_chronology_is_derived_and_disposition_symmetric elapsed_seconds=811.628
+............FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_living_mind_ledger_rejects_relations_duplicates_and_credit elapsed_seconds=932.784
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_living_mind_ledger_rejects_status_promotion_and_missing_basis elapsed_seconds=965.152
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_living_mind_ledger_rejects_uncited_dev_artifact_and_blank_prose elapsed_seconds=991.008
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_living_mind_ledger_rejects_unmapped_or_misowned_evidence elapsed_seconds=1016.769
+..............................FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_policy_cannot_postpone_compiled_causal_boundaries elapsed_seconds=1086.028
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_policy_cannot_postpone_compiled_causal_boundaries elapsed_seconds=1111.028
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_policy_cannot_postpone_compiled_causal_boundaries elapsed_seconds=1136.030
+..........................FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_review_bound_rotation_is_causal_exact_and_replay_checked elapsed_seconds=1253.482
+...............FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl.ProgramValidationTests.test_unreviewed_receipt_status_cannot_be_hand_promoted elapsed_seconds=1341.592
+..............FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_adversarial_session_lifecycle_freeze_and_import_guards elapsed_seconds=1384.666
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_adversarial_session_lifecycle_freeze_and_import_guards elapsed_seconds=1409.668
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_adversarial_session_lifecycle_freeze_and_import_guards elapsed_seconds=1434.670
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_adversarial_session_lifecycle_freeze_and_import_guards elapsed_seconds=1459.672
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_adversarial_session_lifecycle_freeze_and_import_guards elapsed_seconds=1484.673
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_adversarial_session_lifecycle_freeze_and_import_guards elapsed_seconds=1509.675
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_adversarial_session_lifecycle_freeze_and_import_guards elapsed_seconds=1534.677
+...FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_living_mind_mcp_binds_execution_and_submits_journaled_queue_update elapsed_seconds=1614.143
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_living_mind_mcp_binds_execution_and_submits_journaled_queue_update elapsed_seconds=1639.145
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_living_mind_mcp_binds_execution_and_submits_journaled_queue_update elapsed_seconds=1664.148
+s.FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_referee_report_must_be_exactly_committed_at_head elapsed_seconds=1716.387
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_referee_report_must_be_exactly_committed_at_head elapsed_seconds=1741.389
+..FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_review_bound_transition_atomically_rotates_semantic_generations elapsed_seconds=1791.988
+..FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_role_scoped_non_promoting_domain_architect_is_confined_and_revoked elapsed_seconds=1844.526
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_second_round_bypasses_fail_closed elapsed_seconds=1883.298
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_second_round_bypasses_fail_closed elapsed_seconds=1908.299
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_second_round_bypasses_fail_closed elapsed_seconds=1933.301
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_second_round_bypasses_fail_closed elapsed_seconds=1958.303
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_strict_referee_event_requires_exact_reviewed_commit_blob elapsed_seconds=1996.872
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_third_round_candidate_and_transaction_edges_fail_closed elapsed_seconds=2024.761
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_third_round_candidate_and_transaction_edges_fail_closed elapsed_seconds=2049.763
+FOUNDATION_TELEMETRY_HEARTBEAT item=test_foundationctl_integration.ControlPlaneIntegrationTests.test_third_round_candidate_and_transaction_edges_fail_closed elapsed_seconds=2074.765
+.
+----------------------------------------------------------------------
+Ran 219 tests in 2080.618s
+
+OK (skipped=1)
+...........................................................................FOUNDATION_TELEMETRY_HEARTBEAT item=test_cue_association_frontier_route.CueAssociationFrontierRouteTests.test_executable_byte_drift_is_rejected_before_numeric_validation elapsed_seconds=68.244
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_cue_association_frontier_route.CueAssociationFrontierRouteTests.test_missing_dependency_and_broad_write_scope_fail_closed elapsed_seconds=94.381
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_cue_association_frontier_route.CueAssociationFrontierRouteTests.test_outer_adapter_binds_decisions_corpus_and_stdout elapsed_seconds=120.416
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_cue_association_frontier_route.CueAssociationFrontierRouteTests.test_protocol_is_registered_directly_in_both_routes elapsed_seconds=146.415
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_cue_association_frontier_route.CueAssociationFrontierRouteTests.test_real_numeric_chamber_rejects_synthetic_corpus_as_governed elapsed_seconds=172.276
+.FOUNDATION_TELEMETRY_HEARTBEAT item=test_cue_association_frontier_route.CueAssociationFrontierRouteTests.test_scientific_manifest_compiles_to_supported_separated_route elapsed_seconds=198.260
+........................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 44 tests in 24.602s
+
+OK
+...........................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 730 tests in 426.241s
+
+OK
+MAIN CUTOVER PASS: 0408c4ab7b56bfb6f175f81edcd34a31e46efbf7 -> c80cf380e09ceb42a844fe2965e78c4663527f0f
+== Gate 3.6: quarantined N2 strict-minimum instrument regressions ==
+test_executable_countermodels (__main__.CheckerTests.test_executable_countermodels) ... ok
+test_frozen_spec_drift_and_oversize_decimal_reject (__main__.CheckerTests.test_frozen_spec_drift_and_oversize_decimal_reject) ... ok
+test_full_n1_scope_fails_closed (__main__.CheckerTests.test_full_n1_scope_fails_closed) ... ok
+test_mutation_fixtures_reject (__main__.CheckerTests.test_mutation_fixtures_reject) ... ok
+test_rounded_down_sqrt_regression (__main__.CheckerTests.test_rounded_down_sqrt_regression) ... ok
+test_valid_synthetic_witness (__main__.CheckerTests.test_valid_synthetic_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+== Gate 7: generated/ is a pure function of the build + program records ==
+== Gate 4: numeric/empirical certs (standalone; no engine dependency) ==
+K_BKT = 2/pi      = 0.6366197724
+R0(2/pi) = I1/I0  = 0.3032024617
+target            = 0.30320246
+|R0 - target|     = 1.67e-09
+|R0 - 0.2975|     = 0.0057   (must be large: 0.2975 is the erratum)
+
+PASS: R0(2/pi) = 0.30320246 (NOT 0.2975). The imported critical value evaluates exactly.
+R0(2/pi)              = 0.30320246    (IMPORTED Kosterlitz marginality value; not 0.2975)
+R0'(2/pi) closed form = 0.431799    (matches numeric to 1.4e-09)
+r* (emergent)         = 6.92
+bulk well  K*         = 2.7242    (stable: slope=-0.1979)   >> K_BKT=0.6366
+drift at K_BKT (/eta) = +0.119208   (>0 -> flow pushes K UP, away from 2/pi)
+d(K-dot)/dK at K_BKT  = +0.142782   (x eta)   ->  REPELS (>0)
+
+VERDICT: PASS. The bulk Shannon CLR REPELS from K_BKT=2/pi (slope > 0, not a fixed point).
+=> 2/pi is IMPORTED, not a CLR dynamical output. Consistent with LT-214 (REFUTED) and the
+   Lean N-CLR-GRAD gradient-flow node (V''(K_BKT) < 0: a hilltop, not a well).
+R0(2/pi)       = 0.3032024617   (IMPORTED critical value 2/pi; NOT 0.2975)
+1/R0^4         = 118.3230   (the z=4 star-vertex skeleton, ~97% of ln(1/alpha))
+base = pi/4    = 0.7853981634
+exponent n     = 0.6076921029   (1/sqrt(e) + alpha/2pi)
+1/alpha_BKT    = 137.032051   (+28.8 ppm from CODATA 137.035999)
+
+PASS: alpha read-out from R0 = 1/137.032 (bare BKT, -28.8 ppm). 'No fitted parameters' but
+NOT zero inputs — IMPORTED 2/pi + SELECTED z=4; the measured 1/137.035999 needs a further
+VP/LCE step with an OPEN coefficient (not parameter-free). See alpha paper, errata pass.
+====================================================================================================
+LT-03 noise-band [D_low, D_high] numeric certificate
+doc: papers/current/lattice_theory/canon/v4_2026-02-14/03_spectral_constants_derivation.md
+honest status (LT_1_20_REVIEW row LT-03): MIXED — analytic skeleton + EMPIRICAL CALIBRATION
+====================================================================================================
+quantity                                            computed       doc  line  status
+----------------------------------------------------------------------------------------------------
+arccos(0.3) [rad]                                   1.266104    1.2661   127  OK
+arccos(0.3)^2                                       1.603019     1.603   128  OK
+D_low coeff arccos^2/4                              0.400755     0.401   129  OK
+D_low coeff, N=64                                   0.096361    0.0964   131  OK
+(1-tau)/tau                                         2.333333     2.333   231  OK
+D_high Bessel exact (K=2)                           3.178562      3.18   578  OK
+D_high small-x approx K/(2tau)                      3.333333      3.33   578  OK
+c(N=64, tau=0.3)                                   24.214469     24.21   254  OK
+c(N=256, tau=0.3)                                  32.285959     32.28   258  OK
+c_cross                                             0.343504     0.343   328  OK
+band ratio D_high_s/D_low (=c)                     24.214469      24.2   337  OK
+sec4.4: 1.603/(4 ln 64)                             0.096361    0.0964   300  OK
+tau/(1-tau)                                         0.428571    0.4286   450  OK
+lambda_1(C64 cycle)                                 0.009631    0.0096   453  OK
+K_thresh(full ring, D=1.5)                         66.751885      67.0   454  OK
+lambda_1(C8)                                        0.585786     0.586   459  OK
+K_thresh(C8, D=1.5)                                 1.097426       1.1   460  OK
+K_thresh^(1)(C8, D=0.05)                            0.036581    0.0366   499  OK
+T_sync^(1) = 1/(0.6*lambda_1(C8))                   2.845178      2.85   521  OK
+mu_min = 2(1-cos(pi/4))                             0.585786     0.586   402  OK
+F1 nu expr 2(1-cos(7*2pi/8)) as printed             0.585786     3.414   403  FINDING
+J_7 = lam_8/lam_7 (true k=4 ring)                   1.000000       1.0   404  OK
+R_crit given doc inputs (1.5*3.414/0.586)           8.742641      8.74   405  OK
+F1 R_crit with TRUE max eig 4.0                    10.242641      8.74   405  FINDING
+F2 lambda_1/d_max ring_k4 (true, deg-4)             0.012015    0.0024   278  FINDING
+F3 grid_8x8_k4 ratio (non-periodic)                 0.038060     0.015   279  FINDING
+F3 grid_8x8_k8 ratio (Moore non-per.)               0.052050      0.06   280  FINDING
+mean-field grid pred (K=2,D=5)                      0.189834      0.19   619  OK
+mean-field observed (EMPIRICAL, not re-run)         0.189000      0.19   619  FINDING
+R_crit empirical/theory ratio                       1.666667      1.67   624  OK
+----------------------------------------------------------------------------------------------------
+DERIVED-FORM (skeleton, recomputed above): D_low = K*lam1*arccos(tau)^2/(4 ln N);
+  D_high in {K*d_max*(1-tau)/tau, K*lam1*(1-tau)/tau, Bessel I1/I0(K/D)=tau}; c(N,tau);
+  c_cross; band ratio = c (lambda_1-free); K_thresh = D*tau/(lam1*(1-tau)). Forms reproduce.
+
+CALIBRATED, not derived:
+  - R_crit (spectral NPD detection) = 2.5
+      theory gives 1.5 as a NECESSARY bound (L624); the operating 2.5 is fit to detection experiments
+  - p_min = 1/N accessibility threshold
+      chosen, not derived (L117); sets the 4 ln N in D_low
+  - c_cross drops the 2 ln N Boltzmann factor
+      sec 4.5 regime split is post-hoc against the observed band collapse (c=24.21 derived vs c_cross=0.343 operational)
+  - A9' constants D_anneal=0.05, T_consolidate=800, alpha_inter~0.3, K_intra~3.0
+      controller settings from LT-05 runs (secs 7.3-7.4), empirical
+  - tau_PLM = 0.3
+      input PLM parameter — GIVEN to LT-03, not produced by it
+
+FINDINGS (doc numbers that do not reproduce; TRUE values encoded above):
+  F1 L403: printed nu_7 expression = 0.5858, not 3.414; 3.414 is the j=3 C8
+     eigenvalue; TRUE max = 4.0 -> R_crit = 10.24, not 8.74.
+  F2 L278/L453: 'kNN ring k=4' lambda_1 used = 0.0096 (plain C64 cycle); TRUE degree-4 ring
+     lambda_1 = 0.04806 -> ratio 0.0120 not 0.0024; K_thresh 13.4 not 67.0. Qualitative claims survive.
+  F3 L279-281: grid_8x8_k4 ratio 0.015 NOT reproduced (non-per. 0.0381, periodic 0.1464); grid_8x8_k8 0.06 vs Moore 0.0521 (~13% off); sbm row not reproducible (no seed).
+  F4 L281 vs L331: sbm ratio 0.30 < c_cross=0.343 predicts a band; sec 4.3 observed NO,
+     sec 4.5 says 'experimentally confirmed' — the doc disagrees with itself (empirical).
+
+NOTE: the doc's headline 'No free parameters remain' (L5-7, L544-545) overstates — see the
+      CALIBRATED list. This cert certifies the SKELETON + honest labels, not parameter-freeness.
+
+VERDICT: PASS. Analytic skeleton reproduces (all OK rows within tolerance); calibrations
+labeled CALIBRATED not derived; findings F1-F4 pinned as the true values. LT-03 is a
+calibration cert, NOT parameter-free (R_crit 1.5 theory vs 2.5 empirical).
+claim                                                | source                       | computed                                   | verdict
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+K_cross/K_BKT = 4/pi (given K_cross=8/pi^2)          | LT-186 §3.3/§7               | |Δ| = 0.0e+00                              | EXACT (machine precision)
+K_cross = 8/pi^2 = 0.8106 (measured 0.806)           | LT-186 §3.3                  | rel diff = 0.567%                          | EMPIRICAL MATCH at doc's stated ~0.57% — NOT derived
+R0_vM(8/pi^2) = 3/8 'to 0.07%'                       | LT-186 §6.2                  | 0.3752747682 (vs 3/8: 0.073%)              | APPROX as claimed (0.073%); true value 0.3752747682, NOT exact
+K* = K_peak = 0.97 (interior max of R0_SO3/K)        | LT-61 Thm 4.1                | 0.9697524681                               | CONFIRMED root of K*chi=R0; true 0.9697524681, rounds to 0.97
+max g_SO3 = 1.309                                    | LT-61 Thm 4.1 / paper 45 §4.1(b) | 1.3091193477                               | CONFIRMED; true 1.3091193477
+r_c = 1.528 = 2/max[R0_SO3/K]                        | LT-60 Thm 4.1(b) / LT-61 §4  | 1.5277445891                               | CONFIRMED; true 1.5277445891, rounds to 1.528
+K_t = 2.2807 (root of R0_SO3(K)=K)                   | LT-60 Thm 4.1(d)             | 2.2807437188                               | CONFIRMED; true 2.2807437188
+level-crossing coincidence: root(R0=K) == root(a1=a2) | LT-60 Thm 4.1(d)             | |Δ| = 3.1e-15                              | EXACT coincidence (analytic, verified to machine precision)
+g_S1(0+) = 1/2, strictly decreasing => r_c^S1 = 4    | LT-61 Thm 3.1-3.3            | g(1e-8) = 0.5000000000; decreasing = True  | CONFIRMED boundary max 1/2 => abelian r_c = 2/(1/2) = 4
+D1: 'K_cross = 2 x K_BKT = 4/pi' is WRONG            | LT-186 §6 header             | 2*K_BKT = 1.2732 != K_cross = 0.8106       | DOC ERROR: correct relation is K_cross = (4/pi)*K_BKT = 8/pi^2
+D2: 'alpha(K_cross) = 1/63' is WRONG                 | LT-186 §5.2 table            | 1/R0_vM(8/pi^2)^4 = 1/50.42                | DOC ERROR: truth 1/50.42; doc's own §6.2 gives (3/8)^4 ~ 1/50.6; 1/63 fits neither
+D3: 'r_c = 2/r_max' (r_max = 2*max g) is a symbol slip | paper 45 §4.1(b),(c)         | 2/r_max = 0.7639 != 1.528; 2/max_g = 1.5277 | DOC ERROR (symbolic): consistent formula is r_c = 2/max_g = 4/r_max; number 1.528 is right
+alpha(K_BKT) = 1/118 (neighbor row of D2)            | LT-186 §5.2                  | 1/118.32                                   | CONFIRMED (118.32)
+alpha(0.87) = 1/40 (neighbor row of D2)              | LT-186 §5.2                  | 1/39.68                                    | CONFIRMED (39.68)
+
+PASS: all LT-186 ratios + LT-60/61 Bessel roots evaluate as asserted (3 doc errors recorded above as reality-asserting rows).
+====================================================================================================
+LT-03 DE-CALIBRATION numeric certificate
+doc: foundation/docs/LT03_DECALIBRATION_2026-06-24.md
+claims: (A) tau* identification  (B) sensitivity  (C) criterion-A vacuity
+        (D) R_cross formula vs detector onset  (E) Kramers form [NOT asserted]
+====================================================================================================
+claim                                                             computed        expected  verdict
+----------------------------------------------------------------------------------------------------
+(A) tau* = R0(2/pi)                                             0.30320246      0.30320246  OK
+(A) inverse-Bessel root at tau* = K_BKT                         0.63661977    0.6366197724  OK
+(A) D_high(Bessel) = K/x* at K=2 = pi                           3.14159265     3.141592654  OK
+(A) root at tau=0.3 (LT-06's rounded '0.64')                    0.62921538          0.6292  OK
+(A) D_high = pi*K/2 exactly (K/x* == pi*K/2)                    1.00000000               1  OK
+(B) tau shift 0.30 -> tau* [%]                                  1.06748722           1.067  OK
+(B) shift of arccos(tau)^2 [%]                                 -0.52988029           -0.53  OK
+(B) |shift arccos(tau)^2| <= 2%                                 1.00000000               1  OK
+(B) shift of (1-tau)/tau [%]                                   -1.50887470           -1.51  OK
+(B) |shift (1-tau)/tau| <= 2%                                   1.00000000               1  OK
+(B) shift of c(64,tau) [%]                                     -0.98420954           -0.98  OK
+(B) |shift c(64,tau)| <= 2%                                     1.00000000               1  OK
+(B) shift of c_cross [%]                                        0.99399251            0.99  OK
+(B) |shift c_cross| <= 2%                                       1.00000000               1  OK
+(B) shift of tau/(1-tau) [%]                                    1.53199052            1.53  OK
+(B) |shift tau/(1-tau)| <= 2%                                   1.00000000               1  OK
+(B) min control ratio tau=0.25/0.35 vs tau* (every obs.)       13.52541946             > 5  OK
+(C) c(N,tau*) > N/(N-1) for ALL N in 4..4096 (every integer)      1.00000000               1  OK
+(C) c(N,tau*) at N=4 vs ceiling N/(N-1)                         7.99204931       > 1.33333  OK
+(C) c(N,tau*) at N=8 vs ceiling N/(N-1)                        11.98807397       > 1.14286  OK
+(C) c(N,tau*) at N=16 vs ceiling N/(N-1)                       15.98409863       > 1.06667  OK
+(C) c(N,tau*) at N=64 vs ceiling N/(N-1)                       23.97614794       > 1.01587  OK
+(C) c(N,tau*) at N=256 vs ceiling N/(N-1)                      31.96819725       > 1.00392  OK
+(C) c(N,tau*) at N=1024 vs ceiling N/(N-1)                     39.96024657       > 1.00098  OK
+(C) c(N,tau*) at N=4096 vs ceiling N/(N-1)                     47.95229588       > 1.00024  OK
+(C) ceiling tight: K8 lambda_1/d_max = 8/7                      1.14285714     1.142857143  OK
+(D) b = boundary edges per adjacent pair                        3.00000000               3  OK
+(D) lambda_max(C8)                                              4.00000000               4  OK
+(D) lambda_1(S_intra) open path-power                           0.71860576        0.718606  OK
+(D) FORMULA R_cross = (b/s)*lmax(C8)/l1(S)                      2.08737542          2.0874  OK
+(D) J7(R=1) uniform-ring baseline (degenerate pair)             1.00000000               1  OK
+(D) DETECTOR onset at knob 1.5 (bisected)                       2.14684470          2.1468  OK
+(D) |formula-onset|/onset [%], <= 3.5 required                  2.77007852            2.77  OK
+(D) formula within 3.5% of detector onset                       1.00000000               1  OK
+(D) onset K0-independent (k0=2 vs k0=0.5)                       1.00000000               1  OK
+(D) onset at knob 1.2                                           1.46931140           1.469  OK
+(D) onset at knob 2.0                                           3.23895623           3.239  OK
+(D) onset strictly increasing in knob (tracks detector, not physics)      1.00000000               1  OK
+----------------------------------------------------------------------------------------------------
+(A) root(tau*) - K_BKT = 2.109e-15 (doc claims 1.9e-15 class); K/x* - pi = 1.021e-14
+(B) shifts at tau* [%]: arccos(tau)^2 -0.530, (1-tau)/tau -1.509, c(64,tau) -0.984, c_cross +0.994, tau/(1-tau) +1.532; min control ratio 13.5x (>= 5x required)
+(C) worst-case margin at N=4: c = 7.9920 vs ceiling 4/3 = 1.3333 (6.0x) — criterion A can NEVER fire; unfalsifiable as stated
+(D) formula 2.087375 vs onset(1.5) 2.146845 (gap 2.77%); knob 1.2/2.0 -> onset 1.4693/3.2390 — both old R_crit values (1.5 'theory', 2.5 'empirical') were detector artifacts
+(E) Kramers form: DERIVATION SKETCH ONLY, see LT03_DECALIBRATION doc section 3 — not cert-asserted (no clean Delta_H is unambiguously derivable from the docs; T_obs/tau_0 is a named observational convention)
+
+HONEST LABELS: (A) is a DEFINITIONAL grounding (identification with a kernel-
+  certified constant at zero empirical cost) — (B) is precisely why no experiment
+  can distinguish 0.300 from 0.3032; NOT an empirical derivation. K_BKT = 2/pi
+  remains the program's one import. (D)'s lambda_1(S_intra) uses the OPEN path-
+  power induced subgraph — LT-03 sec 5.4's C8-cycle convention was wrong.
+
+VERDICT: PASS. All encoded assertions hold: tau* identification exact (root =
+K_BKT to ~2e-15, D_high = pi*K/2), sensitivity benign (<= 2%, controls >= 13x),
+criterion A vacuous for all N in 4..4096, R_cross formula within 2.8% of the
+bisected detector onset with knob-tracking confirmed. (E) not asserted.
+========================================================================================
+ANNEALED-EXTINCTION CERT (UNIFIED_FUNCTIONAL_CONSTRAINED §3.i / assertion A5)
+========================================================================================
+  [OK  ] living well K*(r=6)     [root of R0(K)-2K/6, bracket 1..10]: 2.17248  want 2.1725
+  [OK  ] living well K*(r=6.92)  [root of R0(K)-2K/6.92]: 2.72416  want 2.7242
+  [OK  ] repulsion slope at K_BKT (r=6.92): 0.142782  want 0.142782
+  [OK  ] extinction threshold r_min = min_K 2K/R0(K)^2: 8.20228  want 8.2023
+  [OK  ] argmin K of the threshold: 1.89371  want 1.894
+  [OK  ] annealed drift max over K-grid at r*=6.92 (must be < 0): -2.88992e-05
+  [OK  ] contrast at K=2.7242, r*=6.92: living ~ 0 (well) AND annealed < 0: -0.167449
+
+PASS: PLM-conditioned wells (2.1725 / 2.7242) + repulsion slope (+0.1428) reproduce;
+annealed R0^2 drive has NO positive fixed point below r_min = 8.2023 (min at K=1.894);
+at the emergent r* = 6.92 the annealed flow kills K -> 0. The coherence-legality
+constraint (PLM sector) is EXISTENCE-CRITICAL for the learning substrate's coupling.
+[OK] binding result bytes match the frozen receipt
+[OK] binding prereg bytes match the frozen receipt
+[OK] artifact is the verdict-scale reservoir-null run
+[OK] structured arm selection grid is frozen
+[OK] reservoir arm selection grid is frozen
+[OK] verdict token is exact
+[OK] structured lift S is exact
+[OK] reservoir lift R is exact
+[OK] S-R margin is exact
+[OK] predeclared S-R >= 0.10 positive margin holds
+[OK] all three leave-one-seed-out verdicts agree
+[OK] three structured verdict seeds are present
+[OK] three reservoir verdict seeds are present
+PASS: frozen binding result survives the matched reservoir null; scope remains this toy vehicle.
+========================================================================================
+EDGE-MEMORY INSTRUMENT CERT — G2 bidirectional calibration battery (v2 rig, frozen)
+========================================================================================
+
+  [OK  ] (a) unbiased certifies POWER at alpha=0.04  ::  token=POWER
+  [OK  ] (a) unbiased recovers exponent alpha=0.04 (|fit-true|<= 0.040)  ::  fit=0.0404 true=0.04
+  [OK  ] (a) unbiased certifies POWER at alpha=0.10  ::  token=POWER
+  [OK  ] (a) unbiased recovers exponent alpha=0.10 (|fit-true|<= 0.070)  ::  fit=0.1007 true=0.10
+  [OK  ] (a) unbiased certifies POWER at alpha=0.25  ::  token=POWER
+  [OK  ] (a) unbiased recovers exponent alpha=0.25 (|fit-true|<= 0.145)  ::  fit=0.2459 true=0.25
+  [OK  ] (a) battery power-pass leg overall
+  [OK  ] (b) decoy exp NOT certified POWER  ::  token=AMBIGUOUS(unclassified)
+  [OK  ] (b) decoy stretched NOT certified POWER  ::  token=AMBIGUOUS(slope-drifts(0.75),pow-r2=0.954)
+  [OK  ] (b) decoy logcorr NOT certified POWER  ::  token=AMBIGUOUS(slope-drifts(0.45),pow-r2=0.974)
+  [OK  ] (b) battery reject leg overall (all 4 decoys)
+  [OK  ] (c) spin-glass control NOT certified POWER  ::  token=AMBIGUOUS(pow-r2=0.890) r_mean=0.064
+  [OK  ] (c) battery spin-glass leg overall
+  [OK  ] battery passed as a whole (verdict WOULD proceed)
+  [OK  ] (d) BIASED estimator decade-drift > ALPHA_DRIFT_MAX at alpha=0.04  ::  biased drift=0.524 > 0.25 (unbiased debias is load-bearing)
+  [OK  ] (d) BIASED estimator does NOT certify POWER at alpha=0.04 (v1 false-negative)  ::  biased token=AMBIGUOUS(exp-not-worse-shape(curv_ratio=1.7),slope-drifts(0.52),pow-r2=0.951)
+
+PASS: the G2 instrument is calibrated BOTH ways (POWER incl alpha=0.04 recovered; exp/
+stretched/logcorr + spin-glass rejected) AND the v1 biased-estimator false-negative is
+pinned (drift > 0.25 at alpha=0.04). The debias that turned v1's NULL into v2's CONFIRMED
+cannot be silently reverted. [EMPIRICAL, cert-enforced]
+========================================================================================
+EDGE-VERDICTS RECORD CERT — frozen verdict fields of the committed JSONs (drift-guard)
+========================================================================================
+
+  [OK  ] (1) v1 VERDICT starts 'NULL'  ::  VERDICT='NULL (exponential/fast everywhere — the tension is a LAW)'
+  [OK  ] (1) v1 lattice.n_power_marginal_beta == 0  ::  n_power_marginal_beta=0
+  [OK  ] (2) v2 MEMORY_VERDICT starts 'CONFIRMED'  ::  MEMORY_VERDICT='CONFIRMED (algebraic memory in a marginal critical PHASE)'
+  [OK  ] (2) v2 per-beta label beta=0.2 == BULK  ::  got='BULK'
+  [OK  ] (2) v2 per-beta label beta=0.35 == BULK  ::  got='BULK'
+  [OK  ] (2) v2 per-beta label beta=0.5 == BULK  ::  got='BULK'
+  [OK  ] (2) v2 per-beta label beta=0.63662 == BULK  ::  got='BULK'
+  [OK  ] (2) v2 per-beta label beta=0.8 == BULK  ::  got='BULK'
+  [OK  ] (2) v2 per-beta label beta=1 == MARGINAL-UNRESOLVED  ::  got='MARGINAL-UNRESOLVED'
+  [OK  ] (2) v2 per-beta label beta=1.12 == POWER-MARGINAL  ::  got='POWER-MARGINAL'
+  [OK  ] (2) v2 per-beta label beta=1.3 == POWER-MARGINAL  ::  got='POWER-MARGINAL'
+  [OK  ] (2) v2 per-beta label beta=1.6 == POWER-MARGINAL  ::  got='POWER-MARGINAL'
+  [OK  ] (2) v2 per-beta label beta=2 == POWER-MARGINAL  ::  got='POWER-MARGINAL'
+  [OK  ] (2) v2 per-beta label beta=3 == POWER-MARGINAL  ::  got='POWER-MARGINAL'
+  [OK  ] (2) v2 lattice.n_power_marginal_beta == 5  ::  n_power_marginal_beta=5
+  [OK  ] (2) v2 lattice.low_beta_is_bulk == True  ::  low_beta_is_bulk=True
+  [OK  ] (2) v2 JUMP_VERDICT == 'JUMP-ELSEWHERE'  ::  JUMP_VERDICT='JUMP-ELSEWHERE'
+  [OK  ] (2) v2 beta_star_per_L[32] ~ 1.08014  ::  got=1.0801410242691651
+  [OK  ] (2) v2 beta_star_per_L[48] ~ 1.09801  ::  got=1.0980068331709538
+  [OK  ] (2) v2 beta_star_per_L[64] ~ 1.11745  ::  got=1.117448274127761
+  [OK  ] (2) v2 beta_star_per_L[96] ~ 1.20925  ::  got=1.209246398130929
+  [OK  ] (2) v2 g_cross_largest_pair ~ 0.2399  ::  g_cross=0.23991110286985126
+  [OK  ] (2) v2 beta_c_inf ~ 1.5625  ::  beta_c_inf=1.5625263719508635
+  [OK  ] (3) bridge seed42 reverse_vs_explicit_transport_cos == 1.0  ::  cos=1.0000000000000004
+  [OK  ] (3) bridge seed43 reverse_vs_explicit_transport_cos == 1.0  ::  cos=0.9999999999999999
+  [OK  ] (3) bridge seed44 reverse_vs_explicit_transport_cos == 1.0  ::  cos=1.0
+  [OK  ] (4) basin_credit verdict_token == 'NULL'  ::  verdict_token='NULL'
+  [OK  ] (4) basin_credit verdict starts 'NULL-noresurrect'  ::  verdict='NULL-noresurrect'
+  [OK  ] (5) ep_vehicle verdict.branch == '4_EP_UNDERPERFORMS'  ::  branch='4_EP_UNDERPERFORMS'
+  [OK  ] (5) ep_vehicle verdict.gate_v_pass == True  ::  gate_v_pass=True
+
+PASS: the committed edge-arc verdict records match canon — v1 NULL (n_power=0), v2 MEMORY
+CONFIRMED with its per-beta power-marginal plateau + JUMP-ELSEWHERE(beta_star_per_L), bridge
+reverse==transport cos=1.0, basin NULL-noresurrect, ep_vehicle branch 4. Prose cannot drift
+from the measured cells. [EMPIRICAL, cert-enforced]
+
+ALL GATES PASS ✓

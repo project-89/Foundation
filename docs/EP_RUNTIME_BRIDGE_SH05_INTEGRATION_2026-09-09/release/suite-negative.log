@@ -1,0 +1,11 @@
+All targets up-to-date (8492 jobs).
+Mathlib cache verified: foundation-lean-v1-df08ccf6cac815b98a3b46808ae606bbac69569ab23d803a8f8f155756a5d7c9 (8113 artifacts)
+GATE FAIL: proven node `Foundation.NegTest.fake_proven` has a non-allowlisted basis (sorry=true, offlist=true); axioms = [sorryAx]
+gen_views FAILED — 1 proven node(s) violate the axiom gate; 0 cross-rung leak(s).
+Tools/GenViews.lean:24:18: warning: `String.trim` has been deprecated: Use `String.trimAscii` instead
+
+Note: The updated constant has a different type:
+  String → String.Slice
+instead of
+  String → String
+NEGATIVE TEST PASS ✓ — gen_views correctly turned RED on a sorry'd proven node.

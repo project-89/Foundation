@@ -1,0 +1,11 @@
+All targets up-to-date (8492 jobs).
+Mathlib cache verified: foundation-lean-v1-df08ccf6cac815b98a3b46808ae606bbac69569ab23d803a8f8f155756a5d7c9 (8113 artifacts)
+RUNG LEAK: node Foundation.RungNegTest.leaky (rung 0) depends on Foundation.Rung2.bravais_rank_bound (rung 2 > 0)
+gen_views FAILED — 0 proven node(s) violate the axiom gate; 1 cross-rung leak(s).
+Tools/GenViews.lean:24:18: warning: `String.trim` has been deprecated: Use `String.trimAscii` instead
+
+Note: The updated constant has a different type:
+  String → String.Slice
+instead of
+  String → String
+RUNG NEGATIVE TEST PASS ✓ — gen_views correctly turned RED on a cross-rung leak.
