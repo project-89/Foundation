@@ -82,7 +82,7 @@ def node_sh04b_liveTerminalPermissions : NodeMeta :=
   { decl := ``Foundation.Rung0.RewardGatedSuccessorCredit.live_permissions
     rung := 0
     kind := .proven
-    title := "SH-04b BOUNDED FORWARD ELIGIBILITY: lifetime-18 local traces at actual ages 9+delay and delay authorize both stored-action jobs when delay is at most 8"
+    title := "SH-04b BOUNDED FORWARD ELIGIBILITY: on a positive return, lifetime-18 local traces at actual ages 9+delay and delay authorize both stored-action jobs when delay is at most 8"
     paper := "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/RESULT.md; terminal snapshot consumes latches before serial training; serialized correctly delivered return only, not stale-return authentication or affine job ownership" }
 
 def node_sh04b_literalRewardImprovement : NodeMeta :=
