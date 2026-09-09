@@ -1,0 +1,78 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Foundation/Rung0_Substrate/RewardCreditControls.lean:36:50: error: unsolved goals
+f : Actions → ℝ
+⊢ fairPair.toMeasure.real {(true, true)} * f (true, true) + fairPair.toMeasure.real {(true, false)} * f (true, false) +
+        fairPair.toMeasure.real {(false, true)} * f (false, true) +
+      fairPair.toMeasure.real {(false, false)} * f (false, false) =
+    f (true, true) * (1 / 4) + f (true, false) * (1 / 4) + f (false, true) * (1 / 4) + f (false, false) * (1 / 4)
+
+f : Actions → ℝ
+⊢ Integrable f fairPair.toMeasure
+Foundation/Rung0_Substrate/RewardCreditControls.lean:39:4: warning: This simp argument is unused:
+  PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _)
+
+Hint: Omit it from the simp argument list.
+  simp only [Fintype.sum_prod_type, Fintype.sum_bool, P̵M̵F̵.̵t̵o̵M̵e̵a̵s̵u̵r̵e̵_̵a̵p̵p̵l̵y̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵ ̵_̵ ̵_̵ ̵(̵m̵e̵a̵s̵u̵r̵a̵b̵l̵e̵S̵e̵t̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵ ̵_̵)̵,̵ ̵fair_pair_mass, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/RewardCreditControls.lean:39:67: warning: This simp argument is unused:
+  fair_pair_mass
+
+Hint: Omit it from the simp argument list.
+  simp only [Fintype.sum_prod_type, Fintype.sum_bool,
+      PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), f̵a̵i̵r̵_̵p̵a̵i̵r̵_̵m̵a̵ss̵,̵
+  ̵ ̵ ̵ ̵ ̵s̵mul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/RewardCreditControls.lean:61:37: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  simp [bankRisk, Fin.sum_univ_succ, F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵b̵o̵o̵l̵,̵ ̵task]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/RewardCreditControls.lean:93:41: error: unsolved goals
+cue : Cell → Bool
+A : Set BankWords := {w | GoodAcquisition (fun x => false) cue w}
+B : Set BankWords := {w | GoodAcquisition (fun x => true) cue w}
+h0 : 15 / 16 ≤ acquisitionMeasure {words | GoodAcquisition (fun x => false) cue words}
+h1 : 15 / 16 ≤ acquisitionMeasure {words | GoodAcquisition (fun x => true) cue words}
+hU : acquisitionMeasure (A ∪ B) ≤ 1
+hsum : acquisitionMeasure (A ∪ B) + acquisitionMeasure (A ∩ B) = acquisitionMeasure A + acquisitionMeasure B
+hsumR :
+  (acquisitionMeasure (A ∪ B)).toReal + (acquisitionMeasure (A ∩ B)).toReal =
+    (acquisitionMeasure A).toReal + (acquisitionMeasure B).toReal
+⊢ ¬15 / 16 = ∞
+Foundation/Rung0_Substrate/RewardCreditControls.lean:94:41: error: unsolved goals
+cue : Cell → Bool
+A : Set BankWords := {w | GoodAcquisition (fun x => false) cue w}
+B : Set BankWords := {w | GoodAcquisition (fun x => true) cue w}
+h0 : 15 / 16 ≤ acquisitionMeasure {words | GoodAcquisition (fun x => false) cue words}
+h1 : 15 / 16 ≤ acquisitionMeasure {words | GoodAcquisition (fun x => true) cue words}
+hU : acquisitionMeasure (A ∪ B) ≤ 1
+hsum : acquisitionMeasure (A ∪ B) + acquisitionMeasure (A ∩ B) = acquisitionMeasure A + acquisitionMeasure B
+hsumR :
+  (acquisitionMeasure (A ∪ B)).toReal + (acquisitionMeasure (A ∩ B)).toReal =
+    (acquisitionMeasure A).toReal + (acquisitionMeasure B).toReal
+h0R : (15 / 16).toReal ≤ (acquisitionMeasure {words | GoodAcquisition (fun x => false) cue words}).toReal
+⊢ ¬15 / 16 = ∞
+Foundation/Rung0_Substrate/RewardCreditControls.lean:96:35: error: unsolved goals
+cue : Cell → Bool
+A : Set BankWords := {w | GoodAcquisition (fun x => false) cue w}
+B : Set BankWords := {w | GoodAcquisition (fun x => true) cue w}
+h0 : 15 / 16 ≤ acquisitionMeasure {words | GoodAcquisition (fun x => false) cue words}
+h1 : 15 / 16 ≤ acquisitionMeasure {words | GoodAcquisition (fun x => true) cue words}
+hU : acquisitionMeasure (A ∪ B) ≤ 1
+hsum : acquisitionMeasure (A ∪ B) + acquisitionMeasure (A ∩ B) = acquisitionMeasure A + acquisitionMeasure B
+hsumR :
+  (acquisitionMeasure (A ∪ B)).toReal + (acquisitionMeasure (A ∩ B)).toReal =
+    (acquisitionMeasure A).toReal + (acquisitionMeasure B).toReal
+h0R : (15 / 16).toReal ≤ (acquisitionMeasure {words | GoodAcquisition (fun x => false) cue words}).toReal
+h1R : (15 / 16).toReal ≤ (acquisitionMeasure {words | GoodAcquisition (fun x => true) cue words}).toReal
+hUR : (acquisitionMeasure (A ∪ B)).toReal ≤ ENNReal.toReal 1
+⊢ ¬7 / 8 = ∞

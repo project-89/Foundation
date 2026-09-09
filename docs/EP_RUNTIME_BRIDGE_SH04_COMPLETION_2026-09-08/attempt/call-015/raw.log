@@ -1,0 +1,14 @@
+Foundation/Rung0_Substrate/RewardCreditAlignment.lean:46:45: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  simp [idealReturn, F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵b̵o̵o̵l̵,̵ ̵success]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/RewardCreditAlignment.lean:115:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```

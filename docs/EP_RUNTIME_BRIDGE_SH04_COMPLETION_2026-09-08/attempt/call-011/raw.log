@@ -1,0 +1,19 @@
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:72:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  physicalTrace k (hop k s (r 0) (e t)) e (t + 1) (List.ofFn fun i => r (↑i + 1))
+in the target expression
+  physicalTrace k (hop k s (r ↑0) (e t)) e (t + 1) (List.ofFn fun i => r ↑i.succ) =
+    List.ofFn fun i => (physicalRun k s r (fun j => e (t + j)) (↑i.succ + 1)).current
+
+case succ.e_tail
+k : State
+e : ℕ → Errors
+n : ℕ
+ih :
+  ∀ (s : Reached) (r : ℕ → Query) (t : ℕ),
+    physicalTrace k s e t (List.ofFn fun i => r ↑i) =
+      List.ofFn fun i => (physicalRun k s r (fun j => e (t + j)) (↑i + 1)).current
+s : Reached
+r : ℕ → Query
+t : ℕ
+⊢ physicalTrace k (hop k s (r ↑0) (e t)) e (t + 1) (List.ofFn fun i => r ↑i.succ) =
+    List.ofFn fun i => (physicalRun k s r (fun j => e (t + j)) (↑i.succ + 1)).current

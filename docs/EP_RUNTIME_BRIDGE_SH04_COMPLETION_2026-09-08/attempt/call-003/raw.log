@@ -1,0 +1,73 @@
+Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean:131:2: error: 'change' tactic failed, pattern
+  Function.update ?m.26 1 ?m.29 0 = ?m.33
+is not definitionally equal to target
+  (prepared a cue life).pending 0 = afterTicks { action := a.1, trainingCue := cue 0, remaining := life } 9
+Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean:181:86: error: unsolved goals
+p : Trace
+age : ℕ
+h : age < ↑p.remaining
+hpos : 0 < ↑p.remaining - age
+⊢ some (toJob { action := p.action, trainingCue := p.trainingCue, remaining := ⟨↑p.remaining - age - 0, ⋯⟩ }) =
+    some (toJob p)
+Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean:214:2: error: unsolved goals
+case true
+a : Actions
+cue : Cell → Bool
+delay : ℕ
+hd : delay ≤ 8
+words : BankWords
+⊢ learned (task a) cue words = if true = true then learned (task a) cue words else zero
+Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean:257:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ticks ?delay (prepared ?a ?cue ?life)).pending 0
+in the target expression
+  (ticks delay (prepared a cue life)).pending ((fun i => i) ⟨0, ⋯⟩) = none
+
+case «0»
+a : Actions
+cue : Cell → Bool
+life : Fin 19
+delay : ℕ
+hd : ↑life ≤ delay
+reward : Bool
+words : BankWords
+⊢ (ticks delay (prepared a cue life)).pending ((fun i => i) ⟨0, ⋯⟩) = none
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Nat.le_refl ({ len := 1 }.len + 1)
+  has type
+    { len := 1 }.len + 1 ≤ { len := 1 }.len + 1
+  but is expected to have type
+    1 < { len := 1 }.len + 1
+  in the application
+    Nat.le_of_lt (Nat.le_refl ({ len := 1 }.len + 1))
+Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean:259:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ticks ?delay (prepared ?a ?cue ?life)).pending 1
+in the target expression
+  (ticks delay (prepared a cue life)).pending ((fun i => i) ⟨1, ⋯⟩) = none
+
+case «1»
+a : Actions
+cue : Cell → Bool
+life : Fin 19
+delay : ℕ
+hd : ↑life ≤ delay
+reward : Bool
+words : BankWords
+⊢ (ticks delay (prepared a cue life)).pending ((fun i => i) ⟨1, ⋯⟩) = none
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Nat.le_refl ({ len := 1 }.len + 1)
+  has type
+    { len := 1 }.len + 1 ≤ { len := 1 }.len + 1
+  but is expected to have type
+    1 < { len := 1 }.len + 1
+  in the application
+    ⟨1, ⋯⟩
+Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean:275:68: error: unsolved goals
+a : Actions
+cue : Cell → Bool
+⊢ ⟨9, ⋯⟩ = 9

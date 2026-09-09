@@ -1,0 +1,89 @@
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:28:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (PMF.map ?m.37 ?m.47).toMeasure
+in the target expression
+  (PMF.map ((fun r => (hop k s r e).current) ∘ fun w => (c, w)) (stepProductMeasure 6).toPMF).toMeasure =
+    (queryLaw k s.current c).toMeasure
+
+case e_f
+k : State
+s : Reached
+e : Errors
+he : SmallErrors e
+c : Bool
+⊢ (PMF.map ((fun r => (hop k s r e).current) ∘ fun w => (c, w)) (stepProductMeasure 6).toPMF).toMeasure =
+    (queryLaw k s.current c).toMeasure
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:80:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  PMF.bind ?p (?q ∘ ?f)
+in the target expression
+  (rawQuery.bind fun a => PMF.map (List.cons (hop k s a (e t)).current) (traceLaw k n (hop k s a (e t)).current)) =
+    traceLaw k (n + 1) s.current
+
+case succ
+k : State
+e : ℕ → Errors
+he : ∀ (t : ℕ), SmallErrors (e t)
+n : ℕ
+ih : ∀ (s : Reached) (t : ℕ), PMF.map (physicalTrace k s e t) (rawWords n) = traceLaw k n s.current
+s : Reached
+t : ℕ
+hinner :
+  ∀ (q : Query),
+    PMF.map (physicalTrace k s e t ∘ List.cons q) (rawWords n) =
+      PMF.map (List.cons (hop k s q (e t)).current) (traceLaw k n (hop k s q (e t)).current)
+⊢ (rawQuery.bind fun a => PMF.map (List.cons (hop k s a (e t)).current) (traceLaw k n (hop k s a (e t)).current)) =
+    traceLaw k (n + 1) s.current
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:107:9: error(lean.unknownIdentifier): Unknown constant `ENNReal.toReal_eq_toReal`
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:109:6: error: No goals to be solved
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:137:4: error: 'change' tactic failed, pattern
+  PMF.map
+      ((fun (b : Bool) => (?m.44 b, b)) ∘ fun r =>
+        (hop zero
+            (let __src := hop zero { phase := s.phase, current := false } q (e 0);
+            { phase := __src.phase, current := true })
+            r (e 1)).current)
+      rawQuery =
+    ?m.52
+is not definitionally equal to target
+  PMF.map ((fun (qr : Query × Query) => controlledPair s qr e) ∘ fun r => (q, r)) rawQuery =
+    PMF.map (fun b => ((hop zero { phase := s.phase, current := false } q (e 0)).current, b))
+      (PMF.uniformOfFintype Bool)
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:142:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  PMF.bind ?p (?q ∘ ?f)
+in the target expression
+  (rawQuery.bind fun a =>
+      PMF.map (fun b => ((hop zero { phase := s.phase, current := false } a (e 0)).current, b))
+        (PMF.uniformOfFintype Bool)) =
+    fairPair
+
+s : Reached
+e : Cell → Errors
+he : ∀ (i : Cell), SmallErrors (e i)
+hinner :
+  ∀ (q : Query),
+    PMF.map ((fun qr => controlledPair s qr e) ∘ fun r => (q, r)) rawQuery =
+      PMF.map (fun b => ((hop zero { phase := s.phase, current := false } q (e 0)).current, b))
+        (PMF.uniformOfFintype Bool)
+⊢ (rawQuery.bind fun a =>
+      PMF.map (fun b => ((hop zero { phase := s.phase, current := false } a (e 0)).current, b))
+        (PMF.uniformOfFintype Bool)) =
+    fairPair
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:145:69: error: unsolved goals
+case false.false
+⊢ 2⁻¹ * 2⁻¹ = 4⁻¹
+
+case false.true
+⊢ 2⁻¹ * 2⁻¹ = 4⁻¹
+
+case true.false
+⊢ 2⁻¹ * 2⁻¹ = 4⁻¹
+
+case true.true
+⊢ 2⁻¹ * 2⁻¹ = 4⁻¹
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:147:37: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  simp [PMF.map_apply, tsum_fintype, F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵b̵o̵o̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵PMF.uniformOfFintype_apply, Fintype.card_bool]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

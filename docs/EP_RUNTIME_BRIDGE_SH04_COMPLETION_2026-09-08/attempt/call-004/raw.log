@@ -1,0 +1,22 @@
+Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean:263:24: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ d ≤ 18
+  0 ≤ c ≤ 18
+  b ≥ 0
+  b - c ≥ 0
+  b - d ≤ -10
+where
+ b := ↑delay
+ c := ↑↑life
+ d := ↑↑{ action := a.1, trainingCue := cue 0, remaining := life }.remaining
+Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean:266:24: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ d ≤ 18
+  0 ≤ c ≤ 18
+  b ≥ 0
+  b - c ≥ 0
+  b - d ≤ -1
+where
+ b := ↑delay
+ c := ↑↑life
+ d := ↑↑{ action := a.2, trainingCue := cue 1, remaining := life }.remaining

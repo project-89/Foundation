@@ -1,0 +1,25 @@
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:59:17: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:72:6: error: unsolved goals
+case succ.e_tail
+k : State
+e : ℕ → Errors
+n : ℕ
+ih :
+  ∀ (s : Reached) (r : ℕ → Query) (t : ℕ),
+    physicalTrace k s e t (List.ofFn fun i => r ↑i) =
+      List.ofFn fun i => (physicalRun k s r (fun j => e (t + j)) (↑i + 1)).current
+s : Reached
+r : ℕ → Query
+t : ℕ
+⊢ physicalTrace k (hop k s (r ↑0) (e t)) e (t + 1) (List.ofFn fun i => r ↑i.succ) =
+    List.ofFn fun i => (hop k (physicalRun k s r (fun j => e (t + j)) ↑i.succ) (r ↑i.succ) (e (t + ↑i.succ))).current
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:73:6: error: No goals to be solved
+Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean:72:32: warning: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [physicalRun,̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

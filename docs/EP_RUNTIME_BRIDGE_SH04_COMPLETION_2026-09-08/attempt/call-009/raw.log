@@ -1,0 +1,17 @@
+Foundation/Rung0_Substrate/RewardCreditControls.lean:144:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (q : Query × Query), ?f (controlledPair s q e) ∂rawPair.toMeasure
+in the target expression
+  ∫ (q : Query × Query),
+      (fun a => bankRisk (rewarded target a cue delay words) (task target)) (controlledPair s q e) ∂rawPair.toMeasure =
+    rewardRisk target cue delay words
+
+target : Actions
+s : Reached
+e : Cell → Errors
+he : ∀ (i : Cell), SmallErrors (e i)
+cue : Cell → Bool
+delay : ℕ
+words : BankWords
+⊢ ∫ (q : Query × Query),
+      (fun a => bankRisk (rewarded target a cue delay words) (task target)) (controlledPair s q e) ∂rawPair.toMeasure =
+    rewardRisk target cue delay words

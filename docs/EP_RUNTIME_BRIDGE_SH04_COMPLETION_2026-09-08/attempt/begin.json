@@ -1,0 +1,40 @@
+{
+  "base_commit": "328594776e22145bdf8ba02ef91d6b6e67c1e94c",
+  "budget_seconds": 10800,
+  "frozen_inputs": {
+    "ATTEMPT.md": "8163fc8f20728343392bfa3be5166f20de29b1859f2638ffad51f0876e7702ec",
+    "axiom_audit.lean": "1907552fe8404da9576556a83cb2b095c9827a9e95d3e441b571fd913c4867e5",
+    "check.py": "ff6d4e2733fb405555de4f20ac1c701e46f419dbe57820f53efbd64e5d14cd75"
+  },
+  "inherited": {
+    "BoundedLocalAssociationLearning": [
+      "a5b4a758e8dad4f36dea338ed910249a9f7e679693784ac87a0f3ee897c4ead1",
+      "703e6c6936a379ef5210ba1f3ace91a1d238f56eda6cb8c6add99d89b72c604a"
+    ],
+    "BoundedSuccessorActuation": [
+      "a1d0cce21db76945c895f2d84163d2b4799ea8414d06623e30e9fe5dac77cd91",
+      "07dd3c61a6ec19c321df6c30c7482042f58489b31eb7aa2f748c014755051c5c"
+    ],
+    "DelayedSuccessorEligibility": [
+      "8c6598666ab223127139a9f8dfe89c7b3d3ec5380cd3207d5daf7b5252d1ecf8",
+      "221fd0cbfe6a2f75a91eb91537d2ed5ec7e092a699f6a96e53e8b4b6ea2e539c"
+    ],
+    "FiniteSuccessorTrajectories": [
+      "1e9e1111863a795f57eb9b2c4059baab009e5de7cf9f02ed2bffcc5bb37b595f",
+      "548c398b5ac0308fdce74a717ae0e8e4e8f62b7b4dad06cdb152d5d4e644bd9f"
+    ],
+    "ObservedSuccessorAssociationLearning": [
+      "0a2c048c3efac75dc5f796314f8d5fa5c32448afec40b0e4d2b315f36f9ae90b",
+      "c04d0f306364ccae0a5d3637cf3e7e033a37ec4604d79c40b0bac45a76351a75"
+    ]
+  },
+  "max_calls": 80,
+  "owners": {
+    "alignment": "Foundation/Rung0_Substrate/RewardCreditAlignment.lean",
+    "controls": "Foundation/Rung0_Substrate/RewardCreditControls.lean",
+    "credit": "Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean",
+    "path": "Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean"
+  },
+  "scientific_credit": false,
+  "started_unix": 1788910428.279395
+}
