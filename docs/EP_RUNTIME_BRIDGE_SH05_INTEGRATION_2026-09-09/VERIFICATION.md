@@ -48,3 +48,21 @@ Disk free space was approximately 27 GiB during this preparation, above the
 acceptance predicates, native Work, claim, hypothesis or architecture changed.
 Owner readiness, exact independent integration review and the fused release
 remain separate obligations; no release fuse has been consumed for SH05.
+
+## Sequential projection completion
+
+The audited registry and preparation records were committed at 924a76da.
+Formal-map generation then returned exit 0, writing its three outputs.
+Those outputs and FORMAL_MAP.log were committed at ca5b139f before program
+rendering began. The map census is 560 registered declarations (559 proven,
+one assumed), with zero inferred experiment-rung mappings and zero true
+credit bits. No claims or native stages were promoted.
+
+Program rendering returned exit 0 and refreshed its four deterministic views.
+The unchanged compatibility status file passed render_status.py --check,
+exit 0; no write to that file was needed. FORMAL_MAP.log SHA256 is
+6c9ef9f0667450fdaa2310f8306e7390778aa50f751487d6e5dc9b390db450b9;
+PROGRAM_RENDER.log SHA256 is
+9d3bdcd8c7badfb7813b7c7603f261191ce2bba10140cfc115b2412905cb0cf3.
+STATUS_CHECK.log preserves the status-check transcript. These commands ran
+sequentially; there was no concurrent generator/renderer or repair retry.
