@@ -41,3 +41,13 @@ The registry and this evidence are committed before deterministic formal-map
 and program/status generation. Those projections are creditless indexes, not
 native acceptance. Readiness, the independent exact-bundle review and fused
 release outcomes remain separate machine records.
+
+The formal-map generator returned exit0 and wrote its three deterministic
+outputs. Program rendering then succeeded with exit0 once those inputs were
+committed; its first concurrent invocation and guarded refusal are preserved
+in PROJECTION_HISTORY.md. The compatibility status renderer displayed its
+unchanged development-only view; it did not modify the existing STATUS.md.
+The final readiness check must verify that file's currentness as well.
+The resulting map has 552 registered declarations, 551 proven and one assumed,
+with zero inferred rung mappings. Packet stage and roles, claims, hypotheses,
+architecture, native Work objects and scientific evidence remain unchanged.
