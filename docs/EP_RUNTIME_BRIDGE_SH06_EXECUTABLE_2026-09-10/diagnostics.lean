@@ -2,7 +2,10 @@ import Foundation.Rung0_Substrate.ExecutableAssociationKernel
 
 open Foundation.Rung0.BoundedLocalAssociationLearning
 namespace SH06ExecutableDiagnostics
-namespace E := Foundation.Rung0.ExecutableAssociationKernel
+namespace E
+export Foundation.Rung0.ExecutableAssociationKernel
+  (cutoff resample lazyStep endpoint replay guardedTrain encode decodeWire)
+end E
 
 def check (label : String) (ok : Bool) : IO Unit := do
   unless ok do throw (IO.userError s!"FAIL {label}")

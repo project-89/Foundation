@@ -83,6 +83,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         limits()
         frozen = {n: sha(BASE / n) for n in FROZEN}
+        frozen.update({n: sha(ROOT / n) for n in ['lean-toolchain', 'lake-manifest.json']})
         inherited = {str(p.relative_to(ROOT)): sha(p) for p in (ROOT / 'Foundation').rglob('*.lean')
                      if p.relative_to(ROOT) != OWNER}
         if mode == 'begin':
