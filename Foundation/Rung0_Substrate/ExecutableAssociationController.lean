@@ -101,11 +101,20 @@ def tick (k : State) (c : C.Control) (w : TrainingWords) : State × C.Control :=
     | _, _ => (k, emptyControl)
   else (k, emptyControl)
 
+/-- Force the two current coordinates before retaining another transition. -/
+@[noinline] def materialize (k : State) : ℤ × ℤ := (k 0, k 1)
+
+def expand (p : ℤ × ℤ) : State := fun i => if i = 0 then p.1 else p.2
+
+theorem expand_materialize (k : State) : expand (materialize k) = k := by
+  funext i
+  fin_cases i <;> rfl
+
 def series : (n : Nat) → State → C.Control → ContinualAssociationLineage.Tape n → State × C.Control
   | 0, k, c, _ => (k, c)
   | n+1, k, c, w =>
     let next := tick k c w.1
-    series n next.1 next.2 w.2
+    series n (expand (materialize next.1)) next.2 w.2
 
 theorem tick_refines (k : State) (c : C.Control) (w : TrainingWords) :
     tick k c w = ContinualAssociationControls.writeTick k c w := rfl
@@ -116,7 +125,7 @@ theorem series_refines (n : Nat) (k : State) (c : C.Control)
   induction n generalizing k c with
   | zero => rfl
   | succ n ih =>
-    simp only [series, ContinualAssociationControls.writeSeries, tick_refines]
+    simp only [series, expand_materialize, ContinualAssociationControls.writeSeries, tick_refines]
     exact ih _ _ w.2
 
 theorem tick_initial (k : State) (hk : Initial k) (c : C.Control) (w : TrainingWords) :
