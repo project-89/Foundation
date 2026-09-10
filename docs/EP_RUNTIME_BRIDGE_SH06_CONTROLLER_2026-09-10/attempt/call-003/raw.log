@@ -1,0 +1,20 @@
+/Users/parzival/workspace/foundation-substrate-hybrid-roadmap/docs/EP_RUNTIME_BRIDGE_SH06_CONTROLLER_2026-09-10/diagnostics.lean:83:6: error: Type mismatch
+  ?m.416 == 65536 && ?m.422 == 0
+has type
+  Bool
+but is expected to have type
+  IO PUnit.{1}
+/Users/parzival/workspace/foundation-substrate-hybrid-roadmap/docs/EP_RUNTIME_BRIDGE_SH06_CONTROLLER_2026-09-10/diagnostics.lean:89:7: error(lean.unknownIdentifier): Unknown identifier `s.memory`
+/Users/parzival/workspace/foundation-substrate-hybrid-roadmap/docs/EP_RUNTIME_BRIDGE_SH06_CONTROLLER_2026-09-10/diagnostics.lean:89:31: error(lean.unknownIdentifier): Unknown identifier `s.memory`
+/Users/parzival/workspace/foundation-substrate-hybrid-roadmap/docs/EP_RUNTIME_BRIDGE_SH06_CONTROLLER_2026-09-10/diagnostics.lean:89:54: error(lean.unknownIdentifier): Unknown identifier `s.pending.isNone`
+/Users/parzival/workspace/foundation-substrate-hybrid-roadmap/docs/EP_RUNTIME_BRIDGE_SH06_CONTROLLER_2026-09-10/diagnostics.lean:89:75: error(lean.unknownIdentifier): Unknown identifier `s.control.permitted`
+/Users/parzival/workspace/foundation-substrate-hybrid-roadmap/docs/EP_RUNTIME_BRIDGE_SH06_CONTROLLER_2026-09-10/diagnostics.lean:83:8: error(lean.unknownIdentifier): Unknown identifier `p`
+/Users/parzival/workspace/foundation-substrate-hybrid-roadmap/docs/EP_RUNTIME_BRIDGE_SH06_CONTROLLER_2026-09-10/diagnostics.lean:83:30: error(lean.unknownIdentifier): Unknown identifier `p`
+/Users/parzival/workspace/foundation-substrate-hybrid-roadmap/docs/EP_RUNTIME_BRIDGE_SH06_CONTROLLER_2026-09-10/diagnostics.lean:88:14: error: Type mismatch
+  check "restart retains current endpoints and clears pending/control"
+has type
+  Bool → IO Unit
+but is expected to have type
+  IO
+    (?m.721 x✝²⁸ x✝²⁷ x✝²⁶ x✝²⁵ x✝²⁴ x✝²³ x✝²² x✝²¹ x✝²⁰ x✝¹⁹ x✝¹⁸ x✝¹⁷ x✝¹⁶ x✝¹⁵ x✝¹⁴ x✝¹³ x✝¹² x✝¹¹ x✝¹⁰ x✝⁹ x✝⁸ x✝⁷
+      x✝⁶ x✝⁵ hk x✝⁴ x✝³ y✝ x✝² x✝¹ x✝)

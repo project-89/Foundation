@@ -1,0 +1,80 @@
+Foundation/Rung0_Substrate/ExecutableAssociationController.lean:32:2: error: unsolved goals
+case «0»
+e : ℝ
+he : |e| ≤ 1 / 16
+q : Sample
+hq : |measured q - (NoisyOscillatorCueReadout.cue ((fun i => i) ⟨0, ⋯⟩) e).phase.sin| ≤ 1 / 16
+h :
+  -(1 / 16) ≤ measured q - (NoisyOscillatorCueReadout.cue ((fun i => i) ⟨0, ⋯⟩) e).phase.sin ∧
+    measured q - (NoisyOscillatorCueReadout.cue ((fun i => i) ⟨0, ⋯⟩) e).phase.sin ≤ 1 / 16
+hm : 3 / 16 ≤ -(1 / 4) - (NoisyOscillatorCueReadout.cue 0 e).phase.sin
+ht : ↑q < 49152
+⊢ some 0 = some ⟨0, ⋯⟩
+Foundation/Rung0_Substrate/ExecutableAssociationController.lean:39:2: error: unsolved goals
+case «1»
+e : ℝ
+he : |e| ≤ 1 / 16
+q : Sample
+hq : |measured q - (NoisyOscillatorCueReadout.cue ((fun i => i) ⟨1, ⋯⟩) e).phase.sin| ≤ 1 / 16
+h :
+  -(1 / 16) ≤ measured q - (NoisyOscillatorCueReadout.cue ((fun i => i) ⟨1, ⋯⟩) e).phase.sin ∧
+    measured q - (NoisyOscillatorCueReadout.cue ((fun i => i) ⟨1, ⋯⟩) e).phase.sin ≤ 1 / 16
+hm : 3 / 16 ≤ (NoisyOscillatorCueReadout.cue 1 e).phase.sin - 1 / 4
+ht : 81920 < ↑q
+hn : ¬↑q < 49152
+⊢ some 1 = some ⟨1, ⋯⟩
+Foundation/Rung0_Substrate/ExecutableAssociationController.lean:192:20: error: Tactic `rfl` failed: The left-hand side
+  (match none with
+    | none => (s, none)
+    | some i =>
+      ({ memory := s.memory,
+          pending :=
+            some (i, ExecutableAssociationKernel.alignment c (ExecutableAssociationKernel.predict (s.memory i) c w)),
+          control := s.control },
+        some (ExecutableAssociationKernel.alignment c (ExecutableAssociationKernel.predict (s.memory i) c w)))).2
+is not definitionally equal to the right-hand side
+  read s.memory q c w
+
+case none
+s : Runtime
+h : busy s = false
+q : Sample
+c : Bool
+w : Fin 6 → Innovation
+⊢ (match none with
+      | none => (s, none)
+      | some i =>
+        ({ memory := s.memory,
+            pending :=
+              some (i, ExecutableAssociationKernel.alignment c (ExecutableAssociationKernel.predict (s.memory i) c w)),
+            control := s.control },
+          some (ExecutableAssociationKernel.alignment c (ExecutableAssociationKernel.predict (s.memory i) c w)))).2 =
+    read s.memory q c w
+Foundation/Rung0_Substrate/ExecutableAssociationController.lean:192:20: error: Tactic `rfl` failed: The left-hand side
+  (match some val✝ with
+    | none => (s, none)
+    | some i =>
+      ({ memory := s.memory,
+          pending :=
+            some (i, ExecutableAssociationKernel.alignment c (ExecutableAssociationKernel.predict (s.memory i) c w)),
+          control := s.control },
+        some (ExecutableAssociationKernel.alignment c (ExecutableAssociationKernel.predict (s.memory i) c w)))).2
+is not definitionally equal to the right-hand side
+  read s.memory q c w
+
+case some
+s : Runtime
+h : busy s = false
+q : Sample
+c : Bool
+w : Fin 6 → Innovation
+val✝ : Cell
+⊢ (match some val✝ with
+      | none => (s, none)
+      | some i =>
+        ({ memory := s.memory,
+            pending :=
+              some (i, ExecutableAssociationKernel.alignment c (ExecutableAssociationKernel.predict (s.memory i) c w)),
+            control := s.control },
+          some (ExecutableAssociationKernel.alignment c (ExecutableAssociationKernel.predict (s.memory i) c w)))).2 =
+    read s.memory q c w
