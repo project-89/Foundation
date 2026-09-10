@@ -5,6 +5,9 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 PREVIOUS = BASE.parent / 'EP_RUNTIME_BRIDGE_SH06_EXECUTABLE_2026-09-10'
+if hashlib.sha256((PREVIOUS / 'check.py').read_bytes()).hexdigest() != \
+        'bbc9439d6cf5e86ffc31a6605510e642627f575921c4f8634950c04bc4ff2192':
+    raise RuntimeError('Closed bounded driver changed before import')
 spec = importlib.util.spec_from_file_location('closed_sh06_driver', PREVIOUS / 'check.py')
 driver = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(driver)
@@ -14,7 +17,8 @@ driver.BUILD = driver.ATTEMPT / 'lib'
 driver.CACHE = PREVIOUS / 'attempt/lib'
 driver.OWNER = Path('Foundation/Rung0_Substrate/ExecutableAssociationController.lean')
 driver.FROZEN = ['CONTRACT.md', 'check.py', 'axiom_audit.lean', 'diagnostics.lean',
-                 '.gitignore', 'CONTRACT_REVIEW.md']
+                 '.gitignore', 'CONTRACT_REVIEW.md', 'CONTRACT_CORRECTION.md',
+                 'CONTRACT_RECHECK.md']
 
 
 def overlay(source, target, relative=Path()):

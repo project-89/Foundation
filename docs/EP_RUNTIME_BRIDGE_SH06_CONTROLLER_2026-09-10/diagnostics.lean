@@ -77,7 +77,11 @@ def main : IO UInt32 := do
   let wire := C.checkpoint k hk
   check "exact SH05 base and coordinate order" (wire.val == 65536)
   check "unused low-coordinate code rejected" (C.decodeWire 65537).isNone
-  check "unused high-coordinate code rejected" (C.decodeWire 8589934592).isNone
+  match C.decodeWire 8589934592 with
+  | none => throw (IO.userError "FAIL valid upper high-coordinate rejected")
+  | some p => check "upper high-coordinate accepted in exact order"
+      ((p 0).val == 65536 && (p 1).val == 0)
+  check "unused high-coordinate code rejected" (C.decodeWire 8590065664).isNone
   check "all-one 34-bit code rejected" (C.decodeWire 17179869183).isNone
   match C.restart k hk with
   | none => throw (IO.userError "FAIL restart rejected current memory")
