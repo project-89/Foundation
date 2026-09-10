@@ -1,0 +1,18 @@
+PASS cutoff -65536
+PASS cutoff zero
+PASS cutoff +65536
+PASS below strict threshold
+PASS at strict threshold
+PASS hold preserves false
+PASS resample ignores prior false
+PASS ordered nonconstant six words
+PASS reversed nonconstant words differ
+PASS full two-branch accepted write
+PASS full proposal saturation retains current state
+PASS nonconstant full trial batch
+PASS wire exact offset/order
+PASS wire accepted endpoints
+PASS wire rejects negative coordinate
+PASS wire rejects oversized coordinate
+PASS current-state roundtrip
+SH06_EXECUTABLE_DIAGNOSTICS_OK; deterministic instruments, no scientific verdict

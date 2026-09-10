@@ -1,0 +1,59 @@
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:157:14: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  -32768 ≤ b ≤ 32768
+  -32768 ≤ a ≤ 32768
+  a - c ≤ -32769
+where
+ a := k 0
+ b := k 1
+ c := Int.ofNat (k 0 + 32768).toNat
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:157:14: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  -32768 ≤ b ≤ 32768
+  b - c ≤ -32769
+  -32768 ≤ a ≤ 32768
+where
+ a := k 0
+ b := k 1
+ c := Int.ofNat (k 1 + 32768).toNat
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:167:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≤ -1
+  0 ≤ b ≤ 65536
+  0 ≤ a ≤ 65536
+where
+ a := ↑↑(s 0)
+ b := ↑↑(s 1)
+ c := Int.ofNat ↑(s 0)
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:166:15: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲P̲r̲o̲d̲.̲s̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:166:25: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [Prod.fst,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:184:41: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 32769
+  0 ≤ b ≤ 65536
+  0 ≤ a ≤ 65536
+where
+ a := w.1
+ b := w.2
+ c := |w.1 - 32768|
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:184:41: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 32769
+  0 ≤ b ≤ 65536
+  0 ≤ a ≤ 65536
+where
+ a := w.1
+ b := w.2
+ c := |w.2 - 32768|

@@ -1,0 +1,16 @@
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:156:56: warning: `Int.ofNat_eq_coe` has been deprecated: Use `Int.ofNat_eq_natCast` instead
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:165:26: warning: `Int.ofNat_eq_coe` has been deprecated: Use `Int.ofNat_eq_natCast` instead
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:183:55: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  simp only [wireState, Fin.isValue, ↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵,̵ ̵Fin.reduceEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean:183:67: warning: This simp argument is unused:
+  Fin.reduceEq
+
+Hint: Omit it from the simp argument list.
+  simp only [wireState, Fin.isValue, ↓reduceIte,̵ ̵F̵i̵n̵.̵r̵e̵d̵u̵c̵e̵E̵q̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
