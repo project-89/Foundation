@@ -1,0 +1,31 @@
+PASS port just below negative threshold
+PASS port exact negative threshold abstains
+PASS port zero abstains
+PASS port exact positive threshold abstains
+PASS port just above positive threshold
+PASS port negative endpoint
+PASS port positive endpoint
+PASS direct predict executes
+PASS direct nonempty kernel run executes
+PASS cell-zero read uses alignment
+PASS cell-one read uses alignment
+PASS neutral read abstains
+PASS own sampled prediction returned and latched
+PASS pending query refused and latch retained
+PASS matched observation consumes without permission
+PASS absent own prediction cannot grant
+PASS other port mismatch cannot grant
+PASS own mismatch grants eight and consumes latch
+PASS repeated observation does not replace outcome or refill permission
+PASS active revision refuses new query
+PASS full accepted controller update with protected other cell
+PASS consumed observation cannot refill after tick
+PASS eight-write permission exhausted and fields erased
+PASS ninth write is refused
+PASS exact SH05 base and coordinate order
+PASS unused low-coordinate code rejected
+PASS upper high-coordinate accepted in exact order
+PASS unused high-coordinate code rejected
+PASS all-one 34-bit code rejected
+PASS restart retains current endpoints and clears pending/control
+SH06_CONTROLLER_DIAGNOSTICS_OK; deterministic instruments, no scientific verdict
