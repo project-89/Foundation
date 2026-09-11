@@ -1,6 +1,8 @@
 # SH06 actual hybrid — engineering preparation
 
-2026-09-11. This is a **source candidate**, not a registered experiment, verified
+2026-09-11. Current checkpoint: **27 development source tests PASS**, independent
+static source recheck complete; see `RESULT.md` and `SOURCE_RECHECK.md`.
+This is a **source candidate**, not a registered experiment, verified
 Python translation, working model demonstration, or completion of SH06. No
 historical attempt is reopened. Architecture assignment: explicitly unassigned.
 

@@ -1,0 +1,29 @@
+{
+  "kind": "source-authoring-development-only",
+  "recording": "root transcription of execution tool output; raw output SHA256 authenticated separately",
+  "reviewed_source_commit": "b1fa92248f26c005c612520c238c6926469ff408",
+  "execution_head": "0b2b9ffbc45a43fcd27581f3ef92361a68c6518a",
+  "argv": ["/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/.venv/bin/python", "-B", "test_source.py"],
+  "cwd": "experiments/lm_core/substrate_hybrid/sh06",
+  "python": "3.11.7 (main, Jan 13 2024, 11:55:36) [Clang 15.0.0 (clang-1500.1.0.2.5)]",
+  "source_sha256": {
+    "runtime.py": "b8253f321f74e68f9d96ae1d0a7e8cfbf1ef51ae5f0da6a36a476b9c02ea3118",
+    "adapter.py": "d47c34b6dd15b5c5ec4c920e8e71b73d9c53bffde3983cad2689cd8314854987",
+    "port.py": "59767b86db698c845030afbee17adec21717d72b2b83dfe0f728e93c9ddb2f79",
+    "test_source.py": "c8991b43d965ecd261783ac024cbb4c0d54d19826748b35acc71c75a9d9faaca",
+    "model_lock.json": "e62bbe0614fc86dbc28ca5682759bb7f58ee2a7b9b2d92aef92cf8485f2663dd"
+  },
+  "free_before_bytes": 57435746304,
+  "elapsed_seconds": 0.45881241699680686,
+  "exit_code": 0,
+  "stop_reason": null,
+  "output_bytes": 3148,
+  "output_sha256": "237144efc7ebbc551c78ff93275f47595095d2cedc7080bfa57cd9a54539a145",
+  "output_path": "source_check.stdout",
+  "test_count": 27,
+  "all_passed": true,
+  "model_loaded": false,
+  "scientific_samples": 0,
+  "native_qualification": false,
+  "budget": {"test_invocations": 1, "timeout_seconds": 60, "combined_output_bytes": 1048576, "free_disk_floor_bytes": 21474836480, "retry": false}
+}
