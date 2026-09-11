@@ -45,6 +45,10 @@ coordinates in a tuple. Its intended semantic equality is not a new theorem.
 It requires a reviewed translation-validation protocol, actual same-tape Lean
 oracle comparisons (including full acquisition/controller lineages), and
 explicit limitations. Unit tests alone cannot establish that link.
+The Python control is a six-active-field projection of Lean's sixteen-field
+control. Qualification must explicitly embed the omitted fields at their
+defaults and prove/test the reachable-state restriction; no universal equality
+for arbitrary complete Lean control states is claimed.
 
 The tape uses 3 bytes per innovation (canonical Boolean byte plus little-endian
 uint16); a full proposal therefore accepts 589824 bytes. This is larger than the

@@ -87,6 +87,13 @@ class FrozenTransformer:
         prompt and action. It does not assume the actions are single tokens.
         No truth, task index, episode id, training history or target map is input.
         """
+        self.assert_frozen()
+        scores = self._scores(cue_name, prediction)
+        self.assert_frozen()
+        # Fixed tie rule, neither answer-dependent tuning nor output patching.
+        return scores[1] > scores[0], scores
+
+    def _scores(self, cue_name, prediction):
         text = prompt(cue_name, prediction)
         ids = self.tokenizer.encode(text, add_special_tokens=False)
         scores = []
@@ -102,5 +109,4 @@ class FrozenTransformer:
                 if not self.torch.isfinite(score):
                     raise ValueError("nonfinite model score")
                 scores.append(float(score))
-        # Fixed tie rule, neither answer-dependent tuning nor output patching.
-        return scores[1] > scores[0], tuple(scores)
+        return tuple(scores)

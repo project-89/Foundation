@@ -111,6 +111,11 @@ def read(state, sample, cue, words):
 
 @dataclass(frozen=True)
 class Control:
+    """Six active SH05 fields; an active-field projection, not full-state equality.
+
+    Translation qualification must embed the ten omitted idealized fields at
+    their Lean defaults and establish preservation on reachable transitions.
+    """
     decoded: int | None = None
     prediction: bool | None = None
     observed: bool | None = None

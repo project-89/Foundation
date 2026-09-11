@@ -121,6 +121,55 @@ class SourceChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             adapter.prompt("secret-answer", True)
 
+    def frozen_mock(self):
+        from types import SimpleNamespace
+        frozen = object.__new__(adapter.FrozenTransformer)
+        parameter = SimpleNamespace(requires_grad=False)
+        frozen.model = SimpleNamespace(training=False, parameters=lambda: (parameter,))
+        current = {"digest": "original"}
+        frozen.parameter_digest = lambda: current["digest"]
+        frozen.before = "original"
+        return frozen, parameter, current
+
+    def test_frozen_boundary_rejects_mutation_before_inference(self):
+        from unittest.mock import Mock
+        for mode in ("weights", "buffers", "training", "gradients"):
+            with self.subTest(mode=mode):
+                frozen, parameter, current = self.frozen_mock()
+                frozen._scores = Mock(return_value=(-2.0, -1.0))
+                if mode in ("weights", "buffers"):
+                    current["digest"] = mode
+                elif mode == "training":
+                    frozen.model.training = True
+                else:
+                    parameter.requires_grad = True
+                with self.assertRaises(RuntimeError):
+                    frozen.decide("amber", True)
+                frozen._scores.assert_not_called()
+
+    def test_frozen_boundary_rejects_mutation_during_inference(self):
+        for mode in ("weights", "buffers", "training", "gradients"):
+            with self.subTest(mode=mode):
+                frozen, parameter, current = self.frozen_mock()
+                def mutated_scores(*_):
+                    if mode in ("weights", "buffers"):
+                        current["digest"] = mode
+                    elif mode == "training":
+                        frozen.model.training = True
+                    else:
+                        parameter.requires_grad = True
+                    return (-2.0, -1.0)
+                frozen._scores = mutated_scores
+                with self.assertRaises(RuntimeError):
+                    frozen.decide("amber", True)
+
+    def test_frozen_boundary_preserves_scores_and_tie_rule(self):
+        frozen, _, _ = self.frozen_mock()
+        frozen._scores = lambda *_: (-2.0, -1.0)
+        self.assertEqual(frozen.decide("amber", True), (True, (-2.0, -1.0)))
+        frozen._scores = lambda *_: (-1.0, -1.0)
+        self.assertEqual(frozen.decide("amber", True), (False, (-1.0, -1.0)))
+
     def test_port_consumes_actual_prediction_and_does_not_write(self):
         class Echo:
             def __init__(self):
