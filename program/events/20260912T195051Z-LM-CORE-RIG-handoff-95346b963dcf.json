@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T19:50:51.684182Z",
+  "branch": "codex/run-189f6949-20260912t193247z-d05e3db5",
+  "commit": "e66c007be6163d9eba2f2af404588a55f676fce7",
+  "content_sha256": "95346b963dcf043e74f95ab85e73307ee818a781e7b549e86c19a56a23a0a634",
+  "id": "20260912T195051Z-LM-CORE-RIG-handoff-95346b963dcf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T194853Z-fresh-lm-core-software-referee-e8af9a33",
+    "status": "complete",
+    "summary": "Published sole corrected SOFTWARE FATAL 882447fcfce4bd5a769663f6a3be46675d0fa1f35d9b1d0a03bf43fab576f67c. Build passed; partial oracle and observed cleanup EPERM yielded no sealed child or complete comparison. Timing suggests cap reached but no sealed timeout. Both failures preserved; correction/review budget exhausted. No retry, repair, raw reseal or main move.",
+    "validation": [
+      "Read-only Candidate/receipt/raw-stream/input/product authentication; partial rows inspected as unsealed observations only; native FATAL publication."
+    ]
+  },
+  "schema_version": 1
+}
