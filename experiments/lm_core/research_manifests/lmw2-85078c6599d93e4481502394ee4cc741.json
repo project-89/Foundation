@@ -1,0 +1,63 @@
+{
+  "claim": {
+    "claim_id": "sh06-exact-cutoff-sharing-and-cleanup-source-qualification",
+    "max_rung": 0,
+    "statement": "User's new request is to continue until the full frozen-transformer test. This prospective exact-source repair preserves both old translation failures (Work070c162f8e1f1beccb53c98f9e4ae7bc and Work598458ccf5edb0fa5b122c1d189f6949, BLOCKED Decisioneb09bb80bea495a6b8564eebb54f23d5c8f3a8f1c5e49c13ef7625ad0d12d27c, closed tipcf2a185d5ecf6063cbdec6e26a240fc17b24d089); it does not rewrite, reseal, supersede or reset them. Qualify only five exact source postimages from donor2b2647ad40806d97b3ef9317b4dc6ab2f4c8854a against base4e2e0d2a0a7418a4dc2d24dd4582601c0b7ac6e4 via accepted qualification transaction. The single focused command runs17 synthetic process tests only (normal/nonzero exit, timeout, live same-group descendant, output limit, ESRCH/EPERM races, reaping/shared-budget failures and preservation of unsealed stop diagnostics). No Lean, learner, transformer, evaluation seed, download or science runs. Synthetic fixtures alone may start bounded Python child/grandchild processes and write small fixture streams under native run TMPDIR; no arbitrary external process may be signaled. Cleanup still has one10second budget; only ESRCH establishes group absence, with bounded leader reaping also required. EPERM or unknown group state remains failure and streams unsealed. A timeout/output limit remains failure after successful cleanup. The Lean source merely hoists the exact branch cutoff across16384 trials; all existing theorem statements and refinement proofs must compile later, with no unsafe/native shortcut or new axiom. This source check does NOT verify Lean elaboration, semantic equality, speed or translation. A single Candidate, independent software Review and distinct terminal Decision may jointly grant narrowly scoped protected placement of these exact five files plus ordinary bound custody lineage, not the donor branch. The Python learner, Oracle, comparator, parser,399requests/19tapes, all16control fields, trial/step budgets, toolchain and scientific criteria remain unchanged. No automatic retries or hidden budget replenishment through new IDs. One initial engineering review and one explicit correction/recheck at most. After accepted placement on clean main, separately freeze one V2 formal translation execution with original1200s/16MiB/20GiB outer limits and unchanged internal1050s/600s/8MiB limits. Any later scientific transformer run still needs its full preregistration, actual-tier predecessor bindings, threatening matched nulls, reviewed implementation, separate execution and result custody. No scientific launch, useful-learning/model result, formal/registry/rung credit, SH06 closure, authority/publisher/fence changes, old proof replay, model substitution or cleanup of historical data is granted here."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.').resolve(),base='4e2e0d2a0a7418a4dc2d24dd4582601c0b7ac6e4',donor='2b2647ad40806d97b3ef9317b4dc6ab2f4c8854a',paths=[\"Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean\",\"experiments/lm_core/substrate_hybrid/sh06_translation/EXECUTION_REPAIR_V2.md\",\"experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_process_control.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py\"],tests=['experiments.lm_core.substrate_hybrid.sh06_translation.test_process_control'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06','experiments/lm_core/substrate_hybrid/sh06_translation'])\nassert result['mode']=='staged_transplant'\nsys.stdout.buffer.write(q.stable_json(result))"
+    ],
+    "command_id": "QUALIFY_SH06_ORACLE_EXECUTION_REPAIR_V2",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "e3d22889a706bc1c09f65eef7fc3d9ee2bf8c635fd6033ad52827d4d5a0da77b",
+      "work_id": "lmw2-5d32418b9c233413cc24e274e0a035ea",
+      "work_spec_sha256": "52034a22bd1caa1857db179bbb5dda7734db0d36c108ef1b779f0046c0059a55"
+    }
+  ],
+  "display_id": "SH06_ORACLE_EXECUTION_REPAIR_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+      "hypothesis_id": "LMHYP-0041",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "SH06_ORACLE_EXECUTION_REPAIR_V2",
+  "question": "Does the exact prospective SH06 execution repair preserve source scope and correctly clean up normal, failed, timed-out and descendant-producing synthetic children without converting permission failures into absence or failed runs into success?",
+  "question_key": "ENGINEERING:SH06:ORACLE_EXECUTION_REPAIR:V2",
+  "read_paths": [
+    "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/EXECUTION_REPAIR_V2.md",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_process_control.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/substrate_hybrid/sh06",
+    "experiments/lm_core/substrate_hybrid/sh06_translation",
+    "experiments/lm_core/hypotheses/LMHYP-0041.json",
+    "program/living_mind/work_objects/lmw2-5d32418b9c233413cc24e274e0a035ea"
+  ],
+  "scheduling": {
+    "concurrency_group": "sh06-oracle-execution-repair",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/EXECUTION_REPAIR_V2.md",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_process_control.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py"
+  ]
+}
