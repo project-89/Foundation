@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T19:23:55.654576Z",
+  "branch": "codex/run-e0a035ea-20260912t192046z-100cdd03",
+  "commit": "83567cdf10e04868e3d3a1ce184b9d0c66726793",
+  "content_sha256": "9c65c9da7aec4f4d07f87381ea819b5f194e24673dfff60d719991a1fd833515",
+  "id": "20260912T192355Z-LM-CORE-RIG-handoff-9c65c9da7aec",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T192208Z-fresh-lm-core-software-referee-79bfe17a",
+    "status": "complete",
+    "summary": "Published SOFTWARE PASS 730b7335df18a0c7f8fbd9c393ab983423f92df992a3892809edcf923651a882 for exact two-site Oracle source admission only. Compilation/translation unverified; old FATAL preserved; one authorized formal correction/review budget not reset. No compiler/test replay or main movement.",
+    "validation": [
+      "Exact Candidate/donor/two-replacement/receipt/stream/command/environment authentication and native publication."
+    ]
+  },
+  "schema_version": 1
+}
