@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T19:15:21.717503Z",
+  "branch": "codex/sh06-runtime-bridge-20260910",
+  "commit": "c0b308b6b7df886bc8f0abab77208de459943f67",
+  "content_sha256": "51ef58daec650194de5720b14c6ca746c342c8bf1ab61f7c64faed106ced4059",
+  "id": "20260912T191521Z-LM-CORE-RIG-handoff-51ef58daec65",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register from canonical main using the absolute author manifest path; independently review source-admission Candidate, place only accepted lineage, then one formal recheck."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T191434Z-codex-retention-sensitivity-v12-author-08217b86",
+    "status": "complete",
+    "summary": "Frozen exact two-site Oracle source-admission manifest c0b308b6, separate from the one allowed later formal recheck.",
+    "validation": [
+      "git diff --check passed; manifest source identity assertions preserve all unchanged bytes; no compiler run."
+    ]
+  },
+  "schema_version": 1
+}
