@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "display_id": "SH04_HISTORICAL_FORMAL_BINDING_001",
+  "experiment_type": "engineering",
+  "question": "Are the exact completed SH04 trajectory-law, reward-credit, controls and alignment owners, finalbuild018-021/audit022 and accepted integration records intact for finite historical formal-reference provenance?",
+  "question_key": "ENGINEERING:SH04:HISTORICAL_FORMAL_BINDING:V1",
+  "protocol_evidence_id": "SH04_HISTORICAL_FORMAL_BINDING_V1",
+  "claim": {
+    "claim_id": "sh04-historical-formal-evidence-binding",
+    "max_rung": 0,
+    "statement": "Prospective exact SH04 completed historical formal-reference provenance after a distinct accepted SH03 native binding. Authenticate the four final owners SuccessorTrajectoryPushforward, RewardGatedSuccessorCredit, RewardCreditControls and RewardCreditAlignment, all four successfulbuild018-021 and joint all-owned audit022 with exact source/log/receipt links, accepted integration result/review and mainancestor f4e438ebc43559c512b3bdf192ec1d302c982838. This is fullSH04completion historical evidence, not just the earlier delayed-label preparatory owners. The finite trace pushforward and two-event conjunctive reward-gated credit statements remain conditional finite mathematical objects;7/8goodtrainingevent and1/4episode success are not prediction accuracy, reliable planning, general credit assignment, arbitrary recurrent trajectories, realhardware or open-ended learning. SH05 later observed-label channel is not a continuation of reward-only credit. Read-only source/archive authentication; no compiler, tests, oldproofdriver, learner, seeds, model, newtrace or sourcechange. No empirical predecessor acceptance/current full binary inventory/generalization or scientific claim follows. Preserve all historic failedattempts/repairs, no rewrite or oldattemptreopen. One execution, one independent SOFTWARE Review and distinct terminalDecision, one initialreview with at most one explicitly authorized correction/recheck, noautomaticretry. Only new focusedreceipt and ordinary exactCandidate/Review/Decision/custody placement, not historical/source/wholebranch integration, registry/theorem/hypothesis/rung/capability promotion, SH05acceptance, SH06launch or publication/authority/fence change. Commandstdoutonly; declaredoutputplaceholderunused and excluded."
+  },
+  "command": {
+    "command_id": "AUTHENTICATE_SH04_HISTORICAL_FORMAL_EVIDENCE_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,stat,subprocess\nfrom pathlib import Path\nroot=Path('.').resolve()\nassert not subprocess.check_output(['git','status','--porcelain'],text=True).strip()\npins={\"Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean\":\"c5c000ff7b3c3d364880d4610c2428d99beea1b45d921793601ef85588dad3d2\",\"Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean\":\"c97e5db31a89df68f79522b944ca256d8c030fb7463e6d72b4453f7ea69f76c2\",\"Foundation/Rung0_Substrate/RewardCreditControls.lean\":\"3fe533352415d47e04c95e55f40e98c63a4f56a3498c31099808a4bf901dd3d1\",\"Foundation/Rung0_Substrate/RewardCreditAlignment.lean\":\"a81e4567fdc6fa90675ef2e612897b6af13c189eea15cbbb1be1949f2ff73353\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-018/result.json\":\"4670532ddd7f9c0192fa150772521b31fb64bff92aaaedb5a31084260b2b5be2\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-018/raw.log\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-019/result.json\":\"5ad46c5a6572f1a4a96c9f80b5220ada9e894012afa8a3a0c5cbfd5dad728ebb\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-019/raw.log\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-020/result.json\":\"035420ef9183f699f76728e1d441053cd57be93e6c9eb0fd135074c07464fc79\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-020/raw.log\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-021/result.json\":\"67ede15c54ff2edb7f18495e2fed0322d072c348c5b1b9b8f378040e2dbf1a20\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-021/raw.log\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-022/result.json\":\"9a4a84df7c54b2ea2622e082b6fe50ed928ad23f2e98446b21fee84cab1710c5\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-022/raw.log\":\"c30a2c51633350d5a1b294cf642346d9fac5ead3fd2280239a68324e1a72d659\",\"docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_INTEGRATION_2026-09-08/RESULT.md\":\"95d763f8a60267f9473342f5d784c86410d762cfea3b81611d5e60cd3ea4860d\",\"docs/referee_transcripts/SUBSTRATE_HYBRID_SH04_COMPLETION_INTEGRATION_2026-09-08.md\":\"988832d759491a5da2dd9df20c67423d5b3f2e9310e25bc4765629dc635089d1\"}\nrows=[]\nfor name,expected in sorted(pins.items()):\n    path=root/name\n    info=path.lstat()\n    assert stat.S_ISREG(info.st_mode) and info.st_nlink==1 and not path.is_symlink(),name\n    raw=path.read_bytes()\n    actual=hashlib.sha256(raw).hexdigest()\n    assert actual==expected,name\n    assert subprocess.check_output(['git','show','HEAD:'+name])==raw,name\n    rows.append({'path':name,'sha256':actual,'bytes':len(raw)})\nsources={\"path\":\"c5c000ff7b3c3d364880d4610c2428d99beea1b45d921793601ef85588dad3d2\",\"credit\":\"c97e5db31a89df68f79522b944ca256d8c030fb7463e6d72b4453f7ea69f76c2\",\"controls\":\"3fe533352415d47e04c95e55f40e98c63a4f56a3498c31099808a4bf901dd3d1\",\"alignment\":\"a81e4567fdc6fa90675ef2e612897b6af13c189eea15cbbb1be1949f2ff73353\"}\nfor call,mode,owner in [('018','build','path'),('019','build','credit'),('020','build','controls'),('021','build','alignment'),('022','audit',None)]:\n    path=root/'docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/'/('call-'+call)\n    receipt=json.loads((path/'result.json').read_text())\n    assert type(receipt['exit_code']) is int and receipt['exit_code']==0\n    assert receipt['mode']==mode and receipt['sources']==sources and receipt['owner']==owner\n    assert receipt['log_sha256']==hashlib.sha256((path/'raw.log').read_bytes()).hexdigest()\n    assert receipt['started_unix']<receipt['ended_unix']\nassert subprocess.run(['git','merge-base','--is-ancestor','f4e438ebc43559c512b3bdf192ec1d302c982838','HEAD']).returncode==0\nprint(json.dumps({'schema':'sh04-historical-formal-binding-v1','credit':False,'stage':'SH-04','new_compiler_execution':False,'scientific_run':False,'status':'archived_evidence_authenticated_unadjudicated','scope':'completed finite trajectory pushforward and two-event reward-gated credit reference','files':rows},sort_keys=True,separators=(',',':')))\n"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-3c17dfab0d15c3d0cfdb9b1b4bffb360",
+      "work_spec_sha256": "5820d622d445c9ad0d1ccdfe52989608a5fda6324cb074d2facc3864397fd8ed",
+      "decision_sha256": "59fc02ed2bab5fe902112d5c05efb7cd882b4aa9b175dd6a36a9268b533a9c56"
+    }
+  ],
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0041",
+      "hypothesis_definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "read_paths": [
+    "Foundation/Rung0_Substrate/RewardCreditAlignment.lean",
+    "Foundation/Rung0_Substrate/RewardCreditControls.lean",
+    "Foundation/Rung0_Substrate/RewardGatedSuccessorCredit.lean",
+    "Foundation/Rung0_Substrate/SubstrateHybridLearningRegistry.lean",
+    "Foundation/Rung0_Substrate/SuccessorTrajectoryPushforward.lean",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-018/raw.log",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-018/result.json",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-019/raw.log",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-019/result.json",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-020/raw.log",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-020/result.json",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-021/raw.log",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-021/result.json",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-022/raw.log",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_2026-09-08/attempt/call-022/result.json",
+    "docs/EP_RUNTIME_BRIDGE_SH04_COMPLETION_INTEGRATION_2026-09-08/RESULT.md",
+    "docs/referee_transcripts/SUBSTRATE_HYBRID_SH04_COMPLETION_INTEGRATION_2026-09-08.md",
+    "experiments/lm_core/hypotheses/LMHYP-0041.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "generated/registry.yaml",
+    "program/living_mind/work_objects/lmw2-3c17dfab0d15c3d0cfdb9b1b4bffb360"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/stage_bindings/SH04_HISTORICAL_BINDING_RESULT.json"
+  ],
+  "scheduling": {
+    "priority": "P1",
+    "resource_class": "experiment_light",
+    "concurrency_group": "sh-historical-formal-bindings",
+    "conflicts_with": []
+  }
+}
