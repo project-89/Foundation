@@ -1,6 +1,5 @@
 """Synthetic custody fixtures only: no real model, learner run, or publication."""
 from dataclasses import replace
-import copy
 import json
 import os
 from pathlib import Path
@@ -32,12 +31,13 @@ class CorpusTests(unittest.TestCase):
         dependencies = tuple(V.Dependency(role, f"lmw2-{i:032x}", f"{i+1:064x}", f"{i+2:064x}")
                              for i, role in enumerate(roles))
         self.binding = V.FrozenBinding(tuple(seals), dependencies, ("observations.jsonl",),
-                                      65536, 1048576, "sh06-synthetic-custody")
+                                      65536, 1048576, "sh06-synthetic-custody", "Synthetic custody only.")
         self.spec = {"object_sha256": "a" * 64, "work_id": "lmw2-" + "f" * 32,
             "question": {"protocol_evidence_id": V.PROTOCOL},
             "dependencies": [{"work_id": d.work_id, "work_spec_sha256": d.work_spec_sha256,
                               "decision_sha256": d.decision_sha256} for d in dependencies],
-            "claim_ceiling": [{"claim_id": self.binding.claim_id, "max_rung": 0}]}
+            "claim_ceiling": [{"claim_id": self.binding.claim_id, "max_rung": 0,
+                               "statement": self.binding.claim_statement}]}
         self.candidate = {"object_sha256": "b" * 64}
         self.command = {"command_id": V.COMMAND_ID, "cwd": ".", "argv": list(V.ARGV)}
         self.receipt = {**self.command, "authority_commit": self.authority,

@@ -75,6 +75,7 @@ class FrozenBinding:
     max_file_bytes: int
     max_corpus_bytes: int
     claim_id: str
+    claim_statement: str
 
     def check(self):
         require(type(self.sources) is tuple and 7 <= len(self.sources) <= 64, "source inventory size")
@@ -109,6 +110,7 @@ class FrozenBinding:
                 self.max_file_bytes <= self.max_corpus_bytes <= 256 * 1024**2, "corpus bound")
         require(type(self.claim_id) is str and
                 re.fullmatch(r"sh06-[a-z0-9-]{1,100}", self.claim_id) is not None, "claim identity")
+        require(type(self.claim_statement) is str and 1 <= len(self.claim_statement) <= 8000, "claim statement")
 
 
 def sealed_bytes(root, relative, maximum):
@@ -156,7 +158,8 @@ def validate_bound_corpus(root: Path, binding: FrozenBinding, spec, candidate, r
     dependencies = [{"work_id": d.work_id, "work_spec_sha256": d.work_spec_sha256,
                      "decision_sha256": d.decision_sha256} for d in binding.dependencies]
     require(spec.get("dependencies") == dependencies, "dependency binding drift")
-    require(exact(spec.get("claim_ceiling"), [{"claim_id": binding.claim_id, "max_rung": 0}]), "claim ceiling drift")
+    require(exact(spec.get("claim_ceiling"), [{"claim_id": binding.claim_id, "max_rung": 0,
+                                             "statement": binding.claim_statement}]), "claim ceiling drift")
     for obj in (spec, candidate):
         require(HEX64.fullmatch(str(obj.get("object_sha256"))) is not None, "native object digest")
     require(receipt.get("work_id") == spec.get("work_id") and
