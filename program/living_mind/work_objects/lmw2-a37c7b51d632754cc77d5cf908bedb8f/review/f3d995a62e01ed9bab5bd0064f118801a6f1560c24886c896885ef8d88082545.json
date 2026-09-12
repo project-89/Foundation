@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "ARCHIVE_WRONG_OBJECT",
+      "description": "Rehashed current owner, saved owner snapshots/build025/audit026 links, adoption report and accepted ancestry.",
+      "evidence_sha256": "ff585f36538c090b663fe0a9f5c8544a8dc5877e9a2dfb2cb1c3ae0446da3977",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_RUN_CUSTODY",
+      "description": "Authenticated sole-receipt Candidate, raw command/env/streams and native digest; no new compiler execution.",
+      "evidence_sha256": "ff585f36538c090b663fe0a9f5c8544a8dc5877e9a2dfb2cb1c3ae0446da3977",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROBABILITY_ACCURACY_SUBSTITUTION",
+      "description": "31/32 is one-update improvement-event probability, not accuracy, every-history gain or repeated safety.",
+      "evidence_sha256": "ff585f36538c090b663fe0a9f5c8544a8dc5877e9a2dfb2cb1c3ae0446da3977",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SERIES_TIER_LAUNDERING",
+      "description": "Prospective Decision may bind existing formal reference only; no green-command scientific exit, SH02-05 acceptance or SH06 launch.",
+      "evidence_sha256": "ff585f36538c090b663fe0a9f5c8544a8dc5877e9a2dfb2cb1c3ae0446da3977",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HISTORICAL_TRUST_LIMITS",
+      "description": "Archive imports trust existing modules and lacks full binary/library inventory; old failed releases and closeout chronology retained.",
+      "evidence_sha256": "ff585f36538c090b663fe0a9f5c8544a8dc5877e9a2dfb2cb1c3ae0446da3977",
+      "outcome": "not_applicable"
+    }
+  ],
+  "display_id": "SH01_HISTORICAL_FORMAL_BINDING_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T222446Z-codex-retention-builder-v1-4-7834ed64"
+  },
+  "object_sha256": "f3d995a62e01ed9bab5bd0064f118801a6f1560c24886c896885ef8d88082545",
+  "object_type": "review",
+  "prepublication_commit": "5229207031f53227874229220b831aca765dd9de",
+  "prepublication_tree": "c2bfbbed0fd7ac8226c910a9932b729cf88a9dc1",
+  "punches": [],
+  "report": {
+    "bytes": 6832,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a37c7b51d632754cc77d5cf908bedb8f/SH01_HISTORICAL_BINDING_SOFTWARE_REVIEW_2026-09-12.md",
+    "sha256": "ff585f36538c090b663fe0a9f5c8544a8dc5877e9a2dfb2cb1c3ae0446da3977"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ff585f36538c090b663fe0a9f5c8544a8dc5877e9a2dfb2cb1c3ae0446da3977",
+    "role": "software_reviewer",
+    "session_id": "20260912T222648Z-fresh-lm-core-software-referee-94f0604b"
+  },
+  "schema_version": 2,
+  "target_sha256": "3bbc167519e29e61d992c05a30c1407a5ff3daaf04b257520f48ff5aa237f527",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-a37c7b51d632754cc77d5cf908bedb8f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "0f12d6fd90ab2446ac9345a1f1798afc8ca56245d51d24a95717e00ee0637493"
+}
