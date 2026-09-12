@@ -42,9 +42,24 @@ not a test retry or a new scientific attempt. Registration settled on main at
 
 ## Boundary and next steps
 
-At this checkpoint independent native software Review and a distinct terminal
-Decision are pending. Only their exact engineering grant may permit placement.
-An integration update will identify their actual digests and main commit.
+Independent native software Review PASS:
+`c319043634eaf63a96c28d04763fa73c2ab116dcefe314356ab65ef6f7cabe62`.
+Distinct native COMPLETE Decision:
+`71a51ac52eddd31b2eee4a246a9a4981331f8c9dd053b1d3890abeaa15889b14`.
+Their reports are in the native Work's reconciliation receipt directory.
+Both independent leases closed before main placement. The accepted lineage
+`93e98834c8fb10b8d30505592498e736e648dc36` was fast-forwarded onto verified
+clean main, preserving every Candidate/Review/Decision ancestor. The native
+affected-closure check returned PASS, stage complete, merge clean, no blockers.
+
+Local main after integration custody and projection refresh:
+`db7dd40608dc27001616772fe2d68f199f906f7e`. No remote push was performed.
+The four source postimages remain donor-exact. Existing publisher/registrar,
+Foundation proofs, architecture and activation certificate are unchanged.
+The first generated-refresh request was refused before mutation because its
+lease omitted generated/living_mind_status.md. The integration handoff preserves
+that invocation error. A separate projection-only lease then regenerated the
+four standard views and closed; no new Work or test invocation was introduced.
 
 The accepting SH06 publication route remains unconditionally disabled. The
 helper checks provenance, sealed-file custody and completeness, not numerical
