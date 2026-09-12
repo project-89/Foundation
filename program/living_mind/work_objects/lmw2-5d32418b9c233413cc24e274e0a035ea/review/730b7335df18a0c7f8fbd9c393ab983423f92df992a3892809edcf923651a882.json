@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_TWO_SITE_SCOPE",
+      "description": "Independently decoded replacement literals and verified entire one-path donor postimage, unchanged statement and acquisition arguments.",
+      "evidence_sha256": "6bce62a35b50b0f07499e29d698b37ad2807466d6301aa05cbd0dd5ca5bd79e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_SOURCE_RESULT",
+      "description": "Rehashed Candidate, WorkSpec, raw and focused receipts, command/environment and actual empty-test stdout.",
+      "evidence_sha256": "6bce62a35b50b0f07499e29d698b37ad2807466d6301aa05cbd0dd5ca5bd79e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EMPTY_TEST_PROMOTION",
+      "description": "tests=[] grants source identity only; compilation and finite translation remain unverified.",
+      "evidence_sha256": "6bce62a35b50b0f07499e29d698b37ad2807466d6301aa05cbd0dd5ca5bd79e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REPAIR_BUDGET_RESET",
+      "description": "Prior formal FATAL remains failure; one authorized corrected formal execution/review is not replenished.",
+      "evidence_sha256": "6bce62a35b50b0f07499e29d698b37ad2807466d6301aa05cbd0dd5ca5bd79e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ELABORATION_LIMITATION",
+      "description": "Static repair does not show norm_num elaborates or that no further oracle error remains.",
+      "evidence_sha256": "6bce62a35b50b0f07499e29d698b37ad2807466d6301aa05cbd0dd5ca5bd79e8",
+      "outcome": "not_applicable"
+    }
+  ],
+  "display_id": "SH06_ORACLE_TWO_SITE_REPAIR_CORRECTED_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T192049Z-codex-retention-builder-v1-4-c9e20ecf"
+  },
+  "object_sha256": "730b7335df18a0c7f8fbd9c393ab983423f92df992a3892809edcf923651a882",
+  "object_type": "review",
+  "prepublication_commit": "a907d2323132bdea5625d1a34675e789db037ee8",
+  "prepublication_tree": "441bff9d9ba580c4a5d1c28fd0449e9484a68653",
+  "punches": [],
+  "report": {
+    "bytes": 5681,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5d32418b9c233413cc24e274e0a035ea/ORACLE_TWO_SITE_SOURCE_REVIEW_2026-09-12.md",
+    "sha256": "6bce62a35b50b0f07499e29d698b37ad2807466d6301aa05cbd0dd5ca5bd79e8"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6bce62a35b50b0f07499e29d698b37ad2807466d6301aa05cbd0dd5ca5bd79e8",
+    "role": "software_reviewer",
+    "session_id": "20260912T192208Z-fresh-lm-core-software-referee-79bfe17a"
+  },
+  "schema_version": 2,
+  "target_sha256": "7e27b05f79dfcd372bb61b07718cfb5795a1c0f5461e4246b5cdaada449408ee",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-5d32418b9c233413cc24e274e0a035ea",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "52034a22bd1caa1857db179bbb5dda7734db0d36c108ef1b779f0046c0059a55"
+}
