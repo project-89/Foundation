@@ -38,7 +38,11 @@ def requests():
     rows = []
 
     def add(kind, **fields):
-        rows.append({"id": f"case-{len(rows):04d}", "kind": kind, **fields})
+        # Lean's derived FromJson requires every field, even with defaults.
+        rows.append({"id": f"case-{len(rows):04d}", "kind": kind,
+                     "memory": [0, 0], "argument": 0, "sample": 0,
+                     "cue": False, "observed": False, "cell": 0,
+                     "tape": 0, "wire": 0, **fields})
 
     for argument in sorted(set(range(-65536, 65537, 512)) |
                            {-65535, -32769, -32768, -32767, -1, 1, 32767, 32768, 32769, 65535}):
