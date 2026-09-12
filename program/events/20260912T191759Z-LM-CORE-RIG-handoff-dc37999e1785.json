@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T19:17:59.739954Z",
+  "branch": "codex/sh06-runtime-bridge-20260910",
+  "commit": "1506a12d7b4b4fb83ad71a44bb67e458e53a919d",
+  "content_sha256": "dc37999e1785055867b099e202bd79b13b588185994661248825beee2bca614d",
+  "id": "20260912T191759Z-LM-CORE-RIG-handoff-dc37999e1785",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register corrected light source admission from clean main."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T191747Z-codex-retention-sensitivity-v12-author-c0086a75",
+    "status": "complete",
+    "summary": "Corrected only source-admission scheduling label to existing experiment_light; unexecutable prior registration withdrawn.",
+    "validation": [
+      "No command, Candidate, review or Lean recheck occurred under prior registration; exact source/command unchanged."
+    ]
+  },
+  "schema_version": 1
+}
