@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-12T19:21:04.529343Z",
+  "branch": "codex/run-e0a035ea-20260912t192046z-100cdd03",
+  "commit": "ba51b12b18dfab2f0811709561a1b5a66568ba05",
+  "content_sha256": "fb5dfc4b8a0ed70e9143ae12ff0035adc163b3062fb7d889bf9b919b879930c8",
+  "id": "20260912T192104Z-LM-CORE-RIG-handoff-fb5dfc4b8a0e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260912T192049Z-codex-retention-builder-v1-4-c9e20ecf",
+    "status": "complete",
+    "summary": "researchctl run 20260912T192046Z-e0a035ea-qualify-sh06-oracle-two--100cdd03: passed",
+    "validation": [
+      "command=QUALIFY_SH06_ORACLE_TWO_SITE_REPAIR_V1"
+    ]
+  },
+  "schema_version": 1
+}
