@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-12T19:04:06.838309Z",
+  "branch": "codex/run-9e4ae7bc-20260912t185212z-0ee19411",
+  "commit": "5b58e8106ecb90a33dbc077eb0bf5da527724a6b",
+  "content_sha256": "9af48651512156ba2f6dbc276d8c190aa18dadbfb7863ea871351ab324c48e20",
+  "id": "20260912T190406Z-LM-CORE-RIG-handoff-9af486515121",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Keep the failed lineage and raw evidence preserved. Any oracle repair or recheck requires separate user direction and exact authorization. No retry, source repair, acceptance or main evidence-placement authority is supplied by this closure."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260912T190200Z-fresh-lm-core-evidence-adjudicator-05c5f3e6",
+    "status": "complete",
+    "summary": "Published native BLOCKED Decision 7a4d0ab7515c25027065af9dd3a983fb77122f1724e7bb20f9db5aba82367f05 denying finite translation qualification for the single saved failed attempt. Sustained two oracle compile blockers; retained successful owner build without acceptance. Null integration, no correction/supersession or retry/repair grant. Failure evidence preserved.",
+    "validation": [
+      "Native lm-work-object-publish accepted exact BLOCKED/deny object. Read-only authenticated WorkSpec/Candidate/FATAL Review, failed receipt and actual outer/child streams. No compiler, test, source modification or main movement."
+    ]
+  },
+  "schema_version": 1
+}
