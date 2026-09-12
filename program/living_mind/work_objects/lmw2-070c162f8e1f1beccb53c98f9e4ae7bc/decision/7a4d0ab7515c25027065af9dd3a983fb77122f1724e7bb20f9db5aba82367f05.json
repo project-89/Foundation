@@ -1,0 +1,73 @@
+{
+  "causal_inputs": [
+    "081e94bfdd573f51bc0833ec584b62a77bf1fb8ae32c9d39bbc6f94197b0365b",
+    "34547497d2ca8faac679db8469eca338bfd2c772c277b61a725d72cdf1e78097",
+    "492475dd759ac6eeea19f08655cb634c35de1b303c66c052d898f911748d316c"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "sh06-finite-same-byte-reference-translation-qualification",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-070c162f8e1f1beccb53c98f9e4ae7bc"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-070c162f8e1f1beccb53c98f9e4ae7bc"
+        ]
+      },
+      "statement": "Deny the requested finite same-byte reference translation qualification for the one saved failed invocation 20260912T185212Z-9e4ae7bc-qualify-sh06-same-byte-r-0ee19411. Preserve successful owner/import-closure build as a limited execution fact, not acceptance. Oracle.lean failed at 42:0 with maximum recursion depth and at 141:87 with unexpected token (, expected }. No oracle trace, Python learner comparison or finite translation result exists. Neither agreement nor disagreement was measured. Preserve all failed Candidate/receipt/Review/raw-log/fixture/cache evidence. This nonaccepting closure grants no integration or evidence placement, correction/successor, repair, retry, budget expansion, historical proof reopening, scientific/SH06 completion, SH01-05 acceptance, model operation, theorem/registry/rung/capability credit, publication/recovery or authority change. Any oracle repair/recheck requires separate user direction and exact authorization. The separate source-admission Decision retains its original narrower scope."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "61057f57c541f9f2fb2776caed9f3afc379c79aa8a4f8ec0adc297273fc7ff0e",
+    "role": "decision_maker",
+    "session_id": "20260912T190200Z-fresh-lm-core-evidence-adjudicator-05c5f3e6"
+  },
+  "display_id": "SH06_SAME_BYTE_REFERENCE_TRANSLATION_001",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260912T185025Z-codex-retention-sensitivity-v12-author-81b5e3f1",
+      "20260912T185311Z-codex-retention-builder-v1-4-5045ea3d",
+      "20260912T185858Z-fresh-lm-core-software-referee-af03475e"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-070c162f8e1f1beccb53c98f9e4ae7bc"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-070c162f8e1f1beccb53c98f9e4ae7bc"
+    ]
+  },
+  "object_sha256": "7a4d0ab7515c25027065af9dd3a983fb77122f1724e7bb20f9db5aba82367f05",
+  "object_type": "decision",
+  "prepublication_commit": "c19820eab8edc20cc5428d63f8e3d4d168d7f34b",
+  "prepublication_tree": "1118eae482cac7bc3671e323a8b959ad82a5b96d",
+  "report": {
+    "bytes": 4328,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-070c162f8e1f1beccb53c98f9e4ae7bc/SH06_TRANSLATION_BLOCKED_DECISION_2026-09-12.md",
+    "sha256": "61057f57c541f9f2fb2776caed9f3afc379c79aa8a4f8ec0adc297273fc7ff0e"
+  },
+  "review_sha256s": [
+    "081e94bfdd573f51bc0833ec584b62a77bf1fb8ae32c9d39bbc6f94197b0365b"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-070c162f8e1f1beccb53c98f9e4ae7bc",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "34547497d2ca8faac679db8469eca338bfd2c772c277b61a725d72cdf1e78097"
+}
