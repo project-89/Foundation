@@ -1,0 +1,83 @@
+{
+  "causal_inputs": [
+    "52034a22bd1caa1857db179bbb5dda7734db0d36c108ef1b779f0046c0059a55",
+    "730b7335df18a0c7f8fbd9c393ab983423f92df992a3892809edcf923651a882",
+    "7e27b05f79dfcd372bb61b07718cfb5795a1c0f5461e4246b5cdaada449408ee"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "sh06-oracle-two-site-source-repair",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-5d32418b9c233413cc24e274e0a035ea",
+          "experiments/lm_core/research_manifests/lmw2-5d32418b9c233413cc24e274e0a035ea.json",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+          "program/living_mind/work_objects/lmw2-e92535db0670261129433e41e19caecc"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-5d32418b9c233413cc24e274e0a035ea",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean"
+        ]
+      },
+      "statement": "Grant only credit-false exact source admission and protected placement of experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean, mode 100644, 7991 bytes, SHA256 ab0e981da03a4e0b3e2b5a3a6b378fb57e98c98438f078ab00e9b123fdeb5032, Git blob 007fcaec52124124ede7255e2af855075361e061, from donor ff2486fc32327aec2f7ada30dda07fc26b56b954 against base 71d12756f06942318b1549fe7dd1312d2c62d488 and preimage SHA256 5950471fd149e55ed56f840315eb7ee579b72787994f17524ab57a389659bd0a. Candidate 7e27b05f79dfcd372bb61b07718cfb5795a1c0f5461e4246b5cdaada449408ee and software Review 730b7335df18a0c7f8fbd9c393ab983423f92df992a3892809edcf923651a882 bind only the unchanged embed_default_fields statement with its new norm_num proof and the acquisition local let retaining the same guardedTrain arguments. This source-only Decision jointly permits protected source placement and preservation of bound operational evidence, with the reviewed integration snapshot and its appended report/native Decision/closed-handoff custody lineage; no donor branch merge or receipt-only activation sequel. One static invocation passed in 18.054808 seconds with tests=[]; no Lean, unittest, learner, fixture or model execution occurred. Compiling this proof and parse, absence of further errors, oracle trace and finite translation remain UNVERIFIED. The eleven other accepted sources and all corpus/learner/harness/tool pins/limits remain unchanged. Preserve failed Work lmw2-070c162f8e1f1beccb53c98f9e4ae7bc, its FATAL Review 081e94bfdd573f51bc0833ec584b62a77bf1fb8ae32c9d39bbc6f94197b0365b, BLOCKED Decision 7a4d0ab7515c25027065af9dd3a983fb77122f1724e7bb20f9db5aba82367f05 and closed tip 2019710b7e04d4469581e58dd692d317e5008740 unchanged, with no correction or supersession. User approval leaves exactly one subsequent formal execution and one corrected review after repaired bytes reach clean main and a separate native formal Work is frozen; this source check neither executes nor replenishes that budget and is not a formal launch authorization. Grant no automatic retry, third attempt, wider repair, budget or corpus change, scientific launch/result/closure, SH01-05 acceptance, SH06 closure, useful-learning/model/transformer result, registry/theorem/rung/capability credit, process-confinement guarantee, old proof retry, publication/recovery, authority-kernel, publication/activation-fence mutation or cleanup."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "2e7b8e08cca3b27df8e9e25210f4a1858c801ad4019c9aefc7e0334186e649fa",
+    "role": "decision_maker",
+    "session_id": "20260912T192448Z-fresh-lm-core-evidence-adjudicator-7a57d89a"
+  },
+  "display_id": "SH06_ORACLE_TWO_SITE_REPAIR_CORRECTED_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260912T191847Z-codex-retention-sensitivity-v12-author-bc660fd2",
+      "20260912T192049Z-codex-retention-builder-v1-4-c9e20ecf",
+      "20260912T192208Z-fresh-lm-core-software-referee-79bfe17a"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "4874c33196799a8d8c561d4b117fc757b8972a3f",
+  "integration_tree": "0d0a6f01cdb68fa48b3eb0a0d24c6bf1f701ec56",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5d32418b9c233413cc24e274e0a035ea",
+      "experiments/lm_core/research_manifests/lmw2-5d32418b9c233413cc24e274e0a035ea.json",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+      "program/living_mind/work_objects/lmw2-e92535db0670261129433e41e19caecc"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5d32418b9c233413cc24e274e0a035ea",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean"
+    ]
+  },
+  "object_sha256": "e3d22889a706bc1c09f65eef7fc3d9ee2bf8c635fd6033ad52827d4d5a0da77b",
+  "object_type": "decision",
+  "prepublication_commit": "fd5a89615826df9db6337e672e0d928a974b956a",
+  "prepublication_tree": "9879dd497a7669263e60afb406b82f1b919210b2",
+  "report": {
+    "bytes": 6560,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5d32418b9c233413cc24e274e0a035ea/ORACLE_TWO_SITE_SOURCE_DECISION_2026-09-12.md",
+    "sha256": "2e7b8e08cca3b27df8e9e25210f4a1858c801ad4019c9aefc7e0334186e649fa"
+  },
+  "review_sha256s": [
+    "730b7335df18a0c7f8fbd9c393ab983423f92df992a3892809edcf923651a882"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-5d32418b9c233413cc24e274e0a035ea",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "52034a22bd1caa1857db179bbb5dda7734db0d36c108ef1b779f0046c0059a55"
+}
