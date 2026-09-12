@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,json,stat,subprocess,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nassert not subprocess.check_output(['git','status','--porcelain'],text=True).strip()\npins={\"Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean\":\"0a2c048c3efac75dc5f796314f8d5fa5c32448afec40b0e4d2b315f36f9ae90b\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-003/raw.log\":\"2825d7ad9b14c882f4c7882e58a3bd200a947c0c8a3c0504fb636085a9fe5f0a\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-005/raw.log\":\"d35546b88593ba13860f8303caf39e55848cb25dfb086843c4052cad5c85d794\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-003/result.json\":\"dde3fcf1cf0bada7edd67f1e368f14fa25590b9a743415a206c06d1436c98494\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-005/result.json\":\"6be4f0b778ef29581390037a99c33c81e90f57eb8439143b576d84f4503852c4\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/AUTHORING_CLOSEOUT.json\":\"92968c9c73b81c000541fbb42c80031f9f01b6c27b8d3dc563b477e571387548\",\"docs/referee_transcripts/SUBSTRATE_HYBRID_SH01_SH02_ISOLATION_2026-09-08.md\":\"42a04b557048be5fe41ccb536bb630fe7bd2bf05d3eb9191bf769d237256a341\"}\nrows=[]\nfor name,expected in sorted(pins.items()):\n    path=root/name\n    info=path.lstat()\n    assert stat.S_ISREG(info.st_mode) and info.st_nlink==1 and not path.is_symlink(),name\n    raw=path.read_bytes()\n    actual=hashlib.sha256(raw).hexdigest()\n    assert actual==expected,name\n    assert subprocess.check_output(['git','show','HEAD:'+name])==raw,name\n    rows.append({'path':name,'sha256':actual,'bytes':len(raw)})\nfor call,mode in [('003','build'),('005','audit-instrument-correction')]:\n    path=root/'docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08'/'attempt'/('call-'+call)\n    receipt=json.loads((path/'result.json').read_text())\n    assert type(receipt['exit_code']) is int and receipt['exit_code']==0\n    assert receipt['mode']==mode\n    assert receipt['source_sha256']==pins['Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean']\n    assert receipt['log_sha256']==hashlib.sha256((path/'raw.log').read_bytes()).hexdigest()\n    assert receipt['started_unix']<receipt['ended_unix']\nassert subprocess.run(['git','merge-base','--is-ancestor','caf65b788a48793d7f19ae49d6ceee2e712447e3','HEAD']).returncode==0\nprint(json.dumps({'schema':'sh02-historical-formal-binding-v1','credit':False,'stage':'SH-01','new_compiler_execution':False,'scientific_run':False,'status':'archived_evidence_authenticated_unadjudicated','theorem':'Foundation.Rung0.ObservedSuccessorAssociationLearning.sh02_literal_fresh_readout_probability','files':rows},sort_keys=True,separators=(',',':')))\n"
+  ],
+  "authority_commit": "9f90b43705a4be540528fae8b0fc4304ed9cc2b0",
+  "authority_tree": "eb62b9fbf14f13c8b6c51e49ba9f52e46f6e5653",
+  "command_id": "AUTHENTICATE_SH02_HISTORICAL_FORMAL_EVIDENCE_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3314540594341a720decfc8326d2521a975a4cafaeb8f4c7b24cdfa86d61017d",
+    "role": "producer",
+    "session_id": "20260912T230902Z-codex-retention-builder-v1-4-4a1365e1"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1476,
+    "sha256": "c016a4b078fc7dfd41038472d5e43cc59f5baed7bc3a75315e0363505a900847"
+  },
+  "work_id": "lmw2-7426ccd7df13bcdecda3165cde0d7519",
+  "work_spec_sha256": "8d7e32edb1b96c0dc9ba18926f97b408a49d990efba9e7b2946edf5ce087dd72"
+}
