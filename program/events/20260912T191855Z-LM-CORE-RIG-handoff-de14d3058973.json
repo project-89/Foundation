@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T19:18:55.728583Z",
+  "branch": "codex/register-e0a035ea-dd1212ee",
+  "commit": "e139084f24b69abeef436843e4537329b2d641c7",
+  "content_sha256": "de14d30589737c74ee017061cc13449eff3f6b0072846f3d95c2dcd19a3a01a4",
+  "id": "20260912T191855Z-LM-CORE-RIG-handoff-de14d3058973",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-5d32418b9c233413cc24e274e0a035ea"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T191847Z-codex-retention-sensitivity-v12-author-bc660fd2",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH06_ORACLE_TWO_SITE_REPAIR_CORRECTED_001 (lmw2-5d32418b9c233413cc24e274e0a035ea).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
