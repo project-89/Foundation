@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T22:13:05.667102Z",
+  "branch": "codex/run-ee4cc741-20260912t220927z-1872002f",
+  "commit": "2a295dbcee3c99a65034bc4f53bee5c26f5177eb",
+  "content_sha256": "57a46842d26e06a8bd085f2b721d05e5aeb868b9dfc943c6b398434dbe653f01",
+  "id": "20260912T221305Z-LM-CORE-RIG-handoff-57a46842d26e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T221112Z-fresh-lm-core-software-referee-d11930d5",
+    "status": "complete",
+    "summary": "Published source-limited SOFTWARE PASS fd061b28646323c14e08c7dcc5719a7e0c3a564614b086fefd6d65b35a7b3620 for exact5 repair and17 saved synthetic process tests. ESRCH-only absence and failed-stop preservation verified; original-host EPERM cause unresolved. Lean compilation/equality/speed/full parity unverified; history preserved. No replay or main movement.",
+    "validation": [
+      "Read-only exact source, Candidate, native/focused receipts and raw streams; independent source/test inspection; native publication."
+    ]
+  },
+  "schema_version": 1
+}
