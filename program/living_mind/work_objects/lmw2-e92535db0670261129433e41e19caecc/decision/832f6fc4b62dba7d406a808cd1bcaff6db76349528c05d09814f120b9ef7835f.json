@@ -1,0 +1,107 @@
+{
+  "causal_inputs": [
+    "6afdf23bf7b22b55b03f89508452578d6dce24ab08aac735f31ef696d292e47c",
+    "79b1d0d7191c843803d3ac35dacf40ada995117ba58e6badb9b0f12d36bc0a6f",
+    "818b7601262b8e9f9b963e24823d7cdb75f81cf2b0a088b0968ad06bd23e7fb2"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "sh06-same-byte-instrument-source-qualification-and-protected-integration",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/hypotheses/LMHYP-0041.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e92535db0670261129433e41e19caecc",
+          "experiments/lm_core/research_manifests/lmw2-e92535db0670261129433e41e19caecc.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-426d27d148f484df57102f64ce1d028e",
+          "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+        ],
+        "write_paths": [
+          "Foundation/Rung0_Substrate/ExecutableAssociationController.lean",
+          "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+          "experiments/lm_core/substrate_hybrid/sh06/port.py",
+          "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/cases.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/compare.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py"
+        ]
+      },
+      "statement": "Grant only credit-false exact-byte engineering instrument source qualification and protected admission of these twelve mode-100644 postimages from donor 750f9428540cda8efec0bdfb84f71cdab3e05c88 against base 261717a6cf4a3415c01e813817515cca727281ed, bound by Candidate 6afdf23bf7b22b55b03f89508452578d6dce24ab08aac735f31ef696d292e47c: Foundation/Rung0_Substrate/ExecutableAssociationController.lean SHA256 6249a05570c3564bb97a29cb89ed4022a7b16361931fcd4087dddb8acaba9085; Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean SHA256 57b928fdf7b8aa691bab67a4447b659ccdc0e5376ca0496676c7853ad22a5c6b; experiments/lm_core/substrate_hybrid/sh06/port.py SHA256 59767b86db698c845030afbee17adec21717d72b2b83dfe0f728e93c9ddb2f79; experiments/lm_core/substrate_hybrid/sh06/runtime.py SHA256 b8253f321f74e68f9d96ae1d0a7e8cfbf1ef51ae5f0da6a36a476b9c02ea3118; experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean SHA256 5950471fd149e55ed56f840315eb7ee579b72787994f17524ab57a389659bd0a; experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md SHA256 e38e6ae5d0b4f5e645e9df8fe083094740cc223968ac98e24e9de5bdfe4ef73b; experiments/lm_core/substrate_hybrid/sh06_translation/cases.py SHA256 2446ef1004d6f6b58807bd63fd9d471bfbea050432d1b1c3cb631e5dcf9c0b30; experiments/lm_core/substrate_hybrid/sh06_translation/compare.py SHA256 a6e466c1d710e116b8b46ed50cdf6d89030f33871a2e59fb8e61ba664e3f09cc; experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py SHA256 971faa8ad78d1680642ce1e9bf42d22fe7f69e970a343789b47b25b93575a7ac; experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py SHA256 1ed6ea304e715d2a5cbc4a7af6c7c5c48beb8fab4f3f548b02a56964bf877b8a; experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py SHA256 3f35067c13113af066ac74e36f2e1e6de1dd05b295bdb7d3309c323079243da8; experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py SHA256 46309044f77b5efc79c7ff1da8d8a7c931d492efaeb68d6d0668900a11ef9454. Qualified execution evidence is limited to nine comparator and three parser test methods. The Lean owners, oracle, fixture corpus and full translation harness remain UNVERIFIED IN THIS QUALIFICATION. No successful elaboration, same-byte runtime/Lean agreement or full-state preservation follows from the synthetic comparator and finite parser tests. Preserve host/cache/resource-attestation and process-confinement limits; the Unexecuted test docstring is stale only for the nine saved instrument methods. Receipt and governance objects remain evidence, not activated source or scientific credit. This single Work and Decision jointly permit exact source admission, with no receipt-only activation sequel or whole donor-branch integration. Preserve the formal-source-on-clean-main prerequisite: substantive owner compilation/comparison needs a separate frozen native formal Work after accepted clean-main placement, its own bounded receipt and independent Review/Decision. Grant no compiler or learner invocation, fixture generation, model operation, old proof retry or acceptance upgrade, SH01-05 acceptance, theorem/registry/architecture/rung/capability credit, scientific launch/result/closure, publication/recovery, accepting SH06 publisher route, authority-kernel change or activation-certificate/fence/journal mutation."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "52349f5bdab2b130e0915330f53f1f66a98255983a1645a3850f7a38383d3c24",
+    "role": "decision_maker",
+    "session_id": "20260912T184351Z-fresh-lm-core-evidence-adjudicator-db954ae2"
+  },
+  "display_id": "SH06_SAME_BYTE_INSTRUMENT_SOURCE_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260912T183119Z-codex-retention-sensitivity-v12-author-2ddb75dc",
+      "20260912T183312Z-codex-retention-builder-v1-4-c3274a96",
+      "20260912T183930Z-fresh-lm-core-software-referee-ccdcd22f"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b346723ce70a4cdfc247d6900fb2cace0d8bf842",
+  "integration_tree": "3039e9043060006f5ccfe447c60d85192b543664",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0041.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e92535db0670261129433e41e19caecc",
+      "experiments/lm_core/research_manifests/lmw2-e92535db0670261129433e41e19caecc.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-426d27d148f484df57102f64ce1d028e",
+      "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/ExecutableAssociationController.lean",
+      "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+      "experiments/lm_core/substrate_hybrid/sh06/port.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/cases.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/compare.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py"
+    ]
+  },
+  "object_sha256": "832f6fc4b62dba7d406a808cd1bcaff6db76349528c05d09814f120b9ef7835f",
+  "object_type": "decision",
+  "prepublication_commit": "3dca8dd489796395e8c6020133da69c86d1f72e3",
+  "prepublication_tree": "db77a1ecec3954e3c7544518a81f47f576b49cc7",
+  "report": {
+    "bytes": 10438,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e92535db0670261129433e41e19caecc/SH06_SOURCE_ADMISSION_COMPLETE_DECISION_2026-09-12.md",
+    "sha256": "52349f5bdab2b130e0915330f53f1f66a98255983a1645a3850f7a38383d3c24"
+  },
+  "review_sha256s": [
+    "79b1d0d7191c843803d3ac35dacf40ada995117ba58e6badb9b0f12d36bc0a6f"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-e92535db0670261129433e41e19caecc",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "818b7601262b8e9f9b963e24823d7cdb75f81cf2b0a088b0968ad06bd23e7fb2"
+}
