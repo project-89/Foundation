@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T19:31:07.491141Z",
+  "branch": "codex/register-189f6949-ddabc4ca",
+  "commit": "719ffccb22731ba0f691d8be89feb9b50b2345bf",
+  "content_sha256": "7847fbbd46a19a06939d279133301ce71c38c5a9233b86c93ca78a35d5112831",
+  "id": "20260912T193107Z-LM-CORE-RIG-handoff-7847fbbd46a1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-598458ccf5edb0fa5b122c1d189f6949"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T193100Z-codex-retention-sensitivity-v12-author-314db84b",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH06_SAME_BYTE_TRANSLATION_CORRECTED_RECHECK_001 (lmw2-598458ccf5edb0fa5b122c1d189f6949).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
