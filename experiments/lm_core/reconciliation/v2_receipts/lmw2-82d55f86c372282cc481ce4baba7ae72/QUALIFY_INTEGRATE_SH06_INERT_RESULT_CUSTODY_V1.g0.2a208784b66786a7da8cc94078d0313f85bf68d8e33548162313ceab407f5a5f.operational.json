@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.'),base='4f35598782a9d91ab7cc6c374d45631b6955b3a1',donor='f84de04da8c0066a874ea11dc3bae6bb29d27147',paths=['experiments/lm_core/substrate_hybrid/sh06_publication/README.md','experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py','experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py','experiments/lm_core/substrate_hybrid/sh06_publication/validator.py'],tests=['experiments.lm_core.substrate_hybrid.sh06_publication.test_validator'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06_publication'])\nsys.stdout.buffer.write(q.stable_json(result))"
+  ],
+  "authority_commit": "fb98b7643ef24f7ed3a288999608440ee16789a6",
+  "authority_tree": "b83ab7f5518cb1aa7d6cf41d876fd4833f8076d6",
+  "command_id": "QUALIFY_INTEGRATE_SH06_INERT_RESULT_CUSTODY_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "f02551ad693860e451489349246eae1b7df6d685f8ced8e40e8afacded7fd72a",
+    "role": "producer",
+    "session_id": "20260912T171417Z-codex-retention-builder-v1-4-91aa02fb"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 126,
+    "sha256": "0d9427bf9bc2798ead04638e468f45ecb9d8b3b178f64536cc4f8c30ec9e6668"
+  },
+  "stdout": {
+    "bytes": 661,
+    "sha256": "3ae705685c3c419c85315f9ed942d752e3f54d0224f1fa82fb93c886be5044fd"
+  },
+  "work_id": "lmw2-82d55f86c372282cc481ce4baba7ae72",
+  "work_spec_sha256": "2a208784b66786a7da8cc94078d0313f85bf68d8e33548162313ceab407f5a5f"
+}
