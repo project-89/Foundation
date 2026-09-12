@@ -1,0 +1,127 @@
+{
+  "causal_inputs": [
+    "08e80d6f4e2a6ae2225c3e8ddc2dc1dc636808a877094ed03c0ef009008b8c06",
+    "4a334a9d6067e063a6373eab705397e17334432522802256498a283c20d196ec",
+    "d7c08a315349507db7bfca9f05ad19e8e0d93bcf7fa247dbacea89725b2c34e8"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "sh06-finite-same-byte-reference-translation-qualification",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation",
+          "Foundation/Rung0_Substrate/ExecutableAssociationController.lean",
+          "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/hypotheses/LMHYP-0041.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+          "experiments/lm_core/research_manifests/lmw2-1a9db6fa2afafb7639d0bb04c52a917a.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid/sh06/port.py",
+          "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/EXECUTION_REPAIR_V2.md",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/cases.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/compare.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/test_process_control.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-5d32418b9c233413cc24e274e0a035ea",
+          "program/living_mind/work_objects/lmw2-85078c6599d93e4481502394ee4cc741",
+          "program/living_mind/work_objects/lmw2-e92535db0670261129433e41e19caecc"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-1a9db6fa2afafb7639d0bb04c52a917a"
+        ]
+      },
+      "statement": "Grant only successful focused compilation and exact finite same-byte implementation comparison from the single saved V2 invocation, with credit false outside this engineering qualification. Bound to Candidate d7c08a315349507db7bfca9f05ad19e8e0d93bcf7fa247dbacea89725b2c34e8, SOFTWARE PASS 08e80d6f4e2a6ae2225c3e8ddc2dc1dc636808a877094ed03c0ef009008b8c06 and result SHA256 7477806b56e747491d9b5e14f041a409b0154ea13fcff494922bfbcbd1b981d8. The one native run 20260912T222258Z-c52a917a-qualify-sh06-same-byte-r-8b27f2c1 passed, exit 0, 438.932394 seconds, raw receipt ad250a29a09de3da80b480d1a9a1ebc0c176a027110aa54638654cf430f88483. Fresh focused build passed in 170.644775 seconds, compiling both executable owners and thirteen unchanged main dependencies, retaining observations_refine/train_refines/guarded_refines; no new axiom, unsafe/native substitution, all-owned audit or registry promotion. Oracle exited 0 in 189.152444 seconds; complete stdout 143734 bytes, 399 newline rows, SHA256 2938b8d0d3e00086a667a4510041663e0e9d26106cddc4ec8155d6943b84ced5. Saved Python output SHA256 98d30a5caea830abcb3db3d2d73f58700d4ae05682c5ac2c0699e381268f85b0 matches every ordered row type-sensitively, including intermediate two-coordinate memory, pending latch, output and all sixteen control fields. Nineteen exact tapes and all 399 request identities are retained; no reduced batch or substituted learner. All fifteen registered source postimages match donor 2b2647ad40806d97b3ef9317b4dc6ab2f4c8854a, Candidate and reconciled checkout; no source changes in this Work. All 32 result artifacts, twenty inputs and sixteen owner products were authenticated; prebuild owners absent and before/after Oracle products unchanged. Exact kernel/controller olean hashes 1c291b0fed12b3414145480fe70d1a582403e045d617395ab2090b33251bd7c3 and c14fed1211900035befa88e5b189fd8eb766a00ac28b75da0c0694c6e78607af bind the isolated build/imports. Raw artifacts in the common runtime archive under this Work/run/tmp/sh06-same-byte-gvnolrs3 are load-bearing preserved external custody, mode 0444, not Git-committed traces or hostile-host immutable storage. The exact result is embedded in authenticated native stdout. Ten control fields are default embedding, not universal reachable-state or arbitrary-control parity. This corpus is not exhaustive or statistical; no universal Python/Lean equivalence, PRNG/sensor/float/epoch correctness, process confinement, crash atomicity, useful learning, transformer behavior or speedup factor follows. Original host EPERM cause remains unknown. Runtime libraries/cache and cooperative OS remain trusted; receipt binds observed timeout/sizes, not every requested configuration value independently. Original limits and old failed Works lmw2-070c162f8e1f1beccb53c98f9e4ae7bc and lmw2-598458ccf5edb0fa5b122c1d189f6949, their BLOCKED Decisions and tips 2019710b7e04d4469581e58dd692d317e5008740 and cf2a185d5ecf6063cbdec6e26a240fc17b24d089 remain unchanged. V2 was new prospective user authority, not retrospective supersession or hidden budget reset. Candidate sole delta is the 3623-byte focused receipt SHA256 f04cf4704c14a5f1f4fc2027fd43746ef9e635b0bcd5f863a3fddd9f0431505d. Permit protected placement only of that receipt and ordinary Candidate/Review/Decision/custody lineage, including this report/object and closed handoff. Reconciled integration snapshot b1d6a1653dcfad22562f8f135375626286412174/tree4dcd87423d8d469c230f71165972a95f4533c36e preserves unchanged closed Review cc3c48cd58cc3b2b05bfdc14a837ca88abf28dd7 and exact main a92b17e3987a47b3b29c03f6d9b14181e52cc503 through merge 0e8c71e85486640733e8b3f8dde372822abef35c. Incoming main only contributes independently accepted SH01 custody/registration/views; its separate grant is not enlarged here. Integrate this exact clean descendant only after current-main verification; no whole source-branch admission. Exclude unused test_translation.py write permission. No replay, new run/compiler/test, repair, retry, correction/supersession, historical cleanup, model operation, authority/publication/recovery/fence mutation, scientific/theorem/registry/rung/capability credit, SH01-05 native acceptance or SH06 closure. The full model experiment still requires its exact scientific contract, actual-tier predecessors, matched threatening controls, reviewed implementation, separate execution and independent result gates."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "d0e22cda34133a64f050d13f57c019f6895d063b490edd2de213a546f926ce29",
+    "role": "decision_maker",
+    "session_id": "20260912T224405Z-fresh-lm-core-evidence-adjudicator-c8f4b6f2"
+  },
+  "display_id": "SH06_SAME_BYTE_TRANSLATION_EXECUTION_V2_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260912T222101Z-codex-retention-sensitivity-v12-author-2a1892d3",
+      "20260912T222400Z-codex-retention-builder-v1-4-a94d9b48",
+      "20260912T223553Z-fresh-lm-core-software-referee-0c2eaec7"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b1d6a1653dcfad22562f8f135375626286412174",
+  "integration_tree": "4dcd87423d8d469c230f71165972a95f4533c36e",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation",
+      "Foundation/Rung0_Substrate/ExecutableAssociationController.lean",
+      "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0041.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+      "experiments/lm_core/research_manifests/lmw2-1a9db6fa2afafb7639d0bb04c52a917a.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/sh06/port.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/EXECUTION_REPAIR_V2.md",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/cases.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/compare.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_process_control.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-5d32418b9c233413cc24e274e0a035ea",
+      "program/living_mind/work_objects/lmw2-85078c6599d93e4481502394ee4cc741",
+      "program/living_mind/work_objects/lmw2-e92535db0670261129433e41e19caecc"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-1a9db6fa2afafb7639d0bb04c52a917a"
+    ]
+  },
+  "object_sha256": "232c2cc5f236c2bd0ae12d213b3aa1b55997619ff730d1d2146ea43cb3bd2355",
+  "object_type": "decision",
+  "prepublication_commit": "69b34e1e957fc9a89723e880bb23aab0dc69ebdb",
+  "prepublication_tree": "68bf8eddce352e5e8375336f117fbaaf1b2e9b15",
+  "report": {
+    "bytes": 10576,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1a9db6fa2afafb7639d0bb04c52a917a/FULL_TRANSLATION_V2_DECISION_2026-09-12.md",
+    "sha256": "d0e22cda34133a64f050d13f57c019f6895d063b490edd2de213a546f926ce29"
+  },
+  "review_sha256s": [
+    "08e80d6f4e2a6ae2225c3e8ddc2dc1dc636808a877094ed03c0ef009008b8c06"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4a334a9d6067e063a6373eab705397e17334432522802256498a283c20d196ec"
+}
