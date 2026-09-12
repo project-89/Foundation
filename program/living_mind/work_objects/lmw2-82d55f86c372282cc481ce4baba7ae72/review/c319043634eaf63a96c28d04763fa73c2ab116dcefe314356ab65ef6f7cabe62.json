@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_DONOR_CANDIDATE_RECEIPT",
+      "description": "Rehashed four donor postimages, Candidate inventory, command/environment and actual raw streams; no test rerun.",
+      "evidence_sha256": "99811d7c85c76be11127865c1533aa5a8c33c590fbe65bbd8bcc3273228e435e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DISABLED_PRODUCTION_BOUNDARY",
+      "description": "Unconditional refusal and absent publisher/registrar route verified; common machinery unchanged.",
+      "evidence_sha256": "99811d7c85c76be11127865c1533aa5a8c33c590fbe65bbd8bcc3273228e435e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AUTHORITY_AND_CHAIN_TRANSPLANT",
+      "description": "Reviewed source seals, dependency roles, exact full claim and command/run/lease/metadata bindings; common native acceptance remains prerequisite.",
+      "evidence_sha256": "99811d7c85c76be11127865c1533aa5a8c33c590fbe65bbd8bcc3273228e435e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_BOUNDED_CORPUS",
+      "description": "Reviewed size-before-read census and sealed-file/fd checks; inherited native linked/mutable/oversized/tamper tests passed.",
+      "evidence_sha256": "99811d7c85c76be11127865c1533aa5a8c33c590fbe65bbd8bcc3273228e435e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NUMERICAL_CREDIT_OVERCLAIM",
+      "description": "Opaque payloads including resealed garbage remain allowed only as unadjudicated structural transport, never scientific validation.",
+      "evidence_sha256": "99811d7c85c76be11127865c1533aa5a8c33c590fbe65bbd8bcc3273228e435e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COVERAGE_AND_TRUST_LIMITS",
+      "description": "Recorded absent aggregate-quota, lease-tamper, claim-statement and directory vectors, trusted-binding parser limits and cooperative host boundary.",
+      "evidence_sha256": "99811d7c85c76be11127865c1533aa5a8c33c590fbe65bbd8bcc3273228e435e",
+      "outcome": "not_applicable"
+    }
+  ],
+  "display_id": "SH06_INERT_RESULT_CUSTODY_SUPPORT_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T171417Z-codex-retention-builder-v1-4-91aa02fb"
+  },
+  "object_sha256": "c319043634eaf63a96c28d04763fa73c2ab116dcefe314356ab65ef6f7cabe62",
+  "object_type": "review",
+  "prepublication_commit": "aba6dc105dfa84096fbfd59f1bdcbfd65f85459d",
+  "prepublication_tree": "a01c00123275ad9689477f74df3129790b54e4aa",
+  "punches": [],
+  "report": {
+    "bytes": 8063,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-82d55f86c372282cc481ce4baba7ae72/SH06_INERT_CUSTODY_SOFTWARE_REVIEW_2026-09-12.md",
+    "sha256": "99811d7c85c76be11127865c1533aa5a8c33c590fbe65bbd8bcc3273228e435e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "99811d7c85c76be11127865c1533aa5a8c33c590fbe65bbd8bcc3273228e435e",
+    "role": "software_reviewer",
+    "session_id": "20260912T171546Z-fresh-lm-core-software-referee-7499c40c"
+  },
+  "schema_version": 2,
+  "target_sha256": "c22ce62f9565bea9fa44cac5828d52575df42b65c9dde26c08865bcaf8887fb0",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-82d55f86c372282cc481ce4baba7ae72",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2a208784b66786a7da8cc94078d0313f85bf68d8e33548162313ceab407f5a5f"
+}
