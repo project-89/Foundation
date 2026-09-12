@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "display_id": "SH06_TWO_REFERENCE_PATH_ELIGIBILITY_001",
+  "experiment_type": "engineering",
+  "question": "Can LM-CORE-RIG admit exactly the two existing SH06 reference paths for future scoped translation qualification, preserving every other packet byte and granting no source or scientific acceptance?",
+  "question_key": "ENGINEERING:SH06:TWO_REFERENCE_PATH_ELIGIBILITY:V1",
+  "protocol_evidence_id": "SH06_TWO_REFERENCE_PATH_ELIGIBILITY_V1",
+  "claim": {
+    "claim_id": "sh06-two-reference-path-eligibility-only",
+    "max_rung": 0,
+    "statement": "Append exactly Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean and Foundation/Rung0_Substrate/ExecutableAssociationController.lean, in that order, to the current LM-CORE-RIG write_scope. Preserve the existing ordered 115 entries and every other packet byte. This credit-false engineering Work qualifies and permits protected placement of only packet preimage SHA256 4784bcd3ec025c075a70978f40945ede2c5d29221b30aced53237c8bcd0e9c8b to postimage SHA256 57553d12c1c8906fac57d559a74b5a0df4de3f72e7e8ef29802bb07cc2059752. It grants future path eligibility only, not reference source acceptance, an old proof retry, translation validation, compiler/test execution outside this exact packet-byte check, SH01-05 acceptance, scientific launch/result/publication/recovery, capability or theorem credit, source activation, whole-branch integration, or authority-kernel/fence/certificate changes. Future exact native translation qualification requires its own frozen source/command/receipt/independent Review and Decision."
+  },
+  "command": {
+    "command_id": "AMEND_SH06_TWO_REFERENCE_PATH_ELIGIBILITY_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,os,pathlib\np=pathlib.Path('program/packets/LM-CORE-RIG.json')\nraw=p.read_bytes()\nassert len(raw)==11347 and hashlib.sha256(raw).hexdigest()=='4784bcd3ec025c075a70978f40945ede2c5d29221b30aced53237c8bcd0e9c8b'\nstable=lambda x:(json.dumps(x,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\nd=json.loads(raw)\nassert stable(d)==raw and 'role_write_scope' not in d\nbefore=list(d['write_scope'])\nadded=['Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean','Foundation/Rung0_Substrate/ExecutableAssociationController.lean']\nassert len(before)==len(set(before))==115 and not set(added).intersection(before)\nother={k:v for k,v in d.items() if k!='write_scope'}\nd['write_scope']=before+added\nout=stable(d)\nneedle=b'    \"Foundation/Rung0_Substrate/SquareChainLearningLiveness.lean\"\\n  ]\\n}\\n'\nreplacement=b'    \"Foundation/Rung0_Substrate/SquareChainLearningLiveness.lean\",\\n    \"Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean\",\\n    \"Foundation/Rung0_Substrate/ExecutableAssociationController.lean\"\\n  ]\\n}\\n'\nassert raw.count(needle)==1 and out==raw.replace(needle,replacement)\nassert len(out)==11485 and hashlib.sha256(out).hexdigest()=='57553d12c1c8906fac57d559a74b5a0df4de3f72e7e8ef29802bb07cc2059752'\nt=p.with_name(p.name+'.sh06-two-reference-scope.tmp')\nfd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nwith os.fdopen(fd,'wb') as stream:\n    stream.write(out);stream.flush();os.fsync(stream.fileno())\nos.replace(t,p)\npost=p.read_bytes();z=json.loads(post)\nassert post==out and {k:v for k,v in z.items() if k!='write_scope'}==other\nassert z['write_scope']==before+added and len(set(z['write_scope']))==117\nprint(json.dumps({'passed':True,'credit':False,'added_paths':added,'packet_sha256':hashlib.sha256(post).hexdigest(),'scope':'future path eligibility only; no reference source, compiler execution, translation or science accepted'},sort_keys=True))\n"
+    ]
+  },
+  "dependencies": [],
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0041",
+      "hypothesis_definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "read_paths": [
+    "program/packets/LM-CORE-RIG.json",
+    "experiments/lm_core/hypotheses/LMHYP-0041.json",
+    "experiments/lm_core/run_exact_python.sh"
+  ],
+  "write_paths": [
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "priority": "P1",
+    "resource_class": "experiment_light",
+    "concurrency_group": "sh06-two-reference-path-eligibility",
+    "conflicts_with": []
+  }
+}
