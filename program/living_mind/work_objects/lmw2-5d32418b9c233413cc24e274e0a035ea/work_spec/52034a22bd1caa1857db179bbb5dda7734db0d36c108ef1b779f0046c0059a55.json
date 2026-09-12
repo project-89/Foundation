@@ -1,0 +1,123 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "5d32418b9c233413cc24e274e0a035ea07162faf49208e5d892d2b841f7f8583",
+    "role": "author",
+    "session_id": "20260912T191847Z-codex-retention-sensitivity-v12-author-bc660fd2"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "sh06-oracle-two-site-source-repair",
+      "max_rung": 0,
+      "statement": "Credit-false exact source repair and protected placement only. Authorize only Oracle.lean from base71d12756f06942318b1549fe7dd1312d2c62d488 to donorff2486fc32327aec2f7ada30dda07fc26b56b954: replace embed_default_fields bare rfl with norm_num [defaultFields, embed], preserving the theorem statement, and factor the unchanged acquire guardedTrain application into a local let to repair parsing. The registered command checks exact pre/post SHA256, exact two string replacements accounting for every changed byte, staged path/mode/byte inventory, whitespace and cache noninterference through the accepted qualification transaction. No Lean or Python learner execution is performed; tests=[] means no imported unittest modules, not successful translation. A single Candidate, independent software Review, and distinct terminal Decision may jointly grant this exact source postimage's protected placement; no whole author branch merge. All eleven other previously accepted source files, learner, corpus, parser, comparator, harness, tool pins and limits remain unchanged. Preserve failed Work lmw2-070c162f8e1f1beccb53c98f9e4ae7bc Spec34547497d2ca8faac679db8469eca338bfd2c772c277b61a725d72cdf1e78097, Candidate492475dd759ac6eeea19f08655cb634c35de1b303c66c052d898f911748d316c, FATAL Review081e94bfdd573f51bc0833ec584b62a77bf1fb8ae32c9d39bbc6f94197b0365b, BLOCKED Decision7a4d0ab7515c25027065af9dd3a983fb77122f1724e7bb20f9db5aba82367f05, and closed evidence tip2019710b7e04d4469581e58dd692d317e5008740 unchanged. These are historical failure, not an executable COMPLETE dependency or superseded success. The user's new approval permits this repair and exactly one subsequent separately registered formal recheck once repaired source is on clean main. This engineering source check does not execute that recheck or replenish the remaining one correction/review budget. No automatic retry, third formal attempt, wider repair, model/transformer/useful-learning claim, scientific/registry/theorem/rung credit, old proof-driver reopening, publication/recovery/control-plane change, or cleanup is authorized."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "sh06-oracle-source-repair",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "832f6fc4b62dba7d406a808cd1bcaff6db76349528c05d09814f120b9ef7835f",
+      "work_id": "lmw2-e92535db0670261129433e41e19caecc",
+      "work_spec_sha256": "818b7601262b8e9f9b963e24823d7cdb75f81cf2b0a088b0968ad06bd23e7fb2"
+    }
+  ],
+  "display_id": "SH06_ORACLE_TWO_SITE_REPAIR_CORRECTED_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys,hashlib\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nroot=Path('.').resolve()\nbase='71d12756f06942318b1549fe7dd1312d2c62d488'\ndonor='ff2486fc32327aec2f7ada30dda07fc26b56b954'\npath=\"experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean\"\nbefore=q.run(['git','show',base+':'+path],root,binary=True).stdout\nafter=q.run(['git','show',donor+':'+path],root,binary=True).stdout\nassert hashlib.sha256(before).hexdigest()=='5950471fd149e55ed56f840315eb7ee579b72787994f17524ab57a389659bd0a'\nassert hashlib.sha256(after).hexdigest()=='ab0e981da03a4e0b3e2b5a3a6b378fb57e98c98438f078ab00e9b123fdeb5032'\na=\"theorem embed_default_fields (c : ActiveControl) : defaultFields (embed c) = true := rfl\".encode()\nb=\"theorem embed_default_fields (c : ActiveControl) : defaultFields (embed c) = true := by\\n  norm_num [defaultFields, embed]\".encode()\nc=\"    | some cell => return (compact {s with memory := E.guardedTrain s.memory cell false\\n        (E.alignment r.observed false) (trainingWords tape)}, Json.null)\".encode()\nd=\"    | some cell =>\\n      let next := E.guardedTrain s.memory cell false\\n        (E.alignment r.observed false) (trainingWords tape)\\n      return (compact {s with memory := next}, Json.null)\".encode()\nassert before.count(a)==1 and before.count(c)==1\nassert before.replace(a,b,1).replace(c,d,1)==after\nresult=q.qualify(root=root,base=base,donor=donor,paths=[path],tests=[],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06','experiments/lm_core/substrate_hybrid/sh06_translation'])\nassert result['mode']=='staged_transplant'\nresult['qualification']='exact-two-hunk-source-identity-only; no Lean execution'\nsys.stdout.buffer.write(q.stable_json(result))"
+      ],
+      "command_id": "QUALIFY_SH06_ORACLE_TWO_SITE_REPAIR_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "52034a22bd1caa1857db179bbb5dda7734db0d36c108ef1b779f0046c0059a55",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "29d0f3209226a63ffe7fc9dfa58349ad49384a92",
+  "prepublication_tree": "105b072fccf5fa0fc1d17bfa6d7c5d139771c098",
+  "question": {
+    "protocol_evidence_id": "SH06_ORACLE_TWO_SITE_REPAIR_V1",
+    "question_key": "ENGINEERING:SH06:ORACLE_TWO_SITE_REPAIR:V1",
+    "statement": "Is the sole Oracle postimage exactly the two user-authorized elaboration repairs, with no semantic or harness changes, suitable for protected placement before the one permitted formal recheck?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation",
+      "Foundation/Rung0_Substrate/ExecutableAssociationController.lean",
+      "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0041.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5d32418b9c233413cc24e274e0a035ea",
+      "experiments/lm_core/research_manifests/lmw2-5d32418b9c233413cc24e274e0a035ea.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/sh06/port.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/cases.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/compare.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-e92535db0670261129433e41e19caecc"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5d32418b9c233413cc24e274e0a035ea",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean"
+    ]
+  },
+  "work_id": "lmw2-5d32418b9c233413cc24e274e0a035ea"
+}
