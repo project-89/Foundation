@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_FAILURE_CUSTODY",
+      "description": "Rehashed sealed Candidate, source postimages, receipts, actual streams and prepared inputs/products; no replay.",
+      "evidence_sha256": "4513fa4a5df4c49b387330a2abd68fe21a6cfa811ab8cf1f59a091ad4f1ef3dd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ORACLE_ELABORATION",
+      "description": "Saved compiler maximum recursion depth at embed_default_fields blocks oracle execution.",
+      "evidence_sha256": "4513fa4a5df4c49b387330a2abd68fe21a6cfa811ab8cf1f59a091ad4f1ef3dd",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "ORACLE_ACQUIRE_PARSE",
+      "description": "Saved unexpected token at acquisition field continuation blocks oracle compilation.",
+      "evidence_sha256": "4513fa4a5df4c49b387330a2abd68fe21a6cfa811ab8cf1f59a091ad4f1ef3dd",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PARTIAL_BUILD_PROMOTION",
+      "description": "Preserved successful owner/dependency build but rejected any translation or scientific result inference.",
+      "evidence_sha256": "4513fa4a5df4c49b387330a2abd68fe21a6cfa811ab8cf1f59a091ad4f1ef3dd",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "SH06_SAME_BYTE_REFERENCE_TRANSLATION_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T185311Z-codex-retention-builder-v1-4-5045ea3d"
+  },
+  "object_sha256": "081e94bfdd573f51bc0833ec584b62a77bf1fb8ae32c9d39bbc6f94197b0365b",
+  "object_type": "review",
+  "prepublication_commit": "75ec37f4dad5d164da4d2c7bae94dd3cd33f9fb9",
+  "prepublication_tree": "71ecdcbe9801f020b36851df7f42326fe5ad797a",
+  "punches": [
+    {
+      "description": "Oracle.lean:42:0 maximum recursion depth at embed_default_fields. The frozen rfl proof did not elaborate. No equality refutation is inferred; no repair or retry authorized.",
+      "evidence_sha256": "4513fa4a5df4c49b387330a2abd68fe21a6cfa811ab8cf1f59a091ad4f1ef3dd",
+      "punch_id": "ORACLE_EMBED_ELABORATION",
+      "severity": "P1"
+    },
+    {
+      "description": "Oracle.lean:141:87 unexpected token ( expected } in acquisition structure update. Oracle fails before trace/comparison. Future authorized correction must preserve exact semantics; this Review grants no execution.",
+      "evidence_sha256": "4513fa4a5df4c49b387330a2abd68fe21a6cfa811ab8cf1f59a091ad4f1ef3dd",
+      "punch_id": "ORACLE_ACQUIRE_PARSE",
+      "severity": "P1"
+    }
+  ],
+  "report": {
+    "bytes": 6741,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-070c162f8e1f1beccb53c98f9e4ae7bc/SH06_TRANSLATION_SOFTWARE_REVIEW_FATAL_2026-09-12.md",
+    "sha256": "4513fa4a5df4c49b387330a2abd68fe21a6cfa811ab8cf1f59a091ad4f1ef3dd"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "4513fa4a5df4c49b387330a2abd68fe21a6cfa811ab8cf1f59a091ad4f1ef3dd",
+    "role": "software_reviewer",
+    "session_id": "20260912T185858Z-fresh-lm-core-software-referee-af03475e"
+  },
+  "schema_version": 2,
+  "target_sha256": "492475dd759ac6eeea19f08655cb634c35de1b303c66c052d898f911748d316c",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-070c162f8e1f1beccb53c98f9e4ae7bc",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "34547497d2ca8faac679db8469eca338bfd2c772c277b61a725d72cdf1e78097"
+}
