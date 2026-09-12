@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "FALSE_STAGE_LABEL",
+      "description": "Actual stdout stage SH-01 is false and excluded; native SH02 identity and exact source/receipt inventory independently authenticate the narrower result. No byte repair or stage routing from this field.",
+      "evidence_sha256": "863f8dbe1f6ec8e7abed2662b2066e3d76848531d806de304c7ed301f22f4233",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "EXACT_ARCHIVE_CUSTODY",
+      "description": "Seven saved files, registered command, environment, streams, sole-receipt Candidate and source-adoption ancestry checked.",
+      "evidence_sha256": "863f8dbe1f6ec8e7abed2662b2066e3d76848531d806de304c7ed301f22f4233",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROBABILITY_ACCURACY_SUBSTITUTION",
+      "description": "15/16 acquisition improvement-event probability is not accuracy, all-history gain or repeated safety.",
+      "evidence_sha256": "863f8dbe1f6ec8e7abed2662b2066e3d76848531d806de304c7ed301f22f4233",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HISTORICAL_AUDIT_LIMIT",
+      "description": "Imported compiled-module trust and incomplete binary/library inventory remain explicit; build001/002 and audit004 failure retained.",
+      "evidence_sha256": "863f8dbe1f6ec8e7abed2662b2066e3d76848531d806de304c7ed301f22f4233",
+      "outcome": "not_applicable"
+    },
+    {
+      "attack_id": "SERIAL_CREDIT_LAUNDERING",
+      "description": "Exact SH01 dependency is accepted only at reference tier; this SH02 review grants no full scientific exit or SH06 launch.",
+      "evidence_sha256": "863f8dbe1f6ec8e7abed2662b2066e3d76848531d806de304c7ed301f22f4233",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "SH02_HISTORICAL_FORMAL_BINDING_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T230902Z-codex-retention-builder-v1-4-4a1365e1"
+  },
+  "object_sha256": "446d40c8637684fb29d6608c7e7768aed798ef7a7035b0af53cbe68bbca4ddc3",
+  "object_type": "review",
+  "prepublication_commit": "2214527809243dd3bd9729297a929135a49e047c",
+  "prepublication_tree": "1a57ace93db26250e78b9de7f43c8222c73a8692",
+  "punches": [],
+  "report": {
+    "bytes": 7701,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7426ccd7df13bcdecda3165cde0d7519/SH02_HISTORICAL_BINDING_SOFTWARE_REVIEW_2026-09-12.md",
+    "sha256": "863f8dbe1f6ec8e7abed2662b2066e3d76848531d806de304c7ed301f22f4233"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "863f8dbe1f6ec8e7abed2662b2066e3d76848531d806de304c7ed301f22f4233",
+    "role": "software_reviewer",
+    "session_id": "20260912T231150Z-fresh-lm-core-software-referee-5cf5d1cd"
+  },
+  "schema_version": 2,
+  "target_sha256": "8f105132acaaa8e7fbf522a058392c2690ead555e4c18f584246c50b0a3729ec",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-7426ccd7df13bcdecda3165cde0d7519",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8d7e32edb1b96c0dc9ba18926f97b408a49d990efba9e7b2946edf5ce087dd72"
+}
