@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T23:40:59.639516Z",
+  "branch": "codex/register-0f25a1c4-f94876ad",
+  "commit": "256e51257e394a2dfff4f1f76715ef0d16ea93af",
+  "content_sha256": "a2033d238111fdb2dedc076273508967dce083e93cabadab52f1f760f16a68eb",
+  "id": "20260912T234059Z-LM-CORE-RIG-handoff-a2033d238111",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-7ce605cc146270ea9ea7d0c50f25a1c4"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T234052Z-codex-retention-sensitivity-v12-author-14503120",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH06_FULL_RIG_ENGINEERING_AND_PINNED_PROVISIONING_001 (lmw2-7ce605cc146270ea9ea7d0c50f25a1c4).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
