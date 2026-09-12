@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "display_id": "SH06_SAME_BYTE_REFERENCE_TRANSLATION_001",
+  "experiment_type": "formal",
+  "question": "Does the unchanged Python SH06 runtime agree exactly with the actual Lean executable references on all 399 frozen deterministic request rows, including intermediate states and all sixteen control fields?",
+  "question_key": "FORMAL:SH06:SAME_BYTE_REFERENCE_TRANSLATION:V1",
+  "protocol_evidence_id": "SH06_SAME_BYTE_REFERENCE_TRANSLATION_V1",
+  "claim": {
+    "claim_id": "sh06-finite-same-byte-reference-translation-qualification",
+    "max_rung": 0,
+    "statement": "Credit-false finite implementation qualification only. Require all twelve accepted source postimages from donor750f9428540cda8efec0bdfb84f71cdab3e05c88 already present at clean main before this command; no source transplantation. Execute test_translation once through the accepted exact-byte qualification transaction, against base261717a6cf4a3415c01e813817515cca727281ed in already_activated mode. Require absent owner products before one focused build of the two unchanged owners and their unchanged main import closure (13 currently uncached main modules), then run the actual Lean oracle once and compare its complete ordered 399-row trace with Python consuming the same 19 tape files and request bytes. Enforce source/tool pins, fresh owner-product hashes before/after, import order, finite default-field checks, input/output custody and the frozen protocol limits. The nine comparator and three parser methods are inherited only from the accepted dependency, not rerun. One new Candidate, independent native SOFTWARE Review and distinct Decision may accept only this finite comparison and its bounded operational evidence. This is substantive verification, not source activation or a receipt-only sequel. No universal language equivalence, arbitrary Control-state reachability theorem, PRNG/sensor/float correctness, hostile-process or epoch confinement, crash atomicity, useful-learning/model/transformer result, scientific or registry/theorem/rung/capability credit, SH01-05 native acceptance, SH06 scientific closure, publication/recovery or control-plane/publisher/fence/certificate change is granted. No model operation, old proof-driver invocation, source repair, automatic retry, corpus substitution, budget expansion or whole-branch merge. Failure remains preserved failure and stops the run."
+  },
+  "command": {
+    "command_id": "QUALIFY_SH06_SAME_BYTE_REFERENCE_TRANSLATION_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nroot=Path('.').resolve()\npaths=[\"Foundation/Rung0_Substrate/ExecutableAssociationController.lean\",\"Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean\",\"experiments/lm_core/substrate_hybrid/sh06/port.py\",\"experiments/lm_core/substrate_hybrid/sh06/runtime.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean\",\"experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md\",\"experiments/lm_core/substrate_hybrid/sh06_translation/cases.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/compare.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py\"]\nfor path in paths:\n    assert q.blob_identity(root,'HEAD',path)==q.blob_identity(root,'750f9428540cda8efec0bdfb84f71cdab3e05c88',path), 'formal source must already be on clean main: '+path\nresult=q.qualify(root=root,base='261717a6cf4a3415c01e813817515cca727281ed',donor='750f9428540cda8efec0bdfb84f71cdab3e05c88',paths=paths,tests=['experiments.lm_core.substrate_hybrid.sh06_translation.test_translation'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06','experiments/lm_core/substrate_hybrid/sh06_translation'])\nassert result['mode']=='already_activated'\nsys.stdout.buffer.write(q.stable_json(result))"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-e92535db0670261129433e41e19caecc",
+      "work_spec_sha256": "818b7601262b8e9f9b963e24823d7cdb75f81cf2b0a088b0968ad06bd23e7fb2",
+      "decision_sha256": "832f6fc4b62dba7d406a808cd1bcaff6db76349528c05d09814f120b9ef7835f"
+    }
+  ],
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0041",
+      "hypothesis_definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "read_paths": [
+    "Foundation",
+    "Foundation/Rung0_Substrate/ExecutableAssociationController.lean",
+    "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/hypotheses/LMHYP-0041.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/substrate_hybrid/sh06/port.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/cases.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/compare.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-e92535db0670261129433e41e19caecc"
+  ],
+  "write_paths": [],
+  "scheduling": {
+    "priority": "P1",
+    "resource_class": "formalization",
+    "concurrency_group": "foundation-lean-sh06-translation",
+    "conflicts_with": []
+  }
+}
