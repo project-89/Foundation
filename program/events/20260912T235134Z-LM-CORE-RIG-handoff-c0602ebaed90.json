@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T23:51:34.685456Z",
+  "branch": "codex/run-0f25a1c4-20260912t234326z-3a48bd24",
+  "commit": "86a40039b4a21e3b22999b04fe41da3bacd9649e",
+  "content_sha256": "c0602ebaed90dc5e1b5b24ef5e81aeca809e5476b1eb540e72253c226b18dbd2",
+  "id": "20260912T235134Z-LM-CORE-RIG-handoff-c0602ebaed90",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator disposes failed Work. Any explicit corrected invocation must preserve original absolute2026-09-13T00:38:26Z deadline and all tests/seed/model/metric rules; no automatic retry."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T234910Z-fresh-lm-core-software-referee-9d4ce58b",
+    "status": "complete",
+    "summary": "Published FATAL80f7bba62ae8e97734aad9bd5d655f9d1d38a86cfa285de6cab3945a6c8e150a for actual failed full-rig qualification; terminal-kind defect observed, no provisioning/model/science. Preserved source and raw failure.",
+    "validation": [
+      "Read-only authenticated Candidate/donor/receipts/streams and inspected downstream source; no tests or model/learner runs. One-line correction recommendation is prospective, not execution authority."
+    ]
+  },
+  "schema_version": 1
+}
