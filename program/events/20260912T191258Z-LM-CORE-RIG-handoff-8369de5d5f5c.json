@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-12T19:12:58.055351Z",
+  "branch": "codex/sh06-runtime-bridge-20260910",
+  "commit": "ff2486fc32327aec2f7ada30dda07fc26b56b954",
+  "content_sha256": "8369de5d5f5cef8f2053666a95d0799fe703072abcf6186d52a072002f396514",
+  "id": "20260912T191258Z-LM-CORE-RIG-handoff-8369de5d5f5c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Determine native bounded correction admission and one-recheck authorization; preserve failed formal lineage."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260912T191156Z-codex-retention-builder-v1-4-9141de5e",
+    "status": "complete",
+    "summary": "Authored only the two user-authorized Oracle elaboration repairs at ff2486fc; no compilation or recheck executed.",
+    "validation": [
+      "git diff --check passed; exact one-file two-hunk delta; Oracle SHA256 ab0e981da03a4e0b3e2b5a3a6b378fb57e98c98438f078ab00e9b123fdeb5032."
+    ]
+  },
+  "schema_version": 1
+}
