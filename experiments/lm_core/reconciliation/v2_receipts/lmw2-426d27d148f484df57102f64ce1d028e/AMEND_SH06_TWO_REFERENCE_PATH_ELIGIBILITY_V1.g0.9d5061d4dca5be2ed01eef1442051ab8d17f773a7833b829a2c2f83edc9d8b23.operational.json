@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,json,os,pathlib\np=pathlib.Path('program/packets/LM-CORE-RIG.json')\nraw=p.read_bytes()\nassert len(raw)==11347 and hashlib.sha256(raw).hexdigest()=='4784bcd3ec025c075a70978f40945ede2c5d29221b30aced53237c8bcd0e9c8b'\nstable=lambda x:(json.dumps(x,indent=2,sort_keys=True,ensure_ascii=False)+'\\n').encode()\nd=json.loads(raw)\nassert stable(d)==raw and 'role_write_scope' not in d\nbefore=list(d['write_scope'])\nadded=['Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean','Foundation/Rung0_Substrate/ExecutableAssociationController.lean']\nassert len(before)==len(set(before))==115 and not set(added).intersection(before)\nother={k:v for k,v in d.items() if k!='write_scope'}\nd['write_scope']=before+added\nout=stable(d)\nneedle=b'    \"Foundation/Rung0_Substrate/SquareChainLearningLiveness.lean\"\\n  ]\\n}\\n'\nreplacement=b'    \"Foundation/Rung0_Substrate/SquareChainLearningLiveness.lean\",\\n    \"Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean\",\\n    \"Foundation/Rung0_Substrate/ExecutableAssociationController.lean\"\\n  ]\\n}\\n'\nassert raw.count(needle)==1 and out==raw.replace(needle,replacement)\nassert len(out)==11485 and hashlib.sha256(out).hexdigest()=='57553d12c1c8906fac57d559a74b5a0df4de3f72e7e8ef29802bb07cc2059752'\nt=p.with_name(p.name+'.sh06-two-reference-scope.tmp')\nfd=os.open(t,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nwith os.fdopen(fd,'wb') as stream:\n    stream.write(out);stream.flush();os.fsync(stream.fileno())\nos.replace(t,p)\npost=p.read_bytes();z=json.loads(post)\nassert post==out and {k:v for k,v in z.items() if k!='write_scope'}==other\nassert z['write_scope']==before+added and len(set(z['write_scope']))==117\nprint(json.dumps({'passed':True,'credit':False,'added_paths':added,'packet_sha256':hashlib.sha256(post).hexdigest(),'scope':'future path eligibility only; no reference source, compiler execution, translation or science accepted'},sort_keys=True))\n"
+  ],
+  "authority_commit": "3f435c84469e18c660f7e4447ee5deb2f486d336",
+  "authority_tree": "c275438194ad28166dc01efa910f1f0734efb303",
+  "command_id": "AMEND_SH06_TWO_REFERENCE_PATH_ELIGIBILITY_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "b2f10d62a9b44dd96b62d0680135697a7cb526909df6b3b2c6879e692ee22885",
+    "role": "producer",
+    "session_id": "20260912T180624Z-codex-retention-builder-v1-4-6b138860"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 381,
+    "sha256": "53e1c3c0f30018f2138985064b6089782ab0c5f8619e1437df501876d2cc4892"
+  },
+  "work_id": "lmw2-426d27d148f484df57102f64ce1d028e",
+  "work_spec_sha256": "9d5061d4dca5be2ed01eef1442051ab8d17f773a7833b829a2c2f83edc9d8b23"
+}
