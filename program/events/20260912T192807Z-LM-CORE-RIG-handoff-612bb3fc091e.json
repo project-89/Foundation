@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-12T19:28:07.826810Z",
+  "branch": "codex/run-e0a035ea-20260912t192046z-100cdd03",
+  "commit": "3a710100e15509e65b8cf1e071c6b156463c8792",
+  "content_sha256": "612bb3fc091e5149229131d25e296fa2f5426c1b251543a3a0db7d888cc9e79b",
+  "id": "20260912T192807Z-LM-CORE-RIG-handoff-612bb3fc091e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator may place this clean accepted source/evidence/Decision/handoff lineage; only afterward freeze the separately authorized single formal recheck, preserving the failed attempt and all existing limits."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260912T192448Z-fresh-lm-core-evidence-adjudicator-7a57d89a",
+    "status": "complete",
+    "summary": "Published native COMPLETE Decision e3d22889a706bc1c09f65eef7fc3d9ee2bf8c635fd6033ad52827d4d5a0da77b for exact Oracle two-site source admission and protected placement only; static receipt and source-only Review authenticated. Compilation and translation remain unverified; prior failed formal Work unchanged; one future corrected formal attempt/review budget unchanged. No source edit, compiler, retry or main movement.",
+    "validation": [
+      "Native affected-closure object check PASS after committed Decision; saved raw receipt/stdout/stderr and Candidate/Review authenticated; no execution replay."
+    ]
+  },
+  "schema_version": 1
+}
