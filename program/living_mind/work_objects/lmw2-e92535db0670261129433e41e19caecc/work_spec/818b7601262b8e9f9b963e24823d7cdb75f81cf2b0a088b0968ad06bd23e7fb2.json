@@ -1,0 +1,123 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "e92535db0670261129433e41e19caecc1510a1b5f0ca713a643f452b082511dc",
+    "role": "author",
+    "session_id": "20260912T183119Z-codex-retention-sensitivity-v12-author-2ddb75dc"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "sh06-same-byte-instrument-source-qualification-and-protected-integration",
+      "max_rung": 0,
+      "statement": "Credit-false exact-byte engineering qualification and protected integration of only the 12 listed postimages from donor 750f9428540cda8efec0bdfb84f71cdab3e05c88 against base 261717a6cf4a3415c01e813817515cca727281ed. Run exactly the comparator and parser modules once (12 unittest methods). One Candidate, independent native SOFTWARE Review and distinct COMPLETE Decision may jointly qualify those tests and permit integration of this precise source projection. The Lean owners, oracle and full translation harness are explicitly UNVERIFIED IN THIS QUALIFICATION; closed historical proof evidence is neither rerun nor upgraded. No Lean compiler, fixture generator, candidate learner trace, same-byte comparison, model operation, science, publication, SH01-05 native acceptance, registry/theorem/rung/capability credit, authority-kernel or publisher/fence/certificate change is granted. No whole author-branch merge or receipt-only activation sequel. The documented formal-source-on-clean-main precondition is preserved: substantive formal comparison requires a separate frozen native Work after this source admission, and its acceptance cannot be inferred from these instrument tests."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "sh06-same-byte-instrument-source",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "34046de317a7e929f080f777fc4b41227b1b0b31db12d5a354560586ff6f493a",
+      "work_id": "lmw2-426d27d148f484df57102f64ce1d028e",
+      "work_spec_sha256": "9d5061d4dca5be2ed01eef1442051ab8d17f773a7833b829a2c2f83edc9d8b23"
+    },
+    {
+      "decision_sha256": "5a71003be695afba95346d9fc0dee5517fcbc706ead64692c39be3d7efa28787",
+      "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "work_spec_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8"
+    }
+  ],
+  "display_id": "SH06_SAME_BYTE_INSTRUMENT_SOURCE_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.'),base='261717a6cf4a3415c01e813817515cca727281ed',donor='750f9428540cda8efec0bdfb84f71cdab3e05c88',paths=[\"Foundation/Rung0_Substrate/ExecutableAssociationController.lean\",\"Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean\",\"experiments/lm_core/substrate_hybrid/sh06/port.py\",\"experiments/lm_core/substrate_hybrid/sh06/runtime.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean\",\"experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md\",\"experiments/lm_core/substrate_hybrid/sh06_translation/cases.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/compare.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py\"],tests=[\"experiments.lm_core.substrate_hybrid.sh06_translation.test_instrument\",\"experiments.lm_core.substrate_hybrid.sh06_translation.test_parser\"],cache_roots=[\"experiments/lm_core/command_center\",\"experiments/lm_core/substrate_hybrid/sh06\",\"experiments/lm_core/substrate_hybrid/sh06_translation\"])\nsys.stdout.buffer.write(q.stable_json(result))"
+      ],
+      "command_id": "QUALIFY_INTEGRATE_SH06_SAME_BYTE_INSTRUMENT_SOURCE_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "818b7601262b8e9f9b963e24823d7cdb75f81cf2b0a088b0968ad06bd23e7fb2",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "261717a6cf4a3415c01e813817515cca727281ed",
+  "prepublication_tree": "c82c696da82e273d347734fcbab5b13f3bddf381",
+  "question": {
+    "protocol_evidence_id": "SH06_SAME_BYTE_INSTRUMENT_SOURCE_V1",
+    "question_key": "ENGINEERING:SH06:SAME_BYTE_INSTRUMENT_SOURCE:V1",
+    "statement": "Do the exact SH06 same-byte instrument source postimages pass the focused comparator and parser rejection tests and preserve their explicit unverified Lean/translation boundary?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0041.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e92535db0670261129433e41e19caecc",
+      "experiments/lm_core/research_manifests/lmw2-e92535db0670261129433e41e19caecc.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-426d27d148f484df57102f64ce1d028e",
+      "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+    ],
+    "write_paths": [
+      "Foundation/Rung0_Substrate/ExecutableAssociationController.lean",
+      "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e92535db0670261129433e41e19caecc",
+      "experiments/lm_core/substrate_hybrid/sh06/port.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/cases.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/compare.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py"
+    ]
+  },
+  "work_id": "lmw2-e92535db0670261129433e41e19caecc"
+}
