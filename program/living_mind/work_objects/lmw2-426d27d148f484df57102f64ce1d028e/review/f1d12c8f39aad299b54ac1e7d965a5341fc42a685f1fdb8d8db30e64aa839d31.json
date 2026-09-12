@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_PACKET_APERTURE",
+      "description": "Verified only two exact appended paths, 115-entry prefix, all other fields and Candidate delta.",
+      "evidence_sha256": "c692c6ced0bd31a3713ddafe0cd46284428f214466af0ad378b0ac1ff7f384a6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ROLE_LIFECYCLE_ESCALATION",
+      "description": "Assignments, stage, claims and role boundaries unchanged; eligibility is not source acceptance.",
+      "evidence_sha256": "c692c6ced0bd31a3713ddafe0cd46284428f214466af0ad378b0ac1ff7f384a6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "WRONG_CANDIDATE_RECEIPT",
+      "description": "Rehashed native objects, parent/tree/inventory, command/environment, focused receipt and actual raw streams without rerun.",
+      "evidence_sha256": "c692c6ced0bd31a3713ddafe0cd46284428f214466af0ad378b0ac1ff7f384a6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMPILER_SCIENTIFIC_SCOPE",
+      "description": "No source/compiler/science change or permission; future translation requires separate frozen Work.",
+      "evidence_sha256": "c692c6ced0bd31a3713ddafe0cd46284428f214466af0ad378b0ac1ff7f384a6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CRASH_RESOURCE_LIMITATIONS",
+      "description": "No directory fsync or resource-cap/floor-value attestation claimed; interruption evidence and outer-control reliance retained.",
+      "evidence_sha256": "c692c6ced0bd31a3713ddafe0cd46284428f214466af0ad378b0ac1ff7f384a6",
+      "outcome": "not_applicable"
+    }
+  ],
+  "display_id": "SH06_TWO_REFERENCE_PATH_ELIGIBILITY_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T180624Z-codex-retention-builder-v1-4-6b138860"
+  },
+  "object_sha256": "f1d12c8f39aad299b54ac1e7d965a5341fc42a685f1fdb8d8db30e64aa839d31",
+  "object_type": "review",
+  "prepublication_commit": "352f0b1becb7f8b6d6681dfbf393a26c922565ee",
+  "prepublication_tree": "8d239e44e5562bcb2313297e9e34beb283b57e43",
+  "punches": [],
+  "report": {
+    "bytes": 6080,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-426d27d148f484df57102f64ce1d028e/SH06_TWO_REFERENCE_APERTURE_SOFTWARE_REVIEW_2026-09-12.md",
+    "sha256": "c692c6ced0bd31a3713ddafe0cd46284428f214466af0ad378b0ac1ff7f384a6"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "c692c6ced0bd31a3713ddafe0cd46284428f214466af0ad378b0ac1ff7f384a6",
+    "role": "software_reviewer",
+    "session_id": "20260912T180759Z-fresh-lm-core-software-referee-88ed7509"
+  },
+  "schema_version": 2,
+  "target_sha256": "c0d4c840e26f18093a1bbf00c3915ec6caaba695ebdc4499856d6eb0fcaa197a",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-426d27d148f484df57102f64ce1d028e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "9d5061d4dca5be2ed01eef1442051ab8d17f773a7833b829a2c2f83edc9d8b23"
+}
