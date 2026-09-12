@@ -39,7 +39,8 @@ def defaultFields (c : Control) : Bool :=
   c.step.val == 0 && c.polynomial.val == 0 && c.minusTotal.val == 16384 &&
   c.plusTotal.val == 16384 && c.contrastNumerator.val == 32768 && c.proposal.val == 65536
 
-theorem embed_default_fields (c : ActiveControl) : defaultFields (embed c) = true := rfl
+theorem embed_default_fields (c : ActiveControl) : defaultFields (embed c) = true := by
+  norm_num [defaultFields, embed]
 
 structure Request where
   id : String
@@ -138,8 +139,10 @@ def step (s : C.Runtime) (r : Request) (tapes : Array ByteArray) : IO (C.Runtime
     if C.busy s then return (s, Json.null)
     match C.sense sample with
     | none => return (s, Json.null)
-    | some cell => return (compact {s with memory := E.guardedTrain s.memory cell false
-        (E.alignment r.observed false) (trainingWords tape)}, Json.null)
+    | some cell =>
+      let next := E.guardedTrain s.memory cell false
+        (E.alignment r.observed false) (trainingWords tape)
+      return (compact {s with memory := next}, Json.null)
   | "query" =>
     let sample ← bounded r.sample 131073
     let tape ← getTape tapes r.tape 18
