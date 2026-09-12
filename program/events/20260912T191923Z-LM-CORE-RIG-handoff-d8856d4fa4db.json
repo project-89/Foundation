@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T19:19:23.016556Z",
+  "branch": "codex/sh06-runtime-bridge-20260910",
+  "commit": "a45a480d31a862e7ae234e91262a1fe72ecb0898",
+  "content_sha256": "d8856d4fa4dbe32ce14b1eb33ea8ea0d50a1faefd309f66f07293895419b71a2",
+  "id": "20260912T191923Z-LM-CORE-RIG-handoff-d8856d4fa4db",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Finish corrected native source registration and single admission run; preserve both pre-execution registration incidents."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T191844Z-codex-retention-sensitivity-v12-author-a3112319",
+    "status": "complete",
+    "summary": "Assigned unique display ID to replacement of withdrawn, never-run scheduling-invalid source registration.",
+    "validation": [
+      "Only scheduling label and registration display identity changed since source audit; Oracle and exact command unchanged. No compiler or translation run."
+    ]
+  },
+  "schema_version": 1
+}
