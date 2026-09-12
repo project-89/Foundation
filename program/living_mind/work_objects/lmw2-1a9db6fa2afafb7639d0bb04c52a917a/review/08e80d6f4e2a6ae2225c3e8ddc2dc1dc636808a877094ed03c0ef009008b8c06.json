@@ -1,0 +1,72 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_EXECUTION_CUSTODY",
+      "description": "Rehashed Candidate/WorkSpec/receipts/streams,15 donor source postimages and all saved result artifacts.",
+      "evidence_sha256": "afa515333ce69cabb9ea29ffb1cc26908859bfba44424e060119969247f484e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "WRONG_REFERENCE_OR_IMPORT",
+      "description": "Fresh owner absence/build plus unchanged postoracle product hashes and exclusive owner import hits checked; compiled unchanged refinement statements.",
+      "evidence_sha256": "afa515333ce69cabb9ea29ffb1cc26908859bfba44424e060119969247f484e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARTIAL_OR_TYPE_LOSS_COMPARISON",
+      "description": "Independently compared every ordered saved row type-sensitively, including16control fields/nonzero defaults and exact request identities.",
+      "evidence_sha256": "afa515333ce69cabb9ea29ffb1cc26908859bfba44424e060119969247f484e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SAME_BYTES_AND_ADDRESSING",
+      "description": "Input hashes, full tape dimensions and every mixed branch/trial/step word verified without regeneration or learner replay.",
+      "evidence_sha256": "afa515333ce69cabb9ea29ffb1cc26908859bfba44424e060119969247f484e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FINITE_TO_SCIENTIFIC_PROMOTION",
+      "description": "399-row parity does not prove all-input equivalence, arbitrary controls, model learning, stage acceptance or scientific closure.",
+      "evidence_sha256": "afa515333ce69cabb9ea29ffb1cc26908859bfba44424e060119969247f484e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PERFORMANCE_HOST_HISTORY_LIMITS",
+      "description": "No benchmark factor, original-host EPERM diagnosis or hostile OS guarantee; both old failures and main-divergence boundary preserved.",
+      "evidence_sha256": "afa515333ce69cabb9ea29ffb1cc26908859bfba44424e060119969247f484e8",
+      "outcome": "not_applicable"
+    }
+  ],
+  "display_id": "SH06_SAME_BYTE_TRANSLATION_EXECUTION_V2_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T222400Z-codex-retention-builder-v1-4-a94d9b48"
+  },
+  "object_sha256": "08e80d6f4e2a6ae2225c3e8ddc2dc1dc636808a877094ed03c0ef009008b8c06",
+  "object_type": "review",
+  "prepublication_commit": "4512d12b103c95bb68d7990f52fe4c16be46cf50",
+  "prepublication_tree": "f0b7b15faa025f13e28315f2d5a4ba38e6a7ba09",
+  "punches": [],
+  "report": {
+    "bytes": 8723,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1a9db6fa2afafb7639d0bb04c52a917a/FULL_TRANSLATION_V2_SOFTWARE_REVIEW_2026-09-12.md",
+    "sha256": "afa515333ce69cabb9ea29ffb1cc26908859bfba44424e060119969247f484e8"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "afa515333ce69cabb9ea29ffb1cc26908859bfba44424e060119969247f484e8",
+    "role": "software_reviewer",
+    "session_id": "20260912T223553Z-fresh-lm-core-software-referee-0c2eaec7"
+  },
+  "schema_version": 2,
+  "target_sha256": "d7c08a315349507db7bfca9f05ad19e8e0d93bcf7fa247dbacea89725b2c34e8",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4a334a9d6067e063a6373eab705397e17334432522802256498a283c20d196ec"
+}
