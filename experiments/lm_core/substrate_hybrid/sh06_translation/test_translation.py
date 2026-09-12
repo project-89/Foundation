@@ -8,7 +8,6 @@ import json
 import os
 from pathlib import Path
 import pwd
-import signal
 import subprocess
 import sys
 import tempfile
@@ -17,6 +16,7 @@ import unittest
 
 from experiments.lm_core.substrate_hybrid.sh06 import runtime as R
 from experiments.lm_core.substrate_hybrid.sh06_translation import cases, compare as C
+from experiments.lm_core.substrate_hybrid.sh06_translation.process_control import stop_group
 
 SOURCE = "experiments/lm_core/substrate_hybrid/sh06_translation"
 OWNERS = ("Foundation.Rung0_Substrate.ExecutableAssociationKernel",
@@ -24,7 +24,7 @@ OWNERS = ("Foundation.Rung0_Substrate.ExecutableAssociationKernel",
 TOOLCHAIN = "leanprover--lean4---v4.31.0-rc1"
 PINS = {
     "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean":
-        "57b928fdf7b8aa691bab67a4447b659ccdc0e5376ca0496676c7853ad22a5c6b",
+        "1abde027b38ed292d3428e92130b893e500c343713ce74950938adea901bc7a7",
     "Foundation/Rung0_Substrate/ExecutableAssociationController.lean":
         "6249a05570c3564bb97a29cb89ed4022a7b16361931fcd4087dddb8acaba9085",
     "experiments/lm_core/substrate_hybrid/sh06/runtime.py":
@@ -62,29 +62,14 @@ def owner_products(root):
     return sorted(products)
 
 
-def stop_group(process):
-    """Kill and await this child's process group, not just its leader."""
-    until = time.monotonic() + 10
-    try:
-        os.killpg(process.pid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
-    process.wait(timeout=10)
-    while True:
-        try:
-            os.killpg(process.pid, 0)
-        except ProcessLookupError:
-            return
-        if time.monotonic() >= until:
-            raise RuntimeError("child group did not quiesce; logs remain unsealed")
-        time.sleep(0.05)
-
-
 def child(argv, root, output, label, environment, deadline, timeout):
     """Bound children and preserve all outputs, including failures and timeouts."""
     paths = [output / (label + suffix) for suffix in (".stdout", ".stderr")]
     began = time.monotonic()
     stop = None
+    monitor_error = None
+    cleanup_error = None
+    code = None
     with paths[0].open("xb") as stdout, paths[1].open("xb") as stderr:
         process = subprocess.Popen(argv, cwd=root, env=environment, stdout=stdout,
                                    stderr=stderr, start_new_session=True)
@@ -95,22 +80,37 @@ def child(argv, root, output, label, environment, deadline, timeout):
                 if any(path.stat().st_size > 8 * 1024**2 for path in paths):
                     stop = "output_limit"
                 if stop:
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
                     break
                 time.sleep(0.05)
-            code = process.wait(timeout=10)
-        finally:
-            # Trusted commands do not escape the group; this is not OS confinement.
-            stop_group(process)
+        except BaseException as error:
+            monitor_error = error
+        try:
+            # One termination path; normal leader exit does not imply that
+            # descendants are absent. EPERM cannot license stream sealing.
+            code = stop_group(process)
+        except BaseException as error:
+            cleanup_error = error
+    if cleanup_error is not None:
+        # Preserve the original stop observation without falsely sealing logs
+        # that may still have a writer. This metadata is not a child receipt.
+        save(output / (label + ".unsealed.json"), C.stable({
+            "status": "cleanup_failed", "streams_sealed": False,
+            "argv": argv, "pid": process.pid, "exit_observed": process.returncode,
+            "stop_observed": stop, "seconds_observed": time.monotonic() - began,
+            "monitor_error": None if monitor_error is None else repr(monitor_error),
+            "cleanup_error": repr(cleanup_error),
+        }))
+        raise cleanup_error
     for path in paths:
         path.chmod(0o444)
     record = {"argv": argv, "exit": code, "stop": stop,
               "seconds": time.monotonic() - began, "streams": inventory(paths)}
+    if monitor_error is not None:
+        record["monitor_error"] = repr(monitor_error)
     save(output / (label + ".json"), C.stable(record))
     print(C.stable({"child": record}).decode(), end="", flush=True)
+    if monitor_error is not None:
+        raise monitor_error
     if code != 0 or stop or any(path.stat().st_size > 8 * 1024**2 for path in paths):
         raise RuntimeError(f"{label} failed; preserved logs at {output}")
     return paths[0].read_bytes()

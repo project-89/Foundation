@@ -38,7 +38,11 @@ def trainingArgument (k : ℤ) (c y plus : Bool) : ℤ :=
 
 def trainingObservations (k : ℤ) (c y plus : Bool)
     (words : Fin 16384 → Fin 6 → Innovation) : Observations :=
-  fun j => alignment c (endpoint (trainingArgument k c y plus) (words j))
+  -- The branch argument is constant across all trials. Share its exact cutoff;
+  -- the refinement below still checks against the original unshared sampler.
+  let threshold := cutoff (trainingArgument k c y plus)
+  fun j => alignment c ((List.ofFn (words j)).foldl
+    (fun s w => if w.1 then s else decide ((w.2.val : ℤ) < threshold)) true)
 
 def total (o : Observations) : ℤ := ∑ j, signZ (o j)
 
