@@ -1,0 +1,81 @@
+{
+  "causal_inputs": [
+    "882447fcfce4bd5a769663f6a3be46675d0fa1f35d9b1d0a03bf43fab576f67c",
+    "c28ed7f2bde15713d5cb816953a73f8a5c1d68232810a27af2aa39254d2a8f90",
+    "e94d34909e3b71f34bc2278254ce7cb9802e035e57e6a0ae61d5d2017c35efe4"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "sh06-finite-same-byte-reference-translation-qualification",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-598458ccf5edb0fa5b122c1d189f6949",
+          "experiments/lm_core/research_manifests/lmw2-598458ccf5edb0fa5b122c1d189f6949.json",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py",
+          "program/living_mind/work_objects/lmw2-5d32418b9c233413cc24e274e0a035ea",
+          "program/living_mind/work_objects/lmw2-e92535db0670261129433e41e19caecc"
+        ],
+        "write_paths": []
+      },
+      "statement": "Deny finite same-byte translation qualification for the sole corrected run 20260912T193247Z-189f6949-qualify-sh06-same-byte-r-d05e3db5. Candidate e94d34909e3b71f34bc2278254ce7cb9802e035e57e6a0ae61d5d2017c35efe4 adds only the failed focused receipt; source unchanged. Raw receipt 3e8ae6ef6899c89388e7218142afdfed34dde18d05ff4b9ab6fadbca6f9cd3ff records exit1,838.296628 seconds. Native FATAL Review 882447fcfce4bd5a769663f6a3be46675d0fa1f35d9b1d0a03bf43fab576f67c is applicable. Owner/dependency build passed164.515148 seconds and corrected oracle reached runtime JSON emission, but only341 newline-terminated rows and a truncated tail were saved. Observed terminal error is PermissionError EPERM in stop_group SIGKILL; no sealed oracle child exit/stop/quiescence receipt, postoracle checks, complete399-row trace, Python output or comparison result exists. The600-second oracle cap is inferred from frozen code and elapsed764.650-second test time, not an observed sealed timeout. Precise permission/performance cause and mathematical agreement are unestablished. Preserve partial mode0644 logs unchanged; no resealing or partial-result promotion. Preserve initial failed Work lmw2-070c162f8e1f1beccb53c98f9e4ae7bc, its FATAL081e94bfdd573f51bc0833ec584b62a77bf1fb8ae32c9d39bbc6f94197b0365b, BLOCKED7a4d0ab7515c25027065af9dd3a983fb77122f1724e7bb20f9db5aba82367f05 and closed tip2019710b7e04d4469581e58dd692d317e5008740 alongside this corrected failure. No correction/supersession edge or integration grant. User-authorized corrected execution and corrected software Review are spent; a new Work ID does not reset the cross-work budget. Grant no further execution, retry, source/harness/performance repair, budget increase, corpus change, chmod/resealing, cleanup or main source/evidence placement. Further work requires new user authority, not supplied by this Decision. This denial is not a mathematical refutation. Grant no scientific result/closure, SH01-05 acceptance, SH06 closure, useful-learning/model/transformer result, registry/theorem/rung/capability credit, process-confinement assurance, old proof retry, publication/recovery, authority-kernel or activation/publication-fence mutation."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "bce3ad69707a912a6cc653d76a9527e06adb2634fd1abc490d4c24ec57c545f2",
+    "role": "decision_maker",
+    "session_id": "20260912T195151Z-fresh-lm-core-evidence-adjudicator-2183d6a8"
+  },
+  "display_id": "SH06_SAME_BYTE_TRANSLATION_CORRECTED_RECHECK_001",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260912T193100Z-codex-retention-sensitivity-v12-author-314db84b",
+      "20260912T193344Z-codex-retention-builder-v1-4-3879a8c8",
+      "20260912T194853Z-fresh-lm-core-software-referee-e8af9a33"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-598458ccf5edb0fa5b122c1d189f6949",
+      "experiments/lm_core/research_manifests/lmw2-598458ccf5edb0fa5b122c1d189f6949.json",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py",
+      "program/living_mind/work_objects/lmw2-5d32418b9c233413cc24e274e0a035ea",
+      "program/living_mind/work_objects/lmw2-e92535db0670261129433e41e19caecc"
+    ],
+    "write_paths": []
+  },
+  "object_sha256": "eb09bb80bea495a6b8564eebb54f23d5c8f3a8f1c5e49c13ef7625ad0d12d27c",
+  "object_type": "decision",
+  "prepublication_commit": "87c3e7fc710a30a313667ec1393ad7faddaad2e2",
+  "prepublication_tree": "2d7fbf59e264d854c5bcf548d09c68f84c2aa019",
+  "report": {
+    "bytes": 6141,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-598458ccf5edb0fa5b122c1d189f6949/CORRECTED_TRANSLATION_BLOCKED_DECISION_2026-09-12.md",
+    "sha256": "bce3ad69707a912a6cc653d76a9527e06adb2634fd1abc490d4c24ec57c545f2"
+  },
+  "review_sha256s": [
+    "882447fcfce4bd5a769663f6a3be46675d0fa1f35d9b1d0a03bf43fab576f67c"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-598458ccf5edb0fa5b122c1d189f6949",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c28ed7f2bde15713d5cb816953a73f8a5c1d68232810a27af2aa39254d2a8f90"
+}
