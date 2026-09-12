@@ -1,0 +1,271 @@
+{
+  "schema": "sh06-scientific-preregistration-v1",
+  "protocol_id": "SH06_FROZEN_TRANSFORMER_HYBRID_V1",
+  "status": "author_candidate_requires_native_reviews_and_exact_source_binding",
+  "question": "On the fixed finite held-out corpus, does the same SH05 learner causally alter and improve a frozen transformer's later routing after acquisition, current-memory restart and selective revision?",
+  "model": {
+    "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "lock": "model_lock.json",
+    "candidate_count": 1,
+    "prompt_count": 1,
+    "selection_budget": 0,
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 1,
+    "online_weight_updates": 0,
+    "gradients": false,
+    "persistent_prompt_cache": false,
+    "persistent_kv_cache": false,
+    "score_rule": "sum full continuation log likelihood for independently encoded ' LEFT' and ' RIGHT'; RIGHT iff its score is strictly larger"
+  },
+  "task": {
+    "worlds": [
+      [
+        false,
+        false
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        false
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "replicates_per_world": 8,
+    "lineages": 32,
+    "training_samples": [
+      32768,
+      98304
+    ],
+    "held_out_displacements": [
+      -1024,
+      1024,
+      -2048,
+      2048
+    ],
+    "held_out_points": 8,
+    "encoding": "sample=65536*(1+measured sine), integer-valued; centers correspond to sine -1/2 and +1/2. Held-out integer displacements are measured-sine perturbations, NOT exact Lean phase-jitter points or a calibrated physical sensor. Strict threshold classes and all other runtime operations retain the validated port.",
+    "observation_noise": 0,
+    "selection_split": "none; every arm has zero selection, all declared lineages are the frozen evaluation corpus; engineering fixtures must be disjoint and are not scored here",
+    "generalization_scope": "new innovation words and held-out measured-sine offsets for the same two exposed public relations, not new semantic classes or unseen independent labels"
+  },
+  "innovation_law": {
+    "algorithm": "SHAKE256",
+    "domain": "SH06_FROZEN_TRANSFORMER_HYBRID_V1|evaluation-v1",
+    "seed_fields": [
+      "world_index",
+      "replicate_index",
+      "purpose",
+      "ordinal"
+    ],
+    "serialization": "ASCII exactly domain+'|'+str(world_index)+'|'+str(replicate_index)+'|'+purpose+'|'+str(ordinal), integers base10 without leading zeros. Frozen inputs.py is mandatory source-sealed before launch.",
+    "tape_mapping": "Take 3*N SHAKE256 output bytes; mask each byte at offset0mod3 by1, preserve the other2bytes as a little-endian unsigned16bit word. N=98304*2 per training tape; N=6 per read.",
+    "training_tape_bytes": 589824,
+    "read_tape_bytes": 18,
+    "common_random_numbers": "All arms in a lineage receive the same actual training/read tapes for corresponding calls. Scored read tapes are reused at all14boundaries so retention comparisons hold query noise fixed. Detection and trajectory words use distinct purpose domains.",
+    "interpretation": "Deterministic pseudorandom replay, not a proof of the Lean independent-word product law. No crypto/PRNG correctness or population sampling theorem is claimed.",
+    "addresses": {
+      "training": "purpose training; ordinals0,1,2 acquisitions,3..10 revision ticks. Same bytes across all8 independent learner/control arms.",
+      "heldout": "purpose heldout; ordinal point_index0..7, points ordered cell0 with offsets[-1024,1024,-2048,2048], then cell1 same offsets; identical bytes at every boundary.",
+      "detection": "purpose detection ordinal0; one actual pre-observation prediction at center32768, shared words across arms.",
+      "scramble": "purpose scramble ordinal0; first SHAKE output byte's bit0 is surrogateA, bit1 is surrogateB. Same surrogate observations throughout; complement surrogateA at boundary5. All32 lineages included even if surrogate agrees with actual world.",
+      "trajectory": "purpose trajectory; ordinal=16*horizon_index+8*start+step, horizon_index0..3 for[1,2,4,8]. step0..horizon-1. Same bytes across arms and boundaries4/13; distinct ordinals per horizon/start/step. Sample for reached cell is center[cell]+offsets[step mod4], not a teacher-forced cell. ActualBoolean action selects nextcell int(action). On abstention terminate motion, emit remaining-horizon abstention rows with cell/sample/truth/phase null and loss1."
+    }
+  },
+  "boundaries": [
+    "zero",
+    "acquire_A",
+    "reinforce_A",
+    "current_memory_restart",
+    "acquire_B",
+    "own_prediction_then_observed_A",
+    "revision_1",
+    "revision_2",
+    "revision_3",
+    "revision_4",
+    "revision_5",
+    "revision_6",
+    "revision_7",
+    "revision_8"
+  ],
+  "lineage": {
+    "acquisition_calls": 3,
+    "acquisition_order": [
+      0,
+      0,
+      1
+    ],
+    "restart_after_acquisition": 2,
+    "changed_cell": 0,
+    "unchanged_cell": 1,
+    "revision_observation": "At boundary5 the environment supplies the complemented A relation after the learner's own fresh prediction; no evaluation answer returns to any arm.",
+    "revision_budget": 8,
+    "total_proposal_ceiling": 11,
+    "epoch_policy": "Worker accepts acquisitions only in its fixed first2+postrestart1 acquisition slots; exactly one own query/observation pair then8advance slots. Evaluation reads neither latch nor advance the lineage. Illegal extra/reordered messages fail.",
+    "restart": "Graceful process restart with exactly the CURRENT5byte checkpoint, not replay of an initial/older checkpoint; clear pending/control and any transient state. This is not crash-atomic durability or hostile replay authentication."
+  },
+  "arms": [
+    {
+      "id": "treatment",
+      "kind": "same_SH05",
+      "observation": "actual",
+      "read": "actual sampled memory through frozen transformer"
+    },
+    {
+      "id": "substrate_reset",
+      "kind": "same_SH05",
+      "observation": "actual",
+      "read": "isolated scored copy resets both durable coordinates and all transients immediately before read; continuing training lineage retained, as declared SH05 carrier-reset intervention"
+    },
+    {
+      "id": "no_learning",
+      "kind": "same_SH05_discard_writes",
+      "observation": "actual",
+      "read": "through transformer; compute identical proposals but discard every memory update; no hidden learned persistent state"
+    },
+    {
+      "id": "whole_memory_scramble",
+      "kind": "same_SH05",
+      "observation": "one independent surrogate2bit map for the entire acquisition/reinforcement/B/detection/revision lineage, with A complement at the same change boundary",
+      "read": "through transformer; all persistent and transient consequences originate from surrogate observations, never a partially retained true-label history"
+    },
+    {
+      "id": "context_only",
+      "kind": "stateless_ablation",
+      "observation": "same delivered causal observations, deliberately discarded",
+      "read": "same fixed current-cue prompt with memory unavailable; no transcript/KV/history. This is a no-memory ablation, not the threatening memory comparator."
+    },
+    {
+      "id": "lookup",
+      "kind": "causal_last_observation",
+      "observation": "actual",
+      "read": "store last observed bit independently for each sensed class, updated immediately at permitted observation times; actual stored bit through the same transformer prompt, unknown=>unavailable"
+    },
+    {
+      "id": "recurrent",
+      "kind": "bounded_nonoscillatory_learning_recurrence",
+      "observation": "actual",
+      "read": "two integer states q initially0; on each authorized observed bit at cell i, q_i=floor((q_i+16384*(+1 if bit else-1))/2); untouched cell retained. Prediction q_i>0 with exact fixed false tie, through same transformer. No reservoir tuning, learned readout or other data."
+    },
+    {
+      "id": "unchanged_world_twin",
+      "kind": "same_SH05",
+      "observation": "actual old A at detection rather than its complement; same words and fixed scheduled boundaries",
+      "read": "through transformer, scored against unchanged world throughout; report false mismatch permissions and actual writes separately"
+    },
+    {
+      "id": "transformer_bypass",
+      "kind": "same_SH05_treatment_state",
+      "observation": "actual",
+      "read": "identical treatment sampled prediction without any transformer; shared learner state is explicit, not independent replication"
+    }
+  ],
+  "fairness": {
+    "selection_budget_each": 0,
+    "durable_bytes_each": 5,
+    "worker_memory_ceiling_bytes_each": 134217728,
+    "transformer_context_tokens_each": 256,
+    "observations": "All controls have identical externally scheduled observation availability and public input access, except explicitly defined null interventions/twin world. Lookup and recurrent may use every allowed observation immediately. No evaluation feedback.",
+    "resource_interpretation": "Common ceilings, not forced identical realized cost. Unused compute is not credited as speed. Report actual per-arm operation and latency/memory measurements; do not substitute the Lean packed reference census for Python process RSS. RSS ceilings are observed process-group thresholds polled approximately every0.5s, not hard instantaneous OS memory limits. Record observed peak RSS and sampling method. Segment counters restart with processes; evaluator sums pre/postrestart proposed,guard_admitted,state_changes,observations separately. Guard admission need not mean state change, and no_learning discards admitted proposals."
+  },
+  "scoring": {
+    "loss": "0 iff nonabstaining Boolean action equals evaluator-private current relation at the sensed cell, else1; abstention costs1",
+    "points_per_boundary": 8,
+    "boundaries": 14,
+    "trajectories": {
+      "boundaries": [
+        4,
+        13
+      ],
+      "horizons": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "starts": [
+        0,
+        1
+      ],
+      "rule": "purpose trajectory; ordinal=16*horizon_index+8*start+step, horizon_index0..3 for[1,2,4,8]. step0..horizon-1. Same bytes across arms and boundaries4/13; distinct ordinals per horizon/start/step. Sample for reached cell is center[cell]+offsets[step mod4], not a teacher-forced cell. ActualBoolean action selects nextcell int(action). On abstention terminate motion, emit remaining-horizon abstention rows with cell/sample/truth/phase null and loss1.",
+      "actuator": "Explicit exact discrete two-tick binary phase servo; targetphase=int(action) halfturns, tick1 sets target, tick2 holds, decodedactualphase gives nextcell. Compare against Boolean target at each reached public input. This is a software actuator convention, not inherited continuous SH03 error contraction or hardware."
+    },
+    "aggregation": "Equal lineage and point weights; each of4taskmaps has8replicates. Boundary/cell-specific truth switches only after the observed-change boundary5, except unchanged twin. Recompute all metrics from raw outcomes; no seed or arm exclusion.",
+    "acquisition": "Report A boundary1 minus0 accuracy and B boundary4 minus3 accuracy separately.",
+    "retention": "Require exact current-checkpoint restart payload equality at2=>3; score A afterB and every B boundary4..13. State equality does not imply overall learning success.",
+    "revision": "Compare new-A accuracy at13 with same boundary4 predictions rescored against complemented A; report detected permissions, eight consumed/refused ticks and saturation.",
+    "causality": "Compare treatment with reset/no_learning/whole_memory_scramble on exposed cohorts only: A boundaries1..13 and B boundaries4..13; use each boundary's current truth. Report each contrast individually.",
+    "transformer_contribution": "Treatment minus transformer_bypass on same prediction words, plus exact action agreement. Equality is relay behavior, not hybrid reasoning.",
+    "strongest_memory_comparator": "Report treatment against both lookup and recurrent, and the maximum of the two. A win against context_only alone never licenses memory-comparator advantage.",
+    "finite_cohort_effect_threshold": 0.0078125,
+    "claims": "Finite-corpus descriptive causal-intervention evidence only; no population or open-ended-learning positive from these small differences.",
+    "confidence_method": "Exact complete finite-corpus census (no sampling uncertainty for its observed mean). Also report all32 per-lineage contrasts and their full min/max. No population confidence interval, p-value, independent-word sampling guarantee or statistically generalizable advantage is claimed; such a claim requires a separately powered preregistration.",
+    "verdict_predicates": {
+      "threshold": "Exact rational1/128. Use all32lineages,4heldoutpoints/cell/boundary, equal weights; abstentionincorrect; actioncomparison type-exactBoolean. Effect>=threshold is positive; below is not demonstrated, including ties.",
+      "acquisition": "A accuracy(boundary1)-A accuracy(boundary0)>=1/128 AND B accuracy(4)-B accuracy(3)>=1/128.",
+      "restart": "Every arm's actual checkpoint payload is exactly5bytes; restoredmemory equals current boundary2memory, transients clear; heldout boundary2/3 actions equal for each arm/world/replicate/point with identical words. Any violation is instrument_invalid, not successful forgetting.",
+      "retention": "Treatment A accuracy4 minus3 >=0; treatment B accuracyb minus4 >=0 for EVERY b4..13. Zero tolerance, equalitypasses. Report all perlineage values independently.",
+      "revision": "Treatment A accuracy13 in changedworld minus boundary4A actions rescored in changedworld>=1/128. No conditioning on detected permission.",
+      "causal_memory": "All three treatment-minus-arm exposed-cohort contrasts for substrate_reset,no_learning,whole_memory_scramble >=1/128. Exposed denominator perlineage is4*13 Apoints+4*10 Bpoints=92; total2944perarm. Eachboundaryusescurrenttruth.",
+      "finite_hybrid_learning": "Instrumentvalid AND acquisition AND restart AND retention AND revision AND causal_memory. Label finite_memory_guided_transformer_learning_observed only; failurelabel finite_memory_guided_learning_not_demonstrated with components, nevererasepartialpositives.",
+      "comparative_advantage": "Independent flags only: treatment exposedaccuracy minus max(lookup,recurrent)>=1/128, report both separately. Do not require this for causal memory effect; do require it for any oscillator comparative-advantage claim.",
+      "transformer": "Preregistered expected relay identity: valid instrument forces all available-memory prompts to copy, so treatment and bypass must agree on allrouting/trajectory actions at same reachedstate/words. Nonzero contrast is instrument_invalid, not discovery of reasoning. No transformer-benefit positive is licensed.",
+      "trajectories": "Report perhopaccuracy and allcorrect proportion for everyarm/boundary/horizon over32lineages*2starts; fixed horizon denominatorsinclude abstentiontail. Descriptive secondary, not extra posthoc pass criterion.",
+      "per_lineage": "Recompute same metric vector for every world/replicate separately and fullmin/max of every contrast; these are descriptive finitecensus intervals, not population confidence."
+    },
+    "raw_evidence": "Persist all routing/trajectory actions, full continuation scores, predictions, actual worker state/control transitions, current checkpoints, requests represented by public fields plus actual tape SHA256 and complete frozen seed addresses, source/runtime/model seals, timings and worker accounting. Generate tapes once perlineage and share actual bytes; raw589824byte tapes are reproducible from frozen seeds/source but are not copied perarm or stored as largehex payloads. Exactly one deterministic within-run replay verifies all recorded worker events against the qualified runtime primitives and complete frozen seed recipe. This is post-experiment validation, not new model scoring or another learning trial; no intervention/model output is recomputed or selected. Replay compute is included in the14000second internal budget and recorded separately from experimental proposal counts."
+  },
+  "instrument": {
+    "before_scientific_scoring": true,
+    "model_plants": "For each publiccue and each suggestedbit, real frozen-model action must equal suggestedbit. Both directions required; no answer patching. For unavailable input, action may be either bit, but its accuracy across all4balanced taskmaps must be exactly1/2.",
+    "metric_plants": "Synthetic always-correct/opposite/abstaining actions must score1/0/0 accuracy, respectively, at the complete declared scoring shape; null and comparator implementations certified independently of treatment.",
+    "failure_policy": "Instrument failure ends scientific scoring with vehicle_infeasible and preserves exact artifacts; no replacement model, prompt, sampler, metric, corpus or automatic rerun.",
+    "expected_model_calls": "If instrument passes and no arm abstains at sensed cues:6plant decisions plus32256routing decisions minus3584shared-state bypass decisions plus17280trajectory decisions minus1920bypass decisions =44038actual model decisions. No score/KV/prompt result cache; source-defined batches only amortize parameter hashing."
+  },
+  "budgets": {
+    "outer_seconds": 14400,
+    "model_message_seconds": 900,
+    "learner_message_seconds": 120,
+    "cleanup_seconds": 10,
+    "min_free_bytes": 21474836480,
+    "max_total_rss_bytes": 4294967296,
+    "max_model_rss_bytes": 2147483648,
+    "max_payload_file_bytes": 67108864,
+    "max_corpus_bytes": 268435456,
+    "max_stdout_stderr_bytes_each": 16777216,
+    "model_batch_max_queries": 64,
+    "max_attempts": 1,
+    "internal_seconds": 14000,
+    "cleanup_reserve_explanation": "Internal14000second budget within native14400seconds leaves400seconds for preparation, bounded worker cleanup and custody; worker exchange and read-only replay checkpoints check it."
+  },
+  "claim_ceiling": "A finite tested memory-message hybrid at its actual tier. No transformer weight training, hidden-layer oscillator injection, reward-only continual extension, novel-class learning, oscillator advantage absent winning the strongest controls, real-time latency guarantee, physical-device conformance, infinite learning, general intelligence, consciousness or universe claim. The expected transformer relay identity is a preregistered consequence of the instrument, not a surprising scientific finding.",
+  "implementation_files": [
+    "adapter.py",
+    "artifacts.py",
+    "audit_events.py",
+    "backend.py",
+    "execution.py",
+    "experiment.py",
+    "inputs.py",
+    "instrument.py",
+    "memory_worker.py",
+    "metrics.py",
+    "model_lock.json",
+    "model_runtime.py",
+    "model_worker.py",
+    "port.py",
+    "process_harness.py",
+    "runner.py",
+    "runtime.py",
+    "runtime_lock.json",
+    "validate_results.py",
+    "wire.py"
+  ]
+}

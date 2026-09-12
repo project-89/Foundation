@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nroot=Path('.').resolve()\nresult=q.qualify(root=root,base='4c6d7ea570dbbadcbd89b23ada2cf7021694ae08',donor='dfa7d0e7b4b367fe334decfca1a66e62053d207e',paths=[\"experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md\",\"experiments/lm_core/substrate_hybrid/sh06/adapter.py\",\"experiments/lm_core/substrate_hybrid/sh06/artifacts.py\",\"experiments/lm_core/substrate_hybrid/sh06/audit_events.py\",\"experiments/lm_core/substrate_hybrid/sh06/backend.py\",\"experiments/lm_core/substrate_hybrid/sh06/execution.py\",\"experiments/lm_core/substrate_hybrid/sh06/experiment.py\",\"experiments/lm_core/substrate_hybrid/sh06/inputs.py\",\"experiments/lm_core/substrate_hybrid/sh06/instrument.py\",\"experiments/lm_core/substrate_hybrid/sh06/memory_worker.py\",\"experiments/lm_core/substrate_hybrid/sh06/metrics.py\",\"experiments/lm_core/substrate_hybrid/sh06/model_lock.json\",\"experiments/lm_core/substrate_hybrid/sh06/model_runtime.py\",\"experiments/lm_core/substrate_hybrid/sh06/model_worker.py\",\"experiments/lm_core/substrate_hybrid/sh06/process_harness.py\",\"experiments/lm_core/substrate_hybrid/sh06/provision_model.py\",\"experiments/lm_core/substrate_hybrid/sh06/runner.py\",\"experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json\",\"experiments/lm_core/substrate_hybrid/sh06/test_rig.py\",\"experiments/lm_core/substrate_hybrid/sh06/validate_results.py\",\"experiments/lm_core/substrate_hybrid/sh06/wire.py\"],tests=['experiments.lm_core.substrate_hybrid.sh06.test_rig'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06','experiments/lm_core/substrate_hybrid/sh06_translation'])\nsys.stdout.buffer.write(q.stable_json(result))\nsys.stdout.buffer.flush()\nfrom experiments.lm_core.substrate_hybrid.sh06.provision_model import provision\nprovision(root,root/'experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json')\n"
+  ],
+  "authority_commit": "a9b0be43169531a1e0ccbdf232fc64481d5ddb03",
+  "authority_tree": "95b662283cccb49df09db6fb371643ba0916e08e",
+  "command_id": "QUALIFY_SH06_FULL_RIG_AND_PROVISION_PINNED_MODEL_V1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "d384f57379cd22e30ffa6448f5569468e46d8d4fee8f5a103f55d9214881718b",
+    "role": "producer",
+    "session_id": "20260912T234329Z-codex-retention-builder-v1-4-10f21f17"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 2425,
+    "sha256": "1dfbfd9565ef8c8b02f25ab451f077e3059e91b7a836117e9917e06791e652db"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-7ce605cc146270ea9ea7d0c50f25a1c4",
+  "work_spec_sha256": "1392f37365ec2d323f49f64eb004d32f81f500d8d044e1a303d32476071ed060"
+}
