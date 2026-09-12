@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T18:50:32.539081Z",
+  "branch": "codex/register-9e4ae7bc-cdfdee86",
+  "commit": "d49011803f3c36dec2a5aa5c1b5382f6bbd383dc",
+  "content_sha256": "75dc4b7bc1a0e4e81b2c63afd8f174668e1b8178fe116516fa47c496351d8d59",
+  "id": "20260912T185032Z-LM-CORE-RIG-handoff-75dc4b7bc1a0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-070c162f8e1f1beccb53c98f9e4ae7bc"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T185025Z-codex-retention-sensitivity-v12-author-81b5e3f1",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH06_SAME_BYTE_REFERENCE_TRANSLATION_001 (lmw2-070c162f8e1f1beccb53c98f9e4ae7bc).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
