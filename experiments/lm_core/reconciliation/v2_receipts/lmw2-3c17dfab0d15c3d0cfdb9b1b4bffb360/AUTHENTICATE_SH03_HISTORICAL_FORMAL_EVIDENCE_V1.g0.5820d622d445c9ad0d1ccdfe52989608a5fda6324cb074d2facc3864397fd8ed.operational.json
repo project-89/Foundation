@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,json,stat,subprocess\nfrom pathlib import Path\nroot=Path('.').resolve()\nassert not subprocess.check_output(['git','status','--porcelain'],text=True).strip()\npins={\"Foundation/Rung0_Substrate/BoundedSuccessorActuation.lean\":\"a1d0cce21db76945c895f2d84163d2b4799ea8414d06623e30e9fe5dac77cd91\",\"Foundation/Rung0_Substrate/FiniteSuccessorTrajectories.lean\":\"1e9e1111863a795f57eb9b2c4059baab009e5de7cf9f02ed2bffcc5bb37b595f\",\"Foundation/Rung0_Substrate/DelayedSuccessorEligibility.lean\":\"8c6598666ab223127139a9f8dfe89c7b3d3ec5380cd3207d5daf7b5252d1ecf8\",\"docs/EP_RUNTIME_BRIDGE_SH03_SH04_2026-09-08/attempt/call-022/result.json\":\"b23babd1662b1393d78f732e7119403fef6c76211d12243da867410f35cca944\",\"docs/EP_RUNTIME_BRIDGE_SH03_SH04_2026-09-08/attempt/call-022/raw.log\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"docs/EP_RUNTIME_BRIDGE_SH03_SH04_2026-09-08/attempt/call-025/result.json\":\"b2048d709144403a6ca9c99ebb2ac09e15460d880fa4236ebba7db618a3a4187\",\"docs/EP_RUNTIME_BRIDGE_SH03_SH04_2026-09-08/attempt/call-025/raw.log\":\"c87f66dfb92eb15974012b7e10844b33be66c55c78e099a3d97f6d4a045ad357\",\"docs/EP_RUNTIME_BRIDGE_SH03_SH04_INTEGRATION_2026-09-08/RESULT.md\":\"5cfacb5293e5550cd19375619a86a5aec4d77f6ef84b15deb0ee2c4ecca5d832\",\"docs/referee_transcripts/SUBSTRATE_HYBRID_SH03_SH04_INTEGRATION_2026-09-08.md\":\"da0118f102e29259f7f73e5725bc2d6bdb86093d3ef77b218da5edb1f4472387\"}\nrows=[]\nfor name,expected in sorted(pins.items()):\n    path=root/name\n    info=path.lstat()\n    assert stat.S_ISREG(info.st_mode) and info.st_nlink==1 and not path.is_symlink(),name\n    raw=path.read_bytes()\n    actual=hashlib.sha256(raw).hexdigest()\n    assert actual==expected,name\n    assert subprocess.check_output(['git','show','HEAD:'+name])==raw,name\n    rows.append({'path':name,'sha256':actual,'bytes':len(raw)})\nsources={\"03\":\"a1d0cce21db76945c895f2d84163d2b4799ea8414d06623e30e9fe5dac77cd91\",\"04a\":\"1e9e1111863a795f57eb9b2c4059baab009e5de7cf9f02ed2bffcc5bb37b595f\",\"04b\":\"8c6598666ab223127139a9f8dfe89c7b3d3ec5380cd3207d5daf7b5252d1ecf8\"}\nfor call,mode in [('022','build'),('025','audit')]:\n    path=root/'docs/EP_RUNTIME_BRIDGE_SH03_SH04_2026-09-08/attempt/'/('call-'+call)\n    receipt=json.loads((path/'result.json').read_text())\n    assert type(receipt['exit_code']) is int and receipt['exit_code']==0\n    assert receipt['mode']==mode and receipt['sources']==sources\n    assert receipt['log_sha256']==hashlib.sha256((path/'raw.log').read_bytes()).hexdigest()\n    assert receipt['started_unix']<receipt['ended_unix']\nassert subprocess.run(['git','merge-base','--is-ancestor','3e7c99c10e826dd7009fae8f342e79195aae9597','HEAD']).returncode==0\nprint(json.dumps({'schema':'sh03-historical-formal-binding-v1','credit':False,'stage':'SH-03','new_compiler_execution':False,'scientific_run':False,'status':'archived_evidence_authenticated_unadjudicated','theorem':'Foundation.Rung0.BoundedSuccessorActuation.learned_physical_error_improves','files':rows},sort_keys=True,separators=(',',':')))\n"
+  ],
+  "authority_commit": "4c6d7ea570dbbadcbd89b23ada2cf7021694ae08",
+  "authority_tree": "8e61c677b57b3a92216f55837b36854699841ddf",
+  "command_id": "AUTHENTICATE_SH03_HISTORICAL_FORMAL_EVIDENCE_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e1ee8477b651bdca91de67946d8df9d8c2aeda67c898647d56b2dbef6854b6da",
+    "role": "producer",
+    "session_id": "20260912T232726Z-codex-retention-builder-v1-4-4429eb33"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1790,
+    "sha256": "a24cb7d6d63d0ddbfcb1cb87a0ed9e2d22a12a25f47763c91c05d183579530e3"
+  },
+  "work_id": "lmw2-3c17dfab0d15c3d0cfdb9b1b4bffb360",
+  "work_spec_sha256": "5820d622d445c9ad0d1ccdfe52989608a5fda6324cb074d2facc3864397fd8ed"
+}
