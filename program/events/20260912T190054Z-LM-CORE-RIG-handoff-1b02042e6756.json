@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T19:00:54.701996Z",
+  "branch": "codex/run-9e4ae7bc-20260912t185212z-0ee19411",
+  "commit": "d2d5cfae8ee37af12bebc168ad9733da2660891f",
+  "content_sha256": "1b02042e6756e7a16cf782dcd538d92e4d88e7a7f32a4c055bbfcf92035163c7",
+  "id": "20260912T190054Z-LM-CORE-RIG-handoff-1b02042e6756",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T185858Z-fresh-lm-core-software-referee-af03475e",
+    "status": "complete",
+    "summary": "Published native FATAL Review 081e94bfdd573f51bc0833ec584b62a77bf1fb8ae32c9d39bbc6f94197b0365b. Sole run failed on two Oracle compiler diagnostics. Owner/dependency build success preserved separately; no trace or Python comparison result, repair or retry authorization. No main movement.",
+    "validation": [
+      "Read-only exact Candidate/source/receipt/raw-child/input/product authentication and successful native FATAL publication; no compiler or test replay."
+    ]
+  },
+  "schema_version": 1
+}
