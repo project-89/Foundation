@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T23:58:57.578944Z",
+  "branch": "codex/sh06-full-run-20260912",
+  "commit": "d4a454412fdc07968452d6b41ab435cea01b8657",
+  "content_sha256": "fc26aedcb6d93790ec1d0210d9dbc77f7328660edab285a1a580c7c143cb86f4",
+  "id": "20260912T235857Z-LM-CORE-RIG-handoff-fc26aedcb6d9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Await distinct failed-rig Decision then open exact correction author scope; independently review SH04."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T234247Z-codex-retention-sensitivity-v12-author-13ce3b31",
+    "status": "complete",
+    "summary": "SH04 archival manifest registered and read-only run passed; SH05 pending manifest remains unregistered. Closing narrow author custody before prospective rig repair scope.",
+    "validation": [
+      "Clean author tip d4a45441; no rig patch, model provisioning or scientific execution."
+    ]
+  },
+  "schema_version": 1
+}
