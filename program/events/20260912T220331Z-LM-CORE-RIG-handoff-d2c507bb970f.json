@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T22:03:31.874510Z",
+  "branch": "codex/register-ee4cc741-12bcbd40",
+  "commit": "7ba7aad2ca7fce8c791f97dd615c0c6d84e1bf77",
+  "content_sha256": "d2c507bb970f2fc051066748529e6c73897ac8d36b03e7e1bf09cfa220c644b0",
+  "id": "20260912T220331Z-LM-CORE-RIG-handoff-d2c507bb970f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-85078c6599d93e4481502394ee4cc741"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T220324Z-codex-retention-sensitivity-v12-author-9af365bc",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH06_ORACLE_EXECUTION_REPAIR_001 (lmw2-85078c6599d93e4481502394ee4cc741).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
