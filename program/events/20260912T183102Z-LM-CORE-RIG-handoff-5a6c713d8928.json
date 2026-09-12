@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-12T18:31:02.852754Z",
+  "branch": "codex/sh06-runtime-bridge-20260910",
+  "commit": "a1ca38ba7ad4f7597ef3850b514da1029ba3c18d",
+  "content_sha256": "5a6c713d89285f121234c0e040b0e1e93a254f963b02d3a38ef2d2c6cde3a2c9",
+  "id": "20260912T183102Z-LM-CORE-RIG-handoff-5a6c713d8928",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register and run source_manifest.json from canonical main once, then independent Review and Decision; only after source placement register substantive formal comparison."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260912T180228Z-codex-retention-builder-v1-4-035c23ec",
+    "status": "complete",
+    "summary": "Frozen exact SH06 same-byte source projection at donor 750f9428540cda8efec0bdfb84f71cdab3e05c88 and engineering source-admission manifest a1ca38ba. Corrected sparse JSON fields, empty corpus, owner artifact binding and group quiescence; all unexecuted. Main formal-source precondition requires parser/comparator-only source admission before substantive formal comparison.",
+    "validation": [
+      "git diff --check; static independent source findings addressed. No Lean, fixture generation, learner comparison, or model execution in authoring."
+    ]
+  },
+  "schema_version": 1
+}
