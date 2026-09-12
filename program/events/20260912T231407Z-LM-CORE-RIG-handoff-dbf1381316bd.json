@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T23:14:07.337818Z",
+  "branch": "codex/run-de0d7519-20260912t230900z-28e25133",
+  "commit": "1305befd99efec6f8bea7bca473274b46f7d2438",
+  "content_sha256": "dbf1381316bd83e588b36b2a3e371e03ced3f5933616c8397fcd574c20bc1405",
+  "id": "20260912T231407Z-LM-CORE-RIG-handoff-dbf1381316bd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may decide only narrow SH02 archive provenance, retaining label exclusion and tier limits; no main move by reviewer."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T231150Z-fresh-lm-core-software-referee-5cf5d1cd",
+    "status": "complete",
+    "summary": "Published native SOFTWARE Review 446d40c8637684fb29d6608c7e7768aed798ef7a7035b0af53cbe68bbca4ddc3: exact SH02 historical reference provenance PASS with false printed SH01 stage explicitly excluded, archives and failures untouched.",
+    "validation": [
+      "Read-only authentication of native Candidate, exact seven source/log/receipt files, argv/environment/streams, historical theorem scope and accepted SH01 dependency; no compiler/tests/model execution."
+    ]
+  },
+  "schema_version": 1
+}
