@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.'),base='261717a6cf4a3415c01e813817515cca727281ed',donor='750f9428540cda8efec0bdfb84f71cdab3e05c88',paths=[\"Foundation/Rung0_Substrate/ExecutableAssociationController.lean\",\"Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean\",\"experiments/lm_core/substrate_hybrid/sh06/port.py\",\"experiments/lm_core/substrate_hybrid/sh06/runtime.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean\",\"experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md\",\"experiments/lm_core/substrate_hybrid/sh06_translation/cases.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/compare.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py\"],tests=[\"experiments.lm_core.substrate_hybrid.sh06_translation.test_instrument\",\"experiments.lm_core.substrate_hybrid.sh06_translation.test_parser\"],cache_roots=[\"experiments/lm_core/command_center\",\"experiments/lm_core/substrate_hybrid/sh06\",\"experiments/lm_core/substrate_hybrid/sh06_translation\"])\nsys.stdout.buffer.write(q.stable_json(result))"
+  ],
+  "authority_commit": "211925995ad066962b4a10fc4d2f820bb048258b",
+  "authority_tree": "3d591c86598b1d908ed21f22c002925cd7897a5e",
+  "command_id": "QUALIFY_INTEGRATE_SH06_SAME_BYTE_INSTRUMENT_SOURCE_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "6761b2b97b4dcbc113c2db173febbc0f42bdab2b13d03497b18f7d73f323a4f8",
+    "role": "producer",
+    "session_id": "20260912T183312Z-codex-retention-builder-v1-4-c3274a96"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 208,
+    "sha256": "8b4a312d9d93f0dbbf87dd50c5eb9a7c98f863a5a0cc73e45be7b61673eca3fb"
+  },
+  "stdout": {
+    "bytes": 1294,
+    "sha256": "c98f66112cc8f6ffadbd6fe224a763dd950f39e506582cde168754da7fa4f9cc"
+  },
+  "work_id": "lmw2-e92535db0670261129433e41e19caecc",
+  "work_spec_sha256": "818b7601262b8e9f9b963e24823d7cdb75f81cf2b0a088b0968ad06bd23e7fb2"
+}
