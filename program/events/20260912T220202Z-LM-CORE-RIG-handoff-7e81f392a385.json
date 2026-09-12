@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T22:02:02.716639Z",
+  "branch": "codex/sh06-full-run-20260912",
+  "commit": "71f2c82c088a5e581fe32b752f94dfd99d172ffe",
+  "content_sha256": "7e81f392a3857c995a8247cf3caa9e7037e368172774edfb47ae555118952267",
+  "id": "20260912T220202Z-LM-CORE-RIG-handoff-7e81f392a385",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register from clean main, run one bounded source qualification, independent Review and Decision, then one formal full399-row translation."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T220126Z-codex-retention-sensitivity-v12-author-912e7e86",
+    "status": "complete",
+    "summary": "Frozen prospective V2 execution-repair manifest71f2c82c with exact5-source donor2b2647ad and17 synthetic process tests; full transformer request remains the user objective.",
+    "validation": [
+      "git diff --check passed; current main source-placement dependency and prospective budget/claim boundaries explicit; no test execution yet."
+    ]
+  },
+  "schema_version": 1
+}
