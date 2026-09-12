@@ -1,0 +1,111 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "82d55f86c372282cc481ce4baba7ae7280861428b0b6843dc7924af187794d26",
+    "role": "author",
+    "session_id": "20260912T171120Z-codex-retention-sensitivity-v12-author-3e1a6ee5"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "sh06-inert-result-custody-source-qualification-and-protected-integration",
+      "max_rung": 0,
+      "statement": "Credit-false exact-byte engineering qualification and protected integration of the four named inert support postimages from donor f84de04da8c0066a874ea11dc3bae6bb29d27147 against base 4f35598782a9d91ab7cc6c374d45631b6955b3a1. Run the focused synthetic custody tests once via the activated qualification transaction. One independent native software Review and distinct COMPLETE Decision may jointly qualify and integrate precisely these postimages; no receipt-only sequel. The production entry point remains unconditionally disabled and the publisher/registrar supported protocol sets remain unchanged. This does not activate an SH06 publish route, qualify a numerical result validator, accept SH01-05 evidence, test learning, run/download a transformer, grant a theorem/scientific/capability claim, publish/recover science, alter an activation certificate/fence/journal, reopen old attempts, or merge the accumulated authoring branch. A later exact frozen production-binding delta requires independent qualification and acceptance."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "sh06-result-custody-engineering",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "5a71003be695afba95346d9fc0dee5517fcbc706ead64692c39be3d7efa28787",
+      "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "work_spec_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8"
+    }
+  ],
+  "display_id": "SH06_INERT_RESULT_CUSTODY_SUPPORT_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.'),base='4f35598782a9d91ab7cc6c374d45631b6955b3a1',donor='f84de04da8c0066a874ea11dc3bae6bb29d27147',paths=['experiments/lm_core/substrate_hybrid/sh06_publication/README.md','experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py','experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py','experiments/lm_core/substrate_hybrid/sh06_publication/validator.py'],tests=['experiments.lm_core.substrate_hybrid.sh06_publication.test_validator'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06_publication'])\nsys.stdout.buffer.write(q.stable_json(result))"
+      ],
+      "command_id": "QUALIFY_INTEGRATE_SH06_INERT_RESULT_CUSTODY_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "2a208784b66786a7da8cc94078d0313f85bf68d8e33548162313ceab407f5a5f",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "4f35598782a9d91ab7cc6c374d45631b6955b3a1",
+  "prepublication_tree": "7105ada608453d52e244c92524c4d3f23ff4ff0e",
+  "question": {
+    "protocol_evidence_id": "SH06_INERT_RESULT_CUSTODY_QUALIFICATION_V1",
+    "question_key": "ENGINEERING:SH06:INERT_RESULT_CUSTODY_SUPPORT:V1",
+    "statement": "Does the exact four-file inert SH06 custody-support projection reject malformed, tampered and prematurely credited result envelopes while preserving the disabled production route?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/hypotheses/LMHYP-0041.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-82d55f86c372282cc481ce4baba7ae72",
+      "experiments/lm_core/research_manifests/lmw2-82d55f86c372282cc481ce4baba7ae72.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-82d55f86c372282cc481ce4baba7ae72",
+      "experiments/lm_core/substrate_hybrid/sh06_publication/README.md",
+      "experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py",
+      "experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py",
+      "experiments/lm_core/substrate_hybrid/sh06_publication/validator.py"
+    ]
+  },
+  "work_id": "lmw2-82d55f86c372282cc481ce4baba7ae72"
+}
