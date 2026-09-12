@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-12T19:29:46.121205Z",
+  "branch": "main",
+  "commit": "9b46e4789281f0e3591a6fe2ac562318f2feecef",
+  "content_sha256": "7cf00d59f9bf8ed8f3495488f07f894c1d5bcb91b6b4f0fed764bf249ed1486b",
+  "id": "20260912T192946Z-LM-CORE-RIG-handoff-7cf00d59f9bf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register one corrected formal Work on clean main and execute same harness/corpus/limits once; preserve failure history."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260912T192921Z-codex-sol-afbaa0ab",
+    "status": "complete",
+    "summary": "Fast-forwarded only accepted Oracle two-site source-repair lineage912c6f02..9b46e478 under Decision e3d22889. No author-branch merge or compiler run.",
+    "validation": [
+      "Exact10-path source/receipt/custody delta; Oracle hash ab0e981da03a4e0b3e2b5a3a6b378fb57e98c98438f078ab00e9b123fdeb5032; git diff --check clean; all eleven other admitted source files unchanged."
+    ]
+  },
+  "schema_version": 1
+}
