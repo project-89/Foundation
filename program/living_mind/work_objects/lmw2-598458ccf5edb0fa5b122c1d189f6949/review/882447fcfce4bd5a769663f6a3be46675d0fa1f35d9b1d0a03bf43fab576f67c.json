@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "FAILURE_CUSTODY",
+      "description": "Authenticated exact Candidate, raw receipt/streams, saved input and preoracle product identities without execution.",
+      "evidence_sha256": "e1c0279f9cc02cd6d8c1d1071693a4933b8beb3bf47b7311bfed2b9f995c9cf5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INNER_CLEANUP_AND_SEAL",
+      "description": "Observed SIGKILL killpg EPERM prevents oracle child receipt/seal; native outer cleanup is not its replacement.",
+      "evidence_sha256": "e1c0279f9cc02cd6d8c1d1071693a4933b8beb3bf47b7311bfed2b9f995c9cf5",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PARTIAL_TRACE_PROMOTION",
+      "description": "341 complete rows plus truncated tail cannot satisfy399-row agreement; no Python output or result exists.",
+      "evidence_sha256": "e1c0279f9cc02cd6d8c1d1071693a4933b8beb3bf47b7311bfed2b9f995c9cf5",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "TIMING_CAUSE_OVERCLAIM",
+      "description": "600-second cap trigger is timing/code inference, not a sealed stop record; precise slowdown/EPERM cause unknown.",
+      "evidence_sha256": "e1c0279f9cc02cd6d8c1d1071693a4933b8beb3bf47b7311bfed2b9f995c9cf5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CORRECTED_BUDGET",
+      "description": "Preserved both failures and exhausted correction/review budget; no retry or repair grant.",
+      "evidence_sha256": "e1c0279f9cc02cd6d8c1d1071693a4933b8beb3bf47b7311bfed2b9f995c9cf5",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "SH06_SAME_BYTE_TRANSLATION_CORRECTED_RECHECK_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T193344Z-codex-retention-builder-v1-4-3879a8c8"
+  },
+  "object_sha256": "882447fcfce4bd5a769663f6a3be46675d0fa1f35d9b1d0a03bf43fab576f67c",
+  "object_type": "review",
+  "prepublication_commit": "8f843dd5cdedd093eb05f7b051698815635a027f",
+  "prepublication_tree": "ace9366b1e47a405040fd0062ad3401e68f11b68",
+  "punches": [
+    {
+      "description": "Saved stop_group SIGKILL raises PermissionError EPERM; no child receipt, quiescence seal or postoracle checks. Actual permission cause not established.",
+      "evidence_sha256": "e1c0279f9cc02cd6d8c1d1071693a4933b8beb3bf47b7311bfed2b9f995c9cf5",
+      "punch_id": "INNER_CLEANUP_AND_SEAL_FAILURE",
+      "severity": "P1"
+    },
+    {
+      "description": "Oracle output is partial; no complete399-row trace, Python output or comparison result. Timing supports cap-reached inference only, not a sealed timeout record.",
+      "evidence_sha256": "e1c0279f9cc02cd6d8c1d1071693a4933b8beb3bf47b7311bfed2b9f995c9cf5",
+      "punch_id": "INCOMPLETE_FINITE_COMPARISON",
+      "severity": "P1"
+    }
+  ],
+  "report": {
+    "bytes": 5997,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-598458ccf5edb0fa5b122c1d189f6949/CORRECTED_TRANSLATION_FATAL_REVIEW_2026-09-12.md",
+    "sha256": "e1c0279f9cc02cd6d8c1d1071693a4933b8beb3bf47b7311bfed2b9f995c9cf5"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e1c0279f9cc02cd6d8c1d1071693a4933b8beb3bf47b7311bfed2b9f995c9cf5",
+    "role": "software_reviewer",
+    "session_id": "20260912T194853Z-fresh-lm-core-software-referee-e8af9a33"
+  },
+  "schema_version": 2,
+  "target_sha256": "e94d34909e3b71f34bc2278254ce7cb9802e035e57e6a0ae61d5d2017c35efe4",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-598458ccf5edb0fa5b122c1d189f6949",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c28ed7f2bde15713d5cb816953a73f8a5c1d68232810a27af2aa39254d2a8f90"
+}
