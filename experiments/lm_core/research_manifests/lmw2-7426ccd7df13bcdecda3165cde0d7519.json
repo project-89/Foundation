@@ -1,0 +1,60 @@
+{
+  "claim": {
+    "claim_id": "sh02-historical-formal-evidence-binding",
+    "max_rung": 0,
+    "statement": "Prospective exact historical formal-reference provenance only, following distinct accepted SH01 binding lmw2-a37c7b51d632754cc77d5cf908bedb8f Decision6d75d2bc8e09e5d8ad02f8b4d4cf58f5d11c55271b5db01b27915cd614dc2d67. Authenticate unchanged ObservedSuccessorAssociationLearning owner and successful SH02 build003/joint audit005 plus later accepted source-adoption report and guarded main ancestor caf65b788a48793d7f19ae49d6ceee2e712447e3. Preserve failed builds001/002 and audit004 timeout: audit005 was one explicit instrument correction within the original attempt, not retroactive success of004. Named sh02_literal_fresh_readout_probability gives a15/16 improvement-event bound for two controlled noiseless observed-successor episodes, not15/16 accuracy, autonomous routing, repeated safety, transformer learning or empirical predecessor completion. Command only hashes exact saved source/log/receipt bytes and Git ancestry; no compiler, test, model, inference, new trace or proof-driver replay. COMPLETE may accept narrow finite mathematical reference provenance at its actual tier, not scientific exits, current full binary/library inventory or general learning. Independent SOFTWARE Review and distinct Decision required. One execution, one initial review and at most one explicitly authorized correction/recheck; no automatic retries, source changes, historical cleanup, claim/hypothesis/registry/rung/capability promotion, SH03-05 acceptance, scientific launch, publication/authority/fence change or whole-branch merge. Only this new receipt and ordinary bound native custody may be placed. The unused declared output placeholder is not written; command emits stdout only."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,stat,subprocess,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nassert not subprocess.check_output(['git','status','--porcelain'],text=True).strip()\npins={\"Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean\":\"0a2c048c3efac75dc5f796314f8d5fa5c32448afec40b0e4d2b315f36f9ae90b\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-003/raw.log\":\"2825d7ad9b14c882f4c7882e58a3bd200a947c0c8a3c0504fb636085a9fe5f0a\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-005/raw.log\":\"d35546b88593ba13860f8303caf39e55848cb25dfb086843c4052cad5c85d794\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-003/result.json\":\"dde3fcf1cf0bada7edd67f1e368f14fa25590b9a743415a206c06d1436c98494\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-005/result.json\":\"6be4f0b778ef29581390037a99c33c81e90f57eb8439143b576d84f4503852c4\",\"docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/AUTHORING_CLOSEOUT.json\":\"92968c9c73b81c000541fbb42c80031f9f01b6c27b8d3dc563b477e571387548\",\"docs/referee_transcripts/SUBSTRATE_HYBRID_SH01_SH02_ISOLATION_2026-09-08.md\":\"42a04b557048be5fe41ccb536bb630fe7bd2bf05d3eb9191bf769d237256a341\"}\nrows=[]\nfor name,expected in sorted(pins.items()):\n    path=root/name\n    info=path.lstat()\n    assert stat.S_ISREG(info.st_mode) and info.st_nlink==1 and not path.is_symlink(),name\n    raw=path.read_bytes()\n    actual=hashlib.sha256(raw).hexdigest()\n    assert actual==expected,name\n    assert subprocess.check_output(['git','show','HEAD:'+name])==raw,name\n    rows.append({'path':name,'sha256':actual,'bytes':len(raw)})\nfor call,mode in [('003','build'),('005','audit-instrument-correction')]:\n    path=root/'docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08'/'attempt'/('call-'+call)\n    receipt=json.loads((path/'result.json').read_text())\n    assert type(receipt['exit_code']) is int and receipt['exit_code']==0\n    assert receipt['mode']==mode\n    assert receipt['source_sha256']==pins['Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean']\n    assert receipt['log_sha256']==hashlib.sha256((path/'raw.log').read_bytes()).hexdigest()\n    assert receipt['started_unix']<receipt['ended_unix']\nassert subprocess.run(['git','merge-base','--is-ancestor','caf65b788a48793d7f19ae49d6ceee2e712447e3','HEAD']).returncode==0\nprint(json.dumps({'schema':'sh02-historical-formal-binding-v1','credit':False,'stage':'SH-01','new_compiler_execution':False,'scientific_run':False,'status':'archived_evidence_authenticated_unadjudicated','theorem':'Foundation.Rung0.ObservedSuccessorAssociationLearning.sh02_literal_fresh_readout_probability','files':rows},sort_keys=True,separators=(',',':')))\n"
+    ],
+    "command_id": "AUTHENTICATE_SH02_HISTORICAL_FORMAL_EVIDENCE_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "6d75d2bc8e09e5d8ad02f8b4d4cf58f5d11c55271b5db01b27915cd614dc2d67",
+      "work_id": "lmw2-a37c7b51d632754cc77d5cf908bedb8f",
+      "work_spec_sha256": "0f12d6fd90ab2446ac9345a1f1798afc8ca56245d51d24a95717e00ee0637493"
+    }
+  ],
+  "display_id": "SH02_HISTORICAL_FORMAL_BINDING_001",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+      "hypothesis_id": "LMHYP-0041",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "SH02_HISTORICAL_FORMAL_BINDING_V1",
+  "question": "Are the exact main SH02 formal owner, archived successful compiler/axiom evidence and historical source-adoption report intact for a prospective native same-object prerequisite binding, without replaying the closed proof attempt?",
+  "question_key": "ENGINEERING:SH02:HISTORICAL_FORMAL_BINDING:V1",
+  "read_paths": [
+    "Foundation/Rung0_Substrate/ObservedSuccessorAssociationLearning.lean",
+    "Foundation/Rung0_Substrate/SubstrateHybridLearningRegistry.lean",
+    "docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/AUTHORING_CLOSEOUT.json",
+    "docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-003/raw.log",
+    "docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-003/result.json",
+    "docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-005/raw.log",
+    "docs/EP_RUNTIME_BRIDGE_SH02_2026-09-08/attempt/call-005/result.json",
+    "docs/referee_transcripts/SUBSTRATE_HYBRID_SH01_SH02_ISOLATION_2026-09-08.md",
+    "experiments/lm_core/hypotheses/LMHYP-0041.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "generated/registry.yaml",
+    "program/living_mind/work_objects/lmw2-a37c7b51d632754cc77d5cf908bedb8f"
+  ],
+  "scheduling": {
+    "concurrency_group": "sh-historical-formal-bindings",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/stage_bindings/SH02_HISTORICAL_BINDING_RESULT.json"
+  ]
+}
