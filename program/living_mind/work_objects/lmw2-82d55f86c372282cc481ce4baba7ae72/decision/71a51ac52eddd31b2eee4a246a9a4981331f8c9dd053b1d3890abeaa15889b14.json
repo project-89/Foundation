@@ -1,0 +1,94 @@
+{
+  "causal_inputs": [
+    "2a208784b66786a7da8cc94078d0313f85bf68d8e33548162313ceab407f5a5f",
+    "c22ce62f9565bea9fa44cac5828d52575df42b65c9dde26c08865bcaf8887fb0",
+    "c319043634eaf63a96c28d04763fa73c2ab116dcefe314356ab65ef6f7cabe62"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "sh06-inert-result-custody-source-qualification-and-protected-integration",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/command_center/research_registration.py",
+          "experiments/lm_core/command_center/scientific_result_publisher.py",
+          "experiments/lm_core/hypotheses/LMHYP-0041.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-82d55f86c372282cc481ce4baba7ae72",
+          "experiments/lm_core/research_manifests/lmw2-82d55f86c372282cc481ce4baba7ae72.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+        ],
+        "write_paths": [
+          "experiments/lm_core/substrate_hybrid/sh06_publication/README.md",
+          "experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py",
+          "experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py",
+          "experiments/lm_core/substrate_hybrid/sh06_publication/validator.py"
+        ]
+      },
+      "statement": "Grant only credit-false exact-byte engineering qualification and protected integration of the four mode-100644 inert source postimages from donor f84de04da8c0066a874ea11dc3bae6bb29d27147 against base 4f35598782a9d91ab7cc6c374d45631b6955b3a1, bound by Candidate c22ce62f9565bea9fa44cac5828d52575df42b65c9dde26c08865bcaf8887fb0: experiments/lm_core/substrate_hybrid/sh06_publication/README.md SHA256 5cdbbe04d6771369d581a4abfc88d9ed652fe4163e29d19591fe4e6ea9dfeff6; experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py SHA256 60bc17fd13ba021ca52676d079f19e2f24b5f5b7161bc43d66940a46705f45bf; experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py SHA256 a7a13baa812e18b31a4f9c99a14042fb7499ca8c517530ad8c6c406f253101e2; experiments/lm_core/substrate_hybrid/sh06_publication/validator.py SHA256 4bc760732faffff02b4a598cdea4a39ed2a546d19b5ec73ba8cd1b5823a157de. This single COMPLETE Decision jointly qualifies and permits protected integration of that exact inventory; no receipt-only activation sequel. The production function remains unconditionally disabled and publisher/registrar routes remain unchanged. Operational and governance records remain evidence only. Preserve opaque payloads as structurally transported but numerically unadjudicated, incomplete synthetic vector coverage, the trusted future binding boundary, and cooperative host custody limits. Grant no scientific credit effect, SH06 launch/closure, SH01-05 acceptance, numerical result validation, model run/load/download, training, scientific or theorem/capability/rung claim, result/RunReceipt publication or recovery, retry, reopening, fence/journal/activation-certificate mutation, authority-kernel change, or accumulated donor-branch integration. A later exact frozen production-binding delta requires actual preregistration, runner, numerical validator, complete source/runtime inventory and actual dependency Decisions followed by independent qualification and acceptance."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "83e57d82dce290788733388157a44c516bd59ea77819cef8d4e1586ffa5de6a4",
+    "role": "decision_maker",
+    "session_id": "20260912T172046Z-fresh-lm-core-evidence-adjudicator-c8c75cb1"
+  },
+  "display_id": "SH06_INERT_RESULT_CUSTODY_SUPPORT_001",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260912T171120Z-codex-retention-sensitivity-v12-author-3e1a6ee5",
+      "20260912T171417Z-codex-retention-builder-v1-4-91aa02fb",
+      "20260912T171546Z-fresh-lm-core-software-referee-7499c40c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "acafc7324ef3e93f0c8d8b184b50004c938344ea",
+  "integration_tree": "b465f7a13389c4f3a1927f2ecc85b8082b268c27",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/hypotheses/LMHYP-0041.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-82d55f86c372282cc481ce4baba7ae72",
+      "experiments/lm_core/research_manifests/lmw2-82d55f86c372282cc481ce4baba7ae72.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-82d55f86c372282cc481ce4baba7ae72",
+      "experiments/lm_core/substrate_hybrid/sh06_publication/README.md",
+      "experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py",
+      "experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py",
+      "experiments/lm_core/substrate_hybrid/sh06_publication/validator.py"
+    ]
+  },
+  "object_sha256": "71a51ac52eddd31b2eee4a246a9a4981331f8c9dd053b1d3890abeaa15889b14",
+  "object_type": "decision",
+  "prepublication_commit": "b6e040fb6900adb12c796da0ebbd3ddabbb9e7f3",
+  "prepublication_tree": "edae7d1fbba4c8d778a095bee0252d79d44ec5a4",
+  "report": {
+    "bytes": 8582,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-82d55f86c372282cc481ce4baba7ae72/SH06_INERT_CUSTODY_COMPLETE_DECISION_2026-09-12.md",
+    "sha256": "83e57d82dce290788733388157a44c516bd59ea77819cef8d4e1586ffa5de6a4"
+  },
+  "review_sha256s": [
+    "c319043634eaf63a96c28d04763fa73c2ab116dcefe314356ab65ef6f7cabe62"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-82d55f86c372282cc481ce4baba7ae72",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2a208784b66786a7da8cc94078d0313f85bf68d8e33548162313ceab407f5a5f"
+}
