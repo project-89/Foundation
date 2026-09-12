@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T18:09:40.213382Z",
+  "branch": "codex/run-ce1d028e-20260912t180622z-22776711",
+  "commit": "35516b1146e4e5db3bf1d45548b8c799b15bf850",
+  "content_sha256": "1acb506d93ebb7d3f5e8fc663819ca0a0a2aea297f5dcf912bd381be7360bf2a",
+  "id": "20260912T180940Z-LM-CORE-RIG-handoff-1acb506d93eb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T180759Z-fresh-lm-core-software-referee-88ed7509",
+    "status": "complete",
+    "summary": "Published native software PASS f1d12c8f39aad299b54ac1e7d965a5341fc42a685f1fdb8d8db30e64aa839d31 for exact two-path packet eligibility only. Actual source delta and sealed execution evidence authenticated without rerun; no reference/compiler/scientific acceptance or main movement. Distinct Decision required.",
+    "validation": [
+      "Exact native object, packet prefix, command/environment and raw stream hash verification; native Review publication accepted"
+    ]
+  },
+  "schema_version": 1
+}
