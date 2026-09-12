@@ -1,0 +1,152 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "7ce605cc146270ea9ea7d0c50f25a1c4919c699d49ce17cb8042f474b206984e",
+    "role": "author",
+    "session_id": "20260912T234052Z-codex-retention-sensitivity-v12-author-14503120"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "sh06-full-rig-engineering-and-pinned-provisioning",
+      "max_rung": 0,
+      "statement": "Under the user's request to continue until the full transformer test, qualify and permit protected placement of exactly21 author-source postimages from donordfa7d0e7b4b367fe334decfca1a66e62053d207e against cleanmainbase4c6d7ea570dbbadcbd89b23ada2cf7021694ae08 via accepted qualification_transaction. The unchanged qualified runtime.py/port.py and cleanup helper are inherited inputs, not edits. Only test_rig runs, with disjoint SH06_ENGINEERING_V1|test-rig-v1 inputs, actual learner/control primitives, an explicitly synthetic relay backend, full32lineage/ninearm/14boundary/trajectory census, fullraw-event replay, causalbaseline/null checks, strictwire/epoch guards, realcurrent-checkpoint subprocessrestart, timeout/stream cleanup, injected diskfailure cleanup, producerrefusal and sequentialadaptercall checks. No realmodelimport/load/inference or evaluation-domain seed. This is machinery validation, not useful-learning/transformer evidence; fixture scores must not select scientific code, thresholds, model, prompt, parameters or seeds. Fullfixture/replay900second bound; onefocusedmodule invocation. Only ifqualificationpasses, explicitly provision ONE exclusive dedicated Git-common-relative foundation-coordination-v1/research-runtime-v1/toolchains/sh06-frozen-transformer-v1 directory. Create privatevenv from unchanged exactresearchPython3.12.11, install binary-only numpy2.2.6/torch2.9.1/transformers5.5.0/safetensors0.6.2, record allresolvertransitives/pipreport/venvfileandsymlinkinventory and exactinterpreter; do notmutate sharedresearchPython/NumPy or other environments. Download exactlysix sealed model_lock files of preselected HuggingFaceTB/SmolLM2-135M-Instruct revision12fd25f77366fa6b3b4b768ec3050bf629380bac and verifyclosedinventory/hashes. No modelreplacement, inference, calibration, scientificseed, hidden-layerexperiment orfallback. Provisioning1800second internalbudget, venv120/pip1200/metadata30seconds, bounded120second networkoperations, sampled20GiBdiskfloor/4GiBRSS/16MiBstreams during subprocesses and betweenreads; notcontinuoushardhostguarantees orhermeticbase-stdlibcertificate. Outer3300seconds/16MiBperstream/20GiBfloor. Failedpartialexternaldestination and rawlogs mustremain, nooverwrite/removal/reuse/retryofprovisioning. Generate exactlyruntime_lock.json as new output with actualinventory/interpreter/model/package seals; independentlyreviewitsbytes and actualexternalinventory before sourceplacement. Candidate includes21 exactdonorpostimages plusgeneratedlock(ifprovisioningpasses) andfocusedreceipt. One independent SOFTWARE Review and distinct terminalDecision may jointlyqualify/activate onlytheseexactbytes with ordinarynativecustody; oneinitialreview and atmostoneexplicitlyauthorizedcorrection/recheck, noautomaticexecutionretry. Preserveallhistoricalfailedtranslation/proofattempts; noformalowner/axiom/registry change, historicalcleanup, wholebranchmerge, theorem/hypothesis/rung/capability/scientificcredit, stageacceptance, publication/authority/fencechange orscientificlaunch. Productionbinding/runtimepublicationdispatch remains a separatelyreviewedfuturedelta. Scientificrunner mustfailclosed underproducercustody beforeclaim/model/seeds and laterrequiresactualdistinctexecutor pluscontract/prereg/softwareacceptance. Fullsciencebody remains finite memory-message relay, not transformerreasoning, infinitelearning orphysicalmind evidence."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "sh06-full-rig-and-pinned-model",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "232c2cc5f236c2bd0ae12d213b3aa1b55997619ff730d1d2146ea43cb3bd2355",
+      "work_id": "lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+      "work_spec_sha256": "4a334a9d6067e063a6373eab705397e17334432522802256498a283c20d196ec"
+    }
+  ],
+  "display_id": "SH06_FULL_RIG_ENGINEERING_AND_PINNED_PROVISIONING_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nroot=Path('.').resolve()\nresult=q.qualify(root=root,base='4c6d7ea570dbbadcbd89b23ada2cf7021694ae08',donor='dfa7d0e7b4b367fe334decfca1a66e62053d207e',paths=[\"experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md\",\"experiments/lm_core/substrate_hybrid/sh06/adapter.py\",\"experiments/lm_core/substrate_hybrid/sh06/artifacts.py\",\"experiments/lm_core/substrate_hybrid/sh06/audit_events.py\",\"experiments/lm_core/substrate_hybrid/sh06/backend.py\",\"experiments/lm_core/substrate_hybrid/sh06/execution.py\",\"experiments/lm_core/substrate_hybrid/sh06/experiment.py\",\"experiments/lm_core/substrate_hybrid/sh06/inputs.py\",\"experiments/lm_core/substrate_hybrid/sh06/instrument.py\",\"experiments/lm_core/substrate_hybrid/sh06/memory_worker.py\",\"experiments/lm_core/substrate_hybrid/sh06/metrics.py\",\"experiments/lm_core/substrate_hybrid/sh06/model_lock.json\",\"experiments/lm_core/substrate_hybrid/sh06/model_runtime.py\",\"experiments/lm_core/substrate_hybrid/sh06/model_worker.py\",\"experiments/lm_core/substrate_hybrid/sh06/process_harness.py\",\"experiments/lm_core/substrate_hybrid/sh06/provision_model.py\",\"experiments/lm_core/substrate_hybrid/sh06/runner.py\",\"experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json\",\"experiments/lm_core/substrate_hybrid/sh06/test_rig.py\",\"experiments/lm_core/substrate_hybrid/sh06/validate_results.py\",\"experiments/lm_core/substrate_hybrid/sh06/wire.py\"],tests=['experiments.lm_core.substrate_hybrid.sh06.test_rig'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06','experiments/lm_core/substrate_hybrid/sh06_translation'])\nsys.stdout.buffer.write(q.stable_json(result))\nsys.stdout.buffer.flush()\nfrom experiments.lm_core.substrate_hybrid.sh06.provision_model import provision\nprovision(root,root/'experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json')\n"
+      ],
+      "command_id": "QUALIFY_SH06_FULL_RIG_AND_PROVISION_PINNED_MODEL_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "1392f37365ec2d323f49f64eb004d32f81f500d8d044e1a303d32476071ed060",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "4c6d7ea570dbbadcbd89b23ada2cf7021694ae08",
+  "prepublication_tree": "8e61c677b57b3a92216f55837b36854699841ddf",
+  "question": {
+    "protocol_evidence_id": "SH06_FULL_RIG_ENGINEERING_AND_PINNED_PROVISIONING_V1",
+    "question_key": "ENGINEERING:SH06:FULL_RIG_AND_PINNED_PROVISIONING:V1",
+    "statement": "Does the exact complete SH06 finite experiment machinery pass the full-shape disjoint engineering fixture and strict boundary/cleanup tests, and can the one preselected pinned checkpoint/runtime be provisioned without model loading or scientific execution?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0041.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7ce605cc146270ea9ea7d0c50f25a1c4",
+      "experiments/lm_core/research_manifests/lmw2-7ce605cc146270ea9ea7d0c50f25a1c4.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md",
+      "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+      "experiments/lm_core/substrate_hybrid/sh06/artifacts.py",
+      "experiments/lm_core/substrate_hybrid/sh06/audit_events.py",
+      "experiments/lm_core/substrate_hybrid/sh06/backend.py",
+      "experiments/lm_core/substrate_hybrid/sh06/execution.py",
+      "experiments/lm_core/substrate_hybrid/sh06/experiment.py",
+      "experiments/lm_core/substrate_hybrid/sh06/inputs.py",
+      "experiments/lm_core/substrate_hybrid/sh06/instrument.py",
+      "experiments/lm_core/substrate_hybrid/sh06/memory_worker.py",
+      "experiments/lm_core/substrate_hybrid/sh06/metrics.py",
+      "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+      "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+      "experiments/lm_core/substrate_hybrid/sh06/model_worker.py",
+      "experiments/lm_core/substrate_hybrid/sh06/port.py",
+      "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+      "experiments/lm_core/substrate_hybrid/sh06/provision_model.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json",
+      "experiments/lm_core/substrate_hybrid/sh06/test_rig.py",
+      "experiments/lm_core/substrate_hybrid/sh06/validate_results.py",
+      "experiments/lm_core/substrate_hybrid/sh06/wire.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+      "program/living_mind/work_objects/lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7ce605cc146270ea9ea7d0c50f25a1c4",
+      "experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md",
+      "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+      "experiments/lm_core/substrate_hybrid/sh06/artifacts.py",
+      "experiments/lm_core/substrate_hybrid/sh06/audit_events.py",
+      "experiments/lm_core/substrate_hybrid/sh06/backend.py",
+      "experiments/lm_core/substrate_hybrid/sh06/execution.py",
+      "experiments/lm_core/substrate_hybrid/sh06/experiment.py",
+      "experiments/lm_core/substrate_hybrid/sh06/inputs.py",
+      "experiments/lm_core/substrate_hybrid/sh06/instrument.py",
+      "experiments/lm_core/substrate_hybrid/sh06/memory_worker.py",
+      "experiments/lm_core/substrate_hybrid/sh06/metrics.py",
+      "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+      "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+      "experiments/lm_core/substrate_hybrid/sh06/model_worker.py",
+      "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+      "experiments/lm_core/substrate_hybrid/sh06/provision_model.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json",
+      "experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json",
+      "experiments/lm_core/substrate_hybrid/sh06/test_rig.py",
+      "experiments/lm_core/substrate_hybrid/sh06/validate_results.py",
+      "experiments/lm_core/substrate_hybrid/sh06/wire.py"
+    ]
+  },
+  "work_id": "lmw2-7ce605cc146270ea9ea7d0c50f25a1c4"
+}
