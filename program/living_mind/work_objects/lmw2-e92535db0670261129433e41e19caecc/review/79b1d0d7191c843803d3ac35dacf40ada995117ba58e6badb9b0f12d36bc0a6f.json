@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_SOURCE_PROJECTION",
+      "description": "Rehashed all twelve donor postimages and focused receipt; rejected any whole-branch or wrong-owner implication.",
+      "evidence_sha256": "818f41ce97d14773f73f5f0d787f597b7caf9bc71e6cbf53a38191e446734246",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SEALED_RUN_AUTHENTICATION",
+      "description": "Rehashed Candidate, WorkSpec, raw receipt and streams; matched exact command, environment, parent/tree and closed producer.",
+      "evidence_sha256": "818f41ce97d14773f73f5f0d787f597b7caf9bc71e6cbf53a38191e446734246",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMPARATOR_AND_PARSER_REJECTIONS",
+      "description": "Inspected actual saved 9+3 method results and finite wrong-type, row, field, wire and authority-smuggling vectors.",
+      "evidence_sha256": "818f41ce97d14773f73f5f0d787f597b7caf9bc71e6cbf53a38191e446734246",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FORMAL_EXECUTION_ESCALATION",
+      "description": "Lean owners, oracle, corpus and full harness remain UNVERIFIED; separate frozen formal Work after clean-main admission required.",
+      "evidence_sha256": "818f41ce97d14773f73f5f0d787f597b7caf9bc71e6cbf53a38191e446734246",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FINITE_TEST_AND_HOST_LIMITS",
+      "description": "Synthetic rows, finite parser negatives, default-field embedding and inherited host/cache trust are not universal translation or OS proof.",
+      "evidence_sha256": "818f41ce97d14773f73f5f0d787f597b7caf9bc71e6cbf53a38191e446734246",
+      "outcome": "not_applicable"
+    }
+  ],
+  "display_id": "SH06_SAME_BYTE_INSTRUMENT_SOURCE_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T183312Z-codex-retention-builder-v1-4-c3274a96"
+  },
+  "object_sha256": "79b1d0d7191c843803d3ac35dacf40ada995117ba58e6badb9b0f12d36bc0a6f",
+  "object_type": "review",
+  "prepublication_commit": "f46181dff80bd4f194100bbf394f0d9a15b29f87",
+  "prepublication_tree": "76262a77a1baa13c6547f7f13d48edd653288d1f",
+  "punches": [],
+  "report": {
+    "bytes": 10580,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e92535db0670261129433e41e19caecc/SH06_SOURCE_ADMISSION_SOFTWARE_REVIEW_2026-09-12.md",
+    "sha256": "818f41ce97d14773f73f5f0d787f597b7caf9bc71e6cbf53a38191e446734246"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "818f41ce97d14773f73f5f0d787f597b7caf9bc71e6cbf53a38191e446734246",
+    "role": "software_reviewer",
+    "session_id": "20260912T183930Z-fresh-lm-core-software-referee-ccdcd22f"
+  },
+  "schema_version": 2,
+  "target_sha256": "6afdf23bf7b22b55b03f89508452578d6dce24ab08aac735f31ef696d292e47c",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-e92535db0670261129433e41e19caecc",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "818b7601262b8e9f9b963e24823d7cdb75f81cf2b0a088b0968ad06bd23e7fb2"
+}
