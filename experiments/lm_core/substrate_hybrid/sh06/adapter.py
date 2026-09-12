@@ -93,6 +93,27 @@ class FrozenTransformer:
         # Fixed tie rule, neither answer-dependent tuning nor output patching.
         return scores[1] > scores[0], scores
 
+    def decide_batch(self, queries):
+        """Sequential real inference, with frozen-state checks around one batch.
+
+        This amortizes parameter hashing only. Every item still executes both
+        original full continuations; no prompt, score or KV cache is retained.
+        No padded/batched tensor arithmetic changes the original score rule.
+        """
+        if type(queries) is not list or not 1 <= len(queries) <= 64:
+            raise ValueError("invalid query batch")
+        for query in queries:
+            if type(query) is not dict or set(query) != {"cue", "prediction"}:
+                raise ValueError("noncanonical model query")
+            prompt(query["cue"], query["prediction"])
+        self.assert_frozen()
+        results = []
+        for query in queries:
+            scores = self._scores(query["cue"], query["prediction"])
+            results.append({"action": scores[1] > scores[0], "scores": list(scores)})
+        self.assert_frozen()
+        return results
+
     def _scores(self, cue_name, prediction):
         text = prompt(cue_name, prediction)
         ids = self.tokenizer.encode(text, add_special_tokens=False)
