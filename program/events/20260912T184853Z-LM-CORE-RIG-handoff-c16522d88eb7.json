@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-12T18:48:53.819040Z",
+  "branch": "codex/sh06-runtime-bridge-20260910",
+  "commit": "f2601655fa78d1610ddd1360808d64a4ff00f882",
+  "content_sha256": "c16522d88eb7ee8854e3f5da5d03562abcb802510a2a91754a69856a9fe1cfba",
+  "id": "20260912T184853Z-LM-CORE-RIG-handoff-c16522d88eb7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register from canonical main after protected source placement closes, then one bounded native run1200s/16MiB/20GiB with no retry."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260912T184211Z-codex-retention-builder-v1-4-70027856",
+    "status": "complete",
+    "summary": "Frozen substantive formal invocation manifest at f2601655. Requires all twelve accepted postimages already in clean-main HEAD and already_activated transaction mode; one 399-row comparison, no comparator/parser rerun. Exact accepted source-admission dependency832f6fc4 bound.",
+    "validation": [
+      "Manifest/source inspected and git diff --check. No compiler/fixture/learner/model execution during preparation."
+    ]
+  },
+  "schema_version": 1
+}
