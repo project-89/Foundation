@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T23:33:00.621035Z",
+  "branch": "codex/run-4bffb360-20260912t232724z-70cda340",
+  "commit": "d4c6f9444c273071b8b8423fc0c9703bb71b0d68",
+  "content_sha256": "2c9b1d05e683dc524847b821d54aa5324ad529079b7db2dbfdb660dee5af2db9",
+  "id": "20260912T233300Z-LM-CORE-RIG-handoff-2c9b1d05e683",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may decide exact reference provenance only, excluding full SH03 scientific exit, SH04 acceptance and SH06 launch."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T233057Z-fresh-lm-core-software-referee-0016c08a",
+    "status": "complete",
+    "summary": "Published SH03 historical formal-reference SOFTWARE PASS 18c3c0f7cdf41c4a2b3fe40ef62303e81393dc12e4ffc877900b81a57b1f5ddb; conditional discrete-servo and historical trust limits retained, no source/main/science change.",
+    "validation": [
+      "Authenticated saved native Candidate and single raw run, nine file pins and source maps, conditional theorem, historical audit failures, accepted SH02 dependency and integration ancestry; no compiler/tests/model execution."
+    ]
+  },
+  "schema_version": 1
+}
