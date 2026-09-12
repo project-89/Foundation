@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-12T19:54:50.701709Z",
+  "branch": "codex/run-189f6949-20260912t193247z-d05e3db5",
+  "commit": "d5f7798fb7ebfea915f01487204afcae2075c70a",
+  "content_sha256": "22576dbb6f923d033c735a3df1f87f516e88d47459ee806a03495afef5c559a9",
+  "id": "20260912T195450Z-LM-CORE-RIG-handoff-22576dbb6f92",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Stop. Further execution, repair, budget change, resealing, cleanup or main placement requires new authority; preserve this failed lineage and untouched raw archive."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260912T195151Z-fresh-lm-core-evidence-adjudicator-2183d6a8",
+    "status": "complete",
+    "summary": "Published bounded native BLOCKED Decision eb09bb80bea495a6b8564eebb54f23d5c8f3a8f1c5e49c13ef7625ad0d12d27c for failed sole corrected SH06 attempt. Inner cleanup EPERM and incomplete unsealed trace deny finite qualification; null integration; no correction or supersession; both failures preserved and corrected execution/review budget exhausted.",
+    "validation": [
+      "Native affected-closure check PASS projects blocked with software FATAL after committed Decision; saved evidence inspected read-only, no execution replay or source mutation."
+    ]
+  },
+  "schema_version": 1
+}
