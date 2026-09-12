@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-12T23:22:27.414371Z",
+  "branch": "main",
+  "commit": "ea267f6248ceaeda8233e5746f5f74c87c7fcdcc",
+  "content_sha256": "f37cfbe542268d71be42a8bd24272c365b0b6c84bef6b4e7d9f46918bd89e09a",
+  "id": "20260912T232227Z-LM-CORE-RIG-handoff-f37cfbe54226",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Separate serial SH03 historical binding and full SH06 rig completion."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260912T232118Z-codex-sol-0d842a24",
+    "status": "complete",
+    "summary": "Placed exact accepted SH02 historical formal-reference receipt and native custody. Decision2fedcb6f0452d85738b7cc4e4b72cbe59bfb812240566c396742ba384ffda53b excludes raw false stage field, which remains untouched.",
+    "validation": [
+      "Exact9path delta inspected; clean main ancestor; independent Decision report read; no source or science."
+    ]
+  },
+  "schema_version": 1
+}
