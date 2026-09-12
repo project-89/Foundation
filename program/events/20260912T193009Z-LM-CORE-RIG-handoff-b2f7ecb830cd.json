@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T19:30:09.984769Z",
+  "branch": "codex/sh06-runtime-bridge-20260910",
+  "commit": "5ab0f7cb7d229250ecebbfe0a30c707ab79bc7ca",
+  "content_sha256": "b2f7ecb830cd4e4f385324ea385a2900f2f47e5f1f192574277629404830d955",
+  "id": "20260912T193009Z-LM-CORE-RIG-handoff-b2f7ecb830cd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register absolute manifest from clean canonical main after integrator closure, then one bounded formal run."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T192922Z-codex-retention-sensitivity-v12-author-f80f97bd",
+    "status": "complete",
+    "summary": "Frozen one corrected formal recheck: exact accepted Oracle donor ff2486fc and unchanged11 sources/harness/corpus/limits; prior failed Work and one remaining execution/review budget explicit.",
+    "validation": [
+      "git diff --check passed; dependencies bind original source admission and exact Oracle repair Decisione3d22889; no command executed."
+    ]
+  },
+  "schema_version": 1
+}
