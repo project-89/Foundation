@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nroot=Path('.').resolve()\npaths=[\"Foundation/Rung0_Substrate/ExecutableAssociationController.lean\",\"Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean\",\"experiments/lm_core/substrate_hybrid/sh06/port.py\",\"experiments/lm_core/substrate_hybrid/sh06/runtime.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean\",\"experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md\",\"experiments/lm_core/substrate_hybrid/sh06_translation/cases.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/compare.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py\"]\nfor path in paths:\n    assert q.blob_identity(root,'HEAD',path)==q.blob_identity(root,'750f9428540cda8efec0bdfb84f71cdab3e05c88',path), 'formal source must already be on clean main: '+path\nresult=q.qualify(root=root,base='261717a6cf4a3415c01e813817515cca727281ed',donor='750f9428540cda8efec0bdfb84f71cdab3e05c88',paths=paths,tests=['experiments.lm_core.substrate_hybrid.sh06_translation.test_translation'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06','experiments/lm_core/substrate_hybrid/sh06_translation'])\nassert result['mode']=='already_activated'\nsys.stdout.buffer.write(q.stable_json(result))"
+  ],
+  "authority_commit": "71d12756f06942318b1549fe7dd1312d2c62d488",
+  "authority_tree": "1ea940a2d1de44e2549aad9b9795f05606d533ac",
+  "command_id": "QUALIFY_SH06_SAME_BYTE_REFERENCE_TRANSLATION_V1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "804e4bc8ab5dfa8dd61bb90c2127126a63f4dc49b8558637eb8dbbb2899fa4ea",
+    "role": "producer",
+    "session_id": "20260912T185311Z-codex-retention-builder-v1-4-5045ea3d"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 2395,
+    "sha256": "cf72a1d18fe3b86acc2c0d378cd27cd27ff6545afd976c204e77c51b1f77a947"
+  },
+  "stdout": {
+    "bytes": 3344,
+    "sha256": "4ed6564faef08f7cc913a18ba6cd1ffb4167d0fbc45aab266d39c539647f0d55"
+  },
+  "work_id": "lmw2-070c162f8e1f1beccb53c98f9e4ae7bc",
+  "work_spec_sha256": "34547497d2ca8faac679db8469eca338bfd2c772c277b61a725d72cdf1e78097"
+}
