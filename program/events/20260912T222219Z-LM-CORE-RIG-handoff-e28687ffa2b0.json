@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T22:22:19.932890Z",
+  "branch": "codex/sh06-full-run-20260912",
+  "commit": "3d9196ae9d7c86878f7227db31e28ffa2c627b41",
+  "content_sha256": "e28687ffa2b05a56a7df5ee9f4afd4138ba270d9e639a507b5e3e7ad99fce6aa",
+  "id": "20260912T222219Z-LM-CORE-RIG-handoff-e28687ffa2b0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Run separatelyregistered formaltranslation once; independently review savedresult; prospectiveSH01archivalbinding and fullrunner authoring remain unfinished. COMPLETE describes this preparation lease only, notSH06/fullrun."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T221111Z-codex-retention-sensitivity-v12-author-f1afcb89",
+    "status": "complete",
+    "summary": "Prepared and committed prospective full399row translation manifest, archivalSH01binding manifest, fullrunpreparation note and unchanged prior transformer adapter/lock in sourcebranch3d9196ae. No modeldownload/inference/learner task executed.",
+    "validation": [
+      "git diff --check passed; historicalSH01owner and successfulrawlogs hashmatch; exact research runtime metadata shows torch/transformers/safetensors absent. Fulltranslation separatelyregisteredWork1a9db6fa, source-scopednotwholebranch."
+    ]
+  },
+  "schema_version": 1
+}
