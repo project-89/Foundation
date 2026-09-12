@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "display_id": "SH06_INERT_RESULT_CUSTODY_SUPPORT_001",
+  "experiment_type": "engineering",
+  "question": "Does the exact four-file inert SH06 custody-support projection reject malformed, tampered and prematurely credited result envelopes while preserving the disabled production route?",
+  "question_key": "ENGINEERING:SH06:INERT_RESULT_CUSTODY_SUPPORT:V1",
+  "protocol_evidence_id": "SH06_INERT_RESULT_CUSTODY_QUALIFICATION_V1",
+  "claim": {
+    "claim_id": "sh06-inert-result-custody-source-qualification-and-protected-integration",
+    "max_rung": 0,
+    "statement": "Credit-false exact-byte engineering qualification and protected integration of the four named inert support postimages from donor f84de04da8c0066a874ea11dc3bae6bb29d27147 against base 4f35598782a9d91ab7cc6c374d45631b6955b3a1. Run the focused synthetic custody tests once via the activated qualification transaction. One independent native software Review and distinct COMPLETE Decision may jointly qualify and integrate precisely these postimages; no receipt-only sequel. The production entry point remains unconditionally disabled and the publisher/registrar supported protocol sets remain unchanged. This does not activate an SH06 publish route, qualify a numerical result validator, accept SH01-05 evidence, test learning, run/download a transformer, grant a theorem/scientific/capability claim, publish/recover science, alter an activation certificate/fence/journal, reopen old attempts, or merge the accumulated authoring branch. A later exact frozen production-binding delta requires independent qualification and acceptance."
+  },
+  "command": {
+    "command_id": "QUALIFY_INTEGRATE_SH06_INERT_RESULT_CUSTODY_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.'),base='4f35598782a9d91ab7cc6c374d45631b6955b3a1',donor='f84de04da8c0066a874ea11dc3bae6bb29d27147',paths=['experiments/lm_core/substrate_hybrid/sh06_publication/README.md','experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py','experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py','experiments/lm_core/substrate_hybrid/sh06_publication/validator.py'],tests=['experiments.lm_core.substrate_hybrid.sh06_publication.test_validator'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06_publication'])\nsys.stdout.buffer.write(q.stable_json(result))"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-6fcdd35e71e54e61c7340263244118f6",
+      "work_spec_sha256": "48e3dfeb76dc3d6f2dd02b078c5ab50535e682a39964bf3d8ad2023e59cd54c8",
+      "decision_sha256": "5a71003be695afba95346d9fc0dee5517fcbc706ead64692c39be3d7efa28787"
+    }
+  ],
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0041",
+      "hypothesis_definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "read_paths": [
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/hypotheses/LMHYP-0041.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-6fcdd35e71e54e61c7340263244118f6"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/sh06_publication/README.md",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/validator.py"
+  ],
+  "scheduling": {
+    "priority": "P1",
+    "resource_class": "experiment_light",
+    "concurrency_group": "sh06-result-custody-engineering",
+    "conflicts_with": []
+  }
+}
