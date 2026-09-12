@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SAVED_FAILURE_CUSTODY",
+      "description": "Actual exit1, raw traceback/stream hashes,21 exact donor postimages and failed focused receipt authenticated.",
+      "evidence_sha256": "90e54ecdac3469ae107c03f1852cdd4d77ea24059e32fdc90ffa8347236a9ba5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TERMINAL_RESPONSE_KIND",
+      "description": "Observed validator failure; close-to-closed grammar mismatch is the source-derived cause.",
+      "evidence_sha256": "90e54ecdac3469ae107c03f1852cdd4d77ea24059e32fdc90ffa8347236a9ba5",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PARTIAL_TEST_PROMOTION",
+      "description": "13 passing methods and full generation prefix do not establish full replay/qualification or model readiness.",
+      "evidence_sha256": "90e54ecdac3469ae107c03f1852cdd4d77ea24059e32fdc90ffa8347236a9ba5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CORRECTION_BUDGET",
+      "description": "Recommend only terminal-kind correction and one explicitly authorized corrected invocation under original absolute 00:38:26Z deadline; no fresh3300second clock.",
+      "evidence_sha256": "90e54ecdac3469ae107c03f1852cdd4d77ea24059e32fdc90ffa8347236a9ba5",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCIENTIFIC_SCOPE",
+      "description": "Production remains separately gated; synthetic relay fixture, sampled resource limits and software actuator convention grant no scientific/model/SH06 positive.",
+      "evidence_sha256": "90e54ecdac3469ae107c03f1852cdd4d77ea24059e32fdc90ffa8347236a9ba5",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "SH06_FULL_RIG_ENGINEERING_AND_PINNED_PROVISIONING_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T234329Z-codex-retention-builder-v1-4-10f21f17"
+  },
+  "object_sha256": "80f7bba62ae8e97734aad9bd5d655f9d1d38a86cfa285de6cab3945a6c8e150a",
+  "object_type": "review",
+  "prepublication_commit": "2b61c3f2f5c8581079dd8e387282bba847601523",
+  "prepublication_tree": "ce6257f6d6a76846bed095666f29320ee91c6fe7",
+  "punches": [
+    {
+      "description": "Replay demands close response kind close, but actual worker returns closed; full-shape fixture errors before downstream replay/metric/mutation/seal completion and provisioning is not reached.",
+      "evidence_sha256": "90e54ecdac3469ae107c03f1852cdd4d77ea24059e32fdc90ffa8347236a9ba5",
+      "punch_id": "F1_TERMINAL_RESPONSE_KIND",
+      "severity": "P1"
+    }
+  ],
+  "report": {
+    "bytes": 9092,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7ce605cc146270ea9ea7d0c50f25a1c4/FULL_RIG_ENGINEERING_FAILURE_SOFTWARE_REVIEW_2026-09-12.md",
+    "sha256": "90e54ecdac3469ae107c03f1852cdd4d77ea24059e32fdc90ffa8347236a9ba5"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "90e54ecdac3469ae107c03f1852cdd4d77ea24059e32fdc90ffa8347236a9ba5",
+    "role": "software_reviewer",
+    "session_id": "20260912T234910Z-fresh-lm-core-software-referee-9d4ce58b"
+  },
+  "schema_version": 2,
+  "target_sha256": "5d3325c7549504093be8804619bcdd2c2a65e9d3d4b40c2804309ed05b921bbe",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-7ce605cc146270ea9ea7d0c50f25a1c4",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1392f37365ec2d323f49f64eb004d32f81f500d8d044e1a303d32476071ed060"
+}
