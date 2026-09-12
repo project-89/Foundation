@@ -10,6 +10,7 @@ from pathlib import Path
 import pwd
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -50,6 +51,35 @@ def save(path, raw):
     path.chmod(0o444)
 
 
+def owner_products(root):
+    products = []
+    for owner in OWNERS:
+        relative = Path(*owner.split("."))
+        for directory in (root / ".lake/build/lib/lean", root / ".lake/build/ir"):
+            products.extend((directory / relative.parent).glob(relative.name + ".*"))
+    if any(path.is_symlink() or not path.is_file() for path in products):
+        raise RuntimeError("unsafe owner product")
+    return sorted(products)
+
+
+def stop_group(process):
+    """Kill and await this child's process group, not just its leader."""
+    until = time.monotonic() + 10
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    process.wait(timeout=10)
+    while True:
+        try:
+            os.killpg(process.pid, 0)
+        except ProcessLookupError:
+            return
+        if time.monotonic() >= until:
+            raise RuntimeError("child group did not quiesce; logs remain unsealed")
+        time.sleep(0.05)
+
+
 def child(argv, root, output, label, environment, deadline, timeout):
     """Bound children and preserve all outputs, including failures and timeouts."""
     paths = [output / (label + suffix) for suffix in (".stdout", ".stderr")]
@@ -65,17 +95,16 @@ def child(argv, root, output, label, environment, deadline, timeout):
                 if any(path.stat().st_size > 8 * 1024**2 for path in paths):
                     stop = "output_limit"
                 if stop:
-                    os.killpg(process.pid, signal.SIGKILL)
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
                     break
                 time.sleep(0.05)
             code = process.wait(timeout=10)
         finally:
-            # No background descendants from the command may outlive custody.
-            try:
-                os.killpg(process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            process.wait(timeout=10)
+            # Trusted commands do not escape the group; this is not OS confinement.
+            stop_group(process)
     for path in paths:
         path.chmod(0o444)
     record = {"argv": argv, "exit": code, "stop": stop,
@@ -111,22 +140,38 @@ class TranslationTests(unittest.TestCase):
             env.pop(key, None)
         requests = cases.requests()
         tapes = cases.tapes()
-        self.assertTrue(1 <= len(requests) <= 1024)
+        self.assertEqual(len(requests), 399)
         self.assertEqual([r["id"] for r in requests], [f"case-{i:04d}" for i in range(len(requests))])
         self.assertEqual(len(tapes), 19)
+        self.assertEqual([len(tape) for tape in tapes], [18] * 3 + [589824] * 4 + [18] * 12)
+        for request in requests:
+            self.assertEqual(set(request), {"id", "kind", "memory", "argument", "sample",
+                                            "cue", "observed", "cell", "tape", "wire"})
         save(out / "requests.json", C.stable(requests))
         for index, tape in enumerate(tapes):
             save(out / f"tape-{index}.bin", tape)
         inputs = [out / "requests.json"] + [out / f"tape-{i}.bin" for i in range(19)]
         inputs_before = inventory(inputs)
         save(out / "input-manifest.json", C.stable(inputs_before))
-        # One build of the unchanged owners; no historical proof driver/audit.
+        # Fail on inherited owners, rather than silently reusing or deleting them.
+        self.assertEqual(owner_products(root), [])
+        save(out / "owners-before-build.json", C.stable([]))
+        # One fresh build of the unchanged owners; no historical proof driver/audit.
         child([str(toolroot / "bin/lake"), "--no-cache", "build", *OWNERS],
               root, out, "reference-build", env, deadline, 600)
-        # Lake derives the ordered import environment from this isolated clone.
-        raw = child([str(toolroot / "bin/lake"), "--no-cache", "env", "lean", "--run",
-                     str(root / SOURCE / "Oracle.lean"), str(out)],
+        for owner in OWNERS:
+            self.assertTrue((root / ".lake/build/lib/lean" /
+                             (owner.replace(".", "/") + ".olean")).is_file())
+        built_owners = inventory(owner_products(root))
+        save(out / "owners-before-oracle.json", C.stable(built_owners))
+        # The exec-only launcher records Lake's ordered import environment and
+        # rejects owner shadowing before replacing itself with the pinned Lean.
+        raw = child([str(toolroot / "bin/lake"), "--no-cache", "env",
+                     sys.executable, "-I", "-B", str(root / SOURCE / "oracle_exec.py"),
+                     str(toolroot / "bin/lean"), str(root), str(out)],
                     root, out, "lean-oracle", env, deadline, 600)
+        self.assertEqual(inventory(owner_products(root)), built_owners)
+        save(out / "owners-after-oracle.json", C.stable(built_owners))
         lean_rows = C.decode_rows(raw)
         expected_ids = [(r["id"], r["kind"]) for r in requests]
         self.assertEqual([(r["id"], r["kind"]) for r in lean_rows], expected_ids)
@@ -135,16 +180,20 @@ class TranslationTests(unittest.TestCase):
                                        object_pairs_hook=C.reject_duplicate_keys)
         consumed_tapes = tuple((out / f"tape-{i}.bin").read_bytes() for i in range(19))
         python_rows = C.execute(R, consumed_requests, consumed_tapes)
+        self.assertLess(time.monotonic(), deadline)
         self.assertEqual([(r["id"], r["kind"]) for r in python_rows], expected_ids)
         save(out / "python-output.json", C.stable(python_rows))
         C.compare(lean_rows, python_rows)
         self.assertEqual(inventory(inputs), inputs_before)
         for relative, expected in PINS.items():
             self.assertEqual(digest((root / relative).read_bytes()), expected)
+        for name, expected in TOOL_PINS.items():
+            self.assertEqual(digest((toolroot / "bin" / name).read_bytes()), expected)
         artifacts = inventory(sorted(path for path in out.iterdir() if path.is_file()))
         result = {"status": "finite_translation_checks_passed", "credit": False,
                   "rows": len(requests), "inputs": inputs_before, "artifacts": artifacts,
                   "source_pins": PINS, "tool_pins": TOOL_PINS,
+                  "owner_products": built_owners,
                   "limitations": ["finite corpus, not universal translation equivalence",
                                   "inherited offline cache/toolchain trusted",
                                   "no PRNG, sensor, process isolation, model or science"]}

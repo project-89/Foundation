@@ -170,7 +170,7 @@ def main (args : List String) : IO UInt32 := do
   let input ← IO.FS.readFile (root / "requests.json")
   let json ← checked (Json.parse input)
   let requests : Array Request ← checked (fromJson? json)
-  unless requests.size ≤ 1024 do throw (IO.userError "too many requests")
+  unless requests.size == 399 do throw (IO.userError "wrong frozen request count")
   let mut tapes := #[]
   for index in List.range 19 do
     tapes := tapes.push (← IO.FS.readBinFile (root / s!"tape-{index}.bin"))
