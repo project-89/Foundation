@@ -56,6 +56,10 @@ class ComparatorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             C.compare([self.rows[0]] * 2, [self.rows[0]] * 2)
 
+    def test_empty_agreement_is_not_a_certificate(self):
+        with self.assertRaises(ValueError):
+            C.compare([], [])
+
     def test_decode_duplicates_nonfinite_truncation_and_excess(self):
         for raw in (b'{"id":1,"id":2}\n', b'{"x":NaN}\n', b'{}',
                     b'x' * (4 * 1024**2 + 1)):

@@ -13,7 +13,7 @@ def stable(value):
 
 def compare(expected, actual):
     """Never conflate booleans and integers or silently zip partial corpora."""
-    if type(expected) is not list or type(actual) is not list or len(expected) != len(actual):
+    if type(expected) is not list or type(actual) is not list or not expected or len(expected) != len(actual):
         raise ValueError("row count/type differs")
     if len({row["id"] for row in expected}) != len(expected):
         raise ValueError("duplicate expected row")
