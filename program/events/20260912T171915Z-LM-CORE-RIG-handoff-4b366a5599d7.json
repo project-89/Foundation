@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T17:19:15.154421Z",
+  "branch": "codex/run-aba7ae72-20260912t171414z-96699278",
+  "commit": "52b0079b2283c6e12f29eb1dcd64a8fe311b1d37",
+  "content_sha256": "4b366a5599d7a6a6284e339b01d2b3f12e59fbc3017bc94acc94b40d9a024de7",
+  "id": "20260912T171915Z-LM-CORE-RIG-handoff-4b366a5599d7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T171546Z-fresh-lm-core-software-referee-7499c40c",
+    "status": "complete",
+    "summary": "Published independent native software PASS c319043634eaf63a96c28d04763fa73c2ab116dcefe314356ab65ef6f7cabe62 for exact inert SH06 custody Candidate. Authenticated donor, receipt and raw streams; inherited 27 passing tests without rerun. No science, source changes or main movement. Limitations preserved; distinct Decision required.",
+    "validation": [
+      "Exact source and sealed evidence hash authentication; native Review publication accepted"
+    ]
+  },
+  "schema_version": 1
+}
