@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_DONOR_AND_RUN",
+      "description": "Authenticated five donor postimages, focused receipt, Candidate/WorkSpec/raw digests and17 saved test result.",
+      "evidence_sha256": "093e299ac3bc1d92e0112048a95ee35334e81688e3a44a5d4a2ba2117f7c40a4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EPERM_IS_NOT_ABSENCE",
+      "description": "Only ESRCH proves group absence; signal-time EPERM requires subsequent absence, reaping and final probe.",
+      "evidence_sha256": "093e299ac3bc1d92e0112048a95ee35334e81688e3a44a5d4a2ba2117f7c40a4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILED_STOP_PROMOTION",
+      "description": "Timeout/output failures persist after cleanup; cleanup errors yield explicitly unsealed diagnostics without normal receipt.",
+      "evidence_sha256": "093e299ac3bc1d92e0112048a95ee35334e81688e3a44a5d4a2ba2117f7c40a4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAN_AND_SPEED_OVERCLAIM",
+      "description": "Hoisted cutoff and unchanged proof statements remain uncompiled/unverified; synthetic process tests imply no formal parity or speed.",
+      "evidence_sha256": "093e299ac3bc1d92e0112048a95ee35334e81688e3a44a5d4a2ba2117f7c40a4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HOST_AND_TEST_LIMITS",
+      "description": "Mocked EPERM is not original-host diagnosis; monitor-error injection and hostile PGID reuse/escaped-group coverage absent.",
+      "evidence_sha256": "093e299ac3bc1d92e0112048a95ee35334e81688e3a44a5d4a2ba2117f7c40a4",
+      "outcome": "not_applicable"
+    }
+  ],
+  "display_id": "SH06_ORACLE_EXECUTION_REPAIR_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260912T220932Z-codex-retention-builder-v1-4-a8b8a244"
+  },
+  "object_sha256": "fd061b28646323c14e08c7dcc5719a7e0c3a564614b086fefd6d65b35a7b3620",
+  "object_type": "review",
+  "prepublication_commit": "2ba1e10c7513e5a445affd56b096a2e7d049622d",
+  "prepublication_tree": "f2699ad17e1aacbe14f009f32a337c906258d22f",
+  "punches": [],
+  "report": {
+    "bytes": 6976,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-85078c6599d93e4481502394ee4cc741/EXECUTION_REPAIR_V2_SOFTWARE_REVIEW_2026-09-12.md",
+    "sha256": "093e299ac3bc1d92e0112048a95ee35334e81688e3a44a5d4a2ba2117f7c40a4"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "093e299ac3bc1d92e0112048a95ee35334e81688e3a44a5d4a2ba2117f7c40a4",
+    "role": "software_reviewer",
+    "session_id": "20260912T221112Z-fresh-lm-core-software-referee-d11930d5"
+  },
+  "schema_version": 2,
+  "target_sha256": "7f00d133fb2f81fbb0cd83492272ab8957d4cf8a6bda11b9305c0f39a7abc246",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-85078c6599d93e4481502394ee4cc741",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "59b21a6a959445736edf65f8956971f030962fa4431fa21a94acb76416518737"
+}
