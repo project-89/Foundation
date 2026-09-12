@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-12T17:11:27.206806Z",
+  "branch": "codex/register-aba7ae72-e4b186f8",
+  "commit": "a0646431a64580a5b4d5239c218e335dad1c2116",
+  "content_sha256": "906dfb429e5584ae80b0afe43917937a4c8f1c4b071e83ef94e8cf8a04d2909c",
+  "id": "20260912T171127Z-LM-CORE-RIG-handoff-906dfb429e55",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-82d55f86c372282cc481ce4baba7ae72"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260912T171120Z-codex-retention-sensitivity-v12-author-3e1a6ee5",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH06_INERT_RESULT_CUSTODY_SUPPORT_001 (lmw2-82d55f86c372282cc481ce4baba7ae72).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
