@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-12T22:00:21.837252Z",
+  "branch": "codex/sh06-full-run-20260912",
+  "commit": "2b2647ad40806d97b3ef9317b4dc6ab2f4c8854a",
+  "content_sha256": "805827cb02e90df7fe8979f24cb9de8ee0a168ea564fbc28d094630cf720302c",
+  "id": "20260912T220021Z-LM-CORE-RIG-handoff-805827cb02e9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register native exact five-source engineering qualification; then independent Review/Decision and source placement before new formal translation execution."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260912T215310Z-codex-retention-builder-v1-4-2b88b905",
+    "status": "complete",
+    "summary": "Frozen V2 source2b2647ad: exact Lean cutoff sharing with unchanged refinement statements; single fail-closed group cleanup and17 synthetic process tests. No tests or compiler executed yet.",
+    "validation": [
+      "git diff --check passed. Historical failed Work070c and598458 and raw streams unchanged; no model/scientific operations."
+    ]
+  },
+  "schema_version": 1
+}
