@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "display_id": "SH06_SAME_BYTE_TRANSLATION_EXECUTION_V2_001",
+  "experiment_type": "formal",
+  "question": "Does the unchanged Python SH06 runtime agree exactly with the actual Lean executable references on all 399 frozen deterministic request rows, including intermediate states and all sixteen control fields?",
+  "question_key": "FORMAL:SH06:SAME_BYTE_REFERENCE_TRANSLATION:EXECUTION_V2",
+  "protocol_evidence_id": "SH06_SAME_BYTE_REFERENCE_TRANSLATION_EXECUTION_V2",
+  "claim": {
+    "claim_id": "sh06-finite-same-byte-reference-translation-qualification",
+    "max_rung": 0,
+    "statement": "One prospective formal execution under the user's new instruction to continue until the full transformer test. Preserve both failed translation Works lmw2-070c162f8e1f1beccb53c98f9e4ae7bc and lmw2-598458ccf5edb0fa5b122c1d189f6949, BLOCKED Decisions7a4d0ab7515c25027065af9dd3a983fb77122f1724e7bb20f9db5aba82367f05 and eb09bb80bea495a6b8564eebb54f23d5c8f3a8f1c5e49c13ef7625ad0d12d27c and closed evidence tips2019710b7e04d4469581e58dd692d317e5008740 and cf2a185d5ecf6063cbdec6e26a240fc17b24d089. No retroactive PASS, supersession, scar replacement or hidden budget reset. Exact five-file execution repair was independently accepted by Work85078c6599d93e4481502394ee4cc741 Decision6a2be93855ff44e25f63179ca825fd35d8a45072e34fb466001e1b07cbf2cdfe and placed on clean main; compilation/equality/speed were explicitly unverified. This new command must require all fifteen exact postimages from donor2b2647ad40806d97b3ef9317b4dc6ab2f4c8854a already present in registered clean main, using base261717a6cf4a3415c01e813817515cca727281ed and the accepted qualification transaction in already_activated mode. One fresh focused build must compile both executable owners and unchanged imports, including existing observations_refine/train_refines/guarded_refines proof terms, without new axioms, unsafe/native shortcuts or increased limits. Then one actual Lean Oracle run and unchanged Python consume the same399 ordered requests and19 fixed tape files; compare every intermediate state and all16control fields, preserving input/source/tool/product/import-order seals. No scientific task seeds or model operations. The exact cutoff-sharing optimization changes execution cost, not the learner, polynomial, update, guard, corpus, comparator, parser or toolchain. Cleanup remains fail-closed on unknown group state, preserves timeouts/output limits, and leaves failed-quiescence streams unsealed. Source limitations, including unresolved original-host EPERM cause, remain. Preserve outer1200s/16MiB perstream/20GiB diskfloor, internal1050s/600schildcaps/8MiBstreams,10scleanup and4MiBdecoder. No larger budget or corpus substitution. Previously accepted comparator/parser/process tests are inherited, not rerun. A terminal acceptance covers only this finite same-byte implementation comparison and successful compilation in this run, not universal translation, arbitrary-control reachability, PRNG/sensor/float correctness, hostile-process/epoch confinement, crash atomicity, useful-learning/transformer/physical-device results, new registry/theorem/rung/capability credit, SH01-05 native acceptance or SH06 scientific closure. One execution, one initial software review and at most one explicitly authorized correction/recheck under the same prospective budget; no automatic retries, old proof drivers, source repairs inside this run, publisher/authority/fence mutations, historical cleanup or whole-branch merge. Failure is preserved and requires classification before any further action. The reviewed successful receipt and ordinary Candidate/Review/Decision custody may be integrated narrowly."
+  },
+  "command": {
+    "command_id": "QUALIFY_SH06_SAME_BYTE_REFERENCE_TRANSLATION_V2",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nroot=Path('.').resolve()\npaths=[\"Foundation/Rung0_Substrate/ExecutableAssociationController.lean\",\"Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean\",\"experiments/lm_core/substrate_hybrid/sh06/port.py\",\"experiments/lm_core/substrate_hybrid/sh06/runtime.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/EXECUTION_REPAIR_V2.md\",\"experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean\",\"experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md\",\"experiments/lm_core/substrate_hybrid/sh06_translation/cases.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/compare.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_process_control.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py\"]\nfor path in paths:\n    assert q.blob_identity(root,'HEAD',path)==q.blob_identity(root,'2b2647ad40806d97b3ef9317b4dc6ab2f4c8854a',path), 'formal source must already be on clean main: '+path\nresult=q.qualify(root=root,base='261717a6cf4a3415c01e813817515cca727281ed',donor='2b2647ad40806d97b3ef9317b4dc6ab2f4c8854a',paths=paths,tests=['experiments.lm_core.substrate_hybrid.sh06_translation.test_translation'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06','experiments/lm_core/substrate_hybrid/sh06_translation'])\nassert result['mode']=='already_activated'\nsys.stdout.buffer.write(q.stable_json(result))"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-e92535db0670261129433e41e19caecc",
+      "work_spec_sha256": "818b7601262b8e9f9b963e24823d7cdb75f81cf2b0a088b0968ad06bd23e7fb2",
+      "decision_sha256": "832f6fc4b62dba7d406a808cd1bcaff6db76349528c05d09814f120b9ef7835f"
+    },
+    {
+      "work_id": "lmw2-5d32418b9c233413cc24e274e0a035ea",
+      "work_spec_sha256": "52034a22bd1caa1857db179bbb5dda7734db0d36c108ef1b779f0046c0059a55",
+      "decision_sha256": "e3d22889a706bc1c09f65eef7fc3d9ee2bf8c635fd6033ad52827d4d5a0da77b"
+    },
+    {
+      "work_id": "lmw2-85078c6599d93e4481502394ee4cc741",
+      "work_spec_sha256": "59b21a6a959445736edf65f8956971f030962fa4431fa21a94acb76416518737",
+      "decision_sha256": "6a2be93855ff44e25f63179ca825fd35d8a45072e34fb466001e1b07cbf2cdfe"
+    }
+  ],
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0041",
+      "hypothesis_definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "read_paths": [
+    "Foundation",
+    "Foundation/Rung0_Substrate/ExecutableAssociationController.lean",
+    "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/hypotheses/LMHYP-0041.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/substrate_hybrid/sh06/port.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/EXECUTION_REPAIR_V2.md",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/Oracle.lean",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/PROTOCOL.md",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/cases.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/compare.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/oracle_exec.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_instrument.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_parser.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_process_control.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/living_mind/work_objects/lmw2-5d32418b9c233413cc24e274e0a035ea",
+    "program/living_mind/work_objects/lmw2-85078c6599d93e4481502394ee4cc741",
+    "program/living_mind/work_objects/lmw2-e92535db0670261129433e41e19caecc"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py"
+  ],
+  "scheduling": {
+    "priority": "P1",
+    "resource_class": "formalization",
+    "concurrency_group": "foundation-lean-sh06-translation",
+    "conflicts_with": []
+  }
+}
