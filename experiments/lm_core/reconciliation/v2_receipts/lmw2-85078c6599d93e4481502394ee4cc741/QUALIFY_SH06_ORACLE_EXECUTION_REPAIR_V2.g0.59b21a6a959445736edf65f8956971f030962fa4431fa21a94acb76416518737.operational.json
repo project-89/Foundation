@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.').resolve(),base='4e2e0d2a0a7418a4dc2d24dd4582601c0b7ac6e4',donor='2b2647ad40806d97b3ef9317b4dc6ab2f4c8854a',paths=[\"Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean\",\"experiments/lm_core/substrate_hybrid/sh06_translation/EXECUTION_REPAIR_V2.md\",\"experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_process_control.py\",\"experiments/lm_core/substrate_hybrid/sh06_translation/test_translation.py\"],tests=['experiments.lm_core.substrate_hybrid.sh06_translation.test_process_control'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06','experiments/lm_core/substrate_hybrid/sh06_translation'])\nassert result['mode']=='staged_transplant'\nsys.stdout.buffer.write(q.stable_json(result))"
+  ],
+  "authority_commit": "c90e4c5bab19a6a022098e69844eea7b927890b2",
+  "authority_tree": "8e1eb27792d262a0e8b1a73a2ad356e0e0247288",
+  "command_id": "QUALIFY_SH06_ORACLE_EXECUTION_REPAIR_V2",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "7814e802d5fb79a3539c5c5942968bbce9cb2efe244d3919d5a402d610640620",
+    "role": "producer",
+    "session_id": "20260912T220932Z-codex-retention-builder-v1-4-a8b8a244"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 116,
+    "sha256": "6ea593ed4955fe60869c9ab470364a987be40eb19e6d1d4b4c25353f7239b554"
+  },
+  "stdout": {
+    "bytes": 767,
+    "sha256": "6bdceae923c3353852c13624686b7e0e629c2fbe93b2752e71ff5d4b676d5469"
+  },
+  "work_id": "lmw2-85078c6599d93e4481502394ee4cc741",
+  "work_spec_sha256": "59b21a6a959445736edf65f8956971f030962fa4431fa21a94acb76416518737"
+}
