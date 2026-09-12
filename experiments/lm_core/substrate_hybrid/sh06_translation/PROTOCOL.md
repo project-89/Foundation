@@ -83,13 +83,25 @@ control field, output, row order and missing/extra rows, including an empty pair
 The harness checks input-file identities before and after consumption.
 Its planted difference tests are instrument qualification, not scientific arms.
 
-## One bounded native sequence
+## Source admission, then one bounded formal invocation
 
-This document does not itself grant execution. A separate native manifest must
-bind one exact donor projection and one clean-main base, with experiment_type
+This document does not itself grant execution. RESEARCH_RUNTIME.md requires the
+formal sources on registered clean main. The first native engineering Work
+therefore binds one exact 12-file donor projection and one clean-main base.
+The activated qualification transaction stages only those postimages and runs
+test_instrument followed by test_parser (12 unittest methods total). Its
+independent native SOFTWARE Review and distinct Decision may jointly qualify
+and integrate the exact source bytes. The two Lean owners, oracle and full
+translation harness remain UNVERIFIED IN THIS QUALIFICATION. Historical proof
+attempts stay closed and are neither rerun nor upgraded by source admission.
+
+Only after source admission is accepted on clean main may a separate native
+formal Work invoke the substantive same-byte check. It uses experiment_type
 formal and resource_class formalization for native isolated-cache preparation.
-Its claim remains engineering-only, credit false. The activated qualification
-transaction stages only the listed postimages and runs these modules in order:
+The second Work performs new compiler/comparison verification; it is not a
+receipt-only activation sequel. Its ceiling remains finite engineering parity,
+credit false, not a compiled-registry formal or scientific claim. The combined
+fixed sequence across the two Works is:
 
 1. test_instrument: synthetic type-sensitive comparator and decoder attacks.
 2. test_parser: actual strict port grammar and checkpoint-codec rejection checks.
@@ -107,7 +119,10 @@ and pinned tool executables do not independently authenticate every dynamic
 library, imported proof or hostile host action; inherited dependency products,
 the local toolchain libraries and cooperative OS remain trusted boundaries.
 
-Outer run: 1200 seconds, 16 MiB per captured stream, requested 20 GiB free-space
+The engineering source-admission run has a 120-second outer cap, 1 MiB per stream
+and a requested 20 GiB free floor. No Lean, fixture generation, candidate learner
+trace, oracle or model runs in that invocation. The subsequent formal
+outer run has 1200 seconds, 16 MiB per captured stream, requested 20 GiB free-space
 floor; no retry. Each build/oracle child has a 600-second cap and shares a
 1050-second internal deadline. Their streams have an 8 MiB polling cap (possible
 poll-interval overshoot); the decoder rejects oracle stdout above 4 MiB. Child
@@ -125,7 +140,7 @@ dependency cache are deleted by this harness. The native transaction checks
 source postimages, exact staged paths and unchanged Python cache census afterward.
 
 Abort on first mismatch/nonzero/timeout; preserve evidence without retry or a
-fallback fixture. One Candidate, independent native software Review and distinct
-Decision may jointly qualify and permit protected integration of the exact
-source projection. No receipt-only sequel, whole author-branch merge, model,
+fallback fixture. Each Work seals its own Candidate, independent native software
+Review and distinct Decision at its stated ceiling. No receipt-only sequel,
+whole author-branch merge, model,
 scientific publication, registry/rung update or SH01–05 acceptance is included.
