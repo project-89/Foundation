@@ -1,0 +1,24 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-12T18:42:48.342341Z",
+  "branch": "codex/run-e19caecc-20260912t183309z-af666287",
+  "commit": "a8dbacedcfacb81701440714b26541d25aa70d00",
+  "content_sha256": "563500281567b30baf0bc06df5dff611c29431b3e7bd9243c2ccdeb9ebd0cd12",
+  "id": "20260912T184248Z-LM-CORE-RIG-handoff-563500281567",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T183930Z-fresh-lm-core-software-referee-ccdcd22f",
+    "status": "complete",
+    "summary": "Published native SOFTWARE PASS 79b1d0d7191c843803d3ac35dacf40ada995117ba58e6badb9b0f12d36bc0a6f for exact SH06 twelve-postimage source admission and saved 9+3 tests only. Lean owners/oracle/full comparison remain unverified; no tests rerun, no formal or scientific execution authorized, no main movement. Distinct adjudicator required.",
+    "validation": [
+      "Read-only exact donor/Candidate/WorkSpec/raw receipt/stream/command/environment/dependency authentication and successful native Review publication. No source tests, compiler or model invocation."
+    ]
+  },
+  "schema_version": 1
+}
