@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-13T19:32:51.367034Z",
+  "branch": "codex/run-af48c873-20260913t193054z-28b93bce",
+  "commit": "e9e38209039214287c1a8cff00959c338aae1530",
+  "content_sha256": "47b5717b9bee3c3d52b557cbe260e8305918c8616bf67fc99fcebc221227e87c",
+  "id": "20260913T193251Z-LM-CORE-RIG-handoff-47b5717b9bee",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260913T193153Z-codex-retention-builder-v1-4-eb2626ab",
+    "status": "complete",
+    "summary": "researchctl run 20260913T193054Z-af48c873-check-rr01-higher-limit--28b93bce: passed",
+    "validation": [
+      "command=CHECK_RR01_HIGHER_LIMIT_FORMAL_V1"
+    ]
+  },
+  "schema_version": 1
+}
