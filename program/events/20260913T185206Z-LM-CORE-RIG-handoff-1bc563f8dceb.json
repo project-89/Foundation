@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-13T18:52:06.255129Z",
+  "branch": "codex/run-15d2bdfb-20260913t184517z-764d85c4",
+  "commit": "c17c7b016168cfa46356421c02d8614367902e97",
+  "content_sha256": "1bc563f8dcebaa454adba3aa2421f6b96ab5399e9b8b352622456cc4d1e4d038",
+  "id": "20260913T185206Z-LM-CORE-RIG-handoff-1bc563f8dceb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct terminal Decision and scoped failure custody. No proof edits, compiler probes, cache rebuild, retry or budget expansion authorized by this Work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260913T184958Z-fresh-lm-core-software-referee-525bac30",
+    "status": "complete",
+    "summary": "Published terminal SOFTWARE FATAL0782ebe6. Real77-file restore and exact no-build EAK preflight succeeded; owned Lean audit then memory-exception exit134, zero observed RR01 axiom results. Both child groups cleaned. No specific lemma inferred; one formal attempt consumed and zero corrections.",
+    "validation": [
+      "Independent canonical and13source-pin checks, raw receipt/stream hashes, all77 restored file hashes,11sources/3controls/7toolchain files and exact resource/cleanup evidence; no reviewer execution."
+    ]
+  },
+  "schema_version": 1
+}
