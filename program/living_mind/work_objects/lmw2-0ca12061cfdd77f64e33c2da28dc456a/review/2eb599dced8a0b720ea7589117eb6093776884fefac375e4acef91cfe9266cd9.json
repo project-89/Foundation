@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "ROW_PRESENCE_AND_OWNERSHIP",
+      "description": "Scoped leading-question-mark compatibility retains membership/RSS; foreign UID denies signals; malformed PID/state retains row. Four regressions pass.",
+      "evidence_sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NO_WEAKENED_OLD_TESTS",
+      "description": "All43 old test-method ASTs unchanged; full47-test corpus passes with six real groups and genuine timeout/kill escalation.",
+      "evidence_sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_NATIVE_CUSTODY",
+      "description": "Eight command pins, canonical Spec/Candidate, actual stream hashes and command/environment verified; receipt-only Candidate and fresh user scope preserve old BLOCKED failures.",
+      "evidence_sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HISTORICAL_CAUSE_UNKNOWN",
+      "description": "Missing historical rejected row prevents causal attribution; current47-test pass is compatibility qualification, not proof of original cause.",
+      "evidence_sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SYNTHETIC_NOT_PRODUCTION",
+      "description": "Production-shaped cache stdout is mocked; real donor relocation/no-build validation and Lean audit remain untested. Narrow verdict excludes their acceptance.",
+      "evidence_sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FORMAL_AND_SCIENTIFIC_CEILING",
+      "description": "No science/Lean/model or proof promotion; separate prospective formal1770s/1800s single-pass registration remains required after distinct engineering acceptance.",
+      "evidence_sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR01_CENSUS_STATE_REPAIR_QUALIFICATION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T183036Z-codex-retention-builder-v1-4-d6a0316e"
+  },
+  "object_sha256": "2eb599dced8a0b720ea7589117eb6093776884fefac375e4acef91cfe9266cd9",
+  "object_type": "review",
+  "prepublication_commit": "54342b88e2b73ed8750c0dbc65d7dffd8585b5c9",
+  "prepublication_tree": "a493fd58d71599a67bde8f593defb8fb1c91090f",
+  "punches": [
+    {
+      "description": "Missing historical rejected row prevents causal attribution; current47-test pass is compatibility qualification, not proof of original cause.",
+      "evidence_sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b",
+      "punch_id": "HISTORICAL_CAUSE_UNKNOWN",
+      "severity": "P2"
+    },
+    {
+      "description": "Production-shaped cache stdout is mocked; real donor relocation/no-build validation and Lean audit remain untested. Narrow verdict excludes their acceptance.",
+      "evidence_sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b",
+      "punch_id": "SYNTHETIC_NOT_PRODUCTION",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 6917,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0ca12061cfdd77f64e33c2da28dc456a/RR01_CENSUS_STATE_SOFTWARE_REVIEW_2026-09-13.md",
+    "sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "4b20f9aab82827ebba801ac026c52ebee1a7167874fa915c517ea9f8f03fce1b",
+    "role": "software_reviewer",
+    "session_id": "20260913T183258Z-fresh-lm-core-software-referee-ddd49bde"
+  },
+  "schema_version": 2,
+  "target_sha256": "837630cc218db44d1d394efc6c754ae295212e888efed56cb4d80d9c4a978f52",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8d09966d1961316fce934ee363f2e1f6b550e96a500d1143b6b1ed2229600d28"
+}
