@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SAME_OBJECT_AND_TIER",
+      "description": "Exact SH05-derived observed-label runtime and eight accepted reference dependencies; no empirical stage or universal refinement substitution.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RELAY_NOT_REASONING",
+      "description": "Model copying plants force relay identity; causal memory question allowed, transformer reasoning or advantage not identified.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "THREATENING_CONTROLS",
+      "description": "Lookup and recurrent receive all observations; reset/no-write/full-surrogate comparisons distinct from comparative advantage.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CAUSAL_SEPARATION",
+      "description": "Private truths remain evaluator-side except scheduled observations; own prediction precedes changed outcome.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_AND_SCOPE",
+      "description": "Actual producer refuses at separate-executor gate; no claim/model/seeds or scientific result. Shared reviewer context disclosed.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "SH06_FROZEN_TRANSFORMER_FULL_FINITE_RUN_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-sensitivity-v12-author",
+    "target_session_id": "20260913T005150Z-codex-retention-sensitivity-v12-author-8c46850e"
+  },
+  "object_sha256": "8949d130f17d0c8358418eedefa536356b8004029691fefcf3ed9a47145e0014",
+  "object_type": "review",
+  "prepublication_commit": "6ca95fa483c7dc933084c7d87680dca994b5681a",
+  "prepublication_tree": "9b5b92dcea60f5c5b71104b325d19b5367750f5a",
+  "punches": [],
+  "report": {
+    "bytes": 15423,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1b9640b533bbea6f86a7cb16a5259325/SCIENTIFIC_LAUNCH_REVIEWS_2026-09-13.md",
+    "sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+    "role": "contract_reviewer",
+    "session_id": "20260913T005533Z-fresh-lm-core-contract-referee-535f9253"
+  },
+  "schema_version": 2,
+  "target_sha256": "06d2991d1f0899462d63bebe3c0f371a2fa9cae3863edca8ac4d9530d1858360",
+  "target_type": "work_spec",
+  "verdict": "PASS",
+  "work_id": "lmw2-1b9640b533bbea6f86a7cb16a5259325",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "06d2991d1f0899462d63bebe3c0f371a2fa9cae3863edca8ac4d9530d1858360"
+}
