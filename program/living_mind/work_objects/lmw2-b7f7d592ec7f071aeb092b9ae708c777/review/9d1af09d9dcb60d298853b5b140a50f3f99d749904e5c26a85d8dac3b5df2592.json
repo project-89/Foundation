@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CENSUS_ABORT_PREEMPTS_DEADLINE",
+      "description": "Exact corrected suite fails1of43: plain deadline fixture receives census state/identity ValueError, not expected TimeoutError; original rejected row absent.",
+      "evidence_sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "ROW_DIAGNOSTIC_LIMIT",
+      "description": "Second parser guard does not save rejected PID/STAT row, so exact cause cannot be determined from immutable run evidence.",
+      "evidence_sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CORRECTION_IDENTITY_AND_CUSTODY",
+      "description": "Canonical Spec/Candidate, seven source pins, authorized three-path delta and41 unchanged test ASTs plus2 regressions verified; receipt-only Candidate.",
+      "evidence_sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARTIAL_SUCCESS_NOT_ACCEPTANCE",
+      "description": "42 passes and all6 real group quiescence records retained; actual timeout/SIGKILL fixture passes, but neither substitutes for failed deadline fixture.",
+      "evidence_sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SYNTHETIC_WRAPPER_NOT_DONOR_RESTORE",
+      "description": "Real-looking cache-supplement stdout is from mocked synthetic wrapper; no real donor restoration, Lean or model executed.",
+      "evidence_sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXHAUSTED_RECHECK_AND_FORMAL_CEILING",
+      "description": "No further correction/replay authority despite unused time; prospective formal pass unspent but lacks accepted engineering. Preserve all old failures and conditional limits.",
+      "evidence_sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR01_CACHE_RUNTIME_REPAIR_QUALIFICATION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T180721Z-codex-retention-builder-v1-4-ee00b41f"
+  },
+  "object_sha256": "9d1af09d9dcb60d298853b5b140a50f3f99d749904e5c26a85d8dac3b5df2592",
+  "object_type": "review",
+  "prepublication_commit": "1bd4243a59d8c92495c9d873da1b6981c5500377",
+  "prepublication_tree": "3b20e28e5dd72d1cea07f4647bba235ec0938c12",
+  "punches": [
+    {
+      "description": "Exact corrected suite fails1of43: plain deadline fixture receives census state/identity ValueError, not expected TimeoutError; original rejected row absent.",
+      "evidence_sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d",
+      "punch_id": "CENSUS_ABORT_PREEMPTS_DEADLINE",
+      "severity": "P0"
+    },
+    {
+      "description": "Second parser guard does not save rejected PID/STAT row, so exact cause cannot be determined from immutable run evidence.",
+      "evidence_sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d",
+      "punch_id": "ROW_DIAGNOSTIC_LIMIT",
+      "severity": "P1"
+    }
+  ],
+  "report": {
+    "bytes": 7003,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777/RR01_CACHE_RUNTIME_ENGINEERING_G1_FINAL_SOFTWARE_FATAL_2026-09-13.md",
+    "sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "1829f47d859ae116f59d061adb332dccc9988a3f60fb94b843441a3fae00547d",
+    "role": "software_reviewer",
+    "session_id": "20260913T181007Z-fresh-lm-core-software-referee-83c708e5"
+  },
+  "schema_version": 2,
+  "target_sha256": "7038ca130ee08738c91a2e70e038f1520501eac8ceeeb93ef3fe4b1df1d1c231",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "01342b8a3929aa11b5a6f5013f950f35ee8cffe0877246b6667643849c36a345"
+}
