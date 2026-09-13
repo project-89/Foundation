@@ -1,0 +1,121 @@
+{
+  "causal_inputs": [
+    "1705eff8526fd2e42ac4c5a9e359399f413db270d645d0f338f1c90864eeea19",
+    "4e769e078d32ab04acfad750e6620359c812a415b1ffa474b9cefef95328e8cd",
+    "53fe18fad9c43c8c0b34abc6f69b54bfda1d6a516a6bf60d10d741c4136286d8"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr01-user-authorized-memory-bounded-conditional-formal",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "Foundation",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/rr01_memory_bounded_repair_authorization/AUTHORIZATION_2026-09-13.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d471bd55eb201641491f8d6daaaa21a8",
+          "experiments/lm_core/research_manifests/lmw2-d471bd55eb201641491f8d6daaaa21a8.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/MEMORY_BOUNDED_REPAIR.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_formal_check.py",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+          "lake-manifest.json",
+          "lakefile.lean",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+          "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/rr01_user_authorized_memory_bounded_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d471bd55eb201641491f8d6daaaa21a8",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/MEMORY_BOUNDED_REPAIR.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_formal_check.py"
+        ]
+      },
+      "statement": "Deny claim `rr01-user-authorized-memory-bounded-conditional-formal`. Disposition is BLOCKED, with null integration commit/tree and no correction or supersession edges. There is no accepting formal identity, source/checker qualification, further attempt, test/recheck, proof or cleanup repair, cache import/qualification, profiling, resource inflation, new-Work budget reset, empirical rerun/rescore, model operation or RR02 launch authority. Any further substantive work requires fresh explicit user authority and prospective scope; this Decision does not anticipate or supply that grant.\n\nA separately leased integrator may verify canonical main remains clean at `ba7cf6305c48f748bd16be21306973363b729969` and fast-forward only the exact failure-custody descendant rooted at reviewed `6f915589d303e9a0742e657a194b890aca5793b0`, tree `089b9c09304d3818fb8560b4d32773615a9fa282`, plus this committed report/native Decision and its closed adjudicator handoff. I verified that the incoming reviewed delta is only this Work's failed focused receipt, Candidate, SOFTWARE report/Review and closed producer/reviewer handoffs. This permission places the denial and its actual evidence on main; it does not qualify, repair, remove or relabel the already-present unverified source. Retain all exact raw streams/receipts, old failures and native ancestry unchanged. No new source, whole-author branch, unrelated delta, squash/rebase, native-object cherry-pick, arbitrary merge or evidence deletion is authorized. Unexpected main advancement or overlap requires renewed scope verification before placement. No main movement was performed in this adjudication lane."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "2dc462863f5281c906cf025fca392b98624965924eb89d4a76ad66956352c4bb",
+    "role": "decision_maker",
+    "session_id": "20260913T074154Z-fresh-lm-core-evidence-adjudicator-ed687833"
+  },
+  "display_id": "RR01_USER_AUTHORIZED_MEMORY_BOUNDED_FORMAL_V1",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260913T072906Z-codex-retention-sensitivity-v12-author-8b6eacfd",
+      "20260913T073247Z-codex-retention-builder-v1-4-854a13fe",
+      "20260913T073525Z-fresh-lm-core-software-referee-9b775c4e"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/rr01_memory_bounded_repair_authorization/AUTHORIZATION_2026-09-13.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d471bd55eb201641491f8d6daaaa21a8",
+      "experiments/lm_core/research_manifests/lmw2-d471bd55eb201641491f8d6daaaa21a8.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/MEMORY_BOUNDED_REPAIR.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_formal_check.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+      "lake-manifest.json",
+      "lakefile.lean",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+      "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/rr01_user_authorized_memory_bounded_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d471bd55eb201641491f8d6daaaa21a8",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/MEMORY_BOUNDED_REPAIR.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_formal_check.py"
+    ]
+  },
+  "object_sha256": "e21c9b491463da403a48141445c2c64e2b64849a75d3ee22930b5aaedc60df4c",
+  "object_type": "decision",
+  "prepublication_commit": "6d3515a7aa268cefec3ad4a52f98bfd9015a2264",
+  "prepublication_tree": "e4019d69929f7721c64d9684d8ec0ff6546b50d6",
+  "report": {
+    "bytes": 8495,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d471bd55eb201641491f8d6daaaa21a8/RR01_MEMORY_BOUNDED_TERMINAL_DECISION_2026-09-13.md",
+    "sha256": "2dc462863f5281c906cf025fca392b98624965924eb89d4a76ad66956352c4bb"
+  },
+  "review_sha256s": [
+    "1705eff8526fd2e42ac4c5a9e359399f413db270d645d0f338f1c90864eeea19"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d471bd55eb201641491f8d6daaaa21a8",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4e769e078d32ab04acfad750e6620359c812a415b1ffa474b9cefef95328e8cd"
+}
