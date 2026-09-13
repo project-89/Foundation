@@ -1,0 +1,59 @@
+{
+  "claim": {
+    "claim_id": "rr01-census-state-repair-engineering",
+    "max_rung": 0,
+    "statement": "Fresh explicit user authority after terminal BLOCKED Decision 18be719a8f991a86ea3e15bdb698f7aaf54ebf0113f0f52cb981b01315633caf scopes this substantive state-parser repair; old Work lmw2-b7f7d592ec7f071aeb092b9ae708c777 and both failures remain immutable, not reopened or budget-reset. Known Darwin question-mark fallback incompatibility is repaired, but the historical failed row/branch and exact cause remain unknown. STATE_REPAIR.md governs this new scope. Exactly47 tests: all43 prior test method ASTs unchanged, plus4 additive state/membership/ownership/diagnostic regressions, including the same6 real tiny child-process tests. Unknown state rows stay present; no selective census, skipping malformed rows, ownership relaxation or interpreting unknown state as absence. No actual donor restore, Lake/Lean, sampler/model/benchmark or full CI. Outer180s,16MiB per stream,20GiB free-disk floor, unchanged resource/cleanup limits. Source-bound engineering qualification only; preserve retrospective cache/toolchain identity, unexplained12-byte EAK mismatch, relocatability unverified, trusted OS/standard library, cooperative non-atomic group observation and sampled RSS limits. One independent SOFTWARE review and distinct Decision, with at most one explicitly adjudicated correction/final recheck by default, no automatic retry or receipt-only activation Work. Preserve PLAN, CORRECTION, original manifests, cache implementation/manifest, formal driver and all old proof/auditor/helper bytes and failed evidence. The separately user-approved single formal pass remains unspent and gated on accepted engineering plus separate prospective formal registration. It must pin effective1770s checker/outer1800s, disclose static seconds_limit1800 output as nominal, exclude PLAN1830 proposal, use unchanged frozen donor/theorem, one restore/no-build preflight/owned audit, zero formal correction/probes/retry. No theorem/registry/hypothesis-state/scientific/architecture/rung/universal/infinite-learning/real-time/oscillator-advantage credit, RR01/SH06 rerun/rescore, model/threshold/control/seed changes or RR02 launch."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\npins={\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/PLAN.md\":\"130c9f1f23db5329a3f6c11f1179107f9d6daa712b4d836a0921034241e60fb2\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/CORRECTION.md\":\"2df648b953ca816fa3b850b89a08acfc602a643485ab2755e72a8a0cdbc03825\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/STATE_REPAIR.md\":\"5dd9619195cdd5e5d828f202d340edd81a714782a511170f9a4137b3033baced\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py\":\"8b08cd11bfcb283632060c28f487e81b7c0a8f156ca763e87066ab04d2c72875\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json\":\"629efc867749c0271e9df75fe8487be82f947b310a9c0677ad24ecd2a597b256\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/formal_check.py\":\"c2da6d23d046f117af83d1f7807e06989b912aa8fd75589e374f73138a83efa7\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py\":\"9c8775bdcabec41200b74699074ff9420e213d43449ec15f591efbac5cdfbb93\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/test_runtime.py\":\"7e0d9a2a92b1f00b787b3b846911ddf5661a0c51ad96d7a68ff84bed836d4906\"}\nfor name,expected in pins.items():\n if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nfrom experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1.test_runtime import main\nmain()\n"
+    ],
+    "command_id": "QUALIFY_RR01_CENSUS_STATE_REPAIR_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7",
+      "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5"
+    }
+  ],
+  "display_id": "RR01_CENSUS_STATE_REPAIR_QUALIFICATION_V1",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR01_CENSUS_STATE_REPAIR_V1",
+  "question": "Does the RR01-local process parser retain Darwin unknown-state rows without weakening membership, ownership, malformed-census rejection or cleanup gates, and does the complete unchanged harness plus additive regressions qualify?",
+  "question_key": "ENGINEERING:RR01:CENSUS_STATE_REPAIR:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+    "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+    "program/living_mind/work_objects/lmw2-d471bd55eb201641491f8d6daaaa21a8",
+    "program/living_mind/work_objects/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr01-cache-runtime-repair",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1"
+  ]
+}
