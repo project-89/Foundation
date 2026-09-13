@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T04:02:51.133113Z",
+  "branch": "codex/rr01-failure-custody-20260913",
+  "commit": "51495b90490597212f7ac7b5555f7ce44b9eeb1d",
+  "content_sha256": "7dda1c3c7260d07fae6cb9c36589c8533c3c5ace8526847e7cbfe978eef86f94",
+  "id": "20260913T040251Z-LM-CORE-RIG-handoff-7dda1c3c7260",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Protected-place only generation1 WorkSpec and closed author custody, then sole authorized --allow-new-attempt timeout1778 and final SOFTWARE recheck."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T040127Z-codex-retention-sensitivity-v12-author-cb864d12",
+    "status": "complete",
+    "summary": "Published exact sameWork generation1 Spec5893307a under Decision8caccc6a; only command donor reference changes to b1d5be07 fixture correction; source stays absent on authority branch.",
+    "validation": [
+      "Native publication accepted; identical command except donor hash; inherited scopes, roles, dependencies and environment; no command/tape/model/Lean execution."
+    ]
+  },
+  "schema_version": 1
+}
