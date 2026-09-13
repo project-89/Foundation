@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T18:02:30.204040Z",
+  "branch": "main",
+  "commit": "51bbff3d826534076ca0d9274428e4fa575e0199",
+  "content_sha256": "8086040c8aa70f81f48741e4eecf5f195a97998d1103c11f9606bd7e8c78b82b",
+  "id": "20260913T180230Z-LM-CORE-RIG-handoff-8086040c8aa7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Scoped author correction with frozen sameWorkg1Spec, then exact unverified placement and one43fixture recheck; no formal execution before engineering acceptance."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T180220Z-codex-sol-2496c9ab",
+    "status": "complete",
+    "summary": "Preserved exact nine-path g0failed qualification/FATAL/CORRECTED custody on main; zero fixtures ran and no source accepted.",
+    "validation": [
+      "Clean298e53f3 base and nine incoming paths verified; FFonly51bbff3d; source unchanged; CORRECTED136798b2 grants only signedUID three-path repair and one146s g1recheck."
+    ]
+  },
+  "schema_version": 1
+}
