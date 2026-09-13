@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T15:54:08.479732Z",
+  "branch": "codex/rr01-cache-runtime-repair-20260913",
+  "commit": "6d4f3bea8e283b90771093ae202a376d3c202e12",
+  "content_sha256": "0f550b929c2f2c239184f7b9e47c9a8799c03a695d4d4b7e1cba58750dabf7fd",
+  "id": "20260913T155408Z-LM-CORE-RIG-handoff-0f550b929c2f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Await explicit user authorization for additional inactive temporary-build-cache cleanup; preserve donor runs, canonical cache, sessions, models and evidence. Once disk>=20GiB, place exact unverified source checkpoint on clean main under separate scoped integrator custody, register included engineering manifest, run once with180s/16MiB/20GiB; independent SOFTWARE and distinct Decision. Only accepted engineering enables separately registered one additional memory-bounded formal pass, no retry or proof edits."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T153436Z-codex-retention-sensitivity-v12-author-70940a4c",
+    "status": "complete",
+    "summary": "Scoped source preparation only: seven-file RR01-local cache/process repair checkpoint6d4f3bea; explicitly UNVERIFIED, no engineering or formal execution. Old sources and failed evidence unchanged.",
+    "validation": [
+      "Read-only artifact and executable SHA256/size capture; AST parsing of four Python sources;41 drafted tests counted but NOT RUN; git diff --cached --check passed. Current disk approximately12GiB below20GiB floor. No deletions or actual cache restore, Lake/Lean, benchmark or model calls."
+    ]
+  },
+  "schema_version": 1
+}
