@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_INPUT_AND_COMPLETE_AXIOMS",
+      "description": "15pins authenticated;13 inherited pins unchanged; independently reconstructed8307-byte input hash and parsed all21 actual unique axiom lines in source order matching final JSON and allowlist.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SAME_SOURCE_NOT_WEAKENED_PROOF",
+      "description": "17theorems/four definitions and old auditor byte-identical; only user-approved run-specific memory configuration changes. Nonfatal linter warnings retained.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTUAL_CACHE_AND_CUSTODY",
+      "description": "Real77-file restore independently hash-checked; no-build EAK and owned child exit0 with quiescence; receipt-only Candidate/native source authority authenticated.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONDITIONAL_LAW_ADAPTIVE_GAP",
+      "description": "Independent centered errors, truth-aligned margins and actual per-event probabilities remain premises; no adaptive-history or deterministic-SHAKE reliability theorem.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "RESOURCE_CAUSAL_LIMIT",
+      "description": "Sampled peak below even old6GiB ceiling; no necessity claim for12GiB, exact allocator threshold, old culprit identification or general benchmark.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "TRUSTED_CACHE_NOT_RECONSTRUCTION",
+      "description": "Retrospective artifact/toolchain trust and unexplained EAK difference remain; no empty-cache inherited reconstruction or platform containment proof.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "TERMINAL_CREDIT_BOUNDARY",
+      "description": "Newexplicitapproval and oldBLOCKED history preserved. PASS limited to exact conditional formal execution, no registry/science/rung credit or further attempt.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR01_HIGHER_LIMIT_DIAGNOSTIC_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T193153Z-codex-retention-builder-v1-4-eb2626ab"
+  },
+  "object_sha256": "92da86eab316fc6c54d8b845f9f0d48da86eb213a1d982585bdc9826003997fb",
+  "object_type": "review",
+  "prepublication_commit": "75ba7d6b45d1ca99e39036c9164f929b9f5ef656",
+  "prepublication_tree": "830a9b6bc9a5e700a34011d9f6a11f7a3063e63b",
+  "punches": [
+    {
+      "description": "Independent centered errors, truth-aligned margins and actual per-event probabilities remain premises; no adaptive-history or deterministic-SHAKE reliability theorem.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "punch_id": "CONDITIONAL_LAW_ADAPTIVE_GAP",
+      "severity": "P2"
+    },
+    {
+      "description": "Sampled peak below even old6GiB ceiling; no necessity claim for12GiB, exact allocator threshold, old culprit identification or general benchmark.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "punch_id": "RESOURCE_CAUSAL_LIMIT",
+      "severity": "P2"
+    },
+    {
+      "description": "Retrospective artifact/toolchain trust and unexplained EAK difference remain; no empty-cache inherited reconstruction or platform containment proof.",
+      "evidence_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+      "punch_id": "TRUSTED_CACHE_NOT_RECONSTRUCTION",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7490,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d70ecbf7f0948bd8c34035ecaf48c873/RR01_HIGHER_LIMIT_FORMAL_SOFTWARE_REVIEW_2026-09-13.md",
+    "sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "937a9007dfd8b687458880aba156b9927a2b75bbefd113397e7d2d2624b38aba",
+    "role": "software_reviewer",
+    "session_id": "20260913T193537Z-fresh-lm-core-software-referee-4e34c43b"
+  },
+  "schema_version": 2,
+  "target_sha256": "5136b594be7dc9bb5c654abf6550d8f2f23b6dccebeca6dad36bf296ce382eb4",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-d70ecbf7f0948bd8c34035ecaf48c873",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "612d20cccb8c9187a0cca01cc8d5d73816526804fa6107704e3565e64a827431"
+}
