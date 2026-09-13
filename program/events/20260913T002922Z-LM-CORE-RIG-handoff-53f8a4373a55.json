@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-13T00:29:22.642873Z",
+  "branch": "codex/run-f964bd7a-20260913t000819z-875d3886",
+  "commit": "10f7ba97b4eb5690647fa1a3203f12b0527632c5",
+  "content_sha256": "53f8a4373a5518f4a107e0151425e02e1a74f69153d38a95cf4afbc2474cb585",
+  "id": "20260913T002922Z-LM-CORE-RIG-handoff-53f8a4373a55",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator may inspect exact scoped grant, reconcile only verified disjoint SH04 custody and SH05 registration, then protected fast-forward accepted lineage; scientific launch remains separately gated."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260913T002615Z-fresh-lm-core-evidence-adjudicator-782e85d3",
+    "status": "complete",
+    "summary": "Published distinct COMPLETE Decision c090f9a9ea472935f32bc3a5b9f48941fcf9362380423844aa65ca143cd22228 for exact corrected rig source qualification and first provisioned custody; saved fourteen synthetic tests and external inventory authenticated; no science, activation, retry or main movement.",
+    "validation": [
+      "Read-only native/source/raw identity checks and all 28320 venv entries plus six model pins; no rerun, compiler, provisioning, installed-package import or model inference. Report and native Decision committed before handoff."
+    ]
+  },
+  "schema_version": 1
+}

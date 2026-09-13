@@ -1,0 +1,258 @@
+{
+  "candidate_commit": "d3906e2c1649de6f76fdd22bd13504b854209283",
+  "candidate_tree": "6b98a47140675fc724e8ee08e204b52f8f96ec37",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a/QUALIFY_SH06_CORRECTED_RIG_AND_FIRST_PROVISIONING_V1.g0.e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093.operational.json",
+    "experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md",
+    "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+    "experiments/lm_core/substrate_hybrid/sh06/artifacts.py",
+    "experiments/lm_core/substrate_hybrid/sh06/audit_events.py",
+    "experiments/lm_core/substrate_hybrid/sh06/backend.py",
+    "experiments/lm_core/substrate_hybrid/sh06/execution.py",
+    "experiments/lm_core/substrate_hybrid/sh06/experiment.py",
+    "experiments/lm_core/substrate_hybrid/sh06/inputs.py",
+    "experiments/lm_core/substrate_hybrid/sh06/instrument.py",
+    "experiments/lm_core/substrate_hybrid/sh06/memory_worker.py",
+    "experiments/lm_core/substrate_hybrid/sh06/metrics.py",
+    "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+    "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+    "experiments/lm_core/substrate_hybrid/sh06/model_worker.py",
+    "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+    "experiments/lm_core/substrate_hybrid/sh06/provision_model.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json",
+    "experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json",
+    "experiments/lm_core/substrate_hybrid/sh06/test_rig.py",
+    "experiments/lm_core/substrate_hybrid/sh06/validate_results.py",
+    "experiments/lm_core/substrate_hybrid/sh06/wire.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "24acdd663a21d3aecf43721d8e7f2976611ae3c9",
+    "candidate_parent_tree": "5c1a316cebd84afd5a4313b69cd80e44928eff7d",
+    "is_clean": true,
+    "main_commit": "24acdd663a21d3aecf43721d8e7f2976611ae3c9",
+    "main_tree": "5c1a316cebd84afd5a4313b69cd80e44928eff7d",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 3802,
+      "change": "added",
+      "git_blob": "79a3664fff255ab7997c30e685c9d7e3853d9fdb",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a/QUALIFY_SH06_CORRECTED_RIG_AND_FIRST_PROVISIONING_V1.g0.e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093.operational.json",
+      "sha256": "c3dc1fe4ad5fb00e804f42b8eb65c8f4decee22fc25e7cbfbc168cb813040124"
+    },
+    {
+      "bytes": 5809,
+      "change": "added",
+      "git_blob": "53ebcbb4db5ae546758f53aeb6f3e49f8bbad96a",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md",
+      "sha256": "76fd39c7f4e330a13b4fe78826755bee51462d63029f100723061bcd82cc876a"
+    },
+    {
+      "bytes": 6497,
+      "change": "added",
+      "git_blob": "eb1ffdd575498cb224605062efc4c82dfeff699c",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+      "sha256": "8e47f4038a93ea3ff24ea282621c2b2dfa5a4158a8ccf4c35c51b7d8d670ce8a"
+    },
+    {
+      "bytes": 3715,
+      "change": "added",
+      "git_blob": "983dca0446b427e323f88fe93be5aa32d4a46768",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/artifacts.py",
+      "sha256": "894e7b77e6e8a438713900f86cadfbf6cadefd8e3432a430124021af8d8cc9df"
+    },
+    {
+      "bytes": 14028,
+      "change": "added",
+      "git_blob": "5b447af62c07b2dcb5e3bce03a6dd18f50edb854",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/audit_events.py",
+      "sha256": "b128e76ff2686e5a85db5a32d6c9c51add86b119e4f3f959fe24df5b297a9ecd"
+    },
+    {
+      "bytes": 4306,
+      "change": "added",
+      "git_blob": "2428a6338d5b17cbb18e0ba58d4971d47a2ad372",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/backend.py",
+      "sha256": "66dadffb49073abc3438f0489defbc6cad4804df2c262850afd64ed76d06bcd1"
+    },
+    {
+      "bytes": 6436,
+      "change": "added",
+      "git_blob": "5c61baf76b1583599b2bb8505c8305bbde53d7f1",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/execution.py",
+      "sha256": "599dc3284e4a39a580a8c3ff1e9a83c67b5d49f645ea55c94fecc28de17d79d2"
+    },
+    {
+      "bytes": 8986,
+      "change": "added",
+      "git_blob": "35608b3df32c4a439e96297852afdc7bfe5364f0",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/experiment.py",
+      "sha256": "f17545ac4668e12d3d06416c0e1071e1cdd19506cf09274fedbf1aa22d79a299"
+    },
+    {
+      "bytes": 2395,
+      "change": "added",
+      "git_blob": "56c6d7228bb3a81bea1cbfbfdf9b18a52dd44edf",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/inputs.py",
+      "sha256": "36587304a5aa514c5a829439c34380f7900774f34626e6d853b57a3b24f6b299"
+    },
+    {
+      "bytes": 2688,
+      "change": "added",
+      "git_blob": "3986ad213e612ad6fb2505c0dcf417cd438ebcb6",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/instrument.py",
+      "sha256": "fac37ab85b542801c9a486f47aab982f826a644fdc619599405b21f012c9ee8b"
+    },
+    {
+      "bytes": 7843,
+      "change": "added",
+      "git_blob": "bc356db185f1f8eaef59c56cf3d78f5ddadf5fab",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/memory_worker.py",
+      "sha256": "78f0c9c4db8934a753c9b109cf4a743c4e2df5bad1560d6f59536b44a7acf2d2"
+    },
+    {
+      "bytes": 3756,
+      "change": "added",
+      "git_blob": "98978ddb97e08fca24454c07921d35f5c0b84911",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/metrics.py",
+      "sha256": "a8b7882189110b63d4717c6f46e3d7a65b1d940b4c39d49de09b112556a3401b"
+    },
+    {
+      "bytes": 1315,
+      "change": "added",
+      "git_blob": "b148c9ed0536470b439a0767861e5c02a2b04e2c",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+      "sha256": "e62bbe0614fc86dbc28ca5682759bb7f58ee2a7b9b2d92aef92cf8485f2663dd"
+    },
+    {
+      "bytes": 2510,
+      "change": "added",
+      "git_blob": "afd08d12eadda5bb978c9613d482d589a35665f7",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+      "sha256": "4053ddbf8a2dcd1543221285a98f20452269ee47cab943b98aa4be892f34217b"
+    },
+    {
+      "bytes": 1731,
+      "change": "added",
+      "git_blob": "1f683712b16fb9347985ebef63ffef5d027fbe73",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/model_worker.py",
+      "sha256": "7b2e407662c9635200343647f04094e0e1664c3696c2e10c248493e2505740ed"
+    },
+    {
+      "bytes": 8675,
+      "change": "added",
+      "git_blob": "649d6b0516802c20a450572a94cd6501bf132668",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+      "sha256": "03048319c0d465bfb6812d06608ef0ec4fb1a7ebe26b371b6465d36e5807bdaa"
+    },
+    {
+      "bytes": 7679,
+      "change": "added",
+      "git_blob": "9152406ab9925590a9cd282c4adec6ca99cff2d4",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/provision_model.py",
+      "sha256": "96c9e4c861526ffa6c7e1d6c2066dd8088be4b389418912eaea12e2263c182c3"
+    },
+    {
+      "bytes": 4698,
+      "change": "added",
+      "git_blob": "95d227cac2bf77a1958c821880462e64d766fb49",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+      "sha256": "de390edc6efc70c97ed20a6097d6fdf7c97f42ec4648b01ff5baafc095819ef7"
+    },
+    {
+      "bytes": 844,
+      "change": "added",
+      "git_blob": "3602d82aba7d09e5527b0f91713f807de4be6b87",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json",
+      "sha256": "0c65e1ec8aa9cf6d2a534cb6f950863b9f073e6258a996c35c0e3316e47f6fca"
+    },
+    {
+      "bytes": 19007,
+      "change": "added",
+      "git_blob": "cc549b65a1eaf665e644978e229c3797b49b48b3",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json",
+      "sha256": "d9803cf47e6168ae4602eb6d453f51aeb2829d58abfb8d4821cc7199a76f52a5"
+    },
+    {
+      "bytes": 15684,
+      "change": "added",
+      "git_blob": "2f936e1829ecacbcd91395300248b6ac3ce93d63",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/test_rig.py",
+      "sha256": "4fcb8d7142b7afa6721c4011f09fea2ad6827bf70fb846fbebf6f2bf2a3f86af"
+    },
+    {
+      "bytes": 9301,
+      "change": "added",
+      "git_blob": "b30e86b48b4d77cf069b455af815c408580a5f9b",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/validate_results.py",
+      "sha256": "3db22e0b57eebc2a1229bcf5a4133457ab3dc1fd40f20e650ad6e6cd1241efdf"
+    },
+    {
+      "bytes": 1337,
+      "change": "added",
+      "git_blob": "d65eddcf7230bb8ec59a1978fa39c5569b75ab17",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/wire.py",
+      "sha256": "32a585d701adc705d2b9e3c99ee10de471cb593824ccc99808e230cc7ca4412f"
+    }
+  ],
+  "display_id": "SH06_FULL_RIG_TERMINAL_CORRECTION_AND_PROVISIONING_001",
+  "focused_receipts": [
+    {
+      "argv_sha256": "605c69c282cd062b0d10dcc04a60877b0553754bce298265fcb573bd3c6b2b26",
+      "command_id": "QUALIFY_SH06_CORRECTED_RIG_AND_FIRST_PROVISIONING_V1",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 3802,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a/QUALIFY_SH06_CORRECTED_RIG_AND_FIRST_PROVISIONING_V1.g0.e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093.operational.json",
+      "receipt_sha256": "c3dc1fe4ad5fb00e804f42b8eb65c8f4decee22fc25e7cbfbc168cb813040124",
+      "stderr_bytes": 115,
+      "stderr_sha256": "a70b44eadaaddcf0f89996fb197312d6219c7e5ba767797118203cd05e8c1482",
+      "stdout_bytes": 11592,
+      "stdout_sha256": "27a4b20c87dc7ff604938703e37272379ce9e7873bd53d34e0540f16b9dcfd09"
+    }
+  ],
+  "object_sha256": "fcbf6538851a7aefd67c03185a797ed7364fedf975c9207bd51e7998fbebe010",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093"
+  ],
+  "prepublication_commit": "d3906e2c1649de6f76fdd22bd13504b854209283",
+  "prepublication_tree": "6b98a47140675fc724e8ee08e204b52f8f96ec37",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "2448919293ddfffaf2b23c82e83ba225d5d40cf5d1df7fc071a51a1bb955a709",
+    "role": "producer",
+    "session_id": "20260913T000821Z-codex-retention-builder-v1-4-b4e41405"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093"
+}

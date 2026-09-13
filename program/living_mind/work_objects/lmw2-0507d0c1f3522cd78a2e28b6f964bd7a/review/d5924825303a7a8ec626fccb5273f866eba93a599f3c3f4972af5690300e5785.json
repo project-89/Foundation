@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_CORRECTION",
+      "description": "Only authorized terminal-kind line differs; all twenty other postimages and tests unchanged.",
+      "evidence_sha256": "7fc6f7593a393416055ac5de160ae64f1d0a8f670f442dd59baf9be73597822e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTUAL_COMPLETE_TEST",
+      "description": "Saved fourteen-test success resolves prior full replay gap; no transformer execution inferred.",
+      "evidence_sha256": "7fc6f7593a393416055ac5de160ae64f1d0a8f670f442dd59baf9be73597822e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXTERNAL_INVENTORY",
+      "description": "All 28320 venv entries, six model pins, interpreter and pip report match current recorded custody.",
+      "evidence_sha256": "7fc6f7593a393416055ac5de160ae64f1d0a8f670f442dd59baf9be73597822e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TRUST_LIMITS",
+      "description": "Shared base interpreter/OS, mutable hashed files and resolver transitives are not hermetic certification; historical downloaded metadata excluded.",
+      "evidence_sha256": "7fc6f7593a393416055ac5de160ae64f1d0a8f670f442dd59baf9be73597822e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HISTORY_AND_CREDIT",
+      "description": "Original failed Work remains BLOCKED; absolute deadline preserved; no science, full SH06 or further retry authority.",
+      "evidence_sha256": "7fc6f7593a393416055ac5de160ae64f1d0a8f670f442dd59baf9be73597822e",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "SH06_FULL_RIG_TERMINAL_CORRECTION_AND_PROVISIONING_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T000821Z-codex-retention-builder-v1-4-b4e41405"
+  },
+  "object_sha256": "d5924825303a7a8ec626fccb5273f866eba93a599f3c3f4972af5690300e5785",
+  "object_type": "review",
+  "prepublication_commit": "9895fae6142e6c70c44d7b65029035830ecac801",
+  "prepublication_tree": "a1966575700d90052b8124efb02fbc76f0609daa",
+  "punches": [],
+  "report": {
+    "bytes": 6374,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a/CORRECTED_RIG_SOFTWARE_REVIEW_2026-09-13.md",
+    "sha256": "7fc6f7593a393416055ac5de160ae64f1d0a8f670f442dd59baf9be73597822e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7fc6f7593a393416055ac5de160ae64f1d0a8f670f442dd59baf9be73597822e",
+    "role": "software_reviewer",
+    "session_id": "20260913T001805Z-fresh-lm-core-software-referee-a43f6273"
+  },
+  "schema_version": 2,
+  "target_sha256": "fcbf6538851a7aefd67c03185a797ed7364fedf975c9207bd51e7998fbebe010",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093"
+}
