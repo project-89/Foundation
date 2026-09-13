@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-13T03:03:51.522413Z",
+  "branch": "codex/run-a5259325-20260913t010257z-742d3b6e",
+  "commit": "70666338d355aa00b717c18842c29a420a52327d",
+  "content_sha256": "d29d4454f3ec504fc2a659e2317ccef52e92640947f0012d0f86f505a34da813",
+  "id": "20260913T030351Z-LM-CORE-RIG-handoff-d29d4454f3ec",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator may verify clean unchanged main013efec4 and exact scoped descendant, then fast-forward accepted corpus/claim/publication/RESULT/Decision/closedhandoff custody only. No rerun/source/registry/architecture/rung or hypothesis-state mutation."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260913T025948Z-fresh-lm-core-evidence-adjudicator-5fd10e13",
+    "status": "complete",
+    "summary": "Published distinct COMPLETE Decision1537c140eb8cd2df0c5cdba055a92ee812e54f825cd2debb23a000b12643871d accepting only exact finite ablation-relative SH06 empirical result plus adverse controls and immutable corpus/native custody. Treatment48.709percent below context50 and strong controls100, bypass0, final8hop0/64 preserved; no hypothesis/architecture/rung promotion.",
+    "validation": [
+      "Authenticated all native causal objects,45 artifact bindings including manifest,11sealed corpus files,37authority inputs; independently rederived all aggregate and32lineage metrics/72trajectory summaries from raw rows without learner/model replay. Actual RESULT read and immutable count erratum disclosed. Report and Decision committed."
+    ]
+  },
+  "schema_version": 1
+}
