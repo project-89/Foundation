@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "ACTUAL_POSITIVE_REFUSAL",
+      "description": "Saved exit1 traceback reaches specific separate-executor guard before claim/model/seed; output and claim absent. This is not successful science.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_CUSTODY",
+      "description": "All32 sources and fixed binding match registered main and accepted engineering source; readiness changes only honest failed receipt.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTUAL_INFERENCE_PATH",
+      "description": "Each model decision scores both full continuations with frozen-state batch checks; no score/KV cache or fallback. Real model feasibility untested.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RAW_REPLAY_AND_PUBLICATION",
+      "description": "Complete actual state/read/trajectory/seed accounting and one bounded within-run replay; structural publication alone does not adjudicate numerical truth.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LAUNCH_NOT_RESULT",
+      "description": "Shared independent context disclosed; receipt-only launch custody for distinct foundation-ci, no source edits/reseal/retry or result credit.",
+      "evidence_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "SH06_FROZEN_TRANSFORMER_FULL_FINITE_RUN_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T005400Z-codex-retention-builder-v1-4-3e69f950"
+  },
+  "object_sha256": "995d6c34282d1355412c52e4f27ee9e7c2a934ea9ddb3c2ebddb579fb2a398d1",
+  "object_type": "review",
+  "prepublication_commit": "d6642f0875e2b4661f8d62486b0b3a9bf025ee4f",
+  "prepublication_tree": "fc73df0670f6f797cd69a284ebc1ad929821ba61",
+  "punches": [],
+  "report": {
+    "bytes": 15423,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1b9640b533bbea6f86a7cb16a5259325/SCIENTIFIC_LAUNCH_REVIEWS_2026-09-13.md",
+    "sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "1c377b950924d04c7a6cca36daee1af32cd96407538c69a2d05183ed73269a1a",
+    "role": "software_reviewer",
+    "session_id": "20260913T005938Z-fresh-lm-core-software-referee-2551f58c"
+  },
+  "schema_version": 2,
+  "target_sha256": "3e20764b23265e6bc1a53dae1059342bb478dcecde09321c271b019e6c98f3ce",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-1b9640b533bbea6f86a7cb16a5259325",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "06d2991d1f0899462d63bebe3c0f371a2fa9cae3863edca8ac4d9530d1858360"
+}
