@@ -87,8 +87,13 @@ theorem finite_one_sided_tail (Y : Fin 8192 → Ω → ℝ) (hi : iIndepFun Y μ
   have h := HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun hi
     (s := Finset.univ) (c := fun _ => (1 / 4 : NNReal))
     (fun i _ => hs i) (by norm_num : (0 : ℝ) ≤ 704 / 5)
-  norm_num at h ⊢
-  exact h
+  -- Reduce the constant sum symbolically before any arithmetic tactic runs.
+  -- Do not send the unrelated 8192-term random-variable sum through norm_num.
+  have hc : -(704 / 5 : ℝ) ^ 2 / (2 * ∑ _ : Fin 8192, (1 / 4 : ℝ)) =
+      -(121 / 25 : ℝ) := by
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+    norm_num
+  simpa only [NNReal.coe_sum, NNReal.coe_div, NNReal.coe_one, NNReal.coe_ofNat, hc] using h
 
 theorem tail_below_one_eightieth : Real.exp (-(121 / 25 : ℝ)) < 1 / 80 := by
   have ht := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 121 / 25) 6
