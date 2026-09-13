@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_SAVED_EXECUTION",
+      "description": "Eight donor postimages and focused receipt match actual saved 28+4 passing tests; no model/learner run.",
+      "evidence_sha256": "d96ba94431c7213561f5899460b990a2bfdb91ee74209b0c17975f17fa094b2c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FIXED_ACTIVATION",
+      "description": "One registrar and one lazy dispatcher route; no executor override or common authority/fence change.",
+      "evidence_sha256": "d96ba94431c7213561f5899460b990a2bfdb91ee74209b0c17975f17fa094b2c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NATIVE_SOURCE_ORDER",
+      "description": "All32 current seals and eight distinct COMPLETE dependencies checked; native Work-ID sorting regression preserved.",
+      "evidence_sha256": "d96ba94431c7213561f5899460b990a2bfdb91ee74209b0c17975f17fa094b2c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OPAQUE_PAYLOAD_LIMIT",
+      "description": "Structural custody and mocked dispatcher do not validate numerical truth or real result publication; later result review required.",
+      "evidence_sha256": "d96ba94431c7213561f5899460b990a2bfdb91ee74209b0c17975f17fa094b2c",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OPEN_HYPOTHESIS_AND_SCIENCE",
+      "description": "LMHYP0042 remains open with no evidence; launch reviews and finite/relay/strong comparator boundaries remain separate.",
+      "evidence_sha256": "d96ba94431c7213561f5899460b990a2bfdb91ee74209b0c17975f17fa094b2c",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "SH06_FIXED_PRODUCTION_BINDING_QUALIFICATION_AND_PLACEMENT_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T004226Z-codex-retention-builder-v1-4-1cd4dfbc"
+  },
+  "object_sha256": "edbe079682fa8056dd405ddbbc490b74cb9838c6a588a58680952a19340f0370",
+  "object_type": "review",
+  "prepublication_commit": "29673cbfc7b80c3cd8ab46a1b3cf5a9aa9961d1d",
+  "prepublication_tree": "a9ec6dd3a6523318fed7cd8eda79a49afc0f2098",
+  "punches": [],
+  "report": {
+    "bytes": 6711,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e5aaa46a027fe5073e0eecf7a22c9a2a/FIXED_PUBLICATION_SOFTWARE_REVIEW_2026-09-13.md",
+    "sha256": "d96ba94431c7213561f5899460b990a2bfdb91ee74209b0c17975f17fa094b2c"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "d96ba94431c7213561f5899460b990a2bfdb91ee74209b0c17975f17fa094b2c",
+    "role": "software_reviewer",
+    "session_id": "20260913T004348Z-fresh-lm-core-software-referee-87a51180"
+  },
+  "schema_version": 2,
+  "target_sha256": "073612b04589247ade0dfdcc038af5e27e68d11307ef11abe857311df68bffaa",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-e5aaa46a027fe5073e0eecf7a22c9a2a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f2fabcdabab9da0bd90bd4d4da1ea1157517a182ee955ebd079fbd3b5d7375b1"
+}
