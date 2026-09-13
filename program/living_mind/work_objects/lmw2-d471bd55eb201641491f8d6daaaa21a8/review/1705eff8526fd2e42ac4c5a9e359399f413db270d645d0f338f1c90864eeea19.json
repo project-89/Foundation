@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "DEPENDENCY_RSS_LIMIT_ABORT",
+      "description": "Actual dependency phase sampled6466338816bytes above6GiB; no completed dependency build or21-declaration audit. Mockpreflight telemetry is excluded.",
+      "evidence_sha256": "0b2a1794b0a5f5a773d84720651cd504bfccdcfbcb42073b2b9eb8462260fc6b",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "GROUP_ABSENCE_EPERM",
+      "description": "Failure cleanup reached postwait group probe but EPERM prevented absence certification. Broker closure and later no-process observation do not erase inner cleanup failure.",
+      "evidence_sha256": "0b2a1794b0a5f5a773d84720651cd504bfccdcfbcb42073b2b9eb8462260fc6b",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SOURCE_AUTHORITY_CUSTODY",
+      "description": "Six exact pins,21unchanged headers,receipt-only Candidate and explicitnewuserpermission checked; oldBLOCKED history and expiredauthorincident preserved.",
+      "evidence_sha256": "0b2a1794b0a5f5a773d84720651cd504bfccdcfbcb42073b2b9eb8462260fc6b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MOCK_RESOURCE_AND_FORMAL_OVERCLAIM",
+      "description": "18mockpasses are not OScontainment or proofs; outerpeak is not livegrouppeak; auditflags/proofrepair never reached.",
+      "evidence_sha256": "0b2a1794b0a5f5a773d84720651cd504bfccdcfbcb42073b2b9eb8462260fc6b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONDITIONAL_AND_RETRY_CEILING",
+      "description": "Probability/history premises remain open and no source,scientific orretry credit follows. Exactlyone Review andzero corrections.",
+      "evidence_sha256": "0b2a1794b0a5f5a773d84720651cd504bfccdcfbcb42073b2b9eb8462260fc6b",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR01_USER_AUTHORIZED_MEMORY_BOUNDED_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T073247Z-codex-retention-builder-v1-4-854a13fe"
+  },
+  "object_sha256": "1705eff8526fd2e42ac4c5a9e359399f413db270d645d0f338f1c90864eeea19",
+  "object_type": "review",
+  "prepublication_commit": "8290776eaa1915c21a55f8c445457c168f60d6dd",
+  "prepublication_tree": "b082764c94bce9631d1b18ace84bd429efa65450",
+  "punches": [
+    {
+      "description": "Actual dependency phase sampled6466338816bytes above6GiB; no completed dependency build or21-declaration audit. Mockpreflight telemetry is excluded.",
+      "evidence_sha256": "0b2a1794b0a5f5a773d84720651cd504bfccdcfbcb42073b2b9eb8462260fc6b",
+      "punch_id": "DEPENDENCY_RSS_LIMIT_ABORT",
+      "severity": "P0"
+    },
+    {
+      "description": "Failure cleanup reached postwait group probe but EPERM prevented absence certification. Broker closure and later no-process observation do not erase inner cleanup failure.",
+      "evidence_sha256": "0b2a1794b0a5f5a773d84720651cd504bfccdcfbcb42073b2b9eb8462260fc6b",
+      "punch_id": "GROUP_ABSENCE_EPERM",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 8463,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d471bd55eb201641491f8d6daaaa21a8/RR01_MEMORY_BOUNDED_TERMINAL_SOFTWARE_FATAL_2026-09-13.md",
+    "sha256": "0b2a1794b0a5f5a773d84720651cd504bfccdcfbcb42073b2b9eb8462260fc6b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "0b2a1794b0a5f5a773d84720651cd504bfccdcfbcb42073b2b9eb8462260fc6b",
+    "role": "software_reviewer",
+    "session_id": "20260913T073525Z-fresh-lm-core-software-referee-9b775c4e"
+  },
+  "schema_version": 2,
+  "target_sha256": "53fe18fad9c43c8c0b34abc6f69b54bfda1d6a516a6bf60d10d741c4136286d8",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-d471bd55eb201641491f8d6daaaa21a8",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4e769e078d32ab04acfad750e6620359c812a415b1ffa474b9cefef95328e8cd"
+}
