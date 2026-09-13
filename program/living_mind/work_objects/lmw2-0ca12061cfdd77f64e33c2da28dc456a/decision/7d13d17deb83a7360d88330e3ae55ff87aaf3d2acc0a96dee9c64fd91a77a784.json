@@ -1,0 +1,99 @@
+{
+  "causal_inputs": [
+    "2eb599dced8a0b720ea7589117eb6093776884fefac375e4acef91cfe9266cd9",
+    "837630cc218db44d1d394efc6c754ae295212e888efed56cb4d80d9c4a978f52",
+    "8d09966d1961316fce934ee363f2e1f6b550e96a500d1143b6b1ed2229600d28"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr01-census-state-repair-engineering",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+          "experiments/lm_core/research_manifests/lmw2-0ca12061cfdd77f64e33c2da28dc456a.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+          "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+          "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+          "program/living_mind/work_objects/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+          "program/living_mind/work_objects/lmw2-d471bd55eb201641491f8d6daaaa21a8"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1"
+        ]
+      },
+      "statement": "Grant claim `rr01-census-state-repair-engineering` solely at its source-bound finite engineering tier. COMPLETE accepts the exact eight hash-pinned inputs under `experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/`: `PLAN.md`, `CORRECTION.md`, `STATE_REPAIR.md`, `cache.py`, `cache_manifest.json`, `formal_check.py`, `process_control.py`, `test_runtime.py`, with the exact hashes in this Spec's frozen command, only to the extent established by the saved 47-test harness qualification. Documentation/manifest inclusion is custody and scope binding, not validation of every prospective claim. Real cache provenance/relocation and formal-driver execution are specifically excluded. Historical engineering manifests remain unchanged; no whole-folder or author-branch expansion is granted.\n\nNative integration commit/tree are exactly `fe7cead589ed1cd4632b073246652adf8aa0e08b` / `55eb33fcfa3657d74c797848f782b4bc0d526448`. A separately leased integrator may verify main is still clean at `aca55c3d9c7594a073ef88d217942be7c5061070` and fast-forward only this reviewed accepted descendant plus this committed report/native Decision and closed adjudicator handoff. The inspected incoming delta contains only this Work's focused receipt, Candidate, SOFTWARE report/Review and ordinary closed producer/reviewer handoffs; already-frozen source must remain exact. Preserve all raw evidence, source blobs, native objects and failed histories. No arbitrary merge, unrelated delta, whole-author branch, source rewrite, native-object cherry-pick, squash/rebase or evidence deletion is authorized. Unexpected main advancement or overlap requires scope verification before placement. This adjudicator does not move main. No extra engineering run or receipt-only activation Work is required by this acceptance.\n\n## Separate formal gate, not an executed result\n\nThe previously user-approved single formal pass remains unspent. This accepted engineering Decision can serve as its prerequisite alongside accepted RR01 engineering `3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7`; a separate exact prospective formal Work must still be registered on clean accepted main before any execution. It must freeze these accepted source hashes, the unchanged 77-file donor manifest, theorem SHA256 `e759a241ca2cdcee9d1a7037558902e11d402636a6667f120aaa2927efe3bf2a` and auditor `8fa4e658fb43f423e5536c0778329e196a18ff000edf80d3b0de2ca7553ecae4`. Freeze the existing Budget factory's effective 1770-second shared limit in the exact command, outer broker at most 1800 seconds with cleanup inside it; disclose the unchanged driver's literal `seconds_limit:1800` as nominal and exclude PLAN's 1830-second proposal. Retain 20 GiB free disk, sampled 6 GiB checker/group RSS, 16 MiB per stream, owned Lean `--memory=4096 --threads=1`, one actual donor restore, exact rehash/no-build/no-cache EAK preflight and at most one complete owned audit. No compiler probes, rebuild, donor switch, proof edits, formal correction/recheck or retry; failure is terminal for that pass. This Decision does not register or launch it.\n\nNo theorem, mathematical-law instantiation, adaptive first-failure/reached-history proof, registry, hypothesis-state, scientific, architecture, rung, universal/infinite-learning, real-time or oscillator-advantage credit follows. No old RR01/SH06 rerun/rescore, model/threshold/control/seed change, authority-kernel/fence change or RR02 launch is granted. There are no correction or supersession edges: old BLOCKED records are not reopened."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "0bc26caaab3b5b5548d97dc7edc15aaa9cd3dc758cb67a0e27bf9bc2bc807145",
+    "role": "decision_maker",
+    "session_id": "20260913T183656Z-fresh-lm-core-evidence-adjudicator-827c53d5"
+  },
+  "display_id": "RR01_CENSUS_STATE_REPAIR_QUALIFICATION_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260913T182820Z-codex-retention-sensitivity-v12-author-bb9cd60e",
+      "20260913T183036Z-codex-retention-builder-v1-4-d6a0316e",
+      "20260913T183258Z-fresh-lm-core-software-referee-ddd49bde"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "fe7cead589ed1cd4632b073246652adf8aa0e08b",
+  "integration_tree": "55eb33fcfa3657d74c797848f782b4bc0d526448",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+      "experiments/lm_core/research_manifests/lmw2-0ca12061cfdd77f64e33c2da28dc456a.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+      "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+      "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "program/living_mind/work_objects/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+      "program/living_mind/work_objects/lmw2-d471bd55eb201641491f8d6daaaa21a8"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1"
+    ]
+  },
+  "object_sha256": "7d13d17deb83a7360d88330e3ae55ff87aaf3d2acc0a96dee9c64fd91a77a784",
+  "object_type": "decision",
+  "prepublication_commit": "19ebfdafbbf23e762f207394f933a37e17feadb3",
+  "prepublication_tree": "e5054497919e63b92461a114f09db503fa9e06a0",
+  "report": {
+    "bytes": 9335,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-0ca12061cfdd77f64e33c2da28dc456a/RR01_CENSUS_STATE_DECISION_2026-09-13.md",
+    "sha256": "0bc26caaab3b5b5548d97dc7edc15aaa9cd3dc758cb67a0e27bf9bc2bc807145"
+  },
+  "review_sha256s": [
+    "2eb599dced8a0b720ea7589117eb6093776884fefac375e4acef91cfe9266cd9"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8d09966d1961316fce934ee363f2e1f6b550e96a500d1143b6b1ed2229600d28"
+}
