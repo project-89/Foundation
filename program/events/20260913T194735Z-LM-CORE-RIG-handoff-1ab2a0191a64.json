@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T19:47:35.246749Z",
+  "branch": "main",
+  "commit": "8d527987c519e1a23997ccad55ca50222c640832",
+  "content_sha256": "1ab2a0191a64da2a7d83e6e68039c09d74c84973b882cc18a7906645b42612c3",
+  "id": "20260913T194735Z-LM-CORE-RIG-handoff-1ab2a0191a64",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "This single authorized higher-limit diagnostic is complete. No further run, profiling, proof change, registry/scientific/rung promotion or RR02 launch follows from this integration."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T194714Z-codex-sol-301d289f",
+    "status": "complete",
+    "summary": "Integrated exact conditional RR01 higher-limit COMPLETE Decision ea548a96778216a9f1e7868c69d8b54ce1f151474e4460b13752f61de9df73f7 by fast-forward from clean main 2b92f11b to closed adjudicated tip 8d527987. All 21 actual owned axiom results passed with unchanged proof source, 8 GiB allocator and 12 GiB sampled ceiling. Checker 37.126391 seconds, sampled peak 6294470656 bytes. Only nine evidence/native/event additions; old failures and conditional-law, adaptive-history, cache-trust and memory-interpretation limits preserved.",
+    "validation": [
+      "Verified clean exact main base, closed producer/reviewer/adjudicator custody and no active sessions before integrator lease; read actual Review and COMPLETE Decision; inspected all nine incoming paths, ancestry and diff --check; actual saved stdout and receipt hashes authenticated; post-FF Decision report and unchanged Lean source hashes match. No compiler, benchmark, cache restore or retry during integration."
+    ]
+  },
+  "schema_version": 1
+}
