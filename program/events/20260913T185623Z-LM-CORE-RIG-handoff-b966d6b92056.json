@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-13T18:56:23.307190Z",
+  "branch": "codex/run-15d2bdfb-20260913t184517z-764d85c4",
+  "commit": "8ae4a6eb5c91d6d8c583c2809b508113d80183c3",
+  "content_sha256": "b966d6b92056d202ea08a048b16e5fbcd7deab26931a0f94eee640f420d9214b",
+  "id": "20260913T185623Z-LM-CORE-RIG-handoff-b966d6b92056",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Root may verify clean unchanged main cb7130d17a615dcb72027654864463a4006f2402 and FF exact failure-custody descendant only. One formal attempt consumed, no correction/recheck/probe/retry/limit increase or source acceptance. Fresh user authority and prospective scope needed for substantive proof-memory work."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260913T185342Z-fresh-lm-core-evidence-adjudicator-b13fa564",
+    "status": "complete",
+    "summary": "Published terminal BLOCKED Decision a7f6290d8a34806aec405eaf56dacd6e4942d2506137a2d7d691930d375c1710: completeRR01 formal audit denied after Lean memory exception; actual77-file restore,no-build8529-job acceptance and both quiescent groups preserved.",
+    "validation": [
+      "Authenticated native objects, report, focused/raw receipts, streams,13 frozen source pins and exact command/environment; read actual memory failure and positive subsets. Native publication PASS with blocked stage. No tests,ps,cache restore,compiler,model or source changes by adjudicator."
+    ]
+  },
+  "schema_version": 1
+}
