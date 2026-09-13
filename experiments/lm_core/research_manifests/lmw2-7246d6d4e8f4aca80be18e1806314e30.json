@@ -1,0 +1,63 @@
+{
+  "claim": {
+    "claim_id": "rr02-finite-composition-instrument",
+    "max_rung": 0,
+    "statement": "Engineering readiness instrument only, governed by prospectively committed PLAN.md and REVIEW_SCOPE.md. Same exact local SmolLM2-135M-Instruct model and existing runtime; no download/install, weights update, source change, substrate learning/sampling, old SH06/RR01 rerun/rescore or Lean. One command: 13 non-model unit tests then one model load, all 72 public-fact queries and 144 continuation forward passes, complete 32 known-fact rows and 40 missing-fact queries. Exact TRUE/FALSE full-continuation likelihood, prompt, Boolean instructions, both orders, tie rule and 256-token cap are fixed before inference. Zero selection/tuning for all conditions. Every known-fact output must be correct (32/32) with 16 complement and 16 order pairs; any failure is vehicle_infeasible, not a substrate-learning failure, with the complete result saved and nonzero exit. No favorable subsets or model/prompt/task/threshold replacement or automatic rerun. Full-census planted/opposite/abstaining rulers and copy/constant diagnostics; strongest exact Boolean bypass32/32, fact-free prior24/32, partial-missing compatible-world ceiling48/64. Cheap controls are not padded; copy arms are weak relay diagnostics only. 72 raw prompts/token IDs/scores/actions and frozen parameter digests are preserved. Model worker receives only facts/instruction/order and imports no evaluator. Cooperative process separation and sampled RSS are not an OS sandbox guarantee. Source_lock.json pins15 source/lock files; inherited model/runtime actual inventories checked before one local child. Outer900s,checker870s,6GiB sampled checker+group RSS,20GiB disk floor,16MiB streams; unchanged accepted process-control ownership/cleanup and no fallback. One independent SOFTWARE/results review and distinct terminal Decision may qualify/place exact source and evidence at earned scope. At most one expressly adjudicated machinery correction/recheck; a completed model table failure permits zero tuning, replacement or repeated inference. No receipt-only activation Work. Passing measures forced-choice composition of supplied facts, not learning, generalization to unseen semantic operations, unrestricted generation, necessary/beneficial transformer computation, or advantage over symbolic/lookup/recurrence/attention controls. The future scientific learning study must disclose exhaustive task screening, supply a fresh reviewed prereg with exact task/trajectory denominators and matched strong controls, and have separate execution/publication/result review. This Work does not launch it. Architecture unassigned; no hypothesis/registry/scientific/rung promotion, physical-device, real-time/infinite learning or oscillator-advantage credit. Preserve SH06 adverse/bypass evidence, RR01 strong-control ties/costs, conditional law/margin/history and cache-trust limits, and every historical failure."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nraw=(root/'experiments/lm_core/substrate_hybrid/rr02_composition_v1/source_lock.json').read_bytes()\nif hashlib.sha256(raw).hexdigest()!='8cb7cc2727e4827aa0773d22b3a095b5f37524e25b3d795350660dea4a2025b5': raise RuntimeError('source lock drift')\nfor name,expected in json.loads(raw)['pins'].items():\n p=root/name\n if p.is_symlink() or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nsys.path.insert(0,str(root))\nfrom experiments.lm_core.substrate_hybrid.rr02_composition_v1.run import main\nmain()\n"
+    ],
+    "command_id": "CHECK_RR02_COMPOSITION_INSTRUMENT_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7",
+      "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5"
+    },
+    {
+      "decision_sha256": "ea548a96778216a9f1e7868c69d8b54ce1f151474e4460b13752f61de9df73f7",
+      "work_id": "lmw2-d70ecbf7f0948bd8c34035ecaf48c873",
+      "work_spec_sha256": "612d20cccb8c9187a0cca01cc8d5d73816526804fa6107704e3565e64a827431"
+    },
+    {
+      "decision_sha256": "7d13d17deb83a7360d88330e3ae55ff87aaf3d2acc0a96dee9c64fd91a77a784",
+      "work_id": "lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+      "work_spec_sha256": "8d09966d1961316fce934ee363f2e1f6b550e96a500d1143b6b1ed2229600d28"
+    }
+  ],
+  "display_id": "RR02_COMPOSITION_INSTRUMENT_DISPATCH_V1",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": null,
+  "question": "Can the fixed local SmolLM2-135M-Instruct model correctly compose every prospectively frozen pair of supplied Boolean facts with all four instructions and both presentation orders, before a new substrate-learning study?",
+  "question_key": "RR02:COMPOSITION:INSTRUMENT:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid/rr02_composition_v1",
+    "experiments/lm_core/substrate_hybrid/sh06",
+    "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr02-frozen-transformer",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr02_composition_v1"
+  ]
+}
