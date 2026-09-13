@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_CUSTODY_SOURCE",
+      "description": "Native digests, source-lock15pins and unchanged registered source, exact two-path Candidate and two-metadata-field dispatch correction authenticate.",
+      "evidence_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMPLETE_RAW_RECONSTRUCTION",
+      "description": "Independent literal truth table and raw-only arithmetic verify72 identities/prompts/score decisions, complete32 and partial64 rows, all strata, masked controls and pair metrics.",
+      "evidence_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READINESS_FALSIFIED",
+      "description": "All72 actionsFALSE;16/32correct and0/16complement fail frozen gates. Complete valid negative table; no operational error, no readiness or inference retry.",
+      "evidence_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SCORING_AND_TRUST_LIMIT",
+      "description": "Unequal suffix token counts/plain prompt/full likelihood are fixed; cause untested. Batch-bracket frozen hashes and source execution trust are not independent inference/tokenizer replication.",
+      "evidence_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "LEARNING_SCOPE",
+      "description": "No substrate learning, intrinsic-model incapacity, semantic holdout, scientific/rung/registry credit or future learning launch. Strong symbolic32/32 and prior24/32 outperform this vehicle.",
+      "evidence_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CLEANUP_AND_NEGATIVE_PRESERVATION",
+      "description": "Workerexit0 and two empty group censuses,13fixturespass and bounded resources preserved alongside outerexit1 and all historical scars.",
+      "evidence_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR02_COMPOSITION_INSTRUMENT_DISPATCH_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T220653Z-codex-retention-builder-v1-4-990e00df"
+  },
+  "object_sha256": "1311ef3747428b0ed405a95f1ce42f0b9976af28a969d49395518b396deaebf7",
+  "object_type": "review",
+  "prepublication_commit": "f43c9b81c76596f76f6003e1842269068fb1f31a",
+  "prepublication_tree": "246e9003f57d1ec604fe67a6d0e1844b9e0987d2",
+  "punches": [
+    {
+      "description": "All72 actionsFALSE;16/32correct and0/16complement fail frozen gates. Complete valid negative table; no operational error, no readiness or inference retry.",
+      "evidence_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+      "punch_id": "READINESS_FALSIFIED",
+      "severity": "P0"
+    },
+    {
+      "description": "Unequal suffix token counts/plain prompt/full likelihood are fixed; cause untested. Batch-bracket frozen hashes and source execution trust are not independent inference/tokenizer replication.",
+      "evidence_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+      "punch_id": "SCORING_AND_TRUST_LIMIT",
+      "severity": "P2"
+    },
+    {
+      "description": "No substrate learning, intrinsic-model incapacity, semantic holdout, scientific/rung/registry credit or future learning launch. Strong symbolic32/32 and prior24/32 outperform this vehicle.",
+      "evidence_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+      "punch_id": "LEARNING_SCOPE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7645,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7246d6d4e8f4aca80be18e1806314e30/RR02_COMPOSITION_SOFTWARE_REVIEW_2026-09-13.md",
+    "sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "f2043883f07d8cb22159a97f8e8dd85d0dd1125fe9b794dc9b529aa6fd19096e",
+    "role": "software_reviewer",
+    "session_id": "20260913T221110Z-fresh-lm-core-software-referee-21b8a79d"
+  },
+  "schema_version": 2,
+  "target_sha256": "931484b5f0033a952e573ac789814dea11fe7ba65105a25013f683b35a724506",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-7246d6d4e8f4aca80be18e1806314e30",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b080ff272b0c0eebf7cabffa3fc0fb7ebb392f2e8f5a497e9126302adff838e5"
+}
