@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.').resolve(),base='22cba033b3f842d156e6d4ddb4f8f59d5b2db2a3',donor='b1d5be0707d9326e985681acd3974735a47a391d',paths=[\"experiments/lm_core/hypotheses/LMHYP-0043.json\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py\"],tests=['experiments.lm_core.substrate_hybrid.reliable_readout_v1.test_mechanism'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/reliable_readout_v1','experiments/lm_core/substrate_hybrid/sh06'])\nsys.stdout.buffer.write(q.stable_json(result))\nsys.stdout.flush()\nfrom experiments.lm_core.substrate_hybrid.reliable_readout_v1 import benchmark\nsys.argv=['rr01','--output','experiments/lm_core/results/reliable_readout_v1/development.json']\nbenchmark.main()\n"
+  ],
+  "authority_commit": "3f1ce5e786997c59ce1c2f3245030e4ff44cb426",
+  "authority_tree": "761ca645dadbe0a772a128e53c3f82a6811a56b0",
+  "command_id": "QUALIFY_RR01_RELIABLE_READOUT_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3b825675628ec0900259605a1b627bac677ac075d18dc042198765c54c6c5bf7",
+    "role": "producer",
+    "session_id": "20260913T040534Z-codex-retention-builder-v1-4-eb3ec730"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 112,
+    "sha256": "391c72c4336d37876c09e98269817958efee7af401f18b3b20fb87209e5cad75"
+  },
+  "stdout": {
+    "bytes": 7834,
+    "sha256": "9fa0f2cdb603c5eef019d311b4f827f66a90760ac2cc39e3c9f0864b113c2236"
+  },
+  "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+  "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5"
+}
