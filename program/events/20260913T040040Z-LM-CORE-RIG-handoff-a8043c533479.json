@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T04:00:40.403169Z",
+  "branch": "main",
+  "commit": "d9555b11146564aabc6d47f24f25dda88db4e527",
+  "content_sha256": "a8043c533479f205704749873d5c93e75fe3a0f500dfba039c09b60cae7d6ed7",
+  "id": "20260913T040040Z-LM-CORE-RIG-handoff-a8043c533479",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Apply only Decision8caccc6a fixture correction in author donor; publish sameWork generation1 and one corrected command1778seconds maximum."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T035921Z-codex-sol-ad749b02",
+    "status": "complete",
+    "summary": "Placed exact RR01 failed receipt, native Candidate/SOFTWARE FATAL/CORRECTED Decision and closed custody only; eight unqualified source files absent on main, preserved original run and donor.",
+    "validation": [
+      "Strict graph PASS2044events; exact9path custody-only delta; unchanged SH06 source/results; no tests, Lean, model or development execution."
+    ]
+  },
+  "schema_version": 1
+}
