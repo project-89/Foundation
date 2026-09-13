@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-13T18:12:22.522414Z",
+  "branch": "codex/run-e708c777-20260913t180718z-36192183",
+  "commit": "64e491b3778e75173061b5d61484f8e682ac4c84",
+  "content_sha256": "695a78e617d26843e4d31c690c6afd8863f6e1e7b8360922f720c663ce13af9e",
+  "id": "20260913T181222Z-LM-CORE-RIG-handoff-695a78e617d2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct terminal adjudication. Correction/recheck budget exhausted; formal pass unspent but accepted engineering absent. No further replay or repair under this Work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260913T181007Z-fresh-lm-core-software-referee-83c708e5",
+    "status": "complete",
+    "summary": "Published final generation1 SOFTWARE FATAL9d1af09d:43 tests42passes1deadline-fixture failure caused by unidentified state/identity census rejection. All6real group cleanups and UID/cache/mock passes retained. Exact sources/receipts authenticated; no execution or edits by reviewer.",
+    "validation": [
+      "Canonical object and stream hashes, seven source pins, three-path correction, all41 prior test ASTs, actual43 outcomes and six real cleanup records checked read-only."
+    ]
+  },
+  "schema_version": 1
+}
