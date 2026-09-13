@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-13T17:56:58.238736Z",
+  "branch": "codex/run-e708c777-20260913t175208z-45859a80",
+  "commit": "09cf43707878902011bcf5b891f418db9d00644c",
+  "content_sha256": "76bb09c85f1ca9959ded08d17f30db648f7174cd989e097c4bbdddb42d3fb937",
+  "id": "20260913T175658Z-LM-CORE-RIG-handoff-76bb09c85f1c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator decides bounded signed-UID correction or terminal disposition; this review grants no execution or formal budget increase."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260913T175452Z-fresh-lm-core-software-referee-fbccad6a",
+    "status": "complete",
+    "summary": "Published independent SOFTWARE FATAL ce8c5116 for exact g0 Candidate57d37b2c: initial process census rejected input before any of41 fixtures. Source and actual evidence authenticated; signed UID incompatibility requires distinct bounded adjudication. No replay, cache restore, compiler or source change.",
+    "validation": [
+      "Read-only canonical hashes, six frozen source pins, actual raw receipts/streams, exact command/environment and receipt-only Candidate checked; reviewer ran no tests."
+    ]
+  },
+  "schema_version": 1
+}
