@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-13T05:09:52.975152Z",
+  "branch": "codex/run-6a47ad6d-20260913t045506z-471a5459",
+  "commit": "8f9680cc8a0f5d141dd8647643d237e4d91c1d5a",
+  "content_sha256": "5b6d753883fbc49809dd981c589c647cc066f53d4055a7b6dcd94f286ecd0ebe",
+  "id": "20260913T050952Z-LM-CORE-RIG-handoff-5b6d753883fb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Separate integrator may verify unchanged clean main a4b38de516ea26f7d25ab64f87c58f8d9f0b83c4 and place only exact failure-custody descendant. No source repair, retry, further generation, resource expansion, new-Work budget reset or RR02 launch. Any future resource-aware repair needs explicit user authority and prospective scope."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260913T050700Z-fresh-lm-core-evidence-adjudicator-3969bb02",
+    "status": "complete",
+    "summary": "Published terminal generation-1 RR01 formal BLOCKED Decision ee8a2f2a71399de22cfb7a68e93645a8e2236afb00ace7552c41f297620ca65e: stopped without complete proof/axiom audit, formal credit denied, both attempts and unverified source preserved.",
+    "validation": [
+      "Authenticated actual stopped receipt, stop request, source/checker, Candidate and closed FATAL report/native object; native validation PASS, generation1 blocked, fatal_review:software preserved. No compiler/test/model/learner/process intervention/source edit/main movement."
+    ]
+  },
+  "schema_version": 1
+}
