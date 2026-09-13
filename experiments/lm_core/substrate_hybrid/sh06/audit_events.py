@@ -117,7 +117,7 @@ def validate(events, routing, trajectories, input_rows, lineage_rows, accounting
                             'advance': {'kind', 'words_sha256', 'words_bytes'},
                             'checkpoint': {'kind'}, 'close': {'kind'}}
                         require(set(request) == fields.get(operation), 'unexpected recorded worker request fields')
-        require(response['kind'] == ('closed' if operation == 'close' else operation), 'worker response operation')
+                        require(response['kind'] == ('closed' if operation == 'close' else operation), 'worker response operation')
                         before = state.memory
                         prediction = None
                         raw = None
