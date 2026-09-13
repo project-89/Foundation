@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,subprocess,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\npins={\"Reliability.lean\":\"7258c00c6e8ceb311b46342883058b0ff7ebd5abab3cda16e4db4b6f794df00d\",\"formal_check.py\":\"e39209db3695f17bfe304226a79ecf641355c7ed8c246af5466f650fef598463\"}\nfor name,expected in pins.items():\n p=root/'experiments/lm_core/substrate_hybrid/reliable_readout_v1'/name\n assert hashlib.sha256(p.read_bytes()).hexdigest()==expected,name\nsubprocess.run(['lake','--no-cache','build','Foundation.Rung0_Substrate.ExecutableAssociationKernel'],check=True)\nfrom experiments.lm_core.substrate_hybrid.reliable_readout_v1 import formal_check\nformal_check.main()\n"
+  ],
+  "authority_commit": "3a7bf43ae2e42785ce0ace66f112206c723e60cd",
+  "authority_tree": "88bb694cebf571794a40e7b6fbdcfb061a75c513",
+  "command_id": "CHECK_RR01_CONDITIONAL_RELIABILITY_V1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "240966e8c59c562396d6228165e3cdfddf04dfdbe6f6e198328ba6d0cbfe4b29",
+    "role": "producer",
+    "session_id": "20260913T043826Z-codex-retention-builder-v1-4-096b53d9"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 489,
+    "sha256": "92f06d8eac3a9e2df29d2c6becd07e9fdfa17b34b2b810d70e116fe2e3d6b9da"
+  },
+  "stdout": {
+    "bytes": 10824,
+    "sha256": "7c6fccd4aa26995e901933573fb398852a4f24fde43aa8632c298e80288933bc"
+  },
+  "work_id": "lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+  "work_spec_sha256": "5e054f0aa8dc955c09d3a8f35b12d9a7857ac86ec2cf95b943341eadfa7915ea"
+}
