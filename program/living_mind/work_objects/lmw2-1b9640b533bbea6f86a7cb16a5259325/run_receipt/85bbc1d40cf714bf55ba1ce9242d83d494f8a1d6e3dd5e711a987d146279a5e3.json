@@ -1,0 +1,389 @@
+{
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+    "--mode",
+    "governed",
+    "--out-dir",
+    "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1",
+    "--lease-claim",
+    "experiments/lm_core/execution_leases/sh06_frozen_transformer_hybrid_v1/governed-v1.json"
+  ],
+  "candidate_sha256": "3e20764b23265e6bc1a53dae1059342bb478dcecde09321c271b019e6c98f3ce",
+  "custody_separation": {
+    "actor_is_distinct": true,
+    "candidate_producer_actor_id": "codex-retention-builder-v1-4",
+    "candidate_producer_session_id": "20260913T005400Z-codex-retention-builder-v1-4-3e69f950",
+    "session_is_distinct": true
+  },
+  "cwd": ".",
+  "display_id": "SH06_FROZEN_TRANSFORMER_FULL_FINITE_RUN_V1",
+  "environment": [
+    {
+      "name": "GIT_CONFIG_NOSYSTEM",
+      "value": "1",
+      "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "name": "GIT_TERMINAL_PROMPT",
+      "value": "0",
+      "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "name": "HOME",
+      "value": "$RUN_HOME",
+      "value_sha256": "fa99356f7960b1c273891fedf8f15d34d0622d5598e6e084b1acacbd120f5c88"
+    },
+    {
+      "name": "LANG",
+      "value": "C",
+      "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+    },
+    {
+      "name": "LC_ALL",
+      "value": "C",
+      "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+    },
+    {
+      "name": "PATH",
+      "value": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "value_sha256": "5d6967fc178746284c521c05e2a909e8a79f20925fb0b18dc67faf8c9de798f7"
+    },
+    {
+      "name": "PYTHONDONTWRITEBYTECODE",
+      "value": "1",
+      "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "name": "PYTHONHASHSEED",
+      "value": "0",
+      "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "name": "TMPDIR",
+      "value": "$RUN_TMP",
+      "value_sha256": "00479eea95ee9f0ad277553304400818ee90ad384460daef2ca0aec3bbaf89f0"
+    },
+    {
+      "name": "TZ",
+      "value": "UTC",
+      "value_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
+    }
+  ],
+  "execution": {
+    "command_sha256": "e53eeea5194fe34d1db41b3fc70a562b89d6ecdd0da2df12b36022c7633011b7",
+    "completed_at": "2026-09-13T02:38:01.931477Z",
+    "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "execution_id": "20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e",
+    "started_at": "2026-09-13T01:02:57.893299Z"
+  },
+  "executor": {
+    "actor_id": "foundation-ci",
+    "context_sha256": "fdb2f5ce439fdc4e357a143092c152d6a284a0a4ed9c489b75c5be710c5f7bd3",
+    "execution_id": "20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e",
+    "role": "executor",
+    "session_id": "20260913T010300Z-foundation-ci-060a5b49"
+  },
+  "exit": {
+    "exit_code": 0,
+    "signal": null,
+    "timed_out": false
+  },
+  "inputs": [
+    {
+      "bytes": 3810,
+      "media_type": "application/json",
+      "path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/06_frozen_transformer_hybrid.proposal.json",
+      "sha256": "ce73a2082300b770c4754b2acdf27af8c7b0084e188044d65ac1db3615100e38"
+    },
+    {
+      "bytes": 4913,
+      "media_type": "application/json",
+      "path": "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/SERIES.json",
+      "sha256": "ff67f5ddb8a489505c6a0a1954cc0e6abb69d216bfff7b07242435af948146c3"
+    },
+    {
+      "bytes": 71,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/__init__.py",
+      "sha256": "a49d7db2037ef85a9304be338b00d2ea3ea0d6861b461770570ecbcd1fa48a34"
+    },
+    {
+      "bytes": 17875,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/command_center/research_registration.py",
+      "sha256": "d77f783f449f588b98e83737e48b795ab6c7c11bf03d1f48d4b08a6eefbf63cb"
+    },
+    {
+      "bytes": 230647,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "sha256": "ccbc0f97b8d26850ec9c6411cefe641d59fae478f1716c9710db2f89b6a0f55c"
+    },
+    {
+      "bytes": 4099,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/hypotheses/LMHYP-0042.json",
+      "sha256": "28f1f29aadb59a999545e18d868103e7081f6dc5ffc8f5c718b75c87ad73ed60"
+    },
+    {
+      "bytes": 11539,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/research_manifests/lmw2-1b9640b533bbea6f86a7cb16a5259325.json",
+      "sha256": "1b9640b533bbea6f86a7cb16a52593259de1d0c30c19830646a5d0aa21691168"
+    },
+    {
+      "bytes": 1433,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/run_exact_python.sh",
+      "sha256": "1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6"
+    },
+    {
+      "bytes": 5809,
+      "media_type": "text/plain; charset=utf-8",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md",
+      "sha256": "76fd39c7f4e330a13b4fe78826755bee51462d63029f100723061bcd82cc876a"
+    },
+    {
+      "bytes": 6497,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+      "sha256": "8e47f4038a93ea3ff24ea282621c2b2dfa5a4158a8ccf4c35c51b7d8d670ce8a"
+    },
+    {
+      "bytes": 3715,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/artifacts.py",
+      "sha256": "894e7b77e6e8a438713900f86cadfbf6cadefd8e3432a430124021af8d8cc9df"
+    },
+    {
+      "bytes": 14028,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/audit_events.py",
+      "sha256": "b128e76ff2686e5a85db5a32d6c9c51add86b119e4f3f959fe24df5b297a9ecd"
+    },
+    {
+      "bytes": 4306,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/backend.py",
+      "sha256": "66dadffb49073abc3438f0489defbc6cad4804df2c262850afd64ed76d06bcd1"
+    },
+    {
+      "bytes": 6436,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/execution.py",
+      "sha256": "599dc3284e4a39a580a8c3ff1e9a83c67b5d49f645ea55c94fecc28de17d79d2"
+    },
+    {
+      "bytes": 8986,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/experiment.py",
+      "sha256": "f17545ac4668e12d3d06416c0e1071e1cdd19506cf09274fedbf1aa22d79a299"
+    },
+    {
+      "bytes": 2395,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/inputs.py",
+      "sha256": "36587304a5aa514c5a829439c34380f7900774f34626e6d853b57a3b24f6b299"
+    },
+    {
+      "bytes": 2688,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/instrument.py",
+      "sha256": "fac37ab85b542801c9a486f47aab982f826a644fdc619599405b21f012c9ee8b"
+    },
+    {
+      "bytes": 7843,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/memory_worker.py",
+      "sha256": "78f0c9c4db8934a753c9b109cf4a743c4e2df5bad1560d6f59536b44a7acf2d2"
+    },
+    {
+      "bytes": 3756,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/metrics.py",
+      "sha256": "a8b7882189110b63d4717c6f46e3d7a65b1d940b4c39d49de09b112556a3401b"
+    },
+    {
+      "bytes": 1315,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+      "sha256": "e62bbe0614fc86dbc28ca5682759bb7f58ee2a7b9b2d92aef92cf8485f2663dd"
+    },
+    {
+      "bytes": 2510,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+      "sha256": "4053ddbf8a2dcd1543221285a98f20452269ee47cab943b98aa4be892f34217b"
+    },
+    {
+      "bytes": 1731,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/model_worker.py",
+      "sha256": "7b2e407662c9635200343647f04094e0e1664c3696c2e10c248493e2505740ed"
+    },
+    {
+      "bytes": 2712,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/port.py",
+      "sha256": "59767b86db698c845030afbee17adec21717d72b2b83dfe0f728e93c9ddb2f79"
+    },
+    {
+      "bytes": 8675,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+      "sha256": "03048319c0d465bfb6812d06608ef0ec4fb1a7ebe26b371b6465d36e5807bdaa"
+    },
+    {
+      "bytes": 7679,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/provision_model.py",
+      "sha256": "96c9e4c861526ffa6c7e1d6c2066dd8088be4b389418912eaea12e2263c182c3"
+    },
+    {
+      "bytes": 4698,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+      "sha256": "de390edc6efc70c97ed20a6097d6fdf7c97f42ec4648b01ff5baafc095819ef7"
+    },
+    {
+      "bytes": 7683,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "sha256": "b8253f321f74e68f9d96ae1d0a7e8cfbf1ef51ae5f0da6a36a476b9c02ea3118"
+    },
+    {
+      "bytes": 844,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json",
+      "sha256": "0c65e1ec8aa9cf6d2a534cb6f950863b9f073e6258a996c35c0e3316e47f6fca"
+    },
+    {
+      "bytes": 19007,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json",
+      "sha256": "d9803cf47e6168ae4602eb6d453f51aeb2829d58abfb8d4821cc7199a76f52a5"
+    },
+    {
+      "bytes": 15684,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/test_rig.py",
+      "sha256": "4fcb8d7142b7afa6721c4011f09fea2ad6827bf70fb846fbebf6f2bf2a3f86af"
+    },
+    {
+      "bytes": 9301,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/validate_results.py",
+      "sha256": "3db22e0b57eebc2a1229bcf5a4133457ab3dc1fd40f20e650ad6e6cd1241efdf"
+    },
+    {
+      "bytes": 1337,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06/wire.py",
+      "sha256": "32a585d701adc705d2b9e3c99ee10de471cb593824ccc99808e230cc7ca4412f"
+    },
+    {
+      "bytes": 84,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py",
+      "sha256": "60bc17fd13ba021ca52676d079f19e2f24b5f5b7161bc43d66940a46705f45bf"
+    },
+    {
+      "bytes": 11837,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06_publication/production_binding.py",
+      "sha256": "2d6283a5bbd97e36236fa3ff9972ee3c2e900ef9f405148c694f58a921a773a4"
+    },
+    {
+      "bytes": 12855,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06_publication/validator.py",
+      "sha256": "dc3ee5fde69b9ce1e6e19bce701fd0e329b942736df494016104855957d3d5bb"
+    },
+    {
+      "bytes": 1425,
+      "media_type": "application/octet-stream",
+      "path": "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+      "sha256": "1e9ead86bc1ee86bee6e7079b6ac5fc34d70ca7d3722517e698f3b135b8bbd88"
+    },
+    {
+      "bytes": 11485,
+      "media_type": "application/json",
+      "path": "program/packets/LM-CORE-RIG.json",
+      "sha256": "57553d12c1c8906fac57d559a74b5a0df4de3f72e7e8ef29802bb07cc2059752"
+    }
+  ],
+  "object_sha256": "85bbc1d40cf714bf55ba1ce9242d83d494f8a1d6e3dd5e711a987d146279a5e3",
+  "object_type": "run_receipt",
+  "outputs": [
+    {
+      "bytes": 587,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/execution_leases/sh06_frozen_transformer_hybrid_v1/governed-v1.json",
+      "sha256": "ff8c456c8f9a7e14ade5496e25173a8ad0c5aeb1c43d26e901107161f12b9e4b"
+    },
+    {
+      "bytes": 4120,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1b9640b533bbea6f86a7cb16a5259325/scientific-results/20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e/operational-receipt.json",
+      "sha256": "bd4047191f0e452936d87c2759fd622f221a9a427373b0e77e71f9244976d8b8"
+    },
+    {
+      "bytes": 0,
+      "media_type": "text/plain; charset=utf-8",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1b9640b533bbea6f86a7cb16a5259325/scientific-results/20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1775,
+      "media_type": "text/plain; charset=utf-8",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1b9640b533bbea6f86a7cb16a5259325/scientific-results/20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e/stdout.txt",
+      "sha256": "01fc644ed409ba8ef4f0e4d19b409c4525b9e869636bb3ce85369e54abc1e9b5"
+    },
+    {
+      "bytes": 660,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/COMPLETE.json",
+      "sha256": "a41f957d0b8955da893cab7c6e09df7d5ecd5b19d4210bf3a36f6755bb9984c8"
+    },
+    {
+      "bytes": 1632,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/output-manifest.json",
+      "sha256": "7a59708115f53d18f76706db3ebc3043f64e2c725a07361ab5b9e1584f46e1ec"
+    },
+    {
+      "bytes": 684,
+      "media_type": "application/json",
+      "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/result.json",
+      "sha256": "23a5370e6e81e8c1f646a79d328ea9343ea2b99ac021764073c6d6d703756dd2"
+    }
+  ],
+  "prepublication_commit": "7780cadca1a6a2c4549cbad67b6498df62fa4b25",
+  "prepublication_tree": "d2fc3e0f5d62d262456af42f12ce57615338f5e4",
+  "resources": {
+    "cpu_seconds": 6289.03783,
+    "peak_rss_bytes": 1182613504,
+    "wall_seconds": 5704.03778
+  },
+  "schema_version": 2,
+  "sealed_manifest": {
+    "bytes": 19795,
+    "media_type": "application/json",
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1b9640b533bbea6f86a7cb16a5259325/scientific-results/20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e/publisher-manifest.json",
+    "sha256": "aa97a633fe1fc467b323fffeb44bf6a2a0434f38cb2878a2147d36952d69852d"
+  },
+  "stderr": {
+    "bytes": 0,
+    "media_type": "text/plain; charset=utf-8",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1775,
+    "media_type": "text/plain; charset=utf-8",
+    "sha256": "01fc644ed409ba8ef4f0e4d19b409c4525b9e869636bb3ce85369e54abc1e9b5"
+  },
+  "work_id": "lmw2-1b9640b533bbea6f86a7cb16a5259325",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "06d2991d1f0899462d63bebe3c0f371a2fa9cae3863edca8ac4d9530d1858360"
+}
