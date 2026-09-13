@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T18:41:12.881412Z",
+  "branch": "codex/rr01-cache-runtime-repair-20260913",
+  "commit": "a4ca7f247cd4947c1de59790630d62891bba96ce",
+  "content_sha256": "24fb8346bac39e12093a16c21e7a6e2eb223be76c583add27f82b0d840d44051",
+  "id": "20260913T184112Z-LM-CORE-RIG-handoff-24fb8346bac3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place exact manifest, register prospectively and execute the still-unspent authorized formal pass once."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T184044Z-codex-retention-sensitivity-v12-author-585a14b3",
+    "status": "complete",
+    "summary": "Prepared separate formal manifest with two accepted engineering dependencies,13 source pins,effective1770s/outer1800s,one attempt,no source edits or execution.",
+    "validation": [
+      "Manifest JSON/command AST parse;13 exact source fingerprints; git diff --check"
+    ]
+  },
+  "schema_version": 1
+}
