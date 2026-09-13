@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T17:48:47.631886Z",
+  "branch": "main",
+  "commit": "fbdced19e7901ea60a8fe44bc5268116a1c2552d",
+  "content_sha256": "905159a5b579cd51ca3768d1950f5687a97782f39859a9b2e0740221cbe75765",
+  "id": "20260913T174847Z-LM-CORE-RIG-handoff-905159a5b579",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register committed rr01_runtime_repair_v1 engineering_manifest.json and run QUALIFY_RR01_CACHE_RUNTIME_REPAIR_V1 once with180s/16MiB/20GiB; independent SOFTWARE and distinct Decision before separately registered one additional formal pass."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T174834Z-codex-sol-7b02bc38",
+    "status": "complete",
+    "summary": "Placed exact RR01 repair source checkpoint and closed author handoff on clean main, still unverified; no old source or evidence altered.",
+    "validation": [
+      "Eight exact incoming paths checked, fast-forward only. User-authorized deletion of27 inactive /private/tmp/p89-bedroom-build-0912AZ and0912BA through0912BZ .next/cache directories recovered20373409792bytes; free33059790848bytes after cleanup. No source/session/model/research-evidence deletion. No qualification/Lean execution yet."
+    ]
+  },
+  "schema_version": 1
+}
