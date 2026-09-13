@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T07:45:58.796058Z",
+  "branch": "main",
+  "commit": "c62bb05b7ac34d930514a588bae1b837591b006d",
+  "content_sha256": "60825b14a47939989808c12fcd6b214fba6cb220cfd6e15c8d57c7f517c14e6c",
+  "id": "20260913T074558Z-LM-CORE-RIG-handoff-60825b14a479",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "No current run or retry authority. Await fresh explicit user scope for dependency-cache and cleanup repair plus a later bounded verification; RR02 remains gated."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T074543Z-codex-sol-9e621a65",
+    "status": "complete",
+    "summary": "Preserve terminal RR01 extra-pass dependency RSS abort and cleanup EPERM on main without proof credit. Read-only future lead:11 dependency oleans absent from canonical cache but present in prior successful dependency builds; all11 sources unchanged,10 binaries match across old runs while EAK binary differs. No cache import or qualification performed.",
+    "validation": [
+      "Exact9-path failure-only delta and Decision report SHA verified before FF; all prior failures and unchanged empirical corpora retained; no compiler or replay during integration"
+    ]
+  },
+  "schema_version": 1
+}
