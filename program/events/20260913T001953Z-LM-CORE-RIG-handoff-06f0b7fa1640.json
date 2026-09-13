@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-13T00:19:53.187390Z",
+  "branch": "codex/run-f964bd7a-20260913t000819z-875d3886",
+  "commit": "33c2c03e30cec0dbe946000cd1e992787983a1ed",
+  "content_sha256": "06f0b7fa16401269c8253d48f93df7e954f91517410e6503113b500fe4825e72",
+  "id": "20260913T001953Z-LM-CORE-RIG-handoff-06f0b7fa1640",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator to decide exact corrected Candidate within original absolute series deadline; preserve old BLOCKED Work."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260913T001805Z-fresh-lm-core-software-referee-a43f6273",
+    "status": "complete",
+    "summary": "Corrected rig SOFTWARE PASS with exact engineering and provisioning limits; no scientific authorization.",
+    "validation": [
+      "Read-only saved raw receipt, fourteen-test evidence, exact 21 source postimages and complete external inventory authenticated; no execution or replay."
+    ]
+  },
+  "schema_version": 1
+}
