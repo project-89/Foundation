@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T22:02:34.545282Z",
+  "branch": "codex/rr02-composition-instrument-20260913",
+  "commit": "8e268cc7ad9796a9cb286006d85b7f68d00fe64b",
+  "content_sha256": "00bb9f3c0d402ca76646c568ffed0394621c8feae0176c49e6bf1c8aa126ef3e",
+  "id": "20260913T220234Z-LM-CORE-RIG-handoff-00bb9f3c0d40",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place this final metadata-only display correction before registering corrected dispatch. No model tuning or new execution budget."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T220212Z-codex-retention-sensitivity-v12-author-f954db8f",
+    "status": "complete",
+    "summary": "Preserved second pre-publication refusal: corrected metadata needs distinct display identity because withdrawn original retains its display_id. Added DISPATCH suffix; now exactly two metadata fields differ from original manifest. Executable source, command, task, model, threshold and one inference budget remain identical.",
+    "validation": [
+      "Source lock unchanged; no WorkSpec published by failed dry-run; no tests or model executed."
+    ]
+  },
+  "schema_version": 1
+}
