@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-09-13T02:58:09.526763Z",
+  "branch": "codex/run-a5259325-20260913t010257z-742d3b6e",
+  "commit": "5dab8848cb3296fbcdc287b39873e859f720e386",
+  "content_sha256": "edf6170f1973a1f45b1464c25f208d16bf55c64a0029db4f5c913ea05378ccef",
+  "id": "20260913T025809Z-LM-CORE-RIG-handoff-edf6170f1973",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may decide this exact RunReceipt and Review with all negative findings inseparable. No retry or main mutation authorized by reviewer."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260913T025458Z-fresh-lm-core-contract-referee-8ff4c988",
+    "status": "complete",
+    "summary": "Published independent RESULT Review 0e14aaaa6eb4f08034ada8312b59cd2aec8df13d89ebcff43d90a9bb2ac1e253 for exact RunReceipt 85bbc1d4. Finite ablation-relative PASS only; treatment below context, strict losses to strong memory, zero final eight-hop success and bypass identity retained.",
+    "validation": [
+      "Read-only raw rational arithmetic, full event/census/accounting audit, sealed/source/native hashes. No experimental replay, source changes, inference, seeds or tests."
+    ]
+  },
+  "schema_version": 1
+}
