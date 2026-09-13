@@ -101,6 +101,10 @@ cannot become held-out scientific evidence. No automatic new WorkID budget reset
    endpoint draws; state every law/margin assumption and connect to the actual
    reader. For N8192 the one-sided Hoeffding exponent is121/25. Do not present
    deterministic SHAKE words as a theorem about independent random draws.
+   Use the one-sided wrong-OR-abstaining tail directly: the two-sided absolute
+   deviation bound would be twice as large and does not establish1/80 here.
+   The mean margin must be aligned with task truth, conditional on every reached
+   history and fresh draw law. Confidently wrong memory is not a correct margin.
 4. Prove confident-disagreement revision permission and bit-exact other-cell
    retention; no assumption of successful acquisition may be called universal.
 5. Prove an eight-step union-bound composition from per-step error budgets,
@@ -125,3 +129,43 @@ prompts until green. Keep substrate contribution and transformer contribution
 separate with both bypass interventions. Use one separately executed scientific
 run, immutable publication, independent numeric RESULT and distinct Decision.
 No guarantee of success, physical oscillator realization or comparative advantage.
+
+## Exact first-candidate census and control matrix
+
+Read mode / gate mode / writes:
+
+| Arm | Scored read | Pre-observation gate read | Writes |
+| --- | --- | --- | --- |
+| original | first endpoint | first endpoint | original guarded |
+| read_only | aggregate | first endpoint | original guarded |
+| gate_only | first endpoint | aggregate | original guarded |
+| treatment | aggregate | aggregate | original guarded |
+| reset | aggregate from zero copy | aggregate from live state | original guarded |
+| no_learning | aggregate | aggregate | compute guarded, discard memory change |
+| scramble | aggregate | aggregate | guarded, surrogate label for whole history |
+| lookup | last label | last label | immediate observation write |
+| recurrent | coordinate sign | coordinate sign | original bounded recurrence |
+| direct_sign | coordinate sign | coordinate sign | original guarded |
+| unchanged_world_twin | aggregate | aggregate | guarded, A label does not flip |
+
+All baseline write rules, zero-state decisions and sample costs are explicit in
+source. First-endpoint arms take bytes0..17 of the identical8192-endpoint tape;
+no different noise is selected for those arms. All relevant no-learning,
+scramble and twin interfaces equal the treatment's. Reset affects only scored
+read memory, not live learner/gate state. Zero sign and inconclusive aggregate
+are abstentions; recurrent's historical strict >0 returns false at zero.
+
+Domain SH06_RR01|development-v1; address ASCII domain|world|replicate|purpose|ordinal.
+World0..3,replicate0..7, purposes training(0..10),heldout(0..7),detection(0),
+trajectory(0..15),scramble(0). Each tape masks every third byte's low bit and
+retains two little-endian word bytes, exactly as inherited primitive input.
+Both scoring boundaries reuse the same heldout/trajectory tapes per address.
+Trajectory ordinal=8*start+step, start0/1,step0..7. Actual action chooses nextcell;
+sample=center[nextcell]+offset[step%4]. No teacher forcing.
+Exactly5632 routing rows=32*11*2*8;11264 trajectory rows=32*11*2*2*8, including
+every abstention tail. Each arm has512 routing rows and128 complete trajectories,
+64 at each boundary. Final trajectory target uses all64 per arm. No optional
+subset, every-lineage selection or margin filtering of the scored census.
+State-margin/permission diagnostics remain descriptive and never remove a row.
+This clarification incorporates the independent preimplementation review's
+three scope findings before any command, tape or experimental execution.
