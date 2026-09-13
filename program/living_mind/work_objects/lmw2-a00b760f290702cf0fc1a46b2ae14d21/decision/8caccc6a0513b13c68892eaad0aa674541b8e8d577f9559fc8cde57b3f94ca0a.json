@@ -1,0 +1,129 @@
+{
+  "causal_inputs": [
+    "6dfc971fa8fcf4017d61edefa05ca966458fa36220afddd4c7c64b17f9970420",
+    "929b277276b346a8aa79c9b7c4f86ab300ada2ee06fb1ed231f3a9ad11ec67c7",
+    "a8613403a3f51499e5411fd14c190606bb5731613bc15dec60e98f61e8b0b53d"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "6dfc971fa8fcf4017d61edefa05ca966458fa36220afddd4c7c64b17f9970420",
+      "reason": "The sole permitted repair is within `ControllerTests.test_actual_saturating_proposal_is_rejected` in `experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py`: retain the existing deterministic two-branch `words` expression; preserve an explicit zero-start assertion expecting values `(-32768, 1234)` and saturation false; add the -1-start rejection assertion expecting retained `(-1, 1234)` and saturation true; correct the erroneous magnitude65536 comment to the actual -32768 delta. No test is removed or weakened, and both endpoint admission and outside-bound rejection are exercised. All other fixture bytes, seven other donor source postimages and inherited runtime remain unchanged. The author's newly committed exact corrected donor must be bound prospectively by the generation-1 WorkSpec before execution.\n\nThe existing native schema supports `disposition:corrected` and a `correction_edges` entry naming predecessor WorkSpec `6dfc971fa8fcf4017d61edefa05ca966458fa36220afddd4c7c64b17f9970420` and `authorized_successor_generation:1`. That is the route authorized here. This is not BLOCKED-to-generation-1 permission, a fabricated COMPLETE dependency or a new Work ID.\n\nAfter this Decision and closed custody are committed, the separate author may publish exactly one generation-1 WorkSpec through the existing `foundationctl lm-work-object-publish` interface. It must retain this Work ID, display ID, question, command ID, exact scope, eight original source path targets, dependencies, roles, safe environment and substantive claim/controls. Set `generation:1`, `predecessor_work_spec_sha256` to the exact generation-0 Spec and `authorizing_decision_sha256` to this actual published Decision. Bind the newly frozen corrected donor, changing the command's donor reference only; no production algorithm, benchmark, seeds, census, targets or control change. Ordinary prepublication Git/author identities and generation-specific receipt naming must reflect the actual new custody. The original concise registration remains historical; do not invoke the registrar to mint another generation-0 Work, hand-edit its identity, replace its old manifest, or reset the review budget.\n\nThe initial invocation consumed 21.615566 seconds of the unchanged 1800-second command-wall allowance. Remaining aggregate command budget is 1778.384434 seconds. Authorize **one corrected command with outer timeout at most 1778 seconds**, the same 16 MiB per stream and 20 GiB disk floor. Administrative authoring, registration, review and custody waits are not charged as executed command time; the original preregistration did not create an absolute civil-time deadline. No absolute deadline is invented here. All actual corrected execution time remains charged, and no second 1800-second allowance is created.\n\nRun the same complete deterministic unit module once and, only if it passes, the first complete unchanged development census once in that same top-level command. Preserve all 32 lineages, eleven arms, 5632 routing and 11264 trajectory rows, original targets, denominators, costs, abstentions, permissions and saturations. Development target failure is a truthful result, not permission to modify targets or automatically rerun. The same logical command already has a receipt, so the sole explicitly authorized engineering recheck may use `researchctl run --allow-new-attempt` after native generation-1 publication and clean-main placement of its authority records; that flag is not standing retry permission. Native `.g1.<exact-spec>.operational.json` receipt naming preserves `.g0` evidence. Exactly one remaining independent SOFTWARE recheck and a distinct terminal generation-1 Decision remain; no further correction/review budget is granted.\n\n## Failure-custody placement, not failed-source activation\n\nIntegration commit/tree are null because the reviewed current tip contains unqualified source and no accepting source snapshot exists. This Decision denies claim `rr01-reliable-readout-development-qualification` for generation 0. It does not authorize direct fast-forward of the failed-source tree into active main or promote its proposed hypothesis/formal files.\n\nHowever, to preserve lawful same-Work correction ancestry, a separately leased integrator may construct and commit a **failure-custody-only descendant** of this exact Candidate/Review/Decision/handoff lineage. Preserve all immutable native objects, failed focused receipt, reports, events, original Candidate commit/tree and source blobs in Git ancestry. In that descendant's active tree only, exclude the exact eight newly added unqualified postimages, returning their paths to their verified absent main/base preimages: `experiments/lm_core/hypotheses/LMHYP-0043.json` and `experiments/lm_core/substrate_hybrid/reliable_readout_v1/{PLAN.md,README.md,Reliability.lean,benchmark.py,formal_check.py,mechanism.py,test_mechanism.py}`. Do not erase or edit the original run worktree/evidence, historical commits or raw archive; do not remove any other user file. Preserve the original source bytes in their existing Git objects rather than silently substituting corrected source into old evidence.\n\nAfter verifying that canonical main remains clean at `84a9cd77e486ca83551a81cbc004b6edb10351e9`, that every original evidence/native identity and introduction ancestry survives, and that the prospective active-tree delta consists solely of this failed receipt/native/report/closed-handoff custody with no eight-source activation, the integrator may fast-forward that exact custody-only descendant onto main. No whole-author branch, arbitrary merge, native-object cherry-pick, history rewrite or unrelated delta is authorized. This permission admits the failure as history, not as a COMPLETE dependency or qualified source. Any unexpected main/content overlap requires scope verification before placement. On a separate clean-main-based authority descendant, prospective publication and protected placement of only the authorized generation-1 WorkSpec in this same Work namespace plus ordinary author/closed-handoff custody are also permitted by this Decision; no additional activation Work or receipt-only Decision is required. The separate author may freeze the fixture-only corrected donor on the existing author checkout, but may not merge that whole author branch. Source must remain absent and unqualified on main until the exact eight-path staged qualification, remaining independent SOFTWARE recheck and distinct accepting generation-1 Decision justify source/development placement.\n\n## Exact prospective authority\n\nDeny current generation-0 qualification and development credit. Authorize only the fixture correction stated above, one same-Work generation-1 Spec, one prospective complete corrected qualification/first development census with timeout <=1778 seconds and unchanged stream/disk limits, one remaining SOFTWARE recheck and distinct terminal adjudication. The native correction edge is limited by every boundary in this report; it grants no automatic execution outside those prerequisites. Failure-custody-only placement is permitted exactly as described, never failed-source activation. No new Work ID, review/compute budget reset, threshold/learner/runtime/benchmark/domain/seed/control/formal-source change, model/Lean/scientific execution, old SH06 replay, protocol adapter/authority-kernel/fence/recovery change, registry/hypothesis truth/architecture/rung promotion, RR02 launch or further retry is authorized. All failure bytes and unverified formal limitations remain preserved.\n"
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "rr01-reliable-readout-development-qualification",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/hypotheses/LMHYP-0042.json",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+          "experiments/lm_core/research_manifests/lmw2-a00b760f290702cf0fc1a46b2ae14d21.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py",
+          "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+          "program/living_mind/work_objects/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+          "program/living_mind/work_objects/lmw2-1b9640b533bbea6f86a7cb16a5259325",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+          "experiments/lm_core/results/reliable_readout_v1/development.json",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py"
+        ]
+      },
+      "statement": "Deny current generation-0 qualification and development credit. Authorize only the fixture correction stated above, one same-Work generation-1 Spec, one prospective complete corrected qualification/first development census with timeout <=1778 seconds and unchanged stream/disk limits, one remaining SOFTWARE recheck and distinct terminal adjudication. The native correction edge is limited by every boundary in this report; it grants no automatic execution outside those prerequisites. Failure-custody-only placement is permitted exactly as described, never failed-source activation. No new Work ID, review/compute budget reset, threshold/learner/runtime/benchmark/domain/seed/control/formal-source change, model/Lean/scientific execution, old SH06 replay, protocol adapter/authority-kernel/fence/recovery change, registry/hypothesis truth/architecture/rung promotion, RR02 launch or further retry is authorized. All failure bytes and unverified formal limitations remain preserved."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "f62d2993ecef24d72687751dcaf0656e5a5d7e4e07fd74f0d0dc8c78cf7ee9dd",
+    "role": "decision_maker",
+    "session_id": "20260913T035137Z-fresh-lm-core-evidence-adjudicator-3dd02927"
+  },
+  "display_id": "RR01_RELIABLE_READOUT_QUALIFICATION_AND_PLACEMENT_V1",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260913T034034Z-codex-retention-sensitivity-v12-author-cac90d59",
+      "20260913T034358Z-codex-retention-builder-v1-4-f229aaa4",
+      "20260913T034629Z-fresh-lm-core-software-referee-88d8add3"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0042.json",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "experiments/lm_core/research_manifests/lmw2-a00b760f290702cf0fc1a46b2ae14d21.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "program/living_mind/work_objects/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+      "program/living_mind/work_objects/lmw2-1b9640b533bbea6f86a7cb16a5259325",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "experiments/lm_core/results/reliable_readout_v1/development.json",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py"
+    ]
+  },
+  "object_sha256": "8caccc6a0513b13c68892eaad0aa674541b8e8d577f9559fc8cde57b3f94ca0a",
+  "object_type": "decision",
+  "prepublication_commit": "ded24feafb29cdae49ee6bb41390ac66dd5b4f54",
+  "prepublication_tree": "e80665e43b0af077d7536d3e4422dea4881b6317",
+  "report": {
+    "bytes": 13095,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21/RR01_INITIAL_CORRECTION_DECISION_2026-09-13.md",
+    "sha256": "f62d2993ecef24d72687751dcaf0656e5a5d7e4e07fd74f0d0dc8c78cf7ee9dd"
+  },
+  "review_sha256s": [
+    "929b277276b346a8aa79c9b7c4f86ab300ada2ee06fb1ed231f3a9ad11ec67c7"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "6dfc971fa8fcf4017d61edefa05ca966458fa36220afddd4c7c64b17f9970420"
+}
