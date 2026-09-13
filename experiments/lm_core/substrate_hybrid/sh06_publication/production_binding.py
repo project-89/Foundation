@@ -1,0 +1,59 @@
+"""Fixed SH06 production binding; changes require new source qualification.
+
+The native Candidate and independent placement Decision bind this file itself.
+It deliberately does not contain a recursive digest of its own bytes.
+"""
+from .validator import Dependency, FrozenBinding, SourceSeal
+
+BINDING = FrozenBinding(
+    sources=(
+        SourceSeal("experiments/lm_core/__init__.py", "a49d7db2037ef85a9304be338b00d2ea3ea0d6861b461770570ecbcd1fa48a34", 71),
+        SourceSeal("experiments/lm_core/command_center/research_registration.py", "d77f783f449f588b98e83737e48b795ab6c7c11bf03d1f48d4b08a6eefbf63cb", 17875),
+        SourceSeal("experiments/lm_core/command_center/scientific_result_publisher.py", "ccbc0f97b8d26850ec9c6411cefe641d59fae478f1716c9710db2f89b6a0f55c", 230647),
+        SourceSeal("experiments/lm_core/hypotheses/LMHYP-0042.json", "28f1f29aadb59a999545e18d868103e7081f6dc5ffc8f5c718b75c87ad73ed60", 4099),
+        SourceSeal("experiments/lm_core/run_exact_python.sh", "1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6", 1433),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md", "76fd39c7f4e330a13b4fe78826755bee51462d63029f100723061bcd82cc876a", 5809),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/adapter.py", "8e47f4038a93ea3ff24ea282621c2b2dfa5a4158a8ccf4c35c51b7d8d670ce8a", 6497),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/artifacts.py", "894e7b77e6e8a438713900f86cadfbf6cadefd8e3432a430124021af8d8cc9df", 3715),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/audit_events.py", "b128e76ff2686e5a85db5a32d6c9c51add86b119e4f3f959fe24df5b297a9ecd", 14028),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/backend.py", "66dadffb49073abc3438f0489defbc6cad4804df2c262850afd64ed76d06bcd1", 4306),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/execution.py", "599dc3284e4a39a580a8c3ff1e9a83c67b5d49f645ea55c94fecc28de17d79d2", 6436),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/experiment.py", "f17545ac4668e12d3d06416c0e1071e1cdd19506cf09274fedbf1aa22d79a299", 8986),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/inputs.py", "36587304a5aa514c5a829439c34380f7900774f34626e6d853b57a3b24f6b299", 2395),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/instrument.py", "fac37ab85b542801c9a486f47aab982f826a644fdc619599405b21f012c9ee8b", 2688),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/memory_worker.py", "78f0c9c4db8934a753c9b109cf4a743c4e2df5bad1560d6f59536b44a7acf2d2", 7843),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/metrics.py", "a8b7882189110b63d4717c6f46e3d7a65b1d940b4c39d49de09b112556a3401b", 3756),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/model_lock.json", "e62bbe0614fc86dbc28ca5682759bb7f58ee2a7b9b2d92aef92cf8485f2663dd", 1315),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/model_runtime.py", "4053ddbf8a2dcd1543221285a98f20452269ee47cab943b98aa4be892f34217b", 2510),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/model_worker.py", "7b2e407662c9635200343647f04094e0e1664c3696c2e10c248493e2505740ed", 1731),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/port.py", "59767b86db698c845030afbee17adec21717d72b2b83dfe0f728e93c9ddb2f79", 2712),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/process_harness.py", "03048319c0d465bfb6812d06608ef0ec4fb1a7ebe26b371b6465d36e5807bdaa", 8675),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/provision_model.py", "96c9e4c861526ffa6c7e1d6c2066dd8088be4b389418912eaea12e2263c182c3", 7679),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/runner.py", "de390edc6efc70c97ed20a6097d6fdf7c97f42ec4648b01ff5baafc095819ef7", 4698),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/runtime.py", "b8253f321f74e68f9d96ae1d0a7e8cfbf1ef51ae5f0da6a36a476b9c02ea3118", 7683),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json", "0c65e1ec8aa9cf6d2a534cb6f950863b9f073e6258a996c35c0e3316e47f6fca", 844),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json", "d9803cf47e6168ae4602eb6d453f51aeb2829d58abfb8d4821cc7199a76f52a5", 19007),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/test_rig.py", "4fcb8d7142b7afa6721c4011f09fea2ad6827bf70fb846fbebf6f2bf2a3f86af", 15684),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/validate_results.py", "3db22e0b57eebc2a1229bcf5a4133457ab3dc1fd40f20e650ad6e6cd1241efdf", 9301),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06/wire.py", "32a585d701adc705d2b9e3c99ee10de471cb593824ccc99808e230cc7ca4412f", 1337),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py", "60bc17fd13ba021ca52676d079f19e2f24b5f5b7161bc43d66940a46705f45bf", 84),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06_publication/validator.py", "dc3ee5fde69b9ce1e6e19bce701fd0e329b942736df494016104855957d3d5bb", 12855),
+        SourceSeal("experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py", "1e9ead86bc1ee86bee6e7079b6ac5fc34d70ca7d3722517e698f3b135b8bbd88", 1425),
+    ),
+    dependencies=(
+        Dependency("SH-01", "lmw2-a37c7b51d632754cc77d5cf908bedb8f", "0f12d6fd90ab2446ac9345a1f1798afc8ca56245d51d24a95717e00ee0637493", "6d75d2bc8e09e5d8ad02f8b4d4cf58f5d11c55271b5db01b27915cd614dc2d67"),
+        Dependency("SH-02", "lmw2-7426ccd7df13bcdecda3165cde0d7519", "8d7e32edb1b96c0dc9ba18926f97b408a49d990efba9e7b2946edf5ce087dd72", "2fedcb6f0452d85738b7cc4e4b72cbe59bfb812240566c396742ba384ffda53b"),
+        Dependency("SH-03", "lmw2-3c17dfab0d15c3d0cfdb9b1b4bffb360", "5820d622d445c9ad0d1ccdfe52989608a5fda6324cb074d2facc3864397fd8ed", "59fc02ed2bab5fe902112d5c05efb7cd882b4aa9b175dd6a36a9268b533a9c56"),
+        Dependency("SH-04", "lmw2-c93f264605e49b8714bdceb786683732", "a39d3f4622a5080ee2847d359fe2a493635de8c8025dfe3ff0e8949871af4470", "a9849b147f39a454ad05c4d2ef6ef39e59f8cb654f80743fe896f9c83b8e27a2"),
+        Dependency("SH-05", "lmw2-b51457655c79f9d4a252cbfb1719438a", "d630014f354f02d2fc5e3be4bb893bb0297468cd72835dcfdc07c8666c14e8c4", "5656fdfbd0a18b06200a871f48c4428f69a9d129b2e2182c7f5a2b096def083a"),
+        Dependency("engineering", "lmw2-0507d0c1f3522cd78a2e28b6f964bd7a", "e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093", "c090f9a9ea472935f32bc3a5b9f48941fcf9362380423844aa65ca143cd22228"),
+        Dependency("publication", "lmw2-82d55f86c372282cc481ce4baba7ae72", "2a208784b66786a7da8cc94078d0313f85bf68d8e33548162313ceab407f5a5f", "71a51ac52eddd31b2eee4a246a9a4981331f8c9dd053b1d3890abeaa15889b14"),
+        Dependency("translation", "lmw2-1a9db6fa2afafb7639d0bb04c52a917a", "4a334a9d6067e063a6373eab705397e17334432522802256498a283c20d196ec", "232c2cc5f236c2bd0ae12d213b3aa1b55997619ff730d1d2146ea43cb3bd2355"),
+    ),
+    payloads=("accounting.json", "events.jsonl", "findings.json", "inputs.jsonl",
+              "instrument.json", "lineages.jsonl", "routing.jsonl", "trajectories.jsonl"),
+    max_file_bytes=64 * 1024**2,
+    max_corpus_bytes=256 * 1024**2,
+    claim_id="sh06-frozen-transformer-finite-census-v1",
+    claim_statement="One bounded empirical test of the exact SH05-derived finite two-cell integer substrate through an external memory-message interface to HuggingFaceTB/SmolLM2-135M-Instruct revision 12fd25f77366fa6b3b4b768ec3050bf629380bac. Use the immutable SH06_FROZEN_TRANSFORMER_HYBRID_V1 preregistration, complete source/runtime/model seals and fixed governed command. Run the complete 32-lineage census (four Boolean task maps, eight replicates), nine declared arms, fourteen boundaries, eight held-out measured-sine points, and actual reached-history trajectories at horizons 1, 2, 4 and 8. No reduced demo, selected subset, extra trial, model/prompt/learner/seed/corpus/metric/threshold change or automatic retry. All arms have zero selection budget and the declared matched information and resource ceilings. Transformer weights and buffers remain frozen, with no gradients, weight updates or persistent prompt/KV/score cache; actual substrate coordinates and permitted control states change. Record every actual full-continuation likelihood decision, state/observation/control transition, current five-byte checkpoint and fresh-process restart, seed address and tape digest, and measured time/resource accounting. Run fixed positive/opposite/abstention metric plants and two-way real model-copying plants before scientific scoring; failed plants preserve vehicle_infeasible with zero scientific lineages, not learning failure or a replacement-model license. After a valid full run, validate every raw row and perform exactly one within-run deterministic saved-event replay against the qualified primitives, within the original budget, without extra model inference or a new experimental trial. Preserve all partial and negative results. Report exact rational finite-census acquisition, restart, retention, unconditional changed-A revision and each reset/no-learning/whole-history-scramble causal contrast, the full 32 per-lineage vectors and ranges, trajectories, and separate comparisons with both last-observation lookup and the bounded nonoscillatory recurrence. The threshold is 1/128; retention has zero tolerance. Composite finite_memory_guided_transformer_learning_observed requires every frozen component; otherwise use finite_memory_guided_learning_not_demonstrated with components preserved. Advantage over oscillation-free memory requires beating both named comparators and is distinct from causal memory. Valid copying plants require exact treatment/bypass relay identity; a nonzero transformer contribution is instrument invalid, not added reasoning. Held-out integer measured-sine offsets and deterministic SHAKE256 words are not exact Lean phase jitter, a physical sensor, or a proof of the independent-word product law. The discrete software actuator is not the SH03 continuous error-contraction servo. Historical SH01–05 dependencies are authenticated conditional mathematical references at their actual tiers, not empirical stage exits; SH05 observations are supplied labels, not an extension of SH04 reward-only learning. The accepted finite same-byte translation evidence is not universal implementation refinement. One native producer readiness invocation of the unchanged governed ARGV must refuse at the separate-executor gate before claim/model/seeds; its honest nonzero receipt may form the pre-existing Candidate and is not scientific execution. Actual science requires independent contract, preregistration and software Reviews and the distinct packet-assigned executor, with one exclusive claim and no Candidate reseal. Outer 14400 seconds, internal 14000 seconds and existing cleanup/worker/stream/file/corpus bounds; observed process-group RSS and disk checks are sampled cooperative safeguards, not hard continuous hostile-host confinement. Exact sealed result publication preserves credit=false and does not validate numerical truth by itself. A subsequent independent result Review and distinct Decision must bind exact raw evidence and findings before any empirical acceptance. LMHYP-0042 remains open unless a separate reviewed synthesis changes it. No theorem, registry, architecture, rung or capability promotion, population inference, new semantic-class learning, infinite learning, hidden-layer oscillator injection, transformer reasoning benefit, real-time guarantee, physical-device conformance, general intelligence, consciousness or universe claim. Preserve all historical failures and every unsuccessful run; do not consume recovery aliases, reset budgets by new Work IDs, or mutate publication fences or authority.",
+)
