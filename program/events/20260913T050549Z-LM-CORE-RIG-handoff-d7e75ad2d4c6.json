@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-13T05:05:49.330559Z",
+  "branch": "codex/run-6a47ad6d-20260913t045506z-471a5459",
+  "commit": "0ab3738504c4e98aa8ede5e815a5941a0361c845",
+  "content_sha256": "d7e75ad2d4c6a6f4caa9da4eebeef26bc0cb882d4856bff977b4ed83ccc79631",
+  "id": "20260913T050549Z-LM-CORE-RIG-handoff-d7e75ad2d4c6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator must record terminal disposition and any failure-custody placement. No more correction/recheck, resource expansion, main move or RR02 launch by reviewer."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260913T050340Z-fresh-lm-core-software-referee-fdbdba8d",
+    "status": "complete",
+    "summary": "Published sole corrected formal SOFTWARE FATAL3c17ab9f: command stopped without complete RR01 qualification. Both attempts and resource-measurement limitations preserved; no further retry authority.",
+    "validation": [
+      "Exact corrected source/checker, receipt-only Candidate, focused/raw stream hashes and stop request inspected. No compiler/test/sampler/model/replay or source changes."
+    ]
+  },
+  "schema_version": 1
+}
