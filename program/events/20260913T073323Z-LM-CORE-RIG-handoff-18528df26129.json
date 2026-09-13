@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-13T07:33:23.653050Z",
+  "branch": "codex/run-aaaa21a8-20260913t073149z-1afedae8",
+  "commit": "3f775f8fd237f9f1d96969ddddeb89d48814d2b3",
+  "content_sha256": "18528df26129bec04a2e2a3a14c690ba70cdf0b89b803c10318cf0b1db56c14b",
+  "id": "20260913T073323Z-LM-CORE-RIG-handoff-18528df26129",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260913T073247Z-codex-retention-builder-v1-4-854a13fe",
+    "status": "failed",
+    "summary": "researchctl run 20260913T073149Z-aaaa21a8-check-rr01-memory-bounde-1afedae8: failed",
+    "validation": [
+      "command=CHECK_RR01_MEMORY_BOUNDED_FORMAL_V1"
+    ]
+  },
+  "schema_version": 1
+}
