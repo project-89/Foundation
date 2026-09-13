@@ -1,0 +1,57 @@
+{
+  "claim": {
+    "claim_id": "rr01-cache-runtime-repair-engineering",
+    "max_rung": 0,
+    "statement": "Source-bound engineering qualification and narrow placement only. User explicitly approved a dependency-cache and RR01-local cleanup repair, engineering qualification, then one additional memory-bounded formal pass after preserved BLOCKED Works lmw2-5548f4d9331feeddb5b125c76a47ad6d and lmw2-d471bd55eb201641491f8d6daaaa21a8. This command runs exactly41 tests including6 real tiny child-process tests, synthetic COW/cache fixtures and mocked production-wrapper/denial guards; it does not touch the real donor cache or invoke Lake/Lean, sampler, model or benchmark. Outer180s,16MiB per stream,20GiB free-disk floor. All old source/evidence and three failed formal attempts remain unchanged. The 77-file g0 cache supplement and7 actual executable/library files are retrospective current-byte captures, not originally sealed compiler outputs; preserve the12-byte g0/g1 EAK mismatch. Reject symlinks, hardlinks, traversal, duplicate/missing/unexpected inventory, mutations and conflicting targets, no overwrite or physical-copy/network fallback. Eventual real restore restricted to distinct native broker run-local COW cache, followed by exact rehash/no-build/no-cache EAK preflight; relocatability remains unverified by this engineering command. Cleanup uses reaped leader plus two separated complete empty process-group censuses, including zombies; validate UID before signals, SIGTERM then SIGKILL within10s; actual signal EPERM always failure, ESRCH not absence, no killpg0 probes, preserve original and cleanup errors separately. Cooperative-process observation only, no hostile containment, atomic snapshot, instantaneous OS memory bound or platform proof. One independent SOFTWARE review and distinct terminal Decision may qualify/place exactly this source and receipts, with one explicitly adjudicated engineering correction/recheck by default, never automatic retry or duplicate receipt-only activation Work. Accepted engineering alone does not authorize formal execution: register the separate newly user-authorized formal Work with this accepted Decision first. That future formal command is one attempt, no source/proof edits or correction/recheck. No registry, hypothesis-state, architecture, rung, scientific, universal/infinite-learning, real-time or oscillator-advantage credit; no RR01/SH06 rerun/rescore, model/threshold/control/seed changes or RR02 science. PLAN.md freezes the scope, resources, preserved failure identities and mathematical claim ceiling."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\npins={\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/PLAN.md\":\"130c9f1f23db5329a3f6c11f1179107f9d6daa712b4d836a0921034241e60fb2\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py\":\"8b08cd11bfcb283632060c28f487e81b7c0a8f156ca763e87066ab04d2c72875\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json\":\"629efc867749c0271e9df75fe8487be82f947b310a9c0677ad24ecd2a597b256\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/formal_check.py\":\"c2da6d23d046f117af83d1f7807e06989b912aa8fd75589e374f73138a83efa7\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py\":\"fdc9542045165d24afd0e214467a44cf8a8a28a279e2e9ee8a001b5c898101c3\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/test_runtime.py\":\"78feb6c24738a93a606f39099ec0a5d43b0afa2c280e632d55b4cf6f65eaf1bc\"}\nfor name,expected in pins.items():\n if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nfrom experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1.test_runtime import main\nmain()\n"
+    ],
+    "command_id": "QUALIFY_RR01_CACHE_RUNTIME_REPAIR_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7",
+      "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5"
+    }
+  ],
+  "display_id": "RR01_CACHE_RUNTIME_REPAIR_QUALIFICATION_V1",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR01_CACHE_RUNTIME_REPAIR_V1",
+  "question": "Do the exact RR01-local cache authentication/restore guards and cooperative process supervisor pass synthetic cache and real small child-process qualification before the newly user-authorized single formal pass?",
+  "question_key": "ENGINEERING:RR01:CACHE_RUNTIME_REPAIR:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+    "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+    "program/living_mind/work_objects/lmw2-d471bd55eb201641491f8d6daaaa21a8"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr01-cache-runtime-repair",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1"
+  ]
+}
