@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T04:53:20.304289Z",
+  "branch": "codex/rr01-formal-three-line-repair-20260913",
+  "commit": "17c6bae724277d3bf553e3a59ad793647d054e55",
+  "content_sha256": "f2be67ed32c23c532676e6862987129795c33eba34e93b6334ff669a38421734",
+  "id": "20260913T045320Z-LM-CORE-RIG-handoff-f2be67ed32c2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct integrator prospectively places only this exact unverified proof and gen1 authority; sole corrected formal command uses timeout<=3345,16MiB,20GiB and one remaining independent recheck."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T045208Z-codex-retention-sensitivity-v12-author-b351e20f",
+    "status": "complete",
+    "summary": "Applied exactly three proof-local replacements under CORRECTED Decision92c57624 and published same-Work generation1 Spec612d73d3. Corrected source SHAab5265f4 remains unverified; checker and all statements unchanged.",
+    "validation": [
+      "Exact three-line diff, expected proof hash ab5265f44555e100094f761316a8ba8926322984dec10ff21fe7fc36c8176e58 and unchanged checker e39209db verified. Native WorkSpec publication succeeded. No Lean, test, sampler, census or model invocation."
+    ]
+  },
+  "schema_version": 1
+}
