@@ -1,0 +1,123 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "b51457655c79f9d4a252cbfb1719438a9044cd303c147b8505e97df5c4bffb70",
+    "role": "author",
+    "session_id": "20260913T001015Z-codex-retention-sensitivity-v12-author-36f0c612"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "sh05-historical-formal-evidence-binding",
+      "max_rung": 0,
+      "statement": "Prospective exact SH05 finite historical formal-reference provenance after distinct accepted SH04 nativebinding. Authenticate four unchanged final owners RepeatedAssociationAdmission, NoisyOscillatorCueReadout, ContinualAssociationLineage and ContinualAssociationControls, individualsuccessfulbuild004/007/011/031 and finalall-owned audit032 with source/log/receipt hashes, current source-review report and accepted guardedmainancestor4f35598782a9d91ab7cc6c374d45631b6955b3a1. Earlierbuildreceipts contain provisional OTHER owner hashes: eachbuild authenticates its own final builtowner only; finalaudit032 mustbindallfourfinalsources. Additionally authenticate retained Gitblob5931349abf20ca17228524ef69bad4d543230d7b:docs/referee_transcripts/SUBSTRATE_HYBRID_SH05_INTEGRATION_2026-09-09.md by actualbytes SHA69cf97697cdb1808137194cec4f74f5d8b0ac8f33123afb0a5dcadbbf7cc6f16; this postcutover review is not aHEADfile and no wholebranch or archivalcopy is authorized. Rows explicitlylabelgit_ref. Theorem sh05_same_learner_finite_contract gives87/256probability of a jointfinite successfulscenario underliteralidealizedsampler, not predictionaccuracy, everyhistorygain, unconditional expectedlearning or infinitelearning. PreserveconditionalGoodLearning/Successful, fourteenstates/threeacquisitions/eightrevisionticks, unchanged-coordinate retention, falsepermission risk, strictlookup superiority, finite5bytecodec and trustedhistoricalbinary/import/OS assumptions. SH05 uses SH02observedlabels, not continuedSH04reward-onlycredit; physicalsensors/actualPRNG/transformer semantics are outsidehistoricaltheorem. Read-only hash/receipt/ancestryauthentication only, no compiler, tests, oldproofdriver, learner, seeds, model, freshtrace orcurrentfullbinaryinventory. No empiricalfullstagepredecessor orscientific acceptance. Preserve all historical failed calls in the32-call attempt, pre-fuseDS_StoreCOWrefusal and actuallatercutover, allfailedSH06attempts; no reclassification/oldattemptreopen/cleanup. Oneexecution, independent SOFTWARE Review anddistinctterminalDecision, oneinitialreview andatmostoneexplicitcorrection/recheck, no automaticretry/budgetreset. Onlynewreceiptandordinarynativecustodyplacement, no source/history/wholebranch, theorem/registry/hypothesis/rung/capabilitypromotion, SH06launch/closure orpublication/authority/fencechange. Commandstdoutonly; unusedplaceholderexcluded."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "sh-historical-formal-bindings",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "a9849b147f39a454ad05c4d2ef6ef39e59f8cb654f80743fe896f9c83b8e27a2",
+      "work_id": "lmw2-c93f264605e49b8714bdceb786683732",
+      "work_spec_sha256": "a39d3f4622a5080ee2847d359fe2a493635de8c8025dfe3ff0e8949871af4470"
+    }
+  ],
+  "display_id": "SH05_HISTORICAL_FORMAL_BINDING_001",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import hashlib,json,stat,subprocess\nfrom pathlib import Path\nroot=Path('.').resolve()\ngit=lambda *x:subprocess.check_output(['git',*x])\nassert not git('status','--porcelain').strip()\na='docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/'\ns='Foundation/Rung0_Substrate/'\npins={s+\"RepeatedAssociationAdmission.lean\":\"5f30919e1b3d4f21f7634cc55e5f098590120a1dd9db10be3ca4c45c60538a47\",s+\"NoisyOscillatorCueReadout.lean\":\"13313484552926d840df2cae37e1dd9adeb68da49ff7bd93e1d0783cdee872e9\",s+\"ContinualAssociationLineage.lean\":\"5166e484d8b14701658453add428c0ffcca98c3e3065cfd93537ed2527628ea0\",s+\"ContinualAssociationControls.lean\":\"5edec7579a03f65148fb6fad3370338f5a51ad7ecbf195c09e794f54472fc47c\",a+\"attempt/call-004/result.json\":\"d41d3929f64dd83f1bc83c0eaca5933b548a1c734caada71c5a48e813a24e2ef\",a+\"attempt/call-004/raw.log\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",a+\"attempt/call-007/result.json\":\"396e85fd3bca43ef5c05d1cea45daec3db8cd4aa8cae2d9129b8de159ada67b8\",a+\"attempt/call-007/raw.log\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",a+\"attempt/call-011/result.json\":\"f63de8c41565572140aca293aa88ac44e684ededf5f274ded7562cdc97d95219\",a+\"attempt/call-011/raw.log\":\"d3a50f7e437cc3ab836e9773b4ffda49b8fd9ad57f90a2c8a050c4bc3eb95529\",a+\"attempt/call-031/result.json\":\"856863f97b3b1f622dc94481f080644a8a9ee3208f85424a65b9d9fc9ef1bac2\",a+\"attempt/call-031/raw.log\":\"94bd708d7edd3bfdfa4544e619c42a1d6d04cc90a2ea16118c1699e443546e67\",a+\"attempt/call-032/result.json\":\"31bf4b5fb6a6c404cf0347ec5d3cf104ed320efacb3d7cb317982c7fb0563cad\",a+\"attempt/call-032/raw.log\":\"607d9653c349cc7dca6dd1a680215459a168a14bdc960045288d84564eaea86f\",a+\"SOURCE_REVIEW.md\":\"eb74a044844f42e3b5b966089115112e9c477aa50faf6b77ccdb139cada640b5\"}\nrows=[]\nfor name,expected in sorted(pins.items()):\n p=root/name;i=p.lstat();raw=p.read_bytes();h=hashlib.sha256(raw).hexdigest()\n assert stat.S_ISREG(i.st_mode) and i.st_nlink==1 and not p.is_symlink() and h==expected and git('show','HEAD:'+name)==raw,name\n rows.append({'path':name,'sha256':h,'bytes':len(raw),'git_ref':'HEAD'})\nsources={\"admission\":\"5f30919e1b3d4f21f7634cc55e5f098590120a1dd9db10be3ca4c45c60538a47\",\"cue\":\"13313484552926d840df2cae37e1dd9adeb68da49ff7bd93e1d0783cdee872e9\",\"lineage\":\"5166e484d8b14701658453add428c0ffcca98c3e3065cfd93537ed2527628ea0\",\"controls\":\"5edec7579a03f65148fb6fad3370338f5a51ad7ecbf195c09e794f54472fc47c\"}\nfor call,owner in [('004','admission'),('007','cue'),('011','lineage'),('031','controls'),('032',None)]:\n p=root/a/'attempt'/('call-'+call);v=json.loads((p/'result.json').read_text())\n assert type(v['exit_code']) is int and v['exit_code']==0 and v['stop_reason'] is None and v['owner']==owner\n assert v['mode']==('audit' if owner is None else 'build')\n assert (v['sources']==sources if owner is None else v['sources'][owner]==sources[owner])\n assert v['log_sha256']==hashlib.sha256((p/'raw.log').read_bytes()).hexdigest() and v['started_unix']<v['ended_unix']\nref='5931349abf20ca17228524ef69bad4d543230d7b';name='docs/referee_transcripts/SUBSTRATE_HYBRID_SH05_INTEGRATION_2026-09-09.md'\nraw=git('show',ref+':'+name);h=hashlib.sha256(raw).hexdigest()\nassert h=='69cf97697cdb1808137194cec4f74f5d8b0ac8f33123afb0a5dcadbbf7cc6f16'\nrows.append({'path':name,'git_ref':ref,'sha256':h,'bytes':len(raw)})\nassert subprocess.run(['git','merge-base','--is-ancestor','4f35598782a9d91ab7cc6c374d45631b6955b3a1','HEAD']).returncode==0\nprint(json.dumps({'schema':'sh05-historical-formal-binding-v1','credit':False,'stage':'SH-05','new_compiler_execution':False,'scientific_run':False,'status':'archived_evidence_authenticated_unadjudicated','theorem':'Foundation.Rung0.ContinualAssociationControls.sh05_same_learner_finite_contract','files':rows},sort_keys=True,separators=(',',':')))\n"
+      ],
+      "command_id": "AUTHENTICATE_SH05_HISTORICAL_FORMAL_EVIDENCE_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "d630014f354f02d2fc5e3be4bb893bb0297468cd72835dcfdc07c8666c14e8c4",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "547d13baba4bf5b27b9abd5e087cadd8b9c190f8",
+  "prepublication_tree": "02958c9f0f4acc20f773b0d83ae6b13b14d94bcc",
+  "question": {
+    "protocol_evidence_id": "SH05_HISTORICAL_FORMAL_BINDING_V1",
+    "question_key": "ENGINEERING:SH05:HISTORICAL_FORMAL_BINDING:V1",
+    "statement": "Are the four exact completed SH05 continual-memory owners, final compiled/audited archive and accepted integration source provenance intact for the same finite formal-reference dependency?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Rung0_Substrate/ContinualAssociationControls.lean",
+      "Foundation/Rung0_Substrate/ContinualAssociationLineage.lean",
+      "Foundation/Rung0_Substrate/NoisyOscillatorCueReadout.lean",
+      "Foundation/Rung0_Substrate/RepeatedAssociationAdmission.lean",
+      "Foundation/Rung0_Substrate/SubstrateHybridLearningRegistry.lean",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/SOURCE_REVIEW.md",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-004/raw.log",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-004/result.json",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-007/raw.log",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-007/result.json",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-011/raw.log",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-011/result.json",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-031/raw.log",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-031/result.json",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-032/raw.log",
+      "docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/attempt/call-032/result.json",
+      "docs/referee_transcripts/SUBSTRATE_HYBRID_SH05_INTEGRATION_2026-09-09.md",
+      "experiments/lm_core/hypotheses/LMHYP-0041.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b51457655c79f9d4a252cbfb1719438a",
+      "experiments/lm_core/research_manifests/lmw2-b51457655c79f9d4a252cbfb1719438a.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "generated/registry.yaml",
+      "program/living_mind/work_objects/lmw2-c93f264605e49b8714bdceb786683732"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b51457655c79f9d4a252cbfb1719438a",
+      "experiments/lm_core/substrate_hybrid/stage_bindings/SH05_HISTORICAL_BINDING_RESULT.json"
+    ]
+  },
+  "work_id": "lmw2-b51457655c79f9d4a252cbfb1719438a"
+}

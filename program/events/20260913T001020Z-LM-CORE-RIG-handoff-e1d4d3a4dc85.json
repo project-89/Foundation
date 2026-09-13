@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T00:10:20.840548Z",
+  "branch": "codex/register-1719438a-cc6a3e84",
+  "commit": "65fe51047e033f9eeeff8ae6aea1358ecae59e2a",
+  "content_sha256": "e1d4d3a4dc85babf4a7180c243fb83ca216144f5864c0765a539497dc1b7bbd2",
+  "id": "20260913T001020Z-LM-CORE-RIG-handoff-e1d4d3a4dc85",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-b51457655c79f9d4a252cbfb1719438a"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T001015Z-codex-retention-sensitivity-v12-author-36f0c612",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH05_HISTORICAL_FORMAL_BINDING_001 (lmw2-b51457655c79f9d4a252cbfb1719438a).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
