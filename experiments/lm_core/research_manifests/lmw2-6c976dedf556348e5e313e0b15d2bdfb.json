@@ -1,0 +1,73 @@
+{
+  "claim": {
+    "claim_id": "rr01-cache-verified-conditional-formal",
+    "max_rung": 0,
+    "statement": "This is the still-unspent single additional memory-bounded formal pass approved when the user answered Yes please to repairing dependency-cache and cleanup handling, then taking one further formal pass. The later explicit approval permitted substantive state-parser repair and requalification, not extra formal attempts. Launch requires accepted exact new engineering; old BLOCKED Works are contrary history, not COMPLETE dependencies. Freeze Reliability.lean SHA256 e759a241ca2cdcee9d1a7037558902e11d402636a6667f120aaa2927efe3bf2a, all 21 owned names (17 theorems and 4 definitions), headers, options, constants and premises. Pin the old auditor, imported helper and all accepted runtime/cache source. No proof or source edits during the pass. The exact command assigns a Budget factory selecting 1770 seconds shared across authentication, restoration, no-build dependency check and owned audit. Broker ceiling is 1800 seconds, reserving 30 seconds for cleanup/diagnostics. The unchanged driver's seconds_limit:1800 output is explicitly nominal; PLAN's 1830-second proposal is excluded. Native canonical-cache verification, COW clone and clone verification precede producer custody; one Lake user, no physical-copy or network fallback. Authenticate the unchanged retrospective 77-file, 15,877,223-byte g0 supplement and seven executable/library files. Preserve the unexplained 12-byte g0/g1 EAK difference: no original compiler seal, binary-equivalence or fresh inherited reconstruction claim. Restore only missing files into the distinct native run-local cache, with no overwrite, cohort switch or metadata patch. Run exactly the pinned lake --rehash --no-build --no-cache build Foundation.Rung0_Substrate.ExecutableAssociationKernel. Failure is terminal; no rebuild. Then at most one owned Lean stdin audit with memory 4096 MiB and one thread. Sampled checker-plus-group RSS ceiling 6 GiB, free-disk floor 20 GiB, aggregate 16 MiB per stream; cooperative, non-atomic process-group quiescence and trusted OS/standard-library assumptions remain. Success requires exit zero and all 21 unique actual axiom results, limited to propext, Classical.choice and Quot.sound. No partial-audit success, recovery sorryAx or proof escapes. No standalone compiler probes, fixtures, sampler, model, benchmark or full CI. Exactly one formal invocation, one independent SOFTWARE Review and a distinct terminal Decision; ZERO formal corrections, rechecks or retries, regardless of generic defaults. Preserve every old formal failure in lmw2-5548f4d9331feeddb5b125c76a47ad6d and lmw2-d471bd55eb201641491f8d6daaaa21a8, both failed engineering attempts in lmw2-b7f7d592ec7f071aeb092b9ae708c777, all original sources, raw logs, native objects and the earlier custody incident. Even success verifies only the conditional returned-bit bias, readout, error, gate, noninterference and eight-event bound. Independent centered subGaussian errors, a truth-aligned reachable mean margin and actual per-event probability bounds remain premises. Deterministic SHAKE seeds and saved finite margins do not establish these for all reachable or adaptive histories. No adaptive first-failure theorem, Python/OS/device proof, registry or hypothesis-state promotion, architecture/rung/scientific credit, universal or infinite learning, real-time performance, oscillator advantage or advantage over the strong controls. No RR01/SH06 rerun, rescore, seed, metric, threshold, control or model change; no RR02 launch. Architecture unassigned, LMHYP-0043 formalization only, maximum rung 0. Exact terminal source/receipt placement only at the tier earned."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\npins={\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/PLAN.md\":\"130c9f1f23db5329a3f6c11f1179107f9d6daa712b4d836a0921034241e60fb2\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/CORRECTION.md\":\"2df648b953ca816fa3b850b89a08acfc602a643485ab2755e72a8a0cdbc03825\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/STATE_REPAIR.md\":\"5dd9619195cdd5e5d828f202d340edd81a714782a511170f9a4137b3033baced\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py\":\"8b08cd11bfcb283632060c28f487e81b7c0a8f156ca763e87066ab04d2c72875\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json\":\"629efc867749c0271e9df75fe8487be82f947b310a9c0677ad24ecd2a597b256\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/formal_check.py\":\"c2da6d23d046f117af83d1f7807e06989b912aa8fd75589e374f73138a83efa7\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py\":\"9c8775bdcabec41200b74699074ff9420e213d43449ec15f591efbac5cdfbb93\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/test_runtime.py\":\"7e0d9a2a92b1f00b787b3b846911ddf5661a0c51ad96d7a68ff84bed836d4906\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean\":\"e759a241ca2cdcee9d1a7037558902e11d402636a6667f120aaa2927efe3bf2a\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py\":\"8fa4e658fb43f423e5536c0778329e196a18ff000edf80d3b0de2ca7553ecae4\",\"experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py\":\"1e9ead86bc1ee86bee6e7079b6ac5fc34d70ca7d3722517e698f3b135b8bbd88\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/state_engineering_manifest.json\":\"6ecc443ae1620029f657ac82a4818dabd993829194fe0b6553f5f4da36637412\",\"experiments/lm_core/run_exact_python.sh\":\"1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6\"}\nfor name,expected in pins.items():\n if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nfrom experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1 import formal_check\nfrom experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1.process_control import Budget\nprint(json.dumps({'rr01_effective_limits':{'effective_checker_seconds':1770,'outer_seconds':1800,'static_diagnostic_seconds_limit_1800_is_nominal':True}},sort_keys=True),flush=True)\nformal_check.Budget = lambda: Budget(seconds=1770)\nformal_check.main()\n"
+    ],
+    "command_id": "CHECK_RR01_CACHE_VERIFIED_FORMAL_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7",
+      "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5"
+    },
+    {
+      "decision_sha256": "7d13d17deb83a7360d88330e3ae55ff87aaf3d2acc0a96dee9c64fd91a77a784",
+      "work_id": "lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+      "work_spec_sha256": "8d09966d1961316fce934ee363f2e1f6b550e96a500d1143b6b1ed2229600d28"
+    }
+  ],
+  "display_id": "RR01_CACHE_VERIFIED_MEMORY_BOUNDED_FORMAL_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR01_CACHE_VERIFIED_MEMORY_BOUNDED_FORMAL_V1",
+  "question": "Can the unchanged 21-declaration conditional RR01 source complete its owned axiom audit using the qualified local supervisor and frozen no-build cache supplement in the single still-unspent user-authorized formal pass?",
+  "question_key": "FORMAL:RR01:CACHE_VERIFIED_MEMORY_BOUNDED:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+    "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+    "program/living_mind/work_objects/lmw2-d471bd55eb201641491f8d6daaaa21a8",
+    "program/living_mind/work_objects/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-d471bd55eb201641491f8d6daaaa21a8",
+    "program/living_mind/work_objects/lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+    "Foundation",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "ci/lean_cache.py"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr01-focused-formal",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/rr01_cache_verified_formal_v1"
+  ]
+}
