@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T04:04:15.873803Z",
+  "branch": "main",
+  "commit": "99ab91dbed0cab45b004c8abdd27c6925cf65df3",
+  "content_sha256": "8f4d76cd59d0d1fc58a9a3a427c5bab60ee4c977a1eaf49675fbe239877c7a2b",
+  "id": "20260913T040415Z-LM-CORE-RIG-handoff-8f4d76cd59d0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Sole authorized corrected engineering command under sameWork with --allow-new-attempt, timeout1778,16MiBstreams,20GiBfloor, then final SOFTWARE recheck."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T040317Z-codex-sol-65c87eac",
+    "status": "complete",
+    "summary": "Placed only authorized RR01 generation1 Spec5893307a and closed author custody; eight source paths still absent on main; original failure evidence preserved.",
+    "validation": [
+      "Native exact Spec check PASS generation1/registered; exact two-path delta; clean-main fast-forward; no source/test/model/Lean execution."
+    ]
+  },
+  "schema_version": 1
+}
