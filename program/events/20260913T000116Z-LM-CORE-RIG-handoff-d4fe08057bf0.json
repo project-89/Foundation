@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-13T00:01:16.474154Z",
+  "branch": "codex/run-86683732-20260912t234625z-7fa0567b",
+  "commit": "b10ebfb075295a6a1940b3078eb50eafdd0b813d",
+  "content_sha256": "d4fe08057bf06ecf073856ec0a5b679820d8cce11272bad455c0c92b030c3925",
+  "id": "20260913T000116Z-LM-CORE-RIG-handoff-d4fe08057bf0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may decide exact reference provenance only, not empirical SH04 exit, SH05 acceptance or SH06 launch."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260912T235859Z-fresh-lm-core-software-referee-0e5af4d8",
+    "status": "complete",
+    "summary": "Published SH04 finite historical-reference SOFTWARE PASS a6114f2ec2ca90d1bd94db008c0de9f1fc25bc6be0da30ffe1401de794e000fa; sixteen pins authenticated, conditional probability/trajectory/ideal-gradient and historical trust limits retained.",
+    "validation": [
+      "Read-only saved artifacts/source/Git authentication; no compiler/tests/proofdriver/learner/model/seeds or main change."
+    ]
+  },
+  "schema_version": 1
+}
