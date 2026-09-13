@@ -100,3 +100,33 @@ pass cannot rerun or rescore either corpus, change metrics or controls, promote
 LMHYP-0043 or launch RR02. A compositional transformer experiment requires its
 own prospective contract, controls, implementation review and separate run
 after the accepted prerequisites exist.
+
+## Author custody incident and explicit surrender
+
+Original author session `20260913T071323Z-codex-retention-sensitivity-v12-author-b2fa028d`
+started at `1ec58cb269dedd58e5f7a7cbaf0e233843c229ea` with the four source/doc paths
+above. While it was active, the author mistakenly fast-forwarded the independently
+closed preflight tip `38f00cd8cee0d6ccdcda70a816f9ad93ab5abd09` into that checkout,
+then committed only the four source/doc changes at
+`194284b09b47808531795e8f446b152ae1d00bb1`. The inherited preflight report and its
+handoff `program/events/20260913T071752Z-LM-CORE-RIG-handoff-133cbecdeb78.json`
+were unchanged, but outside the original lease inventory. The attempted author
+handoff exited 2 with `session changed paths outside its lease since
+1ec58cb269dedd58e5f7a7cbaf0e233843c229ea` and those two paths. It did NOT close
+successfully; no handoff event or COMPLETE status was issued for that session.
+
+After independent read-only confirmation of the native surrender route, the
+idle owner used `session-renew --ttl-hours 0.01`, ceased all writes and waited.
+Native `sessions` marked the old session **expired**, observed at
+`2026-09-13T07:24:58.376993Z`, following expiry `2026-09-13T07:24:32Z` and renewal
+`2026-09-13T07:23:56.879142Z`. The unchanged original base, start time, actor,
+worktree and four-path scope remain in its native session record. No lease file,
+Git history, source hash, immutable event or guard was edited. A separate raw
+pre-renewal JSON snapshot was not captured; this is not a claim that one exists.
+
+New session `20260913T072458Z-codex-retention-sensitivity-v12-author-73d155b9`
+starts at the actual clean source commit `194284b0` and leases only this document
+to preserve this incident and create its own ordinary handoff. It neither
+retroactively authorizes the accidental inherited merge nor converts the old
+expired custody into success. All proof/checker/test hashes above are unchanged;
+the entire actual source still needs the one registered formal qualification.
