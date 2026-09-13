@@ -1,0 +1,130 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "a6efa4e84e0a31da57c605ce266a1fb64812fdc1ba934ad0dc691900a1b8cb28",
+    "role": "author",
+    "session_id": "20260913T040127Z-codex-retention-sensitivity-v12-author-cb864d12"
+  },
+  "authorizing_decision_sha256": "8caccc6a0513b13c68892eaad0aa674541b8e8d577f9559fc8cde57b3f94ca0a",
+  "claim_ceiling": [
+    {
+      "claim_id": "rr01-reliable-readout-development-qualification",
+      "max_rung": 0,
+      "statement": "Joint exact-source engineering qualification and protected placement of eight exact donorb1d5be0707d9326e985681acd3974735a47a391d postimages against base22cba033b3f842d156e6d4ddb4f8f59d5b2db2a3, plus one complete development.json and ordinary native custody. Run the named deterministic unit fixtures and exactly one full new-domain 32-lineage,11-arm census under a1800second ceiling,16MiB per stream,20GiB disk floor. No model import/load/inference, old SH06 rerun/re-scoring or scientific credit. Original integer cutoff, six-step endpoint,16384-trial branch update,32768 guard and five-byte codec unchanged.8192 returned-bit aggregate with strict63/128-centered1/128 half-width; abstention denies revision and fails scored rows/tails. No sign fallback; direct_sign is diagnostic. Full factorial read/gate controls plus reset,no_learning,scramble,lookup,recurrent,direct_sign,unchanged_world_twin; zero tuning/selection and actual sampling/proposal costs. Fixed5632 routing and11264 trajectory rows;>=99% treatment acquisition and final routing,>=90% final full eight-step trajectories,exact protected-cell retention and current five-byte Python-object restart. Targets remain immutable even if failed; failure does not necessarily invalidate truthful instrument placement. All negative arms, permissions,saturations,abstentions and costs retained. SHAKE development is not held-out science or an independent-word theorem. Include explicitly UNVERIFIED focused Lean source and checker for a subsequent separately registered formal command; this engineering command invokes no Lean and grants no theorem/axiom/registry credit. Introduce LMHYP-0043 as an open successor question only; do not broaden or promote LMHYP-0042. One independent SOFTWARE review and distinct Decision may jointly qualify and place only these bytes/corpus, no whole-author merge or duplicate activation Work. One initial review and at most one expressly adjudicated correction; no automatic retry, budget reset, threshold weakening, protocol adapter change, scientific launch, architecture assignment, rung, infinite-learning, physical-device, real-time or comparative-advantage claim. RR02 remains conditional on accepted engineering and focused formal evidence and a new separately reviewed compositional transformer contract. Generation1 is the sole fixture-only correction expressly authorized by Decision8caccc6a0513b13c68892eaad0aa674541b8e8d577f9559fc8cde57b3f94ca0a. Original generation0 failed21.615566seconds with12/13 test methods passing and no development census. Corrected command outertimeout<=1778seconds, unchanged16MiBstreams/20GiBfloor; aggregate command allowance remains1800seconds, with exactly one remaining SOFTWARE recheck and distinct terminal Decision. All original failed evidence is immutable; this is not a new Work, budget reset or scientific retry."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr01-reliable-readout",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "c090f9a9ea472935f32bc3a5b9f48941fcf9362380423844aa65ca143cd22228",
+      "work_id": "lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+      "work_spec_sha256": "e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093"
+    },
+    {
+      "decision_sha256": "1537c140eb8cd2df0c5cdba055a92ee812e54f825cd2debb23a000b12643871d",
+      "work_id": "lmw2-1b9640b533bbea6f86a7cb16a5259325",
+      "work_spec_sha256": "06d2991d1f0899462d63bebe3c0f371a2fa9cae3863edca8ac4d9530d1858360"
+    }
+  ],
+  "display_id": "RR01_RELIABLE_READOUT_QUALIFICATION_AND_PLACEMENT_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.').resolve(),base='22cba033b3f842d156e6d4ddb4f8f59d5b2db2a3',donor='b1d5be0707d9326e985681acd3974735a47a391d',paths=[\"experiments/lm_core/hypotheses/LMHYP-0043.json\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py\",\"experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py\"],tests=['experiments.lm_core.substrate_hybrid.reliable_readout_v1.test_mechanism'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/reliable_readout_v1','experiments/lm_core/substrate_hybrid/sh06'])\nsys.stdout.buffer.write(q.stable_json(result))\nsys.stdout.flush()\nfrom experiments.lm_core.substrate_hybrid.reliable_readout_v1 import benchmark\nsys.argv=['rr01','--output','experiments/lm_core/results/reliable_readout_v1/development.json']\nbenchmark.main()\n"
+      ],
+      "command_id": "QUALIFY_RR01_RELIABLE_READOUT_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 1,
+  "object_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "6dfc971fa8fcf4017d61edefa05ca966458fa36220afddd4c7c64b17f9970420",
+  "prepublication_commit": "663a577c064cda40ef24d4b5faf1a84f918b5632",
+  "prepublication_tree": "80526b96ef719afedb57f1f7464152ae85b2efd8",
+  "question": {
+    "protocol_evidence_id": "RR01_RELIABLE_READOUT_DEVELOPMENT_V1",
+    "question_key": "ENGINEERING:RR01:RELIABLE_READOUT:V1",
+    "statement": "Does the exact bias-corrected aggregate reader and confidence gate preserve the inherited update contract and meet the fixed development reliability targets on the entire new 32-lineage census?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0042.json",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "experiments/lm_core/research_manifests/lmw2-a00b760f290702cf0fc1a46b2ae14d21.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "program/living_mind/work_objects/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+      "program/living_mind/work_objects/lmw2-1b9640b533bbea6f86a7cb16a5259325",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "experiments/lm_core/results/reliable_readout_v1/development.json",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py"
+    ]
+  },
+  "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21"
+}
