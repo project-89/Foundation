@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T04:01:13.162540Z",
+  "branch": "codex/sh06-reliable-readout-20260913",
+  "commit": "b1d5be0707d9326e985681acd3974735a47a391d",
+  "content_sha256": "9d00cb6004bcff4e07fae48ad09f2c9c8c12e7718d03543c1bfb678d42425e00",
+  "id": "20260913T040113Z-LM-CORE-RIG-handoff-9d00cb6004bc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Bind exact new donor in sameWork generation1 via clean-main-based author custody; run only after authority placement with timeout1778."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T040051Z-codex-retention-sensitivity-v12-author-cba5658a",
+    "status": "complete",
+    "summary": "Applied only Decision8caccc6a authorized saturation fixture correction: legal zero-start -32768 and rejected -1-start -32769; no other source changes.",
+    "validation": [
+      "Static exact diff and whitespace only; no tests, tapes, development, Lean or model execution."
+    ]
+  },
+  "schema_version": 1
+}
