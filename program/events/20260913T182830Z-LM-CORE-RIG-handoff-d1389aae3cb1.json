@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T18:28:30.897214Z",
+  "branch": "codex/register-28dc456a-06776272",
+  "commit": "b36fe00bda498ffefeb22b52b6c200cef8d254dc",
+  "content_sha256": "d1389aae3cb1fb6bb82fae522512c7b42c03088ea453cd580708bed5c2cb1f37",
+  "id": "20260913T182830Z-LM-CORE-RIG-handoff-d1389aae3cb1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-0ca12061cfdd77f64e33c2da28dc456a"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T182820Z-codex-retention-sensitivity-v12-author-bb9cd60e",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR01_CENSUS_STATE_REPAIR_QUALIFICATION_V1 (lmw2-0ca12061cfdd77f64e33c2da28dc456a).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
