@@ -35,8 +35,12 @@ def parse_census(raw, self_pid=None):
         if not -(2**31) <= uid <= 2**32 - 1:
             raise ValueError(f"out-of-range process UID: {line!r}")
         uid &= 0xffffffff  # macOS ps can print a uint32 uid_t as signed int32.
-        if pid <= 0 or not re.fullmatch(r"[A-Za-z+<>=-]+", fields[4]):
-            raise ValueError("malformed process census state/identity")
+        if pid <= 0:
+            raise ValueError(f"malformed process census identity: {line!r}")
+        # Darwin ps has a '?' primary-state fallback, optionally followed by
+        # flags. Retain this row as present; unknown state is never absence.
+        if not re.fullmatch(r"(?:[A-Za-z+<>=-]+|\?[A-Za-z+<>=-]*)", fields[4]):
+            raise ValueError(f"malformed process census state: {line!r}")
         rows.append((pid, pgid, uid, rss, fields[4]))
     if (not rows or len({r[0] for r in rows}) != len(rows)
             or sum(r[0] == self_pid for r in rows) != 1):

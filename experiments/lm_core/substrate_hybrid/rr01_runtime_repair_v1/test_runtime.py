@@ -14,6 +14,39 @@ from . import process_control as p
 
 
 class CensusTests(unittest.TestCase):
+    def test_darwin_unknown_primary_state_is_present(self):
+        for state in ("?", "?s", "?N+", "?<"):
+            with self.subTest(state=state):
+                rows = p.parse_census(f"1 1 501 32 Ss\n42 42 501 3136 {state}\n", self_pid=1)
+                self.assertEqual(rows[1], (42, 42, 501, 3136, state))
+                self.assertEqual(p.members(rows, 42, 501), [rows[1]])
+
+    def test_unknown_state_cannot_certify_group_absence(self):
+        rows = p.parse_census("1 1 501 32 Ss\n42 42 501 0 ?\n", self_pid=1)
+        process = Mock(pid=42, poll=Mock(return_value=0))
+        send = Mock()
+        with patch.object(p.os, "getuid", return_value=501), self.assertRaises(RuntimeError):
+            p.finish_group(process, terminate=False, snapshot=Mock(return_value=rows), signal_group=send)
+        process.wait.assert_not_called()
+        send.assert_not_called()
+
+    def test_unknown_state_preserves_foreign_uid_signal_refusal(self):
+        rows = p.parse_census("1 1 501 32 Ss\n42 42 -2 0 ?s\n", self_pid=1)
+        process = Mock(pid=42, poll=Mock(return_value=None))
+        send = Mock()
+        with patch.object(p.os, "getuid", return_value=501), self.assertRaises(PermissionError):
+            p.finish_group(process, terminate=True, snapshot=Mock(return_value=rows), signal_group=send)
+        send.assert_not_called()
+
+    def test_invalid_identity_and_state_diagnostics_keep_exact_row(self):
+        cases = [("0 0 501 0 S", "identity")]
+        cases += [(f"42 42 501 0 {state}", "state") for state in ("S?", "??", "@", "1")]
+        for row, reason in cases:
+            with self.subTest(row=row), self.assertRaises(ValueError) as caught:
+                p.parse_census("1 1 501 32 Ss\n" + row + "\n", self_pid=1)
+            self.assertIn("malformed process census " + reason + ":", str(caught.exception))
+            self.assertIn(repr(row), str(caught.exception))
+
     def test_signed_and_unsigned_uid_normalization(self):
         for raw, canonical in (("-2", 4294967294), ("4294967294", 4294967294),
                                ("-2147483648", 2147483648), ("0", 0),
