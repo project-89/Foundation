@@ -123,11 +123,14 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(learner.state, before)
 
     def test_actual_saturating_proposal_is_rejected(self):
-        # Opposite constant endpoints in the two branches propose magnitude65536.
+        # Opposite constant endpoints propose a -32768 delta: boundary is legal.
         words = TRUE_ENDPOINT_TAPE * M.R.TRIALS + FALSE_ENDPOINT_TAPE * M.R.TRIALS
         values, saturated = M.R.guarded_train((0, 1234), 0, False, True, words)
+        self.assertFalse(saturated)
+        self.assertEqual(values, (-32768, 1234))
+        values, saturated = M.R.guarded_train((-1, 1234), 0, False, True, words)
         self.assertTrue(saturated)
-        self.assertEqual(values, (0, 1234))
+        self.assertEqual(values, (-1, 1234))
 
     def test_checkpoint_is_current_five_bytes_and_drops_control(self):
         learner = M.Learner("lookup")
