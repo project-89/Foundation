@@ -1,0 +1,44 @@
+# RR01 cache-verified formal pass: terminal BLOCKED
+
+A review that finds nothing is a FAILED review. I uphold SOFTWARE FATAL: the owned Lean audit exited 134 with a memory exception and supplied no observed RR01 axiom results or complete 21-declaration audit. The whole formal claim is denied. Actual cache restoration, no-build dependency acceptance and both successful process-group cleanups are preserved; they do not substitute for the missing audit. No offending lemma or mathematical falsehood is established.
+
+## Exact evidence and independence
+
+- Work `lmw2-6c976dedf556348e5e313e0b15d2bdfb`, generation 0; Spec `e426037bce8240285cad027efcd0e2aa91e0d7a87311482b042a5544c89bff10`.
+- Candidate `e8d508ce3659210fd5f9d3a9165d80f74374f97bd8a3a7233128899f7b89e949`, commit `5f7b8a384430b86c5287d142124d8714e8354232`, tree `c3c2a34d7de76efddf3e5e3bfe0e58522ab55824`.
+- Final SOFTWARE FATAL Review `0782ebe66e4102c2d1dd0dea9692927dfb2635e8049f50f738352ead64ff75ff`, targeting that Candidate. Its report `RR01_CACHE_VERIFIED_FORMAL_TERMINAL_SOFTWARE_FATAL_2026-09-13.md` in this directory is 6608 bytes, SHA256 `5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa`.
+- Reviewed clean closed tip `0f1fba54b5ef5793a217f2a74725fd688e08ad68`, tree `4d397fbb5fa1f4b4f3f8490dd9c9e773de966c49`. Main independently verified clean at `cb7130d17a615dcb72027654864463a4006f2402`, tree `ce72f07940f844cd5015630a6b022472d68437e6`.
+
+I read the actual native objects, complete review report, saved streams and frozen command/source boundaries. Independent checks recomputed all three canonical object digests, report/focused/raw receipt and stream identities, all 13 source pins, and actual command/environment equality. The Candidate's only postimage is its focused receipt; reviewed incoming ancestry adds only report/Review and closed handoffs, not source. The SOFTWARE reviewer additionally rehashed the 77 restored files, 11 source files, three build controls and seven toolchain files; I retain that bound independent authentication without representing it as another restoration or compilation.
+
+Adjudicator `fresh-lm-core-evidence-adjudicator`, native `decision_maker`, session `20260913T185342Z-fresh-lm-core-evidence-adjudicator-b13fa564`, is distinct from the native author, producer and SOFTWARE reviewer and their recorded sessions. Prior engineering/failure adjudications and read-only preparation are disclosed. I did not author proof/runtime source or run tests, ps/compiler probes, cache restoration, learner, model or replay. The narrow report/Decision lease opened only after reviewer closure and an empty active-session inventory.
+
+## Actual saved result and positive subsets
+
+Run `20260913T184517Z-15d2bdfb-check-rr01-cache-verifie-764d85c4` failed exit 1 in 119.430116 seconds including preparation/custody, within the 1800-second outer ceiling. The exact caller selected effective checker 1770 seconds and disclosed the driver's printed 1800 as nominal. No native lifecycle/cleanup error or output truncation is recorded.
+
+Focused receipt: 4276 bytes, SHA256 `06f9e2e4b81b0294700566945b5a9ecead364aa013ef0b861d76345af43d5cb3`. Raw archive is Git common directory `foundation-coordination-v1/research-runtime-v1/runs/WORK/RUN/` with the exact Work/Run above:
+
+- `receipt.json`: 7270 bytes, SHA256 `da72830c9eb78c082bc4b9e11bbbfe4ba18f5c5156448e0c59e636a7bdfa7b2f`; internal identity `2baaffe10444f8d714054c8635aa878095fc550a4a2ce3b4b6e7627a6a920b1c`.
+- `stdout.txt`: 8885 bytes, SHA256 `6a6d8273b8f9f2d2d4a2337579514fa699a4427eb9c3571fe43a797b71e3a41a`.
+- `stderr.txt`: 1669 bytes, SHA256 `c16e9cd1776e19b6eb32ed4266e23bf702a5169fb1f8b81b1c5e610f071029dd`.
+
+Native canonical/COW cache verification covered 8113 artifacts. Unlike previous synthetic fixture telemetry, this run genuinely authenticated and cloned all 77 supplement files, 15,877,223 logical bytes, under manifest `629efc867749c0271e9df75fe8487be82f947b310a9c0677ad24ecd2a597b256`. The exact pinned rehash/no-build/no-cache EAK preflight exited zero and reported all 8529 jobs up-to-date. Group 55105 was reaped with two empty censuses separated by 0.255997 seconds, no signal required. This demonstrates the selected supplement's relocation and no-build acceptance in this exact environment, not freshly rebuilt inherited proofs, an original compiler seal, binary-cohort equivalence or hermetic trust. Replayed theorem descriptions/warnings are cached logs, not new RR01 axiom evidence.
+
+The next phase entered the sole owned Lean stdin audit with `--memory=4096 --threads=1`. Its stderr reported uncaught `lean::memory_exception`, excessive memory consumption at `interpreter`; child exit was 134. Group 56108 was reaped with two empty censuses separated by 0.222222 seconds and no signal, and `cleanup:null` retained the original failure. Thus the local cleanup worked in both actual groups rather than obscuring the memory failure.
+
+Final checker accounting records `completed:false`, phase `owned_lean_audit`, elapsed 26.657261 seconds and sampled peak 5,590,319,104 bytes below the 6,442,450,944-byte group ceiling. Disk samples remained above 20 GiB. The terminal condition is the Lean memory exception, not the checker RSS/disk/deadline stop. The 4096 MiB Lean allocator setting and sampled checker/group RSS are distinct measurements, neither an instantaneous whole-host memory guarantee. The runtime's suggestion to increase its threshold is not authority to do so.
+
+No actual owned `#print axioms` result or final `owned_axioms` object was emitted; the exact 21-name allowlist audit was not completed. Silence may reflect buffering and cannot identify an offending declaration, prove zero internal progress, or certify any internally completed prefix. This failure does not falsify a mathematical statement.
+
+## Preserved ceiling and history
+
+The source remains `e759a241ca2cdcee9d1a7037558902e11d402636a6667f120aaa2927efe3bf2a` and the inherited auditor `8fa4e658fb43f423e5536c0778329e196a18ff000edf80d3b0de2ca7553ecae4`. Retain retrospective artifact/toolchain provenance, unexplained 12-byte EAK cohort mismatch, trusted OS/standard-library assumptions, cooperative non-atomic observations and sampled-resource limits. Independent centered errors, truth-aligned reachable mean margins and actual per-event marginal error bounds remain assumptions; the eight-event union bound is not an established adaptive-history reliability theorem.
+
+The accepted prerequisite Decisions `7d13d17deb83a7360d88330e3ae55ff87aaf3d2acc0a96dee9c64fd91a77a784` and `3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7` retain their exact engineering-only credit. All old formal and engineering failures, BLOCKED objects, source bytes, prior custody incidents, finite control ties/costs and adverse SH06 evidence remain unchanged. This formerly unspent user-approved formal pass is now consumed. No tests, sampler, model or benchmark ran as part of this formal command.
+
+## Terminal denial and failure-custody-only placement
+
+Deny claim `rr01-cache-verified-conditional-formal`. Native disposition BLOCKED has null integration commit/tree, no correction edges and no supersession edges. Successful operational subsets are preserved as exact evidence, not an accepting formal/source identity or new theorem, registry, hypothesis-state, scientific, architecture, rung, real-time, oscillator-advantage or infinite-learning credit. The single attempt and sole SOFTWARE review are consumed. Unused time does not permit correction, recheck, replay, profiling/compiler probes, cache/cohort substitution, source/proof/diagnostic repair, increased memory/time limits, a new-Work budget reset, empirical rescore or RR02 launch. Any substantive proof-memory diagnosis/repair and further compiler execution require fresh explicit user authority and prospective scope; this Decision does not supply or anticipate that grant.
+
+A separately leased integrator may verify canonical main remains clean at `cb7130d17a615dcb72027654864463a4006f2402` and fast-forward only the exact **failure-custody** descendant of reviewed `0f1fba54b5ef5793a217f2a74725fd688e08ad68`, tree `4d397fbb5fa1f4b4f3f8490dd9c9e773de966c49`, plus this committed report/native Decision and closed adjudicator handoff. The inspected incoming delta is only this Work's failed focused receipt, Candidate, SOFTWARE report/Review and closed producer/reviewer handoffs. Preserve actual cache/cleanup progress and full failure without changing previously accepted engineering scope or relabeling the still-unverified complete formal source. All raw receipts/streams, native/source ancestry and old failures stay intact. No new source, unrelated delta, arbitrary merge, whole-author branch, native-object cherry-pick, squash/rebase or evidence deletion is authorized. Unexpected main advancement or overlap requires scope verification before placement. No main movement was performed by this adjudicator.
