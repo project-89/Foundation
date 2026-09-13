@@ -1,0 +1,463 @@
+{
+  "candidate": {
+    "content_inventory_merkle": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 1,
+      "sha256": "5405ce9bfae56a2b3e12fe70101d8086087b42475723792556141f4aa55f1216"
+    },
+    "object_sha256": "3e20764b23265e6bc1a53dae1059342bb478dcecde09321c271b019e6c98f3ce"
+  },
+  "command": {
+    "command_id": "RUN_SH06_FROZEN_TRANSFORMER_HYBRID_V1",
+    "command_sha256": "e53eeea5194fe34d1db41b3fc70a562b89d6ecdd0da2df12b36022c7633011b7",
+    "environment": [
+      {
+        "name": "GIT_CONFIG_NOSYSTEM",
+        "value": "1",
+        "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "name": "GIT_TERMINAL_PROMPT",
+        "value": "0",
+        "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "name": "HOME",
+        "value": "$RUN_HOME",
+        "value_sha256": "fa99356f7960b1c273891fedf8f15d34d0622d5598e6e084b1acacbd120f5c88"
+      },
+      {
+        "name": "LANG",
+        "value": "C",
+        "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+      },
+      {
+        "name": "LC_ALL",
+        "value": "C",
+        "value_sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"
+      },
+      {
+        "name": "PATH",
+        "value": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "value_sha256": "5d6967fc178746284c521c05e2a909e8a79f20925fb0b18dc67faf8c9de798f7"
+      },
+      {
+        "name": "PYTHONDONTWRITEBYTECODE",
+        "value": "1",
+        "value_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "name": "PYTHONHASHSEED",
+        "value": "0",
+        "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      {
+        "name": "TMPDIR",
+        "value": "$RUN_TMP",
+        "value_sha256": "00479eea95ee9f0ad277553304400818ee90ad384460daef2ca0aec3bbaf89f0"
+      },
+      {
+        "name": "TZ",
+        "value": "UTC",
+        "value_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
+      }
+    ],
+    "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+  },
+  "credit": false,
+  "dependencies": [
+    {
+      "decision_sha256": "c090f9a9ea472935f32bc3a5b9f48941fcf9362380423844aa65ca143cd22228",
+      "work_id": "lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+      "work_spec_sha256": "e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093"
+    },
+    {
+      "decision_sha256": "232c2cc5f236c2bd0ae12d213b3aa1b55997619ff730d1d2146ea43cb3bd2355",
+      "work_id": "lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+      "work_spec_sha256": "4a334a9d6067e063a6373eab705397e17334432522802256498a283c20d196ec"
+    },
+    {
+      "decision_sha256": "59fc02ed2bab5fe902112d5c05efb7cd882b4aa9b175dd6a36a9268b533a9c56",
+      "work_id": "lmw2-3c17dfab0d15c3d0cfdb9b1b4bffb360",
+      "work_spec_sha256": "5820d622d445c9ad0d1ccdfe52989608a5fda6324cb074d2facc3864397fd8ed"
+    },
+    {
+      "decision_sha256": "2fedcb6f0452d85738b7cc4e4b72cbe59bfb812240566c396742ba384ffda53b",
+      "work_id": "lmw2-7426ccd7df13bcdecda3165cde0d7519",
+      "work_spec_sha256": "8d7e32edb1b96c0dc9ba18926f97b408a49d990efba9e7b2946edf5ce087dd72"
+    },
+    {
+      "decision_sha256": "71a51ac52eddd31b2eee4a246a9a4981331f8c9dd053b1d3890abeaa15889b14",
+      "work_id": "lmw2-82d55f86c372282cc481ce4baba7ae72",
+      "work_spec_sha256": "2a208784b66786a7da8cc94078d0313f85bf68d8e33548162313ceab407f5a5f"
+    },
+    {
+      "decision_sha256": "6d75d2bc8e09e5d8ad02f8b4d4cf58f5d11c55271b5db01b27915cd614dc2d67",
+      "work_id": "lmw2-a37c7b51d632754cc77d5cf908bedb8f",
+      "work_spec_sha256": "0f12d6fd90ab2446ac9345a1f1798afc8ca56245d51d24a95717e00ee0637493"
+    },
+    {
+      "decision_sha256": "5656fdfbd0a18b06200a871f48c4428f69a9d129b2e2182c7f5a2b096def083a",
+      "work_id": "lmw2-b51457655c79f9d4a252cbfb1719438a",
+      "work_spec_sha256": "d630014f354f02d2fc5e3be4bb893bb0297468cd72835dcfdc07c8666c14e8c4"
+    },
+    {
+      "decision_sha256": "a9849b147f39a454ad05c4d2ef6ef39e59f8cb654f80743fe896f9c83b8e27a2",
+      "work_id": "lmw2-c93f264605e49b8714bdceb786683732",
+      "work_spec_sha256": "a39d3f4622a5080ee2847d359fe2a493635de8c8025dfe3ff0e8949871af4470"
+    }
+  ],
+  "executor": {
+    "actor_id": "foundation-ci",
+    "context_sha256": "fdb2f5ce439fdc4e357a143092c152d6a284a0a4ed9c489b75c5be710c5f7bd3",
+    "execution_id": "20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e",
+    "role": "executor",
+    "session_id": "20260913T010300Z-foundation-ci-060a5b49"
+  },
+  "lease_claim": {
+    "bytes": 587,
+    "path": "experiments/lm_core/execution_leases/sh06_frozen_transformer_hybrid_v1/governed-v1.json",
+    "sha256": "ff8c456c8f9a7e14ade5496e25173a8ad0c5aeb1c43d26e901107161f12b9e4b"
+  },
+  "operational_receipt": {
+    "bytes": 4120,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1b9640b533bbea6f86a7cb16a5259325/scientific-results/20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e/operational-receipt.json",
+    "sha256": "bd4047191f0e452936d87c2759fd622f221a9a427373b0e77e71f9244976d8b8"
+  },
+  "protocol_seals": {
+    "dependencies": [
+      {
+        "decision_sha256": "c090f9a9ea472935f32bc3a5b9f48941fcf9362380423844aa65ca143cd22228",
+        "work_id": "lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+        "work_spec_sha256": "e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093"
+      },
+      {
+        "decision_sha256": "232c2cc5f236c2bd0ae12d213b3aa1b55997619ff730d1d2146ea43cb3bd2355",
+        "work_id": "lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+        "work_spec_sha256": "4a334a9d6067e063a6373eab705397e17334432522802256498a283c20d196ec"
+      },
+      {
+        "decision_sha256": "59fc02ed2bab5fe902112d5c05efb7cd882b4aa9b175dd6a36a9268b533a9c56",
+        "work_id": "lmw2-3c17dfab0d15c3d0cfdb9b1b4bffb360",
+        "work_spec_sha256": "5820d622d445c9ad0d1ccdfe52989608a5fda6324cb074d2facc3864397fd8ed"
+      },
+      {
+        "decision_sha256": "2fedcb6f0452d85738b7cc4e4b72cbe59bfb812240566c396742ba384ffda53b",
+        "work_id": "lmw2-7426ccd7df13bcdecda3165cde0d7519",
+        "work_spec_sha256": "8d7e32edb1b96c0dc9ba18926f97b408a49d990efba9e7b2946edf5ce087dd72"
+      },
+      {
+        "decision_sha256": "71a51ac52eddd31b2eee4a246a9a4981331f8c9dd053b1d3890abeaa15889b14",
+        "work_id": "lmw2-82d55f86c372282cc481ce4baba7ae72",
+        "work_spec_sha256": "2a208784b66786a7da8cc94078d0313f85bf68d8e33548162313ceab407f5a5f"
+      },
+      {
+        "decision_sha256": "6d75d2bc8e09e5d8ad02f8b4d4cf58f5d11c55271b5db01b27915cd614dc2d67",
+        "work_id": "lmw2-a37c7b51d632754cc77d5cf908bedb8f",
+        "work_spec_sha256": "0f12d6fd90ab2446ac9345a1f1798afc8ca56245d51d24a95717e00ee0637493"
+      },
+      {
+        "decision_sha256": "5656fdfbd0a18b06200a871f48c4428f69a9d129b2e2182c7f5a2b096def083a",
+        "work_id": "lmw2-b51457655c79f9d4a252cbfb1719438a",
+        "work_spec_sha256": "d630014f354f02d2fc5e3be4bb893bb0297468cd72835dcfdc07c8666c14e8c4"
+      },
+      {
+        "decision_sha256": "a9849b147f39a454ad05c4d2ef6ef39e59f8cb654f80743fe896f9c83b8e27a2",
+        "work_id": "lmw2-c93f264605e49b8714bdceb786683732",
+        "work_spec_sha256": "a39d3f4622a5080ee2847d359fe2a493635de8c8025dfe3ff0e8949871af4470"
+      }
+    ],
+    "protocol_id": "SH06_FROZEN_TRANSFORMER_HYBRID_V1",
+    "scientific_interpretation": "not_performed",
+    "sources": [
+      {
+        "bytes": 71,
+        "path": "experiments/lm_core/__init__.py",
+        "sha256": "a49d7db2037ef85a9304be338b00d2ea3ea0d6861b461770570ecbcd1fa48a34"
+      },
+      {
+        "bytes": 17875,
+        "path": "experiments/lm_core/command_center/research_registration.py",
+        "sha256": "d77f783f449f588b98e83737e48b795ab6c7c11bf03d1f48d4b08a6eefbf63cb"
+      },
+      {
+        "bytes": 230647,
+        "path": "experiments/lm_core/command_center/scientific_result_publisher.py",
+        "sha256": "ccbc0f97b8d26850ec9c6411cefe641d59fae478f1716c9710db2f89b6a0f55c"
+      },
+      {
+        "bytes": 4099,
+        "path": "experiments/lm_core/hypotheses/LMHYP-0042.json",
+        "sha256": "28f1f29aadb59a999545e18d868103e7081f6dc5ffc8f5c718b75c87ad73ed60"
+      },
+      {
+        "bytes": 1433,
+        "path": "experiments/lm_core/run_exact_python.sh",
+        "sha256": "1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6"
+      },
+      {
+        "bytes": 5809,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md",
+        "sha256": "76fd39c7f4e330a13b4fe78826755bee51462d63029f100723061bcd82cc876a"
+      },
+      {
+        "bytes": 6497,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+        "sha256": "8e47f4038a93ea3ff24ea282621c2b2dfa5a4158a8ccf4c35c51b7d8d670ce8a"
+      },
+      {
+        "bytes": 3715,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/artifacts.py",
+        "sha256": "894e7b77e6e8a438713900f86cadfbf6cadefd8e3432a430124021af8d8cc9df"
+      },
+      {
+        "bytes": 14028,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/audit_events.py",
+        "sha256": "b128e76ff2686e5a85db5a32d6c9c51add86b119e4f3f959fe24df5b297a9ecd"
+      },
+      {
+        "bytes": 4306,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/backend.py",
+        "sha256": "66dadffb49073abc3438f0489defbc6cad4804df2c262850afd64ed76d06bcd1"
+      },
+      {
+        "bytes": 6436,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/execution.py",
+        "sha256": "599dc3284e4a39a580a8c3ff1e9a83c67b5d49f645ea55c94fecc28de17d79d2"
+      },
+      {
+        "bytes": 8986,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/experiment.py",
+        "sha256": "f17545ac4668e12d3d06416c0e1071e1cdd19506cf09274fedbf1aa22d79a299"
+      },
+      {
+        "bytes": 2395,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/inputs.py",
+        "sha256": "36587304a5aa514c5a829439c34380f7900774f34626e6d853b57a3b24f6b299"
+      },
+      {
+        "bytes": 2688,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/instrument.py",
+        "sha256": "fac37ab85b542801c9a486f47aab982f826a644fdc619599405b21f012c9ee8b"
+      },
+      {
+        "bytes": 7843,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/memory_worker.py",
+        "sha256": "78f0c9c4db8934a753c9b109cf4a743c4e2df5bad1560d6f59536b44a7acf2d2"
+      },
+      {
+        "bytes": 3756,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/metrics.py",
+        "sha256": "a8b7882189110b63d4717c6f46e3d7a65b1d940b4c39d49de09b112556a3401b"
+      },
+      {
+        "bytes": 1315,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+        "sha256": "e62bbe0614fc86dbc28ca5682759bb7f58ee2a7b9b2d92aef92cf8485f2663dd"
+      },
+      {
+        "bytes": 2510,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+        "sha256": "4053ddbf8a2dcd1543221285a98f20452269ee47cab943b98aa4be892f34217b"
+      },
+      {
+        "bytes": 1731,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/model_worker.py",
+        "sha256": "7b2e407662c9635200343647f04094e0e1664c3696c2e10c248493e2505740ed"
+      },
+      {
+        "bytes": 2712,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/port.py",
+        "sha256": "59767b86db698c845030afbee17adec21717d72b2b83dfe0f728e93c9ddb2f79"
+      },
+      {
+        "bytes": 8675,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+        "sha256": "03048319c0d465bfb6812d06608ef0ec4fb1a7ebe26b371b6465d36e5807bdaa"
+      },
+      {
+        "bytes": 7679,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/provision_model.py",
+        "sha256": "96c9e4c861526ffa6c7e1d6c2066dd8088be4b389418912eaea12e2263c182c3"
+      },
+      {
+        "bytes": 4698,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+        "sha256": "de390edc6efc70c97ed20a6097d6fdf7c97f42ec4648b01ff5baafc095819ef7"
+      },
+      {
+        "bytes": 7683,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+        "sha256": "b8253f321f74e68f9d96ae1d0a7e8cfbf1ef51ae5f0da6a36a476b9c02ea3118"
+      },
+      {
+        "bytes": 844,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json",
+        "sha256": "0c65e1ec8aa9cf6d2a534cb6f950863b9f073e6258a996c35c0e3316e47f6fca"
+      },
+      {
+        "bytes": 19007,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json",
+        "sha256": "d9803cf47e6168ae4602eb6d453f51aeb2829d58abfb8d4821cc7199a76f52a5"
+      },
+      {
+        "bytes": 15684,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/test_rig.py",
+        "sha256": "4fcb8d7142b7afa6721c4011f09fea2ad6827bf70fb846fbebf6f2bf2a3f86af"
+      },
+      {
+        "bytes": 9301,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/validate_results.py",
+        "sha256": "3db22e0b57eebc2a1229bcf5a4133457ab3dc1fd40f20e650ad6e6cd1241efdf"
+      },
+      {
+        "bytes": 1337,
+        "path": "experiments/lm_core/substrate_hybrid/sh06/wire.py",
+        "sha256": "32a585d701adc705d2b9e3c99ee10de471cb593824ccc99808e230cc7ca4412f"
+      },
+      {
+        "bytes": 84,
+        "path": "experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py",
+        "sha256": "60bc17fd13ba021ca52676d079f19e2f24b5f5b7161bc43d66940a46705f45bf"
+      },
+      {
+        "bytes": 12855,
+        "path": "experiments/lm_core/substrate_hybrid/sh06_publication/validator.py",
+        "sha256": "dc3ee5fde69b9ce1e6e19bce701fd0e329b942736df494016104855957d3d5bb"
+      },
+      {
+        "bytes": 1425,
+        "path": "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+        "sha256": "1e9ead86bc1ee86bee6e7079b6ac5fc34d70ca7d3722517e698f3b135b8bbd88"
+      }
+    ]
+  },
+  "result": {
+    "completion": {
+      "bytes": 660,
+      "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/COMPLETE.json",
+      "sha256": "a41f957d0b8955da893cab7c6e09df7d5ecd5b19d4210bf3a36f6755bb9984c8"
+    },
+    "corpus_bytes": 46368932,
+    "corpus_file_count": 11,
+    "corpus_inventory": [
+      {
+        "bytes": 660,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/COMPLETE.json",
+        "relative_path": "COMPLETE.json",
+        "sha256": "a41f957d0b8955da893cab7c6e09df7d5ecd5b19d4210bf3a36f6755bb9984c8"
+      },
+      {
+        "bytes": 330858,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/accounting.json",
+        "relative_path": "accounting.json",
+        "sha256": "2572d7ae9d7deae57166aff30487b69a46b6a2a830450848274d18a4668f83c5"
+      },
+      {
+        "bytes": 30150812,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/events.jsonl",
+        "relative_path": "events.jsonl",
+        "sha256": "ec78890b148209c364869cd820e536dac24c0b90d346dcb0dcf79f69afe5e434"
+      },
+      {
+        "bytes": 720269,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/findings.json",
+        "relative_path": "findings.json",
+        "sha256": "e0f220260e18e8598b07acf6651bc892623888d03eb98251051970dfa126aaa5"
+      },
+      {
+        "bytes": 365056,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/inputs.jsonl",
+        "relative_path": "inputs.jsonl",
+        "sha256": "3249b69cc076b3c7ffdff2a034b19587f90d84f164684db3234a108cf3c460ac"
+      },
+      {
+        "bytes": 1047,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/instrument.json",
+        "relative_path": "instrument.json",
+        "sha256": "e0a89abd2a92e9ca01fd2b125ed9cd9e9ae491813a4a9602db1ca104e20a445f"
+      },
+      {
+        "bytes": 5541,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/lineages.jsonl",
+        "relative_path": "lineages.jsonl",
+        "sha256": "ba78b99ef6a19fdce9cee6feb98308602c92ba442eaee07818ceb6f4c034998b"
+      },
+      {
+        "bytes": 1632,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/output-manifest.json",
+        "relative_path": "output-manifest.json",
+        "sha256": "7a59708115f53d18f76706db3ebc3043f64e2c725a07361ab5b9e1584f46e1ec"
+      },
+      {
+        "bytes": 684,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/result.json",
+        "relative_path": "result.json",
+        "sha256": "23a5370e6e81e8c1f646a79d328ea9343ea2b99ac021764073c6d6d703756dd2"
+      },
+      {
+        "bytes": 8718993,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/routing.jsonl",
+        "relative_path": "routing.jsonl",
+        "sha256": "81706ce5f6ac06e527523515ff6eefcc84f06d97b6edef9e39ed877eb6067397"
+      },
+      {
+        "bytes": 6073380,
+        "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/trajectories.jsonl",
+        "relative_path": "trajectories.jsonl",
+        "sha256": "b6f913864bc4eb850c2f7c10ae6f97161c2e1851c9255fdf39bbb4849d5004f4"
+      }
+    ],
+    "corpus_merkle": {
+      "algorithm": "foundation-stable-json-merkle-v1",
+      "entry_count": 11,
+      "sha256": "3adf627c35ea3500a34fded66589391a83c8d4767650f59b0912565d42cbba6e"
+    },
+    "max_output_bytes": 268435456,
+    "output_directory": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1",
+    "primary": {
+      "bytes": 684,
+      "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/result.json",
+      "sha256": "23a5370e6e81e8c1f646a79d328ea9343ea2b99ac021764073c6d6d703756dd2"
+    },
+    "source_manifest": {
+      "bytes": 1632,
+      "path": "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1/output-manifest.json",
+      "sha256": "7a59708115f53d18f76706db3ebc3043f64e2c725a07361ab5b9e1584f46e1ec"
+    }
+  },
+  "runtime": {
+    "authority_commit": "013efec4a96dbe7515e7b368836f19c86690e9b1",
+    "authority_tree": "a40ee139a4392cb9c708e2dcd9e2abb7f242a944",
+    "execution_id": "20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e",
+    "finished_at": "2026-09-13T02:38:01.931477Z",
+    "resources": {
+      "cpu_seconds": 6289.03783,
+      "peak_rss_bytes": 1182613504,
+      "wall_seconds": 5704.03778
+    },
+    "source_commit": "719f5c1fc8f98505a9fbd5b50eb1d56e3401d8fa",
+    "source_tree": "d89c5063eae0d491d4dedd37f3f4687b73a6f757",
+    "started_at": "2026-09-13T01:02:57.893299Z"
+  },
+  "schema": "foundation-scientific-result-manifest-v1",
+  "state": "completed_corpus",
+  "streams": {
+    "stderr": {
+      "bytes": 0,
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1b9640b533bbea6f86a7cb16a5259325/scientific-results/20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 1775,
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-1b9640b533bbea6f86a7cb16a5259325/scientific-results/20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e/stdout.txt",
+      "sha256": "01fc644ed409ba8ef4f0e4d19b409c4525b9e869636bb3ce85369e54abc1e9b5"
+    }
+  },
+  "work": {
+    "display_id": "SH06_FROZEN_TRANSFORMER_FULL_FINITE_RUN_V1",
+    "generation": 0,
+    "work_id": "lmw2-1b9640b533bbea6f86a7cb16a5259325",
+    "work_spec_sha256": "06d2991d1f0899462d63bebe3c0f371a2fa9cae3863edca8ac4d9530d1858360"
+  }
+}
