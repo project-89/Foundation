@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-13T01:00:07.849607Z",
+  "branch": "codex/run-a5259325-20260913t005357z-f58085b5",
+  "commit": "c490e6de9c77b2667f74a81a73898a922137e1f7",
+  "content_sha256": "ffb6c0193d0a93128442448819caad11466bb0fc2833332680527cda128e578e",
+  "id": "20260913T010007Z-LM-CORE-RIG-handoff-ffb6c0193d0a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve receipt-only exact launch custody for distinct foundation-ci full one-shot run; no Candidate reseal or result credit, independent result review still required."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260913T005938Z-fresh-lm-core-software-referee-2551f58c",
+    "status": "complete",
+    "summary": "All three SH06 launch Reviews PASS with one disclosed independent report; actual readiness remains expected failed refusal.",
+    "validation": [
+      "Exact Candidate, source32 pins and saved preclaim PermissionError authenticated; no model, seed, test or scientific execution by reviewer."
+    ]
+  },
+  "schema_version": 1
+}
