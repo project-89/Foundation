@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T22:01:11.733117Z",
+  "branch": "main",
+  "commit": "f6bb3f18bd89068cbe3328290a64620eab57552c",
+  "content_sha256": "c18ed892ddf1abf9c2bdc948f2876d1e10504555a99b5d7dfcebdd347bcf2544",
+  "id": "20260913T220111Z-LM-CORE-RIG-handoff-c18ed892ddf1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register corrected heavy-lane dispatch manifest and run one instrument only after native admission. Original Work must not execute."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T220100Z-codex-sol-98ca527b",
+    "status": "complete",
+    "summary": "Placed exact three-file metadata-only RR02 dispatch correction; original unexecuted Work remains withdrawn, with one actual inference budget across both registrations. No source, model, prompt, controls or threshold changes.",
+    "validation": [
+      "Diff -u confirms only scheduling.resource_class differs between manifests; clean main, narrow incoming paths and closed author custody verified; native withdrawal a71676c1 observed."
+    ]
+  },
+  "schema_version": 1
+}
