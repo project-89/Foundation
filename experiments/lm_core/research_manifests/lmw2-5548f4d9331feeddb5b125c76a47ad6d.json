@@ -1,0 +1,65 @@
+{
+  "claim": {
+    "claim_id": "rr01-conditional-readout-reliability-formal",
+    "max_rung": 0,
+    "statement": "Focused compilation and complete owned-declaration axiom audit of the exact 21 RR01 definitions/theorems. No production registry or capability promotion. Build only the required inherited ExecutableAssociationKernel dependency, then compile unchanged Reliability.lean (SHA-256 7258c00c6e8ceb311b46342883058b0ff7ebd5abab3cda16e4db4b6f794df00d) through formal_check.py (SHA-256 e39209db3695f17bfe304226a79ecf641355c7ed8c246af5466f650fef598463) once, with verified copy-on-write canonical Lean cache, no network or physical-copy fallback, and no concurrent Lake user. The intended conditional chain is: inherited six-step returned-bit zero mean 63/128; strict 8192-count decision thresholds; truth-aligned mean separation 1/40 and empirical deviation below 11/640 suffice; independent centered sub-Gaussian endpoint errors yield a one-sided exp(-121/25) < 1/80 wrong-or-abstaining bound. Correct confident prediction gives correct disagreement permission; inherited guarded update retains the other cell. The eight-event union bound <= 1/10 requires actual per-event marginal error premises <= 1/80, not independence between steps. Generic event premises do not establish adaptive-runtime bounds: stopped tails and reached histories require honest event accounting. All independent-law, truth-aligned mean and per-event premises remain explicit, not supplied by deterministic SHAKE, finite saved-state margin checks, or development accuracy. No Python/OS/device translation, universal acquisition or revision, all-reachable-state guarantee, transformer/scientific execution, empirical or hypothesis-state promotion, real-time/infinite-learning/rung/architecture credit. Audit every owned declaration; only propext, Classical.choice and Quot.sound are allowed, with no sorry, axiom or native_decide escape. Source remains unverified until the named command and an independent formal/software Review plus distinct Decision. Preserve failure; no automatic retry. One initial review and at most one expressly adjudicated proof/checker-defect correction and recheck within this same substantive formal Work, never a reset of the exhausted engineering budget. The two source write paths permit only a separately authorized, exact correction after a FATAL review and distinct CORRECTED Decision; the initial command must not edit them. Initial timeout 3600 seconds, 16 MiB per stream, 20 GiB disk floor. Any correction must retain the aggregate 3600-second command budget and require prospective generation binding; no arbitrary new proof search or scope expansion. Prior development corpus is immutable. Final placement may include only qualified exact source, focused receipts and ordinary native custody, never unrelated author changes."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,subprocess,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\npins={\"Reliability.lean\":\"7258c00c6e8ceb311b46342883058b0ff7ebd5abab3cda16e4db4b6f794df00d\",\"formal_check.py\":\"e39209db3695f17bfe304226a79ecf641355c7ed8c246af5466f650fef598463\"}\nfor name,expected in pins.items():\n p=root/'experiments/lm_core/substrate_hybrid/reliable_readout_v1'/name\n assert hashlib.sha256(p.read_bytes()).hexdigest()==expected,name\nsubprocess.run(['lake','--no-cache','build','Foundation.Rung0_Substrate.ExecutableAssociationKernel'],check=True)\nfrom experiments.lm_core.substrate_hybrid.reliable_readout_v1 import formal_check\nformal_check.main()\n"
+    ],
+    "command_id": "CHECK_RR01_CONDITIONAL_RELIABILITY_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7",
+      "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5"
+    }
+  ],
+  "display_id": "RR01_CONDITIONAL_READOUT_RELIABILITY_FORMAL_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR01_CONDITIONAL_READOUT_RELIABILITY_V1",
+  "question": "Do the exact focused RR01 declarations compile with allowed axioms, linking the inherited returned-bit mean to bias-corrected count decisions and conditional one-sided error, revision permission and eight-event bounds?",
+  "question_key": "FORMAL:RR01:CONDITIONAL_READOUT_RELIABILITY:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+    "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+    "Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean",
+    "Foundation/Rung0_Substrate/RepeatedAssociationAdmission.lean",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+    "Foundation",
+    "lakefile.lean",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "ci/lean_cache.py"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr01-focused-formal",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/formalization/rr01_conditional_reliability_v1",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py"
+  ]
+}
