@@ -1,0 +1,95 @@
+{
+  "causal_inputs": [
+    "01342b8a3929aa11b5a6f5013f950f35ee8cffe0877246b6667643849c36a345",
+    "7038ca130ee08738c91a2e70e038f1520501eac8ceeeb93ef3fe4b1df1d1c231",
+    "9d1af09d9dcb60d298853b5b140a50f3f99d749904e5c26a85d8dac3b5df2592"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr01-cache-runtime-repair-engineering",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+          "experiments/lm_core/research_manifests/lmw2-b7f7d592ec7f071aeb092b9ae708c777.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+          "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+          "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+          "program/living_mind/work_objects/lmw2-d471bd55eb201641491f8d6daaaa21a8"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1"
+        ]
+      },
+      "statement": "Deny generation-1 claim `rr01-cache-runtime-repair-engineering`. Native disposition BLOCKED has null integration commit/tree, no correction edges and no supersession edges. No complete engineering/source acceptance, formal/scientific/theorem/registry/hypothesis-state/architecture/rung/RR02 credit is granted. The sole correction and final SOFTWARE recheck are exhausted. No further source, parser, diagnostic, fixture, cache or cleanup repair; test/review/command retry; relaxed budget; new-Work budget reset; donor substitution/import; benchmark/model rerun or rescore; formal registration/launch based on this unaccepted prerequisite; or authority-kernel/fence change is authorized. Additional substantive engineering work requires fresh explicit user authority and prospective scope; this Decision does not provide it.\n\nA separately leased integrator may verify canonical main remains clean at `ada490f9102b6e910347a9238be268559aaf9a93` and fast-forward only the exact **failure-custody** descendant of reviewed `3a7acbc9f2221d269d20a6af613739b95a41cad4`, tree `a67611506e8497cea02ce58e205813952fabe144`, plus this committed report/native Decision and closed adjudicator handoff. I verified the reviewed incoming delta consists only of this g1 failed receipt, native Candidate/Review, SOFTWARE report and closed producer/reviewer handoffs. The grant admits the failure and exact partial observations as history, not as accepted source, a COMPLETE dependency or formal-launch authority. Do not repair, remove or relabel the already-present unverified source. Preserve all raw evidence and original native/source ancestry unchanged. No whole-author branch, unrelated delta, arbitrary merge, native-object cherry-pick, squash/rebase, further correction placement or evidence deletion is authorized. Unexpected main advancement or overlap requires scope verification before placement. No main movement was performed by this adjudicator."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "e76602e6d1ba785d36cdad3d1e478df6d270e031aa837aa11304224c105bbef4",
+    "role": "decision_maker",
+    "session_id": "20260913T181403Z-fresh-lm-core-evidence-adjudicator-4d935334"
+  },
+  "display_id": "RR01_CACHE_RUNTIME_REPAIR_QUALIFICATION_V1",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260913T180241Z-codex-retention-sensitivity-v12-author-acf02ab5",
+      "20260913T180721Z-codex-retention-builder-v1-4-ee00b41f",
+      "20260913T181007Z-fresh-lm-core-software-referee-83c708e5"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+      "experiments/lm_core/research_manifests/lmw2-b7f7d592ec7f071aeb092b9ae708c777.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+      "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+      "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "program/living_mind/work_objects/lmw2-d471bd55eb201641491f8d6daaaa21a8"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1"
+    ]
+  },
+  "object_sha256": "18be719a8f991a86ea3e15bdb698f7aaf54ebf0113f0f52cb981b01315633caf",
+  "object_type": "decision",
+  "prepublication_commit": "ab51b41116cafd2c6673ba295481ad98dcfffcff",
+  "prepublication_tree": "757ac324064977870fb348f9bf8e3aba14b75174",
+  "report": {
+    "bytes": 9464,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777/RR01_CACHE_RUNTIME_G1_TERMINAL_DECISION_2026-09-13.md",
+    "sha256": "e76602e6d1ba785d36cdad3d1e478df6d270e031aa837aa11304224c105bbef4"
+  },
+  "review_sha256s": [
+    "9d1af09d9dcb60d298853b5b140a50f3f99d749904e5c26a85d8dac3b5df2592"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "01342b8a3929aa11b5a6f5013f950f35ee8cffe0877246b6667643849c36a345"
+}
