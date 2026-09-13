@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.').resolve(),base='26ea35336aeca2debfda066a97726e69853b1a1e',donor='9aa1285e4e81ff9ddc82bfc51ad3744008161032',paths=[\"experiments/lm_core/command_center/research_registration.py\",\"experiments/lm_core/command_center/scientific_result_publisher.py\",\"experiments/lm_core/hypotheses/LMHYP-0042.json\",\"experiments/lm_core/substrate_hybrid/sh06_publication/README.md\",\"experiments/lm_core/substrate_hybrid/sh06_publication/production_binding.py\",\"experiments/lm_core/substrate_hybrid/sh06_publication/test_production_binding.py\",\"experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py\",\"experiments/lm_core/substrate_hybrid/sh06_publication/validator.py\"],tests=['experiments.lm_core.substrate_hybrid.sh06_publication.test_validator','experiments.lm_core.substrate_hybrid.sh06_publication.test_production_binding'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06_publication'])\nsys.stdout.buffer.write(q.stable_json(result))\n"
+  ],
+  "authority_commit": "61ebe56bedcf8766ad92cb9328e50d3eeec5cf20",
+  "authority_tree": "3d4e50e57a5951a7fc25cec98fbcaf597e2bbefc",
+  "command_id": "QUALIFY_SH06_FIXED_PRODUCTION_BINDING_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "dc55783c5cc045a3a0ab9afc7af0a85385a7cf0ef81ba18e687a7ed09ef98c61",
+    "role": "producer",
+    "session_id": "20260913T004226Z-codex-retention-builder-v1-4-1cd4dfbc"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 229,
+    "sha256": "1d877ce199e821dc616481e07a109bfe19c59711441a38e628cfc94c7dae609f"
+  },
+  "stdout": {
+    "bytes": 1038,
+    "sha256": "94083a08c68be5c321b149cfbed010306de1d015276fd7c506befb8430fbda88"
+  },
+  "work_id": "lmw2-e5aaa46a027fe5073e0eecf7a22c9a2a",
+  "work_spec_sha256": "f2fabcdabab9da0bd90bd4d4da1ea1157517a182ee955ebd079fbd3b5d7375b1"
+}

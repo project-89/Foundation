@@ -1,6 +1,6 @@
-"""Closed SH06 corpus validator, deliberately absent from production dispatch.
+"""Closed SH06 corpus validator with a fixed reviewed production binding.
 
-FrozenBinding is a future trusted adapter constant, NEVER an executor-supplied
+FrozenBinding is a fixed trusted adapter constant, NEVER an executor-supplied
 configuration or authorization. Native governance, operational-receipt checks,
 source qualification, result interpretation, fences and publication remain in
 the existing publisher. This module writes nothing and executes no result code.
@@ -146,8 +146,8 @@ def json_record(raw):
 def validate_bound_corpus(root: Path, binding: FrozenBinding, spec, candidate, receipt, command):
     """Structural validation only, AFTER the common native custody checks.
 
-    No trusted production binding exists yet. Calling this helper with a made-up
-    binding cannot publish anything and does not grant acceptance or authority.
+    Calling this helper with a made-up binding cannot publish anything and does
+    not grant acceptance or authority. The production entry uses code constants.
     """
     binding.check()
     require(spec.get("question", {}).get("protocol_evidence_id") == PROTOCOL, "protocol mismatch")
@@ -155,8 +155,10 @@ def validate_bound_corpus(root: Path, binding: FrozenBinding, spec, candidate, r
             command.get("argv") == list(ARGV), "command drift")
     require(receipt.get("command_id") == COMMAND_ID and receipt.get("argv") == list(ARGV) and
             receipt.get("cwd") == ".", "receipt command drift")
-    dependencies = [{"work_id": d.work_id, "work_spec_sha256": d.work_spec_sha256,
-                     "decision_sha256": d.decision_sha256} for d in binding.dependencies]
+    dependencies = sorted(
+        [{"work_id": d.work_id, "work_spec_sha256": d.work_spec_sha256,
+          "decision_sha256": d.decision_sha256} for d in binding.dependencies],
+        key=lambda row: row["work_id"])
     require(spec.get("dependencies") == dependencies, "dependency binding drift")
     require(exact(spec.get("claim_ceiling"), [{"claim_id": binding.claim_id, "max_rung": 0,
                                              "statement": binding.claim_statement}]), "claim ceiling drift")
@@ -235,6 +237,7 @@ def validate_bound_corpus(root: Path, binding: FrozenBinding, spec, candidate, r
          "scientific_interpretation": "not_performed"})
 
 
-def validate_for_publication(*_args, **_kwargs):
-    """No config flag, environment variable or data file can activate this route."""
-    raise P.PublicationError("SH06 has no reviewed frozen production binding; publication remains disabled")
+def validate_for_publication(root, spec, candidate, receipt, command):
+    """Only the fixed source binding is accepted; executor configuration is not."""
+    from .production_binding import BINDING
+    return validate_bound_corpus(root, BINDING, spec, candidate, receipt, command)

@@ -98,10 +98,29 @@ class CorpusTests(unittest.TestCase):
         self.reseal()
         self.assertEqual(self.validate().protocol_seals["scientific_interpretation"], "not_performed")
 
-    def test_production_route_stays_disabled(self):
-        self.assertNotIn(V.PROTOCOL, registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS)
-        with self.assertRaises(V.P.PublicationError): V.P._protocol_adapter(V.PROTOCOL)
-        with self.assertRaises(V.P.PublicationError): V.validate_for_publication(binding=self.binding)
+    def test_production_route_has_no_executor_binding_override(self):
+        from .production_binding import BINDING
+        self.assertIn(V.PROTOCOL, registration.SUPPORTED_SCIENTIFIC_RESULT_PROTOCOLS)
+        with self.assertRaises(TypeError):
+            V.validate_for_publication(binding=self.binding)
+        with patch.object(V, 'validate_bound_corpus', return_value='synthetic-dispatch') as call:
+            value = V.P._protocol_adapter(V.PROTOCOL)(self.root, self.spec, self.candidate,
+                                                      self.receipt, self.command)
+            self.assertEqual(value, 'synthetic-dispatch')
+            call.assert_called_once_with(self.root, BINDING, self.spec, self.candidate,
+                                         self.receipt, self.command)
+
+    def test_native_work_order_differs_from_stage_order(self):
+        dependencies = tuple(replace(d, work_id=f'lmw2-{20-i:032x}')
+                             for i, d in enumerate(self.binding.dependencies))
+        binding = replace(self.binding, dependencies=dependencies)
+        rows = [{'work_id': d.work_id, 'work_spec_sha256': d.work_spec_sha256,
+                 'decision_sha256': d.decision_sha256} for d in dependencies]
+        self.spec['dependencies'] = sorted(rows, key=lambda row: row['work_id'])
+        self.assertEqual(self.validate(binding).protocol_seals['dependencies'], self.spec['dependencies'])
+        self.spec['dependencies'] = rows
+        with self.assertRaisesRegex(V.P.PublicationError, 'dependency binding'):
+            self.validate(binding)
 
     def test_opaque_payload_does_not_become_numerical_validation(self):
         self.write(V.OUTPUT + "/observations.jsonl", b'not numerical evidence\n')

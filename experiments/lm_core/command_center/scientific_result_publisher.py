@@ -3868,6 +3868,24 @@ PROTOCOL_ADAPTERS[NURSERY_CUE_ASSOCIATION_V1_4_PROTOCOL_ID] = (
 )
 
 
+def _validate_sh06_frozen_transformer_hybrid_v1(
+    worktree: Path,
+    spec: Mapping[str, Any],
+    candidate: Mapping[str, Any],
+    receipt: Mapping[str, Any],
+    command: Mapping[str, Any],
+) -> ProtocolResult:
+    from experiments.lm_core.substrate_hybrid.sh06_publication.validator import (
+        validate_for_publication,
+    )
+    return validate_for_publication(worktree, spec, candidate, receipt, command)
+
+
+PROTOCOL_ADAPTERS["SH06_FROZEN_TRANSFORMER_HYBRID_V1"] = (
+    _validate_sh06_frozen_transformer_hybrid_v1
+)
+
+
 def _run_directory(coord_home: Path, work_id: str, run_id: str) -> Path:
     if WORK_ID.fullmatch(work_id) is None or RUN_ID.fullmatch(run_id) is None:
         raise PublicationError("invalid scientific work/run identity")
