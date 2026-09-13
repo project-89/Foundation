@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T04:31:37.968924Z",
+  "branch": "main",
+  "commit": "bc4b0f414da3b498e9fb61bf20e5964e4d3aff35",
+  "content_sha256": "4dd6445b0b3deaa214209689376569cf17236e6f44cc78fbd58110d070e139db",
+  "id": "20260913T043137Z-LM-CORE-RIG-handoff-4dd6445b0b3d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Separately preregister focused conditional RR01 formal verification after resource floor is restored; no engineering rerun or old SH06 rerun."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T043034Z-codex-sol-a6a2bef3",
+    "status": "complete",
+    "summary": "Placed exact accepted RR01 generation-1 engineering source, development corpus and closed custody under Decision 3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7. Preserved generation-0 failure and corrected authorization. No Lean, scientific, hypothesis-state or architecture credit.",
+    "validation": [
+      "Accepted checkout strict check PASS: 2050 events; native Decision check PASS, complete with no blockers. Main was clean at 3f1ce5e7; exact 18-path incoming delta and ff-only placement to bc4b0f4 verified."
+    ]
+  },
+  "schema_version": 1
+}
