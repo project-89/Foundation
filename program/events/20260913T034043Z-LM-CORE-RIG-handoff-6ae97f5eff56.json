@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T03:40:43.327547Z",
+  "branch": "codex/register-2ae14d21-77031f75",
+  "commit": "f0b73f5bb23d910e9cf73a840350523f22bbb9fb",
+  "content_sha256": "6ae97f5eff569c1f29f1e420f6c6cfc573cbc7f4ca183c4fc0257c2368c5f91a",
+  "id": "20260913T034043Z-LM-CORE-RIG-handoff-6ae97f5eff56",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-a00b760f290702cf0fc1a46b2ae14d21"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T034034Z-codex-retention-sensitivity-v12-author-cac90d59",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR01_RELIABLE_READOUT_QUALIFICATION_AND_PLACEMENT_V1 (lmw2-a00b760f290702cf0fc1a46b2ae14d21).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
