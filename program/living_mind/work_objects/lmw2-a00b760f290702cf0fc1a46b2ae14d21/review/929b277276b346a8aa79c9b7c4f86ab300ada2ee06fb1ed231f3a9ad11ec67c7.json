@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SATURATION_FIXTURE_WRONG_DELTA",
+      "description": "Actual failed assertion and static signed branch arithmetic identify erroneous saturation expectation, not a broken learner.",
+      "evidence_sha256": "46c1ad4637aa7b43bf0bdb7d49def0ee12f70de3621ceb2c9f1dc31d19e46116",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SUBTEST_PASS_LAUNDERING",
+      "description": "Twelve passing unit methods do not make the command pass; no development tape generation, benchmark run or result exists.",
+      "evidence_sha256": "46c1ad4637aa7b43bf0bdb7d49def0ee12f70de3621ceb2c9f1dc31d19e46116",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_CUSTODY",
+      "description": "Eight donor postimages and focused receipt match Candidate, actual raw streams and environment; no source or old SH06 result substitution.",
+      "evidence_sha256": "46c1ad4637aa7b43bf0bdb7d49def0ee12f70de3621ceb2c9f1dc31d19e46116",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FORMAL_AND_COMPUTE_CEILING",
+      "description": "Lean remains unverified; Python-object restart, live-vs-reset diagnostic means and endpoint-vs-total-compute scope retained.",
+      "evidence_sha256": "46c1ad4637aa7b43bf0bdb7d49def0ee12f70de3621ceb2c9f1dc31d19e46116",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR01_RELIABLE_READOUT_QUALIFICATION_AND_PLACEMENT_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T034358Z-codex-retention-builder-v1-4-f229aaa4"
+  },
+  "object_sha256": "929b277276b346a8aa79c9b7c4f86ab300ada2ee06fb1ed231f3a9ad11ec67c7",
+  "object_type": "review",
+  "prepublication_commit": "3a982cb47a729e413a5609da902655529d3271c2",
+  "prepublication_tree": "78f92c80518d6af26d9cb3309b5abe4d3fef5ff6",
+  "punches": [
+    {
+      "description": "Fixture assumes magnitude65536 but two signed16384 branch totals differ32768. Zero-start reaches admissible -32768, so expected saturation fails. Exact native command exits1 before development census. Recommend only -1-start rejection plus zero-start admission assertion under distinct adjudication.",
+      "evidence_sha256": "46c1ad4637aa7b43bf0bdb7d49def0ee12f70de3621ceb2c9f1dc31d19e46116",
+      "punch_id": "SATURATION_FIXTURE_WRONG_DELTA",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 6446,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21/RR01_INITIAL_SOFTWARE_FATAL_2026-09-13.md",
+    "sha256": "46c1ad4637aa7b43bf0bdb7d49def0ee12f70de3621ceb2c9f1dc31d19e46116"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "46c1ad4637aa7b43bf0bdb7d49def0ee12f70de3621ceb2c9f1dc31d19e46116",
+    "role": "software_reviewer",
+    "session_id": "20260913T034629Z-fresh-lm-core-software-referee-88d8add3"
+  },
+  "schema_version": 2,
+  "target_sha256": "a8613403a3f51499e5411fd14c190606bb5731613bc15dec60e98f61e8b0b53d",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "6dfc971fa8fcf4017d61edefa05ca966458fa36220afddd4c7c64b17f9970420"
+}
