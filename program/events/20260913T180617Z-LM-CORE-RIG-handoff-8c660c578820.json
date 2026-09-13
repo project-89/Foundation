@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T18:06:17.098910Z",
+  "branch": "main",
+  "commit": "3a64692d9f0a0a435ac0a11a1361b2565bb1b5f9",
+  "content_sha256": "8c660c5788208adf9b932174aa08e2cf2087685fd1c4b726559b467b99898da8",
+  "id": "20260913T180617Z-LM-CORE-RIG-handoff-8c660c578820",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "One explicitly authorized g1recheck146s/16MiB/20GiB, all43fixtures; preserveoutcome for finalSOFTWARE and terminalDecision. No automaticretry."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T180608Z-codex-sol-7f22f447",
+    "status": "complete",
+    "summary": "Placed exact unverified g1UID correction, Spec01342b8a and authorhandoff on main; no source or result accepted.",
+    "validation": [
+      "Five-path exactFF from clean5ed5383c, grant136798b2; no theorem/cache/formalwrapper/oldmanifest or evidence changes."
+    ]
+  },
+  "schema_version": 1
+}
