@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T04:53:57.746883Z",
+  "branch": "main",
+  "commit": "b9591c186234d93fdd65803cad3f898d3df28a14",
+  "content_sha256": "f563be1fa01aa84552d276cdc75967872f1211b9546e85b55695ffa90c84428e",
+  "id": "20260913T045357Z-LM-CORE-RIG-handoff-f563be1fa01a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Run sole corrected formal command CHECK_RR01_CONDITIONAL_RELIABILITY_V1 on gen1 with explicit allow-new-attempt, timeout3345,16MiB,20GiB, then remaining independent SOFTWARE recheck and distinct terminal Decision."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T045336Z-codex-sol-cbba76ec",
+    "status": "complete",
+    "summary": "Prospectively placed only exact unverified RR01 proof correction ab5265f4 and same-Work generation1 Spec612d73d3 under CORRECTED Decision92c57624; initial FATAL preserved, no proof credit.",
+    "validation": [
+      "Exact incoming three-path delta: one three-line proof-only change, one native generation1 WorkSpec, one closed author handoff; clean main3b4cb6ed fast-forwarded to b9591c18. Checker and other source unchanged."
+    ]
+  },
+  "schema_version": 1
+}
