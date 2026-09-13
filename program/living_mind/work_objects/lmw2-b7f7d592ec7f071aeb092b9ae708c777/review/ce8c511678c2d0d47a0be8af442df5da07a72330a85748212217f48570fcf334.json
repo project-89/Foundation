@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SIGNED_UID_CENSUS_ABORT",
+      "description": "Whole-host census rejects signed UID representations; actual saved invocation fails at parser before all41 fixtures. Offending original row is not archived.",
+      "evidence_sha256": "a0ef2fbea5b34164341343a7bc37a41dd6e0b4918ab896e95e99cf95bbb6e3f0",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "EXACT_SOURCE_AND_RECEIPT",
+      "description": "Canonical WorkSpec/Candidate, six command pins, unchanged seven-file donor and receipt-only delta authenticated against actual streams and custody.",
+      "evidence_sha256": "a0ef2fbea5b34164341343a7bc37a41dd6e0b4918ab896e95e99cf95bbb6e3f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ZERO_FIXTURES_NO_QUALIFICATION",
+      "description": "Static fixes and prospective suite do not become passes: no fixture, donor restore, Lean audit or model execution occurred.",
+      "evidence_sha256": "a0ef2fbea5b34164341343a7bc37a41dd6e0b4918ab896e95e99cf95bbb6e3f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROSPECTIVE_LIMITS_AND_HISTORY",
+      "description": "Retain all three old formal failures, retrospective cache/EAK discrepancy, conditional premises, cooperative and sampled-resource ceilings; exclude proposed1830s outer limit.",
+      "evidence_sha256": "a0ef2fbea5b34164341343a7bc37a41dd6e0b4918ab896e95e99cf95bbb6e3f0",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR01_CACHE_RUNTIME_REPAIR_QUALIFICATION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T175211Z-codex-retention-builder-v1-4-1ad34e39"
+  },
+  "object_sha256": "ce8c511678c2d0d47a0be8af442df5da07a72330a85748212217f48570fcf334",
+  "object_type": "review",
+  "prepublication_commit": "0a629cc855fca630eb11c2a3d39662f010825972",
+  "prepublication_tree": "39348cf28249ee659c7b3a8ce71517f5a1980d6e",
+  "punches": [
+    {
+      "description": "Whole-host census rejects signed UID representations; actual saved invocation fails at parser before all41 fixtures. Offending original row is not archived.",
+      "evidence_sha256": "a0ef2fbea5b34164341343a7bc37a41dd6e0b4918ab896e95e99cf95bbb6e3f0",
+      "punch_id": "SIGNED_UID_CENSUS_ABORT",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 6159,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777/RR01_CACHE_RUNTIME_ENGINEERING_G0_SOFTWARE_FATAL_2026-09-13.md",
+    "sha256": "a0ef2fbea5b34164341343a7bc37a41dd6e0b4918ab896e95e99cf95bbb6e3f0"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "a0ef2fbea5b34164341343a7bc37a41dd6e0b4918ab896e95e99cf95bbb6e3f0",
+    "role": "software_reviewer",
+    "session_id": "20260913T175452Z-fresh-lm-core-software-referee-fbccad6a"
+  },
+  "schema_version": 2,
+  "target_sha256": "57d37b2cee5972036ad42af562e34becf24f06dbffc035a642030b225a2ff47e",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e673a2cfff6143f8ee9e3160d87c05702d3fbd732a5e080f2d0946e27fb539c7"
+}
