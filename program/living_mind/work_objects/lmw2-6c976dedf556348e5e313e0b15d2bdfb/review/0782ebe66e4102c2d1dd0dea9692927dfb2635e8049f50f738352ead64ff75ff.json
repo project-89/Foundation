@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "OWNED_AUDIT_MEMORY_ABORT",
+      "description": "Owned Lean child exits134 with lean::memory_exception at interpreter; completed=false and zero observed RR01 axiom results, so mandatory complete21-name qualification absent.",
+      "evidence_sha256": "5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "NO_LEMMA_DIAGNOSIS_FROM_SILENCE",
+      "description": "No specific lemma or internally completed prefix identifiable from buffered silence. Memory failure is not mathematical falsification.",
+      "evidence_sha256": "5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REAL_CACHE_POSITIVE_SUBSET",
+      "description": "Actual77 restored files independently hash-match frozen manifest; exact no-build preflight exits0. Retrospective trusted-cache relocation is real but not fresh inherited compilation.",
+      "evidence_sha256": "5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RESOURCE_AND_CLEANUP_BOUNDARY",
+      "description": "1770s effective/1800s outer,4096MiB allocator and sampled6GiB group bound preserved; both groups quiesce without signals, no cleanup error; memory exception not RSS/disk/time stop.",
+      "evidence_sha256": "5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_CUSTODY_AND_HISTORY",
+      "description": "Canonical objects,13pins,11sources,3controls,7toolchain files,raw streams and receipt-only Candidate authenticated; accepted engineering and all old failures preserved.",
+      "evidence_sha256": "5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NO_RETRY_OR_CREDIT_INFLATION",
+      "description": "Single newly approved formal pass consumed; zero correction/recheck authority. No registry/science/rung credit or adaptive-history theorem from cache/cleanup success.",
+      "evidence_sha256": "5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR01_CACHE_VERIFIED_MEMORY_BOUNDED_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T184619Z-codex-retention-builder-v1-4-dafbaf79"
+  },
+  "object_sha256": "0782ebe66e4102c2d1dd0dea9692927dfb2635e8049f50f738352ead64ff75ff",
+  "object_type": "review",
+  "prepublication_commit": "00389e8433ba65382dd0b5bb86442c98cf7ab642",
+  "prepublication_tree": "9ad0710eb5f942aeff35304099b79cb9b3787c3e",
+  "punches": [
+    {
+      "description": "Owned Lean child exits134 with lean::memory_exception at interpreter; completed=false and zero observed RR01 axiom results, so mandatory complete21-name qualification absent.",
+      "evidence_sha256": "5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa",
+      "punch_id": "OWNED_AUDIT_MEMORY_ABORT",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 6608,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6c976dedf556348e5e313e0b15d2bdfb/RR01_CACHE_VERIFIED_FORMAL_TERMINAL_SOFTWARE_FATAL_2026-09-13.md",
+    "sha256": "5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "5a0208d2b785c50c1834cbfc131675374cc816e0a04185cc0ebc29177ce05faa",
+    "role": "software_reviewer",
+    "session_id": "20260913T184958Z-fresh-lm-core-software-referee-525bac30"
+  },
+  "schema_version": 2,
+  "target_sha256": "e8d508ce3659210fd5f9d3a9165d80f74374f97bd8a3a7233128899f7b89e949",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-6c976dedf556348e5e313e0b15d2bdfb",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e426037bce8240285cad027efcd0e2aa91e0d7a87311482b042a5544c89bff10"
+}
