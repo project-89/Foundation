@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-13T22:13:30.406349Z",
+  "branch": "codex/run-06314e30-20260913t220650z-d512124d",
+  "commit": "698fab68803200fa10b0f3d025d45568fec47622",
+  "content_sha256": "1d642eb38731c7013546c55ebf9a8cb4eddaec21d56a5466cd0ae10404c92ac4",
+  "id": "20260913T221330Z-LM-CORE-RIG-handoff-1d642eb38731",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator evaluates exact Candidate and Review1311ef37; preserve negative readiness and no inference retry or full learning launch."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260913T221110Z-fresh-lm-core-software-referee-21b8a79d",
+    "status": "complete",
+    "summary": "Completed independent exact RR02 SOFTWARE/results Review: authenticated complete negative vehicle evidence, FATAL readiness16/32 and0/16complement; successful machinery retained, no replay or source change.",
+    "validation": [
+      "Read-only native/source/raw authentication and independent72-row arithmetic; report committed before canonical SOFTWARE publication; no tests/model/compiler executed."
+    ]
+  },
+  "schema_version": 1
+}
