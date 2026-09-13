@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T00:36:26.902155Z",
+  "branch": "codex/run-f964bd7a-20260913t000819z-875d3886",
+  "commit": "478be0c5c7eedd2d292924af18fb87fed36e76c7",
+  "content_sha256": "6cbb178f5bc8c4c8beae20155abf498ab8d9310da5dc235b9b1f6ffad36013d3",
+  "id": "20260913T003626Z-LM-CORE-RIG-handoff-6cbb178f5bc8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Lease main exact incoming paths and fast-forward this accepted custody descendant."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T003601Z-codex-sol-d710e51a",
+    "status": "complete",
+    "summary": "Reconciled only verified disjoint accepted SH04 custody and SH05 registration per corrected-rig Decision c090f9a9; exact qualified source and all evidence unchanged.",
+    "validation": [
+      "Read-only Git path intersection empty; source and Candidate bytes preserved."
+    ]
+  },
+  "schema_version": 1
+}
