@@ -1,0 +1,63 @@
+# RR01: independent preflight of one newly user-authorized memory-bounded repair
+
+Status: prospective scope/preflight report only. This is **not a native Decision, WorkSpec, execution permit or acceptance record**. It records the explicit new user permission relayed by the coordinator, its necessary boundaries, and the supported native route. No source, checker, test or formal result is qualified by this document. A review that finds nothing is a FAILED review; FATAL remains available. The concrete custody, resource and evidentiary constraints below prevent an optimistic repair hypothesis from becoming a presumed success.
+
+## New permission and preserved exhausted history
+
+After terminal BLOCKED Decision `ee8a2f2a71399de22cfb7a68e93645a8e2236afb00ace7552c41f297620ca65e`, the coordinator asked: “The agreed correction allowance is exhausted. May I take one additional, memory-bounded proof-repair pass?” The user answered: “Yes. Please do. Keep working until we have pushed up our numbers and cleared these bottlenecks.” This is one expressly additional pass, not unlimited retries, a reinterpretation of old remaining time, or permission to improve reported numbers by changing hypotheses, denominators or controls.
+
+The old focused formal Work `lmw2-5548f4d9331feeddb5b125c76a47ad6d` remains generation-1 BLOCKED. Preserve these exact native records and their introduction ancestry:
+
+| Attempt | WorkSpec | Candidate | SOFTWARE Review | Decision |
+| --- | --- | --- | --- | --- |
+| Initial | `5e054f0aa8dc955c09d3a8f35b12d9a7857ac86ec2cf95b943341eadfa7915ea` | `ec3114411b09b8e352ebc1c12eea1dcb3b21ff69d67758355ec26fab2344f2d4` | `8456cddda35e2dfebbb5681fe0c95fb36065823c8a82e7e1a67f0f345042d897` FATAL | `92c5762417b201e9d6ee0be3728e66692e3c9d17e75d3182132da52508fbebbb` CORRECTED |
+| Sole correction | `612d73d3864d5d78546a463a9c522a2bd57dda40578c3dba198aa5221279418d` | `985182899c01498c4d46c9114016e2148a528585131211ffc732e2253a13edb3` | `3c17ab9fcbb5c5e86f676f34486ee21b6fea7d18ce6117bc83dce4a971c9e905` FATAL | `ee8a2f2a71399de22cfb7a68e93645a8e2236afb00ace7552c41f297620ca65e` BLOCKED |
+
+The 254.642629-second initial compile had three failing proof sites and five recovery-`sorryAx` dependencies. Its 397.351138-second correction was explicitly stopped after resource concerns, with no complete RR01 compile/21-entry audit output. The 651.993767 seconds used did not leave another attempt available under that Work. Both attempts, two Reviews and the exhausted correction allowance remain unchanged. The new pass must explicitly state “two old attempts exhausted; one additional attempt newly approved by the user.”
+
+The corrected source currently on main is `Reliability.lean` SHA256 `ab5265f44555e100094f761316a8ba8926322984dec10ff21fe7fc36c8176e58`; checker baseline is `formal_check.py` SHA256 `e39209db3695f17bfe304226a79ecf641355c7ed8c246af5466f650fef598463`. They remain unverified. The old stop does not identify an offending lemma or establish mathematical falsity. Expensive normalization over `Fin 8192` in `finite_one_sided_tail` is a static repair hypothesis only, not a diagnosis proved by the interrupted run.
+
+## Minimal supported native route
+
+Use a **new explicitly user-authorized substantive formal Work** for the memory-bounded checker implementation and verification of the same fixed proof statements. This is not a receipt-only activation Work. Do not add a generation to the old Work or alter its BLOCKED Decision, counters, Reviews or reports.
+
+There is a concrete reason not to have this adjudicator publish a replacement same-Work Decision: native `work_objects.py` requires one comparable Decision head, so a continuation must causally include the current BLOCKED Decision. Native Decision independence then excludes its prior maker, `fresh-lm-core-evidence-adjudicator`, from making that causally subsequent Decision. A role/actor relabel would not create a genuinely independent person. The packet's assigned roles must not be silently remapped merely because low-level publication accepts a native role string. No packet-role, schema, authority-kernel or control-plane change is part of this repair.
+
+The new WorkSpec is the prospective native execution authority once the exact source and command are frozen and lawfully registered. It must read-bind the entire old formal Work namespace and explicitly name the eight native identities above in its claim constraints. Those failed records are mandatory contrary history, **not a COMPLETE dependency**. Retain accepted RR01 engineering as the executable dependency: Work `lmw2-a00b760f290702cf0fc1a46b2ae14d21`, Spec `5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5`, Decision `3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7`. Include this exact committed preflight report as a read-bound scope constraint. Preserve explicit primary-hypothesis formalization linkage to open LMHYP-0043 without changing its state.
+
+Native final adjudication cannot be published prospectively for a new Work before its actual Candidate and required SOFTWARE Review exist. After the single registered command, publish its honest Candidate even if stopped/failed, then exactly one independent SOFTWARE Review and one distinct terminal Decision. **Zero automatic corrections, zero correction rechecks and zero further compiler attempts** are authorized in this new Work. Its generic two-review default must not be treated as a newly available correction budget. A failure ends this pass; additional work would need another explicit user decision.
+
+## Exact source-authoring boundary
+
+The separate author may work only on these four implementation/documentation paths for this pass:
+
+- `experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean`
+- `experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py`
+- `experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_formal_check.py`
+- `experiments/lm_core/substrate_hybrid/reliable_readout_v1/MEMORY_BOUNDED_REPAIR.md`
+
+In Lean, allow proof-body simplification only within the existing owned declarations. Preserve all 21 declaration names and exact signatures, mathematical definitions and their bodies, imports, options, constants, assumptions and allowed axioms. No added lemma/declaration, theorem weakening, stronger assumed result, hidden conditional, recursion/heartbeat inflation, source escape (`sorry`, `admit`, `axiom`, `native_decide`, or equivalent), new import or registry entry is permitted. In particular, preserve the actual returned-bit object, strict count thresholds, one-sided rather than two-sided budget, and all conditional-law/history premises. Static inspection may choose a less expansive proof normalization, but no Lean probing or proof-search invocation is allowed before the sole registered attempt.
+
+The checker may add bounded streamed progress and owned-process monitoring. It must retain source-hash binding and a strict complete audit of exactly the same 21 definitions/theorems. Streaming interleaved `#print axioms` checkpoints must correspond to actual declared ownership and order; it must not count a progress line as proof acceptance. Successful final output requires successful compiler exit, every expected declaration exactly accounted for, no missing or malformed audit, and each transitive axiom set contained in `{propext, Classical.choice, Quot.sound}`. Preserve rejection of proof escapes and `sorryAx`; no allowlist or completeness relaxation.
+
+Before the formal attempt, checker unit tests may use mocked processes, resource samples and clocks only. Exercise ordinary completion, incomplete/disallowed audits, output limits, RSS/disk/timeout trips and failure handling without invoking Lean, a real compiler, the learner, model, benchmark, development-domain tapes or old experiments. Commit their actual results as modest implementation evidence; do not call those mocks a formal pass, OS confinement proof or independent replication. Freeze every resulting source/checker/test/document hash and exact command before registration/execution.
+
+## One bounded command and safety ceiling
+
+The newly granted attempt has an outer whole-command wall ceiling of **1800 seconds**, not 1800 seconds per phase. The inherited focused `ExecutableAssociationKernel` dependency build and RR01 compilation/audit must be inside that same budget and monitored lifetime. No broad library release rebuild, unrelated proof run, nested retry or separate profiling/compiler diagnostic is permitted. Continue the verified copy-on-write cache prerequisite, one Lake user, no network or physical-copy fallback.
+
+The focused Lean invocation must use `--memory=4096` and `--threads=1` (or a strictly lower memory ceiling). Its checker watchdog must sample the owned process group's live RSS with a ceiling no greater than **6 GiB** and maintain at least **20 GiB** free disk. Include the dependency-build phase in the whole-run watchdog. Record the phase, sampled values, units, monotonic elapsed time and stop reason. Bound both stdout and stderr to **16 MiB each per phase**, while the broker retains its **16 MiB global limit for each stream** across the command; progress must not evade either cap.
+
+Fail closed on a crossed bound, unavailable/malformed ownership or resource data, streaming failure, or incomplete termination. Signal only the actually owned process group and preserve/reap its children; no broad process matching or unrelated process kill. Freeze polling and shutdown behavior before execution. A polled RSS watchdog is **not an instantaneous OS-enforced RSS guarantee**, and Lean's internal memory option is not proof of whole-process-tree containment. Polling overshoot, telemetry scope and termination limitations must remain visible. A dependency build, partial checkpoints or a lack of error text is not a full proof-set PASS.
+
+## Prospective placement and claim ceilings
+
+This report was prepared on clean base `1ec58cb269dedd58e5f7a7cbaf0e233843c229ea`, tree `b081a80eb27b1871c222d150992a98907a0a98ba`. The coordinator may preserve this report and closed handoff on its author lineage before source work. Under the new explicit user permission, the separate author/integrator may freeze and prospectively place only the four scoped implementation/documentation paths and ordinary custody as **unverified source**, so the formal broker can later bind source already present on clean main. This is not an accepting native integration snapshot or an assertion that a report can override the broker. Verify the exact delta and all 21 signatures before placement; do not merge a whole author branch. The eventual registered WorkSpec must bind the exact resulting source/checker hashes, new dedicated receipt/output roots and the single resource-bounded command. No command may start from an unregistered or unbound repair.
+
+Preserve old source versions and every failed report, raw archive, stop request and Decision in Git/custody history. Do not delete or reseal failure evidence, lower the disk floor, remove stronger controls, change the empirical question or tune reported numbers. The only later permissible success claim is the exact compiled conditional proof set/owned-axiom audit at its earned tier, still subject to independent Review and Decision and any separate formal-registry gate. The law of independent centered errors, truth-aligned means and per-event marginal/first-failure conditions are not supplied by deterministic SHAKE or finite saved development margins.
+
+Accepted RR01 engineering and old SH06 science remain untouched. This pass grants no empirical rerun/rescore, metric/seed/threshold/control change, model/engine change, hypothesis promotion, registry credit, architecture/rung credit, publication-fence or authority-kernel change, scientific execution or RR02 launch. Any RR02 compositional transformer experiment remains conditional on accepted prerequisites and its own frozen scientific contract, source, controls, review and separate executor. “Push up our numbers” does not waive those boundaries.
+
+## Author of this preflight
+
+`fresh-lm-core-evidence-adjudicator`, coordination `adjudicator`, session `20260913T071409Z-fresh-lm-core-evidence-adjudicator-8e3b4de9`, wrote only this report in a dedicated worktree. A separate nonoverlapping author lease existed elsewhere. I read the actual prior objects, reports, runtime/schema/custody constraints and proposed scope; I did not execute Lean, tests, mocks, samplers, models, cleanup, native authority publication or main integration in this task. This report is deliberately not styled as a native CORRECTED Decision and does not alter the old BLOCKED state.
