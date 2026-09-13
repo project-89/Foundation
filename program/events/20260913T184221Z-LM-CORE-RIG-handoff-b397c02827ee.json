@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T18:42:21.193317Z",
+  "branch": "codex/register-15d2bdfb-fc1389fe",
+  "commit": "d18ff5076cd95ba9c03e921cf0fddfe24a1be87e",
+  "content_sha256": "b397c02827ee828c62201757ed57cf05b01129174724c26ecf9a8a0e7958883d",
+  "id": "20260913T184221Z-LM-CORE-RIG-handoff-b397c02827ee",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-6c976dedf556348e5e313e0b15d2bdfb"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T184210Z-codex-retention-sensitivity-v12-author-bed949bd",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR01_CACHE_VERIFIED_MEMORY_BOUNDED_FORMAL_V1 (lmw2-6c976dedf556348e5e313e0b15d2bdfb).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
