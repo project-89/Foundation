@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "MARGIN_SIMP_NORMAL_FORM",
+      "description": "Two margin proofs leave inverse-threshold goals after broad simp; exact conditional statements do not compile.",
+      "evidence_sha256": "e0e9536a1bea8d4f3bb616b554b0a020ebb331aa2ec3fa234754b2763419ea1e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "NNREAL_NOTATION_ELABORATION",
+      "description": "Tail proof annotation has unopened scoped nonnegative-real notation, producing LE Type and OfNat Type0 failures.",
+      "evidence_sha256": "e0e9536a1bea8d4f3bb616b554b0a020ebb331aa2ec3fa234754b2763419ea1e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FAIL_CLOSED_OWNED_AUDIT",
+      "description": "Five of21 printed owned declarations depend on recovery sorryAx; checker rejects compilerexit1 and never issues successful audit JSON.",
+      "evidence_sha256": "e0e9536a1bea8d4f3bb616b554b0a020ebb331aa2ec3fa234754b2763419ea1e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_CUSTODY_AND_DEPENDENCY",
+      "description": "Receipt-only Candidate and exact unchanged source/checker pins; inherited focused dependency build success preserved separately.",
+      "evidence_sha256": "e0e9536a1bea8d4f3bb616b554b0a020ebb331aa2ec3fa234754b2763419ea1e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONDITIONAL_HISTORY_SCOPE",
+      "description": "Mean/law/product instantiation and marginal-first-failure composition remain premises/gaps, not silently supplied by development or deterministic SHAKE.",
+      "evidence_sha256": "e0e9536a1bea8d4f3bb616b554b0a020ebb331aa2ec3fa234754b2763419ea1e",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR01_CONDITIONAL_READOUT_RELIABILITY_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T043826Z-codex-retention-builder-v1-4-096b53d9"
+  },
+  "object_sha256": "8456cddda35e2dfebbb5681fe0c95fb36065823c8a82e7e1a67f0f345042d897",
+  "object_type": "review",
+  "prepublication_commit": "8b372865f881e6503632fe146693394c2144721d",
+  "prepublication_tree": "e8c74981a917b9e1caee1dadb75ee01a20a51a2a",
+  "punches": [
+    {
+      "description": "Two margin proofs leave inverse-threshold goals after broad simp; exact conditional statements do not compile.",
+      "evidence_sha256": "e0e9536a1bea8d4f3bb616b554b0a020ebb331aa2ec3fa234754b2763419ea1e",
+      "punch_id": "MARGIN_SIMP_NORMAL_FORM",
+      "severity": "P0"
+    },
+    {
+      "description": "Tail proof annotation has unopened scoped nonnegative-real notation, producing LE Type and OfNat Type0 failures.",
+      "evidence_sha256": "e0e9536a1bea8d4f3bb616b554b0a020ebb331aa2ec3fa234754b2763419ea1e",
+      "punch_id": "NNREAL_NOTATION_ELABORATION",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 7862,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d/RR01_FORMAL_INITIAL_FATAL_2026-09-13.md",
+    "sha256": "e0e9536a1bea8d4f3bb616b554b0a020ebb331aa2ec3fa234754b2763419ea1e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e0e9536a1bea8d4f3bb616b554b0a020ebb331aa2ec3fa234754b2763419ea1e",
+    "role": "software_reviewer",
+    "session_id": "20260913T044335Z-fresh-lm-core-software-referee-d6348ea8"
+  },
+  "schema_version": 2,
+  "target_sha256": "ec3114411b09b8e352ebc1c12eea1dcb3b21ff69d67758355ec26fab2344f2d4",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "5e054f0aa8dc955c09d3a8f35b12d9a7857ac86ec2cf95b943341eadfa7915ea"
+}
