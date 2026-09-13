@@ -65,14 +65,14 @@ theorem positive_margin_correct (p x : ℝ) (hp : 63 / 128 + 1 / 40 ≤ p)
     (hx : |x - p| < 11 / 640) : meanDecision x = some true := by
   have he := (abs_lt.mp hx).1
   have ht : (1 / 2 : ℝ) < x := by linarith
-  simp [meanDecision, ht]
+  simp only [meanDecision, if_pos ht]
 
 theorem negative_margin_correct (p x : ℝ) (hp : p ≤ 63 / 128 - 1 / 40)
     (hx : |x - p| < 11 / 640) : meanDecision x = some false := by
   have he := (abs_lt.mp hx).2
   have hf : x < (31 / 64 : ℝ) := by linarith
   have ht : ¬ (1 / 2 : ℝ) < x := by linarith
-  simp [meanDecision, ht, hf]
+  simp only [meanDecision, if_neg ht, if_pos hf]
 
 variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
 
@@ -85,7 +85,7 @@ theorem finite_one_sided_tail (Y : Fin 8192 → Ω → ℝ) (hi : iIndepFun Y μ
     (hs : ∀ i, HasSubgaussianMGF (Y i) (1 / 4) μ) :
     μ.real {ω | (704 / 5 : ℝ) ≤ ∑ i, Y i ω} ≤ Real.exp (-(121 / 25 : ℝ)) := by
   have h := HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun hi
-    (s := Finset.univ) (c := fun _ => (1 / 4 : ℝ≥0))
+    (s := Finset.univ) (c := fun _ => (1 / 4 : NNReal))
     (fun i _ => hs i) (by norm_num : (0 : ℝ) ≤ 704 / 5)
   norm_num at h ⊢
   exact h
