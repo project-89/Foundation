@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "display_id": "SH06_FULL_RIG_TERMINAL_CORRECTION_AND_PROVISIONING_001",
+  "experiment_type": "engineering",
+  "question": "Does the sole authorized close-to-closed auditor correction pass the unchanged full SH06 engineering fixture, then permit first pinned provisioning within the original absolute deadline?",
+  "question_key": "ENGINEERING:SH06:FULL_RIG_TERMINAL_CORRECTION:V1",
+  "protocol_evidence_id": "SH06_FULL_RIG_TERMINAL_CORRECTION_AND_PINNED_PROVISIONING_V1",
+  "claim": {
+    "claim_id": "sh06-full-rig-terminal-correction-and-first-provisioning",
+    "max_rung": 0,
+    "statement": "Prospective sole engineering correction permitted by BLOCKED/deny Decision30bb6fffba09dccaa4237adf07982e548c4c9f81845042d44b5de318d7f75cac at retained Git a886318160f6c7fb71fc57ce1fa452fdf3b40604. Explicitly preserve failed Worklmw2-7ce605cc146270ea9ea7d0c50f25a1c4 Spec1392f37365ec2d323f49f64eb004d32f81f500d8d044e1a303d32476071ed060 Candidate5d3325c7549504093be8804619bcdd2c2a65e9d3d4b40c2804309ed05b921bbe SOFTWARE FATAL80f7bba62ae8e97734aad9bd5d655f9d1d38a86cfa285de6cab3945a6c8e150a and the denying Decision as failed evidence, read-bound from that exact Git snapshot, not an accepted prerequisite. Old Work remains BLOCKED; no generation1/correction edge, original evidence rewrite or budget reset. Only source change relative to donor dfa7d0e7b4b367fe334decfca1a66e62053d207e is audit_events.py terminal discriminator close->closed: exact14028byte postimage SHA256b128e76ff2686e5a85db5a32d6c9c51add86b119e4f3f959fe24df5b297a9ecd. Freeze complete21postimage donor7c1e8801bf00bdea0e7568c5f782ec0a9e9436c8; allother20postimages/testmodule/scientificconfiguration unchanged. Absolute originalseries end2026-09-13T00:38:26Z; command checksdeadline before/afterqualification/provisioning, nativeoutertimeout mustbe less than actualremainingtime withcleanupreserve, no launch afterexhaustion. One unchanged focused test_rig invocation with full32lineage/9arm/14boundary/trajectory engineering-only disjoint inputs and syntheticrelay, actualprimitives/replay/negativeboundaries/realrestart/cleanup tests. No individual test retry, shortened fixture, changed assertion or performance-based selection. Only complete qualification success permits FIRST exclusive provision of original pinned SmolLM2-135M-Instruct revision12fd25f77366fa6b3b4b768ec3050bf629380bac and unchanged sixfilelock/privatePython3.12.11/NumPy2.2.6/Torch2.9.1/transformers5.5.0/safetensors0.6.2 environment. Preserve900sfixture/1800sprovision/120svenv/1200spip/30smetadata/120snetwork ceilings onlywithinremainingouterbudget,16MiBstreams/20GiBdiskfloor/sampled4GiBRSS. Preservepartialexclusiveenvironmentwithoutreuse/overwrite/removal/retry. No realmodelimport/load/inference/scientificseed/parameterchange/fixture-scoreselection. Generatedruntime_lock.json bindsactualinventory/interpreter/model/packages; base-stdlib/OS trusted, nothermeticorhardcontinuousresourceguarantees. Exactlyone remaining independent SOFTWARE correctedrecheck and distinctterminalDecision mustinspectactualresult+externalinventory; acceptingDecisionmay jointlyqualify/protectedplaceexact21sourcepostimages+generatedlock+focusedreceipt+ordinarynativecustody only. Unchanged qualified runtime.py/port.py andcleanuphelper inherited. No furtherrepair/retry afterfailure ordeadline, failedsourceacceptance, wholebranchmerge, historicalcleanup, formal/registry/axiom/hypothesis/rung/capability/scientificcredit, stageacceptance, productionbinding/dispatcher/fence/authoritychange orscientificlaunch. Separate fullscientific Work stillrequires actualcontract/prereg/softwareacceptance,separateexecutor,publication andindependentresultDecision. Finite memory-message relay,nottransformerreasoning/infinitelearning/physicalmind."
+  },
+  "command": {
+    "command_id": "QUALIFY_SH06_CORRECTED_RIG_AND_FIRST_PROVISIONING_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys,time,json,subprocess,datetime as dt\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nroot=Path('.').resolve()\nend=dt.datetime.fromisoformat('2026-09-13T00:38:26+00:00').timestamp()\ndef deadline():\n if time.time()>=end: raise TimeoutError('original SH06 engineering series deadline exhausted')\ndeadline()\nf='program/living_mind/work_objects/lmw2-7ce605cc146270ea9ea7d0c50f25a1c4/'\nfor kind,digest in [[\"work_spec\",\"1392f37365ec2d323f49f64eb004d32f81f500d8d044e1a303d32476071ed060\"],[\"candidate\",\"5d3325c7549504093be8804619bcdd2c2a65e9d3d4b40c2804309ed05b921bbe\"],[\"review\",\"80f7bba62ae8e97734aad9bd5d655f9d1d38a86cfa285de6cab3945a6c8e150a\"],[\"decision\",\"30bb6fffba09dccaa4237adf07982e548c4c9f81845042d44b5de318d7f75cac\"]]:\n row=json.loads(subprocess.check_output(['git','show','a886318160f6c7fb71fc57ce1fa452fdf3b40604:'+f+kind+'/'+digest+'.json']))\n assert row['object_sha256']==digest and row['work_id']=='lmw2-7ce605cc146270ea9ea7d0c50f25a1c4'\np='experiments/lm_core/substrate_hybrid/sh06/'\nresult=q.qualify(root=root,base='4c6d7ea570dbbadcbd89b23ada2cf7021694ae08',donor='7c1e8801bf00bdea0e7568c5f782ec0a9e9436c8',paths=[p+n for n in [\"ENGINEERING_QUALIFICATION.md\",\"adapter.py\",\"artifacts.py\",\"audit_events.py\",\"backend.py\",\"execution.py\",\"experiment.py\",\"inputs.py\",\"instrument.py\",\"memory_worker.py\",\"metrics.py\",\"model_lock.json\",\"model_runtime.py\",\"model_worker.py\",\"process_harness.py\",\"provision_model.py\",\"runner.py\",\"scientific_preregistration.json\",\"test_rig.py\",\"validate_results.py\",\"wire.py\"]],tests=['experiments.lm_core.substrate_hybrid.sh06.test_rig'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06','experiments/lm_core/substrate_hybrid/sh06_translation'])\nsys.stdout.buffer.write(q.stable_json(result));sys.stdout.buffer.flush()\ndeadline()\nfrom experiments.lm_core.substrate_hybrid.sh06.provision_model import provision\nprovision(root,root/(p+'runtime_lock.json'))\ndeadline()\n"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+      "work_spec_sha256": "4a334a9d6067e063a6373eab705397e17334432522802256498a283c20d196ec",
+      "decision_sha256": "232c2cc5f236c2bd0ae12d213b3aa1b55997619ff730d1d2146ea43cb3bd2355"
+    }
+  ],
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0041",
+      "hypothesis_definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "read_paths": [
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/hypotheses/LMHYP-0041.json",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-7ce605cc146270ea9ea7d0c50f25a1c4",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md",
+    "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+    "experiments/lm_core/substrate_hybrid/sh06/artifacts.py",
+    "experiments/lm_core/substrate_hybrid/sh06/audit_events.py",
+    "experiments/lm_core/substrate_hybrid/sh06/backend.py",
+    "experiments/lm_core/substrate_hybrid/sh06/execution.py",
+    "experiments/lm_core/substrate_hybrid/sh06/experiment.py",
+    "experiments/lm_core/substrate_hybrid/sh06/inputs.py",
+    "experiments/lm_core/substrate_hybrid/sh06/instrument.py",
+    "experiments/lm_core/substrate_hybrid/sh06/memory_worker.py",
+    "experiments/lm_core/substrate_hybrid/sh06/metrics.py",
+    "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+    "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+    "experiments/lm_core/substrate_hybrid/sh06/model_worker.py",
+    "experiments/lm_core/substrate_hybrid/sh06/port.py",
+    "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+    "experiments/lm_core/substrate_hybrid/sh06/provision_model.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+    "experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json",
+    "experiments/lm_core/substrate_hybrid/sh06/test_rig.py",
+    "experiments/lm_core/substrate_hybrid/sh06/validate_results.py",
+    "experiments/lm_core/substrate_hybrid/sh06/wire.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+    "program/living_mind/work_objects/lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+    "program/living_mind/work_objects/lmw2-7ce605cc146270ea9ea7d0c50f25a1c4",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md",
+    "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+    "experiments/lm_core/substrate_hybrid/sh06/artifacts.py",
+    "experiments/lm_core/substrate_hybrid/sh06/audit_events.py",
+    "experiments/lm_core/substrate_hybrid/sh06/backend.py",
+    "experiments/lm_core/substrate_hybrid/sh06/execution.py",
+    "experiments/lm_core/substrate_hybrid/sh06/experiment.py",
+    "experiments/lm_core/substrate_hybrid/sh06/inputs.py",
+    "experiments/lm_core/substrate_hybrid/sh06/instrument.py",
+    "experiments/lm_core/substrate_hybrid/sh06/memory_worker.py",
+    "experiments/lm_core/substrate_hybrid/sh06/metrics.py",
+    "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+    "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+    "experiments/lm_core/substrate_hybrid/sh06/model_worker.py",
+    "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+    "experiments/lm_core/substrate_hybrid/sh06/provision_model.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json",
+    "experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json",
+    "experiments/lm_core/substrate_hybrid/sh06/test_rig.py",
+    "experiments/lm_core/substrate_hybrid/sh06/validate_results.py",
+    "experiments/lm_core/substrate_hybrid/sh06/wire.py"
+  ],
+  "scheduling": {
+    "priority": "P1",
+    "resource_class": "experiment_light",
+    "concurrency_group": "sh06-full-rig-and-pinned-model",
+    "conflicts_with": []
+  }
+}
