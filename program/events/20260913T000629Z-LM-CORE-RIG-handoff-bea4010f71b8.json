@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T00:06:29.218458Z",
+  "branch": "codex/register-f964bd7a-4de14e2d",
+  "commit": "4c9a81af4d8d5b7af215a2ef1717e9f32970fb32",
+  "content_sha256": "bea4010f71b88bc7cbabe0a76c4ebfdd268f503a2d5f61fa7aab3ef4b6face38",
+  "id": "20260913T000629Z-LM-CORE-RIG-handoff-bea4010f71b8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-0507d0c1f3522cd78a2e28b6f964bd7a"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T000621Z-codex-retention-sensitivity-v12-author-98cd87c4",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH06_FULL_RIG_TERMINAL_CORRECTION_AND_PROVISIONING_001 (lmw2-0507d0c1f3522cd78a2e28b6f964bd7a).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
