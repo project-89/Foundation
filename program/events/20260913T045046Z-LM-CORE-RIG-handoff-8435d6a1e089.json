@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-13T04:50:46.740185Z",
+  "branch": "codex/run-6a47ad6d-20260913t043723z-32f3c37d",
+  "commit": "8d27a97108395c9b3b0fa92b0f9fdc1097101716",
+  "content_sha256": "8435d6a1e08919e015f0e0d2c78e106a460249529f0e09a990a7391adaedfc42",
+  "id": "20260913T045046Z-LM-CORE-RIG-handoff-8435d6a1e089",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Separate integrator may place only preserved failure custody on verified unchanged clean main3a7bf43a; separate author and integrator may then place exact unverified proof correction plus generation-1 Spec and ordinary custody prospectively. One corrected formal command at most3345seconds, one remaining SOFTWARE recheck; no extra retry/credit/RR02 authority."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260913T044654Z-fresh-lm-core-evidence-adjudicator-f67589fa",
+    "status": "complete",
+    "summary": "Published RR01 formal CORRECTED Decision 92c5762417b201e9d6ee0be3728e66692e3c9d17e75d3182132da52508fbebbb: deny failed initial proof qualification; authorize only three exact proof-local substitutions with expected source hash ab5265f44555e100094f761316a8ba8926322984dec10ff21fe7fc36c8176e58 and same-Work generation 1.",
+    "validation": [
+      "Read and authenticated actual FATAL Review/report/source/checker/receipt/streams; independently checked three-substitution expected postimage using read-only pipe. No compiler/tests/model/source edits/main movement. Native validation PASS, stage corrected, fatal_review:software preserved."
+    ]
+  },
+  "schema_version": 1
+}
