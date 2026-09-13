@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-13T18:16:38.489747Z",
+  "branch": "codex/run-e708c777-20260913t180718z-36192183",
+  "commit": "87f9507b3b3d7c779f984475f32897c451329511",
+  "content_sha256": "96f3cb2adbf422cb311d6df887a5aaece5adc382baca741bf0907c3fb561a3f0",
+  "id": "20260913T181638Z-LM-CORE-RIG-handoff-96f3cb2adbf4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Root may verify clean unchanged main ada490f9102b6e910347a9238be268559aaf9a93 and FF only exact failure-custody descendant. Correction/recheck exhausted: no source acceptance, repair, retry or formal launch. Prospective formal pass remains unspent but lacks accepted engineering."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260913T181403Z-fresh-lm-core-evidence-adjudicator-4d935334",
+    "status": "complete",
+    "summary": "Published terminal generation1 BLOCKED Decision 18be719a8f991a86ea3e15bdb698f7aaf54ebf0113f0f52cb981b01315633caf denying complete RR01 cache/runtime qualification while preserving42passing tests, sixactualcleanup observations and missing-offending-row limitation.",
+    "validation": [
+      "Authenticated exact native objects/report/receipts/raw streams/seven source pins and command/environment; source unchanged against corrected donor. Native publication PASS with stage blocked. No fixtures, census, cache restore, compiler, model or replay invoked by adjudicator."
+    ]
+  },
+  "schema_version": 1
+}
