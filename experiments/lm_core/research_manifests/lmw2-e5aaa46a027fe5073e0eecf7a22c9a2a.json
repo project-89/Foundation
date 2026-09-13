@@ -1,0 +1,139 @@
+{
+  "claim": {
+    "claim_id": "sh06-fixed-production-binding-qualification",
+    "max_rung": 0,
+    "statement": "Prospective joint exact-source qualification and protected placement of eight paths from donor9aa1285e4e81ff9ddc82bfc51ad3744008161032 against base26ea35336aeca2debfda066a97726e69853b1a1e. Run the two named focused publication tests once under a 900second outer ceiling, 16MiB per stream,20GiB disk floor. This new publication-only engineering Work is not a retry or extension of the completed corrected-rig Work; no test_rig, provisioning, model import/load/inference, learner rollout, scientific seed or scientific attempt. Exact frozen production_binding.py binds 32 source seals, eight distinct accepted dependency Decisions, eight payloads, 64MiB per-file/256MiB total ceilings and one literal finite scientific claim. The binding itself is pinned by native Candidate, SOFTWARE Review and distinct accepting Decision, not a circular self hash. Existing accepted inert publication dependency is lmw2-82d55f86c372282cc481ce4baba7ae72/Decision71a51ac52eddd31b2eee4a246a9a4981331f8c9dd053b1d3890abeaa15889b14; no self-dependent future activationDecision. One registrar protocol entry and one lazy publisher adapter route; all existing common authority, native receipt, receipt-only readiness, fence, kernel, publication and executor/result-review separation remain unchanged. Introduce LMHYP-0042 only as an open empirical finite question at rung0 with no evidence/state promotion, separate from LMHYP-0041's formal scope. Retain complete structural attack tests and add actual source/native closure checks plus native WorkID sort regression. No executor-supplied binding override. Structural publication authenticates corpus provenance/completeness, not numerical truth; actual scientific raw numerical rederivation still requires independent result Review and distinct Decision. An accepting independent Decision may jointly qualify and protect-place only these eight exact postimages, focused receipt and ordinary native custody, including this prospective protocol registration/dispatcher activation. No second activation certificate, control-plane redesign, proof/axiom/registry/empirical stage/hypothesis truth/rung credit, failed history rewrite, whole-author branch merge, model/prompt/learner/control/metric change or scientific launch. One initial SOFTWARE Review and at most one explicitly adjudicated prospective publication-only correction; no automatic retries and no inherited rig or scientific budget reset. Actual transformer run still needs separate prospective scientific Work, exact preclaim refusal readiness Candidate, green CONTRACT/PREREG/SOFTWARE, independent executor, lawful result publication and independent result Decision."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path('.').resolve()))\nfrom experiments.lm_core.command_center import qualification_transaction as q\nq.require_exact_runtime()\nresult=q.qualify(root=Path('.').resolve(),base='26ea35336aeca2debfda066a97726e69853b1a1e',donor='9aa1285e4e81ff9ddc82bfc51ad3744008161032',paths=[\"experiments/lm_core/command_center/research_registration.py\",\"experiments/lm_core/command_center/scientific_result_publisher.py\",\"experiments/lm_core/hypotheses/LMHYP-0042.json\",\"experiments/lm_core/substrate_hybrid/sh06_publication/README.md\",\"experiments/lm_core/substrate_hybrid/sh06_publication/production_binding.py\",\"experiments/lm_core/substrate_hybrid/sh06_publication/test_production_binding.py\",\"experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py\",\"experiments/lm_core/substrate_hybrid/sh06_publication/validator.py\"],tests=['experiments.lm_core.substrate_hybrid.sh06_publication.test_validator','experiments.lm_core.substrate_hybrid.sh06_publication.test_production_binding'],cache_roots=['experiments/lm_core/command_center','experiments/lm_core/substrate_hybrid/sh06_publication'])\nsys.stdout.buffer.write(q.stable_json(result))\n"
+    ],
+    "command_id": "QUALIFY_SH06_FIXED_PRODUCTION_BINDING_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "c090f9a9ea472935f32bc3a5b9f48941fcf9362380423844aa65ca143cd22228",
+      "work_id": "lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+      "work_spec_sha256": "e7df052092e8887ec8e2f5e578bccd688d82fa5690e8760d190184b20308a093"
+    },
+    {
+      "decision_sha256": "232c2cc5f236c2bd0ae12d213b3aa1b55997619ff730d1d2146ea43cb3bd2355",
+      "work_id": "lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+      "work_spec_sha256": "4a334a9d6067e063a6373eab705397e17334432522802256498a283c20d196ec"
+    },
+    {
+      "decision_sha256": "59fc02ed2bab5fe902112d5c05efb7cd882b4aa9b175dd6a36a9268b533a9c56",
+      "work_id": "lmw2-3c17dfab0d15c3d0cfdb9b1b4bffb360",
+      "work_spec_sha256": "5820d622d445c9ad0d1ccdfe52989608a5fda6324cb074d2facc3864397fd8ed"
+    },
+    {
+      "decision_sha256": "2fedcb6f0452d85738b7cc4e4b72cbe59bfb812240566c396742ba384ffda53b",
+      "work_id": "lmw2-7426ccd7df13bcdecda3165cde0d7519",
+      "work_spec_sha256": "8d7e32edb1b96c0dc9ba18926f97b408a49d990efba9e7b2946edf5ce087dd72"
+    },
+    {
+      "decision_sha256": "71a51ac52eddd31b2eee4a246a9a4981331f8c9dd053b1d3890abeaa15889b14",
+      "work_id": "lmw2-82d55f86c372282cc481ce4baba7ae72",
+      "work_spec_sha256": "2a208784b66786a7da8cc94078d0313f85bf68d8e33548162313ceab407f5a5f"
+    },
+    {
+      "decision_sha256": "6d75d2bc8e09e5d8ad02f8b4d4cf58f5d11c55271b5db01b27915cd614dc2d67",
+      "work_id": "lmw2-a37c7b51d632754cc77d5cf908bedb8f",
+      "work_spec_sha256": "0f12d6fd90ab2446ac9345a1f1798afc8ca56245d51d24a95717e00ee0637493"
+    },
+    {
+      "decision_sha256": "5656fdfbd0a18b06200a871f48c4428f69a9d129b2e2182c7f5a2b096def083a",
+      "work_id": "lmw2-b51457655c79f9d4a252cbfb1719438a",
+      "work_spec_sha256": "d630014f354f02d2fc5e3be4bb893bb0297468cd72835dcfdc07c8666c14e8c4"
+    },
+    {
+      "decision_sha256": "a9849b147f39a454ad05c4d2ef6ef39e59f8cb654f80743fe896f9c83b8e27a2",
+      "work_id": "lmw2-c93f264605e49b8714bdceb786683732",
+      "work_spec_sha256": "a39d3f4622a5080ee2847d359fe2a493635de8c8025dfe3ff0e8949871af4470"
+    }
+  ],
+  "display_id": "SH06_FIXED_PRODUCTION_BINDING_QUALIFICATION_AND_PLACEMENT_V1",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "c210d491f6f499a55156ab9d84643135e16073366cb707c779dabda02d817ecf",
+      "hypothesis_id": "LMHYP-0041",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "SH06_FIXED_PRODUCTION_BINDING_QUALIFICATION_V1",
+  "question": "Does the exact fixed SH06 production publication binding preserve native custody and validate the complete artifact boundary against its accepted source/dependency closure?",
+  "question_key": "ENGINEERING:SH06:FIXED_PRODUCTION_BINDING:V1",
+  "read_paths": [
+    "experiments/lm_core/__init__.py",
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/command_center/research_hypotheses.py",
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/command_center/work_objects.py",
+    "experiments/lm_core/hypotheses/LMHYP-0041.json",
+    "experiments/lm_core/hypotheses/LMHYP-0042.json",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/substrate_hybrid/sh06/ENGINEERING_QUALIFICATION.md",
+    "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+    "experiments/lm_core/substrate_hybrid/sh06/artifacts.py",
+    "experiments/lm_core/substrate_hybrid/sh06/audit_events.py",
+    "experiments/lm_core/substrate_hybrid/sh06/backend.py",
+    "experiments/lm_core/substrate_hybrid/sh06/execution.py",
+    "experiments/lm_core/substrate_hybrid/sh06/experiment.py",
+    "experiments/lm_core/substrate_hybrid/sh06/inputs.py",
+    "experiments/lm_core/substrate_hybrid/sh06/instrument.py",
+    "experiments/lm_core/substrate_hybrid/sh06/memory_worker.py",
+    "experiments/lm_core/substrate_hybrid/sh06/metrics.py",
+    "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+    "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+    "experiments/lm_core/substrate_hybrid/sh06/model_worker.py",
+    "experiments/lm_core/substrate_hybrid/sh06/port.py",
+    "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+    "experiments/lm_core/substrate_hybrid/sh06/provision_model.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+    "experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json",
+    "experiments/lm_core/substrate_hybrid/sh06/scientific_preregistration.json",
+    "experiments/lm_core/substrate_hybrid/sh06/test_rig.py",
+    "experiments/lm_core/substrate_hybrid/sh06/validate_results.py",
+    "experiments/lm_core/substrate_hybrid/sh06/wire.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/README.md",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/__init__.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/production_binding.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/test_production_binding.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/validator.py",
+    "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+    "program/living_mind/work_objects/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+    "program/living_mind/work_objects/lmw2-1a9db6fa2afafb7639d0bb04c52a917a",
+    "program/living_mind/work_objects/lmw2-3c17dfab0d15c3d0cfdb9b1b4bffb360",
+    "program/living_mind/work_objects/lmw2-7426ccd7df13bcdecda3165cde0d7519",
+    "program/living_mind/work_objects/lmw2-82d55f86c372282cc481ce4baba7ae72",
+    "program/living_mind/work_objects/lmw2-a37c7b51d632754cc77d5cf908bedb8f",
+    "program/living_mind/work_objects/lmw2-b51457655c79f9d4a252cbfb1719438a",
+    "program/living_mind/work_objects/lmw2-c93f264605e49b8714bdceb786683732",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "sh06-publication-fixed-binding",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/hypotheses/LMHYP-0042.json",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/README.md",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/production_binding.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/test_production_binding.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/test_validator.py",
+    "experiments/lm_core/substrate_hybrid/sh06_publication/validator.py"
+  ]
+}
