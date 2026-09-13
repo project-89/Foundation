@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "STOPPED_WITHOUT_COMPLETE_FORMAL_AUDIT",
+      "description": "Actual terminal receipt and absent21-entry output prevent proof-set acceptance.",
+      "evidence_sha256": "d70a6fccd1761bfa2979853eeeb78f6962845e4a95e28bf77fecaa5b7c309a3b",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "RESOURCE_AND_CAUSE_OVERCLAIM",
+      "description": "Receipt peak5.6GiB differs from reported transient Lean14.29GiB; no whole-descendant maximum, exact lemma or full disk-loss attribution established.",
+      "evidence_sha256": "d70a6fccd1761bfa2979853eeeb78f6962845e4a95e28bf77fecaa5b7c309a3b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_AND_SCAR_SUBSTITUTION",
+      "description": "Exactly authorized three substitutions and unchanged checker verified; both attempts preserved, corrected Candidate receipt-only.",
+      "evidence_sha256": "d70a6fccd1761bfa2979853eeeb78f6962845e4a95e28bf77fecaa5b7c309a3b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONDITIONAL_RUNTIME_SCOPE",
+      "description": "Independent law, truth-aligned mean and marginal/first-failure gaps persist; finite development is not a replacement for proof verification.",
+      "evidence_sha256": "d70a6fccd1761bfa2979853eeeb78f6962845e4a95e28bf77fecaa5b7c309a3b",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR01_CONDITIONAL_READOUT_RELIABILITY_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T045604Z-codex-retention-builder-v1-4-a0b134a4"
+  },
+  "object_sha256": "3c17ab9fcbb5c5e86f676f34486ee21b6fea7d18ce6117bc83dce4a971c9e905",
+  "object_type": "review",
+  "prepublication_commit": "039c657615012785c941609fe245c2b0adb2fc42",
+  "prepublication_tree": "4971b642e922f84be6b22d45ed547fea7eab62cd",
+  "punches": [
+    {
+      "description": "Corrected command stopped at resource boundary, raw exit-15/signal15; no RR01 axiom entries or complete audit JSON. Exact proof set cannot qualify. Remaining command time does not create retry authority.",
+      "evidence_sha256": "d70a6fccd1761bfa2979853eeeb78f6962845e4a95e28bf77fecaa5b7c309a3b",
+      "punch_id": "STOPPED_WITHOUT_COMPLETE_FORMAL_AUDIT",
+      "severity": "P0"
+    }
+  ],
+  "report": {
+    "bytes": 7345,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d/RR01_FORMAL_CORRECTED_STOP_FATAL_2026-09-13.md",
+    "sha256": "d70a6fccd1761bfa2979853eeeb78f6962845e4a95e28bf77fecaa5b7c309a3b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "d70a6fccd1761bfa2979853eeeb78f6962845e4a95e28bf77fecaa5b7c309a3b",
+    "role": "software_reviewer",
+    "session_id": "20260913T050340Z-fresh-lm-core-software-referee-fdbdba8d"
+  },
+  "schema_version": 2,
+  "target_sha256": "985182899c01498c4d46c9114016e2148a528585131211ffc732e2253a13edb3",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "612d73d3864d5d78546a463a9c522a2bd57dda40578c3dba198aa5221279418d"
+}
