@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T19:28:29.285340Z",
+  "branch": "codex/register-af48c873-680aa169",
+  "commit": "de40b1214613e9244006a8785db8864a94b1b9b2",
+  "content_sha256": "88fd896d97cc725f4e35977b28d8474209df589efba4162b64c5696f2211ef97",
+  "id": "20260913T192829Z-LM-CORE-RIG-handoff-88fd896d97cc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-d70ecbf7f0948bd8c34035ecaf48c873"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T192818Z-codex-retention-sensitivity-v12-author-ee7ab858",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR01_HIGHER_LIMIT_DIAGNOSTIC_FORMAL_V1 (lmw2-d70ecbf7f0948bd8c34035ecaf48c873).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
