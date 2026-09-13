@@ -1,0 +1,53 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/substrate_hybrid/sh06/runner.py",
+    "--mode",
+    "governed",
+    "--out-dir",
+    "experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/governed-v1",
+    "--lease-claim",
+    "experiments/lm_core/execution_leases/sh06_frozen_transformer_hybrid_v1/governed-v1.json"
+  ],
+  "authority_commit": "c68b0a6f6c637d9eceb273592d39b30dd40bc5f2",
+  "authority_tree": "49d4df121e8c46de499b9a5b4f18a024f6100159",
+  "command_id": "RUN_SH06_FROZEN_TRANSFORMER_HYBRID_V1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "ca23a432a7733f4ec5a5a32402dc59abdf5a99b5e73e185bf6e0b3f72a35476c",
+    "role": "producer",
+    "session_id": "20260913T005400Z-codex-retention-builder-v1-4-3e69f950"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 1755,
+    "sha256": "32b99613a51921b7fa691a877ba615ff562b66af07228c5752da89b3a0db8d8d"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "work_id": "lmw2-1b9640b533bbea6f86a7cb16a5259325",
+  "work_spec_sha256": "06d2991d1f0899462d63bebe3c0f371a2fa9cae3863edca8ac4d9530d1858360"
+}
