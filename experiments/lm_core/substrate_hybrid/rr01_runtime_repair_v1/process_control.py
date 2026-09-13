@@ -28,9 +28,13 @@ def parse_census(raw, self_pid=None):
     rows = []
     for line in raw.splitlines():
         fields = line.split()
-        if len(fields) != 5 or not all(x.isdecimal() for x in fields[:4]):
-            raise ValueError("malformed process census")
+        if (len(fields) != 5 or not all(fields[i].isdecimal() for i in (0, 1, 3))
+                or not re.fullmatch(r"-?[0-9]+", fields[2])):
+            raise ValueError(f"malformed process census row: {line!r}")
         pid, pgid, uid, rss = map(int, fields[:4])
+        if not -(2**31) <= uid <= 2**32 - 1:
+            raise ValueError(f"out-of-range process UID: {line!r}")
+        uid &= 0xffffffff  # macOS ps can print a uint32 uid_t as signed int32.
         if pid <= 0 or not re.fullmatch(r"[A-Za-z+<>=-]+", fields[4]):
             raise ValueError("malformed process census state/identity")
         rows.append((pid, pgid, uid, rss, fields[4]))

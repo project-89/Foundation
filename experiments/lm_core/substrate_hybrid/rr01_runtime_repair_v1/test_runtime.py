@@ -14,6 +14,30 @@ from . import process_control as p
 
 
 class CensusTests(unittest.TestCase):
+    def test_signed_and_unsigned_uid_normalization(self):
+        for raw, canonical in (("-2", 4294967294), ("4294967294", 4294967294),
+                               ("-2147483648", 2147483648), ("0", 0),
+                               ("2147483647", 2147483647), ("4294967295", 4294967295)):
+            with self.subTest(uid=raw):
+                rows = p.parse_census(f"1 1 501 32 Ss\n42 42 {raw} 3136 Ss\n", self_pid=1)
+                self.assertEqual(len(rows), 2)
+                self.assertEqual(rows[1], (42, 42, canonical, 3136, "Ss"))
+                self.assertEqual(p.members(rows, 42, canonical), [rows[1]])
+
+    def test_invalid_uid_and_foreign_ownership_stay_rejected(self):
+        for raw in ("-2147483649", "4294967296", "--2", "+2", "-", "2.0", "unknown"):
+            with self.subTest(uid=raw), self.assertRaises(ValueError):
+                p.parse_census(f"1 1 {raw} 32 Ss\n", self_pid=1)
+        for raw in ("-1 1 501 32 Ss", "1 -1 501 32 Ss", "1 1 501 -32 Ss"):
+            with self.subTest(row=raw), self.assertRaises(ValueError):
+                p.parse_census(raw, self_pid=1)
+        rows = p.parse_census("1 1 501 32 Ss\n42 42 -2 3136 Ss\n", self_pid=1)
+        process = Mock(pid=42, poll=Mock(return_value=None))
+        send = Mock()
+        with patch.object(p.os, "getuid", return_value=501), self.assertRaises(PermissionError):
+            p.finish_group(process, terminate=True, snapshot=Mock(return_value=rows), signal_group=send)
+        send.assert_not_called()
+
     def test_valid_census_counts_zombies(self):
         rows = p.parse_census("1 1 0 32 Ss\n42 42 501 0 Z\n", self_pid=1)
         self.assertEqual(len(p.members(rows, 42, 501)), 1)
