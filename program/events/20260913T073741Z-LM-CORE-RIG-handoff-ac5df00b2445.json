@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-13T07:37:41.953515Z",
+  "branch": "codex/run-aaaa21a8-20260913t073149z-1afedae8",
+  "commit": "b2d2f789e0702ff482bd6b58ec058fdd6eac61aa",
+  "content_sha256": "ac5df00b24453e9e8f33dd93f0116145cf3360f04ae00d5c22ee70425afb8c02",
+  "id": "20260913T073741Z-LM-CORE-RIG-handoff-ac5df00b2445",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct terminal Decision and ordinary failure custody only. This additional pass has zero correction/retry remaining; no main movement or further execution by reviewer."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260913T073525Z-fresh-lm-core-software-referee-9b775c4e",
+    "status": "complete",
+    "summary": "Published sole SOFTWARE FATAL1705eff8 for memory-bounded RR01 Candidate53fe18fa. Actual dependency RSS crossed6GiB; cleanup EPERM and absent RR01 audit preserved.18mockpasses do not qualify proof/OS containment.",
+    "validation": [
+      "Actual receipt/streams,all6sourcepins,21unchangedheaders and exclusivefailureCandidate authenticated read-only. No tests/compiler/model/sampler/replay/source changes."
+    ]
+  },
+  "schema_version": 1
+}
