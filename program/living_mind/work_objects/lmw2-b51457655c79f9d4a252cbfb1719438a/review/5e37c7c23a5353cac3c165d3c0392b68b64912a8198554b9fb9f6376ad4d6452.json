@@ -1,0 +1,66 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_ARCHIVE",
+      "description": "All sixteen raw emitted pins authenticated, including explicitly retained integration blob absent from HEAD; source unchanged.",
+      "evidence_sha256": "6a6e5212c29992560c304705c49397523b13b5026c7fd7aa3790921fb23c52f8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROVISIONAL_OWNER_SUBSTITUTION",
+      "description": "Each old successful build authenticates only its final owner; final audit binds all four final sources, inherited trusted imports disclosed.",
+      "evidence_sha256": "6a6e5212c29992560c304705c49397523b13b5026c7fd7aa3790921fb23c52f8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PROBABILITY_AND_CONTROL",
+      "description": "87/256 successful-event bound not accuracy or unconditional gain; strict lookup superiority and false permissions preserved.",
+      "evidence_sha256": "6a6e5212c29992560c304705c49397523b13b5026c7fd7aa3790921fb23c52f8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_AND_RESOURCE",
+      "description": "Observed labels differ from reward-only channel; finite codec/census not hardware, infinite learning or transformer evidence.",
+      "evidence_sha256": "6a6e5212c29992560c304705c49397523b13b5026c7fd7aa3790921fb23c52f8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SERIAL_HISTORY",
+      "description": "Exact SH04 formal-tier COMPLETE dependency checked; all thirty-two calls retained, no empirical stage or SH06 authority.",
+      "evidence_sha256": "6a6e5212c29992560c304705c49397523b13b5026c7fd7aa3790921fb23c52f8",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "SH05_HISTORICAL_FORMAL_BINDING_001",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260913T001307Z-codex-retention-builder-v1-4-b190d22e"
+  },
+  "object_sha256": "5e37c7c23a5353cac3c165d3c0392b68b64912a8198554b9fb9f6376ad4d6452",
+  "object_type": "review",
+  "prepublication_commit": "9b6bafed0e5f308b27a5e6d7b189730493649d72",
+  "prepublication_tree": "020a7fa87b469abfeee307c253d729c1aa671391",
+  "punches": [],
+  "report": {
+    "bytes": 7660,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b51457655c79f9d4a252cbfb1719438a/SH05_HISTORICAL_FORMAL_SOFTWARE_REVIEW_2026-09-13.md",
+    "sha256": "6a6e5212c29992560c304705c49397523b13b5026c7fd7aa3790921fb23c52f8"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6a6e5212c29992560c304705c49397523b13b5026c7fd7aa3790921fb23c52f8",
+    "role": "software_reviewer",
+    "session_id": "20260913T002120Z-fresh-lm-core-software-referee-7b5cdb9c"
+  },
+  "schema_version": 2,
+  "target_sha256": "bfce986d7af837361b72eb313f68ba41b4cd8f754157063f690b9cf0bd2eb97a",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-b51457655c79f9d4a252cbfb1719438a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d630014f354f02d2fc5e3be4bb893bb0297468cd72835dcfdc07c8666c14e8c4"
+}
