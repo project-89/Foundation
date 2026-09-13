@@ -1,0 +1,27 @@
+{
+  "actor": "foundation-ci",
+  "at": "2026-09-13T02:38:01.784347Z",
+  "branch": "codex/run-a5259325-20260913t010257z-742d3b6e",
+  "commit": "013efec4a96dbe7515e7b368836f19c86690e9b1",
+  "content_sha256": "a6ff4e760eca23f8e92c32fe265f4aa1a45f39e9443cf863caf6d6fa0c7e3e09",
+  "id": "20260913T023801Z-LM-CORE-RIG-handoff-a6ff4e760eca",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? experiments/lm_core/execution_leases/sh06_frozen_transformer_hybrid_v1/",
+      "?? experiments/lm_core/results/sh06_frozen_transformer_hybrid_v1/"
+    ],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260913T010300Z-foundation-ci-060a5b49",
+    "status": "complete",
+    "summary": "researchctl run 20260913T010257Z-a5259325-run-sh06-frozen-transfor-742d3b6e: passed",
+    "validation": [
+      "command=RUN_SH06_FROZEN_TRANSFORMER_HYBRID_V1"
+    ]
+  },
+  "schema_version": 1
+}
