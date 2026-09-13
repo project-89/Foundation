@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T18:17:34.332434Z",
+  "branch": "main",
+  "commit": "64753f919ecf6a30256601bd1d98e520620f66af",
+  "content_sha256": "4b8a87a472893ffe322f8a2e38828e1580561c9b46e9f90a97b066ba7aff5c47",
+  "id": "20260913T181734Z-LM-CORE-RIG-handoff-4b8a87a47289",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Stop at terminal engineeringBLOCKED with no activeexecution. Fresh explicit user authority required for additional census diagnostic/parser repair and new qualification scope; no remaining sameWorkcorrection/retry, no formalrun until acceptedengineering."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T181723Z-codex-sol-8381ec37",
+    "status": "complete",
+    "summary": "Preserved exact g1failed qualification,42/43 partialpasses, finalSOFTWAREFATAL and terminalBLOCKED custody on cleanmain. No sourceacceptance; formalpassstillunspent/gated.",
+    "validation": [
+      "Nine incoming failure-onlypaths verified from cleanada490f9, FFonly64753f91 perBLOCKED18be719a. Allsixrealgroups reaped/two-censusquiescent in savedrun; exactrejectedcensusrowunknown. Originalsource/theorem/cache/model/evidence unchanged. Cleanup27inactiveNextcaches recovered19GiB; latestfree74GiB, source/sessions/models/researchpreserved."
+    ]
+  },
+  "schema_version": 1
+}
