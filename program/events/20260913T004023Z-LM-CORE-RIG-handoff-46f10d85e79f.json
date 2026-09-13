@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T00:40:23.236102Z",
+  "branch": "codex/register-a22c9a2a-7be5edf3",
+  "commit": "083c77f362e1fe7a1bcc59705f2adbf88d40fa7f",
+  "content_sha256": "46f10d85e79f4298585a083b5698e433bf91523843cb32f2f985d9409a99e17c",
+  "id": "20260913T004023Z-LM-CORE-RIG-handoff-46f10d85e79f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-e5aaa46a027fe5073e0eecf7a22c9a2a"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T004014Z-codex-retention-sensitivity-v12-author-4ee15daa",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH06_FIXED_PRODUCTION_BINDING_QUALIFICATION_AND_PLACEMENT_V1 (lmw2-e5aaa46a027fe5073e0eecf7a22c9a2a).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
