@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T19:27:30.902464Z",
+  "branch": "main",
+  "commit": "14ce46214d4967b8c979338cde8d3f97d53b1ce0",
+  "content_sha256": "c7644a56f3dcfe9dd82b01ff0577f7340a925d34b7ea7208029ea746e05d5373",
+  "id": "20260913T192730Z-LM-CORE-RIG-handoff-c7644a56f3dc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register exact one-shot higher-limit formal diagnostic from clean main."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T192723Z-codex-sol-a3672a84",
+    "status": "complete",
+    "summary": "Placed exact new higher-limit configuration folder and closed author handoff; old files,proofs and evidence unchanged; unrun preparation only.",
+    "validation": [
+      "Clean base f94a964d; exact4 new paths; all13 inherited source pins unchanged"
+    ]
+  },
+  "schema_version": 1
+}
