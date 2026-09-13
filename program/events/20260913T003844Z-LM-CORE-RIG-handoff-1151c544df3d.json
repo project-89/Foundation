@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T00:38:44.404890Z",
+  "branch": "codex/run-1719438a-20260913t001304z-10caa3fe",
+  "commit": "974d88f24c156e8e78e4140773e4f616b24567d3",
+  "content_sha256": "1151c544df3d73594895576945ecd65d7c9d9b6aea1c9881336a999faf9b623a",
+  "id": "20260913T003844Z-LM-CORE-RIG-handoff-1151c544df3d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fast-forward exact accepted custody descendant under main integrator lease."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T003827Z-codex-sol-ef71012a",
+    "status": "complete",
+    "summary": "Reconciled only accepted corrected-rig lineage into SH05 receipt custody per Decision5656fdfb; disjoint incoming paths, all SH05 evidence unchanged.",
+    "validation": [
+      "Verified empty path intersection and unchanged SH05 native/report/receipt paths."
+    ]
+  },
+  "schema_version": 1
+}
