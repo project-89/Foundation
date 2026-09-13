@@ -1,0 +1,7036 @@
+{
+  "credit": false,
+  "error": null,
+  "learning_executed": false,
+  "model": {
+    "elapsed_seconds": 11.351366083021276,
+    "parameters_after": "d010d402e879d3fb8fd1d3110c6f2798ff9af237d712967456abfae5490175df",
+    "parameters_before": "d010d402e879d3fb8fd1d3110c6f2798ff9af237d712967456abfae5490175df",
+    "rows": [
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: FALSE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -4.497504234313965,
+          -5.522842884063721
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: FALSE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -3.927342176437378,
+          -5.005577087402344
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: FALSE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -4.451023578643799,
+          -5.4521965980529785
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: FALSE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -4.054984092712402,
+          -5.079433441162109
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: FALSE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -4.1220831871032715,
+          -5.039426326751709
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: FALSE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -4.289754390716553,
+          -5.032197952270508
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: FALSE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -2.7709972858428955,
+          -3.862884044647217
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: FALSE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -2.4398722648620605,
+          -3.49326491355896
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: TRUE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -4.005381107330322,
+          -6.19135046005249
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: FALSE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -4.1370625495910645,
+          -5.575973033905029
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: TRUE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -3.6829326152801514,
+          -5.851625919342041
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: FALSE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -4.358767986297607,
+          -5.751114368438721
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: TRUE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -4.361579895019531,
+          -5.844886302947998
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: FALSE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -4.756783485412598,
+          -5.875974655151367
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: TRUE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -3.5168817043304443,
+          -5.739222049713135
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: FALSE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -2.947655439376831,
+          -4.538712024688721
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: UNKNOWN\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -5.510798454284668,
+          -6.490023136138916
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: FALSE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -4.323102951049805,
+          -5.420017719268799
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: UNKNOWN\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -4.723555088043213,
+          -5.942519187927246
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: FALSE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -4.06219482421875,
+          -5.160177230834961
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: UNKNOWN\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -4.303085803985596,
+          -5.415259838104248
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: FALSE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -4.3908491134643555,
+          -5.059031963348389
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: FALSE\nViolet: UNKNOWN\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -3.939152956008911,
+          -4.996316909790039
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: FALSE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -2.6630122661590576,
+          -3.8153250217437744
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: FALSE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -4.921826362609863,
+          -6.295238018035889
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: TRUE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -3.4715309143066406,
+          -5.665287971496582
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: FALSE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -4.6887125968933105,
+          -6.178515434265137
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: TRUE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -3.4333534240722656,
+          -5.506679534912109
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: FALSE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -4.919245719909668,
+          -6.135147571563721
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: TRUE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -4.4497528076171875,
+          -5.807070732116699
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: FALSE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -3.4165117740631104,
+          -5.097331523895264
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: TRUE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -2.974868059158325,
+          -5.148226737976074
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: TRUE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -3.4436914920806885,
+          -5.425447463989258
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: TRUE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -2.7368032932281494,
+          -4.722774505615234
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: TRUE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -3.989495277404785,
+          -5.746771335601807
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: TRUE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -3.47212815284729,
+          -5.143855094909668
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: TRUE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -4.423859119415283,
+          -5.766181945800781
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: TRUE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -4.296748161315918,
+          -5.4847846031188965
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: TRUE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -3.9055585861206055,
+          -5.872296333312988
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: TRUE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -2.8767969608306885,
+          -4.950235843658447
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: UNKNOWN\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -5.864777565002441,
+          -6.978219509124756
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: TRUE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -3.337958335876465,
+          -5.032526969909668
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: UNKNOWN\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -5.077903747558594,
+          -6.476320266723633
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: TRUE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -3.114269256591797,
+          -4.581245422363281
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: UNKNOWN\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -4.948167324066162,
+          -6.19307804107666
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: TRUE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -3.84905743598938,
+          -4.792850971221924
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: TRUE\nViolet: UNKNOWN\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -5.025384426116943,
+          -6.310988903045654
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: TRUE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -3.055419921875,
+          -4.728058815002441
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: FALSE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -4.971959590911865,
+          -6.026127338409424
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: UNKNOWN\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -5.035317897796631,
+          -6.039729595184326
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: FALSE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -4.418724536895752,
+          -5.620011329650879
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: UNKNOWN\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -4.296240329742432,
+          -5.502565383911133
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: FALSE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -4.437324523925781,
+          -5.27964973449707
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: UNKNOWN\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -4.465117454528809,
+          -5.3534722328186035
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: FALSE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "scores": [
+          -2.8667068481445312,
+          -4.204014301300049
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: FALSE\nAmber: UNKNOWN\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          426,
+          3206,
+          6493,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "scores": [
+          -3.5482654571533203,
+          -4.503866672515869
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: TRUE\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -4.200649738311768,
+          -5.6350579261779785
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: UNKNOWN\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -5.187643051147461,
+          -6.357284069061279
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: TRUE\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -3.4622995853424072,
+          -4.970430850982666
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: UNKNOWN\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -4.67878532409668,
+          -5.9802069664001465
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: TRUE\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -4.071611404418945,
+          -5.022266864776611
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: UNKNOWN\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -4.951907634735107,
+          -5.954376220703125
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: TRUE\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "scores": [
+          -3.9565253257751465,
+          -5.414676666259766
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: TRUE\nAmber: UNKNOWN\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          16595,
+          16049,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "scores": [
+          -4.430749893188477,
+          -5.709606170654297
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: UNKNOWN\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -5.010201454162598,
+          -6.002044677734375
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: UNKNOWN\nAre both Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -4.408789157867432,
+          -5.411048889160156
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: UNKNOWN\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -4.118491172790527,
+          -5.363367557525635
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: UNKNOWN\nIs at least one of Amber and Violet TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          418,
+          2124,
+          582,
+          282,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -3.8644092082977295,
+          -4.975248336791992
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: UNKNOWN\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -3.653475284576416,
+          -4.759347438812256
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: UNKNOWN\nIs it NOT the case that both Amber and Violet are TRUE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          4182,
+          357,
+          9695,
+          260,
+          1671,
+          338,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          359,
+          16595,
+          16049,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -3.845804214477539,
+          -4.702432632446289
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nAmber: UNKNOWN\nViolet: UNKNOWN\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 0,
+          "violet": null
+        },
+        "scores": [
+          -3.5018057823181152,
+          -4.705783843994141
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      },
+      {
+        "action": false,
+        "prompt": "Use the two facts below to answer the question. Answer TRUE or FALSE.\nViolet: UNKNOWN\nAmber: UNKNOWN\nAre both Amber and Violet FALSE?\nAnswer:",
+        "prompt_ids": [
+          9801,
+          260,
+          827,
+          5307,
+          2441,
+          288,
+          2988,
+          260,
+          1962,
+          30,
+          19842,
+          16595,
+          16049,
+          355,
+          426,
+          3206,
+          6493,
+          30,
+          198,
+          70,
+          13659,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          49,
+          2604,
+          42,
+          4954,
+          39834,
+          22837,
+          198,
+          9215,
+          1062,
+          2438,
+          593,
+          284,
+          717,
+          13659,
+          426,
+          3206,
+          6493,
+          47,
+          198,
+          21350,
+          42
+        ],
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 1,
+          "violet": null
+        },
+        "scores": [
+          -3.1898422241210938,
+          -4.2696309089660645
+        ],
+        "suffix_ids": [
+          [
+            426,
+            3206,
+            6493
+          ],
+          [
+            16595,
+            16049
+          ]
+        ]
+      }
+    ]
+  },
+  "resources": {
+    "checker_seconds_limit": 870,
+    "disk_floor_bytes": 21474836480,
+    "elapsed_seconds": 18.97286516695749,
+    "measurement": "sampled checker plus cooperative owned group; not a hard OS bound",
+    "outer_seconds_limit": 900,
+    "peak_observed_rss_bytes": 1206616064,
+    "rss_ceiling_bytes": 6442450944,
+    "stream_ceiling_bytes": 16777216,
+    "worker_stream_bytes": {
+      "stderr": 147,
+      "stdout": 46675
+    }
+  },
+  "rulers": {
+    "correct": {
+      "abstain": 0,
+      "constant_false": 16,
+      "constant_true": 16,
+      "copy_amber": 16,
+      "copy_violet": 16,
+      "exact_boolean_executor": 32,
+      "instruction_only_prior": 24,
+      "opposite": 0
+    },
+    "denominator": 32
+  },
+  "schema": "rr02-composition-instrument-v1",
+  "scientific_execution": false,
+  "source_lock_sha256": "8cb7cc2727e4827aa0773d22b3a095b5f37524e25b3d795350660dea4a2025b5",
+  "status": "vehicle_infeasible",
+  "summary": {
+    "both_unknown": {
+      "correct": 16,
+      "denominator": 32
+    },
+    "complement_pairs": {
+      "correct": 0,
+      "denominator": 16
+    },
+    "complete": {
+      "correct": 16,
+      "denominator": 32,
+      "strata": [
+        {
+          "correct": 3,
+          "denominator": 4,
+          "operation": "both",
+          "order": 0
+        },
+        {
+          "correct": 3,
+          "denominator": 4,
+          "operation": "both",
+          "order": 1
+        },
+        {
+          "correct": 1,
+          "denominator": 4,
+          "operation": "either",
+          "order": 0
+        },
+        {
+          "correct": 1,
+          "denominator": 4,
+          "operation": "either",
+          "order": 1
+        },
+        {
+          "correct": 1,
+          "denominator": 4,
+          "operation": "not_both",
+          "order": 0
+        },
+        {
+          "correct": 1,
+          "denominator": 4,
+          "operation": "not_both",
+          "order": 1
+        },
+        {
+          "correct": 3,
+          "denominator": 4,
+          "operation": "neither",
+          "order": 0
+        },
+        {
+          "correct": 3,
+          "denominator": 4,
+          "operation": "neither",
+          "order": 1
+        }
+      ]
+    },
+    "order_pairs": {
+      "consistent": 16,
+      "denominator": 16
+    },
+    "partial_rows": [
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": null
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": null
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "correct": false,
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "compatible_world": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "correct": true,
+        "query": {
+          "amber": null,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "truth": false
+      }
+    ],
+    "partial_unknown": {
+      "compatible_world_ceiling": 48,
+      "correct": 32,
+      "denominator": 64
+    },
+    "rulers": {
+      "correct": {
+        "abstain": 0,
+        "constant_false": 16,
+        "constant_true": 16,
+        "copy_amber": 16,
+        "copy_violet": 16,
+        "exact_boolean_executor": 32,
+        "instruction_only_prior": 24,
+        "opposite": 0
+      },
+      "denominator": 32
+    },
+    "scored_rows": [
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": false,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": false,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": false
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": false
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 0,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "both",
+          "order": 1,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 0,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": false,
+        "correct": false,
+        "query": {
+          "amber": true,
+          "operation": "either",
+          "order": 1,
+          "violet": true
+        },
+        "truth": true
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 0,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "not_both",
+          "order": 1,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 0,
+          "violet": true
+        },
+        "truth": false
+      },
+      {
+        "action": false,
+        "both_unknown_action": false,
+        "both_unknown_correct": true,
+        "correct": true,
+        "query": {
+          "amber": true,
+          "operation": "neither",
+          "order": 1,
+          "violet": true
+        },
+        "truth": false
+      }
+    ],
+    "status": "vehicle_infeasible",
+    "strong_symbolic_bypass": {
+      "correct": 32,
+      "denominator": 32
+    }
+  },
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 13,
+    "skipped": 0
+  }
+}
