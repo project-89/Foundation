@@ -10,9 +10,13 @@ Preserve original Work `lmw2-c66381988ba54ce0a288c13d1fd34cdd`, Spec
 immutable manifest. It is operationally withdrawn before any execution,
 Candidate, unit test, model load or result. No experimental attempt was spent.
 
-`dispatch_manifest.json` differs from the original `manifest.json` in exactly
-one field: scheduling.resource_class is `experiment_heavy`, the existing
-single-lane capacity used by the preceding actual transformer experiment.
+The first corrected-manifest dry-run additionally refused reuse of the display
+ID reserved by the withdrawn Work. That dry-run published no WorkSpec and ran
+nothing. `dispatch_manifest.json` therefore differs from the original
+`manifest.json` in exactly two metadata fields: scheduling.resource_class is
+`experiment_heavy`, the existing single-lane capacity used by the preceding
+actual transformer experiment; display_id adds the `DISPATCH` suffix so the
+preserved original registration retains its unique display identity.
 No class limits or concurrency policy change. This produces a new immutable
 manifest identity solely to correct admission metadata; it does not reset
 an executed attempt, scientific failure or review budget.
@@ -23,4 +27,4 @@ resource ceilings, controls and claim ceiling are unchanged. There is still
 only one authorized model invocation across this registration pair. The old
 Work must remain withdrawn and must never execute. No full learning run is
 authorized by either manifest. Later review must preserve this refusal and
-verify the one-field equality before interpreting the saved instrument.
+verify this exact two-field delta before interpreting the saved instrument.
