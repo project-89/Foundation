@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-13T18:41:32.577288Z",
+  "branch": "main",
+  "commit": "563cee7ee5d813175698d9205632908fb915ba2c",
+  "content_sha256": "e378ec64cff9620f3b188c96e39da27cdb8449a6369691db2389a4da2ee16e80",
+  "id": "20260913T184132Z-LM-CORE-RIG-handoff-e378ec64cff9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register and run the single approved formal pass once."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260913T184124Z-codex-sol-423d1a4b",
+    "status": "complete",
+    "summary": "Placed only exact formal manifest and closed author handoff; accepted runtime and theorem source unchanged.",
+    "validation": [
+      "Clean main d42b0e29; exact2-path incoming delta; no tests or Lean"
+    ]
+  },
+  "schema_version": 1
+}
