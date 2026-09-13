@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T21:56:04.563108Z",
+  "branch": "codex/rr02-composition-instrument-20260913",
+  "commit": "0c062a97c5e30a2959a30a0cd6245e5a5bbb0f83",
+  "content_sha256": "4af82e32ca1a1e0774fe9e040aece860a1b1a4f747dc4103abe42d5d9c6d1eff",
+  "id": "20260913T215604Z-LM-CORE-RIG-handoff-4af82e32ca1a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place only new versioned source and closed author custody on clean main for registration of the single bounded engineering instrument; then independent actual-source/results SOFTWARE review and distinct Decision. No full RR02 science."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T214652Z-codex-retention-sensitivity-v12-author-5cbeffaf",
+    "status": "complete",
+    "summary": "Prepared RR02 composition-instrument source after frozen PLAN d5cba284, with read-only independent scope review and retained limits. Exact 72-query model census, 32/32 readiness, 13 non-model tests, fixed local checkpoint, no tuning, strong Boolean bypass and complete negative preservation. No model, fixtures, scientific run or Lean executed; source remains unqualified.",
+    "validation": [
+      "AST parsed six Python files without execution; checked diff whitespace and all15source pins; frozen PLAN precedes implementation. Existing proof/model/learner/helper source unchanged."
+    ]
+  },
+  "schema_version": 1
+}
