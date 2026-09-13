@@ -1,0 +1,101 @@
+{
+  "causal_inputs": [
+    "57d37b2cee5972036ad42af562e34becf24f06dbffc035a642030b225a2ff47e",
+    "ce8c511678c2d0d47a0be8af442df5da07a72330a85748212217f48570fcf334",
+    "e673a2cfff6143f8ee9e3160d87c05702d3fbd732a5e080f2d0946e27fb539c7"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "e673a2cfff6143f8ee9e3160d87c05702d3fbd732a5e080f2d0946e27fb539c7",
+      "reason": "Authorize only these three paths under `experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/`: existing `process_control.py`, existing `test_runtime.py`, and new additive `CORRECTION.md`.\n\nIn `process_control.py`, change UID-column parsing only as necessary to accept decimal signed/unsigned 32-bit representations in the inclusive range `[-2147483648, 4294967295]` and canonicalize valid UIDs to unsigned 32-bit identities before ownership comparison (for example `uid & 0xffffffff` after range checking). Keep PID/PGID/RSS strict and preserve every census row, process state, duplicate/missing-self/malformed inventory rejection and UID ownership validation before signals. Never take absolute UID values, drop negative/foreign UID rows, widen to unbounded integers, ignore a failed census, or reinterpret EPERM as absence. A more informative malformed-row diagnostic is permitted only at this parser boundary; no supervisor scheduling, signal, quiescence, resource or error-handling change is authorized.\n\nIn `test_runtime.py`, retain all 41 existing test methods, their substantive assertions and six real-child fixtures unchanged. Add exactly two targeted regression methods, using subcases if needed: valid signed/unsigned identity normalization including `-2`, its equivalent unsigned representation and valid boundaries; and rejection of malformed/out-of-range UIDs with preservation of foreign-UID group refusal/no signaling. They may also assert that negative PID/PGID/RSS remain rejected. The intended complete corrected suite is 43 tests with the same six real children; no selective parser-only qualification.\n\n`CORRECTION.md` must truthfully identify this failed generation, exact Review/Decision, unsaved-row limitation, the bounded representation-only change, new exact source hashes and unchanged controls. Keep `PLAN.md`, `engineering_manifest.json`, `cache.py`, `cache_manifest.json`, `formal_check.py`, every old RR01/SH06 source/evidence file, theorem statement/proof, donor cohort, artifact inventory and resource constants byte-identical. No actual donor restore or compiler/model/scientific operation is authorized during source preparation or this engineering recheck.\n\nUse the existing native correction edge: predecessor Spec `e673a2cfff6143f8ee9e3160d87c05702d3fbd732a5e080f2d0946e27fb539c7`, authorized successor generation 1. Publish exactly one new WorkSpec for this same Work ID, display ID, question, command ID, dependencies, roles, safe environment, scope and substantive controls. Set `generation:1`, `predecessor_work_spec_sha256` to that exact g0 Spec and `authorizing_decision_sha256` to this actual published Decision. Freeze the actual two corrected source hashes plus additive correction-document hash in the prospective exact command, preserving all other command pins and the sole complete `test_runtime.main()` invocation. Only necessary new author/prepublication identities, generation-specific receipt binding and the expressly narrowed ceiling may differ. Keep the original concise manifest as history: do not re-register a new generation-0 Work, replace the old manifest, reset reviews or infer permission from generic defaults.\n\nAuthorize one corrected engineering invocation with outer timeout at most **146 seconds**, the same 16 MiB per stream and 20 GiB free-disk floor. Conservatively, `33.524167 + 146 = 179.524167` seconds fits the original 180-second aggregate command allowance. Administrative authoring/review/custody waits are not executed command time and no new civil-time deadline is invented. The existing logical command may use the native explicit recheck option only after this correction authority and generation-1 Spec/source are committed on clean main; this is not standing retry permission. Preserve the `.g0` focused receipt and use native `.g1.<new-spec>` naming. Exactly one final independent SOFTWARE recheck and distinct generation-1 terminal Decision remain. No further correction, additional test/review cycle or automatic retry is granted.\n\nThe separately user-approved formal pass remains unspent but is not launched or accepted here. It still requires accepted engineering followed by its own exact formal registration and dependency bindings. PLAN's 1830-second broker proposal is excluded. The future prospective caller may freeze the existing `Budget(seconds=1770)` configuration within an outer 1800-second whole-command ceiling, reserving cleanup inside it. The unchanged wrapper's literal `seconds_limit:1800` diagnostic must be disclosed as nominal, not the effective 1770-second setting. This Decision does not edit that wrapper or grant extra formal attempts.\n\n## Failure custody and prospective unverified placement\n\nNative integration commit/tree are null and generation-0 claim `rr01-cache-runtime-repair-engineering` is denied. A separately leased integrator may verify main remains clean at `298e53f304c7607fba74e4322513e8fc5cbb069d` and fast-forward only the exact failure-custody descendant of reviewed `c5a228361eed1f8a20edb7728145a58261d6b846`, tree `6da0d30629ea82390126f21be0f95dee25c1a558`, plus this committed report/native Decision and closed adjudicator handoff. This preserves failed evidence; it does not qualify or relabel already-present unverified source.\n\nThen, under separate narrow author/integrator leases, the exact three-path correction described above may be statically authored and committed, bound by the authorized generation-1 Spec, and prospectively placed on a clean-main descendant with only that unverified correction, the same-Work generation-1 native Spec and necessary author/integrator handoffs. Verify the exact scope before protected fast-forward. This ordinary correction-source/authority placement is permitted without another receipt-only activation Work or Decision, but is not source acceptance. No execution occurs before its native prospective prerequisites. Keep every original source blob, failed receipt/stream, Candidate/Review/Decision and ancestry immutable. No whole-author branch, unrelated delta, arbitrary merge, native-object cherry-pick, squash/rebase or evidence deletion is authorized. Unexpected main advancement or overlap requires scope verification before placement. I do not move main or edit correction source.\n\n## Credit and exclusions\n\nDeny current engineering qualification; authorize only the specified three-path same-Work generation-1 correction, one at-most-146-second complete engineering recheck, one remaining SOFTWARE review and distinct terminal Decision, with the exact failure/prospective unverified custody placement above. No successful fixture, restored-cache, process-containment, theorem, formal, scientific, registry, hypothesis-state, architecture, rung or RR02 credit is awarded. No cache/cohort substitution, proof change, model/census rerun or rescore, threshold/seed/control change, authority-kernel/fence/recovery change, new-Work budget reset or further repair/retry is permitted by this Decision."
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "rr01-cache-runtime-repair-engineering",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+          "experiments/lm_core/research_manifests/lmw2-b7f7d592ec7f071aeb092b9ae708c777.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+          "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+          "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+          "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+          "program/living_mind/work_objects/lmw2-d471bd55eb201641491f8d6daaaa21a8"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1"
+        ]
+      },
+      "statement": "Deny current engineering qualification; authorize only the specified three-path same-Work generation-1 correction, one at-most-146-second complete engineering recheck, one remaining SOFTWARE review and distinct terminal Decision, with the exact failure/prospective unverified custody placement above. No successful fixture, restored-cache, process-containment, theorem, formal, scientific, registry, hypothesis-state, architecture, rung or RR02 credit is awarded. No cache/cohort substitution, proof change, model/census rerun or rescore, threshold/seed/control change, authority-kernel/fence/recovery change, new-Work budget reset or further repair/retry is permitted by this Decision."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "2b797c0d2a58cfc855fa4f97fd434d504afe48f2a2577dec0a8277e60e8746e3",
+    "role": "decision_maker",
+    "session_id": "20260913T175830Z-fresh-lm-core-evidence-adjudicator-769a346b"
+  },
+  "display_id": "RR01_CACHE_RUNTIME_REPAIR_QUALIFICATION_V1",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260913T174908Z-codex-retention-sensitivity-v12-author-3cef6160",
+      "20260913T175211Z-codex-retention-builder-v1-4-1ad34e39",
+      "20260913T175452Z-fresh-lm-core-software-referee-fbccad6a"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+      "experiments/lm_core/research_manifests/lmw2-b7f7d592ec7f071aeb092b9ae708c777.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+      "program/living_mind/work_objects/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+      "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "program/living_mind/work_objects/lmw2-d471bd55eb201641491f8d6daaaa21a8"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1"
+    ]
+  },
+  "object_sha256": "136798b2a9c5ea7e03901d9f97d8b40cd30a6f8c5d6d9e155d2fb1518ca79be4",
+  "object_type": "decision",
+  "prepublication_commit": "6822d0e717dd2ac739aa8a76eb4dd387eb333226",
+  "prepublication_tree": "0e8dc8889e6e80fba72e6a53dbdc1064b282677d",
+  "report": {
+    "bytes": 11899,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7f7d592ec7f071aeb092b9ae708c777/RR01_CACHE_RUNTIME_G0_CORRECTION_DECISION_2026-09-13.md",
+    "sha256": "2b797c0d2a58cfc855fa4f97fd434d504afe48f2a2577dec0a8277e60e8746e3"
+  },
+  "review_sha256s": [
+    "ce8c511678c2d0d47a0be8af442df5da07a72330a85748212217f48570fcf334"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-b7f7d592ec7f071aeb092b9ae708c777",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e673a2cfff6143f8ee9e3160d87c05702d3fbd732a5e080f2d0946e27fb539c7"
+}
