@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T00:06:09.245251Z",
+  "branch": "codex/sh06-full-run-20260912",
+  "commit": "67bd136bd7a693f1f716dc6e2d0eeea750fc8818",
+  "content_sha256": "20e0959c6589648f0f4d9ed25952f93a6b47cfb3a5118f6a9b84220e65e21b91",
+  "id": "20260913T000609Z-LM-CORE-RIG-handoff-20e0959c6589",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register and execute unchanged full engineering qualification once within original00:38:26Z deadline."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T000247Z-codex-retention-sensitivity-v12-author-b755ad4a",
+    "status": "complete",
+    "summary": "Frozen exact authorized auditor postimage and sole corrected engineering manifest; no tests or provisioning run here.",
+    "validation": [
+      "Postimage14028bytes SHA b128e76ff2686e5a85db5a32d6c9c51add86b119e4f3f959fe24df5b297a9ecd; donor7c1e8801; manifest67bd136b. Pre-registration indentation corrected to exact authorized bytes, no execution of intermediate source."
+    ]
+  },
+  "schema_version": 1
+}
