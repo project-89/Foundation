@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T22:00:38.944694Z",
+  "branch": "codex/rr02-composition-instrument-20260913",
+  "commit": "24e517d662af27e7ced154c8017e606fdb1d50bc",
+  "content_sha256": "6ce4cf20053a3caef9020fa13c281c6c3aff2b4fc49b249a362348ee95e41f51",
+  "id": "20260913T220038Z-LM-CORE-RIG-handoff-6ce4cf20053a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "After original Work withdrawal is confirmed, place exact metadata correction for prospective registration. No duplicate execution, policy change or model tuning."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T220007Z-codex-retention-sensitivity-v12-author-c316c719",
+    "status": "complete",
+    "summary": "Preserved unexecuted unknown_capacity_class refusal and original RR02 registration; added prospective dispatch manifest differing only in resource class experiment to existing experiment_heavy lane. Source lock, command, model/prompt/census/threshold and one inference budget unchanged.",
+    "validation": [
+      "Static comparison restricts manifest delta to scheduling.resource_class; no tests or model invoked; correction note binds original Work and Spec."
+    ]
+  },
+  "schema_version": 1
+}
