@@ -1,0 +1,123 @@
+{
+  "causal_inputs": [
+    "206c11a78c5d0a8a5b340190d2958b8154cfd7fc400b91d80591ccfc71de7173",
+    "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5",
+    "a3fa9ce848b8dc063ddff050c12c462612743bf884bb7f1c7a9f404df5f71ae8"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr01-reliable-readout-development-qualification",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/hypotheses/LMHYP-0042.json",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+          "experiments/lm_core/research_manifests/lmw2-a00b760f290702cf0fc1a46b2ae14d21.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py",
+          "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+          "program/living_mind/work_objects/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+          "program/living_mind/work_objects/lmw2-1b9640b533bbea6f86a7cb16a5259325",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+          "experiments/lm_core/results/reliable_readout_v1/development.json",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py"
+        ]
+      },
+      "statement": "Grant only claim `rr01-reliable-readout-development-qualification` at engineering rung 0: the exact eight Candidate postimages, the one complete saved development corpus and its generation-1 focused receipt, with all negative controls, costs, saturation, finite-law and unverified-formal limitations in this report. The eight paths are `experiments/lm_core/hypotheses/LMHYP-0043.json` and `experiments/lm_core/substrate_hybrid/reliable_readout_v1/{PLAN.md,README.md,Reliability.lean,benchmark.py,formal_check.py,mechanism.py,test_mechanism.py}`. No other donor/author source, including its engineering manifest or unrelated events, is admitted by source ancestry alone.\n\nBind exactly WorkSpec `5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5`, Candidate `206c11a78c5d0a8a5b340190d2958b8154cfd7fc400b91d80591ccfc71de7173`, SOFTWARE Review `a3fa9ce848b8dc063ddff050c12c462612743bf884bb7f1c7a9f404df5f71ae8` and reviewed integration commit `f47a6b5a512a86fd466ba2ab0036e532529a57dc`, tree `be20cb62d098c39f316155b5aa94df9bb3e1ded0`. A separately leased integrator may verify canonical main remains clean at `3f1ce5e786997c59ce1c2f3245030e4ff44cb426` and fast-forward only this accepted descendant plus the necessary committed Decision/report and producer/reviewer/adjudicator closed-handoff ancestry. I inspected the exact incoming delta: eight sources, one development corpus, focused receipt, native Candidate/Review and ordinary custody. All prior failed evidence and generation-1 authorization already on main remain untouched. No whole-author merge, source substitution, cherry-pick of native objects, rewrite, squash/rebase or unrelated delta is authorized; unexpected main/content overlap requires scope verification before placement.\n\nCOMPLETE closes this engineering qualification and its exhausted correction/review budget only. It grants no further correction, repeat census, tuning, seed/threshold/metric/control change, model/Lean run, scientific publication or launch, hypothesis-state synthesis, protocol/authority-kernel/fence/recovery alteration, architecture/rung promotion or RR02 execution. Focused formal verification and any compositional transformer successor still require their own prospective substantive authorization and independent review; this Decision is not that authority. No additional receipt-only activation Work is needed to place the exact accepted engineering bytes and custody granted here."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "5026ca1613167f21c43bc9d45652d5a26e9c4f8d0dadbf1f77e9be149f6fbc28",
+    "role": "decision_maker",
+    "session_id": "20260913T041821Z-fresh-lm-core-evidence-adjudicator-15356fd7"
+  },
+  "display_id": "RR01_RELIABLE_READOUT_QUALIFICATION_AND_PLACEMENT_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260913T040127Z-codex-retention-sensitivity-v12-author-cb864d12",
+      "20260913T040534Z-codex-retention-builder-v1-4-eb3ec730",
+      "20260913T041425Z-fresh-lm-core-software-referee-eacfab64"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "f47a6b5a512a86fd466ba2ab0036e532529a57dc",
+  "integration_tree": "be20cb62d098c39f316155b5aa94df9bb3e1ded0",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0042.json",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "experiments/lm_core/research_manifests/lmw2-a00b760f290702cf0fc1a46b2ae14d21.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "program/living_mind/work_objects/lmw2-0507d0c1f3522cd78a2e28b6f964bd7a",
+      "program/living_mind/work_objects/lmw2-1b9640b533bbea6f86a7cb16a5259325",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "experiments/lm_core/results/reliable_readout_v1/development.json",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/benchmark.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/test_mechanism.py"
+    ]
+  },
+  "object_sha256": "3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7",
+  "object_type": "decision",
+  "prepublication_commit": "e560e62eb1d4f556a7452f30f91cc0ccf2b252bd",
+  "prepublication_tree": "2021f08123bd8df71630713346b6605747ca8c07",
+  "report": {
+    "bytes": 12160,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a00b760f290702cf0fc1a46b2ae14d21/RR01_CORRECTED_ENGINEERING_DECISION_2026-09-13.md",
+    "sha256": "5026ca1613167f21c43bc9d45652d5a26e9c4f8d0dadbf1f77e9be149f6fbc28"
+  },
+  "review_sha256s": [
+    "a3fa9ce848b8dc063ddff050c12c462612743bf884bb7f1c7a9f404df5f71ae8"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5"
+}
