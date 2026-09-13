@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T00:10:00.087438Z",
+  "branch": "codex/sh06-full-run-20260912",
+  "commit": "81956859603be32174bf08103502f60e0bebd8dc",
+  "content_sha256": "dd6d189e5710a098ceee4c0803a1b2d1e2892c31f887947786ccb3a8e37cbef7",
+  "id": "20260913T001000Z-LM-CORE-RIG-handoff-dd6d189e5710",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "One native read-only archival authentication then independent SOFTWARE Review and Decision."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T000654Z-codex-retention-sensitivity-v12-author-77281c1f",
+    "status": "complete",
+    "summary": "Frozen SH05 historical-reference manifest with accepted SH04 exact dependency and retained Git review blob.",
+    "validation": [
+      "Manifest81956859; original32call failed history preserved, no compiler/model/scientific execution."
+    ]
+  },
+  "schema_version": 1
+}
