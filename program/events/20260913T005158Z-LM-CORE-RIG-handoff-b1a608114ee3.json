@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T00:51:58.438896Z",
+  "branch": "codex/register-a5259325-ac9fa9e8",
+  "commit": "2433afd1757e4d76c3f6f3e59f4c283959f7ee2a",
+  "content_sha256": "b1a608114ee317905c9fe318140e2a25ef2b8b289799ead29901fb2d8ced4cac",
+  "id": "20260913T005158Z-LM-CORE-RIG-handoff-b1a608114ee3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-1b9640b533bbea6f86a7cb16a5259325"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T005150Z-codex-retention-sensitivity-v12-author-8c46850e",
+    "status": "complete",
+    "summary": "Registered bounded research manifest SH06_FROZEN_TRANSFORMER_FULL_FINITE_RUN_V1 (lmw2-1b9640b533bbea6f86a7cb16a5259325).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
