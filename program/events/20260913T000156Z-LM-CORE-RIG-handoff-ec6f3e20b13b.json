@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-13T00:01:56.492757Z",
+  "branch": "codex/run-0f25a1c4-20260912t234326z-3a48bd24",
+  "commit": "d452e105e7eaf76d465197aac9a1dd9d035364eb",
+  "content_sha256": "ec6f3e20b13b22a04137d83a16e7228a8ee22d2a2cf94fb614f1174608a95838",
+  "id": "20260913T000156Z-LM-CORE-RIG-handoff-ec6f3e20b13b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Root must read exact Decision before one-line author correction; preserve failure read bindings and enforce remaining-time native execution. A separate accepting Review and Decision remain required for corrected placement."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260912T235921Z-fresh-lm-core-evidence-adjudicator-688ce29e",
+    "status": "complete",
+    "summary": "Published native BLOCKED/deny Decision30bb6fffba09dccaa4237adf07982e548c4c9f81845042d44b5de318d7f75cac preserving the failed full-rig Candidate and SOFTWARE FATAL. Null integration; no source acceptance. Only one separately registered prospective close-to-closed correction qualification plus first conditional provisioning permitted, absolute end2026-09-13T00:38:26Z. No generation authority or budget reset, tests/source otherwise unchanged, no scientific launch.",
+    "validation": [
+      "Native closure PASS with BLOCKED stage and fatal_review:software retained; raw failure and exact source/report identities authenticated; no new execution."
+    ]
+  },
+  "schema_version": 1
+}
