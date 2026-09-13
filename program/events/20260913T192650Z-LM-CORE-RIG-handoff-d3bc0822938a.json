@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-13T19:26:50.095954Z",
+  "branch": "codex/rr01-cache-runtime-repair-20260913",
+  "commit": "33b808d8c8b4f4a2a0d6f316bb5834e4935c6f3e",
+  "content_sha256": "d3bc0822938a348c58f74b0e41c3c93dfa0a2c8dd278711aa5c0a6d7e8a0dc77",
+  "id": "20260913T192650Z-LM-CORE-RIG-handoff-d3bc0822938a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place exact new-folder preparation, register one formal Work and execute once; independent review and distinct terminal Decision."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260913T192306Z-codex-retention-sensitivity-v12-author-1262c9cd",
+    "status": "complete",
+    "summary": "Prepared one newly user-approved8GiB Lean/12GiB sampledRSS diagnostic;15 source pins,identical proof/audit input; all historical files unchanged; no execution.",
+    "validation": [
+      "JSON/AST parse,15 source fingerprints,identical8307-byte audit SHA9498c27f,git diff --check; no Lean/fixtures/cache operations"
+    ]
+  },
+  "schema_version": 1
+}
