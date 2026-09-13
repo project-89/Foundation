@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,json,stat,subprocess\nfrom pathlib import Path\nroot=Path('.').resolve()\ngit=lambda *x:subprocess.check_output(['git',*x])\nassert not git('status','--porcelain').strip()\na='docs/EP_RUNTIME_BRIDGE_SH05_CONTINUAL_MEMORY_2026-09-09/'\ns='Foundation/Rung0_Substrate/'\npins={s+\"RepeatedAssociationAdmission.lean\":\"5f30919e1b3d4f21f7634cc55e5f098590120a1dd9db10be3ca4c45c60538a47\",s+\"NoisyOscillatorCueReadout.lean\":\"13313484552926d840df2cae37e1dd9adeb68da49ff7bd93e1d0783cdee872e9\",s+\"ContinualAssociationLineage.lean\":\"5166e484d8b14701658453add428c0ffcca98c3e3065cfd93537ed2527628ea0\",s+\"ContinualAssociationControls.lean\":\"5edec7579a03f65148fb6fad3370338f5a51ad7ecbf195c09e794f54472fc47c\",a+\"attempt/call-004/result.json\":\"d41d3929f64dd83f1bc83c0eaca5933b548a1c734caada71c5a48e813a24e2ef\",a+\"attempt/call-004/raw.log\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",a+\"attempt/call-007/result.json\":\"396e85fd3bca43ef5c05d1cea45daec3db8cd4aa8cae2d9129b8de159ada67b8\",a+\"attempt/call-007/raw.log\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",a+\"attempt/call-011/result.json\":\"f63de8c41565572140aca293aa88ac44e684ededf5f274ded7562cdc97d95219\",a+\"attempt/call-011/raw.log\":\"d3a50f7e437cc3ab836e9773b4ffda49b8fd9ad57f90a2c8a050c4bc3eb95529\",a+\"attempt/call-031/result.json\":\"856863f97b3b1f622dc94481f080644a8a9ee3208f85424a65b9d9fc9ef1bac2\",a+\"attempt/call-031/raw.log\":\"94bd708d7edd3bfdfa4544e619c42a1d6d04cc90a2ea16118c1699e443546e67\",a+\"attempt/call-032/result.json\":\"31bf4b5fb6a6c404cf0347ec5d3cf104ed320efacb3d7cb317982c7fb0563cad\",a+\"attempt/call-032/raw.log\":\"607d9653c349cc7dca6dd1a680215459a168a14bdc960045288d84564eaea86f\",a+\"SOURCE_REVIEW.md\":\"eb74a044844f42e3b5b966089115112e9c477aa50faf6b77ccdb139cada640b5\"}\nrows=[]\nfor name,expected in sorted(pins.items()):\n p=root/name;i=p.lstat();raw=p.read_bytes();h=hashlib.sha256(raw).hexdigest()\n assert stat.S_ISREG(i.st_mode) and i.st_nlink==1 and not p.is_symlink() and h==expected and git('show','HEAD:'+name)==raw,name\n rows.append({'path':name,'sha256':h,'bytes':len(raw),'git_ref':'HEAD'})\nsources={\"admission\":\"5f30919e1b3d4f21f7634cc55e5f098590120a1dd9db10be3ca4c45c60538a47\",\"cue\":\"13313484552926d840df2cae37e1dd9adeb68da49ff7bd93e1d0783cdee872e9\",\"lineage\":\"5166e484d8b14701658453add428c0ffcca98c3e3065cfd93537ed2527628ea0\",\"controls\":\"5edec7579a03f65148fb6fad3370338f5a51ad7ecbf195c09e794f54472fc47c\"}\nfor call,owner in [('004','admission'),('007','cue'),('011','lineage'),('031','controls'),('032',None)]:\n p=root/a/'attempt'/('call-'+call);v=json.loads((p/'result.json').read_text())\n assert type(v['exit_code']) is int and v['exit_code']==0 and v['stop_reason'] is None and v['owner']==owner\n assert v['mode']==('audit' if owner is None else 'build')\n assert (v['sources']==sources if owner is None else v['sources'][owner]==sources[owner])\n assert v['log_sha256']==hashlib.sha256((p/'raw.log').read_bytes()).hexdigest() and v['started_unix']<v['ended_unix']\nref='5931349abf20ca17228524ef69bad4d543230d7b';name='docs/referee_transcripts/SUBSTRATE_HYBRID_SH05_INTEGRATION_2026-09-09.md'\nraw=git('show',ref+':'+name);h=hashlib.sha256(raw).hexdigest()\nassert h=='69cf97697cdb1808137194cec4f74f5d8b0ac8f33123afb0a5dcadbbf7cc6f16'\nrows.append({'path':name,'git_ref':ref,'sha256':h,'bytes':len(raw)})\nassert subprocess.run(['git','merge-base','--is-ancestor','4f35598782a9d91ab7cc6c374d45631b6955b3a1','HEAD']).returncode==0\nprint(json.dumps({'schema':'sh05-historical-formal-binding-v1','credit':False,'stage':'SH-05','new_compiler_execution':False,'scientific_run':False,'status':'archived_evidence_authenticated_unadjudicated','theorem':'Foundation.Rung0.ContinualAssociationControls.sh05_same_learner_finite_contract','files':rows},sort_keys=True,separators=(',',':')))\n"
+  ],
+  "authority_commit": "26ea35336aeca2debfda066a97726e69853b1a1e",
+  "authority_tree": "3831ac5985671e11af7fc16acd3bbb2020101618",
+  "command_id": "AUTHENTICATE_SH05_HISTORICAL_FORMAL_EVIDENCE_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "89f05e944c2d33a88a21afa3742d037463de4b606c94ee201ab59dc1fe47a2c6",
+    "role": "producer",
+    "session_id": "20260913T001307Z-codex-retention-builder-v1-4-b190d22e"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 3411,
+    "sha256": "09fd366759a8074e025f3b25eaeac3d62305b5dd44c1c2c4108898a60393fd06"
+  },
+  "work_id": "lmw2-b51457655c79f9d4a252cbfb1719438a",
+  "work_spec_sha256": "d630014f354f02d2fc5e3be4bb893bb0297468cd72835dcfdc07c8666c14e8c4"
+}
