@@ -1,0 +1,111 @@
+{
+  "causal_inputs": [
+    "3c17ab9fcbb5c5e86f676f34486ee21b6fea7d18ce6117bc83dce4a971c9e905",
+    "612d73d3864d5d78546a463a9c522a2bd57dda40578c3dba198aa5221279418d",
+    "985182899c01498c4d46c9114016e2148a528585131211ffc732e2253a13edb3"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr01-conditional-readout-reliability-formal",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "Foundation",
+          "Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean",
+          "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+          "Foundation/Rung0_Substrate/RepeatedAssociationAdmission.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+          "experiments/lm_core/research_manifests/lmw2-5548f4d9331feeddb5b125c76a47ad6d.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+          "lake-manifest.json",
+          "lakefile.lean",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/rr01_conditional_reliability_v1",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+          "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py"
+        ]
+      },
+      "statement": "Deny claim `rr01-conditional-readout-reliability-formal` for generation 1. Native integration commit/tree are null because no accepting formal identity exists. BLOCKED terminates this attempted formal qualification without theorem, complete-axiom-audit, registry, hypothesis-state, scientific, transformer, architecture or rung credit. There are no correction or supersession edges and no further attempt, profiling, budget/resource expansion, source/checker repair, new-Work budget reset, Lean/model/census execution or RR02 launch authority. Any future resource-aware proof repair requires explicit new user authority and a prospectively defined scope; this Decision does not supply either.\n\nA separately leased integrator may verify canonical main remains clean at `a4b38de516ea26f7d25ab64f87c58f8d9f0b83c4` and fast-forward only this exact **failure-custody** descendant: reviewed `795650ed49013ba08e221005e6fc70604f92fd7d`, tree `85d8bdfd15cfed76562c2bb4cb183a7e93b4e71e`, plus this committed Decision/report and necessary producer/reviewer/adjudicator closed handoffs. I inspected the incoming delta: generation-1 failed focused receipt, native Candidate/Review, report and ordinary handoffs only. This limited placement permission preserves the failure on main; it does not accept, remove, repair or relabel the existing unverified proof source. Keep original raw streams, stop request, receipt identities and both histories unchanged. No source change, whole-author branch, unrelated delta, native-object cherry-pick, rewrite, squash/rebase, arbitrary merge or evidence deletion is authorized. Unexpected main advancement/content overlap requires scope verification before placement. No main movement was performed by this adjudicator."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "2a957f4302b6b569406872023e73d566abd958b46b391ba3c7bc4505dcfbd1c6",
+    "role": "decision_maker",
+    "session_id": "20260913T050700Z-fresh-lm-core-evidence-adjudicator-3969bb02"
+  },
+  "display_id": "RR01_CONDITIONAL_READOUT_RELIABILITY_FORMAL_V1",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260913T045208Z-codex-retention-sensitivity-v12-author-b351e20f",
+      "20260913T045604Z-codex-retention-builder-v1-4-a0b134a4",
+      "20260913T050340Z-fresh-lm-core-software-referee-fdbdba8d"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation",
+      "Foundation/Rung0_Substrate/BoundedLocalAssociationLearning.lean",
+      "Foundation/Rung0_Substrate/ExecutableAssociationKernel.lean",
+      "Foundation/Rung0_Substrate/RepeatedAssociationAdmission.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+      "experiments/lm_core/research_manifests/lmw2-5548f4d9331feeddb5b125c76a47ad6d.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py",
+      "lake-manifest.json",
+      "lakefile.lean",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-a00b760f290702cf0fc1a46b2ae14d21"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/rr01_conditional_reliability_v1",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/Reliability.lean",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/formal_check.py"
+    ]
+  },
+  "object_sha256": "ee8a2f2a71399de22cfb7a68e93645a8e2236afb00ace7552c41f297620ca65e",
+  "object_type": "decision",
+  "prepublication_commit": "310c992f520bf4b45a78f7e93c143093a16c7497",
+  "prepublication_tree": "1eb2ca973ff51818658a895e9c5b0c77023a3118",
+  "report": {
+    "bytes": 9243,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5548f4d9331feeddb5b125c76a47ad6d/RR01_FORMAL_TERMINAL_BLOCKED_DECISION_2026-09-13.md",
+    "sha256": "2a957f4302b6b569406872023e73d566abd958b46b391ba3c7bc4505dcfbd1c6"
+  },
+  "review_sha256s": [
+    "3c17ab9fcbb5c5e86f676f34486ee21b6fea7d18ce6117bc83dce4a971c9e905"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-5548f4d9331feeddb5b125c76a47ad6d",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "612d73d3864d5d78546a463a9c522a2bd57dda40578c3dba198aa5221279418d"
+}
