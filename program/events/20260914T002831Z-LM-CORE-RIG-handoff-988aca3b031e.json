@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-14T00:28:31.128571Z",
+  "branch": "codex/run-52fe954d-20260914t002746z-0ef3663b",
+  "commit": "14918348d1231b2ed11494cd774a12bf19fca7ea",
+  "content_sha256": "988aca3b031e6db309585e59185b0c9eb9ff0badc4025aac07d1d035ced28def",
+  "id": "20260914T002831Z-LM-CORE-RIG-handoff-988aca3b031e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260914T002750Z-codex-retention-builder-v1-4-714ec234",
+    "status": "failed",
+    "summary": "researchctl run 20260914T002746Z-52fe954d-check-rr02-native-chat-i-0ef3663b: failed",
+    "validation": [
+      "command=CHECK_RR02_NATIVE_CHAT_INSTRUMENT_V1"
+    ]
+  },
+  "schema_version": 1
+}
