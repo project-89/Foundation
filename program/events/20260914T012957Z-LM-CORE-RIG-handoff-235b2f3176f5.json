@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-14T01:29:57.281359Z",
+  "branch": "codex/run-0589e897-20260914t011645z-5edd4baf",
+  "commit": "a1b3304af06c7ad8952f8d7bd8d4176f34201639",
+  "content_sha256": "235b2f3176f57b12098cac1a2f2e079b1ac0bd9712804edc6470f90863f33f8e",
+  "id": "20260914T012957Z-LM-CORE-RIG-handoff-235b2f3176f5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator should issue the terminal Decision against native Review 70f1ce73524996d40fd58280ffb88db4df0e18d2720e6e5b90ca797d5562cb2d. No automatic repair, retry or learning launch is authorized."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260914T012437Z-fresh-lm-core-software-referee-35ab550a",
+    "status": "complete",
+    "summary": "Completed the single independent SOFTWARE/results review of the RR02 cause diagnostic. PASS is limited to complete engineering diagnostic delivery; no readiness, learning, scientific credit or selected production fix.",
+    "validation": [
+      "Authenticated exact Candidate, source pins, raw streams and full 164-context corpus; independently reconstructed all scores, contrasts, controls and historical arithmetic without inference or test replay. Report SHA256 89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677. All explicit negative findings and prior failures retained."
+    ]
+  },
+  "schema_version": 1
+}
