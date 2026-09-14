@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nraw=(root/'experiments/lm_core/substrate_hybrid/rr02_cause_diagnostic_v1/source_lock.json').read_bytes()\nif hashlib.sha256(raw).hexdigest()!='6916f5981f57ee68c0dca0a7ba54b48b77442f126fde8d2de92f3957c2090e24': raise RuntimeError('source lock drift')\nfor name,expected in json.loads(raw)['pins'].items():\n p=root/name\n if p.is_symlink() or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nsys.path.insert(0,str(root))\nfrom experiments.lm_core.substrate_hybrid.rr02_cause_diagnostic_v1.run import main\nmain()\n"
+  ],
+  "authority_commit": "d7ce03f7fd83e1a313e80e5591971f755b5b14b7",
+  "authority_tree": "0deeb962287547be9f0ca5253b1a05099c75e0e8",
+  "command_id": "CHECK_RR02_CAUSE_DIAGNOSTIC_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e2ccc4e49111bb2ae7b276ccb67eb8982aaf8b36b191417011f5374e5bccd424",
+    "role": "producer",
+    "session_id": "20260914T011648Z-codex-retention-builder-v1-4-ad820e44"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 3292,
+    "sha256": "ae923c3700d49daac5d5bac720a012f01715911ef509306d4f2b1af11d4bd15f"
+  },
+  "stdout": {
+    "bytes": 1031953,
+    "sha256": "2bc3cbffe61c18818478aa52cae17966b1a06347efcb550b54202ae6d5f30023"
+  },
+  "work_id": "lmw2-82420a652e50b6d7f80ce0310589e897",
+  "work_spec_sha256": "104b9732aaf26352b82f4568acb5905243d185166c5d906d4afa3dbf5dcfb52d"
+}
