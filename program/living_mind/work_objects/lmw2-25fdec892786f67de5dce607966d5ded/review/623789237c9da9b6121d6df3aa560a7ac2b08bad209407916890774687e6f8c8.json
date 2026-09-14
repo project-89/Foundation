@@ -1,0 +1,103 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_CUSTODY",
+      "description": "Canonical Candidate/Spec, exact command/environment, twenty source pins, three postimages and ten actual provisioned model files authenticate; four prerequisite Decisions complete at narrow tiers.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMPLETE_GATE",
+      "description": "Independent raw-only reconstruction of all74 literal contexts, both32/32 gates,16 complement/order pairs, eight4/4 strata, copies, EOS and148 reference comparisons matches saved results.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MISSING_FACT_ERROR",
+      "description": "Both modalities fail determinate partial case Amber FALSE, Violet UNKNOWN, not_both, order1; partial46/64 below48 ceiling and both-unknown16/32 below24. Complete-fact gate only.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "STRONG_CONTROL_COST",
+      "description": "Symbolic control is also32/32 and much cheaper; no learner, transformer necessity, efficiency or hybrid advantage demonstrated.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "BUNDLED_SELECTION",
+      "description": "Post-failure screened finite corpus and simultaneous model/system/token/resource changes do not isolate causal model size or establish generalization or adaptive-history laws.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SOURCE_BACKED_LIMIT",
+      "description": "Reference shares backend; counters, later decode correspondence, endpoint hashes and sampled cooperative supervision are not independent inference or continuous/hard containment certification.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "ONE_COMPLETE_EXECUTION",
+      "description": "One actual exit0,16 fixtures,74 EOS rows,370 forwards, unchanged frozen digest, no lifecycle/truncation errors and closed group. No scientific or follow-on execution authority.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR02_QWEN_INTERFACE_QUALIFICATION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260914T022309Z-codex-retention-builder-v1-4-ac5f2f69"
+  },
+  "object_sha256": "623789237c9da9b6121d6df3aa560a7ac2b08bad209407916890774687e6f8c8",
+  "object_type": "review",
+  "prepublication_commit": "955ca5a76883e13e024c3b7893aa22a358a280a1",
+  "prepublication_tree": "11d636e22ea94015c68b9caa7e03a126f1f68b10",
+  "punches": [
+    {
+      "description": "Both modalities fail determinate partial case Amber FALSE, Violet UNKNOWN, not_both, order1; partial46/64 below48 ceiling and both-unknown16/32 below24. Complete-fact gate only.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "punch_id": "MISSING_FACT_ERROR",
+      "severity": "P2"
+    },
+    {
+      "description": "Symbolic control is also32/32 and much cheaper; no learner, transformer necessity, efficiency or hybrid advantage demonstrated.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "punch_id": "STRONG_CONTROL_COST",
+      "severity": "P2"
+    },
+    {
+      "description": "Post-failure screened finite corpus and simultaneous model/system/token/resource changes do not isolate causal model size or establish generalization or adaptive-history laws.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "punch_id": "BUNDLED_SELECTION",
+      "severity": "P2"
+    },
+    {
+      "description": "Reference shares backend; counters, later decode correspondence, endpoint hashes and sampled cooperative supervision are not independent inference or continuous/hard containment certification.",
+      "evidence_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+      "punch_id": "SOURCE_BACKED_LIMIT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 9079,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-25fdec892786f67de5dce607966d5ded/RR02_QWEN_SOFTWARE_REVIEW_2026-09-14.md",
+    "sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "5ee1d9d53773ab35e47147e9db1a010b734a5c068d352633fd73d69f50942d7f",
+    "role": "software_reviewer",
+    "session_id": "20260914T023824Z-fresh-lm-core-software-referee-13f70952"
+  },
+  "schema_version": 2,
+  "target_sha256": "264d7a43df096567e025ba7c12578c85f8462b05f60eb16e5f7b60ae86f840c5",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-25fdec892786f67de5dce607966d5ded",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "cb4f589ca3acc4ea3b137c911eaf6cdefabb5c02da87b73e12f25aba8e4dab31"
+}
