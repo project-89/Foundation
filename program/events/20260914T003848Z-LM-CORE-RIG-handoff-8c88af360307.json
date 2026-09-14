@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-14T00:38:48.385051Z",
+  "branch": "main",
+  "commit": "1a78331a0826b4a66c3cad9bc269b9ee43b1e3ea",
+  "content_sha256": "8c88af360307fda41408153a388ad19f3bc8b5213ff7c74edbb5caa09285019e",
+  "id": "20260914T003848Z-LM-CORE-RIG-handoff-8c88af360307",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Stop this exhausted qualification. Full learning study not launched; any future scoring/model experiment requires fresh user direction and prospective scope."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260914T003832Z-codex-sol-a2326598",
+    "status": "complete",
+    "summary": "Exact g1 negative evidence and BLOCKED/deny906e9060 placed on main. API correction worked;17fixtures,72TRUEoutputs,16/32known,0/16complements; frozen weights unchanged. Old plain16/32 and g0API failure preserved. No readiness/scientific credit or further execution authority.",
+    "validation": [
+      "Exact10-path closed-custody FF; source unchanged; result/report hashes authenticated on main; git diff --check clean; distinct native terminal validation PASS with expected FATAL."
+    ]
+  },
+  "schema_version": 1
+}
