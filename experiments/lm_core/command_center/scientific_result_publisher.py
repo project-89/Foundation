@@ -3902,6 +3902,22 @@ def _validate_rr02_qwen_hybrid_learning_v1(
 PROTOCOL_ADAPTERS["RR02_QWEN_HYBRID_LEARNING_V1"] = _validate_rr02_qwen_hybrid_learning_v1
 
 
+def _validate_rr02_qwen_hybrid_learning_v2(
+    worktree: Path,
+    spec: Mapping[str, Any],
+    candidate: Mapping[str, Any],
+    receipt: Mapping[str, Any],
+    command: Mapping[str, Any],
+) -> ProtocolResult:
+    from experiments.lm_core.substrate_hybrid.rr02_hybrid_learning_v2.publication import (
+        validate_for_publication,
+    )
+    return validate_for_publication(worktree, spec, candidate, receipt, command)
+
+
+PROTOCOL_ADAPTERS["RR02_QWEN_HYBRID_LEARNING_V2"] = _validate_rr02_qwen_hybrid_learning_v2
+
+
 def _run_directory(coord_home: Path, work_id: str, run_id: str) -> Path:
     if WORK_ID.fullmatch(work_id) is None or RUN_ID.fullmatch(run_id) is None:
         raise PublicationError("invalid scientific work/run identity")
