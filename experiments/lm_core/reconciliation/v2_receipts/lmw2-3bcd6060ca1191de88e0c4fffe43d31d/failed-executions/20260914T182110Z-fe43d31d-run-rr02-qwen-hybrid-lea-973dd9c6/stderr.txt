@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6/worktree/experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/runner.py", line 106, in <module>
+    main()
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6/worktree/experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/runner.py", line 102, in main
+    run(Path(".").resolve(), args.out_dir, args.lease_claim)
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6/worktree/experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/runner.py", line 51, in run
+    python, directory, runtime = locate(root, budget.check)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6/worktree/experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/runner.py", line 33, in locate
+    raise ValueError("qualified model inventory drift")
+ValueError: qualified model inventory drift

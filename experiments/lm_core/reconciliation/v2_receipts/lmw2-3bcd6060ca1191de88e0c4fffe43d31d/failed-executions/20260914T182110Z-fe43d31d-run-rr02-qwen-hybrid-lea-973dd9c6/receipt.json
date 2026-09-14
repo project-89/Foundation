@@ -1,0 +1,96 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/runner.py",
+    "--mode",
+    "governed",
+    "--out-dir",
+    "experiments/lm_core/results/rr02_qwen_hybrid_learning_v1/governed-v1",
+    "--lease-claim",
+    "experiments/lm_core/execution_leases/rr02_qwen_hybrid_learning_v1/governed-v1.json"
+  ],
+  "authority_commit": "dde4878cf230776bd35919e288e289b415bee46a",
+  "authority_tree": "6f90bf05ca802aa64464df861412e928df69137e",
+  "branch": "codex/run-fe43d31d-20260914t182110z-973dd9c6",
+  "candidate_seal": {
+    "status": "not_attempted"
+  },
+  "cleanup": {
+    "activity_stopped": true,
+    "errors": [],
+    "handoff": true,
+    "handoff_event": "program/events/20260914T182124Z-LM-CORE-RIG-handoff-90180d255de5.json",
+    "handoff_event_committed": true
+  },
+  "command_id": "RUN_RR02_QWEN_HYBRID_LEARNING_V1",
+  "command_outcome": "failed",
+  "credit": false,
+  "cwd": ".",
+  "duration_seconds": 14.65232,
+  "execution_mode": "scientific_execution",
+  "executor": {
+    "actor_id": "foundation-ci",
+    "context_sha256": "656cb80d911d3304e49e623b5379635503b2d90087a37d5d33bb2063224c25e5",
+    "execution_id": "20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6",
+    "role": "executor",
+    "session_id": "20260914T182112Z-foundation-ci-7c4f4967"
+  },
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "finished_at": "2026-09-14T18:21:24.627265Z",
+  "git_status": [
+    "?? experiments/lm_core/execution_leases/rr02_qwen_hybrid_learning_v1/"
+  ],
+  "lean_cache": {
+    "status": "not_required"
+  },
+  "lifecycle_errors": [],
+  "model": "researchctl-executor-v1",
+  "outcome": "failed",
+  "provider": "openai",
+  "receipt_kind": "operational_execution_v2",
+  "receipt_sha256": "cf35aa94c827df609ef1fc252b588899ebb7dd485ea8fd26d513d2f408f966c5",
+  "resources": {
+    "cpu_seconds": 11.776205,
+    "peak_rss_bytes": 619905024,
+    "wall_seconds": 14.652333
+  },
+  "run_id": "20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6",
+  "schema_version": 2,
+  "session_id": "20260914T182112Z-foundation-ci-7c4f4967",
+  "signal": null,
+  "source_commit_after": "538f3f287a6f62f83be7a2a3455c97fff2836eae",
+  "source_tree_after": "9273601d1217ba0314b7a81e87feb6fcf2260f17",
+  "started_at": "2026-09-14T18:21:10.056101Z",
+  "stderr": {
+    "bytes": 1330,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6/stderr.txt",
+    "sha256": "9f23f3b4371f6bd7ddd44e41cf9c71386abd8a6771bdc40a52b6883aeeeaf90e"
+  },
+  "stderr_truncated": false,
+  "stdout": {
+    "bytes": 0,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6/stdout.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout_truncated": false,
+  "timeout_seconds": 14400.0,
+  "work_id": "lmw2-3bcd6060ca1191de88e0c4fffe43d31d",
+  "work_spec_sha256": "92caf9ad802fb07eb005adcc415f1e37fc6ac44eb1870fc2d847845ccf5f77c5",
+  "worktree": "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6/worktree"
+}
