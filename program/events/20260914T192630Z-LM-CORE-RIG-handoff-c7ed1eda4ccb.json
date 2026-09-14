@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-14T19:26:30.637466Z",
+  "branch": "main",
+  "commit": "cf9b908b01697d0da2cec65f58fb7530908d693c",
+  "content_sha256": "c7ed1eda4ccbd05c387a9a241fd43353714bb2836c77733688c684b3f5530d41",
+  "id": "20260914T192630Z-LM-CORE-RIG-handoff-c7ed1eda4ccb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register prepared separate RR02 V2 science then inert producer readiness and three independent launch Reviews"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260914T192610Z-codex-sol-8b2efc21",
+    "status": "complete",
+    "summary": "Placed exact21-path RR02 V2 qualified repair and custody on main under Decision8851136ece; no scientific execution",
+    "validation": [
+      "Clean main3b7219dc fast-forwarded only closedcf9b908b; exact21paths;60source seals and fixed binding c9ea4dc1 match; no V1/source extras; diff check clean"
+    ]
+  },
+  "schema_version": 1
+}
