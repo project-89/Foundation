@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-14T19:08:57.511468Z",
+  "branch": "codex/register-a134a5a5-c0ba40bb",
+  "commit": "9cb368749ec5fe456e1e871ad9fa6874f78cf7e3",
+  "content_sha256": "fbeeef717202d267ec1bfdd4814d6f3c285e69636a6ee562167cc3f7a967bf99",
+  "id": "20260914T190857Z-LM-CORE-RIG-handoff-fbeeef717202",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-8d6586c618858e140c4704e8a134a5a5"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260914T190849Z-codex-retention-sensitivity-v12-author-deba1227",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR02_HYBRID_INVENTORY_REPAIR_V2 (lmw2-8d6586c618858e140c4704e8a134a5a5).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
