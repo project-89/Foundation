@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-14T00:25:28.175616Z",
+  "branch": "codex/rr02-native-chat-instrument-20260913",
+  "commit": "19e7ed7bfba5ef2da9837d5ae8406afd425362b3",
+  "content_sha256": "4c373dbc337afdc5e511272e1cad1b1af0d54a4a5b51c93fc25114f8a3e665c0",
+  "id": "20260914T002528Z-LM-CORE-RIG-handoff-4c373dbc337a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Exact prospective corrected source/Spec FF to clean main; one g1 invocation with866s/836s and allow-new-attempt; one remaining independent SOFTWARE recheck then distinct Decision."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260914T002218Z-codex-retention-sensitivity-v12-author-1e7fec07",
+    "status": "complete",
+    "summary": "Exact6-path g1 repair and native successor Spec8aebcdd2 under Decision06c9e7ea; no g1 fixtures/inference yet. Preserved g0 and original semantics.",
+    "validation": [
+      "Native g1 publication admissible; exact API and mock diff;18sourcepins; git diff --check"
+    ]
+  },
+  "schema_version": 1
+}
