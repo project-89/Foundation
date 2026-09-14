@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_OBJECT",
+      "description": "Unchanged sampled external-memory learner/Qwen interface, true current-checkpoint restart, own-query-before-observe and protected B; no hidden-layer or physical oscillator substitution.",
+      "evidence_sha256": "2f3c5241b716979418389758d64e27033e12132cc6a25062dfee1a35ed7ec953",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTROLS_AND_TAILS",
+      "description": "Ten actual model arms plus independent same-read bypass path,1056composition704trajectory slots with failed tails; strong lookup/recurrent/real softmax attention allowed to win.",
+      "evidence_sha256": "2f3c5241b716979418389758d64e27033e12132cc6a25062dfee1a35ed7ec953",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARTIAL_BYPASS",
+      "description": "Symbolic bypass abstains on any UNKNOWN even for determined Boolean answers; advantage cannot establish superiority over optimal partial-information logic.",
+      "evidence_sha256": "2f3c5241b716979418389758d64e27033e12132cc6a25062dfee1a35ed7ec953",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FINITE_LAW_LIMIT",
+      "description": "Screened two-relation fixed-memory study and conditional formal premises do not establish generalization, adaptive-history universality or continual/infinite learning.",
+      "evidence_sha256": "2f3c5241b716979418389758d64e27033e12132cc6a25062dfee1a35ed7ec953",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR02_QWEN_HYBRID_LEARNING_V2",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-sensitivity-v12-author",
+    "target_session_id": "20260914T192643Z-codex-retention-sensitivity-v12-author-5eac970a"
+  },
+  "object_sha256": "fa01b8afcd688ad5dd8b99e2452f0de199d8cc46d96742977df3cf777b1f78c3",
+  "object_type": "review",
+  "prepublication_commit": "acf454e66b10f8c5a5ebf543dd524438d86122c4",
+  "prepublication_tree": "02f024916bd685e511a340d00a4fb955535b0dfa",
+  "punches": [
+    {
+      "description": "Symbolic bypass abstains on any UNKNOWN even for determined Boolean answers; advantage cannot establish superiority over optimal partial-information logic.",
+      "evidence_sha256": "2f3c5241b716979418389758d64e27033e12132cc6a25062dfee1a35ed7ec953",
+      "punch_id": "PARTIAL_BYPASS",
+      "severity": "P2"
+    },
+    {
+      "description": "Screened two-relation fixed-memory study and conditional formal premises do not establish generalization, adaptive-history universality or continual/infinite learning.",
+      "evidence_sha256": "2f3c5241b716979418389758d64e27033e12132cc6a25062dfee1a35ed7ec953",
+      "punch_id": "FINITE_LAW_LIMIT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 10695,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ad9a035f53f97c83b753572c9415fb3f/RR02_V2_SCIENTIFIC_LAUNCH_REVIEWS_2026-09-14.md",
+    "sha256": "2f3c5241b716979418389758d64e27033e12132cc6a25062dfee1a35ed7ec953"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "2f3c5241b716979418389758d64e27033e12132cc6a25062dfee1a35ed7ec953",
+    "role": "contract_reviewer",
+    "session_id": "20260914T193111Z-fresh-lm-core-contract-referee-d6874392"
+  },
+  "schema_version": 2,
+  "target_sha256": "a6e821dff26085b7144452b447dd49e0ce2fa27cc8acf3fecdef1fb7bf25c36a",
+  "target_type": "work_spec",
+  "verdict": "PASS",
+  "work_id": "lmw2-ad9a035f53f97c83b753572c9415fb3f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a6e821dff26085b7144452b447dd49e0ce2fa27cc8acf3fecdef1fb7bf25c36a"
+}
