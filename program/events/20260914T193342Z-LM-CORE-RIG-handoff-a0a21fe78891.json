@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-09-14T19:33:42.106753Z",
+  "branch": "codex/run-9415fb3f-20260914t192848z-9b45f5c2",
+  "commit": "256b5ffaf8265cfc99860c22c58903579032901a",
+  "content_sha256": "a0a21fe78891c95135adb49841dbd2fcdb540deda7cfcad23af2b73bdf455425",
+  "id": "20260914T193342Z-LM-CORE-RIG-handoff-a0a21fe78891",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Sequential built-rig SOFTWARE review of exact red readiness; then metadata-only placement and separate one-shot executor, no prelaunchDecision or scientificcredit."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260914T193111Z-fresh-lm-core-contract-referee-d6874392",
+    "status": "complete",
+    "summary": "Published fresh V2 CONTRACT/PREREG PASS with unchanged science,accepted repair lineage and historical failures/limits explicit.",
+    "validation": [
+      "Canonical actualSpec/Candidate/readiness hashes,61inputs60seals+binding,5552character claim,four acceptingdeps and actual8851136e placement authenticated; no tests/cache/model/tapes/replay."
+    ]
+  },
+  "schema_version": 1
+}
