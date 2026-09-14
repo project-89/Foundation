@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "display_id": "RR02_CAUSE_DIAGNOSTIC_V1",
+  "experiment_type": "engineering",
+  "question_key": "RR02:CAUSE:DIAGNOSTIC:V1",
+  "question": "Which declared scoring, answer-encoding, prompt-format/rule-prefix and greedy-output effects contribute to the two preserved frozen-transformer Boolean composition failures?",
+  "protocol_evidence_id": null,
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0043",
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "claim": {
+    "claim_id": "rr02-finite-interface-cause-diagnostic",
+    "max_rung": 0,
+    "statement": "One user-authorized cause-isolation engineering diagnostic under prospectively frozen PLAN.md and REVIEW_SCOPE.md, maximum rung0, architecture unassigned, no scientific or learning credit. Preserve plain Work lmw2-7246d6d4e8f4aca80be18e1806314e30 BLOCKED Decision 08ae6cc2e272417fa1e238c4538cc1ed7bc94afeb1af5ab3e2627985a826daa6 and native Work lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d g0 API failure/CORRECTED Decision 06c9e7ea0bd799514796b85925447ecf3bf58a15f5196933eb98e4232975456c and g1 BLOCKED Decision 906e90603ffee92961e25619acfcf7f3ea415268e6ad86d62d399269b37dc142 unchanged as history, not accepted dependencies. Same locked local SmolLM2-135M-Instruct and runtime, CPU float32 one-thread deterministic eager frozen weights/buffers, no cache/download/install/model switch. Exactly164 contexts:plain/native x original/explicit_rules x32 complete+8 both-unknown, plus4 direct-copy controls. Fixed upper_space/title_space/title_bare answers, false then true. All984 full continuations preserve per-token logsoftmax and original float32 sum; all1476 independent prefix calls use selected logit-logsumexp, tolerance1e-4, finite disagreement retained. Report totals/means/margins/actions on identical logits; false ties. Greedy8tokens/EOS on all164contexts, lowest-ID argmax ties, first top5/IDs/decoded text/fixed leading TRUE/FALSE parser; unparsed remains denominator. Exactly984full+1476reference+164..1312greedy forwards, max3772, one model load,256token cap, source-backed per-context and batch counters, before/after state digests. Joint-text tokenization recorded, no silent sequence replacement. One registered command20 non-model fixtures,20 source/lock/history pins and actual runtime authentication, one bounded NDJSON worker, full-census validation, one exclusive diagnostic_result.json. All24forced32row cells,4greedy cells,28copy records,88paired contrasts,8strata/cell,16complement/16order,both-unknown mapping32; symbolic32/32,prior24/32,copy/constant16/32,opposite/abstain0/32. After new worker only, authenticate/read both saved historical results and compute descriptive old length means plus40context legacy-score reproduction per format, tolerance1e-4; no old file/verdict rewrite. Diagnostic_complete denotes complete valid data irrespective accuracy or reference agreement, NEVER readiness; operational failure distinct, raw partial rows preserved, zero retry/correction/tuning or automatic follow-on.900s outer/870checker,6GiB sampled RSS/20GiB disk floor/16MiBstreams/owned cleanup/two-empty-census using unchanged accepted process control; cooperative sampled bounds not sandbox. Only sum/mean isolates aggregation on identical logits; case+segmentation, boundary, native wrapper and rules are bundled interventions. Alternatives accept case variants despite uppercase instruction; not compliance. Same-model shared-backend reference, eight-token leading-generation probe, endpoint state checks, self-counted forwards and fake fixtures have explicit limits. All cells post-failure development on exhaustively screened task, not holdout or independent replication; no winner selection or statistical claim, multiple causes/unresolved remainder allowed. One independent SOFTWARE/results Review then distinct terminal Decision and exact closed engineering evidence custody. No full CI/Lean, hypothesis-state/registry/rung/architecture promotion, transformer/oscillator advantage, substrate learning, physical-device, real-time/infinite-learning, intelligence or consciousness claim. Any future repair or learning experiment needs separate user direction and reviewed scope; preserve all SH06 adverse and RR01 conditional/strong-control/cost history."
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5",
+      "decision_sha256": "3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7"
+    },
+    {
+      "work_id": "lmw2-d70ecbf7f0948bd8c34035ecaf48c873",
+      "work_spec_sha256": "612d20cccb8c9187a0cca01cc8d5d73816526804fa6107704e3565e64a827431",
+      "decision_sha256": "ea548a96778216a9f1e7868c69d8b54ce1f151474e4460b13752f61de9df73f7"
+    },
+    {
+      "work_id": "lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+      "work_spec_sha256": "8d09966d1961316fce934ee363f2e1f6b550e96a500d1143b6b1ed2229600d28",
+      "decision_sha256": "7d13d17deb83a7360d88330e3ae55ff87aaf3d2acc0a96dee9c64fd91a77a784"
+    }
+  ],
+  "command": {
+    "command_id": "CHECK_RR02_CAUSE_DIAGNOSTIC_V1",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nraw=(root/'experiments/lm_core/substrate_hybrid/rr02_cause_diagnostic_v1/source_lock.json').read_bytes()\nif hashlib.sha256(raw).hexdigest()!='6916f5981f57ee68c0dca0a7ba54b48b77442f126fde8d2de92f3957c2090e24': raise RuntimeError('source lock drift')\nfor name,expected in json.loads(raw)['pins'].items():\n p=root/name\n if p.is_symlink() or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nsys.path.insert(0,str(root))\nfrom experiments.lm_core.substrate_hybrid.rr02_cause_diagnostic_v1.run import main\nmain()\n"
+    ],
+    "cwd": "."
+  },
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid/rr02_cause_diagnostic_v1",
+    "experiments/lm_core/substrate_hybrid/rr02_composition_v1/protocol.py",
+    "experiments/lm_core/substrate_hybrid/rr02_composition_v1/evaluator.py",
+    "experiments/lm_core/substrate_hybrid/rr02_composition_v1/instrument_result.json",
+    "experiments/lm_core/substrate_hybrid/rr02_native_chat_v1/protocol.py",
+    "experiments/lm_core/substrate_hybrid/rr02_native_chat_v1/instrument_result.g1.json",
+    "experiments/lm_core/substrate_hybrid/sh06",
+    "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr02_cause_diagnostic_v1"
+  ],
+  "scheduling": {
+    "priority": "P1",
+    "resource_class": "experiment_heavy",
+    "concurrency_group": "rr02-frozen-transformer",
+    "conflicts_with": []
+  }
+}
