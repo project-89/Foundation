@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_CUSTODY",
+      "description": "Exact native digests,17sourcepins,argv/environment and two receipt/result postimages authenticate; no source or old evidence changes.",
+      "evidence_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "API_RETURN_SHAPE",
+      "description": "Frozen prepare assumes list; inventory-authenticated Transformers5.5.0 defaults return_dict=True and returns BatchEncoding. Actual trace fails token inventory before score loop.",
+      "evidence_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FAKE_API_GAP",
+      "description": "FakeTokenizer omits installed return_dict default and concealed mapping/list integration mismatch despite17passing fixtures.",
+      "evidence_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "NO_MODEL_RESULT",
+      "description": "Operationalfailure with no rows/scores/finalhash; cannot report72executed decisions, native accuracy, intrinsic model or substrate failure.",
+      "evidence_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "BOUNDED_CORRECTION",
+      "description": "Only prospective distinct adjudication may permit explicit return_dict=False and API-faithful regression with unchanged semantic inputs/scoring/gates and preserved failure; no retry authorized here.",
+      "evidence_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLEANUP_AND_LIMITS",
+      "description": "Reaped childexit1 and two empty censuses, no cleanup failure; original plain-negative preserved. Sampling/cooperative/batch-state and non-holdout limits retained.",
+      "evidence_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR02_NATIVE_CHAT_INSTRUMENT_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260914T000937Z-codex-retention-builder-v1-4-45778b53"
+  },
+  "object_sha256": "57796a994ff58bdff670197cc0c9de139056189304264add58ea6754acfe4794",
+  "object_type": "review",
+  "prepublication_commit": "aa8d92147ba4e3bd5e94a4ff3931c7722ba3d386",
+  "prepublication_tree": "8f212f234ba59ac2cf1110d8eea005eeba5defa8",
+  "punches": [
+    {
+      "description": "Frozen prepare assumes list; inventory-authenticated Transformers5.5.0 defaults return_dict=True and returns BatchEncoding. Actual trace fails token inventory before score loop.",
+      "evidence_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+      "punch_id": "API_RETURN_SHAPE",
+      "severity": "P0"
+    },
+    {
+      "description": "FakeTokenizer omits installed return_dict default and concealed mapping/list integration mismatch despite17passing fixtures.",
+      "evidence_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+      "punch_id": "FAKE_API_GAP",
+      "severity": "P1"
+    },
+    {
+      "description": "Operationalfailure with no rows/scores/finalhash; cannot report72executed decisions, native accuracy, intrinsic model or substrate failure.",
+      "evidence_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+      "punch_id": "NO_MODEL_RESULT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7874,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d/RR02_NATIVE_CHAT_G0_SOFTWARE_REVIEW_2026-09-14.md",
+    "sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "82e5dc1dee1cf115e03ec9d8fea2a5ac47792d4a6e9b9bcf44fa939ce1687b8d",
+    "role": "software_reviewer",
+    "session_id": "20260914T001215Z-fresh-lm-core-software-referee-08b6d096"
+  },
+  "schema_version": 2,
+  "target_sha256": "4b8ffd8417420d7660d31857b0996bf5ecef8d91f0dce0512790c6ccc5f9b25d",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "347fe4abed2f71467c66848c85d869defe68d6a0cbdb45ca6ae00a7b7e97d4e3"
+}
