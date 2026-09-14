@@ -1,0 +1,191 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "8d6586c618858e140c4704e8a134a5a574a5127de6888c4f1664d9f3587d26ac",
+    "role": "author",
+    "session_id": "20260914T190849Z-codex-retention-sensitivity-v12-author-deba1227"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "rr02-hybrid-inventory-repair-qualification-v2",
+      "max_rung": 0,
+      "statement": "Fresh user authority2026-09-14 'ok fix it' accepts repair/regression and one fresh scientific attempt; old Worklmw2-3bcd6060ca1191de88e0c4fffe43d31d remains blocked under Decision079d72bea2e93f557420b8106a9fbdf58f9316df1e5338e1835ad61208d0dc27 with spent claim and prior PASS/FATAL evidence. One credit-false exact donor qualification 3c7eb518e2ae11b5858245a68b415009d4170c78 against clean basea89c2fae3f3d3202f30d8f9ac409661e4bf4dd2b, PLAN-alonee59864b6. Only12 changed postimages: ten-file rr02_hybrid_learning_v2 launch/custody capsule plus two narrow explicit registrar/publisher routes. V2 runner fixes incompatible compact-versus-indented inventory equality while preserving original3462byte/SHA256 seal, canonicalized parsed content/type identity and link checks. No old V1 source/evidence edits. Existing V1 scientific modules/worker paths, unused evaluation and fixture domains, controls/model/thresholds/budgets unchanged; new V2 protocol/command/output/claim prevents reopening the spent attempt. New fixed binding60source pins plus four accepting prerequisites, with blocked V1 as adverse source provenance not a positive dependency. Existing qualification_transaction.qualify unchanged stages exact donor and runs six fixed unittest modules94methods once: V2inventory8 including actual read-only existing runtime/cache locator without model or evaluation tapes; V2binding5 and publication28; unchanged V1rulers15, mechanism10 and publication28. Old V1 binding tests remain historical because the two new shared routes alter their old pins; new binding verifies current closure and original scientific modules/failed claim remain unchanged. Real-memory/fabricated-model-and-process full rehearsal, actual two-process lookup fixture and opaque-corpus forgery checks retain their limited engineering meanings. No scientific inference, evaluation-domain tapes, model load/download/provisioning/package install/cache write, Lean or full CI. Existing read-only runtime/cache authentication is explicitly permitted only by this new qualification to cover the missed locator seam. One1800s exact command, no automatic retry; honest failed Candidate retained. One independent SOFTWARE Review and distinct Decision may jointly grant exact protected source placement and prospective separate V2 scientific registration/inert readiness, no activation sequel. Later CONTRACT/PREREG/SOFTWARE must authenticate actual engineering acceptance, fixed binding and unchanged source/main lineage, followed by separate executor exclusive claim, native fixed publisher, independent RESULT and distinct Decision. No kernel/schema/certificate/fence or generic publication bypass. Prior review miss and all SH06/RR01/SmolLM/Qwen adverse/conditional/strong-control/UNKNOWN/shared-replay/partial-symbolic limitations preserved. No hypothesis-state, architecture, registry, rung, physical oscillator, infinite learning or intelligence credit. No scientific execution is authorized by engineering PASS alone."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr02-frozen-transformer",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "7d13d17deb83a7360d88330e3ae55ff87aaf3d2acc0a96dee9c64fd91a77a784",
+      "work_id": "lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+      "work_spec_sha256": "8d09966d1961316fce934ee363f2e1f6b550e96a500d1143b6b1ed2229600d28"
+    },
+    {
+      "decision_sha256": "1cb87228dd7c0418ca4d1f1759107680df7ac8ca8a4be5959bedf26425c7a5a2",
+      "work_id": "lmw2-25fdec892786f67de5dce607966d5ded",
+      "work_spec_sha256": "cb4f589ca3acc4ea3b137c911eaf6cdefabb5c02da87b73e12f25aba8e4dab31"
+    },
+    {
+      "decision_sha256": "3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7",
+      "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5"
+    },
+    {
+      "decision_sha256": "ea548a96778216a9f1e7868c69d8b54ce1f151474e4460b13752f61de9df73f7",
+      "work_id": "lmw2-d70ecbf7f0948bd8c34035ecaf48c873",
+      "work_spec_sha256": "612d20cccb8c9187a0cca01cc8d5d73816526804fa6107704e3565e64a827431"
+    }
+  ],
+  "display_id": "RR02_HYBRID_INVENTORY_REPAIR_V2",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import pathlib,sys,json\nsys.path.insert(0,str(pathlib.Path('.').resolve()))\nfrom experiments.lm_core.command_center.qualification_transaction import qualify\nresult=qualify(root=pathlib.Path('.'),base='a89c2fae3f3d3202f30d8f9ac409661e4bf4dd2b',donor='3c7eb518e2ae11b5858245a68b415009d4170c78',paths=[\"experiments/lm_core/command_center/research_registration.py\",\"experiments/lm_core/command_center/scientific_result_publisher.py\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/PLAN.md\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/REVIEW_SCOPE.md\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/execution.py\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/production_binding.py\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/publication.py\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/runner.py\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/scientific_preregistration.json\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_binding.py\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_inventory.py\",\"experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_publication.py\"],tests=[\"experiments.lm_core.substrate_hybrid.rr02_hybrid_learning_v2.test_inventory\",\"experiments.lm_core.substrate_hybrid.rr02_hybrid_learning_v2.test_binding\",\"experiments.lm_core.substrate_hybrid.rr02_hybrid_learning_v2.test_publication\",\"experiments.lm_core.substrate_hybrid.rr02_hybrid_learning_v1.test_rulers\",\"experiments.lm_core.substrate_hybrid.rr02_hybrid_learning_v1.test_mechanism\",\"experiments.lm_core.substrate_hybrid.rr02_hybrid_learning_v1.test_publication\"],cache_roots=['experiments/lm_core/substrate_hybrid','experiments/lm_core/command_center'])\nprint(json.dumps(dict(result,credit=False,scientific_execution=False,model_loaded=False,model_inference=False,evaluation_tapes=False,read_only_locator_regression=True,expected_fixture_methods=94,qualification_only=True,protected_placement_requires_distinct_accepting_decision=True),sort_keys=True))\n"
+      ],
+      "command_id": "CHECK_RR02_HYBRID_INVENTORY_REPAIR_V2",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "5af446229dc3043f58ac4bf30d08f8a655e66d5dc684f1c58a0864863a8f4f48",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "a89c2fae3f3d3202f30d8f9ac409661e4bf4dd2b",
+  "prepublication_tree": "d97ebb3ea673d84fc1f1486208d15f31fc204943",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "RR02:HYBRID_LEARNING:INVENTORY_REPAIR:V2",
+    "statement": "Does the exact V2 inventory-format repair retain raw seal and content checks, pass the real read-only cache locator seam, and preserve the unchanged scientific program and blocked V1 history?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/__init__.py",
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/execution_leases/rr02_qwen_hybrid_learning_v1/governed-v1.json",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/RR02_RUNTIME_FAILURE_SOFTWARE_REVIEW_2026-09-14.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/failed-executions/20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6/receipt.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8d6586c618858e140c4704e8a134a5a5",
+      "experiments/lm_core/research_manifests/lmw2-8d6586c618858e140c4704e8a134a5a5.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "experiments/lm_core/substrate_hybrid/reliable_readout_v1/mechanism.py",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+      "experiments/lm_core/substrate_hybrid/rr02_composition_v1/evaluator.py",
+      "experiments/lm_core/substrate_hybrid/rr02_composition_v1/protocol.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/REVIEW_SCOPE.md",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/artifacts.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/backend.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/execution.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/experiment.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/fixture_data.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/memory.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/memory_worker.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/metrics.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/model_records.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/model_worker.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/production_binding.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/protocol.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/publication.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/replay.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/runner.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/scientific_preregistration.json",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/test_binding.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/test_mechanism.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/test_publication.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1/test_rulers.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/REVIEW_SCOPE.md",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/execution.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/production_binding.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/publication.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/runner.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/scientific_preregistration.json",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_binding.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_inventory.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_publication.py",
+      "experiments/lm_core/substrate_hybrid/rr02_qwen_qualification_v1/evaluator.py",
+      "experiments/lm_core/substrate_hybrid/rr02_qwen_qualification_v1/model.py",
+      "experiments/lm_core/substrate_hybrid/rr02_qwen_qualification_v1/model_lock.json",
+      "experiments/lm_core/substrate_hybrid/rr02_qwen_qualification_v1/protocol.py",
+      "experiments/lm_core/substrate_hybrid/rr02_qwen_qualification_v1/provision.py",
+      "experiments/lm_core/substrate_hybrid/rr02_qwen_qualification_v1/provision_result.json",
+      "experiments/lm_core/substrate_hybrid/sh06/adapter.py",
+      "experiments/lm_core/substrate_hybrid/sh06/model_lock.json",
+      "experiments/lm_core/substrate_hybrid/sh06/model_runtime.py",
+      "experiments/lm_core/substrate_hybrid/sh06/process_harness.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime.py",
+      "experiments/lm_core/substrate_hybrid/sh06/runtime_lock.json",
+      "experiments/lm_core/substrate_hybrid/sh06/wire.py",
+      "experiments/lm_core/substrate_hybrid/sh06_translation/process_control.py",
+      "program/living_mind/work_objects/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/decision/079d72bea2e93f557420b8106a9fbdf58f9316df1e5338e1835ad61208d0dc27.json",
+      "program/living_mind/work_objects/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/review/3aaedad2fcfdc930b6d458050ac8a08da011e4c16543ec719644606d24dbb773.json",
+      "program/living_mind/work_objects/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/work_spec/92caf9ad802fb07eb005adcc415f1e37fc6ac44eb1870fc2d847845ccf5f77c5.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/command_center/research_registration.py",
+      "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8d6586c618858e140c4704e8a134a5a5",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/REVIEW_SCOPE.md",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/execution.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/production_binding.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/publication.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/runner.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/scientific_preregistration.json",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_binding.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_inventory.py",
+      "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_publication.py"
+    ]
+  },
+  "work_id": "lmw2-8d6586c618858e140c4704e8a134a5a5"
+}
