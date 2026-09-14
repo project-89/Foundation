@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-14T02:21:08.011695Z",
+  "branch": "codex/register-966d5ded-b4648015",
+  "commit": "f6c66064c805364e586682adb4c6dcae418c366a",
+  "content_sha256": "58835e3ed267c0b66e02d5e58ee05d02fa0ad48d235c21d9496603b199a43557",
+  "id": "20260914T022108Z-LM-CORE-RIG-handoff-58835e3ed267",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-25fdec892786f67de5dce607966d5ded"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260914T022100Z-codex-retention-sensitivity-v12-author-cee1935f",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR02_QWEN_INTERFACE_QUALIFICATION_V1 (lmw2-25fdec892786f67de5dce607966d5ded).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
