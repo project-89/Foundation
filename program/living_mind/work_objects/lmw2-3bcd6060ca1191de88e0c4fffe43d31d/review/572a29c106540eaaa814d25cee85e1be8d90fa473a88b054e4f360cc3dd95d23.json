@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CHRONOLOGY_BINDING",
+      "description": "PLAN-alone retained before donor, accepted engineering Decision9d5 on main,43 unchanged seals and exact binding, command/claim/four prerequisites authenticated.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DENOMINATORS_THRESHOLDS",
+      "description": "Frozen eight-lineage census,1056composition704trajectory slots including tails, unconditional revision and full costs; separate primary and strong-advantage predicates.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COUPLED_SELECTION",
+      "description": "Offset/order/tape coupled and previously screened semantics; zero within-run selection does not make a population or unseen-semantic test.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "ONE_SHOT",
+      "description": "74 fixed plants first; exact model/tokens/gates,1674contexts18414forwards,14400outer14000internal,32GiB20GiB16MiB64MiB limits; no retry or favorable filter.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REPLAY_LIMIT",
+      "description": "Same-input replay shares implementation and regenerates only bound inputs within budget; not independent replication or a second sample.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR02_QWEN_HYBRID_LEARNING_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-sensitivity-v12-author",
+    "target_session_id": "20260914T181056Z-codex-retention-sensitivity-v12-author-ec874502"
+  },
+  "object_sha256": "572a29c106540eaaa814d25cee85e1be8d90fa473a88b054e4f360cc3dd95d23",
+  "object_type": "review",
+  "prepublication_commit": "09b90f1999e220c4e03489dc29eef1d3923385b5",
+  "prepublication_tree": "f32ef7e22ff498d960e7de3dfe5a90770d14387a",
+  "punches": [
+    {
+      "description": "Offset/order/tape coupled and previously screened semantics; zero within-run selection does not make a population or unseen-semantic test.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "punch_id": "COUPLED_SELECTION",
+      "severity": "P2"
+    },
+    {
+      "description": "Same-input replay shares implementation and regenerates only bound inputs within budget; not independent replication or a second sample.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "punch_id": "REPLAY_LIMIT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 10937,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/RR02_SCIENTIFIC_LAUNCH_REVIEWS_2026-09-14.md",
+    "sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b"
+  },
+  "review_kind": "prereg",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+    "role": "prereg_reviewer",
+    "session_id": "20260914T181504Z-fresh-lm-core-contract-referee-bd1b97ce"
+  },
+  "schema_version": 2,
+  "target_sha256": "92caf9ad802fb07eb005adcc415f1e37fc6ac44eb1870fc2d847845ccf5f77c5",
+  "target_type": "work_spec",
+  "verdict": "PASS",
+  "work_id": "lmw2-3bcd6060ca1191de88e0c4fffe43d31d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "92caf9ad802fb07eb005adcc415f1e37fc6ac44eb1870fc2d847845ccf5f77c5"
+}
