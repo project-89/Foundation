@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-14T19:08:08.902212Z",
+  "branch": "codex/rr02-inventory-fix-20260914",
+  "commit": "8812037c6882c670c50137535fe3ded26fc85204",
+  "content_sha256": "092fe549a9ed2adcaeb31e38d180be0f0445db40682801df8663384e54e790e7",
+  "id": "20260914T190808Z-LM-CORE-RIG-handoff-092fe549a9ed",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register separate engineering qualification from cleanmain using author manifest; execute94fixtures once, independent SOFTWARE and distinct exact placement Decision"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260914T190030Z-codex-retention-sensitivity-v12-author-7573dd19",
+    "status": "complete",
+    "summary": "Authored PLAN-first fixed V2 inventory repair capsule and94-test exact donor manifest; originalV1source and spentfailure unchanged; no tests/model/tapes executed",
+    "validation": [
+      "Source-level exactdiff: sole inventoryhelper plus V2executionimport, byteidentical executor copy, identity-only publisher mapping, two explicit routes;60sourcepins and originalfailure custody included; git diffcheck clean"
+    ]
+  },
+  "schema_version": 1
+}
