@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-14T02:43:58.251954Z",
+  "branch": "codex/run-966d5ded-20260914t022307z-f8d42eb4",
+  "commit": "fa99d10f74abeaee1a84259afc0cc1ecb7c605db",
+  "content_sha256": "a1e7485016cd6070dee8605f98a7e6e53e16d268da217f29697e4b8ec7a13daf",
+  "id": "20260914T024358Z-LM-CORE-RIG-handoff-a1e7485016cd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator should issue terminal Decision against Review 623789237c9da9b6121d6df3aa560a7ac2b08bad209407916890774687e6f8c8; no scientific launch or automatic retry authorized by this review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260914T023824Z-fresh-lm-core-software-referee-13f70952",
+    "status": "complete",
+    "summary": "Completed one independent SOFTWARE/results review. PASS is limited to exact finite complete-fact Qwen interface readiness. The determinate partial-fact error, cheap symbolic control, bundled selection and shared-backend limits are explicit.",
+    "validation": [
+      "Authenticated exact source, native Candidate and receipts, all ten provisioned files, raw74-row corpus, both32/32 gates, all complement/order/stratum/copy/EOS requirements,148 reference comparisons and370 forwards through read-only reconstruction; no model/tokenizer/test/compiler replay. Historical failures preserved."
+    ]
+  },
+  "schema_version": 1
+}
