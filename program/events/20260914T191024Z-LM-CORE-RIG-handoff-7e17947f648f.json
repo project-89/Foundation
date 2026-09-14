@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-14T19:10:24.388513Z",
+  "branch": "codex/rr02-inventory-fix-20260914",
+  "commit": "893f42ca2ded7b97a2d6a90edab5f19111291f16",
+  "content_sha256": "7e17947f648fc2e8eaa7275254574d53d8ec564194d3d8215e53acda638ab40d",
+  "id": "20260914T191024Z-LM-CORE-RIG-handoff-7e17947f648f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "After accepted exact engineering placement, register this manifest then inert producer readiness and independent launchReviews before separateexecutor"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260914T191011Z-codex-retention-sensitivity-v12-author-ecc7dd2c",
+    "status": "complete",
+    "summary": "Prepared exact61-input V2 scientific manifest with unchangedscience and explicit spentV1 provenance; not registered or executed",
+    "validation": [
+      "Manifest command/claim/census align frozen prereg and60sourcepins plus binding; author-side manifest excluded from donor inventory to avoid hash cycles"
+    ]
+  },
+  "schema_version": 1
+}
