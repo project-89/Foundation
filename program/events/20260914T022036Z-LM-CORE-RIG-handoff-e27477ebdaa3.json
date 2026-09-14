@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-14T02:20:36.987448Z",
+  "branch": "main",
+  "commit": "07ad66af8b8352db3088550e50c838951231eea9",
+  "content_sha256": "e27477ebdaa3f7dc7f1ef719d84c9a07d8057b01809f5827eacdd721389d163e",
+  "id": "20260914T022036Z-LM-CORE-RIG-handoff-e27477ebdaa3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit exact handoff, register one engineering command, plan then execute once, independent review/adjudication."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260914T022026Z-codex-sol-096b56ab",
+    "status": "complete",
+    "summary": "Exact closed Qwen replacement qualification source placed on main before tests/download/model operation; no readiness credit.",
+    "validation": [
+      "Clean maine61482bb exactFFto07ad66af; only new sourcefolder and closed author event, prior negatives unchanged."
+    ]
+  },
+  "schema_version": 1
+}
