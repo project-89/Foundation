@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "RAW_CENSUS_AND_CAUSALITY",
+      "description": "Independent saved-data reconstruction of all1056 composition/704 trajectory slots,264strata,88lineage vectors,176oracle paths and9primary predicates; exact unconditioned contrasts.",
+      "evidence_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATE_AND_COST_LINKS",
+      "description": "Read/model/event identity links, actual80current-memory restarts,160closures, own-query ordering, B protection and retired costs independently checked.",
+      "evidence_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FROZEN_MODEL_CUSTODY",
+      "description": "Actual1674calls/8370forwards,74plants, unchanged endpoint digest and62inputs+7outputs+manifest authenticated; no reviewer inference.",
+      "evidence_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STRONG_CONTROL_TIES",
+      "description": "Treatment ties lookup/recurrent/attention/bypass at64/64; 16saturations and extra sampled endpoints retained; no superiority or efficiency claim.",
+      "evidence_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FINITE_PARTIAL_SCOPE",
+      "description": "Fixed screened census, coupled order/offsets and weak UNKNOWN-abstaining bypass cannot establish unseen-task or optimal partial-information advantage.",
+      "evidence_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CONDITIONAL_COOPERATIVE_LIMIT",
+      "description": "Conditional Lean laws, shared replay/backend, sampled process bounds and endpoint digests do not establish adaptive universality, continuous attestation or physical conformance.",
+      "evidence_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR02_QWEN_HYBRID_LEARNING_V2",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "foundation-ci",
+    "target_session_id": "20260914T193848Z-foundation-ci-0c497b5b"
+  },
+  "object_sha256": "825fe0bb77e8d79c541f5d1a95eb70872e7bf16cfe58a663f8c609449840cd5e",
+  "object_type": "review",
+  "prepublication_commit": "32d3af91a10198fd0c05f64f828cc80dd4f315da",
+  "prepublication_tree": "8e3de125df108dd36fc24977e94b2091b8f07321",
+  "punches": [
+    {
+      "description": "Treatment ties lookup/recurrent/attention/bypass at64/64; 16saturations and extra sampled endpoints retained; no superiority or efficiency claim.",
+      "evidence_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+      "punch_id": "STRONG_CONTROL_TIES",
+      "severity": "P2"
+    },
+    {
+      "description": "Fixed screened census, coupled order/offsets and weak UNKNOWN-abstaining bypass cannot establish unseen-task or optimal partial-information advantage.",
+      "evidence_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+      "punch_id": "FINITE_PARTIAL_SCOPE",
+      "severity": "P2"
+    },
+    {
+      "description": "Conditional Lean laws, shared replay/backend, sampled process bounds and endpoint digests do not establish adaptive universality, continuous attestation or physical conformance.",
+      "evidence_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+      "punch_id": "CONDITIONAL_COOPERATIVE_LIMIT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 11501,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-ad9a035f53f97c83b753572c9415fb3f/RR02_V2_RESULT_REVIEW_2026-09-14.md",
+    "sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4"
+  },
+  "review_kind": "result",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "c2694d1f04afa93200e23419b9a939334a84e3417dcd8da4a3e20b8995d221f4",
+    "role": "result_reviewer",
+    "session_id": "20260914T223108Z-fresh-lm-core-contract-referee-b41eb66a"
+  },
+  "schema_version": 2,
+  "target_sha256": "7056011c2fd203b4ad02d09898d70e6621079658faa114fb447b774edb5fb50c",
+  "target_type": "run_receipt",
+  "verdict": "PASS",
+  "work_id": "lmw2-ad9a035f53f97c83b753572c9415fb3f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a6e821dff26085b7144452b447dd49e0ce2fa27cc8acf3fecdef1fb7bf25c36a"
+}
