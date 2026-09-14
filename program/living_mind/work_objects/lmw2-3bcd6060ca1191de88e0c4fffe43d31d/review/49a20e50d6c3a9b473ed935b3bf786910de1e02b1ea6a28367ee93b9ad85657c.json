@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SAME_OBJECT",
+      "description": "Explicit external-memory interface, guarded read extension, own-query before revision, protected B and true current-memory process restart; no hidden-layer or physical oscillator substitution.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STRONG_CONTROLS",
+      "description": "All ten model arms plus independently reached same-read bypass retained; actual softmax attention and lookup/recurrent may win; ordinary UNKNOWN guesses not suppressed.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PARTIAL_BYPASS",
+      "description": "Bypass abstains on any missing fact even when Boolean answer determined; advantage over this control is not advantage over optimal partial-information reasoning.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CONDITIONAL_LIMIT",
+      "description": "Screened two-relation task, fixed-memory trajectories and conditional formal laws do not establish generalization, adaptive-history universality or intelligence.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR02_QWEN_HYBRID_LEARNING_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-sensitivity-v12-author",
+    "target_session_id": "20260914T181056Z-codex-retention-sensitivity-v12-author-ec874502"
+  },
+  "object_sha256": "49a20e50d6c3a9b473ed935b3bf786910de1e02b1ea6a28367ee93b9ad85657c",
+  "object_type": "review",
+  "prepublication_commit": "a2d117f8b1f99cd9c6e7a6aa6fd74549605494df",
+  "prepublication_tree": "fb3aa5f223a010c9d50a5d09ff4f4cda8a6ce0de",
+  "punches": [
+    {
+      "description": "Bypass abstains on any missing fact even when Boolean answer determined; advantage over this control is not advantage over optimal partial-information reasoning.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "punch_id": "PARTIAL_BYPASS",
+      "severity": "P2"
+    },
+    {
+      "description": "Screened two-relation task, fixed-memory trajectories and conditional formal laws do not establish generalization, adaptive-history universality or intelligence.",
+      "evidence_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+      "punch_id": "CONDITIONAL_LIMIT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 10937,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/RR02_SCIENTIFIC_LAUNCH_REVIEWS_2026-09-14.md",
+    "sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b"
+  },
+  "review_kind": "contract",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-contract-referee",
+    "context_sha256": "6e90570db2beb5a20a24b03dcd6ed5aead8f7d3a92293d3a7d37eb4f7a01dc5b",
+    "role": "contract_reviewer",
+    "session_id": "20260914T181504Z-fresh-lm-core-contract-referee-bd1b97ce"
+  },
+  "schema_version": 2,
+  "target_sha256": "92caf9ad802fb07eb005adcc415f1e37fc6ac44eb1870fc2d847845ccf5f77c5",
+  "target_type": "work_spec",
+  "verdict": "PASS",
+  "work_id": "lmw2-3bcd6060ca1191de88e0c4fffe43d31d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "92caf9ad802fb07eb005adcc415f1e37fc6ac44eb1870fc2d847845ccf5f77c5"
+}
