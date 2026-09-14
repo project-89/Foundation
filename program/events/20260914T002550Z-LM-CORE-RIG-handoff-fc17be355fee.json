@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-14T00:25:50.771423Z",
+  "branch": "main",
+  "commit": "4d10124b6db33381bb8c49e0ad1456d3d0c7333d",
+  "content_sha256": "fc17be355feeb22c32200a9e4dc13a3cd7452e73074569924341e22de46e97bb",
+  "id": "20260914T002550Z-LM-CORE-RIG-handoff-fc17be355fee",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "One g1 command under Decision06c9e7ea with866outer/836checker; remaining SOFTWARE recheck and terminal Decision."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260914T002544Z-codex-sol-aea2be26",
+    "status": "complete",
+    "summary": "Exact corrected source and authorized g1 Spec8aebcdd2 prospectively placed; no readiness or source acceptance before actual g1 qualification.",
+    "validation": [
+      "Exact8-path FF; clean main; no unchanged historical source/result edits; git diff --check"
+    ]
+  },
+  "schema_version": 1
+}
