@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-14T01:13:51.973633Z",
+  "branch": "main",
+  "commit": "dd8bb229d842e953d62ac38443641d4f8b810548",
+  "content_sha256": "edc27a33494d1ba38e64c9a7c05e8e30ed5cf6033b58602a8a8650d96b9c3973",
+  "id": "20260914T011351Z-LM-CORE-RIG-handoff-edc27a33494d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit exact integration handoff then register one new engineering diagnostic; one execution and independent closeout only."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260914T011344Z-codex-sol-57e11175",
+    "status": "complete",
+    "summary": "Exact closed prospective RR02 diagnostic source transported to main; no fixtures/inference yet and no readiness credit.",
+    "validation": [
+      "Clean main ancestry FF from685f0a2 to exactdd8bb229; source+PLAN+closed author event only, no unrelated changes."
+    ]
+  },
+  "schema_version": 1
+}
