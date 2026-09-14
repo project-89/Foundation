@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-14T18:35:58.616236Z",
+  "branch": "main",
+  "commit": "fddeec5de8d3f8f95a4a0d180988c3c91fafbbc9",
+  "content_sha256": "c6f69d8ef9db6a04b9c1de08b02a2e13f58ed693ec837c6e29096aefae855149",
+  "id": "20260914T183558Z-LM-CORE-RIG-handoff-c6f69d8ef9db",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Stop for fresh user authority before any inventory-format repair, new qualification or separately registered scientific attempt; same-Work retry forbidden"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260914T183538Z-codex-sol-121d9640",
+    "status": "complete",
+    "summary": "Placed exact13-path RR02 failed-execution custody under BLOCKED Decision079d72be; main now retains raw failure, spent claim, original PASS and final FATAL, no source changes or scientific result",
+    "validation": [
+      "Root read complete FATAL and Decision native objects/reports; exact hashes, clean main predecessor, source diff empty and FFonly to closed fddeec5d; originals publication fence and empty Store preserved"
+    ]
+  },
+  "schema_version": 1
+}
