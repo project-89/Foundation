@@ -23,7 +23,7 @@ def prepare(tokenizer, query):
     if type(rendered) is not str or rendered != prompt(query):
         raise ValueError("native chat rendering differs from frozen wrapper")
     ids = tokenizer.encode(rendered, add_special_tokens=False)
-    native_ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True)
+    native_ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_dict=False)
     for values in (ids, native_ids):
         if (type(values) is not list or not values or len(values) >= 256 or
                 any(type(x) is not int or not 0 <= x < 2**31 for x in values)):

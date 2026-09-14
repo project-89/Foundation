@@ -161,7 +161,12 @@ class InstrumentTests(unittest.TestCase):
         q = E.queries()[0]
         tokenizer = FakeTokenizer(q)
         self.assertEqual(P.prepare(tokenizer, q), (P.prompt(q), [11, 12]))
-        self.assertEqual(tokenizer.calls, [False, True])
+        self.assertEqual(tokenizer.calls, [(False, True), (True, False)])
+        messages = [{"role": "user", "content": P.user_prompt(q)}]
+        self.assertEqual(FakeTokenizer(q).apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True), {"input_ids": [11, 12]})
+        self.assertEqual(FakeTokenizer(q).apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True, return_dict=False), [11, 12])
 
     def test_template_drift_denied(self):
         q = E.queries()[0]
@@ -213,11 +218,13 @@ class FakeTokenizer:
         assert text == self.rendered and add_special_tokens is False
         return [11, 12]
 
-    def apply_chat_template(self, messages, *, tokenize, add_generation_prompt):
+    def apply_chat_template(self, messages, *, tokenize, add_generation_prompt, return_dict=True):
         assert messages == [{"role": "user", "content": P.user_prompt(self.query)}]
         assert add_generation_prompt is True
-        self.calls.append(tokenize)
-        return self.native_ids if tokenize else self.rendered
+        self.calls.append((tokenize, return_dict))
+        if not tokenize:
+            return self.rendered
+        return {"input_ids": self.native_ids} if return_dict else self.native_ids
 
 
 if __name__ == "__main__":

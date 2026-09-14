@@ -31,10 +31,10 @@ def interrupted(signum, frame):
 
 
 def main():
-    output = FOLDER / "instrument_result.json"
+    output = FOLDER / "instrument_result.g1.json"
     if output.exists() or output.is_symlink():
         raise FileExistsError("exclusive result already exists; no replay")
-    budget = control.Budget(seconds=870)
+    budget = control.Budget(seconds=836)
     handlers = {sig: signal.signal(sig, interrupted) for sig in (signal.SIGINT, signal.SIGTERM)}
     result = {"schema": "rr02-native-chat-instrument-v1", "credit": False,
               "learning_executed": False, "scientific_execution": False,
@@ -93,7 +93,7 @@ def main():
         result["resources"] = {"elapsed_seconds": time.monotonic() - budget.started,
                                "peak_observed_rss_bytes": budget.peak_observed_rss,
                                "worker_stream_bytes": budget.stream_bytes,
-                               "outer_seconds_limit": 900, "checker_seconds_limit": 870,
+                               "outer_seconds_limit": 866, "checker_seconds_limit": 836,
                                "rss_ceiling_bytes": control.RSS_BYTES,
                                "disk_floor_bytes": control.FREE_BYTES,
                                "stream_ceiling_bytes": control.STREAM_BYTES,
