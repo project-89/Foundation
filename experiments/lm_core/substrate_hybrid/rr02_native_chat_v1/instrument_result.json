@@ -1,0 +1,42 @@
+{
+  "credit": false,
+  "error": "SupervisionFailure(\"command failure: RuntimeError('child exit 1'); cleanup failure: None\")",
+  "learning_executed": false,
+  "resources": {
+    "checker_seconds_limit": 870,
+    "disk_floor_bytes": 21474836480,
+    "elapsed_seconds": 11.188539333059452,
+    "measurement": "sampled checker plus cooperative owned group; not a hard OS bound",
+    "outer_seconds_limit": 900,
+    "peak_observed_rss_bytes": 1130889216,
+    "rss_ceiling_bytes": 6442450944,
+    "stream_ceiling_bytes": 16777216,
+    "worker_stream_bytes": {
+      "stderr": 1475,
+      "stdout": 0
+    }
+  },
+  "rulers": {
+    "correct": {
+      "abstain": 0,
+      "constant_false": 16,
+      "constant_true": 16,
+      "copy_amber": 16,
+      "copy_violet": 16,
+      "exact_boolean_executor": 32,
+      "instruction_only_prior": 24,
+      "opposite": 0
+    },
+    "denominator": 32
+  },
+  "schema": "rr02-native-chat-instrument-v1",
+  "scientific_execution": false,
+  "source_lock_sha256": "ac41fa948af3fbad1269fad9da6e1ff6c38641885dc930ae71964e02936419f6",
+  "status": "operational_failure",
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 17,
+    "skipped": 0
+  }
+}
