@@ -1,0 +1,168 @@
+{
+  "candidate_commit": "fb4bb568a81b9e134f4c1735df2bcf7efc2878d3",
+  "candidate_tree": "25e2cf15c71460b0497c9bfabcdaf85643457a87",
+  "changed_paths": [
+    "experiments/lm_core/command_center/research_registration.py",
+    "experiments/lm_core/command_center/scientific_result_publisher.py",
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-8d6586c618858e140c4704e8a134a5a5/CHECK_RR02_HYBRID_INVENTORY_REPAIR_V2.g0.5af446229dc3043f58ac4bf30d08f8a655e66d5dc684f1c58a0864863a8f4f48.operational.json",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/PLAN.md",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/REVIEW_SCOPE.md",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/execution.py",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/production_binding.py",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/publication.py",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/runner.py",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/scientific_preregistration.json",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_binding.py",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_inventory.py",
+    "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_publication.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "3b7219dc2751b37da01655718f6a14045e246085",
+    "candidate_parent_tree": "6e0e69dda82475bb132b97e2b53722cb80e7e914",
+    "is_clean": true,
+    "main_commit": "3b7219dc2751b37da01655718f6a14045e246085",
+    "main_tree": "6e0e69dda82475bb132b97e2b53722cb80e7e914",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 17947,
+      "change": "modified",
+      "git_blob": "2f91ec0298e1e378070bfb19c171658745c81205",
+      "mode": "100644",
+      "path": "experiments/lm_core/command_center/research_registration.py",
+      "sha256": "ac0c744f0a1814d9cb120e9d58e2fd675692705a58316baae4fc324301ac1de9"
+    },
+    {
+      "bytes": 231685,
+      "change": "modified",
+      "git_blob": "f223b96ed7e1fe6baca5a20b154d2e82a6acb5ef",
+      "mode": "100644",
+      "path": "experiments/lm_core/command_center/scientific_result_publisher.py",
+      "sha256": "19b13e59739550fb6864dbd932a9a88488c0148c78da135ad644381b4e0f51df"
+    },
+    {
+      "bytes": 3765,
+      "change": "added",
+      "git_blob": "818c9f05e50dee2bf42f97bf602d35c88a9c6377",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8d6586c618858e140c4704e8a134a5a5/CHECK_RR02_HYBRID_INVENTORY_REPAIR_V2.g0.5af446229dc3043f58ac4bf30d08f8a655e66d5dc684f1c58a0864863a8f4f48.operational.json",
+      "sha256": "d924c388240ce94bf7354807ebb9f9b3c8d25d8b77f7107f7a76ab7f172e0335"
+    },
+    {
+      "bytes": 5407,
+      "change": "added",
+      "git_blob": "626de29e9c6c1c097dcfca5255181c9b18ca81f5",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/PLAN.md",
+      "sha256": "e56a9340f9dfa69387527d4d528ecffb6456daffb33d5389f1227918addbf9bd"
+    },
+    {
+      "bytes": 4034,
+      "change": "added",
+      "git_blob": "cbc44a561b7843cb3d9e2f6e6467b9f1cae2aafc",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/REVIEW_SCOPE.md",
+      "sha256": "f8857f6bb4af42e68e4b4fc242058842040161fa7cacda9afe884c09e52538ea"
+    },
+    {
+      "bytes": 6443,
+      "change": "added",
+      "git_blob": "b1a1446ce273eb577c9373e7151cb9213cacdf6f",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/execution.py",
+      "sha256": "56131b6d5637aa82ee28771992e95439d3f1b792e6fd3eeea239f88f39b7c8ad"
+    },
+    {
+      "bytes": 17518,
+      "change": "added",
+      "git_blob": "3fabc247a214c6f3c35f242323530df99e99f3a4",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/production_binding.py",
+      "sha256": "c9ea4dc182941f68eac387fb73f716c713bf12579659f87d8a4afe8cb4bef906"
+    },
+    {
+      "bytes": 12913,
+      "change": "added",
+      "git_blob": "2684b8b32f0939e16076e21e43135ce0c794ca53",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/publication.py",
+      "sha256": "b55a611d5fd8adfe075c9fed30c49042c30ae2391ec3ad0923fec51d75811885"
+    },
+    {
+      "bytes": 5495,
+      "change": "added",
+      "git_blob": "e688c2c93dad06cfdd42d184cd134226ea174687",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/runner.py",
+      "sha256": "3df7a1e10fa002fab73aa8222f32a8f366bceeb92ff1314255dd54baf4425b82"
+    },
+    {
+      "bytes": 9846,
+      "change": "added",
+      "git_blob": "9244e8c072bcbdeb6f64a6ffc477eab2813c2c80",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/scientific_preregistration.json",
+      "sha256": "45fa00182785533a8d33a439192db7b55b518887ac836067c5634afd0c66e687"
+    },
+    {
+      "bytes": 4102,
+      "change": "added",
+      "git_blob": "53334923b36ee5b71bc2b2c26f022c0891d154df",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_binding.py",
+      "sha256": "18b740a9971e67cbda1684021753c76ba3c0068343ebd01f6159c8fab1dfa766"
+    },
+    {
+      "bytes": 5721,
+      "change": "added",
+      "git_blob": "4364c3d0025ab959e15e72a939b5105c3c9c991b",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_inventory.py",
+      "sha256": "b23df4801e28c1667278b38fe869021d87e92ffabbdda8f58894a389b80007b5"
+    },
+    {
+      "bytes": 13147,
+      "change": "added",
+      "git_blob": "ac940be3bb7f3d4ceb7ed53cfa1d076d8d2f036d",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v2/test_publication.py",
+      "sha256": "7c32c4175fda57a4b69dc6adaa1bbadeb3087cc0a36f88ce3d861f9ce75778ac"
+    }
+  ],
+  "display_id": "RR02_HYBRID_INVENTORY_REPAIR_V2",
+  "focused_receipts": [
+    {
+      "argv_sha256": "c14ee90aa1de004c9496026d9f9556439ce3eb4c02c3f80b58dabbf5a88832fd",
+      "command_id": "CHECK_RR02_HYBRID_INVENTORY_REPAIR_V2",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 3765,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8d6586c618858e140c4704e8a134a5a5/CHECK_RR02_HYBRID_INVENTORY_REPAIR_V2.g0.5af446229dc3043f58ac4bf30d08f8a655e66d5dc684f1c58a0864863a8f4f48.operational.json",
+      "receipt_sha256": "d924c388240ce94bf7354807ebb9f9b3c8d25d8b77f7107f7a76ab7f172e0335",
+      "stderr_bytes": 687,
+      "stderr_sha256": "ddb08013ada226ea271be272ff7d630bc028a453ff335f8a9414df8285c3825e",
+      "stdout_bytes": 3208,
+      "stdout_sha256": "d985501f3f92c54ea1be4dbb13ba63ed8aee4a5110de360d7d6c759b806f5501"
+    }
+  ],
+  "object_sha256": "d22d89fb6d0cbc16558358d7429d6bd5c16ecdc0755b8a4d4bc8e328fb4bd151",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "5af446229dc3043f58ac4bf30d08f8a655e66d5dc684f1c58a0864863a8f4f48"
+  ],
+  "prepublication_commit": "fb4bb568a81b9e134f4c1735df2bcf7efc2878d3",
+  "prepublication_tree": "25e2cf15c71460b0497c9bfabcdaf85643457a87",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e92fd5e0a7d7ab80904c2ccd08aee7df6e2bcfd05616a470329b4e298c629d2a",
+    "role": "producer",
+    "session_id": "20260914T191057Z-codex-retention-builder-v1-4-0223fa3a"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-8d6586c618858e140c4704e8a134a5a5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "5af446229dc3043f58ac4bf30d08f8a655e66d5dc684f1c58a0864863a8f4f48"
+}
