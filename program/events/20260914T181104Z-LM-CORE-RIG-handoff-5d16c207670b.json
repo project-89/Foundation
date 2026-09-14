@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-14T18:11:04.105763Z",
+  "branch": "codex/register-fe43d31d-abe92eb2",
+  "commit": "7b80dfbe8434e786f0d9e45f1ddd116d39445802",
+  "content_sha256": "5d16c207670bc036ee91567bf8de7aaec3fc80f69b61f7ca0df110b3df701f0a",
+  "id": "20260914T181104Z-LM-CORE-RIG-handoff-5d16c207670b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-3bcd6060ca1191de88e0c4fffe43d31d"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260914T181056Z-codex-retention-sensitivity-v12-author-ec874502",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR02_QWEN_HYBRID_LEARNING_V1 (lmw2-3bcd6060ca1191de88e0c4fffe43d31d).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
