@@ -1,0 +1,73 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "INVENTORY_ENCODING",
+      "description": "Confirmed frozen runner compares compact3006-byte JSON to accepted indented3462-byte inventory; actual raw hash and parsed object match provision but comparison necessarily fails.",
+      "evidence_sha256": "a66f5bedb67c1a9d9be93d2b886d322c54c152979608a3cabf34ed1dd3569636",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "MISSED_LOCATOR_SEAM",
+      "description": "This blocker escaped engineering fixtures and my prior SOFTWARE launch PASS; producer refusal stopped before locate and synthetic rehearsal did not exercise accepted provisioning serialization.",
+      "evidence_sha256": "a66f5bedb67c1a9d9be93d2b886d322c54c152979608a3cabf34ed1dd3569636",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "ACTUAL_FAILURE_CUSTODY",
+      "description": "Four committed raw files authenticate byte-for-byte against native archive; actual separate executor exit1 pre-model, spent exclusive claim and empty Store preserved.",
+      "evidence_sha256": "a66f5bedb67c1a9d9be93d2b886d322c54c152979608a3cabf34ed1dd3569636",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NO_RESULT_OR_RETRY",
+      "description": "Native publisher correctly rejects failed execution and preserves credit-false incident; no RunReceipt/RESULT, scientific hypothesis outcome, source repair, claim reset or retry authority.",
+      "evidence_sha256": "a66f5bedb67c1a9d9be93d2b886d322c54c152979608a3cabf34ed1dd3569636",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR02_QWEN_HYBRID_LEARNING_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260914T181255Z-codex-retention-builder-v1-4-f8316fd5"
+  },
+  "object_sha256": "3aaedad2fcfdc930b6d458050ac8a08da011e4c16543ec719644606d24dbb773",
+  "object_type": "review",
+  "prepublication_commit": "b074fded65d74dc0b995e55a032cf60421855576",
+  "prepublication_tree": "5b9c9e28c949cc2a106d90b01ad975991c139bff",
+  "punches": [
+    {
+      "description": "Confirmed frozen runner compares compact3006-byte JSON to accepted indented3462-byte inventory; actual raw hash and parsed object match provision but comparison necessarily fails.",
+      "evidence_sha256": "a66f5bedb67c1a9d9be93d2b886d322c54c152979608a3cabf34ed1dd3569636",
+      "punch_id": "INVENTORY_ENCODING",
+      "severity": "P0"
+    },
+    {
+      "description": "This blocker escaped engineering fixtures and my prior SOFTWARE launch PASS; producer refusal stopped before locate and synthetic rehearsal did not exercise accepted provisioning serialization.",
+      "evidence_sha256": "a66f5bedb67c1a9d9be93d2b886d322c54c152979608a3cabf34ed1dd3569636",
+      "punch_id": "MISSED_LOCATOR_SEAM",
+      "severity": "P1"
+    }
+  ],
+  "report": {
+    "bytes": 5308,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/RR02_RUNTIME_FAILURE_SOFTWARE_REVIEW_2026-09-14.md",
+    "sha256": "a66f5bedb67c1a9d9be93d2b886d322c54c152979608a3cabf34ed1dd3569636"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "a66f5bedb67c1a9d9be93d2b886d322c54c152979608a3cabf34ed1dd3569636",
+    "role": "software_reviewer",
+    "session_id": "20260914T182639Z-fresh-lm-core-software-referee-9c023ed1"
+  },
+  "schema_version": 2,
+  "target_sha256": "b1dc08876d89b81923faf3c0c4f349080e00eac591b94ec2b61a644985f95595",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-3bcd6060ca1191de88e0c4fffe43d31d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "92caf9ad802fb07eb005adcc415f1e37fc6ac44eb1870fc2d847845ccf5f77c5"
+}
