@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-14T01:14:22.608607Z",
+  "branch": "codex/register-0589e897-bfc0977d",
+  "commit": "75a566ec7a0c6a9ef324914c56f768b393aac23a",
+  "content_sha256": "6abc7b0faef51a849d595ccf5c8bad716bf412a58d8ceaf3cd9a8f7bc5b49797",
+  "id": "20260914T011422Z-LM-CORE-RIG-handoff-6abc7b0faef5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-82420a652e50b6d7f80ce0310589e897"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260914T011413Z-codex-retention-sensitivity-v12-author-2fc2881c",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR02_CAUSE_DIAGNOSTIC_V1 (lmw2-82420a652e50b6d7f80ce0310589e897).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
