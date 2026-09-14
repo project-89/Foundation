@@ -1,0 +1,109 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_SOURCE_CUSTODY",
+      "description": "Native objects,20source/history pins,argv/environment and exact receipt/result postimages authenticate; original failures preserved.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FULL_CORPUS_RECONSTRUCTION",
+      "description": "Independent raw-only164contexts/984continuations,all24forced+4greedycells,28copyrecords,88contrasts,strata,rulers and historical comparisons match without author evaluator import.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REFERENCE_AND_BOUNDARY",
+      "description": "All1476token/984continuation comparisons within frozen1e-4; zero984joint-tokenization mismatches; old40context scores performat reproduce exactly.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AGGREGATION_NOT_SUFFICIENT",
+      "description": "Identical-logit means flip32/32native uppercase actions but leave16/32accuracy; no cell exceeds19/32 versus predeclared prior24/32. No unique repaired cause.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "GENERATION_COPY_LIMIT",
+      "description": "Greedy complete coverage0,0,5,3 of32; correctness0,0,2,2. Nativecopy leading labels succeed, but fourcopycontexts and leadingparser do not certify exact/general instruction compliance.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "BUNDLED_SELECTION_LIMIT",
+      "description": "Case/segmentation,spacing,native system wrapper and rules are bundles on post-failure screened tasks; no winner/readiness/scientific or substrate-learning claim.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SOURCE_BACKED_TRUST",
+      "description": "Same-backend references,syntheticfixtures,sourcecounted3115forwards,batchdigests and sampledcooperativecustody are not independent inference/profiler/OS proof.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "TERMINAL_DELIVERY_ONLY",
+      "description": "One actual exit0 diagnosticcomplete,errornull,no lifecycle errors; all negative data retained. Zero correction/retry/autofix or follow-on authority.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR02_CAUSE_DIAGNOSTIC_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260914T011648Z-codex-retention-builder-v1-4-ad820e44"
+  },
+  "object_sha256": "70f1ce73524996d40fd58280ffb88db4df0e18d2720e6e5b90ca797d5562cb2d",
+  "object_type": "review",
+  "prepublication_commit": "9b79ef7a9e7fca6a2e06796e5ef8f672d09b16b4",
+  "prepublication_tree": "f04103bf09209ec4498b9d015bf876acbea22af3",
+  "punches": [
+    {
+      "description": "Identical-logit means flip32/32native uppercase actions but leave16/32accuracy; no cell exceeds19/32 versus predeclared prior24/32. No unique repaired cause.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "punch_id": "AGGREGATION_NOT_SUFFICIENT",
+      "severity": "P2"
+    },
+    {
+      "description": "Greedy complete coverage0,0,5,3 of32; correctness0,0,2,2. Nativecopy leading labels succeed, but fourcopycontexts and leadingparser do not certify exact/general instruction compliance.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "punch_id": "GENERATION_COPY_LIMIT",
+      "severity": "P2"
+    },
+    {
+      "description": "Case/segmentation,spacing,native system wrapper and rules are bundles on post-failure screened tasks; no winner/readiness/scientific or substrate-learning claim.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "punch_id": "BUNDLED_SELECTION_LIMIT",
+      "severity": "P2"
+    },
+    {
+      "description": "Same-backend references,syntheticfixtures,sourcecounted3115forwards,batchdigests and sampledcooperativecustody are not independent inference/profiler/OS proof.",
+      "evidence_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+      "punch_id": "SOURCE_BACKED_TRUST",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 10689,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-82420a652e50b6d7f80ce0310589e897/RR02_CAUSE_DIAGNOSTIC_SOFTWARE_REVIEW_2026-09-14.md",
+    "sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "89484a8ce4179ad1a8e24a66ffad6ec2346262999600c096daea18d9c741d677",
+    "role": "software_reviewer",
+    "session_id": "20260914T012437Z-fresh-lm-core-software-referee-35ab550a"
+  },
+  "schema_version": 2,
+  "target_sha256": "82ff2dafc85d2b8f89b8cf24de55c9fe76a3e1f05dda9ffe5b08443b4d86091c",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-82420a652e50b6d7f80ce0310589e897",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "104b9732aaf26352b82f4568acb5905243d185166c5d906d4afa3dbf5dcfb52d"
+}
