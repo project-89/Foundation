@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-ci",
+  "at": "2026-09-14T18:21:24.540779Z",
+  "branch": "codex/run-fe43d31d-20260914t182110z-973dd9c6",
+  "commit": "dde4878cf230776bd35919e288e289b415bee46a",
+  "content_sha256": "90180d255de546b49baa77abfb63f7f52e0f3e0e6713d99fd208e71f70c5435f",
+  "id": "20260914T182124Z-LM-CORE-RIG-handoff-90180d255de5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? experiments/lm_core/execution_leases/rr02_qwen_hybrid_learning_v1/"
+    ],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "executor",
+    "session": "20260914T182112Z-foundation-ci-7c4f4967",
+    "status": "failed",
+    "summary": "researchctl run 20260914T182110Z-fe43d31d-run-rr02-qwen-hybrid-lea-973dd9c6: failed",
+    "validation": [
+      "command=RUN_RR02_QWEN_HYBRID_LEARNING_V1"
+    ]
+  },
+  "schema_version": 1
+}
