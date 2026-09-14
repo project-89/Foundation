@@ -1,0 +1,91 @@
+{
+  "causal_inputs": [
+    "8aebcdd2d2ce6b1ce6c1f69e95339229124b01e4f2b20f491e51f691b35aed91",
+    "9ba30ebca31854388c8f1d73e6e3a7abfaf154b76875132b0ea775de74c0d932",
+    "ebadf3de16079e67a00b07a08ee64858b3030a17250c8e25beee08927317a989"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr02-native-chat-finite-composition-instrument",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d",
+          "experiments/lm_core/research_manifests/lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+          "experiments/lm_core/substrate_hybrid/rr02_composition_v1/evaluator.py",
+          "experiments/lm_core/substrate_hybrid/rr02_composition_v1/protocol.py",
+          "experiments/lm_core/substrate_hybrid/rr02_native_chat_v1",
+          "experiments/lm_core/substrate_hybrid/sh06"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d",
+          "experiments/lm_core/substrate_hybrid/rr02_native_chat_v1"
+        ]
+      },
+      "statement": "Deny claim `rr02-native-chat-finite-composition-instrument` as readiness for a learning study. Native BLOCKED has null integration commit/tree, no correction edges and no supersession edges. Preserve this authentic complete negative and successful machinery subsets without positive source-readiness, scientific, hypothesis-state, registry, architecture or rung credit. No further correction, SOFTWARE round, test/model/tokenizer probe, inference retry, new Work/budget reset, prompt/model/suffix/scoring/task/threshold change, source repair, old-data rescore or full learning/scientific launch is authorized. Any future substantive experiment needs fresh user direction and prospective scope; no such authority is anticipated here.\n\nA separately leased integrator may verify canonical main remains clean at `ccd976022e8d8b4b9c21a996c598372b6ed03ace` and fast-forward only the exact negative-evidence custody descendant of reviewed `1916ddb716e2da98712e21e0b94bbc5edff8a988`, tree `11abfc91a4448611cabeb9091fd256c04c552b27`, plus this committed report/native Decision and closed adjudicator handoff. Inspected incoming paths are only this generation's focused receipt, `instrument_result.g1.json`, Candidate, SOFTWARE report/Review and producer/reviewer events `program/events/20260914T002831Z-LM-CORE-RIG-handoff-988aca3b031e.json` and `program/events/20260914T003306Z-LM-CORE-RIG-handoff-69c69f45871c.json`. Final custody may add only this report/Decision and ordinary handoff. Existing source and all original evidence/ancestry remain unchanged. This is custody permission, not positive integration/activation or future execution authority. No unrelated delta, whole-author branch, arbitrary merge, native-object cherry-pick, squash/rebase or evidence deletion is permitted; unexpected main advancement or overlap requires scope verification before placement."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "6d85429f689521c4df9aaf7ea96d21719e275982665875b6fe29ce077d44b675",
+    "role": "decision_maker",
+    "session_id": "20260914T003433Z-fresh-lm-core-evidence-adjudicator-0a0f331c"
+  },
+  "display_id": "RR02_NATIVE_CHAT_INSTRUMENT_V1",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260914T002218Z-codex-retention-sensitivity-v12-author-1e7fec07",
+      "20260914T002750Z-codex-retention-builder-v1-4-714ec234",
+      "20260914T003049Z-fresh-lm-core-software-referee-ea9e505a"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d",
+      "experiments/lm_core/research_manifests/lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+      "experiments/lm_core/substrate_hybrid/rr02_composition_v1/evaluator.py",
+      "experiments/lm_core/substrate_hybrid/rr02_composition_v1/protocol.py",
+      "experiments/lm_core/substrate_hybrid/rr02_native_chat_v1",
+      "experiments/lm_core/substrate_hybrid/sh06"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d",
+      "experiments/lm_core/substrate_hybrid/rr02_native_chat_v1"
+    ]
+  },
+  "object_sha256": "906e90603ffee92961e25619acfcf7f3ea415268e6ad86d62d399269b37dc142",
+  "object_type": "decision",
+  "prepublication_commit": "36f1ecf5bfcb9ee80e31f52d22e33c80be341fdc",
+  "prepublication_tree": "0f9088d66185eda239c9a1f527a5ced51c74aa98",
+  "report": {
+    "bytes": 9131,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d/RR02_NATIVE_CHAT_G1_TERMINAL_DECISION_2026-09-14.md",
+    "sha256": "6d85429f689521c4df9aaf7ea96d21719e275982665875b6fe29ce077d44b675"
+  },
+  "review_sha256s": [
+    "ebadf3de16079e67a00b07a08ee64858b3030a17250c8e25beee08927317a989"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "8aebcdd2d2ce6b1ce6c1f69e95339229124b01e4f2b20f491e51f691b35aed91"
+}
