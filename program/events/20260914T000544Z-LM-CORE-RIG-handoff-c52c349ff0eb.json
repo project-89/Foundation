@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-14T00:05:44.854048Z",
+  "branch": "codex/rr02-native-chat-instrument-20260913",
+  "commit": "4be8bcf8e1cec5400f749c9e544906fcae426e0a",
+  "content_sha256": "c52c349ff0eb8444d672d0188377e5a49c48dd363f3d9213a0050a74654f13e1",
+  "id": "20260914T000544Z-LM-CORE-RIG-handoff-c52c349ff0eb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Exact source-preparation FF to clean main, then new engineering registration,plan and one bounded command; independent SOFTWARE/results review and distinct Decision remain."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260914T000114Z-codex-retention-sensitivity-v12-author-e6c1626d",
+    "status": "complete",
+    "summary": "Frozen prospective native-chat-only RR02 instrument; old failed source/result unchanged. Six Python files syntax-parsed;17 non-model fixtures and actual model command not yet run. No execution or readiness credit.",
+    "validation": [
+      "Source lock pins17; model score arithmetic diff unchanged; syntax AST parse only; git diff --cached --check"
+    ]
+  },
+  "schema_version": 1
+}
