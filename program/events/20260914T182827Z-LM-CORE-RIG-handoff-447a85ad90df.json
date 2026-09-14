@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-14T18:28:27.506946Z",
+  "branch": "codex/run-fe43d31d-20260914t182110z-973dd9c6",
+  "commit": "e3a0f5d3fb71497eea768589c4ced95f81e92700",
+  "content_sha256": "447a85ad90dfb5744fc6ba8582f64ec41096c046cb29116e39e08f88235a4221",
+  "id": "20260914T182827Z-LM-CORE-RIG-handoff-447a85ad90df",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator terminal BLOCKED/deny with no correction edges; preserve spent claim,raw failure/incident and prior PASS. No further review,source repair or retry authority."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260914T182639Z-fresh-lm-core-software-referee-9c023ed1",
+    "status": "complete",
+    "summary": "Published final SOFTWARE FATAL on unchanged RR02 Candidate: accepted inventory rejected by compact-versus-indented byte comparison; prior review miss acknowledged and all history preserved.",
+    "validation": [
+      "Read-only raw archive equality,receipt/incident hashes,accepted inventory seal and parsed/serialized comparison,43source seals,spent claim and empty Store; no imports/tests/model/learner/tapes or rerun."
+    ]
+  },
+  "schema_version": 1
+}
