@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-14T01:39:09.136686Z",
+  "branch": "codex/run-0589e897-20260914t011645z-5edd4baf",
+  "commit": "2321555b3982691f3158a62eee219396a6d48f65",
+  "content_sha256": "5f9c1fd67a62fdf8a3cbc300063265b477727094fa65459028254e4ef85ef1ae",
+  "id": "20260914T013909Z-LM-CORE-RIG-handoff-5f9c1fd67a62",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Separate integrator may verify unchanged clean main d7ce03f7fd83e1a313e80e5591971f755b5b14b7 and FF only reviewed evidence ancestry plus this report, single Decision and closed handoff. No readiness, production fix, retry, new Work or follow-on execution authorized."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260914T013632Z-fresh-lm-core-evidence-adjudicator-e025791d",
+    "status": "complete",
+    "summary": "Published distinct native Decision 5473a497ac1c42c3b1a70bd9361af83811454efe80116cec091f12da56d8a936: COMPLETE only for exact finite RR02 cause-diagnostic delivery; source/science/readiness remain unqualified by this result. Preserved adverse matrix, prior negative outcomes and API scar; no correction or supersession edges.",
+    "validation": [
+      "Authenticated exact Spec/Candidate/SOFTWARE and report, 20 main/run pins, raw/result/receipt hashes, 164 raw rows and bounded saved arithmetic; lm-work-show PASS, stage complete, no blockers. No new tests/model/tokenizer/learner/compiler execution or source/main changes."
+    ]
+  },
+  "schema_version": 1
+}
