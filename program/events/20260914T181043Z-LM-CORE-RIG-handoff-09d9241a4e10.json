@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-14T18:10:43.734830Z",
+  "branch": "main",
+  "commit": "ea4a1d8dab5a219c03baff7455945294325057bf",
+  "content_sha256": "09d9241a4e10bba1e7a7e3200035c72f04ad9ca9505af569d20dc9b78d588221",
+  "id": "20260914T181043Z-LM-CORE-RIG-handoff-09d9241a4e10",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register fixed RR02 scientific manifest, perform inert producer readiness, and require independent CONTRACT PREREG SOFTWARE before separate execution"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260914T181021Z-codex-sol-87610d11",
+    "status": "complete",
+    "summary": "Placed exact accepted RR02 engineering source and custody via protected fast-forward from 1898db2e to ea4a1d8d under Decision 9d5d24a0; all 43 bound source hashes and production binding unchanged",
+    "validation": [
+      "Exact 33-path scope, clean source tree, fast-forward ancestry, and 44 SHA-256 matches; no tests or scientific model/tape execution in this placement"
+    ]
+  },
+  "schema_version": 1
+}
