@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "RAW_SEAL_AND_CONTENT",
+      "description": "Repair preserves original raw3462-byte/hash seal and duplicate-checked canonical content/type identity; actual unmocked locator regression passes without Backend/model/tapes.",
+      "evidence_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_SOURCE_CUSTODY",
+      "description": "Canonical native objects/receipt/streams,12donor postimages,60seals/binding and94saved tests authenticated; no source replacement or whole-author merge.",
+      "evidence_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HISTORICAL_MISS",
+      "description": "Real compact-versus-indented defect escaped my prior review and fixtures; old PASS/FATAL/blocked Work/source and spent claim remain immutable.",
+      "evidence_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "REUSED_SCIENCE",
+      "description": "V1 scientific modules/census/domains/limits/thresholds unchanged; V2 launcher and fixed route name actual V1 worker/import paths and distinct protocol/output/claim.",
+      "evidence_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LOCATOR_NOT_MODEL",
+      "description": "Actual locator authenticates runtime/inventory only; no Qwen initialization,74plants or scientific completion established by these94fixtures.",
+      "evidence_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SYNTHETIC_AND_CLAIM_LIMITS",
+      "description": "Full rehearsal has fabricated model/process records and shared replay; two actual lookup closures do not prove future160segments. Partial-symbolic/strong-control/conditional-law/sampled-bound limits remain.",
+      "evidence_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR02_HYBRID_INVENTORY_REPAIR_V2",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260914T191057Z-codex-retention-builder-v1-4-0223fa3a"
+  },
+  "object_sha256": "0739af326bf9a40343609e2b14e2fab50cf3bc71adc71beee2ecff0b610aa318",
+  "object_type": "review",
+  "prepublication_commit": "b7d01f5d78c3c38ad1d56c234e99e1302358bf85",
+  "prepublication_tree": "0480eb5efb5961d4318f49bafa4eb3ac79dfb89f",
+  "punches": [
+    {
+      "description": "Real compact-versus-indented defect escaped my prior review and fixtures; old PASS/FATAL/blocked Work/source and spent claim remain immutable.",
+      "evidence_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+      "punch_id": "HISTORICAL_MISS",
+      "severity": "P2"
+    },
+    {
+      "description": "Actual locator authenticates runtime/inventory only; no Qwen initialization,74plants or scientific completion established by these94fixtures.",
+      "evidence_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+      "punch_id": "LOCATOR_NOT_MODEL",
+      "severity": "P2"
+    },
+    {
+      "description": "Full rehearsal has fabricated model/process records and shared replay; two actual lookup closures do not prove future160segments. Partial-symbolic/strong-control/conditional-law/sampled-bound limits remain.",
+      "evidence_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+      "punch_id": "SYNTHETIC_AND_CLAIM_LIMITS",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7088,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8d6586c618858e140c4704e8a134a5a5/RR02_V2_INVENTORY_SOFTWARE_REVIEW_2026-09-14.md",
+    "sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "3cbad24e52e80c08e12fa8832df9ea0d1b8ea47f7699f1843a57f53eae24406e",
+    "role": "software_reviewer",
+    "session_id": "20260914T191444Z-fresh-lm-core-software-referee-9c16ecd1"
+  },
+  "schema_version": 2,
+  "target_sha256": "d22d89fb6d0cbc16558358d7429d6bd5c16ecdc0755b8a4d4bc8e328fb4bd151",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-8d6586c618858e140c4704e8a134a5a5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "5af446229dc3043f58ac4bf30d08f8a655e66d5dc684f1c58a0864863a8f4f48"
+}
