@@ -1,0 +1,84 @@
+{
+  "causal_inputs": [
+    "3aaedad2fcfdc930b6d458050ac8a08da011e4c16543ec719644606d24dbb773",
+    "49a20e50d6c3a9b473ed935b3bf786910de1e02b1ea6a28367ee93b9ad85657c",
+    "572a29c106540eaaa814d25cee85e1be8d90fa473a88b054e4f360cc3dd95d23",
+    "92caf9ad802fb07eb005adcc415f1e37fc6ac44eb1870fc2d847845ccf5f77c5",
+    "94073151ceff772eb333f3c0d17299b327dab9223075a025bb9485e00c38169f",
+    "b1dc08876d89b81923faf3c0c4f349080e00eac591b94ec2b61a644985f95595"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr02-finite-compositional-memory-learning-v1",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d"
+        ],
+        "write_paths": [
+          "experiments/lm_core/execution_leases/rr02_qwen_hybrid_learning_v1/governed-v1.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d"
+        ]
+      },
+      "statement": "Deny rr02-finite-compositional-memory-learning-v1 as unestablished: the one separate scientific invocation exited1 before model/tapes because the frozen locator rejects valid indented inventory bytes using compact serialization. Preserve all three launch PASS Reviews and final SOFTWARE FATAL; no scientific negative or accepting RunReceipt/RESULT exists. No correction/supersession, retry, repair, new Work, further review, publication/recovery/fence mutation or scientific/registry/rung credit is authorized. Prior finite engineering acceptance is not revoked. A separately leased integrator may verify clean main dde4878cf230776bd35919e288e289b415bee46a and FF only the exact closed failure-custody descendant of 25dc6665d9c310e8d0704916e1f304c8e4353150/tree6e6161f29084faa35aebb457164833f4915f71c1 plus this report, Decision and closed adjudicator handoff. The bound report enumerates the ten incoming failure-only paths: spent claim, four original-byte archives, final SOFTWARE report/Review and three closed handoffs. No source changes, unrelated delta, whole author branch, arbitrary merge, squash/rebase, native-object cherry-pick or evidence deletion. Preserve original archive/fence/empty Store/readiness receipt. Integrator may append its exact-placement handoff. Unexpected main advancement or overlap requires scope verification. Future substantive repair/execution requires fresh user authority and prospective scope."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "1e7129ea623ea7583a3bed1bd1cbd89b970db938ad8246aa1c9fe58ea09d8db7",
+    "role": "decision_maker",
+    "session_id": "20260914T183051Z-fresh-lm-core-evidence-adjudicator-b7b483a1"
+  },
+  "display_id": "RR02_QWEN_HYBRID_LEARNING_V1",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-contract-referee",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260914T181056Z-codex-retention-sensitivity-v12-author-ec874502",
+      "20260914T181255Z-codex-retention-builder-v1-4-f8316fd5",
+      "20260914T181504Z-fresh-lm-core-contract-referee-bd1b97ce",
+      "20260914T181751Z-fresh-lm-core-software-referee-1ebfc04e",
+      "20260914T182639Z-fresh-lm-core-software-referee-9c023ed1"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d"
+    ],
+    "write_paths": [
+      "experiments/lm_core/execution_leases/rr02_qwen_hybrid_learning_v1/governed-v1.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d"
+    ]
+  },
+  "object_sha256": "079d72bea2e93f557420b8106a9fbdf58f9316df1e5338e1835ad61208d0dc27",
+  "object_type": "decision",
+  "prepublication_commit": "2392a4b681821a6d855465740631bee44097a4d1",
+  "prepublication_tree": "d576363e40ed10f51122a8bf3177e760e7700c84",
+  "report": {
+    "bytes": 6293,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3bcd6060ca1191de88e0c4fffe43d31d/RR02_RUNTIME_FAILURE_TERMINAL_DECISION_2026-09-14.md",
+    "sha256": "1e7129ea623ea7583a3bed1bd1cbd89b970db938ad8246aa1c9fe58ea09d8db7"
+  },
+  "review_sha256s": [
+    "3aaedad2fcfdc930b6d458050ac8a08da011e4c16543ec719644606d24dbb773",
+    "49a20e50d6c3a9b473ed935b3bf786910de1e02b1ea6a28367ee93b9ad85657c",
+    "572a29c106540eaaa814d25cee85e1be8d90fa473a88b054e4f360cc3dd95d23",
+    "94073151ceff772eb333f3c0d17299b327dab9223075a025bb9485e00c38169f"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-3bcd6060ca1191de88e0c4fffe43d31d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "92caf9ad802fb07eb005adcc415f1e37fc6ac44eb1870fc2d847845ccf5f77c5"
+}
