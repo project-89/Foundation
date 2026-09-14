@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-14T00:06:47.209611Z",
+  "branch": "codex/register-52fe954d-7fb774c4",
+  "commit": "af4b4a377e2042b7436353f647b63f7086479746",
+  "content_sha256": "a6849d3555ec7932b7f0da352572527faddfee4fe1cb19fe9f4b608b66e9c4e6",
+  "id": "20260914T000647Z-LM-CORE-RIG-handoff-a6849d3555ec",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260914T000636Z-codex-retention-sensitivity-v12-author-01e0aeec",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR02_NATIVE_CHAT_INSTRUMENT_V1 (lmw2-6dfbb4a22d6d1f482a2d3fbc52fe954d).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
