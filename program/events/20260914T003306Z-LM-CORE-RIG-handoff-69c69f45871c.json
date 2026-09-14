@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-14T00:33:06.825446Z",
+  "branch": "codex/run-52fe954d-20260914t002746z-0ef3663b",
+  "commit": "77e965cddc9a1f1249a7f55b24c0d43893a2a355",
+  "content_sha256": "69c69f45871c00567360229ec1d44fb48686906b6ac03a1537708b5e2cd4bc07",
+  "id": "20260914T003306Z-LM-CORE-RIG-handoff-69c69f45871c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct terminal Decision on exactg1Candidate and Reviewebadf3de; no further correction/retry/model configuration or full learning launch. Preserve both prior failures."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260914T003049Z-fresh-lm-core-software-referee-ea9e505a",
+    "status": "complete",
+    "summary": "Sole final SOFTWARE recheck complete: all72actualnative rowsTRUE,16/32complete0/16complement; FATALreadiness, successful correction/machinery and full negative evidence preserved.",
+    "validation": [
+      "Authenticated18pins/nativeg1grant/rawcustody and independent full72row arithmetic without evaluator/model/tokenizer/test execution; report committed before Review, single EOF newline verified."
+    ]
+  },
+  "schema_version": 1
+}
