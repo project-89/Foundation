@@ -1,6 +1,9 @@
 """Actual bounded subprocesses; exact accepted quiescence check on closure."""
 from pathlib import Path
+import os
+import selectors
 import sys
+import time
 
 from experiments.lm_core.substrate_hybrid.sh06.process_harness import Worker as BaseWorker, Budget
 from experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1.process_control import finish_group
@@ -12,12 +15,31 @@ SOURCE = "experiments/lm_core/substrate_hybrid/rr02_hybrid_learning_v1"
 
 class Worker(BaseWorker):
     def finish(self):
-        super().finish()
-        # Base closure drains/reaps but performs only its old single census.
-        # Keep failure cleanup eligible until the accepted second census ends.
-        self.closed = False
+        # Retain bounded drain/reap without invoking the old killpg(0) probe.
+        deadline = min(self.budget.deadline, time.monotonic() + 10)
+        self.process.stdin.close()
+        with selectors.DefaultSelector() as selector:
+            selector.register(self.process.stdout, selectors.EVENT_READ, "stdout")
+            selector.register(self.process.stderr, selectors.EVENT_READ, "stderr")
+            while selector.get_map():
+                self.budget.check()
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("worker graceful close deadline")
+                for key, _ in selector.select(.05):
+                    chunk = os.read(key.fileobj.fileno(), 65536)
+                    if not chunk:
+                        selector.unregister(key.fileobj)
+                        continue
+                    self.stream_bytes[key.data] += len(chunk)
+                    if self.stream_bytes[key.data] > 16 * 1024**2:
+                        raise RuntimeError("worker terminal stream ceiling")
+                    if key.data == "stdout":
+                        raise ValueError("unexpected trailing worker response")
+                    self.stderr.write(chunk)
+        if self.process.wait(timeout=max(.001, deadline - time.monotonic())) != 0:
+            raise RuntimeError("worker did not exit cleanly")
         self.quiescence = finish_group(self.process, terminate=False)
-        self.closed = True
+        self._closed()
 
     def abort(self):
         self.quiescence = finish_group(self.process, terminate=True)

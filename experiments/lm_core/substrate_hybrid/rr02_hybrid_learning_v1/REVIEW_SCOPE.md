@@ -28,3 +28,27 @@ Exact checkpoint bytes, new process identity/closure, restored coordinates and
 same-tape A readouts are separate records. Coordinator audit logs are retained;
 only protocol-permitted current memory crosses the worker restart. No hostile
 same-UID isolation or deletion of evaluator history is claimed.
+
+Built-rig preparation found the inherited BaseWorker.finish still invokes its
+old killpg(0) absence probe before the repaired check. The local wrapper now
+retains bounded drain/reap/exit checks directly, followed only by the accepted
+finish_group two-empty-census mechanism. No shared helper changes. A real two-
+process lookup fixture forbids the legacy probe and checks current restoration.
+
+Engineering qualification contains56 unittest methods:15 finite-ruler,10 memory/
+replay/process,28 closed-corpus custody and3 fixed-binding tests. They run once
+through the registered donor qualification command only, within1800seconds.
+Full eight-lineage rehearsal uses the disjoint engineering domain, real in-
+process memory and explicitly fabricated model/process records; no model/cache
+access, real inference or evaluation-domain tape. Synthetic closure records
+test the validator and never establish process facts; the separate actual
+two-process fixture tests real closure. No fixture output is scientific evidence.
+
+One exact-donor qualification uses the existing qualification_transaction API,
+not unqualified routing activation. The accepting engineering Decision must
+bind source/fixtures/publication binding and exact placement in clean main.
+Science retains exactly the four accepted prerequisite dependency triples;
+there is no cyclic dependency on the future Decision which qualifies this
+binding. Scientific launch reviews must explicitly authenticate that engineering
+acceptance and its unchanged main/source lineage. No receipt-only activation
+sequel, kernel/schema change, old-protocol disguise or generic publication bypass.
