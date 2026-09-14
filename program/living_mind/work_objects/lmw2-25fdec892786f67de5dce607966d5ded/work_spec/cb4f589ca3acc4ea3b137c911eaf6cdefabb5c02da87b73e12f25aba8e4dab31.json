@@ -1,0 +1,124 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "25fdec892786f67de5dce607966d5ded50432bbfc82a0a820abfb9bcd01340c1",
+    "role": "author",
+    "session_id": "20260914T022100Z-codex-retention-sensitivity-v12-author-cee1935f"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "rr02-qwen-finite-interface-readiness",
+      "max_rung": 0,
+      "statement": "Fresh user direction to keep working until unblocked authorizes one prospective replacement qualification under pinned PLAN.md and REVIEW_SCOPE.md, not reopening prior failures. Preserve diagnostic Worklmw2-82420a652e50b6d7f80ce0310589e897 COMPLETE5473a497 and both failed SmolLM readiness Work/native API scar, all SH06 adverse/bypass and RR01 conditional/strong-control/cost limits. Exact Qwen/Qwen3-4B-Instruct-2507 revisioncdbee75f17c01a7cc42f958dc650907174af0554; ten metadata/hash-locked files8060896487B provisioned exclusively in Git-common foundation-coordination-v1/research-runtime-v1/toolchains/rr02-qwen3-4b-v1 with model/ and pre-inference inventory.json. New dedicated cache is the sole declared non-repository engineering side effect; no downloads outside allowlist, no overwrite/oldcache/runtime/package changes or uploads. Reuse fully authenticated SH06venv, CPUfloat32fourthreads deterministic eager noKV, frozen before/after state digests with bounded byte-view hashing.20source/dependency/lock pins. One registered command16nonmodelfixtures, runtime authentication, bounded provisioning, one model load,74contexts (old72queries plusFALSE/TRUEcopy), strict complete result and provision inventory. Fixed exact oldusertext plus one system message, pinned native template/render/token agreement withreturn_dictFalse, bareuppercaseFALSE30351/TRUE20611singletons and jointidentity.148full+74prefix-reference+74..592greedy,max814forwards; reference1e-4; FALSEscoreties; greedyargmaxlowestIDties,max8tokens/EOS151645,strictentireuppercaseanswerwithsurroundingwhitespaceonly, no parsingrescue. Gate BOTH forced/greedy32/32,all16complements/16orders/8strata4of4,copy2/2both,EOSall34known+copy,reference/integrity/full74census. Preserve vehicle_infeasible or operational_failure honestly; no favorable subset/threshold tuning or automatic commandretry. At most one separately adjudicated machinerycorrection, never self-granted. Report bothunknownmapping32ceiling24,partialworlds64ceiling48,exactsymbolic32/32,prior24/32,copy/constants16/32,opposite/abstain0/32. Native3600s/checker3570s,30snetworkreads,20GiBdiskfloor with fullpayloadreserve,16MiBstreams,32GiBsampledRSS on64GiBhost; exactlocalcopyofacceptedprocesscontrol changes onlyRSS6to32GiB, sameownedcleanup/twoemptycensuses. Limits/sourcecounters/decodedhistory/frozendigests remain cooperative/sharedbackend/endpoint observations, not OS containment or independent inference. Source author and producer distinct from single independent SOFTWARE/results reviewer; distinct terminal Decision and exact closed source/evidence custody. Successful review may qualify ONLY exact finite supplied-fact interface as prerequisite to separately preregistered RR02 learning work. Bundledmodel/prompt/token/resource change on screened developmenttask, not model-size causal effect, general reasoning, independent holdout, efficiency or transformer/oscillator advantage. No learnerexecution, scientificlaunch/result, hypothesisstate/registry/rung/architecture promotion, physical conformance, continual/infinite learning,intelligence/consciousness claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr02-frozen-transformer",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "7d13d17deb83a7360d88330e3ae55ff87aaf3d2acc0a96dee9c64fd91a77a784",
+      "work_id": "lmw2-0ca12061cfdd77f64e33c2da28dc456a",
+      "work_spec_sha256": "8d09966d1961316fce934ee363f2e1f6b550e96a500d1143b6b1ed2229600d28"
+    },
+    {
+      "decision_sha256": "5473a497ac1c42c3b1a70bd9361af83811454efe80116cec091f12da56d8a936",
+      "work_id": "lmw2-82420a652e50b6d7f80ce0310589e897",
+      "work_spec_sha256": "104b9732aaf26352b82f4568acb5905243d185166c5d906d4afa3dbf5dcfb52d"
+    },
+    {
+      "decision_sha256": "3df4a66fc7c4ad36f8e910bd56de904446be81972bb12d519216c14fd064a9d7",
+      "work_id": "lmw2-a00b760f290702cf0fc1a46b2ae14d21",
+      "work_spec_sha256": "5893307ac2efa76872acc9025cad87af03011321a2d2531dab4e3bb5164d02b5"
+    },
+    {
+      "decision_sha256": "ea548a96778216a9f1e7868c69d8b54ce1f151474e4460b13752f61de9df73f7",
+      "work_id": "lmw2-d70ecbf7f0948bd8c34035ecaf48c873",
+      "work_spec_sha256": "612d20cccb8c9187a0cca01cc8d5d73816526804fa6107704e3565e64a827431"
+    }
+  ],
+  "display_id": "RR02_QWEN_INTERFACE_QUALIFICATION_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nraw=(root/'experiments/lm_core/substrate_hybrid/rr02_qwen_qualification_v1/source_lock.json').read_bytes()\nif hashlib.sha256(raw).hexdigest()!='00266e112e6419e539b0195dfda3d28af9c5929618f097eea1d83a169b5ff361': raise RuntimeError('source lock drift')\nfor name,expected in json.loads(raw)['pins'].items():\n p=root/name\n if p.is_symlink() or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nsys.path.insert(0,str(root))\nfrom experiments.lm_core.substrate_hybrid.rr02_qwen_qualification_v1.run import main\nmain()\n"
+      ],
+      "command_id": "CHECK_RR02_QWEN_INTERFACE_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "cb4f589ca3acc4ea3b137c911eaf6cdefabb5c02da87b73e12f25aba8e4dab31",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "1dd2d37b38777d6efdabc0d0e46919bc5bf7d0e8",
+  "prepublication_tree": "6839f96cb8a1a9f5de4ab3abccd2998c34f483e3",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "RR02:QWEN3_4B:INTERFACE:QUALIFICATION:V1",
+    "statement": "Can the one prospectively fixed frozen Qwen3-4B native interface pass every supplied-fact Boolean composition case under both equal-token forced scoring and strict EOS-terminated generation, unblocking RR02 interface readiness?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-25fdec892786f67de5dce607966d5ded",
+      "experiments/lm_core/research_manifests/lmw2-25fdec892786f67de5dce607966d5ded.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+      "experiments/lm_core/substrate_hybrid/rr02_composition_v1/evaluator.py",
+      "experiments/lm_core/substrate_hybrid/rr02_composition_v1/protocol.py",
+      "experiments/lm_core/substrate_hybrid/rr02_qwen_qualification_v1",
+      "experiments/lm_core/substrate_hybrid/sh06"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-25fdec892786f67de5dce607966d5ded",
+      "experiments/lm_core/substrate_hybrid/rr02_qwen_qualification_v1"
+    ]
+  },
+  "work_id": "lmw2-25fdec892786f67de5dce607966d5ded"
+}
