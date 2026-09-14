@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-14T00:14:17.991487Z",
+  "branch": "codex/run-52fe954d-20260914t000934z-e866eca7",
+  "commit": "c4fe5171d3553c287b35786c00d05b634bb715e8",
+  "content_sha256": "1fc3653a450efe4a474faf7161ed183c09e72d2f7623da2bb6bf7b9b233d1ccb",
+  "id": "20260914T001417Z-LM-CORE-RIG-handoff-1fc3653a450e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator decides narrowly proposed one machinery correction: explicit return_dict=False and API-faithful fake/regression; preserve failure and inputs. No self-authorized retry."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260914T001215Z-fresh-lm-core-software-referee-08b6d096",
+    "status": "complete",
+    "summary": "Completed independent SOFTWARE FATAL of native-chat generation0: authenticated operational failure and installed API mapping/list mismatch;17fixtures passed but no scored model table. No replay or edits.",
+    "validation": [
+      "Native/source17pins/raw/API inventory authenticated read-only; report committed before immutable SOFTWARE Review57796a99; no tokenizer/model/tests/compiler execution."
+    ]
+  },
+  "schema_version": 1
+}
