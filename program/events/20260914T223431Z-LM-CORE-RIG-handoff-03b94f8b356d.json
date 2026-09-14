@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-contract-referee",
+  "at": "2026-09-14T22:34:31.928208Z",
+  "branch": "codex/run-9415fb3f-20260914t193845z-8071f7b2",
+  "commit": "1646d509f10444a1af105494f1bb190f87156492",
+  "content_sha256": "03b94f8b356d367e653664977277231687cacc6a9e2504c6a7ae01ba9625bbb5",
+  "id": "20260914T223431Z-LM-CORE-RIG-handoff-03b94f8b356d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may adjudicate this exact result and narrowed finite claim; no reviewer execution or main movement."
+    ],
+    "provider": "openai",
+    "role": "referee",
+    "session": "20260914T223108Z-fresh-lm-core-contract-referee-b41eb66a",
+    "status": "complete",
+    "summary": "Published independent RR02 V2 RESULT PASS for exact RunReceipt7056011c; all9finite predicates reconstructed, strong controls and bypass tie, costs and historical failures retained.",
+    "validation": [
+      "Read-only stdlib raw arithmetic and hash authentication; no learner, model, sampler, replay or compiler execution. Report c2694d1f and Review825fe0bb committed."
+    ]
+  },
+  "schema_version": 1
+}
