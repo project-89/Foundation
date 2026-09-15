@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-15T00:02:23.558937Z",
+  "branch": "codex/rr03-language-memory-design-v1",
+  "commit": "32fd1f57d5248af7df9667f78f442ddd83cc32c1",
+  "content_sha256": "cef18e05413959dcf5ac445b615a659644e960c1e14c5bf27ac99108e94206a3",
+  "id": "20260915T000223Z-LM-CORE-RIG-handoff-cef18e054139",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register corrected administrative input and execute the same qualification once; independent review must preserve old refusal and no-attempt boundary."
+    ],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260915T000155Z-codex-retention-builder-v1-4-eb3c2485",
+    "status": "complete",
+    "summary": "Corrected only manifest scheduling.resource_class experiment to experiment_light after native pre-execution refusal. Preserved withdrawn Work lmw2-8a8369b785e095fbcf881f5bca503ebb and SCHEDULING_CORRECTION.md. Exact donor, 42 fixtures, all claims and command unchanged; no command attempt/test/model execution occurred.",
+    "validation": [
+      "Inspected committed resource_limits; one-field manifest diff"
+    ]
+  },
+  "schema_version": 1
+}
