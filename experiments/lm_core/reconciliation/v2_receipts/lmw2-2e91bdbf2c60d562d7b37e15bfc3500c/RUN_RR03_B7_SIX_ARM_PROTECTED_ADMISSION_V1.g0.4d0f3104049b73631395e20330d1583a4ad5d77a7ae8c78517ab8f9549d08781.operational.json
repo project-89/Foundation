@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b7_protected_write_v1.experiment import main\nmain()\n",
+    "experiments/lm_core/substrate_hybrid/rr03_b7_protected_write_v1/source_pins.json",
+    "1f4287d8fccfdbf78d082c075bf185e5d6b408098ee5b84fef90cc7d842d669b"
+  ],
+  "authority_commit": "f138445334209b52641b4e8210e68c94157f97a7",
+  "authority_tree": "5adb3e352d4464ffe973a4fc9b193dc4fccf3d2c",
+  "command_id": "RUN_RR03_B7_SIX_ARM_PROTECTED_ADMISSION_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3bc55bcbd20cad921c94d61a6d188d6f754633985b2eb82b879b6ffe4f6e69b5",
+    "role": "producer",
+    "session_id": "20260915T192536Z-codex-retention-builder-v1-4-83958d61"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 38772,
+    "sha256": "f6d7b374c7a40a4b0b86b219f84d1a31ab92a6c35a083027109db0a0316b0f7a"
+  },
+  "work_id": "lmw2-2e91bdbf2c60d562d7b37e15bfc3500c",
+  "work_spec_sha256": "4d0f3104049b73631395e20330d1583a4ad5d77a7ae8c78517ab8f9549d08781"
+}
