@@ -1,0 +1,85 @@
+{
+  "causal_inputs": [
+    "c96c0901e9d5c4432790cc6a1934b18b83f60f16dcd72f97c7618e97d1bd6529",
+    "e7f05b31d3fc03005caa7ee8590373a6329a83fc1bab6e10d51e1948feea2caf",
+    "f78ba6958cea03b3939ec44c8f3abf7376ce11bc5592d13116fd78d33f964bfa"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b5-clean-memory-and-query-prompt-source",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-24e09b0a92b52ba96da692a3bcbb7ffc",
+          "experiments/lm_core/research_manifests/lmw2-24e09b0a92b52ba96da692a3bcbb7ffc.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-24e09b0a92b52ba96da692a3bcbb7ffc"
+        ]
+      },
+      "statement": "Grant exact corrected B5 source engineering only: authorized six-path failure-custody correction, unchanged16 original test ASTs and11 protected functions, actual24/24 fake/planted tests,130pins bound by bc7bd41d9f419f50ef0a8b57b6466e488fe98a9f88cbe7b0180e75cbd66229d9. No actual learner/model/diagnostic performance. Preserve generated-versus-consumed and unknown interrupted-cost distinction, forced-stop/unwritable-storage sealing limits, conditional-law/same-process/prompt-fixture ceilings and all older failures. Source correction/recheck budget spent. Separately leased integrator may verify clean mainc32efe2bdafe42a786f312c0aaf4f12131c8a3d3 and FF only exactnine additive custody files enumerated in bound report through this Decision/closedhandoff, plus ordinary integrator event; no source delta or unrelated extras. After placement coordinator may separately freeze/register the unchanged CONTRACT clean-input toy:132observations108queries,two complementary assignments,bank/KV/paid disabled-learning bank,128/support4/history8/16384bytes,900souter20GiBdisk16MiBnative64MiBresults,no model/network/compiler/provisioning/deletion. Exact accepted source and native execution/evidence/independent review/Decision remain required; this source grant does not launch or accept toy performance. No model comparison,new source correction/retry,scientific/formal/superiority/necessity/capacity/infinite-learning/registry/hypothesis/architecture/rung/fullB credit. Full binding/findings/placement inventory are in the report."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "dac983f3600610d63c0a4073aece3a561f2720c84e5b4934639dd891da6aa47d",
+    "role": "decision_maker",
+    "session_id": "20260915T145148Z-fresh-lm-core-evidence-adjudicator-d335641c"
+  },
+  "display_id": "RR03_B5_CLEAN_MEMORY_AND_QUERY_PROMPT_SOURCE_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260915T144021Z-codex-retention-sensitivity-v12-author-b80638eb",
+      "20260915T144718Z-codex-retention-builder-v1-4-d93d511d",
+      "20260915T144826Z-fresh-lm-core-software-referee-f905a6d0"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "7b19defc3d3fe5269a1cf163ec5349da90ada69e",
+  "integration_tree": "b789401889e3bcc5d3c0067fbb14618a6c49eeba",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-24e09b0a92b52ba96da692a3bcbb7ffc",
+      "experiments/lm_core/research_manifests/lmw2-24e09b0a92b52ba96da692a3bcbb7ffc.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-24e09b0a92b52ba96da692a3bcbb7ffc"
+    ]
+  },
+  "object_sha256": "fb7e037c85ab9909bb7c4f60b047073fc02b61470ad7da3d95b199c57e1836a7",
+  "object_type": "decision",
+  "prepublication_commit": "ca160d2d95413567089e6ec01753035905379434",
+  "prepublication_tree": "5c2f56dd42eceb5cae9506c7a9bf9920d75ec071",
+  "report": {
+    "bytes": 5678,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-24e09b0a92b52ba96da692a3bcbb7ffc/RR03_B5_SOURCE_G1_DECISION_2026-09-15.md",
+    "sha256": "dac983f3600610d63c0a4073aece3a561f2720c84e5b4934639dd891da6aa47d"
+  },
+  "review_sha256s": [
+    "f78ba6958cea03b3939ec44c8f3abf7376ce11bc5592d13116fd78d33f964bfa"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-24e09b0a92b52ba96da692a3bcbb7ffc",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "c96c0901e9d5c4432790cc6a1934b18b83f60f16dcd72f97c7618e97d1bd6529"
+}
