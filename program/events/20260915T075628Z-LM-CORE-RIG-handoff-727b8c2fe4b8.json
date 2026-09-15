@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T07:56:28.496706Z",
+  "branch": "codex/rr03-b3-proof-correction-g1",
+  "commit": "75f00ec3502dc29b2a85bb79e9917eed591ebd6e",
+  "content_sha256": "727b8c2fe4b8290f2e90c19365c79f30bb0cb8ef220a528c595fc329ada84b23",
+  "id": "20260915T075628Z-LM-CORE-RIG-handoff-727b8c2fe4b8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Scoped uncompiled g1 placement on clean98a140f6, then one researchctl formal recheck at most783s and remaining independent SOFTWARE/Decision; no further repair."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T075324Z-codex-retention-sensitivity-v12-author-d8b84ce8",
+    "status": "complete",
+    "summary": "CORRECTION22718213 precedes proof-only fc079e7a; publish same-Work g1Spec7d6e7567 under Decisionabc0f60a. Only approved three proof bodies and section close; no Lean/tests/model run. Source remains uncompiled.",
+    "validation": [
+      "Static exact postimage comparison preserves all statements/definitions/prints;18 other pins unchanged;64 original orderedmarkers; newsource13795B SHA1c859c2e748febeb30d10fda43bcefbcbaeb80e155b7a484bb321f312c6862d1 andstdin25829B SHA7ec4b3ec416b7776597a87b925c9ac126231e314ceb92e703f3b2b6ddb2b55ce; native Spec publisher accepted."
+    ]
+  },
+  "schema_version": 1
+}
