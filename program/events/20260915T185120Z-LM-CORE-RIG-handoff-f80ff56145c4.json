@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T18:51:20.848831Z",
+  "branch": "codex/rr03-b7-source-review-20260915",
+  "commit": "29d18e37f7d305fd5ed11463d2e761baba3db015",
+  "content_sha256": "f80ff56145c4e8c01b8b8429ce42c98424de29831bfbd8443e39dff66048f79b",
+  "id": "20260915T185120Z-LM-CORE-RIG-handoff-f80ff56145c4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct Decision may accept exact source and permit separately registered focused formal check; no compiler invocation, toy or model grant from this Review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T184803Z-fresh-lm-core-software-referee-92364637",
+    "status": "complete",
+    "summary": "B7 source-only SOFTWARE PASS01024b37:43/43 saved tests,151pins; mixed-history coverage and uncompiled conditional proof limits retained.",
+    "validation": [
+      "Report5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3. Unsupported initial outcome enum inconclusive rejected before native object; changed metadata to supported exploited for real coverage gap, report unchanged. No tests/compiler/sampling/source/main edits."
+    ]
+  },
+  "schema_version": 1
+}
