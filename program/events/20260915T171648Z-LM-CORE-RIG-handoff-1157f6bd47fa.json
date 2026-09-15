@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T17:16:48.103006Z",
+  "branch": "codex/rr03-b6-source-g1-review-20260915",
+  "commit": "4426411d50f2ac0dc6004bd270e3067adef72f50",
+  "content_sha256": "1157f6bd47fa72e1f638d74df4b9eba0fb6fdee2bda18718225473dfd09a6edb",
+  "id": "20260915T171648Z-LM-CORE-RIG-handoff-1157f6bd47fa",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct terminal Decision may accept exact source and custody; later toy requires separate registration. No further source correction/recheck or performance credit granted."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T171504Z-fresh-lm-core-software-referee-7c720e17",
+    "status": "complete",
+    "summary": "Final B6 source SOFTWARE PASS3fb7279d: actual29/29 fixture recheck and exact test-only correction authenticated, failed g0 retained.",
+    "validation": [
+      "Complete raw streams/receipt/Candidate and136pins matched; native aggregate47.391666s. Report240ebc6c72f3e9a3b3bc5cdfcb848d2227a6a8df721a77905c73e90cbdd58231. No reviewer tests, sampling, model, source edits or main writes."
+    ]
+  },
+  "schema_version": 1
+}
