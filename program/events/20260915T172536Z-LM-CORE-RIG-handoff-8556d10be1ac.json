@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T17:25:36.080421Z",
+  "branch": "codex/rr03-b6-memory-repair-v1",
+  "commit": "bf5e6a697a4476700869fee3c3ba5c3cc18f52e9",
+  "content_sha256": "8556d10be1ac21c088ad51984503c679b110292be9e1a227a605693d6495f8bb",
+  "id": "20260915T172536Z-LM-CORE-RIG-handoff-8556d10be1ac",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrator place this manifest then native register and execute once with frozen resource limits."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T172458Z-codex-retention-sensitivity-v12-author-90f2a5b5",
+    "status": "complete",
+    "summary": "Froze sole B6 toy manifest with actual accepted source g1 Decision; unchanged CONTRACT treatments census limits and source pins.",
+    "validation": [
+      "Native register dry-run admissible; manifest dependency and all 520 operations match frozen contract; no performance run executed."
+    ]
+  },
+  "schema_version": 1
+}
