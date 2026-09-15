@@ -1,0 +1,124 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "60d42215a2ff5aca2d8c445eb4d56c53e3c044813f3a3251579475a8cd849e7f",
+    "role": "author",
+    "session_id": "20260915T145725Z-codex-retention-sensitivity-v12-author-09d5ec0a"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-b5-clean-input-memory-diagnostic",
+      "max_rung": 0,
+      "statement": "One prospective no-model development diagnostic under unchanged CONTRACT2b7fb16c and qualified source Decisionfb7e037c85ab9909bb7c4f60b047073fc02b61470ad7da3d95b199c57e1836a7. Exact130pin manifestSHAbc7bd41d9f419f50ef0a8b57b6466e488fe98a9f88cbe7b0180e75cbd66229d9 authenticates before any import/execution. Two fixed complementary new development assignments, three arms bank/KV/fully paid disabled-learningbank,132correctliteralobservations108answerablequeries; all arms share immutable corpus/schema/queryschedule. Bank128/support4/history8/16384byte ceiling; unchanged C.observe/read, sampling8192, gate/rounds/thresholds, no tuning/sweep/coordinate selection. All240operations canonical same-process checkpoint roundtrip, not fresh-process/hybrid validation. Observer delegates exactlyonce; generated tape boundary audit, sampled positives/decisions, pre/post bit coordinate state/rounds/proposals/admission/saturation/cost, evaluator-side conditional rational means/truth margins/displacement and current/history target diagnostics never fed back to learner. Query failures preserve fixed denominators and distinguish unavailable history, unknown address, nonpositive ideal-law margin, and sampled failure despite positive margin. Conditional ideal-law means and SHAKE tapes do not certify runtime independence or sampling laws. Record every cue overlap, all operations/results/costs; completed costs exclude interrupted observed partial plus unknown remaining consumption. Exclusive output<=64MiB,900souter840ssoftreserve,20GiBfreedisk16MiBnativeoutput; per-generation capture/terminalstderrfallback are best effort, not crash-atomic sealing; manifest and native success required. Exactly one toy run, no retry/rerun/reducedcensus/selection/newsourcecorrection. Source24testsPASS preserved with earlier g0FATAL and all adverse B4 results; no oldpilotrescore or source mutation. Zero model calls, network, provisioning, compiler, cache restore or deletion. Strong KV may win; saturation correlation alone is not its causal attribution; no confidence interval, generality, matched-history specificity without mismatched control, superiority, learned semantics, transformer necessity or improved generation. Query prompt candidate remains separate unmeasured source; no model comparison launched. Independent SOFTWARE/results review and distinct Decision after actual evidence required. LMHYP0043 instrument architectureunassigned maxrung0; no scientific/formal/architecture/registry/hypothesis-state/rung/fullRR03B/infinite-learning credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-b5-clean-memory",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "fb7e037c85ab9909bb7c4f60b047073fc02b61470ad7da3d95b199c57e1836a7",
+      "work_id": "lmw2-24e09b0a92b52ba96da692a3bcbb7ffc",
+      "work_spec_sha256": "c96c0901e9d5c4432790cc6a1934b18b83f60f16dcd72f97c7618e97d1bd6529"
+    },
+    {
+      "decision_sha256": "26bde62887d20e9d3e41f8db3766f6889d78045e6c98332181c7aaa39328289c",
+      "work_id": "lmw2-40fa8afcfdd71c68bc0dca34074834a5",
+      "work_spec_sha256": "3c18faef5ce44ecba94f3c33b76d6a3973190a93e95b3f983b5cfce2fe60490a"
+    },
+    {
+      "decision_sha256": "0fa3b304d4860bd24f0b02f1d3da078397d3b80613f792b84fe242e6fb82fd40",
+      "work_id": "lmw2-4431644b0ebfa741bf96f139c32ccf73",
+      "work_spec_sha256": "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc"
+    },
+    {
+      "decision_sha256": "18b3312e6dc0dabdd18d24964be3f697af67409406d25e62668d430f04dc286a",
+      "work_id": "lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+      "work_spec_sha256": "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b"
+    }
+  ],
+  "display_id": "RR03_B5_CLEAN_INPUT_MEMORY_DIAGNOSTIC_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b5_clean_memory_v1.diagnostic import main\nmain()\n",
+        "experiments/lm_core/substrate_hybrid/rr03_b5_clean_memory_v1/source_pins.json",
+        "bc7bd41d9f419f50ef0a8b57b6466e488fe98a9f88cbe7b0180e75cbd66229d9"
+      ],
+      "command_id": "RUN_RR03_B5_CLEAN_INPUT_MEMORY_DIAGNOSTIC_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "e18d1d1956e07febe6ee4269480d74acb875e2a3e2e7b1afdbcc893835faed87",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "af031fc9ef99dcaddc185c7c35ab3edff38d946d",
+  "prepublication_tree": "6f166c28c5367df47210245a87b304fa9627afc5",
+  "question": {
+    "protocol_evidence_id": "RR03_B5_CLEAN_INPUT_MEMORY_DIAGNOSTIC_V1",
+    "question_key": "RR03:B5:CLEAN_INPUT_MEMORY_DIAGNOSTIC:V1",
+    "statement": "With clean literal observations and unchanged B4-sized memories, where do sampled bank failures arise relative to exact conditional margins, subsequent overlapping updates, saturation and paid history availability?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-60d42215a2ff5aca2d8c445eb4d56c53",
+      "experiments/lm_core/research_manifests/lmw2-60d42215a2ff5aca2d8c445eb4d56c53.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-60d42215a2ff5aca2d8c445eb4d56c53",
+      "experiments/lm_core/substrate_hybrid/rr03_b5_clean_memory_v1/artifacts/diagnostic_v1"
+    ]
+  },
+  "work_id": "lmw2-60d42215a2ff5aca2d8c445eb4d56c53"
+}
