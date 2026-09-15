@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T09:26:37.542117Z",
+  "branch": "codex/rr03-b4-source-correction-g1",
+  "commit": "59523946a86c3911222670a67680739c5c8a7a30",
+  "content_sha256": "1e398a36f0f387cc340f312614ec394b923608903963b0069cfb29070f3b854a",
+  "id": "20260915T092637Z-LM-CORE-RIG-handoff-1e398a36f0f3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit handoff and guarded FF to clean main67537559 as unqualified preparation, run sameWork g1 once via allow-new-attempt <=279s/20GiB/16MiB; one final independent SOFTWARE recheck and distinct Decision before separate pilot registration."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T091853Z-codex-retention-sensitivity-v12-author-64dc2421",
+    "status": "complete",
+    "summary": "Implemented only authorized B4 startup/raw/owned-worker custody, invalid-summary seal fallback, unknown failed-cost labels, 7 new fake/static tests retaining23, complete123-pin local source freeze. Prospective CORRECTION51354057 preceded source477d6760; canonical sameWork g1 Spec480aad57 cites correcting Decision2e940ac5. Source remains UNQUALIFIED; no test/model/learner/pilot run.",
+    "validation": [
+      "git diff-check; exact seven permitted changed source paths, artifacts unchanged; protected contract/prompt/corpus/grammar/experiment/model_worker/Foundation byte-identical; native g1 publish admitted; no exploratory tests"
+    ]
+  },
+  "schema_version": 1
+}
