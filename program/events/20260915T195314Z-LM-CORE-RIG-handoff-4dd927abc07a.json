@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T19:53:14.822406Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "6aaa0cea46e7ab7456ecc39841f062b0f8ae9451",
+  "content_sha256": "4dd927abc07a999bb5ae721e7d43e30ef9116abd0123f5dc5e89182dc6a7d96e",
+  "id": "20260915T195314Z-LM-CORE-RIG-handoff-4dd927abc07a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may close this exact Work; no repair, new trial or main movement by reviewer."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T195049Z-fresh-lm-core-software-referee-5d3f8853",
+    "status": "complete",
+    "summary": "Published PASS for complete adverse B7 development evidence; guard efficacy and history-content failures retained.",
+    "validation": [
+      "Independent saved-only 624-operation,151-pin,cost,checkpoint,guard,target,history and exact-mean checks; report committed before native Review; no learner or test rerun."
+    ]
+  },
+  "schema_version": 1
+}
