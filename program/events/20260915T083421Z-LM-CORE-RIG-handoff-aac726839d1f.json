@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T08:34:21.740966Z",
+  "branch": "codex/rr03-b3-user-g2-authorization",
+  "commit": "286576345324e53c90c9175a9cecea75498965bd",
+  "content_sha256": "aac726839d1fa686ade33a6f8528e0466064cc89631ef5a8e3236412d96d7586",
+  "id": "20260915T083421Z-LM-CORE-RIG-handoff-aac726839d1f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place exact manifest-only correction then rerun non-executing registration preview."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T083359Z-codex-retention-sensitivity-v12-author-812ba77c",
+    "status": "complete",
+    "summary": "Dry-run registration rejected one overlong argv pin string before registration or execution. Split identical JSON into bounded chunks and concatenate in bootstrap; checker and all30 pin values/source/input hashes unchanged.",
+    "validation": [
+      "No Work or Candidate created by rejected preview; no compiler/tests; registration schema4096-byte argv bound respected by3500-byte chunks."
+    ]
+  },
+  "schema_version": 1
+}
