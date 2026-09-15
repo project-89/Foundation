@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,json,re,signal,sys,time\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\npins=json.loads(sys.argv[1])\nfor name,expected in pins.items():\n if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nfrom experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.formal_check import source_check,parse_axioms\nfrom experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1.cache import LAKE,LEAN,PREFLIGHT,restore_supplement\nfrom experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1 import process_control as pc\npath='experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean'\nraw=(root/path).read_bytes()\nsource=raw.decode('utf-8')\nif source_check(source)!=raw: raise RuntimeError('source encoding')\nnames=re.findall(r'^(?:abbrev|def|theorem|structure|inductive) ([A-Za-z_][A-Za-z_0-9]*)',source,re.M)\nif names!=json.loads(sys.argv[2]): raise RuntimeError('declaration census')\ndef marker(name):\n return '#eval do\\n  let s ← IO.getStderr\\n  s.putStrLn \"RR03_B1_V2_BEGIN '+name+'\"\\n  s.flush\\n\\n'\naudit=re.sub(r'^(?=(?:abbrev|def|theorem|structure|inductive) ([A-Za-z_][A-Za-z_0-9]*))',lambda m:marker(m[1]),source,flags=re.M)\ninverse=audit\nfor name in names:\n block=marker(name)\n if inverse.count(block)!=1: raise RuntimeError('marker census')\n inverse=inverse.replace(block,'',1)\nif inverse!=source or hashlib.sha256(audit.encode()).hexdigest()!=sys.argv[3]: raise RuntimeError('input transformation')\nsource_check(audit)\nif (pc.RSS_BYTES,pc.FREE_BYTES,pc.STREAM_BYTES)!=(6*1024**3,20*1024**3,16*1024**2): raise RuntimeError('inherited limits')\nold_rss=pc.RSS_BYTES\npc.RSS_BYTES=24*1024**3\nbudget=pc.Budget(seconds=870)\ncomplete=False\nerror=None\ndef interrupted(signum,_frame):\n raise InterruptedError('interrupted; no retry')\nprevious={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}\ntry:\n print(json.dumps({'rr03_b1_v2_input':{'source_sha256':pins[path],'stdin_sha256':sys.argv[3],'declaration_markers':names,'lean_memory_mib':16384,'rss_ceiling_bytes':pc.RSS_BYTES,'elab_async':False,'stderr_as_messages':False}},sort_keys=True),flush=True)\n budget.phase='authenticated_cache_restore'\n budget.check()\n restore_supplement(root,budget)\n budget.phase='no_build_dependency_preflight'\n pc.run_bounded(PREFLIGHT,budget)\n budget.phase='owned_lean_audit'\n out=pc.run_bounded([LAKE,'env',LEAN,'--memory=16384','--threads=1','-DElab.async=false','-DstderrAsMessages=false','--stdin'],budget,audit.encode())\n results=parse_axioms(out)\n budget.check()\n complete=True\nexcept BaseException as exc:\n error=repr(exc)\n raise\nfinally:\n for sig,handler in previous.items(): signal.signal(sig,handler)\n pc.RSS_BYTES=old_rss\n print(json.dumps({'rr03_b1_v2_accounting':{'completed':complete,'error':error,'phase':budget.phase,'elapsed_seconds':time.monotonic()-budget.started,'peak_observed_rss_bytes':budget.peak_observed_rss,'stream_bytes':budget.stream_bytes,'seconds_limit':870,'lean_memory_mib':16384,'lean_threads':1,'rss_ceiling_bytes':24*1024**3,'measurement':'sampled cooperative checker/group; not OS containment'}},sort_keys=True),flush=True)\nprint(json.dumps({'source_sha256':pins[path],'stdin_sha256':sys.argv[3],'owned_axioms':results,'registry_promotion':False},sort_keys=True),flush=True)\n",
+    "{\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean\":\"c93576d21cad431040be454301bafc4b8b8fb0d6b74cca8ce65de4bcf01867c3\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py\":\"b0e260b70846503c89746ca9f1152e0248de3e7d5c620091b94fde799a3ffe77\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/CONTRACT.md\":\"78caf48e68ea3c4b07a8696846ba066ff3d0fa87d1ce3c07f62239a2b2bde956\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/FORMAL_QUALIFICATION.md\":\"b0be67cc7dbf86e96629c033b416a4a58bf635da01664c43be443b31e5e1a4ef\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py\":\"8b08cd11bfcb283632060c28f487e81b7c0a8f156ca763e87066ab04d2c72875\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json\":\"629efc867749c0271e9df75fe8487be82f947b310a9c0677ad24ecd2a597b256\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py\":\"9c8775bdcabec41200b74699074ff9420e213d43449ec15f591efbac5cdfbb93\",\"experiments/lm_core/run_exact_python.sh\":\"1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6\",\"lean-toolchain\":\"33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8\",\"lakefile.toml\":\"ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22\",\"lake-manifest.json\":\"3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e\",\"AXIOM_ALLOWLIST.txt\":\"40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd\",\"ci/lean_cache.py\":\"270ea8e61c479eaaaa2bf8df85a14772e8757f7086321ad7b7871ddb32b2c5d8\",\"researchctl\":\"108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b\",\"foundationctl\":\"67bc0da24610ac7a498f7350c45a46c9529eedd653b2bfc66eb19511862c7233\",\"experiments/lm_core/command_center/research_runtime.py\":\"5b34df495e2ee6dbe10f761ef6b05806623d96b152f5527cf7175787af2d39c4\",\"experiments/lm_core/research_manifests/lmw2-d4952732c742b35dd846fe6db4cd78b5.json\":\"d4952732c742b35dd846fe6db4cd78b50e50e486790d29b83a6d2dad1356680e\",\"program/living_mind/work_objects/lmw2-d4952732c742b35dd846fe6db4cd78b5/decision/698a091c038c555c1b0714a6413846e536623261c074044f8aa656a3bfc425b7.json\":\"6c6f219348a1adb5e90f7c88f7a99114dae2f16d99662e5a02eaf9f6486f6275\"}",
+    "[\"Bank\",\"Cue\",\"Bounded\",\"localState\",\"local_initial\",\"oriented\",\"proposal\",\"proposal_bounded\",\"zero_support_locality\",\"disjoint_active_coordinates\",\"oneHot\",\"one_hot_positive_refinement\",\"step\",\"disabled_identity\",\"step_bounded\",\"Input\",\"run\",\"run_bounded\",\"disabled_run_identity\",\"Mode\",\"permission\",\"rounds\",\"unseen_acquires\",\"abstention_reacquires\",\"agreement_holds\",\"disagreement_revises\",\"proposal_round_bound\",\"agreement_zero_proposals\",\"identical_cue_opposite_label_obstruction\"]",
+    "e10a35104b83d004094df01e5a1aaef18adf9a2d207f6a3fe6903570ae820c19"
+  ],
+  "authority_commit": "680da4a0856b2800b87c05095e382bb64248a092",
+  "authority_tree": "260d480fffef011ea29699c6851ce02ec0bec71d",
+  "command_id": "CHECK_RR03_B1_FORMAL_RESOURCE_V2",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "d7ca9b398f867d2c96e669a85ca1e544c521a930fecc24bb365853bd66f908b9",
+    "role": "producer",
+    "session_id": "20260915T022707Z-codex-retention-builder-v1-4-e452fb8e"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 920,
+    "sha256": "86db1c573594e0ae01286e4e94315b90ce6ed1081747094017f28daa5630dee7"
+  },
+  "stdout": {
+    "bytes": 12697,
+    "sha256": "3521c228c1edac8c3457ca1122f6c6929a8b7a6ca1e0d5b44420113c41ee8d1b"
+  },
+  "work_id": "lmw2-65b35c1898dfc9a2e0b5e86b624f4f84",
+  "work_spec_sha256": "8f2d85e66907eb5ed2a7c2c20812ee3ea6ebf01155e0dd2e5056004682419d80"
+}
