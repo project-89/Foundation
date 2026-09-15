@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T09:02:30.633268Z",
+  "branch": "codex/rr03-b4-source-integration",
+  "commit": "7db4e611eefcd7f4cd1c5366089262a50988c884",
+  "content_sha256": "3aa928e84da33a119ab5578ff95f1ca780a26652eb16fba3c44c29c0de50246b",
+  "id": "20260915T090230Z-LM-CORE-RIG-handoff-3aa928e84da3",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit this closed handoff and place unqualified source on clean main; register and execute one source-only engineering qualification, then independent SOFTWARE review and distinct Decision before separate pilot registration."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T090035Z-codex-retention-sensitivity-v12-author-e04c0def",
+    "status": "complete",
+    "summary": "Preserved B4 prospective contract and author ancestry, merged only 13 unqualified B4 source files plus four closed author handoffs into B3 accepted baseline; froze source-only qualification and 112 pins. No model, sampler, pilot or source test executed.",
+    "validation": [
+      "git diff --check; exact B4 branch delta inspected; Foundation unchanged; native registration dry-run only"
+    ]
+  },
+  "schema_version": 1
+}
