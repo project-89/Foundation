@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T08:19:05.206971Z",
+  "branch": "codex/rr03-b3-g1-failure-integration",
+  "commit": "57b45e5420d30c7d625852865048868f1dce69e9",
+  "content_sha256": "2cf6774e15a1b47ecd0e5f75401565e326e512550f55e9695d8094f109810fe0",
+  "id": "20260915T081905Z-LM-CORE-RIG-handoff-2cf6774e15a1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fast-forward this exact closed failure-custody descendant to unchanged clean main45611ef0, then request explicit user authority before any additional proof repair/compiler attempt. B4 remains separate unqualified preparation."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T081854Z-codex-sol-0e6c1187",
+    "status": "complete",
+    "summary": "Verified terminal B3 generation-one failure custody for exact clean-main fast-forward only; acceptance denied and both failed attempts retained. No source change or additional execution authority.",
+    "validation": [
+      "Independently read final Review/Decision and raw g1 streams/receipt; hashes match; closed descendant 57b45e5420d30c7d625852865048868f1dce69e9 adds exactly nine authorized evidence paths to main45611ef0; diff check and ancestry pass; Foundation tree unchanged."
+    ]
+  },
+  "schema_version": 1
+}
