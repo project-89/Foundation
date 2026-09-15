@@ -1,0 +1,127 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "96553658b6f6ea8e1fe3abb0553b886e19f97ad0e128ffb936a3b43cbaf50383",
+    "role": "author",
+    "session_id": "20260915T000505Z-codex-retention-sensitivity-v12-author-87b6dc85"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-language-memory-foundation-engineering",
+      "max_rung": 0,
+      "statement": "User authorized design and implementation 2026-09-14. PLAN-alone dd07b129 preceded source authoring and fixtures. Qualify exact donor ed38315a1cf13816355862c9d7c0fc393819d458 against base 0aaad15819cd1704b09fe2ae91663e43511dc56c using unchanged qualification_transaction and exactly 11 new postimages. Three unittest modules with 42 methods, deterministic planted tapes only: actual inherited one-hot sampled read/write equality, signed orientation, mixed/shared-cue readout displacement, support locality, bounds and saturation, no-sign fallback, no-write charging, malformed tape/codec rejection, full checkpoint bytes, KV revision/eviction/restoration, evaluator-only versioned facts/references, unknown versus false, actual closed/restricted passages and item-delivery transitions, exact census/cohort and failed-tail rulers. One 900-second registered top-level engineering command, no automatic retry. No stochastic performance corpus, development/evaluation seeds, model import/load/inference/download, dependency installation, cache mutation, Lean/full CI or old experiment replay/rescore. The sampled bank is a low-level observation-write primitive and a proposed extension, NOT the accepted continuing controller, multi-cue EP gradient, semantic learner, probability-law certificate or already formally refined whole-bank system. Codecs are value restoration, not OS process restart or crash durability. KV uses supplied Boolean-atom addresses; common address/semantic interface, complete strong memory controls, production scheduler, formal refinement, language/resource pilot and scientific adapter remain explicit RR03-B/C blockers. Design grid is prospective, not a scientific preregistration or freeze; held-out evaluation and every final threshold/selection/resource budget must be bound before their use. Independent SOFTWARE Review and distinct creditless Decision may jointly grant exact A source placement and separately registered B scoping; no duplicate activation Work or science launch. At most one expressly adjudicated machinery correction/recheck; failed receipts preserved. Accepted RR02 V2 result and V1 failure, SH06/RR01 negatives, ties, sample/conditional-law and cost limits untouched. No hypothesis change, architecture assignment, registry/rung, oscillator advantage, physical-device, real-time/infinite learning, intelligence or universe claims."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-language-memory",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "1673c750195f10aa222b7ef0e13a1325b04f87b41ce061465f53efbaad97fdf5",
+      "work_id": "lmw2-ad9a035f53f97c83b753572c9415fb3f",
+      "work_spec_sha256": "a6e821dff26085b7144452b447dd49e0ce2fa27cc8acf3fecdef1fb7bf25c36a"
+    }
+  ],
+  "display_id": "RR03_LANGUAGE_MEMORY_FOUNDATION_V1_LIGHT",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import pathlib,sys,json\nsys.path.insert(0,str(pathlib.Path('.').resolve()))\nfrom experiments.lm_core.command_center.qualification_transaction import qualify\nresult=qualify(root=pathlib.Path('.'),base='0aaad15819cd1704b09fe2ae91663e43511dc56c',donor='ed38315a1cf13816355862c9d7c0fc393819d458',paths=[\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/PLAN.md\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/README.md\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/REVIEW_SCOPE.md\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/bank.py\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/intake.proposal.json\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/metrics.py\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/storage.py\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/test_bank.py\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/test_storage.py\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/test_world_metrics.py\",\"experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/world.py\"],tests=[\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_bank\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_storage\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_world_metrics\"],cache_roots=['experiments/lm_core/substrate_hybrid'])\nprint(json.dumps(dict(result,credit=False,scientific_execution=False,model_loaded=False,model_inference=False,evaluation_data=False,lean_compiled=False,expected_fixture_methods=42,qualification_only=True),sort_keys=True))\n"
+      ],
+      "command_id": "CHECK_RR03_LANGUAGE_MEMORY_FOUNDATION_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "76b353eb65df2925b70a91110027d6ce9207141053c6d657f30575b7aefbfc23",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "39faa73c7c598f6fa6244b96539348a6b33141d9",
+  "prepublication_tree": "f021631963c62681be8ad6666a0373fb6dce389f",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "RR03:LANGUAGE_MEMORY:FOUNDATION:V1",
+    "statement": "Do the exact RR03-A bounded overlapping sampled bank, compact update-aware KV control, versioned evaluator world and cohort-preserving rulers satisfy their planted engineering fixtures without importing scientific credit?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-96553658b6f6ea8e1fe3abb0553b886e",
+      "experiments/lm_core/research_manifests/lmw2-96553658b6f6ea8e1fe3abb0553b886e.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/REVIEW_SCOPE.md",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/bank.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/intake.proposal.json",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/metrics.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/storage.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/test_bank.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/test_storage.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/test_world_metrics.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/world.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-96553658b6f6ea8e1fe3abb0553b886e",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/PLAN.md",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/REVIEW_SCOPE.md",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/bank.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/intake.proposal.json",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/metrics.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/storage.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/test_bank.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/test_storage.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/test_world_metrics.py",
+      "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/world.py"
+    ]
+  },
+  "work_id": "lmw2-96553658b6f6ea8e1fe3abb0553b886e"
+}
