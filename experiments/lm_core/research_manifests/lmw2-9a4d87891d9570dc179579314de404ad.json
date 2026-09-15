@@ -1,0 +1,65 @@
+{
+  "claim": {
+    "claim_id": "rr03-b4-transformer-pilot-source",
+    "max_rung": 0,
+    "statement": "Source-only engineering qualification of B4 CONTRACT.md and IMPLEMENTATION_BOUNDARIES.md frozen before implementation and preserved through ancestry merge of author branch ab425ba5698e143f7b98823fd8a0a639ea0e855c into B3-accepted main d285e51abe0942f44d88f5f8081d7e2dfda9caac. One exact unittest suite using planted JSON, fake tokenizer/client, static 124-input/1364-opportunity census, deterministic gold-world mission fixtures, custody and missing-denominator cases. Authenticate 112 source/helper/lock files through source_pins.json SHA9eab47ab034c6623f6176ef769518caafdeac4ea728b4a1066c4763c899ffe0e before imports; helper/history pinning does not execute other tests. No model loading/inference, sampled learner, pilot memory stream, Lean, cache restore, provisioning, network or actual scientific result. 300s outer,20GiB free disk,16MiB diagnostic streams; temporary test fixtures only. Independent SOFTWARE review and distinct Decision required for source acceptance; one adjudicated engineering correction/recheck available. The separately registered sole development pilot remains gated by this acceptance, accepted B3 formal proof and frozen complete source/prompt/input/model/runtime identities. Fixed four lineages, all eleven conditions and zero performance-based selection; grammar coverage/ties remain visible, no transformer necessity assumed. No Foundation/registry/hypothesis-state/architecture/rung/fullB/scientific credit; architecture unassigned maxrung0. Passing source tests does not show actual learning, model quality, runtime success, advantage, real-time ability or infinite capacity."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,sys,unittest\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\npins=json.loads(raw)\nfor path,expected in pins.items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source/helper drift: '+path)\nsuite=unittest.defaultTestLoader.loadTestsFromName('experiments.lm_core.substrate_hybrid.rr03_b4_transformer_pilot_v1.test_source')\nresult=unittest.TextTestRunner(verbosity=2).run(suite)\nfrom experiments.lm_core.substrate_hybrid.rr03_b4_transformer_pilot_v1 import corpus as C, protocol as P\nfrom experiments.lm_core.substrate_hybrid.rr03_b2_semantic_memory_v1 import schema as S\nprint(json.dumps(dict(kind='rr03_b4_source_only',tests=result.testsRun,errors=len(result.errors),failures=len(result.failures),source_pins=len(pins),inputs_sha256=hashlib.sha256(S.canonical(C.frozen_wire())).hexdigest(),prompt_sha256=hashlib.sha256(P.SYSTEM.encode()).hexdigest(),model_calls=0,learner_samples=0,pilot_executed=False),sort_keys=True),flush=True)\nsys.exit(0 if result.wasSuccessful() else 1)\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/source_pins.json",
+      "9eab47ab034c6623f6176ef769518caafdeac4ea728b4a1066c4763c899ffe0e"
+    ],
+    "command_id": "CHECK_RR03_B4_TRANSFORMER_PILOT_SOURCE_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "18b3312e6dc0dabdd18d24964be3f697af67409406d25e62668d430f04dc286a",
+      "work_id": "lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+      "work_spec_sha256": "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b"
+    },
+    {
+      "decision_sha256": "0fa3b304d4860bd24f0b02f1d3da078397d3b80613f792b84fe242e6fb82fd40",
+      "work_id": "lmw2-4431644b0ebfa741bf96f139c32ccf73",
+      "work_spec_sha256": "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc"
+    },
+    {
+      "decision_sha256": "1cb87228dd7c0418ca4d1f1759107680df7ac8ca8a4be5959bedf26425c7a5a2",
+      "work_id": "lmw2-25fdec892786f67de5dce607966d5ded",
+      "work_spec_sha256": "cb4f589ca3acc4ea3b137c911eaf6cdefabb5c02da87b73e12f25aba8e4dab31"
+    }
+  ],
+  "display_id": "RR03_B4_TRANSFORMER_PILOT_SOURCE_V1",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B4_TRANSFORMER_PILOT_SOURCE_V1",
+  "question": "Does the frozen B4 source-only planted/fake suite validate the compact language boundary, deterministic development census, feasible gold missions, fair grammar, causal-control plumbing and fixed failure denominators before any model or sampled learner pilot execution?",
+  "question_key": "ENGINEERING:RR03:B4:FROZEN_TRANSFORMER_PILOT:SOURCE:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "researchctl",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b4-pilot",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "engineering"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1"
+  ]
+}
