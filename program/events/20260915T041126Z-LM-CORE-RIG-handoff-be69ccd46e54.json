@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T04:11:26.891764Z",
+  "branch": "codex/rr03-b2-software-review-20260915",
+  "commit": "71a7adb839f37331d20d8c56872bbd50e0ab7a27",
+  "content_sha256": "be69ccd46e54790fc394804850f36d01678e6c607ae89fc6b3fa36bc9b06a122",
+  "id": "20260915T041126Z-LM-CORE-RIG-handoff-be69ccd46e54",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may bind one narrow action-encoding and mission-status/feedback-ack correction plus targeted fixtures; this review grants no execution or source placement. Omitted-record detection still needs trusted outer census, not self-completeness."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T040855Z-fresh-lm-core-software-referee-9fa19e02",
+    "status": "complete",
+    "summary": "Published RR03-B2 SOFTWARE FATAL73d874c09ee9da71cb6e566b41336ffb45832e6c94eadae77e471ed702d7cdda for actual action ABI failure and independently inspected missing protocol failure census. Exact failed evidence retained, no source edits or reruns.",
+    "validation": [
+      "All12donor postimages/13Candidateinventory entries and rawstreams verified. 35methods ran with3subtesterrors;76regressions not reached. Report SHAe9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab. No model/compiler/reviewer test execution."
+    ]
+  },
+  "schema_version": 1
+}
