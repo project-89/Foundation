@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T09:02:57.149138Z",
+  "branch": "codex/register-4de404ad-a0335883",
+  "commit": "0d08d03bf845642b2f22480ab950fb0e7ffe9e6a",
+  "content_sha256": "49e75b4c9d9d18d4808e4bf7a171f44ee7adbce5b359d070564d78b69ee4fa22",
+  "id": "20260915T090257Z-LM-CORE-RIG-handoff-49e75b4c9d9d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-9a4d87891d9570dc179579314de404ad"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T090246Z-codex-retention-sensitivity-v12-author-657d3458",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR03_B4_TRANSFORMER_PILOT_SOURCE_V1 (lmw2-9a4d87891d9570dc179579314de404ad).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
