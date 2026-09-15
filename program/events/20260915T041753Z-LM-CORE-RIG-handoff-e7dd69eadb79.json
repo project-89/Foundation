@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T04:17:53.792161Z",
+  "branch": "codex/rr03-b2-failure-custody-v1",
+  "commit": "2aef3eeda823de8f1be6d96239f9248fe074dcfd",
+  "content_sha256": "e7dd69eadb792523e374070628132c97daf1c276511440e9a7e711f5afe40cba",
+  "id": "20260915T041753Z-LM-CORE-RIG-handoff-e7dd69eadb79",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "FF this custody-only descendant; freeze bounded source correction; publish only authorized g1 WorkSpec on clean main"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T041741Z-codex-sol-c837f4b2",
+    "status": "complete",
+    "summary": "Decision8b111121 grants custody-only placement: exact twelve denied B2 files restored to absent main1334c988 preimages in this descendant, all donor/Candidate blobs and immutable failure history preserved in ancestry. Incoming main delta exactly nine authorized receipt/report/native/handoff additions; no active B2 source, accepted Foundation or A/B1 changes. No tests/compiler/model rerun. Author may perform only the Decision-bound same-Work g1 repair and final recheck.",
+    "validation": [
+      "Exact source absence and nine-path main delta; Decision/report and saved stdout/stderr hashes verified; clean canonical main1334c988 and ancestor check before FF"
+    ]
+  },
+  "schema_version": 1
+}
