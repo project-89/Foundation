@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "display_id": "RR03_B4_TRANSFORMER_PILOT_SOURCE_ROUTED_V1",
+  "experiment_type": "engineering",
+  "question_key": "ENGINEERING:RR03:B4:FROZEN_TRANSFORMER_PILOT:SOURCE_ROUTED:V1",
+  "question": "Does the frozen B4 source-only planted/fake suite validate the compact language boundary, deterministic development census, feasible gold missions, fair grammar, causal-control plumbing and fixed failure denominators before any model or sampled learner pilot execution?",
+  "protocol_evidence_id": "RR03_B4_TRANSFORMER_PILOT_SOURCE_V1",
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0043",
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "role": "primary",
+      "relation": "instrument"
+    }
+  ],
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "researchctl",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/CORRECTION.md",
+    "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/artifacts.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/backend.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/results.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/runner.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/source_manifest.g1.json",
+    "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/source_pins.json",
+    "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/test_source.py"
+  ],
+  "command": {
+    "command_id": "CHECK_RR03_B4_TRANSFORMER_PILOT_SOURCE_V1",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,sys,unittest\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\npins=json.loads(raw)\nfor path,expected in pins.items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source/helper drift: '+path)\nsuite=unittest.defaultTestLoader.loadTestsFromName('experiments.lm_core.substrate_hybrid.rr03_b4_transformer_pilot_v1.test_source')\nresult=unittest.TextTestRunner(verbosity=2).run(suite)\nfrom experiments.lm_core.substrate_hybrid.rr03_b4_transformer_pilot_v1 import corpus as C, protocol as P\nfrom experiments.lm_core.substrate_hybrid.rr03_b2_semantic_memory_v1 import schema as S\nprint(json.dumps(dict(kind='rr03_b4_source_only',tests=result.testsRun,errors=len(result.errors),failures=len(result.failures),source_pins=len(pins),inputs_sha256=hashlib.sha256(S.canonical(C.frozen_wire())).hexdigest(),prompt_sha256=hashlib.sha256(P.SYSTEM.encode()).hexdigest(),model_calls=0,learner_samples=0,pilot_executed=False),sort_keys=True),flush=True)\nsys.exit(0 if result.wasSuccessful() else 1)\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/source_pins.json",
+      "aa935eae7e021366952b3665e8f25836d81a9f471f7ccc1d82ea612b45b1325b"
+    ],
+    "cwd": "."
+  },
+  "claim": {
+    "claim_id": "rr03-b4-transformer-pilot-source",
+    "max_rung": 0,
+    "statement": "Same-Work generation1, sole correcting successor under Decision2e940ac5d2f0b660ba53008776a1b45daa8f57db609682e885b4a623c805d102 and prospective CORRECTION.md commit51354057. Preserve g0 Spec26886119d18a0160be1801280f777fe46575e9bd7840b3b43d9f64e87e45a506, Candidatee8ce30656c7316d84dc408fb4defb0ea78b173b9e1b301a66b6a127ae8ec807f, actual23-test PASS, and FATAL8ecfe3f89a0f7b0b56e26c8164ae9df4957d57d17009281fc9bdfadcb4164d5c. Source-only repair of startup stdout/process custody, protected invalid-summary sealing, explicit local import closure and truthful unknown failed costs. B4-local audited Worker preserves inherited exchange/deadlines/caps/drain/accepted quiescence; budget-owned worker records survive constructor failure. Raw observed stdout captured before decode; unread abort tails are not attested. Invalid summary withholds metrics and keeps raw rows, original/summary/cleanup errors and frozen denominators; never repairs or deduplicates data. Preserve all23 original assertions and add7 fake/static methods (30 total), including fake startup/malformed/partial/extra/drain/closure and summary-seal regressions; no actual child/model/sampling/pilot execution. Static project import closure includes package initializers; 123 exact pins authenticate through source_pins.json SHAaa935eae7e021366952b3665e8f25836d81a9f471f7ccc1d82ea612b45b1325b. CONTRACT, implementation boundaries, README, protocol/prompt, corpus, grammar, experiment/config, model_worker and all accepted shared/B2 helpers unchanged. InputSHA5836b193eeafb9b61e4dd186a9bf2dbdf48f86caf735e236ee4dcb038d0593de and promptSHAd249b0850123409e89f7090848e5a24026e6c46ce293a8213537caa076027514 unchanged;123-pin import authentication is not runtime/model verification. Exactly one g1 command, explicit allow-new-attempt, at most279s outer plus original20.762354<=300aggregate,20GiBdisk16MiBstreams. One remaining independent SOFTWARE recheck and distinct Decision only; no further correction, exploratory tests or budget reset. No new Work registration; source_manifest.g1.json is an inert author reference for the canonical successor Spec. Corrected source may be placed on main only as UNQUALIFIED preparation, not accepted source. Earlier unsupported-capacity Work9a4d8789 remains withdrawn without execution. Fixed124 model inputs,1364 opportunities,352 queries,44 missions528slots; zero performance-based selection, strong grammar, paid eight-slot history eviction and unknown failed costs retained. Separate frozen pilot registration is required after earned source acceptance; source green never shows actual model learning, necessity, oscillator advantage, real-time performance, infinite capacity or scientific truth. No Foundation/registry/hypothesis-state/architecture/rung/fullB credit, provisioning, network, compiler, cache restore or deletion. Architecture unassigned LMHYP0043 instrument maxrung0."
+  },
+  "scheduling": {
+    "concurrency_group": "rr03-b4-pilot",
+    "resource_class": "experiment_light",
+    "priority": "P1",
+    "conflicts_with": []
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+      "work_spec_sha256": "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b",
+      "decision_sha256": "18b3312e6dc0dabdd18d24964be3f697af67409406d25e62668d430f04dc286a"
+    },
+    {
+      "work_id": "lmw2-4431644b0ebfa741bf96f139c32ccf73",
+      "work_spec_sha256": "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc",
+      "decision_sha256": "0fa3b304d4860bd24f0b02f1d3da078397d3b80613f792b84fe242e6fb82fd40"
+    },
+    {
+      "work_id": "lmw2-25fdec892786f67de5dce607966d5ded",
+      "work_spec_sha256": "cb4f589ca3acc4ea3b137c911eaf6cdefabb5c02da87b73e12f25aba8e4dab31",
+      "decision_sha256": "1cb87228dd7c0418ca4d1f1759107680df7ac8ca8a4be5959bedf26425c7a5a2"
+    }
+  ]
+}

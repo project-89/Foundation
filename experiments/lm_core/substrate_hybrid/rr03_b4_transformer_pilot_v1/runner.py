@@ -14,13 +14,21 @@ from . import corpus as C
 from .artifacts import Store
 from .backend import ModelBackend
 from .experiment import ARMS, Experiment, expected_census
-from .results import summarize
+from .results import summarize, invalid_summary
 
 OUTPUT = "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/artifacts/pilot_v1"
 
 
 def interrupted(signum, _frame):
     raise InterruptedError(f"B4 interrupted by signal {signum}")
+
+
+def terminal_summary(score_rows, model_rows):
+    try:
+        return summarize(score_rows, model_rows), None
+    except BaseException as error:
+        failure = type(error).__name__ + ": " + str(error)
+        return invalid_summary(failure, score_rows, model_rows), failure
 
 
 def run(root, expected_inputs_sha256):
@@ -40,7 +48,8 @@ def run(root, expected_inputs_sha256):
     model_rows, score_rows = [], []
     costs_by_arm = {arm: {**costs(), "calls": 0, "elapsed_seconds": 0.0,
         "max_checkpoint_bytes": 0, "peak_supervised_rss_bytes": 0} for arm in ARMS}
-    failure = cleanup_failure = None
+    failure = cleanup_failure = summary_failure = None
+    started_calls = {arm: 0 for arm in ARMS}
     model_closed = False
     engine = None
 
@@ -48,6 +57,8 @@ def run(root, expected_inputs_sha256):
         store.append(name, value)
         if name == "scores":
             score_rows.append(value)
+        if name == "operations" and value["stage"] == "started":
+            started_calls[value["identity"].split(":", 1)[0]] += 1
         if name == "operations" and value["stage"] == "complete":
             totals = costs_by_arm[value["identity"].split(":", 1)[0]]
             audit = value["audit"]
@@ -88,24 +99,33 @@ def run(root, expected_inputs_sha256):
             budget.cleanup()
         except BaseException as error:
             cleanup_failure = type(error).__name__ + ": " + str(error)
-        summary = summarize(score_rows, model_rows)
-        complete = failure is None and cleanup_failure is None and model_closed and summary["complete_census"]
+        summary, summary_failure = terminal_summary(score_rows, model_rows)
+        for arm, totals in costs_by_arm.items():
+            totals.update(started_calls=started_calls[arm],
+                failed_or_unaccounted_calls=started_calls[arm] - totals["calls"],
+                cost_scope="completed operations only; failed-call consumed work unknown, not zero",
+                failed_call_consumed_costs=None)
+        complete = (failure is None and cleanup_failure is None and summary_failure is None
+                    and model_closed and summary["complete_census"])
         status = "completed_development_pilot_unadjudicated" if complete else "failed_prefix_preserved"
         summary.update(status=status, costs=costs_by_arm)
         store.object("summary.json", summary, terminal=True)
         store.object("accounting.json", {"status": status, "completed": complete, "credit": False,
             "source": source, "error": failure, "cleanup_error": cleanup_failure,
+            "summary_error": summary_failure, "summary_valid": summary_failure is None,
             "elapsed_seconds": time.monotonic() - started, "shared_seconds_limit": 14400,
             "total_rss_limit_bytes": 32 * 1024**3,
             "peak_parent_and_model_rss_bytes": budget.peak_observed_total_rss,
             "memory_phase": "model absent; inherited parent-plus-memory-group 6GiB supervision",
             "model_closed_with_parameter_check": model_closed,
-            "model_worker": None if engine is None else engine.worker.accounting(),
+            "owned_model_workers": [worker.accounting() for worker in budget.workers],
+            "model_backend_constructed": engine is not None,
             "expected_model_calls": 124, "recorded_model_calls": len(model_rows),
             "expected_score_rows": len(expected_census()), "recorded_score_rows": len(score_rows)}, terminal=True)
         store.seal(status, source)
     if not complete:
-        raise RuntimeError("pilot failed; preserve sealed prefix: " + str(failure or cleanup_failure))
+        raise RuntimeError("pilot failed; preserve sealed prefix: " +
+                           str(failure or cleanup_failure or summary_failure))
 
 
 def main():

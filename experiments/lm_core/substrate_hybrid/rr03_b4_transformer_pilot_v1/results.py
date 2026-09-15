@@ -3,6 +3,22 @@ from . import corpus as C
 from .experiment import ARMS, expected_census
 
 
+def invalid_summary(error, score_rows, model_rows):
+    """Withhold metrics, not rows: failed validation never becomes a valid run."""
+    return {"credit": False, "development_only": True, "valid_summary": False,
+        "complete_census": False, "metrics_withheld": True, "summary_error": error,
+        "expected_scores": 1364, "recorded_raw_score_rows": len(score_rows),
+        "model": {"expected": 124, "recorded_raw_rows": len(model_rows),
+                  "semantic_correct": None},
+        "arms": {arm: {"expected_rows": 124, "queries": 32, "answerable_queries": 28,
+            "unknown_queries": 4, "missions": 4, "planned_mission_slots": 48,
+            "mission_successes": None, "answerable_accuracy": None,
+            "reached_mission_slots": None, "unexecuted_mission_slots": None,
+            "metrics_withheld": True} for arm in ARMS},
+        "limitations": ["invalid rows preserved in raw streams; no repaired or deduplicated score",
+                        "fixed denominators retained; reached/consumed work is not inferred as zero"]}
+
+
 def summarize(score_rows, model_rows):
     expected = {r.identity: r for r in C.census()}
     scores = {}
@@ -82,7 +98,8 @@ def summarize(score_rows, model_rows):
         language_summary["rejected"] += item["rejection"] is not None
         language_summary["explicit_abstentions"] += item["rejection"] is None and item["parsed"] is None
         language_summary["greedy_forwards"] += item["forwards"]
-    return {"credit": False, "development_only": True, "model": language_summary, "arms": arms,
+    return {"credit": False, "development_only": True, "valid_summary": True,
+            "model": language_summary, "arms": arms,
             "complete_census": len(language) == 124 and set(scores) == set(expected_census()),
             "expected_scores": len(expected_census()), "recorded_scores": len(scores),
             "limitations": ["two tiny development assignment pairs; no scientific interval",
@@ -90,4 +107,6 @@ def summarize(score_rows, model_rows):
                 "shared model calls charged once; independent memory/control execution",
                 "cooperative isolation and sampled resources, not hostile OS containment",
                 "batch parsing then chronological memory; no demonstrated real-time latency",
-                "no general oscillator advantage, capacity or infinite-learning claim"]}
+                "no general oscillator advantage, capacity or infinite-learning claim",
+                "eight history slots can evict tick13 before the final tick16 historical query",
+                "completed-operation cost totals exclude unknown failed-call consumed costs"]}

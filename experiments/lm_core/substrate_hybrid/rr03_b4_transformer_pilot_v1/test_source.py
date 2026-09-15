@@ -1,18 +1,23 @@
 """Source-only tests: planted inputs/fakes, never model load or sampled learner."""
 import ast
+import base64
 from contextlib import contextmanager
 from copy import deepcopy
 from hashlib import sha256
+import importlib.util
+import io
+import json
 from pathlib import Path
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 from experiments.lm_core.substrate_hybrid.rr03_b2_semantic_memory_v1 import schema as S
 from experiments.lm_core.substrate_hybrid.rr03_language_memory_v1 import world as W
 from experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.missions import Engine, Mission
-from . import protocol as P, corpus as C, grammar as G, backend as B, experiment as E
+from . import protocol as P, corpus as C, grammar as G, backend as B, experiment as E, runner as R
 from .artifacts import Store
 from .results import summarize
 
@@ -277,6 +282,230 @@ class AccountingTests(unittest.TestCase):
     def test_all_owned_python_parses_without_execution(self):
         for path in Path(__file__).parent.glob("*.py"):
             ast.parse(path.read_text(), filename=str(path))
+
+
+class FixturePipe(io.BytesIO):
+    def __init__(self, descriptor):
+        super().__init__()
+        self.descriptor = descriptor
+
+    def fileno(self):
+        return self.descriptor
+
+
+class FixtureSelector:
+    def __init__(self):
+        self.keys = {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        pass
+
+    def register(self, file, events, data):
+        self.keys[file.fileno()] = SimpleNamespace(fileobj=file, data=data)
+
+    def unregister(self, file):
+        self.keys.pop(file.fileno())
+
+    def get_map(self):
+        return self.keys
+
+    def select(self, timeout):
+        return [(next(iter(self.keys.values())), None)]
+
+
+class FixtureBudget:
+    def __init__(self, *_, **__):
+        self.deadline = time.monotonic() + 300
+        self.workers = []
+        self.peak_observed_total_rss = 0
+
+    def check(self):
+        pass
+
+    def cleanup(self):
+        for worker in self.workers:
+            if not worker.closed:
+                worker.abort()
+
+
+def fixture_worker(worker, budget):
+    worker.budget, worker.message_seconds = budget, 900
+    worker.closed, worker.requests, worker.pending = False, 0, bytearray()
+    worker.stream_bytes = {"stdout": 0, "stderr": 0}
+    worker.peak_observed_rss = 0
+    worker.stderr = io.BytesIO()
+    worker.process = SimpleNamespace(pid=999999, returncode=1,
+        stdin=FixturePipe(31), stdout=FixturePipe(32), stderr=FixturePipe(33))
+
+
+def local_import_closure(root, seeds):
+    """Static project-source inventory, never import/execute the discovered code."""
+    pending, seen = list(seeds), set()
+
+    def candidates(name):
+        path = root.joinpath(*name.split("."))
+        return [p for p in (path.with_suffix(".py"), path / "__init__.py") if p.is_file()]
+
+    while pending:
+        path = pending.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        package = ".".join(path.relative_to(root).with_suffix("").parts[:-1])
+        for parent in path.parents:
+            if parent == root:
+                break
+            if (parent / "__init__.py").is_file():
+                pending.append(parent / "__init__.py")
+        for node in ast.walk(ast.parse(path.read_text())):
+            names = []
+            if isinstance(node, ast.Import):
+                names = [n.name for n in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                base = (importlib.util.resolve_name("." * node.level + (node.module or ""), package)
+                        if node.level else node.module or "")
+                names = [base] + [base + "." + n.name for n in node.names if n.name != "*"]
+            for name in names:
+                if name == "experiments" or name.startswith("experiments."):
+                    pending.extend(candidates(name))
+    return {str(path.relative_to(root)) for path in seen}
+
+
+class CorrectionTests(unittest.TestCase):
+    def audit_worker(self, rows):
+        worker = B.AuditedWorker.__new__(B.AuditedWorker)
+        fixture_worker(worker, FixtureBudget())
+        worker.emit_raw = rows.append
+        worker.captured_stdout_bytes = worker.captured_stdout_chunks = 0
+        return worker
+
+    def test_raw_startup_is_retained_before_decode(self):
+        for chunks, exception in (([b"not-json\n"], ValueError),
+                                  ([b'{"kind":', b""], EOFError),
+                                  ([b'{"kind":"ready"}\nextra'], ValueError)):
+            rows, chunks = [], list(chunks)
+            worker = self.audit_worker(rows)
+            expected = b"".join(chunks)
+            with self.subTest(chunks=chunks), patch.object(B.selectors, "DefaultSelector", FixtureSelector), \
+                    patch.object(B.os, "read", side_effect=chunks), self.assertRaises(exception):
+                worker.exchange(None, startup=True)
+            self.assertEqual(b"".join(base64.b64decode(r["base64"]) for r in rows), expected)
+            self.assertTrue(all(r["phase"] == "startup" and r["request"] == 0 for r in rows))
+            self.assertEqual(worker.captured_stdout_bytes, len(expected))
+
+    def test_valid_startup_retains_raw_and_original_strict_result(self):
+        rows = []
+        worker = self.audit_worker(rows)
+        raw = b'{"kind":"ready"}\n'
+        with patch.object(B.selectors, "DefaultSelector", FixtureSelector), \
+                patch.object(B.os, "read", return_value=raw):
+            self.assertEqual(worker.exchange(None, startup=True), {"kind": "ready"})
+        self.assertEqual(base64.b64decode(rows[0]["base64"]), raw)
+        self.assertTrue(worker.accounting()["observed_stdout_capture_complete"])
+
+    def test_trailing_drain_bytes_are_retained_and_rejected(self):
+        rows = []
+        worker = self.audit_worker(rows)
+        with patch.object(B.selectors, "DefaultSelector", FixtureSelector), \
+                patch.object(B.os, "read", return_value=b"unexpected tail"), \
+                self.assertRaisesRegex(ValueError, "trailing"):
+            worker.finish()
+        self.assertEqual(base64.b64decode(rows[0]["base64"]), b"unexpected tail")
+        self.assertEqual(rows[0]["phase"], "drain")
+        self.assertFalse(worker.closed)
+
+    def test_drain_keeps_accepted_quiescence_path(self):
+        rows = []
+        worker = self.audit_worker(rows)
+        worker.process.wait = lambda **_: 0
+        worker.process.returncode = 0
+        with patch.object(B.selectors, "DefaultSelector", FixtureSelector), \
+                patch.object(B.os, "read", return_value=b""), \
+                patch.object(B, "finish_group", return_value={"fixture_quiescent": True}) as finish:
+            worker.finish()
+        finish.assert_called_once_with(worker.process, terminate=False)
+        self.assertTrue(worker.closed)
+        self.assertEqual(worker.accounting()["quiescence"], {"fixture_quiescent": True})
+
+    def test_invalid_summary_preserves_rows_and_withholds_metrics(self):
+        row = C.lineage_rows("dev_a0")[0]
+        score = dict(identity="bank:" + row.identity, arm="bank", lineage=row.lineage,
+                     kind=row.kind, cohort=row.cohort, status="language_error", correct=False, covered=False)
+        scores = [score, deepcopy(score)]
+        before = deepcopy(scores)
+        summary, error = R.terminal_summary(scores, [])
+        self.assertIn("duplicate", error)
+        self.assertEqual(scores, before)
+        self.assertFalse(summary["valid_summary"])
+        self.assertFalse(summary["complete_census"])
+        self.assertEqual(summary["expected_scores"], 1364)
+        for arm in summary["arms"].values():
+            self.assertEqual((arm["queries"], arm["missions"], arm["planned_mission_slots"]), (32, 4, 48))
+            self.assertIsNone(arm["mission_successes"])
+
+    def test_startup_failure_and_summary_error_both_seal_with_owned_worker(self):
+        def failing_init(worker, *_, budget, **__):
+            fixture_worker(worker, budget)
+            budget.workers.append(worker)
+            worker.ready = worker.exchange(None, startup=True)
+
+        def fake_abort(worker):
+            worker.quiescence = {"fixture_quiescent": True}
+            worker._closed()
+
+        frozen_hash = sha256(S.canonical(C.frozen_wire())).hexdigest()
+        for summary_error in (False, True):
+            with self.subTest(summary_error=summary_error), tempfile.TemporaryDirectory() as parent:
+                root = Path(parent)
+                patches = [patch.object(R.subprocess, "check_output", side_effect=["codex/run-fixture\n", b"", "fixture_commit\n"]),
+                    patch.object(R, "Budget", FixtureBudget),
+                    patch.object(R, "locate", return_value=(root / "unused_python", root / "unused_model", {"fixture": True})),
+                    patch.object(B.Worker, "__init__", failing_init),
+                    patch.object(B.AuditedWorker, "abort", fake_abort),
+                    patch.object(B.selectors, "DefaultSelector", FixtureSelector),
+                    patch.object(B.os, "read", side_effect=[b'{"unterminated":', b""])]
+                if summary_error:
+                    patches.append(patch.object(R, "summarize", side_effect=ValueError("planted summary rejection")))
+                from contextlib import ExitStack
+                with ExitStack() as stack:
+                    for item in patches:
+                        stack.enter_context(item)
+                    with self.assertRaisesRegex(RuntimeError, "sealed prefix"):
+                        R.run(root, frozen_hash)
+                out = root / R.OUTPUT
+                accounting = json.loads((out / "accounting.json").read_text())
+                summary = json.loads((out / "summary.json").read_text())
+                self.assertIn("EOFError", accounting["error"])
+                self.assertIsNone(accounting["cleanup_error"])
+                self.assertEqual(accounting["summary_valid"], not summary_error)
+                if summary_error:
+                    self.assertIn("planted summary rejection", accounting["summary_error"])
+                self.assertFalse(accounting["model_backend_constructed"])
+                self.assertFalse(accounting["completed"])
+                self.assertEqual(len(accounting["owned_model_workers"]), 1)
+                owner = accounting["owned_model_workers"][0]
+                self.assertTrue(owner["closed"])
+                self.assertEqual(owner["quiescence"], {"fixture_quiescent": True})
+                self.assertEqual(owner["captured_stdout_bytes"], len(b'{"unterminated":'))
+                raw = [json.loads(line) for line in (out / "model_responses.jsonl").read_text().splitlines()]
+                self.assertEqual(base64.b64decode(raw[0]["base64"]), b'{"unterminated":')
+                self.assertTrue((out / "manifest.json").is_file())
+                self.assertEqual(summary["expected_scores"], 1364)
+                self.assertIsNone(summary["costs"]["bank"]["failed_call_consumed_costs"])
+
+    def test_complete_static_local_import_closure_is_pinned(self):
+        directory = Path(__file__).resolve().parent
+        root = directory.parents[3]
+        closure = local_import_closure(root, directory.glob("*.py"))
+        pins = json.loads((directory / "source_pins.json").read_text())
+        self.assertFalse(closure - set(pins), "unpinned local runtime imports")
+        for suffix in ("sh06_translation/process_control.py", "rr02_composition_v1/protocol.py"):
+            required = "experiments/lm_core/substrate_hybrid/" + suffix
+            self.assertIn(required, closure)
+            self.assertTrue(closure - (set(pins) - {required}))
 
 
 if __name__ == "__main__":
