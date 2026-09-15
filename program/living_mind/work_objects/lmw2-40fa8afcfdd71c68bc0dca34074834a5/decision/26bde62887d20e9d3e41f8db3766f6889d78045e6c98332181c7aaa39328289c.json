@@ -1,0 +1,87 @@
+{
+  "causal_inputs": [
+    "3c18faef5ce44ecba94f3c33b76d6a3973190a93e95b3f983b5cfce2fe60490a",
+    "7111aad1ff30e6b72f4631b4cebe2f6f371bb7adff30b86b56be1285e7ef99c8",
+    "9293ac2a820212af23cebe121e57a582a13cfc1df180e146cf55c67425294161"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b4-frozen-transformer-development-pilot",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-40fa8afcfdd71c68bc0dca34074834a5",
+          "experiments/lm_core/research_manifests/lmw2-40fa8afcfdd71c68bc0dca34074834a5.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-40fa8afcfdd71c68bc0dca34074834a5",
+          "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/artifacts/pilot_v1"
+        ]
+      },
+      "statement": "Grant only authenticated completed development-data delivery under the exact frozen pilot: 124 model calls, 1364 opportunities, 352 queries, 44 missions, 1410 memory operations. Bank6/28 and0/4 ties mismatched history; exact controls18/28 and4/4, grammar/oracle28/28 and4/4. All4 protected-item queries fail upstream parsing, so retention there is unobserved. Preserve all adverse findings, fixed denominators, paid costs, source-bound stochastic/conditional-formal limits, shared-review context and cooperative sampled custody. This is not successful bank mission learning, matched-history necessity, superiority, scientific/fullB/registry/hypothesis/rung/architecture/capacity or intelligence credit. A separately leased integrator may verify clean unchanged main73c1b0b8f89fa482a13d4efd1628e133490356c8 and FF only the exact24 additive evidence/custody files enumerated in the bound report through this Decision and closed handoff, plus its ordinary integrator event. No source delta, author extras, new experimental grant, retuning, repair, retry, selection or follow-on Work. Original source FATAL/correction and all older failures remain immutable; the sole pilot attempt is spent. Full identity, matrix reference, limitations and exact placement inventory are in the bound report."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "8a5720aba6e3ad0d487eb2c9d2e515ce459bad508449d6560737d18a908ac686",
+    "role": "decision_maker",
+    "session_id": "20260915T121936Z-fresh-lm-core-evidence-adjudicator-1ac54939"
+  },
+  "display_id": "RR03_B4_FROZEN_TRANSFORMER_DEVELOPMENT_PILOT_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260915T094850Z-codex-retention-sensitivity-v12-author-6996bb5a",
+      "20260915T095107Z-codex-retention-builder-v1-4-445c209f",
+      "20260915T121538Z-fresh-lm-core-software-referee-d34ed628"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "cb925eb00cb037a3987180d59967d8510ab2a9c3",
+  "integration_tree": "156fa6f6969c710f1c1a73f8a95683a9b27d9c5f",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-40fa8afcfdd71c68bc0dca34074834a5",
+      "experiments/lm_core/research_manifests/lmw2-40fa8afcfdd71c68bc0dca34074834a5.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-40fa8afcfdd71c68bc0dca34074834a5",
+      "experiments/lm_core/substrate_hybrid/rr03_b4_transformer_pilot_v1/artifacts/pilot_v1"
+    ]
+  },
+  "object_sha256": "26bde62887d20e9d3e41f8db3766f6889d78045e6c98332181c7aaa39328289c",
+  "object_type": "decision",
+  "prepublication_commit": "9bdea0bd869caaa883f820d5fb9781d2493ec518",
+  "prepublication_tree": "21078edb999d66b62c334624041f538696ce15f2",
+  "report": {
+    "bytes": 7330,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-40fa8afcfdd71c68bc0dca34074834a5/RR03_B4_PILOT_DECISION_2026-09-15.md",
+    "sha256": "8a5720aba6e3ad0d487eb2c9d2e515ce459bad508449d6560737d18a908ac686"
+  },
+  "review_sha256s": [
+    "7111aad1ff30e6b72f4631b4cebe2f6f371bb7adff30b86b56be1285e7ef99c8"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-40fa8afcfdd71c68bc0dca34074834a5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3c18faef5ce44ecba94f3c33b76d6a3973190a93e95b3f983b5cfce2fe60490a"
+}
