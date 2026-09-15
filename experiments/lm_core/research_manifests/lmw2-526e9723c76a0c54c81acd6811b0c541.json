@@ -1,0 +1,79 @@
+{
+  "claim": {
+    "claim_id": "rr03-b7-protected-admission-formal",
+    "max_rung": 0,
+    "statement": "Prospective B7 CONTRACT659e2f2a and independently accepted source gate. One focused formal qualification of exact5909byte B7 source SHA9096dd38a48a9495e932c66747c89222882f63385575e9f9d5e07b513c3879e7 and33620byte reversible stdin SHAcd4c29f5ea6f8d9d8976e4e4881a2f05b245fcc53857a6226bb9b9af3655f41c;84declaration markers,16new+16B1+21B3=53 unique real axiom reports and exit0 mandatory, allowed only propext/Classical.choice/Quot.sound. All151source/helper pins authenticated, unchanged B1+B3 source and all historical failures preserved. Conditional sampled-before error plus own-coordinate displacement plus sampled-after error imply readout preservation; exact rejection/admission state selection, positive slack feasible admission, two-step damage composition (inheritedB3 supplies finite cumulative bound), incompatible labels and concrete nonempty guard example, finite suffix-history length/no-eviction with room and no append on rejection. all_protected_preserved is pointwise conditional implications and its disjunctive premise unused, not a stronger joint runtime theorem. Error bounds including1/64 are hypotheses, not calibrated confidence or PRGjointlaw/independence/optional-stopping concentration. Preserving old predictions may preserve mistakes/refuse new learning. Unchanged coordinates preserve conditional distribution, not every future sample. Suffix proof concerns ADMITTED records; actual ring/reference fixtures are separate, not fullPython/codec/refinement and do not establish storage of rejected observations. No sustained progress/acquisition/reachability/finitecapacity/nonlinear projection implementation/generallearning guarantee. Budget900s aggregate initial plus atmostone explicitly adjudicated correction/recheck;870s internal subordinate,16384MiBLean/24GiBcooperativeRSS/20GiBdisk/16MiBstreams. Authenticated77-file inherited supplement with retrospective provenance/COW/no-build dependency preflight/one owned serialLean invocation per registered attempt; no cache rebuild/network/fullCI/fallback/unregistered compiler probe. Independent FATAL-capable SOFTWARE/formal Review and distinct Decision. Then only separately freeze/register unchanged-contract single624operation sixarm toy5400outer5280soft/20GiB/16MiBnative64MiBartifact; no toy retry/source repair/tuning/reducedcensus/model. This formal command is not that toy invocation. No performance/transformer/scientific/architecture/registry/NodeMeta/hypothesis-state/rung/fullB/infinite-learning credit. Architecture unassigned. Full conditional math and finite admitted-history scope only; compiled registry promotion remains separate."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source/helper drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b7_protected_write_v1.formal_check import main\nmain(sys.argv[3],sys.argv[4])\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b7_protected_write_v1/source_pins.json",
+      "1f4287d8fccfdbf78d082c075bf185e5d6b408098ee5b84fef90cc7d842d669b",
+      "9096dd38a48a9495e932c66747c89222882f63385575e9f9d5e07b513c3879e7",
+      "cd4c29f5ea6f8d9d8976e4e4881a2f05b245fcc53857a6226bb9b9af3655f41c"
+    ],
+    "command_id": "CHECK_RR03_B7_PROTECTED_ADMISSION_FORMAL_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "7855e556e58c20871a7cbe8a95b2f4bc46298e38eb8b1c1e27fed6cac4b028ff",
+      "work_id": "lmw2-3c65f01fcbaaa4b9b8695c5cd7cab0d0",
+      "work_spec_sha256": "51a4e88dc4a2d97bf847dfb204089e982bd995f72f2d95dfa46e0774aff2a0cb"
+    },
+    {
+      "decision_sha256": "339ad7f8b444192ecd0fdb0153a3936e86fca622ad268695f8ba46784177c16e",
+      "work_id": "lmw2-a47cad4e2e43bb61dc8c92361612d692",
+      "work_spec_sha256": "b167a420feed1a8a798bd9bf03391b132f560d9f3f7d355569f199f70e4df10a"
+    },
+    {
+      "decision_sha256": "0fa3b304d4860bd24f0b02f1d3da078397d3b80613f792b84fe242e6fb82fd40",
+      "work_id": "lmw2-4431644b0ebfa741bf96f139c32ccf73",
+      "work_spec_sha256": "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc"
+    },
+    {
+      "decision_sha256": "eecdb6ccf2d90b84a016fe6095443d760229fc308dd6684089c2a2ac59aba424",
+      "work_id": "lmw2-31d04cc45b34e325cd3e606db7174303",
+      "work_spec_sha256": "5070f8680783891e6eec1ef43e916177dad7856b678d11aff5121f507d32d4ef"
+    }
+  ],
+  "display_id": "RR03_B7_PROTECTED_ADMISSION_FORMAL_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B7_PROTECTED_ADMISSION_FORMAL_V1",
+  "question": "Do all sixteen conditional protected-admission and admitted-history statements compile with the unchanged thirty-seven accepted B1/B3 statements and only allowed axioms?",
+  "question_key": "FORMAL:RR03:B7:PROTECTED_ADMISSION:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "Foundation",
+    "experiments/lm_core/command_center/qualification_transaction.py"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b7-protected-write",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b7_protected_write_v1/ProtectedAdmission.lean"
+  ]
+}
