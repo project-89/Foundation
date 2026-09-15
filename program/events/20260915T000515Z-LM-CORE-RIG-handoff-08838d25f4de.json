@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T00:05:15.628966Z",
+  "branch": "codex/register-553b886e-b4681503",
+  "commit": "0779433b155dc0c987dca52dfc81262cdc0c092d",
+  "content_sha256": "08838d25f4dedee4b8458f1784bd16445becd0552ed97a3aaa5287585a429827",
+  "id": "20260915T000515Z-LM-CORE-RIG-handoff-08838d25f4de",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-96553658b6f6ea8e1fe3abb0553b886e"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T000505Z-codex-retention-sensitivity-v12-author-87b6dc85",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR03_LANGUAGE_MEMORY_FOUNDATION_V1_LIGHT (lmw2-96553658b6f6ea8e1fe3abb0553b886e).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
