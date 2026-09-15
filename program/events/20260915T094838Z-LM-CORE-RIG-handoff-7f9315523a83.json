@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T09:48:38.955830Z",
+  "branch": "codex/rr03-b4-frozen-pilot-registration",
+  "commit": "5dba2ebc3547d2d7d2385629b45252121a7f6e9f",
+  "content_sha256": "7f9315523a831beed657c38b55f0647d76870266adc6240d2cdc438a47cf74ad",
+  "id": "20260915T094838Z-LM-CORE-RIG-handoff-7f9315523a83",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place manifest on clean main, register once and execute once with 14500s outer timeout, 16MiB streams and 20GiB floor; retain actual results for independent review and Decision."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T094709Z-codex-retention-sensitivity-v12-author-e7a6954f",
+    "status": "complete",
+    "summary": "Prospectively froze the one B4 development pilot manifest only; accepted source and parameters unchanged.",
+    "validation": [
+      "Native registration dry-run admissible; four accepted exact dependencies; authenticated 123-pin command with fixed input and prompt hashes; git diff --check; 33GiB free above 20GiB floor. No model or sampler execution."
+    ]
+  },
+  "schema_version": 1
+}
