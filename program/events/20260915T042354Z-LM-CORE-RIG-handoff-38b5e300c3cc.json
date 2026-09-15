@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T04:23:54.591770Z",
+  "branch": "codex/rr03-b2-generation-one",
+  "commit": "631085dde7cc35f73626a910bee24be9e63ea3ac",
+  "content_sha256": "38b5e300c3cc95bd198453bb499ada3bb1eb8eb570e5583067b8f9be79d95346",
+  "id": "20260915T042354Z-LM-CORE-RIG-handoff-38b5e300c3cc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "FF authorized metadata only, then researchctl run --work lmw2-d6fd54fc16067c4c30576d1dd4f0e221 --allow-new-attempt --timeout 863 --max-output-mb 16 --min-free-gb 20 --json; active g1 only, once"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T042341Z-codex-sol-11e51f7f",
+    "status": "complete",
+    "summary": "Decision8b111121 permits metadata-only g1 placement after failure custody. Exact incoming delta is g1Spec8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b and closed author eventd3660afbdb6e plus this integrator handoff. B2 sources remain absent; original evidence and accepted Foundation unchanged. Clean main586f37ee ancestor, no competing writers. No test/compiler/model execution or source acceptance.",
+    "validation": [
+      "Exact two incoming metadata paths before integrator handoff; B2 active tree absent; native WorkSpec publication admitted; FF ancestry and clean main checked"
+    ]
+  },
+  "schema_version": 1
+}
