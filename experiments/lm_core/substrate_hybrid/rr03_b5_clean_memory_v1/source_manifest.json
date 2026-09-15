@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "display_id": "RR03_B5_CLEAN_MEMORY_AND_QUERY_PROMPT_SOURCE_V1",
+  "experiment_type": "engineering",
+  "question_key": "ENGINEERING:RR03:B5:CLEAN_MEMORY_AND_QUERY_PROMPT:SOURCE:V1",
+  "question": "Does the clean-input diagnostic observer delegate unchanged learner operations and measure exact conditional margins while a separate prompt-only repair preserves strict parsing, before any new sampled or model execution?",
+  "protocol_evidence_id": "RR03_B5_CLEAN_MEMORY_AND_QUERY_PROMPT_SOURCE_V1",
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0043",
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "role": "primary",
+      "relation": "instrument"
+    }
+  ],
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "researchctl",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b5_clean_memory_v1"
+  ],
+  "command": {
+    "command_id": "CHECK_RR03_B5_CLEAN_MEMORY_SOURCE_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,sys,unittest\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\npins=json.loads(raw)\nfor path,expected in pins.items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nsuite=unittest.defaultTestLoader.loadTestsFromName('experiments.lm_core.substrate_hybrid.rr03_b5_clean_memory_v1.test_source')\nresult=unittest.TextTestRunner(verbosity=2).run(suite)\nprint(json.dumps(dict(kind='rr03_b5_source_only',tests=result.testsRun,errors=len(result.errors),failures=len(result.failures),source_pins=len(pins),model_calls=0,learner_samples=0,diagnostic_executed=False),sort_keys=True),flush=True)\nsys.exit(0 if result.wasSuccessful() else 1)\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b5_clean_memory_v1/source_pins.json",
+      "97c2af2b24ba421108a236b76205844886deecf402ccb00b75180e2098b36e43"
+    ]
+  },
+  "claim": {
+    "claim_id": "rr03-b5-clean-memory-and-query-prompt-source",
+    "max_rung": 0,
+    "statement": "Prospective CONTRACT commit2b7fb16c on basebe44e6b1; user authorized separating clean semantic memory diagnosis and query-format repair after the completed adverse B4 pilot. One engineering source-only command, planted states and fake delegates only: zero sampled learner/model calls, no compiler/provisioning/deletion/network. Preserve all old source/evidence. Observer wrappers delegate each unchanged C.read/C.observe exactly once, report rational ideal-law means and cutoff displacement without substituting decisions; fresh canonical serialization in one process, not fresh-process validation. Future fixed toy census132 observations108 queries, two complementary development assignments, bank128/support4/history8/16384bytes, exact KV and fully paid disabled-learning bank; no tuning or inference about independent laws, general capacity or superiority. Separate prompt candidate clarifies nested get but retains exact B4 strict parser;24 prospective development query fixtures, no old rescoring or proven generation improvement. 129 source pins authenticate by SHA97c2af2b24ba421108a236b76205844886deecf402ccb00b75180e2098b36e43. One qualification300s outer20GiBdisk16MiBoutput, one independent SOFTWARE review and distinct creditless Decision; default one disclosed correction and recheck, no silent rerun. Explicit source preparation on main remains UNQUALIFIED until acceptance. Only after source acceptance may a separate exact toy manifest register; model comparison separately scoped later. No scientific, formal, architecture, rung, fullRR03B, transformer necessity, infinite learning or hypothesis-state credit; LMHYP0043 architectureunassigned rung0."
+  },
+  "scheduling": {
+    "concurrency_group": "rr03-b5-clean-memory",
+    "resource_class": "experiment_light",
+    "priority": "P1",
+    "conflicts_with": []
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-40fa8afcfdd71c68bc0dca34074834a5",
+      "work_spec_sha256": "3c18faef5ce44ecba94f3c33b76d6a3973190a93e95b3f983b5cfce2fe60490a",
+      "decision_sha256": "26bde62887d20e9d3e41f8db3766f6889d78045e6c98332181c7aaa39328289c"
+    },
+    {
+      "work_id": "lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+      "work_spec_sha256": "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b",
+      "decision_sha256": "18b3312e6dc0dabdd18d24964be3f697af67409406d25e62668d430f04dc286a"
+    },
+    {
+      "work_id": "lmw2-4431644b0ebfa741bf96f139c32ccf73",
+      "work_spec_sha256": "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc",
+      "decision_sha256": "0fa3b304d4860bd24f0b02f1d3da078397d3b80613f792b84fe242e6fb82fd40"
+    }
+  ]
+}
