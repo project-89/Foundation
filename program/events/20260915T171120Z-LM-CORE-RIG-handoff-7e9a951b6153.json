@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T17:11:20.681831Z",
+  "branch": "codex/rr03-b6-memory-repair-v1",
+  "commit": "6bbd4c8f9b74330b61cb8ae26599cf4e01ce9d77",
+  "content_sha256": "7e9a951b6153d8f4cde4e99c887cfddbda7425cd105fb530c07e38f331da933b",
+  "id": "20260915T171120Z-LM-CORE-RIG-handoff-7e9a951b6153",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Sole sameWorkg1 source command <=276seconds with explicitallow-new-attempt; no furthercorrection, then finalSOFTWARE/Decision."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T171103Z-codex-sol-697c6315",
+    "status": "complete",
+    "summary": "Placed exact B6 one-line test correction/g1Spec as unqualified preparation; failedg0 preserved.",
+    "validation": [
+      "Clean expectedmaincb5439c2; exact6paths fourauthorized sourcepaths plusnativeg1Spec andauthorhandoff; clean diffcheck and136pins. No production edits or execution."
+    ]
+  },
+  "schema_version": 1
+}
