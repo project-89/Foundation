@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_EVIDENCE",
+      "description": "Actual source/stdin19pins64markers and complete raw custody authenticate; preflight/cleanup success does not erase compiler failure.",
+      "evidence_sha256": "707efdefd5400530c349d207c3ada80fe1e440720ebc74722d168a6a45e68437",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FORBIDDEN_RECOVERY_AXIOMS",
+      "description": "37 requested reports exist but four B3 declarations depend on sorryAx; child exit1 and completedfalse preclude formal qualification.",
+      "evidence_sha256": "707efdefd5400530c349d207c3ada80fe1e440720ebc74722d168a6a45e68437",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PROOF_SCRIPT_FAILURES",
+      "description": "Two congr1 recursion errors, unsolved lazyStep/foldl identity and missing unnamed section end. Bounded fixed-statement proof-script correction only by distinct adjudication.",
+      "evidence_sha256": "707efdefd5400530c349d207c3ada80fe1e440720ebc74722d168a6a45e68437",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CONDITIONAL_SCOPE",
+      "description": "No reachable margin, runtime joint-law/concentration or whole-Python refinement; same-tape identity and scalar margin obstruction are not capacity/model/advantage claims.",
+      "evidence_sha256": "707efdefd5400530c349d207c3ada80fe1e440720ebc74722d168a6a45e68437",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B3_READ_MARGIN_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T073834Z-codex-retention-builder-v1-4-35abdfac"
+  },
+  "object_sha256": "bf1e737c46403d0fff5b5b8b105a19c2a87ecd20ae107254a263cdc510019557",
+  "object_type": "review",
+  "prepublication_commit": "77f389a905f5dae200f0f82b56a1876356ec9ec4",
+  "prepublication_tree": "eeb550df58ddfca5089e94c3eb8cd807ffe850eb",
+  "punches": [
+    {
+      "description": "37 requested reports exist but four B3 declarations depend on sorryAx; child exit1 and completedfalse preclude formal qualification.",
+      "evidence_sha256": "707efdefd5400530c349d207c3ada80fe1e440720ebc74722d168a6a45e68437",
+      "punch_id": "FORBIDDEN_RECOVERY_AXIOMS",
+      "severity": "P0"
+    },
+    {
+      "description": "Two congr1 recursion errors, unsolved lazyStep/foldl identity and missing unnamed section end. Bounded fixed-statement proof-script correction only by distinct adjudication.",
+      "evidence_sha256": "707efdefd5400530c349d207c3ada80fe1e440720ebc74722d168a6a45e68437",
+      "punch_id": "PROOF_SCRIPT_FAILURES",
+      "severity": "P0"
+    },
+    {
+      "description": "No reachable margin, runtime joint-law/concentration or whole-Python refinement; same-tape identity and scalar margin obstruction are not capacity/model/advantage claims.",
+      "evidence_sha256": "707efdefd5400530c349d207c3ada80fe1e440720ebc74722d168a6a45e68437",
+      "punch_id": "CONDITIONAL_SCOPE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 6988,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/RR03_B3_FORMAL_FATAL_2026-09-15.md",
+    "sha256": "707efdefd5400530c349d207c3ada80fe1e440720ebc74722d168a6a45e68437"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "707efdefd5400530c349d207c3ada80fe1e440720ebc74722d168a6a45e68437",
+    "role": "software_reviewer",
+    "session_id": "20260915T074243Z-fresh-lm-core-software-referee-c97902ce"
+  },
+  "schema_version": 2,
+  "target_sha256": "c3460688eb3935a175ad02e11d4975b9dd855fbe106e7fcfe6345323518fc89c",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "17fd43276500b530fb4a34c3ffeba96a7d6365300c9785ed0731af41c53a5eba"
+}
