@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_CUSTODY",
+      "description": "All16 source pins, exact Spec/Candidate/receipt/argv/environment and full raw streams authenticated; no reviewer execution.",
+      "evidence_sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CACHE_CLEANUP_SUBSETS",
+      "description": "Actual77-file restore/no-build EAK and cooperative group cleanup passed; not a B1 theorem pass.",
+      "evidence_sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INCOMPLETE_FORMAL_AUDIT",
+      "description": "Owned Lean exited134 with interpreter memory_exception; zero B1 axiom outputs or success JSON. No formal qualification or localized theorem failure.",
+      "evidence_sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "RESOURCE_LOCALIZATION_BOUNDARY",
+      "description": "Sampled group RSS below6GiB differs from allocator accounting; no declaration localization or guarantee that higher limits would pass.",
+      "evidence_sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "NARROW_MATHEMATICAL_OBJECT",
+      "description": "Pointwise guarded bank and policy definitions do not prove Python/sampler/codec/mission refinement, capacity, adaptive history or language performance.",
+      "evidence_sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B1_GUARDED_BANK_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T013852Z-codex-retention-builder-v1-4-8fd494dd"
+  },
+  "object_sha256": "2cd57ca2f0b5f5bbbcf46870eedefaefc1b6d4bc89e9b22ffc6fd27738a8100e",
+  "object_type": "review",
+  "prepublication_commit": "23b8c18d3101adaf01edaf0333e1b2759ede903b",
+  "prepublication_tree": "8d0d912781ef7e3b7e3d1568f25562a7b80ddacc",
+  "punches": [
+    {
+      "description": "Owned Lean exited134 with interpreter memory_exception; zero B1 axiom outputs or success JSON. No formal qualification or localized theorem failure.",
+      "evidence_sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7",
+      "punch_id": "INCOMPLETE_FORMAL_AUDIT",
+      "severity": "P0"
+    },
+    {
+      "description": "Sampled group RSS below6GiB differs from allocator accounting; no declaration localization or guarantee that higher limits would pass.",
+      "evidence_sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7",
+      "punch_id": "RESOURCE_LOCALIZATION_BOUNDARY",
+      "severity": "P2"
+    },
+    {
+      "description": "Pointwise guarded bank and policy definitions do not prove Python/sampler/codec/mission refinement, capacity, adaptive history or language performance.",
+      "evidence_sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7",
+      "punch_id": "NARROW_MATHEMATICAL_OBJECT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 6751,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d4952732c742b35dd846fe6db4cd78b5/RR03_B1_FORMAL_SOFTWARE_FATAL_2026-09-15.md",
+    "sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7",
+    "role": "software_reviewer",
+    "session_id": "20260915T014521Z-fresh-lm-core-software-referee-8cac5980"
+  },
+  "schema_version": 2,
+  "target_sha256": "f23785d606373d9e8d95e8b94e6ceb42c10380fe04b1dd838efea0422d8c6f48",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-d4952732c742b35dd846fe6db4cd78b5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1110434546dc4d6df50a00edada9ec9e8d7038d061baa51bb3b820037a31d0f4"
+}
