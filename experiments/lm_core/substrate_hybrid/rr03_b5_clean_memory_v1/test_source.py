@@ -1,5 +1,11 @@
 """Planted/fake source checks; no sampler, training or model calls."""
 from fractions import Fraction
+from contextlib import redirect_stderr, redirect_stdout
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -161,6 +167,155 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(len(ids), 100)
         with self.assertRaises(ValueError):
             P.prepare(Tokenizer(), raw, "wrong")
+
+
+class CustodyTests(unittest.TestCase):
+    @staticmethod
+    def fake_tape(tapes, size):
+        # Deliberate fixture: no call to secrets, SHAKE, endpoint or training.
+        tapes.nonce = bytes(32)
+        tapes.counter += 1
+        tapes.bytes += size
+        tapes.chain = bytes([7]) * 32
+        return b"fixture"
+
+    def test_partial_operation_retains_generated_tape_and_cost(self):
+        rows, failures, cost = [], [], D.D.costs()
+        writer = SimpleNamespace(emit=rows.append)
+        memory = SimpleNamespace(checkpoint=lambda: b"after")
+        tapes = D.AuditedTapes(rows.append)
+        with patch.object(D.D.Tapes, "tape", self.fake_tape) as _:
+            with self.assertRaisesRegex(ValueError, "delegation"):
+                with D.pending_operation(writer, "op", memory, b"before", tapes, cost, failures):
+                    tapes.tape(9)
+                    cost["endpoint_samples"] = 17
+                    raise ValueError("delegation")
+        self.assertEqual([r["kind"] for r in rows], ["started", "tape_generated", "interrupted"])
+        self.assertEqual(failures[0]["tapes"]["bytes"], 9)
+        self.assertEqual(failures[0]["observed_partial_cost"]["endpoint_samples"], 17)
+        self.assertFalse(failures[0]["complete_cost_known"])
+        self.assertIsNone(failures[0]["unmeasured_consumption"])
+        self.assertEqual(failures[0]["checkpoint_hex_available"], b"after".hex())
+
+    def test_trace_error_preserves_generated_not_consumed_tape(self):
+        rows, failures, cost = [], [], D.D.costs()
+        def emit(row):
+            if row["kind"] == "tape_generated":
+                raise OSError("trace")
+            rows.append(row)
+        writer = SimpleNamespace(emit=emit)
+        tapes = D.AuditedTapes(emit)
+        with patch.object(D.D.Tapes, "tape", self.fake_tape):
+            with self.assertRaisesRegex(OSError, "trace"):
+                with D.pending_operation(writer, "op", SimpleNamespace(checkpoint=lambda: b"x"),
+                                         b"x", tapes, cost, failures):
+                    tapes.tape(9)
+                    self.fail("generation's trace failure must interrupt before consumption")
+        self.assertEqual(failures[0]["tapes"]["tapes"], 1)
+        self.assertEqual(failures[0]["observed_partial_cost"]["endpoint_samples"], 0)
+        self.assertTrue(failures[0]["generated_bytes_are_not_consumption"])
+        self.assertFalse(failures[0]["complete_cost_known"])
+
+    def test_failed_checkpoint_and_failure_record_keep_primary(self):
+        failures, stderr = [], io.StringIO()
+        writer = SimpleNamespace(emit=lambda row: (_ for _ in ()).throw(OSError("storage")))
+        memory = SimpleNamespace(checkpoint=lambda: (_ for _ in ()).throw(ValueError("checkpoint")))
+        with redirect_stderr(stderr):
+            with self.assertRaisesRegex(OSError, "storage"):
+                with D.pending_operation(writer, "op", memory, b"before", D.D.Tapes(), D.D.costs(), failures):
+                    self.fail("started write failed before delegation")
+        self.assertIsNone(failures[0]["checkpoint_hex_available"])
+        self.assertEqual(len(failures[0]["audit_errors"]), 2)
+        row = json.loads(stderr.getvalue())
+        self.assertEqual(row["primary_error"], "OSError: storage")
+        self.assertFalse(row["complete_cost_known"])
+
+    def test_ordinary_operation_no_fabricated_failure(self):
+        rows, failures = [], []
+        writer = SimpleNamespace(emit=rows.append)
+        with D.pending_operation(writer, "op", SimpleNamespace(checkpoint=lambda: b"x"),
+                                 b"x", D.D.Tapes(), D.D.costs(), failures):
+            writer.emit({"kind": "complete", "id": "op"})
+        self.assertEqual([r["kind"] for r in rows], ["started", "complete"])
+        self.assertEqual(failures, [])
+
+    @staticmethod
+    def summary(errors):
+        return {"errors": errors, "counts": {"observations": 0, "queries": 0},
+                "expected": D.EXPECTED, "failed_operations": []}
+
+    def test_actual_writer_close_summary_manifest_errors_preserve_primary(self):
+        for phase in ("close", "summary.json", "manifest.json"):
+            with self.subTest(phase=phase), TemporaryDirectory() as tmp:
+                writer = D.Writer(Path(tmp) / "output")
+                stream, stderr = writer.stream, io.StringIO()
+                original_open = Path.open
+                def opening(path, *args, **kwargs):
+                    if path.name == phase:
+                        raise OSError(phase)
+                    return original_open(path, *args, **kwargs)
+                if phase == "close":
+                    writer.stream = SimpleNamespace(close=lambda: (_ for _ in ()).throw(OSError("close")))
+                try:
+                    with patch.object(Path, "open", opening), redirect_stderr(stderr):
+                        with self.assertRaisesRegex(ValueError, "primary"):
+                            try:
+                                raise ValueError("primary")
+                            except ValueError:
+                                D.finish_safely(writer, self.summary(["ValueError: primary"]))
+                                raise
+                    row = json.loads(stderr.getvalue())
+                    self.assertEqual(row["primary_errors"], ["ValueError: primary"])
+                    self.assertEqual(row["finalization_errors"], ["OSError: " + phase])
+                    self.assertFalse(row["sealed"])
+                finally:
+                    stream.close()
+
+    def test_terminal_failure_without_primary_fails_execution(self):
+        writer = SimpleNamespace(finish=lambda _: (_ for _ in ()).throw(OSError("seal")))
+        with redirect_stderr(io.StringIO()), self.assertRaisesRegex(OSError, "seal"):
+            D.finish_safely(writer, self.summary([]))
+        with patch.object(D.sys, "stderr", SimpleNamespace(write=lambda _: (_ for _ in ()).throw(OSError()))):
+            self.assertFalse(D.native_fallback({"kind": "test"}))
+
+    def test_exclusive_writer_and_successful_manifest(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "output"
+            writer = D.Writer(root)
+            writer.emit({"kind": "fixture"})
+            D.finish_safely(writer, self.summary([]))
+            inventory = json.loads((root / "manifest.json").read_text())
+            self.assertEqual(set(inventory), {"rows.jsonl", "summary.json"})
+            for name, meta in inventory.items():
+                self.assertEqual(meta["sha256"], D.sha256((root / name).read_bytes()).hexdigest())
+            with self.assertRaises(FileExistsError):
+                D.Writer(root)
+
+    def test_full_driver_fake_memories_fixed_completion_census(self):
+        # Actual driver seams with exact KV fakes for all three arms. This is
+        # plumbing, not a bank result. No sampler/model/subprocess/filesystem.
+        real_memory = D.D.Memory
+        def fake_memory(_configuration):
+            memory = real_memory(D.S.config("kv", D.SCHEMA))
+            memory.bank = D.C.initial(128, 75, 4)
+            return memory
+        fake_memory.restore = real_memory.restore
+        rows, summaries = [], []
+        writer = SimpleNamespace(emit=rows.append, finish=summaries.append)
+        with patch.object(D.D, "Memory", fake_memory), patch.object(D, "Writer", return_value=writer), \
+             patch.object(D.subprocess, "check_output", side_effect=["codex/run-fake", b""]), \
+             patch.object(D.shutil, "disk_usage", return_value=SimpleNamespace(free=21*1024**3)), \
+             patch.object(D, "state_audit", return_value=None), \
+             patch.object(D, "query_diagnosis", return_value={"category": "correct"}), \
+             redirect_stdout(io.StringIO()):
+            D.main()
+        self.assertEqual(len(summaries), 1)
+        self.assertEqual(summaries[0]["counts"], D.EXPECTED)
+        self.assertEqual(summaries[0]["failed_operations"], [])
+        self.assertEqual(sum(r["kind"] == "started" for r in rows), 240)
+        self.assertEqual(sum(r["kind"] == "complete" for r in rows), 240)
+        self.assertEqual(len({r["id"] for r in rows if r["kind"] == "complete"}), 240)
+        self.assertFalse(any(r["kind"] in ("tape_generated", "bit_write", "bit_read") for r in rows))
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 from unittest.mock import patch
 
@@ -170,6 +171,78 @@ def query_diagnosis(memory, key, at, expected, actual, bits):
                 ("invalid_or_unknown_code" if actual is None else "decoded_value")}
 
 
+class AuditedTapes(D.Tapes):
+    """Same generator; generated-byte audits are not consumed-work counters."""
+    def __init__(self, emit):
+        super().__init__()
+        self.emit = emit
+
+    def tape(self, size):
+        result = super().tape(size)
+        self.emit({"kind": "tape_generated", "tapes": self.audit(),
+                   "consumption_attested": False})
+        return result
+
+
+def error_text(error):
+    return (type(error).__name__ + ": " + str(error))[:4096]
+
+
+def native_fallback(row):
+    """Best effort only; native process receipt decides completion if I/O dies."""
+    try:
+        raw = S.canonical(row)
+        if len(raw) > 65536:
+            raw = S.canonical({"kind": "failure_fallback_too_large", "sealed": False})
+        sys.stderr.write(raw.decode("ascii") + "\n")
+        sys.stderr.flush()
+    except BaseException:
+        return False
+    return True
+
+
+@contextmanager
+def pending_operation(writer, op_id, memory, before, tapes, cost, failures):
+    try:
+        writer.emit({"kind": "started", "id": op_id, "checkpoint_hex": before.hex()})
+        yield
+    except BaseException as primary:
+        row = {"kind": "interrupted", "id": op_id, "primary_error": error_text(primary),
+               "before_sha256": sha256(before).hexdigest(), "audit_errors": [],
+               "observed_partial_cost": dict(cost), "complete_cost_known": False,
+               "unmeasured_consumption": None, "generated_bytes_are_not_consumption": True,
+               "tapes": None, "checkpoint_hex_available": None}
+        for field, get in (("tapes", tapes.audit),
+                           ("checkpoint_hex_available", lambda: memory.checkpoint().hex())):
+            try:
+                row[field] = get()
+            except BaseException as error:
+                row["audit_errors"].append({"field": field, "error": error_text(error)})
+        failures.append(row)
+        try:
+            writer.emit(row)
+        except BaseException as error:
+            row["audit_errors"].append({"field": "failure_record", "error": error_text(error)})
+            native_fallback(row)
+        raise
+
+
+def finish_safely(writer, summary):
+    try:
+        writer.finish(summary)
+    except BaseException as error:
+        summary["finalization_errors"] = [error_text(error)]
+        native_fallback({"kind": "terminal_failure", "sealed": False,
+            "primary_errors": summary["errors"],
+            "finalization_errors": summary["finalization_errors"],
+            "counts": summary["counts"], "expected": summary["expected"],
+            "failed_operations": summary["failed_operations"]})
+        # Do not mask the already propagating primary exception. If execution
+        # was otherwise successful, sealing failure must make it fail.
+        if not summary["errors"]:
+            raise
+
+
 class Writer:
     def __init__(self, root):
         root.mkdir(parents=True, exist_ok=False)
@@ -208,7 +281,7 @@ def main():
     counts = {"observations": 0, "queries": 0}
     totals = {a: {"correct": 0, "queries": 0, "costs": D.costs(), "max_checkpoint_bytes": 0,
                   "diagnoses": {}} for a in ARMS}
-    errors = []
+    errors, failed_operations = [], []
     try:
         initial = D.Memory(configuration("bank")).bank
         cues = [dict(B.active_cue(C.cue_for(initial, atom), 128)) for atom in range(initial.atoms)]
@@ -232,51 +305,60 @@ def main():
                         memory = D.Memory.restore(before)
                         if memory.checkpoint() != before:
                             raise RuntimeError("restore drift")
-                        writer.emit({"kind": "started", "id": op_id, "checkpoint_hex": before.hex()})
-                        tapes, cost, trace = D.Tapes(), D.costs(), []
+                        cost, trace = D.costs(), []
                         def emit(row):
                             writer.emit({"id": op_id, **row})
                             if row["kind"] == "bit_read":
                                 trace.append(row)
+                        tapes = AuditedTapes(emit)
                         started = time.monotonic()
-                        with observe_calls(emit):
+                        with pending_operation(writer, op_id, memory, before, tapes, cost, failed_operations):
+                            with observe_calls(emit):
+                                if kind == "observe":
+                                    memory.observe(op_key, value, tick, tapes=tapes, audit=cost)
+                                    actual = None
+                                else:
+                                    actual = memory.read(op_key, at, tapes=tapes, audit=cost)
+                            seconds = time.monotonic() - started
                             if kind == "observe":
-                                memory.observe(op_key, value, tick, tapes=tapes, audit=cost)
-                                actual = None
+                                history.append((tick, op_key, value))
+                                detail = {"truth": value, "state_margins": state_audit(memory, history)}
                             else:
-                                actual = memory.read(op_key, at, tapes=tapes, audit=cost)
-                        seconds = time.monotonic() - started
+                                expected = [v for t, k, v in history if k == op_key and (at is None or t <= at)][-1]
+                                detail = {"expected": expected, "actual": actual,
+                                          **query_diagnosis(memory, op_key, at, expected, actual, trace)}
+                            after = memory.checkpoint()
+                            writer.emit({"kind": "complete", "id": op_id, "operation": kind,
+                                "key": op_key.wire(), "at": at, "detail": detail, "cost": cost,
+                                "tapes": tapes.audit(), "compute_plus_trace_seconds": seconds,
+                                "before_sha256": sha256(before).hexdigest(),
+                                "after_sha256": sha256(after).hexdigest(), "checkpoint_hex": after.hex()})
+                        # Completed counts/costs advance only after a complete
+                        # record was successfully emitted; interrupted counters
+                        # remain separately available, never silently zeroed.
                         if kind == "observe":
-                            history.append((tick, op_key, value))
                             counts["observations"] += 1
-                            detail = {"truth": value, "state_margins": state_audit(memory, history)}
                         else:
-                            expected = [v for t, k, v in history if k == op_key and (at is None or t <= at)][-1]
-                            detail = {"expected": expected, "actual": actual,
-                                      **query_diagnosis(memory, op_key, at, expected, actual, trace)}
                             counts["queries"] += 1
                             totals[arm]["queries"] += 1
                             totals[arm]["correct"] += int(actual == expected)
                             cats = totals[arm]["diagnoses"]
                             cats[detail["category"]] = cats.get(detail["category"], 0) + 1
-                        after = memory.checkpoint()
                         totals[arm]["max_checkpoint_bytes"] = max(totals[arm]["max_checkpoint_bytes"], len(before), len(after))
                         for field, number in cost.items():
                             totals[arm]["costs"][field] += number
-                        writer.emit({"kind": "complete", "id": op_id, "operation": kind,
-                            "key": op_key.wire(), "at": at, "detail": detail, "cost": cost,
-                            "tapes": tapes.audit(), "compute_plus_trace_seconds": seconds,
-                            "before_sha256": sha256(before).hexdigest(),
-                            "after_sha256": sha256(after).hexdigest(), "checkpoint_hex": after.hex()})
                     print(json.dumps({"lineage": lineage, "arm": arm, "tick": tick}), flush=True)
         if counts != EXPECTED:
             raise RuntimeError("fixed census mismatch")
     except BaseException as error:
-        errors.append(type(error).__name__ + ": " + str(error))
+        errors.append(error_text(error))
         raise
     finally:
-        writer.finish({"status": "failed" if errors else "development_unadjudicated",
+        finish_safely(writer, {"status": "failed" if errors else "development_unadjudicated",
             "expected": EXPECTED, "counts": counts, "errors": errors,
+            "failed_operations": failed_operations, "finalization_errors": [],
+            "cost_totals_scope": "completed_operations_only",
+            "unmeasured_interrupted_consumption": None, "requires_manifest_and_native_success": True,
             "arms": totals, "seconds": time.monotonic() - start,
             "model_calls": 0, "same_process_checkpoint_roundtrips": True,
             "conditional_mean_not_runtime_law": True})
