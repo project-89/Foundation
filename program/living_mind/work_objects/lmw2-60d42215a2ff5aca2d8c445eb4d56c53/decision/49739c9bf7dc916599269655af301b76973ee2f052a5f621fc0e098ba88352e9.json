@@ -1,0 +1,87 @@
+{
+  "causal_inputs": [
+    "1cebeb410ec4c27d4526348e49b2437eddd6e9b044df76bd01ef842939436123",
+    "d6494385929bbc72e72368f98655469baa2e8acdb9ae7441a68951114cc4baac",
+    "e18d1d1956e07febe6ee4269480d74acb875e2a3e2e7b1afdbcc893835faed87"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b5-clean-input-memory-diagnostic",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-60d42215a2ff5aca2d8c445eb4d56c53",
+          "experiments/lm_core/research_manifests/lmw2-60d42215a2ff5aca2d8c445eb4d56c53.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-60d42215a2ff5aca2d8c445eb4d56c53",
+          "experiments/lm_core/substrate_hybrid/rr03_b5_clean_memory_v1/artifacts/diagnostic_v1"
+        ]
+      },
+      "statement": "Grant only exact completed no-model development diagnostic evidence:240operations132observations108queries,bank14/36,KV36/36,paid no-write0/36. Retain19nonpositive-margin failures,1positive-margin sampling failure,2history absences and all protected-box failures. Bound review independently verifies a particular history-slot51 overlap taking boxbit8 margin below zero, not saturation-only or universal causal sufficiency; immediate poor margins and sampling exceptions coexist. Preserve paid costs/generated-versus-consumed distinction,conditional ideal-law/PRG/refinement limits,same-process custody,two fixed assignments and absent mismatched-history control. No successful-bank,superiority,scientific/formal/registry/rung/hypothesis/architecture/fullB/learned-semantics/transformer-necessity/infinite-learning or prompt-improvement credit. Separately leased integrator may verify clean unchanged main519d2804a623053a580359fc8460272d8cae0339 and FF only exacttwelve additive evidence/custody files enumerated in the bound report through this Decision/closedhandoff,plus ordinary integrator event; no source delta or unrelated extras. Preserve B4adverse evidence,B5sourceFATAL/correction and all earlier failures. Sole toy spent; no retry,tuning,sourcepatch,modelrun,newcomparison or follow-on execution grant. Full exact identities,findings and placement inventory bind the report."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "592aac379fd0a5e8efe08d02b6df1fd6c144245f2e19be3846320b965167fc1b",
+    "role": "decision_maker",
+    "session_id": "20260915T151611Z-fresh-lm-core-evidence-adjudicator-5d77ed5c"
+  },
+  "display_id": "RR03_B5_CLEAN_INPUT_MEMORY_DIAGNOSTIC_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260915T145725Z-codex-retention-sensitivity-v12-author-09d5ec0a",
+      "20260915T145945Z-codex-retention-builder-v1-4-ed603190",
+      "20260915T151211Z-fresh-lm-core-software-referee-5db3bee2"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "f30b6ed6acfb2beeb82ab4b7030287a2c5a00708",
+  "integration_tree": "b83e39149dfcbbba2e763afc5363d308816e9b76",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-60d42215a2ff5aca2d8c445eb4d56c53",
+      "experiments/lm_core/research_manifests/lmw2-60d42215a2ff5aca2d8c445eb4d56c53.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-60d42215a2ff5aca2d8c445eb4d56c53",
+      "experiments/lm_core/substrate_hybrid/rr03_b5_clean_memory_v1/artifacts/diagnostic_v1"
+    ]
+  },
+  "object_sha256": "49739c9bf7dc916599269655af301b76973ee2f052a5f621fc0e098ba88352e9",
+  "object_type": "decision",
+  "prepublication_commit": "0746aa680d0236840e1d10c4ac4410393d091b83",
+  "prepublication_tree": "5670f6b884898d11cd8706c2034a324775d78d44",
+  "report": {
+    "bytes": 6433,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-60d42215a2ff5aca2d8c445eb4d56c53/RR03_B5_TOY_DECISION_2026-09-15.md",
+    "sha256": "592aac379fd0a5e8efe08d02b6df1fd6c144245f2e19be3846320b965167fc1b"
+  },
+  "review_sha256s": [
+    "1cebeb410ec4c27d4526348e49b2437eddd6e9b044df76bd01ef842939436123"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-60d42215a2ff5aca2d8c445eb4d56c53",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e18d1d1956e07febe6ee4269480d74acb875e2a3e2e7b1afdbcc893835faed87"
+}
