@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-15T09:17:48.942637Z",
+  "branch": "codex/rr03-b4-source-correction-decision-20260915",
+  "commit": "5aa25f37567c0bf04d3811c04344a87d0b0b4ad4",
+  "content_sha256": "36c38c521f630686a31b4398f8a76a0abf896c6e8f2e814fb291efd9ba4c9b4f",
+  "id": "20260915T091748Z-LM-CORE-RIG-handoff-36c38c521f63",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "After verifying clean mainc98cadea0f38c74c00610686ec86d49ce30aab57, integrator may FF only nine exact failure-custody additions plus ordinary handoff. Author/integrator may then place only report-enumerated eight UNQUALIFIED correction paths and canonical sameWork g1 Spec/handoffs on clean main. One source-only g1 with explicit allow-new-attempt and outer279s maximum, one final SOFTWARE recheck/Decision. No model/sampler/pilot/retry or authority changes."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260915T091433Z-fresh-lm-core-evidence-adjudicator-b4cd3db9",
+    "status": "complete",
+    "summary": "Published CORRECTED/deny Decision2e940ac5d2f0b660ba53008776a1b45daa8f57db609682e885b4a623c805d102 retaining actual23-test PASS and SOFTWARE FATAL. Three readiness findings justify only exact eight B4-local correction paths and one sameWork generation1 source recheck; no source acceptance or pilot credit.",
+    "validation": [
+      "Native object check PASS, corrected generation0, clean merge and retained fatal_review:software. Canonical Spec/Candidate/Review, report, all112 declared pins, focused/raw receipts and complete23-test streams authenticate. No experimental execution or source/main edits by adjudicator; all prior history preserved."
+    ]
+  },
+  "schema_version": 1
+}
