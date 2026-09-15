@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T12:28:01.355756Z",
+  "branch": "codex/rr03-b4-pilot-accepted-integration",
+  "commit": "f724d9b41384be65da19485278def0bdebb80803",
+  "content_sha256": "9bf6182315246d20100f322ad8a1f01036a040958679a9f84111c04630d47049",
+  "id": "20260915T122801Z-LM-CORE-RIG-handoff-9bf618231524",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit only this ordinary integrator event, fast-forward main to that closing descendant, verify clean/no active lease, and close the requested goal with honest results and limitations. No implicit follow-on experiment, source retuning or rerun."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T122737Z-codex-sol-57fb14c4",
+    "status": "complete",
+    "summary": "Closed the accepted B4 development-pilot integration at clean f724d9b41384be65da19485278def0bdebb80803. Main received exactly the 24 additive evidence/custody paths granted by Decision 26bde62887d20e9d3e41f8db3766f6889d78045e6c98332181c7aaa39328289c, preserving adverse results and all source bytes. Administrative incident: prior integrator session 20260915T122344Z-codex-sol-4bc42006 began at 73c1b0b8f89fa482a13d4efd1628e133490356c8 with only program/events scope before transporting the accepted ancestry. Its handoff correctly refused the inherited evidence paths as outside that lease; no handoff event or COMPLETE status was issued. The owner used native session-renew to shorten expiry to 2026-09-15T12:27:21Z, stopped writes, waited, and verified native EXPIRED status and no active sessions. This fresh event-only lease began at the already accepted clean head. The earlier lease remains expired, not successfully closed; this event discloses the incident and does not retroactively authorize it. No session record, controller, source, experiment result or native Decision was edited; no extra run or deletion occurred.",
+    "validation": [
+      "Exact 24 additions and Decision report hash authenticated; full independent Review and Decision read; source and Foundation tree unchanged. All 124 model inputs, 1364 score rows and 1410 memory calls complete; raw model chunks, checkpoint and cost chains reconcile. Saved-action-only replay matches 44 missions, 114 reached actions and 20 successes within 528 fixed slots. Bank 6/28 queries and 0/4 missions ties mismatched history; KV/retrieval/attention 18/28 and 4/4; grammar/oracle 28/28 and 4/4. Protected-item retention unobserved behind upstream parse failures. Completed development evidence only, no superiority, scientific or full-B credit. Native expiry route independently inspected and matches committed custody precedents."
+    ]
+  },
+  "schema_version": 1
+}
