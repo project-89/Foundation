@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_INPUT_AND_CENSUS",
+      "description": "Independently verified18pins, exact inverse/input hash,29markers,16actual unique allowed axiom results and complete saved custody.",
+      "evidence_sha256": "5faaea3dd94fc87b68e9d9ed0a5a99a30cc1a74a248d92f50eb5a0b24e9c11f1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "NARROW_FORMAL_OBJECT",
+      "description": "Pointwise guarded-bank and defined permission theorems are not Python/sampler/codec/mission refinement, capacity or learning efficacy.",
+      "evidence_sha256": "5faaea3dd94fc87b68e9d9ed0a5a99a30cc1a74a248d92f50eb5a0b24e9c11f1",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "NONISOLATED_RESOURCE_CHANGE",
+      "description": "Memory, serial scheduling and diagnostic instrumentation changed jointly; no minimum-memory or old failing-tactic inference.",
+      "evidence_sha256": "5faaea3dd94fc87b68e9d9ed0a5a99a30cc1a74a248d92f50eb5a0b24e9c11f1",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "INHERITED_PROVENANCE",
+      "description": "Retrospective cache and cooperative resource sampling remain trusted boundaries, not fresh dependency rebuild or registry promotion.",
+      "evidence_sha256": "5faaea3dd94fc87b68e9d9ed0a5a99a30cc1a74a248d92f50eb5a0b24e9c11f1",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B1_FORMAL_RESOURCE_V2",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T022707Z-codex-retention-builder-v1-4-e452fb8e"
+  },
+  "object_sha256": "dfb5431edc864a359a5a60c3fd8a401c201e3971c10105357ca590e7b9b29eb5",
+  "object_type": "review",
+  "prepublication_commit": "89e9d25969c0fd760462c082ee0acf763392591d",
+  "prepublication_tree": "3f03c7cf6c0d3db7dd676a76a200246a5ad7da67",
+  "punches": [
+    {
+      "description": "Pointwise guarded-bank and defined permission theorems are not Python/sampler/codec/mission refinement, capacity or learning efficacy.",
+      "evidence_sha256": "5faaea3dd94fc87b68e9d9ed0a5a99a30cc1a74a248d92f50eb5a0b24e9c11f1",
+      "punch_id": "NARROW_FORMAL_OBJECT",
+      "severity": "P2"
+    },
+    {
+      "description": "Memory, serial scheduling and diagnostic instrumentation changed jointly; no minimum-memory or old failing-tactic inference.",
+      "evidence_sha256": "5faaea3dd94fc87b68e9d9ed0a5a99a30cc1a74a248d92f50eb5a0b24e9c11f1",
+      "punch_id": "NONISOLATED_RESOURCE_CHANGE",
+      "severity": "P2"
+    },
+    {
+      "description": "Retrospective cache and cooperative resource sampling remain trusted boundaries, not fresh dependency rebuild or registry promotion.",
+      "evidence_sha256": "5faaea3dd94fc87b68e9d9ed0a5a99a30cc1a74a248d92f50eb5a0b24e9c11f1",
+      "punch_id": "INHERITED_PROVENANCE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 6174,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-65b35c1898dfc9a2e0b5e86b624f4f84/RR03_B1_RESOURCE_FORMAL_SOFTWARE_REVIEW_2026-09-15.md",
+    "sha256": "5faaea3dd94fc87b68e9d9ed0a5a99a30cc1a74a248d92f50eb5a0b24e9c11f1"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "5faaea3dd94fc87b68e9d9ed0a5a99a30cc1a74a248d92f50eb5a0b24e9c11f1",
+    "role": "software_reviewer",
+    "session_id": "20260915T022842Z-fresh-lm-core-software-referee-7d4174c5"
+  },
+  "schema_version": 2,
+  "target_sha256": "4529294be4aa4f7c1853d37eeac75c0bc899b3dbcd34c137432e7ff1c1173cb7",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-65b35c1898dfc9a2e0b5e86b624f4f84",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8f2d85e66907eb5ed2a7c2c20812ee3ea6ebf01155e0dd2e5056004682419d80"
+}
