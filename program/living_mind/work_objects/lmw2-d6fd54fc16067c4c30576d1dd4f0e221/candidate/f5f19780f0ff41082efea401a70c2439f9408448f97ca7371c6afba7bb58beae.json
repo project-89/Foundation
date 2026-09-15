@@ -1,0 +1,177 @@
+{
+  "candidate_commit": "88907147cc96519e2844d1fc45c27ca5aabb6b53",
+  "candidate_tree": "5a7a122800dc38347bce10948e1981a78c37eafc",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221/CHECK_RR03_B2_SEMANTIC_MEMORY_SOURCE_V1.g1.8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b.operational.json",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CORRECTION.md",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "4c2085450bf4059bf07e90ed21cab33585e3091a",
+    "candidate_parent_tree": "3578cf0b3e6e42c3d1f561a09b5c3cc8da5671d5",
+    "is_clean": true,
+    "main_commit": "4c2085450bf4059bf07e90ed21cab33585e3091a",
+    "main_tree": "3578cf0b3e6e42c3d1f561a09b5c3cc8da5671d5",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 3893,
+      "change": "added",
+      "git_blob": "a303911d830ba66d95cc9e0c034b3959b602949c",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221/CHECK_RR03_B2_SEMANTIC_MEMORY_SOURCE_V1.g1.8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b.operational.json",
+      "sha256": "103ea7a0f291c93325f7cc2bf20c16b40552b80640923ec824e3ed509724825c"
+    },
+    {
+      "bytes": 9130,
+      "change": "added",
+      "git_blob": "41b3c2b264b49cb6751a9bbe5eeccee84d820e0e",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md",
+      "sha256": "44dad732f3e9a610d8ab48f0af5978b90eaa59382c9d93571ddb94c083e4b155"
+    },
+    {
+      "bytes": 3850,
+      "change": "added",
+      "git_blob": "b81223cb3a85fd7ef57ebd652b3de4453545cb41",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CORRECTION.md",
+      "sha256": "467b5f8271344af9a08737557359ab18fdf78124db5331024ece0c68976d14e3"
+    },
+    {
+      "bytes": 4359,
+      "change": "added",
+      "git_blob": "6bef28361eb8fd92b55c50d894f5b4c75795f57c",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md",
+      "sha256": "0e241bdfecb4f4f160dc29c515ac914d53ff8828f023938828f557d7b202525e"
+    },
+    {
+      "bytes": 2957,
+      "change": "added",
+      "git_blob": "be43880d7f3eeb262a7328b12f3126017728a2e0",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py",
+      "sha256": "befe0cb0188f061c5e739e69de02da7e5add6318ae9e4e59fb810b75f51bf809"
+    },
+    {
+      "bytes": 2356,
+      "change": "added",
+      "git_blob": "a55b5be911d1796ccfa524e40f91f031711e2fe7",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py",
+      "sha256": "714d6019e37fec0caf852d8a654d949036983514776c1d32463916045e7f1e39"
+    },
+    {
+      "bytes": 15832,
+      "change": "added",
+      "git_blob": "915225d36903f5e3fe3df32d72cc9ff6c13c3250",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py",
+      "sha256": "270b04f281dc53e46361c513faa08b41fe5a8e9232bc1b193bdc9d13cb780253"
+    },
+    {
+      "bytes": 7746,
+      "change": "added",
+      "git_blob": "4a5e93309104620afa6de7fbb38234e811623f47",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py",
+      "sha256": "e67f10b3609926a682ffaecd88f5063a13077b43b4af070374b127fb328b5f63"
+    },
+    {
+      "bytes": 6049,
+      "change": "added",
+      "git_blob": "db2bb14ed2862597e8d066619a2d85889b8947c4",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py",
+      "sha256": "95590bed8b7135569946f72c49be3f2ce86a298415790fb31fae565105886f19"
+    },
+    {
+      "bytes": 6523,
+      "change": "added",
+      "git_blob": "bbd1ba9891cedd5b92e17a7e7fa2503d8ff33ccc",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py",
+      "sha256": "12ecdd5524c7d20713c22e5a03efaf30ed010210c5155e0f54054f58b8da45aa"
+    },
+    {
+      "bytes": 11829,
+      "change": "added",
+      "git_blob": "718e47db235e712795186260b3e90325db4bb1e3",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py",
+      "sha256": "cf988dbc89bfc64024769980a2de786cc40a4fbb5d8e06f59d9c1d958616922a"
+    },
+    {
+      "bytes": 7818,
+      "change": "added",
+      "git_blob": "6e8ba254f5fb229c30b36501b2f4e2c9972f9a20",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py",
+      "sha256": "81cf4205575455e94f7e5d9d3b0053b4fe3b92306389179a933d0e71a15429fa"
+    },
+    {
+      "bytes": 15689,
+      "change": "added",
+      "git_blob": "70fac342ec947aa4bff3913ecb00b00994bfb0f5",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py",
+      "sha256": "7f3974e8ccda55d27c2ab06468d233bbf2c573b09b32796a18f5e4abf4bb8156"
+    },
+    {
+      "bytes": 1983,
+      "change": "added",
+      "git_blob": "e1d08299a11aef3e59223813b9b1f19329fd9247",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py",
+      "sha256": "6de01b4ba3bd883bb2d800eb8d4a26e37ce398bd9d102e9faf23acc0704bb57d"
+    }
+  ],
+  "display_id": "RR03_B2_SEMANTIC_MEMORY_SOURCE_V1",
+  "focused_receipts": [
+    {
+      "argv_sha256": "943df9e08c28e5cb9bf42c7c3fc2898e25f63328a2db7446ba43a89fd3564c11",
+      "command_id": "CHECK_RR03_B2_SEMANTIC_MEMORY_SOURCE_V1",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 3893,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221/CHECK_RR03_B2_SEMANTIC_MEMORY_SOURCE_V1.g1.8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b.operational.json",
+      "receipt_sha256": "103ea7a0f291c93325f7cc2bf20c16b40552b80640923ec824e3ed509724825c",
+      "stderr_bytes": 2382,
+      "stderr_sha256": "869dece28a5d9ac6dd664031d70757f358e58394dd3a2de272c85a8718d75098",
+      "stdout_bytes": 93474,
+      "stdout_sha256": "1ddcfacaf0fb3e49d7aff91b696098e05244f07055b4dc40d91ac936cef93983"
+    }
+  ],
+  "object_sha256": "f5f19780f0ff41082efea401a70c2439f9408448f97ca7371c6afba7bb58beae",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b"
+  ],
+  "prepublication_commit": "88907147cc96519e2844d1fc45c27ca5aabb6b53",
+  "prepublication_tree": "5a7a122800dc38347bce10948e1981a78c37eafc",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "84575e7454e342a6f9bd07651b98672b85baab6c06edbd9b7921db973e690acb",
+    "role": "producer",
+    "session_id": "20260915T042457Z-codex-retention-builder-v1-4-4a116757"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b"
+}
