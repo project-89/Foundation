@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T04:03:12.031551Z",
+  "branch": "codex/rr03-b2-semantic-memory-v1",
+  "commit": "258e59660cddfb5b1c08f21cbec9fa63d9f15e89",
+  "content_sha256": "2a288edde9cab1bb23a93f7fff997e7b5539010fc995afb046b11adf3f663195",
+  "id": "20260915T040312Z-LM-CORE-RIG-handoff-2a288edde9ca",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register exact manifest on clean main, run once in isolation, independent SOFTWARE and distinct Decision for exact source/custody integration only"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T033929Z-codex-retention-sensitivity-v12-author-1f487210",
+    "status": "complete",
+    "summary": "Frozen RR03-B2 contract 79fd3f4a precedes exact twelve-file implementation donor 35289e304bf13dbb54ed42a76f3e26ce9bf391b8; author-only engineering manifest committed at 258e5966. Static AST inspection counts 35 new fixture methods; 76 accepted A/B1 regressions are frozen alongside, expected 111. No unittest, compiler, model, cache write, pilot or scientific run occurred in author custody. Exact byte-budgeted typed memories, own-state references, one-shot worker and evaluator bridge remain unqualified pending registered one-shot and independent review. Prior failures/ties and open sampled-margin/runtime-refinement obligations preserved.",
+    "validation": [
+      "Static AST syntax and fixture inventory; git diff --cached --check; researchctl register dry-run admissible; no tests executed"
+    ]
+  },
+  "schema_version": 1
+}
