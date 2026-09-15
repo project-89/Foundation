@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T05:11:16.329765Z",
+  "branch": "codex/rr03-b3-formal-v1",
+  "commit": "537934ea877a33528cd52a5a812b9513dd8a7b30",
+  "content_sha256": "b9737f2b99cb42669c042fd2d712d9e4a489a34a17160bf43aaf68edc2358a3d",
+  "id": "20260915T051116Z-LM-CORE-RIG-handoff-b9737f2b99cb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register final formal_manifest, plan explicit new B3 Work, execute exact formal command once; independently review actual complete output and adjudicate before proof claim. No automatic rerun."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T051102Z-codex-retention-sensitivity-v12-author-c92fe11d",
+    "status": "complete",
+    "summary": "Bound one focused B3 formal manifest after accepted source placement and Decision5e9a77ed. Exact19 source/helper pins, B3 source453688167b and assembled stdin e553824175 retained;37 actual axiom reports required.16GiB Lean/24GiB cooperative RSS/20GiB disk/870s checker/900outer. No source/proof/helper mutation or command execution by manifest author; no model or scientific authority.",
+    "validation": [
+      "Read-only hash/assembly calculation and exact source Decision review; no compiler/test/cache invocation; git diff --cached --check"
+    ]
+  },
+  "schema_version": 1
+}
