@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T19:22:16.664396Z",
+  "branch": "codex/rr03-b7-protected-write-v1",
+  "commit": "658374d406612349f311f8b2d041af244ba3597f",
+  "content_sha256": "c70ea3282db851d9ce24013172c73774ed4d6587809104228152c54a8a1274c3",
+  "id": "20260915T192216Z-LM-CORE-RIG-handoff-c70ea3282db8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place frozen manifest, register and execute sole5400s bounded toy."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T192134Z-codex-retention-sensitivity-v12-author-b5f0401f",
+    "status": "complete",
+    "summary": "Frozen one-shot B7 toy manifest with accepted source/formal dependencies and unchanged prospective624operation contract.",
+    "validation": [
+      "Native dry-run admissible; exact151pins unchanged; no stochastic execution, tuning or source change."
+    ]
+  },
+  "schema_version": 1
+}
