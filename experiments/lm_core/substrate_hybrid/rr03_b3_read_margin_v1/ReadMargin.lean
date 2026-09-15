@@ -202,7 +202,9 @@ theorem same_tape_cutoff_identity {n : ℕ} (k l : Bank n) (s : Schedule n)
     funext b u
     simp only [ExecutableAssociationKernel.lazyStep, ExecutableAssociationKernel.resample,
       ExecutableAssociationKernel.cutoff_refines, same j]
+    exact Eq.refl _
   simp only [ExecutableAssociationKernel.endpoint, ExecutableAssociationKernel.replay, hstep]
+  exact Eq.refl _
 
 theorem zero_mean {n : ℕ} (s : Schedule n) : bankMean (fun _ => 0) s = 63 / 128 := by
   have h (b : Bool) : positiveMean 0 b = (63 / 128 : ℝ) := by
