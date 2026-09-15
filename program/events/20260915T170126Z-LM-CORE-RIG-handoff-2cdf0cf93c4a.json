@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T17:01:26.281077Z",
+  "branch": "codex/rr03-b6-source-g0-review-20260915",
+  "commit": "d71c95263048a1cfb87e6cc0d48d75e88236b439",
+  "content_sha256": "2cdf0cf93c4a3b0bfc3ebd88f4c2df699340a23f2f2611af0a34aa414a449994",
+  "id": "20260915T170126Z-LM-CORE-RIG-handoff-2cdf0cf93c4a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may assess exact test-only keyword correction and one bounded source recheck; no production repair or toy launch is granted."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T165702Z-fresh-lm-core-software-referee-c1f9f6ee",
+    "status": "complete",
+    "summary": "B6 g0 SOFTWARE FATAL published: exact gate failed 28/29; unchanged observer explicitly forwards learning=True, omitted by strict mock expectation.",
+    "validation": [
+      "Authenticated full saved streams, failed receipt, Candidate, all135 pins and donor equality; no tests, sampling, model, source edits or main movement. Native Review0bbccfba2ba4a766f764f53834134ab2aa8763311d937f6422ce8dbbe8704698; report053d1b7978c5678af06291f89f6aba8eb5450dd8195e1f487bb955f514b3696b."
+    ]
+  },
+  "schema_version": 1
+}
