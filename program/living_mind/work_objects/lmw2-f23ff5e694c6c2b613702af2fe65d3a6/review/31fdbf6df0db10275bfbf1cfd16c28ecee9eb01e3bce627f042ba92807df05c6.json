@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CORRECTION_CUSTODY",
+      "description": "Exact authorized proof-only delta, all20pins,25829-byte input,64markers and raw Candidate/receipt authenticate; no scope or resource increase.",
+      "evidence_sha256": "c2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REMAINING_SORRYAX",
+      "description": "37 requested reports include forbidden sorryAx in same_tape_cutoff_identity; child exit1/completedfalse fail mandatory full formal gate.",
+      "evidence_sha256": "c2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "UNFINISHED_PROOF",
+      "description": "Two saved unsolved goals remain after pointwise lazyStep and foldl rewrites; reflexive-looking displayed expressions are not kernel closure. Final recheck exhausted.",
+      "evidence_sha256": "c2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CLAIM_LIMITS",
+      "description": "Clean transcript subsets do not confer partial acceptance, runtime sampling law/margin/refinement, capacity or model/scientific/registry credit.",
+      "evidence_sha256": "c2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B3_READ_MARGIN_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T075911Z-codex-retention-builder-v1-4-76cec6f8"
+  },
+  "object_sha256": "31fdbf6df0db10275bfbf1cfd16c28ecee9eb01e3bce627f042ba92807df05c6",
+  "object_type": "review",
+  "prepublication_commit": "d0b9972bb2daf9fe35cf347aae193ecf80d705a7",
+  "prepublication_tree": "9afca78b905b4c88b560298924fa8cae748b60b5",
+  "punches": [
+    {
+      "description": "37 requested reports include forbidden sorryAx in same_tape_cutoff_identity; child exit1/completedfalse fail mandatory full formal gate.",
+      "evidence_sha256": "c2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870",
+      "punch_id": "REMAINING_SORRYAX",
+      "severity": "P0"
+    },
+    {
+      "description": "Two saved unsolved goals remain after pointwise lazyStep and foldl rewrites; reflexive-looking displayed expressions are not kernel closure. Final recheck exhausted.",
+      "evidence_sha256": "c2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870",
+      "punch_id": "UNFINISHED_PROOF",
+      "severity": "P0"
+    },
+    {
+      "description": "Clean transcript subsets do not confer partial acceptance, runtime sampling law/margin/refinement, capacity or model/scientific/registry credit.",
+      "evidence_sha256": "c2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870",
+      "punch_id": "CLAIM_LIMITS",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 6109,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/RR03_B3_FORMAL_G1_FATAL_2026-09-15.md",
+    "sha256": "c2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "c2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870",
+    "role": "software_reviewer",
+    "session_id": "20260915T080755Z-fresh-lm-core-software-referee-fc09a59a"
+  },
+  "schema_version": 2,
+  "target_sha256": "a89e2225c7e27d796c2c9b41bd4a0e4021e238ed54c37c94f7194808ca162635",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "7d6e7567875253e918a1d871c5c641e90ebc5198bd94c7399787684d9cc7583d"
+}
