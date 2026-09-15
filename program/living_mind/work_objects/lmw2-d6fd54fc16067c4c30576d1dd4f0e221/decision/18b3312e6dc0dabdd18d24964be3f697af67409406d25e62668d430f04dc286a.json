@@ -1,0 +1,135 @@
+{
+  "causal_inputs": [
+    "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b",
+    "d471409b5df127dc536bfbc572909c436200ff2c520abc83799210fa75455a21",
+    "f5f19780f0ff41082efea401a70c2439f9408448f97ca7371c6afba7bb58beae"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b2-semantic-memory-source",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+          "experiments/lm_core/research_manifests/lmw2-d6fd54fc16067c4c30576d1dd4f0e221.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CORRECTION.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CORRECTION.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py"
+        ]
+      },
+      "statement": "Grant only exact generation-1 thirteen-source finite engineering qualification and protected local-main placement, bounded by the full report. One saved 114-method qualification passed; two initial defects are corrected. Preserve g0 failed Candidate/FATAL/CORRECTED denial and all older limits. Main must remain clean4c2085450bf4059bf07e90ed21cab33585e3091a before exact accepted review/Decision/closed-handoff descendant FF:13 donor1cbdddb95e578c35f53a994031f456a4060e3472 postimages plus9 receipt/native/report/events, and ordinary integrator handoff. No engineering_manifest.json, whole author merge, source edit or unrelated delta. Physical completion, protocol completion and learning success differ; same-engine replay trusts outer census and log authenticity. Planted/cooperative process evidence is not formal/runtime refinement, independent sampling law, capacity or comparative advantage. Correction/recheck consumed; no new test/compiler/model/pilot/scientific run, full-B closure, registry/hypothesis/rung/architecture promotion or retry. Report boundaries are binding."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "937f3341ca76a84b913472060c9b339723f54ac743db97b591e4dc8c120ef9cb",
+    "role": "decision_maker",
+    "session_id": "20260915T043803Z-fresh-lm-core-evidence-adjudicator-448014a3"
+  },
+  "display_id": "RR03_B2_SEMANTIC_MEMORY_SOURCE_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260915T042153Z-codex-retention-sensitivity-v12-author-43428d30",
+      "20260915T042457Z-codex-retention-builder-v1-4-4a116757",
+      "20260915T043049Z-fresh-lm-core-software-referee-024504ba"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "19f432e4d9ee1c3c26696bcd776423dc942b6317",
+  "integration_tree": "a72c079a7442091de0d3104a48c16a0302d4022a",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+      "experiments/lm_core/research_manifests/lmw2-d6fd54fc16067c4c30576d1dd4f0e221.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CORRECTION.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CORRECTION.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py"
+    ]
+  },
+  "object_sha256": "18b3312e6dc0dabdd18d24964be3f697af67409406d25e62668d430f04dc286a",
+  "object_type": "decision",
+  "prepublication_commit": "0428c21d4e79540daf5ac1534010a8fe50e63877",
+  "prepublication_tree": "21f62cb3a1053907f959f059b81fce3cbd4892f2",
+  "report": {
+    "bytes": 8113,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221/RR03_B2_FINAL_ENGINEERING_DECISION_2026-09-15.md",
+    "sha256": "937f3341ca76a84b913472060c9b339723f54ac743db97b591e4dc8c120ef9cb"
+  },
+  "review_sha256s": [
+    "d471409b5df127dc536bfbc572909c436200ff2c520abc83799210fa75455a21"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b"
+}
