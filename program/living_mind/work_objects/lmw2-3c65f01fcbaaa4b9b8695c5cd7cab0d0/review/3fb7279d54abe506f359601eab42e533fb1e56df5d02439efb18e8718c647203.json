@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_CORRECTION_SCOPE",
+      "description": "Exact one-line expectation repair retains learning=True delegation, once-only positional and identity assertions; all production and other tests unchanged under the correcting Decision.",
+      "evidence_sha256": "240ebc6c72f3e9a3b3bc5cdfcb848d2227a6a8df721a77905c73e90cbdd58231",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTUAL_SOURCE_RECHECK",
+      "description": "Actual 29/29 saved tests, all136pins, Candidate/focused/raw receipts authenticate; guards prohibit stochastic endpoint/training/nonce use.",
+      "evidence_sha256": "240ebc6c72f3e9a3b3bc5cdfcb848d2227a6a8df721a77905c73e90cbdd58231",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CLAIM_INFLATION",
+      "description": "Source fixtures do not establish treatment efficacy, runtime probability, fresh-worker restart, superiority or scientific/model credit; all adverse history retained.",
+      "evidence_sha256": "240ebc6c72f3e9a3b3bc5cdfcb848d2227a6a8df721a77905c73e90cbdd58231",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR03_B6_MEMORY_REPAIR_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T171241Z-codex-retention-builder-v1-4-ad9b0354"
+  },
+  "object_sha256": "3fb7279d54abe506f359601eab42e533fb1e56df5d02439efb18e8718c647203",
+  "object_type": "review",
+  "prepublication_commit": "5bf6c4dbd91e4434f28a0d33ff320b192958ef9a",
+  "prepublication_tree": "d65189e966b9c0f4aeae217f94818c34edc2979d",
+  "punches": [
+    {
+      "description": "The initial gate failed because the reviewer and fixture missed the explicitly forwarded keyword. Exact corrected expectation now passes; g0 failure/FATAL and reviewer accountability remain.",
+      "evidence_sha256": "240ebc6c72f3e9a3b3bc5cdfcb848d2227a6a8df721a77905c73e90cbdd58231",
+      "punch_id": "RETAINED_G0_DEFECT",
+      "severity": "P2"
+    },
+    {
+      "description": "Optional stopping and partitioning remain unmeasured treatments; within-class overlap, cooperative scope, same-process restore and generated-versus-consumed/unknown failure-cost limits remain.",
+      "evidence_sha256": "240ebc6c72f3e9a3b3bc5cdfcb848d2227a6a8df721a77905c73e90cbdd58231",
+      "punch_id": "SOURCE_ONLY_LIMITS",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 5329,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3c65f01fcbaaa4b9b8695c5cd7cab0d0/RR03_B6_SOURCE_G1_REVIEW_2026-09-15.md",
+    "sha256": "240ebc6c72f3e9a3b3bc5cdfcb848d2227a6a8df721a77905c73e90cbdd58231"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "240ebc6c72f3e9a3b3bc5cdfcb848d2227a6a8df721a77905c73e90cbdd58231",
+    "role": "software_reviewer",
+    "session_id": "20260915T171504Z-fresh-lm-core-software-referee-7c720e17"
+  },
+  "schema_version": 2,
+  "target_sha256": "5f9eb51649fcaf05f921f2f541ee2a3723a8f83799fc171649e2e26947568f20",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-3c65f01fcbaaa4b9b8695c5cd7cab0d0",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "51a4e88dc4a2d97bf847dfb204089e982bd995f72f2d95dfa46e0774aff2a0cb"
+}
