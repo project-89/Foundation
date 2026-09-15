@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T15:14:53.603171Z",
+  "branch": "codex/rr03-b5-toy-review-20260915",
+  "commit": "376e56c627151deba190374fc21fae22bbcc634d",
+  "content_sha256": "ac990f2593f854963111c298d98b9b3d93c8dec68422a882116120e5653a6564",
+  "id": "20260915T151453Z-LM-CORE-RIG-handoff-ac990f2593f8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may accept exact development evidence and limits; no retry,tuning,model comparison or scientific claim authorized."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T151211Z-fresh-lm-core-software-referee-5db3bee2",
+    "status": "complete",
+    "summary": "B5 clean-input toy SOFTWARE PASS for complete development evidence; bank14/36 vsKV36/36, realized overlap/margin failure and contrary sampling cases retained.",
+    "validation": [
+      "Independent raw-only census,240operation chains,130pins,528write720read2316state means,costs andactualquery checks; no sampler/model/tests. Report204e5a65 Review1cebeb41 committed."
+    ]
+  },
+  "schema_version": 1
+}
