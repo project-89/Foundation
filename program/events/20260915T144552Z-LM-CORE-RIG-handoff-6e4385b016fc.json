@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T14:45:52.672836Z",
+  "branch": "codex/rr03-b5-clean-memory-diagnostics",
+  "commit": "75ca91a02a3722d03a633ceb586b19fe5e17cdae",
+  "content_sha256": "6e4385b016fc64845e20073a459f1f61d017bccb99abd3181f4edd4dd6bc5154",
+  "id": "20260915T144552Z-LM-CORE-RIG-handoff-6e4385b016fc",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place exact corrected source as UNQUALIFIED preparation then sole g1 source-only check <=278s with explicit allow-new-attempt; one final SOFTWARE review and distinct Decision"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T144021Z-codex-retention-sensitivity-v12-author-b80638eb",
+    "status": "complete",
+    "summary": "One prospective six-path B5 failure-custody correction fd8ee828 and sameWork g1 Specc96c0901 published; original16tests/prompt/contract/learner/census retained; no source tests or sampled/model execution.",
+    "validation": [
+      "git diff --check; exact six source paths; native Spec publication admissible;130 source pins"
+    ]
+  },
+  "schema_version": 1
+}
