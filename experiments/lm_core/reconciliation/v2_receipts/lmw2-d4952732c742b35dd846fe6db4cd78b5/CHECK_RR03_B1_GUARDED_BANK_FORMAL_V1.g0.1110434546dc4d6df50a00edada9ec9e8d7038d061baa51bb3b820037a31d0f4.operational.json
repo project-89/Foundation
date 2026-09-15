@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import hashlib,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\npins={\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean\":\"c93576d21cad431040be454301bafc4b8b8fb0d6b74cca8ce65de4bcf01867c3\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py\":\"b0e260b70846503c89746ca9f1152e0248de3e7d5c620091b94fde799a3ffe77\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/CONTRACT.md\":\"78caf48e68ea3c4b07a8696846ba066ff3d0fa87d1ce3c07f62239a2b2bde956\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/FORMAL_QUALIFICATION.md\":\"b0be67cc7dbf86e96629c033b416a4a58bf635da01664c43be443b31e5e1a4ef\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py\":\"8b08cd11bfcb283632060c28f487e81b7c0a8f156ca763e87066ab04d2c72875\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json\":\"629efc867749c0271e9df75fe8487be82f947b310a9c0677ad24ecd2a597b256\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py\":\"9c8775bdcabec41200b74699074ff9420e213d43449ec15f591efbac5cdfbb93\",\"experiments/lm_core/run_exact_python.sh\":\"1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6\",\"lean-toolchain\":\"33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8\",\"lakefile.toml\":\"ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22\",\"lake-manifest.json\":\"3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e\",\"AXIOM_ALLOWLIST.txt\":\"40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd\",\"ci/lean_cache.py\":\"270ea8e61c479eaaaa2bf8df85a14772e8757f7086321ad7b7871ddb32b2c5d8\",\"researchctl\":\"108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b\",\"foundationctl\":\"67bc0da24610ac7a498f7350c45a46c9529eedd653b2bfc66eb19511862c7233\",\"experiments/lm_core/command_center/research_runtime.py\":\"5b34df495e2ee6dbe10f761ef6b05806623d96b152f5527cf7175787af2d39c4\"}\nfor name,expected in pins.items():\n if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nfrom experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.formal_check import main\nmain('c93576d21cad431040be454301bafc4b8b8fb0d6b74cca8ce65de4bcf01867c3')\n"
+  ],
+  "authority_commit": "43faca94c183cf18b5c30bedaabea5c472e8b16a",
+  "authority_tree": "777549d7a171f82335707bff0d8efc1a58b395c8",
+  "command_id": "CHECK_RR03_B1_GUARDED_BANK_FORMAL_V1",
+  "command_outcome": "failed",
+  "cwd": ".",
+  "exit_code": 1,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": false,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "8b8de017173ec75dd61431ff9da549163598262bee22372a743e34e880efef61",
+    "role": "producer",
+    "session_id": "20260915T013852Z-codex-retention-builder-v1-4-8fd494dd"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 1673,
+    "sha256": "14a7265b493ddbe9c61d82d083d37e379b51892fb9823f6ed5924963d72d6149"
+  },
+  "stdout": {
+    "bytes": 8374,
+    "sha256": "3077bd0cc6bc699c968cc999236bba9a36a73f387c77cbe1817e7f56d37ae9ec"
+  },
+  "work_id": "lmw2-d4952732c742b35dd846fe6db4cd78b5",
+  "work_spec_sha256": "1110434546dc4d6df50a00edada9ec9e8d7038d061baa51bb3b820037a31d0f4"
+}
