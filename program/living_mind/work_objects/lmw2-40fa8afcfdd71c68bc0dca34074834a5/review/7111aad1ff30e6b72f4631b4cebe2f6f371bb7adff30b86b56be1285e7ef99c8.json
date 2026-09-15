@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_CUSTODY",
+      "description": "Candidate inventory,123pins,full streams,14payloads and actual process/checkpoint/model bindings authenticate.",
+      "evidence_sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RAW_CENSUS_ACTIONS",
+      "description": "Independent saved-data arithmetic validates124semantic outcomes,1364scores,44missions114actions and fixed528slots without author replay.",
+      "evidence_sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BANK_LEARNING_CLAIM",
+      "description": "Bank6/28 and0/4missions ties mismatched bank; KV/retrieval/attention18/28 and4/4. No matched-history necessity or superiority.",
+      "evidence_sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "LANGUAGE_RETENTION_CONFOUND",
+      "description": "12query shapes reject, including all4protected-item queries; retention there unobserved, history eviction and conditional-law limits retained.",
+      "evidence_sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "COST_RUNTIME_CEILING",
+      "description": "Worker compute excludes supervision; endpoint parameter hashes and cooperative samples are not continuous attestation or independent stochastic-law proof.",
+      "evidence_sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B4_FROZEN_TRANSFORMER_DEVELOPMENT_PILOT_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T095107Z-codex-retention-builder-v1-4-445c209f"
+  },
+  "object_sha256": "7111aad1ff30e6b72f4631b4cebe2f6f371bb7adff30b86b56be1285e7ef99c8",
+  "object_type": "review",
+  "prepublication_commit": "d75c9515180ae8a60f8b67a1770810860953b730",
+  "prepublication_tree": "9ae17ce0b779a55bb4afba6f3d411f06a35b0611",
+  "punches": [
+    {
+      "description": "Bank6/28 and0/4missions ties mismatched bank; KV/retrieval/attention18/28 and4/4. No matched-history necessity or superiority.",
+      "evidence_sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758",
+      "punch_id": "BANK_LEARNING_CLAIM",
+      "severity": "P1"
+    },
+    {
+      "description": "12query shapes reject, including all4protected-item queries; retention there unobserved, history eviction and conditional-law limits retained.",
+      "evidence_sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758",
+      "punch_id": "LANGUAGE_RETENTION_CONFOUND",
+      "severity": "P2"
+    },
+    {
+      "description": "Worker compute excludes supervision; endpoint parameter hashes and cooperative samples are not continuous attestation or independent stochastic-law proof.",
+      "evidence_sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758",
+      "punch_id": "COST_RUNTIME_CEILING",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 9379,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-40fa8afcfdd71c68bc0dca34074834a5/RR03_B4_PILOT_RESULTS_REVIEW_2026-09-15.md",
+    "sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "9720c1666ffa68357db03c47097809dfbc8256e7caa9919717589fe619f99758",
+    "role": "software_reviewer",
+    "session_id": "20260915T121538Z-fresh-lm-core-software-referee-d34ed628"
+  },
+  "schema_version": 2,
+  "target_sha256": "9293ac2a820212af23cebe121e57a582a13cfc1df180e146cf55c67425294161",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-40fa8afcfdd71c68bc0dca34074834a5",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3c18faef5ce44ecba94f3c33b76d6a3973190a93e95b3f983b5cfce2fe60490a"
+}
