@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import pathlib,sys,json\nsys.path.insert(0,str(pathlib.Path('.').resolve()))\nfrom experiments.lm_core.command_center.qualification_transaction import qualify\nresult=qualify(root=pathlib.Path('.'),base='ecb82e9c2280e0a51f2a34d27012a361617c1d62',donor='1cbdddb95e578c35f53a994031f456a4060e3472',paths=[\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CORRECTION.md\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py\"],tests=[\"experiments.lm_core.substrate_hybrid.rr03_b2_semantic_memory_v1.test_semantics\",\"experiments.lm_core.substrate_hybrid.rr03_b2_semantic_memory_v1.test_memory\",\"experiments.lm_core.substrate_hybrid.rr03_b2_semantic_memory_v1.test_worker_mission\",\"experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.test_controller\",\"experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.test_missions\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_bank\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_storage\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_world_metrics\"],cache_roots=['experiments/lm_core/substrate_hybrid'])\nprint(json.dumps(dict(result,credit=False,scientific_execution=False,model_loaded=False,lean_compiled=False,expected_fixture_methods=114,qualification_only=True),sort_keys=True))\n"
+  ],
+  "authority_commit": "4c2085450bf4059bf07e90ed21cab33585e3091a",
+  "authority_tree": "3578cf0b3e6e42c3d1f561a09b5c3cc8da5671d5",
+  "command_id": "CHECK_RR03_B2_SEMANTIC_MEMORY_SOURCE_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "84575e7454e342a6f9bd07651b98672b85baab6c06edbd9b7921db973e690acb",
+    "role": "producer",
+    "session_id": "20260915T042457Z-codex-retention-builder-v1-4-4a116757"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 2382,
+    "sha256": "869dece28a5d9ac6dd664031d70757f358e58394dd3a2de272c85a8718d75098"
+  },
+  "stdout": {
+    "bytes": 93474,
+    "sha256": "1ddcfacaf0fb3e49d7aff91b696098e05244f07055b4dc40d91ac936cef93983"
+  },
+  "work_id": "lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+  "work_spec_sha256": "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b"
+}
