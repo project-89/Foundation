@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T07:56:54.009349Z",
+  "branch": "codex/rr03-b3-g1-preparation-integration",
+  "commit": "f8f86554916292462fcebd9a54112eac4ea4753b",
+  "content_sha256": "987484cba87341fb5390cc8ee44feae6efae8a5a581931713c713903e40e7590",
+  "id": "20260915T075654Z-LM-CORE-RIG-handoff-987484cba873",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "FF exact closed preparation then one generation1 run with --allow-new-attempt --timeout783; all37 clean reports and final independent Review/Decision remain mandatory."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T075641Z-codex-sol-3c946f69",
+    "status": "complete",
+    "summary": "Prepare only authorized uncompiled RR03-B3 corrected source, prior CORRECTION note, same-Work g1Spec and author handoff for clean-main formal broker; no theorem acceptance.",
+    "validation": [
+      "Exact4-path delta from clean98a140f6; source-only approved patch andstatic identity comparison; g1native publicationaccepted; no B4/author-manifest/other source paths; Foundation tree7301d994 unchanged."
+    ]
+  },
+  "schema_version": 1
+}
