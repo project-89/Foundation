@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T14:57:14.148963Z",
+  "branch": "codex/rr03-b5-clean-memory-diagnostics",
+  "commit": "7f55506b6704c51c28aa0810222670bb252e1db2",
+  "content_sha256": "b26ee6d16bf50d6adc8e6a3213eb17c06d1205ea76528aac5655be59b3165241",
+  "id": "20260915T145714Z-LM-CORE-RIG-handoff-b26ee6d16bf5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Native register manifest and execute sole900s no-model toy; preserve all data for independent review/Decision"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T145706Z-codex-sol-b9cce755",
+    "status": "complete",
+    "summary": "Placed exact frozen B5 toy manifest ab8a06e6 and closed author custody on clean main; accepted diagnostic source unchanged, no experiment run.",
+    "validation": [
+      "two exact additions from7b87636f; registration dry-run admissible; source Decisionfb7e037c"
+    ]
+  },
+  "schema_version": 1
+}
