@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T14:33:52.914690Z",
+  "branch": "codex/rr03-b5-source-review-20260915",
+  "commit": "561c28cd79d4a2dafe8b258fa085023af271daf1",
+  "content_sha256": "ed5a7f773408093fc48d2a0c080922ddcbe34e9ccf927288e8a9666f5b480f87",
+  "id": "20260915T143352Z-LM-CORE-RIG-handoff-ed5a7f773408",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may consider one narrow failure-custody correction/recheck; no learner math prompt change or toy/model launch authorized by review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T143140Z-fresh-lm-core-software-referee-49788e28",
+    "status": "complete",
+    "summary": "B5 g0 SOFTWARE FATAL published; actual16green source tests preserved, interrupted-operation and terminal custody blockers retained.",
+    "validation": [
+      "Authenticated native receipt/fullstreams/Candidate129pins; static review only, no tests sampler model diagnostic reruns. Report393695d3 Reviewe4a78dac committed."
+    ]
+  },
+  "schema_version": 1
+}
