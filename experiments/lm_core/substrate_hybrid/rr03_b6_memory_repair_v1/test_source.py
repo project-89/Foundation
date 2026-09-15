@@ -162,7 +162,7 @@ class RepairTests(unittest.TestCase):
         with patch.object(P, "BASE_OBSERVE", return_value=result) as delegate:
             with P.Memory("baseline").scope(P.D.Tapes(), lambda _: None):
                 self.assertIs(P.C.observe(state, 0, True, b"r", b"t"), result)
-            delegate.assert_called_once_with(state, 0, True, b"r", b"t")
+            delegate.assert_called_once_with(state, 0, True, b"r", b"t", learning=True)
 
     def test_learner_has_no_mean_or_evaluator_access(self):
         tree = ast.parse(Path(P.__file__).read_text())
