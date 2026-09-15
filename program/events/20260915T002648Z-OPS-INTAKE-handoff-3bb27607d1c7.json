@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-integrator",
+  "at": "2026-09-15T00:26:48.542321Z",
+  "branch": "main",
+  "commit": "65515a6fd71038fceb72349e9678877845b0bbf6",
+  "content_sha256": "3bb27607d1c76d5f1dc1e0ac984c283efa8e8923cbca7a0f74bf2b04598c11a8",
+  "id": "20260915T002648Z-OPS-INTAKE-handoff-3bb27607d1c7",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "RR03-A is locally integrated and complete at 42-fixture engineering tier. Continue with separately scoped/registered RR03-B formal/controller, persistent world transition and semantic/control interface work before any development pilot or scientific study."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T002633Z-foundation-intake-integrator-1898f9a1",
+    "status": "complete",
+    "summary": "Separately integrated closed OPS-INTAKE a3d64924068c0d907ee301a579f1aea72291bb15 onto canonical main after exact accepted RR03-A placement. Merge adds only immutable RSCH-1348640768b65d7a7f14 record and author handoff. Exact original bytes compared to preserved pending copy; content identity, submission actor/time and source provenance unchanged. Unified intake validates 68 records. RR03 roadmap is queued_for_scoping with execution_authorized false and credit false; no source/evidence mutation, new scientific authority or duplicate intake. The earlier author caller-path incident remains documented in original custody history.",
+    "validation": [
+      "Exact two-addition branch inventory and git diff --check clean; cmp record to original pending bytes passes; researchctl intake check valid68."
+    ]
+  },
+  "schema_version": 1
+}
