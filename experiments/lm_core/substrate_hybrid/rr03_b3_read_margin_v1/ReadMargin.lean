@@ -61,8 +61,11 @@ theorem argument_bound (x : ℤ) (hx : |x| ≤ 32768) (positive : Bool) :
 theorem positive_sample_refines (x : ℤ) (positive : Bool) (w : Trial) :
     positiveSample x positive w = BoundedLocalAssociationLearning.loss true
       (BoundedLocalAssociationLearning.predict (argument x positive) true w) := by
-  change (if ExecutableAssociationKernel.endpoint (argument x positive) w then (0 : ℝ) else 1) =
-    (1 - (if ExecutableAssociationKernel.endpoint (argument x positive) w then 1 else -1)) / 2
+  simp only [positiveSample, BoundedLocalAssociationLearning.predict,
+    BoundedLocalAssociationLearning.signZ, ↓reduceIte, mul_one,
+    ← ExecutableAssociationKernel.endpoint_refines,
+    BoundedLocalAssociationLearning.loss, BoundedLocalAssociationLearning.sign,
+    ↓reduceIte, one_mul]
   cases ExecutableAssociationKernel.endpoint (argument x positive) w <;> norm_num
 
 theorem positive_mean_formula (x : ℤ) (hx : |x| ≤ 32768) (positive : Bool) :
@@ -100,7 +103,7 @@ theorem mean_displacement_bound {n : ℕ} (k l : Bank n) (hk : Bounded k)
     |bankMean l s - bankMean k s| ≤ displacement k l s := by
   unfold bankMean displacement
   rw [← sub_div, ← Finset.sum_sub_distrib, abs_div]
-  norm_num only [abs_ofNat]
+  rw [abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 8192)]
   apply (div_le_div_iff_of_pos_right (by norm_num : (0 : ℝ) < 8192)).2
   calc
     |∑ j, (positiveMean (l (s j).1) (s j).2 - positiveMean (k (s j).1) (s j).2)| ≤
