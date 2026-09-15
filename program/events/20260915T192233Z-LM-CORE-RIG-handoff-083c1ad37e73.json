@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T19:22:33.098718Z",
+  "branch": "codex/rr03-b7-protected-write-v1",
+  "commit": "2a7087ea0d3ac63a3d1dc8b5ccb4dd14367d1149",
+  "content_sha256": "083c1ad37e73398c79ab568641960b5fb6a912c88fd4e6b9ed0c07e28af720be",
+  "id": "20260915T192233Z-LM-CORE-RIG-handoff-083c1ad37e73",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Native toy registration and soleboundedrun."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T192217Z-codex-sol-d7cf5643",
+    "status": "complete",
+    "summary": "Placed only frozen B7 toy manifest and closedauthor event; no experimental outcome implied.",
+    "validation": [
+      "Verified clean b5705369 and exact two additivepaths; accepted sources unchanged; FF only."
+    ]
+  },
+  "schema_version": 1
+}
