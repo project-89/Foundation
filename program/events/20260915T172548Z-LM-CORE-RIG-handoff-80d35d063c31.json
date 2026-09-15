@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T17:25:48.361977Z",
+  "branch": "codex/rr03-b6-memory-repair-v1",
+  "commit": "8961387a8fcf051b4e6cd2eb38a4c4b843ef50f5",
+  "content_sha256": "80d35d063c31f269ad25a060a83520ac290e6b06c4147b5737c457c9835b8b6d",
+  "id": "20260915T172548Z-LM-CORE-RIG-handoff-80d35d063c31",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register the exact manifest natively then execute the single 3600-second B6 toy attempt; no retry or model."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T172536Z-codex-sol-c7e89b1e",
+    "status": "complete",
+    "summary": "Placed exact prospective B6 toy manifest and closed author event onto clean main by fast-forward; no source or other changes.",
+    "validation": [
+      "Clean expected main 13430470; exact manifest plus event diff; native dry-run admissible; source COMPLETE dependency preserved."
+    ]
+  },
+  "schema_version": 1
+}
