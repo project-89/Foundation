@@ -1,0 +1,67 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_SOURCE_RECEIPT",
+      "description": "Actual 29 tests, 28 passing and one assertion failure, all 135 pins and closed failed Candidate authenticate; no sampler or model ran.",
+      "evidence_sha256": "053d1b7978c5678af06291f89f6aba8eb5450dd8195e1f487bb955f514b3696b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MOCK_KEYWORD_MISMATCH",
+      "description": "The exact baseline-delegation mock expectation omits learning=True explicitly forwarded by the unchanged qualified observer. The source gate fails; recommend only adding that keyword to the strict expectation, subject to distinct adjudication.",
+      "evidence_sha256": "053d1b7978c5678af06291f89f6aba8eb5450dd8195e1f487bb955f514b3696b",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "INFORMATION_COST_SCOPE",
+      "description": "Static source confines feedback to paid sampled counts and target; preserves fixed partition, census, envelope charges and failure custody. Fake tests do not establish efficacy or runtime probability.",
+      "evidence_sha256": "053d1b7978c5678af06291f89f6aba8eb5450dd8195e1f487bb955f514b3696b",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR03_B6_MEMORY_REPAIR_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T165532Z-codex-retention-builder-v1-4-a9b44121"
+  },
+  "object_sha256": "0bbccfba2ba4a766f764f53834134ab2aa8763311d937f6422ce8dbbe8704698",
+  "object_type": "review",
+  "prepublication_commit": "c07a7322bbc4a9e82c7b9b0e6ecb47e38f85d64d",
+  "prepublication_tree": "768213154710c71c7a9f328ead36b0664d4c83a6",
+  "punches": [
+    {
+      "description": "The exact baseline-delegation mock expectation omits learning=True explicitly forwarded by the unchanged qualified observer. The source gate fails; recommend only adding that keyword to the strict expectation, subject to distinct adjudication.",
+      "evidence_sha256": "053d1b7978c5678af06291f89f6aba8eb5450dd8195e1f487bb955f514b3696b",
+      "punch_id": "MOCK_KEYWORD_MISMATCH",
+      "severity": "P1"
+    },
+    {
+      "description": "Extra feedback and fixed partition remain unmeasured development treatments; within-class interference, cooperative patches, same-process restart and generated-versus-consumed cost limits remain.",
+      "evidence_sha256": "053d1b7978c5678af06291f89f6aba8eb5450dd8195e1f487bb955f514b3696b",
+      "punch_id": "FINITE_SOURCE_LIMITS",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 6344,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-3c65f01fcbaaa4b9b8695c5cd7cab0d0/RR03_B6_SOURCE_G0_REVIEW_2026-09-15.md",
+    "sha256": "053d1b7978c5678af06291f89f6aba8eb5450dd8195e1f487bb955f514b3696b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "053d1b7978c5678af06291f89f6aba8eb5450dd8195e1f487bb955f514b3696b",
+    "role": "software_reviewer",
+    "session_id": "20260915T165702Z-fresh-lm-core-software-referee-c1f9f6ee"
+  },
+  "schema_version": 2,
+  "target_sha256": "4de5555f8342291c61ee70b2d230778c1a38b186c07dedb4fd66ae25d82499b0",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-3c65f01fcbaaa4b9b8695c5cd7cab0d0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a9a0437ef766cacf04c3aff0763b50c39bfdf626d99c9f5e15cbc88fe5357bb8"
+}
