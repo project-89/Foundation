@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_SAVED_EVIDENCE",
+      "description": "Authenticated 14 inventory entries, 13 donor sources, all 114 saved methods and all 57 response/58 process receipts; no rerun.",
+      "evidence_sha256": "c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTION_CODEC",
+      "description": "Canonical empty non-move targets preserve inherited Action ABI; actual strong-control process trajectories and direct fixture pass.",
+      "evidence_sha256": "c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FAILURE_CENSUS",
+      "description": "Zero-step invocation, explicit protocol status/failure stage and feedback acknowledgement preserve failures; terminal/final-slot fixtures reject incomplete protocol.",
+      "evidence_sha256": "c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OUTER_CENSUS_TRUST",
+      "description": "Same-engine supplied-log replay still requires trusted initial state and independently bound outer invocation census; cannot authenticate entire omitted records or self-consistent forged acknowledgements.",
+      "evidence_sha256": "c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SCOPE_LIMITS",
+      "description": "Finite planted source/process evidence, paid exact indexes and fixed baselines do not establish independent sampling laws, optimized comparative advantage, model learning or full runtime refinement.",
+      "evidence_sha256": "c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B2_SEMANTIC_MEMORY_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T042457Z-codex-retention-builder-v1-4-4a116757"
+  },
+  "object_sha256": "d471409b5df127dc536bfbc572909c436200ff2c520abc83799210fa75455a21",
+  "object_type": "review",
+  "prepublication_commit": "b76422effbaae004cbeb502192bf8f637d5ef31c",
+  "prepublication_tree": "67feb4e85487a02708829db687c5f371b98db244",
+  "punches": [
+    {
+      "description": "Same-engine supplied-log replay still requires trusted initial state and independently bound outer invocation census; cannot authenticate entire omitted records or self-consistent forged acknowledgements.",
+      "evidence_sha256": "c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086",
+      "punch_id": "OUTER_CENSUS_TRUST",
+      "severity": "P2"
+    },
+    {
+      "description": "Finite planted source/process evidence, paid exact indexes and fixed baselines do not establish independent sampling laws, optimized comparative advantage, model learning or full runtime refinement.",
+      "evidence_sha256": "c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086",
+      "punch_id": "SCOPE_LIMITS",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 8032,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221/RR03_B2_SOFTWARE_RECHECK_2026-09-15.md",
+    "sha256": "c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086",
+    "role": "software_reviewer",
+    "session_id": "20260915T043049Z-fresh-lm-core-software-referee-024504ba"
+  },
+  "schema_version": 2,
+  "target_sha256": "f5f19780f0ff41082efea401a70c2439f9408448f97ca7371c6afba7bb58beae",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "8d32c1957b12a00ff1e80d5d0ef3e81ed5049721c5f3a8d05b01d0091243981b"
+}
