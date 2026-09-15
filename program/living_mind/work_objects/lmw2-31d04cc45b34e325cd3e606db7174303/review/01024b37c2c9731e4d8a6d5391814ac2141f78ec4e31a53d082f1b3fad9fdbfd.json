@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "RAW_SOURCE_CUSTODY",
+      "description": "Exact saved43/43 fixture transcript,151pins, Spec/Candidate/focused receipt and closed lineage authenticate; real sampler/training/nonce paths guarded.",
+      "evidence_sha256": "5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TRANSACTION_INFORMATION_COST",
+      "description": "Inspected full candidate rollback, paid rejected work, all protected known non-target support checks and six final target checks; no evaluator means or old labels used by admission.",
+      "evidence_sha256": "5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MIXED_HISTORY_COVERAGE",
+      "description": "All-admitted ring/reference and separate rejection fixtures cover mixed admission compositionally, not through a long actual interleaved sequence.",
+      "evidence_sha256": "5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FORMAL_AND_PROGRESS_CEILING",
+      "description": "16B7 statements remain uncompiled; synthetic53axiom fixtures do not establish actual error premises, successful learning or Python/ring refinement.",
+      "evidence_sha256": "5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR03_B7_PROTECTED_WRITE_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T184632Z-codex-retention-builder-v1-4-9be44bfc"
+  },
+  "object_sha256": "01024b37c2c9731e4d8a6d5391814ac2141f78ec4e31a53d082f1b3fad9fdbfd",
+  "object_type": "review",
+  "prepublication_commit": "f55c1a5614e68e688eca5f0a58a0d41f601b80c4",
+  "prepublication_tree": "4139ce40ebcfe551e3001eb40826548ae2b47d9a",
+  "punches": [
+    {
+      "description": "All-admitted ring/reference and separate rejection fixtures cover mixed admission compositionally, not through a long actual interleaved sequence.",
+      "evidence_sha256": "5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3",
+      "punch_id": "MIXED_HISTORY_COVERAGE",
+      "severity": "P2"
+    },
+    {
+      "description": "A guard may preserve mistaken sampled labels or reject useful writes;24slots cover admitted events only and retain within-pool interference.",
+      "evidence_sha256": "5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3",
+      "punch_id": "PRESERVATION_WITHOUT_TRUTH_OR_PROGRESS",
+      "severity": "P2"
+    },
+    {
+      "description": "All16owned theorem candidates remain uncompiled; future error bounds and runtime admission are premises, not source-test results.",
+      "evidence_sha256": "5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3",
+      "punch_id": "UNCOMPILED_CONDITIONAL_FORMAL",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 8160,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-31d04cc45b34e325cd3e606db7174303/RR03_B7_SOURCE_REVIEW_2026-09-15.md",
+    "sha256": "5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "5a9a51d50ea1d85cf00079bf2d763228659fbfe0ab544dbb7c52bbe7064cd0e3",
+    "role": "software_reviewer",
+    "session_id": "20260915T184803Z-fresh-lm-core-software-referee-92364637"
+  },
+  "schema_version": 2,
+  "target_sha256": "c59c5dddecde09f4a96c123c8b0518cae054248dc5d8ee61af24affa888425b6",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-31d04cc45b34e325cd3e606db7174303",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "5070f8680783891e6eec1ef43e916177dad7856b678d11aff5121f507d32d4ef"
+}
