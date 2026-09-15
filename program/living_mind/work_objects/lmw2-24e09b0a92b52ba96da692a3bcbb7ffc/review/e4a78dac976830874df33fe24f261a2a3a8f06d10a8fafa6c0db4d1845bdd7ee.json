@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_SOURCE_RECEIPT",
+      "description": "Actual16/16 fake/planted tests and129pins authenticate; no sampler/model/diagnostic ran.",
+      "evidence_sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INTERRUPTED_OPERATION_CUSTODY",
+      "description": "Tape nonce/counter/digest and partial or unknown consumed cost are lost when delegation or observer emission fails before complete.",
+      "evidence_sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "TERMINAL_SEAL_FAILURE",
+      "description": "Unguarded Writer.finish can replace the primary failure and leave terminal seal failure unaccounted.",
+      "evidence_sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FAILURE_FIXTURE_GAP",
+      "description": "No current fake exercises main partial-operation or Writer terminal failures; green tests do not qualify those paths.",
+      "evidence_sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "MATH_PROMPT_SCOPE",
+      "description": "Signed mean/strict boundaries and ring targets agree statically; strict parser unchanged, future generation and runtime law remain unverified.",
+      "evidence_sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "RR03_B5_CLEAN_MEMORY_AND_QUERY_PROMPT_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T143016Z-codex-retention-builder-v1-4-3a0388da"
+  },
+  "object_sha256": "e4a78dac976830874df33fe24f261a2a3a8f06d10a8fafa6c0db4d1845bdd7ee",
+  "object_type": "review",
+  "prepublication_commit": "060be26283a4c57b72f718abbeb284703ff81c85",
+  "prepublication_tree": "9fd52a0436c8e39133d5015fb4a909f9ea86ecd3",
+  "punches": [
+    {
+      "description": "Tape nonce/counter/digest and partial or unknown consumed cost are lost when delegation or observer emission fails before complete.",
+      "evidence_sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874",
+      "punch_id": "INTERRUPTED_OPERATION_CUSTODY",
+      "severity": "P1"
+    },
+    {
+      "description": "Unguarded Writer.finish can replace the primary failure and leave terminal seal failure unaccounted.",
+      "evidence_sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874",
+      "punch_id": "TERMINAL_SEAL_FAILURE",
+      "severity": "P1"
+    },
+    {
+      "description": "No current fake exercises main partial-operation or Writer terminal failures; green tests do not qualify those paths.",
+      "evidence_sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874",
+      "punch_id": "FAILURE_FIXTURE_GAP",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7491,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-24e09b0a92b52ba96da692a3bcbb7ffc/RR03_B5_SOURCE_G0_REVIEW_2026-09-15.md",
+    "sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "393695d3636039b8ef1c7cc1cb9c9547722d3579a96b8936a4b59ec20681d874",
+    "role": "software_reviewer",
+    "session_id": "20260915T143140Z-fresh-lm-core-software-referee-49788e28"
+  },
+  "schema_version": 2,
+  "target_sha256": "9205b269957c1b4b592ab337fcc2249cfb298f9ab1e0d1cb8e08b24c4f933b84",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-24e09b0a92b52ba96da692a3bcbb7ffc",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "0d6e5d8f065de1034cdcfc8d34cd60c468ec2986d0286ebcad0ce46feef348be"
+}
