@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T00:25:59.658280Z",
+  "branch": "main",
+  "commit": "4c7de16f736556d3cc048ff4b3b1513056f727f7",
+  "content_sha256": "38b3a7d387c612cb3c73fa2a6c456ebd309576d34c1a1017f0c12eaee9738f9c",
+  "id": "20260915T002559Z-LM-CORE-RIG-handoff-38b3a7d387c6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place exact inert RSCH134 record and OPS-INTAKE custody separately under OPS-INTAKE. RR03-B requires separately registered prospective design/scoping and its own bounded authority; no B execution or pilot authorized by A."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T002536Z-codex-sol-cda1768b",
+    "status": "complete",
+    "summary": "Placed RR03-A exact accepted closed tip 4c7de16f736556d3cc048ff4b3b1513056f727f7 onto canonical main by fast-forward from verified clean dd6c0dbf04e131fffde3440be09a796c8c020698. Incoming inventory exactly 20 additions per independent Decision 049b8b493f504deab66492285fe551dc3dff11b484ba1c4d2e6689d710d5d5dd: 11 frozen source files and 9 evidence/custody files. Native Work PASS complete/no blockers. Saved single qualification 42/42 fixture checks; no rerun. All four P2 successor limits and two pre-execution registration refusals preserved. Separate RSCH134/OPS intake branch excluded. No Lean, model, scientific result, hypothesis/registry/rung change, source mutation or old result change.",
+    "validation": [
+      "Exact 20-addition inventory verified; donor-to-accepted 11-source diff empty; Decision report SHA256 authenticated; native lm-work-object-check PASS on main; git diff --check clean."
+    ]
+  },
+  "schema_version": 1
+}
