@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_AND_CENSUS",
+      "description": "All151pins, manifest, native streams,624unique complete chains and full arm/cohort/cost summaries authenticate.",
+      "evidence_sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ADMISSION_AND_HISTORY",
+      "description": "Independent checkpoint/ring/guard/target and exact-mean arithmetic supports faithful paid rejection and separates never-admitted, evicted and available-wrong history.",
+      "evidence_sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "GUARD_LEARNING_EFFICACY",
+      "description": "Guards admit3/48 and4/48, score4/56 and0/56; rejection preserves state without acquiring useful memory.",
+      "evidence_sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "HORIZON_AND_CONFIDENCE",
+      "description": "Base24 prevents historical address eviction but6/8 readings are wrong;2/576 target samples exceed1/64 mean error.",
+      "evidence_sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B7_SIX_ARM_PROTECTED_ADMISSION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T192536Z-codex-retention-builder-v1-4-83958d61"
+  },
+  "object_sha256": "8c2ae6a07b718f988cfd633934299d36dc1176f303971a80d221ee4d45e295ef",
+  "object_type": "review",
+  "prepublication_commit": "20ae9dfd523c8a2d10024c791cf731e17317fab1",
+  "prepublication_tree": "f677c8c31aaa47c97af14ff903ea7021ee90bd1f",
+  "punches": [
+    {
+      "description": "Verified negative result: heavy paid refusal, not successful protected learning; exactKV56/56 exceeds allbanks.",
+      "evidence_sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75",
+      "punch_id": "ADVERSE_GUARD_EFFICACY",
+      "severity": "P1"
+    },
+    {
+      "description": "Base24 history2/8 despite alladdresses present; guardmisses are never-admitted, notevicted.",
+      "evidence_sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75",
+      "punch_id": "HISTORY_NOT_CONTENT_RELIABILITY",
+      "severity": "P1"
+    },
+    {
+      "description": "Two target samples exceed1/64 exact-mean error; formalhypotheses not runtime confidence.",
+      "evidence_sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75",
+      "punch_id": "CONDITIONAL_ERROR_PREMISE",
+      "severity": "P2"
+    },
+    {
+      "description": "Candidateadmittedproposals/changes and generatedbytes are not committedwork/consumption; record_evictions0 omits actualringreplacement.",
+      "evidence_sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75",
+      "punch_id": "COST_FIELD_SCOPE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 8428,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2e91bdbf2c60d562d7b37e15bfc3500c/RR03_B7_TOY_RESULTS_REVIEW_2026-09-15.md",
+    "sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "9b7072e48dc677ced1c4950f70a4ebcf52847b7cfeb581b5c5bba643210caa75",
+    "role": "software_reviewer",
+    "session_id": "20260915T195049Z-fresh-lm-core-software-referee-5d3f8853"
+  },
+  "schema_version": 2,
+  "target_sha256": "8c6c2a42f6f7baf217892de6f964341911643866a41a0378a2cb47b5a85f458e",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-2e91bdbf2c60d562d7b37e15bfc3500c",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4d0f3104049b73631395e20330d1583a4ad5d77a7ae8c78517ab8f9549d08781"
+}
