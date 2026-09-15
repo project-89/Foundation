@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T12:18:05.914412Z",
+  "branch": "codex/rr03-b4-pilot-review-20260915",
+  "commit": "d56a2b3183b2499329d891b74e74a64675a31e48",
+  "content_sha256": "37acb79c4380f9ed174585f05ce65b61518b9c6b0f5e12c8dd6384a675188fbd",
+  "id": "20260915T121805Z-LM-CORE-RIG-handoff-37acb79c4380",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator to consider exact Candidate and Review; preserve negative results, no new execution authorized."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T121538Z-fresh-lm-core-software-referee-d34ed628",
+    "status": "complete",
+    "summary": "Published one independent SOFTWARE PASS for complete B4 development evidence with adverse bank and language findings; no scientific or full-B credit.",
+    "validation": [
+      "Read complete saved streams, authenticated Candidate and123pins, independently checked124language1364scores1410operations44missions; no tests/model/sampler replay. Report9720c166 and Review7111aad1 committed."
+    ]
+  },
+  "schema_version": 1
+}
