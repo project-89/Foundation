@@ -117,7 +117,7 @@ theorem mean_displacement_bound {n : ℕ} (k l : Bank n) (hk : Bounded k)
 theorem same_coordinates_same_mean {n : ℕ} (k l : Bank n) (s : Schedule n)
     (same : ∀ j, l (s j).1 = k (s j).1) : bankMean l s = bankMean k s := by
   unfold bankMean
-  congr 1
+  apply congrArg (fun r : ℝ => r / 8192)
   apply Finset.sum_congr rfl
   intro j _
   rw [same j]
@@ -142,7 +142,7 @@ theorem proposal_overlap_displacement {n : ℕ} (k : Bank n) (hk : Bounded k)
       (∑ j, if writer (s j).1 = none then 0 else
         coordinateDrift (k (s j).1) (proposal k writer observed words (s j).1) (s j).2) / 8192 := by
     unfold displacement
-    congr 1
+    apply congrArg (fun r : ℝ => r / 8192)
     apply Finset.sum_congr rfl
     intro j _
     by_cases hj : writer (s j).1 = none
@@ -197,9 +197,12 @@ theorem same_tape_cutoff_identity {n : ℕ} (k l : Bank n) (s : Schedule n)
   unfold positives
   apply Finset.sum_congr rfl
   intro j _
-  simp only [ExecutableAssociationKernel.endpoint, ExecutableAssociationKernel.replay,
-    ExecutableAssociationKernel.lazyStep, ExecutableAssociationKernel.resample,
-    ExecutableAssociationKernel.cutoff_refines, same j]
+  have hstep : ExecutableAssociationKernel.lazyStep (argument (k (s j).1) (s j).2) =
+      ExecutableAssociationKernel.lazyStep (argument (l (s j).1) (s j).2) := by
+    funext b u
+    simp only [ExecutableAssociationKernel.lazyStep, ExecutableAssociationKernel.resample,
+      ExecutableAssociationKernel.cutoff_refines, same j]
+  simp only [ExecutableAssociationKernel.endpoint, ExecutableAssociationKernel.replay, hstep]
 
 theorem zero_mean {n : ℕ} (s : Schedule n) : bankMean (fun _ => 0) s = 63 / 128 := by
   have h (b : Bool) : positiveMean 0 b = (63 / 128 : ℝ) := by
@@ -284,4 +287,5 @@ theorem identical_population_opposite_margin_obstruction {n : ℕ} (k : Bank n)
 #print axioms run_false_margin_preserved
 #print axioms identical_population_opposite_margin_obstruction
 
+end
 end Foundation.Rung0.RR03ReadMargin
