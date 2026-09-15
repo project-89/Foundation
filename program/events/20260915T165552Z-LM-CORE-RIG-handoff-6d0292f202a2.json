@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-15T16:55:52.902345Z",
+  "branch": "codex/run-d7cab0d0-20260915t165529z-ef898fc4",
+  "commit": "58c5c7beabaf43ba892e7525bd49e950aafea08c",
+  "content_sha256": "6d0292f202a2cfe2892eae963eaade1df07e4ff63a75508e839d75ba81964df7",
+  "id": "20260915T165552Z-LM-CORE-RIG-handoff-6d0292f202a2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260915T165532Z-codex-retention-builder-v1-4-a9b44121",
+    "status": "failed",
+    "summary": "researchctl run 20260915T165529Z-d7cab0d0-check-rr03-b6-memory-rep-ef898fc4: failed",
+    "validation": [
+      "command=CHECK_RR03_B6_MEMORY_REPAIR_SOURCE_V1"
+    ]
+  },
+  "schema_version": 1
+}
