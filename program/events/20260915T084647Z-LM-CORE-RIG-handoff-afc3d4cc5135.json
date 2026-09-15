@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T08:46:47.049775Z",
+  "branch": "codex/rr03-b3-residual-review-20260915",
+  "commit": "c852c83f9588bf02203caba75b59b10eae4b5d0b",
+  "content_sha256": "afc3d4cc5135b231033096ce4d7486220ff455fc7db23b311209702d2217cd5a",
+  "id": "20260915T084647Z-LM-CORE-RIG-handoff-afc3d4cc5135",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may assess exact formal evidence and failure-preserving custody only. No B4 launch, retry or source change granted."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T084125Z-fresh-lm-core-software-referee-8df2ba92",
+    "status": "complete",
+    "summary": "Published exact B3 residual formal PASS Review 01301bbc with conditional mathematical and provenance limits; all37 actual reports allowed; both failures preserved.",
+    "validation": [
+      "Report SHA7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd; all30pins/37axiom reports/64markers authenticated read-only; no compiler or tests rerun."
+    ]
+  },
+  "schema_version": 1
+}
