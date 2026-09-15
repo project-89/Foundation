@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CORRECTION_CUSTODY",
+      "description": "Authorized seven-path correction, unchanged23 test ASTs/protected experiment,123pins and actual30-test receipt authenticate.",
+      "evidence_sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STARTUP_CUSTODY",
+      "description": "Observed stdout is recorded before decode; constructor failures retain budget-owned worker closure accounting; exact fake regressions passed.",
+      "evidence_sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "TERMINAL_ACCOUNTING",
+      "description": "Invalid summary is explicitly incomplete with metrics withheld, immutable denominators, raw rows and separate errors; fake terminal-seal regression passed.",
+      "evidence_sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATIC_IMPORT_CLOSURE",
+      "description": "Previously omitted local imports and package initializers pinned and checked by static closure regression.",
+      "evidence_sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RAW_SUPERVISION_LIMIT",
+      "description": "Observed raw chunks exclude unread abort tails; fake quiescence and static inventory are not real containment or dynamic-runtime attestation.",
+      "evidence_sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "COST_HISTORY_CLAIM_LIMIT",
+      "description": "Failed consumed cost unknown; bounded history eviction and strong grammar/control limits retained. No model/learner/pilot result yet.",
+      "evidence_sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B4_TRANSFORMER_PILOT_SOURCE_ROUTED_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T092751Z-codex-retention-builder-v1-4-382eb45d"
+  },
+  "object_sha256": "3e93dde3ca84352e272a90ee56b07d7bdcef5aa936c9655d9a60442069a2b910",
+  "object_type": "review",
+  "prepublication_commit": "0313c90d2a9c42ecbd173b8565a2743645a48597",
+  "prepublication_tree": "8bad893febc2eec03069b6e957e4b97df95c0f8f",
+  "punches": [
+    {
+      "description": "Observed raw chunks exclude unread abort tails; fake quiescence and static inventory are not real containment or dynamic-runtime attestation.",
+      "evidence_sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32",
+      "punch_id": "RAW_SUPERVISION_LIMIT",
+      "severity": "P2"
+    },
+    {
+      "description": "Failed consumed cost unknown; bounded history eviction and strong grammar/control limits retained. No model/learner/pilot result yet.",
+      "evidence_sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32",
+      "punch_id": "COST_HISTORY_CLAIM_LIMIT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7202,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6442aeb3ab1f76b61477cb28cfdb1a54/RR03_B4_SOURCE_G1_REVIEW_2026-09-15.md",
+    "sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "a1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32",
+    "role": "software_reviewer",
+    "session_id": "20260915T092912Z-fresh-lm-core-software-referee-0aefe456"
+  },
+  "schema_version": 2,
+  "target_sha256": "61ed89da55341fc9cb85f19d78446ac286dba4ec5d923f7f098fd6e795cdba67",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6442aeb3ab1f76b61477cb28cfdb1a54",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "480aad57c3971849bf1dbb14b778ca866b6217543dc0799d813e47c09e520963"
+}
