@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T08:09:48.148626Z",
+  "branch": "codex/rr03-b3-formal-review-g1-20260915",
+  "commit": "b29c8db69d590a1c14464ccf92d3539ee2fd0cd7",
+  "content_sha256": "307fd733912afa759275475dd16a66fc4eb6a1068543f52a792b878fb2f0e65f",
+  "id": "20260915T080948Z-LM-CORE-RIG-handoff-307fd733912a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator should deny g1 formal acceptance and close blocked with exact failure custody. No source repair, further retry, B4/model/pilot grant or partial promotion."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T080755Z-fresh-lm-core-software-referee-fc09a59a",
+    "status": "complete",
+    "summary": "Final B3 g1 SOFTWARE recheck FATAL: one remaining sorryAx declaration and two unsolved proof goals, exit1. Both failures retained; correction/recheck exhausted.",
+    "validation": [
+      "Review31fdbf6df0db10275bfbf1cfd16c28ecee9eb01e3bce627f042ba92807df05c6 reportc2e044904ddeed7c6edeea3a6ce58390c02add289e950bb57bd5aa1e4158f870. All20pins/input64markers/37reports authenticated read-only; cache and two clean groups positive subsets. No execution or source edits."
+    ]
+  },
+  "schema_version": 1
+}
