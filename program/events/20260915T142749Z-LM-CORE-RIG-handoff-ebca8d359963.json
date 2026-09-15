@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T14:27:49.701465Z",
+  "branch": "codex/rr03-b5-clean-memory-diagnostics",
+  "commit": "d9adcad75bea0e1d0508cf1277508362e5347015",
+  "content_sha256": "ebca8d35996368a79263eefd0c6eccadb86bdc6986e1070ea7550f0ea2cf011f",
+  "id": "20260915T142749Z-LM-CORE-RIG-handoff-ebca8d359963",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register B5 source-only manifest and run one frozen fake/planted qualification; independent SOFTWARE and distinct Decision required"
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T142741Z-codex-sol-482e5690",
+    "status": "complete",
+    "summary": "Transported exact additive B5 UNQUALIFIED source preparation d9adcad7 from clean be44e6b1 main to permit registration, not source acceptance or experiment result. No old files changed.",
+    "validation": [
+      "clean main before and after fast-forward; exact eight additions; author custody closed"
+    ]
+  },
+  "schema_version": 1
+}
