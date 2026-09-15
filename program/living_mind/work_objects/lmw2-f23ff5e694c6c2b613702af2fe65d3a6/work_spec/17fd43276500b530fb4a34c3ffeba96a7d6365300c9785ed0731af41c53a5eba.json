@@ -1,0 +1,135 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "f23ff5e694c6c2b613702af2fe65d3a69877f8fa6e9e17426e841c6eda4b049d",
+    "role": "author",
+    "session_id": "20260915T051150Z-codex-retention-sensitivity-v12-author-ecb59af9"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-b3-actual-sampled-margin-formal",
+      "max_rung": 0,
+      "statement": "One focused formal qualification of exact B3 ReadMargin.lean SHA453688167b1c812d7ce206bfae22f80aac5952661f752a32b3451acea3ae9322 under prospectively frozen CONTRACT a0f623b4. UNCOMPILED source/checker placement and its eight static tests are not proof success. Exact unchanged B1 prefix SHA c93576d21cad431040be454301bafc4b8b8fb0d6b74cca8ce65de4bcf01867c3 plus B3 body (only first redundant import removed);64 fixed stderr declaration markers with exact inverse assembly; frozen25559-byte stdin SHAe553824175beb50dcc7a1ec2e5da499da8354ef1b759509fcd8bf3c2aa61941a. All21 B3 and16 B1 actual unique axiom outputs and exit0 mandatory; allow only propext/Classical.choice/Quot.sound. Exact complemented six-step marginal mean at -sign*k, actual quantized cutoff displacement, 8192-slot arithmetic mean bound, disjoint-support preservation, finite successive B1 cumulative drift, same-tape cutoff identity, zero63/128 center, exact strict integerclassifier and true/false margins preserved if initial mean exceeds derived drift plus explicit sample-error premise; opposite population margins impossible for same mean only. No reachable initial truth margin, runtime PRG law or independent-word/concentration derivation, whole-Python/bytecodec/SHA/knownness/schedule refinement, generalcapacity/performance/advantage or infinite-learning result. Native formalization cache must verify canonical Mathlib and isolated COW; unchanged authenticated RR01 retrospective77-file supplement and one no-build/no-cache EAK preflight; no dependency rebuild, physical-copy/network fallback or canonicalcache write. Retain original retrospective compiler-provenance and12-byte EAK discrepancy limits. One serial owned Lean --memory=16384 --threads=1 -DElab.async=false -DstderrAsMessages=false --stdin; process-local RSS6to24GiB override after inherited-limit assertions and restored in finally; same20GiBdisk16MiBstreams870s shared checker900s outer cooperative supervision.64GiBRAM and23GiBfree host snapshot motivate limits but guarantee nothing. No proof/source edits duringrun, extra probe or automaticretry. One explicitly adjudicated fixed-statement proof correction/recheck may be proposed on failure; this does not reset authority or budget by newWork. Independent SOFTWARE/formal Review and distinct Decision required for exact receipt/custody acceptance; no Foundation/registry/NodeMeta/umbrella/hypothesis/architecture/rung change or fullCI. Preserve all prior failed/adverse/tied SH/RR01/RR02/A/B1/B2 evidence and conditional bounds. No model/pilot/scientific launch or completeRR03-B claim. Architecture unassigned, maximumrung0."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-focused-formal",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "5e9a77edc47395017aadd198c5a2d8d2d5432a6d05e01202fe2af55084fca0f7",
+      "work_id": "lmw2-56052add1bcc178cd89abf10330c5882",
+      "work_spec_sha256": "3d308a4f21aa93cec9105377b6602995305e8f20344c4544b2399c79bf7d5730"
+    },
+    {
+      "decision_sha256": "d4660186f730d9a4ee2071cf25765598b082abea5151393246c6f59d2f13df8d",
+      "work_id": "lmw2-65b35c1898dfc9a2e0b5e86b624f4f84",
+      "work_spec_sha256": "8f2d85e66907eb5ed2a7c2c20812ee3ea6ebf01155e0dd2e5056004682419d80"
+    }
+  ],
+  "display_id": "RR03_B3_READ_MARGIN_FORMAL_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nfor path,expected in json.loads(sys.argv[1]).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source/helper drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b3_read_margin_v1.formal_check import main\nmain(sys.argv[2],sys.argv[3])\n",
+        "{\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CONTRACT.md\":\"c07f210fa436ae008a9ae1877cde70fd08af9daba10d1a4ccfcca98371f87d41\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/README.md\":\"27cf7e1737e665126ec1426d48b2195ba77b9f14564ed1ec6cb18563c03c239f\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean\":\"453688167b1c812d7ce206bfae22f80aac5952661f752a32b3451acea3ae9322\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/formal_check.py\":\"6805efd919fb84c594ce40bfc05ea5a2e7c81eccaf1aa8ed981c6f30efecc32d\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/test_source.py\":\"c67ad154d6caff3cdb38df4f69f0ae4db500046f6b934a357f338f981171c120\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean\":\"c93576d21cad431040be454301bafc4b8b8fb0d6b74cca8ce65de4bcf01867c3\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py\":\"b0e260b70846503c89746ca9f1152e0248de3e7d5c620091b94fde799a3ffe77\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py\":\"8b08cd11bfcb283632060c28f487e81b7c0a8f156ca763e87066ab04d2c72875\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json\":\"629efc867749c0271e9df75fe8487be82f947b310a9c0677ad24ecd2a597b256\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py\":\"9c8775bdcabec41200b74699074ff9420e213d43449ec15f591efbac5cdfbb93\",\"experiments/lm_core/run_exact_python.sh\":\"1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6\",\"lean-toolchain\":\"33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8\",\"lakefile.toml\":\"ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22\",\"lake-manifest.json\":\"3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e\",\"AXIOM_ALLOWLIST.txt\":\"40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd\",\"ci/lean_cache.py\":\"270ea8e61c479eaaaa2bf8df85a14772e8757f7086321ad7b7871ddb32b2c5d8\",\"researchctl\":\"108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b\",\"foundationctl\":\"67bc0da24610ac7a498f7350c45a46c9529eedd653b2bfc66eb19511862c7233\",\"experiments/lm_core/command_center/research_executor.py\":\"2a4dd1b02107fee743eb8168fe3ca229519ed5829ce00a036980bc23f6eae582\"}",
+        "453688167b1c812d7ce206bfae22f80aac5952661f752a32b3451acea3ae9322",
+        "e553824175beb50dcc7a1ec2e5da499da8354ef1b759509fcd8bf3c2aa61941a"
+      ],
+      "command_id": "CHECK_RR03_B3_READ_MARGIN_FORMAL_V1",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "17fd43276500b530fb4a34c3ffeba96a7d6365300c9785ed0731af41c53a5eba",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "3177b90650d990d4e427c07fa321a160b5317192",
+  "prepublication_tree": "2d675ff174a00487f33d902d3c613ef3e767260c",
+  "question": {
+    "protocol_evidence_id": "RR03_B3_READ_MARGIN_FORMAL_V1",
+    "question_key": "FORMAL:RR03:B3:ACTUAL_SAMPLED_MARGIN:V1",
+    "statement": "Do all21 exact B3 actual sampled-read interference and conditional strict-margin statements kernel-check with all16 unchanged B1 prefix statements and the frozen three-axiom allowlist?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-56052add1bcc178cd89abf10330c5882",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+      "experiments/lm_core/research_manifests/lmw2-f23ff5e694c6c2b613702af2fe65d3a6.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CONTRACT.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/test_source.py",
+      "foundationctl",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-56052add1bcc178cd89abf10330c5882",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean"
+    ]
+  },
+  "work_id": "lmw2-f23ff5e694c6c2b613702af2fe65d3a6"
+}
