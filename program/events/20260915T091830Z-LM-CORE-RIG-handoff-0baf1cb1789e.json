@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T09:18:30.961119Z",
+  "branch": "codex/rr03-b4-failure-integration",
+  "commit": "d9a21e09c97179143c7a180078b021c76d86bafa",
+  "content_sha256": "0baf1cb1789eeed14da919e21781983af2b5e52ae55a6020c236545b84b6ec8d",
+  "id": "20260915T091830Z-LM-CORE-RIG-handoff-0baf1cb1789e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit integrator handoff, guarded FF to main, separately lease exact eight correction paths and sameWork g1 Spec; preserve all earlier evidence and one remaining test/review budget."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T091823Z-codex-sol-094f2205",
+    "status": "complete",
+    "summary": "Exact nine additive B4 g0 source-test PASS, FATAL Review and CORRECTED Decision custody checked for ancestry FF. Source remains unqualified; only one bounded g1 repair/recheck granted, no pilot.",
+    "validation": [
+      "Both reports and native records read; nine-path diff verified; diff-check clean; Foundation tree unchanged; main c98cadea clean"
+    ]
+  },
+  "schema_version": 1
+}
