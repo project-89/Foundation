@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T04:21:19.794894Z",
+  "branch": "codex/rr03-b2-correction-v1",
+  "commit": "1cbdddb95e578c35f53a994031f456a4060e3472",
+  "content_sha256": "0e104931cbe2c2e23b4170aed000cdd91dfa8c1eb986fde56aed36bbee9587f6",
+  "id": "20260915T042119Z-LM-CORE-RIG-handoff-0e104931cbe2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Publish same-Work g1 native WorkSpec on separate clean-main metadata lineage, then sole registered<=863s qualification and final independent SOFTWARE/Decision"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T041820Z-codex-retention-sensitivity-v12-author-2756081e",
+    "status": "complete",
+    "summary": "Decision8b111121 sole g1 repair: contract5ca07be3 frozen before action ABI/mission failure census repair. Exact corrected donor is this source commit; original13-target inventory includes additive CORRECTION, excludes unchanged author-only engineering_manifest. Only authorized semantics.py, mission_bridge.py, test_worker_mission.py, README.md and CORRECTION.md differ from original author source. 38 new methods plus76 regressions expected114. Static AST/diff only, no tests or model/compiler run. Zero-step invocation records, per-feedback acknowledgements and explicit physical-versus-protocol completion preserve failures without rolling back actual actions. Entire omitted invocation/self-consistent forged logs remain outer trusted-census limit. All memory/worker/schema/grammar/sampler/rules/budgets unchanged.",
+    "validation": [
+      "Static AST count38; git diff --check; exact five-path correction delta from original author91a955fb; no test rerun"
+    ]
+  },
+  "schema_version": 1
+}
