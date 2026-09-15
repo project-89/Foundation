@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T08:31:06.014838Z",
+  "branch": "codex/rr03-b4-transformer-pilot-v1",
+  "commit": "1bf24b46b45e3d300b62587b406e06745ceef2ee",
+  "content_sha256": "7609a00e5d31ff09a774c6dadc7be6739f77a6c3e516e64eca1d1aa3016f5681",
+  "id": "20260915T083106Z-LM-CORE-RIG-handoff-7609a00e5d31",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Complete user-authorized B3 residual proof repair before resuming pilot implementation."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T083008Z-codex-retention-sensitivity-v12-author-79216bff",
+    "status": "paused",
+    "summary": "Read prospective B4 contract/protocol and accepted memory interfaces; no B4 source changes, tests or execution in this lease.",
+    "validation": [
+      "No model inference or sampler calls; unchanged committed partial B4 source."
+    ]
+  },
+  "schema_version": 1
+}
