@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T17:10:50.886110Z",
+  "branch": "codex/rr03-b6-memory-repair-v1",
+  "commit": "2d800220b5d3f472bdcff61fabfa39b98b83ce41",
+  "content_sha256": "e09db68e736be337ab80e33d046c7f9a5a1293747ab782d3abe41edcaa907ad7",
+  "id": "20260915T171050Z-LM-CORE-RIG-handoff-e09db68e736b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place exact corrected preparation then sole276s native recheck with explicit allow-new-attempt; one final SOFTWARE review/Decision, no further correction."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T170820Z-codex-retention-sensitivity-v12-author-5a023f54",
+    "status": "complete",
+    "summary": "Prepared sole B6 g1 test-only correction under Decisionab040c2c; no production changes or source acceptance.",
+    "validation": [
+      "Prospective note307d84ad; exact one-line learning=True expectation diff at7fc55961;136pins authenticated; originalCONTRACT/README/manifest andallproduction unchanged; nativeg1Spec51a4e88d published. No test execution."
+    ]
+  },
+  "schema_version": 1
+}
