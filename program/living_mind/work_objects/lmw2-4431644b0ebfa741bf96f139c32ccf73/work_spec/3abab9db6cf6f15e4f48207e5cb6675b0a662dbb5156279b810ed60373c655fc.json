@@ -1,0 +1,149 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "4431644b0ebfa741bf96f139c32ccf73a022c552fb560bfc0cad296d6f2cb7dd",
+    "role": "author",
+    "session_id": "20260915T083505Z-codex-retention-sensitivity-v12-author-288d33ed"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-b3-actual-sampled-margin-formal",
+      "max_rung": 0,
+      "statement": "Explicit user-authorized substantive proof repair successor to lmw2-f23ff5e694c6c2b613702af2fe65d3a6, NOT a fresh attempt/review budget. Original g0 and g1 failed; blocked Decision ae21fe75154bff1685a99f5f7d461af4f867d037ea3e748fb8f6f35013a65640, both Candidates, FATALs, Specs and correction Decisions are pinned historical inputs, not accepted dependencies. USER_AUTHORIZED_G2.md and USER_EXCEPTION_ROUTING.md were committed before the sole two Eq.refl insertions inside same_tape_cutoff_identity. All theorem statements/definitions/options, other proof bodies, B1 prefix, checker/tests/helpers and three-axiom allowlist unchanged. Source 13833 bytes SHAd2645fc1fc5c4dae7048f90dae2b4660a29e4464f5e8c3635b3d5f374fda03f7; exact unchanged assembly 25867 bytes SHA21816e4df6e4f62e803c4f17fc562f1dd94deee76d062970ba31b468090ce32f; all64 identical markers/all37 unique actual axiom reports and exit0 mandatory. One additional invocation ONLY: 650s outer, unchanged870s internal subordinate, old two runs consumed approximately241.943s of original900s aggregate. 16384MiBLean one thread serial elaboration,24GiB cooperative RSS,20GiBdisk,16MiBstreams. Verified COW/authenticated77-file supplement/no-build EAK preflight/one ownedLean audit; no build/network fallback, alternate compiler probes/tests/retries, further correction or default second review. One extra independent SOFTWARE/formal review and distinct Decision per user exception: aggregate across old/new Work at most3 attempts/3 formal reviews. No silent counter reset. Same original conditional sampled-margin mathematics and limits: initial truth margins and final sample error are premises, no reachability/PRGjointlaw/concentration/wholePython-codec-schedule refinement/generalcapacity/oscillatoradvantage/infinitelearning result. Accepted dependencies preserve earlier source-only and B1 tiers. No Foundation/registry/NodeMeta/hypothesis/architecture/rung/fullB credit or model/pilot/scientific launch. Preserve all old failures, ties, retrospective cache provenance and cooperative-not-OS-supervision limitations. Architecture unassigned maxrung0."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-focused-formal",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "5e9a77edc47395017aadd198c5a2d8d2d5432a6d05e01202fe2af55084fca0f7",
+      "work_id": "lmw2-56052add1bcc178cd89abf10330c5882",
+      "work_spec_sha256": "3d308a4f21aa93cec9105377b6602995305e8f20344c4544b2399c79bf7d5730"
+    },
+    {
+      "decision_sha256": "d4660186f730d9a4ee2071cf25765598b082abea5151393246c6f59d2f13df8d",
+      "work_id": "lmw2-65b35c1898dfc9a2e0b5e86b624f4f84",
+      "work_spec_sha256": "8f2d85e66907eb5ed2a7c2c20812ee3ea6ebf01155e0dd2e5056004682419d80"
+    }
+  ],
+  "display_id": "RR03_B3_RESIDUAL_PROOF_USER_EXCEPTION_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import hashlib,json,sys\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nfor path,expected in json.loads(''.join(sys.argv[1:-2])).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source/helper drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b3_read_margin_v1.formal_check import main\nmain(sys.argv[-2],sys.argv[-1])\n",
+        "{\"AXIOM_ALLOWLIST.txt\":\"40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd\",\"ci/lean_cache.py\":\"270ea8e61c479eaaaa2bf8df85a14772e8757f7086321ad7b7871ddb32b2c5d8\",\"experiments/lm_core/command_center/research_executor.py\":\"2a4dd1b02107fee743eb8168fe3ca229519ed5829ce00a036980bc23f6eae582\",\"experiments/lm_core/run_exact_python.sh\":\"1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py\":\"8b08cd11bfcb283632060c28f487e81b7c0a8f156ca763e87066ab04d2c72875\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json\":\"629efc867749c0271e9df75fe8487be82f947b310a9c0677ad24ecd2a597b256\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py\":\"9c8775bdcabec41200b74699074ff9420e213d43449ec15f591efbac5cdfbb93\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean\":\"c93576d21cad431040be454301bafc4b8b8fb0d6b74cca8ce65de4bcf01867c3\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py\":\"b0e260b70846503c89746ca9f1152e0248de3e7d5c620091b94fde799a3ffe77\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CONTRACT.md\":\"c07f210fa436ae008a9ae1877cde70fd08af9daba10d1a4ccfcca98371f87d41\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CORRECTION.md\":\"ea50d821602e67b833417ac6dfead471d6042d724fdbba72d0870d6f9d1d30e2\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/README.md\":\"27cf7e1737e665126ec1426d48b2195ba77b9f14564ed1ec6cb18563c03c239f\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean\":\"d2645fc1fc5c4dae7048f90dae2b4660a29e4464f5e8c3635b3d5f374fda03f7\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/USER_AUTHORIZED_G2.md\":\"21642d1d02b592d6912426a15090f60e80a19ff0a45626fce25a10dc8ffdfaf6\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/USER_EXCEPTION_ROUTING.md\":\"95f6c2c4bc032676701acdb4e435c11a6a2c1128b66d2fa192100ce0c90653a8\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/formal_check.py\":\"6805efd919fb84c594ce40bfc05ea5a2e7c81eccaf1aa8ed981c6f30efecc32d\",\"experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/test_source.py\":\"c67ad154d6caff3cdb38df4f69f0ae4db500046f6b934a357f338f981171c120\",\"foundationctl\":\"67bc0da24610ac7a498f7350c45a46c9529eedd653b2bfc66eb19511862c7233\",\"lake-manifest.json\":\"3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e\",\"lakefile.toml\":\"ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22\",\"lean-toolchain\":\"33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8\",\"program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/candidate/a89e2225c7e27d796c2c9b41bd4a0e4021e238ed54c37c94f7194808ca162635.json\":\"63b9cc3a9d656963cc3e86404129978c88070c71134fec6f8b5395fc800033b4\",\"program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/candidate/c3460688eb3935a175ad02e11d4975b9dd855fbe106e7fcfe6345323518fc89c.json\":\"01181ed2dc7765b6fef1fac974c19e909fef76d9e27ebe4abcf004aae77092d2\",\"program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/decision/abc0f60a88c51a9fe3142f4e436b94224c4244511d11af9c2c1f1ca76cc7790e.json\":\"727010c41c3540772245f33aa44be9f00313222ebefd133356249fa4fc2c2046\",\"program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/decision/ae21fe75154bff1685a99f5f7d461af4f867d037ea3e748fb8f6f35013a65640.json\":\"93c74057edbf269872ab213babcf5cbe75b1d9",
+        "c78f34227b5bdb78db33a1c017\",\"program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/review/31fdbf6df0db10275bfbf1cfd16c28ecee9eb01e3bce627f042ba92807df05c6.json\":\"f256bb4e5b7af7e4f27e60fe5782b675ff70889026a32e71de97e72735c8f641\",\"program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/review/bf1e737c46403d0fff5b5b8b105a19c2a87ecd20ae107254a263cdc510019557.json\":\"1ee254e75419a9684ed6c9a974263eb23cd1bea28292ee8f9f9b5de378fd0f0f\",\"program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/work_spec/17fd43276500b530fb4a34c3ffeba96a7d6365300c9785ed0731af41c53a5eba.json\":\"397af0a487d49ed28e4745a0cf1cddc0bfbe0ae20530b0520b5693d90aa76c09\",\"program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/work_spec/7d6e7567875253e918a1d871c5c641e90ebc5198bd94c7399787684d9cc7583d.json\":\"9eba4b9fb5bd3cb078a9f470536933ab251dda3cd72ce1c8f92b958d943e42d8\",\"researchctl\":\"108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b\"}",
+        "d2645fc1fc5c4dae7048f90dae2b4660a29e4464f5e8c3635b3d5f374fda03f7",
+        "21816e4df6e4f62e803c4f17fc562f1dd94deee76d062970ba31b468090ce32f"
+      ],
+      "command_id": "CHECK_RR03_B3_RESIDUAL_PROOF_USER_EXCEPTION_V1",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "b2949518c2df79b6c4db92049aa59f24362c5263",
+  "prepublication_tree": "de1d421758849a11280b41c68966654fd61a3afe",
+  "question": {
+    "protocol_evidence_id": "RR03_B3_RESIDUAL_PROOF_USER_EXCEPTION_V1",
+    "question_key": "FORMAL:RR03:B3:RESIDUAL_PROOF:USER_EXCEPTION:V1",
+    "statement": "Does the explicitly user-authorized two-line proof-closure repair complete all 21 original B3 and 16 inherited B1 statements without changing their statements, checker or axioms? Third aggregate attempt, preserving both failures."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4431644b0ebfa741bf96f139c32ccf73",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-56052add1bcc178cd89abf10330c5882",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+      "experiments/lm_core/research_manifests/lmw2-4431644b0ebfa741bf96f139c32ccf73.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CONTRACT.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CORRECTION.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/USER_AUTHORIZED_G2.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/USER_EXCEPTION_ROUTING.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/test_source.py",
+      "foundationctl",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-56052add1bcc178cd89abf10330c5882",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/candidate/a89e2225c7e27d796c2c9b41bd4a0e4021e238ed54c37c94f7194808ca162635.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/candidate/c3460688eb3935a175ad02e11d4975b9dd855fbe106e7fcfe6345323518fc89c.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/decision/abc0f60a88c51a9fe3142f4e436b94224c4244511d11af9c2c1f1ca76cc7790e.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/decision/ae21fe75154bff1685a99f5f7d461af4f867d037ea3e748fb8f6f35013a65640.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/review/31fdbf6df0db10275bfbf1cfd16c28ecee9eb01e3bce627f042ba92807df05c6.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/review/bf1e737c46403d0fff5b5b8b105a19c2a87ecd20ae107254a263cdc510019557.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/work_spec/17fd43276500b530fb4a34c3ffeba96a7d6365300c9785ed0731af41c53a5eba.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/work_spec/7d6e7567875253e918a1d871c5c641e90ebc5198bd94c7399787684d9cc7583d.json",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4431644b0ebfa741bf96f139c32ccf73",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean"
+    ]
+  },
+  "work_id": "lmw2-4431644b0ebfa741bf96f139c32ccf73"
+}
