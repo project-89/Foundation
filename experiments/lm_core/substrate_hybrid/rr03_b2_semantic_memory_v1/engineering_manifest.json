@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "display_id": "RR03_B2_SEMANTIC_MEMORY_SOURCE_V1",
+  "experiment_type": "engineering",
+  "question_key": "RR03:B2:SEMANTIC_MEMORY:SOURCE:V1",
+  "question": "Do the exact typed own-memory resolver, genuinely competing paid memories, checkpoint-only process restarts and evaluator-only closed-loop mission bridge satisfy the frozen engineering fixtures and accepted A/B1 regressions?",
+  "claim": {
+    "claim_id": "rr03-b2-semantic-memory-source",
+    "max_rung": 0,
+    "statement": "Exact twelve-file source qualification against preimplementation CONTRACT 79fd3f4a, 35 new planted fixture methods plus 76 accepted A/B1 regressions (111 total), creditless architecture-unassigned engineering only. Own-memory typed references, strict increasing observation times, three-valued predicates, explicit unknown tombstones, paid schema/config/index/value checkpoints, unchanged B1 sampled bank, update-aware KV, typed lexical retrieval, genuine softmax attention, recurrent delta-state and empty controls. Exact paid indexing is disclosed; record controls may win. One-shot fresh-PID workers use unchanged RR01 cooperative supervisor, each at most 60 seconds and 20 GiB free disk floor; no hostile filesystem security claim. Evaluator-only B1 action bridge preserves full planned denominators, attempted abstention versus unexecuted padding, sensed feedback and same-engine replay under trusted initial custody. Outer qualification at most 900 seconds and 16 MiB per stream. No score tuning, model, package/network download, compiler, cache mutation, full CI, pilot/holdout/scientific corpus, full Python-to-Lean refinement, sampled margin/independence or capacity theorem, architecture/registry/rung/hypothesis change, comparative oscillator advantage, real-time or infinite-learning claim. Tapes are runtime pseudorandom bytes, not formal independent-law evidence; fixed injected tapes are planted interface tests only. An independent FATAL-capable SOFTWARE Review and distinct terminal Decision may grant exact source/custody local-main placement through one engineering fast path; no activation-only Work. One explicitly adjudicated correction/recheck maximum, no automatic retry. Remaining RR03-B formal bridges and separately frozen transformer pilot remain open; no implied launch authorization. Preserve all historical failures, limitations and accepted RR02 ties/costs."
+  },
+  "command": {
+    "command_id": "CHECK_RR03_B2_SEMANTIC_MEMORY_SOURCE_V1",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import pathlib,sys,json\nsys.path.insert(0,str(pathlib.Path('.').resolve()))\nfrom experiments.lm_core.command_center.qualification_transaction import qualify\nresult=qualify(root=pathlib.Path('.'),base='ecb82e9c2280e0a51f2a34d27012a361617c1d62',donor='35289e304bf13dbb54ed42a76f3e26ce9bf391b8',paths=[\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py\",\"experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py\"],tests=[\"experiments.lm_core.substrate_hybrid.rr03_b2_semantic_memory_v1.test_semantics\",\"experiments.lm_core.substrate_hybrid.rr03_b2_semantic_memory_v1.test_memory\",\"experiments.lm_core.substrate_hybrid.rr03_b2_semantic_memory_v1.test_worker_mission\",\"experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.test_controller\",\"experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.test_missions\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_bank\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_storage\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_world_metrics\"],cache_roots=['experiments/lm_core/substrate_hybrid'])\nprint(json.dumps(dict(result,credit=False,scientific_execution=False,model_loaded=False,lean_compiled=False,expected_fixture_methods=111,qualification_only=True),sort_keys=True))\n"
+    ],
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-d22e3054690c1a5ff6e7a0d52a03a1cb",
+      "work_spec_sha256": "24265e8ebe69fc576f0312766b3022d51f6b06f54d0da5352b43d24e9adfcfa1",
+      "decision_sha256": "7b0be0adc2fb042f511eea95a4bd34ab2b19283a950e4853eb9273250a586e08"
+    },
+    {
+      "work_id": "lmw2-65b35c1898dfc9a2e0b5e86b624f4f84",
+      "work_spec_sha256": "8f2d85e66907eb5ed2a7c2c20812ee3ea6ebf01155e0dd2e5056004682419d80",
+      "decision_sha256": "d4660186f730d9a4ee2071cf25765598b082abea5151393246c6f59d2f13df8d"
+    }
+  ],
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0043",
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": null,
+  "read_paths": [
+    "experiments/lm_core/command_center/qualification_transaction.py",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/CONTRACT.md",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/README.md",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/client.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/grammar.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/memory.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/mission_bridge.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/schema.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/semantics.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_memory.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_semantics.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/test_worker_mission.py",
+    "experiments/lm_core/substrate_hybrid/rr03_b2_semantic_memory_v1/worker.py"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-language-memory",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  }
+}
