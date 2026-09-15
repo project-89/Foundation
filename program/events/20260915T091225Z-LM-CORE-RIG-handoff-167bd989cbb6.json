@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T09:12:25.032341Z",
+  "branch": "codex/rr03-b4-source-review-20260915",
+  "commit": "6e7b12c5cd71c27634f52fabb448ffcd94366061",
+  "content_sha256": "167bd989cbb6f502e1982b0c39719d352eac06e2be0b9e30e7a71fe42b7e28e0",
+  "id": "20260915T091225Z-LM-CORE-RIG-handoff-167bd989cbb6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may consider one bounded source correction/recheck. No pilot, model, learner or source changes authorized by reviewer."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T091002Z-fresh-lm-core-software-referee-a40fd20c",
+    "status": "complete",
+    "summary": "B4 source readiness FATAL8ecfe3f8 published; actual23fixture PASS preserved; startup and terminal failure custody and explicit pin closure defects require distinct adjudication.",
+    "validation": [
+      "ReportSHA7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de;112pins and complete actual native streams authenticated read-only; no rerun."
+    ]
+  },
+  "schema_version": 1
+}
