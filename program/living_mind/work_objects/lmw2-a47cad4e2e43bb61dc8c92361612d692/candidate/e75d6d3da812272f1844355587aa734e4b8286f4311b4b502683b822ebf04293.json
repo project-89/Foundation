@@ -1,0 +1,87 @@
+{
+  "candidate_commit": "02e0f50bf8a8252b22d94d32948b8684e278b699",
+  "candidate_tree": "8c4b126fbdcbe5deca7ee577f8b3c80266407f0c",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-a47cad4e2e43bb61dc8c92361612d692/RUN_RR03_B6_FIVE_ARM_MEMORY_REPAIR_V1.g0.b167a420feed1a8a798bd9bf03391b132f560d9f3f7d355569f199f70e4df10a.operational.json",
+    "experiments/lm_core/substrate_hybrid/rr03_b6_memory_repair_v1/artifacts/repair_v1/manifest.json",
+    "experiments/lm_core/substrate_hybrid/rr03_b6_memory_repair_v1/artifacts/repair_v1/rows.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b6_memory_repair_v1/artifacts/repair_v1/summary.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "4d6b301798a8649010013ec22b8ba5cc4663e30f",
+    "candidate_parent_tree": "38a91664fc14ce8db645d9f468f57cedf8c40f73",
+    "is_clean": true,
+    "main_commit": "4d6b301798a8649010013ec22b8ba5cc4663e30f",
+    "main_tree": "38a91664fc14ce8db645d9f468f57cedf8c40f73",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 2278,
+      "change": "added",
+      "git_blob": "c8373df074e219f6f5f6a1667e1efa7a6729e11e",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a47cad4e2e43bb61dc8c92361612d692/RUN_RR03_B6_FIVE_ARM_MEMORY_REPAIR_V1.g0.b167a420feed1a8a798bd9bf03391b132f560d9f3f7d355569f199f70e4df10a.operational.json",
+      "sha256": "4983fa00ddca9c7f41cc2445fbe939c546734dcc2cf13abf9cbdf07599cdf5b4"
+    },
+    {
+      "bytes": 216,
+      "change": "added",
+      "git_blob": "83d27a4b2f4737c1fc90e96a22791a94a3def4ed",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b6_memory_repair_v1/artifacts/repair_v1/manifest.json",
+      "sha256": "32e8fc03f4d6f8510696a92f74b6b1161df5da947906fdf736788dc2ed27fc9a"
+    },
+    {
+      "bytes": 17564647,
+      "change": "added",
+      "git_blob": "4f4a538ad5e2e941846f4d69e0b0b7e705c950a0",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b6_memory_repair_v1/artifacts/repair_v1/rows.jsonl",
+      "sha256": "56e933a3f7fa37133f8a3b8299f2a11339429bc8c5312df6a18d3417396f735a"
+    },
+    {
+      "bytes": 4123,
+      "change": "added",
+      "git_blob": "d448b595a8f6f63f94c676974d1f74636958162f",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b6_memory_repair_v1/artifacts/repair_v1/summary.json",
+      "sha256": "a91932630d06eab95f6c28df5e55c1029662872d4315b0593d91df8a325e2fc5"
+    }
+  ],
+  "display_id": "RR03_B6_FIVE_ARM_MEMORY_REPAIR_V1",
+  "focused_receipts": [
+    {
+      "argv_sha256": "fe6623e7eb05af1760d97fffb12e56c4de9adf8fbcdb9cd6d6cd1ceb9681a92a",
+      "command_id": "RUN_RR03_B6_FIVE_ARM_MEMORY_REPAIR_V1",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 2278,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a47cad4e2e43bb61dc8c92361612d692/RUN_RR03_B6_FIVE_ARM_MEMORY_REPAIR_V1.g0.b167a420feed1a8a798bd9bf03391b132f560d9f3f7d355569f199f70e4df10a.operational.json",
+      "receipt_sha256": "4983fa00ddca9c7f41cc2445fbe939c546734dcc2cf13abf9cbdf07599cdf5b4",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 33176,
+      "stdout_sha256": "a0bd349848b6db3ef7fecba5301b2e68d6991ca6ed5ef2e9c86fbd2529a051af"
+    }
+  ],
+  "object_sha256": "e75d6d3da812272f1844355587aa734e4b8286f4311b4b502683b822ebf04293",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "b167a420feed1a8a798bd9bf03391b132f560d9f3f7d355569f199f70e4df10a"
+  ],
+  "prepublication_commit": "02e0f50bf8a8252b22d94d32948b8684e278b699",
+  "prepublication_tree": "8c4b126fbdcbe5deca7ee577f8b3c80266407f0c",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a4ca954d3566427f09c159b8484be0b7c373f14df2d44ed0523c7e7c01d5ebeb",
+    "role": "producer",
+    "session_id": "20260915T172855Z-codex-retention-builder-v1-4-99d6c7da"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-a47cad4e2e43bb61dc8c92361612d692",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b167a420feed1a8a798bd9bf03391b132f560d9f3f7d355569f199f70e4df10a"
+}
