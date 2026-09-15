@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "SAVED_SOURCE_TEST",
+      "description": "Actual23 fixtures pass; all112 listed pins, exact Candidate and receipt/raw streams authenticate.",
+      "evidence_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STARTUP_CUSTODY",
+      "description": "Pre-ready constructor failure can lose raw stdout and owned-worker terminal accounting despite budget ownership.",
+      "evidence_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "TERMINAL_ACCOUNTING",
+      "description": "Unprotected summary validation in finally can prevent terminal failure accounting/seal and mask prior failure.",
+      "evidence_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "EXPLICIT_FREEZE_CLOSURE",
+      "description": "Listed112 pins omit local transitive imports; exact tree binds current bytes but complete explicit pilot freeze remains required.",
+      "evidence_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CLAIM_COST_HISTORY_LIMITS",
+      "description": "Completed-call costs exclude unknown failed work; bounded history eviction and shared fakes prohibit broader learning, capacity or runtime claims.",
+      "evidence_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B4_TRANSFORMER_PILOT_SOURCE_ROUTED_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T090830Z-codex-retention-builder-v1-4-ea4afd5e"
+  },
+  "object_sha256": "8ecfe3f89a0f7b0b56e26c8164ae9df4957d57d17009281fc9bdfadcb4164d5c",
+  "object_type": "review",
+  "prepublication_commit": "07fb5d9c14e8dff0ce8fb85218fa1f58e7c57595",
+  "prepublication_tree": "2618da20757476418c53935ba119ed1c7dbeba2b",
+  "punches": [
+    {
+      "description": "Pre-ready constructor failure can lose raw stdout and owned-worker terminal accounting despite budget ownership.",
+      "evidence_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+      "punch_id": "STARTUP_CUSTODY",
+      "severity": "P1"
+    },
+    {
+      "description": "Unprotected summary validation in finally can prevent terminal failure accounting/seal and mask prior failure.",
+      "evidence_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+      "punch_id": "TERMINAL_ACCOUNTING",
+      "severity": "P1"
+    },
+    {
+      "description": "Listed112 pins omit local transitive imports; exact tree binds current bytes but complete explicit pilot freeze remains required.",
+      "evidence_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+      "punch_id": "EXPLICIT_FREEZE_CLOSURE",
+      "severity": "P1"
+    },
+    {
+      "description": "Completed-call costs exclude unknown failed work; bounded history eviction and shared fakes prohibit broader learning, capacity or runtime claims.",
+      "evidence_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+      "punch_id": "CLAIM_COST_HISTORY_LIMITS",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7560,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6442aeb3ab1f76b61477cb28cfdb1a54/RR03_B4_SOURCE_FATAL_2026-09-15.md",
+    "sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7a737fd129e2a211a715f48180225e196ec963c12b1a805f8a79d452dc67f6de",
+    "role": "software_reviewer",
+    "session_id": "20260915T091002Z-fresh-lm-core-software-referee-a40fd20c"
+  },
+  "schema_version": 2,
+  "target_sha256": "e8ce30656c7316d84dc408fb4defb0ea78b173b9e1b301a66b6a127ae8ec807f",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-6442aeb3ab1f76b61477cb28cfdb1a54",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "26886119d18a0160be1801280f777fe46575e9bd7840b3b43d9f64e87e45a506"
+}
