@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "display_id": "RR03_B7_PROTECTED_WRITE_SOURCE_V1",
+  "experiment_type": "engineering",
+  "question_key": "ENGINEERING:RR03:B7:PROTECTED_WRITE:SOURCE:V1",
+  "question": "Does the bounded protected transaction and 8/24 admitted-history comparison implement the prospective contract with paid rejected proposals and no evaluator feedback?",
+  "protocol_evidence_id": "RR03_B7_PROTECTED_WRITE_SOURCE_V1",
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0043",
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "role": "primary",
+      "relation": "instrument"
+    }
+  ],
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b7_protected_write_v1"
+  ],
+  "command": {
+    "command_id": "CHECK_RR03_B7_PROTECTED_WRITE_SOURCE_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import hashlib,json,sys,unittest\nfrom pathlib import Path\nfrom unittest.mock import patch\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\npins=json.loads(raw)\nfor path,expected in pins.items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b7_protected_write_v1 import admission as A\nsuite=unittest.defaultTestLoader.loadTestsFromName('experiments.lm_core.substrate_hybrid.rr03_b7_protected_write_v1.test_source')\nwith patch.object(A.R,'endpoint_at',side_effect=AssertionError('no sampled endpoints in source gate')), patch.object(A.R,'guarded_train',side_effect=AssertionError('no real training in source gate')), patch.object(A.D.secrets,'token_bytes',side_effect=AssertionError('no random nonce in source gate')):\n result=unittest.TextTestRunner(verbosity=2).run(suite)\nprint(json.dumps(dict(kind='rr03_b7_source_only',tests=result.testsRun,errors=len(result.errors),failures=len(result.failures),source_pins=len(pins),model_calls=0,learner_samples=0,lean_executed=False,performance_executed=False),sort_keys=True),flush=True)\nsys.exit(0 if result.wasSuccessful() and result.testsRun==43 else 1)\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b7_protected_write_v1/source_pins.json",
+      "1f4287d8fccfdbf78d082c075bf185e5d6b408098ee5b84fef90cc7d842d669b"
+    ]
+  },
+  "claim": {
+    "claim_id": "rr03-b7-protected-write-source",
+    "max_rung": 0,
+    "statement": "Prospective CONTRACT659e2f2a before implementation. Exact151pins authenticate source-only43 planted/static/fake fixtures including24 unchanged B6 mechanism/custody fixtures. Real stochastic endpoints/training/random nonces forbidden; no compiler/cache operation/model/performance. Six arms base8/guard8/base24/guard24/paidreject8/unchangedstrongKV;128coordinates/support4/current88/history40 and16384inclusive canonical checkpoint ceiling. One paid full checked-write candidate per observation; guarded admission protects every known non-target/non-overwritten atom with changed support using paid OLD-state sample margin>public own-coordinate cutoff-displacement+1/32 and six paid final target checks at1/32; unchanged support structural. Full census checks even after failure. All candidate work charged; exact old checkpoint including ring/clock on rejection; no retry/hidden old-label cache/evaluator truth or mean feedback. Reserve means two conditional1/64 errors, not calibrated confidence/PRGlaw. Histories are last8or24 ADMITTED observations, never rejected input. New two fixed complementary development cases,288attempted observations336queries624operations, zero tuning allarms, all failures preserved. Frozen16 UNCOMPILED B7 theorem statements plus unchanged16B1+21B3 via authenticated reversible assembly require53 real allowed-axiom outputs in later separate formal Work. This engineering gate grants no formal credit. Source budget300s aggregate initial+atmostone adjudicated correction/recheck,20GiBdisk16MiBstreams. Independent SOFTWARE Review and distinct Decision required. Then separate focused formal<=900s aggregate with same bounded correction default,16384MiBLean/24GiBcooperativeRSS/20GiBdisk/16MiBstreams/one serial ownedLean/no-build supplement per invocation; no unregistered compiler probes/cache rebuild/fullCI. Only after accepted source+formal separate one-shot toy5400outer5280soft/20GiB/16MiBnative/64MiBartifact, no retry/repair/tuning/reducedcensus/model. Conditional margin math does not prove observed errors, mean reachability, nonlinear projection conformance, sustained progress, capacity, fullPython/ring refinement or general learning. No scientific/model/architecture/registry/hypothesis-state/rung/fullB/infinite-learning credit, no oldsource or evidence changes. Preserve B6sourceFATAL and all B3 failures/correction history. User authorized new B7 trial, not old Work restart."
+  },
+  "scheduling": {
+    "concurrency_group": "rr03-b7-protected-write",
+    "resource_class": "experiment_light",
+    "priority": "P1",
+    "conflicts_with": []
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-3c65f01fcbaaa4b9b8695c5cd7cab0d0",
+      "work_spec_sha256": "51a4e88dc4a2d97bf847dfb204089e982bd995f72f2d95dfa46e0774aff2a0cb",
+      "decision_sha256": "7855e556e58c20871a7cbe8a95b2f4bc46298e38eb8b1c1e27fed6cac4b028ff"
+    },
+    {
+      "work_id": "lmw2-a47cad4e2e43bb61dc8c92361612d692",
+      "work_spec_sha256": "b167a420feed1a8a798bd9bf03391b132f560d9f3f7d355569f199f70e4df10a",
+      "decision_sha256": "339ad7f8b444192ecd0fdb0153a3936e86fca622ad268695f8ba46784177c16e"
+    },
+    {
+      "work_id": "lmw2-4431644b0ebfa741bf96f139c32ccf73",
+      "work_spec_sha256": "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc",
+      "decision_sha256": "0fa3b304d4860bd24f0b02f1d3da078397d3b80613f792b84fe242e6fb82fd40"
+    }
+  ]
+}
