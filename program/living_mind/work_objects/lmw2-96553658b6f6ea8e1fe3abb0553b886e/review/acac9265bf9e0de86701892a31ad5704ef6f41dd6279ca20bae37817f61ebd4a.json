@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_DONOR_AND_RUN",
+      "description": "All11donor postimages plus focused receipt match Candidate; actual16+7+19fixtures PASS; no reviewer replay.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIMITIVE_AND_CODEC",
+      "description": "Actual inherited one-hot primitives, signed orientation, support locality and overlap, guarded saturation and canonical bounded codecs inspected.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "WORLD_PERSISTENCE_GAP",
+      "description": "World.act does not mutate item history or clock; persistent multi-mission semantics remain a successor requirement.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "TRANSITION_PROVENANCE_GAP",
+      "description": "Mission ruler trusts transition booleans; production must bind actual action/state derivation, not merely syntactic fixtures.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FORMAL_SEMANTIC_LIMIT",
+      "description": "Planted primitive agreement is not whole-bank refinement, production permission scheduler, semantic learning or probability/retention law.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "STORAGE_ISOLATION_LIMIT",
+      "description": "Serialized budgets and value restoration do not certify Python/RSS costs, semantic controls, real process restart or OS confinement.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_LANGUAGE_MEMORY_FOUNDATION_V1_LIGHT",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T000725Z-codex-retention-builder-v1-4-d722a355"
+  },
+  "object_sha256": "acac9265bf9e0de86701892a31ad5704ef6f41dd6279ca20bae37817f61ebd4a",
+  "object_type": "review",
+  "prepublication_commit": "a5a1708a95550253b6b88c5fc4ef7d71fe697638",
+  "prepublication_tree": "d97f2e0f79be785e453161c2131b50ca86cc2454",
+  "punches": [
+    {
+      "description": "World.act does not mutate item history or clock; persistent multi-mission semantics remain a successor requirement.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "punch_id": "WORLD_PERSISTENCE_GAP",
+      "severity": "P2"
+    },
+    {
+      "description": "Mission ruler trusts transition booleans; production must bind actual action/state derivation, not merely syntactic fixtures.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "punch_id": "TRANSITION_PROVENANCE_GAP",
+      "severity": "P2"
+    },
+    {
+      "description": "Planted primitive agreement is not whole-bank refinement, production permission scheduler, semantic learning or probability/retention law.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "punch_id": "FORMAL_SEMANTIC_LIMIT",
+      "severity": "P2"
+    },
+    {
+      "description": "Serialized budgets and value restoration do not certify Python/RSS costs, semantic controls, real process restart or OS confinement.",
+      "evidence_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+      "punch_id": "STORAGE_ISOLATION_LIMIT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 8929,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-96553658b6f6ea8e1fe3abb0553b886e/RR03_A_SOFTWARE_REVIEW_2026-09-15.md",
+    "sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7abe0fa9292b3719d1e695e47e05ccf38a1c4b8a37cd47ed649ede5250e4d475",
+    "role": "software_reviewer",
+    "session_id": "20260915T000918Z-fresh-lm-core-software-referee-953791c7"
+  },
+  "schema_version": 2,
+  "target_sha256": "1eedab091ea932828be68fda04c849938bd5f44e7e1d1a78f882df28b4afcb35",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-96553658b6f6ea8e1fe3abb0553b886e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "76b353eb65df2925b70a91110027d6ce9207141053c6d657f30575b7aefbfc23"
+}
