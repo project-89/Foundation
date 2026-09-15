@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T09:31:17.282579Z",
+  "branch": "codex/rr03-b4-source-review-g1-20260915",
+  "commit": "614821e7134fe5848ee3b69098408ec690bba749",
+  "content_sha256": "008694aee346e4ee7edd021d3d0e7a4c7e85cd27cfdbe5251f353264634821d7",
+  "id": "20260915T093117Z-LM-CORE-RIG-handoff-008694aee346",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator evaluates exact corrected engineering source/custody. Any development pilot still requires separate frozen registration; no further source retry or scientific grant."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T092912Z-fresh-lm-core-software-referee-0aefe456",
+    "status": "complete",
+    "summary": "B4 g1 source-only PASS3e93dde3; actual30fixture result authenticated and original FATAL preserved; sole corrected recheck closed.",
+    "validation": [
+      "ReportSHAa1d297df5d2363b44a245fb37f2982343b5444277b765d7f0278b40a3c5f3f32;123pins and unchanged23test ASTs; raw30-test output reviewed; no model/learner/test rerun."
+    ]
+  },
+  "schema_version": 1
+}
