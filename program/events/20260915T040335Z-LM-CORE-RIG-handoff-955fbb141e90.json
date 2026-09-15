@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T04:03:35.541317Z",
+  "branch": "codex/register-d4f0e221-69c3c0df",
+  "commit": "95f2f82bb6757d0367b2c2b23b38205dd96879fb",
+  "content_sha256": "955fbb141e9073a4fab71642092d85ae9fc7fd22eba384a937c2226b6f2cd180",
+  "id": "20260915T040335Z-LM-CORE-RIG-handoff-955fbb141e90",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-d6fd54fc16067c4c30576d1dd4f0e221"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T040324Z-codex-retention-sensitivity-v12-author-ad945090",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR03_B2_SEMANTIC_MEMORY_SOURCE_V1 (lmw2-d6fd54fc16067c4c30576d1dd4f0e221).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
