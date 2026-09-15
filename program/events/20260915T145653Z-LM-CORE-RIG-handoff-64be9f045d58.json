@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T14:56:53.349222Z",
+  "branch": "codex/rr03-b5-clean-memory-diagnostics",
+  "commit": "ab8a06e6b7a5a4b70c0e645fd69907711c6bb148",
+  "content_sha256": "64be9f045d582950310441571c91ed8751b10f2d6de09a242c0846df24163b5f",
+  "id": "20260915T145653Z-LM-CORE-RIG-handoff-64be9f045d58",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Transport exact manifest for native registration and sole bounded900s no-model toy execution, then independent results review/Decision"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T145632Z-codex-retention-sensitivity-v12-author-20e6aa9c",
+    "status": "complete",
+    "summary": "Frozen one new B5 clean-input toy manifest ab8a06e6, exact accepted130pins,132observations108queries, no model. No sampled execution or oldpilot rerun.",
+    "validation": [
+      "native registration dry-run admissible; source acceptancefb7e037c; no accepted source byte changes"
+    ]
+  },
+  "schema_version": 1
+}
