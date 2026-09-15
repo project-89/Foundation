@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T07:42:13.642483Z",
+  "branch": "codex/rr03-b4-transformer-pilot-v1",
+  "commit": "dd6e8fae1cde7db8d0ee994e4921ee7815d30c73",
+  "content_sha256": "a517a9b72a4747bd773ba000296f62636ae7bb4f42d34a32c3f7dd197b4a6e3b",
+  "id": "20260915T074213Z-LM-CORE-RIG-handoff-a517a9b72a47",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Resume B4 source implementation after exact B3 formal correction and acceptance; preserve the prospective contract."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T073855Z-codex-retention-sensitivity-v12-author-5149620b",
+    "status": "complete",
+    "summary": "Prospective RR03-B4 development pilot contract only at dd6e8fae; no implementation, source qualification, model call or pilot launch. B3 actual formal run failed and must be corrected/adjudicated first.",
+    "validation": [
+      "Contract committed before B4 implementation or model execution; fixed 124-input development census and zero tuning selection budget; no scientific credit."
+    ]
+  },
+  "schema_version": 1
+}
