@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T14:27:25.759650Z",
+  "branch": "codex/rr03-b5-clean-memory-diagnostics",
+  "commit": "599a3ea26bde3ae93c0d2a674580740ac75b9235",
+  "content_sha256": "5572451364808330327ad34500a5db888ca3992681b48eb5e4dcb1c6e9caf929",
+  "id": "20260915T142725Z-LM-CORE-RIG-handoff-557245136480",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Transport exact unqualified source preparation for native registration and sole source-only qualification; independent SOFTWARE review required"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T141920Z-codex-retention-sensitivity-v12-author-dd6c1f78",
+    "status": "complete",
+    "summary": "Prospective B5 contract and UNQUALIFIED clean-memory observer/prompt-only candidate; old B4 source and results untouched. No tests, sampling or inference executed.",
+    "validation": [
+      "git diff --check; source manifest dry-run; canonical strict check"
+    ]
+  },
+  "schema_version": 1
+}
