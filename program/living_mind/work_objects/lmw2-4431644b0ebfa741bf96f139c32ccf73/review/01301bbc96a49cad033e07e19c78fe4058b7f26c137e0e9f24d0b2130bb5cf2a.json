@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_CUSTODY",
+      "description": "All30 bootstrap pins, exact Candidate/receipt/streams and reconstructed25867-byte input/64markers authenticate.",
+      "evidence_sha256": "7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "RESIDUAL_PROOF",
+      "description": "Only two reflexivity closures changed; actual37 unique allowed axiom reports and exit0 close the exact residual formal gate.",
+      "evidence_sha256": "7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "USER_EXCEPTION_HISTORY",
+      "description": "Prospective user-exception route retains both failed attempts and terminal blocked records; third invocation/review spends exception without resetting budget.",
+      "evidence_sha256": "7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONDITIONAL_RUNTIME_SCOPE",
+      "description": "Initial margins, sample-error and runtime law/refinement premises remain unsupplied; no adaptive-history universality, capacity or model/scientific credit.",
+      "evidence_sha256": "7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PROVENANCE_REVIEW_LIMIT",
+      "description": "Retrospective cache provenance, cooperative supervision and shared prior review context remain bounded trust limitations.",
+      "evidence_sha256": "7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B3_RESIDUAL_PROOF_USER_EXCEPTION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T083829Z-codex-retention-builder-v1-4-584353f5"
+  },
+  "object_sha256": "01301bbc96a49cad033e07e19c78fe4058b7f26c137e0e9f24d0b2130bb5cf2a",
+  "object_type": "review",
+  "prepublication_commit": "a085581fc5538368184e74b4dc3c995a1d98a8d8",
+  "prepublication_tree": "aa66dd8d6b84ea8f3467330e57958e65beb47396",
+  "punches": [
+    {
+      "description": "Initial margins, sample-error and runtime law/refinement premises remain unsupplied; no adaptive-history universality, capacity or model/scientific credit.",
+      "evidence_sha256": "7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd",
+      "punch_id": "CONDITIONAL_RUNTIME_SCOPE",
+      "severity": "P2"
+    },
+    {
+      "description": "Retrospective cache provenance, cooperative supervision and shared prior review context remain bounded trust limitations.",
+      "evidence_sha256": "7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd",
+      "punch_id": "PROVENANCE_REVIEW_LIMIT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7819,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4431644b0ebfa741bf96f139c32ccf73/RR03_B3_RESIDUAL_FORMAL_REVIEW_2026-09-15.md",
+    "sha256": "7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7268522f5ad9eaecb691ed791eb0b2e676c530fcfa4e98d24bb69b07f74024dd",
+    "role": "software_reviewer",
+    "session_id": "20260915T084125Z-fresh-lm-core-software-referee-8df2ba92"
+  },
+  "schema_version": 2,
+  "target_sha256": "d4cf5b6e99a261d6e32fe625927fc3a6b781d81f3f08693203ac2359d5c5223b",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-4431644b0ebfa741bf96f139c32ccf73",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc"
+}
