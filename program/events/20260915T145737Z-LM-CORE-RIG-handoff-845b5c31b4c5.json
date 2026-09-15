@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T14:57:37.709735Z",
+  "branch": "codex/register-b4d56c53-eb17d927",
+  "commit": "6497a3e6e125fdf3a471dda594de200d7e6e8d8a",
+  "content_sha256": "845b5c31b4c56c47df32b6c9cf0edc50d5a532be6fa2930b21cbc9955e4375f1",
+  "id": "20260915T145737Z-LM-CORE-RIG-handoff-845b5c31b4c5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-60d42215a2ff5aca2d8c445eb4d56c53"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T145725Z-codex-retention-sensitivity-v12-author-09d5ec0a",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR03_B5_CLEAN_INPUT_MEMORY_DIAGNOSTIC_V1 (lmw2-60d42215a2ff5aca2d8c445eb4d56c53).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
