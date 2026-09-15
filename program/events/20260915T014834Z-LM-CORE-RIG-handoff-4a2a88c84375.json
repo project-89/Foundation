@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T01:48:34.117958Z",
+  "branch": "codex/rr03-b1-formal-review-20260915",
+  "commit": "af6e2f16ffb50ae64ea21468463ad8a2c86e38cc",
+  "content_sha256": "4a2a88c84375fae3f6191b2e51c79038ab3063679cd306e0e3f2b91809f7f286",
+  "id": "20260915T014834Z-LM-CORE-RIG-handoff-4a2a88c84375",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may preserve terminal failed evidence and determine bounded next authority; no retry, resource increase, source change, partial formal credit or science authorized by this review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T014521Z-fresh-lm-core-software-referee-8cac5980",
+    "status": "complete",
+    "summary": "Published exact RR03-B1 formal SOFTWARE FATAL Review 2cd57ca2f0b5f5bbbcf46870eedefaefc1b6d4bc89e9b22ffc6fd27738a8100e. Owned Lean allocator failure produced zero B1 axiom outputs; cache and cleanup success retained, no mathematical falsity inferred. Initial publication serialization was refused before object publication; stable canonical bytes then published one Review.",
+    "validation": [
+      "All16 frozen pins and exact Spec/Candidate/focused receipt/full raw streams authenticated. Report SHA7bf1f1e0386143bdffce133126d7a488b858289e47ac990e46c803af46ab5fc7. No reviewer compiler/tests/cache restore/model/replay/main changes."
+    ]
+  },
+  "schema_version": 1
+}
