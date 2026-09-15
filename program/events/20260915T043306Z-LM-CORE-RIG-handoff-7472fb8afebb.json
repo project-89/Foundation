@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T04:33:06.237859Z",
+  "branch": "codex/rr03-b2-software-recheck-20260915",
+  "commit": "ac22c083ae3511985e1a96be495af4fbf5565258",
+  "content_sha256": "7472fb8afebb5165dfe2cd0c8050f137d5ffc42a5367a14ab7fd32a1f9760023",
+  "id": "20260915T043306Z-LM-CORE-RIG-handoff-7472fb8afebb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may decide exact 13-source-postimage and custody placement; no further correction, scientific or formal launch authorized here."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T043049Z-fresh-lm-core-software-referee-024504ba",
+    "status": "complete",
+    "summary": "Published sole g1 SOFTWARE PASS for exact RR03-B2 corrected source and saved 114-method qualification. Preserved g0 FATAL, supplied-log census trust and engineering-only ceiling.",
+    "validation": [
+      "Read-only source and raw receipt authentication: 114 methods, 57 distinct response/checkpoint identities, 58 clean two-census groups. No rerun or source edits. Review d471409b5df127dc536bfbc572909c436200ff2c520abc83799210fa75455a21; report c1a0fd61faf1d6d58539e54d7d75835993e5853879f6ce39949133dd7b209086."
+    ]
+  },
+  "schema_version": 1
+}
