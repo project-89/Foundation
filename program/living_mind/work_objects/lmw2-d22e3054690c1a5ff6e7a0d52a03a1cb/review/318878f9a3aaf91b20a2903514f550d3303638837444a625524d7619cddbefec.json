@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_CANDIDATE_RUN",
+      "description": "Nine donor postimages and focused receipt authenticated; actual18+16+42fixtures passed once, no reviewer execution.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTROLLER_MISSION_COMPOSITION",
+      "description": "Actual sampled primitive rounds, charged knownness, persistent mission history, rollback and complete transition records inspected.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "KNOWNNESS_POLICY_COST",
+      "description": "Seen means observed, not successful storage/confidence; bitset and transient costs plus sample-driven policy errors limit claims.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "REPLAY_INPUT_BOUNDARY",
+      "description": "Same-implementation replay trusts initial Engine/Mission census and omits interleaved external-event schedules; no OS/process certificate.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "UNCOMPILED_NARROW_FORMAL",
+      "description": "16theorem candidates uncompiled; no seen-bit/codec/Python/sampler refinement, generalized capacity or probability law.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "LANGUAGE_SUCCESSOR_GAP",
+      "description": "Semantic interface, strong controls, historical-value codec and real restart/model pilot remain prospective, not engineering credit.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B1_CONTROLLER_WORLD_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T012106Z-codex-retention-builder-v1-4-a536a97f"
+  },
+  "object_sha256": "318878f9a3aaf91b20a2903514f550d3303638837444a625524d7619cddbefec",
+  "object_type": "review",
+  "prepublication_commit": "bf4af34458138c2129780e12ddb3fbaaadd61296",
+  "prepublication_tree": "c35e39b976a415b87854f3b8759673329202aeea",
+  "punches": [
+    {
+      "description": "Seen means observed, not successful storage/confidence; bitset and transient costs plus sample-driven policy errors limit claims.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "punch_id": "KNOWNNESS_POLICY_COST",
+      "severity": "P2"
+    },
+    {
+      "description": "Same-implementation replay trusts initial Engine/Mission census and omits interleaved external-event schedules; no OS/process certificate.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "punch_id": "REPLAY_INPUT_BOUNDARY",
+      "severity": "P2"
+    },
+    {
+      "description": "16theorem candidates uncompiled; no seen-bit/codec/Python/sampler refinement, generalized capacity or probability law.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "punch_id": "UNCOMPILED_NARROW_FORMAL",
+      "severity": "P2"
+    },
+    {
+      "description": "Semantic interface, strong controls, historical-value codec and real restart/model pilot remain prospective, not engineering credit.",
+      "evidence_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+      "punch_id": "LANGUAGE_SUCCESSOR_GAP",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 9019,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d22e3054690c1a5ff6e7a0d52a03a1cb/RR03_B1_SOFTWARE_REVIEW_2026-09-15.md",
+    "sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "475f722810b83fa50a511b7ebe66fc434443a8e1a4766baae5b4c4a6f8ff2162",
+    "role": "software_reviewer",
+    "session_id": "20260915T012325Z-fresh-lm-core-software-referee-d69dc314"
+  },
+  "schema_version": 2,
+  "target_sha256": "067a525f6ccddee0a37c0d5cdebc2c1c90710e13c29c49390e87667245f3a710",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-d22e3054690c1a5ff6e7a0d52a03a1cb",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "24265e8ebe69fc576f0312766b3022d51f6b06f54d0da5352b43d24e9adfcfa1"
+}
