@@ -1,0 +1,121 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "65b35c1898dfc9a2e0b5e86b624f4f84115556c588365b671d3cff9bd05342ea",
+    "role": "author",
+    "session_id": "20260915T022315Z-codex-retention-sensitivity-v12-author-174cd854"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-b1-resource-amended-formal-recheck",
+      "max_rung": 0,
+      "statement": "Fresh explicit user direction: \"Oh yeah we can go higher than 4GB. And do what you need to do.\" One resource-amended formal recheck, not an automatic retry or Work-ID budget reset. Exact unchanged original BankController.lean SHA256c93576d21cad431040be454301bafc4b8b8fb0d6b74cca8ce65de4bcf01867c3, frozen16 theorem statements/proof bytes/imports/axiom census. Preserve failed original Worklmw2-d4952732c742b35dd846fe6db4cd78b5 Spec1110434546dc4d6df50a00edada9ec9e8d7038d061baa51bb3b820037a31d0f4 Candidatef23785d606373d9e8d95e8b94e6ceb42c10380fe04b1dd838efea0422d8c6f48 SOFTWARE FATAL2cd57ca2f0b5f5bbbcf46870eedefaefc1b6d4bc89e9b22ffc6fd27738a8100e BLOCKED/deny Decision698a091c038c555c1b0714a6413846e536623261c074044f8aa656a3bfc425b7 and raw run20260915T013754Z-b4cd78b5-check-rr03-b1-guarded-ba-a707dc45 unchanged. These are read-bound failed history, not an accepted dependency or revoked result. Accepted B1 engineering7b0be0adc2fb042f511eea95a4bd34ab2b19283a950e4853eb9273250a586e08 remains the sole positive prerequisite. Host snapshot64GiB RAM,78%reported memoryfree,28GiBfree disk motivates but does not guarantee the resource choice. Lean16384MiB/one thread; explicit process-local supervisorRSS constant changes6to24GiB after asserting exact inherited limits and is restored in finally; no helper file changes. Same870second shared restore/preflight/oneownedLean budget,900outer,20GiBdiskfloor,16MiBperstream, unchanged77file retrospective supplement/COW/no-build EAK preflight and cooperative complete-census cleanup. No dependency rebuild/network/physical-copy fallback/canonicalcache write; preserve original compiler-provenance/EAK discrepancy limits. Exact command adds -DElab.async=false for serial elaboration and -DstderrAsMessages=false for immediate diagnosticstderr. Exact stdin SHA256e10a35104b83d004094df01e5a1aaef18adf9a2d207f6a3fe6903570ae820c19 inserts29 constant flushed #eval stderr markers before top-level declarations only. Runtime verifies marker inventory, exact inverse-transform equality to original bytes and exact input digest; source_check enforces unchanged16theorem/axiom census. Statements/proof scripts/definitions/imports/source options and original #print axioms lines remain byte-identical after removing markers. These command-boundary observations and changed elaboration scheduling are diagnostics, not proof success or an isolated memory-only causal experiment. Marker may precede a failure without identifying a particular tactic; complete16 unique allowed actual axiom outputs and exit0 still mandatory, allowlist only propext/Classical.choice/Quot.sound. No added mathematical axiom, sorry, partial pass, proof edits, fullCI, registry/NodeMeta/umbrella/Foundation mutation. Original and effective budgets/accounting must be distinguished; old hardcoded4GiB main is not called. Independent SOFTWARE/formal review and distinct terminal Decision required before exact receipt/custody integration or kernel-check reporting. One actual resource-amended command only; no automatic retry, parameter search or chained probes. If failure localizes a concrete proof defect, one separately and explicitly adjudicated proof-script correction/recheck may be proposed under the user's current repair authorization; this Work grants no such further run or time-budget reset. Architecture unassigned and no capability credit. Formal object only covers pointwise bounds/locality/one-hot guarded write/disabled identity/iteration and declared2/8/8/0permission, fixed-state fixed-output identical-cue obstruction. No fullPythoncontroller/seenbit/codec/SHAmap/sampledread/cost/mission refinement, stochasticmargin/capacity/performance, oscillatoradvantage, physicaldevice/real-time/universal/infinitelearning claim. No B2/model/pilot/science or hypothesis/architecture/rung/registry promotion; all priorSH06/RR01/RR02/A/B1 limits and ties remain."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-focused-formal",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "7b0be0adc2fb042f511eea95a4bd34ab2b19283a950e4853eb9273250a586e08",
+      "work_id": "lmw2-d22e3054690c1a5ff6e7a0d52a03a1cb",
+      "work_spec_sha256": "24265e8ebe69fc576f0312766b3022d51f6b06f54d0da5352b43d24e9adfcfa1"
+    }
+  ],
+  "display_id": "RR03_B1_FORMAL_RESOURCE_V2",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import hashlib,json,re,signal,sys,time\nfrom pathlib import Path\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\npins=json.loads(sys.argv[1])\nfor name,expected in pins.items():\n if hashlib.sha256((root/name).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+name)\nfrom experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.formal_check import source_check,parse_axioms\nfrom experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1.cache import LAKE,LEAN,PREFLIGHT,restore_supplement\nfrom experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1 import process_control as pc\npath='experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean'\nraw=(root/path).read_bytes()\nsource=raw.decode('utf-8')\nif source_check(source)!=raw: raise RuntimeError('source encoding')\nnames=re.findall(r'^(?:abbrev|def|theorem|structure|inductive) ([A-Za-z_][A-Za-z_0-9]*)',source,re.M)\nif names!=json.loads(sys.argv[2]): raise RuntimeError('declaration census')\ndef marker(name):\n return '#eval do\\n  let s ← IO.getStderr\\n  s.putStrLn \"RR03_B1_V2_BEGIN '+name+'\"\\n  s.flush\\n\\n'\naudit=re.sub(r'^(?=(?:abbrev|def|theorem|structure|inductive) ([A-Za-z_][A-Za-z_0-9]*))',lambda m:marker(m[1]),source,flags=re.M)\ninverse=audit\nfor name in names:\n block=marker(name)\n if inverse.count(block)!=1: raise RuntimeError('marker census')\n inverse=inverse.replace(block,'',1)\nif inverse!=source or hashlib.sha256(audit.encode()).hexdigest()!=sys.argv[3]: raise RuntimeError('input transformation')\nsource_check(audit)\nif (pc.RSS_BYTES,pc.FREE_BYTES,pc.STREAM_BYTES)!=(6*1024**3,20*1024**3,16*1024**2): raise RuntimeError('inherited limits')\nold_rss=pc.RSS_BYTES\npc.RSS_BYTES=24*1024**3\nbudget=pc.Budget(seconds=870)\ncomplete=False\nerror=None\ndef interrupted(signum,_frame):\n raise InterruptedError('interrupted; no retry')\nprevious={sig:signal.signal(sig,interrupted) for sig in (signal.SIGINT,signal.SIGTERM)}\ntry:\n print(json.dumps({'rr03_b1_v2_input':{'source_sha256':pins[path],'stdin_sha256':sys.argv[3],'declaration_markers':names,'lean_memory_mib':16384,'rss_ceiling_bytes':pc.RSS_BYTES,'elab_async':False,'stderr_as_messages':False}},sort_keys=True),flush=True)\n budget.phase='authenticated_cache_restore'\n budget.check()\n restore_supplement(root,budget)\n budget.phase='no_build_dependency_preflight'\n pc.run_bounded(PREFLIGHT,budget)\n budget.phase='owned_lean_audit'\n out=pc.run_bounded([LAKE,'env',LEAN,'--memory=16384','--threads=1','-DElab.async=false','-DstderrAsMessages=false','--stdin'],budget,audit.encode())\n results=parse_axioms(out)\n budget.check()\n complete=True\nexcept BaseException as exc:\n error=repr(exc)\n raise\nfinally:\n for sig,handler in previous.items(): signal.signal(sig,handler)\n pc.RSS_BYTES=old_rss\n print(json.dumps({'rr03_b1_v2_accounting':{'completed':complete,'error':error,'phase':budget.phase,'elapsed_seconds':time.monotonic()-budget.started,'peak_observed_rss_bytes':budget.peak_observed_rss,'stream_bytes':budget.stream_bytes,'seconds_limit':870,'lean_memory_mib':16384,'lean_threads':1,'rss_ceiling_bytes':24*1024**3,'measurement':'sampled cooperative checker/group; not OS containment'}},sort_keys=True),flush=True)\nprint(json.dumps({'source_sha256':pins[path],'stdin_sha256':sys.argv[3],'owned_axioms':results,'registry_promotion':False},sort_keys=True),flush=True)\n",
+        "{\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean\":\"c93576d21cad431040be454301bafc4b8b8fb0d6b74cca8ce65de4bcf01867c3\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py\":\"b0e260b70846503c89746ca9f1152e0248de3e7d5c620091b94fde799a3ffe77\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/CONTRACT.md\":\"78caf48e68ea3c4b07a8696846ba066ff3d0fa87d1ce3c07f62239a2b2bde956\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/FORMAL_QUALIFICATION.md\":\"b0be67cc7dbf86e96629c033b416a4a58bf635da01664c43be443b31e5e1a4ef\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py\":\"8b08cd11bfcb283632060c28f487e81b7c0a8f156ca763e87066ab04d2c72875\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json\":\"629efc867749c0271e9df75fe8487be82f947b310a9c0677ad24ecd2a597b256\",\"experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py\":\"9c8775bdcabec41200b74699074ff9420e213d43449ec15f591efbac5cdfbb93\",\"experiments/lm_core/run_exact_python.sh\":\"1be600491a5b4e6fa5382bfea4cff5f0d120313739d7f72be0ac397e17746de6\",\"lean-toolchain\":\"33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8\",\"lakefile.toml\":\"ff6573c055fa8a05797f7026cc829ce9c8fd22b57d3cd315bd7c3c6d5eb88b22\",\"lake-manifest.json\":\"3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e\",\"AXIOM_ALLOWLIST.txt\":\"40c1d234aac99f6bb05ae5ff60a03fe10f06c1c406e38d3840b1361dd5f00cbd\",\"ci/lean_cache.py\":\"270ea8e61c479eaaaa2bf8df85a14772e8757f7086321ad7b7871ddb32b2c5d8\",\"researchctl\":\"108401c338784679f26f0de0b02230584178bce0af36a5a38437d962a210bf6b\",\"foundationctl\":\"67bc0da24610ac7a498f7350c45a46c9529eedd653b2bfc66eb19511862c7233\",\"experiments/lm_core/command_center/research_runtime.py\":\"5b34df495e2ee6dbe10f761ef6b05806623d96b152f5527cf7175787af2d39c4\",\"experiments/lm_core/research_manifests/lmw2-d4952732c742b35dd846fe6db4cd78b5.json\":\"d4952732c742b35dd846fe6db4cd78b50e50e486790d29b83a6d2dad1356680e\",\"program/living_mind/work_objects/lmw2-d4952732c742b35dd846fe6db4cd78b5/decision/698a091c038c555c1b0714a6413846e536623261c074044f8aa656a3bfc425b7.json\":\"6c6f219348a1adb5e90f7c88f7a99114dae2f16d99662e5a02eaf9f6486f6275\"}",
+        "[\"Bank\",\"Cue\",\"Bounded\",\"localState\",\"local_initial\",\"oriented\",\"proposal\",\"proposal_bounded\",\"zero_support_locality\",\"disjoint_active_coordinates\",\"oneHot\",\"one_hot_positive_refinement\",\"step\",\"disabled_identity\",\"step_bounded\",\"Input\",\"run\",\"run_bounded\",\"disabled_run_identity\",\"Mode\",\"permission\",\"rounds\",\"unseen_acquires\",\"abstention_reacquires\",\"agreement_holds\",\"disagreement_revises\",\"proposal_round_bound\",\"agreement_zero_proposals\",\"identical_cue_opposite_label_obstruction\"]",
+        "e10a35104b83d004094df01e5a1aaef18adf9a2d207f6a3fe6903570ae820c19"
+      ],
+      "command_id": "CHECK_RR03_B1_FORMAL_RESOURCE_V2",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "8f2d85e66907eb5ed2a7c2c20812ee3ea6ebf01155e0dd2e5056004682419d80",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "d9ad3dbac9d32383167c401ae0c8d60c910fbb6c",
+  "prepublication_tree": "476512073d23f4a3c9144ee5c22ed0091591cea2",
+  "question": {
+    "protocol_evidence_id": "RR03_B1_FORMAL_RESOURCE_V2",
+    "question_key": "FORMAL:RR03:B1:GUARDED_BANK:RESOURCE_V2",
+    "statement": "Can the same16 B1 theorem candidates complete with16GiB Lean memory and serial elaboration, with flushed declaration-boundary diagnostics and unchanged all-axiom acceptance?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_runtime.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-65b35c1898dfc9a2e0b5e86b624f4f84",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-d4952732c742b35dd846fe6db4cd78b5",
+      "experiments/lm_core/research_manifests/lmw2-65b35c1898dfc9a2e0b5e86b624f4f84.json",
+      "experiments/lm_core/research_manifests/lmw2-d4952732c742b35dd846fe6db4cd78b5.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1",
+      "foundationctl",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-d4952732c742b35dd846fe6db4cd78b5",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-65b35c1898dfc9a2e0b5e86b624f4f84",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean"
+    ]
+  },
+  "work_id": "lmw2-65b35c1898dfc9a2e0b5e86b624f4f84"
+}
