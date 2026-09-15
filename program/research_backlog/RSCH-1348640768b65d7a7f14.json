@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "1348640768b65d7a7f1479b7f8d779d9c2731f28a148214fa203a9ae1f2543f3",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043"
+    }
+  ],
+  "priority": "P1",
+  "proposal_id": "RSCH-1348640768b65d7a7f14",
+  "risks": [
+    "Gold semantic adapters, retained contexts or uncharged auxiliary state can carry the apparent learning.",
+    "Noisy cue selection or budget choices can handicap controls; freeze and report all arms and grid cells.",
+    "Shared coordinate writes can saturate or destroy old knowledge; these outcomes must remain visible.",
+    "The two-coordinate accepted learner is not already a multi-association continual learner."
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "continual_learning",
+  "submitted_at": "2026-09-14T23:57:45.722722Z",
+  "submitted_by": {
+    "actor": "codex-sol",
+    "commit": "f4f30872c70c0b9b7b4344afe4be6ad25b1758b9",
+    "provider": "openai",
+    "tree": "5a2668bf59788c253dfefb7c8136954c3ee9e9b1"
+  },
+  "success_criteria": [
+    "Bounded overlapping representations face selective revision and protected-fact retention under actual competing writes.",
+    "Held-out language interpretation and matched-history memory interventions have separate frozen contrasts.",
+    "One-hot primitive refinement and conditional interference/read-margin obligations are explicit before scientific use.",
+    "Strong update-aware storage, retrieval, recurrence and attention may win at transparent resource and selection budgets."
+  ],
+  "suggested_read_paths": [
+    "docs/intake/SUBSTRATE_HYBRID_LEARNING_2026-09-06/README.md",
+    "experiments/lm_core/substrate_hybrid/reliable_readout_v1",
+    "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/PLAN.md",
+    "experiments/lm_core/substrate_hybrid/sh06/runtime.py"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_language_memory_v1"
+  ],
+  "summary": "User-directed successor to the accepted finite RR02 V2 result: distinguish frozen-transformer language interpretation, persistent external adaptation and comparative memory performance in a changing-world dispatch task. Serial stages: A bounded overlapping-memory/world/ruler engineering foundation; B formal refinement, full memory controls and disjoint language/resource pilot; C separately frozen end-to-end scientific study. Keep original SH/Phase labels, RR02 evidence and all adverse/tied controls unchanged. Detailed scope is experiments/lm_core/substrate_hybrid/rr03_language_memory_v1/PLAN.md. Architecture unassigned; this intake grants no execution or credit.",
+  "title": "RR-03: Language-grounded continual memory under interference",
+  "work_kind": "architectural"
+}

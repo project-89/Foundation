@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-09-15T00:12:38.899910Z",
+  "branch": "codex/rr03-intake-v1",
+  "commit": "270cb681f860d8657c99e9c46959270a47c05aaf",
+  "content_sha256": "54057f9f9c1bcb1e2a2699aaa309a9ce542ce131cf1cc4b4fe54c572bffd0866",
+  "id": "20260915T001238Z-OPS-INTAKE-handoff-54057f9f9c1b",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Separate integrator may place this two-path inert intake closure after accepted RR03-A source; no Work/scientific/architecture credit."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T001202Z-foundation-intake-author-a676ec1a",
+    "status": "complete",
+    "summary": "Dedicated OPS-INTAKE custody placed exact previously native-generated RR03 record RSCH-1348640768b65d7a7f14 unchanged. Byte comparison to preserved source-branch intake-record.pending.json passes; unified intake check valid68. Original producer briefly wrote caller backlog outside the LM-CORE source lease, detected before commit there and moved unchanged into leased pending source. This guardian transport preserves actor/time/content identity and does not mint another proposal, grant execution or accept source/science. Serial A/B/C roadmap only, hypothesis unchanged, architecture unassigned.",
+    "validation": [
+      "cmp exact pending/native record bytes; researchctl intake check valid68; git diff --check"
+    ]
+  },
+  "schema_version": 1
+}
