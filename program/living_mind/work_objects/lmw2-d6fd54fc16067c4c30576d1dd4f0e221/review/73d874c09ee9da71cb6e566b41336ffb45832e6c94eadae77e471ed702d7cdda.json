@@ -1,0 +1,79 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_SAVED_EVIDENCE",
+      "description": "All12 donor source postimages and13Candidateinventory entries verified with complete rawstream hashes and saved35method outcome;76regressions not reached.",
+      "evidence_sha256": "e9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTION_CODEC",
+      "description": "Actual three strong-control subtest errors: pick target parcel violates inherited non-move empty-target ABI; deliver has analogous static mismatch.",
+      "evidence_sha256": "e9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FAILURE_CENSUS",
+      "description": "Zero-step failure loses denominator; unacknowledged terminal/final-slot feedback may pass completed-run replay. Needs explicit invocation status and acknowledgement.",
+      "evidence_sha256": "e9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SCOPE_LIMITS",
+      "description": "Finite planted machinery, paid exact indexes and symbolic planner are not model/science/full-runtime refinement or competitive-performance evidence.",
+      "evidence_sha256": "e9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B2_SEMANTIC_MEMORY_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260915T040708Z-codex-retention-builder-v1-4-2927352c"
+  },
+  "object_sha256": "73d874c09ee9da71cb6e566b41336ffb45832e6c94eadae77e471ed702d7cdda",
+  "object_type": "review",
+  "prepublication_commit": "e9719c6278600b071738edfd0b1c3650b423a63c",
+  "prepublication_tree": "bc2520c7178fe3091a34027dab7935f5764b7263",
+  "punches": [
+    {
+      "description": "Actual three strong-control subtest errors: pick target parcel violates inherited non-move empty-target ABI; deliver has analogous static mismatch.",
+      "evidence_sha256": "e9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab",
+      "punch_id": "ACTION_CODEC",
+      "severity": "P0"
+    },
+    {
+      "description": "Zero-step failure loses denominator; unacknowledged terminal/final-slot feedback may pass completed-run replay. Needs explicit invocation status and acknowledgement.",
+      "evidence_sha256": "e9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab",
+      "punch_id": "FAILURE_CENSUS",
+      "severity": "P0"
+    },
+    {
+      "description": "Finite planted machinery, paid exact indexes and symbolic planner are not model/science/full-runtime refinement or competitive-performance evidence.",
+      "evidence_sha256": "e9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab",
+      "punch_id": "SCOPE_LIMITS",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 6807,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-d6fd54fc16067c4c30576d1dd4f0e221/RR03_B2_SOFTWARE_FATAL_2026-09-15.md",
+    "sha256": "e9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e9967680dbe6317e2fe8244624e603501db3e1596970fbb60face0b5ecccefab",
+    "role": "software_reviewer",
+    "session_id": "20260915T040855Z-fresh-lm-core-software-referee-9fa19e02"
+  },
+  "schema_version": 2,
+  "target_sha256": "816bf3b17540a6d243ba6a6dab64018886804107d46155d6cbdfbd8c14834513",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-d6fd54fc16067c4c30576d1dd4f0e221",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "256a9bd99928327ce2bf597277c746b89ecf0ba4248d19e9a3e4bf0d2994de11"
+}
