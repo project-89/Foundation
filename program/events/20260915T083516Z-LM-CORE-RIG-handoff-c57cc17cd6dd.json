@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T08:35:16.445940Z",
+  "branch": "codex/register-c32ccf73-da53f92a",
+  "commit": "0a3d8ecf70c4a2067c461df9c09bb39176b089ba",
+  "content_sha256": "c57cc17cd6dd66cc0f7f7271675c21b1a53d748b7e3b31d05602f36ba2335ef7",
+  "id": "20260915T083516Z-LM-CORE-RIG-handoff-c57cc17cd6dd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-4431644b0ebfa741bf96f139c32ccf73"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T083505Z-codex-retention-sensitivity-v12-author-288d33ed",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR03_B3_RESIDUAL_PROOF_USER_EXCEPTION_V1 (lmw2-4431644b0ebfa741bf96f139c32ccf73).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
