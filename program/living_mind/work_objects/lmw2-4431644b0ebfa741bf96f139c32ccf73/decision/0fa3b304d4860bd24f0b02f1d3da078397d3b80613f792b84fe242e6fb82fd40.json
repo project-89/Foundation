@@ -1,0 +1,151 @@
+{
+  "causal_inputs": [
+    "01301bbc96a49cad033e07e19c78fe4058b7f26c137e0e9f24d0b2130bb5cf2a",
+    "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc",
+    "d4cf5b6e99a261d6e32fe625927fc3a6b781d81f3f08693203ac2359d5c5223b"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b3-actual-sampled-margin-formal",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation",
+          "ci/lean_cache.py",
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4431644b0ebfa741bf96f139c32ccf73",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-56052add1bcc178cd89abf10330c5882",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+          "experiments/lm_core/research_manifests/lmw2-4431644b0ebfa741bf96f139c32ccf73.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean",
+          "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CONTRACT.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CORRECTION.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/USER_AUTHORIZED_G2.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/USER_EXCEPTION_ROUTING.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/test_source.py",
+          "foundationctl",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-56052add1bcc178cd89abf10330c5882",
+          "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+          "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/candidate/a89e2225c7e27d796c2c9b41bd4a0e4021e238ed54c37c94f7194808ca162635.json",
+          "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/candidate/c3460688eb3935a175ad02e11d4975b9dd855fbe106e7fcfe6345323518fc89c.json",
+          "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/decision/abc0f60a88c51a9fe3142f4e436b94224c4244511d11af9c2c1f1ca76cc7790e.json",
+          "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/decision/ae21fe75154bff1685a99f5f7d461af4f867d037ea3e748fb8f6f35013a65640.json",
+          "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/review/31fdbf6df0db10275bfbf1cfd16c28ecee9eb01e3bce627f042ba92807df05c6.json",
+          "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/review/bf1e737c46403d0fff5b5b8b105a19c2a87ecd20ae107254a263cdc510019557.json",
+          "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/work_spec/17fd43276500b530fb4a34c3ffeba96a7d6365300c9785ed0731af41c53a5eba.json",
+          "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/work_spec/7d6e7567875253e918a1d871c5c641e90ebc5198bd94c7399787684d9cc7583d.json",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4431644b0ebfa741bf96f139c32ccf73"
+        ]
+      },
+      "statement": "Grant only the exact complete conditional B3 focused formal verification: unchanged21 B3 and16 B1 statements, actual37 unique allowed-axiom reports and exit0 under source d2645fc1fc5c4dae7048f90dae2b4660a29e4464f5e8c3635b3d5f374fda03f7/input21816e4df6e4f62e803c4f17fc562f1dd94deee76d062970ba31b468090ce32f. The bound report enumerates nine exact custody additions; separately leased integrator may verify clean main27804f0d77c7a1f5ce146ba5e3fb5d8cbbc0e58b and fast-forward the exact closed reviewed ancestry plus this report/Decision/closed handoff, then commit ordinary integrator handoff. No source changes or author extras. Initial margins/final sample-error and conditional law premises, same-tape not independent-resampling identity, absent fullPython/runtime/codec/PRG/concentration/capacity refinement, retrospective cache/EAK discrepancy and cooperative sampled-supervision limits remain. Both prior failures and blocked ae21fe75154bff1685a99f5f7d461af4f867d037ea3e748fb8f6f35013a65640 remain immutable historical evidence, not accepted dependency or superseded record. User exception was disclosed before proof edit and consumed exactly one additional invocation/review; no default newWork budget, correction or retry. B3 gate met only at conditional formal tier; B4 source qualification and separately registered pilot still require their own gates. No Foundation/registry/hypothesis/rung/architecture promotion, fullB, model/scientific launch, general/physical-oscillator/infinite-learning claim. See bound report for actual identities, independent checks, limitations and exact placement inventory."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "f0ddc924ad866818f5f4cf5631f866ead8d6597dd1bad91505bcace6d9be1828",
+    "role": "decision_maker",
+    "session_id": "20260915T084956Z-fresh-lm-core-evidence-adjudicator-6ed6952e"
+  },
+  "display_id": "RR03_B3_RESIDUAL_PROOF_USER_EXCEPTION_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260915T083505Z-codex-retention-sensitivity-v12-author-288d33ed",
+      "20260915T083829Z-codex-retention-builder-v1-4-584353f5",
+      "20260915T084125Z-fresh-lm-core-software-referee-8df2ba92"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "43a10d66c1ffe1773efead45ebdddb0d9ce5c288",
+  "integration_tree": "401e58041da4a9ab5643623d1fd2d8805a4a44da",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4431644b0ebfa741bf96f139c32ccf73",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-56052add1bcc178cd89abf10330c5882",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+      "experiments/lm_core/research_manifests/lmw2-4431644b0ebfa741bf96f139c32ccf73.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CONTRACT.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CORRECTION.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/USER_AUTHORIZED_G2.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/USER_EXCEPTION_ROUTING.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/test_source.py",
+      "foundationctl",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-56052add1bcc178cd89abf10330c5882",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/candidate/a89e2225c7e27d796c2c9b41bd4a0e4021e238ed54c37c94f7194808ca162635.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/candidate/c3460688eb3935a175ad02e11d4975b9dd855fbe106e7fcfe6345323518fc89c.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/decision/abc0f60a88c51a9fe3142f4e436b94224c4244511d11af9c2c1f1ca76cc7790e.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/decision/ae21fe75154bff1685a99f5f7d461af4f867d037ea3e748fb8f6f35013a65640.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/review/31fdbf6df0db10275bfbf1cfd16c28ecee9eb01e3bce627f042ba92807df05c6.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/review/bf1e737c46403d0fff5b5b8b105a19c2a87ecd20ae107254a263cdc510019557.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/work_spec/17fd43276500b530fb4a34c3ffeba96a7d6365300c9785ed0731af41c53a5eba.json",
+      "program/living_mind/work_objects/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/work_spec/7d6e7567875253e918a1d871c5c641e90ebc5198bd94c7399787684d9cc7583d.json",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4431644b0ebfa741bf96f139c32ccf73"
+    ]
+  },
+  "object_sha256": "0fa3b304d4860bd24f0b02f1d3da078397d3b80613f792b84fe242e6fb82fd40",
+  "object_type": "decision",
+  "prepublication_commit": "af7ac3a342e1d4f962144ac8bacb5e870fc4380b",
+  "prepublication_tree": "ca9aecc5ea3a41fa8e4d330cad23adb86e4dd996",
+  "report": {
+    "bytes": 7954,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4431644b0ebfa741bf96f139c32ccf73/RR03_B3_RESIDUAL_FORMAL_DECISION_2026-09-15.md",
+    "sha256": "f0ddc924ad866818f5f4cf5631f866ead8d6597dd1bad91505bcace6d9be1828"
+  },
+  "review_sha256s": [
+    "01301bbc96a49cad033e07e19c78fe4058b7f26c137e0e9f24d0b2130bb5cf2a"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-4431644b0ebfa741bf96f139c32ccf73",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "3abab9db6cf6f15e4f48207e5cb6675b0a662dbb5156279b810ed60373c655fc"
+}
