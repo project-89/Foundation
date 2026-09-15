@@ -1,0 +1,48 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import pathlib,sys,json\nsys.path.insert(0,str(pathlib.Path('.').resolve()))\nfrom experiments.lm_core.command_center.qualification_transaction import qualify\nresult=qualify(root=pathlib.Path('.'),base='7185431ba5201ff2b512025c54642e08d34841e6',donor='3b0b0cfaf352f8afdb72c0a032f39ef0d924dbb8',paths=[\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/CONTRACT.md\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/FORMAL_QUALIFICATION.md\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/README.md\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/controller.py\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/missions.py\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/test_controller.py\",\"experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/test_missions.py\"],tests=[\"experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.test_controller\",\"experiments.lm_core.substrate_hybrid.rr03_b1_controller_world_v1.test_missions\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_bank\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_storage\",\"experiments.lm_core.substrate_hybrid.rr03_language_memory_v1.test_world_metrics\"],cache_roots=['experiments/lm_core/substrate_hybrid'])\nprint(json.dumps(dict(result,credit=False,scientific_execution=False,model_loaded=False,lean_compiled=False,expected_fixture_methods=76,qualification_only=True),sort_keys=True))\n"
+  ],
+  "authority_commit": "e4dae54278e34b268e0990c6a4e90a3d7b77a753",
+  "authority_tree": "0c39c6f35078a69370864b1769f3f6e44121d683",
+  "command_id": "CHECK_RR03_B1_CONTROLLER_WORLD_SOURCE_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "4d1da8e87f33861b30beb98f196c1821da12ec56d9eb4fd11b21159d15f20ef3",
+    "role": "producer",
+    "session_id": "20260915T012106Z-codex-retention-builder-v1-4-a536a97f"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 570,
+    "sha256": "bc8dabf48c8c45da87d398880929c38ca55f683d3a58c9caee2ff5f87110b189"
+  },
+  "stdout": {
+    "bytes": 1575,
+    "sha256": "40045998829a114dd18254aa568c0d8bbda8c6f2b8ce131644281118c56c5be8"
+  },
+  "work_id": "lmw2-d22e3054690c1a5ff6e7a0d52a03a1cb",
+  "work_spec_sha256": "24265e8ebe69fc576f0312766b3022d51f6b06f54d0da5352b43d24e9adfcfa1"
+}
