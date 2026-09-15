@@ -86,7 +86,10 @@ def expression(raw, now, schema, depth=0):
             if value is not None and type(value) is not bool:
                 raise ValueError("negation requires Boolean/unknown")
             return {"lit": None if value is None else not value}
-        return {"not": inner}
+        # This compact grammar exposes location references only, never a
+        # predicate-valued reference. Reject before a learner subprocess rather
+        # than turning malformed language into a worker/infrastructure failure.
+        raise ValueError("negation requires a Boolean expression")
     if len(raw) == 3 and raw[0] == "ref":
         entity, at = raw[1:]
         if type(entity) is not str or entity not in schema.people + schema.items:
@@ -121,6 +124,8 @@ def compile_value(raw, now, schema):
                   "value": expression(value, now, schema)}
         if "lit" in result["value"]:
             schema.encode(key, result["value"]["lit"])
+        elif key.relation != "at":
+            raise ValueError("location reference cannot supply a predicate")
     elif raw[0] == "get" and len(raw) == 2:
         result = {"op": "query", "time": now,
                   "value": expression(raw[1], now, schema)}
