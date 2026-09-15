@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-15T05:03:13.903516Z",
+  "branch": "codex/rr03-b3-source-review-20260915",
+  "commit": "21fe7573b5e6ae89e6f11a17b54cc6cdffba2247",
+  "content_sha256": "5fbf8a935ec56ec29dc0d7c835fe34df4b1fd73acffb26e133f535f16e66e6a7",
+  "id": "20260915T050313Z-LM-CORE-RIG-handoff-5fbf8a935ec5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator may decide exact source/custody placement and separately registered formal readiness; no model or compiler launch from this review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260915T050105Z-fresh-lm-core-software-referee-fcfde5d4",
+    "status": "complete",
+    "summary": "Published RR03 B3 source-only PASS; exact five sources and eight saved static tests authenticated, all Lean candidates remain uncompiled.",
+    "validation": [
+      "Review8a3e192b05ae9313e45405815a5ecd207d31a9875b0845f33f897a38d6313b55 report56cf3bb3767f5cd8fc9b53289b4ca358617487a839c2aea62ab3ada1d5ddf6e9. Read-only hashes/source review; no rerun. Conditional margin/law, parser and full-runtime limits retained."
+    ]
+  },
+  "schema_version": 1
+}
