@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T08:53:35.853836Z",
+  "branch": "codex/rr03-b4-transformer-pilot-v1",
+  "commit": "09f7578b86cd2259c21ee43616890a2d69bda58a",
+  "content_sha256": "038ee8707222bb0649daffc2f256f0a45f17181affadcf43ed622dc5998dcb10",
+  "id": "20260915T085335Z-LM-CORE-RIG-handoff-038ee8707222",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve B4 branch; integrate accepted B3 result when distinct Decision closes, then finish source pinning/qualification and independent review before any pilot launch."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T083512Z-codex-retention-sensitivity-v12-author-45ecb908",
+    "status": "paused",
+    "summary": "B4 implementation and source-only tests committed on separate branch, UNTESTED/UNQUALIFIED. Frozen boundaries preceded memory runner; corpus124 inputs, eleven conditions, actual restart controls and bounded failure evidence.",
+    "validation": [
+      "Source authored and git diff check only; no unittest, model load, inference, sampler, learner or pilot execution. Requires source qualification/review then separate pilot registration after B3 accepted custody."
+    ]
+  },
+  "schema_version": 1
+}
