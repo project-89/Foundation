@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-15T07:51:25.927275Z",
+  "branch": "codex/rr03-b3-formal-correction-decision-v1",
+  "commit": "585052b9d50c76e90079df9779f258a9c82e9993",
+  "content_sha256": "3052574e4dad12d1a8780da1cf7f6639dec108dec3d34d16f5edd64c9ff90a9a",
+  "id": "20260915T075125Z-LM-CORE-RIG-handoff-3052574e4dad",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Exact9failure-custody FF onto unchanged cleanmain85b959e7e8a84191c10f60eeb85a3d7810f53ecc plus scoped integratorhandoff. Then separately leased preimplementation CORRECTION.md and exact three local proof-body repairs plus section end; preserve all21 statements/definitions/checker/B1. Place only UNCOMPILED proof+note+sameWorkg1Spec+ordinarycustody on cleanmain; one g1 outer<=783s, unchanged870checker nominal and16GiBLean24GiBsampledRSS20GiBdisk16MiBstreams. Sole final SOFTWARE recheck/Decision; no further retry/extraWork/B4/pilot grant."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260915T074741Z-fresh-lm-core-evidence-adjudicator-0bab6cbe",
+    "status": "complete",
+    "summary": "Published CORRECTED/deny Decisionabc0f60a88c51a9fe3142f4e436b94224c4244511d11af9c2c1f1ca76cc7790e for actual B3 formal failure.37reports include4sorryAx; source-only acceptance and all failures retained. No compiler/test/cache/model/source/main changes by adjudicator.",
+    "validation": [
+      "Canonical native/report identities;19source pins;actualrawstream hashes;37unique reports/four exactsorryAx and538573644775 errors verified. Native check PASS corrected withfatal_review:software preserved; clean git diff. Failure-only source unchanged."
+    ]
+  },
+  "schema_version": 1
+}
