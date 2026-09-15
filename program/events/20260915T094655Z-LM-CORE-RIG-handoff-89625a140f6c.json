@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T09:46:55.332977Z",
+  "branch": "codex/rr03-b4-source-accepted-integration",
+  "commit": "f2acadad142a079774eb7ed1fc57459c03320a08",
+  "content_sha256": "89625a140f6c9ff73df207c000bfc2df66295a31d7e1f9f54371288d8ddeb7fd",
+  "id": "20260915T094655Z-LM-CORE-RIG-handoff-89625a140f6c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fast-forward clean main, then separately freeze and register the one authorized B4 development pilot."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T093649Z-codex-sol-5d497878",
+    "status": "complete",
+    "summary": "Integrated the exact nine additive B4 generation-one accepted custody paths. Source was already on main; no source edits or pilot execution.",
+    "validation": [
+      "Read complete source-run streams, final independent review and Decision; exact nine-path incoming diff; git diff --check clean; Foundation tree unchanged."
+    ]
+  },
+  "schema_version": 1
+}
