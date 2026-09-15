@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T18:41:24.744750Z",
+  "branch": "codex/rr03-b7-protected-write-v1",
+  "commit": "23b97ac5b3e752c4ac8115e14f26b43d40853a81",
+  "content_sha256": "04ba119ff3bb563ef5d4bcbac80d6b6b3b404f330197e2ac4fcb5abefefe943d",
+  "id": "20260915T184124Z-LM-CORE-RIG-handoff-04ba119ff3bb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Place unqualified B7 source on clean main, register and execute bounded source gate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T182025Z-codex-retention-sensitivity-v12-author-d12b4e9a",
+    "status": "complete",
+    "summary": "B7 prospective source and exact source-only manifest prepared; dry-run admissible, no tests or compiler or performance executed.",
+    "validation": [
+      "151 source pins authenticated read-only; 43 fixture census; git diff whitespace check; native registration dry-run admissible."
+    ]
+  },
+  "schema_version": 1
+}
