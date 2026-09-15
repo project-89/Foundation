@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-15T08:07:15.505484Z",
+  "branch": "codex/rr03-b4-transformer-pilot-v1",
+  "commit": "0a45442e8e64b35524a8d0c1823025082dbe2a12",
+  "content_sha256": "4ace6943d6b231c462443a8f0a1886f82bf439b3e70179a23caf4af7856c55be",
+  "id": "20260915T080715Z-LM-CORE-RIG-handoff-4ace6943d6b2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Preserve partial B4 branch; complete B3 final failure review and distinct terminal Decision before requesting any new correction authority."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260915T075749Z-codex-retention-sensitivity-v12-author-870b9e14",
+    "status": "paused",
+    "summary": "Prospective B4 contract and partial language protocol committed on separate branch. Not tested, qualified, integrated, registered, or executed. B3 generation-one formal check failed; no pilot launch authority.",
+    "validation": [
+      "Source-only authoring; no model load, inference, sampler, compiler, or pilot run."
+    ]
+  },
+  "schema_version": 1
+}
