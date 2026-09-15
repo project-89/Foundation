@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-15T15:18:51.805551Z",
+  "branch": "codex/rr03-b5-toy-decision-20260915",
+  "commit": "ed34c1c1b992d20b16e6fe983b22f492d6af8190",
+  "content_sha256": "8d3be908025c275f1d41a1e354471cc85c32fcef7ae2f0460492a698ed4e1371",
+  "id": "20260915T151851Z-LM-CORE-RIG-handoff-8d3be908025c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Separately scoped integrator may verify clean unchanged main519d2804a623053a580359fc8460272d8cae0339 and FF only exact12additive result/custody paths through this closing event, plus ordinary integrator handoff. No source patch,tuning,retry,model comparison or follow-on execution grant."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260915T151611Z-fresh-lm-core-evidence-adjudicator-5d77ed5c",
+    "status": "complete",
+    "summary": "Published Decision49739c9bf7dc916599269655af301b76973ee2f052a5f621fc0e098ba88352e9: COMPLETE exact adverse B5 development evidence only. Bank14/36 versusKV36/36 andpaidNoWrite0/36; particular overlap degradation, immediate poor margins and sampling/history exceptions retained. No model/scientific/superiority or future-run credit.",
+    "validation": [
+      "Native object-check PASS/no blockers. Report/native object linear from closedReviewf30b6ed6. Read full bound review, authenticated4Candidate additions130pins/rawhashes240operation checkpoint/cost/answer aggregates using saved data only. No tests,sampling,tape regeneration,learner replay,model,compiler or source/main changes. All historical failures retained."
+    ]
+  },
+  "schema_version": 1
+}
