@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-15T07:52:36.291555Z",
+  "branch": "codex/rr03-b3-failure-integration-v1",
+  "commit": "b14805cc88d6103f4037fb295c0e690745da6df5",
+  "content_sha256": "29324241128b3eefb8bbe744041c5c70f721fcf0a1d608bb6a98857ce118acea",
+  "id": "20260915T075236Z-LM-CORE-RIG-handoff-29324241128b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Fast-forward exact closed failure custody, then authorized prospective proof-only correction and same-Work generation1 with one at-most783-second recheck."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260915T075228Z-codex-sol-c671395a",
+    "status": "complete",
+    "summary": "Integrate only nine RR03-B3 g0 failure-custody additions authorized by Decisionabc0f60a; no source or formal acceptance. Original compiler exit1 and FATAL preserved.",
+    "validation": [
+      "Read full independent Review and Decision; exact9 additions from clean85b959e7 to closedb14805cc, actual saved stdout/stderr/receipt hashes checked; no source changes."
+    ]
+  },
+  "schema_version": 1
+}
