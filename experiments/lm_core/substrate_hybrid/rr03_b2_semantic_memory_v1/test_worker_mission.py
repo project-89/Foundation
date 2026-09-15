@@ -114,7 +114,9 @@ class MissionTests(unittest.TestCase):
                 record = bridge.deliver("delivery", "parcel", "alice", 5)
                 self.assertTrue(record.complete)
                 self.assertEqual(record.score, {"planned_slots": 5, "reached_slots": 3,
-                    "valid_steps": 3, "unexecuted_slots": 2, "valid_fraction": 0.6, "complete": True})
+                    "valid_steps": 3, "unexecuted_slots": 2, "valid_fraction": 0.6, "complete": True,
+                    "protocol_status": "complete"})
+                self.assertEqual(record.feedback_ack, (True, True, True))
                 self.assertEqual([r.records[0].action.kind for r in record.steps], ["pick", "move", "deliver"])
                 self.assertEqual(bridge.engine.pose, B1.Pose(7, "green", None))
                 self.assertEqual(bridge.engine.value_at(W.Key("parcel", "at")), "green")
@@ -200,8 +202,95 @@ class MissionTests(unittest.TestCase):
         self.assertEqual(bridge.log[-1].score["reached_slots"], 1)
         self.assertEqual(bridge.log[-1].score["unexecuted_slots"], 2)
         self.assertFalse(bridge.log[-1].complete)
+        self.assertEqual(bridge.log[-1].protocol_status, "failed")
+        self.assertEqual(bridge.log[-1].failure_stage, "goal")
         with self.assertRaises(ValueError):
             replay(bridge.initial, tuple(bridge.log))
+
+    def test_planner_actions_match_inherited_abi_without_normalization(self):
+        memory = Memory(S.config("kv", fixture()))
+        memory.observe(S.Key("parcel", "at"), "blue", 1)
+        memory.observe(S.Key("alice", "at"), "blue", 2)
+        goal = {"op": "goal", "time": 2, "item": {"lit": "parcel"},
+                "recipient": {"lit": "alice"}, "position": "blue", "held": None}
+        for held, kind in ((None, "pick"), ("parcel", "deliver")):
+            goal["held"] = held
+            action = execute(memory, goal)["action"]
+            self.assertEqual(action, {"kind": kind, "target": ""})
+            self.assertEqual(W.Action(**action), W.Action(kind))
+
+    def test_first_goal_and_invalid_action_failure_keep_zero_step_census(self):
+        class Broken:
+            def __init__(self, malformed):
+                self.malformed = malformed
+
+            def call(self, command):
+                if self.malformed:
+                    return {"action": {"kind": "pick", "target": "parcel"}}
+                raise RuntimeError("planted first-goal worker failure")
+
+        for malformed in (False, True):
+            bridge = Bridge(engine(), Broken(malformed))
+            before = bridge.engine.pose
+            with self.assertRaises(ValueError if malformed else RuntimeError):
+                bridge.deliver("first_failure", "parcel", "alice", 4)
+            record = bridge.log[0]
+            self.assertEqual(record.score["planned_slots"], 4)
+            self.assertEqual(record.score["reached_slots"], 0)
+            self.assertEqual(record.score["unexecuted_slots"], 4)
+            self.assertEqual(record.score["valid_fraction"], 0)
+            self.assertFalse(record.complete)
+            self.assertEqual(record.protocol_status, "failed")
+            self.assertEqual(record.failure_stage, "action" if malformed else "goal")
+            self.assertEqual(bridge.engine.pose, before)
+            with self.assertRaises(ValueError):
+                replay(bridge.initial, tuple(bridge.log))
+            with self.assertRaises(ValueError):
+                bridge.deliver("first_failure", "parcel", "alice", 4)
+
+    def test_terminal_and_final_slot_feedback_failures_and_ack_tampering(self):
+        class FeedbackClient:
+            def __init__(self, fail_feedback):
+                self.fail_feedback = fail_feedback
+                self.goals = self.feedbacks = 0
+
+            def call(self, command):
+                if command["op"] == "goal":
+                    self.goals += 1
+                    return {"action": {"kind": "pick" if self.goals == 1 else "deliver", "target": ""}}
+                self.feedbacks += 1
+                if self.feedbacks == self.fail_feedback:
+                    raise RuntimeError("planted feedback worker failure")
+                return {"wrote": True, "unknown_destination": False}
+
+        initial = engine()
+        initial.ingest(W.Event(1, W.Key("parcel", "at"), "blue"))
+        initial.ingest(W.Event(2, W.Key("alice", "at"), "blue"))
+        for failed_feedback, slots, physical_complete in ((1, 1, False), (2, 2, True)):
+            bridge = Bridge(initial, FeedbackClient(failed_feedback))
+            with self.assertRaises(RuntimeError):
+                bridge.deliver("feedback_failure", "parcel", "alice", slots)
+            record = bridge.log[0]
+            self.assertEqual(len(record.steps), slots)
+            self.assertEqual(record.complete, physical_complete)
+            self.assertEqual(record.protocol_status, "failed")
+            self.assertEqual(record.failure_stage, "feedback")
+            self.assertIs(record.feedback_ack[-1], False)
+            self.assertEqual(bridge.engine.pose.clock, 2 + slots)
+            self.assertEqual(bridge.engine.pose.held, None if physical_complete else "parcel")
+            with self.assertRaises(ValueError):
+                replay(bridge.initial, tuple(bridge.log))
+        bridge = Bridge(initial, FeedbackClient(None))
+        good = bridge.deliver("feedback_ok", "parcel", "alice", 2)
+        self.assertTrue(good.complete)
+        self.assertEqual(good.protocol_status, "complete")
+        self.assertEqual(good.feedback_ack, (True, True))
+        self.assertEqual(replay(bridge.initial, (good,)).pose, bridge.engine.pose)
+        for bad in (replace(good, feedback_ack=(True, False)), replace(good, feedback_ack=(True,)),
+                    replace(good, feedback_ack=(True, 1)), replace(good, protocol_status="running"),
+                    replace(good, protocol_status="failed"), replace(good, failure_stage="feedback")):
+            with self.assertRaises(ValueError):
+                replay(bridge.initial, (bad,))
 
 
 if __name__ == "__main__":

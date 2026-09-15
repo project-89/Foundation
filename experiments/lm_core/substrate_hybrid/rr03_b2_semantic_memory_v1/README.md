@@ -4,6 +4,12 @@ This source implements the frozen [contract](CONTRACT.md). Acceptance belongs to
 the registered Work's Candidate, independent SOFTWARE Review and Decision, not
 this README or a test count. No model has been run by this engineering package.
 
+Generation 0 failed its action ABI and independent SOFTWARE review found
+incomplete failure accounting. Its evidence is immutable. The sole prospective
+generation-1 repair is specified in [CORRECTION.md](CORRECTION.md); no acceptance
+is implied by this source. All memory/sampling rules and original fixtures are
+retained, with three focused methods added (114 total including regressions).
+
 The worker accepts exactly a canonical base64 checkpoint and one typed command.
 The schema, arm configuration, clocks, keys, knownness, retained versions and
 learned values are all inside the charged checkpoint. `Client.call` creates and
@@ -38,13 +44,19 @@ Important implementation limits:
 - Missions count all planned slots; an attempted abstention advances evaluator
   time while an unexecuted tail does not. Unique step IDs bind each parent
   mission. Feedback is only sensed carried-item position, through a counted
-  write. A process-interrupted prefix is retained but rejected as completed
-  replay. Replay shares the evaluator implementation and trusts initial custody.
+  write. Invocation-start records retain even zero-step failures; protocol
+  running/failed/complete status and required feedback acknowledgements are
+  separate from physical delivery. A process-interrupted prefix, including
+  terminal or final-slot feedback failure, is rejected as completed replay.
+  Replay shares the evaluator implementation and trusts initial custody AND
+  the outer expected invocation census. It cannot authenticate a wholly omitted
+  invocation or forged self-consistent log/acknowledgement.
 
 The three `test_*.py` modules contain planted positives, negative controls,
 corruptions and genuine subprocess checks. Run them only under the separately
-registered exact-donor qualification, alongside all five accepted A/B1 test
-modules, once. They establish engineering behavior only, not retention rates,
+authorized same-Work generation-1 exact-donor qualification (at most 863 seconds),
+alongside all five accepted A/B1 test modules, once. No generation-0 retry or
+additional repair is authorized. They establish engineering behavior only, not retention rates,
 transformer necessity, comparative memory advantage or infinite learning.
 
 Still separate: sampled overlap/displacement and conditional margin formal

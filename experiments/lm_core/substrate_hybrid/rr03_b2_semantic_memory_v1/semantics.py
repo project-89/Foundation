@@ -124,7 +124,7 @@ class Resolver:
             return abstain
         if position == destination:
             return {"kind": "deliver" if carrying else "pick",
-                    "target": recipient if carrying else item}
+                    "target": ""}
         # Per-call memoization contains only own reads and vanishes on return.
         restrictions = {}
         queue, visited = [(position, ())], {position}

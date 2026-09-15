@@ -22,6 +22,9 @@ class MissionRecord:
     slots: int
     steps: tuple[B1.Outcome, ...]
     feedback: tuple[dict | None, ...]
+    feedback_ack: tuple[bool, ...]
+    protocol_status: str
+    failure_stage: str | None
 
     @property
     def complete(self):
@@ -32,7 +35,8 @@ class MissionRecord:
         valid = sum(out.valid_steps for out in self.steps)
         return {"planned_slots": self.slots, "reached_slots": len(self.steps),
                 "valid_steps": valid, "unexecuted_slots": self.slots - len(self.steps),
-                "valid_fraction": valid / self.slots, "complete": self.complete}
+                "valid_fraction": valid / self.slots, "complete": self.complete,
+                "protocol_status": self.protocol_status}
 
 
 def body_feedback(row, item):
@@ -86,34 +90,56 @@ class Bridge:
         if identity in self.used:
             raise ValueError("consumed parent mission")
         self.used.add(identity)
-        steps, feedback = [], []
-        for slot in range(slots):
-            pose = self.engine.pose
-            command = {"op": "goal", "time": pose.clock, "item": {"lit": item},
-                       "recipient": {"lit": recipient}, "position": pose.position, "held": pose.held}
-            result = self.client.call(command)
-            S.fields(result, ("action",))
-            S.fields(result["action"], ("kind", "target"))
-            action = W.Action(**result["action"])
-            outcome = self.engine.run(one_slot(identity, item, recipient, slot, action))
-            steps.append(outcome)
-            sensed = body_feedback(outcome.records[0], item)
-            feedback.append(sensed)
-            # Save the reached prefix before any possible feedback/next-process failure.
-            record = MissionRecord(identity, item, recipient, slots, tuple(steps), tuple(deepcopy(feedback)))
-            if slot == 0:
-                self.log.append(record)
-            else:
-                self.log[-1] = record
-            if sensed is not None:
-                self.client.call(sensed)
-            if outcome.complete or not outcome.records[0].valid:
-                break
-        return self.log[-1]
+        steps, feedback, acknowledgements = [], [], []
+        log_index = len(self.log)
+        self.log.append(MissionRecord(identity, item, recipient, slots, (), (), (), "running", None))
+
+        def save(status="running", failure_stage=None):
+            record = MissionRecord(identity, item, recipient, slots, tuple(steps),
+                tuple(deepcopy(feedback)), tuple(acknowledgements), status, failure_stage)
+            self.log[log_index] = record
+            return record
+
+        stage = "goal"
+        try:
+            for slot in range(slots):
+                stage = "goal"
+                pose = self.engine.pose
+                command = {"op": "goal", "time": pose.clock, "item": {"lit": item},
+                           "recipient": {"lit": recipient}, "position": pose.position, "held": pose.held}
+                result = self.client.call(command)
+                stage = "action"
+                S.fields(result, ("action",))
+                S.fields(result["action"], ("kind", "target"))
+                action = W.Action(**result["action"])
+                outcome = self.engine.run(one_slot(identity, item, recipient, slot, action))
+                steps.append(outcome)
+                sensed = body_feedback(outcome.records[0], item)
+                feedback.append(sensed)
+                acknowledgements.append(sensed is None)
+                save()  # executed world action survives even if required feedback fails
+                if sensed is not None:
+                    stage = "feedback"
+                    reply = self.client.call(sensed)
+                    S.fields(reply, ("wrote", "unknown_destination"))
+                    if type(reply["wrote"]) is not bool or reply["unknown_destination"] is not False:
+                        raise ValueError("invalid sensed-feedback acknowledgement")
+                    acknowledgements[-1] = True
+                    save()
+                if outcome.complete or not outcome.records[0].valid:
+                    break
+        except BaseException:
+            save("failed", stage)
+            raise
+        return save("complete")
 
 
 def replay(initial, log):
-    """Same-engine replay, not proof of truth custody or worker interpretation."""
+    """Same-engine replay under trusted initial state AND outer invocation census.
+
+    A self-supplied log cannot authenticate an entirely omitted invocation or
+    forged self-consistent acknowledgements. No worker is re-executed here.
+    """
     if type(initial) is not B1.Engine or type(log) is not tuple:
         raise ValueError("typed immutable replay census")
     engine = deepcopy(initial)
@@ -131,6 +157,10 @@ def replay(initial, log):
         if (entry.identity in used or type(entry.steps) is not tuple or type(entry.feedback) is not tuple
                 or not 1 <= len(entry.steps) <= entry.slots or len(entry.steps) != len(entry.feedback)):
             raise ValueError("replay mission census")
+        if (entry.protocol_status != "complete" or entry.failure_stage is not None
+                or type(entry.feedback_ack) is not tuple or len(entry.feedback_ack) != len(entry.steps)
+                or any(ack is not True for ack in entry.feedback_ack)):
+            raise ValueError("failed/pending mission operation or feedback")
         used.add(entry.identity)
         terminal = False
         for slot, (claimed, sensed) in enumerate(zip(entry.steps, entry.feedback, strict=True)):
