@@ -1,0 +1,129 @@
+{
+  "causal_inputs": [
+    "31fdbf6df0db10275bfbf1cfd16c28ecee9eb01e3bce627f042ba92807df05c6",
+    "7d6e7567875253e918a1d871c5c641e90ebc5198bd94c7399787684d9cc7583d",
+    "a89e2225c7e27d796c2c9b41bd4a0e4021e238ed54c37c94f7194808ca162635"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b3-actual-sampled-margin-formal",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation",
+          "ci/lean_cache.py",
+          "experiments/lm_core/command_center/qualification_transaction.py",
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-56052add1bcc178cd89abf10330c5882",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+          "experiments/lm_core/research_manifests/lmw2-f23ff5e694c6c2b613702af2fe65d3a6.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json",
+          "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean",
+          "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CONTRACT.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CORRECTION.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/README.md",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/formal_check.py",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/test_source.py",
+          "foundationctl",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/living_mind/work_objects/lmw2-56052add1bcc178cd89abf10330c5882",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+          "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean"
+        ]
+      },
+      "statement": "Deny generation-1 full formal acceptance. Actual37 requested reports include forbidden sorryAx in same_tape_cutoff_identity; two unsolved goals, child exit1 and completedfalse fail the gate.36 clean reports/cache/preflight/cleanup success are preserved subsets, not partial acceptance or mathematical falsehood. Both failed generations and prior source-only acceptance remain at their actual tiers. The sole correction/recheck is exhausted; no new proof repair/compiler/test/probe/cache/model run, retry/resource increase/newWork reset or B4/pilot/scientific/registry/rung/fullB grant. Only exact9 additive failure-custody report/receipt/native/handoff paths in the bound report may FF the exact closed descendant onto verified cleanmain45611ef0548569973f00cbdceb33bd2148afc8ca plus ordinary scoped integrator handoff. No source changes, unrelated branch deltas, cherry-pick or history rewrite. Null accepted integration and empty correction/supersession edges. Future substantive repair/attempt needs fresh explicit user authority and prospective scope; this record grants none. Full report limitations and inventory are binding."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "40bf9b8684e3526b75ddb8ae601d2fc44f145b55b0bcb8d0457c5a9e9bc49516",
+    "role": "decision_maker",
+    "session_id": "20260915T081156Z-fresh-lm-core-evidence-adjudicator-77c00296"
+  },
+  "display_id": "RR03_B3_READ_MARGIN_FORMAL_V1",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260915T075324Z-codex-retention-sensitivity-v12-author-d8b84ce8",
+      "20260915T075911Z-codex-retention-builder-v1-4-76cec6f8",
+      "20260915T080755Z-fresh-lm-core-software-referee-fc09a59a"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/qualification_transaction.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-56052add1bcc178cd89abf10330c5882",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+      "experiments/lm_core/research_manifests/lmw2-f23ff5e694c6c2b613702af2fe65d3a6.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache.py",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/cache_manifest.json",
+      "experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/BankController.lean",
+      "experiments/lm_core/substrate_hybrid/rr03_b1_controller_world_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CONTRACT.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/CORRECTION.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/README.md",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/formal_check.py",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/test_source.py",
+      "foundationctl",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/living_mind/work_objects/lmw2-56052add1bcc178cd89abf10330c5882",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+      "experiments/lm_core/substrate_hybrid/rr03_b3_read_margin_v1/ReadMargin.lean"
+    ]
+  },
+  "object_sha256": "ae21fe75154bff1685a99f5f7d461af4f867d037ea3e748fb8f6f35013a65640",
+  "object_type": "decision",
+  "prepublication_commit": "45735b137b1bb19083cc4588cee82caae371e813",
+  "prepublication_tree": "0a978d3273790d9da68e6b753a3bed5516480dde",
+  "report": {
+    "bytes": 7152,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-f23ff5e694c6c2b613702af2fe65d3a6/RR03_B3_FORMAL_G1_BLOCKED_DECISION_2026-09-15.md",
+    "sha256": "40bf9b8684e3526b75ddb8ae601d2fc44f145b55b0bcb8d0457c5a9e9bc49516"
+  },
+  "review_sha256s": [
+    "31fdbf6df0db10275bfbf1cfd16c28ecee9eb01e3bce627f042ba92807df05c6"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-f23ff5e694c6c2b613702af2fe65d3a6",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "7d6e7567875253e918a1d871c5c641e90ebc5198bd94c7399787684d9cc7583d"
+}
