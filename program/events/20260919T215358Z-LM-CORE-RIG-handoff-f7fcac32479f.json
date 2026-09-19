@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-19T21:53:58.010356Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "28ad3d763735b115995451fd0cd25761a2272baf",
+  "content_sha256": "f7fcac32479fd4c324b77877ff504cd4ac1b1d47bf6230e1d177d335382a6ef7",
+  "id": "20260919T215358Z-LM-CORE-RIG-handoff-f7fcac32479f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator reviews original finite-diagnostic Review0a481efb and explicit custody deviation; original session remains expired without handoff."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260919T215310Z-fresh-lm-core-software-referee-bb660070",
+    "status": "complete",
+    "summary": "Forward B8 disclosure custody complete only. Original review lease expired without handoff; native Review and report unchanged, no retroactive authorization.",
+    "validation": [
+      "Documented precedent read; old lease native renewal21:52:15.382964Z expiry21:52:51Z observed expired21:53:09.908306Z; clean successor at e23b7c55 with proper two scopes. No new Review or experiment."
+    ]
+  },
+  "schema_version": 1
+}
