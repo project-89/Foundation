@@ -1,0 +1,97 @@
+{
+  "causal_inputs": [
+    "0a481efbfdaa77e24fff811a4776509029574eb726e6ddde1ecbbc8544f48eca",
+    "2084b8609006e49715108f73a0ce7f9e6d35d894d2306e203226ff8cf831a2b7",
+    "53046163e11448f08bdf54ea7c24b1de0edc5a316734d71d6e769cd9ae267fa8"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b8-constructive-response-probe",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "ci/lean_cache.py",
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-78b80c191c3a4511265e5e1421ec6743",
+          "experiments/lm_core/research_manifests/lmw2-78b80c191c3a4511265e5e1421ec6743.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-78b80c191c3a4511265e5e1421ec6743",
+          "experiments/lm_core/substrate_hybrid/rr03_b8_constructive_probe_v1/artifacts/probe_v1"
+        ]
+      },
+      "statement": "Only complete retrospective development evidence and exact finite witnesses at frozen thresholds:192 snapshots768 outputs; protected joint87/192 including64/169 nonempty, versus saved19, acquisition-only23, identity0. Both baseline families succeed only at ticks1–3; all84 later baseline snapshots fail. Preserve privileged exact-response access, independent counterfactual rather than trajectory, wrong-response preservation, nonzero tolerance, synthetic fixture and rank limitations, failed-search not impossibility, unchanged B7 adverse results and stronger end-task KV. Original reviewer out-of-scope native publication and refused handoff remain uncorrected historical procedural deviation: old lease expired without handoff, immutable Review/report preserved, documented forward successor only. No retroactive authorization or blanket recovery permission. Exact separately leased local FF placement only as report specifies from clean main36426b5f7790cab51e325787bf43df05ca658f57 plus integrator handoff. No source/Foundation/unrelated changes, new trial, tuning, repair, rerun, model, theorem, scientific, architecture, hypothesis-state, registry, rung, full RR03-B or infinite-learning credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "901f7d3548d403b3b330c333a844bc6d29f9dd90190834c5f7a7d2a69a6d915e",
+    "role": "decision_maker",
+    "session_id": "20260919T215436Z-fresh-lm-core-evidence-adjudicator-40034621"
+  },
+  "display_id": "RR03_B8_CONSTRUCTIVE_RESPONSE_PROBE_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260919T214009Z-codex-retention-sensitivity-v12-author-7120ca6f",
+      "20260919T214248Z-codex-retention-builder-v1-4-ef3ced05",
+      "20260919T214456Z-fresh-lm-core-software-referee-c75bca68"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "96fd223b62bb7a35398e87ee5860d75a1ff0eb16",
+  "integration_tree": "68744a017dd01b7a0628e26fe4db23426516a1fc",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-78b80c191c3a4511265e5e1421ec6743",
+      "experiments/lm_core/research_manifests/lmw2-78b80c191c3a4511265e5e1421ec6743.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-78b80c191c3a4511265e5e1421ec6743",
+      "experiments/lm_core/substrate_hybrid/rr03_b8_constructive_probe_v1/artifacts/probe_v1"
+    ]
+  },
+  "object_sha256": "86fb5ddddf09a19064b89aa020fd20d021d0a06e3d77bb01e70a21ad70843318",
+  "object_type": "decision",
+  "prepublication_commit": "de3a6d489cd34a6fb0bc4b4c387a26e8c69754ac",
+  "prepublication_tree": "edd2192df7cd3551e5292160b116687da0135a66",
+  "report": {
+    "bytes": 6126,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-78b80c191c3a4511265e5e1421ec6743/RR03_B8_DECISION_2026-09-19.md",
+    "sha256": "901f7d3548d403b3b330c333a844bc6d29f9dd90190834c5f7a7d2a69a6d915e"
+  },
+  "review_sha256s": [
+    "0a481efbfdaa77e24fff811a4776509029574eb726e6ddde1ecbbc8544f48eca"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-78b80c191c3a4511265e5e1421ec6743",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2084b8609006e49715108f73a0ce7f9e6d35d894d2306e203226ff8cf831a2b7"
+}
