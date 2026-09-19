@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_AND_DENOMINATORS",
+      "description": "156 pins, complete624 B7 chains,192 snapshots and768 outputs authenticate; no favorable subset.",
+      "evidence_sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_NONLINEAR_WITNESSES",
+      "description": "Independent original-cutoff arithmetic reproduces4608 target margins and24576 protected displacements with all classifications and summaries.",
+      "evidence_sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "POPULATED_STATE_REPAIR",
+      "description": "Baseline joint successes occur only at ticks1–3; all84 later baseline snapshots fail. Guard-state aggregate does not establish growing-memory repair.",
+      "evidence_sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PRIVILEGED_OPERATOR_AND_NULL",
+      "description": "Acquisition-only acquires192 but jointly passes only23 empty-protection states; protected has64 nonempty witnesses, not a sampled learner or end-task result.",
+      "evidence_sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B8_CONSTRUCTIVE_RESPONSE_PROBE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260919T214248Z-codex-retention-builder-v1-4-ef3ced05"
+  },
+  "object_sha256": "0a481efbfdaa77e24fff811a4776509029574eb726e6ddde1ecbbc8544f48eca",
+  "object_type": "review",
+  "prepublication_commit": "205bbed95fc314879d44a6bd511c617a104dfd3e",
+  "prepublication_tree": "fc30dff6cb130f48ce66c4f96b8c3c84d5295e3d",
+  "punches": [
+    {
+      "description": "87 joint witnesses include23 empty; baseline success stops after tick3; no new trajectory or cumulative-retention claim.",
+      "evidence_sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e",
+      "punch_id": "EARLY_SPARSE_SUCCESS",
+      "severity": "P1"
+    },
+    {
+      "description": "105 protected joint failures are unresolved search outcomes; exact own-response preservation may retain wrong predictions.",
+      "evidence_sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e",
+      "punch_id": "BOUNDED_FAILURE_NOT_IMPOSSIBILITY",
+      "severity": "P1"
+    },
+    {
+      "description": "Pseudoinverse coordinate construction is not sampled primitive EP, transformer efficacy or compute parity; B7 exactKV remains stronger end-task comparator.",
+      "evidence_sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e",
+      "punch_id": "PRIVILEGED_RESPONSE_ACCESS",
+      "severity": "P2"
+    },
+    {
+      "description": "Synthetic linear-table fixtures and relative pinv versus absolute reported-rank tolerance do not certify nonlinear feasibility; original exact output verification bears witness claims.",
+      "evidence_sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e",
+      "punch_id": "NUMERICAL_MACHINERY_SCOPE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 6324,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-78b80c191c3a4511265e5e1421ec6743/RR03_B8_RESULTS_REVIEW_2026-09-19.md",
+    "sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "caa4e689d53bafe57975daff1f249b35f9bc6f804cabcdf3c48b09654e89fa1e",
+    "role": "software_reviewer",
+    "session_id": "20260919T214456Z-fresh-lm-core-software-referee-c75bca68"
+  },
+  "schema_version": 2,
+  "target_sha256": "53046163e11448f08bdf54ea7c24b1de0edc5a316734d71d6e769cd9ae267fa8",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-78b80c191c3a4511265e5e1421ec6743",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2084b8609006e49715108f73a0ce7f9e6d35d894d2306e203226ff8cf831a2b7"
+}
