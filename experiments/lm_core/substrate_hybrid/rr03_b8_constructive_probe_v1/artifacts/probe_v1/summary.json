@@ -1,0 +1,412 @@
+{
+  "complete": true,
+  "errors": [],
+  "input_sha256": "ea814135b741c403df9ceaefa72436c88d5f9bea787de2a1ccf2afcbb089c8d0",
+  "model_calls": 0,
+  "new_sampled_endpoints": 0,
+  "numpy": "2.2.6",
+  "offline_snapshot_only": true,
+  "operators": 768,
+  "origin_counts": {
+    "base24": {
+      "acquisition_only": {
+        "acquired": 48,
+        "cases": {
+          "0": {
+            "acquired": 24,
+            "joint": 1,
+            "preserved": 1,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 24,
+            "joint": 1,
+            "preserved": 1,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 48,
+        "empty_protection": 2,
+        "history_acquired": 48,
+        "joint": 2,
+        "old_classification_changes": 454,
+        "preserved": 2,
+        "snapshots": 48
+      },
+      "identity": {
+        "acquired": 0,
+        "cases": {
+          "0": {
+            "acquired": 0,
+            "joint": 0,
+            "preserved": 24,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 0,
+            "joint": 0,
+            "preserved": 24,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 3,
+        "empty_protection": 2,
+        "history_acquired": 0,
+        "joint": 0,
+        "old_classification_changes": 0,
+        "preserved": 48,
+        "snapshots": 48
+      },
+      "protected": {
+        "acquired": 21,
+        "cases": {
+          "0": {
+            "acquired": 11,
+            "joint": 3,
+            "preserved": 3,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 10,
+            "joint": 3,
+            "preserved": 3,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 48,
+        "empty_protection": 2,
+        "history_acquired": 21,
+        "joint": 6,
+        "old_classification_changes": 267,
+        "preserved": 6,
+        "snapshots": 48
+      },
+      "saved_primitive": {
+        "acquired": 20,
+        "cases": {
+          "0": {
+            "acquired": 10,
+            "joint": 1,
+            "preserved": 1,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 10,
+            "joint": 1,
+            "preserved": 1,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 34,
+        "empty_protection": 2,
+        "history_acquired": 27,
+        "joint": 2,
+        "old_classification_changes": 371,
+        "preserved": 2,
+        "snapshots": 48
+      }
+    },
+    "base8": {
+      "acquisition_only": {
+        "acquired": 48,
+        "cases": {
+          "0": {
+            "acquired": 24,
+            "joint": 1,
+            "preserved": 1,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 24,
+            "joint": 1,
+            "preserved": 1,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 48,
+        "empty_protection": 2,
+        "history_acquired": 48,
+        "joint": 2,
+        "old_classification_changes": 282,
+        "preserved": 2,
+        "snapshots": 48
+      },
+      "identity": {
+        "acquired": 0,
+        "cases": {
+          "0": {
+            "acquired": 0,
+            "joint": 0,
+            "preserved": 24,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 0,
+            "joint": 0,
+            "preserved": 24,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 3,
+        "empty_protection": 2,
+        "history_acquired": 0,
+        "joint": 0,
+        "old_classification_changes": 0,
+        "preserved": 48,
+        "snapshots": 48
+      },
+      "protected": {
+        "acquired": 41,
+        "cases": {
+          "0": {
+            "acquired": 22,
+            "joint": 3,
+            "preserved": 3,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 19,
+            "joint": 3,
+            "preserved": 3,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 48,
+        "empty_protection": 2,
+        "history_acquired": 41,
+        "joint": 6,
+        "old_classification_changes": 69,
+        "preserved": 6,
+        "snapshots": 48
+      },
+      "saved_primitive": {
+        "acquired": 19,
+        "cases": {
+          "0": {
+            "acquired": 7,
+            "joint": 1,
+            "preserved": 1,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 12,
+            "joint": 1,
+            "preserved": 1,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 32,
+        "empty_protection": 2,
+        "history_acquired": 27,
+        "joint": 2,
+        "old_classification_changes": 224,
+        "preserved": 2,
+        "snapshots": 48
+      }
+    },
+    "guard24": {
+      "acquisition_only": {
+        "acquired": 48,
+        "cases": {
+          "0": {
+            "acquired": 24,
+            "joint": 5,
+            "preserved": 5,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 24,
+            "joint": 5,
+            "preserved": 5,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 48,
+        "empty_protection": 10,
+        "history_acquired": 48,
+        "joint": 10,
+        "old_classification_changes": 17,
+        "preserved": 10,
+        "snapshots": 48
+      },
+      "identity": {
+        "acquired": 0,
+        "cases": {
+          "0": {
+            "acquired": 0,
+            "joint": 0,
+            "preserved": 24,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 0,
+            "joint": 0,
+            "preserved": 24,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 0,
+        "empty_protection": 10,
+        "history_acquired": 0,
+        "joint": 0,
+        "old_classification_changes": 0,
+        "preserved": 48,
+        "snapshots": 48
+      },
+      "protected": {
+        "acquired": 48,
+        "cases": {
+          "0": {
+            "acquired": 24,
+            "joint": 16,
+            "preserved": 16,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 24,
+            "joint": 15,
+            "preserved": 15,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 48,
+        "empty_protection": 10,
+        "history_acquired": 48,
+        "joint": 31,
+        "old_classification_changes": 0,
+        "preserved": 31,
+        "snapshots": 48
+      },
+      "saved_primitive": {
+        "acquired": 34,
+        "cases": {
+          "0": {
+            "acquired": 17,
+            "joint": 4,
+            "preserved": 5,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 17,
+            "joint": 4,
+            "preserved": 5,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 35,
+        "empty_protection": 10,
+        "history_acquired": 47,
+        "joint": 8,
+        "old_classification_changes": 15,
+        "preserved": 10,
+        "snapshots": 48
+      }
+    },
+    "guard8": {
+      "acquisition_only": {
+        "acquired": 48,
+        "cases": {
+          "0": {
+            "acquired": 24,
+            "joint": 4,
+            "preserved": 4,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 24,
+            "joint": 5,
+            "preserved": 5,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 48,
+        "empty_protection": 9,
+        "history_acquired": 48,
+        "joint": 9,
+        "old_classification_changes": 3,
+        "preserved": 9,
+        "snapshots": 48
+      },
+      "identity": {
+        "acquired": 0,
+        "cases": {
+          "0": {
+            "acquired": 0,
+            "joint": 0,
+            "preserved": 24,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 0,
+            "joint": 0,
+            "preserved": 24,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 1,
+        "empty_protection": 9,
+        "history_acquired": 0,
+        "joint": 0,
+        "old_classification_changes": 0,
+        "preserved": 48,
+        "snapshots": 48
+      },
+      "protected": {
+        "acquired": 48,
+        "cases": {
+          "0": {
+            "acquired": 24,
+            "joint": 24,
+            "preserved": 24,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 24,
+            "joint": 20,
+            "preserved": 20,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 48,
+        "empty_protection": 9,
+        "history_acquired": 48,
+        "joint": 44,
+        "old_classification_changes": 0,
+        "preserved": 44,
+        "snapshots": 48
+      },
+      "saved_primitive": {
+        "acquired": 32,
+        "cases": {
+          "0": {
+            "acquired": 18,
+            "joint": 3,
+            "preserved": 4,
+            "snapshots": 24
+          },
+          "1": {
+            "acquired": 14,
+            "joint": 4,
+            "preserved": 5,
+            "snapshots": 24
+          }
+        },
+        "current_acquired": 35,
+        "empty_protection": 9,
+        "history_acquired": 44,
+        "joint": 7,
+        "old_classification_changes": 1,
+        "preserved": 9,
+        "snapshots": 48
+      }
+    }
+  },
+  "python": "3.12.11 (main, Aug 15 2026, 17:23:14) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "seconds": 3.817729374859482,
+  "snapshots": 192,
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 12
+  }
+}
