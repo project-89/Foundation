@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-19T21:39:25.199930Z",
+  "branch": "codex/rr03-b8-constructive-probe-v1",
+  "commit": "e9531e53abf9966bfb07348ec2b39bbc131969c2",
+  "content_sha256": "bfcf6f77a829e1a8204272148d36a05c5478cd0136c5994b29b4d1c00c411fc0",
+  "id": "20260919T213925Z-LM-CORE-RIG-handoff-bfcf6f77a829",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Scoped unqualified source integration, native registration and one bounded diagnostic, independent results Review and Decision"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260919T213209Z-codex-retention-sensitivity-v12-author-0eb35344",
+    "status": "complete",
+    "summary": "B8 prospective contract ecb8d124, additive offline constructive diagnostic and one-shot manifest; no tests or performance executed; source remains unqualified",
+    "validation": [
+      "AST syntax, git diff --check, independent static source/pin inspection; no sampled or compiler operation"
+    ]
+  },
+  "schema_version": 1
+}
