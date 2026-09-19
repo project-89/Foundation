@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-19T21:58:04.904832Z",
+  "branch": "codex/rr03-b8-constructive-probe-v1",
+  "commit": "b5678f4adaa3f314392c9fec1e6c216a04553581",
+  "content_sha256": "8987434132f44f1948dbc1e1fba0a05c1578c3ba060d4d634e708766bdaca1f8",
+  "id": "20260919T215804Z-LM-CORE-RIG-handoff-8987434132f4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "B8 closed. Next separately scoped candidate is margin-constrained constructive updates; no further experiment or model launched."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260919T215746Z-codex-sol-e83df4ab",
+    "status": "complete",
+    "summary": "Integrated exactly thirteen accepted B8 result, Review, Decision and custody additions. Finite retrospective witnesses only; original reviewer scope deviation preserved, not retroauthorized.",
+    "validation": [
+      "Clean main36426b5f, exact13 additive paths, original source and Foundation unchanged; 12 fixtures and all192/768 outputs independently verified; Decision86fb5ddd read fully; no rerun."
+    ]
+  },
+  "schema_version": 1
+}
