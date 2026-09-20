@@ -1,0 +1,60 @@
+{
+  "claim": {
+    "claim_id": "rr03-b12-obstruction",
+    "max_rung": 0,
+    "statement": "Prospective contract134cf09e and continuing user realizable-learning goal precede implementation/results. One toy command:20 inherited plus12new plantedfixtures, exhaustive65537domain/131074signedidentities, authenticated savedB11 census520operations with192bankobservation competence audits224bankqueryprovenance rows, and16exact systems at four selected firstalignedrejectiontick6 states. All181 source/input pins checked beforeimports. Unchanged128integercoordinates[-32768,32768],support4,88/40geometry,fullsix strict targetmargins>1/32 and originalknownnontarget ownlabel/margin/abstention protection. Four frozen zero-tuning systems perstate: originalouter exactlyB10outer; originalinner conservativeeven-error with noarbitrarypad and targets>=1/32+1/16777216 safecommongridunit (notadjacentattainablemean spacing); acquisitionouter six targetsonly; currentouter threecurrenttargetsonly. SameB10 exactPhaseI/Bland1000pivot8192stored-entrybitguard, nofallback/retry/warmstart/selection. Verifyprimals/duals fromreconstructed actualstates; one exactnearest-response quantization then alloriginalnonlinear gatechecks. Fullintegerwitness proves originaladmissibility; anyverifiednecessaryoutercontradiction excludes originalgate atthisstate only. Innerinfeasibility auxiliaryonly; failedrounding/limits unresolved; contradictorywitnessandcertificate fatal. Save fullconstraints/hash/dual-supportclasses/boxmultipliers and deduplicate state/system counts. Saved-only fullattemptedtruth includes rejections, ownwrongpreservation andcurrentfacttransitions; history provenance separates admittedrecordeviction fromneveradmittedhistory withoutuniquecausalityclaims. Allbankcommits/rollback/readouts/cohorts checked; KVauthenticatedsavedcontext only withchains/readouts/cohorttotals, nofreshreplication or exhaustiveKVwrite replay. Initialnoncanonicalknownnessfixture corrected beforeanyexecution, independentlycaught; preserve B11clockfixture and allprioradverse/custodyhistory. Native900s/soft780s,5GiBfloor,16MiBstreams32MiBnewartifacts,partialfailurespreserved. Python3.12.11/inheritedNumPy2.2.6, oneprocess; nolearnersampling/model/tape/primitiveupdate/compiler/cache/network/install/deletion/fullCI. IndependentFATAL-capable source/resultsSOFTWAREreview anddistinctDecision afterproperclosedtip/twopathleases; boundedinitialattack andonecorrectedrecheck. Diagnosticstage only, notrealizablelearner ormilestonecompletion. No newLean/scientific/architecture/hypothesis-state/registry/rung/transformer/physical/advantage/universalorinfinitelearningcredit. Separatelyprospectivelyscoped successor work maycontinue undertheusergoal; noneoftheseoutcomes licensesoldrunretry orretrospective metricchanges."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b12_obstruction_v1.diagnostic import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b12_obstruction_v1/source_pins.json",
+      "13c74c977d628b2d56dda4a6cf2397b2fcaaac99c43f6f986cf3fcc1412ddaaa"
+    ],
+    "command_id": "RUN_RR03_B12_OBSTRUCTION_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "ce2ccecb1e0c50a6bd9d67a96abc856be3b3048b6e996645ee29561c27849eb2",
+      "work_id": "lmw2-e8399e8cf9dd3edda61d251a161c97d6",
+      "work_spec_sha256": "02f217a4d49181b662cc037b2842f15ccad5449d9989b50a811fc67c72a9b5fb"
+    }
+  ],
+  "display_id": "RR03_B12_OBSTRUCTION_V1",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B12_CONTRACT_134cf09e",
+  "question": "At the first remaining aligned B11 rejections, does the original nonlinear gate admit an integer state, and how do preserved own answers relate to attempted-world competence?",
+  "question_key": "RR03:B12:OBSTRUCTION:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b12-obstruction",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b12_obstruction_v1/artifacts/obstruction_v1"
+  ]
+}
