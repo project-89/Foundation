@@ -1,0 +1,115 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "9107293f4d5fc2fdd8957c9d89d3276fc0f33db8a5cba8488bfc44116a29183a",
+    "role": "author",
+    "session_id": "20260920T214804Z-codex-retention-sensitivity-v12-author-cde6eadc"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-b13-projected-learner-source",
+      "max_rung": 0,
+      "statement": "Prospective contract731d68d5 and single corrected design clarification6fe55ab5 precede implementation/proofsearch/fixtures/evaluation. Independent corrected design recheck PASS; source still requires independent SOFTWARE Review and distinct Decision. One engineering command runs exactly28 planted source fixtures with evaluation-domain and SH06-sampler entrypoint guards, fresh-process linear checkpoint-only fixture, fake-source axiom ruler and static24-owned-Lean inventory; no compiler or evaluation lineage. All192 inherited/new source/input pins authenticated before imports, Python3.12.11/NumPy2.2.6 unchanged. New exact-rational linear learner is an explicitly changed algorithm, NOT SH06/EP/oscillator realization: current8/history4 attempted tick positions, separate16x3 shared-coordinate banks, dense unscreened fixed signed cues, causal observation/own-dot error only, no label cache/replay/global target-state solver. Exact rational Gram-Schmidt plus full residual/basis/direction certificates; revise key excluded; energyfloor1/64; normalized correction; abs32/128-bit rational parts/50k paid rational operations shared across both bank attempts/4096 conservative simultaneous rational slots/32KiB full checkpoint; no clipping or rounding. Current/history commits independent, all old tags expire by attempted time, refused attempts remain world truth. Seven later frozen arms projected/delta/zero/reset/mismatch/unchanged SH06-B1 primitive with disclosed new wrapper/full-budget strongKV, zero selection each; future toy exactly896observations13552queries56freshprocesschecks and full expired denominators. Source includes controls/driver and24 uncompiled finite rational certificate-consumer theorems; finite two-cue nonorthogonal witness is not every8-key geometry guarantee or wholePython/GS/oscillator refinement. Source budget300native270soft5GiBdisk16MiBstreams; no sampler/performance/model/Lean/cache mutation/install/network/deletion/fullCI. Only after source acceptance separately register focusedformal900aggregate870softLean16384MiB/RSS24GiB/5GiBdisk with authenticated inherited no-build Mathlib cache and one owned serial audit; then only after formal acceptance separately register one-shot toy7200/7080soft2GiBRSS/5GiBdisk16MiBstreams128MiBartifact. No automatic retries/reducedcensus/tuning/oldrun restart. One initial attack and one corrected recheck per review kind; keep all negative/correction/custody history. Credit ceiling engineering machinery, no scientific/hypothesis-state/architecture/registry/rung/transformer/physical/advantage/general/infinite-learning or oscillator-milestone completion. User continuing goal remains active. Single pre-execution source correction preserves initial0384dcf3 attack and findings in CORRECTION.md: delta skips irrelevant protected geometry, division comparison is paid, exact28 fixture census enforced, public codec and nonce guards precede parse/restore, failed KV serializations and discarded evictions charged, coordinate/gain/triangle-premise diagnostics paid but not new geometric gates, fresh-restore failure custody persisted without stale tape attribution. No fixtures/compiler/evaluation executed before corrected source review."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-b13-projected-learner",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "72a876ae7be3d6bb2fd4e6b2b40ca3f4ce705ded356ff6f1dccbb3ac381f45fc",
+      "work_id": "lmw2-197818b3052d97163e650f6a3768ca47",
+      "work_spec_sha256": "217ee69e82e002371160e2a4981123b33ab27ccdd6453bf9bbe32a429e2c0d6d"
+    }
+  ],
+  "display_id": "RR03_B13_PROJECTED_LEARNER_SOURCE_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b13_projected_learner_v1.source_check import main\nmain()\n",
+        "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/source_pins.json",
+        "718ff1ddf83c3ce3664115798c70e302fcaca98288a5f848bb21e57205f5c841"
+      ],
+      "command_id": "CHECK_RR03_B13_PROJECTED_LEARNER_SOURCE_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "4bf9a6aad4a1592e8a9252cc1380eec520445ef32292be322c9120e04f613f89",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "a9d15264e44829375b7515ccb4c2fe1db0f9d9ab",
+  "prepublication_tree": "55f91ede6a6bf4bf28b9d81dcfe4a8561522154b",
+  "question": {
+    "protocol_evidence_id": "RR03_B13_CONTRACT_731d68d5_CLARIFICATION_6fe55ab5",
+    "question_key": "RR03:B13:PROJECTED_LEARNER:SOURCE:V1",
+    "statement": "Does the prospectively frozen bounded rational projected learner, control wrappers, full-census driver and uncompiled formal audit source pass planted source qualification without evaluating the new workload or sampling SH06?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9107293f4d5fc2fdd8957c9d89d3276f",
+      "experiments/lm_core/research_manifests/lmw2-9107293f4d5fc2fdd8957c9d89d3276f.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9107293f4d5fc2fdd8957c9d89d3276f",
+      "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1"
+    ]
+  },
+  "work_id": "lmw2-9107293f4d5fc2fdd8957c9d89d3276f"
+}
