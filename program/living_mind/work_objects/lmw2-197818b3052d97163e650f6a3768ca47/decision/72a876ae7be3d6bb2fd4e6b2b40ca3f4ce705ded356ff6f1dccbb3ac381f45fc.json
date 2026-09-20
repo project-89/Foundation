@@ -1,0 +1,97 @@
+{
+  "causal_inputs": [
+    "217ee69e82e002371160e2a4981123b33ab27ccdd6453bf9bbe32a429e2c0d6d",
+    "42212e75dab71b0fa5d1ad070a46bf484445f04eb391d340730bd5c57a93e219",
+    "cfaca43a18f65d0ad45e302e2590fefb46e147f1f504ca2d259b92dc0a7acacf"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b12-obstruction",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "ci/lean_cache.py",
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-197818b3052d97163e650f6a3768ca47",
+          "experiments/lm_core/research_manifests/lmw2-197818b3052d97163e650f6a3768ca47.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-197818b3052d97163e650f6a3768ca47",
+          "experiments/lm_core/substrate_hybrid/rr03_b12_obstruction_v1/artifacts/obstruction_v1"
+        ]
+      },
+      "statement": "Accept only bounded development diagnosis: 32 fixtures, 520 authenticated saved operations, 16 exact systems; independently verified 181 pins, original-state matrices, signed response identities, certificates, quantization, original gate, 192 competence and 224 query/provenance rows. Selected original OUTER dual -401173/41287680 has history-only support and excludes the original joint gate at this state; INNER infeasibility is auxiliary. Four streams reduce to one system per mode and two serialized states. Current-only rounded integer vector acquires three current targets but violates five current protections and history targets: no current-plus-retention witness. Acquisition-only rounding misses history atom66. Zero unchanged competence losses coexists with1084 repeated unchanged incorrect opportunities; not unique facts or useful-competence success. Revision flag56 includes48 changed values and8 repeats. Saved aligned52/112 versus nominal56/112 and KV56/56 remains adverse historical context. Preserve knownness-fixture correction before execution, B11 clock correction, B8 custody scar and all adverse history. No sampled learner, new Lean, transformer, physical, scientific, architecture, hypothesis-state, registry, rung, advantage, universal/infinite learning or realizable-milestone completion. Only separately leased exact twelve-addition evidence placement from clean main65460d5a1364759b78896128831bcf80e1df0a7c plus integrator handoff. No source/Foundation/unrelated change or old-run retry. Continuing user goal requires separately prospective registered successor scope; this Decision launches no experiment or controller change."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "94d4405c691aa124cb1107af59077afc7325fe98e019c9b70e7aea469234eabf",
+    "role": "decision_maker",
+    "session_id": "20260920T205042Z-fresh-lm-core-evidence-adjudicator-cd3e58d6"
+  },
+  "display_id": "RR03_B12_OBSTRUCTION_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260920T203647Z-codex-retention-sensitivity-v12-author-845d8424",
+      "20260920T204119Z-codex-retention-builder-v1-4-c9f6e90c",
+      "20260920T204302Z-fresh-lm-core-software-referee-a4c4929a"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "1e5c4d25dd35339a139711f7831d0b86d5478f95",
+  "integration_tree": "c426198cac4c2974e347f7146102686ae28f5b40",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-197818b3052d97163e650f6a3768ca47",
+      "experiments/lm_core/research_manifests/lmw2-197818b3052d97163e650f6a3768ca47.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-197818b3052d97163e650f6a3768ca47",
+      "experiments/lm_core/substrate_hybrid/rr03_b12_obstruction_v1/artifacts/obstruction_v1"
+    ]
+  },
+  "object_sha256": "72a876ae7be3d6bb2fd4e6b2b40ca3f4ce705ded356ff6f1dccbb3ac381f45fc",
+  "object_type": "decision",
+  "prepublication_commit": "02122e74df9025f957d8cb5e0b8929bd86407944",
+  "prepublication_tree": "69391e72f27e2c71a3e7410771c9ac019e6e118b",
+  "report": {
+    "bytes": 6802,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-197818b3052d97163e650f6a3768ca47/RR03_B12_DECISION_2026-09-20.md",
+    "sha256": "94d4405c691aa124cb1107af59077afc7325fe98e019c9b70e7aea469234eabf"
+  },
+  "review_sha256s": [
+    "42212e75dab71b0fa5d1ad070a46bf484445f04eb391d340730bd5c57a93e219"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-197818b3052d97163e650f6a3768ca47",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "217ee69e82e002371160e2a4981123b33ab27ccdd6453bf9bbe32a429e2c0d6d"
+}
