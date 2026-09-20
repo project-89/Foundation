@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-20T22:38:16.199669Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "2209a139d113141e003d8ee55c86b52487153758",
+  "content_sha256": "0f3489e632d7ca68bc6d85d802b2445a12362a0ff237b7f4248ccb6db0225d77",
+  "id": "20260920T223816Z-LM-CORE-RIG-handoff-0f3489e632d7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct bounded formal Decision, then separately registered frozen toy; no oscillator or milestone credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260920T223439Z-fresh-lm-core-software-referee-e76193ff",
+    "status": "complete",
+    "summary": "B13 sole corrected formal recheck PASS for24 conditional statements; initial FATAL preserved.",
+    "validation": [
+      "193pins35orderedmarkers24allowedaxiomreports exit0 authenticated; actual native aggregate266.912455s; no reviewer rerun."
+    ]
+  },
+  "schema_version": 1
+}
