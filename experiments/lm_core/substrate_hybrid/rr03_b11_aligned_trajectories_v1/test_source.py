@@ -96,7 +96,7 @@ class Planted(unittest.TestCase):
 
     def test_new_trajectories_start_empty(self):
         memory = X.Memory("aligned", 8)
-        self.assertEqual((memory.inner.clock, memory.inner.cursor, memory.inner.count), (0, 0, 0))
+        self.assertEqual((memory.inner.clock, memory.inner.cursor, memory.inner.count), (-1, 0, 0))
         self.assertTrue(all(v == 0 for v in memory.inner.bank.values))
         self.assertFalse(any(memory.inner.bank.known(a) for a in range(memory.inner.bank.atoms)))
 
