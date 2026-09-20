@@ -1,0 +1,60 @@
+{
+  "candidate_commit": "46436d791fb986df537ab4cd793ed260486b7781",
+  "candidate_tree": "0080bee40aa9f9bb5a977e7449f070d32d209728",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f/CHECK_RR03_B13_PROJECTED_LEARNER_FORMAL_V1.g1.1c02eaff78f86cd774831556969ae0093baceb7925fbf3fb8c29314fb9f8f012.operational.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "8b80d9556c1853b732825aeaf4a48df665d25374",
+    "candidate_parent_tree": "4209f68dce20f0d0615154c68589958e065c6229",
+    "is_clean": true,
+    "main_commit": "8b80d9556c1853b732825aeaf4a48df665d25374",
+    "main_tree": "4209f68dce20f0d0615154c68589958e065c6229",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 2640,
+      "change": "added",
+      "git_blob": "46ca7109aa6ae8f0be48b2166a68efa3fc8dc98f",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f/CHECK_RR03_B13_PROJECTED_LEARNER_FORMAL_V1.g1.1c02eaff78f86cd774831556969ae0093baceb7925fbf3fb8c29314fb9f8f012.operational.json",
+      "sha256": "11d6da5c0ae5ec7798376de79fac17e7eb23ac74574217af521b23f7ef6932e2"
+    }
+  ],
+  "display_id": "RR03_B13_PROJECTED_LEARNER_FORMAL_V1",
+  "focused_receipts": [
+    {
+      "argv_sha256": "3a47084e494f7c1fa9c8210c442e47082ec37cd5444c39e4e393275a0cae2afa",
+      "command_id": "CHECK_RR03_B13_PROJECTED_LEARNER_FORMAL_V1",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 2640,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f/CHECK_RR03_B13_PROJECTED_LEARNER_FORMAL_V1.g1.1c02eaff78f86cd774831556969ae0093baceb7925fbf3fb8c29314fb9f8f012.operational.json",
+      "receipt_sha256": "11d6da5c0ae5ec7798376de79fac17e7eb23ac74574217af521b23f7ef6932e2",
+      "stderr_bytes": 1002,
+      "stderr_sha256": "94504066bb3a0561f2502c200714caa7d71c6a511ad6696cd0256d1228d51a8b",
+      "stdout_bytes": 9383,
+      "stdout_sha256": "e744b4554b969e4b641e3bfab15a51c58ee5732c8de026f662165361d4310a52"
+    }
+  ],
+  "object_sha256": "e2de7208701ab550da076b91c4cffbdac78eb0fb31e763026d116bf82ec03d45",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "1c02eaff78f86cd774831556969ae0093baceb7925fbf3fb8c29314fb9f8f012"
+  ],
+  "prepublication_commit": "46436d791fb986df537ab4cd793ed260486b7781",
+  "prepublication_tree": "0080bee40aa9f9bb5a977e7449f070d32d209728",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "75c2ccca77ada6ae94b3f94224a48de4caf9227bc5fb3388641be18c1de940fa",
+    "role": "producer",
+    "session_id": "20260920T223232Z-codex-retention-builder-v1-4-7e363670"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "1c02eaff78f86cd774831556969ae0093baceb7925fbf3fb8c29314fb9f8f012"
+}
