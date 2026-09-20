@@ -1,0 +1,71 @@
+{
+  "claim": {
+    "claim_id": "rr03-b13-projected-learner-toy",
+    "max_rung": 0,
+    "statement": "Single prospective finite development experiment, not scientific claim or oscillator realization. Contract731d68d5 and clarification6fe55ab5 precede implementation/evaluation; single corrected sourced993 and its negative review history preserved. Source and focusedformal dependencies must be independently accepted before this run. All193corrected/inherited/source pins authenticated unchanged; no new implementation, seed selection, rank screening or evaluator-label search. Four fixed SHA256 evaluation lineages0..3,32 chronological observations each:8acquisitions24actual changed-label revisions, eight fully shared16D signed cues and threebit outputs. Exactly sevenarms projected/delta/zero/reset/mismatch/unchangedSH06-B1primitive with disclosedwrapper/full32KiBstrongKV;128observations and1936queries perarm,896observations13552queries total. Perarm current912known112unknown,history488within4tick424expired; expired remain attempted-truth denominator, failure not dropped. Exactly56current-checkpoint freshprocess checks at16/32 (8perarm) outside performance denominator, no replay; SH06samecheckpoint readonlynonce parent/child matching separate from actual sequential freshnonce SHAKE endpoint tapes. Generated/provided/consumed tape costs distinct, adaptive iid/physicalsampler claims absent. Causal learner receives only currentobservation and ownreadout; no targetcache,globalfeasibilitysolver,desiredbank,replay or evaluator truth. Exact checked rational projected correction with full actual basis/residual/direction certificate, revisiontargetexcluded; current8/history4separatebanks96rationalcoords,energyfloor1/64,abs32,128bitrationalparts257bittemporaryintegers,50kpaid rationalops shared perwholeobservation including refusals and diagnostics,4096conservative simultaneousrationalslots,32KiBfullcanonicalcheckpoint. No rounding/clipping/fallback. Current/history independent commits; all expired tags removed before attempted slot reuse; rejection stays world truth. Delta performs no protected projection work; zero suppressescommit+admissionmetadata; reset clearsentirestateat16; mismatchXOR1 currentvalue; strongKVnotartificially8keys/4history and canwin. Saved fullstates/certificates/positiveandnegativeheadroompremises/gain diagnostics,allcompetencetransitions/costs/refusals,failedserializations/discardedevictions,custody starts and uncertainty on interruption. Positive finite-linear competence requires128current128historyadmissions,912knowncurrent488windowcorrect,zerounchangedcorrectlosses,8freshrestores,alllimits and unscreenednonorthogonalgeometrygate in eachlineage. Projectionbenefit additionallyfewerlosses andhigherknownaccuracythandelta; observationdependencehigherknownaccuracythanzero/reset/mismatch; KVtie functionnotadvantage. Separateplantedhostilities alias/selfprotection/lowinnovation/ninthkey/coord/bit/op/workspace/codec/expiryrefusalsnevercompetence. Registered7200s/7080ssoft,5GiBdisk,2GiBcooperativeRSS,16MiBstreams,128MiBnewartifacts; ownedboundedfreshchildrenandquiescence; noautomaticretry/partialcensusfallback/tuning/reseed/oldrunrestart/modelcalls/install/network/deletion/fullCI. Evidence can fail any learninggate despite successfulexecution. Independent results/softwareReview plusdistinctDecision and exactintegration. Developmentevidenceonly, not generalcapacity/infinitelearning/scientific/hypothesisstate/architecture/rung/physical/EP/SH06realization/transformer/milestoneclosure; oscillatorbridge separate. All inherited adverse B11/B12 findings, B8 custody and sourcecorrection scars preserved. Initial B13 formal generation0 remains FATAL with three proof-script errors and10sorryAx reports; correctiveDecision5299ae5d licenses only sameWorkg1. Toy must depend on accepted g1Decision, never initialfailedformal. Corrected proof bodies and narrower formal timer do not change learner/controls/driver/tests/evaluation bytes; 193pins preserve2changedformalpostimages+correctionnote. No initialformal failure deletion or budget reset. Hypothesis relation is instrument: changed linear-reference treatment and inherited sampled-primitive control do not directly establish the inherited sampled-substrate hypothesis."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b13_projected_learner_v1.experiment import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/formal_corrected_pins.json",
+      "e163f067f3df627510f821dd87258a7a8273094d90ee2c8644990a991dd9bb7c"
+    ],
+    "command_id": "RUN_RR03_B13_PROJECTED_LEARNER_TOY_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "72a876ae7be3d6bb2fd4e6b2b40ca3f4ce705ded356ff6f1dccbb3ac381f45fc",
+      "work_id": "lmw2-197818b3052d97163e650f6a3768ca47",
+      "work_spec_sha256": "217ee69e82e002371160e2a4981123b33ab27ccdd6453bf9bbe32a429e2c0d6d"
+    },
+    {
+      "decision_sha256": "46ca6a7ffa958ce77dbc6609b5a5c3ee166c6007652d86fc8598260f59fb6650",
+      "work_id": "lmw2-9107293f4d5fc2fdd8957c9d89d3276f",
+      "work_spec_sha256": "4bf9a6aad4a1592e8a9252cc1380eec520445ef32292be322c9120e04f613f89"
+    },
+    {
+      "decision_sha256": "6caff256b496004aea8ce2dacc54f05103fed4fd7c91ec22fbe4901cc101c8c7",
+      "work_id": "lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+      "work_spec_sha256": "1c02eaff78f86cd774831556969ae0093baceb7925fbf3fb8c29314fb9f8f012"
+    }
+  ],
+  "display_id": "RR03_B13_PROJECTED_LEARNER_TOY_V1",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B13_CONTRACT_731d68d5_CLARIFICATION_6fe55ab5_SOURCE_d9937078",
+  "question": "On the frozen unscreened full chronological workload, does the bounded shared-coordinate projected learner acquire and revise eight associations while retaining current competence and four-tick history, against unprotected, ablation, unchanged primitive and strong KV controls?",
+  "question_key": "TOY:RR03:B13:PROJECTED_LEARNER:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "Foundation"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b13-projected-learner",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1"
+  ]
+}
