@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-20T04:57:35.251911Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "de523e8eb1416830b9d5729394f76a82cc45bf0f",
+  "content_sha256": "e8ca936938bb848db45c1ba2898cb628831421736437881139ab17123770a178",
+  "id": "20260920T045735Z-LM-CORE-RIG-handoff-e8ca936938bb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct decision maker adjudicates Candidate8303ae86 and Review7fee6d33. No follow-up learner or trajectory change authorized here."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260920T045400Z-fresh-lm-core-software-referee-5cf7a7ff",
+    "status": "complete",
+    "summary": "B10 independent SOFTWARE Review PASS: selected original B9 write feasible by exact integer witness, stronger nominal history constraints infeasible by exact certificate; one unique inspected instance only.",
+    "validation": [
+      "168pins full65537domain131074identities12independently reconstructed systems808primalrows404dualrows48targets192protectionchecks and stream custody verified saved-only. No solver/test/model/compiler rerun."
+    ]
+  },
+  "schema_version": 1
+}
