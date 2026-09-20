@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "FIXTURE_AND_CUSTODY",
+      "description": "Invalid unused knownness bits were caught before execution and corrected once;181pins and native Candidate/stream/artifact identities authenticate.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INDEPENDENT_SYSTEMS_AND_CERTIFICATES",
+      "description": "Independent saved-only domain/cue/mean/matrix reconstruction validates16 certificates, exact rounding and original gate without solver rerun.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "HISTORY_OBSTRUCTION_SCOPE",
+      "description": "Original necessary-relaxation contradiction is history-only and blocks atomic joint update at selected state, not universal learning or every representation.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CURRENT_ONLY_WITNESS",
+      "description": "Saved current-only rounded candidate acquires all3 current targets but fails history/protection; blanket rounding failure is too broad.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "COMPETENCE_AND_REPLICATION",
+      "description": "192 competence and224 provenance rows verified; own-answer safety preserves repeated wrong answers,56repeat keys include8same-value repeats, and4streams collapse to1system per mode.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B12_OBSTRUCTION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260920T204119Z-codex-retention-builder-v1-4-c9f6e90c"
+  },
+  "object_sha256": "42212e75dab71b0fa5d1ad070a46bf484445f04eb391d340730bd5c57a93e219",
+  "object_type": "review",
+  "prepublication_commit": "21e39d57137d8041f32476eda5b96f41c6d2f33c",
+  "prepublication_tree": "f39c459559b8d1c5496efa4bc6a400c135a0bb15",
+  "punches": [
+    {
+      "description": "Verified outer dual dot RHS -401173/41287680 excludes original joint gate at selected finite state; no current demands are needed for the history-only support.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "punch_id": "ORIGINAL_HISTORY_OBSTRUCTION",
+      "severity": "P1"
+    },
+    {
+      "description": "Zero unchanged correct-answer losses coexists with1084 repeated unchanged wrong-answer opportunities and adverse full-query totals.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "punch_id": "OWN_ANSWERS_NOT_USEFUL_COMPETENCE",
+      "severity": "P1"
+    },
+    {
+      "description": "Four selected streams and two bank serializations yield one mathematical system per mode, not four independent replications.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "punch_id": "ONE_MATHEMATICAL_INSTANCE",
+      "severity": "P2"
+    },
+    {
+      "description": "Current-only acquisition has a saved integer witness without history/protection; no full original witness exists and inner infeasibility remains auxiliary.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "punch_id": "RELAXED_WITNESS_SCOPE",
+      "severity": "P2"
+    },
+    {
+      "description": "Revision flag counts56 repeats but only48 value changes. Saved competence/KV evidence is not fresh execution or realizable-learner validation.",
+      "evidence_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+      "punch_id": "REPEAT_KEYS_AND_HISTORICAL_CONTEXT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 9594,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-197818b3052d97163e650f6a3768ca47/RR03_B12_RESULTS_REVIEW_2026-09-20.md",
+    "sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "2df7fb9b10816522e22bbe4b4c2f44a106fcc282f9e3f5315ea592ab83c09938",
+    "role": "software_reviewer",
+    "session_id": "20260920T204302Z-fresh-lm-core-software-referee-a4c4929a"
+  },
+  "schema_version": 2,
+  "target_sha256": "cfaca43a18f65d0ad45e302e2590fefb46e147f1f504ca2d259b92dc0a7acacf",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-197818b3052d97163e650f6a3768ca47",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "217ee69e82e002371160e2a4981123b33ab27ccdd6453bf9bbe32a429e2c0d6d"
+}
