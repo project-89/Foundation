@@ -1,0 +1,179 @@
+{"rr01_resource_sample": {"elapsed_seconds": 1.637497916817665e-05, "free_disk_bytes": 11030753280, "observed_rss_bytes": 51232768, "owned_group": null, "phase": "preflight"}}
+{"rr01_resource_sample": {"elapsed_seconds": 5.2789788749068975, "free_disk_bytes": 11029921792, "observed_rss_bytes": 902529024, "owned_group": 98188, "phase": "authenticated_mathlib_no_build_preflight"}}
+All targets up-to-date (8492 jobs).
+{"rr01_group_quiescence": {"empty_censuses": 2, "invariant": "reaped leader plus two separated complete empty group censuses", "kill_sent": false, "leader_returncode": 0, "pgid": 98188, "separation_seconds": 0.13956995797343552, "term_sent": false}}
+{"cache_identity": {"algorithm": "sha256-length-prefixed-v1", "inputs": [{"bytes": 29, "path": "lean-toolchain", "sha256": "33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8"}, {"bytes": 3173, "path": "lake-manifest.json", "sha256": "3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e"}], "key": "foundation-lean-v1-df08ccf6cac815b98a3b46808ae606bbac69569ab23d803a8f8f155756a5d7c9", "mathlib_rev": "d568c8c09630de097a046763c17b9ea99f95f950"}, "foundation_supplement_needed": false, "source_sha256": "60aee29829d7eaf554353895caede8e2b6861bbb7ec59e537dd973bd780c090d", "stdin_sha256": "ed1312b112a7eae87e0e6f38147594772a484c91205328ce8d5bcdfb7f06ba0c", "markers": ["Vec", "dot", "update", "decode", "live", "slot", "dot_comm", "dot_update", "certified_target", "certified_retention", "strict_progress", "truth_preserved", "latest_truth_step", "coordinate_headroom", "zero_direction", "conflicting_labels", "gain_bound", "acquired_true", "acquired_false", "live_not_future", "expired_not_live", "live_ages_bounded", "slot_bounded", "same_slot_live_unique", "expired_stays_expired", "cueA", "cueB", "dualA", "dualB", "twoState", "shared_nonorthogonal_witness", "two_dual_certificates", "two_state_readouts", "two_state_bound", "two_state_revision"]}
+{"rr01_resource_sample": {"elapsed_seconds": 11.798057457897812, "free_disk_bytes": 11028860928, "observed_rss_bytes": 59080704, "owned_group": null, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 17.07095304201357, "free_disk_bytes": 11028590592, "observed_rss_bytes": 1176961024, "owned_group": 98354, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 22.090980124892667, "free_disk_bytes": 11027918848, "observed_rss_bytes": 1595392000, "owned_group": 98354, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 27.371665874961764, "free_disk_bytes": 11027869696, "observed_rss_bytes": 2375286784, "owned_group": 98354, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 32.39712416683324, "free_disk_bytes": 11030835200, "observed_rss_bytes": 4218306560, "owned_group": 98354, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 37.424357457784936, "free_disk_bytes": 11027337216, "observed_rss_bytes": 5677383680, "owned_group": 98354, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 42.681182416854426, "free_disk_bytes": 11026350080, "observed_rss_bytes": 6318456832, "owned_group": 98354, "phase": "owned_lean_audit"}}
+<stdin>:72:66: error: unsolved goals
+n : ℕ
+w c v p : Vec n
+y : ℚ
+⊢ ∑ x, w x * p x + ∑ x, (y - dot w c) * (v x * p x) = ∑ x, w x * p x + ∑ i, (y - ∑ i, w i * c i) * (v i * p i)
+<stdin>:320:47: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [dot, Fin.sum_univ_two, twoState, cueA, cueB, Matrix.cons_val_zero, M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵ ̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵]̵M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:334:58: error: linarith failed to find a contradiction
+case «0».left
+a b : ℚ
+ha : |a| ≤ 1
+hb : |b| ≤ 1
+ha0 : -1 ≤ a
+ha1 : a ≤ 1
+hb0 : -1 ≤ b
+hb1 : b ≤ 1
+a✝ : ![2 * a - b, b - a] ⟨0, ⋯⟩ < -3
+⊢ False
+failed
+<stdin>:334:58: error: linarith failed to find a contradiction
+case «0».right
+a b : ℚ
+ha : |a| ≤ 1
+hb : |b| ≤ 1
+ha0 : -1 ≤ a
+ha1 : a ≤ 1
+hb0 : -1 ≤ b
+hb1 : b ≤ 1
+a✝ : 3 < ![2 * a - b, b - a] ⟨0, ⋯⟩
+⊢ False
+failed
+<stdin>:334:58: error: linarith failed to find a contradiction
+case «1».left
+a b : ℚ
+ha : |a| ≤ 1
+hb : |b| ≤ 1
+ha0 : -1 ≤ a
+ha1 : a ≤ 1
+hb0 : -1 ≤ b
+hb1 : b ≤ 1
+a✝ : ![2 * a - b, b - a] ⟨1, ⋯⟩ < -3
+⊢ False
+failed
+<stdin>:334:58: error: linarith failed to find a contradiction
+case «1».right
+a b : ℚ
+ha : |a| ≤ 1
+hb : |b| ≤ 1
+ha0 : -1 ≤ a
+ha1 : a ≤ 1
+hb0 : -1 ≤ b
+hb1 : b ≤ 1
+a✝ : 3 < ![2 * a - b, b - a] ⟨1, ⋯⟩
+⊢ False
+failed
+<stdin>:333:39: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [twoState, M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵ ̵Matrix.cons_val_one, Matrix.head_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:333:61: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  simp only [twoState, Matrix.cons_val_zero, Matrix.c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵head_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:334:4: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [twoState, Matrix.cons_val_zero, Matrix.cons_val_one,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<stdin>:342:63: error: unsolved goals
+case «0»
+a b next : ℚ
+⊢ -(a * ![2, -1] ⟨0, ⋯⟩) + ![a * 2 - b, -a + b] ⟨0, ⋯⟩ + next * ![2, -1] ⟨0, ⋯⟩ = ![-b + next * 2, b - next] ⟨0, ⋯⟩
+
+case «1»
+a b next : ℚ
+⊢ -(a * ![2, -1] ⟨1, ⋯⟩) + ![a * 2 - b, -a + b] ⟨1, ⋯⟩ + next * ![2, -1] ⟨1, ⋯⟩ = ![-b + next * 2, b - next] ⟨1, ⋯⟩
+<stdin>:345:47: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [update, dot, Fin.sum_univ_two, twoState, cueA, dualA,
+      Matrix.cons_val_zero, Matrix.cons_val_one,̵ ̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Foundation.Rung0.RR03ProjectedLearner.dot_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.dot_update' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.certified_target' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.certified_retention' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.strict_progress' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.truth_preserved' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.latest_truth_step' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.coordinate_headroom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.zero_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.conflicting_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.acquired_true' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.acquired_false' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.live_not_future' does not depend on any axioms
+'Foundation.Rung0.RR03ProjectedLearner.expired_not_live' depends on axioms: [propext, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.live_ages_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.slot_bounded' does not depend on any axioms
+'Foundation.Rung0.RR03ProjectedLearner.same_slot_live_unique' depends on axioms: [propext, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.expired_stays_expired' depends on axioms: [propext, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.shared_nonorthogonal_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.two_dual_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.two_state_readouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.two_state_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03ProjectedLearner.two_state_revision' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"rr01_group_quiescence": {"empty_censuses": 2, "invariant": "reaped leader plus two separated complete empty group censuses", "kill_sent": false, "leader_returncode": 1, "pgid": 98354, "separation_seconds": 0.1433110001962632, "term_sent": false}}
+{"rr01_supervision_failure": {"cleanup": null, "original": "RuntimeError('child exit 1')", "pgid": 98354}}
+{"completed": false, "error": "SupervisionFailure(\"command failure: RuntimeError('child exit 1'); cleanup failure: None\")", "phase": "owned_lean_audit", "seconds": 45.346970999846235, "peak_observed_rss_bytes": 6327599104, "stream_bytes": {"stdout": 6782, "stderr": 1002}, "measurement": "cooperative process-group sampling"}

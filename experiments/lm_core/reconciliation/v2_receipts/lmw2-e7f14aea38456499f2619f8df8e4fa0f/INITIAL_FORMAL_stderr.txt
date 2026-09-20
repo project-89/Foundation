@@ -1,0 +1,50 @@
+RR03_B13_BEGIN Vec
+RR03_B13_BEGIN dot
+RR03_B13_BEGIN update
+RR03_B13_BEGIN decode
+RR03_B13_BEGIN live
+RR03_B13_BEGIN slot
+RR03_B13_BEGIN dot_comm
+RR03_B13_BEGIN dot_update
+RR03_B13_BEGIN certified_target
+RR03_B13_BEGIN certified_retention
+RR03_B13_BEGIN strict_progress
+RR03_B13_BEGIN truth_preserved
+RR03_B13_BEGIN latest_truth_step
+RR03_B13_BEGIN coordinate_headroom
+RR03_B13_BEGIN zero_direction
+RR03_B13_BEGIN conflicting_labels
+RR03_B13_BEGIN gain_bound
+RR03_B13_BEGIN acquired_true
+RR03_B13_BEGIN acquired_false
+RR03_B13_BEGIN live_not_future
+RR03_B13_BEGIN expired_not_live
+RR03_B13_BEGIN live_ages_bounded
+RR03_B13_BEGIN slot_bounded
+RR03_B13_BEGIN same_slot_live_unique
+RR03_B13_BEGIN expired_stays_expired
+RR03_B13_BEGIN cueA
+RR03_B13_BEGIN cueB
+RR03_B13_BEGIN dualA
+RR03_B13_BEGIN dualB
+RR03_B13_BEGIN twoState
+RR03_B13_BEGIN shared_nonorthogonal_witness
+RR03_B13_BEGIN two_dual_certificates
+RR03_B13_BEGIN two_state_readouts
+RR03_B13_BEGIN two_state_bound
+RR03_B13_BEGIN two_state_revision
+Traceback (most recent call last):
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260920T221044Z-f8e4fa0f-check-rr03-b13-projected-6ab1ee77/worktree/experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py", line 205, in run_bounded
+    raise RuntimeError(f"child exit {process.returncode}")
+RuntimeError: child exit 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260920T221044Z-f8e4fa0f-check-rr03-b13-projected-6ab1ee77/worktree/experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/formal_check.py", line 104, in main
+    stdout = pc.run_bounded([cache.LAKE, "env", cache.LEAN, "--memory=16384", "--threads=1",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260920T221044Z-f8e4fa0f-check-rr03-b13-projected-6ab1ee77/worktree/experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py", line 217, in run_bounded
+    raise SupervisionFailure(original, cleanup, process.pid) from original
+experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1.process_control.SupervisionFailure: command failure: RuntimeError('child exit 1'); cleanup failure: None
