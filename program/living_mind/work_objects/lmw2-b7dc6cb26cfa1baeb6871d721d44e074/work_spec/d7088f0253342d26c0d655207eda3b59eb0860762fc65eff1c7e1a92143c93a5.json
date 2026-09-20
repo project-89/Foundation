@@ -1,0 +1,114 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "b7dc6cb26cfa1baeb6871d721d44e074338c9854efb1db96557547e8125a36c9",
+    "role": "author",
+    "session_id": "20260920T044913Z-codex-retention-sensitivity-v12-author-e553639e"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-b10-first-blocked-feasibility",
+      "max_rung": 0,
+      "statement": "Prospective contract4b444ddf precedes implementation/outcomes. One bounded development toy:20 planted LP/certificate/inverse/nonlinear/strict-boundary fixtures; exhaustive65537integerdomain131074exactidentitychecks;12 rationalPhaseI systems,three per first rejected B9margin observation in four fixedH8/H24case0/1streams. Inspected failures all tick5, potentially duplicate mathematical instances, not independent/heldouttrials.168source/inputpins before imports. Unchanged original128boundedintegercoordinates/support4/88current40historygeometry and B9strictsix-targetmargin>1/32 plus allknownnontarget ownlabel/min(oldmargin,1/32)orclosedabstention preservation. OUTER closedtarget/errorbound relaxation is necessary; only independently checked exact nonnegative dual with lambdaA>=0,lambdab<0 excludes originalintegerstates. INTERIOR+1/4096padding is a fixed witness search; NOMINAL reproduces B9linear1/16target+protectionpadding, auxiliaryinfeasibility never originalinfeasibility. Exact response odd/even identity and fullbounds checked; shiftx=z-zmin>=0 and all upperboxrows;unusedcoords restoredold. Exact BlandPhaseI,1000pivots/system,8192bit guard on stored tableau/provenance at pivot boundaries (not universal intermediate arithmetic bound),native900s/driver780s/5GiBdisk/16MiBstreams+artifacts. FeasibleLP yields one nearestexactresponseintegerpoint with globallysmallerinteger ties; originalnonlinearstrictgate verifies everytarget/protectionatom. LPfeasibleorroundingfailed not originalfeasible. FEASIBLE_WITNESS/INFEASIBLE_CERTIFICATE/UNRESOLVED; contradictorycertificates fatal; boundedfailure neverimpossibility. No PhaseII/adaptiverestart/tuning/repair/retry/oldrunrerun;all12systemsretained. ExactPython3.12.11 inheritedNumPy2.2.6 only, no new dependency/network/cache/Lean/model/tapes/endpoint/primitiveEP/fullCI/deletion. Independent FATAL-capable SOFTWARE source/results Review and distinct Decision, bothreport/objectleases, atmostoneadjudicatedrecheck. Numericselectedfiniteevidence not Leanproof/generalcapacity/physical/sampled/transformer/continuallearning/infinitelearning/advantage/scientific/architecture/hypothesis-state/registry/rungcredit. B9 and olderadverse/custodyhistory immutable. Any nextlearner/geometry/trajectory requires newprospective scope."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-b10-first-blocked-feasibility",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_light"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "16cee0c8e235d921fd87146e5936d4b6b99fa551616106eb7fc95275ff2d647f",
+      "work_id": "lmw2-6daff182b7db6c6470c2082c9ea45b26",
+      "work_spec_sha256": "bccf7e25ed9433e85250fb9434b62de50f9564ae620ef560aa50bf99e7474932"
+    }
+  ],
+  "display_id": "RR03_B10_FIRST_BLOCKED_FEASIBILITY_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b10_feasibility_v1.diagnostic import main\nmain()\n",
+        "experiments/lm_core/substrate_hybrid/rr03_b10_feasibility_v1/source_pins.json",
+        "38a5657535360e683b96be9ca690acefe0d2297ce9d2017f8aea649a740dd556"
+      ],
+      "command_id": "RUN_RR03_B10_FEASIBILITY_V1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "d7088f0253342d26c0d655207eda3b59eb0860762fc65eff1c7e1a92143c93a5",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "617f6472092ec1c73c29fce976fd22b9db402f2d",
+  "prepublication_tree": "a9f6210ed0c111eed49e04403354158ad98a2749",
+  "question": {
+    "protocol_evidence_id": "RR03_B10_CONTRACT_4b444ddf",
+    "question_key": "RR03:B10:FIRST_BLOCKED_FEASIBILITY:V1",
+    "statement": "Is the first rejected B9 margin write feasible under original admission, or does an exact outer-relaxation certificate obstruct it?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7dc6cb26cfa1baeb6871d721d44e074",
+      "experiments/lm_core/research_manifests/lmw2-b7dc6cb26cfa1baeb6871d721d44e074.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7dc6cb26cfa1baeb6871d721d44e074",
+      "experiments/lm_core/substrate_hybrid/rr03_b10_feasibility_v1/artifacts/feasibility_v1"
+    ]
+  },
+  "work_id": "lmw2-b7dc6cb26cfa1baeb6871d721d44e074"
+}
