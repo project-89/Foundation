@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b13_projected_learner_v1.experiment import main\nmain()\n",
+    "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/formal_corrected_pins.json",
+    "e163f067f3df627510f821dd87258a7a8273094d90ee2c8644990a991dd9bb7c"
+  ],
+  "authority_commit": "f9494aa03bf12448d85f9286de39511a2823b776",
+  "authority_tree": "d0ebba5a8592609c2982c7bd9b40b60f62aa3cd8",
+  "command_id": "RUN_RR03_B13_PROJECTED_LEARNER_TOY_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e0f96b883542a6efd3dc6d3a037ef308a98158b1f4ccab4c88aa3421725a5a7b",
+    "role": "producer",
+    "session_id": "20260920T224948Z-codex-retention-builder-v1-4-5d133f17"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 429831,
+    "sha256": "b5ad9aadd188a271d42cc6a96f6870c222801e70184eaef3ecb6bb0dc3104aa0"
+  },
+  "work_id": "lmw2-bf172b8e596145ff633bb22f8106849f",
+  "work_spec_sha256": "c7f2bd32f0984604523646ef1ea651a8768877f5cb9082d09132b530a6356bb2"
+}
