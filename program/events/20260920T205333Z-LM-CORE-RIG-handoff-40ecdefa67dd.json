@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-20T20:53:33.222559Z",
+  "branch": "codex/rr03-b7-toy-decision-20260915",
+  "commit": "294262e3688cf1528941463ba26b1b608f002027",
+  "content_sha256": "40ecdefa67dd72e14fffc996fbbc95e109b187473af322b24b486634cfc095f3",
+  "id": "20260920T205333Z-LM-CORE-RIG-handoff-40ecdefa67dd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Separate integrator verifies clean main65460d5a1364759b78896128831bcf80e1df0a7c and exact twelve additions, fast-forwards closed Decision descendant, then records integration handoff. Successor work under continuing user goal requires separate prospective registration; no retry or experiment launch from this Decision."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260920T205042Z-fresh-lm-core-evidence-adjudicator-cd3e58d6",
+    "status": "complete",
+    "summary": "B12 distinct Decision72a876ae7be3d6bb2fd4e6b2b40ca3f4ce705ded356ff6f1dccbb3ac381f45fc accepts finite diagnostic evidence only. Independently checked181pins16certificates520savedoperations192competence224queryprovenance; original necessary history obstruction and limited current-target witness, no current-plus-retention witness. Milestone remains open. No solver/test/replay/source changes.",
+    "validation": [
+      "Independent saved-only exact arithmetic and four Candidate postimages; full exact SOFTWARE Review42212e75dab71b0fa5d1ad070a46bf484445f04eb391d340730bd5c57a93e219 read; native Decision broker accepted; git diff --check."
+    ]
+  },
+  "schema_version": 1
+}
