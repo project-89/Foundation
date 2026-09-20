@@ -1,0 +1,137 @@
+{
+  "complete": true,
+  "conclusions": {
+    "margin:24:0": "FEASIBLE_WITNESS",
+    "margin:24:1": "FEASIBLE_WITNESS",
+    "margin:8:0": "FEASIBLE_WITNESS",
+    "margin:8:1": "FEASIBLE_WITNESS"
+  },
+  "domain": {
+    "count": 65537,
+    "e_max": [
+      1,
+      131072
+    ],
+    "e_min": [
+      0,
+      1
+    ],
+    "identity_checks": 131074,
+    "z_max": [
+      16051,
+      131072
+    ],
+    "z_min": [
+      -16051,
+      131072
+    ]
+  },
+  "errors": [],
+  "model_calls": 0,
+  "new_sampled_endpoints": 0,
+  "python": "3.12.11 (main, Aug 15 2026, 17:23:14) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "seconds": 7.772427999880165,
+  "systems": [
+    {
+      "integer_witness": false,
+      "mode": "outer",
+      "pivots": 48,
+      "seconds": 0.48975525004789233,
+      "status": "feasible",
+      "stream": "margin:8:0"
+    },
+    {
+      "integer_witness": true,
+      "mode": "interior",
+      "pivots": 48,
+      "seconds": 0.5026240840088576,
+      "status": "feasible",
+      "stream": "margin:8:0"
+    },
+    {
+      "integer_witness": false,
+      "mode": "nominal",
+      "pivots": 54,
+      "seconds": 0.5688297499436885,
+      "status": "infeasible",
+      "stream": "margin:8:0"
+    },
+    {
+      "integer_witness": false,
+      "mode": "outer",
+      "pivots": 48,
+      "seconds": 0.5077898749150336,
+      "status": "feasible",
+      "stream": "margin:8:1"
+    },
+    {
+      "integer_witness": true,
+      "mode": "interior",
+      "pivots": 48,
+      "seconds": 0.49597658310085535,
+      "status": "feasible",
+      "stream": "margin:8:1"
+    },
+    {
+      "integer_witness": false,
+      "mode": "nominal",
+      "pivots": 54,
+      "seconds": 0.5880440829787403,
+      "status": "infeasible",
+      "stream": "margin:8:1"
+    },
+    {
+      "integer_witness": false,
+      "mode": "outer",
+      "pivots": 48,
+      "seconds": 0.538137000054121,
+      "status": "feasible",
+      "stream": "margin:24:0"
+    },
+    {
+      "integer_witness": true,
+      "mode": "interior",
+      "pivots": 48,
+      "seconds": 0.5154685410670936,
+      "status": "feasible",
+      "stream": "margin:24:0"
+    },
+    {
+      "integer_witness": false,
+      "mode": "nominal",
+      "pivots": 54,
+      "seconds": 0.5773557079955935,
+      "status": "infeasible",
+      "stream": "margin:24:0"
+    },
+    {
+      "integer_witness": false,
+      "mode": "outer",
+      "pivots": 48,
+      "seconds": 0.5171272919978946,
+      "status": "feasible",
+      "stream": "margin:24:1"
+    },
+    {
+      "integer_witness": true,
+      "mode": "interior",
+      "pivots": 48,
+      "seconds": 0.50536391697824,
+      "status": "feasible",
+      "stream": "margin:24:1"
+    },
+    {
+      "integer_witness": false,
+      "mode": "nominal",
+      "pivots": 54,
+      "seconds": 0.5892944580409676,
+      "status": "infeasible",
+      "stream": "margin:24:1"
+    }
+  ],
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 20
+  }
+}
