@@ -1,0 +1,105 @@
+{
+  "causal_inputs": [
+    "561a29a3c38cb6edb5f8235cf2c4a21eefccb9f0004071f2294180658e24cb2d",
+    "6b8c07e1e6e509ddb37f8a767f973952b73dd648893fa3317fdffbcf87531f8a",
+    "c3384912f8bd1dcc468ed597753bc675391755684ff4e0e241736659305d86ab"
+  ],
+  "correction_edges": [
+    {
+      "authorized_successor_generation": 1,
+      "predecessor_work_spec_sha256": "6b8c07e1e6e509ddb37f8a767f973952b73dd648893fa3317fdffbcf87531f8a",
+      "reason": "Authorize exactly one same-Work successor generation1, not fresh identity: repair only proof bodies dot_update (ordered unfolding), two_state_bound and two_state_revision (explicit Fin cases/scalar change); unchanged definitions/hypotheses/24 theorem statements/namespace/inventory/axioms/runtime/controls/evaluation/census. Reduce formal_check Budget870 to570; add correction disclosure and fresh correction pins/assembly/manifest metadata, preserve originals and failed evidence. Review exact diff before sole corrected compile. Stable command ID, native sealed g1 WorkSpec binds predecessor and this Decision, explicit --allow-new-attempt once; native process cap600/internal570. Initial native134.52793 charged; sum of actual native-run durations including setup must remain<=900. Monitor cumulative wall, request native stop before exhaustion; exceeding900 disqualifies even compiler PASS. Process timeout alone does not bound setup; no hard global-containment claim. No compiler probes, automatic repair/retry, cache rebuild, policy/controller edits, statement weakening, source test rerun or evaluation. Corrected formal Review and distinct Decision required before separately registered toy."
+    }
+  ],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b13-projected-learner-formal",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation",
+          "ci/lean_cache.py",
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+          "experiments/lm_core/research_manifests/lmw2-e7f14aea38456499f2619f8df8e4fa0f.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+          "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/ProjectedLearner.lean"
+        ]
+      },
+      "statement": "Deny complete generation0 formal qualification: sole initial run exited1;192pins35markers24owned axiom reports verified, but three proof bodies failed and10 reports contain sorryAx. Fourteen other reports do not qualify the frozen full module. Failure is compiler proof-script evidence, not mathematical falsity or resource failure. Preserve FATAL Review, red Candidate and raw streams. No theorem/registry, toy, scientific, hypothesis-state, architecture/rung, sampled SH06, oscillator, transformer, general/infinite-learning or milestone credit. CORRECTED means one prospective bounded same-Work g1 edge only, not a successful repair; all prior scars remain. Exact eleven-addition negative-evidence placement and separately leased handoff allowed, no positive formal integration or source changes in this custody."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "e0214d20f501f1722a84f59d2c2ddf6ea1230082c44910140103385448fd534e",
+    "role": "decision_maker",
+    "session_id": "20260920T221913Z-fresh-lm-core-evidence-adjudicator-8f632c46"
+  },
+  "display_id": "RR03_B13_PROJECTED_LEARNER_FORMAL_V1",
+  "disposition": "corrected",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260920T220714Z-codex-retention-sensitivity-v12-author-540f12aa",
+      "20260920T221148Z-codex-retention-builder-v1-4-00b1d8f4",
+      "20260920T221418Z-fresh-lm-core-software-referee-c9d4fb07"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+      "experiments/lm_core/research_manifests/lmw2-e7f14aea38456499f2619f8df8e4fa0f.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+      "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/ProjectedLearner.lean"
+    ]
+  },
+  "object_sha256": "5299ae5d9fecb124e167d2795c5c056dee12cbd728aeeb18827622bd374e18e1",
+  "object_type": "decision",
+  "prepublication_commit": "9d15896f9321d53adb36e848251845f6f2c4d736",
+  "prepublication_tree": "06763b9f3f74a592dedf7a6e13d5da72ecb08383",
+  "report": {
+    "bytes": 6378,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f/RR03_B13_FORMAL_G0_CORRECTED_DECISION_2026-09-20.md",
+    "sha256": "e0214d20f501f1722a84f59d2c2ddf6ea1230082c44910140103385448fd534e"
+  },
+  "review_sha256s": [
+    "c3384912f8bd1dcc468ed597753bc675391755684ff4e0e241736659305d86ab"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "6b8c07e1e6e509ddb37f8a767f973952b73dd648893fa3317fdffbcf87531f8a"
+}
