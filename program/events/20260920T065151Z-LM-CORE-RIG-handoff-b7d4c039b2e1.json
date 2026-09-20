@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-20T06:51:51.364597Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "f5b3c7b0b0e2314af1dcf3c7d34ecf6747e21df1",
+  "content_sha256": "b7d4c039b2e1383b4a6a7ecd062fd36b9312e88e96a1808ab3740ebb066e11db",
+  "id": "20260920T065151Z-LM-CORE-RIG-handoff-b7d4c039b2e1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator Decision against this closed reviewer tip; no follow-up experiment authorized by this review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260920T064331Z-fresh-lm-core-software-referee-1fb8fb37",
+    "status": "complete",
+    "summary": "B11 independent saved-only SOFTWARE review published; finite trajectory evidence passes with adverse comparison and bounded findings.",
+    "validation": [
+      "174 pins, 192 exact certificates, all 520 operations and 18 separately historical summaries independently audited; no solver or experiment rerun."
+    ]
+  },
+  "schema_version": 1
+}
