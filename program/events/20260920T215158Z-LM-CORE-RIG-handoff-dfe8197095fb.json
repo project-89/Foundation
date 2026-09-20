@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-20T21:51:58.612465Z",
+  "branch": "codex/run-89d3276f-20260920t215133z-3c5bf5de",
+  "commit": "800998635816251ce6f86af6d8a12c2f05f3eada",
+  "content_sha256": "dfe8197095fbdab15402361ceb5d7abe9ad21d4afac9364d89180a0daab7eae5",
+  "id": "20260920T215158Z-LM-CORE-RIG-handoff-dfe8197095fb",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-executor-v1",
+    "next_actions": [],
+    "provider": "openai",
+    "role": "builder",
+    "session": "20260920T215136Z-codex-retention-builder-v1-4-315c5a35",
+    "status": "complete",
+    "summary": "researchctl run 20260920T215133Z-89d3276f-check-rr03-b13-projected-3c5bf5de: passed",
+    "validation": [
+      "command=CHECK_RR03_B13_PROJECTED_LEARNER_SOURCE_V1"
+    ]
+  },
+  "schema_version": 1
+}
