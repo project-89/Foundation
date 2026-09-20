@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "INITIAL_ATTACK_AND_CORRECTION",
+      "description": "Initial null-wrapper, operation charging, codec, fixture-count, KV serialization and headroom findings are preserved; one frozen correction and bounded corrected static recheck addressed them.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SAVED_SOURCE_RUN_CUSTODY",
+      "description": "192 pins, exact 28 saved fixture successes, native Candidate, receipts and raw output identities authenticate without any reviewer rerun.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ENGINEERING_NOT_COMPETENCE",
+      "description": "Fixtures establish bounded engineering qualification only; the full evaluation census and sampler have not run.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FORMAL_PREMISES_AND_PRIMITIVE",
+      "description": "24 statements remain uncompiled; conditional coordinate and certificate lemmas do not refine whole Python, and projected linear response changes the oscillator primitive.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "RESOURCE_AND_CONTROL_BOUNDARIES",
+      "description": "Operation and rational-slot accounting are bounded declared models, not complete RAM or interrupted-work cost accounting; SH06 cross-bank geometry differs from separate linear banks.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B13_PROJECTED_LEARNER_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260920T215136Z-codex-retention-builder-v1-4-315c5a35"
+  },
+  "object_sha256": "5794fc0b3115b2248bfa78a72aa2aa2a53584eb461f16b04afc7ef273a6dd008",
+  "object_type": "review",
+  "prepublication_commit": "b4513be1ff655c6512dbc06659a7264d0e55a1f6",
+  "prepublication_tree": "56515df6cfe3a49c221c6f0f5a07a696d67e9029",
+  "punches": [
+    {
+      "description": "Projected linear response is an algorithmic reference, not a demonstrated SH06 oscillator learner or milestone completion.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "punch_id": "CHANGED_PRIMITIVE",
+      "severity": "P1"
+    },
+    {
+      "description": "Saved 28 fixture successes do not establish full-census acquisition, retention, projection advantage or resource performance.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "punch_id": "NO_EMPIRICAL_QUALIFICATION",
+      "severity": "P1"
+    },
+    {
+      "description": "24 uncompiled statements, conditional triangle headroom and Vec2 witness need separately registered focused formal work; no whole-Python refinement claim.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "punch_id": "CONDITIONAL_UNCOMPILED_FORMAL",
+      "severity": "P2"
+    },
+    {
+      "description": "Preserve the initial null weakening, unpaid operations/serialization, codec/count guards and missing diagnostics plus root fresh-failure custody findings and their single correction.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "punch_id": "RESOLVED_SOURCE_SCARS",
+      "severity": "P2"
+    },
+    {
+      "description": "Source accounting and fresh-restore fixture results are scoped; reserved rational slots are not total RAM and interruption costs can be incomplete.",
+      "evidence_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+      "punch_id": "BOUNDED_ACCOUNTING",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 9056,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9107293f4d5fc2fdd8957c9d89d3276f/RR03_B13_SOURCE_REVIEW_2026-09-20.md",
+    "sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "5c9964857bbe57878a42ed810e1068798fb2ceb593ff24e9980637e6e0956056",
+    "role": "software_reviewer",
+    "session_id": "20260920T215304Z-fresh-lm-core-software-referee-3c85836a"
+  },
+  "schema_version": 2,
+  "target_sha256": "196da390aafce722196f2d2501810e502fe73e6cef8311ea2f2e2aea5524c862",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9107293f4d5fc2fdd8957c9d89d3276f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4bf9a6aad4a1592e8a9252cc1380eec520445ef32292be322c9120e04f613f89"
+}
