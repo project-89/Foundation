@@ -30,7 +30,7 @@ theorem dot_comm {n : ℕ} (w c : Vec n) : dot w c = dot c w := by
 
 theorem dot_update {n : ℕ} (w c v p : Vec n) (y : ℚ) :
     dot (update w c v y) p = dot w p + (y - dot w c) * dot v p := by
-  unfold dot update
+  unfold update dot
   simp only [add_mul, mul_assoc, Finset.sum_add_distrib, Finset.mul_sum]
 
 theorem certified_target {n : ℕ} (w c v : Vec n) (y : ℚ)
@@ -160,14 +160,24 @@ theorem two_state_bound (a b : ℚ) (ha : |a| ≤ 1) (hb : |b| ≤ 1) :
   rcases abs_le.mp ha with ⟨ha0, ha1⟩
   rcases abs_le.mp hb with ⟨hb0, hb1⟩
   intro i
-  fin_cases i <;> simp only [twoState, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons] <;> rw [abs_le] <;> constructor <;> linarith
+  fin_cases i
+  · change |2 * a - b| ≤ 3
+    rw [abs_le]
+    constructor <;> linarith
+  · change |b - a| ≤ 3
+    rw [abs_le]
+    constructor <;> linarith
 
 theorem two_state_revision (a b next : ℚ) :
     update (twoState a b) cueA dualA next = twoState next b := by
   funext i
-  fin_cases i <;> simp only [update, dot, Fin.sum_univ_two, twoState, cueA, dualA,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] <;> ring
+  change twoState a b i + (next - dot (twoState a b) cueA) * dualA i = twoState next b i
+  rw [(two_state_readouts a b).1]
+  fin_cases i
+  · change (2 * a - b) + (next - a) * 2 = 2 * next - b
+    ring
+  · change (b - a) + (next - a) * (-1) = b - next
+    ring
 
 #print axioms dot_comm
 #print axioms dot_update
