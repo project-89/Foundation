@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-20T22:44:38.060706Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "4301dc5acd6a49df50df80780c34616d57d17fbf",
+  "content_sha256": "77afe86e76991e7fe915d5b1b931a634c18d8bc7baa95cdfbc074eb13a118ad4",
+  "id": "20260920T224438Z-LM-CORE-RIG-handoff-77afe86e7699",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate exact manifest then native dry-run/register/plan/run once; no tuning or retry."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260920T224418Z-codex-retention-sensitivity-v12-author-bd013958",
+    "status": "complete",
+    "summary": "Added only toy manifest: unchanged frozen seven-arm896observations13552queries56restores, exact193pins, accepted B12/source/formalg1 dependencies, instrument relation, declared resources. No evaluation cues/labels generated or source changes.",
+    "validation": [
+      "JSON manifest derived from accepted frozen contract and command; exact dependency identities; git diff check."
+    ]
+  },
+  "schema_version": 1
+}
