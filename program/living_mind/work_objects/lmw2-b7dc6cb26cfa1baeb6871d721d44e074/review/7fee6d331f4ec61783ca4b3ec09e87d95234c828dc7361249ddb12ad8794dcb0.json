@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_DOMAIN_SELECTION",
+      "description": "168 pins and full saved stream selection authenticate; independent65537coordinate/131074identity enumeration reproduces odd/even bounds.",
+      "evidence_sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INDEPENDENT_CERTIFICATE_SYSTEMS",
+      "description": "Independent compiler reconstructs all12systems:808primalrows404dualrows plus original strict48target192protection checks validate.",
+      "evidence_sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ORIGINAL_VS_AUXILIARY_SCOPE",
+      "description": "Original interior-derived integer witness passes, rounded auxiliary system fails, outer rounding fails, and nominal-only exact obstruction cannot imply original impossibility.",
+      "evidence_sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "REPLICATION_AND_CAUSE",
+      "description": "Four streams collapse to one selected mathematical instance; nominal history obstruction narrows convergence-only explanation without diagnosing every rejection.",
+      "evidence_sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B10_FIRST_BLOCKED_FEASIBILITY_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260920T045228Z-codex-retention-builder-v1-4-54f87403"
+  },
+  "object_sha256": "7fee6d331f4ec61783ca4b3ec09e87d95234c828dc7361249ddb12ad8794dcb0",
+  "object_type": "review",
+  "prepublication_commit": "82f0c6b884dd572f48bfa6d489d793293c26c43b",
+  "prepublication_tree": "6b16a188a4f2c7c1ddaa83b22bd18e5a05e16df3",
+  "punches": [
+    {
+      "description": "Exact nominal lambda*b=-41459/2752512 history-subsystem certificate while original admission has integer witness; stronger proposal set empty at selected write.",
+      "evidence_sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6",
+      "punch_id": "NOMINAL_FEASIBILITY_MISMATCH",
+      "severity": "P1"
+    },
+    {
+      "description": "Identical systems per mode across four inspected tick5streamstates, not four independent cases or a repaired continuing trajectory.",
+      "evidence_sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6",
+      "punch_id": "ONE_SELECTED_INSTANCE",
+      "severity": "P1"
+    },
+    {
+      "description": "Interior rounded point passes original strictgate but not auxiliary linear system; outer relaxed primal yields no integer witness. No original-infeasibility certificate exists.",
+      "evidence_sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6",
+      "punch_id": "ROUNDING_AND_CERTIFICATE_SCOPE",
+      "severity": "P2"
+    },
+    {
+      "description": "Exact direct-coordinate construction is not sampled EP, transformer, physical or Lean result; stored8192bit guard is not universal intermediate arithmetic bound.",
+      "evidence_sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6",
+      "punch_id": "PRIVILEGED_NUMERIC_SCOPE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7883,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-b7dc6cb26cfa1baeb6871d721d44e074/RR03_B10_RESULTS_REVIEW_2026-09-20.md",
+    "sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e7bee9df2b4a14a8c7e6c2206f195084d1c13fb6ae8ec43b1be0a54e51d10ec6",
+    "role": "software_reviewer",
+    "session_id": "20260920T045400Z-fresh-lm-core-software-referee-5cf7a7ff"
+  },
+  "schema_version": 2,
+  "target_sha256": "8303ae86fe964a2caa4af3d8efe212adbfce582fe9ca79541e0c5977f4bca726",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-b7dc6cb26cfa1baeb6871d721d44e074",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d7088f0253342d26c0d655207eda3b59eb0860762fc65eff1c7e1a92143c93a5"
+}
