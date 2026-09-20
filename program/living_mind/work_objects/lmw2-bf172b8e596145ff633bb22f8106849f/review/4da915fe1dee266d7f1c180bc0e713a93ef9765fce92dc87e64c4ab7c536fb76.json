@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "FULL_CENSUS_AND_CUSTODY",
+      "description": "193pins,Candidate,artifactmanifest,native outputs and exact896observations13552queries56restores independently authenticated; no experiment rerun.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ACTUAL_CERTIFICATES_AND_CAUSAL_STATE",
+      "description": "1280 saved linear certificates, checkpoint transitions, attempted truth, exact readouts, operation/codec/workspace counts and all cost summaries checked independently of owner code.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STRONG_KV_NULL",
+      "description": "KV matches current/window competence, wins424expired queries and stores452B versus projected1318B; no total-query or storage advantage.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "ADMISSION_AND_RETENTION",
+      "description": "Delta admits128writes and correct targets yet loses122correct facts; mismatch admits128while preserving wrong answers, proving admission/preservation alone insufficient.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SAMPLED_AND_REALIZATION_BOUNDARY",
+      "description": "SH06 losses mix sampling variability and interference; saved sampler accounting is checked but no replay. Changed rational primitive and fixed development lineages do not validate oscillators or general learning.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B13_PROJECTED_LEARNER_TOY_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260920T224948Z-codex-retention-builder-v1-4-5d133f17"
+  },
+  "object_sha256": "4da915fe1dee266d7f1c180bc0e713a93ef9765fce92dc87e64c4ab7c536fb76",
+  "object_type": "review",
+  "prepublication_commit": "76f67b4cac4ba42efc86d2e7172919a7e1df0474",
+  "prepublication_tree": "0419a9afc938e306c77c44a5b27bed352d121f0c",
+  "punches": [
+    {
+      "description": "KV1936/1936 versus projected1512/1936 with max452B versus1318B; all424expired events retained only byKV.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "punch_id": "STRONGER_KV_RETAINS_MORE_WITH_FEWER_BYTES",
+      "severity": "P1"
+    },
+    {
+      "description": "Exact shared rational learner succeeds on finite supervised keyed observations, not a sampled oscillator or transformer realization, universal capacity or milestone completion.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "punch_id": "FINITE_REFERENCE_NOT_OSCILLATOR",
+      "severity": "P1"
+    },
+    {
+      "description": "Delta,SH06,mismatch admit every bank write without matching retained useful competence; reset admissions precede intentional clearing.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "punch_id": "ADMISSION_NOT_COMPETENCE",
+      "severity": "P1"
+    },
+    {
+      "description": "100 SH06 sampled losses are not100isolated causal state injuries; audit validates saved classifier/policy/tape accounting without PRG or sampler replay.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "punch_id": "SAMPLED_LOSS_AND_AUDIT_SCOPE",
+      "severity": "P2"
+    },
+    {
+      "description": "Minimum energy1469/5488 is far above1/64;7155max operations below50000. Four fixed development lineages and cooperative measurements do not establish stress capacity or equal-compute superiority.",
+      "evidence_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+      "punch_id": "EASY_GEOMETRY_AND_RESOURCE_SCOPE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 10138,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bf172b8e596145ff633bb22f8106849f/RR03_B13_TOY_REVIEW_2026-09-20.md",
+    "sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "96b23150638fae980d9636837fb032cf7db805243ab89f3a0b265cec598724ea",
+    "role": "software_reviewer",
+    "session_id": "20260920T230656Z-fresh-lm-core-software-referee-5b442032"
+  },
+  "schema_version": 2,
+  "target_sha256": "0a03e12ec6c05b5124be9c7965a4c721f9e62fb1c0e06ff19535ae2c5b4e0b30",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-bf172b8e596145ff633bb22f8106849f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c7f2bd32f0984604523646ef1ea651a8768877f5cb9082d09132b530a6356bb2"
+}
