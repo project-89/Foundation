@@ -1,0 +1,122 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "45853368ee584ce96ce57e8895b1cb76ce21f1f6cb4798a0ae6b1937c26751fb",
+    "role": "author",
+    "session_id": "20260920T222343Z-codex-retention-sensitivity-v12-author-c9c1305f"
+  },
+  "authorizing_decision_sha256": "5299ae5d9fecb124e167d2795c5c056dee12cbd728aeeb18827622bd374e18e1",
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-b13-projected-learner-formal",
+      "max_rung": 0,
+      "statement": "Prospective contract731d68d5 and clarification6fe55ab5 precede all source/proofsearch/evaluation. Source d9937078 preserves initial0384 attack and single corrected pass; accepted engineering dependency must bind actual28/28 planted fixtures,192pins and no evaluation/sampler/compiler. This corrected command independently authenticates193source/input pins and toolchain, exact7231byte Lean SHAc863180abc49e06c913f9695f4d391e645f1b6ae5ba22bb9d803528fc94e0640 and reversible10333byte stdin SHA1ea495c43036e783755b5aa7b207fc5e2c0ed9bf67eb9c93766f3a2c864ca7f4,35declaration markers. One serial owned Lean invocation and exactly24unique real axiom reports, allowed only propext/Classical.choice/Quot.sound, no sorry/admit/native_decide or new axioms. Proves finite rational dot/update identities, target correction and protected-readout preservation conditional on direction certificates, strict progress conditional on nonzero error and successful update, latest-truth induction step requiring correct previous protected readouts, sufficient triangle headroom bound, zero direction and conflicting-label obstruction, conditional floor-derived gain bound, threshold decoding, finite tick/slot expiry arithmetic and explicit two-dimensional all-shared nonorthogonal cue/dual/state/revision witnesses. Not a theorem that Gram-Schmidt/Python/codec/finite hardware/sampler/oscillators implement the rule. Runtime checks actual certificates separately; not a proof all unscreened16D eight-key geometries meet innovation/bit/operation/coordinate/codec budgets. Headroom triangle premise is sufficient not necessary: runtime reports its actual truth rather than treating final-coordinate bound as proof of it or adding triangle admission gate. Prior wrong answers may remain wrong; rejected attempts remain world truth. Concrete2D witness is finite nonvacuity, not actual evaluation-cue feasibility. No physical/EP/SH06/transformer/scientific/registry/NodeMeta/hypothesis-state/architecture/rung/infinite-learning or oscillator-milestone credit. Budget900s summed ACTUAL native wall including both preparations,134.52793s already spent; correctednative600s/570sinternal with cooperative monitoring and native stop before aggregate exhaustion, disqualify any sum above900 even if compiler passes; process-wait timeout alone does not bound setup,Lean16384MiBthreads1Elab.asyncfalse,24GiBcooperativeRSS,5GiBdisk,16MiBstreams. Authenticated inherited Mathlib COW and no-build dependency preflight, no Foundation supplement required; no cache rebuild/network/install/fullCI/fallback/unregisteredcompilerprobe. Independent FATAL-capable formal/software Review then distinct Decision; only after acceptance separately register frozen one-shot sevenarm toy896observations13552queries56freshprocesschecks7200native7080soft2GiBRSS5GiBdisk128MiBartifact, no retry/tuning/reseed/census reduction. Compiler success not runtime success; goal remains active. This is the sole same-Work generation1 authorized by CORRECTED Decision5299ae5d9fecb124e167d2795c5c056dee12cbd728aeeb18827622bd374e18e1, predecessor Spec6b8c07e1e6e509ddb37f8a767f973952b73dd648893fa3317fdffbcf87531f8a. Initial FATAL Candidate561a29a3 and Reviewc3384912 retain three proof-body errors and10sorryAx reports, allrawstreams preserved. Only dot_update/two_state_bound/two_state_revision proof bodies and formal_check Budget870to570 changed; all24theoremheaders/definitions, learner/controls/driver/fixtures and gates unchanged. Originalpins/manifests retained; new193pin inventory updates only two sourcepostimages plus FORMAL_CORRECTION.md. No freshWork identity or registration budget reset; native generation1 WorkSpec publication and explicit allow-new-attempt are required once, not unrestricted retries. Registration/coordination overhead is separate but actualnativepreparation remains paid. Independent exact corrected static review before compiler; no test/compiler/evaluation probes or further repair authorized."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-b13-projected-learner",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "72a876ae7be3d6bb2fd4e6b2b40ca3f4ce705ded356ff6f1dccbb3ac381f45fc",
+      "work_id": "lmw2-197818b3052d97163e650f6a3768ca47",
+      "work_spec_sha256": "217ee69e82e002371160e2a4981123b33ab27ccdd6453bf9bbe32a429e2c0d6d"
+    },
+    {
+      "decision_sha256": "46ca6a7ffa958ce77dbc6609b5a5c3ee166c6007652d86fc8598260f59fb6650",
+      "work_id": "lmw2-9107293f4d5fc2fdd8957c9d89d3276f",
+      "work_spec_sha256": "4bf9a6aad4a1592e8a9252cc1380eec520445ef32292be322c9120e04f613f89"
+    }
+  ],
+  "display_id": "RR03_B13_PROJECTED_LEARNER_FORMAL_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b13_projected_learner_v1.formal_check import main\nmain(sys.argv[3],sys.argv[4])\n",
+        "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/formal_corrected_pins.json",
+        "e163f067f3df627510f821dd87258a7a8273094d90ee2c8644990a991dd9bb7c",
+        "c863180abc49e06c913f9695f4d391e645f1b6ae5ba22bb9d803528fc94e0640",
+        "1ea495c43036e783755b5aa7b207fc5e2c0ed9bf67eb9c93766f3a2c864ca7f4"
+      ],
+      "command_id": "CHECK_RR03_B13_PROJECTED_LEARNER_FORMAL_V1",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 1,
+  "object_sha256": "1c02eaff78f86cd774831556969ae0093baceb7925fbf3fb8c29314fb9f8f012",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "6b8c07e1e6e509ddb37f8a767f973952b73dd648893fa3317fdffbcf87531f8a",
+  "prepublication_commit": "3ae5c41843fde7e4e21389cb34323c0de3bb3cfe",
+  "prepublication_tree": "3403ec6bfb23f5e518c07b2434721ff2578b6017",
+  "question": {
+    "protocol_evidence_id": "RR03_B13_CONTRACT_731d68d5_CLARIFICATION_6fe55ab5_SOURCE_d9937078",
+    "question_key": "FORMAL:RR03:B13:PROJECTED_LEARNER:V1",
+    "statement": "Do the 24 prospectively frozen finite rational certificate-consumer statements compile with only allowed axioms, including constructive shared nonorthogonal finite witnesses, without claiming a Python or oscillator refinement?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+      "experiments/lm_core/research_manifests/lmw2-e7f14aea38456499f2619f8df8e4fa0f.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+      "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/ProjectedLearner.lean"
+    ]
+  },
+  "work_id": "lmw2-e7f14aea38456499f2619f8df8e4fa0f"
+}
