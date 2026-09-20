@@ -1,0 +1,715 @@
+{
+  "complete": true,
+  "errors": [],
+  "exact_response_only": true,
+  "model_calls": 0,
+  "new_sampled_endpoints": 0,
+  "numpy": "2.2.6",
+  "python": "3.12.11 (main, Aug 15 2026, 17:23:14) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "seconds": 23.88743450003676,
+  "snapshots": {
+    "base24": {
+      "acquire": {
+        "acquired": 48,
+        "b8_joint": 2,
+        "empty_protection": 2,
+        "joint": 2,
+        "late_joint": 0,
+        "late_snapshots": 42,
+        "nonempty_joint": 0,
+        "preserved": 2,
+        "snapshots": 48
+      },
+      "b8_protected": {
+        "acquired": 21,
+        "b8_joint": 6,
+        "empty_protection": 2,
+        "joint": 7,
+        "late_joint": 2,
+        "late_snapshots": 42,
+        "nonempty_joint": 5,
+        "preserved": 7,
+        "snapshots": 48
+      },
+      "identity": {
+        "acquired": 0,
+        "b8_joint": 0,
+        "empty_protection": 2,
+        "joint": 0,
+        "late_joint": 0,
+        "late_snapshots": 42,
+        "nonempty_joint": 0,
+        "preserved": 48,
+        "snapshots": 48
+      },
+      "margin": {
+        "acquired": 35,
+        "b8_joint": 2,
+        "empty_protection": 2,
+        "joint": 9,
+        "late_joint": 3,
+        "late_snapshots": 42,
+        "nonempty_joint": 7,
+        "preserved": 9,
+        "snapshots": 48
+      },
+      "saved_primitive": {
+        "acquired": 20,
+        "b8_joint": 2,
+        "empty_protection": 2,
+        "joint": 2,
+        "late_joint": 0,
+        "late_snapshots": 42,
+        "nonempty_joint": 0,
+        "preserved": 4,
+        "snapshots": 48
+      }
+    },
+    "base8": {
+      "acquire": {
+        "acquired": 48,
+        "b8_joint": 2,
+        "empty_protection": 2,
+        "joint": 2,
+        "late_joint": 0,
+        "late_snapshots": 42,
+        "nonempty_joint": 0,
+        "preserved": 2,
+        "snapshots": 48
+      },
+      "b8_protected": {
+        "acquired": 41,
+        "b8_joint": 6,
+        "empty_protection": 2,
+        "joint": 5,
+        "late_joint": 0,
+        "late_snapshots": 42,
+        "nonempty_joint": 3,
+        "preserved": 5,
+        "snapshots": 48
+      },
+      "identity": {
+        "acquired": 0,
+        "b8_joint": 0,
+        "empty_protection": 2,
+        "joint": 0,
+        "late_joint": 0,
+        "late_snapshots": 42,
+        "nonempty_joint": 0,
+        "preserved": 48,
+        "snapshots": 48
+      },
+      "margin": {
+        "acquired": 45,
+        "b8_joint": 2,
+        "empty_protection": 2,
+        "joint": 25,
+        "late_joint": 19,
+        "late_snapshots": 42,
+        "nonempty_joint": 23,
+        "preserved": 25,
+        "snapshots": 48
+      },
+      "saved_primitive": {
+        "acquired": 19,
+        "b8_joint": 2,
+        "empty_protection": 2,
+        "joint": 2,
+        "late_joint": 0,
+        "late_snapshots": 42,
+        "nonempty_joint": 0,
+        "preserved": 3,
+        "snapshots": 48
+      }
+    },
+    "guard24": {
+      "acquire": {
+        "acquired": 48,
+        "b8_joint": 10,
+        "empty_protection": 10,
+        "joint": 12,
+        "late_joint": 6,
+        "late_snapshots": 42,
+        "nonempty_joint": 2,
+        "preserved": 12,
+        "snapshots": 48
+      },
+      "b8_protected": {
+        "acquired": 48,
+        "b8_joint": 31,
+        "empty_protection": 10,
+        "joint": 45,
+        "late_joint": 39,
+        "late_snapshots": 42,
+        "nonempty_joint": 35,
+        "preserved": 45,
+        "snapshots": 48
+      },
+      "identity": {
+        "acquired": 0,
+        "b8_joint": 0,
+        "empty_protection": 10,
+        "joint": 0,
+        "late_joint": 0,
+        "late_snapshots": 42,
+        "nonempty_joint": 0,
+        "preserved": 48,
+        "snapshots": 48
+      },
+      "margin": {
+        "acquired": 48,
+        "b8_joint": 10,
+        "empty_protection": 10,
+        "joint": 43,
+        "late_joint": 37,
+        "late_snapshots": 42,
+        "nonempty_joint": 33,
+        "preserved": 43,
+        "snapshots": 48
+      },
+      "saved_primitive": {
+        "acquired": 34,
+        "b8_joint": 8,
+        "empty_protection": 10,
+        "joint": 10,
+        "late_joint": 6,
+        "late_snapshots": 42,
+        "nonempty_joint": 2,
+        "preserved": 15,
+        "snapshots": 48
+      }
+    },
+    "guard8": {
+      "acquire": {
+        "acquired": 48,
+        "b8_joint": 9,
+        "empty_protection": 9,
+        "joint": 21,
+        "late_joint": 15,
+        "late_snapshots": 42,
+        "nonempty_joint": 12,
+        "preserved": 21,
+        "snapshots": 48
+      },
+      "b8_protected": {
+        "acquired": 48,
+        "b8_joint": 44,
+        "empty_protection": 9,
+        "joint": 48,
+        "late_joint": 42,
+        "late_snapshots": 42,
+        "nonempty_joint": 39,
+        "preserved": 48,
+        "snapshots": 48
+      },
+      "identity": {
+        "acquired": 0,
+        "b8_joint": 0,
+        "empty_protection": 9,
+        "joint": 0,
+        "late_joint": 0,
+        "late_snapshots": 42,
+        "nonempty_joint": 0,
+        "preserved": 48,
+        "snapshots": 48
+      },
+      "margin": {
+        "acquired": 48,
+        "b8_joint": 9,
+        "empty_protection": 9,
+        "joint": 47,
+        "late_joint": 41,
+        "late_snapshots": 42,
+        "nonempty_joint": 38,
+        "preserved": 47,
+        "snapshots": 48
+      },
+      "saved_primitive": {
+        "acquired": 32,
+        "b8_joint": 7,
+        "empty_protection": 9,
+        "joint": 21,
+        "late_joint": 17,
+        "late_snapshots": 42,
+        "nonempty_joint": 14,
+        "preserved": 30,
+        "snapshots": 48
+      }
+    }
+  },
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 20
+  },
+  "trajectories": {
+    "acquire:24:0": {
+      "admitted": 24,
+      "cohorts": {
+        "current": {
+          "correct": 14,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 0,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 4,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 3,
+          "queries": 4
+        }
+      },
+      "correct": 21,
+      "max_checkpoint_bytes": 939,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "acquire:24:1": {
+      "admitted": 24,
+      "cohorts": {
+        "current": {
+          "correct": 15,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 1,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 4,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 4,
+          "queries": 4
+        }
+      },
+      "correct": 24,
+      "max_checkpoint_bytes": 939,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "acquire:8:0": {
+      "admitted": 24,
+      "cohorts": {
+        "current": {
+          "correct": 14,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 0,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 4,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 3,
+          "queries": 4
+        }
+      },
+      "correct": 21,
+      "max_checkpoint_bytes": 836,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 2
+    },
+    "acquire:8:1": {
+      "admitted": 24,
+      "cohorts": {
+        "current": {
+          "correct": 15,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 1,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 4,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 4,
+          "queries": 4
+        }
+      },
+      "correct": 24,
+      "max_checkpoint_bytes": 836,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 2
+    },
+    "equality:24:0": {
+      "admitted": 7,
+      "cohorts": {
+        "current": {
+          "correct": 4,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 3,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 4,
+          "queries": 4
+        }
+      },
+      "correct": 15,
+      "max_checkpoint_bytes": 939,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "equality:24:1": {
+      "admitted": 7,
+      "cohorts": {
+        "current": {
+          "correct": 4,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 2,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 0,
+          "queries": 4
+        }
+      },
+      "correct": 10,
+      "max_checkpoint_bytes": 939,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "equality:8:0": {
+      "admitted": 7,
+      "cohorts": {
+        "current": {
+          "correct": 4,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 3,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 4,
+          "queries": 4
+        }
+      },
+      "correct": 15,
+      "max_checkpoint_bytes": 836,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "equality:8:1": {
+      "admitted": 7,
+      "cohorts": {
+        "current": {
+          "correct": 4,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 2,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 0,
+          "queries": 4
+        }
+      },
+      "correct": 10,
+      "max_checkpoint_bytes": 836,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "identity:24:0": {
+      "admitted": 0,
+      "cohorts": {
+        "current": {
+          "correct": 0,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 0,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 0,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 0,
+          "queries": 4
+        }
+      },
+      "correct": 0,
+      "max_checkpoint_bytes": 939,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 4
+    },
+    "identity:24:1": {
+      "admitted": 0,
+      "cohorts": {
+        "current": {
+          "correct": 0,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 0,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 0,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 0,
+          "queries": 4
+        }
+      },
+      "correct": 0,
+      "max_checkpoint_bytes": 939,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 4
+    },
+    "identity:8:0": {
+      "admitted": 0,
+      "cohorts": {
+        "current": {
+          "correct": 0,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 0,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 0,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 0,
+          "queries": 4
+        }
+      },
+      "correct": 0,
+      "max_checkpoint_bytes": 836,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 4
+    },
+    "identity:8:1": {
+      "admitted": 0,
+      "cohorts": {
+        "current": {
+          "correct": 0,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 0,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 0,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 0,
+          "queries": 4
+        }
+      },
+      "correct": 0,
+      "max_checkpoint_bytes": 836,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 4
+    },
+    "kv:0:0": {
+      "admitted": 24,
+      "cohorts": {
+        "current": {
+          "correct": 16,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 4,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 4,
+          "queries": 4
+        }
+      },
+      "correct": 28,
+      "max_checkpoint_bytes": 518,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "kv:0:1": {
+      "admitted": 24,
+      "cohorts": {
+        "current": {
+          "correct": 16,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 4,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 4,
+          "queries": 4
+        }
+      },
+      "correct": 28,
+      "max_checkpoint_bytes": 518,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "margin:24:0": {
+      "admitted": 9,
+      "cohorts": {
+        "current": {
+          "correct": 7,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 3,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 4,
+          "queries": 4
+        }
+      },
+      "correct": 18,
+      "max_checkpoint_bytes": 939,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "margin:24:1": {
+      "admitted": 7,
+      "cohorts": {
+        "current": {
+          "correct": 4,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 2,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 0,
+          "queries": 4
+        }
+      },
+      "correct": 10,
+      "max_checkpoint_bytes": 939,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "margin:8:0": {
+      "admitted": 9,
+      "cohorts": {
+        "current": {
+          "correct": 7,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 3,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 4,
+          "queries": 4
+        }
+      },
+      "correct": 18,
+      "max_checkpoint_bytes": 836,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    },
+    "margin:8:1": {
+      "admitted": 7,
+      "cohorts": {
+        "current": {
+          "correct": 4,
+          "queries": 16
+        },
+        "historical": {
+          "correct": 4,
+          "queries": 4
+        },
+        "immediate": {
+          "correct": 2,
+          "queries": 4
+        },
+        "protected": {
+          "correct": 0,
+          "queries": 4
+        }
+      },
+      "correct": 10,
+      "max_checkpoint_bytes": 836,
+      "observations": 24,
+      "queries": 28,
+      "unavailable_history": 0
+    }
+  }
+}
