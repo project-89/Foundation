@@ -20,8 +20,10 @@ and strong full-budget KV. The sampled baseline has128 coordinates and its own
 integer bound32768; it does not inherit the projected learner's retention law.
 Its current addresses use the old17-key namespace, including the evaluated0..7;
 larger numeric keys receive an explicit address-capacity refusal, not remapping.
-The delta control uses the same protected geometry diagnostics and pays their
-cost, but its actual direction is the unprotected unit-norm cue correction.
+The delta control computes only the unprotected normalized cue correction: no
+irrelevant protected-geometry failure may weaken that control. Paid actual
+coordinate headroom, gain and triangle-bound diagnostics are reported without
+using the conservative triangle premise as an extra admission gate.
 
 `experiment.py` implements the frozen896 observations,13552 scored queries and
 56 fresh-process checks. It also pays separate before-write diagnostic reads

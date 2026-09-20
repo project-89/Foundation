@@ -99,6 +99,8 @@ class Meter:
         return rat(x)
 
     def binary(self, a, b, op):
+        if op == "div" and self.compare(b, F(0), "eq"):
+            raise CertificateError("division by zero")
         self.tick()
         self.checked(a); self.checked(b)
         if op == "add":
@@ -108,8 +110,6 @@ class Meter:
         elif op == "mul":
             value = a * b
         elif op == "div":
-            if b == 0:
-                raise CertificateError("division by zero")
             value = a / b
         else:
             raise ValueError("operation")
@@ -119,6 +119,9 @@ class Meter:
     def sub(self, a, b): return self.binary(a, b, "sub")
     def mul(self, a, b): return self.binary(a, b, "mul")
     def div(self, a, b): return self.binary(a, b, "div")
+
+    def absolute(self, a):
+        return self.mul(F(-1), a) if self.compare(a, F(0), "lt") else a
 
     def compare(self, a, b, kind):
         self.tick(); self.checked(a); self.checked(b)
@@ -158,6 +161,17 @@ def cue(domain, lineage, kind, key, meter=None):
 
 def direction(c, protected, meter, mode):
     """Construct AND check the actual residual, including dependent cue spans."""
+    if mode == "delta":
+        # No protected-geometry computation can refuse the unprotected control.
+        meter.reserve(0)
+        norm = meter.dot(c, c)
+        v = tuple(meter.div(x, norm) for x in c)
+        target_dot = meter.dot(c, v)
+        if not meter.compare(target_dot, F(1), "eq"):
+            raise CertificateError("normalized unprotected target")
+        return v, {"cue": [wire(x) for x in c], "direction": [wire(x) for x in v],
+                   "normalizer": wire(norm), "target_dot": wire(target_dot),
+                   "protected_cues": [], "mechanism": "unprotected_normalized_delta"}
     meter.reserve(len(protected))
     basis, norms = [], []
     for p in protected:
@@ -196,22 +210,17 @@ def direction(c, protected, meter, mode):
                               for x, z in zip(reconstructed, b, strict=True))
     if not all(meter.compare(x, y, "eq") for x, y in zip(reconstructed, residual, strict=True)):
         raise CertificateError("residual reconstruction")
-    if mode == "delta":
-        # Matched unprotected law: same measured cue, never the protected floor.
-        norm = meter.dot(c, c)
-        v = tuple(meter.div(x, norm) for x in c)
-    else:
-        if meter.compare(energy, FLOOR, "lt"):
-            trace["refusal"] = "innovation_floor"
-            return None, trace
-        v = tuple(meter.div(x, energy) for x in residual)
+    if meter.compare(energy, FLOOR, "lt"):
+        trace["refusal"] = "innovation_floor"
+        return None, trace
+    v = tuple(meter.div(x, energy) for x in residual)
     target_dot = meter.dot(c, v)
     collateral = [meter.dot(p, v) for p in protected]
     trace.update(direction=[wire(x) for x in v], target_dot=wire(target_dot),
                  protected_dots=[wire(x) for x in collateral])
     if not meter.compare(target_dot, F(1), "eq"):
         raise CertificateError("normalized target")
-    if mode != "delta" and not all(meter.compare(x, F(0), "eq") for x in collateral):
+    if not all(meter.compare(x, F(0), "eq") for x in collateral):
         raise CertificateError("normalized protection")
     return v, trace
 
@@ -228,10 +237,26 @@ def propose(weights, c, protected, value, meter, mode):
         after.append(tuple(meter.add(x, meter.mul(error, d)) for x, d in zip(w, v, strict=True)))
     trace.update(old_scores=[wire(x) for x in old_scores], errors=[wire(x) for x in errors])
     fits = True
-    for row in after:
-        for x in row:
+    coordinate_headroom, triangle_bounds, triangle_premises, gains = [], [], [], []
+    normalizer = unwire(trace["normalizer"] if mode == "delta" else trace["energy"])
+    for bit, row in enumerate(after):
+        gain = meter.div(errors[bit], normalizer)
+        gain_ceiling = meter.mul(F(64), meter.absolute(errors[bit]))
+        gains.append({"coefficient": wire(gain), "floor_bound": wire(gain_ceiling),
+                      "floor_bound_holds": meter.compare(meter.absolute(gain), gain_ceiling, "le")})
+        rooms, bounds, premises = [], [], []
+        for index, x in enumerate(row):
             fits = meter.compare(F(-BOUND), x, "le") and fits
             fits = meter.compare(x, F(BOUND), "le") and fits
+            rooms.append(wire(meter.sub(F(BOUND), meter.absolute(x))))
+            bound = meter.add(meter.absolute(weights[bit][index]),
+                meter.mul(meter.absolute(errors[bit]), meter.absolute(v[index])))
+            bounds.append(wire(bound)); premises.append(meter.compare(bound, F(BOUND), "le"))
+        coordinate_headroom.append(rooms); triangle_bounds.append(bounds); triangle_premises.append(premises)
+    trace.update(coordinate_headroom=coordinate_headroom, triangle_bounds=triangle_bounds,
+                 triangle_headroom_premises=triangle_premises, gains=gains,
+                 coordinate_bound_passed=fits,
+                 triangle_and_gain_are_diagnostics_not_extra_admission_gates=True)
     if not fits:
         trace["refusal"] = "coordinate_bound"
         return None, trace
@@ -335,10 +360,10 @@ class Memory:
                     raise Refusal("current_capacity")
                 ids = ([k for k in work.keys if k != key] if kind == "C" else
                        [s for s, tag in enumerate(work.tags) if tag is not None and s != slot])
-                protected = [work._cue(kind, k, meter) for k in ids]
+                protected = [] if self.mode == "delta" else [work._cue(kind, k, meter) for k in ids]
                 candidate, detail = propose(getattr(work, name), work._cue(kind, address, meter),
                     protected, supplied, meter, "delta" if self.mode == "delta" else "projected")
-                trace.update(detail, protected_ids=ids)
+                trace.update(detail, protected_ids=[] if self.mode == "delta" else ids, reference_ids=ids)
                 if candidate is None:
                     continue
                 if self.mode == "zero":

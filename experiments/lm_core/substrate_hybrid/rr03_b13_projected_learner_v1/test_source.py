@@ -71,6 +71,10 @@ class Planted(unittest.TestCase):
             self.assertEqual(L.Meter().dot(b[bit], c), F(1 if 5 >> bit & 1 else -1))
             self.assertEqual(L.Meter().dot(b[bit], d), F(1 if 2 >> bit & 1 else -1))
         self.assertEqual(trace["protected_dots"], [[0, 1]])
+        self.assertTrue(trace["coordinate_bound_passed"])
+        self.assertTrue(trace["triangle_and_gain_are_diagnostics_not_extra_admission_gates"])
+        self.assertEqual(len(trace["coordinate_headroom"]), 3)
+        self.assertEqual(len(trace["gains"]), 3)
 
     def test_revisions_exclude_old_target(self):
         c, d = dense_cues()
@@ -103,6 +107,12 @@ class Planted(unittest.TestCase):
         b, _ = L.propose(a, d, [c], 0, L.Meter(), "delta")
         self.assertEqual(L.Meter().dot(b[0], d), -1)
         self.assertLess(L.Meter().dot(b[0], c), F(1, 2))
+        class ForbiddenGeometry:
+            def __iter__(self):
+                raise AssertionError("delta inspected irrelevant protected geometry")
+        clean, _ = L.propose(a, d, [], 0, L.Meter(), "delta")
+        untouched, _ = L.propose(a, d, ForbiddenGeometry(), 0, L.Meter(), "delta")
+        self.assertEqual(untouched, clean)
 
     def test_protection_does_not_make_wrong_answers_true(self):
         c, d = dense_cues()
@@ -117,6 +127,13 @@ class Planted(unittest.TestCase):
         self.assertIsNone(result)
         self.assertGreater(meter.operations, 100)
         self.assertLessEqual(meter.peak_slots_bound, L.SLOT_LIMIT)
+        division = L.Meter()
+        self.assertEqual(division.div(F(1), F(1)), 1)
+        self.assertEqual(division.operations, 2)  # Denominator comparison and division.
+        cancellation, trace = L.propose(((F(32),) * 16,) * 3, c, [], 7, L.Meter(), "projected")
+        self.assertIsNotNone(cancellation)
+        self.assertTrue(trace["coordinate_bound_passed"])
+        self.assertFalse(any(p for row in trace["triangle_headroom_premises"] for p in row))
 
     def test_budget_does_not_reset_after_refusal(self):
         meter = L.Meter(1)
@@ -199,6 +216,9 @@ class Planted(unittest.TestCase):
         bad = json.loads(initial); bad.update(clock=5, tags=[[0, 1], None, None, None])
         with self.assertRaises(ValueError): L.Memory.restore(L.canonical(bad))
         with self.assertRaises(ValueError): L.Memory.restore(initial.replace(b'"clock":0', b'"clock":0,"clock":0'))
+        with patch.object(C.json, "loads", side_effect=AssertionError("parsed before byte guard")):
+            for bad in (b" " * (L.BYTE_LIMIT + 1), "not bytes"):
+                with self.assertRaises(ValueError): C.restore(bad)
 
     def test_invalid_observation_is_atomic(self):
         m = L.Memory(); m.observe(0, 1, 1); raw = m.checkpoint()
@@ -213,6 +233,21 @@ class Planted(unittest.TestCase):
         self.assertEqual(m.read(8)[0], 0)
         self.assertEqual(m.read(0, 1)[0], 0)
         self.assertEqual(C.Control.restore(m.checkpoint()).checkpoint(), m.checkpoint())
+        tiny = C.Control("kv")
+        tiny.clock, tiny.records = 1, [[1, 0, 0]]  # Planted codec boundary, not competence.
+        ceiling = len(tiny.checkpoint())
+        with patch.object(L, "BYTE_LIMIT", ceiling):
+            report = tiny.observe(65535, 7, 2)
+        self.assertFalse(report["current"]["admitted"])
+        self.assertFalse(report["history"]["admitted"])
+        self.assertEqual(tiny.records, [[1, 0, 0]])
+        self.assertEqual(tiny.current, {})
+        self.assertEqual(report["cost"]["record_evictions"], 0)
+        self.assertEqual(report["cost"]["attempted_record_evictions"], 2)
+        self.assertEqual(report["cost"]["discarded_record_evictions"], 2)
+        self.assertEqual(report["cost"]["checkpoint_serialization_refusals"], 4)
+        self.assertEqual(report["cost"]["checkpoint_serializations"], 7)
+        self.assertGreater(report["cost"]["codec_bytes"], 8 * ceiling)
 
     def test_sh06_wrapper_calls_unchanged_atoms_without_sampling(self):
         m = C.Control("sh06")
@@ -259,6 +294,9 @@ class Planted(unittest.TestCase):
     def test_restore_nonce_is_repeatable_and_separate(self):
         self.assertEqual(E.restore_nonce(0, "sh06", 16), E.restore_nonce(0, "sh06", 16))
         self.assertNotEqual(E.restore_nonce(0, "sh06", 16), E.restore_nonce(1, "sh06", 16))
+        with patch.object(C, "restore", side_effect=AssertionError("decoded before nonce guard")):
+            for bad in (b"", bytes(31), bytes(33), "0" * 32):
+                with self.assertRaises(ValueError): C.read_batch(b"unused", [], bad)
 
     def test_formal_source_inventory_and_reversible_assembly(self):
         source = Path(__file__).with_name("ProjectedLearner.lean").read_text()

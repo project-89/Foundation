@@ -41,7 +41,7 @@ def main():
         print(json.dumps({"source_fixtures": result.testsRun, "errors": len(result.errors),
             "failures": len(result.failures), "seconds": time.monotonic() - started,
             "evaluation_executed": False, "sampler_executed": False, "compiler_executed": False}), flush=True)
-        if not result.wasSuccessful():
+        if result.testsRun != 28 or not result.wasSuccessful():
             raise RuntimeError("source fixtures failed; no automatic retry")
         if shutil.disk_usage(".").free < 5 * 1024**3 or time.monotonic() - started > 270:
             raise RuntimeError("source final budget")

@@ -28,7 +28,7 @@ class Control:
         self.bank = C.initial(128, 75, 4) if arm == "sh06" else None
         self.current, self.records = {}, []
 
-    def checkpoint(self):
+    def checkpoint(self, cost=None):
         data = {"version": "RR03-B13-control-v1", "arm": self.arm,
                 "domain": self.domain, "lineage": self.lineage, "clock": self.clock}
         if self.arm == "sh06":
@@ -36,14 +36,22 @@ class Control:
         else:
             data.update(current=[[k, v] for k, v in sorted(self.current.items())], records=self.records)
         raw = L.canonical(data)
+        if cost is not None:
+            cost["codec_bytes"] += len(raw)
+            cost["checkpoint_serializations"] += 1
         if len(raw) > L.BYTE_LIMIT:
+            if cost is not None:
+                cost["checkpoint_serialization_refusals"] += 1
             raise L.Refusal("checkpoint_bytes")
         return raw
 
     @classmethod
-    def restore(cls, raw):
+    def restore(cls, raw, cost=None):
         if type(raw) is not bytes or len(raw) > L.BYTE_LIMIT:
             raise ValueError("control checkpoint bytes")
+        if cost is not None:
+            cost["codec_bytes"] += len(raw)
+            cost["checkpoint_decodings"] += 1
         data = json.loads(raw, object_pairs_hook=L.unique)
         if type(data) is not dict or data.get("version") != "RR03-B13-control-v1":
             raise ValueError("control checkpoint version")
@@ -93,18 +101,21 @@ class Control:
                 L.integer(key, 0, 65535); L.integer(value, 0, 7)
                 last = tick
             obj.records = records
-        if obj.checkpoint() != raw:
+        if obj.checkpoint(cost) != raw:
             raise ValueError("noncanonical control checkpoint")
         return obj
 
     def observe(self, key, value, tick, innovation=None):
         L.integer(key, 0, 65535); L.integer(value, 0, 7); L.integer(tick, self.clock + 1, 65535)
-        before = self.checkpoint()
-        work = self.restore(before)
-        work.clock = tick
         report = {"current": {"admitted": False}, "history": {"admitted": False},
-                  "cost": {"metadata_scans": 0, "record_evictions": 0, "codec_bytes": len(before)}}
+                  "cost": {"metadata_scans": 0, "record_evictions": 0,
+                           "attempted_record_evictions": 0, "discarded_record_evictions": 0,
+                           "codec_bytes": 0, "checkpoint_serializations": 0,
+                           "checkpoint_serialization_refusals": 0, "checkpoint_decodings": 0}}
         cost = report["cost"]
+        before = self.checkpoint(cost)
+        work = self.restore(before, cost)
+        work.clock = tick
         if self.arm == "kv":
             for name in ("current", "history"):
                 old_current, old_records = dict(work.current), deepcopy(work.records)
@@ -116,8 +127,7 @@ class Control:
                 evicted = 0
                 while True:
                     try:
-                        raw = work.checkpoint()
-                        cost["codec_bytes"] += len(raw)
+                        raw = work.checkpoint(cost)
                         report[name]["admitted"] = True
                         cost["record_evictions"] += evicted
                         break
@@ -125,8 +135,10 @@ class Control:
                         # Full-byte control, not a hand-imposed eight-key/four-tick cap.
                         if work.records and (name == "current" or len(work.records) > 1):
                             work.records.pop(0); evicted += 1
+                            cost["attempted_record_evictions"] += 1
                         else:
                             work.current, work.records = old_current, old_records
+                            cost["discarded_record_evictions"] += evicted
                             report[name]["refusal"] = "checkpoint_bytes"
                             break
         else:
@@ -164,14 +176,14 @@ class Control:
                 else:
                     work.tags[slot] = [key, tick]
                 try:
-                    raw = work.checkpoint(); cost["codec_bytes"] += len(raw)
+                    raw = work.checkpoint(cost)
                     trace["admitted"] = True
                 except L.Refusal:
                     work.bank, work.keys, work.tags = old_bank, old_keys, old_tags
                     trace["refusal"] = "checkpoint_bytes"
                 trace["bits"] = bit_trace
             report["tapes"] = stream.audit()
-        after = work.checkpoint(); cost["codec_bytes"] += len(after)
+        after = work.checkpoint(cost)
         self.__dict__.update(work.__dict__)
         report.update(before_sha256=sha256(before).hexdigest(), after_sha256=sha256(after).hexdigest())
         return report
@@ -212,7 +224,11 @@ def make(arm, domain, lineage):
 
 
 def restore(raw):
+    if type(raw) is not bytes or len(raw) > L.BYTE_LIMIT:
+        raise ValueError("checkpoint bytes")
     data = json.loads(raw, object_pairs_hook=L.unique)
+    if type(data) is not dict:
+        raise ValueError("checkpoint object")
     if data.get("version") == "RR03-B13-linear-v1":
         return L.Memory.restore(raw)
     return Control.restore(raw)
@@ -220,6 +236,8 @@ def restore(raw):
 
 def read_batch(raw, requests, nonce):
     """Only a checkpoint and read inputs enter the fresh-process boundary."""
+    if type(nonce) is not bytes or len(nonce) != 32:
+        raise ValueError("read-only restore nonce")
     memory = restore(raw)
     if type(requests) is not list or len(requests) > 12:
         raise ValueError("restore query bound")

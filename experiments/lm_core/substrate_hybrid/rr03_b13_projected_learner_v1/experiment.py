@@ -106,11 +106,14 @@ def geometry(domain, lineage):
             "accounting": meter.audit(), "selection": "unscreened; no replacement"}
 
 
-def fresh_check(memory, lineage, arm, tick, history, budget, pc):
+def fresh_check(memory, lineage, arm, tick, history, budget, pc, writer):
     checkpoint = memory.checkpoint()
     nonce = restore_nonce(lineage, arm, tick)
     req = [[key, None] for key in range(8)] + [[key, t] for t, key, _ in reversed(history[-4:])]
     payload = L.canonical({"checkpoint_hex": checkpoint.hex(), "requests": req, "nonce": nonce.hex()})
+    writer.emit({"kind": "fresh_restore_started", "lineage": lineage, "arm": arm, "tick": tick,
+                 "checkpoint_hex": checkpoint.hex(), "requests": req, "nonce": nonce.hex(),
+                 "partial_consumption_known": False})
     expected = C.read_batch(checkpoint, req, nonce)
     # Existing owned-group supervisor: bounded streams, time, RSS, quiescence.
     stdout = pc.run_bounded([sys.executable, "-I", "-B", "-c", CHILD], budget, payload)
@@ -238,7 +241,8 @@ def main():
                                  "unchanged": transitions, "target_correct": after_current[key]})
                     if tick in (16, 32):
                         current_id = f"{lineage}:{arm}:{tick}:fresh_restore"
-                        row = fresh_check(memory, lineage, arm, tick, history, budget, pc)
+                        stream = None  # Never attribute a preceding query's tape to a restore failure.
+                        row = fresh_check(memory, lineage, arm, tick, history, budget, pc, writer)
                         writer.emit(row)
                         for detail in row["result"]["details"]:
                             # Both parent and child perform the same reads.
