@@ -1,0 +1,68 @@
+{
+  "claim": {
+    "claim_id": "rr03-b13-projected-learner-formal",
+    "max_rung": 0,
+    "statement": "Prospective contract731d68d5 and clarification6fe55ab5 precede all source/proofsearch/evaluation. Source d9937078 preserves initial0384 attack and single corrected pass; accepted engineering dependency must bind actual28/28 planted fixtures,192pins and no evaluation/sampler/compiler. This command independently authenticates same192source/input pins and toolchain, exact7115byte Lean SHA60aee29829d7eaf554353895caede8e2b6861bbb7ec59e537dd973bd780c090d and reversible10217byte stdin SHAed1312b112a7eae87e0e6f38147594772a484c91205328ce8d5bcdfb7f06ba0c,35declaration markers. One serial owned Lean invocation and exactly24unique real axiom reports, allowed only propext/Classical.choice/Quot.sound, no sorry/admit/native_decide or new axioms. Proves finite rational dot/update identities, target correction and protected-readout preservation conditional on direction certificates, strict progress conditional on nonzero error and successful update, latest-truth induction step requiring correct previous protected readouts, sufficient triangle headroom bound, zero direction and conflicting-label obstruction, conditional floor-derived gain bound, threshold decoding, finite tick/slot expiry arithmetic and explicit two-dimensional all-shared nonorthogonal cue/dual/state/revision witnesses. Not a theorem that Gram-Schmidt/Python/codec/finite hardware/sampler/oscillators implement the rule. Runtime checks actual certificates separately; not a proof all unscreened16D eight-key geometries meet innovation/bit/operation/coordinate/codec budgets. Headroom triangle premise is sufficient not necessary: runtime reports its actual truth rather than treating final-coordinate bound as proof of it or adding triangle admission gate. Prior wrong answers may remain wrong; rejected attempts remain world truth. Concrete2D witness is finite nonvacuity, not actual evaluation-cue feasibility. No physical/EP/SH06/transformer/scientific/registry/NodeMeta/hypothesis-state/architecture/rung/infinite-learning or oscillator-milestone credit. Budget900s aggregate initial plus atmostone explicitly adjudicated corrected proof recheck,870sinternal,Lean16384MiBthreads1Elab.asyncfalse,24GiBcooperativeRSS,5GiBdisk,16MiBstreams. Authenticated inherited Mathlib COW and no-build dependency preflight, no Foundation supplement required; no cache rebuild/network/install/fullCI/fallback/unregisteredcompilerprobe. Independent FATAL-capable formal/software Review then distinct Decision; only after acceptance separately register frozen one-shot sevenarm toy896observations13552queries56freshprocesschecks7200native7080soft2GiBRSS5GiBdisk128MiBartifact, no retry/tuning/reseed/census reduction. Compiler success not runtime success; goal remains active."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b13_projected_learner_v1.formal_check import main\nmain(sys.argv[3],sys.argv[4])\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/source_pins.json",
+      "718ff1ddf83c3ce3664115798c70e302fcaca98288a5f848bb21e57205f5c841",
+      "60aee29829d7eaf554353895caede8e2b6861bbb7ec59e537dd973bd780c090d",
+      "ed1312b112a7eae87e0e6f38147594772a484c91205328ce8d5bcdfb7f06ba0c"
+    ],
+    "command_id": "CHECK_RR03_B13_PROJECTED_LEARNER_FORMAL_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "72a876ae7be3d6bb2fd4e6b2b40ca3f4ce705ded356ff6f1dccbb3ac381f45fc",
+      "work_id": "lmw2-197818b3052d97163e650f6a3768ca47",
+      "work_spec_sha256": "217ee69e82e002371160e2a4981123b33ab27ccdd6453bf9bbe32a429e2c0d6d"
+    },
+    {
+      "decision_sha256": "46ca6a7ffa958ce77dbc6609b5a5c3ee166c6007652d86fc8598260f59fb6650",
+      "work_id": "lmw2-9107293f4d5fc2fdd8957c9d89d3276f",
+      "work_spec_sha256": "4bf9a6aad4a1592e8a9252cc1380eec520445ef32292be322c9120e04f613f89"
+    }
+  ],
+  "display_id": "RR03_B13_PROJECTED_LEARNER_FORMAL_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B13_CONTRACT_731d68d5_CLARIFICATION_6fe55ab5_SOURCE_d9937078",
+  "question": "Do the 24 prospectively frozen finite rational certificate-consumer statements compile with only allowed axioms, including constructive shared nonorthogonal finite witnesses, without claiming a Python or oscillator refinement?",
+  "question_key": "FORMAL:RR03:B13:PROJECTED_LEARNER:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "Foundation"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b13-projected-learner",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b13_projected_learner_v1/ProjectedLearner.lean"
+  ]
+}
