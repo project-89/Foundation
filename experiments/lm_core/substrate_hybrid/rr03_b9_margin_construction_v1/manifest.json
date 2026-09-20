@@ -1,0 +1,38 @@
+{
+  "display_id": "RR03_B9_MARGIN_CONSTRUCTION_TRAJECTORIES_V1",
+  "question_key": "RR03:B9:MARGIN_CONSTRUCTION_TRAJECTORIES:V1",
+  "question": "Do answer-margin inequalities improve exact-verified protected writes under a common ruler, and can this analytic controller sustain complete finite observation/query trajectories?",
+  "protocol_evidence_id": "RR03_B9_CONTRACT_d8480ce3",
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b9_margin_construction_v1/artifacts/margins_v1"
+  ],
+  "command": {
+    "command_id": "RUN_RR03_B9_MARGIN_TRAJECTORIES_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b9_margin_construction_v1.experiment import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b9_margin_construction_v1/source_pins.json",
+      "5023394fcf1da84bcc586f041c78e4aac14cfc01084fb780d9ff151a96ac3d7c"
+    ]
+  },
+  "claim": {
+    "claim_id": "rr03-b9-margin-construction-trajectories",
+    "max_rung": 0,
+    "statement": "Prospective contract d8480ce3 before implementation/results. One registered development toy:20 planted fixtures including real nonlinear inverse, then complete192 saved B7 snapshots with5 operators960outputs, then18 complete analytic trajectories432observations504queries936operations regardless of Part A outcome. All162 source/input pins checked before imports. New COMMON B9 ruler applied to every operator: six target margins strictly>1/32; every other known atom preserves its own exact mean label and margin>=min(old margin,1/32), abstention remains in closed[31/64,1/2]. No protected atom or failed/rejected input omitted; old truth never proposal/admission input. Retain original B8 near-equality metrics separately, never compare counts under different rulers as same efficacy. Five snapshot operators identity/saved B7 proposal/archived B8 protected/new halfspace acquisition/new halfspace protected; full original-arm/case/tick>3 denominators and raw per-atom exact rational checks. All arms zero tuning/sweeps, fixed256 cyclic Dykstra halfspace/box sweeps with reset corrections, terminal only, no restarts/best iterate. Fixed128 bounded integer coordinates/support4/88current40history pools. Odd response proposal model, current targets nominal1/16 mean margin, protected constraints exact floor plus1/4096 inward padding, then original nonlinear exact verification; numerical residual/failure is not infeasibility. Trajectories: identity/acquisition/equality-proposal/margin-proposal for H8,H24 and two known B7 cases, plus unchanged strong exactKV twice. Same24observations28queries each; equality and margin use common B9 joint admission, acquisition target-only, identity reject. One candidate, exact whole-checkpoint rollback; admitted history only, all attempted-world inputs remain in query scoring. Canonical same-process restore each operation with full operator/schema/metadata/state<=16384bytes. Exact mean reader is privileged, not stochastic endpoint sampling or primitive EP learning. Exact response access/global solver, known task and cases, wrong-label preservation and changed update rule explicitly disclosed. No new model/tape/train/Lean/cache/network/dependency/fullCI/deletion; original B7/B8 results and custody scar unchanged.900s command bound,780s driver soft stop,5GiB disk floor,16MiB streams,32MiB artifacts; exactPython3.12.11 NumPy2.2.6, single serial process, preserve partial failures and no automatic retry. Independent FATAL-capable source/results SOFTWARE Review and distinct Decision, bounded initial plus atmostone adjudicated recheck; correct report AND object lease scopes. No physical/sampled reliability/primitive realizability/held-out generalization/superiority/theorem/scientific/architecture/hypothesis-state/registry/rung/full RR03-B/infinite-learning credit. Finite exact-response trajectory success, if any, is not a transformer learning result."
+  },
+  "scheduling": {
+    "concurrency_group": "rr03-b9-margin-construction",
+    "resource_class": "experiment_light",
+    "priority": "P1",
+    "conflicts_with": []
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-78b80c191c3a4511265e5e1421ec6743",
+      "work_spec_sha256": "2084b8609006e49715108f73a0ce7f9e6d35d894d2306e203226ff8cf831a2b7",
+      "decision_sha256": "86fb5ddddf09a19064b89aa020fd20d021d0a06e3d77bb01e70a21ad70843318"
+    }
+  ]
+}
