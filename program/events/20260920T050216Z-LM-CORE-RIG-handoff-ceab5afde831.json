@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-20T05:02:16.742308Z",
+  "branch": "codex/rr03-b10-feasibility-v1",
+  "commit": "a8307d5afe74e74f8801209340559a104110a022",
+  "content_sha256": "ceab5afde8313e6709a975e662a32d943b7a8472e334ef4d86532a9292bed03b",
+  "id": "20260920T050216Z-LM-CORE-RIG-handoff-ceab5afde831",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "B10 complete. Separately scoped proposal-alignment repair and full trajectory could follow user authorization; no automatic B11 or model run."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260920T050128Z-codex-sol-0fe48656",
+    "status": "complete",
+    "summary": "Integrated exact twelve B10 evidence additions under Decisiond1a43a8e. Original selected write feasible; stronger nominal history constraints infeasible. One unique instance only; no learner repair or trajectory claim.",
+    "validation": [
+      "One native run20fixtures12systems; independent domain/system/primal/dual/originalinteger audits; exact Review7fee6d33 Decisiond1a43a8e. Clean main71c4736c exact twelve additions; Foundation tree7301d994 unchanged."
+    ]
+  },
+  "schema_version": 1
+}
