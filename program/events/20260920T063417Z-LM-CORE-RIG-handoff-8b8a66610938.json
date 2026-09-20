@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-20T06:34:17.281651Z",
+  "branch": "codex/rr03-b11-aligned-trajectories-v1",
+  "commit": "4707dbfb7aabe8758eef8ee440bd24d7c85f2e8a",
+  "content_sha256": "8b8a66610938dd680bb4457457b209bd3c96b66193ed4c350bddbc044f47d196",
+  "id": "20260920T063417Z-LM-CORE-RIG-handoff-8b8a66610938",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Native register then one frozen B11 analytic trajectory command."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260920T063354Z-codex-sol-0d74da3c",
+    "status": "complete",
+    "summary": "B11 seven additive source/handoff paths integrated unqualified onto local main; no performance or formal credit.",
+    "validation": [
+      "Clean main a1de1447, exact seven additions, corrected independent static review and174pins verified; no test/solver run or Foundation change."
+    ]
+  },
+  "schema_version": 1
+}
