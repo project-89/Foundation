@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-20T22:18:09.047928Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "ac50498f2097bebe13f27d9df4b5ff609d68ad48",
+  "content_sha256": "94fa11e1588a5e847a3406f1bfcbbd1783d59b3a326651430e86950c7bb245e6",
+  "id": "20260920T221809Z-LM-CORE-RIG-handoff-94fa11e1588a",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudication of the sole prospective proof-only correction; no evaluation permission."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260920T221418Z-fresh-lm-core-software-referee-c9d4fb07",
+    "status": "complete",
+    "summary": "Initial B13 formal Review FATAL: compiler failure and ten disallowed sorryAx reports preserved.",
+    "validation": [
+      "Authenticated 192 pins, all35 markers, exact24 axiom reports and complete raw failure streams without rerun."
+    ]
+  },
+  "schema_version": 1
+}
