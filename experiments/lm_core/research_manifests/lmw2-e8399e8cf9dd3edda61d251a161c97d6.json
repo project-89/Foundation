@@ -1,0 +1,60 @@
+{
+  "claim": {
+    "claim_id": "rr03-b11-aligned-trajectories",
+    "max_rung": 0,
+    "statement": "Prospective contract ae8f1cb9 precedes implementation and outcomes. One toy command: 20 inherited plus 12 new fixtures, exhaustive 65537-coordinate/131074-identity domain check, then 10 fresh streams with 240 observations, 280 queries, 520 operations and 192 bank solves. Two bank arms share unchanged B10 exact Phase-I solver, Bland ordering, 1000 pivots, stored-tableau/provenance 8192-bit boundary guard and exact nearest-response quantizer. Aligned uses frozen INTERIOR; nominal uses frozen NOMINAL. Both retain B9 strict six-target margin >1/32 and every known nontarget's own label/margin or closed abstention protection, unchanged 128-coordinate geometry, metadata, exact reader and attempted-world scoring. Aligned remains conservative, not equivalent to the original admissible set. One actual-prestate proposal; no fallback, retry, warm start, best iterate or tuning. Auxiliary infeasibility or bounded unresolved means complete rollback, not original impossibility; malformed certificates are fatal. Certificate/constraint digest and actual candidate verification precede commit; rounded auxiliary failure may coexist with original acceptance. H8/H24 and two known cases; fresh exact KV twice with natural budget. Every fresh stream begins empty; saved B10 witness is regression-only. Same-process canonical restore before each operation, whole state <=16384 bytes, no hidden truth/dual/replay storage. All rejected observations remain scored. Report every cohort, denominator, solver status, no-candidate reason, candidate-only target/protection failures, first rejection and resource cost. All 18 B9 archived streams authenticated and summarized separately as historical context, not fresh trials or same states. Fresh KV semantics must match archived KV. All 174 source/input pins authenticate before imports. Preserve pre-run static fixture correction 0cd37593 to 8a7d0842: empty clock expectation changed 0 to inherited -1, no runtime or scientific parameter change and no test/solver attempt. Native900s/driver780s, 5GiB floor, 16MiB streams/32MiB artifacts; incomplete stops preserve partial failure data, never full-census success. Exact Python3.12.11/inherited NumPy2.2.6, one process; no new dependency, network, cache, compiler, fullCI, deletion, model, tape, sampled endpoint or primitive training. Independent FATAL-capable source/results SOFTWARE Review and distinct Decision with both report/object lease scopes, bounded initial plus at most one adjudicated recheck. Preserve B9/B10 and older adverse/custody history. Finite privileged analytic trajectories on known development cases are not independent replications, sampled EP, transformer learning, physical realization, compute/memory superiority, held-out generalization, new Lean theorem, scientific/architecture/hypothesis-state/registry/rung/full RR03-B/infinite-learning credit. Further learner, geometry or model work requires separate prospective scope."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b11_aligned_trajectories_v1.experiment import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b11_aligned_trajectories_v1/source_pins.json",
+      "86fe7cac25c24f417b180df46d600f2f388239e029ece4a997120283736d9f6c"
+    ],
+    "command_id": "RUN_RR03_B11_ALIGNED_TRAJECTORIES_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "d1a43a8ed121a2c396e53bb1139c40dd7c7b6beb7661cc4da2d117754fc0c0ca",
+      "work_id": "lmw2-b7dc6cb26cfa1baeb6871d721d44e074",
+      "work_spec_sha256": "d7088f0253342d26c0d655207eda3b59eb0860762fc65eff1c7e1a92143c93a5"
+    }
+  ],
+  "display_id": "RR03_B11_ALIGNED_TRAJECTORIES_V1",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B11_CONTRACT_ae8f1cb9",
+  "question": "Does B10's admission-aligned proposal improve complete analytic trajectories against the stronger nominal proposal with the same exact solver and unchanged original admission?",
+  "question_key": "RR03:B11:ALIGNED_TRAJECTORIES:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b11-aligned-trajectories",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b11_aligned_trajectories_v1/artifacts/trajectories_v1"
+  ]
+}
