@@ -1,0 +1,97 @@
+{
+  "causal_inputs": [
+    "02f217a4d49181b662cc037b2842f15ccad5449d9989b50a811fc67c72a9b5fb",
+    "b1aefb95fdd20bd192a88e24fdf237f2094f2be36ebab330ec8eaf028d3b16cc",
+    "d8f7851dd0c2a7e78bf6ad9f9aca0020ad864760cb5a4fff866c91e3d19ddd18"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b11-aligned-trajectories",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "ci/lean_cache.py",
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8399e8cf9dd3edda61d251a161c97d6",
+          "experiments/lm_core/research_manifests/lmw2-e8399e8cf9dd3edda61d251a161c97d6.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8399e8cf9dd3edda61d251a161c97d6",
+          "experiments/lm_core/substrate_hybrid/rr03_b11_aligned_trajectories_v1/artifacts/trajectories_v1"
+        ]
+      },
+      "statement": "Accept only complete finite development evidence with adverse overall accuracy:32fixtures520freshoperations240observations280queries192bankLPs; all174pins and saved certificates/constraints/rounding/originalgate/checkpoint/query/truth checks independently verified. Aligned37/96admissions52/112correct versus nominal32/96,56/112; firstreject5to6 does not establish global improvement. ExactKV48/48,56/56. All69 feasible candidates pass originalgate despite auxiliary rounded-row violations;123 no-candidate auxiliaryinfeasible rejections remain denominators, not original-state impossibility. No OUTERcertificates or B10witness carryover. Aligned one historymiss is admitted-record ringeviction, not nonadmission.18B9streams remain historical. Preserve pre-execution fixture-only initialclock0to-1 correction, B9metadatarefusal, B8custodyscar and all prior adverse evidence. Privileged exactresponse/global rational construction on knowncases is not sampledEP/transformer/physical/compute/generalization/Lean/scientific/architecture/hypothesis-state/registry/rung/fullRR03-B/infinite-learning credit. Only separately leased exact twelve-addition FF evidence placement specified in report from cleanmain7a7d5ad585906366bb8c8aca9750af0cea1c0c11 plus integrator handoff. No source/Foundation/unrelateddelta, threshold amendment, retry, repair, tuning, newreview, B12, model or trajectory launch authority."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "e844b9edbe688662a4f25f7868fde5ab24bf875687a704112fed3254fee664db",
+    "role": "decision_maker",
+    "session_id": "20260920T065303Z-fresh-lm-core-evidence-adjudicator-6a509db2"
+  },
+  "display_id": "RR03_B11_ALIGNED_TRAJECTORIES_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260920T063441Z-codex-retention-sensitivity-v12-author-9c9dbc7e",
+      "20260920T063746Z-codex-retention-builder-v1-4-4491f3bf",
+      "20260920T064331Z-fresh-lm-core-software-referee-1fb8fb37"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "1c105064b09c2d9c2d414bce6def2883824b4942",
+  "integration_tree": "a6ca291a8bf8b231a5bf0aa17129c7310adcfb4c",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8399e8cf9dd3edda61d251a161c97d6",
+      "experiments/lm_core/research_manifests/lmw2-e8399e8cf9dd3edda61d251a161c97d6.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8399e8cf9dd3edda61d251a161c97d6",
+      "experiments/lm_core/substrate_hybrid/rr03_b11_aligned_trajectories_v1/artifacts/trajectories_v1"
+    ]
+  },
+  "object_sha256": "ce2ccecb1e0c50a6bd9d67a96abc856be3b3048b6e996645ee29561c27849eb2",
+  "object_type": "decision",
+  "prepublication_commit": "a6375cf5e39a080b9e0f76bd24b291b53d67b4aa",
+  "prepublication_tree": "7f4cca0f47d2dfc999ea675ac721f911ff820f8b",
+  "report": {
+    "bytes": 5995,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8399e8cf9dd3edda61d251a161c97d6/RR03_B11_DECISION_2026-09-20.md",
+    "sha256": "e844b9edbe688662a4f25f7868fde5ab24bf875687a704112fed3254fee664db"
+  },
+  "review_sha256s": [
+    "b1aefb95fdd20bd192a88e24fdf237f2094f2be36ebab330ec8eaf028d3b16cc"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-e8399e8cf9dd3edda61d251a161c97d6",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "02f217a4d49181b662cc037b2842f15ccad5449d9989b50a811fc67c72a9b5fb"
+}
