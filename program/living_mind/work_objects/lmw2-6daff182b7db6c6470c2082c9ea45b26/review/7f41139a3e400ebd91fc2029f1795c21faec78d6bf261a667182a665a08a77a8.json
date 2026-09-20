@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_CENSUS_COMMON_RULER",
+      "description": "All162pins960snapshotoutputs936trajectoryoperations authenticate; common B9 and historical B8 criteria independently reconstructed.",
+      "evidence_sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "EXACT_RETENTION_AND_STATE",
+      "description": "8064 target margins41559 protection checks and whole checkpoint rollback/knownness/rings/query purity/attempted-world scoring independently reproduce.",
+      "evidence_sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "UNIVERSAL_DOMINANCE",
+      "description": "Four pairs favor archived B8; margin rejects64/96 and scores56/112 versus acquisition90/112 and exactKV56/56.",
+      "evidence_sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PRIVILEGED_AND_BOUNDED",
+      "description": "Global exact-response optimizer/readout on known cases is not sampled primitive EP, transformer efficacy, capacity impossibility or general continual learning.",
+      "evidence_sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B9_MARGIN_CONSTRUCTION_TRAJECTORIES_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260920T020757Z-codex-retention-builder-v1-4-e30896a7"
+  },
+  "object_sha256": "7f41139a3e400ebd91fc2029f1795c21faec78d6bf261a667182a665a08a77a8",
+  "object_type": "review",
+  "prepublication_commit": "03f73e081ba4df0a93a70a006d166bca8063ce8d",
+  "prepublication_tree": "12805977d4c241e972a2385b27a745a0cda85efb",
+  "punches": [
+    {
+      "description": "Margin modestly improves equality and keeps16/16 history yet rejects64/96 and scoreshalf of queries; acquisition wins totalaccuracy but loses history, KV wins both.",
+      "evidence_sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8",
+      "punch_id": "ACQUISITION_RETENTION_TRADEOFF",
+      "severity": "P1"
+    },
+    {
+      "description": "23margin-only versus4control-only snapshot pairs; B9 and B8 criteria differ and are not universally nested.",
+      "evidence_sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8",
+      "punch_id": "NO_UNIVERSAL_DOMINANCE",
+      "severity": "P1"
+    },
+    {
+      "description": "Exact mean access and direct global optimization on known cases do not establish stochastic primitive learning, physical realization or transformer benefit.",
+      "evidence_sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8",
+      "punch_id": "PRIVILEGED_OPERATOR_SCOPE",
+      "severity": "P2"
+    },
+    {
+      "description": "256-sweep search failures and numerical residuals certify no impossibility or optimality; only saved exact finite witnesses are accepted.",
+      "evidence_sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8",
+      "punch_id": "BOUNDED_SEARCH_LIMIT",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7769,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-6daff182b7db6c6470c2082c9ea45b26/RR03_B9_RESULTS_REVIEW_2026-09-20.md",
+    "sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "55df34191ef134e4f97a171bddf74f48e6d829bda7a25bfd4469786448b8bce8",
+    "role": "software_reviewer",
+    "session_id": "20260920T020914Z-fresh-lm-core-software-referee-92d4e198"
+  },
+  "schema_version": 2,
+  "target_sha256": "807871988de3e90a657796db17900f605b2bdff1725b5f2901417bad5be153d6",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-6daff182b7db6c6470c2082c9ea45b26",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "bccf7e25ed9433e85250fb9434b62de50f9564ae620ef560aa50bf99e7474932"
+}
