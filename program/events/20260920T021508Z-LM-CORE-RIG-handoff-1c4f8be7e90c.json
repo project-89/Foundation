@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-20T02:15:08.660261Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "7ed73428eb3031e6a1cb2a234612c0e52d47c757",
+  "content_sha256": "1c4f8be7e90cbe0965aba6fe74610e20b4767358198040550b0ba2bacbed1c48",
+  "id": "20260920T021508Z-LM-CORE-RIG-handoff-1c4f8be7e90c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct decision maker adjudicates Candidate80787198 and Review7f41139a with claim narrowing. No next experiment or source repair authorized."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260920T020914Z-fresh-lm-core-software-referee-92d4e198",
+    "status": "complete",
+    "summary": "B9 independent SOFTWARE/results Review PASS for complete finite development evidence only; acquisition-retention tradeoff and adverse controls preserved.",
+    "validation": [
+      "162pins960snapshotoutputs936trajectoryoperations8064targetmargins41559protectedchecks, exact checkpoint rollback/knownness/ring, attempted-world scoring andKV audited saved-only. No solver/test/model/compiler rerun; proper report and nativeReview scopes."
+    ]
+  },
+  "schema_version": 1
+}
