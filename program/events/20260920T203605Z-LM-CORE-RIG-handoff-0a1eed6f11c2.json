@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-20T20:36:05.417481Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "82c13321465fc2190423839acef241b0783f6239",
+  "content_sha256": "0a1eed6f11c23258ccaf9f582bbc8797f68e8d11ecc727e05512318fa27d2b77",
+  "id": "20260920T203605Z-LM-CORE-RIG-handoff-0a1eed6f11c2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Native register B12 then one frozen900s diagnostic command; independent results Review and Decision required."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260920T203537Z-codex-sol-d386d1b0",
+    "status": "complete",
+    "summary": "Placed exact8additive milestone/B12source/authorhandoff paths onto localmain, unqualified source only. No performance, formal or scientific credit; no experiment executed.",
+    "validation": [
+      "Cleanmain f79945ff to82c13321 exactFF; independent corrected staticreview PASS181pins; no Foundation change or originalcheckout edits."
+    ]
+  },
+  "schema_version": 1
+}
