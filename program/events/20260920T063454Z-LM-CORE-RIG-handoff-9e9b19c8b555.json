@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-20T06:34:54.307939Z",
+  "branch": "codex/register-161c97d6-bcd43d39",
+  "commit": "613c5ae004231c4337d793d44e18870a2689f3b7",
+  "content_sha256": "9e9b19c8b55597deb6a5571dd0e83532192a3ddd6ff4c3543e70e167fc702299",
+  "id": "20260920T063454Z-LM-CORE-RIG-handoff-9e9b19c8b555",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-e8399e8cf9dd3edda61d251a161c97d6"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260920T063441Z-codex-retention-sensitivity-v12-author-9c9dbc7e",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR03_B11_ALIGNED_TRAJECTORIES_V1 (lmw2-e8399e8cf9dd3edda61d251a161c97d6).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
