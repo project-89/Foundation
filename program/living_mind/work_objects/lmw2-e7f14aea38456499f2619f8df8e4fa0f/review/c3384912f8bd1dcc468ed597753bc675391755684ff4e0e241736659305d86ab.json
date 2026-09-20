@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "COMPILER_PROOF_COMPLETENESS",
+      "description": "Six actual compiler errors in dot_update, two_state_bound and two_state_revision; sole frozen command exits1.",
+      "evidence_sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "AXIOM_CLOSURE",
+      "description": "Exactly10 of24 owned reports contain sorryAx from failures and cascading dependencies. All35 markers indicate reached, not proved.",
+      "evidence_sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SOURCE_AND_STREAM_CUSTODY",
+      "description": "All192 pins and exact Candidate/receipt/raw-stream identities checked; byte-identical stdout/stderr preserved; no reviewer rerun.",
+      "evidence_sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONDITIONAL_SCOPE",
+      "description": "One admitted-step truth premise, scalar gain bound, conditional triangle bound, Vec2 nonvacuity and expiry arithmetic do not prove whole learner or actual geometry feasibility.",
+      "evidence_sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B13_PROJECTED_LEARNER_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260920T221148Z-codex-retention-builder-v1-4-00b1d8f4"
+  },
+  "object_sha256": "c3384912f8bd1dcc468ed597753bc675391755684ff4e0e241736659305d86ab",
+  "object_type": "review",
+  "prepublication_commit": "40b630b99d6003a99ecca33832afb8fe95ceecd8",
+  "prepublication_tree": "7773cff0efb97ba43661945de499878834cbf459",
+  "punches": [
+    {
+      "description": "dot_update leaves residual dot notation, while bound/revision proofs retain Fin-indexed vector applications; compiler exits1.",
+      "evidence_sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44",
+      "punch_id": "FATAL_UNCLOSED_PROOFS",
+      "severity": "P0"
+    },
+    {
+      "description": "10 owned declarations depend on disallowed sorryAx;14 remaining reports cannot qualify complete24 audit.",
+      "evidence_sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44",
+      "punch_id": "FATAL_SORRYAX_CASCADE",
+      "severity": "P0"
+    },
+    {
+      "description": "Conditional admitted-step lemmas do not cover refused revisions, Python refinement,16D feasibility or oscillator realization.",
+      "evidence_sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44",
+      "punch_id": "NO_REALIZATION_OR_GLOBAL_INVARIANT",
+      "severity": "P1"
+    },
+    {
+      "description": "Marker coverage was independently checked, cooperative resource metrics differ by scope, and no correction or rerun is authorized by this Review.",
+      "evidence_sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44",
+      "punch_id": "AUDIT_AND_BUDGET_SCOPE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 6250,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e7f14aea38456499f2619f8df8e4fa0f/RR03_B13_INITIAL_FORMAL_REVIEW_2026-09-20.md",
+    "sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7887386b3aa2a455de2f5971bc93fbb70be18cdf2992c4df53429cc68efddf44",
+    "role": "software_reviewer",
+    "session_id": "20260920T221418Z-fresh-lm-core-software-referee-c9d4fb07"
+  },
+  "schema_version": 2,
+  "target_sha256": "561a29a3c38cb6edb5f8235cf2c4a21eefccb9f0004071f2294180658e24cb2d",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-e7f14aea38456499f2619f8df8e4fa0f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "6b8c07e1e6e509ddb37f8a767f973952b73dd648893fa3317fdffbcf87531f8a"
+}
