@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "FROZEN_SOURCE_AND_CUSTODY",
+      "description": "174 pins and saved artifact hashes authenticate; pre-run empty-clock fixture defect was corrected once without scientific runtime change.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INDEPENDENT_CERTIFICATES_AND_TRAJECTORIES",
+      "description": "Independent saved-only reconstruction verifies all192 exact certificates, all520 operations, checkpoint rollback/readout/attempted truth, and separately recomputes18 historical summaries.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LOCAL_REPAIR_VS_GLOBAL_ACCURACY",
+      "description": "Aligned admits37/96 versus nominal32/96 but answers52/112 versus56/112; first rejection moves5to6 without overall accuracy improvement.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CERTIFICATE_AND_DENOMINATOR_SCOPE",
+      "description": "All69 feasible candidates pass original gate despite auxiliary rounding violations;123 no-candidate rejections carry auxiliary infeasibility certificates only.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "RETENTION_AND_PATH_EFFECTS",
+      "description": "Aligned H8 loses one admitted historical answer through finite ring eviction; first divergent queries have opposite case effects.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B11_ALIGNED_TRAJECTORIES_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260920T063746Z-codex-retention-builder-v1-4-4491f3bf"
+  },
+  "object_sha256": "b1aefb95fdd20bd192a88e24fdf237f2094f2be36ebab330ec8eaf028d3b16cc",
+  "object_type": "review",
+  "prepublication_commit": "2a88ae36d28ebb33987db80c9c678a2cbcf3cfe6",
+  "prepublication_tree": "f626b38f9e32e51df7759f4fb69cd4619cf22efd",
+  "punches": [
+    {
+      "description": "Five extra admissions accompany four fewer correct attempted-world answers; aligned does not dominate nominal or strong KV.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "punch_id": "LOCAL_REPAIR_NOT_GLOBAL_ACCURACY",
+      "severity": "P1"
+    },
+    {
+      "description": "123 auxiliary infeasibility certificates do not establish impossibility under original discrete admission; no original outer infeasibility certificate was produced in B11.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "punch_id": "AUXILIARY_REJECTIONS_NOT_ORIGINAL_IMPOSSIBILITY",
+      "severity": "P1"
+    },
+    {
+      "description": "Zero final-gate failures is conditional on69 feasible proposals, excluding123 no-candidate rejections; all69 rounded points fail padded auxiliary rows while passing original gate.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "punch_id": "CANDIDATE_ONLY_PERFECT_CHECKS",
+      "severity": "P2"
+    },
+    {
+      "description": "Aligned H8 case0 tick24 loses admitted alix@13 through ring eviction; more writes do not guarantee improved later answers.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "punch_id": "FINITE_HISTORY_AND_READOUT_PATH",
+      "severity": "P2"
+    },
+    {
+      "description": "18 B9 controls are authenticated historical evidence, not fresh replications. Fresh finite analytic toy is not sampled EP, transformer, physical or Lean validation.",
+      "evidence_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+      "punch_id": "HISTORICAL_AND_PRIVILEGED_SCOPE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7921,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8399e8cf9dd3edda61d251a161c97d6/RR03_B11_RESULTS_REVIEW_2026-09-20.md",
+    "sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "6c246b901d81bacaca9bf364410338380d5fc92abc094480510d1ee92a0743f0",
+    "role": "software_reviewer",
+    "session_id": "20260920T064331Z-fresh-lm-core-software-referee-1fb8fb37"
+  },
+  "schema_version": 2,
+  "target_sha256": "d8f7851dd0c2a7e78bf6ad9f9aca0020ad864760cb5a4fff866c91e3d19ddd18",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-e8399e8cf9dd3edda61d251a161c97d6",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "02f217a4d49181b662cc037b2842f15ccad5449d9989b50a811fc67c72a9b5fb"
+}
