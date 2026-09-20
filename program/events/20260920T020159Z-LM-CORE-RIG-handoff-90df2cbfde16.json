@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-20T02:01:59.203812Z",
+  "branch": "codex/register-9ea45b26-b684fd83",
+  "commit": "dadca9ee9cb915eeb185d48bf7d31eca2237e9a5",
+  "content_sha256": "90df2cbfde165ad5821e39768758e32749ffb0e238577468e1ccc1bdccc00fb3",
+  "id": "20260920T020159Z-LM-CORE-RIG-handoff-90df2cbfde16",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-6daff182b7db6c6470c2082c9ea45b26"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260920T020146Z-codex-retention-sensitivity-v12-author-536f6bd9",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR03_B9_MARGIN_CONSTRUCTION_TRAJECTORIES_V1 (lmw2-6daff182b7db6c6470c2082c9ea45b26).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
