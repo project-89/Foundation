@@ -1,4 +1,24 @@
 {
+  "schema_version": 2,
+  "experiment_type": "toy",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml"
+  ],
+  "hypothesis_links": [{
+    "hypothesis_id": "LMHYP-0043",
+    "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+    "role": "primary",
+    "relation": "instrument"
+  }],
   "display_id": "RR03_B9_MARGIN_CONSTRUCTION_TRAJECTORIES_V1",
   "question_key": "RR03:B9:MARGIN_CONSTRUCTION_TRAJECTORIES:V1",
   "question": "Do answer-margin inequalities improve exact-verified protected writes under a common ruler, and can this analytic controller sustain complete finite observation/query trajectories?",
