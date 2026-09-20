@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-20T06:33:35.185487Z",
+  "branch": "codex/rr03-b11-aligned-trajectories-v1",
+  "commit": "8201d0ca9cde4c1784cbc8bce48a9a43e4ad8063",
+  "content_sha256": "bd56a0569bbd614cf7dcea2c3a13fb8ead2ba853e02798a6d1098cc3543e5381",
+  "id": "20260920T063335Z-LM-CORE-RIG-handoff-bd56a0569bbd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate unqualified source, native register, then one frozen B11 command from canonical main."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260920T062358Z-codex-retention-sensitivity-v12-author-d5046436",
+    "status": "complete",
+    "summary": "B11 prospective contract ae8f1cb9, matched-solver trajectory source, corrected fixture and174pins complete; no tests or solver run. Unqualified until native execution and independent result Decision.",
+    "validation": [
+      "Static AST and diff checks; referee caught fixture clock0 vs inherited-1, onlytest corrected8a7d0842 and boundedrecheckPASS with pins/launcher8201d0ca. Runtime and finalgate untouched."
+    ]
+  },
+  "schema_version": 1
+}
