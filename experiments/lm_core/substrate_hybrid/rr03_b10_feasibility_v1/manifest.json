@@ -1,0 +1,60 @@
+{
+  "claim": {
+    "claim_id": "rr03-b10-first-blocked-feasibility",
+    "max_rung": 0,
+    "statement": "Prospective contract4b444ddf precedes implementation/outcomes. One bounded development toy:20 planted LP/certificate/inverse/nonlinear/strict-boundary fixtures; exhaustive65537integerdomain131074exactidentitychecks;12 rationalPhaseI systems,three per first rejected B9margin observation in four fixedH8/H24case0/1streams. Inspected failures all tick5, potentially duplicate mathematical instances, not independent/heldouttrials.168source/inputpins before imports. Unchanged original128boundedintegercoordinates/support4/88current40historygeometry and B9strictsix-targetmargin>1/32 plus allknownnontarget ownlabel/min(oldmargin,1/32)orclosedabstention preservation. OUTER closedtarget/errorbound relaxation is necessary; only independently checked exact nonnegative dual with lambdaA>=0,lambdab<0 excludes originalintegerstates. INTERIOR+1/4096padding is a fixed witness search; NOMINAL reproduces B9linear1/16target+protectionpadding, auxiliaryinfeasibility never originalinfeasibility. Exact response odd/even identity and fullbounds checked; shiftx=z-zmin>=0 and all upperboxrows;unusedcoords restoredold. Exact BlandPhaseI,1000pivots/system,8192bit guard on stored tableau/provenance at pivot boundaries (not universal intermediate arithmetic bound),native900s/driver780s/5GiBdisk/16MiBstreams+artifacts. FeasibleLP yields one nearestexactresponseintegerpoint with globallysmallerinteger ties; originalnonlinearstrictgate verifies everytarget/protectionatom. LPfeasibleorroundingfailed not originalfeasible. FEASIBLE_WITNESS/INFEASIBLE_CERTIFICATE/UNRESOLVED; contradictorycertificates fatal; boundedfailure neverimpossibility. No PhaseII/adaptiverestart/tuning/repair/retry/oldrunrerun;all12systemsretained. ExactPython3.12.11 inheritedNumPy2.2.6 only, no new dependency/network/cache/Lean/model/tapes/endpoint/primitiveEP/fullCI/deletion. Independent FATAL-capable SOFTWARE source/results Review and distinct Decision, bothreport/objectleases, atmostoneadjudicatedrecheck. Numericselectedfiniteevidence not Leanproof/generalcapacity/physical/sampled/transformer/continuallearning/infinitelearning/advantage/scientific/architecture/hypothesis-state/registry/rungcredit. B9 and olderadverse/custodyhistory immutable. Any nextlearner/geometry/trajectory requires newprospective scope."
+  },
+  "command": {
+    "command_id": "RUN_RR03_B10_FEASIBILITY_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b10_feasibility_v1.diagnostic import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b10_feasibility_v1/source_pins.json",
+      "38a5657535360e683b96be9ca690acefe0d2297ce9d2017f8aea649a740dd556"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-6daff182b7db6c6470c2082c9ea45b26",
+      "work_spec_sha256": "bccf7e25ed9433e85250fb9434b62de50f9564ae620ef560aa50bf99e7474932",
+      "decision_sha256": "16cee0c8e235d921fd87146e5936d4b6b99fa551616106eb7fc95275ff2d647f"
+    }
+  ],
+  "display_id": "RR03_B10_FIRST_BLOCKED_FEASIBILITY_V1",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B10_CONTRACT_4b444ddf",
+  "question": "Is the first rejected B9 margin write feasible under original admission, or does an exact outer-relaxation certificate obstruct it?",
+  "question_key": "RR03:B10:FIRST_BLOCKED_FEASIBILITY:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b10-first-blocked-feasibility",
+    "resource_class": "experiment_light",
+    "priority": "P1",
+    "conflicts_with": []
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b10_feasibility_v1/artifacts/feasibility_v1"
+  ]
+}
