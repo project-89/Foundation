@@ -92,6 +92,7 @@ def fresh_check(memory, lineage, arm, tick, history, budget, pc, writer):
     return {"kind": "fresh_restore", "lineage": lineage, "arm": arm, "tick": tick,
             "requests": req, "checkpoint_sha256": sha256(checkpoint).hexdigest(),
             "result": actual, "passed": True,
+            "transport_input_bytes": len(payload), "transport_output_bytes": len(stdout),
             "scope": "same current checkpoint; no observation replay; outside performance denominator"}
 
 
@@ -122,6 +123,9 @@ def main():
     counts = {"observations": 0, "queries": 0, "fresh_restores": 0}
     current_id, memory, stream = None, None, None
     references = {}
+    refinement_costs = {"fraction_constructions": 0, "subtractions": 0, "absolute_values": 0,
+                        "comparisons": 0, "retained_reference_scalar_peak": 0}
+    retained_reference_scalars = 0
 
     def interrupted(signum, _):
         raise InterruptedError(f"signal {signum}; no retry")
@@ -129,6 +133,8 @@ def main():
     previous = {sig: signal.signal(sig, interrupted) for sig in (signal.SIGINT, signal.SIGTERM)}
     try:
         for lineage in range(4):
+            references = {}
+            retained_reference_scalars = 0
             g = geometry(EVAL, lineage); geo.append(g["gate"]); writer.emit(g)
             schedule = events(EVAL, lineage)
             writer.emit({"kind": "schedule", "lineage": lineage, "events": schedule})
@@ -169,14 +175,19 @@ def main():
                     after = memory.checkpoint()
                     if arm == "exact":
                         references[(lineage, tick)] = (memory.current, memory.history)
+                        retained_reference_scalars += 96
                     elif arm == "projected":
                         reference = references[(lineage, tick)]
                         differences = [abs(F(x, L.S)-y)
                             for bank, exact in zip((memory.current, memory.history), reference, strict=True)
                             for row, exactrow in zip(bank, exact, strict=True)
                             for x, y in zip(row, exactrow, strict=True)]
+                        maximum = max(differences)
+                        cost = {"fraction_constructions": 96, "subtractions": 96,
+                                "absolute_values": 96, "comparisons": 95}
+                        for field, value_count in cost.items(): refinement_costs[field] += value_count
                         writer.emit({"kind": "refinement_state", "lineage": lineage, "tick": tick,
-                            "max_coordinate_error": [max(differences).numerator, max(differences).denominator],
+                            "max_coordinate_error": [maximum.numerator, maximum.denominator], "cost": cost,
                             "scope": "evaluator only; reference never passed to treatment"})
                     total["max_checkpoint_bytes"] = max(total["max_checkpoint_bytes"], len(before), len(after))
                     writer.emit({"kind": "observation", "id": current_id, "lineage": lineage, "arm": arm,
@@ -215,13 +226,19 @@ def main():
                                      "tick": tick, **request, "actual": actual, "correct": correct, "detail": detail})
                         if arm == "exact":
                             references[(lineage, tick, index)] = detail.get("scores", [])
+                            retained_reference_scalars += len(detail.get("scores", []))
                         elif arm == "projected":
                             exact_scores = references[(lineage, tick, index)]
                             measured_scores = detail.get("scores", [])
                             errors_pair = [abs(F(*x)-F(*y)) for x, y in zip(measured_scores, exact_scores, strict=True)] if len(measured_scores) == len(exact_scores) else []
+                            cost = {"fraction_constructions": 2*len(errors_pair), "subtractions": len(errors_pair),
+                                    "absolute_values": len(errors_pair), "comparisons": 0}
+                            for field, value_count in cost.items(): refinement_costs[field] += value_count
                             writer.emit({"kind": "refinement_scores", "lineage": lineage, "tick": tick, "index": index,
                                 "fixed_scores": measured_scores, "exact_scores": exact_scores,
-                                "absolute_errors": [[e.numerator, e.denominator] for e in errors_pair]})
+                                "absolute_errors": [[e.numerator, e.denominator] for e in errors_pair], "cost": cost})
+                        refinement_costs["retained_reference_scalar_peak"] = max(
+                            refinement_costs["retained_reference_scalar_peak"], retained_reference_scalars)
                         counts["queries"] += 1
                     field = "current_revisions_correct" if was_revision else "current_acquisitions_correct"
                     total[field] += int(after_current[key])
@@ -239,6 +256,8 @@ def main():
                         stream = None  # Never attribute a preceding query's tape to a restore failure.
                         row = fresh_check(memory, lineage, arm, tick, history, budget, pc, writer)
                         writer.emit(row)
+                        for _ in range(2):
+                            add_cost(total["fresh_restore_costs"], {"cost": row["result"]["restore_codec_cost"]})
                         for detail in row["result"]["details"]:
                             # Both parent and child perform the same reads.
                             add_cost(total["fresh_restore_costs"], detail)
@@ -262,7 +281,8 @@ def main():
     except BaseException as error:
         errors.append((type(error).__name__ + ": " + str(error))[:4096])
         failure = {"kind": "failure", "id": current_id, "error": errors[-1],
-                   "partial_consumption_known": False, "unmeasured_consumption": None}
+                   "partial_consumption_known": False, "unmeasured_consumption": None,
+                   "partial_observation": getattr(error, "partial_observation", None)}
         try:
             failure["checkpoint_hex_available"] = memory.checkpoint().hex() if memory is not None else None
             failure["tapes"] = stream.audit() if stream is not None else None
@@ -291,6 +311,8 @@ def main():
             "oscillator_realization": False, "milestone_complete": False}
         summary = {"status": "failed" if errors else "development_unadjudicated", "counts": counts,
             "errors": errors, "failures": failures, "arms": totals, "geometry_gates": geo, "gates": gates,
+            "evaluator_refinement_costs": refinement_costs,
+            "evaluator_cost_unit": "Fraction construction/subtraction/abs/comparison calls; not integer primitives or CPU instructions",
             "seconds": time.monotonic() - budget.started, "peak_observed_rss_bytes": budget.peak_observed_rss,
             "costs_scope": "completed operations; partial interrupted consumption separately unknown",
             "known_development_benchmark": True, "independent_validation": False,

@@ -44,6 +44,12 @@ class Source(unittest.TestCase):
         self.assertEqual(m.add(1, 2), 3)
         with self.assertRaisesRegex(L.Refusal, "integer_operations"): m.sub(2, 1)
         self.assertEqual(m.operations, 1)
+        trace = {}
+        with self.assertRaisesRegex(L.Refusal, "integer_operations"):
+            L.propose(L.zeros(), (L.S//4,)*16, [], 3, L.Meter(450), "projected", trace)
+        self.assertFalse(trace["proposal_complete"])
+        self.assertIn("normalization_residuals", trace)
+        self.assertGreater(len(trace["normalization_residuals"]), 0)
 
     def test_05_denominator(self):
         for b in (0, -1):
@@ -150,7 +156,11 @@ class Source(unittest.TestCase):
     def test_23_read_immutable(self):
         m = L.Memory(); m.observe(0, 3, 1); before = m.checkpoint()
         self.assertEqual(L.Memory.restore(before).read(0)[0], 3)
-        self.assertEqual(C.read_batch(before, [[0, None], [0, 1]])["answers"], [3, 3])
+        batch = C.read_batch(before, [[0, None], [0, 1]])
+        self.assertEqual(batch["answers"], [3, 3])
+        self.assertGreaterEqual(batch["restore_codec_cost"]["codec_bytes"], 3*len(before))
+        self.assertEqual(batch["restore_codec_cost"]["dispatch_decode_bytes"], len(before))
+        self.assertGreater(batch["restore_codec_cost"]["integer_operations"], 0)
         self.assertEqual(m.checkpoint(), before)
 
     def test_24_nulls(self):
@@ -168,7 +178,9 @@ class Source(unittest.TestCase):
     def test_26_fatal_not_refusal(self):
         m = L.Memory(); before = m.checkpoint()
         with patch.object(L, "verify_error", side_effect=L.CertificateError("planted")):
-            with self.assertRaises(L.CertificateError): m.observe(0, 3, 1)
+            with self.assertRaises(L.CertificateError) as failure: m.observe(0, 3, 1)
+        self.assertFalse(failure.exception.partial_observation["observation_committed"])
+        self.assertIn("target_error_raw", failure.exception.partial_observation["current"]["bits"][0])
         self.assertEqual(m.checkpoint(), before)
 
     def test_27_accumulated_error(self):

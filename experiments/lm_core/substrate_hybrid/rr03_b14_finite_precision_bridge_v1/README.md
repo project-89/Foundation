@@ -28,3 +28,11 @@ Strong KV retains its full byte budget, not the treatment's four-position cap.
 The paired run remains forbidden until source AND focused-formal acceptance.
 
 No Lean proof or numerical result is claimed by this source freeze.
+
+The single pre-execution correction preserves partial refusal/fatal traces,
+meters fresh restore codecs separately, and reports evaluator-only Fraction
+comparison work and retained scalar shape. See `CORRECTION.md` for the initial
+findings. A checked arithmetic result must fit signed128 bits; the Python
+carrier can temporarily construct a wider rejected result (up to256 bits for
+multiplication of two checked operands). This is not hardware containment or a
+bound on the bit width of every transient Python object.

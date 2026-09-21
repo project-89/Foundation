@@ -14,33 +14,45 @@ def make(arm, domain, lineage):
     raise ValueError("arm")
 
 
-def restore(raw):
+def restore(raw, with_cost=False):
     if type(raw) is not bytes or len(raw) > L.BYTE_LIMIT:
         raise ValueError("checkpoint bytes")
     data = json.loads(raw, object_pairs_hook=L.unique)
     if type(data) is not dict:
         raise ValueError("checkpoint object")
     version = data.get("version")
-    if version == "RR03-B14-fixed-v1": return L.Memory.restore(raw)
-    if version == "RR03-B13-linear-v1": return R.Memory.restore(raw)
-    if version == "RR03-B13-control-v1" and data.get("arm") == "kv": return B.Control.restore(raw)
-    raise ValueError("not an allowed B14 checkpoint")
+    if version == "RR03-B14-fixed-v1":
+        meter = L.Meter()
+        memory = L.Memory.restore(raw, meter)
+    elif version == "RR03-B13-linear-v1":
+        meter = R.Meter()
+        memory = R.Memory.restore(raw, meter)
+    elif version == "RR03-B13-control-v1" and data.get("arm") == "kv":
+        meter = {"codec_bytes": 0, "checkpoint_decodings": 0, "checkpoint_serializations": 0,
+                 "checkpoint_serialization_refusals": 0}
+        memory = B.Control.restore(raw, meter)
+    else:
+        raise ValueError("not an allowed B14 checkpoint")
+    return (memory, meter) if with_cost else memory
 
 
 def read_batch(raw, requests):
     if type(requests) is not list or len(requests) > 12:
         raise ValueError("restore query bound")
-    memory = restore(raw)
+    memory, meter = restore(raw, with_cost=True)
     answers, details = [], []
     for request in requests:
         if type(request) is not list or len(request) != 2:
             raise ValueError("restore query")
         value, detail = memory.read(*request)
         answers.append(value); details.append(detail)
-    checkpoint = memory.checkpoint()
+    checkpoint = memory.checkpoint(meter)
     if checkpoint != raw:
         raise RuntimeError("read mutation")
-    return {"checkpoint_hex": checkpoint.hex(), "answers": answers, "details": details}
+    cost = dict(meter) if type(meter) is dict else meter.audit()
+    cost.update(dispatch_decode_bytes=len(raw), dispatch_decodings=1)
+    return {"checkpoint_hex": checkpoint.hex(), "answers": answers, "details": details,
+            "restore_codec_cost": cost}
 
 
 def main():
