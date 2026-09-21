@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-21T07:39:55.775231Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "06fc3ba5c9173f49279739ac154cac7cd86475c5",
+  "content_sha256": "f20a7be38554cedf7b4287002cef4e59560d2b548b7ab8c5e8c6054c7b313b52",
+  "id": "20260921T073955Z-LM-CORE-RIG-handoff-f20a7be38554",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Ask user to confirm existing Rust Kuramoto target versus new minimal oscillator model before next scoped realization contract."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260921T073935Z-codex-sol-92219e82",
+    "status": "complete",
+    "summary": "Integrated exact CLOSED06fc3ba5 metadata-only B14 synthesis cohort: one non-promoting synthesis plus authorhandoff. Accepted finite-precision stage is complete; oscillator realization and broader milestone remain open, target choice pending.",
+    "validation": [
+      "Two-addition delta only, source/evidence unchanged; synthesis links and counts verified; clean mainFF; no rerun or promotion."
+    ]
+  },
+  "schema_version": 1
+}
