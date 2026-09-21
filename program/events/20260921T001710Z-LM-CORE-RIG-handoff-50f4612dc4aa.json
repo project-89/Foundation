@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-21T00:17:10.748620Z",
+  "branch": "codex/register-109c3b36-87df108b",
+  "commit": "eaf6c2b82809f85c3b26ad605effd6d7ec0cb6bc",
+  "content_sha256": "50f4612dc4aa827897cd8cbe32736d34955c8779d5ffbd8d5c46673234840add",
+  "id": "20260921T001710Z-LM-CORE-RIG-handoff-50f4612dc4aa",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-5bdf6e741dc1c2f4fb7a35d3109c3b36"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260921T001655Z-codex-retention-sensitivity-v12-author-d7fcbbdf",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR03_B14_FINITE_PRECISION_SOURCE_V1 (lmw2-5bdf6e741dc1c2f4fb7a35d3109c3b36).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
