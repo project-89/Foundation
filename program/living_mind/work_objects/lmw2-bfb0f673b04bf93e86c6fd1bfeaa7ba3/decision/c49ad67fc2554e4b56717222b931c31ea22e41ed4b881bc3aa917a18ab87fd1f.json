@@ -1,0 +1,99 @@
+{
+  "causal_inputs": [
+    "119fed6bbd75f1bbdeaaba15427f3fe8a153474f43a9d3f3c8b7f410e98cc26b",
+    "d3499da1393dc356bf39d56d4d69b13661e1668f9a50c1f82d85d1adc20d0169",
+    "f7101aa1c818ab5037d9bac7a770904116a05d3f4fb14b5819494bf5a3ce9dfe"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b14-finite-precision-formal",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation",
+          "ci/lean_cache.py",
+          "experiments/lm_core/command_center/research_executor.py",
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+          "experiments/lm_core/research_manifests/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+          "experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1/FinitePrecisionBridge.lean"
+        ]
+      },
+      "statement": "Accept g1 focused23-statement conditional formal bridge only:207pins/203unchangedruntime,exact4proofbody+570timerdelta,31orderedmarkers23allowedreports,fullraw/Candidate/receipts/sameWorklineage independentlyverified without compiler/parser/fixture/learner/cue/eval. Exit0,noerror/sorryAx;sixwarnings retained. Preserveg0FATAL5errors4bodies8sorryAx andsolecorrectiona48bee329f consumed;nofurtherrepair/retry. Conservativeactualnativewall127.478015+129.939894=257.417909<900includingprep,cleancleanup; nohardpreptime/RSScontainment claim. Cachecleanup disclosed notidentityreset, survivingevidence/currentcacheauthenticated notforensicdeletedinventory. Rounding/update/certificatedecoding/finiteaccumulation/thresholdresults consumeactualadmittedacquisition/protected-step premises; no refusedlatestrevision/expiredrecall/indefiniteepisode/generalcuefeasibility/PythonGScodecwidth/actualoscillatorreader certificate. No B14runtimecompetence,oscillator/phase/hardware/transformer,registryNodeMeta/scientific/hypothesisstate/architecture/rung/superiority/generalinfinitelearning/broadmilestone credit. Permit exact12addition evidenceintegration fromf69b76961df04c8b3044a56ce8d1b3b9ab2573b0 plusseparatehandoff, then only separatelyregister frozenpairedtoy bindingacceptedsource6648a45b andthisDecision:896obs13552queries56restores,1800native1680internal,2GiBcooperativeRSS5GiBdisk128MiBartifacts16MiBstreams. KnownB13developmentbenchmark, preserveallcontrols/fulltruth/adverseoutcomes; notheldout. No tuning/redesign/screen/reseed/retry. Allantecedentscars preserved."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "437204670ed74519b5abcb8cca1a67f66268c306e8a4324e0bcd75e1f67b1406",
+    "role": "decision_maker",
+    "session_id": "20260921T065407Z-fresh-lm-core-evidence-adjudicator-e2dfa303"
+  },
+  "display_id": "RR03_B14_FINITE_PRECISION_FORMAL_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260921T010658Z-codex-retention-sensitivity-v12-author-b0f29b04",
+      "20260921T064619Z-codex-retention-builder-v1-4-70a85bf7",
+      "20260921T064840Z-fresh-lm-core-software-referee-2f367a0d"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "4eff2d3cba29e507e8b44f2ea99f3502faf66d44",
+  "integration_tree": "7e8d404fca2723fea75adeca273a2885002f0cb1",
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+      "experiments/lm_core/research_manifests/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+      "experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1/FinitePrecisionBridge.lean"
+    ]
+  },
+  "object_sha256": "c49ad67fc2554e4b56717222b931c31ea22e41ed4b881bc3aa917a18ab87fd1f",
+  "object_type": "decision",
+  "prepublication_commit": "ab1a81623ea06c1a8c8d99c5c9a3c7bd34b0444e",
+  "prepublication_tree": "bf5a48a22f5b0696dc61aa99be620c8da9128717",
+  "report": {
+    "bytes": 3917,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3/CORRECTED_FORMAL_DECISION_2026-09-21.md",
+    "sha256": "437204670ed74519b5abcb8cca1a67f66268c306e8a4324e0bcd75e1f67b1406"
+  },
+  "review_sha256s": [
+    "f7101aa1c818ab5037d9bac7a770904116a05d3f4fb14b5819494bf5a3ce9dfe"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+  "work_spec_generation": 1,
+  "work_spec_sha256": "119fed6bbd75f1bbdeaaba15427f3fe8a153474f43a9d3f3c8b7f410e98cc26b"
+}
