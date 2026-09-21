@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-21T00:28:25.537818Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "bb6433b6f72b568f9bc97fbd88578ec5f4441eb7",
+  "content_sha256": "44e994c427c10eb265d47d1fc63525bd0ee535a2e2f16efc68f128c4cef9fe4a",
+  "id": "20260921T002825Z-LM-CORE-RIG-handoff-44e994c427c1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct Decision on exact Review; separately frozen focused formal work before any paired toy."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260921T002349Z-fresh-lm-core-software-referee-73b44782",
+    "status": "complete",
+    "summary": "B14 independent SOFTWARE Review a184a19017f344f70fd7b0e73c8e348145d96e52d8f6c2c789b8c5b797b6bd3e PASS engineering-source only; preserves three initial defects and single correction, authenticates 203 pins and 30 saved fixture successes with byte-identical streams. No rerun, compiler, evaluation or oscillator credit.",
+    "validation": [
+      "Saved-only SHA and Candidate inventory checks, exact 30 named fixture successes, native environment/exit/cleanup and fresh codec record verified; git diff --check."
+    ]
+  },
+  "schema_version": 1
+}
