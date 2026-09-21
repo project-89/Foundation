@@ -1,0 +1,85 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PROOF_BODY_ELABORATION",
+      "description": "Five actual compiler errors affect four authored proof bodies; exact Candidate does not compile.",
+      "evidence_sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "OWNED_AXIOM_CENSUS",
+      "description": "All23 reports exist but eight contain disallowed sorryAx including final episode decoders.",
+      "evidence_sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SAVED_RUN_CUSTODY",
+      "description": "206 pins,31 actual ordered markers, raw streams, Candidate receipt and cleanup authenticate without reviewer rerun.",
+      "evidence_sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REALIZATION_AND_RESOURCE_CEILING",
+      "description": "Conditional finite certificate consumers cannot qualify Python or oscillators; native prep counts toward900 aggregate beyond process wait.",
+      "evidence_sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B14_FINITE_PRECISION_FORMAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260921T005323Z-codex-retention-builder-v1-4-90195210"
+  },
+  "object_sha256": "2175cb8343de77f5331007b82626659b77a3cbe51e7dcea36fed42e0661982ea",
+  "object_type": "review",
+  "prepublication_commit": "f1e77e81bd39e2666cb7426ebf1dada71f890b4a",
+  "prepublication_tree": "cc68cdc7751c3831ced62f2ecbe21418bd82045a",
+  "punches": [
+    {
+      "description": "abs_three, rounding_dot_bound, true_threshold and false_threshold fail elaboration; initial static permission was not formal qualification.",
+      "evidence_sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24",
+      "punch_id": "FOUR_UNPROVED_BODIES",
+      "severity": "P0"
+    },
+    {
+      "description": "Eight owned reports including episode_true and episode_false contain sorryAx; fifteen allowed-axiom neighbors cannot qualify this group.",
+      "evidence_sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24",
+      "punch_id": "EIGHT_SORRYAX_REPORTS",
+      "severity": "P0"
+    },
+    {
+      "description": "Mathematical certificate consumers remain conditional, not full implementation, oscillator or perpetual retention proof.",
+      "evidence_sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24",
+      "punch_id": "CONDITIONAL_OBJECT_BOUNDARY",
+      "severity": "P1"
+    },
+    {
+      "description": "Only distinct-authorized sameWorkg1 four-proof-body repair is recommended; charge127.478015 native wall and require aggregate<=900 including preparation.",
+      "evidence_sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24",
+      "punch_id": "CORRECTION_AND_WALL_BUDGET",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 8193,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3/INITIAL_FORMAL_REVIEW_2026-09-21.md",
+    "sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24",
+    "role": "software_reviewer",
+    "session_id": "20260921T005523Z-fresh-lm-core-software-referee-0b127a23"
+  },
+  "schema_version": 2,
+  "target_sha256": "5e14c8f26f79fd319b09866ec6c5e76dfaf2ad20f6f05d2dabe4a15f27c78005",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "73dd566b0bc507a85991c81feeb87488c5f8af712e08566457db819224232815"
+}
