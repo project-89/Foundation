@@ -1,0 +1,78 @@
+{"rr01_resource_sample": {"elapsed_seconds": 1.3500219210982323e-05, "free_disk_bytes": 31985717248, "observed_rss_bytes": 50184192, "owned_group": null, "phase": "preflight"}}
+{"rr01_resource_sample": {"elapsed_seconds": 5.227474834071472, "free_disk_bytes": 31985324032, "observed_rss_bytes": 902742016, "owned_group": 61566, "phase": "authenticated_mathlib_no_build_preflight"}}
+All targets up-to-date (8492 jobs).
+{"rr01_group_quiescence": {"empty_censuses": 2, "invariant": "reaped leader plus two separated complete empty group censuses", "kill_sent": false, "leader_returncode": 0, "pgid": 61566, "separation_seconds": 0.13680800003930926, "term_sent": false}}
+{"cache_identity": {"algorithm": "sha256-length-prefixed-v1", "inputs": [{"bytes": 29, "path": "lean-toolchain", "sha256": "33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8"}, {"bytes": 3173, "path": "lake-manifest.json", "sha256": "3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e"}], "key": "foundation-lean-v1-df08ccf6cac815b98a3b46808ae606bbac69569ab23d803a8f8f155756a5d7c9", "mathlib_rev": "d568c8c09630de097a046763c17b9ea99f95f950"}, "foundation_supplement_needed": false, "source_sha256": "d12fb6f4a3d679a4662c9099376064c6424481688cb83e6ab18c90d94ace6b71", "stdin_sha256": "4c7772495f69cbb9ad71690bea8cba55e16b363457e02e1888bfcef16cf9568e", "markers": ["Vec", "dot", "update", "decode", "scale", "rho", "eta", "driftBudget", "dot_update", "target_identity", "collateral_identity", "abs_three", "product_bound", "rounding_dot_bound", "signed_cue_l1", "coordinate_rounding_effect", "target_bound", "protected_bound", "finite_accumulation", "reader_composition", "true_threshold", "false_threshold", "integer_rounding_certificate", "scaled_rounding_certificate", "target_guard_decode", "protected_guard_decode", "error_guard_decode", "concrete_budget", "thirty_two_with_reader", "episode_true", "episode_false"]}
+{"rr01_resource_sample": {"elapsed_seconds": 11.081758750136942, "free_disk_bytes": 31988928512, "observed_rss_bytes": 57884672, "owned_group": null, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 16.093783709220588, "free_disk_bytes": 31988862976, "observed_rss_bytes": 1188593664, "owned_group": 61626, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 21.421499375021085, "free_disk_bytes": 31988875264, "observed_rss_bytes": 1626832896, "owned_group": 61626, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 26.683282292215154, "free_disk_bytes": 31986872320, "observed_rss_bytes": 2689695744, "owned_group": 61626, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 31.698769292095676, "free_disk_bytes": 31986741248, "observed_rss_bytes": 4612767744, "owned_group": 61626, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 36.749371459009126, "free_disk_bytes": 31989227520, "observed_rss_bytes": 5959729152, "owned_group": 61626, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 41.94174287514761, "free_disk_bytes": 31989227520, "observed_rss_bytes": 6328549376, "owned_group": 61626, "phase": "owned_lean_audit"}}
+<stdin>:158:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<stdin>:158:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<stdin>:261:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<stdin>:261:34: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<stdin>:278:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<stdin>:278:34: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Foundation.Rung0.RR03FinitePrecisionBridge.dot_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.target_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.collateral_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.abs_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.rounding_dot_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.signed_cue_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.coordinate_rounding_effect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.target_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.protected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.finite_accumulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.reader_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.true_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.false_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.integer_rounding_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.scaled_rounding_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.target_guard_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.protected_guard_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.error_guard_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.concrete_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.thirty_two_with_reader' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.episode_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.episode_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"rr01_group_quiescence": {"empty_censuses": 2, "invariant": "reaped leader plus two separated complete empty group censuses", "kill_sent": false, "leader_returncode": 0, "pgid": 61626, "separation_seconds": 0.13959149993024766, "term_sent": false}}
+{"owned_axioms": {"Foundation.Rung0.RR03FinitePrecisionBridge.dot_update": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.target_identity": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.collateral_identity": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.abs_three": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.product_bound": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.rounding_dot_bound": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.signed_cue_l1": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.coordinate_rounding_effect": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.target_bound": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.protected_bound": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.finite_accumulation": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.reader_composition": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.true_threshold": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.false_threshold": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.integer_rounding_certificate": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.scaled_rounding_certificate": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.target_guard_decode": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.protected_guard_decode": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.error_guard_decode": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.concrete_budget": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.thirty_two_with_reader": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.episode_true": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03FinitePrecisionBridge.episode_false": ["Classical.choice", "Quot.sound", "propext"]}, "source_sha256": "d12fb6f4a3d679a4662c9099376064c6424481688cb83e6ab18c90d94ace6b71", "registry_promotion": false, "oscillator_realization": false}
+{"completed": true, "error": null, "phase": "owned_lean_audit", "seconds": 42.43419100018218, "peak_observed_rss_bytes": 6328549376, "stream_bytes": {"stdout": 3739, "stderr": 928}, "measurement": "cooperative process-group sampling"}

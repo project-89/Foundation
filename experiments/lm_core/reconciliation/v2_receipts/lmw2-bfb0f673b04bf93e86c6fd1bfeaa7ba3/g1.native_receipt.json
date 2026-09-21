@@ -1,0 +1,102 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b14_finite_precision_bridge_v1.formal_check import main\nmain(sys.argv[3],sys.argv[4])\n",
+    "experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1/formal_corrected_pins.json",
+    "1b7e5bdc0522b1b03fb235702bd5f9c5b9f55d18399c24110ae327ff19537f09",
+    "d12fb6f4a3d679a4662c9099376064c6424481688cb83e6ab18c90d94ace6b71",
+    "4c7772495f69cbb9ad71690bea8cba55e16b363457e02e1888bfcef16cf9568e"
+  ],
+  "authority_commit": "f69b76961df04c8b3044a56ce8d1b3b9ab2573b0",
+  "authority_tree": "66e1b1c3fd9c9cb76b6ee36d07f1df926d00e82f",
+  "branch": "codex/run-feaa7ba3-20260921t064516z-1bd59b15",
+  "candidate_seal": {
+    "candidate_commit": "b1bb11835a147c5ce645adcf713450bab3bb12bb",
+    "candidate_object_sha256": "d3499da1393dc356bf39d56d4d69b13661e1668f9a50c1f82d85d1adc20d0169",
+    "candidate_tree": "f452dac7d6386a37b5a71cfc4d16bb66565acb95",
+    "object_path": "program/living_mind/work_objects/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3/candidate/d3499da1393dc356bf39d56d4d69b13661e1668f9a50c1f82d85d1adc20d0169.json",
+    "publication_commit": "d0d20f5024e1f418126cb71fc09de15501c09a47",
+    "status": "published"
+  },
+  "cleanup": {
+    "activity_stopped": true,
+    "errors": [],
+    "handoff": true,
+    "handoff_event": "program/events/20260921T064726Z-LM-CORE-RIG-handoff-38b6d89186aa.json",
+    "handoff_event_committed": true
+  },
+  "command_id": "CHECK_RR03_B14_FINITE_PRECISION_FORMAL_V1",
+  "command_outcome": "passed",
+  "credit": false,
+  "cwd": ".",
+  "duration_seconds": 129.939885,
+  "execution_mode": "engineering_execution",
+  "executor": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "c19d7eda1898478c4a1a1b98be628fd584a0248c8e91f5a36e92538c83205e1b",
+    "execution_id": "20260921T064516Z-feaa7ba3-check-rr03-b14-finite-pr-1bd59b15",
+    "role": "builder",
+    "session_id": "20260921T064619Z-codex-retention-builder-v1-4-70a85bf7"
+  },
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "finished_at": "2026-09-21T06:47:26.363474Z",
+  "git_status": [],
+  "lean_cache": {
+    "clone_method": "clonefile",
+    "source_verification": "All targets up-to-date (8492 jobs).\nMathlib cache verified: foundation-lean-v1-df08ccf6cac815b98a3b46808ae606bbac69569ab23d803a8f8f155756a5d7c9 (8113 artifacts)",
+    "status": "verified_copy_on_write",
+    "worktree_verification": "All targets up-to-date (8492 jobs).\nMathlib cache verified: foundation-lean-v1-df08ccf6cac815b98a3b46808ae606bbac69569ab23d803a8f8f155756a5d7c9 (8113 artifacts)"
+  },
+  "lifecycle_errors": [],
+  "model": "researchctl-executor-v1",
+  "outcome": "passed",
+  "provider": "openai",
+  "receipt_kind": "operational_execution_v2",
+  "receipt_sha256": "6d897611f30c8665266eb74fc3c7294afecbbc66668e31c883ca72d844b8b4b5",
+  "resources": {
+    "cpu_seconds": 167.499338,
+    "peak_rss_bytes": 5606146048,
+    "wall_seconds": 129.939894
+  },
+  "run_id": "20260921T064516Z-feaa7ba3-check-rr03-b14-finite-pr-1bd59b15",
+  "schema_version": 2,
+  "session_id": "20260921T064619Z-codex-retention-builder-v1-4-70a85bf7",
+  "signal": null,
+  "source_commit_after": "6ef845a7c0841630ab65ad05d4863a6d834af567",
+  "source_tree_after": "78eb4c959ab1fcedb8b4ba5a009e8f0472fc080a",
+  "started_at": "2026-09-21T06:45:16.515785Z",
+  "stderr": {
+    "bytes": 928,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3/20260921T064516Z-feaa7ba3-check-rr03-b14-finite-pr-1bd59b15/stderr.txt",
+    "sha256": "1cddb58e76e6fe7117b400586c310f7ad1a9522715f630145ed5e30d419abdea"
+  },
+  "stderr_truncated": false,
+  "stdout": {
+    "bytes": 10102,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3/20260921T064516Z-feaa7ba3-check-rr03-b14-finite-pr-1bd59b15/stdout.txt",
+    "sha256": "0a0e0bf032de7c288a3c627e7d675aba3ef540447fa67cd7ae1f0d605b027b2b"
+  },
+  "stdout_truncated": false,
+  "timeout_seconds": 600.0,
+  "work_id": "lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+  "work_spec_sha256": "119fed6bbd75f1bbdeaaba15427f3fe8a153474f43a9d3f3c8b7f410e98cc26b",
+  "worktree": "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260921T064516Z-feaa7ba3-check-rr03-b14-finite-pr-1bd59b15/worktree"
+}
