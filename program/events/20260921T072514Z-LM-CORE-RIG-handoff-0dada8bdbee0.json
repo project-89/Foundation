@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-21T07:25:14.948835Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "addb339d6242c58448f41d39f51e69b568ec14cb",
+  "content_sha256": "0dada8bdbee040703b1c8cbb14a118f9fbb0f9ea02d359de50ef2b852916b78f",
+  "id": "20260921T072514Z-LM-CORE-RIG-handoff-0dada8bdbee0",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator Decision on Review 84a139701804c14c05d3c66a8ca5a0e93b6c953f50e3c811d1ac9f622077da0b; no additional experiment authorized by this Review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260921T070919Z-fresh-lm-core-software-referee-57256979",
+    "status": "complete",
+    "summary": "B14 toy saved-only independent SOFTWARE Review published PASS; full census, integer certificates, controls, costs, fresh processes and native custody verified. KV advantage and known-benchmark/non-oscillator limits preserved.",
+    "validation": [
+      "Native object check PASS with no blockers; 207 pins, 896 observations, 13552 queries, 56 restores; saved_audit.py PASS; git diff --check clean."
+    ]
+  },
+  "schema_version": 1
+}
