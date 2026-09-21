@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-21T06:59:31.283048Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "d36eb1d7a6627d00ee85fde15f7a0ceb26008e83",
+  "content_sha256": "509ab367b1df76a7e696c367d5a3d87da45a07828a16dc466e009c9fd3b8e0f2",
+  "id": "20260921T065931Z-LM-CORE-RIG-handoff-509ab367b1df",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate CLOSED manifest tip, register once with assignedauthor, run once fromcleanmain builder1800/1680, then independent savedresultsReview and distinctDecision."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260921T065825Z-codex-retention-sensitivity-v12-author-59c3965e",
+    "status": "complete",
+    "summary": "Authored only toy_manifest.json d36eb1d7 after accepted formal integrationaa37d979. Exactsource/formal dependencies and207 frozenpins verified; driver/runtime/fixtures/thresholds unchanged; no cue/evaluation/test executed.",
+    "validation": [
+      "Metadata assertions;207 hashes; git diff --check; one new manifest only."
+    ]
+  },
+  "schema_version": 1
+}
