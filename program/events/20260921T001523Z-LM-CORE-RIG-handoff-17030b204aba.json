@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-21T00:15:23.442562Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "d7cc130ce89dc9ac2bdb152e242f2f42deb40d11",
+  "content_sha256": "17030b204abafd23eb65574244c413decfb918f770cd9b42cee6b825f9117921",
+  "id": "20260921T001523Z-LM-CORE-RIG-handoff-17030b204aba",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register sole B14 engineering source manifest and execute300s once; source acceptance before formal authoring and any toy."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260921T001505Z-codex-sol-22a65477",
+    "status": "complete",
+    "summary": "Integrated exact closed B14 source d7cc130c to clean local main,12new B14 files plus author handoff only; independent corrected static source PASS d6645ea2,203pins and30fixtures. Source unexecuted, no positive learning/formal/oscillator claim.",
+    "validation": [
+      "Clean exact main ef18835a baseline and closed producer d7cc130c; scoped diff and independent source report verified;git diff --check"
+    ]
+  },
+  "schema_version": 1
+}
