@@ -1,0 +1,103 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "EXACT_SAVED_ARITHMETIC",
+      "description": "1280 fixed bank certificates251136 rounding identities256 exact affineupdates and896 state chains independently validate without owner imports.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FULL_DENOMINATORS",
+      "description": "All13552 performance queries5488 diagnostics896 competence transitions and attempted-world truths authenticate; all56 actualchildresults match saved checkpoints and quiescence.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COST_AND_REFINEMENT",
+      "description": "Fixed primitive observation/read counts, all cost aggregates and fixed/exact refinements verified; separate evaluator Fraction costs preserved.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STRONGEST_NULL",
+      "description": "KV ties current/window correctness, wins424 expired answers and452B versus1084B, defeating overall superiority or storage-efficiency claims.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "WRONG_CONTENT_RETENTION",
+      "description": "Mismatch admits every write and preserves784 wrong exposures; delta immediate acquisition/revision success does not prevent122 later losses.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "REALIZATION_AND_SELECTION",
+      "description": "Known B13 development benchmark and fixed-point linear correction do not establish independent validation, oscillator or transformer realization, generalcapacity or milestone closure.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B14_FINITE_PRECISION_TOY_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260921T070728Z-codex-retention-builder-v1-4-2adcaf4c"
+  },
+  "object_sha256": "84a139701804c14c05d3c66a8ca5a0e93b6c953f50e3c811d1ac9f622077da0b",
+  "object_type": "review",
+  "prepublication_commit": "c8df0027d956fb03ca58840b59c3bc1a94449795",
+  "prepublication_tree": "a3e3fb0872e0c0620c5d69e78747b447b9b7d092",
+  "punches": [
+    {
+      "description": "Strong KV answers424/424 expired truths while projected answers0 and uses452B versus1084B; no overall memory advantage.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "punch_id": "KV_WINS_EXPIRED_AND_STORAGE",
+      "severity": "P1"
+    },
+    {
+      "description": "Successful fixed-point protected linear learning is not phase dynamics, EP, SH06 sampled learning, hardware or transformer realization.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "punch_id": "NOT_OSCILLATOR_OR_TRANSFORMER",
+      "severity": "P1"
+    },
+    {
+      "description": "Four previously known lineages, eight keys, four history slots and32ticks establish development numerical refinement, not held-out validation or indefinite capacity.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "punch_id": "KNOWN_FINITE_BENCHMARK",
+      "severity": "P1"
+    },
+    {
+      "description": "Wrong-content retention and explicit zero-write refusals remain in full attempted-truth denominators; finite theorem does not guarantee refused latest revision or expired recall.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "punch_id": "RETENTION_NOT_TRUTH",
+      "severity": "P2"
+    },
+    {
+      "description": "Logicalslots/checked signed128/cooperativeRSS and unlike costunits are not hardware containment; three hostile planted booleans and56 restores are not universal safety or recovery proof.",
+      "evidence_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+      "punch_id": "ACCOUNTING_AND_HOSTILE_BOUNDARIES",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 11997,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-50a5c131b0261e26fb59d5ac9c77c7ae/RR03_B14_TOY_REVIEW_2026-09-21.md",
+    "sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "a7b744c6854b63d916762b464bf15517476dbd1eaff834fc5a627c81f5487c70",
+    "role": "software_reviewer",
+    "session_id": "20260921T070919Z-fresh-lm-core-software-referee-57256979"
+  },
+  "schema_version": 2,
+  "target_sha256": "4da5f79895ba64dc208366157b72575e49be2ad4ffeecdf33162a4bcfa1a0077",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-50a5c131b0261e26fb59d5ac9c77c7ae",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "2891cb5dd8b3ea10b7d44983ac20903eb65044e79475c2291ddecb047b9bec54"
+}
