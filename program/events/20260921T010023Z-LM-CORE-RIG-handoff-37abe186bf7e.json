@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-21T01:00:23.344931Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "baf3e1cce3ec045c17e36f7320a2707639565b23",
+  "content_sha256": "37abe186bf7e28501eb728a9e11dbf3873f47426afe2b9b51dd6f549c9d086a0",
+  "id": "20260921T010023Z-LM-CORE-RIG-handoff-37abe186bf7e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct Decision may authorize sole same-Work g1 correction of four proof bodies with unchanged statements and reduced budget; no compiler probe or toy permission."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260921T005523Z-fresh-lm-core-software-referee-0b127a23",
+    "status": "complete",
+    "summary": "B14 initial formal Review2175cb8343de77f5331007b82626659b77a3cbe51e7dcea36fed42e0661982ea FATAL: four proof bodies fail, eight sorryAx reports; saved206pins31markers23reports and streams preserved. Initial publication schema refusal corrected severity FATAL to P0 only; native verdict remains FATAL. No rerun or source edit.",
+    "validation": [
+      "Exact saved pins, streams, Candidate inventory, 31 markers and 23 axiom reports; git diff --check; native wall127.478015 charged against900 aggregate."
+    ]
+  },
+  "schema_version": 1
+}
