@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-21T06:56:29.602024Z",
+  "branch": "codex/rr03-b7-toy-decision-20260915",
+  "commit": "f66597ab7bfa15b579fcad7b133aa8278f8e5090",
+  "content_sha256": "5d961e8bffb60c6959d55a739bbb29b959926da7e170db734c14d31e93b0f094",
+  "id": "20260921T065629Z-LM-CORE-RIG-handoff-5d961e8bffb6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate exact12 evidence additions from f69b76961df04c8b3044a56ce8d1b3b9ab2573b0 under separate custody, then separately register frozen B14 paired toy binding acceptedsource6648a45b and formalDecisionc49ad67fc2554e4b56717222b931c31ea22e41ed4b881bc3aa917a18ab87fd1f. No redesign/retry or registry/rung/oscillator promotion."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260921T065407Z-fresh-lm-core-evidence-adjudicator-e2dfa303",
+    "status": "complete",
+    "summary": "Accept B14 g1 conditional23-statement formal bridge only;207pins31markers23allowedreports, initialFATAL/sixwarnings retained, actualcombinedwall257.417909s.",
+    "validation": [
+      "Independent saved-only207pins/exact4bodytimerdelta/31markers23reports/fullstreams/Candidate/receipts/budget; no compiler/test/parser/cue/eval rerun; git diff --check."
+    ]
+  },
+  "schema_version": 1
+}
