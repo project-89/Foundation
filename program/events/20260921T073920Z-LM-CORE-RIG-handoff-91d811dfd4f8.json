@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-21T07:39:20.990797Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "e40961b66f63eeaa31513120f0c8333faf6f8d5a",
+  "content_sha256": "91d811dfd4f8e545d225d56235792d5dce1397d9812e655ef19fada2e2f6e9da",
+  "id": "20260921T073920Z-LM-CORE-RIG-handoff-91d811dfd4f8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate only this synthesis and author handoff; resolve oscillator target before separate prospective contract."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260921T073739Z-codex-retention-sensitivity-v12-author-20ee4a81",
+    "status": "complete",
+    "summary": "Authored non-promoting B14 synthesis after accepted evidence integration99f2a683; source/formal/toy identities, complete scores, strongestKV limits, finite error/resource envelope and pending oscillator boundary preserved. No source or immutable result modified.",
+    "validation": [
+      "All relative evidence links exist; immutable fullcensus and three positive gates/two false ceiling flags checked; git diff check clean; no execution/import/rerun."
+    ]
+  },
+  "schema_version": 1
+}
