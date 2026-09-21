@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-21T06:52:23.420100Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "f41590d7609d40e519592e8e0c9522eac1ec6864",
+  "content_sha256": "083748c110fe8d5220d57b32a6618a1776bc32335ebc8ea0852bf16a4ed9b7dd",
+  "id": "20260921T065223Z-LM-CORE-RIG-handoff-083748c110fe",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct Decision on exact corrected Review before separate frozen paired toy registration; no oscillator/Python/registry/milestone credit."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260921T064840Z-fresh-lm-core-software-referee-2f367a0d",
+    "status": "complete",
+    "summary": "Completed same corrected B14 formal recheck: Reviewf7101aa1c818ab5037d9bac7a770904116a05d3f4fb14b5819494bf5a3ce9dfe PASS for23 frozen certificate consumers;207pins31markers23allowedreports actualexit0,257.417909aggregatewall. InitialFATAL and sixwarnings preserved. No rerun or source change.",
+    "validation": [
+      "Saved-only pins/source/assembly/markers/axioms/native Candidate/rawstreams/lineage/resources independently verified; byte-identical g1 stdout/stderr/native receipt committed; git diff --check."
+    ]
+  },
+  "schema_version": 1
+}
