@@ -1,0 +1,117 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "a13e6ec76f537524ef06a06c220374b2fee2298592acc3676228178f0a5041d9",
+    "role": "author",
+    "session_id": "20260921T010658Z-codex-retention-sensitivity-v12-author-b0f29b04"
+  },
+  "authorizing_decision_sha256": "a48bee329f8b134ba053bdaab9226efcc91c2032ab76583a330d7b83e072aa53",
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-b14-finite-precision-formal",
+      "max_rung": 0,
+      "statement": "Focused formal certificate-consumer qualification only after accepted B14 source30/30 at Decision6648a45b integrated953bee5f. Prospective contract5239741f/clarificationc7bffc7c precede implementation/proofsearch; initial compiler failure preserved; no evaluation/sampler yet. Exactly23 frozen owned real-valued theorem statements,31 reversible declaration markers, Mathlib-only corrected source9407B SHAd12fb6f4a3d679a4662c9099376064c6424481688cb83e6ab18c90d94ace6b71 and markedstdin12195B SHA4c7772495f69cbb9ad71690bea8cba55e16b363457e02e1888bfcef16cf9568e. All207 source/input pins authenticate before imports. Update identities, l1 coordinate-rounding error, target/protected perturbation inequalities, finite telescoping, imperfect-reader composition, threshold preservation, integer-rounding certificate-to-real relation, concrete decoded direction/error guards, and acquisition plus<=31 protected writes yield final error<1/4 at S2^24,E256,eta1/65536,rho1/(2S). Runtime supplies actual certificate premises; no exactGS orthogonality assumption, automatic admission feasibility, rejected-latest-label correctness, expired-history recall or indefinite sequence. Certifies neither Python rounding/GS/codec/metadata/width accounting nor actual oscillator-reader error, Rustf32 dynamics, EP plasticity, physical hardware, transformer learning or fullmachine containment. One registered focused command uses synthetic positive/negative axiom-parser rulers, authenticated inherited COW/no-build Mathlib and toolchain, single serial Lean audit,23unique actual owned results and only propext/Classical.choice/Quot.sound. Global sorryAx/proofescape/duplicate/missing result forbidden. Budget900saggregate initial+atmostone explicitly adjudicated sameWork correction,570scorrectedinternal/600nativecommand,Lean16384MiBthreads1Elab.asyncfalse,RSS24GiBcooperative,free5GiB,streams16MiB. No compiler probes, fallback, cache rebuild/download, install, network, fullCI, source fixture rerun, evaluation or sampler. Independent formal/software Review and distinct Decision before separate frozen one-shot pairedtoy896observations13552queries56restores1800native1680internal. No registry/NodeMeta/scientific/hypothesis-state/architecture/rung/milestone/oscillator promotion. Sole same-Work generation1 authorized by CORRECTED Decisiona48bee329f8b134ba053bdaab9226efcc91c2032ab76583a330d7b83e072aa53, predecessor73dd566b0bc507a85991c81feeb87488c5f8af712e08566457db819224232815. Initial FATAL Review2175cb83 preserves five error records in four bodies and eight sorryAx reports; no initial group qualification. Only abs_three/rounding_dot_bound/true_threshold/false_threshold proof bodies and Budget870to570 changed,207pins preserving203runtimeinputs and adding correctionnote. All definitions/statements/premises/inventory unchanged. Charge127.478015 initialresourcewall distinctfrom127.477999duration; sum larger duration/resourcewall of eachnativeattempt includingpreparation<=900,remaining772.521985; monitorfrombeforelaunch andnative stopbeforeaggregateexhaustion. Commandtimeout doesnotboundpreparation; nohardglobalcontainment. Originalpins/manifest/failedsourcehistory preserved. Exactstaticrecheck before one explicit allow-new-attempt on sealedg1; no newWork registration, furtherrepair or probe. Corrected saved formal Review and distinct Decision required before toy."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-b14-finite-precision",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "6648a45bc7e67b47409f28eaa7195bcfb16d1625bdd195f0f0ab047f6b9b50e7",
+      "work_id": "lmw2-5bdf6e741dc1c2f4fb7a35d3109c3b36",
+      "work_spec_sha256": "1a71c3cf843fbe67bda2819e96cdeb71a266b975e60256d9a5540d8c65e879af"
+    }
+  ],
+  "display_id": "RR03_B14_FINITE_PRECISION_FORMAL_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b14_finite_precision_bridge_v1.formal_check import main\nmain(sys.argv[3],sys.argv[4])\n",
+        "experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1/formal_corrected_pins.json",
+        "1b7e5bdc0522b1b03fb235702bd5f9c5b9f55d18399c24110ae327ff19537f09",
+        "d12fb6f4a3d679a4662c9099376064c6424481688cb83e6ab18c90d94ace6b71",
+        "4c7772495f69cbb9ad71690bea8cba55e16b363457e02e1888bfcef16cf9568e"
+      ],
+      "command_id": "CHECK_RR03_B14_FINITE_PRECISION_FORMAL_V1",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 1,
+  "object_sha256": "119fed6bbd75f1bbdeaaba15427f3fe8a153474f43a9d3f3c8b7f410e98cc26b",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "73dd566b0bc507a85991c81feeb87488c5f8af712e08566457db819224232815",
+  "prepublication_commit": "4459809539f2646e3b6f9f3e6c9bd0835e34c756",
+  "prepublication_tree": "8edb9a09bd0ce771ec3a3e195917a13a7743c224",
+  "question": {
+    "protocol_evidence_id": "RR03_B14_CONTRACT_5239741f_CLARIFICATION_c7bffc7c_SOURCE_d6645ea2",
+    "question_key": "FORMAL:RR03:B14:FINITE_PRECISION:V1",
+    "statement": "Do the23 frozen finite-precision certificate-consumer statements compile under allowed axioms, connecting integer rounding/direction guards to a32-update readout decision without asserting oscillator or whole-Python refinement?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+      "experiments/lm_core/research_manifests/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+      "experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1/FinitePrecisionBridge.lean"
+    ]
+  },
+  "work_id": "lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3"
+}
