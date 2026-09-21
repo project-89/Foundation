@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "INITIAL_DEFECTS_CORRECTED",
+      "description": "Three initial accounting/custody defects remain preserved; one frozen correction and corrected static recheck resolved them before source execution.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SAVED_RUN_CUSTODY",
+      "description": "203 pins, 30 named fixture successes, Candidate inventory, native receipts and byte-identical raw streams authenticate without rerunning.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_NOT_COMPETENCE",
+      "description": "Full workload and baseline superiority have not run; planted fixtures cannot qualify the 896-observation/13552-query/56-restore paired trial.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "FINITE_PRECISION_NOT_OSCILLATOR",
+      "description": "Checked fixed-point linear correction is not a sampled SH06, dynamical oscillator, transformer or broader milestone realization.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "RESOURCE_AND_FORMAL_BOUNDARY",
+      "description": "Signed128 accepted results and logical-slot reservation are not Python transient/hardware containment; new Lean formal work remains unexecuted.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B14_FINITE_PRECISION_SOURCE_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260921T002122Z-codex-retention-builder-v1-4-1da0c5ab"
+  },
+  "object_sha256": "a184a19017f344f70fd7b0e73c8e348145d96e52d8f6c2c789b8c5b797b6bd3e",
+  "object_type": "review",
+  "prepublication_commit": "7c9bba8e5211eee27b432a7963a7cfe5c1283d5a",
+  "prepublication_tree": "539da79ab15a48955c0f52c6500c5bf36c62e9ed",
+  "punches": [
+    {
+      "description": "Numerical refinement of projected linear response establishes no oscillator, SH06 or transformer realization.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "punch_id": "CHANGED_OBJECT",
+      "severity": "P1"
+    },
+    {
+      "description": "Thirty planted fixtures are source qualification only; known-B13 development workload, strongest KV comparison and empirical gates remain unexecuted.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "punch_id": "NO_FULL_WORKLOAD",
+      "severity": "P1"
+    },
+    {
+      "description": "Preserve original omitted fresh codecs, discarded refusal traces and evaluator-reference accounting, corrected once; fixture04 shows retained normalization data but not necessarily interruption within normalization.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "punch_id": "RESOLVED_SOURCE_SCARS",
+      "severity": "P2"
+    },
+    {
+      "description": "Checked signed128 operands/results permit wider rejected Python intermediates; 4096 logical slots and operation units do not measure full memory or CPU.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "punch_id": "RESOURCE_MODEL",
+      "severity": "P2"
+    },
+    {
+      "description": "New formal code is not part of this run; admission-based bounded retention does not guarantee refused-revision truth or expired-history recall.",
+      "evidence_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+      "punch_id": "FORMAL_AND_RETENTION_PREMISES",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 10406,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-5bdf6e741dc1c2f4fb7a35d3109c3b36/RR03_B14_SOURCE_REVIEW_2026-09-21.md",
+    "sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "5caa178bb5863f10d6970e869c2287b20142affd362b5bcc671e81579098e6af",
+    "role": "software_reviewer",
+    "session_id": "20260921T002349Z-fresh-lm-core-software-referee-73b44782"
+  },
+  "schema_version": 2,
+  "target_sha256": "7c600d56f20bac5cda874ecb31a3095092608149cf36e326af59d81002221be5",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-5bdf6e741dc1c2f4fb7a35d3109c3b36",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1a71c3cf843fbe67bda2819e96cdeb71a266b975e60256d9a5540d8c65e879af"
+}
