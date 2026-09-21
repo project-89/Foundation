@@ -1,0 +1,263 @@
+{
+  "arms": {
+    "delta": {
+      "checked_totals": {
+        "current_acquisitions_correct": 32,
+        "current_admissions": 128,
+        "current_revisions_correct": 96,
+        "fresh_restores": 8,
+        "history_admissions": 128,
+        "max_checkpoint_bytes": 1072,
+        "max_observation_operations": 2709,
+        "observations": 128,
+        "unchanged_correct_held": 299,
+        "unchanged_correct_lost": 122,
+        "unchanged_incorrect_gained": 34,
+        "unchanged_incorrect_held": 329
+      },
+      "cohorts": {
+        "expired_history": {
+          "correct": 0,
+          "queries": 424
+        },
+        "known_current": {
+          "correct": 461,
+          "queries": 912
+        },
+        "unknown_current": {
+          "correct": 112,
+          "queries": 112
+        },
+        "window_history": {
+          "correct": 365,
+          "queries": 488
+        }
+      }
+    },
+    "exact": {
+      "checked_totals": {
+        "current_acquisitions_correct": 32,
+        "current_admissions": 128,
+        "current_revisions_correct": 96,
+        "fresh_restores": 8,
+        "history_admissions": 128,
+        "max_checkpoint_bytes": 1318,
+        "max_observation_operations": 7155,
+        "observations": 128,
+        "unchanged_correct_held": 784
+      },
+      "cohorts": {
+        "expired_history": {
+          "correct": 0,
+          "queries": 424
+        },
+        "known_current": {
+          "correct": 912,
+          "queries": 912
+        },
+        "unknown_current": {
+          "correct": 112,
+          "queries": 112
+        },
+        "window_history": {
+          "correct": 488,
+          "queries": 488
+        }
+      }
+    },
+    "kv": {
+      "checked_totals": {
+        "current_acquisitions_correct": 32,
+        "current_admissions": 128,
+        "current_revisions_correct": 96,
+        "fresh_restores": 8,
+        "history_admissions": 128,
+        "max_checkpoint_bytes": 452,
+        "max_observation_operations": 0,
+        "observations": 128,
+        "unchanged_correct_held": 784
+      },
+      "cohorts": {
+        "expired_history": {
+          "correct": 424,
+          "queries": 424
+        },
+        "known_current": {
+          "correct": 912,
+          "queries": 912
+        },
+        "unknown_current": {
+          "correct": 112,
+          "queries": 112
+        },
+        "window_history": {
+          "correct": 488,
+          "queries": 488
+        }
+      }
+    },
+    "mismatch": {
+      "checked_totals": {
+        "current_acquisitions_correct": 0,
+        "current_admissions": 128,
+        "current_revisions_correct": 0,
+        "fresh_restores": 8,
+        "history_admissions": 128,
+        "max_checkpoint_bytes": 1084,
+        "max_observation_operations": 17034,
+        "observations": 128,
+        "unchanged_incorrect_held": 784
+      },
+      "cohorts": {
+        "expired_history": {
+          "correct": 0,
+          "queries": 424
+        },
+        "known_current": {
+          "correct": 0,
+          "queries": 912
+        },
+        "unknown_current": {
+          "correct": 112,
+          "queries": 112
+        },
+        "window_history": {
+          "correct": 0,
+          "queries": 488
+        }
+      }
+    },
+    "projected": {
+      "checked_totals": {
+        "current_acquisitions_correct": 32,
+        "current_admissions": 128,
+        "current_revisions_correct": 96,
+        "fresh_restores": 8,
+        "history_admissions": 128,
+        "max_checkpoint_bytes": 1084,
+        "max_observation_operations": 17044,
+        "observations": 128,
+        "unchanged_correct_held": 784
+      },
+      "cohorts": {
+        "expired_history": {
+          "correct": 0,
+          "queries": 424
+        },
+        "known_current": {
+          "correct": 912,
+          "queries": 912
+        },
+        "unknown_current": {
+          "correct": 112,
+          "queries": 112
+        },
+        "window_history": {
+          "correct": 488,
+          "queries": 488
+        }
+      }
+    },
+    "reset": {
+      "checked_totals": {
+        "current_acquisitions_correct": 32,
+        "current_admissions": 128,
+        "current_revisions_correct": 92,
+        "fresh_restores": 8,
+        "history_admissions": 128,
+        "max_checkpoint_bytes": 1080,
+        "max_observation_operations": 17044,
+        "observations": 128,
+        "unchanged_correct_held": 644,
+        "unchanged_correct_lost": 28,
+        "unchanged_incorrect_held": 112
+      },
+      "cohorts": {
+        "expired_history": {
+          "correct": 0,
+          "queries": 424
+        },
+        "known_current": {
+          "correct": 768,
+          "queries": 912
+        },
+        "unknown_current": {
+          "correct": 112,
+          "queries": 112
+        },
+        "window_history": {
+          "correct": 448,
+          "queries": 488
+        }
+      }
+    },
+    "zero": {
+      "checked_totals": {
+        "current_acquisitions_correct": 0,
+        "current_admissions": 0,
+        "current_revisions_correct": 0,
+        "fresh_restores": 8,
+        "history_admissions": 0,
+        "max_checkpoint_bytes": 386,
+        "max_observation_operations": 3436,
+        "observations": 128,
+        "unchanged_incorrect_held": 784
+      },
+      "cohorts": {
+        "expired_history": {
+          "correct": 0,
+          "queries": 424
+        },
+        "known_current": {
+          "correct": 0,
+          "queries": 912
+        },
+        "unknown_current": {
+          "correct": 112,
+          "queries": 112
+        },
+        "window_history": {
+          "correct": 0,
+          "queries": 488
+        }
+      }
+    }
+  },
+  "counts": {
+    "competence": 896,
+    "diagnostic": 5488,
+    "fresh_restore": 56,
+    "fresh_restore_started": 56,
+    "geometry": 4,
+    "hostility": 1,
+    "observation": 896,
+    "query": 13552,
+    "refinement_scores": 1936,
+    "refinement_state": 128,
+    "schedule": 4,
+    "started": 19936
+  },
+  "exact_bank_certificates": 256,
+  "fixed_bank_certificates": 1280,
+  "geometry_nonzero_pairs": [
+    24,
+    23,
+    23,
+    25
+  ],
+  "max_abs_direction_protected_dot": 142606336,
+  "max_abs_direction_target_defect": 25165824,
+  "max_abs_raw_protected_drift": 289406976,
+  "max_abs_raw_target_error": 67108864,
+  "max_fixed_exact_coordinate_error": "228901/110905786368",
+  "max_fixed_exact_score_error": "9/4194304",
+  "reference_scalar_peak": 4122,
+  "refinement_costs": {
+    "absolute_values": 16488,
+    "comparisons": 12160,
+    "fraction_constructions": 20688,
+    "subtractions": 16488
+  },
+  "rounding_certificates": 251136,
+  "rows": 42953
+}
