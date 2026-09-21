@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-21T00:47:40.724289Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "1e457ce70b9eeafc50610ce3f63959de5668980f",
+  "content_sha256": "a87d9df769c1b15ac4aa614fe030d4099183d36e9eedcea374ec913cb2ef453c",
+  "id": "20260921T004740Z-LM-CORE-RIG-handoff-a87d9df769c1",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register formal_manifest.json with assigned author, then launch once from canonical main with builder. Saved-result review must check23 axiom reports and31 exact stderr markers plus actual aggregate wall<=900s."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260921T004240Z-codex-sol-70a914ca",
+    "status": "complete",
+    "summary": "Integrated exact CLOSED formal source tip1e457ce7 to clean main after scoped six-file diff and independent static PASS. Lean remains uncompiled;23 owned statements,31 markers,206 unchanged authenticated pins. No scientific or oscillator credit.",
+    "validation": [
+      "Exact scoped diff; clean main fast-forward; no compiler or evaluation executed."
+    ]
+  },
+  "schema_version": 1
+}
