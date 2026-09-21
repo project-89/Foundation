@@ -1,0 +1,66 @@
+{
+  "claim": {
+    "claim_id": "rr03-b14-finite-precision-toy",
+    "max_rung": 0,
+    "statement": "One known-benchmark finite development refinement experiment only; not independent validation, oscillator realization or scientific credit. Prospective contract5239741f/clarificationc7bffc7c precede implementation; corrected sourced6645ea2 and accepted source30/30 preserved. Registration must bind accepted source and correctedformal Decisions. Initial formal g0 FATAL retained with four proof bodies/five errors/eight sorryAx reports; sole authorized g1 changes no definitions/statements/runtime and actual combinednativewall257.417909<900. All207 corrected/inherited pins authenticate before imports; all203 runtime pins unchanged. No new implementation, rank screening, label search, precision/seed selection or outcome sweep. Four known SHA256 B13 lineages0..3,32 chronological observations each,eight acquisitions24 changed revisions,eight shared16D signed cues/threebit outputs. Sevenarms: unchanged exact B13 projected; fixed projected/delta/zero/reset/mismatch; unchanged full32KiB B13 KV. Full896observations13552performancequeries56actual freshprocesschecks. Perarm128observations,912knowncurrent112unknowncurrent488windowhistory424expiredhistory,8restoresat16/32 outsideperformance denominator. Refused latestlabels andexpiredtruth stay infulldenominators. Fixed learner receives only current key/value/tick and ownstate/readout; no targetcache/replay/globaltargetsolver/exactshadow/evaluatortruth. Two16x3 signedintegerbanks96coordinates,S2^24,abscoordinate32S,checked signed128 accepted operations/results; transient rejectedPythonproducts maybewider. One modifiedGS sweep proposal withactual originalprotectedcue directioncertificates; residualaftereachsubtraction<=4S,energy/cuedotresidual>=S^2/64,directionabs128S,target/protectedtolS^2/65536,errorcap256S,nearesttiesaway roundingwithcheckedcertificate. No clipping/wraparound/fallback/precisionincrease. One wholeobservation100000paid numericaloperations/comparisons includesbothbanksfailedworkdiagnostics; hash/metadata/codec separatelycounted,4096logicalinteger-slot reservation notPythonallocation/CPUcount;32KiBfullcanonicalcheckpoint. Currentcapacity8/noeviction;history4/slot(tick-1)%4,expirybeforeattempt,independentbankcommits;strictincreasingticks1..32. Deltahasnoprotectedprojection/certificategate;zero suppressescommit/admission;resetfullstateafter16;mismatchvalueXOR1. Exact/KV separatecontrolsneverinputtotreatment. Positivefixedcompetence requires128current128historyadmissions,32acquisitions96revisionscorrect,912knowncurrent488windowcorrect,zero unchangedcorrectlosses,8restores,allresource/errorcertificates; unchangedexactreference mustpass ownfullcompetence. Projectionbenefit additionallyfewerunchangedcorrectlossesandhigherknownaccuracythandelta;observationdependencebeatseachzero/reset/mismatch. KVmaytiecurrent/windowandwinexpired/storage; nooveralladvantageclaim. Report actualfixed-exactstate/scoredifferences,fullcertificates/residual/failuretraces,refusals andcosts includingparent+childrestorecodec/reads andevaluatorFractionwork. Integer/rational countsarenotmatchedCPUunits. Fixture04partialnormalizationtrace isnot specificallyfailureinsidenormalization; plantedhostilitiesareboundarysafetynotcompetence. Knownbenchmarkseenbeforedesign; allarmszerooutcomeselectionbudget,noheldoutclaim. Native1800s/internal1680s,free5GiB,RSS2GiBcooperative,streams16MiB,newartifacts128MiB;supervisedfreshchildrenandquiescence. Noautomaticretry/censusreduction/tuning/reseed/SH06sampler/modelcall/network/install/fullCI/deletion/olderrunrestart. Preservefailure/partialresults. Independent saved-results/software Review then distinctDecision,exactintegration andscopedsynthesis. Lean isconditionalcertificateconsumer,notwholePython/GS/codec/hardware proof,arbitraryadmission,indefiniteretentionoroscillatorreadererror. No theoremregistry/NodeMeta,hypothesisstate,architecture/rung,scientific,transformer,EP,oscillator,infinitelearningormilestonepromotion. Corrected focusedformalDecisionc49ad67fc2554e4b56717222b931c31ea22e41ed4b881bc3aa917a18ab87fd1f accepted23allowedaxiomresults31markers and integratedaa37d979; no runtime/evaluation rerun before thisregistration. SourceDecision6648a45b and formalDecision are exactdependencies."
+  },
+  "command": {
+    "command_id": "RUN_RR03_B14_FINITE_PRECISION_TOY_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b14_finite_precision_bridge_v1.experiment import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1/formal_corrected_pins.json",
+      "1b7e5bdc0522b1b03fb235702bd5f9c5b9f55d18399c24110ae327ff19537f09"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-5bdf6e741dc1c2f4fb7a35d3109c3b36",
+      "work_spec_sha256": "1a71c3cf843fbe67bda2819e96cdeb71a266b975e60256d9a5540d8c65e879af",
+      "decision_sha256": "6648a45bc7e67b47409f28eaa7195bcfb16d1625bdd195f0f0ab047f6b9b50e7"
+    },
+    {
+      "work_id": "lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3",
+      "work_spec_sha256": "119fed6bbd75f1bbdeaaba15427f3fe8a153474f43a9d3f3c8b7f410e98cc26b",
+      "decision_sha256": "c49ad67fc2554e4b56717222b931c31ea22e41ed4b881bc3aa917a18ab87fd1f"
+    }
+  ],
+  "display_id": "RR03_B14_FINITE_PRECISION_TOY_V1",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B14_CONTRACT_5239741f_CLARIFICATION_c7bffc7c_SOURCE_d6645ea2",
+  "question": "On the unchanged known B13 chronological benchmark, does the checked fixed-point projected learner preserve acquisition, revision and protected competence against exact-rational, unprotected, ablation and strong KV controls within the frozen resource and error bounds?",
+  "question_key": "TOY:RR03:B14:FINITE_PRECISION:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "Foundation"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b14-finite-precision",
+    "resource_class": "experiment_light",
+    "priority": "P1",
+    "conflicts_with": []
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1"
+  ]
+}
