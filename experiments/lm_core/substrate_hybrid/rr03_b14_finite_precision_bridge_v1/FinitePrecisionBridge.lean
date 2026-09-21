@@ -43,7 +43,7 @@ theorem collateral_identity {n : ℕ} (w v r p : Vec n) (e : ℝ) :
 theorem abs_three (a b c : ℝ) : |a+b+c| ≤ |a|+|b|+|c| := by
   calc
     |a+b+c| ≤ |a+b|+|c| := abs_add_le _ _
-    _ ≤ |a|+|b|+|c| := add_le_add_right (abs_add_le a b) _
+    _ ≤ |a|+|b|+|c| := by linarith [abs_add_le a b]
 
 theorem product_bound (a b E t : ℝ) (ha : |a| ≤ E) (hb : |b| ≤ t) :
     |a*b| ≤ E*t := by
@@ -54,7 +54,7 @@ theorem rounding_dot_bound {n : ℕ} (r c : Vec n) (d : ℝ)
     (h : ∀ i, |r i| ≤ d) : |dot r c| ≤ d * (∑ i, |c i|) := by
   calc
     |dot r c| ≤ ∑ i, |r i*c i| := Finset.abs_sum_le_sum_abs _ _
-    _ = ∑ i, |r i|*|c i| := by simp_rw [abs_mul]
+    _ = ∑ i, |r i| * |c i| := by simp_rw [abs_mul]
     _ ≤ ∑ i, d*|c i| := Finset.sum_le_sum (fun i _ =>
       mul_le_mul_of_nonneg_right (h i) (abs_nonneg _))
     _ = d * (∑ i, |c i|) := by rw [Finset.mul_sum]
@@ -126,14 +126,16 @@ theorem true_threshold (x error : ℝ) (h : |x-1| ≤ error)
     (he : error < 1/2) : decode x = some true := by
   have hx := (abs_lt.mp (lt_of_le_of_lt h he)).1
   have hp : (1/2 : ℝ) < x := by linarith
-  simp [decode, hp]
+  unfold decode
+  rw [if_pos hp]
 
 theorem false_threshold (x error : ℝ) (h : |x-(-1)| ≤ error)
     (he : error < 1/2) : decode x = some false := by
   have hx := (abs_lt.mp (lt_of_le_of_lt h he)).2
   have hn : x < (-1/2 : ℝ) := by linarith
   have hp : ¬ (1/2 : ℝ) < x := by linarith
-  simp [decode, hp, hn]
+  unfold decode
+  rw [if_neg hp, if_pos hn]
 
 theorem integer_rounding_certificate (a b q : ℤ) (hb : 0 < b)
     (h : 2*|b*q-a| ≤ b) : |(q : ℝ)-(a : ℝ)/(b : ℝ)| ≤ 1/2 := by

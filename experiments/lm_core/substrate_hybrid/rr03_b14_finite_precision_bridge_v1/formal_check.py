@@ -113,7 +113,7 @@ def main(source_sha, assembly_sha):
         raise ValueError("formal assembly drift")
     old = pc.FREE_BYTES, pc.RSS_BYTES
     pc.FREE_BYTES, pc.RSS_BYTES = 5*1024**3, 24*1024**3
-    budget = pc.Budget(seconds=870)
+    budget = pc.Budget(seconds=570)
     complete, error = False, None
 
     def interrupted(signum, _):
