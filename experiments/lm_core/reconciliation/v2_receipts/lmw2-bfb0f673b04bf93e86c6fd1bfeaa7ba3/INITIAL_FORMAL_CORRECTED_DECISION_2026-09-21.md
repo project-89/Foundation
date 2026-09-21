@@ -1,0 +1,23 @@
+# B14 initial formal Decision — deny qualification; one bounded correction
+
+Disposition **CORRECTED**, not successful formal qualification. Deny the current claim for Work `lmw2-bfb0f673b04bf93e86c6fd1bfeaa7ba3`, generation0 Spec `73dd566b0bc507a85991c81feeb87488c5f8af712e08566457db819224232815`, Candidate `5e14c8f26f79fd319b09866ec6c5e76dfaf2ad20f6f05d2dabe4a15f27c78005`, FATAL Review `2175cb8343de77f5331007b82626659b77a3cbe51e7dcea36fed42e0661982ea`. A review that finds nothing is a FAILED review; FATAL remains available for the correction.
+
+Independent saved-only adjudication authenticated all206 pins,9379-byte source and12167-byte reversible stdin,31 ordered markers,23 unique owned axiom reports, Candidate/receipt/full-stream bindings and clean process termination. Five compiler error records arise in four proof bodies. Eight reports contain `sorryAx`: `abs_three`, `rounding_dot_bound`, `coordinate_rounding_effect`, `target_bound`, `true_threshold`, `false_threshold`, `episode_true`, `episode_false`. Fifteen allowed reports do not qualify the full group. This is proof-script failure, not demonstrated theorem falsity or resource exhaustion. No compiler, parser ruler, source fixture, learner, cue derivation or evaluation was rerun by the adjudicator.
+
+The complete8193-byte Review SHA `7f357232ccfc61031a21f163e005767ccf054256c9dc1569bd1dee7e0efeeb24` was read and agrees with these checks. Preserve its FATAL verdict, raw streams/receipt, all source and earlier formal correction scars. Reviewer handoff discloses a prepublication schema refusal changing invalid punch severity FATAL to valid P0 while keeping the Review verdict FATAL; this was not an empirical retry or softened finding.
+
+## Sole prospective correction edge
+
+Authorize only same-Work generation1 with the exact generation0 predecessor and this Decision as native authorizer. Preserve stable question/command identity and all original manifests/pins/evidence; do not register a new generation0 or reset the budget. The authorized delta is:
+
+- Proof bodies only: `abs_three` additive-inequality orientation; `rounding_dot_bound` multiplication/absolute-value token spacing; `true_threshold` and `false_threshold` direct if rewrites avoiding half/inverse simplifier mismatch. All23 theorem statements, premises, definitions, namespace, inventory and allowed axioms stay identical.
+- Formal runner Budget870→570 only; fresh transparent correction note, corrected pins/assembly identities and successor manifest metadata. Preserve203 accepted runtime-source pins and prior formal provenance; no learner, controls, fixtures, workload, tolerances or admission changes.
+- One independent exact static diff recheck, then one explicitly authorized corrected native attempt, using sealed same-Work g1 and `--allow-new-attempt` once. No unregistered compiler probes, further repairs, automatic retry, cache rebuild/download, full CI or policy/controller mutation.
+
+Set native command allowance600 seconds and internal570. Charge the conservative initial `resources.wall_seconds=127.478015` (distinct from `duration_seconds=127.477999`), leaving772.521985 seconds under the900 aggregate. Sum actual native wall including preparation, conservatively using the larger native duration/resource-wall measurement for each attempt; exceed900 and the correction is disqualified even if Lean succeeds. Cooperatively monitor elapsed time from before launch and request native stop before aggregate exhaustion. Command-wait timeout does not bound earlier preparation; no hard global-containment guarantee follows.
+
+The corrected result still needs independent saved formal/software Review and distinct Decision. Conditional certificate-consumer inequalities do not establish Python/GS/codec/hardware refinement, arbitrary cue admission, rejected latest-label correctness, expired recall, indefinite episodes or oscillator-reader error. No paired toy, theorem/registry, scientific, hypothesis-state, architecture/rung, transformer, oscillator or broader milestone credit is granted now.
+
+## Custody
+
+The clean adjudicator checkout was fast-forwarded to exact CLOSED Review `87823b5831d2bae9b734a12bc5a867ed52b2d56e` before session `20260921T010222Z-fresh-lm-core-evidence-adjudicator-b4967fd6` leased both receipt-root and exact native Decision namespace. Permit exact twelve-addition negative-evidence placement from authority `e3fced9b41ef4bafe526df921c98701564b2e384` and separately leased integrator handoff. No proof or runtime source was changed in this custody. Correction implementation begins only after this authorization is closed and integrated.
