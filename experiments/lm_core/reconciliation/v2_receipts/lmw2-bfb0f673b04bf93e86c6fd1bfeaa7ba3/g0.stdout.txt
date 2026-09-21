@@ -1,0 +1,140 @@
+{"rr01_resource_sample": {"elapsed_seconds": 1.2875068932771683e-05, "free_disk_bytes": 6964981760, "observed_rss_bytes": 51986432, "owned_group": null, "phase": "preflight"}}
+{"rr01_resource_sample": {"elapsed_seconds": 5.113742625107989, "free_disk_bytes": 6964236288, "observed_rss_bytes": 905281536, "owned_group": 85410, "phase": "authenticated_mathlib_no_build_preflight"}}
+All targets up-to-date (8492 jobs).
+{"rr01_group_quiescence": {"empty_censuses": 2, "invariant": "reaped leader plus two separated complete empty group censuses", "kill_sent": false, "leader_returncode": 0, "pgid": 85410, "separation_seconds": 0.1509047499857843, "term_sent": false}}
+{"cache_identity": {"algorithm": "sha256-length-prefixed-v1", "inputs": [{"bytes": 29, "path": "lean-toolchain", "sha256": "33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8"}, {"bytes": 3173, "path": "lake-manifest.json", "sha256": "3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e"}], "key": "foundation-lean-v1-df08ccf6cac815b98a3b46808ae606bbac69569ab23d803a8f8f155756a5d7c9", "mathlib_rev": "d568c8c09630de097a046763c17b9ea99f95f950"}, "foundation_supplement_needed": false, "source_sha256": "0709ec8c50dde40af8d46bc3b4d4c18c56d059b9366e4eae1434637bdf9b23cb", "stdin_sha256": "5023f5680fb2212de21ec655d59163debe22b1e22d0894425cad672ecea6c95e", "markers": ["Vec", "dot", "update", "decode", "scale", "rho", "eta", "driftBudget", "dot_update", "target_identity", "collateral_identity", "abs_three", "product_bound", "rounding_dot_bound", "signed_cue_l1", "coordinate_rounding_effect", "target_bound", "protected_bound", "finite_accumulation", "reader_composition", "true_threshold", "false_threshold", "integer_rounding_certificate", "scaled_rounding_certificate", "target_guard_decode", "protected_guard_decode", "error_guard_decode", "concrete_budget", "thirty_two_with_reader", "episode_true", "episode_false"]}
+{"rr01_resource_sample": {"elapsed_seconds": 10.857717707986012, "free_disk_bytes": 6963625984, "observed_rss_bytes": 59572224, "owned_group": null, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 15.918269625166431, "free_disk_bytes": 6963412992, "observed_rss_bytes": 1258061824, "owned_group": 85538, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 21.22373141697608, "free_disk_bytes": 6962974720, "observed_rss_bytes": 1667317760, "owned_group": 85538, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 26.271114042028785, "free_disk_bytes": 6963847168, "observed_rss_bytes": 2986606592, "owned_group": 85538, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 31.57625066698529, "free_disk_bytes": 6963732480, "observed_rss_bytes": 5957107712, "owned_group": 85538, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 36.703963458072394, "free_disk_bytes": 6943412224, "observed_rss_bytes": 6331695104, "owned_group": 85538, "phase": "owned_lean_audit"}}
+<stdin>:106:23: error: Type mismatch
+  add_le_add_right (abs_add_le a b) ?m.96
+has type
+  ?m.96 + |a + b| ≤ ?m.96 + (|a| + |b|)
+but is expected to have type
+  |a + b| + |c| ≤ |a| + |b| + |c|
+<stdin>:127:17: error: unexpected token '|*'; expected '|' or '|ₘ'
+<stdin>:124:59: error: unsolved goals
+case calc.step
+n : ℕ
+r c : Vec n
+d : ℝ
+h : ∀ (i : Fin n), |r i| ≤ d
+⊢ ∑ i, |r i| ≤ d * ∑ i, |c i|
+<stdin>:158:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<stdin>:158:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<stdin>:231:49: error: unsolved goals
+x error : ℝ
+h : |x - 1| ≤ error
+he : error < 1 / 2
+hx : -(1 / 2) < x - 1
+hp : 1 / 2 < x
+⊢ 2⁻¹ < x
+<stdin>:234:16: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  simp [decode,̵ ̵h̵p̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:242:50: error: unsolved goals
+x error : ℝ
+h : |x - -1| ≤ error
+he : error < 1 / 2
+hx : x - -1 < 1 / 2
+hn : x < -1 / 2
+hp : ¬1 / 2 < x
+⊢ x ≤ 2⁻¹
+<stdin>:246:16: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  simp [decode, hp̵,̵ ̵h̵n]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:259:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<stdin>:259:34: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<stdin>:276:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<stdin>:276:34: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Foundation.Rung0.RR03FinitePrecisionBridge.dot_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.target_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.collateral_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.abs_three' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.rounding_dot_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.signed_cue_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.coordinate_rounding_effect' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.target_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.protected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.finite_accumulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.reader_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.true_threshold' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.false_threshold' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.integer_rounding_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.scaled_rounding_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.target_guard_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.protected_guard_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.error_guard_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.concrete_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.thirty_two_with_reader' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.episode_true' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.episode_false' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"rr01_group_quiescence": {"empty_censuses": 2, "invariant": "reaped leader plus two separated complete empty group censuses", "kill_sent": false, "leader_returncode": 1, "pgid": 85538, "separation_seconds": 0.1439053330104798, "term_sent": false}}
+{"rr01_supervision_failure": {"cleanup": null, "original": "RuntimeError('child exit 1')", "pgid": 85538}}
+{"completed": false, "error": "SupervisionFailure(\"command failure: RuntimeError('child exit 1'); cleanup failure: None\")", "phase": "owned_lean_audit", "seconds": 37.22145354212262, "peak_observed_rss_bytes": 6331695104, "stream_bytes": {"stdout": 4986, "stderr": 928}, "measurement": "cooperative process-group sampling"}

@@ -1,0 +1,46 @@
+RR03_B14_BEGIN Vec
+RR03_B14_BEGIN dot
+RR03_B14_BEGIN update
+RR03_B14_BEGIN decode
+RR03_B14_BEGIN scale
+RR03_B14_BEGIN rho
+RR03_B14_BEGIN eta
+RR03_B14_BEGIN driftBudget
+RR03_B14_BEGIN dot_update
+RR03_B14_BEGIN target_identity
+RR03_B14_BEGIN collateral_identity
+RR03_B14_BEGIN abs_three
+RR03_B14_BEGIN product_bound
+RR03_B14_BEGIN rounding_dot_bound
+RR03_B14_BEGIN signed_cue_l1
+RR03_B14_BEGIN coordinate_rounding_effect
+RR03_B14_BEGIN target_bound
+RR03_B14_BEGIN protected_bound
+RR03_B14_BEGIN finite_accumulation
+RR03_B14_BEGIN reader_composition
+RR03_B14_BEGIN true_threshold
+RR03_B14_BEGIN false_threshold
+RR03_B14_BEGIN integer_rounding_certificate
+RR03_B14_BEGIN scaled_rounding_certificate
+RR03_B14_BEGIN target_guard_decode
+RR03_B14_BEGIN protected_guard_decode
+RR03_B14_BEGIN error_guard_decode
+RR03_B14_BEGIN concrete_budget
+RR03_B14_BEGIN thirty_two_with_reader
+RR03_B14_BEGIN episode_true
+RR03_B14_BEGIN episode_false
+Traceback (most recent call last):
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260921T005220Z-feaa7ba3-check-rr03-b14-finite-pr-ca7e43ba/worktree/experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py", line 205, in run_bounded
+    raise RuntimeError(f"child exit {process.returncode}")
+RuntimeError: child exit 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260921T005220Z-feaa7ba3-check-rr03-b14-finite-pr-ca7e43ba/worktree/experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1/formal_check.py", line 140, in main
+    stdout = pc.run_bounded([cache.LAKE, "env", cache.LEAN, "--memory=16384", "--threads=1",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260921T005220Z-feaa7ba3-check-rr03-b14-finite-pr-ca7e43ba/worktree/experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py", line 217, in run_bounded
+    raise SupervisionFailure(original, cleanup, process.pid) from original
+experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1.process_control.SupervisionFailure: command failure: RuntimeError('child exit 1'); cleanup failure: None
