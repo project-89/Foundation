@@ -1,0 +1,61 @@
+{
+  "claim": {
+    "claim_id": "rr03-b14-finite-precision-source",
+    "max_rung": 0,
+    "statement": "Engineering source qualification only. Prospective contract5239741f and clarificationc7bffc7c precede all implementation, proof search and execution; independent corrected design PASS. Exactly30 planted fixtures; no evaluation geometry/labels, sampler, compiler, model call, network, install, deletion or full CI. Checked signed128-bit integer carrier at S=2^24, two16x3 banks, current8/history4, 32-tick episode, rounded modified Gram-Schmidt proposals with actual direction certificates, per-write target/collateral error bounds, fatal identity/certificate failures; 100000 numerical primitives per whole observation,4096 conservative integer slots,32KiB full checkpoint. Source includes separately costed query/diagnostic/fresh work and full known-B13 paired driver with unchanged exact/KV controls; no treatment access to evaluator reference states or labels. One registered source command authenticates all203 inherited/new pins before imports, runs30 fixtures only with270s soft/300s native,5GiB disk,2GiB cooperative RSS,16MiB streams. Review budget initialattack plusonecorrection. Distinct SOFTWARE Review and Decision required. Formal code/owned inventory and focused no-build Lean registration follow source acceptance; pairedtoy only after formal acceptance. No scientific credit, architecture/rung/hypothesis/registry change or oscillator realization; not whole-Python/hardware refinement. Failure preserved, no retry/reseed/reduced census. Known benchmark is development numerical refinement, not independent validation. Single pre-execution source correction resolves missing fresh codec costs, discarded partial refusal trace, and unreported evaluator-reference work/shape; initial b7df6515 HOLD preserved. Fatal failures preserve partial observation and uncommitted flag. Signed128 describes checked accepted operands/results, not every transient Python integer; rejected multiplication may briefly construct256bits. No test count, metric, scale, controls, budget or selection change."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b14_finite_precision_bridge_v1.source_check import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1/source_pins.json",
+      "590bfd11b148e6780f472d03668c825ab86093ddf754bab98a3af5952e35ff35"
+    ],
+    "command_id": "CHECK_RR03_B14_FINITE_PRECISION_SOURCE_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "122059c8c7086a7964460fc163bfca96faf3cb9eae28dffad65398a8e6e2f238",
+      "work_id": "lmw2-bf172b8e596145ff633bb22f8106849f",
+      "work_spec_sha256": "c7f2bd32f0984604523646ef1ea651a8768877f5cb9082d09132b530a6356bb2"
+    }
+  ],
+  "display_id": "RR03_B14_FINITE_PRECISION_SOURCE_V1",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B14_CONTRACT_5239741f_CLARIFICATION_c7bffc7c",
+  "question": "Does the frozen bounded fixed-point learner and paired refinement harness pass thirty planted source fixtures without evaluation, sampling or compilation?",
+  "question_key": "RR03:B14:FINITE_PRECISION:SOURCE:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "Foundation"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b14-finite-precision",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b14_finite_precision_bridge_v1"
+  ]
+}
