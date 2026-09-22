@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "NATIVE_EXIT_AND_CLEANUP",
+      "description": "Variable old shadows saved resource tuple; native finally raises TypeError exit1 after artifact seal.",
+      "evidence_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SUMMARY_SUCCESS_MASK",
+      "description": "Summary errors[] and all_gates true precede finally failure; cannot override native failed receipt.",
+      "evidence_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SEALED_CORPUS",
+      "description": "All239 pins23 inventory entries and full768/11616/48/576 census authenticate.",
+      "evidence_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SAVED_NUMERICAL_EVIDENCE",
+      "description": "6752 raw phase records and768 treatment bit updates independently checked without rerun; no native success inferred.",
+      "evidence_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STRONGEST_NULL_AND_SCOPE",
+      "description": "KV wins expired history/storage; numerical feedback ablations equivalent; known development corpus and digital machinery remain.",
+      "evidence_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B16_FRESH_PHASE_FEEDBACK_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260922T162349Z-codex-retention-builder-v1-4-b5999cda"
+  },
+  "object_sha256": "1945821bda40c63476c4290e8fc1e8e3953134e2d00fd0c3ee2205dd0ac7967b",
+  "object_type": "review",
+  "prepublication_commit": "51d7d97ce87eb96deab217a11bf27bb1b70a3899",
+  "prepublication_tree": "156abe775616711f713a8fb7ff2ef466d2f59947",
+  "punches": [
+    {
+      "description": "Official command exit1: resource tuple restoration shadows old loop key; failed Candidate cannot be accepted as clean success.",
+      "evidence_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+      "punch_id": "FATAL_DRIVER_CLEANUP",
+      "severity": "P1"
+    },
+    {
+      "description": "Completed_unadjudicated/all_gates/errors[] describe pre-cleanup computation; native failure must remain authoritative.",
+      "evidence_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+      "punch_id": "SUMMARY_NOT_RECEIPT",
+      "severity": "P1"
+    },
+    {
+      "description": "Saved numerical observations do not authorize repair,retry,operational relabel,scientific credit or milestone closure.",
+      "evidence_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+      "punch_id": "NO_PROMOTION_OR_AUTORETRY",
+      "severity": "P1"
+    },
+    {
+      "description": "Strong KV retains424expired/452B; phase1152B plus6392B state. No superiority,nativeplasticity,transformer or hardware claim.",
+      "evidence_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+      "punch_id": "KV_AND_DIGITAL_BOUNDARY",
+      "severity": "P1"
+    }
+  ],
+  "report": {
+    "bytes": 10318,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a7252ca2f732e80f02ab403783bff7e0/TOY_REVIEW.md",
+    "sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "615bef3b783ebfea395c83cd285d739fe75fc25dd2beb0272470ca34fdb04d41",
+    "role": "software_reviewer",
+    "session_id": "20260922T163106Z-fresh-lm-core-software-referee-cee58972"
+  },
+  "schema_version": 2,
+  "target_sha256": "5f009ddb79d65c2cddcfb25875a2ca00b9d4b9c3ba8d8ccdadbcbc1f4ac3332c",
+  "target_type": "candidate",
+  "verdict": "FATAL",
+  "work_id": "lmw2-a7252ca2f732e80f02ab403783bff7e0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e21721ab227e7b85cee22436ba92e0680dc72703540a7d9f725530a587cbcabe"
+}
