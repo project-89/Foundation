@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-22T16:19:10.480216Z",
+  "branch": "codex/b16-phase-feedback-continuation",
+  "commit": "547d817dc1888b3bb953521f6e818ecd0997ba8b",
+  "content_sha256": "e3e332efd94fa9b022b41b5df61cba7ab1f5ef022f72db8595051a2d1b9ed3e4",
+  "id": "20260922T161910Z-LM-CORE-RIG-handoff-e3e332efd94f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register the full B16 manifest and execute one bounded1800s native attempt."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260922T161851Z-codex-sol-3d56bc27",
+    "status": "complete",
+    "summary": "Integrated CLOSED B16 toy manifest547d817d to clean main; accepted qualification dependency and all frozen gates/resources preserved. No experiment run yet.",
+    "validation": [
+      "Exact fast-forward; no source delta beyond manifest and handoff."
+    ]
+  },
+  "schema_version": 1
+}
