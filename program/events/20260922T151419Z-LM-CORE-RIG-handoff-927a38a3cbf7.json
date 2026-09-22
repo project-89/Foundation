@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-22T15:14:19.376752Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "379fd5e3de778316396d6b58238080fe0bad3a9c",
+  "content_sha256": "927a38a3cbf7ca584a7864b2f8c0a057a767c7d5f139f1e46530def07ed31135",
+  "id": "20260922T151419Z-LM-CORE-RIG-handoff-927a38a3cbf7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Ask user for explicit authorization for one narrow operation-budget chain correction and bounded static recheck before any native registration/execution."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260922T143058Z-codex-retention-sensitivity-v12-author-8a3c870a",
+    "status": "blocked",
+    "summary": "B16 implementation frozen22878d50, sole adjudicated six-defect correctionf8ef19b7, terminal corrected source HOLD: exact operation-budget chaining remains unverified. Five source findings closed. No B16 imports, fixtures, compiler, phase reader or evaluation run; no registration or main integration. Both reviews and all sources/pins preserved.",
+    "validation": [
+      "Read-only source/AST/hash review;235 corrected pins authenticate;12 owned plus23 upstream Lean statements and44-marker assembly unchanged. Admissible unpublished registration dry-run only."
+    ]
+  },
+  "schema_version": 1
+}
