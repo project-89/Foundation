@@ -1,0 +1,52 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b16_phase_feedback_v1.qualification import main\nmain(sys.argv[3])\n",
+    "experiments/lm_core/substrate_hybrid/rr03_b16_phase_feedback_v1/budget_chain_pins.json",
+    "e15b3d5dd3b88543255c3c58adcbf7c1f0580c12ae28c96c4c26a520aecd85a4",
+    "ace3b7d2168ac90b9f51e9dd5f279c20de97d2acd51913ceaca2a797c0dfcd9e"
+  ],
+  "authority_commit": "a35639c381185e57a3d2cff1fe6e806e9ee3134c",
+  "authority_tree": "bc1cd6af8bcc5c60300cf28cf0d36d1f2d34cfc4",
+  "command_id": "QUALIFY_RR03_B16_PHASE_FEEDBACK_V1",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "19212e35db075cf918999ab7d3b61d736dc46f250d8d997907b248a0ce9da72e",
+    "role": "producer",
+    "session_id": "20260922T155923Z-codex-retention-builder-v1-4-c0225e79"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 4528,
+    "sha256": "c5b9c2e23cdd19ac5e888fcb292fc87b5bdbe258e561d12127344ad71343c2be"
+  },
+  "stdout": {
+    "bytes": 16273,
+    "sha256": "41df5bacd89192d7ac1ac71ad5e896cba57cc5230e406750466af76d5670c9aa"
+  },
+  "work_id": "lmw2-094b9382c4d61b7077e7fada4eb3e732",
+  "work_spec_sha256": "b42542b1ef5514f003bafebd8806201879306a18f2a075e43a1a69325d5747b3"
+}

@@ -1,0 +1,89 @@
+<stdin>:158:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<stdin>:158:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<stdin>:261:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<stdin>:261:34: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<stdin>:278:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+<stdin>:278:34: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Foundation.Rung0.RR03FinitePrecisionBridge.dot_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.target_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.collateral_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.abs_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.rounding_dot_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.signed_cue_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.coordinate_rounding_effect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.target_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.protected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.finite_accumulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.reader_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.true_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.false_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.integer_rounding_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.scaled_rounding_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.target_guard_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.protected_guard_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.error_guard_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.concrete_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.thirty_two_with_reader' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.episode_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03FinitePrecisionBridge.episode_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.consumed_feedback_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.bounded_division_conversion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.tiny_divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.tiny_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.divisor_from_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.bounded_divisor_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.phase_target_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.phase_protected_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.concrete_phase_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.phase_episode_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.phase_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseFeedbackBridge.phase_false' depends on axioms: [propext, Classical.choice, Quot.sound]
