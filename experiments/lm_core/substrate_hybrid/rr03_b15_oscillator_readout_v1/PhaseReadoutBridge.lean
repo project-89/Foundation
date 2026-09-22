@@ -151,7 +151,8 @@ theorem positive_bit_preserved (r z : ℝ)
     decode r = some true := by
   have h := (abs_le.mp (concrete_error_composition r z 1 hr hl)).1
   have ht : (1/2 : ℝ) < r := by linarith
-  simp [decode, ht]
+  unfold decode
+  rw [if_pos ht]
 
 theorem negative_bit_preserved (r z : ℝ)
     (hr : |r-z| ≤ (1/64 : ℝ)) (hl : |z-(-1)| ≤ (1/4 : ℝ)) :
@@ -159,7 +160,8 @@ theorem negative_bit_preserved (r z : ℝ)
   have h := (abs_le.mp (concrete_error_composition r z (-1) hr hl)).2
   have ht : r < (-1/2 : ℝ) := by linarith
   have hn : ¬(1/2 : ℝ) < r := by linarith
-  simp [decode, ht, hn]
+  unfold decode
+  rw [if_neg hn, if_pos ht]
 
 #print axioms rails_nonnegative
 #print axioms rails_difference
