@@ -1,0 +1,63 @@
+{
+  "claim": {
+    "claim_id": "rr03-b15-saved-learned-phase-retrieval",
+    "max_rung": 0,
+    "statement": "One frozen development saved-learned-state retrieval experiment only. Accepted unchanged phase reader qualification7a90b242 and conditional18-statement formal Decisiond9a90f8e integrated3b4b9d65 precede source/freeze. All128 B14 projected checkpoints,32acquisitions96revisions,1936queries retained:912knowncurrent112unknown488window424expired. No learning replay or outcome selection. Metadata-only bank/address selection and SHA256 cue generation; only weights/signs/mode/steps cross Rust boundary, never labels/expected/reference/target phase. Unchanged fixed512steps dt1/16 initialoutputzero, dualrails/clamps/tandecoder; three fresh primary reader processes evolved/frozen/severed each1400requests,4200total. All1936outcomes perarm including536metadata abstentions. Every evolved bit phase-reconstructed exact-rational error<=1/64, all1400answerable labels correct, exactbank desiredbit error<=1/4 measured Lean premise, unchanged metadata and strict ablation gap; nulls abstain on all1400. Recovery fourthprocess24requests: eachlineage firstserializedknowncurrent andfirstwindow at tick32 each3modes, chosen beforeexecution, byte-identical fullresponses; recovery costs separate. Inherited B14projected/exact/KV are savedcomparators not equal-compute reruns; preserve KV424expired answers and452B versus1084Bprojected plus oscillator costs. Complete rawinputs/responses/stderr/state/trace/costs, allqueryaudits and failureevidence. Supervised bounded pipe-to-artifact,16MiBperfile/perchildstdout and128MiBnewartifacts,16MiBnative streams; no echo of rawreaderstdout, stderr bothartifact andnative. Buffers bounded; partialoutput retained; existingcooperativegroupcleanup unchanged. One offline releasebuild23activecachedcrates/61externalpins; no downloads or installs. Native1800s/internal1680,2GiBsampledRSS,5GiBfree,512MiBbuildtree. No hardhostcontainment, universal f32/convergence proof, efficiency, physicalhardware, nativeoscillatorplasticity, EP/CLR, transformer, scientificcredit, independentvalidation, hypothesisstate, architecture/rung/registry or milestonepromotion. One source review before one registered execution; no automaticretry/tuning/subset. Independent savedresult SOFTWARE Review and distinct Decision before integration. Initial static HOLD d9f02845 preserved; sole distinct-adjudicator-authorized preexecution correction reports actual null score errors, separates verified from all-reported/unverified/unknown reader work and preserves all24recovery audit slots on malformed/failed responses. Recovery requires valid response and byte equality; partial failed evaluator work explicitly unquantified. No result gates, dynamics, census, budgets or selection changed."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b15_oscillator_readout_v1.learned_state import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/learned_state_pins.json",
+      "5289022f3b77bac2cc5ffa97d0dd472f9696bbbc0098e89d6056b5d2c6edec81"
+    ],
+    "command_id": "RUN_RR03_B15_SAVED_LEARNED_PHASE_RETRIEVAL_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "6cf2d41b922c1f4abe40a5ea122472ee6f67ddfe6a0c27a25926ea17d575f721",
+      "work_id": "lmw2-50a5c131b0261e26fb59d5ac9c77c7ae",
+      "work_spec_sha256": "2891cb5dd8b3ea10b7d44983ac20903eb65044e79475c2291ddecb047b9bec54"
+    },
+    {
+      "decision_sha256": "7a90b242ced92fd0accfaa8b0035cbc9717ef33dfcd4275a6a2ff2974977f4a9",
+      "work_id": "lmw2-7be9b49d1ba3148983d9768099d05f56",
+      "work_spec_sha256": "a743d946b5bd8dd6765c3223cace87c53d99ddbdc8fa4cca681caecd96321d51"
+    },
+    {
+      "decision_sha256": "d9a90f8efc4352536400c3abbbb8b6a8c85e7a99ccdf84c1f5fbc694855ef48b",
+      "work_id": "lmw2-e28c86e5e70273f1354eac0459401ebd",
+      "work_spec_sha256": "c26aedd6e8b13b8928ea04cb2f8b5d845d9d7c219c98e4b7b60d73839045727c"
+    }
+  ],
+  "display_id": "RR03_B15_SAVED_LEARNED_PHASE_RETRIEVAL_V1",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B15_CONTRACT_621f5ba5_FORMAL_d9a90f8e",
+  "question": "Can the qualified answer-blind fixed phase dynamics retrieve every answerable association from all saved B14 learned states, while frozen and severed controls fail and resource/metadata limits remain explicit?",
+  "question_key": "RR03:B15:SAVED_LEARNED:PHASE_RETRIEVAL:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b15-phase-reader",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1"
+  ]
+}
