@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-22T07:58:08.953784Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "c47d394a36c3921242f2303dc9c6c8f0dd0aca4e",
+  "content_sha256": "6e36e32f59acf33e4553c031db17438ebefe37d0c1ff213c3d40588793b970b2",
+  "id": "20260922T075808Z-LM-CORE-RIG-handoff-6e36e32f59ac",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate closed correction; run sole explicit g1 retry; independent saved review and Decision before toy."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260922T075233Z-codex-retention-sensitivity-v12-author-b0c4e4e4",
+    "status": "complete",
+    "summary": "Closed exact B15 correction8e43c3fe and same-Work g1 Spec c26aedd6. Independent static recheck by fresh-lm-core-software-referee passed exact five-file diff,29 pins,18 unchanged statements and27 markers; no compiler run.",
+    "validation": [
+      "Static source6665B 4cd47023 and marked9150B 962b9b66. Initial failed evidence retained. CORRECTED Decision0da11cc5 authorizes sole retry600native570internal charging131.177175 within900aggregate."
+    ]
+  },
+  "schema_version": 1
+}
