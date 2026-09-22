@@ -1,0 +1,37 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-22T06:41:15.328408Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "345a29920df40fe6cf9c14290136b320d2ee86b7",
+  "content_sha256": "d601d9e3d7cdcd869355495e9329beee8372310e43e4a5181705b80da78a5bfb",
+  "id": "20260922T064115Z-LM-CORE-RIG-artifact-d601d9e3d7cd",
+  "kind": "artifact",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "bytes": 7156,
+    "claim": "",
+    "kind": "mine-import",
+    "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/rust/src/kuramoto.rs",
+    "repo": "foundation",
+    "role": "author",
+    "session": "20260922T063335Z-codex-retention-sensitivity-v12-author-1339ac8f",
+    "sha256": "81c02df67fdb8c02cb0d1f52f5c5fedd744c36b79250b6f65620fcf5dc07c4e6",
+    "source": {
+      "bytes": 7156,
+      "commit": "89263b8c8d83cf097f1b59e36e46e863d7ac7d0f",
+      "dirty_at_import": false,
+      "git_root_relative_path": "06_intelligence/coherence_lattice/lattice_engine/src/kuramoto.rs",
+      "head_blob_oid": "181507a0723591cfeb75ebeeca32b530a13e4799",
+      "mine_relative_path": "lattice_engine/src/kuramoto.rs",
+      "repo": "parent-mine",
+      "repository": "git@github.com:Viridientia/wayfaring.git",
+      "snapshot_path": null,
+      "snapshot_sha256": null,
+      "status_porcelain": "",
+      "tracked": true,
+      "worktree_sha256": "81c02df67fdb8c02cb0d1f52f5c5fedd744c36b79250b6f65620fcf5dc07c4e6"
+    },
+    "transformation": "Byte-identical WAYFARING89263b8c Kuramoto module, blob181507a0723591cfeb75ebeeca32b530a13e4799. Existing stepper unchanged; no accuracy/whole-engine claim."
+  },
+  "schema_version": 1
+}

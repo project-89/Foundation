@@ -1,0 +1,53 @@
+{
+  "claim": {
+    "claim_id": "rr03-b15-phase-reader-qualification",
+    "max_rung": 0,
+    "statement": "Engineering qualification of unchanged graph/fields/Kuramoto source from WAYFARING89263b8c, imported with exact native receipts. Contract621f5ba5 and sole clarification1ab4b0e3 precede implementation and execution. Minimal offline aarch64 Apple Rust1.90.0 harness, not whole engine. Reader accepts only learned integer weights, cue signs, mode and fixed steps; no label/expected/reference/target phase. Exactly77 JSON-line requests:65 valid including16 fixed numerical banks and one parser recovery,12 invalid, plus4 evaluator rulers. Evolved512step scores reconstructed from phase bits must satisfy1/64 exact-rational error; fixed1step ruler2^-19, frozen/severed ablations. Source audit initial HOLD preserved, sole correction anchors phase-bit decoder, all-response audits, partial execution failure state/costs, scratch and transport accounting. One offline releasebuild included in native900s/internal780s,2GiB cooperativeRSS,5GiB disk,16MiB streams,64MiB artifacts,512MiB buildtree; no automaticretry/tuning/benchmark queries. All23 active cached crate sources authenticated from locked archives; wasi/zerocopy-derive locked but inactive, no download.61 external compiler/runtime/archive hashes pinned. No learning, transformer, universal f32 guarantee, scientific credit, oscillator-native plasticity, architecture/rung/hypothesis/registry or milestone promotion. B14 learned-state test only after qualification and separate focused formal acceptance. One native SOFTWARE Review and distinct Decision required; failed/partial outcomes preserved."
+  },
+  "command": {
+    "command_id": "QUALIFY_RR03_B15_PHASE_READER_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b15_oscillator_readout_v1.qualification import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/source_pins.json",
+      "3a0be8be67c2372cf07bbbbd56ef753fec8981f5a374ae66cc015da4c005c285"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-50a5c131b0261e26fb59d5ac9c77c7ae",
+      "work_spec_sha256": "2891cb5dd8b3ea10b7d44983ac20903eb65044e79475c2291ddecb047b9bec54",
+      "decision_sha256": "6cf2d41b922c1f4abe40a5ea122472ee6f67ddfe6a0c27a25926ea17d575f721"
+    }
+  ],
+  "display_id": "RR03_B15_PHASE_READER_QUALIFICATION_V1",
+  "experiment_type": "engineering",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B15_CONTRACT_621f5ba5_CLARIFICATION_1ab4b0e3",
+  "question": "Does a fixed, answer-blind, genuine Kuramoto phase reader pass its frozen numerical, parser and causal-null qualification census?",
+  "question_key": "RR03:B15:PHASE_READER:QUALIFICATION:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b15-phase-reader",
+    "resource_class": "experiment_light",
+    "priority": "P1",
+    "conflicts_with": []
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1"
+  ]
+}
