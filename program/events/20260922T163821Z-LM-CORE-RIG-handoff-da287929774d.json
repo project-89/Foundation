@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-22T16:38:21.514701Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "32f3dc66d10e9b8ea768aa7544ae7250d1050dc7",
+  "content_sha256": "da287929774d053ce640bf3943b9f6c67cebcb8afa596bc78afc739509a8673d",
+  "id": "20260922T163821Z-LM-CORE-RIG-handoff-da287929774d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct Decision on failed Candidate; no repair, retry, retrospective success relabel or promotion authorized by review."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260922T163106Z-fresh-lm-core-software-referee-cee58972",
+    "status": "complete",
+    "summary": "B16 toy native SOFTWARE Review FATAL: official exit1 cleanup shadowing; complete saved corpus and bounded numerical checks preserved without rerun.",
+    "validation": [
+      "Native object-check PASS for Review1945821bda40c63476c4290e8fc1e8e3953134e2d00fd0c3ee2205dd0ac7967b; fatal_review:software blocker retained; saved-only checker passes stated bounds."
+    ]
+  },
+  "schema_version": 1
+}
