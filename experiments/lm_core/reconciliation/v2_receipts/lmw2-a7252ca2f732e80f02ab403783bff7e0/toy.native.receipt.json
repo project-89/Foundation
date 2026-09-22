@@ -1,0 +1,96 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "-c",
+    "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b16_phase_feedback_v1.experiment import main\nmain()\n",
+    "experiments/lm_core/substrate_hybrid/rr03_b16_phase_feedback_v1/budget_chain_pins.json",
+    "e15b3d5dd3b88543255c3c58adcbf7c1f0580c12ae28c96c4c26a520aecd85a4"
+  ],
+  "authority_commit": "81fd736ab8266741f827eeb05af5b6532100a741",
+  "authority_tree": "bfa16e615476d85d4fd9323af4d07f36d3497b71",
+  "branch": "codex/run-83bff7e0-20260922t162346z-40879d8b",
+  "candidate_seal": {
+    "candidate_commit": "190e17e1fccd073b277ab9016a18f44af1d97560",
+    "candidate_object_sha256": "5f009ddb79d65c2cddcfb25875a2ca00b9d4b9c3ba8d8ccdadbcbc1f4ac3332c",
+    "candidate_tree": "163c7c874f5e639b5b23a27d447614ca8fc1e3b5",
+    "object_path": "program/living_mind/work_objects/lmw2-a7252ca2f732e80f02ab403783bff7e0/candidate/5f009ddb79d65c2cddcfb25875a2ca00b9d4b9c3ba8d8ccdadbcbc1f4ac3332c.json",
+    "publication_commit": "1714c462b3d0f5240a3d8a8fcc3cdb9c4b302807",
+    "status": "published"
+  },
+  "cleanup": {
+    "activity_stopped": true,
+    "errors": [],
+    "handoff": true,
+    "handoff_event": "program/events/20260922T162943Z-LM-CORE-RIG-handoff-649eff0f40cd.json",
+    "handoff_event_committed": true
+  },
+  "command_id": "RUN_RR03_B16_FRESH_PHASE_FEEDBACK_V1",
+  "command_outcome": "failed",
+  "credit": false,
+  "cwd": ".",
+  "duration_seconds": 357.330253,
+  "execution_mode": "engineering_execution",
+  "executor": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "1c090a4f975400207d4c66a7728ef74598d171b1df2dfbfc378edffc7d8c4f61",
+    "execution_id": "20260922T162346Z-83bff7e0-run-rr03-b16-fresh-phase-40879d8b",
+    "role": "builder",
+    "session_id": "20260922T162349Z-codex-retention-builder-v1-4-b5999cda"
+  },
+  "exit_code": 1,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "finished_at": "2026-09-22T16:29:43.329670Z",
+  "git_status": [],
+  "lean_cache": {
+    "status": "not_required"
+  },
+  "lifecycle_errors": [],
+  "model": "researchctl-executor-v1",
+  "outcome": "failed",
+  "provider": "openai",
+  "receipt_kind": "operational_execution_v2",
+  "receipt_sha256": "031dd0c5b784bb0939a4419e38537317a178a405e52a430da50cd2d782c1bc99",
+  "resources": {
+    "cpu_seconds": 215.648415,
+    "peak_rss_bytes": 650690560,
+    "wall_seconds": 357.330265
+  },
+  "run_id": "20260922T162346Z-83bff7e0-run-rr03-b16-fresh-phase-40879d8b",
+  "schema_version": 2,
+  "session_id": "20260922T162349Z-codex-retention-builder-v1-4-b5999cda",
+  "signal": null,
+  "source_commit_after": "48dc7955fd0076787c49ded93bef4508b972d6f7",
+  "source_tree_after": "66bd22de91777d267ba5536dfde7344a366539a0",
+  "started_at": "2026-09-22T16:23:46.061393Z",
+  "stderr": {
+    "bytes": 1454,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-a7252ca2f732e80f02ab403783bff7e0/20260922T162346Z-83bff7e0-run-rr03-b16-fresh-phase-40879d8b/stderr.txt",
+    "sha256": "a0de6c24b1455454b0255fe9e4dfc93b93d3c4f52f78be2e06b9dde18f6d2930"
+  },
+  "stderr_truncated": false,
+  "stdout": {
+    "bytes": 339180,
+    "path": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-a7252ca2f732e80f02ab403783bff7e0/20260922T162346Z-83bff7e0-run-rr03-b16-fresh-phase-40879d8b/stdout.txt",
+    "sha256": "5896246a8dd20db7833e1be5d1e1274f03c59b1151adf63d11baeba8726ff58d"
+  },
+  "stdout_truncated": false,
+  "timeout_seconds": 1800.0,
+  "work_id": "lmw2-a7252ca2f732e80f02ab403783bff7e0",
+  "work_spec_sha256": "e21721ab227e7b85cee22436ba92e0680dc72703540a7d9f725530a587cbcabe",
+  "worktree": "/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260922T162346Z-83bff7e0-run-rr03-b16-fresh-phase-40879d8b/worktree"
+}
