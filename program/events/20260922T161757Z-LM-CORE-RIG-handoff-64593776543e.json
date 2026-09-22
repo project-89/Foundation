@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-22T16:17:57.522212Z",
+  "branch": "codex/b16-phase-feedback-continuation",
+  "commit": "639db88bc3bba14f9b47fd828f1c3b16e7518829",
+  "content_sha256": "64593776543e2e5d8cf74b9134bbcd7cee66453ee45df306e0771e26d2f5468a",
+  "id": "20260922T161757Z-LM-CORE-RIG-handoff-64593776543e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate exact closed manifest then register and run once."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260922T161737Z-codex-retention-sensitivity-v12-author-397b6af0",
+    "status": "complete",
+    "summary": "Freeze unchanged six-arm B16 full toy manifest bound to accepted qualification Decision cb96fcf7 and239pins e15b3d5d. No owner source changes or evaluation execution.",
+    "validation": [
+      "Manifest exact dependency/source/command/census/resource binding; git diff --check."
+    ]
+  },
+  "schema_version": 1
+}
