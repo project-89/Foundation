@@ -1,0 +1,240 @@
+{
+  "candidate_commit": "98814ca4b2dc2edb1ef6a7950292b4883945b567",
+  "candidate_tree": "46a2cfdfa24499c172d00cf039a4d108e0995646",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-fa34edcde65f208cc17192286b4321f7/RUN_RR03_B15_SAVED_LEARNED_PHASE_RETRIEVAL_V1.g0.342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf.operational.json",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/evolved.audit.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/evolved.requests.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/evolved.responses.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/evolved.stderr.txt",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/frozen.audit.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/frozen.requests.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/frozen.responses.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/frozen.stderr.txt",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/manifest.json",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/observations.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery.audit.json",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery.requests.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery.responses.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery.stderr.txt",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery_selection.json",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/severed.audit.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/severed.requests.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/severed.responses.jsonl",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/severed.stderr.txt",
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/summary.json"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "7d3b6800f6d9117bbfb3763c03b18f6b88df04ae",
+    "candidate_parent_tree": "62353ae171027aedb924ea0a86303484f83aab32",
+    "is_clean": true,
+    "main_commit": "7d3b6800f6d9117bbfb3763c03b18f6b88df04ae",
+    "main_tree": "62353ae171027aedb924ea0a86303484f83aab32",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 2428,
+      "change": "added",
+      "git_blob": "eabd07454b24178d593fce42344a60c463cfe9fb",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-fa34edcde65f208cc17192286b4321f7/RUN_RR03_B15_SAVED_LEARNED_PHASE_RETRIEVAL_V1.g0.342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf.operational.json",
+      "sha256": "d77cb841850016bbbe3a48459fd898abceb1992495788c82a2eabbd5ffcff130"
+    },
+    {
+      "bytes": 2031635,
+      "change": "added",
+      "git_blob": "26e0f9fba0460d394d3f22581b2c1d97c82d6dde",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/evolved.audit.jsonl",
+      "sha256": "aaced31a8de96f2ce4297aae695fd443de8091c0d98726df567b88298163e06a"
+    },
+    {
+      "bytes": 729288,
+      "change": "added",
+      "git_blob": "6b0edacaee03a6ea0c2864cf6091710592ff2c0f",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/evolved.requests.jsonl",
+      "sha256": "de1a516519ac5a72b03b538c4f6027870cdf3c6b942391ceb1d7f37575ee0843"
+    },
+    {
+      "bytes": 11487562,
+      "change": "added",
+      "git_blob": "8f5c92c4197e9708eb56b4db63ecf2f7e2da6b62",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/evolved.responses.jsonl",
+      "sha256": "10e015e87e1310c69f7ab6e519584d61a0f9ad81df7defd91bbd7caf68abe28a"
+    },
+    {
+      "bytes": 0,
+      "change": "added",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/evolved.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1747263,
+      "change": "added",
+      "git_blob": "9a8f937e603457ad7d2a0deb26485ef0e187ab84",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/frozen.audit.jsonl",
+      "sha256": "60e12851bc09e2100d7e656da6521ea3646a74b57fcec55088c37dd3564ae5e1"
+    },
+    {
+      "bytes": 727888,
+      "change": "added",
+      "git_blob": "f9d7dd70433a12e241ece701305f296777c72157",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/frozen.requests.jsonl",
+      "sha256": "0eb5e74730eb544637418c6cd91dd29c784ce9fbbcbf3ae5b253444a8cee04b5"
+    },
+    {
+      "bytes": 10466976,
+      "change": "added",
+      "git_blob": "9971eb1ca7efe9b0e78684ec27bd2e8c6fe9f033",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/frozen.responses.jsonl",
+      "sha256": "db95c14c8636a0f4393b92b6d68bfcb56b06cf075e0c3cd685ec147dc389fd3b"
+    },
+    {
+      "bytes": 0,
+      "change": "added",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/frozen.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2187,
+      "change": "added",
+      "git_blob": "9e51938ad0da7f5b0ca1be4506af9462c36b8774",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/manifest.json",
+      "sha256": "6151894030810c9baa03cfb0ab8d742afb3ef67fd506e9c7d54f89692b40d4a1"
+    },
+    {
+      "bytes": 26360,
+      "change": "added",
+      "git_blob": "4bbfc11fc53736bdccbc6135912b69b133628064",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/observations.jsonl",
+      "sha256": "5d975012d1891fc8ad8838b508e5668205b54c2b20a15b9cc8f53da238bb050c"
+    },
+    {
+      "bytes": 14210,
+      "change": "added",
+      "git_blob": "04a9c77b4af854d322a7a41b9734c144d7b5cb91",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery.audit.json",
+      "sha256": "fde57e0b1607f1fef52f67c7288107cd4867944a4a0a8a91e8f4596a02008178"
+    },
+    {
+      "bytes": 12499,
+      "change": "added",
+      "git_blob": "e4b698937b21e5833f5e7517127e38726336e672",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery.requests.jsonl",
+      "sha256": "5d525bda0ab08c9b89b320907be99c1cf91ea69431e28823a824bb12a3e48f4b"
+    },
+    {
+      "bytes": 174155,
+      "change": "added",
+      "git_blob": "383aa276bc7fc7a092d3d07b31518e732ad38e16",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery.responses.jsonl",
+      "sha256": "5b8aad23cb66cfc28bf30790572765840407acc372bddec070f92543f545f702"
+    },
+    {
+      "bytes": 0,
+      "change": "added",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 202,
+      "change": "added",
+      "git_blob": "9420aa0838c8028b82de9ad68efd41a41784e179",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/recovery_selection.json",
+      "sha256": "6cd577d3dd189a2b69e014233a21f02e26cd7fc087fae3803d23c0994d9bf52c"
+    },
+    {
+      "bytes": 1784199,
+      "change": "added",
+      "git_blob": "ccc7df4f600fa11ad6b342bb3445aaeb2637897c",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/severed.audit.jsonl",
+      "sha256": "6cc4fd3893b5031dd6901175204c6c38aaed27e7b25cac99341a997117c8fc8e"
+    },
+    {
+      "bytes": 729288,
+      "change": "added",
+      "git_blob": "73cef1433135d5cfdcf8b4f55fac1642e4f94d87",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/severed.requests.jsonl",
+      "sha256": "4659ed57a7dbf346ce49032f36891a360ad73156f564645dcef2328ca2b53dd5"
+    },
+    {
+      "bytes": 8488088,
+      "change": "added",
+      "git_blob": "7930ebb8d0768c1cabd001536d986d02869d22a3",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/severed.responses.jsonl",
+      "sha256": "bc437c7ed3fc4d04d723bde152397d6e7cfa6e8f5b4c6b84cecf461370eda67c"
+    },
+    {
+      "bytes": 0,
+      "change": "added",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/severed.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 18301,
+      "change": "added",
+      "git_blob": "337d10a2ba62810701c52702c21c6cb0e5a74763",
+      "mode": "100644",
+      "path": "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/artifacts/learned_state_v1/summary.json",
+      "sha256": "ca4a5f3b99b6beff1e786e050c66cfb6ed5821ab41cf3caaf7934a1838558929"
+    }
+  ],
+  "display_id": "RR03_B15_SAVED_LEARNED_PHASE_RETRIEVAL_V1",
+  "focused_receipts": [
+    {
+      "argv_sha256": "a8fc28c5c3dd10e4c32fab6d958c91fa1e44b5a58ea84d36d7b11d28861615a7",
+      "command_id": "RUN_RR03_B15_SAVED_LEARNED_PHASE_RETRIEVAL_V1",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 2428,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-fa34edcde65f208cc17192286b4321f7/RUN_RR03_B15_SAVED_LEARNED_PHASE_RETRIEVAL_V1.g0.342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf.operational.json",
+      "receipt_sha256": "d77cb841850016bbbe3a48459fd898abceb1992495788c82a2eabbd5ffcff130",
+      "stderr_bytes": 1007,
+      "stderr_sha256": "65aab4d00bbcbd2ada3815e0ed94449377b95105dc398f60e22b2cb18b4dae74",
+      "stdout_bytes": 3504,
+      "stdout_sha256": "624abb79ba6475d53736b6c866c2341e2c2512af38c9abfe3e3db5fcc0226d35"
+    }
+  ],
+  "object_sha256": "a5d7aa463e1abb88e10b472117fdb2dd6f190adffe5e245ea3fa20d26f4df3d2",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf"
+  ],
+  "prepublication_commit": "98814ca4b2dc2edb1ef6a7950292b4883945b567",
+  "prepublication_tree": "46a2cfdfa24499c172d00cf039a4d108e0995646",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "6a6d1cae76928f67e1fa677dcf3eafed958787d99dddb0bfcd5146fb7c14bb33",
+    "role": "producer",
+    "session_id": "20260922T083529Z-codex-retention-builder-v1-4-452811d6"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-fa34edcde65f208cc17192286b4321f7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf"
+}
