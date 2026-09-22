@@ -34,11 +34,23 @@ def read_batch(memory,reader,requests,purpose='query'):
 def posthoc(artifacts,budget):
     from . import audit as A
     records,reader_summary=A.readers(artifacts,ARMS[:4],budget)
-    digital={};checks=0;learned_max=A.F(0)
+    digital={};digital_queries={};digital_restores={};checks=query_checks=restore_checks=0;learned_max=A.F(0)
     for arm in ARMS:
         current=None;memory=None
         for line in (artifacts.root/(arm+'.rows.jsonl')).open():
             budget.check();row=json.loads(line)
+            if row['kind']=='query':
+                identity=row['lineage'],row['tick'],row['index'],row['key'],row['at'],row['cohort']
+                if arm=='digital':digital_queries[identity]=row['result']['answer']
+                elif arm=='b14':
+                    A.require(identity in digital_queries and digital_queries[identity]==row['result']['answer'],'digital/B14 query decision parity')
+                    query_checks+=1
+            elif row['kind']=='restore':
+                identity=row['lineage'],row['tick']
+                decisions=(row['requests'],[r['answer'] for r in row['answers']])
+                if arm=='digital':digital_restores[identity]=decisions
+                elif arm=='b14':
+                    A.require(digital_restores.get(identity)==decisions,'digital/B14 restore decision parity');restore_checks+=1
             if row['kind']=='observation':
                 current=row
                 if arm in ARMS[:4]:
@@ -69,9 +81,11 @@ def posthoc(artifacts,budget):
                             learned_max=max(learned_max,error)
                             A.require(error<=A.R+A.Q+32*A.D,'retained competence error premise')
     A.require(checks==128,'matched digital control census')
+    A.require(query_checks==1936 and restore_checks==8,'matched output decision census')
     for arm,items in records.items():
         A.require(all(item is not None and item['used']==1 for item in items),'unmatched/duplicate reader use:'+arm)
-    return {'passed':True,'digital_b14_matches':checks,'max_treatment_learned_error':A.pair(learned_max),
+    return {'passed':True,'digital_b14_matches':checks,'digital_b14_query_matches':query_checks,
+            'digital_b14_restore_matches':restore_checks,'max_treatment_learned_error':A.pair(learned_max),
             'readers':reader_summary,'evaluator_scope':'post-hoc exact rational arithmetic; no trajectory selection',
             'evaluator_cpu_primitives_not_exhaustively_counted':True}
 
@@ -145,13 +159,13 @@ def main():
                         if reader:
                             meter=L.Meter();restored=B.Memory.restore(after,reader.feedback,meter)
                             values,cost=read_batch(restored,reader,req,'restore')
-                            prior.add_cost(total['restore_costs'],{'cost':meter.audit()})
                         else:
                             restored,meter=C.restore(after,with_cost=True)
                             values,cost=read_batch(restored,None,req,'restore')
-                            prior.add_cost(total['restore_costs'],{'cost':meter if type(meter) is dict else meter.audit()})
+                        restored_after=restored.checkpoint(meter)
+                        prior.add_cost(total['restore_costs'],{'cost':meter if type(meter) is dict else meter.audit()})
                         prior.add_cost(total['restore_costs'],{'cost':cost})
-                        passed=restored.checkpoint()==after and [r['answer'] for r in values]==[query_lookup[tuple(x)] for x in req]
+                        passed=restored_after==after and [r['answer'] for r in values]==[query_lookup[tuple(x)] for x in req]
                         artifacts.row(arm+'.rows.jsonl',{'kind':'restore','arm':arm,'lineage':lineage,'tick':tick,
                             'requests':req,'answers':values,'passed':passed,'checkpoint_sha256':sha256(after).hexdigest()})
                         if not passed:raise RuntimeError('fresh restore mismatch')
@@ -184,6 +198,7 @@ def main():
     finally:
         summary.update(seconds=time.monotonic()-budget.started,peak_observed_rss_bytes=budget.peak_observed_rss,
             stream_bytes=budget.stream_bytes,artifact_bytes_before_summary=artifacts.total,
+            evaluator_instrumentation='outer before/after/query-immutability checkpoint snapshots paid in wall/RSS/bytes but codec primitive counts unmetered; learner and fresh-restore codec calls metered',
             transport={arm:{'child_launches':r.calls,'requests':r.requests} for arm,r in readers.items()})
         artifacts.row('summary.json',summary);artifacts.finish()
         for sig,handler in handlers.items():signal.signal(sig,handler)

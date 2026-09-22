@@ -1,5 +1,6 @@
 """Exactly 26 frozen fixtures; only 25/26 use the reader (14 total requests)."""
 from fractions import Fraction as F
+from copy import deepcopy
 import json
 import math
 import struct
@@ -66,6 +67,26 @@ class Source(unittest.TestCase):
         self.assertEqual(set(B.phase_request(*seen[0],'evolved')),{'weights','signs','mode','steps'})
 
     def test_10_failure_atomicity(self):
+        # Planted protocol envelope, not a numerical physics fixture/request.
+        state={'weights':[[0]*16 for _ in range(3)],'signs':[1]*16,'mode':'evolved',
+            'rng_policy':'StdRng_seed0_per_request',
+            'graph':{'n_nodes':36,'n_edges':198,'src':[0]*198,'dst':[0]*198,'row_ptr':[0]*37,'sublattice':None},
+            'coupling':{'n_edges':198,'k_fast':[0.0]*198,'k_slow':[0.0]*198,'k_succ':[],'k_min':0.0,'k_max':1.0},
+            'phase':{'n':36,'theta':[0.0]*36,'omega':[0.0]*36,'amplitude':[1.0]*36},
+            'config':{'dt':0.0625,'substeps':1,'noise_d':0.0,'per_node_noise':None,'drive_scale':0.0}}
+        envelope={'status':'ok','reason':None,'scores':[0.0]*3,'signed_angles':[0.0]*3,'answer':None,
+            'trace':[{'step':0,'bits':[0]*3}],'trace_bytes':1,'phase_bits':[0]*36,'state':state,'state_bytes':1,
+            'cost':{k:0 for k in B.COST_FIELDS},'scratch':{k:0 for k in
+                ('solver_drift_f32','clamps_f32','input_edge_pairs_u32','reverse_map_u32','graph_construction_degree_u32',
+                 'graph_construction_offset_u32','rng_std_bytes','normal_distribution_bytes','input_buffer_limit_bytes')}}
+        envelope['scratch']['scope']='planted protocol fixture only'
+        request={'weights':state['weights'],'signs':state['signs'],'mode':'evolved','steps':512}
+        self.assertEqual(B.parse_response(envelope,request)[0],[0.0]*3)
+        for field in ('state','cost','phase_bits','trace','scratch','answer'):
+            malformed=deepcopy(envelope);del malformed[field]
+            with self.assertRaises(B.ReaderFailure):B.parse_response(malformed,request)
+        wrong=deepcopy(request);wrong['signs'][0]=-1
+        with self.assertRaises(B.ReaderFailure):B.parse_response(envelope,wrong)
         bad=[None,{}, {'status':'execution_failed'}, {'status':'ok','answer':None},
              {'status':'ok','scores':[0,0,0]}, {'status':'ok','scores':[math.nan,0,0],'answer':None},
              {'status':'ok','scores':[256,0,0],'answer':None},
@@ -88,6 +109,21 @@ class Source(unittest.TestCase):
         self.assertEqual(m.checkpoint(),before)
         self.assertNotEqual(report['temporary_checkpoint_hex'],before.hex())
         self.assertGreater(report['cost']['integer_operations'],0)
+        original=B.quantize_score;conversions=[]
+        def partial(score,meter,trace=None):
+            conversions.append(1)
+            if len(conversions)==2:
+                trace.update(stage='planted_mid_conversion_failure',complete=False)
+                raise B.ReaderFailure('planted conversion failure')
+            return original(score,meter,trace)
+        m=B.Memory('phase',reader=zero);before=m.checkpoint()
+        with patch.object(B,'quantize_score',partial):
+            with self.assertRaises(B.ReaderFailure) as caught:m.observe(0,3,1)
+        feedback=caught.exception.partial_observation['current']['feedback']
+        self.assertEqual(feedback['reader'],{'injected_fixture':True})
+        self.assertTrue(feedback['conversions'][0]['complete'])
+        self.assertEqual(feedback['conversions'][1]['stage'],'planted_mid_conversion_failure')
+        self.assertEqual(m.checkpoint(),before)
 
     def test_11_zero_feedback(self):
         m=B.Memory('phase',reader=zero);r=m.observe(0,3,1)
@@ -131,6 +167,18 @@ class Source(unittest.TestCase):
         with self.assertRaisesRegex(L.Refusal,'integer_operations'):
             B.propose(L.zeros(),(L.S//4,)*16,[],3,L.Meter(450),'phase',zero,trace)
         self.assertFalse(trace['proposal_complete']);self.assertGreater(len(trace['normalization_residuals']),0)
+        from . import audit
+        original=L.Meter;m=B.Memory('phase',reader=zero);before=m.checkpoint()
+        with patch.object(L,'Meter',side_effect=lambda:original(450)):
+            result=m.observe(0,3,1)
+        self.assertEqual(result['current']['refusal'],'integer_operations')
+        self.assertEqual(result['history']['refusal'],'integer_operations')
+        self.assertEqual(m.core.clock,1)
+        row={'arm':'phase','before':before.hex(),'after':m.checkpoint().hex(),
+             'key':0,'value':3,'tick':1,'result':result}
+        audit.observation(json.loads(L.canonical(row)),{'phase':[]})
+        broken=json.loads(L.canonical(row));broken['result']['current']['operation_start']+=1
+        with self.assertRaises(RuntimeError):audit.observation(broken,{'phase':[]})
 
     def test_19_capacity(self):
         m=B.Memory('phase',reader=zero);m.core.keys=list(range(8));r=m.observe(8,3,1)

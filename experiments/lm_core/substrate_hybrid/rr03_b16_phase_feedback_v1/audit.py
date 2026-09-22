@@ -40,14 +40,16 @@ def readers(artifacts,arms,budget):
             for index,(requestline,responseline) in enumerate(itertools.zip_longest(rf,sf)):
                 budget.check();report=saved.reported_accounting(None);verified=False
                 try:
-                    require(requestline is not None and responseline is not None,'response census')
-                    request=json.loads(requestline);result=json.loads(responseline,object_pairs_hook=L.unique)
+                    require(responseline is not None,'missing response')
+                    result=json.loads(responseline,object_pairs_hook=L.unique)
                     report=saved.reported_accounting(result);summary['reported']+=1
                     summary['reported_costs'].update(report['costs'])
                     if 'state_bytes' in report['sizes']:
                         summary['reported_max_state_bytes']=max(summary['reported_max_state_bytes'] or 0,report['sizes']['state_bytes'])
                     summary['reported_trace_bytes']+=report['sizes'].get('trace_bytes',0)
-                    scores,answer=B.parse_response(result)
+                    require(requestline is not None,'unsolicited response')
+                    request=json.loads(requestline)
+                    scores,answer=B.parse_response(result,request)
                     audit=q.verify(f'{arm}:{index}',request,True,result)
                     exact=q.exact_scores(request)
                     consumed=[abs(F.from_float(x)-y) for x,y in zip(scores,exact,strict=True)]
@@ -105,35 +107,56 @@ def observation(row,records):
         cue=L.cue(before['domain'],before['lineage'],kind,address)
         protected=[L.cue(before['domain'],before['lineage'],kind,k) for k in ids]
         require(trace['protected_ids']==ids and trace['cue']==list(cue),'protected identity')
-        meter=L.Meter();v,geometry=L.direction(cue,protected,meter,'projected')
-        # Geometry is re-derived only after the full trajectory; not a trajectory selector.
-        for field,wanted in geometry.items():require(L.canonical(trace.get(field))==L.canonical(wanted),'geometry:'+field)
-        if v is None:
-            require(not trace['admitted'],'admitted invalid direction');continue
         weights=before[bank]
-        if 'feedback' not in trace:
-            require(not trace['admitted'] and 'refusal' in trace,'missing feedback');continue
-        if arm=='digital':scores=None
-        else:
+        feedback=trace.get('feedback',{});item=None;scores=None
+        if arm!='digital' and 'reader' in feedback:
             mode='evolved' if arm=='phase' else arm
-            item=use(records,arm,trace['feedback']['reader'],B.phase_request(weights,cue,mode))
+            item=use(records,arm,feedback['reader'],B.phase_request(weights,cue,mode))
             scores=item['scores']
-        conversions=trace['feedback']['conversions'];zs=[]
-        for bit,(w,conv) in enumerate(zip(weights,conversions,strict=True)):
+        start=trace['operation_start'];end=trace['operation_end'];limit=report['cost']['operation_limit']
+        require(type(limit) is int and type(start) is int and type(end) is int and 0<=start<=end<=limit<=100000,'refusal meter interval')
+        meter=L.Meter(limit);meter.operations=start;replayed={};refusal=None;called=[]
+        def recorded_reader(w,c):
+            require(item is not None,'unrecorded paid feedback')
+            called.append(1)
+            return item['scores'],feedback['reader']
+        # A bounded proposal-prefix rederivation, after all trajectories. It never
+        # commits state or executes dynamics. Independent rational rulers follow.
+        try:reconstructed=B.propose(weights,cue,protected,value,meter,arm,recorded_reader,replayed)
+        except L.Refusal as exc:refusal=str(exc);reconstructed=None
+        for field,wanted in replayed.items():
+            require(L.canonical(trace.get(field))==L.canonical(wanted),'proposal prefix:'+field)
+        require(meter.operations==end and bool(called)==(item is not None),'prefix cost/reader census')
+        result['rederived_integer_operations']=result.get('rederived_integer_operations',0)+end-start
+        if refusal is not None:require(not trace['admitted'] and trace.get('refusal')==refusal,'refusal reason/prefix')
+        elif reconstructed is None:require(not trace['admitted'] and trace.get('refusal')==replayed.get('refusal'),'direction refusal')
+        elif not trace['admitted']:
+            require(trace.get('refusal')=='checkpoint_bytes','unexplained nonadmission')
+            tentative=json.loads(json.dumps(expected));tentative[bank]=reconstructed
+            if kind=='C':tentative['keys']=sorted(set(tentative['keys']+[key]))
+            else:tentative['tags'][slot]=[key,tick]
+            require(len(L.canonical({'version':B.VERSION,'feedback':arm,'state':tentative}))>L.BYTE_LIMIT,'codec refusal')
+        v=trace.get('direction')
+        conversions=feedback.get('conversions',[]);zs=[]
+        for bit,conv in enumerate(conversions):
+            w=weights[bit]
             exact=F(sum(x*y for x,y in zip(w,cue,strict=True)),L.S2)
             if scores is None:z=round_exact(exact*L.S)
             else:
                 consumed=F.from_float(scores[bit]);z=round_exact(consumed*L.S)
-                require(conv['binary64_bits']==struct.unpack('>Q',struct.pack('>d',scores[bit]))[0],'consumed bit identity')
-                require(conv['consumed_score']==scores[bit],'consumed value identity')
+                if 'binary64_bits' in conv:require(conv['binary64_bits']==struct.unpack('>Q',struct.pack('>d',scores[bit]))[0],'consumed bit identity')
+                if 'consumed_score' in conv:require(conv['consumed_score']==scores[bit],'consumed value identity')
                 require(abs(consumed-F(z,L.S))<=Q,'conversion error')
-            require(conv['quantized_score']==z,'quantized score');zs.append(z)
+            if conv['complete']:require(conv['quantized_score']==z,'quantized score')
+            zs.append(z)
         candidate=[]
         for bit,detail in enumerate(trace.get('bits',[])):
             e=(L.S if value>>bit&1 else -L.S)-zs[bit]
-            require(detail['own_score']==zs[bit] and detail['error']==e and abs(e)<=256*L.S,'update error')
+            require(detail['own_score']==zs[bit],'own score')
+            if 'error' in detail:require(detail['error']==e,'update error')
+            if not detail['complete']:continue  # Already checked the exact bounded partial prefix above.
+            require(abs(e)<=256*L.S,'update error bound')
             values=[x+round_exact(F(e*d,L.S)) for x,d in zip(weights[bit],v,strict=True)]
-            if not detail['complete']:continue
             require(values==detail['partial_candidate'],'candidate reconstruction')
             residuals=[L.S*(y-x)-e*d for x,y,d in zip(weights[bit],values,v,strict=True)]
             require(residuals==detail['rounding_residuals'] and max(map(abs,residuals))<=L.S//2,'coordinate rounding')

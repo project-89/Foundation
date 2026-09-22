@@ -78,7 +78,7 @@ class Reader:
             results=[];offset=mapping['response_start']
             for i,line in enumerate(lines):
                 result=json.loads(line,object_pairs_hook=B.L.unique)
-                B.parse_response(result)  # Protocol only. Exact bank/phase audit is post-hoc.
+                B.parse_response(result,requests[i])  # Protocol only. Exact bank/phase audit is post-hoc.
                 results.append((result,{'transport_id':mapping['id'],'request_index':mapping['first_request_index']+i,
                     'response_offsets':[offset,offset+len(line.encode())+1]}))
                 offset+=len(line.encode())+1
