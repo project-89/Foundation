@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-22T07:58:28.691975Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "e82bb4c942a13dcadbb40f5725b319603edc89a9",
+  "content_sha256": "19ea8c562db7e582e0b6400745a48813349a0d4b950cd330d61d18fcb9eb713c",
+  "id": "20260922T075828Z-LM-CORE-RIG-handoff-19ea8c562db7",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Sole registered formal g1 run,600seconds, allow-new-attempt, monitored aggregate900."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260922T075809Z-codex-sol-b45fea7e",
+    "status": "complete",
+    "summary": "Integrated CLOSED B15 exact static-reviewed correction and same-Work g1 Spec c26aedd6; no formal acceptance yet.",
+    "validation": [
+      "Exact FF e82bb4c9; no expanded source scope or compiler probe."
+    ]
+  },
+  "schema_version": 1
+}
