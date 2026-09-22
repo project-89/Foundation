@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-22T06:58:09.528231Z",
+  "branch": "codex/register-99d05f56-415ddf67",
+  "commit": "9c998e77b2becc076599c0f10f72a4f19914ffee",
+  "content_sha256": "92185146f5595323c9f8da6e44b86fad06c37210790d6a9ab0157a5af025ad88",
+  "id": "20260922T065809Z-LM-CORE-RIG-handoff-92185146f559",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-7be9b49d1ba3148983d9768099d05f56"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260922T065751Z-codex-retention-sensitivity-v12-author-d0c4c599",
+    "status": "complete",
+    "summary": "Registered bounded research manifest RR03_B15_PHASE_READER_QUALIFICATION_V1 (lmw2-7be9b49d1ba3148983d9768099d05f56).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
