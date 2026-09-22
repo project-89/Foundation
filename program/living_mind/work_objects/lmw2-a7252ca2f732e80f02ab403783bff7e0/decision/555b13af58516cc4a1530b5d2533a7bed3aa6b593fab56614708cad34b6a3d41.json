@@ -1,0 +1,93 @@
+{
+  "causal_inputs": [
+    "1945821bda40c63476c4290e8fc1e8e3953134e2d00fd0c3ee2205dd0ac7967b",
+    "5f009ddb79d65c2cddcfb25875a2ca00b9d4b9c3ba8d8ccdadbcbc1f4ac3332c",
+    "e21721ab227e7b85cee22436ba92e0680dc72703540a7d9f725530a587cbcabe"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b16-fresh-phase-feedback-learning",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "AXIOM_ALLOWLIST.txt",
+          "Foundation",
+          "ci/lean_cache.py",
+          "experiments/lm_core",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a7252ca2f732e80f02ab403783bff7e0",
+          "experiments/lm_core/research_manifests/lmw2-a7252ca2f732e80f02ab403783bff7e0.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "researchctl"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a7252ca2f732e80f02ab403783bff7e0",
+          "experiments/lm_core/substrate_hybrid/rr03_b16_phase_feedback_v1"
+        ]
+      },
+      "statement": "Deny successful qualification of exact failed B16 toy Candidate. Parentexit1 from final resource tuple localshadowing after savedsummary/manifest; errors[]/all_gates/completed_unadjudicated do not supersede failedreceipt, child/nativecleanup success notapplication success. Preserve FATALReview/citationerratum/rawfailedreceipt and creditless bounded numerical observations only. Separate referee239pins23inventory/full768obs11616queries48adapterrestores576restorequeries6752phaserecords768treatmentbitupdates audit, not everyprimitive/allcontrolupdates/allsummarytransitions; no adjudicator owner rerun or replication. Savedphase1400/1400currentwindow versus379/1400equivalentzerofeedbackcontrols, full1512/1936 versusKV1936/1936; KV452Bvsphase1152plusphasecost, digitalfeedback/B14tiesuseful. Zero unchangedcorrectloss alone notcompetence; wronganswersretained. Known dependentlineages, sameprocessadapterrestore withfreshreaderchildren. Native357.330265wall1314childquiescences do noteraseexit1. No nativeplasticity/EP/CLR/fullengine/hardware/transformer/science/registry/architecture/rung/hypothesis/milestone/generalization/efficiencycredit. Permit exactfailed-evidenceintegration andhonestnarrowaccount only. No sourcefix/relabel/newidentity/correctionedge/retry/replay; successor requires newexplicit authority andlawful lineage."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "a7a4715c1e90a3bfcecefa14841b9a15d06fd50cda06bddd7a1053d60403c5a2",
+    "role": "decision_maker",
+    "session_id": "20260922T164015Z-fresh-lm-core-evidence-adjudicator-1f64716b"
+  },
+  "display_id": "RR03_B16_FRESH_PHASE_FEEDBACK_V1",
+  "disposition": "blocked",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260922T162001Z-codex-retention-sensitivity-v12-author-669e1614",
+      "20260922T162349Z-codex-retention-builder-v1-4-b5999cda",
+      "20260922T163106Z-fresh-lm-core-software-referee-cee58972"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": null,
+  "integration_tree": null,
+  "narrowed_scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a7252ca2f732e80f02ab403783bff7e0",
+      "experiments/lm_core/research_manifests/lmw2-a7252ca2f732e80f02ab403783bff7e0.json",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a7252ca2f732e80f02ab403783bff7e0",
+      "experiments/lm_core/substrate_hybrid/rr03_b16_phase_feedback_v1"
+    ]
+  },
+  "object_sha256": "555b13af58516cc4a1530b5d2533a7bed3aa6b593fab56614708cad34b6a3d41",
+  "object_type": "decision",
+  "prepublication_commit": "e8699ce6146f7beb73a1720e3368eebcedcb308a",
+  "prepublication_tree": "4e205d0af89fb4e1da6c0f0e35d165621eb64325",
+  "report": {
+    "bytes": 4116,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a7252ca2f732e80f02ab403783bff7e0/TOY_DECISION.md",
+    "sha256": "a7a4715c1e90a3bfcecefa14841b9a15d06fd50cda06bddd7a1053d60403c5a2"
+  },
+  "review_sha256s": [
+    "1945821bda40c63476c4290e8fc1e8e3953134e2d00fd0c3ee2205dd0ac7967b"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-a7252ca2f732e80f02ab403783bff7e0",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "e21721ab227e7b85cee22436ba92e0680dc72703540a7d9f725530a587cbcabe"
+}
