@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-22T08:16:02.381163Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "e44c3ae0abb7c62b234c642bc6f97aba3586db75",
+  "content_sha256": "a22b1636ced8de89ccd6ac5afbbe20676cfadfa0b8dba5a45199097571cd3311",
+  "id": "20260922T081602Z-LM-CORE-RIG-handoff-a22b1636ced8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Author and freeze existing full saved-state oscillator toy; independent source review before one registered run."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260922T081535Z-codex-sol-edbf7552",
+    "status": "complete",
+    "summary": "Integrated accepted corrected B15 formal evidence e44c3ae0 and Decisiond9a90f8e;18 conditional real statements, initial FATAL preserved, no registry or runtime accuracy promotion.",
+    "validation": [
+      "Exact closed FF, independent Review863b4f0a and native Decision check PASS."
+    ]
+  },
+  "schema_version": 1
+}
