@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "FULL_CORPUS_AND_FIREWALL",
+      "description": "All128 checkpoints and1936 queries per arm retain exact chronology/address/cue mapping; only weights/signs/mode/steps cross reader boundary.",
+      "evidence_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SAVED_PHASE_AND_GATES",
+      "description": "All4200 phase responses and24 raw byte-identical recoveries verify; exact errors and4200 learned-margin premises reconstructed independently.",
+      "evidence_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COST_CUSTODY",
+      "description": "All26 pins21inventory records/rawstreams authenticate; paid costs and explicit accounting separation match; no lifecycle errors.",
+      "evidence_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STRONG_KV_NULL",
+      "description": "Inherited KV ties current/window and retains424expired answers with452B versus1084B learner plus6381B phase state; no advantage.",
+      "evidence_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "KNOWN_CORPUS_AND_OBJECT",
+      "description": "Dependent known development corpus; digital learner/encoding/clamps/decoder remain; no native oscillator learning or general f32 proof.",
+      "evidence_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B15_SAVED_LEARNED_PHASE_RETRIEVAL_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260922T083529Z-codex-retention-builder-v1-4-452811d6"
+  },
+  "object_sha256": "a2c4d6a8cb00992486cd26f511629d990614a16a302d8a0674cd27498c36795f",
+  "object_type": "review",
+  "prepublication_commit": "c96633219e9b058bb643d8a9adfe29a972dc646e",
+  "prepublication_tree": "f932974978a7059a1c0d02cca30bce8aedab5ca0",
+  "punches": [
+    {
+      "description": "Saved learned weights become frozen couplings; no online learning, plasticity, EP/CLR, full-engine, hardware or transformer result.",
+      "evidence_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+      "punch_id": "NO_NATIVE_LEARNING",
+      "severity": "P1"
+    },
+    {
+      "description": "Strong inherited KV wins expired history and storage; no efficiency or advantage claim.",
+      "evidence_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+      "punch_id": "KV_ADVANTAGE",
+      "severity": "P1"
+    },
+    {
+      "description": "Four dependent known-development lineages and conditional finite numerical premises; no universal convergence or milestone/scientific/rung credit.",
+      "evidence_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+      "punch_id": "NO_INDEPENDENT_VALIDATION",
+      "severity": "P1"
+    },
+    {
+      "description": "Initial null-error and failed-accounting defects plus recovery evidence gap repaired once before run; failed-path instrumentation source-reviewed only.",
+      "evidence_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+      "punch_id": "INITIAL_HOLD_PRESERVED",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 7727,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-fa34edcde65f208cc17192286b4321f7/LEARNED_STATE_REVIEW.md",
+    "sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "64f2a067004ec2ed8ebd18aad4de3af8c6872ecfda38fb4465d6e6ff2fb69fc3",
+    "role": "software_reviewer",
+    "session_id": "20260922T083941Z-fresh-lm-core-software-referee-cf94deb7"
+  },
+  "schema_version": 2,
+  "target_sha256": "a5d7aa463e1abb88e10b472117fdb2dd6f190adffe5e245ea3fa20d26f4df3d2",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-fa34edcde65f208cc17192286b4321f7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf"
+}
