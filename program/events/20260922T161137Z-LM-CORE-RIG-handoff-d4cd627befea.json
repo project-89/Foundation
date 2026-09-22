@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-22T16:11:37.487602Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "9a274306c0cf1c29a2f6ae29684b527bb2867975",
+  "content_sha256": "d4cd627befea7bfa77b4ac7673139264cab49a1ba9987a1d4cac5c750bc562b3",
+  "id": "20260922T161137Z-LM-CORE-RIG-handoff-d4cd627befea",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator Decision; separately frozen registered toy only after qualification acceptance; no evaluation performed by reviewer."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260922T160150Z-fresh-lm-core-software-referee-0304a34e",
+    "status": "complete",
+    "summary": "B16 qualification independent SOFTWARE Review PASS: saved239pins35axioms44markers26fixtures14requests, narrow qualification only; prior HOLDs preserved.",
+    "validation": [
+      "Independent saved-data checker PASS; byte-identical native evidence preserved; lm-work-object-check PASS for Review34b0e58fe76c31906cff1a0f4a11fa91a8e7ceaf687869ce1cb6baaff385556f."
+    ]
+  },
+  "schema_version": 1
+}
