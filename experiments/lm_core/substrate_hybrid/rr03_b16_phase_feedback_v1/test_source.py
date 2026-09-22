@@ -176,9 +176,22 @@ class Source(unittest.TestCase):
         self.assertEqual(m.core.clock,1)
         row={'arm':'phase','before':before.hex(),'after':m.checkpoint().hex(),
              'key':0,'value':3,'tick':1,'result':result}
-        audit.observation(json.loads(L.canonical(row)),{'phase':[]})
+        audit.observation(json.loads(L.canonical(row)),{'phase':[]},operation_limit=450)
         broken=json.loads(L.canonical(row));broken['result']['current']['operation_start']+=1
-        with self.assertRaises(RuntimeError):audit.observation(broken,{'phase':[]})
+        with self.assertRaises(RuntimeError):audit.observation(broken,{'phase':[]},operation_limit=450)
+        with self.assertRaises(RuntimeError):audit.observation(json.loads(L.canonical(row)),{'phase':[]})
+        # Completed proposals expose the paired-endpoint counterexample directly.
+        m=B.Memory('digital');before=m.checkpoint();result=m.observe(0,3,1)
+        complete=json.loads(L.canonical({'arm':'digital','before':before.hex(),'after':m.checkpoint().hex(),
+            'key':0,'value':3,'tick':1,'result':result}))
+        audit.observation(complete,{})
+        for banks in (('current',),('history',),('current','history')):
+            broken=deepcopy(complete)
+            for bank in banks:
+                broken['result'][bank]['operation_start']+=1;broken['result'][bank]['operation_end']+=1
+            with self.assertRaises(RuntimeError):audit.observation(broken,{})
+        broken=deepcopy(complete);broken['result']['cost']['integer_operations']+=1
+        with self.assertRaises(RuntimeError):audit.observation(broken,{})
 
     def test_19_capacity(self):
         m=B.Memory('phase',reader=zero);m.core.keys=list(range(8));r=m.observe(8,3,1)

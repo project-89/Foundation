@@ -89,10 +89,19 @@ def state(raw):
     data=json.loads(bytes.fromhex(raw));return data['state'] if data.get('version')==B.VERSION else data
 
 
-def observation(row,records):
+def observation(row,records,operation_limit=L.LIMIT):
     """Reconstruct decisions, geometry and every accepted fixed update independently."""
     before,after=state(row['before']),state(row['after']);report=row['result'];arm=row['arm']
     key,value,tick=row['key'],row['value'],row['tick']
+    require(type(operation_limit) is int and 0<=operation_limit<=L.LIMIT and
+            report['cost']['operation_limit']==operation_limit,'frozen observation operation limit')
+    meter=L.Meter(operation_limit)
+    restored=B.Memory.restore(bytes.fromhex(row['before']),meter=meter)
+    require(restored.feedback==arm,'checkpoint feedback identity')
+    # Restore independently pays the two banks' range checks from zero. The
+    # surrounding checkpoint/metadata/cue operations pay codec/structural/hash
+    # counts, but no checked integer operations. Never seed from reported starts.
+    setup_operations=meter.operations
     expected=json.loads(json.dumps(before));expected['clock']=tick
     expected['tags']=[tag if tag is not None and tick-tag[1]<4 else None for tag in before['tags']]
     slot=(tick-1)%4;expected['tags'][slot]=None
@@ -101,7 +110,9 @@ def observation(row,records):
     for bank,kind,address in (('current','C',key),('history','H',slot)):
         trace=report[bank];result['banks']+=1
         if trace.get('refusal')=='current_capacity':
-            require(bank=='current' and key not in before['keys'] and len(before['keys'])==8,'capacity refusal');continue
+            require(bank=='current' and key not in before['keys'] and len(before['keys'])==8 and
+                    not trace['admitted'] and 'operation_start' not in trace and
+                    trace['operation_end']==meter.operations,'capacity refusal/budget chain');continue
         ids=([k for k in expected['keys'] if k!=key] if kind=='C' else
              [s for s,t in enumerate(expected['tags']) if t is not None and s!=slot])
         cue=L.cue(before['domain'],before['lineage'],kind,address)
@@ -113,9 +124,10 @@ def observation(row,records):
             mode='evolved' if arm=='phase' else arm
             item=use(records,arm,feedback['reader'],B.phase_request(weights,cue,mode))
             scores=item['scores']
-        start=trace['operation_start'];end=trace['operation_end'];limit=report['cost']['operation_limit']
-        require(type(limit) is int and type(start) is int and type(end) is int and 0<=start<=end<=limit<=100000,'refusal meter interval')
-        meter=L.Meter(limit);meter.operations=start;replayed={};refusal=None;called=[]
+        start=trace['operation_start'];end=trace['operation_end']
+        require(type(start) is int and type(end) is int and
+                start==meter.operations and start<=end<=operation_limit,'observation budget chain')
+        replayed={};refusal=None;called=[]
         def recorded_reader(w,c):
             require(item is not None,'unrecorded paid feedback')
             called.append(1)
@@ -174,6 +186,8 @@ def observation(row,records):
             if kind=='C':expected['keys']=sorted(set(expected['keys']+[key]))
             else:expected['tags'][slot]=[key,tick]
     require(expected==after,'checkpoint/metadata reconstruction')
+    require(report['cost']['integer_operations']==meter.operations,'final observation budget total')
     require(report['cost']['integer_operations']<=100000 and report['cost']['workspace_slots_upper_bound']<=4096,'digital resource envelope')
-    result.update(max_target_error=pair(targetmax),max_protected_drift=pair(driftmax))
+    result.update(max_target_error=pair(targetmax),max_protected_drift=pair(driftmax),
+                  setup_integer_operations=setup_operations,total_integer_operations=meter.operations)
     return result
