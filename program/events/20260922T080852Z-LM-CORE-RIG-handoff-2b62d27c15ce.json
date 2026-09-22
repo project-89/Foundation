@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-22T08:08:52.478505Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "f5ed0a36906bba2eac93e45cc700dd5e9c00af21",
+  "content_sha256": "2b62d27c15cee335b96eff32c59bafb6b8f1a45a3868d7add540970b4a4fc269",
+  "id": "20260922T080852Z-LM-CORE-RIG-handoff-2b62d27c15ce",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct final Decision on Review863b4f0a1af3f1082a6b3037eab39f6610ad78283fc2db46d9d8cd197b2441b9 before separate frozen learned-state toy; no broad credit or further retry."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260922T080345Z-fresh-lm-core-software-referee-26d59909",
+    "status": "complete",
+    "summary": "B15 sole corrected formal Review PASS published and nativechecked;29pins27actualorderedmarkers18allowedreports0sorryAx/errors,2warnings; initialFATAL preserved;263.165710s aggregate.",
+    "validation": [
+      "Exact source/timer correction and saved native receipts/streams authenticated; nativeReview check PASS no blockers; no compiler/fixture/learnedquery rerun; git diff --check clean."
+    ]
+  },
+  "schema_version": 1
+}
