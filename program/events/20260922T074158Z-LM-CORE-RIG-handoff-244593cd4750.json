@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-22T07:41:58.172025Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "15f714f1b74f8e7f4b3a0ac8118eab73cdc6f45c",
+  "content_sha256": "244593cd4750c61031458114f614a25ffd5eed20a64970b75e4a2d54e90fa931",
+  "id": "20260922T074158Z-LM-CORE-RIG-handoff-244593cd4750",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct Decision may authorize only sameWorkg1 two-proof closing repair plus570internal600native; charge initial131.177175 in900aggregate. No compiler retry authorized by this handoff."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260922T073640Z-fresh-lm-core-software-referee-7dab847b",
+    "status": "complete",
+    "summary": "B15 initial formal FATAL Review published: actual exit1,27 ordered markers,18 reports16 clean2 sorryAx, two unsolved threshold simp proofs; exact streams preserved.",
+    "validation": [
+      "Native Review object check PASS; expected fatal_review:software blocker;28 source pins and fullsavedstreams authenticated; git diff --check clean; no compiler rerun."
+    ]
+  },
+  "schema_version": 1
+}
