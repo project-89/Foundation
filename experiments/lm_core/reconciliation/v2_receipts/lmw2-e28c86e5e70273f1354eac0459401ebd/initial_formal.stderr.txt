@@ -1,0 +1,42 @@
+RR03_B15_BEGIN cuePhase
+RR03_B15_BEGIN cueSign
+RR03_B15_BEGIN railTerm
+RR03_B15_BEGIN score
+RR03_B15_BEGIN networkDrift
+RR03_B15_BEGIN drift
+RR03_B15_BEGIN equilibrium
+RR03_B15_BEGIN decoder
+RR03_B15_BEGIN decode
+RR03_B15_BEGIN rails_nonnegative
+RR03_B15_BEGIN rails_difference
+RR03_B15_BEGIN positive_phase_sine
+RR03_B15_BEGIN negative_phase_sine
+RR03_B15_BEGIN rail_term_identity
+RR03_B15_BEGIN network_drift_identity
+RR03_B15_BEGIN cue_sign_abs
+RR03_B15_BEGIN bounded_bank_score
+RR03_B15_BEGIN equilibrium_branch
+RR03_B15_BEGIN equilibrium_cos_positive
+RR03_B15_BEGIN equilibrium_drift
+RR03_B15_BEGIN equilibrium_decoder
+RR03_B15_BEGIN drift_derivative
+RR03_B15_BEGIN equilibrium_negative_linearization
+RR03_B15_BEGIN readout_error_composition
+RR03_B15_BEGIN concrete_error_composition
+RR03_B15_BEGIN positive_bit_preserved
+RR03_B15_BEGIN negative_bit_preserved
+Traceback (most recent call last):
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260922T073306Z-59401ebd-check-rr03-b15-phase-rea-f0de1818/worktree/experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py", line 205, in run_bounded
+    raise RuntimeError(f"child exit {process.returncode}")
+RuntimeError: child exit 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260922T073306Z-59401ebd-check-rr03-b15-phase-rea-f0de1818/worktree/experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/formal_check.py", line 135, in main
+    stdout = pc.run_bounded([cache.LAKE, "env", cache.LEAN, "--memory=16384", "--threads=1",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/bd/gbspsd8d20s2gn96lh9jl_2m0000gn/T/foundation-research-runs/20260922T073306Z-59401ebd-check-rr03-b15-phase-rea-f0de1818/worktree/experiments/lm_core/substrate_hybrid/rr01_runtime_repair_v1/process_control.py", line 217, in run_bounded
+    raise SupervisionFailure(original, cleanup, process.pid) from original
+experiments.lm_core.substrate_hybrid.rr01_runtime_repair_v1.process_control.SupervisionFailure: command failure: RuntimeError('child exit 1'); cleanup failure: None
