@@ -1,0 +1,63 @@
+{
+  "claim": {
+    "claim_id": "rr03-b16-fresh-phase-feedback-learning",
+    "max_rung": 0,
+    "statement": "One fresh-learning known-development full census after separately accepted B16 conjunctive qualification. Fixed reviewed source5a944853,239pins e15b3d5d, unchanged B15 Rust source/lock/toolchain/dynamics. Treatment uses actual consumed binary64 phase scores during each bank update, bounded S2^24 conversion, supervised digital protected update; no exact own-score admission oracle or answer supplied to phase reader. Same512steps dt1/16,36nodes,16signed cues,3outputs; phase feedback, digital feedback, frozen feedback and severed feedback ALL use evolved phase queries. Unchanged B14 projected digital and full32KiB KV controls. Four known-development lineages32observations each, zero outcome-selection budget allsixarms, fresh learning not saved B14 initialization. Full768 observations11616 performancequeries: perarm912knowncurrent112unknown488window424expired. Preserve refused/expired truths and geometry.48freshadapter restores576queries outsideperformance; phasechildren fresh, no observation replay. Digital/B14 exact128bank/metadata/write matches plus1936query and8restore decision matches. Treatment requires128 current/history admissions,32correct acquisitions96correct revisions,1400/1400current+window,zero unchanged-correct loss,8restores andallnumeric/resourcepremises; strictly beat BOTH feedbackzero controls, which are equivalent numeric ablations, not independent learning mechanisms. Posthoc audit everyrequest against immediatebank/cue, consumedbits/conversion/update/protecteddrift/target andretainederror; everyevolved consumed AND phase-reconstructed scoreerror<=1/64, two-ulp linkage; nullfeedbackmustzero andactualerrors retained. No errororacle changes trajectories. Exact zero-origin operation-budget chain checked acrosssetup/bothbanks/finaltotal;100000checkedops4096reservedinteger slots, +/-32Sweights,32KiBcheckpoint. Reader rawrequests/responses/state/trace/stderr/costs retained with offsets; verified/reported/unverified/unknown work separated. Proposed-prefix recomputation only posthoc, no phase rerun or alternative trajectory. Existing bounded fresh-child supervisor, process/cleanup overhead paid, oneofflinebuild512MiBcap, cooperative2GiBRSS5GiBfree,32MiBartifactfiles192MiBtotal,16MiBchild/native streams. Native1800s/internal1680s, no network/install/download/fullCI/automaticretry/tuning/subset. All prior source HOLDs and explicit user-authorized narrow correction preserved. Outer evaluator codec snapshots and exhaustive evaluator CPU primitives explicitly unmetered in primitive counts, paid in wall/RSS/bytes; no efficiency claim. StrongKV history/storage advantages must remain. Independent native SOFTWARE/results Review and distinct Decision before integration. No universal f32/convergence guarantee, physicalhardware/nativeoscillatorplasticity/EP-CLR/transformer/infinitelearning demonstration, scientific/hypothesis/architecture/rung/registry/milestone promotion."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b16_phase_feedback_v1.experiment import main\nmain()\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b16_phase_feedback_v1/budget_chain_pins.json",
+      "e15b3d5dd3b88543255c3c58adcbf7c1f0580c12ae28c96c4c26a520aecd85a4"
+    ],
+    "command_id": "RUN_RR03_B16_FRESH_PHASE_FEEDBACK_V1",
+    "cwd": "."
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "3626f6e830a42f23ed3e4ae4011ea9b78d6d7fcecf9666c5fc245af6673195a6",
+      "work_id": "lmw2-fa34edcde65f208cc17192286b4321f7",
+      "work_spec_sha256": "342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf"
+    },
+    {
+      "decision_sha256": "cb96fcf7ba14990a08e6bd6dbe0301c7749ffe70851619c31cd25ede7af77f00",
+      "work_id": "lmw2-094b9382c4d61b7077e7fada4eb3e732",
+      "work_spec_sha256": "b42542b1ef5514f003bafebd8806201879306a18f2a075e43a1a69325d5747b3"
+    }
+  ],
+  "display_id": "RR03_B16_FRESH_PHASE_FEEDBACK_V1",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B16_CONTRACT_4b809be2_CLARIFICATION_510254c0_QUALIFIED_cb96fcf7",
+  "question": "Can actual numerical phase scores drive fresh protected digital learning and revisions while retaining competence, beating zero-feedback ablations under the frozen finite capacity/resource envelope?",
+  "question_key": "RR03:B16:FRESH:PHASE_FEEDBACK:V1",
+  "read_paths": [
+    "experiments/lm_core",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "Foundation"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b16-phase-feedback",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_light"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b16_phase_feedback_v1"
+  ]
+}
