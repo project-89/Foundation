@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-22T07:13:39.184207Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "8ef46a67f478156e1888171e8d62984a29ae0487",
+  "content_sha256": "e394b8b0f33682f69b949fabf816cdefc4a59e5b65c7a0dd3328d304d53026c2",
+  "id": "20260922T071339Z-LM-CORE-RIG-handoff-e394b8b0f336",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator Decision on Review de85891bcbeecb612b53c0096c7144680ced72afe88279307fa6c6f390866c20; separate focused formal registration before learned-state toy."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260922T070452Z-fresh-lm-core-software-referee-462f0c26",
+    "status": "complete",
+    "summary": "B15 independent qualification Review PASS published and native-checked; all77 saved requests, phase-bit ruler, actual crate build, costs and custody verified. Finite16bank and digital-clamp/frozen-K limitations preserved.",
+    "validation": [
+      "Native Review object check PASS no blockers; saved_audit.py PASS without owner imports or rerun; exact raw evidence committed; git diff --check clean."
+    ]
+  },
+  "schema_version": 1
+}
