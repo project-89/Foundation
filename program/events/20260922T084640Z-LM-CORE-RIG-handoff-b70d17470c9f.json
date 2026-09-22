@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-22T08:46:40.284931Z",
+  "branch": "codex/rr03-b7-toy-review-20260915",
+  "commit": "0df8f16f8437e79fb02794a203d4d79fca429f6a",
+  "content_sha256": "b70d17470c9f73b219e762bd9713ce37b711b1e22649bc38ce31012434dd9e59",
+  "id": "20260922T084640Z-LM-CORE-RIG-handoff-b70d17470c9f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Distinct adjudicator decides exact Candidate and scoped Review; no further experiment or promotion authorized here."
+    ],
+    "provider": "openai",
+    "role": "built_rig_referee",
+    "session": "20260922T083941Z-fresh-lm-core-software-referee-cf94deb7",
+    "status": "complete",
+    "summary": "B15 full saved-state independent SOFTWARE Review PASS a2c4d6a8; 26 pins,128 checkpoints,1936 queries per arm,4200 primary and24 recovery responses audited without owner execution. Strong KV and digital/development-only limitations preserved.",
+    "validation": [
+      "lm-work-object-check PASS; saved standard-library audit PASS; git diff --check PASS"
+    ]
+  },
+  "schema_version": 1
+}
