@@ -1,0 +1,156 @@
+"""Post-hoc exact rulers. Never imported by learner or invoked during learning."""
+from collections import Counter
+from contextlib import nullcontext
+from fractions import Fraction as F
+import itertools
+import json
+import struct
+
+from . import learner as B
+from ..rr03_b15_oscillator_readout_v1 import qualification as q, learned_state as saved
+L=B.L
+R,Q,D=F(1,64),F(1,2*L.S),F(256,65536)+F(2,L.S)
+
+
+def pair(x):return [x.numerator,x.denominator]
+
+
+def require(ok,reason):
+    if not ok:raise RuntimeError(reason)
+
+
+def round_exact(x):
+    sign=-1 if x<0 else 1;x=abs(x)
+    return sign*((2*x.numerator+x.denominator)//(2*x.denominator))
+
+
+def readers(artifacts,arms,budget):
+    """Census all raw responses, including unverified/failed reports; no truncation."""
+    records={};summaries={};failures=[]
+    for arm in arms:
+        rp=artifacts.root/(arm+'.requests.jsonl');sp=artifacts.root/(arm+'.responses.jsonl')
+        rows=[];summary={'verified':0,'reported':0,'unknown':0,'unverified':0,
+            'verified_costs':Counter(),'reported_costs':Counter(),'unverified_costs':Counter(),
+            'max_state_bytes':0,'trace_bytes':0,'max_consumed_error':[0,1],'max_reconstructed_error':[0,1],
+            'reported_max_state_bytes':None,'reported_trace_bytes':0,
+            'scope':'all recognized reports retained; failed or missing work not assumed zero'}
+        maxerror=maxreconstructed=F(0)
+        if not rp.exists():records[arm]=rows;summaries[arm]=summary;continue
+        with rp.open() as rf, (sp.open() if sp.exists() else nullcontext(iter(()))) as sf:
+            for index,(requestline,responseline) in enumerate(itertools.zip_longest(rf,sf)):
+                budget.check();report=saved.reported_accounting(None);verified=False
+                try:
+                    require(requestline is not None and responseline is not None,'response census')
+                    request=json.loads(requestline);result=json.loads(responseline,object_pairs_hook=L.unique)
+                    report=saved.reported_accounting(result);summary['reported']+=1
+                    summary['reported_costs'].update(report['costs'])
+                    if 'state_bytes' in report['sizes']:
+                        summary['reported_max_state_bytes']=max(summary['reported_max_state_bytes'] or 0,report['sizes']['state_bytes'])
+                    summary['reported_trace_bytes']+=report['sizes'].get('trace_bytes',0)
+                    scores,answer=B.parse_response(result)
+                    audit=q.verify(f'{arm}:{index}',request,True,result)
+                    exact=q.exact_scores(request)
+                    consumed=[abs(F.from_float(x)-y) for x,y in zip(scores,exact,strict=True)]
+                    reconstructed=[abs(F.from_float(x)-y) for x,y in zip(audit['phase_reconstructed_scores'],exact,strict=True)]
+                    if request['mode']=='evolved':require(max(consumed)<=R,'consumed score error')
+                    else:require(scores==[0.0]*3,'nonzero feedback null')
+                    maxerror=max(maxerror,*consumed);maxreconstructed=max(maxreconstructed,*reconstructed)
+                    summary['verified']+=1;verified=True;summary['verified_costs'].update(result['cost'])
+                    summary['max_state_bytes']=max(summary['max_state_bytes'],result['state_bytes'])
+                    summary['trace_bytes']+=result['trace_bytes']
+                    rows.append({'request':request,'scores':scores,'answer':answer,'used':0})
+                    artifacts.row('reader_audit.jsonl',{'arm':arm,'index':index,'passed':True,
+                        'consumed_errors':list(map(pair,consumed)),'reconstructed_errors':list(map(pair,reconstructed))})
+                except Exception as exc:
+                    failures.append(f'{arm}:{index}:{exc!r}');rows.append(None)
+                    artifacts.row('reader_audit.jsonl',{'arm':arm,'index':index,'passed':False,'error':repr(exc),
+                        'reported':report,'partial_audit_work_unquantified':True})
+                finally:
+                    if not verified:
+                        summary['unverified']+=1;summary['unverified_costs'].update(report['costs'])
+                    summary['unknown']+=int(report['incomplete_or_unknown'])
+        summary.update(max_consumed_error=pair(maxerror),max_reconstructed_error=pair(maxreconstructed))
+        records[arm]=rows;summaries[arm]=summary
+    artifacts.row('reader_summary.json',summaries)
+    require(not failures,'reader audit failures: '+repr(failures))
+    return records,summaries
+
+
+def use(records,arm,detail,expected):
+    item=records[arm][detail['request_index']]
+    require(item is not None and item['request']==expected,'immediate bank/cue/request identity')
+    item['used']+=1
+    return item
+
+
+def state(raw):
+    data=json.loads(bytes.fromhex(raw));return data['state'] if data.get('version')==B.VERSION else data
+
+
+def observation(row,records):
+    """Reconstruct decisions, geometry and every accepted fixed update independently."""
+    before,after=state(row['before']),state(row['after']);report=row['result'];arm=row['arm']
+    key,value,tick=row['key'],row['value'],row['tick']
+    expected=json.loads(json.dumps(before));expected['clock']=tick
+    expected['tags']=[tag if tag is not None and tick-tag[1]<4 else None for tag in before['tags']]
+    slot=(tick-1)%4;expected['tags'][slot]=None
+    result={'banks':0,'bits':0,'protected_effects':0,'max_target_error':[0,1],'max_protected_drift':[0,1]}
+    targetmax=driftmax=F(0)
+    for bank,kind,address in (('current','C',key),('history','H',slot)):
+        trace=report[bank];result['banks']+=1
+        if trace.get('refusal')=='current_capacity':
+            require(bank=='current' and key not in before['keys'] and len(before['keys'])==8,'capacity refusal');continue
+        ids=([k for k in expected['keys'] if k!=key] if kind=='C' else
+             [s for s,t in enumerate(expected['tags']) if t is not None and s!=slot])
+        cue=L.cue(before['domain'],before['lineage'],kind,address)
+        protected=[L.cue(before['domain'],before['lineage'],kind,k) for k in ids]
+        require(trace['protected_ids']==ids and trace['cue']==list(cue),'protected identity')
+        meter=L.Meter();v,geometry=L.direction(cue,protected,meter,'projected')
+        # Geometry is re-derived only after the full trajectory; not a trajectory selector.
+        for field,wanted in geometry.items():require(L.canonical(trace.get(field))==L.canonical(wanted),'geometry:'+field)
+        if v is None:
+            require(not trace['admitted'],'admitted invalid direction');continue
+        weights=before[bank]
+        if 'feedback' not in trace:
+            require(not trace['admitted'] and 'refusal' in trace,'missing feedback');continue
+        if arm=='digital':scores=None
+        else:
+            mode='evolved' if arm=='phase' else arm
+            item=use(records,arm,trace['feedback']['reader'],B.phase_request(weights,cue,mode))
+            scores=item['scores']
+        conversions=trace['feedback']['conversions'];zs=[]
+        for bit,(w,conv) in enumerate(zip(weights,conversions,strict=True)):
+            exact=F(sum(x*y for x,y in zip(w,cue,strict=True)),L.S2)
+            if scores is None:z=round_exact(exact*L.S)
+            else:
+                consumed=F.from_float(scores[bit]);z=round_exact(consumed*L.S)
+                require(conv['binary64_bits']==struct.unpack('>Q',struct.pack('>d',scores[bit]))[0],'consumed bit identity')
+                require(conv['consumed_score']==scores[bit],'consumed value identity')
+                require(abs(consumed-F(z,L.S))<=Q,'conversion error')
+            require(conv['quantized_score']==z,'quantized score');zs.append(z)
+        candidate=[]
+        for bit,detail in enumerate(trace.get('bits',[])):
+            e=(L.S if value>>bit&1 else -L.S)-zs[bit]
+            require(detail['own_score']==zs[bit] and detail['error']==e and abs(e)<=256*L.S,'update error')
+            values=[x+round_exact(F(e*d,L.S)) for x,d in zip(weights[bit],v,strict=True)]
+            if not detail['complete']:continue
+            require(values==detail['partial_candidate'],'candidate reconstruction')
+            residuals=[L.S*(y-x)-e*d for x,y,d in zip(weights[bit],values,v,strict=True)]
+            require(residuals==detail['rounding_residuals'] and max(map(abs,residuals))<=L.S//2,'coordinate rounding')
+            candidate.append(values);result['bits']+=1
+            target=L.S if value>>bit&1 else -L.S
+            targeterror=abs(F(sum(x*y for x,y in zip(values,cue,strict=True)),L.S2)-F(target,L.S))
+            targetmax=max(targetmax,targeterror)
+            if arm in ('phase','digital'):require(targeterror<=(R if arm=='phase' else F(0))+Q+D,'target bound')
+            for p in protected:
+                drift=abs(F(sum((y-x)*c for x,y,c in zip(weights[bit],values,p,strict=True)),L.S2))
+                require(drift<=D,'protected drift');driftmax=max(driftmax,drift);result['protected_effects']+=1
+        if trace['admitted']:
+            require(len(candidate)==3 and candidate==trace['candidate'],'whole-bank commit')
+            expected[bank]=candidate
+            if kind=='C':expected['keys']=sorted(set(expected['keys']+[key]))
+            else:expected['tags'][slot]=[key,tick]
+    require(expected==after,'checkpoint/metadata reconstruction')
+    require(report['cost']['integer_operations']<=100000 and report['cost']['workspace_slots_upper_bound']<=4096,'digital resource envelope')
+    result.update(max_target_error=pair(targetmax),max_protected_drift=pair(driftmax))
+    return result

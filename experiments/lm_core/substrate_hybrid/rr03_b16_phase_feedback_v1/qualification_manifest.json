@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "display_id": "RR03_B16_PHASE_FEEDBACK_QUALIFICATION_V1",
+  "experiment_type": "formal",
+  "question": "Do the frozen finite phase-feedback error bridge and 26 source/adapter fixtures jointly qualify a fresh-learning phase-feedback adapter without a digital own-score oracle?",
+  "question_key": "FORMAL:RR03:B16:PHASE_FEEDBACK:QUALIFICATION:V1",
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0043",
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "claim": {
+    "claim_id": "rr03-b16-phase-feedback-qualification",
+    "max_rung": 0,
+    "statement": "Conjunction-only formal/source qualification after accepted B15 toy Decision3626f6e8. Contract4b809be2 and sole clarification510254c0 precede implementation. Unchanged B15 Rust dynamics/source/locks/external pins. Twelve owned Lean theorems plus accepted B14 twenty-three in one reversible Mathlib-only assembly, 44 markers, allowed axioms only, no registry/NodeMeta changes. Assembly ace3b7d2168ac90b9f51e9dd5f279c20de97d2acd51913ceaca2a797c0dfcd9e; owned source 5296f2374cecb01917ff3c420c79ab22f3563e51936c2bf1542128d3d64443aa. Quantizer bridge binds actual consumed binary64 score, bounded significand/divisor certificates and tiny exponent branch; conditional R1/64+Q1/(2S)+32D+R<1/4<1/2. Not whole Python/IEEE/hardware refinement or universal phase accuracy. Exactly26 fixtures,24 pure plus3 fixture observations with6feedback/5query requests and3planted requests,14 actual reader requests total. Fail-fast typed reader errors never scorezero/refusal/fallback; atomic bothbank rollback on history failure. Posthoc exact input/score/update reconstruction only, never phase admission oracle. No evaluation lineages or toy performance before accepted qualification. One offline build, inherited COW/no-build Mathlib, no probes/rebuild/download/install/network/fullCI. Native900s/internal870s initially, max900aggregate with atmostone explicit adjudicated sameWorkcorrection; Lean16GiB1thread/cooperative24GiBRSS, fixtures/build2GiBRSS,5GiBfree,512MiBbuildtree,64MiB artifacts,32MiBfiles,16MiBchild/native streams. Both formal and adapter gates required; no partial qualification. Independent SOFTWARE Review plus distinct Decision, no auto retry. Known development instrument only; no scientific/hypothesis/architecture/rung/milestone/transformer/nativeplasticity credit."
+  },
+  "command": {
+    "command_id": "QUALIFY_RR03_B16_PHASE_FEEDBACK_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b16_phase_feedback_v1.qualification import main\nmain(sys.argv[3])\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b16_phase_feedback_v1/source_pins.json",
+      "b74fad81b5b6b3aa45c0e4fba60438792032f7b26d810f55fa9412140470259c",
+      "ace3b7d2168ac90b9f51e9dd5f279c20de97d2acd51913ceaca2a797c0dfcd9e"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-fa34edcde65f208cc17192286b4321f7",
+      "work_spec_sha256": "342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf",
+      "decision_sha256": "3626f6e830a42f23ed3e4ae4011ea9b78d6d7fcecf9666c5fc245af6673195a6"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B16_CONTRACT_4b809be2_CLARIFICATION_510254c0",
+  "read_paths": [
+    "experiments/lm_core",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "Foundation"
+  ],
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b16_phase_feedback_v1"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b16-phase-feedback",
+    "resource_class": "formalization",
+    "priority": "P1",
+    "conflicts_with": []
+  }
+}
