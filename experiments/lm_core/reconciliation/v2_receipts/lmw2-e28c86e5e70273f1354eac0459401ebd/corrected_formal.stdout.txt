@@ -1,0 +1,53 @@
+{"rr01_resource_sample": {"elapsed_seconds": 1.2167030945420265e-05, "free_disk_bytes": 47737556992, "observed_rss_bytes": 21987328, "owned_group": null, "phase": "preflight"}}
+{"rr01_resource_sample": {"elapsed_seconds": 5.038332791998982, "free_disk_bytes": 47737171968, "observed_rss_bytes": 875659264, "owned_group": 99934, "phase": "authenticated_mathlib_no_build_preflight"}}
+All targets up-to-date (8492 jobs).
+{"rr01_group_quiescence": {"empty_censuses": 2, "invariant": "reaped leader plus two separated complete empty group censuses", "kill_sent": false, "leader_returncode": 0, "pgid": 99934, "separation_seconds": 0.1511118751950562, "term_sent": false}}
+{"cache_identity": {"algorithm": "sha256-length-prefixed-v1", "inputs": [{"bytes": 29, "path": "lean-toolchain", "sha256": "33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8"}, {"bytes": 3173, "path": "lake-manifest.json", "sha256": "3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e"}], "key": "foundation-lean-v1-df08ccf6cac815b98a3b46808ae606bbac69569ab23d803a8f8f155756a5d7c9", "mathlib_rev": "d568c8c09630de097a046763c17b9ea99f95f950"}, "foundation_supplement_needed": false, "source_sha256": "4cd47023e164bdc7ff900dc4b83eae90fb15dcfbaa37b3b1bad740f3d498269c", "stdin_sha256": "962b9b6624bfdb1faf4d8b25dc01b67b59bc9f1aa5476c64fed0e1524e7a2f29", "markers": ["cuePhase", "cueSign", "railTerm", "score", "networkDrift", "drift", "equilibrium", "decoder", "decode", "rails_nonnegative", "rails_difference", "positive_phase_sine", "negative_phase_sine", "rail_term_identity", "network_drift_identity", "cue_sign_abs", "bounded_bank_score", "equilibrium_branch", "equilibrium_cos_positive", "equilibrium_drift", "equilibrium_decoder", "drift_derivative", "equilibrium_negative_linearization", "readout_error_composition", "concrete_error_composition", "positive_bit_preserved", "negative_bit_preserved"]}
+{"rr01_resource_sample": {"elapsed_seconds": 11.207361000124365, "free_disk_bytes": 47747174400, "observed_rss_bytes": 30457856, "owned_group": null, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 16.23413058393635, "free_disk_bytes": 47747194880, "observed_rss_bytes": 1145044992, "owned_group": 99992, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 21.326138583943248, "free_disk_bytes": 47746166784, "observed_rss_bytes": 1506590720, "owned_group": 99992, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 26.42077595903538, "free_disk_bytes": 47746129920, "observed_rss_bytes": 1798782976, "owned_group": 99992, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 31.53671883395873, "free_disk_bytes": 47745871872, "observed_rss_bytes": 3810951168, "owned_group": 99992, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 36.655591084156185, "free_disk_bytes": 47745613824, "observed_rss_bytes": 5577654272, "owned_group": 99992, "phase": "owned_lean_audit"}}
+{"rr01_resource_sample": {"elapsed_seconds": 41.816478917142376, "free_disk_bytes": 47745613824, "observed_rss_bytes": 6291488768, "owned_group": 99992, "phase": "owned_lean_audit"}}
+<stdin>:235:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<stdin>:272:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Foundation.Rung0.RR03PhaseReadoutBridge.rails_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.rails_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.positive_phase_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.negative_phase_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.rail_term_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.network_drift_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.cue_sign_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.bounded_bank_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_cos_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.drift_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_negative_linearization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.readout_error_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.concrete_error_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.positive_bit_preserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.RR03PhaseReadoutBridge.negative_bit_preserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+{"rr01_group_quiescence": {"empty_censuses": 2, "invariant": "reaped leader plus two separated complete empty group censuses", "kill_sent": false, "leader_returncode": 0, "pgid": 99992, "separation_seconds": 0.15015683299861848, "term_sent": false}}
+{"owned_axioms": {"Foundation.Rung0.RR03PhaseReadoutBridge.rails_nonnegative": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.rails_difference": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.positive_phase_sine": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.negative_phase_sine": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.rail_term_identity": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.network_drift_identity": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.cue_sign_abs": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.bounded_bank_score": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_branch": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_cos_positive": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_drift": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_decoder": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.drift_derivative": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.equilibrium_negative_linearization": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.readout_error_composition": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.concrete_error_composition": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.positive_bit_preserved": ["Classical.choice", "Quot.sound", "propext"], "Foundation.Rung0.RR03PhaseReadoutBridge.negative_bit_preserved": ["Classical.choice", "Quot.sound", "propext"]}, "source_sha256": "4cd47023e164bdc7ff900dc4b83eae90fb15dcfbaa37b3b1bad740f3d498269c", "registry_promotion": false, "universal_numeric_accuracy": false}
+{"completed": true, "error": null, "phase": "owned_lean_audit", "seconds": 43.353509458946064, "peak_observed_rss_bytes": 6296092672, "stream_bytes": {"stdout": 2584, "stderr": 865}, "measurement": "cooperative process-group sampling"}
