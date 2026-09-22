@@ -1,0 +1,83 @@
+{
+  "causal_inputs": [
+    "73fb03c518ddd147f3b5c554295f7d5716ba8e039e03d1d707470c6b035e074b",
+    "a743d946b5bd8dd6765c3223cace87c53d99ddbdc8fa4cca681caecd96321d51",
+    "de85891bcbeecb612b53c0096c7144680ced72afe88279307fa6c6f390866c20"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b15-phase-reader-qualification",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-7be9b49d1ba3148983d9768099d05f56",
+          "experiments/lm_core/research_manifests/lmw2-7be9b49d1ba3148983d9768099d05f56.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-7be9b49d1ba3148983d9768099d05f56",
+          "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1"
+        ]
+      },
+      "statement": "Accept exact frozen B15 engineering qualification only: 77 outputs (65 valid,12 rejected),16 planted banks plus duplicate recovery,4 evaluator rulers; fixture phase-bit error bounds and causal null gaps pass. Independent bounded saved-only adjudication authenticated Candidate inventory/census/numerical errors and read full separate referee audit; no owner imports or rerun. No B14 learned-state retrieval yet. Frozen-K extracted Kuramoto with digital encoding/clamps/tan decoder is not native plasticity, full engine, hardware, EP/CLR, transformer or general learning. Near-threshold classification and untested numerical/failure domains remain unqualified. Preserve five Review limitations, initial design HOLD/clarification/four source corrections,23 active versus2 inactive dependencies and cooperative resource accounting. Permit exact engineering evidence integration and separate frozen registered focused formal stage; later learned-state toy requires formal acceptance and its own frozen reviewed transport/corpus/manifest. Prospective bounded pipe-to-artifact transport can fit existing separate artifact/native-stream limits without changing qualification, numerical census or thresholds, but is not approved implementation or launch here. No scientific/registry/architecture/rung/hypothesis/milestone promotion, new learned-state run, tuning or retry; inherited KV advantages untouched."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "81e22d5556a29223854dc0f74d90f95196fa8a0547e11301d1c748bf35b621fa",
+    "role": "decision_maker",
+    "session_id": "20260922T071542Z-fresh-lm-core-evidence-adjudicator-bb401856"
+  },
+  "display_id": "RR03_B15_PHASE_READER_QUALIFICATION_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260922T065751Z-codex-retention-sensitivity-v12-author-d0c4c599",
+      "20260922T070223Z-codex-retention-builder-v1-4-a4898e53",
+      "20260922T070452Z-fresh-lm-core-software-referee-462f0c26"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "5c481b51fc4738a66ff7a3f9a71e08b2d01d4b8c",
+  "integration_tree": "c43b47058470dd8b670d10f54f6e8677dabe47be",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7be9b49d1ba3148983d9768099d05f56",
+      "experiments/lm_core/research_manifests/lmw2-7be9b49d1ba3148983d9768099d05f56.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7be9b49d1ba3148983d9768099d05f56",
+      "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1"
+    ]
+  },
+  "object_sha256": "7a90b242ced92fd0accfaa8b0035cbc9717ef33dfcd4275a6a2ff2974977f4a9",
+  "object_type": "decision",
+  "prepublication_commit": "ec1ae83ba00c810980b276920813a7d3ffba2f18",
+  "prepublication_tree": "e8233c307a542a945816df9e81d652d44bb7f7b0",
+  "report": {
+    "bytes": 4134,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7be9b49d1ba3148983d9768099d05f56/RR03_B15_QUALIFICATION_DECISION_2026-09-22.md",
+    "sha256": "81e22d5556a29223854dc0f74d90f95196fa8a0547e11301d1c748bf35b621fa"
+  },
+  "review_sha256s": [
+    "de85891bcbeecb612b53c0096c7144680ced72afe88279307fa6c6f390866c20"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-7be9b49d1ba3148983d9768099d05f56",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a743d946b5bd8dd6765c3223cace87c53d99ddbdc8fa4cca681caecd96321d51"
+}
