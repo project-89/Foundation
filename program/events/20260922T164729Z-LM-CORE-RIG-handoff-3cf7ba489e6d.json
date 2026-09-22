@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-22T16:47:29.419270Z",
+  "branch": "codex/rr03-b7-toy-decision-20260915",
+  "commit": "1f2bdc442069138ac1e66fff0d140290e11c5082",
+  "content_sha256": "3cf7ba489e6d86eb48270db8f667b28a25170cf34ec306e548facc8b88dc9618",
+  "id": "20260922T164729Z-LM-CORE-RIG-handoff-3cf7ba489e6d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Integrate preserved failed evidence only. No repair, retry, new identity, or promotion authorized; any successor requires explicit authorization and lawful lineage."
+    ],
+    "provider": "openai",
+    "role": "adjudicator",
+    "session": "20260922T164015Z-fresh-lm-core-evidence-adjudicator-1f64716b",
+    "status": "complete",
+    "summary": "Published terminal blocked Decision 555b13af58516cc4a1530b5d2533a7bed3aa6b593fab56614708cad34b6a3d41 for B16 failed full toy; clean qualification and credit denied, failed receipt and bounded saved observations preserved.",
+    "validation": [
+      "One native object check PASS for record validity; projection remains blocked with fatal_review:software. No owner-code execution or rerun."
+    ]
+  },
+  "schema_version": 1
+}
