@@ -1,0 +1,26 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-09-22T06:56:59.071686Z",
+  "branch": "codex/realizable-overlap-milestone-v1",
+  "commit": "04208fb89a6be4bb8fe8d8f3e45cbd1b092d070a",
+  "content_sha256": "9c6fff8f4bd5a8b34a75d09cece2590c462db0e92835efbb131c62560b6c9167",
+  "id": "20260922T065659Z-LM-CORE-RIG-handoff-9c6fff8f4bd5",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Register B15 qualification through author identity and run exactly once through builder; preserve all failures and obtain native independent Review/Decision."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20260922T065624Z-codex-sol-967f601c",
+    "status": "complete",
+    "summary": "Integrated closed B15 source04208fb8: frozen contract, exact imported modules, answer-blind harness, pins/manifest and corrected static source review. Numerical execution remains pending.",
+    "validation": [
+      "Clean main fast-forward; independent static source PASS8d118baa, no compile or fixture execution."
+    ]
+  },
+  "schema_version": 1
+}
