@@ -1,0 +1,83 @@
+{
+  "causal_inputs": [
+    "342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf",
+    "a2c4d6a8cb00992486cd26f511629d990614a16a302d8a0674cd27498c36795f",
+    "a5d7aa463e1abb88e10b472117fdb2dd6f190adffe5e245ea3fa20d26f4df3d2"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "rr03-b15-saved-learned-phase-retrieval",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/hypotheses/LMHYP-0043.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-fa34edcde65f208cc17192286b4321f7",
+          "experiments/lm_core/research_manifests/lmw2-fa34edcde65f208cc17192286b4321f7.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/substrate_hybrid"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-fa34edcde65f208cc17192286b4321f7",
+          "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1"
+        ]
+      },
+      "statement": "Accept exact frozen known-development saved-state phase retrieval bridge only. Bounded distinct adjudication authenticated Review21Candidateinventory and full summary; separate referee independently audited26pins128checkpoints1936queries perarm4200primary+24validbyteidenticalrecovery, graph/clamps/phasebits/errors/accounting/custody without owner imports. Evolved912current488window=1400/1400answerable, bothnulls0/1400. Full1936 includes112correct digitalmetadata unknown abstentions and424wrongexpired abstentions:1512/1936 not1936/1936. Phaseerror2982389258713/2251799813685248<1/64 and learnererror9/4194304<1/4 discharge conditional lemmas on this corpus only; null errors33554497/33554432 notzero. Fourdependentknownlineages, no new onlinelearning or heldoutvalidation. KV tiesuseful andwins424expired/452B versus1084B plusphase6381Bstate/scratch/transport; no efficiency/advantage/equalcomputeclaim. Resources/native54.472356s/38440101artifactB pass cooperative boundaries; saved RNG reports not independent regeneration. Preserve initialsourceHOLD/correction, qualificationlimits, originalformalFATAL/g1 andalladverseevidence. Permit exact evidenceintegration and separatelyscoped nonpromotingsynthesis only; no newrun/retry/tuning/outcomeselection. No nativeplasticity/EP/CLR/fullengine/hardware/transformer/general or infinitelearning/registry/science/architecture/rung/hypothesis/milestone promotion; nativelearning/independentvalidation/milestone flags remainfalse."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "eb4d827b3afde030c16218edc2098275010a80c20c3f75194def4761e82117b6",
+    "role": "decision_maker",
+    "session_id": "20260922T084805Z-fresh-lm-core-evidence-adjudicator-fecab519"
+  },
+  "display_id": "RR03_B15_SAVED_LEARNED_PHASE_RETRIEVAL_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260922T083203Z-codex-retention-sensitivity-v12-author-c3caf11e",
+      "20260922T083529Z-codex-retention-builder-v1-4-452811d6",
+      "20260922T083941Z-fresh-lm-core-software-referee-cf94deb7"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "de43fe604c43e3ef07b0ac1fbead5e489b0de818",
+  "integration_tree": "895114a39320bfe33516828adc1916381020cb63",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-fa34edcde65f208cc17192286b4321f7",
+      "experiments/lm_core/research_manifests/lmw2-fa34edcde65f208cc17192286b4321f7.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-fa34edcde65f208cc17192286b4321f7",
+      "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1"
+    ]
+  },
+  "object_sha256": "3626f6e830a42f23ed3e4ae4011ea9b78d6d7fcecf9666c5fc245af6673195a6",
+  "object_type": "decision",
+  "prepublication_commit": "ce9da1f224b1cbf678735ac186936e204bc69abe",
+  "prepublication_tree": "7bbf4789e81a3b6d41f09ff57b0dab0fefd34cc6",
+  "report": {
+    "bytes": 4441,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-fa34edcde65f208cc17192286b4321f7/LEARNED_STATE_DECISION.md",
+    "sha256": "eb4d827b3afde030c16218edc2098275010a80c20c3f75194def4761e82117b6"
+  },
+  "review_sha256s": [
+    "a2c4d6a8cb00992486cd26f511629d990614a16a302d8a0674cd27498c36795f"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-fa34edcde65f208cc17192286b4321f7",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "342007d2c2e99b9977696ea4ff0fd71ed31f3cb57dfb903690ebfdb62989acaf"
+}
