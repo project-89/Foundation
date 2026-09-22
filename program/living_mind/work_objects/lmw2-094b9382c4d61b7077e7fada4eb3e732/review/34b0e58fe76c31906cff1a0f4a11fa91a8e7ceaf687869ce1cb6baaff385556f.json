@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "PIN_CUSTODY",
+      "description": "All239 pins,14 Candidate inventory records and byte-identical native evidence authenticate.",
+      "evidence_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FORMAL_AND_FIXTURE_CENSUS",
+      "description": "Exact35 allowed reports,44 ordered markers,26 fixtures14 requests; no sorryAx or errors.",
+      "evidence_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONSUMED_SCORE_AND_UPDATE",
+      "description": "Independent phase-bit, quantization,18 integer updates,state-chain and budget-endpoint checks pass.",
+      "evidence_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIOR_HOLDS",
+      "description": "Initial six source defects, terminal budget-chain HOLD and explicitly user-authorized narrow successor remain preserved.",
+      "evidence_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CLAIM_CEILING",
+      "description": "Qualification does not establish full-trajectory competence, general phase accuracy, native plasticity or superiority over KV.",
+      "evidence_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B16_PHASE_FEEDBACK_QUALIFICATION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260922T155923Z-codex-retention-builder-v1-4-c0225e79"
+  },
+  "object_sha256": "34b0e58fe76c31906cff1a0f4a11fa91a8e7ceaf687869ce1cb6baaff385556f",
+  "object_type": "review",
+  "prepublication_commit": "dfeee5ade40eb83502c7787e8e2e248b25fc22a7",
+  "prepublication_tree": "e44d7e01473e0b83979a7ab1fe37e0a50380ee70",
+  "punches": [
+    {
+      "description": "Proofs consume accuracy,representation,direction and rounding premises; no whole-Python/IEEE/f32 convergence proof.",
+      "evidence_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+      "punch_id": "CONDITIONAL_FORMAL",
+      "severity": "P1"
+    },
+    {
+      "description": "Only fixture-domain data; future768 observations11616 queries48 restores remain unexecuted.",
+      "evidence_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+      "punch_id": "NO_FULL_EXPERIMENT",
+      "severity": "P1"
+    },
+    {
+      "description": "Digital projection/clamps/decoder remain; frozen/severed numerical equivalence and stronger inherited KV prohibit advantage/native-plasticity claims.",
+      "evidence_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+      "punch_id": "DIGITAL_AND_KV_NULL",
+      "severity": "P1"
+    },
+    {
+      "description": "First corrected source still failed budget-chain attack; successor required explicit new user authorization, not silent extra correction.",
+      "evidence_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+      "punch_id": "HOLD_HISTORY",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 9630,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-094b9382c4d61b7077e7fada4eb3e732/QUALIFICATION_REVIEW.md",
+    "sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "96a29e1d7bc4a4e3c42347c587d2e5c0e0ca1ec6952c751eccdcaf9d55ec176b",
+    "role": "software_reviewer",
+    "session_id": "20260922T160150Z-fresh-lm-core-software-referee-0304a34e"
+  },
+  "schema_version": 2,
+  "target_sha256": "07340c78f7d115f1d8a1266720559192d2929bece9abcc80318c48c1d7708266",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-094b9382c4d61b7077e7fada4eb3e732",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "b42542b1ef5514f003bafebd8806201879306a18f2a075e43a1a69325d5747b3"
+}
