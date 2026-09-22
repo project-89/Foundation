@@ -1,0 +1,63 @@
+{
+  "claim": {
+    "claim_id": "rr03-b15-phase-readout-formal",
+    "max_rung": 0,
+    "statement": "Focused Mathlib-only real clamped phase bridge after accepted qualification Decision7a90b242 integrated0fc6b2b3. Exactly18 frozen owned statements,27 reversible declaration markers, source6632B SHAe85c57c244b331ccf21cf8299e199249044234029e79fa573369f21d19af369a, markedstdin9117B SHA41edabe1ae8e9a4483370427ae23155440585a8df0ccf99c48e76dda8da18fe5;28 source/control pins authenticated before imports. Nonnegative dualrails, signed decomposition, exact cue sine and summed drift, bounded16-coordinate score, principal equilibrium/positive cosine/zero drift/inverse decoder, actual real derivative and negative equilibrium linearization, explicit finite-error composition and both bit thresholds. Equilibrium is analytic, not runtime initialization. Negative derivative is not global nonlinear or finite-step stability. Runtime accuracy<=1/64 and learned-score error<=1/4 remain explicit premises; conclusion17/64 preserves1/2 threshold. No Euler convergence, f32/libm accuracy proof, general sampled guarantee, whole-engine/hardware/plasticity/transformer or unknown/expired/refused-label competence. One serial focused no-build Lean audit with allowed axioms only, owned18 inventory and parser rulers, global sorryAx/escape forbidden.900s total initial plus at most one explicitly adjudicated correction,870s initialinternal, Lean16384MiB1thread Elab.asyncfalse,cooperative24GiBRSS,5GiBdisk,16MiBstreams. No standalone compiler probes/cache rebuild/download/network/install/fullCI/fixture or learnedquery execution. Independent SOFTWARE/formal Review and distinct Decision before separate full savedlearnedstate toy. No registry/NodeMeta/scientific/hypothesis/architecture/rung/milestone promotion."
+  },
+  "command": {
+    "command_id": "CHECK_RR03_B15_PHASE_READOUT_FORMAL_V1",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "-c",
+      "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b15_oscillator_readout_v1.formal_check import main\nmain(sys.argv[3],sys.argv[4])\n",
+      "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/formal_pins.json",
+      "e08fe3b7d81b18f155b95f9672c34ea0c8a454cd9574d82bb3ab4f79b973e5c9",
+      "e85c57c244b331ccf21cf8299e199249044234029e79fa573369f21d19af369a",
+      "41edabe1ae8e9a4483370427ae23155440585a8df0ccf99c48e76dda8da18fe5"
+    ]
+  },
+  "dependencies": [
+    {
+      "work_id": "lmw2-7be9b49d1ba3148983d9768099d05f56",
+      "work_spec_sha256": "a743d946b5bd8dd6765c3223cace87c53d99ddbdc8fa4cca681caecd96321d51",
+      "decision_sha256": "7a90b242ced92fd0accfaa8b0035cbc9717ef33dfcd4275a6a2ff2974977f4a9"
+    }
+  ],
+  "display_id": "RR03_B15_PHASE_READOUT_FORMAL_V1",
+  "experiment_type": "formal",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "cb4aec7bcfe909d4e738a9ec34eb1aeaeef805ff470c6155f27e343ce5b894e0",
+      "hypothesis_id": "LMHYP-0043",
+      "relation": "formalize",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": "RR03_B15_CONTRACT_621f5ba5_QUALIFICATION_7a90b242",
+  "question": "Do the18 frozen real dual-rail, equilibrium, negative-linearization and conditional readout-error statements compile under allowed axioms without claiming finite-step/f32 convergence?",
+  "question_key": "FORMAL:RR03:B15:PHASE_READOUT:V1",
+  "read_paths": [
+    "experiments/lm_core/substrate_hybrid",
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/command_center/research_executor.py",
+    "experiments/lm_core/hypotheses/LMHYP-0043.json",
+    "researchctl",
+    "AXIOM_ALLOWLIST.txt",
+    "ci/lean_cache.py",
+    "lean-toolchain",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "Foundation"
+  ],
+  "scheduling": {
+    "concurrency_group": "rr03-b15-phase-reader",
+    "resource_class": "formalization",
+    "priority": "P1",
+    "conflicts_with": []
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/PhaseReadoutBridge.lean"
+  ]
+}
