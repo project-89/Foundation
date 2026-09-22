@@ -16,6 +16,10 @@ MODES = ('evolved', 'frozen', 'severed')
 CENSUS = {'known_current':912, 'unknown_current':112, 'window_history':488, 'expired_history':424}
 FILE_CAP = 16*1024**2
 ARTIFACT_CAP = 128*1024**2
+COST_FIELDS = frozenset(('signed_coordinates','rail_coefficients','anchors','directed_edges',
+    'solver_calls','node_updates','edge_sines','normal_samples','phase_remainders',
+    'clamp_assignments','weight_conversions','decoder_tans','rng_u32','rng_u64',
+    'rng_fill_bytes','input_bytes'))
 
 
 class Artifacts:
@@ -152,29 +156,53 @@ def run_batch(name, requests, binary, pc, budget, artifacts):
 def pair(f): return [f.numerator,f.denominator]
 
 
+def reported_accounting(result):
+    """Preserve shaped reports without treating them as verified measurements."""
+    result = result if type(result) is dict else {}
+    raw = result.get('cost')
+    raw = raw if type(raw) is dict else {}
+    cost = {k:v for k,v in raw.items() if k in COST_FIELDS and type(v) is int and v>=0}
+    sizes = {k:result[k] for k in ('state_bytes','trace_bytes')
+             if type(result.get(k)) is int and result[k]>=0}
+    return {'costs':cost,'sizes':sizes,
+            'incomplete_or_unknown':set(cost)!=COST_FIELDS or len(sizes)!=2,
+            'scope':'unverified reader report; missing work is unknown, not zero'}
+
+
 def audit_mode(mode, queries, lines, artifacts, budget):
-    audits, costs = [], Counter()
+    audits, costs, reported_costs, unverified_costs = [], Counter(), Counter(), Counter()
     totals = {'queries':1936,'reader_requests':1400,'received_responses':len(lines),
         'cohorts':{k:{'queries':0,'correct':0} for k in CENSUS}, 'failures':[],
-        'max_score_error':[0,1], 'max_learned_score_error':[0,1],
+        'max_score_error':None, 'max_learned_score_error':None,
         'max_serialized_state_bytes':0,'trace_bytes':0,'max_response_bytes':0,
         'evaluator_exact_scores':0,'evaluator_integer_products':0,
-        'evaluator_phase_score_reconstructions':0,'formal_premise_bits':0}
+        'evaluator_phase_score_reconstructions':0,'formal_premise_bits':0,
+        'verified_responses':0,'reported_unverified_responses':0,'unknown_work_responses':0,
+        'reported_max_state_bytes':None,'reported_trace_bytes':0,
+        'failed_evaluator_audits_partial_work_unquantified':0,
+        'accounting_scope':'costs/state/trace/evaluator counts cover verified responses; all reported costs include unverified responses separately; unknown work is not zero'}
     position = 0; saved = {}
     maximum = learned_max = F(0)
     for index,row in enumerate(queries):
         budget.check()
-        result, error, actual = None, None, None
+        result, error, actual, verified = None, None, None, False
         audit = {k:row[k] for k in ('id','lineage','tick','cohort','key','at','expected','inherited_actual','checkpoint_sha256')}
         audit.update(mode=mode,metadata_abstention=row['request'] is None)
         if row['request'] is not None:
             req = {**row['request'],'mode':mode}
             audit.update(reader_index=position,request_sha256=sha256(q.canonical(req)).hexdigest())
+            reported = reported_accounting(None)
             try:
                 raw = lines[position]; saved[index] = raw
                 result = json.loads(raw)
+                reported = reported_accounting(result)
+                reported_costs.update(reported['costs'])
+                if 'state_bytes' in reported['sizes']:
+                    totals['reported_max_state_bytes']=max(totals['reported_max_state_bytes'] or 0,reported['sizes']['state_bytes'])
+                totals['reported_trace_bytes']+=reported['sizes'].get('trace_bytes',0)
                 actual = result.get('answer')
                 checked = q.verify(row['id'],req,True,result)
+                verified=True; totals['verified_responses']+=1
                 audit.update(checked)
                 costs.update(result['cost'])
                 totals['max_serialized_state_bytes']=max(totals['max_serialized_state_bytes'],result['state_bytes'])
@@ -183,9 +211,11 @@ def audit_mode(mode, queries, lines, artifacts, budget):
                 totals['evaluator_exact_scores']+=3; totals['evaluator_integer_products']+=48
                 totals['evaluator_phase_score_reconstructions']+=3
                 exact = [F(*x) for x in checked['exact_scores']]
+                errors = [abs(F(*a.as_integer_ratio())-z) for a,z in
+                          zip(checked['phase_reconstructed_scores'],exact,strict=True)]
+                audit['errors']=list(map(pair,errors))
+                maximum=max(maximum,*errors)
                 if mode=='evolved':
-                    errors = [F(*x) for x in checked['errors']]
-                    maximum=max(maximum,*errors)
                     distances=[abs(z-(1 if row['expected']&(1<<b) else -1)) for b,z in enumerate(exact)]
                     learned_max=max(learned_max,*distances)
                     audit['learned_score_errors']=list(map(pair,distances))
@@ -198,6 +228,13 @@ def audit_mode(mode, queries, lines, artifacts, budget):
             except Exception as exc:
                 error=repr(exc)
                 totals['failures'].append({'id':row['id'],'error':error})
+            audit['reported_accounting']=reported
+            audit['response_verified']=verified
+            totals['unknown_work_responses']+=int(reported['incomplete_or_unknown'])
+            if not verified:
+                unverified_costs.update(reported['costs'])
+                totals['reported_unverified_responses']+=1
+                totals['failed_evaluator_audits_partial_work_unquantified']+=1
             position+=1
         elif row['inherited_actual'] is not None:
             error='metadata changed inherited outcome'; totals['failures'].append({'id':row['id'],'error':error})
@@ -207,7 +244,10 @@ def audit_mode(mode, queries, lines, artifacts, budget):
         totals['cohorts'][row['cohort']]['correct']+=int(audit['correct'])
         audits.append(audit)
     if len(lines)!=1400 or position!=1400: totals['failures'].append({'error':'reader census'})
-    totals.update(costs=dict(costs),max_score_error=pair(maximum),max_learned_score_error=pair(learned_max))
+    totals.update(costs=dict(costs),reported_all_response_costs=dict(reported_costs),
+        reported_unverified_response_costs=dict(unverified_costs),
+        max_score_error=pair(maximum) if totals['verified_responses'] else None,
+        max_learned_score_error=pair(learned_max) if totals['formal_premise_bits'] else None)
     artifacts.write(mode+'.audit.jsonl',b''.join(q.canonical(x)+b'\n' for x in audits))
     return totals,saved
 
@@ -234,7 +274,7 @@ def main():
         summary['observations']={'count':128,'acquisitions':32,'revisions':96,
             'max_checkpoint_bytes':max(x['checkpoint_bytes'] for x in observations)}
         binary,summary['build']=q.build(pc,budget)
-        primary={}; recovery_costs=Counter()
+        primary={}; recovery_costs=Counter(); recovery_reported=Counter(); recovery_unverified=Counter()
         for mode in MODES:
             budget.phase='learned_state_'+mode
             requests=[{**x['request'],'mode':mode} for x in queries if x['request'] is not None]
@@ -249,14 +289,27 @@ def main():
         lines,transport=run_batch('recovery',requests,binary,pc,budget,artifacts)
         checks=[]
         for j,(i,m) in enumerate(selected):
-            ok=j<len(lines) and lines[j]==primary[m][i]
-            checks.append({'id':queries[i]['id'],'mode':m,'byte_identical':ok})
-            if j<len(lines):
+            error=None; verified=False; reported=reported_accounting(None)
+            identical=j<len(lines) and lines[j]==primary[m][i]
+            try:
                 result=json.loads(lines[j])
-                if result.get('status')=='ok': recovery_costs.update(result['cost'])
+                reported=reported_accounting(result); recovery_reported.update(reported['costs'])
+                q.verify(queries[i]['id'],requests[j],True,result)
+                if not identical: raise RuntimeError('fresh response differs from primary')
+                verified=True; recovery_costs.update(result['cost'])
+            except Exception as exc:
+                error=repr(exc); recovery_unverified.update(reported['costs'])
+            checks.append({'id':queries[i]['id'],'mode':m,'byte_identical':identical,
+                'verified':verified,'error':error,'reported_accounting':reported})
         artifacts.write('recovery.audit.json',q.canonical(checks)+b'\n')
         summary['recovery']={'requests':24,'received_responses':len(lines),'transport':transport,
-            'costs':dict(recovery_costs),'outside_performance_denominator':True}
+            'costs':dict(recovery_costs),'reported_all_response_costs':dict(recovery_reported),
+            'reported_unverified_response_costs':dict(recovery_unverified),
+            'unknown_work_responses':sum(x['reported_accounting']['incomplete_or_unknown'] for x in checks),
+            'failed_evaluator_audits_partial_work_unquantified':sum(not x['verified'] for x in checks),
+            'verified_evaluator_exact_scores':3*sum(x['verified'] for x in checks),
+            'verified_evaluator_integer_products':48*sum(x['verified'] for x in checks),
+            'outside_performance_denominator':True,'accounting_scope':'costs verified only; reported costs unverified; partial evaluator work unknown on failures'}
         full=all(not summary['arms'][m]['failures'] for m in MODES)
         evolved=summary['arms']['evolved']['cohorts']
         positive=full and evolved['known_current']['correct']==912 and evolved['window_history']['correct']==488
@@ -264,7 +317,7 @@ def main():
         metadata=all(summary['arms'][m]['cohorts']['unknown_current']['correct']==112 and summary['arms'][m]['cohorts']['expired_history']['correct']==0 for m in MODES)
         summary['gates']={'complete_census_and_numerical_audit':full,'phase_mediated_retrieval':positive,
             'causal_ablations':ablations,'unchanged_metadata_outcomes':metadata,
-            'fresh_process_recovery':len(lines)==24 and all(x['byte_identical'] for x in checks),
+            'fresh_process_recovery':len(lines)==24 and all(x['verified'] for x in checks),
             'conditional_lean_premise':summary['arms']['evolved']['formal_premise_bits']==4200 and F(*summary['arms']['evolved']['max_learned_score_error'])<=F(1,4)}
         budget.check()
         if not all(summary['gates'].values()): raise RuntimeError('one or more frozen toy gates failed')
