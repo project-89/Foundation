@@ -1,0 +1,117 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "382ce20c033e60b6bc8a491c620677a2435931a6b0ba961342651cb3bd508df2",
+    "role": "author",
+    "session_id": "20260922T075233Z-codex-retention-sensitivity-v12-author-b0c4e4e4"
+  },
+  "authorizing_decision_sha256": "0da11cc5c4f08e3d7d431305c99026e6f455384d0eff08c671a5c90ddd960c17",
+  "claim_ceiling": [
+    {
+      "claim_id": "rr03-b15-phase-readout-formal",
+      "max_rung": 0,
+      "statement": "Focused Mathlib-only real clamped phase bridge after accepted qualification Decision7a90b242 integrated0fc6b2b3. Exactly18 frozen owned statements,27 reversible declaration markers, source6665B SHA4cd47023e164bdc7ff900dc4b83eae90fb15dcfbaa37b3b1bad740f3d498269c, markedstdin9150B SHA962b9b6624bfdb1faf4d8b25dc01b67b59bc9f1aa5476c64fed0e1524e7a2f29;29 source/control pins authenticated before imports. Nonnegative dualrails, signed decomposition, exact cue sine and summed drift, bounded16-coordinate score, principal equilibrium/positive cosine/zero drift/inverse decoder, actual real derivative and negative equilibrium linearization, explicit finite-error composition and both bit thresholds. Equilibrium is analytic, not runtime initialization. Negative derivative is not global nonlinear or finite-step stability. Runtime accuracy<=1/64 and learned-score error<=1/4 remain explicit premises; conclusion17/64 preserves1/2 threshold. No Euler convergence, f32/libm accuracy proof, general sampled guarantee, whole-engine/hardware/plasticity/transformer or unknown/expired/refused-label competence. One serial focused no-build Lean audit with allowed axioms only, owned18 inventory and parser rulers, global sorryAx/escape forbidden.900s total initial plus at most one explicitly adjudicated correction,570s correctedinternal,600s correctednative, Lean16384MiB1thread Elab.asyncfalse,cooperative24GiBRSS,5GiBdisk,16MiBstreams. No standalone compiler probes/cache rebuild/download/network/install/fullCI/fixture or learnedquery execution. Independent SOFTWARE/formal Review and distinct Decision before separate full savedlearnedstate toy. No registry/NodeMeta/scientific/hypothesis/architecture/rung/milestone promotion. Sole same-Work generation1 authorized by CORRECTED Decision0da11cc5c4f08e3d7d431305c99026e6f455384d0eff08c671a5c90ddd960c17, predecessor93f2a337a58e2dced6f481d803abed8e3a0f82754a4d67bc511adeaaf9bb80b1. Initial FATAL Reviewa7a778bd preserves two failed proof closings and two sorryAx reports; no initial grouped qualification. Only final positive/negative threshold proof closings and timer changed. Charge131.177175s initial larger native duration/resourcewall; monitor before launch, sum larger native wall for both<=900. Native command timeout does not cover all preparation; no hard aggregate containment. Original pins, manifest and failed evidence preserved. Exact static recheck before sole explicit allow-new-attempt; no new Work, further repair or probe. Independent saved Review verifies actual27 stderr markers in order because driver does not runtime-gate this census. Corrected formal Review and distinct Decision before learned-state toy."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "rr03-b15-phase-reader",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [
+    {
+      "decision_sha256": "7a90b242ced92fd0accfaa8b0035cbc9717ef33dfcd4275a6a2ff2974977f4a9",
+      "work_id": "lmw2-7be9b49d1ba3148983d9768099d05f56",
+      "work_spec_sha256": "a743d946b5bd8dd6765c3223cace87c53d99ddbdc8fa4cca681caecd96321d51"
+    }
+  ],
+  "display_id": "RR03_B15_PHASE_READOUT_FORMAL_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "-c",
+        "import os,hashlib,json,sys\nfrom pathlib import Path\nfor k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='1'\nroot=Path('.').resolve()\nsys.path.insert(0,str(root))\nraw=(root/sys.argv[1]).read_bytes()\nif hashlib.sha256(raw).hexdigest()!=sys.argv[2]: raise RuntimeError('pin manifest drift')\nfor path,expected in json.loads(raw).items():\n if hashlib.sha256((root/path).read_bytes()).hexdigest()!=expected: raise RuntimeError('source drift: '+path)\nfrom experiments.lm_core.substrate_hybrid.rr03_b15_oscillator_readout_v1.formal_check import main\nmain(sys.argv[3],sys.argv[4])\n",
+        "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/formal_corrected_pins.json",
+        "489cd0a83f99295cb148e451940b50212857aa2dee23eeed85e102a65f6a3f41",
+        "4cd47023e164bdc7ff900dc4b83eae90fb15dcfbaa37b3b1bad740f3d498269c",
+        "962b9b6624bfdb1faf4d8b25dc01b67b59bc9f1aa5476c64fed0e1524e7a2f29"
+      ],
+      "command_id": "CHECK_RR03_B15_PHASE_READOUT_FORMAL_V1",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 1,
+  "object_sha256": "c26aedd6e8b13b8928ea04cb2f8b5d845d9d7c219c98e4b7b60d73839045727c",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": "93f2a337a58e2dced6f481d803abed8e3a0f82754a4d67bc511adeaaf9bb80b1",
+  "prepublication_commit": "8e43c3fe107c87ea863d7cdac1cb49a76dce00c3",
+  "prepublication_tree": "a6a54631660cd18d90a13d1feb78e81f9a4f1b49",
+  "question": {
+    "protocol_evidence_id": "RR03_B15_CONTRACT_621f5ba5_QUALIFICATION_7a90b242",
+    "question_key": "FORMAL:RR03:B15:PHASE_READOUT:V1",
+    "statement": "Do the18 frozen real dual-rail, equilibrium, negative-linearization and conditional readout-error statements compile under allowed axioms without claiming finite-step/f32 convergence?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "AXIOM_ALLOWLIST.txt",
+      "Foundation",
+      "ci/lean_cache.py",
+      "experiments/lm_core/command_center/research_executor.py",
+      "experiments/lm_core/hypotheses/LMHYP-0043.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e28c86e5e70273f1354eac0459401ebd",
+      "experiments/lm_core/research_manifests/lmw2-e28c86e5e70273f1354eac0459401ebd.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/substrate_hybrid",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "researchctl"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e28c86e5e70273f1354eac0459401ebd",
+      "experiments/lm_core/substrate_hybrid/rr03_b15_oscillator_readout_v1/PhaseReadoutBridge.lean"
+    ]
+  },
+  "work_id": "lmw2-e28c86e5e70273f1354eac0459401ebd"
+}
