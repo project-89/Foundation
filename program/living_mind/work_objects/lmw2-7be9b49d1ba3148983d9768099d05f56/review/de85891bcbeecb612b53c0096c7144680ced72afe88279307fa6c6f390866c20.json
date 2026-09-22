@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "BIT_BOUND_RULER",
+      "description": "All 65 valid requests reconstructed from exact f32 phase bits, actual CSR couplings and clamps; 51 evolved512 errors and 48 one-step phase errors satisfy frozen bounds.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "FULL_PROTOCOL_AND_COST_CENSUS",
+      "description": "All 77 requests, 12 invalid guards, same-process recovery, nulls, operation counts and three actual child quiescence records independently checked.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SOURCE_AND_BUILD_CUSTODY",
+      "description": "18 source pins, 61 external pins, six Candidate inventory entries and actual 23 active crate compilation records match; raw streams preserved.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "GENERALITY_AND_LEARNED_STATE",
+      "description": "16 planted banks and repeated parser recovery are not 65 independent cases or retrieval of learned B14 checkpoints.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "REALIZATION_AND_COMPETITIVE_NULL",
+      "description": "Digital encoding/clamps/tan decoder and frozen K qualify only extracted driven phase readout; no native plasticity, full engine, KV advantage or physical realization.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "RR03_B15_PHASE_READER_QUALIFICATION_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260922T070223Z-codex-retention-builder-v1-4-a4898e53"
+  },
+  "object_sha256": "de85891bcbeecb612b53c0096c7144680ced72afe88279307fa6c6f390866c20",
+  "object_type": "review",
+  "prepublication_commit": "0721859fb60cc8a8e1765f2e8ae5e46d2b4a6893",
+  "prepublication_tree": "75ff612205170bad9277cfaf0a8470301fbb17f7",
+  "punches": [
+    {
+      "description": "No B14 learned-state queries ran; later full corpus remains separately registered after focused formal acceptance.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "punch_id": "LEARNED_CORPUS_UNTESTED",
+      "severity": "P1"
+    },
+    {
+      "description": "No universal f32 or platform guarantee, arbitrary initial-state/noise/K-drift guarantee or near-threshold exact-reference decision guarantee follows from 16 banks.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "punch_id": "FINITE_NUMERICAL_SCOPE",
+      "severity": "P1"
+    },
+    {
+      "description": "Unchanged Kuramoto step is load-bearing but coupling writes, clamps and decoder are digital; no native learning/CLR/EP/full-engine/hardware/transformer/milestone credit.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "punch_id": "DIGITAL_DRIVEN_PRIMITIVE",
+      "severity": "P1"
+    },
+    {
+      "description": "Frozen/severed ablations establish causal role in this circuit, not superiority over digital dot/KV; inherited KV advantage remains adverse evidence.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "punch_id": "NULLS_NOT_MEMORY_ADVANTAGE",
+      "severity": "P2"
+    },
+    {
+      "description": "This passing run does not dynamically test numerical-failure recovery or universal hostile-input safety; logical counts and cooperative RSS are not hardware containment.",
+      "evidence_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+      "punch_id": "BOUNDED_FAILURE_AND_COST_EVIDENCE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 10739,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7be9b49d1ba3148983d9768099d05f56/RR03_B15_QUALIFICATION_REVIEW_2026-09-22.md",
+    "sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "7684ea9a7104985d152c21abb0c23ddc1ce96e319de64f2cca2e2d8b1aadcf78",
+    "role": "software_reviewer",
+    "session_id": "20260922T070452Z-fresh-lm-core-software-referee-462f0c26"
+  },
+  "schema_version": 2,
+  "target_sha256": "73fb03c518ddd147f3b5c554295f7d5716ba8e039e03d1d707470c6b035e074b",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-7be9b49d1ba3148983d9768099d05f56",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "a743d946b5bd8dd6765c3223cace87c53d99ddbdc8fa4cca681caecd96321d51"
+}
