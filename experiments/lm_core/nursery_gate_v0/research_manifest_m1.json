@@ -21,7 +21,7 @@
     "command_id": "RUN_NURSERY_GATE_M1",
     "cwd": ".",
     "argv": [
-      "python3",
+      "experiments/lm_core/run_exact_python.sh",
       "experiments/lm_core/nursery_gate_v0/gate.py",
       "--seeds",
       "5",
