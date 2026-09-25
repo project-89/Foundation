@@ -1,0 +1,159 @@
+{
+ "label": "POST-HOC review comparisons",
+ "A1_quantisation": {
+  "T1": {
+   "repro_max_abs_diff_vs_frozen": 0.0,
+   "q8_minus_fp64": {
+    "a": 0.4206,
+    "b": 0.4198,
+    "d_a_minus_b": 0.0008,
+    "se_comb": 0.01,
+    "z": 0.08
+   },
+   "q6_minus_fp64": {
+    "a": 0.4154,
+    "b": 0.4198,
+    "d_a_minus_b": -0.0044,
+    "se_comb": 0.011,
+    "z": -0.4
+   },
+   "q4_minus_fp64": {
+    "a": 0.3924,
+    "b": 0.4198,
+    "d_a_minus_b": -0.0274,
+    "se_comb": 0.0199,
+    "z": -1.38
+   }
+  },
+  "T2": {
+   "repro_max_abs_diff_vs_frozen": 0.0,
+   "q8_minus_fp64": {
+    "a": 0.1294,
+    "b": 0.1296,
+    "d_a_minus_b": -0.0002,
+    "se_comb": 0.0226,
+    "z": -0.01
+   },
+   "q6_minus_fp64": {
+    "a": 0.1317,
+    "b": 0.1296,
+    "d_a_minus_b": 0.0022,
+    "se_comb": 0.0213,
+    "z": 0.1
+   },
+   "q4_minus_fp64": {
+    "a": 0.1183,
+    "b": 0.1296,
+    "d_a_minus_b": -0.0112,
+    "se_comb": 0.0259,
+    "z": -0.43
+   }
+  },
+  "T2c39": {
+   "repro_max_abs_diff_vs_frozen": 0.0,
+   "q8_minus_fp64": {
+    "a": 0.2819,
+    "b": 0.2811,
+    "d_a_minus_b": 0.0008,
+    "se_comb": 0.027,
+    "z": 0.03
+   },
+   "q6_minus_fp64": {
+    "a": 0.2784,
+    "b": 0.2811,
+    "d_a_minus_b": -0.0028,
+    "se_comb": 0.0294,
+    "z": -0.09
+   },
+   "q4_minus_fp64": {
+    "a": 0.29,
+    "b": 0.2811,
+    "d_a_minus_b": 0.0089,
+    "se_comb": 0.0311,
+    "z": 0.29
+   }
+  },
+  "T3": {
+   "repro_max_abs_diff_vs_frozen": 0.0,
+   "q8_minus_fp64": {
+    "a": 0.0001,
+    "b": -0.0002,
+    "d_a_minus_b": 0.0003,
+    "se_comb": 0.0402,
+    "z": 0.01
+   },
+   "q6_minus_fp64": {
+    "a": 0.0065,
+    "b": -0.0002,
+    "d_a_minus_b": 0.0067,
+    "se_comb": 0.0386,
+    "z": 0.17
+   },
+   "q4_minus_fp64": {
+    "a": -0.0089,
+    "b": -0.0002,
+    "d_a_minus_b": -0.0087,
+    "se_comb": 0.0426,
+    "z": -0.2
+   }
+  }
+ },
+ "A1_8bit_vs_F": {
+  "T1: A1@8bit (342 B) vs F_c57_auto": {
+   "a": 0.4206,
+   "b": 0.3844,
+   "d_a_minus_b": 0.0363,
+   "se_comb": 0.0303,
+   "z": 1.2
+  },
+  "T1: A1@8bit vs F_c57_fixed (audit's comparator)": {
+   "a": 0.4206,
+   "b": -0.0533,
+   "d_a_minus_b": 0.4739,
+   "se_comb": 0.0349,
+   "z": 13.58
+  },
+  "T3: A1@8bit (342 B) vs F_c57_auto": {
+   "a": 0.0001,
+   "b": 0.0068,
+   "d_a_minus_b": -0.0066,
+   "se_comb": 0.0414,
+   "z": -0.16
+  },
+  "T3: A1@8bit vs F_c57_fixed (audit's comparator)": {
+   "a": 0.0001,
+   "b": -0.177,
+   "d_a_minus_b": 0.1771,
+   "se_comb": 0.0444,
+   "z": 3.99
+  },
+  "T2: A1@8bit (156 B) vs F_c26_auto": {
+   "a": 0.1294,
+   "b": 0.0274,
+   "d_a_minus_b": 0.1019,
+   "se_comb": 0.0457,
+   "z": 2.23
+  },
+  "T2: A1@8bit vs F_c26_fixed (audit's comparator)": {
+   "a": 0.1294,
+   "b": -0.1991,
+   "d_a_minus_b": 0.3285,
+   "se_comb": 0.0364,
+   "z": 9.02
+  },
+  "T2c39: A1@8bit (342 B) vs F_c57_auto": {
+   "a": 0.2819,
+   "b": 0.0971,
+   "d_a_minus_b": 0.1849,
+   "se_comb": 0.0587,
+   "z": 3.15
+  },
+  "T2c39: A1@8bit vs F_c57_fixed (audit's comparator)": {
+   "a": 0.2819,
+   "b": -0.1108,
+   "d_a_minus_b": 0.3927,
+   "se_comb": 0.0545,
+   "z": 7.21
+  }
+ }
+}

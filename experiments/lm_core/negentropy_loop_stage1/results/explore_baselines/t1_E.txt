@@ -1,0 +1,45 @@
+E_reservoir_pos T1 seed0 cfg={} n_params=800 mem=7504 wall=11.0s
+  val info: [(1000, 0.1629, 0.0423), (3000, 0.2747, 0.0456)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=1185225 W_param=0.00 W_clamp=1178455 dU=-1030.3 closure=+5740.27 rel=2.35e-03 chains=16
+E_reservoir_pos T1 seed0 cfg={'g_in': 1.5} n_params=800 mem=7504 wall=10.5s
+  val info: [(3000, 0.2544, 0.0446)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=460873 W_param=0.00 W_clamp=458204 dU=-523.1 closure=+2146.18 rel=2.25e-03 chains=16
+E_reservoir_pos T1 seed0 cfg={'g_in': 4.0, 'g_rec': 1.5} n_params=800 mem=7504 wall=10.6s
+  val info: [(3000, 0.2651, 0.0446)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=1648230 W_param=0.00 W_clamp=1638658 dU=-1438.1 closure=+8134.83 rel=2.39e-03 chains=16
+E_reservoir_pos T1 seed0 cfg={'g_rec': 0.5} n_params=800 mem=7504 wall=11.3s
+  val info: [(3000, 0.3015, 0.0463)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=1185628 W_param=0.00 W_clamp=1178954 dU=-939.1 closure=+5734.29 rel=2.37e-03 chains=16
+E_reservoir_pos T1 seed0 cfg={'include_input': True} n_params=1376 mem=12112 wall=10.3s
+  val info: [(3000, 0.3007, 0.0536)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=1185225 W_param=0.00 W_clamp=1178455 dU=-1030.3 closure=+5740.27 rel=2.35e-03 chains=16
+E_reservoir_pos T1 seed0 cfg={'n_hid': 24} n_params=1568 mem=15904 wall=14.6s
+  val info: [(3000, 0.2108, 0.0525)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=2057684 W_param=0.00 W_clamp=2045643 dU=-2087.2 closure=+9954.11 rel=2.32e-03 chains=16
+E_reservoir_pos T1 seed0 cfg={'lr': 0.03} n_params=800 mem=7504 wall=10.4s
+  val info: [(3000, 0.0376, 0.0648)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=1185225 W_param=0.00 W_clamp=1178455 dU=-1030.3 closure=+5740.27 rel=2.35e-03 chains=16
+E_reservoir_signed T1 seed0 cfg={} n_params=800 mem=7504 wall=11.4s
+  val info: [(1000, 0.2738, 0.0434), (3000, 0.3214, 0.0505)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=929635 W_param=0.00 W_clamp=924806 dU=-565.1 closure=+4264.39 rel=2.30e-03 chains=16
+E_reservoir_signed T1 seed0 cfg={'g_in': 1.5} n_params=800 mem=7504 wall=10.9s
+  val info: [(3000, 0.3422, 0.0493)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=344988 W_param=0.00 W_clamp=343232 dU=-205.3 closure=+1550.81 rel=2.25e-03 chains=16
+E_reservoir_signed T1 seed0 cfg={'g_in': 4.0, 'g_rec': 1.5} n_params=800 mem=7504 wall=10.8s
+  val info: [(3000, 0.313, 0.0504)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=1309381 W_param=0.00 W_clamp=1302653 dU=-778.3 closure=+5949.18 rel=2.28e-03 chains=16
+E_reservoir_signed T1 seed0 cfg={'g_rec': 0.5} n_params=800 mem=7504 wall=10.4s
+  val info: [(3000, 0.3335, 0.0506)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=949626 W_param=0.00 W_clamp=944682 dU=-558.4 closure=+4385.11 rel=2.31e-03 chains=16
+E_reservoir_signed T1 seed0 cfg={'include_input': True} n_params=1376 mem=12112 wall=10.6s
+  val info: [(3000, 0.3072, 0.0543)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=929635 W_param=0.00 W_clamp=924806 dU=-565.1 closure=+4264.39 rel=2.30e-03 chains=16
+E_reservoir_signed T1 seed0 cfg={'n_hid': 24} n_params=1568 mem=15904 wall=15.0s
+  val info: [(3000, 0.2813, 0.0581)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=1712678 W_param=0.00 W_clamp=1703623 dU=-1027.4 closure=+8027.60 rel=2.35e-03 chains=16
+E_reservoir_signed T1 seed0 cfg={'lr': 0.03} n_params=800 mem=7504 wall=10.8s
+  val info: [(3000, 0.0891, 0.0686)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=929635 W_param=0.00 W_clamp=924806 dU=-565.1 closure=+4264.39 rel=2.30e-03 chains=16
+E_reservoir_signed T1 seed0 cfg={'coupling': 'complex'} n_params=800 mem=8608 wall=10.2s
+  val info: [(3000, 0.3586, 0.0497)]   val Bayes 0.5618 +/- 0.0417
+  ledger: Q=1030930 W_param=0.00 W_clamp=1025734 dU=-693.1 closure=+4502.31 rel=2.19e-03 chains=16

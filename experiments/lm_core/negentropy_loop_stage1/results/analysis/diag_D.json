@@ -1,0 +1,7000 @@
+{
+ "label": "EXPLORATORY/POST-HOC (not preregistered; diagnostics only)",
+ "group": "D",
+ "workers": 4,
+ "wall_s": 9.17427279194817,
+ "rows": [
+  {
+   "variant": "D_sel_repro",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.5320966362172861,
+    "se": 0.02584357805953377,
+    "circ_err": 0.4836342074904014,
+    "per_coord": [
+     0.2693341366637511,
+     0.7948591357708217
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.36882128317944274,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3964943331666291,
+   "predict_s": 0.0006697499193251133,
+   "train_s_per_sample": 0.0001321647777222097,
+   "wall_s": 0.4013473750092089,
+   "cpu_s": 0.4004540000000001
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.5624511266356523,
+    "se": 0.025718844813345767,
+    "circ_err": 0.47138784130341455,
+    "per_coord": [
+     0.2860153727179878,
+     0.8388868805533173
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.38986141263026713,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4071116659324616,
+   "predict_s": 0.0006500841118395329,
+   "train_s_per_sample": 0.00013570388864415388,
+   "wall_s": 0.41167687508277595,
+   "cpu_s": 0.409756
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.563838100318824,
+    "se": 0.025789237122709564,
+    "circ_err": 0.46499330300383124,
+    "per_coord": [
+     0.2803560069902391,
+     0.8473201936474082
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.39082278952826843,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4190229580271989,
+   "predict_s": 0.0006205420941114426,
+   "train_s_per_sample": 0.00013967431934239964,
+   "wall_s": 0.42397825000807643,
+   "cpu_s": 0.421323
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.4790617863687831,
+   "val": {
+    "bits": 0.4790617863687831,
+    "se": 0.04005085544767891,
+    "circ_err": 0.5011323914477036,
+    "per_coord": [
+     0.22061120976404847,
+     0.7375123629735181
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "train_s": 0.4213685418944806,
+   "predict_s": 0.0004325420595705509,
+   "train_s_per_sample": 0.00014045618063149353,
+   "wall_s": 0.42592083290219307,
+   "cpu_s": 0.42257599999999995
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.4572299451280702,
+    "se": 0.0289371215943002,
+    "circ_err": 0.48347591786089433,
+    "per_coord": [
+     0.21509126057251804,
+     0.6993686296836222
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.31692764733310036,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4270818750374019,
+   "predict_s": 0.0014870420563966036,
+   "train_s_per_sample": 0.0001423606250124673,
+   "wall_s": 0.429258415941149,
+   "cpu_s": 0.429121
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.4968454046399186,
+    "se": 0.025874124485997126,
+    "circ_err": 0.47767992568865975,
+    "per_coord": [
+     0.24379123156656837,
+     0.749899577713269
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.34438699140032475,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4283437500707805,
+   "predict_s": 0.0014116659294813871,
+   "train_s_per_sample": 0.00014278125002359352,
+   "wall_s": 0.43042475008405745,
+   "cpu_s": 0.43029799999999996
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.3833788418958191,
+   "val": {
+    "bits": 0.3833788418958191,
+    "se": 0.03605537974608359,
+    "circ_err": 0.5342596015274756,
+    "per_coord": [
+     0.18957226712935576,
+     0.5771854166622827
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "train_s": 0.4525213341694325,
+   "predict_s": 0.0009206249378621578,
+   "train_s_per_sample": 0.00015084044472314417,
+   "wall_s": 0.454047666862607,
+   "cpu_s": 0.4447200000000001
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.439252434638381,
+    "se": 0.026347880486679905,
+    "circ_err": 0.5029661050685983,
+    "per_coord": [
+     0.1826434684387113,
+     0.6958614008380515
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3044665866236854,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4402292079757899,
+   "predict_s": 0.0013994581531733274,
+   "train_s_per_sample": 0.0001467430693252633,
+   "wall_s": 0.4422537498176098,
+   "cpu_s": 0.442195
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.5619005200933546,
+    "se": 0.025968875516276763,
+    "circ_err": 0.4739661736465185,
+    "per_coord": [
+     0.28643740708619,
+     0.8373636331005192
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3894797612578756,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4181807078421116,
+   "predict_s": 0.0007307091727852821,
+   "train_s_per_sample": 0.00013939356928070387,
+   "wall_s": 0.4195205420255661,
+   "cpu_s": 0.37100599999999995
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.5375700341578473,
+    "se": 0.02610252486796274,
+    "circ_err": 0.4883235404361694,
+    "per_coord": [
+     0.27387645783144904,
+     0.8012636104842449
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.37261515353002533,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.42638912494294345,
+   "predict_s": 0.0006854168605059385,
+   "train_s_per_sample": 0.0001421297083143145,
+   "wall_s": 0.42769095790572464,
+   "cpu_s": 0.3726639999999999
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.46788593276373064,
+   "val": {
+    "bits": 0.46788593276373064,
+    "se": 0.04138989530968047,
+    "circ_err": 0.5062158021243156,
+    "per_coord": [
+     0.21212043757719642,
+     0.7236514279502653
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "train_s": 0.45388345909304917,
+   "predict_s": 0.00040562497451901436,
+   "train_s_per_sample": 0.00015129448636434973,
+   "wall_s": 0.4547882089391351,
+   "cpu_s": 0.40827599999999986
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.5540503431447074,
+    "se": 0.026611792791102106,
+    "circ_err": 0.4769741656943285,
+    "per_coord": [
+     0.27565203835343915,
+     0.8324486479359762
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3840384332390241,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4516751249320805,
+   "predict_s": 0.0006907919887453318,
+   "train_s_per_sample": 0.00015055837497736016,
+   "wall_s": 0.45296008395962417,
+   "cpu_s": 0.4072859999999998
+  },
+  {
+   "variant": "D_parity",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.4596649349833757,
+    "se": 0.026050102475811198,
+    "circ_err": 0.49618896455859557,
+    "per_coord": [
+     0.18688574740038832,
+     0.7324441225663629
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3186154536859974,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.38712491700425744,
+   "predict_s": 0.0014325000811368227,
+   "train_s_per_sample": 0.00012904163900141915,
+   "wall_s": 0.3891863748431206,
+   "cpu_s": 0.38918699999999995
+  },
+  {
+   "variant": "D_parity",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.3872813315296986,
+   "val": {
+    "bits": 0.3872813315296986,
+    "se": 0.03619340068521248,
+    "circ_err": 0.5291639924732414,
+    "per_coord": [
+     0.18432932343648162,
+     0.5902333396229159
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "train_s": 0.4170952080748975,
+   "predict_s": 0.0009750421158969402,
+   "train_s_per_sample": 0.00013903173602496585,
+   "wall_s": 0.4186633750796318,
+   "cpu_s": 0.418455
+  },
+  {
+   "variant": "D_parity",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.4675716688395522,
+    "se": 0.02897067443466465,
+    "circ_err": 0.48294709222687526,
+    "per_coord": [
+     0.22112788190988283,
+     0.7140154557692213
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.32409598396584405,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.45373033406212926,
+   "predict_s": 0.0016534167807549238,
+   "train_s_per_sample": 0.00015124344468737643,
+   "wall_s": 0.45610824995674193,
+   "cpu_s": 0.455889
+  },
+  {
+   "variant": "D_parity",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.49889183013873806,
+    "se": 0.026644939558472,
+    "circ_err": 0.48013332871716274,
+    "per_coord": [
+     0.2417875628441378,
+     0.7559960974333386
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3458054654650574,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.43771637487225235,
+   "predict_s": 0.001559500116854906,
+   "train_s_per_sample": 0.00014590545829075077,
+   "wall_s": 0.43996162503026426,
+   "cpu_s": 0.439662
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.33830718529217646,
+   "val": {
+    "bits": 0.33830718529217646,
+    "se": 0.03789225889777643,
+    "circ_err": 0.5388607491258859,
+    "per_coord": [
+     0.10896324259253429,
+     0.5676511279918186
+    ]
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "train_s": 0.38368970900774,
+   "predict_s": 0.000887374859303236,
+   "train_s_per_sample": 0.00012789656966924668,
+   "wall_s": 0.3851248749997467,
+   "cpu_s": 0.38512599999999986
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.4382436308671527,
+    "se": 0.024151784970088956,
+    "circ_err": 0.49818285446245036,
+    "per_coord": [
+     0.2450691697507113,
+     0.6314180919835938
+    ]
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3037673371339203,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4502287080977112,
+   "predict_s": 0.0015043339226394892,
+   "train_s_per_sample": 0.0001500762360325704,
+   "wall_s": 0.45241370890289545,
+   "cpu_s": 0.45126600000000017
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.4240724065738677,
+    "se": 0.023523967412001478,
+    "circ_err": 0.5124478991211392,
+    "per_coord": [
+     0.20968439106285386,
+     0.6384604220848819
+    ]
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.2939445929699472,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.43097033305093646,
+   "predict_s": 0.0015165000222623348,
+   "train_s_per_sample": 0.0001436567776836455,
+   "wall_s": 0.43320666695944965,
+   "cpu_s": 0.431481
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.342757378947692,
+    "se": 0.023625972056848365,
+    "circ_err": 0.535763573520232,
+    "per_coord": [
+     0.13373370120006398,
+     0.55178105669532
+    ]
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.23758131083370945,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4376424590591341,
+   "predict_s": 0.001498374855145812,
+   "train_s_per_sample": 0.00014588081968637805,
+   "wall_s": 0.439806415932253,
+   "cpu_s": 0.4375579999999999
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.08116607317547955,
+   "val": {
+    "bits": 0.08116607317547955,
+    "se": 0.022611886462039665,
+    "circ_err": 0.7299357609724747,
+    "per_coord": [
+     -0.03573559159367511,
+     0.19806773794463423
+    ]
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "train_s": 0.43688758299686015,
+   "predict_s": 0.0008500420954078436,
+   "train_s_per_sample": 0.0001456291943322867,
+   "wall_s": 0.43831074982881546,
+   "cpu_s": 0.4329040000000002
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.15677527498822533,
+    "se": 0.01645191212146648,
+    "circ_err": 0.6594599165342135,
+    "per_coord": [
+     -0.02996325855311931,
+     0.34351380852956986
+    ]
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.10866833983959849,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3666981670539826,
+   "predict_s": 0.0014667089562863111,
+   "train_s_per_sample": 0.00012223272235132755,
+   "wall_s": 0.3687700410373509,
+   "cpu_s": 0.36869700000000005
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.15815440645917372,
+    "se": 0.023875139343525222,
+    "circ_err": 0.7339825565480869,
+    "per_coord": [
+     0.13319354036598316,
+     0.18311527255236454
+    ]
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.10962428093030786,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.43423924990929663,
+   "predict_s": 0.0014674169942736626,
+   "train_s_per_sample": 0.0001447464166364322,
+   "wall_s": 0.43637900007888675,
+   "cpu_s": 0.43633900000000025
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.1735593617191819,
+    "se": 0.014806920204380864,
+    "circ_err": 0.7284879314209411,
+    "per_coord": [
+     0.138268914534308,
+     0.20884980890405552
+    ]
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.12030218223543464,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4310700830537826,
+   "predict_s": 0.001328874845057726,
+   "train_s_per_sample": 0.0001436900276845942,
+   "wall_s": 0.4330222918651998,
+   "cpu_s": 0.433017
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.4168711382057794,
+   "val": {
+    "bits": 0.4168711382057794,
+    "se": 0.03701583267245309,
+    "circ_err": 0.5191859038851171,
+    "per_coord": [
+     0.21352876205875848,
+     0.6202135143528004
+    ]
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "train_s": 0.3471737909130752,
+   "predict_s": 0.00043966597877442837,
+   "train_s_per_sample": 0.00011572459697102507,
+   "wall_s": 0.3481569169089198,
+   "cpu_s": 0.348036
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.5084438143830114,
+    "se": 0.024351218196140324,
+    "circ_err": 0.48864178896701804,
+    "per_coord": [
+     0.27540608709403736,
+     0.7414815416719854
+    ]
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.35242639641272855,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3045278340578079,
+   "predict_s": 0.000595207791775465,
+   "train_s_per_sample": 0.0001015092780192693,
+   "wall_s": 0.305695042014122,
+   "cpu_s": 0.305647
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.49942317454572804,
+    "se": 0.024497927518957782,
+    "circ_err": 0.48941104457523654,
+    "per_coord": [
+     0.26819323741410345,
+     0.730653111677353
+    ]
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3461737653426688,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3453561251517385,
+   "predict_s": 0.0007709581404924393,
+   "train_s_per_sample": 0.00011511870838391284,
+   "wall_s": 0.3467595411930233,
+   "cpu_s": 0.34655099999999983
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.4892135243010235,
+    "se": 0.024116737351751683,
+    "circ_err": 0.4897781674678561,
+    "per_coord": [
+     0.2700756174626734,
+     0.7083514311393735
+    ]
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3390969750610487,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.34834529203362763,
+   "predict_s": 0.0007260830607265234,
+   "train_s_per_sample": 0.00011611509734454254,
+   "wall_s": 0.34973450005054474,
+   "cpu_s": 0.34962399999999993
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.6473492017635054,
+    "se": 0.028608315603219813,
+    "circ_err": 0.6224970482376332,
+    "per_coord": [
+     0.6682729516743231,
+     0.6264254518526874
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.4392089213630005,
+     "se": 0.0208280209585883,
+     "circ_err": 0.5020542031146819,
+     "per_coord": [
+      0.22209361554684273,
+      0.6563242271791582
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.4939293904779984,
+     "se": 0.06547902643791384,
+     "circ_err": 1.5826684720596864,
+     "per_coord": [
+      -1.8708208113574214,
+      -1.1170379695985755
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5224717250128252,
+     "se": 0.0257536585527794,
+     "circ_err": 0.5588084455364669,
+     "per_coord": [
+      0.58003207657875,
+      0.4649113734469002
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.6473492017635054,
+     "se": 0.028608315603219813,
+     "circ_err": 0.6224970482376332,
+     "per_coord": [
+      0.6682729516743231,
+      0.6264254518526874
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.44870827404010494,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3682085401378572,
+   "predict_s": 0.002347959205508232,
+   "train_s_per_sample": 0.0001227361800459524,
+   "wall_s": 0.3773751249536872,
+   "cpu_s": 0.37727699999999986
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.015966546076056104,
+   "val": {
+    "A_after_A": {
+     "bits": 0.3865966804956369,
+     "se": 0.02922092658180585,
+     "circ_err": 0.5216735192273798,
+     "per_coord": [
+      0.203186615367945,
+      0.5700067456233286
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.6477419108141653,
+     "se": 0.09270198747044918,
+     "circ_err": 1.5697400340718157,
+     "per_coord": [
+      -1.8107766994585142,
+      -1.4847071221698167
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5815594515880153,
+     "se": 0.03716396043711298,
+     "circ_err": 0.5844527324656014,
+     "per_coord": [
+      0.7231745015336838,
+      0.43994440164234544
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.6157195944262888,
+     "se": 0.04209849840564545,
+     "circ_err": 0.5945587011485106,
+     "per_coord": [
+      0.6526641009562347,
+      0.5787750878963431
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.3865966804956369,
+     "se": 0.02922092658180585,
+     "circ_err": 0.5216735192273798,
+     "per_coord": [
+      0.203186615367945,
+      0.5700067456233286
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.6477419108141653,
+     "se": 0.09270198747044918,
+     "circ_err": 1.5697400340718157,
+     "per_coord": [
+      -1.8107766994585142,
+      -1.4847071221698167
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5815594515880153,
+     "se": 0.03716396043711298,
+     "circ_err": 0.5844527324656014,
+     "per_coord": [
+      0.7231745015336838,
+      0.43994440164234544
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.6157195944262888,
+     "se": 0.04209849840564545,
+     "circ_err": 0.5945587011485106,
+     "per_coord": [
+      0.6526641009562347,
+      0.5787750878963431
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "train_s": 0.4200728752184659,
+   "predict_s": 0.0017375829629600048,
+   "train_s_per_sample": 0.00014002429173948865,
+   "wall_s": 0.42944245785474777,
+   "cpu_s": 0.4288979999999998
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.6359188994672254,
+    "se": 0.02975868157351184,
+    "circ_err": 0.6125440306469896,
+    "per_coord": [
+     0.6675580271221109,
+     0.6042797718123394
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.43554161761710114,
+     "se": 0.02273678215029275,
+     "circ_err": 0.4977277198350958,
+     "per_coord": [
+      0.21898904762383703,
+      0.6520941876103659
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.4622038570596552,
+     "se": 0.06956959824002124,
+     "circ_err": 1.4727412213331876,
+     "per_coord": [
+      -1.719294695379271,
+      -1.2051130187400392
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5196688568024648,
+     "se": 0.027606704187118438,
+     "circ_err": 0.5550305580627263,
+     "per_coord": [
+      0.5392216269565413,
+      0.5001160866483878
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.6359188994672254,
+     "se": 0.02975868157351184,
+     "circ_err": 0.6125440306469896,
+     "per_coord": [
+      0.6675580271221109,
+      0.6042797718123394
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.44078539223049057,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.39631291618570685,
+   "predict_s": 0.002776707988232374,
+   "train_s_per_sample": 0.00013210430539523562,
+   "wall_s": 0.4067436659242958,
+   "cpu_s": 0.4058220000000001
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.61384412065979,
+    "se": 0.03013118315130175,
+    "circ_err": 0.6316941006965858,
+    "per_coord": [
+     0.6320136594686837,
+     0.5956745818508961
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.4271656695581446,
+     "se": 0.02183641691980653,
+     "circ_err": 0.5041694575973019,
+     "per_coord": [
+      0.2397989959605047,
+      0.6145323431557848
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.2813446169995246,
+     "se": 0.06290795258911529,
+     "circ_err": 1.456507495181116,
+     "per_coord": [
+      -1.4878876499608846,
+      -1.074801584038166
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.4886014272059726,
+     "se": 0.024504786354289175,
+     "circ_err": 0.5631825069208993,
+     "per_coord": [
+      0.5365758172517032,
+      0.4406270371602422
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.61384412065979,
+     "se": 0.03013118315130175,
+     "circ_err": 0.6316941006965858,
+     "per_coord": [
+      0.6320136594686837,
+      0.5956745818508961
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.4254843215386323,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4129590839147568,
+   "predict_s": 0.0027671251446008682,
+   "train_s_per_sample": 0.00013765302797158558,
+   "wall_s": 0.42384575004689395,
+   "cpu_s": 0.42376000000000014
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.12387376335595723,
+   "val": {
+    "A_after_A": {
+     "bits": 0.12125338631504519,
+     "se": 0.029219675576591386,
+     "circ_err": 0.6457007764818442,
+     "per_coord": [
+      0.0026241231274470667,
+      0.23988264950264343
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.2576898345892085,
+     "se": 0.07600968040587548,
+     "circ_err": 1.5587875451091653,
+     "per_coord": [
+      -1.3949675137760285,
+      -1.1204121554023891
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.26488556315139095,
+     "se": 0.03821010807356192,
+     "circ_err": 0.6762319187930715,
+     "per_coord": [
+      0.29459019992175156,
+      0.2351809263810302
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3760558316989435,
+     "se": 0.03444448908055015,
+     "circ_err": 0.7384606711054595,
+     "per_coord": [
+      0.4066186535917843,
+      0.3454930098061028
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.12125338631504519,
+     "se": 0.029219675576591386,
+     "circ_err": 0.6457007764818442,
+     "per_coord": [
+      0.0026241231274470667,
+      0.23988264950264343
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.2576898345892085,
+     "se": 0.07600968040587548,
+     "circ_err": 1.5587875451091653,
+     "per_coord": [
+      -1.3949675137760285,
+      -1.1204121554023891
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.26488556315139095,
+     "se": 0.03821010807356192,
+     "circ_err": 0.6762319187930715,
+     "per_coord": [
+      0.29459019992175156,
+      0.2351809263810302
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3760558316989435,
+     "se": 0.03444448908055015,
+     "circ_err": 0.7384606711054595,
+     "per_coord": [
+      0.4066186535917843,
+      0.3454930098061028
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "train_s": 0.4181192924734205,
+   "predict_s": 0.0030545410700142384,
+   "train_s_per_sample": 0.00013937309749114017,
+   "wall_s": 0.4226484999526292,
+   "cpu_s": 0.4226190000000001
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.3675288721723546,
+    "se": 0.024862417001227332,
+    "circ_err": 0.762414511023026,
+    "per_coord": [
+     0.3891907932935146,
+     0.34586695105119486
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.2122206279871902,
+     "se": 0.021505914979769468,
+     "circ_err": 0.6046448346978012,
+     "per_coord": [
+      0.10871311649393976,
+      0.31572813948044065
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.0375465986728645,
+     "se": 0.05168967652750072,
+     "circ_err": 1.4109316552947229,
+     "per_coord": [
+      -1.1895818720222375,
+      -0.8855113253234934
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.2777153131485946,
+     "se": 0.02447445008867306,
+     "circ_err": 0.6640121915851461,
+     "per_coord": [
+      0.31723317627986314,
+      0.23819745001732598
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3675288721723546,
+     "se": 0.024862417001227332,
+     "circ_err": 0.762414511023026,
+     "per_coord": [
+      0.3891907932935146,
+      0.34586695105119486
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.25475160152064413,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4521610427182168,
+   "predict_s": 0.006123124156147242,
+   "train_s_per_sample": 0.00015072034757273892,
+   "wall_s": 0.4603834168519825,
+   "cpu_s": 0.4556549999999997
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.37194955247405787,
+    "se": 0.02852961970260712,
+    "circ_err": 0.7985188450344971,
+    "per_coord": [
+     0.37597091556567086,
+     0.3679281893824452
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.19221108172331977,
+     "se": 0.015814897741778848,
+     "circ_err": 0.5982241771336609,
+     "per_coord": [
+      0.11002328526680971,
+      0.27439887817982944
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.191864423334685,
+     "se": 0.051051905392279225,
+     "circ_err": 1.5209648527542576,
+     "per_coord": [
+      -1.4852790345877993,
+      -0.8984498120815709
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.27502989469078015,
+     "se": 0.024166050024094922,
+     "circ_err": 0.6871282836982524,
+     "per_coord": [
+      0.39245005586757614,
+      0.15760973351398383
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.37194955247405787,
+     "se": 0.02852961970260712,
+     "circ_err": 0.7985188450344971,
+     "per_coord": [
+      0.37597091556567086,
+      0.3679281893824452
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.2578157836079266,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.44988945918157697,
+   "predict_s": 0.006002373993396759,
+   "train_s_per_sample": 0.00014996315306052565,
+   "wall_s": 0.4579945830628276,
+   "cpu_s": 0.45533999999999963
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.31945918020677166,
+    "se": 0.029602504839258057,
+    "circ_err": 0.8088040025570421,
+    "per_coord": [
+     0.3789335575694348,
+     0.25998480284410924
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.15575714603914287,
+     "se": 0.019920401503887283,
+     "circ_err": 0.6497487505592684,
+     "per_coord": [
+      0.04698298403064858,
+      0.26453130804763725
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.3862578631975444,
+     "se": 0.051109936878901,
+     "circ_err": 1.6906648187011455,
+     "per_coord": [
+      -1.7868526700947427,
+      -0.9856630563003468
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.2494222900600126,
+     "se": 0.02403913843836489,
+     "circ_err": 0.674839675185039,
+     "per_coord": [
+      0.27101203495642223,
+      0.2278325451636035
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.31945918020677166,
+     "se": 0.029602504839258057,
+     "circ_err": 0.8088040025570421,
+     "per_coord": [
+      0.3789335575694348,
+      0.25998480284410924
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.22143223006431526,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4560191249474883,
+   "predict_s": 0.00602491688914597,
+   "train_s_per_sample": 0.0001520063749824961,
+   "wall_s": 0.46423670812509954,
+   "cpu_s": 0.46393200000000023
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.005392985625333913,
+   "val": {
+    "A_after_A": {
+     "bits": 0.3928274786741203,
+     "se": 0.029609911730990014,
+     "circ_err": 0.5225152004122916,
+     "per_coord": [
+      0.19941455233958116,
+      0.5862404050086593
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.5853449878115604,
+     "se": 0.09440013590657205,
+     "circ_err": 1.5292024115197977,
+     "per_coord": [
+      -1.6688487256953035,
+      -1.5018412499278146
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5763533256679015,
+     "se": 0.04219569410705607,
+     "circ_err": 0.5885094945640015,
+     "per_coord": [
+      0.7084553350577782,
+      0.44425131627802444
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.5945922409682028,
+     "se": 0.0460937922593568,
+     "circ_err": 0.5992114165861596,
+     "per_coord": [
+      0.6277821252247155,
+      0.56140235671169
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.3928274786741203,
+     "se": 0.029609911730990014,
+     "circ_err": 0.5225152004122916,
+     "per_coord": [
+      0.19941455233958116,
+      0.5862404050086593
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.5853449878115604,
+     "se": 0.09440013590657205,
+     "circ_err": 1.5292024115197977,
+     "per_coord": [
+      -1.6688487256953035,
+      -1.5018412499278146
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5763533256679015,
+     "se": 0.04219569410705607,
+     "circ_err": 0.5885094945640015,
+     "per_coord": [
+      0.7084553350577782,
+      0.44425131627802444
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.5945922409682028,
+     "se": 0.0460937922593568,
+     "circ_err": 0.5992114165861596,
+     "per_coord": [
+      0.6277821252247155,
+      0.56140235671169
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "train_s": 0.3790707087609917,
+   "predict_s": 0.0017299181781709194,
+   "train_s_per_sample": 0.00012635690292033057,
+   "wall_s": 0.38239687494933605,
+   "cpu_s": 0.3803930000000002
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.6430525038136673,
+    "se": 0.029756107481854203,
+    "circ_err": 0.6328318078224356,
+    "per_coord": [
+     0.667442605524559,
+     0.6186624021027747
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.45247970685437866,
+     "se": 0.0215754265123559,
+     "circ_err": 0.4935048941689799,
+     "per_coord": [
+      0.2277355875242967,
+      0.6772238261844604
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.4186468722795682,
+     "se": 0.06583937969827576,
+     "circ_err": 1.525810142602836,
+     "per_coord": [
+      -1.747151568198568,
+      -1.090142176360567
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5324484969505975,
+     "se": 0.027860188521860733,
+     "circ_err": 0.5551262121901555,
+     "per_coord": [
+      0.5831328069099245,
+      0.4817641869912707
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.6430525038136673,
+     "se": 0.029756107481854203,
+     "circ_err": 0.6328318078224356,
+     "per_coord": [
+      0.667442605524559,
+      0.6186624021027747
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.44573002997045696,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.36167324986308813,
+   "predict_s": 0.002649333095178008,
+   "train_s_per_sample": 0.00012055774995436271,
+   "wall_s": 0.36626733280718327,
+   "cpu_s": 0.36536000000000035
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.62462786542822,
+    "se": 0.031699399985510045,
+    "circ_err": 0.6326860077229608,
+    "per_coord": [
+     0.6532182998261099,
+     0.5960374310303306
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.4354979802710621,
+     "se": 0.02336659970369826,
+     "circ_err": 0.5005283254341588,
+     "per_coord": [
+      0.21817577991748338,
+      0.6528201806246408
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.4081929518838732,
+     "se": 0.0713048278200372,
+     "circ_err": 1.4307057444348263,
+     "per_coord": [
+      -1.618432481676129,
+      -1.1979534220916157
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5353626366307755,
+     "se": 0.028186850780515416,
+     "circ_err": 0.5484765943207581,
+     "per_coord": [
+      0.5491040838691361,
+      0.5216211893924151
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.62462786542822,
+     "se": 0.031699399985510045,
+     "circ_err": 0.6326860077229608,
+     "per_coord": [
+      0.6532182998261099,
+      0.5960374310303306
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.4329590438207476,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.36718266690149903,
+   "predict_s": 0.002342541702091694,
+   "train_s_per_sample": 0.00012239422230049968,
+   "wall_s": 0.3713287920691073,
+   "cpu_s": 0.36939699999999975
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.6231610362148261,
+    "se": 0.03245657195119001,
+    "circ_err": 0.6238857937580061,
+    "per_coord": [
+     0.6457712634576397,
+     0.6005508089720117
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.4366081881321307,
+     "se": 0.02176423814446399,
+     "circ_err": 0.5028614383652977,
+     "per_coord": [
+      0.24785756023000288,
+      0.6253588160342585
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.312616898384933,
+     "se": 0.06469637536639761,
+     "circ_err": 1.4644421214595287,
+     "per_coord": [
+      -1.4718236609006303,
+      -1.1534101358692348
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5210664462868243,
+     "se": 0.025032087090263447,
+     "circ_err": 0.556236232334266,
+     "per_coord": [
+      0.5615914465068339,
+      0.4805414460668149
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.6231610362148261,
+     "se": 0.03245657195119001,
+     "circ_err": 0.6238857937580061,
+     "per_coord": [
+      0.6457712634576397,
+      0.6005508089720117
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.4319423152871207,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3639074587263167,
+   "predict_s": 0.0027522100135684013,
+   "train_s_per_sample": 0.00012130248624210557,
+   "wall_s": 0.3687134168576449,
+   "cpu_s": 0.3686069999999999
+  },
+  {
+   "variant": "D_parity",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.09483749168674821,
+   "val": {
+    "A_after_A": {
+     "bits": 0.11696513146639305,
+     "se": 0.0297656380071218,
+     "circ_err": 0.6360532577297511,
+     "per_coord": [
+      0.00015141174872456662,
+      0.23377885118406155
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.1611886050002773,
+     "se": 0.07244107607316799,
+     "circ_err": 1.5155607028045033,
+     "per_coord": [
+      -1.2534353915927672,
+      -1.0689418184077881
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.28990988978526017,
+     "se": 0.038574560512471254,
+     "circ_err": 0.6579103246135553,
+     "per_coord": [
+      0.3094909543485061,
+      0.2703288252220143
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3749636170016313,
+     "se": 0.03812986345945011,
+     "circ_err": 0.7284400730495822,
+     "per_coord": [
+      0.40412252208260935,
+      0.3458047119206532
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.11696513146639305,
+     "se": 0.0297656380071218,
+     "circ_err": 0.6360532577297511,
+     "per_coord": [
+      0.00015141174872456662,
+      0.23377885118406155
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.1611886050002773,
+     "se": 0.07244107607316799,
+     "circ_err": 1.5155607028045033,
+     "per_coord": [
+      -1.2534353915927672,
+      -1.0689418184077881
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.28990988978526017,
+     "se": 0.038574560512471254,
+     "circ_err": 0.6579103246135553,
+     "per_coord": [
+      0.3094909543485061,
+      0.2703288252220143
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3749636170016313,
+     "se": 0.03812986345945011,
+     "circ_err": 0.7284400730495822,
+     "per_coord": [
+      0.40412252208260935,
+      0.3458047119206532
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "train_s": 0.3934755837544799,
+   "predict_s": 0.002997124334797263,
+   "train_s_per_sample": 0.00013115852791815996,
+   "wall_s": 0.39791433420032263,
+   "cpu_s": 0.39791500000000024
+  },
+  {
+   "variant": "D_parity",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.38721945858016976,
+    "se": 0.025889349790246704,
+    "circ_err": 0.7517412002699168,
+    "per_coord": [
+     0.4073698654190239,
+     0.3670690517413153
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.22497050079371714,
+     "se": 0.021279432241081354,
+     "circ_err": 0.597860762215517,
+     "per_coord": [
+      0.10511145338078268,
+      0.3448295482066516
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9189613332119146,
+     "se": 0.05034123702283658,
+     "circ_err": 1.3303761871566757,
+     "per_coord": [
+      -1.022481684958615,
+      -0.8154409814652142
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.28871867234893595,
+     "se": 0.024729090716486716,
+     "circ_err": 0.6597634985112298,
+     "per_coord": [
+      0.3214026674397083,
+      0.2560346772581638
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.38721945858016976,
+     "se": 0.025889349790246704,
+     "circ_err": 0.7517412002699168,
+     "per_coord": [
+      0.4073698654190239,
+      0.3670690517413153
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.2684000759727932,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4463739604689181,
+   "predict_s": 0.006515624932944775,
+   "train_s_per_sample": 0.00014879132015630604,
+   "wall_s": 0.4551231670193374,
+   "cpu_s": 0.4543519999999992
+  },
+  {
+   "variant": "D_parity",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.3836999559275326,
+    "se": 0.030404265799763183,
+    "circ_err": 0.8052467035146968,
+    "per_coord": [
+     0.35887309792954014,
+     0.4085268139255249
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.20629709445253647,
+     "se": 0.016529819496096273,
+     "circ_err": 0.5836243372482561,
+     "per_coord": [
+      0.10884289968912762,
+      0.3037512892159454
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.1311302319135477,
+     "se": 0.04995914035308844,
+     "circ_err": 1.4872068182416216,
+     "per_coord": [
+      -1.429931094062211,
+      -0.8323293697648833
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.2760116495647091,
+     "se": 0.02467743727287395,
+     "circ_err": 0.69250247864815,
+     "per_coord": [
+      0.38842510591122303,
+      0.16359819321819516
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3836999559275326,
+     "se": 0.030404265799763183,
+     "circ_err": 0.8052467035146968,
+     "per_coord": [
+      0.35887309792954014,
+      0.4085268139255249
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.26596054263214447,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4479020428843796,
+   "predict_s": 0.006198207847774029,
+   "train_s_per_sample": 0.00014930068096145988,
+   "wall_s": 0.45633125002495944,
+   "cpu_s": 0.456213
+  },
+  {
+   "variant": "D_parity",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.3855966143835419,
+    "se": 0.028947730895658365,
+    "circ_err": 0.7504843214914206,
+    "per_coord": [
+     0.43704132537653884,
+     0.3341519033905452
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.1788823108278954,
+     "se": 0.02147994289872878,
+     "circ_err": 0.6219326267599204,
+     "per_coord": [
+      0.050879301088911075,
+      0.3068853205668801
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.346257884470264,
+     "se": 0.05318527681526394,
+     "circ_err": 1.644584160778056,
+     "per_coord": [
+      -1.7349408099195511,
+      -0.9575749590209784
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.25522432392693417,
+     "se": 0.024910056917712888,
+     "circ_err": 0.6760202287137731,
+     "per_coord": [
+      0.26781517329737475,
+      0.24263347455649334
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3855966143835419,
+     "se": 0.028947730895658365,
+     "circ_err": 0.7504843214914206,
+     "per_coord": [
+      0.43704132537653884,
+      0.3341519033905452
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.26727520609341254,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4088372078258544,
+   "predict_s": 0.0059995828196406364,
+   "train_s_per_sample": 0.0001362790692752848,
+   "wall_s": 0.4169339172076434,
+   "cpu_s": 0.4155250000000006
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.15352406336874058,
+   "val": {
+    "A_after_A": {
+     "bits": 0.0891527770933421,
+     "se": 0.025833128971186357,
+     "circ_err": 0.6076235032585549,
+     "per_coord": [
+      -0.17472226468441052,
+      0.3530278188710949
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.1773583408936907,
+     "se": 0.06181461415036007,
+     "circ_err": 1.5246789017919318,
+     "per_coord": [
+      -1.4388077365360619,
+      -0.9159089452513204
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.2379020929430799,
+     "se": 0.03515984010003055,
+     "circ_err": 0.7275650876307848,
+     "per_coord": [
+      0.3041642575674603,
+      0.17163992831869937
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.23620721738230638,
+     "se": 0.0337955814878873,
+     "circ_err": 0.8095070350934778,
+     "per_coord": [
+      0.260948091678494,
+      0.21146634308611853
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.0891527770933421,
+     "se": 0.025833128971186357,
+     "circ_err": 0.6076235032585549,
+     "per_coord": [
+      -0.17472226468441052,
+      0.3530278188710949
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.1773583408936907,
+     "se": 0.06181461415036007,
+     "circ_err": 1.5246789017919318,
+     "per_coord": [
+      -1.4388077365360619,
+      -0.9159089452513204
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.2379020929430799,
+     "se": 0.03515984010003055,
+     "circ_err": 0.7275650876307848,
+     "per_coord": [
+      0.3041642575674603,
+      0.17163992831869937
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.23620721738230638,
+     "se": 0.0337955814878873,
+     "circ_err": 0.8095070350934778,
+     "per_coord": [
+      0.260948091678494,
+      0.21146634308611853
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "train_s": 0.3795771258883178,
+   "predict_s": 0.0029790818225592375,
+   "train_s_per_sample": 0.00012652570862943928,
+   "wall_s": 0.383971625007689,
+   "cpu_s": 0.3838570000000008
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.28847706513498794,
+    "se": 0.025940209110489037,
+    "circ_err": 0.7698415252493777,
+    "per_coord": [
+     0.3322880649725346,
+     0.24466606529744125
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.09413153467924486,
+     "se": 0.01660257148472758,
+     "circ_err": 0.6873563378967371,
+     "per_coord": [
+      0.07921999455194224,
+      0.10904307480654732
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.89143440054354,
+     "se": 0.044940090794464,
+     "circ_err": 1.3654618760514952,
+     "per_coord": [
+      -1.0911608505120818,
+      -0.6917079505749982
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.0025727383116550856,
+     "se": 0.020046505705642193,
+     "circ_err": 0.8331759142081936,
+     "per_coord": [
+      -0.0034571237257285015,
+      -0.0016883528975816916
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.28847706513498794,
+     "se": 0.025940209110489037,
+     "circ_err": 0.7698415252493777,
+     "per_coord": [
+      0.3322880649725346,
+      0.24466606529744125
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.1999570643545246,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4720702073536813,
+   "predict_s": 0.006218374706804752,
+   "train_s_per_sample": 0.00015735673578456044,
+   "wall_s": 0.4805957500357181,
+   "cpu_s": 0.46663300000000074
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.278658515769424,
+    "se": 0.02884509343606795,
+    "circ_err": 0.7922224727655935,
+    "per_coord": [
+     0.2770649507178966,
+     0.2802520808209514
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.04289271664969583,
+     "se": 0.012170497397032584,
+     "circ_err": 0.7566841941083574,
+     "per_coord": [
+      0.032273850562905944,
+      0.05351158273648571
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.7246950872866149,
+     "se": 0.04337179212749642,
+     "circ_err": 1.2935841019777763,
+     "per_coord": [
+      -0.8958410319921893,
+      -0.5535491425810403
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.07606264158854541,
+     "se": 0.023371807213045628,
+     "circ_err": 0.7792092252546493,
+     "per_coord": [
+      0.14774365416953916,
+      0.0043816290075513915
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.278658515769424,
+     "se": 0.02884509343606795,
+     "circ_err": 0.7922224727655935,
+     "per_coord": [
+      0.2770649507178966,
+      0.2802520808209514
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.1931513645445953,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4203777911607176,
+   "predict_s": 0.005746001144871116,
+   "train_s_per_sample": 0.00014012593038690587,
+   "wall_s": 0.42807050002738833,
+   "cpu_s": 0.41725499999999993
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.2541064995916544,
+    "se": 0.028361619021703775,
+    "circ_err": 0.7721759570266074,
+    "per_coord": [
+     0.26478636888439094,
+     0.24342663029891767
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.0013431812089107294,
+     "se": 0.016199742701041256,
+     "circ_err": 0.7191703716458568,
+     "per_coord": [
+      -0.11555230763387679,
+      0.11286594521605536
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9677899513617979,
+     "se": 0.03863321285183127,
+     "circ_err": 1.528443276255808,
+     "per_coord": [
+      -1.2257221344998572,
+      -0.7098577682237361
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.0954670311704587,
+     "se": 0.027392605356098703,
+     "circ_err": 0.7024553804810054,
+     "per_coord": [
+      0.13152325655965796,
+      0.05941080578125933
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.2541064995916544,
+     "se": 0.028361619021703775,
+     "circ_err": 0.7721759570266074,
+     "per_coord": [
+      0.26478636888439094,
+      0.24342663029891767
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.17613320375391212,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.40989549993537366,
+   "predict_s": 0.018126833951100707,
+   "train_s_per_sample": 0.00013663183331179122,
+   "wall_s": 0.4301266248803586,
+   "cpu_s": 0.4158059999999999
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.2254576141305853,
+   "val": {
+    "A_after_A": {
+     "bits": -0.14593221445294072,
+     "se": 0.025151410741498466,
+     "circ_err": 0.8450001115590561,
+     "per_coord": [
+      -0.23264703360710134,
+      -0.05921739529878001
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.6455986417848184,
+     "se": 0.0389418442322001,
+     "circ_err": 1.2318048532647905,
+     "per_coord": [
+      -0.866711211660477,
+      -0.42448607190915977
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.1561538822428827,
+     "se": 0.042027612594404275,
+     "circ_err": 1.024079853305039,
+     "per_coord": [
+      -0.3140574281607974,
+      0.0017496636750317155
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.04585428195830065,
+     "se": 0.03209455777780844,
+     "circ_err": 0.8928846646237366,
+     "per_coord": [
+      0.13721128643425606,
+      -0.04550272251765474
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.14593221445294072,
+     "se": 0.025151410741498466,
+     "circ_err": 0.8450001115590561,
+     "per_coord": [
+      -0.23264703360710134,
+      -0.05921739529878001
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.6455986417848184,
+     "se": 0.0389418442322001,
+     "circ_err": 1.2318048532647905,
+     "per_coord": [
+      -0.866711211660477,
+      -0.42448607190915977
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.1561538822428827,
+     "se": 0.042027612594404275,
+     "circ_err": 1.024079853305039,
+     "per_coord": [
+      -0.3140574281607974,
+      0.0017496636750317155
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.04585428195830065,
+     "se": 0.03209455777780844,
+     "circ_err": 0.8928846646237366,
+     "per_coord": [
+      0.13721128643425606,
+      -0.04550272251765474
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "train_s": 0.3751588750164956,
+   "predict_s": 0.0030044601298868656,
+   "train_s_per_sample": 0.00012505295833883186,
+   "wall_s": 0.37960787513293326,
+   "cpu_s": 0.3794330000000006
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.02128038934653653,
+    "se": 0.03369888492545744,
+    "circ_err": 1.034448730959377,
+    "per_coord": [
+     0.06484436234524356,
+     -0.022283583652170483
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.08378415287137551,
+     "se": 0.016889218242589606,
+     "circ_err": 0.6992447881223033,
+     "per_coord": [
+      -0.17982112878248577,
+      0.012252823039734755
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.8888298553131705,
+     "se": 0.037708927493240056,
+     "circ_err": 1.4651555606134763,
+     "per_coord": [
+      -1.1477283904839368,
+      -0.6299313201424035
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.021074250134495143,
+     "se": 0.016998841320932413,
+     "circ_err": 0.8711734119436059,
+     "per_coord": [
+      -0.029333668815975048,
+      -0.012814831453015242
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.02128038934653653,
+     "se": 0.03369888492545744,
+     "circ_err": 1.034448730959377,
+     "per_coord": [
+      0.06484436234524356,
+      -0.022283583652170483
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.014750441876769691,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.42545116576366127,
+   "predict_s": 0.005900374613702297,
+   "train_s_per_sample": 0.00014181705525455375,
+   "wall_s": 0.43355545797385275,
+   "cpu_s": 0.42451100000000075
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.008322702497330303,
+   "val": {
+    "A_after_A": {
+     "bits": 0.3153256017182253,
+     "se": 0.027330702100981645,
+     "circ_err": 0.5564088293689505,
+     "per_coord": [
+      0.16638330582033142,
+      0.4642678976161196
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.1118567047443724,
+     "se": 0.08012849659138072,
+     "circ_err": 1.3632478551077474,
+     "per_coord": [
+      -1.1840511025735074,
+      -1.039662306915236
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.44339347044143,
+     "se": 0.03054548127244622,
+     "circ_err": 0.6353539830808584,
+     "per_coord": [
+      0.5173158175812356,
+      0.36947112330162457
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.38642844257403824,
+     "se": 0.03357248231772459,
+     "circ_err": 0.7320133135849426,
+     "per_coord": [
+      0.38243549763790663,
+      0.39042138751017036
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.3153256017182253,
+     "se": 0.027330702100981645,
+     "circ_err": 0.5564088293689505,
+     "per_coord": [
+      0.16638330582033142,
+      0.4642678976161196
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.1118567047443724,
+     "se": 0.08012849659138072,
+     "circ_err": 1.3632478551077474,
+     "per_coord": [
+      -1.1840511025735074,
+      -1.039662306915236
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.44339347044143,
+     "se": 0.03054548127244622,
+     "circ_err": 0.6353539830808584,
+     "per_coord": [
+      0.5173158175812356,
+      0.36947112330162457
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.38642844257403824,
+     "se": 0.03357248231772459,
+     "circ_err": 0.7320133135849426,
+     "per_coord": [
+      0.38243549763790663,
+      0.39042138751017036
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "train_s": 0.30189658235758543,
+   "predict_s": 0.0015532092656940222,
+   "train_s_per_sample": 0.00010063219411919515,
+   "wall_s": 0.30488662514835596,
+   "cpu_s": 0.30488800000000005
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.07620027867883979,
+    "se": 0.028488668293872973,
+    "circ_err": 1.1145359997449718,
+    "per_coord": [
+     -0.052737309608769,
+     -0.09966324774891057
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.005512673215566657,
+     "se": 0.02016911734526219,
+     "circ_err": 0.7590963604908861,
+     "per_coord": [
+      -0.020953978274084416,
+      0.031979324705217735
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9094851933570983,
+     "se": 0.04236985836850543,
+     "circ_err": 1.4749559892284938,
+     "per_coord": [
+      -1.3561676912113123,
+      -0.4628026955028844
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.16845950364115753,
+     "se": 0.023059248603049823,
+     "circ_err": 0.8917881106820279,
+     "per_coord": [
+      -0.15249090207177493,
+      -0.18442810521054023
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.07620027867883979,
+     "se": 0.028488668293872973,
+     "circ_err": 1.1145359997449718,
+     "per_coord": [
+      -0.052737309608769,
+      -0.09966324774891057
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.05281800832411991,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4529991648159921,
+   "predict_s": 0.006127833854407072,
+   "train_s_per_sample": 0.00015099972160533071,
+   "wall_s": 0.4612585830036551,
+   "cpu_s": 0.4551379999999998
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.04062370603983317,
+    "se": 0.026796904146621392,
+    "circ_err": 0.9962353951466891,
+    "per_coord": [
+     0.15793110977037755,
+     -0.07668369769071122
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.04972556832631326,
+     "se": 0.014838491158045888,
+     "circ_err": 0.7847356870660348,
+     "per_coord": [
+      -0.12059604807811809,
+      0.021144911425491606
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9151181589972635,
+     "se": 0.03771315980997874,
+     "circ_err": 1.448272909922065,
+     "per_coord": [
+      -1.2724088274174779,
+      -0.5578274905770487
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.08078633353219862,
+     "se": 0.01965079449352637,
+     "circ_err": 0.840309536430082,
+     "per_coord": [
+      -0.21488176640208959,
+      0.05330909933769245
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.04062370603983317,
+     "se": 0.026796904146621392,
+     "circ_err": 0.9962353951466891,
+     "per_coord": [
+      0.15793110977037755,
+      -0.07668369769071122
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.028158207305406382,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.43505937489680946,
+   "predict_s": 0.005995623767375946,
+   "train_s_per_sample": 0.00014501979163226983,
+   "wall_s": 0.4432727920357138,
+   "cpu_s": 0.44261200000000045
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.45075787512207605,
+    "se": 0.02349599158391534,
+    "circ_err": 0.702938115141361,
+    "per_coord": [
+     0.45650715669535513,
+     0.4450085935487967
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.35879183358499916,
+     "se": 0.020445064123930407,
+     "circ_err": 0.5203312296941408,
+     "per_coord": [
+      0.21964663971454026,
+      0.497937027455458
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9324383917289292,
+     "se": 0.059820181296882435,
+     "circ_err": 1.349220389741145,
+     "per_coord": [
+      -1.0764650327133516,
+      -0.7884117507445073
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.40822487482241016,
+     "se": 0.021936306565287274,
+     "circ_err": 0.6000622752139115,
+     "per_coord": [
+      0.4586337357075502,
+      0.35781601393727
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.45075787512207605,
+     "se": 0.02349599158391534,
+     "circ_err": 0.702938115141361,
+     "per_coord": [
+      0.45650715669535513,
+      0.4450085935487967
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3124415502560589,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.29862150084227324,
+   "predict_s": 0.002436291892081499,
+   "train_s_per_sample": 9.954050028075775e-05,
+   "wall_s": 0.30291866697371006,
+   "cpu_s": 0.30290599999999923
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.4531429858199623,
+    "se": 0.02349701674035044,
+    "circ_err": 0.7070889883554482,
+    "per_coord": [
+     0.459971875035491,
+     0.44631409660443333
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.38031232636346307,
+     "se": 0.018937838016506038,
+     "circ_err": 0.51699020429198,
+     "per_coord": [
+      0.20928258795181473,
+      0.5513420647751115
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9160625969890206,
+     "se": 0.06046337125165558,
+     "circ_err": 1.3323495773239535,
+     "per_coord": [
+      -1.0560151043946364,
+      -0.7761100895834045
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.41793834427590354,
+     "se": 0.021365128881963544,
+     "circ_err": 0.5913643187732475,
+     "per_coord": [
+      0.45584714883335065,
+      0.38002953971845693
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.4531429858199623,
+     "se": 0.02349701674035044,
+     "circ_err": 0.7070889883554482,
+     "per_coord": [
+      0.459971875035491,
+      0.44631409660443333
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.31409478301162214,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3513361676596105,
+   "predict_s": 0.0028076241724193096,
+   "train_s_per_sample": 0.00011711205588653684,
+   "wall_s": 0.356382415862754,
+   "cpu_s": 0.35631000000000057
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.46044937602212743,
+    "se": 0.023331054799856112,
+    "circ_err": 0.69693897149615,
+    "per_coord": [
+     0.47232180965176357,
+     0.44857694239249174
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.3426315050616428,
+     "se": 0.01828383210635587,
+     "circ_err": 0.5264561855927539,
+     "per_coord": [
+      0.21298461825664156,
+      0.4722783918666439
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9225953155839742,
+     "se": 0.05879857306119598,
+     "circ_err": 1.316613333908837,
+     "per_coord": [
+      -1.0362361821556432,
+      -0.8089544490123068
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.4119224420250455,
+     "se": 0.02159655700801293,
+     "circ_err": 0.596442768005635,
+     "per_coord": [
+      0.45149531131272314,
+      0.3723495727373677
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.46044937602212743,
+     "se": 0.023331054799856112,
+     "circ_err": 0.69693897149615,
+     "per_coord": [
+      0.47232180965176357,
+      0.44857694239249174
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3191591867803237,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.365331290056929,
+   "predict_s": 0.0027659989427775145,
+   "train_s_per_sample": 0.000121777096685643,
+   "wall_s": 0.3702379579190165,
+   "cpu_s": 0.3686449999999999
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.6088409343934252,
+   "val": {
+    "bits": 0.6088409343934252,
+    "se": 0.04090548286500563,
+    "circ_err": 0.5825416741670447,
+    "per_coord": [
+     0.5166533063523765,
+     0.7010285624344741
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "train_s": 0.4288824168033898,
+   "predict_s": 0.00040695792995393276,
+   "train_s_per_sample": 0.00014296080560112994,
+   "wall_s": 0.43392312503419816,
+   "cpu_s": 0.4338319999999998
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.33995283336059745,
+    "se": 0.026064557898068177,
+    "circ_err": 0.7335733625343498,
+    "per_coord": [
+     0.32400504258366053,
+     0.3559006241375344
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.6144460354310496,
+    "se": 0.04382430243921752,
+    "circ_err": 0.5718604025211266
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.23563734796726304,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3602546250913292,
+   "predict_s": 0.0010454580187797546,
+   "train_s_per_sample": 0.00012008487503044307,
+   "wall_s": 0.36569058313034475,
+   "cpu_s": 0.36569200000000013
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.36575423930700207,
+    "se": 0.025225491366015165,
+    "circ_err": 0.7138265747088133,
+    "per_coord": [
+     0.4161072289364416,
+     0.31540124967756233
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.6091893991675881,
+    "se": 0.04444244884100065,
+    "circ_err": 0.5702140442646426
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.253521519753496,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4231278330553323,
+   "predict_s": 0.00098958401940763,
+   "train_s_per_sample": 0.0001410426110184441,
+   "wall_s": 0.4289765409193933,
+   "cpu_s": 0.4286000000000003
+  },
+  {
+   "variant": "D_sel_repro",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.2494219092384921,
+    "se": 0.023844336789370233,
+    "circ_err": 0.8032477302022435,
+    "per_coord": [
+     0.30898931399447427,
+     0.18985450448250943
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.6030200304471601,
+    "se": 0.04396713290819397,
+    "circ_err": 0.5950184033251981
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.17288609315853937,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.44019074994139373,
+   "predict_s": 0.0011319161858409643,
+   "train_s_per_sample": 0.00014673024998046458,
+   "wall_s": 0.4463506250176579,
+   "cpu_s": 0.44529200000000024
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.46292290734092983,
+   "val": {
+    "bits": 0.46292290734092983,
+    "se": 0.04328096281006558,
+    "circ_err": 0.6407711062105401,
+    "per_coord": [
+     0.36312996442048806,
+     0.5627158502613718
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "train_s": 0.4609073749743402,
+   "predict_s": 0.0008492500055581331,
+   "train_s_per_sample": 0.0001536357916581134,
+   "wall_s": 0.4623068750370294,
+   "cpu_s": 0.46187500000000004
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.10649169016431483,
+    "se": 0.018279798379157563,
+    "circ_err": 1.0350009400869262,
+    "per_coord": [
+     0.03376187849020193,
+     0.17922150183842758
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.388735421303563,
+    "se": 0.0364456196807318,
+    "circ_err": 0.6517160958110662
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.07381441479045808,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.40207083290442824,
+   "predict_s": 0.002009834162890911,
+   "train_s_per_sample": 0.00013402361096814274,
+   "wall_s": 0.40493529103696346,
+   "cpu_s": 0.4049360000000002
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.11848445424682187,
+    "se": 0.022266323369280038,
+    "circ_err": 0.944161036939812,
+    "per_coord": [
+     0.1368874728102526,
+     0.1000814356833908
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.48704040197880666,
+    "se": 0.03704648132026524,
+    "circ_err": 0.58567160774137
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.08212716540136841,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.45612787501886487,
+   "predict_s": 0.0024666250683367252,
+   "train_s_per_sample": 0.00015204262500628828,
+   "wall_s": 0.45956395799294114,
+   "cpu_s": 0.4511700000000003
+  },
+  {
+   "variant": "D_randmask",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": 8.0
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": 8.0,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.2031171352904468,
+    "se": 0.022972448235655092,
+    "circ_err": 0.7638397386720542,
+    "per_coord": [
+     0.1312330288874151,
+     0.27500124169347845
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.45355779709894495,
+    "se": 0.03672368603013862,
+    "circ_err": 0.6311600140234069
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.14079006964998617,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.49080820800736547,
+   "predict_s": 0.0024467080365866423,
+   "train_s_per_sample": 0.00016360273600245516,
+   "wall_s": 0.4943067079875618,
+   "cpu_s": 0.4909559999999997
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.6238613217480357,
+   "val": {
+    "bits": 0.6238613217480357,
+    "se": 0.041936186477751894,
+    "circ_err": 0.5772959028800722,
+    "per_coord": [
+     0.5307998457474602,
+     0.716922797748611
+    ]
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "train_s": 0.4113549590110779,
+   "predict_s": 0.00047466601245105267,
+   "train_s_per_sample": 0.00013711831967035929,
+   "wall_s": 0.4123631250113249,
+   "cpu_s": 0.37818799999999975
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.3530983578101452,
+    "se": 0.027303444259380895,
+    "circ_err": 0.7182790087907277,
+    "per_coord": [
+     0.32223575166113344,
+     0.38396096395915696
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.6138890272521516,
+    "se": 0.04447270397305712,
+    "circ_err": 0.5796740576768017
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.2447491311764489,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3454862500075251,
+   "predict_s": 0.0009545409120619297,
+   "train_s_per_sample": 0.00011516208333584169,
+   "wall_s": 0.34727233299054205,
+   "cpu_s": 0.3472729999999995
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.36984642684116725,
+    "se": 0.026520231628008626,
+    "circ_err": 0.7115771804976855,
+    "per_coord": [
+     0.3689747705608651,
+     0.37071808312146987
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.6215503318700893,
+    "se": 0.045171748508443216,
+    "circ_err": 0.5719449818945315
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.25635800800512515,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.40227295784279704,
+   "predict_s": 0.0009145841468125582,
+   "train_s_per_sample": 0.00013409098594759902,
+   "wall_s": 0.4039996659848839,
+   "cpu_s": 0.40383499999999994
+  },
+  {
+   "variant": "D_nonoise",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.23714878462950964,
+    "se": 0.026010112297613904,
+    "circ_err": 0.8006479460313889,
+    "per_coord": [
+     0.2970404781878018,
+     0.17725709107121745
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.6082458082314351,
+    "se": 0.04495205955284357,
+    "circ_err": 0.5904414840046938
+   },
+   "n_params": 644,
+   "memory_bytes": 5152,
+   "optimizer_state_bytes": 10304,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.1643790114391623,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.415692166890949,
+   "predict_s": 0.0012257080525159836,
+   "train_s_per_sample": 0.00013856405563031634,
+   "wall_s": 0.4179393749218434,
+   "cpu_s": 0.41777700000000006
+  },
+  {
+   "variant": "D_parity",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.48381099508376174,
+   "val": {
+    "bits": 0.48381099508376174,
+    "se": 0.043894155770259874,
+    "circ_err": 0.6281970073258998,
+    "per_coord": [
+     0.3796381142279135,
+     0.5879838759396095
+    ]
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "train_s": 0.4620128748938441,
+   "predict_s": 0.000911500072106719,
+   "train_s_per_sample": 0.00015400429163128136,
+   "wall_s": 0.463457791833207,
+   "cpu_s": 0.46328000000000014
+  },
+  {
+   "variant": "D_parity",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.1196276423511577,
+    "se": 0.0197627013210052,
+    "circ_err": 0.9856909215312275,
+    "per_coord": [
+     -0.003346029186908957,
+     0.2426013138892244
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.4072333712449079,
+    "se": 0.037910207541527484,
+    "circ_err": 0.6553226102757158
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.08291956301273846,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.37894104211591184,
+   "predict_s": 0.0019919590558856726,
+   "train_s_per_sample": 0.00012631368070530394,
+   "wall_s": 0.38177237496711314,
+   "cpu_s": 0.3817719999999998
+  },
+  {
+   "variant": "D_parity",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.17237218403632998,
+    "se": 0.022853434617677016,
+    "circ_err": 0.8857786126009027,
+    "per_coord": [
+     0.13782942136407783,
+     0.2069149467085823
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.5226008709374668,
+    "se": 0.03733931638077557,
+    "circ_err": 0.576471478010772
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.11947929337174214,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.40536225005052984,
+   "predict_s": 0.0022898332681506872,
+   "train_s_per_sample": 0.00013512075001684328,
+   "wall_s": 0.4086487079039216,
+   "cpu_s": 0.40310800000000047
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.24128098860991704,
+    "se": 0.018890636584609374,
+    "circ_err": 0.7790731794015138,
+    "per_coord": [
+     0.18993202653470395,
+     0.29262995068513015
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.3989248056744907,
+    "se": 0.033825917265130005,
+    "circ_err": 0.6228601118813439
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.16724323697768026,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.37767833308316767,
+   "predict_s": 0.002066250192001462,
+   "train_s_per_sample": 0.00012589277769438923,
+   "wall_s": 0.38056683307513595,
+   "cpu_s": 0.38056800000000024
+  },
+  {
+   "variant": "D_parity",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     12
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.1894828958760363,
+    "se": 0.024522728160661457,
+    "circ_err": 0.7736605220971543,
+    "per_coord": [
+     0.09906017322156677,
+     0.2799056185305059
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.4616718142730026,
+    "se": 0.03811937431136947,
+    "circ_err": 0.6276403890685208
+   },
+   "n_params": 1476,
+   "memory_bytes": 11808,
+   "optimizer_state_bytes": 23616,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.13133953504080825,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.4699776670895517,
+   "predict_s": 0.002605457790195942,
+   "train_s_per_sample": 0.0001566592223631839,
+   "wall_s": 0.47366945818066597,
+   "cpu_s": 0.4706640000000002
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.3520409859653576,
+   "val": {
+    "bits": 0.3520409859653576,
+    "se": 0.033549939223311356,
+    "circ_err": 0.6976102650057914,
+    "per_coord": [
+     0.26474915710146113,
+     0.43933281482925407
+    ]
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "train_s": 0.42548691714182496,
+   "predict_s": 0.0007824578788131475,
+   "train_s_per_sample": 0.0001418289723806083,
+   "wall_s": 0.42678079195320606,
+   "cpu_s": 0.4243320000000006
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.0777792223928471,
+    "se": 0.018741694064367896,
+    "circ_err": 0.97071995925462,
+    "per_coord": [
+     -0.0289568375885674,
+     0.18451528237426143
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.36155538209924887,
+    "se": 0.03212970559869671,
+    "circ_err": 0.7092822562380514
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.053912448707746925,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.42657458293251693,
+   "predict_s": 0.0020382923539727926,
+   "train_s_per_sample": 0.0001421915276441723,
+   "wall_s": 0.4294566249009222,
+   "cpu_s": 0.42728399999999933
+  },
+  {
+   "variant": "D_parity_h6",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     6
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.01900373750798561,
+    "se": 0.014782320966252536,
+    "circ_err": 0.9949619217331557,
+    "per_coord": [
+     0.04434730230788797,
+     -0.0063398272919167305
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.37873510932449744,
+    "se": 0.0322509734169785,
+    "circ_err": 0.6703960707071699
+   },
+   "n_params": 786,
+   "memory_bytes": 6288,
+   "optimizer_state_bytes": 12576,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.013172387073761508,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3759886249899864,
+   "predict_s": 0.0020935831125825644,
+   "train_s_per_sample": 0.0001253295416633288,
+   "wall_s": 0.37896066601388156,
+   "cpu_s": 0.3789549999999995
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.01814957593200275,
+    "se": 0.012083439985865084,
+    "circ_err": 0.9921367866396641,
+    "per_coord": [
+     -0.062166919960370375,
+     0.09846607182437585
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.1443004497646637,
+    "se": 0.022350671393708898,
+    "circ_err": 0.845855727793831
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.012580327385626347,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.41759187495335937,
+   "predict_s": 0.002436125185340643,
+   "train_s_per_sample": 0.0001391972916511198,
+   "wall_s": 0.4210404169280082,
+   "cpu_s": 0.4208060000000007
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.1839028045855079,
+   "val": {
+    "bits": 0.1839028045855079,
+    "se": 0.03178091667434075,
+    "circ_err": 0.8363236803817292,
+    "per_coord": [
+     0.04635647052697669,
+     0.321449138644039
+    ]
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "train_s": 0.4452282499987632,
+   "predict_s": 0.0008319171611219645,
+   "train_s_per_sample": 0.0001484094166662544,
+   "wall_s": 0.4466072090435773,
+   "cpu_s": 0.44404400000000077
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.004084563072190486,
+    "se": 0.015231491542024068,
+    "circ_err": 0.987444284207531,
+    "per_coord": [
+     0.01560034410057221,
+     -0.023769470244953187
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.07123256549899622,
+    "se": 0.01831629321829552,
+    "circ_err": 0.9350421629513589
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.002831203377308103,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.40309358295053244,
+   "predict_s": 0.002039457904174924,
+   "train_s_per_sample": 0.00013436452765017747,
+   "wall_s": 0.405977499904111,
+   "cpu_s": 0.40477899999999956
+  },
+  {
+   "variant": "D_parity_h3",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "mask_mode": "random"
+   },
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [
+     3
+    ],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": "random",
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.030410779296811335,
+    "se": 0.009750171584732443,
+    "circ_err": 1.0039421915964462,
+    "per_coord": [
+     0.010762302824011168,
+     0.050059255769611496
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.15960448904858432,
+    "se": 0.017158628588320093,
+    "circ_err": 0.8889624694349031
+   },
+   "n_params": 441,
+   "memory_bytes": 3528,
+   "optimizer_state_bytes": 7056,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.021079145928215533,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.3667290830053389,
+   "predict_s": 0.00196583429351449,
+   "train_s_per_sample": 0.0001222430276684463,
+   "wall_s": 0.36949754203669727,
+   "cpu_s": 0.3694980000000001
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "select",
+   "arm": "D_backprop",
+   "seed": 1000,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.5594163928975288,
+   "val": {
+    "bits": 0.5594163928975288,
+    "se": 0.03758173502787741,
+    "circ_err": 0.594695331183033,
+    "per_coord": [
+     0.42774846910497416,
+     0.6910843166900832
+    ]
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "train_s": 0.3522704590577632,
+   "predict_s": 0.00046504195779561996,
+   "train_s_per_sample": 0.00011742348635258774,
+   "wall_s": 0.3532865410670638,
+   "cpu_s": 0.3532420000000016
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 0,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.3235489066801689,
+    "se": 0.021716715952582618,
+    "circ_err": 0.7753975170848676,
+    "per_coord": [
+     0.2694880308986554,
+     0.37760978246168186
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.5429886467998774,
+    "se": 0.037542148738848466,
+    "circ_err": 0.602622239692851
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.2242670124386119,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.35896504088304937,
+   "predict_s": 0.001124667003750801,
+   "train_s_per_sample": 0.00011965501362768312,
+   "wall_s": 0.36110287508927286,
+   "cpu_s": 0.3611039999999992
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 1,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.34314558503936904,
+    "se": 0.021177884327744048,
+    "circ_err": 0.7509476491236362,
+    "per_coord": [
+     0.2823249659966541,
+     0.40396620408208334
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.5461958210758613,
+    "se": 0.03771770460819956,
+    "circ_err": 0.6002637352321549
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.2378503947916316,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.32185379206202924,
+   "predict_s": 0.00101566594094038,
+   "train_s_per_sample": 0.00010728459735400975,
+   "wall_s": 0.32387187518179417,
+   "cpu_s": 0.3237970000000008
+  },
+  {
+   "variant": "D_linear_task",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": null,
+   "kind": "final",
+   "arm": "D_backprop",
+   "seed": 2,
+   "hp": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "input_noise_kappa": null
+   },
+   "cfg_full": {
+    "hidden": [],
+    "lr": 0.003,
+    "wd": 0.0,
+    "b1": 0.9,
+    "b2": 0.999,
+    "input_noise_kappa": null,
+    "n_masks_per_sample": 1,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.3512377722803203,
+    "se": 0.02223271224888549,
+    "circ_err": 0.7301856735361021,
+    "per_coord": [
+     0.30254138241575945,
+     0.3999341621448809
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.5505397954421003,
+    "se": 0.038460102388620736,
+    "circ_err": 0.5942705336113799
+   },
+   "n_params": 608,
+   "memory_bytes": 4864,
+   "optimizer_state_bytes": 9728,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.24345947156226014,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.2952181249856949,
+   "predict_s": 0.0009187508840113878,
+   "train_s_per_sample": 9.840604166189829e-05,
+   "wall_s": 0.2969615419860929,
+   "cpu_s": 0.2969559999999998
+  }
+ ],
+ "variants": {
+  "D": {
+   "D_sel_repro": [
+    {},
+    {}
+   ],
+   "D_randmask": [
+    {},
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "D_nonoise": [
+    {
+     "input_noise_kappa": null
+    },
+    {}
+   ],
+   "D_parity": [
+    {
+     "input_noise_kappa": null
+    },
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "D_parity_h6": [
+    {
+     "input_noise_kappa": null,
+     "hidden": [
+      6
+     ]
+    },
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "D_parity_h3": [
+    {
+     "input_noise_kappa": null,
+     "hidden": [
+      3
+     ]
+    },
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "D_linear_task": [
+    {
+     "input_noise_kappa": null,
+     "hidden": []
+    },
+    {}
+   ]
+  },
+  "D_base": {
+   "hidden": [
+    12
+   ],
+   "lr": 0.003,
+   "wd": 0.0,
+   "input_noise_kappa": 8.0
+  },
+  "F": {
+   "F_c456_auto_repro": {
+    "capacity": 456
+   },
+   "F_c456_fixed": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "F_c208_auto": {
+    "capacity": 208
+   },
+   "F_c208_fixed": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "F_c57_fixed": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "F_c26_fixed": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   }
+  },
+  "F_base": {
+   "T1": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "T2": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "T3": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   }
+  },
+  "E": {
+   "noinput": [
+    {
+     "include_input": false
+    },
+    {}
+   ],
+   "noinput_rand": [
+    {
+     "include_input": false
+    },
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "input_rand": [
+    {},
+    {
+     "mask_mode": "random"
+    }
+   ]
+  },
+  "E_base": {
+   "n_hid": 6,
+   "g_in": 3.0,
+   "g_rec": 1.0,
+   "lr": 0.003,
+   "include_input": true
+  },
+  "A1_T2_Aprime": {
+   "eta": 0.02,
+   "lam": 0.0001,
+   "n_hid": 12,
+   "init_scale": 0.5
+  },
+  "T1_sel": {
+   "eta": 0.02,
+   "lam": 0.0001,
+   "n_hid": 12,
+   "init_scale": 0.5
+  }
+ }
+}

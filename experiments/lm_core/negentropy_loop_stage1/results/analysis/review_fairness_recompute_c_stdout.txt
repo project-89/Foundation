@@ -1,0 +1,139 @@
+{
+ "label": "POST-HOC review: paired vs unpaired seed SE",
+ "rule3_B_minus_A1": {
+  "T1": {
+   "d": 0.0632,
+   "per_seed_d": [
+    0.0652,
+    0.0695,
+    0.055
+   ],
+   "se_item": 0.0075,
+   "se_seed_unpaired(fairness)": 0.0118,
+   "se_seed_paired(rules)": 0.0043,
+   "z_comb_unpaired": 4.52,
+   "z_comb_paired": 7.29
+  },
+  "T2": {
+   "d": 0.0253,
+   "per_seed_d": [
+    0.0239,
+    0.028,
+    0.0238
+   ],
+   "se_item": 0.0047,
+   "se_seed_unpaired(fairness)": 0.0212,
+   "se_seed_paired(rules)": 0.0014,
+   "z_comb_unpaired": 1.16,
+   "z_comb_paired": 5.16
+  },
+  "T3": {
+   "d": 0.0106,
+   "per_seed_d": [
+    -0.0548,
+    0.0164,
+    0.0702
+   ],
+   "se_item": 0.006,
+   "se_seed_unpaired(fairness)": 0.0299,
+   "se_seed_paired(rules)": 0.0362,
+   "z_comb_unpaired": 0.35,
+   "z_comb_paired": 0.29
+  }
+ },
+ "rule2_T1_A1_minus_C_by_world": {
+  "ts0": {
+   "d": 0.0341,
+   "per_seed_d": [
+    0.07,
+    0.0407,
+    -0.0084
+   ],
+   "se_item": 0.0228,
+   "se_seed_unpaired(fairness)": 0.0186,
+   "se_seed_paired(rules)": 0.0229,
+   "z_comb_unpaired": 1.16,
+   "z_comb_paired": 1.06
+  },
+  "ts1": {
+   "d": 0.2126,
+   "per_seed_d": [
+    0.3101,
+    0.3591,
+    -0.0314
+   ],
+   "se_item": 0.0297,
+   "se_seed_unpaired(fairness)": 0.1118,
+   "se_seed_paired(rules)": 0.1228,
+   "z_comb_unpaired": 1.84,
+   "z_comb_paired": 1.68
+  },
+  "ts2": {
+   "d": 0.0842,
+   "per_seed_d": [
+    0.0984,
+    0.1351,
+    0.019
+   ],
+   "se_item": 0.0312,
+   "se_seed_unpaired(fairness)": 0.0247,
+   "se_seed_paired(rules)": 0.0343,
+   "z_comb_unpaired": 2.11,
+   "z_comb_paired": 1.82
+  },
+  "ts3": {
+   "d": 0.0004,
+   "per_seed_d": [
+    -0.011,
+    0.0312,
+    -0.0191
+   ],
+   "se_item": 0.0212,
+   "se_seed_unpaired(fairness)": 0.0127,
+   "se_seed_paired(rules)": 0.0156,
+   "z_comb_unpaired": 0.01,
+   "z_comb_paired": 0.01
+  },
+  "ts4": {
+   "d": 0.0201,
+   "per_seed_d": [
+    0.0392,
+    0.1482,
+    -0.1273
+   ],
+   "se_item": 0.031,
+   "se_seed_unpaired(fairness)": 0.0874,
+   "se_seed_paired(rules)": 0.0801,
+   "z_comb_unpaired": 0.22,
+   "z_comb_paired": 0.23
+  }
+ },
+ "rule2_T2T3_A1_minus_C": {
+  "T2": {
+   "d": -0.1775,
+   "per_seed_d": [
+    -0.1678,
+    -0.2083,
+    -0.1565
+   ],
+   "se_item": 0.0186,
+   "se_seed_unpaired(fairness)": 0.0169,
+   "se_seed_paired(rules)": 0.0157,
+   "z_comb_unpaired": -7.07,
+   "z_comb_paired": -7.29
+  },
+  "T3": {
+   "d": -0.26,
+   "per_seed_d": [
+    -0.2041,
+    -0.2567,
+    -0.3191
+   ],
+   "se_item": 0.0273,
+   "se_seed_unpaired(fairness)": 0.0288,
+   "se_seed_paired(rules)": 0.0332,
+   "z_comb_unpaired": -6.54,
+   "z_comb_paired": -6.04
+  }
+ }
+}

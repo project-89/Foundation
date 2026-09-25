@@ -1,0 +1,12 @@
+[    0.9s] (0) engine vs brute force: {'max_abs_dlogp': 7.105427357601002e-15, 'max_abs_dEzh': 1.0448048107080504e-15, 'max_abs_dC': 5.115734530890848e-15, 'max_abs_dm': 5.236959342009424e-14}
+[    0.9s] tT1 Bayes ceilings {'val|train': 0.983}
+[   15.1s] tT1 100 A1 KL 2.9317 bits {'val': 0.089} | exact-online KL 2.8970 bits {'val': 0.099}
+[   34.8s] tT1 250 A1 KL 2.5883 bits {'val': 0.192} | exact-online KL 2.5717 bits {'val': 0.201}
+[   60.5s] tT1 500 A1 KL 2.4220 bits {'val': 0.236} | exact-online KL 2.4157 bits {'val': 0.242}
+[   98.4s] tT1 1000 A1 KL 2.3691 bits {'val': 0.228} | exact-online KL 2.3587 bits {'val': 0.243}
+[  145.5s] tT1 1500 A1 KL 2.3469 bits {'val': 0.245} | exact-online KL 2.3451 bits {'val': 0.251}
+[  191.8s] tT1 2000 A1 KL 2.3209 bits {'val': 0.263} | exact-online KL 2.3112 bits {'val': 0.268}
+[  273.3s] tT1 3000 A1 KL 2.3751 bits {'val': 0.254} | exact-online KL 2.3408 bits {'val': 0.264}
+[  278.2s] tT1 (3t) predict protocol vs exact: {'val': {'protocol_bits': 0.25077922721049994, 'exact_bits': 0.2542405343732569, 'mean_abs_prob_diff': 0.003814504279227805, 'mean_tv': 0.03051603423382244}}
+[  294.8s] tT1 (1b) trained-regime grad check: {'n_windows': 3000, 'n_params': 30, 'max_abs_z': 7.600135832456564, 'n_abs_z_gt_3': 5, 'rms_exact': 0.05723517718561595, 'rms_est_minus_exact': 0.01063568479324109, 'rms_se': 0.010323446493394145, 'cos_est_exact': 0.9853287661254909}
+[  294.8s] done

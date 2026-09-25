@@ -1,0 +1,242 @@
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:185:55: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:248:2: error: Type mismatch
+  Real.log_div (LT.lt.ne' (clampedZ_pos β w v)) (LT.lt.ne' (jointZ_pos β w))
+has type
+  Real.log (clampedZ β w v / jointZ β w) = Real.log (clampedZ β w v) - Real.log (jointZ β w)
+but is expected to have type
+  Real.log ((modelMarginal β w).probability v) = logMarginal β w v
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:269:2: error: Type mismatch
+  HasDerivAt.sub (logClampedZ_hasDerivAt β u u' K₀ hu v) (logJointZ_hasDerivAt β u u' K₀ hu)
+has type
+  HasDerivAt ((fun K => Real.log (clampedZ β (u K) v)) - fun K => Real.log (jointZ β (u K)))
+    (β * clampedMean β (u K₀) u' v - β * gibbsMeanOf β (u K₀) u') K₀
+but is expected to have type
+  HasDerivAt (fun K => logMarginal β (u K) v) (β * clampedMean β (u K₀) u' v - β * gibbsMeanOf β (u K₀) u') K₀
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:283:85: error: unsolved goals
+V : Type u_1
+H : Type u_2
+inst✝³ : Fintype V
+inst✝² : Fintype H
+inst✝¹ : Nonempty V
+inst✝ : Nonempty H
+β : ℝ
+u : ℝ → V × H → ℝ
+u' : V × H → ℝ
+K₀ : ℝ
+hu : ∀ (x : V × H), HasDerivAt (fun K => u K x) (u' x) K₀
+q : V → ℝ
+hq : ∑ v, q v = 1
+fr : ℝ := gibbsMeanOf β (u K₀) u'
+hsum : HasDerivAt (-fun y => ∑ i, q i * logMarginal β (u y) i) (-∑ i, q i * (β * clampedMean β (u K₀) u' i - β * fr)) K₀
+e : ∑ v, q v * (β * clampedMean β (u K₀) u' v - β * fr) = β * ∑ v, q v * clampedMean β (u K₀) u' v - β * fr * ∑ v, q v
+⊢ -(β * ∑ x, q x * clampedMean β (u K₀) u' x) + β * fr = β * ∑ x, q x * clampedMean β (u K₀) u' x - β * fr
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:301:2: error: Type mismatch
+  crossEntropy_hasDerivAt β u u' K₀ hu q hq
+has type
+  HasDerivAt (fun K => crossEntropy β (u K) q) (β * (∑ v, q v * clampedMean β (u K₀) u' v - gibbsMeanOf β (u K₀) u')) K₀
+but is expected to have type
+  HasDerivAt (fun K => crossEntropy β (u K) q) (-β * coherenceContrast β (u K₀) q u') K₀
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:324:2: error: Type mismatch
+  HasDerivAt.const_add ?m.111 (crossEntropy_hasDerivAt β u u' K₀ hu q hq)
+has type
+  HasDerivAt (fun x => ?m.111 + crossEntropy β (u x) q)
+    (β * (∑ v, q v * clampedMean β (u K₀) u' v - gibbsMeanOf β (u K₀) u')) K₀
+but is expected to have type
+  HasDerivAt (fun K => ∑ v, q v * Real.log (q v) + crossEntropy β (u K) q)
+    (-β * (∑ v, q v * clampedMean β (u K₀) u' v - gibbsMeanOf β (u K₀) u')) K₀
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:399:93: error: unsolved goals
+case e'_9
+V : Type u_1
+H : Type u_2
+inst✝³ : Fintype V
+inst✝² : Fintype H
+inst✝¹ : Nonempty V
+inst✝ : Nonempty H
+β : ℝ
+hβ : β ≠ 0
+u : ℝ → V × H → ℝ
+u' : V × H → ℝ
+K₀ : ℝ
+hu : ∀ (x : V × H), HasDerivAt (fun K => u K x) (u' x) K₀
+q : StrictProbabilityDistribution V
+hfun :
+  (fun K =>
+      FiniteNonequilibriumFreeEnergy.nonequilibriumFreeEnergy β (visibleFreeEnergy β (u K)) q -
+        FiniteNonequilibriumFreeEnergy.equilibriumFreeEnergy β (visibleFreeEnergy β (u K))) =
+    fun K => 1 / β * q.relativeEntropy (modelMarginal β (u K))
+⊢ ∑ x, q.probability x * clampedMean β (u K₀) u' x - gibbsMeanOf β (u K₀) u' =
+    -(∑ x, q.probability x * clampedMean β (u K₀) u' x - gibbsMeanOf β (u K₀) u')
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:486:2: error: Type mismatch
+  h
+has type
+  HasDerivAt (fun K => klToMarginal β (kuramotoNegEnergy phase src dst rest (Function.update κ e₀ K)) q)
+    (-β *
+      (∑ x, q x * clampedMean β (kuramotoNegEnergy phase src dst rest κ) (bondCoherence phase (src e₀) (dst e₀)) x -
+        gibbsMeanOf β (kuramotoNegEnergy phase src dst rest κ) (bondCoherence phase (src e₀) (dst e₀))))
+    (κ e₀)
+but is expected to have type
+  HasDerivAt (fun K => klToMarginal β (kuramotoNegEnergy phase src dst rest (Function.update κ e₀ K)) q)
+    (-β *
+      (clampedCoherence β (kuramotoNegEnergy phase src dst rest κ) q (bondCoherence phase (src e₀) (src e₀)) -
+        freeCoherence β (kuramotoNegEnergy phase src dst rest κ) (bondCoherence phase (src e₀) (dst e₀))))
+    (κ e₀)
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:512:2: error: Type mismatch
+  kuramoto_bond_contrast_hasDerivAt β (gridPhase G nV nH) src dst rest κ e₀ q hq
+has type
+  HasDerivAt (fun K => klToMarginal β (kuramotoNegEnergy (gridPhase G nV nH) src dst rest (Function.update κ e₀ K)) q)
+    (-β *
+      (clampedCoherence β (kuramotoNegEnergy (gridPhase G nV nH) src dst rest κ) q
+          (bondCoherence (gridPhase G nV nH) (src e₀) (src e₀)) -
+        freeCoherence β (kuramotoNegEnergy (gridPhase G nV nH) src dst rest κ)
+          (bondCoherence (gridPhase G nV nH) (src e₀) (dst e₀))))
+    (κ e₀)
+but is expected to have type
+  HasDerivAt (fun K => klToMarginal β (kuramotoNegEnergy (gridPhase G nV nH) src dst rest (Function.update κ e₀ K)) q)
+    (-β *
+      (clampedCoherence β (kuramotoNegEnergy (gridPhase G nV nH) src dst rest κ) q
+          (bondCoherence (gridPhase G nV nH) (src e₀) (dst e₀)) -
+        freeCoherence β (kuramotoNegEnergy (gridPhase G nV nH) src dst rest κ)
+          (bondCoherence (gridPhase G nV nH) (src e₀) (dst e₀))))
+    (κ e₀)
+/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/Mutants.lean:724:2: error: Type mismatch
+  HasDerivAt.congr_deriv (HasDerivAt.add hKL hreg) ?m.418
+has type
+  HasDerivAt
+    ((fun K => klToMarginal β (kuramotoNegEnergy phase src dst rest fun e => κ e + K * d e) q) + fun t =>
+      β * lam / 2 * ∑ e, (κ e + t * d e) * (κ e + t * d e))
+    ?m.416 0
+but is expected to have type
+  HasDerivAt (fun t => regularizedKL β lam phase src dst rest q fun e => κ e + t * d e)
+    (∑ e, d e * (-β * (edgeContrast β phase src dst rest κ q e - lam * κ e))) 0
+'Foundation.Rung0.CoherenceContrastKL.logPartition_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.logPartition_hasDerivAt_via_hellmannFeynman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.clampedMean_eq_gibbsMeanOf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.jointZ_eq_gibbsZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.jointZ_eq_sum_clampedZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.clampedZ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.jointZ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.log_modelMarginal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.logClampedZ_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.logJointZ_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.logMarginal_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.crossEntropy_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.crossEntropy_hasDerivAt_contrast' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.klToMarginal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.klToMarginal_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.klToMarginal_hasDerivAt_contrast' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.relativeEntropy_modelMarginal_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.relativeEntropy_modelMarginal_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.gibbsEquilibrium_visibleFreeEnergy_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.thermodynamicNegentropy_visible_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.excessFreeEnergy_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.bond_contrast_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramotoNegEnergy_update' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramoto_bond_contrast_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramotoGrid_bond_contrast_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrast_mul_step_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrast_mul_step_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrastStep_descent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.bond_contrastStep_descent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrastStep_strict_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrastStep_strict_descent_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrast_mul_step_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrastStep_decay_descent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.gibbsMeanOf_linComb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.coherenceContrast_linComb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramotoNegEnergy_directional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.regularizedKL_directional' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramoto_contrastRule_descent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramoto_contrastRule_strict_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramoto_contrastRule_strict_descent_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.uniform_sum_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]

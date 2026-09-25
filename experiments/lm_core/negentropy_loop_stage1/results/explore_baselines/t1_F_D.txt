@@ -1,0 +1,22 @@
+F_kv T1 seed0 cfg={} n_params=18000 mem=21360 wall=3.7s choice={'kappa_obs': 1.0, 'k': 256, 'kappa_tgt': None, 'alpha': 0.25}
+  val info: [(500, 0.4952, 0.0313), (1000, 0.4967, 0.0336), (3000, 0.5383, 0.0411)]   val Bayes 0.5618 +/- 0.0417
+F_kv T1 seed0 cfg={'store_dtype': 'float64'} n_params=18000 mem=147360 wall=3.5s choice={'kappa_obs': 1.0, 'k': 256, 'kappa_tgt': None, 'alpha': 0.25}
+  val info: [(3000, 0.5383, 0.0409)]   val Bayes 0.5618 +/- 0.0417
+F_kv T1 seed0 cfg={'cue_noise_kappa': 8.0} n_params=18000 mem=21360 wall=3.7s choice={'kappa_obs': 1.5, 'k': 256, 'kappa_tgt': None, 'alpha': 0.25}
+  val info: [(3000, 0.5364, 0.0413)]   val Bayes 0.5618 +/- 0.0417
+F_kv T1 seed0 cfg={'mask_mode': 'random', 'target_idx': None} n_params=18000 mem=21360 wall=3.7s choice={'kappa_obs': 1.5, 'k': 256, 'kappa_tgt': None, 'alpha': 0.25}
+  val info: [(3000, 0.5364, 0.0413)]   val Bayes 0.5618 +/- 0.0417
+D_backprop T1 seed0 cfg={} n_params=338 mem=2704 wall=0.4s
+  val info: [(500, 0.0928, 0.0255), (1000, 0.3088, 0.0255), (3000, 0.4384, 0.0382)]   val Bayes 0.5618 +/- 0.0417
+D_backprop T1 seed0 cfg={'lr': 0.01} n_params=338 mem=2704 wall=0.3s
+  val info: [(1000, 0.4371, 0.0352), (3000, 0.4707, 0.047)]   val Bayes 0.5618 +/- 0.0417
+D_backprop T1 seed0 cfg={'lr': 0.001} n_params=338 mem=2704 wall=0.4s
+  val info: [(1000, -0.0207, 0.0221), (3000, 0.3233, 0.0268)]   val Bayes 0.5618 +/- 0.0417
+D_backprop T1 seed0 cfg={'hidden': [12]} n_params=644 mem=5152 wall=0.4s
+  val info: [(1000, 0.4042, 0.0316), (3000, 0.4725, 0.0419)]   val Bayes 0.5618 +/- 0.0417
+D_backprop T1 seed0 cfg={'hidden': [8, 8]} n_params=512 mem=4096 wall=0.4s
+  val info: [(1000, 0.2195, 0.0251), (3000, 0.4785, 0.0402)]   val Bayes 0.5618 +/- 0.0417
+D_backprop T1 seed0 cfg={'input_noise_kappa': 8.0} n_params=338 mem=2704 wall=0.4s
+  val info: [(1000, 0.2995, 0.0245), (3000, 0.45, 0.0365)]   val Bayes 0.5618 +/- 0.0417
+D_backprop T1 seed0 cfg={'mask_mode': 'random', 'target_idx': None} n_params=786 mem=6288 wall=0.4s
+  val info: [(1000, 0.0565, 0.0276), (3000, 0.4024, 0.034)]   val Bayes 0.5618 +/- 0.0417

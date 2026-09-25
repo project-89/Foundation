@@ -1,0 +1,45 @@
+errors: []
+
+EXP1 (T1 VAL, 3000 samples, learner seeds 0-2)
+config | chains | val bits | untrained val | Q | Q/chain | W_param | W_clamp | Wp/Q | clamped-heat frac | rms|M| vis-hid | eff (nats/(kB/sample)) | eff/chain
+A1_onebody@cand50 | 1 | 0.253 ± 0.030 | -0.854 ± 0.052 | 4.57e+03 ± 1.4e+02 | 4.57e+03 ± 1.4e+02 | 2.93e+03 ± 1.3e+02 | 1.59e+03 ± 91 | 0.640 ± 0.021 | 0.855 ± 0.059 | 0.359 ± 0.021 | 0.1151 ± 0.0140 | 0.1151 ± 0.0140
+A1_replica_R1@cand50 | 2 | 0.196 ± 0.074 | -0.854 ± 0.052 | 6.64e+03 ± 1e+03 | 3.32e+03 ± 5.1e+02 | -854 ± 15 | 7.38e+03 ± 1e+03 | -0.131 ± 0.020 | 0.385 ± 0.088 | 0.414 ± 0.046 | 0.0640 ± 0.0292 | 0.1279 ± 0.0584
+A1_replica_R4@cand50 | 8 | 0.253 ± 0.033 | -0.854 ± 0.052 | 9.62e+03 ± 7.7e+02 | 1.2e+03 ± 97 | -8.6e+03 ± 2e+02 | 1.8e+04 ± 9.3e+02 | -0.897 ± 0.055 | 0.416 ± 0.052 | 0.237 ± 0.028 | 0.0551 ± 0.0102 | 0.4409 ± 0.0817
+A1_replica_R32@cand50 | 64 | 0.280 ± 0.009 | -0.854 ± 0.052 | 1.55e+04 ± 1.6e+03 | 242 ± 26 | -4.66e+04 ± 2.5e+03 | 6.13e+04 ± 4e+03 | -3.013 ± 0.168 | 0.475 ± 0.048 | 0.098 ± 0.007 | 0.0379 ± 0.0049 | 2.4225 ± 0.3135
+A1_onebody@cand39 | 1 | 0.291 ± 0.013 | -1.897 ± 0.643 | 9.07e+03 ± 7.9e+02 | 9.07e+03 ± 7.9e+02 | 2.16e+03 ± 1.4e+02 | 6.86e+03 ± 8.7e+02 | 0.240 ± 0.031 | 0.891 ± 0.010 | 0.698 ± 0.075 | 0.0670 ± 0.0031 | 0.0670 ± 0.0031
+A1_replica_R1@cand39 | 2 | 0.257 ± 0.036 | -1.897 ± 0.643 | 1.5e+04 ± 1.6e+03 | 7.52e+03 ± 8.1e+02 | -871 ± 16 | 1.58e+04 ± 1.6e+03 | -0.058 ± 0.007 | 0.738 ± 0.024 | 0.871 ± 0.005 | 0.0354 ± 0.0015 | 0.0708 ± 0.0029
+A1_replica_R4@cand39 | 8 | 0.290 ± 0.045 | -1.897 ± 0.643 | 4.69e+04 ± 8.8e+03 | 5.86e+03 ± 1.1e+03 | -1.09e+04 ± 3.9e+02 | 5.73e+04 ± 9.1e+03 | -0.237 ± 0.035 | 0.883 ± 0.018 | 0.781 ± 0.059 | 0.0130 ± 0.0010 | 0.1036 ± 0.0080
+A1_replica_R32@cand39 | 64 | 0.319 ± 0.018 | -1.897 ± 0.643 | 3.83e+05 ± 3.1e+04 | 5.99e+03 ± 4.9e+02 | -1.07e+05 ± 2.3e+03 | 4.86e+05 ± 3.3e+04 | -0.279 ± 0.016 | 0.960 ± 0.002 | 0.806 ± 0.044 | 0.0017 ± 0.0001 | 0.1109 ± 0.0045
+
+EXP2 (learning on vs frozen, next 300 samples after checkpoint; T1)
+config | checkpoint | block | Q_on | Q_frozen | (Q_on-Q_frozen)/Q_on | Wp_on | Wc_on | Wc_frozen | Q_on per chain-sample
+A1_replica_R32@cand39 | 0 | train_stream | 3.608e+04 ± 5.3e+03 | 4.796e+04 ± 5.4e+03 | -0.335 ± 0.070 | -9875 | 4.36e+04 | 4.609e+04 | 1.879 (frozen 2.498) | rms|M|vh 0.687
+A1_replica_R32@cand39 | 300 | train_stream | 2.791e+04 ± 3.7e+03 | 2.759e+04 ± 4.3e+03 | +0.014 ± 0.038 | -1.038e+04 | 3.799e+04 | 2.763e+04 | 1.454 (frozen 1.437) | rms|M|vh 0.610
+A1_replica_R32@cand39 | 1000 | train_stream | 3.1e+04 ± 3.4e+03 | 2.916e+04 ± 3.7e+03 | +0.060 ± 0.013 | -1.053e+04 | 4.136e+04 | 2.919e+04 | 1.615 (frozen 1.519) | rms|M|vh 0.636
+A1_replica_R32@cand39 | 3000 | fresh_world_draws | 5.952e+04 ± 5.8e+03 | 5.674e+04 ± 5.4e+03 | +0.047 ± 0.003 | -1.15e+04 | 7.087e+04 | 5.67e+04 | 3.100 (frozen 2.955) | rms|M|vh 0.806
+A1_onebody@cand39 | 0 | train_stream | 1566 ± 1.6e+02 | 3119 ± 5.2e+02 | -0.983 ± 0.147 | 339.9 | 1193 | 3071 | 5.221 (frozen 10.396) | rms|M|vh 0.687
+A1_onebody@cand39 | 300 | train_stream | 873.6 ± 93 | 889.4 ± 72 | -0.020 ± 0.051 | 253 | 607.9 | 881.2 | 2.912 (frozen 2.965) | rms|M|vh 0.599
+A1_onebody@cand39 | 1000 | train_stream | 815.6 ± 1.5e+02 | 627.9 ± 1.6e+02 | +0.237 ± 0.068 | 213.9 | 605.1 | 634 | 2.719 (frozen 2.093) | rms|M|vh 0.591
+A1_onebody@cand39 | 3000 | fresh_world_draws | 1088 ± 1.1e+02 | 994.7 ± 1.8e+02 | +0.089 ± 0.109 | 171.9 | 915.7 | 993.5 | 3.628 (frozen 3.316) | rms|M|vh 0.698
+A1_replica_R32@cand50 | 0 | train_stream | 2716 ± 5e+02 | 3178 ± 2.3e+02 | -0.203 ± 0.279 | -4389 | 6576 | 3086 | 0.141 (frozen 0.166) | rms|M|vh 0.137
+A1_replica_R32@cand50 | 300 | train_stream | 1767 ± 3.3e+02 | 1270 ± 1.7e+02 | +0.276 ± 0.040 | -4615 | 6216 | 1269 | 0.092 (frozen 0.066) | rms|M|vh 0.108
+A1_replica_R32@cand50 | 1000 | train_stream | 1434 ± 1.8e+02 | 931.7 ± 2e+02 | +0.349 ± 0.119 | -4570 | 5892 | 982.2 | 0.075 (frozen 0.049) | rms|M|vh 0.110
+A1_replica_R32@cand50 | 3000 | fresh_world_draws | 1259 ± 84 | 822.7 ± 2.4e+02 | +0.341 ± 0.215 | -4579 | 5875 | 841.5 | 0.066 (frozen 0.043) | rms|M|vh 0.098
+A1_onebody@cand50 | 0 | train_stream | 517.7 ± 68 | 195.2 ± 46 | +0.622 ± 0.076 | 483.9 | 18.9 | 193.1 | 1.726 (frozen 0.651) | rms|M|vh 0.137
+A1_onebody@cand50 | 300 | train_stream | 494 ± 71 | 238.8 ± 1.3e+02 | +0.527 ± 0.201 | 415.1 | 66.57 | 235 | 1.647 (frozen 0.796) | rms|M|vh 0.230
+A1_onebody@cand50 | 1000 | train_stream | 459.1 ± 41 | 270 ± 8.6 | +0.409 ± 0.057 | 286.1 | 176.2 | 273.3 | 1.530 (frozen 0.900) | rms|M|vh 0.269
+A1_onebody@cand50 | 3000 | fresh_world_draws | 472.2 ± 93 | 398.9 ± 36 | +0.126 ± 0.241 | 204.1 | 269.8 | 397.5 | 1.574 (frozen 1.330) | rms|M|vh 0.359
+
+reproduction check:
+   {'arm': 'A1_replica', 'seed': 0, 'Q_diag': 419307.296474446, 'Q_frozen': 419307.296474446, 'abs_diff': 0.0}
+   {'arm': 'A1_replica', 'seed': 1, 'Q_diag': 368737.5939572667, 'Q_frozen': 368737.5939572667, 'abs_diff': 0.0}
+   {'arm': 'A1_replica', 'seed': 2, 'Q_diag': 361606.9735374819, 'Q_frozen': 361606.9735374819, 'abs_diff': 0.0}
+   {'arm': 'A1_replica', 'seed': 0, 'which': 'exp2_full_stream', 'Q_diag': 419307.296474446, 'Q_frozen': 419307.296474446, 'abs_diff': 0.0}
+   {'arm': 'A1_replica', 'seed': 1, 'which': 'exp2_full_stream', 'Q_diag': 368737.5939572667, 'Q_frozen': 368737.5939572667, 'abs_diff': 0.0}
+   {'arm': 'A1_replica', 'seed': 2, 'which': 'exp2_full_stream', 'Q_diag': 361606.9735374819, 'Q_frozen': 361606.9735374819, 'abs_diff': 0.0}
+   {'arm': 'A1_onebody', 'seed': 0, 'which': 'exp2_full_stream', 'Q_diag': 4446.224721839499, 'Q_frozen': 4446.224721839499, 'abs_diff': 0.0}
+   {'arm': 'A1_onebody', 'seed': 1, 'which': 'exp2_full_stream', 'Q_diag': 4715.270042955642, 'Q_frozen': 4715.270042955642, 'abs_diff': 0.0}
+   {'arm': 'A1_onebody', 'seed': 2, 'which': 'exp2_full_stream', 'Q_diag': 4558.849853306744, 'Q_frozen': 4558.849853306744, 'abs_diff': 0.0}
+   {'arm': 'A1_onebody', 'seed': 0, 'Q_diag': 4446.224721839499, 'Q_frozen': 4446.224721839499, 'abs_diff': 0.0}
+   {'arm': 'A1_onebody', 'seed': 1, 'Q_diag': 4715.270042955642, 'Q_frozen': 4715.270042955642, 'abs_diff': 0.0}
+   {'arm': 'A1_onebody', 'seed': 2, 'Q_diag': 4558.849853306744, 'Q_frozen': 4558.849853306744, 'abs_diff': 0.0}

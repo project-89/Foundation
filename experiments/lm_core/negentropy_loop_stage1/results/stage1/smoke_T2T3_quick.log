@@ -1,0 +1,121 @@
+[    0.1s] tasks ['T2', 'T3'] seed 0: n_stream 300, k 2, seeds 1, workers 8, arms ['A1_onebody', 'A1_replica', 'B_precise', 'C_gaussian_twin', 'D_backprop', 'E_reservoir_pos', 'E_reservoir_signed', 'F_kv', 'G_heat_matched', 'H_native_clr', 'I_frozen', 'I_shuffled'], tied {'G_heat_matched': 'A1_replica', 'I_shuffled': 'A1_replica'}
+[   22.6s] T2 select I_frozen             cand  21 val -1.1669 (22.0s)
+[   27.0s] T2 select A1_replica           cand  21 val -0.2069 (26.4s)
+[   29.7s] T2 select A1_replica           cand  39 val -0.2523 (29.1s)
+[   29.7s] T2 selected A1_replica: cand 21 hp {'eta': 0.01, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val -0.2069
+[   45.7s] T2 select I_frozen             cand   2 val -0.4745 (45.1s)
+[   45.7s] T2 selected I_frozen: cand 2 hp {'frozen_scale': 0.0725, 'frozen_h_scale': 0.0, 'n_hid': 24} val -0.4745
+[   48.7s] T2 select H_native_clr         cand  39 val -0.4704 (26.0s)
+[   52.6s] T2 select H_native_clr         cand  21 val -0.4904 (25.6s)
+[   52.6s] T2 selected H_native_clr: cand 39 hp {'eta': 0.02, 'lam': 0.2173913043478261, 'n_hid': 12, 'init_scale': 0.5} val -0.4704
+[   91.4s] T3 select B_precise            cand  39 val +0.1632 (90.9s)
+[   94.9s] T3 select B_precise            cand  21 val +0.1116 (94.4s)
+[   94.9s] T3 selected B_precise: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val +0.1632
+[  114.1s] T2 final  G_heat_matched       seed 0 test -0.9818 (65.4s)
+[  116.4s] T2 final  I_shuffled           seed 0 test -0.4071 (63.8s)
+[  118.6s] T2 select B_precise            cand  39 val -0.2284 (118.1s)
+[  119.4s] T2 select B_precise            cand  21 val -0.1741 (118.9s)
+[  119.4s] T2 selected B_precise: cand 21 hp {'eta': 0.01, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val -0.1741
+[  122.1s] T3 select A1_replica           cand  39 val +0.1733 (5.7s)
+[  122.7s] T2 final  A1_replica           seed 0 test +0.0507 (92.9s)
+[  129.2s] T3 select A1_replica           cand  21 val +0.1042 (10.6s)
+[  129.2s] T3 selected A1_replica: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val +0.1733
+[  130.6s] T3 select I_frozen             cand   2 val -0.4223 (16.4s)
+[  134.5s] T2 final  I_frozen             seed 0 test -0.3508 (88.7s)
+[  146.6s] T2 select A1_onebody           cand  39 val -0.2726 (24.5s)
+[  149.4s] T2 select A1_onebody           cand  21 val -0.2748 (26.7s)
+[  149.4s] T2 selected A1_onebody: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val -0.2726
+[  154.7s] T2 final  H_native_clr         seed 0 test -0.3647 (63.3s)
+[  168.5s] T3 final  I_shuffled           seed 0 test -0.1625 (34.0s)
+[  169.3s] T2 select C_gaussian_twin      cand  39 val -0.0590 (22.7s)
+[  170.2s] T3 final  G_heat_matched       seed 0 test -0.5991 (39.6s)
+[  175.5s] T2 select C_gaussian_twin      cand  21 val -0.1580 (20.9s)
+[  175.5s] T2 selected C_gaussian_twin: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val -0.0590
+[  176.9s] T3 select E_reservoir_pos      cand  39 val +0.2141 (6.7s)
+[  179.3s] T2 select E_reservoir_signed   cand  39 val -0.1056 (10.8s)
+[  181.2s] T2 select E_reservoir_pos      cand  39 val -0.1349 (11.9s)
+[  183.6s] T2 select E_reservoir_signed   cand  21 val -0.1820 (6.7s)
+[  183.6s] T2 selected E_reservoir_signed: cand 39 hp {'n_hid': 12, 'g_in': 3.0, 'g_rec': 0.5, 'lr': 0.003, 'include_input': True} val -0.1056
+[  185.7s] T3 select E_reservoir_signed   cand  39 val +0.2497 (6.4s)
+[  188.0s] T2 select E_reservoir_pos      cand  21 val -0.1697 (6.8s)
+[  188.0s] T2 selected E_reservoir_pos: cand 39 hp {'n_hid': 12, 'g_in': 3.0, 'g_rec': 0.5, 'lr': 0.003, 'include_input': True} val -0.1349
+[  190.4s] T3 select I_frozen             cand  21 val -1.1979 (4.7s)
+[  190.4s] T3 selected I_frozen: cand 2 hp {'frozen_scale': 0.0725, 'frozen_h_scale': 0.0, 'n_hid': 24} val -0.4223
+[  192.0s] T3 final  A1_replica           seed 0 test -0.0411 (62.8s)
+[  199.8s] T3 select H_native_clr         cand  39 val -0.4172 (7.8s)
+[  203.0s] T2 final  A1_onebody           seed 0 test +0.0372 (53.7s)
+[  206.9s] T3 select H_native_clr         cand  21 val -0.4933 (7.1s)
+[  206.9s] T3 selected H_native_clr: cand 39 hp {'eta': 0.02, 'lam': 0.2173913043478261, 'n_hid': 12, 'init_scale': 0.5} val -0.4172
+[  208.0s] T2 final  E_reservoir_signed   seed 0 test -0.0854 (24.4s)
+[  209.7s] T3 select A1_onebody           cand  39 val +0.0772 (6.6s)
+[  212.2s] T2 final  E_reservoir_pos      seed 0 test -0.1227 (24.3s)
+[  213.2s] T3 select A1_onebody           cand  21 val +0.0268 (5.1s)
+[  213.2s] T3 selected A1_onebody: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val +0.0772
+[  213.3s] T3 select E_reservoir_pos      cand  21 val +0.2014 (3.6s)
+[  213.3s] T3 selected E_reservoir_pos: cand 39 hp {'n_hid': 12, 'g_in': 3.0, 'g_rec': 0.5, 'lr': 0.003, 'include_input': True} val +0.2141
+[  215.7s] T3 select E_reservoir_signed   cand  21 val +0.1974 (3.5s)
+[  215.7s] T3 selected E_reservoir_signed: cand 39 hp {'n_hid': 12, 'g_in': 3.0, 'g_rec': 0.5, 'lr': 0.003, 'include_input': True} val +0.2497
+[  220.4s] T2 final  C_gaussian_twin      seed 0 test +0.1771 (44.8s)
+[  220.8s] T3 final  B_precise            seed 0 test -0.0574 (125.8s)
+[  226.4s] T3 select C_gaussian_twin      cand  39 val +0.1175 (6.0s)
+[  226.8s] T2 select F_kv                 cand   8 val +0.4332 (0.4s)
+[  226.9s] T2 select F_kv                 cand   4 val +0.4298 (0.1s)
+[  226.9s] T2 selected F_kv: cand 8 hp {'cue_noise_kappa': 8.0, 'eviction': 'reservoir', 'auto_decay': 1.0} val +0.4332
+[  227.2s] T2 final  F_kv                 seed 0 test +0.4958 (0.2s)
+[  227.7s] T3 select F_kv                 cand   8 val +0.5987 (0.5s)
+[  228.0s] T3 select C_gaussian_twin      cand  21 val +0.0989 (7.2s)
+[  228.0s] T3 selected C_gaussian_twin: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val +0.1175
+[  228.0s] T3 select F_kv                 cand   4 val +0.5987 (0.3s)
+[  228.0s] T3 selected F_kv: cand 4 hp {'cue_noise_kappa': None, 'eviction': 'fifo', 'auto_decay': 0.998} val +0.5987
+[  228.0s] T3 final  E_reservoir_pos      seed 0 test +0.1064 (14.7s)
+[  228.1s] T2 select D_backprop           cand  23 val -0.5864 (0.1s)
+[  228.2s] T2 select D_backprop           cand  45 val -0.5555 (0.1s)
+[  228.2s] T2 selected D_backprop: cand 45 hp {'hidden': [8, 8], 'lr': 0.03, 'wd': 0.0, 'input_noise_kappa': 8.0} val -0.5555
+[  228.3s] T2 final  D_backprop           seed 0 test -0.2696 (0.1s)
+[  228.3s] T3 select D_backprop           cand  23 val +0.1577 (0.1s)
+[  228.4s] T3 select D_backprop           cand  45 val +0.2304 (0.1s)
+[  228.4s] T3 selected D_backprop: cand 45 hp {'hidden': [8, 8], 'lr': 0.03, 'wd': 0.0, 'input_noise_kappa': 8.0} val +0.2304
+[  228.5s] T3 final  D_backprop           seed 0 test -0.1790 (0.0s)
+[  228.6s] T3 final  F_kv                 seed 0 test +0.1281 (0.6s)
+[  233.2s] T3 final  H_native_clr         seed 0 test -0.4289 (26.3s)
+[  233.9s] T3 final  E_reservoir_signed   seed 0 test +0.0438 (18.1s)
+[  234.1s] T3 final  I_frozen             seed 0 test -0.4797 (43.6s)
+[  240.6s] T3 final  A1_onebody           seed 0 test -0.1161 (27.4s)
+[  245.8s] T3 final  C_gaussian_twin      seed 0 test +0.0475 (17.8s)
+[  252.5s] T2 final  B_precise            seed 0 test +0.0704 (133.1s)
+
+[T2] wrote /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/results/stage1/smoke_T2T3_quick/stage1_T2_ts0_n300_k2_s1_quick_20260922_150645.json
+[T2] Bayes ceiling (test): 0.9173   invocation wall 252.6s
+arm                    sel     test bits (sd) untrained   circ     Q_bath        eff  clos_rel params   mem B   jobs s
+A1_onebody               2            +0.0372    -1.442  0.941       1880   0.004112   1.7e-03    342    2736    104.8
+A1_replica               2            +0.0507    -1.442  0.911  3.966e+04  0.0002656   8.0e-04    342    2736    148.4
+B_precise                2            +0.0704    -1.442  0.899  5.011e+05  2.923e-05   7.2e-04    342    2736    370.1
+C_gaussian_twin          2            +0.1771    -0.465  0.793       6304   0.005841   4.4e-16    337    2696     88.4
+D_backprop               2            -0.2696    -0.431  1.048          -          -         -    512    4096      0.2
+E_reservoir_pos          2            -0.1227    -0.760  1.196  9.971e+04  -0.000256   2.1e-03   1376   12112     42.9
+E_reservoir_signed       2            -0.0854    -0.619  1.122  8.964e+04 -0.0001982   1.9e-03   1376   12112     42.0
+F_kv                     2            +0.4958    -0.355  0.702          -          -         -   1800    5160      0.7
+G_heat_matched        tied            -0.9818    -1.442  1.763  3.988e+04   -0.00512   1.3e-03    342    2736     65.4
+H_native_clr             2            -0.3647    -1.442  1.609  1.297e+04  -0.005846   2.0e-03    342    2736    114.9
+I_frozen                 2            -0.3508    -0.351  1.531       3588   -0.02033   1.4e-03    930    7440    155.8
+I_shuffled            tied            -0.4071    -1.442  1.527  3.285e+04  -0.002577   1.0e-03    342    2736     63.8
+[T2] check G shadow heat == A1_replica heat: seed 0: |dQ| 0, Q_G/Q_A1 1.0055
+
+[T3] wrote /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/results/stage1/smoke_T2T3_quick/stage1_T3_ts0_n300_k2_s1_quick_20260922_150645.json
+[T3] Bayes ceiling (test): 0.7421   invocation wall 252.6s
+arm                    sel     test bits (sd) untrained   circ     Q_bath        eff  clos_rel params   mem B   jobs s
+A1_onebody               2            -0.1161    -0.786  0.949       1830   -0.01319   2.9e-03    342    2736     39.2
+A1_replica               2            -0.0411    -0.786  0.937  3.936e+04 -0.0002171   5.9e-04    342    2736     79.1
+B_precise                2            -0.0574    -0.786  0.944  5.495e+05 -2.174e-05   3.2e-04    342    2736    311.1
+C_gaussian_twin          2            +0.0475    -0.392  0.947       4298   0.002299   6.6e-17    337    2696     31.0
+D_backprop               2            -0.1790    -0.596  0.941          -          -         -    512    4096      0.2
+E_reservoir_pos          2            +0.1064    -0.672  0.900  9.688e+04  0.0002284   2.0e-03   1376   12112     25.0
+E_reservoir_signed       2            +0.0438    -0.758  0.998  8.632e+04  0.0001055   1.8e-03   1376   12112     28.0
+F_kv                     2            +0.1281    -0.473  0.991          -          -         -   1800    5160      1.4
+G_heat_matched        tied            -0.5991    -0.786  1.332  3.935e+04  -0.003166   1.5e-03    342    2736     39.6
+H_native_clr             2            -0.4289    -0.786  1.210  1.622e+04  -0.005497   2.3e-03    342    2736     41.2
+I_frozen                 2            -0.4797    -0.480  1.598       3982   -0.02505   1.7e-03    930    7440     64.7
+I_shuffled            tied            -0.1625    -0.786  0.998  2.789e+04  -0.001212   6.9e-04    342    2736     34.0
+[T3] check G shadow heat == A1_replica heat: seed 0: |dQ| 0, Q_G/Q_A1 0.9997
+python3 $D/run_stage1.py --task T2,T3 --quick --workers 8 --out-dir   739.73s user 187.79s system 366% cpu 4:13.05 total
+EXIT=0

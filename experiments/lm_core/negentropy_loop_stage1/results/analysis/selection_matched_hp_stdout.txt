@@ -1,0 +1,18 @@
+== T1 (val score: T1 val; T2 mean of 4 eval points; T3 in-distribution val)
+cand | hp | one val | rep val | B val | Q_one | Q_rep | Q_B | Q_rep/Q_one | per-chain Q_rep/Q_one | Q_B/Q_rep
+1 | eta 0.005 lam 0.0001 nh 6 init 0.5 | 0.225 | 0.283 | 0.280 | 3.63e+03 | 1.51e+05 | 2.51e+06 | 41.7 | 0.652 | 16.6
+21 | eta 0.01 lam 0.0001 nh 12 init 0.5 | 0.266 | 0.317 | 0.346 | 6.92e+03 | 2.87e+05 | 4.78e+06 | 41.5 | 0.648 | 16.7
+39 | eta 0.02 lam 0.0001 nh 12 init 0.5 | 0.276 | 0.322* | 0.368* | 8.71e+03 | 3.8e+05 | 5.82e+06 | 43.7 | 0.682 | 15.3
+50 | eta 0.02 lam 0.01 nh 12 init 0.1 | 0.284* | 0.277 | 0.286 | 4.47e+03 | 1.51e+04 | 1.24e+05 | 3.4 | 0.053 | 8.2
+== T2 (val score: T1 val; T2 mean of 4 eval points; T3 in-distribution val)
+cand | hp | one val | rep val | B val | Q_one | Q_rep | Q_B | Q_rep/Q_one | per-chain Q_rep/Q_one | Q_B/Q_rep
+1 | eta 0.005 lam 0.0001 nh 6 init 0.5 | -0.236* | -0.273* | -0.302* | 5.21e+03 | 1.49e+05 | 2.44e+06 | 28.6 | 0.447 | 16.4
+21 | eta 0.01 lam 0.0001 nh 12 init 0.5 | -0.254 | -0.342 | -0.331 | 8.35e+03 | 2.68e+05 | 4.07e+06 | 32.1 | 0.502 | 15.2
+39 | eta 0.02 lam 0.0001 nh 12 init 0.5 | -0.417 | -0.464 | -0.436 | 1.06e+04 | 3.01e+05 | 4.65e+06 | 28.4 | 0.444 | 15.5
+50 | eta 0.02 lam 0.01 nh 12 init 0.1 | -0.372 | -0.421 | -0.397 | 5.73e+03 | 2.25e+04 | 2.68e+05 | 3.9 | 0.061 | 11.9
+== T3 (val score: T1 val; T2 mean of 4 eval points; T3 in-distribution val)
+cand | hp | one val | rep val | B val | Q_one | Q_rep | Q_B | Q_rep/Q_one | per-chain Q_rep/Q_one | Q_B/Q_rep
+1 | eta 0.005 lam 0.0001 nh 6 init 0.5 | 0.192* | 0.230 | 0.255 | 4.77e+03 | 1.52e+05 | 2.72e+06 | 31.8 | 0.497 | 17.9
+21 | eta 0.01 lam 0.0001 nh 12 init 0.5 | 0.189 | 0.219 | 0.268 | 8.02e+03 | 2.4e+05 | 4.55e+06 | 29.9 | 0.467 | 19.0
+39 | eta 0.02 lam 0.0001 nh 12 init 0.5 | 0.184 | 0.252* | 0.356* | 1.02e+04 | 3.64e+05 | 5.66e+06 | 35.7 | 0.557 | 15.5
+50 | eta 0.02 lam 0.01 nh 12 init 0.1 | 0.153 | 0.173 | 0.176 | 5.76e+03 | 1.16e+04 | 7.62e+04 | 2.0 | 0.031 | 6.6

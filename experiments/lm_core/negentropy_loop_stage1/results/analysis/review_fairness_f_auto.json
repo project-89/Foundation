@@ -1,0 +1,415 @@
+{
+ "label": "EXPLORATORY/POST-HOC (review of fairness.md; not preregistered)",
+ "doc": "EXPLORATORY / POST-HOC (adversarial review of fairness.md; NOT preregistered, NOT a verdict source).\n\nfairness.md's 8-bit comparison gives F 57 / 26 stored samples (A1's parameter count at 1 byte each)\nbut runs F with its FIXED class-default bandwidth (no tuning), while A1 had its val-selected hp.\nThis script runs F_kv at the same capacities with F's own on-stream (prequential) bandwidth choice\n('auto', the frozen default), i.e. excluding F's 3360-byte score table from the budget exactly as\nA1's persistent chain state (6-9 KB) and D's Adam state are excluded.\n\nFixed before running: variants F_c57_auto {capacity 57}, F_c26_auto {capacity 26}; hp = the\nmemory-matched run's selected hp per task (same F_BASE as diag_fairness_runs.py); the runner's\nown run_job ('select' seed 1000 on val, 'final' seeds 0..2 on test). Nothing is chosen on test.\nnegloop / run_stage1 imported read-only (no bytecode). <= 4 processes. Writes only here.\n",
+ "rows": [
+  {
+   "variant": "F_c57_auto",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": 0.29250792784883356,
+   "test": null,
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": null,
+   "test": {
+    "bits": 0.3843565223541454,
+    "se": 0.022055627894195406,
+    "circ_err": 0.48207845615183526,
+    "per_coord": [
+     0.12025176354474776,
+     0.6484612811635421
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": null,
+   "test": {
+    "bits": 0.3843565223541454,
+    "se": 0.022055627894195406,
+    "circ_err": 0.48207845615183526,
+    "per_coord": [
+     0.12025176354474776,
+     0.6484612811635421
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": null,
+   "test": {
+    "bits": 0.3843565223541454,
+    "se": 0.022055627894195406,
+    "circ_err": 0.48207845615183526,
+    "per_coord": [
+     0.12025176354474776,
+     0.6484612811635421
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": 0.10055692745684794,
+   "test": null,
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": null,
+   "test": {
+    "bits": 0.05178495743603287,
+    "se": 0.02907857919941545,
+    "circ_err": 0.8295041268050022,
+    "per_coord": [
+     0.08579841908794243,
+     0.01777149578412338
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": null,
+   "test": {
+    "bits": 0.16513778408813076,
+    "se": 0.03410838727794651,
+    "circ_err": 0.8121526836201433,
+    "per_coord": [
+     0.21687114172564326,
+     0.11340442645061852
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": null,
+   "test": {
+    "bits": 0.0742376185099275,
+    "se": 0.029825371778407238,
+    "circ_err": 0.8994289355724059,
+    "per_coord": [
+     0.04073495375471141,
+     0.10774028326514355
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": 0.34376214995576987,
+   "test": null,
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": null,
+   "test": {
+    "bits": 0.006771566348966968,
+    "se": 0.020306393212999964,
+    "circ_err": 1.0373937461163998,
+    "per_coord": [
+     -0.17242701361852145,
+     0.18597014631645506
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": null,
+   "test": {
+    "bits": 0.006771566348966968,
+    "se": 0.020306393212999964,
+    "circ_err": 1.0373937461163998,
+    "per_coord": [
+     -0.17242701361852145,
+     0.18597014631645506
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c57_auto",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 342,
+   "memory_bytes": 3702,
+   "val_score": null,
+   "test": {
+    "bits": 0.006771566348966968,
+    "se": 0.020306393212999964,
+    "circ_err": 1.0373937461163998,
+    "per_coord": [
+     -0.17242701361852145,
+     0.18597014631645506
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": 0.1495733189006035,
+   "test": null,
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": null,
+   "test": {
+    "bits": 0.22969445237851602,
+    "se": 0.019488993451068054,
+    "circ_err": 0.5261862630296863,
+    "per_coord": [
+     -0.029329622863520123,
+     0.48871852762055196
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": null,
+   "test": {
+    "bits": 0.22969445237851602,
+    "se": 0.019488993451068054,
+    "circ_err": 0.5261862630296863,
+    "per_coord": [
+     -0.029329622863520123,
+     0.48871852762055196
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": null,
+   "test": {
+    "bits": 0.22969445237851602,
+    "se": 0.019488993451068054,
+    "circ_err": 0.5261862630296863,
+    "per_coord": [
+     -0.029329622863520123,
+     0.48871852762055196
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": -0.03894892562642862,
+   "test": null,
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": null,
+   "test": {
+    "bits": -0.02466177921294916,
+    "se": 0.026177731110677484,
+    "circ_err": 0.9711868669707053,
+    "per_coord": [
+     0.020050683814938162,
+     -0.06937424224083642
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": null,
+   "test": {
+    "bits": 0.08961897690939673,
+    "se": 0.025339860253251235,
+    "circ_err": 0.8835945012226599,
+    "per_coord": [
+     0.11955026938708886,
+     0.05968768443170454
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": null,
+   "test": {
+    "bits": 0.017320116588032536,
+    "se": 0.02892028071592018,
+    "circ_err": 0.9045182757772089,
+    "per_coord": [
+     -0.02455968389558802,
+     0.059199917071653105
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": 0.19774744604798258,
+   "test": null,
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": null,
+   "test": {
+    "bits": -0.020957758924712574,
+    "se": 0.01649122334886363,
+    "circ_err": 1.0219120667267647,
+    "per_coord": [
+     0.03897755519590992,
+     -0.08089307304533502
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": null,
+   "test": {
+    "bits": -0.020957758924712574,
+    "se": 0.01649122334886363,
+    "circ_err": 1.0219120667267647,
+    "per_coord": [
+     0.03897755519590992,
+     -0.08089307304533502
+    ]
+   },
+   "error": null
+  },
+  {
+   "variant": "F_c26_auto",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 156,
+   "memory_bytes": 3516,
+   "val_score": null,
+   "test": {
+    "bits": -0.020957758924712574,
+    "se": 0.01649122334886363,
+    "circ_err": 1.0219120667267647,
+    "per_coord": [
+     0.03897755519590992,
+     -0.08089307304533502
+    ]
+   },
+   "error": null
+  }
+ ],
+ "wall_s": 3.584525999845937
+}

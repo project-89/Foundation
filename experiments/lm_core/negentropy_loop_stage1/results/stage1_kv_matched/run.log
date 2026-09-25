@@ -1,0 +1,41 @@
+[    0.2s] tasks ['T1', 'T2', 'T3'] seed 0: n_stream 3000, k 4, seeds 3, workers 3, arms ['F_kv'], tied {}
+[    2.1s] T2 select F_kv                 cand   4 val +0.0262 (1.6s)
+[    2.1s] T2 select F_kv                 cand   8 val +0.4321 (1.7s)
+[    2.1s] T2 select F_kv                 cand   2 val +0.4293 (1.7s)
+[    4.0s] T1 select F_kv                 cand   4 val +0.5278 (1.9s)
+[    4.1s] T1 select F_kv                 cand   8 val +0.4847 (2.0s)
+[    4.2s] T2 select F_kv                 cand   9 val -0.0216 (2.1s)
+[    4.2s] T2 selected F_kv: cand 8 hp {'cue_noise_kappa': 8.0, 'eviction': 'reservoir', 'auto_decay': 1.0} val +0.4321
+[    5.6s] T1 select F_kv                 cand   2 val +0.4847 (1.6s)
+[    5.6s] T1 select F_kv                 cand   9 val +0.5278 (1.5s)
+[    5.6s] T1 selected F_kv: cand 4 hp {'cue_noise_kappa': None, 'eviction': 'fifo', 'auto_decay': 0.998} val +0.5278
+[    5.8s] T2 final  F_kv                 seed 0 test +0.5304 (1.6s)
+[    7.2s] T2 final  F_kv                 seed 1 test +0.4857 (1.6s)
+[    7.2s] T2 final  F_kv                 seed 2 test +0.4379 (1.6s)
+[    7.3s] T1 final  F_kv                 seed 0 test +0.6114 (1.5s)
+[    8.7s] T1 final  F_kv                 seed 1 test +0.6114 (1.6s)
+[    8.8s] T1 final  F_kv                 seed 2 test +0.6114 (1.6s)
+[    8.8s] T3 select F_kv                 cand   8 val +0.6492 (1.5s)
+[   10.3s] T3 select F_kv                 cand   4 val +0.6628 (1.5s)
+[   10.3s] T3 select F_kv                 cand   2 val +0.6492 (1.5s)
+[   10.3s] T3 select F_kv                 cand   9 val +0.6546 (1.5s)
+[   10.3s] T3 selected F_kv: cand 4 hp {'cue_noise_kappa': None, 'eviction': 'fifo', 'auto_decay': 0.998} val +0.6628
+[   11.8s] T3 final  F_kv                 seed 1 test +0.0989 (1.5s)
+[   11.8s] T3 final  F_kv                 seed 2 test +0.0989 (1.5s)
+[   11.8s] T3 final  F_kv                 seed 0 test +0.0989 (1.5s)
+
+[T1] wrote results/stage1_kv_matched/stage1_T1_ts0_n3000_k4_s3_20260922_161312.json
+[T1] Bayes ceiling (test): 0.6810   invocation wall 11.9s
+arm                    sel     test bits (sd) untrained   circ     Q_bath        eff  clos_rel params   mem B   jobs s
+F_kv                     4    +0.6114 (0.000)    -0.740  0.442          -          -         -   2736    6096     11.6
+
+[T2] wrote results/stage1_kv_matched/stage1_T2_ts0_n3000_k4_s3_20260922_161312.json
+[T2] Bayes ceiling (test): 0.8444   invocation wall 11.9s
+arm                    sel     test bits (sd) untrained   circ     Q_bath        eff  clos_rel params   mem B   jobs s
+F_kv                     4    +0.4847 (0.046)    -0.428  0.706          -          -         -   2736    6096     11.8
+
+[T3] wrote results/stage1_kv_matched/stage1_T3_ts0_n3000_k4_s3_20260922_161312.json
+[T3] Bayes ceiling (test): 0.7199   invocation wall 11.9s
+arm                    sel     test bits (sd) untrained   circ     Q_bath        eff  clos_rel params   mem B   jobs s
+F_kv                     4    +0.0989 (0.000)    -0.495  0.958          -          -         -   2736    6096     10.6
+KV_EXIT=0

@@ -1,0 +1,51 @@
+
+=== A1_replica init_scale=frozen ===
+  repro seed0: diag Q_B|A 45812.518 frozen 45812.518 diff 0.000e+00
+  repro seed1: diag Q_B|A 40355.060 frozen 40355.060 diff 0.000e+00
+  repro seed2: diag Q_B|A 39981.266 frozen 39981.266 diff 0.000e+00
+  AB      Q_B per seed [45813.0, 40355.0, 39981.0] mean 42050 | ratio to scratch [0.684, 0.707, 0.763] mean 0.718 sd 0.040 | Wclamp 47022 Wparam -5103
+  B       Q_B per seed [66993.0, 57046.0, 52433.0] mean 58824 | ratio to scratch [1.0, 1.0, 1.0] mean 1.000 sd 0.000 | Wclamp 62309 Wparam -4484
+  shufAB  Q_B per seed [40753.0, 36619.0, 34760.0] mean 37377 | ratio to scratch [0.608, 0.642, 0.663] mean 0.638 sd 0.028 | Wclamp 42056 Wparam -4965
+  unifAB  Q_B per seed [23283.0, 27024.0, 25401.0] mean 25236 | ratio to scratch [0.348, 0.474, 0.484] mean 0.435 sd 0.076 | Wclamp 28545 Wparam -3728
+  window heat (seed mean), samples 1-50,51-100,...: scratch B [4862.0, 4181.0, 3504.0, 3093.0, 3114.0, 3505.0] ... last4 [2280.0, 2724.0, 2319.0, 2103.0]
+  AB      windows [2412.0, 2160.0, 2092.0, 1860.0, 2038.0, 2219.0] ... last4 [1976.0, 2330.0, 2148.0, 1830.0]
+     gap(scratch-AB) total 16774; share in first 100 samples 0.267, first 200 0.424, first 500 0.771; gap in last 500 samples 3846 (0.229)
+     ratio samples 1-100: [0.451, 0.524, 0.558]; ratio samples 501-1000: [0.798, 0.83, 0.917] mean 0.848
+  shufAB  windows [2322.0, 2120.0, 1993.0, 1767.0, 1832.0, 1953.0] ... last4 [1684.0, 2019.0, 1855.0, 1552.0]
+     gap(scratch-shufAB) total 21447; share in first 100 samples 0.215, first 200 0.347, first 500 0.689; gap in last 500 samples 6661 (0.311)
+     ratio samples 1-100: [0.428, 0.535, 0.531]; ratio samples 501-1000: [0.704, 0.723, 0.759] mean 0.729
+  unifAB  windows [1471.0, 1417.0, 1317.0, 1211.0, 1265.0, 1405.0] ... last4 [1159.0, 1275.0, 1151.0, 992.0]
+     gap(scratch-unifAB) total 33588; share in first 100 samples 0.183, first 200 0.304, first 500 0.624; gap in last 500 samples 12620 (0.376)
+     ratio samples 1-100: [0.24, 0.393, 0.352]; ratio samples 501-1000: [0.385, 0.529, 0.556] mean 0.490
+  norms AB      at B start: {'|K|': 4.528, '|K-K0|': 2.969, '|L|': 5.494, '|L-L0|': 4.206, '|h|': 2.015, '|h-h0|': 2.015}  at B end: {'|K|': 4.801, '|K-K0|': 4.064, '|L|': 4.994, '|L-L0|': 4.076, '|h|': 2.262, '|h-h0|': 2.262}
+  norms B       at B start: {'|K|': 5.285, '|K-K0|': 0.0, '|L|': 5.658, '|L-L0|': 0.0, '|h|': 0.0, '|h-h0|': 0.0}  at B end: {'|K|': 4.81, '|K-K0|': 3.365, '|L|': 5.125, '|L-L0|': 3.415, '|h|': 1.919, '|h-h0|': 1.919}
+  norms shufAB  at B start: {'|K|': 4.112, '|K-K0|': 2.497, '|L|': 4.687, '|L-L0|': 2.526, '|h|': 1.82, '|h-h0|': 1.82}  at B end: {'|K|': 4.623, '|K-K0|': 3.969, '|L|': 4.938, '|L-L0|': 3.918, '|h|': 2.205, '|h-h0|': 2.205}
+  norms unifAB  at B start: {'|K|': 3.551, '|K-K0|': 3.268, '|L|': 4.09, '|L-L0|': 3.027, '|h|': 0.22, '|h-h0|': 0.22}  at B end: {'|K|': 4.202, '|K-K0|': 4.178, '|L|': 4.592, '|L-L0|': 4.133, '|h|': 1.978, '|h-h0|': 1.978}
+
+=== A1_replica init_scale=0.1 ===
+  AB      Q_B per seed [2506.0, 1540.0, 1706.0] mean 1918 | ratio to scratch [0.677, 0.606, 0.614] mean 0.632 sd 0.039 | Wclamp 5132 Wparam -3145
+  B       Q_B per seed [3700.0, 2543.0, 2778.0] mean 3007 | ratio to scratch [1.0, 1.0, 1.0] mean 1.000 sd 0.000 | Wclamp 5786 Wparam -3124
+  window heat (seed mean), samples 1-50,51-100,...: scratch B [252.0, 214.0, 188.0, 189.0, 206.0, 208.0] ... last4 [106.0, 97.0, 81.0, 95.0]
+  AB      windows [97.0, 116.0, 85.0, 95.0, 125.0, 92.0] ... last4 [106.0, 81.0, 80.0, 78.0]
+     gap(scratch-AB) total 1089; share in first 100 samples 0.232, first 200 0.413, first 500 0.788; gap in last 500 samples 231 (0.212)
+     ratio samples 1-100: [0.655, 0.314, 0.355]; ratio samples 501-1000: [0.855, 0.767, 0.712] mean 0.778
+  norms AB      at B start: {'|K|': 1.809, '|K-K0|': 1.69, '|L|': 3.233, '|L-L0|': 3.311, '|h|': 2.157, '|h-h0|': 2.157}  at B end: {'|K|': 2.685, '|K-K0|': 2.685, '|L|': 2.488, '|L-L0|': 2.555, '|h|': 2.275, '|h-h0|': 2.275}
+  norms B       at B start: {'|K|': 1.057, '|K-K0|': 0.0, '|L|': 1.132, '|L-L0|': 0.0, '|h|': 0.0, '|h-h0|': 0.0}  at B end: {'|K|': 2.485, '|K-K0|': 2.396, '|L|': 2.473, '|L-L0|': 2.406, '|h|': 2.007, '|h-h0|': 2.007}
+
+=== C_gaussian_twin init_scale=frozen ===
+  repro seed0: diag Q_B|A 4283.804 frozen 4283.804 diff 0.000e+00
+  repro seed1: diag Q_B|A 3103.780 frozen 3103.780 diff 0.000e+00
+  repro seed2: diag Q_B|A 3119.042 frozen 3119.042 diff 0.000e+00
+  AB      Q_B per seed [4284.0, 3104.0, 3119.0] mean 3502 | ratio to scratch [0.58, 0.584, 0.69] mean 0.618 sd 0.062 | Wclamp 11895 Wparam -8385
+  B       Q_B per seed [7385.0, 5314.0, 4521.0] mean 5740 | ratio to scratch [1.0, 1.0, 1.0] mean 1.000 sd 0.000 | Wclamp 10593 Wparam -4990
+  shufAB  Q_B per seed [3972.0, 2639.0, 2902.0] mean 3171 | ratio to scratch [0.538, 0.497, 0.642] mean 0.559 sd 0.075 | Wclamp 10660 Wparam -7537
+  window heat (seed mean), samples 1-50,51-100,...: scratch B [756.0, 722.0, 670.0, 520.0, 459.0, 445.0] ... last4 [69.0, 112.0, 56.0, 82.0]
+  AB      windows [128.0, 212.0, 247.0, 409.0, 156.0, 246.0] ... last4 [107.0, 159.0, 113.0, 156.0]
+     gap(scratch-AB) total 2238; share in first 100 samples 0.508, first 200 0.747, first 500 1.097; gap in last 500 samples -216 (-0.097)
+     ratio samples 1-100: [0.275, 0.153, 0.24]; ratio samples 501-1000: [1.117, 1.164, 1.353] mean 1.212
+  shufAB  windows [159.0, 198.0, 216.0, 274.0, 168.0, 238.0] ... last4 [102.0, 145.0, 93.0, 143.0]
+     gap(scratch-shufAB) total 2569; share in first 100 samples 0.436, first 200 0.708, first 500 1.033; gap in last 500 samples -86 (-0.033)
+     ratio samples 1-100: [0.262, 0.173, 0.292]; ratio samples 501-1000: [1.039, 0.998, 1.227] mean 1.088
+  norms AB      at B start: {}  at B end: {}
+  norms B       at B start: {}  at B end: {}
+  norms shufAB  at B start: {}  at B end: {}

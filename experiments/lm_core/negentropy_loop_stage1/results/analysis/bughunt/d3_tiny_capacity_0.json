@@ -1,0 +1,42 @@
+{
+ "mode": "capacity_0",
+ "grid": 20,
+ "capacity_tT3": {
+  "bayes": {
+   "val|train": 0.2879901614913758,
+   "val|held": -0.683786016926295,
+   "val|fact": 0.25095893699049904,
+   "val_heldout|train": -0.27118260671008865,
+   "val_heldout|held": 0.6916979242705772,
+   "val_heldout|fact": 0.29182906630010874
+  },
+  "fits": [
+   {
+    "n_hid": 0,
+    "fit_world": "train",
+    "best_seed": 0,
+    "kl_bits_fit_world": 1.0491924135695354,
+    "kl_bits_train_world": 1.0491924135695354,
+    "kl_bits_fact_world": 0.9742134455265384,
+    "bits": {
+     "val": 0.07970943328998305,
+     "val_heldout": -0.09841183124364619
+    }
+   },
+   {
+    "n_hid": 0,
+    "fit_world": "fact",
+    "best_seed": 0,
+    "kl_bits_fit_world": 0.8973999028250315,
+    "kl_bits_train_world": 1.1232907044702078,
+    "kl_bits_fact_world": 0.8973999028250315,
+    "bits": {
+     "val": 0.07572140992467197,
+     "val_heldout": 0.08194955962735563
+    }
+   }
+  ],
+  "grid_check_note": "KL of the last fit at G=20 vs G=36: 0.89740 vs 0.89740"
+ },
+ "wall_s": 424.7671201659832
+}

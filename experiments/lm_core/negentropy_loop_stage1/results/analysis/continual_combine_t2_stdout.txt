@@ -1,0 +1,58 @@
+=== T2 reproduction checks
+A1_onebody           {'max_abs_diff_A_after_A_bits': 0.0, 'max_abs_diff_segA_ledger': 0.0, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [3, 3, 3]}
+A1_replica           {'max_abs_diff_A_after_A_bits': 0.0, 'max_abs_diff_segA_ledger': 0.0, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [3, 3, 3]}
+B_precise            {'max_abs_diff_A_after_A_bits': None, 'max_abs_diff_segA_ledger': None, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [0, 0, 3]}
+C_gaussian_twin      {'max_abs_diff_A_after_A_bits': 0.0, 'max_abs_diff_segA_ledger': 0.0, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [3, 3, 3]}
+D_backprop           {'max_abs_diff_A_after_A_bits': 0.0, 'max_abs_diff_segA_ledger': None, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [3, 0, 3]}
+E_reservoir_pos      {'max_abs_diff_A_after_A_bits': 0.0, 'max_abs_diff_segA_ledger': 0.0, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [3, 3, 3]}
+E_reservoir_signed   {'max_abs_diff_A_after_A_bits': 0.0, 'max_abs_diff_segA_ledger': 0.0, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [3, 3, 3]}
+F_kv                 {'max_abs_diff_A_after_A_bits': 0.0, 'max_abs_diff_segA_ledger': None, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [3, 0, 3]}
+F_kv_m456            {'max_abs_diff_A_after_A_bits': 0.0, 'max_abs_diff_segA_ledger': None, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [3, 0, 3]}
+H_native_clr         {'max_abs_diff_A_after_A_bits': 0.0, 'max_abs_diff_segA_ledger': 0.0, 'max_abs_diff_untrained_Aprime_bits': 0.0, 'n_checked': [3, 3, 3]}
+I_frozen             {'max_abs_diff_A_after_A_bits': None, 'max_abs_diff_segA_ledger': 0.0, 'max_abs_diff_untrained_Aprime_bits': None, 'n_checked': [0, 3, 0]}
+
+=== T2 ledgers: Q_A(scratch) Q_B|A Q_B|scratch ratio(B|A / B|scr) Q_A'|AB Q_A'|scr ratio  QBscr/QA
+A1_onebody           2541 1492 2504 0.594±0.050 [0.644, 0.595, 0.544] | 916 3072 0.295±0.071 | 0.987±0.015 | B|A / A'|AB 1.738 | Wp B|A 168.8 scr 163.3
+A1_replica           6.031e+04 4.205e+04 5.882e+04 0.718±0.040 [0.684, 0.707, 0.763] | 4.31e+04 8.139e+04 0.525±0.077 | 0.981±0.103 | B|A / A'|AB 1.016 | Wp B|A -5103 scr -4484
+B_precise            9.486e+05 7.357e+05 8.874e+05 0.832±0.076 [0.786, 0.79, 0.919] | 9.328e+05 1.229e+06 0.756±0.109 | 0.942±0.078 | B|A / A'|AB 0.806 | Wp B|A -4.022e+04 scr -3.872e+04
+C_gaussian_twin      6406 3502 5740 0.618±0.062 [0.58, 0.584, 0.69] | 2975 6836 0.460±0.117 | 0.922±0.154 | B|A / A'|AB 1.171 | Wp B|A -8385 scr -4990
+E_reservoir_pos      1.601e+05 1.105e+05 1.107e+05 0.997±0.006 [0.997, 1.003, 0.991] | 1.445e+05 1.443e+05 1.003±0.007 | 0.676±0.077 | B|A / A'|AB 0.751 | Wp B|A 0 scr 0
+E_reservoir_signed   1.212e+05 1.095e+05 1.093e+05 1.002±0.003 [1.002, 1.0, 1.006] | 1.168e+05 1.172e+05 0.997±0.000 | 0.850±0.195 | B|A / A'|AB 0.881 | Wp B|A 0 scr 0
+H_native_clr         1883 5.016 1903 0.003±0.001 [0.004, 0.001, 0.003] | 0.03739 2022 0.000±0.000 | 1.010±0.029 | B|A / A'|AB 20.460 | Wp B|A -49.22 scr 10.74
+I_frozen             1.063e+04 1.113e+04 1.148e+04 0.971±0.038 [0.975, 1.007, 0.932] | 1.145e+04 1.184e+04 0.967±0.018 | 1.105±0.164 | B|A / A'|AB 0.983 | Wp B|A 0 scr 0
+
+=== T2 bits: BB scratch, BB(withA)-BB(scratch), Bonly-on-A, AB - Bonly(A), A'A' scratch, A'A'(hist)-scratch [kept / revised]
+A1_onebody           BBscr +0.048 | dBB +0.029(sd0.040,ise0.007) | Bonly@A -1.496 | AB-Bonly +0.440(sd0.187,ise0.012) | A'scr +0.084 | dA' -0.017(sd0.035,ise0.012) kept +0.065±0.019 rev -0.097±0.012
+A1_replica           BBscr +0.142 | dBB +0.020(sd0.042,ise0.005) | Bonly@A -1.767 | AB-Bonly +0.276(sd0.065,ise0.013) | A'scr +0.121 | dA' +0.008(sd0.035,ise0.008) kept +0.098±0.012 rev -0.079±0.008
+B_precise            BBscr +0.154 | dBB +0.006(sd0.053,ise0.006) | Bonly@A -1.798 | AB-Bonly +0.318(sd0.049,ise0.014) | A'scr +0.134 | dA' +0.021(sd0.026,ise0.008) kept +0.083±0.012 rev -0.039±0.009
+C_gaussian_twin      BBscr +0.318 | dBB +0.025(sd0.009,ise0.004) | Bonly@A -0.999 | AB-Bonly +0.199(sd0.027,ise0.006) | A'scr +0.266 | dA' +0.041(sd0.012,ise0.005) kept +0.058±0.006 rev +0.025±0.009
+D_backprop           BBscr +0.498 | dBB +0.012(sd0.028,ise0.010) | Bonly@A -1.885 | AB-Bonly +0.473(sd0.115,ise0.022) | A'scr +0.565 | dA' +0.067(sd0.025,ise0.010) kept +0.077±0.015 rev +0.058±0.014
+E_reservoir_pos      BBscr +0.390 | dBB +0.013(sd0.010,ise0.009) | Bonly@A -1.875 | AB-Bonly +0.966(sd0.069,ise0.032) | A'scr +0.520 | dA' +0.003(sd0.006,ise0.010) kept +0.008±0.015 rev -0.002±0.015
+E_reservoir_signed   BBscr +0.434 | dBB +0.018(sd0.009,ise0.010) | Bonly@A -1.900 | AB-Bonly +1.065(sd0.024,ise0.036) | A'scr +0.521 | dA' -0.014(sd0.003,ise0.011) kept +0.005±0.017 rev -0.033±0.016
+F_kv                 BBscr +0.656 | dBB -0.119(sd0.001,ise0.014) | Bonly@A -1.850 | AB-Bonly +2.295(sd0.018,ise0.075) | A'scr +0.766 | dA' -0.212(sd0.006,ise0.024) kept +0.028±0.017 rev -0.447±0.039
+F_kv_m456            BBscr +0.628 | dBB -0.178(sd0.014,ise0.013) | Bonly@A -1.724 | AB-Bonly +2.097(sd0.078,ise0.066) | A'scr +0.742 | dA' -0.257(sd0.052,ise0.020) kept -0.007±0.016 rev -0.501±0.031
+H_native_clr         BBscr -0.537 | dBB +0.016(sd0.177,ise0.002) | Bonly@A -0.806 | AB-Bonly +0.073(sd0.058,ise0.002) | A'scr -0.436 | dA' +0.010(sd0.021,ise0.002) kept -0.009±0.003 rev +0.029±0.002
+
+=== T2 information gained on B in segment B, and per heat (nats/coord per k_B/sample)
+A1_onebody           untrained A -1.394 B -1.201 | B before B|A -1.986 dI_B|A +2.062 | dI_B|scr +1.249 | eff|A 9.76e-01 eff|scr 3.51e-01
+A1_replica           untrained A -1.394 B -1.201 | B before B|A -2.712 dI_B|A +2.873 | dI_B|scr +1.343 | eff|A 4.74e-02 eff|scr 1.59e-02
+B_precise            untrained A -1.394 B -1.201 | dI_B|scr +1.356
+C_gaussian_twin      untrained A -0.865 B -0.662 | B before B|A -1.089 dI_B|A +1.432 | dI_B|scr +0.980 | eff|A 2.91e-01 eff|scr 1.23e-01
+D_backprop           untrained A -0.946 B -0.673 | B before B|A -2.536 dI_B|A +3.046 | dI_B|scr +1.171
+E_reservoir_pos      untrained A -1.001 B -0.694 | B before B|A -2.172 dI_B|A +2.575 | dI_B|scr +1.084 | eff|A 1.80e-02 eff|scr 7.62e-03
+E_reservoir_signed   untrained A -0.930 B -0.678 | B before B|A -2.131 dI_B|A +2.583 | dI_B|scr +1.112 | eff|A 2.14e-02 eff|scr 9.00e-03
+F_kv                 untrained A -0.733 B -0.525 | B before B|A -2.459 dI_B|A +2.996 | dI_B|scr +1.181
+F_kv_m456            untrained A -0.733 B -0.525 | B before B|A -2.331 dI_B|A +2.781 | dI_B|scr +1.153
+H_native_clr         untrained A -0.776 B -0.501 | B before B|A -0.658 dI_B|A +0.137 | dI_B|scr -0.036 | eff|A 2.26e+01 eff|scr -1.05e-02
+
+=== A by prototype: A_after_B vs B-only model on A
+A1_onebody           p0:-1.60/-1.75 p1:-1.59/-2.04 p2:-0.62/-1.25 p3:-0.35/-0.90
+A1_replica           p0:-2.16/-2.06 p1:-2.24/-2.65 p2:-1.00/-1.46 p3:-0.48/-0.82
+B_precise            p0:-2.16/-2.13 p1:-2.29/-2.66 p2:-0.92/-1.49 p3:-0.46/-0.86
+C_gaussian_twin      p0:-1.54/-1.67 p1:-1.54/-1.82 p2:-0.24/-0.50 p3:+0.20/+0.07
+D_backprop           p0:-2.64/-3.23 p1:-2.43/-2.89 p2:-0.81/-1.46 p3:+0.32/+0.11
+E_reservoir_pos      p0:-2.20/-3.16 p1:-1.64/-3.21 p2:-0.10/-1.14 p3:+0.41/+0.13
+E_reservoir_signed   p0:-2.67/-3.61 p1:-1.10/-2.86 p2:+0.07/-1.15 p3:+0.45/+0.11
+F_kv                 p0:-0.03/-2.21 p1:+0.46/-3.77 p2:+0.63/-1.79 p3:+0.73/+0.46
+F_kv_m456            p0:-0.08/-2.01 p1:+0.33/-3.50 p2:+0.60/-1.65 p3:+0.66/+0.35
+H_native_clr         p0:-0.94/-1.01 p1:-0.76/-0.84 p2:-0.56/-0.58 p3:-0.65/-0.77

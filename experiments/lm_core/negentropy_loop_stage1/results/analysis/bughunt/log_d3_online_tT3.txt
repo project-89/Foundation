@@ -1,0 +1,11 @@
+[    0.2s] tT3 Bayes ceilings {'val|train': 0.288, 'val|held': -0.684, 'val|fact': 0.251, 'val_heldout|train': -0.271, 'val_heldout|held': 0.692, 'val_heldout|fact': 0.292}
+[   14.3s] tT3 100 A1 KL 1.4762 bits {'val': -0.075, 'val_heldout': -0.192} | exact-online KL 1.4642 bits {'val': -0.072, 'val_heldout': -0.188}
+[   27.3s] tT3 250 A1 KL 1.2789 bits {'val': 0.02, 'val_heldout': -0.158} | exact-online KL 1.2741 bits {'val': 0.017, 'val_heldout': -0.161}
+[   44.0s] tT3 500 A1 KL 1.1338 bits {'val': 0.074, 'val_heldout': -0.057} | exact-online KL 1.1363 bits {'val': 0.07, 'val_heldout': -0.073}
+[   80.3s] tT3 1000 A1 KL 1.0885 bits {'val': 0.066, 'val_heldout': -0.156} | exact-online KL 1.0941 bits {'val': 0.064, 'val_heldout': -0.159}
+[  115.0s] tT3 1500 A1 KL 1.1007 bits {'val': 0.069, 'val_heldout': -0.114} | exact-online KL 1.0982 bits {'val': 0.072, 'val_heldout': -0.103}
+[  155.0s] tT3 2000 A1 KL 1.1274 bits {'val': 0.078, 'val_heldout': -0.072} | exact-online KL 1.1195 bits {'val': 0.081, 'val_heldout': -0.07}
+[  223.8s] tT3 3000 A1 KL 1.1395 bits {'val': 0.05, 'val_heldout': -0.122} | exact-online KL 1.1271 bits {'val': 0.054, 'val_heldout': -0.117}
+[  235.3s] tT3 (3t) predict protocol vs exact: {'val': {'protocol_bits': 0.049763366934729374, 'exact_bits': 0.05015528404877396, 'mean_abs_prob_diff': 0.00046267164441242495, 'mean_tv': 0.0037013731552994005}, 'val_heldout': {'protocol_bits': -0.1207469841370847, 'exact_bits': -0.12207083958593737, 'mean_abs_prob_diff': 0.00048744217141383293, 'mean_tv': 0.003899537371310664}}
+[  249.0s] tT3 (1b) trained-regime grad check: {'n_windows': 3000, 'n_params': 30, 'max_abs_z': 2.342537130474166, 'n_abs_z_gt_3': 0, 'rms_exact': 0.04492683853019809, 'rms_est_minus_exact': 0.01012783910348944, 'rms_se': 0.010464200705795275, 'cos_est_exact': 0.9822997540582616}
+[  249.0s] done

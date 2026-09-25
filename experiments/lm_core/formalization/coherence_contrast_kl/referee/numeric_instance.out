@@ -1,0 +1,77 @@
+=== T1: |V|=5, |H|=3, u(K) = K*c + r (affine), random positive q, several beta ===
+  q = [0.013656 0.297677 0.042589 0.590825 0.055253]  sum(q) = 1.000000000000000  K0 = +1.156376
+ beta=1.7
+  crossEntropy_hasDerivAt                      claimed=+2.168888807018  cFD(1e-4)=+2.168888804730  cFD(1e-5)=+2.168888807019  cstep=+2.168888807018151  |cstep-claimed|=4.44e-16 rel=2.05e-16
+  klToMarginal_hasDerivAt                      claimed=+2.168888807018  cFD(1e-4)=+2.168888804732  cFD(1e-5)=+2.168888807019  cstep=+2.168888807018151  |cstep-claimed|=4.44e-16 rel=2.05e-16
+  relativeEntropy_modelMarginal_hasDerivAt     claimed=+2.168888807018  cFD(1e-4)=+2.168888804732  cFD(1e-5)=+2.168888807019  cstep=+2.168888807018151  |cstep-claimed|=4.44e-16 rel=2.05e-16
+  excessFreeEnergy_hasDerivAt (claim = -C)     claimed=+1.275816945305  cFD(1e-4)=+1.275816943962  cFD(1e-5)=+1.275816945312  cstep=+1.275816945304795  |cstep-claimed|=2.22e-16 rel=1.74e-16
+    identity F[q]-F_eq - KL/beta = -2.22e-16
+ beta=0.35
+  crossEntropy_hasDerivAt                      claimed=+0.156063908040  cFD(1e-4)=+0.156063907982  cFD(1e-5)=+0.156063908008  cstep=+0.156063908040461  |cstep-claimed|=5.55e-17 rel=3.56e-16
+  klToMarginal_hasDerivAt                      claimed=+0.156063908040  cFD(1e-4)=+0.156063907981  cFD(1e-5)=+0.156063908019  cstep=+0.156063908040461  |cstep-claimed|=5.55e-17 rel=3.56e-16
+  relativeEntropy_modelMarginal_hasDerivAt     claimed=+0.156063908040  cFD(1e-4)=+0.156063907981  cFD(1e-5)=+0.156063908047  cstep=+0.156063908040461  |cstep-claimed|=2.78e-17 rel=1.78e-16
+  excessFreeEnergy_hasDerivAt (claim = -C)     claimed=+0.445896880116  cFD(1e-4)=+0.445896879948  cFD(1e-5)=+0.445896880130  cstep=+0.445896880115604  |cstep-claimed|=1.11e-16 rel=2.49e-16
+    identity F[q]-F_eq - KL/beta = +6.66e-16
+ beta=0.0
+  crossEntropy_hasDerivAt                      claimed=-0.000000000000  cFD(1e-4)=+0.000000000000  cFD(1e-5)=+0.000000000000  cstep=-0.000000000000000  |cstep-claimed|=0.00e+00 rel=0.00e+00
+  klToMarginal_hasDerivAt                      claimed=-0.000000000000  cFD(1e-4)=+0.000000000000  cFD(1e-5)=+0.000000000000  cstep=+0.000000000000000  |cstep-claimed|=0.00e+00 rel=0.00e+00
+  relativeEntropy_modelMarginal_hasDerivAt     claimed=-0.000000000000  cFD(1e-4)=+0.000000000000  cFD(1e-5)=+0.000000000000  cstep=+0.000000000000000  |cstep-claimed|=0.00e+00 rel=0.00e+00
+ beta=-0.8
+  crossEntropy_hasDerivAt                      claimed=+1.093380375598  cFD(1e-4)=+1.093380374595  cFD(1e-5)=+1.093380375594  cstep=+1.093380375597973  |cstep-claimed|=0.00e+00 rel=0.00e+00
+  klToMarginal_hasDerivAt                      claimed=+1.093380375598  cFD(1e-4)=+1.093380374596  cFD(1e-5)=+1.093380375594  cstep=+1.093380375597973  |cstep-claimed|=0.00e+00 rel=0.00e+00
+  relativeEntropy_modelMarginal_hasDerivAt     claimed=+1.093380375598  cFD(1e-4)=+1.093380374597  cFD(1e-5)=+1.093380375605  cstep=+1.093380375597973  |cstep-claimed|=2.22e-16 rel=2.03e-16
+  excessFreeEnergy_hasDerivAt (claim = -C)     claimed=-1.366725469497  cFD(1e-4)=-1.366725468253  cFD(1e-5)=-1.366725469465  cstep=-1.366725469497466  |cstep-claimed|=2.22e-16 rel=1.62e-16
+    identity F[q]-F_eq - KL/beta = -2.22e-16
+  SIGN: dKL/dK(cstep)=+2.168888807018; -beta*C=+2.168888807018; +beta*C=-2.168888807018  -> matches -beta(clamped-free) [BM rule]
+  logMarginal vs log(sum_h joint Gibbs): max abs diff = 4.44e-16; sum of modelMarginal = 1.000000000000000
+  clampedMean vs E[A | v] from joint Gibbs: max abs diff = 1.11e-16
+
+=== T2: nonlinear u(K) (general hu), |V|=5, |H|=3 ===
+ beta=1.3
+  crossEntropy_hasDerivAt (nonlinear u)        claimed=+2.050425563745  cFD(1e-4)=+2.050425543807  cFD(1e-5)=+2.050425563493  cstep=+2.050425563744882  |cstep-claimed|=0.00e+00 rel=0.00e+00
+  klToMarginal_hasDerivAt (nonlinear u)        claimed=+2.050425563745  cFD(1e-4)=+2.050425543803  cFD(1e-5)=+2.050425563538  cstep=+2.050425563744882  |cstep-claimed|=0.00e+00 rel=0.00e+00
+ beta=-0.6
+  crossEntropy_hasDerivAt (nonlinear u)        claimed=-0.276850972853  cFD(1e-4)=-0.276850972826  cFD(1e-5)=-0.276850972858  cstep=-0.276850972853038  |cstep-claimed|=5.55e-17 rel=2.01e-16
+  klToMarginal_hasDerivAt (nonlinear u)        claimed=-0.276850972853  cFD(1e-4)=-0.276850972827  cFD(1e-5)=-0.276850972863  cstep=-0.276850972853038  |cstep-claimed|=5.55e-17 rel=2.01e-16
+
+=== T3: signed / zero q with sum = 1 (theorem only assumes sum q = 1) ===
+  q = [ 0.9  -0.4   0.    0.25  0.25], sum = 1.0
+  klToMarginal_hasDerivAt (signed q)           claimed=-0.339210788285  cFD(1e-4)=-0.339210788068  cFD(1e-5)=-0.339210788305  cstep=-0.339210788285407  |cstep-claimed|=2.78e-16 rel=8.18e-16
+  crossEntropy_hasDerivAt (signed q)           claimed=-0.339210788285  cFD(1e-4)=-0.339210788067  cFD(1e-5)=-0.339210788303  cstep=-0.339210788285407  |cstep-claimed|=2.78e-16 rel=8.18e-16
+
+=== T3b: is hq load-bearing? q with sum = 1.5 (hypothesis violated) ===
+  cstep=+1.713311195706  formula-as-stated=+0.898559983537 (diff 8.15e-01)  formula with (sum q)*free=+1.713311195706 (diff 2.22e-16)
+
+=== T4: Kuramoto grid instance (gridPhase, angles 2*pi*k/G) ===
+  |V|=36 |H|=36 edges=[(0, 1), (0, 2), (1, 3), (2, 3), (0, 3), (1, 2), (2, 2), (0, 2)] beta=1.3
+  kuramotoGrid_bond e0=0 (0, 1)                claimed=+0.167054424002  cFD(1e-4)=+0.167054423884  cFD(1e-5)=+0.167054424022  cstep=+0.167054424001894  |cstep-claimed|=8.33e-17 rel=4.98e-16
+  kuramotoGrid_bond e0=1 (0, 2)                claimed=+0.045418451888  cFD(1e-4)=+0.045418451869  cFD(1e-5)=+0.045418451888  cstep=+0.045418451888328  |cstep-claimed|=1.39e-17 rel=3.06e-16
+  kuramotoGrid_bond e0=2 (1, 3)                claimed=+0.089956977434  cFD(1e-4)=+0.089956977509  cFD(1e-5)=+0.089956977417  cstep=+0.089956977433709  |cstep-claimed|=1.39e-17 rel=1.54e-16
+  kuramotoGrid_bond e0=3 (2, 3)                claimed=+0.027400397366  cFD(1e-4)=+0.027400397384  cFD(1e-5)=+0.027400397368  cstep=+0.027400397366013  |cstep-claimed|=8.67e-17 rel=3.17e-15
+  kuramotoGrid_bond e0=4 (0, 3)                claimed=-0.012972910519  cFD(1e-4)=-0.012972910557  cFD(1e-5)=-0.012972910540  cstep=-0.012972910518825  |cstep-claimed|=8.50e-17 rel=6.55e-15
+  kuramotoGrid_bond e0=5 (1, 2)                claimed=-0.004180662423  cFD(1e-4)=-0.004180662419  cFD(1e-5)=-0.004180662405  cstep=-0.004180662422780  |cstep-claimed|=1.32e-16 rel=3.15e-14
+  kuramotoGrid_bond e0=6 (2, 2)                claimed=-0.000000000000  cFD(1e-4)=-0.000000000000  cFD(1e-5)=+0.000000000008  cstep=-0.000000000000000  |cstep-claimed|=2.09e-16 rel=2.09e+284
+  kuramotoGrid_bond e0=7 (0, 2)                claimed=+0.045418451888  cFD(1e-4)=+0.045418451869  cFD(1e-5)=+0.045418451888  cstep=+0.045418451888328  |cstep-claimed|=1.39e-17 rel=3.06e-16
+  --- all-edge A1 rule (kuramoto_contrastRule_descent / regularizedKL_directional) ---
+  kuramoto_contrastRule_descent (t=0)          claimed=-0.058493280553  cFD(1e-4)=-0.058493280553  cFD(1e-5)=-0.058493280547  cstep=-0.058493280553175  |cstep-claimed|=1.39e-17 rel=2.37e-16
+  regularizedKL_directional (random d)         claimed=-0.543845230103  cFD(1e-4)=-0.543845225643  cFD(1e-5)=-0.543845230094  cstep=-0.543845230102666  |cstep-claimed|=1.11e-16 rel=2.04e-16
+  claimed descent slope = -5.849328e-02 (<= 0: True)
+    finite step t=1.0: regKL(kappa + t*step) - regKL(kappa) = -5.430589e-02
+    finite step t=5.0: regKL(kappa + t*step) - regKL(kappa) = -1.915396e-01
+    finite step t=50.0: regKL(kappa + t*step) - regKL(kappa) = +3.460304e+00
+
+=== T5: convention check - symmetric K_ij summed over ORDERED pairs double-counts ===
+  tied ordered-pair K: dKL/dK=+2.388985579800; single-edge -beta*C=+1.194492789900; ratio=2.000000000000
+
+=== T6: contrast_check.py's instance, re-evaluated through the LEAN defs ===
+  v1v2  Lean-claimed=+0.569522607152  cstep=+0.569522607152  cFD(1e-5, contrast_check's step)=+0.569522607130  |cstep-claimed|=1.11e-16
+  v1h   Lean-claimed=+0.178656056469  cstep=+0.178656056469  cFD(1e-5, contrast_check's step)=+0.178656056460  |cstep-claimed|=8.33e-17
+  v2h   Lean-claimed=-0.033271339603  cstep=-0.033271339603  cFD(1e-5, contrast_check's step)=-0.033271339639  |cstep-claimed|=1.39e-17
+
+=== SUMMARY ===
+  worst |complex-step - claimed| over all Lean-claimed derivatives: 4.441e-16
+  worst |central FD(h=1e-5) - claimed| over all Lean-claimed derivatives: 2.514e-10
+  GATE (cstep < 1e-9 and cFD < 1e-6): PASS
+real 0.22
+user 0.11
+sys 0.03

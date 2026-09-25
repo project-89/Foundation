@@ -1,0 +1,7973 @@
+{
+ "label": "EXPLORATORY/POST-HOC (not preregistered; diagnostics only)",
+ "group": "F",
+ "workers": 4,
+ "wall_s": 14.68706745794043,
+ "rows": [
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.6114216261619363,
+    "se": 0.022540975692286854,
+    "circ_err": 0.44247403956650655,
+    "per_coord": [
+     0.28913305531574796,
+     0.9337101970081253
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.423805176307523,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 2.391698749968782,
+   "predict_s": 0.008723832899704576,
+   "train_s_per_sample": 0.0007972329166562607,
+   "wall_s": 2.4062221669591963,
+   "cpu_s": 1.7345309999999998
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.38155729427101015,
+   "val": {
+    "bits": 0.38155729427101015,
+    "se": 0.025798762164071707,
+    "circ_err": 0.46892338665924854,
+    "per_coord": [
+     0.07900123372197697,
+     0.6841133548200437
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "train_s": 0.022165208123624325,
+   "predict_s": 0.0016467918176203966,
+   "train_s_per_sample": 7.388402707874775e-06,
+   "wall_s": 0.024361290968954563,
+   "cpu_s": 0.024361999999999995
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.46019973682069765,
+    "se": 0.020104843540469954,
+    "circ_err": 0.4457701688436267,
+    "per_coord": [
+     0.15211608186801898,
+     0.7682833917733765
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3189861500716954,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.02225045789964497,
+   "predict_s": 0.0032605421729385853,
+   "train_s_per_sample": 7.416819299881657e-06,
+   "wall_s": 0.026191042037680745,
+   "cpu_s": 0.026190999999999853
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.46019973682069765,
+    "se": 0.020104843540469954,
+    "circ_err": 0.4457701688436267,
+    "per_coord": [
+     0.15211608186801898,
+     0.7682833917733765
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3189861500716954,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022515583084896207,
+   "predict_s": 0.003243040991947055,
+   "train_s_per_sample": 7.505194361632069e-06,
+   "wall_s": 0.02644666680134833,
+   "cpu_s": 0.026447999999999805
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.46019973682069765,
+    "se": 0.020104843540469954,
+    "circ_err": 0.4457701688436267,
+    "per_coord": [
+     0.15211608186801898,
+     0.7682833917733765
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3189861500716954,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022480833111330867,
+   "predict_s": 0.0030884158331900835,
+   "train_s_per_sample": 7.493611037110289e-06,
+   "wall_s": 0.026216916972771287,
+   "cpu_s": 0.026216999999999935
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.6114216261619363,
+    "se": 0.022540975692286854,
+    "circ_err": 0.44247403956650655,
+    "per_coord": [
+     0.28913305531574796,
+     0.9337101970081253
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.423805176307523,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 2.816618249984458,
+   "predict_s": 0.007540999911725521,
+   "train_s_per_sample": 0.0009388727499948194,
+   "wall_s": 2.8437237499747425,
+   "cpu_s": 1.8148450000000003
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.5277780743218116,
+   "val": {
+    "bits": 0.5277780743218116,
+    "se": 0.03351258605516827,
+    "circ_err": 0.47032358517302,
+    "per_coord": [
+     0.23356756285406993,
+     0.8219885857895538
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "train_s": 2.882313875015825,
+   "predict_s": 0.00419216719456017,
+   "train_s_per_sample": 0.0009607712916719417,
+   "wall_s": 2.8911013330798596,
+   "cpu_s": 1.8575909999999998
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.6114216261619363,
+    "se": 0.022540975692286854,
+    "circ_err": 0.44247403956650655,
+    "per_coord": [
+     0.28913305531574796,
+     0.9337101970081253
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.423805176307523,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 3.0639872499741614,
+   "predict_s": 0.007516584126278758,
+   "train_s_per_sample": 0.0010213290833247205,
+   "wall_s": 3.0768119171261787,
+   "cpu_s": 1.874881
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.4923932181969428,
+   "val": {
+    "bits": 0.4923932181969428,
+    "se": 0.030060157458465294,
+    "circ_err": 0.47172048412349776,
+    "per_coord": [
+     0.202876556106233,
+     0.7819098802876526
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "train_s": 1.1481254999525845,
+   "predict_s": 0.0018476250115782022,
+   "train_s_per_sample": 0.00038270849998419483,
+   "wall_s": 1.1505275419913232,
+   "cpu_s": 1.064562
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.25019859304348974,
+   "val": {
+    "bits": 0.25019859304348974,
+    "se": 0.025278406049616953,
+    "circ_err": 0.4721805473596559,
+    "per_coord": [
+     -0.06867764108959722,
+     0.5690748271765769
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "train_s": 0.022741124965250492,
+   "predict_s": 0.0009315840434283018,
+   "train_s_per_sample": 7.580374988416831e-06,
+   "wall_s": 0.024299749871715903,
+   "cpu_s": 0.02326499999999987
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.31409466930971874,
+    "se": 0.020819794064707138,
+    "circ_err": 0.451975356563113,
+    "per_coord": [
+     0.007107740910408564,
+     0.6210815977090284
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.21771383446093992,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022917625028640032,
+   "predict_s": 0.001503207953646779,
+   "train_s_per_sample": 7.639208342880011e-06,
+   "wall_s": 0.025173874804750085,
+   "cpu_s": 0.024037000000000308
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.31409466930971874,
+    "se": 0.020819794064707138,
+    "circ_err": 0.451975356563113,
+    "per_coord": [
+     0.007107740910408564,
+     0.6210815977090284
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.21771383446093992,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.02210470801219344,
+   "predict_s": 0.0016871669795364141,
+   "train_s_per_sample": 7.36823600406448e-06,
+   "wall_s": 0.024559250101447105,
+   "cpu_s": 0.02368900000000007
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.31409466930971874,
+    "se": 0.020819794064707138,
+    "circ_err": 0.451975356563113,
+    "per_coord": [
+     0.007107740910408564,
+     0.6210815977090284
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.21771383446093992,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022912291111424565,
+   "predict_s": 0.0015675830654799938,
+   "train_s_per_sample": 7.637430370474855e-06,
+   "wall_s": 0.025239332811906934,
+   "cpu_s": 0.023716000000000292
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.11528457394417228,
+   "val": {
+    "bits": -0.11528457394417228,
+    "se": 0.02521321477135201,
+    "circ_err": 0.4808324666854723,
+    "per_coord": [
+     -0.4755235689438025,
+     0.2449544210554582
+    ]
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "train_s": 0.023628750117495656,
+   "predict_s": 0.00038108392618596554,
+   "train_s_per_sample": 7.876250039165219e-06,
+   "wall_s": 0.02459154208190739,
+   "cpu_s": 0.0233749999999997
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.05332990724199008,
+    "se": 0.023402969358737705,
+    "circ_err": 0.46927998958028716,
+    "per_coord": [
+     -0.3857633947989935,
+     0.27910358031501353
+    ]
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.03696547484430883,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022497666999697685,
+   "predict_s": 0.0005411251913756132,
+   "train_s_per_sample": 7.499222333232562e-06,
+   "wall_s": 0.023634625133126974,
+   "cpu_s": 0.02287600000000012
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.05332990724199008,
+    "se": 0.023402969358737705,
+    "circ_err": 0.46927998958028716,
+    "per_coord": [
+     -0.3857633947989935,
+     0.27910358031501353
+    ]
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.03696547484430883,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.02282033395022154,
+   "predict_s": 0.0005586252082139254,
+   "train_s_per_sample": 7.60677798340718e-06,
+   "wall_s": 0.024006708059459925,
+   "cpu_s": 0.023082999999999743
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.05332990724199008,
+    "se": 0.023402969358737705,
+    "circ_err": 0.46927998958028716,
+    "per_coord": [
+     -0.3857633947989935,
+     0.27910358031501353
+    ]
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.03696547484430883,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.02342562493868172,
+   "predict_s": 0.0006995829753577709,
+   "train_s_per_sample": 7.80854164622724e-06,
+   "wall_s": 0.024866041960194707,
+   "cpu_s": 0.024010000000000087
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.32571061436509097,
+   "val": {
+    "bits": -0.32571061436509097,
+    "se": 0.02579218554594896,
+    "circ_err": 0.5141334837598953,
+    "per_coord": [
+     -0.7061754930753914,
+     0.0547542643452093
+    ]
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "train_s": 0.025129958987236023,
+   "predict_s": 0.00042679207399487495,
+   "train_s_per_sample": 8.37665299574534e-06,
+   "wall_s": 0.026148000033572316,
+   "cpu_s": 0.023694999999999578
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.25463854528029917,
+    "se": 0.024049402397250196,
+    "circ_err": 0.4884292126159595,
+    "per_coord": [
+     -0.6007463700798463,
+     0.09146927951924798
+    ]
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.17650198972292533,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.024845165899023414,
+   "predict_s": 0.0005807499401271343,
+   "train_s_per_sample": 8.281721966341138e-06,
+   "wall_s": 0.02613925002515316,
+   "cpu_s": 0.02359100000000014
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.25463854528029917,
+    "se": 0.024049402397250196,
+    "circ_err": 0.4884292126159595,
+    "per_coord": [
+     -0.6007463700798463,
+     0.09146927951924798
+    ]
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.17650198972292533,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.025741124991327524,
+   "predict_s": 0.0004441251512616873,
+   "train_s_per_sample": 8.580374997109175e-06,
+   "wall_s": 0.026861292077228427,
+   "cpu_s": 0.022666000000000075
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.25463854528029917,
+    "se": 0.024049402397250196,
+    "circ_err": 0.4884292126159595,
+    "per_coord": [
+     -0.6007463700798463,
+     0.09146927951924798
+    ]
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.17650198972292533,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.02234383299946785,
+   "predict_s": 0.0006215409375727177,
+   "train_s_per_sample": 7.44794433315595e-06,
+   "wall_s": 0.023650582879781723,
+   "cpu_s": 0.022673000000000165
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.550103628217159,
+    "se": 0.021137770975113764,
+    "circ_err": 0.450719636664127,
+    "per_coord": [
+     0.25295117889835783,
+     0.8472560775359603
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3813027789145201,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 2.0675807499792427,
+   "predict_s": 0.0033954582177102566,
+   "train_s_per_sample": 0.0006891935833264142,
+   "wall_s": 2.0716837919317186,
+   "cpu_s": 1.158864
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.550103628217159,
+    "se": 0.021137770975113764,
+    "circ_err": 0.450719636664127,
+    "per_coord": [
+     0.25295117889835783,
+     0.8472560775359603
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3813027789145201,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 1.9621217499952763,
+   "predict_s": 0.0035015419125556946,
+   "train_s_per_sample": 0.0006540405833317588,
+   "wall_s": 1.9664067919366062,
+   "cpu_s": 1.172733
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T1",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.550103628217159,
+    "se": 0.021137770975113764,
+    "circ_err": 0.450719636664127,
+    "per_coord": [
+     0.25295117889835783,
+     0.8472560775359603
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3813027789145201,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 2.189158624969423,
+   "predict_s": 0.0034380839206278324,
+   "train_s_per_sample": 0.0007297195416564743,
+   "wall_s": 2.1933122910559177,
+   "cpu_s": 1.1834630000000002
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.43206419467363955,
+   "val": {
+    "A_after_A": {
+     "bits": 0.5073923992975559,
+     "se": 0.03322647016121455,
+     "circ_err": 0.46513796002413926,
+     "per_coord": [
+      0.21645254153624327,
+      0.7983322570588689
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.2535890548017252,
+     "se": 0.039941220001831916,
+     "circ_err": 0.5792821132733896,
+     "per_coord": [
+      0.008625167449781288,
+      0.4985529421536692
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5137294682524417,
+     "se": 0.04299727417072496,
+     "circ_err": 0.6064996392109666,
+     "per_coord": [
+      0.6481381935277798,
+      0.3793207429771034
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.45354585634283545,
+     "se": 0.04515374948838999,
+     "circ_err": 0.7555015281387202,
+     "per_coord": [
+      0.41463657106024765,
+      0.4924551416254235
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.5073923992975559,
+     "se": 0.03322647016121455,
+     "circ_err": 0.46513796002413926,
+     "per_coord": [
+      0.21645254153624327,
+      0.7983322570588689
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.2535890548017252,
+     "se": 0.039941220001831916,
+     "circ_err": 0.5792821132733896,
+     "per_coord": [
+      0.008625167449781288,
+      0.4985529421536692
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.5137294682524417,
+     "se": 0.04299727417072496,
+     "circ_err": 0.6064996392109666,
+     "per_coord": [
+      0.6481381935277798,
+      0.3793207429771034
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.45354585634283545,
+     "se": 0.04515374948838999,
+     "circ_err": 0.7555015281387202,
+     "per_coord": [
+      0.41463657106024765,
+      0.4924551416254235
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "train_s": 1.7623987921979278,
+   "predict_s": 0.013246624730527401,
+   "train_s_per_sample": 0.0005874662640659759,
+   "wall_s": 1.783172250026837,
+   "cpu_s": 1.6870950000000002
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.27112291139653133,
+   "val": {
+    "A_after_A": {
+     "bits": 0.36246200931900935,
+     "se": 0.025205060527893085,
+     "circ_err": 0.46767397272678113,
+     "per_coord": [
+      0.05715382613803212,
+      0.6677701924999867
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.07356798522988141,
+     "se": 0.03239885815641751,
+     "circ_err": 0.5991611943090152,
+     "per_coord": [
+      -0.2012985377686159,
+      0.34843450822837885
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.34619075011819195,
+     "se": 0.03515947506863348,
+     "circ_err": 0.6121479423145311,
+     "per_coord": [
+      0.4607146877357498,
+      0.23166681250063376
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.30227090091904263,
+     "se": 0.040127067517871345,
+     "circ_err": 0.8046277779623896,
+     "per_coord": [
+      0.2873653490400474,
+      0.31717645279803774
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.36246200931900935,
+     "se": 0.025205060527893085,
+     "circ_err": 0.46767397272678113,
+     "per_coord": [
+      0.05715382613803212,
+      0.6677701924999867
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.07356798522988141,
+     "se": 0.03239885815641751,
+     "circ_err": 0.5991611943090152,
+     "per_coord": [
+      -0.2012985377686159,
+      0.34843450822837885
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.34619075011819195,
+     "se": 0.03515947506863348,
+     "circ_err": 0.6121479423145311,
+     "per_coord": [
+      0.4607146877357498,
+      0.23166681250063376
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.30227090091904263,
+     "se": 0.040127067517871345,
+     "circ_err": 0.8046277779623896,
+     "per_coord": [
+      0.2873653490400474,
+      0.31717645279803774
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "train_s": 0.01694970903918147,
+   "predict_s": 0.007105707889422774,
+   "train_s_per_sample": 5.6499030130604906e-06,
+   "wall_s": 0.025837041903287172,
+   "cpu_s": 0.025293999999999706
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.34856202169458195,
+    "se": 0.02571880335754647,
+    "circ_err": 0.6828218722409937,
+    "per_coord": [
+     0.34340025529825824,
+     0.35372378809090604
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.4185187719390847,
+     "se": 0.018221465894938466,
+     "circ_err": 0.44902625616079833,
+     "per_coord": [
+      0.10923496440772056,
+      0.7278025794704492
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.15961019697657725,
+     "se": 0.023217893435189717,
+     "circ_err": 0.5541814022108893,
+     "per_coord": [
+      -0.14749835836227915,
+      0.4667187523154334
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.28759530284698803,
+     "se": 0.02139873968431356,
+     "circ_err": 0.5894085390096462,
+     "per_coord": [
+      0.3703095495820209,
+      0.2048810561119554
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.34856202169458195,
+     "se": 0.02571880335754647,
+     "circ_err": 0.6828218722409937,
+     "per_coord": [
+      0.34340025529825824,
+      0.35372378809090604
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.24160478258787396,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.01757750054821372,
+   "predict_s": 0.013790873577818274,
+   "train_s_per_sample": 5.8591668494045735e-06,
+   "wall_s": 0.03383258287794888,
+   "cpu_s": 0.03274999999999917
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.31914943010869395,
+    "se": 0.02812646889543471,
+    "circ_err": 0.7112879464898111,
+    "per_coord": [
+     0.29131574614637507,
+     0.3469831140710129
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.44024669658283744,
+     "se": 0.019278550144787604,
+     "circ_err": 0.44611100195646153,
+     "per_coord": [
+      0.12515391496137018,
+      0.7553394782043042
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.21310104062663265,
+     "se": 0.024742888244542204,
+     "circ_err": 0.5516346143402578,
+     "per_coord": [
+      -0.06135990742863445,
+      0.4875619886819003
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.29014942809475835,
+     "se": 0.021968681203433912,
+     "circ_err": 0.6188874207814469,
+     "per_coord": [
+      0.33010026339887977,
+      0.25019859279063716
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.31914943010869395,
+     "se": 0.02812646889543471,
+     "circ_err": 0.7112879464898111,
+     "per_coord": [
+      0.29131574614637507,
+      0.3469831140710129
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.22121752765715452,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.01755004213191569,
+   "predict_s": 0.013313999865204096,
+   "train_s_per_sample": 5.850014043971896e-06,
+   "wall_s": 0.033227874897420406,
+   "cpu_s": 0.03218700000000041
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.2681007381550761,
+    "se": 0.02963751518875387,
+    "circ_err": 0.8303022315124482,
+    "per_coord": [
+     0.2400749640851152,
+     0.2961265122250369
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.4378227799772333,
+     "se": 0.018838687447900317,
+     "circ_err": 0.44475370636901146,
+     "per_coord": [
+      0.12611657806253468,
+      0.7495289818919317
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.18152840432319478,
+     "se": 0.021696036667593607,
+     "circ_err": 0.5450432690484164,
+     "per_coord": [
+      -0.109756498782482,
+      0.4728133074288714
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.27834367664629023,
+     "se": 0.0216224914520382,
+     "circ_err": 0.6097051007873062,
+     "per_coord": [
+      0.353847470500669,
+      0.2028398827919117
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.2681007381550761,
+     "se": 0.02963751518875387,
+     "circ_err": 0.8303022315124482,
+     "per_coord": [
+      0.2400749640851152,
+      0.2961265122250369
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.18583327075823117,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.01754879206418991,
+   "predict_s": 0.01280041690915823,
+   "train_s_per_sample": 5.849597354729971e-06,
+   "wall_s": 0.032730292063206434,
+   "cpu_s": 0.032103999999999466
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.33822332938653565,
+   "val": {
+    "A_after_A": {
+     "bits": 0.428438622533827,
+     "se": 0.031844514226406447,
+     "circ_err": 0.47798336924912915,
+     "per_coord": [
+      0.1347116289748002,
+      0.722165616092854
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.15214688742847352,
+     "se": 0.03152368489287865,
+     "circ_err": 0.579350366378224,
+     "per_coord": [
+      -0.1416387079688288,
+      0.4459324828257757
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.3958806642756328,
+     "se": 0.03991837188411389,
+     "circ_err": 0.647408959626127,
+     "per_coord": [
+      0.5018557949309297,
+      0.2899055336203357
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3764271433082093,
+     "se": 0.0425458557650745,
+     "circ_err": 0.7564596251140882,
+     "per_coord": [
+      0.3185852090188078,
+      0.4342690775976109
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.428438622533827,
+     "se": 0.031844514226406447,
+     "circ_err": 0.47798336924912915,
+     "per_coord": [
+      0.1347116289748002,
+      0.722165616092854
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.15214688742847352,
+     "se": 0.03152368489287865,
+     "circ_err": 0.579350366378224,
+     "per_coord": [
+      -0.1416387079688288,
+      0.4459324828257757
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.3958806642756328,
+     "se": 0.03991837188411389,
+     "circ_err": 0.647408959626127,
+     "per_coord": [
+      0.5018557949309297,
+      0.2899055336203357
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3764271433082093,
+     "se": 0.0425458557650745,
+     "circ_err": 0.7564596251140882,
+     "per_coord": [
+      0.3185852090188078,
+      0.4342690775976109
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "train_s": 1.1130494580138475,
+   "predict_s": 0.013501041801646352,
+   "train_s_per_sample": 0.00037101648600461584,
+   "wall_s": 1.1283603750634938,
+   "cpu_s": 1.0821209999999999
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.530448003110389,
+    "se": 0.029938174273300578,
+    "circ_err": 0.6653958733920047,
+    "per_coord": [
+     0.5248151705484847,
+     0.5360808356722929
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.5758742369284476,
+     "se": 0.020109035170819994,
+     "circ_err": 0.4450083280528882,
+     "per_coord": [
+      0.2551287889995407,
+      0.8966196848573549
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.3533239555607607,
+     "se": 0.025454916064554068,
+     "circ_err": 0.5377691610259224,
+     "per_coord": [
+      0.0433471114347226,
+      0.6633007996867996
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.4642999625225154,
+     "se": 0.02536706649752892,
+     "circ_err": 0.5893495532524846,
+     "per_coord": [
+      0.564885345966233,
+      0.36371457907879834
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.530448003110389,
+     "se": 0.029938174273300578,
+     "circ_err": 0.6653958733920047,
+     "per_coord": [
+      0.5248151705484847,
+      0.5360808356722929
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.36767853778961923,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 2.8658589588012546,
+   "predict_s": 0.02685062517412007,
+   "train_s_per_sample": 0.0009552863196004182,
+   "wall_s": 2.9013280000071973,
+   "cpu_s": 1.7721480000000005
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.3617687249413935,
+    "se": 0.029810114755454635,
+    "circ_err": 0.718158804553585,
+    "per_coord": [
+     0.3025992359854125,
+     0.4209382138973736
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.5180145206768065,
+     "se": 0.019453709953895153,
+     "circ_err": 0.45704833164575615,
+     "per_coord": [
+      0.2167598300405384,
+      0.8192692113130753
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.23159602098660004,
+     "se": 0.02535107555609885,
+     "circ_err": 0.5911237260724954,
+     "per_coord": [
+      -0.035277135015001286,
+      0.4984691769882019
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.4068225508798076,
+     "se": 0.02531979741933959,
+     "circ_err": 0.5805427070604059,
+     "per_coord": [
+      0.47967210117074605,
+      0.33397300058886936
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3617687249413935,
+     "se": 0.029810114755454635,
+     "circ_err": 0.718158804553585,
+     "per_coord": [
+      0.3025992359854125,
+      0.4209382138973736
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.25075897170789324,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 1.1227066682185978,
+   "predict_s": 0.013624124927446246,
+   "train_s_per_sample": 0.0003742355560728659,
+   "wall_s": 1.1387597909197211,
+   "cpu_s": 1.0834039999999998
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.43794527076854667,
+    "se": 0.03410614895498284,
+    "circ_err": 0.7609561808602106,
+    "per_coord": [
+     0.41163385975249656,
+     0.46425668178459667
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.5988452403825936,
+     "se": 0.020943561289680796,
+     "circ_err": 0.4421972296408103,
+     "per_coord": [
+      0.2833797447813047,
+      0.9143107359838824
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.3768330095698645,
+     "se": 0.024166316164607377,
+     "circ_err": 0.5322612797382791,
+     "per_coord": [
+      0.08251936738598245,
+      0.6711466517537462
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.44081261531965377,
+     "se": 0.026410405154602135,
+     "circ_err": 0.6034053032931374,
+     "per_coord": [
+      0.5202693185665904,
+      0.36135591207271733
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.43794527076854667,
+     "se": 0.03410614895498284,
+     "circ_err": 0.7609561808602106,
+     "per_coord": [
+      0.41163385975249656,
+      0.46425668178459667
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.30356052967277997,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 3.063621043227613,
+   "predict_s": 0.06141733401454985,
+   "train_s_per_sample": 0.0010212070144092044,
+   "wall_s": 3.133771708002314,
+   "cpu_s": 1.8435869999999999
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.48571315651031927,
+    "se": 0.03246302971471876,
+    "circ_err": 0.6907739592121233,
+    "per_coord": [
+     0.4538381094683863,
+     0.5175882035522515
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.5999309232388127,
+     "se": 0.021657577827951732,
+     "circ_err": 0.44474076238537785,
+     "per_coord": [
+      0.27940159806509757,
+      0.9204602484125276
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.3875450576704239,
+     "se": 0.028236748004437658,
+     "circ_err": 0.5396185340838939,
+     "per_coord": [
+      0.11617915619560878,
+      0.6589109591452389
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.4449494611371053,
+     "se": 0.026921871913229208,
+     "circ_err": 0.6032969013902981,
+     "per_coord": [
+      0.4908913655551379,
+      0.39900755671907284
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.48571315651031927,
+     "se": 0.03246302971471876,
+     "circ_err": 0.6907739592121233,
+     "per_coord": [
+      0.4538381094683863,
+      0.5175882035522515
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.3366707049959992,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 3.0598837500438094,
+   "predict_s": 0.06007770961150527,
+   "train_s_per_sample": 0.0010199612500146032,
+   "wall_s": 3.165813500061631,
+   "cpu_s": 1.8625429999999996
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.16409301005408067,
+    "se": 0.02563832165540472,
+    "circ_err": 0.7651154979270907,
+    "per_coord": [
+     0.12077889828472474,
+     0.20740712182343654
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.2748196260636117,
+     "se": 0.018977808158438067,
+     "circ_err": 0.45787801081625823,
+     "per_coord": [
+      -0.040654951486423514,
+      0.5902942036136476
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.011651873613555658,
+     "se": 0.022826217475512056,
+     "circ_err": 0.5960795380746537,
+     "per_coord": [
+      -0.3018359705937793,
+      0.278532223366668
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.2071431806276159,
+     "se": 0.02193613553179192,
+     "circ_err": 0.5830678714933019,
+     "per_coord": [
+      0.2627655500149922,
+      0.15152081124023964
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.16409301005408067,
+     "se": 0.02563832165540472,
+     "circ_err": 0.7651154979270907,
+     "per_coord": [
+      0.12077889828472474,
+      0.20740712182343654
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.11374060726858078,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.014186041429638863,
+   "predict_s": 0.005414625164121389,
+   "train_s_per_sample": 4.728680476546287e-06,
+   "wall_s": 0.021723459009081125,
+   "cpu_s": 0.021722999999999715
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.13191523609309272,
+   "val": {
+    "A_after_A": {
+     "bits": 0.20527862462959556,
+     "se": 0.02445164784711303,
+     "circ_err": 0.4793826079815139,
+     "per_coord": [
+      -0.12551730834954417,
+      0.5360745576087357
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.0675065368426506,
+     "se": 0.027621507843132376,
+     "circ_err": 0.5831127558202883,
+     "per_coord": [
+      -0.3844781826315276,
+      0.24946510894622667
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.2121032453669291,
+     "se": 0.036001789018006006,
+     "circ_err": 0.6448225149732772,
+     "per_coord": [
+      0.303190955090052,
+      0.12101553564380635
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.1777856112184968,
+     "se": 0.03607031914041912,
+     "circ_err": 0.7659009980981161,
+     "per_coord": [
+      0.13288765148559076,
+      0.2226835709514028
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.20527862462959556,
+     "se": 0.02445164784711303,
+     "circ_err": 0.4793826079815139,
+     "per_coord": [
+      -0.12551730834954417,
+      0.5360745576087357
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.0675065368426506,
+     "se": 0.027621507843132376,
+     "circ_err": 0.5831127558202883,
+     "per_coord": [
+      -0.3844781826315276,
+      0.24946510894622667
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.2121032453669291,
+     "se": 0.036001789018006006,
+     "circ_err": 0.6448225149732772,
+     "per_coord": [
+      0.303190955090052,
+      0.12101553564380635
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.1777856112184968,
+     "se": 0.03607031914041912,
+     "circ_err": 0.7659009980981161,
+     "per_coord": [
+      0.13288765148559076,
+      0.2226835709514028
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "train_s": 0.014168750029057264,
+   "predict_s": 0.05375233292579651,
+   "train_s_per_sample": 4.722916676352422e-06,
+   "wall_s": 0.06975912512280047,
+   "cpu_s": 0.019869000000000803
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.12089089246053954,
+    "se": 0.029203280424420407,
+    "circ_err": 0.8632551553091019,
+    "per_coord": [
+     0.09233201345193208,
+     0.14944977146914712
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.2638597696115867,
+     "se": 0.020671079029512367,
+     "circ_err": 0.45503173140461833,
+     "per_coord": [
+      -0.045297596693697526,
+      0.5730171359168706
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.021794518987143546,
+     "se": 0.024561301870285025,
+     "circ_err": 0.5432404399169445,
+     "per_coord": [
+      -0.3160925206224191,
+      0.2725034826481319
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.1408442623242067,
+     "se": 0.022669054642616652,
+     "circ_err": 0.6302569366985594,
+     "per_coord": [
+      0.20471793818888961,
+      0.07697058645952387
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.12089089246053954,
+     "se": 0.029203280424420407,
+     "circ_err": 0.8632551553091019,
+     "per_coord": [
+      0.09233201345193208,
+      0.14944977146914712
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.08379518126439853,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.025226459139958024,
+   "predict_s": 0.02612237585708499,
+   "train_s_per_sample": 8.408819713319342e-06,
+   "wall_s": 0.05422737495973706,
+   "cpu_s": 0.022836999999999996
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.14115223940372854,
+    "se": 0.026883212980322375,
+    "circ_err": 0.8043657728160951,
+    "per_coord": [
+     0.13901574741857256,
+     0.14328873138888448
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.29747872892151256,
+     "se": 0.0177088889969962,
+     "circ_err": 0.4636023698300055,
+     "per_coord": [
+      -0.000986670706710707,
+      0.5959441285497362
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.018390767108235336,
+     "se": 0.022488196943667663,
+     "circ_err": 0.5925403609221198,
+     "per_coord": [
+      -0.2768768204006079,
+      0.3136583546170787
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.16396548081813372,
+     "se": 0.02218314050185886,
+     "circ_err": 0.6410266037109914,
+     "per_coord": [
+      0.22352532193502556,
+      0.10440563970124182
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.14115223940372854,
+     "se": 0.026883212980322375,
+     "circ_err": 0.8043657728160951,
+     "per_coord": [
+      0.13901574741857256,
+      0.14328873138888448
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.09783927677241684,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.026362458476796746,
+   "predict_s": 0.025606581941246986,
+   "train_s_per_sample": 8.787486158932248e-06,
+   "wall_s": 0.06104408297687769,
+   "cpu_s": 0.02954800000000013
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.19087610761757395,
+   "val": {
+    "A_after_A": {
+     "bits": -0.1766177727144781,
+     "se": 0.025232720570458295,
+     "circ_err": 0.5031638521252586,
+     "per_coord": [
+      -0.5619720626991335,
+      0.2087365172701773
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.34996028004584134,
+     "se": 0.028679973197379905,
+     "circ_err": 0.6021401101989062,
+     "per_coord": [
+      -0.7446005693077059,
+      0.04468000921602321
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.1741630087411986,
+     "se": 0.03826321842472935,
+     "circ_err": 0.8890142697163037,
+     "per_coord": [
+      -0.018981666087887247,
+      -0.3293443513945098
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.06276336896877772,
+     "se": 0.039332309513512714,
+     "circ_err": 0.8841508043543755,
+     "per_coord": [
+      -0.06386484486809811,
+      -0.06166189306945733
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.1766177727144781,
+     "se": 0.025232720570458295,
+     "circ_err": 0.5031638521252586,
+     "per_coord": [
+      -0.5619720626991335,
+      0.2087365172701773
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.34996028004584134,
+     "se": 0.028679973197379905,
+     "circ_err": 0.6021401101989062,
+     "per_coord": [
+      -0.7446005693077059,
+      0.04468000921602321
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.1741630087411986,
+     "se": 0.03826321842472935,
+     "circ_err": 0.8890142697163037,
+     "per_coord": [
+      -0.018981666087887247,
+      -0.3293443513945098
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.06276336896877772,
+     "se": 0.039332309513512714,
+     "circ_err": 0.8841508043543755,
+     "per_coord": [
+      -0.06386484486809811,
+      -0.06166189306945733
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "train_s": 0.02800716576166451,
+   "predict_s": 0.0055011247750371695,
+   "train_s_per_sample": 9.335721920554836e-06,
+   "wall_s": 0.03796354215592146,
+   "cpu_s": 0.02134199999999975
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.15019894215895305,
+    "se": 0.025573596607852113,
+    "circ_err": 0.8248972742898208,
+    "per_coord": [
+     -0.11680868609262819,
+     -0.18358919822527806
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.04037249462919952,
+     "se": 0.02055986522613128,
+     "circ_err": 0.45694387274675413,
+     "per_coord": [
+      -0.36110451995771536,
+      0.28035953069931685
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.30721788310322645,
+     "se": 0.022553852487381742,
+     "circ_err": 0.6030871542709135,
+     "per_coord": [
+      -0.6403658044177656,
+      0.025930038211312977
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.15589291550591747,
+     "se": 0.02434297501432127,
+     "circ_err": 0.7151444595993117,
+     "per_coord": [
+      -0.1154210877503025,
+      -0.19636474326153236
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.15019894215895305,
+     "se": 0.025573596607852113,
+     "circ_err": 0.8248972742898208,
+     "per_coord": [
+      -0.11680868609262819,
+      -0.18358919822527806
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.10410997328056461,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.02134083304554224,
+   "predict_s": 0.002381791826337576,
+   "train_s_per_sample": 7.1136110151807465e-06,
+   "wall_s": 0.02582983416505158,
+   "cpu_s": 0.01655300000000004
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.062345894960004686,
+    "se": 0.028383138236352412,
+    "circ_err": 0.8329699324720419,
+    "per_coord": [
+     -0.026717774625966667,
+     -0.09797401529404269
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.05986629571583627,
+     "se": 0.021767602904288582,
+     "circ_err": 0.4741477820784443,
+     "per_coord": [
+      -0.39692582277436544,
+      0.27719323134269275
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.2583556969538742,
+     "se": 0.024578088443928933,
+     "circ_err": 0.5744360731139712,
+     "per_coord": [
+      -0.5851960147304276,
+      0.06848462082267964
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.18891294457685126,
+     "se": 0.02445675707649112,
+     "circ_err": 0.7592460565249017,
+     "per_coord": [
+      -0.11350724180127479,
+      -0.2643186473524276
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.062345894960004686,
+     "se": 0.028383138236352412,
+     "circ_err": 0.8329699324720419,
+     "per_coord": [
+      -0.026717774625966667,
+      -0.09797401529404269
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.04321488131101375,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.011361333774402738,
+   "predict_s": 0.0022750012576580048,
+   "train_s_per_sample": 3.787111258134246e-06,
+   "wall_s": 0.015893584117293358,
+   "cpu_s": 0.01589499999999955
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.3100847312381661,
+   "val": {
+    "A_after_A": {
+     "bits": -0.33822126485331033,
+     "se": 0.026023678354055283,
+     "circ_err": 0.5027071634625015,
+     "per_coord": [
+      -0.702936925965998,
+      0.026494396259378022
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.4500664360002809,
+     "se": 0.025994811580619483,
+     "circ_err": 0.5959680434330961,
+     "per_coord": [
+      -0.8299279566950983,
+      -0.07020491530546338
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.2711450981814797,
+     "se": 0.04003872987319293,
+     "circ_err": 0.8617708619420216,
+     "per_coord": [
+      -0.1996648564611588,
+      -0.3426253399018007
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.18090612591759347,
+     "se": 0.03250835308056037,
+     "circ_err": 1.0565676996506363,
+     "per_coord": [
+      -0.17818463215849184,
+      -0.1836276196766952
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.33822126485331033,
+     "se": 0.026023678354055283,
+     "circ_err": 0.5027071634625015,
+     "per_coord": [
+      -0.702936925965998,
+      0.026494396259378022
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.4500664360002809,
+     "se": 0.025994811580619483,
+     "circ_err": 0.5959680434330961,
+     "per_coord": [
+      -0.8299279566950983,
+      -0.07020491530546338
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.2711450981814797,
+     "se": 0.04003872987319293,
+     "circ_err": 0.8617708619420216,
+     "per_coord": [
+      -0.1996648564611588,
+      -0.3426253399018007
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.18090612591759347,
+     "se": 0.03250835308056037,
+     "circ_err": 1.0565676996506363,
+     "per_coord": [
+      -0.17818463215849184,
+      -0.1836276196766952
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "train_s": 0.01094016619026661,
+   "predict_s": 0.003154457313939929,
+   "train_s_per_sample": 3.646722063422203e-06,
+   "wall_s": 0.01576133305206895,
+   "cpu_s": 0.014196000000000097
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.2317817858929907,
+    "se": 0.023965348305968446,
+    "circ_err": 0.9195840400003027,
+    "per_coord": [
+     -0.20567859820886128,
+     -0.2578849735771202
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.3177067288597277,
+     "se": 0.0240496816435997,
+     "circ_err": 0.5073935718564598,
+     "per_coord": [
+      -0.6449802059316755,
+      0.009566748212219695
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.5882752796036401,
+     "se": 0.028474613371338976,
+     "circ_err": 1.197297725306908,
+     "per_coord": [
+      -0.9068029499642911,
+      -0.26974760924298913
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.24065022683354062,
+     "se": 0.02333675778605971,
+     "circ_err": 0.657320105906112,
+     "per_coord": [
+      -0.23341557447153283,
+      -0.24788487919554825
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.2317817858929907,
+     "se": 0.023965348305968446,
+     "circ_err": 0.9195840400003027,
+     "per_coord": [
+      -0.20567859820886128,
+      -0.2578849735771202
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.1606588913968754,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.010810331907123327,
+   "predict_s": 0.0017302921041846275,
+   "train_s_per_sample": 3.6034439690411093e-06,
+   "wall_s": 0.014414041070267558,
+   "cpu_s": 0.014414999999999623
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.11978931492725764,
+    "se": 0.02575375936747253,
+    "circ_err": 0.8796973149321443,
+    "per_coord": [
+     -0.13151152630224133,
+     -0.10806710355227374
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.058381079812034324,
+     "se": 0.020276088944014795,
+     "circ_err": 0.48164408340507225,
+     "per_coord": [
+      -0.36518167461958057,
+      0.2484195149955119
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.2700763878905168,
+     "se": 0.021178042699068197,
+     "circ_err": 0.6017748389194846,
+     "per_coord": [
+      -0.5829447671992206,
+      0.04279199141818738
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.18142344158336482,
+     "se": 0.027215789336130707,
+     "circ_err": 0.7617955716424263,
+     "per_coord": [
+      -0.10425692389442716,
+      -0.2585899592723027
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.11978931492725764,
+     "se": 0.02575375936747253,
+     "circ_err": 0.8796973149321443,
+     "per_coord": [
+      -0.13151152630224133,
+      -0.10806710355227374
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.083031625903036,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.048617209075018764,
+   "predict_s": 0.0033900009002536535,
+   "train_s_per_sample": 1.6205736358339587e-05,
+   "wall_s": 0.05416612490080297,
+   "cpu_s": 0.022634000000000043
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.20281960023928344,
+    "se": 0.02531871674436303,
+    "circ_err": 0.887777063294771,
+    "per_coord": [
+     -0.2208787283214222,
+     -0.18476047215714456
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.2420510476007552,
+     "se": 0.023227647774565357,
+     "circ_err": 0.49943889774526157,
+     "per_coord": [
+      -0.5673683771431363,
+      0.08326628194162529
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.40793415857875415,
+     "se": 0.026335446549798937,
+     "circ_err": 0.6453861412110964,
+     "per_coord": [
+      -0.7775251143802008,
+      -0.038343202777307864
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.270610950281703,
+     "se": 0.02184786313925413,
+     "circ_err": 0.7479700123231416,
+     "per_coord": [
+      -0.2780009652956441,
+      -0.2632209352677618
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.20281960023928344,
+     "se": 0.02531871674436303,
+     "circ_err": 0.887777063294771,
+     "per_coord": [
+      -0.2208787283214222,
+      -0.18476047215714456
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.14058383406815453,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.010916207917034626,
+   "predict_s": 0.0017093757633119822,
+   "train_s_per_sample": 3.6387359723448754e-06,
+   "wall_s": 0.014576417161151767,
+   "cpu_s": 0.014577000000000062
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.16271173497103034,
+    "se": 0.023542189668372248,
+    "circ_err": 0.853814925027364,
+    "per_coord": [
+     -0.13503905119333545,
+     -0.19038441874872525
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.30172471583907545,
+     "se": 0.023876080831412662,
+     "circ_err": 0.4921902096527947,
+     "per_coord": [
+      -0.6247308209072362,
+      0.021281389229085224
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.48054308182177957,
+     "se": 0.025877999367213335,
+     "circ_err": 0.6485996029010195,
+     "per_coord": [
+      -0.8129141209824029,
+      -0.14817204266115597
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.34160295766744264,
+     "se": 0.026371766345102608,
+     "circ_err": 0.9957130726857822,
+     "per_coord": [
+      -0.27306620607596,
+      -0.4101397092589253
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.16271173497103034,
+     "se": 0.023542189668372248,
+     "circ_err": 0.853814925027364,
+     "per_coord": [
+      -0.13503905119333545,
+      -0.19038441874872525
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.11278318033918673,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.010804376099258661,
+   "predict_s": 0.001607250887900591,
+   "train_s_per_sample": 3.601458699752887e-06,
+   "wall_s": 0.053314292104914784,
+   "cpu_s": 0.014408999999999672
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.33315183854973685,
+    "se": 0.0320595614197453,
+    "circ_err": 0.7589973918600803,
+    "per_coord": [
+     0.3289761630963314,
+     0.3373275140031429
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.5373734174522722,
+     "se": 0.017793083701422702,
+     "circ_err": 0.4628598516447506,
+     "per_coord": [
+      0.2639284131564645,
+      0.8108184217480807
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.24184320639118145,
+     "se": 0.02278992512438338,
+     "circ_err": 0.5859510314114199,
+     "per_coord": [
+      -0.03952877143435168,
+      0.5232151842167148
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.3503102124658485,
+     "se": 0.024327414542714976,
+     "circ_err": 0.6383053147811608,
+     "per_coord": [
+      0.4215543360042994,
+      0.27906608892739737
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.33315183854973685,
+     "se": 0.0320595614197453,
+     "circ_err": 0.7589973918600803,
+     "per_coord": [
+      0.3289761630963314,
+      0.3373275140031429
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.2309232575891122,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 1.0989996248390526,
+   "predict_s": 0.01251629227772355,
+   "train_s_per_sample": 0.0003663332082796842,
+   "wall_s": 1.1138739159796387,
+   "cpu_s": 1.0748410000000002
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T2",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "reservoir",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 1.0,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": 8.0,
+    "n_bins": 16,
+    "target_idx": [
+     4,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.2996940119678521,
+    "se": 0.03531019952037271,
+    "circ_err": 0.7986519071942083,
+    "per_coord": [
+     0.2710178224815041,
+     0.3283702014542008
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.5068315042889109,
+     "se": 0.021452869221677093,
+     "circ_err": 0.45158627256897715,
+     "per_coord": [
+      0.2153236297162831,
+      0.7983393788615387
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": 0.2066773889101264,
+     "se": 0.02716885409456844,
+     "circ_err": 0.5425891501496486,
+     "per_coord": [
+      -0.06801655629273633,
+      0.4813713341129895
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.33467406216893836,
+     "se": 0.026388332609702938,
+     "circ_err": 0.6281224758302472,
+     "per_coord": [
+      0.40950984216380804,
+      0.25983828217406874
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.2996940119678521,
+     "se": 0.03531019952037271,
+     "circ_err": 0.7986519071942083,
+     "per_coord": [
+      0.2710178224815041,
+      0.3283702014542008
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.2077320594262152,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 2.2249870849773288,
+   "predict_s": 0.03668237430974841,
+   "train_s_per_sample": 0.0007416623616591096,
+   "wall_s": 2.26430729101412,
+   "cpu_s": 1.2876580000000004
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.09887555455041121,
+    "se": 0.024029195840627637,
+    "circ_err": 0.9578304954799277,
+    "per_coord": [
+     0.0503999880030166,
+     0.14735112109780593
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.6627898835659276,
+    "se": 0.035171805121691956,
+    "circ_err": 0.5579605360572383
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.0685353118629186,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 1.6800455418415368,
+   "predict_s": 0.012384749948978424,
+   "train_s_per_sample": 0.0005600151806138456,
+   "wall_s": 1.6977137089706957,
+   "cpu_s": 1.6670119999999997
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.49479938295212644,
+   "val": {
+    "bits": 0.49479938295212644,
+    "se": 0.031781567256507624,
+    "circ_err": 0.5602145552939581,
+    "per_coord": [
+     0.42746316493600595,
+     0.5621356009682469
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "train_s": 0.02240058407187462,
+   "predict_s": 0.00160687486641109,
+   "train_s_per_sample": 7.466861357291539e-06,
+   "wall_s": 0.024501916952431202,
+   "cpu_s": 0.024502000000000024
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.07845354030159606,
+    "se": 0.01818365893475044,
+    "circ_err": 0.9448773297777975,
+    "per_coord": [
+     0.05609055157186809,
+     0.10081652903132392
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.49479938295212644,
+    "se": 0.031781567256507624,
+    "circ_err": 0.5602145552939581
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.054379850264997344,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.02242095791734755,
+   "predict_s": 0.005055957939475775,
+   "train_s_per_sample": 7.47365263911585e-06,
+   "wall_s": 0.02854012488387525,
+   "cpu_s": 0.028296999999998462
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.07845354030159606,
+    "se": 0.01818365893475044,
+    "circ_err": 0.9448773297777975,
+    "per_coord": [
+     0.05609055157186809,
+     0.10081652903132392
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.49479938295212644,
+    "se": 0.031781567256507624,
+    "circ_err": 0.5602145552939581
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.054379850264997344,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022737707942724228,
+   "predict_s": 0.004898916929960251,
+   "train_s_per_sample": 7.579235980908076e-06,
+   "wall_s": 0.02868758304975927,
+   "cpu_s": 0.02812699999999957
+  },
+  {
+   "variant": "F_c456_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.07845354030159606,
+    "se": 0.01818365893475044,
+    "circ_err": 0.9448773297777975,
+    "per_coord": [
+     0.05609055157186809,
+     0.10081652903132392
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.49479938295212644,
+    "se": 0.031781567256507624,
+    "circ_err": 0.5602145552939581
+   },
+   "n_params": 2736,
+   "memory_bytes": 2736,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.054379850264997344,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022196833975613117,
+   "predict_s": 0.00881629204377532,
+   "train_s_per_sample": 7.398944658537705e-06,
+   "wall_s": 0.032072083093225956,
+   "cpu_s": 0.028031999999999613
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.6627898835659276,
+   "val": {
+    "bits": 0.6627898835659276,
+    "se": 0.035171805121691956,
+    "circ_err": 0.5579605360572383,
+    "per_coord": [
+     0.5938130379452776,
+     0.731766729186578
+    ]
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "train_s": 2.9650648338720202,
+   "predict_s": 0.0037919580936431885,
+   "train_s_per_sample": 0.0009883549446240067,
+   "wall_s": 2.973928082967177,
+   "cpu_s": 1.7755959999999993
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.09887555455041121,
+    "se": 0.024029195840627637,
+    "circ_err": 0.9578304954799277,
+    "per_coord": [
+     0.0503999880030166,
+     0.14735112109780593
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.6627898835659276,
+    "se": 0.035171805121691956,
+    "circ_err": 0.5579605360572383
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.0685353118629186,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 3.3169497919734567,
+   "predict_s": 0.010134666925296187,
+   "train_s_per_sample": 0.0011056499306578188,
+   "wall_s": 3.336238667136058,
+   "cpu_s": 1.8984180000000004
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.577985659368462,
+   "val": {
+    "bits": 0.577985659368462,
+    "se": 0.03404620875410245,
+    "circ_err": 0.5669532809488005,
+    "per_coord": [
+     0.5109607985069418,
+     0.6450105202299821
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "train_s": 1.1473068329505622,
+   "predict_s": 0.0015915418043732643,
+   "train_s_per_sample": 0.00038243561098352076,
+   "wall_s": 1.1494534579105675,
+   "cpu_s": 1.1009019999999996
+  },
+  {
+   "variant": "F_c456_auto_repro",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 456
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 456,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.09887555455041121,
+    "se": 0.024029195840627637,
+    "circ_err": 0.9578304954799277,
+    "per_coord": [
+     0.0503999880030166,
+     0.14735112109780593
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.6627898835659276,
+    "se": 0.035171805121691956,
+    "circ_err": 0.5579605360572383
+   },
+   "n_params": 2736,
+   "memory_bytes": 6096,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.0685353118629186,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 3.2219016670715064,
+   "predict_s": 0.00990533409640193,
+   "train_s_per_sample": 0.0010739672223571688,
+   "wall_s": 3.2371775419451296,
+   "cpu_s": 1.8999990000000002
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.13541819578575753,
+    "se": 0.020435541380111433,
+    "circ_err": 0.9273874902596682,
+    "per_coord": [
+     0.08049217819710618,
+     0.1903442133744087
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.577985659368462,
+    "se": 0.03404620875410245,
+    "circ_err": 0.5669532809488005
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.0938647406054125,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 1.1189519588369876,
+   "predict_s": 0.005188875133171678,
+   "train_s_per_sample": 0.0003729839862789959,
+   "wall_s": 1.1251492500305176,
+   "cpu_s": 1.1003539999999994
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.025328358959983623,
+    "se": 0.018567325088966625,
+    "circ_err": 0.9423111677322555,
+    "per_coord": [
+     0.0033305904655867025,
+     0.047326127454380466
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.3454119995592062,
+    "se": 0.03326740102027908,
+    "circ_err": 0.5696544750551078
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.017556280601322877,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.025133832823485136,
+   "predict_s": 0.009405583841726184,
+   "train_s_per_sample": 8.377944274495045e-06,
+   "wall_s": 0.035662207985296845,
+   "cpu_s": 0.02566299999999977
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": 0.3454119995592062,
+   "val": {
+    "bits": 0.3454119995592062,
+    "se": 0.03326740102027908,
+    "circ_err": 0.5696544750551078,
+    "per_coord": [
+     0.289607117892353,
+     0.40121688122605964
+    ]
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "train_s": 0.07711783307604492,
+   "predict_s": 0.0009565830696374178,
+   "train_s_per_sample": 2.570594435868164e-05,
+   "wall_s": 0.07866154192015529,
+   "cpu_s": 0.027819000000000926
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.025328358959983623,
+    "se": 0.018567325088966625,
+    "circ_err": 0.9423111677322555,
+    "per_coord": [
+     0.0033305904655867025,
+     0.047326127454380466
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.3454119995592062,
+    "se": 0.03326740102027908,
+    "circ_err": 0.5696544750551078
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.017556280601322877,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.02240666700527072,
+   "predict_s": 0.002214791951701045,
+   "train_s_per_sample": 7.468889001756906e-06,
+   "wall_s": 0.025629624957218766,
+   "cpu_s": 0.025631000000000626
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.010439100868733828,
+   "val": {
+    "bits": -0.010439100868733828,
+    "se": 0.037111723895665215,
+    "circ_err": 0.6253220547896692,
+    "per_coord": [
+     -0.057985365390589114,
+     0.03710716365312151
+    ]
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "train_s": 0.022458084160462022,
+   "predict_s": 0.00032512517645955086,
+   "train_s_per_sample": 7.48602805348734e-06,
+   "wall_s": 0.023223374970257282,
+   "cpu_s": 0.02322299999999977
+  },
+  {
+   "variant": "F_c208_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.025328358959983623,
+    "se": 0.018567325088966625,
+    "circ_err": 0.9423111677322555,
+    "per_coord": [
+     0.0033305904655867025,
+     0.047326127454380466
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.3454119995592062,
+    "se": 0.03326740102027908,
+    "circ_err": 0.5696544750551078
+   },
+   "n_params": 1248,
+   "memory_bytes": 1248,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.017556280601322877,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.0614993330091238,
+   "predict_s": 0.0023989577312022448,
+   "train_s_per_sample": 2.0499777669707935e-05,
+   "wall_s": 0.06497737509198487,
+   "cpu_s": 0.03156900000000107
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.1770083669311631,
+    "se": 0.020200323546169137,
+    "circ_err": 1.0340274599329629,
+    "per_coord": [
+     -0.27047591664715054,
+     -0.08354081721517535
+    ]
+   },
+   "val_in_distribution": {
+    "bits": -0.010439100868733828,
+    "se": 0.037111723895665215,
+    "circ_err": 0.6253220547896692
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.12269285047385595,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022276375209912658,
+   "predict_s": 0.0010054160375148058,
+   "train_s_per_sample": 7.425458403304219e-06,
+   "wall_s": 0.02411104110069573,
+   "cpu_s": 0.02411099999999955
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.1770083669311631,
+    "se": 0.020200323546169137,
+    "circ_err": 1.0340274599329629,
+    "per_coord": [
+     -0.27047591664715054,
+     -0.08354081721517535
+    ]
+   },
+   "val_in_distribution": {
+    "bits": -0.010439100868733828,
+    "se": 0.037111723895665215,
+    "circ_err": 0.6253220547896692
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.12269285047385595,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.02217304101213813,
+   "predict_s": 0.0008694157004356384,
+   "train_s_per_sample": 7.3910136707127095e-06,
+   "wall_s": 0.02389270788989961,
+   "cpu_s": 0.023892000000000024
+  },
+  {
+   "variant": "F_c57_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 57,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.1770083669311631,
+    "se": 0.020200323546169137,
+    "circ_err": 1.0340274599329629,
+    "per_coord": [
+     -0.27047591664715054,
+     -0.08354081721517535
+    ]
+   },
+   "val_in_distribution": {
+    "bits": -0.010439100868733828,
+    "se": 0.037111723895665215,
+    "circ_err": 0.6253220547896692
+   },
+   "n_params": 342,
+   "memory_bytes": 342,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.12269285047385595,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.04738758294843137,
+   "predict_s": 0.0010244997683912516,
+   "train_s_per_sample": 1.5795860982810458e-05,
+   "wall_s": 0.04943050001747906,
+   "cpu_s": 0.029020000000000934
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "select",
+   "arm": "F_kv",
+   "seed": 1000,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "val_score": -0.15047703629630624,
+   "val": {
+    "bits": -0.15047703629630624,
+    "se": 0.0382843887611801,
+    "circ_err": 0.6735439166174177,
+    "per_coord": [
+     -0.2209421405610759,
+     -0.08001193203153677
+    ]
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "train_s": 0.02257741685025394,
+   "predict_s": 0.0003413341473788023,
+   "train_s_per_sample": 7.525805616751313e-06,
+   "wall_s": 0.023390791146084666,
+   "cpu_s": 0.02338100000000054
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.2644017434336332,
+    "se": 0.020238410507352974,
+    "circ_err": 1.0398420324651498,
+    "per_coord": [
+     -0.24998956425893715,
+     -0.2788139226083288
+    ]
+   },
+   "val_in_distribution": {
+    "bits": -0.15047703629630624,
+    "se": 0.0382843887611801,
+    "circ_err": 0.6735439166174177
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.1832693229961569,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.023545249830931425,
+   "predict_s": 0.0009425419848412275,
+   "train_s_per_sample": 7.848416610310476e-06,
+   "wall_s": 0.025467542000114918,
+   "cpu_s": 0.024335999999999913
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.2644017434336332,
+    "se": 0.020238410507352974,
+    "circ_err": 1.0398420324651498,
+    "per_coord": [
+     -0.24998956425893715,
+     -0.2788139226083288
+    ]
+   },
+   "val_in_distribution": {
+    "bits": -0.15047703629630624,
+    "se": 0.0382843887611801,
+    "circ_err": 0.6735439166174177
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.1832693229961569,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022035667207092047,
+   "predict_s": 0.0006699580699205399,
+   "train_s_per_sample": 7.345222402364016e-06,
+   "wall_s": 0.023531958926469088,
+   "cpu_s": 0.02349399999999946
+  },
+  {
+   "variant": "F_c26_fixed",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 2,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 26,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "fixed",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": -0.2644017434336332,
+    "se": 0.020238410507352974,
+    "circ_err": 1.0398420324651498,
+    "per_coord": [
+     -0.24998956425893715,
+     -0.2788139226083288
+    ]
+   },
+   "val_in_distribution": {
+    "bits": -0.15047703629630624,
+    "se": 0.0382843887611801,
+    "circ_err": 0.6735439166174177
+   },
+   "n_params": 156,
+   "memory_bytes": 156,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": -0.1832693229961569,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 0.022439041873440146,
+   "predict_s": 0.0008178341668099165,
+   "train_s_per_sample": 7.479680624480049e-06,
+   "wall_s": 0.024159291991963983,
+   "cpu_s": 0.02416000000000018
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 0,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.13541819578575753,
+    "se": 0.020435541380111433,
+    "circ_err": 0.9273874902596682,
+    "per_coord": [
+     0.08049217819710618,
+     0.1903442133744087
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.577985659368462,
+    "se": 0.03404620875410245,
+    "circ_err": 0.5669532809488005
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.0938647406054125,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 2.215846166945994,
+   "predict_s": 0.005185500020161271,
+   "train_s_per_sample": 0.000738615388981998,
+   "wall_s": 2.2247885421384126,
+   "cpu_s": 1.2842849999999997
+  },
+  {
+   "variant": "F_c208_auto",
+   "task": "T3",
+   "task_seed": 0,
+   "extra_cfg": {
+    "capacity": 208
+   },
+   "kind": "final",
+   "arm": "F_kv",
+   "seed": 1,
+   "hp": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "cfg_full": {
+    "capacity": 208,
+    "eviction": "fifo",
+    "store_dtype": "uint8",
+    "bandwidth": "auto",
+    "kappa_obs": 2.0,
+    "k": null,
+    "kappa_tgt": 8.0,
+    "alpha": 1.0,
+    "kappa_obs_grid": [
+     0.5,
+     1.0,
+     1.5,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "k_grid": [
+     null,
+     256,
+     64,
+     16
+    ],
+    "kappa_tgt_grid": [
+     2.0,
+     4.0,
+     8.0,
+     16.0,
+     null
+    ],
+    "alpha_grid": [
+     0.25,
+     1.0,
+     4.0
+    ],
+    "auto_decay": 0.998,
+    "auto_min_stored": 20,
+    "cue_noise_kappa": null,
+    "n_bins": 16,
+    "target_idx": [
+     2,
+     5
+    ],
+    "mask_mode": null,
+    "n_mask": null,
+    "p_task": 0.5
+   },
+   "error": null,
+   "test": {
+    "bits": 0.13541819578575753,
+    "se": 0.020435541380111433,
+    "circ_err": 0.9273874902596682,
+    "per_coord": [
+     0.08049217819710618,
+     0.1903442133744087
+    ]
+   },
+   "val_in_distribution": {
+    "bits": 0.577985659368462,
+    "se": 0.03404620875410245,
+    "circ_err": 0.5669532809488005
+   },
+   "n_params": 1248,
+   "memory_bytes": 4608,
+   "thermo": null,
+   "efficiency": {
+    "I_nats_per_coord": 0.0938647406054125,
+    "dS_med_per_sample": null,
+    "dS_med_per_chain_sample": null,
+    "efficiency": null,
+    "efficiency_gain": null,
+    "efficiency_per_chain": null
+   },
+   "train_s": 2.0020996248349547,
+   "predict_s": 0.005332583095878363,
+   "train_s_per_sample": 0.0006673665416116515,
+   "wall_s": 2.009388041915372,
+   "cpu_s": 1.2463540000000002
+  }
+ ],
+ "variants": {
+  "D": {
+   "D_sel_repro": [
+    {},
+    {}
+   ],
+   "D_randmask": [
+    {},
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "D_nonoise": [
+    {
+     "input_noise_kappa": null
+    },
+    {}
+   ],
+   "D_parity": [
+    {
+     "input_noise_kappa": null
+    },
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "D_parity_h6": [
+    {
+     "input_noise_kappa": null,
+     "hidden": [
+      6
+     ]
+    },
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "D_parity_h3": [
+    {
+     "input_noise_kappa": null,
+     "hidden": [
+      3
+     ]
+    },
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "D_linear_task": [
+    {
+     "input_noise_kappa": null,
+     "hidden": []
+    },
+    {}
+   ]
+  },
+  "D_base": {
+   "hidden": [
+    12
+   ],
+   "lr": 0.003,
+   "wd": 0.0,
+   "input_noise_kappa": 8.0
+  },
+  "F": {
+   "F_c456_auto_repro": {
+    "capacity": 456
+   },
+   "F_c456_fixed": {
+    "capacity": 456,
+    "bandwidth": "fixed"
+   },
+   "F_c208_auto": {
+    "capacity": 208
+   },
+   "F_c208_fixed": {
+    "capacity": 208,
+    "bandwidth": "fixed"
+   },
+   "F_c57_fixed": {
+    "capacity": 57,
+    "bandwidth": "fixed"
+   },
+   "F_c26_fixed": {
+    "capacity": 26,
+    "bandwidth": "fixed"
+   }
+  },
+  "F_base": {
+   "T1": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   },
+   "T2": {
+    "cue_noise_kappa": 8.0,
+    "eviction": "reservoir",
+    "auto_decay": 1.0
+   },
+   "T3": {
+    "cue_noise_kappa": null,
+    "eviction": "fifo",
+    "auto_decay": 0.998
+   }
+  },
+  "E": {
+   "noinput": [
+    {
+     "include_input": false
+    },
+    {}
+   ],
+   "noinput_rand": [
+    {
+     "include_input": false
+    },
+    {
+     "mask_mode": "random"
+    }
+   ],
+   "input_rand": [
+    {},
+    {
+     "mask_mode": "random"
+    }
+   ]
+  },
+  "E_base": {
+   "n_hid": 6,
+   "g_in": 3.0,
+   "g_rec": 1.0,
+   "lr": 0.003,
+   "include_input": true
+  },
+  "A1_T2_Aprime": {
+   "eta": 0.02,
+   "lam": 0.0001,
+   "n_hid": 12,
+   "init_scale": 0.5
+  },
+  "T1_sel": {
+   "eta": 0.02,
+   "lam": 0.0001,
+   "n_hid": 12,
+   "init_scale": 0.5
+  }
+ }
+}

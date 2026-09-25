@@ -1,0 +1,1855 @@
+{
+ "meta": {
+  "task": "T2",
+  "task_seed": 0,
+  "n_stream": 150,
+  "n_val": 300,
+  "n_test": 600,
+  "k": 2,
+  "seeds": 1,
+  "null_draws": 1,
+  "untrained_eval": true,
+  "selection_seed": 20260922,
+  "select_learner_seed": 1000,
+  "final_learner_seeds": [
+   0
+  ],
+  "workers": 8,
+  "quick": true,
+  "tied": {
+   "G_heat_matched": "A1_replica"
+  },
+  "kv_capacity_override": null,
+  "target_idx": [
+   4,
+   5
+  ],
+  "tasks_in_invocation": "T1,T2,T3",
+  "wall_s_invocation": 78.58784399996512,
+  "python": "3.11.2",
+  "numpy": "2.3.5",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "cpu_count": 10,
+  "loadavg_end": [
+   29.9189453125,
+   53.48291015625,
+   46.43701171875
+  ],
+  "argv": [
+   "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/run_stage1.py",
+   "--task",
+   "T1,T2,T3",
+   "--quick",
+   "--stream-len",
+   "150",
+   "--arms",
+   "D_backprop,F_kv,G_heat_matched,A1_replica",
+   "--null-draws",
+   "1",
+   "--workers",
+   "8",
+   "--out-dir",
+   "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/results/integration/shake_multi"
+  ]
+ },
+ "definitions": {
+  "info_bits": "metrics.predictive_info_bits: mean over items and target coords of log2 p(bin_true) - log2 prior(bin_true), every probability floored at 1e-4 and renormalised; prior = Laplace-smoothed empirical marginal of the target coords over the TRAIN stream (T2: over that world's own training segment).",
+  "test_bits sd": "sample sd (ddof 1) over final learner seeds; item-level SE per seed is in per_seed.",
+  "circ_err": "metrics.circular_error: mean |wrap(circular mean of predictive over bin centres - truth)|, rad.",
+  "I_nats_per_coord": "ln2 * test info_bits (nats per target coordinate, relative to the prior).",
+  "dS_med_per_sample": "ledger dS_med (= Q_bath / T, k_B = 1, heat into the bath summed over ALL chains of the apparatus during observe()) divided by n_stream = len(train_stream).",
+  "efficiency": "I_nats_per_coord / dS_med_per_sample = n_stream * I_nats / dS_med; units: nats per target coord per (k_B per training sample). null for arms without a ledger or dS <= 0. NOT the Goldt-Seifert eta (not bounded by 1; Delta S_sys not measured).",
+  "efficiency_gain": "ln2 * (test bits - untrained test bits) / dS_med_per_sample; untrained = the arm's own state before any observe(), same test set and predict rng.",
+  "efficiency_per_chain": "I_nats_per_coord / (dS_med_per_sample / n_chains).",
+  "selection": "k candidates drawn without replacement from hp_space with one fixed selection seed for every arm; trained with learner seed SELECT_LEARNER_SEED; selected by val bits (T2: mean over the 4 eval points; T3: in-distribution val). Tied arms use A1_replica's winner.",
+  "nulls": "spectrum_null_params / timeconstant_null_params applied to the trained A1_replica params of each final seed, scored with the same predict rng as the trained model; trained_minus_null is the paired difference over test items."
+ },
+ "bayes": {
+  "eval_points_test": {
+   "A_after_A": {
+    "bits": 0.8248456132594177,
+    "se": 0.030415128964707074,
+    "per_coord": [
+     0.5109865076730689,
+     1.1387047188457664
+    ],
+    "n_items": 600
+   },
+   "A_after_B": {
+    "bits": 0.8248456132594177,
+    "se": 0.030415128964707074,
+    "per_coord": [
+     0.5109865076730689,
+     1.1387047188457664
+    ],
+    "n_items": 600
+   },
+   "B_after_B": {
+    "bits": 0.8203298439556609,
+    "se": 0.031729701455365564,
+    "per_coord": [
+     0.8768876750268794,
+     0.7637720128844427
+    ],
+    "n_items": 600
+   },
+   "Aprime_after_Aprime": {
+    "bits": 0.9806069161376016,
+    "se": 0.036595287039644535,
+    "per_coord": [
+     0.9108148670821091,
+     1.0503989651930965
+    ],
+    "n_items": 600
+   }
+  },
+  "eval_points_val": {
+   "A_after_A": {
+    "bits": 0.7370270390120636,
+    "se": 0.04602603340085391,
+    "per_coord": [
+     0.4987325554578689,
+     0.9753215225662573
+    ],
+    "n_items": 300
+   },
+   "A_after_B": {
+    "bits": 0.7370270390120636,
+    "se": 0.04602603340085391,
+    "per_coord": [
+     0.4987325554578689,
+     0.9753215225662573
+    ],
+    "n_items": 300
+   },
+   "B_after_B": {
+    "bits": 0.8687648184992542,
+    "se": 0.04868320929540234,
+    "per_coord": [
+     1.0405280301931938,
+     0.6970016068053152
+    ],
+    "n_items": 300
+   },
+   "Aprime_after_Aprime": {
+    "bits": 1.004629659333556,
+    "se": 0.04632907161327836,
+    "per_coord": [
+     0.9041882124201586,
+     1.1050711062469543
+    ],
+    "n_items": 300
+   }
+  },
+  "test": {
+   "bits": 0.9806069161376016,
+   "se": 0.036595287039644535,
+   "per_coord": [
+    0.9108148670821091,
+    1.0503989651930965
+   ],
+   "n_items": 600
+  }
+ },
+ "arms": {
+  "D_backprop": {
+   "selection": {
+    "mode": "symmetric",
+    "k": 2,
+    "hp_space_size": 48,
+    "k_capped": false,
+    "candidates": [
+     {
+      "cand_idx": 23,
+      "hp": {
+       "hidden": [
+        12
+       ],
+       "lr": 0.03,
+       "wd": 0.0001,
+       "input_noise_kappa": 8.0
+      },
+      "val_score": -0.3712743267635189,
+      "val": {
+       "A_after_A": {
+        "bits": -0.16186042171642973,
+        "se": 0.03524073255902887,
+        "circ_err": 0.787098520122246,
+        "per_coord": [
+         -0.2811094352514065,
+         -0.042611408181453085
+        ],
+        "after_n": 50,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": -1.3452020838744987,
+        "se": 0.08580883151500054,
+        "circ_err": 1.4109188395477608,
+        "per_coord": [
+         -1.6964156677674416,
+         -0.9939884999815557
+        ],
+        "after_n": 100,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": -0.0034539965846399844,
+        "se": 0.05973482558020184,
+        "circ_err": 0.7754018850049622,
+        "per_coord": [
+         -0.04265037331404223,
+         0.035742380144762234
+        ],
+        "after_n": 100,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": 0.025419195121492755,
+        "se": 0.05346537793331618,
+        "circ_err": 0.8957247585643554,
+        "per_coord": [
+         0.14752454149625527,
+         -0.09668615125326965
+        ],
+        "after_n": 150,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 0.15153633314184844,
+      "train_s": 0.11723058391362429,
+      "predict_s": 0.0025114999152719975,
+      "cpu_s": 0.04084599999999999,
+      "n_params": 644,
+      "thermo": null
+     },
+     {
+      "cand_idx": 45,
+      "hp": {
+       "hidden": [
+        8,
+        8
+       ],
+       "lr": 0.03,
+       "wd": 0.0,
+       "input_noise_kappa": 8.0
+      },
+      "val_score": -0.582200079691591,
+      "val": {
+       "A_after_A": {
+        "bits": -0.10273997646619176,
+        "se": 0.029322080733053788,
+        "circ_err": 0.8351069230438039,
+        "per_coord": [
+         0.03263995339870042,
+         -0.23811990633108432
+        ],
+        "after_n": 50,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": -1.7401421261201109,
+        "se": 0.08299006933135071,
+        "circ_err": 1.7038246144801916,
+        "per_coord": [
+         -1.8119404498241538,
+         -1.668343802416068
+        ],
+        "after_n": 100,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": -0.24162457725560255,
+        "se": 0.03560707570408891,
+        "circ_err": 1.0252474781982297,
+        "per_coord": [
+         -0.22984210423537726,
+         -0.25340705027582794
+        ],
+        "after_n": 100,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": -0.24429363892445888,
+        "se": 0.05051527580772076,
+        "circ_err": 1.3690032663895222,
+        "per_coord": [
+         -0.23812665593907273,
+         -0.25046062190984486
+        ],
+        "after_n": 150,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 0.12599133397452533,
+      "train_s": 0.10819416609592736,
+      "predict_s": 0.00975108309648931,
+      "cpu_s": 0.04186100000000001,
+      "n_params": 512,
+      "thermo": null
+     }
+    ],
+    "selected_cand_idx": 23,
+    "selected_hp": {
+     "hidden": [
+      12
+     ],
+     "lr": 0.03,
+     "wd": 0.0001,
+     "input_noise_kappa": 8.0
+    },
+    "selected_val_score": -0.3712743267635189,
+    "selection_job_s_total": 0.2775276671163738
+   },
+   "per_seed": [
+    {
+     "kind": "final",
+     "arm": "D_backprop",
+     "cand_idx": null,
+     "seed": 0,
+     "hp": {
+      "hidden": [
+       12
+      ],
+      "lr": 0.03,
+      "wd": 0.0001,
+      "input_noise_kappa": 8.0
+     },
+     "error": null,
+     "pid": 69861,
+     "cfg_full": {
+      "hidden": [
+       12
+      ],
+      "lr": 0.03,
+      "wd": 0.0001,
+      "b1": 0.9,
+      "b2": 0.999,
+      "input_noise_kappa": 8.0,
+      "n_masks_per_sample": 1,
+      "n_bins": 16,
+      "target_idx": [
+       4,
+       5
+      ],
+      "mask_mode": null,
+      "n_mask": null,
+      "p_task": 0.5
+     },
+     "n_params": 644,
+     "memory_bytes": 5152,
+     "optimizer_state_bytes": 10304,
+     "untrained_test": {
+      "bits": -0.36559732536627043,
+      "se": 0.0315203373216153,
+      "circ_err": 1.5894942063336859
+     },
+     "eval_points": {
+      "A_after_A": {
+       "bits": 0.035001530242851284,
+       "se": 0.028582286743698133,
+       "circ_err": 0.5834202415554555,
+       "per_coord": [
+        -0.00017782142457902847,
+        0.07018088191028153
+       ],
+       "after_n": 50,
+       "world": "A"
+      },
+      "A_after_B": {
+       "bits": -1.622158682599942,
+       "se": 0.06819332837359053,
+       "circ_err": 1.6212055213646155,
+       "per_coord": [
+        -1.8307258997009914,
+        -1.4135914654988946
+       ],
+       "after_n": 100,
+       "world": "A"
+      },
+      "B_after_B": {
+       "bits": -0.012048249553776941,
+       "se": 0.03912408783479624,
+       "circ_err": 0.7445081086429046,
+       "per_coord": [
+        -0.1958486050452982,
+        0.17175210593774426
+       ],
+       "after_n": 100,
+       "world": "B"
+      },
+      "Aprime_after_Aprime": {
+       "bits": -0.037601188372463026,
+       "se": 0.032477135985068725,
+       "circ_err": 0.8716111031542784,
+       "per_coord": [
+        -0.16321661409620875,
+        0.08801423735128275
+       ],
+       "after_n": 150,
+       "world": "Aprime"
+      }
+     },
+     "test": {
+      "bits": -0.037601188372463026,
+      "se": 0.032477135985068725,
+      "circ_err": 0.8716111031542784,
+      "per_coord": [
+       -0.16321661409620875,
+       0.08801423735128275
+      ]
+     },
+     "thermo": null,
+     "thermo_full": null,
+     "efficiency": {
+      "I_nats_per_coord": -0.026063157706076145,
+      "dS_med_per_sample": null,
+      "dS_med_per_chain_sample": null,
+      "efficiency": null,
+      "efficiency_gain": null,
+      "efficiency_per_chain": null
+     },
+     "n_stream": 150,
+     "train_s": 0.023563958005979657,
+     "predict_s": 0.0034488749224692583,
+     "train_s_per_sample": 0.0001570930533731977,
+     "wall_s": 0.02984441607259214,
+     "cpu_s": 0.02972199999999997
+    }
+   ],
+   "summary": {
+    "n_ok": 1,
+    "n_failed": 0,
+    "test_bits": {
+     "mean": -0.037601188372463026,
+     "sd": null,
+     "n": 1
+    },
+    "test_bits_item_se_mean": 0.032477135985068725,
+    "circ_err": {
+     "mean": 0.8716111031542784,
+     "sd": null,
+     "n": 1
+    },
+    "untrained_test_bits": {
+     "mean": -0.36559732536627043,
+     "sd": null,
+     "n": 1
+    },
+    "bayes_ceiling_test_bits": 0.9806069161376016,
+    "runtime_wall_s": {
+     "mean": 0.02984441607259214,
+     "sd": null,
+     "n": 1
+    },
+    "train_s": {
+     "mean": 0.023563958005979657,
+     "sd": null,
+     "n": 1
+    },
+    "predict_s": {
+     "mean": 0.0034488749224692583,
+     "sd": null,
+     "n": 1
+    },
+    "n_params": {
+     "mean": 644.0,
+     "sd": null,
+     "n": 1
+    },
+    "memory_bytes": {
+     "mean": 5152.0,
+     "sd": null,
+     "n": 1
+    },
+    "gap_to_bayes_bits": 1.0182081045100646,
+    "thermo": null,
+    "efficiency": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_gain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_per_chain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "dS_med_per_sample": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "eval_points": {
+     "A_after_A": {
+      "mean": 0.035001530242851284,
+      "sd": null,
+      "n": 1
+     },
+     "A_after_B": {
+      "mean": -1.622158682599942,
+      "sd": null,
+      "n": 1
+     },
+     "B_after_B": {
+      "mean": -0.012048249553776941,
+      "sd": null,
+      "n": 1
+     },
+     "Aprime_after_Aprime": {
+      "mean": -0.037601188372463026,
+      "sd": null,
+      "n": 1
+     }
+    },
+    "final_job_s_total": 0.02984441607259214,
+    "all_job_s_total": 0.3073720831889659
+   }
+  },
+  "F_kv": {
+   "selection": {
+    "mode": "symmetric",
+    "k": 2,
+    "hp_space_size": 12,
+    "k_capped": false,
+    "candidates": [
+     {
+      "cand_idx": 4,
+      "hp": {
+       "cue_noise_kappa": null,
+       "eviction": "fifo",
+       "auto_decay": 0.998
+      },
+      "val_score": 0.3329573353605562,
+      "val": {
+       "A_after_A": {
+        "bits": 0.32583722412024924,
+        "se": 0.0210070415758528,
+        "circ_err": 0.5568696634373336,
+        "per_coord": [
+         0.13342220247229633,
+         0.5182522457682022
+        ],
+        "after_n": 50,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": 0.16201258208583882,
+        "se": 0.03166429968313905,
+        "circ_err": 0.6058223302230588,
+        "per_coord": [
+         -0.06986047839993041,
+         0.3938856425716081
+        ],
+        "after_n": 100,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": 0.3803318321844074,
+        "se": 0.038823302675695504,
+        "circ_err": 0.6759240706181718,
+        "per_coord": [
+         0.49201307410937906,
+         0.26865059025943633
+        ],
+        "after_n": 100,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": 0.46364770305172937,
+        "se": 0.04794286271895681,
+        "circ_err": 0.7544610452277372,
+        "per_coord": [
+         0.40114479311700546,
+         0.5261506129864528
+        ],
+        "after_n": 150,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 0.26209287508390844,
+      "train_s": 0.2470222911797464,
+      "predict_s": 0.0041076678317040205,
+      "cpu_s": 0.125533,
+      "n_params": 900,
+      "thermo": null
+     },
+     {
+      "cand_idx": 8,
+      "hp": {
+       "cue_noise_kappa": 8.0,
+       "eviction": "reservoir",
+       "auto_decay": 1.0
+      },
+      "val_score": 0.3440613052065949,
+      "val": {
+       "A_after_A": {
+        "bits": 0.3378073663213672,
+        "se": 0.02292730777776648,
+        "circ_err": 0.5354398146778533,
+        "per_coord": [
+         0.1007610495946961,
+         0.5748536830480382
+        ],
+        "after_n": 50,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": 0.18282153920310668,
+        "se": 0.031259181587687035,
+        "circ_err": 0.6015834713032863,
+        "per_coord": [
+         -0.035115090428907064,
+         0.4007581688351206
+        ],
+        "after_n": 100,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": 0.3919686122501762,
+        "se": 0.03875250349353872,
+        "circ_err": 0.677508317343975,
+        "per_coord": [
+         0.5011547418829795,
+         0.28278248261737293
+        ],
+        "after_n": 100,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": 0.46364770305172937,
+        "se": 0.04794286271895681,
+        "circ_err": 0.7544610452277372,
+        "per_coord": [
+         0.40114479311700546,
+         0.5261506129864528
+        ],
+        "after_n": 150,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 0.2993107088841498,
+      "train_s": 0.2857027091085911,
+      "predict_s": 0.004241541959345341,
+      "cpu_s": 0.130272,
+      "n_params": 900,
+      "thermo": null
+     }
+    ],
+    "selected_cand_idx": 8,
+    "selected_hp": {
+     "cue_noise_kappa": 8.0,
+     "eviction": "reservoir",
+     "auto_decay": 1.0
+    },
+    "selected_val_score": 0.3440613052065949,
+    "selection_job_s_total": 0.5614035839680582
+   },
+   "per_seed": [
+    {
+     "kind": "final",
+     "arm": "F_kv",
+     "cand_idx": null,
+     "seed": 0,
+     "hp": {
+      "cue_noise_kappa": 8.0,
+      "eviction": "reservoir",
+      "auto_decay": 1.0
+     },
+     "error": null,
+     "pid": 69860,
+     "cfg_full": {
+      "capacity": 4096,
+      "eviction": "reservoir",
+      "store_dtype": "uint8",
+      "bandwidth": "auto",
+      "kappa_obs": 2.0,
+      "k": null,
+      "kappa_tgt": 8.0,
+      "alpha": 1.0,
+      "kappa_obs_grid": [
+       0.5,
+       1.0,
+       1.5,
+       2.0,
+       3.0,
+       4.0,
+       6.0
+      ],
+      "k_grid": [
+       null,
+       256,
+       64,
+       16
+      ],
+      "kappa_tgt_grid": [
+       2.0,
+       4.0,
+       8.0,
+       16.0,
+       null
+      ],
+      "alpha_grid": [
+       0.25,
+       1.0,
+       4.0
+      ],
+      "auto_decay": 1.0,
+      "auto_min_stored": 20,
+      "cue_noise_kappa": 8.0,
+      "n_bins": 16,
+      "target_idx": [
+       4,
+       5
+      ],
+      "mask_mode": null,
+      "n_mask": null,
+      "p_task": 0.5
+     },
+     "n_params": 900,
+     "memory_bytes": 4260,
+     "untrained_test": {
+      "bits": -0.29129019130947703,
+      "se": 0.027589051163874605,
+      "circ_err": 1.6148944572571264
+     },
+     "eval_points": {
+      "A_after_A": {
+       "bits": 0.3700113363185294,
+       "se": 0.015944816314822915,
+       "circ_err": 0.5330234402203092,
+       "per_coord": [
+        0.17035031307254145,
+        0.5696723595645173
+       ],
+       "after_n": 50,
+       "world": "A"
+      },
+      "A_after_B": {
+       "bits": 0.23598590938168948,
+       "se": 0.023234674911607484,
+       "circ_err": 0.5885287286654308,
+       "per_coord": [
+        -0.006297631216163151,
+        0.47826944997954257
+       ],
+       "after_n": 100,
+       "world": "A"
+      },
+      "B_after_B": {
+       "bits": 0.3595946139660776,
+       "se": 0.026008590594993317,
+       "circ_err": 0.6447801472410716,
+       "per_coord": [
+        0.42538708752283666,
+        0.29380214040931835
+       ],
+       "after_n": 100,
+       "world": "B"
+      },
+      "Aprime_after_Aprime": {
+       "bits": 0.4462784147183222,
+       "se": 0.03223592300971645,
+       "circ_err": 0.7574502247159224,
+       "per_coord": [
+        0.4170164080973917,
+        0.47554042133925206
+       ],
+       "after_n": 150,
+       "world": "Aprime"
+      }
+     },
+     "test": {
+      "bits": 0.4462784147183222,
+      "se": 0.03223592300971645,
+      "circ_err": 0.7574502247159224,
+      "per_coord": [
+       0.4170164080973917,
+       0.47554042133925206
+      ]
+     },
+     "thermo": null,
+     "thermo_full": null,
+     "efficiency": {
+      "I_nats_per_coord": 0.309336624906767,
+      "dS_med_per_sample": null,
+      "dS_med_per_chain_sample": null,
+      "efficiency": null,
+      "efficiency_gain": null,
+      "efficiency_per_chain": null
+     },
+     "n_stream": 150,
+     "train_s": 0.09528587316162884,
+     "predict_s": 0.02034737612120807,
+     "train_s_per_sample": 0.000635239154410859,
+     "wall_s": 0.12940199999138713,
+     "cpu_s": 0.05493899999999996
+    }
+   ],
+   "summary": {
+    "n_ok": 1,
+    "n_failed": 0,
+    "test_bits": {
+     "mean": 0.4462784147183222,
+     "sd": null,
+     "n": 1
+    },
+    "test_bits_item_se_mean": 0.03223592300971645,
+    "circ_err": {
+     "mean": 0.7574502247159224,
+     "sd": null,
+     "n": 1
+    },
+    "untrained_test_bits": {
+     "mean": -0.29129019130947703,
+     "sd": null,
+     "n": 1
+    },
+    "bayes_ceiling_test_bits": 0.9806069161376016,
+    "runtime_wall_s": {
+     "mean": 0.12940199999138713,
+     "sd": null,
+     "n": 1
+    },
+    "train_s": {
+     "mean": 0.09528587316162884,
+     "sd": null,
+     "n": 1
+    },
+    "predict_s": {
+     "mean": 0.02034737612120807,
+     "sd": null,
+     "n": 1
+    },
+    "n_params": {
+     "mean": 900.0,
+     "sd": null,
+     "n": 1
+    },
+    "memory_bytes": {
+     "mean": 4260.0,
+     "sd": null,
+     "n": 1
+    },
+    "gap_to_bayes_bits": 0.5343285014192795,
+    "thermo": null,
+    "efficiency": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_gain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_per_chain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "dS_med_per_sample": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "eval_points": {
+     "A_after_A": {
+      "mean": 0.3700113363185294,
+      "sd": null,
+      "n": 1
+     },
+     "A_after_B": {
+      "mean": 0.23598590938168948,
+      "sd": null,
+      "n": 1
+     },
+     "B_after_B": {
+      "mean": 0.3595946139660776,
+      "sd": null,
+      "n": 1
+     },
+     "Aprime_after_Aprime": {
+      "mean": 0.4462784147183222,
+      "sd": null,
+      "n": 1
+     }
+    },
+    "final_job_s_total": 0.12940199999138713,
+    "all_job_s_total": 0.6908055839594454
+   }
+  },
+  "G_heat_matched": {
+   "selection": {
+    "mode": "tied:A1_replica",
+    "k": 0,
+    "selected_hp": {
+     "eta": 0.02,
+     "lam": 0.0001,
+     "n_hid": 12,
+     "init_scale": 0.5
+    },
+    "source_cand_idx": 39,
+    "selection_job_s_total": 0.0
+   },
+   "per_seed": [
+    {
+     "kind": "final",
+     "arm": "G_heat_matched",
+     "cand_idx": null,
+     "seed": 0,
+     "hp": {
+      "eta": 0.02,
+      "lam": 0.0001,
+      "n_hid": 12,
+      "init_scale": 0.5
+     },
+     "error": null,
+     "pid": 69866,
+     "cfg_full": {
+      "n_hid": 12,
+      "T": 1.0,
+      "dt": 0.02,
+      "eta": 0.02,
+      "lam": 0.0001,
+      "init_scale": 0.5,
+      "coupling": "complex",
+      "bias": true,
+      "second_harmonic": false,
+      "mode": "replica",
+      "R": 32,
+      "n_burn": 25,
+      "n_meas": 25,
+      "n_burn_c": 25,
+      "n_meas_c": 25,
+      "n_burn_f": 25,
+      "n_meas_f": 25,
+      "update": "window",
+      "ema_alpha": 0.1,
+      "clip": 10.0,
+      "predict_proto": null,
+      "match": "heat",
+      "heat_gain": 1.0,
+      "norm_gain": 1.0,
+      "keep_decay": false
+     },
+     "n_params": 342,
+     "memory_bytes": 2736,
+     "state_bytes": 9216,
+     "untrained_test": {
+      "bits": -1.3786928574149855,
+      "se": 0.0576754947944819,
+      "circ_err": 1.8238091844236737
+     },
+     "eval_points": {
+      "A_after_A": {
+       "bits": -1.1932622769685428,
+       "se": 0.04691386942222821,
+       "circ_err": 1.6742465927612356,
+       "per_coord": [
+        -1.0117105276287652,
+        -1.3748140263083224
+       ],
+       "after_n": 50,
+       "world": "A"
+      },
+      "A_after_B": {
+       "bits": -1.0077843828213984,
+       "se": 0.04426388928438298,
+       "circ_err": 1.54741763815026,
+       "per_coord": [
+        -0.7699187839681357,
+        -1.2456499816746613
+       ],
+       "after_n": 100,
+       "world": "A"
+      },
+      "B_after_B": {
+       "bits": -0.8340775865356445,
+       "se": 0.047148882925483644,
+       "circ_err": 1.4836476247454171,
+       "per_coord": [
+        -1.3060963257950355,
+        -0.36205884727625354
+       ],
+       "after_n": 100,
+       "world": "B"
+      },
+      "Aprime_after_Aprime": {
+       "bits": -0.6832707621316698,
+       "se": 0.04083156138871705,
+       "circ_err": 1.6232061824524142,
+       "per_coord": [
+        -0.41846906093435066,
+        -0.9480724633289881
+       ],
+       "after_n": 150,
+       "world": "Aprime"
+      }
+     },
+     "segment_ledger": {
+      "A": {
+       "Q_bath": 8441.32096453702,
+       "W_param": 337.0774662288779,
+       "W_clamp": 6746.4068346533595,
+       "dS_med": 8441.32096453702
+      },
+      "B": {
+       "Q_bath": 6624.005424552943,
+       "W_param": -39.15761119607606,
+       "W_clamp": 6469.934898631146,
+       "dS_med": 6624.005424552943
+      },
+      "Aprime": {
+       "Q_bath": 5351.135547391916,
+       "W_param": 395.0671462256465,
+       "W_clamp": 5701.6835769257705,
+       "dS_med": 5351.135547391916
+      }
+     },
+     "test": {
+      "bits": -0.6832707621316698,
+      "se": 0.04083156138871705,
+      "circ_err": 1.6232061824524142,
+      "per_coord": [
+       -0.41846906093435066,
+       -0.9480724633289881
+      ]
+     },
+     "thermo": {
+      "Q_bath": 20416.46193648188,
+      "W_param": 692.9870012584483,
+      "W_clamp": 18918.025310210276,
+      "dU_total": -734.2287658521559,
+      "dS_med": 20416.46193648188,
+      "closure_residual": 71.22085916100013,
+      "closure_rel": 0.0017161396456508498,
+      "n_chains": 64,
+      "T": 1.0,
+      "dt": 0.02,
+      "steps": 7500,
+      "chain_steps": 480000,
+      "Q_by_tag": {
+       "clamped": 19580.060763822283,
+       "free": 836.4011726595846
+      },
+      "closure_chain_mean_abs": 1.929133801693367,
+      "closure_chain_max_abs": 3.990665908764063,
+      "Q_ratio_to_ref": 0.9924092403596585,
+      "Q_ref": 20572.623778757603,
+      "n_samples_observed": 150
+     },
+     "thermo_full": {
+      "T": 1.0,
+      "n_chains": 64,
+      "dt": 0.02,
+      "Q_bath": 20416.46193648188,
+      "W_param": 692.9870012584483,
+      "W_clamp": 18918.025310210276,
+      "dU_total": -734.2287658521559,
+      "closure_residual": 71.22085916100013,
+      "dS_med": 20416.46193648188,
+      "steps": 7500,
+      "chain_steps": 480000,
+      "sim_time": 150.0,
+      "n_param_updates": 150,
+      "n_clamp_events": 150,
+      "W_param_abs": 1514.9496545302482,
+      "W_clamp_abs": 19569.208327356733,
+      "Q_by_tag": {
+       "clamped": 19580.060763822283,
+       "free": 836.4011726595846
+      },
+      "closure_rel": 0.0017161396456508498,
+      "n_samples_observed": 150,
+      "closure_chain_mean_abs": 1.929133801693367,
+      "closure_chain_max_abs": 3.990665908764063,
+      "match": "heat",
+      "update_norm_mean": 0.21016766192502495,
+      "update_norm_rms": 0.2114346366999174,
+      "norm_gain": 1.0,
+      "Q_ref": 20572.623778757603,
+      "Q_ratio_to_ref": 0.9924092403596585,
+      "log_scale_total": -0.6057296677702715,
+      "log_scale_range": [
+       -0.6332325871676592,
+       0.0
+      ]
+     },
+     "efficiency": {
+      "I_nats_per_coord": -0.473607202330612,
+      "dS_med_per_sample": 136.10974624321253,
+      "dS_med_per_chain_sample": 2.1267147850501957,
+      "efficiency": -0.003479598011183785,
+      "efficiency_gain": 0.0035414794160543634,
+      "efficiency_per_chain": -0.22269427271576225
+     },
+     "n_stream": 150,
+     "train_s": 2.5421561661642045,
+     "predict_s": 38.4346891681198,
+     "train_s_per_sample": 0.01694770777442803,
+     "wall_s": 40.985541250091046,
+     "cpu_s": 27.978807999999997
+    }
+   ],
+   "summary": {
+    "n_ok": 1,
+    "n_failed": 0,
+    "test_bits": {
+     "mean": -0.6832707621316698,
+     "sd": null,
+     "n": 1
+    },
+    "test_bits_item_se_mean": 0.04083156138871705,
+    "circ_err": {
+     "mean": 1.6232061824524142,
+     "sd": null,
+     "n": 1
+    },
+    "untrained_test_bits": {
+     "mean": -1.3786928574149855,
+     "sd": null,
+     "n": 1
+    },
+    "bayes_ceiling_test_bits": 0.9806069161376016,
+    "runtime_wall_s": {
+     "mean": 40.985541250091046,
+     "sd": null,
+     "n": 1
+    },
+    "train_s": {
+     "mean": 2.5421561661642045,
+     "sd": null,
+     "n": 1
+    },
+    "predict_s": {
+     "mean": 38.4346891681198,
+     "sd": null,
+     "n": 1
+    },
+    "n_params": {
+     "mean": 342.0,
+     "sd": null,
+     "n": 1
+    },
+    "memory_bytes": {
+     "mean": 2736.0,
+     "sd": null,
+     "n": 1
+    },
+    "gap_to_bayes_bits": 1.6638776782692715,
+    "Q_bath": {
+     "mean": 20416.46193648188,
+     "sd": null,
+     "n": 1
+    },
+    "W_param": {
+     "mean": 692.9870012584483,
+     "sd": null,
+     "n": 1
+    },
+    "W_clamp": {
+     "mean": 18918.025310210276,
+     "sd": null,
+     "n": 1
+    },
+    "dU_total": {
+     "mean": -734.2287658521559,
+     "sd": null,
+     "n": 1
+    },
+    "dS_med": {
+     "mean": 20416.46193648188,
+     "sd": null,
+     "n": 1
+    },
+    "closure_residual": {
+     "mean": 71.22085916100013,
+     "sd": null,
+     "n": 1
+    },
+    "closure_rel": {
+     "mean": 0.0017161396456508498,
+     "sd": null,
+     "n": 1
+    },
+    "n_chains": 64,
+    "Q_ratio_to_ref": {
+     "mean": 0.9924092403596585,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency": {
+     "mean": -0.003479598011183785,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency_gain": {
+     "mean": 0.0035414794160543634,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency_per_chain": {
+     "mean": -0.22269427271576225,
+     "sd": null,
+     "n": 1
+    },
+    "dS_med_per_sample": {
+     "mean": 136.10974624321253,
+     "sd": null,
+     "n": 1
+    },
+    "eval_points": {
+     "A_after_A": {
+      "mean": -1.1932622769685428,
+      "sd": null,
+      "n": 1
+     },
+     "A_after_B": {
+      "mean": -1.0077843828213984,
+      "sd": null,
+      "n": 1
+     },
+     "B_after_B": {
+      "mean": -0.8340775865356445,
+      "sd": null,
+      "n": 1
+     },
+     "Aprime_after_Aprime": {
+      "mean": -0.6832707621316698,
+      "sd": null,
+      "n": 1
+     }
+    },
+    "final_job_s_total": 40.985541250091046,
+    "all_job_s_total": 40.985541250091046
+   }
+  },
+  "A1_replica": {
+   "selection": {
+    "mode": "symmetric",
+    "k": 2,
+    "hp_space_size": 72,
+    "k_capped": false,
+    "candidates": [
+     {
+      "cand_idx": 21,
+      "hp": {
+       "eta": 0.01,
+       "lam": 0.0001,
+       "n_hid": 12,
+       "init_scale": 0.5
+      },
+      "val_score": -0.24664767393058618,
+      "val": {
+       "A_after_A": {
+        "bits": -0.12324183559410895,
+        "se": 0.04116462042291542,
+        "circ_err": 0.8895917384893727,
+        "per_coord": [
+         -0.4420139046876487,
+         0.19553023349943055
+        ],
+        "after_n": 50,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": -0.5115299850290316,
+        "se": 0.044755424037623705,
+        "circ_err": 1.1772939653040744,
+        "per_coord": [
+         -0.5152580804942781,
+         -0.5078018895637847
+        ],
+        "after_n": 100,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": -0.3077299736197734,
+        "se": 0.046884812584926674,
+        "circ_err": 1.104756092953329,
+        "per_coord": [
+         -0.6066798954826624,
+         -0.008780051756883947
+        ],
+        "after_n": 100,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": -0.04408890147943074,
+        "se": 0.04565548880227006,
+        "circ_err": 1.1204880482685249,
+        "per_coord": [
+         -0.23535649089112615,
+         0.14717868793226477
+        ],
+        "after_n": 150,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 23.80738320806995,
+      "train_s": 1.8635526660364121,
+      "predict_s": 21.934965207939968,
+      "cpu_s": 11.727992,
+      "n_params": 342,
+      "thermo": {
+       "Q_bath": 20390.905882476673,
+       "W_param": -1911.7298198074584,
+       "W_clamp": 20781.694927356897,
+       "dU_total": -1475.7265894499858,
+       "dS_med": 20390.905882476673,
+       "closure_residual": 45.214185477246474,
+       "closure_rel": 0.0010320512178967035,
+       "n_chains": 64,
+       "T": 1.0,
+       "dt": 0.02,
+       "steps": 7500,
+       "chain_steps": 480000,
+       "Q_by_tag": {
+        "clamped": 19368.775300812507,
+        "free": 1022.1305816641562
+       },
+       "closure_chain_mean_abs": 1.7783241272645567,
+       "closure_chain_max_abs": 4.349756971036783,
+       "n_samples_observed": 150
+      }
+     },
+     {
+      "cand_idx": 39,
+      "hp": {
+       "eta": 0.02,
+       "lam": 0.0001,
+       "n_hid": 12,
+       "init_scale": 0.5
+      },
+      "val_score": -0.20012667642425455,
+      "val": {
+       "A_after_A": {
+        "bits": 0.10865658394724001,
+        "se": 0.033313713049215994,
+        "circ_err": 0.712863892263063,
+        "per_coord": [
+         0.019553648755319078,
+         0.19775951913916084
+        ],
+        "after_n": 50,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": -0.8107244258293804,
+        "se": 0.050140264992075335,
+        "circ_err": 1.3637941460008283,
+        "per_coord": [
+         -0.7630780779519784,
+         -0.8583707737067825
+        ],
+        "after_n": 100,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": -0.10581119184856469,
+        "se": 0.04263119402395223,
+        "circ_err": 1.0156893573629595,
+        "per_coord": [
+         -0.3361406790131888,
+         0.12451829531605957
+        ],
+        "after_n": 100,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": 0.007372328033686978,
+        "se": 0.045141197325974596,
+        "circ_err": 1.0631515082245007,
+        "per_coord": [
+         -0.17009315655277407,
+         0.18483781262014784
+        ],
+        "after_n": 150,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 24.182051417184994,
+      "train_s": 3.1925492910668254,
+      "predict_s": 20.97666033427231,
+      "cpu_s": 11.705003,
+      "n_params": 342,
+      "thermo": {
+       "Q_bath": 17557.19380248116,
+       "W_param": -4487.162728817973,
+       "W_clamp": 20291.560101741303,
+       "dU_total": -1729.163940506536,
+       "dS_med": 17557.19380248116,
+       "closure_residual": 23.63248905129535,
+       "closure_rel": 0.0005451991986660664,
+       "n_chains": 64,
+       "T": 1.0,
+       "dt": 0.02,
+       "steps": 7500,
+       "chain_steps": 480000,
+       "Q_by_tag": {
+        "clamped": 16146.359407724061,
+        "free": 1410.8343947570916
+       },
+       "closure_chain_mean_abs": 1.53749971361935,
+       "closure_chain_max_abs": 2.8388941952278834,
+       "n_samples_observed": 150
+      }
+     }
+    ],
+    "selected_cand_idx": 39,
+    "selected_hp": {
+     "eta": 0.02,
+     "lam": 0.0001,
+     "n_hid": 12,
+     "init_scale": 0.5
+    },
+    "selected_val_score": -0.20012667642425455,
+    "selection_job_s_total": 47.989434625254944
+   },
+   "per_seed": [
+    {
+     "kind": "final",
+     "arm": "A1_replica",
+     "cand_idx": null,
+     "seed": 0,
+     "hp": {
+      "eta": 0.02,
+      "lam": 0.0001,
+      "n_hid": 12,
+      "init_scale": 0.5
+     },
+     "error": null,
+     "pid": 69861,
+     "cfg_full": {
+      "n_hid": 12,
+      "T": 1.0,
+      "dt": 0.02,
+      "eta": 0.02,
+      "lam": 0.0001,
+      "init_scale": 0.5,
+      "coupling": "complex",
+      "bias": true,
+      "second_harmonic": false,
+      "mode": "replica",
+      "R": 32,
+      "n_burn": 25,
+      "n_meas": 25,
+      "n_burn_c": 25,
+      "n_meas_c": 25,
+      "n_burn_f": 25,
+      "n_meas_f": 25,
+      "update": "window",
+      "ema_alpha": 0.1,
+      "clip": 10.0,
+      "predict_proto": null
+     },
+     "n_params": 342,
+     "memory_bytes": 2736,
+     "state_bytes": 9216,
+     "untrained_test": {
+      "bits": -1.3786928574149855,
+      "se": 0.0576754947944819,
+      "circ_err": 1.8238091844236737
+     },
+     "eval_points": {
+      "A_after_A": {
+       "bits": -0.015328511244732237,
+       "se": 0.022992513705803137,
+       "circ_err": 0.8548418893442611,
+       "per_coord": [
+        0.10823772435148818,
+        -0.1388947468409526
+       ],
+       "after_n": 50,
+       "world": "A"
+      },
+      "A_after_B": {
+       "bits": -0.894969172249406,
+       "se": 0.04298698386811928,
+       "circ_err": 1.4811472914957104,
+       "per_coord": [
+        -0.6920745446041947,
+        -1.0978637998946168
+       ],
+       "after_n": 100,
+       "world": "A"
+      },
+      "B_after_B": {
+       "bits": -0.15767518302044603,
+       "se": 0.026298993934280687,
+       "circ_err": 1.0692964124070203,
+       "per_coord": [
+        -0.48058643550984537,
+        0.165236069468953
+       ],
+       "after_n": 100,
+       "world": "B"
+      },
+      "Aprime_after_Aprime": {
+       "bits": 0.1058150160325242,
+       "se": 0.03222835046864364,
+       "circ_err": 0.8989223145556638,
+       "per_coord": [
+        -0.020713093930796046,
+        0.23234312599584456
+       ],
+       "after_n": 150,
+       "world": "Aprime"
+      }
+     },
+     "segment_ledger": {
+      "A": {
+       "Q_bath": 8562.40433521831,
+       "W_param": -1631.6437305667505,
+       "W_clamp": 8093.859780304828,
+       "dS_med": 8562.40433521831
+      },
+      "B": {
+       "Q_bath": 6547.754146722644,
+       "W_param": -1716.5532063022602,
+       "W_clamp": 8379.0461643335,
+       "dS_med": 6547.754146722644
+      },
+      "Aprime": {
+       "Q_bath": 5462.465296816648,
+       "W_param": -1719.7428804716792,
+       "W_clamp": 7110.9005461275265,
+       "dS_med": 5462.465296816648
+      }
+     },
+     "test": {
+      "bits": 0.1058150160325242,
+      "se": 0.03222835046864364,
+      "circ_err": 0.8989223145556638,
+      "per_coord": [
+       -0.020713093930796046,
+       0.23234312599584456
+      ]
+     },
+     "thermo": {
+      "Q_bath": 20572.623778757603,
+      "W_param": -5067.93981734069,
+      "W_clamp": 23583.806490765855,
+      "dU_total": -2003.7797172510811,
+      "dS_med": 20572.623778757603,
+      "closure_residual": 52.97738808135432,
+      "closure_rel": 0.001051044997674277,
+      "n_chains": 64,
+      "T": 1.0,
+      "dt": 0.02,
+      "steps": 7500,
+      "chain_steps": 480000,
+      "Q_by_tag": {
+       "clamped": 18988.17581149928,
+       "free": 1584.4479672583204
+      },
+      "closure_chain_mean_abs": 1.78495390919722,
+      "closure_chain_max_abs": 3.767475127563955,
+      "n_samples_observed": 150
+     },
+     "thermo_full": {
+      "T": 1.0,
+      "n_chains": 64,
+      "dt": 0.02,
+      "Q_bath": 20572.623778757603,
+      "W_param": -5067.93981734069,
+      "W_clamp": 23583.806490765855,
+      "dU_total": -2003.7797172510811,
+      "closure_residual": 52.97738808135432,
+      "dS_med": 20572.623778757603,
+      "steps": 7500,
+      "chain_steps": 480000,
+      "sim_time": 150.0,
+      "n_param_updates": 150,
+      "n_clamp_events": 150,
+      "W_param_abs": 5067.93981734069,
+      "W_clamp_abs": 24763.927361549766,
+      "Q_by_tag": {
+       "clamped": 18988.17581149928,
+       "free": 1584.4479672583204
+      },
+      "closure_rel": 0.001051044997674277,
+      "n_samples_observed": 150,
+      "closure_chain_mean_abs": 1.78495390919722,
+      "closure_chain_max_abs": 3.767475127563955
+     },
+     "efficiency": {
+      "I_nats_per_coord": 0.07334538002384956,
+      "dS_med_per_sample": 137.15082519171736,
+      "dS_med_per_chain_sample": 2.1429816436205837,
+      "efficiency": 0.0005347789918239511,
+      "efficiency_gain": 0.007502561107895706,
+      "efficiency_per_chain": 0.03422585547673287
+     },
+     "n_stream": 150,
+     "nulls": {
+      "trained_bits_same_rng": 0.1058150160325242,
+      "spectrum": [
+       {
+        "draw": 0,
+        "bits": -0.9920936173191925,
+        "se": 0.0591511623048361,
+        "circ_err": 1.4915191355368278,
+        "trained_minus_null": 1.0979086333517167,
+        "trained_minus_null_se": 0.05861694890875692,
+        "info": {
+         "n_rotations": 17,
+         "residual_diag_max": 1.261157431206153e-15,
+         "spectrum_max_abs_err": 5.329070518200751e-15,
+         "spectrum_max_abs_err_params": 5.329070518200751e-15
+        },
+        "secs": 4.7098722502123564
+       }
+      ],
+      "timeconstant": [
+       {
+        "draw": 0,
+        "bits": -2.6632716832318835,
+        "se": 0.09358167374401355,
+        "circ_err": 1.860255498858267,
+        "trained_minus_null": 2.769086699264408,
+        "trained_minus_null_se": 0.08953394325727572,
+        "info": {
+         "target_rate": 9.518841969576917,
+         "achieved_rate": 9.518841974795638,
+         "rel_mismatch": 5.482517171374287e-10,
+         "scale": 0.46899811760522425,
+         "min_eig_target": 0.2078001642994449,
+         "min_eig_null": 0.0589854754478442,
+         "note": ""
+        },
+        "secs": 9.29540979093872
+       }
+      ]
+     },
+     "nulls_s": 14.005290457978845,
+     "train_s": 1.3822628734633327,
+     "predict_s": 38.18487683311105,
+     "train_s_per_sample": 0.009215085823088885,
+     "wall_s": 53.772101582959294,
+     "cpu_s": 40.536536
+    }
+   ],
+   "summary": {
+    "n_ok": 1,
+    "n_failed": 0,
+    "test_bits": {
+     "mean": 0.1058150160325242,
+     "sd": null,
+     "n": 1
+    },
+    "test_bits_item_se_mean": 0.03222835046864364,
+    "circ_err": {
+     "mean": 0.8989223145556638,
+     "sd": null,
+     "n": 1
+    },
+    "untrained_test_bits": {
+     "mean": -1.3786928574149855,
+     "sd": null,
+     "n": 1
+    },
+    "bayes_ceiling_test_bits": 0.9806069161376016,
+    "runtime_wall_s": {
+     "mean": 53.772101582959294,
+     "sd": null,
+     "n": 1
+    },
+    "train_s": {
+     "mean": 1.3822628734633327,
+     "sd": null,
+     "n": 1
+    },
+    "predict_s": {
+     "mean": 38.18487683311105,
+     "sd": null,
+     "n": 1
+    },
+    "n_params": {
+     "mean": 342.0,
+     "sd": null,
+     "n": 1
+    },
+    "memory_bytes": {
+     "mean": 2736.0,
+     "sd": null,
+     "n": 1
+    },
+    "gap_to_bayes_bits": 0.8747919001050775,
+    "Q_bath": {
+     "mean": 20572.623778757603,
+     "sd": null,
+     "n": 1
+    },
+    "W_param": {
+     "mean": -5067.93981734069,
+     "sd": null,
+     "n": 1
+    },
+    "W_clamp": {
+     "mean": 23583.806490765855,
+     "sd": null,
+     "n": 1
+    },
+    "dU_total": {
+     "mean": -2003.7797172510811,
+     "sd": null,
+     "n": 1
+    },
+    "dS_med": {
+     "mean": 20572.623778757603,
+     "sd": null,
+     "n": 1
+    },
+    "closure_residual": {
+     "mean": 52.97738808135432,
+     "sd": null,
+     "n": 1
+    },
+    "closure_rel": {
+     "mean": 0.001051044997674277,
+     "sd": null,
+     "n": 1
+    },
+    "n_chains": 64,
+    "efficiency": {
+     "mean": 0.0005347789918239511,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency_gain": {
+     "mean": 0.007502561107895706,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency_per_chain": {
+     "mean": 0.03422585547673287,
+     "sd": null,
+     "n": 1
+    },
+    "dS_med_per_sample": {
+     "mean": 137.15082519171736,
+     "sd": null,
+     "n": 1
+    },
+    "eval_points": {
+     "A_after_A": {
+      "mean": -0.015328511244732237,
+      "sd": null,
+      "n": 1
+     },
+     "A_after_B": {
+      "mean": -0.894969172249406,
+      "sd": null,
+      "n": 1
+     },
+     "B_after_B": {
+      "mean": -0.15767518302044603,
+      "sd": null,
+      "n": 1
+     },
+     "Aprime_after_Aprime": {
+      "mean": 0.1058150160325242,
+      "sd": null,
+      "n": 1
+     }
+    },
+    "null_spectrum_bits": {
+     "mean": -0.9920936173191925,
+     "sd": null,
+     "n": 1
+    },
+    "null_spectrum_trained_minus_null": {
+     "mean": 1.0979086333517167,
+     "sd": null,
+     "n": 1
+    },
+    "null_spectrum_n_errors": 0,
+    "null_timeconstant_bits": {
+     "mean": -2.6632716832318835,
+     "sd": null,
+     "n": 1
+    },
+    "null_timeconstant_trained_minus_null": {
+     "mean": 2.769086699264408,
+     "sd": null,
+     "n": 1
+    },
+    "null_timeconstant_n_errors": 0,
+    "final_job_s_total": 53.772101582959294,
+    "all_job_s_total": 101.76153620821424
+   }
+  }
+ },
+ "checks": {
+  "G_shadow_equals_A1_replica_heat": [
+   {
+    "seed": 0,
+    "Q_A1_replica": 20572.623778757603,
+    "Q_ref_shadow": 20572.623778757603,
+    "abs_diff": 0.0,
+    "Q_G": 20416.46193648188,
+    "Q_G_over_Q_A1": 0.9924092403596585
+   }
+  ]
+ },
+ "log": [
+  "[    0.2s] tasks ['T1', 'T2', 'T3'] seed 0: n_stream 150, k 2, seeds 1, workers 8, arms ['D_backprop', 'F_kv', 'G_heat_matched', 'A1_replica'], tied {'G_heat_matched': 'A1_replica'}",
+  "[    0.8s] T2 select D_backprop           cand  45 val -0.5822 (0.1s)",
+  "[    0.8s] T2 select D_backprop           cand  23 val -0.3713 (0.2s)",
+  "[    0.8s] T2 selected D_backprop: cand 23 hp {'hidden': [12], 'lr': 0.03, 'wd': 0.0001, 'input_noise_kappa': 8.0} val -0.3713",
+  "[    0.8s] T2 final  D_backprop           seed 0 test -0.0376 (0.0s)",
+  "[    0.9s] T2 select F_kv                 cand   4 val +0.3330 (0.3s)",
+  "[    0.9s] T2 select F_kv                 cand   8 val +0.3441 (0.3s)",
+  "[    0.9s] T2 selected F_kv: cand 8 hp {'cue_noise_kappa': 8.0, 'eviction': 'reservoir', 'auto_decay': 1.0} val +0.3441",
+  "[    1.0s] T1 select F_kv                 cand   8 val +0.4855 (0.1s)",
+  "[    1.0s] T2 final  F_kv                 seed 0 test +0.4463 (0.1s)",
+  "[    1.1s] T1 select F_kv                 cand   4 val +0.4377 (0.1s)",
+  "[    1.1s] T1 selected F_kv: cand 8 hp {'cue_noise_kappa': 8.0, 'eviction': 'reservoir', 'auto_decay': 1.0} val +0.4855",
+  "[    1.1s] T1 final  F_kv                 seed 0 test +0.5502 (0.1s)",
+  "[    1.2s] T3 select F_kv                 cand   4 val +0.5344 (0.0s)",
+  "[    1.2s] T1 select D_backprop           cand  23 val -0.0239 (0.0s)",
+  "[    1.3s] T1 select D_backprop           cand  45 val -0.0436 (0.1s)",
+  "[    1.3s] T1 selected D_backprop: cand 23 hp {'hidden': [12], 'lr': 0.03, 'wd': 0.0001, 'input_noise_kappa': 8.0} val -0.0239",
+  "[    1.3s] T1 final  D_backprop           seed 0 test +0.1610 (0.0s)",
+  "[    1.4s] T3 select D_backprop           cand  23 val -0.0195 (0.1s)",
+  "[    1.4s] T3 select F_kv                 cand   8 val +0.5379 (0.4s)",
+  "[    1.4s] T3 selected F_kv: cand 8 hp {'cue_noise_kappa': 8.0, 'eviction': 'reservoir', 'auto_decay': 1.0} val +0.5379",
+  "[    1.4s] T3 select D_backprop           cand  45 val +0.0920 (0.0s)",
+  "[    1.4s] T3 selected D_backprop: cand 45 hp {'hidden': [8, 8], 'lr': 0.03, 'wd': 0.0, 'input_noise_kappa': 8.0} val +0.0920",
+  "[    1.5s] T3 final  D_backprop           seed 0 test -0.2588 (0.0s)",
+  "[    1.5s] T3 final  F_kv                 seed 0 test +0.1133 (0.1s)",
+  "[    6.2s] T3 select A1_replica           cand  39 val +0.0973 (5.5s)",
+  "[    6.3s] T1 select A1_replica           cand  39 val +0.2055 (5.7s)",
+  "[    6.5s] T3 select A1_replica           cand  21 val -0.0064 (5.7s)",
+  "[    6.5s] T3 selected A1_replica: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val +0.0973",
+  "[    6.6s] T1 select A1_replica           cand  21 val +0.1436 (5.9s)",
+  "[    6.6s] T1 selected A1_replica: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val +0.2055",
+  "[   24.4s] T2 select A1_replica           cand  21 val -0.2466 (23.8s)",
+  "[   24.7s] T2 select A1_replica           cand  39 val -0.2001 (24.2s)",
+  "[   24.7s] T2 selected A1_replica: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val -0.2001",
+  "[   34.5s] T1 final  G_heat_matched       seed 0 test -1.1384 (27.9s)",
+  "[   38.9s] T3 final  G_heat_matched       seed 0 test -0.5557 (32.4s)",
+  "[   56.8s] T1 final  A1_replica           seed 0 test +0.2719 (50.1s)",
+  "[   59.9s] T3 final  A1_replica           seed 0 test +0.0075 (53.3s)",
+  "[   65.7s] T2 final  G_heat_matched       seed 0 test -0.6833 (41.0s)",
+  "[   78.5s] T2 final  A1_replica           seed 0 test +0.1058 (53.8s)"
+ ]
+}

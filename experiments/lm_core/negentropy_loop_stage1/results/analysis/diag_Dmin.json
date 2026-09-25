@@ -1,0 +1,4892 @@
+{
+ "label": "EXPLORATORY/POST-HOC (not preregistered)",
+ "doc": "EXPLORATORY / POST-HOC (not preregistered). Follow-up to diag_dsym.py after it showed that\nmask_mode='random' gives D one softmax head per coordinate (6 heads), so widths [6] / [3] are\n786 / 441 parameters, not A1-matched. The only mask-agnostic D at or below A1's parameter count\nis width [2] (115*2 + 96 = 326 params; A1 T1/T3 342) or [1] (211; A1 T2 156, no smaller D exists).\nPre-declared family per task: widths {[1], [2]} x lr {3e-3, 1e-2, 3e-2}, no cue-noise knowledge,\nmask_mode='random'; val-argmax pick (runner's val criterion, learner seed 1000); test on seeds 0..2.\nAlso a task-mode control at the same widths (mask_mode='task') to isolate the mask effect at\nmatched size. Writes diag_Dmin.json / diag_Dmin_items.npz. <= 4 procs.\n",
+ "rows": [
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 211,
+   "val_score": -0.007148633536245964,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.08307213050647475,
+    "se": 0.01479747869569149,
+    "circ_err": 0.6378928655278273,
+    "per_coord": [
+     -0.08344037748156072,
+     0.24958463849451012
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.05973394519819782,
+    "se": 0.013658995073570239,
+    "circ_err": 0.7443981506339232,
+    "per_coord": [
+     0.05687394755118808,
+     0.06259394284520753
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.03941063090446001,
+    "se": 0.019477810820172966,
+    "circ_err": 0.7948113899302247,
+    "per_coord": [
+     0.04191822111182368,
+     0.036903040697096316
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 211,
+   "val_score": 0.16428097336596878,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.28406700525533535,
+    "se": 0.020329242595996236,
+    "circ_err": 0.5864735626453107,
+    "per_coord": [
+     0.02669025692112542,
+     0.5414437535895451
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.2674539406458501,
+    "se": 0.020127102501333892,
+    "circ_err": 0.5931375644590554,
+    "per_coord": [
+     0.027609101910826914,
+     0.5072987793808734
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.16571779705903786,
+    "se": 0.018586991364275204,
+    "circ_err": 0.7133901215570937,
+    "per_coord": [
+     0.11497854070848992,
+     0.21645705340958604
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 211,
+   "val_score": 0.07511318060423543,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.22047133761787938,
+    "se": 0.02702451456985455,
+    "circ_err": 0.5877149761122232,
+    "per_coord": [
+     0.002256283649144915,
+     0.4386863915866137
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.19211342555923008,
+    "se": 0.026611561873311564,
+    "circ_err": 0.611081466355735,
+    "per_coord": [
+     -0.02637387339631859,
+     0.41060072451477847
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.19426175980276666,
+    "se": 0.02584198157409928,
+    "circ_err": 0.6046154433856051,
+    "per_coord": [
+     -0.04049214151881646,
+     0.42901566112435024
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 326,
+   "val_score": -0.005885400634530124,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.18872685257392746,
+    "se": 0.019451109937515774,
+    "circ_err": 0.6167853917845714,
+    "per_coord": [
+     0.04155901956972398,
+     0.3358946855781312
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.11693202986211794,
+    "se": 0.017275425221311418,
+    "circ_err": 0.6549304701252624,
+    "per_coord": [
+     0.008027346119699914,
+     0.2258367136045359
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.06292439523923297,
+    "se": 0.01530305565475194,
+    "circ_err": 0.8226232456472253,
+    "per_coord": [
+     0.05821458587485409,
+     0.06763420460361186
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 326,
+   "val_score": 0.29253884270830716,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.44827244642039354,
+    "se": 0.028223296124192696,
+    "circ_err": 0.49683579052155474,
+    "per_coord": [
+     0.24584232669733955,
+     0.6507025661434473
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.4073784528409742,
+    "se": 0.027956548173359012,
+    "circ_err": 0.5118236124381035,
+    "per_coord": [
+     0.1376137386170577,
+     0.6771431670648906
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.42353889413693047,
+    "se": 0.02503787707185665,
+    "circ_err": 0.5175467349999426,
+    "per_coord": [
+     0.15988129766855233,
+     0.6871964906053086
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 326,
+   "val_score": 0.20220614075851212,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.2945376037275944,
+    "se": 0.038293715439890505,
+    "circ_err": 0.5195997731318003,
+    "per_coord": [
+     0.13543097274936505,
+     0.4536442347058236
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.3426574432522601,
+    "se": 0.03596421700543596,
+    "circ_err": 0.5208296850503296,
+    "per_coord": [
+     0.07920412635485033,
+     0.6061107601496697
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.32952836507832356,
+    "se": 0.03263733209493257,
+    "circ_err": 0.5365469387996628,
+    "per_coord": [
+     0.05403630790895927,
+     0.6050204222476876
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 83,
+   "val_score": 0.21326497893037352,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.10910420267282271,
+    "se": 0.014275326412802049,
+    "circ_err": 0.8038573141855869,
+    "per_coord": [
+     0.1377497577425855,
+     0.08045864760306004
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.10946223483088822,
+    "se": 0.014932837059378274,
+    "circ_err": 0.6463133537428618,
+    "per_coord": [
+     -0.020585052427446637,
+     0.23950952208922321
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.2013748070829613,
+    "se": 0.014300784408175303,
+    "circ_err": 0.5901778476217903,
+    "per_coord": [
+     -0.07796412394265823,
+     0.48071373810858065
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 83,
+   "val_score": 0.27848212642163134,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.28732404637145037,
+    "se": 0.02318596009184168,
+    "circ_err": 0.6850583392482249,
+    "per_coord": [
+     0.2553024639667134,
+     0.3193456287761872
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.3046817179157253,
+    "se": 0.02250124288422777,
+    "circ_err": 0.5943195575347259,
+    "per_coord": [
+     0.05484241554593749,
+     0.5545210202855134
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.2991412495442626,
+    "se": 0.023148499905003502,
+    "circ_err": 0.595973794760839,
+    "per_coord": [
+     0.04200084762985987,
+     0.5562816514586654
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 83,
+   "val_score": 0.22796595808252845,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.2396916923969783,
+    "se": 0.027456095101782606,
+    "circ_err": 0.6098947195081854,
+    "per_coord": [
+     0.026789323804414445,
+     0.45259406098954214
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.24448248993422914,
+    "se": 0.02744856896414455,
+    "circ_err": 0.6082302551608562,
+    "per_coord": [
+     0.024740035830393955,
+     0.46422494403806375
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.2658224389009035,
+    "se": 0.026942311776241235,
+    "circ_err": 0.6951052876040426,
+    "per_coord": [
+     0.25577730113742564,
+     0.2758675766643814
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 134,
+   "val_score": 0.30892835650800987,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.3024325775924424,
+    "se": 0.019367745633599925,
+    "circ_err": 0.5960126171248427,
+    "per_coord": [
+     0.0691677275186149,
+     0.535697427666269
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.18146214401565217,
+    "se": 0.01930410038113243,
+    "circ_err": 0.7374718023668531,
+    "per_coord": [
+     0.18856697275132056,
+     0.17435731527998408
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.33676485776587,
+    "se": 0.021064960354170485,
+    "circ_err": 0.5687074819873447,
+    "per_coord": [
+     0.1632892822563664,
+     0.5102404332753738
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 134,
+   "val_score": 0.3663675678860786,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.29452702217053145,
+    "se": 0.023991256635126548,
+    "circ_err": 0.5970243732524094,
+    "per_coord": [
+     0.04097317106021594,
+     0.5480808732808473
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.4643322192771158,
+    "se": 0.026913315333654823,
+    "circ_err": 0.5263120348437921,
+    "per_coord": [
+     0.2641812714911874,
+     0.664483167063045
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.4659066119755363,
+    "se": 0.029378000418437605,
+    "circ_err": 0.525902435390427,
+    "per_coord": [
+     0.2731733919256774,
+     0.6586398320253951
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T1",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 134,
+   "val_score": 0.3151187336547708,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.38748985374535805,
+    "se": 0.03634782221122967,
+    "circ_err": 0.5323090420171767,
+    "per_coord": [
+     0.18947058777364478,
+     0.5855091197170706
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.40261658569711806,
+    "se": 0.0356928972950711,
+    "circ_err": 0.5382154979198992,
+    "per_coord": [
+     0.26395291713042457,
+     0.5412802542638117
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T1",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.4019803657954621,
+    "se": 0.03572922574992395,
+    "circ_err": 0.5378926337917795,
+    "per_coord": [
+     0.25398956780899173,
+     0.5499711637819328
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 211,
+   "val_score": -0.34164437974403544,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.19613686237059405,
+     "se": 0.023740251663206625,
+     "circ_err": 0.7999790212016521,
+     "per_coord": [
+      -0.2943048195133667,
+      -0.09796890522782167
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.8365169046287652,
+     "se": 0.0431245368783125,
+     "circ_err": 1.3365815413490616,
+     "per_coord": [
+      -1.0817471824202218,
+      -0.5912866268373084
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.18742984402300047,
+     "se": 0.03374437893759543,
+     "circ_err": 1.0487903909771379,
+     "per_coord": [
+      -0.1639494435848192,
+      -0.21091024446118176
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.14649390795378206,
+     "se": 0.04050766520425,
+     "circ_err": 1.1287224766307862,
+     "per_coord": [
+      -0.1323470558885089,
+      -0.1606407600190551
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": -0.21824552028105038,
+    "se": 0.024066114325717692,
+    "circ_err": 1.2558091697473122,
+    "per_coord": [
+     -0.27046287177788103,
+     -0.16602816878422008
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.2114530491397377,
+     "se": 0.017628751872450558,
+     "circ_err": 0.7809705402462305,
+     "per_coord": [
+      -0.3624756570077864,
+      -0.06043044127168915
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.4632336664298925,
+     "se": 0.025811179728613843,
+     "circ_err": 1.0600376624516097,
+     "per_coord": [
+      -0.6337549307935629,
+      -0.29271240206622284
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.38168192359554476,
+     "se": 0.02429496949493131,
+     "circ_err": 1.1981139235432388,
+     "per_coord": [
+      -0.38829622991246815,
+      -0.3750676172786217
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.21824552028105038,
+     "se": 0.024066114325717692,
+     "circ_err": 1.2558091697473122,
+     "per_coord": [
+      -0.27046287177788103,
+      -0.16602816878422008
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": -0.2642792532044676,
+    "se": 0.025821850397435953,
+    "circ_err": 1.3375364302651243,
+    "per_coord": [
+     -0.22468592558799852,
+     -0.30387258082093704
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.18801067213246409,
+     "se": 0.016957952727797775,
+     "circ_err": 0.8401100313600036,
+     "per_coord": [
+      -0.2638715988736624,
+      -0.11214974539126561
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.7450133186341203,
+     "se": 0.035420814578735756,
+     "circ_err": 1.241636913089978,
+     "per_coord": [
+      -1.0861639688934281,
+      -0.4038626683748135
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.28933984949991415,
+     "se": 0.021499841362267912,
+     "circ_err": 1.090147733894385,
+     "per_coord": [
+      -0.2038689812982888,
+      -0.37481071770153973
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.2642792532044676,
+     "se": 0.025821850397435953,
+     "circ_err": 1.3375364302651243,
+     "per_coord": [
+      -0.22468592558799852,
+      -0.30387258082093704
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": -0.30494666100944223,
+    "se": 0.02569681380970715,
+    "circ_err": 1.5110687061161578,
+    "per_coord": [
+     -0.2680211051315888,
+     -0.34187221688729574
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.24113880940575855,
+     "se": 0.019925217307891395,
+     "circ_err": 0.8447016560753592,
+     "per_coord": [
+      -0.3836538272395128,
+      -0.0986237915720044
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.5100237744063384,
+     "se": 0.026642185977857377,
+     "circ_err": 1.085048705577397,
+     "per_coord": [
+      -0.7227269227707704,
+      -0.2973206260419054
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.36001016381807216,
+     "se": 0.024478141889902078,
+     "circ_err": 1.1771338219173073,
+     "per_coord": [
+      -0.29524340034170665,
+      -0.4247769272944372
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.30494666100944223,
+     "se": 0.02569681380970715,
+     "circ_err": 1.5110687061161578,
+     "per_coord": [
+      -0.2680211051315888,
+      -0.34187221688729574
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 211,
+   "val_score": -0.2890939044640017,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.001252380446396555,
+     "se": 0.022970100695887254,
+     "circ_err": 0.7436470578859051,
+     "per_coord": [
+      -0.06704670200713886,
+      0.06454194111434576
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.2603339954744275,
+     "se": 0.05645693618443047,
+     "circ_err": 1.4871870192188446,
+     "per_coord": [
+      -1.3980608249110977,
+      -1.1226071660377581
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.0935406310816636,
+     "se": 0.044480001905682,
+     "circ_err": 0.991039950806401,
+     "per_coord": [
+      -0.0002774949252405882,
+      0.18735875708856778
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.011670126983153804,
+     "se": 0.04321461013036307,
+     "circ_err": 1.030073262622011,
+     "per_coord": [
+      0.024010942557318747,
+      -0.0006706885910111164
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.1278473469183063,
+    "se": 0.020133615036782567,
+    "circ_err": 1.031237837329346,
+    "per_coord": [
+     0.19774617393869517,
+     0.057948519897917376
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.05845903375043318,
+     "se": 0.013574220730862181,
+     "circ_err": 0.683833780680973,
+     "per_coord": [
+      -0.04573714836403095,
+      0.1626552158648973
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.8017800466272901,
+     "se": 0.03423233580793913,
+     "circ_err": 1.3310617686072357,
+     "per_coord": [
+      -0.9715803033917952,
+      -0.6319797898627862
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.10283544851935437,
+     "se": 0.020739310351231055,
+     "circ_err": 0.9072558161103198,
+     "per_coord": [
+      0.09625821709335375,
+      0.10941267994535513
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.1278473469183063,
+     "se": 0.020133615036782567,
+     "circ_err": 1.031237837329346,
+     "per_coord": [
+      0.19774617393869517,
+      0.057948519897917376
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.05915089048689083,
+    "se": 0.03146597275406447,
+    "circ_err": 1.0964260861526811,
+    "per_coord": [
+     0.17415518835634078,
+     -0.055853407382559034
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.04354365195582645,
+     "se": 0.012854473451197961,
+     "circ_err": 0.8074615248288117,
+     "per_coord": [
+      -0.0618735733936447,
+      -0.025213730518008147
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9374742379299736,
+     "se": 0.03962805840623213,
+     "circ_err": 1.3310119473468767,
+     "per_coord": [
+      -1.2162452143954523,
+      -0.6587032614644971
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.20508088998519033,
+     "se": 0.023479769637402476,
+     "circ_err": 0.8299978750970786,
+     "per_coord": [
+      0.22770777891596997,
+      0.18245400105441087
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.05915089048689083,
+     "se": 0.03146597275406447,
+     "circ_err": 1.0964260861526811,
+     "per_coord": [
+      0.17415518835634078,
+      -0.055853407382559034
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.300549673032501,
+    "se": 0.02877226861754695,
+    "circ_err": 0.9298608876707061,
+    "per_coord": [
+     0.45252551636523736,
+     0.14857382969976504
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.002754995466302716,
+     "se": 0.015859889575710003,
+     "circ_err": 0.8368844743124836,
+     "per_coord": [
+      0.006341130672074751,
+      -0.011851121604680229
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.4670850089645144,
+     "se": 0.05039035385003161,
+     "circ_err": 1.5820420177846244,
+     "per_coord": [
+      -1.833868762793588,
+      -1.1003012551354412
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.04583287785780212,
+     "se": 0.01721354558117452,
+     "circ_err": 0.929666474642942,
+     "per_coord": [
+      -0.08236540050764729,
+      -0.009300355207957006
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.300549673032501,
+     "se": 0.02877226861754695,
+     "circ_err": 0.9298608876707061,
+     "per_coord": [
+      0.45252551636523736,
+      0.14857382969976504
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 211,
+   "val_score": -0.3264612221167382,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.10867041644185546,
+     "se": 0.035307567700960635,
+     "circ_err": 0.6637579898607633,
+     "per_coord": [
+      0.006392264415699959,
+      0.21094856846801094
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.6221452299863277,
+     "se": 0.07284286551291361,
+     "circ_err": 1.6008557648993442,
+     "per_coord": [
+      -1.7617973960300677,
+      -1.482493063942588
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.11584520393920712,
+     "se": 0.06323465472459486,
+     "circ_err": 0.8258690805242342,
+     "per_coord": [
+      0.053726130864035666,
+      0.17796427701437847
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.0917847211383123,
+     "se": 0.04566060751831335,
+     "circ_err": 1.0956595634741926,
+     "per_coord": [
+      0.14522523631910156,
+      0.038344205957523
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.15488919650497843,
+    "se": 0.032235567236098335,
+    "circ_err": 0.9560920918246878,
+    "per_coord": [
+     0.02159856530394552,
+     0.2881798277060115
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.20863773361541837,
+     "se": 0.01766634693475248,
+     "circ_err": 0.6063164743996071,
+     "per_coord": [
+      0.04168817444373076,
+      0.3755872927871062
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.6437972322166798,
+     "se": 0.055399395339992726,
+     "circ_err": 1.5722697201420268,
+     "per_coord": [
+      -1.7075939383128051,
+      -1.580000526120555
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.05464847999873965,
+     "se": 0.026893168319736056,
+     "circ_err": 0.8835186123362362,
+     "per_coord": [
+      0.03525378767009633,
+      0.07404317232738299
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.15488919650497843,
+     "se": 0.032235567236098335,
+     "circ_err": 0.9560920918246878,
+     "per_coord": [
+      0.02159856530394552,
+      0.2881798277060115
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": -0.0074847521106449835,
+    "se": 0.02794151274570334,
+    "circ_err": 1.237432806482615,
+    "per_coord": [
+     -0.01611971328402843,
+     0.0011502090627384684
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.009995125347976454,
+     "se": 0.029114673146704916,
+     "circ_err": 0.6711399950377502,
+     "per_coord": [
+      -0.06387534346379022,
+      0.043885092767837336
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.2813145715931333,
+     "se": 0.05685617142247335,
+     "circ_err": 1.671983048782411,
+     "per_coord": [
+      -2.338198723174205,
+      -2.224430420012064
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.1659386713662452,
+     "se": 0.03073813328513091,
+     "circ_err": 0.8312174394504253,
+     "per_coord": [
+      0.13424044498983848,
+      0.19763689774265183
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.0074847521106449835,
+     "se": 0.02794151274570334,
+     "circ_err": 1.237432806482615,
+     "per_coord": [
+      -0.01611971328402843,
+      0.0011502090627384684
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.07327354555251704,
+    "se": 0.028957448107907843,
+    "circ_err": 1.0851695432954411,
+    "per_coord": [
+     -0.09841069183259324,
+     0.2449577829376275
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.1017487862820931,
+     "se": 0.023502944916149075,
+     "circ_err": 0.7058663865659786,
+     "per_coord": [
+      0.10141372875320664,
+      0.10208384381097961
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.7513613915050807,
+     "se": 0.05216910666907206,
+     "circ_err": 1.7532939327142527,
+     "per_coord": [
+      -1.9635128187819313,
+      -1.5392099642282258
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.030996271131285304,
+     "se": 0.03008400608537028,
+     "circ_err": 0.8868024090914856,
+     "per_coord": [
+      -0.04704908087568191,
+      0.10904162313825251
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.07327354555251704,
+     "se": 0.028957448107907843,
+     "circ_err": 1.0851695432954411,
+     "per_coord": [
+      -0.09841069183259324,
+      0.2449577829376275
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 326,
+   "val_score": -0.28250895814934157,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.20989705224666313,
+     "se": 0.025617174847528287,
+     "circ_err": 0.8733418781380445,
+     "per_coord": [
+      -0.24927845536174179,
+      -0.17051564913158443
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.6247050518066652,
+     "se": 0.036127104747961096,
+     "circ_err": 1.1901262876399796,
+     "per_coord": [
+      -0.8119126507992639,
+      -0.4374974528140665
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.19744883227638246,
+     "se": 0.042071184683473144,
+     "circ_err": 1.0070876947242065,
+     "per_coord": [
+      -0.2401231207380162,
+      -0.1547745438147487
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.09798489626765541,
+     "se": 0.03367640790595458,
+     "circ_err": 1.0912328954645938,
+     "per_coord": [
+      -0.07766704117250245,
+      -0.11830275136280845
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": -0.07045057949633414,
+    "se": 0.02653914571412202,
+    "circ_err": 1.0951857278737944,
+    "per_coord": [
+     0.0690029552696127,
+     -0.20990411426228087
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.13978883119818575,
+     "se": 0.019548106028202537,
+     "circ_err": 0.7166663556147896,
+     "per_coord": [
+      -0.3022124522074311,
+      0.02263478981105965
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9127990141394154,
+     "se": 0.041147376374303844,
+     "circ_err": 1.371449346066141,
+     "per_coord": [
+      -1.1006843752081341,
+      -0.7249136530706973
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.1167329443717022,
+     "se": 0.0201030304494011,
+     "circ_err": 0.9108382476870622,
+     "per_coord": [
+      -0.19121506531978066,
+      -0.04225082342362377
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.07045057949633414,
+     "se": 0.02653914571412202,
+     "circ_err": 1.0951857278737944,
+     "per_coord": [
+      0.0690029552696127,
+      -0.20990411426228087
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": -0.14129123051786885,
+    "se": 0.02832824533416147,
+    "circ_err": 1.16259920924019,
+    "per_coord": [
+     -0.06141043976943153,
+     -0.22117202126630592
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.16182916797475916,
+     "se": 0.017254981953973746,
+     "circ_err": 0.8033674509462647,
+     "per_coord": [
+      -0.2732717446790402,
+      -0.05038659127047781
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.8822285824605872,
+     "se": 0.037119566810761964,
+     "circ_err": 1.4421088590288897,
+     "per_coord": [
+      -1.078358763698951,
+      -0.686098401222224
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.20061996351908534,
+     "se": 0.022132440848996668,
+     "circ_err": 0.9995028107788958,
+     "per_coord": [
+      -0.16728192724102003,
+      -0.2339579997971506
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.14129123051786885,
+     "se": 0.02832824533416147,
+     "circ_err": 1.16259920924019,
+     "per_coord": [
+      -0.06141043976943153,
+      -0.22117202126630592
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": -0.0736507619945191,
+    "se": 0.022171811768022843,
+    "circ_err": 1.105417756539408,
+    "per_coord": [
+     0.06452424213082504,
+     -0.21182576611986337
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.1392116301192947,
+     "se": 0.016173677500671068,
+     "circ_err": 0.8324005028820455,
+     "per_coord": [
+      -0.1527805032092564,
+      -0.125642757029333
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.553174175683144,
+     "se": 0.02829302573789842,
+     "circ_err": 1.2078931947310048,
+     "per_coord": [
+      -0.7294159788102861,
+      -0.37693237255600204
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.28682083062282343,
+     "se": 0.023640238778714323,
+     "circ_err": 1.0030387923477875,
+     "per_coord": [
+      -0.2583800278379683,
+      -0.3152616334076786
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": -0.0736507619945191,
+     "se": 0.022171811768022843,
+     "circ_err": 1.105417756539408,
+     "per_coord": [
+      0.06452424213082504,
+      -0.21182576611986337
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 326,
+   "val_score": -0.21375982139179636,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.010568072738455921,
+     "se": 0.024894271785216086,
+     "circ_err": 0.8188096514430373,
+     "per_coord": [
+      -0.03155375288043139,
+      0.010417607403519559
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.035223855921816,
+     "se": 0.052763223054065035,
+     "circ_err": 1.3928928592436869,
+     "per_coord": [
+      -1.1434623800431203,
+      -0.9269853318005109
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.08533134751476378,
+     "se": 0.06346968199516427,
+     "circ_err": 0.7595191653769688,
+     "per_coord": [
+      0.040783627766182315,
+      0.1298790672633452
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.10542129557832271,
+     "se": 0.03608361124584859,
+     "circ_err": 0.8821414072629034,
+     "per_coord": [
+      0.16209198417811024,
+      0.04875060697853518
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.4319064575958121,
+    "se": 0.032897984840300064,
+    "circ_err": 0.6939067169481151,
+    "per_coord": [
+     0.4494086886920233,
+     0.414404226499601
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.16656924430691847,
+     "se": 0.021073343097409873,
+     "circ_err": 0.6699336169433612,
+     "per_coord": [
+      0.04282546861994722,
+      0.2903130199938901
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.4593714420129296,
+     "se": 0.053179171328074086,
+     "circ_err": 1.6069820876835577,
+     "per_coord": [
+      -1.5796128839052972,
+      -1.3391300001205617
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.08110113807365385,
+     "se": 0.02046554988184289,
+     "circ_err": 0.8694490336414674,
+     "per_coord": [
+      0.06911911292108275,
+      0.09308316322622509
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.4319064575958121,
+     "se": 0.032897984840300064,
+     "circ_err": 0.6939067169481151,
+     "per_coord": [
+      0.4494086886920233,
+      0.414404226499601
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.18211057491596663,
+    "se": 0.03955347345385076,
+    "circ_err": 1.0396408560234338,
+    "per_coord": [
+     0.1937926610784556,
+     0.17042848875347752
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.09509688989900536,
+     "se": 0.017440102566821564,
+     "circ_err": 0.6496904232281647,
+     "per_coord": [
+      -0.04038892795442692,
+      0.23058270775243764
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.5668510962182431,
+     "se": 0.06316026731438566,
+     "circ_err": 1.48451542555705,
+     "per_coord": [
+      -1.8494343458593874,
+      -1.2842678465771
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.01572406816902727,
+     "se": 0.022076609269739457,
+     "circ_err": 0.888846982181316,
+     "per_coord": [
+      0.05766510786768692,
+      -0.026216971529632385
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.18211057491596663,
+     "se": 0.03955347345385076,
+     "circ_err": 1.0396408560234338,
+     "per_coord": [
+      0.1937926610784556,
+      0.17042848875347752
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.42345043259236953,
+    "se": 0.030752587403575275,
+    "circ_err": 0.718717950908139,
+    "per_coord": [
+     0.4192803940981222,
+     0.42762047108661666
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.06476653913853701,
+     "se": 0.016797289289454696,
+     "circ_err": 0.7163702290649006,
+     "per_coord": [
+      0.0333702425733494,
+      0.09616283570372466
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.4485812379847047,
+     "se": 0.057923107053769386,
+     "circ_err": 1.5845511480238812,
+     "per_coord": [
+      -1.673251133237027,
+      -1.2239113427323831
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.23895160293722215,
+     "se": 0.02260887546374816,
+     "circ_err": 0.7223413556815828,
+     "per_coord": [
+      0.15068892229108766,
+      0.3272142835833568
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.42345043259236953,
+     "se": 0.030752587403575275,
+     "circ_err": 0.718717950908139,
+     "per_coord": [
+      0.4192803940981222,
+      0.42762047108661666
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 326,
+   "val_score": -0.503176105854716,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.13652672172789054,
+     "se": 0.051072673001712476,
+     "circ_err": 0.6395626190314879,
+     "per_coord": [
+      0.06942357280396347,
+      0.2036298706518177
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.348766944297268,
+     "se": 0.09355877665966651,
+     "circ_err": 1.6376714357319344,
+     "per_coord": [
+      -2.257501466831059,
+      -2.4400324217634775
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.013620114060401962,
+     "se": 0.04413925708680867,
+     "circ_err": 0.8735910330133652,
+     "per_coord": [
+      0.033529893948902746,
+      -0.00628966582809879
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.18591568509011128,
+     "se": 0.07594086950957914,
+     "circ_err": 0.7477452634519146,
+     "per_coord": [
+      0.3027129889257328,
+      0.06911838125448978
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.3243057340556074,
+    "se": 0.05381084539540422,
+    "circ_err": 0.7025442221698168,
+    "per_coord": [
+     0.297398337717317,
+     0.35121313039389795
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.29824798272147873,
+     "se": 0.024946767105174805,
+     "circ_err": 0.5530929752846486,
+     "per_coord": [
+      0.18128514125744527,
+      0.41521082418551253
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.8668591700610273,
+     "se": 0.06638335352777533,
+     "circ_err": 1.5100169970642414,
+     "per_coord": [
+      -1.976634195510626,
+      -1.7570841446114276
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.013255144205125885,
+     "se": 0.029649770944787504,
+     "circ_err": 0.8915713564403236,
+     "per_coord": [
+      0.005376586539572574,
+      0.021133701870679162
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3243057340556074,
+     "se": 0.05381084539540422,
+     "circ_err": 0.7025442221698168,
+     "per_coord": [
+      0.297398337717317,
+      0.35121313039389795
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.28740553171600375,
+    "se": 0.043734582454997076,
+    "circ_err": 0.7647010113722295,
+    "per_coord": [
+     0.38804516582987714,
+     0.18676589760213005
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.06524243199814203,
+     "se": 0.029985550353241137,
+     "circ_err": 0.6390064111031759,
+     "per_coord": [
+      -0.14809204437302423,
+      0.017607180376740205
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.8574197552788143,
+     "se": 0.07504090566474562,
+     "circ_err": 1.4389200629779666,
+     "per_coord": [
+      -2.184220252308375,
+      -1.530619258249254
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.223640130617141,
+     "se": 0.029493827790911455,
+     "circ_err": 0.7525144479137543,
+     "per_coord": [
+      0.08411223819528009,
+      0.3631680230390019
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.28740553171600375,
+     "se": 0.043734582454997076,
+     "circ_err": 0.7647010113722295,
+     "per_coord": [
+      0.38804516582987714,
+      0.18676589760213005
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.3059691873572676,
+    "se": 0.04694222253364815,
+    "circ_err": 0.7122151905616844,
+    "per_coord": [
+     0.22482783286342486,
+     0.38711054185111027
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.23192965326068948,
+     "se": 0.028206913980063655,
+     "circ_err": 0.5267023021148798,
+     "per_coord": [
+      0.1048994735584746,
+      0.35895983296290446
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.9014438772447404,
+     "se": 0.06315103673002291,
+     "circ_err": 1.6887352088253396,
+     "per_coord": [
+      -2.0519019857594825,
+      -1.7509857687299981
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.0426866986740321,
+     "se": 0.03062575668903496,
+     "circ_err": 0.894400428492786,
+     "per_coord": [
+      -0.16667974130100613,
+      0.08130634395294192
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3059691873572676,
+     "se": 0.04694222253364815,
+     "circ_err": 0.7122151905616844,
+     "per_coord": [
+      0.22482783286342486,
+      0.38711054185111027
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 83,
+   "val_score": -0.29147988256129087,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.03077404999571987,
+     "se": 0.018989793401757948,
+     "circ_err": 0.7360166013722651,
+     "per_coord": [
+      -0.10921328658439802,
+      0.047665186592958264
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.2041492570498322,
+     "se": 0.05783473533753901,
+     "circ_err": 1.5029564382893743,
+     "per_coord": [
+      -1.3854925611723483,
+      -1.0228059529273168
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.07698262413516602,
+     "se": 0.023740344257266035,
+     "circ_err": 1.0239877112863012,
+     "per_coord": [
+      -0.12335768749377851,
+      -0.030607560776553536
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.1459864009355547,
+     "se": 0.041183269993217884,
+     "circ_err": 0.9906079845830114,
+     "per_coord": [
+      0.3658613225732669,
+      -0.07388852070215769
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.2589830488037356,
+    "se": 0.028746383074677827,
+    "circ_err": 0.9499625023341411,
+    "per_coord": [
+     0.40948997148180827,
+     0.10847612612566315
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.061065875204621894,
+     "se": 0.012076743191460184,
+     "circ_err": 0.8553243767224196,
+     "per_coord": [
+      -0.05299705064770907,
+      -0.06913469976153472
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9263728429067127,
+     "se": 0.040639864306486854,
+     "circ_err": 1.373539677422297,
+     "per_coord": [
+      -1.1805887157957733,
+      -0.6721569700176527
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.022159836542203305,
+     "se": 0.019935071461107495,
+     "circ_err": 0.8065450004769742,
+     "per_coord": [
+      -0.0077795572386862325,
+      0.05209923032309286
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.2589830488037356,
+     "se": 0.028746383074677827,
+     "circ_err": 0.9499625023341411,
+     "per_coord": [
+      0.40948997148180827,
+      0.10847612612566315
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.17852206643390797,
+    "se": 0.02479703216413583,
+    "circ_err": 0.9642327705927863,
+    "per_coord": [
+     0.3211641817342069,
+     0.03587995113360922
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.029309773400739564,
+     "se": 0.012938189219928255,
+     "circ_err": 0.7647145694293038,
+     "per_coord": [
+      -0.09573579218723856,
+      0.03711624538575945
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9878811372158195,
+     "se": 0.04003306759846366,
+     "circ_err": 1.4498978094144575,
+     "per_coord": [
+      -1.2397728971609279,
+      -0.7359893772707111
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.0032950990650527584,
+     "se": 0.015341622727230745,
+     "circ_err": 0.8597356854699122,
+     "per_coord": [
+      -0.023199840325052127,
+      0.016609642194946646
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.17852206643390797,
+     "se": 0.02479703216413583,
+     "circ_err": 0.9642327705927863,
+     "per_coord": [
+      0.3211641817342069,
+      0.03587995113360922
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.2442913279446113,
+    "se": 0.024643110443167412,
+    "circ_err": 0.9176489693777038,
+    "per_coord": [
+     0.35008819216365133,
+     0.13849446372557117
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": -0.07492644713441972,
+     "se": 0.012123932429922026,
+     "circ_err": 0.7956524528054723,
+     "per_coord": [
+      -0.14578403085864283,
+      -0.0040688634101964435
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.7180841027579022,
+     "se": 0.0369212620322747,
+     "circ_err": 1.2847221766883283,
+     "per_coord": [
+      -0.9788098787971051,
+      -0.4573583267186996
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.05734875771418896,
+     "se": 0.02109720139461643,
+     "circ_err": 0.8494752590744942,
+     "per_coord": [
+      -0.0772491413393495,
+      -0.03744837408902843
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.2442913279446113,
+     "se": 0.024643110443167412,
+     "circ_err": 0.9176489693777038,
+     "per_coord": [
+      0.35008819216365133,
+      0.13849446372557117
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 83,
+   "val_score": -0.3486655314163266,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.2620328347679127,
+     "se": 0.02769874455299366,
+     "circ_err": 0.6276977462120171,
+     "per_coord": [
+      0.10111389397576298,
+      0.42295177556006236
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.012852690254399,
+     "se": 0.08541101390649083,
+     "circ_err": 1.6808248090840832,
+     "per_coord": [
+      -2.1740683121432625,
+      -1.8516370683655359
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.023480654098814623,
+     "se": 0.010481437521221215,
+     "circ_err": 1.0405185494220546,
+     "per_coord": [
+      -0.04708389332189711,
+      0.00012258512426785402
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.37963838391999455,
+     "se": 0.04569037151991161,
+     "circ_err": 0.8550825386434265,
+     "per_coord": [
+      0.5606955610051413,
+      0.19858120683484834
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.3911641305158815,
+    "se": 0.032591010977647,
+    "circ_err": 0.863733268047741,
+    "per_coord": [
+     0.5226643125149889,
+     0.2596639485167739
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.11879303468303529,
+     "se": 0.01457050460220679,
+     "circ_err": 0.7787783965248306,
+     "per_coord": [
+      0.14686196358433187,
+      0.09072410578173885
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.407451687079031,
+     "se": 0.058880722533216634,
+     "circ_err": 1.5151161918952072,
+     "per_coord": [
+      -1.554095717591463,
+      -1.2608076565665984
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.01368879190567538,
+     "se": 0.00954099317507288,
+     "circ_err": 0.9316367848308198,
+     "per_coord": [
+      -0.002082108218194395,
+      0.02945969202954514
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3911641305158815,
+     "se": 0.032591010977647,
+     "circ_err": 0.863733268047741,
+     "per_coord": [
+      0.5226643125149889,
+      0.2596639485167739
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.3315542607127021,
+    "se": 0.030115035936199113,
+    "circ_err": 0.8729963220814534,
+    "per_coord": [
+     0.4973637396015666,
+     0.1657447818238374
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.2669179712034508,
+     "se": 0.015371134559694837,
+     "circ_err": 0.5962974548358543,
+     "per_coord": [
+      0.026870759254608478,
+      0.5069651831522934
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.7815856169288402,
+     "se": 0.060885202919161246,
+     "circ_err": 1.6503821502711447,
+     "per_coord": [
+      -1.9996688710633024,
+      -1.5635023627943785
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.02128231236164132,
+     "se": 0.007547359492199538,
+     "circ_err": 0.9748052465289635,
+     "per_coord": [
+      -0.02570589135138236,
+      -0.016858733371900286
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3315542607127021,
+     "se": 0.030115035936199113,
+     "circ_err": 0.8729963220814534,
+     "per_coord": [
+      0.4973637396015666,
+      0.1657447818238374
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.30101927265528494,
+    "se": 0.02762206466938844,
+    "circ_err": 0.8851317097917175,
+    "per_coord": [
+     0.4737856749570571,
+     0.12825287035351265
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.22803688326374114,
+     "se": 0.015160558219940692,
+     "circ_err": 0.6048422886844066,
+     "per_coord": [
+      -0.004020652303938683,
+      0.4600944188314208
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.864418230055429,
+     "se": 0.0637944903397741,
+     "circ_err": 1.6512605867828818,
+     "per_coord": [
+      -2.0586328262619173,
+      -1.6702036338489423
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.021136446554340754,
+     "se": 0.007496070963884592,
+     "circ_err": 0.9770932771925328,
+     "per_coord": [
+      -0.02701890320254588,
+      -0.01525398990613563
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.30101927265528494,
+     "se": 0.02762206466938844,
+     "circ_err": 0.8851317097917175,
+     "per_coord": [
+      0.4737856749570571,
+      0.12825287035351265
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 83,
+   "val_score": -0.5035015328231844,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.20957133011587833,
+     "se": 0.03602320467184737,
+     "circ_err": 0.6309504289998178,
+     "per_coord": [
+      0.03520658583158686,
+      0.38393607440016975
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.3665405312884755,
+     "se": 0.09913018194082739,
+     "circ_err": 1.6880399563133535,
+     "per_coord": [
+      -2.5546397975439628,
+      -2.1784412650329896
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.04482120574090195,
+     "se": 0.01956900189616101,
+     "circ_err": 1.0222145555254365,
+     "per_coord": [
+      -0.07188022117095917,
+      -0.0177621903108447
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.18778427562076133,
+     "se": 0.060388552921006526,
+     "circ_err": 0.8929039022967523,
+     "per_coord": [
+      0.2764942530565808,
+      0.09907429818494178
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.3900629209017413,
+    "se": 0.036869846671259886,
+    "circ_err": 0.850518545094009,
+    "per_coord": [
+     0.4711902919479426,
+     0.3089355498555403
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.2479385854358794,
+     "se": 0.024189059582907273,
+     "circ_err": 0.700365408418745,
+     "per_coord": [
+      0.25362348640344606,
+      0.24225368446831258
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.0354795122715643,
+     "se": 0.07369270195790857,
+     "circ_err": 1.617597394215811,
+     "per_coord": [
+      -2.2489726563892303,
+      -1.8219863681538981
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.07403840290383494,
+     "se": 0.012680333552277396,
+     "circ_err": 0.9901682449419987,
+     "per_coord": [
+      -0.0850378264742909,
+      -0.0630389793333791
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3900629209017413,
+     "se": 0.036869846671259886,
+     "circ_err": 0.850518545094009,
+     "per_coord": [
+      0.4711902919479426,
+      0.3089355498555403
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.25812340163278935,
+    "se": 0.025780119638054273,
+    "circ_err": 0.9641400354372702,
+    "per_coord": [
+     0.2236587460645366,
+     0.2925880572010424
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.14351023310878305,
+     "se": 0.026247878151768534,
+     "circ_err": 0.6589658084490431,
+     "per_coord": [
+      0.002871086137862703,
+      0.28414938007970364
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.144712597576058,
+     "se": 0.07361692506211702,
+     "circ_err": 1.651085089221465,
+     "per_coord": [
+      -2.399865390738397,
+      -1.8895598044137185
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.07364492175187162,
+     "se": 0.012747263050553667,
+     "circ_err": 0.9888555938841771,
+     "per_coord": [
+      -0.08324435736257915,
+      -0.06404548614116423
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.25812340163278935,
+     "se": 0.025780119638054273,
+     "circ_err": 0.9641400354372702,
+     "per_coord": [
+      0.2236587460645366,
+      0.2925880572010424
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.23895405004364703,
+    "se": 0.027992094398721145,
+    "circ_err": 0.892409255015456,
+    "per_coord": [
+     0.37497670486621054,
+     0.10293139522108342
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.18584557101265595,
+     "se": 0.02464154266021843,
+     "circ_err": 0.6413025890079584,
+     "per_coord": [
+      0.011942017412857943,
+      0.3597491246124541
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.1519427028064637,
+     "se": 0.0738988325982613,
+     "circ_err": 1.651018918831896,
+     "per_coord": [
+      -2.403857173590793,
+      -1.9000282320221327
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.07360985338465766,
+     "se": 0.012745260928164566,
+     "circ_err": 0.9889274036503918,
+     "per_coord": [
+      -0.0836753156977667,
+      -0.06354439107154858
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.23895405004364703,
+     "se": 0.027992094398721145,
+     "circ_err": 0.892409255015456,
+     "per_coord": [
+      0.37497670486621054,
+      0.10293139522108342
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 134,
+   "val_score": -0.24010578421880202,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.02515012827671038,
+     "se": 0.015816264691454494,
+     "circ_err": 0.7312742381434885,
+     "per_coord": [
+      -0.10036030947438142,
+      0.15066056602780217
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.4329103859356656,
+     "se": 0.07401078040602352,
+     "circ_err": 1.5043831880597494,
+     "per_coord": [
+      -1.5813364272451529,
+      -1.284484344626177
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.10918804078963054,
+     "se": 0.02129664476119602,
+     "circ_err": 0.8828410924066165,
+     "per_coord": [
+      0.06553552017553503,
+      0.15284056140372612
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3381490799941165,
+     "se": 0.043319421890100795,
+     "circ_err": 0.7435433624981331,
+     "per_coord": [
+      0.4067765288352352,
+      0.26952163115299765
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.24928194452592684,
+    "se": 0.029353047126457584,
+    "circ_err": 0.9590945949870756,
+    "per_coord": [
+     0.350744378800442,
+     0.14781951025141182
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.09469961930798211,
+     "se": 0.021111717039144277,
+     "circ_err": 0.6236370777812232,
+     "per_coord": [
+      -0.12208473394020437,
+      0.31148397255616855
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.1573021407631443,
+     "se": 0.052761316342035944,
+     "circ_err": 1.4043555411106254,
+     "per_coord": [
+      -1.2198421749116244,
+      -1.0947621066146622
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.24041161635969013,
+     "se": 0.01932934245921721,
+     "circ_err": 0.7536827758497082,
+     "per_coord": [
+      0.2934625824685256,
+      0.18736065025085466
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.24928194452592684,
+     "se": 0.029353047126457584,
+     "circ_err": 0.9590945949870756,
+     "per_coord": [
+      0.350744378800442,
+      0.14781951025141182
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.3505456718517228,
+    "se": 0.02705963046963141,
+    "circ_err": 0.7917777544311195,
+    "per_coord": [
+     0.4380565636310437,
+     0.2630347800724019
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.06925106556160643,
+     "se": 0.017657132723108242,
+     "circ_err": 0.7504467458823237,
+     "per_coord": [
+      0.0018698509737344556,
+      0.13663228014947817
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -0.9348820602597975,
+     "se": 0.04994907308925453,
+     "circ_err": 1.3905466077328872,
+     "per_coord": [
+      -1.2176904211024286,
+      -0.6520736994171661
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.13481062808813893,
+     "se": 0.01968070735779426,
+     "circ_err": 0.7702785238935755,
+     "per_coord": [
+      0.058497326865335875,
+      0.2111239293109421
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3505456718517228,
+     "se": 0.02705963046963141,
+     "circ_err": 0.7917777544311195,
+     "per_coord": [
+      0.4380565636310437,
+      0.2630347800724019
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.3991520246469537,
+    "se": 0.02668335990652622,
+    "circ_err": 0.7650389357630433,
+    "per_coord": [
+     0.44538047011409826,
+     0.3529235791798093
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.14991820323076374,
+     "se": 0.01770190946562403,
+     "circ_err": 0.6263816816502425,
+     "per_coord": [
+      0.06423799426535474,
+      0.23559841219617245
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.134765590254176,
+     "se": 0.05193439637687777,
+     "circ_err": 1.4223960918251566,
+     "per_coord": [
+      -1.4328004520500388,
+      -0.8367307284583116
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.06373583965134944,
+     "se": 0.014805965234098026,
+     "circ_err": 0.8570736473009966,
+     "per_coord": [
+      0.10984097737947278,
+      0.017630701923226043
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.3991520246469537,
+     "se": 0.02668335990652622,
+     "circ_err": 0.7650389357630433,
+     "per_coord": [
+      0.44538047011409826,
+      0.3529235791798093
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 134,
+   "val_score": -0.25887359141684324,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.25178449246608864,
+     "se": 0.031141194357996033,
+     "circ_err": 0.5888385755080036,
+     "per_coord": [
+      0.08764323627232588,
+      0.41592574865985116
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.9859127201356463,
+     "se": 0.09937564206338297,
+     "circ_err": 1.509236045122024,
+     "per_coord": [
+      -2.0222266439985312,
+      -1.9495987962727608
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.11259510061127834,
+     "se": 0.023164903167613844,
+     "circ_err": 0.8984340436838143,
+     "per_coord": [
+      0.07682066626608011,
+      0.14836953495647645
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.5860387613909064,
+     "se": 0.05317612960334023,
+     "circ_err": 0.6306496008665162,
+     "per_coord": [
+      0.5484395159197867,
+      0.6236380068620258
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.5821884635441947,
+    "se": 0.03923965805831566,
+    "circ_err": 0.6521228579249442,
+    "per_coord": [
+     0.5718657253163612,
+     0.5925112017720288
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.3971195782356629,
+     "se": 0.02351549930375117,
+     "circ_err": 0.5339938844508352,
+     "per_coord": [
+      0.2157534155404106,
+      0.5784857409309145
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.9906286484477531,
+     "se": 0.07953699414655896,
+     "circ_err": 1.666943256598995,
+     "per_coord": [
+      -1.8686058558390608,
+      -2.1126514410564465
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.37455351631485284,
+     "se": 0.025027684701111823,
+     "circ_err": 0.7391587145793606,
+     "per_coord": [
+      0.25691757519703196,
+      0.49218945743267367
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.5821884635441947,
+     "se": 0.03923965805831566,
+     "circ_err": 0.6521228579249442,
+     "per_coord": [
+      0.5718657253163612,
+      0.5925112017720288
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.416364972397842,
+    "se": 0.028599742212262542,
+    "circ_err": 0.8598454869673211,
+    "per_coord": [
+     0.5412845910502121,
+     0.29144535374547176
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.27726419091186416,
+     "se": 0.021688210817688347,
+     "circ_err": 0.5571815535514714,
+     "per_coord": [
+      0.16693368874260808,
+      0.38759469308112027
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.5127364655206734,
+     "se": 0.07617201341418565,
+     "circ_err": 1.415335006106905,
+     "per_coord": [
+      -1.7431646817647337,
+      -1.2823082492766116
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.1607421700268168,
+     "se": 0.024855790911583592,
+     "circ_err": 0.8284911843576407,
+     "per_coord": [
+      0.10060862251725324,
+      0.2208757175363803
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.416364972397842,
+     "se": 0.028599742212262542,
+     "circ_err": 0.8598454869673211,
+     "per_coord": [
+      0.5412845910502121,
+      0.29144535374547176
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.4002727809732471,
+    "se": 0.027913517123781352,
+    "circ_err": 0.857393288096268,
+    "per_coord": [
+     0.5361581162500018,
+     0.264387445696492
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.3481412921923188,
+     "se": 0.021210035015937673,
+     "circ_err": 0.5717105970450137,
+     "per_coord": [
+      0.1685466746962942,
+      0.5277359096883436
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.5902556771769158,
+     "se": 0.07065104434446344,
+     "circ_err": 1.4125645743824375,
+     "per_coord": [
+      -1.9159617200654868,
+      -1.2645496342883473
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.17406477038665802,
+     "se": 0.023632910633060722,
+     "circ_err": 0.824001982300728,
+     "per_coord": [
+      0.12246121134426595,
+      0.22566832942905019
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.4002727809732471,
+     "se": 0.027913517123781352,
+     "circ_err": 0.857393288096268,
+     "per_coord": [
+      0.5361581162500018,
+      0.264387445696492
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T2",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 134,
+   "val_score": -0.42983588181982624,
+   "test": null,
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.23773464711320458,
+     "se": 0.048502378095774325,
+     "circ_err": 0.6162292070371251,
+     "per_coord": [
+      0.11789802402962687,
+      0.3575712701967822
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.4792373308109923,
+     "se": 0.1066151705212835,
+     "circ_err": 1.6452724279903725,
+     "per_coord": [
+      -2.6381210145644034,
+      -2.3203536470575816
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.07992216357423756,
+     "se": 0.025357977840064317,
+     "circ_err": 1.0201855088759249,
+     "per_coord": [
+      -0.10453349351214514,
+      -0.05531083363632986
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.6020813199927205,
+     "se": 0.05413947769289804,
+     "circ_err": 0.5790125208408332,
+     "per_coord": [
+      0.5535583602868828,
+      0.6506042796985576
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.5997033618833082,
+    "se": 0.03923837432726574,
+    "circ_err": 0.6112747286592282,
+    "per_coord": [
+     0.5495731537247162,
+     0.6498335700418997
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.32850179373462274,
+     "se": 0.03235503627368705,
+     "circ_err": 0.576235444970899,
+     "per_coord": [
+      0.20913018175476683,
+      0.44787340571447837
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.12935881621978,
+     "se": 0.08186031501761892,
+     "circ_err": 1.5735857364958712,
+     "per_coord": [
+      -2.2823642739511874,
+      -1.9763533584883741
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.12018271597992992,
+     "se": 0.016289471522310608,
+     "circ_err": 1.0031463117460264,
+     "per_coord": [
+      -0.12315637700690642,
+      -0.11720905495295343
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.5997033618833082,
+     "se": 0.03923837432726574,
+     "circ_err": 0.6112747286592282,
+     "per_coord": [
+      0.5495731537247162,
+      0.6498335700418997
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.5762004078621046,
+    "se": 0.04245106046269073,
+    "circ_err": 0.6118010799098628,
+    "per_coord": [
+     0.558640018890133,
+     0.5937607968340758
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.4469746928029368,
+     "se": 0.028276997403011612,
+     "circ_err": 0.49349585043408645,
+     "per_coord": [
+      0.25083622441101106,
+      0.643113161194862
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -1.8583301759369195,
+     "se": 0.08455283850596611,
+     "circ_err": 1.5060677177182236,
+     "per_coord": [
+      -1.9509827455506576,
+      -1.7656776063231818
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": -0.11812959495857533,
+     "se": 0.016267008075131453,
+     "circ_err": 1.0023207316287435,
+     "per_coord": [
+      -0.11999557481682388,
+      -0.11626361510032691
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.5762004078621046,
+     "se": 0.04245106046269073,
+     "circ_err": 0.6118010799098628,
+     "per_coord": [
+      0.558640018890133,
+      0.5937607968340758
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T2",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.33443048929593383,
+    "se": 0.038842871182276785,
+    "circ_err": 0.8715684515565033,
+    "per_coord": [
+     0.41132465426401926,
+     0.2575363243278486
+    ]
+   },
+   "eval_points": {
+    "A_after_A": {
+     "bits": 0.44880061075475586,
+     "se": 0.028125163867282317,
+     "circ_err": 0.5134725535696635,
+     "per_coord": [
+      0.270513962190851,
+      0.6270872593186612
+     ],
+     "after_n": 1000,
+     "world": "A"
+    },
+    "A_after_B": {
+     "bits": -2.1190367787987516,
+     "se": 0.0887536220709603,
+     "circ_err": 1.4731908519159507,
+     "per_coord": [
+      -2.2950300032015067,
+      -1.9430435543960012
+     ],
+     "after_n": 2000,
+     "world": "A"
+    },
+    "B_after_B": {
+     "bits": 0.055949825152797554,
+     "se": 0.030720830453799298,
+     "circ_err": 0.8633245176593641,
+     "per_coord": [
+      0.011492193777562259,
+      0.10040745652803283
+     ],
+     "after_n": 2000,
+     "world": "B"
+    },
+    "Aprime_after_Aprime": {
+     "bits": 0.33443048929593383,
+     "se": 0.038842871182276785,
+     "circ_err": 0.8715684515565033,
+     "per_coord": [
+      0.41132465426401926,
+      0.2575363243278486
+     ],
+     "after_n": 3000,
+     "world": "Aprime"
+    }
+   },
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 211,
+   "val_score": -0.024065713796579027,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": -0.027992605651053975,
+    "se": 0.009945490954723876,
+    "circ_err": 0.9809758143682549,
+    "per_coord": [
+     -0.04594305049164081,
+     -0.010042160810467134
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": -0.06122775331319914,
+    "se": 0.01038614566194905,
+    "circ_err": 0.9846748687161497,
+    "per_coord": [
+     -0.06468515696644718,
+     -0.057770349659951134
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.016441141978922588,
+    "se": 0.009857375069470098,
+    "circ_err": 0.9883436564933381,
+    "per_coord": [
+     0.07074816974348604,
+     -0.03786588578564088
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 211,
+   "val_score": 0.06050221155387798,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": -0.02347027088796383,
+    "se": 0.013064826173999691,
+    "circ_err": 0.9912878210817083,
+    "per_coord": [
+     -0.032083222095642586,
+     -0.014857319680285084
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.10629440886060774,
+    "se": 0.01647983377247439,
+    "circ_err": 0.9046893685917606,
+    "per_coord": [
+     -0.06472092317465773,
+     0.2773097408958732
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.17785650306641212,
+    "se": 0.01604194646093853,
+    "circ_err": 0.8266814617153376,
+    "per_coord": [
+     0.32869846975523076,
+     0.027014536377593476
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 211,
+   "val_score": 0.035806903940799946,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.00011744109652251478,
+    "se": 0.019363614487938368,
+    "circ_err": 0.9550928104882708,
+    "per_coord": [
+     -0.16682390486484433,
+     0.16705878705788957
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.07172119798657098,
+    "se": 0.02334620520947612,
+    "circ_err": 0.8857354241621666,
+    "per_coord": [
+     -0.13650083025969792,
+     0.27994322623283985
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w1_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 211,
+   "val_score": null,
+   "test": {
+    "bits": 0.03777207628878718,
+    "se": 0.023623282283038564,
+    "circ_err": 0.8912899697008496,
+    "per_coord": [
+     -0.128843986845149,
+     0.20438813942272327
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 326,
+   "val_score": 0.004112179516093636,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": -0.037240847959533634,
+    "se": 0.013548642859987779,
+    "circ_err": 0.978712132646741,
+    "per_coord": [
+     -0.1132557584692843,
+     0.03877406255021707
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.09268823119563285,
+    "se": 0.011637882259609222,
+    "circ_err": 0.8828860756688395,
+    "per_coord": [
+     -0.019141362099175243,
+     0.20451782449044098
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.04950203198677973,
+    "se": 0.011678904010500582,
+    "circ_err": 0.9423389035368026,
+    "per_coord": [
+     0.008973275066148815,
+     0.09003078890741059
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 326,
+   "val_score": 0.2703354769302821,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.010444826683131984,
+    "se": 0.02364657059891772,
+    "circ_err": 0.9781548556924069,
+    "per_coord": [
+     -0.3690633618833068,
+     0.3899530152495712
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.35436150704393515,
+    "se": 0.020034822463842243,
+    "circ_err": 0.6696367771030797,
+    "per_coord": [
+     0.39868974863458545,
+     0.31003326545328425
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.271555018868375,
+    "se": 0.020783256530451096,
+    "circ_err": 0.7267848673407081,
+    "per_coord": [
+     0.28049793598044154,
+     0.26261210175630867
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 326,
+   "val_score": 0.1379443880666071,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": -0.24044582966345962,
+    "se": 0.03353240595917696,
+    "circ_err": 1.1453545644672278,
+    "per_coord": [
+     -0.7020838703840854,
+     0.22119221105716552
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.23278377858463878,
+    "se": 0.027891364700925778,
+    "circ_err": 0.7551704798302139,
+    "per_coord": [
+     0.21241449120721295,
+     0.25315306596206455
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_rand",
+   "cand": "w2_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 326,
+   "val_score": null,
+   "test": {
+    "bits": 0.05503891813806303,
+    "se": 0.022333575149334088,
+    "circ_err": 0.9115984588357056,
+    "per_coord": [
+     0.09695997213420629,
+     0.013117864141919743
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 83,
+   "val_score": 0.22359832127557572,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.021032051640147865,
+    "se": 0.01043413819728416,
+    "circ_err": 1.0096020522831846,
+    "per_coord": [
+     -0.00020688708307672776,
+     0.04227099036337247
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.13388167960587624,
+    "se": 0.01296958130613742,
+    "circ_err": 0.8853039705224275,
+    "per_coord": [
+     -0.06674227107267586,
+     0.3345056302844281
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.1421554577487673,
+    "se": 0.013835879601317063,
+    "circ_err": 0.848500644203088,
+    "per_coord": [
+     -0.0783819803568102,
+     0.36269289585434483
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 83,
+   "val_score": 0.2538524677815942,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.0683469051160968,
+    "se": 0.018018193583311057,
+    "circ_err": 0.9310823174653503,
+    "per_coord": [
+     -0.0886240649925086,
+     0.22531787522470226
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": 0.08646832877300005,
+    "se": 0.01791501935480427,
+    "circ_err": 0.9206977973472844,
+    "per_coord": [
+     -0.1011147965447621,
+     0.27405145409076215
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": -0.0019540652390951743,
+    "se": 0.01856236567794553,
+    "circ_err": 0.9887223413852164,
+    "per_coord": [
+     -0.07741536938367938,
+     0.07350723890548909
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 83,
+   "val_score": 0.19615112582244681,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": -0.002986603068813826,
+    "se": 0.024909256489574566,
+    "circ_err": 0.9363088959202518,
+    "per_coord": [
+     -0.1562479273022424,
+     0.15027472116461485
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": -0.012188758879139835,
+    "se": 0.026864446755968607,
+    "circ_err": 0.8780033582048388,
+    "per_coord": [
+     0.15005340242028073,
+     -0.1744309201785604
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w1_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 83,
+   "val_score": null,
+   "test": {
+    "bits": -0.08748786709669933,
+    "se": 0.02750151932885401,
+    "circ_err": 0.9130674747318623,
+    "per_coord": [
+     0.05590473830214104,
+     -0.23088047249553972
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 134,
+   "val_score": 0.28680264797789706,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.23086258613277413,
+    "se": 0.019803558528596152,
+    "circ_err": 0.7901499490377122,
+    "per_coord": [
+     0.2533769201865926,
+     0.20834825207895577
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.2115033872372938,
+    "se": 0.016622511960665345,
+    "circ_err": 0.8340479080299062,
+    "per_coord": [
+     0.2274327202519958,
+     0.1955740542225919
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.003",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.15584803494550603,
+    "se": 0.020582089090084705,
+    "circ_err": 0.8489833260725411,
+    "per_coord": [
+     -0.08046961921687064,
+     0.392165689107883
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 134,
+   "val_score": 0.4829299219686063,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.18974961104216953,
+    "se": 0.030397896369720175,
+    "circ_err": 0.7761543134307944,
+    "per_coord": [
+     0.1707753040872127,
+     0.20872391799712606
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.1933185032867217,
+    "se": 0.027035026413707024,
+    "circ_err": 0.7912867958011497,
+    "per_coord": [
+     0.24610825435824163,
+     0.14052875221520159
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.01",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.041729151003093747,
+    "se": 0.03235146699104839,
+    "circ_err": 0.8850516754231946,
+    "per_coord": [
+     0.018953383450887724,
+     0.06450491855529973
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T3",
+   "kind": "select",
+   "seed": 1000,
+   "n_params": 134,
+   "val_score": 0.3745471659494266,
+   "test": null,
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 0,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.2398216689443211,
+    "se": 0.036211752848193945,
+    "circ_err": 0.6974451968738632,
+    "per_coord": [
+     0.27069869315009226,
+     0.20894464473855023
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 1,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.21439715973822904,
+    "se": 0.035623326129685204,
+    "circ_err": 0.7157530967200108,
+    "per_coord": [
+     0.20381832887091172,
+     0.22497599060554668
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  },
+  {
+   "family": "min_task",
+   "cand": "w2_lr0.03",
+   "task": "T3",
+   "kind": "final",
+   "seed": 2,
+   "n_params": 134,
+   "val_score": null,
+   "test": {
+    "bits": 0.04283273409038306,
+    "se": 0.040868587339528084,
+    "circ_err": 0.787985298986733,
+    "per_coord": [
+     -0.037370790069673324,
+     0.12303625825043951
+    ]
+   },
+   "eval_points": null,
+   "error": null
+  }
+ ],
+ "picks": {
+  "T1/min_rand/w1": {
+   "picked_by_val": "w1_lr0.01",
+   "val": 0.16428097336596878,
+   "n_params": 211,
+   "test_seeds": [
+    0.28406700525533535,
+    0.2674539406458501,
+    0.16571779705903786
+   ],
+   "test_mean": 0.2390795809867411
+  },
+  "T1/min_rand/w2": {
+   "picked_by_val": "w2_lr0.01",
+   "val": 0.29253884270830716,
+   "n_params": 326,
+   "test_seeds": [
+    0.44827244642039354,
+    0.4073784528409742,
+    0.42353889413693047
+   ],
+   "test_mean": 0.4263965977994328
+  },
+  "T1/min_task/w1": {
+   "picked_by_val": "w1_lr0.01",
+   "val": 0.27848212642163134,
+   "n_params": 83,
+   "test_seeds": [
+    0.28732404637145037,
+    0.3046817179157253,
+    0.2991412495442626
+   ],
+   "test_mean": 0.2970490046104794
+  },
+  "T1/min_task/w2": {
+   "picked_by_val": "w2_lr0.01",
+   "val": 0.3663675678860786,
+   "n_params": 134,
+   "test_seeds": [
+    0.29452702217053145,
+    0.4643322192771158,
+    0.4659066119755363
+   ],
+   "test_mean": 0.4082552844743945
+  },
+  "T2/min_rand/w1": {
+   "picked_by_val": "w1_lr0.01",
+   "val": -0.2890939044640017,
+   "n_params": 211,
+   "test_seeds": [
+    0.1278473469183063,
+    0.05915089048689083,
+    0.300549673032501
+   ],
+   "test_mean": 0.16251597014589939
+  },
+  "T2/min_rand/w2": {
+   "picked_by_val": "w2_lr0.01",
+   "val": -0.21375982139179636,
+   "n_params": 326,
+   "test_seeds": [
+    0.4319064575958121,
+    0.18211057491596663,
+    0.42345043259236953
+   ],
+   "test_mean": 0.3458224883680494
+  },
+  "T2/min_task/w1": {
+   "picked_by_val": "w1_lr0.003",
+   "val": -0.29147988256129087,
+   "n_params": 83,
+   "test_seeds": [
+    0.2589830488037356,
+    0.17852206643390797,
+    0.2442913279446113
+   ],
+   "test_mean": 0.22726548106075162
+  },
+  "T2/min_task/w2": {
+   "picked_by_val": "w2_lr0.003",
+   "val": -0.24010578421880202,
+   "n_params": 134,
+   "test_seeds": [
+    0.24928194452592684,
+    0.3505456718517228,
+    0.3991520246469537
+   ],
+   "test_mean": 0.33299321367486784
+  },
+  "T3/min_rand/w1": {
+   "picked_by_val": "w1_lr0.01",
+   "val": 0.06050221155387798,
+   "n_params": 211,
+   "test_seeds": [
+    -0.02347027088796383,
+    0.10629440886060774,
+    0.17785650306641212
+   ],
+   "test_mean": 0.08689354701301867
+  },
+  "T3/min_rand/w2": {
+   "picked_by_val": "w2_lr0.01",
+   "val": 0.2703354769302821,
+   "n_params": 326,
+   "test_seeds": [
+    0.010444826683131984,
+    0.35436150704393515,
+    0.271555018868375
+   ],
+   "test_mean": 0.2121204508651474
+  },
+  "T3/min_task/w1": {
+   "picked_by_val": "w1_lr0.01",
+   "val": 0.2538524677815942,
+   "n_params": 83,
+   "test_seeds": [
+    0.0683469051160968,
+    0.08646832877300005,
+    -0.0019540652390951743
+   ],
+   "test_mean": 0.05095372288333389
+  },
+  "T3/min_task/w2": {
+   "picked_by_val": "w2_lr0.01",
+   "val": 0.4829299219686063,
+   "n_params": 134,
+   "test_seeds": [
+    0.18974961104216953,
+    0.1933185032867217,
+    0.041729151003093747
+   ],
+   "test_mean": 0.141599088443995
+  }
+ }
+}

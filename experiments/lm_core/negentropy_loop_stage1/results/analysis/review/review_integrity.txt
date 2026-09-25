@@ -1,0 +1,22 @@
+# review integrity checks Tue 22 Sep 2026 16:38:46 PDT
+PREREG_STAGE1_RUN.md: OK
+run_stage1.py: OK
+negloop/__init__.py: OK
+negloop/api.py: OK
+negloop/body.py: OK
+negloop/interventions.py: OK
+negloop/metrics.py: OK
+negloop/sampling.py: OK
+negloop/world.py: OK
+negloop/learners/__init__.py: OK
+negloop/learners/backprop.py: OK
+negloop/learners/contrast.py: OK
+negloop/learners/gaussian_twin.py: OK
+negloop/learners/kv.py: OK
+negloop/learners/masking.py: OK
+negloop/learners/mlp.py: OK
+negloop/learners/osc_nulls.py: OK
+negloop/learners/reservoir.py: OK
+## frozen snapshot (64 files)
+  64 OK
+frozen_tree before/after: identical

@@ -1,0 +1,69 @@
+== T1
+   Q_ratio_rep_over_one 83.7917629599774
+   Q_ratio_B_over_rep 16.45933199447515
+   bits_ratio_one_over_rep 0.8587727295901144
+   eff_ratio_one_over_rep 71.819539972221
+   per_chain_Q_rep_over_one 1.309246296249647
+   eff_per_chain_ratio_one_over_rep 1.122180312065953
+   rule5 {"A1_bits": [0.4198196555893337, 0.012162789432273134], "G_bits": [-2.672319079207559, 0.9317145875841117], "diff": 3.092138734796893, "combined_seed_SE": 0.5379715005350516, "z_seed": 5.747774244028795, "paired_item_diff": 3.0921387362476285, "paired_item_SE": 0.05351214623622646, "z_item": 57.783866911215824, "min_per_seed_paired": 2.072526200930976, "Q_ratio_G_over_A1_mean": 0.9996487027215676, "Q_ratio_per_seed": [0.9967022488055093, 1.0012268554045016, 1.0010170039546917], "max_abs_Q_ratio_minus_1": 0.0032977511944907167, "G_minus_its_untrained": -0.9597605459883793}
+   split A1_onebody {'Wclamp/Q': 0.3487, 'Wparam/Q': 0.6403, '-dU/Q': 0.0083, 'Q_tag_frac': {'clamped': 0.8547, 'free': 0.1453}}
+   split A1_replica {'Wclamp/Q': 1.2695, 'Wparam/Q': -0.2793, '-dU/Q': 0.009, 'Q_tag_frac': {'clamped': 0.9604, 'free': 0.0396}}
+   split B_precise {'Wclamp/Q': 1.1458, 'Wparam/Q': -0.1487, '-dU/Q': 0.0044, 'Q_tag_frac': {'clamped': 0.9829, 'free': 0.0171}}
+   split C_gaussian_twin {'Wclamp/Q': 2.3363, 'Wparam/Q': -1.3451, '-dU/Q': 0.0088, 'Q_tag_frac': {'clamped': 0.141, 'free': 0.859}}
+   split E_reservoir_pos {'Wclamp/Q': 0.9948, 'Wparam/Q': 0.0, '-dU/Q': 0.0009, 'Q_tag_frac': {'reservoir': 1.0}}
+   split E_reservoir_signed {'Wclamp/Q': 0.9956, 'Wparam/Q': 0.0, '-dU/Q': 0.0008, 'Q_tag_frac': {'reservoir': 1.0}}
+   split G_heat_matched {'Wclamp/Q': 0.9916, 'Wparam/Q': 0.0017, '-dU/Q': 0.0049, 'Q_tag_frac': {'clamped': 0.9982, 'free': 0.0018}}
+   split H_native_clr {'Wclamp/Q': 0.9891, 'Wparam/Q': 0.006, '-dU/Q': 0.0002, 'Q_tag_frac': {'clamped': 1.0}}
+   split I_frozen {'Wclamp/Q': 0.9593, 'Wparam/Q': 0.0, '-dU/Q': 0.0401, 'Q_tag_frac': {'clamped': 0.9758, 'free': 0.0242}}
+   split I_shuffled {'Wclamp/Q': 1.5745, 'Wparam/Q': -0.5861, '-dU/Q': 0.0141, 'Q_tag_frac': {'clamped': 0.9455, 'free': 0.0545}}
+   eff_gain rank (arm, eff_gain, bits, gain_bits): [('A1_onebody', 0.5208, 0.361, 1.144), ('C_gaussian_twin', 0.0709, 0.386, 1.294), ('H_native_clr', 0.0622, -0.739, 0.662), ('I_shuffled', 0.0198, -0.112, 1.601), ('A1_replica', 0.0117, 0.42, 2.132), ('E_reservoir_pos', 0.0068, 0.483, 1.491), ('E_reservoir_signed', 0.0049, 0.499, 1.545), ('B_precise', 0.0007, 0.483, 2.196), ('I_frozen', 0.0, -0.709, 0.0), ('G_heat_matched', -0.005, -2.672, -0.96)]
+   landauer_bits_exported {'A1_onebody': '6.6e+03', 'A1_replica': '5.53e+05', 'B_precise': '9.1e+06', 'C_gaussian_twin': '5.49e+04', 'E_reservoir_pos': '7.11e+05', 'E_reservoir_signed': '1.03e+06', 'G_heat_matched': '5.53e+05', 'H_native_clr': '3.48e+04', 'I_frozen': '9.62e+03', 'I_shuffled': '2.5e+05'}
+   closure_rel_max_over_seeds_approx {'A1_onebody': '0.00157', 'A1_replica': '0.000393', 'B_precise': '0.000859', 'C_gaussian_twin': '1.29e-16', 'E_reservoir_pos': '0.00213', 'E_reservoir_signed': '0.00216', 'G_heat_matched': '0.00108', 'H_native_clr': '0.00188', 'I_frozen': '6.4e-05', 'I_shuffled': '0.000965'}
+   G_vs_A1_Wclamp_ratio 0.781248815953351
+   Ishuf_over_A1_Q 0.45205601672585655
+== T2
+   Q_ratio_rep_over_one 29.394685894765374
+   Q_ratio_B_over_rep 17.991845472871553
+   bits_ratio_one_over_rep 0.5148968866357104
+   eff_ratio_one_over_rep 15.056556371963252
+   per_chain_Q_rep_over_one 0.45929196710570896
+   eff_per_chain_ratio_one_over_rep 0.2352586933119258
+   rule5 {"A1_bits": [0.12955501299057345, 0.026899754447402405], "G_bits": [-0.5496068908414711, 0.06267567748335608], "diff": 0.6791619038320446, "combined_seed_SE": 0.03937781667101506, "z_seed": 17.24732250917195, "paired_item_diff": 0.6791619045246625, "paired_item_SE": 0.01944218186630177, "z_item": 34.932391292040236, "min_per_seed_paired": 0.596715624393158, "Q_ratio_G_over_A1_mean": 1.0022702257903406, "Q_ratio_per_seed": [0.9987227528001851, 1.0046121967216215, 1.0034757278492155], "max_abs_Q_ratio_minus_1": 0.004612196721621498, "G_minus_its_untrained": 0.2994049376099569}
+   split A1_onebody {'Wclamp/Q': 0.8923, 'Wparam/Q': 0.1017, '-dU/Q': 0.0023, 'Q_tag_frac': {'clamped': 0.8578, 'free': 0.1422}}
+   split A1_replica {'Wclamp/Q': 1.0947, 'Wparam/Q': -0.1037, '-dU/Q': 0.0069, 'Q_tag_frac': {'clamped': 0.9937, 'free': 0.0063}}
+   split B_precise {'Wclamp/Q': 1.0429, 'Wparam/Q': -0.0469, '-dU/Q': 0.003, 'Q_tag_frac': {'clamped': 1.0012, 'free': -0.0012}}
+   split C_gaussian_twin {'Wclamp/Q': 2.9745, 'Wparam/Q': -1.9966, '-dU/Q': 0.0222, 'Q_tag_frac': {'clamped': 0.718, 'free': 0.282}}
+   split E_reservoir_pos {'Wclamp/Q': 0.9949, 'Wparam/Q': 0.0, '-dU/Q': 0.001, 'Q_tag_frac': {'reservoir': 1.0}}
+   split E_reservoir_signed {'Wclamp/Q': 0.9954, 'Wparam/Q': 0.0, '-dU/Q': 0.0006, 'Q_tag_frac': {'reservoir': 1.0}}
+   split G_heat_matched {'Wclamp/Q': 0.9928, 'Wparam/Q': 0.0023, '-dU/Q': 0.0015, 'Q_tag_frac': {'clamped': 0.999, 'free': 0.001}}
+   split H_native_clr {'Wclamp/Q': 1.0465, 'Wparam/Q': -0.0591, '-dU/Q': 0.0083, 'Q_tag_frac': {'clamped': 1.0}}
+   split I_frozen {'Wclamp/Q': 0.9939, 'Wparam/Q': 0.0, '-dU/Q': 0.0041, 'Q_tag_frac': {'clamped': 0.9998, 'free': 0.0002}}
+   split I_shuffled {'Wclamp/Q': 1.1232, 'Wparam/Q': -0.1316, '-dU/Q': 0.0065, 'Q_tag_frac': {'clamped': 0.9921, 'free': 0.0079}}
+   eff_gain rank (arm, eff_gain, bits, gain_bits): [('A1_onebody', 0.3801, 0.067, 0.916), ('C_gaussian_twin', 0.1562, 0.307, 0.934), ('H_native_clr', 0.047, -0.426, 0.044), ('A1_replica', 0.0139, 0.13, 0.979), ('I_shuffled', 0.0102, -0.289, 0.56), ('E_reservoir_signed', 0.0078, 0.507, 1.131), ('E_reservoir_pos', 0.0068, 0.523, 1.261), ('G_heat_matched', 0.0042, -0.55, 0.299), ('B_precise', 0.0008, 0.155, 1.004), ('I_frozen', 0.0, -0.471, 0.0)]
+   landauer_bits_exported {'A1_onebody': '7.14e+03', 'A1_replica': '2.1e+05', 'B_precise': '3.78e+06', 'C_gaussian_twin': '1.86e+04', 'E_reservoir_pos': '5.99e+05', 'E_reservoir_signed': '5.01e+05', 'G_heat_matched': '2.1e+05', 'H_native_clr': '2.72e+03', 'I_frozen': '4.79e+04', 'I_shuffled': '1.62e+05'}
+   closure_rel_max_over_seeds_approx {'A1_onebody': '0.00178', 'A1_replica': '0.000934', 'B_precise': '0.000654', 'C_gaussian_twin': '6.28e-16', 'E_reservoir_pos': '0.00208', 'E_reservoir_signed': '0.00208', 'G_heat_matched': '0.00156', 'H_native_clr': '0.00031', 'I_frozen': '0.001', 'I_shuffled': '0.000826'}
+   G_vs_A1_Wclamp_ratio 0.9086679302000156
+   Ishuf_over_A1_Q 0.7697791700652223
+== T3
+   Q_ratio_rep_over_one 98.83050637450825
+   Q_ratio_B_over_rep 12.589854278760539
+   bits_ratio_one_over_rep 133.54910807299902
+   eff_ratio_one_over_rep 382.36427183910797
+   per_chain_Q_rep_over_one 1.5442266621016913
+   eff_per_chain_ratio_one_over_rep 5.974441747486062
+   rule5 {"A1_bits": [-0.00021234565639490174, 0.04925748017502314], "G_bits": [-1.9812343011096354, 0.8196793106625826], "diff": 1.9810219554532404, "combined_seed_SE": 0.47409579611490593, "z_seed": 4.1785267274825255, "paired_item_diff": 1.981021953740864, "paired_item_SE": 0.050800442263532385, "z_item": 38.99615565282117, "min_per_seed_paired": 1.1029925637189686, "Q_ratio_G_over_A1_mean": 0.995837394322931, "Q_ratio_per_seed": [0.994190499925919, 0.9968999976926455, 0.9964216853502283], "max_abs_Q_ratio_minus_1": 0.0058095000740809866, "G_minus_its_untrained": -0.9652206581057521}
+   split A1_onebody {'Wclamp/Q': 0.8838, 'Wparam/Q': 0.1091, '-dU/Q': 0.0028, 'Q_tag_frac': {'clamped': 0.857, 'free': 0.143}}
+   split A1_replica {'Wclamp/Q': 1.2562, 'Wparam/Q': -0.2649, '-dU/Q': 0.007, 'Q_tag_frac': {'clamped': 0.9685, 'free': 0.0315}}
+   split B_precise {'Wclamp/Q': 1.1725, 'Wparam/Q': -0.1751, '-dU/Q': 0.0044, 'Q_tag_frac': {'clamped': 0.9868, 'free': 0.0132}}
+   split C_gaussian_twin {'Wclamp/Q': 2.8067, 'Wparam/Q': -1.8289, '-dU/Q': 0.0221, 'Q_tag_frac': {'clamped': 0.8036, 'free': 0.1964}}
+   split E_reservoir_pos {'Wclamp/Q': 0.9957, 'Wparam/Q': 0.0, '-dU/Q': 0.0007, 'Q_tag_frac': {'reservoir': 1.0}}
+   split E_reservoir_signed {'Wclamp/Q': 0.996, 'Wparam/Q': 0.0, '-dU/Q': 0.0008, 'Q_tag_frac': {'reservoir': 1.0}}
+   split G_heat_matched {'Wclamp/Q': 0.9916, 'Wparam/Q': 0.0005, '-dU/Q': 0.0059, 'Q_tag_frac': {'clamped': 0.9984, 'free': 0.0016}}
+   split H_native_clr {'Wclamp/Q': 1.0335, 'Wparam/Q': -0.0501, '-dU/Q': 0.0122, 'Q_tag_frac': {'clamped': 1.0}}
+   split I_frozen {'Wclamp/Q': 0.9943, 'Wparam/Q': 0.0, '-dU/Q': 0.0034, 'Q_tag_frac': {'clamped': 0.9998, 'free': 0.0002}}
+   split I_shuffled {'Wclamp/Q': 1.5493, 'Wparam/Q': -0.5599, '-dU/Q': 0.0125, 'Q_tag_frac': {'clamped': 0.9486, 'free': 0.0514}}
+   eff_gain rank (arm, eff_gain, bits, gain_bits): [('A1_onebody', 0.7736, -0.028, 1.722), ('C_gaussian_twin', 0.2084, 0.26, 0.865), ('I_shuffled', 0.0092, -0.24, 0.776), ('E_reservoir_signed', 0.0068, 0.411, 0.965), ('E_reservoir_pos', 0.0065, 0.427, 0.996), ('A1_replica', 0.0048, -0.0, 1.016), ('B_precise', 0.0004, 0.01, 1.026), ('I_frozen', 0.0, -0.489, 0.0), ('G_heat_matched', -0.0042, -1.981, -0.965), ('H_native_clr', -0.7502, -1.108, -0.64)]
+   landauer_bits_exported {'A1_onebody': '6.74e+03', 'A1_replica': '6.66e+05', 'B_precise': '8.39e+06', 'C_gaussian_twin': '1.51e+04', 'E_reservoir_pos': '5.03e+05', 'E_reservoir_signed': '4.7e+05', 'G_heat_matched': '6.63e+05', 'H_native_clr': '2.9e+03', 'I_frozen': '5.35e+04', 'I_shuffled': '2.73e+05'}
+   closure_rel_max_over_seeds_approx {'A1_onebody': '0.00169', 'A1_replica': '0.000801', 'B_precise': '0.000972', 'C_gaussian_twin': '6.22e-16', 'E_reservoir_pos': '0.00169', 'E_reservoir_signed': '0.0018', 'G_heat_matched': '0.00117', 'H_native_clr': '0.000175', 'I_frozen': '0.00109', 'I_shuffled': '0.000907'}
+   G_vs_A1_Wclamp_ratio 0.7893255973454273
+   Ishuf_over_A1_Q 0.40930725725694167

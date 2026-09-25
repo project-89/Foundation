@@ -1,0 +1,61 @@
+# date: 2026-09-22T20:52:29Z
+# cwd: /Users/parzival/workspace/foundation-main
+# toolchain: leanprover/lean4:v4.31.0-rc1
+# foundation HEAD: d6ce82b51ba44b4c1db591c6c2d1ddaaabcb4985
+# file sha256: b3fe63749af83be913cc937852099e1a78c1a693883f864649202ed33e86e2bc
+# command: lake env lean /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/CoherenceContrastKL.lean
+# ---- output ----
+'Foundation.Rung0.CoherenceContrastKL.logPartition_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.logPartition_hasDerivAt_via_hellmannFeynman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.crossEntropy_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.crossEntropy_hasDerivAt_contrast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.klToMarginal_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.relativeEntropy_modelMarginal_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.excessFreeEnergy_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.bond_contrast_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramoto_bond_contrast_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramotoGrid_bond_contrast_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrastStep_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.bond_contrastStep_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrastStep_strict_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.contrastStep_decay_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.regularizedKL_directional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramoto_contrastRule_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Foundation.Rung0.CoherenceContrastKL.kuramoto_contrastRule_strict_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+# ---- end output ----
+# exit code: 0
+# wall seconds: 15
+# grep counts: errors=0 warnings=0 sorryAx=0
+# sorry tokens in source (outside comments/docstrings are the only ones that matter): 0

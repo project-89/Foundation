@@ -1,0 +1,227 @@
+--- /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/referee/CoherenceContrastKL.orig.lean	2026-09-22 13:58:36
++++ /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/lean/CoherenceContrastKL.lean	2026-09-22 14:01:31
+@@ -48,13 +48,23 @@
+   • (c) `contrastStep_descent`      — for β ≥ 0, η ≥ 0, along the ray `K₀ + t·Δ` with
+           `Δ = η·(clamped − free)`, the KL has derivative `(−β·C)·(η·C) ≤ 0` at `t = 0`;
+         `bond_contrastStep_descent` — the same, stated for the bond energy `K·c + r`;
+-        `contrastStep_strict_descent` — `< 0` when β, η > 0 and the contrast is nonzero;
++        `contrastStep_strict_descent` — the SCALAR sign `(−β·C)·(η·C) < 0` when β, η > 0 and
++          the contrast is nonzero (no derivative in its statement); the bundled derivative-and-
++          strict-sign form is `contrastStep_strict_descent_hasDerivAt`, and
++          `contrast_mul_step_eq_zero_iff` proves the slope vanishes iff the contrast does;
+         `contrastStep_decay_descent` — the full treatment rule with weight decay,
+           `Δ = η·(C − λ·K₀)`, is a descent direction of `KL + (β·λ/2)·K²`;
+         `kuramoto_contrastRule_descent` — the SIMULTANEOUS all-edge update
+           `Δκₑ = η·(C_e − λ·κₑ)` is a descent direction of `KL + (β·λ/2)·∑ₑ κₑ²`
+           (a directional derivative along the whole update vector, not one bond at a time);
+-          `kuramoto_contrastRule_strict_descent` — `< 0` when β, η > 0 and some `Cₑ ≠ λκₑ`.
++          `kuramoto_contrastRule_strict_descent` — the SCALAR `−βη∑ₑ(Cₑ − λκₑ)² < 0` when
++          β, η > 0 and some `Cₑ ≠ λκₑ` (no derivative in its statement); bundled form
++          `kuramoto_contrastRule_strict_descent_hasDerivAt`.
++        In every descent statement the `≤ 0` / `< 0` conjunct is elementary algebra (a
++        nonnegative multiple of a sum of squares); the content is the `HasDerivAt` conjunct.
++  • EDGE CONVENTION: each edge is one independent coupling coordinate; a symmetric `K_ij` summed
++    over both ordered pairs with one tied coupling doubles every derivative (see
++    `kuramotoNegEnergy`).
+ 
+ WHAT IS NOT PROVEN (honest scope boundary):
+   • FINITE STATE SPACES ONLY. `V` and `H` are `Fintype`s (a phase GRID). The continuous torus
+@@ -80,10 +90,19 @@
+ Cognitive Science 9 (1985) 147–169, specialized to units whose states are phases and whose
+ pairwise statistic is `cos Δφ`, i.e. the directional-unit Boltzmann machine of Zemel, Williams &
+ Mozer ("Directional-unit Boltzmann machines", NIPS 5, 1992/1993; "Lending direction to neural
+-networks", Neural Networks 8 (1995) 503–512). The weight-decay form is standard L2 regularization.
++networks", Neural Networks 8 (1995) 503–512) — more precisely its REAL-weight (zero phase-lag)
++special case: DUBM weights are complex, i.e. `cos(φᵢ − φⱼ − θᵢⱼ)` couplings, which this file does
++not treat. (Referee 2026-09-22 checked the three bibliographic entries online: CogSci 9(1)
++147–169; NIPS 5 (1992) pp. 172–179; Neural Networks 8(4) 503–512.) The weight-decay form is
++standard L2 regularization.
+ 
+ NUMERICAL COMPANION: `scratchpad/design/contrast_check.py` (2 visible + 1 hidden oscillator,
+-64³ grid) checks the Kuramoto instance of the main theorem by finite differences.
++64³ grid) checks the Kuramoto instance of the main theorem by finite differences. It is LITERALLY
++an instance of `kuramotoGrid_bond_contrast_hasDerivAt` (G = 64, nV = 2, nH = 1, three edges
++v1v2 / v1h / v2h, `rest ≡ 0`, β = 1.3, `q` = normalized grid masses): a finite-grid sum, not a
++continuous-torus integral, so it says nothing about F2. The referee script
++`scratchpad/negentropy_loop/lean/numeric_instance.py` evaluates these Lean definitions literally
++and compares every claimed derivative with central differences and complex-step derivatives.
+ 
+ HONEST STATUS: candidate `proven` content (kernel-checked in this file), creditless, outside the
+ repository. It depends on `FiniteTempEP.gibbsMeanOf`, `HellmannFeynman.gibbsFree_hasDerivAt`
+@@ -417,7 +436,14 @@
+ 
+ /-- Kuramoto NEGATIVE energy on a finite edge set `E` with endpoints `src`, `dst`:
+ `u_κ(x) = ∑ₑ κₑ·cos(φ_src(e) − φ_dst(e)) + rest(x)`, i.e. `E = −∑ₑ κₑ cos Δφₑ − rest`.
+-`rest` is any κ-independent term (Zeeman fields, second harmonic, ...). -/
++`rest` is any κ-independent term (Zeeman fields, second harmonic, ...).
++
++EDGE CONVENTION (load-bearing for the factor in every derivative below): each edge `e` carries
++its OWN independent coupling coordinate `κₑ`. A physical bond `{i, j}` should be ONE edge. If a
++symmetric `K_ij = K_ji` is instead summed over BOTH ordered pairs `(i,j)` and `(j,i)` with a single
++tied coupling, then `∂KL/∂K_ij = −2β·(clamped − free)` — twice the single-edge value (cos is even,
++so both orientations contribute equally; referee `numeric_instance.py` T5 measures the ratio 2).
++The rule's descent DIRECTION is unchanged by that convention; only the effective step size is. -/
+ noncomputable def kuramotoNegEnergy (phase : V × H → ι → ℝ) (src dst : E → ι)
+     (rest : V × H → ℝ) (κ : E → ℝ) (x : V × H) : ℝ :=
+   ∑ e, κ e * bondCoherence phase (src e) (dst e) x + rest x
+@@ -507,7 +533,9 @@
+ 
+ /-- **(c) Descent.** For `β ≥ 0`, `η ≥ 0`, along the ray `K₀ + t·Δ` with the contrast step
+ `Δ = η·C`, `C = ∑ᵥ q v·⟨u'⟩_clamped(v) − ⟨u'⟩_free`, the KL has derivative
+-`(−β·C)·(η·C) ≤ 0` at `t = 0`: the contrast step is a (first-order) descent direction. -/
++`(−β·C)·(η·C) ≤ 0` at `t = 0`: the contrast step is a (first-order) descent direction.
++HONEST NOTE: the sign conjunct is elementary algebra (`−βη·C² ≤ 0`); all of the content is in the
++`HasDerivAt` conjunct, i.e. in the main theorem plus the chain rule along the ray. -/
+ theorem contrastStep_descent [Nonempty V] [Nonempty H] (β η : ℝ) (hβ : 0 ≤ β) (hη : 0 ≤ η)
+     (u : ℝ → V × H → ℝ) (u' : V × H → ℝ) (K₀ : ℝ)
+     (hu : ∀ x, HasDerivAt (fun K => u K x) (u' x) K₀) (q : V → ℝ) (hq : ∑ v, q v = 1) :
+@@ -542,14 +570,42 @@
+   contrastStep_descent β η hβ hη (fun K x => K * c x + r x) c K₀
+     (fun x => (hasDerivAt_mul_const (c x)).add_const (r x)) q hq
+ 
+-/-- **(c) Strict descent.** If `β > 0`, `η > 0` and the contrast is nonzero, the derivative of
+-the KL along the contrast step is strictly negative. (It is zero exactly when the contrast
+-vanishes: the rule's fixed points are the stationary points of the KL in this coupling.) -/
++/-- **(c) Strict descent — scalar sign part.** If `β > 0`, `η > 0` and the contrast `C` is
++nonzero, the number `(−β·C)·(η·C)` is strictly negative. This statement contains NO derivative:
++it is the sign lemma only. The derivative statement it is meant to pair with is
++`contrastStep_descent`; the bundled form (derivative AND strict sign) is
++`contrastStep_strict_descent_hasDerivAt` below. -/
+ theorem contrastStep_strict_descent (β η : ℝ) (hβ : 0 < β) (hη : 0 < η) [Nonempty V]
+     [Nonempty H] (u : ℝ → V × H → ℝ) (u' : V × H → ℝ) (K₀ : ℝ) (q : V → ℝ)
+     (hC : coherenceContrast β (u K₀) q u' ≠ 0) :
+     (-β * coherenceContrast β (u K₀) q u') * (η * coherenceContrast β (u K₀) q u') < 0 :=
+   contrast_mul_step_neg β η _ hβ hη hC
++
++/-- **(c) Strict descent, bundled (referee addition).** For `β, η > 0` and a nonzero contrast,
++the KL along the contrast-step ray `K₀ + t·η·C` HAS derivative `(−β·C)·(η·C)` at `t = 0`, and
++that derivative is strictly negative. -/
++theorem contrastStep_strict_descent_hasDerivAt [Nonempty V] [Nonempty H] (β η : ℝ) (hβ : 0 < β)
++    (hη : 0 < η) (u : ℝ → V × H → ℝ) (u' : V × H → ℝ) (K₀ : ℝ)
++    (hu : ∀ x, HasDerivAt (fun K => u K x) (u' x) K₀) (q : V → ℝ) (hq : ∑ v, q v = 1)
++    (hC : coherenceContrast β (u K₀) q u' ≠ 0) :
++    HasDerivAt (fun t => klToMarginal β (u (K₀ + t * (η * coherenceContrast β (u K₀) q u'))) q)
++        ((-β * coherenceContrast β (u K₀) q u') * (η * coherenceContrast β (u K₀) q u')) 0
++      ∧ (-β * coherenceContrast β (u K₀) q u') * (η * coherenceContrast β (u K₀) q u') < 0 :=
++  ⟨(contrastStep_descent β η hβ.le hη.le u u' K₀ hu q hq).1,
++    contrast_mul_step_neg β η _ hβ hη hC⟩
++
++/-- **Fixed points = stationary points (referee addition).** For `β, η > 0` the slope of the KL
++along the contrast step vanishes iff the contrast vanishes. (This is the claim the original
++`contrastStep_strict_descent` docstring made in words; it is now proved.) -/
++theorem contrast_mul_step_eq_zero_iff (β η C : ℝ) (hβ : 0 < β) (hη : 0 < η) :
++    (-β * C) * (η * C) = 0 ↔ C = 0 := by
++  constructor
++  · intro h
++    by_contra hC
++    exact (contrast_mul_step_neg β η C hβ hη hC).ne h
++  · intro h
++    rw [h]
++    ring
+ 
+ /-- **(c) Descent with weight decay (the full A1 rule, one coupling).** The update
+ `Δ = η·(C − λ·K₀)` is a descent direction of the regularized objective
+@@ -695,8 +751,11 @@
+     have hbe : 0 ≤ β * η := mul_nonneg hβ hη
+     nlinarith [mul_nonneg hbe hs]
+ 
+-/-- **(c) Strict all-edge descent.** If `β > 0`, `η > 0` and some edge has `Cₑ ≠ λ·κₑ`,
+-the directional derivative of the regularized KL along the A1 update is strictly negative. -/
++/-- **(c) Strict all-edge descent — scalar sign part.** If `β > 0`, `η > 0` and some edge has
++`Cₑ ≠ λ·κₑ`, the number `−βη·∑ₑ (Cₑ − λκₑ)²` is strictly negative. This statement contains NO
++derivative; that it IS the directional derivative of the regularized KL along the A1 update is
++`kuramoto_contrastRule_descent`. The bundled form is
++`kuramoto_contrastRule_strict_descent_hasDerivAt` below. -/
+ theorem kuramoto_contrastRule_strict_descent (β η lam : ℝ) (hβ : 0 < β) (hη : 0 < η)
+     [Nonempty V] [Nonempty H] (phase : V × H → ι → ℝ) (src dst : E → ι)
+     (rest : V × H → ℝ) (κ : E → ℝ) (q : V → ℝ)
+@@ -709,6 +768,20 @@
+   have hbe : 0 < β * η := mul_pos hβ hη
+   nlinarith [mul_pos hbe hs]
+ 
++/-- **(c) Strict all-edge descent, bundled (referee addition).** For `β, η > 0` and some edge
++with `Cₑ ≠ λ·κₑ`, the regularized KL along the simultaneous A1 update ray `κ + t·Δκ` HAS
++derivative `−βη·∑ₑ (Cₑ − λκₑ)²` at `t = 0`, and that derivative is strictly negative. -/
++theorem kuramoto_contrastRule_strict_descent_hasDerivAt [Nonempty V] [Nonempty H] (β η lam : ℝ)
++    (hβ : 0 < β) (hη : 0 < η) (phase : V × H → ι → ℝ) (src dst : E → ι) (rest : V × H → ℝ)
++    (κ : E → ℝ) (q : V → ℝ) (hq : ∑ v, q v = 1)
++    (hne : ∃ e, edgeContrast β phase src dst rest κ q e - lam * κ e ≠ 0) :
++    HasDerivAt (fun t => regularizedKL β lam phase src dst rest q
++        (fun e => κ e + t * contrastRuleStep β η lam phase src dst rest κ q e))
++      (-(β * η) * ∑ e, (edgeContrast β phase src dst rest κ q e - lam * κ e) ^ 2) 0
++    ∧ -(β * η) * ∑ e, (edgeContrast β phase src dst rest κ q e - lam * κ e) ^ 2 < 0 :=
++  ⟨(kuramoto_contrastRule_descent β η lam hβ.le hη.le phase src dst rest κ q hq).1,
++    kuramoto_contrastRule_strict_descent β η lam hβ hη phase src dst rest κ q hne⟩
++
+ end KuramotoAllEdges
+ 
+ end VisibleHidden
+@@ -745,24 +818,67 @@
+     title := "CANDIDATE F1(c) (uncredited): the simultaneous A1 update Δκ_e = η(C_e − λκ_e) has directional derivative −βη∑(C_e − λκ_e)² ≤ 0 on KL + (βλ/2)∑κ² — first order only",
+     paper := "scratchpad/design/NEGENTROPY_LOOP_DESIGN_DRAFT.md §2 (rule A1)" }
+ 
++/-! ### Non-vacuity witnesses (referee addition)
++
++The hypotheses of the grid corollary are dischargeable at a concrete instance with the exact
++shape of `contrast_check.py` (G = 64, 2 visible + 1 hidden oscillator, edges v1v2 / v1h / v2h,
++`rest ≡ 0`, β = 13/10), with uniform data weights. -/
++
++/-- Uniform data weights on a nonempty finite type sum to one (discharges `hq`). -/
++theorem uniform_sum_eq_one {S : Type*} [Fintype S] [Nonempty S] :
++    ∑ _s : S, (1 / (Fintype.card S : ℝ)) = 1 := by
++  have h : (Fintype.card S : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
++  rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
++  exact mul_one_div_cancel h
++
++example (κ : Fin 3 → ℝ) (e₀ : Fin 3) :=
++  kuramotoGrid_bond_contrast_hasDerivAt 64 2 1 (13 / 10 : ℝ)
++    (![Sum.inl 0, Sum.inl 0, Sum.inl 1] : Fin 3 → Fin 2 ⊕ Fin 1)
++    (![Sum.inl 1, Sum.inr 0, Sum.inr 0] : Fin 3 → Fin 2 ⊕ Fin 1)
++    (fun _ => 0) κ e₀ (fun _ => 1 / (Fintype.card (Fin 2 → Fin 64) : ℝ)) uniform_sum_eq_one
++
+ end CoherenceContrastKL
+ end Foundation.Rung0
+ 
+-/-! ### Axiom audit -/
++/-! ### Axiom audit (every theorem in the file; referee extended from 17 to all) -/
+ #print axioms Foundation.Rung0.CoherenceContrastKL.logPartition_hasDerivAt
+ #print axioms Foundation.Rung0.CoherenceContrastKL.logPartition_hasDerivAt_via_hellmannFeynman
++#print axioms Foundation.Rung0.CoherenceContrastKL.clampedMean_eq_gibbsMeanOf
++#print axioms Foundation.Rung0.CoherenceContrastKL.jointZ_eq_gibbsZ
++#print axioms Foundation.Rung0.CoherenceContrastKL.jointZ_eq_sum_clampedZ
++#print axioms Foundation.Rung0.CoherenceContrastKL.clampedZ_pos
++#print axioms Foundation.Rung0.CoherenceContrastKL.jointZ_pos
++#print axioms Foundation.Rung0.CoherenceContrastKL.log_modelMarginal
++#print axioms Foundation.Rung0.CoherenceContrastKL.logClampedZ_hasDerivAt
++#print axioms Foundation.Rung0.CoherenceContrastKL.logJointZ_hasDerivAt
++#print axioms Foundation.Rung0.CoherenceContrastKL.logMarginal_hasDerivAt
+ #print axioms Foundation.Rung0.CoherenceContrastKL.crossEntropy_hasDerivAt
+ #print axioms Foundation.Rung0.CoherenceContrastKL.crossEntropy_hasDerivAt_contrast
++#print axioms Foundation.Rung0.CoherenceContrastKL.klToMarginal_eq
+ #print axioms Foundation.Rung0.CoherenceContrastKL.klToMarginal_hasDerivAt
++#print axioms Foundation.Rung0.CoherenceContrastKL.klToMarginal_hasDerivAt_contrast
++#print axioms Foundation.Rung0.CoherenceContrastKL.relativeEntropy_modelMarginal_eq
+ #print axioms Foundation.Rung0.CoherenceContrastKL.relativeEntropy_modelMarginal_hasDerivAt
++#print axioms Foundation.Rung0.CoherenceContrastKL.gibbsEquilibrium_visibleFreeEnergy_probability
++#print axioms Foundation.Rung0.CoherenceContrastKL.thermodynamicNegentropy_visible_eq
+ #print axioms Foundation.Rung0.CoherenceContrastKL.excessFreeEnergy_hasDerivAt
+ #print axioms Foundation.Rung0.CoherenceContrastKL.bond_contrast_hasDerivAt
++#print axioms Foundation.Rung0.CoherenceContrastKL.kuramotoNegEnergy_update
+ #print axioms Foundation.Rung0.CoherenceContrastKL.kuramoto_bond_contrast_hasDerivAt
+ #print axioms Foundation.Rung0.CoherenceContrastKL.kuramotoGrid_bond_contrast_hasDerivAt
++#print axioms Foundation.Rung0.CoherenceContrastKL.contrast_mul_step_nonpos
++#print axioms Foundation.Rung0.CoherenceContrastKL.contrast_mul_step_neg
+ #print axioms Foundation.Rung0.CoherenceContrastKL.contrastStep_descent
+ #print axioms Foundation.Rung0.CoherenceContrastKL.bond_contrastStep_descent
+ #print axioms Foundation.Rung0.CoherenceContrastKL.contrastStep_strict_descent
++#print axioms Foundation.Rung0.CoherenceContrastKL.contrastStep_strict_descent_hasDerivAt
++#print axioms Foundation.Rung0.CoherenceContrastKL.contrast_mul_step_eq_zero_iff
+ #print axioms Foundation.Rung0.CoherenceContrastKL.contrastStep_decay_descent
++#print axioms Foundation.Rung0.CoherenceContrastKL.gibbsMeanOf_linComb
++#print axioms Foundation.Rung0.CoherenceContrastKL.coherenceContrast_linComb
++#print axioms Foundation.Rung0.CoherenceContrastKL.kuramotoNegEnergy_directional
+ #print axioms Foundation.Rung0.CoherenceContrastKL.regularizedKL_directional
+ #print axioms Foundation.Rung0.CoherenceContrastKL.kuramoto_contrastRule_descent
+ #print axioms Foundation.Rung0.CoherenceContrastKL.kuramoto_contrastRule_strict_descent
++#print axioms Foundation.Rung0.CoherenceContrastKL.kuramoto_contrastRule_strict_descent_hasDerivAt
++#print axioms Foundation.Rung0.CoherenceContrastKL.uniform_sum_eq_one

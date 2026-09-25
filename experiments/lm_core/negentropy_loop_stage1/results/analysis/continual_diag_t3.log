@@ -1,0 +1,41 @@
+[POST-HOC T3 diag] 27 jobs, 4 workers
+bayes held_full/train              -0.1531 [-0.2107, -0.0956]
+bayes held_block/train             +0.7199 [0.7039, 0.7359]
+bayes held_full/heldout            +0.8701 [0.8537, 0.8865]
+bayes held_block/heldout           +0.7199 [0.7039, 0.7359]
+bayes held_full/factorized         +0.7199 [0.7039, 0.7359]
+bayes held_block/factorized        +0.7199 [0.7039, 0.7359]
+bayes indist_full/train            +0.7839 [0.7207, 0.8471]
+bayes indist_block/train           +0.7718 [0.6932, 0.8504]
+bayes indist_full/heldout          -1.1933 [-1.2842, -1.1024]
+bayes indist_block/heldout         +0.7718 [0.6932, 0.8504]
+bayes indist_full/factorized       +0.7718 [0.6932, 0.8504]
+bayes indist_block/factorized      +0.7718 [0.6932, 0.8504]
+  129.6s H_native_clr       s0 err=None {'held_full': -0.5739, 'indist_full': -0.5119, 'held_block': -0.5745, 'indist_block': -0.5133} (128.3s)
+  153.8s A1_replica         s0 err=None {'held_full': 0.0469, 'indist_full': 0.3761, 'held_block': 0.3755, 'indist_block': 0.3718} (152.5s)
+  155.3s A1_replica         s2 err=None {'held_full': -0.0514, 'indist_full': 0.3011, 'held_block': 0.3066, 'indist_block': 0.2956} (154.0s)
+  156.9s A1_replica         s1 err=None {'held_full': 0.0038, 'indist_full': 0.3207, 'held_block': 0.3074, 'indist_block': 0.2992} (155.6s)
+  228.7s A1_onebody         s0 err=None {'held_full': 0.0139, 'indist_full': 0.1843, 'held_block': 0.173, 'indist_block': 0.1459} (73.4s)
+  228.7s A1_onebody         s1 err=None {'held_full': -0.0198, 'indist_full': 0.1794, 'held_block': 0.1654, 'indist_block': 0.1447} (71.8s)
+  241.9s H_native_clr       s1 err=None {'held_full': -2.1261, 'indist_full': -2.2124, 'held_block': -2.1177, 'indist_block': -2.218} (112.2s)
+  259.8s H_native_clr       s2 err=None {'held_full': -0.6249, 'indist_full': -0.5554, 'held_block': -0.6229, 'indist_block': -0.563} (106.0s)
+  292.4s A1_onebody         s2 err=None {'held_full': -0.0791, 'indist_full': 0.1864, 'held_block': 0.1636, 'indist_block': 0.1502} (63.7s)
+  303.8s C_gaussian_twin    s0 err=None {'held_full': 0.251, 'indist_full': 0.392, 'held_block': 0.3642, 'indist_block': 0.3767} (75.1s)
+  320.9s C_gaussian_twin    s1 err=None {'held_full': 0.2605, 'indist_full': 0.3952, 'held_block': 0.3668, 'indist_block': 0.3797} (79.0s)
+  339.8s C_gaussian_twin    s2 err=None {'held_full': 0.2677, 'indist_full': 0.4001, 'held_block': 0.3708, 'indist_block': 0.3866} (80.0s)
+  342.6s E_reservoir_pos    s0 err=None {'held_full': 0.4285, 'indist_full': 0.5574} (50.2s)
+  354.2s E_reservoir_pos    s1 err=None {'held_full': 0.4263, 'indist_full': 0.5573} (50.4s)
+  367.0s E_reservoir_pos    s2 err=None {'held_full': 0.4253, 'indist_full': 0.5554} (46.1s)
+  376.7s F_kv               s0 err=None {'held_full': 0.0111, 'indist_full': 0.728, 'held_block': 0.6969, 'indist_block': 0.7489} (9.7s)
+  381.3s E_reservoir_signed s1 err=None {'held_full': 0.4174, 'indist_full': 0.5948} (38.7s)
+  383.2s E_reservoir_signed s0 err=None {'held_full': 0.3773, 'indist_full': 0.5899} (43.4s)
+  388.2s F_kv_m456          s0 err=None {'held_full': 0.0989, 'indist_full': 0.6695, 'held_block': 0.6813, 'indist_block': 0.7139} (5.0s)
+  388.6s E_reservoir_signed s2 err=None {'held_full': 0.4393, 'indist_full': 0.5807} (34.4s)
+  390.6s F_kv               s1 err=None {'held_full': 0.0111, 'indist_full': 0.728, 'held_block': 0.6969, 'indist_block': 0.7489} (13.9s)
+  392.0s F_kv_m456          s1 err=None {'held_full': 0.0989, 'indist_full': 0.6695, 'held_block': 0.6813, 'indist_block': 0.7139} (3.8s)
+  392.5s D_backprop         s0 err=None {'held_full': 0.34, 'indist_full': 0.6415} (1.9s)
+  393.1s D_backprop         s1 err=None {'held_full': 0.3658, 'indist_full': 0.656} (1.1s)
+  393.2s F_kv               s2 err=None {'held_full': 0.0111, 'indist_full': 0.728, 'held_block': 0.6969, 'indist_block': 0.7489} (11.9s)
+  394.0s D_backprop         s2 err=None {'held_full': 0.2494, 'indist_full': 0.637} (1.4s)
+  394.4s F_kv_m456          s2 err=None {'held_full': 0.0989, 'indist_full': 0.6695, 'held_block': 0.6813, 'indist_block': 0.7139} (5.9s)
+wrote /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/results/analysis/continual_diag_t3.json /private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/results/analysis/continual_diag_t3_items.npz wall 395s

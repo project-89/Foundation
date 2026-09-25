@@ -1,0 +1,968 @@
+{
+ "meta": {
+  "task": "T2",
+  "task_seed": 0,
+  "n_stream": 3000,
+  "n_val": 300,
+  "n_test": 600,
+  "k": 4,
+  "seeds": 3,
+  "null_draws": 3,
+  "untrained_eval": true,
+  "selection_seed": 20260922,
+  "select_learner_seed": 1000,
+  "final_learner_seeds": [
+   0,
+   1,
+   2
+  ],
+  "workers": 3,
+  "quick": false,
+  "tied": {},
+  "kv_capacity_override": 456,
+  "target_idx": [
+   4,
+   5
+  ],
+  "tasks_in_invocation": "T1,T2,T3",
+  "wall_s_invocation": 11.878910041879863,
+  "python": "3.11.2",
+  "numpy": "2.3.5",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "cpu_count": 10,
+  "loadavg_end": [
+   25.3056640625,
+   39.248046875,
+   74.828125
+  ],
+  "argv": [
+   "run_stage1.py",
+   "--task",
+   "T1,T2,T3",
+   "--arms",
+   "F_kv",
+   "--kv-capacity",
+   "456",
+   "--k",
+   "4",
+   "--seeds",
+   "3",
+   "--stream-len",
+   "3000",
+   "--workers",
+   "3",
+   "--out-dir",
+   "results/stage1_kv_matched"
+  ]
+ },
+ "definitions": {
+  "info_bits": "metrics.predictive_info_bits: mean over items and target coords of log2 p(bin_true) - log2 prior(bin_true), every probability floored at 1e-4 and renormalised; prior = Laplace-smoothed empirical marginal of the target coords over the TRAIN stream (T2: over that world's own training segment).",
+  "test_bits sd": "sample sd (ddof 1) over final learner seeds; item-level SE per seed is in per_seed.",
+  "circ_err": "metrics.circular_error: mean |wrap(circular mean of predictive over bin centres - truth)|, rad.",
+  "I_nats_per_coord": "ln2 * test info_bits (nats per target coordinate, relative to the prior).",
+  "dS_med_per_sample": "ledger dS_med (= Q_bath / T, k_B = 1, heat into the bath summed over ALL chains of the apparatus during observe()) divided by n_stream = len(train_stream).",
+  "efficiency": "I_nats_per_coord / dS_med_per_sample = n_stream * I_nats / dS_med; units: nats per target coord per (k_B per training sample). null for arms without a ledger or dS <= 0. NOT the Goldt-Seifert eta (not bounded by 1; Delta S_sys not measured).",
+  "efficiency_gain": "ln2 * (test bits - untrained test bits) / dS_med_per_sample; untrained = the arm's own state before any observe(), same test set and predict rng.",
+  "efficiency_per_chain": "I_nats_per_coord / (dS_med_per_sample / n_chains).",
+  "selection": "k candidates drawn without replacement from hp_space with one fixed selection seed for every arm; trained with learner seed SELECT_LEARNER_SEED; selected by val bits (T2: mean over the 4 eval points; T3: in-distribution val). Tied arms use A1_replica's winner.",
+  "nulls": "spectrum_null_params / timeconstant_null_params applied to the trained A1_replica params of each final seed, scored with the same predict rng as the trained model; trained_minus_null is the paired difference over test items."
+ },
+ "bayes": {
+  "eval_points_test": {
+   "A_after_A": {
+    "bits": 0.6879872308017039,
+    "se": 0.025019119474207433,
+    "per_coord": [
+     0.35133693467368504,
+     1.0246375269297225
+    ],
+    "n_items": 600
+   },
+   "A_after_B": {
+    "bits": 0.6879872308017039,
+    "se": 0.025019119474207433,
+    "per_coord": [
+     0.35133693467368504,
+     1.0246375269297225
+    ],
+    "n_items": 600
+   },
+   "B_after_B": {
+    "bits": 0.7266258297465644,
+    "se": 0.029572934801696465,
+    "per_coord": [
+     0.7483296533512814,
+     0.704922006141846
+    ],
+    "n_items": 600
+   },
+   "Aprime_after_Aprime": {
+    "bits": 0.8443682871723559,
+    "se": 0.03252743823504047,
+    "per_coord": [
+     0.8255782540537259,
+     0.8631583202909862
+    ],
+    "n_items": 600
+   }
+  },
+  "eval_points_val": {
+   "A_after_A": {
+    "bits": 0.5753429342846029,
+    "se": 0.04256902505701508,
+    "per_coord": [
+     0.2950242853062911,
+     0.8556615832629145
+    ],
+    "n_items": 300
+   },
+   "A_after_B": {
+    "bits": 0.5753429342846029,
+    "se": 0.04256902505701508,
+    "per_coord": [
+     0.2950242853062911,
+     0.8556615832629145
+    ],
+    "n_items": 300
+   },
+   "B_after_B": {
+    "bits": 0.7570565492480857,
+    "se": 0.0467036020929589,
+    "per_coord": [
+     0.8854170861953209,
+     0.6286960123008499
+    ],
+    "n_items": 300
+   },
+   "Aprime_after_Aprime": {
+    "bits": 0.8542781936487827,
+    "se": 0.03968187262144594,
+    "per_coord": [
+     0.8173624919740168,
+     0.8911938953235475
+    ],
+    "n_items": 300
+   }
+  },
+  "test": {
+   "bits": 0.8443682871723559,
+   "se": 0.03252743823504047,
+   "per_coord": [
+    0.8255782540537259,
+    0.8631583202909862
+   ],
+   "n_items": 600
+  }
+ },
+ "arms": {
+  "F_kv": {
+   "selection": {
+    "mode": "symmetric",
+    "k": 4,
+    "hp_space_size": 12,
+    "k_capped": false,
+    "candidates": [
+     {
+      "cand_idx": 2,
+      "hp": {
+       "cue_noise_kappa": null,
+       "eviction": "reservoir",
+       "auto_decay": 1.0
+      },
+      "val_score": 0.42925166326484965,
+      "val": {
+       "A_after_A": {
+        "bits": 0.5073923992975559,
+        "se": 0.03322647016121455,
+        "circ_err": 0.46513796002413926,
+        "per_coord": [
+         0.21645254153624327,
+         0.7983322570588689
+        ],
+        "after_n": 1000,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": 0.2535890548017252,
+        "se": 0.039941220001831916,
+        "circ_err": 0.5792821132733896,
+        "per_coord": [
+         0.008625167449781288,
+         0.4985529421536692
+        ],
+        "after_n": 2000,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": 0.5137294682524417,
+        "se": 0.04299727417072496,
+        "circ_err": 0.6064996392109666,
+        "per_coord": [
+         0.6481381935277798,
+         0.3793207429771034
+        ],
+        "after_n": 2000,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": 0.4422957307076757,
+        "se": 0.04569712743251905,
+        "circ_err": 0.7427549080541608,
+        "per_coord": [
+         0.40899790395321955,
+         0.47559355746213183
+        ],
+        "after_n": 3000,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 1.674295875011012,
+      "train_s": 1.6536195410881191,
+      "predict_s": 0.013112167362123728,
+      "cpu_s": 1.557221,
+      "n_params": 2736,
+      "thermo": null
+     },
+     {
+      "cand_idx": 4,
+      "hp": {
+       "cue_noise_kappa": null,
+       "eviction": "fifo",
+       "auto_decay": 0.998
+      },
+      "val_score": 0.02618433293644723,
+      "val": {
+       "A_after_A": {
+        "bits": 0.5147299746328745,
+        "se": 0.03425226959229866,
+        "circ_err": 0.4683912870683705,
+        "per_coord": [
+         0.21000260021928768,
+         0.8194573490464621
+        ],
+        "after_n": 1000,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": -1.8169209371321684,
+        "se": 0.09558614099998693,
+        "circ_err": 1.5444990370648293,
+        "per_coord": [
+         -1.9477572201615858,
+         -1.6860846541027537
+        ],
+        "after_n": 2000,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": 0.6700509742908288,
+        "se": 0.04003325365257431,
+        "circ_err": 0.5544695181658068,
+        "per_coord": [
+         0.7917227888913909,
+         0.548379159690267
+        ],
+        "after_n": 2000,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": 0.7368773199542541,
+        "se": 0.03522897992805317,
+        "circ_err": 0.5726598032233664,
+        "per_coord": [
+         0.7022860799010938,
+         0.771468560007415
+        ],
+        "after_n": 3000,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 1.6304217909928411,
+      "train_s": 1.6087301669176668,
+      "predict_s": 0.01218304201029241,
+      "cpu_s": 1.5231459999999999,
+      "n_params": 2736,
+      "thermo": null
+     },
+     {
+      "cand_idx": 8,
+      "hp": {
+       "cue_noise_kappa": 8.0,
+       "eviction": "reservoir",
+       "auto_decay": 1.0
+      },
+      "val_score": 0.43206419467363955,
+      "val": {
+       "A_after_A": {
+        "bits": 0.5073923992975559,
+        "se": 0.03322647016121455,
+        "circ_err": 0.46513796002413926,
+        "per_coord": [
+         0.21645254153624327,
+         0.7983322570588689
+        ],
+        "after_n": 1000,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": 0.2535890548017252,
+        "se": 0.039941220001831916,
+        "circ_err": 0.5792821132733896,
+        "per_coord": [
+         0.008625167449781288,
+         0.4985529421536692
+        ],
+        "after_n": 2000,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": 0.5137294682524417,
+        "se": 0.04299727417072496,
+        "circ_err": 0.6064996392109666,
+        "per_coord": [
+         0.6481381935277798,
+         0.3793207429771034
+        ],
+        "after_n": 2000,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": 0.45354585634283545,
+        "se": 0.04515374948838999,
+        "circ_err": 0.7555015281387202,
+        "per_coord": [
+         0.41463657106024765,
+         0.4924551416254235
+        ],
+        "after_n": 3000,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 1.6948392081540078,
+      "train_s": 1.6697462918236852,
+      "predict_s": 0.013900041114538908,
+      "cpu_s": 1.563726,
+      "n_params": 2736,
+      "thermo": null
+     },
+     {
+      "cand_idx": 9,
+      "hp": {
+       "cue_noise_kappa": 8.0,
+       "eviction": "fifo",
+       "auto_decay": 0.99
+      },
+      "val_score": -0.021645176892868767,
+      "val": {
+       "A_after_A": {
+        "bits": 0.5147299746328745,
+        "se": 0.03425226959229866,
+        "circ_err": 0.4683912870683705,
+        "per_coord": [
+         0.21000260021928768,
+         0.8194573490464621
+        ],
+        "after_n": 1000,
+        "world": "A"
+       },
+       "A_after_B": {
+        "bits": -2.0265441810422287,
+        "se": 0.10908882098091337,
+        "circ_err": 1.5326369684628336,
+        "per_coord": [
+         -2.1693333086050623,
+         -1.883755053479393
+        ],
+        "after_n": 2000,
+        "world": "A"
+       },
+       "B_after_B": {
+        "bits": 0.6825081339538966,
+        "se": 0.03975877620536859,
+        "circ_err": 0.555738248478531,
+        "per_coord": [
+         0.8096668956408167,
+         0.5553493722669771
+        ],
+        "after_n": 2000,
+        "world": "B"
+       },
+       "Aprime_after_Aprime": {
+        "bits": 0.7427253648839826,
+        "se": 0.03479978152566018,
+        "circ_err": 0.5722175735631554,
+        "per_coord": [
+         0.708024327096193,
+         0.7774264026717719
+        ],
+        "after_n": 3000,
+        "world": "Aprime"
+       }
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 2.077251084148884,
+      "train_s": 2.0544512500055134,
+      "predict_s": 0.01960820914246142,
+      "cpu_s": 1.5586349999999998,
+      "n_params": 2736,
+      "thermo": null
+     }
+    ],
+    "selected_cand_idx": 8,
+    "selected_hp": {
+     "cue_noise_kappa": 8.0,
+     "eviction": "reservoir",
+     "auto_decay": 1.0
+    },
+    "selected_val_score": 0.43206419467363955,
+    "selection_job_s_total": 7.076807958306745
+   },
+   "per_seed": [
+    {
+     "kind": "final",
+     "arm": "F_kv",
+     "cand_idx": null,
+     "seed": 0,
+     "hp": {
+      "cue_noise_kappa": 8.0,
+      "eviction": "reservoir",
+      "auto_decay": 1.0
+     },
+     "error": null,
+     "pid": 28174,
+     "cfg_full": {
+      "capacity": 456,
+      "eviction": "reservoir",
+      "store_dtype": "uint8",
+      "bandwidth": "auto",
+      "kappa_obs": 2.0,
+      "k": null,
+      "kappa_tgt": 8.0,
+      "alpha": 1.0,
+      "kappa_obs_grid": [
+       0.5,
+       1.0,
+       1.5,
+       2.0,
+       3.0,
+       4.0,
+       6.0
+      ],
+      "k_grid": [
+       null,
+       256,
+       64,
+       16
+      ],
+      "kappa_tgt_grid": [
+       2.0,
+       4.0,
+       8.0,
+       16.0,
+       null
+      ],
+      "alpha_grid": [
+       0.25,
+       1.0,
+       4.0
+      ],
+      "auto_decay": 1.0,
+      "auto_min_stored": 20,
+      "cue_noise_kappa": 8.0,
+      "n_bins": 16,
+      "target_idx": [
+       4,
+       5
+      ],
+      "mask_mode": null,
+      "n_mask": null,
+      "p_task": 0.5
+     },
+     "n_params": 2736,
+     "memory_bytes": 6096,
+     "untrained_test": {
+      "bits": -0.42752882027472283,
+      "se": 0.025505564343317026,
+      "circ_err": 1.6148944572571264
+     },
+     "eval_points": {
+      "A_after_A": {
+       "bits": 0.5758742369284476,
+       "se": 0.020109035170819994,
+       "circ_err": 0.4450083280528882,
+       "per_coord": [
+        0.2551287889995407,
+        0.8966196848573549
+       ],
+       "after_n": 1000,
+       "world": "A"
+      },
+      "A_after_B": {
+       "bits": 0.3533239555607607,
+       "se": 0.025454916064554068,
+       "circ_err": 0.5377691610259224,
+       "per_coord": [
+        0.0433471114347226,
+        0.6633007996867996
+       ],
+       "after_n": 2000,
+       "world": "A"
+      },
+      "B_after_B": {
+       "bits": 0.4642999625225154,
+       "se": 0.02536706649752892,
+       "circ_err": 0.5893495532524846,
+       "per_coord": [
+        0.564885345966233,
+        0.36371457907879834
+       ],
+       "after_n": 2000,
+       "world": "B"
+      },
+      "Aprime_after_Aprime": {
+       "bits": 0.530448003110389,
+       "se": 0.029938174273300578,
+       "circ_err": 0.6653958733920047,
+       "per_coord": [
+        0.5248151705484847,
+        0.5360808356722929
+       ],
+       "after_n": 3000,
+       "world": "Aprime"
+      }
+     },
+     "test": {
+      "bits": 0.530448003110389,
+      "se": 0.029938174273300578,
+      "circ_err": 0.6653958733920047,
+      "per_coord": [
+       0.5248151705484847,
+       0.5360808356722929
+      ]
+     },
+     "thermo": null,
+     "thermo_full": null,
+     "efficiency": {
+      "I_nats_per_coord": 0.36767853778961923,
+      "dS_med_per_sample": null,
+      "dS_med_per_chain_sample": null,
+      "efficiency": null,
+      "efficiency_gain": null,
+      "efficiency_per_chain": null
+     },
+     "n_stream": 3000,
+     "train_s": 1.5465894581284374,
+     "predict_s": 0.02332025021314621,
+     "train_s_per_sample": 0.0005155298193761458,
+     "wall_s": 1.5733426657970995,
+     "cpu_s": 1.4916290000000005
+    },
+    {
+     "kind": "final",
+     "arm": "F_kv",
+     "cand_idx": null,
+     "seed": 1,
+     "hp": {
+      "cue_noise_kappa": 8.0,
+      "eviction": "reservoir",
+      "auto_decay": 1.0
+     },
+     "error": null,
+     "pid": 28170,
+     "cfg_full": {
+      "capacity": 456,
+      "eviction": "reservoir",
+      "store_dtype": "uint8",
+      "bandwidth": "auto",
+      "kappa_obs": 2.0,
+      "k": null,
+      "kappa_tgt": 8.0,
+      "alpha": 1.0,
+      "kappa_obs_grid": [
+       0.5,
+       1.0,
+       1.5,
+       2.0,
+       3.0,
+       4.0,
+       6.0
+      ],
+      "k_grid": [
+       null,
+       256,
+       64,
+       16
+      ],
+      "kappa_tgt_grid": [
+       2.0,
+       4.0,
+       8.0,
+       16.0,
+       null
+      ],
+      "alpha_grid": [
+       0.25,
+       1.0,
+       4.0
+      ],
+      "auto_decay": 1.0,
+      "auto_min_stored": 20,
+      "cue_noise_kappa": 8.0,
+      "n_bins": 16,
+      "target_idx": [
+       4,
+       5
+      ],
+      "mask_mode": null,
+      "n_mask": null,
+      "p_task": 0.5
+     },
+     "n_params": 2736,
+     "memory_bytes": 6096,
+     "untrained_test": {
+      "bits": -0.42752882027472283,
+      "se": 0.025505564343317026,
+      "circ_err": 1.6148944572571264
+     },
+     "eval_points": {
+      "A_after_A": {
+       "bits": 0.5999309232388127,
+       "se": 0.021657577827951732,
+       "circ_err": 0.44474076238537785,
+       "per_coord": [
+        0.27940159806509757,
+        0.9204602484125276
+       ],
+       "after_n": 1000,
+       "world": "A"
+      },
+      "A_after_B": {
+       "bits": 0.3875450576704239,
+       "se": 0.028236748004437658,
+       "circ_err": 0.5396185340838939,
+       "per_coord": [
+        0.11617915619560878,
+        0.6589109591452389
+       ],
+       "after_n": 2000,
+       "world": "A"
+      },
+      "B_after_B": {
+       "bits": 0.4449494611371053,
+       "se": 0.026921871913229208,
+       "circ_err": 0.6032969013902981,
+       "per_coord": [
+        0.4908913655551379,
+        0.39900755671907284
+       ],
+       "after_n": 2000,
+       "world": "B"
+      },
+      "Aprime_after_Aprime": {
+       "bits": 0.48571315651031927,
+       "se": 0.03246302971471876,
+       "circ_err": 0.6907739592121233,
+       "per_coord": [
+        0.4538381094683863,
+        0.5175882035522515
+       ],
+       "after_n": 3000,
+       "world": "Aprime"
+      }
+     },
+     "test": {
+      "bits": 0.48571315651031927,
+      "se": 0.03246302971471876,
+      "circ_err": 0.6907739592121233,
+      "per_coord": [
+       0.4538381094683863,
+       0.5175882035522515
+      ]
+     },
+     "thermo": null,
+     "thermo_full": null,
+     "efficiency": {
+      "I_nats_per_coord": 0.3366707049959992,
+      "dS_med_per_sample": null,
+      "dS_med_per_chain_sample": null,
+      "efficiency": null,
+      "efficiency_gain": null,
+      "efficiency_per_chain": null
+     },
+     "n_stream": 3000,
+     "train_s": 1.5543783332686871,
+     "predict_s": 0.02668341714888811,
+     "train_s_per_sample": 0.0005181261110895624,
+     "wall_s": 1.5843116249889135,
+     "cpu_s": 1.5438830000000001
+    },
+    {
+     "kind": "final",
+     "arm": "F_kv",
+     "cand_idx": null,
+     "seed": 2,
+     "hp": {
+      "cue_noise_kappa": 8.0,
+      "eviction": "reservoir",
+      "auto_decay": 1.0
+     },
+     "error": null,
+     "pid": 28175,
+     "cfg_full": {
+      "capacity": 456,
+      "eviction": "reservoir",
+      "store_dtype": "uint8",
+      "bandwidth": "auto",
+      "kappa_obs": 2.0,
+      "k": null,
+      "kappa_tgt": 8.0,
+      "alpha": 1.0,
+      "kappa_obs_grid": [
+       0.5,
+       1.0,
+       1.5,
+       2.0,
+       3.0,
+       4.0,
+       6.0
+      ],
+      "k_grid": [
+       null,
+       256,
+       64,
+       16
+      ],
+      "kappa_tgt_grid": [
+       2.0,
+       4.0,
+       8.0,
+       16.0,
+       null
+      ],
+      "alpha_grid": [
+       0.25,
+       1.0,
+       4.0
+      ],
+      "auto_decay": 1.0,
+      "auto_min_stored": 20,
+      "cue_noise_kappa": 8.0,
+      "n_bins": 16,
+      "target_idx": [
+       4,
+       5
+      ],
+      "mask_mode": null,
+      "n_mask": null,
+      "p_task": 0.5
+     },
+     "n_params": 2736,
+     "memory_bytes": 6096,
+     "untrained_test": {
+      "bits": -0.42752882027472283,
+      "se": 0.025505564343317026,
+      "circ_err": 1.6148944572571264
+     },
+     "eval_points": {
+      "A_after_A": {
+       "bits": 0.5988452403825936,
+       "se": 0.020943561289680796,
+       "circ_err": 0.4421972296408103,
+       "per_coord": [
+        0.2833797447813047,
+        0.9143107359838824
+       ],
+       "after_n": 1000,
+       "world": "A"
+      },
+      "A_after_B": {
+       "bits": 0.3768330095698645,
+       "se": 0.024166316164607377,
+       "circ_err": 0.5322612797382791,
+       "per_coord": [
+        0.08251936738598245,
+        0.6711466517537462
+       ],
+       "after_n": 2000,
+       "world": "A"
+      },
+      "B_after_B": {
+       "bits": 0.44081261531965377,
+       "se": 0.026410405154602135,
+       "circ_err": 0.6034053032931374,
+       "per_coord": [
+        0.5202693185665904,
+        0.36135591207271733
+       ],
+       "after_n": 2000,
+       "world": "B"
+      },
+      "Aprime_after_Aprime": {
+       "bits": 0.43794527076854667,
+       "se": 0.03410614895498284,
+       "circ_err": 0.7609561808602106,
+       "per_coord": [
+        0.41163385975249656,
+        0.46425668178459667
+       ],
+       "after_n": 3000,
+       "world": "Aprime"
+      }
+     },
+     "test": {
+      "bits": 0.43794527076854667,
+      "se": 0.03410614895498284,
+      "circ_err": 0.7609561808602106,
+      "per_coord": [
+       0.41163385975249656,
+       0.46425668178459667
+      ]
+     },
+     "thermo": null,
+     "thermo_full": null,
+     "efficiency": {
+      "I_nats_per_coord": 0.30356052967277997,
+      "dS_med_per_sample": null,
+      "dS_med_per_chain_sample": null,
+      "efficiency": null,
+      "efficiency_gain": null,
+      "efficiency_per_chain": null
+     },
+     "n_stream": 3000,
+     "train_s": 1.5378463328815997,
+     "predict_s": 0.027294206898659468,
+     "train_s_per_sample": 0.0005126154442938666,
+     "wall_s": 1.5681949171703309,
+     "cpu_s": 1.4900019999999996
+    }
+   ],
+   "summary": {
+    "n_ok": 3,
+    "n_failed": 0,
+    "test_bits": {
+     "mean": 0.484702143463085,
+     "sd": 0.04625965286524412,
+     "n": 3
+    },
+    "test_bits_item_se_mean": 0.03216911764766739,
+    "circ_err": {
+     "mean": 0.7057086711547794,
+     "sd": 0.04949977077181368,
+     "n": 3
+    },
+    "untrained_test_bits": {
+     "mean": -0.4275288202747228,
+     "sd": 6.798699777552591e-17,
+     "n": 3
+    },
+    "bayes_ceiling_test_bits": 0.8443682871723559,
+    "runtime_wall_s": {
+     "mean": 1.5752830693187814,
+     "sd": 0.008231703474834795,
+     "n": 3
+    },
+    "train_s": {
+     "mean": 1.5462713747595747,
+     "sd": 0.008270588973696208,
+     "n": 3
+    },
+    "predict_s": {
+     "mean": 0.02576595808689793,
+     "sd": 0.002139948897147969,
+     "n": 3
+    },
+    "n_params": {
+     "mean": 2736.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "memory_bytes": {
+     "mean": 6096.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "gap_to_bayes_bits": 0.3596661437092709,
+    "thermo": null,
+    "efficiency": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_gain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_per_chain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "dS_med_per_sample": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "eval_points": {
+     "A_after_A": {
+      "mean": 0.591550133516618,
+      "sd": 0.013586573416366973,
+      "n": 3
+     },
+     "A_after_B": {
+      "mean": 0.372567340933683,
+      "sd": 0.017504796602225228,
+      "n": 3
+     },
+     "B_after_B": {
+      "mean": 0.4500206796597581,
+      "sd": 0.012538014700713812,
+      "n": 3
+     },
+     "Aprime_after_Aprime": {
+      "mean": 0.484702143463085,
+      "sd": 0.04625965286524412,
+      "n": 3
+     }
+    },
+    "final_job_s_total": 4.725849207956344,
+    "all_job_s_total": 11.802657166263089
+   }
+  }
+ },
+ "checks": {},
+ "log": [
+  "[    0.2s] tasks ['T1', 'T2', 'T3'] seed 0: n_stream 3000, k 4, seeds 3, workers 3, arms ['F_kv'], tied {}",
+  "[    2.1s] T2 select F_kv                 cand   4 val +0.0262 (1.6s)",
+  "[    2.1s] T2 select F_kv                 cand   8 val +0.4321 (1.7s)",
+  "[    2.1s] T2 select F_kv                 cand   2 val +0.4293 (1.7s)",
+  "[    4.0s] T1 select F_kv                 cand   4 val +0.5278 (1.9s)",
+  "[    4.1s] T1 select F_kv                 cand   8 val +0.4847 (2.0s)",
+  "[    4.2s] T2 select F_kv                 cand   9 val -0.0216 (2.1s)",
+  "[    4.2s] T2 selected F_kv: cand 8 hp {'cue_noise_kappa': 8.0, 'eviction': 'reservoir', 'auto_decay': 1.0} val +0.4321",
+  "[    5.6s] T1 select F_kv                 cand   2 val +0.4847 (1.6s)",
+  "[    5.6s] T1 select F_kv                 cand   9 val +0.5278 (1.5s)",
+  "[    5.6s] T1 selected F_kv: cand 4 hp {'cue_noise_kappa': None, 'eviction': 'fifo', 'auto_decay': 0.998} val +0.5278",
+  "[    5.8s] T2 final  F_kv                 seed 0 test +0.5304 (1.6s)",
+  "[    7.2s] T2 final  F_kv                 seed 1 test +0.4857 (1.6s)",
+  "[    7.2s] T2 final  F_kv                 seed 2 test +0.4379 (1.6s)",
+  "[    7.3s] T1 final  F_kv                 seed 0 test +0.6114 (1.5s)",
+  "[    8.7s] T1 final  F_kv                 seed 1 test +0.6114 (1.6s)",
+  "[    8.8s] T1 final  F_kv                 seed 2 test +0.6114 (1.6s)",
+  "[    8.8s] T3 select F_kv                 cand   8 val +0.6492 (1.5s)",
+  "[   10.3s] T3 select F_kv                 cand   4 val +0.6628 (1.5s)",
+  "[   10.3s] T3 select F_kv                 cand   2 val +0.6492 (1.5s)",
+  "[   10.3s] T3 select F_kv                 cand   9 val +0.6546 (1.5s)",
+  "[   10.3s] T3 selected F_kv: cand 4 hp {'cue_noise_kappa': None, 'eviction': 'fifo', 'auto_decay': 0.998} val +0.6628",
+  "[   11.8s] T3 final  F_kv                 seed 1 test +0.0989 (1.5s)",
+  "[   11.8s] T3 final  F_kv                 seed 2 test +0.0989 (1.5s)",
+  "[   11.8s] T3 final  F_kv                 seed 0 test +0.0989 (1.5s)"
+ ]
+}

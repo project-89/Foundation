@@ -1,0 +1,738 @@
+{
+ "wall under bench load | k6 sequential": {
+  "per_task_wall_s": {
+   "T1": 1737.9762896606699,
+   "T2": 1784.4295330843888,
+   "T3": 1746.075619467767
+  },
+  "total_wall_s": 5268.481442212826,
+  "cpu_s_by_arm": {
+   "A1_onebody": 738.2764998860657,
+   "A1_replica": 2138.289584572194,
+   "B_precise": 20434.25166258216,
+   "C_gaussian_twin": 685.967170111835,
+   "D_backprop": 19.071126750670373,
+   "E_reservoir_pos": 1358.017965360079,
+   "E_reservoir_signed": 1315.448522883933,
+   "F_kv": 101.3776302128099,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 774.8413193514571,
+   "I_frozen": 1573.5389068974182,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 30536.46520617907
+ },
+ "wall under bench load | k6 sequential B-tied": {
+  "per_task_wall_s": {
+   "T1": 975.36275793612,
+   "T2": 1000.774384486489,
+   "T3": 978.8151976857334
+  },
+  "total_wall_s": 2954.9523401083425,
+  "cpu_s_by_arm": {
+   "A1_onebody": 738.2764998860657,
+   "A1_replica": 2138.289584572194,
+   "B_precise": 7910.163354014978,
+   "C_gaussian_twin": 685.967170111835,
+   "D_backprop": 19.071126750670373,
+   "E_reservoir_pos": 1358.017965360079,
+   "E_reservoir_signed": 1315.448522883933,
+   "F_kv": 101.3776302128099,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 774.8413193514571,
+   "I_frozen": 1573.5389068974182,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 18012.376897611888
+ },
+ "wall under bench load | k6 packed": {
+  "per_task_wall_s": {
+   "packed": 3818.0431757555343
+  },
+  "total_wall_s": 3818.0431757555343,
+  "cpu_s_by_arm": {
+   "A1_onebody": 738.2764998860657,
+   "A1_replica": 2138.289584572194,
+   "B_precise": 20434.25166258216,
+   "C_gaussian_twin": 685.967170111835,
+   "D_backprop": 19.071126750670373,
+   "E_reservoir_pos": 1358.017965360079,
+   "E_reservoir_signed": 1315.448522883933,
+   "F_kv": 101.3776302128099,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 774.8413193514571,
+   "I_frozen": 1573.5389068974182,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 30536.46520617907
+ },
+ "wall under bench load | k6 packed B-tied": {
+  "per_task_wall_s": {
+   "packed": 2252.4600992163178
+  },
+  "total_wall_s": 2252.4600992163178,
+  "cpu_s_by_arm": {
+   "A1_onebody": 738.2764998860657,
+   "A1_replica": 2138.289584572194,
+   "B_precise": 7910.163354014978,
+   "C_gaussian_twin": 685.967170111835,
+   "D_backprop": 19.071126750670373,
+   "E_reservoir_pos": 1358.017965360079,
+   "E_reservoir_signed": 1315.448522883933,
+   "F_kv": 101.3776302128099,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 774.8413193514571,
+   "I_frozen": 1573.5389068974182,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 18012.376897611888
+ },
+ "wall under bench load | k4 sequential": {
+  "per_task_wall_s": {
+   "T1": 1731.345373922959,
+   "T2": 1762.4173316694796,
+   "T3": 1734.7978136725724
+  },
+  "total_wall_s": 5228.560519265011,
+  "cpu_s_by_arm": {
+   "A1_onebody": 611.6655938657932,
+   "A1_replica": 1931.1708373886067,
+   "B_precise": 16764.046909558587,
+   "C_gaussian_twin": 564.9457547930069,
+   "D_backprop": 14.850083814002573,
+   "E_reservoir_pos": 1233.4759048609994,
+   "E_reservoir_signed": 1198.4447877458297,
+   "F_kv": 78.87172327609734,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 639.9023696207441,
+   "I_frozen": 1396.426886882633,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 25831.185669376748
+ },
+ "wall under bench load | k4 sequential B-tied": {
+  "per_task_wall_s": {
+   "T1": 954.58188951388,
+   "T2": 1004.5427192649804,
+   "T3": 958.0343292634934
+  },
+  "total_wall_s": 2917.158938042354,
+  "cpu_s_by_arm": {
+   "A1_onebody": 611.6655938657932,
+   "A1_replica": 1931.1708373886067,
+   "B_precise": 7910.163354014978,
+   "C_gaussian_twin": 564.9457547930069,
+   "D_backprop": 14.850083814002573,
+   "E_reservoir_pos": 1233.4759048609994,
+   "E_reservoir_signed": 1198.4447877458297,
+   "F_kv": 78.87172327609734,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 639.9023696207441,
+   "I_frozen": 1396.426886882633,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 16977.30211383314
+ },
+ "wall under bench load | k4 packed": {
+  "per_task_wall_s": {
+   "packed": 3234.610706460895
+  },
+  "total_wall_s": 3234.610706460895,
+  "cpu_s_by_arm": {
+   "A1_onebody": 611.6655938657932,
+   "A1_replica": 1931.1708373886067,
+   "B_precise": 16764.046909558587,
+   "C_gaussian_twin": 564.9457547930069,
+   "D_backprop": 14.850083814002573,
+   "E_reservoir_pos": 1233.4759048609994,
+   "E_reservoir_signed": 1198.4447877458297,
+   "F_kv": 78.87172327609734,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 639.9023696207441,
+   "I_frozen": 1396.426886882633,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 25831.185669376748
+ },
+ "wall under bench load | k4 packed B-tied": {
+  "per_task_wall_s": {
+   "packed": 2135.2797798477113
+  },
+  "total_wall_s": 2135.2797798477113,
+  "cpu_s_by_arm": {
+   "A1_onebody": 611.6655938657932,
+   "A1_replica": 1931.1708373886067,
+   "B_precise": 7910.163354014978,
+   "C_gaussian_twin": 564.9457547930069,
+   "D_backprop": 14.850083814002573,
+   "E_reservoir_pos": 1233.4759048609994,
+   "E_reservoir_signed": 1198.4447877458297,
+   "F_kv": 78.87172327609734,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 639.9023696207441,
+   "I_frozen": 1396.426886882633,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 16977.30211383314
+ },
+ "wall under bench load | k3 sequential": {
+  "per_task_wall_s": {
+   "T1": 1731.345373922959,
+   "T2": 1762.4173316694796,
+   "T3": 1734.7978136725724
+  },
+  "total_wall_s": 5228.560519265011,
+  "cpu_s_by_arm": {
+   "A1_onebody": 536.4252116018906,
+   "A1_replica": 1810.3866766516585,
+   "B_precise": 14172.207508298568,
+   "C_gaussian_twin": 514.2700965357944,
+   "D_backprop": 12.739562345668674,
+   "E_reservoir_pos": 860.1970101487823,
+   "E_reservoir_signed": 826.0964980353601,
+   "F_kv": 67.61876980774106,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 570.7701896452345,
+   "I_frozen": 1307.8708768752404,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 22075.967217516387
+ },
+ "wall under bench load | k3 sequential B-tied": {
+  "per_task_wall_s": {
+   "T1": 919.0033411555924,
+   "T2": 949.2806329280138,
+   "T3": 922.4557809052058
+  },
+  "total_wall_s": 2790.739754988812,
+  "cpu_s_by_arm": {
+   "A1_onebody": 536.4252116018906,
+   "A1_replica": 1810.3866766516585,
+   "B_precise": 7910.163354014978,
+   "C_gaussian_twin": 514.2700965357944,
+   "D_backprop": 12.739562345668674,
+   "E_reservoir_pos": 860.1970101487823,
+   "E_reservoir_signed": 826.0964980353601,
+   "F_kv": 67.61876980774106,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 570.7701896452345,
+   "I_frozen": 1307.8708768752404,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 15813.923063232796
+ },
+ "wall under bench load | k3 packed": {
+  "per_task_wall_s": {
+   "packed": 2776.0684182336554
+  },
+  "total_wall_s": 2776.0684182336554,
+  "cpu_s_by_arm": {
+   "A1_onebody": 536.4252116018906,
+   "A1_replica": 1810.3866766516585,
+   "B_precise": 14172.207508298568,
+   "C_gaussian_twin": 514.2700965357944,
+   "D_backprop": 12.739562345668674,
+   "E_reservoir_pos": 860.1970101487823,
+   "E_reservoir_signed": 826.0964980353601,
+   "F_kv": 67.61876980774106,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 570.7701896452345,
+   "I_frozen": 1307.8708768752404,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 22075.967217516387
+ },
+ "wall under bench load | k3 packed B-tied": {
+  "per_task_wall_s": {
+   "packed": 1989.336919825757
+  },
+  "total_wall_s": 1989.336919825757,
+  "cpu_s_by_arm": {
+   "A1_onebody": 536.4252116018906,
+   "A1_replica": 1810.3866766516585,
+   "B_precise": 7910.163354014978,
+   "C_gaussian_twin": 514.2700965357944,
+   "D_backprop": 12.739562345668674,
+   "E_reservoir_pos": 860.1970101487823,
+   "E_reservoir_signed": 826.0964980353601,
+   "F_kv": 67.61876980774106,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 570.7701896452345,
+   "I_frozen": 1307.8708768752404,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 15813.923063232796
+ },
+ "wall under bench load | k2 sequential": {
+  "per_task_wall_s": {
+   "T1": 1731.345373922959,
+   "T2": 1762.4173316694796,
+   "T3": 1734.7978136725724
+  },
+  "total_wall_s": 5228.560519265011,
+  "cpu_s_by_arm": {
+   "A1_onebody": 485.0546878455207,
+   "A1_replica": 1724.0520902050193,
+   "B_precise": 13093.842156535015,
+   "C_gaussian_twin": 362.29124800348654,
+   "D_backprop": 10.629040877334774,
+   "E_reservoir_pos": 797.9259798992425,
+   "E_reservoir_signed": 767.5946304663084,
+   "F_kv": 56.36581633938477,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 504.9634198900312,
+   "I_frozen": 1180.693470869679,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 20380.79735850147
+ },
+ "wall under bench load | k2 sequential B-tied": {
+  "per_task_wall_s": {
+   "T1": 923.8026982625015,
+   "T2": 951.623497763183,
+   "T3": 928.7150364271365
+  },
+  "total_wall_s": 2804.141232452821,
+  "cpu_s_by_arm": {
+   "A1_onebody": 485.0546878455207,
+   "A1_replica": 1724.0520902050193,
+   "B_precise": 7910.163354014978,
+   "C_gaussian_twin": 362.29124800348654,
+   "D_backprop": 10.629040877334774,
+   "E_reservoir_pos": 797.9259798992425,
+   "E_reservoir_signed": 767.5946304663084,
+   "F_kv": 56.36581633938477,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 504.9634198900312,
+   "I_frozen": 1180.693470869679,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 15197.118555981433
+ },
+ "wall under bench load | k2 packed": {
+  "per_task_wall_s": {
+   "packed": 2602.1967205088586
+  },
+  "total_wall_s": 2602.1967205088586,
+  "cpu_s_by_arm": {
+   "A1_onebody": 485.0546878455207,
+   "A1_replica": 1724.0520902050193,
+   "B_precise": 13093.842156535015,
+   "C_gaussian_twin": 362.29124800348654,
+   "D_backprop": 10.629040877334774,
+   "E_reservoir_pos": 797.9259798992425,
+   "E_reservoir_signed": 767.5946304663084,
+   "F_kv": 56.36581633938477,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 504.9634198900312,
+   "I_frozen": 1180.693470869679,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 20380.79735850147
+ },
+ "wall under bench load | k2 packed B-tied": {
+  "per_task_wall_s": {
+   "packed": 1907.278828859562
+  },
+  "total_wall_s": 1907.278828859562,
+  "cpu_s_by_arm": {
+   "A1_onebody": 485.0546878455207,
+   "A1_replica": 1724.0520902050193,
+   "B_precise": 7910.163354014978,
+   "C_gaussian_twin": 362.29124800348654,
+   "D_backprop": 10.629040877334774,
+   "E_reservoir_pos": 797.9259798992425,
+   "E_reservoir_signed": 767.5946304663084,
+   "F_kv": 56.36581633938477,
+   "G_heat_matched": 983.0148942153901,
+   "H_native_clr": 504.9634198900312,
+   "I_frozen": 1180.693470869679,
+   "I_shuffled": 414.36992335505784
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 15197.118555981433
+ },
+ "CPU s (unloaded proxy) | k6 sequential": {
+  "per_task_wall_s": {
+   "T1": 947.2846739999993,
+   "T2": 973.3276979999993,
+   "T3": 949.8760379999993
+  },
+  "total_wall_s": 2870.488409999998,
+  "cpu_s_by_arm": {
+   "A1_onebody": 390.69374399999964,
+   "A1_replica": 1257.310908371986,
+   "B_precise": 11485.093703999994,
+   "C_gaussian_twin": 390.5722980000001,
+   "D_backprop": 12.576156000000385,
+   "E_reservoir_pos": 819.1213019999998,
+   "E_reservoir_signed": 831.0752399999998,
+   "F_kv": 77.10078599999954,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 538.328538,
+   "I_frozen": 908.693514,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 17507.94465037198
+ },
+ "CPU s (unloaded proxy) | k6 sequential B-tied": {
+  "per_task_wall_s": {
+   "T1": 531.1532639999996,
+   "T2": 561.4848399999996,
+   "T3": 533.7446279999996
+  },
+  "total_wall_s": 1626.3827319999987,
+  "cpu_s_by_arm": {
+   "A1_onebody": 390.69374399999964,
+   "A1_replica": 1257.310908371986,
+   "B_precise": 4285.201247999997,
+   "C_gaussian_twin": 390.5722980000001,
+   "D_backprop": 12.576156000000385,
+   "E_reservoir_pos": 819.1213019999998,
+   "E_reservoir_signed": 831.0752399999998,
+   "F_kv": 77.10078599999954,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 538.328538,
+   "I_frozen": 908.693514,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 10308.052194371981
+ },
+ "CPU s (unloaded proxy) | k6 packed": {
+  "per_task_wall_s": {
+   "packed": 2189.8317567493314
+  },
+  "total_wall_s": 2189.8317567493314,
+  "cpu_s_by_arm": {
+   "A1_onebody": 390.69374399999964,
+   "A1_replica": 1257.310908371986,
+   "B_precise": 11485.093703999994,
+   "C_gaussian_twin": 390.5722980000001,
+   "D_backprop": 12.576156000000385,
+   "E_reservoir_pos": 819.1213019999998,
+   "E_reservoir_signed": 831.0752399999998,
+   "F_kv": 77.10078599999954,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 538.328538,
+   "I_frozen": 908.693514,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 17507.94465037198
+ },
+ "CPU s (unloaded proxy) | k6 packed B-tied": {
+  "per_task_wall_s": {
+   "packed": 1290.2104693746644
+  },
+  "total_wall_s": 1290.2104693746644,
+  "cpu_s_by_arm": {
+   "A1_onebody": 390.69374399999964,
+   "A1_replica": 1257.310908371986,
+   "B_precise": 4285.201247999997,
+   "C_gaussian_twin": 390.5722980000001,
+   "D_backprop": 12.576156000000385,
+   "E_reservoir_pos": 819.1213019999998,
+   "E_reservoir_signed": 831.0752399999998,
+   "F_kv": 77.10078599999954,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 538.328538,
+   "I_frozen": 908.693514,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 10308.052194371981
+ },
+ "CPU s (unloaded proxy) | k4 sequential": {
+  "per_task_wall_s": {
+   "T1": 932.3998199999993,
+   "T2": 955.7220959999993,
+   "T3": 934.9911839999993
+  },
+  "total_wall_s": 2823.1130999999978,
+  "cpu_s_by_arm": {
+   "A1_onebody": 327.38990999999976,
+   "A1_replica": 1121.685072371986,
+   "B_precise": 9279.860159999991,
+   "C_gaussian_twin": 324.33060600000005,
+   "D_backprop": 9.798372000000324,
+   "E_reservoir_pos": 715.289538,
+   "E_reservoir_signed": 730.9088039999999,
+   "F_kv": 59.98246199999962,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 449.826282,
+   "I_frozen": 803.983686,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 14620.433352371976
+ },
+ "CPU s (unloaded proxy) | k4 sequential B-tied": {
+  "per_task_wall_s": {
+   "T1": 518.0443399999997,
+   "T2": 540.4267739999997,
+   "T3": 520.6357039999997
+  },
+  "total_wall_s": 1579.1068179999993,
+  "cpu_s_by_arm": {
+   "A1_onebody": 327.38990999999976,
+   "A1_replica": 1121.685072371986,
+   "B_precise": 4285.201247999997,
+   "C_gaussian_twin": 324.33060600000005,
+   "D_backprop": 9.798372000000324,
+   "E_reservoir_pos": 715.289538,
+   "E_reservoir_signed": 730.9088039999999,
+   "F_kv": 59.98246199999962,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 449.826282,
+   "I_frozen": 803.983686,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 9625.774440371983
+ },
+ "CPU s (unloaded proxy) | k4 packed": {
+  "per_task_wall_s": {
+   "packed": 1828.4715179999987
+  },
+  "total_wall_s": 1828.4715179999987,
+  "cpu_s_by_arm": {
+   "A1_onebody": 327.38990999999976,
+   "A1_replica": 1121.685072371986,
+   "B_precise": 9279.860159999991,
+   "C_gaussian_twin": 324.33060600000005,
+   "D_backprop": 9.798372000000324,
+   "E_reservoir_pos": 715.289538,
+   "E_reservoir_signed": 730.9088039999999,
+   "F_kv": 59.98246199999962,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 449.826282,
+   "I_frozen": 803.983686,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 14620.433352371976
+ },
+ "CPU s (unloaded proxy) | k4 packed B-tied": {
+  "per_task_wall_s": {
+   "packed": 1204.5354961239948
+  },
+  "total_wall_s": 1204.5354961239948,
+  "cpu_s_by_arm": {
+   "A1_onebody": 327.38990999999976,
+   "A1_replica": 1121.685072371986,
+   "B_precise": 4285.201247999997,
+   "C_gaussian_twin": 324.33060600000005,
+   "D_backprop": 9.798372000000324,
+   "E_reservoir_pos": 715.289538,
+   "E_reservoir_signed": 730.9088039999999,
+   "F_kv": 59.98246199999962,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 449.826282,
+   "I_frozen": 803.983686,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 9625.774440371983
+ },
+ "CPU s (unloaded proxy) | k3 sequential": {
+  "per_task_wall_s": {
+   "T1": 932.3998199999993,
+   "T2": 955.7220959999993,
+   "T3": 934.9911839999993
+  },
+  "total_wall_s": 2823.1130999999978,
+  "cpu_s_by_arm": {
+   "A1_onebody": 293.58249599999976,
+   "A1_replica": 1041.2199603719862,
+   "B_precise": 7885.147475999995,
+   "C_gaussian_twin": 289.16892,
+   "D_backprop": 8.409480000000293,
+   "E_reservoir_pos": 479.22082799999976,
+   "E_reservoir_signed": 497.01459599999987,
+   "F_kv": 51.42329999999967,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 397.50220799999994,
+   "I_frozen": 751.628772,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 12491.69649637198
+ },
+ "CPU s (unloaded proxy) | k3 sequential B-tied": {
+  "per_task_wall_s": {
+   "T1": 509.08573199999967,
+   "T2": 534.0158539999996,
+   "T3": 511.67709599999966
+  },
+  "total_wall_s": 1554.778681999999,
+  "cpu_s_by_arm": {
+   "A1_onebody": 293.58249599999976,
+   "A1_replica": 1041.2199603719862,
+   "B_precise": 4285.201247999997,
+   "C_gaussian_twin": 289.16892,
+   "D_backprop": 8.409480000000293,
+   "E_reservoir_pos": 479.22082799999976,
+   "E_reservoir_signed": 497.01459599999987,
+   "F_kv": 51.42329999999967,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 397.50220799999994,
+   "I_frozen": 751.628772,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 8891.750268371981
+ },
+ "CPU s (unloaded proxy) | k3 packed": {
+  "per_task_wall_s": {
+   "packed": 1563.203562749329
+  },
+  "total_wall_s": 1563.203562749329,
+  "cpu_s_by_arm": {
+   "A1_onebody": 293.58249599999976,
+   "A1_replica": 1041.2199603719862,
+   "B_precise": 7885.147475999995,
+   "C_gaussian_twin": 289.16892,
+   "D_backprop": 8.409480000000293,
+   "E_reservoir_pos": 479.22082799999976,
+   "E_reservoir_signed": 497.01459599999987,
+   "F_kv": 51.42329999999967,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 397.50220799999994,
+   "I_frozen": 751.628772,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 12491.69649637198
+ },
+ "CPU s (unloaded proxy) | k3 packed B-tied": {
+  "per_task_wall_s": {
+   "packed": 1115.5108013746644
+  },
+  "total_wall_s": 1115.5108013746644,
+  "cpu_s_by_arm": {
+   "A1_onebody": 293.58249599999976,
+   "A1_replica": 1041.2199603719862,
+   "B_precise": 4285.201247999997,
+   "C_gaussian_twin": 289.16892,
+   "D_backprop": 8.409480000000293,
+   "E_reservoir_pos": 479.22082799999976,
+   "E_reservoir_signed": 497.01459599999987,
+   "F_kv": 51.42329999999967,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 397.50220799999994,
+   "I_frozen": 751.628772,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 8891.750268371981
+ },
+ "CPU s (unloaded proxy) | k2 sequential": {
+  "per_task_wall_s": {
+   "T1": 932.3998199999993,
+   "T2": 955.7220959999993,
+   "T3": 934.9911839999993
+  },
+  "total_wall_s": 2823.1130999999978,
+  "cpu_s_by_arm": {
+   "A1_onebody": 264.08607599999976,
+   "A1_replica": 986.0592363719861,
+   "B_precise": 7074.626615999995,
+   "C_gaussian_twin": 258.08891400000005,
+   "D_backprop": 7.020588000000263,
+   "E_reservoir_pos": 427.30494599999986,
+   "E_reservoir_signed": 446.9313779999999,
+   "F_kv": 42.86413799999973,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 361.324026,
+   "I_frozen": 671.83674,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 11337.52111837198
+ },
+ "CPU s (unloaded proxy) | k2 sequential B-tied": {
+  "per_task_wall_s": {
+   "T1": 498.1213239999996,
+   "T2": 525.7951079999996,
+   "T3": 500.7126879999996
+  },
+  "total_wall_s": 1524.6291199999987,
+  "cpu_s_by_arm": {
+   "A1_onebody": 264.08607599999976,
+   "A1_replica": 986.0592363719861,
+   "B_precise": 4285.201247999997,
+   "C_gaussian_twin": 258.08891400000005,
+   "D_backprop": 7.020588000000263,
+   "E_reservoir_pos": 427.30494599999986,
+   "E_reservoir_signed": 446.9313779999999,
+   "F_kv": 42.86413799999973,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 361.324026,
+   "I_frozen": 671.83674,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 8548.095750371984
+ },
+ "CPU s (unloaded proxy) | k2 packed": {
+  "per_task_wall_s": {
+   "packed": 1419.6058213746644
+  },
+  "total_wall_s": 1419.6058213746644,
+  "cpu_s_by_arm": {
+   "A1_onebody": 264.08607599999976,
+   "A1_replica": 986.0592363719861,
+   "B_precise": 7074.626615999995,
+   "C_gaussian_twin": 258.08891400000005,
+   "D_backprop": 7.020588000000263,
+   "E_reservoir_pos": 427.30494599999986,
+   "E_reservoir_signed": 446.9313779999999,
+   "F_kv": 42.86413799999973,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 361.324026,
+   "I_frozen": 671.83674,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 11337.52111837198
+ },
+ "CPU s (unloaded proxy) | k2 packed B-tied": {
+  "per_task_wall_s": {
+   "packed": 1069.3681273746647
+  },
+  "total_wall_s": 1069.3681273746647,
+  "cpu_s_by_arm": {
+   "A1_onebody": 264.08607599999976,
+   "A1_replica": 986.0592363719861,
+   "B_precise": 4285.201247999997,
+   "C_gaussian_twin": 258.08891400000005,
+   "D_backprop": 7.020588000000263,
+   "E_reservoir_pos": 427.30494599999986,
+   "E_reservoir_signed": 446.9313779999999,
+   "F_kv": 42.86413799999973,
+   "G_heat_matched": 544.05363,
+   "H_native_clr": 361.324026,
+   "I_frozen": 671.83674,
+   "I_shuffled": 253.3248299999998
+  },
+  "critical_path_note": "list scheduling, longest ready job first; finals at max cand cost",
+  "cpu_s_total": 8548.095750371984
+ }
+}

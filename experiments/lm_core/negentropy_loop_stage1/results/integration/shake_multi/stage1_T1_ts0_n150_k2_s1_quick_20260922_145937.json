@@ -1,0 +1,1254 @@
+{
+ "meta": {
+  "task": "T1",
+  "task_seed": 0,
+  "n_stream": 150,
+  "n_val": 300,
+  "n_test": 600,
+  "k": 2,
+  "seeds": 1,
+  "null_draws": 1,
+  "untrained_eval": true,
+  "selection_seed": 20260922,
+  "select_learner_seed": 1000,
+  "final_learner_seeds": [
+   0
+  ],
+  "workers": 8,
+  "quick": true,
+  "tied": {
+   "G_heat_matched": "A1_replica"
+  },
+  "kv_capacity_override": null,
+  "target_idx": [
+   4,
+   5
+  ],
+  "tasks_in_invocation": "T1,T2,T3",
+  "wall_s_invocation": 78.58784399996512,
+  "python": "3.11.2",
+  "numpy": "2.3.5",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "cpu_count": 10,
+  "loadavg_end": [
+   29.9189453125,
+   53.48291015625,
+   46.43701171875
+  ],
+  "argv": [
+   "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/run_stage1.py",
+   "--task",
+   "T1,T2,T3",
+   "--quick",
+   "--stream-len",
+   "150",
+   "--arms",
+   "D_backprop,F_kv,G_heat_matched,A1_replica",
+   "--null-draws",
+   "1",
+   "--workers",
+   "8",
+   "--out-dir",
+   "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/negentropy_loop/results/integration/shake_multi"
+  ]
+ },
+ "definitions": {
+  "info_bits": "metrics.predictive_info_bits: mean over items and target coords of log2 p(bin_true) - log2 prior(bin_true), every probability floored at 1e-4 and renormalised; prior = Laplace-smoothed empirical marginal of the target coords over the TRAIN stream (T2: over that world's own training segment).",
+  "test_bits sd": "sample sd (ddof 1) over final learner seeds; item-level SE per seed is in per_seed.",
+  "circ_err": "metrics.circular_error: mean |wrap(circular mean of predictive over bin centres - truth)|, rad.",
+  "I_nats_per_coord": "ln2 * test info_bits (nats per target coordinate, relative to the prior).",
+  "dS_med_per_sample": "ledger dS_med (= Q_bath / T, k_B = 1, heat into the bath summed over ALL chains of the apparatus during observe()) divided by n_stream = len(train_stream).",
+  "efficiency": "I_nats_per_coord / dS_med_per_sample = n_stream * I_nats / dS_med; units: nats per target coord per (k_B per training sample). null for arms without a ledger or dS <= 0. NOT the Goldt-Seifert eta (not bounded by 1; Delta S_sys not measured).",
+  "efficiency_gain": "ln2 * (test bits - untrained test bits) / dS_med_per_sample; untrained = the arm's own state before any observe(), same test set and predict rng.",
+  "efficiency_per_chain": "I_nats_per_coord / (dS_med_per_sample / n_chains).",
+  "selection": "k candidates drawn without replacement from hp_space with one fixed selection seed for every arm; trained with learner seed SELECT_LEARNER_SEED; selected by val bits (T2: mean over the 4 eval points; T3: in-distribution val). Tied arms use A1_replica's winner.",
+  "nulls": "spectrum_null_params / timeconstant_null_params applied to the trained A1_replica params of each final seed, scored with the same predict rng as the trained model; trained_minus_null is the paired difference over test items."
+ },
+ "bayes": {
+  "test": {
+   "bits": 0.7320581152113872,
+   "se": 0.026702155820683547,
+   "per_coord": [
+    0.42527765229806364,
+    1.0388385781247111
+   ],
+   "n_items": 600
+  },
+  "val": {
+   "bits": 0.6281728069333683,
+   "se": 0.04246972145592648,
+   "per_coord": [
+    0.3766519022714533,
+    0.8796937115952831
+   ],
+   "n_items": 300
+  }
+ },
+ "arms": {
+  "D_backprop": {
+   "selection": {
+    "mode": "symmetric",
+    "k": 2,
+    "hp_space_size": 48,
+    "k_capped": false,
+    "candidates": [
+     {
+      "cand_idx": 23,
+      "hp": {
+       "hidden": [
+        12
+       ],
+       "lr": 0.03,
+       "wd": 0.0001,
+       "input_noise_kappa": 8.0
+      },
+      "val_score": -0.02389340562809061,
+      "val": {
+       "bits": -0.02389340562809061,
+       "se": 0.049337408159144454,
+       "circ_err": 0.5735509138990583,
+       "per_coord": [
+        -0.11886685325355795,
+        0.07108004199737677
+       ]
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 0.023203082848340273,
+      "train_s": 0.022076250053942204,
+      "predict_s": 0.0004527911078184843,
+      "cpu_s": 0.022132999999999958,
+      "n_params": 644,
+      "thermo": null
+     },
+     {
+      "cand_idx": 45,
+      "hp": {
+       "hidden": [
+        8,
+        8
+       ],
+       "lr": 0.03,
+       "wd": 0.0,
+       "input_noise_kappa": 8.0
+      },
+      "val_score": -0.04363034449288252,
+      "val": {
+       "bits": -0.04363034449288252,
+       "se": 0.04599920993537152,
+       "circ_err": 0.615494467808464,
+       "per_coord": [
+        -0.12454147051746967,
+        0.03728078153170475
+       ]
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 0.05559462495148182,
+      "train_s": 0.05437333392910659,
+      "predict_s": 0.0005342918448150158,
+      "cpu_s": 0.03154699999999999,
+      "n_params": 512,
+      "thermo": null
+     }
+    ],
+    "selected_cand_idx": 23,
+    "selected_hp": {
+     "hidden": [
+      12
+     ],
+     "lr": 0.03,
+     "wd": 0.0001,
+     "input_noise_kappa": 8.0
+    },
+    "selected_val_score": -0.02389340562809061,
+    "selection_job_s_total": 0.07879770779982209
+   },
+   "per_seed": [
+    {
+     "kind": "final",
+     "arm": "D_backprop",
+     "cand_idx": null,
+     "seed": 0,
+     "hp": {
+      "hidden": [
+       12
+      ],
+      "lr": 0.03,
+      "wd": 0.0001,
+      "input_noise_kappa": 8.0
+     },
+     "error": null,
+     "pid": 69859,
+     "cfg_full": {
+      "hidden": [
+       12
+      ],
+      "lr": 0.03,
+      "wd": 0.0001,
+      "b1": 0.9,
+      "b2": 0.999,
+      "input_noise_kappa": 8.0,
+      "n_masks_per_sample": 1,
+      "n_bins": 16,
+      "target_idx": [
+       4,
+       5
+      ],
+      "mask_mode": null,
+      "n_mask": null,
+      "p_task": 0.5
+     },
+     "n_params": 644,
+     "memory_bytes": 5152,
+     "optimizer_state_bytes": 10304,
+     "untrained_test": {
+      "bits": -1.0725563598108587,
+      "se": 0.036335888006313634,
+      "circ_err": 2.133201011787708
+     },
+     "test": {
+      "bits": 0.160989858742729,
+      "se": 0.040585209695566116,
+      "circ_err": 0.5507846738219293,
+      "per_coord": [
+       0.11842907075526002,
+       0.20355064673019788
+      ]
+     },
+     "thermo": null,
+     "thermo_full": null,
+     "efficiency": {
+      "I_nats_per_coord": 0.11158966668626646,
+      "dS_med_per_sample": null,
+      "dS_med_per_chain_sample": null,
+      "efficiency": null,
+      "efficiency_gain": null,
+      "efficiency_per_chain": null
+     },
+     "n_stream": 150,
+     "train_s": 0.035292624961584806,
+     "predict_s": 0.0017038329970091581,
+     "train_s_per_sample": 0.0002352841664105654,
+     "wall_s": 0.038948833011090755,
+     "cpu_s": 0.029262999999999928
+    }
+   ],
+   "summary": {
+    "n_ok": 1,
+    "n_failed": 0,
+    "test_bits": {
+     "mean": 0.160989858742729,
+     "sd": null,
+     "n": 1
+    },
+    "test_bits_item_se_mean": 0.040585209695566116,
+    "circ_err": {
+     "mean": 0.5507846738219293,
+     "sd": null,
+     "n": 1
+    },
+    "untrained_test_bits": {
+     "mean": -1.0725563598108587,
+     "sd": null,
+     "n": 1
+    },
+    "bayes_ceiling_test_bits": 0.7320581152113872,
+    "runtime_wall_s": {
+     "mean": 0.038948833011090755,
+     "sd": null,
+     "n": 1
+    },
+    "train_s": {
+     "mean": 0.035292624961584806,
+     "sd": null,
+     "n": 1
+    },
+    "predict_s": {
+     "mean": 0.0017038329970091581,
+     "sd": null,
+     "n": 1
+    },
+    "n_params": {
+     "mean": 644.0,
+     "sd": null,
+     "n": 1
+    },
+    "memory_bytes": {
+     "mean": 5152.0,
+     "sd": null,
+     "n": 1
+    },
+    "gap_to_bayes_bits": 0.5710682564686582,
+    "thermo": null,
+    "efficiency": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_gain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_per_chain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "dS_med_per_sample": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "final_job_s_total": 0.038948833011090755,
+    "all_job_s_total": 0.11774654081091285
+   }
+  },
+  "F_kv": {
+   "selection": {
+    "mode": "symmetric",
+    "k": 2,
+    "hp_space_size": 12,
+    "k_capped": false,
+    "candidates": [
+     {
+      "cand_idx": 4,
+      "hp": {
+       "cue_noise_kappa": null,
+       "eviction": "fifo",
+       "auto_decay": 0.998
+      },
+      "val_score": 0.43774885365032956,
+      "val": {
+       "bits": 0.43774885365032956,
+       "se": 0.032352226206141164,
+       "circ_err": 0.4743412389173623,
+       "per_coord": [
+        0.15401688349711773,
+        0.7214808238035415
+       ]
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 0.07956037507392466,
+      "train_s": 0.07684033317491412,
+      "predict_s": 0.0013469578698277473,
+      "cpu_s": 0.037316000000000016,
+      "n_params": 900,
+      "thermo": null
+     },
+     {
+      "cand_idx": 8,
+      "hp": {
+       "cue_noise_kappa": 8.0,
+       "eviction": "reservoir",
+       "auto_decay": 1.0
+      },
+      "val_score": 0.48548967756679784,
+      "val": {
+       "bits": 0.48548967756679784,
+       "se": 0.026084986376158113,
+       "circ_err": 0.48181092927204267,
+       "per_coord": [
+        0.24908126768837208,
+        0.721898087445224
+       ]
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 0.08686874993145466,
+      "train_s": 0.04766216687858105,
+      "predict_s": 0.0015781251713633537,
+      "cpu_s": 0.04134199999999999,
+      "n_params": 900,
+      "thermo": null
+     }
+    ],
+    "selected_cand_idx": 8,
+    "selected_hp": {
+     "cue_noise_kappa": 8.0,
+     "eviction": "reservoir",
+     "auto_decay": 1.0
+    },
+    "selected_val_score": 0.48548967756679784,
+    "selection_job_s_total": 0.16642912500537932
+   },
+   "per_seed": [
+    {
+     "kind": "final",
+     "arm": "F_kv",
+     "cand_idx": null,
+     "seed": 0,
+     "hp": {
+      "cue_noise_kappa": 8.0,
+      "eviction": "reservoir",
+      "auto_decay": 1.0
+     },
+     "error": null,
+     "pid": 69859,
+     "cfg_full": {
+      "capacity": 4096,
+      "eviction": "reservoir",
+      "store_dtype": "uint8",
+      "bandwidth": "auto",
+      "kappa_obs": 2.0,
+      "k": null,
+      "kappa_tgt": 8.0,
+      "alpha": 1.0,
+      "kappa_obs_grid": [
+       0.5,
+       1.0,
+       1.5,
+       2.0,
+       3.0,
+       4.0,
+       6.0
+      ],
+      "k_grid": [
+       null,
+       256,
+       64,
+       16
+      ],
+      "kappa_tgt_grid": [
+       2.0,
+       4.0,
+       8.0,
+       16.0,
+       null
+      ],
+      "alpha_grid": [
+       0.25,
+       1.0,
+       4.0
+      ],
+      "auto_decay": 1.0,
+      "auto_min_stored": 20,
+      "cue_noise_kappa": 8.0,
+      "n_bins": 16,
+      "target_idx": [
+       4,
+       5
+      ],
+      "mask_mode": null,
+      "n_mask": null,
+      "p_task": 0.5
+     },
+     "n_params": 900,
+     "memory_bytes": 4260,
+     "untrained_test": {
+      "bits": -0.6888829571705858,
+      "se": 0.026043327755188802,
+      "circ_err": 1.910653192720427
+     },
+     "test": {
+      "bits": 0.5501595694063964,
+      "se": 0.01964136858513728,
+      "circ_err": 0.4554851634127229,
+      "per_coord": [
+       0.2677991497757716,
+       0.8325199890370207
+      ]
+     },
+     "thermo": null,
+     "thermo_full": null,
+     "efficiency": {
+      "I_nats_per_coord": 0.3813415543921172,
+      "dS_med_per_sample": null,
+      "dS_med_per_chain_sample": null,
+      "efficiency": null,
+      "efficiency_gain": null,
+      "efficiency_per_chain": null
+     },
+     "n_stream": 150,
+     "train_s": 0.033135333098471165,
+     "predict_s": 0.00818895804695785,
+     "train_s_per_sample": 0.00022090222065647444,
+     "wall_s": 0.060895875096321106,
+     "cpu_s": 0.036534999999999984
+    }
+   ],
+   "summary": {
+    "n_ok": 1,
+    "n_failed": 0,
+    "test_bits": {
+     "mean": 0.5501595694063964,
+     "sd": null,
+     "n": 1
+    },
+    "test_bits_item_se_mean": 0.01964136858513728,
+    "circ_err": {
+     "mean": 0.4554851634127229,
+     "sd": null,
+     "n": 1
+    },
+    "untrained_test_bits": {
+     "mean": -0.6888829571705858,
+     "sd": null,
+     "n": 1
+    },
+    "bayes_ceiling_test_bits": 0.7320581152113872,
+    "runtime_wall_s": {
+     "mean": 0.060895875096321106,
+     "sd": null,
+     "n": 1
+    },
+    "train_s": {
+     "mean": 0.033135333098471165,
+     "sd": null,
+     "n": 1
+    },
+    "predict_s": {
+     "mean": 0.00818895804695785,
+     "sd": null,
+     "n": 1
+    },
+    "n_params": {
+     "mean": 900.0,
+     "sd": null,
+     "n": 1
+    },
+    "memory_bytes": {
+     "mean": 4260.0,
+     "sd": null,
+     "n": 1
+    },
+    "gap_to_bayes_bits": 0.18189854580499076,
+    "thermo": null,
+    "efficiency": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_gain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "efficiency_per_chain": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "dS_med_per_sample": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "final_job_s_total": 0.060895875096321106,
+    "all_job_s_total": 0.22732500010170043
+   }
+  },
+  "G_heat_matched": {
+   "selection": {
+    "mode": "tied:A1_replica",
+    "k": 0,
+    "selected_hp": {
+     "eta": 0.02,
+     "lam": 0.0001,
+     "n_hid": 12,
+     "init_scale": 0.5
+    },
+    "source_cand_idx": 39,
+    "selection_job_s_total": 0.0
+   },
+   "per_seed": [
+    {
+     "kind": "final",
+     "arm": "G_heat_matched",
+     "cand_idx": null,
+     "seed": 0,
+     "hp": {
+      "eta": 0.02,
+      "lam": 0.0001,
+      "n_hid": 12,
+      "init_scale": 0.5
+     },
+     "error": null,
+     "pid": 69865,
+     "cfg_full": {
+      "n_hid": 12,
+      "T": 1.0,
+      "dt": 0.02,
+      "eta": 0.02,
+      "lam": 0.0001,
+      "init_scale": 0.5,
+      "coupling": "complex",
+      "bias": true,
+      "second_harmonic": false,
+      "mode": "replica",
+      "R": 32,
+      "n_burn": 25,
+      "n_meas": 25,
+      "n_burn_c": 25,
+      "n_meas_c": 25,
+      "n_burn_f": 25,
+      "n_meas_f": 25,
+      "update": "window",
+      "ema_alpha": 0.1,
+      "clip": 10.0,
+      "predict_proto": null,
+      "match": "heat",
+      "heat_gain": 1.0,
+      "norm_gain": 1.0,
+      "keep_decay": false
+     },
+     "n_params": 342,
+     "memory_bytes": 2736,
+     "state_bytes": 9216,
+     "untrained_test": {
+      "bits": -1.4950451698430427,
+      "se": 0.053008922516374624,
+      "circ_err": 1.72770537783012
+     },
+     "test": {
+      "bits": -1.1384230953825856,
+      "se": 0.04617619580315606,
+      "circ_err": 1.4999076354238572,
+      "per_coord": [
+       -0.683857277629824,
+       -1.592988913135347
+      ]
+     },
+     "thermo": {
+      "Q_bath": 21340.69084060864,
+      "W_param": 237.8022751742834,
+      "W_clamp": 19479.734723344885,
+      "dU_total": -1552.9277100887082,
+      "dS_med": 21340.69084060864,
+      "closure_residual": 70.22613200076398,
+      "closure_rel": 0.0015646978739271877,
+      "n_chains": 64,
+      "T": 1.0,
+      "dt": 0.02,
+      "steps": 7500,
+      "chain_steps": 480000,
+      "Q_by_tag": {
+       "clamped": 20305.003370473205,
+       "free": 1035.687470135429
+      },
+      "closure_chain_mean_abs": 1.9504399323300854,
+      "closure_chain_max_abs": 4.954293082174377,
+      "Q_ratio_to_ref": 1.003628152443587,
+      "Q_ref": 21263.54346343247,
+      "n_samples_observed": 150
+     },
+     "thermo_full": {
+      "T": 1.0,
+      "n_chains": 64,
+      "dt": 0.02,
+      "Q_bath": 21340.69084060864,
+      "W_param": 237.8022751742834,
+      "W_clamp": 19479.734723344885,
+      "dU_total": -1552.9277100887082,
+      "closure_residual": 70.22613200076398,
+      "dS_med": 21340.69084060864,
+      "steps": 7500,
+      "chain_steps": 480000,
+      "sim_time": 150.0,
+      "n_param_updates": 150,
+      "n_clamp_events": 150,
+      "W_param_abs": 1475.0219245959915,
+      "W_clamp_abs": 22065.879503151653,
+      "Q_by_tag": {
+       "clamped": 20305.003370473205,
+       "free": 1035.687470135429
+      },
+      "closure_rel": 0.0015646978739271877,
+      "n_samples_observed": 150,
+      "closure_chain_mean_abs": 1.9504399323300854,
+      "closure_chain_max_abs": 4.954293082174377,
+      "match": "heat",
+      "update_norm_mean": 0.22912407338477522,
+      "update_norm_rms": 0.23002963794408424,
+      "norm_gain": 1.0,
+      "Q_ref": 21263.54346343247,
+      "Q_ratio_to_ref": 1.003628152443587,
+      "log_scale_total": -0.19558128431903632,
+      "log_scale_range": [
+       -0.25570316313852365,
+       0.0
+      ]
+     },
+     "efficiency": {
+      "I_nats_per_coord": -0.7890947588487649,
+      "dS_med_per_sample": 142.27127227072427,
+      "dS_med_per_chain_sample": 2.2229886292300667,
+      "efficiency": -0.005546409659901102,
+      "efficiency_gain": 0.001737466612144512,
+      "efficiency_per_chain": -0.35497021823367053
+     },
+     "n_stream": 150,
+     "train_s": 4.270655666012317,
+     "predict_s": 23.5779158747755,
+     "train_s_per_sample": 0.028471037773415447,
+     "wall_s": 27.8565399160143,
+     "cpu_s": 12.997827999999998
+    }
+   ],
+   "summary": {
+    "n_ok": 1,
+    "n_failed": 0,
+    "test_bits": {
+     "mean": -1.1384230953825856,
+     "sd": null,
+     "n": 1
+    },
+    "test_bits_item_se_mean": 0.04617619580315606,
+    "circ_err": {
+     "mean": 1.4999076354238572,
+     "sd": null,
+     "n": 1
+    },
+    "untrained_test_bits": {
+     "mean": -1.4950451698430427,
+     "sd": null,
+     "n": 1
+    },
+    "bayes_ceiling_test_bits": 0.7320581152113872,
+    "runtime_wall_s": {
+     "mean": 27.8565399160143,
+     "sd": null,
+     "n": 1
+    },
+    "train_s": {
+     "mean": 4.270655666012317,
+     "sd": null,
+     "n": 1
+    },
+    "predict_s": {
+     "mean": 23.5779158747755,
+     "sd": null,
+     "n": 1
+    },
+    "n_params": {
+     "mean": 342.0,
+     "sd": null,
+     "n": 1
+    },
+    "memory_bytes": {
+     "mean": 2736.0,
+     "sd": null,
+     "n": 1
+    },
+    "gap_to_bayes_bits": 1.8704812105939728,
+    "Q_bath": {
+     "mean": 21340.69084060864,
+     "sd": null,
+     "n": 1
+    },
+    "W_param": {
+     "mean": 237.8022751742834,
+     "sd": null,
+     "n": 1
+    },
+    "W_clamp": {
+     "mean": 19479.734723344885,
+     "sd": null,
+     "n": 1
+    },
+    "dU_total": {
+     "mean": -1552.9277100887082,
+     "sd": null,
+     "n": 1
+    },
+    "dS_med": {
+     "mean": 21340.69084060864,
+     "sd": null,
+     "n": 1
+    },
+    "closure_residual": {
+     "mean": 70.22613200076398,
+     "sd": null,
+     "n": 1
+    },
+    "closure_rel": {
+     "mean": 0.0015646978739271877,
+     "sd": null,
+     "n": 1
+    },
+    "n_chains": 64,
+    "Q_ratio_to_ref": {
+     "mean": 1.003628152443587,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency": {
+     "mean": -0.005546409659901102,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency_gain": {
+     "mean": 0.001737466612144512,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency_per_chain": {
+     "mean": -0.35497021823367053,
+     "sd": null,
+     "n": 1
+    },
+    "dS_med_per_sample": {
+     "mean": 142.27127227072427,
+     "sd": null,
+     "n": 1
+    },
+    "final_job_s_total": 27.8565399160143,
+    "all_job_s_total": 27.8565399160143
+   }
+  },
+  "A1_replica": {
+   "selection": {
+    "mode": "symmetric",
+    "k": 2,
+    "hp_space_size": 72,
+    "k_capped": false,
+    "candidates": [
+     {
+      "cand_idx": 21,
+      "hp": {
+       "eta": 0.01,
+       "lam": 0.0001,
+       "n_hid": 12,
+       "init_scale": 0.5
+      },
+      "val_score": 0.14355564042244456,
+      "val": {
+       "bits": 0.14355564042244456,
+       "se": 0.040446163702348145,
+       "circ_err": 0.631282951242219,
+       "per_coord": [
+        0.03112797238525406,
+        0.2559833084596349
+       ]
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 5.864237875211984,
+      "train_s": 2.251159709179774,
+      "predict_s": 3.6097480829339474,
+      "cpu_s": 3.65807,
+      "n_params": 342,
+      "thermo": {
+       "Q_bath": 20108.676415960923,
+       "W_param": -2102.162580478636,
+       "W_clamp": 20394.35931433101,
+       "dU_total": -1773.1064613359886,
+       "dS_med": 20108.676415960923,
+       "closure_residual": 43.37322077255885,
+       "closure_rel": 0.0009945013189887472,
+       "n_chains": 64,
+       "T": 1.0,
+       "dt": 0.02,
+       "steps": 7500,
+       "chain_steps": 480000,
+       "Q_by_tag": {
+        "clamped": 19033.36878131292,
+        "free": 1075.3076346479988
+       },
+       "closure_chain_mean_abs": 1.8065070404661874,
+       "closure_chain_max_abs": 3.7444919904424623,
+       "n_samples_observed": 150
+      }
+     },
+     {
+      "cand_idx": 39,
+      "hp": {
+       "eta": 0.02,
+       "lam": 0.0001,
+       "n_hid": 12,
+       "init_scale": 0.5
+      },
+      "val_score": 0.20551316561675648,
+      "val": {
+       "bits": 0.20551316561675648,
+       "se": 0.042370859329408844,
+       "circ_err": 0.6236546139610178,
+       "per_coord": [
+        0.0918578764701291,
+        0.3191684547633839
+       ]
+      },
+      "error": null,
+      "traceback": null,
+      "wall_s": 5.684702791972086,
+      "train_s": 2.1993348330724984,
+      "predict_s": 3.482585582882166,
+      "cpu_s": 3.5859479999999997,
+      "n_params": 342,
+      "thermo": {
+       "Q_bath": 18299.870756187454,
+       "W_param": -4436.421602218582,
+       "W_clamp": 20637.16499100209,
+       "dU_total": -2067.485400706833,
+       "dS_med": 18299.870756187454,
+       "closure_residual": 31.64196669711464,
+       "closure_rel": 0.0007162998690096467,
+       "n_chains": 64,
+       "T": 1.0,
+       "dt": 0.02,
+       "steps": 7500,
+       "chain_steps": 480000,
+       "Q_by_tag": {
+        "clamped": 16832.469506859583,
+        "free": 1467.4012493278638
+       },
+       "closure_chain_mean_abs": 1.5359223166979405,
+       "closure_chain_max_abs": 3.379927323687987,
+       "n_samples_observed": 150
+      }
+     }
+    ],
+    "selected_cand_idx": 39,
+    "selected_hp": {
+     "eta": 0.02,
+     "lam": 0.0001,
+     "n_hid": 12,
+     "init_scale": 0.5
+    },
+    "selected_val_score": 0.20551316561675648,
+    "selection_job_s_total": 11.54894066718407
+   },
+   "per_seed": [
+    {
+     "kind": "final",
+     "arm": "A1_replica",
+     "cand_idx": null,
+     "seed": 0,
+     "hp": {
+      "eta": 0.02,
+      "lam": 0.0001,
+      "n_hid": 12,
+      "init_scale": 0.5
+     },
+     "error": null,
+     "pid": 69867,
+     "cfg_full": {
+      "n_hid": 12,
+      "T": 1.0,
+      "dt": 0.02,
+      "eta": 0.02,
+      "lam": 0.0001,
+      "init_scale": 0.5,
+      "coupling": "complex",
+      "bias": true,
+      "second_harmonic": false,
+      "mode": "replica",
+      "R": 32,
+      "n_burn": 25,
+      "n_meas": 25,
+      "n_burn_c": 25,
+      "n_meas_c": 25,
+      "n_burn_f": 25,
+      "n_meas_f": 25,
+      "update": "window",
+      "ema_alpha": 0.1,
+      "clip": 10.0,
+      "predict_proto": null
+     },
+     "n_params": 342,
+     "memory_bytes": 2736,
+     "state_bytes": 9216,
+     "untrained_test": {
+      "bits": -1.4950451698430427,
+      "se": 0.053008922516374624,
+      "circ_err": 1.72770537783012
+     },
+     "test": {
+      "bits": 0.2719081409477157,
+      "se": 0.028273517536007906,
+      "circ_err": 0.6229719378110221,
+      "per_coord": [
+       0.23685630675361044,
+       0.30695997514182105
+      ]
+     },
+     "thermo": {
+      "Q_bath": 21263.54346343247,
+      "W_param": -5341.402572657522,
+      "W_clamp": 24084.182368416703,
+      "dU_total": -2468.241825620498,
+      "dS_med": 21263.54346343247,
+      "closure_residual": 52.52184205278945,
+      "closure_rel": 0.0010108164781792114,
+      "n_chains": 64,
+      "T": 1.0,
+      "dt": 0.02,
+      "steps": 7500,
+      "chain_steps": 480000,
+      "Q_by_tag": {
+       "clamped": 19567.11435983106,
+       "free": 1696.4291036014206
+      },
+      "closure_chain_mean_abs": 1.7919492284340404,
+      "closure_chain_max_abs": 3.7693627627527206,
+      "n_samples_observed": 150
+     },
+     "thermo_full": {
+      "T": 1.0,
+      "n_chains": 64,
+      "dt": 0.02,
+      "Q_bath": 21263.54346343247,
+      "W_param": -5341.402572657522,
+      "W_clamp": 24084.182368416703,
+      "dU_total": -2468.241825620498,
+      "closure_residual": 52.52184205278945,
+      "dS_med": 21263.54346343247,
+      "steps": 7500,
+      "chain_steps": 480000,
+      "sim_time": 150.0,
+      "n_param_updates": 150,
+      "n_clamp_events": 150,
+      "W_param_abs": 5341.402572657522,
+      "W_clamp_abs": 25354.873759682727,
+      "Q_by_tag": {
+       "clamped": 19567.11435983106,
+       "free": 1696.4291036014206
+      },
+      "closure_rel": 0.0010108164781792114,
+      "n_samples_observed": 150,
+      "closure_chain_mean_abs": 1.7919492284340404,
+      "closure_chain_max_abs": 3.7693627627527206
+     },
+     "efficiency": {
+      "I_nats_per_coord": 0.18847236126920536,
+      "dS_med_per_sample": 141.75695642288312,
+      "dS_med_per_chain_sample": 2.2149524441075488,
+      "efficiency": 0.0013295457663958508,
+      "efficiency_gain": 0.008639849051936674,
+      "efficiency_per_chain": 0.08509092904933445
+     },
+     "n_stream": 150,
+     "nulls": {
+      "trained_bits_same_rng": 0.2719081409477157,
+      "spectrum": [
+       {
+        "draw": 0,
+        "bits": -1.5126765608354729,
+        "se": 0.06466682111396999,
+        "circ_err": 1.5426044384758504,
+        "trained_minus_null": 1.7845847017831886,
+        "trained_minus_null_se": 0.06173633448082551,
+        "info": {
+         "n_rotations": 17,
+         "residual_diag_max": 7.925465031645963e-15,
+         "spectrum_max_abs_err": 5.773159728050814e-15,
+         "spectrum_max_abs_err_params": 5.773159728050814e-15
+        },
+        "secs": 7.828063667053357
+       }
+      ],
+      "timeconstant": [
+       {
+        "draw": 0,
+        "bits": -2.6658573456071766,
+        "se": 0.0891839522684738,
+        "circ_err": 1.574370416735885,
+        "trained_minus_null": 2.937765486554892,
+        "trained_minus_null_se": 0.09075356220281085,
+        "info": {
+         "target_rate": 10.58537348854578,
+         "achieved_rate": 10.585373485051726,
+         "rel_mismatch": 3.3008328209020423e-10,
+         "scale": 0.5231276990380138,
+         "min_eig_target": 0.28421743393028526,
+         "min_eig_null": 0.05131103018307415,
+         "note": ""
+        },
+        "secs": 15.352477459004149
+       }
+      ]
+     },
+     "nulls_s": 23.180550042074174,
+     "train_s": 2.544841625029221,
+     "predict_s": 23.60968150012195,
+     "train_s_per_sample": 0.01696561083352814,
+     "wall_s": 50.143554375041276,
+     "cpu_s": 27.723622
+    }
+   ],
+   "summary": {
+    "n_ok": 1,
+    "n_failed": 0,
+    "test_bits": {
+     "mean": 0.2719081409477157,
+     "sd": null,
+     "n": 1
+    },
+    "test_bits_item_se_mean": 0.028273517536007906,
+    "circ_err": {
+     "mean": 0.6229719378110221,
+     "sd": null,
+     "n": 1
+    },
+    "untrained_test_bits": {
+     "mean": -1.4950451698430427,
+     "sd": null,
+     "n": 1
+    },
+    "bayes_ceiling_test_bits": 0.7320581152113872,
+    "runtime_wall_s": {
+     "mean": 50.143554375041276,
+     "sd": null,
+     "n": 1
+    },
+    "train_s": {
+     "mean": 2.544841625029221,
+     "sd": null,
+     "n": 1
+    },
+    "predict_s": {
+     "mean": 23.60968150012195,
+     "sd": null,
+     "n": 1
+    },
+    "n_params": {
+     "mean": 342.0,
+     "sd": null,
+     "n": 1
+    },
+    "memory_bytes": {
+     "mean": 2736.0,
+     "sd": null,
+     "n": 1
+    },
+    "gap_to_bayes_bits": 0.4601499742636715,
+    "Q_bath": {
+     "mean": 21263.54346343247,
+     "sd": null,
+     "n": 1
+    },
+    "W_param": {
+     "mean": -5341.402572657522,
+     "sd": null,
+     "n": 1
+    },
+    "W_clamp": {
+     "mean": 24084.182368416703,
+     "sd": null,
+     "n": 1
+    },
+    "dU_total": {
+     "mean": -2468.241825620498,
+     "sd": null,
+     "n": 1
+    },
+    "dS_med": {
+     "mean": 21263.54346343247,
+     "sd": null,
+     "n": 1
+    },
+    "closure_residual": {
+     "mean": 52.52184205278945,
+     "sd": null,
+     "n": 1
+    },
+    "closure_rel": {
+     "mean": 0.0010108164781792114,
+     "sd": null,
+     "n": 1
+    },
+    "n_chains": 64,
+    "efficiency": {
+     "mean": 0.0013295457663958508,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency_gain": {
+     "mean": 0.008639849051936674,
+     "sd": null,
+     "n": 1
+    },
+    "efficiency_per_chain": {
+     "mean": 0.08509092904933445,
+     "sd": null,
+     "n": 1
+    },
+    "dS_med_per_sample": {
+     "mean": 141.75695642288312,
+     "sd": null,
+     "n": 1
+    },
+    "null_spectrum_bits": {
+     "mean": -1.5126765608354729,
+     "sd": null,
+     "n": 1
+    },
+    "null_spectrum_trained_minus_null": {
+     "mean": 1.7845847017831886,
+     "sd": null,
+     "n": 1
+    },
+    "null_spectrum_n_errors": 0,
+    "null_timeconstant_bits": {
+     "mean": -2.6658573456071766,
+     "sd": null,
+     "n": 1
+    },
+    "null_timeconstant_trained_minus_null": {
+     "mean": 2.937765486554892,
+     "sd": null,
+     "n": 1
+    },
+    "null_timeconstant_n_errors": 0,
+    "final_job_s_total": 50.143554375041276,
+    "all_job_s_total": 61.692495042225346
+   }
+  }
+ },
+ "checks": {
+  "G_shadow_equals_A1_replica_heat": [
+   {
+    "seed": 0,
+    "Q_A1_replica": 21263.54346343247,
+    "Q_ref_shadow": 21263.54346343247,
+    "abs_diff": 0.0,
+    "Q_G": 21340.69084060864,
+    "Q_G_over_Q_A1": 1.003628152443587
+   }
+  ]
+ },
+ "log": [
+  "[    0.2s] tasks ['T1', 'T2', 'T3'] seed 0: n_stream 150, k 2, seeds 1, workers 8, arms ['D_backprop', 'F_kv', 'G_heat_matched', 'A1_replica'], tied {'G_heat_matched': 'A1_replica'}",
+  "[    0.8s] T2 select D_backprop           cand  45 val -0.5822 (0.1s)",
+  "[    0.8s] T2 select D_backprop           cand  23 val -0.3713 (0.2s)",
+  "[    0.8s] T2 selected D_backprop: cand 23 hp {'hidden': [12], 'lr': 0.03, 'wd': 0.0001, 'input_noise_kappa': 8.0} val -0.3713",
+  "[    0.8s] T2 final  D_backprop           seed 0 test -0.0376 (0.0s)",
+  "[    0.9s] T2 select F_kv                 cand   4 val +0.3330 (0.3s)",
+  "[    0.9s] T2 select F_kv                 cand   8 val +0.3441 (0.3s)",
+  "[    0.9s] T2 selected F_kv: cand 8 hp {'cue_noise_kappa': 8.0, 'eviction': 'reservoir', 'auto_decay': 1.0} val +0.3441",
+  "[    1.0s] T1 select F_kv                 cand   8 val +0.4855 (0.1s)",
+  "[    1.0s] T2 final  F_kv                 seed 0 test +0.4463 (0.1s)",
+  "[    1.1s] T1 select F_kv                 cand   4 val +0.4377 (0.1s)",
+  "[    1.1s] T1 selected F_kv: cand 8 hp {'cue_noise_kappa': 8.0, 'eviction': 'reservoir', 'auto_decay': 1.0} val +0.4855",
+  "[    1.1s] T1 final  F_kv                 seed 0 test +0.5502 (0.1s)",
+  "[    1.2s] T3 select F_kv                 cand   4 val +0.5344 (0.0s)",
+  "[    1.2s] T1 select D_backprop           cand  23 val -0.0239 (0.0s)",
+  "[    1.3s] T1 select D_backprop           cand  45 val -0.0436 (0.1s)",
+  "[    1.3s] T1 selected D_backprop: cand 23 hp {'hidden': [12], 'lr': 0.03, 'wd': 0.0001, 'input_noise_kappa': 8.0} val -0.0239",
+  "[    1.3s] T1 final  D_backprop           seed 0 test +0.1610 (0.0s)",
+  "[    1.4s] T3 select D_backprop           cand  23 val -0.0195 (0.1s)",
+  "[    1.4s] T3 select F_kv                 cand   8 val +0.5379 (0.4s)",
+  "[    1.4s] T3 selected F_kv: cand 8 hp {'cue_noise_kappa': 8.0, 'eviction': 'reservoir', 'auto_decay': 1.0} val +0.5379",
+  "[    1.4s] T3 select D_backprop           cand  45 val +0.0920 (0.0s)",
+  "[    1.4s] T3 selected D_backprop: cand 45 hp {'hidden': [8, 8], 'lr': 0.03, 'wd': 0.0, 'input_noise_kappa': 8.0} val +0.0920",
+  "[    1.5s] T3 final  D_backprop           seed 0 test -0.2588 (0.0s)",
+  "[    1.5s] T3 final  F_kv                 seed 0 test +0.1133 (0.1s)",
+  "[    6.2s] T3 select A1_replica           cand  39 val +0.0973 (5.5s)",
+  "[    6.3s] T1 select A1_replica           cand  39 val +0.2055 (5.7s)",
+  "[    6.5s] T3 select A1_replica           cand  21 val -0.0064 (5.7s)",
+  "[    6.5s] T3 selected A1_replica: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val +0.0973",
+  "[    6.6s] T1 select A1_replica           cand  21 val +0.1436 (5.9s)",
+  "[    6.6s] T1 selected A1_replica: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val +0.2055",
+  "[   24.4s] T2 select A1_replica           cand  21 val -0.2466 (23.8s)",
+  "[   24.7s] T2 select A1_replica           cand  39 val -0.2001 (24.2s)",
+  "[   24.7s] T2 selected A1_replica: cand 39 hp {'eta': 0.02, 'lam': 0.0001, 'n_hid': 12, 'init_scale': 0.5} val -0.2001",
+  "[   34.5s] T1 final  G_heat_matched       seed 0 test -1.1384 (27.9s)",
+  "[   38.9s] T3 final  G_heat_matched       seed 0 test -0.5557 (32.4s)",
+  "[   56.8s] T1 final  A1_replica           seed 0 test +0.2719 (50.1s)",
+  "[   59.9s] T3 final  A1_replica           seed 0 test +0.0075 (53.3s)",
+  "[   65.7s] T2 final  G_heat_matched       seed 0 test -0.6833 (41.0s)",
+  "[   78.5s] T2 final  A1_replica           seed 0 test +0.1058 (53.8s)"
+ ]
+}

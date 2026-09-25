@@ -1,0 +1,43 @@
+A1_onebody           retention r +0.259±0.088 [0.289, 0.159, 0.327]
+    W_clamp  A 2353 | B|A 1316 B|scr 2319 | A'|AB 750.9 A'|scr 2887
+    W_param  A 165.1 | B|A 168.8 B|scr 163.3 | A'|AB 164.8 A'|scr 160.6
+    Q_bath   A 2541 | B|A 1492 B|scr 2504 | A'|AB 916 A'|scr 3072
+    closure_rel(scratch runs) max 2.6e-03
+A1_replica           retention r +0.135±0.028 [0.13, 0.109, 0.165]
+    W_clamp  A 6.402e+04 | B|A 4.702e+04 B|scr 6.231e+04 | A'|AB 4.822e+04 A'|scr 8.465e+04
+    W_param  A -4806 | B|A -5103 B|scr -4484 | A'|AB -5200 A'|scr -4334
+    Q_bath   A 6.031e+04 | B|A 4.205e+04 B|scr 5.882e+04 | A'|AB 4.31e+04 A'|scr 8.139e+04
+    closure_rel(scratch runs) max 1.6e-03
+B_precise            retention r +0.153±0.022 [0.127, 0.167, 0.163]
+    W_clamp  A 9.813e+05 | B|A 7.759e+05 B|scr 9.183e+05 | A'|AB 9.724e+05 A'|scr 1.259e+06
+    W_param  A -4.156e+04 | B|A -4.022e+04 B|scr -3.872e+04 | A'|AB -4.125e+04 A'|scr -4.047e+04
+    Q_bath   A 9.486e+05 | B|A 7.357e+05 B|scr 8.874e+05 | A'|AB 9.328e+05 A'|scr 1.229e+06
+    closure_rel(scratch runs) max 1.2e-03
+C_gaussian_twin      retention r +0.160±0.015 [0.153, 0.15, 0.177]
+    W_clamp  A 1.318e+04 | B|A 1.189e+04 B|scr 1.059e+04 | A'|AB 1.223e+04 A'|scr 1.231e+04
+    W_param  A -6961 | B|A -8385 B|scr -4990 | A'|AB -9340 A'|scr -5648
+    Q_bath   A 6406 | B|A 3502 B|scr 5740 | A'|AB 2975 A'|scr 6836
+    closure_rel(scratch runs) max 6.2e-16
+D_backprop           retention r +0.204±0.049 [0.19, 0.163, 0.259]
+E_reservoir_pos      retention r +0.430±0.013 [0.439, 0.415, 0.435]
+    W_clamp  A 1.59e+05 | B|A 1.103e+05 B|scr 1.1e+05 | A'|AB 1.438e+05 A'|scr 1.433e+05
+    W_param  A 0 | B|A 0 B|scr 0 | A'|AB 0 A'|scr 0
+    Q_bath   A 1.601e+05 | B|A 1.105e+05 B|scr 1.107e+05 | A'|AB 1.445e+05 A'|scr 1.443e+05
+    closure_rel(scratch runs) max 2.0e-03
+E_reservoir_signed   retention r +0.462±0.017 [0.479, 0.463, 0.445]
+    W_clamp  A 1.205e+05 | B|A 1.091e+05 B|scr 1.086e+05 | A'|AB 1.164e+05 A'|scr 1.165e+05
+    W_param  A 0 | B|A 0 B|scr 0 | A'|AB 0 A'|scr 0
+    Q_bath   A 1.212e+05 | B|A 1.095e+05 B|scr 1.093e+05 | A'|AB 1.168e+05 A'|scr 1.172e+05
+    closure_rel(scratch runs) max 2.1e-03
+F_kv                 retention r +0.932±0.004 [0.93, 0.93, 0.937]
+F_kv_m456            retention r +0.905±0.005 [0.903, 0.911, 0.902]
+H_native_clr         retention r +0.314±0.331 [-0.012, 0.65, 0.305]
+    W_clamp  A 1881 | B|A 75.63 B|scr 1875 | A'|AB 22.74 A'|scr 2031
+    W_param  A -29.9 | B|A -49.22 B|scr 10.74 | A'|AB -36.14 A'|scr -26.06
+    Q_bath   A 1883 | B|A 5.016 B|scr 1903 | A'|AB 0.03739 A'|scr 2022
+    closure_rel(scratch runs) max 1.4e-03
+I_frozen            
+    W_clamp  A 1.049e+04 | B|A 1.109e+04 B|scr 1.133e+04 | A'|AB 1.142e+04 A'|scr 1.169e+04
+    W_param  A 0 | B|A 0 B|scr 0 | A'|AB 0 A'|scr 0
+    Q_bath   A 1.063e+04 | B|A 1.113e+04 B|scr 1.148e+04 | A'|AB 1.145e+04 A'|scr 1.184e+04
+    closure_rel(scratch runs) max 1.0e-03
