@@ -1,0 +1,100 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "9933fa55f05d37510ad71c324abcf4a20dcec95e196664bff139369cbe7165c8",
+    "role": "author",
+    "session_id": "20260925T235317Z-codex-retention-sensitivity-v12-author-42db98d0"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-gate-v0-m1",
+      "max_rung": 0,
+      "statement": "Development evidence only: rung-by-rung pass/fail of the native shared-matrix EP learner on organism v0 milestone 1 at the frozen thresholds in GATE_SCOPED_v0.md; no growth, capability, or substrate-advantage claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_GATE_V0_M1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/gate.py",
+        "--seeds",
+        "5",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/artifacts/m1_registered/result.json"
+      ],
+      "command_id": "RUN_NURSERY_GATE_M1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "d2a4f5cb8c2075543b7f069c089d2447a7c3b6dd9711f3921771ab9d799a9515",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "b31ab40385b9b7b9bb61ff895d8edc085976e123",
+  "prepublication_tree": "76b6cdda068297904310138c67f442ad415af641",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-gate-v0-m1-r1-r4",
+    "statement": "On Nursery organism v0 (32-oscillator Langevin body, soft Zeeman ear, phase-code mouth, exact-byte checkpoint), does a native centered-EP learner on ONE shared reciprocal coupling matrix pass Growth Gate rungs R2-R4 (learn A from observed consequences of noisy masked cues; retain A through delay and a real process restart; learn B while keeping A) against plasticity-frozen and outcome-shuffled controls, all 5 seeds? An oracle-addressed arm runs as a diagnostic only and a digital scaffold as a non-native reference."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9933fa55f05d37510ad71c324abcf4a2",
+      "experiments/lm_core/research_manifests/lmw2-9933fa55f05d37510ad71c324abcf4a2.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/artifacts/m1_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9933fa55f05d37510ad71c324abcf4a2"
+    ]
+  },
+  "work_id": "lmw2-9933fa55f05d37510ad71c324abcf4a2"
+}

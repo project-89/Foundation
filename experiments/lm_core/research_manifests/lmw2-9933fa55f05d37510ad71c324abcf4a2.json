@@ -1,0 +1,46 @@
+{
+  "claim": {
+    "claim_id": "nursery-gate-v0-m1",
+    "max_rung": 0,
+    "statement": "Development evidence only: rung-by-rung pass/fail of the native shared-matrix EP learner on organism v0 milestone 1 at the frozen thresholds in GATE_SCOPED_v0.md; no growth, capability, or substrate-advantage claim."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_gate_v0/gate.py",
+      "--seeds",
+      "5",
+      "--out",
+      "experiments/lm_core/nursery_gate_v0/artifacts/m1_registered/result.json"
+    ],
+    "command_id": "RUN_NURSERY_GATE_M1",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_GATE_V0_M1",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "test",
+      "role": "primary"
+    }
+  ],
+  "protocol_evidence_id": null,
+  "question": "On Nursery organism v0 (32-oscillator Langevin body, soft Zeeman ear, phase-code mouth, exact-byte checkpoint), does a native centered-EP learner on ONE shared reciprocal coupling matrix pass Growth Gate rungs R2-R4 (learn A from observed consequences of noisy masked cues; retain A through delay and a real process restart; learn B while keeping A) against plasticity-frozen and outcome-shuffled controls, all 5 seeds? An oracle-addressed arm runs as a diagnostic only and a digital scaffold as a non-native reference.",
+  "question_key": "nursery-gate-v0-m1-r1-r4",
+  "read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/nursery_gate_v0/artifacts/m1_registered"
+  ]
+}
