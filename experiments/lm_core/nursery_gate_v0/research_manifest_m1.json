@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "experiment_type": "toy",
-  "display_id": "NURSERY_GATE_V0_M1",
-  "question_key": "nursery-gate-v0-m1-r1-r4",
-  "question": "On Nursery organism v0 (32-oscillator Langevin body, soft Zeeman ear, phase-code mouth, exact-byte checkpoint), does a native centered-EP learner on ONE shared reciprocal coupling matrix pass Growth Gate rungs R2-R4 (learn A from observed consequences of noisy masked cues; retain A through delay and a real process restart; learn B while keeping A) against plasticity-frozen and outcome-shuffled controls, all 5 seeds? An oracle-addressed arm runs as a diagnostic only and a digital scaffold as a non-native reference.",
+  "display_id": "NURSERY_GATE_V0_M1_D1",
+  "question_key": "nursery-gate-v0-m1-r1-r4-dispatch1",
+  "question": "Administrative dispatch-only replacement of withdrawn lmw2-9933fa55f05d37510ad71c324abcf4a2, which was refused planning with unknown_capacity_class (resource_class 'experiment' copied from the example manifest) before any run or Candidate; same exact command and sources, experiment_light capacity. On Nursery organism v0 (32-oscillator Langevin body, soft Zeeman ear, phase-code mouth, exact-byte checkpoint), does a native centered-EP learner on ONE shared reciprocal coupling matrix pass Growth Gate rungs R2-R4 (learn A from observed consequences of noisy masked cues; retain A through delay and a real process restart; learn B while keeping A) against plasticity-frozen and outcome-shuffled controls, all 5 seeds? An oracle-addressed arm runs as a diagnostic only and a digital scaffold as a non-native reference.",
   "claim": {
     "claim_id": "nursery-gate-v0-m1",
     "max_rung": 0,
@@ -41,6 +41,6 @@
     "concurrency_group": "nursery-organism",
     "conflicts_with": [],
     "priority": "P1",
-    "resource_class": "experiment"
+    "resource_class": "experiment_light"
   }
 }
