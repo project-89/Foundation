@@ -20,3 +20,8 @@ n, m = w.present(cue, r, 32)
 acc = float(np.mean(L.respond(org, cue, n, m, w) == w.rule[cue]))
 print("single-cue acc after 12 EP episodes:", acc); assert acc > 0.6, "EP did not learn one association"
 print("SMOKE OK")
+# oracle blocks survive a checkpoint round trip with their key types
+org = Organism(rng=np.random.default_rng(7)); org.coupling_for(3)[0, 1] = 1.5
+back = Organism.from_checkpoint(org.checkpoint_bytes())
+assert 3 in back.blocks and back.blocks[3][0, 1] == 1.5, "block keys not restored with their type"
+print("BLOCK KEYS OK")

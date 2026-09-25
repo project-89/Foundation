@@ -26,7 +26,7 @@ import numpy as np
 N_OSC = 32
 P = slice(0, 16)          # sensory (EAR) oscillators
 L = slice(16, 32)         # output (MOUTH) oscillators
-VERSION = "nursery-organism-v0.1"
+VERSION = "nursery-organism-v0.2"
 
 
 @dataclass(frozen=True)
@@ -94,13 +94,16 @@ class Organism:
             return self.blocks.setdefault(address, np.zeros((N_OSC, N_OSC)))
         return self.K
 
-    def settle(self, cue, mask, K=None, steps=None, reps=1):
-        """EAR clamps the cue, BODY settles; returns final states (reps*B, N)."""
+    def settle(self, cue, mask, K=None, steps=None, reps=1, rng=None):
+        """EAR clamps the cue, BODY settles; returns final states (reps*B, N).
+        rng: optional explicit noise stream (evaluation uses a dedicated one so that compared
+        conditions see identical dynamics noise); defaults to the organism's own stream."""
         K = self.K if K is None else K
+        rng = self.rng if rng is None else rng
         cue = np.repeat(np.atleast_2d(cue), reps, axis=0)
         mask = np.repeat(np.atleast_2d(mask), reps, axis=0)
-        theta0 = wrap(self.rng.standard_normal((cue.shape[0], N_OSC)))
-        final, _ = langevin(theta0, K, self.rng, steps or self.phys.query_steps, self.phys, cue, mask)
+        theta0 = wrap(rng.standard_normal((cue.shape[0], N_OSC)))
+        final, _ = langevin(theta0, K, rng, steps or self.phys.query_steps, self.phys, cue, mask)
         return final
 
     def respond(self, cue, mask, codes, K=None, reps=1):
@@ -114,7 +117,7 @@ class Organism:
             "version": VERSION,
             "phys": self.phys.__dict__,
             "K": enc(self.K),
-            "blocks": {str(k): enc(v) for k, v in sorted(self.blocks.items(), key=lambda kv: str(kv[0]))},
+            "blocks": {json.dumps(k): enc(v) for k, v in sorted(self.blocks.items(), key=lambda kv: json.dumps(kv[0]))},
             "rng": self.rng.bit_generator.state,
         }
         return json.dumps(state, sort_keys=True, separators=(",", ":")).encode()
@@ -126,7 +129,7 @@ class Organism:
         rng = np.random.default_rng()
         rng.bit_generator.state = s["rng"]
         return Organism(phys=Physics(**s["phys"]), K=dec(s["K"]),
-                        blocks={k: dec(v) for k, v in s["blocks"].items()}, rng=rng)
+                        blocks={json.loads(k): dec(v) for k, v in s["blocks"].items()}, rng=rng)
 
     def checkpoint_sha256(self) -> str:
         return hashlib.sha256(self.checkpoint_bytes()).hexdigest()

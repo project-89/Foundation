@@ -49,10 +49,10 @@ class EPShared:
         np.fill_diagonal(K, 0.0)
         K[:] = 0.5 * (K + K.T)
 
-    def respond(self, org: Organism, cue_idx, cue, mask, world, reps=1):
+    def respond(self, org: Organism, cue_idx, cue, mask, world, reps=1, rng=None):
         from organism import decode
         K = self.coupling(org, cue_idx)
-        return decode(org.settle(cue, mask, K, reps=reps)[:, L], world.outcome_codes)
+        return decode(org.settle(cue, mask, K, reps=reps, rng=rng)[:, L], world.outcome_codes)
 
 
 class EPOracle(EPShared):
@@ -100,6 +100,6 @@ class Scaffold:
         p[y] -= 1.0
         self.W -= self.lr * np.outer(p, x)
 
-    def respond(self, org, cue_idx, cue, mask, world, reps=1):
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
         x = self.feats(np.repeat(cue, reps, 0), np.repeat(mask, reps, 0))
         return np.argmax(x @ self.W.T, axis=1)

@@ -34,10 +34,11 @@ DELAY_STEPS = 2000
 
 def evaluate(learner, org, world, which, eval_seed, reps=EVAL_REPS):
     rng = np.random.default_rng([eval_seed, 0 if which == "A" else 1])
+    dyn = np.random.default_rng([eval_seed, 2, 0 if which == "A" else 1])  # shared dynamics noise
     correct, answers = 0, []
     for cue in world.cues(which):
         noisy, mask = world.present(cue, rng, reps)
-        got = learner.respond(org, cue, noisy, mask, world)
+        got = learner.respond(org, cue, noisy, mask, world, rng=dyn)
         answers.extend(int(a) for a in got)
         correct += int((got == world.rule[cue]).sum())
     return correct / (reps * len(world.cues(which))), answers
@@ -87,11 +88,12 @@ def run_arm(make_learner, seed, eval_seed):
         out["R1_probe"], out["R1_null"] = r1_probe(learner, org, world, np.random.default_rng([seed, 9]))
     # R2: learn A
     train(learner, org, world, "A", rng)
-    out["A_after_A"], _ = evaluate(learner, org, world, "A", eval_seed)
+    out["A_after_A"], ans_learned = evaluate(learner, org, world, "A", eval_seed)
     # R3: delay (unclamped noisy dynamics; plasticity is episode-gated), checkpoint, restart elsewhere
     if learner.native:
         theta0 = wrap(org.rng.standard_normal((1, 32)))
         langevin(theta0, org.K, org.rng, DELAY_STEPS, org.phys)
+        out["A_after_delay"], ans_delay = evaluate(learner, org, world, "A", eval_seed)
         raw = org.checkpoint_bytes()
         in_proc = Organism.from_checkpoint(raw)
         out["A_restart_inproc"], ans_in = evaluate(learner, in_proc, world, "A", eval_seed)
@@ -103,6 +105,7 @@ def run_arm(make_learner, seed, eval_seed):
         os.unlink(fh.name)
         out["A_restart_process"] = res["acc"]
         out["restart_answers_exact"] = (res["answers"] == ans_in)
+        out["restart_semantic_ok"] = (res["answers"] == ans_delay)  # restored memory answers exactly as pre-kill
         out["checkpoint_sha256"] = res["sha256"]
         pre = Organism.from_checkpoint(pre_ckpt)
         out["A_restart_pre_learning"], _ = evaluate(learner, pre, world, "A", eval_seed)
@@ -131,7 +134,7 @@ def verdicts(rows):
             ok2 = r["A_after_A"] >= 0.70 and r["A_after_A"] - max(fz["A_after_A"], sh["A_after_A"]) >= 0.20
             ok3 = None
             if r["native"]:
-                ok3 = bool(gainA > 0 and (r["A_restart_process"] - CHANCE) >= 0.9 * gainA and r["restart_answers_exact"])
+                ok3 = bool(gainA > 0 and (r["A_restart_process"] - CHANCE) >= 0.9 * gainA and r["restart_answers_exact"] and r["restart_semantic_ok"])
             ok4 = bool(r["B_after_B"] >= 0.70 and gainA > 0 and (r["A_after_B"] - CHANCE) >= 0.8 * gainA)
             per_seed.append({"seed": seed, "R2": ok2, "R3": ok3, "R4": ok4,
                              "A": r["A_after_A"], "A_restart": r.get("A_restart_process"),
@@ -168,6 +171,7 @@ def main():
     rep = verdicts(rows)
     print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "per_seed"} for k, v in rep.items()}, indent=1))
     if a.out:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         json.dump({"rows": rows, "verdicts": rep}, open(a.out, "w"), indent=1)
 
 
