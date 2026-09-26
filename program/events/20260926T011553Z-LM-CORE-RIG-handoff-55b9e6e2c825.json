@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-26T01:15:53.507754Z",
+  "branch": "claude/review-nursery-m1",
+  "commit": "b2e6af0d48615403c1e3ff16da33e81e59be6f55",
+  "content_sha256": "55b9e6e2c8258ea1a0b0a048138f361c2fafea1768a4ae99de2064cb3e785e21",
+  "id": "20260926T011553Z-LM-CORE-RIG-handoff-55b9e6e2c825",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate claude/review-nursery-m1 into main by ancestry merge; reconcile gate.py R3/R4 definitions with GATE_SCOPED_v0.md before any credit-bearing rerun; next organism version adds SEPARATION (RSCH-5e8e38ab)."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260926T011309Z-fresh-lm-core-evidence-adjudicator-a37e07fd",
+    "status": "complete",
+    "summary": "Published independent toy Decision aa1fb1509a79fa79121f8035aee054a6bea1bc7e8436114c7cbbaff4cf6f3f8c for NURSERY_GATE_V0_M1_D1: disposition complete, credit grant limited to claim ceiling nursery-gate-v0-m1 (max_rung 0, development evidence only). Native L-EP-shared fails R2 and R4, passes R3 on all 5 seeds; no rung, capability, growth, substrate or registry credit; LMHYP-0009 unchanged.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-35c7904bfeabc23a8bb330fcd75ac98d: stage complete, verdict PASS"
+    ]
+  },
+  "schema_version": 1
+}
