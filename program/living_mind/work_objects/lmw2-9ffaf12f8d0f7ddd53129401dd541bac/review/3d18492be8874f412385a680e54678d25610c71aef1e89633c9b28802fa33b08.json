@@ -1,0 +1,103 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "REPRODUCIBILITY_CUSTODY",
+      "description": "Candidate/work_spec/manifest/receipt hash and tree binding; subset rerun (different worker count and body subset) reproduces official rows exactly, including capital readouts and final_checkpoint_sha256.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Recompute every R2/R3/R4 verdict for all 6 bodies x 5 seeds from raw rows against gate.py's documented formulas and GATE_SCOPED_v0.md; check both v0.2-review-flagged gaps (gain baseline, R4 B margin) are actually fixed.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PHYSICS_LEARNING_CORRECTNESS",
+      "description": "Hermitian drift = -dH/dtheta; EP update gradient sign/conjugation for bond magnitude and phase offset; project() legality; real bodies stay exactly real.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAKAGE_FAIRNESS",
+      "description": "No native arm sees cue identity/rule; shared episode order and cue noise per seed across bodies/roles; controls grown from identical initial body; evaluation noise shared across conditions and isolated from organism's RNG.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTROLS_VALIDITY",
+      "description": "Frozen and shuffled controls behave as intended, not as strawmen or accidental learners.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "R3_CHECKPOINT_RESTART",
+      "description": "Checkpoint completeness, genuine separate process, and whether the semantic check could pass vacuously.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PILOT_HYGIENE",
+      "description": "Recompute pilot selection rule from dev_pilot/pilot.json; confirm registered seeds 1-5 untouched by the pilot.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INSTRUMENT_PROVENANCE",
+      "description": "canon_metrics.py hash vs PROVENANCE.md and live source; declared adaptations (|C| for K_bar/B_fb, in-phase NPD gate, non-canon meta readout) stated and applied as described; no feedback into learning.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM",
+      "description": "DESIGN.md, README, manifest and claim stay within the ceiling; factual claims (e.g. real C exactly v0.2 dynamics) verified true.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "OTHER_OBSERVATIONS",
+      "description": "Weight decay on seeded modular structure, hidden-unit recruitment, meta-oscillator group_lock/meta_pas trajectory, NPD=0 throughout.",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_ORGANISM_V03_GATE_M1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260926T093218Z-codex-retention-builder-v1-4-b29c4897"
+  },
+  "object_sha256": "3d18492be8874f412385a680e54678d25610c71aef1e89633c9b28802fa33b08",
+  "object_type": "review",
+  "prepublication_commit": "241c010b53c0dfe26ec50191a0538a82254821e5",
+  "prepublication_tree": "6ec4bf69b6a7ebca445da9ca4cd4958068734012",
+  "punches": [
+    {
+      "description": "The 2000-step idle 'delay' in R3 never touches C (no learner.episode() call runs during delay; langevin() only evolves theta, which is discarded), and evaluate()'s RNG streams are keyed only to the fixed EVAL_SEED. Verified numerically: A_after_delay == A_after_A to machine precision in all 30 nativ",
+      "evidence_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+      "punch_id": "R3_DELAY_INERT_TO_SUBSTRATE",
+      "severity": "P2"
+    }
+  ],
+  "report": {
+    "bytes": 13386,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9ffaf12f8d0f7ddd53129401dd541bac/NURSERY_V03_TOY_REVIEW.md",
+    "sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "594cf960d09b35d38c46e8da845f8b81cce2632831260afbaf4e3c7a9f6b4d93",
+    "role": "software_reviewer",
+    "session_id": "20260926T100644Z-fresh-lm-core-software-referee-1ecca83b"
+  },
+  "schema_version": 2,
+  "target_sha256": "0abd18304a1586d1d4626cda272caebdea0965346540acac5035b2431ca77537",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-9ffaf12f8d0f7ddd53129401dd541bac",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d235a031d92a19766229505e95da7562d31a2a9c118839f083c9275980e6f7b2"
+}
