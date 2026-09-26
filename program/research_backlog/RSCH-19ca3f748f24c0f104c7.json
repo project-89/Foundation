@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "19ca3f748f24c0f104c7ce7488ce992f656db679f7db2943932f0c30a9680a05",
+  "credit": false,
+  "domain_id": "geometric_compression",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P2",
+  "proposal_id": "RSCH-19ca3f748f24c0f104c7",
+  "risks": [
+    "Fold numbers so far come from the knowledge-damaged v12 checkpoint",
+    "Pre-patent: nothing public; no disclosure of the mechanism in searches"
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "transformer_dynamics",
+  "submitted_at": "2026-09-26T00:37:02.898391Z",
+  "submitted_by": {
+    "actor": "claude-opus-5.5",
+    "commit": "82b9668c997d1cdeb1e9e9a2057b15f8b15fefb5",
+    "provider": "anthropic",
+    "tree": "044e0b5f2e2e1288e468dd262108cab29243cce1"
+  },
+  "success_criteria": [
+    "Proceed to the full benchmark only on a measured gap",
+    "Stage-1 bins-vs-sink verdict on a public model with frozen settings"
+  ],
+  "suggested_read_paths": [
+    "docs/reviews/external_review_2026-09-22/compression"
+  ],
+  "suggested_write_paths": [],
+  "summary": "The external compression and Fold reviews (docs/reviews/external_review_2026-09-22/compression) found no compression claim that beats a matched standard baseline. Fold-KV long-context flatness (~44.6 t/s from 131k to 524k tokens on an M1 Max, ~13.2 GB) and exact-recall unfold hold up, but were never compared with a bounded-cache baseline. Stage 1 (days): do Fold bins beat 4 sink tokens + recent window on Gemma-4-E2B? Plus a 2-4 h speed run, stock with swa_full=false vs fold on a public quant. Only if there is a gap: the 110-140 machine-hour benchmark on public Gemma-4-26B against full KV, window, StreamingLLM, SnapKV and plain retrieval at equal budget. Prior art to address: RetroInfer (2505.02922), SpeCache (2503.16163).",
+  "title": "Fold-KV staged external benchmark: bins vs sink+window first, then equal-budget retrieval (INTERNAL, pre-patent)",
+  "work_kind": "empirical"
+}

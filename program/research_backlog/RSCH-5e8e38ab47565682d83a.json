@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "5e8e38ab47565682d83a42dcf196c56a8644a3a2e8fd904139b2ccff8149d342",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [
+    {
+      "definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009"
+    }
+  ],
+  "priority": "P1",
+  "proposal_id": "RSCH-5e8e38ab47565682d83a",
+  "risks": [
+    "A KV organism at equal memory will still beat it on raw retention; the Gate measures capability, not substrate advantage",
+    "Separation by any identity-keyed store is lookup with oracle keys and must not count"
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "continual_learning",
+  "submitted_at": "2026-09-26T00:37:01.950254Z",
+  "submitted_by": {
+    "actor": "claude-opus-5.5",
+    "commit": "82b9668c997d1cdeb1e9e9a2057b15f8b15fefb5",
+    "provider": "anthropic",
+    "tree": "044e0b5f2e2e1288e468dd262108cab29243cce1"
+  },
+  "success_criteria": [
+    "A native separation module closes most of the gap between the shared arm (~0.55) and the oracle diagnostic (~0.97) on R2 and R4 without using cue identity",
+    "It is registered through researchctl as a new organism version on the same Gate; oracle addressing stays diagnostic-only"
+  ],
+  "suggested_read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "suggested_write_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "summary": "Registered Growth Gate milestone 1 (lmw2-35c7904bfeabc23a8bb330fcd75ac98d, run 20260926T001933Z-d75ac98d, passed, credit false): the native shared-matrix centered-EP learner learns from observed consequences (A 0.55 vs frozen 0.26 and shuffled 0.25; chance 0.25) and survives a real process restart exactly (R3 5/5 seeds, answers byte-identical before and after), but fails R2 (bar 0.70) and R4 (B 0.42; A after B 0.43) through interference in one coupling matrix. The oracle-addressed diagnostic, with one block per TRUE cue identity, passes R2-R4 at 0.97, so the physics and rule suffice once memories are separated. Next module: native address selection without oracle keys, e.g. energy competition among coupling blocks, or the fast/slow two-timescale design with per-address K_fast and consolidation into K_slow. The digital scaffold also forgets (A after B 0.78).",
+  "title": "Nursery organism v0.3: a native SEPARATION organ (the organism selects its own memory region from a noisy cue)",
+  "work_kind": "empirical"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "ef449db278fdba512145e22b8b9df711ce490c079c0dd89386eeecfbc185259d",
+  "credit": false,
+  "domain_id": "living_mind",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P2",
+  "proposal_id": "RSCH-ef449db278fdba512145",
+  "risks": [
+    "Scope: one slice (pairwise couplings, equilibrium contrast, single band); says nothing about nested depth, fast/slow plasticity or growth"
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "continual_learning",
+  "submitted_at": "2026-09-26T00:37:02.132924Z",
+  "submitted_by": {
+    "actor": "claude-opus-5.5",
+    "commit": "82b9668c997d1cdeb1e9e9a2057b15f8b15fefb5",
+    "provider": "anthropic",
+    "tree": "044e0b5f2e2e1288e468dd262108cab29243cce1"
+  },
+  "success_criteria": [
+    "Adjudicate as a development-tier negative for equilibrium contrast learning on pairwise couplings at this scale",
+    "Register the new question: does a fixed oscillator body add anything beyond a linear readout of the raw cue at mask parity?"
+  ],
+  "suggested_read_paths": [
+    "experiments/lm_core/negentropy_loop_stage1"
+  ],
+  "suggested_write_paths": [],
+  "summary": "Creditless toy development run (not researchctl-registered), preserved in experiments/lm_core/negentropy_loop_stage1 with its frozen preregistration. A Langevin oscillator body learning by the clamped-minus-free coherence contrast (the exact KL gradient; see F1) reached 0.42/0.13/0.00 bits on T1/T2/T3 against backprop 0.55/0.63/0.32, fixed oscillator reservoirs with a trained readout 0.48/0.51/0.42, and KV 0.64/0.55/0.01. The non-periodic Gaussian twin with the same rule beat it on T2/T3. No retention after new learning. Heat was about 95% data injection. Surprise: a FIXED oscillator body plus a trained readout composed held-out combinations best (partly a direct linear path; about 0.19 bits survives mask parity). No implementation defect found.",
+  "title": "Stage-1 local-learning experiment result: the coherence-contrast rule learns but loses to matched baselines; periodic body worse than Gaussian twin",
+  "work_kind": "empirical"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/research_backlog.schema.json",
+  "authority": "unadjudicated_agent_proposal",
+  "content_sha256": "4cd7da8451941b712379730be5b253b5a7d8972661371f62b8693ef86f3fb008",
+  "credit": false,
+  "domain_id": "formal_foundations",
+  "execution_authorized": false,
+  "hypothesis_links": [],
+  "priority": "P1",
+  "proposal_id": "RSCH-4cd7da8451941b712379",
+  "risks": [
+    "May only hold at restrictive coupling margins; an obstruction result would also be valuable"
+  ],
+  "schema_version": 1,
+  "status": "queued_for_scoping",
+  "subdomain_id": "dynamical_systems",
+  "submitted_at": "2026-09-26T00:37:02.503018Z",
+  "submitted_by": {
+    "actor": "claude-opus-5.5",
+    "commit": "82b9668c997d1cdeb1e9e9a2057b15f8b15fefb5",
+    "provider": "anthropic",
+    "tree": "044e0b5f2e2e1288e468dd262108cab29243cce1"
+  },
+  "success_criteria": [
+    "A kernel-checked basin theorem instantiated on a non-degenerate multi-oscillator instance",
+    "At least one existing conditional retention/winner-stability theorem discharged by it"
+  ],
+  "suggested_read_paths": [
+    "docs/reviews/external_review_2026-09-22/gapmap"
+  ],
+  "suggested_write_paths": [],
+  "summary": "The external gap map (docs/reviews/external_review_2026-09-22/gapmap/MIND_GAP_MAP.md) found 52 conditional theorems whose hard premise is never constructed. A single construction, a uniform strong-convexity basin with forward invariance for phase-locked memories, would discharge five of them and certify R3/R4-style retention for the oscillator memories themselves. Estimated 1-4 weeks.",
+  "title": "G1: uniform strong-convexity basin with forward invariance for oscillator memories (the keystone construction)",
+  "work_kind": "formal"
+}
