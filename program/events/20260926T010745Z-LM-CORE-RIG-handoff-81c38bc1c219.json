@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-26T01:07:45.361539Z",
+  "branch": "claude/review-nursery-m1",
+  "commit": "5f86771e82146c0a5dda25d73f82a5551856dba5",
+  "content_sha256": "81c38bc1c219070ceb525674f0ff68950a1a17c6c8f25598644760843a5793e1",
+  "id": "20260926T010745Z-LM-CORE-RIG-handoff-81c38bc1c219",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 440a2052; development evidence only, no rung or hypothesis-state credit."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260926T010701Z-fresh-lm-core-software-referee-ca34be2a",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 440a2052 (NURSERY_GATE_V0_M1_D1, LMHYP-0009, toy, max_rung 0). Reviewer: anthropic claude-sonnet-5 subagent; publication performed by the coordinating Claude Opus session from the reviewer's report. Seed-1 independent reproduction matched the official run byte-for-byte; 8 attacks resisted; 3 P3 documentation punches (R4 B-criterion wording, R3 gain definition, milestone-1 consequence not action-contingent).",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-35c7904bfeabc23a8bb330fcd75ac98d"
+    ]
+  },
+  "schema_version": 1
+}

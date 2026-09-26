@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "11ed2ac0678ef2b294192346f740acf557f165177a636622de6e4c8f793fbb85",
+    "440a20521f1b3199aaabe89e0cdb5de58ae299aba3ed3f6347f1366d9858ffbd",
+    "70cd9bfb010c6fc8bb1111491c69f4de903be6ef34acf645cbdf0c2ba1f763d6"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-gate-v0-m1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-35c7904bfeabc23a8bb330fcd75ac98d",
+          "experiments/lm_core/research_manifests/lmw2-35c7904bfeabc23a8bb330fcd75ac98d.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/artifacts/m1_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-35c7904bfeabc23a8bb330fcd75ac98d"
+        ]
+      },
+      "statement": "Complete/grant limited to claim ceiling nursery-gate-v0-m1 (max_rung 0, development evidence only): accepts Candidate 440a2052 as a correct, byte-exact-reproducible run of RUN_NURSERY_GATE_M1 against unmodified source from a clean main parent, with rung arithmetic reverified. Denies all rung, capability, growth, substrate-advantage, scientific, and registry credit; LMHYP-0009 state unchanged. Native L-EP-shared fails R2 and R4 (max A 0.646, max B 0.50) and passes R3, all 5 seeds; the oracle-diagnostic arm clearing all rungs and the scaffold's R2 pass earn no credit toward the native substrate. R4's B-criterion (absolute-bar-only) and R3's gain-over-chance baseline are accepted as coded, confirmed immaterial here, but unreconciled against GATE_SCOPED_v0.md before any credit-bearing rerun. 'Observed consequences' means an always-correct clamp target, not action-contingent learning."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "90b62f6462d3025ccb7571811260a699abb446ef8aadf49d98dd73ebafc4e7a8",
+    "role": "decision_maker",
+    "session_id": "20260926T011309Z-fresh-lm-core-evidence-adjudicator-a37e07fd"
+  },
+  "display_id": "NURSERY_GATE_V0_M1_D1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260926T000039Z-codex-retention-sensitivity-v12-author-ff13139c",
+      "20260926T001944Z-codex-retention-builder-v1-4-623b0642",
+      "20260926T010701Z-fresh-lm-core-software-referee-ca34be2a"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b0fe0b78a7427478c38f8fa47baa464494e2d3d6",
+  "integration_tree": "e212aba51e206f572e976499a117d9d65a542ada",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-35c7904bfeabc23a8bb330fcd75ac98d",
+      "experiments/lm_core/research_manifests/lmw2-35c7904bfeabc23a8bb330fcd75ac98d.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/artifacts/m1_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-35c7904bfeabc23a8bb330fcd75ac98d"
+    ]
+  },
+  "object_sha256": "aa1fb1509a79fa79121f8035aee054a6bea1bc7e8436114c7cbbaff4cf6f3f8c",
+  "object_type": "decision",
+  "prepublication_commit": "003317e62b48dcf2260a4d5974b69d2e8133a0e2",
+  "prepublication_tree": "bca907acdf1a55b08385f346b2cc8cc7683a5136",
+  "report": {
+    "bytes": 9036,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-35c7904bfeabc23a8bb330fcd75ac98d/NURSERY_GATE_M1_TOY_DECISION.md",
+    "sha256": "90b62f6462d3025ccb7571811260a699abb446ef8aadf49d98dd73ebafc4e7a8"
+  },
+  "review_sha256s": [
+    "11ed2ac0678ef2b294192346f740acf557f165177a636622de6e4c8f793fbb85"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-35c7904bfeabc23a8bb330fcd75ac98d",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "70cd9bfb010c6fc8bb1111491c69f4de903be6ef34acf645cbdf0c2ba1f763d6"
+}

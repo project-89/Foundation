@@ -1,0 +1,62 @@
+{
+  "verdict": "PASS",
+  "attack_manifest": [
+    {
+      "attack_id": "REPRODUCIBILITY",
+      "description": "Raw result.json sha256 matches candidate content_inventory and committed git blob; 1-seed rerun on pinned interpreter reproduces all 5 arms' full rows (accuracies, restart flags, checkpoint_sha256) byte-for-byte.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Recomputed R2/R3/R4 per arm per seed from result.json rows against gate.py's threshold formulas; zero mismatches vs stored verdicts. Found one documented-but-underspecified narrowing (R4's B-check uses only R2's absolute 0.70 bar, not the control-margin half) that had zero effect on any verdict in this run.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEARNING_RULE_CORRECTNESS",
+      "description": "EPShared implements Delta K = +eta(<cos>_toward-<cos>_away)/(2 nu) via symmetric +/-nu nudges on the output block with common random numbers; update is capped, diagonal-zeroed, and symmetrized every episode; drift verified as -dH/dtheta by finite difference.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ANSWER_LEAKAGE_ORACLE",
+      "description": "Non-oracle arms (shared, frozen, shuffled) discard cue identity for memory addressing (coupling_for(None)); only the diagnostic-labeled oracle arm addresses by true cue and it is excluded from credit. Scaffold gets no informational advantage over the native arm. Milestone 1's 'consequence' is the always-correct target (not action-contingent) but this is explicitly disclosed in README as deferred to milestone 2, not a hidden leak.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTROLS_VALIDITY",
+      "description": "plasticity-frozen is a hard no-op (cannot learn by construction); outcome-shuffled nudges toward a uniformly random consequence. Both sit at chance across all seeds with no systematic drift; neither is a strawman nor accidentally learns.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "R3_RESTART_SOUNDNESS",
+      "description": "Checkpoint contains complete physical state (K, JSON-typed blocks, RNG bit_generator state); restart launches a real new OS subprocess; evaluation noise RNG is seeded independently of the organism's mutable RNG, making the pre/post-restart exact-match check non-vacuous. Both documented defects from the prior unregistered dev run (string-keyed blocks; shared eval/organism RNG) are fixed and independently reconfirmed.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATS_SCOPE_OVERCLAIM",
+      "description": "5 seeds x 144 held-out queries per set confirmed from constants. Native-fails-R2/R4, oracle-passes, scaffold-forgets are all numerically supported by the data. README/manifest claim language is conservative (creditless, max_rung 0, no capability/substrate claim) with no overclaiming found.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CHAIN_OF_CUSTODY_INTEGRITY",
+      "description": "Candidate parent commit is a clean ancestor of main; the three run-branch commits are additive only (result.json, receipt, candidate object, handoff event) and do not touch gate.py/organism.py/learners.py/world.py; environment_sha256 and argv match exactly across work_spec, manifest, and receipt.",
+      "outcome": "resisted"
+    }
+  ],
+  "punches": [
+    {
+      "punch_id": "R4_B_CRITERION_NARROWED_VS_SPEC",
+      "description": "gate.py's R4 verdict checks only B_after_A >= 0.70 (R2's absolute bar) for the B-side of R4, not the full R2 criterion (which also requires >=0.20 margin over frozen/shuffled controls on B). GATE_SCOPED_v0.md's table says R4 requires 'B passes R2's criterion' without qualifying it as absolute-bar-only; gate.py's own docstring does make this narrowing explicit, so it is disclosed, but the frozen scoping doc was not updated to match. Had zero effect on any verdict in this run (native B always fails 0.70 regardless; oracle/scaffold B clears the margin trivially).",
+      "severity": "P3"
+    },
+    {
+      "punch_id": "R3_GAIN_DEFINITION_AMBIGUOUS",
+      "description": "R3's 'gain retained' is computed as gain-over-chance (A_after_A - 0.25) rather than gain-over-controls; GATE_SCOPED_v0.md does not disambiguate which baseline 'post-learning gain' refers to. Not a bug (code is self-consistent) but should be pinned down before v1/credit-bearing runs.",
+      "severity": "P3"
+    },
+    {
+      "punch_id": "CONSEQUENCE_NOT_ACTION_CONTINGENT",
+      "description": "Milestone 1's world always delivers the objectively-correct consequence pattern as the EP nudge target, regardless of what action the learner would have taken; there is no actual act-then-observe loop yet, despite GATE_SCOPED_v0.md section 2 prose implying action-contingent consequences. This is explicitly disclosed in README.md ('Not in milestone 1: Consequence-by-action... milestone 2') and the claim statement does not assert action-contingency, so it is not an overclaim, but readers of the manifest question text alone could be misled.",
+      "severity": "P3"
+    }
+  ]
+}
