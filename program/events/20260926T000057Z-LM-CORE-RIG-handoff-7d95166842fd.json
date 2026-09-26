@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-26T00:00:57.123435Z",
+  "branch": "codex/register-d75ac98d-caf6b15d",
+  "commit": "d1fd0264e99a0abc2b83de2e9ad47488d17d0928",
+  "content_sha256": "7d95166842fd7619c20719784913abdd0f697014bd25cb9722b061194393d454",
+  "id": "20260926T000057Z-LM-CORE-RIG-handoff-7d95166842fd",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-35c7904bfeabc23a8bb330fcd75ac98d"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260926T000039Z-codex-retention-sensitivity-v12-author-ff13139c",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_GATE_V0_M1_D1 (lmw2-35c7904bfeabc23a8bb330fcd75ac98d).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
