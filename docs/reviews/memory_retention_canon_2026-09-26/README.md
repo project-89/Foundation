@@ -43,8 +43,11 @@ reinvented. The earlier mechanism harvest covered only work since 2026-08-26, so
   the conditional QLRO scaling bridge.
 - **Empirical.** EDGE_MEMORY_V2 (2026-07-05) confirmed scale-free memory in a marginal/critical QLRO coupling
   band of a 2D XY lattice. The v1 null turned out to be instrument bias.
-- **Warning:** this verdict lives only on an unmerged Foundation worktree branch (`fable/intake-20260818`),
-  and the mainline MECHANISM_AUDIT still calls the experiment un-run.
+- **Correction (verified 2026-09-26):** the survey reader claimed this verdict lived only on an unmerged
+  branch. That is wrong. It is on Foundation main (`docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md`, with code
+  and results in `experiments/ep_kuramoto/edge_memory_v2*.{py,json}`). What is stale is the parent repo's
+  `coherence-lattice-compression/docs/analysis/MECHANISM_AUDIT_2026-07-22.md`, which still calls the
+  experiment un-run.
 - **Scope.** This is persistence of the substrate's own activity (working memory, timing). It does not
   retain learned couplings across tasks. The critical-carry follow-up was AMBIGUOUS.
 
