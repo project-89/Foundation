@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-26T10:07:19.143734Z",
+  "branch": "claude/review-nursery-v03",
+  "commit": "2b70c03dd954e35fc6c5585be01f0deff488f843",
+  "content_sha256": "c8784d610dd29819a4abccc3dcc297de8b97d403d5d44535bae17356f78022e2",
+  "id": "20260926T100719Z-LM-CORE-RIG-handoff-c8784d610dd2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 0abd1830; development evidence only, no rung or hypothesis-state credit."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260926T100644Z-fresh-lm-core-software-referee-1ecca83b",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS (3d18492b) for Candidate 0abd1830 (NURSERY_ORGANISM_V03_GATE_M1, LMHYP-0009 test, toy, max_rung 0). Reviewer: anthropic claude-sonnet-5 subagent; publication by the coordinating Claude Opus session from the reviewer's report. Subset rerun (seed 1, flat-real + modular-herm, 6 workers) reproduced official rows exactly incl. capital readouts and final checkpoint hashes; all 90 verdict cells recomputed with zero mismatches; one P2 punch R3_DELAY_INERT_TO_SUBSTRATE.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-9ffaf12f8d0f7ddd53129401dd541bac"
+    ]
+  },
+  "schema_version": 1
+}

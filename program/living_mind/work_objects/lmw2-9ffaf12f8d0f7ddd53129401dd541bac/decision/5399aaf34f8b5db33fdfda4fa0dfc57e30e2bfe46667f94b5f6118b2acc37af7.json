@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "0abd18304a1586d1d4626cda272caebdea0965346540acac5035b2431ca77537",
+    "3d18492be8874f412385a680e54678d25610c71aef1e89633c9b28802fa33b08",
+    "d235a031d92a19766229505e95da7562d31a2a9c118839f083c9275980e6f7b2"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-organism-v03-m1",
+      "effect": "deny",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9ffaf12f8d0f7ddd53129401dd541bac",
+          "experiments/lm_core/research_manifests/lmw2-9ffaf12f8d0f7ddd53129401dd541bac.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/v03/artifacts/v03_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-9ffaf12f8d0f7ddd53129401dd541bac"
+        ]
+      },
+      "statement": "Grants no rung, capability, growth, substrate-advantage, Hermitian-advantage, NPD-capacity, or scientific/registry credit; accepts only the registered run as a correct, reproducible development-evidence record at claim ceiling nursery-organism-v03-m1 (max_rung 0). Verified: R2 (5/5 seeds) passes in all three Hermitian bodies, fails in all three real bodies; R3 (5/5 seeds) passes in all six bodies but only as checkpoint/restart fidelity (P2 punch: the delay component is inert to the substrate, so no idle-time-retention credit follows); R4 fails every seed in every body (native learner does not learn B while keeping A here). Controls sit at chance. Observational NPD is 0 throughout training; capital/meta-oscillator trends are body-dependent and reported only, not credited."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "52895b7447051ccb6535a9437aada8b91976d9ff684d3500fefd3a77000ffe17",
+    "role": "decision_maker",
+    "session_id": "20260926T101301Z-fresh-lm-core-evidence-adjudicator-2bbef332"
+  },
+  "display_id": "NURSERY_ORGANISM_V03_GATE_M1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260926T092507Z-codex-retention-sensitivity-v12-author-24c3274b",
+      "20260926T093218Z-codex-retention-builder-v1-4-b29c4897",
+      "20260926T100644Z-fresh-lm-core-software-referee-1ecca83b"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "9360971efce07b3e714d89f65e9ae9d15164f419",
+  "integration_tree": "08499575eb3dc8cbf64024c1cae2f3145cf1a2af",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9ffaf12f8d0f7ddd53129401dd541bac",
+      "experiments/lm_core/research_manifests/lmw2-9ffaf12f8d0f7ddd53129401dd541bac.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v03/artifacts/v03_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9ffaf12f8d0f7ddd53129401dd541bac"
+    ]
+  },
+  "object_sha256": "5399aaf34f8b5db33fdfda4fa0dfc57e30e2bfe46667f94b5f6118b2acc37af7",
+  "object_type": "decision",
+  "prepublication_commit": "1c0a57c7364d6b62982dec259c70439d4f406ed3",
+  "prepublication_tree": "29fa509a262b443128192a718a178a4ccd2211e5",
+  "report": {
+    "bytes": 12825,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-9ffaf12f8d0f7ddd53129401dd541bac/NURSERY_V03_TOY_DECISION.md",
+    "sha256": "52895b7447051ccb6535a9437aada8b91976d9ff684d3500fefd3a77000ffe17"
+  },
+  "review_sha256s": [
+    "3d18492be8874f412385a680e54678d25610c71aef1e89633c9b28802fa33b08"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-9ffaf12f8d0f7ddd53129401dd541bac",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d235a031d92a19766229505e95da7562d31a2a9c118839f083c9275980e6f7b2"
+}
