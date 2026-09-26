@@ -1,0 +1,40 @@
+--- ~/workspace/foundation-nursery-v03/experiments/lm_core/nursery_gate_v0/v03/organism.py	2026-09-26 02:21:27
++++ <probe-copy>/v03/organism.py	2026-09-26 03:08:02
+@@ -62,6 +62,7 @@
+     between_links: int = 2        # random bonds per pair of modules (modular bodies)
+     init_scale: float = 0.1       # std of the random initial coupling on bonds touching H (dev pilot)
+     intra_init: float = 1.0       # positive intra-module seed coupling (modular bodies)
++    direct_pl: bool = True        # PROBE: allow direct sensory-output bonds
+ 
+     @property
+     def n(self) -> int:
+@@ -72,7 +73,7 @@
+         return slice(N_P + N_L, self.n)
+ 
+     def name(self) -> str:
+-        kind = "flat" if self.n_hidden == 0 else ("modular" if self.modules else "dense")
++        kind = ("flat" if self.n_hidden == 0 else ("modular" if self.modules else "dense")) + ("" if self.direct_pl else "-nopl")
+         return f"{kind}-{'herm' if self.hermitian else 'real'}"
+ 
+ 
+@@ -137,6 +138,9 @@
+     C = np.zeros((N, N), dtype=np.complex128)
+     if body.n_hidden == 0:
+         return mask, C
++    if not body.direct_pl:
++        mask[P, L] = False
++        mask[L, P] = False
+     h = np.arange(N_P + N_L, N)
+     if body.modules:
+         size = body.n_hidden // body.modules
+--- ~/workspace/foundation-nursery-v03/experiments/lm_core/nursery_gate_v0/v03/gate.py	2026-09-26 02:21:27
++++ <probe-copy>/v03/gate.py	2026-09-26 03:08:02
+@@ -53,6 +53,8 @@
+     "dense-herm": dict(n_hidden=32, hermitian=True),
+     "modular-real": dict(n_hidden=32, modules=4),
+     "modular-herm": dict(n_hidden=32, modules=4, hermitian=True),
++    "dense-herm-nopl": dict(n_hidden=32, hermitian=True, direct_pl=False),
++    "modular-herm-nopl": dict(n_hidden=32, modules=4, hermitian=True, direct_pl=False),
+ }
+ BODIES = list(BODY_PLANS)
+ 
