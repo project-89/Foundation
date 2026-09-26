@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-26T10:13:49.920726Z",
+  "branch": "claude/review-nursery-v03",
+  "commit": "e347c8d69bd73945c685fb30403731bfdae1c1c4",
+  "content_sha256": "e7020e24d11c5f5f8a5e00ab0b2966a8939c1c451475952a0363ef884f7aeb95",
+  "id": "20260926T101349Z-LM-CORE-RIG-handoff-e7020e24d11c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate claude/review-nursery-v03 into main by ancestry merge; relabel or strengthen R3 per P2 punch before credit-bearing use; next organism work targets R4 interference (separation / routing / consolidation)."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260926T101301Z-fresh-lm-core-evidence-adjudicator-2bbef332",
+    "status": "complete",
+    "summary": "Published independent toy Decision 5399aaf3 for NURSERY_ORGANISM_V03_GATE_M1: disposition complete, credit effect deny beyond accepting the run as a correct reproducible development-evidence record at claim ceiling nursery-organism-v03-m1 (max_rung 0). Verified: R2 5/5 in flat-herm, dense-herm, modular-herm; fails in all real bodies; R3 5/5 all bodies (restart fidelity only); R4 fails every seed in every body. Controls at chance. NPD 0 throughout training.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-9ffaf12f8d0f7ddd53129401dd541bac: stage complete, verdict PASS"
+    ]
+  },
+  "schema_version": 1
+}
