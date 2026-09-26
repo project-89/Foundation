@@ -1,0 +1,574 @@
+{
+ "foundation": {
+  "mechanisms": [
+   {
+    "name": "Retention-plasticity impossibility + segregated escape",
+    "kind": "learning_without_forgetting",
+    "sources": [
+     "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+     "docs/RETENTION_PLASTICITY_LEAN_2026-07-21.md",
+     "docs/reviews/external_review_2026-09-22/gapmap/group_memory.md"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "Abstract real inner-product space, single shared coupling variable w, prior code c, single-variable write u=a*cnew; rooted at the real Kuramoto coupling space via kuramotoEnergy_eq_neg_inner.",
+    "what_it_is": "displacement_plasticity_relation: displacement of a prior code and the new encoding are the same amplitude read through two overlaps. retention_forces_zero_plasticity (load-bearing): if codes are non-orthogonal, zero displacement of the old code FORCES zero new encoding, exact, no smallness hypothesis. segregated_escape: a genuinely orthogonal second coordinate achieves non-zero new encoding at zero displacement of the old code.",
+    "results": "No sorry, blessed-three axioms only. Core finding: within one overlapping shared variable, lossless retention and any real new learning are provably incompatible; the only proven escape is orthogonality/segregation.",
+    "limits": "Model is a rank-one write (one amplitude along one new-code direction); does not model nonlinear carve dynamics, capacity, decay, replay or consolidation. Algebraic core of a dev-tier empirical finding, not a promotion of it.",
+    "v05_mapping": "v0.5's A-after-B forgetting is exactly this shape: task A and B share one module's receptive field (one coupling variable). If A's and B's target encodings are non-orthogonal there, no consolidation rule can retain A while learning B in that same variable. WTA module selection segregates which module fires, not whether the winning module's own write stays orthogonal to what it already stores.",
+    "already_reinvented_in_v04_v05": "Partially, wrong granularity: v0.5's WTA is inter-module segregation only; the proven escape (intra-module orthogonal write) is not implemented."
+   },
+   {
+    "name": "Protected-innovation / ridge-regularized addressed-write chain",
+    "kind": "learning_without_forgetting",
+    "sources": [
+     "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+     "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+     "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+     "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+     "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+     "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "Finite-dim real inner-product space with an orthonormal protected cue family and a delta-rule/addressed-bank readout; later files add a ridge parameter lambda and supplied EP telemetry.",
+    "what_it_is": "Chain of exact results: an online delta write on cue c moves any other readout d by exactly gain*error*<c,d> (zero iff orthogonal); writing along the component of a new cue orthogonal to the protected family ('protected innovation') corrects the new target exactly while preserving every protected old readout exactly; RegularizedProtectedInnovation replaces the exact (possibly unbounded) gain with error/(innovation-energy+lambda), still preserving old readouts exactly, contracting new-cue error by lambda/(energy+lambda); ApproximateProtectedRetention bounds forgetting of old readouts by eps*||cue|| for an eps-close physical write; CenteredEPRefinesTwoSlotProtectedUpdate gives an exact 8-term residual decomposition tying a real centered-EP write to this ridge-protected update.",
+    "results": "All exact identities/inequalities, no sorry. lambda/(||innovation||^2+lambda) is the quantitative retention-vs-plasticity dial.",
+    "limits": "Requires a supplied ORTHONORMAL protected cue family; deterministic linear algebra only, no nonlinear settling, no cue discovery, no capacity bound, no replay.",
+    "v05_mapping": "Directly actionable and currently unused: instead of unconstrained competitive consolidation of the shared module's receptive field, v0.5 could keep an explicit (ridge-)orthonormal record of task A's already-consolidated directions and restrict B's consolidation write to the regularized innovation component orthogonal to it, auditing leakage via the 8-term residual ledger.",
+    "already_reinvented_in_v04_v05": "Not reinvented: v0.5's consolidation is reported as unconstrained retuning with no orthogonal-projection or ridge term against prior directions."
+   },
+   {
+    "name": "Product-of-wells multiwell phase memory: insertion preserves stationarity but curvature can collide to zero",
+    "kind": "capacity",
+    "sources": [
+     "Foundation/Rung0_Substrate/MultiwellPhaseMemory.lean",
+     "Foundation/Rung0_Substrate/MultiwellPhaseMemoryCurvature.lean",
+     "docs/reviews/external_review_2026-09-22/gapmap/group_memory.md",
+     "docs/reviews/mechanism_harvest_2026-09-26/README.md"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "Finite graph energy = sum over edges of stiffness times a product-of-wells factor per stored memory (Kuramoto-like phase-coupling energy carrying stored phase patterns as its zeros).",
+    "what_it_is": "Inserting a new memory factor leaves every prior stored pattern's directional derivative exactly zero (still a critical point). The exact Hessian at a realized memory is a weighted Dirichlet form; the weight for a prior memory on an edge is the product over all OTHER stored memories of (1-cos(edge-gap difference)). If a new memory's edge gap exactly collides with a prior memory's, that edge's contribution to the prior memory's curvature is annihilated by insertion.",
+    "results": "Stationarity-preservation and the exact curvature formula are unconditional. Positive curvature everywhere requires two extra supplied hypotheses: strict pairwise phase-gap discrimination between stored memories, and a connectivity premise.",
+    "limits": "Pointwise Hessian only, not a basin/neighbourhood/recall/convergence claim. Energy's harmonic order grows with number of stored memories. Not yet rooted on the body's actual pairwise Kuramoto energy per the 2026-09-22 review.",
+    "v05_mapping": "Best available explanation of why v0.5's task B consolidation damages A's basin without technically un-fixing A's critical point: if A's and B's target phase patterns in the shared module don't sufficiently discriminate on shared couplings, consolidating B zeroes those couplings' contribution to A's curvature -- A stays a fixed point but is no longer stable/recoverable.",
+    "already_reinvented_in_v04_v05": "Not reinvented: nothing reported measures or enforces phase-gap discrimination between task encodings before consolidating in v0.5."
+   },
+   {
+    "name": "SH05 continual-association lineage: adjudicated toy of mismatch-gated A-then-B learning with quantified A-retention",
+    "kind": "learning_without_forgetting",
+    "sources": [
+     "Foundation/Rung0_Substrate/ContinualAssociationLineage.lean",
+     "Foundation/Rung0_Substrate/ContinualAssociationControls.lean",
+     "docs/reviews/mechanism_harvest_2026-09-26/README.md",
+     "docs/reviews/external_review_2026-09-22/foundations/C_learning.md"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "2-cell, binary-phase noisy-oscillator readout system with bounded integer training counters and a probabilistic finite-tape measure; not a continuous multi-module network.",
+    "what_it_is": "Acquire A on cell 0 (twice) and B on cell 1, then a 'grant' mismatch gate opens a bounded write-permission window only when the decoded port is cell 0 AND the fresh prediction disagrees with the observed outcome. sh05_same_learner_finite_contract proves: with probability >=87/256, acquisition succeeds, mismatch detection fires, and the 8-step gated revision achieves target risk <=1/2-1/2048 on the revised cell 0, while cell 1 (task B) is provably untouched throughout.",
+    "results": "Exact finite-measure-theoretic theorem, kernel-checked; independently classified PROVED-TOY (correct but a tiny 2-cell/binary instance) by the 2026-09-22 external review.",
+    "limits": "2 cells, binary phases, handcrafted revision tape. B's retention here is trivial: A and B occupy physically disjoint coordinates, so segregation -- not the gate -- is what guarantees non-interference.",
+    "v05_mapping": "Closest adjudicated analogue of v0.5's own mismatch-reset search: gate consolidation on prediction error. But the proof's retention guarantee comes from A/B occupying disjoint cells, not from gating alone -- v0.5 would need an analogous orthogonality/segregation guarantee (see RetentionPlasticity) inside its shared module for the same property to hold there.",
+    "already_reinvented_in_v04_v05": "The mismatch-gated write trigger appears independently reinvented in v0.5; the address-segregation property that makes SH05's retention proof actually work has not been."
+   },
+   {
+    "name": "T-MEM capacity theorem + EDGE_MEMORY_V2: power-law (divergent-horizon) temporal persistence at a critical/QLRO phase",
+    "kind": "power_law_memory",
+    "sources": [
+     "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+     "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+     "docs/TMEM_CAPACITY_2026-07-05.md",
+     "docs/living_mind_paper/05_memory_criticality.md"
+    ],
+    "evidence": "adjudicated_empirical",
+    "substrate": "Stationary reservoir / 2D-XY lattice at varying coupling beta=K/D; the Lean file formalizes the abstract kernel-summation math independent of any specific physical substrate.",
+    "what_it_is": "TMEM_CAPACITY: exponential autocorrelation C gives a bounded persistence horizon ~tau; power-law C~tau^-alpha (0<alpha<1) gives a divergent horizon growing as T^(1-alpha), both-way verified numerically (PASS 8/8). PowerLawMemoryHorizon.lean proves the exact Lean half: a shifted power kernel A/(k+1)^alpha with alpha<=1 has its finite horizon sum diverging as N->infinity, with a quantitative N^(1-alpha) lower bound. SpatialTemporalMemoryBridge.lean gives the typed, conditional bridge from spatial/dynamic exponents through a supplied task-readability bridge to an unbounded family of task-signal horizons (explicitly not a capacity or BKT-dynamics claim). EDGE_MEMORY_V2 measured this on a real lattice: CONFIRMED power-marginal plateau at beta in 1.12-1.60+, measured alpha down to 0.027-0.127, 1/e memory time exploding from O(1) to >=2000 near/above criticality.",
+    "results": "T-MEM: DERIVED+CARRIED, numerically PASS 8/8. EDGE_MEMORY_V2: MEASURED CONFIRMED (3/3 seeds). A companion capacity audit shows this is an N2 (persistence) statement only; total input-reconstruction capacity stays bounded by N in both regimes, and associative capacity has its own unrelated classical ceiling (~0.038 patterns/oscillator).",
+    "limits": "Describes how long a fixed, untrained reservoir's OWN activity autocorrelates, not retention of a learned coupling across sequential tasks -- a different sense of 'memory' than catastrophic forgetting. The direct follow-up (critical-carry, testing whether this helps EP-vs-BPTT temporal credit assignment) returned AMBIGUOUS, not a positive result.",
+    "v05_mapping": "Answers a different question than v0.5's A-after-B forgetting; should not be conflated with the RetentionPlasticity/Multiwell/protected-innovation family, which is what actually addresses cross-task weight retention.",
+    "already_reinvented_in_v04_v05": "Not applicable: v0.5 uses mismatch-reset Stuart-Landau dynamics, not a criticality-tuned autocorrelation mechanism."
+   },
+   {
+    "name": "Depth-neutral capital / NPD: structural depth is representational not retentive; H-MEM is an open, untested hypothesis",
+    "kind": "consolidation",
+    "sources": [
+     "docs/CAPACITY_GENERATION_MATH_2026-07-08.md",
+     "docs/GROWTH_DERIVATIONS_2026-07-08.md",
+     "docs/NPD_COMPLETE_2026-07-07.md",
+     "Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean"
+    ],
+    "evidence": "proposal",
+    "substrate": "NPD tiered basin structure on a Kuramoto-like coupling graph; ThermalEpochCapitalLegality.lean formalizes a hot-exploration vs. calibrated cold-reconsolidation transaction/certificate layer around a capital measure.",
+    "what_it_is": "DEPTH-NEUTRAL verdict: adding NPD tiers is representational (more distinguishable basins) but was not observed to raise measured memory horizon on tested vehicles. H-MEM (open hypothesis): each nested tier might contribute its own power-law memory band via T-MEM, so horizon could grow with depth -- explicitly UNTESTED with a designed but unrun falsifier. ThermalEpochCapitalLegality proves (Lean) that only a certified cold-reconsolidation receipt with an explicit protectedMeasure(before)<=protectedMeasure(after) inequality can be counted as capital-legal; an uncertified hot branch must roll back exactly or be quarantined.",
+    "results": "DEPTH-NEUTRAL is a measured/derived verdict on specific July vehicles; H-MEM is HYPOTHESIS/OPEN; ThermalEpochCapitalLegality's transaction theorems are Lean-proved but conditional on externally supplied calibration/estimator/energy receipts.",
+    "limits": "H-MEM must not be cited as an established power-law-memory proof for consolidation; DEPTH-NEUTRAL is only established on the specific tested vehicles, not on v0.5's own architecture.",
+    "v05_mapping": "Warns against a specific reinvention risk: adding more modules/depth to v0.5 in hope that depth alone buys retention is unsupported (DEPTH-NEUTRAL); if depth is added it should be paired with an explicit gate-before-commit / rollback-on-reject discipline like ThermalEpochCapitalLegality's, not an assumption that depth stacks memory bands (H-MEM unproven).",
+    "already_reinvented_in_v04_v05": "Gap is the reverse: v0.5 should not assume module/depth structure alone confers retention, and has not implemented a certified commit/rollback gate around consolidation events."
+   }
+  ],
+  "negative_results": [
+   {
+    "name": "Multiwell append/recall v2: cue entry, not erasure, is the bottleneck",
+    "sources": [
+     "docs/reviews/mechanism_harvest_2026-09-26/README.md",
+     "docs/reviews/external_review_2026-09-22/gapmap/group_memory.md"
+    ],
+    "lesson": "Adjudicated: appending a memory did not erase old memories (zero old-fidelity drop, 4 seeds/5 addresses), consistent with the stationarity theorem, but new-address withdrawal fidelity was 0.0 throughout -- the unsolved half is getting the cue into the right well, not overwrite."
+   },
+   {
+    "name": "Critical-carry: power-law temporal horizon did not clearly help EP-vs-BPTT credit assignment",
+    "sources": [
+     "docs/CRITICAL_CARRY_PREREG_2026-07-05.md",
+     "docs/living_mind_paper/05_memory_criticality.md"
+    ],
+    "lesson": "Frozen verdict AMBIGUOUS_gap_essentially_unchanged (ratio 0.900 inside deep-basin band 0.885+-0.065, leave-one-seed-out flips). Interesting inversion of the carry-ablation direction, but the primary gate did not clear -- treat as in-flight, not solved."
+   },
+   {
+    "name": "Power-law horizon buys persistence, never associative capacity",
+    "sources": [
+     "docs/living_mind_paper/05_memory_criticality.md"
+    ],
+    "lesson": "Jaeger/Dambre ceiling keeps total reconstruction capacity <=N in both regimes; continuous-phase associative capacity has its own classical ceiling (~0.038 patterns/oscillator) untouched by criticality. Sitting at a critical edge does not raise how many distinct task memories a shared module can hold."
+   },
+   {
+    "name": "Depth alone does not buy retention (H-MEM/DEPTH-NEUTRAL)",
+    "sources": [
+     "docs/CAPACITY_GENERATION_MATH_2026-07-08.md",
+     "docs/NPD_COMPLETE_2026-07-07.md"
+    ],
+    "lesson": "Measured tau_e was flat across the NPD ladder on tested vehicles; the hope that structural depth automatically stacks power-law memory bands is an open, unrun hypothesis, not a result."
+   },
+   {
+    "name": "Segregated consolidation beats shared-store rehearsal (unadjudicated but consistent)",
+    "sources": [
+     "docs/reviews/mechanism_harvest_2026-09-26/README.md"
+    ],
+    "lesson": "A wayfaring (unadjudicated) experiment reports segregated per-task consolidation retaining task A at 1.000 through 8 tasks, vs shared-store controls falling to 0.25-0.35 and shared-store rehearsal reaching only 0.58 -- directionally consistent with RetentionPlasticity's no-go."
+   },
+   {
+    "name": "Broader oscillator-substrate learning claims are largely unadjudicated or negative outside this memory slice",
+    "sources": [
+     "docs/reviews/external_review_2026-09-22/foundations/C_learning.md"
+    ],
+    "lesson": "An independently-verified 2026-09-22 referee finds most Aug-Sep Lean growth is conditional bookkeeping over small finite digital objects, RR03 never puts oscillator dynamics causally in the learning loop, and the program's headline empirical positive (-46% PPL) is uncontrolled and void. Weight each mechanism above by its own evidence tier; do not infer capability from Lean file volume."
+   }
+  ],
+  "recommended_v05_design": "Do not look to power-law/T-MEM memory (temporal persistence of a fixed reservoir) to fix A-after-B forgetting -- that answers a different question and its own follow-up (critical-carry) is AMBIGUOUS. The program's real answer is the RetentionPlasticity impossibility plus its proven escape: within one shared/overlapping coupling variable, lossless retention of A and genuine learning of B are provably incompatible; the only proven escape is a write orthogonal/segregated from what is already stored, rooted on the actual Kuramoto coupling. MultiwellPhaseMemoryCurvature explains the mechanism precisely: a module's stored-pattern curvature is annihilated exactly where new and old task phase-encodings collide (fail to discriminate) on shared couplings. Concretely for v0.5: (1) stop treating winner-take-all module selection as sufficient segregation -- it segregates which module fires, not whether that module's own consolidation write stays orthogonal to what it already encodes; (2) before consolidating task B into the winning module, either (a) keep an explicit protected/orthonormal record of A's consolidated directions and restrict B's write to the ridge-regularized innovation component orthogonal to it (the OnlineAddressedLearning->RegularizedProtectedInnovation->ApproximateProtectedRetention chain gives exact and epsilon-approximate bounds, with CenteredEPRefinesTwoSlotProtectedUpdate as an audit ledger for leakage), or (b) measure phase-gap discrimination between A's and B's target encodings before consolidating and gate/reroute (spawn a module, raise inhibition) when discrimination is too low; (3) keep the mismatch-gated write trigger v0.5 already has (it echoes the adjudicated SH05 toy), but pair it with (2) -- SH05's retention proof works because A and B sit in disjoint coordinates, not from gating alone; (4) do not add module/hierarchy depth expecting retention for free (DEPTH-NEUTRAL; H-MEM unproven) -- if depth is added, pair it with a certified commit/rollback gate (ThermalEpochCapitalLegality's protectedMeasure-non-decreasing pattern). Weight every claim by its evidence tier: the Lean no-go/escape theorems are the firmest constraint; SH05 and EDGE_MEMORY_V2 are adjudicated but narrow; H-MEM, DEPTH-NEUTRAL's generality to v0.5, and the wayfaring segregation numbers are open/unadjudicated hypotheses to test on v0.5 itself, not settled imports.",
+  "coverage_note": "All 13 requested Lean files were read in full, plus the directly-linked MultiwellPhaseMemoryCurvature.lean. Of the ten named docs: TMEM_CAPACITY_2026-07-05.md and CRITICAL_CARRY_PREREG_2026-07-05.md were read in full; NPD_COMPLETE_2026-07-07.md and HANDOFF_JUDGMENT_2026-07-06.md were read at memory-relevant sections after a full-file keyword grep; CAPACITY_GENERATION_MATH_2026-07-08.md, GROWTH_DERIVATIONS_2026-07-08.md, DEEP_SUBSTRATE_PREREG_2026-07-07.md, SUBSTRATE_MULTISTABILITY_SCOUT_2026-07-17.md and ADVERSARIAL_AUDIT_2026-07-09.md were grepped for the requested keywords but not read end-to-end (ADVERSARIAL_AUDIT's memory content looked thin by keyword search -- flagged, not confirmed absent); LIVING_MIND_ARCHITECTURE_2026-07-06.md (4526 lines) was not read directly, but its memory sector is synthesized with adjudicated numbers in docs/living_mind_paper/05_memory_criticality.md, which was read in full and used as the authoritative source above. docs/ and experiments/ were grepped broadly (excluding reconciliation/v2_receipts bulk) for the requested keyword list; the highest-value hits (mechanism_harvest_2026-09-26/README.md, RETENTION_PLASTICITY_LEAN_2026-07-21.md, external_review_2026-09-22/gapmap/group_memory.md and foundations/C_learning.md) were read in full since they are exactly the program's own prior answers the task asked for -- the harvest doc explicitly confirms it only covered work since 2026-08-26 and missed the July corpus, which this pass supplies. experiments/lm_core/results/ and named experiment folders were checked for existence/status only: critical_memory_bkt is DRAFT_UNEXECUTED (no results); nursery_multiwell_append_recall_v1/v2 are 2026-08-26 (already inside the prior harvest's window) and reported above via the gap-map/harvest citations rather than re-reading raw JSON. No Lean was compiled or re-run; 'no sorry' claims are taken from file headers and the 2026-07-21 axiom-table doc, not independently re-verified. Breadth within the named scope was prioritized over exhaustively reading every one of the >100 grep hits across docs/."
+ },
+ "parent": {
+  "mechanisms": [
+   {
+    "name": "Retention\u2013Plasticity Impossibility + Segregated Escape",
+    "kind": "learning_without_forgetting",
+    "sources": [
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+     "wt-fable-intake/docs/RETENTION_PLASTICITY_LEAN_2026-07-21.md (Foundation-repo worktree)",
+     "coherence-lattice-compression/docs/analysis/SELECTIVE_PLASTICITY_2026-07-20.md",
+     "coherence-lattice-compression/docs/analysis/TWO_VARIABLE_SUBSTRATE_2026-07-21.md"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "Abstract real inner-product space V (rooted concretely at the Kuramoto coupling space EuclideanSpace \u211d(Fin n \u00d7 Fin n), with coherence energy as the Frobenius readout via kuramotoEnergy_eq_neg_inner).",
+    "what_it_is": "For a shared state w, a prior code c with readout \u27e8w,c\u27e9, and a single-variable (rank-one) write u=a\u2022cnew: displacement of the prior code = \u27e8u,c\u27e9 (writeDisplacement_eq, state-independent \u2014 the 'holographic' fact). THE EXACT TIE: \u27e8a\u2022cnew,c\u27e9\u00b7\u27e8cnew,cnew\u27e9 = \u27e8a\u2022cnew,cnew\u27e9\u00b7\u27e8cnew,c\u27e9 (displacement_plasticity_relation). THE IMPOSSIBILITY (load-bearing, retention_forces_zero_plasticity): if \u27e8cnew,c\u27e9\u22600 (codes overlap), zero displacement of c FORCES zero new encoding on cnew \u2014 exact, no smallness/genericity hypothesis. THE ESCAPE (segregated_escape, non-vacuity complement): a SEGREGATED second coordinate csecond \u22a5 c achieves a genuinely non-zero new encoding at exactly zero displacement of c. Rooted on the real Kuramoto couplings via kuramotoEnergy_eq_neg_inner.",
+    "results": "Kernel-clean Lean build, zero sorries, axioms = [propext, Classical.choice, Quot.sound] only (verified via #print axioms per the review note). This is the algebraic core certifying, as an exact theorem, the SELECTIVE_PLASTICITY_2026-07-20 empirical finding that the stability\u2013plasticity frontier is irreducible for the entire pair-local single-shared-variable class (uniform, sparse-topk, Fisher-EWC, Fiedler-structural gating all tested: 0 of 40+ cells meet persist\u22650.50 \u2227 kept\u22656/8), and the TWO_VARIABLE/FACTORIZED_SUBSTRATE finding that a genuinely orthogonal second variable escapes it exactly.",
+    "limits": "Deliberately minimal model: a rank-one write u=a\u2022cnew is the honest shadow of a pair-local single-variable rule; it does NOT model the nonlinear sin(\u03b8_i\u2212\u03b8_j\u2212\u03b4) carve dynamics, capacity, decay, or consolidation. The escape is an EXISTENCE statement, not a claim that any particular gated/factorized organ is a deployed capability.",
+    "v05_mapping": "This is the exact formal statement of v0.5's bug. v0.5's 'competitive consolidation of the engaged module's input receptive field' writes task B's update into the SAME shared hidden module's receptive-field vector that encodes task A \u2014 a single shared coupling variable with non-orthogonal (holographically overlapping) task codes. RetentionPlasticity.lean proves this makes forgetting-free consolidation impossible in principle: with \u27e8cnew,c\u27e9\u22600, zero displacement of A's readout forces zero new encoding of B, and any real encoding of B necessarily displaces A. The only proven exit is segregated_escape: give B a write direction orthogonal to A's code \u2014 a reserved, non-shared piece of the receptive field, not a smarter way to share the same piece.",
+    "already_reinvented_in_v04_v05": "Not reinvented at the proof level, but reinvented at the phenomenon level: v0.5's A-after-B collapse (0.88\u20130.94 \u2192 0.21\u20130.44) IS an empirical instance of exactly this theorem's forced regime. v0.5's WTA + bistable-inhibition gating structurally resembles the necessary-but-not-sufficient engagement gate; it gates WHEN a module is written, not WHETHER that write lands in a segregated coordinate, so the impossibility still bites."
+   },
+   {
+    "name": "Orthogonal-Cue Addressed Delta-Rule Family (Sequential/Online Addressed Learning)",
+    "kind": "learning_without_forgetting",
+    "sources": [
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/AddressedBankInterference.lean"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "Abstract real inner-product space V; a finite family of 'cues' c_i \u2208 V addressing scalar targets via linear readout \u27e8w,c_i\u27e9.",
+    "what_it_is": "One-sample delta rule w' = w + \u03b7(y\u2212\u27e8w,c\u27e9)\u2022c. Exact law: the addressed target error is multiplied by (1\u2212\u03b7\u27e8c,c\u27e9) each step (1\u2212\u03b7 at unit cue) \u2014 exact non-expansive/contraction fence for 0\u2264\u03b7\u22642, exact expansion for \u03b7>2. Exact collateral law: an update on cue c displaces any other readout d by exactly \u03b7\u00b7error\u00b7\u27e8c,d\u27e9 \u2014 zero if d\u22a5c. Composed: delta updates on orthogonal cues commute exactly; a finite schedule over an ORTHONORMAL cue family recovers every scheduled target exactly and later orthogonal writes never erase an earlier one; for a finite addressed bank, off-address 'crosstalk' at a query is bounded by (count)\u00d7(amplitude bound)\u00d7(coherence bound), with orthonormal cues giving EXACTLY ZERO crosstalk while identical unit cues collide completely.",
+    "results": "All results are exact finite-sum identities/inequalities (no asymptotic or probabilistic approximation): addressedTargetError_after_delta, addressedDelta_unit_nonexpansive/_strictly_contracts/_expands_of_two_lt, addressedDeltaUpdate_commute_of_orthogonal, applyAddressedCorrections_recovers_mem/_all, addressedBank_readout_eq_gram, orthonormal_cues_zero_crosstalk, and identical_unit_cues_full_collision are all proven with no sorries; the crosstalk bound abs_addressedBankCrosstalk_le is a genuine worst-case finite-sum bound, not a probabilistic capacity estimate.",
+    "limits": "Deterministic, finite, exact linear-algebra identities only \u2014 explicitly NOT a proof of cue discovery, noisy/non-stationary convergence, nonlinear representation learning, replay, or consolidation. A non-hostile control is explicit too: two updates on the SAME cue with different targets need not commute.",
+    "v05_mapping": "This is the clean, provable version of 'protect old tasks by writing new ones on an orthogonal address.' If v0.5's per-task receptive-field writes could be arranged as updates along mutually orthogonal directions within the shared module's parameter space, retention across an arbitrary finite task schedule is exact. The crosstalk bound also gives v0.5 a concrete diagnostic: measure the pairwise coherence \u27e8c_A,c_B\u27e9 of the effective per-task update directions in the engaged module.",
+    "already_reinvented_in_v04_v05": "No evidence of reinvention; this is a cleaner, exact-algebra version of what SELECTIVE_PLASTICITY/TWO_VARIABLE already established empirically for the oscillator substrate."
+   },
+   {
+    "name": "Ridge-Regularized Protected Innovation + Physical-Implementation Error Budget",
+    "kind": "learning_without_forgetting",
+    "sources": [
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "Abstract real inner-product space V with a finite orthonormal 'protected' cue family (the already-consolidated catalogue) and one new proposed cue.",
+    "what_it_is": "protectedInnovation = the component of a new cue orthogonal to the whole protected family. The EXACT correction gain divides the current readout error by \u2016protectedInnovation\u2016\u00b2, which can blow up near a saturated protected span; the regularized version divides by (\u2016protectedInnovation\u2016\u00b2+\u03bb), \u03bb>0. Proven: (i) ridge regularization still preserves EVERY protected readout EXACTLY; (ii) the gain magnitude is bounded by |error|/\u03bb; (iii) the new-cue target error contracts by the exact factor \u03bb/(\u2016innovation\u2016\u00b2+\u03bb); (iv) hostile saturation control: an already-protected cue has zero innovation, so the channel is provably a no-op. ApproximateProtectedRetention then shows that if a PHYSICAL device write is only within \u03b5 of this ideal update in norm, every protected readout is forgotten by at most \u03b5\u00b7\u2016cue\u2016, and the new-cue target error inherits the exact ridge-contraction factor plus an additive \u03b5\u00b7\u2016newCue\u2016 term.",
+    "results": "All exact inequalities/identities: regularizedProtectedInnovationUpdate_preserves_readout, abs_regularizedProtectedInnovationGain_le, addressedTargetError_after_regularizedProtectedInnovation, regularizedProtectedInnovation_strictly_contracts, approximateProtectedRetention(_unit), observedProtectedForgetting_le, physicalTargetError_le_regularizedFactor_add \u2014 the noise/hardware-error term is carried explicitly through every downstream theorem rather than hidden in an unquantified epsilon.",
+    "limits": "Regularization deliberately sacrifices exact one-step correction for boundedness; this is a supplied-parameter (\u03bb) family, not a proof that any particular \u03bb is optimal, and it says nothing about how the 'protected orthonormal family' is discovered or maintained orthonormal over time.",
+    "v05_mapping": "Directly applicable recipe for v0.5's 'competitive consolidation' step: gain-limit the consolidation update by a ridge term so it cannot blow up when the module's receptive-field span is nearly saturated, and budget the physical/EP-noise error as an explicit additive forgetting term. Also gives a hostile-control regression test: presenting an already-learned task as 'new' should produce a genuine no-op, not spurious drift.",
+    "already_reinvented_in_v04_v05": "No evidence of reinvention. v0.5's centered EP + competitive consolidation appears to implement an unconstrained (non-ridge-limited) update; this family's bounded-gain + explicit epsilon-budget machinery is a ready-made upgrade path rather than something already duplicated."
+   },
+   {
+    "name": "Centered Finite-Temperature EP \u2192 Protected-Update Residual Ledger",
+    "kind": "learning_without_forgetting",
+    "sources": [
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "Finite Gibbs ensemble over a reciprocal two-slot (previous/live) carrier, with a scalar parameter path constrained to move only along the protected innovation direction.",
+    "what_it_is": "Exact finite-ensemble equilibrium propagation supplies the true zero-nudge expected-loss gradient (exactGradient) along the protected-innovation path. This is explicitly NOT identified with the ridge-protected correction gain \u2014 their mismatch is named epProtectedAlignmentResidual. The centered (\u00b1nudge) empirical contrast is exactly decomposed into six additive stages: exactGradient + nudgeError + settleError + samplingError + calibrationError + observationError (an exact ring identity, not a bound). A further exact decomposition attributes the gap between an actual physical write and the ideal regularized protected update to EIGHT named residuals: device-write, projection, EP-alignment, nudge, settle, sampling, calibration, observation \u2014 each with its own coefficient, none silently absorbed.",
+    "results": "Fully proven identity (centeredEP_physicalUpdate_sub_regularizedProtectedUpdate) plus a quantitative norm bound via an 8-term triangle inequality (norm_centeredEP_physicalUpdate_sub_regularizedProtectedUpdate_le); a conditional zero-residual corollary shows exact equality with the ideal protected update is recovered only when all six scalar errors vanish AND the EP gradient aligns with the ridge gain AND the physical write follows the exact innovation direction.",
+    "limits": "No theorem here bounds any of the eight residuals for any real substrate, or proves settling/sampling concentration, calibration accuracy, or nonzero-innovation \u2014 it is a bookkeeping/ledger result, deliberately not a device certificate. Proves nothing about task success, protected-rank growth, or delay acquisition.",
+    "v05_mapping": "v0.5 explicitly uses centered equilibrium-propagation learning. This file names, precisely, eight independent places v0.5's centered-EP training could be leaking interference into the (nominally protected) shared receptive field even if the intended update rule were non-forgetting on paper: finite \u00b1nudge size, incomplete settling before the \u00b1nudge readout, finite-sample noise, miscalibration, observation error, the EP-gradient-vs-local-rule gap, the implemented-direction-vs-true-innovation-direction gap, and residual device/numerical error.",
+    "already_reinvented_in_v04_v05": "Unknown/unlikely \u2014 nothing in the v0.5 description indicates it separately instruments nudge/settle/sampling/calibration/observation error as named quantities; this looks like an unused diagnostic tool rather than something already reinvented."
+   },
+   {
+    "name": "Thermal Epoch Capital Legality \u2014 Hot Exploration / Cold Reconsolidation Transaction Gate",
+    "kind": "consolidation",
+    "sources": [
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/ThermalEpochCapitalLegality.lean"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "Abstract state space S with a 'capital' functional (phaseAlignment \u00d7 structuralRichness product) and a separate protectedMeasure; wired to the canonical Nursery transaction/rollback semantics.",
+    "what_it_is": "Splits a learning epoch into (1) a continuously-certified compensated flow, legal only while an exact instantaneous product-rule compensation inequality holds, and (2) a speculative 'hot exploration' branch that earns NO capital or protected-memory credit by default. A hot branch can only be committed via a ColdReconsolidationReceipt proving jointly: estimator accuracy within tolerance, energy/work/entropy accounting within budget, protectedMeasure(before)\u2264protectedMeasure(after) (a REQUIRED field, not a side effect), a calibrated capital-interval margin, and an escape-risk budget. Rejected branches roll the durable state back exactly or are quarantined \u2014 a fail-closed transaction boundary. certifiedCredit_of_accepted proves ONLY an accepted, fully-evidenced certificate exposes capital-legality/retention/energy credit.",
+    "results": "Proven total translation into the canonical Nursery transaction semantics (accepted \u2192 commit with protected retention carried into the learned state; rejected \u2192 rollback/quarantine), with explicit hostile controls: raw richness growth cannot authorize a capital drop; a PAS/alignment drop is legal only through an exact, separately-supplied compensation receipt.",
+    "limits": "Does not prove Langevin mixing, a barrier-to-escape-rate law, true thermodynamic entropy metrology, calibration truth, or any specific device conformance \u2014 a legality/accounting framework that must be fed real receipts, not a physics derivation of when those receipts hold.",
+    "v05_mapping": "A ready-made formal contract for v0.5's 'mismatch-reset search' (hot, exploratory) followed by 'competitive consolidation' (cold, committing): a consolidation step should only COMMIT if it can present positive evidence that the protected measure (task-A retention) did not decrease, with an explicit rollback path when it can't. v0.5 currently appears to consolidate unconditionally, exactly the failure mode this framework forbids.",
+    "already_reinvented_in_v04_v05": "No evidence of reinvention in v0.5 as described (competitive consolidation is described as unconditional); this is a distinct governance layer v0.5 has plausibly never encountered."
+   },
+   {
+    "name": "Continual Association Lineage/Controls \u2014 mismatch-gated noisy-oscillator sequential learning with a collision hostile control",
+    "kind": "learning_without_forgetting",
+    "sources": [
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/ContinualAssociationLineage.lean",
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/ContinualAssociationControls.lean"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "A finite, noisy oscillator cue-readout system: discrete integer 'cells' read out through a noisy phase sensor (|noise|\u22641/16), trained by bounded local association learning with an explicit probabilistic training-word measure.",
+    "what_it_is": "'execute'/'observe' write a (cell,outcome) pair with bounded per-step displacement. Proven for a 3-job schedule (learn A, reinforce A, learn B on a different cell): afterB retains A EXACTLY on the untouched cell, while both A and B cross an explicit balanced-risk bar with probability \u226529/32. A gating layer formalizes mismatch-triggered learning: matched_success_no_permission proves a CORRECT prediction opens no write permission; mismatch_opens proves an INCORRECT prediction opens exactly an 8-step write permission for that cell only; other_port/absent_prediction/ambiguous_port_no_permission are hostile controls proving the gate stays closed elsewhere. The full pipeline composes acquisition + mismatch-detection + revision into joint_success_probability\u226587/256 and proves actual_protected_B: after a full mismatch-triggered REVISION of cell 0, cell 1 (task B) is retained exactly. collision_cannot_both_learn proves that when a third cue collides onto the SAME sensing class/cell as an existing association, the two truly CANNOT both be learned.",
+    "results": "Concrete numeric probability bounds from an actual probability measure over training words (29/32 for 3-step acquisition, 3/4 for an 8-step revision run, 87/256 joint), not idealized convergence assumptions; all cell-index bookkeeping (execute_other, run_other, every_revision_prefix_retains_B) proven exactly.",
+    "limits": "File header marks this 'Unreviewed candidate. No reward-only, novelty or runtime promotion' \u2014 scratch tier, not yet reviewed/promoted; the noise model is a specific bounded-real-error abstraction, and cell/module identities are fixed by construction (no growth/pruning modeled).",
+    "v05_mapping": "The single closest existing formal model to v0.5's architecture: mismatch-triggered gating (mirrors 'mismatch-reset search') deciding WHEN a module's association is rewritten, composed with exact per-cell retention when writes land on disjoint cells, and a proven collision control showing retention fails specifically when two tasks are routed to the SAME cell. Suggests a concrete test: check whether v0.5's WTA ever routes tasks A and B to the SAME module; if so, this result says no amount of tuning the consolidation rule on that shared module fixes it \u2014 the fix must be at the routing/addressing layer.",
+    "already_reinvented_in_v04_v05": "Partial: v0.5's bistable/WTA + mismatch-reset gating structurally echoes mismatch_opens, but nothing suggests v0.5 has a proven or tested guarantee analogous to collision_cannot_both_learn that would predict its failure in advance rather than discover it empirically."
+   },
+   {
+    "name": "Multiwell Phase Memory + Curvature \u2014 multi-attractor oscillator-lattice associative memory with an exact stability-collapse-on-collision law",
+    "kind": "consolidation",
+    "sources": [
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/MultiwellPhaseMemory.lean",
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/MultiwellPhaseMemoryCurvature.lean"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "A finite graph (vertex, edge) carrying a phase field (a general Kuramoto/XY-type oscillator lattice with arbitrary topology).",
+    "what_it_is": "For each stored memory a and edge e, a periodic well factor (1\u2212cos(edge phase-gap \u2212 storedGap(a,e))) is defined; the total edge potential is the PRODUCT of these factors over all stored memories. Proven: at a phase pattern exactly realizing a stored memory, that memory's factor is zero with zero directional derivative, so the whole product-sum is exactly stationary there; inserting an additional memory PRESERVES this exact stationarity of every prior realized pattern \u2014 old memory LOCATIONS are provably never moved by adding new ones. But the exact curvature (Hessian) at a stored pattern is a weighted Dirichlet form whose edge weight can be driven to EXACTLY ZERO by inserting a new memory whose edge gap coincides with the old one \u2014 the basin's stability, not its position, is what a colliding new memory destroys. With strict pairwise discrimination and a graph-connectivity/gauge premise, curvature is proven strictly positive on every non-gauge direction.",
+    "results": "Fully proven, exact, closed-form (no perturbative approximation): multiwellPhasePotential_insert_preserves_prior_stationarity, multiwellPhasePotential_line_secondDeriv (exact Dirichlet-form Hessian), multiwellStoredCurvatureWeight_insert_eq_zero_of_cos_eq_one, and multiwellPhasePotential_line_secondDeriv_pos_of_discrimination.",
+    "limits": "Proves a POINTWISE Hessian statement only \u2014 explicitly does NOT infer a neighbourhood of positive curvature, a stable basin over finite displacement, convergence dynamics, cue-withdrawal robustness, finite-time recall, or simultaneous-item capacity.",
+    "v05_mapping": "Gives v0.5 a precise diagnostic for WHY consolidation destroys task A even when A's readout looks unchanged: a new memory's insertion can leave an old pattern's LOCATION exactly stationary (a naive 'did output A move?' check passes) while zeroing that pattern's CURVATURE (the basin goes flat/marginal, so noise or the next task's write trivially knocks it out). Collision is diagnosed by cosine similarity between the new and old stored edge-gaps, i.e. by how similar task B's induced receptive-field pattern is to task A's. Suggests adding a curvature/noise-perturbation-recovery probe at A's solution after consolidating B, not just an accuracy check.",
+    "already_reinvented_in_v04_v05": "No evidence of reinvention; this stationarity-vs-curvature distinction does not appear to be part of v0.5's current A-after-B evaluation, which is reported purely as an accuracy/retention number."
+   },
+   {
+    "name": "Power-Law Persistence Horizon + Spatial\u2013Temporal Memory Bridge",
+    "kind": "power_law_memory",
+    "sources": [
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+     "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean"
+    ],
+    "evidence": "lean_proved",
+    "substrate": "Abstract discrete-time kernel / carrier autocorrelation function; the bridge file additionally types spatial decay exponent \u03b7, dynamic exponent z, temporal decay exponent \u03b1, and a task-signal channel as SEPARATE structures over an unspecified physical carrier.",
+    "what_it_is": "memoryHorizon(kernel,N):=\u03a3_{k<N}kernel(k). For a shifted power-law kernel A/|k+1|^\u03b1 with A>0, \u03b1\u22641, the integrated horizon TENDS TO INFINITY as N\u2192\u221e, with an explicit finite lower bound of order A\u00b7N/N^\u03b1 at every cutoff \u2014 proven via a non-summability argument, not simulation. By contrast ANY nonnegative geometric/exponential kernel A\u00b7q^k has a horizon bounded UNIFORMLY in N by A/(1\u2212q) \u2014 the algebraic-vs-exponential dichotomy is itself a proven theorem. The bridge file composes a supplied dynamic-scaling premise \u03b1=\u03b7/z (an explicit scientific premise, NOT derived from any Green-kernel/BKT-statics theorem), a measured carrier lower-envelope receipt, and a supplied task-readability gain bridge to conclude that if \u03b7\u2264z, the connected TASK signal's own integrated horizon also diverges. A final theorem proves two observations can agree on EVERY carrier coordinate (\u03b7,z,\u03b1,horizon,NPD,ranks) yet differ arbitrarily on the actual task signal.",
+    "results": "Fully proven divergence/boundedness dichotomy (powerLaw_memoryHorizon_tendsto_atTop vs geometric_memoryHorizon_le) and the conditional composition theorem (joint_scaling_yields_unbounded_connectedTaskSignalHorizon); the non-injectivity theorem (forgetConnectedTaskSignal_not_injective) is a concrete finite counterexample construction, not an assumption.",
+    "limits": "Explicitly, repeatedly scoped as NOT proving finite-substrate task-memory capacity, NOT identifying temporal autocorrelation with 'task memory,' PAS, protected rank, NPD, spatial QLRO, or a BKT operating point, and NOT deriving \u03b1=\u03b7/z from physics. The whole chain is CONDITIONAL on three separately-supplied receipts, each independently earned by measurement.",
+    "v05_mapping": "Very likely the actual 'power-law memory proof' the founder is remembering. Gives v0.5 the correct narrow claim to test for: long-tailed/scale-free retention requires the RELEVANT autocorrelation kernel to decay exactly like a power law with exponent \u22641, not just 'slow.' Also warns that even a measured power-law-decaying carrier signal (e.g. an eligibility trace) proves NOTHING about whether task-A performance is retrievable without a separately justified task-readability bridge.",
+    "already_reinvented_in_v04_v05": "No evidence of reinvention; nothing in the v0.5 description currently measures an autocorrelation exponent or invokes a scaling law of this form."
+   },
+   {
+    "name": "Multiplicative (Factorized) Addressable Capacity from Independent Winding Rings",
+    "kind": "capacity",
+    "sources": [
+     "coherence-lattice-compression/docs/analysis/FACTORIZED_SUBSTRATE_2026-07-21.md",
+     "coherence-lattice-compression/docs/analysis/FACTORIZED_SUBSTRATE_PREREG_2026-07-21.md"
+    ],
+    "evidence": "adjudicated_empirical",
+    "substrate": "Twisted-XY topological winding rings (N=16 per factor), F independent rings per register, on the same numpy-deterministic oscillator substrate family as the rest of the July 2026 arc; frozen prereg (commit 30e769b9) before any statistic; 25s CPU/deterministic run.",
+    "what_it_is": "An 'item' is a composite code (s_1,...,s_F)\u2208{-1,0,1}^F written by per-factor drive pulses and read by per-factor winding(). log(capacity)=log(m^F\u00b7fidelity) measured vs F at coupling g=0: fidelity=1.000 for every F\u22644, and the slope of log(capacity) vs F equals log(m)=1.0986 to 4 significant figures (flat single-ring control slope: 8e-17). Segregated-consolidation test (Q2): a NEW item carved into its OWN register while 8 priors sit in their OWN registers gives new-item persist=1 AND all 8 priors retained (8/8) at g=0. Coordinate-wise completion and noisy-cue discrimination both favor the factorized code over a flat/shared store by 2\u20133\u00d7 at every tested load K.",
+    "results": "Frozen verdict tokens: MULTIPLICATIVE_CAPACITY fires (slope=log m exactly); SEGREGATED_ESCAPE fires (new=1, prior=8/8); Q3_GRACEFUL fires; Q4_LOWER_WRONG_RATE fires; the mean-|cos| decorrelation token does NOT fire (a disclosed metric artifact). Independence/segregation breaks at inter-factor/inter-register coupling \u22480.3\u20130.4 J (\u2248\u2153 of the topological hold barrier 1.133 J): fidelity 1.0 to g=0.2, 0.70 at g=0.4, 0.11 at g\u22650.8; segregated retention 8/8 to g=0.1, 6/8 at g=0.2, 2/8 at g=0.4.",
+    "limits": "The m^F capacity is the ADDRESSABLE code space with one item held live per register at a time; SIMULTANEOUS permanent storage of R items still costs one full register per item (linear in items, not exponential). Coordinate-wise completion is ceilinged by m^(revealed coordinates). Dev-tier: numpy motif at N=16, F\u22644, m=3; inter-factor coupling modeled as one geometry (order-of-magnitude g*, not a pinned constant).",
+    "v05_mapping": "If v0.5 wants a single hidden module to host multiple tasks' receptive fields without reserving a full separate module per task, F independent, weakly-coupled sub-factors give an exponentially larger ADDRESSABLE code space from a resource that is only LINEAR in F \u2014 but only below an inter-factor coupling budget of roughly 0.3\u20130.4\u00d7 the module's own attractor/hold barrier; above that, both the exponent and the segregated-consolidation guarantee collapse together. This quantifies how 'segregated' the engaged module's sub-populations need to be for v0.5's fix to hold.",
+    "already_reinvented_in_v04_v05": "No evidence of reinvention in v0.5 as described; v0.5 appears to treat the engaged module as a single undifferentiated receptive field rather than F weakly-coupled sub-factors."
+   }
+  ],
+  "negative_results": [
+   {
+    "name": "Selectivity (sparse/Fisher-EWC/Fiedler-structural gating of a single shared variable) never rescues retention",
+    "sources": [
+     "coherence-lattice-compression/docs/analysis/SELECTIVE_PLASTICITY_2026-07-20.md"
+    ],
+    "lesson": "0 of 40+ tested cells (uniform, top-k sparse, absolute-threshold, Fisher-diagonal EWC-analogue, Fisher\u00d7sparse combined, and a disclosed post-prereg Fiedler structural-importance gate) meet the bar persist\u22650.50 \u2227 kept\u22656/8; the persistence-vs-retention frontier is a single fixed trade-off (total phase displacement, not WHICH bonds move) that no importance/selectivity signal moves. The NO-HOLD control matches-or-beats the held arm everywhere, proving the rule was never content-dependent to begin with. Structural (Fiedler) and error-magnitude (Fisher) importance are themselves near-orthogonal (corr(S,error)=0.04, top-1% bond-set overlap 0.00). Lesson for v0.5: do not try to fix forgetting by being smarter about WHICH parameters of the shared module to update (importance-weighted partial consolidation, EWC-style penalties, spectral/graph-based protection); this entire class is proven+measured futile for a single shared variable. Only a genuinely separate (orthogonal/segregated) coordinate works."
+   },
+   {
+    "name": "Rehearsal/replay does not rescue a shared consolidation medium",
+    "sources": [
+     "coherence-lattice-compression/docs/analysis/TWO_VARIABLE_SUBSTRATE_2026-07-21.md",
+     "coherence-lattice-compression/docs/analysis/CONTINUAL_LOOP_2026-07-21.md"
+    ],
+    "lesson": "Interleaved replay of the catalogue during a shared-medium write did NOT open a safe operating band (REHEARSAL_LOAD_BEARING=NO); replay-into-shared-medium erased BOTH the novel item and the catalogue. In the closed-loop demonstration, segregated consolidation without rehearsal already gives perfect retention (seg=seg+rehearsal exactly, margin 0.000), while adding rehearsal to a SHARED store only partially helps (shared+rehearsal=0.542 vs segregated=1.000). Lesson for v0.5: if tempted to add experience replay on top of shared-module consolidation, expect it to be insufficient unless segregation is fixed first; once segregation is fixed, rehearsal adds nothing measurable."
+   },
+   {
+    "name": "A single bounded fast/slow overlay design does not transfer across substrate scale (empty common operating point)",
+    "sources": [
+     "coherence-lattice-compression/docs/analysis/FASTSLOW_SCALING_2026-07-21.md"
+    ],
+    "lesson": "The gated fast/slow escape survives at 1\u00d7, 2\u00d7, and 4\u00d7 substrate size individually, but the \u03b2 values that satisfy the full bar at each size are DISJOINT sets ({0.50\u20130.80,2.0\u20133.0} at 1\u00d7, {0.35\u20130.40,1.5\u20133.0} at 2\u00d7, {1.00\u20131.25} at 4\u00d7) and move NON-MONOTONICALLY with size; an earlier power-law extrapolation of the surviving band was explicitly tested and FALSIFIED by the 4\u00d7 data, and is reported as falsified rather than dropped. Catalogue protection is exactly scale-free (8/8,12/12,14/14 kept at every \u03b2, every N) but novel-carving capacity is not. Lesson for v0.5: do not assume bounded-overlay/gated-register hyperparameters tuned at one hidden-module size transfer to a larger or smaller model; budget a fresh per-size calibration sweep and do not trust a two-point extrapolation."
+   },
+   {
+    "name": "Mean-cosine ('decorrelation') is a misleading metric for a degenerate/collapsed store",
+    "sources": [
+     "coherence-lattice-compression/docs/analysis/FACTORIZED_SUBSTRATE_2026-07-21.md"
+    ],
+    "lesson": "The factorized (healthy, discriminating) code has HIGHER mean |cos| (\u22480.32) than the flat/shared store (\u22480.25\u20130.32) even though the flat store's wrong-item retrieval rate is far worse (up to 0.95 vs 0.47) \u2014 a collapsed store's few surviving patterns happen to be mutually orthogonal Fourier modes, which looks like good decorrelation on a naive cosine metric while reflecting catastrophic capacity collapse. Lesson for v0.5: do not rely on a bare mean-cosine-similarity instrument to check whether per-task receptive fields are decorrelated enough to coexist without also checking operational retrieval/task accuracy."
+   },
+   {
+    "name": "An already-implemented two-timescale (K_slow/K_fast) Hebbian consolidation ratchet was found to freeze entirely or destroy structural bridges in production",
+    "sources": [
+     "lattice_engine/journal/2026-05-25-six-arm-canonical-architecture-and-k-slow-stasis.md",
+     "lattice_engine/journal/2026-04-27-apr49-drift-and-frozen-default-hypothesis.md",
+     "papers/current/lattice_theory/canonical_hebbian_reconsolidation_theorem.md"
+    ],
+    "lesson": "The canonical LT-181 c_elig-gated K_slow/K_fast reconsolidation ratchet (a two-timescale fast/slow consolidation mechanism structurally similar to what v0.5 needs) was implemented in lattice_engine/src/fields.rs::CouplingField::consolidate() and then found, across a six-arm scaling study, to exhibit K_slow STASIS in several configurations (K_slow pinned at its clamp or init value the entire run, never actually ratcheting) and, separately, a race condition where the Hebbian K_slow ratchet outpaces the Shannon-CLR bridge-protection mechanism, causing inter-cluster bridges to decay below the critical coupling and multi-scale structure to collapse. Lesson for v0.5: a two-timescale/eligibility-gated consolidation mechanism is not self-evidently safe just because it has a fast/slow split \u2014 it needs its OWN protection budget or one learning mechanism can silently outrun and undo another's protective effect; test for a 'consolidation never actually moves' failure mode as well as a 'moves too much, too fast' one."
+   },
+   {
+    "name": "A negative power-law-memory result (v1: NULL) was later shown to be an instrument-bias artifact, not a physical fact",
+    "sources": [
+     "EDGE_MEMORY_V2_VERDICT_2026-07-05.md (Foundation-repo worktree, e.g. wt-fable-intake/docs/)"
+    ],
+    "lesson": "The first-generation edge-memory experiment (v1) returned a NULL verdict for power-law/scale-free memory in the oscillator lattice; the v2 rerun, using a bidirectionally-calibrated measurement instrument (certified against known ground-truth power-law and decoy/spin-glass cases before trusting any result), reproduced v1's NULL under the OLD (biased) estimator (drift 0.52) but got a clean, near-zero-bias result (0.02) and a CONFIRMED memory verdict under the new instrument, in a specific marginal/critical (QLRO) coupling band. Lesson for v0.5 and the wider program: before accepting a null result about memory persistence as evidence a mechanism doesn't exist, verify the measurement instrument is calibrated against known positive and negative controls \u2014 an uncalibrated estimator can manufacture a false null."
+   }
+  ],
+  "recommended_v05_design": "The founder is right that the program already has both pieces, but they live at different altitudes and neither has actually been wired into v0.5 yet -- that gap, not a missing idea, is the reinvention problem.\n\n1) Diagnose before redesigning. First check whether v0.5's winner-take-all module assignment ever routes task A and task B to the SAME module/receptive-field region. The formal result set (RetentionPlasticity.lean's retention_forces_zero_plasticity, ContinualAssociationControls.lean's collision_cannot_both_learn, SELECTIVE_PLASTICITY_2026-07-20's irreducible single-shared-variable frontier) all say, independently and in different substrates, that if two tasks' effective update directions on a shared parameter block are non-orthogonal (generic for a reused module), NO amount of smarter consolidation, gating, importance-weighting, or rehearsal on that shared block can prevent forgetting -- it is not a tuning problem, it is provably impossible in that regime. The A-after-B numbers (0.88-0.94 -> 0.21-0.44) are consistent with exactly this forced regime, not with a merely-suboptimal hyperparameter.\n\n2) The one proven+validated escape is segregation, not smarter sharing. Do not spend more effort on selective/importance-gated partial updates to the shared module (proven futile: SELECTIVE_PLASTICITY tested sparse, Fisher-EWC, and Fiedler-structural gating exhaustively, 0/40+ cells passed) or on rehearsal/replay into the shared module (proven insufficient: TWO_VARIABLE_SUBSTRATE, CONTINUAL_LOOP Q3). Instead give each winning module a RESERVED, low-coupling (empirically below roughly 0.3-0.4x the module's own attractor/hold barrier per FACTORIZED_SUBSTRATE and FASTSLOW_SCALING) sub-partition of its receptive field per task -- turn \"winner-take-all among modules for ONE shared receptive field\" into \"winner-take-all among modules PLUS a segregated per-task register within the winner.\" This is exactly the TWO_VARIABLE_SUBSTRATE -> FACTORIZED_SUBSTRATE -> CONTINUAL_LOOP escape, which achieved retention flat at 1.000 through 8 accumulated tasks in a live closed loop of the same oscillator-substrate family, and is backed by segregated_escape as an exact theorem, not just an empirical trend.\n\n3) Reuse the existing gate, change what it gates. v0.5's bistable/inhibition WTA and mismatch-reset search already implement the necessary \"engagement gate\" (ContinualAssociationControls' mismatch_opens / matched_success_no_permission is the formal version). Keep that gate, but route its output to select WHICH segregated register to write, rather than gating an overwrite of the one shared register. FASTSLOW_SCALING already shows the addressing side is cheap: R=4 gated registers on one medium are addressed by an existing 14.7%-cue steering signal with no oracle needed and no medium-level span limit.\n\n4) Bound and audit the consolidation write itself. Replace an unconstrained competitive consolidation with a ridge/regularized-gain update (divide by innovation-energy+lambda, not by innovation-energy alone) so it cannot blow up near a saturated receptive field, and gate the COMMIT of a consolidation step on a cheap protected-retention check before accepting it (ThermalEpochCapitalLegality's pattern: no consolidation credit without evidence the protected measure did not decrease; rollback otherwise) -- the same shape of fix found MISSING in the already-deployed K_slow/K_fast Hebbian ratchet, whose consolidation was found to sometimes freeze or race ahead of its own protection mechanism.\n\n5) Instrument centered-EP training against the eight-term residual ledger (CenteredEPRefinesTwoSlotProtectedUpdate) to rule out mundane leakage (finite nudge size, incomplete settling, sampling noise, calibration/observation error, or a mismatch between the EP loss gradient and the local consolidation rule actually implemented) as the dominant forgetting channel before attributing all of the collapse to the architecture.\n\n6) Do not expect power-law/eligibility-trace tricks to fix cross-task forgetting -- that answers a different question. PowerLawMemoryHorizon.lean + SpatialTemporalMemoryBridge.lean prove only that an algebraically-decaying (exponent<=1) autocorrelation kernel gives a divergent idealized cutoff horizon, conditional on a separately-justified scaling law and task-readability bridge -- explicitly not a finite-substrate task-memory-capacity theorem. The one empirically CONFIRMED power-law-memory result in the program (EDGE_MEMORY_V2_VERDICT_2026-07-05: certified scale-free memory in a marginal/critical QLRO coupling band of a 2D XY lattice) answers \"does the substrate's own autocorrelation persist algebraically at a critical coupling,\" not \"does consolidating task B destroy task A\" -- conflating the two would be a genuine reinvention-adjacent mistake. That confirmed result currently lives only in an unmerged Foundation-repo worktree (branch fable/intake-20260818, duplicated in foundation-alpha-readout/ and wt-fluid-*/) and is NOT reflected in the mainline coherence-lattice-compression/docs/analysis (whose own MECHANISM_AUDIT_2026-07-22.md still calls the underlying edge-memory experiment un-run) -- that mainline doc should be reconciled before anyone re-derives or re-nulls this result again.\n\n7) Treat MECHANISM_AUDIT_2026-07-22.md's own finding as a warning about process, not just substrate: the SAME program has repeatedly validated mechanisms (segregated stores, gated registers, factorized capacity) in scout-tier rigs and then left them unwired in the very next \"live loop\" iteration. The risk for v0.5 is a repeat of that exact pattern -- explicitly wire segregation and gating into v0.5's actual training loop this time, and run the SELECTIVE_PLASTICITY/TWO_VARIABLE-style hostile controls (a NO-HOLD control, a SHARED-vs-GATED-read control, a matched-total-displacement control) against v0.5 itself as an acceptance test, rather than writing another one-off scout script that again gets shelved in an audit doc.",
+  "coverage_note": "Read in full: all 14 Lean files the founder's brief called \"already located\" under /Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/ (PowerLawMemoryHorizon, SpatialTemporalMemoryBridge, SequentialAddressedLearning, OnlineAddressedLearning, AddressedBankInterference, ApproximateProtectedRetention, RegularizedProtectedInnovation, RetentionPlasticity, CenteredEPRefinesTwoSlotProtectedUpdate, ThermalEpochCapitalLegality, ContinualAssociationLineage, MultiwellPhaseMemory, MultiwellPhaseMemoryCurvature in full; ContinualAssociationControls.lean sampled ~300 of 1047 lines -- the load-bearing theorem names (mismatch_opens, matched_success_no_permission, collision_cannot_both_learn, joint_success_probability, actual_protected_B) were read with context, but roughly 700 lines of protocol-field/encoding bookkeeping lemmas were not read line by line).\n\nWithin the assigned scope (coherence_lattice, excluding node_modules/.git/large binaries/the nested ./foundation copy), read in full: coherence-lattice-compression/docs/analysis/{CONTINUAL_LOOP_2026-07-21.md, TWO_VARIABLE_SUBSTRATE_2026-07-21.md, FACTORIZED_SUBSTRATE_2026-07-21.md, GATED_REGISTER_IMPACT_2026-07-21.md, SELECTIVE_PLASTICITY_2026-07-20.md, MECHANISM_AUDIT_2026-07-22.md, FASTSLOW_SCALING_2026-07-21.md}. These seven were treated as the anchor set the founder pointed to and are the best-supported claims in this report.\n\nWhile searching for the specific July-2026-dated memory/forgetting corpus, I discovered that Foundation-repo worktrees checked out elsewhere in this workspace (wt-fable-intake/, foundation-alpha-readout/, wt-fluid-bilinear-packet/, wt-fluid-ci-count-repair/ -- each a git worktree of the separate repo git@github.com:project-89/Foundation.git, verified via `git remote -v`) contain EDGE_MEMORY_PREREG_2026-07-04.md, EDGE_MEMORY_TEST_2026-07-05.md, EDGE_MEMORY_V2_PREREG_2026-07-05.md, EDGE_MEMORY_V2_VERDICT_2026-07-05.md, and RETENTION_PLASTICITY_LEAN_2026-07-21.md, none of which exist in the mainline coherence-lattice-compression/docs/analysis tree (confirmed absent there, and confirmed via `git log` to be genuine commits in the Foundation repo, not fabricated). I read EDGE_MEMORY_V2_VERDICT_2026-07-05.md and RETENTION_PLASTICITY_LEAN_2026-07-21.md in full since they bear directly on the founder's power-law-memory question and on RetentionPlasticity.lean's provenance; I did not read EDGE_MEMORY_PREREG/TEST_2026-07-05.md or the underlying edge_memory_v2.py/edge_memory_v2_results.json in that worktree (only confirmed their existence and that a FROZEN, results-less snapshot of edge_memory_v2.py is separately vendored into coherence-lattice-compression/scripts/analysis/lmh_vendor/, which is why MECHANISM_AUDIT_2026-07-22.md -- reading only that vendored snapshot -- correctly reports it as un-run from the mainline's point of view).\n\nSkimmed headers/abstracts only (not fully read) in papers/current/lattice_theory/: canonical_hebbian_reconsolidation_theorem.md (LT-181), da1_kbulk_bkt_theorem.md, bkt_clr_interplay_theorem.md, v4_episodic_memory_theorems_2026_05_07.md, living_memory_explained.md; and lattice_engine/docs/MEMORY_PRODUCT_SPEC_2026-07-05.md (the MNEME/Flash-archive product spec -- an existing, partly-validated LM-level \"no forgetting via external editable memory\" architecture, distinct from oscillator-substrate consolidation, not built out as a full mechanism entry above for space but worth flagging as a fourth already-existing answer to \"learning without forgetting\": it sidesteps weight consolidation entirely via an entity-addressed external archive plus logit-bias steering, with continual-learning-without-catastrophic-collapse reported as VALIDATED, SCOPED). Grep-only (not read) hits in lattice_engine/journal/{2026-04-27-apr49-..., 2026-05-25-six-arm-...} surfaced the K_slow-stasis/bridge-death negative result cited above; I did not read either journal entry in full, only the matched lines plus surrounding context via sed.\n\nNot examined at all, for time: the other ~35 SELECTIVE/TWO_VARIABLE/FACTORIZED-adjacent July-2026 analysis docs in coherence-lattice-compression/docs/analysis (e.g. RULE_CAPACITY, MEMORY_DISCRIMINATION, KNOWLEDGE_LOSS_ATTRIBUTION, PROBE_VALIDITY, RETAINED_KEY_SIGNAL, TARGET_INFORMATION, TRACE_LAW, LMH_* files) beyond their citations inside GATED_REGISTER_IMPACT_2026-07-21.md's audit table; the ~80 remaining papers/current/lattice_theory/*.md files; the top-level journal/ directory (190 files, none dated after 2026-05-27, so the July 2026 corpus this task asked about appears to live specifically in coherence-lattice-compression/docs/analysis and in the separate Foundation-repo worktrees, not in this journal/ folder); experiments/fss/ (kbulk finite-size-scaling of the BKT constant -- related to the K_bulk/alpha derivation context but not directly to cross-task memory, so deprioritized); and the lattice_engine Rust source itself beyond the journal-file grep hits. No files were edited, committed, or run; only Read/Bash(cat,sed,grep,find,ls,git log/remote/branch) were used, consistent with the read-only constraint."
+ },
+ "top": [
+  {
+   "name": "Retention-plasticity impossibility + segregated escape",
+   "kind": "learning_without_forgetting",
+   "sources": [
+    "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+    "docs/RETENTION_PLASTICITY_LEAN_2026-07-21.md",
+    "docs/reviews/external_review_2026-09-22/gapmap/group_memory.md"
+   ],
+   "evidence": "lean_proved",
+   "substrate": "Abstract real inner-product space, single shared coupling variable w, prior code c, single-variable write u=a*cnew; rooted at the real Kuramoto coupling space via kuramotoEnergy_eq_neg_inner.",
+   "what_it_is": "displacement_plasticity_relation: displacement of a prior code and the new encoding are the same amplitude read through two overlaps. retention_forces_zero_plasticity (load-bearing): if codes are non-orthogonal, zero displacement of the old code FORCES zero new encoding, exact, no smallness hypothesis. segregated_escape: a genuinely orthogonal second coordinate achieves non-zero new encoding at zero displacement of the old code.",
+   "results": "No sorry, blessed-three axioms only. Core finding: within one overlapping shared variable, lossless retention and any real new learning are provably incompatible; the only proven escape is orthogonality/segregation.",
+   "limits": "Model is a rank-one write (one amplitude along one new-code direction); does not model nonlinear carve dynamics, capacity, decay, replay or consolidation. Algebraic core of a dev-tier empirical finding, not a promotion of it.",
+   "v05_mapping": "v0.5's A-after-B forgetting is exactly this shape: task A and B share one module's receptive field (one coupling variable). If A's and B's target encodings are non-orthogonal there, no consolidation rule can retain A while learning B in that same variable. WTA module selection segregates which module fires, not whether the winning module's own write stays orthogonal to what it already stores.",
+   "already_reinvented_in_v04_v05": "Partially, wrong granularity: v0.5's WTA is inter-module segregation only; the proven escape (intra-module orthogonal write) is not implemented."
+  },
+  {
+   "name": "Protected-innovation / ridge-regularized addressed-write chain",
+   "kind": "learning_without_forgetting",
+   "sources": [
+    "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/AddressedBankInterference.lean",
+    "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+    "Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean",
+    "Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean"
+   ],
+   "evidence": "lean_proved",
+   "substrate": "Finite-dim real inner-product space with an orthonormal protected cue family and a delta-rule/addressed-bank readout; later files add a ridge parameter lambda and supplied EP telemetry.",
+   "what_it_is": "Chain of exact results: an online delta write on cue c moves any other readout d by exactly gain*error*<c,d> (zero iff orthogonal); writing along the component of a new cue orthogonal to the protected family ('protected innovation') corrects the new target exactly while preserving every protected old readout exactly; RegularizedProtectedInnovation replaces the exact (possibly unbounded) gain with error/(innovation-energy+lambda), still preserving old readouts exactly, contracting new-cue error by lambda/(energy+lambda); ApproximateProtectedRetention bounds forgetting of old readouts by eps*||cue|| for an eps-close physical write; CenteredEPRefinesTwoSlotProtectedUpdate gives an exact 8-term residual decomposition tying a real centered-EP write to this ridge-protected update.",
+   "results": "All exact identities/inequalities, no sorry. lambda/(||innovation||^2+lambda) is the quantitative retention-vs-plasticity dial.",
+   "limits": "Requires a supplied ORTHONORMAL protected cue family; deterministic linear algebra only, no nonlinear settling, no cue discovery, no capacity bound, no replay.",
+   "v05_mapping": "Directly actionable and currently unused: instead of unconstrained competitive consolidation of the shared module's receptive field, v0.5 could keep an explicit (ridge-)orthonormal record of task A's already-consolidated directions and restrict B's consolidation write to the regularized innovation component orthogonal to it, auditing leakage via the 8-term residual ledger.",
+   "already_reinvented_in_v04_v05": "Not reinvented: v0.5's consolidation is reported as unconstrained retuning with no orthogonal-projection or ridge term against prior directions."
+  },
+  {
+   "name": "SH05 continual-association lineage: adjudicated toy of mismatch-gated A-then-B learning with quantified A-retention",
+   "kind": "learning_without_forgetting",
+   "sources": [
+    "Foundation/Rung0_Substrate/ContinualAssociationLineage.lean",
+    "Foundation/Rung0_Substrate/ContinualAssociationControls.lean",
+    "docs/reviews/mechanism_harvest_2026-09-26/README.md",
+    "docs/reviews/external_review_2026-09-22/foundations/C_learning.md"
+   ],
+   "evidence": "lean_proved",
+   "substrate": "2-cell, binary-phase noisy-oscillator readout system with bounded integer training counters and a probabilistic finite-tape measure; not a continuous multi-module network.",
+   "what_it_is": "Acquire A on cell 0 (twice) and B on cell 1, then a 'grant' mismatch gate opens a bounded write-permission window only when the decoded port is cell 0 AND the fresh prediction disagrees with the observed outcome. sh05_same_learner_finite_contract proves: with probability >=87/256, acquisition succeeds, mismatch detection fires, and the 8-step gated revision achieves target risk <=1/2-1/2048 on the revised cell 0, while cell 1 (task B) is provably untouched throughout.",
+   "results": "Exact finite-measure-theoretic theorem, kernel-checked; independently classified PROVED-TOY (correct but a tiny 2-cell/binary instance) by the 2026-09-22 external review.",
+   "limits": "2 cells, binary phases, handcrafted revision tape. B's retention here is trivial: A and B occupy physically disjoint coordinates, so segregation -- not the gate -- is what guarantees non-interference.",
+   "v05_mapping": "Closest adjudicated analogue of v0.5's own mismatch-reset search: gate consolidation on prediction error. But the proof's retention guarantee comes from A/B occupying disjoint cells, not from gating alone -- v0.5 would need an analogous orthogonality/segregation guarantee (see RetentionPlasticity) inside its shared module for the same property to hold there.",
+   "already_reinvented_in_v04_v05": "The mismatch-gated write trigger appears independently reinvented in v0.5; the address-segregation property that makes SH05's retention proof actually work has not been."
+  },
+  {
+   "name": "T-MEM capacity theorem + EDGE_MEMORY_V2: power-law (divergent-horizon) temporal persistence at a critical/QLRO phase",
+   "kind": "power_law_memory",
+   "sources": [
+    "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+    "Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean",
+    "docs/TMEM_CAPACITY_2026-07-05.md",
+    "docs/living_mind_paper/05_memory_criticality.md"
+   ],
+   "evidence": "adjudicated_empirical",
+   "substrate": "Stationary reservoir / 2D-XY lattice at varying coupling beta=K/D; the Lean file formalizes the abstract kernel-summation math independent of any specific physical substrate.",
+   "what_it_is": "TMEM_CAPACITY: exponential autocorrelation C gives a bounded persistence horizon ~tau; power-law C~tau^-alpha (0<alpha<1) gives a divergent horizon growing as T^(1-alpha), both-way verified numerically (PASS 8/8). PowerLawMemoryHorizon.lean proves the exact Lean half: a shifted power kernel A/(k+1)^alpha with alpha<=1 has its finite horizon sum diverging as N->infinity, with a quantitative N^(1-alpha) lower bound. SpatialTemporalMemoryBridge.lean gives the typed, conditional bridge from spatial/dynamic exponents through a supplied task-readability bridge to an unbounded family of task-signal horizons (explicitly not a capacity or BKT-dynamics claim). EDGE_MEMORY_V2 measured this on a real lattice: CONFIRMED power-marginal plateau at beta in 1.12-1.60+, measured alpha down to 0.027-0.127, 1/e memory time exploding from O(1) to >=2000 near/above criticality.",
+   "results": "T-MEM: DERIVED+CARRIED, numerically PASS 8/8. EDGE_MEMORY_V2: MEASURED CONFIRMED (3/3 seeds). A companion capacity audit shows this is an N2 (persistence) statement only; total input-reconstruction capacity stays bounded by N in both regimes, and associative capacity has its own unrelated classical ceiling (~0.038 patterns/oscillator).",
+   "limits": "Describes how long a fixed, untrained reservoir's OWN activity autocorrelates, not retention of a learned coupling across sequential tasks -- a different sense of 'memory' than catastrophic forgetting. The direct follow-up (critical-carry, testing whether this helps EP-vs-BPTT temporal credit assignment) returned AMBIGUOUS, not a positive result.",
+   "v05_mapping": "Answers a different question than v0.5's A-after-B forgetting; should not be conflated with the RetentionPlasticity/Multiwell/protected-innovation family, which is what actually addresses cross-task weight retention.",
+   "already_reinvented_in_v04_v05": "Not applicable: v0.5 uses mismatch-reset Stuart-Landau dynamics, not a criticality-tuned autocorrelation mechanism."
+  },
+  {
+   "name": "Retention\u2013Plasticity Impossibility + Segregated Escape",
+   "kind": "learning_without_forgetting",
+   "sources": [
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+    "wt-fable-intake/docs/RETENTION_PLASTICITY_LEAN_2026-07-21.md (Foundation-repo worktree)",
+    "coherence-lattice-compression/docs/analysis/SELECTIVE_PLASTICITY_2026-07-20.md",
+    "coherence-lattice-compression/docs/analysis/TWO_VARIABLE_SUBSTRATE_2026-07-21.md"
+   ],
+   "evidence": "lean_proved",
+   "substrate": "Abstract real inner-product space V (rooted concretely at the Kuramoto coupling space EuclideanSpace \u211d(Fin n \u00d7 Fin n), with coherence energy as the Frobenius readout via kuramotoEnergy_eq_neg_inner).",
+   "what_it_is": "For a shared state w, a prior code c with readout \u27e8w,c\u27e9, and a single-variable (rank-one) write u=a\u2022cnew: displacement of the prior code = \u27e8u,c\u27e9 (writeDisplacement_eq, state-independent \u2014 the 'holographic' fact). THE EXACT TIE: \u27e8a\u2022cnew,c\u27e9\u00b7\u27e8cnew,cnew\u27e9 = \u27e8a\u2022cnew,cnew\u27e9\u00b7\u27e8cnew,c\u27e9 (displacement_plasticity_relation). THE IMPOSSIBILITY (load-bearing, retention_forces_zero_plasticity): if \u27e8cnew,c\u27e9\u22600 (codes overlap), zero displacement of c FORCES zero new encoding on cnew \u2014 exact, no smallness/genericity hypothesis. THE ESCAPE (segregated_escape, non-vacuity complement): a SEGREGATED second coordinate csecond \u22a5 c achieves a genuinely non-zero new encoding at exactly zero displacement of c. Rooted on the real Kuramoto couplings via kuramotoEnergy_eq_neg_inner.",
+   "results": "Kernel-clean Lean build, zero sorries, axioms = [propext, Classical.choice, Quot.sound] only (verified via #print axioms per the review note). This is the algebraic core certifying, as an exact theorem, the SELECTIVE_PLASTICITY_2026-07-20 empirical finding that the stability\u2013plasticity frontier is irreducible for the entire pair-local single-shared-variable class (uniform, sparse-topk, Fisher-EWC, Fiedler-structural gating all tested: 0 of 40+ cells meet persist\u22650.50 \u2227 kept\u22656/8), and the TWO_VARIABLE/FACTORIZED_SUBSTRATE finding that a genuinely orthogonal second variable escapes it exactly.",
+   "limits": "Deliberately minimal model: a rank-one write u=a\u2022cnew is the honest shadow of a pair-local single-variable rule; it does NOT model the nonlinear sin(\u03b8_i\u2212\u03b8_j\u2212\u03b4) carve dynamics, capacity, decay, or consolidation. The escape is an EXISTENCE statement, not a claim that any particular gated/factorized organ is a deployed capability.",
+   "v05_mapping": "This is the exact formal statement of v0.5's bug. v0.5's 'competitive consolidation of the engaged module's input receptive field' writes task B's update into the SAME shared hidden module's receptive-field vector that encodes task A \u2014 a single shared coupling variable with non-orthogonal (holographically overlapping) task codes. RetentionPlasticity.lean proves this makes forgetting-free consolidation impossible in principle: with \u27e8cnew,c\u27e9\u22600, zero displacement of A's readout forces zero new encoding of B, and any real encoding of B necessarily displaces A. The only proven exit is segregated_escape: give B a write direction orthogonal to A's code \u2014 a reserved, non-shared piece of the receptive field, not a smarter way to share the same piece.",
+   "already_reinvented_in_v04_v05": "Not reinvented at the proof level, but reinvented at the phenomenon level: v0.5's A-after-B collapse (0.88\u20130.94 \u2192 0.21\u20130.44) IS an empirical instance of exactly this theorem's forced regime. v0.5's WTA + bistable-inhibition gating structurally resembles the necessary-but-not-sufficient engagement gate; it gates WHEN a module is written, not WHETHER that write lands in a segregated coordinate, so the impossibility still bites."
+  },
+  {
+   "name": "Orthogonal-Cue Addressed Delta-Rule Family (Sequential/Online Addressed Learning)",
+   "kind": "learning_without_forgetting",
+   "sources": [
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/AddressedBankInterference.lean"
+   ],
+   "evidence": "lean_proved",
+   "substrate": "Abstract real inner-product space V; a finite family of 'cues' c_i \u2208 V addressing scalar targets via linear readout \u27e8w,c_i\u27e9.",
+   "what_it_is": "One-sample delta rule w' = w + \u03b7(y\u2212\u27e8w,c\u27e9)\u2022c. Exact law: the addressed target error is multiplied by (1\u2212\u03b7\u27e8c,c\u27e9) each step (1\u2212\u03b7 at unit cue) \u2014 exact non-expansive/contraction fence for 0\u2264\u03b7\u22642, exact expansion for \u03b7>2. Exact collateral law: an update on cue c displaces any other readout d by exactly \u03b7\u00b7error\u00b7\u27e8c,d\u27e9 \u2014 zero if d\u22a5c. Composed: delta updates on orthogonal cues commute exactly; a finite schedule over an ORTHONORMAL cue family recovers every scheduled target exactly and later orthogonal writes never erase an earlier one; for a finite addressed bank, off-address 'crosstalk' at a query is bounded by (count)\u00d7(amplitude bound)\u00d7(coherence bound), with orthonormal cues giving EXACTLY ZERO crosstalk while identical unit cues collide completely.",
+   "results": "All results are exact finite-sum identities/inequalities (no asymptotic or probabilistic approximation): addressedTargetError_after_delta, addressedDelta_unit_nonexpansive/_strictly_contracts/_expands_of_two_lt, addressedDeltaUpdate_commute_of_orthogonal, applyAddressedCorrections_recovers_mem/_all, addressedBank_readout_eq_gram, orthonormal_cues_zero_crosstalk, and identical_unit_cues_full_collision are all proven with no sorries; the crosstalk bound abs_addressedBankCrosstalk_le is a genuine worst-case finite-sum bound, not a probabilistic capacity estimate.",
+   "limits": "Deterministic, finite, exact linear-algebra identities only \u2014 explicitly NOT a proof of cue discovery, noisy/non-stationary convergence, nonlinear representation learning, replay, or consolidation. A non-hostile control is explicit too: two updates on the SAME cue with different targets need not commute.",
+   "v05_mapping": "This is the clean, provable version of 'protect old tasks by writing new ones on an orthogonal address.' If v0.5's per-task receptive-field writes could be arranged as updates along mutually orthogonal directions within the shared module's parameter space, retention across an arbitrary finite task schedule is exact. The crosstalk bound also gives v0.5 a concrete diagnostic: measure the pairwise coherence \u27e8c_A,c_B\u27e9 of the effective per-task update directions in the engaged module.",
+   "already_reinvented_in_v04_v05": "No evidence of reinvention; this is a cleaner, exact-algebra version of what SELECTIVE_PLASTICITY/TWO_VARIABLE already established empirically for the oscillator substrate."
+  },
+  {
+   "name": "Ridge-Regularized Protected Innovation + Physical-Implementation Error Budget",
+   "kind": "learning_without_forgetting",
+   "sources": [
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/ApproximateProtectedRetention.lean"
+   ],
+   "evidence": "lean_proved",
+   "substrate": "Abstract real inner-product space V with a finite orthonormal 'protected' cue family (the already-consolidated catalogue) and one new proposed cue.",
+   "what_it_is": "protectedInnovation = the component of a new cue orthogonal to the whole protected family. The EXACT correction gain divides the current readout error by \u2016protectedInnovation\u2016\u00b2, which can blow up near a saturated protected span; the regularized version divides by (\u2016protectedInnovation\u2016\u00b2+\u03bb), \u03bb>0. Proven: (i) ridge regularization still preserves EVERY protected readout EXACTLY; (ii) the gain magnitude is bounded by |error|/\u03bb; (iii) the new-cue target error contracts by the exact factor \u03bb/(\u2016innovation\u2016\u00b2+\u03bb); (iv) hostile saturation control: an already-protected cue has zero innovation, so the channel is provably a no-op. ApproximateProtectedRetention then shows that if a PHYSICAL device write is only within \u03b5 of this ideal update in norm, every protected readout is forgotten by at most \u03b5\u00b7\u2016cue\u2016, and the new-cue target error inherits the exact ridge-contraction factor plus an additive \u03b5\u00b7\u2016newCue\u2016 term.",
+   "results": "All exact inequalities/identities: regularizedProtectedInnovationUpdate_preserves_readout, abs_regularizedProtectedInnovationGain_le, addressedTargetError_after_regularizedProtectedInnovation, regularizedProtectedInnovation_strictly_contracts, approximateProtectedRetention(_unit), observedProtectedForgetting_le, physicalTargetError_le_regularizedFactor_add \u2014 the noise/hardware-error term is carried explicitly through every downstream theorem rather than hidden in an unquantified epsilon.",
+   "limits": "Regularization deliberately sacrifices exact one-step correction for boundedness; this is a supplied-parameter (\u03bb) family, not a proof that any particular \u03bb is optimal, and it says nothing about how the 'protected orthonormal family' is discovered or maintained orthonormal over time.",
+   "v05_mapping": "Directly applicable recipe for v0.5's 'competitive consolidation' step: gain-limit the consolidation update by a ridge term so it cannot blow up when the module's receptive-field span is nearly saturated, and budget the physical/EP-noise error as an explicit additive forgetting term. Also gives a hostile-control regression test: presenting an already-learned task as 'new' should produce a genuine no-op, not spurious drift.",
+   "already_reinvented_in_v04_v05": "No evidence of reinvention. v0.5's centered EP + competitive consolidation appears to implement an unconstrained (non-ridge-limited) update; this family's bounded-gain + explicit epsilon-budget machinery is a ready-made upgrade path rather than something already duplicated."
+  },
+  {
+   "name": "Centered Finite-Temperature EP \u2192 Protected-Update Residual Ledger",
+   "kind": "learning_without_forgetting",
+   "sources": [
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/CenteredEPRefinesTwoSlotProtectedUpdate.lean"
+   ],
+   "evidence": "lean_proved",
+   "substrate": "Finite Gibbs ensemble over a reciprocal two-slot (previous/live) carrier, with a scalar parameter path constrained to move only along the protected innovation direction.",
+   "what_it_is": "Exact finite-ensemble equilibrium propagation supplies the true zero-nudge expected-loss gradient (exactGradient) along the protected-innovation path. This is explicitly NOT identified with the ridge-protected correction gain \u2014 their mismatch is named epProtectedAlignmentResidual. The centered (\u00b1nudge) empirical contrast is exactly decomposed into six additive stages: exactGradient + nudgeError + settleError + samplingError + calibrationError + observationError (an exact ring identity, not a bound). A further exact decomposition attributes the gap between an actual physical write and the ideal regularized protected update to EIGHT named residuals: device-write, projection, EP-alignment, nudge, settle, sampling, calibration, observation \u2014 each with its own coefficient, none silently absorbed.",
+   "results": "Fully proven identity (centeredEP_physicalUpdate_sub_regularizedProtectedUpdate) plus a quantitative norm bound via an 8-term triangle inequality (norm_centeredEP_physicalUpdate_sub_regularizedProtectedUpdate_le); a conditional zero-residual corollary shows exact equality with the ideal protected update is recovered only when all six scalar errors vanish AND the EP gradient aligns with the ridge gain AND the physical write follows the exact innovation direction.",
+   "limits": "No theorem here bounds any of the eight residuals for any real substrate, or proves settling/sampling concentration, calibration accuracy, or nonzero-innovation \u2014 it is a bookkeeping/ledger result, deliberately not a device certificate. Proves nothing about task success, protected-rank growth, or delay acquisition.",
+   "v05_mapping": "v0.5 explicitly uses centered equilibrium-propagation learning. This file names, precisely, eight independent places v0.5's centered-EP training could be leaking interference into the (nominally protected) shared receptive field even if the intended update rule were non-forgetting on paper: finite \u00b1nudge size, incomplete settling before the \u00b1nudge readout, finite-sample noise, miscalibration, observation error, the EP-gradient-vs-local-rule gap, the implemented-direction-vs-true-innovation-direction gap, and residual device/numerical error.",
+   "already_reinvented_in_v04_v05": "Unknown/unlikely \u2014 nothing in the v0.5 description indicates it separately instruments nudge/settle/sampling/calibration/observation error as named quantities; this looks like an unused diagnostic tool rather than something already reinvented."
+  },
+  {
+   "name": "Continual Association Lineage/Controls \u2014 mismatch-gated noisy-oscillator sequential learning with a collision hostile control",
+   "kind": "learning_without_forgetting",
+   "sources": [
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/ContinualAssociationLineage.lean",
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/ContinualAssociationControls.lean"
+   ],
+   "evidence": "lean_proved",
+   "substrate": "A finite, noisy oscillator cue-readout system: discrete integer 'cells' read out through a noisy phase sensor (|noise|\u22641/16), trained by bounded local association learning with an explicit probabilistic training-word measure.",
+   "what_it_is": "'execute'/'observe' write a (cell,outcome) pair with bounded per-step displacement. Proven for a 3-job schedule (learn A, reinforce A, learn B on a different cell): afterB retains A EXACTLY on the untouched cell, while both A and B cross an explicit balanced-risk bar with probability \u226529/32. A gating layer formalizes mismatch-triggered learning: matched_success_no_permission proves a CORRECT prediction opens no write permission; mismatch_opens proves an INCORRECT prediction opens exactly an 8-step write permission for that cell only; other_port/absent_prediction/ambiguous_port_no_permission are hostile controls proving the gate stays closed elsewhere. The full pipeline composes acquisition + mismatch-detection + revision into joint_success_probability\u226587/256 and proves actual_protected_B: after a full mismatch-triggered REVISION of cell 0, cell 1 (task B) is retained exactly. collision_cannot_both_learn proves that when a third cue collides onto the SAME sensing class/cell as an existing association, the two truly CANNOT both be learned.",
+   "results": "Concrete numeric probability bounds from an actual probability measure over training words (29/32 for 3-step acquisition, 3/4 for an 8-step revision run, 87/256 joint), not idealized convergence assumptions; all cell-index bookkeeping (execute_other, run_other, every_revision_prefix_retains_B) proven exactly.",
+   "limits": "File header marks this 'Unreviewed candidate. No reward-only, novelty or runtime promotion' \u2014 scratch tier, not yet reviewed/promoted; the noise model is a specific bounded-real-error abstraction, and cell/module identities are fixed by construction (no growth/pruning modeled).",
+   "v05_mapping": "The single closest existing formal model to v0.5's architecture: mismatch-triggered gating (mirrors 'mismatch-reset search') deciding WHEN a module's association is rewritten, composed with exact per-cell retention when writes land on disjoint cells, and a proven collision control showing retention fails specifically when two tasks are routed to the SAME cell. Suggests a concrete test: check whether v0.5's WTA ever routes tasks A and B to the SAME module; if so, this result says no amount of tuning the consolidation rule on that shared module fixes it \u2014 the fix must be at the routing/addressing layer.",
+   "already_reinvented_in_v04_v05": "Partial: v0.5's bistable/WTA + mismatch-reset gating structurally echoes mismatch_opens, but nothing suggests v0.5 has a proven or tested guarantee analogous to collision_cannot_both_learn that would predict its failure in advance rather than discover it empirically."
+  },
+  {
+   "name": "Power-Law Persistence Horizon + Spatial\u2013Temporal Memory Bridge",
+   "kind": "power_law_memory",
+   "sources": [
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean",
+    "/Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/SpatialTemporalMemoryBridge.lean"
+   ],
+   "evidence": "lean_proved",
+   "substrate": "Abstract discrete-time kernel / carrier autocorrelation function; the bridge file additionally types spatial decay exponent \u03b7, dynamic exponent z, temporal decay exponent \u03b1, and a task-signal channel as SEPARATE structures over an unspecified physical carrier.",
+   "what_it_is": "memoryHorizon(kernel,N):=\u03a3_{k<N}kernel(k). For a shifted power-law kernel A/|k+1|^\u03b1 with A>0, \u03b1\u22641, the integrated horizon TENDS TO INFINITY as N\u2192\u221e, with an explicit finite lower bound of order A\u00b7N/N^\u03b1 at every cutoff \u2014 proven via a non-summability argument, not simulation. By contrast ANY nonnegative geometric/exponential kernel A\u00b7q^k has a horizon bounded UNIFORMLY in N by A/(1\u2212q) \u2014 the algebraic-vs-exponential dichotomy is itself a proven theorem. The bridge file composes a supplied dynamic-scaling premise \u03b1=\u03b7/z (an explicit scientific premise, NOT derived from any Green-kernel/BKT-statics theorem), a measured carrier lower-envelope receipt, and a supplied task-readability gain bridge to conclude that if \u03b7\u2264z, the connected TASK signal's own integrated horizon also diverges. A final theorem proves two observations can agree on EVERY carrier coordinate (\u03b7,z,\u03b1,horizon,NPD,ranks) yet differ arbitrarily on the actual task signal.",
+   "results": "Fully proven divergence/boundedness dichotomy (powerLaw_memoryHorizon_tendsto_atTop vs geometric_memoryHorizon_le) and the conditional composition theorem (joint_scaling_yields_unbounded_connectedTaskSignalHorizon); the non-injectivity theorem (forgetConnectedTaskSignal_not_injective) is a concrete finite counterexample construction, not an assumption.",
+   "limits": "Explicitly, repeatedly scoped as NOT proving finite-substrate task-memory capacity, NOT identifying temporal autocorrelation with 'task memory,' PAS, protected rank, NPD, spatial QLRO, or a BKT operating point, and NOT deriving \u03b1=\u03b7/z from physics. The whole chain is CONDITIONAL on three separately-supplied receipts, each independently earned by measurement.",
+   "v05_mapping": "Very likely the actual 'power-law memory proof' the founder is remembering. Gives v0.5 the correct narrow claim to test for: long-tailed/scale-free retention requires the RELEVANT autocorrelation kernel to decay exactly like a power law with exponent \u22641, not just 'slow.' Also warns that even a measured power-law-decaying carrier signal (e.g. an eligibility trace) proves NOTHING about whether task-A performance is retrievable without a separately justified task-readability bridge.",
+   "already_reinvented_in_v04_v05": "No evidence of reinvention; nothing in the v0.5 description currently measures an autocorrelation exponent or invokes a scaling law of this form."
+  }
+ ],
+ "verification": {
+  "verdicts": [
+   {
+    "name": "Retention-plasticity impossibility + segregated escape",
+    "verdict": "confirmed",
+    "evidence": "Foundation/Rung0_Substrate/RetentionPlasticity.lean: displacement_plasticity_relation (:104), retention_forces_zero_plasticity (:114, exact, no smallness hypothesis, load-bearing), segregated_escape (:160, existence witness in EuclideanSpace (Fin 2)), kuramotoEnergy_eq_neg_inner (:198) and retention_forces_zero_plasticity_kuramoto (:226) all exist verbatim matching the description. `grep sorry` hits only the docstring's own phrase 'no sorry', not an actual `sorry`. I ran `lake build Foundation.Rung0_Substrate.RetentionPlasticity` myself: builds clean (0 errors). AXIOM_ALLOWLIST.txt lists exactly propext/Classical.choice/Quot.sound as the 'blessed three'; I additionally ran `#print axioms` on all four theorems myself and each depends on exactly [propext, Classical.choice, Quot.sound] -- matches 'blessed-three axioms only' precisely. File is imported directly into Foundation.lean:142 (not a scratch/orphan file). Source docs coherence-lattice-compression/docs/analysis/SELECTIVE_PLASTICITY_2026-07-20.md:24-27,81-84 confirm '0 cells meet persist>=0.50 AND kept>=6/8' over 40+ cells, and TWO_VARIABLE_SUBSTRATE_2026-07-21.md:22-23 + FACTORIZED_SUBSTRATE_2026-07-21.md:41 confirm the segregated-escape empirics cited as this theorem's dev-tier target. Independently corroborated by docs/reviews/external_review_2026-09-22/gapmap/group_memory.md:67-68 (classifies the rooted theorem 'PROVED-GENERAL') and by docs/reviews/mechanism_harvest_2026-09-26/harvest.json's own prior verification pass (verdict: confirmed, same line numbers).",
+    "correction": "None material."
+   },
+   {
+    "name": "Protected-innovation / ridge-regularized addressed-write chain",
+    "verdict": "confirmed_with_narrowing",
+    "evidence": "Every cited theorem exists exactly as described: OnlineAddressedLearning.lean addressedTargetError_after_delta, AddressedBankInterference.lean addressedBank_readout_eq_gram/abs_addressedBankCrosstalk_le, SequentialAddressedLearning.lean addressedDeltaUpdate_commute_of_orthogonal/applyAddressedCorrections_recovers_mem/_all, RegularizedProtectedInnovation.lean regularizedProtectedInnovationUpdate_preserves_readout/addressedTargetError_after_regularizedProtectedInnovation (exact lambda/(||innovation||^2+lambda) factor confirmed), ApproximateProtectedRetention.lean approximateProtectedRetention (eps*||cue|| bound, confirmed by direct read), CenteredEPRefinesTwoSlotProtectedUpdate.lean centeredEP_physicalUpdate_sub_regularizedProtectedUpdate (8-term decomposition, confirmed). I ran `lake build` on all six files myself: all compile with 0 errors (only deprecation-lint warnings), 0 sorry anywhere. All are reachable from Foundation.lean's import graph (directly or transitively via CenteredEPRefinesTwoSlotProtectedUpdate.lean:27 importing ApproximateProtectedRetention).",
+    "correction": "Narrowing on evidence status, not content: SequentialAddressedLearning.lean:2, RegularizedProtectedInnovation.lean:2, ApproximateProtectedRetention.lean:2 and CenteredEPRefinesTwoSlotProtectedUpdate.lean:2-3 self-label as 'Rung 0 scratch' / 'scratch candidate', and each file's own NodeMeta section is headed 'Candidate ... nodes -- scratch only, no registration credit' (e.g. SequentialAddressedLearning.lean:246). These are genuinely kernel-checked, 0-sorry Lean proofs (verified by direct build), but the codebase's own bookkeeping does not yet count them as promoted/credited seam nodes the way it does RetentionPlasticity ('GT SEAM 3', no 'scratch' label). The candidate's blanket 'evidence: lean_proved' doesn't surface this internal-credit distinction, though it does not change whether the math is proved."
+   },
+   {
+    "name": "SH05 continual-association lineage: adjudicated toy of mismatch-gated A-then-B learning with quantified A-retention",
+    "verdict": "confirmed",
+    "evidence": "Foundation/Rung0_Substrate/ContinualAssociationControls.lean:1026 sh05_same_learner_finite_contract exists with exactly the stated bound (87/256 <= scenarioMeasure, risk <= 1/2-1/2048 at cell 0 for boundaries 1..4 and cell 1 for boundaries >=4); :233-234 joint_success_probability = (3/8)*(29/32) = 87/256 confirmed by direct arithmetic in-file; ContinualAssociationLineage.lean:1 header reads verbatim 'SH05: one finite history-dependent sampled lineage. Unreviewed candidate.' -- matches the candidate's own quoted limits. Cell type confirmed as `Fin 2` (BoundedLocalAssociationLearning.lean:19) -- exactly '2-cell'. collision_cannot_both_learn (ContinualAssociationControls.lean:702) proves exactly the stated same-cell mutual-exclusion property via incompatible_collision_loss. I built both files myself (`lake build ...ContinualAssociationLineage ...ContinualAssociationControls`): compiles clean, 0 sorry. Independently, docs/reviews/external_review_2026-09-22/gapmap/MIND_GAP_MAP.md:100 classifies exactly this SH-05 result 'PROVED-TOY (2-3 cells, binary phases)' -- matches the candidate's own stated adjudication.",
+    "correction": "None material."
+   },
+   {
+    "name": "T-MEM capacity theorem + EDGE_MEMORY_V2: power-law (divergent-horizon) temporal persistence at a critical/QLRO phase",
+    "verdict": "confirmed",
+    "evidence": "Foundation/Rung0_Substrate/PowerLawMemoryHorizon.lean: powerLaw_memoryHorizon_lower gives the exact A*N/N^alpha lower bound, powerLaw_memoryHorizon_tendsto_atTop proves divergence for 0<alpha<=1 (Real.summable_one_div_nat_add_rpow non-summability argument), geometric_memoryHorizon_le proves the uniform-in-N bound A/(1-q) for exponential kernels -- all match the candidate exactly; I built this file myself, 0 errors/0 sorry. docs/TMEM_CAPACITY_2026-07-05.md \u00a74 confirms 'All eight both-way falsifiers PASS' (8/8, 58.7s) and \u00a75.2's table confirms EDGE_MEMORY_V2's measured plateau beta in {1.12,1.30,1.60} with alpha 0.127/0.088/0.060 and 1/e time 146/1029/>=2000(censored); docs/EDGE_MEMORY_V2_VERDICT_2026-07-05.md 'COLUMN A -- MEMORY: CONFIRMED... POWER-MARGINAL 3/3 seeds' matches verbatim. docs/living_mind_paper/05_memory_criticality.md:248-252 confirms the 0.038 patterns/oscillator classical associative ceiling as a separate, unrelated capacity notion. docs/living_mind_paper/10_validation_ledger.md:203 and 05_memory_criticality.md:194-207 confirm the critical-carry follow-up is explicitly labeled 'AMBIGUOUS', matching the stated limits exactly.",
+    "correction": "None material (the source document itself conflates 'measured' 0.028 at beta=3.0 with the nearby spin-wave-predicted 0.027 in its own prose at TMEM_CAPACITY_2026-07-05.md:137; the candidate's '0.027-0.127' range faithfully reproduces this source phrasing rather than introducing a new error)."
+   },
+   {
+    "name": "Retention\u2013Plasticity Impossibility + Segregated Escape",
+    "verdict": "confirmed",
+    "evidence": "Same file as candidate 1, verified identically: RetentionPlasticity.lean:104,114,160,198,226. The specific added claim 'axioms = [propext, Classical.choice, Quot.sound] only' was independently verified by me running `#print axioms retention_forces_zero_plasticity`, `#print axioms segregated_escape`, `#print axioms displacement_plasticity_relation`, `#print axioms retention_forces_zero_plasticity_kuramoto` after building the file -- all four print exactly '[propext, Classical.choice, Quot.sound]', nothing else. 'kernel-clean Lean build, zero sorries' confirmed by direct build (0 errors) and grep (no sorry tactic). CLRCouplingFieldDynamics.lean does import RetentionPlasticity, confirming the 'rooted on the real Kuramoto couplings' claim is load-bearing elsewhere in the codebase, not decorative.",
+    "correction": "None material."
+   },
+   {
+    "name": "Orthogonal-Cue Addressed Delta-Rule Family (Sequential/Online Addressed Learning)",
+    "verdict": "confirmed_with_narrowing",
+    "evidence": "OnlineAddressedLearning.lean: addressedTargetError_after_delta, addressedDelta_unit_nonexpansive/_strictly_contracts/_expands_of_two_lt, addressedDelta_collateral_displacement, addressedDelta_preserves_orthogonal_readout all exist exactly as described (verified by full read); AddressedBankInterference.lean: addressedBank_readout_eq_gram, orthonormal_cues_zero_crosstalk, identical_unit_cues_full_collision, abs_addressedBankCrosstalk_le all exist exactly; SequentialAddressedLearning.lean: addressedDeltaUpdate_commute_of_orthogonal (:35) and addressedDeltaUpdate_nonorthogonal_not_commute (:62, the 'non-hostile control... need not commute' case) both exist, applyAddressedCorrections_recovers_mem/_all (:131,:165) exist. All three files build clean (0 sorry) -- I ran `lake build` myself.",
+    "correction": "OnlineAddressedLearning.lean and AddressedBankInterference.lean are ordinary (non-scratch) Rung0 files, but SequentialAddressedLearning.lean:2 is self-labeled 'Rung 0 scratch' and its node-records section (:246) says 'scratch only, no registration credit' -- the same internal-credit caveat as candidate 2, applying here to the orthogonal-commute and finite-recovery theorems specifically. Proof validity is unaffected."
+   },
+   {
+    "name": "Ridge-Regularized Protected Innovation + Physical-Implementation Error Budget",
+    "verdict": "confirmed_with_narrowing",
+    "evidence": "RegularizedProtectedInnovation.lean: regularizedProtectedInnovationUpdate_preserves_readout, abs_regularizedProtectedInnovationGain_le (bound |error|/lambda), addressedTargetError_after_regularizedProtectedInnovation (exact lambda/(||innovation||^2+lambda) contraction factor), regularizedProtectedInnovation_strictly_contracts, and regularizedProtectedInnovationUpdate_protectedCue_eq (the hostile zero-innovation no-op control) all exist exactly as described. ApproximateProtectedRetention.lean: approximateProtectedRetention(_unit) (eps*||cue|| / eps forgetting bound), observedProtectedForgetting_le, physicalTargetError_le_regularizedFactor_add, observedTargetError_le_regularizedFactor_add all exist exactly, with the noise/hardware term carried explicitly through every downstream theorem as claimed. I built both files myself: 0 errors, 0 sorry.",
+    "correction": "Both files self-label as 'Rung 0 scratch' (RegularizedProtectedInnovation.lean:2, ApproximateProtectedRetention.lean:2), and RegularizedProtectedInnovation.lean:147 headers its NodeMeta section 'Candidate theorem-graph nodes -- scratch only' -- same internal-credit-tier caveat as candidates 2 and 6, not disclosed by this candidate. Mathematical content is otherwise exactly as claimed."
+   },
+   {
+    "name": "Centered Finite-Temperature EP \u2192 Protected-Update Residual Ledger",
+    "verdict": "confirmed_with_narrowing",
+    "evidence": "CenteredEPRefinesTwoSlotProtectedUpdate.lean confirmed by full read: epProtectedAlignmentResidual, epProjectionResidual, epDeviceWriteResidual are three separately named residuals (:253-267); centeredEP_physicalUpdate_sub_regularizedProtectedUpdate (:276) is exactly the 8-term identity (device-write + projection + EP-alignment + nudge + settle + sampling + calibration + observation), proved by `module` tactic after substituting the 6-term measuredContrast decomposition; norm_centeredEP_physicalUpdate_sub_regularizedProtectedUpdate_le (:328) gives the matching 8-term triangle-inequality norm bound; centeredEP_exactRefinement_of_zeroResiduals (:430) is the conditional zero-residual corollary requiring exact contrast=exactGradient, EP-ridge gain alignment, and the exact protected-direction write -- matches the candidate's three named conditions. I built this file myself: 0 errors, 0 sorry.",
+    "correction": "File is explicitly self-labeled 'Rung 0 scratch candidate' (line 2) and its docstring (lines 4-18) itself states the scope limits the candidate already lists nearly verbatim ('No theorem below proves settling, sampling concentration, calibration, projection hardware, write conformance...'), so the candidate's limits section is well-sourced. Same internal scratch/no-registration-credit caveat as 2, 6, 7 applies but is otherwise immaterial to correctness."
+   },
+   {
+    "name": "Continual Association Lineage/Controls \u2014 mismatch-gated noisy-oscillator sequential learning with a collision hostile control",
+    "verdict": "confirmed",
+    "evidence": "Same files as candidate 3, cross-checked in more detail: matched_success_no_permission (:80), mismatch_opens (:84), other_port_no_permission (:90), absent_prediction_no_permission (:95), ambiguous_port_no_permission (:98) all exist in ContinualAssociationControls.lean exactly as the four named hostile controls plus the mismatch-open theorem; actual_protected_B (:278) and every_revision_prefix_retains_B (ContinualAssociationLineage.lean:287, built on run_other/execute_other) together give the exact-retention-on-untouched-cell claim; collision_cannot_both_learn (:702) plus incompatible_collision_loss (:697) prove exactly the same-sensing-class mutual-exclusion result. docs/reviews/mechanism_harvest_2026-09-26/README.md independently cites B_preserves_A_fresh_law from the same file for the same phenomenon (mismatch-gated writes preserving A). I built both files myself: 0 errors, 0 sorry (only two unrelated deprecation-lint warnings).",
+    "correction": "None material."
+   },
+   {
+    "name": "Power-Law Persistence Horizon + Spatial\u2013Temporal Memory Bridge",
+    "verdict": "confirmed",
+    "evidence": "Same PowerLawMemoryHorizon.lean as candidate 4, cross-checked: memoryHorizon, geometric_memoryHorizon_le (uniform-in-N bound), powerLaw_memoryHorizon_lower (explicit finite lower bound, non-asymptotic), powerLaw_memoryHorizon_tendsto_atTop (divergence for alpha<=1) all exist exactly. SpatialTemporalMemoryBridge.lean confirmed by full read: SpatialDynamicTemporalLaw/PowerLawTemporalReceipt/TaskReadabilityBridge are separate supplied-premise structures (not derived) exactly as described; joint_scaling_yields_unbounded_connectedTaskSignalHorizon is explicitly conditional on all three plus eta<=z; forgetConnectedTaskSignal_not_injective gives the concrete two-observation counterexample construction (not merely assumed) proving the task-bridge cannot be omitted. Scope disclaimers in the file's own header ('does NOT prove finite-substrate task-memory capacity... NOT identify temporal autocorrelation with task memory... NOT derive alpha=eta/z from physics') match the candidate's stated limits almost verbatim. I built this file myself: 0 errors, 0 sorry.",
+    "correction": "None material."
+   }
+  ]
+ }
+}
