@@ -1,0 +1,62 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "REPRODUCIBILITY_CUSTODY",
+   "description": "Candidate/work_spec/manifest/receipt hash and tree binding; subset rerun (different worker count and body subset) reproduces official rows exactly, including capital readouts and final_checkpoint_sha256.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VERDICT_ARITHMETIC",
+   "description": "Recompute every R2/R3/R4 verdict for all 6 bodies x 5 seeds from raw rows against gate.py's documented formulas and GATE_SCOPED_v0.md; check both v0.2-review-flagged gaps (gain baseline, R4 B margin) are actually fixed.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PHYSICS_LEARNING_CORRECTNESS",
+   "description": "Hermitian drift = -dH/dtheta; EP update gradient sign/conjugation for bond magnitude and phase offset; project() legality; real bodies stay exactly real.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "LEAKAGE_FAIRNESS",
+   "description": "No native arm sees cue identity/rule; shared episode order and cue noise per seed across bodies/roles; controls grown from identical initial body; evaluation noise shared across conditions and isolated from organism's RNG.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "CONTROLS_VALIDITY",
+   "description": "Frozen and shuffled controls behave as intended, not as strawmen or accidental learners.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "R3_CHECKPOINT_RESTART",
+   "description": "Checkpoint completeness, genuine separate process, and whether the semantic check could pass vacuously.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "PILOT_HYGIENE",
+   "description": "Recompute pilot selection rule from dev_pilot/pilot.json; confirm registered seeds 1-5 untouched by the pilot.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "INSTRUMENT_PROVENANCE",
+   "description": "canon_metrics.py hash vs PROVENANCE.md and live source; declared adaptations (|C| for K_bar/B_fb, in-phase NPD gate, non-canon meta readout) stated and applied as described; no feedback into learning.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "SCOPE_OVERCLAIM",
+   "description": "DESIGN.md, README, manifest and claim stay within the ceiling; factual claims (e.g. real C exactly v0.2 dynamics) verified true.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "OTHER_OBSERVATIONS",
+   "description": "Weight decay on seeded modular structure, hidden-unit recruitment, meta-oscillator group_lock/meta_pas trajectory, NPD=0 throughout.",
+   "outcome": "resisted"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "R3_DELAY_INERT_TO_SUBSTRATE",
+   "description": "The 2000-step idle 'delay' in R3 never touches C (no learner.episode() call runs during delay; langevin() only evolves theta, which is discarded), and evaluate()'s RNG streams are keyed only to the fixed EVAL_SEED. Verified numerically: A_after_delay == A_after_A to machine precision in all 30 native rows with restart data. R3 as run therefore tests only checkpoint-serialization / real-process-restart fidelity, not resistance to any passive erosion during idle dynamics (no such erosion mechanism exists in this substrate outside a learning episode). Not a defect in this Candidate's run or its (undertated) claim, but should be resolved or re-labeled before any future rung-credit review relies on R3 as evidence of 'retention through time.'",
+   "severity": "P2"
+  }
+ ]
+}
