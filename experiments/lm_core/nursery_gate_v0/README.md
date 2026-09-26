@@ -44,3 +44,19 @@ python3 gate.py --seeds 5 --out results/gate_m1.json
 - **Consequence-by-action** (reward-gated contrast), R5 revision and R6 chained transfer: milestone 2.
 - **Fast/slow two-timescale learner, native address selection (SEPARATION) and the B15 reader.**
 - **NPD-gated writes,** which wait for one canonical NPD instrument.
+
+## Organism v0.3 (`v03/`)
+
+v0.3 grows this organism by an optional hidden oscillator population (dense or modular) and an optional
+Hermitian bond phase offset. It also adds a coherence-capital instrument (C, I_phase, rho, NPD, plus a
+meta-oscillator readout) measured along learning.
+
+- The design and its rationale are in `v03/DESIGN.md`.
+- The v0.2 files above are unchanged, so the milestone-1 registered run stays reproducible at HEAD.
+
+Run it:
+
+```bash
+experiments/lm_core/run_exact_python.sh experiments/lm_core/nursery_gate_v0/v03/smoke_test.py
+experiments/lm_core/run_exact_python.sh experiments/lm_core/nursery_gate_v0/v03/gate.py --help
+```
