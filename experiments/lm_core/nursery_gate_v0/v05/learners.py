@@ -112,3 +112,105 @@ class EPAmp:
 
     def respond(self, org: Organism, cue_idx, cue, mask, world, reps=1, rng=None):
         return decode(org.settle(cue, mask, reps=reps, rng=rng)[:, L], world.outcome_codes)
+
+
+class SegregatedEP(EPAmp):
+    """v0.5 canon learner: SEGREGATED GATED REGISTERS, ported from the program's validated design rather than
+    invented.
+    Sources:
+      - RetentionPlasticity.lean: retention on a shared variable forces zero plasticity; the escape is segregation.
+      - TWO_VARIABLE_SUBSTRATE / FACTORIZED_SUBSTRATE / FASTSLOW_SCALING / CONTINUAL_LOOP (parent repo, 2026-07-21):
+        gated additive registers, gated read, frozen catalogue during carving, cue-steered addressing, and
+        segregated consolidation, with retention 1.000 through 8 tasks.
+      - ContinualAssociationControls.lean: mismatch_opens / matched_success_no_permission.
+    Physical realization in the amplitude organism (each module of the body is one REGISTER):
+      GATED READ    inhibition between registers (winner-take-all): the engaged register is read and the
+                    others are quiet.
+      ADDRESS       the cue engages the register whose receptive field (P-H bonds) best matches it.
+      WRITE GATE    a correct free-phase answer opens no write. On a wrong answer from a COMMITTED register,
+                    all committed registers are quenched (mu -= quench, a novelty signal) and the organism
+                    re-settles, so a free register engages. Only that register is written: it is carved
+                    (receptive field rotated toward the cue, with synaptic scaling), and the EP contrast
+                    writes only the bonds touching it.
+      HOLD          a carved register that then answers correctly is COMMITTED; its bonds are never written
+                    again (the frozen catalogue).
+    Controls: hold=False (NO-HOLD: the winner is always rewritten, i.e. the shared-register regime);
+    lam = 0 on the body (SHARED read: no winner-take-all)."""
+    name = "EP-segregated"
+
+    def __init__(self, hold=True, commit_streak=3, **kw):
+        kw.setdefault("eta_rf", 0.5)
+        super().__init__(**kw)
+        self.hold = hold
+        self.commit_streak = commit_streak   # commit only on evidence: this many consecutive correct engagements
+        self.committed = None
+        self.carved = None
+        self.streak = None
+
+    def _regs(self, org):
+        b = org.body
+        size = b.n_hidden // b.modules
+        return [np.arange(32 + m * size, 32 + (m + 1) * size) for m in range(b.modules)], size
+
+    def _winner(self, org, free):
+        b = org.body
+        amps = np.abs(free[:, b.hidden]).reshape(free.shape[0], b.modules, -1).mean(axis=(0, 2))
+        return int(np.argmax(amps))
+
+    def episode(self, org: Organism, cue_idx: int, cue, mask, consequence, world):
+        if self.frozen:
+            return
+        regs, size = self._regs(org)
+        if self.committed is None:
+            self.committed = np.zeros(len(regs), dtype=bool)
+            self.carved = np.zeros(len(regs), dtype=bool)
+            self.streak = np.zeros(len(regs), dtype=int)
+        if self.shuffle:
+            consequence = world.outcome_codes[org.rng.integers(len(world.outcome_codes))]
+        B = self.reps
+        cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
+        tgt = np.repeat(consequence[None, :], B, axis=0)
+        codes = world.outcome_codes
+        truth = int(decode(np.exp(1j * consequence[None, :]), codes)[0])
+        free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b)
+        pred = int(np.bincount(decode(free[:, L], codes), minlength=len(codes)).argmax())
+        w = self._winner(org, free)
+        if pred == truth:
+            if self.hold and self.carved[w] and not self.committed[w]:
+                self.streak[w] += 1
+                if self.streak[w] >= self.commit_streak:
+                    self.committed[w] = True
+            self.log.append((int(cue_idx), 0, w, 0, int(self.committed.sum())))
+            return
+        mu_extra = np.zeros(org.N)
+        target, novelty = w, 0
+        if self.hold and self.committed[w]:
+            if self.committed.all():
+                self.log.append((int(cue_idx), 1, w, -1, int(self.committed.sum())))
+                return                                  # no free register left: nothing may be written
+            for m in np.flatnonzero(self.committed):
+                mu_extra[regs[m]] -= self.quench
+            free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b,
+                               mu_extra=mu_extra)
+            target, novelty = self._winner(org, free), 1
+            if self.committed[target]:
+                self.log.append((int(cue_idx), 1, target, -1, int(self.committed.sum())))
+                return
+        self.log.append((int(cue_idx), 1, target, novelty, int(self.committed.sum())))
+        self.streak[target] = 0
+        seed = int(org.rng.integers(2**63))
+        self.recruit(org, free, target)
+        self.carved[target] = True
+        phys = org.phys
+        _, s_to = langevin(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, tgt, +self.nu,
+                           phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=mu_extra)
+        _, s_aw = langevin(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, tgt, -self.nu,
+                           phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=mu_extra)
+        contrast = (pair_moments(s_to) - pair_moments(s_aw)) / (2.0 * self.nu)
+        W = np.zeros((org.N, org.N), dtype=bool)
+        t = regs[target]
+        W[np.ix_(t, np.arange(0, 32))] = True
+        W[np.ix_(np.arange(0, 32), t)] = True
+        W[np.ix_(t, t)] = True
+        C = org.C
+        org.C = project(np.where(W, C + self.eta * contrast, C), org.mask, org.body.hermitian, phys.entry_cap)

@@ -26,3 +26,29 @@ These diagnostics cover dev seeds 101–102 only; the registered seeds were neve
   different cues occupy different units of the same outcome module.
 - **This is nested competition:** modules compete at one level and units compete within them. The
   hierarchical (NPD-style) structure does the work.
+
+## Canon-based redesign (after the 2026-09-26 memory canon survey)
+
+The redesign follows `docs/reviews/memory_retention_canon_2026-09-26/`. `SegregatedEP` ports the
+validated segregated-register design:
+
+- **Registers:** each module is a register.
+- **Gated read:** winner-take-all between registers.
+- **Mismatch-gated writes.**
+- **Novelty quench:** committed registers are quenched on a mismatch, so a free register engages.
+- **Hold:** committed registers are frozen.
+- **Controls:** NO-HOLD and SHARED-read, as in the canon.
+
+| # | Config | A | B | A after B | What it showed |
+|---|---|---|---|---|---|
+| diag10 | commit after 1 correct engagement | 0.42–0.52 | 0.23–0.29 | **equal to A, per cue** | **The frozen catalogue gives perfect retention.** NO-HOLD falls to 0.25 and SHARED-read to 0.22, as the canon predicts. But every register commits during A (chance-correct answers commit half-learned registers), so B has no free register |
+| diag11 | commit after 3 or 6 consecutive correct | 0.51–0.64 | 0.30–0.43 | 0.26–0.49 | Commits drop (6–15) and blocked writes fall, but uncommitted A registers get taken over by B |
+
+## The remaining bottleneck is addressing consistency
+
+- Under noisy, masked cues, the same cue engages a different register across presentations, so each A cue
+  was written into 6–9 registers.
+- That produces the commit-early (capacity runs out) versus commit-late (takeover) trade-off.
+- The canon's working rigs addressed registers with a steering cue (FASTSLOW_SCALING: a 14.7% cue steering
+  signal from the Living-Mind steering organ), not with emergent winner-take-all under noise. That
+  addressing mechanism should be ported next.
