@@ -36013,14 +36013,14 @@
       "tracked_at_head": true
     },
     {
-      "bytes": 2912,
+      "bytes": 3564,
       "categories": [
         "lm_core"
       ],
-      "git_blob_oid": "686d02324786a2aa02108888cb4c45a0dedda253",
+      "git_blob_oid": "6a9259a09b385fc4a8c85cbd83ff6fdfd9e4daa6",
       "ledger_record_ids": [],
       "path": "experiments/lm_core/nursery_gate_v0/README.md",
-      "sha256": "1484e48db448c891ad1df0e980cbb1fce89ceec318c20d14d7dd4128ffd12a6b",
+      "sha256": "00563bf71f041c2483c2c5e36773f160593244aec0c34aaafe4613f829e4e7f3",
       "tracked_at_head": true
     },
     {
@@ -36120,6 +36120,138 @@
       "ledger_record_ids": [],
       "path": "experiments/lm_core/nursery_gate_v0/smoke_test.py",
       "sha256": "9791832860f13c956494bdcd0aae9a7485ae8535639c692312ea88475b651e65",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 6239,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "d991ca085c7aef11820a03029c5a3da3ffc518e6",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/DESIGN.md",
+      "sha256": "88997abe639b98a6fe932e1da687dd9aaf30d4223f73a7881226d04740ab4dab",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 670,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "85a6edf58a920c14d473639299cc50541d3263c7",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/PROVENANCE.md",
+      "sha256": "ee74f945beb14a4a995729d413e40b11f0cc4a19d80d9f6f97b4cbbeb6323afa",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1720,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "13725d011bdc92f24022d6f2af7b2886cd9f55ac",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/artifacts/dev_pilot/README.md",
+      "sha256": "99fe92039b2ecdcdbdb05c73bc03cfb5e7b99ada92b1ac3f4e151459fce7354d",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 606853,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "e4f80ea3fbe43cd7e5d7cb23e54a7f40846ba9b8",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/artifacts/dev_pilot/pilot.json",
+      "sha256": "a7a09c2124fc849cf0416457b600033e18c1955cc4f0f090de32f8eac9f493df",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 22117,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "cad1eee1f09d284032a95108906d890428a0c55b",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/canon_metrics.py",
+      "sha256": "ab6c26c1058dd3deef0613da9f112e3f5ab62d24532c462977955180eafde884",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 14127,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "7895b69a1f98f496b37368351688f3ba9a6332ee",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/gate.py",
+      "sha256": "a7b7ea051cbf69130af77bb436bd96db8beca9e3ab0807a7b81694ff956b8b9d",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 4414,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "218e7460304561ada467da32ed55758efdabb2b0",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/instrument.py",
+      "sha256": "90016c7c2605ad586979841a8c6d8b6edd1ee22d256a7a5f72f68802715f8559",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 2954,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "2f6e6c92685acc6cfd603627175facb273f6e779",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/learners.py",
+      "sha256": "c5d6cd0b1c7d5d8a37bf005ce7f3494828ed3b231e7ddcffdf6bc6de0508e0d0",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 10492,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "190a5877c845924b810bcc909b6644ca3b6a2e4d",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/organism.py",
+      "sha256": "25655c058e6830ff643fd92b4864ec392d635c7e58f99b62d71bf8ecd2694aca",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 1853,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "d728911a9bd94c2e8a9c4200397634f858c4e62f",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/pilot.py",
+      "sha256": "1b543cb260907940869bf72c5eccfa461e8868c3b5762a02d37fd02f75374cfd",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 3168,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "52bfd055a85466ef5a72ae6ff3e009986ae0b491",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/research_manifest_v03.json",
+      "sha256": "dd6736c4496d6d977a689331cefc5bea3be4c0fa990fbcc635d528d729dee34b",
+      "tracked_at_head": true
+    },
+    {
+      "bytes": 4339,
+      "categories": [
+        "lm_core"
+      ],
+      "git_blob_oid": "1ab4df697a18f699db88c2be60fae9ba85b6a27a",
+      "ledger_record_ids": [],
+      "path": "experiments/lm_core/nursery_gate_v0/v03/smoke_test.py",
+      "sha256": "660aa5d3ed1b4f9f0987f2b997b765b907adb350cd7ac9b4cba41a38ee31b5a6",
       "tracked_at_head": true
     },
     {
