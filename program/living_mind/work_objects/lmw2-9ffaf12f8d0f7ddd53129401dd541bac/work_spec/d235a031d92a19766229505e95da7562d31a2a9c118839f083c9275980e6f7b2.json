@@ -1,0 +1,112 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "9ffaf12f8d0f7ddd53129401dd541bace73703a42061f85d6e8fcd658fd129ab",
+    "role": "author",
+    "session_id": "20260926T092507Z-codex-retention-sensitivity-v12-author-24c3274b"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-organism-v03-m1",
+      "max_rung": 0,
+      "statement": "Development evidence only: per-body rung-by-rung pass/fail of the native shared-matrix EP learner on organism v0.3 milestone 1 at the frozen thresholds, and observational coherence-capital / NPD / meta-oscillator trajectories; no growth, capability, substrate-advantage, NPD-capacity, Hermitian-advantage, or physical-law claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_ORGANISM_V03_GATE_M1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/v03/gate.py",
+        "--seeds",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "--eta",
+        "0.05",
+        "--init-scale",
+        "0.1",
+        "--episodes-per-cue",
+        "96",
+        "--workers",
+        "8",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/v03/artifacts/v03_registered/result.json"
+      ],
+      "command_id": "RUN_NURSERY_ORGANISM_V03_GATE_M1",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "d235a031d92a19766229505e95da7562d31a2a9c118839f083c9275980e6f7b2",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "3b6be46d16e5f9542ecfbe506c4088958230e449",
+  "prepublication_tree": "a5d19436008ddd04777483521a5ee96ff332bea9",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-organism-v03-gate-m1-body-coupling-factorial",
+    "statement": "On Nursery organism v0.3 (the v0.2 organism grown by an optional 32-oscillator hidden population, dense or modular, and an optional Hermitian bond phase offset), does the native centered-EP learner on ONE shared coupling matrix pass Growth Gate rungs R2-R4 (learn A from observed consequences of noisy masked cues; retain A through delay and a real process restart; learn B while keeping A) in any of six bodies (flat / dense-hidden / modular-hidden x real / Hermitian), each against its own plasticity-frozen and outcome-shuffled controls grown from the same initial body, all 5 seeds? And what does the canonical coherence-capital instrument (C = I_phase * rho, rho = N*Kbar*B_fb*(1+beta*NPD), vendored hash-checked canon_metrics.py) plus a declared meta-oscillator readout record along learning? Milestone-1 thresholds unchanged, with the v0.2 review findings reconciled to GATE_SCOPED_v0.md: gain is measured against the same organism's pre-learning accuracy, and R4's B criterion includes R2's margin over controls. Operating point eta=0.05 and hidden initial coupling scale=0.1 were selected by the committed development pilot (pilot.py, dev seeds 101-102 only, selection rule fixed before running); 96 episodes per cue for A and for B fixed in advance."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9ffaf12f8d0f7ddd53129401dd541bac",
+      "experiments/lm_core/research_manifests/lmw2-9ffaf12f8d0f7ddd53129401dd541bac.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v03/artifacts/v03_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-9ffaf12f8d0f7ddd53129401dd541bac"
+    ]
+  },
+  "work_id": "lmw2-9ffaf12f8d0f7ddd53129401dd541bac"
+}
