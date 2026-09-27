@@ -1,0 +1,489 @@
+{
+ "ledger": {
+  "headline": "Nursery organism v0.2 to v0.5: no version has cleared the Growth Gate. Each version narrows the mechanism story and then fails R4 (learn B without erasing A). The frontier has moved from \"can it learn at all\" (v0.2) to \"how do you address and protect a register under noisy cues\" (v0.5), and that specific problem is still open \u2014 v0.4 was killed by its own pilot before registration, and v0.5 never reached registration at all.",
+  "sections": [
+   {
+    "title": "Established (registered + adjudicated Decision)",
+    "items": [
+     {
+      "point": "v0.2: the native shared-matrix learner (L-EP-shared, 32 phase oscillators, real symmetric K, one shared coupling matrix) fails R2 (A 0.4375-0.6458 across 5 seeds, best 0.646, never reaching the 0.70 bar) and fails R4 outright (B_after_B 0.326-0.500). It does beat frozen/shuffled controls by a real margin (~0.18-0.36).",
+      "evidence": "Registered Decision aa1fb1509a... on Work lmw2-35c7904b..., /Users/parzival/workspace/foundation-main/experiments/lm_core/reconciliation/v2_receipts/lmw2-35c7904bfeabc23a8bb330fcd75ac98d/NURSERY_GATE_M1_TOY_DECISION.md. Max_rung 0 (creditless).",
+      "level": "registered+adjudicated Decision, max_rung 0"
+     },
+     {
+      "point": "v0.2: R3 (checkpoint/kill/restart) passes all 5 seeds, byte-exact (restart_answers_exact and restart_semantic_ok both true every seed).",
+      "evidence": "Same Decision, section 'Independently verified'.",
+      "level": "registered+adjudicated Decision"
+     },
+     {
+      "point": "v0.2: oracle-addressed learner (one coupling matrix keyed by true cue identity) clears every rung (A 0.944-0.993, B 0.958-0.979) but is fenced as diagnostic-only per GATE_SCOPED_v0.md sec 2b and earns no rung -- it is a key-value store with oracle keys, not native addressing.",
+      "evidence": "Same Decision.",
+      "level": "registered+adjudicated Decision (explicitly non-credit-bearing by design)"
+     },
+     {
+      "point": "v0.3: adding a Hermitian bond phase offset (vs. real-valued coupling) is the single strongest, most consistent effect measured anywhere in the Nursery line -- every Hermitian body beats its real counterpart on both A and B in all 15 seed-by-body pairs (margins +0.10 to +0.15 on A, +0.10 to +0.14 on B), and it is the first configuration to pass R2 natively (modular-herm A 0.835/0.84).",
+      "evidence": "Decision 5399aaf3 on Work lmw2-9ffaf12f8d..., /Users/parzival/workspace/foundation-main/experiments/lm_core/reconciliation/v2_receipts/lmw2-9ffaf12f8d0f7ddd53129401dd541bac/NURSERY_V03_TOY_DECISION.md; corroborated by REPORT_2026-09-26.md.",
+      "level": "registered+adjudicated Decision, max_rung 0"
+     },
+     {
+      "point": "v0.3: R4 fails in every one of the 6 bodies x 5 seeds (30/30 native rows), zero exceptions -- A_after_B collapses to 0.33-0.42 regardless of how well A itself was learned. This is the cleanest, most exhaustively-verified negative result in the whole line (the reviewer independently recomputed all 90 rows, 0 mismatches).",
+      "evidence": "Same v0.3 Decision, per-body verdict table.",
+      "level": "registered+adjudicated Decision"
+     },
+     {
+      "point": "v0.3: R3's pass is checkpoint/restart fidelity only, not temporal retention -- confirmed mechanistically (idle delay never calls learner.episode(), so nothing in the substrate can perturb the coupling C while idle; A_after_delay == A_after_A to machine precision in all 30 native rows). The Decision explicitly forbids citing R3 as evidence of retention-through-time until this is fixed.",
+      "level": "registered+adjudicated Decision (P2 punch, independently re-derived)",
+      "evidence": "Same v0.3 Decision, 'The P2 punch' section."
+     },
+     {
+      "point": "v0.3: canonical NPD is exactly 0 at every checkpoint once training starts, in all 6 bodies and all 5 seeds -- no exception. Canonical coherence capital C does not track capability: it falls in modular bodies (e.g. modular-herm 0.422 -> 0.312 -> 0.277) precisely as accuracy rises, because weight decay erodes the seeded intra-module coupling faster than learning strengthens it.",
+      "evidence": "Same v0.3 Decision, 'Observational capital / NPD / meta-oscillator readouts' section.",
+      "level": "registered+adjudicated Decision (observational, no rung attached by design)"
+     },
+     {
+      "point": "v0.3: in modular bodies, meta-PAS (module-to-module synchrony) falls specifically under real learning (0.81->0.62->0.58 in modular-herm) but not under the shuffled control with identical weight decay (0.81->0.74->0.77) -- a learning-specific signature of modules differentiating from each other that the canonical NPD instrument does not register.",
+      "evidence": "REPORT_2026-09-26.md and the v0.3 Decision, corroborating.",
+      "level": "registered+adjudicated Decision (observational)"
+     }
+    ]
+   },
+   {
+    "title": "Refuted / negative results worth keeping",
+    "items": [
+     {
+      "point": "A flat, non-hidden 32-oscillator body is capacity-bound to ~6 associations regardless of the learner: a designed (non-native, least-squares) coupling reaches 0.68-0.80 on 6 associations but only ~0.56 on the 12 A+B associations and falls to chance by 24-96. R4 is therefore structurally out of reach for the v0.2 body, independent of training budget.",
+      "evidence": "v0.3 DESIGN.md sec 'Why v0.3', point 1: /Users/parzival/workspace/foundation-main/experiments/lm_core/nursery_gate_v0/v03/DESIGN.md.",
+      "level": "dev-seed diagnostic only (non-native existence check)"
+     },
+     {
+      "point": "Learning B erasing A on a single shared coupling matrix is not a training-regime bug but a forced consequence of the architecture: perfect retention on one shared variable with overlapping codes provably forces the new write's gradient to be trivial. The only proven escape is a genuinely orthogonal (segregated) write direction.",
+      "evidence": "RetentionPlasticity.lean (retention_forces_zero_plasticity, segregated_escape), confirmed present at /Users/parzival/workspace/foundation-main/Foundation/Rung0_Substrate/RetentionPlasticity.lean; cited independently by both docs/reviews/mechanism_harvest_2026-09-26/README.md and docs/reviews/memory_retention_canon_2026-09-26/README.md.",
+      "level": "Lean-proved elsewhere (Rung0_Substrate scratch tier: sorry-free but not promoted), not yet reproduced as a Nursery-organism result"
+     },
+     {
+      "point": "A single global reward scalar is provably inert on this substrate: it has zero projection onto trainable couplings when it multiplies a bond-antisymmetric trace. Credit must be delivered per-bond/per-site, never as one broadcast scalar. This directly shaped the v0.2-v0.3 design (consequence enters as a per-site clamp, never a scalar reward gate on an antisymmetric trace).",
+      "evidence": "NullBroadcast.lean, cited in GATE_SCOPED_v0.md sec 2 and mechanism_harvest README.",
+      "level": "Lean-proved elsewhere, load-bearing on the actual Nursery design"
+     },
+     {
+      "point": "Selective/importance-based gating of a single shared coupling (uniform, top-k sparse, threshold, Fisher-EWC, combined, Fiedler-structural) does not solve catastrophic forgetting: 0 of 40+ tested variants passed, in a separate, earlier experiment line on the same oscillator family.",
+      "evidence": "docs/reviews/memory_retention_canon_2026-09-26/README.md, citing SELECTIVE_PLASTICITY (parent repo, 2026-07-20).",
+      "level": "canon-validated elsewhere (parent repo, preregistered), not yet reproduced inside the Nursery organism"
+     },
+     {
+      "point": "v0.4 (write-gated modules, Hermitian modular body with direct sensory-output bonds removed): rejected by its own development pilot before registration. Two hard findings: (1) a rigidly locked module (intra-module coupling seed 1.0) collapses to a single meta-oscillator/single output pattern -- oracle-perfect addressing still capped at ~1/3 (one-pattern ceiling), 0.27-0.31 observed; (2) module-scoped WRITE gating alone cannot protect memories in a phase-only substrate because every module participates in every READ regardless of which module wrote it -- gated-write arms topped out at 0.28-0.57 with poor A-after-B in every configuration tried (softened locking, higher nudge, CLR recruitment, silent-start readout, larger steps). Only an engineered (non-native, diagnostic) read+write gate retained A (0.52-0.60 after B vs 0.38-0.48 with read left open).",
+      "evidence": "/Users/parzival/workspace/foundation-nursery-v04/experiments/lm_core/nursery_gate_v0/v04/DESIGN.md and artifacts/dev_diagnostics/README.md.",
+      "level": "dev-seed diagnostic only (seeds 101-102, never registered)"
+     },
+     {
+      "point": "v0.5: plastic long-long (output-output) bonds cause constant-output collapse (the whole system drives one answer) when amplitude dynamics are added and every bond is left plastic.",
+      "evidence": "/Users/parzival/workspace/foundation-nursery-v05/.../v05/artifacts/dev_diagnostics/README.md, diag1.",
+      "level": "dev-seed diagnostic only"
+     },
+     {
+      "point": "v0.5: naive EP-trained 'arrival' steering (address cue to a register via a trained steering signal, no vigilance check) collapses every cue onto one register (consistency 1.00 but useless) -- hurts in every setting tried in this size/noise regime. The canon's working version of this mechanism ran on a 484-site lattice with 13-26% cue content; this 16-sensory-unit, kappa=4-noise, 1/3-masked substrate is far poorer, so the port did not transfer as-is (a disclosed negative, not a refutation of the canon mechanism itself).",
+      "evidence": "Same README, diag12-13 and the 'Steering and vigilance' section.",
+      "level": "dev-seed diagnostic only; contrasted against a canon-validated mechanism from a different, richer substrate"
+     },
+     {
+      "point": "v0.5: naive vigilance-gated register carving works but duplicates registers under noise until capacity is exhausted (going from 16 to 32 to 48 registers just fills up with near-identical duplicates rather than improving retention) -- root cause: a register's key is carved from a single noisy presentation rather than an average, so later noisy samples of the same cue fall below the vigilance threshold and spawn a new register.",
+      "evidence": "Same README, diag13-14.",
+      "level": "dev-seed diagnostic only"
+     }
+    ]
+   },
+   {
+    "title": "Open",
+    "items": [
+     {
+      "point": "No Nursery organism version has passed R4 (retain A while learning B) under native (non-oracle) addressing at any point from v0.2 through v0.5. This is the single load-bearing open problem of the entire line -- everything else (Hermitian bonds, hidden populations, gating, amplitude WTA, canon registers) is instrumentation toward this one unmet bar.",
+      "evidence": "Synthesized across all four Decisions/diagnostics above; no artifact anywhere in v0.2-v0.5 shows a native arm passing the registered R4 criterion.",
+      "level": "N/A -- absence of evidence across the full registered+dev record"
+     },
+     {
+      "point": "The best balanced dev-only number in the whole line is v0.5's CRM (completion-gated running-mean key) register design: A 0.66, B 0.58, A-after-B 0.51 (~77% retention of A after learning B), with address consistency 0.87 and 11.5/16 registers used. This is far below the R2 bar (0.70) and untested against control margins or R3/restart in a registered setting -- it is a promising dev signal, not a Gate pass.",
+      "evidence": "/Users/parzival/workspace/foundation-nursery-v05/.../v05/artifacts/dev_diagnostics/README.md, diag15.",
+      "level": "dev-seed diagnostic only (2 seeds, 101-102), never registered, no frozen/shuffled control numbers reported alongside it in this README"
+     },
+     {
+      "point": "Whether a native (non-oracle, non-engineered) READ-gating mechanism can be built at all is unresolved. v0.4 showed engineered read+write gating retains A, and identified 'a native way for modules to go silent' (amplitude/engagement dynamics) as the missing organ; v0.5's WTA + mismatch-reset + engaged-module consolidation is a first native attempt, but consolidating B still turns the whole engaged module's receptive field toward B, erasing A's access to it (A-after-B 0.21-0.37 at A's best, 0.88-0.94).",
+      "evidence": "v04 dev_diagnostics README point 5; v05 dev_diagnostics README diag9.",
+      "level": "dev-seed diagnostic only, unresolved"
+     },
+     {
+      "point": "Whether within-module (unit-level) competition -- the 'nested competition' step flagged as the next indicated move after diag9 -- actually lets different cues occupy different units of the same outcome module has not been tried in any artifact read.",
+      "evidence": "v05 dev_diagnostics README, 'Next indicated step'.",
+      "level": "not yet attempted"
+     },
+     {
+      "point": "No canonical NPD instrument yet registers the meta-level differentiation signal that v0.3 found (falling meta-PAS under real learning, learning-specific). The mechanism harvest's own read is that depth alone is invisible to capital without an energy-descent receipt (OscillatoryStructuralCapitalGrowth.lean), which is consistent with but does not by itself fix the instrument gap.",
+      "evidence": "v0.3 REPORT_2026-09-26.md, 'What this suggests next' point 3; mechanism_harvest README 'NPD instrument and capital'.",
+      "level": "open; Lean result exists (elsewhere) but the instrument fix is not yet built or tried here"
+     },
+     {
+      "point": "R3's definition is unresolved at the Gate-spec level (GATE_SCOPED_v0.md still reads as testing temporal retention; gate.py and the actual v0.2/v0.3 substrates only exercise restart fidelity). Both registered Decisions explicitly flag this as outstanding and forbid treating R3's pass as temporal-retention evidence until either the spec is reworded or a real idle-decay/consolidation mechanism is added that the delay would actually exercise.",
+      "evidence": "Both Decision docs, 'Permitted next / not permitted' sections.",
+      "level": "open (explicitly gated by the adjudication record itself)"
+     }
+    ]
+   },
+   {
+    "title": "What we HAVE (assets the next version can build on)",
+    "items": [
+     {
+      "point": "A working, byte-exact checkpoint/restart mechanism (RETENTION organ) that has now passed a genuine separate-process kill-and-restart test in two independent registered runs (v0.2, v0.3), across 6 body types -- this is solid, reusable infrastructure regardless of what it does or doesn't say about temporal retention.",
+      "evidence": "Both registered Decisions' R3 verification sections.",
+      "level": "registered+adjudicated Decision (as restart-fidelity infrastructure)"
+     },
+     {
+      "point": "A vendored, hash-verified canonical coherence-metrics instrument (canon_metrics.py, sha256 ab6c26c1..., sourced from the wayfaring coherence_lattice repo) reused unmodified across v0.3, v0.4 and v0.5, giving every version comparable capital/NPD/meta-oscillator readouts.",
+      "evidence": "PROVENANCE.md in each of v03/, v04/, v05/ (verified byte-identical sha256 across all three).",
+      "level": "asset (working instrument), used observationally only, no rung/credit attached"
+     },
+     {
+      "point": "A frozen, registered Gate spec (GATE_SCOPED_v0.md) and its literal code (gate.py) with thresholds fixed 2026-09-25, that every organism version reruns unchanged -- this is what makes the v0.2->v0.3 growth-curve comparison legitimate rather than post-hoc.",
+      "evidence": "/Users/parzival/workspace/foundation-main/experiments/lm_core/nursery_gate_v0/GATE_SCOPED_v0.md.",
+      "level": "asset (protocol)"
+     },
+     {
+      "point": "A working Foundation governance loop (researchctl-style registration -> independent Sonnet software review -> independent Sonnet adjudication -> Decision) that has now run cleanly twice on the Nursery line, catching real issues each time (the v0.2 oracle-restart bug and evaluation-noise conflation; the v0.3 R3/restart-fidelity conflation) rather than rubber-stamping.",
+      "evidence": "Both toy Reviews and Decisions; dev_m1_unregistered/README.md documents the two bugs the registered rerun fixed.",
+      "level": "asset (process), demonstrated working"
+     },
+     {
+      "point": "A verified formal chain directly relevant to the next design step: RetentionPlasticity (forced forgetting on a shared variable) + NonorthogonalAddressedLearning (interference = address overlap x gain x error, exactly zero under orthogonal addressing) + ContinualAssociationControls (port/mismatch-gated writes exactly preserve an untouched task's law) + CenteredEPRefinesTwoSlotProtectedUpdate (centered EP = protected write + 8 named residual terms, an audit contract for the actual learning rule in use). All four files exist and were independently re-verified by a Sonnet verifier in the harvest.",
+      "evidence": "docs/reviews/mechanism_harvest_2026-09-26/README.md and harvest.json; files confirmed present under Foundation/Rung0_Substrate/.",
+      "level": "Lean-proved elsewhere (Rung0_Substrate scratch tier), not yet reproduced as a Nursery result -- this is theory pointing at the fix, not a demonstrated fix"
+     },
+     {
+      "point": "A canon-validated segregated-register design (SegregatedEP: gated read via WTA between registers, mismatch-gated writes, novelty quench, hold/freeze on commit) already shown, in a different rig on the same oscillator family, to give perfect retention (1.000 through 8 tasks) with NO-HOLD and SHARED-read controls failing as predicted -- and v0.5's diag10 reproduced the same qualitative signature inside the Nursery organism for the first time (A-after-B equal to A per cue when held), though with registers exhausting under noisy addressing.",
+      "evidence": "docs/reviews/memory_retention_canon_2026-09-26/README.md (CONTINUAL_LOOP, FACTORIZED_SUBSTRATE, FASTSLOW_SCALING); v05 dev_diagnostics README diag10.",
+      "level": "canon-validated elsewhere + first in-Nursery reproduction of the qualitative pattern (dev-seed diagnostic only)"
+     },
+     {
+      "point": "A concrete, named next fix for the addressing bottleneck (CRM: completion-gated running-mean register keys, from Decisions NURSERY_CUE_ASSOCIATION_RULE_PROBE / CRM_REPAIR, 2026-08-26) that has already been tried in v0.5 and produced the line's best balanced dev result (A 0.66 / B 0.58 / A-after-B 0.51).",
+      "evidence": "v05 dev_diagnostics README diag15; Decisions cited by name in the README.",
+      "level": "canon-derived fix, reproduced here as dev-seed diagnostic (not yet registered)"
+     },
+     {
+      "point": "A precise, working definition of the capacity ceiling and where it comes from: flat bodies cap near 6 associations; the Hermitian bond offset is the single biggest lever found so far for raising per-task accuracy; and routing probes show the direct sensory-to-output bonds (not the hidden population) are doing almost all the work in v0.3's hidden-population bodies -- a concrete, falsifiable target (recruit the hidden population) rather than a vague one.",
+      "evidence": "v03 DESIGN.md sec 'Why v0.3'; v03 REPORT_2026-09-26.md 'Post-run probes' sec 2 (Routing).",
+      "level": "registered/dev-diagnostic mix, both cited above"
+     }
+    ]
+   }
+  ],
+  "top_recommendations": [
+   "Do not open a v0.6 organism design session until the R3 wording is fixed (relabel as restart fidelity, or add a real idle-decay mechanism the delay actually exercises) -- both registered Decisions flag this as outstanding and it will keep contaminating every future R3 'pass' otherwise.",
+   "Register a v0.5-line run (Stuart-Landau amplitude body + WTA/mismatch-reset + SegregatedEP with CRM keys) as the next Gate attempt: it is the first design in the whole line to reproduce the canon's 'perfect retention when held' signature inside the Nursery organism, and CRM keys already beat every prior dev config on the A/B/A-after-B balance. It has never been run at the registered 5-seed, full-control (frozen+shuffled+margin) standard -- do that before iterating further on dev seeds 101-102.",
+   "Treat 'recruit the hidden population' as the load-bearing unsolved problem, not gating mechanics per se: v0.3's routing probe already showed the hidden oscillators barely move and removing direct sensory-output bonds collapses learning. Every later version (v0.4 gating, v0.5 WTA) has been built on top of a hidden population that still isn't being used for much beyond acting as a coarse switch -- the capacity story (6-association ceiling) will not improve until that changes.",
+   "When reporting this line to anyone else, keep the founder's own evidence-level discipline explicit in the write-up: registered+adjudicated (v0.2, v0.3) vs. dev-seed-only (v0.4, v0.5, all seeds 101-103) vs. Lean-proved-elsewhere-not-yet-reproduced-here (most of the mechanism harvest) vs. canon-validated-elsewhere-not-yet-here (segregated registers, steering). The two surveys already do this well; the risk is in future summaries collapsing dev diagnostics and registered Decisions into one undifferentiated 'the organism does X.'"
+  ]
+ },
+ "critic": {
+  "headline": "The Nursery organism line is honest and well-instrumented, but stuck: five versions (v0.2-v0.5) have never cleared R2/R4 except when the pass is guaranteed by construction (R3), the design's own required baseline comparisons (KV, reservoir, backprop, heat) have never once been run, and the thesis's own central metric \u2014 coherence capital / NPD \u2014 reads zero or moves backward exactly when the system is learning best.",
+  "sections": [
+   {
+    "title": "What is missing",
+    "items": [
+     {
+      "point": "The comparison arms the Gate design itself specified (KV store at equal memory bytes, non-oscillator Gaussian-twin body, backprop/AKOrN upper bound, heat/dissipation accounting) have never been implemented in any version.",
+      "evidence": "GATE_SCOPED_v0.md \u00a75 lists these as required-but-not-gating comparisons. grep of gate.py (v0.2) and v03/gate.py for KV/backprop/AKOrN/heat/dissipat returns nothing; learners.py only has EPShared/EPOracle/EPShuffled/Frozen/Scaffold. The sister RR03 line (external review C_learning.md \u00a75) found KV ties or beats the oscillator arm in every one of 8+ matched toys (B4-B16), so there is a live, untested possibility the entire W0 task is solved by a lookup table at a fraction of the cost.",
+      "level": "confirmed by direct file inspection"
+     },
+     {
+      "point": "No version has tested generalization to unseen cue identities or compositions \u2014 R2's 'held-out' means fresh noise draws of the same 12 trained cues, not new cues or rule combinations.",
+      "evidence": "world.py: 12 fixed cues with a fixed rule dict; GATE_SCOPED_v0.md R2 defines held-out as 'held-out noisy presentations of A cues,' i.e. resampled noise, not new items. The one place composition was tested elsewhere in the program (stage-1 A1, external review \u00a71.4) scored 0.000 on held-out combinations.",
+      "level": "confirmed design gap; adjacent program result is corroborating, not direct evidence"
+     },
+     {
+      "point": "Capacity scaling is entirely unexplored: every run to date is frozen at 12 associations (6+6), and there is already a dev finding that a designed (non-learned) flat coupling caps near 6 associations.",
+      "evidence": "v03/DESIGN.md 'Not in v0.3': 'a capacity ladder beyond 12 associations'; v03/DESIGN.md \u00a71: 'A designed least-squares coupling ... reaches 0.68 to 0.80 on 6 associations, about 0.56 on the 12 A+B associations, and near chance by 24-96.' No version varies world size, sensory count, or outcome count to test whether hidden/modular structure restores scaling \u2014 which is the entire point of the NPD/capital thesis.",
+      "level": "confirmed via DESIGN docs"
+     },
+     {
+      "point": "Heat/energy/time cost accounting, called for explicitly in the design, has been dropped since v0.2 and never appears in the v0.3-v0.5 reports.",
+      "evidence": "GATE_SCOPED_v0.md \u00a75: 'Heat accounting for oscillator arms: report bits gained per unit dissipated, after subtracting frozen-body data-injection heat (a stage-1 lesson).' None of REPORT_2026-09-26.md (v0.3), v04 DESIGN.md, or the v05 dev_diagnostics README report heat, dissipation, wall-clock, or compute cost.",
+      "level": "confirmed by absence in artifacts"
+     },
+     {
+      "point": "R5 (revision) and R6 (transfer via chained recombination) \u2014 the rungs that would distinguish 'grows and revises what it has learned' from 'is a lossy associative cache' \u2014 have never been attempted in any version.",
+      "evidence": "GATE_SCOPED_v0.md \u00a73 defines R5/R6; v03/DESIGN.md, v04 DESIGN.md and v05 diagnostics all list 'R5/R6, and action-contingent consequences' under 'Not in v0.3/v0.4'. Every version to date has stalled at R2/R4, which even the strongest body (modular-herm) fails.",
+      "level": "confirmed"
+     },
+     {
+      "point": "The canonical NPD/capital instrument cannot see the structure the mechanism harvest independently confirms is forming (module addressability), so the thesis's core observable is effectively unmeasured on its own terms.",
+      "evidence": "REPORT_2026-09-26.md: 'Canonical NPD is 0 at every checkpoint once training starts, in every body ... the sensory and output layers are bonded to everything, so the canonical PLM graph always bridges the clusters.' Meanwhile the post-run probe in the same report finds module meta-phases decode cue identity at 0.32 vs chance 0.08 \u2014 real structure the capital instrument is blind to. v0.4 DESIGN.md proposes a hidden-population-only NPD variant but v0.4 was rejected by its own pilot before that instrument produced numbers.",
+      "level": "confirmed (registered run) for the blindness; the fix is only proposed, not run"
+     },
+     {
+      "point": "Real, honest idle-time retention (learning stops, time passes, does the memory survive on its own) has never been tested; R3 tests only byte-exact process-restart fidelity.",
+      "evidence": "REPORT_2026-09-26.md: 'R3 passes everywhere, with a caveat ... plasticity only fires inside episodes, so the idle delay cannot change the couplings. R3 as built tests exact restart fidelity, not retention through time.' v04 DESIGN.md 'Not in v0.4: Idle consolidation.'",
+      "level": "confirmed, flagged by the program's own independent reviewer (P2 punch)"
+     }
+    ]
+   },
+   {
+    "title": "What is likely wrong or misleading",
+    "items": [
+     {
+      "point": "At its current best (v0.5's CRM+vigilance+WTA design), the organism is structurally a hand-engineered competitive-learning / vector-quantization key-value store implemented on top of oscillators \u2014 not an emergent property of coherence-capital growth.",
+      "evidence": "v05 dev_diagnostics README: the working design is bistable units + inter-module inhibition (hand-tuned) + mismatch-triggered reset (hand-designed) + running-mean address keys (CRM) + a vigilance threshold + explicit register commit/hold/quench logic. Best result: A 0.66, B 0.58, A-after-B 0.51 (dev seeds 101-102 only). Every part of this pipeline is an engineered addressing scheme; the oscillator substrate's own claimed metric (canonical capital) falls rather than rises across the same runs (v0.3 REPORT_2026-09-26.md).",
+      "level": "dev diagnostic, creditless, 2 seeds only \u2014 direct evidence, weak statistical support"
+     },
+     {
+      "point": "'R3 passes everywhere' and 'the first native shared-matrix R2 pass' are true under the frozen Gate wording but are near-vacuous / easy to over-read: R3 is guaranteed by construction (see above), and R2's pass is driven almost entirely by adding a Hermitian bond-phase offset with no independent mechanistic account of why that specific change should help this specific discriminative task.",
+      "evidence": "REPORT_2026-09-26.md itself is honest about the R3 caveat. On R2: Hermitian bodies beat real bodies in 15/15 seed-body pairs (real signal, independently reviewed, byte-exact reproduction, Review 3d18492b PASS) \u2014 but v0.3 DESIGN.md's formal anchors for this (DELTA_QUESTION doc, Zeeman.lean) establish only that a Hermitian offset is EP-legal, not why it should raise task accuracy; no theorem or ablation isolates the causal channel.",
+      "level": "the R2 numeric result is adjudicated and solid; the causal account is missing / inference"
+     },
+     {
+      "point": "The thesis's central claim \u2014 intelligence is the growth of coherence capital \u2014 has an actual disconfirming data point in the registered record, not merely an instrumentation gap: in the best-performing body (modular-herm), canonical capital falls (0.42\u21920.31\u21920.28) while task accuracy rises.",
+      "evidence": "REPORT_2026-09-26.md: 'Canonical capital C does not track capability ... Modular bodies: C falls while accuracy rises.' This is a registered, reviewed result (Decision 5399aaf3), not a dev diagnostic.",
+      "level": "confirmed, adjudicated result; interpretation ('disconfirming for the thesis' vs 'instrument gap') is judgment"
+     },
+     {
+      "point": "v0.4's entire design-build-pilot-reject cycle re-derived, at real engineering cost, something the program's own July corpus (a different, unadjudicated substrate) had already shown two months earlier: write-gating alone on a shared medium cannot fix interference; only read-side segregation escapes it.",
+      "evidence": "memory_retention_canon_2026-09-26/README.md states this survey was 'prompted by Michael's correction that the v0.4/v0.5 retention mechanisms were being reinvented,' and cites SELECTIVE_PLASTICITY (parent repo, 2026-07-20): '0 of 40+ cells passed' for gating a shared variable, plus CONTINUAL_LOOP/FACTORIZED_SUBSTRATE validated segregated-register escapes from 2026-07-21. v0.4 independently discovered 'write gating alone cannot protect memories' via a full pilot cycle before this earlier survey was surfaced \u2014 and note the mechanism_harvest survey done the same morning (2026-09-26) had already missed the July corpus; a second, founder-prompted survey was needed to catch it.",
+      "level": "confirmed by the program's own dated records; the reinvention is admitted in-repo, not inferred"
+     },
+     {
+      "point": "The canon mechanisms being ported into v0.5 (segregated registers, steering-cue addressing) were 'validated' on a much friendlier substrate (topologically-protected twisted-XY rings, deterministic write/read at fidelity 1.000, no cue noise) and the port has already failed once when tried on the noisy Kuramoto/Stuart-Landau body \u2014 the label 'canon' risks implying more transfer-validity than has been shown.",
+      "evidence": "FACTORIZED_SUBSTRATE_2026-07-21.md: fidelity 1.000 at g=0, clean discrete codes in {-1,0,1}^F, no masking/noise. v05 dev_diagnostics README diag12: steering-cue addressing 'collapses' on the Nursery body; the survey's own text: 'the canon's organ ran on a 484-site lattice with 13-26% cue content. Our 16 sensory units with \u03ba=4 noise and 1/3 masking are far poorer, so the port did not transfer (a disclosed negative).' The CONTINUAL_LOOP/FASTSLOW_SCALING results themselves are explicitly labeled 'unadjudicated' in the canon survey's own text, not independently reviewed Foundation results.",
+      "level": "confirmed disclosed negative; underlying canon evidence is unadjudicated wayfaring, not reviewed Foundation science"
+     },
+     {
+      "point": "Equilibrium propagation is converging, across three independent sources, as a weak credit-assignment signal to hidden/deeper structure \u2014 yet every fix tried so far works around EP (hand-designed modules, fixed random projections, engineered gating) rather than making EP itself grow structure, which is what 'a native substrate for minds... that learns in real time without backprop' actually requires.",
+      "evidence": "(a) v0.3 dev probe: 'EP barely recruits hidden oscillators' \u2014 couplings into/out of H barely move from initial scale. (b) v0.4 diagnostics: EP-driven oracle-gated learning caps at 0.21-0.37, while simply fixing a strong random P-H projection (no EP shaping it at all) and training only the readout reaches 0.56-0.73 \u2014 i.e. EP is not doing the hidden-layer work; a fixed random-feature projection is. (c) Independent external review (C_learning.md F4, \u00a72.3): 'the two-phase contrast is unnecessary in expectation ... that variance comparison is not done anywhere,' and cites EP losing to BPTT in every matched program comparison (EP_VEHICLE_VERDICT: 0.637 vs 0.720; ring gate: EP stuck at chance 0.200 vs BPTT 0.907 despite a faithful gradient).",
+      "level": "(a)-(b) confirmed dev diagnostics within Nursery; (c) confirmed by an independent, separately-conducted review of adjacent program lines"
+     },
+     {
+      "point": "The Gate's pass/fail criteria (R2-R4, accuracy-based) are structurally decoupled from the thesis's proposed mechanism (coherence capital / NPD growth): capital and NPD are 'observational, no rung' in every version, so a body could pass R2-R4 by a mechanism that has nothing to do with capital growth, and none of the registered runs would even notice.",
+      "evidence": "v03/DESIGN.md: 'Capital readouts (observational, no rung)'; GATE_SCOPED_v0.md: 'NPD-gated writes are deferred to v1, pending one canonical, validated NPD instrument.' No canonical NPD instrument has yet read anything but 0 in a registered run.",
+      "level": "confirmed by design documents; the implication is analysis, not a separately measured fact"
+     }
+    ]
+   },
+   {
+    "title": "Risks",
+    "items": [
+     {
+      "point": "Dev-seed overfitting: v0.5's ~15 diagnostic iterations (diag1-diag15, wta, pilot) were all run and judged on the same 2 seeds (101-102), with each design change chosen based on the prior diagnostic's outcome on those seeds, and no held-out seed check exists before the next design change is tried.",
+      "evidence": "v05 dev_diagnostics README header: 'These diagnostics cover dev seeds 101-102 only.' The registered v0.3 run's own seed-to-seed spread (A ranging 0.69-0.84 across just 5 seeds for different bodies) is comparable in magnitude to many of the diag-to-diag deltas being chased in v0.5 (e.g., diag9\u2192diag10\u2192diag11\u2192diag15 A moves 0.88\u21920.47\u21920.58\u21920.66), so several 'improvements' may be within seed noise rather than real mechanism gains.",
+      "level": "confirmed pattern from artifacts; the noise-vs-signal judgment is inference"
+     },
+     {
+      "point": "v0.4 and v0.5 exist as entirely separate git repos/worktrees on unpushed local branches, never registered, reviewed, or integrated \u2014 all their numbers carry zero evidentiary weight by the program's own rigor ladder, but are exactly the kind of numbers that get repeated informally in status summaries.",
+      "evidence": "git branch -a in foundation-main shows claude/nursery-gate-v0, claude/nursery-v03, claude/review-nursery-m1, claude/review-nursery-v03 pushed to origin, but claude/nursery-v04 and claude/nursery-v05 are local-only (not in remotes list); both worktrees show 'nothing to commit, working tree clean' but no push. LIVING_MIND.md's rigor ladder places 'development diagnostic' several steps below 'review' and 'independent validation.'",
+      "level": "confirmed via git inspection"
+     },
+     {
+      "point": "The wider Foundation program has a documented, persistent honesty-gradient problem (stale overclaiming that survives repeated internal review for months); the Nursery line has so far avoided this specific failure by careful creditless labeling, but the same organizational pattern (heavy custody process, LLM-generated internal surveys checked by more of the same) that produced that problem elsewhere is the exact process generating the Nursery's 'mechanism harvest' and 'memory canon' surveys.",
+      "evidence": "external_review_2026-09-22/foundations/D_trajectory.md: public site still claims 'zero free parameters' 4 months after the program's own spine called it false; CURRENT_STATE.md still says NS 'UNCONDITIONAL' and audio 'SURPASSES SOTA'; 82.4% of commits are process, not science; node counts are inconsistent across 5 status documents (22/166/189/560). The Nursery-specific harvest/canon surveys are themselves single-pass 'Sonnet reader + one Sonnet verifier on the top claims' documents, i.e. the same kind of artifact.",
+      "level": "the program-wide pattern is confirmed by an independent review; the risk of it recurring in Nursery is inference, not yet observed in Nursery's own docs"
+     },
+     {
+      "point": "Escalating engineering complexity is outpacing the physics claim: each version bump requires a full custody cycle (design \u2192 pilot \u2192 registration \u2192 isolated run \u2192 independent review \u2192 independent adjudication \u2192 integration) even for runs that grant no credit, while the underlying mechanism is still a 12-item toy task.",
+      "evidence": "REPORT_2026-09-26.md custody chain for v0.3 lists all 7 steps for a run explicitly marked 'no rung or scientific credit.' D_trajectory.md (program-wide, not Nursery-specific) found one small toy experiment costs 50-60 commits and that custody/process commits (82.4%) vastly outnumber science commits.",
+      "level": "Nursery-specific custody chain is confirmed; the program-wide cost baseline is confirmed but is not Nursery-specific evidence"
+     },
+     {
+      "point": "No experiment anywhere in the Nursery line, nor in the adjacent RR03 line the program has already run, has yet isolated 'oscillator-ness' from 'generic energy-based model' \u2014 so continuing to scale up Nursery without first running that isolating experiment risks accumulating more capability numbers that still cannot answer the program's own foundational question.",
+      "evidence": "external review C_learning.md \u00a77 lays out the decisive experiment design (oscillator-only-EP vs BPTT-through-the-same-energy vs non-periodic-twin-with-same-EP-rule vs KV, same graph, same budget) and states plainly: 'None of the running toys puts the oscillator dynamics in the causal path of learning and compares against a matched digital learner with the same function class.' Nothing in v0.2-v0.5 changes this; the Gaussian-twin/backprop/KV arms specified in GATE_SCOPED_v0.md \u00a75 are exactly this experiment, and remain unrun.",
+      "level": "confirmed by an independent review of the adjacent line; direct extension to Nursery is inference but the missing-arm fact is directly confirmed"
+     }
+    ]
+   },
+   {
+    "title": "What a skeptical outside reviewer would say",
+    "items": [
+     {
+      "point": "\"This is a well-instrumented, honestly-reported associative-memory benchmark on 12 patterns and 4 outcome classes, not yet a test of the intelligence-is-coherence-capital thesis \u2014 and the design's own required baseline (a lookup table at equal memory) has never been run to rule out that a trivial store solves it outright.\"",
+      "evidence": "Synthesis of GATE_SCOPED_v0.md \u00a75 (unrun arms) and external review C_learning.md \u00a75 (KV ties/beats oscillator arms in every matched RR03 toy).",
+      "level": "reviewer judgment grounded in confirmed facts"
+     },
+     {
+      "point": "\"Every mechanism that has 'worked' so far works by giving the system hand-designed structure \u2014 fixed modules, hand-set intra-module coupling, hand-tuned inhibition, hand-picked vigilance thresholds \u2014 not by the physics discovering structure on its own. The one place the model is supposed to grow its own richness (NPD, coherence capital) reads zero or moves the wrong way in every registered run. That is the central construct of the thesis failing its own tests, not a missing instrument.\"",
+      "evidence": "v0.3/v0.4/v0.5 body definitions (fixed module count, seeded intra-module coupling scale, hand-tuned lam/vigilance); REPORT_2026-09-26.md capital-falls-while-accuracy-rises finding.",
+      "level": "reviewer judgment grounded in confirmed facts"
+     },
+     {
+      "point": "\"The team is doing real, careful, honestly-labeled toy science, but it is exploratory architecture search on two fixed random seeds, and nothing so far has been checked against fresh seeds, a capacity ladder, or a generalization test. R3 'passes' only because plasticity is defined not to run during the delay it claims to test. R5/R6 \u2014 the rungs that would actually distinguish growth from caching \u2014 have never been attempted in five version cycles.\"",
+      "evidence": "v05 dev seed scope; R3 P2 punch (REPORT_2026-09-26.md); absence of R5/R6 runs across all DESIGN.md files.",
+      "level": "reviewer judgment grounded in confirmed facts"
+     },
+     {
+      "point": "\"Zoom out to the parent program: its own most recent independent review found that in every adjacent experiment where the oscillator substrate was pitted against a matched digital baseline, the digital baseline tied or won, and that the identity-level Lean results are correct but architecture-agnostic \u2014 they would hold for any energy-based model. Until Nursery runs the one decisive comparison (oscillator-only-EP vs BPTT vs non-periodic twin vs KV, same graph, same budget), 'oscillators are a native substrate for minds' is underdetermined by design, not merely by result.\"",
+      "evidence": "external review C_learning.md \u00a77 (decisive-experiment sketch) and \u00a71 verdict; this exact comparison remains unrun inside Nursery per GATE_SCOPED_v0.md \u00a75.",
+      "level": "reviewer judgment, directly quoting/paraphrasing an independent review already in the repo"
+     },
+     {
+      "point": "Credit due: the process discipline is genuinely better than the wider program's track record \u2014 frozen preregistered thresholds, independent review and adjudication even for no-credit runs, v0.4 self-rejecting on its own pilot rather than being registered anyway, a disclosed negative when the steering-cue port failed, and careful 'creditless'/'diagnostic only' labeling throughout. This stands in real contrast to the program's documented honesty-gradient problems elsewhere (stale public overclaiming, contradictory status documents).",
+      "evidence": "v04 DESIGN.md 'Status ... the development pilot rejected this design; it was not registered'; v05 diagnostic notes disclosing the steering-cue negative; REPORT_2026-09-26.md custody chain with independent PASS review and 'complete/no credit' adjudication; contrast with D_trajectory.md's program-wide findings.",
+      "level": "confirmed, and worth stating plainly as the positive counterpart to the rest of this review"
+     }
+    ]
+   }
+  ],
+  "top_recommendations": [
+   "Run the comparison arms GATE_SCOPED_v0.md \u00a75 already specifies \u2014 a KV/lookup store and a fixed-random-reservoir-plus-trained-readout, at equal memory bytes, on the identical W0 task \u2014 before building v0.6. Given the sister RR03 line's results (KV ties or beats the oscillator arm in every matched toy run so far), this is a half-day experiment that could either falsify the current framing at this scale or, if the oscillator body actually wins, would be the first real positive for the thesis anywhere in the program.",
+   "Stop treating canonical NPD/capital as a no-rung side readout. It has now produced two registered results (v0.2, v0.3) where NPD=0 throughout training and capital falls while capability rises. Either fix the instrument (module-scoped, gauge-aware NPD, as v0.3's own report recommends) so it can actually gate something, or explicitly log 'coherence capital does not yet track capability in this substrate' as a named open problem in the program's frontier docs rather than an instrumentation footnote.",
+   "Freeze the v0.5 diagnostic search and spend one registered run (5 fresh seeds) checking the current CRM+vigilance+WTA design before iterating further. Every 'best result so far' claim to date is dev-seed-selected on 2 fixed seeds, and the seed-to-seed spread already seen in the one registered run (v0.3, 0.69-0.84 on A) is the same order of magnitude as the diagnostic-to-diagnostic deltas being chased.",
+   "Before scaling W0, add one capacity-ladder condition (more cues/outcomes) and one true generalization condition (novel cue combinations, not just fresh noise on trained cues) to whatever gets registered next. Right now every result to date is consistent with 'a 12-slot associative cache with noise-robust addressing,' and nothing distinguishes that from the coherence-capital growth the thesis actually claims.",
+   "Attempt R5 (revision) at least once, even as a dev diagnostic, on whichever body currently best passes R2. Five version cycles have gone by without ever testing the rung that would show the organism can update a belief rather than only accumulate or overwrite associations \u2014 that is a cheap, high-information experiment relative to another round of write/read-gating engineering."
+  ]
+ },
+ "theory": {
+  "headline": "Across v0.2\u2192v0.5 the Nursery has never cleared a single Growth Gate rung for credit, but the failure pattern is diagnostic rather than random: it traces almost exactly the shape the program's own Lean canon predicted (shared-variable forgetting, real-K cancellation, locked-cluster collapse), and the newest amplitude work (v0.5, dev-only, unregistered) is the first organism version to expose the actual missing degree of freedom \u2014 engagement/read-gating \u2014 rather than just failing again in a new body.",
+  "sections": [
+   {
+    "title": "What the results mean for the thesis",
+    "items": [
+     {
+      "point": "(1) A rigidly locked module is exactly ONE meta-oscillator and can store exactly ONE output pattern. This means NPD as currently framed is an ADDRESSING resource (how many distinguishable meta-oscillator slots exist), not a STORAGE multiplier (how much content each slot can hold). Deep NPD gives you more addresses, but a fully locked cluster has thrown away the intra-cluster phase relations that would let one address hold more than one pattern.",
+      "evidence": "v04/artifacts/dev_diagnostics/README.md finding 1: oracle arm with intra-module seed 1.0 sits at A 0.27-0.31 against a one-pattern ceiling of 1/3 (3 cues/module). Formal backing: WeightedDirectedQuotient.lean proves a perfectly locked cluster reduces to one degree of freedom whose external coupling is the mass-weighted sum of members' bonds; ApproximateLockedQuotient.lean gives the epsilon-locked error bound that applies to v0.3's measured 0.995 module lock.",
+      "level": "dev-diagnostic (unregistered) + lean-proved-general"
+     },
+     {
+      "point": "(2) A phase-only substrate cannot gate reads, because every oscillator (and hence every module) contributes to the global phase readout at every step -- there is no native 'off'. Amplitude is the missing degree of freedom: it is already the engagement term (N_active) inside the canonical capital formula, but in every phase-only body (v0.2-v0.4) amplitudes are pinned at 1, so N_active is a near-constant (~0.99N) rather than a real variable.",
+      "evidence": "v04/DESIGN.md status note: write-gating-only fails 'because every module takes part in every read'; engineered read+write gating (diagnostic) does retain A. v03/instrument.py:13 states outright: 'Amplitudes are all 1 (phase-only oscillators), so N_active = N * sigma(1) = 0.990 N.' canon_metrics.py compute_N_active / compute_rho (N_active * K_bar * B_fb * (1+beta*NPD)) shows the slot was already in the theory, just never exercised.",
+      "level": "dev-diagnostic (unregistered) + instrument code (registered, byte-hash-checked)"
+     },
+     {
+      "point": "(2 cont.) v0.5's Stuart-Landau amplitude body is the first to make N_active move: bistable hidden units plus inter-module inhibition give real winner-take-all (top-module share 0.8-0.9). This is a genuine mechanism change, not a bigger body -- but no v0.5 run has yet reported the canonical C/NPD/rho instrument on amplitude data, so the theoretical claim that amplitude 'completes' the capital picture is not yet measured, only argued.",
+      "evidence": "v05/artifacts/dev_diagnostics/README.md 'wta' row and diag6-9. v05/README.md and organism.py contain no canon_metrics.py call (checked); only accuracy/module-share metrics are logged.",
+      "level": "dev-diagnostic (unregistered, 2 seeds) + interpretation"
+     },
+     {
+      "point": "(3) The retention-plasticity theorem (forgetting on a shared variable is forced; segregation is the only escape) is no longer just algebra -- it is now empirically load-bearing. It correctly predicted that v0.3's entire 6-body sweep (real/Hermitian x flat/dense/modular) would fail R4 uniformly, regardless of coupling type or structure, because every body still writes into a shared coupling region. It also correctly predicted the ordering of later fixes: write-gating alone (v0.4) fails, engaged-module consolidation alone (v0.5 diag9) fails (A after B 0.21-0.37, because the whole module's receptive field turns toward the new cue -- sharing at one level down), and only true register segregation with a hold/quench discipline (v0.5 diag10, porting the canon's SegregatedEP) gets A-after-B to equal A per cue.",
+      "evidence": "RetentionPlasticity.lean (retention_forces_zero_plasticity, segregated_escape) and REPORT_2026-09-26.md (R4 fails in all 6 bodies, A ~0.8 to ~0.4). v05 README diag9 and diag10 rows.",
+      "level": "lean-proved (algebraic core, rank-one write model) + registered-adjudicated (v0.3) + dev-diagnostic (v0.5)"
+     },
+     {
+      "point": "(3 cont.) This turns 'growth' from a metaphor into an operational, falsifiable claim: a mind that cannot allocate new segregated (address-disjoint) structure has a hard retention ceiling set by RetentionPlasticity.lean, independent of how clever the write rule is. But allocation alone is not sufficient either -- diag10's registers exhaust (B falls to 0.23-0.29), and diag14 shows duplicate registers simply 'expand to fill capacity' under noisy, inconsistent addressing. The bottleneck the data currently points to is not register count but address CONSISTENCY (the same cue must reliably find the same register): diag15's completion-gated running-mean (CRM) key is the best partial fix so far (A 0.66, B 0.58, A-after-B 0.51, ~77% retention) but still falls short of the Gate's R2 >= 0.70 threshold.",
+      "evidence": "v05 README diag10-diag15 tables; SELECTIVE_PLASTICITY survey result (0/40+ gating variants on a shared variable failed) in docs/reviews/memory_retention_canon_2026-09-26/README.md.",
+      "level": "dev-diagnostic (unregistered) + survey-verified"
+     },
+     {
+      "point": "(4) v0.3's canonical capital C fell in modular bodies while accuracy rose, and while a learning-specific meta-level differentiation grew (module group-lock stayed ~0.995 while meta-PAS fell 0.81->0.62->0.58 under real learning but not under the shuffled control, 0.81->0.74->0.77). The missing richness term is a QUOTIENT-graph measure: canonical NPD is computed by coherence-gating the raw oscillator graph, and because sensory/output layers are bonded to every module, that raw graph never splits into >=2 components even when the modules themselves have locked into distinguishable meta-oscillators. The fix already exists in the canon's own tools (mass-weighted quotient coupling + epsilon-lock detection) but has not been wired as the NPD instrument.",
+      "evidence": "REPORT_2026-09-26.md 'Coherence capital readouts' and 'What this suggests next' items 3 and 5. WeightedDirectedQuotient.lean and ApproximateLockedQuotient.lean supply the unwired mechanism. Memory: capital-and-couplings-canon-2026-09-26 confirms the headline dC/dt>=0 law (Thm 7.1) is circular per Ascent.lean and that capital can rise while alignment falls (UniversalCoherenceProduction.lean) -- so a falling C during learning is theoretically permitted, but nothing currently instruments the thing that DID grow.",
+      "level": "registered-adjudicated (v0.3, no credit) + lean-proved (quotient theorems) + survey-verified (capital status)"
+     },
+     {
+      "point": "(5) Hermitian (magnitude + antisymmetric phase-offset) bonds beat real-symmetric bonds in 15/15 seed-body pairs in v0.3, including in the flat body with no hidden units at all -- this is not a 'more structure helps' effect but a capacity effect. Cancellation.lean proves that with a cosine energy, only the SYMMETRIC part of a real coupling enters the energy and the force at all: real-symmetric K structurally discards half its nominal coupling degrees of freedom (the antisymmetric/phase-offset half) as physically inert. Hermitian coupling recovers that half and both parts are EP-trainable (Zeeman.lean zeemanEarPhaseEP).",
+      "evidence": "REPORT_2026-09-26.md ('Hermitian bonds are the strongest effect,' margins +0.10 to +0.15 on A). Cancellation.lean; docs/DELTA_QUESTION_2026-07-08.md. Caveat: the general claim 'gradient flow iff Hermitian' is stated only at paper level (docs/living_mind_paper/06_computation_routing.md:315), not proved as a general Lean theorem.",
+      "level": "registered-adjudicated (empirical, 15/15) + lean-proved-general (cancellation) + paper-level-only (the 'iff')"
+     },
+     {
+      "point": "(6) Power-law memory (EDGE_MEMORY_V2) and coupling retention (RetentionPlasticity) are two different physical phenomena that share only the word 'memory.' The Lean file itself disclaims the identification, and the survey confirms EDGE_MEMORY_V2 measured scale-free ACTIVITY persistence (working-memory/timing scale) in a critical XY-lattice band, never showing that it retains a LEARNED COUPLING across tasks. The 'each nested tier adds its own memory band' (H-MEM) idea is explicitly untested, and DEPTH-NEUTRAL found depth alone does not raise memory on tested vehicles -- consistent with v0.3, where more depth-capable (modular) bodies were not better at R4 than the flat body; all failed alike, exactly as RetentionPlasticity.lean predicts for any body still writing into a shared code direction.",
+      "evidence": "PowerLawMemoryHorizon.lean header ('does not identify temporal autocorrelation with task memory... or NPD'); docs/reviews/memory_retention_canon_2026-09-26/README.md 'Power-law memory' and 'Warnings' sections.",
+      "level": "lean-proved (scope disclaimer) + survey-verified"
+     }
+    ]
+   },
+   {
+    "title": "Principles now supported",
+    "items": [
+     {
+      "point": "Amplitude/engagement gating is a necessary organ, not an optional add-on: a phase-only substrate structurally cannot gate reads, so module-scoped memory cannot work at all without it -- confirmed by v0.4's own rejection of its gated design and the one diagnostic (engineered read+write gating) that did retain A.",
+      "evidence": "v04/DESIGN.md status block; v04 dev_diagnostics finding 5.",
+      "level": "dev-diagnostic (unregistered)"
+     },
+     {
+      "point": "Segregation is confirmed as the only mechanism that escapes the retention-plasticity trap, now demonstrated end-to-end on this substrate (diag10: A-after-B equals A per cue) and its two required controls (NO-HOLD, SHARED-read) fail exactly as the theorem predicts.",
+      "evidence": "RetentionPlasticity.lean; v05 README diag10.",
+      "level": "lean-proved + dev-diagnostic (unregistered)"
+     },
+     {
+      "point": "Hermitian bond phases are a real capacity gain, not noise: proven mechanistically (real K wastes the antisymmetric coupling dof) and confirmed in every one of 15 registered seed-body pairs.",
+      "evidence": "Cancellation.lean; REPORT_2026-09-26.md.",
+      "level": "lean-proved-general + registered-adjudicated"
+     },
+     {
+      "point": "Routing/addressing capacity and per-address storage capacity are separable bottlenecks, both currently binding: oracle addressing alone reaches 0.97 (v0.2) but a rigid oracle-addressed module still ceilings at ~1/3 (v0.4) -- so fixing addressing does not by itself fix storage, and vice versa.",
+      "evidence": "GATE_SCOPED_v0.md registered oracle result; v04 dev_diagnostics finding 1.",
+      "level": "registered-adjudicated + dev-diagnostic (unregistered)"
+     },
+     {
+      "point": "The Foundation's independent review/adjudication process itself is working as intended: v0.2 and v0.3 each went through an independent Sonnet software review and adjudicator Decision, and both correctly withheld credit despite partial numeric successes (Hermitian R2 passes) because R4 failed and R3 was only restart fidelity.",
+      "evidence": "REPORT_2026-09-26.md custody chain (Review 3d18492b PASS, Decision 5399aaf3 complete/no credit).",
+      "level": "registered-adjudicated"
+     }
+    ]
+   },
+   {
+    "title": "Principles now in doubt",
+    "items": [
+     {
+      "point": "The July 2026 NestedDepth reframe's headline framing -- 'deep NPD IS native pattern separation' -- needs real qualification, not just a footnote: a fully locked, deep-NPD-eligible cluster is a single degree of freedom and stores one pattern. Depth buys addresses; it does not by itself buy per-address capacity. This is a load-bearing revision, since the reframe is cited as central program reasoning.",
+      "evidence": "NestedDepth.lean docstring ('a tree of distinguishable basins... from structure, not from an encoder') vs. WeightedDirectedQuotient.lean's locked-cluster-collapse theorem and v04 dev_diagnostics finding 1.",
+      "level": "interpretation, grounded in lean-proved-general + dev-diagnostic"
+     },
+     {
+      "point": "'Canonical capital tracks capability/learning' is not supported. C fell in every modular body in v0.3 while accuracy rose, the headline dC/dt>=0 law is circular (per the program's own Lean file Ascent.lean), a proven counterexample shows capital can rise while a component falls, and no mechanism is yet proven to raise rho. Capital, as currently instrumented, is not a usable fitness signal for the organism itself.",
+      "evidence": "REPORT_2026-09-26.md; memory capital-and-couplings-canon-2026-09-26 (Ascent.lean circularity, UniversalCoherenceProduction.lean counterexample).",
+      "level": "registered-adjudicated + survey-verified"
+     },
+     {
+      "point": "'Depth adds retention' (the H-MEM idea that each nested tier carries its own memory band) is not supported by anything run so far, and one direct test (DEPTH-NEUTRAL) found depth alone did not raise memory. v0.3's more depth-capable modular bodies were no better at R4 than the flat body -- all failed alike.",
+      "evidence": "docs/reviews/memory_retention_canon_2026-09-26/README.md 'Warnings'; REPORT_2026-09-26.md R4 table.",
+      "level": "survey-verified + registered-adjudicated"
+     },
+     {
+      "point": "The canon's own validated addressing mechanism (EP-trained steering keys + vigilance, from LIVING_MIND_STEERING/FASTSLOW_SCALING) does not transfer to this smaller, noisier substrate -- it made retention WORSE in every setting tried, a disclosed negative. Mechanisms validated on one rig (a 484-site lattice, 13-26% cue content) cannot be assumed to port to a 16-sensory-unit, kappa=4-noise, 1/3-masked regime.",
+      "evidence": "v05/artifacts/dev_diagnostics/README.md diag12/diag13 ('steering hurts in every setting').",
+      "level": "dev-diagnostic (unregistered)"
+     },
+     {
+      "point": "Real-symmetric coupling as a default body choice looks like the wrong default going forward: it is both proven to waste half its coupling degrees of freedom (Cancellation.lean) and empirically dominated 15/15 by the Hermitian alternative at equal structure.",
+      "evidence": "Cancellation.lean; REPORT_2026-09-26.md.",
+      "level": "lean-proved-general + registered-adjudicated"
+     }
+    ]
+   },
+   {
+    "title": "Next principled steps",
+    "items": [
+     {
+      "point": "Wire a meta-oscillator (quotient-graph) NPD instrument using WeightedDirectedQuotient.lean's mass-weighted coupling and ApproximateLockedQuotient.lean's epsilon-lock bound, so capital's richness term can register cluster structure the raw-oscillator-graph NPD instrument currently misses whenever interface layers stay densely connected. This directly targets the v0.3 capital/differentiation gap.",
+      "evidence": "REPORT_2026-09-26.md 'Capital theory' suggestion; the two Lean files already exist and are unwired.",
+      "level": "next-step (grounded in registered gap + existing lean machinery)"
+     },
+     {
+      "point": "Make growth-by-allocation operational rather than metaphorical: use OscillatoryStructuralCapitalGrowth.lean's energy-descent-receipt admission gate to decide when the organism allocates a new segregated register, triggered by the address-saturation signal diag14 already exposed (duplicate registers expanding to fill capacity).",
+      "evidence": "OscillatoryStructuralCapitalGrowth.lean docstring ('this file does not claim that a current runtime constructs the receipt'); v05 README diag14.",
+      "level": "next-step; matches the survey's repeated 'unwired mechanisms' warning (MECHANISM_AUDIT 2026-07-22)"
+     },
+     {
+      "point": "Add within-register (within-module) competition next. This is v0.5's own stated next step and directly answers point 1: it is what would let a locked meta-oscillator/register hold more than one pattern, instead of collapsing to a single attractor the way diag9's whole-module capture and v0.4's rigid-module ceiling both show.",
+      "evidence": "v05/artifacts/dev_diagnostics/README.md 'Next indicated step'; v04 dev_diagnostics finding 1.",
+      "level": "next-step"
+     },
+     {
+      "point": "Treat address-consistency as its own problem rather than a hyperparameter search on vigilance/CRM. A principled route is to derive the key/consolidation averaging timescale from the power-law-persistence physics (point 6) -- i.e. let a key average over the substrate's own working-memory horizon rather than a single noisy presentation -- which would be a genuine, untried bridge between the power-law-memory line and the retention-canon line.",
+      "evidence": "v05 README diag15 (CRM best-so-far but only ~77% retention); PowerLawMemoryHorizon.lean + memory canon survey scope note.",
+      "level": "next-step (novel combination, not yet attempted)"
+     },
+     {
+      "point": "Before any v0.4/v0.5 number is used to argue the thesis, put the amplitude organism through the same independent review/adjudication pipeline as v0.2/v0.3. Every v0.4 and v0.5 figure quoted above (including the best-yet A 0.88-0.94) is a 2-3-seed, unregistered, self-reported dev diagnostic on branches not yet pushed -- a materially weaker evidence class than the registered, reviewed v0.2/v0.3 numbers, even though it currently carries the most narrative weight.",
+      "evidence": "v04/v05 README headers ('unregistered, creditless'); nursery-organism-plan memory ('branches... local and not pushed').",
+      "level": "process next-step"
+     },
+     {
+      "point": "Pursue the G1 basin theorem (uniform strong-convexity basin + forward invariance) named in the original Gate scoping as the highest-value formal target alongside the Gate itself. Without it, every organism version's R3 pass has had to be relabeled downward (v0.2 exact-restart pass, v0.3/v0.4 'restart fidelity, not retention through time' per the reviewer's P2 punch) -- a recurring, unresolved gap rather than a one-off.",
+      "evidence": "GATE_SCOPED_v0.md section 6; REPORT_2026-09-26.md R3 caveat; v04/DESIGN.md Gate section repeating the same caveat.",
+      "level": "next-step (named gap, repeated across 3 versions)"
+     }
+    ]
+   }
+  ],
+  "top_recommendations": [
+   "Build the meta-oscillator (quotient-graph) NPD instrument now -- the Lean machinery (WeightedDirectedQuotient.lean, ApproximateLockedQuotient.lean) already exists and directly resolves the v0.3 finding that canonical capital/NPD went blind exactly when learning-specific structure appeared.",
+   "Reframe NPD publicly as an addressing resource, not a storage multiplier -- a fully locked cluster is one degree of freedom (v0.4 finding 1 + WeightedDirectedQuotient.lean); the next organ has to add within-register competition so an address can hold more than one pattern.",
+   "Operationalize 'growth' by wiring OscillatoryStructuralCapitalGrowth.lean's energy-descent receipt as the actual gate for allocating a new segregated register, triggered by the address-saturation signal already seen in diag14.",
+   "Attack address-consistency as its own problem before more hyperparameter search: bridge the power-law-persistence line to the retention-canon line by deriving key-averaging timescales from the substrate's own activity persistence rather than treating them as free knobs.",
+   "Retire real-symmetric coupling as the default body -- Cancellation.lean plus the 15/15 empirical sweep both point the same way toward Hermitian bonds.",
+   "Route v0.5's amplitude organism through the same independent review/adjudication pipeline as v0.2/v0.3 before treating any of its numbers (including the best-yet 0.88-0.94) as more than a promising, unverified dev signal.",
+   "Keep the G1 basin theorem (or an equivalent) on the critical path -- R3 has now been downgraded to 'restart fidelity' in three consecutive organism versions, and without it the program cannot yet make a real retention-through-time claim about the oscillator substrate itself."
+  ]
+ }
+}
