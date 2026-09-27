@@ -1,0 +1,106 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "a2c0beb35478ee9a85147580ff3ffdb935ce05062009b09f793b5c2bcaa18c20",
+    "role": "author",
+    "session_id": "20260927T081659Z-codex-retention-sensitivity-v12-author-aa01a5d6"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-organism-v05-checkpoint",
+      "max_rung": 0,
+      "statement": "Development evidence only: per-arm rung-by-rung results of organism v0.5 and the Gate §5 comparison arms on W0 at the frozen thresholds; no capability, growth, substrate-advantage, retention-over-time, or physical-law claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_ORGANISM_V05_CHECKPOINT",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/v05/gate.py",
+        "--seeds",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "--workers",
+        "8",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/v05/artifacts/v05_checkpoint_registered/result.json"
+      ],
+      "command_id": "RUN_NURSERY_ORGANISM_V05_CHECKPOINT",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "38ff5d69a582a513b970bf4f09e744f729b7b2b35f3cf5fb6688d9985eb597bb",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "b18677d327ec8c4850e87f0e7764900eed51562d",
+  "prepublication_tree": "902545fdaee823b5482170b5f55718d83414e215",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-organism-v05-honest-checkpoint-with-gate-comparison-arms",
+    "statement": "On world W0 and registered seeds 1-5, how does Nursery organism v0.5 (Stuart-Landau amplitude-phase body with bistable hidden registers, inhibition-based winner-take-all read, and the canon segregated-register learner SegregatedEP: universal-vigilance search, mismatch-gated EP writes, CRM running-mean keys, hold on commit; design fixed by dev seeds 101-103 only) do on Growth Gate rungs R2-R4 against its own plasticity-frozen and outcome-shuffled controls, and against the Gate's comparison arms (GATE_SCOPED_v0.md §5): a KV organism (exact store at equal memory bytes), a Gaussian-twin body with the same learning rule (the oscillator-physics isolation), a random-reservoir plus online-readout learner, and the canon NO-HOLD and SHARED-read controls? Milestone-1 thresholds unchanged; R3 tests restart fidelity only; only v05-seg-crm is a rung candidate. The backprop upper bound and heat accounting are deferred and stated."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a2c0beb35478ee9a85147580ff3ffdb9",
+      "experiments/lm_core/research_manifests/lmw2-a2c0beb35478ee9a85147580ff3ffdb9.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v05/artifacts/v05_checkpoint_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a2c0beb35478ee9a85147580ff3ffdb9"
+    ]
+  },
+  "work_id": "lmw2-a2c0beb35478ee9a85147580ff3ffdb9"
+}
