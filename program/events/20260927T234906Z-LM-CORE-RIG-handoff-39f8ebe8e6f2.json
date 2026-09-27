@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-27T23:49:06.975302Z",
+  "branch": "codex/register-bc81c4ef-d39b31ea",
+  "commit": "7f4f4d2bad9b8cb21cdc9cea5af86dc1c885fb64",
+  "content_sha256": "39f8ebe8e6f200564d8baf5e21980c036788afe2f5dac56d7cc34217dc78e323",
+  "id": "20260927T234906Z-LM-CORE-RIG-handoff-39f8ebe8e6f2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260927T234857Z-codex-retention-sensitivity-v12-author-620936b6",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_THESIS_QC1_CAPITAL_REPLAY (lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
