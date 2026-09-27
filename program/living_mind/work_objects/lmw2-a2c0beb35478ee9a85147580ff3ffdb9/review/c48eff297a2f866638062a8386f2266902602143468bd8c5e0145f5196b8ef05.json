@@ -1,0 +1,109 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "REPRODUCIBILITY_CUSTODY",
+      "description": "Hash-bind manifest/work_spec/candidate/receipt/worktree; rerun a subset of (arm,role,seed) rows and confirm exact match to official rows.",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Independently recompute every R2/R3/R4 cell from the 70 raw rows against gate.py's documented formulas; confirm only v05-seg-crm carries candidate:true.",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PHYSICS_LEARNING_CORRECTNESS",
+      "description": "Verify Stuart-Landau drift is the exact Wirtinger gradient of the stated energy (incl. inhibition and the Gaussian-twin reduction); verify SegregatedEP's hold freezes committed registers; trace vigilance search, CRM keys, mismatch gate, and EP contrast sign against the docstring.",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMPARISON_ARM_FAIRNESS",
+      "description": "Check KV is at genuinely equal plastic-parameter bytes and that FIFO eviction is a fair (indeed the only non-oracle-compliant) reading of the spec, explaining KV's ~0.23 mean A-after-B; check the reservoir sees only the observed cue; check what the Gaussian twin (lam=0, no bistability) does and does",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAKAGE_AND_CONTROL_FAIRNESS",
+      "description": "Confirm no arm reads cue_idx/true identity beyond bookkeeping; confirm native/shuffled/frozen controls are grown from the identical initial coupling matrix (shared structure_seed) for every oscillator arm.",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "R3_GENUINENESS",
+      "description": "Confirm the restart is a real separate process, evaluation depends only on the restored organism physical state (not learner bookkeeping), and that R3's 'restart fidelity only' scope is already correctly disclosed per the prior v0.3 P2 punch.",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEV_SEED_HYGIENE",
+      "description": "Confirm registered seeds 1-5 never appear in any checked-in dev-diagnostic artifact, and check the claimed dev-seed range (101-103) against what the artifacts actually contain.",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM",
+      "description": "Confirm claim ceiling text is verbatim identical across manifest/work_spec/question, DESIGN_CHECKPOINT.md and gate.py stay within max_rung 0, and deferred Gate §5 arms (backprop upper bound, heat accounting) are disclosed rather than silently dropped.",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INTERPRETATION_RISKS",
+      "description": "Record non-defect scientific findings worth flagging: NO-HOLD beating the candidate on raw A accuracy while retaining less gain; the Gaussian twin failing to learn at all (including net-negative gain in 2/5 seeds); the reservoir beating the organism on R2 but still failing R4 via catastrophic interf",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "NURSERY_ORGANISM_V05_CHECKPOINT",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260927T082017Z-codex-retention-builder-v1-4-489a6156"
+  },
+  "object_sha256": "c48eff297a2f866638062a8386f2266902602143468bd8c5e0145f5196b8ef05",
+  "object_type": "review",
+  "prepublication_commit": "d3263635ebcd18bfa0799fbe8461e54ab9144f33",
+  "prepublication_tree": "fb1f05f7cdad95f59738bd1c733d4fb5cf07ab8d",
+  "punches": [
+    {
+      "description": "DESIGN_CHECKPOINT.md, gate.py's docstring, and the research manifest's question all state dev diagnostics used 'seeds 101-103', but every checked-in dev-diagnostic script and artifacts/dev_diagnostics/README.md itself use only seeds 101-102; no seed-103 artifact exists anywhere in the tree. Does not",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "punch_id": "DEV_SEED_103_UNVERIFIED",
+      "severity": "P3"
+    },
+    {
+      "description": "gate.py's one-line R3 summary ('(A after delay + real process restart - pre) >= 0.90 * gain, restart answers byte-identical') omits the 'gain > 0' and 'restart_semantic_ok' conditions actually enforced in verdicts(). Both omissions only make R3 stricter than the docstring implies, never looser, so t",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "punch_id": "R3_DOCSTRING_OMITS_TWO_CONDITIONS",
+      "severity": "P3"
+    },
+    {
+      "description": "GATE_SCOPED_v0.md §3 states chance as a flat 0.25 (4 equiprobable actions), but world.py's rule gives set A (and B) a 2-2-1-1 label split, so a constant-answer heuristic can reach ~0.33 (confirmed: the frozen reservoir's all-zero readout scores exactly 0.333 on A). R2/R4 pass/fail is unaffected sinc",
+      "evidence_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+      "punch_id": "NOMINAL_CHANCE_FLOOR_VS_ACTUAL_LABEL_SPLIT",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 17578,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a2c0beb35478ee9a85147580ff3ffdb9/NURSERY_V05CK_TOY_REVIEW.md",
+    "sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "18addcfb271de42a25345675dafbcc88e09fb4386069db57c6487bab6c52134e",
+    "role": "software_reviewer",
+    "session_id": "20260927T090603Z-fresh-lm-core-software-referee-a67af37d"
+  },
+  "schema_version": 2,
+  "target_sha256": "7244008f7dac72416c27cab1f96b104381505e9e7db1921ac1a9dbefa40abd18",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-a2c0beb35478ee9a85147580ff3ffdb9",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "38ff5d69a582a513b970bf4f09e744f729b7b2b35f3cf5fb6688d9985eb597bb"
+}
