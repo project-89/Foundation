@@ -85,3 +85,9 @@ duplicate.
 **Indicated canon fix.** A completion-gated running-mean key (CRM, from the Nursery cue-association line:
 Decisions NURSERY_CUE_ASSOCIATION_RULE_PROBE / CRM_REPAIR, 2026-08-26). The key becomes a running mean of
 the cue presentations the register accepts.
+
+| # | Config | A | B | A after B | Consistency | Registers used A/B | What it showed |
+|---|---|---|---|---|---|---|---|
+| diag15 | **CRM running-mean keys**, vigilance 0.5, commit after 6, 16 registers | **0.66** | **0.58** | **0.51** | 0.87 | 11.5/16 | **the best balanced result so far.** B learns and duplication falls, but A keeps only about 77%, with some A cues dropping to 0.2–0.3 |
+| diag15 | CRM, vigilance 0.4 / 0.6 / 24 registers | 0.54–0.61 | 0.32–0.55 | 0.41–0.47 | 0.68–0.89 | — | — |
+| diag15 | SHARED-read + CRM | 0.32 | 0.36 | 0.33 | 0.55 | — | the control fails |

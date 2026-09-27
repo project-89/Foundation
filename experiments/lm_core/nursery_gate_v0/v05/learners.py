@@ -138,10 +138,16 @@ class SegregatedEP(EPAmp):
     lam = 0 on the body (SHARED read: no winner-take-all)."""
     name = "EP-segregated"
 
-    def __init__(self, hold=True, commit_streak=3, steer=False, eta_steer=0.05, beta_steer=0.5, vigilance=None, **kw):
+    def __init__(self, hold=True, commit_streak=3, steer=False, eta_steer=0.05, beta_steer=0.5, vigilance=None,
+                 crm=False, **kw):
         kw.setdefault("eta_rf", 0.5)
         super().__init__(**kw)
         self.hold = hold
+        # CRM KEYS (canon: completion-gated running mean, Nursery cue-association CRM repair, 2026-08-26): an open
+        # register's key is the running mean of EVERY cue presentation it accepts (resonates with), whether the
+        # answer was right or wrong, so the key converges to the clean cue instead of tracking one noisy sample.
+        self.crm = crm
+        self.n_acc = None
         # STEERING (canon: LIVING_MIND_STEERING_2026-07-20, FASTSLOW_SCALING Q3): the address keys (P-H receptive
         # fields) are trained with EP for ARRIVAL. The cost term nudges the hidden amplitudes toward "target
         # register engaged, all others quiet"; its gradient is a per-unit mu shift of +-2*beta_steer, so the
@@ -258,6 +264,9 @@ class SegregatedEP(EPAmp):
             resets += 1
             free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
         pred = int(np.bincount(decode(free[:, L], codes), minlength=len(codes)).argmax())
+        if self.crm and not self.committed[w]:
+            self.crm_key(org, free, regs[w], w)
+            self.carved[w] = True
         if pred == truth:
             if self.hold and self.carved[w] and not self.committed[w]:
                 self.streak[w] += 1
@@ -270,7 +279,9 @@ class SegregatedEP(EPAmp):
             return
         self.log.append((int(cue_idx), 1, w, resets, int(self.committed.sum())))
         self.streak[w] = 0
-        if self.steer:
+        if self.crm:
+            pass                                   # key already updated by the running mean above
+        elif self.steer:
             self.steer_keys(org, free, cue_b, mask_b, regs, w, mu_extra)
         else:
             self.recruit(org, free, w)
@@ -288,6 +299,25 @@ class SegregatedEP(EPAmp):
         W[np.ix_(np.arange(0, 32), t)] = True
         W[np.ix_(t, t)] = True
         org.C = project(np.where(W, org.C + self.eta * contrast, org.C), org.mask, org.body.hermitian, phys.entry_cap)
+
+    def crm_key(self, org, free, units, m):
+        """Running mean of accepted presentations: sample = <w_h conj(w_p)> (the Hebbian direction that aligns
+        unit h with this cue), row-normalized. key <- normalize((n * key + sample) / (n + 1))."""
+        if self.n_acc is None:
+            self.n_acc = np.zeros(org.body.modules, dtype=int)
+        target = 4.0 * org.body.init_ph
+        wh, wp = free[:, units], free[:, 0:16]
+        sample = (wh.T @ np.conj(wp)) / free.shape[0]
+        sample = sample * (target / np.maximum(np.linalg.norm(sample, axis=1, keepdims=True), 1e-12))
+        n = self.n_acc[m]
+        rows = org.C[np.ix_(units, np.arange(0, 16))]
+        new = sample if n == 0 else (n * rows + sample) / (n + 1)
+        new = new * (target / np.maximum(np.linalg.norm(new, axis=1, keepdims=True), 1e-12))
+        C = org.C.copy()
+        C[np.ix_(units, np.arange(0, 16))] = new
+        C[np.ix_(np.arange(0, 16), units)] = np.conj(new).T
+        org.C = project(C, org.mask, org.body.hermitian, org.phys.entry_cap)
+        self.n_acc[m] = n + 1
 
     def key_match(self, org, cue, mask, units):
         """Cosine between a register's receptive-field keys and the observed (unmasked) cue."""
