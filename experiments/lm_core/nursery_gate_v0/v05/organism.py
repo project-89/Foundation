@@ -67,6 +67,8 @@ class Body:
     init_ph: float = 1.0         # random P-H projection std (the v0.4 finding: hidden units need a real input)
     init_scale: float = 0.0      # all other bonds touching H start at 0 (silent readout)
     intra_init: float = 0.0      # intra-module seed (v0.4: rigid modules store one pattern)
+    gaussian: bool = False       # GAUSSIAN TWIN (Gate §5 comparison arm): every unit gets V = (kappa/2)|w|^2 only
+    kappa: float = 1.0           # (no Landau quartic/sextic, no bistability); use with lam = 0 for a Gaussian law
 
     @property
     def n(self) -> int:
@@ -86,6 +88,8 @@ class Body:
 
 def mu_g_vectors(body: Body):
     """Per-unit (mu, g, s): P and L are supercritical cubic Stuart-Landau units (g = -1, s = 0)."""
+    if body.gaussian:  # V = (kappa/2)|w|^2  <=>  mu = -kappa, g = s = 0: a linear Gaussian field, no oscillator physics
+        return np.full(body.n, -body.kappa), np.zeros(body.n), np.zeros(body.n)
     mu = np.full(body.n, body.mu_io)
     g = np.full(body.n, -1.0)
     s = np.zeros(body.n)

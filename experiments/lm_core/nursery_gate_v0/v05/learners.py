@@ -181,7 +181,7 @@ class SegregatedEP(EPAmp):
             self.streak = np.zeros(len(regs), dtype=int)
         if self.shuffle:
             consequence = world.outcome_codes[org.rng.integers(len(world.outcome_codes))]
-        if self.vigilance is not None and self.hold:
+        if self.vigilance is not None:   # hold=False here is the clean NO-HOLD ablation (same search + CRM, no freeze)
             return self.episode_vigilant(org, cue_idx, cue, mask, consequence, world)
         B = self.reps
         cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
@@ -237,6 +237,11 @@ class SegregatedEP(EPAmp):
         W[np.ix_(t, t)] = True
         C = org.C
         org.C = project(np.where(W, C + self.eta * contrast, C), org.mask, org.body.hermitian, phys.entry_cap)
+
+    def state(self):
+        """Learner-held organism state (register commitments and key counts), serialized with every checkpoint."""
+        f = lambda a: None if a is None else [int(x) for x in a]
+        return {"committed": f(self.committed), "carved": f(self.carved), "streak": f(self.streak), "n_acc": f(self.n_acc)}
 
     def episode_vigilant(self, org, cue_idx, cue, mask, consequence, world):
         """Search with universal vigilance (the canon selector: nearest key with a threshold; a novel item

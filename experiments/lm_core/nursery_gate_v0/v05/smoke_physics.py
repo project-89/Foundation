@@ -5,7 +5,7 @@ import numpy as np
 from organism import Body, Organism, drift, energy, mu_g_vectors, project
 
 rng = np.random.default_rng(0)
-for body in (Body(), Body(g_h=1.0, s6_h=1.0, lam=0.3), Body(mu_h=0.5, lam=1.0)):
+for body in (Body(), Body(g_h=1.0, s6_h=1.0, lam=0.3), Body(mu_h=0.5, lam=1.0), Body(gaussian=True, lam=0.0)):
     org = Organism.grow(body, [1], [1])
     N = body.n
     C = project(rng.normal(size=(N, N)) + 1j * rng.normal(size=(N, N)), org.mask, True, 6.0) * 0.3
