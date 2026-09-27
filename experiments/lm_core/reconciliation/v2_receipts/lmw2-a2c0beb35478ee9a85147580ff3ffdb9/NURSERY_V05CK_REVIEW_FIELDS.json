@@ -1,0 +1,67 @@
+{
+  "verdict": "PASS",
+  "attack_manifest": [
+    {
+      "attack_id": "REPRODUCIBILITY_CUSTODY",
+      "description": "Hash-bind manifest/work_spec/candidate/receipt/worktree; rerun a subset of (arm,role,seed) rows and confirm exact match to official rows.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Independently recompute every R2/R3/R4 cell from the 70 raw rows against gate.py's documented formulas; confirm only v05-seg-crm carries candidate:true.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PHYSICS_LEARNING_CORRECTNESS",
+      "description": "Verify Stuart-Landau drift is the exact Wirtinger gradient of the stated energy (incl. inhibition and the Gaussian-twin reduction); verify SegregatedEP's hold freezes committed registers; trace vigilance search, CRM keys, mismatch gate, and EP contrast sign against the docstring.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "COMPARISON_ARM_FAIRNESS",
+      "description": "Check KV is at genuinely equal plastic-parameter bytes and that FIFO eviction is a fair (indeed the only non-oracle-compliant) reading of the spec, explaining KV's ~0.23 mean A-after-B; check the reservoir sees only the observed cue; check what the Gaussian twin (lam=0, no bistability) does and does not isolate.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "LEAKAGE_AND_CONTROL_FAIRNESS",
+      "description": "Confirm no arm reads cue_idx/true identity beyond bookkeeping; confirm native/shuffled/frozen controls are grown from the identical initial coupling matrix (shared structure_seed) for every oscillator arm.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "R3_GENUINENESS",
+      "description": "Confirm the restart is a real separate process, evaluation depends only on the restored organism physical state (not learner bookkeeping), and that R3's 'restart fidelity only' scope is already correctly disclosed per the prior v0.3 P2 punch.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEV_SEED_HYGIENE",
+      "description": "Confirm registered seeds 1-5 never appear in any checked-in dev-diagnostic artifact, and check the claimed dev-seed range (101-103) against what the artifacts actually contain.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM",
+      "description": "Confirm claim ceiling text is verbatim identical across manifest/work_spec/question, DESIGN_CHECKPOINT.md and gate.py stay within max_rung 0, and deferred Gate §5 arms (backprop upper bound, heat accounting) are disclosed rather than silently dropped.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INTERPRETATION_RISKS",
+      "description": "Record non-defect scientific findings worth flagging: NO-HOLD beating the candidate on raw A accuracy while retaining less gain; the Gaussian twin failing to learn at all (including net-negative gain in 2/5 seeds); the reservoir beating the organism on R2 but still failing R4 via catastrophic interference; the nominal 0.25 chance floor vs. W0's actual 2-2-1-1 label split.",
+      "outcome": "exploited"
+    }
+  ],
+  "punches": [
+    {
+      "punch_id": "DEV_SEED_103_UNVERIFIED",
+      "description": "DESIGN_CHECKPOINT.md, gate.py's docstring, and the research manifest's question all state dev diagnostics used 'seeds 101-103', but every checked-in dev-diagnostic script and artifacts/dev_diagnostics/README.md itself use only seeds 101-102; no seed-103 artifact exists anywhere in the tree. Does not affect the hygiene finding that matters (registered seeds 1-5 are untouched either way).",
+      "severity": "P3"
+    },
+    {
+      "punch_id": "R3_DOCSTRING_OMITS_TWO_CONDITIONS",
+      "description": "gate.py's one-line R3 summary ('(A after delay + real process restart - pre) >= 0.90 * gain, restart answers byte-identical') omits the 'gain > 0' and 'restart_semantic_ok' conditions actually enforced in verdicts(). Both omissions only make R3 stricter than the docstring implies, never looser, so this is a documentation-completeness gap, not a soundness risk.",
+      "severity": "P3"
+    },
+    {
+      "punch_id": "NOMINAL_CHANCE_FLOOR_VS_ACTUAL_LABEL_SPLIT",
+      "description": "GATE_SCOPED_v0.md §3 states chance as a flat 0.25 (4 equiprobable actions), but world.py's rule gives set A (and B) a 2-2-1-1 label split, so a constant-answer heuristic can reach ~0.33 (confirmed: the frozen reservoir's all-zero readout scores exactly 0.333 on A). R2/R4 pass/fail is unaffected since it uses paired margins over measured frozen/shuffled baselines, not the nominal constant; this is an exposition nicety only.",
+      "severity": "P3"
+    }
+  ]
+}

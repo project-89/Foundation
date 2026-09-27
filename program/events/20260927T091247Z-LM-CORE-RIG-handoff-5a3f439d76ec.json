@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-27T09:12:47.614038Z",
+  "branch": "claude/review-nursery-v05ck",
+  "commit": "c41de96eb4d22689498de95059a788ddf12651c6",
+  "content_sha256": "5a3f439d76ec07d71820fa307186f0a2e3782cb33c8cdba45def0354aa4cb72a",
+  "id": "20260927T091247Z-LM-CORE-RIG-handoff-5a3f439d76ec",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate into main; step 2: world W1 (action-contingent consequences, R5 revision, R6 chaining, capacity ladder, compositional generalization)."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260927T091232Z-fresh-lm-core-evidence-adjudicator-c0daa122",
+    "status": "complete",
+    "summary": "Published independent toy Decision for NURSERY_ORGANISM_V05_CHECKPOINT: complete, credit granted only at claim ceiling (max_rung 0). v05-seg-crm fails R2 (4/5) and R4 (5/5); R3 5/5 restart fidelity only. Comparison arms: the Gaussian twin collapses; KV equal-bytes and reservoir pass R2 but fail R4. LMHYP-0009 unchanged.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-a2c0beb35478ee9a85147580ff3ffdb9: stage complete"
+    ]
+  },
+  "schema_version": 1
+}

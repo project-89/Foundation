@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "38ff5d69a582a513b970bf4f09e744f729b7b2b35f3cf5fb6688d9985eb597bb",
+    "7244008f7dac72416c27cab1f96b104381505e9e7db1921ac1a9dbefa40abd18",
+    "c48eff297a2f866638062a8386f2266902602143468bd8c5e0145f5196b8ef05"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-organism-v05-checkpoint",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a2c0beb35478ee9a85147580ff3ffdb9",
+          "experiments/lm_core/research_manifests/lmw2-a2c0beb35478ee9a85147580ff3ffdb9.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/v05/artifacts/v05_checkpoint_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-a2c0beb35478ee9a85147580ff3ffdb9"
+        ]
+      },
+      "statement": "Complete: PASS software Review (8/9 attacks resisted, INTERPRETATION_RISKS exploited into 3 non-blocking P3 punches), custody self-consistent end-to-end, and verdicts independently re-derived with zero mismatches from the 70 raw rows. Credit is granted strictly at claim ceiling nursery-organism-v05-checkpoint (max_rung 0): development evidence only. v05-seg-crm (sole rung candidate) fails R2 in 4/5 seeds and R4 in 5/5 seeds; R3 passes 5/5 but is restart-fidelity only, not temporal retention. Gate §5 arms: gaussian-twin collapses (no learning, 2/5 seeds net-negative gain); kv-equal-bytes and reservoir both clear R2 but fail R4. No capability, growth, substrate-advantage (either direction), retention-over-time, or physical-law credit is granted; no rung closes; LMHYP-0009 hypothesis state is unchanged."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "35cb1ae178c1a723820b35a5ef8b3b4cfb394edac9cd692a69e67434d60c5693",
+    "role": "decision_maker",
+    "session_id": "20260927T091232Z-fresh-lm-core-evidence-adjudicator-c0daa122"
+  },
+  "display_id": "NURSERY_ORGANISM_V05_CHECKPOINT",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260927T081659Z-codex-retention-sensitivity-v12-author-aa01a5d6",
+      "20260927T082017Z-codex-retention-builder-v1-4-489a6156",
+      "20260927T090603Z-fresh-lm-core-software-referee-a67af37d"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b4d1a6fbce8ddaf005ad4cf9a5a85bd02397bbaa",
+  "integration_tree": "605bc6fc19c09b77acef1278e51d90c1b869d4c9",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a2c0beb35478ee9a85147580ff3ffdb9",
+      "experiments/lm_core/research_manifests/lmw2-a2c0beb35478ee9a85147580ff3ffdb9.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v05/artifacts/v05_checkpoint_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-a2c0beb35478ee9a85147580ff3ffdb9"
+    ]
+  },
+  "object_sha256": "dd641ef75438debd4c03a4176351705b4840b7035e05d8a3d98246981aef0e36",
+  "object_type": "decision",
+  "prepublication_commit": "a895840693a1c446cd37ec2c9d473188d8b911c9",
+  "prepublication_tree": "b4d969224cc98d1570b6de0a3c106af548815fd6",
+  "report": {
+    "bytes": 15445,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-a2c0beb35478ee9a85147580ff3ffdb9/NURSERY_V05CK_TOY_DECISION.md",
+    "sha256": "35cb1ae178c1a723820b35a5ef8b3b4cfb394edac9cd692a69e67434d60c5693"
+  },
+  "review_sha256s": [
+    "c48eff297a2f866638062a8386f2266902602143468bd8c5e0145f5196b8ef05"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-a2c0beb35478ee9a85147580ff3ffdb9",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "38ff5d69a582a513b970bf4f09e744f729b7b2b35f3cf5fb6688d9985eb597bb"
+}

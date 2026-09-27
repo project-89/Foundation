@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-27T09:06:20.425838Z",
+  "branch": "claude/review-nursery-v05ck",
+  "commit": "806cef912b3df14bd83a8fb13789489f58d626aa",
+  "content_sha256": "ca740a78182d546c72698204634b4bb36245247bff851f1e42119a919233720e",
+  "id": "20260927T090620Z-LM-CORE-RIG-handoff-ca740a78182d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 7244008f."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260927T090603Z-fresh-lm-core-software-referee-a67af37d",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 7244008f (NURSERY_ORGANISM_V05_CHECKPOINT, LMHYP-0009 test, toy, max_rung 0). Subset rerun (seed 1: kv, reservoir, shared-read) reproduced official rows exactly; all 70 rows' verdict cells recomputed with zero mismatches; comparison-arm fairness checked; three P3 documentation punches.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-a2c0beb35478ee9a85147580ff3ffdb9"
+    ]
+  },
+  "schema_version": 1
+}
