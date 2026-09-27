@@ -138,10 +138,18 @@ class SegregatedEP(EPAmp):
     lam = 0 on the body (SHARED read: no winner-take-all)."""
     name = "EP-segregated"
 
-    def __init__(self, hold=True, commit_streak=3, **kw):
+    def __init__(self, hold=True, commit_streak=3, steer=False, eta_steer=0.05, beta_steer=0.5, vigilance=None, **kw):
         kw.setdefault("eta_rf", 0.5)
         super().__init__(**kw)
         self.hold = hold
+        # STEERING (canon: LIVING_MIND_STEERING_2026-07-20, FASTSLOW_SCALING Q3): the address keys (P-H receptive
+        # fields) are trained with EP for ARRIVAL. The cost term nudges the hidden amplitudes toward "target
+        # register engaged, all others quiet"; its gradient is a per-unit mu shift of +-2*beta_steer, so the
+        # contrast of E[w w^H] on P-H bonds moves the keys so that this cue drives its register.
+        self.steer, self.eta_steer, self.beta_steer = steer, eta_steer, beta_steer
+        # VIGILANCE (the canon selector's nearest-key test): a committed register that answers wrong while its
+        # key still matches the cue (cosine >= vigilance) counts as a noise error; no duplicate is allocated.
+        self.vigilance = vigilance
         self.commit_streak = commit_streak   # commit only on evidence: this many consecutive correct engagements
         self.committed = None
         self.carved = None
@@ -167,6 +175,8 @@ class SegregatedEP(EPAmp):
             self.streak = np.zeros(len(regs), dtype=int)
         if self.shuffle:
             consequence = world.outcome_codes[org.rng.integers(len(world.outcome_codes))]
+        if self.vigilance is not None and self.hold:
+            return self.episode_vigilant(org, cue_idx, cue, mask, consequence, world)
         B = self.reps
         cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
         tgt = np.repeat(consequence[None, :], B, axis=0)
@@ -184,6 +194,10 @@ class SegregatedEP(EPAmp):
             return
         mu_extra = np.zeros(org.N)
         target, novelty = w, 0
+        if self.hold and self.committed[w] and self.vigilance is not None:
+            if self.key_match(org, cue, mask, regs[w]) >= self.vigilance:
+                self.log.append((int(cue_idx), 1, w, -2, int(self.committed.sum())))
+                return
         if self.hold and self.committed[w]:
             if self.committed.all():
                 self.log.append((int(cue_idx), 1, w, -1, int(self.committed.sum())))
@@ -199,7 +213,10 @@ class SegregatedEP(EPAmp):
         self.log.append((int(cue_idx), 1, target, novelty, int(self.committed.sum())))
         self.streak[target] = 0
         seed = int(org.rng.integers(2**63))
-        self.recruit(org, free, target)
+        if self.steer:
+            self.steer_keys(org, free, cue_b, mask_b, regs, target, mu_extra)
+        else:
+            self.recruit(org, free, target)
         self.carved[target] = True
         phys = org.phys
         _, s_to = langevin(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, tgt, +self.nu,
@@ -214,3 +231,87 @@ class SegregatedEP(EPAmp):
         W[np.ix_(t, t)] = True
         C = org.C
         org.C = project(np.where(W, C + self.eta * contrast, C), org.mask, org.body.hermitian, phys.entry_cap)
+
+    def episode_vigilant(self, org, cue_idx, cue, mask, consequence, world):
+        """Search with universal vigilance (the canon selector: nearest key with a threshold; a novel item
+        carves its own register). A carved register accepts a cue only if its key matches it (cosine >=
+        vigilance). Otherwise it is quenched and the organism re-settles, up to max_resets times. A fresh
+        (uncarved) register accepts any cue. Prediction, commitment and writing then use the resonant
+        register. A committed register that matches but answers wrong is a noise error: HOLD, no write."""
+        regs, size = self._regs(org)
+        B = self.reps
+        cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
+        tgt = np.repeat(consequence[None, :], B, axis=0)
+        codes = world.outcome_codes
+        truth = int(decode(np.exp(1j * consequence[None, :]), codes)[0])
+        mu_extra = np.zeros(org.N)
+        resets = 0
+        free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b)
+        while True:
+            w = self._winner(org, free)
+            if not self.carved[w] or self.key_match(org, cue, mask, regs[w]) >= self.vigilance:
+                break
+            if resets >= self.max_resets:
+                self.log.append((int(cue_idx), 1, w, -1, int(self.committed.sum())))
+                return
+            mu_extra[regs[w]] -= self.quench
+            resets += 1
+            free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
+        pred = int(np.bincount(decode(free[:, L], codes), minlength=len(codes)).argmax())
+        if pred == truth:
+            if self.hold and self.carved[w] and not self.committed[w]:
+                self.streak[w] += 1
+                if self.streak[w] >= self.commit_streak:
+                    self.committed[w] = True
+            self.log.append((int(cue_idx), 0, w, resets, int(self.committed.sum())))
+            return
+        if self.hold and self.committed[w]:
+            self.log.append((int(cue_idx), 1, w, -2, int(self.committed.sum())))
+            return
+        self.log.append((int(cue_idx), 1, w, resets, int(self.committed.sum())))
+        self.streak[w] = 0
+        if self.steer:
+            self.steer_keys(org, free, cue_b, mask_b, regs, w, mu_extra)
+        else:
+            self.recruit(org, free, w)
+        self.carved[w] = True
+        seed = int(org.rng.integers(2**63))
+        phys = org.phys
+        _, s_to = langevin(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, tgt, +self.nu,
+                           phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=mu_extra)
+        _, s_aw = langevin(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, tgt, -self.nu,
+                           phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=mu_extra)
+        contrast = (pair_moments(s_to) - pair_moments(s_aw)) / (2.0 * self.nu)
+        W = np.zeros((org.N, org.N), dtype=bool)
+        t = regs[w]
+        W[np.ix_(t, np.arange(0, 32))] = True
+        W[np.ix_(np.arange(0, 32), t)] = True
+        W[np.ix_(t, t)] = True
+        org.C = project(np.where(W, org.C + self.eta * contrast, org.C), org.mask, org.body.hermitian, phys.entry_cap)
+
+    def key_match(self, org, cue, mask, units):
+        """Cosine between a register's receptive-field keys and the observed (unmasked) cue."""
+        u = np.where(mask[0], np.exp(1j * cue[0]), 0.0)
+        K = org.C[np.ix_(units, np.arange(0, 16))]
+        return float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
+
+    def steer_keys(self, org, free, cue_b, mask_b, regs, target, mu_extra):
+        """EP arrival training of the address keys (P-H bonds of every uncommitted register)."""
+        phys = org.phys
+        shift = np.zeros(org.N)
+        for m, units in enumerate(regs):
+            shift[units] = 2.0 * self.beta_steer * (1.0 if m == target else -1.0)
+        seed = int(org.rng.integers(2**63))
+        _, s_to = langevin(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, burn_in=phys.ep_burn_in,
+                           samples=phys.ep_samples, stride=phys.ep_stride, mu_extra=mu_extra + shift)
+        _, s_aw = langevin(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, burn_in=phys.ep_burn_in,
+                           samples=phys.ep_samples, stride=phys.ep_stride, mu_extra=mu_extra - shift)
+        contrast = (pair_moments(s_to) - pair_moments(s_aw)) / (2.0 * self.beta_steer)
+        W = np.zeros((org.N, org.N), dtype=bool)
+        for m, units in enumerate(regs):
+            if self.hold and self.committed[m]:
+                continue
+            W[np.ix_(units, np.arange(0, 16))] = True
+            W[np.ix_(np.arange(0, 16), units)] = True
+        C = org.C
+        org.C = project(np.where(W, C + self.eta_steer * contrast, C), org.mask, org.body.hermitian, phys.entry_cap)

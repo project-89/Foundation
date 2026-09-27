@@ -52,3 +52,21 @@ validated segregated-register design:
 - The canon's working rigs addressed registers with a steering cue (FASTSLOW_SCALING: a 14.7% cue steering
   signal from the Living-Mind steering organ), not with emergent winner-take-all under noise. That
   addressing mechanism should be ported next.
+
+## Steering and vigilance (the canon's addressing)
+
+- **Steering source:** LIVING_MIND_STEERING_2026-07-20. The keys are trained by EP for "arrival" of the
+  cue in its target register.
+- **Selector source:** FASTSLOW_SCALING Q3, nearest key with a threshold. Implemented as universal
+  vigilance with search: a carved register accepts a cue only if its key cosine is ≥ ρ, otherwise it is
+  quenched and the search continues; fresh registers accept any cue.
+
+| # | Config | A | B | A after B | Consistency | What it showed |
+|---|---|---|---|---|---|---|
+| diag12 | steering, no vigilance | 0.23–0.30 | 0.27–0.32 | 0.26–0.30 | 1.00 | **Collapse:** steering reinforces the current winner, so every cue ends up in one register |
+| diag13 | vigilance 0.5 + carving | **0.60** | 0.30 | **0.54** | **0.86** | vigilance gives consistent addressing and about 90% retention, but duplicates on noisy presentations use all 16 registers during A |
+| diag13 | vigilance 0.4 / 0.5 / 0.6 + steering | 0.26–0.43 | 0.26–0.38 | 0.26–0.34 | 0.29–0.82 | **steering hurts in every setting** in this small, noisy substrate |
+
+On steering: the canon's organ ran on a 484-site lattice with 13–26% cue content. Our 16 sensory units
+with κ = 4 noise and 1/3 masking are far poorer, so the port did not transfer (a disclosed negative).
+diag14 tests whether register capacity (16 → 32 → 48) is the remaining limit.
