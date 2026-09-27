@@ -70,3 +70,18 @@ validated segregated-register design:
 On steering: the canon's organ ran on a 484-site lattice with 13–26% cue content. Our 16 sensory units
 with κ = 4 noise and 1/3 masking are far poorer, so the port did not transfer (a disclosed negative).
 diag14 tests whether register capacity (16 → 32 → 48) is the remaining limit.
+
+| # | Config | A | B | A after B | Consistency | Registers used A/B | What it showed |
+|---|---|---|---|---|---|---|---|
+| diag14 | vigilance 0.5, 32 registers | 0.52 | 0.39 | 0.42 | 0.86 | 31.5/31.5 | **duplicates expand to fill capacity** |
+| diag14 | vigilance 0.4, 32 registers | 0.55 | 0.46 | 0.38 | 0.88 | 15/23.5 | B improves a little; retention falls |
+| diag14 | vigilance 0.5, 48 registers | 0.49 | 0.46 | 0.38 | 0.93 | 42.5/45 | same pattern |
+| diag14 | NO-HOLD / SHARED-read controls | — | — | 0.22 / 0.26 | — | — | the controls fail as the canon predicts |
+
+**Root cause.** A register's key is carved from single noisy presentations, so it tracks the latest noisy
+sample rather than the clean cue. A later noisy presentation then falls below vigilance and spawns a
+duplicate.
+
+**Indicated canon fix.** A completion-gated running-mean key (CRM, from the Nursery cue-association line:
+Decisions NURSERY_CUE_ASSOCIATION_RULE_PROBE / CRM_REPAIR, 2026-08-26). The key becomes a running mean of
+the cue presentations the register accepts.
