@@ -1,0 +1,98 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "7429dc4bee7dd3ed4e0ea951bc81c4efbab5e603b8113dc6301a7f96996a14f0",
+    "role": "author",
+    "session_id": "20260927T234857Z-codex-retention-sensitivity-v12-author-620936b6"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-thesis-qc1-capital-replay",
+      "max_rung": 0,
+      "statement": "Instrument evidence only: whether one declared capital readout co-moves with learning in two registered toy runs; no causal, capability, growth, substrate, or physical-law claim, and no test of LMHYP-0031's capacity statement."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_THESIS_QC1_CAPITAL_REPLAY",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/thesis_capital/run_all.py",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/thesis_capital/artifacts/qc1_registered"
+      ],
+      "command_id": "RUN_NURSERY_THESIS_QC1_CAPITAL_REPLAY",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "d40abaae0537562efd61b8cee52cb56b7cec8352d999989afe8169ce724ec452",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "ff708b2def270caebbe28bbb9635f950ef4f587f",
+  "prepublication_tree": "a5dd116c58f6c38e2f468c01a08b6d90066fbc22",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-thesis-qc1-quotient-capital-tracks-learning-replay",
+    "statement": "Does coherence capital computed with the canon's own objects on the meta-oscillator quotient (LT-01 canonical C evaluated on the quotient graph whose blocks are the hidden modules/registers: WeightedDirectedQuotient clusterPhasor with soft-activation mass, KuramotoTopologyTransport pushforward coupling, canon NPD recursion; no new free parameter) track learning in the registered Nursery runs v0.3 (lmw2-9ffaf12f, all 90 jobs) and v0.5 checkpoint (lmw2-a2c0beb3, the 40 oscillator jobs), replayed bit-exactly with the observational instrument attached? Pre-registered in PREREG.md: T1 control specificity (native capital change from before to after learning A exceeds the same-seed shuffled and frozen controls in >=4/5 seeds, in >=2/3 of learning units) and T2 tracking (Spearman >= 0.5, one-sided permutation p <= 0.01 between capital change and A-accuracy gain over all oscillator runs); token QC1_TRACKS_LEARNING / QC1_PARTIAL / QC1_DOES_NOT_TRACK / INVALID on replay-fidelity failure. Canonical full-graph capital, energy-reserve alignment (Lean energyReserveAlignment, gauge-aware), the Lean composite C_EQ, quotient NPD, effective rank and NPD_spec are reported as description only."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef",
+      "experiments/lm_core/research_manifests/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/thesis_capital/artifacts/qc1_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef"
+    ]
+  },
+  "work_id": "lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef"
+}
