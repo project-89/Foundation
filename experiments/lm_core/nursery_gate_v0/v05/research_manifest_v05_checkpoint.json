@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "experiment_type": "toy",
+  "display_id": "NURSERY_ORGANISM_V05_CHECKPOINT",
+  "question_key": "nursery-organism-v05-honest-checkpoint-with-gate-comparison-arms",
+  "question": "On world W0 and registered seeds 1-5, how does Nursery organism v0.5 (Stuart-Landau amplitude-phase body with bistable hidden registers, inhibition-based winner-take-all read, and the canon segregated-register learner SegregatedEP: universal-vigilance search, mismatch-gated EP writes, CRM running-mean keys, hold on commit; design fixed by dev seeds 101-103 only) do on Growth Gate rungs R2-R4 against its own plasticity-frozen and outcome-shuffled controls, and against the Gate's comparison arms (GATE_SCOPED_v0.md §5): a KV organism (exact store at equal memory bytes), a Gaussian-twin body with the same learning rule (the oscillator-physics isolation), a random-reservoir plus online-readout learner, and the canon NO-HOLD and SHARED-read controls? Milestone-1 thresholds unchanged; R3 tests restart fidelity only; only v05-seg-crm is a rung candidate. The backprop upper bound and heat accounting are deferred and stated.",
+  "claim": {
+    "claim_id": "nursery-organism-v05-checkpoint",
+    "max_rung": 0,
+    "statement": "Development evidence only: per-arm rung-by-rung results of organism v0.5 and the Gate §5 comparison arms on W0 at the frozen thresholds; no capability, growth, substrate-advantage, retention-over-time, or physical-law claim."
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0009",
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "relation": "test",
+      "role": "primary"
+    }
+  ],
+  "command": {
+    "command_id": "RUN_NURSERY_ORGANISM_V05_CHECKPOINT",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_gate_v0/v05/gate.py",
+      "--seeds", "1", "2", "3", "4", "5",
+      "--workers", "8",
+      "--out",
+      "experiments/lm_core/nursery_gate_v0/v05/artifacts/v05_checkpoint_registered/result.json"
+    ]
+  },
+  "read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "write_paths": [
+    "experiments/lm_core/nursery_gate_v0/v05/artifacts/v05_checkpoint_registered"
+  ],
+  "dependencies": [],
+  "protocol_evidence_id": null,
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  }
+}
