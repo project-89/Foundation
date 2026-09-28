@@ -1,6 +1,9 @@
 # World W1: a Gate that can tell a mind from a cache (draft, step 2)
 
-**Status:** draft for Michael (step 2 of the order agreed 2026-09-27). Nothing here is registered.
+**Status:** superseded for the first registered run by `w1/PREREG_W1.md` (2026-09-27). Dev findings that changed this
+draft are in `w1/artifacts/dev_w1/README.md`. In particular, the "away" nudge default below was REJECTED: MOUTH is
+global-phase invariant, so a sign-flipped contrast reinforces the failed action. Failure now depresses the register's
+output bonds instead.
 
 **Sources.** W1 implements the program's own Gate as written:
 

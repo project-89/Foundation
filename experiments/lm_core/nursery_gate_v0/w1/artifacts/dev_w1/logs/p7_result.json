@@ -1,0 +1,140 @@
+{
+ "config": {
+  "arms": {
+   "kv-equal-bytes": {
+    "kind": "kv",
+    "roles": [
+     "native",
+     "shuffled",
+     "frozen"
+    ]
+   },
+   "reservoir": {
+    "kind": "res",
+    "roles": [
+     "native",
+     "shuffled",
+     "frozen"
+    ]
+   },
+   "v05-reward": {
+    "kind": "osc",
+    "roles": [
+     "native"
+    ],
+    "triad": false
+   },
+   "v06-bind": {
+    "candidate": true,
+    "kind": "osc",
+    "roles": [
+     "native",
+     "shuffled",
+     "frozen"
+    ],
+    "triad": true
+   },
+   "v06-organ": {
+    "body": {
+     "init_ph": 0.0,
+     "modules": 1,
+     "mu_h": -5.0,
+     "n_hidden": 2
+    },
+    "kind": "osc",
+    "learner": {
+     "vigilance": 0.0
+    },
+    "roles": [
+     "native",
+     "shuffled",
+     "frozen"
+    ],
+    "triad": true
+   }
+  },
+  "body": {
+   "g_h": 1.0,
+   "init_ph": 0.3,
+   "lam": 1.0,
+   "modules": 16,
+   "mu_h": -0.2,
+   "n_hidden": 32,
+   "s6_h": 1.0
+  },
+  "candidate_plastic_bytes": 51200,
+  "delay_steps": 2000,
+  "eval_reps": 24,
+  "kv_capacity_entries": 193,
+  "learner": {
+   "commit_streak": 6,
+   "eta": 0.05,
+   "eta_T": 0.002,
+   "kappa_T": 0.04,
+   "max_resets": 8,
+   "nu": 1.0,
+   "reps": 4,
+   "rho": 0.5,
+   "rho_T": 0.0,
+   "vigilance": 0.5
+  },
+  "organism": "nursery-organism-v0.6",
+  "per_cue": 192,
+  "revise_episodes": 10,
+  "seeds": [
+   101,
+   102
+  ],
+  "suites": [
+   "G2"
+  ],
+  "t_cap": 0.5,
+  "world": "W1"
+ },
+ "rows": [
+  {
+   "G2": {
+    "T_absmean": 0.003197709131402152,
+    "test_after": 0.1736111111111111,
+    "test_per_cue": {
+     "0": 0.3333333333333333,
+     "2": 0.125,
+     "4": 0.125,
+     "6": 0.20833333333333334,
+     "13": 0.125,
+     "15": 0.125
+    },
+    "test_pre": 0.2986111111111111,
+    "train_after": 0.825,
+    "train_pre": 0.21666666666666667,
+    "train_success": 0.78125
+   },
+   "arm": "v06-organ",
+   "candidate": false,
+   "role": "native",
+   "seed": 101
+  },
+  {
+   "G2": {
+    "T_absmean": 0.0032181316492181037,
+    "test_after": 0.625,
+    "test_per_cue": {
+     "2": 0.5833333333333334,
+     "3": 0.625,
+     "4": 0.5416666666666666,
+     "10": 0.4583333333333333,
+     "12": 0.7083333333333334,
+     "15": 0.8333333333333334
+    },
+    "test_pre": 0.2361111111111111,
+    "train_after": 0.8958333333333334,
+    "train_pre": 0.23333333333333334,
+    "train_success": 0.8416666666666667
+   },
+   "arm": "v06-organ",
+   "candidate": false,
+   "role": "native",
+   "seed": 102
+  }
+ ]
+}

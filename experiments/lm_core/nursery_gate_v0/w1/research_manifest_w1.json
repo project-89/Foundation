@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "experiment_type": "toy",
+  "display_id": "NURSERY_W1_BINDING_ORGAN",
+  "question_key": "nursery-w1-triadic-binding-organ-vs-cache",
+  "question": "On world W1 (action-contingent reward with no answer labels; Z4 Fourier action and factor codes; bandit A/B, R5 revision, R6 chaining, capacity ladder 12/24, compositional generalization G1 = f1 and G2 = (f1+f2) mod 4 on 6 held-out of 16 factor combinations) and registered seeds 1-5, how does Nursery organism v0.6's triadic binding organ alone (energy term -Re T conj(w_L) w_P w_P, reward-gated symmetric EP on success, register depression on failure, heterosynaptic pruning of T; design fixed on dev seeds 101-103) do on Gate rungs R2, R4, R5, R6 at the GATE_SCOPED_v0 thresholds and on the pre-registered generalization criteria (held-out >= 0.40 and >= 0.15 over controls in >= 4/5 seeds; G2 >= best digital arm + 0.15), against its plasticity-frozen and reward-shuffled controls, the v0.5 body with and without the organ, a KV store at the candidate's plastic bytes, and a random reservoir with a REINFORCE policy? Criteria, stated prior, and dev history in nursery_gate_v0/w1/PREREG_W1.md and w1/artifacts/dev_w1/README.md.",
+  "claim": {
+    "claim_id": "nursery-w1-binding-organ",
+    "max_rung": 0,
+    "statement": "Development evidence only: per-arm results of organism v0.6 and the comparison arms on world W1 at the frozen thresholds; any generalization pass is bounded to this organ, this world's Fourier codes and these splits. No capability, growth, substrate-advantage, retention-over-time, or physical-law claim."
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0009",
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "relation": "test",
+      "role": "primary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0010",
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "relation": "test",
+      "role": "secondary"
+    }
+  ],
+  "command": {
+    "command_id": "RUN_NURSERY_W1_BINDING_ORGAN",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_gate_v0/w1/run_w1.py",
+      "--out",
+      "experiments/lm_core/nursery_gate_v0/w1/artifacts/w1_registered"
+    ]
+  },
+  "read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "write_paths": [
+    "experiments/lm_core/nursery_gate_v0/w1/artifacts/w1_registered"
+  ],
+  "dependencies": [],
+  "protocol_evidence_id": null,
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  }
+}
