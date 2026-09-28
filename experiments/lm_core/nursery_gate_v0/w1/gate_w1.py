@@ -75,6 +75,17 @@ def plastic_bytes(arm="v06-organ"):
     return int(np.triu(org.mask, 1).sum()) * 16 + (org.T.size * 16 if org.T is not None else 0)
 
 
+def plastic_bytes_strict(arm="v06-organ"):
+    """Only the memory the learner can write: bonds touching the hidden population (P-H, H-L, H-H) plus T. The
+    registered W1 run used plastic_bytes(), which also counted the never-written P-P and L-L bonds (ERRATA.md 2)."""
+    a = ARMS[arm]
+    org = ow.Organism.grow(ow.Body(**{**BODY, **a.get("body", {})}), [0, 101], [0], triad=a["triad"])
+    touch = np.zeros_like(org.mask)
+    touch[org.body.hidden, :] = True
+    touch[:, org.body.hidden] = True
+    return int(np.triu(org.mask & touch, 1).sum()) * 16 + (org.T.size * 16 if org.T is not None else 0)
+
+
 def build(arm, role, seed, tag):
     a = ARMS[arm]
     rid = ROLES.index(role)
@@ -83,7 +94,7 @@ def build(arm, role, seed, tag):
                                triad=a["triad"], t_cap=T_CAP)
         return org, RewardSegEP(frozen=(role == "frozen"), **{**LEARNER, **a.get("learner", {})})
     if a["kind"] == "kv":
-        return None, KVReward(plastic_bytes() // KV_ENTRY_BYTES, frozen=(role == "frozen"), seed=seed * 100 + rid * 10 + tag)
+        return None, KVReward(plastic_bytes_strict() // KV_ENTRY_BYTES, frozen=(role == "frozen"), seed=seed * 100 + rid * 10 + tag)
     return None, ReservoirReward(n_feat=BODY["n_hidden"], frozen=(role == "frozen"), seed=seed * 100 + rid * 10 + tag)
 
 
@@ -252,7 +263,7 @@ def main():
     config = {"world": "W1", "organism": ow.VERSION, "arms": ARMS, "body": BODY, "learner": LEARNER, "t_cap": T_CAP,
               "seeds": a.seeds, "suites": a.suites, "per_cue": a.per_cue, "eval_reps": EVAL_REPS,
               "revise_episodes": REVISE_EPISODES, "delay_steps": DELAY_STEPS,
-              "kv_capacity_entries": plastic_bytes() // KV_ENTRY_BYTES, "candidate_plastic_bytes": plastic_bytes()}
+              "kv_capacity_entries": plastic_bytes_strict() // KV_ENTRY_BYTES, "candidate_plastic_bytes": plastic_bytes_strict()}
     if a.out:
         os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         with open(a.out, "w") as fh:
