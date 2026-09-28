@@ -1,10 +1,10 @@
 # Research agent guide
 
 This is the short, provider-neutral entrance for experimental work. Codex,
-Fable, Hermes, another agent, or a human follows the same four operations:
+Fable, Hermes, another agent, or a human follows the same five operations:
 
 ```text
-register -> plan -> run -> independently review
+sweep prior art -> register -> plan -> run -> independently review
 ```
 
 Foundation keeps identity, evidence, and credit. `researchctl` performs bounded
@@ -67,6 +67,43 @@ opposition, or refutation requires an explicit result synthesis.
 Start with `toy` unless the result is intended to carry scientific credit. A
 toy can be promoted later through a new scientific registration; its original
 status does not inflate merely because it was interesting.
+
+## 1b. Sweep prior art before you freeze the design
+
+The program has a large heap of proofs, verdicts, preregistrations, intake
+items, and negative results, much of it older than any one agent's memory.
+Designs that skip it reinvent mechanisms, duplicate finished work, or test a
+question a theorem already settles. LIVING_MIND.md already requires checking
+the central ledger and the all-ref audit before a new experiment; this step
+makes that check an artifact that registration binds and review attacks.
+
+Before registering, write `PRIOR_ART.md` in the experiment directory (inside
+the manifest's `read_paths`, so the WorkSpec content-binds it). Search with no
+date limit across four modalities: the Lean kernel (`Foundation/`), the ledger
+(`docs/`, intake, protocols, hypotheses, reconciliation Reviews and
+Decisions, `program/`), experiments and the off-main heap (all of
+`experiments/`, the all-ref audit, `git log --all`), and the parent research
+repository. Use these headings:
+
+1. **Verdict first:** does prior work already answer, contradict, or reshape
+   this experiment? Name any duplicate.
+2. **Scope searched:** exactly what each modality covered and did not cover.
+   A search that missed something reports its scope; absence from one
+   checkout is not absence from Foundation.
+3. **Results that prove, disprove, clarify, or limit the question**, typed with
+   the evidence-edge vocabulary and cited as `path:locator` with their status.
+4. **Mechanisms available:** use each one, or decline it with a reason.
+5. **Duplicates and near-duplicates:** earlier preregistrations, intake items,
+   and hypotheses, and how this work differs.
+6. **Do-not-do constraints:** Lean no-go results, refuted designs, and
+   negative results.
+7. **Consequences for the design:** what changed because of the sweep.
+8. **Completeness critique:** what a further search should still check.
+
+The reusable multi-agent sweep is `.claude/workflows/prior-art-sweep.js`: four
+searchers, one per modality, a skeptical verifier per searcher, and a
+synthesizer. Pass it `experiment_paths`, `question`, and `topics`. A sweep that
+runs after registration says so, and informs interpretation and review only.
 
 ## 2. Register one small manifest
 
@@ -131,6 +168,12 @@ redesign the control plane. Classify findings:
 ./researchctl review-budget --work WORK_ID --kind software --check
 ./researchctl withdraw --work WORK_ID --actor coordinator --reason "bounded reason"
 ```
+
+Every review also runs the attack `PRIOR_ART_COVERAGE`: the reviewer checks
+that `PRIOR_ART.md` exists and was written before the freeze, then runs its own
+spot-searches for prior work on the same mechanism. Missing a prior result that
+proves, disproves, or duplicates the registered question is a P1 punch; a
+missed mechanism or constraint that would have changed the design is P2.
 
 No experiment gets unlimited adversarial rounds. Authority-kernel changes,
 releases, and forensic recovery may use stronger gates because their blast

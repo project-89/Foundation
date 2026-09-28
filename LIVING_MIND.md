@@ -319,7 +319,9 @@ integration; integration is not a closed rung. These states remain separate.
 - Searches that miss an artifact report their exact ref/object scope; absence
   from one checkout is never absence from Foundation.
 - New experiments begin only after checking the central ledger and all-ref
-  audit for prior work on the same mechanism.
+  audit for prior work on the same mechanism. The check is recorded as
+  `PRIOR_ART.md` beside the manifest (headings in the research agent guide,
+  step 1b) and attacked by every review (`PRIOR_ART_COVERAGE`).
 - Full scientific execution begins only from the exact reviewed descendant
   fast-forwarded to clean local `main`. Design, preregistration, formal
   candidates, and read-only validation remain branch-capable and creditless.
