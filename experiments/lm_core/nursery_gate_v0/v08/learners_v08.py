@@ -158,3 +158,61 @@ class TwoSystemV08(TwoSystemEP):
         self.log.append((int(cue_idx), a, int(r), 0 if familiar else 1, int(self.committed.sum())))
         return a, r
 
+
+
+# ---- v0.8 read policies (arbitration dev, probe B1) -------------------------------------------------------------
+# Every policy reads the SAME stored state; none merges storage. exclusive = v0.7; none = every pathway active in one
+# settle (v0.7's no-arbitration ablation); vote and graded settle the two pathways SEPARATELY (register-only for the
+# best-matching register with the organ off; organ-only with the registers quenched) and combine their decoded scores.
+
+def _mouth_scores(fin, codes):
+    th = np.angle(fin[:, L])
+    return np.abs(np.mean(np.exp(1j * (th[:, None, :] - codes[None, :, :])), axis=2))
+
+
+def _respond_policy(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+    pol = getattr(self, "read_policy", "exclusive")
+    if pol == "exclusive" or self.committed is None or not self.arbitrate:
+        return TwoSystemEP.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+    codes = world.action_codes
+    rng = org.rng if rng is None else rng
+    cue_r = np.repeat(np.atleast_2d(cue), reps, axis=0)
+    mask_r = np.repeat(np.atleast_2d(mask), reps, axis=0)
+    if pol == "none":
+        return decode(org.settle(cue_r, mask_r, rng=rng)[:, L], codes)
+    regs = self._regs(org)
+    carved = np.flatnonzero(self.carved)
+    n = cue_r.shape[0]
+    best, mbest = np.full(n, -1), np.zeros(n)
+    if carved.size:
+        for i in range(n):
+            m = np.array([self.key_match(org, cue_r[i:i + 1], mask_r[i:i + 1], regs[w]) for w in carved])
+            best[i], mbest[i] = carved[int(m.argmax())], m.max()
+    w0 = init_state(rng, n, org.N)
+    q = np.zeros(org.N)
+    q[org.body.hidden] -= self.quench
+    fin_o, _ = langevin(w0, org, rng, org.phys.query_steps, cue_r, mask_r, mu_extra=q)
+    s_o = _mouth_scores(fin_o, codes)
+    s_r = np.zeros_like(s_o)
+    has = best >= 0
+    for w in np.unique(best[has]):
+        rows = np.flatnonzero(best == w)
+        with organ_off(org):
+            fin_r, _ = langevin(w0[rows], org, rng, org.phys.query_steps, cue_r[rows], mask_r[rows],
+                                mu_extra=self.engage(org, regs, w))
+        s_r[rows] = _mouth_scores(fin_r, codes)
+    if pol == "vote":                                   # the more confident pathway answers (per presentation)
+        use_r = has & (s_r.max(axis=1) > s_o.max(axis=1))
+        return np.where(use_r, s_r.argmax(axis=1), s_o.argmax(axis=1))
+    if pol == "vote_fam":                               # a strongly familiar register answers; otherwise vote
+        strong = has & (mbest >= getattr(self, "theta_protect", 0.70))
+        use_r = strong | (has & (s_r.max(axis=1) > s_o.max(axis=1)))
+        return np.where(use_r, s_r.argmax(axis=1), s_o.argmax(axis=1))
+    if pol == "graded":                                 # familiarity-weighted blend of the two decoded score vectors
+        lo, hi = getattr(self, "graded_lo", 0.35), getattr(self, "graded_hi", 0.65)
+        g = np.clip((mbest - lo) / (hi - lo), 0.0, 1.0) * has
+        return np.argmax(g[:, None] * s_r + (1.0 - g)[:, None] * s_o, axis=1)
+    raise ValueError(pol)
+
+
+TwoSystemV08.respond = _respond_policy

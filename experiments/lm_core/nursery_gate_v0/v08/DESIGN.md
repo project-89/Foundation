@@ -94,7 +94,34 @@ after 8-16 samples. Early decisions are inherently ambiguous, so registers are o
 - Probe A3 "protect": A 0.759 (= v0.7), A after B 0.703 (+0.075), misroutes −40%, revision 0.32 (v0.7: 0.47).
 - θ_protect may be tuned in the full organism; revision is the cost.
 
-## 2. Arbitration (planned probes B*)
+## 2. Arbitration (probes B1, B2)
+
+**B1** (`probe_b1_arbitration.py`, 8 dev seeds).
+- Setup: the v0.8 candidate so far is the v0.7 two-system with own replay and coupling keys at θ 0.50, plus the
+  reconsolidation gate. It is trained once per seed with EXCLUSIVE writes. At every evaluation point it is scored under
+  four read policies with identical evaluation randomness.
+- **Harness bug, found and corrected.** The per-worker evaluation log was not cleared between jobs, so a worker's
+  second job carried its first job's evaluations in front. Correction: take each job's own evaluations as the last 9
+  (bandit) or last 4 (G1) entries. The log lengths confirm this: bandit 9,9,9,9,13,13,18,18; G1 4,4,4,4,8,8,13,13.
+  `probe_b1_arbitration_CORRECTED.json` holds the result; the positional summary lines in the log are wrong. The
+  harness now clears the log per job.
+
+| Policy | G1 held-out | G1 train | A | B | A after B |
+|---|---|---|---|---|---|
+| exclusive (v0.7) | 0.700 | 0.619 | 0.791 | 0.486 | 0.779 |
+| none (one settle) | 0.878 | 0.947 | 0.902 | 0.641 | 0.722 |
+| **vote** (more confident pathway) | **0.890** | 0.950 | 0.896 | 0.648 | 0.739 |
+| graded (familiarity blend) | 0.822 | 0.643 | 0.794 | 0.523 | 0.784 |
+
+- **Vote:** +0.19 G1 held-out on EVERY seed (+0.13 to +0.28) and +0.16 on B. Retention drops 0.04 on average, driven
+  by one seed at −0.33, where the organ confidently overrides a correct older register.
+- **Why exclusive fails G1 train:** factor cues share half their sites, so they misaddress registers, while the
+  replay-trained organ knows them. Graded fails for the same reason: factor cues look familiar to the wrong registers.
+- **Retention comes from segregated WRITES.** Exclusive-write training protects retention whatever the read policy.
+  v0.7's no-arbitration arm lost retention because it was also trained non-exclusively.
+
+**B2** (`probe_b2_votefam`): exclusive vs vote vs vote_fam (a register whose key match is ≥ θ_protect answers; otherwise
+vote). It tests whether the hybrid keeps vote's G1 gain without the retention cost.
 
 - Blend the settled answers of the register pathway and the organ pathway by confidence.
 - **Organ confidence:** decode confidence, already computed at train time.
