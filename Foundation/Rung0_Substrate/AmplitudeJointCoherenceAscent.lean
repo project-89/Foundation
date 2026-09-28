@@ -63,6 +63,7 @@ PRIOR ART (`experiments/lm_core/theory/joint_ascent/PRIOR_ART_SL.md`).
 import Mathlib
 import Foundation.Meta
 import Foundation.Rung0_Substrate.JointCoherenceAscent
+import Foundation.Rung0_Substrate.StuartLandauReciprocalCLR
 
 namespace Foundation.Rung0
 open Foundation.Meta
@@ -211,6 +212,16 @@ variable {n : ℕ}
 /-- Amplitude-weighted alignment of bond `e`: `Re(conj w_src · w_dst) = x_s x_d + y_s y_d = a_s a_d cos Δθ_e`. -/
 def ampAlign (g : BondGraph n m) (x y : Fin n → ℝ) (e : Fin m) : ℝ :=
   x (g.src e) * x (g.dst e) + y (g.src e) * y (g.dst e)
+
+/-- The planar vector `(x_i, y_i)` of site `i` in the canon's `SLPlane`. -/
+noncomputable def sitePlane (x y : Fin n → ℝ) (i : Fin n) : SLPlane := WithLp.toLp 2 ![x i, y i]
+
+/-- `ampAlign` IS the canon's `amplitudeWeightedCoherence` (`StuartLandauReciprocalCLR.lean`) of the two endpoint
+carriers: this file reuses that observable rather than re-deriving it. -/
+theorem ampAlign_eq_amplitudeWeightedCoherence (g : BondGraph n m) (x y : Fin n → ℝ) (e : Fin m) :
+    ampAlign g x y e = amplitudeWeightedCoherence (sitePlane x y (g.src e)) (sitePlane x y (g.dst e)) := by
+  simp [ampAlign, amplitudeWeightedCoherence, sitePlane, PiLp.inner_apply, Fin.sum_univ_two]
+  ring
 
 /-- The bond pull on site `i` of a coordinate field `z`: `Σ_e k_e ([i = src e] z_dst + [i = dst e] z_src)`. -/
 def bondPull (g : BondGraph n m) (k : Fin m → ℝ) (z : Fin n → ℝ) (i : Fin n) : ℝ :=
