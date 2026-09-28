@@ -37,7 +37,7 @@ from learners_2s import TwoSystemEP  # noqa: E402
 
 ROLES = G.ROLES
 DAY_PER_CUE = 16
-V07 = dict(vigilance=0.7, n_arch=128, s_replay=96, eta_T=0.002, kappa_T=0.04)
+V07 = dict(theta_new=0.5, n_arch=128, s_replay=288, eta_T=0.004, kappa_T=0.04, tau_conf=0.85)
 ARMS = {
     "v07-two-system": dict(kind="osc", triad=True, v07=dict(replay="own", arbitrate=True), roles=ROLES, candidate=True),
     "v07-no-replay": dict(kind="osc", triad=True, v07=dict(replay="none", arbitrate=True), roles=("native",)),

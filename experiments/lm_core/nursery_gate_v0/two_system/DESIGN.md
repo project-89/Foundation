@@ -139,3 +139,46 @@ against digital. Controls must fail as specified.
 - **LMHYP-0012** (archive consolidation without truth leakage): primary.
 - **LMHYP-0009** (R4) and **LMHYP-0010** (R5): secondary.
 - Claim frontier: `program/claims/LM-ARCHIVE-REPLAY.json` (this design is its `next_obligation`).
+
+## Dev log (dev seeds 101 and 102 only; seed 103 only for the harness crash smoke; `artifacts/dev/`)
+
+1. **Pilot 1** (`pilot1_seeds101_102`, full budget, v0.5 vigilance search at 0.7).
+   - The two-system arm learned A (0.62–0.78) and kept it (A after B 0.62–0.77), but never learned B (0.19–0.25).
+     G2 held-out was below chance (0.06–0.14).
+   - Its fast system alone (no-replay) barely learned A (0.37–0.49).
+2. **Probe 1** (instrumented bandit, seed 101): the fast system was broken.
+   - The vigilance search carved all 16 registers for 6 A cues; 80% of A episodes and 100% of B episodes were
+     blocked (no accepting register).
+   - Blocked episodes never reached the archive, so B was never archived or consolidated.
+   - The organ alone, from 31 archived A successes, took A from 0.25 to 0.79.
+3. **Probe 2** (key-match distributions, seeds 101-102): why the search failed.
+   - A noisy presentation matches its own CRM key at median 0.69, 5th percentile 0.56-0.58. Vigilance 0.7 therefore
+     rejected half of each cue's own presentations.
+   - Other random cues: 95th percentile 0.43. Factor combinations sharing a half: median 0.36, 95th percentile 0.55.
+   - **Change:** nearest-key addressing (the canon's untrained cosine argmax) with theta_new = 0.5; archive every
+     surprising success, including blocked ones; recycle the least-recently-used uncommitted register when all are
+     carved.
+4. **Probe 3** (bandit, seed 101, after the change): the fast system works.
+   - Fast system alone: A 0.98, B 0.79, A after B 0.94, blocked 0.
+   - The full organism was worse (A after B 0.76, B 0.67), for two reasons:
+     - the organ's proposals for novel random cues were confidently wrong (negative transfer);
+     - the cold commit protected only the oldest 32 entries (all A), so it rejected every B sleep.
+5. **Probe 4** (organ decode confidence, seeds 101-102): confidence separates known from unknown random cues.
+   - Trained A cues: median 0.96, 10th percentile 0.83-0.88. Novel B cues: median 0.72-0.74.
+   - On G2 the consolidated organ anti-generalized (held-out 0.08-0.14), more confident when wrong.
+   - **Changes:**
+     - confidence-gated proposals (tau_conf 0.85: the organ proposes a novel action only when confident, otherwise the
+       organism explores);
+     - cold commit on the whole archive (up to 128 entries);
+     - replay balanced over the organism's own register addresses (uneven per-cue archive counts break the
+       complement cancellation that pruning relies on).
+6. **Probe 5** (same probes after the changes).
+   - Bandit, seed 101: every sleep accepted; A 0.96, B 0.67, A after B 0.86. The organ can only cost on random cues.
+   - G2 held-out: 0.17 / 0.26, no longer below chance but not generalizing.
+   - Probe 6 sweeps replay volume and organ rate on G2.
+7. **Probe 6** (G2 sweep, seeds 101-102): replay volume and organ rate.
+   - G2 held-out: 0.22-0.27 at 96 replays per sleep (rate 0.004); 0.26-0.35 at 288 replays per sleep (either rate).
+   - The organ learns the training combinations through replay (0.79-0.90), but held-out stays near chance, far
+     below its supervised isolation result (0.56).
+   - Consolidation from the organism's own experience does not yet recover the rule.
+   - **Setting fixed for pilot 2:** 288 replays per sleep, rate 0.004.
