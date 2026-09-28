@@ -1,0 +1,98 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "79eac60e1c68b1f518725da03543cd61086742136ffd7a8f00e0794b811e667b",
+    "role": "author",
+    "session_id": "20260928T013924Z-codex-retention-sensitivity-v12-author-d7015348"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-w1-binding-organ",
+      "max_rung": 0,
+      "statement": "Development evidence only: per-arm results of organism v0.6 and the comparison arms on world W1 at the frozen thresholds; any generalization pass is bounded to this organ, this world's Fourier codes and these splits. No capability, growth, substrate-advantage, retention-over-time, or physical-law claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_W1_BINDING_ORGAN",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/w1/run_w1.py",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/w1/artifacts/w1_registered"
+      ],
+      "command_id": "RUN_NURSERY_W1_BINDING_ORGAN",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "d189d742a3ada6d11d2fb4f0c2e5a588de4cdcf2eb9301de7b1f22cb906f798f",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "736d560dc9aef4d5351a642fe7e7347e3c2f20e5",
+  "prepublication_tree": "263c901f2f4fda06a5d47e006c177c8bd2485cf1",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-w1-triadic-binding-organ-vs-cache",
+    "statement": "On world W1 (action-contingent reward with no answer labels; Z4 Fourier action and factor codes; bandit A/B, R5 revision, R6 chaining, capacity ladder 12/24, compositional generalization G1 = f1 and G2 = (f1+f2) mod 4 on 6 held-out of 16 factor combinations) and registered seeds 1-5, how does Nursery organism v0.6's triadic binding organ alone (energy term -Re T conj(w_L) w_P w_P, reward-gated symmetric EP on success, register depression on failure, heterosynaptic pruning of T; design fixed on dev seeds 101-103) do on Gate rungs R2, R4, R5, R6 at the GATE_SCOPED_v0 thresholds and on the pre-registered generalization criteria (held-out >= 0.40 and >= 0.15 over controls in >= 4/5 seeds; G2 >= best digital arm + 0.15), against its plasticity-frozen and reward-shuffled controls, the v0.5 body with and without the organ, a KV store at the candidate's plastic bytes, and a random reservoir with a REINFORCE policy? Criteria, stated prior, and dev history in nursery_gate_v0/w1/PREREG_W1.md and w1/artifacts/dev_w1/README.md."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79eac60e1c68b1f518725da03543cd61",
+      "experiments/lm_core/research_manifests/lmw2-79eac60e1c68b1f518725da03543cd61.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/w1/artifacts/w1_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79eac60e1c68b1f518725da03543cd61"
+    ]
+  },
+  "work_id": "lmw2-79eac60e1c68b1f518725da03543cd61"
+}
