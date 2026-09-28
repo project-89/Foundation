@@ -10,6 +10,7 @@ import Foundation.Rung0_Substrate.EntropySpectrum
 import Foundation.Rung0_Substrate.R0Monotone
 import Foundation.Rung0_Substrate.BesselFamily
 import Foundation.Rung0_Substrate.CLR
+import Foundation.Rung0_Substrate.JointCoherenceAscent
 import Foundation.Rung0_Substrate.Fiedler
 import Foundation.Rung0_Substrate.FiedlerEdgeIntegrity
 import Foundation.Rung0_Substrate.R0Interval
