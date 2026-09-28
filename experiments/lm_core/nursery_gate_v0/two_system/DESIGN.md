@@ -25,18 +25,20 @@ The design rule is therefore:
 
 ### 1. FAST: segregated registers
 
-Ported from v0.5 `SegregatedEP` and W1 `RewardSegEP`: 16 bistable registers with winner-take-all by inhibition, CRM
-running-mean keys, and universal-vigilance search.
+Ported from v0.5 `SegregatedEP` and W1 `RewardSegEP`: 16 bistable registers with winner-take-all by inhibition and CRM
+running-mean keys.
 
 - **Writes use the W1 reward rule:**
   - on success, a symmetric EP contrast toward the taken action on the resonant register's bonds only;
   - on failure, multiplicative depression of that register's output bonds;
   - the write gate follows `ContinualAssociationControls` (`matched_success_no_permission`, `mismatch_opens`): success
     closes a committed register, and a mismatch reopens it.
-- **Reads are gated:** a register is read only when it wins and its key matches (the GATED read mode of
-  `TWO_VARIABLE`).
-- **Vigilance is raised** from 0.5 so that factor cues sharing one half (key cosine about 0.5) do not merge. This was
-  a W1 dev finding; the value is set on dev seeds.
+- **Addressing (changed in dev; dev log items 2-3):** nearest-key selection replaces v0.5's quench-and-resettle
+  vigilance search. The address is the carved register whose key best matches the observed cue, if that match is
+  ≥ theta_new = 0.5; otherwise the cue is novel and gets a free register. When no register is free, the
+  least-recently-used uncommitted register is recycled. This is the canon's untrained cosine rule (CONTEXT_INFERENCE,
+  FASTSLOW_SCALING). The addressed register is engaged by quenching every other register.
+- **Reads are gated:** only the addressed register takes part (the GATED read mode of `TWO_VARIABLE`).
 
 ### 2. ARCHIVE: a record of the organism's own experienced successes (NEW on this substrate)
 
@@ -45,11 +47,12 @@ Shape ported from Flash (`FlashEntry` = key + payload + value; bounded store wit
 - **Entry:** the observed noisy, masked cue exactly as presented (the key is the literal stored cue, never a derived
   phase fingerprint, which failed three times: FLASH_ROUTING, DG_KEY_ENCODER, the flash.rs diagnostic); the action the
   organism took; the register it came through; and the episode index.
-- **Write selection:** every rewarded episode (the world's consequence of the organism's own action, so no truth
-  channel; LMHYP-0012). FIFO at capacity N_arch.
-- **Invalidation:** when a mismatch reopens register w, the archive drops every entry written through w. This is the
-  reconsolidation boundary. Revision then replaces the old successes with new ones, so replay cannot resurrect the old
-  rule.
+- **Write selection:** every SURPRISING success, i.e. a rewarded episode whose register was not yet committed, or
+  that had no register at all. The reward is the world's consequence of the organism's own action, so there is no
+  truth channel (LMHYP-0012). FIFO at capacity N_arch = 128.
+- **Invalidation:** when a mismatch reopens a COMMITTED register w, the archive drops the entries written through w
+  whose cue matches the failing cue. This is the reconsolidation boundary. Revision then replaces the old successes
+  with new ones, so replay cannot resurrect the old rule.
 - **Never read at action time.** It is replay material only. A harness assertion checks this: deleting the archive
   before an evaluation leaves every answer byte-identical (the canon's "archive disconnected" control, by
   construction).
@@ -67,13 +70,15 @@ The organ is v0.6's (`../w1/organism_w1.py`): EP via triple moments, heterosynap
 
 After each "day" (one block of 16 episodes per cue), the organism sleeps.
 
-- **Replay:** S_replay episodes sampled uniformly from the whole archive, so A's successes are replayed while B is
-  learned; the replay is interleaved.
+- **Replay:** S_replay = 288 episodes per sleep, drawn from the whole archive, so A's successes are replayed while B
+  is learned. Sampling is balanced over the organism's own register addresses, then uniform within each (dev log
+  item 5).
   - Each replay clamps the stored cue on P and applies T's EP triple-moment contrast toward the stored action's code.
   - The registers are held: no fast writes in sleep.
   - Then comes one heterosynaptic pruning pass over T.
 - **Cold-commit legality** (shape from `ThermalEpochCapitalLegality.ColdReconsolidationReceipt`):
-  - The protected measure is the slow system's accuracy on a fixed held sample of the archive.
+  - The protected measure is the slow system's accuracy on the whole archive (a fixed-seed sample of 128 when the
+    archive is larger; dev log item 4).
   - It is evaluated with registers quenched and deterministic eval noise, before and after.
   - The sleep update is ACCEPTED if the measure does not decrease. Otherwise T is RESTORED exactly (snapshot
     rollback; the `.restored` branch).
@@ -86,10 +91,12 @@ After each "day" (one block of 16 episodes per cue), the organism sleeps.
 Ported from the untrained cosine rule of `CONTEXT_INFERENCE`; a learned selector did not beat it there, so none is
 trained here. This is the engagement gate F1 of `GATED_REGISTER_IMPACT`.
 
-- **Familiar:** the settled winner is a carved register whose key cosine with the cue is ≥ θ_fam. The organism
-  answers with registers and T both driving the output.
-- **Novel:** otherwise the organism re-settles with every register quenched, and T answers alone.
-- **θ_fam is set on dev seeds.**
+- **Familiar** (nearest-key match ≥ theta_new): the addressed register answers, with the organ DISENGAGED. The
+  arbitration is exclusive, so the organ's consolidated lookup for random cues cannot fight the registers.
+- **Novel:** every register is quenched and the organ answers.
+- **During training**, the organ proposes the action for a novel cue only when its own decode confidence is
+  ≥ tau_conf = 0.85; otherwise the organism explores (dev log items 4-5). At evaluation, novel cues are always
+  answered by the organ.
 
 ### 6. GATING: every write is gated by surprise or its complement
 
@@ -182,3 +189,19 @@ against digital. Controls must fail as specified.
      below its supervised isolation result (0.56).
    - Consolidation from the organism's own experience does not yet recover the rule.
    - **Setting fixed for pilot 2:** 288 replays per sleep, rate 0.004.
+8. **Pilot 2** (`pilot2_seeds101_102`, full budget, frozen V07 settings; candidate with frozen/shuffled controls;
+   no-replay, random-replay and no-arbitration natives). No setting was changed after it.
+   - **Candidate:**
+     - R2 passes on both seeds. R4 passes on seed 101 only: seed 102 has B = 0.52 and keeps 71% of the gain.
+     - R5 fails on both: revision acc 0.25 and 0.125. R6 fails, and so does the ladder.
+     - G1 held-out 0.65 and 0.79, against frozen/shuffled at most 0.33. So GEN_G1 passes 2/2.
+     - G1 also beats the best replay control (0.04 and 0.40), so CONSOLIDATION_EFFICACY_G1 passes 2/2.
+     - G2 held-out 0.38 and 0.31, below the 0.40 floor.
+   - **Arbitration trade-off:**
+     - no-arbitration reads both pathways. It gets higher G1 (0.88 and 0.88) but loses retention: A after B is
+       0.62 and 0.63, against the candidate's 0.92 and 0.73, and R4 fails on both seeds.
+     - Exclusive arbitration is kept. It is the canon's segregation principle, and the registered run records the
+       ablation as description.
+   - **Design predictions that did NOT hold on dev:** R5 does not improve, and G2 does not rise above the floor.
+   - **Equal-storage reference:** pilot 2 has no KV arm. W1's registered kv-equal-bytes (35,600 B) scored G1
+     held-out 0.58, and v06-organ scored 0.92.

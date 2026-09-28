@@ -98,8 +98,34 @@ G.build = build
 G.train = train
 
 
+def archive_disconnected_check(seed):
+    """ARCHIVE_DISCONNECTED (PREREG_2S.md): a fresh candidate learns bandit A for two days (two sleeps). Its answers
+    to held-out presentations of every A cue are then computed twice with identical noise, once with the archive
+    intact and once with it emptied. They must be identical: the archive is never read at action time."""
+    world = G.make_bandit_world(seed)
+    org, lr = build("v07-two-system", "native", seed, 90)
+    train(lr, org, world, world.cues("A"), 2 * DAY_PER_CUE, np.random.default_rng([seed, 7, 90]),
+          np.random.default_rng([seed, 8, 90]), False)
+    rng = np.random.default_rng([seed, 91])
+    cue, msk = [], []
+    for c in world.cues("A"):
+        n, m = world.present(c, rng, 8)
+        cue.append(n); msk.append(m)
+    cue, msk = np.concatenate(cue), np.concatenate(msk)
+    a1 = lr.respond(org, None, cue, msk, world, rng=np.random.default_rng([seed, 92]))
+    saved, lr.archive = lr.archive, []
+    a2 = lr.respond(org, None, cue, msk, world, rng=np.random.default_rng([seed, 92]))
+    lr.archive = saved
+    return bool(np.array_equal(a1, a2)), len(saved), len(lr.sleep_log)
+
+
 def run_job(job):
     row, secs = G.run_job(job)
+    arm, role, seed = job[0], job[1], job[2]
+    if arm == "v07-two-system" and role == "native":
+        ok, n_arch, n_sleep = archive_disconnected_check(seed)
+        row.update({"archive_disconnected_identical": ok, "disconnect_check_archive": n_arch,
+                    "disconnect_check_sleeps": n_sleep})
     return row, secs
 
 
