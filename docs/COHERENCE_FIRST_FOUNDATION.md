@@ -208,8 +208,8 @@ three different forms, with three different statuses.
 - **Canon capital form, $dC/dt\ge0$ for $C=I_\varphi\rho$: NOT PROVEN.** The 2024/canon proof is circular:
   hypothesis A10.2 assumes the ascent (`Ascent.lean`, `Capital.lean`). Positivity of capital does not force a
   nonnegative derivative (`positive_capital_does_not_force_nonnegative_derivative`).
-- **Joint free-capital form: PROVEN in Lean (kernel-checked, blessed axioms only; formal Work for LMHYP-0044
-  under independent review).** Under A_φ (identical frequencies, $a\equiv1$) together with the bulk channel of
+- **Joint free-capital form: PROVEN in Lean (kernel-checked, blessed axioms only; formal Work LMFORMAL_JOINT_COHERENCE_ASCENT_V1
+  for LMHYP-0044: FORMAL_CHECK_PASS, independent Review PASS ce848c81, Decision 73082ce6 complete, grant at ceiling).** Under A_φ (identical frequencies, $a\equiv1$) together with the bulk channel of
   A_K, the joint deterministic flow is ONE gradient flow: of
   $G=-\sum_e K_e\cos\Delta\varphi_e+\sum_e U(K_e)$, $U'(K)=2K/(rR_0(K))$, in the metric
   $d\varphi^2+\sum_e dK_e^2/(\eta R_0(K_e))$. Hence the free coherence capital
@@ -375,7 +375,7 @@ crystallized. That is not a weakness to hide — it is the precise location of t
 | Layer | Statement | Status |
 |---|---|---|
 | **The law** | Energy descent + PLM convergence (L, energy form) | **PROVEN** |
-| **The law** | Free-capital ascent under A_φ + bulk A_K (joint, `JointCoherenceAscent.lean`) | **PROVEN (Lean; LMHYP-0044 under review; scope in §4)** |
+| **The law** | Free-capital ascent under A_φ + bulk A_K (joint, `JointCoherenceAscent.lean`) | **PROVEN (Lean; LMHYP-0044 Decision 73082ce6, grant at ceiling; scope in §4)** |
 | **The law** | $dC/dt\geq 0$ for the canon composite $C=I_\varphi\rho$ | **OPEN** — the 2024 proof is circular (A10.2) |
 | **Substrate** | A_H, A_φ, A_a, A_bound | **AXIOMS** (honest modeling choices) |
 | **Plasticity** | A_K (the CLR) | **AXIOM**; the bulk channel is now **DERIVED** as the natural gradient (mobility $\eta R_0$) of the joint free-capital functional (`clrDrift_eq_mobility_form`); the Fiedler channel and a gradient of the canon composite remain **open** |
