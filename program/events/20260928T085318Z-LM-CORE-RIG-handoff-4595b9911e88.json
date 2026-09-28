@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-28T08:53:18.278753Z",
+  "branch": "claude/review-joint",
+  "commit": "d6f3dda640c197eec93af8dc4c421fe9ad751821",
+  "content_sha256": "4595b9911e88b133dcacb6efc6f29a5d654ae3417103b1d558d9dbb7729ebddd",
+  "id": "20260928T085318Z-LM-CORE-RIG-handoff-4595b9911e88",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate dcebbb6e."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260928T085236Z-fresh-lm-core-software-referee-6df79813",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate dcebbb6e (LMFORMAL_JOINT_COHERENCE_ASCENT_V1, LMHYP-0044 formalize, max_rung 0). Custody binds; own axiom audit reproduces the blessed three; M1-M3 confirmed mathematically false and re-elaborated failing, plus one referee-built mutation failing; phaseGrad, clrDrift, R0 and clrCost fidelity hand-checked; identity reproduced numerically to ~1e-10 incl. r<0; no in-tree duplicate; no overclaim. Two P3 documentation punches.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-dcf6172a2a096ff61e345fb64aae8cd2"
+    ]
+  },
+  "schema_version": 1
+}
