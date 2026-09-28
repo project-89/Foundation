@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-09-28T09:38:09.490346Z",
+  "branch": "codex/register-b5d48c2e-0b72534d",
+  "commit": "2ba9b6b22895ca3d4ef0db3878c15a8008b565ca",
+  "content_sha256": "8f3373e1ac447668820e5919a7340b3227685c0f5385998ae96c29bbf56f403d",
+  "id": "20260928T093809Z-LM-CORE-RIG-handoff-8f3373e1ac44",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "researchctl-registrar-v1",
+    "next_actions": [
+      "researchctl plan --work lmw2-40d6f0a165f051cf4fe6b359b5d48c2e"
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20260928T093757Z-codex-retention-sensitivity-v12-author-c78cc131",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LMFORMAL_JOINT_ASCENT_EXTENSIONS_V1 (lmw2-40d6f0a165f051cf4fe6b359b5d48c2e).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
