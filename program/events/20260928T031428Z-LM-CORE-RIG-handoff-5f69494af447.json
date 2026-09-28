@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-28T03:14:28.979124Z",
+  "branch": "claude/review-w1",
+  "commit": "44aff910491e91e54d6f9d6f6ad407bffa6cb0a9",
+  "content_sha256": "5f69494af447820b90bb463b1c9ac6af8322c6825702fe4d5afa27535f7681b0",
+  "id": "20260928T031428Z-LM-CORE-RIG-handoff-5f69494af447",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate into main; strict byte budget and PRIOR_ART.md before any successor W1 run; stricter Growth Gate V1 R5 protocol for revision."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260928T031414Z-fresh-lm-core-evidence-adjudicator-4ae5c064",
+    "status": "complete",
+    "summary": "Published independent toy Decision for NURSERY_W1_BINDING_ORGAN: complete; grant at the claim ceiling only. Organ passes R2 and GEN_G1, fails R4, R5, R6, ladder and GEN_G2 (at chance); KV passes R2, R5 and the ladder; GEN_G2_BEATS_DIGITAL is a below-chance-baseline artifact. LMHYP-0009/0010 unchanged.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-79eac60e1c68b1f518725da03543cd61: stage complete"
+    ]
+  },
+  "schema_version": 1
+}
