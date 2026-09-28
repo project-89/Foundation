@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-28T03:09:18.518800Z",
+  "branch": "claude/review-w1",
+  "commit": "1dd57ac37471fff1c0503f217b21776a8c0b2a62",
+  "content_sha256": "7e51f1476d403bd2a4677a68b8b750eefce753277cb5a9f57234591f841633cd",
+  "id": "20260928T030918Z-LM-CORE-RIG-handoff-7e51f1476d40",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 1cf2682f."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260928T030820Z-fresh-lm-core-software-referee-b878ab8d",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review (report PASS-WITH-NARROWING; object PASS with two P2 punches) for Candidate 1cf2682f (NURSERY_W1_BINDING_ORGAN, toy, max_rung 0). analyze_w1.py reproduced analysis.json byte-for-byte; partial rerun matched exactly; physics checks pass. P2: KV byte budget overcounted (134 vs strict 120 entries, favoring KV); P2: GEN_G2_BEATS_DIGITAL must not be read as generalization. P3: seed 103 unevidenced; prior-art sweep post-registration.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-79eac60e1c68b1f518725da03543cd61"
+    ]
+  },
+  "schema_version": 1
+}
