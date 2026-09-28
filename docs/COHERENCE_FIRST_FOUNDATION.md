@@ -235,6 +235,16 @@ three different forms, with three different statuses.
     - Not covered: the torus limit, a single-equilibrium limit, and coupling survival. Ascent is compatible
       with extinction: the annealed single-bond limit has no positive fixed point for $r<8.2023$.
     - Scope and prior art: `experiments/lm_core/theory/joint_ascent/PRIOR_ART_EXTENSIONS.md`.
+  - **Amplitude units and the driven extension: PROVEN in Lean, formal Work for LMHYP-0046 pending**
+    (`AmplitudeJointCoherenceAscent.lean`).
+    - **Abstract result.** State gradient flow plus a mobility-weighted coupling gradient descends E + ΣU.
+    - **Driven extension.** With an explicit drive, the free capital obeys dC/dt = D − ∂ₜE, and
+      C(b) − C(a) = ∫D − ∫∂ₜE. Capital can exceed its undriven relaxation only through drive power, which is the
+      step from the relaxation law toward the growth thesis.
+    - **Stuart–Landau units.** For Landau-potential units with real symmetric couplings, the amplitude-weighted bulk
+      CLR, driven by amplitudeWeightedCoherence, keeps the undriven capital non-decreasing.
+    - Not covered: Hermitian complex couplings, rotation, and boundedness. A quartic-only potential runs away
+      numerically, so confinement is required.
   - It is a RELAXATION law. $\mathcal C=-G$ is bounded, and its rise is dissipation to the bath, so the
     substrate settles into coherent structure. It is not sustained growth, which still needs a resource
     (consistent with the generalized second law in `CoherenceCapitalThermodynamics.lean`).
