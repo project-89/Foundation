@@ -1,0 +1,123 @@
+{
+  "causal_inputs": [
+    "009d6c7cff7ef4acdd921751bc2c41d28a1d46552ac88e1080080a27e2a479ac",
+    "1238f7b6698511dadc40f02576cfb1ecfae95169f9a9302c5ea8f23b4d58fa5a",
+    "bc1c30ce52e19cbbf5cf9051a8dc16f66c07b35c1d6527fa793c22e1cd456016"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0046-amplitude-joint-ascent-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/AmplitudeJointCoherenceAscent.lean",
+          "Foundation/Rung0_Substrate/Ascent.lean",
+          "Foundation/Rung0_Substrate/Bessel.lean",
+          "Foundation/Rung0_Substrate/BesselDeriv.lean",
+          "Foundation/Rung0_Substrate/CLR.lean",
+          "Foundation/Rung0_Substrate/Cancellation.lean",
+          "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+          "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+          "Foundation/Rung0_Substrate/Kuramoto.lean",
+          "Foundation/Rung0_Substrate/LaSalle.lean",
+          "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+          "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+          "ci/lean_cache.py",
+          "docs/COHERENCE_FIRST_FOUNDATION.md",
+          "experiments/lm_core/formalization/amplitude_joint_ascent/formal_check.py",
+          "experiments/lm_core/hypotheses/LMHYP-0046.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea",
+          "experiments/lm_core/research_manifests/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/theory/joint_ascent",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/amplitude_joint_ascent/artifacts/registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea"
+        ]
+      },
+      "statement": "Grant at ceiling lmhyp-0046-amplitude-joint-ascent-v1 (max_rung 0) only: AmplitudeJointCoherenceAscent.lean (sha256 4ce9570f..., 32012 bytes) builds; all 10 theorems rest on the blessed axiom basis only; all 4 registered hostile mutations fail exactly as required. Source sha, the abstract driven balance (T1/T2), and the Stuart-Landau ascent (T1') were spot-checked directly against the Lean source and match the claim text. Two P3 punches (amplitudeWeightedCoherence vs canon I_phi naming ambiguity; ledger 'pending' text) are documentation hygiene only and narrow nothing. NOT granted: Hermitian complex, diffusive or inhibition instances beyond the abstract theorem; boundedness or convergence for amplitude units; coupling positivity as an invariant; global existence; canon C = I_phi * rho; negentropy-calibrated capital; organisms' EP learning rule; empirical validation; capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "578c4d72ee14d3348dfe2d323f02e73ebc3345dff1ec9492ce926767d2e0eb13",
+    "role": "decision_maker",
+    "session_id": "20260928T210218Z-fresh-lm-core-evidence-adjudicator-287df43e"
+  },
+  "display_id": "LMFORMAL_AMPLITUDE_JOINT_ASCENT_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260928T203105Z-codex-retention-sensitivity-v12-author-f9ca5f05",
+      "20260928T203745Z-codex-retention-builder-v1-4-ce218126",
+      "20260928T205807Z-fresh-lm-core-software-referee-57a255b9"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "faf09ee8d97f806722744193ce6967ef3c0648b8",
+  "integration_tree": "15b462bf18f0aef40c97e07e62a6c4d5cdc5733d",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AmplitudeJointCoherenceAscent.lean",
+      "Foundation/Rung0_Substrate/Ascent.lean",
+      "Foundation/Rung0_Substrate/Bessel.lean",
+      "Foundation/Rung0_Substrate/BesselDeriv.lean",
+      "Foundation/Rung0_Substrate/CLR.lean",
+      "Foundation/Rung0_Substrate/Cancellation.lean",
+      "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+      "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+      "Foundation/Rung0_Substrate/Kuramoto.lean",
+      "Foundation/Rung0_Substrate/LaSalle.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+      "ci/lean_cache.py",
+      "docs/COHERENCE_FIRST_FOUNDATION.md",
+      "experiments/lm_core/formalization/amplitude_joint_ascent/formal_check.py",
+      "experiments/lm_core/hypotheses/LMHYP-0046.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea",
+      "experiments/lm_core/research_manifests/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/theory/joint_ascent",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/amplitude_joint_ascent/artifacts/registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea"
+    ]
+  },
+  "object_sha256": "9cfb74502496d9e8b90b835f04296e9c717be06e5c99791ca60b9d60cf4cbaa5",
+  "object_type": "decision",
+  "prepublication_commit": "7d19848396089283117186871297170762d83ade",
+  "prepublication_tree": "28255bf1c2ca1d370f9bf2d77a8fa540162ab130",
+  "report": {
+    "bytes": 11477,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea/LMFORMAL_AMP_DECISION.md",
+    "sha256": "578c4d72ee14d3348dfe2d323f02e73ebc3345dff1ec9492ce926767d2e0eb13"
+  },
+  "review_sha256s": [
+    "009d6c7cff7ef4acdd921751bc2c41d28a1d46552ac88e1080080a27e2a479ac"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-80be22fc8e651a49bb8ab4d04a77a0ea",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1238f7b6698511dadc40f02576cfb1ecfae95169f9a9302c5ea8f23b4d58fa5a"
+}
