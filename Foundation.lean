@@ -11,6 +11,10 @@ import Foundation.Rung0_Substrate.R0Monotone
 import Foundation.Rung0_Substrate.BesselFamily
 import Foundation.Rung0_Substrate.CLR
 import Foundation.Rung0_Substrate.JointCoherenceAscent
+import Foundation.Rung0_Substrate.ThermalJointCoherenceAscent
+import Foundation.Rung0_Substrate.JointCoherenceAscentExtensions
+import Foundation.Rung0_Substrate.JointCoherenceConvergence
+import Foundation.Rung0_Substrate.JointCoherenceConvergenceUC
 import Foundation.Rung0_Substrate.Fiedler
 import Foundation.Rung0_Substrate.FiedlerEdgeIntegrity
 import Foundation.Rung0_Substrate.R0Interval

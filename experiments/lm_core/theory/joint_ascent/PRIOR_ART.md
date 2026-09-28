@@ -164,3 +164,70 @@ Four independent passes (lean / ledger / experiments / parent), 74 items total (
 7. **Proven scope stays as stated in LMHYP-0044.** It closes gaps 1-2 of the pasted analysis (bond landscape vs
    capital; living `c`) for the bulk channel. Gaps 3-4 (the `I_φ ↔ −H` bridge for PAS; the full composite ρ with
    NPD) remain open.
+
+## 10. Thermal extension: builder's canon check (2026-09-28; before any registration)
+
+This covers `ThermalJointCoherenceAscent.lean`: noisy phases on a finite grid, master equation in detailed balance with
+the Gibbs law of the current couplings, and A_K driven by the ensemble alignment ⟨c⟩. The sweep in §1-§8 predates
+this extension, so the builder checked the thermal sources directly. The search is a grep of Foundation Lean/docs and
+the parent repo for Fokker, R₀², partition function, variational free energy, Boltzmann machine, Neal–Hinton and
+log Z. The hits below were then read.
+
+**In-tree results the file builds on (reused, not re-proved):**
+- `FiniteMarkovThermodynamics.lean`: strict rates, master-equation velocity, detailed balance, entropy production ≥ 0,
+  and `relativeEntropyVelocity_eq_neg_entropyProduction` (the H-theorem identity; used directly).
+- `FiniteNonequilibriumFreeEnergy.lean`: `F[p] − F_eq = T·D(p‖eq)`. It gives the bridge
+  `𝒞_T = T log Z − ΣU − T·D`.
+- `FiniteNoisyOscillatorThermodynamics.lean`: energy-biased Boltzmann rates satisfy detailed balance. It gives
+  realizability (`boltzmannRates_realize`).
+
+**Results that limit or clarify:**
+- `passive_noisyKuramoto_capitalRate_nonpositive` bounds a NEGENTROPY-calibrated capital (∝ D). 𝒞_T has the opposite
+  sign (−F), so its passive rise is relaxation, not stored negentropy. This is the same reconciliation as §9 item 5.
+- `GibbsEntropy.lean` (LT-18 core) proves the exponential-family fluctuation identities at a single scalar β
+  (uniform coupling). It is related but covers no coupling learning.
+- The corpus entropy-bridge note (2026-02-11) has Theorem 8A.1: relative free energy dissipates under reversible
+  phase diffusion at FIXED K. This is the passive half only.
+
+**Near-duplicates (the file must cite them, and does):**
+- `CLR.lean` N-CLR-GRAD: `K̇ = η[c·R₀ − 2K/r] = −∇V`, `V = η[−c log I₀ + K²/r]`. It is single-bond, at fixed `c`.
+- LT-67 (`journal/theory/2026-02-17-lt67-clr-potential-theory.md`): "CLR = gradient descent on
+  V = η[−log I₀(K) + K²/r]".
+  - This is exactly the adiabatic, single-bond, continuum (T = 1, `log Z = log I₀`) shadow of the Hebbian-decay
+    instance `thermal_joint_ascent_hebbian`.
+- Max-entropy note (`journal/theory/2026-03-08-kbulk-maxent-derivation-attempt.md`): "CLR = gradient ascent on
+  ψ(K) − K²/r".
+  - This is the same adiabatic single-bond statement in capital form.
+  - The note's verdict: max-entropy "provides language, not derivation" of K_bulk. Nothing here changes that; no
+    K_bulk value follows from this theorem.
+
+**External (standard; not re-derived):**
+- The identity is the nonequilibrium free-energy balance of stochastic thermodynamics with a time-dependent protocol
+  (`dF/dt = Ẇ − T·σ`; Esposito & Van den Broeck 2011).
+- Joint descent in a distribution and in parameters is the variational-EM / Boltzmann-learning structure
+  (Neal & Hinton 1998; Ackley, Hinton & Sejnowski 1985).
+- These citations are from the builder's knowledge and have not been verified against the papers.
+
+**What is new, stated narrowly:**
+- the joint, non-adiabatic, any-finite-graph statement;
+- for the spine's own A_K with its R₀ mobility, and for the Hebbian-decay form;
+- on the canon's own Markov kernel;
+- Lean-checked, with `[propext, Classical.choice, Quot.sound]` only.
+
+The adiabatic single-bond version was already in the corpus. The contribution is removing "adiabatic" and
+"single bond", and putting it in the kernel.
+
+**Numerical companion:** `check_thermal_joint.py` / `check_thermal_joint.log`.
+- The setup is a 3-oscillator triangle on a 6-point grid (216 configurations), with full-support Boltzmann rates and
+  6 (T, η, r) settings.
+- 𝒞_T never decreased and the couplings stayed positive.
+- The finite-difference rate matched `T·σ + Σ ηR₀(U′ − ⟨c⟩)²` to 3.2e-4 relative, which is the limit of the
+  finite-difference step near small q.
+- The Gibbs bound held at every step.
+
+**Erratum (from the extensions sweep, `PRIOR_ART_EXTENSIONS.md` §1/§6).**
+- Item 14 of §1 says no Fisher/mobility-metric machinery exists anywhere in the tree. That should read "no
+  *Lean-formalized* machinery."
+- An informal Fisher–Rao metric on K, `g_FR(K) = R₀′(K)`, exists in the parent repo's
+  `coherence_landscape_manifold.md` (with a fixed-`c = 1`, single-equilibrium Proposition 2.1).
+- The obstacle and the conclusion are unchanged.
