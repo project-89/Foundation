@@ -1,0 +1,115 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_REPRODUCIBILITY",
+      "description": "Hashes/byte-counts of the 4 registered artifacts match candidate object_sha256's content_inventory and HEAD git blobs. analyze_2s.py rerun reproduces analysis.json and the receipt's stdout byte-exact. 8 rerun rows (kv/reservoir seed1 all roles, no-replay/native/2, two-system/frozen/5) field-exact.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Every token formula in analyze_w1.py/analyze_2s.py read against PREREG_2S.md and GATE_SCOPED_v0.md's canonical thresholds; all match exactly, including the 0.40 floor, 0.15 margin, and >=4/5 seed rule. Per-seed sums for *_seeds fields correct.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "R2_REGRESSION_DIAGNOSIS",
+      "description": "Config identical between pilot2 and registered run except seeds. Per-seed A correlates r=0.966 with no-replay (shares FAST subsystem) but only r=0.521 with v06-organ (flat on same seeds), ruling out a harness bug. Clean cue-pair cosine exceeds theta_new=0.5 on seeds 1,5 but not dev seeds 101-102.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PHYSICS_LEARNING_CORRECTNESS",
+      "description": "self.archive never referenced in respond() or episode()'s action-selection path, only in write/sleep paths. Cold commit restores T via exact snapshot copy-back. Replay balanced over register addresses per design. smoke_2s.py run from the copy: all 6 checks pass.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ARM_FAIRNESS_AND_LEAKAGE",
+      "description": "Recomputed plastic_bytes_2s(): 16640+30720+33792=81152B, //264=307 entries, matches config exactly, overcounting favors the KV baseline. G1/G2 splits are a fixed disjoint partition; each suite builds a fresh organism, no cross-suite leakage. random-replay is genuinely uniform.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEV_SEED_HYGIENE_AND_PRIOR",
+      "description": "Only seeds 101/102/103 appear anywhere in artifacts/dev/. Code/prereg frozen at commit f8573037, ~9h before the registered run commit, with zero intervening changes to two_system/*.py or *.md; freeze commit is an ancestor of the work-spec's authority_commit.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIOR_ART_COVERAGE",
+      "description": "PRIOR_ART.md correctly cites LM-ARCHIVE-REPLAY's next_obligation and LMHYP-0012/9/10, corrects its own citation errors in place, and its Completeness critique honestly flags unread high-impact sources (MNEME/Flash-archive spec). No contradicting in-tree result found.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM_AND_INTERPRETATION",
+      "description": "GEN_G2_BEATS_DIGITAL passes 5/5 only because kv-equal-bytes/reservoir score below chance while the candidate itself sits at chance on G2 (mean 0.2722 vs 0.25) -- a below-chance-comparison artifact the prereg's own 0.40-floor principle was meant to prevent but wasn't applied to this token.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "NURSERY_V07_TWO_SYSTEM",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260928T142315Z-codex-retention-builder-v1-4-94671b09"
+  },
+  "object_sha256": "93e44fd559c997879ef8c400dac27f1b5e83d97bcdb2976f7777b9de6534eaee",
+  "object_type": "review",
+  "prepublication_commit": "ffb04d50d86e6c7263f9ae4e7d36f82dbb4d8c84",
+  "prepublication_tree": "d43a9bf24c8eb12c69d8638526775f595717190f",
+  "punches": [
+    {
+      "description": "GEN_G2_BEATS_DIGITAL passes 5/5 because kv-equal-bytes (0.0069) and reservoir (0.0333) score below the 0.25 chance level, while the candidate's own G2_heldout (mean 0.2722) is indistinguishable from chance. Must not be cited as G2 generalization evidence.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "punch_id": "P1-GEN_G2_ARTIFACT",
+      "severity": "P1"
+    },
+    {
+      "description": "R2 fails (2/5) vs stated prior P=0.8, the largest prior miss. theta_new=0.5 was frozen on 2 dev seeds with comfortable code-similarity margin; registered seeds 1 and 5 have clean-code A-cue pairs (cosine 0.527, 0.549) already above threshold pre-noise.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "punch_id": "P2-R2_THIN_PRIOR",
+      "severity": "P2"
+    },
+    {
+      "description": "CONSOLIDATION_EFFICACY_G1 pass is relative only: candidate's absolute G1_heldout (0.733) is well below v06-organ (0.946) and no-arbitration (0.900), as PREREG_2S.md's own descriptive expectations predicted. Must not be read as an unqualified G1 win.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "punch_id": "P2-G1_ABSOLUTE_CAVEAT",
+      "severity": "P2"
+    },
+    {
+      "description": "BEATS_EQUAL_STORAGE_G1 fails narrowly: 3 of 5 seeds meet the per-seed margin, one short of the 4/5 bar. Worth stating as a close miss.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "punch_id": "P3-BEATS_STORAGE_CLOSE",
+      "severity": "P3"
+    },
+    {
+      "description": "The archive's 264B/entry charge does not itemize the stored mask/register id separately. Not exploitable (only inflates the candidate's charged footprint, growing the KV baseline's budget), but could be stated more explicitly for future audits.",
+      "evidence_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+      "punch_id": "P3-ARCHIVE_BYTE_ITEMIZATION",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 13734,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4addaff42ff554008e40fcb3684bff3b/NURSERY_V07_REVIEW.md",
+    "sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e369c960e1dd78e8d2d64892e52a0da20d801b702d5f100640c0efa1eeda1637",
+    "role": "software_reviewer",
+    "session_id": "20260928T185030Z-fresh-lm-core-software-referee-aa12f5f8"
+  },
+  "schema_version": 2,
+  "target_sha256": "9ab55bc62e5b6209b68bb03a9ac815e651469a65ae9e1033bcaab144a9b94349",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-4addaff42ff554008e40fcb3684bff3b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "9d0df15c0a1573bac9e109a55d299412c2ce29c32c88abf12c7a0b4b16dc55e2"
+}

@@ -1,0 +1,72 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY_REPRODUCIBILITY",
+   "description": "Hashes/byte-counts of the 4 registered artifacts match candidate object_sha256's content_inventory and HEAD git blobs. analyze_2s.py rerun reproduces analysis.json and the receipt's stdout byte-exact. 8 rerun rows (kv/reservoir seed1 all roles, no-replay/native/2, two-system/frozen/5) field-exact.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VERDICT_ARITHMETIC",
+   "description": "Every token formula in analyze_w1.py/analyze_2s.py read against PREREG_2S.md and GATE_SCOPED_v0.md's canonical thresholds; all match exactly, including the 0.40 floor, 0.15 margin, and >=4/5 seed rule. Per-seed sums for *_seeds fields correct.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "R2_REGRESSION_DIAGNOSIS",
+   "description": "Config identical between pilot2 and registered run except seeds. Per-seed A correlates r=0.966 with no-replay (shares FAST subsystem) but only r=0.521 with v06-organ (flat on same seeds), ruling out a harness bug. Clean cue-pair cosine exceeds theta_new=0.5 on seeds 1,5 but not dev seeds 101-102.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PHYSICS_LEARNING_CORRECTNESS",
+   "description": "self.archive never referenced in respond() or episode()'s action-selection path, only in write/sleep paths. Cold commit restores T via exact snapshot copy-back. Replay balanced over register addresses per design. smoke_2s.py run from the copy: all 6 checks pass.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "ARM_FAIRNESS_AND_LEAKAGE",
+   "description": "Recomputed plastic_bytes_2s(): 16640+30720+33792=81152B, //264=307 entries, matches config exactly, overcounting favors the KV baseline. G1/G2 splits are a fixed disjoint partition; each suite builds a fresh organism, no cross-suite leakage. random-replay is genuinely uniform.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "DEV_SEED_HYGIENE_AND_PRIOR",
+   "description": "Only seeds 101/102/103 appear anywhere in artifacts/dev/. Code/prereg frozen at commit f8573037, ~9h before the registered run commit, with zero intervening changes to two_system/*.py or *.md; freeze commit is an ancestor of the work-spec's authority_commit.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PRIOR_ART_COVERAGE",
+   "description": "PRIOR_ART.md correctly cites LM-ARCHIVE-REPLAY's next_obligation and LMHYP-0012/9/10, corrects its own citation errors in place, and its Completeness critique honestly flags unread high-impact sources (MNEME/Flash-archive spec). No contradicting in-tree result found.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "SCOPE_OVERCLAIM_AND_INTERPRETATION",
+   "description": "GEN_G2_BEATS_DIGITAL passes 5/5 only because kv-equal-bytes/reservoir score below chance while the candidate itself sits at chance on G2 (mean 0.2722 vs 0.25) -- a below-chance-comparison artifact the prereg's own 0.40-floor principle was meant to prevent but wasn't applied to this token.",
+   "outcome": "exploited"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "P1-GEN_G2_ARTIFACT",
+   "severity": "P1",
+   "description": "GEN_G2_BEATS_DIGITAL passes 5/5 because kv-equal-bytes (0.0069) and reservoir (0.0333) score below the 0.25 chance level, while the candidate's own G2_heldout (mean 0.2722) is indistinguishable from chance. Must not be cited as G2 generalization evidence."
+  },
+  {
+   "punch_id": "P2-R2_THIN_PRIOR",
+   "severity": "P2",
+   "description": "R2 fails (2/5) vs stated prior P=0.8, the largest prior miss. theta_new=0.5 was frozen on 2 dev seeds with comfortable code-similarity margin; registered seeds 1 and 5 have clean-code A-cue pairs (cosine 0.527, 0.549) already above threshold pre-noise."
+  },
+  {
+   "punch_id": "P2-G1_ABSOLUTE_CAVEAT",
+   "severity": "P2",
+   "description": "CONSOLIDATION_EFFICACY_G1 pass is relative only: candidate's absolute G1_heldout (0.733) is well below v06-organ (0.946) and no-arbitration (0.900), as PREREG_2S.md's own descriptive expectations predicted. Must not be read as an unqualified G1 win."
+  },
+  {
+   "punch_id": "P3-BEATS_STORAGE_CLOSE",
+   "severity": "P3",
+   "description": "BEATS_EQUAL_STORAGE_G1 fails narrowly: 3 of 5 seeds meet the per-seed margin, one short of the 4/5 bar. Worth stating as a close miss."
+  },
+  {
+   "punch_id": "P3-ARCHIVE_BYTE_ITEMIZATION",
+   "severity": "P3",
+   "description": "The archive's 264B/entry charge does not itemize the stored mask/register id separately. Not exploitable (only inflates the candidate's charged footprint, growing the KV baseline's budget), but could be stated more explicitly for future audits."
+  }
+ ]
+}

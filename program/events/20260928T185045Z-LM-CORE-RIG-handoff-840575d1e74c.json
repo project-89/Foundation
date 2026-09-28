@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-28T18:50:45.863247Z",
+  "branch": "claude/review-v07",
+  "commit": "25f5cc58734d34ed0473883744288d57bdf62320",
+  "content_sha256": "840575d1e74c7425d632cdcfbfb4caefe2c921bb6dc762b86de52c635bbaa437",
+  "id": "20260928T185045Z-LM-CORE-RIG-handoff-840575d1e74c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 9ab55bc6."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260928T185030Z-fresh-lm-core-software-referee-aa12f5f8",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 9ab55bc6 (NURSERY_V07_TWO_SYSTEM, LMHYP-0012 test, rung 0). analysis.json and receipt stdout reproduce byte-exact; 8 rerun rows field-exact; every token recomputed; R2 drop diagnosed as genuine seed-dependence of theta_new tuned on 2 dev seeds, not a defect; archive never read at action time; equal-bytes budget verified; dev-seed hygiene and freeze-before-run confirmed. P1: GEN_G2_BEATS_DIGITAL is a below-chance-baseline artifact. P2: thin 2-seed tuning; consolidation win is relative only.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-4addaff42ff554008e40fcb3684bff3b"
+    ]
+  },
+  "schema_version": 1
+}

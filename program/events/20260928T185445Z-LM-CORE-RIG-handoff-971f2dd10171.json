@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-28T18:54:45.482042Z",
+  "branch": "claude/review-v07",
+  "commit": "829b8022110870e02c744687ec8a0408fb4b79dc",
+  "content_sha256": "971f2dd10171ecc3788751974f623859d700a75b1ec1312201647d87141bd6f1",
+  "id": "20260928T185445Z-LM-CORE-RIG-handoff-971f2dd10171",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate into main; next organism should fix fast-system addressing robustness (theta_new tuned on 2 dev seeds)."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260928T185430Z-fresh-lm-core-evidence-adjudicator-1d0ad2cd",
+    "status": "complete",
+    "summary": "Published independent Decision for NURSERY_V07_TWO_SYSTEM: complete, grant only at the rung-0 ceiling. Relative G1 consolidation benefit over no-replay/random-replay (5/5); no G2; BEATS_EQUAL_STORAGE_G1 3/5 fails; all Gate rungs fail at the all-seeds bar; candidate G1 below v06-organ and no-arbitration. P1: GEN_G2_BEATS_DIGITAL is a below-chance-baseline artifact and may not be cited as generalization. LMHYP-0012/0009/0010 remain open.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-4addaff42ff554008e40fcb3684bff3b"
+    ]
+  },
+  "schema_version": 1
+}
