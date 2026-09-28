@@ -243,7 +243,7 @@ three different forms, with three different statuses.
       C(b) − C(a) = ∫D − ∫∂ₜE. Capital can exceed its undriven relaxation only through drive power, which is the
       step from the relaxation law toward the growth thesis.
     - **Stuart–Landau units.** For Landau-potential units with real symmetric couplings, the amplitude-weighted bulk
-      CLR, driven by amplitudeWeightedCoherence, keeps the undriven capital non-decreasing.
+      CLR, driven by amplitudeWeightedCoherence (the canon observable Re(conj w_s · w_d), not Capital.lean's amplitude-weighted PAS I_φ), keeps the undriven capital non-decreasing.
     - Not covered: Hermitian complex couplings, rotation, and boundedness. A quartic-only potential runs away
       numerically, so confinement is required.
   - It is a RELAXATION law. $\mathcal C=-G$ is bounded, and its rise is dissipation to the bath, so the
