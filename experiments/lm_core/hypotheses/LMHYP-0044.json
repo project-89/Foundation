@@ -1,0 +1,30 @@
+{
+ "$schema": "../hypothesis.schema.json",
+ "schema_version": 1,
+ "hypothesis_id": "LMHYP-0044",
+ "definition_sha256": "5747ef5b748f7b133a73424662f7280a1ff5b6b3c7b592c068db48ef22536370",
+ "domain_id": "formal_foundations",
+ "subdomain_id": "dynamical_systems",
+ "title": "Joint Kuramoto and bulk-CLR dynamics ascend a free coherence capital",
+ "statement": "On any finite bond graph with phase-only units (a = 1), identical natural frequencies and deterministic flow, the spine's phase law A_phi (Kuramoto) together with the bulk channel of the plastic-coupling law A_K is the gradient flow of the single functional G = -sum_e k_e cos(dphi_e) + sum_e U(k_e), U'(k) = 2k/(r R0(k)), in the state-dependent metric dphi^2 + sum_e dk_e^2/(eta R0(k_e)); consequently, along any trajectory whose couplings stay positive, the free coherence capital sum_e k_e cos(dphi_e) - sum_e U(k_e) has derivative sum_i (dH/dphi_i)^2 + eta sum_e R0(k_e)(U'(k_e) - cos dphi_e)^2 >= 0, with the alignment moving with the phases and no timescale separation.",
+ "kind": "formal",
+ "state": "open",
+ "state_authority": "reviewed_synthesis_only",
+ "claim_ceiling": {
+  "max_rung": 0,
+  "statement": "Finite deterministic theorem only. It does not show that the canon composite C = I_phi * rho (global PAS times N_active*Kbar*B_fb*(1+beta*NPD)) is monotone, and it does not cover the Fiedler/structural channel, amplitudes, heterogeneous frequencies, Langevin noise, positivity invariance of the couplings, or convergence to joint equilibria. No empirical, capability, or rung credit."
+ },
+ "strongest_falsifier": "The Lean module fails to build, rests on an axiom outside the blessed three or on sorry, or any registered hostile mutation (flipped mobility sign, Euclidean mobility without R0, flipped dissipation sign) elaborates; or the mobility form fails to reproduce the spine's exact A_K drift eta[R0(k) cos(dphi) - 2k/r] for k > 0.",
+ "synthesis_note": "Proposed 2026-09-28 to close the circular spine Theorem L (canon LT-01 Thm 7.1 item (1) = assumption A10.2, verified at source) in a precise joint form. Source Foundation/Rung0_Substrate/JointCoherenceAscent.lean; numerical checks and the design-stage prior-art sweep under experiments/lm_core/theory/joint_ascent/. Successor to the joint potential deferred by STUART_LANDAU_CLR_SEAM_PREREG_V1 (LMHYP-0016); cross-link LMHYP-0020. The ascending free capital is a relaxation Lyapunov function (bounded; consistent with CoherenceCapitalThermodynamics), not sustained growth. Open until a registered formal Work, independent review and Decision.",
+ "parent_hypothesis_ids": [],
+ "competing_hypothesis_ids": [],
+ "links": {
+  "work_ids": [],
+  "claim_ids": [],
+  "lean_declarations": [],
+  "architecture_ids": [
+   "LEARNING"
+  ],
+  "evidence": []
+ }
+}

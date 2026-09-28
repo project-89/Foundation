@@ -201,9 +201,33 @@ disconnected system has $C=0$; a richly connected but incoherent one has $C=0$.
 descent, noise bound), $\dfrac{dC}{dt} \geq 0$, and legal trajectories converge to
 **phase-locked modes (PLMs)** — the attractors.
 
-*Status:* **PROVEN** (2024 Thm 4.1/4.2; the real content is the LaSalle attractor argument
-and the conditions under which energy descent actually holds given that A_a can pump energy).
-This is the one law, and it is the one thing that was rigorous from day one.
+*Status (corrected 2026-09-28; the earlier line here read "PROVEN (2024 Thm 4.1/4.2)"):* the law has
+three different forms, with three different statuses.
+- **Energy form: PROVEN.** The Kuramoto flow descends $H$ and converges to PLMs unconditionally
+  (`Kuramoto.lean`, `LaSalle.lean` built in-tree, `KuramotoFlowGlobal.lean`).
+- **Canon capital form, $dC/dt\ge0$ for $C=I_\varphi\rho$: NOT PROVEN.** The 2024/canon proof is circular:
+  hypothesis A10.2 assumes the ascent (`Ascent.lean`, `Capital.lean`). Positivity of capital does not force a
+  nonnegative derivative (`positive_capital_does_not_force_nonnegative_derivative`).
+- **Joint free-capital form: PROVEN in Lean (kernel-checked, blessed axioms only; formal Work for LMHYP-0044
+  under independent review).** Under A_φ (identical frequencies, $a\equiv1$) together with the bulk channel of
+  A_K, the joint deterministic flow is ONE gradient flow: of
+  $G=-\sum_e K_e\cos\Delta\varphi_e+\sum_e U(K_e)$, $U'(K)=2K/(rR_0(K))$, in the metric
+  $d\varphi^2+\sum_e dK_e^2/(\eta R_0(K_e))$. Hence the free coherence capital
+  $\mathcal C=\sum_e K_e\cos\Delta\varphi_e-\sum_e U(K_e)$ never decreases along trajectories with
+  positive couplings: $d\mathcal C/dt=\|\partial H/\partial\varphi\|^2+\eta\sum_e R_0(K_e)(U'(K_e)-\cos\Delta\varphi_e)^2\ge0$.
+  - $\sum_e K_e\cos\Delta\varphi_e=S\cdot\bar A$ is total coupling times coupling-weighted alignment, so
+    $\mathcal C$ is alignment × richness, net of a convex maintenance cost.
+  - The alignment moves with the phases; no timescale separation is assumed.
+  - Source: `JointCoherenceAscent.lean` (`joint_coherence_ascent`, `joint_dissipation`,
+    `clrDrift_eq_mobility_form`).
+  - Not covered: the canon composite $I_\varphi\rho$, the Fiedler/structural channel, amplitudes,
+    heterogeneous frequencies, Langevin noise, positivity invariance, and convergence to joint equilibria.
+  - It is a RELAXATION law. $\mathcal C=-G$ is bounded, and its rise is dissipation to the bath, so the
+    substrate settles into coherent structure. It is not sustained growth, which still needs a resource
+    (consistent with the generalized second law in `CoherenceCapitalThermodynamics.lean`).
+
+The energy form was rigorous from day one. The capital form was not; it holds now only in the joint
+free-capital form above.
 
 > **This is the whole arrow:** coherence increases; disorder self-destructs; structure is
 > what survives the ascent.
@@ -350,9 +374,11 @@ crystallized. That is not a weakness to hide — it is the precise location of t
 
 | Layer | Statement | Status |
 |---|---|---|
-| **The law** | $dC/dt\geq 0$, convergence to PLMs (L) | **PROVEN** |
+| **The law** | Energy descent + PLM convergence (L, energy form) | **PROVEN** |
+| **The law** | Free-capital ascent under A_φ + bulk A_K (joint, `JointCoherenceAscent.lean`) | **PROVEN (Lean; LMHYP-0044 under review; scope in §4)** |
+| **The law** | $dC/dt\geq 0$ for the canon composite $C=I_\varphi\rho$ | **OPEN** — the 2024 proof is circular (A10.2) |
 | **Substrate** | A_H, A_φ, A_a, A_bound | **AXIOMS** (honest modeling choices) |
-| **Plasticity** | A_K (the CLR) | **AXIOM** — *plausibly derivable as $\nabla_K C$ (open)* |
+| **Plasticity** | A_K (the CLR) | **AXIOM**; the bulk channel is now **DERIVED** as the natural gradient (mobility $\eta R_0$) of the joint free-capital functional (`clrDrift_eq_mobility_form`); the Fiedler channel and a gradient of the canon composite remain **open** |
 | **Generator** | G (self-interference → multiplicity) | **AXIOM** |
 | **Rung sectors** | EM (1), Dirac/α (2), strong (3), gravity (4) | **EMPIRICALLY SUPPORTED / partially derived** (200 LT) |
 | **Keystone** | S (structure = attractor of the ascent) | **OPEN — the whole game** |
