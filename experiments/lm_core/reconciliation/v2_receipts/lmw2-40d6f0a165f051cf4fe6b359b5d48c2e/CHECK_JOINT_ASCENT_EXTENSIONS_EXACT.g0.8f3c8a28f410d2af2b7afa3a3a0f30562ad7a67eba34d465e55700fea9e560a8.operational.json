@@ -1,0 +1,50 @@
+{
+  "actual_environment": {
+    "sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+    "variables": {
+      "ELAN_HOME": "$ELAN_HOME",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "$ELAN_HOME/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/formalization/joint_ascent_extensions/formal_check.py",
+    "--out",
+    "experiments/lm_core/formalization/joint_ascent_extensions/artifacts/registered/formal_check.json"
+  ],
+  "authority_commit": "84341f1f93f63cf6a046864e1d03afd0d3543985",
+  "authority_tree": "4ee982c30e4e0575628b7dd96dbff5f3f88442a1",
+  "command_id": "CHECK_JOINT_ASCENT_EXTENSIONS_EXACT",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "a5f3c22338b8bb18f24e2f1108da4614829fa599677f6a26e40e0c978c9b9595",
+    "role": "producer",
+    "session_id": "20260928T141650Z-codex-retention-builder-v1-4-56397da0"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 336,
+    "sha256": "ea2e42fbcdaeb1d19e4247aa3c3af3b356d6f2e92b821381ff8d8994c16b8080"
+  },
+  "work_id": "lmw2-40d6f0a165f051cf4fe6b359b5d48c2e",
+  "work_spec_sha256": "8f3c8a28f410d2af2b7afa3a3a0f30562ad7a67eba34d465e55700fea9e560a8"
+}

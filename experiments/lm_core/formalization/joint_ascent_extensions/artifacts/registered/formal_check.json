@@ -1,0 +1,507 @@
+{
+ "axioms": {
+  "all_blessed": true,
+  "bases": {
+   "JointCoherenceAscentExtensions.R0_pos_lt_self": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.bondWeights_edge_perturb": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.bondWeights_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.bondWeights_symm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.clm_apply_eq_sum_partials": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.clrDrift_ge_neg_mul": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.clr_coupling_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.clr_supersolution_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.fiedler_coherence_ascent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.fiedler_partial_eq_gap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.joint_coherence_ascent_on_interval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.joint_descent_structural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.joint_dissipation_structural": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.joint_energy_rate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.lower_bound_of_linear_barrier": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.pos_of_linear_barrier": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.structuralDrift_eq_mobility_form": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.structural_coherence_ascent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.structural_coherence_ascent_on_interval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceAscentExtensions.structural_coupling_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.R0_pos_of_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.barbalat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.bond_capital_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.capital_hasDerivAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.clrCostSlope_ge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.clrCostSlope_le_on_unit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.clrCost_ge_of_le_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.clrCost_ge_of_one_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.clrCost_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.coupling_pos_of_initial": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.dissipation_intervalIntegrable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.dissipation_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.freeCapital_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.joint_capital_monotoneOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.joint_capital_tendsto": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.joint_coherence_convergence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.joint_dissipation_frequently_small": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.joint_dissipation_integral_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.joint_dissipation_integral_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.joint_dissipation_tendsto_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergence.tendsto_of_monotoneOn_Ici": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.abs_clrDrift_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.abs_indicator_diff_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.abs_phaseGrad_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.abs_sub_le_of_deriv_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.bondTerm_continuousOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.bondTerm_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.clrDrift_nonpos_of_ge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.coupling_le_of_initial": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.dissF_continuousOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.dissipation_eq_dissF": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.dissipation_uniformContinuousOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.isCompact_box": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.joint_dissipation_tendsto_zero_unconditional": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.ratioExt_continuousOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "JointCoherenceConvergenceUC.tendsto_ratio_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "ThermalJointCoherenceAscent.boltzmannRates_realize": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "ThermalJointCoherenceAscent.phase_capital_velocity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "ThermalJointCoherenceAscent.thermalCapital_eq_equilibrium_sub_negentropy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "ThermalJointCoherenceAscent.thermalCapital_le_equilibrium": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "ThermalJointCoherenceAscent.thermal_joint_ascent_hebbian": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "ThermalJointCoherenceAscent.thermal_joint_coherence_ascent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "ThermalJointCoherenceAscent.thermal_joint_dissipation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "returncode": 0,
+  "theorem_count": 63
+ },
+ "build": {
+  "log_tail": "\u26a0 [8501/8534] Replayed Foundation.Rung0_Substrate.Kuramoto\nwarning: Foundation/Rung0_Substrate/Kuramoto.lean:43:10: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead\nwarning: Foundation/Rung0_Substrate/Kuramoto.lean:43:46: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead\nBuild completed successfully (8534 jobs).\n",
+  "returncode": 0,
+  "seconds": 4.4
+ },
+ "hostile_mutations": {
+  "C1_capital_bound_without_quarter_r": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-40d6f0a165f051cf4fe6b359b5d48c2e/20260928T141544Z-b5d48c2e-check-joint-ascent-exten-f2b4917d/tmp/tmp48w_vxie/C1_capital_bound_without_qua",
+   "module": "JointCoherenceConvergence",
+   "returncode": 1,
+   "seconds": 16.0
+  },
+  "E1_positivity_without_decay": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-40d6f0a165f051cf4fe6b359b5d48c2e/20260928T141544Z-b5d48c2e-check-joint-ascent-exten-f2b4917d/tmp/tmp48w_vxie/E1_positivity_without_decay.",
+   "module": "JointCoherenceAscentExtensions",
+   "returncode": 1,
+   "seconds": 19.9
+  },
+  "E2_structural_wrong_sign": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-40d6f0a165f051cf4fe6b359b5d48c2e/20260928T141544Z-b5d48c2e-check-joint-ascent-exten-f2b4917d/tmp/tmp48w_vxie/E2_structural_wrong_sign.lea",
+   "module": "JointCoherenceAscentExtensions",
+   "returncode": 1,
+   "seconds": 15.7
+  },
+  "T1_thermal_negative_sigma": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-40d6f0a165f051cf4fe6b359b5d48c2e/20260928T141544Z-b5d48c2e-check-joint-ascent-exten-f2b4917d/tmp/tmp48w_vxie/T1_thermal_negative_sigma.le",
+   "module": "ThermalJointCoherenceAscent",
+   "returncode": 1,
+   "seconds": 14.3
+  },
+  "T2_bridge_plus_negentropy": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-40d6f0a165f051cf4fe6b359b5d48c2e/20260928T141544Z-b5d48c2e-check-joint-ascent-exten-f2b4917d/tmp/tmp48w_vxie/T2_bridge_plus_negentropy.le",
+   "module": "ThermalJointCoherenceAscent",
+   "returncode": 1,
+   "seconds": 14.2
+  },
+  "U1_coupling_bound_min": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-40d6f0a165f051cf4fe6b359b5d48c2e/20260928T141544Z-b5d48c2e-check-joint-ascent-exten-f2b4917d/tmp/tmp48w_vxie/U1_coupling_bound_min.lean:9",
+   "module": "JointCoherenceConvergenceUC",
+   "returncode": 1,
+   "seconds": 18.4
+  },
+  "U2_ratio_limit_one": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-40d6f0a165f051cf4fe6b359b5d48c2e/20260928T141544Z-b5d48c2e-check-joint-ascent-exten-f2b4917d/tmp/tmp48w_vxie/U2_ratio_limit_one.lean:161:",
+   "module": "JointCoherenceConvergenceUC",
+   "returncode": 1,
+   "seconds": 34.4
+  }
+ },
+ "modules": {
+  "JointCoherenceAscentExtensions": {
+   "bytes": 36123,
+   "declarations": [
+    "R0_pos_lt_self",
+    "clrDrift_ge_neg_mul",
+    "pos_of_linear_barrier",
+    "lower_bound_of_linear_barrier",
+    "clr_supersolution_pos",
+    "clr_coupling_pos",
+    "joint_coherence_ascent_on_interval",
+    "joint_energy_rate",
+    "clm_apply_eq_sum_partials",
+    "joint_dissipation_structural",
+    "joint_descent_structural",
+    "structuralDrift",
+    "structuralDrift_eq_mobility_form",
+    "structuralCapital",
+    "structural_coherence_ascent",
+    "structural_coupling_pos",
+    "structural_coherence_ascent_on_interval",
+    "bondWeights",
+    "bondWeights_symm",
+    "bondWeights_nonneg",
+    "bondWeights_edge_perturb",
+    "fiedler_partial_eq_gap",
+    "fiedler_coherence_ascent",
+    "node_clr_coupling_pos",
+    "node_joint_coherence_ascent_on_interval",
+    "node_joint_dissipation_structural",
+    "node_structural_coherence_ascent",
+    "node_fiedler_coherence_ascent"
+   ],
+   "source": "Foundation/Rung0_Substrate/JointCoherenceAscentExtensions.lean",
+   "source_sha256": "b2402846f8eab6762ee4e8fb6c43075cf09531a5afdd88e25ad3bf5824b104a5"
+  },
+  "JointCoherenceConvergence": {
+   "bytes": 30588,
+   "declarations": [
+    "R0_pos_of_pos",
+    "clrCostSlope_ge",
+    "clrCostSlope_le_on_unit",
+    "clrCost_one",
+    "clrCost_ge_of_one_le",
+    "clrCost_ge_of_le_one",
+    "capBound",
+    "bond_capital_le",
+    "freeCapital_le",
+    "dissipation",
+    "dissipation_nonneg",
+    "capital_hasDerivAt",
+    "joint_capital_monotoneOn",
+    "tendsto_of_monotoneOn_Ici",
+    "joint_capital_tendsto",
+    "dissipation_intervalIntegrable",
+    "joint_dissipation_integral_eq",
+    "joint_dissipation_integral_le",
+    "joint_dissipation_frequently_small",
+    "barbalat",
+    "joint_dissipation_tendsto_zero",
+    "coupling_pos_of_initial",
+    "joint_coherence_convergence",
+    "node_freeCapital_le",
+    "node_joint_capital_tendsto",
+    "node_joint_dissipation_integral_le",
+    "node_joint_dissipation_frequently_small",
+    "node_joint_coherence_convergence",
+    "node_barbalat",
+    "node_joint_dissipation_tendsto_zero"
+   ],
+   "source": "Foundation/Rung0_Substrate/JointCoherenceConvergence.lean",
+   "source_sha256": "201ec3b8e21614de7256a8dad3e612915584561954204b027a5ae5d6e28f7de5"
+  },
+  "JointCoherenceConvergenceUC": {
+   "bytes": 19709,
+   "declarations": [
+    "clrDrift_nonpos_of_ge",
+    "coupling_le_of_initial",
+    "abs_indicator_diff_le",
+    "abs_phaseGrad_le",
+    "abs_sub_le_of_deriv_bound",
+    "abs_clrDrift_le",
+    "ratioExt",
+    "tendsto_ratio_zero",
+    "ratioExt_continuousOn",
+    "bondTerm",
+    "bondTerm_eq",
+    "bondTerm_continuousOn",
+    "state",
+    "dissF",
+    "box",
+    "isCompact_box",
+    "dissipation_eq_dissF",
+    "dissF_continuousOn",
+    "dissipation_uniformContinuousOn",
+    "joint_dissipation_tendsto_zero_unconditional",
+    "node_coupling_le_of_initial",
+    "node_joint_dissipation_tendsto_zero_unconditional"
+   ],
+   "source": "Foundation/Rung0_Substrate/JointCoherenceConvergenceUC.lean",
+   "source_sha256": "03ab5bb2d219124aa4186305a5a08f57d67e402cd6ff34d8be882aab82ece46e"
+  },
+  "ThermalJointCoherenceAscent": {
+   "bytes": 21398,
+   "declarations": [
+    "alignment",
+    "gibbs",
+    "partition",
+    "meanAlign",
+    "thermalCapital",
+    "phase_capital_velocity",
+    "thermal_joint_dissipation",
+    "thermal_joint_coherence_ascent",
+    "thermal_joint_ascent_hebbian",
+    "thermalCapital_eq_equilibrium_sub_negentropy",
+    "thermalCapital_le_equilibrium",
+    "boltzmannRates_realize",
+    "node_thermal_joint_dissipation",
+    "node_thermal_joint_coherence_ascent",
+    "node_thermal_joint_ascent_hebbian",
+    "node_thermalCapital_equilibrium_bridge"
+   ],
+   "source": "Foundation/Rung0_Substrate/ThermalJointCoherenceAscent.lean",
+   "source_sha256": "44f2717a23d747b3c9387dfeecdf1c3a4d90d975ce15db4134cb044b16712e40"
+  }
+ },
+ "verdict": "FORMAL_CHECK_PASS"
+}

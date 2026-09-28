@@ -1,0 +1,57 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY",
+   "description": "Four source shas/bytes on disk == manifest claim == formal_check.json; candidate/receipt hashes bind; assess the 4.4s cached build.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "AXIOM_AND_ESCAPE_AUDIT",
+   "description": "Own #print axioms over >=12 theorems (17 run) across all four files incl. every named headline; grep all four files for proof escapes.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "MUTATION_GENUINENESS",
+   "description": "Re-elaborate all 7 registered mutations with full untruncated errors, argue each mathematically false; build one additional false mutation of my own.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "STATEMENT_FIDELITY",
+   "description": "Thermal master-eq/DetailedBalance/Gibbs/meanAlign/thermalCapital; positivity/structural drifts and matched mobility; Fiedler premises exact; convergence hypotheses/conclusion exact.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VACUITY_AND_NUMERICS",
+   "description": "Hypotheses jointly satisfiable (boltzmannRates_realize nonvacuous); ran in-tree check_thermal_joint.py and an independent check with a different graph/grid/rate construction.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PRIOR_ART_COVERAGE",
+   "description": "PRIOR_ART_EXTENSIONS.md's 8 headings honestly cover LT-67, stochastic-thermo balance, canon-21 Borkar/LaSalle, OSCILLATORY_SYSTEM_REALIZATION, Fiedler counterexample + EXP-LT-218, r<8.2023; grepped for missed in-tree duplicates.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "SCOPE_OVERCLAIM",
+   "description": "Manifest, LMHYP-0045, four Lean headers, and ledger sec 4/8 wording compared against what is actually proven; no torus/Langevin/single-equilibrium/unconditional-Fiedler/survival/growth/capability overclaim.",
+   "outcome": "resisted"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "P3-01",
+   "severity": "P3",
+   "description": "formal_check.json hostile_mutations[*].first_error is truncated to a 300-char raw temp path with no diagnostic text, useless for verifying genuineness from the artifact alone."
+  },
+  {
+   "punch_id": "P3-02",
+   "severity": "P3",
+   "description": "Registered build.seconds=4.4s reflects locally up-to-date oleans, not fresh elaboration; correct lake behavior but should be documented as not being fresh-build evidence."
+  },
+  {
+   "punch_id": "P3-03",
+   "severity": "P3",
+   "description": "docs/COHERENCE_FIRST_FOUNDATION.md sec 8 ledger row still says 'LMHYP-0045 formal Work pending'; needs a one-line update once this review/Decision closes."
+  }
+ ]
+}

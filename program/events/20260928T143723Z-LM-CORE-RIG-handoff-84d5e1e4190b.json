@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-28T14:37:23.372158Z",
+  "branch": "claude/review-joint-ext",
+  "commit": "7f16bbdca94a4c8d9f81463db35b14ce0baef8ad",
+  "content_sha256": "84d5e1e4190bd1465812cb1e748c47e832812ca23505dc9d67615c4869bdb225",
+  "id": "20260928T143723Z-LM-CORE-RIG-handoff-84d5e1e4190b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate bc2e094e."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260928T143657Z-fresh-lm-core-software-referee-94997655",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate bc2e094e (LMFORMAL_JOINT_ASCENT_EXTENSIONS_V1, LMHYP-0045 formalize, max_rung 0). Custody binds for all four sources; own axiom probe over 17 theorems incl. every headline reproduces the blessed three; all 7 mutations re-elaborated with full errors and argued false, plus one referee mutation failing; statement fidelity checked; in-tree and independent thermal numerics agree; prior art honest; no overclaim. Three P3 documentation punches.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-40d6f0a165f051cf4fe6b359b5d48c2e"
+    ]
+  },
+  "schema_version": 1
+}
