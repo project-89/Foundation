@@ -31,7 +31,7 @@ HONEST SCOPE (do not round up).
   it: they learn couplings by EP contrast with reward. The theorems cover the organisms' STATE physics (Landau
   potential, symmetric bilinear coupling, moving clamp/nudge) and a CLR-type coupling law, not their actual learning rule.
 - Instantiated: real symmetric couplings, no rotation (`ω = c = 0`) — exactly the case with a scalar potential
-  (`StuartLandauNoPotential.lean`: asymmetric coupling and rotation/nonisochrony admit none). Hermitian (complex)
+  (`StuartLandauNoPotential.lean`: asymmetric coupling and rotation/nonisochrony have none). Hermitian (complex)
   couplings, module inhibition `H_inh`, the triadic organ and the canon diffusive coupling are all smooth energy terms, so
   the abstract (1) covers them, but no instance is spelled out here. Langevin noise is not covered (see
   `ThermalJointCoherenceAscent.lean` for the phase-grid noise version).
