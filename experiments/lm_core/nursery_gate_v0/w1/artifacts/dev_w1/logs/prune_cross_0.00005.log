@@ -1,0 +1,11 @@
+G2 cross lam 5e-05 eta 0.002 160 train 0.721 heldout 0.014 |T| match 0.0366 other 0.0029 47
+G2 cross lam 5e-05 eta 0.002 320 train 0.779 heldout 0.021 |T| match 0.0513 other 0.0028 91
+G2 cross lam 5e-05 eta 0.002 480 train 0.779 heldout 0.014 |T| match 0.0642 other 0.0028 136
+G2 cross lam 5e-05 eta 0.002 640 train 0.825 heldout 0.021 |T| match 0.0737 other 0.0028 181
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/89541405-bcd3-4b07-922d-bb4d6b4daa5d/scratchpad/w1_triad_iso.py", line 39, in <module>
+    np.save(sys.argv[6] if len(sys.argv)>6 else '/dev/null', org.T)
+  File "/Users/parzival/.pyenv/versions/3.11.2/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py", line 580, in save
+    file_ctx = open(file, "wb")
+               ^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/dev/null.npy'
