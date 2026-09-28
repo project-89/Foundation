@@ -1,0 +1,59 @@
+{
+ "schema_version": 2,
+ "experiment_type": "formal",
+ "display_id": "LMFORMAL_JOINT_COHERENCE_ASCENT_V1",
+ "question_key": "FORMAL:LMHYP-0044:JOINT_COHERENCE_ASCENT:V1",
+ "question": "Does Foundation/Rung0_Substrate/JointCoherenceAscent.lean, at its registered bytes and under the pinned Lean toolchain, build and prove (1) the joint dissipation identity for the Kuramoto phase flow together with a mobility-weighted coupling gradient of G = -sum_e k_e cos(dphi_e) + sum_e U(k_e) (living alignment, no timescale separation), (2) that the spine's bulk A_K drift eta[R0(k) cos(dphi) - 2k/r] equals -eta R0(k)(U'(k) - cos dphi) with U'(k) = 2k/(r R0(k)) for k > 0, with U constructed by the fundamental theorem of calculus, and (3) that the free coherence capital sum_e k_e cos(dphi_e) - sum_e U(k_e) has nonnegative derivative along any trajectory with positive couplings and eta >= 0; with every theorem's axiom basis within the blessed three and three registered hostile mutations (flipped mobility sign, Euclidean mobility without R0, flipped dissipation sign) failing to elaborate?",
+ "claim": {
+  "claim_id": "lmhyp-0044-joint-coherence-ascent-v1",
+  "max_rung": 0,
+  "statement": "At exact source SHA-256 afaee1c8e005a58fb3b149a93d6dcba54fd7899e4e0bf6de12c7a51bef8df246 and 16533 bytes under the pinned Lean toolchain, the module proves the joint dissipation identity, the mobility form of the bulk A_K drift, and non-decreasing free coherence capital for the deterministic, phase-only, identical-frequency Kuramoto flow together with the bulk CLR on positive couplings. This grants no claim about the canon composite C = I_phi * rho, the Fiedler/structural channel, amplitudes, heterogeneous frequencies, Langevin noise, positivity invariance, convergence, sustained growth, empirical validation, or capability credit; positive couplings are a hypothesis."
+ },
+ "hypothesis_links": [
+  {
+   "hypothesis_id": "LMHYP-0044",
+   "hypothesis_definition_sha256": "5747ef5b748f7b133a73424662f7280a1ff5b6b3c7b592c068db48ef22536370",
+   "relation": "formalize",
+   "role": "primary"
+  }
+ ],
+ "command": {
+  "command_id": "CHECK_JOINT_COHERENCE_ASCENT_EXACT",
+  "cwd": ".",
+  "argv": [
+   "experiments/lm_core/run_exact_python.sh",
+   "experiments/lm_core/formalization/joint_coherence_ascent/formal_check.py",
+   "--out",
+   "experiments/lm_core/formalization/joint_coherence_ascent/artifacts/registered/formal_check.json"
+  ]
+ },
+ "read_paths": [
+  "Foundation/Meta.lean",
+  "Foundation/Rung0_Substrate/Bessel.lean",
+  "Foundation/Rung0_Substrate/BesselDeriv.lean",
+  "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+  "Foundation/Rung0_Substrate/CLR.lean",
+  "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+  "ci/lean_cache.py",
+  "docs/COHERENCE_FIRST_FOUNDATION.md",
+  "experiments/lm_core/formalization/joint_coherence_ascent/formal_check.py",
+  "experiments/lm_core/hypotheses/LMHYP-0044.json",
+  "experiments/lm_core/run_exact_python.sh",
+  "experiments/lm_core/theory/joint_ascent",
+  "lake-manifest.json",
+  "lakefile.toml",
+  "lean-toolchain",
+  "program/packets/LM-CORE-RIG.json"
+ ],
+ "write_paths": [
+  "experiments/lm_core/formalization/joint_coherence_ascent/artifacts/registered"
+ ],
+ "dependencies": [],
+ "protocol_evidence_id": null,
+ "scheduling": {
+  "concurrency_group": "formal-joint-coherence-ascent",
+  "conflicts_with": [],
+  "priority": "P1",
+  "resource_class": "formalization"
+ }
+}
