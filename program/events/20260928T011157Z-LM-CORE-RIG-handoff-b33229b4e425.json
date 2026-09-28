@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-28T01:11:57.746547Z",
+  "branch": "claude/review-qc1",
+  "commit": "58603e67aec2e9c22b883e0636f3afe118a562aa",
+  "content_sha256": "b33229b4e4256535c0f6a2a4d007d0c776941cb1b0bd9f95abb01964229839ca",
+  "id": "20260928T011157Z-LM-CORE-RIG-handoff-b33229b4e425",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate into main; address B_fb bipartite blindness before reusing QC-1; continue W1."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260928T011141Z-fresh-lm-core-evidence-adjudicator-3f50221f",
+    "status": "complete",
+    "summary": "Published independent toy Decision for NURSERY_THESIS_QC1_CAPITAL_REPLAY: complete; credit granted only at the claim ceiling (instrument evidence, max_rung 0). Token QC1_PARTIAL: v0.3 quotient capital tracks learning (T1 6/6, rho 0.70) where canonical capital does not; v0.5 is a verified B_fb bipartite blind spot. LMHYP-0031 unchanged.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef: stage complete"
+    ]
+  },
+  "schema_version": 1
+}

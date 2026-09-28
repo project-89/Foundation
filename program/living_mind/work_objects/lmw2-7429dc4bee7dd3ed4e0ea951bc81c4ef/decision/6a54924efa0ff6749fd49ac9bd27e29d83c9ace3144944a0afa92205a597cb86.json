@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "98ca1ad545c8f71318200775a57514460c7a53e9345f9a0f109b09929cbdcdae",
+    "b9c5377c8113724c643662de8f6b8d2a3ab964709e57da54df2283bc0ad0f93a",
+    "d40abaae0537562efd61b8cee52cb56b7cec8352d999989afe8169ce724ec452"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-thesis-qc1-capital-replay",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef",
+          "experiments/lm_core/research_manifests/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/thesis_capital/artifacts/qc1_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef"
+        ]
+      },
+      "statement": "Grant at claim ceiling only (instrument evidence, max_rung 0): Q_C co-moved with learning in the v0.3 replay (T1 6/6 units, T2 rho=0.70), carried by coupling-structure factors (Q_rho/Q_K_bar/Q_B_fb/rank), not NPD (0) or alignment (negative); canonical full-graph C did not (T1 2/6, rho=-0.05). v0.5 replay is an exact B_fb=0 instrument blind spot (bipartite quotient), uninformative either way. No rung, capability, growth, substrate, causal, or physical-law credit; no update to LMHYP-0031s capacity statement; no support for the capital-growth thesis beyond this v0.3 co-movement."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "601213808a424b5ba4d42886218fcf3c70c92b1c38c448f929bac5caadc6f785",
+    "role": "decision_maker",
+    "session_id": "20260928T011141Z-fresh-lm-core-evidence-adjudicator-3f50221f"
+  },
+  "display_id": "NURSERY_THESIS_QC1_CAPITAL_REPLAY",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260927T234857Z-codex-retention-sensitivity-v12-author-620936b6",
+      "20260927T235225Z-codex-retention-builder-v1-4-05d7fe32",
+      "20260928T010521Z-fresh-lm-core-software-referee-2385d1a6"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "5e0c7594390aaa7d69ef580b25dd216d32c03e22",
+  "integration_tree": "674d8104b4090d8206b2170b7e153e52f45cbc24",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef",
+      "experiments/lm_core/research_manifests/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/thesis_capital/artifacts/qc1_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef"
+    ]
+  },
+  "object_sha256": "6a54924efa0ff6749fd49ac9bd27e29d83c9ace3144944a0afa92205a597cb86",
+  "object_type": "decision",
+  "prepublication_commit": "26648fba38dbabd8dcce45fa200bf6cd1200026c",
+  "prepublication_tree": "b6da91cf2e753c12df3f5c6a53203c68e2c4a059",
+  "report": {
+    "bytes": 14575,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef/NURSERY_QC1_TOY_DECISION.md",
+    "sha256": "601213808a424b5ba4d42886218fcf3c70c92b1c38c448f929bac5caadc6f785"
+  },
+  "review_sha256s": [
+    "98ca1ad545c8f71318200775a57514460c7a53e9345f9a0f109b09929cbdcdae"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d40abaae0537562efd61b8cee52cb56b7cec8352d999989afe8169ce724ec452"
+}

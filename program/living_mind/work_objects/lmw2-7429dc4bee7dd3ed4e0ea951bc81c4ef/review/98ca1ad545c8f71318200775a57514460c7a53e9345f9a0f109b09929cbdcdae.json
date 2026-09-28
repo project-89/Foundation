@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_REPRODUCIBILITY",
+      "description": "Hashes bind candidate/receipt/work_spec to on-disk artifacts; analyze.py reproduces analysis.json byte-for-byte from the official replay JSONs; a bounded partial replay of replay_v03.py (2 seeds, flat-herm, frozen+native) reproduces the official rows exactly except non-deterministic wall-time.",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "REPLAY_FIDELITY",
+      "description": "fidelity_all true for both versions (90/90, 40/40); measurement uses dedicated RNG streams passed explicitly to settle/rest (organism.py only falls back to self.rng when no rng is passed), never touches org.rng or org.C, and fidelity() independently recomputes final_checkpoint_sha256, rung accuracie",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INSTRUMENT_VS_CANON",
+      "description": "clusterPhasor, pushforwardCoupling, energyReserveAlignment (disclosed as a normalized composite, not a literal instantiation), and the npd.rs Laplacian/effective-rank/NPD_spec (uncapped G3 PUNCH 1 path) are all faithfully ported; smoke.py singleton-partition identity reproduces at 2.66e-11; the one ",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREREGISTRATION_INTEGRITY",
+      "description": "Commit order 5d9ee625 (author) -> 7c6a3fd2 (merge, dry-run disclosure) -> 7f4f4d2b (register) -> 4321d8d3 (settle) all precede the ~61-minute registered run and the 25b267fb candidate; no source-file diff between freeze and candidate; T1's learning-unit filter uses previously-registered, pre-existin",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Independently reran analyze.py (byte-identical output) and cross-checked the tie-aware Spearman routine against scipy.stats.spearmanr on the actual v0.3 Q_C/dA vectors (n=90): exact match, rho=0.7011120301678688. v0.3 T1 passes 6/6 units (5/5 seeds each), T2 passes (rho=0.7011, p=9.999e-05); v0.5 T1",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "V05_DEGENERACY",
+      "description": "Read v05/organism.py build_structure: P-P, L-L are structurally zero-weight, P-L is masked off (direct_pl false for these arms), and H is only reachable through P and L, with cross-module H-H masked and same-module H-H absorbed inside one quotient block. The quotient graph is therefore exactly bipar",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "WHAT_CARRIES_V03_PASS",
+      "description": "Secondary panel shows Q_NPD identically 0 everywhere (0/6, rho=0.0) and Q_I_phase failing T1 (0/6) with negative T2 correlation (rho=-0.3722), while Q_rho (6/6, rho=0.8143), Q_K_bar (6/6) and Q_effective_rank (6/6) pass -- the v0.3 pass is carried by coupling-structure factors, not NPD or alignment.",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM",
+      "description": "PREREG.md, research_manifest_qc1.json's claim, and work_spec.json's claim_ceiling agree verbatim (max_rung 0, instrument-only, no capacity test of LMHYP-0031); hypothesis_links correctly uses relation=instrument. The stated prior (expected Q_C to fail T1 in modular bodies, expected I_E to separate n",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_THESIS_QC1_CAPITAL_REPLAY",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260927T235225Z-codex-retention-builder-v1-4-05d7fe32"
+  },
+  "object_sha256": "98ca1ad545c8f71318200775a57514460c7a53e9345f9a0f109b09929cbdcdae",
+  "object_type": "review",
+  "prepublication_commit": "35c37e2c9bb9c940a2c981dce820220956ba7df2",
+  "prepublication_tree": "16b18bda4437f8525147dfd284ed68d9c02b9da0",
+  "punches": [
+    {
+      "description": "The declared partition (P/L singletons, H as register/module blocks) makes the v0.5 quotient graph exactly bipartite given this body's P-H/H-L-only wiring, forcing B_fb (hence Q_C) to be identically zero. Any future body whose declared blocks fall on one side of a graph bipartition will hit the same",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "punch_id": "V05_QUOTIENT_TOPOLOGY_BLIND_SPOT",
+      "severity": "P3"
+    },
+    {
+      "description": "The claim that dry-run QC-1 values were not inspected before freezing and were then deleted is asserted only in the merge commit message; it is consistent with the commit timeline but is not independently verifiable from the repository (the values are, by design, gone).",
+      "evidence_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+      "punch_id": "DRY_RUN_SELF_REPORT_UNVERIFIABLE",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 14954,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef/NURSERY_QC1_TOY_REVIEW.md",
+    "sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "e1ff1561c3b24c3775a7df73a9892b78f19acd084e851348b1b7fcd50bf97f64",
+    "role": "software_reviewer",
+    "session_id": "20260928T010521Z-fresh-lm-core-software-referee-2385d1a6"
+  },
+  "schema_version": 2,
+  "target_sha256": "b9c5377c8113724c643662de8f6b8d2a3ab964709e57da54df2283bc0ad0f93a",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d40abaae0537562efd61b8cee52cb56b7cec8352d999989afe8169ce724ec452"
+}

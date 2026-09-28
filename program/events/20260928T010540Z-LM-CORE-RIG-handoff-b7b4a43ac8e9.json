@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-28T01:05:40.890665Z",
+  "branch": "claude/review-qc1",
+  "commit": "e041306452a963991f0c10dc8a4050eab94e012d",
+  "content_sha256": "b7b4a43ac8e9b88a57647d42caada8c7e81737aa858d6feb1d50ea917da035db",
+  "id": "20260928T010540Z-LM-CORE-RIG-handoff-b7b4a43ac8e9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate b9c5377c."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260928T010521Z-fresh-lm-core-software-referee-2385d1a6",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate b9c5377c (NURSERY_THESIS_QC1_CAPITAL_REPLAY, LMHYP-0031 instrument, toy, max_rung 0). analyze.py reproduced analysis.json byte-for-byte; partial replay reproduced official rows; canon ports verified; token QC1_PARTIAL follows mechanically; the v0.5 zero is a verified bipartite-graph B_fb blind spot; two P3 punches.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-7429dc4bee7dd3ed4e0ea951bc81c4ef"
+    ]
+  },
+  "schema_version": 1
+}
