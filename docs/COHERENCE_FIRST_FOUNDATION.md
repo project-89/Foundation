@@ -223,7 +223,8 @@ three different forms, with three different statuses.
     `clrDrift_eq_mobility_form`).
   - Not covered: the canon composite $I_\varphi\rho$, the Fiedler/structural channel, amplitudes,
     heterogeneous frequencies, Langevin noise, positivity invariance, and convergence to joint equilibria.
-  - **Extensions: PROVEN in Lean, formal Work for LMHYP-0045 pending.** Sources: `ThermalJointCoherenceAscent.lean`,
+  - **Extensions: PROVEN in Lean (LMHYP-0045: FORMAL_CHECK_PASS, Review PASS 43ac9d97, Decision c6165b9f complete,
+    grant at ceiling).** Sources: `ThermalJointCoherenceAscent.lean`,
     `JointCoherenceAscentExtensions.lean`, `JointCoherenceConvergence.lean`, `JointCoherenceConvergenceUC.lean`.
     - NOISE, finite phase grid. Phases follow the master equation in detailed balance with the Gibbs law of the
       current couplings; $A_K$ is driven by $\langle\cos\rangle$. Then $\langle A\rangle+T S-\sum U$ rises at rate
@@ -388,7 +389,7 @@ crystallized. That is not a weakness to hide — it is the precise location of t
 |---|---|---|
 | **The law** | Energy descent + PLM convergence (L, energy form) | **PROVEN** |
 | **The law** | Free-capital ascent under A_φ + bulk A_K (joint, `JointCoherenceAscent.lean`) | **PROVEN (Lean; LMHYP-0044 Decision 73082ce6, grant at ceiling; scope in §4)** |
-| **The law** | Extensions: finite-grid noise, positivity invariance, matched structural term (conditional Fiedler), convergence to the equilibrium set | **PROVEN (Lean); LMHYP-0045 formal Work pending** |
+| **The law** | Extensions: finite-grid noise, positivity invariance, matched structural term (conditional Fiedler), convergence to the equilibrium set | **PROVEN (Lean; LMHYP-0045 Decision c6165b9f, grant at ceiling; scope in §4)** |
 | **The law** | $dC/dt\geq 0$ for the canon composite $C=I_\varphi\rho$ | **OPEN** — the 2024 proof is circular (A10.2) |
 | **Substrate** | A_H, A_φ, A_a, A_bound | **AXIOMS** (honest modeling choices) |
 | **Plasticity** | A_K (the CLR) | **AXIOM**; the bulk channel is now **DERIVED** as the natural gradient (mobility $\eta R_0$) of the joint free-capital functional (`clrDrift_eq_mobility_form`); the Fiedler channel and a gradient of the canon composite remain **open** |
