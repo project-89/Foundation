@@ -1,0 +1,52 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY",
+   "description": "File sha256/bytes on disk, formal_check.json, manifest, hypothesis, work_spec, and candidate object all cross-verified independently; full chain binds to git commits.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "AXIOM_AND_ESCAPE_AUDIT",
+   "description": "Independent #print axioms on all 7 theorems gives exactly {propext, Classical.choice, Quot.sound}; no sorry/admit/native_decide/axiom/opaque/unsafe/extern/set_option in file or its import chain.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "MUTATION_GENUINENESS",
+   "description": "M1/M2 falsified with concrete numeric counterexamples; M3 falsified via simulated dG/dt (rel err ~8.2 vs correct ~1e-10); all three independently re-elaborated and fail (exit 1). Own M4 mutation (flipped capital-derivative sign) also fails to elaborate.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "STATEMENT_FIDELITY",
+   "description": "phaseGrad = dH/dphi_i confirmed by hand (both endpoints, matches standard Kuramoto form); clrDrift/R0 match CLR.lean/Bessel.lean exactly; clrCost_hasDerivAt is a genuine FTC proof; hypotheses non-contradictory/non-vacuous, correct even for r<0.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VACUITY_AND_NUMERICS",
+   "description": "Registered check_identity_pointwise.py passes (max relerr 3.8e-10, 200 states); independent script with new seed/topology/ranges passes (9.4e-11, 50 states) plus explicit negative-r trial.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PRIOR_ART_COVERAGE",
+   "description": "PRIOR_ART.md is thorough and honest (circularity of canon Theorem L corroborated independently via Ascent.lean header). Independent greps across Foundation/ found zero in-tree duplicates or near-duplicates missed.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "SCOPE_OVERCLAIM",
+   "description": "Manifest, LMHYP-0044.json claim_ceiling, work_spec claim_ceiling, Lean HONEST SCOPE docstring, and COHERENCE_FIRST_FOUNDATION.md SS4/SS8 are textually consistent and all disclaim canon composite, Fiedler channel, noise, convergence, growth, capability credit.",
+   "outcome": "resisted"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "P3-conv-doc",
+   "severity": "P3",
+   "description": "Docstring calls U a 'convex maintenance/structure cost' but convexity is never proven in-tree and is unused by any theorem; for r<0 the cost-slope sign flips so the framing doesn't obviously apply, though correctness is unaffected."
+  },
+  {
+   "punch_id": "P3-r-scope-note",
+   "severity": "P3",
+   "description": "No doc/ledger text notes the headline theorem stays correct and non-vacuous for r<0 (only r!=0 required); referee verified this numerically and algebraically but a one-line header note would help future readers."
+  }
+ ]
+}
