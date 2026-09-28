@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY",
+      "description": "Four source shas/bytes on disk == manifest claim == formal_check.json; candidate/receipt hashes bind; assess the 4.4s cached build.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AXIOM_AND_ESCAPE_AUDIT",
+      "description": "Own #print axioms over >=12 theorems (17 run) across all four files incl. every named headline; grep all four files for proof escapes.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MUTATION_GENUINENESS",
+      "description": "Re-elaborate all 7 registered mutations with full untruncated errors, argue each mathematically false; build one additional false mutation of my own.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATEMENT_FIDELITY",
+      "description": "Thermal master-eq/DetailedBalance/Gibbs/meanAlign/thermalCapital; positivity/structural drifts and matched mobility; Fiedler premises exact; convergence hypotheses/conclusion exact.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VACUITY_AND_NUMERICS",
+      "description": "Hypotheses jointly satisfiable (boltzmannRates_realize nonvacuous); ran in-tree check_thermal_joint.py and an independent check with a different graph/grid/rate construction.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIOR_ART_COVERAGE",
+      "description": "PRIOR_ART_EXTENSIONS.md's 8 headings honestly cover LT-67, stochastic-thermo balance, canon-21 Borkar/LaSalle, OSCILLATORY_SYSTEM_REALIZATION, Fiedler counterexample + EXP-LT-218, r<8.2023; grepped for missed in-tree duplicates.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM",
+      "description": "Manifest, LMHYP-0045, four Lean headers, and ledger sec 4/8 wording compared against what is actually proven; no torus/Langevin/single-equilibrium/unconditional-Fiedler/survival/growth/capability overclaim.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_JOINT_ASCENT_EXTENSIONS_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260928T141650Z-codex-retention-builder-v1-4-56397da0"
+  },
+  "object_sha256": "43ac9d97bcacb3b1a424c167836d24db9de34e7c5dc07940fbe54ba1d4a3c4ee",
+  "object_type": "review",
+  "prepublication_commit": "915190b17b174fc94492eecac24c2acc837e8fe4",
+  "prepublication_tree": "e13260f31fd051c921b9879a7429a9189aff9f03",
+  "punches": [
+    {
+      "description": "formal_check.json hostile_mutations[*].first_error is truncated to a 300-char raw temp path with no diagnostic text, useless for verifying genuineness from the artifact alone.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "punch_id": "P3-01",
+      "severity": "P3"
+    },
+    {
+      "description": "Registered build.seconds=4.4s reflects locally up-to-date oleans, not fresh elaboration; correct lake behavior but should be documented as not being fresh-build evidence.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "punch_id": "P3-02",
+      "severity": "P3"
+    },
+    {
+      "description": "docs/COHERENCE_FIRST_FOUNDATION.md sec 8 ledger row still says 'LMHYP-0045 formal Work pending'; needs a one-line update once this review/Decision closes.",
+      "evidence_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+      "punch_id": "P3-03",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 15848,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-40d6f0a165f051cf4fe6b359b5d48c2e/LMFORMAL_JOINT_EXT_REVIEW.md",
+    "sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "37a208d9959d2202eb3f437d2d69f5a83412f006f173879adfbc8b0b2f9a76aa",
+    "role": "software_reviewer",
+    "session_id": "20260928T143657Z-fresh-lm-core-software-referee-94997655"
+  },
+  "schema_version": 2,
+  "target_sha256": "bc2e094e9891fdd2a5017c5674661a45fbaa80a396e936009a1286b21cd82adf",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-40d6f0a165f051cf4fe6b359b5d48c2e",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8f3c8a28f410d2af2b7afa3a3a0f30562ad7a67eba34d465e55700fea9e560a8"
+}
