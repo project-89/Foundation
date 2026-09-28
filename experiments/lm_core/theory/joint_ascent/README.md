@@ -15,3 +15,11 @@ proof. They select nothing and carry no credit.
     same trajectories, for contrast (`joint_lyapunov_trajectories.log`).
   - In these noise-free, identical-frequency runs the canon composite happens to rise too. The Lean theorem makes no
     claim about it.
+- **`check_thermal_joint.py`** is the companion to `ThermalJointCoherenceAscent.lean`: a noisy finite grid, the master
+  equation at the current couplings, and A_K on ⟨c⟩.
+  - Setup: 3 oscillators on a triangle, 6-point phase grid, full-support Boltzmann rates, RK4, 6 (T, η, r) settings.
+  - Result: the thermal capital ⟨A⟩ + T·S − ΣU never decreases; the finite-difference rate matches T·σ + Σ ηR₀(U′ − ⟨c⟩)²
+    to 3.2e-4 relative; the couplings stay positive; the Gibbs bound holds (`check_thermal_joint.log`).
+- **`check_fiedler_channel.py`** compares the canon's mean-centred Fiedler channel with the matched form (ηR₀βS_e).
+  - Result: the canon form lost positivity (K_min −0.099) and diverged on seed 1. The matched form keeps G − βλ₂
+    monotone on all 4 seeds (`fiedler_channel.log`).
