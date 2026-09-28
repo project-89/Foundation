@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY",
+      "description": "Recomputed source sha256/bytes match manifest claim and formal_check.json; candidate object and receipt content_inventory sha256s match files on disk; commit chain (dea67153 -> 72c21125 -> bf636a8a) verified.",
+      "evidence_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AXIOM_AND_ESCAPE_AUDIT",
+      "description": "Own #print axioms (lake env lean, rr/Axioms_indep.lean) on all 10 theorems returns only propext/Classical.choice/Quot.sound, matching registered result; escape-token grep on target and dependencies is empty.",
+      "evidence_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MUTATION_GENUINENESS",
+      "description": "Re-elaborated all 4 registered mutations myself; each fails at exactly the registered file:line (163:2, 163:2, 222:105, 461:2) with a genuine false-arithmetic/false-equality residual, argued concretely false; built and confirmed a 5th independent false mutation (ascent-direction flip) also fails.",
+      "evidence_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATEMENT_FIDELITY",
+      "description": "Verified gradX/gradK/drivePower are E's partials via clm_joint_apply; hand-derived slGradX/Y match slEnergy's partials; coupling law is clrDrift with c:=ampAlign, bridged to canon amplitudeWeightedCoherence; grep confirms no Hermitian/rotation/boundedness/EP claims in any theorem.",
+      "evidence_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VACUITY_AND_NUMERICS",
+      "description": "Reran check_amplitude_joint.py, output matches checked-in log exactly. Wrote and ran an independent numeric check (different graph, potential, drive) confirming the driven identity to <=1.1e-9 relative error with hypotheses satisfiable non-vacuously.",
+      "evidence_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIOR_ART_COVERAGE",
+      "description": "PRIOR_ART_AMPLITUDE.md covers the StuartLandauNoPotential boundary, seam prereg deferral, amplitudeWeightedCoherence near-duplicate reuse, CoherenceCapitalThermodynamics reconciliation, and the runaway finding; spot-verified each against source, incl. the two no-go theorem names.",
+      "evidence_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM",
+      "description": "Manifest claim, LMHYP-0046 claim_ceiling, the Lean file's honest-scope note, and COHERENCE_FIRST_FOUNDATION.md section 4 (lines 238-247) all state the same exclusions consistently; no theorem or doc text claims more than what is proven.",
+      "evidence_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_AMPLITUDE_JOINT_ASCENT_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260928T203745Z-codex-retention-builder-v1-4-ce218126"
+  },
+  "object_sha256": "009d6c7cff7ef4acdd921751bc2c41d28a1d46552ac88e1080080a27e2a479ac",
+  "object_type": "review",
+  "prepublication_commit": "834b64039a2bb4a2ba6d1cf22373eab8d214bac5",
+  "prepublication_tree": "b2e75875d32cff6dc8a72ca27c2d31ec6033e57c",
+  "punches": [
+    {
+      "description": "Naming ambiguity between reused amplitudeWeightedCoherence (StuartLandauReciprocalCLR.lean:415) and canon I_phi ('amplitude-weighted PAS', Capital.lean); flagged by PRIOR_ART_AMPLITUDE.md itself but not disambiguated in the Lean file or ledger doc (documentation hygiene, not a proof defect).",
+      "evidence_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+      "punch_id": "P3-1",
+      "severity": "P3"
+    },
+    {
+      "description": "COHERENCE_FIRST_FOUNDATION.md:238 says 'formal Work for LMHYP-0046 pending', accurate now but needs the same Decision-complete update LMHYP-0044/0045 received once this review and Decision close.",
+      "evidence_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+      "punch_id": "P3-2",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 11221,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea/LMFORMAL_AMP_REVIEW.md",
+    "sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "de901be739ef8bb5771ef62de71868b0bc5abbb260655092e6da855be0de9afe",
+    "role": "software_reviewer",
+    "session_id": "20260928T205807Z-fresh-lm-core-software-referee-57a255b9"
+  },
+  "schema_version": 2,
+  "target_sha256": "bc1c30ce52e19cbbf5cf9051a8dc16f66c07b35c1d6527fa793c22e1cd456016",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-80be22fc8e651a49bb8ab4d04a77a0ea",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1238f7b6698511dadc40f02576cfb1ecfae95169f9a9302c5ea8f23b4d58fa5a"
+}
