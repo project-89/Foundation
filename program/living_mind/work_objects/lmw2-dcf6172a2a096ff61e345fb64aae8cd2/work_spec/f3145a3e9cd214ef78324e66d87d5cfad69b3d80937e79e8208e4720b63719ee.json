@@ -1,0 +1,113 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "dcf6172a2a096ff61e345fb64aae8cd27dd39816d0eb00b04675aa743c1ceec9",
+    "role": "author",
+    "session_id": "20260928T081920Z-codex-retention-sensitivity-v12-author-b46f56b7"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmhyp-0044-joint-coherence-ascent-v1",
+      "max_rung": 0,
+      "statement": "At exact source SHA-256 afaee1c8e005a58fb3b149a93d6dcba54fd7899e4e0bf6de12c7a51bef8df246 and 16533 bytes under the pinned Lean toolchain, the module proves the joint dissipation identity, the mobility form of the bulk A_K drift, and non-decreasing free coherence capital for the deterministic, phase-only, identical-frequency Kuramoto flow together with the bulk CLR on positive couplings. This grants no claim about the canon composite C = I_phi * rho, the Fiedler/structural channel, amplitudes, heterogeneous frequencies, Langevin noise, positivity invariance, convergence, sustained growth, empirical validation, or capability credit; positive couplings are a hypothesis."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-joint-coherence-ascent",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_JOINT_COHERENCE_ASCENT_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/formalization/joint_coherence_ascent/formal_check.py",
+        "--out",
+        "experiments/lm_core/formalization/joint_coherence_ascent/artifacts/registered/formal_check.json"
+      ],
+      "command_id": "CHECK_JOINT_COHERENCE_ASCENT_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "f3145a3e9cd214ef78324e66d87d5cfad69b3d80937e79e8208e4720b63719ee",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "e07588abd0f2b17bc1bf15b38d55df9fb49991e0",
+  "prepublication_tree": "c906b7474156e05a10b1744f53f1940924beabcd",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "FORMAL:LMHYP-0044:JOINT_COHERENCE_ASCENT:V1",
+    "statement": "Does Foundation/Rung0_Substrate/JointCoherenceAscent.lean, at its registered bytes and under the pinned Lean toolchain, build and prove (1) the joint dissipation identity for the Kuramoto phase flow together with a mobility-weighted coupling gradient of G = -sum_e k_e cos(dphi_e) + sum_e U(k_e) (living alignment, no timescale separation), (2) that the spine's bulk A_K drift eta[R0(k) cos(dphi) - 2k/r] equals -eta R0(k)(U'(k) - cos dphi) with U'(k) = 2k/(r R0(k)) for k > 0, with U constructed by the fundamental theorem of calculus, and (3) that the free coherence capital sum_e k_e cos(dphi_e) - sum_e U(k_e) has nonnegative derivative along any trajectory with positive couplings and eta >= 0; with every theorem's axiom basis within the blessed three and three registered hostile mutations (flipped mobility sign, Euclidean mobility without R0, flipped dissipation sign) failing to elaborate?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/Bessel.lean",
+      "Foundation/Rung0_Substrate/BesselDeriv.lean",
+      "Foundation/Rung0_Substrate/CLR.lean",
+      "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+      "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+      "ci/lean_cache.py",
+      "docs/COHERENCE_FIRST_FOUNDATION.md",
+      "experiments/lm_core/formalization/joint_coherence_ascent/formal_check.py",
+      "experiments/lm_core/hypotheses/LMHYP-0044.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf6172a2a096ff61e345fb64aae8cd2",
+      "experiments/lm_core/research_manifests/lmw2-dcf6172a2a096ff61e345fb64aae8cd2.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/theory/joint_ascent",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/joint_coherence_ascent/artifacts/registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf6172a2a096ff61e345fb64aae8cd2"
+    ]
+  },
+  "work_id": "lmw2-dcf6172a2a096ff61e345fb64aae8cd2"
+}
