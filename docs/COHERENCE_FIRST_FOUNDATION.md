@@ -216,12 +216,24 @@ three different forms, with three different statuses.
   $\mathcal C=\sum_e K_e\cos\Delta\varphi_e-\sum_e U(K_e)$ never decreases along trajectories with
   positive couplings: $d\mathcal C/dt=\|\partial H/\partial\varphi\|^2+\eta\sum_e R_0(K_e)(U'(K_e)-\cos\Delta\varphi_e)^2\ge0$.
   - $\sum_e K_e\cos\Delta\varphi_e=S\cdot\bar A$ is total coupling times coupling-weighted alignment, so
-    $\mathcal C$ is alignment × richness, net of a convex maintenance cost.
+    $\mathcal C$ is alignment × richness, net of a maintenance cost $U$. (Review note: $U$ is not claimed
+    convex, and nothing needs it; only $r\neq0$ and $\eta\ge0$ are used, so $r<0$ is admitted.)
   - The alignment moves with the phases; no timescale separation is assumed.
   - Source: `JointCoherenceAscent.lean` (`joint_coherence_ascent`, `joint_dissipation`,
     `clrDrift_eq_mobility_form`).
   - Not covered: the canon composite $I_\varphi\rho$, the Fiedler/structural channel, amplitudes,
     heterogeneous frequencies, Langevin noise, positivity invariance, and convergence to joint equilibria.
+  - **Extensions: PROVEN in Lean, formal Work for LMHYP-0045 pending.** Sources: `ThermalJointCoherenceAscent.lean`,
+    `JointCoherenceAscentExtensions.lean`, `JointCoherenceConvergence.lean`, `JointCoherenceConvergenceUC.lean`.
+    - NOISE, finite phase grid. Phases follow the master equation in detailed balance with the Gibbs law of the
+      current couplings; $A_K$ is driven by $\langle\cos\rangle$. Then $\langle A\rangle+T S-\sum U$ rises at rate
+      $T\sigma+\eta\sum R_0(U'-\langle c\rangle)^2$, with no timescale separation.
+    - POSITIVITY of couplings is invariant.
+    - A matched STRUCTURAL term keeps the ascent. Fiedler is only conditional on a simple eigenbranch.
+    - CONVERGENCE to the equilibrium set: the capital converges and the dissipation tends to 0.
+    - Not covered: the torus limit, a single-equilibrium limit, and coupling survival. Ascent is compatible
+      with extinction: the annealed single-bond limit has no positive fixed point for $r<8.2023$.
+    - Scope and prior art: `experiments/lm_core/theory/joint_ascent/PRIOR_ART_EXTENSIONS.md`.
   - It is a RELAXATION law. $\mathcal C=-G$ is bounded, and its rise is dissipation to the bath, so the
     substrate settles into coherent structure. It is not sustained growth, which still needs a resource
     (consistent with the generalized second law in `CoherenceCapitalThermodynamics.lean`).
@@ -376,6 +388,7 @@ crystallized. That is not a weakness to hide — it is the precise location of t
 |---|---|---|
 | **The law** | Energy descent + PLM convergence (L, energy form) | **PROVEN** |
 | **The law** | Free-capital ascent under A_φ + bulk A_K (joint, `JointCoherenceAscent.lean`) | **PROVEN (Lean; LMHYP-0044 Decision 73082ce6, grant at ceiling; scope in §4)** |
+| **The law** | Extensions: finite-grid noise, positivity invariance, matched structural term (conditional Fiedler), convergence to the equilibrium set | **PROVEN (Lean); LMHYP-0045 formal Work pending** |
 | **The law** | $dC/dt\geq 0$ for the canon composite $C=I_\varphi\rho$ | **OPEN** — the 2024 proof is circular (A10.2) |
 | **Substrate** | A_H, A_φ, A_a, A_bound | **AXIOMS** (honest modeling choices) |
 | **Plasticity** | A_K (the CLR) | **AXIOM**; the bulk channel is now **DERIVED** as the natural gradient (mobility $\eta R_0$) of the joint free-capital functional (`clrDrift_eq_mobility_form`); the Fiedler channel and a gradient of the canon composite remain **open** |
