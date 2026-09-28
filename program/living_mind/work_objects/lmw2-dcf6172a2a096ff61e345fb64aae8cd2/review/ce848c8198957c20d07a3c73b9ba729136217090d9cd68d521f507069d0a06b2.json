@@ -1,0 +1,91 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY",
+      "description": "File sha256/bytes on disk, formal_check.json, manifest, hypothesis, work_spec, and candidate object all cross-verified independently; full chain binds to git commits.",
+      "evidence_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AXIOM_AND_ESCAPE_AUDIT",
+      "description": "Independent #print axioms on all 7 theorems gives exactly {propext, Classical.choice, Quot.sound}; no sorry/admit/native_decide/axiom/opaque/unsafe/extern/set_option in file or its import chain.",
+      "evidence_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MUTATION_GENUINENESS",
+      "description": "M1/M2 falsified with concrete numeric counterexamples; M3 falsified via simulated dG/dt (rel err ~8.2 vs correct ~1e-10); all three independently re-elaborated and fail (exit 1). Own M4 mutation (flipped capital-derivative sign) also fails to elaborate.",
+      "evidence_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATEMENT_FIDELITY",
+      "description": "phaseGrad = dH/dphi_i confirmed by hand (both endpoints, matches standard Kuramoto form); clrDrift/R0 match CLR.lean/Bessel.lean exactly; clrCost_hasDerivAt is a genuine FTC proof; hypotheses non-contradictory/non-vacuous, correct even for r<0.",
+      "evidence_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VACUITY_AND_NUMERICS",
+      "description": "Registered check_identity_pointwise.py passes (max relerr 3.8e-10, 200 states); independent script with new seed/topology/ranges passes (9.4e-11, 50 states) plus explicit negative-r trial.",
+      "evidence_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIOR_ART_COVERAGE",
+      "description": "PRIOR_ART.md is thorough and honest (circularity of canon Theorem L corroborated independently via Ascent.lean header). Independent greps across Foundation/ found zero in-tree duplicates or near-duplicates missed.",
+      "evidence_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM",
+      "description": "Manifest, LMHYP-0044.json claim_ceiling, work_spec claim_ceiling, Lean HONEST SCOPE docstring, and COHERENCE_FIRST_FOUNDATION.md SS4/SS8 are textually consistent and all disclaim canon composite, Fiedler channel, noise, convergence, growth, capability credit.",
+      "evidence_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_JOINT_COHERENCE_ASCENT_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260928T083530Z-codex-retention-builder-v1-4-06517920"
+  },
+  "object_sha256": "ce848c8198957c20d07a3c73b9ba729136217090d9cd68d521f507069d0a06b2",
+  "object_type": "review",
+  "prepublication_commit": "662a9451b2da96ee4e7f38234c2e551a9306304d",
+  "prepublication_tree": "5ca3f4eb2ac4300ae5f29b571ee40f4400a29583",
+  "punches": [
+    {
+      "description": "Docstring calls U a 'convex maintenance/structure cost' but convexity is never proven in-tree and is unused by any theorem; for r<0 the cost-slope sign flips so the framing doesn't obviously apply, though correctness is unaffected.",
+      "evidence_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+      "punch_id": "P3-conv-doc",
+      "severity": "P3"
+    },
+    {
+      "description": "No doc/ledger text notes the headline theorem stays correct and non-vacuous for r<0 (only r!=0 required); referee verified this numerically and algebraically but a one-line header note would help future readers.",
+      "evidence_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+      "punch_id": "P3-r-scope-note",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 8368,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf6172a2a096ff61e345fb64aae8cd2/LMFORMAL_JOINT_REVIEW.md",
+    "sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "63e20ef6fa4a890d3c45f0c227f300de65f86652e0956581d851f9481b4dcf5e",
+    "role": "software_reviewer",
+    "session_id": "20260928T085236Z-fresh-lm-core-software-referee-6df79813"
+  },
+  "schema_version": 2,
+  "target_sha256": "dcebbb6e2f23a2f217af0066c44b18b5a6ed8a2f60d8f583516dbf4335588bb6",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-dcf6172a2a096ff61e345fb64aae8cd2",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f3145a3e9cd214ef78324e66d87d5cfad69b3d80937e79e8208e4720b63719ee"
+}
