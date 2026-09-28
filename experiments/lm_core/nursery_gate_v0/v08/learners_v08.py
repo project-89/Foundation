@@ -1,0 +1,160 @@
+"""TwoSystemV08: v0.7's two-system learner with the v0.8 ADDRESSING changes (dev; see ../v08/DESIGN.md).
+
+Only two behaviours differ from learners_2s.TwoSystemEP (the episode below is v0.7's, copied, with the two marked edits):
+  1. theta_new is a constructor argument calibrated on dev seeds 101-108 (probe A2: 0.60, not v0.7's 0.50).
+  2. RECONSOLIDATION GATE: a committed register is reopened (uncommitted, output bonds depressed, archive entries
+     invalidated) only when the failing presentation matched it with confidence >= theta_protect. A failure on an
+     ambiguous match (theta_new <= match < theta_protect) is logged and writes nothing: a possible misroute may not
+     damage another cue's memory (Lean: a collision cannot be repaired downstream, so it must not be written).
+Instrumentation (never used for decisions): the true cue that carved each register, and per-presentation
+(cue, register, match, familiar, owner) records, so misroutes can be counted directly.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [os.path.join(os.path.dirname(HERE), "two_system"), os.path.join(os.path.dirname(HERE), "w1"),
+                os.path.dirname(HERE)]
+
+import numpy as np  # noqa: E402
+
+from learners_2s import TwoSystemEP, organ_off  # noqa: E402
+from learners_w1 import STEPS  # noqa: E402
+from organism_w1 import L, decode, init_state, langevin  # noqa: E402
+
+
+class TwoSystemV08(TwoSystemEP):
+    def __init__(self, theta_protect=0.70, proto=False, proto_cap=32, **kw):
+        super().__init__(**kw)
+        self.theta_protect = theta_protect
+        self.use_proto, self.proto_cap = proto, proto_cap   # v0.8: LITERAL prototype keys for the address decision
+        self.proto = np.zeros((16, 16), dtype=np.complex128)   # register -> running mean of observed masked cue phasors
+        self.proto_n = np.zeros(16, dtype=int)
+        self.protected_failures = 0
+        self._last_match = 0.0
+        self.owner = {}                       # register -> cue that carved it (instrumentation only)
+        self.addr_log = []                    # (cue, register, match, familiar, owner)
+        self.match_log = []                   # (cue, match to its own register(s) or None, best match to others)
+        self._matches = {}
+
+    def address(self, org, cue, mask, regs):
+        carved = np.flatnonzero(self.carved)
+        self._last_match = 0.0
+        self._matches = {}
+        if carved.size:
+            m = np.array([self.key_match(org, cue, mask, regs[w]) for w in carved])
+            self._last_match = float(m.max())
+            self._matches = {int(w): float(x) for w, x in zip(carved, m)}
+        return super().address(org, cue, mask, regs)
+
+    def key_match(self, org, cue, mask, units):
+        if not self.use_proto:
+            return super().key_match(org, cue, mask, units)
+        m = (int(units[0]) - 32) // len(units)
+        u = np.where(mask[0], np.exp(1j * cue[0]), 0.0)
+        p = self.proto[m]
+        return float(np.abs(np.vdot(p, u)) / (np.linalg.norm(p) * np.linalg.norm(u) + 1e-12))
+
+    def _proto_write(self, w, cue, mask, init):
+        u = np.where(mask[0], np.exp(1j * cue[0]), 0.0)
+        if init:
+            self.proto[w], self.proto_n[w] = u, 1
+        else:
+            n = min(self.proto_n[w], self.proto_cap - 1)
+            self.proto[w] = (n * self.proto[w] + u) / (n + 1)
+            self.proto_n[w] += 1
+
+    def _instrument(self, cue_idx, w, familiar, cue=None, mask=None):
+        if w >= 0 and not familiar and not self.carved[w]:
+            self.owner[w] = int(cue_idx)
+            if self.use_proto and cue is not None:
+                self._proto_write(w, cue, mask, init=True)
+        self.addr_log.append((int(cue_idx), int(w), round(self._last_match, 4), bool(familiar), self.owner.get(w, -1)))
+        own = [r for r, c in self.owner.items() if c == int(cue_idx) and r in self._matches]
+        self.match_log.append((int(cue_idx), max((self._matches[r] for r in own), default=None),
+                               max((x for r, x in self._matches.items() if r not in own), default=None)))
+
+    def addressing_summary(self):
+        fam = [e for e in self.addr_log if e[3]]
+        mis = [e for e in fam if e[4] != e[0]]
+        return {"presentations": len(self.addr_log), "familiar": len(fam), "misroutes": len(mis),
+                "misroute_rate": round(len(mis) / max(1, len(fam)), 4), "protected_failures": self.protected_failures,
+                "registers_carved": int(self.carved.sum()), "recycled": int(self.recycled)}
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        regs = self._regs(org)
+        if self.last_use is None:
+            self.last_use = np.zeros(len(regs), dtype=int)
+        self.clock += 1
+        codes = world.action_codes
+        B = self.reps
+        cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
+        if self.frozen:
+            a = int(np.bincount(self.respond(org, cue_idx, cue_b, mask_b, world, rng=org.rng), minlength=4).argmax())
+            r = bool(reward_fn(a))
+            self.log.append((int(cue_idx), a, int(r), -3, 0))
+            return a, r
+        w, familiar = self.address(org, cue, mask, regs)
+        self._instrument(cue_idx, w, familiar, cue, mask)
+        if w < 0:                                               # every register committed and the cue is novel
+            q = np.zeros(org.N)
+            q[org.body.hidden] -= self.quench
+            free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=q)
+            a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
+            r = bool(reward_fn(a))
+            if r:
+                self._archive(cue, mask, a, -1)
+            self.log.append((int(cue_idx), a, int(r), -1, int(self.committed.sum())))
+            return a, r
+        self.last_use[w] = self.clock
+        mu_extra = self.engage(org, regs, w)
+        if familiar or not self.arbitrate or org.T is None:
+            ctx = organ_off(org) if (familiar and self.arbitrate) else contextlib.nullcontext()
+            with ctx:
+                free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
+        else:                                                   # novel: the slow system proposes (w is fresh, silent) ...
+            free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
+            th = np.angle(free[:, L])
+            conf = float(np.abs(np.mean(np.exp(1j * (th[:, None, :] - codes[None, :, :])), axis=2)).max(axis=1).mean())
+            if conf < self.tau_conf:                            # ... only when it is confident; otherwise explore
+                with organ_off(org):                            # (dev probe 4: organ confidence on trained cues has
+                    free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b,
+                                       mu_extra=mu_extra)       #  median 0.96, on novel random cues 0.72-0.74)
+                self.explored += 1
+            else:
+                self.proposed += 1
+        a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
+        r = bool(reward_fn(a))
+        if r and self.use_proto:                                 # v0.8: prototypes learn only from rewarded answers
+            self._proto_write(w, cue, mask, init=False)
+        was_committed = bool(self.committed[w])
+        if not was_committed:
+            self.crm_key(org, free, regs[w], w)
+            self.carved[w] = True
+        if r:
+            if not was_committed:
+                self._archive(cue, mask, a, w)
+                self.streak[w] += 1
+                if self.streak[w] >= self.commit_streak:
+                    self.committed[w] = True
+                else:
+                    with organ_off(org):
+                        self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, mu_extra)
+        else:
+            if was_committed and self._last_match < self.theta_protect:
+                self.protected_failures += 1                     # v0.8: an AMBIGUOUS match may not reconsolidate a
+                self.log.append((int(cue_idx), a, int(r), 2, int(self.committed.sum())))   # committed register
+                return a, r
+            if was_committed:                                    # an established rule failed: reconsolidation boundary
+                self.archive = [e for e in self.archive
+                                if not (e["reg"] == w and self._cue_cos(e["cue"], e["mask"], cue[0], mask[0]) >= self.theta_new)]
+            self.committed[w] = False
+            self.streak[w] = 0
+            self.depress(org, regs[w], free)
+        self.log.append((int(cue_idx), a, int(r), 0 if familiar else 1, int(self.committed.sum())))
+        return a, r
+
