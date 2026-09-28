@@ -235,7 +235,8 @@ three different forms, with three different statuses.
     - Not covered: the torus limit, a single-equilibrium limit, and coupling survival. Ascent is compatible
       with extinction: the annealed single-bond limit has no positive fixed point for $r<8.2023$.
     - Scope and prior art: `experiments/lm_core/theory/joint_ascent/PRIOR_ART_EXTENSIONS.md`.
-  - **Amplitude units and the driven extension: PROVEN in Lean, formal Work for LMHYP-0046 pending**
+  - **Amplitude units and the driven extension: PROVEN in Lean (LMHYP-0046: Review PASS 009d6c7c, Decision 9cfb7450
+    complete, grant at ceiling)**
     (`AmplitudeJointCoherenceAscent.lean`).
     - **Abstract result.** State gradient flow plus a mobility-weighted coupling gradient descends E + ΣU.
     - **Driven extension.** With an explicit drive, the free capital obeys dC/dt = D − ∂ₜE, and
