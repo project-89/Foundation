@@ -1,0 +1,131 @@
+{
+ "axioms": {
+  "all_blessed": true,
+  "bases": {
+   "AmplitudeJointCoherenceAscent.ampAlign_eq_amplitudeWeightedCoherence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "AmplitudeJointCoherenceAscent.autonomous_joint_dissipation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "AmplitudeJointCoherenceAscent.clm_joint_apply": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "AmplitudeJointCoherenceAscent.clm_pi_apply_eq_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "AmplitudeJointCoherenceAscent.driven_joint_balance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "AmplitudeJointCoherenceAscent.driven_joint_integral_balance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "AmplitudeJointCoherenceAscent.sl_driven_capital_balance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "AmplitudeJointCoherenceAscent.sl_driven_dissipation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "AmplitudeJointCoherenceAscent.sum_mul_bondPull": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "returncode": 0,
+  "theorem_count": 10
+ },
+ "build": {
+  "log_tail": "um_apply\n\nHint: Omit it from the simp argument list.\n  simp only [slCouplingGradient, toDual_apply_apply, sum_inner, real_inner_smul_left,\n        EuclideanSpace.inner_single_left, map_one, one_mul, ContinuousLinearMap.sum_apply,\n        ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply, F\u0335i\u0335n\u0335s\u0335e\u0335t\u0335.\u0335s\u0335u\u0335m\u0335_\u0335a\u0335p\u0335p\u0335l\u0335y\u0335,\u0335\n  \u0335 \u0335 \u0335 \u0335 \u0335 \u0335 \u0335EuclideanSpace.coe_proj,\n  \u0332  \u0332 \u0332 \u0332 \u0332 \u0332smul_eq_mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:198:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:199:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:201:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:202:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:379:2: Try `simp at hp` instead of `simpa using hp`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nwarning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:388:2: Try `simp at hp` instead of `simpa using hp`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nwarning: Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean:397:2: Try `simp at hp` instead of `simpa using hp`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nBuild completed successfully (8505 jobs).\n",
+  "returncode": 0,
+  "seconds": 10.1
+ },
+ "hostile_mutations": {
+  "S1_dissipation_sign": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea/20260928T203559Z-4a77a0ea-check-amplitude-joint-as-24fb93b9/tmp/tmp7oeww7i7/S1_dissipation_sign.lean:163:2: error: linarith failed to find a contradiction",
+   "module": "AmplitudeJointCoherenceAscent",
+   "returncode": 1,
+   "seconds": 48.8
+  },
+  "S2_drive_power_sign": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea/20260928T203559Z-4a77a0ea-check-amplitude-joint-as-24fb93b9/tmp/tmp7oeww7i7/S2_drive_power_sign.lean:163:2: error: linarith failed to find a contradiction",
+   "module": "AmplitudeJointCoherenceAscent",
+   "returncode": 1,
+   "seconds": 39.5
+  },
+  "S3_alignment_without_y": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea/20260928T203559Z-4a77a0ea-check-amplitude-joint-as-24fb93b9/tmp/tmp7oeww7i7/S3_alignment_without_y.lean:222:105: error: unsolved goals",
+   "module": "AmplitudeJointCoherenceAscent",
+   "returncode": 1,
+   "seconds": 38.5
+  },
+  "S4_balance_strict_margin": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea/20260928T203559Z-4a77a0ea-check-amplitude-joint-as-24fb93b9/tmp/tmp7oeww7i7/S4_balance_strict_margin.lean:461:2: error: linarith failed to find a contradiction",
+   "module": "AmplitudeJointCoherenceAscent",
+   "returncode": 1,
+   "seconds": 27.4
+  }
+ },
+ "modules": {
+  "AmplitudeJointCoherenceAscent": {
+   "bytes": 32012,
+   "declarations": [
+    "JointTime",
+    "gradX",
+    "gradK",
+    "drivePower",
+    "jointDissipation",
+    "clm_pi_apply_eq_sum",
+    "clm_joint_apply",
+    "driven_joint_balance",
+    "autonomous_joint_dissipation",
+    "driven_joint_integral_balance",
+    "ampAlign",
+    "sitePlane",
+    "ampAlign_eq_amplitudeWeightedCoherence",
+    "bondPull",
+    "sum_mul_bondPull",
+    "slEnergy",
+    "slGradX",
+    "slGradY",
+    "sl_driven_dissipation",
+    "slFreeCapital",
+    "sl_joint_coherence_ascent",
+    "slDrivenCapital",
+    "sl_driven_capital_balance",
+    "node_driven_joint_balance",
+    "node_driven_joint_integral_balance",
+    "node_sl_joint_coherence_ascent",
+    "node_sl_driven_capital_balance"
+   ],
+   "source": "Foundation/Rung0_Substrate/AmplitudeJointCoherenceAscent.lean",
+   "source_sha256": "4ce9570f6af2d318d35421a6b3ff7ef424ec0055d8b6ccde3c875ee3fa67d6e8"
+  }
+ },
+ "verdict": "FORMAL_CHECK_PASS"
+}
