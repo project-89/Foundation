@@ -1,0 +1,95 @@
+{
+ "schema_version": 2,
+ "experiment_type": "formal",
+ "display_id": "LMFORMAL_JOINT_ASCENT_EXTENSIONS_V1",
+ "question_key": "FORMAL:LMHYP-0045:JOINT_ASCENT_EXTENSIONS:V1",
+ "question": "Do the four modules Foundation/Rung0_Substrate/{ThermalJointCoherenceAscent, JointCoherenceAscentExtensions, JointCoherenceConvergence, JointCoherenceConvergenceUC}.lean, at their registered bytes and under the pinned Lean toolchain, build and prove (a) the thermal joint dissipation identity (finite phase alphabet, master equation in detailed balance with the Gibbs law of the current couplings, bulk A_K on the ensemble alignment: d/dt[<A>+T*S-sum U] = T*sigma + sum eta R0 (U'-<c>)^2 >= 0), the equilibrium bridge and the Hebbian-decay instance; (b) positivity invariance of bulk-CLR couplings, the matched structural term, and the Fiedler instance conditional on a supplied simple eigenbranch; (c) boundedness and convergence of the free capital, integrability of the dissipation, Barbalat's lemma, and dissipation -> 0 from positive initial couplings (r > 0); with every theorem's axiom basis within the blessed three and all seven registered hostile mutations failing to elaborate?",
+ "claim": {
+  "claim_id": "lmhyp-0045-joint-ascent-extensions-v1",
+  "max_rung": 0,
+  "statement": "At exact sources ThermalJointCoherenceAscent.lean 44f2717a23d747b3c9387dfeecdf1c3a4d90d975ce15db4134cb044b16712e40 (21398 bytes); JointCoherenceAscentExtensions.lean b2402846f8eab6762ee4e8fb6c43075cf09531a5afdd88e25ad3bf5824b104a5 (36123 bytes); JointCoherenceConvergence.lean 201ec3b8e21614de7256a8dad3e612915584561954204b027a5ae5d6e28f7de5 (30588 bytes); JointCoherenceConvergenceUC.lean 03ab5bb2d219124aa4186305a5a08f57d67e402cd6ff34d8be882aab82ece46e (19709 bytes) under the pinned Lean toolchain, the modules prove the thermal joint dissipation identity and ascent (finite alphabet, complete-support detailed-balance rates at the current couplings, fixed T > 0), the thermal equilibrium bridge and Hebbian-decay instance, positivity invariance of bulk-CLR couplings, the matched structural term, the Fiedler instance conditional on a supplied simple differentiable eigenbranch, and convergence of the deterministic joint flow to its equilibrium set (capital bounded and convergent, dissipation integrable and tending to zero, r > 0, global solutions assumed). This grants no claim about the torus/Langevin limit, sparse moves, heterogeneous frequencies, amplitudes, the canon composite C = I_phi * rho, single-equilibrium convergence, omega-limit invariance, the unconditional Fiedler instance or persistence of simplicity, coupling survival (ascent is compatible with extinction), sustained growth, empirical validation, or capability credit."
+ },
+ "hypothesis_links": [
+  {
+   "hypothesis_id": "LMHYP-0045",
+   "hypothesis_definition_sha256": "29a981b6f7a6c90e28c468efb2816168fe1aff0b7f28ebaeede081fd0125ffdf",
+   "relation": "formalize",
+   "role": "primary"
+  }
+ ],
+ "command": {
+  "command_id": "CHECK_JOINT_ASCENT_EXTENSIONS_EXACT",
+  "cwd": ".",
+  "argv": [
+   "experiments/lm_core/run_exact_python.sh",
+   "experiments/lm_core/formalization/joint_ascent_extensions/formal_check.py",
+   "--out",
+   "experiments/lm_core/formalization/joint_ascent_extensions/artifacts/registered/formal_check.json"
+  ]
+ },
+ "read_paths": [
+  "Foundation/Meta.lean",
+  "Foundation/Rung0_Substrate/AddressedBank.lean",
+  "Foundation/Rung0_Substrate/Ascent.lean",
+  "Foundation/Rung0_Substrate/BandEdge.lean",
+  "Foundation/Rung0_Substrate/Bessel.lean",
+  "Foundation/Rung0_Substrate/BesselDeriv.lean",
+  "Foundation/Rung0_Substrate/BesselFamily.lean",
+  "Foundation/Rung0_Substrate/BesselTuran.lean",
+  "Foundation/Rung0_Substrate/CLR.lean",
+  "Foundation/Rung0_Substrate/Capital.lean",
+  "Foundation/Rung0_Substrate/CertifiedCoherenceGrowth.lean",
+  "Foundation/Rung0_Substrate/CoherenceCapitalThermodynamics.lean",
+  "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+  "Foundation/Rung0_Substrate/Fiedler.lean",
+  "Foundation/Rung0_Substrate/FiedlerEdgeIntegrity.lean",
+  "Foundation/Rung0_Substrate/FiniteMarkovThermodynamics.lean",
+  "Foundation/Rung0_Substrate/FiniteNoisyOscillatorThermodynamics.lean",
+  "Foundation/Rung0_Substrate/FiniteNonequilibriumFreeEnergy.lean",
+  "Foundation/Rung0_Substrate/FiniteTempEP.lean",
+  "Foundation/Rung0_Substrate/GibbsEntropy.lean",
+  "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+  "Foundation/Rung0_Substrate/JointCoherenceAscentExtensions.lean",
+  "Foundation/Rung0_Substrate/JointCoherenceConvergence.lean",
+  "Foundation/Rung0_Substrate/JointCoherenceConvergenceUC.lean",
+  "Foundation/Rung0_Substrate/KKT.lean",
+  "Foundation/Rung0_Substrate/Kuramoto.lean",
+  "Foundation/Rung0_Substrate/LaSalle.lean",
+  "Foundation/Rung0_Substrate/NestedDepth.lean",
+  "Foundation/Rung0_Substrate/NurseryTransactionInvariants.lean",
+  "Foundation/Rung0_Substrate/NurseryTransactionLifecycle.lean",
+  "Foundation/Rung0_Substrate/OnlineAddressedLearning.lean",
+  "Foundation/Rung0_Substrate/PhaseAlignmentInstantiation.lean",
+  "Foundation/Rung0_Substrate/ProjectedAscent.lean",
+  "Foundation/Rung0_Substrate/ProtectedInnovationUpdate.lean",
+  "Foundation/Rung0_Substrate/R0Interval.lean",
+  "Foundation/Rung0_Substrate/R0Monotone.lean",
+  "Foundation/Rung0_Substrate/RegularizedProtectedInnovation.lean",
+  "Foundation/Rung0_Substrate/RetentionPlasticity.lean",
+  "Foundation/Rung0_Substrate/SequentialAddressedLearning.lean",
+  "Foundation/Rung0_Substrate/ThermalJointCoherenceAscent.lean",
+  "Foundation/Rung0_Substrate/UniversalCoherenceProduction.lean",
+  "Foundation/Rung0_Substrate/VortexMarginality.lean",
+  "ci/lean_cache.py",
+  "docs/COHERENCE_FIRST_FOUNDATION.md",
+  "experiments/lm_core/formalization/joint_ascent_extensions/formal_check.py",
+  "experiments/lm_core/hypotheses/LMHYP-0045.json",
+  "experiments/lm_core/run_exact_python.sh",
+  "experiments/lm_core/theory/joint_ascent",
+  "lake-manifest.json",
+  "lakefile.toml",
+  "lean-toolchain",
+  "program/packets/LM-CORE-RIG.json"
+ ],
+ "write_paths": [
+  "experiments/lm_core/formalization/joint_ascent_extensions/artifacts/registered"
+ ],
+ "dependencies": [],
+ "protocol_evidence_id": null,
+ "scheduling": {
+  "concurrency_group": "formal-joint-ascent-extensions",
+  "conflicts_with": [],
+  "priority": "P1",
+  "resource_class": "formalization"
+ }
+}

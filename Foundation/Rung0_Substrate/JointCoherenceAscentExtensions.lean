@@ -52,6 +52,12 @@ HONEST SCOPE (do not round up).
   (`FiedlerEdgeIntegrity.lean`, `ModeMap.lean`: no Weyl / min-max). (c) PERSISTENCE of simplicity along the
   trajectory, needed to use the Fiedler instance on an interval, is not addressed; the Fiedler theorem is pointwise
   in `t`. The identity `∂_eλ₂ = (f_i − f_j)²` is used only through `simpleFiedlerEdgeEigenbranch_derivative`.
+  (d) SIMPLICITY IS ESSENTIAL: at a repeated eigenvalue the edge gap is not canonical
+  (`FiedlerEdgeIntegrity.equalWeightK3_repeatedFiedler_edgeGap_not_unique`, proven). (e) Do not infer that the premise
+  holds along real pruning trajectories: EXP-LT-218 (parent repo `journal/theory/2026-09-03-exp-lt-218-kbulk-fss-
+  noconverge.md`) measured the Fiedler channel degenerating to the disconnected-graph fallback in 1249 of 1250 calls.
+- `U` is not claimed convex anywhere (no result here needs it), and `r < 0` is admitted wherever only `r ≠ 0` is
+  assumed; these are the two P3 documentation notes of the LMHYP-0044 review (Decision 73082ce6).
 - All scope limits of `JointCoherenceAscent.lean` still apply: phase-only units, identical frequencies, deterministic
   flow, relaxation (bounded) capital, not the canon composite `C = I_φ·ρ`.
 -/

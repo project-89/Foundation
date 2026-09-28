@@ -33,11 +33,19 @@ HONEST SCOPE (do not round up).
   (two-sided) at every `t ≥ 0`.
 - (5) keeps uniform continuity of `D` along the trajectory as an explicit hypothesis. It is not discharged: bounded
   couplings would bound the velocities, but `clrCostSlope` is only continuous on `k > 0`, and couplings may decay toward
-  0 as `t → ∞`, so uniform continuity is not automatic from the results here.
+  0 as `t → ∞`, so uniform continuity is not automatic from the results here. (`JointCoherenceConvergenceUC.lean`
+  later discharges it, using the coupling upper bound and the continuous extension of `k/R₀(k)` at 0.)
 - NO convergence to a single equilibrium is claimed (that needs a Łojasiewicz-type argument, out of scope), and the
   equilibrium SET is described by the vanishing of the two dissipation terms, not characterized further.
 - Scope of the dynamics is that of `JointCoherenceAscent.lean`: phase-only units, identical frequencies, deterministic,
   bulk A_K channel only.
+- PRIOR ART (`experiments/lm_core/theory/joint_ascent/PRIOR_ART_EXTENSIONS.md`). The parent-repo canon-21
+  (`papers/current/lattice_theory/canon/v4_2026-02-14/21_coherent_learning_rule.md`, Theorem CLR-1 / Corollary CLR-1a)
+  proves a structurally parallel convergence to a critical SET for a different system (stochastic, K-only, with a
+  postulated two-timescale separation, via Borkar / Kushner–Yin + LaSalle). It is informal and not reused here.
+  `LaSalle.lean` + `KuramotoFlowGlobal.lean` prove a stronger statement (ω-limit points are critical) at FIXED
+  couplings only. Barbalat's lemma is textbook; it is proved in-file because Mathlib lacks it. The LaSalle line of
+  `docs/OPEN_DERIVATIONS.md` predates this file and does not bear on it.
 -/
 import Mathlib
 import Foundation.Meta

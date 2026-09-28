@@ -1,0 +1,32 @@
+{
+ "$schema": "../hypothesis.schema.json",
+ "schema_version": 1,
+ "hypothesis_id": "LMHYP-0045",
+ "definition_sha256": "29a981b6f7a6c90e28c468efb2816168fe1aff0b7f28ebaeede081fd0125ffdf",
+ "domain_id": "formal_foundations",
+ "subdomain_id": "dynamical_systems",
+ "title": "Joint coherence ascent extends to noise, positivity, a matched structural term, and convergence to the equilibrium set",
+ "statement": "Extending LMHYP-0044 on finite bond graphs: (a) with phases replaced by a finite phase alphabet whose law follows a continuous-time master equation in detailed balance with the Gibbs law (temperature T > 0) of the CURRENT couplings, and couplings following the bulk A_K drift driven by the ensemble alignment <cos>, the thermal free capital <sum_e k_e c_e>_q + T*S[q] - sum_e U(k_e) has derivative exactly T*sigma(q) + sum_e eta R0(k_e)(U'(k_e) - <c_e>_q)^2 >= 0 (sigma the finite entropy production), equals T log Z_T(k) - sum U - T*D(q||Gibbs_T(k)), and the Hebbian-decay law k' = eta(<c> - 2k/r) is also an instance; (b) in the deterministic joint flow, positive initial couplings stay positive (k(t) >= k(0) exp(-eta(1+2/r)t)), and a differentiable structural functional Lambda(k) added with the matched mobility drift keeps the structural capital monotone, with a Fiedler instance conditional on a supplied simple, differentiable eigenbranch; (c) for r > 0 the free capital is bounded above and converges, the dissipation is integrable, and the dissipation tends to zero, so every forward trajectory from positive couplings approaches the joint equilibrium set.",
+ "kind": "formal",
+ "state": "open",
+ "state_authority": "reviewed_synthesis_only",
+ "claim_ceiling": {
+  "max_rung": 0,
+  "statement": "Finite theorems only. Not covered: the torus/Langevin diffusion limit and sparse local moves (finite alphabet, complete-support rates), heterogeneous frequencies, amplitudes, the canon composite C = I_phi * rho, convergence to a single equilibrium (Lojasiewicz), omega-limit invariance, global existence of solutions (assumed), the unconditional Fiedler instance (eigenbranch existence, differentiability and persistence of simplicity are premises; a proven repeated-eigenvalue counterexample shows simplicity is essential), survival of couplings (ascent is compatible with extinction; the annealed single-bond limit has no positive fixed point for r < 8.2023), sustained growth, and any empirical, capability, or rung credit."
+ },
+ "strongest_falsifier": "Any of the four Lean modules fails to build, rests on sorry or an axiom outside the blessed three, or any of the seven registered hostile mutations (thermal dissipation with -T*sigma; bridge with +T*D; positivity without decay; structural dissipation with the wrong sign; capital bound without its r/4 term; coupling bound with min instead of max; k/R0(k) -> 1 instead of 2 at 0) elaborates.",
+ "synthesis_note": "Proposed 2026-09-28 after LMHYP-0044 (Decision 73082ce6). Sources Foundation/Rung0_Substrate/{ThermalJointCoherenceAscent, JointCoherenceAscentExtensions, JointCoherenceConvergence, JointCoherenceConvergenceUC}.lean; numerics and the four-modality prior-art sweep (PRIOR_ART_EXTENSIONS.md; builder check PRIOR_ART.md section 10) under experiments/lm_core/theory/joint_ascent/. Prior art: LT-67 and the max-entropy note are the adiabatic single-bond shadow of (a); the identity in (a) is the standard nonequilibrium free-energy balance of stochastic thermodynamics; canon-21 Theorem CLR-1 is a structurally parallel but different (stochastic, K-only, two-timescale) convergence-to-critical-set result; no in-tree duplicate. The NPD finding (no capital + beta*NPD ascent law; canon NPD level-counting defect) is recorded as theory scratch and is not part of this claim. Open until a registered formal Work, independent review and Decision.",
+ "parent_hypothesis_ids": [
+  "LMHYP-0044"
+ ],
+ "competing_hypothesis_ids": [],
+ "links": {
+  "work_ids": [],
+  "claim_ids": [],
+  "lean_declarations": [],
+  "architecture_ids": [
+   "LEARNING"
+  ],
+  "evidence": []
+ }
+}

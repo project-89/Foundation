@@ -49,6 +49,16 @@ HONEST SCOPE (do not round up).
   moves, the Fiedler/structural channel, amplitudes, heterogeneous frequencies and coupling-positivity invariance are not
   covered here. Temperature `T` is fixed.
 - The canon composite `C = I_φ·ρ` is NOT the monotone quantity; see `JointCoherenceAscent.lean`.
+- ASCENT IS NOT SURVIVAL. A non-decreasing capital is compatible with couplings decaying to zero. In the fully annealed
+  single-bond continuum limit (`⟨c⟩ = R₀(k)`, drift `η(R₀² − 2k/r)`) there is no positive fixed point for
+  `r < 8.2023` (`certs/annealed_extinction/annealed_extinction_cert.py`), which includes the operating `r ≈ 6.92`:
+  there the capital ascends toward extinction. This file assumes no timescale separation and makes no claim about
+  that regime either way.
+- The finite-grid / torus-limit boundary is shared with the governed sibling program
+  `docs/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-28/` (and `ContinuumThermodynamicLimitTransfer.lean`), which
+  names the Fokker–Planck / diffusion limit as its own open item. Terminology: "joint" here is the continuous-time
+  (phase law, couplings) flow; it is unrelated to the sealed Phase-41 discrete two-step process
+  (`TargetCausalTwoStepCLRJointProcess.lean`) and to the LT-192 "Thermal CLR" stub in `docs/LT_MAP.md`.
 -/
 import Mathlib
 import Foundation.Meta

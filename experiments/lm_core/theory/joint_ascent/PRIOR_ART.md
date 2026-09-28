@@ -224,3 +224,10 @@ The adiabatic single-bond version was already in the corpus. The contribution is
 - The finite-difference rate matched `T·σ + Σ ηR₀(U′ − ⟨c⟩)²` to 3.2e-4 relative, which is the limit of the
   finite-difference step near small q.
 - The Gibbs bound held at every step.
+
+**Erratum (from the extensions sweep, `PRIOR_ART_EXTENSIONS.md` §1/§6).**
+- Item 14 of §1 says no Fisher/mobility-metric machinery exists anywhere in the tree. That should read "no
+  *Lean-formalized* machinery."
+- An informal Fisher–Rao metric on K, `g_FR(K) = R₀′(K)`, exists in the parent repo's
+  `coherence_landscape_manifold.md` (with a fixed-`c = 1`, single-equilibrium Proposition 2.1).
+- The obstacle and the conclusion are unchanged.
