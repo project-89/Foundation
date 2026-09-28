@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "93e44fd559c997879ef8c400dac27f1b5e83d97bcdb2976f7777b9de6534eaee",
+    "9ab55bc62e5b6209b68bb03a9ac815e651469a65ae9e1033bcaab144a9b94349",
+    "9d0df15c0a1573bac9e109a55d299412c2ce29c32c88abf12c7a0b4b16dc55e2"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-v07-two-system",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4addaff42ff554008e40fcb3684bff3b",
+          "experiments/lm_core/research_manifests/lmw2-4addaff42ff554008e40fcb3684bff3b.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/two_system/artifacts/v07_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4addaff42ff554008e40fcb3684bff3b"
+        ]
+      },
+      "statement": "Grant at ceiling nursery-v07-two-system (max_rung 0) only: accept the registered run (candidate 9ab55bc6..., work lmw2-4addaff4...) as reproducible rung-0 development evidence for organism v0.7 on W1, seeds 1-5. Granted: CONSOLIDATION_EFFICACY_G1 (5/5) and ARCHIVE_DISCONNECTED (5/5) as relative/mechanistic findings only -- absolute G1_heldout (0.733) stays well below v06-organ (0.946) and no-arbitration (0.900). GEN_G1 passes 5/5. Failed: Gate rungs R2 (2/5), R4 (1/5), R5 (1/5), R6 (0/5); GEN_G2 (0/5, at chance); CONSOLIDATION_EFFICACY_G2 (0/5); BEATS_EQUAL_STORAGE_G1 (3/5, close miss) and _G2 (0/5). GEN_G2_BEATS_DIGITAL (5/5) is a below-chance-baseline artifact, never citable as G2-generalization evidence. No capability, growth, substrate-advantage, retention-over-time, or physical-law claim. LMHYP-0012/0009/0010 remain open under reviewed_synthesis_only; no hypothesis state change."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "d5550178164aa66b9cdefeead6688e2fd0f18182cbc7d782604be50422ca2669",
+    "role": "decision_maker",
+    "session_id": "20260928T185430Z-fresh-lm-core-evidence-adjudicator-1d0ad2cd"
+  },
+  "display_id": "NURSERY_V07_TWO_SYSTEM",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260928T094435Z-codex-retention-sensitivity-v12-author-272ed4ea",
+      "20260928T142315Z-codex-retention-builder-v1-4-94671b09",
+      "20260928T185030Z-fresh-lm-core-software-referee-aa12f5f8"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "23f67502aaeae71c9e5cc92da681c690324adf0b",
+  "integration_tree": "84a50b74b9fc11c46e2f9bc603449d5e66b55707",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4addaff42ff554008e40fcb3684bff3b",
+      "experiments/lm_core/research_manifests/lmw2-4addaff42ff554008e40fcb3684bff3b.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/two_system/artifacts/v07_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4addaff42ff554008e40fcb3684bff3b"
+    ]
+  },
+  "object_sha256": "fcc3027bec75e9423f9856399c2517e7cbe87ea66882617099065a0e62bbff08",
+  "object_type": "decision",
+  "prepublication_commit": "378b066e1c3f70aded465c64fdfcb6d759b103f6",
+  "prepublication_tree": "ee6125cf884fa02b26c09ed2f3e7b11ac4dbe11c",
+  "report": {
+    "bytes": 17257,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4addaff42ff554008e40fcb3684bff3b/NURSERY_V07_DECISION.md",
+    "sha256": "d5550178164aa66b9cdefeead6688e2fd0f18182cbc7d782604be50422ca2669"
+  },
+  "review_sha256s": [
+    "93e44fd559c997879ef8c400dac27f1b5e83d97bcdb2976f7777b9de6534eaee"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-4addaff42ff554008e40fcb3684bff3b",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "9d0df15c0a1573bac9e109a55d299412c2ce29c32c88abf12c7a0b4b16dc55e2"
+}
