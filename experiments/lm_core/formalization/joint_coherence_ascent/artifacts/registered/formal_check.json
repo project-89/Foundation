@@ -1,0 +1,91 @@
+{
+ "axioms": {
+  "all_blessed": true,
+  "bases": {
+   "clrCost_hasDerivAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "clrDrift_eq_mobility_form": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "clrMobility_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "joint_coherence_ascent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "joint_descent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "joint_dissipation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "sum_mul_phaseGrad": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "returncode": 0
+ },
+ "build": {
+  "log_tail": "Build completed successfully (8498 jobs).\n",
+  "returncode": 0,
+  "seconds": 15.6
+ },
+ "declarations": [
+  "bondDiff",
+  "energy",
+  "phaseGrad",
+  "sum_mul_phaseGrad",
+  "joint_dissipation",
+  "joint_descent",
+  "clrMobility",
+  "clrCostSlope",
+  "clrDrift_eq_mobility_form",
+  "clrMobility_nonneg",
+  "clrCost",
+  "clrCost_hasDerivAt",
+  "freeCapital",
+  "joint_coherence_ascent",
+  "node_joint_dissipation",
+  "node_clrDrift_eq_mobility_form",
+  "node_joint_coherence_ascent"
+ ],
+ "hostile_mutations": {
+  "M1_flipped_mobility_sign": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-dcf6172a2a096ff61e345fb64aae8cd2/20260928T083312Z-4aae8cd2-check-joint-coherence-as-32689adc/tmp/tmpd2oq87ge/M1_flipped_mobility_sign.lea",
+   "returncode": 1,
+   "seconds": 47.1
+  },
+  "M2_euclidean_mobility": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-dcf6172a2a096ff61e345fb64aae8cd2/20260928T083312Z-4aae8cd2-check-joint-coherence-as-32689adc/tmp/tmpd2oq87ge/M2_euclidean_mobility.lean:1",
+   "returncode": 1,
+   "seconds": 38.3
+  },
+  "M3_wrong_dissipation_sign": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-dcf6172a2a096ff61e345fb64aae8cd2/20260928T083312Z-4aae8cd2-check-joint-coherence-as-32689adc/tmp/tmpd2oq87ge/M3_wrong_dissipation_sign.le",
+   "returncode": 1,
+   "seconds": 37.2
+  }
+ },
+ "module": "Foundation.Rung0_Substrate.JointCoherenceAscent",
+ "source": "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+ "source_sha256": "afaee1c8e005a58fb3b149a93d6dcba54fd7899e4e0bf6de12c7a51bef8df246",
+ "verdict": "FORMAL_CHECK_PASS"
+}

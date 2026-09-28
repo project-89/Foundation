@@ -1,0 +1,109 @@
+{
+  "causal_inputs": [
+    "ce848c8198957c20d07a3c73b9ba729136217090d9cd68d521f507069d0a06b2",
+    "dcebbb6e2f23a2f217af0066c44b18b5a6ed8a2f60d8f583516dbf4335588bb6",
+    "f3145a3e9cd214ef78324e66d87d5cfad69b3d80937e79e8208e4720b63719ee"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0044-joint-coherence-ascent-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/Bessel.lean",
+          "Foundation/Rung0_Substrate/BesselDeriv.lean",
+          "Foundation/Rung0_Substrate/CLR.lean",
+          "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+          "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+          "ci/lean_cache.py",
+          "docs/COHERENCE_FIRST_FOUNDATION.md",
+          "experiments/lm_core/formalization/joint_coherence_ascent/formal_check.py",
+          "experiments/lm_core/hypotheses/LMHYP-0044.json",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf6172a2a096ff61e345fb64aae8cd2",
+          "experiments/lm_core/research_manifests/lmw2-dcf6172a2a096ff61e345fb64aae8cd2.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "experiments/lm_core/theory/joint_ascent",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/joint_coherence_ascent/artifacts/registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf6172a2a096ff61e345fb64aae8cd2"
+        ]
+      },
+      "statement": "Grant at ceiling lmhyp-0044-joint-coherence-ascent-v1 (max_rung 0) only: source SHA-256 afaee1c8e005a58fb3b149a93d6dcba54fd7899e4e0bf6de12c7a51bef8df246 (16533 bytes) proves the joint dissipation identity, the mobility form of the bulk A_K drift, and non-decreasing free coherence capital for the deterministic, phase-only, identical-frequency Kuramoto flow with the bulk CLR on positive couplings; FORMAL_CHECK_PASS, blessed-only axioms on all 7 theorems, 3/3 hostile mutations failed, independently re-verified (source hash/bytes, escape-hatch grep, theorem text). Two P3 documentation-only punches (unproven convex framing of U; missing r<0 note) do not narrow it. NOT granted: canon composite C=I_phi*rho, Fiedler/structural channel, amplitudes, heterogeneous frequencies, Langevin noise, positivity invariance, convergence, sustained growth, empirical validation, capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "219125b63e25cd0dbffc838a821dfdfa0743b0013d7143942cc5f602983de7a4",
+    "role": "decision_maker",
+    "session_id": "20260928T085705Z-fresh-lm-core-evidence-adjudicator-474529b0"
+  },
+  "display_id": "LMFORMAL_JOINT_COHERENCE_ASCENT_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260928T081920Z-codex-retention-sensitivity-v12-author-b46f56b7",
+      "20260928T083530Z-codex-retention-builder-v1-4-06517920",
+      "20260928T085236Z-fresh-lm-core-software-referee-6df79813"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "58095361982b340af873002e9e76727b18241b6e",
+  "integration_tree": "0b3752c79b1cc9234d1672234726d1311945add6",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/Bessel.lean",
+      "Foundation/Rung0_Substrate/BesselDeriv.lean",
+      "Foundation/Rung0_Substrate/CLR.lean",
+      "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+      "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+      "ci/lean_cache.py",
+      "docs/COHERENCE_FIRST_FOUNDATION.md",
+      "experiments/lm_core/formalization/joint_coherence_ascent/formal_check.py",
+      "experiments/lm_core/hypotheses/LMHYP-0044.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf6172a2a096ff61e345fb64aae8cd2",
+      "experiments/lm_core/research_manifests/lmw2-dcf6172a2a096ff61e345fb64aae8cd2.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/theory/joint_ascent",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/joint_coherence_ascent/artifacts/registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf6172a2a096ff61e345fb64aae8cd2"
+    ]
+  },
+  "object_sha256": "73082ce6a9e74045b292693bdfe065875457738e443f04e8e393524f70eb242f",
+  "object_type": "decision",
+  "prepublication_commit": "427e7c6ce9e1a42600aea9bde2278284ed50ef83",
+  "prepublication_tree": "dba62e6c9217c3e52275fb4350ad2f336b17048a",
+  "report": {
+    "bytes": 10960,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dcf6172a2a096ff61e345fb64aae8cd2/LMFORMAL_JOINT_DECISION.md",
+    "sha256": "219125b63e25cd0dbffc838a821dfdfa0743b0013d7143942cc5f602983de7a4"
+  },
+  "review_sha256s": [
+    "ce848c8198957c20d07a3c73b9ba729136217090d9cd68d521f507069d0a06b2"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-dcf6172a2a096ff61e345fb64aae8cd2",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "f3145a3e9cd214ef78324e66d87d5cfad69b3d80937e79e8208e4720b63719ee"
+}

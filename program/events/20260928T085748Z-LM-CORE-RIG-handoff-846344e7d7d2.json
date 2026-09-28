@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-28T08:57:48.864576Z",
+  "branch": "claude/review-joint",
+  "commit": "3f3ad336ed33fcff75c285f4e948acdb79745148",
+  "content_sha256": "846344e7d7d2903dcd1dd5e67279050c6e556ba8f517e18e0f3bf7355f4dc491",
+  "id": "20260928T085748Z-LM-CORE-RIG-handoff-846344e7d7d2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate the review branch into main; address P3 docs in a later revision."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260928T085705Z-fresh-lm-core-evidence-adjudicator-474529b0",
+    "status": "complete",
+    "summary": "Published independent Decision for LMFORMAL_JOINT_COHERENCE_ASCENT_V1: complete, credit granted only at the registered ceiling (max_rung 0, LMHYP-0044 formalize). Two P3 documentation punches do not narrow the claim. NOT granted: canon composite, Fiedler/structural, amplitudes, heterogeneous frequencies, noise, positivity invariance, convergence, growth, empirical or capability credit.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-dcf6172a2a096ff61e345fb64aae8cd2"
+    ]
+  },
+  "schema_version": 1
+}
