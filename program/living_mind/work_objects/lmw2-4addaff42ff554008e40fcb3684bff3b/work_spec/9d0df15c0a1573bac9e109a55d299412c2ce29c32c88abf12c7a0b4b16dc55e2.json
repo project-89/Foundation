@@ -1,0 +1,98 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "4addaff42ff554008e40fcb3684bff3b78f2b3c833c024755188cb44afe12384",
+    "role": "author",
+    "session_id": "20260928T094435Z-codex-retention-sensitivity-v12-author-272ed4ea"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-v07-two-system",
+      "max_rung": 0,
+      "statement": "Development evidence only: per-arm results of organism v0.7 and its replay, arbitration and storage controls on world W1 at the frozen thresholds; any consolidation-efficacy or generalization pass is bounded to this organism, this world's codes and these splits. No capability, growth, substrate-advantage, retention-over-time, or physical-law claim."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_V07_TWO_SYSTEM",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/two_system/run_2s.py",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/two_system/artifacts/v07_registered"
+      ],
+      "command_id": "RUN_NURSERY_V07_TWO_SYSTEM",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "9d0df15c0a1573bac9e109a55d299412c2ce29c32c88abf12c7a0b4b16dc55e2",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "6e0cd26e2a0d761d369999ebfe9dbef9a1c394bf",
+  "prepublication_tree": "0fb1f35707f7d3fd4f742d6d217e245db4096728",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-v07-two-system-archive-consolidation",
+    "statement": "On world W1 (action-contingent reward, no answer labels) and registered seeds 1-5, does Nursery organism v0.7 (segregated fast registers with nearest-key addressing and the W1 reward rule; an archive of the organism's own surprising successes that is never read at action time; sleep that replays archived successes, balanced over the organism's own addresses, into the triadic binding organ with heterosynaptic pruning, under a cold-commit gate that restores the organ exactly when accuracy on the archive would fall; exclusive familiarity arbitration with confidence-gated proposals; design fixed on dev seeds 101-102) pass the Gate rungs and generalization cells of W1, and does consolidation show causal efficacy against LM-ARCHIVE-REPLAY's own falsifiers: no-replay and random-replay controls, an equal-storage KV store (archive bytes counted), and an archive-disconnected check? Criteria, stated prior and dev history: nursery_gate_v0/two_system/PREREG_2S.md, DESIGN.md, PRIOR_ART.md, DEEP_READ.md."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4addaff42ff554008e40fcb3684bff3b",
+      "experiments/lm_core/research_manifests/lmw2-4addaff42ff554008e40fcb3684bff3b.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/two_system/artifacts/v07_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4addaff42ff554008e40fcb3684bff3b"
+    ]
+  },
+  "work_id": "lmw2-4addaff42ff554008e40fcb3684bff3b"
+}

@@ -1,0 +1,56 @@
+{
+  "claim": {
+    "claim_id": "nursery-v07-two-system",
+    "max_rung": 0,
+    "statement": "Development evidence only: per-arm results of organism v0.7 and its replay, arbitration and storage controls on world W1 at the frozen thresholds; any consolidation-efficacy or generalization pass is bounded to this organism, this world's codes and these splits. No capability, growth, substrate-advantage, retention-over-time, or physical-law claim."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_gate_v0/two_system/run_2s.py",
+      "--out",
+      "experiments/lm_core/nursery_gate_v0/two_system/artifacts/v07_registered"
+    ],
+    "command_id": "RUN_NURSERY_V07_TWO_SYSTEM",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_V07_TWO_SYSTEM",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "fb5377e12784b4d2e0c010f662834c793570c00a9b8d783214351e24ae22653f",
+      "hypothesis_id": "LMHYP-0012",
+      "relation": "test",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "test",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "test",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": null,
+  "question": "On world W1 (action-contingent reward, no answer labels) and registered seeds 1-5, does Nursery organism v0.7 (segregated fast registers with nearest-key addressing and the W1 reward rule; an archive of the organism's own surprising successes that is never read at action time; sleep that replays archived successes, balanced over the organism's own addresses, into the triadic binding organ with heterosynaptic pruning, under a cold-commit gate that restores the organ exactly when accuracy on the archive would fall; exclusive familiarity arbitration with confidence-gated proposals; design fixed on dev seeds 101-102) pass the Gate rungs and generalization cells of W1, and does consolidation show causal efficacy against LM-ARCHIVE-REPLAY's own falsifiers: no-replay and random-replay controls, an equal-storage KV store (archive bytes counted), and an archive-disconnected check? Criteria, stated prior and dev history: nursery_gate_v0/two_system/PREREG_2S.md, DESIGN.md, PRIOR_ART.md, DEEP_READ.md.",
+  "question_key": "nursery-v07-two-system-archive-consolidation",
+  "read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/nursery_gate_v0/two_system/artifacts/v07_registered"
+  ]
+}
