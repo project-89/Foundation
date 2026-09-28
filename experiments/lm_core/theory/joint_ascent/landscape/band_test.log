@@ -1,0 +1,36 @@
+
+=== two 6-cliques, 2 bridges: n=12, bonds=32, modules=2, r=6.92, arccos(4/r)=54.7 deg
+  components M=1 intra-sync=True: 150/160 runs; capital 42.648 (range 42.648..42.648); max residual 1.3e-08
+    Jacobian at a representative: near-zero modes 1 (expect 1 gauge + 0 torus), unstable 0, top eigs [-0.0, -0.099, -0.099, -0.099]
+  components M=2 intra-sync=True: 10/160 runs; capital 41.185 (range 41.185..41.185); max residual 9.7e-13
+    Jacobian at a representative: near-zero modes 2 (expect 1 gauge + 1 torus), unstable 0, top eigs [-0.0, -0.0, -0.099, -0.099]
+    frozen lags across pruned bridges (deg): min 118.1, median 155.1, max 178.4; fraction > 54.7: 1.00; in NPD window 72-120: 0.10
+
+=== three 4-cliques in a ring, 1 bridge each: n=12, bonds=21, modules=3, r=6.92, arccos(4/r)=54.7 deg
+  components M=1 intra-sync=True: 150/160 runs; capital 27.987 (range 27.987..27.987); max residual 3.0e-14
+    Jacobian at a representative: near-zero modes 1 (expect 1 gauge + 0 torus), unstable 0, top eigs [-0.0, -0.099, -0.099, -0.099]
+  components M=2 intra-sync=True: 10/160 runs; capital 26.379 (range 25.063..26.525); max residual 9.7e-13
+    Jacobian at a representative: near-zero modes 2 (expect 1 gauge + 1 torus), unstable 0, top eigs [-0.0, -0.0, -0.099, -0.099]
+    frozen lags across pruned bridges (deg): min 98.3, median 154.7, max 176.5; fraction > 54.7: 1.00; in NPD window 72-120: 0.21
+bridge k0 = 0.001
+  start lag  30 deg (cos 0.866 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  45 deg (cos 0.707 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  50 deg (cos 0.643 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  54 deg (cos 0.588 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  56 deg (cos 0.559 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  60 deg (cos 0.500 vs 4/r 0.578): final bridge k 5.22e-07, final lag   57.9 -> stays pruned
+  start lag  70 deg (cos 0.342 vs 4/r 0.578): final bridge k 6.09e-13, final lag   69.4 -> stays pruned
+  start lag  90 deg (cos 0.000 vs 4/r 0.578): final bridge k 8.01e-15, final lag   89.7 -> stays pruned
+  start lag 120 deg (cos -0.500 vs 4/r 0.578): final bridge k -8.62e-13, final lag  119.9 -> stays pruned
+  start lag 150 deg (cos -0.866 vs 4/r 0.578): final bridge k -1.50e-12, final lag  149.9 -> stays pruned
+bridge k0 = 0.01
+  start lag  30 deg (cos 0.866 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  45 deg (cos 0.707 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  50 deg (cos 0.643 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  54 deg (cos 0.588 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  56 deg (cos 0.559 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  60 deg (cos 0.500 vs 4/r 0.578): final bridge k 2.72e+00, final lag    0.0 -> REGROWS/syncs
+  start lag  70 deg (cos 0.342 vs 4/r 0.578): final bridge k 6.00e-10, final lag   61.7 -> stays pruned
+  start lag  90 deg (cos 0.000 vs 4/r 0.578): final bridge k 8.33e-14, final lag   87.2 -> stays pruned
+  start lag 120 deg (cos -0.500 vs 4/r 0.578): final bridge k -8.32e-13, final lag  118.8 -> stays pruned
+  start lag 150 deg (cos -0.866 vs 4/r 0.578): final bridge k -1.49e-12, final lag  149.5 -> stays pruned

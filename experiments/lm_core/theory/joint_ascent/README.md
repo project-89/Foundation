@@ -47,3 +47,10 @@ proof. They select nothing and carry no credit.
     functional Λ(k), through the matched structural channel (`JointCoherenceAscentExtensions.lean`,
     `structural_coherence_ascent`). Canon NPD is not such a functional. A depth measure fit for that role would have
     to be defined anew (coupling-weighted, nesting-sensitive) and preregistered.
+- **`check_amplitude_joint.py`** checks `AmplitudeJointCoherenceAscent.lean` (Stuart–Landau units, a Landau potential,
+  and the amplitude-weighted CLR, with and without a rotating sensory drive).
+  - Setup: two triangles joined by two bridges (6 units, 8 bonds).
+  - Confined (s = 1): the rate matches D + P to 1e-8; the undriven capital never decreases; the integrated balance
+    holds to at most 3e-4 relative.
+  - Quartic-only (s = 0): Hebbian runaway. The capital still rises monotonically, but without bound.
+  - Output: `check_amplitude_joint.log`.

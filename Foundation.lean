@@ -15,6 +15,7 @@ import Foundation.Rung0_Substrate.ThermalJointCoherenceAscent
 import Foundation.Rung0_Substrate.JointCoherenceAscentExtensions
 import Foundation.Rung0_Substrate.JointCoherenceConvergence
 import Foundation.Rung0_Substrate.JointCoherenceConvergenceUC
+import Foundation.Rung0_Substrate.AmplitudeJointCoherenceAscent
 import Foundation.Rung0_Substrate.Fiedler
 import Foundation.Rung0_Substrate.FiedlerEdgeIntegrity
 import Foundation.Rung0_Substrate.R0Interval
