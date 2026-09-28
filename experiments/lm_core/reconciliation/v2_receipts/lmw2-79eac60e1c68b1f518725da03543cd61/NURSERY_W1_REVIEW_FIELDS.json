@@ -1,0 +1,72 @@
+{
+ "verdict": "PASS-WITH-NARROWING",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY_REPRODUCIBILITY",
+   "description": "Hashes bind across candidate.json/git blobs/live files; environment hash matches; analyze_w1.py reproduces analysis.json byte-exactly from official result.json; partial gate reruns (kv-equal-bytes, reservoir, all roles, seed 1; plus the expensive v06-organ/frozen/seed1 row) reproduce official rows byte-exactly.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VERDICT_ARITHMETIC",
+   "description": "Recomputed R2/R4/R5/R6/GEN_G1/GEN_G2/GEN_G2_BEATS_DIGITAL/ladder logic in analyze_w1.py against PREREG_W1.md and GATE_SCOPED_v0.md thresholds; verified full-file exact reproduction, not a sample.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PHYSICS_LEARNING_CORRECTNESS",
+   "description": "Reran smoke_w1.py (Wirtinger gradient 1.1e-8 err, v0.6-without-organ == v0.5 bit-exact, phase-sum lock, MOUTH-orthogonality, checkpoint roundtrip); cross-read EP triple-moment sign, heterosynaptic pruning formula, bond-symmetric failure depression, and the commit/reopen gate against learners_w1.py; independently confirmed the organ-only arm's register pathway is empirically silenced (mean |C[H,:]| ~500x smaller than a full-body control) via a scratch diagnostic run.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "ARM_FAIRNESS",
+   "description": "KV/reservoir see only the organism's (cue,mask); controls share identical initial structure; KV's Beta(1,1) scoring is standard. But plastic_bytes() counts 240 P-P/L-L pairs (3,840 of 35,600 bytes, 10.8%) that are verified always-zero and never written, inflating KV's equal-bytes budget from a strict 120 entries to 134 (~+12%).",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "LEAKAGE",
+   "description": "Verified every arm's episode() receives only a bool reward_fn or an independent chance-rate draw; no rule/action identity leakage; R6 observe() reveals only the documented consequence pattern, never the chained test's answer.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "DEV_SEED_HYGIENE",
+   "description": "All dev scripts/logs use only seeds 101-102, none touch registered seeds 1-5. Brief's premise that smoke used seed 103 not found in code; smoke_w1.py's incidental use of seed component '1' produces no performance metric and is outside the registered command. PREREG's 'dev seeds 101-103' claim is unevidenced for seed 103 specifically.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "INTERPRETATION_OF_G2",
+   "description": "Confirmed organ G2 held-out mean 0.2694 (~chance) with GEN_G2 failing 0/5 seeds, while GEN_G2_BEATS_DIGITAL passes 4/5 only because KV/reservoir sit well below chance (a documented anti-generalization artifact of partial-set accumulation, dev README section 4), not because the organ generalizes usefully. PREREG's claim ceiling does not address what a BEATS_DIGITAL-only pass should be read to mean.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "SCOPE_OVERCLAIM_AND_PRIOR_MATCH",
+   "description": "Claim ceiling verbatim-identical across manifest/WorkSpec/PREREG; docstrings stay in-scope. Stated prior matches outcomes on every listed criterion (R2/R4/R5/R6/GEN_G1/GEN_G2/KV-eviction). Confirmed KV passes R5 and both ladder rungs while the organ fails all three; reservoir reaches mean G1_heldout 0.8375.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PRIOR_ART_COVERAGE",
+   "description": "Read PRIOR_ART_W1_POSTREG.md (thorough, self-critical) and both files it flagged as unopened (DelayedSuccessorEligibility.lean, RewardCreditAlignment.lean). Both are toy discrete-substrate results about delayed single-action credit assignment and reward-write legality, respectively; neither decides or changes W1's design, R4/R5/R6, or RewardSegEP's reward rule -- confirmatory/tangential only. Absence of PRIOR_ART.md before registration correctly attributed to a process rule adopted after registration.",
+   "outcome": "resisted"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "ARM_FAIRNESS_BYTE_OVERCOUNT",
+   "description": "plastic_bytes() includes 120 P-P and 120 L-L pairs that are provably always-zero and never written by RewardSegEP, inflating the candidate's claimed 35,600-byte / 134-entry 'equal bytes' KV budget by about 11% (strict figure: 31,760 bytes / 120 entries). Unlikely to reverse KV's qualitative pattern but is a real, previously-undocumented measurement error in the fairness premise.",
+   "severity": "P2"
+  },
+  {
+   "punch_id": "GEN_G2_BEATS_DIGITAL_OVERREAD_RISK",
+   "description": "GEN_G2_BEATS_DIGITAL passing 4/5 seeds while GEN_G2 itself fails 0/5 at chance is easy to misread as compositional-generalization evidence; it mechanistically reflects the digital baselines' own below-chance anti-generalization artifact on this covering design. The frozen claim ceiling does not address this case explicitly. Recommended exact wording given in TOY_REVIEW.md.",
+   "severity": "P2"
+  },
+  {
+   "punch_id": "PREREG_SEED103_UNEVIDENCED",
+   "description": "PREREG_W1.md and the manifest state design choices were fixed on 'dev seeds 101-103', but no script, log, or result file in artifacts/dev_w1/ shows seed 103 ever used -- only 101 and 102 appear. Minor documentation-precision issue.",
+   "severity": "P3"
+  },
+  {
+   "punch_id": "PRIOR_ART_PREREG_TIMING",
+   "description": "PRIOR_ART.md did not exist before registration because the pipeline rule requiring it postdates this work's registration. The post-registration sweep is thorough; its two named completeness-critique gaps were closed in this review and found not to bear materially on the frozen design. Recorded as a process note per task instructions, not a defect of this run.",
+   "severity": "P3"
+  }
+ ]
+}
