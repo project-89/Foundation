@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-28T21:02:44.037790Z",
+  "branch": "claude/review-amp",
+  "commit": "5cbeb43f04d4313ac5eb2a65d9931e4b98b1f397",
+  "content_sha256": "06050c71a80c19f98359dcdaf528905f053548873cec9c06f7d4cacca237ed8d",
+  "id": "20260928T210244Z-LM-CORE-RIG-handoff-06050c71a80c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate; update ledger §4; disambiguate amplitudeWeightedCoherence vs I_phi in a later doc revision."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260928T210218Z-fresh-lm-core-evidence-adjudicator-287df43e",
+    "status": "complete",
+    "summary": "Published independent Decision for LMFORMAL_AMPLITUDE_JOINT_ASCENT_V1: complete, grant only at the registered ceiling (max_rung 0, LMHYP-0046 formalize). Two P3 documentation punches narrow nothing. NOT granted: Hermitian/diffusive/inhibition instances, boundedness/convergence, positivity invariance, global existence, canon composite, negentropy capital, EP rule, empirical or capability credit.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-80be22fc8e651a49bb8ab4d04a77a0ea"
+    ]
+  },
+  "schema_version": 1
+}

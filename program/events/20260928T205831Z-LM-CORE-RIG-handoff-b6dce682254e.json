@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-28T20:58:31.128812Z",
+  "branch": "claude/review-amp",
+  "commit": "6c27a7ddac6c9f789d1caf9ea77511f4cbf8dc3b",
+  "content_sha256": "b6dce682254e8bee0a59abdedf076a0067f613c7723fdd182e154adb87558f53",
+  "id": "20260928T205831Z-LM-CORE-RIG-handoff-b6dce682254e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate bc1c30ce."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260928T205807Z-fresh-lm-core-software-referee-57a255b9",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate bc1c30ce (LMFORMAL_AMPLITUDE_JOINT_ASCENT_V1, LMHYP-0046 formalize, max_rung 0). Custody binds; own axiom audit over all 10 theorems reproduces the blessed three; all 4 mutations re-elaborated and argued false, plus one referee mutation failing; statement fidelity hand-checked incl. the canon amplitudeWeightedCoherence bridge; numerics reproduced and independently checked to 1.1e-9; prior art honest; no overclaim. Two P3 documentation punches.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-80be22fc8e651a49bb8ab4d04a77a0ea"
+    ]
+  },
+  "schema_version": 1
+}
