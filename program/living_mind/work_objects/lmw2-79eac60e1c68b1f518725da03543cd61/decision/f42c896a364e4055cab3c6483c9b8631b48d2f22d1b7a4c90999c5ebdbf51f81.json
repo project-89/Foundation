@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "1cf2682f0e5b11557e3f5df64ce7192905d39d7088c14492b2b22738f8edbd20",
+    "a9a1f194e67fb00dc57819c0daee11513718e74f3e5cbbf68fb26c26de464b1a",
+    "d189d742a3ada6d11d2fb4f0c2e5a588de4cdcf2eb9301de7b1f22cb906f798f"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-w1-binding-organ",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-79eac60e1c68b1f518725da03543cd61",
+          "experiments/lm_core/research_manifests/lmw2-79eac60e1c68b1f518725da03543cd61.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/w1/artifacts/w1_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-79eac60e1c68b1f518725da03543cd61"
+        ]
+      },
+      "statement": "Grant at ceiling nursery-w1-binding-organ (max_rung 0) only: accept the recorded per-arm/rung dev evidence for v0.6's organ vs. KV/reservoir/v06-bind/v05-reward on W1, seeds 1-5, as tabulated (organ: R2/GEN_G1 pass, R4/R5/R6/ladder/GEN_G2 fail; KV: R2/R5/ladder pass), bounded to this organ/world/codes/splits. NOT granted: no higher rung; no capability, growth, substrate-advantage, retention, or physical-law claim; no G2 generalization credit (GEN_G2 fails 0/5 at chance; the 4/5 BEATS_DIGITAL pass is a below-chance-baseline artifact, not generalization). LMHYP-0009/0010 unchanged."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "46727257c0e5f74c9e33ff9e04751f0bb567c41bea67bfe253478038c67b6752",
+    "role": "decision_maker",
+    "session_id": "20260928T031414Z-fresh-lm-core-evidence-adjudicator-4ae5c064"
+  },
+  "display_id": "NURSERY_W1_BINDING_ORGAN",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260928T013924Z-codex-retention-sensitivity-v12-author-d7015348",
+      "20260928T014251Z-codex-retention-builder-v1-4-1903067a",
+      "20260928T030820Z-fresh-lm-core-software-referee-b878ab8d"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "41700549c0f4c4a4a9edfc1d6a97a6d4a14dcaee",
+  "integration_tree": "40dfc89df51cc4a2899b19d87a152ac526916138",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79eac60e1c68b1f518725da03543cd61",
+      "experiments/lm_core/research_manifests/lmw2-79eac60e1c68b1f518725da03543cd61.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/w1/artifacts/w1_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79eac60e1c68b1f518725da03543cd61"
+    ]
+  },
+  "object_sha256": "f42c896a364e4055cab3c6483c9b8631b48d2f22d1b7a4c90999c5ebdbf51f81",
+  "object_type": "decision",
+  "prepublication_commit": "ff92b69663ff2831a0e52fa3df1e8bb579fa86c2",
+  "prepublication_tree": "adb550e56e93cb4627502ccbbaa8955e8ee22d9c",
+  "report": {
+    "bytes": 16050,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-79eac60e1c68b1f518725da03543cd61/NURSERY_W1_TOY_DECISION.md",
+    "sha256": "46727257c0e5f74c9e33ff9e04751f0bb567c41bea67bfe253478038c67b6752"
+  },
+  "review_sha256s": [
+    "a9a1f194e67fb00dc57819c0daee11513718e74f3e5cbbf68fb26c26de464b1a"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-79eac60e1c68b1f518725da03543cd61",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d189d742a3ada6d11d2fb4f0c2e5a588de4cdcf2eb9301de7b1f22cb906f798f"
+}
