@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-28T14:41:17.339961Z",
+  "branch": "claude/review-joint-ext",
+  "commit": "3099e5b57e2bb7c38e6ec8d3529794952eef150e",
+  "content_sha256": "e8e22f9b304e00608cd64e15145a3dfb1b9768e7e12549894b3713adf4d08876",
+  "id": "20260928T144117Z-LM-CORE-RIG-handoff-e8e22f9b304e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate the review branch into main; update ledger §8; address P3 docs in a later revision."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260928T144051Z-fresh-lm-core-evidence-adjudicator-6ba940d1",
+    "status": "complete",
+    "summary": "Published independent Decision for LMFORMAL_JOINT_ASCENT_EXTENSIONS_V1: complete, credit granted only at the registered ceiling (max_rung 0, LMHYP-0045 formalize). Three P3 documentation punches do not narrow the claim. NOT granted: torus/Langevin limit, sparse moves, heterogeneous frequencies, amplitudes, canon composite, single-equilibrium convergence, omega-limit invariance, unconditional Fiedler or persistence of simplicity, coupling survival, growth, empirical or capability credit.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-40d6f0a165f051cf4fe6b359b5d48c2e"
+    ]
+  },
+  "schema_version": 1
+}
