@@ -1,0 +1,115 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_REPRODUCIBILITY",
+      "description": "Hashes bind across candidate.json/git blobs/live files; environment hash matches; analyze_w1.py reproduces analysis.json byte-exactly from official result.json; partial gate reruns (kv-equal-bytes, reservoir, all roles, seed 1; plus the expensive v06-organ/frozen/seed1 row) reproduce official rows b",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Recomputed R2/R4/R5/R6/GEN_G1/GEN_G2/GEN_G2_BEATS_DIGITAL/ladder logic in analyze_w1.py against PREREG_W1.md and GATE_SCOPED_v0.md thresholds; verified full-file exact reproduction, not a sample.",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PHYSICS_LEARNING_CORRECTNESS",
+      "description": "Reran smoke_w1.py (Wirtinger gradient 1.1e-8 err, v0.6-without-organ == v0.5 bit-exact, phase-sum lock, MOUTH-orthogonality, checkpoint roundtrip); cross-read EP triple-moment sign, heterosynaptic pruning formula, bond-symmetric failure depression, and the commit/reopen gate against learners_w1.py; ",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ARM_FAIRNESS",
+      "description": "KV/reservoir see only the organism's (cue,mask); controls share identical initial structure; KV's Beta(1,1) scoring is standard. But plastic_bytes() counts 240 P-P/L-L pairs (3,840 of 35,600 bytes, 10.8%) that are verified always-zero and never written, inflating KV's equal-bytes budget from a stric",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "LEAKAGE",
+      "description": "Verified every arm's episode() receives only a bool reward_fn or an independent chance-rate draw; no rule/action identity leakage; R6 observe() reveals only the documented consequence pattern, never the chained test's answer.",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "DEV_SEED_HYGIENE",
+      "description": "All dev scripts/logs use only seeds 101-102, none touch registered seeds 1-5. Brief's premise that smoke used seed 103 not found in code; smoke_w1.py's incidental use of seed component '1' produces no performance metric and is outside the registered command. PREREG's 'dev seeds 101-103' claim is une",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INTERPRETATION_OF_G2",
+      "description": "Confirmed organ G2 held-out mean 0.2694 (~chance) with GEN_G2 failing 0/5 seeds, while GEN_G2_BEATS_DIGITAL passes 4/5 only because KV/reservoir sit well below chance (a documented anti-generalization artifact of partial-set accumulation, dev README section 4), not because the organ generalizes usef",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM_AND_PRIOR_MATCH",
+      "description": "Claim ceiling verbatim-identical across manifest/WorkSpec/PREREG; docstrings stay in-scope. Stated prior matches outcomes on every listed criterion (R2/R4/R5/R6/GEN_G1/GEN_G2/KV-eviction). Confirmed KV passes R5 and both ladder rungs while the organ fails all three; reservoir reaches mean G1_heldout",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PRIOR_ART_COVERAGE",
+      "description": "Read PRIOR_ART_W1_POSTREG.md (thorough, self-critical) and both files it flagged as unopened (DelayedSuccessorEligibility.lean, RewardCreditAlignment.lean). Both are toy discrete-substrate results about delayed single-action credit assignment and reward-write legality, respectively; neither decides ",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_W1_BINDING_ORGAN",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260928T014251Z-codex-retention-builder-v1-4-1903067a"
+  },
+  "object_sha256": "a9a1f194e67fb00dc57819c0daee11513718e74f3e5cbbf68fb26c26de464b1a",
+  "object_type": "review",
+  "prepublication_commit": "97ac1bc3acf5a4f7c6d932dec7e91490129d83c1",
+  "prepublication_tree": "05c4af9040785448d3dd7b07901dac6d731ce3bb",
+  "punches": [
+    {
+      "description": "plastic_bytes() includes 120 P-P and 120 L-L pairs that are provably always-zero and never written by RewardSegEP, inflating the candidate's claimed 35,600-byte / 134-entry 'equal bytes' KV budget by about 11% (strict figure: 31,760 bytes / 120 entries). Unlikely to reverse KV's qualitative pattern ",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "punch_id": "ARM_FAIRNESS_BYTE_OVERCOUNT",
+      "severity": "P2"
+    },
+    {
+      "description": "GEN_G2_BEATS_DIGITAL passing 4/5 seeds while GEN_G2 itself fails 0/5 at chance is easy to misread as compositional-generalization evidence; it mechanistically reflects the digital baselines' own below-chance anti-generalization artifact on this covering design. The frozen claim ceiling does not addr",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "punch_id": "GEN_G2_BEATS_DIGITAL_OVERREAD_RISK",
+      "severity": "P2"
+    },
+    {
+      "description": "PREREG_W1.md and the manifest state design choices were fixed on 'dev seeds 101-103', but no script, log, or result file in artifacts/dev_w1/ shows seed 103 ever used -- only 101 and 102 appear. Minor documentation-precision issue.",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "punch_id": "PREREG_SEED103_UNEVIDENCED",
+      "severity": "P3"
+    },
+    {
+      "description": "PRIOR_ART.md did not exist before registration because the pipeline rule requiring it postdates this work's registration. The post-registration sweep is thorough; its two named completeness-critique gaps were closed in this review and found not to bear materially on the frozen design. Recorded as a ",
+      "evidence_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+      "punch_id": "PRIOR_ART_PREREG_TIMING",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 15305,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-79eac60e1c68b1f518725da03543cd61/NURSERY_W1_TOY_REVIEW.md",
+    "sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "1a6dfa493f62fe1bf45b8fe83c1c42bb04520536367e036b813f88646660d8bd",
+    "role": "software_reviewer",
+    "session_id": "20260928T030820Z-fresh-lm-core-software-referee-b878ab8d"
+  },
+  "schema_version": 2,
+  "target_sha256": "1cf2682f0e5b11557e3f5df64ce7192905d39d7088c14492b2b22738f8edbd20",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-79eac60e1c68b1f518725da03543cd61",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "d189d742a3ada6d11d2fb4f0c2e5a588de4cdcf2eb9301de7b1f22cb906f798f"
+}
