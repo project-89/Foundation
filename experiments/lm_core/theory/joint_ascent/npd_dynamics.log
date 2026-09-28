@@ -1,0 +1,14 @@
+A deterministic, identical w: time frac NPD>=1 mean 0.118 (per seed [0.01, 0.87, 0.0, 0.02, 0.01, 0.01, 0.02, 0.0]); final NPD [0, 2, 0, 0, 0, 0, 0, 0]; NPD down-jumps while capital rose [1, 1, 1, 2, 1, 2, 2, 0] (total 10); mean bridge k 2.325; min k 0.001
+B heterogeneous w (+-0.6 by module): time frac NPD>=1 mean 0.263 (per seed [0.28, 0.26, 0.26, 0.28, 0.25, 0.27, 0.25, 0.26]); final NPD [2, 0, 2, 2, 0, 2, 0, 0]; NPD down-jumps while capital rose [9, 15, 7, 8, 8, 10, 12, 11] (total 80); mean bridge k 0.005; min k 0.002
+C thermal noise T=0.6: time frac NPD>=1 mean 0.075 (per seed [0.01, 0.24, 0.02, 0.01, 0.02, 0.02, 0.27, 0.02]); final NPD [0, 0, 0, 0, 0, 0, 0, 0]; NPD down-jumps while capital rose [3, 16, 2, 1, 2, 1, 16, 2] (total 43); mean bridge k 1.749; min k 0.001
+
+Instrument check (static states):
+  two synced modules of size 1, lag  30 deg: NPD = 0
+  two synced modules of size 1, lag  85 deg: NPD = 1
+  two synced modules of size 1, lag 150 deg: NPD = 0
+  two synced modules of size 2, lag  30 deg: NPD = 0
+  two synced modules of size 2, lag  85 deg: NPD = 2
+  two synced modules of size 2, lag 150 deg: NPD = 0
+  two synced modules of size 6, lag  30 deg: NPD = 0
+  two synced modules of size 6, lag  85 deg: NPD = 2
+  two synced modules of size 6, lag 150 deg: NPD = 0
