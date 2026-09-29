@@ -120,3 +120,45 @@ contrast rate learned noise; the no-drive control matched the driven arms. It is
   (learning to learn).
 - The next test: a drive presenting a sequence of new rhythms or patterns, measuring capture cost and speed for later
   patterns against earlier ones.
+
+## 5. Learning to learn (`learning_to_learn.py`)
+
+**Hypothesis, stated before running.** Stored structure makes capturing NEW structure faster or cheaper than capturing
+the same item on a fresh lattice. **Falsifier:** no speedup, or slowdown from interference.
+
+**B. Pattern sequence** (EP teacher; `learning_to_learn.log`, `learning_to_learn_v1.json`). Episodes (teacher energy),
+sequence vs fresh:
+
+| Item | Vortices (shared structure) | Smooth random fields (unrelated) |
+|---|---|---|
+| 2 | **3 (100) vs 31 (1596)** | 84 (3620) vs 31 (1543) |
+| 3 | **11 (549) vs 36 (1972)** | FAIL (200) vs 99 |
+| 4 | **4 (166) vs 22 (1276)** | FAIL (200) vs 68 |
+
+- **Vortices:** positive transfer, 3-10× faster and 3-16× cheaper. The stored flux quantum and its surroundings just
+  move.
+- **Smooth fields:** interference.
+
+**A. Rhythm sequence** (frequency adaptation, fixed couplings).
+- The strict frequency-lock criterion (≥ 90% or 80% of sites within 0.03 or 0.05 of Ω) was never met, in the sequence
+  or fresh. The collective frequency oscillates around Ω, and the site spread is sd 0.07-0.1. Logged as `..._A_relaxed`;
+  inconclusive.
+- **With phase-coherence capture** (≥ 80% of sites with EMA coherence to Ω > 0.8; `..._A_phase.log`):
+
+| Condition | Sequence vs fresh (time units) |
+|---|---|
+| γ = 0 | 156 vs 82, 264 vs 199, 201 vs 43 |
+| γ = 0.02 | about equal |
+
+  With γ = 0 the sequence is SLOWER: interference from the old tuning, which is an unrelated family. With γ = 0.02
+  forgetting erases the old tuning.
+
+**VERDICT.** Learning-to-learn appears only when successive items SHARE STRUCTURE. Unrelated items interfere. The
+substrate stores one pattern at a time as its resting state, so what compounds here is transfer, not accumulation.
+Retention of earlier items was not measured.
+
+**Reading (a hypothesis).** Compounding growth of stored structure needs two things:
+1. **A lawful, structured world**, so that new items share structure with old ones.
+2. **A substrate that holds many items without interference:** capacity with segregation. This is the organism's
+   retention problem.
+   - The organism's G2 (transfer to held-out combinations of a rule) is this compounding test in miniature.
