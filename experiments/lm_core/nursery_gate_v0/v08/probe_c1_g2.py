@@ -53,7 +53,14 @@ class C1Learner(TwoSystemV08):
             super().sleep(org, world)
         if org.T is not None and self.sleep_log:
             cov = sorted({int(e.get("cue_idx", -1)) for e in self.archive})
-            self.c1_log.append({"sleep": len(self.sleep_log), "accepted": bool(self.sleep_log[-1][0]),
+            purity, n_cl = None, None
+            if getattr(self, "replay_balance", "register") in ("cluster", "prototype") and self.archive:
+                from learners_v08 import _sleep_clusters
+                cl = _sleep_clusters(self)
+                n_cl = len(cl)
+                purity = round(sum(max(np.bincount([max(e.get("cue_idx", 0), 0) for e in g])) for g in cl) / len(self.archive), 3)
+            self.c1_log.append({"purity": purity, "n_clusters": n_cl,
+                                "sleep": len(self.sleep_log), "accepted": bool(self.sleep_log[-1][0]),
                                 "before": round(self.sleep_log[-1][1], 3), "after": round(self.sleep_log[-1][2], 3),
                                 "archive": len(self.archive), "T_absmean": round(float(np.abs(org.T).mean()), 5),
                                 "organ_train": round(self._organ_only(org, world, "train"), 3),

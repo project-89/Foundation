@@ -249,6 +249,19 @@ def _clusters(archive, theta):
     return groups
 
 
+def _sleep_clusters(self):
+    """Offline sleep-time clusters of the archive. With cluster_by_action, entries with different rewarded actions are
+    never merged: every archived entry was rewarded, so different rewarded actions mean different stimuli."""
+    th = getattr(self, "cluster_theta", 0.42)
+    if getattr(self, "cluster_by_action", False):
+        out = []
+        for a in sorted({e["action"] for e in self.archive}):
+            grp = [e for e in self.archive if e["action"] == a]
+            out += [[grp[i] for i in g] for g in _clusters(grp, th)]
+        return out
+    return [[self.archive[i] for i in g] for g in _clusters(self.archive, th)]
+
+
 def _sleep_v08(self, org, world):
     if self.frozen or self.replay == "none" or org.T is None or not self.archive:
         return
@@ -260,7 +273,7 @@ def _sleep_v08(self, org, world):
     q[org.body.hidden] -= self.quench
     phys, B = org.phys, self.reps
     if getattr(self, "replay_balance", "register") in ("cluster", "prototype"):
-        buckets = [[self.archive[i] for i in g] for g in _clusters(self.archive, getattr(self, "cluster_theta", 0.42))]
+        buckets = _sleep_clusters(self)
         if self.replay_balance == "prototype":               # GENERATIVE replay: one consolidated literal prototype per
             protos = []                                      # cluster (mean phasor over its observed sites), replayed
             for g in buckets:                                # with fresh world-like noise and masking below

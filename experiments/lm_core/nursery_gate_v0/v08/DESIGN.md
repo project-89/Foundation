@@ -193,5 +193,27 @@ diagnostic only). Organ-only accuracy after the last sleep:
 - oracle_partial: fresh balanced presentations of only the combinations already in the organism's archive at each
   sleep. It is coverage-matched and diagnostic.
 
+**C4 results** (organ-only held-out mean; suite in brackets).
+
+| Arm | Organ-only held-out (suite) |
+|---|---|
+| actual | 0.309 (0.285) |
+| actual without the cold commit | 0.330 (0.299) |
+| prototype without the cold commit | 0.368 (0.335) |
+| **oracle_partial** (coverage-matched) | **0.463** (0.380) |
+
+- **Coverage history is NOT the culprit.** Fresh balanced replay restricted to the organism's own coverage timeline
+  nearly matches the full oracle (0.48).
+- **The cold commit costs only 0.02-0.04.**
+- **The remaining gap is stimulus QUALITY per replay.** Sleep-time clusters are imperfect (9-12 for 10
+  combinations), and a merged cluster replays a blend of two combinations under one action.
+
+**C5** (`C5=1 probe_c2_g2fix.py`): ACTION-AWARE clustering.
+- Every archived entry was rewarded, so entries with different rewarded actions are different stimuli and are never
+  merged. Only the organism's own data is used.
+- Cluster purity is logged using the diagnostic true cue ids.
+- Arms: prototype without the cold commit (repeat, with purity), action-aware prototype without the cold commit, and
+  action-aware prototype with the cold commit.
+
 ### Planned
 - Factored-T pilot (outside the registration track).
