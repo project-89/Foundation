@@ -341,3 +341,16 @@ those terms, and should be checked against the theorem statement itself before b
 in a preregistration. No file outside this document was modified to produce it; this was a read-
 only search plus one new write.
 
+
+## Addendum (2026-09-29, builder): two in-tree results the sweep missed
+
+- **[limits] `docs/DG_KEY_ENCODER_PREREG_2026-07-06.md`; verdict commit `062cd398` DG-FAILS-INFO-ABSENT (frozen).**
+  - A dentate-gyrus pattern-separation key encoder (expansion, sparsification, orthogonalization) was applied to the
+    substrate's SETTLED readout fingerprint. Even the supervised upper bound could not separate keys: d′ ≈ 1.0,
+    accuracy 0.092, below chance.
+  - The information is absent after settling, and the problem was relocated upstream to the raw input.
+  - Consequence for v0.8/v0.9: any expansion or pattern-separation stage must act on the RAW observed cue, not on the
+    settled state. That is consistent with §6 item 2 and with v0.8's literal-cue archive.
+- **[clarifies] `docs/ERRATA_2026-07-09.md` E4.** The claim "neurogenesis buys nothing" is WITHDRAWN. The current
+  token is `GROWTH-HELPS(coarse) / PLACEMENT-UNRESOLVED`: weak positive evidence that growing units helps
+  separation, with where to place them unresolved.
