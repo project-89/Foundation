@@ -215,5 +215,22 @@ diagnostic only). Organ-only accuracy after the last sleep:
 - Arms: prototype without the cold commit (repeat, with purity), action-aware prototype without the cold commit, and
   action-aware prototype with the cold commit.
 
+**C5 results** (organ-only held-out mean; suite in brackets).
+
+| Arm | Organ-only held-out (suite) | Cluster purity |
+|---|---|---|
+| prototype without the cold commit | 0.368 (0.335) | 0.92-0.97 |
+| action-aware prototype without the cold commit | 0.344 (0.318) | **1.0** (11 clusters for 10 combinations) |
+| action-aware prototype with the cold commit | 0.215 (0.221) | — |
+
+- **Cluster purity is NOT the bottleneck.**
+- Remaining suspect: prototype FIDELITY early. The first sleeps build prototypes from 1-3 samples, which are as noisy
+  as raw samples, while the oracle is clean from sleep 1.
+- Next G2 probe: consolidate only well-sampled stimuli (replay a cluster only once it has ≥ n_min members), in the
+  spirit of slow systems consolidation.
+
 ### Planned
 - Factored-T pilot (outside the registration track).
+- Theory link: `experiments/lm_core/theory/driven_lattice/` (branch `claude/driven-lattice`). A world-coupled EP channel
+  stores structure that the agreement-only CLR loses. That is consistent with the organism's EP learning being the
+  channel that matters.
