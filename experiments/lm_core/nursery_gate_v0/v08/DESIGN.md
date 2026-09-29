@@ -129,9 +129,41 @@ vote). It tests whether the hybrid keeps vote's G1 gain without the retention co
 - Never merge storage. Never gate a write with one scalar.
 - **Target:** G1 held-out well above 0.73 with A-after-B at least 0.64.
 
-## 3. G2 (planned probes C*)
+## 3. G2 (probes C1-C3)
 
-- Diagnose why pruning does not fire under reward-only learning with register competition, using organ-only reward
-  learning versus learning with registers.
-- Sweep replay order and interleaving.
-- Run a factored-T pilot kept outside the registration track.
+**C1: diagnosis** (`probe_c1_g2.py`, dev seeds 101-104, G2 suite; the oracle arms read the world's truth and are
+diagnostic only). Organ-only accuracy after the last sleep:
+
+| Replay source | Organ-only train | Organ-only held-out |
+|---|---|---|
+| the organism's own archive | 0.83-0.90 | 0.23-0.31 (chance) |
+| oracle: fresh presentations, balanced per combination | 0.87-0.93 | 0.39-0.56 |
+| oracle without the cold commit | 0.87-0.90 | 0.48-0.63 (mean 0.56 = supervised isolation) |
+
+- **The sleep machinery CAN learn the addition law.** The organism's own archive teaches lookup.
+- The cold commit costs about 0.08 of held-out.
+
+**C2: legitimate archive processing** (`probe_c2_g2fix.py`; suite G2 held-out; chance 0.25).
+
+| Arm | Suite G2 held-out |
+|---|---|
+| actual | 0.285 mean; reproduces C1 exactly |
+| cluster-balanced (offline average-linkage literal-cue clusters, θ 0.42; ~12 clusters for 10 combinations) | 0.311 (0.40 / 0.26 / 0.28 / 0.31) |
+| re-noised (κ 8 jitter plus 25% extra drop on stored samples) | 0.14-0.35, WORSE; train accuracy falls too |
+| cluster + re-noise | worse |
+| cluster + re-noise with a 0.05-tolerant commit | worse |
+
+- Re-noising stacks noise on an already noisy sample. The oracle helped because FRESH samples average the noise out
+  across replays.
+- The organ-only numbers in C1/C2 carry evaluation noise: the eval seed used Python's per-process randomized `hash()`.
+  Fixed for C3. The suite numbers are exact.
+
+**C3: generative replay** (`C3=1 probe_c2_g2fix.py`).
+- One consolidated literal prototype per sleep-time cluster: the mean phasor over the observed sites, with the
+  cluster's rewarded action.
+- Each replay adds fresh world-like noise (κ 4) and a fresh 1/3 mask. This emulates fresh presentations using only
+  the organism's own experience.
+- Arms: prototype, prototype with a 0.05-tolerant commit, prototype at κ 8.
+
+### Planned
+- Factored-T pilot (outside the registration track).

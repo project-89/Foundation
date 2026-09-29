@@ -24,7 +24,7 @@ class C1Learner(TwoSystemV08):
         self.sleep_mode, self.c1_log, self._world = sleep_mode, [], None
 
     def _organ_only(self, org, world, which):
-        rng = np.random.default_rng([4242, len(self.c1_log), hash(which) % 1000])
+        rng = np.random.default_rng([4242, len(self.c1_log), {"train": 1, "test": 2}[which]])   # (C2 note: hash() was per-process random)
         cues, masks, truth = [], [], []
         for c in world.cues(which):
             n, m = world.present(c, rng, 24); cues.append(n); masks.append(m); truth += [world.rule[c]] * 24

@@ -13,6 +13,10 @@ P = C1.P
 ARMS = {"actual": {}, "cluster": {"replay_balance": "cluster"}, "renoise": {"renoise_kappa": 8.0},
         "cluster_renoise": {"replay_balance": "cluster", "renoise_kappa": 8.0},
         "cluster_renoise_tol": {"replay_balance": "cluster", "renoise_kappa": 8.0, "commit_tol": 0.05}}
+if os.environ.get("C3"):                                     # probe C3: generative replay from cluster prototypes
+    ARMS = {"actual": {}, "prototype": {"replay_balance": "prototype"},
+            "prototype_tol": {"replay_balance": "prototype", "commit_tol": 0.05},
+            "prototype_k8": {"replay_balance": "prototype", "proto_kappa": 8.0}}
 _BUILT = []
 
 
@@ -46,7 +50,7 @@ if __name__ == "__main__":
     with mp.get_context("spawn").Pool(8) as pool:
         for r in pool.imap_unordered(job, jobs):
             rows.append(r); print(json.dumps(r), flush=True)
-    json.dump(rows, open(os.path.join(HERE, "artifacts", "dev", "probe_c2_g2fix.json"), "w"), indent=1)
+    json.dump(rows, open(os.path.join(HERE, "artifacts", "dev", "probe_c3_proto.json" if os.environ.get("C3") else "probe_c2_g2fix.json"), "w"), indent=1)
     for a in ARMS:
         rs = sorted([r for r in rows if r["arm"] == a], key=lambda r: r["seed"])
         last = [r["sleeps"][-1] for r in rs if r["sleeps"]]

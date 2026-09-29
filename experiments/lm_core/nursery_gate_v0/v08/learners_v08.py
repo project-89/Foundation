@@ -259,8 +259,17 @@ def _sleep_v08(self, org, world):
     q = np.zeros(org.N)
     q[org.body.hidden] -= self.quench
     phys, B = org.phys, self.reps
-    if getattr(self, "replay_balance", "register") == "cluster":
+    if getattr(self, "replay_balance", "register") in ("cluster", "prototype"):
         buckets = [[self.archive[i] for i in g] for g in _clusters(self.archive, getattr(self, "cluster_theta", 0.42))]
+        if self.replay_balance == "prototype":               # GENERATIVE replay: one consolidated literal prototype per
+            protos = []                                      # cluster (mean phasor over its observed sites), replayed
+            for g in buckets:                                # with fresh world-like noise and masking below
+                U = np.stack([np.where(e["mask"], np.exp(1j * e["cue"]), 0.0) for e in g])
+                seen = np.stack([e["mask"] for e in g]).any(axis=0)
+                acts = np.bincount([e["action"] for e in g], minlength=4)
+                protos.append([{"cue": np.angle(U.sum(axis=0)), "mask": seen, "action": int(acts.argmax()),
+                                "reg": -2, "proto": True}])
+            buckets = protos
     else:
         by_reg = {}
         for e in self.archive:
@@ -273,7 +282,13 @@ def _sleep_v08(self, org, world):
         e = bucket[int(srng.integers(len(bucket)))]
         act = e["action"] if self.replay == "own" else int(srng.integers(4))
         cue, mask = e["cue"].copy(), e["mask"].copy()
-        if kap is not None:
+        if e.get("proto"):                                   # prototype replay: world-like fresh noise (kappa 4) and a
+            cue = (cue + srng.vonmises(0.0, getattr(self, "proto_kappa", 4.0), size=cue.shape) + np.pi) % (2 * np.pi) - np.pi
+            obs = np.flatnonzero(mask)                         # fresh 1/3 mask over the sites the organism has observed
+            k = int(round(obs.size / 3))
+            if k and obs.size - k >= 2:
+                mask[srng.choice(obs, size=k, replace=False)] = False
+        elif kap is not None:
             cue = (cue + srng.vonmises(0.0, kap, size=cue.shape) + np.pi) % (2 * np.pi) - np.pi
             obs = np.flatnonzero(mask)
             k = int(round(drop * obs.size))
