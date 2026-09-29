@@ -77,3 +77,46 @@ couplings, as an Abrikosov vortex is held by a magnetic flux quantum.
    - Candidate for the vortex, knot and skyrmion question: learned gauge flux fed by a world-coupled channel.
    - Candidate for the thesis's "negentropic force": plasticity that stores drive-supplied structure. Its capital gain
      is bounded by drive work (the driven balance).
+
+## 4. Capture-feedback test (`capture_feedback.py`, `capture_feedback.log`)
+
+**Hypothesis, stated before running.** With world-coupled plasticity plus a growth law, three things grow together:
+coupled surfaces (the fraction of the lattice locked to the drive), absorbed drive power, and stored structure. There
+is no hand-picked target: the drive itself is the nudge (ON-vs-OFF contrast).
+
+**v1 was INVALID.** Its phase-coherence lock test used windows too short to tell frequencies apart, and its high
+contrast rate learned noise; the no-drive control matched the driven arms. It is kept as
+`capture_feedback_v1_INVALID_short_windows.log`.
+
+**v2 fixes:**
+- windows 10× longer;
+- locking judged by mean frequency within 0.03 of Ω;
+- contrast rate 5× lower.
+
+| Arm | Locked to drive (early → late) | Power | After drive off |
+|---|---|---|---|
+| CLR only | 5% → 3% | 5.9 → 6.5 | 2% |
+| CLR + frequency adaptation | 9% → 7% | 4.9 → 4.5 | 2% |
+| world-coupled + growth | 9% → 7% | 4.9 → 4.3 | 1% |
+| world-coupled, no growth | 9% → 8% | 4.9 → 4.3 | 1% |
+| no-drive control | 0.3% | 0 | 0.7% |
+
+- **VERDICT: the "no co-growth" falsifier fired.** Locking stays at the source column (4% of sites) plus neighbours.
+- The world-coupled channel and the growth law add nothing: the drive's influence dies within 1-2 sites, so the
+  ON/OFF contrast is ~0 elsewhere. The chicken-and-egg problem again.
+- `psi_rms` is dominated by pruned bonds (the angle of a near-zero vector) and is not informative.
+
+**Power vs structure, where spreading does happen** (section 2, fixed couplings + frequency adaptation, γ = 0):
+- Power is high while the entrainment front builds structure (5-11).
+- Power falls to 1-2 once the whole lattice is locked.
+- So power does not grow with surfaces. It PAYS TO BUILD. Upkeep costs only the leak: with forgetting (γ = 0.02) a
+  steady ~8.6 was needed.
+
+**Refined picture (a hypothesis):**
+- Drive power builds stored structure (learning), and maintenance costs the storage leak rate. That is the driven
+  balance read as a thermodynamics of memory.
+- Open-ended growth of stored structure is then bounded by the NOVELTY the drive keeps supplying, not by its power.
+- A "complexity compounding" loop would need stored structure to make capturing NEW structure cheaper or faster
+  (learning to learn).
+- The next test: a drive presenting a sequence of new rhythms or patterns, measuring capture cost and speed for later
+  patterns against earlier ones.

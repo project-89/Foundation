@@ -1,0 +1,25 @@
+clr
+  early : {'ep': 2, 'locked_on': 0.047, 'locked_off': 0.014, 'power_on': 5.88, 'capital': 1000.8, 'mean_k': 1.199, 'pruned': 0.543, 'psi_rms': 0.0}
+  mid   : {'ep': 20, 'locked_on': 0.031, 'locked_off': 0.017, 'power_on': 7.473, 'capital': 1000.2, 'mean_k': 1.2, 'pruned': 0.543, 'psi_rms': 0.0}
+  late  : {'ep': 39, 'locked_on': 0.028, 'locked_off': 0.017, 'power_on': 6.518, 'capital': 1001.3, 'mean_k': 1.198, 'pruned': 0.544, 'psi_rms': 0.0}
+  test  : {'ep': 49, 'locked_on': 0.016, 'locked_off': 0.021, 'power_on': 0.0, 'capital': 998.6, 'mean_k': 1.192, 'pruned': 0.547, 'psi_rms': 0.0}
+clr_fa
+  early : {'ep': 2, 'locked_on': 0.087, 'locked_off': 0.075, 'power_on': 4.856, 'capital': 1177.4, 'mean_k': 1.765, 'pruned': 0.343, 'psi_rms': 0.0}
+  mid   : {'ep': 20, 'locked_on': 0.069, 'locked_off': 0.083, 'power_on': 4.693, 'capital': 1176.3, 'mean_k': 1.765, 'pruned': 0.343, 'psi_rms': 0.0}
+  late  : {'ep': 39, 'locked_on': 0.071, 'locked_off': 0.069, 'power_on': 4.529, 'capital': 1178.1, 'mean_k': 1.766, 'pruned': 0.343, 'psi_rms': 0.0}
+  test  : {'ep': 49, 'locked_on': 0.017, 'locked_off': 0.024, 'power_on': 0.0, 'capital': 1177.1, 'mean_k': 1.765, 'pruned': 0.344, 'psi_rms': 0.0}
+world_growth
+  early : {'ep': 2, 'locked_on': 0.087, 'locked_off': 0.073, 'power_on': 4.851, 'capital': 1177.2, 'mean_k': 1.766, 'pruned': 0.341, 'psi_rms': 1.026}
+  mid   : {'ep': 20, 'locked_on': 0.071, 'locked_off': 0.078, 'power_on': 4.7, 'capital': 1178.2, 'mean_k': 1.773, 'pruned': 0.341, 'psi_rms': 1.107}
+  late  : {'ep': 39, 'locked_on': 0.073, 'locked_off': 0.064, 'power_on': 4.336, 'capital': 1180.0, 'mean_k': 1.774, 'pruned': 0.341, 'psi_rms': 1.105}
+  test  : {'ep': 49, 'locked_on': 0.012, 'locked_off': 0.019, 'power_on': 0.0, 'capital': 1179.3, 'mean_k': 1.772, 'pruned': 0.341, 'psi_rms': 1.105}
+world_nogrowth
+  early : {'ep': 2, 'locked_on': 0.087, 'locked_off': 0.076, 'power_on': 4.86, 'capital': 1178.2, 'mean_k': 1.77, 'pruned': 0.341, 'psi_rms': 1.028}
+  mid   : {'ep': 20, 'locked_on': 0.071, 'locked_off': 0.078, 'power_on': 4.722, 'capital': 1177.4, 'mean_k': 1.771, 'pruned': 0.341, 'psi_rms': 1.112}
+  late  : {'ep': 39, 'locked_on': 0.075, 'locked_off': 0.064, 'power_on': 4.33, 'capital': 1179.2, 'mean_k': 1.771, 'pruned': 0.341, 'psi_rms': 1.101}
+  test  : {'ep': 49, 'locked_on': 0.014, 'locked_off': 0.019, 'power_on': 0.0, 'capital': 1178.4, 'mean_k': 1.769, 'pruned': 0.342, 'psi_rms': 1.101}
+world_growth_nodrive
+  early : {'ep': 2, 'locked_on': 0.003, 'locked_off': 0.002, 'power_on': 0.0, 'capital': 1181.6, 'mean_k': 1.776, 'pruned': 0.341, 'psi_rms': 1.033}
+  mid   : {'ep': 20, 'locked_on': 0.002, 'locked_off': 0.007, 'power_on': 0.0, 'capital': 1180.6, 'mean_k': 1.776, 'pruned': 0.341, 'psi_rms': 1.062}
+  late  : {'ep': 39, 'locked_on': 0.005, 'locked_off': 0.003, 'power_on': 0.0, 'capital': 1181.4, 'mean_k': 1.776, 'pruned': 0.341, 'psi_rms': 1.04}
+  test  : {'ep': 49, 'locked_on': 0.003, 'locked_off': 0.007, 'power_on': 0.0, 'capital': 1181.0, 'mean_k': 1.776, 'pruned': 0.341, 'psi_rms': 1.04}
