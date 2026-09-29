@@ -38,6 +38,8 @@ class C1Learner(TwoSystemV08):
             real = self.archive
             rng = np.random.default_rng([919, len(self.sleep_log)])
             tr = world.cues("train")
+            if self.sleep_mode == "oracle_partial":                  # coverage matched to the organism: only combos
+                tr = sorted({e["cue_idx"] for e in real if e.get("cue_idx", -1) >= 0}) or tr   # already in its archive
             fake = []
             for _ in range(max(len(real), 64)):
                 c = int(tr[int(rng.integers(len(tr)))]); n, m = world.present(c, rng, 1)

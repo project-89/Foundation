@@ -165,5 +165,33 @@ diagnostic only). Organ-only accuracy after the last sleep:
   the organism's own experience.
 - Arms: prototype, prototype with a 0.05-tolerant commit, prototype at κ 8.
 
+**C3 results** (suite G2 held-out; organ-only in brackets).
+
+| Arm | Suite held-out (organ-only) |
+|---|---|
+| actual | 0.285 (0.31) |
+| prototype | 0.285 (0.28) |
+| prototype with a tolerant commit | **0.325** (0.35): 0.33 / 0.33 / 0.22 / 0.42 |
+| prototype at κ 8 | worse |
+
+- Generative prototype replay alone does not reach the oracle (organ-only 0.48-0.56).
+
+**Coverage check** (C1 instrumentation).
+- On every seed the archive holds all 10 training combinations and no held-out one.
+- Every factor value of every held-out combination appears in training.
+- So coverage at the END is complete.
+
+**Remaining suspects:**
+- (i) Coverage over TIME. Early sleeps consolidate a partial set; the program's cancellation identity says partial
+  sets push the organ against the complement. The oracle is complete from sleep 1.
+- (ii) The cold commit's reference set. The organism's own frozen, unbalanced archive, vs fresh balanced samples.
+
+**C4** (`C4=1 probe_c2_g2fix.py`) tests these. Arms:
+- actual;
+- actual without the cold commit;
+- prototype without the cold commit;
+- oracle_partial: fresh balanced presentations of only the combinations already in the organism's archive at each
+  sleep. It is coverage-matched and diagnostic.
+
 ### Planned
 - Factored-T pilot (outside the registration track).
