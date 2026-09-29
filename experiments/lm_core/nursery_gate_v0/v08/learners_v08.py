@@ -216,3 +216,88 @@ def _respond_policy(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
 
 
 TwoSystemV08.respond = _respond_policy
+
+
+# ---- v0.8 sleep options (G2 dev, probe C2) -----------------------------------------------------------------------
+# replay_balance: "register" (v0.7) or "cluster": archived LITERAL cues (observed sites only) are grouped offline by
+#   average-linkage similarity >= cluster_theta, and replay is balanced over clusters (sleep-time pattern separation; it
+#   uses only the organism's own archive, never cue identity).
+# renoise_kappa: None (v0.7: replay the stored sample) or a von Mises concentration: each replay jitters the stored phases
+#   at the OBSERVED sites and drops a further fraction renoise_drop of them (masked sites are never used).
+# commit_tol: the cold commit accepts a sleep when archive accuracy falls by at most commit_tol (v0.7: 0.0).
+from learners_2s import STEPS as _STEPS  # noqa: E402
+from organism_w1 import project_T, triple_moments  # noqa: E402
+
+
+def _clusters(archive, theta):
+    U = np.stack([np.where(e["mask"], np.exp(1j * e["cue"]), 0.0) for e in archive])
+    U = U / np.maximum(np.linalg.norm(U, axis=1, keepdims=True), 1e-12)
+    S = np.abs(U.conj() @ U.T)
+    groups = [[i] for i in range(len(archive))]
+    while len(groups) > 1:
+        best, pair = -1.0, None
+        for a in range(len(groups)):
+            for b in range(a + 1, len(groups)):
+                v = S[np.ix_(groups[a], groups[b])].mean()
+                if v > best:
+                    best, pair = v, (a, b)
+        if best < theta:
+            break
+        a, b = pair
+        groups[a] = groups[a] + groups[b]
+        del groups[b]
+    return groups
+
+
+def _sleep_v08(self, org, world):
+    if self.frozen or self.replay == "none" or org.T is None or not self.archive:
+        return
+    codes = world.action_codes
+    before = self.slow_accuracy(org, codes)
+    T0 = org.T.copy()
+    srng = np.random.default_rng(int(org.rng.integers(2**63)))
+    q = np.zeros(org.N)
+    q[org.body.hidden] -= self.quench
+    phys, B = org.phys, self.reps
+    if getattr(self, "replay_balance", "register") == "cluster":
+        buckets = [[self.archive[i] for i in g] for g in _clusters(self.archive, getattr(self, "cluster_theta", 0.42))]
+    else:
+        by_reg = {}
+        for e in self.archive:
+            by_reg.setdefault(e["reg"], []).append(e)
+        buckets = [by_reg[k] for k in sorted(by_reg)]
+    kap, drop = getattr(self, "renoise_kappa", None), getattr(self, "renoise_drop", 0.25)
+    self.n_buckets_log = getattr(self, "n_buckets_log", []) + [len(buckets)]
+    for _ in range(self.s_replay):
+        bucket = buckets[int(srng.integers(len(buckets)))]
+        e = bucket[int(srng.integers(len(bucket)))]
+        act = e["action"] if self.replay == "own" else int(srng.integers(4))
+        cue, mask = e["cue"].copy(), e["mask"].copy()
+        if kap is not None:
+            cue = (cue + srng.vonmises(0.0, kap, size=cue.shape) + np.pi) % (2 * np.pi) - np.pi
+            obs = np.flatnonzero(mask)
+            k = int(round(drop * obs.size))
+            if k and obs.size - k >= 2:
+                mask[srng.choice(obs, size=k, replace=False)] = False
+        cue_b, mask_b = np.repeat(cue[None, :], B, axis=0), np.repeat(mask[None, :], B, axis=0)
+        tgt = np.repeat(codes[act][None, :], B, axis=0)
+        free, _ = langevin(init_state(srng, B, org.N), org, srng, _STEPS, cue_b, mask_b, mu_extra=q)
+        seed = int(srng.integers(2**63))
+        _, s_to = langevin(free, org, np.random.default_rng(seed), _STEPS, cue_b, mask_b, tgt, +self.nu,
+                           phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=q)
+        _, s_aw = langevin(free, org, np.random.default_rng(seed), _STEPS, cue_b, mask_b, tgt, -self.nu,
+                           phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=q)
+        dT = (triple_moments(s_to) - triple_moments(s_aw)) / (2.0 * self.nu)
+        Tn = org.T + self.eta_T * dT
+        thr = self.kappa_T * np.abs(org.T).mean(axis=1, keepdims=True)
+        mag = np.abs(Tn)
+        Tn = np.where(mag > thr, Tn * (1.0 - thr / np.maximum(mag, 1e-300)), 0.0)
+        org.T = project_T(Tn, org.t_cap, org.t_scope)
+    after = self.slow_accuracy(org, codes)
+    accepted = after >= before - getattr(self, "commit_tol", 0.0)
+    if not accepted:
+        org.T = T0
+    self.sleep_log.append((bool(accepted), before, after, len(self.archive)))
+
+
+TwoSystemV08.sleep = _sleep_v08
