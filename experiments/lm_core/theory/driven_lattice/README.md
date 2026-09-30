@@ -162,3 +162,60 @@ Retention of earlier items was not measured.
 2. **A substrate that holds many items without interference:** capacity with segregation. This is the organism's
    retention problem.
    - The organism's G2 (transfer to held-out combinations of a rule) is this compounding test in miniature.
+
+## 6. Multi-pattern substrate (`multi_pattern.py`; logs `multi_pattern.log`, `multi_pattern_slow.log`)
+
+**Question:** can a substrate ACCUMULATE, keeping earlier patterns while capturing new ones?
+
+**Prediction (stated before running):**
+- A local lattice holds about one pattern.
+- A dense substrate holds several.
+- A structured family transfers but blurs.
+
+**Falsifiers:** dense retains no better than local; structured shows no transfer.
+
+**Setup.**
+- Substrate: 64 phase oscillators with Hermitian complex couplings, either local (8×8 nearest-neighbour) or dense
+  (all-to-all).
+- Families of 8 patterns:
+  - **structured:** a shared base, with each item re-drawing 25% of the sites;
+  - **unrelated:** independent patterns.
+- Arms:
+  - **seq:** sequential EP;
+  - **rehearse:** oracle interleaving, one replay episode per new-item episode, cost counted;
+  - **hebb:** analytic superposition C = g/deg Σ z zᴴ, a capacity reference with no learning.
+
+**Measure.** Cued pattern COMPLETION, scored only on the 30% of sites the cue randomizes. The global phase offset is
+removed using the kept sites, and results are pooled over 4 cues.
+- Null (C = 0): completion 0.08–0.10.
+- For the structured family, a second "distinctive" score uses only the sites that are item-specific. Null 0.22.
+- v1 scored all sites, where the null is 0.58–0.62 from cue persistence alone. That log is kept as
+  `multi_pattern_v1_CONTAMINATED.*`, and its retention numbers are not evidence.
+
+**Results.** η = 0.05 unless noted. Completion values are for earlier items after all 8 have been learned.
+
+| Arm | Local, unrelated | Dense, unrelated | Structured (both substrates) |
+|---|---|---|---|
+| hebb (capacity) | fails at 2 items (0.1–0.4) | 5 items ≥ 0.90; degrades at 6–8 (≈ 0.08 N) | gist kept (0.7–0.85), individuals lost (distinctive 0.1–0.5) |
+| seq, η 0.05 | catastrophic: old items ≈ null | catastrophic: old items ≈ null | gist kept, individuals fade (distinctive 0.1–0.4) |
+| rehearse, η 0.05 | thrashes: capture often fails (300 episodes) | thrashes (1 fail); no retention gain | little gain; ~10× cost |
+| seq, η 0.005 (dense) | — | GRACEFUL: recency gradient, last ~4 at 0.65–0.93, oldest 0.14 | similar to fast |
+| rehearse, η 0.005 (dense) | — | ACCUMULATES: 4 items at ≥ 0.88; 5 of 8 at ≥ 0.73 after 8; ~10 episodes/item | best separation: distinctive 0.4–0.9 (better than hebb) |
+
+**Readings (hypotheses).**
+1. **A local lattice has no multi-item capacity,** even with ideal storage. Dense connectivity does (≈ 0.08 N). This is
+   the predicted substrate result; the first falsifier did not fire.
+2. **The rule, not the substrate, caused the forgetting.** At η 0.05 one EP episode in the dense net changes each
+   unit's field by about η·deg·2 ≈ 6, against a stored field of about 2. The contrastive term also unlearns whichever
+   attractor the cue falls into.
+   - Slow learning plus interleaving reaches near-capacity accumulation.
+   - This is the complementary-learning-systems split: a fast learner overwrites, a slow interleaved learner
+     accumulates. The organism's two-system design rests on the same split.
+3. **Shared structure is transfer and blur at once.** Every arm keeps the family gist and loses the individuals, ideal
+   superposition included.
+   - Error-driven interleaved EP separates items better than Hebbian superposition, but not fully.
+   - Remedy suggested: pattern separation before storage (DG-like sparse expansion; the v0.9 idea).
+   - Transfer in capture COST was weak here (structured ≈ unrelated, ~5 episodes each). The second falsifier fired
+     for this family, unlike the vortex family in §5.
+4. **The multi-pattern test re-derives the organism's two open problems** from first principles: consolidation (a slow,
+   interleaved store) and pattern separation (distinct codes for similar items).
