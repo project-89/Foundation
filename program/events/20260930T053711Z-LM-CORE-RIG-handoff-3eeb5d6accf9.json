@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-30T05:37:11.354961Z",
+  "branch": "claude/review-npdp",
+  "commit": "fe5817a6f4e98f70cf438b72024380266c1628c0",
+  "content_sha256": "3eeb5d6accf926c0571950e0ce5ad36548a8a3915c21db197959f717244dfd3a",
+  "id": "20260930T053711Z-LM-CORE-RIG-handoff-3eeb5d6accf9",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate into main with the Meter v2 replay Work."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260930T053653Z-fresh-lm-core-evidence-adjudicator-25b2459e",
+    "status": "complete",
+    "summary": "Published independent Decision for LMFORMAL_NPD_PROGRESS_V1: complete, grant at ceiling lmhyp-0031-npd-progress-v1 (max_rung 0, Layer B only). Decomposition npd = npdProgress + shatterEnd, bounds, shatter anchors and two-cliques/two-nodes witnesses all proved; blessed axioms; 4/4 mutations fail; P3 punches narrow nothing.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95: stage complete"
+    ]
+  },
+  "schema_version": 1
+}

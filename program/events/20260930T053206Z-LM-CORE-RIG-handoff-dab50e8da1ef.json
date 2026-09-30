@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-30T05:32:06.281526Z",
+  "branch": "claude/review-npdp",
+  "commit": "042610cadcf3548ccb9e0be8e53abdc6fdd7dade",
+  "content_sha256": "dab50e8da1efb0a57f8c65e61a39b4abb8fce817f7cc82a0f8925f5c1c0a4e5c",
+  "id": "20260930T053206Z-LM-CORE-RIG-handoff-dab50e8da1ef",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 5966cef3."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260930T053143Z-fresh-lm-core-software-referee-bc6b1a52",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 5966cef3 (LMFORMAL_NPD_PROGRESS_V1, LMHYP-0031 instrument, formal, max_rung 0). Custody binds; own #print axioms on all 10 theorems blessed; 4 registered mutations re-elaborated and argued false plus one independent false mutation; statement fidelity vs NestedDepth.npd and compute_NPD_canon; three P3 punches.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,101 @@
+{
+  "causal_inputs": [
+    "4ca789a58674d2c89a1d7caa79b382f3bfe9e0de854093dc4a4b43a3364e5d0c",
+    "5966cef3471ffb65d8181c18331ea212d801ccbaf2f22ac6472869cf9401f19a",
+    "bf420fd36480353fb7c73eace92524c3064bd2469fc82701d7e91f72354d2505"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "lmhyp-0031-npd-progress-v1",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "Foundation/Meta.lean",
+          "Foundation/Rung0_Substrate/NestedDepth.lean",
+          "Foundation/Rung0_Substrate/NestedDepthProgress.lean",
+          "ci/lean_cache.py",
+          "experiments/lm_core/formalization/npd_progress/formal_check.py",
+          "experiments/lm_core/hypotheses/LMHYP-0031.json",
+          "experiments/lm_core/meter_v2/PREREG.md",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95",
+          "experiments/lm_core/research_manifests/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95.json",
+          "experiments/lm_core/run_exact_python.sh",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "program/packets/LM-CORE-RIG.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/formalization/npd_progress/artifacts/registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95"
+        ]
+      },
+      "statement": "Grant at ceiling lmhyp-0031-npd-progress-v1 (max_rung 0) only: NestedDepthProgress.lean (sha256 ece177f4..., 8505 bytes, independently reproduced) proves npd = npdProgress + shatterEnd, npdProgress <= npd <= npdProgress + 1, a non-coarsening level reads canon depth 1 / progress depth 0, and the two-cliques (canon 2, progress 1) / two-nodes (canon 1, progress 0) witnesses, with all axioms in the blessed three and all four hostile mutations failing to elaborate. Layer B (combinatorial recursion over the component-count function) only. P3 punches (defect framing is prose outside the claim; PAS gate already excluded by the NOT-granted list; LMHYP-0031.json link lag; work_spec hash-before-embed convention) are informational and narrow nothing. NOT granted: geometric coarsening operator, PAS gate, NPD_ms geometry, capacity, empirical validation, capability credit."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "99a9036571b86d1d28ac77221acb8cc0dcd193282eea94111765361d0dff87fa",
+    "role": "decision_maker",
+    "session_id": "20260930T053653Z-fresh-lm-core-evidence-adjudicator-25b2459e"
+  },
+  "display_id": "LMFORMAL_NPD_PROGRESS_V1",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260930T051143Z-codex-retention-sensitivity-v12-author-5fb4d2c8",
+      "20260930T051740Z-codex-retention-builder-v1-4-26ba7d0a",
+      "20260930T053143Z-fresh-lm-core-software-referee-bc6b1a52"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "9f0d2a027b77d6ac8674655c1b300e2898ac75b7",
+  "integration_tree": "afd85a84d9e6629f6e64a699d42134b67602e505",
+  "narrowed_scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/NestedDepth.lean",
+      "Foundation/Rung0_Substrate/NestedDepthProgress.lean",
+      "ci/lean_cache.py",
+      "experiments/lm_core/formalization/npd_progress/formal_check.py",
+      "experiments/lm_core/hypotheses/LMHYP-0031.json",
+      "experiments/lm_core/meter_v2/PREREG.md",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95",
+      "experiments/lm_core/research_manifests/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/npd_progress/artifacts/registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95"
+    ]
+  },
+  "object_sha256": "3cd9a43f207d21907615915253760f72717669ac816ba09cf7f7833eb55eca35",
+  "object_type": "decision",
+  "prepublication_commit": "6887c4e300edb5b3f1ecb8e7a0d01555b8b539a0",
+  "prepublication_tree": "3b2c2982dc3dccf9a716ed5e349ecdb6eaa5bd4c",
+  "report": {
+    "bytes": 12107,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95/LMFORMAL_NPDP_DECISION.md",
+    "sha256": "99a9036571b86d1d28ac77221acb8cc0dcd193282eea94111765361d0dff87fa"
+  },
+  "review_sha256s": [
+    "bf420fd36480353fb7c73eace92524c3064bd2469fc82701d7e91f72354d2505"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4ca789a58674d2c89a1d7caa79b382f3bfe9e0de854093dc4a4b43a3364e5d0c"
+}
