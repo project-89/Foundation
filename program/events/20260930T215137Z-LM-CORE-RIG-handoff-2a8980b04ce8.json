@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-09-30T21:51:37.036646Z",
+  "branch": "claude/review-meterv2",
+  "commit": "33dd0dc07ba2a3f59f5f73293375a3fe50d17d53",
+  "content_sha256": "2a8980b04ce81ab6f371ce599006c770b96bbcc18e0894b237c121a0c43912ec",
+  "id": "20260930T215137Z-LM-CORE-RIG-handoff-2a8980b04ce8",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate into main; hypothesis links; report to Michael."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20260930T215122Z-fresh-lm-core-evidence-adjudicator-d5c48b48",
+    "status": "complete",
+    "summary": "Published independent toy Decision for LM_METER_V2_REPAIR_CERT_REPLAY: complete, narrowed grant at ceiling meter-v2-instrument (max_rung 0). CERTIFIED on planted suite only; fidelity 130/130; token METER_V2_DOES_NOT_TRACK partly definitional (P2-1); no novelty for B_fb diagnosis (P2-2, Z4 prior art); QC1_PARTIAL recorded not overturned, v0.3 tracking plausibly B_fb periodicity channel.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-8f4f3e1adb521d647e72e20be439bb58: stage complete"
+    ]
+  },
+  "schema_version": 1
+}
