@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-30T06:10:47.008228Z",
+  "branch": "codex/run-e439bb58-20260930t051439z-903a467d",
+  "commit": "4fffa0d621b6a7f21ba0b53d3b4ea5925a4e63f3",
+  "content_sha256": "a1fa1511777c91e2cf501ae5e5bbda496b967a5154f4e48f18ae73b855569d33",
+  "id": "20260930T061047Z-LM-CORE-RIG-handoff-a1fa1511777c",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20260930T051445Z-codex-retention-builder-v1-4-855b6404",
+    "status": "complete",
+    "summary": "researchctl run 20260930T051439Z-e439bb58-run-lm-meter-v2-repair-c-903a467d: passed",
+    "validation": [
+      "command=RUN_LM_METER_V2_REPAIR_CERT_REPLAY"
+    ]
+  },
+  "schema_version": 1
+}
