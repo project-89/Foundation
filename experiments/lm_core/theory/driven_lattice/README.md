@@ -219,3 +219,90 @@ removed using the kept sites, and results are pooled over 4 cues.
      for this family, unlike the vortex family in §5.
 4. **The multi-pattern test re-derives the organism's two open problems** from first principles: consolidation (a slow,
    interleaved store) and pattern separation (distinct codes for similar items).
+
+## 7. Pattern-separation layer (`pattern_separation.py`; logs `pattern_separation_run1_s7171.*`, `pattern_separation_seeds.*`)
+
+**Question.** §6 left a structured family's individuals blurred into its gist. Does a DG-like separation stage fix
+that? The stage is a fixed random complex expansion of the RAW cue from 64 to 256 units, then k-winners-take-all
+(k = 26), giving a sparse phasor code. The test is whether it keeps individuals and cuts interference BEYOND what
+expansion alone gives.
+
+**Canon constraint honoured:** DG-FAILS-INFO-ABSENT (062cd398). Separation applied to the settled state fails, so here
+it acts on the raw cue. No growth yet.
+
+**Prediction (before running):** the DG code lowers code overlap, raises distinctive recall and identity above both
+direct64 and dense256, and raises capacity.
+
+**Falsifiers:**
+1. DG is no better than dense256, meaning units rather than sparsity did it.
+2. DG is no better than direct64.
+3. DG does not lower overlap.
+
+**Setup.**
+- **Codes:**
+  - **direct64:** identity, the same as §6.
+  - **dense256:** expansion with every unit active. This is the matched-units control.
+  - **dg256:** expansion plus k-WTA; the active set is recomputed from |field| every step (fast inhibition).
+- **Store:** dense Hermitian couplings on the code units, with the same phase dynamics as §6.
+- **Learning:**
+  - **hebb;**
+  - **hebbcov:** Hebbian on mean-subtracted codes;
+  - **seq:** slow EP, sequential;
+  - **rehearse:** slow EP plus oracle replay.
+  - EP rate: η·(k−1) is held at §6's slow value.
+- **Readout:** the same class for every arm. A Gram-corrected linear readout is fit on the clean codes stored so far.
+  Identity is argmax of the readout coefficients. `identity_nn` (nearest stored code by raw overlap, no readout)
+  agrees with it to within 0.01 in every dg256 arm, and to within 0.11 elsewhere (largest gap dense256/hebbcov, 0.45
+  vs 0.56), so the readout does not drive the DG effect.
+- **Seeds:** 4 (family, encoder and dynamics). Seed 7171 reproduces run 1 exactly (18 jobs, 0 mismatches).
+
+**Code overlap before storage (structured / unrelated):**
+
+| Code | Structured | Unrelated |
+|---|---|---|
+| direct64 | 0.56 | 0.12 |
+| dense256 | 0.47 | 0.11 |
+| dg256 | **0.25** | **0.06** |
+
+**Results after 8 items: IDENTITY, mean [min–max] over 4 seeds.** Chance is 0.125. The number after the slash is
+distinctive recall (null 0.22).
+
+| Learning | Family | direct64 | dense256 | dg256 |
+|---|---|---|---|---|
+| hebb | structured | 0.12 / 0.34 | 0.12 / 0.32 | 0.22 / 0.36 |
+| hebbcov | structured | 0.45 / 0.62 | 0.45 / 0.60 | **0.75 [0.66–0.94] / 0.70** |
+| seq (slow EP) | structured | 0.16 / 0.43 | 0.12 / 0.39 | **0.55 [0.34–0.88] / 0.59** |
+| rehearse | structured | 0.55 / 0.57 | 0.55 [0.38–0.69] / 0.64 | **0.67 [0.62–0.72] / 0.68** |
+| hebb | unrelated | 0.60 | 0.67 | **0.99** |
+| seq (slow EP) | unrelated | 0.70 | 0.83 | **0.91** |
+| rehearse | unrelated | 0.86 | **0.99** | 0.94 |
+
+**Readings (hypotheses).**
+1. **Separation works at the code level.** Sparse expansion halves within-family overlap (0.47 → 0.25 at matched units).
+   Falsifier 3 did not fire.
+2. **Separation needs a storage rule that does not pile up the shared part.**
+   - Plain Hebbian superposition collapses the structured family into one prototype attractor in EVERY code, because
+     8 codes with residual overlap 0.25 still sum to a dominant shared component.
+   - Subtracting the mean (hebbcov) confirms the mechanism: identity 0.45 in direct/dense and 0.75 in DG.
+   - Error-driven EP does this implicitly (it learns only what is wrong).
+   - So DG × error-driven (or mean-subtracted) storage is the working pair. Either alone is weaker.
+3. **Sparsity, not unit count, does it.** dense256 ≈ direct64 on the structured family in every learning arm, while
+   dg256 beats both. Falsifier 1 did not fire for hebbcov, seq and rehearse; it fired only for plain hebb, where
+   nothing works. The rehearse margin is modest: 0.67 vs 0.55, with ranges touching.
+4. **Separation substitutes for rehearsal.**
+   - DG with plain sequential slow EP reaches identity 0.55 in 33 episodes. direct64 needs ORACLE rehearsal for
+     0.55, in 76 episodes.
+   - For unrelated items, DG Hebbian storage holds all 8 (0.99 vs 0.60-0.67), and DG cuts sequential interference
+     (0.91 vs 0.83 vs 0.70).
+5. **No free lunch.**
+   - DG learning costs more episodes under rehearsal (86-92 vs 64-76).
+   - With rehearsal on unrelated items, dense256 is as good or better.
+   - Identity on the structured family tops out at 0.55-0.75 with 25% distinctive sites: separation is partial.
+   - The gist is kept in the DG arms (completion 0.76-0.85). It is LOST in direct/dense hebbcov (0.49-0.50), which is
+     the binding-vs-separation trade (`docs/BINDING_VS_SEPARATION_2026-07-08.md`).
+6. **For the organism (v0.9):**
+   - A sparse expansion on the RAW cue, feeding an error-driven slow store, is the combination this probe supports.
+   - The sweep and the next probes to run:
+     - k/M sweep;
+     - generative (non-oracle) replay;
+     - growth of expansion units (GROWTH-HELPS(coarse)/PLACEMENT-UNRESOLVED).
