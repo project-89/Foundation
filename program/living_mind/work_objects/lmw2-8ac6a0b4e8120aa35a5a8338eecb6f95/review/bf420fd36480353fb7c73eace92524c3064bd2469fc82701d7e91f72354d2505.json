@@ -1,0 +1,97 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY",
+      "description": "Source sha256/bytes, candidate content_inventory git blob + sha256 re-hashed independently, commit chain 2221f995->de91622e->a74dbad5->ba18b703 verified via git show.",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AXIOM_AND_ESCAPE_AUDIT",
+      "description": "Independently ran #print axioms for all 10 theorems against foundation-meter's build; matches formal_check.json, all within blessed three. grep for escapes found none (only 'sorry' inside a docstring).",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MUTATION_GENUINENESS",
+      "description": "All 4 mutations mathematically false (falsified by comp=twoNodes, n=2). Re-elaborated S1/S2/S3 myself, reproduced registered errors incl. exact line:col match for S2. Built and confirmed one additional false mutation (npd_twoCliques=3).",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATEMENT_FIDELITY",
+      "description": "canon_metrics.py:452-453 vs :484-486 confirmed; PAS-gating nuance disclosed in NestedDepth.lean header. npdProgress/shatterEnd defs match description. twoCliques/twoNodes match static cases; hand-verified PAS~0.737>=0.5 for both witnesses, consistent with npd_dynamics.log.",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VACUITY",
+      "description": "All hypotheses satisfiable and actually instantiated; general theorems proved by real induction over all comp,n; witness theorems compute distinct concrete numbers actually used.",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTEXT_CONSISTENCY",
+      "description": "PREREG.md §1/§3 accurately cites the Lean file; meter_v2.py npd_ms guard '2 <= c < n' confirmed in source; file correctly states NPD_ms geometry not formalised.",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM",
+      "description": "Manifest claim, docstrings, and node records consistently restrict to Layer B only, disclaiming PAS gate, geometric coarsening, capacity, empirical validation, capability credit.",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LMFORMAL_NPD_PROGRESS_V1",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260930T051740Z-codex-retention-builder-v1-4-26ba7d0a"
+  },
+  "object_sha256": "bf420fd36480353fb7c73eace92524c3064bd2469fc82701d7e91f72354d2505",
+  "object_type": "review",
+  "prepublication_commit": "05c337fb982f35a910a77e749dde53f890c57635",
+  "prepublication_tree": "4dbdc874685e20aa62ce5fe8793c8b793a95cddb",
+  "punches": [
+    {
+      "description": "'Defect' framing is a normative/design judgment (representation-dependence argument), not strict math necessity; PAS-gating nuance disclosed in NestedDepth.lean header but not restated in this file's own header.",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "punch_id": "P3-1",
+      "severity": "P3"
+    },
+    {
+      "description": "LMHYP-0031.json links.evidence/lean_declarations do not yet reference this candidate; likely bookkeeping lag since claim explicitly disclaims capacity/capability credit.",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "punch_id": "P3-2",
+      "severity": "P3"
+    },
+    {
+      "description": "work_spec JSON raw sha256 differs from its own filename/object_sha256 because it embeds that hash in a self field (hash-before-embed convention); note so it isn't mistaken for a custody break.",
+      "evidence_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+      "punch_id": "P3-3",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 9545,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95/LMFORMAL_NPDP_REVIEW.md",
+    "sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "4a730dbc0f2e46be4684e7ebc4826e5929a7fa174f5caac5105eefde1f2213b1",
+    "role": "software_reviewer",
+    "session_id": "20260930T053143Z-fresh-lm-core-software-referee-bc6b1a52"
+  },
+  "schema_version": 2,
+  "target_sha256": "5966cef3471ffb65d8181c18331ea212d801ccbaf2f22ac6472869cf9401f19a",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4ca789a58674d2c89a1d7caa79b382f3bfe9e0de854093dc4a4b43a3364e5d0c"
+}
