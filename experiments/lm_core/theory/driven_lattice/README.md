@@ -310,7 +310,49 @@ distinctive recall (null 0.22).
 ## 8. k/M sweep (`sep_sweep.py`; `sep_sweep.log`, `sep_sweep.json`)
 
 Shared machinery for §8-10 is `sep_lib.py`. `sep_lib_regression.py` checks that it reproduces §7 exactly (seed 7171,
-dg256/dense256 × seq/hebbcov × both families: 0 mismatches). Results for §8 are pending; see the log.
+dg256/dense256 × seq/hebbcov × both families: 0 mismatches).
+
+**Setup.**
+- 16-item families.
+- M ∈ {128, 256, 512, 1024}; k/M ∈ {1/32, 1/16, 1/8, 1/4, dense}.
+- Rules: hebbcov and seq (slow EP).
+- 4 seeds; 336 jobs.
+
+**Prediction:**
+- an interior optimum in k/M;
+- larger M helps;
+- the dense column stays near direct64.
+
+**Falsifiers:** the dense column improves with M as much as the sparse ones; no interior optimum.
+
+**Results.** Identity after 16 items, mean over 4 seeds. Chance is 1/16.
+
+| Rule / family | M | 1/32 | 1/16 | **1/8** | 1/4 | dense |
+|---|---|---|---|---|---|---|
+| hebbcov / structured (direct64 0.18) | 256 | 0.34 | 0.54 | **0.74** | 0.64 | 0.41 |
+| | 512 | 0.61 | 0.83 | **0.91** | 0.81 | 0.46 |
+| | 1024 | 0.81 | 0.92 | **0.95** | 0.88 | 0.46 |
+| hebbcov / unrelated (direct64 0.29) | 256 | 0.76 | 0.91 | 0.96 | 0.96 | 0.33 |
+| | 1024 | 0.99 | 1.00 | 1.00 | 1.00 | 0.56 |
+| seq / structured (direct64 0.07) | 256 | 0.10 | 0.26 | **0.44** | 0.26 | 0.06 |
+| | 512 | 0.26 | 0.59 | **0.61** | 0.27 | 0.07 |
+| | 1024 | 0.48 | 0.53 | 0.49 | 0.32 | 0.06 |
+| seq / unrelated (direct64 0.42) | 512 | 0.80 | 0.93 | 0.98 | 0.99 | 0.77 |
+
+**Readings (hypotheses).**
+1. **Neither falsifier fired.**
+   - There is an interior sparsity optimum near k/M = 1/8, at every M ≥ 256 and for both rules on the structured
+     family.
+   - Too sparse (1/32) carries too few active units; too dense (1/4 and up) loses separation.
+   - The dense column is nearly flat in M (hebbcov structured 0.25 → 0.46) while the sparse optimum climbs to 0.95.
+     Sparsity, not unit count, again.
+2. **Capacity with separation scales with M.** hebbcov holds 16 structured items at 0.95 with M = 1024, k = 128.
+3. **Sequential slow EP saturates, then worsens at M = 1024** (0.61 → 0.49).
+   - A likely cause is the η scaling rule (η ∝ 1/(k−1)): at k = 128 each episode moves little and capture stops early,
+     leaving shallow memories (§9). Not tested.
+   - Error-driven sequential learning without replay stays well below the Hebbian-reference capacity at 16 items.
+4. **Design numbers for v0.9's separation stage:** an expansion of 8–16× the input with k/M ≈ 1/8. A slow store needs
+   either a mean-subtracted Hebbian consolidation or replay to approach that capacity.
 
 ## 9. Replay without an oracle (`sep_replay.py`; `sep_replay.log`, `sep_replay.json`)
 
