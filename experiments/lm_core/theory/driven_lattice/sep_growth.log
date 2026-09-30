@@ -1,0 +1,29 @@
+done ('lawful', 7171) M_final=256
+done ('lawful', 7172) M_final=256
+done ('lawful', 7173) M_final=256
+done ('lawful', 7174) M_final=256
+done ('lawful', 7175) M_final=256
+done ('lawful', 7176) M_final=256
+done ('lawful', 7177) M_final=256
+done ('lawful', 7178) M_final=256
+done ('structured', 7171) M_final=256
+done ('structured', 7172) M_final=256
+done ('structured', 7173) M_final=256
+done ('structured', 7174) M_final=256
+done ('structured', 7175) M_final=256
+done ('structured', 7176) M_final=256
+done ('structured', 7177) M_final=256
+done ('structured', 7178) M_final=256
+
+== lawful world: M_final 256 (spawn events 16.0)
+  A_in_sample:  fixed128: id 0.30 dist 0.34 ovl 0.40  uniform_dense: id 0.54 dist 0.44 ovl 0.39  uniform_sparse: id 0.53 dist 0.45 ovl 0.40  spawn: id 0.87 dist 0.84 ovl 0.16
+    spawn - uniform_sparse: identity +0.340 (positive in 8/8 seeds, zero in 0); distinctive +0.399 (positive 8/8)
+  B_held_out:  fixed128: id 0.29 dist 0.33 ovl 0.41  uniform_dense: id 0.50 dist 0.40 ovl 0.40  uniform_sparse: id 0.53 dist 0.40 ovl 0.41  spawn: id 0.77 dist 0.64 ovl 0.30
+    spawn - uniform_sparse: identity +0.242 (positive in 8/8 seeds, zero in 0); distinctive +0.239 (positive 8/8)
+
+== structured world: M_final 256 (spawn events 16.0)
+  A_in_sample:  fixed128: id 0.53 dist 0.50 ovl 0.26  uniform_dense: id 0.78 dist 0.68 ovl 0.27  uniform_sparse: id 0.80 dist 0.70 ovl 0.26  spawn: id 0.93 dist 0.90 ovl 0.13
+    spawn - uniform_sparse: identity +0.125 (positive in 8/8 seeds, zero in 0); distinctive +0.200 (positive 8/8)
+  B_held_out:  fixed128: id 0.61 dist 0.57 ovl 0.24  uniform_dense: id 0.81 dist 0.74 ovl 0.24  uniform_sparse: id 0.84 dist 0.74 ovl 0.24  spawn: id 0.84 dist 0.76 ovl 0.23
+    spawn - uniform_sparse: identity +0.004 (positive in 3/8 seeds, zero in 2); distinctive +0.025 (positive 5/8)
+DONE

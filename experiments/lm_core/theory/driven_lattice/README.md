@@ -306,3 +306,124 @@ distinctive recall (null 0.22).
      - k/M sweep;
      - generative (non-oracle) replay;
      - growth of expansion units (GROWTH-HELPS(coarse)/PLACEMENT-UNRESOLVED).
+
+## 8. k/M sweep (`sep_sweep.py`; `sep_sweep.log`, `sep_sweep.json`)
+
+Shared machinery for §8-10 is `sep_lib.py`. `sep_lib_regression.py` checks that it reproduces §7 exactly (seed 7171,
+dg256/dense256 × seq/hebbcov × both families: 0 mismatches). Results for §8 are pending; see the log.
+
+## 9. Replay without an oracle (`sep_replay.py`; `sep_replay.log`, `sep_replay.json`)
+
+**Question.** §6-7's rehearsal replayed the TRUE earlier patterns. What can an organism do with only its own
+resources?
+
+**Setup.**
+- The world is noisy: each presentation is φ plus von Mises (κ 4) jitter per site. The free phase starts from a cue of
+  that observation, and the nudge target is its code.
+- Arms (one replay episode per new-item episode, cost counted):
+  - **seq:** no replay;
+  - **oracle:** clean patterns;
+  - **archive_literal:** a stored noisy observation;
+  - **archive_proto:** the circular mean of a block's stored observations;
+  - **generative:** dreams, i.e. settle random inputs and keep high-recurrent-energy states;
+  - **unlearn:** Crick–Mitchison anti-Hebbian on the state reached from noise.
+- Codes: dg256 and dense256. 8 items, 4 seeds.
+- **Amendment before the full run, disclosed in the file:** the unlearn arm was added after the smoke run showed junk
+  dreams alongside a high identity.
+
+**Results.** Identity after 8 items, mean [range] over 4 seeds. Chance is 0.125.
+
+| Arm | dg256 structured | dense256 structured | dg256 unrelated | dense256 unrelated |
+|---|---|---|---|---|
+| seq | **0.73** [0.66–0.78] | 0.20 | 0.97 | 0.80 |
+| oracle | 0.79 | 0.66 | 0.97 | 0.96 |
+| archive_literal | 0.70 | 0.51 | 0.95 | 0.95 |
+| archive_proto | 0.67 [0.38–0.81] | 0.54 | 0.96 | 0.97 |
+| generative (dreams) | 0.49 [0.16–0.72] | 0.44 | 0.95 | 0.91 |
+| unlearn | 0.67 | 0.25 | 0.97 | 0.92 |
+
+**Readings (hypotheses).**
+1. **With separation, replay is nearly unnecessary at this load.**
+   - dg256 with plain sequential learning (0.73) beats every replay source the organism could actually have. Only the
+     oracle edges it (0.79).
+   - Falsifier 1 fired for dg256: archive_proto (0.67) is no better than seq.
+   - The prediction "oracle ≥ proto > literal > seq" holds only for the dense code: 0.66 > 0.54 > 0.51 > 0.20.
+2. **Without separation, the organism's own archive recovers most of the oracle's value:** dense structured goes from
+   0.20 to 0.51–0.54, against the oracle's 0.66. On unrelated items the archive matches the oracle. Prototype ≈
+   literal.
+3. **Dreaming from noise fails in an EP-learned store, because EP memories are SHALLOW.**
+   - Error-driven learning stops once cued recall works.
+   - The mean field on a stored item's active units is 0.26–0.28, against 1.0–1.8 for a hebbcov store.
+   - A 70% cue finds these memories; a random start does not. Genuine dreams: 0/24 in dg256 and about 1/21 in dense256.
+   - The same random-start settles reach real items 10–24/24 times in a hebbcov store.
+   - Replaying junk dreams HURTS the separated code (0.49 vs 0.73) and helps the dense one (0.44 vs 0.20). The mechanism
+     is unresolved.
+4. **Unlearning alone does little.** It unlearned only spurious states (0% real items), and moved identity by
+   −0.06 (dg) and +0.05 (dense). The smoke-run hypothesis that unlearning rescues individuals is NOT supported.
+5. **Noisy experience did not hurt, and may help.**
+   - dg256 seq in this noisy world (0.73) is above §7's clean-world seq (0.55). dense seq: 0.20 vs 0.12.
+   - That comparison crosses probes (only the presentation noise differs). Treat it as a lead: noise may act as a
+     regularizer.
+6. **For the organism:**
+   - Separation first.
+   - Replay from the literal archive where codes still overlap.
+   - Free recall ("dreaming") needs DEEP attractors. That suggests a consolidation step that deepens what EP captured
+     shallowly, a candidate role for the slow store.
+
+## 10. Growth of expansion units (`sep_growth.py`; `sep_growth.log`, `sep_growth.json`)
+
+**Canon context.** GROWTH_DIFFERENTIATION_PREREG (2026-07-08) ended GROWTH-HELPS-BUT-DOF-ONLY. It was relabelled
+GROWTH-HELPS(coarse)/PLACEMENT-UNRESOLVED (ERRATA 2026-07-09): the ruler was quantized at 0.0625, and a finer ruler had
+placement ahead in 3/3 seeds.
+
+**Same discipline here:**
+- collision-spawn vs UNIFORM growth with a matched count (asserted);
+- scored on a HELD-OUT family the spawn rule never saw;
+- finer rulers: identity over 32 cued recalls, distinctive recall, continuous code overlap;
+- 8 seeds with paired signs.
+
+**Setup.**
+- The encoder starts at 128 random rows, with k = 0.1 M.
+- Family A is presented for 3 noisy passes.
+- On a code collision with another A item (overlap > 0.15), 8 rows are spawned on the new item's distinctive support
+  (sites differing from the collider by > π/3). This is the canon §2b rule "couple to one member's support".
+- Budget M ≤ 256. All seeds reached 256 in 16 events.
+- Controls: uniform_sparse (8 random sites, random phases, same norm) and uniform_dense (Gaussian rows).
+- Scoring: hebbcov storage.
+- Worlds:
+  - **lawful:** every family's items differ on the same 16 feature sites V;
+  - **structured:** each item re-draws random sites.
+
+**Prediction (before running):**
+- In-sample: spawn > uniform.
+- Held-out: spawn > uniform ONLY in the lawful world.
+
+**Falsifiers:**
+- lawful held-out spawn ≤ uniform_sparse;
+- in-sample spawn ≤ uniform_sparse.
+
+**Results.** Identity, mean over 8 seeds.
+
+| World | Split | fixed128 | uniform_dense | uniform_sparse | spawn | spawn − uniform_sparse |
+|---|---|---|---|---|---|---|
+| lawful | A in-sample | 0.30 | 0.54 | 0.53 | **0.87** | +0.34 (8/8 seeds) |
+| lawful | **B held-out** | 0.29 | 0.50 | 0.53 | **0.77** | **+0.24 (8/8)**; distinctive +0.24 (8/8) |
+| structured | A in-sample | 0.53 | 0.78 | 0.80 | **0.93** | +0.13 (8/8) |
+| structured | B held-out | 0.61 | 0.81 | 0.84 | 0.84 | +0.004 (3/8 positive, 2 tied): NULL |
+
+- Code overlap on held-out B: in the lawful world, spawn 0.30 vs uniform 0.41; in the structured world, 0.23 vs 0.24.
+
+**Readings (hypotheses).**
+1. **The prediction held and neither falsifier fired.**
+   - Growth itself buys capacity: uniform beats fixed by +0.2–0.3 everywhere, the canon's GROWTH-HELPS.
+   - Collision-directed PLACEMENT always helps the items it was grown on.
+   - It GENERALIZES to unseen similar items only when the world is lawful, i.e. when variation lives on shared axes.
+2. **This resolves PLACEMENT-UNRESOLVED in this toy, and explains why the canon rig could not resolve it.** Placement
+   is invisible on held-out items in a world without shared axes of variation.
+3. **Integrity checks:**
+   - An independent read-only referee (Sonnet) found no truth leakage and no measurement bug.
+   - It reproduced the per-seed spread. The 1-seed smoke result (structured held-out +0.156) is sampling noise:
+     another seed shows the mirror image, −0.156.
+   - Spawned and control rows have identical norm and support.
+4. **For the organism:** grow separation units where memories collide. The gain transfers to new experience in
+   proportion to how lawful the world is. This is §5's lawful-world condition, now for separation.
