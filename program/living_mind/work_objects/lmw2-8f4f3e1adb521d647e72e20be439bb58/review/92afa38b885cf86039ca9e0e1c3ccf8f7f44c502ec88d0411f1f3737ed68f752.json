@@ -1,0 +1,127 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_REPRODUCIBILITY",
+      "description": "Inventory sha256/bytes bind; analysis.json and certification.json rerun byte-identical; 2 replay jobs match registered rows exactly; code unchanged since PREREG commit.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Independent scipy-free T1/T2/permutation and token recomputation matches: v0.3 2/6, rho -0.0114; v0.5 0/1, rho 0.1676; DOES_NOT_TRACK.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INSTRUMENT_CORRECTNESS",
+      "description": "PPC, UPGMA (vs naive), plateau guard, lazy-walk-only B_fb_v2 diff verified; org state untouched (checkpoint hashes). reproduced_qc1 only guards state regeneration.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CERTIFICATION_VALIDITY",
+      "description": "PREREG precedes registration; seed block disjoint. Beds dev-tuned, 20/20 ceilings, C6 near-tautological; smooth 1-D field probe gives spurious depth 1 in 3/10 (no such null certified).",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "B_FB_REPAIR_AND_PERIODICITY_READING",
+      "description": "Confirmed: canon SLEM is a negative eigenvalue shrinking with learning (modular 0.974->0.503; dense 0.58->0.22), lambda_2 flat; lazy walk removes that channel. P-L odd-cycle mechanism unverified.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "KNOWN_ISSUES",
+      "description": "1e-14 noise T1 passes confirmed, unflagged, no effect on primary/token; prediction 5 unsupported and v0.5 twin NPD_ms not ~0; prediction 6 T2 rho 0.406 fails.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "PRIOR_ART_AND_CANON",
+      "description": "PREREG section 2 omits in-tree Z4 prereg draft and certs/z4_capital already proposing signed-gap B_fb for bipartite B_fb=0; stale 0.90 figure in 6.3 (registered ~0.45).",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM_AND_INTERPRETATION",
+      "description": "Artifacts stay within toy/instrument ceiling; DOES_NOT_TRACK is partly definitional and NPD_ms inert at beta 0.1, so it cannot support any capital-vs-intelligence claim.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "LM_METER_V2_REPAIR_CERT_REPLAY",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20260930T051445Z-codex-retention-builder-v1-4-855b6404"
+  },
+  "object_sha256": "92afa38b885cf86039ca9e0e1c3ccf8f7f44c502ec88d0411f1f3737ed68f752",
+  "object_type": "review",
+  "prepublication_commit": "a500076668a4a80c4df4139f164a235ccdbea565",
+  "prepublication_tree": "9bdf001d5f2f4aabb6a432603e1d4eba3f150270",
+  "punches": [
+    {
+      "description": "DOES_NOT_TRACK is partly definitional (lazy walk deletes QC-1's negative-eigenvalue channel; beta 0.1 makes NPD_ms inert, rho 0.69 vs 0.70). Not a finding on capital vs intelligence.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "punch_id": "P2-1",
+      "severity": "P2"
+    },
+    {
+      "description": "PREREG section 2 omits in-tree KEYSTONE_Z4_PREREG_DRAFT and certs/z4_capital, which already diagnose B_fb=0 on bipartite graphs and propose signed-gap repair.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "punch_id": "P2-2",
+      "severity": "P2"
+    },
+    {
+      "description": "PREREG 6.3 says B_fb_v2 flat ~0.90 (abandoned signed-Fiedler variant); registered quotient value is ~0.45.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "punch_id": "P3-1",
+      "severity": "P3"
+    },
+    {
+      "description": "Prediction 5 unsupported (NPD_ms not falling; v0.5 twin 1.0-1.4 not ~0); prediction 6 half wrong (Q_B_fb T2 rho 0.406 fails).",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "punch_id": "P3-2",
+      "severity": "P3"
+    },
+    {
+      "description": "v0.5 secondary T1 passes on canon B_fb/Q_C are 1e-14 float noise, unflagged in analysis.json; primary and token unaffected.",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "punch_id": "P3-3",
+      "severity": "P3"
+    },
+    {
+      "description": "Certification: dev-tuned beds, 20/20 ceilings, near-tautological C6, no continuum false-positive bed (smooth field reads depth 1 in 3/10 in my probe).",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "punch_id": "P3-4",
+      "severity": "P3"
+    },
+    {
+      "description": "Lazy B_fb is half-scale, not drop-in for canon; v0.5 T1 rests on one learning unit; reproduced_qc1 is weak (same code path).",
+      "evidence_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+      "punch_id": "P3-5",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 9194,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8f4f3e1adb521d647e72e20be439bb58/METER_V2_TOY_REVIEW.md",
+    "sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ba626349d42e8e976c33ea11465d5cbe179857947e9eb1cfdf5a6f4f6087acde",
+    "role": "software_reviewer",
+    "session_id": "20260930T214939Z-fresh-lm-core-software-referee-daf097e1"
+  },
+  "schema_version": 2,
+  "target_sha256": "1da505a3b7485323695d02300870abfa635095093912b62ed1afe1ca8ebf968f",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-8f4f3e1adb521d647e72e20be439bb58",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8c9c3576600a64be529296255eeca880a917be61f7032b40a1cba852d5c0820b"
+}

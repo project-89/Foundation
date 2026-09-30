@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-09-30T21:49:52.631976Z",
+  "branch": "claude/review-meterv2",
+  "commit": "2cd32ee10ebdcfbb1716ad76836d8aed7c493418",
+  "content_sha256": "434c7fa516857720518b737c0d25324f974e1fed98ab45f6bb598465d131014a",
+  "id": "20260930T214952Z-LM-CORE-RIG-handoff-434c7fa51685",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 1da505a3."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20260930T214939Z-fresh-lm-core-software-referee-daf097e1",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 1da505a3 (LM_METER_V2_REPAIR_CERT_REPLAY, LMHYP-0031 instrument, toy, max_rung 0). Custody binds; analysis and certification rerun byte-identical; two replay rows reproduced exactly; token recomputed; periodicity reading verified on quotient spectra. P2-1 result partly definitional; P2-2 missed prior art KEYSTONE_Z4_PREREG_DRAFT signed-gap repair; five P3.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-8f4f3e1adb521d647e72e20be439bb58"
+    ]
+  },
+  "schema_version": 1
+}

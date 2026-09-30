@@ -1,0 +1,81 @@
+{
+  "causal_inputs": [
+    "1da505a3b7485323695d02300870abfa635095093912b62ed1afe1ca8ebf968f",
+    "8c9c3576600a64be529296255eeca880a917be61f7032b40a1cba852d5c0820b",
+    "92afa38b885cf86039ca9e0e1c3ccf8f7f44c502ec88d0411f1f3737ed68f752"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "meter-v2-instrument",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/meter_v2",
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8f4f3e1adb521d647e72e20be439bb58",
+          "experiments/lm_core/research_manifests/lmw2-8f4f3e1adb521d647e72e20be439bb58.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/meter_v2/artifacts/meter_v2_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8f4f3e1adb521d647e72e20be439bb58"
+        ]
+      },
+      "statement": "Grant at ceiling meter-v2-instrument (max_rung 0) only: NPD_ms and B_fb_v2 passed the pre-registered planted-structure certification C1-C7 (seed block 20260929), the two replays are fidelity-valid (130 jobs, reproduce QC-1 Q_C), and token METER_V2_DOES_NOT_TRACK follows mechanically for Q_C_v2 in those two toy runs. Narrowed: the token is partly definitional (lazy walk removes QC-1's negative-eigenvalue channel; beta 0.1 makes NPD_ms inert), certification is dev-tuned with no continuum false-positive bed (smooth-field probe read spurious depth 1 in 3/10), no B_fb novelty (Z4 prior art). QC1_PARTIAL read as plausibly periodicity-channel driven; QC-1 not overturned. No rung, no LMHYP-0031 test, no beta_npd change, no canon retirement."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "5414d92c2362b6376db229350073f9ed21f2696c93bc6062be006b912a640ec5",
+    "role": "decision_maker",
+    "session_id": "20260930T215122Z-fresh-lm-core-evidence-adjudicator-d5c48b48"
+  },
+  "display_id": "LM_METER_V2_REPAIR_CERT_REPLAY",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20260930T051004Z-codex-retention-sensitivity-v12-author-2a1287fd",
+      "20260930T051445Z-codex-retention-builder-v1-4-855b6404",
+      "20260930T214939Z-fresh-lm-core-software-referee-daf097e1"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "e27ac39f493249ea0814bd70d4c60dddef583bd2",
+  "integration_tree": "9af090ba6c799acd78773d615aa7c739e21ec132",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/meter_v2",
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8f4f3e1adb521d647e72e20be439bb58",
+      "experiments/lm_core/research_manifests/lmw2-8f4f3e1adb521d647e72e20be439bb58.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/meter_v2/artifacts/meter_v2_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8f4f3e1adb521d647e72e20be439bb58"
+    ]
+  },
+  "object_sha256": "d6386f640696e3727eb89a5374decc1f301b1dc5041c816e2d640e54cc6f1b21",
+  "object_type": "decision",
+  "prepublication_commit": "d3b40ce201f8c2635e12edcd741025b69750f602",
+  "prepublication_tree": "24237f330eb35f7451dc49f2caf0f2c1e50e71d8",
+  "report": {
+    "bytes": 8079,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8f4f3e1adb521d647e72e20be439bb58/METER_V2_TOY_DECISION.md",
+    "sha256": "5414d92c2362b6376db229350073f9ed21f2696c93bc6062be006b912a640ec5"
+  },
+  "review_sha256s": [
+    "92afa38b885cf86039ca9e0e1c3ccf8f7f44c502ec88d0411f1f3737ed68f752"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-8f4f3e1adb521d647e72e20be439bb58",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "8c9c3576600a64be529296255eeca880a917be61f7032b40a1cba852d5c0820b"
+}
