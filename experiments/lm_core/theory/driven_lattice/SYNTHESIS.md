@@ -13,7 +13,7 @@ small lattices and 1-4 seeds, with nothing registered. Tiers are marked in each 
 | Joint-ascent numerics, landscape map (traps; stable band lag > arccos(4/r)) | scratch | `main`: `experiments/lm_core/theory/joint_ascent/` (+ `landscape/`) |
 | NPD instrument defect (counts non-progressing levels as depth) | scratch finding | `main`: `theory/joint_ascent/check_npd_dynamics.py`, `npd_dynamics.log` |
 | Nursery v0.7 two-system | complete; Decision fcc3027b (relative G1 win only) | `main`: `experiments/lm_core/nursery_gate_v0/two_system/` |
-| Nursery v0.8 dev: A1-A6 addressing, B1-B2 arbitration, C1-C5 G2 diagnosis | scratch, unregistered | branch `claude/nursery-v08` (local d65774c3; origin holds only a2e8daba, pushed by mistake): `nursery_gate_v0/v08/DESIGN.md` |
+| Nursery v0.8 dev: A1-A6 addressing, B1-B2 arbitration, C1-C5 G2 diagnosis | scratch, unregistered | branch `claude/nursery-v08` (local 1abcc0e4; origin holds only a2e8daba, pushed by mistake): `nursery_gate_v0/v08/DESIGN.md` |
 | Driven lattices §1-7 | scratch, unregistered | branch `claude/driven-lattice` (local): this directory, `README.md` |
 | Backups of both local branches + main | local disk only | `~/p89-backups/2026-09-29/` (bundle + MANIFEST.sha256) |
 
