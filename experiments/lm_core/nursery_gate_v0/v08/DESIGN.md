@@ -233,4 +233,12 @@ diagnostic only). Organ-only accuracy after the last sleep:
 - Factored-T pilot (outside the registration track).
 - Theory link: `experiments/lm_core/theory/driven_lattice/` (branch `claude/driven-lattice`). A world-coupled EP channel
   stores structure that the agreement-only CLR loses. That is consistent with the organism's EP learning being the
-  channel that matters.
+  channel that matters.- **Driven-lattice §6-7 bear on G2 and v0.9** (branch `claude/driven-lattice`, `theory/driven_lattice/README.md` §6-7;
+  cross-program record in `SYNTHESIS.md` there). Scratch, 4 seeds.
+  - A fast learner overwrites; a slow, interleaved learner accumulates. The two-system split falls out of the physics.
+  - A shared-structure family keeps the gist and loses individuals. This parallels G2's merged clusters and the own
+    archive teaching lookup.
+  - Sparse expansion (64 → 256, k-WTA 26) on the RAW cue, with error-driven or mean-subtracted storage, recovers
+    individuals: identity 0.55-0.75 vs 0.12-0.55 at matched units. It does nothing with plain Hebbian superposition.
+  - Candidate v0.9 stage: a DG expansion on the literal cue (consistent with DG-FAILS-INFO-ABSENT), before the
+    register/organ write.
