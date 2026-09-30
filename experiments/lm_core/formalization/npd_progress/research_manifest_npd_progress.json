@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "experiment_type": "formal",
+  "display_id": "LMFORMAL_NPD_PROGRESS_V1",
+  "question_key": "FORMAL:LMHYP-0031:NPD_PROGRESS:V1",
+  "question": "Does Foundation/Rung0_Substrate/NestedDepthProgress.lean, at its registered bytes and under the pinned Lean toolchain, build and prove that the canon structural NPD recursion (NestedDepth.npd, which mirrors compute_NPD_canon including its branch that counts a split without coarsening as one level) decomposes as npd = npdProgress + shatterEnd, where npdProgress counts a level only if it genuinely coarsens (2 <= comp n < n) and shatterEnd is a 0/1 terminal count; that npdProgress <= npd <= npdProgress + 1; that a non-coarsening level reads canon depth 1 but progress depth 0; and the representation witnesses (two cliques whose super-nodes do not merge: canon 2, progress 1; two single nodes: canon 1, progress 0); with every theorem's axiom basis within the blessed three and all four registered hostile mutations failing to elaborate?",
+  "claim": {
+    "claim_id": "lmhyp-0031-npd-progress-v1",
+    "max_rung": 0,
+    "statement": "At exact source NestedDepthProgress.lean ece177f4eb0db26a73d7bd2157e14deadfd26177bb2b8315896a156b67251aef (8505 bytes) under the pinned Lean toolchain, the module proves the decomposition of the canon structural NPD recursion into a progress-only depth plus a 0/1 terminal non-progressing count, the bounds npdProgress <= npd <= npdProgress + 1, that a non-coarsening level reads canon depth 1 and progress depth 0, and the two-cliques / two-nodes representation witnesses. Layer B (the combinatorial recursion over the component-count function) only: it grants no claim about the geometric coarsening operator, the PAS gate, the multiscale NPD_ms instrument, capacity (LMHYP-0031's statement), empirical validation or capability credit."
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0031",
+      "hypothesis_definition_sha256": "bd9308e33b7c9b00b3d85eb9d502c506857e9e2b84c5eaea32378512071518a6",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "command": {
+    "command_id": "CHECK_NPD_PROGRESS_EXACT",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/formalization/npd_progress/formal_check.py",
+      "--out",
+      "experiments/lm_core/formalization/npd_progress/artifacts/registered/formal_check.json"
+    ]
+  },
+  "read_paths": [
+    "Foundation/Meta.lean",
+    "Foundation/Rung0_Substrate/NestedDepth.lean",
+    "Foundation/Rung0_Substrate/NestedDepthProgress.lean",
+    "ci/lean_cache.py",
+    "experiments/lm_core/formalization/npd_progress/formal_check.py",
+    "experiments/lm_core/hypotheses/LMHYP-0031.json",
+    "experiments/lm_core/meter_v2/PREREG.md",
+    "experiments/lm_core/run_exact_python.sh",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "program/packets/LM-CORE-RIG.json"
+  ],
+  "write_paths": [
+    "experiments/lm_core/formalization/npd_progress/artifacts/registered"
+  ],
+  "dependencies": [],
+  "protocol_evidence_id": null,
+  "scheduling": {
+    "concurrency_group": "formal-npd-progress",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "formalization"
+  }
+}
