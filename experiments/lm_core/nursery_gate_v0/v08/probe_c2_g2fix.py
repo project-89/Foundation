@@ -13,7 +13,12 @@ P = C1.P
 ARMS = {"actual": {}, "cluster": {"replay_balance": "cluster"}, "renoise": {"renoise_kappa": 8.0},
         "cluster_renoise": {"replay_balance": "cluster", "renoise_kappa": 8.0},
         "cluster_renoise_tol": {"replay_balance": "cluster", "renoise_kappa": 8.0, "commit_tol": 0.05}}
-if os.environ.get("C5"):                                     # probe C5: action-aware sleep clustering
+if os.environ.get("D4"):                                     # v0.9 probe D4: consolidate only clusters with >= n_min members
+    ARMS = {"prototype_nocc": {"replay_balance": "prototype", "commit_tol": 9.0},
+            "proto_nmin3_nocc": {"replay_balance": "prototype", "commit_tol": 9.0, "n_min": 3},
+            "proto_nmin6_nocc": {"replay_balance": "prototype", "commit_tol": 9.0, "n_min": 6},
+            "proto_nmin6": {"replay_balance": "prototype", "n_min": 6}}
+elif os.environ.get("C5"):                                     # probe C5: action-aware sleep clustering
     ARMS = {"prototype_nocc": {"replay_balance": "prototype", "commit_tol": 9.0},
             "proto_act_nocc": {"replay_balance": "prototype", "cluster_by_action": True, "commit_tol": 9.0},
             "proto_act": {"replay_balance": "prototype", "cluster_by_action": True}}
@@ -60,7 +65,7 @@ if __name__ == "__main__":
     with mp.get_context("spawn").Pool(8) as pool:
         for r in pool.imap_unordered(job, jobs):
             rows.append(r); print(json.dumps(r), flush=True)
-    json.dump(rows, open(os.path.join(HERE, "artifacts", "dev", "probe_c5_action.json" if os.environ.get("C5") else "probe_c4_coverage.json" if os.environ.get("C4") else "probe_c3_proto.json" if os.environ.get("C3") else "probe_c2_g2fix.json"), "w"), indent=1)
+    json.dump(rows, open(os.path.join(HERE, "artifacts", "dev", "../../../v09/artifacts/dev/probe_d4_nmin.json" if os.environ.get("D4") else "probe_c5_action.json" if os.environ.get("C5") else "probe_c4_coverage.json" if os.environ.get("C4") else "probe_c3_proto.json" if os.environ.get("C3") else "probe_c2_g2fix.json"), "w"), indent=1)
     for a in ARMS:
         rs = sorted([r for r in rows if r["arm"] == a], key=lambda r: r["seed"])
         last = [r["sleeps"][-1] for r in rs if r["sleeps"]]

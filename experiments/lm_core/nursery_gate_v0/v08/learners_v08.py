@@ -274,6 +274,13 @@ def _sleep_v08(self, org, world):
     phys, B = org.phys, self.reps
     if getattr(self, "replay_balance", "register") in ("cluster", "prototype"):
         buckets = _sleep_clusters(self)
+        n_min = getattr(self, "n_min", 1)                     # v0.9 D4: consolidate only well-sampled clusters
+        if n_min > 1:
+            buckets = [g for g in buckets if len(g) >= n_min]
+            self.n_eligible_log = getattr(self, "n_eligible_log", []) + [len(buckets)]
+            if not buckets:
+                self.sleep_log.append((False, None, None, len(self.archive)))
+                return
         if self.replay_balance == "prototype":               # GENERATIVE replay: one consolidated literal prototype per
             protos = []                                      # cluster (mean phasor over its observed sites), replayed
             for g in buckets:                                # with fresh world-like noise and masking below
