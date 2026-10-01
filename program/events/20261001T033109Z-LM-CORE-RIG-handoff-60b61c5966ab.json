@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-10-01T03:31:09.400763Z",
+  "branch": "claude/review-sscc",
+  "commit": "6b8747269f5751a3b7868db132da373f9cf41c1c",
+  "content_sha256": "60b61c5966abbdafabdd28e1589bdfc37c9089e6caa75645a940ea9c35e643d6",
+  "id": "20261001T033109Z-LM-CORE-RIG-handoff-60b61c5966ab",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 537cb7cd."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20261001T033044Z-fresh-lm-core-software-referee-c5392bca",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 537cb7cd (SSC controls). Reproduced byte-identically; S1/S2/S3 and token SSC_SPECIFIC recomputed. P2-1 S1 largely follows from relabeling + zero-sum identity of SSC over cyclic rule shifts; P2-2 S3 failure is one weak untuned Hebbian learner, non-EP half of P2-1 stays open; P3-1 pooled Spearman driven by between-arm differences.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-eae6d8946d7853bb2a95c20a489e8930"
+    ]
+  },
+  "schema_version": 1
+}

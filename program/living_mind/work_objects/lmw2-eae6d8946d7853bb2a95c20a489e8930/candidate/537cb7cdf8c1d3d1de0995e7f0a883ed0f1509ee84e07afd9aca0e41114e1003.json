@@ -1,0 +1,87 @@
+{
+  "candidate_commit": "b3fea8adbf9303e9192c08644bad5303a100a8eb",
+  "candidate_tree": "7e9e4144232bf6316290e11435c77ba9fb5ddb02",
+  "changed_paths": [
+    "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930/RUN_LM_SSC_CONTROLS.g0.fb03e53eef42b60f01635699bab31e7853b9c1d73f6c25b6d53027530ee23c3e.operational.json",
+    "experiments/lm_core/ssc/artifacts/controls_registered/analysis.json",
+    "experiments/lm_core/ssc/artifacts/controls_registered/controls.json",
+    "experiments/lm_core/ssc/artifacts/controls_registered/controls.log"
+  ],
+  "clean_main_seal": {
+    "candidate_parent_commit": "a303da8ab96805aa2300f76fd757da4cd98b7f5e",
+    "candidate_parent_tree": "66f66823a076d015c492ee7643d3135ab6549311",
+    "is_clean": true,
+    "main_commit": "a303da8ab96805aa2300f76fd757da4cd98b7f5e",
+    "main_tree": "66f66823a076d015c492ee7643d3135ab6549311",
+    "status_porcelain_bytes": 0,
+    "status_porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "content_inventory": [
+    {
+      "bytes": 1711,
+      "change": "added",
+      "git_blob": "39ab68dcf397cae9858a6a9166ab8eb8ec4be46d",
+      "mode": "100644",
+      "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930/RUN_LM_SSC_CONTROLS.g0.fb03e53eef42b60f01635699bab31e7853b9c1d73f6c25b6d53027530ee23c3e.operational.json",
+      "sha256": "006960c1455a568352fe527b3ee07f978a76c27c7d2bc97274e82c424975a5e0"
+    },
+    {
+      "bytes": 2118,
+      "change": "added",
+      "git_blob": "9fa6504ee1246342fce10c08565566ceeb8fb754",
+      "mode": "100644",
+      "path": "experiments/lm_core/ssc/artifacts/controls_registered/analysis.json",
+      "sha256": "67209b3b49d64f4807c198adce7c1e91aade55e632eedcd281cfa4bc1b5251bb"
+    },
+    {
+      "bytes": 44939,
+      "change": "added",
+      "git_blob": "4c5441a4ca4caa42c8378d546d1d4568b4062b9b",
+      "mode": "100644",
+      "path": "experiments/lm_core/ssc/artifacts/controls_registered/controls.json",
+      "sha256": "52c1051392752c215fb06f7a97a54b33e77e6532928d5e5ee1311f52047c266b"
+    },
+    {
+      "bytes": 40107,
+      "change": "added",
+      "git_blob": "8fada79251b68982e658b902b758978412a2612f",
+      "mode": "100644",
+      "path": "experiments/lm_core/ssc/artifacts/controls_registered/controls.log",
+      "sha256": "f818a56fc7795674767028efc3709dd76e7a5de53500f9f66c6ccf9b8786c2e8"
+    }
+  ],
+  "display_id": "LM_SSC_CONTROLS_SPECIFICITY",
+  "focused_receipts": [
+    {
+      "argv_sha256": "a9fde87a379b23b182592e39d21fd8c48418bd33ebdcae0eb8747a387d20a695",
+      "command_id": "RUN_LM_SSC_CONTROLS",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+      "exit_code": 0,
+      "passed": true,
+      "receipt_bytes": 1711,
+      "receipt_path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930/RUN_LM_SSC_CONTROLS.g0.fb03e53eef42b60f01635699bab31e7853b9c1d73f6c25b6d53027530ee23c3e.operational.json",
+      "receipt_sha256": "006960c1455a568352fe527b3ee07f978a76c27c7d2bc97274e82c424975a5e0",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 339,
+      "stdout_sha256": "ea0355460a699aff0d5ac1f923c302baa36dc1a79b5c494f47c1c2361216ade0"
+    }
+  ],
+  "object_sha256": "537cb7cdf8c1d3d1de0995e7f0a883ed0f1509ee84e07afd9aca0e41114e1003",
+  "object_type": "candidate",
+  "predecessor_digests": [
+    "fb03e53eef42b60f01635699bab31e7853b9c1d73f6c25b6d53027530ee23c3e"
+  ],
+  "prepublication_commit": "b3fea8adbf9303e9192c08644bad5303a100a8eb",
+  "prepublication_tree": "7e9e4144232bf6316290e11435c77ba9fb5ddb02",
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "1b5527749a7e1590252726435a4eb99d3935c7d5dd39e3c650f31a9e922ac155",
+    "role": "producer",
+    "session_id": "20261001T030407Z-codex-retention-builder-v1-4-036f42ed"
+  },
+  "schema_version": 2,
+  "work_id": "lmw2-eae6d8946d7853bb2a95c20a489e8930",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "fb03e53eef42b60f01635699bab31e7853b9c1d73f6c25b6d53027530ee23c3e"
+}
