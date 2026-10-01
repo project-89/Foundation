@@ -81,10 +81,39 @@ does not have. Pooling noisy pending entries is A6's regime, which needs 8–16 
    - A clean growth test therefore needs a body where adding a module leaves existing modules' dynamics and
      initialisation unchanged (D5).
 
-## D5: structural-growth body primitive — next
+## D5: true structural growth (`learners_v09.StructuralGrowthV09`, `probe_d2_recruit.py` with D5=1) — NEGATIVE
 
-**Plan:**
-- Inhibition over alive modules only.
-- Per-module random streams in `build_structure`.
-- **Acceptance:** a 64/32 body with 16 alive reproduces the 32/16 body bit-exactly.
-- Then retest recruitment.
+**Primitive:** the organism IS the 16-register body until it recruits. Recruitment appends a module:
+- new units are wired as `build_structure` wires a hidden module, with bonds drawn from a dedicated stream;
+- the body, inhibition and module index grow with it.
+
+**Regression:** A after A is bit-identical to fixed16 on 4/4 seeds, since nothing grows during A.
+
+**Results (4 dev seeds):**
+
+| | fixed16 | sgrow16 |
+|---|---|---|
+| A12 | **0.707** | 0.540 |
+| A24 | **0.407** | 0.252 (chance) |
+| B after B | **0.670** | 0.601 |
+| A after B | **0.842** | 0.592 |
+
+- Growth fires in almost every run and reaches the 16-module cap, because false-novel decisions keep requesting
+  registers.
+- Once the cap is reached, recycling is as frequent as before (A24 about 1,100–1,570 recycles for 24 cues).
+
+**Verdict:**
+- Register capacity is not the W1 bottleneck. Adding registers, whether pre-allocated (D2) or grown (D5), hurts.
+- The bottleneck is REGISTER CHURN from false-novel addressing (the A2/A4/A6 noise floor): thousands of re-carvings.
+- Growth gated on novelty amplifies the churn. Any future growth must be gated by a far stronger collision signal than
+  one novel presentation.
+
+## Where v0.9 stands (2026-10-01)
+
+- None of D1 (DG expansion), D4 (n_min), D2 (recruitment) or D5 (structural growth) improves on v0.8. All four are
+  negative, with reasons established.
+- The best organism remains v0.8: the reconsolidation gate plus vote_fam read. It has dev evidence (B1/B2: G1 held-out
+  0.88, A after B about 0.74) and is NOT yet registered.
+- **Next lever:** reduce false-novel carving, i.e. register churn. For example:
+  - carve only after a novel cue fails twice;
+  - or let the organ answer novel cues until its own confidence fails.
