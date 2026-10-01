@@ -17,7 +17,9 @@ import organism_w1 as ow  # noqa: E402
 from learners_v09 import TwoSystemV09  # noqa: E402
 ARMS = {"fixed16": dict(body=dict(n_hidden=32, modules=16), n_alive0=None, grow=False),
         "fixed32": dict(body=dict(n_hidden=64, modules=32), n_alive0=None, grow=False),
-        "grow16_32": dict(body=dict(n_hidden=64, modules=32), n_alive0=16, grow=True)}
+        "grow16_32": dict(body=dict(n_hidden=64, modules=32), n_alive0=16, grow=True),
+        "alive16_in32": dict(body=dict(n_hidden=64, modules=32), n_alive0=16, grow=False),
+        "masked16_in32": dict(body=dict(n_hidden=64, modules=32), n_alive0=16, grow=False, mask_dormant=True)}
 _BUILT = []
 _EVAL = P.G.evaluate
 
@@ -31,6 +33,11 @@ def make_build(name):
         kw.update(P.G2.V07); kw.update(replay="own", arbitrate=True, theta_new=0.50)
         lr = TwoSystemV09(frozen=(role == "frozen"), theta_protect=0.70, n_alive0=ARMS[name]["n_alive0"],
                           grow=ARMS[name]["grow"], **kw)
+        if ARMS[name].get("mask_dormant"):                 # structurally absent dormant registers: no couplings at all
+            regs = lr._regs(org)
+            dead = np.concatenate([regs[w] for w in range(len(regs)) if not lr.alive[w]])
+            org.mask = org.mask.copy(); org.mask[dead, :] = False; org.mask[:, dead] = False
+            C = org.C.copy(); C[dead, :] = 0.0; C[:, dead] = 0.0; org.C = C
         _BUILT.append(lr)
         return org, lr
     return build

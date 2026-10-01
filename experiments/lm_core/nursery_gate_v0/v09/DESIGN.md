@@ -49,14 +49,42 @@ does not have. Pooling noisy pending entries is A6's regime, which needs 8–16 
 - The G2 gap to the oracle (0.48–0.56, C1/C4) is not cluster purity (C5), coverage history (C4), or early prototype
   fidelity (D4).
 
-## D2: register recruitment (`learners_v09.py`, `probe_d2_recruit.py`) — running
+## D2: register recruitment (`learners_v09.py`, `probe_d2_recruit.py`, `probe_d2b_dupes.py`) — NEGATIVE and CONFOUNDED
 
-**Setup:** a larger hidden pool (64 hidden, 32 registers).
-- Dormant registers are quenched and never matched.
-- grow = True activates the next dormant register when a novel cue finds no free alive register, instead of
-  recycling.
-- Arms: fixed16 (v0.8), fixed32 (matched maximum capacity), grow16_32.
-- Suites: ladder (A12, A24) and bandit (A, B, A after B), with vote_fam evaluation.
+**Setup:** 4 dev seeds, vote_fam evaluation.
 
-**Smoke** (2 episodes per cue, seed 101): on A24, fixed16 recycled 18 times while grow16_32 recruited 15 registers
-(31 alive) and recycled 0.
+| | fixed16 | fixed32 | grow16_32 |
+|---|---|---|---|
+| A12 | **0.707** | 0.469 | 0.469 |
+| A24 | **0.407** | 0.263 | 0.263 |
+| A after A | **0.903** | 0.786 | 0.786 |
+| B after B | **0.670** | 0.510 | 0.510 |
+| A after B | **0.842** | 0.701 | 0.701 |
+
+1. **grow16_32 ≡ fixed32 exactly, by construction.** fixed32 takes free registers in index order and never recycles until
+   all are carved; recruitment activates dormant registers in the same order; uncarved registers are silent in both.
+   On-demand activation adds nothing beyond having the pool.
+2. **The 32-register body is worse everywhere, but not because of capacity or duplicates.** D2b and D2c, set A (6
+   cues, no recycling in any arm):
+
+| Arm (set A) | Accuracy | Registers per cue | Misroutes |
+|---|---|---|---|
+| fixed16 | 0.90 | about 2 | ≈ 0 |
+| fixed32 | 0.79 | about 2 | ≈ 0 |
+| 64-hidden body with 16 alive | 0.82 | — | — |
+| 64-hidden body with dormant registers fully disconnected (mask and C zeroed) | 0.79 | — | — |
+
+3. **Cause:** the body's construction depends on its module count.
+   - The inter-module inhibition −2λ(Σ_{m'≠m} A_m')w sums over every module, dormant ones included.
+   - `build_structure`'s random draws are laid out by module count, so the live registers get different initial
+     couplings.
+   - A clean growth test therefore needs a body where adding a module leaves existing modules' dynamics and
+     initialisation unchanged (D5).
+
+## D5: structural-growth body primitive — next
+
+**Plan:**
+- Inhibition over alive modules only.
+- Per-module random streams in `build_structure`.
+- **Acceptance:** a 64/32 body with 16 alive reproduces the 32/16 body bit-exactly.
+- Then retest recruitment.
