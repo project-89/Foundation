@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-10-01T03:32:42.928447Z",
+  "branch": "claude/review-sscc",
+  "commit": "ea133ff45b3548ae01e2366fa0e461a5bcca3a5c",
+  "content_sha256": "b177e463550b1ecc3a6755b9b46cf8c8ce3f9382f07b72961c970200f8bd3f17",
+  "id": "20261001T033242Z-LM-CORE-RIG-handoff-b177e463550b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate; follow-ups: all-shift discrimination with non-relabeling null; tuned accuracy-matched non-EP learners."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20261001T033218Z-fresh-lm-core-evidence-adjudicator-5bc1f3ff",
+    "status": "complete",
+    "summary": "Published Decision for SSC controls: complete, narrowed grant. SSC_SPECIFIC reproduced; SSC_SPECIFIC_GENERAL denied. Lifted only: SSC goes negative vs the true rule under a consistent wrong EP mapping. Not shown: non-trivial specificity (zero-sum over cyclic shifts; wrongmap = relabeled native) or non-EP generality (S3 weak untuned Hebbian, uninterpretable).",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-eae6d8946d7853bb2a95c20a489e8930: stage complete"
+    ]
+  },
+  "schema_version": 1
+}
