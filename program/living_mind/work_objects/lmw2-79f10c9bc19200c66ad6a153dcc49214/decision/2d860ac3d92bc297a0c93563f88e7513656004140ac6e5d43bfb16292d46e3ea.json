@@ -1,0 +1,81 @@
+{
+  "causal_inputs": [
+    "1e791b296411a58f535e61b162853fa7f3cfa81b48ef252ef90e3bbd71ada41f",
+    "bb9c1d0ce8529a61f6f6006a57d801ec399c052e1f575a5a07c21cdc3246243a",
+    "bcc541506fbc965e7d862fdc644c9cda26e282f688d646be6504883afb53aa67"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "ssc-instrument",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-79f10c9bc19200c66ad6a153dcc49214",
+          "experiments/lm_core/research_manifests/lmw2-79f10c9bc19200c66ad6a153dcc49214.json",
+          "experiments/lm_core/ssc"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-79f10c9bc19200c66ad6a153dcc49214",
+          "experiments/lm_core/ssc/artifacts/ssc_registered"
+        ]
+      },
+      "statement": "Grant at ceiling ssc-instrument (max_rung 0) only: registered token SSC_PARTIAL reproduced, fidelity valid 130/130; SSC separates EP-native learners from shuffled/frozen controls (v0.3 T1 6/6, v0.5 T1 1/1 single arm) and tracks accuracy across v0.3 (rho 0.824, largely between-role; natives-only 0.47) but not v0.5 (rho 0.327, p 0.020). SSC is a world-rule-supervised readout of EP-trained cue-outcome associations, not a validated learner-independent capital meter (no non-EP or consistent-wrong-mapping control). Not granted: capital causes or is intelligence, growth, capability, causal or physical-law claims, test of LMHYP-0031 capacity, canon changes, ranking within learners, v0.5 accuracy tracking."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "bfcc22f198bbc2d6758bd00c6ab90a71ce9c57ab484673e9cc32e87c60f0f53f",
+    "role": "decision_maker",
+    "session_id": "20261001T022830Z-fresh-lm-core-evidence-adjudicator-75099386"
+  },
+  "display_id": "LM_SSC_STRUCTURE_SPECIFIC_CAPITAL_REPLAY_D2",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20261001T011947Z-codex-retention-sensitivity-v12-author-2062b267",
+      "20261001T012732Z-codex-retention-builder-v1-4-7817261a",
+      "20261001T022351Z-fresh-lm-core-software-referee-064feb5c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "f4318db8eda0f22105312567a2da6f6835511b9a",
+  "integration_tree": "c9a8659f3628d4b8e0e8ecc374e1aef37d3c92c5",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79f10c9bc19200c66ad6a153dcc49214",
+      "experiments/lm_core/research_manifests/lmw2-79f10c9bc19200c66ad6a153dcc49214.json",
+      "experiments/lm_core/ssc"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79f10c9bc19200c66ad6a153dcc49214",
+      "experiments/lm_core/ssc/artifacts/ssc_registered"
+    ]
+  },
+  "object_sha256": "2d860ac3d92bc297a0c93563f88e7513656004140ac6e5d43bfb16292d46e3ea",
+  "object_type": "decision",
+  "prepublication_commit": "f5b9e24e05aa9c7aa154a1049ba217f00d02d61f",
+  "prepublication_tree": "aea826567433f33daf3362c515df0d0d7dc62c7c",
+  "report": {
+    "bytes": 7647,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-79f10c9bc19200c66ad6a153dcc49214/SSC_TOY_DECISION.md",
+    "sha256": "bfcc22f198bbc2d6758bd00c6ab90a71ce9c57ab484673e9cc32e87c60f0f53f"
+  },
+  "review_sha256s": [
+    "bcc541506fbc965e7d862fdc644c9cda26e282f688d646be6504883afb53aa67"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-79f10c9bc19200c66ad6a153dcc49214",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "1e791b296411a58f535e61b162853fa7f3cfa81b48ef252ef90e3bbd71ada41f"
+}
