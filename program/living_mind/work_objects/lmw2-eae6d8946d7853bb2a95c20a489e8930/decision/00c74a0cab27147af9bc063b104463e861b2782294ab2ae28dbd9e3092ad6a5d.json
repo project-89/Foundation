@@ -1,0 +1,81 @@
+{
+  "causal_inputs": [
+    "537cb7cdf8c1d3d1de0995e7f0a883ed0f1509ee84e07afd9aca0e41114e1003",
+    "84ca1cdafe67fc328fd4b8bd476373cd8025b44dae8a0d485273022950c0f034",
+    "fb03e53eef42b60f01635699bab31e7853b9c1d73f6c25b6d53027530ee23c3e"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "ssc-controls-instrument",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930",
+          "experiments/lm_core/research_manifests/lmw2-eae6d8946d7853bb2a95c20a489e8930.json",
+          "experiments/lm_core/ssc"
+        ],
+        "write_paths": [
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930",
+          "experiments/lm_core/ssc/artifacts/controls_registered"
+        ]
+      },
+      "statement": "Grant at ceiling ssc-controls-instrument (max_rung 0) only: token SSC_SPECIFIC (S1 6/6, S2 6/6, S3 0/6), reproduced. Narrowed: SSC is a rule-relative readout that flips sign under one consistent wrong EP mapping (relabeling plus zero-sum over 4 shifts, no rule+2/+3 test); S3 failure is one weak untuned Hebbian learner, uninterpretable, so the non-EP half of prior P2-1 stays open. No learner-generality, capability, causal, LMHYP-0031 or canon claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "42a8e74872efd8f8da794ec34116ad26703e8d715aff8419b1fc9a197bdc6ebe",
+    "role": "decision_maker",
+    "session_id": "20261001T033218Z-fresh-lm-core-evidence-adjudicator-5bc1f3ff"
+  },
+  "display_id": "LM_SSC_CONTROLS_SPECIFICITY",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20261001T025744Z-codex-retention-sensitivity-v12-author-39df61f9",
+      "20261001T030407Z-codex-retention-builder-v1-4-036f42ed",
+      "20261001T033044Z-fresh-lm-core-software-referee-c5392bca"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "853ae0f29d2764021a26ca58f40fe8bea2f3320a",
+  "integration_tree": "41177522c3e3608305301e2ce8de04f48e31e0d0",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930",
+      "experiments/lm_core/research_manifests/lmw2-eae6d8946d7853bb2a95c20a489e8930.json",
+      "experiments/lm_core/ssc"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930",
+      "experiments/lm_core/ssc/artifacts/controls_registered"
+    ]
+  },
+  "object_sha256": "00c74a0cab27147af9bc063b104463e861b2782294ab2ae28dbd9e3092ad6a5d",
+  "object_type": "decision",
+  "prepublication_commit": "46950120549fa9c0a6ffccfcf26a3ae620eb535a",
+  "prepublication_tree": "90772b0aaf6413fe215f9fe36c80eb13c02c11a1",
+  "report": {
+    "bytes": 4222,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930/SSCC_TOY_DECISION.md",
+    "sha256": "42a8e74872efd8f8da794ec34116ad26703e8d715aff8419b1fc9a197bdc6ebe"
+  },
+  "review_sha256s": [
+    "84ca1cdafe67fc328fd4b8bd476373cd8025b44dae8a0d485273022950c0f034"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-eae6d8946d7853bb2a95c20a489e8930",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "fb03e53eef42b60f01635699bab31e7853b9c1d73f6c25b6d53027530ee23c3e"
+}
