@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-10-01T03:26:13.012097Z",
+  "branch": "codex/run-489e8930-20261001t030359z-8f4f8725",
+  "commit": "fa9d92d593b8ade21d9b75ed16b324451e99cceb",
+  "content_sha256": "f0c365a0070338dc6847782d8738f1afaa6709072f75e67b9adba524517de2a6",
+  "id": "20261001T032613Z-LM-CORE-RIG-handoff-f0c365a00703",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20261001T030407Z-codex-retention-builder-v1-4-036f42ed",
+    "status": "complete",
+    "summary": "researchctl run 20261001T030359Z-489e8930-run-lm-ssc-controls-8f4f8725: passed",
+    "validation": [
+      "command=RUN_LM_SSC_CONTROLS"
+    ]
+  },
+  "schema_version": 1
+}
