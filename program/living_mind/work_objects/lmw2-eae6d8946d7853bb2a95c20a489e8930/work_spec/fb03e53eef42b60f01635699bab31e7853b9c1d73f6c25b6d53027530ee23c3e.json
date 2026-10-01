@@ -1,0 +1,99 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "eae6d8946d7853bb2a95c20a489e8930f84969ef08bcb296384147dc5c1bc71b",
+    "role": "author",
+    "session_id": "20261001T025744Z-codex-retention-sensitivity-v12-author-39df61f9"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "ssc-controls-instrument",
+      "max_rung": 0,
+      "statement": "Instrument evidence only: whether structure-specific capital tracks which cue-consequence mapping a v0.3 organism stores (specificity) and whether it does so for a non-EP (clamped Hebbian) learner; no capability claim (magnitude-accuracy dissociation expected), no claim that capital causes or is intelligence, no test of LMHYP-0031, no canon change."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LM_SSC_CONTROLS_SPECIFICITY",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/ssc/run_controls.py",
+        "--out",
+        "experiments/lm_core/ssc/artifacts/controls_registered"
+      ],
+      "command_id": "RUN_LM_SSC_CONTROLS",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "fb03e53eef42b60f01635699bab31e7853b9c1d73f6c25b6d53027530ee23c3e",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "ccdcca6391efda3bfb6a61c86932ae5b42350d7a",
+  "prepublication_tree": "3538b2237006bae8810f30f1abf18d93ab150a05",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "ssc-controls-specificity-learner-generality",
+    "statement": "Pre-registered in experiments/lm_core/ssc/PREREG_CONTROLS.md. On the v0.3 organism (6 bodies x seeds 1-5, set A), is structure-specific capital SSC (registered instrument ssc.ssc_v03) mapping-specific and learner-general? Arms: native EP (true rule), wrongmap EP on a fixed permuted rule, hebb clamped Hebbian (non-EP), frozen. S1: wrongmap dSSC_true < 0 and dSSC_wrong > 0 (>=4/5 seeds, >=2/3 learning bodies); S2: native mirror; S3: hebb dSSC_true > frozen and dSSC_wrong < frozen (>=4/5 seeds, >=2/3 bodies). Token SSC_SPECIFIC_GENERAL / SSC_SPECIFIC / SSC_NOT_SPECIFIC. Pre-stated: S1, S2 pass; S3 uncertain."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930",
+      "experiments/lm_core/research_manifests/lmw2-eae6d8946d7853bb2a95c20a489e8930.json",
+      "experiments/lm_core/ssc"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-eae6d8946d7853bb2a95c20a489e8930",
+      "experiments/lm_core/ssc/artifacts/controls_registered"
+    ]
+  },
+  "work_id": "lmw2-eae6d8946d7853bb2a95c20a489e8930"
+}
