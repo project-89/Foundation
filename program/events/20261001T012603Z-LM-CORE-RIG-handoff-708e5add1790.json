@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-10-01T01:26:03.985273Z",
+  "branch": "codex/run-09963438-20261001t004650z-4d35e93b",
+  "commit": "ff45a0e91825517a27784f546378baf49d2ae426",
+  "content_sha256": "708e5add179029b5f02ada71fa1158368e0d7d6c0cf066f40c9c1a30428a56f7",
+  "id": "20261001T012603Z-LM-CORE-RIG-handoff-708e5add1790",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [
+      "?? experiments/lm_core/ssc/artifacts/"
+    ],
+    "model": "claude-opus-5-5",
+    "next_actions": [
+      "Run replacement lmw2-79f10c9b detached."
+    ],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20261001T004653Z-codex-retention-builder-v1-4-57b4d661",
+    "status": "failed",
+    "summary": "Attempt 1 of withdrawn Work lmw2-a28130263031c8c12e66bf7509963438: the run process (pid 27727) was killed by the operator harness's background time limit after the v0.3 replay (90/90 jobs) and before v0.5; no candidate produced, no result read. Replaced by lmw2-79f10c9bc19200c66ad6a153dcc49214 (identical code/command/pre-registration).",
+    "validation": []
+  },
+  "schema_version": 1
+}
