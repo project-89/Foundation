@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/ssc/run_controls.py",
+    "--out",
+    "experiments/lm_core/ssc/artifacts/controls_registered"
+  ],
+  "authority_commit": "a303da8ab96805aa2300f76fd757da4cd98b7f5e",
+  "authority_tree": "66f66823a076d015c492ee7643d3135ab6549311",
+  "command_id": "RUN_LM_SSC_CONTROLS",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "1b5527749a7e1590252726435a4eb99d3935c7d5dd39e3c650f31a9e922ac155",
+    "role": "producer",
+    "session_id": "20261001T030407Z-codex-retention-builder-v1-4-036f42ed"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 339,
+    "sha256": "ea0355460a699aff0d5ac1f923c302baa36dc1a79b5c494f47c1c2361216ade0"
+  },
+  "work_id": "lmw2-eae6d8946d7853bb2a95c20a489e8930",
+  "work_spec_sha256": "fb03e53eef42b60f01635699bab31e7853b9c1d73f6c25b6d53027530ee23c3e"
+}

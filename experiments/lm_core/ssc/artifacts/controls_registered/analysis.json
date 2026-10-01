@@ -1,0 +1,133 @@
+{
+ "per_body": {
+  "S1": {
+   "dense-herm": {
+    "learns": true,
+    "wins": 5
+   },
+   "dense-real": {
+    "learns": true,
+    "wins": 5
+   },
+   "flat-herm": {
+    "learns": true,
+    "wins": 5
+   },
+   "flat-real": {
+    "learns": true,
+    "wins": 5
+   },
+   "modular-herm": {
+    "learns": true,
+    "wins": 5
+   },
+   "modular-real": {
+    "learns": true,
+    "wins": 5
+   }
+  },
+  "S2": {
+   "dense-herm": {
+    "learns": true,
+    "wins": 5
+   },
+   "dense-real": {
+    "learns": true,
+    "wins": 5
+   },
+   "flat-herm": {
+    "learns": true,
+    "wins": 5
+   },
+   "flat-real": {
+    "learns": true,
+    "wins": 5
+   },
+   "modular-herm": {
+    "learns": true,
+    "wins": 5
+   },
+   "modular-real": {
+    "learns": true,
+    "wins": 5
+   }
+  },
+  "S3": {
+   "dense-herm": {
+    "mean_dacc_true": 0.0875,
+    "mean_dssc_true": -1.1614,
+    "wins": 2
+   },
+   "dense-real": {
+    "mean_dacc_true": 0.1139,
+    "mean_dssc_true": -15.1754,
+    "wins": 0
+   },
+   "flat-herm": {
+    "mean_dacc_true": 0.0764,
+    "mean_dssc_true": 0.0296,
+    "wins": 1
+   },
+   "flat-real": {
+    "mean_dacc_true": 0.0764,
+    "mean_dssc_true": 0.0621,
+    "wins": 1
+   },
+   "modular-herm": {
+    "mean_dacc_true": 0.1056,
+    "mean_dssc_true": -0.4729,
+    "wins": 1
+   },
+   "modular-real": {
+    "mean_dacc_true": 0.0722,
+    "mean_dssc_true": 25.4579,
+    "wins": 2
+   }
+  }
+ },
+ "spearman_dssc_true_vs_dacc_true": {
+  "all": 0.6869157580387526,
+  "hebb": -0.10255839822024472,
+  "native": 0.4682981090100112,
+  "wrongmap": 0.024249165739710785
+ },
+ "token": "SSC_SPECIFIC",
+ "verdicts": {
+  "S1": {
+   "pass": true,
+   "passed": 6,
+   "units": [
+    "dense-herm",
+    "dense-real",
+    "flat-herm",
+    "flat-real",
+    "modular-herm",
+    "modular-real"
+   ]
+  },
+  "S2": {
+   "pass": true,
+   "passed": 6,
+   "units": [
+    "dense-herm",
+    "dense-real",
+    "flat-herm",
+    "flat-real",
+    "modular-herm",
+    "modular-real"
+   ]
+  },
+  "S3": {
+   "pass": false,
+   "passed": 0,
+   "units": [
+    "dense-herm",
+    "dense-real",
+    "flat-herm",
+    "flat-real",
+    "modular-herm",
+    "modular-real"
+   ]
+  }
+ }
+}
