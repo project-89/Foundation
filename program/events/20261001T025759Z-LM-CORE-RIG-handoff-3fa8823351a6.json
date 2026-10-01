@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-10-01T02:57:59.397056Z",
+  "branch": "codex/register-489e8930-d1df965b",
+  "commit": "cb5590efa25151dbbe105721e79dc26b4255eac8",
+  "content_sha256": "3fa8823351a6d172017cfd74b55d1c6b9e972ec1d91986ab8f880b593a3cccf1",
+  "id": "20261001T025759Z-LM-CORE-RIG-handoff-3fa8823351a6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-eae6d8946d7853bb2a95c20a489e8930"
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20261001T025744Z-codex-retention-sensitivity-v12-author-39df61f9",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LM_SSC_CONTROLS_SPECIFICITY (lmw2-eae6d8946d7853bb2a95c20a489e8930).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
