@@ -1,0 +1,11 @@
+{"verdict":"PASS",
+"attack_manifest":[
+{"attack_id":"CUSTODY_REPRODUCIBILITY","description":"analysis.json and receipt stdout hash reproduce; code unchanged since freeze 4fbaaaa6; flat-herm seeds 1-2 rerun under pinned python matches all 4 rows exactly.","outcome":"resisted"},
+{"attack_id":"VERDICT_ARITHMETIC","description":"Recomputed S1 6/6, S2 6/6, S3 0/6, token SSC_SPECIFIC and Spearman values from controls.json; all match PREREG rules.","outcome":"resisted"},
+{"attack_id":"CONTROL_VALIDITY","description":"Wrongmap/native fair (shared init, episode order, CRN, true permutation). Hebb arm weak (acc +0.07-0.11), eta_h 0.01 untuned vs EP 0.05, erratic sign on dense/modular, ~0 on flat.","outcome":"exploited"},
+{"attack_id":"SPECIFICITY_INTERPRETATION","description":"SSC over 4 cyclic rule shifts sums to zero; wrongmap is native on a relabeled world, so S1 is near-tautological given S2; no test against the other two shift rules.","outcome":"exploited"},
+{"attack_id":"SCOPE","description":"Claim limited to EP learners and rule-relative readout; P2-1 non-EP half remains unlifted; no capability/LMHYP-0031/canon claim.","outcome":"resisted"}],
+"punches":[
+{"punch_id":"P2-1","severity":"P2","description":"S1 largely follows from relabeling and the zero-sum identity over the 4 rule shifts; it does not show nontrivial specificity. No null comparison against rule+2/+3. Cite as 'readout relative to the supplied rule'."},
+{"punch_id":"P2-2","severity":"P2","description":"S3 failure is uninterpretable: one untuned weak Hebbian learner (eta_h 0.01, acc +0.1), flat-body SSC near 0, dense/modular SSC erratic in sign. Does not show SSC is EP-specific; non-EP half of P2-1 stays open."},
+{"punch_id":"P3-1","severity":"P3","description":"Pooled Spearman 0.69 is driven by between-arm structure (within wrongmap 0.02, hebb -0.10); frozen dSSC is exactly 0 by CRN so S3 baseline is trivial. Descriptive only; single wrong permutation tested."}]}
