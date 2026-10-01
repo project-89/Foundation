@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "experiment_type": "toy",
+  "display_id": "LM_SSC_CONTROLS_SPECIFICITY",
+  "question_key": "ssc-controls-specificity-learner-generality",
+  "question": "Pre-registered in experiments/lm_core/ssc/PREREG_CONTROLS.md. On the v0.3 organism (6 bodies x seeds 1-5, set A), is structure-specific capital SSC (registered instrument ssc.ssc_v03) mapping-specific and learner-general? Arms: native EP (true rule), wrongmap EP on a fixed permuted rule, hebb clamped Hebbian (non-EP), frozen. S1: wrongmap dSSC_true < 0 and dSSC_wrong > 0 (>=4/5 seeds, >=2/3 learning bodies); S2: native mirror; S3: hebb dSSC_true > frozen and dSSC_wrong < frozen (>=4/5 seeds, >=2/3 bodies). Token SSC_SPECIFIC_GENERAL / SSC_SPECIFIC / SSC_NOT_SPECIFIC. Pre-stated: S1, S2 pass; S3 uncertain.",
+  "claim": {
+    "claim_id": "ssc-controls-instrument",
+    "max_rung": 0,
+    "statement": "Instrument evidence only: whether structure-specific capital tracks which cue-consequence mapping a v0.3 organism stores (specificity) and whether it does so for a non-EP (clamped Hebbian) learner; no capability claim (magnitude-accuracy dissociation expected), no claim that capital causes or is intelligence, no test of LMHYP-0031, no canon change."
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0031",
+      "hypothesis_definition_sha256": "bd9308e33b7c9b00b3d85eb9d502c506857e9e2b84c5eaea32378512071518a6",
+      "relation": "instrument",
+      "role": "primary"
+    }
+  ],
+  "command": {
+    "command_id": "RUN_LM_SSC_CONTROLS",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/ssc/run_controls.py",
+      "--out",
+      "experiments/lm_core/ssc/artifacts/controls_registered"
+    ]
+  },
+  "read_paths": [
+    "experiments/lm_core/ssc",
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "write_paths": [
+    "experiments/lm_core/ssc/artifacts/controls_registered"
+  ],
+  "dependencies": [],
+  "protocol_evidence_id": null,
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  }
+}
