@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-10-01T02:24:02.075638Z",
+  "branch": "claude/review-ssc",
+  "commit": "c64875b5d106cd0ff26f349543b21a14f7e2c0f5",
+  "content_sha256": "562d946247ee107630d244a8eef83b5abcb25ab9d971f62aa522de5c8ade9fd3",
+  "id": "20261001T022402Z-LM-CORE-RIG-handoff-562d946247ee",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate bb9c1d0c."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20261001T022351Z-fresh-lm-core-software-referee-064feb5c",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate bb9c1d0c (SSC replay D2). Custody binds; analysis byte-identical; rows reproduced; token SSC_PARTIAL recomputed. P2-1 SSC near-built-in for EP learners (no non-EP or consistent-wrong control); P2-2 v0.5 dissociation includes shared-read arm; P2-3 within-native rho 0.47; three P3.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-79f10c9bc19200c66ad6a153dcc49214"
+    ]
+  },
+  "schema_version": 1
+}
