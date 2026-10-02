@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-10-02T23:34:38.173055Z",
+  "branch": "codex/register-0772303a-120adb1b",
+  "commit": "1d4354d8f32c2563b0a85287d5c44f769dff37b7",
+  "content_sha256": "4a7c9b78663bdcf1d4a323b0c1aadd11257abb895ce8d3ce9d8d044e4f031940",
+  "id": "20261002T233438Z-LM-CORE-RIG-handoff-4a7c9b78663b",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-dd13f68e39a0398edbe81e930772303a"
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20261002T233431Z-codex-retention-sensitivity-v12-author-35397a4d",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_V08_GATE_VOTEFAM (lmw2-dd13f68e39a0398edbe81e930772303a).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
