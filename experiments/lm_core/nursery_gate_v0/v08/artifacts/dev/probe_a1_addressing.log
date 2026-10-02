@@ -1,0 +1,16 @@
+
+== bandit12 / plain: self-match mean 0.726 (p01 0.586); best cross-match mean 0.420 (p99 0.623, max 0.741); best key is wrong in 0.0015 of presentations
+   theta: (collision, false-novel) -> {0.3: (0.0015, 0.0), 0.35: (0.0015, 0.0), 0.4: (0.0015, 0.0), 0.45: (0.0015, 0.0001), 0.5: (0.0014, 0.0006), 0.55: (0.0014, 0.0025), 0.6: (0.0012, 0.0159)}
+   per seed max cross-match: {101: 0.728, 102: 0.741, 103: 0.695, 104: 0.715, 105: 0.734, 106: 0.735, 107: 0.697, 108: 0.705}
+
+== bandit12 / protected: self-match mean 0.583 (p01 0.207); best cross-match mean 0.378 (p99 0.591, max 0.765); best key is wrong in 0.1767 of presentations
+   theta: (collision, false-novel) -> {0.3: (0.1767, 0.0405), 0.35: (0.1762, 0.0722), 0.4: (0.1631, 0.1189), 0.45: (0.1194, 0.1811), 0.5: (0.0681, 0.2588), 0.55: (0.0271, 0.3549), 0.6: (0.0076, 0.4749)}
+   per seed max cross-match: {101: 0.669, 102: 0.765, 103: 0.692, 104: 0.691, 105: 0.715, 106: 0.72, 107: 0.702, 108: 0.705}
+
+== ladder24 / plain: self-match mean 0.726 (p01 0.584); best cross-match mean 0.466 (p99 0.641, max 0.756); best key is wrong in 0.0031 of presentations
+   theta: (collision, false-novel) -> {0.3: (0.0031, 0.0), 0.35: (0.0031, 0.0), 0.4: (0.0031, 0.0), 0.45: (0.003, 0.0001), 0.5: (0.003, 0.0006), 0.55: (0.0026, 0.0033), 0.6: (0.0022, 0.0159)}
+   per seed max cross-match: {101: 0.719, 102: 0.736, 103: 0.748, 104: 0.724, 105: 0.734, 106: 0.708, 107: 0.743, 108: 0.756}
+
+== ladder24 / protected: self-match mean 0.336 (p01 0.000); best cross-match mean 0.420 (p99 0.617, max 0.815); best key is wrong in 0.5659 of presentations
+   theta: (collision, false-novel) -> {0.3: (0.5659, 0.4502), 0.35: (0.5614, 0.4895), 0.4: (0.4854, 0.5312), 0.45: (0.3017, 0.5782), 0.5: (0.1405, 0.6282), 0.55: (0.0524, 0.6814), 0.6: (0.0156, 0.7435)}
+   per seed max cross-match: {101: 0.736, 102: 0.716, 103: 0.701, 104: 0.733, 105: 0.736, 106: 0.684, 107: 0.815, 108: 0.73}

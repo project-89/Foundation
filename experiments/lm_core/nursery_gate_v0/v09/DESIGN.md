@@ -1,0 +1,119 @@
+# Organism v0.9: design (dev log; frozen only in a pre-registration)
+
+Inputs:
+- the v0.8 dev log (`../v08/DESIGN.md`);
+- driven-lattice §6–10 (branch `claude/driven-lattice`);
+- the SSC Decision (main: `experiments/lm_core/ssc/`).
+
+Dev seeds are 101–108. Registered seeds will be fresh (11–15).
+
+## D1/D1b: a DG-like sparse expansion of the raw cue (`probe_d1_dg_addressing.py`, `probe_d1b_factor.py`) — NEGATIVE
+
+**Method:** A2's decision model. A fixed random complex expansion 16 → M with k-winners-take-all, against raw 16-site
+matching, for M ∈ {64…1024} and k/M ∈ {1/32…1}.
+
+**Result:** the expansion WORSENS single-presentation addressing at every setting. Total error (false-familiar +
+false-novel + misroute):
+
+| Set | raw16 | best DG |
+|---|---|---|
+| bandit12, n = 1 | 0.035 | 0.065 (512, k = 128) |
+| factor16, n = 1 | 0.12 | 0.19 |
+
+- At W1 noise (κ 4 on every site, 1/3 masked), sparse codes split noisy copies of the same cue as readily as they
+  separate different cues.
+- Raw-cue addressing is already near its floor: n = 2 pooled presentations give 0.0025.
+- The v0.8 addressing failure is therefore physical-key selectivity (A4) and early-sample ambiguity (A6), not cue
+  overlap.
+- The driven-lattice §7 gain came from a lower-noise regime (30% randomized sites, no per-site jitter).
+
+## D3: evidence-accumulated addressing — DEPRIORITIZED
+
+W1 presents one cue per episode in shuffled order, so pooling same-cue evidence requires the identity the organism
+does not have. Pooling noisy pending entries is A6's regime, which needs 8–16 samples.
+
+## D4: consolidate only well-sampled clusters (`n_min`) (`../v08/probe_c2_g2fix.py`, D4=1) — NEGATIVE
+
+**Setup:** G2 suite, dev seeds 101–104, generative prototype replay. `prototype_nocc` reproduces v0.8's C5 exactly
+(4/4 seeds).
+
+| Arm | G2 held-out (mean) | Organ-only |
+|---|---|---|
+| prototype_nocc (n_min 1) | 0.335 | 0.368 |
+| n_min 3 | 0.260 | 0.293 |
+| n_min 6 | 0.182 | 0.224 |
+| n_min 6 + cold commit | 0.188 | 0.234 |
+
+- Monotone harm. The C5 suspect ("early prototypes are too noisy, so wait for well-sampled clusters") is refuted:
+  early consolidation of thinly sampled clusters helps more than its noise hurts.
+- The G2 gap to the oracle (0.48–0.56, C1/C4) is not cluster purity (C5), coverage history (C4), or early prototype
+  fidelity (D4).
+
+## D2: register recruitment (`learners_v09.py`, `probe_d2_recruit.py`, `probe_d2b_dupes.py`) — NEGATIVE and CONFOUNDED
+
+**Setup:** 4 dev seeds, vote_fam evaluation.
+
+| | fixed16 | fixed32 | grow16_32 |
+|---|---|---|---|
+| A12 | **0.707** | 0.469 | 0.469 |
+| A24 | **0.407** | 0.263 | 0.263 |
+| A after A | **0.903** | 0.786 | 0.786 |
+| B after B | **0.670** | 0.510 | 0.510 |
+| A after B | **0.842** | 0.701 | 0.701 |
+
+1. **grow16_32 ≡ fixed32 exactly, by construction.** fixed32 takes free registers in index order and never recycles until
+   all are carved; recruitment activates dormant registers in the same order; uncarved registers are silent in both.
+   On-demand activation adds nothing beyond having the pool.
+2. **The 32-register body is worse everywhere, but not because of capacity or duplicates.** D2b and D2c, set A (6
+   cues, no recycling in any arm):
+
+| Arm (set A) | Accuracy | Registers per cue | Misroutes |
+|---|---|---|---|
+| fixed16 | 0.90 | about 2 | ≈ 0 |
+| fixed32 | 0.79 | about 2 | ≈ 0 |
+| 64-hidden body with 16 alive | 0.82 | — | — |
+| 64-hidden body with dormant registers fully disconnected (mask and C zeroed) | 0.79 | — | — |
+
+3. **Cause:** the body's construction depends on its module count.
+   - The inter-module inhibition −2λ(Σ_{m'≠m} A_m')w sums over every module, dormant ones included.
+   - `build_structure`'s random draws are laid out by module count, so the live registers get different initial
+     couplings.
+   - A clean growth test therefore needs a body where adding a module leaves existing modules' dynamics and
+     initialisation unchanged (D5).
+
+## D5: true structural growth (`learners_v09.StructuralGrowthV09`, `probe_d2_recruit.py` with D5=1) — NEGATIVE
+
+**Primitive:** the organism IS the 16-register body until it recruits. Recruitment appends a module:
+- new units are wired as `build_structure` wires a hidden module, with bonds drawn from a dedicated stream;
+- the body, inhibition and module index grow with it.
+
+**Regression:** A after A is bit-identical to fixed16 on 4/4 seeds, since nothing grows during A.
+
+**Results (4 dev seeds):**
+
+| | fixed16 | sgrow16 |
+|---|---|---|
+| A12 | **0.707** | 0.540 |
+| A24 | **0.407** | 0.252 (chance) |
+| B after B | **0.670** | 0.601 |
+| A after B | **0.842** | 0.592 |
+
+- Growth fires in almost every run and reaches the 16-module cap, because false-novel decisions keep requesting
+  registers.
+- Once the cap is reached, recycling is as frequent as before (A24 about 1,100–1,570 recycles for 24 cues).
+
+**Verdict:**
+- Register capacity is not the W1 bottleneck. Adding registers, whether pre-allocated (D2) or grown (D5), hurts.
+- The bottleneck is REGISTER CHURN from false-novel addressing (the A2/A4/A6 noise floor): thousands of re-carvings.
+- Growth gated on novelty amplifies the churn. Any future growth must be gated by a far stronger collision signal than
+  one novel presentation.
+
+## Where v0.9 stands (2026-10-01)
+
+- None of D1 (DG expansion), D4 (n_min), D2 (recruitment) or D5 (structural growth) improves on v0.8. All four are
+  negative, with reasons established.
+- The best organism remains v0.8: the reconsolidation gate plus vote_fam read. It has dev evidence (B1/B2: G1 held-out
+  0.88, A after B about 0.74) and is NOT yet registered.
+- **Next lever:** reduce false-novel carving, i.e. register churn. For example:
+  - carve only after a novel cue fails twice;
+  - or let the organ answer novel cues until its own confidence fails.

@@ -1,0 +1,1234 @@
+[
+ {
+  "arm": "oracle_partial",
+  "seed": 101,
+  "secs": 503.1,
+  "G2_train": 0.45,
+  "G2_test": 0.3888888888888889,
+  "buckets": [
+   9,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.219,
+    "after": 0.859,
+    "archive": 31,
+    "T_absmean": 0.00578,
+    "organ_train": 0.75,
+    "organ_test": 0.09
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.766,
+    "after": 0.984,
+    "archive": 46,
+    "T_absmean": 0.00545,
+    "organ_train": 0.929,
+    "organ_test": 0.25
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.906,
+    "after": 0.906,
+    "archive": 54,
+    "T_absmean": 0.00574,
+    "organ_train": 0.867,
+    "organ_test": 0.417
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.938,
+    "after": 0.953,
+    "archive": 64,
+    "T_absmean": 0.00652,
+    "organ_train": 0.896,
+    "organ_test": 0.444
+   },
+   {
+    "sleep": 5,
+    "accepted": false,
+    "before": 0.955,
+    "after": 0.91,
+    "archive": 67,
+    "T_absmean": 0.00652,
+    "organ_train": 0.887,
+    "organ_test": 0.34
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.888,
+    "after": 0.91,
+    "archive": 89,
+    "T_absmean": 0.00599,
+    "organ_train": 0.879,
+    "organ_test": 0.368
+   }
+  ]
+ },
+ {
+  "arm": "oracle_partial",
+  "seed": 102,
+  "secs": 504.7,
+  "G2_train": 0.4666666666666667,
+  "G2_test": 0.3055555555555556,
+  "buckets": [
+   9,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.516,
+    "after": 0.938,
+    "archive": 55,
+    "T_absmean": 0.00483,
+    "organ_train": 0.871,
+    "organ_test": 0.236
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.862,
+    "after": 0.877,
+    "archive": 65,
+    "T_absmean": 0.00652,
+    "organ_train": 0.85,
+    "organ_test": 0.312
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.863,
+    "after": 0.918,
+    "archive": 73,
+    "T_absmean": 0.00555,
+    "organ_train": 0.917,
+    "organ_test": 0.5
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.902,
+    "after": 0.927,
+    "archive": 82,
+    "T_absmean": 0.00609,
+    "organ_train": 0.942,
+    "organ_test": 0.361
+   },
+   {
+    "sleep": 5,
+    "accepted": false,
+    "before": 0.945,
+    "after": 0.923,
+    "archive": 91,
+    "T_absmean": 0.00609,
+    "organ_train": 0.896,
+    "organ_test": 0.389
+   },
+   {
+    "sleep": 6,
+    "accepted": false,
+    "before": 0.916,
+    "after": 0.905,
+    "archive": 95,
+    "T_absmean": 0.00609,
+    "organ_train": 0.896,
+    "organ_test": 0.444
+   }
+  ]
+ },
+ {
+  "arm": "actual",
+  "seed": 101,
+  "secs": 505.7,
+  "G2_train": 0.4625,
+  "G2_test": 0.2916666666666667,
+  "buckets": [
+   9,
+   11,
+   12,
+   12,
+   12,
+   12
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.548,
+    "after": 0.968,
+    "archive": 31,
+    "T_absmean": 0.00462,
+    "organ_train": 0.683,
+    "organ_test": 0.083
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.902,
+    "after": 0.967,
+    "archive": 61,
+    "T_absmean": 0.0053,
+    "organ_train": 0.792,
+    "organ_test": 0.16
+   },
+   {
+    "sleep": 3,
+    "accepted": false,
+    "before": 0.967,
+    "after": 0.95,
+    "archive": 60,
+    "T_absmean": 0.0053,
+    "organ_train": 0.75,
+    "organ_test": 0.125
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.912,
+    "after": 0.926,
+    "archive": 68,
+    "T_absmean": 0.00586,
+    "organ_train": 0.871,
+    "organ_test": 0.229
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.931,
+    "after": 0.931,
+    "archive": 72,
+    "T_absmean": 0.00539,
+    "organ_train": 0.8,
+    "organ_test": 0.312
+   },
+   {
+    "sleep": 6,
+    "accepted": false,
+    "before": 0.944,
+    "after": 0.933,
+    "archive": 89,
+    "T_absmean": 0.00539,
+    "organ_train": 0.812,
+    "organ_test": 0.312
+   }
+  ]
+ },
+ {
+  "arm": "actual_nocc",
+  "seed": 101,
+  "secs": 506.7,
+  "G2_train": 0.4625,
+  "G2_test": 0.2916666666666667,
+  "buckets": [
+   9,
+   11,
+   12,
+   12,
+   12,
+   12
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.548,
+    "after": 0.968,
+    "archive": 31,
+    "T_absmean": 0.00462,
+    "organ_train": 0.683,
+    "organ_test": 0.083
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.902,
+    "after": 0.967,
+    "archive": 61,
+    "T_absmean": 0.0053,
+    "organ_train": 0.792,
+    "organ_test": 0.16
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.967,
+    "after": 0.95,
+    "archive": 60,
+    "T_absmean": 0.00512,
+    "organ_train": 0.787,
+    "organ_test": 0.201
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.926,
+    "after": 0.912,
+    "archive": 68,
+    "T_absmean": 0.00614,
+    "organ_train": 0.846,
+    "organ_test": 0.312
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.931,
+    "after": 0.931,
+    "archive": 72,
+    "T_absmean": 0.00567,
+    "organ_train": 0.8,
+    "organ_test": 0.306
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.944,
+    "after": 0.944,
+    "archive": 89,
+    "T_absmean": 0.00604,
+    "organ_train": 0.825,
+    "organ_test": 0.264
+   }
+  ]
+ },
+ {
+  "arm": "prototype_nocc",
+  "seed": 101,
+  "secs": 508.0,
+  "G2_train": 0.35833333333333334,
+  "G2_test": 0.3333333333333333,
+  "buckets": [
+   7,
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.548,
+    "after": 0.903,
+    "archive": 31,
+    "T_absmean": 0.00591,
+    "organ_train": 0.671,
+    "organ_test": 0.056
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.917,
+    "after": 0.896,
+    "archive": 48,
+    "T_absmean": 0.00558,
+    "organ_train": 0.771,
+    "organ_test": 0.035
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.909,
+    "after": 0.909,
+    "archive": 55,
+    "T_absmean": 0.00552,
+    "organ_train": 0.708,
+    "organ_test": 0.035
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.871,
+    "after": 0.919,
+    "archive": 62,
+    "T_absmean": 0.00551,
+    "organ_train": 0.787,
+    "organ_test": 0.153
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.939,
+    "after": 0.955,
+    "archive": 66,
+    "T_absmean": 0.00583,
+    "organ_train": 0.817,
+    "organ_test": 0.146
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.849,
+    "after": 0.904,
+    "archive": 73,
+    "T_absmean": 0.00567,
+    "organ_train": 0.787,
+    "organ_test": 0.299
+   }
+  ]
+ },
+ {
+  "arm": "actual",
+  "seed": 102,
+  "secs": 508.6,
+  "G2_train": 0.35,
+  "G2_test": 0.2986111111111111,
+  "buckets": [
+   14,
+   15,
+   15,
+   16,
+   16,
+   16
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.527,
+    "after": 0.964,
+    "archive": 55,
+    "T_absmean": 0.00463,
+    "organ_train": 0.875,
+    "organ_test": 0.208
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.912,
+    "after": 0.941,
+    "archive": 68,
+    "T_absmean": 0.00526,
+    "organ_train": 0.858,
+    "organ_test": 0.292
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.914,
+    "after": 0.948,
+    "archive": 58,
+    "T_absmean": 0.00587,
+    "organ_train": 0.854,
+    "organ_test": 0.368
+   },
+   {
+    "sleep": 4,
+    "accepted": false,
+    "before": 0.961,
+    "after": 0.934,
+    "archive": 76,
+    "T_absmean": 0.00587,
+    "organ_train": 0.9,
+    "organ_test": 0.333
+   },
+   {
+    "sleep": 5,
+    "accepted": false,
+    "before": 0.978,
+    "after": 0.935,
+    "archive": 93,
+    "T_absmean": 0.00587,
+    "organ_train": 0.863,
+    "organ_test": 0.361
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.948,
+    "after": 0.979,
+    "archive": 97,
+    "T_absmean": 0.00566,
+    "organ_train": 0.892,
+    "organ_test": 0.368
+   }
+  ]
+ },
+ {
+  "arm": "actual_nocc",
+  "seed": 102,
+  "secs": 510.3,
+  "G2_train": 0.3625,
+  "G2_test": 0.3125,
+  "buckets": [
+   14,
+   15,
+   15,
+   16,
+   16,
+   16
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.527,
+    "after": 0.964,
+    "archive": 55,
+    "T_absmean": 0.00463,
+    "organ_train": 0.875,
+    "organ_test": 0.208
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.912,
+    "after": 0.941,
+    "archive": 68,
+    "T_absmean": 0.00526,
+    "organ_train": 0.858,
+    "organ_test": 0.292
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.914,
+    "after": 0.948,
+    "archive": 58,
+    "T_absmean": 0.00587,
+    "organ_train": 0.854,
+    "organ_test": 0.368
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.961,
+    "after": 0.934,
+    "archive": 76,
+    "T_absmean": 0.00592,
+    "organ_train": 0.804,
+    "organ_test": 0.361
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.924,
+    "after": 0.957,
+    "archive": 92,
+    "T_absmean": 0.00626,
+    "organ_train": 0.879,
+    "organ_test": 0.319
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.959,
+    "after": 0.948,
+    "archive": 97,
+    "T_absmean": 0.00648,
+    "organ_train": 0.875,
+    "organ_test": 0.354
+   }
+  ]
+ },
+ {
+  "arm": "prototype_nocc",
+  "seed": 102,
+  "secs": 517.8,
+  "G2_train": 0.44166666666666665,
+  "G2_test": 0.3125,
+  "buckets": [
+   10,
+   12,
+   11,
+   11,
+   11,
+   12
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.527,
+    "after": 0.927,
+    "archive": 55,
+    "T_absmean": 0.00528,
+    "organ_train": 0.883,
+    "organ_test": 0.139
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.877,
+    "after": 0.938,
+    "archive": 65,
+    "T_absmean": 0.00537,
+    "organ_train": 0.879,
+    "organ_test": 0.222
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.968,
+    "after": 0.952,
+    "archive": 62,
+    "T_absmean": 0.00575,
+    "organ_train": 0.863,
+    "organ_test": 0.181
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.928,
+    "after": 0.892,
+    "archive": 83,
+    "T_absmean": 0.00637,
+    "organ_train": 0.854,
+    "organ_test": 0.299
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.976,
+    "after": 0.988,
+    "archive": 82,
+    "T_absmean": 0.00548,
+    "organ_train": 0.846,
+    "organ_test": 0.424
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.945,
+    "after": 0.868,
+    "archive": 91,
+    "T_absmean": 0.00558,
+    "organ_train": 0.846,
+    "organ_test": 0.403
+   }
+  ]
+ },
+ {
+  "arm": "actual",
+  "seed": 103,
+  "secs": 496.9,
+  "G2_train": 0.44166666666666665,
+  "G2_test": 0.2847222222222222,
+  "buckets": [
+   11,
+   13,
+   13,
+   14,
+   14,
+   15
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.743,
+    "after": 1.0,
+    "archive": 35,
+    "T_absmean": 0.00459,
+    "organ_train": 0.683,
+    "organ_test": 0.264
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.979,
+    "after": 1.0,
+    "archive": 47,
+    "T_absmean": 0.00474,
+    "organ_train": 0.746,
+    "organ_test": 0.236
+   },
+   {
+    "sleep": 3,
+    "accepted": false,
+    "before": 0.963,
+    "after": 0.944,
+    "archive": 54,
+    "T_absmean": 0.00474,
+    "organ_train": 0.713,
+    "organ_test": 0.243
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.94,
+    "after": 0.955,
+    "archive": 67,
+    "T_absmean": 0.00535,
+    "organ_train": 0.771,
+    "organ_test": 0.333
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.921,
+    "after": 0.947,
+    "archive": 76,
+    "T_absmean": 0.00525,
+    "organ_train": 0.796,
+    "organ_test": 0.375
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.926,
+    "after": 0.938,
+    "archive": 81,
+    "T_absmean": 0.00557,
+    "organ_train": 0.863,
+    "organ_test": 0.368
+   }
+  ]
+ },
+ {
+  "arm": "actual_nocc",
+  "seed": 103,
+  "secs": 499.8,
+  "G2_train": 0.44583333333333336,
+  "G2_test": 0.24305555555555555,
+  "buckets": [
+   11,
+   13,
+   13,
+   14,
+   14,
+   15
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.743,
+    "after": 1.0,
+    "archive": 35,
+    "T_absmean": 0.00459,
+    "organ_train": 0.683,
+    "organ_test": 0.264
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.979,
+    "after": 1.0,
+    "archive": 47,
+    "T_absmean": 0.00474,
+    "organ_train": 0.746,
+    "organ_test": 0.236
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.963,
+    "after": 0.944,
+    "archive": 54,
+    "T_absmean": 0.00541,
+    "organ_train": 0.729,
+    "organ_test": 0.333
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.94,
+    "after": 0.955,
+    "archive": 67,
+    "T_absmean": 0.00594,
+    "organ_train": 0.762,
+    "organ_test": 0.354
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.947,
+    "after": 0.947,
+    "archive": 76,
+    "T_absmean": 0.00567,
+    "organ_train": 0.787,
+    "organ_test": 0.382
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.926,
+    "after": 0.951,
+    "archive": 81,
+    "T_absmean": 0.00715,
+    "organ_train": 0.796,
+    "organ_test": 0.229
+   }
+  ]
+ },
+ {
+  "arm": "prototype_nocc",
+  "seed": 103,
+  "secs": 503.8,
+  "G2_train": 0.44583333333333336,
+  "G2_test": 0.2777777777777778,
+  "buckets": [
+   8,
+   11,
+   10,
+   11,
+   11,
+   12
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.743,
+    "after": 0.914,
+    "archive": 35,
+    "T_absmean": 0.0051,
+    "organ_train": 0.692,
+    "organ_test": 0.056
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.894,
+    "after": 0.617,
+    "archive": 47,
+    "T_absmean": 0.00561,
+    "organ_train": 0.754,
+    "organ_test": 0.111
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.593,
+    "after": 0.685,
+    "archive": 54,
+    "T_absmean": 0.00613,
+    "organ_train": 0.812,
+    "organ_test": 0.194
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.761,
+    "after": 0.955,
+    "archive": 67,
+    "T_absmean": 0.00565,
+    "organ_train": 0.887,
+    "organ_test": 0.229
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.945,
+    "after": 1.0,
+    "archive": 73,
+    "T_absmean": 0.00613,
+    "organ_train": 0.858,
+    "organ_test": 0.243
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.974,
+    "after": 0.921,
+    "archive": 76,
+    "T_absmean": 0.00588,
+    "organ_train": 0.887,
+    "organ_test": 0.34
+   }
+  ]
+ },
+ {
+  "arm": "oracle_partial",
+  "seed": 103,
+  "secs": 504.1,
+  "G2_train": 0.44583333333333336,
+  "G2_test": 0.4305555555555556,
+  "buckets": [
+   8,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.422,
+    "after": 0.922,
+    "archive": 35,
+    "T_absmean": 0.00502,
+    "organ_train": 0.792,
+    "organ_test": 0.299
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.734,
+    "after": 0.859,
+    "archive": 47,
+    "T_absmean": 0.00497,
+    "organ_train": 0.929,
+    "organ_test": 0.424
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.891,
+    "after": 0.891,
+    "archive": 54,
+    "T_absmean": 0.00675,
+    "organ_train": 0.867,
+    "organ_test": 0.472
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.866,
+    "after": 0.955,
+    "archive": 67,
+    "T_absmean": 0.006,
+    "organ_train": 0.896,
+    "organ_test": 0.507
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.908,
+    "after": 0.908,
+    "archive": 76,
+    "T_absmean": 0.00604,
+    "organ_train": 0.908,
+    "organ_test": 0.549
+   },
+   {
+    "sleep": 6,
+    "accepted": false,
+    "before": 0.938,
+    "after": 0.901,
+    "archive": 81,
+    "T_absmean": 0.00604,
+    "organ_train": 0.917,
+    "organ_test": 0.59
+   }
+  ]
+ },
+ {
+  "arm": "actual_nocc",
+  "seed": 104,
+  "secs": 512.3,
+  "G2_train": 0.3333333333333333,
+  "G2_test": 0.3472222222222222,
+  "buckets": [
+   15,
+   16,
+   16,
+   16,
+   16,
+   16
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.429,
+    "after": 0.959,
+    "archive": 49,
+    "T_absmean": 0.00463,
+    "organ_train": 0.821,
+    "organ_test": 0.188
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.938,
+    "after": 0.877,
+    "archive": 81,
+    "T_absmean": 0.00531,
+    "organ_train": 0.904,
+    "organ_test": 0.25
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.874,
+    "after": 0.947,
+    "archive": 95,
+    "T_absmean": 0.00509,
+    "organ_train": 0.887,
+    "organ_test": 0.243
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.961,
+    "after": 0.922,
+    "archive": 102,
+    "T_absmean": 0.00574,
+    "organ_train": 0.887,
+    "organ_test": 0.34
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.931,
+    "after": 0.95,
+    "archive": 101,
+    "T_absmean": 0.00612,
+    "organ_train": 0.867,
+    "organ_test": 0.347
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.963,
+    "after": 0.925,
+    "archive": 107,
+    "T_absmean": 0.00592,
+    "organ_train": 0.896,
+    "organ_test": 0.472
+   }
+  ]
+ },
+ {
+  "arm": "actual",
+  "seed": 104,
+  "secs": 513.7,
+  "G2_train": 0.3375,
+  "G2_test": 0.2638888888888889,
+  "buckets": [
+   15,
+   16,
+   16,
+   16,
+   16,
+   16
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.429,
+    "after": 0.959,
+    "archive": 49,
+    "T_absmean": 0.00463,
+    "organ_train": 0.821,
+    "organ_test": 0.188
+   },
+   {
+    "sleep": 2,
+    "accepted": false,
+    "before": 0.938,
+    "after": 0.877,
+    "archive": 81,
+    "T_absmean": 0.00463,
+    "organ_train": 0.854,
+    "organ_test": 0.146
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.926,
+    "after": 0.937,
+    "archive": 95,
+    "T_absmean": 0.00482,
+    "organ_train": 0.846,
+    "organ_test": 0.167
+   },
+   {
+    "sleep": 4,
+    "accepted": false,
+    "before": 0.951,
+    "after": 0.922,
+    "archive": 102,
+    "T_absmean": 0.00482,
+    "organ_train": 0.871,
+    "organ_test": 0.278
+   },
+   {
+    "sleep": 5,
+    "accepted": false,
+    "before": 0.943,
+    "after": 0.886,
+    "archive": 105,
+    "T_absmean": 0.00482,
+    "organ_train": 0.896,
+    "organ_test": 0.25
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.925,
+    "after": 0.944,
+    "archive": 107,
+    "T_absmean": 0.00552,
+    "organ_train": 0.917,
+    "organ_test": 0.188
+   }
+  ]
+ },
+ {
+  "arm": "oracle_partial",
+  "seed": 104,
+  "secs": 511.7,
+  "G2_train": 0.4583333333333333,
+  "G2_test": 0.3958333333333333,
+  "buckets": [
+   9,
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.359,
+    "after": 1.0,
+    "archive": 49,
+    "T_absmean": 0.00487,
+    "organ_train": 0.904,
+    "organ_test": 0.194
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.915,
+    "after": 0.939,
+    "archive": 82,
+    "T_absmean": 0.00556,
+    "organ_train": 0.929,
+    "organ_test": 0.347
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.902,
+    "after": 0.922,
+    "archive": 102,
+    "T_absmean": 0.00556,
+    "organ_train": 0.908,
+    "organ_test": 0.319
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.921,
+    "after": 0.93,
+    "archive": 114,
+    "T_absmean": 0.00583,
+    "organ_train": 0.9,
+    "organ_test": 0.41
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.901,
+    "after": 0.928,
+    "archive": 111,
+    "T_absmean": 0.00634,
+    "organ_train": 0.912,
+    "organ_test": 0.41
+   },
+   {
+    "sleep": 6,
+    "accepted": false,
+    "before": 0.965,
+    "after": 0.957,
+    "archive": 115,
+    "T_absmean": 0.00634,
+    "organ_train": 0.925,
+    "organ_test": 0.451
+   }
+  ]
+ },
+ {
+  "arm": "prototype_nocc",
+  "seed": 104,
+  "secs": 520.6,
+  "G2_train": 0.3541666666666667,
+  "G2_test": 0.4166666666666667,
+  "buckets": [
+   11,
+   13,
+   12,
+   12,
+   13,
+   11
+  ],
+  "sleeps": [
+   {
+    "sleep": 1,
+    "accepted": true,
+    "before": 0.429,
+    "after": 0.755,
+    "archive": 49,
+    "T_absmean": 0.00518,
+    "organ_train": 0.771,
+    "organ_test": 0.229
+   },
+   {
+    "sleep": 2,
+    "accepted": true,
+    "before": 0.854,
+    "after": 0.866,
+    "archive": 82,
+    "T_absmean": 0.00541,
+    "organ_train": 0.829,
+    "organ_test": 0.278
+   },
+   {
+    "sleep": 3,
+    "accepted": true,
+    "before": 0.808,
+    "after": 0.838,
+    "archive": 99,
+    "T_absmean": 0.00577,
+    "organ_train": 0.796,
+    "organ_test": 0.243
+   },
+   {
+    "sleep": 4,
+    "accepted": true,
+    "before": 0.857,
+    "after": 0.916,
+    "archive": 119,
+    "T_absmean": 0.00575,
+    "organ_train": 0.875,
+    "organ_test": 0.326
+   },
+   {
+    "sleep": 5,
+    "accepted": true,
+    "before": 0.925,
+    "after": 0.892,
+    "archive": 120,
+    "T_absmean": 0.00531,
+    "organ_train": 0.917,
+    "organ_test": 0.278
+   },
+   {
+    "sleep": 6,
+    "accepted": true,
+    "before": 0.862,
+    "after": 0.905,
+    "archive": 116,
+    "T_absmean": 0.00552,
+    "organ_train": 0.925,
+    "organ_test": 0.431
+   }
+  ]
+ }
+]
