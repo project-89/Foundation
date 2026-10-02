@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "experiment_type": "toy",
+  "display_id": "NURSERY_V08_GATE_VOTEFAM",
+  "question_key": "nursery-v08-reconsolidation-gate-vote-fam-registered",
+  "question": "Pre-registered in experiments/lm_core/nursery_gate_v0/v08/PREREG_V08.md. On fresh seeds 11-15 in world W1 (all suites), does the v0.8 candidate -- v0.7 two-system + reconsolidation gate (theta_protect 0.70) + vote_fam read policy -- pass the Gate rungs (R2, R4, R5, R6 all seeds; GEN_G1, GEN_G2 >= 4/5) and the candidate tokens (>= 4/5 seeds): CONSOLIDATION_EFFICACY_G1/G2 (relative only, vs its own no/random-replay controls), BEATS_EQUAL_STORAGE_G1/G2 (vs kv-equal-bytes, 0.40 floor), GEN_G2_BEATS_DIGITAL_GUARDED (0.40 floor; W1's unguarded token not citable), V08_IMPROVES_G1 and V08_IMPROVES_RETENTION (paired vs v07-two-system, +0.05), ARCHIVE_DISCONNECTED (every seed); secondary PROTO_IMPROVES_G2 (v08-proto prototype replay)? Stated prior: G1 and equal-storage G1 improve; R2 about 0.3; R4, R5, R6, G2 out of reach.",
+  "claim": {
+    "claim_id": "nursery-organism-v08",
+    "max_rung": 0,
+    "statement": "Rung 0 development evidence only: Gate-rung and token outcomes of the v0.8 organism (v0.7 two-system + reconsolidation gate + vote_fam read) on fresh seeds 11-15 in W1, bounded to this organism, W1's Fourier codes and these splits; no capability, growth, substrate-advantage, retention-over-time or physical-law claim; consolidation efficacy is relative to the organism's own replay controls only."
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0012",
+      "hypothesis_definition_sha256": "fb5377e12784b4d2e0c010f662834c793570c00a9b8d783214351e24ae22653f",
+      "relation": "test",
+      "role": "primary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0009",
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "relation": "test",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0010",
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "relation": "test",
+      "role": "secondary"
+    }
+  ],
+  "command": {
+    "command_id": "RUN_NURSERY_V08_GATE_VOTEFAM",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_gate_v0/v08/run_v08.py",
+      "--out",
+      "experiments/lm_core/nursery_gate_v0/v08/artifacts/v08_registered"
+    ]
+  },
+  "read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "write_paths": [
+    "experiments/lm_core/nursery_gate_v0/v08/artifacts/v08_registered"
+  ],
+  "dependencies": [],
+  "protocol_evidence_id": null,
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  }
+}
