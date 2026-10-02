@@ -1,0 +1,98 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "dd13f68e39a0398edbe81e930772303aa77cb725dfe4e88756e83b905ee6296b",
+    "role": "author",
+    "session_id": "20261002T233431Z-codex-retention-sensitivity-v12-author-35397a4d"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-organism-v08",
+      "max_rung": 0,
+      "statement": "Rung 0 development evidence only: Gate-rung and token outcomes of the v0.8 organism (v0.7 two-system + reconsolidation gate + vote_fam read) on fresh seeds 11-15 in W1, bounded to this organism, W1's Fourier codes and these splits; no capability, growth, substrate-advantage, retention-over-time or physical-law claim; consolidation efficacy is relative to the organism's own replay controls only."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_V08_GATE_VOTEFAM",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/v08/run_v08.py",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/v08/artifacts/v08_registered"
+      ],
+      "command_id": "RUN_NURSERY_V08_GATE_VOTEFAM",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "6d0b17070bb21b1067bc4e108111f6ab699ce88786f02ecf0a46a560836936ec",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "46622f0eb0e8824d496382f48a9d47a2855a721a",
+  "prepublication_tree": "548d30d8cb06f1bb3b2b99b13bc1bb317ba6f5b7",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-v08-reconsolidation-gate-vote-fam-registered",
+    "statement": "Pre-registered in experiments/lm_core/nursery_gate_v0/v08/PREREG_V08.md. On fresh seeds 11-15 in world W1 (all suites), does the v0.8 candidate -- v0.7 two-system + reconsolidation gate (theta_protect 0.70) + vote_fam read policy -- pass the Gate rungs (R2, R4, R5, R6 all seeds; GEN_G1, GEN_G2 >= 4/5) and the candidate tokens (>= 4/5 seeds): CONSOLIDATION_EFFICACY_G1/G2 (relative only, vs its own no/random-replay controls), BEATS_EQUAL_STORAGE_G1/G2 (vs kv-equal-bytes, 0.40 floor), GEN_G2_BEATS_DIGITAL_GUARDED (0.40 floor; W1's unguarded token not citable), V08_IMPROVES_G1 and V08_IMPROVES_RETENTION (paired vs v07-two-system, +0.05), ARCHIVE_DISCONNECTED (every seed); secondary PROTO_IMPROVES_G2 (v08-proto prototype replay)? Stated prior: G1 and equal-storage G1 improve; R2 about 0.3; R4, R5, R6, G2 out of reach."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd13f68e39a0398edbe81e930772303a",
+      "experiments/lm_core/research_manifests/lmw2-dd13f68e39a0398edbe81e930772303a.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v08/artifacts/v08_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd13f68e39a0398edbe81e930772303a"
+    ]
+  },
+  "work_id": "lmw2-dd13f68e39a0398edbe81e930772303a"
+}
