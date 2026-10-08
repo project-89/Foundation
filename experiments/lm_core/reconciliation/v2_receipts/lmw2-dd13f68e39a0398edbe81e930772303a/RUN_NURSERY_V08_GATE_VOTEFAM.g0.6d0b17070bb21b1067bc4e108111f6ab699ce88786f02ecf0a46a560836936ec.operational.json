@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/nursery_gate_v0/v08/run_v08.py",
+    "--out",
+    "experiments/lm_core/nursery_gate_v0/v08/artifacts/v08_registered"
+  ],
+  "authority_commit": "314430fa76646edd00393473c390ace0f5ec5685",
+  "authority_tree": "1f9ea399830a7267b056d4db5e9d63d1a5b4b2b4",
+  "command_id": "RUN_NURSERY_V08_GATE_VOTEFAM",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "e9ecac44b30a08f734f9946b31e8a6e5a325a778c15075551cf0a4088c9302e1",
+    "role": "producer",
+    "session_id": "20261007T221722Z-codex-retention-builder-v1-4-04ea9282"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1116,
+    "sha256": "2615b358aaa547535ed7407eae858d904d3a8dd209e36a63def7b755d11208e2"
+  },
+  "work_id": "lmw2-dd13f68e39a0398edbe81e930772303a",
+  "work_spec_sha256": "6d0b17070bb21b1067bc4e108111f6ab699ce88786f02ecf0a46a560836936ec"
+}
