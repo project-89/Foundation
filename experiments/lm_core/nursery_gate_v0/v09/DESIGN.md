@@ -301,3 +301,58 @@ Ladder suite, 4 dev seeds. Organ-only means registers quenched, scored on fresh 
 
 **The open scientific question is the organ's capacity law:** how T capacity scales with body size, t_cap and code
 geometry. It is a theory target in the L1 style.
+
+## C1–C4: the organ's capacity ceiling is BACK-ACTION, not representation (`law_c1..c4_*.py`)
+
+**The organ.** H_T = −Re Σ T_{i,jk} conj(w_i) w_j w_k, with T a 16 × 120 complex tensor and |T| ≤ t_cap = 0.5. It is a
+linear map from the 120 pairwise products of the sensory phasors to the 16 output units.
+
+### C1: representational capacity (feature space; W1 cues, κ 4, 1/3 masked; 4 dev seeds)
+
+| Cues | Optimal linear (ridge LS, capped) | Hebbian correlation memory | Organism organ-only (measured) |
+|---|---|---|---|
+| 12 | 0.979 | 0.974 | 0.825 (D9) |
+| 24 | 0.909 | 0.874 | 0.395 (D9) / 0.473 (registered v0.6) |
+
+T can REPRESENT 24 cues at about 0.9, so the ceiling is not capacity. The W1 ladder pool tops out at 24. An analytic
+crosstalk column was mis-normalized and was dropped.
+
+### C2: implant LS / Hebbian T into a real organism (fresh body, organ-only settle)
+
+| Cues | LS (max \|T\| = cap) | Hebbian (max = cap) | Saturated scalings | Untrained |
+|---|---|---|---|---|
+| 12 | 0.63 | 0.51 | worse | 0.26 |
+| 24 | 0.50 | 0.40 | worse | 0.25 |
+
+A REALIZATION gap: the dynamics do not express the ideal T.
+
+### C3: larger caps make it WORSE
+
+| Cues | cap 0.5 | cap 1 | cap 2 | cap 4 | cap 8 |
+|---|---|---|---|---|---|
+| 12 | 0.61 | 0.43 | 0.32 | 0.28 | 0.27 |
+| 24 | 0.52 | 0.34 | 0.28 | 0.26 | 0.25 |
+
+### C4: back-action — raise the EAR clamp on P (W1 clamp 6)
+
+| Cues | cap 0.5, clamp ×1 | ×4 | ×16 | cap 2, ×1 | ×4 | ×16 |
+|---|---|---|---|---|---|---|
+| 12 | 0.60 | 0.93 | **0.98** | 0.32 | 0.64 | 0.95 |
+| 24 | 0.49 | 0.81 | **0.91** | 0.27 | 0.51 | 0.80 |
+
+**Mechanism.** H_T is an energy term, so it is RECIPROCAL. The T that drives L from sensory pairs also exerts a torque
+on P (dP_j = Σ conj(S) w_i conj(w_k)) and pulls the sensory phases off the cue.
+- With a stiff clamp, the real organism reaches the feature-space optimum: 0.98 / 0.91, against LS's 0.979 / 0.909.
+- At W1's clamp, back-action corrupts the very features the organ reads.
+- A stronger T corrupts them more (C3).
+
+**Candidate law (reciprocal-memory capacity).** The readable capacity of an energy-based (gradient, EP-legal) memory is
+its representational capacity reduced by input corruption from the readout's back-action. The governing parameter is
+the clamp stiffness relative to the back-action torque. A feedforward map of the same parameters has no such term.
+This is the physical price of reciprocity, and it is a Lean target: a stationary-point bound on the sensory phase
+deviation.
+
+### Next: D10
+
+Does the organism LEARN to use the capacity when it trains with a stiff clamp? Arms: v0.8 two-system ×16, v0.6
+organ ×1, v0.6 organ ×16; ladder, G1 and G2, with organ-only readouts.
