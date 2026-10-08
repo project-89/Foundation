@@ -380,3 +380,27 @@ register-quenched sleep replay (v0.8), not by v0.6's online writes. Not yet diag
 
 **Next: D11.** Bandit (R2/R4/R5/retention) dose at ×4/×16/×32; frozen and shuffled controls at ×16 for G1/G2; ladder
 dose; chain at ×16. This is the evidence needed before a v0.9 registration.
+
+## C5: the reciprocity tradeoff, tested (`law_c5_optimum.py`)
+
+**Setup.** The implanted least-squares organ, 24 cues, organ-only accuracy, a 16-point log grid of caps
+(2⁻¹² … 2³), at clamp ×1 / ×4 / ×16.
+
+| Clamp | Back-action edge (half-drop cap) | Argmax cap | Peak | Noise edge (half-rise cap) |
+|---|---|---|---|---|
+| ×1 | 0.25 | 0.0625 | 0.876 | ≈ 0.006 |
+| ×4 | 1 | 0.0625 | 0.933 | ≈ 0.003 |
+| ×16 | 4 | 0.0625 | 0.949 | ≈ 0.0015 |
+
+- **The back-action edge scales EXACTLY with clamp stiffness**, 4× per 4×. This is `ReciprocalBackAction` (C)'s
+  prediction.
+- **The argmax does not move.** Thermal noise sets a second edge on the low side, which also improves with κ. The
+  theorem's g* = κ/(b√6) is the optimum of the noiseless certificate, not of the device. The usable window
+  [noise edge, back-action edge] widens on both sides as κ grows.
+- **W1 was OVER-COUPLED.** t_cap 0.5 at W1's clamp is 2× past the back-action edge (0.25). At the unchanged clamp, an
+  implanted organ with cap 0.0625 reaches 0.876 at 24 cues; at cap 0.5 it reaches 0.488.
+- **Two levers follow:**
+  - a stiffer clamp: the trained ×16 case in D10/D11;
+  - a smaller organ cap at the W1 clamp: an untested training probe.
+- **Capture law (B) checked numerically:** the closed form matches brute-force energy minimisation to 5 decimals at
+  six (κ, g, ψ) settings.

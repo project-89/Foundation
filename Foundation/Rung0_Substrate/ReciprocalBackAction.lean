@@ -25,6 +25,10 @@ THE RECIPROCITY TRADEOFF
   exceeds `(2/(3√6))·S·κ/b` (`certifiedSignal_le`), attains it at `g* = κ/(b√6)` (`certifiedSignal_opt`), and
   certifies nothing beyond `g = κ/(b√2)` (`certifiedSignal_nonpos`). The usable readout is LINEAR in clamp stiffness
   and the optimal coupling is PROPORTIONAL to it; a feedforward (non-reciprocal) readout has no such ceiling.
+  EMPIRICAL CHECK (`law_c5_optimum.py`, implanted optimal organ, 24 cues, real settle): the BACK-ACTION EDGE (cap at
+  which accuracy falls halfway to chance) scales exactly with κ (0.25 / 1 / 4 at clamp ×1 / ×4 / ×16), as (C)
+  predicts; the ARGMAX does not move (cap 0.0625 throughout) because a second, NOISE-limited edge — thermal noise is
+  not modeled here — also improves with κ. (C)'s `g*` is the optimum of the noiseless certificate, not of the device.
 
 SCOPE (do not round up). Single-site stationary balance with a supplied torque bound `B` (for the organ,
 `B ≤ Σ |T_{i,jk}| |w_i| |w_k|`); no dynamics, noise, amplitude, or multi-site self-consistency is modeled, and the
