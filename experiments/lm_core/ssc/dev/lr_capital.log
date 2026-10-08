@@ -1,0 +1,13 @@
+arm            dI_beh  dLR_int   dSSC_F
+native         +0.833  +0.7264  +10.145
+wrongmap       +0.779  +0.7189  +10.186
+shuffled       -0.061  +0.0271   +0.859
+frozen         +0.000  +0.0000   +0.000
+hebb0.001      -0.014  +0.3096  +13.236
+hebb0.01       -0.049  +0.1961  +12.038
+wp0.5_0.05     +0.046  +0.0928   +7.340
+wpnull2_0.05   +0.028  +0.0888   +8.582
+rh2            -0.058  +0.2011   +2.550
+false positives (>25% of native rise, dI_beh<0.1): LR_int 23 / 78 | SSC_F 46 / 78
+all rho(dI_beh, dLR_int) = 0.45 n = 108
+non-EP+frozen rho(dI_beh, dLR_int) = -0.3 n = 72

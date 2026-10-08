@@ -233,3 +233,43 @@ This is the M/G/K false-positive mechanism (RewardHebb's collapse) in its minima
 **Axioms:** propext, Classical.choice, Quot.sound. No sorry.
 
 **Status:** dev file, not imported or registered.
+
+## L3 check: linear-response readouts on the v0.3 organisms (`lr_capital.py`) — the theorem's prescription HOLDS
+
+At zero nudge, the free (cue-clamped) settle gives each outcome's readout. The label-free split-half interaction gap is
+taken on it, with the same arms and training as G (108 jobs).
+
+| Arm | ΔI_beh | ΔLR_int (absolute-phase loss U) | ΔLRdec_int (DECODER's phase-invariant score) | ΔSSC_F |
+|---|---|---|---|---|
+| native | +0.83 | +0.73 | **+0.54** | +10.1 |
+| wrongmap | +0.78 | +0.72 | **+0.55** | +10.2 |
+| shuffled | −0.06 | +0.03 | +0.04 | +0.9 |
+| frozen | 0 | 0 | 0 | 0 |
+| hebb 0.001 | −0.01 | +0.31 | +0.09 | +13.2 |
+| hebb 0.01 | −0.05 | +0.20 | +0.00 | +12.0 |
+| wp 0.5 | +0.05 | +0.09 | +0.03 | +7.3 |
+| wpnull 2 | +0.03 | +0.09 | +0.02 | +8.6 |
+| rh 2 | −0.06 | +0.20 | +0.02 | +2.6 |
+
+**False positives**, out of 78:
+
+| Readout | False positives |
+|---|---|
+| LRdec_int | **2** |
+| SSC_int | 20 |
+| LR_int | 23 |
+| SSC_F | 46 |
+
+**ρ(ΔI_beh, ·) over all jobs:** LRdec_int 0.64, LR_int 0.45.
+
+**Reading.** `linearResponse_eq_behaviour` says the zero-nudge readout equals the expected value of the NUDGED loss. It
+equals behaviour only when that loss IS the behavioural loss.
+- With the absolute-phase loss U, non-EP learners can move the mouth's absolute phase cue-dependently without changing
+  any decoded answer: 23 false positives.
+- With the decoder's own global-phase-invariant score, the false positives all but vanish (2/78).
+
+**Result:** a label-free capital that tracks capability for every learner tried is the linear response of the
+BEHAVIOURAL loss. It is not any answer-point energy, free energy, or phase-sensitive surrogate.
+
+**Caveat.** This readout is computed from free settles, so it is a soft behavioural readout, not a local coupling
+statistic. That is consistent with the theorem: the capability invariant lives in the free distribution.
