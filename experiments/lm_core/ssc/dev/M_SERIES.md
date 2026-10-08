@@ -210,3 +210,26 @@ the couplings, but no local or point readout is known to compute it. Estimating 
 - Point-landscape capitals (C = I_φ·ρ readouts, SSC, ΔF) track capability only for learners whose updates are driven
   by that same free distribution.
 - This dovetails with the Lean finding that the canon ascent law dC/dt ≥ 0 is circular as proved.
+
+## L3: the meter result as a theorem (`Foundation/Rung0_Substrate/LinearResponseCapital.lean`, kernel-checked)
+
+Canon conventions apply: u is the coherence (negative energy), F = −(1/β) log Σ e^{βu}, and the nudge is u − λL.
+
+**`linearResponse_eq_behaviour`:**
+- d/dλ F(u − λL) at λ = 0 equals ⟨L⟩_free for EVERY coupling state u.
+- The infinitesimal-nudge readout IS behaviour, whatever rule produced the couplings. It is a corollary of
+  `gibbsFree_hasDerivAt`.
+- With `finiteTempEP` (EP is exact descent on ⟨L⟩_free), EP is exactly the rule that climbs it.
+- The SSC/SSC_int/SSC_F readouts measured here are FINITE-nudge, answer-point readouts. Large nudges pin the mouth at
+  the codes.
+
+**`point_capital_gameable`:** an explicit 3-state organism:
+- the states are correct answer, wrong answer, and an off-code attractor that decodes wrong;
+- the point gap u(correct) − u(wrong) RISES from 1 to 2;
+- the free expected loss ALSO rises, from 2/(e+2) < ½ to (1 + e³)/(e² + 1 + e³) > ½.
+
+This is the M/G/K false-positive mechanism (RewardHebb's collapse) in its minimal form.
+
+**Axioms:** propext, Classical.choice, Quot.sound. No sorry.
+
+**Status:** dev file, not imported or registered.
