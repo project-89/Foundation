@@ -12,7 +12,12 @@ WHAT IS PROVEN (exact, combinatorial; no probability):
 * `lru_every_access_misses`: hence EVERY access misses — zero hits forever. Any per-register success streak that
   only advances on a hit therefore never exceeds one, so no register can reach a commit streak `≥ 2`.
 * `admitRun_eq`, `admit_hit_iff`: the never-evict (admission) policy holds items `0, ..., R-1` once filled, and from
-  then on an access hits exactly when its item is one of those `R`: `R` hits in every subsequent cycle of `n`.
+  then on an access hits exactly when its item is one of those `R`.
+* `hits_per_window_le`: for ANY bank policy (keeps at most `R` items, only ever adds the item just accessed; covers
+  LRU, admission, staleness guards, random and clairvoyant eviction), every window of `n` consecutive accesses of
+  the cyclic stream has at most `R` hits: a hit must already have been resident when the window began.
+* `admit_hits_per_window`: admission attains that bound exactly (`R` hits per window once full) — it is OPTIMAL for
+  cyclic working sets, and LRU (`lru_zero_hits`, 0 hits) is the worst possible policy.
 
 SCOPE (do not round up). The stream here is strictly cyclic; the nursery presents shuffled cycles, where LRU's hit
 rate is small but not zero. Nothing here models addressing noise, false-novel carving, consolidation, or a
@@ -105,5 +110,123 @@ theorem admitRun_eq (R n : ℕ) (hRn : R ≤ n) (k : ℕ) : admitRun R n k = Lis
 theorem admit_hit_iff (R n : ℕ) (hRn : R ≤ n) (k : ℕ) (hk : R ≤ k) :
     k % n ∈ admitRun R n k ↔ k % n < R := by
   rw [admitRun_eq R n hRn k, min_eq_right hk, List.mem_range]
+
+/-! ## Any bank policy: at most `R` hits per cycle, so admission is optimal and LRU is the worst case.
+
+A bank policy is ANY update `step : Finset ℕ → ℕ → Finset ℕ` that keeps at most `R` items and can only add the
+item just accessed (`step B x ⊆ insert x B`). This covers LRU, never-evict admission, staleness guards, random
+eviction, and clairvoyant (Belady) eviction. -/
+
+section AnyPolicy
+
+variable (n : ℕ) (step : Finset ℕ → ℕ → Finset ℕ)
+
+/-- The bank after `k` accesses of the cyclic stream, from an initial bank `B0`. -/
+def policyRun (B0 : Finset ℕ) : ℕ → Finset ℕ
+  | 0 => B0
+  | k + 1 => step (policyRun B0 k) (k % n)
+
+theorem policyRun_card_le (R : ℕ) (hcard : ∀ B x, (step B x).card ≤ R) (B0 : Finset ℕ) (hB0 : B0.card ≤ R) :
+    ∀ k, (policyRun n step B0 k).card ≤ R
+  | 0 => hB0
+  | _ + 1 => hcard _ _
+
+/-- Over a stretch of accesses the bank only gains the items accessed in that stretch. -/
+theorem policyRun_subset (hsub : ∀ B x, step B x ⊆ insert x B) (B0 : Finset ℕ) (a : ℕ) :
+    ∀ m, policyRun n step B0 (a + m) ⊆ policyRun n step B0 a ∪ (Finset.Ico a (a + m)).image (· % n) := by
+  intro m
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    intro y hy
+    have hy' := hsub _ _ hy
+    rw [Finset.mem_insert] at hy'
+    rcases hy' with h | h
+    · refine Finset.mem_union_right _ (Finset.mem_image.mpr ⟨a + m, ?_, h.symm⟩)
+      simp
+    · rcases Finset.mem_union.mp (ih h) with h2 | h2
+      · exact Finset.mem_union_left _ h2
+      · refine Finset.mem_union_right _ ?_
+        obtain ⟨s, hs, hs'⟩ := Finset.mem_image.mp h2
+        exact Finset.mem_image.mpr ⟨s, by simp at hs ⊢; omega, hs'⟩
+
+/-- Two times less than `n` apart carry different items. -/
+theorem mod_ne_of_close (s t : ℕ) (hst : s < t) (hgap : t - s < n) : s % n ≠ t % n := by
+  intro h
+  have h0 : (t - s) % n = 0 := Nat.sub_mod_eq_zero_of_mod_eq h.symm
+  rw [Nat.mod_eq_of_lt hgap] at h0
+  omega
+
+/-- A hit within the cycle that starts at `a` was already in the bank at `a`. -/
+theorem hit_was_resident (hsub : ∀ B x, step B x ⊆ insert x B) (B0 : Finset ℕ) (a m : ℕ) (hm : m < n)
+    (hit : (a + m) % n ∈ policyRun n step B0 (a + m)) : (a + m) % n ∈ policyRun n step B0 a := by
+  rcases Finset.mem_union.mp (policyRun_subset n step hsub B0 a m hit) with h | h
+  · exact h
+  · obtain ⟨s, hs, hs'⟩ := Finset.mem_image.mp h
+    simp only [Finset.mem_Ico] at hs
+    exact absurd hs' (mod_ne_of_close n s (a + m) (by omega) (by omega))
+
+/-- **Any bank policy hits at most `R` times in any window of `n` consecutive accesses.** -/
+theorem hits_per_window_le (R : ℕ) (hsub : ∀ B x, step B x ⊆ insert x B) (hcard : ∀ B x, (step B x).card ≤ R)
+    (B0 : Finset ℕ) (hB0 : B0.card ≤ R) (a : ℕ) :
+    ((Finset.Ico a (a + n)).filter (fun t => t % n ∈ policyRun n step B0 t)).card ≤ R := by
+  refine le_trans (Finset.card_le_card_of_injOn (· % n) (fun t ht => ?_) ?_)
+    (policyRun_card_le n step R hcard B0 hB0 a)
+  · simp only [Finset.coe_filter, Finset.mem_Ico, Set.mem_setOf_eq] at ht
+    obtain ⟨⟨h1, h2⟩, h3⟩ := ht
+    have := hit_was_resident n step hsub B0 a (t - a) (by omega) (by rwa [Nat.add_sub_cancel' h1])
+    rwa [Nat.add_sub_cancel' h1] at this
+  · intro s hs t ht hst
+    simp only [Finset.coe_filter, Finset.mem_Ico, Set.mem_setOf_eq] at hs ht
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with h | h
+    · exact mod_ne_of_close n s t h (by omega) hst
+    · exact mod_ne_of_close n t s h (by omega) hst.symm
+
+end AnyPolicy
+
+/-- Residues of `n` consecutive times hit each item once: exactly `R` of them fall below `R ≤ n`. -/
+theorem window_residues_below (n R a : ℕ) (hRn : R ≤ n) :
+    ((Finset.Ico a (a + n)).filter (fun t => t % n < R)).card = R := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp at hRn; subst hRn; simp
+  have himg : ((Finset.Ico a (a + n)).filter (fun t => t % n < R)).image (· % n) = Finset.range R := by
+    ext r
+    simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_Ico, Finset.mem_range]
+    constructor
+    · rintro ⟨t, ⟨_, h⟩, rfl⟩; exact h
+    · intro hr
+      refine ⟨a + (r + n - a % n) % n, ⟨⟨by omega, by have := Nat.mod_lt (r + n - a % n) hn; omega⟩, ?_⟩, ?_⟩
+      all_goals
+        have ha := Nat.mod_add_div a n
+        have hk : (a % n + (r + n - a % n) % n) % n = r := by
+          rw [Nat.add_mod_mod, show a % n + (r + n - a % n) = r + n by have := Nat.mod_lt a hn; omega,
+            Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+        rw [Nat.add_mod, Nat.mod_mod, hk]
+      omega
+  have hinj : Set.InjOn (· % n) ((Finset.Ico a (a + n)).filter (fun t => t % n < R) : Set ℕ) := by
+    intro s hs t ht hst
+    simp only [Finset.coe_filter, Finset.mem_Ico, Set.mem_setOf_eq] at hs ht
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with h | h
+    · exact mod_ne_of_close n s t h (by omega) hst
+    · exact mod_ne_of_close n t s h (by omega) hst.symm
+  calc ((Finset.Ico a (a + n)).filter (fun t => t % n < R)).card
+      = (((Finset.Ico a (a + n)).filter (fun t => t % n < R)).image (· % n)).card :=
+        (Finset.card_image_of_injOn hinj).symm
+    _ = R := by rw [himg, Finset.card_range]
+
+/-- **Admission is optimal**: once full it attains the universal bound of `R` hits in every window of `n` accesses;
+LRU (`lru_zero_hits`) attains `0`, the worst case. -/
+theorem admit_hits_per_window (R n a : ℕ) (hRn : R ≤ n) (ha : R ≤ a) :
+    ((Finset.Ico a (a + n)).filter (fun t => t % n ∈ admitRun R n t)).card = R := by
+  have hc : (Finset.Ico a (a + n)).filter (fun t => t % n ∈ admitRun R n t)
+      = (Finset.Ico a (a + n)).filter (fun t => t % n < R) := by
+    apply Finset.filter_congr
+    intro t ht
+    simp only [Finset.mem_Ico] at ht
+    exact admit_hit_iff R n hRn t (by omega)
+  rw [hc]
+  exact window_residues_below n R a hRn
 
 end Foundation.Rung0.CyclicLRUThrash
