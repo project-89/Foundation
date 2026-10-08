@@ -132,3 +132,81 @@ learns this task, so that test still lacks a learner.
   seeds.
 - **A free-dynamics capital:** attractor/basin structure per cue from free settles, read at the coupling level. Its
   validation still needs a non-EP learner that learns on v0.3, which none of the five tried does.
+
+## G: free-energy (Gibbs) capital (`gibbs_capital.py`, `analyze_g.py`) — Law B in its simple form is REFUTED
+
+**Method.** Conditional free energy of steering the mouth to outcome o, by thermodynamic integration along the nudge
+(Hellmann–Feynman): ΔF(c, o) = ∫₀⁹⁶ ⟨U_o⟩_b db, with U_o = Σ_L (1 − cos(θ_L − code_o))/16.
+- **SSC_F:** the label-free split-half gap on ΔF.
+- **I_G(β):** the information of the channel p_G(o|c) ∝ exp(−β ΔF).
+
+**Scope.** 9 arms × 6 bodies × seeds 101–102 (108 jobs). Training is identical to the M series: post I_beh matches in
+all 102 jobs that have an M-series counterpart.
+
+| Arm | ΔI_beh | ΔSSC_int | ΔSSC_F | ΔI_G(1) | ΔI_G(20 = the organism's β) |
+|---|---|---|---|---|---|
+| native | +0.83 | +10.1 | +10.1 | +1.74 | +0.60 |
+| wrongmap | +0.78 | +10.3 | +10.2 | +1.75 | +0.60 |
+| shuffled | −0.06 | +0.2 | +0.9 | +0.04 | −1.01 |
+| hebb 0.001 | −0.01 | +4.3 | +13.2 | +0.62 | −0.51 |
+| hebb 0.01 | −0.05 | +6.4 | +12.0 | +0.27 | −0.94 |
+| rh 2 | −0.06 | +3.4 | +2.6 | +0.50 | −0.13 |
+| wp 0.5 | +0.05 | +4.6 | +7.3 | +0.86 | −0.17 |
+| wpnull 2 | +0.03 | +2.1 | +8.6 | +1.00 | −0.09 |
+
+**False positives** (the metric rises by more than 25% of native's rise while ΔI_beh < 0.1), out of 78 jobs:
+
+| Metric | False positives |
+|---|---|
+| SSC_int | 20 |
+| SSC_F | **46** |
+| I_G(1) | 35 |
+| I_G(20) | **14** |
+
+**Correlation with ΔI_beh** among non-EP jobs (Spearman ρ):
+
+| Metric | ρ |
+|---|---|
+| SSC_int | −0.04 |
+| SSC_F | −0.04 |
+| I_G(20) | +0.22 |
+
+**Reading:**
+- Adding entropy, i.e. free instead of clamped energy, makes the label-free gap WORSE. Hebbian learning yields
+  ΔSSC_F above native's.
+- I_G at the organism's own temperature is the only point statistic whose arm means separate learners (+0.60) from
+  every non-learner (≤ 0). Per job it is noisy, with 14/78 false positives.
+
+## K: is behaviour kinetic? (`kinetic_probe.py`) — NO
+
+**Method.** After identical training (seed 101, 6 bodies), I_beh was measured with free settles of 1×, 4× and 16× the
+query length.
+
+| Arm | 1× / 4× / 16× I_beh | 1× / 4× / 16× accuracy |
+|---|---|---|
+| native | 0.91 / 1.14 / 1.24 | 0.75 / 0.80 / 0.83 |
+| non-EP | all flat, or tracking frozen (0.08 / 0.11 / 0.12) | — |
+
+- Longer settles do NOT unlock behaviour in the non-EP organisms. Their landscape structure is not latent,
+  slow-to-reach capability.
+- Side finding: EP capability is partly SETTLE-LIMITED. +0.33 bits and +0.08 accuracy come from longer settles alone,
+  a lead for the W1 organism.
+
+## Conclusion (M + G + K)
+
+**Every POINT-based readout is gameable by a learning rule.** This covers the landscape evaluated at the answer
+codes: clamped energy, pinned free energy, and the point-density Gibbs channel.
+- Behaviour is the free state's MASS over whole decode regions.
+- Non-EP rules here reshape the landscape at the code points while the free mass sits in cue-independent attractors.
+  RewardHebb's collapse onto one answer is the clearest case.
+- EP is the exception because it learns from the free settles themselves.
+
+**The learner-independent invariant** is the stationary cue → decode-region channel information. It is a function of
+the couplings, but no local or point readout is known to compute it. Estimating it means sampling the free dynamics
+(behaviour) or doing exact region integration.
+
+**Law B, restated:**
+- Capital that tracks capability must be a functional of the free-state distribution over decision regions.
+- Point-landscape capitals (C = I_φ·ρ readouts, SSC, ΔF) track capability only for learners whose updates are driven
+  by that same free distribution.
+- This dovetails with the Lean finding that the canon ascent law dC/dt ≥ 0 is circular as proved.
