@@ -1,0 +1,151 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_REPRODUCIBILITY",
+      "description": "Code of record unchanged 1d4354d8/314430fa/e9fcaa26 to 6fb1009d; hashes match inventory; analysis.json regenerates byte-identical; seeds 11-15; attempt 1 left timings only (no scores), identical code.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Independent script (no analyze_* import) recomputes R2/R4/R5/R6, GEN, CE, BEATS, guarded/unguarded G2, IMPROVES, PROTO, ARCHIVE and all means from result.json: zero mismatches.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREREG_FIDELITY",
+      "description": "analyze_v08.py implements PREREG thresholds, 4/5 and all-seed rules, arm/role feeds and the G2 guard exactly; nothing added or dropped. Only nits: stale theta_new 0.60 docstring, unlabelled unguarded token in stdout.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BASELINE_FAIRNESS",
+      "description": "KV budget matches (81,152 B) and v0.8 adds no counted state, but reservoir is not equal-bytes (3.1 KB), candidate beats it by +0.15 on 1/5 G1 seeds, and the v0.6 organ beats the candidate on G1 on 5/5. No digital-baseline superiority supportable.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "CONTROL_VALIDITY",
+      "description": "Controls and v07 are built identically except replay; v07 config equals registered v0.7 with exclusive read; candidate uses vote_fam. But random-replay is mostly rejected by the cold commit (5/6 sleeps, seed 11) so it is near no-replay.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "R2_ROBUSTNESS",
+      "description": "R2 5/5 holds (min A 0.799; floor binds, not margin). Seed 13 passes only via vote_fam: exclusive read of the same state gives 0.646. Dev 7/8; fresh-batch all-pass probability roughly 0.4-0.55. A12 3/5, A24 0/5.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "INTERPRETATION_AND_SCOPE",
+      "description": "Manifest ceiling is right, but 'best organism', equal-storage, retention, consolidation and G2 wording overreach; control G1 levels are 0.27 mean (0.014 on seed 11). CE_G1 survives as relative-only (margin >=0.33 over best control).",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "DETERMINISM_AND_LEAKAGE",
+      "description": "Reruns of candidate G1 seeds 11-15, bandit seeds 11-14 and random-replay seed 11 equal registered suites bitwise; no hash(); no dev-seed overlap; eval stream fixed across arms; train/held-out cues separated.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "READ_POLICY_ATTRIBUTION",
+      "description": "Same trained state read exclusively: G1 0.657 vs 0.835 (vote_fam) vs v07 0.631, so ~87% of the G1 gain over v0.7 is the read policy; the retention gain persists under exclusive read (4/4 seeds), so it is training-side.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "NURSERY_V08_GATE_VOTEFAM",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20261007T221722Z-codex-retention-builder-v1-4-04ea9282"
+  },
+  "object_sha256": "41d2d8bc5bbae0efc7e908d8cd8a38bddc5385ec3e0fa427a807c16c6529deb4",
+  "object_type": "review",
+  "prepublication_commit": "0ac5850582d593585e62b1febd38bfcae925786b",
+  "prepublication_tree": "a8c41e0c04430419de95ada31acbe5c3395be9dd",
+  "punches": [
+    {
+      "description": "G1 pass/improvement is a half-copy-rule result: below the v0.6 organ on 5/5 seeds (0.835 vs 0.931), not separated from reservoir (+0.15 on 1/5, loses seed 11), ~87% of gain over v0.7 is the read policy. No digital-baseline or best-organism claim.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P2-1",
+      "severity": "P2"
+    },
+    {
+      "description": "BEATS_EQUAL_STORAGE_G1 is against kv-equal-bytes only (k-NN recall, cannot generalise by construction; beats candidate on A, B, ladder). Reservoir is not equal-bytes (3.1 KB). Cite G1 vs KV only.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P2-2",
+      "severity": "P2"
+    },
+    {
+      "description": "R2 PASS is this draw at 6 cues: min A 0.799, seed 13 fails under exclusive read (0.646), dev 7/8, A12 3/5, A24 0/5. State as such; not a robust rung.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P2-3",
+      "severity": "P2"
+    },
+    {
+      "description": "V08_IMPROVES_RETENTION is immediate A-after-B interference, 4/5 (seed 13 misses by 0.0014), training-side. Costs: R5 0/5, revision 0.38 vs 0.53, B below v0.6 organ. Not retention over time.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P2-4",
+      "severity": "P2"
+    },
+    {
+      "description": "CE_G1 is relative only: no-replay is an untrained organ (G1 0.27 mean, below chance on 2/5 seeds); random-replay is cold-commit-gated to near no-replay; the sleep-free v0.6 organ gets G1 0.93.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P2-5",
+      "severity": "P2"
+    },
+    {
+      "description": "No G2 claim: GEN_G2 0/5, candidate 0.275 vs chance 0.25 and v0.6 organ 0.368. Unguarded GEN_G2_BEATS_DIGITAL 4/5 is an artifact of KV 0.015 and reservoir 0.000; not citable.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P2-6",
+      "severity": "P2"
+    },
+    {
+      "description": "learners_v08.py docstring says theta_new 0.60; registered value is 0.50. Unguarded GEN_G2_BEATS_DIGITAL: true is printed unlabelled in stdout/receipt; v06-organ row carries candidate: true.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P3-1",
+      "severity": "P3"
+    },
+    {
+      "description": "ARCHIVE_DISCONNECTED holds by construction (respond never reads archive; non-vacuous, 44-60 entries) but the archive still shapes behaviour via sleep into T.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P3-2",
+      "severity": "P3"
+    },
+    {
+      "description": "Attempt-1 candidate b1b80311 (exit 130, no results) sits on a side branch; only 10b91b27 is the candidate. PREREG prior 'A>=0.70 on 6/8' vs dev 7/8; 0.05 bars are ~1.2 eval SE (144 presentations).",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P3-3",
+      "severity": "P3"
+    },
+    {
+      "description": "Reviewer bandit read-swap covers seeds 11-14 only; KV/reservoir RNG seeds collide across some (role,suite) pairs, used by no token.",
+      "evidence_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+      "punch_id": "P3-4",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 9278,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd13f68e39a0398edbe81e930772303a/V08_TOY_REVIEW.md",
+    "sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "1bfe7b58913a6a3a673c33fdf2f994b2ceb3bb5b328e2db1e8d42f172ef47dfa",
+    "role": "software_reviewer",
+    "session_id": "20261008T045051Z-fresh-lm-core-software-referee-055d58d2"
+  },
+  "schema_version": 2,
+  "target_sha256": "10b91b27b411bd0f0dc86fde5c5a2464a63ecf68e06361d422d4f92959f9e3fa",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-dd13f68e39a0398edbe81e930772303a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "6d0b17070bb21b1067bc4e108111f6ab699ce88786f02ecf0a46a560836936ec"
+}
