@@ -230,3 +230,25 @@ n the presentations pooled into the prototype, and K the number of carved keys c
 **Formalization target.** The mean law and the Rayleigh other-cue law are elementary given canon R₀. Lean would need
 the von Mises characteristic function E e^{iε} = R₀(κ), which `ChannelCapacity`/`Bessel` already carry, plus a
 finite-sum ratio bound.
+
+## L2: cyclic LRU thrash, kernel-checked (`Foundation/Rung0_Substrate/CyclicLRUThrash.lean`)
+
+**Proven** (Mathlib only; axioms propext, Quot.sound, Classical.choice; no sorry):
+- `lru_every_access_misses` / `lru_zero_hits`: a strictly cyclic stream of n > R items through an LRU bank of R
+  registers misses on EVERY access.
+  - So a per-register success streak that advances only on hits never exceeds 1.
+  - So no register reaches a commit streak ≥ 2.
+- `admitRun_eq` / `admit_hit_iff`: the never-evict (admission) policy holds items 0, …, R − 1 once full. After that,
+  exactly R of every n accesses hit.
+
+**W1-sized instance** (#eval: 24 cues, 16 registers, 2,304 accesses): LRU gives 0 hits, admission 1,520.
+
+**What it explains.** The A24 mechanism class: a cyclic working set larger than the bank under LRU recycling.
+
+**What it does not cover:**
+- the shuffled-cycle presentation order, where the LRU hit rate is small but nonzero;
+- the reason the eviction guard's retained registers still commit rarely (D6: 5–8 of 16), which comes from addressing
+  noise (L1) and gate dynamics.
+
+**Status.** Dev file only. It is not yet imported in Foundation.lean or the registry. Admitting it as a node needs the
+import, `foundationctl render` and a formal Work (formal_check.py + manifest, as for NestedDepthProgress).
