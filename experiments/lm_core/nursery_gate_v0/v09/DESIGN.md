@@ -440,3 +440,44 @@ seed.
 - R4 (B ≥ 0.70 on every seed) is met under the organ read only at ×4 on dev.
 - R5 (revision) stays blocked by the reconsolidation gate.
 - D11b supplies the missing G1/G2 + controls at ×4, needed to choose the clamp.
+
+## D11b: clamp ×4, G1/G2 with controls (`probe_d11b_x4.py`) — ×4 LOSES G2
+
+| | G1 vote / organ | GEN_G1 | G2 vote / organ | GEN_G2 (vote / organ) |
+|---|---|---|---|---|
+| ×4 | 0.965 / 0.969 | 4/4 | 0.292 / 0.368 | 1/4 / 2/4 |
+| ×16 (D10/D11) | 0.988 / 0.993 | 4/4 | 0.497 / 0.599 | 3/4 / 4/4 |
+
+At ×4 the clamp is not yet stiff enough for the phase-addition rule. ×16 wins on G2 (the program's core claim), G1 and
+A24. ×4's only advantage was task B's organ read.
+
+## D12: smaller organ cap at W1's clamp, TRAINED (`probe_d12_smallcap.py`) — NO GAIN
+
+| | G1 | G2 | A12 | A24 | B organ |
+|---|---|---|---|---|---|
+| cap 0.0625 | 0.877 / 0.880 | 0.151 / 0.181 | 0.720 / 0.826 | 0.378 / 0.382 | 0.766 |
+| cap 0.125 | 0.887 / 0.891 | 0.234 / 0.250 | 0.707 / 0.817 | 0.407 / 0.405 | 0.753 |
+| cap 0.5 (v0.8) | ~0.88 | ~0.24 | 0.707 / 0.825 | 0.407 / 0.395 | — |
+
+The reciprocity tradeoff says only g/κ matters for READING a given organ (C4/C5: implanted, a small cap works at
+W1's clamp). It is not sufficient for LEARNING one. A trained small-cap organ stays at baseline, while a trained
+stiff-clamp organ (D10) jumps. Plausible reasons, not yet tested:
+- the EP/replay learning signal scales with organ drive, so a weak organ learns weakly against noise;
+- the stiff clamp also lowers sensory noise during learning (C5's noise edge moves left with κ).
+
+## Choice for v0.9
+
+**Candidate:** v0.8 two-system + cue clamp ×16 + ORGAN-ONLY read.
+
+On dev seeds, the organ read is at least as good as vote_fam except on A24. It is the cleaner design: registers
+protect and replay, they do not answer.
+
+**Expected on fresh seeds:**
+- R2 and GEN_G1 pass;
+- GEN_G2 likely passes;
+- R4 borderline (×16 task-B organ read has one dev seed at 0.67);
+- R5 and R6 fail.
+
+**The decisive registered claims:**
+- GEN_G2_BEATS_DIGITAL_GUARDED: G2 against equal-storage KV and the reservoir, which score about 0 on G2.
+- G2 above the plain v0.6 organ, which beat v0.8.
