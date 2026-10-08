@@ -404,3 +404,39 @@ dose; chain at ×16. This is the evidence needed before a v0.9 registration.
   - a smaller organ cap at the W1 clamp: an untested training probe.
 - **Capture law (B) checked numerically:** the closed form matches brute-force energy minimisation to 5 decimals at
   six (κ, g, ψ) settings.
+
+## D11: Gate evidence for the stiff-clamp two-system (`probe_d11_clamp_gate.py`)
+
+Four dev seeds. Cells are vote_fam / organ-only.
+
+**Bandit:**
+
+| Clamp | A after A (min) | B after B | B organ-only per seed | A after B | Revision (new-rule) |
+|---|---|---|---|---|---|
+| ×1 (D5) | 0.903 | 0.670 | — | 0.842 | — |
+| ×4 | 0.908 / 0.955 (0.85) | 0.773 / 0.863 | 0.86, 0.90, 0.81, 0.89 | 0.866 | 0.156 |
+| ×16 | 0.948 / 0.962 (0.86) | 0.748 / 0.764 | 0.76, 0.82, 0.67, 0.80 | 0.920 / 0.929 | 0.156 |
+| ×32 | 0.866 / 0.938 (0.81) | 0.648 / 0.731 | — | 0.911 / 0.950 | 0.385 |
+
+**G1/G2 controls at ×16** (native from D10). The GEN rule is held-out ≥ 0.40 AND ≥ max(frozen, shuffled) + 0.15, per
+seed.
+- G1 passes 4/4 under both reads: native 0.98–0.99, controls ≤ 0.34.
+- G2 passes 3/4 under vote_fam and **4/4 under the organ read**: organ 0.42–0.74, controls ≤ 0.32. This is the first
+  time G2 has cleared its controls in this program.
+
+**Ladder (A12 / A24):**
+
+| Clamp | A12 | A24 |
+|---|---|---|
+| ×4 | 0.709 / 0.807 | 0.571 / 0.524 |
+| ×16 | 0.712 / 0.813 | 0.567 / 0.528 |
+| ×32 | 0.694 / 0.831 | 0.503 / 0.477 |
+
+**Chain (R6), ×16.** Chained x → a is 0.04–0.44. It fails, with no chaining mechanism (as expected).
+
+**Reading:**
+- Clamp ×4 to ×16 is the useful range; ×32 overshoots.
+- The ORGAN read is at least as good as vote_fam everywhere except A24.
+- R4 (B ≥ 0.70 on every seed) is met under the organ read only at ×4 on dev.
+- R5 (revision) stays blocked by the reconsolidation gate.
+- D11b supplies the missing G1/G2 + controls at ×4, needed to choose the clamp.
