@@ -156,3 +156,36 @@ does not have. Pooling noisy pending entries is A6's regime, which needs 8–16 
 
 **Next: D7.** staleonly + cluster-balanced replay against none + cluster, on the ladder. Clusters of archived cues
 are balanced in place of register buckets, so each overflow cue gets its own share of replay.
+
+## D7: overflow consolidation (`probe_d6_churn.py`, ARMS=… +cluster, SUITES=ladder) — SMALL
+
+Ladder suite, 4 dev seeds. Paired deltas against D5 fixed16:
+
+| Arm | A12 | A24 | A24 recycles | A24 committed |
+|---|---|---|---|---|
+| fixed16 (D5) | 0.707 | 0.407 | about 1,000 | about 2 |
+| none + cluster replay | 0.694 (−0.01) | 0.449 (+0.04, 2/4) | about 1,040 | 1–4 |
+| staleonly (D6) | 0.732 | 0.422 | about 200 | 5–8 |
+| staleonly + cluster replay | **0.760** (+0.05, 3/4) | **0.461** (+0.05, 3/4) | about 200 | 3–5 |
+
+- Balancing sleep replay over cue clusters, instead of register buckets, helps A24 a little: +0.04, or +0.05 together
+  with the eviction guard.
+- A24 stays near 0.45, far below the 0.70 that a usable over-capacity organism would need.
+
+**Where the D series leaves v0.9 (D1–D7, 2026-10-07).**
+- No lever on the v0.8 architecture moves any W1 measure by more than about +0.08 on dev seeds. The levers tried:
+  - addressing (D1);
+  - consolidation selection (D4);
+  - capacity (D2, D5);
+  - churn (D6);
+  - replay balance (D7).
+- In the over-capacity regime the binding constraint is the SLOW SYSTEM's consolidation rate. The organ T learns
+  overflow cues through sleep replay, which is:
+  - capped at 128 archived entries;
+  - accepted only when slow accuracy does not drop;
+  - limited to s_replay = 288 steps per sleep.
+  
+  It reaches about 0.45 on 24 cues. G2 organ-only is about 0.37 (C-series).
+- The next step is an architectural question, not another lever: how fast and how much can the triadic organ learn
+  from replay? That needs an organ-capacity probe (organ-only learning curves vs replay budget, archive size and
+  acceptance rule) before any v0.9 design.
