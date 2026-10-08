@@ -189,3 +189,44 @@ Ladder suite, 4 dev seeds. Paired deltas against D5 fixed16:
 - The next step is an architectural question, not another lever: how fast and how much can the triadic organ learn
   from replay? That needs an organ-capacity probe (organ-only learning curves vs replay budget, archive size and
   acceptance rule) before any v0.9 design.
+
+## L1: the addressing floor is a property of the world's channel (`law_l1_separability.py`, `scipy_free_bessel.py`) — LAW HOLDS
+
+The literal match statistic of A2/A6 is derived in closed form from canon's Bessel ratio R₀(κ) = I₁/I₀
+(`ChannelCapacity.lean`), with no fitted parameters. Here d is the number of sensory sites, f the observed fraction,
+n the presentations pooled into the prototype, and K the number of carved keys competing.
+
+**The three laws:**
+- **Self:** S(n) = f R₀² / √(1/n + (1 − 1/n) f R₀²). It tends to √f·R₀ as n → ∞.
+- **Other (one cue):** Rayleigh with σ² = 1/(2d). Mean √(π/4d), p95 √(ln 20 / d).
+- **Best of K others:** P(max < x) = (1 − e^{−d x²})^K.
+
+**W1 (κ 4, d 16, f 11/16; R₀ 0.8635) vs measured:**
+
+| Quantity | Law | Measured |
+|---|---|---|
+| self mean, n = 1 / 4 / 16 / 32 | 0.513 / 0.644 / 0.696 / 0.706 | A6: 0.536 / 0.657 / 0.706 / 0.717 |
+| other mean / p95 | 0.222 / 0.433 | A6: 0.222–0.226 / 0.420–0.438 |
+| best of 11: mean / p95 | 0.426 / 0.579 | A2: 0.42 / 0.56–0.58 |
+| false-familiar at θ 0.5, K = 11 / 23 | 0.18 / 0.35 | A2: 0.15 / 0.29 |
+| self p05 (delta method) | 0.04–0.05 low at d 16 | accurate by d 64 |
+
+**Design law, checked by simulating the generative model:**
+- The other-cue floor scales as 1/√d (p95 0.433 / 0.306 / 0.216 at d = 16 / 32 / 64).
+- The self-match mean is nearly d-independent.
+- At d ≥ 32, ONE presentation separates cues (d = 32: self p05 0.375 > other p95 0.298). At d = 16 it does not.
+- K (register count) enters only logarithmically, through ln(K/α).
+
+**Reading:**
+- The single-presentation ambiguity behind false-novel carving, churn and the gate's revision cost (A2–A6, D6) is a
+  CHANNEL property of W1: κ, d, f. It is not an organism defect.
+- More registers cannot fix it (K enters as ln K).
+- A random expansion cannot fix it either (D1). Expansion adds dimensions but no independent noise samples, so the
+  effective d is unchanged.
+- Only more independent evidence can: more sites, or pooled presentations.
+- The organism's PHYSICAL keys are worse than this literal-statistic limit (A4: own mean 0.677, other-best p95 0.737),
+  so the coupling keys do not reach the channel limit. That gap is an organism property.
+
+**Formalization target.** The mean law and the Rayleigh other-cue law are elementary given canon R₀. Lean would need
+the von Mises characteristic function E e^{iε} = R₀(κ), which `ChannelCapacity`/`Bessel` already carry, plus a
+finite-sum ratio bound.
