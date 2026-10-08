@@ -356,3 +356,27 @@ deviation.
 
 Does the organism LEARN to use the capacity when it trains with a stiff clamp? Arms: v0.8 two-system ×16, v0.6
 organ ×1, v0.6 organ ×16; ladder, G1 and G2, with organ-only readouts.
+
+## D10: TRAINING with a stiff cue clamp (`probe_d10_clamp.py`) — v0.8 at clamp ×16 is a large step
+
+Four dev seeds. Each cell is mean normal-read / ORGAN-ONLY accuracy. The ×1 baselines for v0.8 come from D5/D8/D9
+(exact-regression harness).
+
+| Arm | G1 held-out | G2 held-out | A12 | A24 |
+|---|---|---|---|---|
+| v0.8 two-system ×1 (baseline) | ~0.88 | ~0.24 | 0.707 / 0.825 | 0.407 / 0.395 |
+| **v0.8 two-system ×16** | **0.988 / 0.993** | **0.497 / 0.599** | 0.712 / **0.814** | **0.567** / 0.528 |
+| v0.6 organ ×1 | 0.926 | 0.417 | 0.627 | 0.374 |
+| v0.6 organ ×16 | 0.292 (collapse) | 0.125 | 0.271 | 0.250 |
+
+**v0.8 at ×16:**
+- G1 is near-perfect.
+- G2 doubles.
+- A24 rises by 0.16.
+- The organ-only read is best on G2 and A12, and the vote_fam read is best on A24.
+
+**The online single-system v0.6 learner COLLAPSES at ×16.** The stiff clamp works when the organ is trained by
+register-quenched sleep replay (v0.8), not by v0.6's online writes. Not yet diagnosed.
+
+**Next: D11.** Bandit (R2/R4/R5/retention) dose at ×4/×16/×32; frozen and shuffled controls at ×16 for G1/G2; ladder
+dose; chain at ×16. This is the evidence needed before a v0.9 registration.
