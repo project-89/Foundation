@@ -252,3 +252,52 @@ finite-sum ratio bound.
 
 **Status.** Dev file only. It is not yet imported in Foundation.lean or the registry. Admitting it as a node needs the
 import, `foundationctl render` and a formal Work (formal_check.py + manifest, as for NestedDepthProgress).
+
+## D8: is the W1 organism settle-limited? (`probe_d8_settle.py`) — NO
+
+**Harness bug, found and corrected.** The first run patched the module constant STEPS, but every response path settles
+for `org.phys.query_steps`, so "4×" was really 1×: identical numbers on all 48 evaluations.
+- The bugged log is kept as `probe_d8_settle_BUGGED_noopPatch.{log,json}`.
+- The fix swaps `org.phys` for a copy with 4× `query_steps` during evaluation only. A spy confirmed langevin receives
+  3,200 steps.
+
+**Result** (4 dev seeds; training unchanged; each evaluation at 1× and 4×):
+
+| Suite | 4× settle vs 1× |
+|---|---|
+| G2 held-out | WORSE on 4/4 seeds (e.g. 0.31 → 0.19, 0.17 → 0.13) |
+| G1 held-out | unchanged |
+| bandit A | mixed (+0.10, +0.12, −0.01, −0.03) |
+
+Meter dev K's finding (v0.3 EP is settle-limited) does NOT transfer to the W1 organism. Longer settles are not a lever.
+
+## D9: organ capacity (`probe_d9_organ.py`) — THE ORGAN IS BETTER THAN THE READ, AND ITS CAPACITY BINDS AT 24 CUES
+
+Ladder suite, 4 dev seeds. Organ-only means registers quenched, scored on fresh evaluation presentations.
+
+| Arm | A12 | organ-only 12 | A24 | organ-only 24 | Δorgan24 vs base |
+|---|---|---|---|---|---|
+| base (v0.8) | 0.707 | **0.825** (> A12 on 4/4) | 0.407 | 0.395 | — |
+| replay ×4 | 0.747 | 0.819 | 0.346 | 0.340 | −0.054 (0/4) |
+| archive ×4 | 0.703 | 0.832 | 0.423 | **0.454** | +0.059 (3/4) |
+| accept every sleep | 0.714 | 0.762 | 0.388 | 0.379 | −0.015 (0/4) |
+| all (+ cluster replay + staleonly) | 0.756 | 0.785 | 0.436 | 0.408 | +0.014 |
+
+1. **On 12 cues the organ ALONE beats the two-system vote_fam read (0.825 vs 0.707, 4/4).** The read policy discards
+   about 0.12 of what the organ already knows. With the registered v0.8 result (the sleep-free v0.6 organ beats v0.8
+   on G1, G2, B and A24), this is the clearest evidence so far that the registers act as a READ LIABILITY, not an
+   asset. Their only registered benefit is immediate A-after-B interference protection.
+2. **On 24 cues the organ is the ceiling:** organ ≈ system ≈ 0.40.
+   - More archive helps a little.
+   - More replay HURTS, plausibly interference inside T from overtraining recent clusters.
+   - Acceptance is not binding: base sleeps are almost all accepted anyway.
+   - No knob gets past about 0.45, close to the registered v0.6 organ's A24 of 0.473. So about 0.45 at 24 cues looks
+     like the triadic organ's own capacity under W1, whatever trains it (online or by replay).
+
+**Design consequence for v0.9 — invert the roles:**
+- The ORGAN is the primary answerer.
+- Registers protect the organ from interference by replaying their contents into it (CLS proper). They do not answer.
+- Any register read must be gated to cases where the organ is not confident.
+
+**The open scientific question is the organ's capacity law:** how T capacity scales with body size, t_cap and code
+geometry. It is a theory target in the L1 style.
