@@ -1,0 +1,26 @@
+kappa 4.0: R1 = I1/I0 = 0.8635, R2 = I2/I0 = 0.5682
+
+(a) law vs measured A6 (d=16, f=0.6875); other-cue law: mean 0.222, p95 0.433
+  n | self mean law     A6 | self p05 law     A6 | other mean A6 other p95 A6
+  1 |         0.513  0.536 |        0.318  0.374 |         0.223        0.425
+  2 |         0.589  0.606 |        0.425  0.462 |         0.226        0.428
+  4 |         0.644  0.657 |        0.495  0.536 |         0.222        0.426
+  8 |         0.677  0.689 |        0.538  0.580 |         0.222        0.420
+ 16 |         0.696  0.706 |        0.562  0.607 |         0.225        0.428
+ 32 |         0.706  0.717 |        0.574  0.628 |         0.223        0.426
+
+(b) scaling with the number of independent sites d (simulation of the generative model vs law)
+  d   n | self mean sim/law | self p05 sim/law | other p95 sim/law | separates (p05>p95)
+ 16   1 | 0.534/0.513       | 0.373/0.320      | 0.428/0.433       | sim False law False
+ 16   2 | 0.607/0.589       | 0.461/0.422      | 0.426/0.433       | sim True  law False
+ 16   4 | 0.657/0.644       | 0.530/0.493      | 0.436/0.433       | sim True  law True 
+ 32   1 | 0.500/0.489       | 0.375/0.350      | 0.298/0.306       | sim True  law True 
+ 32   2 | 0.577/0.567       | 0.472/0.444      | 0.301/0.306       | sim True  law True 
+ 32   4 | 0.629/0.623       | 0.535/0.515      | 0.304/0.306       | sim True  law True 
+ 64   1 | 0.505/0.501       | 0.417/0.407      | 0.213/0.216       | sim True  law True 
+ 64   2 | 0.583/0.578       | 0.511/0.493      | 0.210/0.216       | sim True  law True 
+ 64   4 | 0.638/0.633       | 0.574/0.556      | 0.220/0.216       | sim True  law True 
+
+(c) best-of-K other-cue match (novel cue vs K carved keys): Rayleigh max law vs A2 (clean keys, one noisy masked presentation)
+K=11: law best-other mean 0.426 p95 0.579 | false-familiar at theta 0.5: law 0.184, A2 measured 0.15 | A2 p95 0.56-0.58 (A2 mean 0.42)
+K=23: law best-other mean 0.477 p95 0.618 | false-familiar at theta 0.5: law 0.346, A2 measured 0.29 | A2 p95 - (A2 mean 0.42)

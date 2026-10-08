@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "experiment_type": "toy",
+  "display_id": "NURSERY_V09_CLAMP_ORGAN_READ",
+  "question_key": "nursery-v09-stiff-clamp-organ-read-registered",
+  "question": "Pre-registered in experiments/lm_core/nursery_gate_v0/v09/PREREG_V09.md. On fresh seeds 21-25 in world W1 (all suites), does the v0.9 candidate -- the v0.8 learner in a body whose EAR cue clamp is 16x W1's (reciprocity tradeoff: the organ's back-action on its sensory input), answering with the organ-only read -- pass the Gate rungs (R2, R4, R5, R6 all seeds; GEN_G1, GEN_G2 >= 4/5) and the candidate tokens (>= 4/5 seeds): PRIMARY GEN_G2_BEATS_DIGITAL_GUARDED (G2 >= 0.40 and >= max(KV, reservoir) + 0.15), V09_BEATS_V06_G2 (+0.10 over the plain v0.6 organ), V09_IMPROVES_G2 (+0.15 over v0.8), V09_IMPROVES_A24 (+0.10 over v0.8), CONSOLIDATION_EFFICACY_G1/G2 (relative only), BEATS_EQUAL_STORAGE_G1/G2 (vs KV), ARCHIVE_DISCONNECTED? Stated prior: R2, GEN_G1 pass; G2 tokens about 0.55; R4 about 0.25; R5, R6 fail. The clamp and read were selected on dev seeds 101-104 (disclosed).",
+  "claim": {
+    "claim_id": "nursery-organism-v09",
+    "max_rung": 0,
+    "statement": "Rung 0 development evidence only: Gate-rung and token outcomes of the v0.9 organism (v0.8 learner, cue clamp x16, organ-only read) on fresh seeds 21-25 in W1, bounded to this organism, W1's Fourier codes and these splits; no capability, growth, general substrate-advantage, retention-over-time or physical-law claim; consolidation efficacy is relative to the organism's own replay controls only; the clamp is a disclosed body change selected on dev seeds."
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0012",
+      "hypothesis_definition_sha256": "fb5377e12784b4d2e0c010f662834c793570c00a9b8d783214351e24ae22653f",
+      "relation": "test",
+      "role": "primary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0009",
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "relation": "test",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0010",
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "relation": "test",
+      "role": "secondary"
+    }
+  ],
+  "command": {
+    "command_id": "RUN_NURSERY_V09_CLAMP_ORGAN_READ",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_gate_v0/v09/run_v09.py",
+      "--out",
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v09_registered"
+    ]
+  },
+  "read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "write_paths": [
+    "experiments/lm_core/nursery_gate_v0/v09/artifacts/v09_registered"
+  ],
+  "dependencies": [],
+  "protocol_evidence_id": null,
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  }
+}
