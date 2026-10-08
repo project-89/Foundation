@@ -117,3 +117,42 @@ does not have. Pooling noisy pending entries is A6's regime, which needs 8–16 
 - **Next lever:** reduce false-novel carving, i.e. register churn. For example:
   - carve only after a novel cue fails twice;
   - or let the organ answer novel cues until its own confidence fails.
+
+## D6: churn levers (`learners_churn.ChurnV09`, `probe_d6_churn.py`, `analyze_d6.py`) — SMALL, MIXED; churn is a symptom
+
+**Setup:**
+- 4 dev seeds, ladder and bandit suites, vote_fam evaluation.
+- Baseline: D5 fixed16. Regression job (none/bandit/101) reproduces it EXACTLY.
+- Every lever acts only on the novel branch of the address decision. When it declines to carve, the presentation
+  takes the existing no-register path: the organ answers, and the presentation is archived as reg −1 when rewarded.
+
+**The three levers:**
+- **staleonly:** recycle only uncommitted registers idle ≥ 48 episodes.
+- **strike2:** carve only when a novel-read presentation matches (raw cue cosine ≥ 0.475, set from W1 noise
+  statistics before any organism run) an earlier FAILED novel-read presentation.
+- **organfirst:** the organ answers novel-read cues while it is confident (≥ τ_conf), unless they match a pending
+  failure.
+
+| Arm (4 seeds) | A12 | A24 | A after A | B after B | A after B | A24 recycles |
+|---|---|---|---|---|---|---|
+| fixed16 | 0.707 | 0.407 | 0.903 | 0.670 | 0.842 | about 1,000 |
+| organfirst | **0.788** (+0.08, 3/4) | 0.459 (+0.05, 3/4) | 0.891 | 0.644 | 0.861 | about 800 |
+| staleonly | 0.732 (+0.03) | 0.422 (+0.02) | 0.903 | **0.724** (+0.05, 3/4) | 0.819 | about 200 |
+| strike2 | 0.752 (+0.05) | 0.395 (−0.01) | 0.877 | 0.622 | 0.859 | about 330 |
+
+1. **No lever is a clear win.** Every effect is ≤ +0.08 and mixed across suites; with 4 seeds this is within seed
+   noise. None moves a Gate rung: R4 still fails on the weak seeds (staleonly B by seed: 0.84, 0.81, 0.57, 0.68).
+2. **CHURN IS A SYMPTOM, not the A24 bottleneck.**
+   - staleonly cuts A24 recycling about 5× (about 1,000 → about 200).
+   - strike2's pending matches are 70–75% true at A24 and about 90% true at A12/bandit.
+   - Yet A24 moves by only +0.015 / −0.01.
+   - With eviction blocked, only 5–8 of the 16 registers commit at A24.
+   - The 8 overflow cues (600–780 refused evictions) learn only through the organ. Their archive entries
+     (reg −1, about 70) fall into ONE register-balanced replay bucket, so each overflow cue receives about
+     1/(17 × 8) of sleep replay.
+3. **Revised diagnosis.** In the over-capacity regime the slow system has to absorb the overflow. With register-balanced
+   replay it cannot, because overflow cues are starved of replay. Reducing churn without fixing consolidation of the
+   overflow buys nothing.
+
+**Next: D7.** staleonly + cluster-balanced replay against none + cluster, on the ladder. Clusters of archived cues
+are balanced in place of register buckets, so each overflow cue gets its own share of replay.
