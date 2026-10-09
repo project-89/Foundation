@@ -231,3 +231,46 @@ nudge loss the decoder's phase-invariant loss.
 **Prediction:**
 - amp16's consolidation unblocks;
 - part of the clamp's value is frame-pinning.
+
+## Step 4 result: frame-aligned nudge — mechanism partly confirmed, OUTCOME refuted (`derive_frame_nudge.py`)
+
+G2, 48 per cue, seeds 101–103; absolute-phase vs frame-aligned EP nudge:
+
+| Body | G2 organ (abs → frame) | Train organ | Sleeps accepted | \|T\| max |
+|---|---|---|---|---|
+| ×1 | 0.257 → 0.255 | 0.81 → 0.81 | 2.3 → 2.7 / 3 | 0.11 → 0.11 |
+| ×16 | **0.627 → 0.433** | 0.92 → 0.86 | 3 → 3 | 0.15 → 0.13 |
+| amp16 | 0.134 → 0.137 | 0.42 → 0.34 | **0 → 1.7** / 3 | **0 → 0.05** |
+
+- **amp16's consolidation unblocks**, as the objective-mismatch account predicted: sleeps are accepted and T > 0. But
+  accuracy does not improve.
+- **In the stiff body, the frame-aligned nudge HURTS G2 by 0.19.**
+
+**Reading.** G2 is PHASE ADDITION (θ_out = θ_j + θ_k + arg T_ijk). Its answer is defined only relative to an ABSOLUTE
+input frame. Rotating the nudge into the output's own frame discards the absolute phase the organ must learn (arg T).
+So the clamp has at least two roles:
+- (a) protection against capture (back-action);
+- (b) the REFERENCE FRAME for phase-additive computation.
+
+`organism_w1.py`'s docstring already relies on (b): "the EAR clamp on P fixes the frame whenever the organ is driven".
+
+## Where the derivation stands (four principled hypotheses, all tested)
+
+| Hypothesis | Outcome | What it taught |
+|---|---|---|
+| Corruption-matching | REFUTED | back-action is systematic capture, not noise |
+| Capture-fraction collapse | REFUTED | three regimes |
+| Finite-nudge EP bias | REFUTED | EP follows its objective |
+| Objective mismatch | mechanism yes, outcome no | the clamp is also the frame |
+
+Each refutation narrowed the model. Hopping between empirical hypotheses is now yielding less than theory would.
+
+**Next (theory first).** An exactly solvable toy organ:
+- 2 sensory oscillators, each clamped (stiffness κ, amplitude a) to cue phases;
+- 1 output coupled by a triad T;
+- thermal noise T.
+
+Derive, in closed form like the capture law, the stationary output-phase distribution and therefore the
+phase-addition accuracy as a function of (κ, a, |T|, temperature). This gives a parameter-free prediction of the
+clamp/amplitude optimum and of the frame role, to test against the six-body data (×1 … ×32, phase16, amp16). Canon
+hooks: R₀ (thermal phase concentration), the capture law, FiniteTempEP (the learning objective).
