@@ -481,3 +481,138 @@ protect and replay, they do not answer.
 **The decisive registered claims:**
 - GEN_G2_BEATS_DIGITAL_GUARDED: G2 against equal-storage KV and the reservoir, which score about 0 on G2.
 - G2 above the plain v0.6 organ, which beat v0.8.
+
+## Correction from the v0.9 Review (Work lmw2-c244997f, Review 0e900cf2): the back-action reading is CONFOUNDED
+
+**The confound.** The referee measured that the stiff clamp also raises the observed sensory sites' AMPLITUDE (mean
+2.07 → 4.67), so the organ's drive on observed pairs grows about 5×. This affects the dev evidence for the reciprocity
+mechanism in two places:
+- **C4/C5.** A stiffer clamp both (a) reduces back-action phase deviation, the theorem's mechanism, and (b) raises
+  feature amplitude, i.e. organ signal against noise. C5's back-action EDGE scaling with κ fits (a) but does not
+  exclude (b).
+- **D12.** That training with a smaller cap did not help, while a stiffer clamp did, is ALSO what (b) predicts.
+
+**What the registered run isolates:**
+- The READ effect: +0.133 on G2, 5/5 seeds, identical training. This is clean.
+- The body effect (+0.118, 3/5) is confounded. The run has no clamp ×1 + organ-read cell.
+
+**Needed before citing "reciprocity" as the mechanism.** A PHASE-ONLY clamp: pin the sensory phases at stiffness κ
+while holding their amplitude fixed at W1's level. Or the converse: raise amplitude without raising phase stiffness.
+**The theorem (`ReciprocalBackAction.lean`) is unaffected as mathematics.** Its EMPIRICAL attribution in the organism
+is open.
+
+**Other Review corrections to this log:**
+- The R5 failure is structural to the organ-only read: the same net revises under vote_fam (0.62). It is not "the gate
+  blocks it".
+- Retention is not improved over v0.8's own registration (0.853 vs 0.858).
+
+## C6: phase stiffness vs amplitude (`body_modes.py`, `law_c6_phase_vs_amp.py`)
+
+**Body modes.** W1's clamp plus 15× extra force of one kind, set per organism:
+- "phase": tangential force, applied as an EXACT rotation;
+- "amp": radial force.
+
+Their sum is exactly clamp ×16. Organisms without a mode run the original langevin (regression exact).
+
+**Untrained bodies** — a clean 2×2:
+
+| Body | \|w_P\| observed | Phase deviation (rad) |
+|---|---|---|
+| ×1 | 2.08 | 0.074 |
+| full ×16 | 4.67 | 0.010 |
+| phase ×16 | 2.08 | 0.015 |
+| amp ×16 | 4.67 | 0.078 |
+
+**First C6 run: method bug, corrected.** The phase force was added as an Euler tangential force, which inflates
+amplitude at order (dt F)². Fixed with the exact rotation.
+
+**The more important finding from that run.** With an IMPLANTED organ (the C2/C4/C5 protocol, cap 0.5), sensory
+amplitude sits at the dynamics' ceiling (amp_max 6.0) in EVERY body, ×1 included (5.97 vs 5.98). The implant
+experiments C4, C5 and C6 were therefore amplitude-matched by saturation:
+- their clamp gain (24 cues: 0.49 → 0.91, phase deviation 1.12 → 0.55) is a PHASE / back-action effect, not an
+  amplitude effect;
+- in C6 at matched (saturated) amplitude, the phase-stiffness body recovers 0.83 of full ×16's 0.91 (×1: 0.49).
+
+The Review's amplitude confound (2.07 → 4.67) applies where the organ is weak or untrained: TRAINING (D10 and the
+registered v0.9). D13 tests that directly.
+
+## D13: phase stiffness vs amplitude in TRAINING (`probe_d13_phase_amp.py`) — PHASE IS CAUSAL; AMPLITUDE HELPS ONLY WITH IT
+
+v0.8 learner trained in the C6 bodies. Four dev seeds; cells are vote / organ-only.
+
+| Body | G1 | G2 | A12 | A24 |
+|---|---|---|---|---|
+| ×1 (D5/D8/D9) | ~0.88 / — | ~0.24 / — | 0.707 / 0.825 | 0.407 / 0.395 |
+| **phase ×16** (\|w_P\| 2.08, deviation 0.015) | 0.934 / 0.938 | 0.349 / **0.413** | 0.823 / **0.872** | 0.519 / 0.490 |
+| **amp ×16** (\|w_P\| 4.67, deviation 0.078) | **0.439 / 0.415** | **0.127 / 0.139** | 0.619 / 0.542 | 0.268 / 0.269 |
+| full ×16 (D10) | 0.988 / 0.993 | 0.497 / 0.599 | 0.712 / 0.813 | 0.567 / 0.528 |
+
+1. **Phase stiffness ALONE helps everywhere**, at W1's amplitude:
+   - G2 +0.17;
+   - G1 +0.06;
+   - A12 +0.05, the best A12 of any body;
+   - A24 +0.10.
+
+   The back-action / phase-fidelity mechanism is CAUSAL in training too (dev). This resolves the Review's P2-5 confound
+   in the mechanism's favour, pending registration.
+2. **Amplitude ALONE is HARMFUL everywhere** (G1 0.88 → 0.42, G2 0.24 → 0.14). This is what reciprocity predicts.
+   - Back-action torque on a sensory unit scales with the amplitudes in the triad.
+   - Raising amplitude without raising phase stiffness raises corruption faster than signal.
+3. **Together they are best** on G1, G2 and A24: amplitude adds signal only once the phases are held. This is an
+   INTERACTION, not two additive effects. The signal-strength reading of the confound is refuted. The simple theorem
+   (C) does not include amplitude; a two-parameter certificate in (amplitude a, tangential stiffness κ) is the natural
+   Lean extension:
+   - signal ∝ a²;
+   - torque bound ∝ a;
+   - so the fidelity penalty grows with (a/κ)²;
+   - so raising a at fixed κ eventually HURTS, and raising κ raises the optimal a.
+
+**For v0.9.1.** Full ×16 remains the best body for G2. The open G2-robustness lever is the (phase stiffness, amplitude)
+pair beyond ×16. D11's full ×32 overshot on bandit and A24, but phase-only stiffening beyond ×16 at ×16 amplitude is
+untested.
+
+## Guard check (DERIVATION_MAP step 1): implants were OFF-REGIME; training results are clean
+
+Trained G2 organisms (v0.8 learner, 48 per cue, dev seed 101), organ-only settle on held-out cues:
+
+| Clamp | \|T\| max / mean | \|w_P\| observed mean (max) | \|w_L\| mean (max) | Units at the amp_max guard |
+|---|---|---|---|---|
+| ×1 | 0.087 / 0.0053 | 2.21 (2.47) | 1.39 (1.84) | 0 |
+| ×16 | 0.159 / 0.0065 | 4.77 (4.94) | 2.01 (2.44) | 0 |
+
+**Training runs are clean.** Trained organisms never reach amp_max = 6, which `organism.py` documents as a numerical
+guard that never binds. So D10, D11, D13 and the registered v0.9 ran within the physics.
+
+**The IMPLANT experiments (C2–C6) were off-regime:**
+- they set the largest \|T\| to the cap (0.5), 3–6× what trained organs reach;
+- they drove the sensory amplitude INTO the guard (5.97).
+
+**Corrections:**
+- **C5's "W1 was over-coupled (t_cap 0.5 is 2× past the back-action edge)" is WRONG for trained organisms.** The cap
+  never binds in training. This also explains D12's null result.
+- **C6's "amplitude-matched by saturation" was matching at an artificial clip.**
+- **The reciprocity mechanism's support now rests on the TRAINING evidence:** D10, plus D13 (phase stiffness alone
+  helps, amplitude alone hurts). Read the implant results only as qualitative.
+
+## D14: gated organ read at full budget (`probe_d14_gated_read.py`) — v0.9.1 candidate
+
+The v0.9 candidate (clamp ×16, v0.8 learner, 96 per cue), with every evaluation scored on the same trained state two
+ways:
+- v0.9's leaky organ read (hidden quenched by −4);
+- the GATED read (every coupling touching the hidden layer disconnected for the read; T6).
+
+Four dev seeds:
+
+| Suite | Organ (leaky) | GATED |
+|---|---|---|
+| G2 held-out | 0.599 (0.736, 0.424, 0.604, 0.632) | **0.679** (0.785, 0.514, 0.694, 0.722) |
+| G1 held-out | 0.993 | 0.996 |
+| ladder A12 / A24 | 0.814 / 0.528 | 0.780 / 0.533 |
+| bandit A / B / A after B | 0.962 / 0.764 / 0.929 | 0.952 / 0.733 / 0.903 |
+
+- **G2 gains +0.08 on 4/4 seeds.** The weakest seed clears the 0.40 floor by +0.11.
+- **Memory tasks lose 0.01–0.03.** The leak carried a little lookup memory, which helps memorized tasks and hurts
+  generalization.
+- **The gate has no parameter and was derived from T6, not tuned here.** Dev seeds only confirm it.
+
+**v0.9.1 candidate:** v0.9 plus the gated organ read.

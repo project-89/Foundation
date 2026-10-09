@@ -29,6 +29,9 @@ THE RECIPROCITY TRADEOFF
   which accuracy falls halfway to chance) scales exactly with κ (0.25 / 1 / 4 at clamp ×1 / ×4 / ×16), as (C)
   predicts; the ARGMAX does not move (cap 0.0625 throughout) because a second, NOISE-limited edge — thermal noise is
   not modeled here — also improves with κ. (C)'s `g*` is the optimum of the noiseless certificate, not of the device.
+  CONFOUND (v0.9 Review 0e900cf2): in the W1 organism the stiff clamp also raises sensory AMPLITUDE (2.07 -> 4.67),
+  i.e. organ signal against noise, so the device evidence does not isolate back-action from signal strength; a
+  phase-only clamp test is needed before the organism results are cited as confirming this mechanism.
 
 SCOPE (do not round up). Single-site stationary balance with a supplied torque bound `B` (for the organ,
 `B ≤ Σ |T_{i,jk}| |w_i| |w_k|`); no dynamics, noise, amplitude, or multi-site self-consistency is modeled, and the

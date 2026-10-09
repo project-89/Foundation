@@ -1,0 +1,1794 @@
+[
+ {
+  "seed": 103,
+  "body": "x1",
+  "variant": "heb",
+  "secs": 47.9,
+  "out": {
+   "train_pre": 0.2375,
+   "test_pre": 0.25,
+   "train_after": 0.8458333333333333,
+   "test_after": 0.5416666666666666,
+   "train_success": 0.378125,
+   "test_per_cue": {
+    "1": 0.75,
+    "2": 0.2916666666666667,
+    "4": 0.375,
+    "8": 0.5,
+    "10": 0.5833333333333334,
+    "13": 0.75
+   },
+   "T_absmean": 0.002955639010770539
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.2375,
+    "gated": 0.2375,
+    "gated_silenced": 0.2375,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.8458333333333333,
+    "gated": 0.8458333333333333,
+    "gated_silenced": 0.8125,
+    "T_frac_nonzero": 0.03958333333333333
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.5416666666666666,
+    "gated": 0.8472222222222222,
+    "gated_silenced": 0.8541666666666666,
+    "T_frac_nonzero": 0.03958333333333333
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 8,
+    "mask": 64,
+    "accepted": true,
+    "before": 0.743,
+    "after": 1.0,
+    "arch": 35,
+    "regs_in_arch": 11
+   },
+   {
+    "buckets": 9,
+    "mask": 76,
+    "accepted": true,
+    "before": 0.938,
+    "after": 0.979,
+    "arch": 48,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 9,
+    "mask": 52,
+    "accepted": false,
+    "before": 0.982,
+    "after": 0.893,
+    "arch": 56,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 9,
+    "mask": 68,
+    "accepted": false,
+    "before": 0.984,
+    "after": 0.938,
+    "arch": 64,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 9,
+    "mask": 60,
+    "accepted": false,
+    "before": 0.973,
+    "after": 0.904,
+    "arch": 73,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 9,
+    "mask": 76,
+    "accepted": false,
+    "before": 0.963,
+    "after": 0.901,
+    "arch": 81,
+    "regs_in_arch": 12
+   }
+  ]
+ },
+ {
+  "seed": 103,
+  "body": "x16",
+  "variant": "heb",
+  "secs": 47.9,
+  "out": {
+   "train_pre": 0.2375,
+   "test_pre": 0.25,
+   "train_after": 0.9375,
+   "test_after": 0.875,
+   "train_success": 0.5010416666666667,
+   "test_per_cue": {
+    "1": 0.9166666666666666,
+    "2": 0.7916666666666666,
+    "4": 0.7916666666666666,
+    "8": 1.0,
+    "10": 0.7916666666666666,
+    "13": 0.9583333333333334
+   },
+   "T_absmean": 0.0030263859334588657
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.2375,
+    "gated": 0.2375,
+    "gated_silenced": 0.2375,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.9375,
+    "gated": 0.925,
+    "gated_silenced": 0.9375,
+    "T_frac_nonzero": 0.04375
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.875,
+    "gated": 0.9513888888888888,
+    "gated_silenced": 0.9513888888888888,
+    "T_frac_nonzero": 0.04375
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 44,
+    "accepted": true,
+    "before": 0.867,
+    "after": 0.956,
+    "arch": 45,
+    "regs_in_arch": 11
+   },
+   {
+    "buckets": 9,
+    "mask": 72,
+    "accepted": true,
+    "before": 0.95,
+    "after": 0.983,
+    "arch": 60,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 88,
+    "accepted": true,
+    "before": 0.984,
+    "after": 0.984,
+    "arch": 63,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 72,
+    "accepted": true,
+    "before": 0.957,
+    "after": 0.986,
+    "arch": 69,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 72,
+    "accepted": true,
+    "before": 0.946,
+    "after": 0.959,
+    "arch": 74,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 84,
+    "accepted": true,
+    "before": 0.965,
+    "after": 0.965,
+    "arch": 85,
+    "regs_in_arch": 15
+   }
+  ]
+ },
+ {
+  "seed": 102,
+  "body": "x16",
+  "variant": "heb",
+  "secs": 48.1,
+  "out": {
+   "train_pre": 0.24583333333333332,
+   "test_pre": 0.22916666666666666,
+   "train_after": 0.9208333333333333,
+   "test_after": 0.8402777777777778,
+   "train_success": 0.3958333333333333,
+   "test_per_cue": {
+    "2": 0.875,
+    "3": 0.6666666666666666,
+    "4": 0.8333333333333334,
+    "10": 0.9583333333333334,
+    "12": 0.7916666666666666,
+    "15": 0.9166666666666666
+   },
+   "T_absmean": 0.0036640770562048164
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.24583333333333332,
+    "gated": 0.24583333333333332,
+    "gated_silenced": 0.24583333333333332,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.22916666666666666,
+    "gated": 0.22916666666666666,
+    "gated_silenced": 0.22916666666666666,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.9208333333333333,
+    "gated": 0.9083333333333333,
+    "gated_silenced": 0.9333333333333333,
+    "T_frac_nonzero": 0.052083333333333336
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.8402777777777778,
+    "gated": 0.8819444444444444,
+    "gated_silenced": 0.9166666666666666,
+    "T_frac_nonzero": 0.052083333333333336
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 52,
+    "accepted": true,
+    "before": 0.714,
+    "after": 0.971,
+    "arch": 35,
+    "regs_in_arch": 11
+   },
+   {
+    "buckets": 11,
+    "mask": 28,
+    "accepted": false,
+    "before": 0.902,
+    "after": 0.882,
+    "arch": 51,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 76,
+    "accepted": false,
+    "before": 0.93,
+    "after": 0.86,
+    "arch": 57,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 10,
+    "mask": 100,
+    "accepted": true,
+    "before": 0.914,
+    "after": 0.914,
+    "arch": 58,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 10,
+    "mask": 92,
+    "accepted": false,
+    "before": 0.93,
+    "after": 0.915,
+    "arch": 71,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 11,
+    "mask": 80,
+    "accepted": false,
+    "before": 0.875,
+    "after": 0.861,
+    "arch": 72,
+    "regs_in_arch": 14
+   }
+  ]
+ },
+ {
+  "seed": 104,
+  "body": "x16",
+  "variant": "heb",
+  "secs": 48.5,
+  "out": {
+   "train_pre": 0.25,
+   "test_pre": 0.24305555555555555,
+   "train_after": 0.7958333333333333,
+   "test_after": 0.4930555555555556,
+   "train_success": 0.5104166666666666,
+   "test_per_cue": {
+    "0": 0.4166666666666667,
+    "1": 0.2916666666666667,
+    "6": 0.5,
+    "8": 0.6666666666666666,
+    "10": 0.4583333333333333,
+    "15": 0.625
+   },
+   "T_absmean": 0.0026042347479263957
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.24305555555555555,
+    "gated": 0.24305555555555555,
+    "gated_silenced": 0.24305555555555555,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.7958333333333333,
+    "gated": 0.7,
+    "gated_silenced": 0.6166666666666667,
+    "T_frac_nonzero": 0.03333333333333333
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.4930555555555556,
+    "gated": 0.7708333333333334,
+    "gated_silenced": 0.7152777777777778,
+    "T_frac_nonzero": 0.03333333333333333
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 8,
+    "mask": 28,
+    "accepted": true,
+    "before": 0.609,
+    "after": 0.804,
+    "arch": 46,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 9,
+    "mask": 36,
+    "accepted": true,
+    "before": 0.763,
+    "after": 0.847,
+    "arch": 59,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 9,
+    "mask": 36,
+    "accepted": true,
+    "before": 0.881,
+    "after": 0.91,
+    "arch": 67,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 52,
+    "accepted": true,
+    "before": 0.923,
+    "after": 0.949,
+    "arch": 78,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 64,
+    "accepted": true,
+    "before": 0.909,
+    "after": 0.922,
+    "arch": 77,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 64,
+    "accepted": true,
+    "before": 0.963,
+    "after": 0.963,
+    "arch": 80,
+    "regs_in_arch": 15
+   }
+  ]
+ },
+ {
+  "seed": 101,
+  "body": "x1",
+  "variant": "heb",
+  "secs": 49.5,
+  "out": {
+   "train_pre": 0.2791666666666667,
+   "test_pre": 0.25,
+   "train_after": 0.6583333333333333,
+   "test_after": 0.3888888888888889,
+   "train_success": 0.37083333333333335,
+   "test_per_cue": {
+    "0": 0.4583333333333333,
+    "2": 0.375,
+    "4": 0.16666666666666666,
+    "6": 0.25,
+    "13": 0.16666666666666666,
+    "15": 0.9166666666666666
+   },
+   "T_absmean": 0.002613632722707329
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.2791666666666667,
+    "gated": 0.2791666666666667,
+    "gated_silenced": 0.2791666666666667,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.6583333333333333,
+    "gated": 0.675,
+    "gated_silenced": 0.65,
+    "T_frac_nonzero": 0.041666666666666664
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.3888888888888889,
+    "gated": 0.5694444444444444,
+    "gated_silenced": 0.5,
+    "T_frac_nonzero": 0.041666666666666664
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 80,
+    "accepted": true,
+    "before": 0.548,
+    "after": 0.903,
+    "arch": 31,
+    "regs_in_arch": 9
+   },
+   {
+    "buckets": 10,
+    "mask": 36,
+    "accepted": false,
+    "before": 0.796,
+    "after": 0.759,
+    "arch": 54,
+    "regs_in_arch": 11
+   },
+   {
+    "buckets": 10,
+    "mask": 36,
+    "accepted": false,
+    "before": 0.845,
+    "after": 0.803,
+    "arch": 71,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 32,
+    "accepted": false,
+    "before": 0.823,
+    "after": 0.722,
+    "arch": 79,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 32,
+    "accepted": false,
+    "before": 0.805,
+    "after": 0.695,
+    "arch": 82,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 32,
+    "accepted": false,
+    "before": 0.859,
+    "after": 0.776,
+    "arch": 85,
+    "regs_in_arch": 14
+   }
+  ]
+ },
+ {
+  "seed": 102,
+  "body": "x1",
+  "variant": "heb",
+  "secs": 50.3,
+  "out": {
+   "train_pre": 0.24583333333333332,
+   "test_pre": 0.22916666666666666,
+   "train_after": 0.8208333333333333,
+   "test_after": 0.4652777777777778,
+   "train_success": 0.4239583333333333,
+   "test_per_cue": {
+    "2": 0.5833333333333334,
+    "3": 0.5,
+    "4": 0.4166666666666667,
+    "10": 0.5416666666666666,
+    "12": 0.3333333333333333,
+    "15": 0.4166666666666667
+   },
+   "T_absmean": 0.0030748734263846642
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.24583333333333332,
+    "gated": 0.24583333333333332,
+    "gated_silenced": 0.24583333333333332,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.22916666666666666,
+    "gated": 0.22916666666666666,
+    "gated_silenced": 0.22916666666666666,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.8208333333333333,
+    "gated": 0.8666666666666667,
+    "gated_silenced": 0.8666666666666667,
+    "T_frac_nonzero": 0.035416666666666666
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.4652777777777778,
+    "gated": 0.8402777777777778,
+    "gated_silenced": 0.8333333333333334,
+    "T_frac_nonzero": 0.035416666666666666
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 36,
+    "accepted": true,
+    "before": 0.527,
+    "after": 0.745,
+    "arch": 55,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 10,
+    "mask": 40,
+    "accepted": true,
+    "before": 0.733,
+    "after": 0.867,
+    "arch": 60,
+    "regs_in_arch": 15
+   },
+   {
+    "buckets": 10,
+    "mask": 40,
+    "accepted": true,
+    "before": 0.875,
+    "after": 0.875,
+    "arch": 64,
+    "regs_in_arch": 15
+   },
+   {
+    "buckets": 10,
+    "mask": 40,
+    "accepted": false,
+    "before": 0.866,
+    "after": 0.821,
+    "arch": 67,
+    "regs_in_arch": 15
+   },
+   {
+    "buckets": 10,
+    "mask": 52,
+    "accepted": true,
+    "before": 0.857,
+    "after": 0.87,
+    "arch": 77,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 68,
+    "accepted": true,
+    "before": 0.81,
+    "after": 0.857,
+    "arch": 84,
+    "regs_in_arch": 16
+   }
+  ]
+ },
+ {
+  "seed": 101,
+  "body": "x16",
+  "variant": "heb",
+  "secs": 50.5,
+  "out": {
+   "train_pre": 0.2791666666666667,
+   "test_pre": 0.25,
+   "train_after": 0.9291666666666667,
+   "test_after": 0.7986111111111112,
+   "train_success": 0.43020833333333336,
+   "test_per_cue": {
+    "0": 0.75,
+    "2": 0.6666666666666666,
+    "4": 0.7083333333333334,
+    "6": 0.8333333333333334,
+    "13": 0.9583333333333334,
+    "15": 0.875
+   },
+   "T_absmean": 0.0031991751680210657
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.2791666666666667,
+    "gated": 0.2791666666666667,
+    "gated_silenced": 0.2791666666666667,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.9291666666666667,
+    "gated": 0.9083333333333333,
+    "gated_silenced": 0.9166666666666666,
+    "T_frac_nonzero": 0.03958333333333333
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.7986111111111112,
+    "gated": 0.8472222222222222,
+    "gated_silenced": 0.7916666666666666,
+    "T_frac_nonzero": 0.03958333333333333
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 11,
+    "mask": 36,
+    "accepted": true,
+    "before": 0.745,
+    "after": 0.83,
+    "arch": 47,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 11,
+    "mask": 76,
+    "accepted": true,
+    "before": 0.704,
+    "after": 0.981,
+    "arch": 54,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 60,
+    "accepted": false,
+    "before": 0.97,
+    "after": 0.955,
+    "arch": 67,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 72,
+    "accepted": false,
+    "before": 0.976,
+    "after": 0.939,
+    "arch": 82,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 76,
+    "accepted": false,
+    "before": 0.988,
+    "after": 0.918,
+    "arch": 85,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 88,
+    "accepted": false,
+    "before": 0.989,
+    "after": 0.935,
+    "arch": 92,
+    "regs_in_arch": 13
+   }
+  ]
+ },
+ {
+  "seed": 104,
+  "body": "x1",
+  "variant": "heb",
+  "secs": 51.1,
+  "out": {
+   "train_pre": 0.25,
+   "test_pre": 0.24305555555555555,
+   "train_after": 0.8541666666666666,
+   "test_after": 0.5625,
+   "train_success": 0.34791666666666665,
+   "test_per_cue": {
+    "0": 0.25,
+    "1": 0.875,
+    "6": 0.5416666666666666,
+    "8": 0.375,
+    "10": 0.4583333333333333,
+    "15": 0.875
+   },
+   "T_absmean": 0.003120482398467591
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.24305555555555555,
+    "gated": 0.24305555555555555,
+    "gated_silenced": 0.24305555555555555,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.8541666666666666,
+    "gated": 0.8125,
+    "gated_silenced": 0.7791666666666667,
+    "T_frac_nonzero": 0.0375
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.5625,
+    "gated": 0.8472222222222222,
+    "gated_silenced": 0.8541666666666666,
+    "T_frac_nonzero": 0.0375
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 24,
+    "accepted": true,
+    "before": 0.429,
+    "after": 0.755,
+    "arch": 49,
+    "regs_in_arch": 15
+   },
+   {
+    "buckets": 9,
+    "mask": 48,
+    "accepted": true,
+    "before": 0.653,
+    "after": 0.764,
+    "arch": 72,
+    "regs_in_arch": 15
+   },
+   {
+    "buckets": 9,
+    "mask": 44,
+    "accepted": false,
+    "before": 0.766,
+    "after": 0.753,
+    "arch": 77,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 56,
+    "accepted": true,
+    "before": 0.698,
+    "after": 0.844,
+    "arch": 96,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 64,
+    "accepted": true,
+    "before": 0.884,
+    "after": 0.895,
+    "arch": 95,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 72,
+    "accepted": true,
+    "before": 0.885,
+    "after": 0.904,
+    "arch": 104,
+    "regs_in_arch": 16
+   }
+  ]
+ },
+ {
+  "seed": 103,
+  "body": "x16",
+  "variant": "cs_clu",
+  "secs": 335.6,
+  "out": {
+   "train_pre": 0.2375,
+   "test_pre": 0.25,
+   "train_after": 0.925,
+   "test_after": 0.875,
+   "train_success": 0.4947916666666667,
+   "test_per_cue": {
+    "1": 0.9166666666666666,
+    "2": 0.7916666666666666,
+    "4": 0.875,
+    "8": 0.9583333333333334,
+    "10": 0.875,
+    "13": 0.8333333333333334
+   },
+   "T_absmean": 0.009307317442862336
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.2375,
+    "gated": 0.2375,
+    "gated_silenced": 0.2375,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.925,
+    "gated": 0.9041666666666667,
+    "gated_silenced": 0.9083333333333333,
+    "T_frac_nonzero": 0.04375
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.875,
+    "gated": 0.875,
+    "gated_silenced": 0.8958333333333334,
+    "T_frac_nonzero": 0.04375
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 44,
+    "accepted": true,
+    "before": 0.867,
+    "after": 0.978,
+    "arch": 45,
+    "regs_in_arch": 11
+   },
+   {
+    "buckets": 9,
+    "mask": 88,
+    "accepted": true,
+    "before": 0.915,
+    "after": 0.915,
+    "arch": 59,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 92,
+    "accepted": false,
+    "before": 0.857,
+    "after": 0.841,
+    "arch": 63,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 80,
+    "accepted": false,
+    "before": 0.971,
+    "after": 0.941,
+    "arch": 68,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 84,
+    "accepted": true,
+    "before": 0.924,
+    "after": 0.97,
+    "arch": 66,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 92,
+    "accepted": false,
+    "before": 0.934,
+    "after": 0.895,
+    "arch": 76,
+    "regs_in_arch": 14
+   }
+  ]
+ },
+ {
+  "seed": 102,
+  "body": "x16",
+  "variant": "cs_clu",
+  "secs": 344.4,
+  "out": {
+   "train_pre": 0.24583333333333332,
+   "test_pre": 0.22916666666666666,
+   "train_after": 0.8666666666666667,
+   "test_after": 0.7361111111111112,
+   "train_success": 0.421875,
+   "test_per_cue": {
+    "2": 0.75,
+    "3": 0.625,
+    "4": 0.75,
+    "10": 0.75,
+    "12": 0.75,
+    "15": 0.7916666666666666
+   },
+   "T_absmean": 0.0051162843806083205
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.24583333333333332,
+    "gated": 0.24583333333333332,
+    "gated_silenced": 0.24583333333333332,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.22916666666666666,
+    "gated": 0.22916666666666666,
+    "gated_silenced": 0.22916666666666666,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.8666666666666667,
+    "gated": 0.8083333333333333,
+    "gated_silenced": 0.8125,
+    "T_frac_nonzero": 0.027083333333333334
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.7361111111111112,
+    "gated": 0.8125,
+    "gated_silenced": 0.8125,
+    "T_frac_nonzero": 0.027083333333333334
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 52,
+    "accepted": true,
+    "before": 0.714,
+    "after": 0.943,
+    "arch": 35,
+    "regs_in_arch": 11
+   },
+   {
+    "buckets": 11,
+    "mask": 36,
+    "accepted": false,
+    "before": 0.9,
+    "after": 0.86,
+    "arch": 50,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 56,
+    "accepted": false,
+    "before": 0.897,
+    "after": 0.879,
+    "arch": 58,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 52,
+    "accepted": true,
+    "before": 0.908,
+    "after": 0.908,
+    "arch": 65,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 60,
+    "accepted": false,
+    "before": 0.903,
+    "after": 0.889,
+    "arch": 72,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 60,
+    "accepted": false,
+    "before": 0.923,
+    "after": 0.897,
+    "arch": 78,
+    "regs_in_arch": 13
+   }
+  ]
+ },
+ {
+  "seed": 101,
+  "body": "x1",
+  "variant": "cs_clu",
+  "secs": 343.7,
+  "out": {
+   "train_pre": 0.2791666666666667,
+   "test_pre": 0.25,
+   "train_after": 0.8458333333333333,
+   "test_after": 0.6458333333333334,
+   "train_success": 0.40625,
+   "test_per_cue": {
+    "0": 0.8333333333333334,
+    "2": 0.6666666666666666,
+    "4": 0.5833333333333334,
+    "6": 0.6666666666666666,
+    "13": 0.625,
+    "15": 0.5
+   },
+   "T_absmean": 0.0036025342423359895
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.2791666666666667,
+    "gated": 0.2791666666666667,
+    "gated_silenced": 0.2791666666666667,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.8458333333333333,
+    "gated": 0.7541666666666667,
+    "gated_silenced": 0.7416666666666667,
+    "T_frac_nonzero": 0.022916666666666665
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.6458333333333334,
+    "gated": 0.7222222222222222,
+    "gated_silenced": 0.8125,
+    "T_frac_nonzero": 0.022916666666666665
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 80,
+    "accepted": true,
+    "before": 0.548,
+    "after": 0.903,
+    "arch": 31,
+    "regs_in_arch": 9
+   },
+   {
+    "buckets": 10,
+    "mask": 36,
+    "accepted": false,
+    "before": 0.811,
+    "after": 0.792,
+    "arch": 53,
+    "regs_in_arch": 11
+   },
+   {
+    "buckets": 10,
+    "mask": 32,
+    "accepted": false,
+    "before": 0.841,
+    "after": 0.522,
+    "arch": 69,
+    "regs_in_arch": 11
+   },
+   {
+    "buckets": 10,
+    "mask": 36,
+    "accepted": false,
+    "before": 0.914,
+    "after": 0.815,
+    "arch": 81,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 44,
+    "accepted": false,
+    "before": 0.885,
+    "after": 0.828,
+    "arch": 87,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 11,
+    "mask": 44,
+    "accepted": true,
+    "before": 0.913,
+    "after": 0.924,
+    "arch": 92,
+    "regs_in_arch": 13
+   }
+  ]
+ },
+ {
+  "seed": 104,
+  "body": "x16",
+  "variant": "cs_clu",
+  "secs": 346.2,
+  "out": {
+   "train_pre": 0.25,
+   "test_pre": 0.24305555555555555,
+   "train_after": 0.7416666666666667,
+   "test_after": 0.4930555555555556,
+   "train_success": 0.5375,
+   "test_per_cue": {
+    "0": 0.4583333333333333,
+    "1": 0.08333333333333333,
+    "6": 0.625,
+    "8": 0.7083333333333334,
+    "10": 0.4583333333333333,
+    "15": 0.625
+   },
+   "T_absmean": 0.007353209356700545
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.24305555555555555,
+    "gated": 0.24305555555555555,
+    "gated_silenced": 0.24305555555555555,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.7416666666666667,
+    "gated": 0.6833333333333333,
+    "gated_silenced": 0.6875,
+    "T_frac_nonzero": 0.027083333333333334
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.4930555555555556,
+    "gated": 0.75,
+    "gated_silenced": 0.7847222222222222,
+    "T_frac_nonzero": 0.027083333333333334
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 8,
+    "mask": 28,
+    "accepted": true,
+    "before": 0.609,
+    "after": 0.761,
+    "arch": 46,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 9,
+    "mask": 32,
+    "accepted": true,
+    "before": 0.823,
+    "after": 0.839,
+    "arch": 62,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 9,
+    "mask": 40,
+    "accepted": true,
+    "before": 0.729,
+    "after": 0.843,
+    "arch": 70,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 10,
+    "mask": 32,
+    "accepted": true,
+    "before": 0.813,
+    "after": 0.813,
+    "arch": 75,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 48,
+    "accepted": true,
+    "before": 0.823,
+    "after": 0.823,
+    "arch": 79,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 52,
+    "accepted": true,
+    "before": 0.79,
+    "after": 0.827,
+    "arch": 81,
+    "regs_in_arch": 14
+   }
+  ]
+ },
+ {
+  "seed": 101,
+  "body": "x16",
+  "variant": "cs_clu",
+  "secs": 347.8,
+  "out": {
+   "train_pre": 0.2791666666666667,
+   "test_pre": 0.25,
+   "train_after": 0.9375,
+   "test_after": 0.8680555555555556,
+   "train_success": 0.3770833333333333,
+   "test_per_cue": {
+    "0": 0.9166666666666666,
+    "2": 0.7916666666666666,
+    "4": 0.7916666666666666,
+    "6": 0.9583333333333334,
+    "13": 0.8333333333333334,
+    "15": 0.9166666666666666
+   },
+   "T_absmean": 0.006363042818640884
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.2791666666666667,
+    "gated": 0.2791666666666667,
+    "gated_silenced": 0.2791666666666667,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.9375,
+    "gated": 0.8916666666666667,
+    "gated_silenced": 0.9208333333333333,
+    "T_frac_nonzero": 0.04583333333333333
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.8680555555555556,
+    "gated": 0.8958333333333334,
+    "gated_silenced": 0.9027777777777778,
+    "T_frac_nonzero": 0.04583333333333333
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 11,
+    "mask": 36,
+    "accepted": true,
+    "before": 0.745,
+    "after": 0.809,
+    "arch": 47,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 11,
+    "mask": 88,
+    "accepted": true,
+    "before": 0.755,
+    "after": 0.962,
+    "arch": 53,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 72,
+    "accepted": false,
+    "before": 0.953,
+    "after": 0.922,
+    "arch": 64,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 72,
+    "accepted": false,
+    "before": 0.932,
+    "after": 0.89,
+    "arch": 73,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 92,
+    "accepted": false,
+    "before": 0.952,
+    "after": 0.905,
+    "arch": 84,
+    "regs_in_arch": 12
+   },
+   {
+    "buckets": 10,
+    "mask": 92,
+    "accepted": false,
+    "before": 0.966,
+    "after": 0.931,
+    "arch": 87,
+    "regs_in_arch": 12
+   }
+  ]
+ },
+ {
+  "seed": 103,
+  "body": "x1",
+  "variant": "cs_clu",
+  "secs": 346.2,
+  "out": {
+   "train_pre": 0.2375,
+   "test_pre": 0.25,
+   "train_after": 0.8291666666666667,
+   "test_after": 0.4930555555555556,
+   "train_success": 0.3614583333333333,
+   "test_per_cue": {
+    "1": 0.5,
+    "2": 0.2916666666666667,
+    "4": 0.375,
+    "8": 0.5,
+    "10": 0.625,
+    "13": 0.6666666666666666
+   },
+   "T_absmean": 0.003466202698981274
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.2375,
+    "gated": 0.2375,
+    "gated_silenced": 0.2375,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.8291666666666667,
+    "gated": 0.7666666666666667,
+    "gated_silenced": 0.7666666666666667,
+    "T_frac_nonzero": 0.03333333333333333
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.4930555555555556,
+    "gated": 0.7569444444444444,
+    "gated_silenced": 0.8194444444444444,
+    "T_frac_nonzero": 0.03333333333333333
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 8,
+    "mask": 64,
+    "accepted": true,
+    "before": 0.743,
+    "after": 0.971,
+    "arch": 35,
+    "regs_in_arch": 11
+   },
+   {
+    "buckets": 9,
+    "mask": 60,
+    "accepted": false,
+    "before": 0.979,
+    "after": 0.957,
+    "arch": 47,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 24,
+    "accepted": false,
+    "before": 0.963,
+    "after": 0.815,
+    "arch": 54,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 44,
+    "accepted": false,
+    "before": 0.953,
+    "after": 0.844,
+    "arch": 64,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 44,
+    "accepted": false,
+    "before": 0.941,
+    "after": 0.838,
+    "arch": 68,
+    "regs_in_arch": 13
+   },
+   {
+    "buckets": 10,
+    "mask": 32,
+    "accepted": false,
+    "before": 0.918,
+    "after": 0.74,
+    "arch": 73,
+    "regs_in_arch": 13
+   }
+  ]
+ },
+ {
+  "seed": 104,
+  "body": "x1",
+  "variant": "cs_clu",
+  "secs": 345.8,
+  "out": {
+   "train_pre": 0.25,
+   "test_pre": 0.24305555555555555,
+   "train_after": 0.8583333333333333,
+   "test_after": 0.7083333333333334,
+   "train_success": 0.4114583333333333,
+   "test_per_cue": {
+    "0": 0.5833333333333334,
+    "1": 0.7083333333333334,
+    "6": 0.7083333333333334,
+    "8": 0.6666666666666666,
+    "10": 0.625,
+    "15": 0.9583333333333334
+   },
+   "T_absmean": 0.005573420418482748
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.25,
+    "gated": 0.25,
+    "gated_silenced": 0.25,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.24305555555555555,
+    "gated": 0.24305555555555555,
+    "gated_silenced": 0.24305555555555555,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.8583333333333333,
+    "gated": 0.8166666666666667,
+    "gated_silenced": 0.825,
+    "T_frac_nonzero": 0.029166666666666667
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.7083333333333334,
+    "gated": 0.8541666666666666,
+    "gated_silenced": 0.8611111111111112,
+    "T_frac_nonzero": 0.029166666666666667
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 24,
+    "accepted": true,
+    "before": 0.429,
+    "after": 0.755,
+    "arch": 49,
+    "regs_in_arch": 15
+   },
+   {
+    "buckets": 10,
+    "mask": 24,
+    "accepted": false,
+    "before": 0.7,
+    "after": 0.637,
+    "arch": 80,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 16,
+    "accepted": false,
+    "before": 0.728,
+    "after": 0.533,
+    "arch": 92,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 52,
+    "accepted": true,
+    "before": 0.792,
+    "after": 0.911,
+    "arch": 101,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 48,
+    "accepted": false,
+    "before": 0.953,
+    "after": 0.858,
+    "arch": 106,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 56,
+    "accepted": true,
+    "before": 0.901,
+    "after": 0.91,
+    "arch": 111,
+    "regs_in_arch": 16
+   }
+  ]
+ },
+ {
+  "seed": 102,
+  "body": "x1",
+  "variant": "cs_clu",
+  "secs": 348.3,
+  "out": {
+   "train_pre": 0.24583333333333332,
+   "test_pre": 0.22916666666666666,
+   "train_after": 0.7625,
+   "test_after": 0.4027777777777778,
+   "train_success": 0.48020833333333335,
+   "test_per_cue": {
+    "2": 0.4583333333333333,
+    "3": 0.4583333333333333,
+    "4": 0.4166666666666667,
+    "10": 0.375,
+    "12": 0.375,
+    "15": 0.3333333333333333
+   },
+   "T_absmean": 0.003017360714240505
+  },
+  "side": [
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.24583333333333332,
+    "gated": 0.24583333333333332,
+    "gated_silenced": 0.24583333333333332,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.22916666666666666,
+    "gated": 0.22916666666666666,
+    "gated_silenced": 0.22916666666666666,
+    "T_frac_nonzero": 0.0
+   },
+   {
+    "which": "train",
+    "key": 0,
+    "organ": 0.7625,
+    "gated": 0.6666666666666666,
+    "gated_silenced": 0.6708333333333333,
+    "T_frac_nonzero": 0.020833333333333332
+   },
+   {
+    "which": "test",
+    "key": 1,
+    "organ": 0.4027777777777778,
+    "gated": 0.6180555555555556,
+    "gated_silenced": 0.6111111111111112,
+    "T_frac_nonzero": 0.020833333333333332
+   }
+  ],
+  "diag": [
+   {
+    "buckets": 9,
+    "mask": 36,
+    "accepted": true,
+    "before": 0.527,
+    "after": 0.764,
+    "arch": 55,
+    "regs_in_arch": 14
+   },
+   {
+    "buckets": 9,
+    "mask": 40,
+    "accepted": true,
+    "before": 0.848,
+    "after": 0.848,
+    "arch": 66,
+    "regs_in_arch": 15
+   },
+   {
+    "buckets": 10,
+    "mask": 32,
+    "accepted": false,
+    "before": 0.829,
+    "after": 0.714,
+    "arch": 70,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 36,
+    "accepted": false,
+    "before": 0.882,
+    "after": 0.684,
+    "arch": 76,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 32,
+    "accepted": false,
+    "before": 0.802,
+    "after": 0.663,
+    "arch": 86,
+    "regs_in_arch": 16
+   },
+   {
+    "buckets": 10,
+    "mask": 40,
+    "accepted": false,
+    "before": 0.868,
+    "after": 0.758,
+    "arch": 91,
+    "regs_in_arch": 16
+   }
+  ]
+ }
+]
