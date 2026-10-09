@@ -202,3 +202,32 @@ from the nudged Hessian spectrum (the canon method).
 
 ×32's drop is mostly PHYSICAL, with a small clip artifact (+0.05). Over-stiffening genuinely costs something: there is a
 real interior optimum.
+
+## Step 3 result: finite-nudge EP bias REFUTED (`derive_ep_alignment.py`)
+
+Alignment of the EP estimate with the finite-difference true gradient of the free nudge loss. T is fixed (x1-learned,
+G2), with the same replay batch and K = 24 directions:
+
+| Body | ν = 1 | ν = 0.1 |
+|---|---|---|
+| ×1 | 0.84 | 0.84 |
+| ×16 | 1.00 | 1.00 |
+| amp16 | **0.94** | 0.94 |
+| phase16 | 0.61 | 0.61 |
+
+**EP is not biased here.** Alignment does not depend on ν, and in amp16 EP follows its own objective well. So the
+amp16 consolidation block is not an EP-estimation problem.
+
+**Revised hypothesis (step 4, `derive_frame_nudge.py`): OBJECTIVE MISMATCH.**
+- EP's nudge loss uses ABSOLUTE-phase targets, while the mouth decodes up to global phase.
+- This is the same lesson as `LinearResponseCapital` (the meter tracks behaviour only with the decoder's loss), applied
+  to LEARNING.
+- When the clamp does not pin the global frame, descending the absolute-phase loss can lower that loss while hurting
+  decoded accuracy.
+
+**Test.** Rotate every nudge target into the output's current global frame (`body_modes.frame_nudge`). This makes the
+nudge loss the decoder's phase-invariant loss.
+
+**Prediction:**
+- amp16's consolidation unblocks;
+- part of the clamp's value is frame-pinning.

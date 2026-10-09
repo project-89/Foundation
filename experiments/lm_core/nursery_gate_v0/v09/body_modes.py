@@ -9,6 +9,10 @@ amplitude). Clamp x16 raises both. Here, on top of W1's own clamp:
            first C6 run showed (phase16 amplitude rose to the ceiling).
   "amp"    adds (m - 1) kappa of RADIAL force only: amplitude raised as clamp x m, phase stiffness left at W1's
 (their sum is exactly the extra drive of clamp x m). Set per organism: org.body_mode in {"phase", "amp"},
+org.frame_nudge = True additionally rotates every EP nudge target into the output's CURRENT global frame (per chain,
+phi = arg sum_j w0_Lj conj(e^{i target_j}) from the state the nudged phase starts from), so the nudge loss becomes the
+mouth's global-phase-invariant loss (LinearResponseCapital: a readout tracks behaviour only when its loss IS the
+behavioural loss). Works with or without a body_mode;
 org.body_mult = m. Organisms without a body_mode run the ORIGINAL organism_w1.langevin (exact regression).
 install() rebinds every module-level reference to the original langevin (call it in each worker)."""
 import math
@@ -24,7 +28,14 @@ _ORIG = ow.langevin
 def langevin(w0, org, rng, steps, cue=None, cue_mask=None, target=None, nudge=0.0, burn_in=None, samples=0,
              stride=1, mu_extra=None):
     kind = getattr(org, "body_mode", None)
-    if kind is None or cue is None:
+    frame = getattr(org, "frame_nudge", False) and target is not None and nudge != 0.0
+    if frame:
+        z0 = np.asarray(w0)[:, ow.L]
+        phi = np.angle(np.sum(z0 * np.exp(-1j * np.asarray(target)), axis=1, keepdims=True))
+        target = np.asarray(target) + phi
+    if (kind is None and not frame) or cue is None:
+        return _ORIG(w0, org, rng, steps, cue, cue_mask, target, nudge, burn_in, samples, stride, mu_extra)
+    if kind is None:
         return _ORIG(w0, org, rng, steps, cue, cue_mask, target, nudge, burn_in, samples, stride, mu_extra)
     b, phys, C = org.body, org.phys, org.C
     mu, g, s = ow.v05.mu_g_vectors(b)
