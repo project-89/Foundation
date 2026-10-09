@@ -14,6 +14,10 @@ import numpy as np
 IU, JU = np.triu_indices(16, 1)
 
 
+def observed(cue, mask):
+    return np.where(mask, np.exp(1j * cue), 0.0)
+
+
 def raw_feats(cue, mask):
     m = mask.astype(float)
     return np.concatenate([m * np.cos(cue), m * np.sin(cue), m], axis=1)
@@ -110,3 +114,104 @@ class MLPPolicy(_Policy):
 
     def n_params(self):
         return self.W1.size + self.b1.size + self.W2.size + self.b2.size
+
+
+class TwinConsistency:
+    """The FAIR reward-only digital twin of the v0.9.1 algorithm (DERIVATION_MAP D1/D2; dev twin_fair2 "weighted").
+    No cue identity: rewarded episodes are bucketed by online leader clustering of the observed cue (same rewarded action,
+    |cos| >= theta* = learners_v091.THETA_STAR, else a new cluster); each cluster accumulates the Hebbian target correlation
+    code(a) (x) conj(z_j z_k); the organ is the consistency projection (evidence-weighted, rho*(N_eff), unobserved entries
+    abstain), recomputed every `every` episodes (dev: 160 = one W1 day for 10 cues). Acts by softmax(mouth scores / 0.1).
+    memory=True adds the digital analogue of the organism's registers: a cue whose best |cos| to a rewarded archived
+    episode is >= theta_fam (the organism's theta_protect 0.70) is answered by that episode's action (lookup memory);
+    otherwise the organ answers. Same feedback, budget and interface as every other arm."""
+    native = False
+
+    def __init__(self, memory=True, theta=None, theta_fam=0.70, every=160, temp=0.1, frozen=False, seed=0):
+        import learners_v091 as L91
+        self.L91 = L91
+        self.theta = L91.THETA_STAR if theta is None else theta
+        self.memory, self.theta_fam, self.every, self.temp, self.frozen = memory, theta_fam, every, temp, frozen
+        self.name = "twin-consistency" + ("+memory" if memory else "")
+        self.rng = np.random.default_rng(seed)
+        self.protos, self.acts, self.accs, self.ns = [], [], [], []
+        self.mem_u, self.mem_a = [], []
+        self.T = None
+        self.k = 0
+        self.log = []
+
+    def _organ(self):
+        L91 = self.L91
+        live = [i for i in range(len(self.accs)) if np.abs(self.accs[i]).sum() > 0]
+        if len(live) < 2:
+            return np.zeros_like(self.accs[0]) if self.accs else None
+        A = np.stack([self.accs[i] for i in live]); n = np.array([self.ns[i] for i in live], float)[:, None, None]
+        obs = np.abs(A) > 1e-12
+        U = np.where(obs, A / np.maximum(np.abs(A), 1e-300), 0)
+        W = (n * obs).sum(axis=0)
+        C = np.abs((n * U).sum(axis=0)) / np.maximum(W, 1e-300)
+        Neff = W ** 2 / np.maximum((n ** 2 * obs).sum(axis=0), 1e-300)
+        M = C > np.where(Neff >= 2, L91.rho_star(np.maximum(Neff, 2)), 2.0)
+        mean = (A / np.maximum(np.abs(A).reshape(len(A), -1).max(axis=1), 1e-300)[:, None, None]).mean(axis=0)
+        return np.where(M, mean, 0)
+
+    def _scores(self, x, codes):
+        if self.T is None or not np.abs(self.T).any():
+            return np.ones(4)
+        d = self.T @ x
+        return np.abs(np.mean(np.exp(1j * (np.angle(d)[None, :] - codes)), axis=1))
+
+    def _mem(self, u):
+        if not self.memory or not self.mem_u:
+            return None
+        s = np.abs(np.stack(self.mem_u).conj() @ u)
+        i = int(s.argmax())
+        return self.mem_a[i] if s[i] >= self.theta_fam else None
+
+    def _act(self, cue1, mask1, codes, greedy, rng):
+        u = observed(cue1, mask1); u = u / max(np.linalg.norm(u), 1e-12)
+        a = self._mem(u)
+        if a is not None:
+            return a, u
+        z = np.where(mask1, np.exp(1j * cue1), 0.0); x = z[IU] * z[JU]
+        sc = self._scores(x, codes)
+        if greedy:
+            return int(sc.argmax()), u
+        p = np.exp((sc - sc.max()) / self.temp); p /= p.sum()
+        return int(rng.choice(4, p=p)), u
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        codes = world.action_codes
+        a, u = self._act(cue[0], mask[0], codes, False, self.rng)
+        r = bool(reward_fn(a))
+        if r and not self.frozen:
+            best, bi = -1.0, -1
+            for i, (pv, ac) in enumerate(zip(self.protos, self.acts)):
+                if ac == a:
+                    s = abs(np.vdot(pv / max(np.linalg.norm(pv), 1e-12), u))
+                    if s > best:
+                        best, bi = s, i
+            if best < self.theta:
+                self.protos.append(u.copy()); self.acts.append(a)
+                self.accs.append(np.zeros((codes.shape[1], len(IU)), complex)); self.ns.append(0); bi = len(self.accs) - 1
+            else:
+                self.protos[bi] = self.protos[bi] + u
+            z = np.where(mask[0], np.exp(1j * cue[0]), 0.0)
+            self.accs[bi] += np.exp(1j * codes[a])[:, None] * np.conj(z[IU] * z[JU])[None, :]; self.ns[bi] += 1
+            if self.memory:
+                self.mem_u.append(u); self.mem_a.append(a)
+        self.k += 1
+        if not self.frozen and self.k % self.every == 0:
+            self.T = self._organ()
+        self.log.append((int(cue_idx), a, int(r)))
+        return a, r
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        if not self.frozen and self.accs:
+            self.T = self._organ()
+        C, M = np.atleast_2d(cue), np.atleast_2d(mask)
+        return np.array([self._act(C[i], M[i], world.action_codes, True, None)[0] for i in range(C.shape[0])])
+
+    def state(self):
+        n = (0 if self.T is None else 2 * int(np.count_nonzero(self.T))) + 2 * 16 * len(self.mem_u)
+        return {"params": n, "bytes": 8 * n}

@@ -527,3 +527,45 @@ the 5% false-join convention. Young-prototype self-match S(1) = f R0(κ)² = 0.4
 
 **Derived rule:** any θ < S(1) works. The parameter-free choice is the midpoint (√(π/4d) + f R0(κ)²)/2 = 0.36. θ is
 not a critical parameter.
+
+### D15–D15c: the derived organ rule inside the organism (`probe_d15*`, `learners_v091.py`)
+
+| Organism (clamp ×16, gated organ read, dev 101–104) | G2 held-out | G1 | bandit A | A12 / A24 |
+|---|---|---|---|---|
+| v0.9 (EP + κ_T; D14) | 0.679 | 0.996 | 0.952 | 0.78 / 0.53 |
+| D15: κ_T → consistency mask over REGISTER buckets | 0.543 | 0.578 | — | — |
+| D15b cs_clu: mask over own action-split clusters at θ* (EP kept) | 0.833 | — | — | — |
+| D15b heb: organ WRITTEN from the mask-gated Hebbian estimate | 0.863 | — | — | — |
+| **D15c v0.9.1 heb, no cold commit** | **0.882** (0.90/0.90/0.95/0.77) | **0.993** | 0.22 (chance) | chance |
+
+**Findings:**
+- **Register buckets fail** (the organ empties: 0–3% nonzero, all-zero in 3/16 runs). Registers mix stimuli with
+  different rewarded actions; a mixed bucket dissents on every entry.
+- **The organism's own sleep clusters, split by rewarded action at the derived θ*, fix it.**
+- **Writing the organ directly beats gating EP**, and is about 7× faster (no replay settles).
+- **The cold commit is not needed.** It rejected most sleeps on small archive-accuracy dips, so a second hand-set
+  gate is removed.
+- **The organism (0.882) now sits 0.05 below the fair twin (0.931) on G2, and matches it on G1.**
+- **The rule organ cannot memorize arbitrary maps** (bandit and ladder at chance), as the consistency principle
+  predicts.
+  - With only 16 registers, the register-assisted reads reach just 0.89 / 0.74 (bandit A/B) and 0.69 / 0.37
+    (A12/A24).
+  - v0.9's dense organ did that memorization: complementary learning systems.
+
+### The full-suite strong comparator (`baselines_v091.TwinConsistency`, `dev_twin_cls.py`, `dev_twin_fam*.log`)
+
+| Fair twin (reward-only, no cue identity, real harness) | G2 | G1 | bandit A/B/AafterB | A12/A24 |
+|---|---|---|---|---|
+| organ only | 0.931 | 1.000 | chance | chance |
+| + episode lookup, θ_fam 0.70 (max over single episodes) | 0.790 | 0.939 | 0.85/0.85/0.86 | 0.86/0.84 |
+| + prototype familiarity at the factor-blind midpoint 0.53 | 0.653 | 0.901 | 1.0/1.0/1.0 | 1.0/1.0 |
+| **+ prototype familiarity at the ARCHIVE-DERIVED θ_fam** | **0.887** | **0.984** | **1.0/0.98/0.98** | **0.98/0.84** |
+
+The archive-derived θ_fam is the midpoint of:
+- the median member-to-own-prototype match; and
+- the maximum match between prototypes of DIFFERENT rewarded actions.
+
+That second quantity is how well two distinct stored stimuli can match, so familiarity means matching better than
+any two distinct stored stimuli match each other. No parameter is involved. In factor worlds related combinations
+share sites (including PAIR = 0 sites shared by all cues), so the ceiling rises automatically there; in bandit worlds
+it stays low.
