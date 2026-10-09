@@ -134,3 +134,36 @@ c = B / (κ_t + B):
 
 **Test.** G2 across six bodies (×1, ×4, ×16, ×32, phase-only, amplitude-only), which vary stiffness and amplitude
 independently, should collapse onto one monotone curve in c, with no fitted parameter.
+
+## Step 2b result: capture-fraction collapse REFUTED (`derive_capture_collapse.py`, `artifacts/dev/derive_capture_collapse.log`)
+
+G2 trained at 48 per cue, dev seeds 101–103, measured in the same run:
+
+| Body | c = B/(κ_t + B) | B | κ_t | \|w_P\| | Phase deviation | G2 organ |
+|---|---|---|---|---|---|---|
+| ×1 | 0.131 | 0.90 | 6 | 2.29 | 0.194 | 0.257 |
+| ×4 | 0.056 | 1.43 | 24 | 3.16 | 0.063 | 0.275 |
+| ×16 | 0.031 | 3.04 | 96 | 4.79 | 0.029 | **0.627** |
+| ×32 | 0.023 | 4.48 | 192 | **5.93** | 0.020 | 0.375 |
+| phase16 | 0.009 | 0.82 | 96 | 2.23 | 0.017 | 0.375 |
+| amp16 | 0.000 | **0.00** (T ≡ 0) | 6 | 4.66 | 0.118 | 0.134 |
+
+Spearman(c, G2) over all 18 points is **+0.17**, against the pre-stated collapse criterion of ≤ −0.8. **REFUTED.**
+
+**Three separate mechanisms, none of them capture alone:**
+1. **In the amp16 body the organ NEVER LEARNS** (T stays exactly 0 on every seed). Its low G2 is a consolidation block,
+   not back-action. This corrects D13's reading of "amplitude alone hurts" as a back-action effect. Diagnose it: are
+   sleeps rejected by the cold commit, or is the EP triple-moment contrast null at low phase stiffness?
+2. **Given stiff phases, amplitude still helps.** phase16 has the least capture but loses to ×16.
+3. **×32 runs at \|w_P\| 5.93, at the amp_max = 6 guard.** D11's "×32 overshoots" may be a clip artifact. Raise the
+   guard and retest before reading anything into ×32.
+
+**Next model.** A derivation must handle three regimes:
+- (i) consolidation occurs at all;
+- (ii) signal ∝ a²;
+- (iii) capture/fidelity.
+
+The two-parameter certificate (a, κ) addresses (ii) and (iii). Regime (i) needs the learning rule's own condition. Two
+candidate links:
+- the EP contrast requires the nudge to move the state;
+- the cold commit requires slow accuracy not to drop.
