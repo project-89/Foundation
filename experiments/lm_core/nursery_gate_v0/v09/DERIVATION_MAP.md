@@ -429,3 +429,51 @@ replacing the number with a gate. One hand-set number is retired.
 - register leak (T6).
 
 Phase stiffness acts on the second and third. The gate removes the fourth.
+
+## The strong trained baseline: what actually generalizes on G2 (`baselines_v091.py`, `tune_baselines_v091.py`, `artifacts/dev/check_*.log`)
+
+G2 held-out, dev seeds 101–104, same 96-per-cue budget:
+
+| Learner | Feedback | G2 held-out |
+|---|---|---|
+| MLP policy on the raw cue (dev-tuned) | reward | 0.07 (best config) |
+| linear policy on 120 pair products → 4 actions (dev-tuned) | reward | 0.01 |
+| same, IDEAL rule weights | — | 0.96 (features/eval correct) |
+| linear softmax on pair products | SUPERVISED | 0.00–0.01 |
+| … cross-half pairs only | supervised | 0.15–0.21 |
+| site-resolved correlation (pairs → 16 output phasors, mouth decode) | supervised | 0.01–0.02 |
+| site-resolved least squares (ridge) | supervised | 0.01–0.03 |
+| **site-resolved correlation + row-relative SOFT THRESHOLD λ = 3 (the kappa_T form)** | supervised | **0.90–0.96** (ρ to the rule 0.82–0.90) |
+| site-resolved ISTA lasso | supervised | **0.88–0.96** |
+| **reward-only DIGITAL TWIN of the organ rule** (reward-gated correlation of the chosen action code × conj(pair products), soft threshold λ = 3 at each sleep) | reward | **0.94** (0.95, 0.89, 0.94, 0.97) |
+| organism v0.9.1 (clamp ×16, gated organ read; D14) | reward | 0.68 (0.79, 0.51, 0.69, 0.72) |
+
+**Findings:**
+1. **The split is ADVERSARIAL for unregularized learners.** Every dense learner (MLP, linear, correlation, least squares,
+   supervised or not) interpolates the 10 training combinations with a solution that is systematically WRONG on the 6
+   held-out ones: below chance, like KV.
+2. **What generalizes is SPARSITY over the SITE-RESOLVED FOURIER output code.**
+   - The rule lives on 3% of the organ's entries (T3/T4).
+   - An L1-type prior keeps the coherent rule entries and prunes the rest.
+   - The organism's own sleep update applies exactly such a shrinkage (kappa_T soft threshold). That is why its learned
+     organ concentrates 66% of its mass on the rule support (T4).
+3. **The organism's G2 ability is therefore (designed output code) + (a PROGRAMMED L1 shrinkage step in its learner),
+   not substrate physics.** A digital twin of that same principle, reward-only, gets 0.94, where the organism gets 0.68.
+   The oscillator dynamics currently COST accuracy:
+   - the in-body ceiling of the ideal organ is about 0.76 (T3);
+   - the digital ideal is 0.96.
+4. **What the substrate does natively** is compute the PAIR-PRODUCT feature map: phase addition through the triad. That
+   is a native-computation claim, not an accuracy claim.
+
+**Consequences:**
+- **For v0.9.1.** A registration that includes the fair strong baseline (the digital twin) will, on dev evidence, show
+  the organism LOSING on G2 accuracy (0.68 vs 0.94). The primary GEN_G2_BEATS_DIGITAL (vs KV/reservoir) would likely
+  pass, but it is now known to be a weak claim: those baselines lack both the site code and sparsity.
+- **For the derivation program, the sparsity threshold is a crux parameter.** It is hand-set (kappa_T = 0.04 per
+  sleep), and its value is decisive (λ 2 vs 3 vs 5: 0.63 / 0.94 / collapse). Deriving it is a natural zero-parameter
+  target:
+  - coherent rule entries average to the channel attenuation (L1: f² R₀(κ_world)²);
+  - incoherent entries average to about 1/√(number of training combinations);
+  - so the optimal threshold sits between them, computable from the world alone.
+- **The physics gap is the other target.** The ideal organ reads 0.76 in the body but 0.96 digitally. That 0.20 loss is
+  the oscillator dynamics; T1's single-pair thermal fidelity is ≥ 0.96, so it is a multi-site settling effect.

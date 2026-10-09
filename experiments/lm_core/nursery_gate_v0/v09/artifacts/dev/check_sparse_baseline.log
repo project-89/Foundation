@@ -1,0 +1,7 @@
+G2 held-out; site-resolved correlation (Hebb) readout with row-relative soft threshold lam * mean|T_row| (the kappa_T form)
+seed  lam=1.0: acc/rho  lam=2.0: acc/rho  lam=3.0: acc/rho  lam=5.0: acc/rho   | ISTA-lasso best
+101         0.069/0.69         0.438/0.79         0.958/0.86         0.007/0.70   | 0.958 (lam 0.2)
+102         0.319/0.73         0.715/0.83         0.896/0.90         0.062/0.35   | 0.882 (lam 0.2)
+103         0.618/0.77         0.931/0.80         0.938/0.86         0.333/0.00   | 0.944 (lam 0.2)
+104         0.333/0.73         0.840/0.78         0.951/0.82         0.208/0.49   | 0.951 (lam 0.2)
+reference: unthresholded Hebb ~0.01-0.02; organism v0.9.1 dev (D14 gated) 0.785/0.514/0.694/0.722; ideal organ in organism ~0.76

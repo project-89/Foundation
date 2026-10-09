@@ -1,0 +1,6 @@
+REWARD-ONLY digital twin of the organ rule: act by the readout (softmax over decode scores, temp 0.1), accumulate the
+CHOSEN action code x conj(pair products) only when rewarded (as the organism's archive), sleep every 16 episodes per cue:
+soft threshold lam * mean|T_row| (the kappa_T form). G2 held-out, same 96/cue budget:
+  lam 2.0: G2 held-out per seed [0.125, 0.674, 0.917, 0.785] mean 0.625
+  lam 3.0: G2 held-out per seed [0.951, 0.889, 0.938, 0.972] mean 0.938
+reference organism v0.9.1 dev (D14 gated): 0.785 0.514 0.694 0.722 (mean 0.679)
