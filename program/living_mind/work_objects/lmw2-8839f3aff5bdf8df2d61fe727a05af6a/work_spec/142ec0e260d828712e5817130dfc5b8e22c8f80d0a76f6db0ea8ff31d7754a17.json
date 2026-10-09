@@ -1,0 +1,98 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "8839f3aff5bdf8df2d61fe727a05af6a915bd11b0e7822fc5c438e4cfabd86c6",
+    "role": "author",
+    "session_id": "20261009T213243Z-codex-retention-sensitivity-v12-author-231fd31f"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-organism-v091",
+      "max_rung": 0,
+      "statement": "Rung 0 development evidence only: Gate-rung and token outcomes of the v0.9.1 organism (v0.9 body and dense EP organ + derived consistency organ + familiarity arbitration, gated read) on fresh seeds 31-35 in W1, bounded to this organism, W1's Fourier codes and these splits; the organism's G2 ability is algorithmic (consistency principle over a designed output code, organ values computed at sleep and executed in the body); no capability, growth, substrate-advantage, retention-over-time or physical-law claim; twin parity is a mean non-inferiority criterion against an unconstrained (not storage-matched) digital reference; design selected on dev seeds (disclosed)."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_V091_DERIVED_CONSISTENCY_CLS",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/v09/run_v091.py",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/v09/artifacts/v091_registered"
+      ],
+      "command_id": "RUN_NURSERY_V091_DERIVED_CONSISTENCY_CLS",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "142ec0e260d828712e5817130dfc5b8e22c8f80d0a76f6db0ea8ff31d7754a17",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "a874bca88683070050b387605f606646df0c2dfd",
+  "prepublication_tree": "a00a6d919c9344bedc40da8f70ee796dc159a856",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-v091-derived-consistency-organ-cls-registered",
+    "statement": "Pre-registered in experiments/lm_core/nursery_gate_v0/v09/PREREG_V091.md. On fresh seeds 31-35 in world W1 (all suites), does the v0.9.1 candidate -- v0.9's body and dense EP organ (the memorizer) plus a DERIVED consistency organ (zero fitted parameters: theta* from the L1 law, rho*(N_eff) from Lean ConsistencyThreshold) arbitrated by archive-derived familiarity with rule abstention, gated read -- pass PRIMARY = GEN_G2_BEATS_TRAINED_DIGITAL (G2 >= 0.40 and >= max(KV, reservoir, trained MLP) + 0.15 on >= 4/5) AND TWIN_PARITY_G2 (mean G2 within 0.10 of the fair digital twin of its own algorithm), and the secondary tokens (V091_IMPROVES_G2, RULE_ORGAN_EFFECT_G2, NO_MEMORY_REGRESSION, TWIN_PARITY_G1, CONSOLIDATION_EFFICACY_G2, BEATS_EQUAL_STORAGE_G1/G2, ARCHIVE_DISCONNECTED) and the Gate rungs? Stated prior: PRIMARY 0.65; GEN_G1/G2 pass; RULE_ORGAN_EFFECT_G2 0.45; R4 0.25; R5, R6 fail. Design selected on dev seeds 101-104 (disclosed)."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8839f3aff5bdf8df2d61fe727a05af6a",
+      "experiments/lm_core/research_manifests/lmw2-8839f3aff5bdf8df2d61fe727a05af6a.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v091_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8839f3aff5bdf8df2d61fe727a05af6a"
+    ]
+  },
+  "work_id": "lmw2-8839f3aff5bdf8df2d61fe727a05af6a"
+}
