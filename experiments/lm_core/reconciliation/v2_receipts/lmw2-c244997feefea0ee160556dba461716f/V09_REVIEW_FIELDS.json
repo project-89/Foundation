@@ -1,0 +1,132 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY_REPRODUCIBILITY",
+   "description": "Code and prereg unchanged from freeze to run (tree 192d61b9, empty diff, same blobs); artifact hashes match inventory; analysis.json and receipt stdout sha reproduce; kv/reservoir, frozen and no-replay reruns match registered rows exactly; seeds 21-25 unused in dev.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "DETERMINISM_SLEEP_PATH",
+   "description": "Two per-cue-16 candidate-native G2 runs (seed 24, 1 vs 2 workers) are byte-identical including the archive check; no pyc or writes to the checkout.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VERDICT_ARITHMETIC",
+   "description": "Independent script (no analyze_* import) recomputes every token and rung with 0 mismatches. Primary 3/5: seeds 21 and 24 miss the 0.40 floor by 2 and 1 test trials of 144. No threshold ties.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PREREG_FIDELITY",
+   "description": "Thresholds, arms, roles, primary token, seeds and the 4/5 and all-5 rules match PREREG_V09.md exactly; the unguarded token is removed from stdout.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "UNGUARDED_TOKEN_RESIDUE",
+   "description": "analysis.json summary and arms still carry GEN_G2_BEATS_DIGITAL=true 5/5 (only popped from printed stdout). It includes seeds below the 0.40 floor and a below-chance digital baseline; it is not citable.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "READ_PATH_AND_BODY",
+   "description": "Spy confirms candidate uses one organ-only settle at clamp 96 with no key_match; vote uses vote_fam at 96; v08 uses vote_fam at 6; learner configs differ only in read or replay, physics only in clamp. Candidate and vote training stats are bit-identical.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "COMPARATOR_FIDELITY",
+   "description": "v08 and v06 arm code identical to their registrations; v08 reproduces registered G1/G2 on new seeds but is weaker on A (0.75 vs 0.93) and B (0.52 vs 0.69), inflating retention deltas.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "SHUFFLED_CONTROL_VALIDITY",
+   "description": "Shuffled reward is action-independent (train success 0.19-0.28, pooled cue accuracy 0.245). Seed 22 R2 failure = weak native A 0.722 plus 3 of 6 cues locking onto true action by chance (p about 0.17); no harness fault.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "RANDOM_REPLAY_CONTROL_CONTENT",
+   "description": "Random-replay ends with T exactly 0 on all seeds (cold commit rejects every random-label sleep), so it equals no-replay and does not test replay-label content.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "R5_READ_POLICY_BLOCK",
+   "description": "R5 failure is structural to the organ-only read: same trained net revises under vote_fam (new-rule 0.62, 3/5 at least 0.70) but not organ read (0.17). PREREG reason (the gate blocks it) is wrong.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "G2_IMPROVEMENT_REALITY",
+   "description": "Candidate beats v0.8, frozen and shuffled on G2 on 5/5 seeds (paired +0.25/+0.27/+0.31); read effect on identical net +0.133 on 5/5 (t=5.5). Not driven by one seed; dev-to-registered shrinkage (0.599 to 0.511) is expected from selection.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PRIMARY_FLOOR_EVIDENCE",
+   "description": "Mean G2 0.511 vs 0.40 floor: t=1.76, one-sided p about 0.08, bootstrap CI [0.40, 0.64]; P(at least 4/5 | true mean 0.51) about 0.74. Floor neither met nor excluded at n=5; V09_BEATS_V06_G2 pass is thin (+0.107, p about 0.11).",
+   "outcome": "inconclusive"
+  },
+  {
+   "attack_id": "BODY_VS_READ_ATTRIBUTION",
+   "description": "Body effect (v09-vote minus v08) +0.118 on 3/5 seeds, near 0 on 21-22; no clamp x1 plus organ-read cell; stiff clamp also raises observed-site amplitude 2.07 to 4.67 (organ drive about 5x). Reciprocity mechanism not isolated.",
+   "outcome": "inconclusive"
+  },
+  {
+   "attack_id": "ARCHIVE_CHECK_VACUOUS",
+   "description": "ARCHIVE_DISCONNECTED passes 5/5 but organ-only respond never reads the archive, so the check is true by construction.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "TRAIN_TEST_LEAKAGE",
+   "description": "G2 train and test cue sets are disjoint; learner only sees train cues; each suite uses a fresh organism; eval noise shared across arms (paired).",
+   "outcome": "resisted"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "P2-1",
+   "severity": "P2",
+   "description": "Record the primary as a registered FAIL 3/5 without rounding up; failing seeds miss by 2 and 1 test trials of 144 and the mean vs the 0.40 floor is unresolved (p about 0.08). Say floor neither met nor excluded at n=5."
+  },
+  {
+   "punch_id": "P2-2",
+   "severity": "P2",
+   "description": "V09_BEATS_V06_G2 4/5 is a thin pass: two seeds pass by 2.6 trials, seed 24 is -0.267, mean paired diff +0.107 +/- 0.073 SE. Do not cite as beating the plain organ."
+  },
+  {
+   "punch_id": "P2-3",
+   "severity": "P2",
+   "description": "analysis.json retains unguarded GEN_G2_BEATS_DIGITAL=true 5/5; not citable. Digital baselines (KV 0.010, reservoir 0.067) and no/random-replay (0.078/0.083) are below chance on G2, so G2 equal-storage and consolidation margins do not discriminate beyond the 0.40 floor."
+  },
+  {
+   "punch_id": "P2-4",
+   "severity": "P2",
+   "description": "R5 failure under organ-only read is structural (registers do not answer; same net revises under vote_fam 0.62 vs organ 0.17). PREREG rationale 'gate blocks it' is wrong; cite as read-policy trade-off, not a capacity or gate result."
+  },
+  {
+   "punch_id": "P2-5",
+   "severity": "P2",
+   "description": "Attribution: cite read effect (+0.133, 5/5, identical training) as clean; body effect (+0.118, 3/5) is confounded with learning dynamics and amplitude. No clamp x1 plus organ-read cell, so no 'clamp necessary' or 'reciprocity confirmed' claim."
+  },
+  {
+   "punch_id": "P3-1",
+   "severity": "P3",
+   "description": "Random-replay control ends with T exactly 0 (cold commit rejects all), equivalent to no-replay; tests 'T learned vs none', not replay-label content."
+  },
+  {
+   "punch_id": "P3-2",
+   "severity": "P3",
+   "description": "ARCHIVE_DISCONNECTED is vacuous under the organ-only read."
+  },
+  {
+   "punch_id": "P3-3",
+   "severity": "P3",
+   "description": "Retention: candidate A_after_B 0.853 equals v0.8's own registered 0.858; the +0.106 vs paired v0.8 (0.747) reflects a weak comparator on these seeds. Do not cite as improved retention."
+  },
+  {
+   "punch_id": "P3-4",
+   "severity": "P3",
+   "description": "R2 uses a 6-cue shuffled control with SD about 0.18 under an all-5-seeds rule; noise-exposed (seed 22: native A 0.722, shuffled 0.556)."
+  },
+  {
+   "punch_id": "P3-5",
+   "severity": "P3",
+   "description": "'Organ-only' read is T plus quenched-register pathways (quench -4, not removal): with T=0 (no-replay) it still scores A 0.65, B 0.47; only held-out G2 is clearly T-driven."
+  }
+ ]
+}
