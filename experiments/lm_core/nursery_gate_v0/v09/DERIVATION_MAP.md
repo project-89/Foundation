@@ -167,3 +167,38 @@ The two-parameter certificate (a, κ) addresses (ii) and (iii). Regime (i) needs
 candidate links:
 - the EP contrast requires the nudge to move the state;
 - the cold commit requires slow accuracy not to drop.
+
+## Diagnostics after step 2b
+
+**amp16 consolidation block** (`artifacts/dev/diag_amp16_sleep.log`; G2, seed 101, 48 per cue):
+
+| Body | Sleeps accepted | Slow-accuracy deltas | \|T\| max |
+|---|---|---|---|
+| ×1 | 2 of 3 | +0.42, +0.07, −0.02 | 0.087 |
+| ×16 | 3 of 3 | +0.26, 0.00, +0.02 | 0.159 |
+| **amp16** | **0 of 3** | **−0.28, −0.63, −0.41** | 0 |
+| phase16 | 2 of 3 | +0.47, +0.03, −0.05 | 0.096 |
+
+- In the amp16 body every replay sleep makes the organ WORSE. The cold commit therefore rejects all of them, and T
+  stays 0.
+- The registers learn normally (training success 0.46).
+- So EP replay of the organ is mis-aimed in a body that has high amplitude and a soft phase.
+
+**Hypothesis (step 3, `derive_ep_alignment.py`).**
+- Canon FiniteTempEP: EP is exact for any energy at infinitesimal nudge, at equilibrium.
+- EP_BOUNDS: a finite nudge β adds bias ∝ β², set by the softest nudged Hessian mode.
+- W1's ν = 1 may sit in the biased regime when the phases are soft.
+
+**Test.** Measure the alignment of the EP estimate at ν = 1 and ν = 0.1 with finite-difference true gradients of the
+free nudge loss, at fixed T, in each body. If ν → 0 restores alignment in amp16, the required stiffness is derivable
+from the nudged Hessian spectrum (the canon method).
+
+**x32 guard artifact** (`diag_x32_guard.py`; amp_max raised from 6 to 30):
+
+| Clamp | G2 organ, guard 30 | G2 organ, guard 6 | \|w_P\| natural mean (max) |
+|---|---|---|---|
+| ×16 | 0.627 | 0.627 (unchanged; the guard never binds) | — |
+| ×32 | 0.428 | 0.375 | 5.93 (6.14) |
+
+×32's drop is mostly PHYSICAL, with a small clip artifact (+0.05). Over-stiffening genuinely costs something: there is a
+real interior optimum.
