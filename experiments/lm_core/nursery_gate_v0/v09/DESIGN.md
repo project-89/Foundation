@@ -505,3 +505,33 @@ is open.
 - The R5 failure is structural to the organ-only read: the same net revises under vote_fam (0.62). It is not "the gate
   blocks it".
 - Retention is not improved over v0.8's own registration (0.853 vs 0.858).
+
+## C6: phase stiffness vs amplitude (`body_modes.py`, `law_c6_phase_vs_amp.py`)
+
+**Body modes.** W1's clamp plus 15× extra force of one kind, set per organism:
+- "phase": tangential force, applied as an EXACT rotation;
+- "amp": radial force.
+
+Their sum is exactly clamp ×16. Organisms without a mode run the original langevin (regression exact).
+
+**Untrained bodies** — a clean 2×2:
+
+| Body | \|w_P\| observed | Phase deviation (rad) |
+|---|---|---|
+| ×1 | 2.08 | 0.074 |
+| full ×16 | 4.67 | 0.010 |
+| phase ×16 | 2.08 | 0.015 |
+| amp ×16 | 4.67 | 0.078 |
+
+**First C6 run: method bug, corrected.** The phase force was added as an Euler tangential force, which inflates
+amplitude at order (dt F)². Fixed with the exact rotation.
+
+**The more important finding from that run.** With an IMPLANTED organ (the C2/C4/C5 protocol, cap 0.5), sensory
+amplitude sits at the dynamics' ceiling (amp_max 6.0) in EVERY body, ×1 included (5.97 vs 5.98). The implant
+experiments C4, C5 and C6 were therefore amplitude-matched by saturation:
+- their clamp gain (24 cues: 0.49 → 0.91, phase deviation 1.12 → 0.55) is a PHASE / back-action effect, not an
+  amplitude effect;
+- in C6 at matched (saturated) amplitude, the phase-stiffness body recovers 0.83 of full ×16's 0.91 (×1: 0.49).
+
+The Review's amplitude confound (2.07 → 4.67) applies where the organ is weak or untrained: TRAINING (D10 and the
+registered v0.9). D13 tests that directly.
