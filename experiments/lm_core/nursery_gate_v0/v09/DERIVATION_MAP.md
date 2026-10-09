@@ -274,3 +274,63 @@ Derive, in closed form like the capture law, the stationary output-phase distrib
 phase-addition accuracy as a function of (κ, a, |T|, temperature). This gives a parameter-free prediction of the
 clamp/amplitude optimum and of the frame role, to test against the six-body data (×1 … ×32, phase16, amp16). Canon
 hooks: R₀ (thermal phase concentration), the capture law, FiniteTempEP (the learning objective).
+
+## The exactly solvable toy (theory first)
+
+### T1 (EXACT; `toy_2p1.py`, `artifacts/dev/toy_2p1_T1.log`)
+
+**Setup.** Two clamped sensory phases (A = κa), one output, and the triad (G = \|T\|a²b), at temperature τ.
+
+**Result.** The Gibbs density factorizes into three INDEPENDENT von Mises variables, so the phase-addition fidelity is
+
+  E[e^{iε}] = R₀(A/τ)² R₀(G/τ)
+
+**Verification against Langevin simulation:**
+- max \|sim − law\| = 0.008, which is sampling noise: the sign varies and the gap does not shrink with dt;
+- 4-decimal agreement at the organism's operating points.
+
+**At W1's parameters, single-pair thermal fidelity is 0.96–0.99 in EVERY body**, in an order unrelated to G2. Thermal
+noise is not the limiter.
+
+### T2 (EXACT; derivation)
+
+Integrating the output phase out of the Gibbs density gives the inputs the effective potential
+
+  V_eff(φ) = −A Σ_j cos δ_j − τ log I₀(b \|h(φ)\| / τ),  h(φ) = Σ_pairs T_p a² e^{i(φ_j + φ_k)}
+
+The second term is a PATTERN-COMPLETION pull: inputs are attracted to configurations that drive the organ coherently,
+i.e. toward stored patterns. This is capture in exact form. The clamp A resists it, and its strength scales as
+a·b·\|T\| / κ.
+
+### T3-ideal (`toy_t3_ideal_organ.py`): the body's own G2 CEILING
+
+**The ideal organ.** The EXACT phase-addition organ, built from W1's codes (no learning, no fit):
+T[i, jk] = s·e^{i(γ_i − α_j − α_k)} on each output quarter's 4 cross-half pairs. It decodes the G2 rule 16/16 on clean
+cues.
+
+**Implanted in fresh bodies, organ-only, noisy masked cues** (held-out at s = 0.1 / 0.2):
+
+| Body | Ceiling | Trained G2 |
+|---|---|---|
+| ×1 | 0.70 / 0.72 | 0.26 |
+| ×4 | 0.76 / 0.76 | 0.28 |
+| ×16 | 0.76 / 0.76 | 0.63 |
+| ×32 | 0.76 / 0.76 | 0.43 |
+| phase16 | 0.72 / 0.75 | 0.375 |
+| amp16 | 0.76 / 0.75 | 0.13 |
+
+**EVERY body reads phase addition about equally well. The body limits LEARNING, not readout.** This retires the
+readout-time hypotheses (corruption matching, readout capture).
+
+The ceiling of about 0.76 is set by W1's channel: noise, masking, and 4 pairs per quarter. It should be derivable from
+R₀(κ_world) and f, L1-style. That is a separate task.
+
+### T4 (running; `toy_t4_rule_alignment.py`)
+
+**Hypothesis.** During learning, the T2 pattern-completion pull lets a soft clamp drag inputs toward stored
+configurations, so EP reinforces MEMORIZED train combinations instead of the rule. In ×1, train is 0.81 against
+held-out 0.26.
+
+**Measured.** The learned T's alignment ρ_T with the ideal rule tensor.
+
+**Prediction.** ρ_T is high in stiff bodies and tracks G2.
