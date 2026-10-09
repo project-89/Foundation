@@ -535,3 +535,38 @@ experiments C4, C5 and C6 were therefore amplitude-matched by saturation:
 
 The Review's amplitude confound (2.07 → 4.67) applies where the organ is weak or untrained: TRAINING (D10 and the
 registered v0.9). D13 tests that directly.
+
+## D13: phase stiffness vs amplitude in TRAINING (`probe_d13_phase_amp.py`) — PHASE IS CAUSAL; AMPLITUDE HELPS ONLY WITH IT
+
+v0.8 learner trained in the C6 bodies. Four dev seeds; cells are vote / organ-only.
+
+| Body | G1 | G2 | A12 | A24 |
+|---|---|---|---|---|
+| ×1 (D5/D8/D9) | ~0.88 / — | ~0.24 / — | 0.707 / 0.825 | 0.407 / 0.395 |
+| **phase ×16** (\|w_P\| 2.08, deviation 0.015) | 0.934 / 0.938 | 0.349 / **0.413** | 0.823 / **0.872** | 0.519 / 0.490 |
+| **amp ×16** (\|w_P\| 4.67, deviation 0.078) | **0.439 / 0.415** | **0.127 / 0.139** | 0.619 / 0.542 | 0.268 / 0.269 |
+| full ×16 (D10) | 0.988 / 0.993 | 0.497 / 0.599 | 0.712 / 0.813 | 0.567 / 0.528 |
+
+1. **Phase stiffness ALONE helps everywhere**, at W1's amplitude:
+   - G2 +0.17;
+   - G1 +0.06;
+   - A12 +0.05, the best A12 of any body;
+   - A24 +0.10.
+
+   The back-action / phase-fidelity mechanism is CAUSAL in training too (dev). This resolves the Review's P2-5 confound
+   in the mechanism's favour, pending registration.
+2. **Amplitude ALONE is HARMFUL everywhere** (G1 0.88 → 0.42, G2 0.24 → 0.14). This is what reciprocity predicts.
+   - Back-action torque on a sensory unit scales with the amplitudes in the triad.
+   - Raising amplitude without raising phase stiffness raises corruption faster than signal.
+3. **Together they are best** on G1, G2 and A24: amplitude adds signal only once the phases are held. This is an
+   INTERACTION, not two additive effects. The signal-strength reading of the confound is refuted. The simple theorem
+   (C) does not include amplitude; a two-parameter certificate in (amplitude a, tangential stiffness κ) is the natural
+   Lean extension:
+   - signal ∝ a²;
+   - torque bound ∝ a;
+   - so the fidelity penalty grows with (a/κ)²;
+   - so raising a at fixed κ eventually HURTS, and raising κ raises the optimal a.
+
+**For v0.9.1.** Full ×16 remains the best body for G2. The open G2-robustness lever is the (phase stiffness, amplitude)
+pair beyond ×16. D11's full ×32 overshot on bandit and A24, but phase-only stiffening beyond ×16 at ×16 amplitude is
+untested.
