@@ -1,0 +1,15 @@
+G2: N_c = 10, derived rho* = 0.9528 of the row max (spurious bound 0.9055)
+   derived rho*   held-out [0.417, 0.382, 0.625, 0.347] mean 0.443
+   lam=2 (mean)   held-out [0.125, 0.674, 0.917, 0.785] mean 0.625
+   lam=3 (mean)   held-out [0.951, 0.889, 0.938, 0.972] mean 0.938
+   lam=5 (mean)   held-out [0.333, 0.167, 0.333, 0.333] mean 0.292
+   no threshold   held-out [0.014, 0.021, 0.007, 0.014] mean 0.014
+G1: N_c = 10, derived rho* = 0.9528 of the row max (spurious bound 0.9055)
+   derived rho*   held-out [0.535, 0.403, 0.764, 0.611] mean 0.578
+   lam=2 (mean)   held-out [1.0, 1.0, 1.0, 1.0] mean 1.000
+   lam=3 (mean)   held-out [1.0, 1.0, 1.0, 1.0] mean 1.000
+   lam=5 (mean)   held-out [0.333, 0.333, 0.333, 0.333] mean 0.333
+   no threshold   held-out [0.618, 0.681, 0.625, 0.632] mean 0.639
+cue-balanced CONSISTENCY threshold rho*(N_c), N_c = live cue accumulators (no lambda, no rule knowledge):
+   G2: held-out [0.944, 0.882, 0.931, 0.965] mean 0.931
+   G1: held-out [1.0, 1.0, 1.0, 1.0] mean 1.000

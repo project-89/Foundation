@@ -477,3 +477,53 @@ G2 held-out, dev seeds 101–104, same 96-per-cue budget:
   - so the optimal threshold sits between them, computable from the world alone.
 - **The physics gap is the other target.** The ideal organ reads 0.76 in the body but 0.96 digitally. That 0.20 loss is
   the oscillator dynamics; T1's single-pair thermal fidelity is ≥ 0.96, so it is a multi-site settling effect.
+
+## Correction + derivations (2026-10-10): the threshold is derived; the "physics gap" was a decoder mismatch
+
+**CORRECTION to the previous section's "the dynamics cost accuracy (0.76 in-body vs 0.96 digital)".** The 0.958 was
+the ideal organ read by an amplitude-weighted 4-action linear readout. Read by the MOUTH's decode instead (per-site
+phases matched to the action codes, which is what the organism does), the same ideal organ scores 0.720 digitally from
+the clean cue. The body reads it at 0.75–0.83, BETTER than its own digital mouth decode (`physics_gap_split.log`).
+There is no readout loss from the oscillator physics. The T3 "ideal" organ (4 cross-half pairs per site) is simply
+not the best organ for the mouth decode.
+
+**The twin's organ, implanted in the body, reads at 0.88–0.97** (`implant_twin_organ.log`; max-scaled to 0.15, gated
+read). With unobserved sensory units silenced, x1 reaches 0.951–0.972, at or above the twin's own digital 0.88–0.97.
+**So the whole organism-vs-twin gap (0.68 vs 0.93) is LEARNING, not reading.**
+
+**Masked sensory units are not silent.** Supercritical (mu_io = 1), they oscillate at |w| 1.5–2.6 with uncontrolled
+phase. Silencing them (mu −16 on unobserved P sites) adds +0.03 to +0.11 to the ideal-organ read
+(`physics_gap_masked.log`). This is a parameter-free body principle ("no input, no oscillation": input-gated gain),
+recorded as a candidate; not yet adopted.
+
+### D1: the sparsity threshold (`derive_sparsity_threshold.py`, `twin_fair.py`, `twin_fair2.py`)
+
+**The consistency bound.** An organ entry is a rule entry iff its target-correlation phase agrees across every
+distinct training stimulus. With Z4-valued phases, an entry that dissents on ≥1 of N buckets has resultant
+≤ √((N−1)²+1)/N. Hence
+- **ρ*(N) = (1 + √((N−1)²+1)/N)/2**, which is 0.953 at N = 10.
+- With evidence weights: C = |Σ_b n_b u_b| / Σ_{b observed} n_b, using N_eff = (Σn)²/Σn² over the buckets that
+  observed the entry. An unobserved entry ABSTAINS.
+
+| Version (reward-only twin, G2 held-out, dev 101–104) | G2 | G1 |
+|---|---|---|
+| hand-set λ = 3 × row mean (pooled) | 0.938 | 1.000 |
+| derived ρ* on the POOLED estimate | 0.443 | 0.578 (pooling is not cue-balanced: fails) |
+| derived ρ*(N), true-cue buckets (privileged) | 0.931 | 1.000 |
+| derived, FAIR online clusters (θ 0.42), missing = dissent | 0.766 (one seed 0.22) | 0.795 |
+| derived, fair clusters, missing ABSTAINS | 0.832 | 0.998 |
+| **derived, fair clusters, evidence-weighted + N_eff** | **0.932** | **1.000** |
+
+**Zero fitted parameters**, and the weighted version matches the hand-tuned optimum.
+
+### D2: the clustering threshold θ (`twin_theta_window.log`)
+
+L1 law (d = 16, κ = 4, f = 2/3): other-cue match mean √(π/4d) = 0.222, p95 √(ln 20/d) = 0.433. The organism's 0.42 is
+the 5% false-join convention. Young-prototype self-match S(1) = f R0(κ)² = 0.497.
+- Fair-twin G2 is FLAT for θ ∈ [0.15, 0.42] (0.929–0.932).
+- It breaks at θ = 0.50 ≈ S(1) (0.858; clusters inflate to 13–20).
+- Cost asymmetry explains it: splitting a cue inflates N_eff and vetoes rule entries; merging same-action cues only
+  blurs a bucket.
+
+**Derived rule:** any θ < S(1) works. The parameter-free choice is the midpoint (√(π/4d) + f R0(κ)²)/2 = 0.36. θ is
+not a critical parameter.
