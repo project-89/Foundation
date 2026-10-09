@@ -569,3 +569,17 @@ That second quantity is how well two distinct stored stimuli can match, so famil
 any two distinct stored stimuli match each other. No parameter is involved. In factor worlds related combinations
 share sites (including PAIR = 0 sites shared by all cues), so the ceiling rises automatically there; in bandit worlds
 it stays low.
+
+### D16/D16b: superposing the dense memorizer and the rule organ fails (`probe_d16*`)
+
+| T = T_dense (EP, v0.9) + T_rule | G2 | G1 | bandit A/B/AafterB | A12/A24 |
+|---|---|---|---|---|
+| D16, equal max entry (S_T = 0.1) | 0.694 | 0.991 | 0.95/0.77/0.89 | 0.78/0.53 |
+| D16b, equal L1 budget per output row | 0.585 | 0.991 | 0.92/0.77/0.88 | 0.78/0.53 |
+
+- **Memorization is restored** (the rule mask is empty in bandit worlds, as predicted).
+- **But generalization is lost.** The dense organ's ~120 entries per row swamp the rule's ~5.
+- **Raising the rule's budget makes it WORSE.** EP sees the combined T and co-adapts T_dense against T_rule (entries
+  that cancel the rule on training cues), and these misfire on novel cues.
+- **Superposition is the wrong composition. Complementary systems must ARBITRATE**, as the fair twin does with
+  familiarity → D17.
