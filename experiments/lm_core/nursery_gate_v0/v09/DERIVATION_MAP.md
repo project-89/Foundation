@@ -1,0 +1,113 @@
+# Derivation map: from hand-set numbers to derived ones (W1 nursery organism)
+
+**Goal (Michael, 2026-10-09).** "A zero-free-parameter system as much as possible; always connect everything."
+
+**Canon baseline.** The program imports exactly ONE number, K_BKT = 2/π (`Critical.lean`, CANON_LOCK A9). From it the
+canon already derives:
+- the operating noise: the edge law, D_high = πK/2 (`BandEdge.lean`);
+- settle constants: clamped-Hessian decay rates, a parameter-free match to 0.4–2.5% (EP_BOUNDS).
+
+Its honesty record:
+- "zero free parameters" was once claimed and refuted down to "5 calibrated labels" (`certs/noise_band`);
+- this map follows the same rule: a number is DERIVED only when a stated principle or theorem produces it and a
+  measurement checks it.
+
+**The spine that connects everything** is the Bessel ratio R₀(κ) = I₁(κ)/I₀(κ) (`Bessel.lean`, `ChannelCapacity.lean`).
+It appears in:
+- the edge law (R₀(K/D) = τ*);
+- channel capacity, C(β) = −log I₀ + βR₀;
+- the L1 addressing law (self match f R₀², other ~ Rayleigh(1/2d));
+- sensory thermal fidelity (concentration κa/T);
+- the reciprocity tradeoff (capture law, fidelity floor 1 − 2(B/κ)²).
+
+## Given by the world (not organism parameters)
+
+| Quantity | Value |
+|---|---|
+| Sites | d = 16 |
+| Cue noise | κ_world = 4 |
+| Mask fraction | 1/3 (f = 11/16 observed) |
+| Actions | 4 Z₄ Fourier codes |
+| Presentations per cue | 96 |
+| Seeds | — |
+
+## Organism parameters and their routes
+
+**Status labels:**
+- **D**: derived and checked;
+- **P**: derivation proposed in this map, to test;
+- **T**: needs theory first;
+- **C**: genuine design choice (a declared body plan, not a fit);
+- **G**: numerical guard, which must never bind.
+
+| Parameter | Value | Role | Route (canon hook) | Status |
+|---|---|---|---|---|
+| amp_max | 6.0 | numerical guard | must NEVER bind. The implanted organs C4–C6 DID hit it (\|w_P\| 5.97), so those runs left the physics. | G — violated (fix) |
+| T (temperature) | 0.05 | thermal noise | Edge law: operating point at the BKT edge, D = πK_eff/2 for the effective coupling K_eff (`BandEdge.lean`). Needs the W1 body's K_eff (amplitude-weighted coupling). | T |
+| clamp κ | 6 (W1) / 96 (v0.9) | sensory phase stiffness | **Corruption-matching principle (example below):** back-action corruption ≤ the world's own attenuation, giving κ* ≈ 2.8 B_typ. Inputs: R₀(κ_world) from L1 and the reciprocity fidelity floor. | P (example) |
+| t_cap | 0.5 | organ drive cap | Reciprocity (C) optimum g* ∝ κ, plus the noise edge (C5). Needs the (a, κ, T) certificate. | T |
+| mu_io, g = −1 | 1, −1 | P/L amplitude law | Stuart-Landau fixed point a*(μ, g, drive). It sets amplitude, which D13 shows interacts with stiffness. Derive a from (μ, drive). | P |
+| mu_h, g_h, s6_h, lam | −0.2, 1, 1, 1 | hidden register bistability / inhibition | Subcritical bistability window (Landau); inhibition λ from winner-take-all stability | T |
+| query_steps, ep_burn_in, samples | 800, 600, 64 | settle lengths | EP_BOUNDS clamped-Hessian decay μτ: steps ≥ ln(1/ε)/(μ·dt) (canon-matched to 0.4–2.5%) | P |
+| dt | 0.01 | integrator | Numerical: stability of the stiffest mode. A stiffer clamp shortens the stable dt. | G-like |
+| nu (EP nudge) | 1.0 | EP β | EP_BOUNDS: bias ∝ β², variance ∝ 1/β, so an optimal β from the Hessian spectrum | P |
+| eta, eta_T, kappa_T, rho | 0.05, 0.004, 0.04, 0.5 | learning rates / shrinkage | EP step-size stability (Hessian); kappa_T as a CLR-type renormalization (canon CLR fixed point R₀(K*) = 2K*/r) | T |
+| theta_new, theta_protect | 0.50, 0.70 | address / reconsolidation thresholds | L1 channel law gives optimal thresholds for LITERAL keys from R₀(κ_world), d, f, K. The organism's PHYSICAL keys are less selective (A4), so it needs a physical-key model. | P (literal) / T (physical) |
+| commit_streak | 6 | presentations before commit | L1: the prototype separates after n* presentations (A6: 8–16 at d = 16). n* follows from S(n) vs the other-cue p95. | P |
+| n_arch, s_replay, held | 128, 288, 128 | archive / replay budget | Organ capacity (degree-3 phasor memory over 120 pair features; canon S3 gives the pairwise α_c ≈ 0.038) and replay throughput (D9: archive ×4 helps) | T |
+| tau_conf | 0.85 | organ confidence gate | R₀ of the organ's decode score under its noise; an L1-type law for the organ | T |
+| modules / registers | 16 | fast-store capacity | `CyclicLRUThrash`: hits ≤ R per cycle. A design choice given the task load. | C |
+| n_hidden | 32 | body size | design choice (2 units per register) | C |
+| quench | 4.0 | register silencing | must exceed hidden mu bistability; derivable from the Landau window | P |
+| DAY_PER_CUE | 16 | sleep cadence | replay throughput versus interference (D9) | T |
+
+**Tally:**
+
+| Status | Count |
+|---|---|
+| D (derived) | 0 of about 35 |
+| P (proposed) | about 9 |
+| T (theory needed) | about 9 |
+| C (design choice) | about 3 |
+| G (guards) | 2 |
+
+The honest starting point is that today almost every number is hand-set or dev-tuned.
+
+## Worked example: the clamp from the corruption-matching principle (P)
+
+**Principle (a design principle, stated; not a theorem).** The organism should not corrupt its own input more than the
+world already does. Every pair feature the organ reads is attenuated by the world to f² R₀(κ_world)² (L1, checked
+against A2/A6). Back-action multiplies it by at most the fidelity floor 1 − 2(B/κ)² (`ReciprocalBackAction`,
+`pair_fidelity_of_clamp`).
+
+**Requirement.** The back-action loss must be ≤ the world's loss on the same feature:
+
+  2 (B/κ)² ≤ 1 − R₀(κ_world)²  ⇒  κ* = B · √(2 / (1 − R₀(κ_world)²))
+
+For κ_world = 4 (R₀ = 0.8635) this gives **κ* ≈ 2.8 B**, where B is the typical tangential back-action force on an
+observed sensory site at the operating point.
+
+**Inputs.** Only world quantities, the canon R₀ and B, which is MEASURED from the organ's own state. Nothing is fit to
+accuracy.
+
+**Prediction to check.** κ* from the measured B of trained organisms should fall between W1's 6 (fails) and ×16 = 96
+(works). D11b said ×4 = 24 was not enough for G2.
+
+**Caveat to fix first.** The implant runs hit the amp_max guard, so B must be measured in trained, unclipped
+organisms (D10 / D13).
+
+## Order of work
+
+1. **Guards first.** Check whether TRAINED organisms (D10 full ×16, D13) ever hit amp_max = 6. If they do, the
+   "physics" includes a numerical clip, and amp_max must be raised or derived before anything else is trusted.
+2. **Corruption-matching clamp (above).** Measure B in trained organisms, compute κ*, and compare with the observed
+   G2-vs-clamp curve.
+3. **Settle lengths from EP_BOUNDS** (canon-matched method): derive query_steps and burn-in from the clamped-Hessian
+   spectrum of the W1 body.
+4. **The two-parameter certificate (a, κ) with the thermal term in Lean.** Signal ∝ a², torque ∝ a, so the fidelity
+   penalty ∝ (a/κ)². It should PREDICT D13's interaction: amplitude alone hurts; amplitude with stiffness helps.
+5. **L1-derived commit_streak and thresholds** (literal-key version), then the physical-key model.
+6. **Edge-law temperature** for the W1 body.
+
+Each derived number replaces a hand-set one only after a dev check. A registered run must then show the derived organism
+is at least as good as the tuned one.

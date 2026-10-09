@@ -570,3 +570,26 @@ v0.8 learner trained in the C6 bodies. Four dev seeds; cells are vote / organ-on
 **For v0.9.1.** Full ×16 remains the best body for G2. The open G2-robustness lever is the (phase stiffness, amplitude)
 pair beyond ×16. D11's full ×32 overshot on bandit and A24, but phase-only stiffening beyond ×16 at ×16 amplitude is
 untested.
+
+## Guard check (DERIVATION_MAP step 1): implants were OFF-REGIME; training results are clean
+
+Trained G2 organisms (v0.8 learner, 48 per cue, dev seed 101), organ-only settle on held-out cues:
+
+| Clamp | \|T\| max / mean | \|w_P\| observed mean (max) | \|w_L\| mean (max) | Units at the amp_max guard |
+|---|---|---|---|---|
+| ×1 | 0.087 / 0.0053 | 2.21 (2.47) | 1.39 (1.84) | 0 |
+| ×16 | 0.159 / 0.0065 | 4.77 (4.94) | 2.01 (2.44) | 0 |
+
+**Training runs are clean.** Trained organisms never reach amp_max = 6, which `organism.py` documents as a numerical
+guard that never binds. So D10, D11, D13 and the registered v0.9 ran within the physics.
+
+**The IMPLANT experiments (C2–C6) were off-regime:**
+- they set the largest \|T\| to the cap (0.5), 3–6× what trained organs reach;
+- they drove the sensory amplitude INTO the guard (5.97).
+
+**Corrections:**
+- **C5's "W1 was over-coupled (t_cap 0.5 is 2× past the back-action edge)" is WRONG for trained organisms.** The cap
+  never binds in training. This also explains D12's null result.
+- **C6's "amplitude-matched by saturation" was matching at an artificial clip.**
+- **The reciprocity mechanism's support now rests on the TRAINING evidence:** D10, plus D13 (phase stiffness alone
+  helps, amplitude alone hurts). Read the implant results only as qualitative.
