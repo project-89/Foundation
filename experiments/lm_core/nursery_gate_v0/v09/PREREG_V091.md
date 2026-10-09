@@ -1,6 +1,6 @@
 # Nursery organism v0.9.1: registered run (pre-registration)
 
-**Status:** DRAFT, to be frozen before the registered run.
+**Status:** frozen before the registered run.
 - Predecessor: v0.9 (Decision e0a2673d, narrowed grant). Its primary FAILED 3/5, with G2 at 0.389 and 0.396 against
   the 0.40 floor.
 - Dev record: `DERIVATION_MAP.md` (T1–T6, D1–D2, D15–D17b, the strong-baseline sections) and `DESIGN.md` (D6–D14).
