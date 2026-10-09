@@ -1,0 +1,11 @@
+G2 held-out [0.917, 0.792, 0.944, 0.778] mean 0.858 (familiar frac [0.035, 0.014, 0.0, 0.014]) | train 0.910 (familiar 0.557)
+   last diag [{'mask': 92, 'protos': 11, 'theta_fam': 0.635}, {'mask': 60, 'protos': 10, 'theta_fam': 0.655}, {'mask': 92, 'protos': 10, 'theta_fam': 0.692}, {'mask': 52, 'protos': 11, 'theta_fam': 0.665}]
+G1 held-out [0.993, 0.972, 1.0, 0.979] mean 0.986 (familiar frac [0.16, 0.174, 0.035, 0.028]) | train 0.988 (familiar 0.739)
+   last diag [{'mask': 96, 'protos': 7, 'theta_fam': 0.551}, {'mask': 48, 'protos': 8, 'theta_fam': 0.571}, {'mask': 140, 'protos': 10, 'theta_fam': 0.64}, {'mask': 92, 'protos': 8, 'theta_fam': 0.647}]
+bandit A 0.932 (familiar 0.967)
+bandit B 0.682 (familiar 0.738)
+bandit AafterB 0.799 (familiar 0.840)
+   last diag [{'mask': 0, 'protos': 11, 'theta_fam': 0.611}, {'mask': 0, 'protos': 13, 'theta_fam': 0.607}, {'mask': 0, 'protos': 12, 'theta_fam': 0.642}, {'mask': 0, 'protos': 11, 'theta_fam': 0.588}]
+ladder A12 0.722 per seed [0.76, 0.809, 0.601, 0.719] (familiar 0.796)
+ladder A24 0.528 per seed [0.559, 0.498, 0.559, 0.497] (familiar 0.741)
+   last diag [{'mask': 0, 'protos': 23, 'theta_fam': 0.636}, {'mask': 0, 'protos': 25, 'theta_fam': 0.645}, {'mask': 0, 'protos': 24, 'theta_fam': 0.654}, {'mask': 0, 'protos': 24, 'theta_fam': 0.655}]

@@ -58,7 +58,8 @@ def consistency_organ(buckets, codes):
     return mask, mean
 
 
-class TwoSystemV091(TwoSystemV09):
+class TwoSystemV091Heb(TwoSystemV09):
+    """Dev D15c variant (rule organ ONLY, written by the consistency sleep; kept for reproducibility)."""
     cold_commit = True
 
     def sleep(self, org, world):
@@ -123,3 +124,99 @@ class TwoSystemV091(TwoSystemV09):
         strong = has & (mbest >= self.theta_protect)
         use_r = strong if pol == "fam_gated" else strong | (has & (s_r.max(axis=1) > s_o.max(axis=1)))
         return np.where(use_r, s_r.argmax(axis=1), s_o.argmax(axis=1))
+
+
+N_PROTO_MAX = 32          # storage bound for the prototype table (accounted in the equal-bytes budget; dev max 25)
+
+
+def unit_obs(cue, mask):
+    u = np.where(mask, np.exp(1j * cue), 0.0)
+    return u / max(np.linalg.norm(u), 1e-12)
+
+
+class TwoSystemV091(TwoSystemV09):
+    """THE v0.9.1 CANDIDATE (dev D17b): complementary learning systems by ARBITRATION.
+    Memorizer: T_dense = v0.9's EP-learned organ (v0.9 sleep unchanged; org.T holds it during training and answering
+    familiar cues). Generalizer: T_rule = the derived consistency organ (cluster_buckets at THETA_STAR,
+    consistency_organ, scale S_T; recomputed from the archive at each sleep; no cold commit). Familiarity: a persistent
+    prototype table (archived rewarded cues absorbed at sleep into the best same-action prototype at |cos| >= THETA_STAR,
+    else a new one up to N_PROTO_MAX; never evicted) with the ARCHIVE-DERIVED threshold theta_fam = (median
+    member-to-own-prototype match + max match between prototypes of different actions) / 2. Read (gated: registers
+    quenched and disconnected): familiar -> T_dense coupled; novel -> T_rule coupled, unless the rule system holds no
+    drive for the presentation (T_rule empty or no rule entry observed: the rule system ABSTAINS) -> T_dense.
+    The read uses sleep-time state only (never the archive)."""
+
+    def _init_v091(self):
+        self.P_sum, self.P_act, self.P_mem, self.P_unit, self.theta_fam = [], [], [], None, np.inf
+        self.T_rule, self.diag, self.fam_log = None, [], []
+
+    def _absorb(self):
+        for e in self.archive:
+            if e.get("_abs"):
+                continue
+            e["_abs"] = True
+            u = unit_obs(e["cue"], e["mask"]); a = e["action"]
+            best, bi = -1.0, -1
+            for i, (p, pa) in enumerate(zip(self.P_sum, self.P_act)):
+                if pa == a:
+                    s = abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u))
+                    if s > best:
+                        best, bi = s, i
+            if best < THETA_STAR and len(self.P_sum) < N_PROTO_MAX:
+                self.P_sum.append(u.copy()); self.P_act.append(a); self.P_mem.append([u])
+            elif bi >= 0:
+                self.P_sum[bi] = self.P_sum[bi] + u; self.P_mem[bi].append(u)
+        P = [p / max(np.linalg.norm(p), 1e-12) for p in self.P_sum]
+        self.P_unit = np.stack(P) if P else None
+        self.theta_fam = np.inf
+        if len(P) >= 2:
+            selfm = np.median([abs(np.vdot(P[b], u)) for b in range(len(P)) for u in self.P_mem[b]])
+            X = [abs(np.vdot(P[a], P[b])) for a in range(len(P)) for b in range(a + 1, len(P)) if self.P_act[a] != self.P_act[b]]
+            if X:
+                self.theta_fam = 0.5 * (selfm + max(X))
+
+    def sleep(self, org, world):
+        if self.frozen or self.replay == "none" or org.T is None or not self.archive:
+            return
+        LV._sleep_v08(self, org, world)
+        self._absorb()
+        buckets = cluster_buckets(self.archive)
+        if self.replay == "random":
+            rng = np.random.default_rng(int(org.rng.integers(2**63)))
+            buckets = [[dict(e, action=int(rng.integers(4))) for e in g] for g in buckets]
+        mask, mean = consistency_organ(buckets, world.action_codes)
+        Tm = np.where(mask, mean, 0); mx = np.abs(Tm).max()
+        self.T_rule = S_T * Tm / mx if mx > 0 else Tm
+        self.diag.append({"mask": int(mask.sum()), "protos": len(self.P_sum), "theta_fam": round(float(self.theta_fam), 4)})
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        codes = world.action_codes
+        rng = org.rng if rng is None else rng
+        cue_r = np.repeat(np.atleast_2d(cue), reps, axis=0); mask_r = np.repeat(np.atleast_2d(mask), reps, axis=0)
+        n = cue_r.shape[0]
+        w0 = init_state(rng, n, org.N)
+        fam = np.zeros(n, bool)
+        if self.P_unit is not None:
+            U = np.stack([unit_obs(cue_r[i], mask_r[i]) for i in range(n)])
+            fam = np.abs(U @ self.P_unit.conj().T).max(axis=1) >= self.theta_fam
+        T_rule = self.T_rule
+        if T_rule is None or not np.abs(T_rule).any():
+            fam[:] = True
+        else:
+            Z = np.where(mask_r, np.exp(1j * cue_r), 0.0)
+            fam |= np.abs((Z[:, IU] * Z[:, JU]) @ T_rule.T).sum(axis=1) <= 1e-12
+        out = np.zeros(n, int)
+        T_dense = org.T
+        try:
+            for sel, T in ((fam, T_dense), (~fam, T_rule)):
+                rows = np.flatnonzero(sel)
+                if rows.size:
+                    org.T = T
+                    out[rows] = LV._mouth_scores(self._gated_settle(org, rng, w0[rows], cue_r[rows], mask_r[rows]), codes).argmax(axis=1)
+        finally:
+            org.T = T_dense
+        self.fam_log.append(float(fam.mean()))
+        return out
+
+
+TwoSystemV091._gated_settle = TwoSystemV091Heb._gated_settle      # shared gated read (D14)

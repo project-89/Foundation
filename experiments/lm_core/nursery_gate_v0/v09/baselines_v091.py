@@ -215,3 +215,61 @@ class TwinConsistency:
     def state(self):
         n = (0 if self.T is None else 2 * int(np.count_nonzero(self.T))) + 2 * 16 * len(self.mem_u)
         return {"params": n, "bytes": 8 * n}
+
+
+class TwinAdaptive(TwinConsistency):
+    """TwinConsistency with familiarity judged against CLUSTER PROTOTYPES at the ARCHIVE-DERIVED threshold
+    theta_fam = (median member-to-own-prototype match + max match between prototypes of DIFFERENT rewarded actions) / 2
+    (dev_twin_famadaptive.log; the same rule the organism uses). memory=False = the rule organ alone (twin-rule)."""
+
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        self.members = []
+        self._thr = None
+
+    def _fam_threshold(self):
+        P = [p / max(np.linalg.norm(p), 1e-12) for p in self.protos]
+        if len(P) < 2:
+            return np.inf, P
+        selfm = np.median([abs(np.vdot(P[b], u)) for b in range(len(P)) for u in self.members[b]])
+        X = [abs(np.vdot(P[a], P[b])) for a in range(len(P)) for b in range(a + 1, len(P)) if self.acts[a] != self.acts[b]]
+        return (0.5 * (selfm + max(X)) if X else np.inf), P
+
+    def _mem(self, u):
+        if not self.memory or not self.protos:
+            return None
+        if self._thr is None:
+            self._thr = self._fam_threshold()
+        th, P = self._thr
+        s = np.abs(np.stack(P).conj() @ u)
+        i = int(s.argmax())
+        return self.acts[i] if s[i] >= th else None
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        codes = world.action_codes
+        a, u = self._act(cue[0], mask[0], codes, False, self.rng)
+        r = bool(reward_fn(a))
+        if r and not self.frozen:
+            best, bi = -1.0, -1
+            for i, (pv, ac) in enumerate(zip(self.protos, self.acts)):
+                if ac == a:
+                    s = abs(np.vdot(pv / max(np.linalg.norm(pv), 1e-12), u))
+                    if s > best:
+                        best, bi = s, i
+            if best < self.theta:
+                self.protos.append(u.copy()); self.acts.append(a); self.members.append([u])
+                self.accs.append(np.zeros((codes.shape[1], len(IU)), complex)); self.ns.append(0); bi = len(self.accs) - 1
+            else:
+                self.protos[bi] = self.protos[bi] + u; self.members[bi].append(u)
+            z = np.where(mask[0], np.exp(1j * cue[0]), 0.0)
+            self.accs[bi] += np.exp(1j * codes[a])[:, None] * np.conj(z[IU] * z[JU])[None, :]; self.ns[bi] += 1
+            self._thr = None
+        self.k += 1
+        if not self.frozen and self.k % self.every == 0:
+            self.T = self._organ()
+        self.log.append((int(cue_idx), a, int(r)))
+        return a, r
+
+    def state(self):
+        n = (0 if self.T is None else 2 * int(np.count_nonzero(self.T))) + 2 * 16 * len(self.protos)
+        return {"params": n, "bytes": 8 * n}

@@ -583,3 +583,20 @@ it stays low.
   that cancel the rule on training cues), and these misfire on novel cues.
 - **Superposition is the wrong composition. Complementary systems must ARBITRATE**, as the fair twin does with
   familiarity → D17.
+
+### D17/D17b: complementary systems by ARBITRATION (`probe_d17*`; the v0.9.1 candidate = D17b)
+
+| Gated read, dev 101–104 | G2 | G1 | bandit A/B/AafterB | A12/A24 |
+|---|---|---|---|---|
+| v0.9 (D14) | 0.679 | 0.996 | 0.95/0.73/0.90 | 0.78/0.53 |
+| D17 (familiar → T_dense, novel → T_rule) | 0.858 | 0.986 | 0.93/0.68/0.80 | 0.72/0.53 |
+| **D17b (+ rule abstention)** | **0.858** | **0.986** | **0.946/0.733/0.903** | **0.780/0.533** |
+| fair twin (twin-cls) | 0.887 | 0.984 | 1.0/0.98/0.98 | 0.98/0.84 |
+
+- **Familiarity works as designed.** Held-out G2 combinations are judged familiar on only 0–3.5% of presentations,
+  against 56% of trained G2 cues and 74–97% of trained bandit cues.
+- **Rule abstention closes the residual memorization loss.** In lookup worlds the rule organ is empty, so the
+  memorizer answers everything.
+- **The result is a Pareto improvement over v0.9:** G2 +0.18, memorization unchanged.
+- **The organism trails its digital twin by 0.03 on G2 and matches it on G1.**
+- **It trails the twin on memorization** (A24 0.53 vs 0.84), because the twin's lookup is unconstrained.

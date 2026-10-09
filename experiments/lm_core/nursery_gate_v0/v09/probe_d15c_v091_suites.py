@@ -33,7 +33,7 @@ def job(args):
 
     def build(arm, role, s, tag):
         org, lr0 = _BUILD(arm, role, s, tag)
-        lr = L91.TwoSystemV091.__new__(L91.TwoSystemV091); lr.__dict__.update(lr0.__dict__)
+        lr = L91.TwoSystemV091Heb.__new__(L91.TwoSystemV091Heb); lr.__dict__.update(lr0.__dict__)
         lr.read_policy, lr.cold_commit = "organ_gated", commit
         return org, lr
     G.build = build
