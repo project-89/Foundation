@@ -54,7 +54,7 @@ if __name__ == "__main__":
     for tb, rb, s, a in reads:
         acc.setdefault((tb, rb), []).append(a)
     print("G2 held-out, organ-only read (mean over seeds 101-103). rows = body that TRAINED the organ; cols = body that READS it")
-    print(f"{'train\\read':12s} " + " ".join(f"{b:>9s}" for b in BODIES))
+    print("train/read".ljust(12) + " " + " ".join(f"{b:>9s}" for b in BODIES))
     for tb in BODIES:
         print(f"{tb:12s} " + " ".join(f"{np.mean(acc[(tb, rb)]):9.3f}" for rb in BODIES))
     json.dump({f"{tb}->{rb}": acc[(tb, rb)] for tb in BODIES for rb in BODIES},

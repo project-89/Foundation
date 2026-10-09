@@ -358,3 +358,38 @@ neutralizes.
 **Decisive test (T5, `toy_t5_swap.py`).** Train in body X, read in body Y, for three bodies.
 
 **Prediction.** The READ body sets accuracy, whichever body trained the organ.
+
+### T5 result: train/read swap (`toy_t5_swap.py`)
+
+G2 held-out, organ-only read in a FRESH body with the learned T implanted (seeds 101–103):
+
+| Trained in \ read in | ×1 | phase16 | ×16 |
+|---|---|---|---|
+| ×1 | 0.435 | 0.486 | 0.525 |
+| phase16 | 0.542 | 0.586 | 0.602 |
+| ×16 | 0.567 | 0.646 | 0.685 |
+
+**BOTH bodies matter, roughly additively:**
+- the READ body: ×1 → ×16 adds +0.09 to +0.12 in every row;
+- the TRAINING body: ×1 → ×16 adds +0.13 to +0.16 in every column.
+
+The prediction that the read body alone sets accuracy is only PARTLY confirmed.
+
+**New finding: register leakage.** The same learned T reads BETTER in a fresh body than in the organism that trained it:
+
+| Body | Fresh body | Trained organism (T4) |
+|---|---|---|
+| ×1 | 0.435 | 0.26 |
+| phase16 | 0.586 | 0.375 |
+| ×16 | 0.685 | 0.63 |
+
+**The body plan.**
+- There are no direct P–L couplings.
+- P–P and L–L couplings are not written by register learning.
+- The only learned couplings reaching the read go through the hidden register units (P–H, L–H, H–H), which are
+  subcritical and bistable.
+
+So the register network LEAKS into the organ's read despite the quench, most in soft bodies.
+
+**T6 (`toy_t6_register_leak.py`).** Read the trained organism's organ with the default quench 4, quench 16, and the
+hidden layer disconnected.
