@@ -593,3 +593,26 @@ guard that never binds. So D10, D11, D13 and the registered v0.9 ran within the 
 - **C6's "amplitude-matched by saturation" was matching at an artificial clip.**
 - **The reciprocity mechanism's support now rests on the TRAINING evidence:** D10, plus D13 (phase stiffness alone
   helps, amplitude alone hurts). Read the implant results only as qualitative.
+
+## D14: gated organ read at full budget (`probe_d14_gated_read.py`) — v0.9.1 candidate
+
+The v0.9 candidate (clamp ×16, v0.8 learner, 96 per cue), with every evaluation scored on the same trained state two
+ways:
+- v0.9's leaky organ read (hidden quenched by −4);
+- the GATED read (every coupling touching the hidden layer disconnected for the read; T6).
+
+Four dev seeds:
+
+| Suite | Organ (leaky) | GATED |
+|---|---|---|
+| G2 held-out | 0.599 (0.736, 0.424, 0.604, 0.632) | **0.679** (0.785, 0.514, 0.694, 0.722) |
+| G1 held-out | 0.993 | 0.996 |
+| ladder A12 / A24 | 0.814 / 0.528 | 0.780 / 0.533 |
+| bandit A / B / A after B | 0.962 / 0.764 / 0.929 | 0.952 / 0.733 / 0.903 |
+
+- **G2 gains +0.08 on 4/4 seeds.** The weakest seed clears the 0.40 floor by +0.11.
+- **Memory tasks lose 0.01–0.03.** The leak carried a little lookup memory, which helps memorized tasks and hurts
+  generalization.
+- **The gate has no parameter and was derived from T6, not tuned here.** Dev seeds only confirm it.
+
+**v0.9.1 candidate:** v0.9 plus the gated organ read.
