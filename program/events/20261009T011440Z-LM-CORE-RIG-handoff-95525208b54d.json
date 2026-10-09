@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-10-09T01:14:40.464361Z",
+  "branch": "claude/review-v09",
+  "commit": "0f1ada481555aa7547d17157fe37715badb95012",
+  "content_sha256": "95525208b54d4dca7d7acaa2cd3266377489e112b938d853bf654b727dffffb8",
+  "id": "20261009T011440Z-LM-CORE-RIG-handoff-95525208b54d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 7397206d."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20261009T011257Z-fresh-lm-core-software-referee-3fed4fcc",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 7397206d (nursery v0.9, seeds 21-25). Custody, arithmetic, prereg fidelity, read paths and controls reproduced. P2: primary GEN_G2_BEATS_DIGITAL_GUARDED is a registered FAIL 3/5 (misses by 2 and 1 test trials); V09_BEATS_V06_G2 4/5 is thin; unguarded token retained in analysis.json; R5 failure is structural to the organ read (vote_fam revises); read effect +0.133 5/5 clean, body/clamp effect +0.118 3/5 confounded (clamp also raises amplitude).",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-c244997feefea0ee160556dba461716f"
+    ]
+  },
+  "schema_version": 1
+}

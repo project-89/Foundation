@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "0e900cf2d087fe8280317ab79c979ad341d016440753766d0ab072f14542875d",
+    "7397206d2ccc44ca94caf489b13872b68ec5bb3fec18cf520016891d6174ba63",
+    "c825e9ef9fa03736407ef3a46cbcbbcdf1d3da8e857e3c2a5ba0f85a441c9bcc"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-organism-v09",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c244997feefea0ee160556dba461716f",
+          "experiments/lm_core/research_manifests/lmw2-c244997feefea0ee160556dba461716f.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/v09/artifacts/v09_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-c244997feefea0ee160556dba461716f"
+        ]
+      },
+      "statement": "Rung 0 development evidence, v0.9 (v0.8 learner, cue clamp x16, organ-only read), W1 seeds 21-25 only. PRIMARY GEN_G2_BEATS_DIGITAL_GUARDED FAILED 3/5 (G2 0.511; 0.40 floor neither met nor excluded). Credited: GEN_G1 5/5 (0.981; KV also passes); G1 above own no/random-replay (relative only) and KV 5/5; organ read +0.133 G2 over vote read on identical state, 5/5 (descriptive; revision 0.17 vs 0.62). Failed: GEN_G2, IMPROVES_G2/A24, R2, R4-R6. BEATS_V06_G2 4/5 thin. No reciprocity, retention, G2-generalization, digital or capability claim; unguarded GEN_G2_BEATS_DIGITAL not citable."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "0a7041d370fc4b92758409778a6681ec6eaa24b028ca881f7a3d988c2e8c1f8c",
+    "role": "decision_maker",
+    "session_id": "20261009T012539Z-fresh-lm-core-evidence-adjudicator-d698318f"
+  },
+  "display_id": "NURSERY_V09_CLAMP_ORGAN_READ",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20261008T200523Z-codex-retention-sensitivity-v12-author-d3cfb9f0",
+      "20261008T200850Z-codex-retention-builder-v1-4-786cb317",
+      "20261009T011257Z-fresh-lm-core-software-referee-3fed4fcc"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "c03e23813942c274cf66e3f2b913338dab95cb4e",
+  "integration_tree": "f1eae2dd9dc5a8fb9c92d736154c35199e7cd028",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c244997feefea0ee160556dba461716f",
+      "experiments/lm_core/research_manifests/lmw2-c244997feefea0ee160556dba461716f.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v09_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c244997feefea0ee160556dba461716f"
+    ]
+  },
+  "object_sha256": "e0a2673d8ab44811aeae8d181d4ad95d6cbae2eb36d72ad96ea6e5bb7a1ddfeb",
+  "object_type": "decision",
+  "prepublication_commit": "0651e7f6d5a271be27ade8bd73e711e452696884",
+  "prepublication_tree": "e1772e8784c5c06ffa1ef65b29b107aa5dc30d8a",
+  "report": {
+    "bytes": 7057,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-c244997feefea0ee160556dba461716f/V09_TOY_DECISION.md",
+    "sha256": "0a7041d370fc4b92758409778a6681ec6eaa24b028ca881f7a3d988c2e8c1f8c"
+  },
+  "review_sha256s": [
+    "0e900cf2d087fe8280317ab79c979ad341d016440753766d0ab072f14542875d"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-c244997feefea0ee160556dba461716f",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c825e9ef9fa03736407ef3a46cbcbbcdf1d3da8e857e3c2a5ba0f85a441c9bcc"
+}
