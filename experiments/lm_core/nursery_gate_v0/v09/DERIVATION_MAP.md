@@ -111,3 +111,26 @@ organisms (D10 / D13).
 
 Each derived number replaces a hand-set one only after a dev check. A registered run must then show the derived organism
 is at least as good as the tuned one.
+
+## Worked example, result: the corruption-matching clamp FAILS its check (`artifacts/dev/derive_clamp_kappa.log`)
+
+Tangential back-action force on observed sensory units, measured in TRAINED G2 organisms (48 per cue, seeds 101–102):
+
+| Clamp | B rms / p90 | Predicted κ* (p90) | Clamp used | Phase deviation |
+|---|---|---|---|---|
+| ×1 | 0.85–1.0 / 1.5–1.7 | 4.1–4.9 | 6 | 0.19–0.22 rad |
+| ×16 | ≈ 3.0 / ≈ 5.0 | 13.9–14.3 | 96 | 0.03 rad |
+
+**The principle predicts W1's clamp of 6 is already sufficient.** Yet stiffening it roughly doubles G2 (D10, D13), so
+the principle is REFUTED as the governing criterion.
+
+**Reading.** Back-action damage is not noise of equal magnitude. By the exact capture law (B), it is SYSTEMATIC: it drags
+each input toward the reader's own current state, a self-confirming bias that corrupts the learning contrast.
+
+**Revised hypothesis (step 2b, `derive_capture_collapse.py`).** The governing variable is the capture fraction
+c = B / (κ_t + B):
+- B: the measured back-action force;
+- κ_t: the tangential clamp stiffness.
+
+**Test.** G2 across six bodies (×1, ×4, ×16, ×32, phase-only, amplitude-only), which vary stiffness and amplitude
+independently, should collapse onto one monotone curve in c, with no fitted parameter.
