@@ -1,0 +1,27 @@
+{"body": "x4", "seed": 101, "rho_T": 0.7088, "T_norm": 0.6525, "mass_on_rule_support": 0.6259, "G2_test": 0.25, "G2_train": 0.8417, "sleeps_accepted": 2}
+{"body": "x1", "seed": 101, "rho_T": 0.6345, "T_norm": 0.611, "mass_on_rule_support": 0.5505, "G2_test": 0.1458, "G2_train": 0.8042, "sleeps_accepted": 2}
+{"body": "x32", "seed": 101, "rho_T": 0.6735, "T_norm": 0.8216, "mass_on_rule_support": 0.5758, "G2_test": 0.3611, "G2_train": 0.85, "sleeps_accepted": 3}
+{"body": "x16", "seed": 101, "rho_T": 0.7345, "T_norm": 0.8674, "mass_on_rule_support": 0.7063, "G2_test": 0.6111, "G2_train": 0.9042, "sleeps_accepted": 3}
+{"body": "amp16", "seed": 101, "rho_T": 0.0, "T_norm": 0.0, "mass_on_rule_support": 0.0, "G2_test": 0.1875, "G2_train": 0.45, "sleeps_accepted": 0}
+{"body": "phase16", "seed": 101, "rho_T": 0.6815, "T_norm": 0.5849, "mass_on_rule_support": 0.6251, "G2_test": 0.3681, "G2_train": 0.8792, "sleeps_accepted": 2}
+{"body": "x16", "seed": 102, "rho_T": 0.6447, "T_norm": 0.8392, "mass_on_rule_support": 0.6329, "G2_test": 0.5417, "G2_train": 0.9375, "sleeps_accepted": 3}
+{"body": "x4", "seed": 102, "rho_T": 0.6506, "T_norm": 0.7746, "mass_on_rule_support": 0.6028, "G2_test": 0.4444, "G2_train": 0.9208, "sleeps_accepted": 3}
+{"body": "x1", "seed": 102, "rho_T": 0.6713, "T_norm": 0.8042, "mass_on_rule_support": 0.634, "G2_test": 0.3264, "G2_train": 0.8708, "sleeps_accepted": 3}
+{"body": "x32", "seed": 102, "rho_T": 0.6891, "T_norm": 0.9161, "mass_on_rule_support": 0.6431, "G2_test": 0.4583, "G2_train": 0.8667, "sleeps_accepted": 3}
+{"body": "phase16", "seed": 102, "rho_T": 0.6173, "T_norm": 0.6257, "mass_on_rule_support": 0.5685, "G2_test": 0.2222, "G2_train": 0.8583, "sleeps_accepted": 3}
+{"body": "amp16", "seed": 102, "rho_T": 0.0, "T_norm": 0.0, "mass_on_rule_support": 0.0, "G2_test": 0.0903, "G2_train": 0.425, "sleeps_accepted": 0}
+{"body": "x1", "seed": 103, "rho_T": 0.6604, "T_norm": 0.6192, "mass_on_rule_support": 0.5261, "G2_test": 0.2986, "G2_train": 0.7542, "sleeps_accepted": 2}
+{"body": "x16", "seed": 103, "rho_T": 0.6872, "T_norm": 0.8888, "mass_on_rule_support": 0.6476, "G2_test": 0.7292, "G2_train": 0.9167, "sleeps_accepted": 3}
+{"body": "x4", "seed": 103, "rho_T": 0.6678, "T_norm": 0.5218, "mass_on_rule_support": 0.5374, "G2_test": 0.1319, "G2_train": 0.9, "sleeps_accepted": 1}
+{"body": "x32", "seed": 103, "rho_T": 0.6116, "T_norm": 0.9207, "mass_on_rule_support": 0.5692, "G2_test": 0.4653, "G2_train": 0.8792, "sleeps_accepted": 3}
+{"body": "amp16", "seed": 103, "rho_T": 0.0, "T_norm": 0.0, "mass_on_rule_support": 0.0, "G2_test": 0.125, "G2_train": 0.375, "sleeps_accepted": 0}
+{"body": "phase16", "seed": 103, "rho_T": 0.7773, "T_norm": 0.6038, "mass_on_rule_support": 0.7244, "G2_test": 0.5347, "G2_train": 0.9125, "sleeps_accepted": 2}
+
+body       rho_T rule-mass  G2 test G2 train sleeps
+x1         0.655     0.570    0.257    0.810    2.3
+x4         0.676     0.589    0.275    0.888    2.0
+x16        0.689     0.662    0.627    0.919    3.0
+x32        0.658     0.596    0.428    0.865    3.0
+phase16    0.692     0.639    0.375    0.883    2.3
+amp16      0.000     0.000    0.134    0.417    0.0
+Spearman(rho_T, G2 test) over 18 points: 0.593

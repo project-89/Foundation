@@ -334,3 +334,27 @@ held-out 0.26.
 **Measured.** The learned T's alignment ρ_T with the ideal rule tensor.
 
 **Prediction.** ρ_T is high in stiff bodies and tracks G2.
+
+### T4 result: the memorization hypothesis is REFUTED in its strong form (`toy_t4_rule_alignment.py`)
+
+Learned organ vs the ideal rule tensor (G2, 48 per cue, seeds 101–103):
+
+| Body | ρ_T | Rule-support mass | G2 test | G2 train |
+|---|---|---|---|---|
+| ×1 | 0.655 | 0.57 | 0.26 | 0.81 |
+| ×4 | 0.676 | 0.59 | 0.28 | 0.89 |
+| ×16 | 0.689 | 0.66 | 0.63 | 0.92 |
+| ×32 | 0.658 | 0.60 | 0.43 | 0.87 |
+| phase16 | 0.692 | 0.64 | 0.375 | 0.88 |
+| amp16 | 0 (no T) | — | 0.13 | 0.42 |
+
+- **Spearman(ρ_T, G2) = 0.59**, driven mostly by amp16's zero.
+- **Every body that learns at all learns an about-equally rule-like organ** (ρ about 0.66–0.69, so ρ² ≈ 0.45 rule).
+
+**Combined with T3** (the perfect organ reads equally everywhere): the body limits the READOUT of an IMPERFECT organ.
+The T2 reading is that the off-rule part exerts a wrong pattern-completion pull on held-out inputs, which a stiff clamp
+neutralizes.
+
+**Decisive test (T5, `toy_t5_swap.py`).** Train in body X, read in body Y, for three bodies.
+
+**Prediction.** The READ body sets accuracy, whichever body trained the organ.
