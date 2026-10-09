@@ -481,3 +481,27 @@ protect and replay, they do not answer.
 **The decisive registered claims:**
 - GEN_G2_BEATS_DIGITAL_GUARDED: G2 against equal-storage KV and the reservoir, which score about 0 on G2.
 - G2 above the plain v0.6 organ, which beat v0.8.
+
+## Correction from the v0.9 Review (Work lmw2-c244997f, Review 0e900cf2): the back-action reading is CONFOUNDED
+
+**The confound.** The referee measured that the stiff clamp also raises the observed sensory sites' AMPLITUDE (mean
+2.07 → 4.67), so the organ's drive on observed pairs grows about 5×. This affects the dev evidence for the reciprocity
+mechanism in two places:
+- **C4/C5.** A stiffer clamp both (a) reduces back-action phase deviation, the theorem's mechanism, and (b) raises
+  feature amplitude, i.e. organ signal against noise. C5's back-action EDGE scaling with κ fits (a) but does not
+  exclude (b).
+- **D12.** That training with a smaller cap did not help, while a stiffer clamp did, is ALSO what (b) predicts.
+
+**What the registered run isolates:**
+- The READ effect: +0.133 on G2, 5/5 seeds, identical training. This is clean.
+- The body effect (+0.118, 3/5) is confounded. The run has no clamp ×1 + organ-read cell.
+
+**Needed before citing "reciprocity" as the mechanism.** A PHASE-ONLY clamp: pin the sensory phases at stiffness κ
+while holding their amplitude fixed at W1's level. Or the converse: raise amplitude without raising phase stiffness.
+**The theorem (`ReciprocalBackAction.lean`) is unaffected as mathematics.** Its EMPIRICAL attribution in the organism
+is open.
+
+**Other Review corrections to this log:**
+- The R5 failure is structural to the organ-only read: the same net revises under vote_fam (0.62). It is not "the gate
+  blocks it".
+- Retention is not improved over v0.8's own registration (0.853 vs 0.858).
