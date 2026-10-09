@@ -393,3 +393,39 @@ So the register network LEAKS into the organ's read despite the quench, most in 
 
 **T6 (`toy_t6_register_leak.py`).** Read the trained organism's organ with the default quench 4, quench 16, and the
 hidden layer disconnected.
+
+### T6 result: REGISTER LEAKAGE CONFIRMED (`toy_t6_register_leak.py`)
+
+Organ read of TRAINED organisms (G2, 48 per cue, seeds 101–103):
+
+| Body | Default quench 4 | Quench 16 | Hidden DISCONNECTED | Fresh body (T5) | Hidden \|w\| at quench 4 |
+|---|---|---|---|---|---|
+| ×1 | 0.257 | 0.338 | **0.438** | 0.435 | 0.33 |
+| phase16 | 0.375 | 0.454 | **0.590** | 0.586 | 0.29 |
+| ×16 | 0.627 | 0.639 | **0.697** | 0.685 | 0.37 |
+
+**The leak.**
+- The quenched register units still run at \|w\| of about 0.3 during the "organ-only" read. They are subcritical and
+  bistable, driven by their learned P–H couplings.
+- They depress the organ's answer.
+- Disconnecting the hidden layer at read recovers the fresh-body accuracy exactly.
+- A stronger quench helps only partly.
+
+**Fix (PARAMETER-FREE).** GATE the register couplings out during the organ read: disconnection, not a tuned quench.
+The gain is:
+- +0.07 G2 at ×16;
+- +0.18 at ×1;
+- +0.22 at phase16 (dev, 48 per cue).
+
+The v0.9 registered "organ-only read" leaked in this way.
+
+**Derivation link.** The quench row of the map ("must exceed the Landau bistability threshold") is answered by
+replacing the number with a gate. One hand-set number is retired.
+
+**G2 decomposition (dev, 48 per cue).** Four factors:
+- ceiling about 0.76 (the channel; T3);
+- organ quality (the training body; T5 rows);
+- readout body (T5 columns);
+- register leak (T6).
+
+Phase stiffness acts on the second and third. The gate removes the fourth.
