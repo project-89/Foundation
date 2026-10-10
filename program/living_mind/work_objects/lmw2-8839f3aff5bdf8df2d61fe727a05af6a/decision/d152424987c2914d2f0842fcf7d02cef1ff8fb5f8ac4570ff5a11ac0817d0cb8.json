@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "142ec0e260d828712e5817130dfc5b8e22c8f80d0a76f6db0ea8ff31d7754a17",
+    "3344210ee9296bf0e6f5eed256c6fee593d85971d78dc1731b69070241c3a17f",
+    "b5d8e9cc96f49a04d9f5ed5c1d280cccbdfadd90a9c63c66f07f6f424513d71f"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-organism-v091",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8839f3aff5bdf8df2d61fe727a05af6a",
+          "experiments/lm_core/research_manifests/lmw2-8839f3aff5bdf8df2d61fe727a05af6a.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/v09/artifacts/v091_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-8839f3aff5bdf8df2d61fe727a05af6a"
+        ]
+      },
+      "statement": "Rung 0 development evidence, v0.9.1 organism (v0.9 body and dense organ plus a digital consistency organ and familiarity arbitration held in the learner; gated read), W1 seeds 31-35 only. PRIMARY passed as registered: G2 0.810, 5/5 >= 0.40, over KV, reservoir and one dev-tuned MLP (0.00-0.007, split-floored); G2 mean -0.083 vs twin-cls (mean test, slack 0.017; seed 34 -0.458; -0.136 vs twin-rule). GEN_G1 5/5. Rule organ +0.20 (4/5). R2 4/5, R4-R6 fail; memorization far below twin. Algorithmic, not substrate; no per-seed parity or capability claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "fc17bb6e84ace5e3cf3213db58b2f3755eb9952f19d68fbaeead52c0f335bb37",
+    "role": "decision_maker",
+    "session_id": "20261010T044907Z-fresh-lm-core-evidence-adjudicator-27af750f"
+  },
+  "display_id": "NURSERY_V091_DERIVED_CONSISTENCY_CLS",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20261009T213243Z-codex-retention-sensitivity-v12-author-231fd31f",
+      "20261009T213458Z-codex-retention-builder-v1-4-456f327d",
+      "20261010T044253Z-fresh-lm-core-software-referee-07b71a27"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "b742220770994735d84b24c6747176cf10778aec",
+  "integration_tree": "ac83d300fabb668dccb27926ee0538fe18001539",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8839f3aff5bdf8df2d61fe727a05af6a",
+      "experiments/lm_core/research_manifests/lmw2-8839f3aff5bdf8df2d61fe727a05af6a.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v091_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8839f3aff5bdf8df2d61fe727a05af6a"
+    ]
+  },
+  "object_sha256": "d152424987c2914d2f0842fcf7d02cef1ff8fb5f8ac4570ff5a11ac0817d0cb8",
+  "object_type": "decision",
+  "prepublication_commit": "4e191d3388d260865594e46ec9b00e2279f209d4",
+  "prepublication_tree": "6dd4a02c81c068992a6d7cb2ceab2b34c41e9cba",
+  "report": {
+    "bytes": 6997,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8839f3aff5bdf8df2d61fe727a05af6a/V091_TOY_DECISION.md",
+    "sha256": "fc17bb6e84ace5e3cf3213db58b2f3755eb9952f19d68fbaeead52c0f335bb37"
+  },
+  "review_sha256s": [
+    "b5d8e9cc96f49a04d9f5ed5c1d280cccbdfadd90a9c63c66f07f6f424513d71f"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-8839f3aff5bdf8df2d61fe727a05af6a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "142ec0e260d828712e5817130dfc5b8e22c8f80d0a76f6db0ea8ff31d7754a17"
+}
