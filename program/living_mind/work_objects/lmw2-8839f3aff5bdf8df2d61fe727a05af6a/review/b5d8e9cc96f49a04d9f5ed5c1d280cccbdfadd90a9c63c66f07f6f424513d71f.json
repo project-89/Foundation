@@ -1,0 +1,139 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_REPRODUCIBILITY",
+      "description": "Code diff registration->run empty (non-artifact); candidate changes only artifacts+receipt; artifact sha256 match inventory; analysis.json reproduces byte-identical and stdout sha equals receipt; seeds 31-35 only, dev used 101-104.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Independent script reproduces every token, rung and mean diff incl. TWIN_PARITY_G2 -0.0833 (slack 0.0167), RULE_ORGAN min pass margin +0.111, CONSOLIDATION margin +0.194; no discrepancy.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREREG_FIDELITY",
+      "description": "analyze_v091.py matches PREREG_V091.md: thresholds, arms, roles, primary=AND, mean parity, NO_MEMORY vs v091-no-rule, W1 rungs vs own frozen/shuffled; 80 rows complete.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_IMPLEMENTATION",
+      "description": "Training bit-identical to v0.9 (train_success, T_absmean equal across cand/v09/no-rule); organ from action-split clusters at theta*, rho*(N_eff), abstention; read never uses archive; controls as specified. Only wording gap (P2-5).",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "BASELINE_VALIDITY",
+      "description": "Arms are valid trained learners (MLP A 0.98, G1 0.93) but G2=0.000/0.007 is a structural Latin-square floor (0/6 neighbour cells correct, 5 seeds), so the +0.15 margin is uninformative beyond G2>=0.40; only 3 digital learners.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "TWIN_FAIRNESS",
+      "description": "Twin is fair (reward-only, same budget/thresholds, digital rows rerun identical) but parity is conditional on twin-cls: vs rule-only twin the mean gap is -0.136 and would fail -0.10; memorization far below twin.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "SEED_34_AND_INTERPRETATION",
+      "description": "Mean parity carried by four seeds; seed 34 -0.458 (rule organ kept 44/112 entries). Re-evaluating same trained states: mean diff -0.091+/-0.017, P(pass)~0.71. Rule organ replaced a better dense read on seed 34.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "DETERMINISM_LEAKAGE_BYTES",
+      "description": "Reruns bit-exact (45 digital rows, 5 candidate G2 suites); no train/test cue leakage; archive-disconnect holds; KV 455-entry budget verified; P_mem (~17%) unbudgeted but non-decisive.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "outcome": "resisted"
+    }
+  ],
+  "display_id": "NURSERY_V091_DERIVED_CONSISTENCY_CLS",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20261009T213458Z-codex-retention-builder-v1-4-456f327d"
+  },
+  "object_sha256": "b5d8e9cc96f49a04d9f5ed5c1d280cccbdfadd90a9c63c66f07f6f424513d71f",
+  "object_type": "review",
+  "prepublication_commit": "5cf384079400090a33e8b2b887c953ee01c623c8",
+  "prepublication_tree": "a5e6a0fabc9571b780f5c3feadca4dc454ded0dd",
+  "punches": [
+    {
+      "description": "TWIN_PARITY_G2 is a mean pass (slack 0.017) carried by 4 seeds; seed 34 is -0.458; eval-draw re-evaluation gives -0.091+/-0.017, pass prob ~0.71. Decision must not claim per-seed or robust parity.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "punch_id": "P2-1",
+      "severity": "P2"
+    },
+    {
+      "description": "Parity reference is twin-cls (-0.083); vs twin-rule -0.136 (fails -0.10). Memorization far below twin (A -0.15, A12 -0.21, A24 -0.42); R2 4/5, R4/R5/R6 fail. Scope claim to G1/G2 held-out.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "punch_id": "P2-2",
+      "severity": "P2"
+    },
+    {
+      "description": "GEN_G2_BEATS_TRAINED_DIGITAL compares to learners pinned at the split's Latin-square floor; margin ~ G2 itself. Drop 'every trained digital learner'; name KV, reservoir, one dev-tuned reward-only MLP.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "punch_id": "P2-3",
+      "severity": "P2"
+    },
+    {
+      "description": "Seed 34: rule organ recalls only 44/112 true entries (none false) from the 128-entry archive; arbitration lacks a quality guard so rule read (0.451) replaced a better dense read (0.653); twin is unconstrained.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "punch_id": "P2-4",
+      "severity": "P2"
+    },
+    {
+      "description": "Rule organ, prototypes, arbitration live in the learner; org.T keeps only the dense organ and T_rule is swapped in per read ('written into body' inaccurate). 'Zero fitted' = zero tuned: theta* bakes W1 constants, S_T hand-set, Lean is exact-Z4 only.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "punch_id": "P2-5",
+      "severity": "P2"
+    },
+    {
+      "description": "analysis.json retains the unguarded W1 GEN_G2_BEATS_DIGITAL (true, 5/5), declared not citable in PREREG.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "punch_id": "P3-1",
+      "severity": "P3"
+    },
+    {
+      "description": "Prototype member cues P_mem (80-83 literal unit cues, ~20 KB, ~17% of 120,320 B) are outside the equal-bytes KV budget; no token is sensitive to it.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "punch_id": "P3-2",
+      "severity": "P3"
+    },
+    {
+      "description": "Seed 34 G2 0.451 is only 0.051 over the 0.40 floor (eval-draw P(>=0.40)~0.69) and CONSOLIDATION margin 0.044 over 0.15; 4/5 token rules still hold.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "punch_id": "P3-3",
+      "severity": "P3"
+    },
+    {
+      "description": "Dev optimism visible: bandit A 0.946 (dev) vs 0.844, G2 0.858 vs 0.810; PairPolicy dev baseline (0.01) was not registered.",
+      "evidence_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+      "punch_id": "P3-4",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 5745,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-8839f3aff5bdf8df2d61fe727a05af6a/V091_TOY_REVIEW.md",
+    "sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "ad5893e53fe51768b8b818bd635f756efb6adcb5c253360d427286e29832a2e8",
+    "role": "software_reviewer",
+    "session_id": "20261010T044253Z-fresh-lm-core-software-referee-07b71a27"
+  },
+  "schema_version": 2,
+  "target_sha256": "3344210ee9296bf0e6f5eed256c6fee593d85971d78dc1731b69070241c3a17f",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-8839f3aff5bdf8df2d61fe727a05af6a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "142ec0e260d828712e5817130dfc5b8e22c8f80d0a76f6db0ea8ff31d7754a17"
+}
