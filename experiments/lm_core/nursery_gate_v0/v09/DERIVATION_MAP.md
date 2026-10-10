@@ -600,3 +600,29 @@ it stays low.
 - **The result is a Pareto improvement over v0.9:** G2 +0.18, memorization unchanged.
 - **The organism trails its digital twin by 0.03 on G2 and matches it on G1.**
 - **It trails the twin on memorization** (A24 0.53 vs 0.84), because the twin's lookup is unconstrained.
+
+## v0.9.1 registered result (Work lmw2-8839f3af; seeds 31–35) and the POST-HOC seed-34 diagnosis
+
+**Registered outcome.**
+- **PRIMARY PASSED:** GEN_G2_BEATS_TRAINED_DIGITAL 5/5 AND TWIN_PARITY_G2 (mean −0.083 ≥ −0.10).
+- **Every secondary token passed;** R2/R4/R5/R6 fail.
+- **Candidate G2:** 0.875 / 0.924 / 0.917 / **0.451** / 0.882 (mean 0.810).
+  - twin-cls 0.893; twin-rule 0.946; no-rule 0.611; v0.9 0.561; MLP / KV / reservoir ≈ 0.00.
+
+**POST-HOC (labelled; registered seeds used for diagnosis only)** (`posthoc_seed34*.py`, `posthoc_noise_ceiling.py`,
+`artifacts/dev/posthoc_*`):
+- **The rerun reproduces exactly**, so the run is deterministic.
+- **Familiarity routing was fine on seed 34** (2.8% of held-out flagged familiar).
+- **The rule organ itself failed:** 16 of 64 ideal entries kept, ρ to the ideal 0.28 (seed 32: 56/64, 0.72).
+- **The archive was healthy:** all 10 training cues covered, pure clusters, each agreeing with the ideal (mean cos
+  0.80–0.94).
+- **The clusters were uniformly SMALL** (7–11 entries). A unanimous rule entry's cross-cluster resultant is lowered by
+  within-cluster phase noise: median 0.923, against ρ\*(N_eff) ≈ 0.947. **Rule entries were vetoed by NOISE, not
+  dissent.** This is exactly the scope limit stated in Lean `ConsistencyThreshold` ("nothing about noisy phases").
+- **NOISE-CORRECTED threshold (parameter-free):** threshold = ρ\*(N_eff) × C_max, where C_max = Σ n_b r_b / Σ n_b.
+  - r_b is cluster b's own phase reliability: the unbiased population resultant from its within-cluster resultant R_b,
+    r_b = √((n_b R_b² − 1)/(n_b − 1)).
+  - **Seed 34:** ideal coverage 16 → 64/64; rule-organ digital accuracy 0.576 → 0.944.
+  - **Seed 32:** 0.882 → 0.875 (unchanged).
+- **The v0.9.2 candidate, therefore:** validate on dev seeds, then a fresh registration. Formal: extend
+  ConsistencyThreshold with a noisy-vote bound (unanimous resultant ≥ the weighted mean reliability).
