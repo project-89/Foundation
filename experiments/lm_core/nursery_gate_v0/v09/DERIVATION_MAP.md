@@ -733,3 +733,35 @@ G1: all variants 0.996–0.998.
 **Root cause: v0.9's wake behaviour never consults the rule organ,** so hard cues stay unrewarded and the generalizer
 starves. The digital twin acts WITH its organ. → **D22: rule-guided wake.** The v0.9 slow-system proposal for
 unfamiliar cues couples the rule organ when it holds drive. Smoke at 32/cue: seed 107 G2 0.833 (rule-only 0.910).
+
+### D22: RULE-GUIDED WAKE closes the loop: the physical-consistency organism (`probe_d22_rule_guided_wake.py`)
+
+| Dev (G2/G1 101–108; bandit/ladder 101–104) | v0.9.1 D17b | D20 | **D22** |
+|---|---|---|---|
+| G2 held-out arbitrated (min) | 0.858 | 0.832 (0.41) | **0.904 (0.854)** |
+| G2 rule-only | — | 0.856 | **0.929** |
+| G1 | 0.986 | 0.997 | **0.997** |
+| bandit A/B/AafterB | 0.946/0.733/0.903 | 0.965/0.731/0.859 | **0.972/0.712/0.899** |
+| A12/A24 | 0.780/0.533 | 0.797/0.512 | **0.775/0.533** |
+
+- **Seed 107 goes from 0.41 to 0.917.** The rule organ proposed on 83% of G2/G1 wake episodes (11–47% in bandit,
+  where it is mostly empty).
+- **The organism now sits at or above twin-cls** (0.89) and near twin-rule (0.93–0.95).
+
+**The v0.9.2 candidate = the physical-consistency organism:**
+1. v0.9 body and dense EP memorizer (unchanged sleep).
+2. Online prototypes (wake).
+3. Each prototype replayed through the body (K = 4) and turned into a body-measured drive.
+4. Local coherence-gated plasticity (soft, exact ρ\*(N_eff), reliability-weighted votes) produces T_rule.
+5. Rule-guided wake proposals.
+6. Familiarity arbitration with rule abstention, and the gated read.
+
+**Hand-set, disclosed:**
+- S_T;
+- K = 4 (a sampling budget; converged by D19);
+- N_PROTO_MAX;
+- the silencing quench (16);
+- the memorizer's EP parameters;
+- the W1 constants inside θ\*.
+
+**Learner-side, disclosed:** the prototype table and the familiarity gate.
