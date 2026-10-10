@@ -1,0 +1,56 @@
+{
+  "claim": {
+    "claim_id": "nursery-organism-v092",
+    "max_rung": 0,
+    "statement": "Rung 0 development evidence only: Gate-rung and token outcomes of the v0.9.2 physical-consistency organism on fresh seeds 41-45 in W1, bounded to this organism, W1's Fourier codes and these splits; organ values from body-measured drives and local coherence-gated plasticity, while the prototype table and familiarity gate remain learner-side; no capability, growth, substrate-advantage, retention-over-time or physical-law claim; twin parity is a mean non-inferiority criterion against unconstrained digital references; design selected on dev seeds (disclosed)."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_gate_v0/v09/run_v092.py",
+      "--out",
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v092_registered"
+    ],
+    "command_id": "RUN_NURSERY_V092_PHYSICAL_CONSISTENCY",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_V092_PHYSICAL_CONSISTENCY",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "fb5377e12784b4d2e0c010f662834c793570c00a9b8d783214351e24ae22653f",
+      "hypothesis_id": "LMHYP-0012",
+      "relation": "test",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "test",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "test",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": null,
+  "question": "Pre-registered in experiments/lm_core/nursery_gate_v0/v09/PREREG_V092.md. On fresh seeds 41-45 in world W1 (all suites), does the v0.9.2 physical-consistency organism -- online prototypes replayed through the body, body-measured drives, local coherence-gated plasticity at the exact rho*(N_eff) (Lean CoherenceGatedPlasticity, ConsistencyThreshold), rule-guided wake, familiarity arbitration -- pass PRIMARY = ROBUST_G2 (G2 >= 0.75 on all 5 seeds) AND PARITY_G2_TWIN_RULE (mean G2 within 0.10 of the digital twin's rule organ), and the secondary tokens (PARITY_G2_TWIN_L1, PARITY_G1_TWIN_RULE, RULE_ORGAN_EFFECT_G2, NO_MEMORY_REGRESSION, CONSOLIDATION_EFFICACY_G2, BEATS_EQUAL_STORAGE_G1/G2, ARCHIVE_DISCONNECTED) and the Gate rungs? Stated prior: PRIMARY 0.55; R4-R6 fail. Design selected on dev seeds 101-108 (disclosed).",
+  "question_key": "nursery-v092-physical-consistency-registered",
+  "read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/nursery_gate_v0/v09/artifacts/v092_registered"
+  ]
+}
