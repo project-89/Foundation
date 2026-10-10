@@ -626,3 +626,66 @@ it stays low.
   - **Seed 32:** 0.882 → 0.875 (unchanged).
 - **The v0.9.2 candidate, therefore:** validate on dev seeds, then a fresh registration. Formal: extend
   ConsistencyThreshold with a noisy-vote bound (unanimous resultant ≥ the weighted mean reliability).
+
+## PHYSICAL CONSISTENCY (2026-10-10, Michael: "work on the physical consistency now")
+
+**Goal.** v0.9.1's rule organ is computed by a DIGITAL pass over the literal archive (Review P2-5). Can the same
+inductive bias be produced by LOCAL coupling dynamics driven by drives MEASURED IN THE BODY?
+
+**Canon search (standing rule).** Foundation Lean, docs and experiments, plus the parent repo, were grepped for
+synaptic tagging, coherence-gated plasticity, heterosynaptic, order-parameter consolidation and unanimity.
+- **W1 dev README §5 already PROVED the anti-generalization** of unpruned Hebbian accumulation over a partial factor
+  set ("residual = −held-out complement"). The strong-baseline finding re-derived it; cite it there.
+  `kappa_T` = heterosynaptic depression, chosen as "a standard synaptic-competition principle".
+- **Parent exp117 / 122_living_language** "coherence-gated plasticity" is eligibility × advantage with L2 decay
+  (REINFORCE-like), not a consistency rule.
+- **The canon coherence gate** (`ep_vehicle/coherence_gate.py`) is an EP-precondition certificate. It carries the
+  canonical PLM threshold τ\* = R0(K_BKT) = 0.303 (noted, not used).
+- **No canon mechanism computes cross-experience phase consistency.** This mechanism is NEW.
+
+**Coherence-gated plasticity (CGP), the local rule.** Each sleep-time cluster b is replayed as one block. Each organ
+coupling receives the block drive S_b (the sum of its per-replay drives) and keeps three integrators:
+- Z = Σ_b w_b S_b/|S_b|: its PHASE locks to the drives (a phase oscillator entrained by replay);
+- W = Σ_b w_b;
+- V = Σ_b w_b r̄_b, where r̄_b is the reliability of the block-mean phase, computed from the block's own resultant.
+
+Its strength is the rectified margin a = max(0, |Z|/W − ρ\*(N_eff)·V/W), with phase arg Z.
+- **Averaged drift** = W·(C − ρ\*·C_max): exactly the noise-corrected consistency criterion, computed by each coupling
+  from its own drive history, with no global pass over the archive.
+- **The rectifier makes it a SOFT threshold** (lasso-like): marginal entries get small weight.
+
+**Drives measured in the body:**
+- x_e = (TM(nudge to) − TM(nudge away))/(2ν), the EP contrast of triple moments;
+- organ off, registers quenched and disconnected;
+- unobserved sensory units silenced ("no input, no oscillation"), so unobserved pairs ~abstain;
+- the same seed for to/away, so target-independent junk cancels.
+
+**Remaining digital steps (disclosed):** the block identity (the sleep-time clustering) and the familiarity
+arbitration. D18 tests the organ itself.
+
+### D18/D18b: the local rule works; body drives are clean; per-stimulus EVIDENCE is the bottleneck (`probe_d18*`)
+
+Dev seeds 101–108, the v0.9.1 organism, rule organ built at the trained state from the SAME archive:
+
+| G2 held-out (arbitrated) | mean | min | rule entries kept / spurious |
+|---|---|---|---|
+| registered digital organ | 0.873 | 0.778 | 42 / 36 |
+| **local CGP rule, literal drives, exact threshold** | **0.865** | 0.708 | 48 / 38 |
+| CGP, BODY drives, exact threshold | 0.528 | 0.326 | 12 / 12 |
+| post-hoc noise-corrected threshold, literal (the seed-34 "fix") | 0.762 | **0.250** | 64 / 94 |
+| noise-corrected, BODY, soft | 0.743 | 0.194 | 63 / 116 |
+
+G1: every variant 0.96–1.00.
+
+- **The local rule computes consistency.** It matches the digital pass (0.865 vs 0.873).
+- **The post-hoc noise-ceiling fix FAILS dev.** It admits training-consistent spurious entries, and seeds 101/107
+  collapse. The v0.9.2 candidate as drafted is withdrawn.
+- **Body-measured drives are high quality (`d18b_body_drive_quality.log`):**
+  - per-replay phase agreement with the literal drive is cos 0.94–0.95;
+  - unobserved pairs come out ~500× weaker (0.009 vs 5.0): physical abstention works;
+  - the residual offset is a constant 3–4° (constancy R 0.97–0.98).
+- **The root cause is that rule-entry consistency is NOISE-LIMITED even with literal drives** (median 0.87–0.92, below
+  ρ\* = 0.953). The archive keeps only ~8 pre-commit samples per cluster, and any added noise (body: −0.02–0.03;
+  small clusters: seed 34) drops rule entries.
+- **The fix is more evidence per stimulus, not a lower threshold.** → D19: online prototypes (every rewarded
+  presentation) replayed through the body.

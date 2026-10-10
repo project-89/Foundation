@@ -1,0 +1,14 @@
+== G2 held-out, dev seeds [101, 102, 103, 104, 105, 106, 107, 108]  (clusters [10, 10, 10, 9, 10, 9, 9, 9])
+  V1_registered              rule-only 0.869 min 0.708 | arbitrated 0.873 min 0.778 [0.917, 0.792, 0.944, 0.778, 0.903, 0.917, 0.875, 0.861] | ideal_cov 42/64 spurious 36 rho 0.58
+  V1b_registered_recomputed  rule-only 0.888 min 0.743 | arbitrated 0.875 min 0.736 [0.91, 0.868, 0.938, 0.736, 0.931, 0.896, 0.861, 0.861] | ideal_cov 48/64 spurious 38 rho 0.62
+  V2_lit_hard_noise          rule-only 0.765 min 0.229 | arbitrated 0.762 min 0.250 [0.569, 0.861, 0.924, 0.924, 0.882, 0.896, 0.25, 0.792] | ideal_cov 64/64 spurious 94 rho 0.70
+  V3_lit_soft_noise          rule-only 0.792 min 0.090 | arbitrated 0.790 min 0.104 [0.715, 0.91, 0.965, 0.938, 0.903, 0.896, 0.104, 0.889] | ideal_cov 64/64 spurious 94 rho 0.67
+  V5_BODY_hard_noise         rule-only 0.700 min 0.243 | arbitrated 0.703 min 0.271 [0.493, 0.847, 0.889, 0.861, 0.847, 0.792, 0.271, 0.625] | ideal_cov 63/64 spurious 116 rho 0.68
+  V4_BODY_soft_noise         rule-only 0.751 min 0.194 | arbitrated 0.743 min 0.194 [0.556, 0.875, 0.938, 0.889, 0.847, 0.875, 0.194, 0.771] | ideal_cov 63/64 spurious 116 rho 0.62
+== G1 held-out, dev seeds [101, 102, 103, 104, 105, 106, 107, 108]  (clusters [9, 10, 9, 9, 8, 10, 9, 10])
+  V1_registered              rule-only 0.990 min 0.979 | arbitrated 0.988 min 0.972 [0.993, 0.972, 1.0, 0.979, 1.0, 0.972, 0.993, 0.993] | ideal_cov 8/64 spurious 94 rho 0.08
+  V1b_registered_recomputed  rule-only 0.992 min 0.979 | arbitrated 0.990 min 0.965 [1.0, 1.0, 1.0, 0.972, 0.993, 0.965, 0.986, 1.0] | ideal_cov 10/64 spurious 119 rho 0.10
+  V2_lit_hard_noise          rule-only 0.999 min 0.993 | arbitrated 0.996 min 0.986 [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 0.993, 1.0] | ideal_cov 16/64 spurious 194 rho 0.13
+  V3_lit_soft_noise          rule-only 0.997 min 0.993 | arbitrated 0.996 min 0.986 [1.0, 0.993, 0.993, 1.0, 0.993, 0.986, 1.0, 1.0] | ideal_cov 16/64 spurious 194 rho 0.13
+  V5_BODY_hard_noise         rule-only 0.999 min 0.993 | arbitrated 0.995 min 0.986 [1.0, 1.0, 1.0, 0.993, 0.993, 0.986, 0.993, 0.993] | ideal_cov 16/64 spurious 206 rho 0.13
+  V4_BODY_soft_noise         rule-only 0.996 min 0.979 | arbitrated 0.996 min 0.986 [1.0, 1.0, 0.993, 1.0, 0.993, 0.986, 0.993, 1.0] | ideal_cov 16/64 spurious 206 rho 0.13

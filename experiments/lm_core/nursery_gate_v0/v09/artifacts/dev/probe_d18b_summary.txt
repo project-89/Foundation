@@ -1,0 +1,16 @@
+== G2 held-out, dev seeds [101, 102, 103, 104, 105, 106, 107, 108]
+  V1_registered              rule-only 0.869 (min 0.708) | arbitrated 0.873 (min 0.778) [0.917, 0.792, 0.944, 0.778, 0.903, 0.917, 0.875, 0.861] | cov 42/64 spur 36
+  V1b_registered_recomputed  rule-only 0.888 (min 0.743) | arbitrated 0.875 (min 0.736) [0.91, 0.868, 0.938, 0.736, 0.931, 0.896, 0.861, 0.861] | cov 48/64 spur 38
+  V8_lit_soft_exact          rule-only 0.877 (min 0.715) | arbitrated 0.865 (min 0.708) [0.889, 0.833, 0.965, 0.708, 0.917, 0.868, 0.875, 0.861] | cov 48/64 spur 38
+  V6_BODY_hard_exact         rule-only 0.611 (min 0.403) | arbitrated 0.576 (min 0.347) [0.771, 0.528, 0.604, 0.507, 0.451, 0.549, 0.854, 0.347] | cov 12/64 spur 12
+  V7_BODY_soft_exact         rule-only 0.550 (min 0.319) | arbitrated 0.528 (min 0.326) [0.722, 0.479, 0.569, 0.5, 0.382, 0.444, 0.806, 0.326] | cov 12/64 spur 12
+  V2_lit_hard_noise          rule-only 0.765 (min 0.229) | arbitrated 0.762 (min 0.250) [0.569, 0.861, 0.924, 0.924, 0.882, 0.896, 0.25, 0.792] | cov 64/64 spur 94
+  V4_BODY_soft_noise         rule-only 0.751 (min 0.194) | arbitrated 0.743 (min 0.194) [0.556, 0.875, 0.938, 0.889, 0.847, 0.875, 0.194, 0.771] | cov 63/64 spur 116
+== G1 held-out, dev seeds [101, 102, 103, 104, 105, 106, 107, 108]
+  V1_registered              rule-only 0.990 (min 0.979) | arbitrated 0.988 (min 0.972) [0.993, 0.972, 1.0, 0.979, 1.0, 0.972, 0.993, 0.993] | cov 8/64 spur 94
+  V1b_registered_recomputed  rule-only 0.992 (min 0.979) | arbitrated 0.990 (min 0.965) [1.0, 1.0, 1.0, 0.972, 0.993, 0.965, 0.986, 1.0] | cov 10/64 spur 119
+  V8_lit_soft_exact          rule-only 0.980 (min 0.958) | arbitrated 0.982 (min 0.951) [1.0, 0.965, 1.0, 0.958, 0.993, 0.951, 1.0, 0.993] | cov 10/64 spur 119
+  V6_BODY_hard_exact         rule-only 0.982 (min 0.958) | arbitrated 0.983 (min 0.944) [1.0, 0.944, 1.0, 0.979, 1.0, 0.958, 0.986, 0.993] | cov 6/64 spur 70
+  V7_BODY_soft_exact         rule-only 0.962 (min 0.903) | arbitrated 0.964 (min 0.889) [0.986, 0.889, 0.993, 0.944, 0.993, 0.938, 0.979, 0.986] | cov 6/64 spur 70
+  V2_lit_hard_noise          rule-only 0.999 (min 0.993) | arbitrated 0.996 (min 0.986) [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 0.993, 1.0] | cov 16/64 spur 194
+  V4_BODY_soft_noise         rule-only 0.996 (min 0.979) | arbitrated 0.996 (min 0.986) [1.0, 1.0, 0.993, 1.0, 0.993, 0.986, 0.993, 1.0] | cov 16/64 spur 206
