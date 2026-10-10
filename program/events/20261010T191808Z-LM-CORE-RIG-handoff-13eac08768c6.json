@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-10-10T19:18:08.047599Z",
+  "branch": "codex/register-29b9907a-1247961a",
+  "commit": "01f459a2d08c841794d4d192f861e8294f049f5f",
+  "content_sha256": "13eac08768c61130017f5a480fe755b1e7e11b29122b5a3616013f036ba19122",
+  "id": "20261010T191808Z-LM-CORE-RIG-handoff-13eac08768c6",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-2d52135324546602c1ecabd529b9907a"
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20261010T191802Z-codex-retention-sensitivity-v12-author-af5671bc",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_V092_PHYSICAL_CONSISTENCY (lmw2-2d52135324546602c1ecabd529b9907a).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
