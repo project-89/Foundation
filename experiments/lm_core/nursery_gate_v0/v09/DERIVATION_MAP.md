@@ -765,3 +765,24 @@ unfamiliar cues couples the rule organ when it holds drive. Smoke at 32/cue: see
 - the W1 constants inside θ\*.
 
 **Learner-side, disclosed:** the prototype table and the familiarity gate.
+
+### D23–D23f: can REGISTERS be the physical prototype store? (`probe_d23*`; G2 dev seed 101, 11 well-carved registers)
+
+| Probe | Result |
+|---|---|
+| D23: recall (engage register, no cue) | absolute agreement with the cue 0.02–0.48; per-site coherence 0.06–0.54 |
+| D23b: + receptive (subcritical) sensory units | relative ≈ 0.33, no real gain |
+| **D23c: KEY QUALITY (read couplings directly)** | **keys store the cue at 0.96–0.998** (n_acc ≥ 12); online prototypes 0.85–0.999 |
+| **D23d: REACTIVATION** (boost engaged hidden +3, sensory −1.5) | per-sample relative recall **0.94**; global phase DRIFTS (absolute 0.32) |
+| **D23e: ONE absolute reference** (one sensory site pinned) | absolute recall on the other 15 sites **0.958** (min 0.925) |
+| D23f: output action code as the reference | fails: \|C_HL\| 0.03 vs keys 0.30; 0.67 even at clamp 64 |
+
+**What this establishes:**
+- **Storage is not the problem.** Register keys are excellent physical circular-mean prototypes.
+- **Reactivation needs a boost.** Hidden units are subcritical (μ_h = −0.2), so a memory must be driven into
+  self-sustained oscillation to replay.
+- **Recall has a U(1) GAUGE problem.** The triadic organ has charge (1, −1, −1) and needs absolute phases, but keys
+  store the cue only up to a global phase.
+- **Design requirement:** a PHASE REFERENCE present in wake and replay (a pacemaker; cf. theta as the phase reference of
+  hippocampal replay). → D24: a weak constant reference field on hidden units, so keys are written against a fixed
+  phase; then reactivated registers replace the learner-side prototype table.
