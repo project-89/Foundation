@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-10-10T00:58:11.202355Z",
+  "branch": "codex/run-7a05af6a-20261009t213454z-c4ab4123",
+  "commit": "7a439a3a7190128565a027c930c87604983cb09a",
+  "content_sha256": "039918b8a8ecd0d662a621d06f8359cc2f2526c4374457893b158351c5ba6c49",
+  "id": "20261010T005811Z-LM-CORE-RIG-handoff-039918b8a8ec",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20261009T213458Z-codex-retention-builder-v1-4-456f327d",
+    "status": "complete",
+    "summary": "researchctl run 20261009T213454Z-7a05af6a-run-nursery-v091-derived-c4ab4123: passed",
+    "validation": [
+      "command=RUN_NURSERY_V091_DERIVED_CONSISTENCY_CLS"
+    ]
+  },
+  "schema_version": 1
+}
