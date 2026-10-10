@@ -273,3 +273,43 @@ class TwinAdaptive(TwinConsistency):
     def state(self):
         n = (0 if self.T is None else 2 * int(np.count_nonzero(self.T))) + 2 * 16 * len(self.protos)
         return {"params": n, "bytes": 8 * n}
+
+
+class TwinL1(TwinConsistency):
+    """A SPARSE DIGITAL LEARNER (Review v0.9.1 P2-3): reward-only, no clusters, no consistency rule. A pooled
+    reward-gated correlation (chosen action code x conj(pair products)) projected by a row-relative SOFT THRESHOLD at
+    lam = 3 x the row mean magnitude (dev-tuned: lam 2 / 3 / 5 gave G2 0.63 / 0.94 / collapse;
+    DERIVATION_MAP strong-baseline section), every `every` episodes. Acts by softmax(mouth scores / temp)."""
+
+    def __init__(self, lam=3.0, **kw):
+        kw.setdefault("memory", False)
+        super().__init__(**kw)
+        self.name = "twin-l1"
+        self.lam, self.acc = lam, None
+
+    def _organ(self):
+        if self.acc is None or self.k == 0:
+            return None
+        A = self.acc / self.k
+        thr = self.lam * np.abs(A).mean(axis=1, keepdims=True); mag = np.abs(A)
+        return np.where(mag > thr, A * (1 - thr / np.maximum(mag, 1e-300)), 0)
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        codes = world.action_codes
+        a, u = self._act(cue[0], mask[0], codes, False, self.rng)
+        r = bool(reward_fn(a))
+        if r and not self.frozen:
+            z = np.where(mask[0], np.exp(1j * cue[0]), 0.0)
+            x = np.exp(1j * codes[a])[:, None] * np.conj(z[IU] * z[JU])[None, :]
+            self.acc = x if self.acc is None else self.acc + x
+        self.k += 1
+        if not self.frozen and self.k % self.every == 0:
+            self.T = self._organ()
+        self.log.append((int(cue_idx), a, int(r)))
+        return a, r
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        if not self.frozen and self.acc is not None:
+            self.T = self._organ()
+        C, M = np.atleast_2d(cue), np.atleast_2d(mask)
+        return np.array([self._act(C[i], M[i], world.action_codes, True, None)[0] for i in range(C.shape[0])])

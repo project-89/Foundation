@@ -600,3 +600,168 @@ it stays low.
 - **The result is a Pareto improvement over v0.9:** G2 +0.18, memorization unchanged.
 - **The organism trails its digital twin by 0.03 on G2 and matches it on G1.**
 - **It trails the twin on memorization** (A24 0.53 vs 0.84), because the twin's lookup is unconstrained.
+
+## v0.9.1 registered result (Work lmw2-8839f3af; seeds 31–35) and the POST-HOC seed-34 diagnosis
+
+**Registered outcome.**
+- **PRIMARY PASSED:** GEN_G2_BEATS_TRAINED_DIGITAL 5/5 AND TWIN_PARITY_G2 (mean −0.083 ≥ −0.10).
+- **Every secondary token passed;** R2/R4/R5/R6 fail.
+- **Candidate G2:** 0.875 / 0.924 / 0.917 / **0.451** / 0.882 (mean 0.810).
+  - twin-cls 0.893; twin-rule 0.946; no-rule 0.611; v0.9 0.561; MLP / KV / reservoir ≈ 0.00.
+
+**POST-HOC (labelled; registered seeds used for diagnosis only)** (`posthoc_seed34*.py`, `posthoc_noise_ceiling.py`,
+`artifacts/dev/posthoc_*`):
+- **The rerun reproduces exactly**, so the run is deterministic.
+- **Familiarity routing was fine on seed 34** (2.8% of held-out flagged familiar).
+- **The rule organ itself failed:** 16 of 64 ideal entries kept, ρ to the ideal 0.28 (seed 32: 56/64, 0.72).
+- **The archive was healthy:** all 10 training cues covered, pure clusters, each agreeing with the ideal (mean cos
+  0.80–0.94).
+- **The clusters were uniformly SMALL** (7–11 entries). A unanimous rule entry's cross-cluster resultant is lowered by
+  within-cluster phase noise: median 0.923, against ρ\*(N_eff) ≈ 0.947. **Rule entries were vetoed by NOISE, not
+  dissent.** This is exactly the scope limit stated in Lean `ConsistencyThreshold` ("nothing about noisy phases").
+- **NOISE-CORRECTED threshold (parameter-free):** threshold = ρ\*(N_eff) × C_max, where C_max = Σ n_b r_b / Σ n_b.
+  - r_b is cluster b's own phase reliability: the unbiased population resultant from its within-cluster resultant R_b,
+    r_b = √((n_b R_b² − 1)/(n_b − 1)).
+  - **Seed 34:** ideal coverage 16 → 64/64; rule-organ digital accuracy 0.576 → 0.944.
+  - **Seed 32:** 0.882 → 0.875 (unchanged).
+- **The v0.9.2 candidate, therefore:** validate on dev seeds, then a fresh registration. Formal: extend
+  ConsistencyThreshold with a noisy-vote bound (unanimous resultant ≥ the weighted mean reliability).
+
+## PHYSICAL CONSISTENCY (2026-10-10, Michael: "work on the physical consistency now")
+
+**Goal.** v0.9.1's rule organ is computed by a DIGITAL pass over the literal archive (Review P2-5). Can the same
+inductive bias be produced by LOCAL coupling dynamics driven by drives MEASURED IN THE BODY?
+
+**Canon search (standing rule).** Foundation Lean, docs and experiments, plus the parent repo, were grepped for
+synaptic tagging, coherence-gated plasticity, heterosynaptic, order-parameter consolidation and unanimity.
+- **W1 dev README §5 already PROVED the anti-generalization** of unpruned Hebbian accumulation over a partial factor
+  set ("residual = −held-out complement"). The strong-baseline finding re-derived it; cite it there.
+  `kappa_T` = heterosynaptic depression, chosen as "a standard synaptic-competition principle".
+- **Parent exp117 / 122_living_language** "coherence-gated plasticity" is eligibility × advantage with L2 decay
+  (REINFORCE-like), not a consistency rule.
+- **The canon coherence gate** (`ep_vehicle/coherence_gate.py`) is an EP-precondition certificate. It carries the
+  canonical PLM threshold τ\* = R0(K_BKT) = 0.303 (noted, not used).
+- **No canon mechanism computes cross-experience phase consistency.** This mechanism is NEW.
+
+**Coherence-gated plasticity (CGP), the local rule.** Each sleep-time cluster b is replayed as one block. Each organ
+coupling receives the block drive S_b (the sum of its per-replay drives) and keeps three integrators:
+- Z = Σ_b w_b S_b/|S_b|: its PHASE locks to the drives (a phase oscillator entrained by replay);
+- W = Σ_b w_b;
+- V = Σ_b w_b r̄_b, where r̄_b is the reliability of the block-mean phase, computed from the block's own resultant.
+
+Its strength is the rectified margin a = max(0, |Z|/W − ρ\*(N_eff)·V/W), with phase arg Z.
+- **Averaged drift** = W·(C − ρ\*·C_max): exactly the noise-corrected consistency criterion, computed by each coupling
+  from its own drive history, with no global pass over the archive.
+- **The rectifier makes it a SOFT threshold** (lasso-like): marginal entries get small weight.
+
+**Drives measured in the body:**
+- x_e = (TM(nudge to) − TM(nudge away))/(2ν), the EP contrast of triple moments;
+- organ off, registers quenched and disconnected;
+- unobserved sensory units silenced ("no input, no oscillation"), so unobserved pairs ~abstain;
+- the same seed for to/away, so target-independent junk cancels.
+
+**Remaining digital steps (disclosed):** the block identity (the sleep-time clustering) and the familiarity
+arbitration. D18 tests the organ itself.
+
+### D18/D18b: the local rule works; body drives are clean; per-stimulus EVIDENCE is the bottleneck (`probe_d18*`)
+
+Dev seeds 101–108, the v0.9.1 organism, rule organ built at the trained state from the SAME archive:
+
+| G2 held-out (arbitrated) | mean | min | rule entries kept / spurious |
+|---|---|---|---|
+| registered digital organ | 0.873 | 0.778 | 42 / 36 |
+| **local CGP rule, literal drives, exact threshold** | **0.865** | 0.708 | 48 / 38 |
+| CGP, BODY drives, exact threshold | 0.528 | 0.326 | 12 / 12 |
+| post-hoc noise-corrected threshold, literal (the seed-34 "fix") | 0.762 | **0.250** | 64 / 94 |
+| noise-corrected, BODY, soft | 0.743 | 0.194 | 63 / 116 |
+
+G1: every variant 0.96–1.00.
+
+- **The local rule computes consistency.** It matches the digital pass (0.865 vs 0.873).
+- **The post-hoc noise-ceiling fix FAILS dev.** It admits training-consistent spurious entries, and seeds 101/107
+  collapse. The v0.9.2 candidate as drafted is withdrawn.
+- **Body-measured drives are high quality (`d18b_body_drive_quality.log`):**
+  - per-replay phase agreement with the literal drive is cos 0.94–0.95;
+  - unobserved pairs come out ~500× weaker (0.009 vs 5.0): physical abstention works;
+  - the residual offset is a constant 3–4° (constancy R 0.97–0.98).
+- **The root cause is that rule-entry consistency is NOISE-LIMITED even with literal drives** (median 0.87–0.92, below
+  ρ\* = 0.953). The archive keeps only ~8 pre-commit samples per cluster, and any added noise (body: −0.02–0.03;
+  small clusters: seed 34) drops rule entries.
+- **The fix is more evidence per stimulus, not a lower threshold.** → D19: online prototypes (every rewarded
+  presentation) replayed through the body.
+
+### D19: evidence-rich physical consistency (`probe_d19_prototype_replay.py`): ROBUST
+
+Online prototypes (every rewarded presentation, 16 numbers per stimulus: what a register key physically is) are each
+replayed through the body (K replays) and fed to the local coherence-gated rule at the EXACT threshold.
+
+| G2 held-out, dev 101–108 | rule-only (min) | arbitrated (min) | rule entries kept / spurious | C on rule entries |
+|---|---|---|---|---|
+| registered archive organ (digital) | 0.869 (0.708) | 0.850 (0.708) | 42 / 36 | — |
+| prototypes, literal | 0.927 (0.903) | 0.892 (0.875) | 64 / 48 | 0.992 |
+| **prototypes through the BODY, K = 4, local soft rule** | **0.928 (0.903)** | **0.891 (0.875)** | **64 / 48** | 0.980 |
+| … K = 16 | 0.926 (0.903) | 0.893 (0.875) | 64 / 48 | 0.988 |
+| … K = 1 | 0.936 (0.882) | 0.905 (0.840) | 52 / 38 | 0.949 |
+
+G1: all variants 0.996–0.998.
+
+- **Every seed is at or above 0.875.** The seed-34 failure mode is gone at the EXACT ρ\*.
+- **The organ values are now physical:** drives measured in the body, consistency computed by each coupling's local
+  dynamics.
+- **It matches the digital twins** (twin-rule 0.93–0.95; twin-cls 0.89).
+- **Formal:** `Foundation/Rung0_Substrate/CoherenceGatedPlasticity.lean` (dev, not imported). A locked coupling's drift
+  is |Z| − ρV, its sign is the consistency criterion, and noisy unanimous votes build a resultant ≥ Σ w cos ε.
+- **Still learner-side:** the prototype table (the online circular mean) and the familiarity gate. The gate costs
+  ~0.035 on G2, as it does for the twin.
+
+### D20/D21: the whole organism, and the evidence-STARVATION failure mode (`probe_d20*`, `probe_d21*`, `posthoc_d20_seed107*`)
+
+**D20** (sleep-time physical organ every sleep; dev G2/G1 101–108, bandit/ladder 101–104):
+- G2 0.832: seven seeds 0.86–0.93, but **seed 107 at 0.41**.
+- G1 0.997; bandit A/B/AafterB 0.965/0.731/0.859; A12/A24 0.797/0.512 (≈ v0.9.1).
+- **Confound:** D20's sleep replays drew seeds from `org.rng`, so its training diverged from D19, where seed 107
+  read 0.944. Fixed in D21 (own seed stream).
+
+**Seed 107 diagnosis:**
+- **The literal-prototype organ fails too (0.34),** so this is not body noise.
+- **Wake learning starved some cues.** Online prototypes had members 94/91/85/72/20 for four cues, but 1–10 for five
+  cues, and none for cue 12. The wake reward rate is only 0.35–0.51 on every seed (seed 107 train accuracy 0.746).
+- **Count-weighted votes made N_eff ≈ 4.9,** and 156 coincidentally-consistent entries passed.
+- **Reliability weights** (one stimulus, one vote, discounted by its circular-mean reliability; D21) do not rescue
+  thin evidence (smoke 0.306): with few distinct stimuli voting, coincidental consistency cannot be excluded.
+
+**Root cause: v0.9's wake behaviour never consults the rule organ,** so hard cues stay unrewarded and the generalizer
+starves. The digital twin acts WITH its organ. → **D22: rule-guided wake.** The v0.9 slow-system proposal for
+unfamiliar cues couples the rule organ when it holds drive. Smoke at 32/cue: seed 107 G2 0.833 (rule-only 0.910).
+
+### D22: RULE-GUIDED WAKE closes the loop: the physical-consistency organism (`probe_d22_rule_guided_wake.py`)
+
+| Dev (G2/G1 101–108; bandit/ladder 101–104) | v0.9.1 D17b | D20 | **D22** |
+|---|---|---|---|
+| G2 held-out arbitrated (min) | 0.858 | 0.832 (0.41) | **0.904 (0.854)** |
+| G2 rule-only | — | 0.856 | **0.929** |
+| G1 | 0.986 | 0.997 | **0.997** |
+| bandit A/B/AafterB | 0.946/0.733/0.903 | 0.965/0.731/0.859 | **0.972/0.712/0.899** |
+| A12/A24 | 0.780/0.533 | 0.797/0.512 | **0.775/0.533** |
+
+- **Seed 107 goes from 0.41 to 0.917.** The rule organ proposed on 83% of G2/G1 wake episodes (11–47% in bandit,
+  where it is mostly empty).
+- **The organism now sits at or above twin-cls** (0.89) and near twin-rule (0.93–0.95).
+
+**The v0.9.2 candidate = the physical-consistency organism:**
+1. v0.9 body and dense EP memorizer (unchanged sleep).
+2. Online prototypes (wake).
+3. Each prototype replayed through the body (K = 4) and turned into a body-measured drive.
+4. Local coherence-gated plasticity (soft, exact ρ\*(N_eff), reliability-weighted votes) produces T_rule.
+5. Rule-guided wake proposals.
+6. Familiarity arbitration with rule abstention, and the gated read.
+
+**Hand-set, disclosed:**
+- S_T;
+- K = 4 (a sampling budget; converged by D19);
+- N_PROTO_MAX;
+- the silencing quench (16);
+- the memorizer's EP parameters;
+- the W1 constants inside θ\*.
+
+**Learner-side, disclosed:** the prototype table and the familiarity gate.

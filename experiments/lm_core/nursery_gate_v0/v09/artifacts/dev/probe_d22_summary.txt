@@ -1,0 +1,10 @@
+G2 held-out arbitrated [0.868, 0.938, 0.91, 0.91, 0.917, 0.854, 0.917, 0.917] mean 0.904 min 0.854 | rule-only 0.929 | train acc 0.924 | wake reward 0.477 | wake rule-guided frac 0.83
+     D20 (no rule-guided wake) [0.896, 0.875, 0.931, 0.924, 0.896, 0.861, 0.41, 0.868] mean 0.832; D20 wake reward 0.440
+G1 held-out arbitrated [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 1.0, 1.0] mean 0.997 min 0.986 | rule-only 0.999 | train acc 0.988 | wake reward 0.762 | wake rule-guided frac 0.83
+     D20 (no rule-guided wake) [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 0.993, 1.0] mean 0.997; D20 wake reward 0.783
+bandit A: D22 [0.965, 0.986, 0.986, 0.951] mean 0.972 | v0.9.1 D17b 0.946
+bandit B: D22 [0.722, 0.75, 0.653, 0.722] mean 0.712 | v0.9.1 D17b 0.733
+bandit AafterB: D22 [0.938, 0.889, 0.931, 0.84] mean 0.899 | v0.9.1 D17b 0.903
+   bandit wake rule-guided frac [0.26, 0.47, 0.11, 0.33]
+ladder A12: D22 [0.826, 0.854, 0.66, 0.76] mean 0.775 | v0.9.1 D17b 0.780
+ladder A24: D22 [0.562, 0.505, 0.595, 0.47] mean 0.533 | v0.9.1 D17b 0.533
