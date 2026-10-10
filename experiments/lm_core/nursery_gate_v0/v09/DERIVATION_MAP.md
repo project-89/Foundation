@@ -713,3 +713,23 @@ G1: all variants 0.996–0.998.
   is |Z| − ρV, its sign is the consistency criterion, and noisy unanimous votes build a resultant ≥ Σ w cos ε.
 - **Still learner-side:** the prototype table (the online circular mean) and the familiarity gate. The gate costs
   ~0.035 on G2, as it does for the twin.
+
+### D20/D21: the whole organism, and the evidence-STARVATION failure mode (`probe_d20*`, `probe_d21*`, `posthoc_d20_seed107*`)
+
+**D20** (sleep-time physical organ every sleep; dev G2/G1 101–108, bandit/ladder 101–104):
+- G2 0.832: seven seeds 0.86–0.93, but **seed 107 at 0.41**.
+- G1 0.997; bandit A/B/AafterB 0.965/0.731/0.859; A12/A24 0.797/0.512 (≈ v0.9.1).
+- **Confound:** D20's sleep replays drew seeds from `org.rng`, so its training diverged from D19, where seed 107
+  read 0.944. Fixed in D21 (own seed stream).
+
+**Seed 107 diagnosis:**
+- **The literal-prototype organ fails too (0.34),** so this is not body noise.
+- **Wake learning starved some cues.** Online prototypes had members 94/91/85/72/20 for four cues, but 1–10 for five
+  cues, and none for cue 12. The wake reward rate is only 0.35–0.51 on every seed (seed 107 train accuracy 0.746).
+- **Count-weighted votes made N_eff ≈ 4.9,** and 156 coincidentally-consistent entries passed.
+- **Reliability weights** (one stimulus, one vote, discounted by its circular-mean reliability; D21) do not rescue
+  thin evidence (smoke 0.306): with few distinct stimuli voting, coincidental consistency cannot be excluded.
+
+**Root cause: v0.9's wake behaviour never consults the rule organ,** so hard cues stay unrewarded and the generalizer
+starves. The digital twin acts WITH its organ. → **D22: rule-guided wake.** The v0.9 slow-system proposal for
+unfamiliar cues couples the rule organ when it holds drive. Smoke at 32/cue: seed 107 G2 0.833 (rule-only 0.910).
