@@ -1,0 +1,18 @@
+== G2 held-out, dev seeds [101, 102, 103, 104, 105, 106, 107, 108]  protos [11, 10, 10, 11, 10, 9, 10, 9]
+  registered_archive   rule-only 0.869 (min 0.708) | arbitrated 0.850 (min 0.708) [0.889, 0.799, 0.91, 0.708, 0.896, 0.868, 0.875, 0.854] | cov 42/64 spur 36
+  P_LIT_hard           rule-only 0.927 (min 0.903) | arbitrated 0.892 (min 0.875) [0.875, 0.889, 0.917, 0.882, 0.896, 0.889, 0.903, 0.889] | cov 64/64 spur 48 C_rule 0.992
+  P_LIT_soft           rule-only 0.926 (min 0.910) | arbitrated 0.896 (min 0.882) [0.882, 0.882, 0.931, 0.896, 0.896, 0.889, 0.889, 0.903] | cov 64/64 spur 48 C_rule 0.992
+  P_BODY_K1_soft       rule-only 0.936 (min 0.882) | arbitrated 0.905 (min 0.840) [0.91, 0.938, 0.944, 0.84, 0.91, 0.889, 0.91, 0.896] | cov 52/64 spur 38 C_rule 0.949
+  P_BODY_K4_hard       rule-only 0.929 (min 0.896) | arbitrated 0.893 (min 0.875) [0.875, 0.889, 0.924, 0.889, 0.896, 0.889, 0.896, 0.889] | cov 64/64 spur 48 C_rule 0.980
+  P_BODY_K4_soft       rule-only 0.928 (min 0.903) | arbitrated 0.891 (min 0.875) [0.882, 0.889, 0.931, 0.889, 0.896, 0.875, 0.882, 0.882] | cov 64/64 spur 48 C_rule 0.980
+  P_BODY_K16_hard      rule-only 0.928 (min 0.903) | arbitrated 0.893 (min 0.875) [0.875, 0.889, 0.917, 0.889, 0.896, 0.889, 0.903, 0.889] | cov 64/64 spur 48 C_rule 0.988
+  P_BODY_K16_soft      rule-only 0.926 (min 0.903) | arbitrated 0.893 (min 0.875) [0.875, 0.889, 0.924, 0.896, 0.896, 0.882, 0.882, 0.896] | cov 64/64 spur 48 C_rule 0.988
+== G1 held-out, dev seeds [101, 102, 103, 104, 105, 106, 107, 108]  protos [7, 8, 10, 8, 8, 10, 9, 7]
+  registered_archive   rule-only 0.990 (min 0.979) | arbitrated 0.989 (min 0.965) [0.993, 0.972, 1.0, 0.986, 1.0, 0.965, 0.993, 1.0] | cov 8/64 spur 94
+  P_LIT_hard           rule-only 0.998 (min 0.993) | arbitrated 0.997 (min 0.986) [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 1.0, 1.0] | cov 16/64 spur 183 C_rule 0.247
+  P_LIT_soft           rule-only 0.998 (min 0.993) | arbitrated 0.996 (min 0.986) [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 0.993, 1.0] | cov 16/64 spur 183 C_rule 0.247
+  P_BODY_K1_soft       rule-only 0.996 (min 0.993) | arbitrated 0.996 (min 0.972) [1.0, 1.0, 1.0, 1.0, 1.0, 0.972, 1.0, 1.0] | cov 11/64 spur 133 C_rule 0.267
+  P_BODY_K4_hard       rule-only 0.998 (min 0.993) | arbitrated 0.997 (min 0.986) [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 1.0, 1.0] | cov 16/64 spur 182 C_rule 0.260
+  P_BODY_K4_soft       rule-only 0.998 (min 0.993) | arbitrated 0.996 (min 0.986) [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 0.993, 1.0] | cov 16/64 spur 182 C_rule 0.260
+  P_BODY_K16_hard      rule-only 0.998 (min 0.993) | arbitrated 0.997 (min 0.986) [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 1.0, 1.0] | cov 16/64 spur 182 C_rule 0.245
+  P_BODY_K16_soft      rule-only 0.998 (min 0.993) | arbitrated 0.996 (min 0.986) [1.0, 1.0, 1.0, 0.993, 1.0, 0.986, 0.993, 1.0] | cov 16/64 spur 182 C_rule 0.245

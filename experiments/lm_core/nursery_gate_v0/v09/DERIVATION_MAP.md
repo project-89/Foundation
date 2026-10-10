@@ -689,3 +689,27 @@ G1: every variant 0.96–1.00.
   small clusters: seed 34) drops rule entries.
 - **The fix is more evidence per stimulus, not a lower threshold.** → D19: online prototypes (every rewarded
   presentation) replayed through the body.
+
+### D19: evidence-rich physical consistency (`probe_d19_prototype_replay.py`): ROBUST
+
+Online prototypes (every rewarded presentation, 16 numbers per stimulus: what a register key physically is) are each
+replayed through the body (K replays) and fed to the local coherence-gated rule at the EXACT threshold.
+
+| G2 held-out, dev 101–108 | rule-only (min) | arbitrated (min) | rule entries kept / spurious | C on rule entries |
+|---|---|---|---|---|
+| registered archive organ (digital) | 0.869 (0.708) | 0.850 (0.708) | 42 / 36 | — |
+| prototypes, literal | 0.927 (0.903) | 0.892 (0.875) | 64 / 48 | 0.992 |
+| **prototypes through the BODY, K = 4, local soft rule** | **0.928 (0.903)** | **0.891 (0.875)** | **64 / 48** | 0.980 |
+| … K = 16 | 0.926 (0.903) | 0.893 (0.875) | 64 / 48 | 0.988 |
+| … K = 1 | 0.936 (0.882) | 0.905 (0.840) | 52 / 38 | 0.949 |
+
+G1: all variants 0.996–0.998.
+
+- **Every seed is at or above 0.875.** The seed-34 failure mode is gone at the EXACT ρ\*.
+- **The organ values are now physical:** drives measured in the body, consistency computed by each coupling's local
+  dynamics.
+- **It matches the digital twins** (twin-rule 0.93–0.95; twin-cls 0.89).
+- **Formal:** `Foundation/Rung0_Substrate/CoherenceGatedPlasticity.lean` (dev, not imported). A locked coupling's drift
+  is |Z| − ρV, its sign is the consistency criterion, and noisy unanimous votes build a resultant ≥ Σ w cos ε.
+- **Still learner-side:** the prototype table (the online circular mean) and the familiarity gate. The gate costs
+  ~0.035 on G2, as it does for the twin.
