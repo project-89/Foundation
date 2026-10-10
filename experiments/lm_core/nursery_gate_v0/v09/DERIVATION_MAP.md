@@ -786,3 +786,32 @@ unfamiliar cues couples the rule organ when it holds drive. Smoke at 32/cue: see
 - **Design requirement:** a PHASE REFERENCE present in wake and replay (a pacemaker; cf. theta as the phase reference of
   hippocampal replay). → D24: a weak constant reference field on hidden units, so keys are written against a fixed
   phase; then reactivated registers replace the learner-side prototype table.
+
+### D24–D25: a PACEMAKER makes register recall absolute; the register-only organ is not there yet (`pacemaker.py`, `probe_d24*`, `probe_d25*`)
+
+**D24 (pacemaker):** a constant phase-0 field ε on all hidden units, in wake AND sleep (body element `pacemaker.py`;
+exact regression to `organism_w1.langevin` when off). Trained organism, G2 dev seed 101:
+
+| ε | absolute recall from reactivated registers (mean, min) | G2 held-out |
+|---|---|---|
+| 0 (D23d) | 0.32 | 0.868 (D22) |
+| 0.3 | 0.516 (0.06) | 0.785 |
+| **1.0** | **0.947 (0.836)** | **0.847** |
+
+At ε = 1.0 a reactivated register recalls its cue's ABSOLUTE phases at ~0.95 (the digital prototypes: 0.85–0.999),
+at a G2 cost of ~0.02. **The physical prototype store exists.**
+
+**D25: the rule organ built ONLY from reactivated registers is EMPTY** (0 entries), with archived, decoded or no
+output target alike. Two causes:
+1. **Action labels.** Rewarded presentations of other cues are routed into a register (the v0.9 misroute/churn
+   problem). Register 0 (key = cue 11 at 0.997) has archived action 0, but cue 11's action is 1. Decoding the action
+   from the recalled output fails (|C_HL| is weak).
+2. **Drive quality under the full replay** (output nudged, pacemaker on). Even with TRUE labels (D25b), the reactivated
+   drives agree with their cue's ideal drive at cos −0.50…0.92. Registers that recall cleanly without a nudge give
+   wrong drives once the output is nudged (register 4: −0.50). One dissenting register vetoes every rule entry.
+
+**Open problems for a fully physical prototype store:**
+- clean register↔stimulus binding (no misroutes), including the action;
+- a replay protocol whose drive preserves the recalled pattern (e.g. two-stage: recall, then hold the sensory units
+  receptive-but-pinned while nudging the output);
+- strong enough H–L coupling to carry the action.
