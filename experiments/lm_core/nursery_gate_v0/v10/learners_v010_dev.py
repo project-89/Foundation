@@ -1,0 +1,161 @@
+"""Dev learner for the next leg (v0.10): R5 SUPERSEDE revision + R6 guarded re-addressing hop, on v0.9.2.
+R5 (canon: parent REVISION_2026-07-22 'supersede'; SH05 mismatch-gated writes):
+  - a committed register that FAILS on a strongly matching cue reopens (as v0.8) and is marked REVISING with the failed
+    action; while revising, the organism takes the best-scoring action NOT yet failed for it (elimination);
+  - the FIRST reward while revising commits the new action at once (authority), writes the register toward it, and
+    RETIRES the stale evidence: the register's archive entries with other actions and the cue's prototype(s) with the
+    old action (so sleep cannot resurrect the old rule).
+READ: a familiar cue whose best-matching register is COMMITTED (match >= theta_protect) is answered by that register
+  (the fast system, organ off); an UNFAMILIAR cue may HOP: settle on it with its best register engaged, take the output
+  pattern p, and if p is familiar as a cue, answer with the read of p (R6); otherwise the v0.9.2 read."""
+import os, sys
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import learners_v091 as L91  # noqa: E402
+import learners_v092 as L2  # noqa: E402
+import learners_v08 as LV  # noqa: E402
+from learners_2s import organ_off  # noqa: E402
+from learners_w1 import STEPS  # noqa: E402
+from organism_w1 import L, decode, init_state, langevin  # noqa: E402
+
+
+class V010(L2.TwoSystemV092):
+    hop_enabled = True
+    supersede_enabled = True
+    fam_register_read = True
+
+    # ------------------------------------------------------------------ wake
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        if not hasattr(self, "revising"):
+            self.revising = {}
+        regs = self._regs(org)
+        if self.last_use is None:
+            self.last_use = np.zeros(len(regs), dtype=int)
+        self.clock += 1
+        codes = world.action_codes
+        B = self.reps
+        cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
+        if self.frozen:
+            a = int(np.bincount(self.respond(org, cue_idx, cue_b, mask_b, world, rng=org.rng), minlength=4).argmax())
+            r = bool(reward_fn(a)); self.log.append((int(cue_idx), a, int(r), -3, 0))
+            return a, r
+        w, familiar = self.address(org, cue, mask, regs)
+        self._instrument(cue_idx, w, familiar, cue, mask)
+        if w < 0:
+            q = np.zeros(org.N); q[org.body.hidden] -= self.quench
+            free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=q)
+            a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
+            r = bool(reward_fn(a))
+            if r:
+                self._archive(cue, mask, a, -1); self._proto_update(cue[0], mask[0], a)
+            self.log.append((int(cue_idx), a, int(r), -1, int(self.committed.sum())))
+            return a, r
+        self.last_use[w] = self.clock
+        mu_extra = self.engage(org, regs, w)
+        if familiar or not self.arbitrate or org.T is None:
+            ctx = organ_off(org) if (familiar and self.arbitrate) else __import__("contextlib").nullcontext()
+            with ctx:
+                free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
+        else:
+            free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
+            th = np.angle(free[:, L])
+            conf = float(np.abs(np.mean(np.exp(1j * (th[:, None, :] - codes[None, :, :])), axis=2)).max(axis=1).mean())
+            if conf < self.tau_conf:
+                with organ_off(org):
+                    free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
+                self.explored += 1
+            else:
+                self.proposed += 1
+        scores = LV._mouth_scores(free, codes).mean(axis=0)
+        if self.supersede_enabled and w in self.revising:               # elimination: never retry a failed action
+            for f in self.revising[w]:
+                scores[f] = -np.inf
+            a = int(np.argmax(scores))
+        else:
+            a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
+        r = bool(reward_fn(a))
+        if r and self.use_proto:
+            self._proto_write(w, cue, mask, init=False)
+        was_committed = bool(self.committed[w])
+        if not was_committed:
+            self.crm_key(org, free, regs[w], w)
+            self.carved[w] = True
+        if r:
+            if self.supersede_enabled and w in self.revising:           # SUPERSEDE: authority on the first success
+                old = self.revising.pop(w)
+                self.archive = [e for e in self.archive if not (e["reg"] == w and e["action"] != a)]
+                self._archive(cue, mask, a, w)
+                self.committed[w] = True; self.streak[w] = self.commit_streak
+                with organ_off(org):
+                    self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, mu_extra)
+                self._retire_prototypes(cue[0], mask[0], keep_action=a)
+                self.superseded = getattr(self, "superseded", 0) + 1
+            elif not was_committed:
+                self._archive(cue, mask, a, w)
+                self.streak[w] += 1
+                if self.streak[w] >= self.commit_streak:
+                    self.committed[w] = True
+                else:
+                    with organ_off(org):
+                        self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, mu_extra)
+            self._proto_update(cue[0], mask[0], a)
+        else:
+            if was_committed and self._last_match < self.theta_protect:
+                self.protected_failures += 1
+                self.log.append((int(cue_idx), a, int(r), 2, int(self.committed.sum())))
+                return a, r
+            if was_committed:
+                self.archive = [e for e in self.archive
+                                if not (e["reg"] == w and self._cue_cos(e["cue"], e["mask"], cue[0], mask[0]) >= self.theta_new)]
+                if self.supersede_enabled:
+                    self.revising[w] = {a}
+            elif self.supersede_enabled and w in self.revising:
+                self.revising[w].add(a)
+            self.committed[w] = False
+            self.streak[w] = 0
+            self.depress(org, regs[w], free)
+        self.log.append((int(cue_idx), a, int(r), 0 if familiar else 1, int(self.committed.sum())))
+        return a, r
+
+    def _retire_prototypes(self, cue, mask, keep_action):
+        u = L91.unit_obs(cue, mask)
+        keep = []
+        for i, (p, pa) in enumerate(zip(self.P_sum, self.P_act)):
+            s = abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u))
+            keep.append(not (pa != keep_action and s >= L91.THETA_STAR))
+        for name in ("P_sum", "P_act", "P_mem", "P_ph", "P_cnt"):
+            setattr(self, name, [x for x, k in zip(getattr(self, name), keep) if k])
+        self._absorb()
+
+    # ------------------------------------------------------------------ read
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        base_read = lambda c, m: L2.TwoSystemV092.respond(self, org, cue_idx, c, m, world, reps=1, rng=rng)
+        rng = org.rng if rng is None else rng
+        C, M = np.atleast_2d(cue), np.atleast_2d(mask)
+        C = np.repeat(C, reps, axis=0); M = np.repeat(M, reps, axis=0)
+        if self.committed is None or self.P_unit is None:
+            return base_read(C, M)
+        regs = self._regs(org); carved = np.flatnonzero(self.carved); codes = world.action_codes
+        out = []
+        for i in range(C.shape[0]):
+            c1, m1 = C[i:i + 1], M[i:i + 1]
+            cue_fam = float(np.abs(self.P_unit.conj() @ L91.unit_obs(c1[0], m1[0])).max()) >= self.theta_fam
+            km = np.array([self.key_match(org, c1, m1, regs[w]) for w in carved]) if carved.size else np.zeros(0)
+            w = int(carved[int(km.argmax())]) if carved.size else -1
+            ans = None
+            if self.fam_register_read and cue_fam and w >= 0 and self.committed[w] and km.max() >= self.theta_protect:
+                with organ_off(org):
+                    fin, _ = langevin(init_state(rng, 1, org.N), org, rng, org.phys.query_steps, c1, m1, mu_extra=self.engage(org, regs, w))
+                ans = int(LV._mouth_scores(fin, codes).argmax(1)[0])
+            elif self.hop_enabled and not cue_fam and w >= 0:
+                with organ_off(org):
+                    fin, _ = langevin(init_state(rng, 4, org.N), org, rng, org.phys.query_steps, np.repeat(c1, 4, 0), np.repeat(m1, 4, 0), mu_extra=self.engage(org, regs, w))
+                p = np.angle(np.exp(1j * np.angle(fin[:, L])).mean(0))
+                if float(np.abs(self.P_unit.conj() @ L91.unit_obs(p, np.ones(16, bool))).max()) >= self.theta_fam:
+                    ans = int(base_read(p[None], np.ones((1, 16), bool))[0])
+                    self.hops = getattr(self, "hops", 0) + 1
+            if ans is None:
+                ans = int(base_read(c1, m1)[0])
+            out.append(ans)
+        return np.array(out)
