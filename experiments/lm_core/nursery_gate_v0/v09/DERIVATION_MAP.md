@@ -840,3 +840,11 @@ recall rises 0.394 → 0.864.
 - **The register-only organ is no longer empty, but far too sparse.** Consistency needs per-stimulus drives ≈ 0.95+.
 - **Remaining:** recall precision (averaging several reactivations), weighting votes by memory quality, and clean
   binding (2/14 action-label errors).
+
+**D28: recall averaging / reliability-weighted register votes** (`probe_d28*`; the D27 ε = 10 organism):
+averaging R = 1/4/8 independent reactivations leaves true absolute recall at 0.855 and drive-vs-ideal at 0.73
+(min 0.04–0.10). Weighting votes by recall coherence changes nothing (bad recalls are STABLE). **The residual register
+recall error is SYSTEMATIC, not noise.** The likely sources are key contamination by misrouted presentations and
+residual superposition. Making the prototype store physical therefore reduces to register BINDING/ADDRESSING, the
+long-standing v0.9 open problem (D1/D2, churn). **Physics-track status:** the organ VALUES are physical (v0.9.2);
+reactivation and the pacemaker phase reference work (absolute recall ~0.85); binding is the blocker.
