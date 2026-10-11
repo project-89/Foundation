@@ -723,6 +723,12 @@ class V010t(V010s):
             self._retire_stale(org, cue, mask, w, old_mem)
         elif (r and not was_c and not self.committed[w] and proto_act is not None and proto_act != a
               and proto_n >= self.commit_streak):                                               # (b) surprise
+            self._surprise_grant(org, w, a, cue, mask, world, proto_act)
+        return a, r
+
+    def _surprise_grant(self, org, w, a, cue, mask, world, proto_act):
+        regs = self._regs(org)
+        if True:
             B = self.reps; cue_b, mask_b = np.repeat(cue, B, 0), np.repeat(mask, B, 0)
             codes = world.action_codes; mu = self.engage(org, regs, w)
             self._clear_outputs(org, w)
@@ -738,7 +744,6 @@ class V010t(V010s):
             self._retire_prototypes(cue[0], mask[0], keep_action=a)
             self._retire_stale(org, cue, mask, w, proto_act)
             self.surprise_supersedes = getattr(self, "surprise_supersedes", 0) + 1
-        return a, r
 
 
 class V010u(V010t):
@@ -923,4 +928,54 @@ class V010w(V010v):
                 self.protected_failures += 1
         self._last_w = w
         self.log.append((int(cue_idx), a, int(r), 3, int(self.committed.sum())))
+        return a, r
+
+
+
+class V010x(V010w):
+    """(22) D43: the single-observation surprise path fires on sibling confusions in the factor world (G2 0.876). Surprise
+    becomes SEQUENTIAL EVIDENCE per stimulus identity (CUSUM, as the reopen path): for the best fine identity X of a
+    rewarded presentation (match >= theta_join(n_X)), a reward with X's action resets S_X; a reward with a different action
+    adds log(1/eps_X), eps_X = (contradictions + 1)/(rewarded matches + 2). At S_X >= log(1/alpha) the current uncommitted
+    register receives the surprise grant and X is retired from further surprise evidence."""
+
+    def _surprise_source(self, cue, mask):                              # single-observation path off
+        return None, 0
+
+    def _best_identity(self, cue, mask):
+        if not getattr(self, "I_sum", None):
+            return None
+        u = L91.unit_obs(cue[0], mask[0])
+        sims = [abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u)) for p in self.I_sum]
+        i = int(np.argmax(sims))
+        return i if sims[i] >= theta_join(len(self.I_mem[i])) else None
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        if not hasattr(self, "id_cus"):
+            self.id_cus, self.id_tr, self.id_fail, self.id_done = {}, {}, {}, set()
+        X = self._best_identity(cue, mask)
+        Xact = self.I_act[X] if X is not None else None
+        regs = self._regs(org)
+        a, r = V010w.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, "_last_w", -1)
+        if r and X is not None and X not in self.id_done:
+            self.id_tr[X] = self.id_tr.get(X, 0) + 1
+            if a == Xact:
+                self.id_cus[X] = 0.0
+            else:
+                self.id_fail[X] = self.id_fail.get(X, 0) + 1
+                eps = (self.id_fail[X] + 1.0) / (self.id_tr[X] + 2.0)
+                self.id_cus[X] = self.id_cus.get(X, 0.0) + np.log(1.0 / max(eps, 1e-6))
+                if (self.id_cus[X] >= np.log(1.0 / self.ALPHA) and w >= 0 and not self.committed[w]
+                        and len(self.I_mem[X]) >= self.commit_streak):
+                    n_s = getattr(self, "surprise_supersedes", 0)
+                    self._surprise_grant(org, w, a, cue, mask, world, Xact)
+                    self.id_done.add(X); self.id_cus[X] = 0.0
+                    if getattr(self, "surprise_supersedes", 0) > n_s:
+                        self._reliable_rewrite(org, w, a, cue, mask, world.action_codes)
+                        self._id_update(cue[0], mask[0], a)
+                        pid = self._proto_of(cue[0], mask[0])
+                        if pid is not None:
+                            U, _ = self._id_unit()
+                            self.id_bind_vec = getattr(self, "id_bind_vec", []) + [(U[pid].copy(), int(w))]
         return a, r

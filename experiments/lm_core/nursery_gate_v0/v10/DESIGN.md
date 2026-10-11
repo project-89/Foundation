@@ -319,3 +319,35 @@ Diagnosis of the side effects:
 - Only UNCOMMITTED duplicates are retired.
 - Surprise requires the stimulus's own mature FINE identity with a different action.
 - Key inheritance at every grant.
+
+**D43, V010w:**
+
+| | Result |
+|---|---|
+| R5 | **7/8** (101 → 0.875, 102 0.917, 103 0.917, 104 1.0, 105 1.0, 106 0.958, 108 0.917; 107 0.292) |
+| retention | 8/8 |
+| R6 | 4/4 |
+| G2 | **0.876** (min 0.812) |
+
+The fine-identity surprise fired MORE in the factor world: 0–2 per run, each costing 0.03–0.07. Sibling cues exceed the
+identity boundary, which was derived for random cues. And `_retire_stale` then retired the SIBLING's legitimate memory.
+
+**D43b** (V010w, seed 107 at test): the presentations are captured by committed register 13, which holds the NEW answer
+(mem 2, says 2), but it committed through the ordinary streak, so it has no authority. The read goes to the dense organ:
+old answer. The fast memory is right but isn't consulted.
+
+**D44, V010x** (surprise as SEQUENTIAL evidence per stimulus identity):
+- A reward with the identity's own action resets S_X; a contradicting reward adds log(1/ε_X); grant at log(1/α).
+- In a stable world the stimulus itself keeps confirming, so sibling confusions never accumulate. After a real rule
+  change the stimulus never confirms again.
+
+| | Result |
+|---|---|
+| **G2** | **0.898** (min 0.854) |
+| reopens / surprises / retirements in G2 | **0 / 0 / 0** |
+| retention | **8/8** |
+| R6 | **4/4** |
+| **R5** | **7/8** (107 → 0.583: old answer 0.083, other actions 0.33) |
+
+**Every remaining decision is the same derived rule:** act when sequential evidence log(1/ε) crosses log(1/α). The
+only constant is the false-alarm rate α = 0.01, a convention.
