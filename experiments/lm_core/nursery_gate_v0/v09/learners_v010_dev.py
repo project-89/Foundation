@@ -101,9 +101,13 @@ class V010(L2.TwoSystemV092):
                         self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, mu_extra)
             self._proto_update(cue[0], mask[0], a)
         else:
-            if was_committed and self._last_match < self.theta_protect:
+            decision = self._reopen_decision(org, w, a, cue, mask, was_committed, codes)
+            if was_committed and decision == "protect":
                 self.protected_failures += 1
                 self.log.append((int(cue_idx), a, int(r), 2, int(self.committed.sum())))
+                return a, r
+            if was_committed and decision == "reinforce":
+                self.log.append((int(cue_idx), a, int(r), 4, int(self.committed.sum())))
                 return a, r
             if was_committed:
                 self.archive = [e for e in self.archive
@@ -117,6 +121,10 @@ class V010(L2.TwoSystemV092):
             self.depress(org, regs[w], free)
         self.log.append((int(cue_idx), a, int(r), 0 if familiar else 1, int(self.committed.sum())))
         return a, r
+
+    def _reopen_decision(self, org, w, a, cue, mask, was_committed, codes):
+        """Default (v0.8): an ambiguous failure (match < theta_protect) is protected, otherwise the register reopens."""
+        return "protect" if self._last_match < self.theta_protect else "reopen"
 
     def _retire_prototypes(self, cue, mask, keep_action):
         u = L91.unit_obs(cue, mask)
@@ -568,3 +576,42 @@ class V010j(V010i):
             return V010i.episode(self, org, cue_idx, cue, mask, world, reward_fn)
         finally:
             self._clear_next = None
+
+
+
+class V010k(V010j):
+    """(15) MISMATCH-GATED revision for EVERY committed memory (D36: the identity gate reopens committed registers ~106x
+    per G2 run in a world whose rules never change -> churn, G2 0.90 -> 0.83). A committed register remembers the action it
+    committed with (mem_action). On a failure:
+      - the register produced its REMEMBERED action -> the rule changed -> the v0.10 path (identity gate / reopen);
+      - it produced a DIFFERENT action -> a RECALL error -> reinforce the remembered action (verified writes), no reopen
+        (canon SH05: a correct own-prediction opens no write; only a mismatch of the memory's own answer revises)."""
+
+    def _remember(self, w, a):
+        if not hasattr(self, "mem_action"):
+            self.mem_action = {}
+        self.mem_action[int(w)] = int(a)
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        committed_before = None if self.committed is None else self.committed.copy()
+        a, r = V010j.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, "_last_w", -1)
+        if r and w >= 0 and self.committed is not None and self.committed[w] and (committed_before is None or not committed_before[w] or w in getattr(self, "auth_action", {})):
+            self._remember(w, a)                                       # newly committed (or superseded): remember the answer
+        return a, r
+
+    def _reopen_decision(self, org, w, a, cue, mask, was_committed, codes):
+        t = getattr(self, "mem_action", {}).get(int(w))
+        if was_committed and t is not None and a != t:
+            regs = self._regs(org); B = self.reps
+            cue_b, mask_b = np.repeat(cue, B, 0), np.repeat(mask, B, 0)
+            mu = self.engage(org, regs, w); n = 0
+            self._sup_target = t
+            while n < self.SUPERSEDE_BUDGET and self._register_says(org, cue_b, mask_b, regs, w, codes) != t:
+                with organ_off(org):
+                    f2, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu)
+                    V010i.write(self, org, f2, regs[w], cue_b, mask_b, codes[t], +1.0, mu)
+                n += 1
+            self.recall_fixes = getattr(self, "recall_fixes", 0) + 1
+            return "reinforce"
+        return V010j._reopen_decision(self, org, w, a, cue, mask, was_committed, codes)

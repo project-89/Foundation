@@ -183,3 +183,24 @@ output map: its hidden↔output couplings are cleared (full depression) before t
    component fires in factor worlds.
 2. **R5 is not yet all-seed** (the Gate needs every seed).
 3. **R4:** B learning (0.54–0.91) — register capacity / protected-innovation write.
+
+## Order (Michael: "do it in that order"): 1. the G2 regression → 2. R5 all-seed → 3. R4 B learning
+
+**D36, G2 regression isolated** (dev 101–108; `probe_d36_g2_regression.py`):
+
+| Class | G2 mean | min | identity reopens per run |
+|---|---|---|---|
+| V010 | 0.895 | 0.854 | 0 |
+| V010c | **0.903** | 0.854 | 0 |
+| **V010e** (identity gate) | **0.832** | 0.736 | **~106** |
+| V010h, V010j | 0.826–0.832 | — | 108–114 |
+
+- **The stimulus-identity reopen gate alone causes the regression.** In a world whose rules never change it reopens
+  committed memories ~106× per run (v0.8 protected only ~10 ambiguous failures).
+- **The result is a churn loop:** reopen, uncommitted, failures, recommit, reopen.
+
+→ **V010k: MISMATCH-GATED revision for every committed memory** (canon SH05).
+- A committed register remembers its committed action.
+- A failure WITH that action means the rule changed: reopen, identity-gated.
+- A failure with a DIFFERENT action is a recall error: reinforce the remembered action (verified writes), no reopen.
+- Implemented through a `_reopen_decision` hook in V010.episode, whose default reproduces v0.8 exactly.
