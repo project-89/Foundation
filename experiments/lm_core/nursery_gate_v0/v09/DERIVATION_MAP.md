@@ -848,3 +848,32 @@ recall error is SYSTEMATIC, not noise.** The likely sources are key contaminatio
 residual superposition. Making the prototype store physical therefore reduces to register BINDING/ADDRESSING, the
 long-standing v0.9 open problem (D1/D2, churn). **Physics-track status:** the organ VALUES are physical (v0.9.2);
 reactivation and the pacemaker phase reference work (absolute recall ~0.85); binding is the blocker.
+
+## v0.9.2 registered result (Work lmw2-2d521353; seeds 41–45) and the Review's CORRECTIONS
+
+**Registered:**
+- **PRIMARY PASSED:** ROBUST_G2 5/5 (0.924/0.917/0.875/**0.750**/0.889; seed 44 = 108/144, one trial from failing)
+  AND parity vs twin-rule (mean −0.068).
+- **Every secondary token passed 5/5;** R2 all seeds PASS (first time); R4–R6 fail.
+- **Review b234fb1d: PASS** (no P1, six P2).
+
+**CORRECTION 1 (Review P2-3): the rule-guided wake was INERT.**
+- After the first sleep, every wake episode takes the FAMILIAR branch with the organ off. Disabling rule guidance is
+  bit-identical on seed 44 (one diverging episode on seed 43).
+- D22's "rule proposed on 83%" is merely the fraction of episodes after the first sleep (5/6).
+- **D22's rescue of dev seed 107 (D20 0.41 → 0.917) was therefore NOT caused by wake guidance.** The consistent
+  explanation is that D21/D22 removed D20's confound (sleep-time body replays drew seeds from `org.rng`, so D20's
+  training diverged; D19, with D17b's training, already had seed 107 at 0.944).
+- **The v0.9.2 outcome is credited to:** online prototypes, reliability-weighted votes, and the coherence-gated rule
+  on body-measured drives.
+
+**CORRECTION 2 (P2-4): only the DRIVES are physical.**
+- The plasticity step runs as the CLOSED-FORM fixed point of the local rule (`cgp_organ`), not as simulated coupling
+  dynamics.
+- Literal and body drives agree at 0.998, so the necessity of the physical measurement is not shown.
+
+**Other narrowings:**
+- no "robust" claim (one-trial floor; eval-draw pass ~63%);
+- no robustness gain over v0.9.1 (v0.9.2 is lower on 4/5 seeds);
+- parity is a mean margin only (the candidate trails the twins on every seed);
+- no memory claim (A24 0.50 vs 0.89; the A12 half of NO_MEMORY_REGRESSION is vacuous).
