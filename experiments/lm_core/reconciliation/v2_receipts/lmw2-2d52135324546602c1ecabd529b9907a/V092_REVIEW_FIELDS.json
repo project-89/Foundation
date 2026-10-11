@@ -1,0 +1,92 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY_REPRODUCIBILITY",
+   "description": "Code unchanged since 384e1aca; artifact hashes match inventory; analysis.json byte-identical on rerun; 50 digital rows and candidate seeds 43/44 reproduce exactly; seeds 41-45, no dev leakage. Smoke seeds unarchived (P3).",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VERDICT_ARITHMETIC",
+   "description": "Independent script reproduces every token and per-seed rung. Seed 44 G2 = 108/144 = 0.75 exactly (>=0.75 holds); 107/144 would fail, so the margin is one trial. twin-rule/twin-l1 equal means are a +1/-1 trial coincidence.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PREREG_FIDELITY",
+   "description": "analyze_v092.py implements PREREG thresholds, arms, roles, AND-primary, all-seed floor, mean parity and NO_MEMORY vs v091-no-rule exactly. Only P3 residue: stale uncitable GEN_G2_BEATS_DIGITAL in raw arms block; no seeds assertion.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "CANDIDATE_IMPLEMENTATION",
+   "description": "Prototypes, body replay, CGP organ and archive-free read verified by spies. But rule-guided wake is inert (seed-44 no-wake ablation bit-identical), plasticity is a digital closed form with global max renorm, and body drive is not shown necessary.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "BASELINE_VALIDITY_AND_TWIN_FAIRNESS",
+   "description": "Twins are reward-only, same budget/thresholds, reproduce exactly; l1 lambda dev-tuned favours baseline. KV/MLP/reservoir are split-floored on G2 (uninformative); KV capacity 455 to 5000 leaves G1 0.59 and G2 0.00.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "ROBUSTNESS_INTERPRETATION",
+   "description": "Seed-44 pass is knife-edge: re-drawn eval gives P(>=0.75)=0.63 (mean 0.762, SD 0.038); replay-noise re-sleeps mean 0.78. v0.9.2 is below v0.9.1 on 4/5 seeds; the robustness gain rests on one seed (45). Floor pass is real but not evidence of robustness.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "STORAGE_ACCOUNTING_AND_CONTROLS",
+   "description": "Equal-bytes budget omits P_mem (~98 KB) and understates prototype state (640 B vs 264 B each); verdict insensitive (KV 1000-5000 same). Random-replay control scrambles dense replay too (G1 chance). A12 identical to no-rule, so NO_MEMORY is vacuous on A12.",
+   "outcome": "exploited"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "P2-1",
+   "severity": "P2",
+   "description": "Do not cite 'robust': G2>=0.75 on 5/5 seeds with minimum exactly 0.750 (108/144, one-trial margin); re-drawn eval passes ~63% for seed 44, replay-noise re-sleeps ~90%. Cite as floor met with no margin."
+  },
+  {
+   "punch_id": "P2-2",
+   "severity": "P2",
+   "description": "No 'robustness gain over v0.9.1': v0.9.2 is lower on 4/5 seeds (-0.02 to -0.15), mean 0.871 vs 0.851 comes from seed 45 alone; v0.9.1 fails the floor on 2/10 registered seeds so 5/5 by chance is p~0.33."
+  },
+  {
+   "punch_id": "P2-3",
+   "severity": "P2",
+   "description": "Rule-guided wake (PREREG change 4) is behaviourally inert: seed-44 no-wake ablation is bit-identical, 0 novel-branch episodes after first sleep. Attribute outcome to online prototypes, reliability weights and CGP; correct D22 narrative."
+  },
+  {
+   "punch_id": "P2-4",
+   "severity": "P2",
+   "description": "'Physical' covers only body-measured drives. The plasticity rule is a digital closed form (reliability weights, K-average, global max renormalization), T_rule is learner-side, Lean scope is Z4/averaged drift; literal drives give equal G2 (R=0.998)."
+  },
+  {
+   "punch_id": "P2-5",
+   "severity": "P2",
+   "description": "Parity is a 0.10 mean non-inferiority margin: candidate trails twin-rule and twin-l1 on all 5 seeds (-0.014 to -0.160, seed 44 beyond margin); error rate ~2x the twin's. Do not describe as equivalence."
+  },
+  {
+   "punch_id": "P2-6",
+   "severity": "P2",
+   "description": "No memory/capacity/retention claim: A24 0.50 vs twin-cls 0.89, B 0.70, R4/R5/R6 fail; A12 identical to v091-no-rule on every seed so NO_MEMORY_REGRESSION is vacuous on A12."
+  },
+  {
+   "punch_id": "P3-1",
+   "severity": "P3",
+   "description": "kv-equal-bytes budget excludes unbounded P_mem (~98 KB) and understates prototype table; storage tokens are insensitive (KV capacity 1000-5000 unchanged) but 'equal storage' label is inaccurate."
+  },
+  {
+   "punch_id": "P3-2",
+   "severity": "P3",
+   "description": "BEATS_EQUAL_STORAGE_G2 is split-floored and uninformative; CONSOLIDATION_EFFICACY control scrambles dense and rule replay (G1 chance) so it does not isolate the CGP rule."
+  },
+  {
+   "punch_id": "P3-3",
+   "severity": "P3",
+   "description": "analysis.json arms block keeps uncitable GEN_G2_BEATS_DIGITAL=true; no seeds==41-45 assertion; DERIVATION_MAP margin has a V term but code uses exact C-rho*."
+  },
+  {
+   "punch_id": "P3-4",
+   "severity": "P3",
+   "description": "Registration smoke seeds and the '0.931 vs 0.938' consolidation check are not archived, so 'none of 41-45 used' is unverifiable (partly replaced by dev seed-107 rerun 0.910 vs 0.917)."
+  }
+ ]
+}
