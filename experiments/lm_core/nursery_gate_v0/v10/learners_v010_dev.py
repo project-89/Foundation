@@ -979,3 +979,113 @@ class V010x(V010w):
                             U, _ = self._id_unit()
                             self.id_bind_vec = getattr(self, "id_bind_vec", []) + [(U[pid].copy(), int(w))]
         return a, r
+
+
+class V010y(V010x):
+    """(23) D44b traces (seeds 107/108): the authority register now captures the revised stimulus's test presentations,
+    but a SINGLE settle recalls the new answer on only ~60% / ~75%. The rewrite was VERIFIED on B = reps settles, and the
+    organism ACTS by integrating B settles in every wake episode, but the read used one settle. The authority read now
+    integrates the same B settles (mean mouth score; physically, a longer readout integration window), so the
+    verification and the read are the same measurement."""
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        auth = getattr(self, "authority", set())
+        if not auth or self.committed is None:
+            return V010x.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        self.authority = set()
+        try:
+            base = V010u.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        finally:
+            self.authority = auth
+        rng = org.rng if rng is None else rng
+        C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+        regs = self._regs(org); codes = world.action_codes; B = self.reps
+        live = np.flatnonzero(self.carved & self.committed)
+        if not live.size:
+            return base
+        for i in range(C.shape[0]):
+            km = np.array([self.key_match(org, C[i:i + 1], M[i:i + 1], regs[w]) for w in live])
+            w = int(live[int(km.argmax())])
+            if w in auth and km.max() >= self.theta_new:
+                with organ_off(org):
+                    fin, _ = langevin(init_state(rng, B, org.N), org, rng, org.phys.query_steps, np.repeat(C[i:i + 1], B, 0),
+                                      np.repeat(M[i:i + 1], B, 0), mu_extra=self.engage(org, regs, w))
+                base[i] = int(LV._mouth_scores(fin, codes).mean(0).argmax())
+        return base
+
+
+def _key_overlap(org, regs, w, v):
+    """Phase-invariant overlap of two registers' sensory keys (mean over unit rows): a key row is ~ e^{i theta_h} conj(u)
+    for the stimulus pattern u it averaged, so this is the stimulus similarity of the two memories."""
+    P = np.arange(0, 16)
+    Kw, Kv = org.C[np.ix_(regs[w], P)], org.C[np.ix_(regs[v], P)]
+    s = [abs(np.vdot(a, b)) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12) for a, b in zip(Kw, Kv)]
+    return float(np.mean(s))
+
+
+class V010z(V010y):
+    """(24) R4 (D46 diagnosis, seeds 106/105). B fails for two reasons.
+    (i) The fast memory is right but not read: a committed register answers its B cue 24/24 (integrated read), but
+        familiar cues are read from the dense organ, which has not consolidated B (12/24).
+    (ii) No capacity: committed DUPLICATES (13 committed memories for 9 learned stimuli) exhaust the 16 registers, and
+        the remaining B cues thrash the LRU recycling of registers in formation.
+    (c) FAMILIAR READ: a familiar presentation captured by a committed register at its own/other boundary
+        theta_join(n_acc) (L1 law) gets that register's B-settle integrated answer. This is the CLS reading: the fast
+        system answers its own stimuli. Unfamiliar (novel G2 test) presentations keep the rule-organ read.
+    (a) ONE STIMULUS, ONE MEMORY AT COMMIT: a newly committed register retires every other committed register with the
+        same remembered action whose key overlaps it at >= theta_join(min n); the duplicate's output couplings are cleared
+        (as recycling does), returning it to the free pool."""
+    MERGE_AT_COMMIT = True
+    FAMILIAR_READ = True
+
+    def _free_register(self, org, v):
+        regs = self._regs(org)
+        self.carved[v] = False; self.committed[v] = False; self.streak[v] = 0; self.n_acc[v] = 0
+        getattr(self, "authority", set()).discard(v)
+        for d in ("auth_action", "mem_action", "cus", "c_trials", "c_fails"):
+            if hasattr(self, d):
+                getattr(self, d).pop(v, None)
+        C = org.C.copy(); C[np.ix_(regs[v], np.arange(16, 32))] = 0.0; C[np.ix_(np.arange(16, 32), regs[v])] = 0.0; org.C = C
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        before = None if self.committed is None else self.committed.copy()
+        a, r = V010y.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, "_last_w", -1)
+        if (self.MERGE_AT_COMMIT and w >= 0 and before is not None and self.committed[w] and not before[w]
+                and w not in getattr(self, "authority", set())):
+            regs = self._regs(org); t = self.mem_action.get(w, a)
+            for v in np.flatnonzero(self.carved & self.committed):
+                v = int(v)
+                if v != w and self.mem_action.get(v) == t and v not in getattr(self, "authority", set()):
+                    if _key_overlap(org, regs, w, v) >= theta_join(int(min(self.n_acc[w], self.n_acc[v]))):
+                        self._free_register(org, v); self.merged = getattr(self, "merged", 0) + 1
+        return a, r
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        base = V010y.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        if not self.FAMILIAR_READ or self.committed is None or self.P_unit is None:
+            return base
+        rng = org.rng if rng is None else rng
+        C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+        regs = self._regs(org); codes = world.action_codes; B = self.reps
+        live = np.flatnonzero(self.carved & self.committed); auth = getattr(self, "authority", set())
+        if not live.size:
+            return base
+        for i in range(C.shape[0]):
+            u = L91.unit_obs(C[i], M[i])
+            if float(np.abs(self.P_unit.conj() @ u).max()) < self.theta_fam:
+                continue
+            km = np.array([self.key_match(org, C[i:i + 1], M[i:i + 1], regs[w]) for w in live])
+            w = int(live[int(km.argmax())])
+            if w in auth or km.max() < theta_join(int(self.n_acc[w])):
+                continue
+            with organ_off(org):
+                fin, _ = langevin(init_state(rng, B, org.N), org, rng, org.phys.query_steps, np.repeat(C[i:i + 1], B, 0),
+                                  np.repeat(M[i:i + 1], B, 0), mu_extra=self.engage(org, regs, w))
+            base[i] = int(LV._mouth_scores(fin, codes).mean(0).argmax())
+        return base
+
+
+class V010zr(V010z):
+    """Attribution arm: (c) familiar read only, no merge at commit."""
+    MERGE_AT_COMMIT = False

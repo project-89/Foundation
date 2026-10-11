@@ -368,3 +368,36 @@ Dev, not imported. Kernel-checked from the main checkout; axioms propext, Classi
 
 Not covered: an estimated ε̂, a union bound over a horizon of overlapping windows, average run length, and a proof
 that the substrate realizes the barrier.
+
+**D44b traces** (V010x, seeds 107/108): the authority register now captures the revised stimulus's test presentations.
+A SINGLE settle recalls the new answer on only ~60% / ~75%. The rewrite was verified on B = 4 settles, and wake actions
+integrate 4 settles, but the test read used 1.
+
+**D45, V010y** (the authority read integrates the same B settles; physically, a longer readout window):
+
+| | Result |
+|---|---|
+| **R5** | **8/8** (new rule 0.833–1.0, others < 0.09, resurrection ≤ 0.083) |
+| G2 | 0.898 (0 reopens, 0 surprises) |
+| retention | 8/8 |
+| R6 | 4/4 |
+
+**STEP 2 DONE on dev.** Seeds 101–108 were the tuning seeds, so UNTUNED-seed validation is owed before registration.
+
+## Step 3: R4 (B ≥ 0.70 held-out; A keeps ≥ 80% of its gain)
+
+Retention holds 8/8; B is the bottleneck (0.44–0.85, 4/8 ≥ 0.70).
+
+**D46, read-path at the B test** (seeds 106/105). Two causes:
+- **(i) The fast memory is right but not read.** A committed register answers its B cue 24/24 (integrated), but
+  familiar cues are read from the dense organ, which hasn't consolidated B (12/24).
+- **(ii) No capacity.** 2–3 of 6 B cues have NO register: 13 committed memories for 9 learned stimuli (committed
+  duplicates) exhaust the 16 registers, and the remaining B cues thrash the LRU recycling of registers in formation.
+
+→ **D47, V010z:**
+- **(c) Familiar read.** A familiar presentation captured by a committed register at θ_join(n) gets the register's
+  integrated answer. This is the CLS reading.
+- **(a) One stimulus, one memory at commit.** Committed duplicates with the same answer and key overlap ≥ θ_join are
+  freed, with their outputs cleared.
+
+V010zr = (c) only, as an attribution arm.
