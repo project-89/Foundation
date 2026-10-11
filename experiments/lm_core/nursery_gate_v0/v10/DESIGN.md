@@ -204,3 +204,19 @@ output map: its hidden↔output couplings are cleared (full depression) before t
 - A failure WITH that action means the rule changed: reopen, identity-gated.
 - A failure with a DIFFERENT action is a recall error: reinforce the remembered action (verified writes), no reopen.
 - Implemented through a `_reopen_decision` hook in V010.episode, whose default reproduces v0.8 exactly.
+
+**D37, V010k** (mismatch gate for all committed memories, identity gate kept): G2 0.821 (one seed 0.312); identity
+reopens still 50–166 per run; R5 core 1/8. A MISROUTED SIBLING looks exactly like a rule change from the register's
+side (it gives its own, correct action, which is wrong for the sibling). Only identity separates them, and fine identity
+confuses siblings early, before the new sibling has a prototype of its own.
+
+**D38, V010m** (θ_protect := the derived own/other boundary θ_join(n_acc) ≈ 0.47–0.57; identity gate removed):
+G2 **0.795** (min 0.708; protected 0–1 per run); R5 core 4/8; retention 5/8. **NO SINGLE MATCH THRESHOLD SERVES BOTH
+RUNGS.** In a compositional world, misrouted siblings (0.5–0.6) overlap a memory's own noisy presentations.
+Structured generalization needs strong protection; revision needs the revised cue through.
+
+→ **D39, V010s: SEQUENTIAL CHANGE DETECTION** (CUSUM / Wald SPRT).
+- Evidence over time separates them: a stable memory fails at its own base rate ε_w; a changed rule fails every time
+  the remembered answer is given.
+- A failure of the REMEMBERED action adds log(1/ε_w); a success resets the statistic.
+- Reopen at log(1/α), α = 0.01 (the convention). Recall errors and sub-routing failures are protected. No identity gate.

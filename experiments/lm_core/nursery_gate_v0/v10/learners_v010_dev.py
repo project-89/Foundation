@@ -615,3 +615,69 @@ class V010k(V010j):
             self.recall_fixes = getattr(self, "recall_fixes", 0) + 1
             return "reinforce"
         return V010j._reopen_decision(self, org, w, a, cue, mask, was_committed, codes)
+
+
+class V010m(V010j):
+    """(16) DERIVED reconsolidation gate, no identity gate (D36/D37: the identity gate churns factor worlds -- a new
+    sibling has no identity prototype yet and is identified as the register's own stimulus). The hand-set
+    theta_protect = 0.70 sat at the MEAN own-cue match, so half of a register's own noisy presentations were 'ambiguous'
+    and revision was blocked. Here an ambiguous failure is protected iff the match is below theta_join(n_acc) -- the L1-law
+    boundary between own and other presentations for a key with n_acc updates ((p95_other + S(n))/2; 0.465 young ->
+    0.569 mature). Keeps supersede, verified clear-and-rewrite, recall-vs-rule (authority), duplicate retirement."""
+
+    def _proto_of(self, cue, mask):                                    # disables V010e's identity override
+        return None
+
+    def _reopen_decision(self, org, w, a, cue, mask, was_committed, codes):
+        return "protect" if self._last_match < theta_join(int(self.n_acc[w])) else "reopen"
+
+
+class V010s(V010j):
+    """(17) SEQUENTIAL CHANGE DETECTION (CUSUM / Wald SPRT) for reopening a committed memory (D36-D38: no single match
+    threshold separates a revised cue from misrouted siblings in a structured world; evidence over time does).
+    For each committed register w: its remembered action t (the action it committed / superseded with) and its own
+    stable failure-rate estimate eps_w = (fails + 1)/(trials + 2) over presentations routed to it while committed.
+    On a routed presentation with match >= theta_new: a FAILURE of the remembered action adds log(1/eps_w) to the
+    CUSUM statistic S_w (a stable memory fails at eps_w; a changed rule fails always); a SUCCESS resets S_w = 0. The
+    memory reopens when S_w >= h = log(1/alpha), alpha = 0.01 (tolerated false-reopen rate, a convention). Failures of a
+    DIFFERENT action (recall errors) and sub-threshold failures are protected. No identity gate."""
+    ALPHA = 0.01
+
+    def _proto_of(self, cue, mask):                                    # disables V010e's identity override
+        return None
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        if not hasattr(self, "cus"):
+            self.cus, self.c_trials, self.c_fails, self.mem_action = {}, {}, {}, {}
+        regs = self._regs(org)
+        w_pre, _ = L2.TwoSystemV092.address(self, org, cue, mask, regs)
+        was_c = w_pre >= 0 and self.committed is not None and bool(self.committed[w_pre])
+        a, r = V010j.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, "_last_w", -1)
+        if w >= 0 and self.committed is not None:
+            if self.committed[w] and (not was_c or w in getattr(self, "auth_action", {})) and r:
+                self.mem_action[w] = a                                  # newly committed / superseded
+            if was_c and w == w_pre:
+                self.c_trials[w] = self.c_trials.get(w, 0) + 1
+                self.c_fails[w] = self.c_fails.get(w, 0) + int(not r)
+                if r:
+                    self.cus[w] = 0.0                                   # a success resets the change statistic
+        return a, r
+
+    def _reopen_decision(self, org, w, a, cue, mask, was_committed, codes):
+        t = getattr(self, "mem_action", {}).get(int(w))
+        if not was_committed:
+            return "reopen"
+        if t is None or a != t or self._last_match < self.theta_new:
+            return "protect"                                           # recall error / unknown / not routed: no evidence
+        eps = (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) + 2.0)
+        self.cus[w] = self.cus.get(w, 0.0) + np.log(1.0 / max(eps, 1e-6))
+        if self.cus[w] >= np.log(1.0 / self.ALPHA):
+            self.cus[w] = 0.0
+            self.cusum_reopens = getattr(self, "cusum_reopens", 0) + 1
+            return "reopen"
+        return "protect"
+
+
+def _cusum_reset_on_success(self, w, r, a):
+    pass
