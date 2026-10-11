@@ -681,3 +681,83 @@ class V010s(V010j):
 
 def _cusum_reset_on_success(self, w, r, a):
     pass
+
+
+class V010t(V010s):
+    """(18) Two R5 leaks (D39b traces).
+    (a) STALE DUPLICATES: at supersede, retire every other register that would capture this cue in addressing
+        (key match >= theta_new) AND holds the OLD answer (its remembered action == the superseded one).
+    (b) SURPRISE-DRIVEN SUPERSEDE: a reward at an UNCOMMITTED register that contradicts CONSOLIDATED knowledge -- the
+        presentation's coarse prototype is familiar, has >= commit_streak members, and holds a different action -- commits
+        the new answer at once with authority (clear-and-rewrite, verified), retiring the stale prototype/archive and
+        stale duplicates; it does not wait for the commit streak (the cue's memory lived in the dense organ)."""
+
+    def _retire_stale(self, org, cue, mask, w, old_action):
+        regs = self._regs(org)
+        for v in np.flatnonzero(self.carved):
+            v = int(v)
+            if v != w and self.mem_action.get(v) == old_action and self.key_match(org, cue, mask, regs[v]) >= self.theta_new:
+                self.carved[v] = False; self.committed[v] = False; self.streak[v] = 0
+                self.authority.discard(v); self.auth_action.pop(v, None); self.mem_action.pop(v, None)
+                self.retired = getattr(self, "retired", 0) + 1
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        if not hasattr(self, "mem_action"):
+            self.cus, self.c_trials, self.c_fails, self.mem_action = {}, {}, {}, {}
+        regs = self._regs(org)
+        w_pre, _ = L2.TwoSystemV092.address(self, org, cue, mask, regs)
+        old_mem = self.mem_action.get(w_pre) if w_pre >= 0 else None
+        pid = self._coarse_proto_of(cue[0], mask[0]) if self.P_unit is not None else None
+        proto_act = self.P_act[pid] if pid is not None else None
+        proto_n = len(self.P_mem[pid]) if pid is not None else 0
+        was_c = w_pre >= 0 and self.committed is not None and bool(self.committed[w_pre])
+        n_sup = getattr(self, "superseded", 0)
+        a, r = V010s.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, "_last_w", -1)
+        if w < 0:
+            return a, r
+        if getattr(self, "superseded", 0) > n_sup and old_mem is not None and old_mem != a:      # (a) after a supersede
+            self._retire_stale(org, cue, mask, w, old_mem)
+        elif (r and not was_c and not self.committed[w] and proto_act is not None and proto_act != a
+              and proto_n >= self.commit_streak):                                               # (b) surprise
+            B = self.reps; cue_b, mask_b = np.repeat(cue, B, 0), np.repeat(mask, B, 0)
+            codes = world.action_codes; mu = self.engage(org, regs, w)
+            self._clear_outputs(org, w)
+            self._sup_target = a; n = 0
+            while n < self.SUPERSEDE_BUDGET and self._register_says(org, cue_b, mask_b, regs, w, codes) != a:
+                with organ_off(org):
+                    f2, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu)
+                    V010i.write(self, org, f2, regs[w], cue_b, mask_b, codes[a], +1.0, mu)
+                n += 1
+            self.committed[w] = True; self.streak[w] = self.commit_streak
+            self.authority = getattr(self, "authority", set()) | {w}; self.auth_action[w] = a; self.mem_action[w] = a
+            self.archive = [e for e in self.archive if not (e["reg"] == w and e["action"] != a)]
+            self._retire_prototypes(cue[0], mask[0], keep_action=a)
+            self._retire_stale(org, cue, mask, w, proto_act)
+            self.surprise_supersedes = getattr(self, "surprise_supersedes", 0) + 1
+        return a, r
+
+
+class V010u(V010t):
+    """(19) WIRING FIX (D40 audit): V010s/V010t disabled the identity REOPEN gate by blanking `_proto_of`, which also blanked
+    the identity BINDING that routes authority reads (V010i) -- superseded stimuli fell back to the dense organ's stale
+    answer on presentations whose key match missed the authority register. Here the fine-identity lookup is restored and
+    only the gate is disabled (no register owns a stimulus for the gate: `_register_stimulus` -> None). Surprise supersedes
+    (V010t (b)) bind the stimulus identity to the superseding register exactly as ordinary supersedes do."""
+
+    _proto_of = V010h._proto_of
+
+    def _register_stimulus(self, w):                                   # identity reopen gate off (CUSUM decides)
+        return None
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        n_surp = getattr(self, "surprise_supersedes", 0)
+        a, r = V010t.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        if getattr(self, "surprise_supersedes", 0) > n_surp:
+            self._id_update(cue[0], mask[0], a)
+            pid = self._proto_of(cue[0], mask[0])
+            if pid is not None:
+                U, _ = self._id_unit()
+                self.id_bind_vec = getattr(self, "id_bind_vec", [])
+                self.id_bind_vec.append((U[pid].copy(), int(self._last_w)))
+        return a, r

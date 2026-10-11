@@ -233,3 +233,25 @@ Structured generalization needs strong protection; revision needs the revised cu
 
 Evidence over time is the principled separator that no match threshold could provide. → Step 2: R5 on all seeds
 (traces of seeds 107/103: D39b).
+
+**D39b traces** (V010s; revision episodes after the rule change):
+- **Seed 107:** the revised cue never reaches the committed memory that holds the old answer. Its presentations land on
+  uncommitted registers (4, 14), which learn the new answer but don't commit within 10 episodes. At test, the familiar
+  cue is read from the dense organ: old answer.
+- **Seed 103:** the main register supersedes correctly. A second committed register with the old answer still captures
+  part of the test presentations (0.46 new / 0.46 old).
+
+**D40, V010t** (stale-duplicate retirement + surprise-driven supersede):
+
+| | Result |
+|---|---|
+| G2 | 0.897 (min 0.854); 1 surprise supersede in 8 stable runs |
+| retention | 8/8 |
+| R6 | 4/4 |
+| R5 core | **5/8** (101, 104, 105, 106, 108); fails 102 (0.667), 103 (0.583), 107 (0.292) |
+
+**AUDIT, my wiring bug.** V010s/t disabled the identity REOPEN gate by blanking `_proto_of`. That also blanked the
+identity BINDING (V010i) that routes authority reads. So D39–D40 ran without identity-routed authority reads: superseded
+stimuli whose test presentations missed the authority register by key match fell back to the dense organ's stale
+answer. → **D41, V010u:** fine-identity lookup restored, only the gate disabled (`_register_stimulus` → None);
+surprise supersedes bind identity like ordinary ones.
