@@ -159,3 +159,27 @@ old. Verified writes BLEND the new action over the old association in the regist
 
 → D35m, V010j: CLEAR-AND-REWRITE supersede. A register is the memory of ONE stimulus, so superseding replaces its
 output map: its hidden↔output couplings are cleared (full depression) before the verified writes.
+
+**D35m, V010j** (clear-and-rewrite supersede), tuned seeds 101–104:
+- R5 new rule **0.875 / 0.833** / 0.583 / 0.417 (core 2/4).
+- Old rule after restart 0.08 / 0.0 / 0.42 / 0.46; others ≤ 0.06.
+- G2 0.833.
+
+**D35n, V010j on UNTUNED dev seeds 105–108** (the R5 variants were iterated on 101–104):
+
+| | Result |
+|---|---|
+| **R5 core** | **3/4** (0.79 / 0.50 / 0.83 / 0.875; others ≤ 0.04; old after restart 0.0–0.33) |
+| **R6** | **4/4** (chain 0.83–1.00; controls ≤ 0.26) |
+| retention (gain kept) | 0.82–0.96 (all ≥ 0.8) |
+| B | 0.54–0.86 |
+| G1 | 0.982 |
+| G2 | **0.830** |
+
+**Across 8 dev seeds:** R5 core 5/8, R6 8/8.
+
+**Open before any registration:**
+1. **The G2 regression:** 0.898 under V010 → ~0.83 once the revision machinery (V010c+) is added. Isolate which
+   component fires in factor worlds.
+2. **R5 is not yet all-seed** (the Gate needs every seed).
+3. **R4:** B learning (0.54–0.91) — register capacity / protected-innovation write.
