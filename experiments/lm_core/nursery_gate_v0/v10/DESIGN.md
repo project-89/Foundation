@@ -220,3 +220,16 @@ Structured generalization needs strong protection; revision needs the revised cu
   the remembered answer is given.
 - A failure of the REMEMBERED action adds log(1/ε_w); a success resets the statistic.
 - Reopen at log(1/α), α = 0.01 (the convention). Recall errors and sub-routing failures are protected. No identity gate.
+
+**D39, V010s CUSUM: STEP 1 DONE** (dev G2/bandit 101–108, chain 101–104):
+
+| | Result |
+|---|---|
+| **G2** | **0.898** (min 0.854), back to the pre-revision level (V010 0.895) |
+| CUSUM reopens in G2 | **0** (a stable world never reopens) |
+| retention (gain kept ≥ 0.8) | **8/8** |
+| R6 | 4/4 |
+| R5 core | 3/8 (0.75, 0.875, 0.833 pass; others 0.04–0.67) |
+
+Evidence over time is the principled separator that no match threshold could provide. → Step 2: R5 on all seeds
+(traces of seeds 107/103: D39b).
