@@ -401,3 +401,33 @@ Retention holds 8/8; B is the bottleneck (0.44–0.85, 4/8 ≥ 0.70).
   freed, with their outputs cleared.
 
 V010zr = (c) only, as an attribution arm.
+
+**D47, V010z** (familiar read + merge at commit):
+
+| | Result |
+|---|---|
+| **B ≥ 0.70** | **8/8** (0.736–0.972; was 4/8) |
+| A | 0.917–1.0 |
+| **R4** | **7/8** |
+| R5 | 7/8 |
+| G2 | 0.885 |
+| R6 | 4/4 |
+
+Two regressions:
+- 104 A retention 0.682.
+- 106 revision reads the OLD answer (0.958).
+
+**D47b/c audit:**
+- Every A-phase merge was a TRUE duplicate. In B training, two DIFFERENT stimuli with the same action (cues 26/28,
+  genuinely similar codes) were merged repeatedly: key overlap 0.59–0.68 ≥ θ_join ≈ 0.56. True duplicates overlap at
+  0.75–0.88.
+- In 106 the revised cue had NO committed memory at revision time, so no CUSUM evidence and no supersede. An
+  uncommitted register and the dense organ kept the old answer.
+
+θ_join is a presentation-vs-key boundary; two keys of one stimulus converge toward each other. → **D48, V010z2:**
+key-vs-key merge boundary θ_merge = midpoint of
+- the L1-law same-stimulus overlap S(n₁)S(n₂)/S(∞)² (0.86–0.93), and
+- the organism's own measured different-stimulus tail: the max key overlap between committed memories with
+  DIFFERENT answers.
+
+Built as θ_fam is.

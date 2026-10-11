@@ -1089,3 +1089,42 @@ class V010z(V010y):
 class V010zr(V010z):
     """Attribution arm: (c) familiar read only, no merge at commit."""
     MERGE_AT_COMMIT = False
+
+
+def S_law(n):
+    n = max(int(n), 1)
+    return _F * _R1 ** 2 / np.sqrt(1.0 / n + (1.0 - 1.0 / n) * _F * _R1 ** 2)
+
+
+class V010z2(V010z):
+    """(25) D47b: merges at commit used theta_join (a presentation-vs-key boundary), and B stimuli 26/28 (same action,
+    genuinely similar codes, key overlap 0.59-0.68) were merged repeatedly. True duplicates overlapped at 0.75-0.88.
+    A KEY-vs-KEY boundary, built as theta_fam is (the organism's own evidence):
+    - same-stimulus expectation from the L1 law: two keys averaging n1, n2 presentations of one stimulus overlap at
+      ~ S(n1) S(n2) / S(inf)^2 (each correlates S(n)/S(inf) with the stimulus's limit direction);
+    - the different-stimulus tail is measured: the largest key overlap between committed registers with DIFFERENT
+      remembered actions (certainly different stimuli; P95_OTHER before any exists);
+    - theta_merge = their midpoint."""
+
+    def _theta_merge(self, org, regs, n1, n2):
+        live = [int(v) for v in np.flatnonzero(self.carved & self.committed) if int(v) in self.mem_action]
+        diff = [_key_overlap(org, regs, a, b) for i, a in enumerate(live) for b in live[i + 1:]
+                if self.mem_action[a] != self.mem_action[b]]
+        tail = max(diff) if diff else P95_OTHER
+        same = S_law(n1) * S_law(n2) / (_F * _R1 ** 2)
+        return 0.5 * (min(same, 1.0) + tail)
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        before = None if self.committed is None else self.committed.copy()
+        a, r = V010y.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, "_last_w", -1)
+        if (self.MERGE_AT_COMMIT and w >= 0 and before is not None and self.committed[w] and not before[w]
+                and w not in getattr(self, "authority", set())):
+            regs = self._regs(org); t = self.mem_action.get(w, a)
+            for v in np.flatnonzero(self.carved & self.committed):
+                v = int(v)
+                if v != w and self.mem_action.get(v) == t and v not in getattr(self, "authority", set()):
+                    th = self._theta_merge(org, regs, int(self.n_acc[w]), int(self.n_acc[v]))
+                    if _key_overlap(org, regs, w, v) >= th:
+                        self._free_register(org, v); self.merged = getattr(self, "merged", 0) + 1
+        return a, r
