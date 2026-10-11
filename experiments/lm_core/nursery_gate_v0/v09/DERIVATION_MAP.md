@@ -939,3 +939,23 @@ or per-register offset calibration against the pacemaker at write time.
   rule-only falls 0.938 → 0.851 and seed 107 collapses to 0.333.
 - **Finding:** letting the generalizer drive behaviour during learning hurts its own consistency evidence. A plausible
   confirmation loop; mechanism not yet isolated. → Keep guidance OFF.
+
+**D32, PACEMAKER-REFERENCED KEY PLASTICITY** (`probe_d32*`): the key write uses the pacemaker phase (0) in place of
+the hidden unit's wake phase, so K ~ e^{−iθ} and the cue drives the register to the pacemaker phase by construction.
+ε = 10, quench 40:
+- G2 0.91 (seed 101); learning intact.
+- Residual recall offsets shrink to −11…+11° (mostly ±6°).
+- Drive-vs-ideal rises 0.80 → 0.84 (committed registers).
+- The committed-register organ keeps 16–20/64 rule entries (read 0.29–0.39): still too sparse.
+
+**D32b:** replay inhibition 400 is NUMERICALLY INVALID (Euler instability at μ ≈ −400), so the crosstalk hypothesis
+(quenched registers held at ε/Q ≈ 0.25 by the field superpose ≈ 2 of drive vs ≈ 1 from the engaged register) is
+untested. A valid test needs an implicit or exact step for strongly damped units, or a pacemaker that does not reach
+quenched units.
+
+**Items 1–3 conclusion:**
+1. Local normalization is free (adopt). The per-sleep rebuild is the defensible local form (persistence hurts).
+2. Acting wake guidance degrades the generalizer (keep off).
+3. Binding of COMMITTED memories is already clean. The physical prototype store is blocked by recall PRECISION
+   (drive ≈ 0.84 vs ≈ 0.95 needed), not binding. Pacemaker-referenced key plasticity is the right principle for the
+   gauge but does not close the per-site gap.
