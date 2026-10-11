@@ -149,3 +149,13 @@ size-aware IDENTITY table is used only by the revision gate.
 
 **Physical reading:** two memory resolutions, a coarse GIST for generalization and fine IDENTITY for episodic
 correction, as in the hippocampal pattern-separation vs neocortical-gist story.
+
+**D35k, V010i** (identity-routed authority read): R5 0.46/0.79/0.42/0.58; G2 0.852. Barely changes anything, so routing
+is not the main leak.
+
+**D35l: the REGISTER itself is split** (seeds 101, 103). Forced to answer every test presentation of the revised cue,
+the right register (key match ≈ 0.7) gives the new action on 33–54% and the old on 33–50%; the dense organ is 96–100%
+old. Verified writes BLEND the new action over the old association in the register's output couplings.
+
+→ D35m, V010j: CLEAR-AND-REWRITE supersede. A register is the memory of ONE stimulus, so superseding replaces its
+output map: its hidden↔output couplings are cleared (full depression) before the verified writes.

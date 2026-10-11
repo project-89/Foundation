@@ -541,3 +541,30 @@ class V010i(V010h):
                         fin, _ = langevin(init_state(rng, 1, org.N), org, rng, org.phys.query_steps, C[i:i + 1], M[i:i + 1], mu_extra=self.engage(org, regs, w))
                     base[i] = int(LV._mouth_scores(fin, codes).argmax(1)[0])
         return base
+
+
+class V010j(V010i):
+    """(14) CLEAR-AND-REWRITE supersede (D35l: a forced superseding register answers the new action on only 33-54% of
+    noisy presentations -- the old association remains in its output couplings and verified writes only blend over it):
+    a register is the memory of ONE stimulus, so superseding its answer REPLACES its output map: the register's hidden<->
+    output couplings are cleared (full depression) before the verified writes toward the new action."""
+
+    def _clear_outputs(self, org, w):
+        regs = self._regs(org); u = regs[w]; Lx = np.arange(org.N)[L]
+        C = org.C.copy(); C[np.ix_(u, Lx)] = 0.0; C[np.ix_(Lx, u)] = 0.0; org.C = C
+
+    def write(self, org, free, units, cue_b, mask_b, target, s, mu_extra):
+        if getattr(self, "_clear_next", None) is not None:
+            self._clear_outputs(org, self._clear_next); self._clear_next = None
+        return V010i.write(self, org, free, units, cue_b, mask_b, target, s, mu_extra)
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        # mark a pending clear for the register that is about to supersede (revising + rewarded): the first write of the
+        # supersede path then clears its output map; V010b's verified loop writes the new action afterwards
+        regs = self._regs(org)
+        w_pre, _ = V.L2.TwoSystemV092.address(self, org, cue, mask, regs) if False else L2.TwoSystemV092.address(self, org, cue, mask, regs)
+        self._clear_next = w_pre if (w_pre >= 0 and w_pre in getattr(self, "revising", {})) else None
+        try:
+            return V010i.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        finally:
+            self._clear_next = None
