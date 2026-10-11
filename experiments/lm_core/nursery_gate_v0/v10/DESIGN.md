@@ -255,3 +255,45 @@ identity BINDING (V010i) that routes authority reads. So D39–D40 ran without i
 stimuli whose test presentations missed the authority register by key match fell back to the dense organ's stale
 answer. → **D41, V010u:** fine-identity lookup restored, only the gate disabled (`_register_stimulus` → None);
 surprise supersedes bind identity like ordinary ones.
+
+**D41, V010u** (identity routing restored): R5 still **5/8** (G2 0.897, retention 8/8, R6 4/4). Identity binding wasn't the
+main leak: bound identities are young (one presentation, sims 0.44–0.61 < their threshold).
+
+**D41b, read-path traces at test** (24 presentations of c*):
+
+| seed | rev_new | who answers the test presentations |
+|---|---|---|
+| **102** | 0.667 | Authority register 2 captures all and answers new on ~79% of settles. **Unreliable recall.** |
+| **103** | 0.625 | Authority register 7 captures all and answers new on ~42% of settles. **Unreliable recall.** |
+| **107** | 0.292 | The revised stimulus SPLIT over young registers 4 and 14. A one-presentation key matches its own stimulus at mean S(1) ≈ 0.50 = θ_new, so half the presentations recruit duplicates. Uncommitted register 4 captures 20/24 → dense organ → old answer. **Duplicate split.** |
+
+"Verified" had meant a MAJORITY of 4 settles on ONE presentation. → **D42, V010v:**
+- **(a) Reliable rewrite.** Writes continue until ALL settles decode the new action on the current presentation plus up
+  to 3 remembered presentations of the stimulus (pass probability p^B). Each write refreshes the key from that settle,
+  so the memory inherits the stimulus's accumulated evidence.
+- **(b) One stimulus, one memory.** Other registers that capture the cue are retired at the grant.
+- **(c)** The authority read routes among COMMITTED registers only.
+
+## Substrate ledger (Michael 2026-10-11: every mechanism from the same oscillator primitives; a digital controller is
+expected, limited to I/O, clock and a few broadcast scalars, as neuromodulators are)
+
+Classes: **S** = substrate dynamics, **B** = global broadcast scalar from the controller, **D** = digital scaffold (to be replaced).
+
+| Mechanism | Class now | Intended physical form | Status |
+|---|---|---|---|
+| Settling, answering, cue clamp, gating, silencing | S | — | simulated physics |
+| EP contrast writes (registers, dense organ) | S + B | local contrastive plasticity; B = free/nudged phase signal | arithmetic digital, statistics physical |
+| Reward | B | broadcast reward / RPE scalar | — |
+| Wake / sleep / replay phases | B | broadcast phase; pacemaker clock | — |
+| Pacemaker phase reference | S (field) + B (clock) | constant field on hidden units | dev |
+| Rule-organ values (consistency rule) | D (closed form) | coherence-gated plasticity as coupling dynamics | Lean (averaged) |
+| Rule-organ drives | S | body replay, measured triple moments | v0.9.2 |
+| CUSUM reopen | D | per-register slow mismatch integrator; reopen = escape over a barrier ΔE ≈ kT·ln(1/α) | hypothesis |
+| Commit / consolidation | D | basin deepening (barrier raise) | — |
+| Familiarity (θ_fam vs prototype table) | D | resonance / lock strength of a clamped cue on stored keys | — |
+| Prototype / identity tables, archive | D | the register keys themselves + generative replay | blocked: recall precision |
+| Authority, arbitration, retirement | D | winner-take-all by mutual inhibition; retirement = key depression | inhibition exists |
+| Reliable rewrite loop | D | reward-gated plasticity held on until output lock strength crosses the bound | — |
+| Chaining hop | S-ish | output → input feedback loop | simulated by re-presentation |
+
+Scaffold count (D rows): **8**. The aim is for this to fall release by release.

@@ -761,3 +761,95 @@ class V010u(V010t):
                 self.id_bind_vec = getattr(self, "id_bind_vec", [])
                 self.id_bind_vec.append((U[pid].copy(), int(self._last_w)))
         return a, r
+
+
+class V010v(V010u):
+    """(20) D41b read-path traces: (i) seeds 102/103 -- the authority register captures every test presentation but answers
+    the new action on only ~79% / ~42% of noisy settles: 'verified' meant a MAJORITY of 4 settles on ONE presentation;
+    (ii) seed 107 -- the revised stimulus split over two young registers (a one-presentation key matches its own
+    stimulus at mean S(1) ~ 0.50 = theta_new) and the uncommitted duplicate captured the test presentations.
+    Fixes:
+    (a) RELIABLE REWRITE after any authority grant: the evidence set E = the current presentation + up to 3 remembered
+        presentations of the same stimulus (its fine identity, any action). Write on a presentation where not ALL B settles
+        decode the new action (unanimity: a register with per-settle reliability p passes a check with prob p^B), and
+        refresh the register key from that settle (crm_key), so the superseding memory inherits the stimulus's
+        accumulated evidence. Budget REWRITE_BUDGET writes (recorded).
+    (b) ONE STIMULUS, ONE MEMORY: at the grant, every other carved register that captures the cue (key match >= theta_new)
+        is retired.
+    (c) The authority read routes among COMMITTED registers only (a register in formation is not yet a memory)."""
+    REWRITE_BUDGET = 8
+
+    def _all_say(self, org, c1, m1, regs, w, codes, t):
+        B = self.reps
+        with organ_off(org):
+            fin, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, org.phys.query_steps, np.repeat(c1, B, 0),
+                              np.repeat(m1, B, 0), mu_extra=self.engage(org, regs, w))
+        return bool((LV._mouth_scores(fin, codes).argmax(1) == t).all())
+
+    def _evidence(self, cue, mask):
+        E = [(cue, mask)]
+        if getattr(self, "I_sum", None):
+            u = L91.unit_obs(cue[0], mask[0])
+            sims = [abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u)) for p in self.I_sum]
+            i = int(np.argmax(sims))
+            if sims[i] >= theta_join(len(self.I_mem[i])):
+                mem = self.I_mem[i][-3:]
+                for v in mem:
+                    m = np.abs(v) > 0
+                    E.append((np.angle(v)[None], m[None]))
+        return E
+
+    def _reliable_rewrite(self, org, w, t, cue, mask, codes):
+        regs = self._regs(org); E = self._evidence(cue, mask); n = 0
+        mu = self.engage(org, regs, w)
+        while n < self.REWRITE_BUDGET:
+            bad = [(c, m) for c, m in E if not self._all_say(org, c, m, regs, w, codes, t)]
+            if not bad:
+                break
+            c, m = bad[0]; B = self.reps
+            cb, mb = np.repeat(c, B, 0), np.repeat(m, B, 0)
+            with organ_off(org):
+                free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cb, mb, mu_extra=mu)
+                V010i.write(self, org, free, regs[w], cb, mb, codes[t], +1.0, mu)
+            self.crm_key(org, free, regs[w], w)
+            n += 1
+        self.rewrite_writes = getattr(self, "rewrite_writes", []) + [n]
+        self.rewrite_capped = getattr(self, "rewrite_capped", 0) + int(n >= self.REWRITE_BUDGET)
+        for v in np.flatnonzero(self.carved):                           # (b) one stimulus, one memory
+            v = int(v)
+            if v != w and self.key_match(org, cue, mask, regs[v]) >= self.theta_new:
+                self.carved[v] = False; self.committed[v] = False; self.streak[v] = 0; self.n_acc[v] = 0
+                self.authority.discard(v); self.auth_action.pop(v, None); self.mem_action.pop(v, None)
+                self.retired = getattr(self, "retired", 0) + 1
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        n_sup, n_surp = getattr(self, "superseded", 0), getattr(self, "surprise_supersedes", 0)
+        a, r = V010u.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, "_last_w", -1)
+        if w >= 0 and (getattr(self, "superseded", 0) > n_sup or getattr(self, "surprise_supersedes", 0) > n_surp):
+            self._reliable_rewrite(org, w, a, cue, mask, world.action_codes)
+        return a, r
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        auth = getattr(self, "authority", set())
+        if not auth or self.committed is None:
+            return V010u.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        self.authority = set()
+        try:
+            base = V010u.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        finally:
+            self.authority = auth
+        rng = org.rng if rng is None else rng
+        C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+        regs = self._regs(org); codes = world.action_codes
+        live = np.flatnonzero(self.carved & self.committed)
+        if not live.size:
+            return base
+        for i in range(C.shape[0]):
+            km = np.array([self.key_match(org, C[i:i + 1], M[i:i + 1], regs[w]) for w in live])
+            w = int(live[int(km.argmax())])
+            if w in auth and km.max() >= self.theta_new:
+                with organ_off(org):
+                    fin, _ = langevin(init_state(rng, 1, org.N), org, rng, org.phys.query_steps, C[i:i + 1], M[i:i + 1], mu_extra=self.engage(org, regs, w))
+                base[i] = int(LV._mouth_scores(fin, codes).argmax(1)[0])
+        return base
