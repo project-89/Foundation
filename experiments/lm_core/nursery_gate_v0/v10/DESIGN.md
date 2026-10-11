@@ -134,3 +134,18 @@ R6 4/4. Retention recovers on 3/4 seeds.
 **D35i, V010g: SIZE-AWARE joining from the L1 law.** θ_join(n) = (p95_other + S(n))/2, with p95_other = √(ln 20/d)
 = 0.433 and S(n) the n-member self-match. Values 0.465 (n = 1), 0.504, 0.549, → 0.566. Tested on all suites, because
 prototypes also feed the rule organ.
+
+**D35i, V010g (size-aware joining replaces θ\*):**
+- R5 0.875 / 0.75 / 0.58 / 0.0; R6 4/4.
+- **G2 0.66 and G1 0.79: the rule organ NEEDS the coarse θ\* clustering.**
+
+**D35j, V010h: TWO GRANULARITIES.** Coarse θ\* clusters feed the rule organ and familiarity (v0.9.2); a separate fine
+size-aware IDENTITY table is used only by the revision gate.
+- R5 0.375 / **0.792** / 0.417 / **0.583** (seed 104 unblocked); R6 4/4; G1 0.986; G2 0.849; gain kept 0.74–1.1.
+- **Remaining leak:** the late revision episodes are correct (4–6 of the last 6), but tested accuracy is 0.38–0.79 and
+  the old rule shows up 4–54% of the time. The authority read routes by KEY match, so noisy presentations fall through
+  to the dense organ's stale answer.
+- → D35k: IDENTITY-routed authority read (the stimulus's fine identity is bound to the superseding register).
+
+**Physical reading:** two memory resolutions, a coarse GIST for generalization and fine IDENTITY for episodic
+correction, as in the hippocampal pattern-separation vs neocortical-gist story.

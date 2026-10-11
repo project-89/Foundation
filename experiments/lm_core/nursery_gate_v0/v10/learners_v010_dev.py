@@ -347,6 +347,13 @@ class V010e(V010d):
         i = int(s.argmax())
         return i if s[i] >= self.theta_fam else None
 
+    def _coarse_proto_of(self, cue, mask):
+        if self.P_unit is None or not len(self.P_sum):
+            return None
+        s = np.abs(self.P_unit.conj() @ L91.unit_obs(cue, mask))
+        i = int(s.argmax())
+        return i if s[i] >= self.theta_fam else None
+
     def _register_stimulus(self, w):
         ents = [e for e in self.archive if e["reg"] == w]
         if not ents or self.P_unit is None:
@@ -371,7 +378,7 @@ class V010e(V010d):
 
     def _register_says(self, org, cue_b, mask_b, regs, w, codes):
         a1 = V010d._register_says(self, org, cue_b, mask_b, regs, w, codes)
-        pid = self._proto_of(cue_b[0], mask_b[0])
+        pid = self._coarse_proto_of(cue_b[0], mask_b[0])                # verification uses the COARSE pattern table
         if pid is None:
             return a1
         ph, cnt = self.P_ph[pid], self.P_cnt[pid]
@@ -433,3 +440,104 @@ class V010g(V010f):
         elif bi >= 0:
             self.P_sum[bi] = self.P_sum[bi] + u; self.P_mem[bi].append(u)
             self.P_ph[bi] = self.P_ph[bi] + ph; self.P_cnt[bi] = self.P_cnt[bi] + mask.astype(int)
+
+
+class V010h(V010f):
+    """(12) TWO GRANULARITIES (D35i: size-aware joining helps revision but breaks the rule organ): the coarse theta*
+    prototypes keep feeding the rule organ and familiarity (as v0.9.2); a SEPARATE fine IDENTITY table (size-aware
+    theta_join(n), L1 law) is used only by the revision identity gate."""
+
+    def _id_update(self, cue, mask, a):
+        if not hasattr(self, "I_sum"):
+            self.I_sum, self.I_act, self.I_mem = [], [], []
+        u = L91.unit_obs(cue, mask); best, bi = -1.0, -1
+        for i, (p, pa) in enumerate(zip(self.I_sum, self.I_act)):
+            if pa == a:
+                s = abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u)) - theta_join(len(self.I_mem[i]))
+                if s > best:
+                    best, bi = s, i
+        if bi < 0 or best < 0:
+            self.I_sum.append(u.copy()); self.I_act.append(a); self.I_mem.append([u])
+        else:
+            self.I_sum[bi] = self.I_sum[bi] + u; self.I_mem[bi].append(u)
+
+    def _proto_update(self, cue, mask, a):
+        V010f._proto_update(self, cue, mask, a)                         # coarse (theta*) as v0.9.2
+        self._id_update(cue, mask, a)
+
+    def _id_unit(self):
+        if not getattr(self, "I_sum", None):
+            return None, np.inf
+        P_ = [p / max(np.linalg.norm(p), 1e-12) for p in self.I_sum]
+        if len(P_) < 2:
+            return np.stack(P_), np.inf
+        selfm = np.median([abs(np.vdot(P_[b], u)) for b in range(len(P_)) for u in self.I_mem[b][-64:]])
+        X = [abs(np.vdot(P_[a], P_[b])) for a in range(len(P_)) for b in range(a + 1, len(P_)) if self.I_act[a] != self.I_act[b]]
+        return np.stack(P_), (0.5 * (selfm + max(X)) if X else np.inf)
+
+    def _proto_of(self, cue, mask):
+        U, th = self._id_unit()
+        if U is None:
+            return None
+        s = np.abs(U.conj() @ L91.unit_obs(cue, mask)); i = int(s.argmax())
+        return i if s[i] >= th else None
+
+    def _register_stimulus(self, w):
+        U, th = self._id_unit()
+        if U is None or self._org_ref is None:
+            return None
+        org = self._org_ref
+        K = org.C[np.ix_(self._regs(org)[w], np.arange(16))]
+        u = np.conj(K[0]) / max(np.linalg.norm(K[0]), 1e-12)
+        s = np.abs(U.conj() @ u); i = int(s.argmax())
+        return i if s[i] >= th else None
+
+    def _retire_prototypes(self, cue, mask, keep_action):
+        V010f._retire_prototypes(self, cue, mask, keep_action)
+        if getattr(self, "I_sum", None):
+            u = L91.unit_obs(cue, mask)
+            keep = [not (pa != keep_action and abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u)) >= theta_join(len(m)))
+                    for p, pa, m in zip(self.I_sum, self.I_act, self.I_mem)]
+            self.I_sum = [x for x, k in zip(self.I_sum, keep) if k]; self.I_act = [x for x, k in zip(self.I_act, keep) if k]
+            self.I_mem = [x for x, k in zip(self.I_mem, keep) if k]
+
+
+class V010i(V010h):
+    """(13) IDENTITY-ROUTED authority read: at supersede the stimulus's fine identity is bound to the superseding register;
+    at read, a presentation whose identity (best fine prototype >= its threshold) is bound to an authority register is
+    answered by that register, whatever its key match (D35j: key-match routing leaks noisy presentations to the dense
+    organ's stale answer)."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        n_sup = getattr(self, "superseded", 0)
+        a, r = V010h.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        if getattr(self, "superseded", 0) > n_sup:
+            self._id_update(cue[0], mask[0], a)                         # make sure the new identity exists
+            pid = self._proto_of(cue[0], mask[0])
+            if pid is not None:
+                self.id_bind = getattr(self, "id_bind", {})
+                U, _ = self._id_unit()
+                self.id_bind_vec = getattr(self, "id_bind_vec", [])
+                self.id_bind_vec.append((U[pid].copy(), int(self._last_w)))
+        return a, r
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        base = V010h.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        binds = getattr(self, "id_bind_vec", [])
+        if not binds:
+            return base
+        U, th = self._id_unit()
+        rng = org.rng if rng is None else rng
+        C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+        regs = self._regs(org); codes = world.action_codes
+        for i in range(C.shape[0]):
+            u = L91.unit_obs(C[i], M[i])
+            sims = [abs(np.vdot(v, u)) for v, w in binds]
+            j = int(np.argmax(sims)); v, w = binds[j]
+            if sims[j] >= th and w in getattr(self, "authority", set()) and self.committed[w]:
+                # the presentation IS the superseded stimulus: is it closer to the bound identity than to any other identity?
+                if U is not None and float(np.abs(U.conj() @ u).max()) <= sims[j] + 1e-9:
+                    with organ_off(org):
+                        fin, _ = langevin(init_state(rng, 1, org.N), org, rng, org.phys.query_steps, C[i:i + 1], M[i:i + 1], mu_extra=self.engage(org, regs, w))
+                    base[i] = int(LV._mouth_scores(fin, codes).argmax(1)[0])
+        return base
