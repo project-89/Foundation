@@ -380,3 +380,56 @@ class V010e(V010d):
         a2 = V010d._register_says(self, org, pc, pm, regs, w, codes)
         target = getattr(self, "_sup_target", None)
         return a1 if (target is None or a1 != target) else a2          # verified only when both decode the target
+
+
+class V010f(V010e):
+    """(10) Register stimulus identity from its KEY (the permanent physical record of its stimulus; the cue up to a global
+    phase, to which prototype matching is invariant), falling back from archive entries that age out of the 128-entry
+    archive. The register's stimulus = the prototype best matching the key pattern conj(K) (>= theta_fam)."""
+
+    def _register_stimulus(self, w):
+        if self.P_unit is None or not len(self.P_sum) or self._org_ref is None:
+            return None
+        org = self._org_ref
+        K = org.C[np.ix_(self._regs(org)[w], np.arange(16))]
+        u = np.conj(K[0]) / max(np.linalg.norm(K[0]), 1e-12)
+        s = np.abs(self.P_unit.conj() @ u)
+        i = int(s.argmax())
+        return i if s[i] >= self.theta_fam else V010e._register_stimulus(self, w)
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        self._org_ref = org
+        return V010e.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+
+
+from scipy_free_bessel import iv_ratio as _ivr  # noqa: E402
+_F, _R1, _D = L91.F_OBS, _ivr(1, L91.KAPPA_WORLD), L91.D_SITES
+P95_OTHER = float(np.sqrt(np.log(20.0) / _D))                         # L1 law: other-cue match tail (Rayleigh, sigma^2 = 1/2d)
+
+
+def theta_join(n):
+    """L1-law size-aware prototype join threshold: midpoint of the other-cue tail and the expected self-match S(n) of a
+    prototype with n members (S(n) = f R0^2 / sqrt(1/n + (1 - 1/n) f R0^2))."""
+    n = max(int(n), 1)
+    S = _F * _R1 ** 2 / np.sqrt(1.0 / n + (1.0 - 1.0 / n) * _F * _R1 ** 2)
+    return 0.5 * (P95_OTHER + S)
+
+
+class V010g(V010f):
+    """(11) SIZE-AWARE prototype joining (theta_join(n), L1 law) instead of the fixed theta* = 0.36, which merges distinct
+    same-action stimuli in worlds of random cues (D35h: 24 bandit cues -> 7 prototypes; identity fails)."""
+
+    def _proto_update(self, cue, mask, a):
+        u = L91.unit_obs(cue, mask); best, bi = -1.0, -1
+        for i, (p, pa) in enumerate(zip(self.P_sum, self.P_act)):
+            if pa == a:
+                s = abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u)) - theta_join(len(self.P_mem[i]))
+                if s > best:
+                    best, bi = s, i
+        ph = np.where(mask, np.exp(1j * cue), 0.0)
+        if (bi < 0 or best < 0) and len(self.P_sum) < L91.N_PROTO_MAX:
+            self.P_sum.append(u.copy()); self.P_act.append(a); self.P_mem.append([u])
+            self.P_ph.append(ph.copy()); self.P_cnt.append(mask.astype(int).copy())
+        elif bi >= 0:
+            self.P_sum[bi] = self.P_sum[bi] + u; self.P_mem[bi].append(u)
+            self.P_ph[bi] = self.P_ph[bi] + ph; self.P_cnt[bi] = self.P_cnt[bi] + mask.astype(int)

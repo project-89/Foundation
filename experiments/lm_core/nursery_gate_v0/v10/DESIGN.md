@@ -110,3 +110,27 @@ misrouted repeatedly passes the same-stimulus check.
 
 **D35f, V010e:** a STIMULUS-IDENTITY reopen gate (via the noise-averaged prototypes) replaces failure counting, and the
 supersede is verified on the prototype pattern too.
+
+**D35f, V010e: STIMULUS-IDENTITY reopen gate** (an ambiguous failure reopens a register iff the presentation's
+prototype is the register's own stimulus) plus prototype-verified supersede:
+
+| Seed | new rule | old rule after restart | gain kept | R5 |
+|---|---|---|---|---|
+| 101 | 0.583 | 0.25 | 0.94 | ✗ |
+| 102 | **0.833** | 0.04 | 0.96 | **✓** |
+| 103 | **0.792** | 0.21 | 1.11 | **✓** |
+| 104 | 0.042 | 0.79 | 0.74 | ✗ |
+
+R6 4/4. Retention recovers on 3/4 seeds.
+
+**D35g, V010f** (register identity from its KEY): bit-identical to D35f.
+
+**D35h, seed 104 trace:**
+- **PROTOTYPE COLLAPSE in the bandit world:** 24 cues → 7 prototypes.
+- θ\* = 0.36 (derived for factor worlds from the other-cue MEAN 0.22 and S(1) = 0.50) merges distinct same-action
+  random cues, whose matches reach the other-cue tail (p95 0.433).
+- The revised cue matches no prototype (0.27–0.48 < θ_fam 0.50), so identity fails and the gate never opens.
+
+**D35i, V010g: SIZE-AWARE joining from the L1 law.** θ_join(n) = (p95_other + S(n))/2, with p95_other = √(ln 20/d)
+= 0.433 and S(n) the n-member self-match. Values 0.465 (n = 1), 0.504, 0.549, → 0.566. Tested on all suites, because
+prototypes also feed the rule organ.
