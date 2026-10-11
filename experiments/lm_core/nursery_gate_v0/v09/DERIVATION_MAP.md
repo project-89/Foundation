@@ -903,3 +903,22 @@ G1: all ~0.99–1.00 (C: wake reward 0.77 → 0.91).
   0.878 → 0.894.
 - **The first-order binding fix does not bind:** sibling cues' keys are near each other, so the "max cross" term stays
   high.
+
+**D31/D31b, binding diagnosis** (`probe_d31*`; the D27 ε = 10 + quench 40 organism):
+- **The COMMITTED registers are CLEAN.**
+  - 10 committed registers, one per training cue.
+  - Each key matches its own cue at 0.93–1.00 (siblings ≤ 0.56).
+  - Each received ~90 own-cue presentations with 1–2 misroutes; all archived actions are correct.
+- **Contamination is in the UNCOMMITTED registers:** one is a blend of cues 10 and 14 with cue 10's action, and two
+  small ones are partly blended.
+- **Committed-only replay** (consolidated memories replay):
+  - true absolute recall 0.85–0.97, residual global offsets −13…+18°, drive-vs-ideal 0.64–0.94 (mean ≈ 0.80);
+  - the organ keeps 16/64 rule entries (read 0.26). Consistency with 10 voters needs ≈ 0.95-aligned drives; the
+    prototype-table drives reach C ≈ 0.98–0.99.
+- **ε = 30 + quench 40 breaks learning** (G2 0.306) and worsens recall (0.651). ε ≈ 10 is the useful ceiling, because a
+  stronger field over-pins the hidden layer in wake.
+
+**Status of the physical prototype store:** binding of consolidated memories is fine. The blocker is recall
+PRECISION: residual gauge offsets of ~10–20° and per-site errors cap drive agreement at ≈ 0.8. Next lever: a recall
+precision mechanism, e.g. reading the key directly as a coupling pattern (a sensory clamp from K, not a free settle)
+or per-register offset calibration against the pacemaker at write time.
