@@ -815,3 +815,28 @@ output target alike. Two causes:
 - a replay protocol whose drive preserves the recalled pattern (e.g. two-stage: recall, then hold the sensory units
   receptive-but-pinned while nudging the output);
 - strong enough H–L coupling to carry the action.
+
+### D26–D27: two-stage register replay; pacemaker superposition; strong inhibition (`probe_d26*`, `probe_d24b*`, `probe_d27*`)
+
+**D26: two-stage replay** (recall, then hold the recalled pattern and nudge the output). Per-register drives at
+cos −0.80…0.93 vs the ideal, even with true labels. **CORRECTION:** D24's "absolute recall" measured the STABILITY of
+the offset across samples, not a zero offset. The pacemaker pins the gauge, but at a REGISTER-SPECIFIC offset
+(register 4: recall 0.97 stable, drive −0.80 ≈ a 72° offset). The corrected metric (Re of the mean offset) is used
+from D24b on.
+
+**D24b: superposition.** A global field drives QUENCHED registers to amplitude ~ε/|μ|, so their keys superpose onto
+the recall. With the other registers quenched 40 in replay, ε = 10 recall offsets fall to −16…+10° and true absolute
+recall rises 0.394 → 0.864.
+
+**D27: pacemaker + strong inhibition (quench 40) in WAKE and sleep** (G2 seed 101):
+
+| ε | G2 | prototype-table organ rule-only | true absolute recall (min) | register-only organ |
+|---|---|---|---|---|
+| 3 | 0.91 | 0.917 | 0.664 (−0.69) | empty |
+| **10** | **0.91** | **0.972** | **0.848 (0.604)** | 10 rule / 5 spurious entries, read 0.26 |
+
+- **Strong inhibition restores wake learning at ε = 10** (D24: 0.375 → 0.91).
+- **Register recall is ABSOLUTE at ~0.85.**
+- **The register-only organ is no longer empty, but far too sparse.** Consistency needs per-stimulus drives ≈ 0.95+.
+- **Remaining:** recall precision (averaging several reactivations), weighting votes by memory quality, and clean
+  binding (2/14 action-label errors).
