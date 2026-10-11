@@ -877,3 +877,29 @@ reactivation and the pacemaker phase reference work (absolute recall ~0.85); bin
 - no robustness gain over v0.9.1 (v0.9.2 is lower on 4/5 seeds);
 - parity is a mean margin only (the candidate trails the twins on every seed);
 - no memory claim (A24 0.50 vs 0.89; the A12 half of NO_MEMORY_REGRESSION is vacuous).
+
+## Items after v0.9.2 (Michael: "do those next"): local plasticity, acting wake guidance, register binding
+
+**D29** (dev seeds 101–108; `learners_v093_dev.py`, `probe_d29_local_guided.py`):
+
+| G2 held-out | mean | min | rule-only | wake reward | rule proposals per run |
+|---|---|---|---|---|---|
+| A: v0.9.2 as registered | **0.898** | **0.868** | 0.938 | 0.479 | 0 |
+| B: LOCAL PERSISTENT CGP (synaptic integrators across sleeps, local normalization) | 0.860 | 0.667 | 0.906 | 0.478 | 0 |
+| C: B + guidance while a familiar register is uncommitted | 0.777 | 0.368 | 0.819 | **0.765** | 121 |
+
+G1: all ~0.99–1.00 (C: wake reward 0.77 → 0.91).
+
+- **The new guidance ACTS** (the registered one was inert), and wake reward rises sharply.
+- **But C generalizes worse on G2.** A plausible confirmation bias: guided answers are rewarded only where the rule organ
+  is already right.
+- **The local persistent form is worse than the closed form.**
+- D29b separates local normalization (B1), persistence (B2) and guidance-on-the-closed-form (D).
+
+**D30, binding** (pacemaker ε = 10 + quench 40; dev 101–104; `probe_d30_binding.py`):
+- The derived θ_bind (midpoint of the self-match median and the max cross-action key match) starts at 0.66–0.76 but
+  falls to 0.5–0.6.
+- Misroutes 0.065 → 0.059; label errors 4/58 vs 5/39; the register-only organ stays EMPTY in all 8 runs; G2
+  0.878 → 0.894.
+- **The first-order binding fix does not bind:** sibling cues' keys are near each other, so the "max cross" term stays
+  high.

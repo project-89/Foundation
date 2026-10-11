@@ -1,0 +1,8 @@
+== G2
+  A_v092               test [0.868, 0.903, 0.917, 0.875, 0.917, 0.875, 0.91, 0.917] mean 0.898 min 0.868 | rule-only 0.938 | train 0.924 | wake reward 0.479 | rule proposals 0 | rule_nz 96
+  B_localCGP           test [0.854, 0.903, 0.931, 0.667, 0.917, 0.847, 0.847, 0.91] mean 0.860 min 0.667 | rule-only 0.906 | train 0.915 | wake reward 0.478 | rule proposals 0 | rule_nz 91
+  C_guided_localCGP    test [0.896, 0.896, 0.896, 0.514, 0.882, 0.875, 0.368, 0.889] mean 0.777 min 0.368 | rule-only 0.819 | train 0.888 | wake reward 0.765 | rule proposals 121 | rule_nz 104
+== G1
+  A_v092               test [0.993, 1.0, 1.0, 0.993, 1.0, 0.986, 1.0, 1.0] mean 0.996 min 0.986 | rule-only 0.999 | train 0.989 | wake reward 0.772 | rule proposals 0 | rule_nz 195
+  B_localCGP           test [1.0, 1.0, 1.0, 0.993, 1.0, 0.965, 1.0, 1.0] mean 0.995 min 0.965 | rule-only 0.997 | train 0.989 | wake reward 0.772 | rule proposals 0 | rule_nz 193
+  C_guided_localCGP    test [0.993, 0.986, 1.0, 0.993, 1.0, 0.972, 1.0, 1.0] mean 0.993 min 0.972 | rule-only 0.999 | train 0.989 | wake reward 0.907 | rule proposals 74 | rule_nz 196
