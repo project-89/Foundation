@@ -1,0 +1,176 @@
+{
+"seed": 102,
+"cstar": 1,
+"new": 3,
+"old": 1,
+"episodes": [
+{
+"a": 1,
+"r": false,
+"branch": 0,
+"reg": 2,
+"match": 0.734,
+"revising": [
+1
+],
+"committed": false,
+"authority": false,
+"sup_writes": []
+},
+{
+"a": 0,
+"r": false,
+"branch": 0,
+"reg": 2,
+"match": 0.754,
+"revising": [
+0,
+1
+],
+"committed": false,
+"authority": false,
+"sup_writes": []
+},
+{
+"a": 2,
+"r": false,
+"branch": 0,
+"reg": 2,
+"match": 0.67,
+"revising": [
+0,
+1,
+2
+],
+"committed": false,
+"authority": false,
+"sup_writes": []
+},
+{
+"a": 3,
+"r": true,
+"branch": 0,
+"reg": 2,
+"match": 0.683,
+"revising": null,
+"committed": true,
+"authority": true,
+"sup_writes": [
+2
+]
+},
+{
+"a": 0,
+"r": false,
+"branch": 2,
+"reg": 2,
+"match": 0.66,
+"revising": null,
+"committed": true,
+"authority": true,
+"sup_writes": [
+2
+]
+},
+{
+"a": 3,
+"r": true,
+"branch": 0,
+"reg": 2,
+"match": 0.727,
+"revising": null,
+"committed": true,
+"authority": true,
+"sup_writes": [
+2
+]
+},
+{
+"a": 0,
+"r": false,
+"branch": 0,
+"reg": 2,
+"match": 0.767,
+"revising": [
+0
+],
+"committed": false,
+"authority": true,
+"sup_writes": [
+2
+]
+},
+{
+"a": 2,
+"r": false,
+"branch": 0,
+"reg": 2,
+"match": 0.689,
+"revising": [
+0,
+2
+],
+"committed": false,
+"authority": true,
+"sup_writes": [
+2
+]
+},
+{
+"a": 3,
+"r": true,
+"branch": 0,
+"reg": 2,
+"match": 0.71,
+"revising": null,
+"committed": true,
+"authority": true,
+"sup_writes": [
+1
+]
+},
+{
+"a": 0,
+"r": false,
+"branch": 0,
+"reg": 2,
+"match": 0.771,
+"revising": [
+0
+],
+"committed": false,
+"authority": true,
+"sup_writes": [
+1
+]
+}
+],
+"read_best_regs": [
+2,
+2,
+2,
+2,
+2,
+2
+],
+"read_best_match": [
+0.685,
+0.626,
+0.701,
+0.767,
+0.726,
+0.755
+],
+"authority": [
+2
+],
+"committed_best": [
+false,
+false,
+false,
+false,
+false,
+false
+],
+"rev_new": 0.0
+}

@@ -183,6 +183,7 @@ class V010b(V010):
             w = self._last_w
             B = self.reps; cue_b, mask_b = np.repeat(cue, B, 0), np.repeat(mask, B, 0)
             n = 0
+            self._sup_target = a
             while n < self.SUPERSEDE_BUDGET and self._register_says(org, cue_b, mask_b, regs, w, codes) != a:
                 with organ_off(org):
                     free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=self.engage(org, regs, w))
@@ -218,3 +219,164 @@ class V010b(V010):
                     fin, _ = langevin(init_state(rng, 1, org.N), org, rng, org.phys.query_steps, C[i:i + 1], M[i:i + 1], mu_extra=self.engage(org, regs, w))
                 base[i] = int(LV._mouth_scores(fin, codes).argmax(1)[0])
         return base
+
+
+class V010c(V010b):
+    """D35c fixes (traces of seeds 102/104).
+    (3) RECALL ERROR vs RULE CHANGE for a superseding (authority) register with remembered action t: a failure with
+        a != t is a RECALL error -> reinforce t (verified writes, no reopen); a failure with a == t is a genuine rule change
+        -> reopen as before (and the authority lapses until the next supersede).
+    (4) EVIDENCE ACCUMULATION at the reconsolidation gate: one ambiguous failure (match < theta_protect) is ignored as in
+        v0.8, but TWO CONSECUTIVE ambiguous failures on the same register are treated as a real failure (reopen)."""
+    CONFIRM = 2
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        if not hasattr(self, "auth_action"):
+            self.auth_action, self.amb_fail = {}, {}
+        regs = self._regs(org)
+        w_pre, fam_pre = L2.TwoSystemV092.address(self, org, cue, mask, regs)   # peek (address is deterministic)
+        committed_pre = bool(self.committed[w_pre]) if w_pre >= 0 else False
+        match_pre = self._last_match
+        theta_saved = self.theta_protect
+        if w_pre >= 0 and committed_pre and match_pre < self.theta_protect and self.amb_fail.get(w_pre, 0) + 1 >= self.CONFIRM:
+            self.theta_protect = -1.0                                   # confirmed: let this failure reopen
+        auth_t = self.auth_action.get(w_pre) if (w_pre >= 0 and w_pre in getattr(self, "authority", set()) and committed_pre) else None
+        n_sup = getattr(self, "superseded", 0)
+        try:
+            if auth_t is not None:
+                a, r = self._authority_episode(org, cue_idx, cue, mask, world, reward_fn, w_pre, auth_t)
+            else:
+                a, r = V010b.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        finally:
+            self.theta_protect = theta_saved
+        if w_pre >= 0:
+            amb = (not r) and committed_pre and match_pre < theta_saved
+            self.amb_fail[w_pre] = self.amb_fail.get(w_pre, 0) + 1 if amb else 0
+        if getattr(self, "superseded", 0) > n_sup:
+            self.auth_action[self._last_w] = a
+        return a, r
+
+    def _authority_episode(self, org, cue_idx, cue, mask, world, reward_fn, w, t):
+        regs = self._regs(org); codes = world.action_codes; B = self.reps
+        cue_b, mask_b = np.repeat(cue, B, 0), np.repeat(mask, B, 0)
+        self.clock += 1; self.last_use[w] = self.clock
+        mu = self.engage(org, regs, w)
+        with organ_off(org):
+            free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu)
+        a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
+        r = bool(reward_fn(a))
+        if r:
+            self._proto_update(cue[0], mask[0], a)
+        elif a != t:                                                    # recall error: reinforce the remembered action
+            n = 0
+            self._sup_target = t
+            while n < self.SUPERSEDE_BUDGET and self._register_says(org, cue_b, mask_b, regs, w, codes) != t:
+                with organ_off(org):
+                    f2, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu)
+                    self.write(org, f2, regs[w], cue_b, mask_b, codes[t], +1.0, mu)
+                n += 1
+            self.recall_fixes = getattr(self, "recall_fixes", 0) + 1
+        else:                                                           # the remembered action itself failed: rule change
+            self.archive = [e for e in self.archive if not (e["reg"] == w and e["action"] == t)]
+            self.committed[w] = False; self.streak[w] = 0; self.revising[w] = {a}
+            self.authority.discard(w); self.auth_action.pop(w, None)
+            self.depress(org, regs[w], free)
+        self._last_w = w
+        self.log.append((int(cue_idx), a, int(r), 3, int(self.committed.sum())))
+        return a, r
+
+
+class V010d(V010c):
+    """D35d fixes.
+    (5) AUTHORITY read at the ADDRESSING threshold theta_new (whatever wake would route to the superseding register is
+        read from it), not theta_protect.
+    (6) RETIRE DUPLICATES at supersede: other carved registers whose key matches the cue >= theta_protect (the same
+        stimulus) are released (uncarved, uncommitted), so a stale duplicate cannot answer.
+    (7) SAME-STIMULUS confirmation: two ambiguous failures on a register confirm a reopen only if the two failing
+        presentations match each other at >= theta_new (the same stimulus failing twice), not two different misroutes."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        if not hasattr(self, "amb_last"):
+            self.amb_last = {}
+        regs = self._regs(org)
+        w_pre, _ = L2.TwoSystemV092.address(self, org, cue, mask, regs)
+        if w_pre >= 0 and w_pre in self.amb_last:                       # same-stimulus check for the pending confirmation
+            pc, pm = self.amb_last[w_pre]
+            if self._cue_cos(pc, pm, cue[0], mask[0]) < self.theta_new:
+                self.amb_fail[w_pre] = 0
+        n_sup = getattr(self, "superseded", 0)
+        a, r = V010c.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        if w_pre >= 0:
+            if self.amb_fail.get(w_pre, 0) > 0:
+                self.amb_last[w_pre] = (cue[0].copy(), mask[0].copy())
+            else:
+                self.amb_last.pop(w_pre, None)
+        if getattr(self, "superseded", 0) > n_sup:                     # retire duplicates of this stimulus
+            w = self._last_w
+            for v in np.flatnonzero(self.carved):
+                if v != w and self.key_match(org, cue, mask, regs[v]) >= self.theta_protect:
+                    self.carved[v] = False; self.committed[v] = False; self.streak[v] = 0
+                    self.authority.discard(int(v)); self.auth_action.pop(int(v), None)
+                    self.retired = getattr(self, "retired", 0) + 1
+        return a, r
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        saved = self.theta_protect
+        self.theta_protect = self.theta_new                             # authority read at the addressing threshold
+        try:
+            base = V010b.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        finally:
+            self.theta_protect = saved
+        return base
+
+
+class V010e(V010d):
+    """D35e fixes.
+    (8) STIMULUS-IDENTITY gate (replaces the failure-count confirmation): an ambiguous failure on a committed register
+        reopens it iff the failing presentation's best prototype (noise-averaged stimulus memory, match >= theta_fam) is
+        the register's OWN stimulus (the prototype that best matches the register's archived presentations): a genuine
+        rule change of that stimulus; a different or unknown stimulus is a misroute and leaves the memory intact.
+    (9) ROBUST supersede: write until the register decodes the new action on BOTH the current presentation and the
+        stimulus prototype (circular-mean pattern over observed sites)."""
+    CONFIRM = 10 ** 9                                                   # disable count confirmation (replaced by (8))
+
+    def _proto_of(self, cue, mask):
+        if self.P_unit is None or not len(self.P_sum):
+            return None
+        s = np.abs(self.P_unit.conj() @ L91.unit_obs(cue, mask))
+        i = int(s.argmax())
+        return i if s[i] >= self.theta_fam else None
+
+    def _register_stimulus(self, w):
+        ents = [e for e in self.archive if e["reg"] == w]
+        if not ents or self.P_unit is None:
+            return None
+        votes = [self._proto_of(e["cue"], e["mask"]) for e in ents]
+        votes = [v for v in votes if v is not None]
+        return int(np.bincount(votes).argmax()) if votes else None
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        regs = self._regs(org)
+        w_pre, _ = L2.TwoSystemV092.address(self, org, cue, mask, regs)
+        theta_saved = self.theta_protect
+        if w_pre >= 0 and self.committed is not None and self.committed[w_pre] and self._last_match < theta_saved:
+            pid, rid = self._proto_of(cue[0], mask[0]), self._register_stimulus(w_pre)
+            if pid is not None and pid == rid:
+                self.theta_protect = -1.0                               # own stimulus failing: let it reopen
+                self.identity_reopens = getattr(self, "identity_reopens", 0) + 1
+        try:
+            return V010d.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        finally:
+            self.theta_protect = theta_saved
+
+    def _register_says(self, org, cue_b, mask_b, regs, w, codes):
+        a1 = V010d._register_says(self, org, cue_b, mask_b, regs, w, codes)
+        pid = self._proto_of(cue_b[0], mask_b[0])
+        if pid is None:
+            return a1
+        ph, cnt = self.P_ph[pid], self.P_cnt[pid]
+        seen = cnt > 0
+        pc = np.repeat(np.angle(ph)[None], cue_b.shape[0], 0); pm = np.repeat(seen[None], cue_b.shape[0], 0)
+        a2 = V010d._register_says(self, org, pc, pm, regs, w, codes)
+        target = getattr(self, "_sup_target", None)
+        return a1 if (target is None or a1 != target) else a2          # verified only when both decode the target

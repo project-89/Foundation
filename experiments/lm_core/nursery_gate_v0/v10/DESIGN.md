@@ -93,3 +93,20 @@ broke direct o→a (0.95 → 0.25).
 
 R6 still 4/4; direct o→a partly recovers (0.59–0.95). D35c traces seeds 102/104 (suspect: the θ_protect gate ignores
 failures on presentations that match their register below 0.70, so the register never reopens).
+
+**D35c, revision traces** (seeds 102, 104):
+- **Seed 102:** supersede works (verified in 2 writes), then a RECALL error on a noisy presentation (the register
+  produced 0, not 3) is treated as a rule change and reopens the register, which ends uncommitted.
+- **Seed 104:** presentations match the register at 0.55–0.69 < θ_protect, so every failure is ignored as ambiguous
+  and the register never reopens. **The reconsolidation gate blocks revision outright.**
+
+**D35d, V010c** (recall error vs rule change; 2-ambiguous-failure confirmation): new rule 0.38/0.58/0.21/0.38 on all
+4 seeds (old after restart 0.04–0.75); R6 4/4, o→a 0.90–0.95. **But retention drops** (gain kept 0.76, 0.71):
+confirmation also reopens A registers during B learning.
+
+**D35e, V010d** (authority read at θ_new; retire duplicates; same-stimulus confirmation): new rule
+**0.625/0.625/0.50/0.333**; others ≤ 0.03; old after restart 0.0–0.46. Retention still 0.69 on seed 104: the same B cue
+misrouted repeatedly passes the same-stimulus check.
+
+**D35f, V010e:** a STIMULUS-IDENTITY reopen gate (via the noise-averaged prototypes) replaces failure counting, and the
+supersede is verified on the prototype pattern too.
