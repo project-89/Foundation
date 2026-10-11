@@ -159,3 +159,62 @@ class V010(L2.TwoSystemV092):
                 ans = int(base_read(c1, m1)[0])
             out.append(ans)
         return np.array(out)
+
+
+class V010b(V010):
+    """D35 fixes. (1) WRITE-UNTIL-VERIFIED supersede (canon budget: flip time ~ prior strength / per-write progress;
+    SH05 bounded writes): on the first success while revising, repeat the register write toward the new action until the
+    register's own settle on the cue decodes it (at most SUPERSEDE_BUDGET writes). (2) AUTHORITY read: only registers
+    that SUPERSEDED answer their cue (a higher-authority entry outranks the slow store); every other cue keeps the v0.9.2
+    read (+ guarded hop)."""
+    SUPERSEDE_BUDGET = 8
+
+    def _register_says(self, org, cue_b, mask_b, regs, w, codes):
+        with organ_off(org):
+            fin, _ = langevin(init_state(org.rng, cue_b.shape[0], org.N), org, org.rng, org.phys.query_steps, cue_b, mask_b,
+                              mu_extra=self.engage(org, regs, w))
+        return int(np.bincount(LV._mouth_scores(fin, codes).argmax(1), minlength=4).argmax())
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        before = getattr(self, "superseded", 0)
+        a, r = V010.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        if getattr(self, "superseded", 0) > before:                    # a supersede happened in this episode
+            regs = self._regs(org); codes = world.action_codes
+            w = self._last_w
+            B = self.reps; cue_b, mask_b = np.repeat(cue, B, 0), np.repeat(mask, B, 0)
+            n = 0
+            while n < self.SUPERSEDE_BUDGET and self._register_says(org, cue_b, mask_b, regs, w, codes) != a:
+                with organ_off(org):
+                    free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=self.engage(org, regs, w))
+                    self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, self.engage(org, regs, w))
+                n += 1
+            self.authority = getattr(self, "authority", set()) | {w}
+            self.supersede_writes = getattr(self, "supersede_writes", []) + [n]
+        return a, r
+
+    def address(self, org, cue, mask, regs):
+        w, fam = V010.address(self, org, cue, mask, regs)
+        self._last_w = w
+        return w, fam
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        saved = self.fam_register_read
+        self.fam_register_read = False
+        try:
+            base = V010.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        finally:
+            self.fam_register_read = saved
+        auth = getattr(self, "authority", set())
+        if not auth or self.committed is None:
+            return base
+        rng = org.rng if rng is None else rng
+        C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+        regs = self._regs(org); carved = np.flatnonzero(self.carved); codes = world.action_codes
+        for i in range(C.shape[0]):
+            km = np.array([self.key_match(org, C[i:i + 1], M[i:i + 1], regs[w]) for w in carved])
+            w = int(carved[int(km.argmax())])
+            if w in auth and self.committed[w] and km.max() >= self.theta_protect:
+                with organ_off(org):
+                    fin, _ = langevin(init_state(rng, 1, org.N), org, rng, org.phys.query_steps, C[i:i + 1], M[i:i + 1], mu_extra=self.engage(org, regs, w))
+                base[i] = int(LV._mouth_scores(fin, codes).argmax(1)[0])
+        return base

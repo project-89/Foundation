@@ -70,3 +70,26 @@ broke direct o→a (0.95 → 0.25).
 - bandit A/B/A-after-B unchanged (the hop never fires).
 
 **R6 is solved on dev by guarded re-addressing:** two-step inference through the body's own output.
+
+**D35, the combined v0.10 dev learner** (`learners_v010_dev.V010`: supersede + guarded hop + fast-system read; dev
+101–104):
+- **R6 4/4** (chain 0.60–0.99).
+- **R5 still fails** (new rule 0.00–0.08). Supersede triggers, but ONE register write cannot overturn a consolidated
+  association (~90 writes), so the register keeps answering the old action, fails, reopens, and oscillates.
+- **The fast-system read for all familiar committed cues hurts direct o→a** (0.93–0.99 → 0.42–0.74).
+- Retention gain kept 0.89–1.15; G2 0.898; G1 0.988.
+
+**D35b, V010b:**
+- (1) WRITE-UNTIL-VERIFIED supersede: repeat the register write until the register's own settle decodes the new action,
+  ≤ 8 writes (canon: flip time ≈ prior strength ÷ per-write progress; SH05 bounded writes).
+- (2) AUTHORITY read: only superseding registers answer their cue.
+
+| Seed | new-rule accuracy | old rule after delay + restart |
+|---|---|---|
+| 101 | **0.542** | 0.333 |
+| 103 | 0.292 | 0.667 |
+| 102 | 0.0 | 0.917 |
+| 104 | 0.0 | 1.0 (never rewarded in 10 episodes) |
+
+R6 still 4/4; direct o→a partly recovers (0.59–0.95). D35c traces seeds 102/104 (suspect: the θ_protect gate ignores
+failures on presentations that match their register below 0.70, so the register never reopens).
