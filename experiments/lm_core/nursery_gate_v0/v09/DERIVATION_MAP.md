@@ -922,3 +922,20 @@ G1: all ~0.99–1.00 (C: wake reward 0.77 → 0.91).
 PRECISION: residual gauge offsets of ~10–20° and per-site errors cap drive agreement at ≈ 0.8. Next lever: a recall
 precision mechanism, e.g. reading the key directly as a coupling pattern (a sensory clamp from K, not a free settle)
 or per-register offset calibration against the pacemaker at write time.
+
+**D29b, separation** (G2 dev 101–108; `probe_d29b_separation.py`):
+
+| arm | mean | min | rule-only |
+|---|---|---|---|
+| A: v0.9.2 | 0.898 | 0.868 | 0.938 |
+| **B1: LOCAL normalization (S_T·m/(1−ρ\*)), rebuilt each sleep** | **0.899** | **0.875** | 0.932 |
+| B2: PERSISTENT integrators, global rescale | 0.878 | 0.764 | 0.912 |
+| D: acting guidance on the closed form | 0.823 | **0.333** | 0.851 |
+
+- **Item 1:** the global max rescale is unnecessary (B1 = A). Persistence across sleeps HURTS: stale drives from
+  young, noisy prototypes accumulate. Per-sleep rebuild = full synaptic renormalization each sleep (cf. the
+  synaptic-homeostasis hypothesis); this is the defensible local form.
+- **Item 2:** guidance that acts DEGRADES the generalizer even on the closed form. Wake reward rises 0.48 → 0.79, but
+  rule-only falls 0.938 → 0.851 and seed 107 collapses to 0.333.
+- **Finding:** letting the generalizer drive behaviour during learning hurts its own consistency evidence. A plausible
+  confirmation loop; mechanism not yet isolated. → Keep guidance OFF.
