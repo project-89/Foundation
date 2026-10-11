@@ -351,3 +351,20 @@ old answer. The fast memory is right but isn't consulted.
 
 **Every remaining decision is the same derived rule:** act when sequential evidence log(1/ε) crosses log(1/α). The
 only constant is the false-alarm rate α = 0.01, a convention.
+
+## Lean: `Foundation/Rung0_Substrate/EvidenceGatedRevision.lean`
+
+Dev, not imported. Kernel-checked from the main checkout; axioms propext, Classical.choice, Quot.sound only.
+
+| Theorem | Content |
+|---|---|
+| `stat_eq_inc_mul_run`, `opens_iff_run` | the reset-CUSUM is inc × the current remembered-action failure run; it opens at k = ⌈h/inc⌉₊ |
+| `liveness` | after a genuine rule change, opens within k trials, whatever the history |
+| `window_all_fail`, `gate_window_le_alpha` | under independent Bernoulli(ε) trials (product measure), a k-window opens with probability exactly εᵏ ≤ α |
+| `one_mismatch_window` | the canon `mismatch_opens` gate is k = 1: false-open probability ε per trial, which breaks the α budget whenever ε > α. This formally explains the D36 churn. |
+| `example_latency` | ε = 1/10, α = 1/100 → k = 2. Matches D39b: reopen on the 2nd routed failure. |
+| `barrier_gate_correspondence` | with the canon's EXTERNAL Kramers receipt, a barrier B ≥ T·log(A·H/α) keeps escape ≤ α. A protected memory realizes the same α budget, with B/T in place of log(1/α). |
+| `unanimous_pass`, `unreliable_pass_le` | a unanimity check of B settles passes a register of reliability p ≤ q with probability ≤ qᴮ |
+
+Not covered: an estimated ε̂, a union bound over a horizon of overlapping windows, average run length, and a proof
+that the substrate realizes the barrier.
