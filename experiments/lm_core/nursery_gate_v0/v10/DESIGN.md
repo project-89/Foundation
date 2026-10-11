@@ -297,3 +297,25 @@ Classes: **S** = substrate dynamics, **B** = global broadcast scalar from the co
 | Chaining hop | S-ish | output → input feedback loop | simulated by re-presentation |
 
 Scaffold count (D rows): **8**. The aim is for this to fall release by release.
+
+**D42, V010v** (reliable rewrite, one stimulus one memory, committed-only read):
+
+| | Result |
+|---|---|
+| **R5 core** | **6/8.** Unreliable recall fixed: 102 0.667 → 0.875, 103 0.625 → **1.0**; 104, 105 → 1.0. Fails 101 (0.667), 107 (0.417). |
+| G2 | 0.895 |
+| R6 | 4/4 |
+| retention | 7/8: **108 fell to 0.75** |
+| G2 seed 104 | **8 grants + 18 retirements in a stable world** |
+
+Diagnosis of the side effects:
+- **G2 104:** V010c's authority episode still reopened an authority memory on ONE failure of its remembered action,
+  bypassing CUSUM. In a stable world, misrouted siblings did this and cascaded into supersedes and retirements.
+- **Bandit 108 retention:** a surprise supersede during B training. A new B stimulus shared the coarse θ* gist of an A
+  stimulus, so its reward looked like a contradiction, and the grant then retired A's registers.
+
+→ **D43, V010w:**
+- CUSUM governs every reopen, including authority memories.
+- Only UNCOMMITTED duplicates are retired.
+- Surprise requires the stimulus's own mature FINE identity with a different action.
+- Key inheritance at every grant.

@@ -692,6 +692,11 @@ class V010t(V010s):
         the new answer at once with authority (clear-and-rewrite, verified), retiring the stale prototype/archive and
         stale duplicates; it does not wait for the commit streak (the cue's memory lived in the dense organ)."""
 
+    def _surprise_source(self, cue, mask):
+        """The consolidated knowledge a reward can contradict: the coarse prototype (action, member count)."""
+        pid = self._coarse_proto_of(cue[0], mask[0]) if self.P_unit is not None else None
+        return (self.P_act[pid], len(self.P_mem[pid])) if pid is not None else (None, 0)
+
     def _retire_stale(self, org, cue, mask, w, old_action):
         regs = self._regs(org)
         for v in np.flatnonzero(self.carved):
@@ -707,9 +712,7 @@ class V010t(V010s):
         regs = self._regs(org)
         w_pre, _ = L2.TwoSystemV092.address(self, org, cue, mask, regs)
         old_mem = self.mem_action.get(w_pre) if w_pre >= 0 else None
-        pid = self._coarse_proto_of(cue[0], mask[0]) if self.P_unit is not None else None
-        proto_act = self.P_act[pid] if pid is not None else None
-        proto_n = len(self.P_mem[pid]) if pid is not None else 0
+        proto_act, proto_n = self._surprise_source(cue, mask)
         was_c = w_pre >= 0 and self.committed is not None and bool(self.committed[w_pre])
         n_sup = getattr(self, "superseded", 0)
         a, r = V010s.episode(self, org, cue_idx, cue, mask, world, reward_fn)
@@ -778,6 +781,7 @@ class V010v(V010u):
         is retired.
     (c) The authority read routes among COMMITTED registers only (a register in formation is not yet a memory)."""
     REWRITE_BUDGET = 8
+    RETIRE_COMMITTED = True
 
     def _all_say(self, org, c1, m1, regs, w, codes, t):
         B = self.reps
@@ -817,7 +821,7 @@ class V010v(V010u):
         self.rewrite_capped = getattr(self, "rewrite_capped", 0) + int(n >= self.REWRITE_BUDGET)
         for v in np.flatnonzero(self.carved):                           # (b) one stimulus, one memory
             v = int(v)
-            if v != w and self.key_match(org, cue, mask, regs[v]) >= self.theta_new:
+            if v != w and (self.RETIRE_COMMITTED or not self.committed[v]) and self.key_match(org, cue, mask, regs[v]) >= self.theta_new:
                 self.carved[v] = False; self.committed[v] = False; self.streak[v] = 0; self.n_acc[v] = 0
                 self.authority.discard(v); self.auth_action.pop(v, None); self.mem_action.pop(v, None)
                 self.retired = getattr(self, "retired", 0) + 1
@@ -853,3 +857,70 @@ class V010v(V010u):
                     fin, _ = langevin(init_state(rng, 1, org.N), org, rng, org.phys.query_steps, C[i:i + 1], M[i:i + 1], mu_extra=self.engage(org, regs, w))
                 base[i] = int(LV._mouth_scores(fin, codes).argmax(1)[0])
         return base
+
+
+
+class V010w(V010v):
+    """(21) D42 side effects (G2 seed 104: 8 grants + 18 retirements in a stable world; bandit 108 retention 0.75):
+    (a) CUSUM governs EVERY reopen: V010c's authority episode reopened an authority memory on ONE failure of its
+        remembered action -- misrouted siblings cascaded. Now that failure adds log(1/eps_w) to the register's CUSUM
+        and reopens only at log(1/alpha).
+    (b) One-stimulus-one-memory retires only UNCOMMITTED duplicates (committed stale duplicates: V010t).
+    (c) Surprise supersede requires the stimulus's own FINE identity (best identity >= its size-aware boundary
+        theta_join(n), a different action, >= commit_streak members) -- not the coarse theta* gist, which a new stimulus
+        can share with an old one.
+    (d) KEY INHERITANCE at every grant: the register key is refreshed from a settle on each remembered presentation of
+        the stimulus (crm_key), whether or not rewrites were needed."""
+    RETIRE_COMMITTED = False
+
+    def _surprise_source(self, cue, mask):
+        if not getattr(self, "I_sum", None):
+            return None, 0
+        u = L91.unit_obs(cue[0], mask[0])
+        sims = [abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u)) for p in self.I_sum]
+        i = int(np.argmax(sims))
+        if sims[i] >= theta_join(len(self.I_mem[i])):
+            return self.I_act[i], len(self.I_mem[i])
+        return None, 0
+
+    def _reliable_rewrite(self, org, w, t, cue, mask, codes):
+        regs = self._regs(org); mu = self.engage(org, regs, w); B = self.reps
+        for c, m in self._evidence(cue, mask)[1:]:                       # (d) key inheritance
+            with organ_off(org):
+                free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, np.repeat(c, B, 0), np.repeat(m, B, 0), mu_extra=mu)
+            self.crm_key(org, free, regs[w], w)
+        return V010v._reliable_rewrite(self, org, w, t, cue, mask, codes)
+
+    def _authority_episode(self, org, cue_idx, cue, mask, world, reward_fn, w, t):
+        regs = self._regs(org); codes = world.action_codes; B = self.reps
+        cue_b, mask_b = np.repeat(cue, B, 0), np.repeat(mask, B, 0)
+        self.clock += 1; self.last_use[w] = self.clock
+        mu = self.engage(org, regs, w)
+        with organ_off(org):
+            free, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu)
+        a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
+        r = bool(reward_fn(a))
+        if r:
+            self._proto_update(cue[0], mask[0], a)
+        elif a != t:                                                    # recall error: reinforce (as V010c)
+            n = 0; self._sup_target = t
+            while n < self.SUPERSEDE_BUDGET and self._register_says(org, cue_b, mask_b, regs, w, codes) != t:
+                with organ_off(org):
+                    f2, _ = langevin(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu)
+                    self.write(org, f2, regs[w], cue_b, mask_b, codes[t], +1.0, mu)
+                n += 1
+            self.recall_fixes = getattr(self, "recall_fixes", 0) + 1
+        else:                                                           # remembered action failed: CUSUM evidence
+            eps = (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) + 2.0)
+            self.cus[w] = self.cus.get(w, 0.0) + np.log(1.0 / max(eps, 1e-6))
+            if self.cus[w] >= np.log(1.0 / self.ALPHA):
+                self.cus[w] = 0.0; self.cusum_reopens = getattr(self, "cusum_reopens", 0) + 1
+                self.archive = [e for e in self.archive if not (e["reg"] == w and e["action"] == t)]
+                self.committed[w] = False; self.streak[w] = 0; self.revising[w] = {a}
+                self.authority.discard(w); self.auth_action.pop(w, None)
+                self.depress(org, regs[w], free)
+            else:
+                self.protected_failures += 1
+        self._last_w = w
+        self.log.append((int(cue_idx), a, int(r), 3, int(self.committed.sum())))
+        return a, r
