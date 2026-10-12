@@ -111,3 +111,24 @@ class V011b(V011a):
                 self.carved[v] = False; self.committed[v] = False; self.streak[v] = 0
                 self.authority.discard(v); self.auth_action.pop(v, None); self.mem_action.pop(v, None)
                 self.retired = getattr(self, "retired", 0) + 1
+
+
+class V011c(V011b):
+    """D58 (seed 110: V011a never revises). The memory is YOUNG: its failure rate is estimated from post-commit trials
+    only (eps 1/2, so each failure adds log 2 and k = 7, longer than the 10-episode revision window), and a stale run,
+    started by an old misroute and slowly decayed (tau ~ 840 episodes for a rarely routed memory), kept that weak frozen eps.
+    (i) Commitment is evidence: the reliability estimate counts the commit_streak rewarded trials that earned the commit
+        (eps = (fails + 1)/(trials + commit_streak + 2)); a just-committed memory has eps 1/8, so k = 3.
+    (ii) A new run starts when the decayed evidence falls below one failure's worth (log 1/eps), so the frozen eps
+         reflects current knowledge."""
+
+    def _run_eps(self, w):
+        self._decay_cus(w)
+        if not hasattr(self, "eps_run"):
+            self.eps_run = {}
+        fresh = (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) + self.commit_streak + 2.0)
+        prev = self.eps_run.get(w)
+        S = self.cus.get(w, 0.0)
+        if prev is None or S == 0.0 or S < np.log(1.0 / self._floor_eps(prev)):
+            self.eps_run[w] = fresh
+        return self._floor_eps(self.eps_run[w])

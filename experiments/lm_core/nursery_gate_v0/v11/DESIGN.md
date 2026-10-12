@@ -80,3 +80,19 @@ was right.
 
 **V011a regression:** seed 110 never revises (new rule 0.0), and 108 is at 0.708. This is the seed that, under v0.10,
 needed the other-action-reward path. → D58 trace.
+
+**D58 trace** (seed 110, V011a): register 5 is YOUNG.
+- **Its ε comes from post-commit trials only:** ε̂ = 1/2, so each failure adds log 2 and k = 7, longer than the
+  10-episode revision window once exploration is counted.
+- **A stale run** started by an old misroute (rarely routed memory: iv ≈ 137, τ ≈ 840 episodes) kept that weak frozen ε.
+- **Result:** reopened at episode 8; no supersede in time; rev_new 0.
+
+→ **V011c:**
+- **(i) Commitment is evidence:** ε = (fails + 1)/(trials + commit_streak + 2), so a just-committed memory has ε 1/8
+  and k = 3.
+- **(ii)** A new run (fresh ε snapshot) starts when the decayed evidence falls below one failure's worth.
+
+Queue:
+- D57a: V010z4/V011a/V011b on spent seeds 51–55;
+- D57b: V011b/V011c on dev 101–116;
+- D57c: V011c on 51–55.
