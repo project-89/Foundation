@@ -137,3 +137,23 @@ Remaining failures:
 - ablations: no-hop, no-familiar-read, no-merge, no-elimination, one-mismatch;
 - proposed PRIMARY = R1 ∧ R2 ∧ R3 ∧ R4 (pooled, all seeds), the Gate's first earned sentence;
 - secondary: R5 (robust per-cue), R5_SLEEP, R6, ROBUST_G2, GEN, ablation tokens.
+
+**D57c** (V011c on spent 51–55): identical to V011b. Robust R4 5/5; per-cue R5 3/5; seed 51 revision still slow (new
+0.5).
+
+**D59 traces** (V011c):
+- **102 retention** is a READ issue, not a gate issue. The familiar register read helps some cues (cue 0: dense 7/24 →
+  register 22/24) and hurts others (cue 1: dense 23/24, a young register 17/24). It always trusts the register.
+  Combining both systems' readouts is a larger change, deferred.
+- **109 revision damage (D59c, D59d):** familiarity is NOT the cause (θ_fam fell 0.619 → 0.566; cue 1 stays familiar),
+  nor the register (same key, never written, never retired). **Cue 1's OWN register 9 now answers c*'s NEW action** (0)
+  instead of its own (2); the dense organ is unchanged (24/24 both). `engage()` only QUENCHES the other registers (μ
+  −0.2 → −4.2). A quenched oscillator still relays drive linearly, and c*'s heavily rewritten register (strong P and L
+  couplings) leaked its new answer into the read of a similar cue. The dense-organ read (`_gated_settle`) already
+  DISCONNECTS registers; register engagement did not.
+
+→ **V011d: gated engagement.** In every engaged settle and write, every other register is DISCONNECTED (shunting
+inhibition), not merely damped. Implemented as a μ array carrying `gate_units`, recognized by a wrapper on the settle
+functions. Unmarked settles are untouched: V010z4 is bit-identical with the wrapper installed.
+
+→ D60b (seed 109 cue-1 leak check) and **D60** (V011d robust, dev 101–116 + spent 51–55).

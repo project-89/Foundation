@@ -132,3 +132,49 @@ class V011c(V011b):
         if prev is None or S == 0.0 or S < np.log(1.0 / self._floor_eps(prev)):
             self.eps_run[w] = fresh
         return self._floor_eps(self.eps_run[w])
+
+
+# ---- gated engagement (D59d) -------------------------------------------------------------------------------------
+import learners_w1 as _LW  # noqa: E402
+
+
+class GatedMu(np.ndarray):
+    """A mu_extra field that also names the hidden units to DISCONNECT for the settle (shunting inhibition)."""
+    gate_units = None
+
+
+def _gated(fn):
+    if getattr(fn, "_is_gated", False):
+        return fn
+    def wrapped(*args, mu_extra=None, **kw):
+        gu = getattr(mu_extra, "gate_units", None)
+        if gu is None:
+            return fn(*args, mu_extra=mu_extra, **kw)
+        org = args[1]
+        C0 = org.C; C = C0.copy(); C[gu, :] = 0.0; C[:, gu] = 0.0; org.C = C
+        try:
+            return fn(*args, mu_extra=np.asarray(mu_extra), **kw)
+        finally:
+            org.C = C0
+    wrapped._is_gated = True
+    return wrapped
+
+
+# install once: only settles whose mu_extra carries gate_units are affected (every other class is bit-identical)
+V.langevin = _gated(V.langevin)
+_LW.langevin = _gated(_LW.langevin)
+
+
+class V011d(V011c):
+    """D59d (seed 109): revising c* changed the answer of an UNTOUCHED memory (cue 1's register 9: same key, same
+    couplings) from its own action to c*'s new action. engage() only QUENCHED the other registers (mu -0.2 -> -4.2);
+    a quenched oscillator still relays drive linearly, and the heavily rewritten c* register (strong P and L couplings)
+    leaked its new answer into the read of a similar cue. The dense-organ read (_gated_settle) already DISCONNECTS
+    registers. Engagement now gates the same way: in every engaged settle and write, every other register is
+    disconnected (shunting inhibition), not merely damped."""
+
+    def engage(self, org, regs, w):
+        q = V.V010z4.engage(self, org, regs, w)
+        g = np.asarray(q).view(GatedMu)
+        g.gate_units = np.concatenate([np.asarray(u) for m, u in enumerate(regs) if m != w]) if len(regs) > 1 else np.zeros(0, int)
+        return g
