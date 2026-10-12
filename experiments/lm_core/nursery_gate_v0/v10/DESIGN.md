@@ -431,3 +431,28 @@ key-vs-key merge boundary θ_merge = midpoint of
   DIFFERENT answers.
 
 Built as θ_fam is.
+
+**D47zr, attribution** (familiar read only, no merging):
+
+| | Result |
+|---|---|
+| R5 | 8/8 |
+| retention | 8/8 |
+| B ≥ 0.70 | 5/8 (103, 106, 107 fail) |
+| G2 | 0.892 |
+| R6 | 4/4 |
+
+The familiar read is safe. The remaining B failures are capacity, which only merging addresses.
+
+**D48, V010z2** (familiar read + key-vs-key merge boundary):
+
+| | Result |
+|---|---|
+| **R5** | **8/8** |
+| **retention** | **8/8** (104 0.804) |
+| **B ≥ 0.70** | **7/8** |
+| **R4** | **7/8** (106 B 0.569) |
+| G2 | **0.891** (min 0.847) |
+| R6 | 4/4 |
+
+The cost to G2 of the R4 machinery is 0.898 → 0.891.
