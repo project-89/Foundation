@@ -672,6 +672,18 @@ class V010s(V010j):
                     self.cus[w] = 0.0                                   # a success resets the change statistic
         return a, r
 
+    def _evidence_match_floor(self, w):
+        """Minimum key match for a presentation to count as evidence about memory w (default: the addressing threshold)."""
+        return self.theta_new
+
+    def _decay_cus(self, w):
+        """Evidence decay before reading/adding (default: none)."""
+        return None
+
+    def _floor_eps(self, eps):
+        """Floor on the failure-rate estimate (default: none)."""
+        return eps
+
     def _run_eps(self, w):
         """Failure-rate estimate for the CUSUM increment (default: the current Laplace estimate)."""
         return (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) + 2.0)
@@ -680,7 +692,7 @@ class V010s(V010j):
         t = getattr(self, "mem_action", {}).get(int(w))
         if not was_committed:
             return "reopen"
-        if t is None or a != t or self._last_match < self.theta_new:
+        if t is None or a != t or self._last_match < self._evidence_match_floor(w):
             return "protect"                                           # recall error / unknown / not routed: no evidence
         eps = self._run_eps(w)
         self.cus[w] = self.cus.get(w, 0.0) + np.log(1.0 / max(eps, 1e-6))
@@ -927,6 +939,8 @@ class V010w(V010v):
                     self.write(org, f2, regs[w], cue_b, mask_b, codes[t], +1.0, mu)
                 n += 1
             self.recall_fixes = getattr(self, "recall_fixes", 0) + 1
+        elif self._last_match < self._evidence_match_floor(w):          # not identified as its own stimulus
+            self.protected_failures += 1
         else:                                                           # remembered action failed: CUSUM evidence
             eps = self._run_eps(w)
             self.cus[w] = self.cus.get(w, 0.0) + np.log(1.0 / max(eps, 1e-6))
@@ -1211,14 +1225,18 @@ class V010z4(V010z3):
             self.cus, self.c_trials, self.c_fails, self.mem_action = {}, {}, {}, {}
         regs = self._regs(org)
         w_pre, _ = L2.TwoSystemV092.address(self, org, cue, mask, regs)
+        km_pre = self._last_match
         was_c = w_pre >= 0 and self.committed is not None and bool(self.committed[w_pre])
         t = self.mem_action.get(w_pre) if w_pre >= 0 else None
+        if w_pre >= 0:
+            self._decay_cus(w_pre)
         cus_before = self.cus.get(w_pre, 0.0) if w_pre >= 0 else 0.0
         eps_before = getattr(self, "eps_run", {}).get(w_pre) if cus_before > 0 else None
         a, r = V010z3.episode(self, org, cue_idx, cue, mask, world, reward_fn)
         w = getattr(self, "_last_w", -1)
-        if was_c and w == w_pre and r and t is not None and a != t and self.committed[w]:
+        if was_c and w == w_pre and r and t is not None and a != t and self.committed[w] and km_pre >= self._evidence_match_floor(w):
             eps = eps_before if eps_before is not None else (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) - 1 + 2.0)
+            eps = self._floor_eps(eps)
             self.cus[w] = cus_before + np.log(1.0 / max(eps, 1e-6))
             if not hasattr(self, "eps_run"):
                 self.eps_run = {}
