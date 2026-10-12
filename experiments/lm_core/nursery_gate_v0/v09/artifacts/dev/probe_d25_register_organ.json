@@ -1,0 +1,133 @@
+{
+"seed": 101,
+"registers": [
+{
+"reg": 0,
+"n_acc": 93,
+"owner": 11,
+"archived_action": 0,
+"decoded_action": 0,
+"true_action": 1
+},
+{
+"reg": 1,
+"n_acc": 95,
+"owner": 3,
+"archived_action": 3,
+"decoded_action": 0,
+"true_action": 3
+},
+{
+"reg": 2,
+"n_acc": 8,
+"owner": 14,
+"archived_action": 0,
+"decoded_action": 0,
+"true_action": 1
+},
+{
+"reg": 3,
+"n_acc": 12,
+"owner": 10,
+"archived_action": 0,
+"decoded_action": 0,
+"true_action": 0
+},
+{
+"reg": 4,
+"n_acc": 62,
+"owner": 5,
+"archived_action": 2,
+"decoded_action": 2,
+"true_action": 2
+},
+{
+"reg": 5,
+"n_acc": 57,
+"owner": 1,
+"archived_action": null,
+"decoded_action": 2,
+"true_action": 1
+},
+{
+"reg": 7,
+"n_acc": 85,
+"owner": 9,
+"archived_action": 3,
+"decoded_action": 0,
+"true_action": 3
+},
+{
+"reg": 8,
+"n_acc": 16,
+"owner": 10,
+"archived_action": 0,
+"decoded_action": 0,
+"true_action": 0
+},
+{
+"reg": 9,
+"n_acc": 101,
+"owner": 8,
+"archived_action": 2,
+"decoded_action": 0,
+"true_action": 2
+},
+{
+"reg": 10,
+"n_acc": 92,
+"owner": 14,
+"archived_action": 1,
+"decoded_action": 0,
+"true_action": 1
+},
+{
+"reg": 11,
+"n_acc": 15,
+"owner": 7,
+"archived_action": 0,
+"decoded_action": 0,
+"true_action": 0
+},
+{
+"reg": 12,
+"n_acc": 6,
+"owner": 12,
+"archived_action": 3,
+"decoded_action": 3,
+"true_action": 3
+},
+{
+"reg": 13,
+"n_acc": 6,
+"owner": 5,
+"archived_action": 2,
+"decoded_action": 2,
+"true_action": 2
+}
+],
+"prototype_table (run)": {
+"rule_only": 0.917,
+"arbitrated": 0.847,
+"cov": 54,
+"spur": 38
+},
+"registers_a_archived": {
+"rule_only": 0.292,
+"arbitrated": 0.097,
+"cov": 0,
+"spur": 0
+},
+"registers_b_decoded": {
+"rule_only": 0.292,
+"arbitrated": 0.097,
+"cov": 0,
+"spur": 0
+},
+"registers_c_plain": {
+"rule_only": 0.292,
+"arbitrated": 0.097,
+"cov": 0,
+"spur": 0
+}
+}

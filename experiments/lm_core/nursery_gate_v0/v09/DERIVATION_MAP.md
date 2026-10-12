@@ -765,3 +765,197 @@ unfamiliar cues couples the rule organ when it holds drive. Smoke at 32/cue: see
 - the W1 constants inside θ\*.
 
 **Learner-side, disclosed:** the prototype table and the familiarity gate.
+
+### D23–D23f: can REGISTERS be the physical prototype store? (`probe_d23*`; G2 dev seed 101, 11 well-carved registers)
+
+| Probe | Result |
+|---|---|
+| D23: recall (engage register, no cue) | absolute agreement with the cue 0.02–0.48; per-site coherence 0.06–0.54 |
+| D23b: + receptive (subcritical) sensory units | relative ≈ 0.33, no real gain |
+| **D23c: KEY QUALITY (read couplings directly)** | **keys store the cue at 0.96–0.998** (n_acc ≥ 12); online prototypes 0.85–0.999 |
+| **D23d: REACTIVATION** (boost engaged hidden +3, sensory −1.5) | per-sample relative recall **0.94**; global phase DRIFTS (absolute 0.32) |
+| **D23e: ONE absolute reference** (one sensory site pinned) | absolute recall on the other 15 sites **0.958** (min 0.925) |
+| D23f: output action code as the reference | fails: \|C_HL\| 0.03 vs keys 0.30; 0.67 even at clamp 64 |
+
+**What this establishes:**
+- **Storage is not the problem.** Register keys are excellent physical circular-mean prototypes.
+- **Reactivation needs a boost.** Hidden units are subcritical (μ_h = −0.2), so a memory must be driven into
+  self-sustained oscillation to replay.
+- **Recall has a U(1) GAUGE problem.** The triadic organ has charge (1, −1, −1) and needs absolute phases, but keys
+  store the cue only up to a global phase.
+- **Design requirement:** a PHASE REFERENCE present in wake and replay (a pacemaker; cf. theta as the phase reference of
+  hippocampal replay). → D24: a weak constant reference field on hidden units, so keys are written against a fixed
+  phase; then reactivated registers replace the learner-side prototype table.
+
+### D24–D25: a PACEMAKER makes register recall absolute; the register-only organ is not there yet (`pacemaker.py`, `probe_d24*`, `probe_d25*`)
+
+**D24 (pacemaker):** a constant phase-0 field ε on all hidden units, in wake AND sleep (body element `pacemaker.py`;
+exact regression to `organism_w1.langevin` when off). Trained organism, G2 dev seed 101:
+
+| ε | absolute recall from reactivated registers (mean, min) | G2 held-out |
+|---|---|---|
+| 0 (D23d) | 0.32 | 0.868 (D22) |
+| 0.3 | 0.516 (0.06) | 0.785 |
+| **1.0** | **0.947 (0.836)** | **0.847** |
+
+At ε = 1.0 a reactivated register recalls its cue's ABSOLUTE phases at ~0.95 (the digital prototypes: 0.85–0.999),
+at a G2 cost of ~0.02. **The physical prototype store exists.**
+
+**D25: the rule organ built ONLY from reactivated registers is EMPTY** (0 entries), with archived, decoded or no
+output target alike. Two causes:
+1. **Action labels.** Rewarded presentations of other cues are routed into a register (the v0.9 misroute/churn
+   problem). Register 0 (key = cue 11 at 0.997) has archived action 0, but cue 11's action is 1. Decoding the action
+   from the recalled output fails (|C_HL| is weak).
+2. **Drive quality under the full replay** (output nudged, pacemaker on). Even with TRUE labels (D25b), the reactivated
+   drives agree with their cue's ideal drive at cos −0.50…0.92. Registers that recall cleanly without a nudge give
+   wrong drives once the output is nudged (register 4: −0.50). One dissenting register vetoes every rule entry.
+
+**Open problems for a fully physical prototype store:**
+- clean register↔stimulus binding (no misroutes), including the action;
+- a replay protocol whose drive preserves the recalled pattern (e.g. two-stage: recall, then hold the sensory units
+  receptive-but-pinned while nudging the output);
+- strong enough H–L coupling to carry the action.
+
+### D26–D27: two-stage register replay; pacemaker superposition; strong inhibition (`probe_d26*`, `probe_d24b*`, `probe_d27*`)
+
+**D26: two-stage replay** (recall, then hold the recalled pattern and nudge the output). Per-register drives at
+cos −0.80…0.93 vs the ideal, even with true labels. **CORRECTION:** D24's "absolute recall" measured the STABILITY of
+the offset across samples, not a zero offset. The pacemaker pins the gauge, but at a REGISTER-SPECIFIC offset
+(register 4: recall 0.97 stable, drive −0.80 ≈ a 72° offset). The corrected metric (Re of the mean offset) is used
+from D24b on.
+
+**D24b: superposition.** A global field drives QUENCHED registers to amplitude ~ε/|μ|, so their keys superpose onto
+the recall. With the other registers quenched 40 in replay, ε = 10 recall offsets fall to −16…+10° and true absolute
+recall rises 0.394 → 0.864.
+
+**D27: pacemaker + strong inhibition (quench 40) in WAKE and sleep** (G2 seed 101):
+
+| ε | G2 | prototype-table organ rule-only | true absolute recall (min) | register-only organ |
+|---|---|---|---|---|
+| 3 | 0.91 | 0.917 | 0.664 (−0.69) | empty |
+| **10** | **0.91** | **0.972** | **0.848 (0.604)** | 10 rule / 5 spurious entries, read 0.26 |
+
+- **Strong inhibition restores wake learning at ε = 10** (D24: 0.375 → 0.91).
+- **Register recall is ABSOLUTE at ~0.85.**
+- **The register-only organ is no longer empty, but far too sparse.** Consistency needs per-stimulus drives ≈ 0.95+.
+- **Remaining:** recall precision (averaging several reactivations), weighting votes by memory quality, and clean
+  binding (2/14 action-label errors).
+
+**D28: recall averaging / reliability-weighted register votes** (`probe_d28*`; the D27 ε = 10 organism):
+averaging R = 1/4/8 independent reactivations leaves true absolute recall at 0.855 and drive-vs-ideal at 0.73
+(min 0.04–0.10). Weighting votes by recall coherence changes nothing (bad recalls are STABLE). **The residual register
+recall error is SYSTEMATIC, not noise.** The likely sources are key contamination by misrouted presentations and
+residual superposition. Making the prototype store physical therefore reduces to register BINDING/ADDRESSING, the
+long-standing v0.9 open problem (D1/D2, churn). **Physics-track status:** the organ VALUES are physical (v0.9.2);
+reactivation and the pacemaker phase reference work (absolute recall ~0.85); binding is the blocker.
+
+## v0.9.2 registered result (Work lmw2-2d521353; seeds 41–45) and the Review's CORRECTIONS
+
+**Registered:**
+- **PRIMARY PASSED:** ROBUST_G2 5/5 (0.924/0.917/0.875/**0.750**/0.889; seed 44 = 108/144, one trial from failing)
+  AND parity vs twin-rule (mean −0.068).
+- **Every secondary token passed 5/5;** R2 all seeds PASS (first time); R4–R6 fail.
+- **Review b234fb1d: PASS** (no P1, six P2).
+
+**CORRECTION 1 (Review P2-3): the rule-guided wake was INERT.**
+- After the first sleep, every wake episode takes the FAMILIAR branch with the organ off. Disabling rule guidance is
+  bit-identical on seed 44 (one diverging episode on seed 43).
+- D22's "rule proposed on 83%" is merely the fraction of episodes after the first sleep (5/6).
+- **D22's rescue of dev seed 107 (D20 0.41 → 0.917) was therefore NOT caused by wake guidance.** The consistent
+  explanation is that D21/D22 removed D20's confound (sleep-time body replays drew seeds from `org.rng`, so D20's
+  training diverged; D19, with D17b's training, already had seed 107 at 0.944).
+- **The v0.9.2 outcome is credited to:** online prototypes, reliability-weighted votes, and the coherence-gated rule
+  on body-measured drives.
+
+**CORRECTION 2 (P2-4): only the DRIVES are physical.**
+- The plasticity step runs as the CLOSED-FORM fixed point of the local rule (`cgp_organ`), not as simulated coupling
+  dynamics.
+- Literal and body drives agree at 0.998, so the necessity of the physical measurement is not shown.
+
+**Other narrowings:**
+- no "robust" claim (one-trial floor; eval-draw pass ~63%);
+- no robustness gain over v0.9.1 (v0.9.2 is lower on 4/5 seeds);
+- parity is a mean margin only (the candidate trails the twins on every seed);
+- no memory claim (A24 0.50 vs 0.89; the A12 half of NO_MEMORY_REGRESSION is vacuous).
+
+## Items after v0.9.2 (Michael: "do those next"): local plasticity, acting wake guidance, register binding
+
+**D29** (dev seeds 101–108; `learners_v093_dev.py`, `probe_d29_local_guided.py`):
+
+| G2 held-out | mean | min | rule-only | wake reward | rule proposals per run |
+|---|---|---|---|---|---|
+| A: v0.9.2 as registered | **0.898** | **0.868** | 0.938 | 0.479 | 0 |
+| B: LOCAL PERSISTENT CGP (synaptic integrators across sleeps, local normalization) | 0.860 | 0.667 | 0.906 | 0.478 | 0 |
+| C: B + guidance while a familiar register is uncommitted | 0.777 | 0.368 | 0.819 | **0.765** | 121 |
+
+G1: all ~0.99–1.00 (C: wake reward 0.77 → 0.91).
+
+- **The new guidance ACTS** (the registered one was inert), and wake reward rises sharply.
+- **But C generalizes worse on G2.** A plausible confirmation bias: guided answers are rewarded only where the rule organ
+  is already right.
+- **The local persistent form is worse than the closed form.**
+- D29b separates local normalization (B1), persistence (B2) and guidance-on-the-closed-form (D).
+
+**D30, binding** (pacemaker ε = 10 + quench 40; dev 101–104; `probe_d30_binding.py`):
+- The derived θ_bind (midpoint of the self-match median and the max cross-action key match) starts at 0.66–0.76 but
+  falls to 0.5–0.6.
+- Misroutes 0.065 → 0.059; label errors 4/58 vs 5/39; the register-only organ stays EMPTY in all 8 runs; G2
+  0.878 → 0.894.
+- **The first-order binding fix does not bind:** sibling cues' keys are near each other, so the "max cross" term stays
+  high.
+
+**D31/D31b, binding diagnosis** (`probe_d31*`; the D27 ε = 10 + quench 40 organism):
+- **The COMMITTED registers are CLEAN.**
+  - 10 committed registers, one per training cue.
+  - Each key matches its own cue at 0.93–1.00 (siblings ≤ 0.56).
+  - Each received ~90 own-cue presentations with 1–2 misroutes; all archived actions are correct.
+- **Contamination is in the UNCOMMITTED registers:** one is a blend of cues 10 and 14 with cue 10's action, and two
+  small ones are partly blended.
+- **Committed-only replay** (consolidated memories replay):
+  - true absolute recall 0.85–0.97, residual global offsets −13…+18°, drive-vs-ideal 0.64–0.94 (mean ≈ 0.80);
+  - the organ keeps 16/64 rule entries (read 0.26). Consistency with 10 voters needs ≈ 0.95-aligned drives; the
+    prototype-table drives reach C ≈ 0.98–0.99.
+- **ε = 30 + quench 40 breaks learning** (G2 0.306) and worsens recall (0.651). ε ≈ 10 is the useful ceiling, because a
+  stronger field over-pins the hidden layer in wake.
+
+**Status of the physical prototype store:** binding of consolidated memories is fine. The blocker is recall
+PRECISION: residual gauge offsets of ~10–20° and per-site errors cap drive agreement at ≈ 0.8. Next lever: a recall
+precision mechanism, e.g. reading the key directly as a coupling pattern (a sensory clamp from K, not a free settle)
+or per-register offset calibration against the pacemaker at write time.
+
+**D29b, separation** (G2 dev 101–108; `probe_d29b_separation.py`):
+
+| arm | mean | min | rule-only |
+|---|---|---|---|
+| A: v0.9.2 | 0.898 | 0.868 | 0.938 |
+| **B1: LOCAL normalization (S_T·m/(1−ρ\*)), rebuilt each sleep** | **0.899** | **0.875** | 0.932 |
+| B2: PERSISTENT integrators, global rescale | 0.878 | 0.764 | 0.912 |
+| D: acting guidance on the closed form | 0.823 | **0.333** | 0.851 |
+
+- **Item 1:** the global max rescale is unnecessary (B1 = A). Persistence across sleeps HURTS: stale drives from
+  young, noisy prototypes accumulate. Per-sleep rebuild = full synaptic renormalization each sleep (cf. the
+  synaptic-homeostasis hypothesis); this is the defensible local form.
+- **Item 2:** guidance that acts DEGRADES the generalizer even on the closed form. Wake reward rises 0.48 → 0.79, but
+  rule-only falls 0.938 → 0.851 and seed 107 collapses to 0.333.
+- **Finding:** letting the generalizer drive behaviour during learning hurts its own consistency evidence. A plausible
+  confirmation loop; mechanism not yet isolated. → Keep guidance OFF.
+
+**D32, PACEMAKER-REFERENCED KEY PLASTICITY** (`probe_d32*`): the key write uses the pacemaker phase (0) in place of
+the hidden unit's wake phase, so K ~ e^{−iθ} and the cue drives the register to the pacemaker phase by construction.
+ε = 10, quench 40:
+- G2 0.91 (seed 101); learning intact.
+- Residual recall offsets shrink to −11…+11° (mostly ±6°).
+- Drive-vs-ideal rises 0.80 → 0.84 (committed registers).
+- The committed-register organ keeps 16–20/64 rule entries (read 0.29–0.39): still too sparse.
+
+**D32b:** replay inhibition 400 is NUMERICALLY INVALID (Euler instability at μ ≈ −400), so the crosstalk hypothesis
+(quenched registers held at ε/Q ≈ 0.25 by the field superpose ≈ 2 of drive vs ≈ 1 from the engaged register) is
+untested. A valid test needs an implicit or exact step for strongly damped units, or a pacemaker that does not reach
+quenched units.
+
+**Items 1–3 conclusion:**
+1. Local normalization is free (adopt). The per-sleep rebuild is the defensible local form (persistence hurts).
+2. Acting wake guidance degrades the generalizer (keep off).
+3. Binding of COMMITTED memories is already clean. The physical prototype store is blocked by recall PRECISION
+   (drive ≈ 0.84 vs ≈ 0.95 needed), not binding. Pacemaker-referenced key plasticity is the right principle for the
+   gauge but does not close the per-site gap.
