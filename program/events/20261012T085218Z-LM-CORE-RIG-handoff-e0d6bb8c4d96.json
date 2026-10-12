@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-10-12T08:52:18.765112Z",
+  "branch": "claude/review-v010",
+  "commit": "74fcfa82073dd33e886c62ba257c9dc7af727c54",
+  "content_sha256": "e0d6bb8c4d96d16dca23dd2a4a8c4b044ac6c48872b119fb6f3bd1fe64e4a00f",
+  "id": "20261012T085218Z-LM-CORE-RIG-handoff-e0d6bb8c4d96",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 6dc0907f."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20261012T085211Z-fresh-lm-core-software-referee-45bd67d6",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 6dc0907f (nursery v0.10, seeds 51-55). Custody, arithmetic, prereg fidelity, leakage tests and bit-exact pinned reruns hold. P2: R5 others is a mean that hides lost relations and seed 52 passes only at the registered draw; R4 seed 54 has a 0-trial margin from a false mature-memory reopen (eps<=0.01 gives k=1); the evidence gate does not cause R5/R6 (the alpha=1 ablation passes both; R6 needs the read-time hop); R5 restore is not a process restart.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-4f692e3040bb2efdfd2947b59201d211"
+    ]
+  },
+  "schema_version": 1
+}
