@@ -561,3 +561,56 @@ D54 (the candidate's frozen and shuffled controls at full budget) pending.
 | shuffled | 0.15–0.21 | 0.12–0.42 | ≤ 0.31 | — |
 
 All R2/R4/R5 control margins clear by > 0.5. PREREG priors finalized.
+
+## Lean: `Foundation/Rung0_Substrate/EvidenceGatedScaling.lean` (scaling laws)
+
+Dev, not imported; Mathlib only. All 10 theorems kernel-checked, axioms propext, Classical.choice, Quot.sound.
+
+| Theorem | Content |
+|---|---|
+| `union_le_card_mul`, `population_gate_le_alpha` | N memories × T windows, each falsely opened with probability ≤ εᵏ (any dependence between memories). P(ANY false reopen) ≤ α once k ≥ log(N·T/α)/log(1/ε). **The evidence needed grows like log(N·T).** |
+| `example_trillion_memories` | 10¹² memories × 10⁶ windows, α = ε = 1/100 → **k = 10** consecutive remembered-action failures |
+| `overlap_tail` | Hoeffding via Mathlib's sub-Gaussian lemmas: a sum of d independent mean-zero terms in [−1, 1] reaches d·t with probability ≤ exp(−d t²/2). Models the real part of unrelated random-phase overlaps. |
+| `capacity_dimension` | P confusable pairs all stay below margin t with probability ≥ 1 − α once d ≥ 2 log(P/α)/t². **Key dimension grows like log N.** |
+| `example_trillion_capacity` | 10²⁴ ordered pairs (10¹² memories), α = 1/100, t = 1/2 → **d = 500 sites per key** suffice |
+| `leaky_run` | a leaky integrator S ← λS + inc (reset on success) after r failures = inc · Σ_{i<r} λⁱ |
+| `leaky_opens_implies_plain` | a leak (0 ≤ λ ≤ 1) only SLOWS the gate, so it inherits the εᵏ ≤ α safety |
+| `leaky_never_opens` | if inc/(1 − λ) < h, the gate NEVER opens and the memory is frozen forever |
+| `leaky_eventually_opens` | if h < inc/(1 − λ), a long enough run opens it |
+
+**Hardware design rule:** 1 − λ < inc/h, i.e. a time constant τ ≳ Δt·h/inc.
+
+Not covered:
+- the modulus (vs real-part) overlap tail;
+- settling time and learning across depth;
+- substrate realization.
+
+## Registered v0.10 (Work lmw2-4f692e30, seeds 51–55): PRIMARY PASSED; Review 624f9f00 PASS with 4 P2
+
+**Result:** R4, R5, R6 each 5/5; R2, ROBUST_G2 (min 0.833), G2 non-inferior to v0.9.2 (−0.003), GEN_G1/G2 5/5; evidence
+gate vs the α = 1 ablation +0.119 G2, +0.175 retention. Bit-reproducible on the pinned runtime; no leakage (dynamic
+oracle test).
+
+**The referee's findings, for the next leg:**
+
+1. **Mature memories degrade to the one-mismatch gate (P2-2).** The Laplace ε̂ reaches ≤ 0.01 after ~98 failure-free
+   trials, so log(1/ε̂) ≥ log(1/α) and k = 1. A single misrouted failure from a NEW stimulus (B training: a
+   non-stationary mix) can reopen a mature memory: seed 54 lost A cue 1 (24/24 → 3/24); seed 52 lost A cue 3.
+   `EvidenceGatedRevision`'s per-window α assumes a STATIONARY ε; that assumption fails exactly when the world gains
+   new stimuli. Candidate fixes (dev, untested):
+   - a minimum run length k ≥ 2 by construction (the increment capped at log(1/α)/2);
+   - ε̂ floored by the organism's measured misroute rate (the population rate of failures from presentations whose
+     fine identity is not the register's own);
+   - evidence attributed only to presentations whose identity matches the memory's stimulus.
+2. **R5 "others" is a mean that hides lost relations (P2-1).** Seed 52 passes only at the registered evaluation draw.
+   The next prereg should use a per-cue criterion (no unchanged cue drops > X), not the mean.
+3. **Attribution (P2-3).** The gate protects G2 and retention, but R5 and R6 also pass without it. R6 depends on the
+   read-time hop (hop-off seed 55: 0.74 → 0.33). Hop, merge, elimination and familiar-read ablations were never
+   registered.
+4. **Restart (P2-4).** R5's restore covers organism state only; learner tables persist in-process. A real
+   process-restart test (R3 / LMHYP-0009) needs the learner state serialized with the organism. R5 also never sleeps
+   after revision, and post-revision sleep degrades other cues on some seeds.
+5. **P3:**
+   - Derived thresholds embed W1 constants (κ, f, d), so they are W1-derived, not universal.
+   - Storage accounting and the substrate ledger are stale. The ledger should add merge, elimination and the familiar
+     read as scaffolds: 11, not 8.
