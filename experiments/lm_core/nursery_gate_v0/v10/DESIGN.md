@@ -483,3 +483,14 @@ Per-seed G2 differences run from +0.04 to −0.06, mean −0.012 (SE ≈ 0.012):
 
 **ALL THREE STEPS DONE ON DEV SEEDS 101–108.** These are the tuning seeds. → **D50:** UNTUNED seeds 109–116, all suites
 (G1, G2, bandit, chain).
+
+**D50, UNTUNED validation** (V010z3, seeds 109–116; no fix was iterated on these):
+
+| | Untuned result |
+|---|---|
+| **G1** | **0.981** (min 0.958) |
+| **G2** | **0.884** (min 0.833) |
+| **R4** | **8/8** (B 0.951–0.986; A kept 0.848–1.04) |
+| **R6** | **8/8** (chained 0.75–1.0 vs A-only/B-only 0.15–0.38) |
+| retention | 8/8 |
+| **R5** | **7/8.** Seed 110 never revised (new 0.0, old 1.0), the D47-106 pattern. Diagnosis D50b/c. |
