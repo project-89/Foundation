@@ -157,3 +157,21 @@ inhibition), not merely damped. Implemented as a μ array carrying `gate_units`,
 functions. Unmarked settles are untouched: V010z4 is bit-identical with the wrapper installed.
 
 → D60b (seed 109 cue-1 leak check) and **D60** (V011d robust, dev 101–116 + spent 51–55).
+
+**D60b:** gating closes the leak. Seed 109 cue 1 holds at 24/24 before and after the revision. Its register's own read
+improves too, from 18/24 under V011c to 24/24.
+
+**D60, V011d robust** (worst over 5 draws):
+
+| criterion | V010z4 (registered, dev) | **V011d dev 101–116** | **V011d spent 51–55** |
+|---|---|---|---|
+| R4 | 14/16 | **16/16** (gain kept 0.851–1.0) | **5/5** (0.914–1.0) |
+| R5, mean criterion | 14/16 | **16/16** | **5/5** |
+| **R5 per-cue** | 10/16 | **16/16** (worst drop ≤ 0.208; mostly 0.00–0.04) | **5/5** (≤ 0.083) |
+| per-cue after post-revision sleep | 10/16 | 15/16 (110: 0.417) | **5/5** |
+| new rule (min) | 0.79–1.0 | **0.917–1.0** | **0.917–1.0** |
+
+**The seed-102 retention failure (D59b, attributed to noisy young registers) was the same leakage.** Quench-only
+engagement corrupted register reads everywhere, not only after revisions.
+
+→ **D61:** G2/chain on 101–108 and G1/ladder on 101–104 under V011d (gating changes training dynamics everywhere).
