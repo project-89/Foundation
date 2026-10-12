@@ -561,3 +561,26 @@ D54 (the candidate's frozen and shuffled controls at full budget) pending.
 | shuffled | 0.15–0.21 | 0.12–0.42 | ≤ 0.31 | — |
 
 All R2/R4/R5 control margins clear by > 0.5. PREREG priors finalized.
+
+## Lean: `Foundation/Rung0_Substrate/EvidenceGatedScaling.lean` (scaling laws)
+
+Dev, not imported; Mathlib only. All 10 theorems kernel-checked, axioms propext, Classical.choice, Quot.sound.
+
+| Theorem | Content |
+|---|---|
+| `union_le_card_mul`, `population_gate_le_alpha` | N memories × T windows, each falsely opened with probability ≤ εᵏ (any dependence between memories). P(ANY false reopen) ≤ α once k ≥ log(N·T/α)/log(1/ε). **The evidence needed grows like log(N·T).** |
+| `example_trillion_memories` | 10¹² memories × 10⁶ windows, α = ε = 1/100 → **k = 10** consecutive remembered-action failures |
+| `overlap_tail` | Hoeffding via Mathlib's sub-Gaussian lemmas: a sum of d independent mean-zero terms in [−1, 1] reaches d·t with probability ≤ exp(−d t²/2). Models the real part of unrelated random-phase overlaps. |
+| `capacity_dimension` | P confusable pairs all stay below margin t with probability ≥ 1 − α once d ≥ 2 log(P/α)/t². **Key dimension grows like log N.** |
+| `example_trillion_capacity` | 10²⁴ ordered pairs (10¹² memories), α = 1/100, t = 1/2 → **d = 500 sites per key** suffice |
+| `leaky_run` | a leaky integrator S ← λS + inc (reset on success) after r failures = inc · Σ_{i<r} λⁱ |
+| `leaky_opens_implies_plain` | a leak (0 ≤ λ ≤ 1) only SLOWS the gate, so it inherits the εᵏ ≤ α safety |
+| `leaky_never_opens` | if inc/(1 − λ) < h, the gate NEVER opens and the memory is frozen forever |
+| `leaky_eventually_opens` | if h < inc/(1 − λ), a long enough run opens it |
+
+**Hardware design rule:** 1 − λ < inc/h, i.e. a time constant τ ≳ Δt·h/inc.
+
+Not covered:
+- the modulus (vs real-part) overlap tail;
+- settling time and learning across depth;
+- substrate realization.
