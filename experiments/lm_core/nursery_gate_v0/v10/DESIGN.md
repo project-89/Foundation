@@ -509,3 +509,20 @@ that `EvidenceGatedRevision` proves:
 
 Hooks `_run_eps` / `_id_eps` reproduce the earlier classes by default. D51 runs bandit + G2 on dev 101–108 and untuned
 109–116.
+
+**D51, V010z4** (dev 101–108 + untuned 109–116):
+
+| | dev | untuned |
+|---|---|---|
+| **R4** | **8/8** | **8/8** |
+| **R5** | **8/8** | **8/8** (110 → 0.958 via an other-action-reward grant) |
+| retention | 8/8 | 8/8 |
+| G2 | 0.879 | 0.884 |
+
+The stable-world gate opened once in 16 G2 runs (seed 109), consistent with the per-window α design; that run's G2 was
+unaffected (0.882).
+
+Caveat: the V010z4 fix was motivated by seed 110, so 110 no longer counts as untuned. The fix aligns the code with the
+proven gate rather than tuning a value. A registered run needs fresh seeds.
+
+→ **D52:** chain + G1 confirmation with V010z4 on 109–116.
