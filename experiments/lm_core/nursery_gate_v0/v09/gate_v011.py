@@ -133,6 +133,9 @@ def suite_bandit(arm, role, seed, per_cue):
     out["revision_pooled"] = {"new": perA_p[c_star], "others_mean_abs_change": float(np.mean([abs(after_p[c] - before_p[c]) for c in others])),
                               "worst_drop": float(max(drops_p.values())), "per_cue_drop": drops_p,
                               "restored_new": perA2_p[c_star]}
+    if org2 is None or not hasattr(lr, "sleep"):                    # digital references have no sleep
+        out["post_sleep_pooled"] = None
+        return out
     for _ in range(2):
         lr.sleep(org2, w2)
     (_, sA), (_, sA_p) = _pooled(lr, org2, w2, "A", KA)
