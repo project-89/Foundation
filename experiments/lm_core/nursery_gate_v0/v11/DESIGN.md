@@ -65,3 +65,18 @@ unchanged-cue drop 0.875; seed 106 0.5).
 - a register is a stale duplicate only at KEY-vs-KEY overlap ≥ θ_merge.
 
 D57a: V010z4/V011a/V011b on spent seeds 51–55. D57b: V011b on dev 101–116.
+
+**D55 complete** (16 dev seeds; every metric at its WORST over 5 evaluation draws):
+
+| criterion | V010z4 (registered) | V011a |
+|---|---|---|
+| robust R4 | 14/16 | **15/16** (115: 0.838 → 0.909; 116: 0.784 → 0.856; both had extra false reopens under V010z4) |
+| R5, mean criterion | 14/16 | 13/16 |
+| **R5, per-cue** (no unchanged cue drops ≥ 0.25) | **10/16** | 12/16 |
+| per-cue after two post-revision sleeps | 10/16 | 10/16 |
+
+Under the honest per-cue robust criterion, the REGISTERED organism passes R5 on only 10/16 dev seeds. The Review's P2-1
+was right.
+
+**V011a regression:** seed 110 never revises (new rule 0.0), and 108 is at 0.708. This is the seed that, under v0.10,
+needed the other-action-reward path. → D58 trace.
