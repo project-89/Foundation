@@ -72,6 +72,10 @@ class V010(L2.TwoSystemV092):
             for f in self.revising[w]:
                 scores[f] = -np.inf
             a = int(np.argmax(scores))
+        elif self._eliminated(w):                                       # hook (default: none)
+            for f in self._eliminated(w):
+                scores[f] = -np.inf
+            a = int(np.argmax(scores))
         else:
             a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
         r = bool(reward_fn(a))
@@ -121,6 +125,10 @@ class V010(L2.TwoSystemV092):
             self.depress(org, regs[w], free)
         self.log.append((int(cue_idx), a, int(r), 0 if familiar else 1, int(self.committed.sum())))
         return a, r
+
+    def _eliminated(self, w):
+        """Actions excluded for register w outside revision (default: none -> the v0.8 majority decode)."""
+        return None
 
     def _reopen_decision(self, org, w, a, cue, mask, was_committed, codes):
         """Default (v0.8): an ambiguous failure (match < theta_protect) is protected, otherwise the register reopens."""
@@ -1127,4 +1135,38 @@ class V010z2(V010z):
                     th = self._theta_merge(org, regs, int(self.n_acc[w]), int(self.n_acc[v]))
                     if _key_overlap(org, regs, w, v) >= th:
                         self._free_register(org, v); self.merged = getattr(self, "merged", 0) + 1
+        return a, r
+
+
+
+class V010z3(V010z2):
+    """(26) D48d (seed 106, B cues 26/28/29): each cue has its OWN register in formation (~95% of its presentations), but
+    the register answers the same wrong actions for all 96 presentations (reward rate 2-8%; cue 28, rule 0, answered 1 on
+    80/96). Failure depresses the register, yet the output stays pulled to a similar A cue's action. Canon ELIMINATION
+    (REVISION_2026-07-22: never retry a failed action) applied only to revising registers. It now applies to every
+    register IN FORMATION: the actions that failed since its last success are excluded from its choice. A success or a
+    recycle clears the set, and a full set (all actions failed) restarts it."""
+
+    def _eliminated(self, w):
+        t = getattr(self, "tried", {}).get(int(w))
+        return t if t else None
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        if not hasattr(self, "tried"):
+            self.tried = {}
+        regs = self._regs(org)
+        w_pre, _ = L2.TwoSystemV092.address(self, org, cue, mask, regs)
+        if w_pre >= 0 and not self.carved[w_pre]:
+            self.tried.pop(int(w_pre), None)                            # fresh / recycled register: nothing tried yet
+        forming = w_pre >= 0 and not self.committed[w_pre] and w_pre not in getattr(self, "revising", {})
+        a, r = V010z2.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, "_last_w", -1)
+        if forming and w == w_pre:
+            if r or self.committed[w]:
+                self.tried.pop(int(w), None)
+            else:
+                t = self.tried.setdefault(int(w), set()); t.add(int(a))
+                if len(t) >= len(world.action_codes):
+                    self.tried[int(w)] = set()
+                self.eliminations = getattr(self, "eliminations", 0) + 1
         return a, r

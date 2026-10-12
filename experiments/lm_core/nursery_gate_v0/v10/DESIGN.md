@@ -456,3 +456,15 @@ The familiar read is safe. The remaining B failures are capacity, which only mer
 | R6 | 4/4 |
 
 The cost to G2 of the R4 machinery is 0.898 → 0.891.
+
+**D48b–d** (V010z2 audits):
+- **106: every merge is a TRUE duplicate.** At the B test, 6 registers are in formation and 1 is free, so capacity isn't
+  the issue. B cues 26/28/29 each have their OWN register in formation (~95% of their presentations), but it answers the
+  same wrong actions for all 96 presentations (reward rate 2–8%; cue 28, rule 0, answered 1 on 80/96). Failure
+  depression doesn't overcome the pull toward a similar A cue's action. **No exploration.**
+- **104: false merges remain** between the similar same-action stimuli 26/28 (0.63–0.71 ≥ θ_merge). The measured
+  different-stimulus tail only counts pairs with DIFFERENT actions. Retention holds at 0.804. Known weakness.
+
+→ **D49, V010z3:** canon ELIMINATION (REVISION_2026-07-22: never retry a failed action) extended from revising
+registers to every register IN FORMATION. The failed actions since its last success are excluded; success or recycle
+clears the set. Implemented as a `_eliminated` hook in V010.episode whose default reproduces v0.8.
