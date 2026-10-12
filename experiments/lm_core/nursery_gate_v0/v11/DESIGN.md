@@ -96,3 +96,17 @@ Queue:
 - D57a: V010z4/V011a/V011b on spent seeds 51–55;
 - D57b: V011b/V011c on dev 101–116;
 - D57c: V011c on 51–55.
+
+**D57a** (spent v0.10 registered seeds 51–55, disclosed dev use; worst over 5 draws):
+
+| | V010z4 | V011a | V011b |
+|---|---|---|---|
+| robust R4 | 4/5 (54: 0.784) | **5/5** (54: **0.974**) | **5/5** |
+| R5 per-cue | 2/5 | 1/5 | **3/5** |
+| per-cue after post-revision sleep | 2/5 | 1/5 | **4/5** |
+| worst unchanged-cue drop | 0.08–0.79 | 0.08–0.38 | **0.08–0.25** |
+| new rule (min) | 0.875–1.0 | 0.583–1.0 | **0.5**–0.958 |
+
+- **The gate fix removes the P2-2 false reopen** (seed 54).
+- **Identity-level retirement removes most collateral damage.**
+- **Revision is now too slow on seed 51** (the young-memory pattern) → V011c (D57b/c).
