@@ -526,3 +526,29 @@ Caveat: the V010z4 fix was motivated by seed 110, so 110 no longer counts as unt
 proven gate rather than tuning a value. A registered run needs fresh seeds.
 
 → **D52:** chain + G1 confirmation with V010z4 on 109–116.
+
+**D52** (chain + G1 with V010z4, 109–116): G1 0.981; R6 8/8. Identical to D50.
+
+**D53, evidence-gate ablation** (V010z4 with α = 1, the canon one-mismatch gate; dev 101–108):
+
+| | candidate | ablation |
+|---|---|---|
+| G2 | **0.879** | 0.814 |
+| paired G2 diff | +0.064 (sd 0.079) | — |
+| reopens per stable G2 run | **0** | **6–20** |
+| A kept after B (mean) | **0.944** | **0.777** |
+| seeds with A kept < 0.80 | 0/8 | **4/8** |
+| R5 | — | still mostly passes |
+
+**The evidence gate protects both generalization and R4 retention.** Without it, reopening during B training erodes A.
+These are the registered ablation tokens EVIDENCE_GATE_PROTECTS_G2 (≥ +0.02) and EVIDENCE_GATE_PROTECTS_RETENTION
+(≥ +0.05), the latter added after D53 (disclosed).
+
+**Registration harness** (`v09/gate_v010.py`, `analyze_v010.py`, `run_v010.py`, `PREREG_V010.md`,
+`research_manifest_v010.json`; `learners_v010.py` = byte-identical frozen copy of the dev chain):
+- the full smoke (seed 201, `per_cue` 4, all arms and roles) passed;
+- the pinned-runtime smoke passed;
+- an analysis bug was found in smoke and fixed: counters had been nested inside the chain output, which broke
+  `analyze_w1`; they now sit in a top-level `v010_counters` field.
+
+D54 (the candidate's frozen and shuffled controls at full budget) pending.
