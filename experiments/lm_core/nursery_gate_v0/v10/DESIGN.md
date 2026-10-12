@@ -552,3 +552,12 @@ These are the registered ablation tokens EVIDENCE_GATE_PROTECTS_G2 (≥ +0.02) a
   `analyze_w1`; they now sit in a top-level `v010_counters` field.
 
 D54 (the candidate's frozen and shuffled controls at full budget) pending.
+
+**D54, the candidate's controls at full budget** (dev 101–104):
+
+| control | A | B | G2 | revision |
+|---|---|---|---|---|
+| frozen | 0.20–0.24 | 0.19–0.28 | 0.23–0.25 | 0.13–0.33 |
+| shuffled | 0.15–0.21 | 0.12–0.42 | ≤ 0.31 | — |
+
+All R2/R4/R5 control margins clear by > 0.5. PREREG priors finalized.
