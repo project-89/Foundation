@@ -36,7 +36,7 @@ import suites_v011 as S11  # noqa: E402
 GR = G10.GR
 G, G2, GV, ROLES = GR.G, GR.G2, GR.GV, GR.ROLES
 CAND, V010 = "v011-candidate", "v010-candidate"
-CAND_CLASS = V11.V011c
+CAND_CLASS = V11.V011d
 NX = 4
 _V092_BUILD = GR.build
 COUNTERS = G10.COUNTERS + ("protos_retired",)

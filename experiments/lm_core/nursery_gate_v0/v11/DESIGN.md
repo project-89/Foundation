@@ -175,3 +175,15 @@ improves too, from 18/24 under V011c to 24/24.
 engagement corrupted register reads everywhere, not only after revisions.
 
 → **D61:** G2/chain on 101–108 and G1/ladder on 101–104 under V011d (gating changes training dynamics everywhere).
+
+**D61, V011d non-bandit suites (dev):**
+
+| suite | V011d | V010z4 / v0.10 reference |
+|---|---|---|
+| G2 (101–108) | **0.894** (min 0.812) | 0.879 (min 0.826) |
+| G1 (101–104) | **0.977** | — |
+| R6 (101–108) | **8/8** (chained 0.958–1.0 vs controls ≤ 0.333) | — |
+| ladder A12 / A24 (101–104) | 0.986–0.993 / **0.637–0.804** | A24 0.57–0.72 (registered) |
+
+Gating costs nothing elsewhere. **V011d is the v0.11 candidate.** The registration harness was switched to V011d
+(ablations derive from it); full smoke running.
