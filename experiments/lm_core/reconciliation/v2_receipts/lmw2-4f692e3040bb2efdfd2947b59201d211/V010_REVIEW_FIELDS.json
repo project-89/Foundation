@@ -1,0 +1,92 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY_REPRODUCIBILITY",
+   "description": "Learner byte-identical to dev at every commit; registered code unchanged; artifact hashes and analysis.json reproduce; seeds 51-55 fresh. Bit-exact pinned-runtime reruns: frozen/51 job, native/54 bandit suite, 20/20 digital rows.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VERDICT_ARITHMETIC",
+   "description": "Independent recomputation reproduces every rung and token. Floors: R4 seed 54 is 122/144, pass needs 122 (0-trial margin); R5 seed 52 others 24 of 264 units, limit 26 (2); chain seed 55 margin 23.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PREREG_FIDELITY",
+   "description": "analyze_v010 plus analyze_w1 match PREREG thresholds, all-seed rungs, frozen/restore conditions, paired means, ablation tokens and arms. Retention token (post-D53, disclosed) is missing from the work-spec question list (P3).",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "CANDIDATE_IMPLEMENTATION",
+   "description": "Code is faithful to PREREG, but eps<=0.01 memories have k=1 and evidence never decays idle: false reopens wiped whole stimuli (seed 54 cue 1 24 to 3; seed 52 cue 3 20 to 5). alpha=1 ablation also passes R5 and R6. Derived thresholds use W1 constants.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "LEAKAGE_AND_ORACLES",
+   "description": "Learners use only world.action_codes. With a restricted world raising on any other attribute and garbage cue_idx, bandit+chain rows were bit-identical; reward called once per episode; respond() changed no state.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "CONTROL_VALIDITY",
+   "description": "Frozen is write-free (all counters 0) but an untrained organism, so R5's frozen test only rules out harness leakage (weak). Shuffled fires event paths yet stays near chance; all margins >= 0.52.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "ROBUSTNESS_INTERPRETATION",
+   "description": "Re-drawn evaluation presentations: seed 52 R5 others 0.102-0.121 in 4/4 alternative draws (registered 0.091); seed 54 retention 0.785-0.842 (1 of 4 fails). Mean-over-cues hides lost relations. Restore is organism-only; no restart.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "ANYTHING_ELSE",
+   "description": "Determinism holds. Minor: stable-world gate events nonzero, storage accounting and substrate ledger stale (merge, elimination missing), unbounded exemplar lists, py3.11 dev vs 3.12 registered. No result-affecting defect.",
+   "outcome": "resisted"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "P2-1",
+   "severity": "P2",
+   "description": "R5 others is a mean over 11 cues: seed 52 passes only at the registered draw (4/4 alternatives >= 0.10); cue 3 fell 20 to 5 of 24, seed 55 cue 1 24 to 15. Narrow the claim; LMHYP-0010 unchanged-relation preservation is not shown."
+  },
+  {
+   "punch_id": "P2-2",
+   "severity": "P2",
+   "description": "R4 seed 54 passes with a 0-trial margin (122/144); a false CUSUM reopen (misroutes 563 episodes apart) erased A cue 1. The alpha window bound fails under a non-stationary stimulus mix. Cite R4 as met at the registered draw, no robust margin."
+  },
+  {
+   "punch_id": "P2-3",
+   "severity": "P2",
+   "description": "Do not attribute R5 or R6 to the evidence gate/CUSUM/Lean: the alpha=1 ablation also passes both; only retention and G2 depend on it. No hop, merge, elimination or familiar-read ablation was registered (hop-off check supports hop for R6 only)."
+  },
+  {
+   "punch_id": "P2-4",
+   "severity": "P2",
+   "description": "R5's byte-exact restore covers organism C/T/rng only; learner tables persist in-process, so it is not a process restart (LMHYP-0009), and R5 never sleeps after revision (probe: other cues degrade further). Narrow the no-resurrection claim."
+  },
+  {
+   "punch_id": "P3-1",
+   "severity": "P3",
+   "description": "Derived thresholds (theta*, theta_join, S(n), P95_OTHER) use hard-coded W1 constants (kappa 4, f 2/3, D 16); small constants undisclosed (hop 4 settles, [-64:] window); V010i identity-routed authority read is dead code."
+  },
+  {
+   "punch_id": "P3-2",
+   "severity": "P3",
+   "description": "Laplace eps counts all failures and has no theorem; gate fires in stable worlds (G2 reopens 0/0/1/0/2), contradicting the dev 'zero' claim."
+  },
+  {
+   "punch_id": "P3-3",
+   "severity": "P3",
+   "description": "Storage/ledger stale: config omits plastic bytes, KV stays at v0.9.1 budget (~120 KB) vs ~434 KB unbounded exemplar lists, ledger '8 scaffolds' omits merge/elimination/familiar read. No equal-bytes or substrate claim."
+  },
+  {
+   "punch_id": "P3-4",
+   "severity": "P3",
+   "description": "Work-spec/manifest question omits EVIDENCE_GATE_PROTECTS_RETENTION. Protection is not uniform: retention diff on seed 55 is -0.066 and G2 diff on seed 53 is 0."
+  },
+  {
+   "punch_id": "P3-5",
+   "severity": "P3",
+   "description": "R5 frozen control is an untrained organism (0.17-0.42), non-discriminating; reproduction tested on one machine and the pinned runtime only (dev ran py3.11)."
+  }
+ ]
+}
