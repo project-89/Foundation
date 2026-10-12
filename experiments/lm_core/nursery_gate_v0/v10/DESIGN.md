@@ -494,3 +494,18 @@ Per-seed G2 differences run from +0.04 to −0.06, mean −0.012 (SE ≈ 0.012):
 | **R6** | **8/8** (chained 0.75–1.0 vs A-only/B-only 0.15–0.38) |
 | retention | 8/8 |
 | **R5** | **7/8.** Seed 110 never revised (new 0.0, old 1.0), the D47-106 pattern. Diagnosis D50b/c. |
+
+**D50b/c** (untuned seed 110 never revised). Register 5 holds the old answer, and its CUSUM went 1.10, 1.79, 2.30, 2.71,
+3.04, then **reset to 0** when the register was rewarded for the NEW action. Two departures of the code from the gate
+that `EvidenceGatedRevision` proves:
+- **(a)** ε was re-estimated INSIDE the failure run, so each failure raised ε̂ and shrank the next increment. The
+  theorem's increment is constant.
+- **(b)** A reward for a DIFFERENT action reset the statistic. With one rewarded action per cue, that reward is evidence
+  the remembered action would have failed.
+
+→ **D51, V010z4:**
+- ε frozen at the start of each run (pre-run counts), for the reopen, authority and identity statistics.
+- An other-action reward adds the increment and supersedes directly at log(1/α).
+
+Hooks `_run_eps` / `_id_eps` reproduce the earlier classes by default. D51 runs bandit + G2 on dev 101–108 and untuned
+109–116.

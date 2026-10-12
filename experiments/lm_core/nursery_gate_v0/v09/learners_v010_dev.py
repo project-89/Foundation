@@ -672,13 +672,17 @@ class V010s(V010j):
                     self.cus[w] = 0.0                                   # a success resets the change statistic
         return a, r
 
+    def _run_eps(self, w):
+        """Failure-rate estimate for the CUSUM increment (default: the current Laplace estimate)."""
+        return (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) + 2.0)
+
     def _reopen_decision(self, org, w, a, cue, mask, was_committed, codes):
         t = getattr(self, "mem_action", {}).get(int(w))
         if not was_committed:
             return "reopen"
         if t is None or a != t or self._last_match < self.theta_new:
             return "protect"                                           # recall error / unknown / not routed: no evidence
-        eps = (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) + 2.0)
+        eps = self._run_eps(w)
         self.cus[w] = self.cus.get(w, 0.0) + np.log(1.0 / max(eps, 1e-6))
         if self.cus[w] >= np.log(1.0 / self.ALPHA):
             self.cus[w] = 0.0
@@ -924,7 +928,7 @@ class V010w(V010v):
                 n += 1
             self.recall_fixes = getattr(self, "recall_fixes", 0) + 1
         else:                                                           # remembered action failed: CUSUM evidence
-            eps = (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) + 2.0)
+            eps = self._run_eps(w)
             self.cus[w] = self.cus.get(w, 0.0) + np.log(1.0 / max(eps, 1e-6))
             if self.cus[w] >= np.log(1.0 / self.ALPHA):
                 self.cus[w] = 0.0; self.cusum_reopens = getattr(self, "cusum_reopens", 0) + 1
@@ -950,6 +954,10 @@ class V010x(V010w):
     def _surprise_source(self, cue, mask):                              # single-observation path off
         return None, 0
 
+    def _id_eps(self, X):
+        """Contradiction-rate estimate for identity X (default: current Laplace estimate incl. this contradiction)."""
+        return (self.id_fail[X] + 1.0) / (self.id_tr[X] + 2.0)
+
     def _best_identity(self, cue, mask):
         if not getattr(self, "I_sum", None):
             return None
@@ -972,7 +980,7 @@ class V010x(V010w):
                 self.id_cus[X] = 0.0
             else:
                 self.id_fail[X] = self.id_fail.get(X, 0) + 1
-                eps = (self.id_fail[X] + 1.0) / (self.id_tr[X] + 2.0)
+                eps = self._id_eps(X)
                 self.id_cus[X] = self.id_cus.get(X, 0.0) + np.log(1.0 / max(eps, 1e-6))
                 if (self.id_cus[X] >= np.log(1.0 / self.ALPHA) and w >= 0 and not self.committed[w]
                         and len(self.I_mem[X]) >= self.commit_streak):
@@ -1169,4 +1177,62 @@ class V010z3(V010z2):
                 if len(t) >= len(world.action_codes):
                     self.tried[int(w)] = set()
                 self.eliminations = getattr(self, "eliminations", 0) + 1
+        return a, r
+
+
+
+class V010z4(V010z3):
+    """(27) D50b (untuned seed 110 never revised). Register 5 holds the old answer; its CUSUM went 1.10, 1.79, 2.30, 2.71,
+    3.04 and then reset to 0 when it was rewarded for the NEW action. Two departures from the gate that
+    EvidenceGatedRevision proves:
+    (a) the increment log(1/eps) was re-estimated INSIDE the failure run, so each failure raised eps and shrank the next
+        increment. The theorem's increment is constant: eps is now FROZEN at the start of each run (pre-run counts),
+        for the reopen, authority and identity-surprise statistics;
+    (b) a reward for a DIFFERENT action reset the statistic. With one rewarded action per cue, that reward is evidence the
+        remembered action would have failed: it now ADDS the increment, and at log(1/alpha) the register supersedes
+        to the rewarded action directly (verified clear-and-rewrite, authority, identity bind)."""
+
+    def _run_eps(self, w):
+        if not hasattr(self, "eps_run"):
+            self.eps_run = {}
+        if self.cus.get(w, 0.0) == 0.0 or w not in self.eps_run:
+            self.eps_run[w] = (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) + 2.0)
+        return self.eps_run[w]
+
+    def _id_eps(self, X):
+        if not hasattr(self, "id_eps_run"):
+            self.id_eps_run = {}
+        if self.id_cus.get(X, 0.0) == 0.0 or X not in self.id_eps_run:      # pre-run counts (this contradiction excluded)
+            self.id_eps_run[X] = (self.id_fail[X] - 1 + 1.0) / (self.id_tr[X] - 1 + 2.0)
+        return self.id_eps_run[X]
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        if not hasattr(self, "mem_action"):
+            self.cus, self.c_trials, self.c_fails, self.mem_action = {}, {}, {}, {}
+        regs = self._regs(org)
+        w_pre, _ = L2.TwoSystemV092.address(self, org, cue, mask, regs)
+        was_c = w_pre >= 0 and self.committed is not None and bool(self.committed[w_pre])
+        t = self.mem_action.get(w_pre) if w_pre >= 0 else None
+        cus_before = self.cus.get(w_pre, 0.0) if w_pre >= 0 else 0.0
+        eps_before = getattr(self, "eps_run", {}).get(w_pre) if cus_before > 0 else None
+        a, r = V010z3.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, "_last_w", -1)
+        if was_c and w == w_pre and r and t is not None and a != t and self.committed[w]:
+            eps = eps_before if eps_before is not None else (self.c_fails.get(w, 0) + 1.0) / (self.c_trials.get(w, 0) - 1 + 2.0)
+            self.cus[w] = cus_before + np.log(1.0 / max(eps, 1e-6))
+            if not hasattr(self, "eps_run"):
+                self.eps_run = {}
+            self.eps_run[w] = eps
+            if self.cus[w] >= np.log(1.0 / self.ALPHA):
+                self.cus[w] = 0.0
+                n_s = getattr(self, "surprise_supersedes", 0)
+                self._surprise_grant(org, w, a, cue, mask, world, t)
+                if getattr(self, "surprise_supersedes", 0) > n_s:
+                    self._reliable_rewrite(org, w, a, cue, mask, world.action_codes)
+                    self._id_update(cue[0], mask[0], a)
+                    pid = self._proto_of(cue[0], mask[0])
+                    if pid is not None:
+                        U, _ = self._id_unit()
+                        self.id_bind_vec = getattr(self, "id_bind_vec", []) + [(U[pid].copy(), int(w))]
+                self.other_success_grants = getattr(self, "other_success_grants", 0) + 1
         return a, r
