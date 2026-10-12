@@ -76,3 +76,38 @@ class V011a(V.V010z4):
                     self.iv[w_pre] = dt if w_pre not in self.iv else 0.8 * self.iv[w_pre] + 0.2 * dt
                 self.last_route[w_pre] = t
         return V.V010z4.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+
+
+class V011b(V011a):
+    """D56 (dev seed 102): revising c* damaged OTHER stimuli through two identity errors.
+    - Cue 0 (0.958 -> 0.333): `_retire_prototypes` removed every prototype with a non-new action matching c* at the GIST
+      level (theta* = 0.36), including cue 0's. Unfamiliar, cue 0 fell to the wrong read path.
+    - Cue 5 (its register retired): `_retire_stale` retired a committed register with the same OLD action that merely
+      CAPTURED c*'s presentation at theta_new.
+    Both now decide "same stimulus" at the boundaries already derived elsewhere:
+    (a) a prototype is retired only at IDENTITY level: match >= theta_join(n_members) (the L1-law own/other boundary for
+        a prototype of n members);
+    (b) a committed register is a stale duplicate only if its KEY overlaps the superseding register's key at
+        >= theta_merge (the merge-at-commit boundary)."""
+
+    def _retire_prototypes(self, cue, mask, keep_action):
+        u = V.L91.unit_obs(cue, mask)
+        keep = []
+        for i, (p, pa) in enumerate(zip(self.P_sum, self.P_act)):
+            s = abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u))
+            keep.append(not (pa != keep_action and s >= V.theta_join(len(self.P_mem[i]))))
+        n_before = len(self.P_sum)
+        for name in ("P_sum", "P_act", "P_mem", "P_ph", "P_cnt"):
+            setattr(self, name, [x for x, k in zip(getattr(self, name), keep) if k])
+        self.protos_retired = getattr(self, "protos_retired", 0) + n_before - len(self.P_sum)
+        self._absorb()
+
+    def _retire_stale(self, org, cue, mask, w, old_action):
+        regs = self._regs(org)
+        for v in np.flatnonzero(self.carved):
+            v = int(v)
+            if (v != w and self.mem_action.get(v) == old_action and self.key_match(org, cue, mask, regs[v]) >= self.theta_new
+                    and V._key_overlap(org, regs, w, v) >= self._theta_merge(org, regs, int(self.n_acc[w]), int(self.n_acc[v]))):
+                self.carved[v] = False; self.committed[v] = False; self.streak[v] = 0
+                self.authority.discard(v); self.auth_action.pop(v, None); self.mem_action.pop(v, None)
+                self.retired = getattr(self, "retired", 0) + 1

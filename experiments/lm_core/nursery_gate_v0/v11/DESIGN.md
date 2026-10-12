@@ -44,3 +44,24 @@ old, worst drop).
   (they fail, as required).
 - **Maintenance-disabled control: 0.910. It does NOT fail.** Memory is structural (couplings), not maintained.
   GATE_SCOPED_v0 lists it as a must-fail control → an interpretation question for Michael at prereg.
+
+**D55 (partial, dev 101–108): V011a vs V010z4 IDENTICAL on retention.** False reopens never occur on these dev seeds
+(1 reopen per run = the revision's). The P2-2 failure appeared only on the registered seeds, so the dev seeds cannot
+validate the fix. → D57a uses the spent v0.10 registered seeds 51–55 as a disclosed dev set (v0.11 will register on
+fresh seeds).
+
+The dev seeds expose a DIFFERENT failure, under both classes: **revising c* destroys another cue** (seed 102 worst
+unchanged-cue drop 0.875; seed 106 0.5).
+
+**D56 trace** (seed 102, c* = cue 1, rule 1 → 3), two identity errors at the supersede:
+- **Cue 0** (rule 2) 0.958 → 0.333 although its register is untouched. `_retire_prototypes` removes EVERY prototype
+  with a non-new action that matches c* at the GIST level (θ* = 0.36). Cue 0's prototype went, cue 0 became
+  "unfamiliar", and it was read by the wrong path.
+- **Cue 5** (rule 1) lost its register. `_retire_stale` retired a committed register with the same OLD action that
+  merely CAPTURED c*'s presentation at θ_new.
+
+→ **V011b:** both decisions use the already-derived "same stimulus" boundaries:
+- a prototype is retired only at IDENTITY level (match ≥ θ_join(n_members));
+- a register is a stale duplicate only at KEY-vs-KEY overlap ≥ θ_merge.
+
+D57a: V010z4/V011a/V011b on spent seeds 51–55. D57b: V011b on dev 101–116.
