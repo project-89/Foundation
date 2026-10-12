@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-10-12T08:58:36.282191Z",
+  "branch": "claude/review-v010",
+  "commit": "c2607f611a7b8077311d390df7240bf47f3f456f",
+  "content_sha256": "a10fdc7265c42665aa80b85b15ecdf3459649190e01cf6336a4c2ece629e40e5",
+  "id": "20261012T085836Z-LM-CORE-RIG-handoff-a10fdc7265c4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Integrate; next leg: fix the mature-memory k=1 gate, per-cue R5 criterion, real-restart R3/R1, hop/merge/elimination ablations."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20261012T085826Z-fresh-lm-core-evidence-adjudicator-7455da55",
+    "status": "complete",
+    "summary": "Published Decision for nursery v0.10 (Candidate 6dc0907f): complete, narrowed grant at rung 0. PRIMARY (R4, R5, R6 5/5) passed as registered, thinly: R4 seed 54 0-trial margin; R5 others is a mean (seed 52 over 0.10 on 4/4 re-draws; relations lost on 52, 55); R6 needs the read-time hop; alpha=1 ablation also passes R5/R6; gate buys G2 +0.119, retention +0.175. No process restart; Gate earned sentences not usable (R1/R3 not run).",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-4f692e3040bb2efdfd2947b59201d211: stage complete"
+    ]
+  },
+  "schema_version": 1
+}
