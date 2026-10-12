@@ -110,3 +110,30 @@ Queue:
 - **The gate fix removes the P2-2 false reopen** (seed 54).
 - **Identity-level retirement removes most collateral damage.**
 - **Revision is now too slow on seed 51** (the young-memory pattern) → V011c (D57b/c).
+
+**D57b** (dev 101–116; worst over 5 draws):
+
+| | V010z4 (D55) | V011b | **V011c** |
+|---|---|---|---|
+| robust R4 | 14/16 | 15/16 | **15/16** (102: 0.783 under every class) |
+| R5, mean criterion | 14/16 | 15/16 | **16/16** |
+| **R5 per-cue** | 10/16 | 13/16 | **13/16** |
+| per-cue after post-revision sleep | 10/16 | 13/16 | **13/16** |
+| seed 110 new rule | 0.958 | **0.0** | **0.917** |
+
+**V011c is the candidate.**
+
+Remaining failures:
+- 109 (worst drop 0.333; 0.417 after sleep);
+- 110 and 111 (0.25 = at the threshold);
+- 102 retention 0.783 (class-independent).
+
+→ D59 traces (109 revision damage, 102 retention) under V011c.
+
+**Registration drafts** (`v09/gate_v011.py`, `v09/analyze_v011.py`):
+- multi-draw pooled bandit suite (draw-0 outputs identical to W1);
+- R3 real-restart and R1 suites;
+- per-arm suite selection;
+- ablations: no-hop, no-familiar-read, no-merge, no-elimination, one-mismatch;
+- proposed PRIMARY = R1 ∧ R2 ∧ R3 ∧ R4 (pooled, all seeds), the Gate's first earned sentence;
+- secondary: R5 (robust per-cue), R5_SLEEP, R6, ROBUST_G2, GEN, ablation tokens.
