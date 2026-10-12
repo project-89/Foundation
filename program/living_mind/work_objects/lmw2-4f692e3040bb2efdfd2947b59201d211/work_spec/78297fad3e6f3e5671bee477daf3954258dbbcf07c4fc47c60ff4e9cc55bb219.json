@@ -1,0 +1,98 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "4f692e3040bb2efdfd2947b59201d211f6c02cb8fe9ac724f4480d9eeb7405a8",
+    "role": "author",
+    "session_id": "20261012T041306Z-codex-retention-sensitivity-v12-author-0ccf2f41"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-organism-v010",
+      "max_rung": 0,
+      "statement": "Rung 0 development evidence only: Gate-rung (R2, R4, R5, R6) and token outcomes of the v0.10 organism on fresh seeds 51-55 in W1, bounded to this organism, W1's Fourier codes, its bandit/factor/chain suites and these splits; the revision, consolidation and read control is learner-side digital machinery (substrate ledger: 8 scaffolds) acting on a simulated oscillator body; no capability, growth, substrate-advantage, retention-over-real-restart, physical-law or hardware claim; design selected on dev seeds (disclosed)."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_V010_GATE_RUNGS_R4_R5_R6",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/v09/run_v010.py",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/v09/artifacts/v010_registered"
+      ],
+      "command_id": "RUN_NURSERY_V010_GATE_RUNGS",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "78297fad3e6f3e5671bee477daf3954258dbbcf07c4fc47c60ff4e9cc55bb219",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "96ff40f23bbf3d434a335e94957ed51320f6e80b",
+  "prepublication_tree": "55d701e5f28598a7f21ff9f0d7c099b9e84ee700",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-v010-gate-rungs-registered",
+    "statement": "Pre-registered in experiments/lm_core/nursery_gate_v0/v09/PREREG_V010.md. On fresh seeds 51-55 in world W1 (all suites), does the v0.10 organism -- the v0.9.2 organism plus a reset-CUSUM evidence gate for revision (eps frozen per run, alpha = 0.01; Lean EvidenceGatedRevision, dev), supersede with verified clear-and-rewrite and integrated authority read, per-identity surprise evidence, familiar committed-register (CLS) reads, merge-at-commit at a key-vs-key boundary, elimination for registers in formation, and a guarded output-to-cue re-addressing hop (learners_v010.V010z4, a byte-identical frozen copy of the dev chain) -- pass PRIMARY = R4 AND R5 AND R6 on all 5 seeds (W1 analyze_w1 definitions), and the secondary tokens (R2_ALL, ROBUST_G2, G2_NONINFERIOR_V092, GEN_G1, GEN_G2, EVIDENCE_GATE_PROTECTS_G2 against the alpha = 1 one-mismatch ablation)? Stated prior: PRIMARY 0.45. Design selected on dev seeds 101-108 and checked on 109-116 (seed 110 used post hoc; disclosed)."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4f692e3040bb2efdfd2947b59201d211",
+      "experiments/lm_core/research_manifests/lmw2-4f692e3040bb2efdfd2947b59201d211.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v010_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4f692e3040bb2efdfd2947b59201d211"
+    ]
+  },
+  "work_id": "lmw2-4f692e3040bb2efdfd2947b59201d211"
+}
