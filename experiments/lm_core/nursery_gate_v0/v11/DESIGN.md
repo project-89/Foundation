@@ -187,3 +187,16 @@ engagement corrupted register reads everywhere, not only after revisions.
 
 Gating costs nothing elsewhere. **V011d is the v0.11 candidate.** The registration harness was switched to V011d
 (ablations derive from it); full smoke running.
+
+**v0.11 harness smoke** (seed 201, `per_cue` 4, every arm, role and suite): 13/13 jobs; the analysis computes every
+token. One bug was caught and fixed: the post-revision sleep was applied to digital references, which have no sleep.
+
+**D62, R3 and R1 at full budget** (V011d, dev 101–108):
+
+| | Result |
+|---|---|
+| **R3 retained** (delay + maintenance sleep + SAVE / TERMINATE / FRESH-PROCESS restart) | **1.00 on 8/8** |
+| pre-learning-checkpoint control | 0.17–0.26 (= A_pre: fails as required) |
+| memory-reset control | 0.17–0.26 (= A_pre: fails as required) |
+| maintenance-disabled | **0.95–1.0, does NOT fail.** Memory is structural (couplings), not maintained. |
+| **R1** (cue decoded from unclamped units) | 0.95–0.99 (p = 0.005 at 200 permutations) |
