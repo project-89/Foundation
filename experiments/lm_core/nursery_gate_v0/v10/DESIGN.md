@@ -468,3 +468,18 @@ The cost to G2 of the R4 machinery is 0.898 → 0.891.
 → **D49, V010z3:** canon ELIMINATION (REVISION_2026-07-22: never retry a failed action) extended from revising
 registers to every register IN FORMATION. The failed actions since its last success are excluded; success or recycle
 clears the set. Implemented as a `_eliminated` hook in V010.episode whose default reproduces v0.8.
+
+**D49, V010z3** (elimination for registers in formation):
+
+| | Result |
+|---|---|
+| **R4** | **8/8** (B 0.951–1.0; A kept 0.845–1.0) |
+| **R5** | **8/8** |
+| **R6** | **4/4** |
+| retention | 8/8 |
+| G2 | 0.879 (min 0.826) vs 0.891 in D48 |
+
+Per-seed G2 differences run from +0.04 to −0.06, mean −0.012 (SE ≈ 0.012): within seed noise, watched.
+
+**ALL THREE STEPS DONE ON DEV SEEDS 101–108.** These are the tuning seeds. → **D50:** UNTUNED seeds 109–116, all suites
+(G1, G2, bandit, chain).
