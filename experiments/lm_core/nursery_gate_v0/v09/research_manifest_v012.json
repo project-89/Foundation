@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "experiment_type": "toy",
+  "display_id": "NURSERY_V012_GATE_FIRST_SENTENCE_WITH_CONTROLS",
+  "question_key": "nursery-v012-gate-first-sentence-with-controls-registered",
+  "question": "Pre-registered in experiments/lm_core/nursery_gate_v0/v09/PREREG_V012.md. On fresh seeds 71-75 in world W1, does the v0.12 organism (learners_v012_dev.V012d: the v0.11 organism with gated EP write settles, a one-sided group-identity test before any evidence-gated reopen, and confirmed-only prototype familiarity) pass PRIMARY = R1 AND R2 AND R3 AND R4 on all 5 seeds with the Gate's must-fail controls: R1 adaptation-sensitive (released-clamp decode, trained minus untrained), R2 with answer-leak corruption, R3 under interference (distractor experience + sleeps + fresh-process restart) and the idle protocol, R4 per cue and with A's carriers ablated; plus secondary tokens? Stated prior: PRIMARY [PRIOR]. Design selected on dev seeds 101-116 and the spent seeds 61-65 (disclosed).",
+  "claim": {
+    "claim_id": "nursery-organism-v012",
+    "max_rung": 0,
+    "statement": "Rung 0 development evidence only: Gate-rung (R1-R6) and token outcomes of the v0.12 organism on fresh seeds 71-75 in W1, bounded to this organism, W1's Fourier codes, its suites (including the v0.12 interference, answer-leak, carrier-ablation and released-clamp suites), the pooled 5-draw evaluation and these splits; R3 is a single-machine fresh-process restart from serialized state; revision/consolidation/read control remains learner-side digital machinery on a simulated oscillator body; no capability, growth, substrate-advantage, physical-law or hardware claim; design selected on dev seeds (disclosed)."
+  },
+  "hypothesis_links": [
+    {
+      "hypothesis_id": "LMHYP-0009",
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "relation": "test",
+      "role": "primary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0010",
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "relation": "test",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_id": "LMHYP-0012",
+      "hypothesis_definition_sha256": "fb5377e12784b4d2e0c010f662834c793570c00a9b8d783214351e24ae22653f",
+      "relation": "test",
+      "role": "secondary"
+    }
+  ],
+  "command": {
+    "command_id": "RUN_NURSERY_V012_GATE_FIRST_SENTENCE",
+    "cwd": ".",
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_gate_v0/v09/run_v012.py",
+      "--out",
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v012_registered"
+    ]
+  },
+  "read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "write_paths": [
+    "experiments/lm_core/nursery_gate_v0/v09/artifacts/v012_registered"
+  ],
+  "dependencies": [],
+  "protocol_evidence_id": null,
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  }
+}

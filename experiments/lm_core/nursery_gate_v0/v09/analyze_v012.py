@@ -12,6 +12,7 @@ All A/B quantities are POOLED over the 5 registered evaluation draws. Every rung
   PRIMARY = R1 AND R2 AND R3 AND R4 (the Gate's first sentence, with the Gate's must-fail controls)
 Secondary (as v0.11): R5 (robust per-cue), R5_SLEEP, R6, ROBUST_G2, GEN_G1/G2, HOP_CAUSES_R6, and the v0.12 tokens:
   IDENTITY_CHECK_PROTECTS_UNDER_INTERFERENCE  mean(r3x retained) - mean(no-identity-check r3x retained) >= +0.05
+  PROTO_HYGIENE_PROTECTS_UNDER_INTERFERENCE    mean(r3x retained) - mean(no-proto-hygiene r3x retained) >= +0.03
   EVIDENCE_GATE_PROTECTS_RETENTION             mean(gain_kept) - mean(one-mismatch gain_kept) >= +0.05
 Descriptive: v011 paired (r3x, carrier, gain_kept, G2), no-write-gating (B, gain_kept, G2), the carrier 2x2 and its
 irrelevant-blocks control, r3 maintenance-disabled, r1 (v0.11 within-settle) and r1x untrained, counters."""
@@ -87,6 +88,7 @@ def analyze(d):
         p["no_write_gating:gain_kept"], p["no_write_gating:B"], p["no_write_gating:G2"] = gain_kept(nw["bandit"]), nw["bandit"]["B_after_B_pooled"], nw["G2"]["test_after"]
         p["one_mismatch:gain_kept"] = gain_kept(I[("v012-one-mismatch", "native", s)]["bandit"])
         p["no_hop:R6"] = r6(I[("v012-no-hop", "native", s)]["chain"])
+        p["no_proto_hygiene:r3x_retained"] = I[("v012-no-proto-hygiene", "native", s)]["r3x"]["A_restart_kept"]
         p["counters"] = c.get("v012_counters")
         per.append(p)
     n = len(per)
@@ -102,6 +104,8 @@ def analyze(d):
     t["HOP_CAUSES_R6"] = bool(t["R6"] and t["HOP_CAUSES_R6_no_hop_fail_seeds"] >= 4)
     t["IDENTITY_CHECK_PROTECTS_UNDER_INTERFERENCE_mean_diff"] = round(mean("r3x_retained") - mean("no_identity:r3x_retained"), 4)
     t["IDENTITY_CHECK_PROTECTS_UNDER_INTERFERENCE"] = t["IDENTITY_CHECK_PROTECTS_UNDER_INTERFERENCE_mean_diff"] >= 0.05
+    t["PROTO_HYGIENE_PROTECTS_UNDER_INTERFERENCE_mean_diff"] = round(mean("r3x_retained") - mean("no_proto_hygiene:r3x_retained"), 4)
+    t["PROTO_HYGIENE_PROTECTS_UNDER_INTERFERENCE"] = t["PROTO_HYGIENE_PROTECTS_UNDER_INTERFERENCE_mean_diff"] >= 0.03
     t["EVIDENCE_GATE_PROTECTS_RETENTION_mean_diff"] = round(mean("gain_kept") - mean("one_mismatch:gain_kept"), 4)
     t["EVIDENCE_GATE_PROTECTS_RETENTION"] = t["EVIDENCE_GATE_PROTECTS_RETENTION_mean_diff"] >= 0.05
     t["descriptive"] = {k: round(mean(k), 4) for k in per[0] if isinstance(per[0][k], float)}

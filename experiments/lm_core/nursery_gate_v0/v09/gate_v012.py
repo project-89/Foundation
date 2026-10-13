@@ -18,7 +18,8 @@ Arms:
 - v012-candidate (native/shuffled/frozen);
 - v011-candidate (the registered predecessor V011d, paired, native);
 - ablations of the candidate (native): no-identity-check, no-write-gating, one-mismatch (alpha = 1 and no identity check:
-  the evidence gate removed), no-hop (R6);
+  the evidence gate removed), no-hop (R6), no-proto-hygiene (the v0.9.2 prototype table: forced absorption, single
+  observations in familiarity);
 - twin-rule, kv-equal-bytes (descriptive references)."""
 from __future__ import annotations
 import os
@@ -36,7 +37,7 @@ import suites_v012 as S12  # noqa: E402
 GR = G11.GR
 G, G2, GV, ROLES = GR.G, GR.G2, GR.GV, GR.ROLES
 CAND, V011 = "v012-candidate", "v011-candidate"
-CAND_CLASS = V12.V012c
+CAND_CLASS = V12.V012d
 COUNTERS = G11.COUNTERS + ("misroute_defers",)
 
 
@@ -57,9 +58,11 @@ ABLATIONS = {
     "v012-no-write-gating": _ablate("V012NoWriteGating", engage=_engage_ungated_writes),
     "v012-one-mismatch": _ablate("V012OneMismatch", ALPHA=1.0, _confirm_change=_always),
     "v012-no-hop": _ablate("V012NoHop", hop_enabled=False),
+    "v012-no-proto-hygiene": _ablate("V012NoProtoHygiene", _proto_update=V12.V012c._proto_update,
+                                     _id_unit=V12.V012c._id_unit, _absorb=V12.V012c._absorb),
 }
 ABL_SUITES = {"v012-no-identity-check": ("bandit", "r3x"), "v012-no-write-gating": ("bandit", "G2"),
-              "v012-one-mismatch": ("bandit",), "v012-no-hop": ("chain",)}
+              "v012-one-mismatch": ("bandit",), "v012-no-hop": ("chain",), "v012-no-proto-hygiene": ("r3x",)}
 ALL_SUITES = ("bandit", "ladder", "G1", "G2", "chain", "r1", "r1x", "r3i", "r3x", "leak", "carrier")
 SPLIT = (("bandit", "ladder", "chain", "r1"), ("G1", "G2", "r1x", "r3i"), ("r3x",), ("leak", "carrier"))
 ARMS = {
