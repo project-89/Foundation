@@ -42,3 +42,17 @@ AVERAGES can: in key-vs-key overlap, true duplicates sit at 0.75–0.88 and diff
 | adaptation-sensitive R1 | present the cue, RELEASE the clamp, free-run, then decode from hidden + output. The trained organism must exceed both the shuffled null and the untrained organism. |
 | R3 that can fail | the delay holds DISTRACTOR experience (novel cues, random reward, plasticity on) plus sleeps, then save / terminate / fresh process. A must retain ≥ 90%. |
 | per-cue R4 | no A cue loses ≥ 0.25 of its post-A accuracy after B (pooled). |
+
+**D64:** V012b on spent seed 61. **Cue 3 survives B training (1.00).** At t = 609 the evidence reached log(1/α), but
+the failing presentations' centroid (B cues 25/26) did not match cue 3's own centroid. The reopen was blocked.
+
+**v0.12 Gate suites** (`v09/suites_v012.py`); smoke on dev 101 at `per_cue` 8:
+
+| suite | result |
+|---|---|
+| **leak** (corrupted answer table to the learner; rewards and scoring true) | A 0.875 = 0.875: no answer channel is used |
+| **carrier** | A after B 0.556 (small budget); A's blocks ablated 0.521; blocks + dense organ ablated **0.229 = chance** (the full ablation fails as required) |
+| **r1x** (clamp released, free-run, decode) | trained **0.847** vs untrained **0.576** (+0.27); null p95 0.22. The untrained body is above chance, so the criterion must be the gain over untrained. |
+| **r3x** (48 distractor episodes: novel random patterns, random 25% reward, plasticity on; + 3 sleeps; then fresh-process restart) | A 0.875 → **0.694 (71% retained). It CAN fail, and does at small budget.** The organism partly learns noise and consolidates it. |
+
+→ **D66:** these four suites at full budget on dev 101–104 (queued after D65).

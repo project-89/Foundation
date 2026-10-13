@@ -8,6 +8,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gate_v092 as GR  # noqa: E402
 import learners_v011_dev  # noqa: E402,F401  (unpickling needs the learner classes importable)
+try:
+    import learners_v012_dev  # noqa: E402,F401
+except ImportError:
+    pass
 from world1 import make_bandit_world  # noqa: E402
 import organism_w1 as ow  # noqa: E402
 blob = pickle.load(open(sys.argv[1], "rb")); seed = int(sys.argv[2])
