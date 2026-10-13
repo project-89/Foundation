@@ -19,8 +19,14 @@ G = GR.G
 MODULES = {"V010z4": "learners_v010_dev"}
 
 
+def _mod_for(name):
+    if name in MODULES:
+        return MODULES[name]
+    return "learners_v012_dev" if name.startswith("V012") else "learners_v011_dev"
+
+
 def cls_of(name):
-    mod = MODULES.get(name, "learners_v011_dev")
+    mod = _mod_for(name)
     return getattr(__import__(mod), name)
 
 
