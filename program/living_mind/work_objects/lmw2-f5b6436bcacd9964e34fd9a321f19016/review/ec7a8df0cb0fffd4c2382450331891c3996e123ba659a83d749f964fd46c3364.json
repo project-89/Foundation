@@ -1,0 +1,133 @@
+{
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY_REPRODUCIBILITY",
+      "description": "No code/config diff registration->run; artifact sha256 match the candidate inventory; analysis.json reproduced byte-identical; seeds 61-65 never used before; candidate r1+r3 (seed 61) and the ORIGINAL gate_w1.suite_bandit at per_cue 96 reproduce registered values bit-exactly (pinned runtime).",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VERDICT_ARITHMETIC",
+      "description": "Own script (no analyze_* import) reproduces every rung and token, PRIMARY included. Near-threshold: R4 s61 616 vs 608 of 720 trials needed; EGPR +0.0537 vs 0.05; chain s63 0.781 (>=0.5, +0.6 over controls). No arithmetic error found.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "PREREG_FIDELITY",
+      "description": "analyze_v011 implements the PREREG pooling, all-seed rules, thresholds, controls and arms. Replicated suite_bandit draw-0 keys equal the original gate_w1 suite (11 keys incl. revision). Only gap: R1/R3 are single-draw, not pooled.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "R3_GENUINENESS",
+      "description": "Restart is real: separate -I process, only a temp pickle (organism checkpoint bytes + pickled learner) plus the seed; learners read only world.action_codes. Probe: trained organism + fresh learner keeps 0.94 of gain; fresh organism + trained learner is at chance, so memory is in oscillator state.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CANDIDATE_IMPLEMENTATION_AND_GATING",
+      "description": "C_tau 6.130, k>=2 floor, own-stimulus floor, commit-streak eps, identity-level retirement match PREREG; ablations are single-mechanism; wrapper inert (v010 arm bit-identical). But gating misses the EP write settles (learners_2s.langevin unpatched; spy 118 ungated vs 282 gated), contrary to PREREG.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "LEAKAGE_AND_ORACLES",
+      "description": "Learners touch only world.action_codes (no rule, cue ids only in a write-only log); extra evaluation draws do not perturb training (draw-0 keys bit-identical to the original W1 suite); frozen, shuffled and untrained controls sit at chance; the R3 blob holds no world.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "ROBUSTNESS_INTERPRETATION",
+      "description": "Result stands but the sentence needs narrowing: seed 61 destroys A cue 3 (1.00->0.23) yet R4 passes by 8/720 trials; EGPR passes by +0.0037 (CI spans 0); merge/elimination ablations do not help retention; R3 is a non-discriminating persistence test; G2 below v0.10; A24 fails.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "outcome": "exploited"
+    },
+    {
+      "attack_id": "GATE_CONTROL_COVERAGE",
+      "description": "GATE_SCOPED R2 answer-leak and R4 carrier-ablation controls were not run (undisclosed); maintenance-disabled does not fail (disclosed); memory-reset and pre-learning controls equal A_pre by construction; R1 is measured on an untrained organism, so it tests body transmission, not adaptation.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "outcome": "exploited"
+    }
+  ],
+  "display_id": "NURSERY_V011_GATE_FIRST_SENTENCE_R1_R4",
+  "independence": {
+    "actor_is_distinct": true,
+    "role_is_permitted": true,
+    "session_is_distinct": true,
+    "target_actor_id": "codex-retention-builder-v1-4",
+    "target_session_id": "20261013T001326Z-codex-retention-builder-v1-4-968ca15f"
+  },
+  "object_sha256": "ec7a8df0cb0fffd4c2382450331891c3996e123ba659a83d749f964fd46c3364",
+  "object_type": "review",
+  "prepublication_commit": "3bcc93da2fb18cbba13f8fb8d152ea4ee64bff05",
+  "prepublication_tree": "6e652df5f00fc540d994fcbed55e5706bc7b3808",
+  "punches": [
+    {
+      "description": "R4 passes at seed 61 (gain_kept 0.815 = 616 vs 608 of 720 trials) with A cue 3 destroyed (1.00->0.23; no-merge/no-elim keep 0.98) and a second CUSUM reopen+supersede (2/2): the v0.10 P2-2 false reopen recurs. Cite 'A keeps >=80% of pooled gain (min 0.815)', not 'without destroying old ones'.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "punch_id": "P2-1",
+      "severity": "P2"
+    },
+    {
+      "description": "EVIDENCE_GATE_PROTECTS_RETENTION passes by +0.0037 (paired diffs +.06,+.10,+.15,+.01,-.04; SE .034; CI spans 0). No-merge/no-elimination raise gain_kept (+.044/+.032) and add ~0 to B; only familiar-read is shown to matter. The Decision must not credit the gate, merge or elimination.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "punch_id": "P2-2",
+      "severity": "P2"
+    },
+    {
+      "description": "PREREG/DESIGN say gated engagement disconnects other registers in every engaged settle AND write. The wrapper patches only learners_v010_dev/learners_w1 langevin; EP write settles run learners_2s.langevin ungated (spy: 118 write calls vs 282 gated). Describe as wake/read gating; result stands.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "punch_id": "P2-3",
+      "severity": "P2"
+    },
+    {
+      "description": "R3 is a persistence round-trip, not a stress test: 2000 idle steps change nothing, maintenance-disabled and v0.10 both retain 1.0, controls equal A_pre by construction. Cite as same-machine serialized organism+learner state surviving a fresh process, never as maintained or consolidated retention.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "punch_id": "P2-4",
+      "severity": "P2"
+    },
+    {
+      "description": "Gate controls not run: R2 answer-leak corruption and R4 carrier (A blocks) ablation (undisclosed); maintenance-disabled does not fail (disclosed). R1 decodes cues from an untrained organism. The earned sentence is for the operational PRIMARY only, not the full GATE_SCOPED control set.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "punch_id": "P2-5",
+      "severity": "P2"
+    },
+    {
+      "description": "R1 and R3 use evaluation draw 0 only; the claim ceiling's 'each rung passes robustly on pooled evaluation' overstates for them.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "punch_id": "P3-1",
+      "severity": "P3"
+    },
+    {
+      "description": "Selection optimism and bounds: dev worst gain_kept 0.851/0.914 vs registered 0.815; 5/5 bounds the per-seed pass rate only at >=0.55 (95% one-sided); G2 0.858 vs v0.10 0.879; A24 fails R2 in 2/5 seeds (0.67), so 'acquires' holds for <=12 cues.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "punch_id": "P3-2",
+      "severity": "P3"
+    },
+    {
+      "description": "Review reproduction was targeted (seed 61 r1/r3, original W1 bandit suite, reduced-budget inertness); other seeds and the ablation arms were verified arithmetically from result.json, not rerun. One ~2 min spy script briefly made 3 concurrent processes.",
+      "evidence_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+      "punch_id": "P3-3",
+      "severity": "P3"
+    }
+  ],
+  "report": {
+    "bytes": 8139,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-f5b6436bcacd9964e34fd9a321f19016/V011_TOY_REVIEW.md",
+    "sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9"
+  },
+  "review_kind": "software",
+  "reviewer": {
+    "actor_id": "fresh-lm-core-software-referee",
+    "context_sha256": "23e175a2d569aecdc4b57a276c062ef2762ab496ebadc9eba58af771be8abee9",
+    "role": "software_reviewer",
+    "session_id": "20261013T055211Z-fresh-lm-core-software-referee-22d30f06"
+  },
+  "schema_version": 2,
+  "target_sha256": "54f5470fd99f07580f006d236b66a90e6e73af0fdcdd0977c1629dcc7df5d1a5",
+  "target_type": "candidate",
+  "verdict": "PASS",
+  "work_id": "lmw2-f5b6436bcacd9964e34fd9a321f19016",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "ad74ffc62b812a4f73ce7696bacf6475256c14e8b3722c35a0e0a1f931a91c4e"
+}
