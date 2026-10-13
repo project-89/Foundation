@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Registered v0.11 harness (DRAFT until frozen): the v0.10 harness (gate_v010.py; W1 world, suites, sleep hook) with
+"""Registered v0.11 harness: the v0.10 harness (gate_v010.py; W1 world, suites, sleep hook) with
 the v0.11 suites and arms. Nothing in W1, gate_v09x or gate_v010 is modified.
 
 Suites:

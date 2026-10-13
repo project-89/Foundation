@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-registered analysis of the v0.11 run (DRAFT until PREREG_V011.md is frozen).
+"""Pre-registered analysis of the v0.11 run (criteria frozen in PREREG_V011.md).
 All rung quantities are POOLED over the 1 + NX evaluation draws (gate_v011.suite_bandit). Every rung must pass on ALL
 seeds. W1's draw-0 analyze_w1 results are reported alongside for continuity (not criteria).
   R1  r1 decoding p <= 0.05 and accuracy >= chance + 0.15
@@ -11,7 +11,7 @@ seeds. W1's draw-0 analyze_w1 results are reported alongside for continuity (not
       < 0.25; restored (delay + byte-exact restore) new rule >= 0.70; the frozen control's new rule < 0.70 (pooled)
   R5_SLEEP  after two post-revision sleeps: new rule >= 0.70, old rule <= 0.30, every unchanged cue drops < 0.25
   R6  chained x -> a >= 0.50 and >= +0.15 over A-only and B-only (W1 chain suite)
-  PRIMARY = R1 AND R2 AND R3 AND R4 (the Gate's first earned sentence, robustly) -- [proposal; see PREREG]
+  PRIMARY = R1 AND R2 AND R3 AND R4 (the Gate's first earned sentence, robustly)
 Secondary: R5, R5_SLEEP, R6, ROBUST_G2 (G2 >= 0.75 all seeds), GEN_G1/G2 (analyze_w1), and the ablation tokens
 (paired means over seeds): EVIDENCE_GATE_PROTECTS_RETENTION (gain_kept - one-mismatch >= +0.05), HOP_CAUSES_R6 (no-hop
 fails R6 on >= 4/5 seeds), and the pooled-B / gain_kept differences for no-elimination, no-familiar-read, no-merge
