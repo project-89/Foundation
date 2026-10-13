@@ -1,6 +1,6 @@
 # Nursery organism v0.12: registered run (pre-registration)
 
-**Status:** DRAFT. Criteria and priors are pending dev data and Michael's choices.
+**Status:** frozen before the registered run (Michael 2026-10-13: register; R1 and R3 definitions below).
 
 - **Predecessor:** v0.11 (Work lmw2-f5b6436b; Review ec7a8df0 PASS; Decision eb79f978, narrowed grant). PRIMARY
   R1–R4 passed on 5/5 seeds, but the Gate's first sentence was NOT earned. The Decision named what is missing:
@@ -70,6 +70,10 @@ Every rung must pass on ALL 5 seeds.
 
 **PRIMARY = R1 ∧ R2 ∧ R3 ∧ R4** (the Gate's first sentence, with the Gate's must-fail controls).
 
+Michael's choices (2026-10-13):
+- **R1 = released clamp + learned gain.** The v0.11 within-settle R1 is descriptive: it passes untrained.
+- **R3 = interference AND idle.** Both must retain ≥ 90%.
+
 | Token | Pass condition |
 |---|---|
 | R1 | r1x trained: p ≤ 0.05 and acc ≥ chance + 0.15, AND trained − untrained ≥ 0.10 (the adaptation must vanish when plasticity is ablated) |
@@ -136,6 +140,11 @@ Every rung must pass on ALL 5 seeds.
    - The substrate ledger now counts 12 digital scaffolds (the identity test added).
 7. **Runtime.** Dev used pyenv Python 3.11. The registered run uses the pinned runtime.
 8. **Statistics.** All-seed rungs on 5 seeds bound per-seed failure rates only coarsely.
+
+9. **Smoke.**
+   - Seed 201 at `per_cue` 8, all arms, harness → analysis: EXIT 0.
+   - Pinned runtime at `per_cue` 3 (candidate, v011, no-identity-check, no-proto-hygiene; restart suites): exit 0. Every
+     arm's learner restarted in a fresh process.
 
 ## Claim ceiling
 
