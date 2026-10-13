@@ -2,20 +2,18 @@
 - leak:    R2 must-fail control "answer-leak corruption (must not help)". The learner trains and answers through a world
            object whose ANSWER TABLE is corrupted (every cue's rule shifted by one action); rewards and scoring use the
            true world. If the learner used any answer channel, its accuracy would change.
-- carrier: R4 must-fail control "relevant carrier ablated (A's blocks)". After B training, A's carriers are removed:
-           (i) the registers that were committed at the end of A (A's blocks; outputs and keys cleared, uncarved);
-           (ii) additionally the dense organ T reset to its pre-A state. A's retained gain is measured after each.
+- carrier: R4 must-fail control "relevant carrier ablated (A's blocks)": a 2x2 of A's registers x the slow store
+           (dense + rule organs reset to pre-A), plus an irrelevant-blocks (B's registers) specificity control.
 - r1x:     adaptation-sensitive R1. Present the cue (clamped) for one settle, RELEASE the clamp and free-run; decode the
            cue from the unclamped (hidden + output) units. Compared for the TRAINED organism (after A) and the same
            organism before training, against a label-shuffled permutation null.
 - r3x:     an R3 that can fail. After A: a delay of DISTRACTOR experience (novel random cue patterns, random 25% reward,
            plasticity on) plus maintenance sleeps, then SAVE / TERMINATE / FRESH-PROCESS restart, retest A."""
-import copy, os, sys
+import copy, json, os, pickle, subprocess, sys, tempfile
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gate_v092 as GR  # noqa: E402
-import suites_v011 as S11  # noqa: E402
 from world1 import make_bandit_world  # noqa: E402
 import organism_w1 as ow  # noqa: E402
 G = GR.G
@@ -60,31 +58,55 @@ def suite_leak(build, seed, per_cue):
     return out
 
 
-def suite_carrier(build, seed, per_cue):
-    world = make_bandit_world(seed)
-    org, lr = build(seed)
-    T0 = None if org.T is None else org.T.copy()
-    rng, rr = np.random.default_rng([seed, 7]), np.random.default_rng([seed, 8])
-    out = {"A_pre": G.evaluate(lr, org, world, "A", 0)[0]}
-    G.train(lr, org, world, world.cues("A"), per_cue, rng, rr, False)
-    out["A_after_A"] = G.evaluate(lr, org, world, "A", 0)[0]
-    a_blocks = [int(w) for w in np.flatnonzero(lr.carved & lr.committed)]
-    G.train(lr, org, world, world.cues("B"), per_cue, rng, rr, False)
-    out["A_after_B"] = G.evaluate(lr, org, world, "A", 0)[0]
+KA, KB = [0, 100, 101, 102, 103], [1, 200, 201, 202, 203]
+
+
+def _pooled_acc(lr, org, world, which):
+    keys = KA if which == "A" else KB
+    return float(np.mean([G.evaluate(lr, org, world, which, k)[0] for k in keys]))
+
+
+def _ablated(lr, org, blocks, dense, T0, Tr0):
     lr_i, org_i = copy.deepcopy(lr), ow.Organism.from_checkpoint(org.checkpoint_bytes())
-    for v in a_blocks:
+    regs = lr_i._regs(org_i)
+    for v in blocks:
         if hasattr(lr_i, "_free_register"):
             lr_i._free_register(org_i, v)
         lr_i.carved[v] = False; lr_i.committed[v] = False
-        regs = lr_i._regs(org_i); C = org_i.C.copy(); C[np.ix_(regs[v], np.arange(0, 32))] = 0.0; C[np.ix_(np.arange(0, 32), regs[v])] = 0.0; org_i.C = C
-    out["A_blocks_ablated"] = G.evaluate(lr_i, org_i, world, "A", 0)[0]
-    if T0 is not None:
-        org_i.T = T0.copy()
-    out["A_blocks_and_dense_ablated"] = G.evaluate(lr_i, org_i, world, "A", 0)[0]
+        C = org_i.C.copy(); C[np.ix_(regs[v], np.arange(0, 32))] = 0.0; C[np.ix_(np.arange(0, 32), regs[v])] = 0.0; org_i.C = C
+    if dense:
+        org_i.T = None if T0 is None else T0.copy()
+        lr_i.T_rule = None if Tr0 is None else Tr0.copy()
+    return lr_i, org_i
+
+
+def suite_carrier(build, seed, per_cue):
+    """Gate R4 control 'relevant carrier ablated (A's blocks)'. After A then B, A's carriers are removed in a 2x2:
+    A's registers (the blocks committed at the end of A) x the slow store (dense organ T and rule organ T_rule reset to
+    their pre-A state). Specificity control: ablate the same number of B's registers (committed after A) instead.
+    A and B are pooled over 5 evaluation draws."""
+    world = make_bandit_world(seed)
+    org, lr = build(seed)
+    T0 = None if org.T is None else org.T.copy()
+    Tr0 = getattr(lr, "T_rule", None); Tr0 = None if Tr0 is None else np.array(Tr0, copy=True)
+    rng, rr = np.random.default_rng([seed, 7]), np.random.default_rng([seed, 8])
+    out = {"A_pre": _pooled_acc(lr, org, world, "A")}
+    G.train(lr, org, world, world.cues("A"), per_cue, rng, rr, False)
+    out["A_after_A"] = _pooled_acc(lr, org, world, "A")
+    a_blocks = [int(w) for w in np.flatnonzero(lr.carved & lr.committed)]
+    G.train(lr, org, world, world.cues("B"), per_cue, rng, rr, False)
+    out["A_after_B"], out["B_after_B"] = _pooled_acc(lr, org, world, "A"), _pooled_acc(lr, org, world, "B")
+    b_blocks = [int(w) for w in np.flatnonzero(lr.carved & lr.committed) if int(w) not in a_blocks]
+    arms = {"blocks": (a_blocks, False), "slow_store": ([], True), "blocks_and_slow_store": (a_blocks, True),
+            "irrelevant_blocks": (b_blocks[:len(a_blocks)], False)}
     gain = out["A_after_A"] - out["A_pre"]
-    for k in ("A_after_B", "A_blocks_ablated", "A_blocks_and_dense_ablated"):
-        out[f"{k}_kept"] = (out[k] - out["A_pre"]) / gain if gain > 0 else None
-    out["n_A_blocks"] = len(a_blocks)
+    for k, (bl, dense) in arms.items():
+        lr_i, org_i = _ablated(lr, org, bl, dense, T0, Tr0)
+        out[f"A_{k}_ablated"] = _pooled_acc(lr_i, org_i, world, "A")
+        out[f"B_{k}_ablated"] = _pooled_acc(lr_i, org_i, world, "B")
+        out[f"A_{k}_ablated_kept"] = (out[f"A_{k}_ablated"] - out["A_pre"]) / gain if gain > 0 else None
+    out["A_after_B_kept"] = (out["A_after_B"] - out["A_pre"]) / gain if gain > 0 else None
+    out["n_A_blocks"], out["n_B_blocks"] = len(a_blocks), len(b_blocks)
     return out
 
 
@@ -126,25 +148,55 @@ def suite_r1x(build, seed, per_cue):
             "p_untrained": p0, "chance": 1.0 / len(world.cues("A")), "adaptation_gain": acc1 - acc0}
 
 
-def suite_r3x(build, seed, per_cue, n_distract=None, n_sleeps=3):
+def _restart_eval12(org, lr, seed):
+    with tempfile.NamedTemporaryFile(suffix=".pkl", delete=False) as f:
+        pickle.dump({"org": org.checkpoint_bytes(), "lr": pickle.dumps(lr, protocol=5)}, f, protocol=5)
+        path = f.name
+    try:
+        out = subprocess.run([sys.executable, "-I", "-B", os.path.join(HERE, "r3_restart_eval_v012.py"), path, str(seed)],
+                             check=True, capture_output=True, text=True)
+        return json.loads(out.stdout.strip().splitlines()[-1])
+    finally:
+        os.unlink(path)
+
+
+def suite_r3x(build, seed, per_cue, interference=True, n_distract=None, n_sleeps=3):
+    """Gate R3 with a delay that CAN erase memory. After A, the delay holds DISTRACTOR experience: novel random cue
+    patterns (masked like real cues) with random 25% reward and plasticity on, n_distract episodes (default = the A
+    training volume), then n_sleeps maintenance sleeps; then SAVE / TERMINATE / FRESH-PROCESS restart, retest A pooled.
+    interference=False gives the v0.11 idle protocol (DELAY_STEPS idle noisy steps + 1 sleep) on the same pooled scoring.
+    Controls (fresh process): maintenance disabled (the state before the sleeps), restart from the pre-learning
+    checkpoint; memory reset (a fresh organism + learner)."""
     world = make_bandit_world(seed)
     org, lr = build(seed)
+    pre = (org.checkpoint_bytes(), pickle.dumps(lr, protocol=5))
     rng, rr = np.random.default_rng([seed, 7]), np.random.default_rng([seed, 8])
-    out = {"A_pre": G.evaluate(lr, org, world, "A", 0)[0]}
+    out = {"A_pre": _pooled_acc(lr, org, world, "A")}
     G.train(lr, org, world, world.cues("A"), per_cue, rng, rr, False)
-    out["A_after_A"] = G.evaluate(lr, org, world, "A", 0)[0]
-    drng = np.random.default_rng([seed, 21])
-    n_distract = per_cue * len(world.cues("A")) if n_distract is None else n_distract
-    k = int(round(world.mask_frac * 16))
-    for _ in range(n_distract):                                                    # novel random patterns, random reward
-        cue = drng.uniform(-np.pi, np.pi, size=(1, 16)); mask = np.ones((1, 16), bool); mask[0, drng.choice(16, k, replace=False)] = False
-        lr.episode(org, -1, cue, mask, world, lambda a: bool(drng.random() < 0.25))
+    out["A_after_A"] = _pooled_acc(lr, org, world, "A")
+    if interference:
+        drng = np.random.default_rng([seed, 21])
+        n_distract = per_cue * len(world.cues("A")) if n_distract is None else n_distract
+        k = int(round(world.mask_frac * 16))
+        for _ in range(n_distract):
+            cue = drng.uniform(-np.pi, np.pi, size=(1, 16)); mask = np.ones((1, 16), bool); mask[0, drng.choice(16, k, replace=False)] = False
+            lr.episode(org, -1, cue, mask, world, lambda a: bool(drng.random() < 0.25))
+    else:
+        n_distract, n_sleeps = 0, 1
+        ow.langevin(ow.init_state(org.rng, 1, org.N), org, org.rng, G.DELAY_STEPS)
+    nomaint = (org.checkpoint_bytes(), pickle.dumps(lr, protocol=5))
     for _ in range(n_sleeps):
         lr.sleep(org, world)
-    out["A_after_distraction_in_process"] = G.evaluate(lr, org, world, "A", 0)[0]
-    r = S11._restart_eval(org, lr, seed)
-    out["A_restart"], out["restart_pid"], out["parent_pid"] = r["A"], r["pid"], os.getpid()
+    out["A_before_restart"] = _pooled_acc(lr, org, world, "A")
+    r = _restart_eval12(org, lr, seed)
+    out["A_restart"], out["A_restart_per_cue"], out["restart_pid"], out["parent_pid"] = r["A"], r["per_cue"], r["pid"], os.getpid()
+    out["A_restart_no_maintenance"] = _restart_eval12(ow.Organism.from_checkpoint(nomaint[0]), pickle.loads(nomaint[1]), seed)["A"]
+    out["A_restart_prelearning"] = _restart_eval12(ow.Organism.from_checkpoint(pre[0]), pickle.loads(pre[1]), seed)["A"]
+    org_r, lr_r = build(seed + 100000)
+    out["A_memory_reset"] = _pooled_acc(lr_r, org_r, world, "A")
     gain = out["A_after_A"] - out["A_pre"]
-    out["retained"] = (out["A_restart"] - out["A_pre"]) / gain if gain > 0 else None
-    out["n_distract"], out["n_sleeps"] = n_distract, n_sleeps
+    for k in ("A_restart", "A_restart_no_maintenance", "A_restart_prelearning", "A_memory_reset"):
+        out[f"{k}_kept"] = (out[k] - out["A_pre"]) / gain if gain > 0 else None
+    out["retained"] = out["A_restart_kept"]
+    out["n_distract"], out["n_sleeps"], out["interference"] = n_distract, n_sleeps, interference
     return out

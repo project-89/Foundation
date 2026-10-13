@@ -90,3 +90,44 @@ simply did not hit it on 112.
 Possible fixes, noted and not yet implemented:
 - recruit only when the stimulus is NOVEL to the revising memory's identity, not just below θ_new for one presentation;
 - win-stay for forming registers.
+
+## Suite rework + smoke (dev 101, `per_cue` 8, V012c, pooled 5 draws)
+
+- **r3x controls added.**
+  - Maintenance disabled: the state BEFORE the sleeps, restarted fresh.
+  - Pre-learning checkpoint, and memory reset.
+  - r3i = the v0.11 idle protocol, scored pooled.
+  - The restart evaluator `r3_restart_eval_v012.py` is new and pooled. The v0.11 `r3_restart_eval.py` was restored to
+    its code of record.
+- **r3x smoke:**
+
+  | state | A | gain kept |
+  |---|---|---|
+  | after A | 0.85 | — |
+  | after 48 distractor episodes, BEFORE sleep | 0.85 | 100% |
+  | after the 3 sleeps (fresh-process restart) | 0.744 | 83% |
+  | pre-learning / memory reset controls | 0.233 | 0% |
+
+  **The distractor experience itself did not touch A; the SLEEPS consolidated it and cost A 17% of its gain.**
+  Maintenance consolidates whatever was experienced, including incoherent random-reward noise. The Gate lists
+  "maintenance disabled" as a must-fail R3 control. Here it is the opposite: maintenance is the forgetting channel.
+  This is a substantive finding for "learn what coheres". The consolidation weights should not let incoherent
+  experience into the slow store.
+- **carrier 2×2 smoke:**
+
+  | ablation | A | A gain kept |
+  |---|---|---|
+  | none (after B) | 0.590 | 58% |
+  | A's registers | 0.531 | 48% |
+  | slow store (dense + rule organs → pre-A) | 0.364 | 21% |
+  | both | 0.253 | **3% (chance)** |
+  | irrelevant (B's) registers | 0.590 | 58% (no effect; specificity holds) |
+
+  B falls 0.465 → 0.333 when the slow store is ablated (it holds B too). A is carried REDUNDANTLY: no single carrier
+  ablation reaches chance; the full one does.
+
+**Registration drafts** (not final; criteria wait for D66/D67 and Michael's choices):
+- `gate_v012.py`:
+  - arms: candidate; v011 paired; no-identity-check; no-write-gating; one-mismatch (α = 1, no check); no-hop; twin; kv;
+  - the candidate's native suites run as 4 parallel jobs, with rows merged.
+- `analyze_v012.py`: PRIMARY = R1 (r1x, with an adaptation gain) ∧ R2 (+ leak) ∧ R3 (r3x + r3i) ∧ R4 (+ per-cue + carrier).
