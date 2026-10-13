@@ -166,3 +166,13 @@ Restoring single components from the pre-sleep state:
   - The rule organ already gives < 2-observation sites weight 0.
 
 **D70:** r3x for V012d on 101/102 (full budget). D66 (suites) was re-queued for V012d after D67.
+
+**D70 (V012d r3x, full budget):**
+
+| seed | gain kept after distraction + 3 sleeps + fresh-process restart | V012c |
+|---|---|---|
+| 101 | 98.7% | 98.5% |
+| 102 | **98.6%** | 89.8% |
+
+Maintenance-disabled 100%; pre-learning 0%. **The prototype hygiene closes the sleep-time forgetting channel.**
+→ D71: V012d bandit robustness on 21 seeds (queued after D66).
