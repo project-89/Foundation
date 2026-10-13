@@ -31,35 +31,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gate_v011 as G11  # noqa: E402
 import learners_v011_dev as V11  # noqa: E402
-import learners_v012_dev as V12  # noqa: E402
+import learners_v012_dev as V12  # noqa: E402,F401
+import ablations_v012 as AB  # noqa: E402
 import suites_v011 as S11  # noqa: E402
 import suites_v012 as S12  # noqa: E402
 GR = G11.GR
 G, G2, GV, ROLES = GR.G, GR.G2, GR.GV, GR.ROLES
 CAND, V011 = "v012-candidate", "v011-candidate"
-CAND_CLASS = V12.V012e
+CAND_CLASS = AB.CAND_CLASS
 COUNTERS = G11.COUNTERS + ("misroute_defers",)
 
 
-def _ablate(name, **attrs):
-    return type(name, (CAND_CLASS,), attrs)
-
-
-def _always(self, w):
-    return True
-
-
-def _engage_ungated_writes(self, org, regs, w):
-    return V11.V011d.engage(self, org, regs, w)                       # engaged settles gated, write settles not
-
-
 ABLATIONS = {
-    "v012-no-identity-check": _ablate("V012NoIdentityCheck", _confirm_change=_always),
-    "v012-no-write-gating": _ablate("V012NoWriteGating", engage=_engage_ungated_writes),
-    "v012-one-mismatch": _ablate("V012OneMismatch", ALPHA=1.0, _confirm_change=_always),
-    "v012-no-hop": _ablate("V012NoHop", hop_enabled=False),
-    "v012-no-proto-hygiene": _ablate("V012NoProtoHygiene", _proto_update=V12.V012c._proto_update,
-                                     _id_unit=V12.V012c._id_unit, _absorb=V12.V012c._absorb),
+    "v012-no-identity-check": AB.V012NoIdentityCheck,
+    "v012-no-write-gating": AB.V012NoWriteGating,
+    "v012-one-mismatch": AB.V012OneMismatch,
+    "v012-no-hop": AB.V012NoHop,
+    "v012-no-proto-hygiene": AB.V012NoProtoHygiene,
 }
 ABL_SUITES = {"v012-no-identity-check": ("bandit", "r3x"), "v012-no-write-gating": ("bandit", "G2"),
               "v012-one-mismatch": ("bandit",), "v012-no-hop": ("chain",), "v012-no-proto-hygiene": ("r3x",)}
