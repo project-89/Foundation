@@ -19,8 +19,14 @@ G = GR.G
 MODULES = {"V010z4": "learners_v010_dev"}
 
 
+def _mod_for(name):
+    if name in MODULES:
+        return MODULES[name]
+    return "learners_v012_dev" if name.startswith("V012") else "learners_v011_dev"
+
+
 def cls_of(name):
-    mod = MODULES.get(name, "learners_v011_dev")
+    mod = _mod_for(name)
     return getattr(__import__(mod), name)
 
 
@@ -68,7 +74,8 @@ def job(args):
                     "worst_drop": float(max(drops)), "n_drop25": int(sum(d >= 0.25 for d in drops)),
                     "restore_new": S["restA"][k][1][c_star], "sleep_new": S["sleepA"][k][1][c_star],
                     "sleep_old": S["sleepOld"][k][1][c_star], "sleep_worst_drop": float(max(sdrops)),
-                    "sleep_n_drop25": int(sum(d >= 0.25 for d in sdrops))}
+                    "sleep_n_drop25": int(sum(d >= 0.25 for d in sdrops)),
+                    "A_cue_drops_B": {int(c): S["A_after_A"][k][1][c] - S["A_after_B"][k][1][c] for c in S["A_after_A"][k][1]}}
     cnt = {k: int(getattr(lr, k, 0) or 0) for k in ("cusum_reopens", "surprise_supersedes", "other_success_grants",
                                                      "superseded", "retired", "merged", "eliminations", "protected_failures")}
     return {"cls": name, "seed": seed, "secs": round(time.time() - t0, 1), "c_star": c_star, "draws": draws, "counters": cnt}

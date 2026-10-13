@@ -672,6 +672,10 @@ class V010s(V010j):
                     self.cus[w] = 0.0                                   # a success resets the change statistic
         return a, r
 
+    def _confirm_change(self, w):
+        """Final check before a reopen/grant on accumulated evidence (default: always confirmed)."""
+        return True
+
     def _evidence_match_floor(self, w):
         """Minimum key match for a presentation to count as evidence about memory w (default: the addressing threshold)."""
         return self.theta_new
@@ -696,7 +700,7 @@ class V010s(V010j):
             return "protect"                                           # recall error / unknown / not routed: no evidence
         eps = self._run_eps(w)
         self.cus[w] = self.cus.get(w, 0.0) + np.log(1.0 / max(eps, 1e-6))
-        if self.cus[w] >= np.log(1.0 / self.ALPHA):
+        if self.cus[w] >= np.log(1.0 / self.ALPHA) and self._confirm_change(w):
             self.cus[w] = 0.0
             self.cusum_reopens = getattr(self, "cusum_reopens", 0) + 1
             return "reopen"
@@ -944,7 +948,7 @@ class V010w(V010v):
         else:                                                           # remembered action failed: CUSUM evidence
             eps = self._run_eps(w)
             self.cus[w] = self.cus.get(w, 0.0) + np.log(1.0 / max(eps, 1e-6))
-            if self.cus[w] >= np.log(1.0 / self.ALPHA):
+            if self.cus[w] >= np.log(1.0 / self.ALPHA) and self._confirm_change(w):
                 self.cus[w] = 0.0; self.cusum_reopens = getattr(self, "cusum_reopens", 0) + 1
                 self.archive = [e for e in self.archive if not (e["reg"] == w and e["action"] == t)]
                 self.committed[w] = False; self.streak[w] = 0; self.revising[w] = {a}
@@ -1241,7 +1245,7 @@ class V010z4(V010z3):
             if not hasattr(self, "eps_run"):
                 self.eps_run = {}
             self.eps_run[w] = eps
-            if self.cus[w] >= np.log(1.0 / self.ALPHA):
+            if self.cus[w] >= np.log(1.0 / self.ALPHA) and self._confirm_change(w):
                 self.cus[w] = 0.0
                 n_s = getattr(self, "surprise_supersedes", 0)
                 self._surprise_grant(org, w, a, cue, mask, world, t)
