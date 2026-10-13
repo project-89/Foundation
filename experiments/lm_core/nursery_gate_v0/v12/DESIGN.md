@@ -226,3 +226,24 @@ failing presentations are out-of-sample.
 - D66e: the Gate suites for V012e.
 
 All are queued after D66 (V012d suites).
+
+## D66: the v0.12 Gate suites at FULL budget (V012d, dev 101–104, pooled 5 draws)
+
+| suite | 101 | 102 | 103 | 104 |
+|---|---|---|---|---|
+| leak effect (A native − A with corrupted answer table) | 0 | 0 | 0 | 0 |
+| carrier: A kept after B | 0.987 | 1.000 | 0.993 | 0.996 |
+| — A's registers ablated | 0.774 | 0.935 | 0.785 | 0.862 |
+| — slow store ablated | 0.973 | 0.921 | 0.948 | 0.961 |
+| — **both** | **0.007** | **0.077** | **0.009** | **−0.026** |
+| — irrelevant (B's) registers | 0.987 | 1.002 | 0.993 | 0.996 |
+| — B after the full A ablation | 0.961 | 0.965 | 0.953 | 0.979 |
+| r1x trained / untrained (p) | 0.951 / 0.576 (0.005) | 0.840 / 0.521 | 0.889 / 0.444 | 0.646 / 0.458 |
+| r3x retained (fresh process) | 0.971 | 0.989 | 0.987 | 0.993 |
+| — maintenance disabled / pre-learning / reset | 1.0 / 0 / 0 | 1.0 / 0 / 0 | 1.0 / 0 / 0 | 1.0 / 0 / 0 |
+
+- A is stored REDUNDANTLY: in its registers AND in the slow store; either alone holds most of it.
+- The full ablation returns A to chance while B is spared, so the carrier identification is specific.
+- r1x: the adaptation gain is +0.19…+0.44; seed 104 is the weakest (trained 0.646).
+- Maintenance is not needed for retention (structural memory), as in v0.11: the maintenance-disabled control stays
+  descriptive.
