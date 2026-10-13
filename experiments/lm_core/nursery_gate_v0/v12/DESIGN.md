@@ -271,3 +271,7 @@ Prototype hygiene leaves generalization and chaining intact.
 - The first smoke caught a real bug: ablation classes built with `type()` in `__main__` cannot be pickled for the
   fresh-process restart. They now live in `ablations_v012.py`.
 - Estimated registered wall: ≈ 8–9 h.
+
+**D66e (V012e Gate suites, dev 101–104): identical to V012d's D66 table** (leak 0; full carrier ablation −0.03…0.08
+with B spared; r1x gain +0.19…+0.44; r3x 0.971–0.993). No reopen event touches these suites on these seeds, so the
+leave-one-out change is inert here. **Dev phase complete; the candidate is V012e.**
