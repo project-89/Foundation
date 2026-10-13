@@ -159,3 +159,80 @@ class V012c(V012b):
             elif cus1 > cus0:
                 self.run_list.setdefault(w, []).append((self.clock, u)); self.run_list[w] = self.run_list[w][-8:]
         return a, r
+
+
+import learners_v091 as _L91  # noqa: E402
+
+
+class V012d(V012c):
+    """D69 (full budget, dev 101/102): after distractor experience (novel random patterns, random 25% reward), A was
+    intact before sleep and lost up to 10% of its gain after the sleeps. Restoring ONLY the prototype/familiarity
+    state restored A to 100%; the dense organ's sleep was rejected by its own cold commit. Two defects in the prototype
+    table (v0.9.2):
+    (i)  FORCED ABSORPTION: once the table is full (N_PROTO_MAX), a rewarded observation that matches no same-action
+         prototype at THETA_STAR is still added to the best same-action prototype, at any match (an A prototype too).
+    (ii) SINGLE OBSERVATIONS SET FAMILIARITY: every prototype, including one-observation ones, enters P_unit, and
+         theta_fam uses the MAX overlap over all different-action pairs. That maximum grows with the number of
+         (random) prototypes, so A's cues stop being familiar and lose their register read.
+    Fix (the K_MIN rule already used by the evidence gate: no single observation counts):
+    (i)  an observation joins a prototype only at match >= THETA_STAR; when the table is full it replaces the oldest
+         UNCONFIRMED (one-member) prototype, or is dropped if every prototype is confirmed;
+    (ii) only CONFIRMED prototypes (>= K_MIN members) enter familiarity: unconfirmed rows of P_unit are zero and they
+         are excluded from theta_fam's statistics. (The rule organ already gives sites with < 2 observations weight 0.)"""
+
+    def _coarse_update(self, cue, mask, a):
+        u = _L91.unit_obs(cue, mask); best, bi = -1.0, -1
+        for i, (p, pa) in enumerate(zip(self.P_sum, self.P_act)):
+            if pa == a:
+                s = abs(np.vdot(p / max(np.linalg.norm(p), 1e-12), u))
+                if s > best:
+                    best, bi = s, i
+        ph = np.where(mask, np.exp(1j * cue), 0.0)
+        if best >= _L91.THETA_STAR:
+            self.P_sum[bi] = self.P_sum[bi] + u; self.P_mem[bi].append(u)
+            self.P_ph[bi] = self.P_ph[bi] + ph; self.P_cnt[bi] = self.P_cnt[bi] + mask.astype(int)
+            return
+        if len(self.P_sum) >= _L91.N_PROTO_MAX:
+            single = [i for i, m in enumerate(self.P_mem) if len(m) < self.K_MIN]
+            if not single:
+                self.proto_dropped = getattr(self, "proto_dropped", 0) + 1
+                return
+            i = single[0]                                                  # oldest unconfirmed hypothesis
+            for L in (self.P_sum, self.P_act, self.P_mem, self.P_ph, self.P_cnt):
+                del L[i]
+            self.proto_replaced = getattr(self, "proto_replaced", 0) + 1
+        self.P_sum.append(u.copy()); self.P_act.append(a); self.P_mem.append([u])
+        self.P_ph.append(ph.copy()); self.P_cnt.append(mask.astype(int).copy())
+
+    def _proto_update(self, cue, mask, a):
+        self._coarse_update(cue, mask, a)                                # coarse (theta*) table, with (i)
+        self._id_update(cue, mask, a)                                    # fine identity table (V010h), unchanged
+
+    def _id_unit(self):
+        """V010h's identity table read with (ii): only confirmed identities enter the read and its threshold."""
+        if not getattr(self, "I_sum", None):
+            return None, np.inf
+        P_ = [p / max(np.linalg.norm(p), 1e-12) for p in self.I_sum]
+        keep = np.array([len(m) >= self.K_MIN for m in self.I_mem])
+        U = np.stack(P_); U[~keep] = 0.0
+        idx = [int(i) for i in np.flatnonzero(keep)]
+        if len(idx) < 2:
+            return U, np.inf
+        selfm = np.median([abs(np.vdot(P_[b], u)) for b in idx for u in self.I_mem[b][-64:]])
+        X = [abs(np.vdot(P_[a], P_[b])) for i, a in enumerate(idx) for b in idx[i + 1:] if self.I_act[a] != self.I_act[b]]
+        return U, (0.5 * (selfm + max(X)) if X else np.inf)
+
+    def _absorb(self):
+        P_ = [p / max(np.linalg.norm(p), 1e-12) for p in self.P_sum]
+        self.P_unit = None; self.theta_fam = np.inf
+        if not P_:
+            return
+        keep = np.array([len(m) >= self.K_MIN for m in self.P_mem])
+        U = np.stack(P_); U[~keep] = 0.0
+        self.P_unit = U
+        idx = [int(i) for i in np.flatnonzero(keep)]
+        if len(idx) >= 2:
+            selfm = np.median([abs(np.vdot(P_[b], u)) for b in idx for u in self.P_mem[b][-64:]])
+            X = [abs(np.vdot(P_[a], P_[b])) for i, a in enumerate(idx) for b in idx[i + 1:] if self.P_act[a] != self.P_act[b]]
+            if X:
+                self.theta_fam = 0.5 * (selfm + max(X))

@@ -131,3 +131,38 @@ Possible fixes, noted and not yet implemented:
   - arms: candidate; v011 paired; no-identity-check; no-write-gating; one-mismatch (α = 1, no check); no-hop; twin; kv;
   - the candidate's native suites run as 4 parallel jobs, with rows merged.
 - `analyze_v012.py`: PRIMARY = R1 (r1x, with an adaptation gain) ∧ R2 (+ leak) ∧ R3 (r3x + r3i) ∧ R4 (+ per-cue + carrier).
+
+## D69: the sleep-time forgetting channel (full budget, V012c, dev 101/102)
+
+576 distractor episodes, then 3 sleeps:
+
+| | 101 | 102 |
+|---|---|---|
+| A gain kept after distraction, before sleep | 100% | 100% |
+| after the sleeps | 98.5% | **89.8% (below the R3 bar)** |
+
+Restoring single components from the pre-sleep state:
+
+| restored | 102 |
+|---|---|
+| dense T | 89.8% |
+| T_rule | 81.3% |
+| registers' couplings C | 89.8% |
+| **prototype/familiarity table** | **100%** |
+
+- The dense organ's EP sleep was REJECTED by its own cold commit at every sleep, so it is not the channel.
+- **Two defects in the v0.9.2 prototype table:**
+  1. **Forced absorption.** Past N_PROTO_MAX = 32, a rewarded observation that matches nothing at θ* is still added
+     to the best same-action prototype at ANY match, including A's prototypes.
+  2. **Single observations set familiarity.** θ_fam = ½(median self-match + MAX different-action pair overlap). The
+     max over a growing set of random one-observation prototypes rises (multiple comparisons), so A's cues stop being
+     familiar and lose the register read.
+
+  V010h's fine identity table has the same max-over-pairs threshold.
+- **→ V012d (the K_MIN rule, "no single observation counts", applied to familiarity):**
+  - observations join only at ≥ θ*; when the table is full they replace the oldest unconfirmed (one-member)
+    prototype, or are dropped;
+  - only confirmed prototypes (≥ 2 members) enter P_unit, θ_fam and the identity read/threshold.
+  - The rule organ already gives < 2-observation sites weight 0.
+
+**D70:** r3x for V012d on 101/102 (full budget). D66 (suites) was re-queued for V012d after D67.
