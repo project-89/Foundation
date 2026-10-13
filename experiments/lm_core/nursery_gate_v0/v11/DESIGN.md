@@ -200,3 +200,36 @@ token. One bug was caught and fixed: the post-revision sleep was applied to digi
 | memory-reset control | 0.17–0.26 (= A_pre: fails as required) |
 | maintenance-disabled | **0.95–1.0, does NOT fail.** Memory is structural (couplings), not maintained. |
 | **R1** (cue decoded from unclamped units) | 0.95–0.99 (p = 0.005 at 200 permutations) |
+
+## Registered v0.11 (Work lmw2-f5b6436b, seeds 61–65): PRIMARY PASSED; every secondary token passed; Review ec7a8df0 PASS with 5 P2
+
+**Result** (pooled 5-draw):
+
+| token | result |
+|---|---|
+| R1 | 5/5 (0.96–0.99) |
+| R2 | 5/5 |
+| R3 | 5/5 (retained 1.0; controls 0) |
+| R4 | 5/5 (A kept 0.815–0.998) |
+| R5 robust | 5/5 (worst drop ≤ 0.025 vs v0.10 paired ≤ 0.233) |
+| R5_SLEEP | 5/5 |
+| R6 | 5/5 |
+| HOP_CAUSES_R6 | 5/5 |
+| ROBUST_G2 | min 0.847 |
+| gate-retention token | +0.054 |
+
+Ablations: the familiar read carries B (+0.151) and retention (+0.152); elimination and merge slightly HURT retention
+(−0.032, −0.044).
+
+**Review findings, for the next leg:**
+
+1. **The false reopen recurs** (P2-1). Seed 61: A cue 3 1.00 → 0.23 after 2 CUSUM reopens. Without merging or
+   elimination, and in v0.10, cue 3 survives. Diagnose post hoc on spent seed 61 (an interaction between merge and
+   elimination and the gate).
+2. **Gating does not cover the EP WRITE settles** (P2-3): writes go through `learners_2s.langevin`, which is unpatched.
+   It is wake/read gating only. Patch the write path and measure.
+3. **Must-fail controls never run** (P2-5): R2 answer-leak corruption; R4 carrier ablation (A's blocks). Implement.
+4. **R1** decodes from an untrained body, which tests transmission, not adaptation. **R3** cannot fail by decay; it is
+   a persistence round-trip. Consider harder R3 perturbations.
+5. **Selection optimism:** dev worst gain_kept 0.851/0.914 vs registered 0.815. G2 0.858 vs v0.10 0.879. A24 fails R2
+   on 2/5.
