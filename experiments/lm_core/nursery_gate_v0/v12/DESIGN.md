@@ -247,3 +247,15 @@ All are queued after D66 (V012d suites).
 - r1x: the adaptation gain is +0.19…+0.44; seed 104 is the weakest (trained 0.646).
 - Maintenance is not needed for retention (structural memory), as in v0.11: the maintenance-disabled control stays
   descriptive.
+
+## D71: V012e (candidate), 21 seeds (spent 61–65 + dev 101–116), pooled 5 draws, worst over draws
+
+| | V012a | V012c | **V012e** |
+|---|---|---|---|
+| R4 (gain kept ≥ 0.8, B ≥ 0.7) | 20/21 | 21/21 | **21/21** (min 0.823, seed 65) |
+| per-cue R4 (pooled worst A-cue drop < 0.25) | not measured | 21/21 | **21/21** (max 0.167, seed 65) |
+| R5 per-cue | 20/21 | 18/21 | **20/21** (112 only: D68 split revision) |
+| post-sleep per-cue | 20/21 | 18/21 | **20/21** |
+
+Seed 61 under V012e: 2 reopens (the misroute one and the genuine one). Cue 3's drop is 0.033: it is re-established by
+its own presentations.
