@@ -236,3 +236,34 @@ class V012d(V012c):
             X = [abs(np.vdot(P_[a], P_[b])) for i, a in enumerate(idx) for b in idx[i + 1:] if self.P_act[a] != self.P_act[b]]
             if X:
                 self.theta_fam = 0.5 * (selfm + max(X))
+
+
+class V012e(V012d):
+    """D72 (dev 107, 113): V012c/d blocked GENUINE revisions. The failing window held only the revised cue's own
+    presentations, yet their mean match to the own centroid (0.67-0.70) sat ~0.01-0.03 under the floor at every check.
+    Cause: IN-SAMPLE bias. Each own presentation is part of the centroid it is scored against (+~1/n: for n = 32 and
+    typical overlaps ~0.025), while failing presentations are out-of-sample. Fix: the own statistics (mean, sd) are
+    LEAVE-ONE-OUT matches (each own presentation against the centroid of the others), the unbiased comparison."""
+
+    def _confirm_change(self, w):
+        own = getattr(self, "own_list", {}).get(w, [])
+        if len(own) < 3:
+            return True
+        O = np.stack(own); tot = O.sum(axis=0)
+        loo = []
+        for u in O:
+            c = tot - u
+            loo.append(abs(np.vdot(c / max(np.linalg.norm(c), 1e-12), u)))
+        loo = np.array(loo)
+        c = tot / max(np.linalg.norm(tot), 1e-12)
+        mu, sd = float(loo.mean()), float(loo.std(ddof=1))
+        tau = self._tau(w)
+        fails = [u for (tt, u) in getattr(self, "run_list", {}).get(w, []) if not np.isfinite(tau) or self.clock - tt <= tau] + [self._cur_u]
+        k = len(fails)
+        m_f = float(np.mean([abs(np.vdot(c, u)) for u in fails]))
+        floor = mu - self._z() * sd / np.sqrt(k)
+        self.id_checks = getattr(self, "id_checks", []) + [(int(w), round(m_f, 3), round(floor, 3), k, len(own))]
+        if m_f >= floor:
+            return True
+        self.misroute_defers = getattr(self, "misroute_defers", 0) + 1
+        return False

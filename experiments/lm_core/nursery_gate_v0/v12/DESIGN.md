@@ -189,3 +189,40 @@ V012a lost only 112 on R5. **The identity test protects A but costs genuine revi
 
 Hypothesis: deferral keeps earlier misroute failures (B cues) inside the failing window, so the real rule change
 arrives with a mixed failing set that fails the test. **→ D72 traces 113 and 107.**
+
+## D72–D74: blocked revisions and the identity test's statistical limit
+
+**D72 (V012c trace, 107 and 113).** The hypothesis that contamination by earlier misroutes blocked the reopen was
+WRONG. The failing window held ONLY the revised cue's presentations (k = 3..9), and their mean match to the own centroid
+(0.667–0.704) sat 0.004–0.022 under the floor at every check. The cause is in-sample bias: each own presentation is part
+of the centroid it is scored against. For n = 32 and typical overlaps this inflates the own mean by ≈ 0.025; the
+failing presentations are out-of-sample.
+
+**→ V012e (= V012d + LEAVE-ONE-OUT own statistics), the unbiased test.**
+
+**D73 (V012e).** Both revisions now go through at the first check (k = 3: failing 0.667–0.670 vs floor 0.647):
+
+| seed | new rule |
+|---|---|
+| 113 | 1.00 |
+| 107 | 0.958 |
+
+**D74 (V012e, seed 61).**
+- The misroute group (B cues 25/26) now PASSES the test, and the memory reopens (t = 609).
+- Cue 3 still ends at 0.958 after B, because its own later presentations re-established the memory. The protection
+  came from recovery, not from the check.
+
+**The limit is statistical, not an implementation defect.**
+- Cue 26 overlaps cue 3 at ≈ 0.60 against cue 3's own LOO ≈ 0.67 (σ ≈ 0.07).
+- Separating them at α = 0.01 needs z·σ/√k ≤ (0.67 − 0.60)/2, i.e. k ≈ 20 failing presentations; the reopen fires
+  at k = 2–3.
+- An unbiased identity test cannot both admit genuine revisions within W1's 10-episode budget and refuse genuinely
+  similar new stimuli. V012c/d "won" seed 61 only through the in-sample bias that also blocked 3/21 genuine
+  revisions.
+
+**Candidate → V012e** (unbiased). Per-cue R4 is measured honestly on 21 seeds:
+- D71: V012e robust;
+- D75: G2 + chain on 101–108 (prototype hygiene touches familiarity);
+- D66e: the Gate suites for V012e.
+
+All are queued after D66 (V012d suites).

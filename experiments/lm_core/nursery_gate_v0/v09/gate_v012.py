@@ -37,7 +37,7 @@ import suites_v012 as S12  # noqa: E402
 GR = G11.GR
 G, G2, GV, ROLES = GR.G, GR.G2, GR.GV, GR.ROLES
 CAND, V011 = "v012-candidate", "v011-candidate"
-CAND_CLASS = V12.V012d
+CAND_CLASS = V12.V012e
 COUNTERS = G11.COUNTERS + ("misroute_defers",)
 
 
