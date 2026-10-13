@@ -275,3 +275,41 @@ Prototype hygiene leaves generalization and chaining intact.
 **D66e (V012e Gate suites, dev 101–104): identical to V012d's D66 table** (leak 0; full carrier ablation −0.03…0.08
 with B spared; r1x gain +0.19…+0.44; r3x 0.971–0.993). No reopen event touches these suites on these seeds, so the
 leave-one-out change is inert here. **Dev phase complete; the candidate is V012e.**
+
+---
+
+## Post-registration: the v0.12 registered run and Review (Work lmw2-e8c7e94a; Review 4ef1dcb5 PASS)
+
+**PRIMARY FAILED, on R3 only.** Seed 73's interference retention is 0.836 (630/720, 35 trials short); its idle retention
+is 1.0.
+
+| | result |
+|---|---|
+| R1, R2, R4 | 5/5 |
+| R5, R5_SLEEP, R6, ROBUST_G2, GEN, HOP | pass |
+| EVIDENCE_GATE token | +0.171 (robust, all 5 seeds positive) |
+| IDENTITY token | +0.088 (only via seed 73) |
+| PROTO token | +0.020, FAIL (only because of seed 73) |
+| v011 paired, seed 73 | 0.321 |
+
+**Corrections to this record (Review P2-2):**
+- **D69 was incomplete.** On dev 101/102 the dense-organ sleep was rejected by its cold commit, but the commit
+  validates against the ARCHIVE. The 128-entry FIFO archive is flushed by the distractor phase (about 144 rewarded
+  distractor entries). On seed 73 the dense sleep is ACCEPTED against that noise archive and moves T.
+  - The Review's restores (seed 73): dense T → 0.975; prototype/familiarity state → 0.972; T_rule and C → no effect.
+  - BOTH channels operate. θ_fam still rises at the first sleep (0.568 → 0.64–0.68), even with confirmed-only
+    prototypes, since distractor prototypes can reach 2 members.
+- **D70 overclaimed.** "Prototype hygiene closes the sleep-time forgetting channel" held on 101/102 only. On seed 73's
+  trained state, 2 of 6 distractor draws fail (0.836, 0.783).
+
+**Other Review findings for the next leg:**
+- **P2-1. R1 (released-clamp decode) is NOT outcome-contingent.** Shuffled-reward organisms decode the released cue at
+  0.90–0.96: plasticity on the body creates cue echo whatever the reward. Seed 75's gain is not robust (mean 0.082 over
+  5 draws). The "trained − untrained" design was wrong. The comparator must be the shuffled-outcome organism, or R1
+  must be redefined.
+- **P2-4.** The leak control is structural (no learner reads `.rule`). It is a code-level guarantee, not an empirical
+  must-fail.
+- **P2-5.** A is carried redundantly (registers and slow store). Only the union ablation removes it.
+- **The identity check is NOT inert under interference.** Without it, A memories get reopened and superseded by
+  distractor failures (4/5 seeds; seed 73 cues 4 and 5 fall to 0.125 and 0.308). My "expected null" prior (0.20) was
+  wrong. D74 (the similar-stimulus limit) still stands; it is a different case.
