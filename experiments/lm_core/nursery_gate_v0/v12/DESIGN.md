@@ -176,3 +176,16 @@ Restoring single components from the pre-sleep state:
 
 Maintenance-disabled 100%; pre-learning 0%. **The prototype hygiene closes the sleep-time forgetting channel.**
 → D71: V012d bandit robustness on 21 seeds (queued after D66).
+
+## D67: V012c (one-sided deferring identity test), 21 seeds
+
+| criterion | result | notes |
+|---|---|---|
+| R4 | **21/21** | — |
+| per-cue R4 (pooled worst A-cue drop after B) | **21/21 < 0.25** | max 0.167 on seed 65; seed 61 0.025, so cue 3 is protected |
+| R5 per-cue | 18/21 | genuine revisions BLOCKED on 107, 112, 113 (new = 0; 112 and 113 never reopen) |
+
+V012a lost only 112 on R5. **The identity test protects A but costs genuine revisions.**
+
+Hypothesis: deferral keeps earlier misroute failures (B cues) inside the failing window, so the real rule change
+arrives with a mixed failing set that fails the test. **→ D72 traces 113 and 107.**
