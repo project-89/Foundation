@@ -56,3 +56,37 @@ the failing presentations' centroid (B cues 25/26) did not match cue 3's own cen
 | **r3x** (48 distractor episodes: novel random patterns, random 25% reward, plasticity on; + 3 sleeps; then fresh-process restart) | A 0.875 → **0.694 (71% retained). It CAN fail, and does at small budget.** The organism partly learns noise and consolidates it. |
 
 → **D66:** these four suites at full budget on dev 101–104 (queued after D65).
+
+## D65: V012a vs V012b, 21 seeds (spent 61–65 + dev 101–116), pooled 5 draws
+
+| | R4 (gain kept ≥ 0.8, B ≥ 0.7, all draws) | R5 per-cue | post-sleep per-cue | failures |
+|---|---|---|---|---|
+| V012a (write gating) | 20/21 | 20/21 | 20/21 | 110 gain kept 0.718; 112 revision new = 0 |
+| V012b (+ fixed-boundary centroid check) | 21/21 | 17/21 | 17/21 | 61, 104 genuine revision BLOCKED (new = 0); 111 worst drop 0.292; 112 as V012a |
+
+- **V012b's fixed boundary blocks genuine revisions.** With k = 2–3 failing presentations the centroid overlap is too
+  noisy to sit above a boundary set for averages, and V012b clears the run after a block, so evidence never accumulates.
+- → **V012c:**
+  - a one-sided test at the gate's own α: the failing presentations' mean match to the own centroid must not fall
+    below the own presentations' mean by more than z_α·σ_own/√k;
+  - a failed check DEFERS the reopen (evidence keeps accumulating) instead of clearing it;
+  - failing presentations older than τ_w leave the window.
+
+## D68: seed 112's failed revision under V012a (trace)
+
+The revision budget is 10 presentations. Episodes 1–3 failed and reopened register 4; episode 4 explored a = 0 and failed.
+
+- **Episode 5 was a noisy presentation.** It matched EVERY carved register at ≤ 0.454, below θ_new, so it recruited a
+  fresh register 12. Register 4's key was intact: it matched episodes 4 and 10 at 0.66 and 0.64.
+- **Episodes 5–9 went to register 12.** Its key, written from the cue, now competed with register 4's. Register 12 was
+  rewarded once at the new answer (a = 1, episode 6), but as a FORMING register it does not hold a single success, so
+  it explored 0, 2, 3.
+- **Episode 10:** register 4 (revising, with 2, 0 and 3 eliminated) was one step from the answer when the budget ran out.
+
+**Mechanism:** a revising stimulus split across two registers. Neither got enough evidence in 10 episodes. This is a
+trajectory-level fragility (the presentation noise at that moment), not caused by write gating. V011d's trajectory
+simply did not hit it on 112.
+
+Possible fixes, noted and not yet implemented:
+- recruit only when the stimulus is NOVEL to the revising memory's identity, not just below θ_new for one presentation;
+- win-stay for forming registers.
