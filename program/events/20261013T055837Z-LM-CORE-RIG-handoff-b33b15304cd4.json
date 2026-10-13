@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-10-13T05:58:37.500308Z",
+  "branch": "claude/review-v011",
+  "commit": "10578b57ea7e31be4785c77e53b7179046d00c86",
+  "content_sha256": "b33b15304cd4bc4e69edc6a58f9860bb3f0341fac276dd1e63156e61db92eb4e",
+  "id": "20261013T055837Z-LM-CORE-RIG-handoff-b33b15304cd4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Integrate; next leg: per-cue R4, missing Gate controls, adaptation-sensitive R1, decay-capable R3, seed-61 false reopen, write-path gating."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20261013T055827Z-fresh-lm-core-evidence-adjudicator-ed01977d",
+    "status": "complete",
+    "summary": "Published Decision for nursery v0.11 (Candidate 54f5470f): complete, narrowed grant at rung 0. PRIMARY R1-R4 5/5 pooled passed as registered, narrowed: R1 body transmission; R3 serialized-state persistence across a fresh process; R4 min 0.815 with one A cue destroyed by a false reopen (seed 61). Gate first sentence NOT earned (missing must-fail controls, untrained-R1, R3 cannot fail by decay, seed-61 loss). Familiar read is the only ablation shown to matter; gate/merge/elimination/write-gating not credited.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-f5b6436bcacd9964e34fd9a321f19016: stage complete"
+    ]
+  },
+  "schema_version": 1
+}
