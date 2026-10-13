@@ -1,0 +1,23 @@
+{"seed": 102, "c_star": 1, "old": 1, "new": 3}
+0 acc 0.958 -> 0.333 | owner before {'reg': 3, 'share': 24, 'mem': 2, 'auth': False, 'rule': 2} | after {'reg': 3, 'share': 24, 'mem': 2, 'auth': False, 'rule': 2}   <-- LOST
+1 acc 0.708 -> 0.833 | owner before {'reg': 1, 'share': 24, 'mem': 1, 'auth': False, 'rule': 1} | after {'reg': 1, 'share': 24, 'mem': 3, 'auth': True, 'rule': 3}   (c*)
+2 acc 0.958 -> 1.0 | owner before {'reg': 6, 'share': 24, 'mem': 0, 'auth': False, 'rule': 0} | after {'reg': 6, 'share': 24, 'mem': 0, 'auth': False, 'rule': 0} 
+3 acc 1.0 -> 1.0 | owner before {'reg': 0, 'share': 24, 'mem': 2, 'auth': False, 'rule': 2} | after {'reg': 0, 'share': 24, 'mem': 2, 'auth': False, 'rule': 2} 
+4 acc 0.667 -> 0.75 | owner before {'reg': 8, 'share': 22, 'mem': 0, 'auth': False, 'rule': 0} | after {'reg': 8, 'share': 22, 'mem': 0, 'auth': False, 'rule': 0} 
+5 acc 0.833 -> 0.708 | owner before {'reg': 4, 'share': 23, 'mem': 1, 'auth': False, 'rule': 1} | after {'reg': 1, 'share': 7, 'mem': 3, 'auth': True, 'rule': 1} 
+24 acc 1.0 -> 1.0 | owner before {'reg': 2, 'share': 24, 'mem': 1, 'auth': False, 'rule': 1} | after {'reg': 2, 'share': 24, 'mem': 1, 'auth': False, 'rule': 1} 
+25 acc 0.917 -> 0.958 | owner before {'reg': 12, 'share': 24, 'mem': 1, 'auth': False, 'rule': 1} | after {'reg': 12, 'share': 24, 'mem': 1, 'auth': False, 'rule': 1} 
+26 acc 1.0 -> 1.0 | owner before {'reg': 10, 'share': 24, 'mem': 0, 'auth': False, 'rule': 0} | after {'reg': 10, 'share': 24, 'mem': 0, 'auth': False, 'rule': 0} 
+27 acc 1.0 -> 0.958 | owner before {'reg': 15, 'share': 23, 'mem': 0, 'auth': False, 'rule': 0} | after {'reg': 15, 'share': 23, 'mem': 0, 'auth': False, 'rule': 0} 
+28 acc 0.958 -> 0.958 | owner before {'reg': 5, 'share': 24, 'mem': 2, 'auth': False, 'rule': 2} | after {'reg': 5, 'share': 24, 'mem': 2, 'auth': False, 'rule': 2} 
+29 acc 1.0 -> 1.0 | owner before {'reg': 7, 'share': 24, 'mem': 3, 'auth': False, 'rule': 3} | after {'reg': 7, 'share': 24, 'mem': 3, 'auth': False, 'rule': 3} 
+{"k": 0, "w": 1, "a": 1, "r": 0, "sup": 0, "ret": 0, "merged": 0}
+{"k": 1, "w": 1, "a": 1, "r": 0, "sup": 0, "ret": 0, "merged": 0}
+{"k": 2, "w": 1, "a": 1, "r": 0, "sup": 0, "ret": 0, "merged": 0}
+{"k": 3, "w": 1, "a": 0, "r": 0, "sup": 0, "ret": 0, "merged": 0}
+{"k": 4, "w": 1, "a": 3, "r": 1, "sup": 1, "ret": 1, "merged": 0}
+{"k": 5, "w": 1, "a": 3, "r": 1, "sup": 0, "ret": 0, "merged": 0}
+{"k": 6, "w": 1, "a": 3, "r": 1, "sup": 0, "ret": 0, "merged": 0}
+{"k": 7, "w": 1, "a": 3, "r": 1, "sup": 0, "ret": 0, "merged": 0}
+{"k": 8, "w": 1, "a": 3, "r": 1, "sup": 0, "ret": 0, "merged": 0}
+{"k": 9, "w": 1, "a": 3, "r": 1, "sup": 0, "ret": 0, "merged": 0}
