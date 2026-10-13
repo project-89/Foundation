@@ -259,3 +259,9 @@ All are queued after D66 (V012d suites).
 
 Seed 61 under V012e: 2 reopens (the misroute one and the genuine one). Cue 3's drop is 0.033: it is re-established by
 its own presentations.
+
+**D75 (V012e, dev 101–108):**
+- **G2:** 0.896 / 0.819 / 0.882 / 0.854 / 0.882 / 0.910 / 0.889 / 0.875. Min 0.819, mean 0.876 (v0.11 dev min 0.812).
+- **Chain (R6):** 0.958–1.0, with A-only 0.17–0.26 and B-only 0.16–0.38, so R6 holds 8/8.
+
+Prototype hygiene leaves generalization and chaining intact.
