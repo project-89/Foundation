@@ -265,3 +265,9 @@ its own presentations.
 - **Chain (R6):** 0.958–1.0, with A-only 0.17–0.26 and B-only 0.16–0.38, so R6 holds 8/8.
 
 Prototype hygiene leaves generalization and chaining intact.
+
+**Harness smoke** (seed 201, `per_cue` 8, 4 workers):
+- `gate_v012.py` → `analyze_v012.py`, EXIT 0, wall 50 min.
+- The first smoke caught a real bug: ablation classes built with `type()` in `__main__` cannot be pickled for the
+  fresh-process restart. They now live in `ablations_v012.py`.
+- Estimated registered wall: ≈ 8–9 h.

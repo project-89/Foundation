@@ -92,7 +92,22 @@ Every rung must pass on ALL 5 seeds.
 
 ## Stated prior (written so it can be wrong)
 
-[PRIOR: filled from D71/D75/D66e before freezing]
+| Criterion | P(pass) | Dev basis |
+|---|---|---|
+| R1 | 0.85 | D66 4/4: adaptation gain +0.19…+0.44, p = 0.005; weakest seed trained 0.646 |
+| R2 | 0.95 | A ≈ 0.99 vs frozen/shuffled ≈ 0.2; leak effect exactly 0 on 4/4 |
+| R3 | 0.85 | r3x 0.971–0.993 (D66, 4/4) and 0.986–0.987 (D70); r3i 1.0 (v0.11) |
+| R4 | 0.85 | D71 21/21 (gain kept min 0.823; per-cue worst 0.167); carrier full ablation −0.03…0.08 (4/4) |
+| **PRIMARY** | **0.60** | joint |
+| R5 (robust) | 0.75 | D71 20/21 (112: split revision, D68) |
+| R5_SLEEP | 0.75 | D71 20/21 |
+| R6 | 0.90 | D75 8/8 (0.958–1.0) |
+| ROBUST_G2 | 0.80 | D75 min 0.819 over 8 |
+| GEN_G1 / GEN_G2 | 0.90 / 0.90 | as v0.11 |
+| HOP_CAUSES_R6 | 0.75 | v0.11 5/5 |
+| IDENTITY_CHECK_PROTECTS_UNDER_INTERFERENCE | 0.20 | Expected NULL. The distractor-time loss was the prototype channel (D69), not reopens. D74: the unbiased check cannot stop a similar-stimulus misroute within budget. Smoke diff 0.0. |
+| PROTO_HYGIENE_PROTECTS_UNDER_INTERFERENCE | 0.50 | D70 seed 102 +0.088, seed 101 +0.002; smoke +0.032 |
+| EVIDENCE_GATE_PROTECTS_RETENTION | 0.45 | v0.11 registered +0.054 (thin) |
 
 ## Disclosures
 

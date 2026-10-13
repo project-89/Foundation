@@ -84,6 +84,10 @@ def analyze(d):
                                                      for k in v["bandit"]["A_per_cue_after_A_pooled"]))})
         ni = I[("v012-no-identity-check", "native", s)]
         p["no_identity:r3x_retained"], p["no_identity:gain_kept"] = ni["r3x"]["A_restart_kept"], gain_kept(ni["bandit"])
+        nb = ni["bandit"]
+        p["no_identity:A_cue_worst_drop"] = float(max(nb["A_per_cue_after_A_pooled"][k] - nb["A_per_cue_after_B_pooled"][k]
+                                                      for k in nb["A_per_cue_after_A_pooled"]))
+        p["no_identity:rev_new"] = nb["revision_pooled"]["new"]
         nw = I[("v012-no-write-gating", "native", s)]
         p["no_write_gating:gain_kept"], p["no_write_gating:B"], p["no_write_gating:G2"] = gain_kept(nw["bandit"]), nw["bandit"]["B_after_B_pooled"], nw["G2"]["test_after"]
         p["one_mismatch:gain_kept"] = gain_kept(I[("v012-one-mismatch", "native", s)]["bandit"])
