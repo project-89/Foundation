@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-10-14T20:35:26.725442Z",
+  "branch": "codex/register-8963746a-1aed962a",
+  "commit": "d005a3adeb4a30d6a659b2289fd2e79c20f87c89",
+  "content_sha256": "1b00831ad3e205b99f0a5cf3b8e3cbcf5e3c89dd10b420468ec4aa9486b8fe8d",
+  "id": "20261014T203526Z-LM-CORE-RIG-handoff-1b00831ad3e2",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-b60db136b555508ed4924e9d8963746a"
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20261014T203520Z-codex-retention-sensitivity-v12-author-35e697fa",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_V013_GATE_FIRST_SENTENCE_SLEEP_REPAIR (lmw2-b60db136b555508ed4924e9d8963746a).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}
