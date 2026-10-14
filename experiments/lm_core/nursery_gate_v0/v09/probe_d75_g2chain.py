@@ -31,6 +31,7 @@ if __name__ == "__main__":
     seeds = [int(s) for s in sys.argv[2].split(",") if s]
     rows = []
     with mp.get_context("spawn").Pool(8) as pool:
-        for r in pool.imap_unordered(job, [(s, sd) for s in ("G2", "chain") for sd in seeds]):
+        suites = sys.argv[3].split(",") if len(sys.argv) > 3 else ["G2", "chain"]
+        for r in pool.imap_unordered(job, [(s, sd) for s in suites for sd in seeds]):
             rows.append(r); print(json.dumps(r), flush=True)
             json.dump(rows, open(os.path.join(HERE, "artifacts", "dev", f"probe_d75_g2chain_{CLS}.json"), "w"), indent=1)

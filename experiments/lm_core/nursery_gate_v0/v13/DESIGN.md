@@ -95,3 +95,27 @@ Next-leg inputs from the Decision:
 | post-sleep per-cue | 20/21 | 20/21 (106: worst drop exactly 0.25) |
 
 The sleep repairs do not cost normal learning, and seed 112's revision now succeeds.
+
+## D75 (V013b, dev 101–108): a generalization REGRESSION
+
+| | G2 per seed | min | mean | chain (R6) |
+|---|---|---|---|---|
+| **V013b** | 0.792 / 0.667 / 0.785 / 0.750 / 0.826 / 0.785 / 0.736 / 0.764 | 0.667 | 0.763 | 8/8 |
+| V012e | — | 0.819 | 0.876 | — |
+
+Under V013b, ROBUST_G2 would fail (102, 107).
+
+**Mechanism (hypothesis):**
+- G2 tests novel COMBINATIONS of trained factors. These overlap the training prototypes more than random cues do.
+- The fixed random-cue boundary θ_join (≈ 0.57) therefore calls them familiar, and they get a memorized register answer
+  instead of the rule organ's generalization.
+- The global θ_fam adapted to the world's structure through its max over different-action pairs, but any noise
+  prototype could inflate it.
+
+**→ V013c (= V013a + LOCAL-MARGIN familiarity).** A confirmed prototype b is familiar at
+max(θ_join(n_b), ½(S(n_b) + overlap with b's nearest confirmed different-answer neighbour)).
+- Related prototypes raise their own boundaries.
+- A random distractor moves a boundary only if it lands near that prototype.
+
+**D79:** V013c G2 on 101–108; V013c R3 over 6 distractor draws on 73 and 101–105; V013a G2 on 101–104 (reference).
+D78 (V013b suites) was stopped.

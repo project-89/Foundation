@@ -78,3 +78,39 @@ class V013b(V013a):
         if not getattr(self, "I_sum", None):
             return None, np.inf
         return _scaled_units(self.I_sum, self.I_mem, self.K_MIN)
+
+
+def _local_units(sums, mems, acts, k_min):
+    """Per-prototype LOCAL-MARGIN familiarity. A confirmed prototype b's boundary is the midpoint between its expected
+    own match S(n_b) (L1 law) and its NEAREST confirmed different-answer neighbour's overlap, floored at the random-cue
+    boundary theta_join(n_b). Structured worlds (related stimuli) raise the boundary only where related prototypes sit;
+    a random distractor prototype moves a boundary only if it lands near that prototype (a global max over all pairs
+    moves with any outlier)."""
+    P_ = [p / max(np.linalg.norm(p), 1e-12) for p in sums]
+    if not P_:
+        return None, np.inf
+    n = np.array([len(m) for m in mems]); keep = n >= k_min
+    U = np.stack(P_)
+    idx = np.flatnonzero(keep)
+    th = np.array([V.theta_join(int(k)) for k in n], float)
+    if len(idx) >= 2:
+        O = np.abs(U[idx].conj() @ U[idx].T)
+        for i, b in enumerate(idx):
+            diff = [j for j, b2 in enumerate(idx) if acts[b2] != acts[b]]
+            if diff:
+                th[b] = max(th[b], 0.5 * (V.S_law(int(n[b])) + float(O[i, diff].max())))
+    U = U / th[:, None]
+    U[~keep] = 0.0
+    return U, (1.0 if keep.any() else np.inf)
+
+
+class V013c(V013a):
+    """V013a + per-prototype LOCAL-MARGIN familiarity (D75: V013b's fixed random-cue boundary theta_join cost G2,
+    0.876 -> 0.763, by calling novel factor combinations familiar)."""
+    def _absorb(self):
+        self.P_unit, self.theta_fam = _local_units(self.P_sum, self.P_mem, self.P_act, self.K_MIN)
+
+    def _id_unit(self):
+        if not getattr(self, "I_sum", None):
+            return None, np.inf
+        return _local_units(self.I_sum, self.I_mem, self.I_act, self.K_MIN)
