@@ -119,3 +119,21 @@ max(θ_join(n_b), ½(S(n_b) + overlap with b's nearest confirmed different-answe
 
 **D79:** V013c G2 on 101–108; V013c R3 over 6 distractor draws on 73 and 101–105; V013a G2 on 101–104 (reference).
 D78 (V013b suites) was stopped.
+
+## D79/D80: local-margin (V013c) vs coherent-prototype (V013d) familiarity
+
+| class | G2 min / mean (101–108) | R3 worst / mean over 6 draws (73, 101, 102, 104, 105) | failing draws |
+|---|---|---|---|
+| V012e (v0.12) | 0.819 / 0.876 | 0.783 … 0.976 | 2/36 (D76) |
+| V013a (committed acceptance only) | 0.806 / ≈0.858 (101–104; = V013d exactly) | 0.898 … 0.994 | 1/36 (D76) |
+| V013b (+ fixed θ_join familiarity) | **0.667** / 0.763 | 0.963 … 1.000 | 0/36 |
+| V013c (+ local-margin familiarity) | 0.757 / 0.833 | 0.972 … 0.996 | 0/30 |
+| **V013d (+ coherent-prototype familiarity)** | **0.806 / 0.874** | **0.985 … 1.002** | **0/30** |
+
+**Candidate → V013d** = V013a (committed-memory sleep acceptance) + v0.9.2's data-driven global θ_fam computed over
+COHERENT prototypes only. A coherent prototype has ≥ K_MIN members whose mean leave-one-out match reaches θ_join(n).
+- In normal learning every prototype is coherent: V013d's G2 equals V013a's exactly on 101–104.
+- Under interference, chance agglomerations of random distractors do not cohere, so they cannot inflate θ_fam.
+- **"Learn what coheres", literally:** only experience that holds together as a stimulus defines what is familiar.
+
+Queued: D81 (V013d robust on 21 seeds), D82 (chain 101–108), D83 (full-budget v0.13 suites).

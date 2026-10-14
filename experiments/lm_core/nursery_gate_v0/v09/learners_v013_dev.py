@@ -114,3 +114,45 @@ class V013c(V013a):
         if not getattr(self, "I_sum", None):
             return None, np.inf
         return _local_units(self.I_sum, self.I_mem, self.I_act, self.K_MIN)
+
+
+def _coherent(sum_, mem, k_min):
+    """A prototype is COHERENT when it has >= K_MIN members and they agree at the derived same-stimulus level: the mean
+    leave-one-out member match (each member against the centroid of the others) reaches theta_join(n) (L1 law). A
+    chance agglomeration of unrelated observations (e.g. two random distractors absorbed at theta*) does not."""
+    n = len(mem)
+    if n < k_min:
+        return False
+    M = np.stack(mem[-64:]); tot = np.asarray(sum_)
+    loo = [abs(np.vdot((tot - u) / max(np.linalg.norm(tot - u), 1e-12), u)) for u in M]
+    return float(np.mean(loo)) >= V.theta_join(n)
+
+
+def _coherent_units(sums, mems, acts, k_min):
+    """v0.9.2's data-driven global theta_fam = (median member match + max different-action pair overlap) / 2, computed
+    over COHERENT prototypes only; non-coherent rows are zero (never familiar)."""
+    P_ = [p / max(np.linalg.norm(p), 1e-12) for p in sums]
+    if not P_:
+        return None, np.inf
+    keep = np.array([_coherent(s, m, k_min) for s, m in zip(sums, mems)])
+    U = np.stack(P_); U[~keep] = 0.0
+    idx = [int(i) for i in np.flatnonzero(keep)]
+    th = np.inf
+    if len(idx) >= 2:
+        selfm = np.median([abs(np.vdot(P_[b], u)) for b in idx for u in mems[b][-64:]])
+        X = [abs(np.vdot(P_[a], P_[b])) for i, a in enumerate(idx) for b in idx[i + 1:] if acts[a] != acts[b]]
+        if X:
+            th = 0.5 * (selfm + max(X))
+    return U, th
+
+
+class V013d(V013a):
+    """V013a + COHERENT-PROTOTYPE familiarity: the v0.9.2 global theta_fam (it generalizes: D75), computed only over
+    prototypes whose members cohere at the L1 same-stimulus level (noise agglomerations cannot inflate it)."""
+    def _absorb(self):
+        self.P_unit, self.theta_fam = _coherent_units(self.P_sum, self.P_mem, self.P_act, self.K_MIN)
+
+    def _id_unit(self):
+        if not getattr(self, "I_sum", None):
+            return None, np.inf
+        return _coherent_units(self.I_sum, self.I_mem, self.I_act, self.K_MIN)
