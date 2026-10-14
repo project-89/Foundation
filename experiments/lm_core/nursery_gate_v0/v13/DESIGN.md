@@ -148,3 +148,26 @@ Queued: D81 (V013d robust on 21 seeds), D82 (chain 101–108), D83 (full-budget 
 | post-sleep per-cue | 20/21 (106: worst drop exactly 0.25, as under V013b) |
 
 V013d matches V013b's normal-learning profile and keeps v0.12's G2.
+
+## D82/D83: V013d chain + the v0.13 Gate suites at FULL budget (dev 101–104)
+
+- **Chain (R6):** 0.958–1.0 on 101–108 vs single-phase ≤ 0.375 (8/8).
+
+| suite | 101 | 102 | 103 | 104 |
+|---|---|---|---|---|
+| r3x13 draws (fresh-process restart) | 0.996 / 1.000 / 1.000 | 1.002 / 1.000 / 1.000 | 1.000 / 0.996 / 1.000 | 1.000 / 1.000 / 1.000 |
+| r3x13 maintenance-disabled / pre-learning / reset | 1.0 / 0 / 0 | 1.0 / 0 / 0 | 1.0 / 0 / 0 | 1.0 / 0 / 0 |
+| carrier: A union / matched irrelevant union (kept) | 0.009 / 0.963 | 0.079 / 0.962 | −0.004 / 0.952 | −0.007 / 0.971 |
+| carrier: B after the A union ablation | 0.958 | 0.931 | 0.958 | 0.983 |
+| leak: candidate / at-answer / at-training | 0 / 0.993 / 0.663 | 0 / 0.994 / 0.665 | 0 / 0.999 / 0.832 | 0 / 0.999 / 0.832 |
+| r1y trained (p) / cut / untrained / shuffled (chance 0.167) | 0.972 (0.01) / 0.144 / 0.535 / 0.953 | 0.840 / 0.167 / 0.522 / 0.989 | 0.744 / 0.183 / 0.443 / 0.854 | 0.863 / 0.179 / 0.467 / 0.831 |
+| **similar ρ = 0.8: S learned / A worst drop** | 0.840 / **0.992** | 0.997 / **1.000** | 0.897 / **1.000** | 0.975 / **1.000** |
+
+- **R1:** the causal cut takes the decode to chance; shuffled-reward organisms decode as well as trained ones (as the
+  v0.12 Review found). R1 is within-episode adaptation with a causal channel, not learned content.
+- **SIMILAR STIMULI OVERWRITE MEMORIES** (D74 made concrete). At code-level overlap 0.8 the organism LEARNS the new
+  similar cues (0.84–0.997), but on every seed one A cue is lost entirely (supersedes 2–6 per seed).
+  - It takes "similar new stimulus, different answer" for "the old stimulus, rule changed". The identity test passes
+    because the groups really are similar at the 2–3-failure scale.
+  - **Pattern separation is the organism's open limit.** It lies outside the Gate's first sentence, and it is the
+    natural topic of the next leg (canon: the driven-lattice DG-separation probes).
