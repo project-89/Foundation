@@ -137,3 +137,14 @@ COHERENT prototypes only. A coherent prototype has ≥ K_MIN members whose mean 
 - **"Learn what coheres", literally:** only experience that holds together as a stimulus defines what is familiar.
 
 Queued: D81 (V013d robust on 21 seeds), D82 (chain 101–108), D83 (full-budget v0.13 suites).
+
+## D81: V013d, 21 seeds (spent 61–65 + dev 101–116), pooled 5 draws, worst over draws
+
+| | result |
+|---|---|
+| R4 | **21/21** (min gain kept 0.877, seed 65) |
+| per-cue R4 | **21/21** (max pooled A-cue drop 0.142) |
+| R5 per-cue | **21/21** |
+| post-sleep per-cue | 20/21 (106: worst drop exactly 0.25, as under V013b) |
+
+V013d matches V013b's normal-learning profile and keeps v0.12's G2.
