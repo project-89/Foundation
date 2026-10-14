@@ -54,3 +54,16 @@ Next-leg inputs from the Decision:
 **Running:**
 - D76: R3 over 6 distractor draws, V012e / V013a / V013b on spent 73 (disclosed) + dev 101–105.
 - Suite smokes at `per_cue` 8.
+
+## Suite smokes (V013b, dev 101, `per_cue` 8: indicative only)
+
+| suite | result |
+|---|---|
+| leak13 | candidate effect 0; **leak-at-answer 0.993, leak-at-training 0.663: the control CAN fail** (Review P2-4 addressed) |
+| r1y | trained 0.969; untrained 0.535; shuffled-reward 0.893; **sensory→body cut 0.189 ≈ chance 0.167 (p 0.60): the causal control kills it** |
+| carrier13 | A union → 0.032 kept; matched irrelevant union → 0.352 (= slow-store-only 0.348); specificity holds |
+| r3x13 | 1 draw, mean 0.88 (small budget) |
+| similar ρ = 0.8 (code overlaps 0.73–0.91) | A worst drop 0.10, but the similar cues reach only 0.343: no reopens or supersedes |
+
+- **r1y:** trained beats shuffled-reward by only 0.08 at small budget, and the Review saw the reverse at full budget. "Learned" is not what R1 measures. **Proposal:** R1 = within-episode cue information above the shuffled-cue null, pooled, AND it vanishes when the channel is cut (the Gate's causal-attribution clause). The trained / shuffled / untrained comparison is descriptive.
+- **similar:** the organism protects A but does not separate near-copies. Pattern separation is the real limit, not false reopens.
