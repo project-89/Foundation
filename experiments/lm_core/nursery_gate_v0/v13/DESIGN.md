@@ -84,3 +84,14 @@ Next-leg inputs from the Decision:
 **Both repairs are needed.** Committed-memory acceptance alone (V013a) is not uniformly better than V012e (101, 102). With per-prototype familiarity added (V013b), every draw on every seed is ≥ 0.963.
 
 **Candidate → V013b.** Queued: D77 (V013b robust on 21 seeds), D75 (G2/chain), D78 (full-budget v0.13 suites).
+
+## D77: V013b, 21 seeds (spent 61–65 + dev 101–116), pooled 5 draws, worst over draws
+
+| | V012e (D71) | **V013b** |
+|---|---|---|
+| R4 | 21/21 | **21/21** (min gain kept 0.91) |
+| per-cue R4 (pooled worst A-cue drop) | 21/21 (max 0.167) | **21/21** (max 0.142) |
+| R5 per-cue | 20/21 (112 split revision) | **21/21** |
+| post-sleep per-cue | 20/21 | 20/21 (106: worst drop exactly 0.25) |
+
+The sleep repairs do not cost normal learning, and seed 112's revision now succeeds.
