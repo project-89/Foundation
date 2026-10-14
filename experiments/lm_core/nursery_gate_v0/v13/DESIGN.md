@@ -67,3 +67,20 @@ Next-leg inputs from the Decision:
 
 - **r1y:** trained beats shuffled-reward by only 0.08 at small budget, and the Review saw the reverse at full budget. "Learned" is not what R1 measures. **Proposal:** R1 = within-episode cue information above the shuffled-cue null, pooled, AND it vanishes when the channel is cut (the Gate's causal-attribution clause). The trained / shuffled / untrained comparison is descriptive.
 - **similar:** the organism protects A but does not separate near-copies. Pattern separation is the real limit, not false reopens.
+
+## D76: R3 under interference over 6 distractor draws (worst / mean gain kept; * = a draw below 0.90)
+
+| class | 73 (spent) | 101 | 102 | 103 | 104 | 105 | failing draws |
+|---|---|---|---|---|---|---|---|
+| V012e (v0.12) | 0.783 / 0.917 ** | 0.949 / 0.978 | 0.928 / 0.962 | 0.976 / 0.993 | 0.920 / 0.977 | 0.945 / 0.987 | 2/36 |
+| V013a | 0.979 / 0.986 | 0.925 / 0.966 | 0.898 / 0.969 * | 0.993 / 0.997 | 0.958 / 0.979 | 0.994 / 1.026 | 1/36 |
+| **V013b** | **0.996 / 1.000** | **0.994 / 0.997** | **0.998 / 0.999** | **0.998 / 0.999** | **1.000 / 1.001** | **0.963 / 0.999** | **0/36** |
+
+**Mechanism confirmed.**
+- V012e on 73 ACCEPTED dense sleeps in exactly its failing draws (keys 21, 25, 26).
+- V013b, validating against committed memories, rejects every one.
+- V013b's weakest draw (105, key 26, 0.963) is not a sleep loss: the same state before sleep already kept 0.959. It is a small direct-interference effect.
+
+**Both repairs are needed.** Committed-memory acceptance alone (V013a) is not uniformly better than V012e (101, 102). With per-prototype familiarity added (V013b), every draw on every seed is ≥ 0.963.
+
+**Candidate → V013b.** Queued: D77 (V013b robust on 21 seeds), D75 (G2/chain), D78 (full-budget v0.13 suites).

@@ -6,13 +6,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gate_v092 as GR  # noqa: E402
 import learners_v012_dev as V12  # noqa: E402
+import learners_v013_dev as V13  # noqa: E402
 G = GR.G
 CLS = sys.argv[1]
 
 
 def build(arm, role, seed, tag):
     org, lr0 = GR.build(GR.CAND, role, seed, tag)
-    C = getattr(V12, CLS); lr = C.__new__(C); lr._org_ref = None; lr.__dict__.update(lr0.__dict__)
+    C = getattr(V13 if CLS.startswith('V013') else V12, CLS); lr = C.__new__(C); lr._org_ref = None; lr.__dict__.update(lr0.__dict__)
     return org, lr
 
 
