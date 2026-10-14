@@ -1,0 +1,56 @@
+# Nursery v0.13 leg: repair the sleep path; honest controls
+
+**Inputs:** v0.12 Decision 49644a30 (complete, narrowed grant). PRIMARY failed on R3: seed 73 kept 0.836 of A under
+interference. The Review (4ef1dcb5) diagnosed it:
+- distractor experience flushes the 128-entry FIFO archive;
+- at the following sleeps the dense organ's cold commit validates against that noise archive and accepts a sleep that
+  moves T;
+- θ_fam rises.
+
+Restoring dense T gives 0.975; restoring the prototype state gives 0.972; both give 1.0.
+
+Next-leg inputs from the Decision:
+1. Repair the sleep path.
+2. Dev R3 over ≥ 6 distractor draws.
+3. R1 with a shuffled-reward comparator and ≥ 5 draws.
+4. A leak positive control.
+5. A matched union-irrelevant carrier control.
+6. The identity check on a genuinely similar new stimulus.
+
+## Canon (searched first)
+
+- `RegularizedProtectedInnovation.lean`: a write along the protected innovation preserves old addressed readouts exactly.
+- `RetentionPlasticity.lean`: within one shared variable, overlapping codes cannot have both perfect retention and
+  plasticity.
+
+**→ Consolidation must be judged by what it does to the PROTECTED (committed) readouts.**
+
+## Learners (`v09/learners_v013_dev.py`)
+
+- **V013a: committed-memory sleep acceptance.**
+  - The cold commit keeps its rule (accept iff the slow store's accuracy does not fall) but its validation set changes.
+    It is now the committed memories' own rewarded presentations (≤ 8 most recent per committed register, labelled
+    with the remembered action), not the recent-experience archive.
+  - With no committed memory, the archive is used as before.
+- **V013b: V013a + per-prototype familiarity.**
+  - Familiar iff a CONFIRMED prototype (≥ K_MIN members) matches at its own same-stimulus boundary θ_join(n_b) (the
+    L1 law the registers' familiar read already uses).
+  - This replaces the global θ_fam = ½(median self-match + MAX different-action pair overlap), whose maximum over pairs
+    grows with the number of prototypes.
+  - The fine identity table is treated the same way.
+  - Implementation: confirmed rows are scaled by 1/θ_join(n_b) and compared against 1, because every reader compares
+    max |P_unit·u| against θ_fam.
+
+## Suites (`v09/suites_v013.py`)
+
+| suite | what changes |
+|---|---|
+| **leak13** | Positive controls: a leak-at-answer learner (answers `view.rule[nearest code]`) and a leak-at-training learner (acts `view.rule[cue]`). Each must show a large effect, so the control can fail. |
+| **carrier13** | Adds the MATCHED union-irrelevant arm: as many of B's registers as A has, plus the slow store. |
+| **r1y** | Released-clamp decode pooled over 5 noise draws for trained, untrained, SHUFFLED-REWARD-trained, and trained-with-sensory→body-couplings-cut (the causal control). |
+| **r3x13** | R3 under interference over K distractor draws from the same trained state, each ending in a fresh-process restart. |
+| **similar** | After A, train six new cues, each a perturbed copy of an A cue (code-level overlap ρ) with a different answer. Report A per-cue drops and the new cues' accuracy. This is D74's case as a controlled test. |
+
+**Running:**
+- D76: R3 over 6 distractor draws, V012e / V013a / V013b on spent 73 (disclosed) + dev 101–105.
+- Suite smokes at `per_cue` 8.
