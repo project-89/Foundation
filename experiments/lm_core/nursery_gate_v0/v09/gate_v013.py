@@ -16,7 +16,7 @@ Gate suites (suites_v012.py / suites_v013.py; every A/B quantity pooled over the
 Arms:
 - v013-candidate (native/shuffled/frozen);
 - v012-candidate (V012e, the registered predecessor, paired, native);
-- ablations of the candidate (native): no-committed-acceptance, no-proto-familiarity, no-identity-check, one-mismatch,
+- ablations of the candidate (native): no-committed-acceptance, no-coherent-familiarity, no-identity-check, one-mismatch,
   no-hop, no-write-gating;
 - twin-rule, kv-equal-bytes (descriptive references)."""
 from __future__ import annotations
@@ -44,13 +44,13 @@ R3_KEYS = (21, 22, 23)
 
 ABLATIONS = {
     "v013-no-committed-acceptance": AB.V013NoCommittedAcceptance,
-    "v013-no-proto-familiarity": AB.V013NoProtoFamiliarity,
+    "v013-no-coherent-familiarity": AB.V013NoCoherentFamiliarity,
     "v013-no-identity-check": AB.V013NoIdentityCheck,
     "v013-one-mismatch": AB.V013OneMismatch,
     "v013-no-hop": AB.V013NoHop,
     "v013-no-write-gating": AB.V013NoWriteGating,
 }
-ABL_SUITES = {"v013-no-committed-acceptance": ("r3x13",), "v013-no-proto-familiarity": ("r3x13", "G2"),
+ABL_SUITES = {"v013-no-committed-acceptance": ("r3x13",), "v013-no-coherent-familiarity": ("r3x13", "G2"),
               "v013-no-identity-check": ("bandit", "r3x13"), "v013-one-mismatch": ("bandit",), "v013-no-hop": ("chain",),
               "v013-no-write-gating": ("bandit", "G2")}
 ALL_SUITES = ("bandit", "ladder", "G1", "G2", "chain", "r1", "r1y", "r3i", "r3x13", "leak13", "carrier13", "similar")

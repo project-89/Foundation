@@ -15,7 +15,7 @@ All A/B quantities are POOLED over the 5 registered evaluation draws. Every rung
 Secondary: R5, R5_SLEEP, R6, ROBUST_G2, GEN_G1/G2, HOP_CAUSES_R6 (as v0.11/v0.12), and seed-level ablation tokens
 (the effect must be positive on >= 4/5 seeds AND the mean must clear the bar):
   COMMITTED_ACCEPTANCE_PROTECTS   r3x13 worst-draw kept: candidate - no-committed-acceptance, mean >= +0.03
-  PROTO_FAMILIARITY_PROTECTS      r3x13 worst-draw kept: candidate - no-proto-familiarity, mean >= +0.03
+  COHERENT_FAMILIARITY_PROTECTS   r3x13 worst-draw kept: candidate - no-coherent-familiarity, mean >= +0.03
   EVIDENCE_GATE_PROTECTS_RETENTION gain_kept: candidate - one-mismatch, mean >= +0.05
 Descriptive: v012 paired, the identity-check and write-gating ablations, similar (rho 0.8), r1 within-settle, counters."""
 from __future__ import annotations
@@ -102,7 +102,7 @@ def analyze(d):
         p.update({"v012_gain_kept": gain_kept(v["bandit"]), "v012_G2": v["G2"]["test_after"], "v012_r3_worst": r3_worst(v["r3x13"]),
                   "v012_cue_worst": cue_worst(v["bandit"]), "v012_carrier_union": v["carrier13"]["A_blocks_and_slow_store_ablated_kept"]})
         p["no_ca:r3_worst"] = r3_worst(I[("v013-no-committed-acceptance", "native", s)]["r3x13"])
-        npf = I[("v013-no-proto-familiarity", "native", s)]
+        npf = I[("v013-no-coherent-familiarity", "native", s)]
         p["no_pf:r3_worst"], p["no_pf:G2"] = r3_worst(npf["r3x13"]), npf["G2"]["test_after"]
         ni = I[("v013-no-identity-check", "native", s)]
         p["no_identity:r3_worst"], p["no_identity:gain_kept"], p["no_identity:cue_worst"] = r3_worst(ni["r3x13"]), gain_kept(ni["bandit"]), cue_worst(ni["bandit"])
@@ -124,7 +124,7 @@ def analyze(d):
     t["HOP_CAUSES_R6"] = bool(t["R6"] and t["HOP_CAUSES_R6_no_hop_fail_seeds"] >= 4)
     z = lambda v: 0.0 if v is None else v
     t["COMMITTED_ACCEPTANCE_PROTECTS"] = token([z(q["r3_worst"]) - z(q["no_ca:r3_worst"]) for q in per], 0.03)
-    t["PROTO_FAMILIARITY_PROTECTS"] = token([z(q["r3_worst"]) - z(q["no_pf:r3_worst"]) for q in per], 0.03)
+    t["COHERENT_FAMILIARITY_PROTECTS"] = token([z(q["r3_worst"]) - z(q["no_pf:r3_worst"]) for q in per], 0.03)
     t["EVIDENCE_GATE_PROTECTS_RETENTION"] = token([q["gain_kept"] - q["one_mismatch:gain_kept"] for q in per], 0.05)
     t["descriptive"] = {k: round(float(np.mean([z(q[k]) for q in per])), 4) for k in per[0] if isinstance(per[0][k], (float, int)) and not isinstance(per[0][k], bool) and k != "seed"}
     return legacy, t

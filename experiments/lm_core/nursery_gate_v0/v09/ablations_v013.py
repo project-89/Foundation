@@ -3,7 +3,7 @@ import learners_v011_dev as V11
 import learners_v012_dev as V12
 import learners_v013_dev as V13
 
-CAND_CLASS = V13.V013b
+CAND_CLASS = V13.V013d
 
 
 class V013NoCommittedAcceptance(CAND_CLASS):
@@ -12,8 +12,9 @@ class V013NoCommittedAcceptance(CAND_CLASS):
         return V12.V012e.slow_accuracy(self, org, codes)
 
 
-class V013NoProtoFamiliarity(CAND_CLASS):
-    """The global theta_fam (V012d/e confirmed-only, max over pairs), committed-memory acceptance kept (= V013a)."""
+class V013NoCoherentFamiliarity(CAND_CLASS):
+    """Familiarity from all CONFIRMED prototypes (V012d/e global theta_fam, no coherence filter); committed-memory
+    acceptance kept (= V013a)."""
     _absorb = V12.V012e._absorb
     _id_unit = V12.V012e._id_unit
 
