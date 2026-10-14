@@ -1,6 +1,6 @@
 # Nursery organism v0.13: registered run (pre-registration)
 
-**Status:** DRAFT. Criteria await Michael's choices; priors are filled from dev.
+**Status:** frozen before the registered run (Michael 2026-10-14: register; R1 and R3 definitions below).
 
 - **Predecessor:** v0.12 (Work lmw2-e8c7e94a; Review 4ef1dcb5 PASS; Decision 49644a30, complete, narrowed grant).
   PRIMARY failed on R3: seed 73 kept 0.836 of A under interference. The Gate's first sentence was not earned.
@@ -74,6 +74,10 @@ Every rung must pass on ALL 5 seeds.
 
 **PRIMARY = R1 ∧ R2 ∧ R3 ∧ R4.**
 
+Michael's choices (2026-10-14):
+- **R1 = within-episode cue information + causal cut.** Trained vs shuffled is descriptive.
+- **R3 = every one of the 3 distractor draws ≥ 90%.**
+
 | Token | Pass condition |
 |---|---|
 | R1 | r1y trained ≥ chance + 0.15 with every draw's p ≤ 0.05, AND the causal cut ≤ chance + 0.10 |
@@ -98,7 +102,25 @@ Every rung must pass on ALL 5 seeds.
 
 ## Stated prior
 
-[PRIOR: filled from D81–D83 before freezing]
+| Criterion | P(pass) | Dev basis |
+|---|---|---|
+| R1 | 0.92 | D83 4/4: trained 0.744–0.972 (bar 0.317); cut 0.144–0.183 (bar ≤ 0.267) |
+| R2 | 0.93 | A ≈ 0.99; candidate leak 0 by construction; positive controls 0.66–0.999 (bar 0.30) |
+| R3 | 0.85 | D80 30/30 draws ≥ 0.985; D83 12/12 draws ≥ 0.996 (fresh process) |
+| R4 | 0.85 | D81 21/21 (gain kept ≥ 0.877; per-cue ≤ 0.142); carrier union −0.007…0.079 vs irrelevant union 0.95–0.97 (4/4) |
+| **PRIMARY** | **0.65** | joint |
+| R5 (robust) | 0.85 | D81 21/21 |
+| R5_SLEEP | 0.75 | D81 20/21 (106 exactly at 0.25) |
+| R6 | 0.90 | D82 8/8 |
+| ROBUST_G2 | 0.80 | D80 min 0.806 over 8 |
+| GEN_G1 / GEN_G2 | 0.90 / 0.90 | as v0.12 |
+| HOP_CAUSES_R6 | 0.75 | v0.12 5/5 |
+| COMMITTED_ACCEPTANCE_PROTECTS | 0.25 | Seed-level: the archive-validated ablation fails only on vulnerable draws (v0.12: 2/36). With the candidate near 1.0, most seeds give a ~0 difference, so "positive on ≥ 4/5" is unlikely. |
+| COHERENT_FAMILIARITY_PROTECTS | 0.25 | The same argument; the ablation (= V013a) failed 1/36 draws in dev |
+| EVIDENCE_GATE_PROTECTS_RETENTION | 0.75 | v0.12 +0.171, positive on 5/5 seeds |
+
+**Expected-negative descriptive (stated so it can be checked):** in `similar` (ρ = 0.8) an A cue is overwritten (worst
+drop ≈ 1.0) on most seeds. This is the pattern-separation limit (D83), not part of PRIMARY.
 
 ## Disclosures
 
@@ -123,6 +145,11 @@ Every rung must pass on ALL 5 seeds.
    makes 14 in the substrate ledger.
 5. **Runtime.** Dev used Python 3.11. The registered run uses the pinned runtime.
 6. **Statistics.** All-seed rungs on 5 seeds bound per-seed failure rates only coarsely.
+
+7. **Known limit.** Genuinely similar new stimuli (code overlap 0.8, different answer) overwrite the old memory (D83).
+   No similar-stimulus retention claim is made.
+8. **Smoke.** Full harness → analysis at `per_cue` 3, seed 201, on the pinned runtime (all arms, including the fresh-
+   process restarts of module-level ablation classes).
 
 ## Claim ceiling
 
