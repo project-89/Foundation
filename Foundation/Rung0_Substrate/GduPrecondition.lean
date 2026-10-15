@@ -110,7 +110,7 @@ def node_transitionForm_symm_of_energy : NodeMeta :=
     paper := "LMH_FHEP_DERIVATION_2026-07-20.md §0 clause 1" }
 
 def node_transitionForm_symm_of_kuramotoEnergy : NodeMeta :=
-  { decl := ``transitionForm_symm_of_kuramotoEnergy, rung := 0, kind := .proven,
+  { decl := ``transitionForm_symm_of_kuramotoEnergy, rung := 0, kind := .proven, root := .rooted,
     title := "GDU PRECONDITION, ROOTED on the substrate: for Φ := kuramotoEnergy K the transition form I − ηH (H = Hessian of the Kuramoto/XY energy) is symmetric — Clairaut on the ACTUAL coherence energy (C² via kuramotoEnergy_contDiff), not an abstract Φ nor an assumed matrix symmetry",
     paper := "LMH_FHEP_DERIVATION_2026-07-20.md §0 clause 1; instantiates transitionForm_symm_of_energy on kuramotoEnergy (Kuramoto.lean)" }
 

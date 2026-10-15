@@ -334,12 +334,12 @@ theorem joint_dissipation_tendsto_zero_unconditional (g : BondGraph n m) (η r :
 
 /-- Node records. -/
 def node_coupling_le_of_initial : NodeMeta :=
-  { decl := ``coupling_le_of_initial, rung := 0, kind := .proven,
+  { decl := ``coupling_le_of_initial, rung := 0, kind := .proven, root := .rooted,
     title := "Joint flow coupling bound: under bulk A_K with positive couplings, k_e(t) ≤ max(k_e(0), r/2) for all t ≥ 0",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (convergence of the joint form)" }
 
 def node_joint_dissipation_tendsto_zero_unconditional : NodeMeta :=
-  { decl := ``joint_dissipation_tendsto_zero_unconditional, rung := 0, kind := .proven,
+  { decl := ``joint_dissipation_tendsto_zero_unconditional, rung := 0, kind := .proven, root := .rooted,
     title := "JOINT DISSIPATION → 0: from positive initial couplings, the joint Kuramoto + bulk A_K flow approaches its equilibrium set (‖∂H/∂φ‖ → 0, ηR₀(k)(U′−cos Δφ)² → 0); no single-equilibrium claim",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (scope: deterministic, identical ω, bulk channel, global solution assumed)" }
 

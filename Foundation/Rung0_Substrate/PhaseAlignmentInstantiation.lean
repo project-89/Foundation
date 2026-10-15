@@ -129,7 +129,7 @@ theorem deployedPasSingleBand_sq_eq_neg_kuramotoEnergy {n : ℕ} (tau : ℝ)
     pasInstrumentEpsilon tau amplitude active phase
 
 def node_pasSingleBand_sq_eq_neg_kuramotoEnergy : NodeMeta :=
-  { decl := ``deployedPasSingleBand_sq_eq_neg_kuramotoEnergy, rung := 0, kind := .proven,
+  { decl := ``deployedPasSingleBand_sq_eq_neg_kuramotoEnergy, rung := 0, kind := .proven, root := .rooted,
     title := "PAS single-band instrument bridge: exact amplitude/mask weights give PAS squared = normalized negative Kuramoto energy for the stated rank-one ordered-pair coupling (epsilon and diagonal retained; no empirical or capability credit)",
     paper := "WAYFARING canon_metrics.py compute_I_phase @ a6cdaa1, blob 5a5297e4; LMFORMAL-0001" }
 

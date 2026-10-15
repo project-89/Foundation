@@ -558,17 +558,17 @@ def node_fiedler_structural_production : NodeMeta :=
     paper := "UniversalCoherenceProduction.lean; Fiedler.lean" }
 
 def node_clr_potential_production : NodeMeta :=
-  { decl := ``clrPotential_along_drift_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``clrPotential_along_drift_hasDerivAt, rung := 0, kind := .proven, root := .rooted,
     title := "Fixed-c scalar CLR trajectory descends its own von-Mises potential at -clrDrift^2 (not an identification of -V with PAS or capital; joint c(t) dynamics excluded)",
     paper := "UniversalCoherenceProduction.lean; CLR.lean N-CLR-GRAD" }
 
 def node_pas_squared_rate : NodeMeta :=
-  { decl := ``pasSingleBand_sq_hasDerivAt_of_kuramotoFlow, rung := 0, kind := .proven,
+  { decl := ``pasSingleBand_sq_hasDerivAt_of_kuramotoFlow, rung := 0, kind := .proven, root := .rooted,
     title := "Exact PAS-squared production for fixed-weight single-band rank-one Kuramoto flow: derivative = norm(grad H)^2/denominator^2 >= 0 (restricted bridge, not deployed-general PAS)",
     paper := "UniversalCoherenceProduction.lean; PhaseAlignmentInstantiation.lean" }
 
 def node_pas_capital_ascent : NodeMeta :=
-  { decl := ``pasCapital_monotone_of_kuramotoFlow, rung := 0, kind := .proven,
+  { decl := ``pasCapital_monotone_of_kuramotoFlow, rung := 0, kind := .proven, root := .rooted,
     title := "Global unsquared PAS capital monotonicity away from PAS=0 under the all-time restricted rank-one Kuramoto bridge plus differentiable positive PAS and nonnegative/nondecreasing richness premises",
     paper := "UniversalCoherenceProduction.lean; Capital.lean + PhaseAlignmentInstantiation.lean" }
 

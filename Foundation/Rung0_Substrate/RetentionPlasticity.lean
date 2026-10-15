@@ -274,12 +274,12 @@ def node_segregated_escape : NodeMeta :=
     paper := "TWO_VARIABLE_SUBSTRATE_2026-07-21.md §8; FACTORIZED_SUBSTRATE_2026-07-21.md §Q2" }
 
 def node_kuramotoEnergy_eq_neg_inner : NodeMeta :=
-  { decl := ``kuramotoEnergy_eq_neg_inner, rung := 0, kind := .proven,
+  { decl := ``kuramotoEnergy_eq_neg_inner, rung := 0, kind := .proven, root := .rooted,
     title := "ROOTING BRIDGE: kuramotoEnergy K φ = −⟪couplingVec K, cosCode φ⟫ — the coherence energy IS a Frobenius readout of the actual coupling against a configuration's cosine-code; load-bearing use of the kuramotoEnergy primitive that roots the retention–plasticity impossibility on the real substrate",
     paper := "instantiates retention_forces_zero_plasticity at V := the Kuramoto coupling space; SELECTIVE_PLASTICITY_2026-07-20.md §5" }
 
 def node_retention_forces_zero_plasticity_kuramoto : NodeMeta :=
-  { decl := ``retention_forces_zero_plasticity_kuramoto, rung := 0, kind := .proven,
+  { decl := ``retention_forces_zero_plasticity_kuramoto, rung := 0, kind := .proven, root := .rooted,
     title := "ROOTED IMPOSSIBILITY: on the REAL Kuramoto couplings, overlapping cosine-codes (⟪cosCode ψ,cosCode φ⟫≠0) ⇒ a rank-one write preserving the prior configuration's coherence energy (kuramotoEnergy=0 at φ) stores ZERO coherence energy at ψ — retention–plasticity impossibility written into the actual couplings via kuramotoEnergy_eq_neg_inner",
     paper := "roots retention_forces_zero_plasticity on kuramotoEnergy; SELECTIVE_PLASTICITY_2026-07-20.md §1,§5; GT seam 3" }
 

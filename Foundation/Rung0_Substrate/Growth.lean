@@ -359,13 +359,13 @@ def node_exists_consensus_polar : NodeMeta :=
 
 /-- Leg (b) headline: PRUNE IS AN EXACT RESTRICTION — a decoupled node contributes nothing. -/
 def node_kuramoto_prune_energy : NodeMeta :=
-  { decl := ``kuramoto_prune_energy, rung := 0, kind := .proven,
+  { decl := ``kuramoto_prune_energy, rung := 0, kind := .proven, root := .rooted,
     title := "PRUNE exact restriction: a fully decoupled last node (all incident K=0) ⇒ kuramotoEnergy K φ = kuramotoEnergy (restrictLast K)(φ∘castSucc) EXACTLY — removal does not change the energy landscape (preserves every critical point / min / level set)",
     paper := "lattice_engine/src/growth.rs:81–100 (death by K_slow starvation); ties NestedDepth splits_of_cut; docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (b) free direction: the decoupled node is its own component (energy invariant under it). -/
 def node_kuramoto_prune_free : NodeMeta :=
-  { decl := ``kuramoto_prune_free, rung := 0, kind := .proven,
+  { decl := ``kuramoto_prune_free, rung := 0, kind := .proven, root := .rooted,
     title := "PRUNE free direction: the coherence energy is INVARIANT under the decoupled node's phase (configs agreeing off the last node have equal energy) — a decoupled node is its own component, the substrate places no constraint on it",
     paper := "growth.rs death; NestedDepth (decoupled = own component); docs/GROWTH_LEAN_2026-07-08.md" }
 

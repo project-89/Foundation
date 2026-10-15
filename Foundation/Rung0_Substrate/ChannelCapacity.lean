@@ -176,7 +176,7 @@ def node_channelCapacity_deriv : NodeMeta :=
 
 /-- The LT-67 Thm 3.2 information decomposition at the CLR fixed point. -/
 def node_clrPotential_capacity_decomp : NodeMeta :=
-  { decl := ``clrPotential_eq_capacity_sub, rung := 0, kind := .proven,
+  { decl := ``clrPotential_eq_capacity_sub, rung := 0, kind := .proven, root := .rooted,
     title := "at the CLR fixed point: certified potential = channel capacity − resource cost (LT-67 Thm 3.2 conditional): R₀(K)=2K/r ⊢ V(K)/η = C(K) − K²/r — the ONLY correct corpus capacity↔CLR link, an accounting identity not an optimization claim",
     paper := "corpus clr_potential_theory_barriers.md Thm 3.2; ties to the certified CLR.lean vonMisesPotential (c=1); foundation/docs/SHANNON_INFORMATION_SURVEY_2026-07-03.md §3.5, Tier-1 item 4" }
 

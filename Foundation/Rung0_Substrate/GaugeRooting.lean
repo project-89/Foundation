@@ -221,25 +221,25 @@ def node_no_substrate_bond_phasor_product : NodeMeta :=
 
 def node_twistedBondEnergy_exactTwist_eq_shifted_kuramoto : NodeMeta :=
   { decl := ``twistedBondEnergy_exactTwist_eq_shifted_kuramoto,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .rooted,
     title := "PURE-GAUGE REMOVABILITY: an exact U(1) real-lift twist Δᵢⱼ=χᵢ-χⱼ is the untwisted Kuramoto energy after the sitewise phase translation φ↦φ-χ — activity at fixed coordinates does not imply a distinct energy landscape up to that translation",
     paper := "docs/ROUTING_SCOUT_GAUGE_2026-07-06.md §1.2 pure-gauge guard; Foundation/Rung0_Substrate/BondTwistAlgebra.lean; LMFORMAL-0012" }
 
 def node_twistedBondEnergy_exactTwist_hasGradientAt : NodeMeta :=
   { decl := ``twistedBondEnergy_exactTwist_hasGradientAt,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .rooted,
     title := "PURE-GAUGE DIFFERENTIAL: for Δᵢⱼ=χᵢ-χⱼ the exact-twist energy has gradient kuramotoGrad J (φ-χ) at φ — identity-derivative translation, no symmetry or connectivity premise",
     paper := "LMFORMAL-0014; differentiates LMFORMAL-0012 through kuramoto_hasGradientAt" }
 
 def node_exactTwist_negativeGradient_to_kuramoto : NodeMeta :=
   { decl := ``exactTwist_negativeGradient_to_kuramoto,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .rooted,
     title := "PURE-GAUGE FLOW CONJUGACY (forward, pointwise): φdot=−gradient(H_exact-twist)(φ) implies (φ−χ)dot=−kuramotoGrad J (φ−χ), using the certified exact-twist gradient for Δᵢⱼ=χᵢ−χⱼ — no global-flow claim",
     paper := "LMFORMAL-0014; constant-translation derivative from exact-twist gradient" }
 
 def node_kuramoto_negativeGradient_to_exactTwist : NodeMeta :=
   { decl := ``kuramoto_negativeGradient_to_exactTwist,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .rooted,
     title := "PURE-GAUGE FLOW CONJUGACY (reverse, pointwise): ψdot=−kuramotoGrad J ψ implies (ψ+χ)dot=−gradient(H_exact-twist)(ψ+χ), using the certified exact-twist gradient — bidirectional only at the stated derivative point",
     paper := "LMFORMAL-0014; reverse constant-translation derivative" }
 

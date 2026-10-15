@@ -222,7 +222,7 @@ unit-sphere descent operator (Targets 3+4); the three bridges upgrade "generic c
 /-! ### Node records — Rung 0 (mother primitive). -/
 
 def node_motherEnergy_u1_eq_kuramoto : NodeMeta :=
-  { decl := ``motherEnergy_u1_eq_kuramoto, rung := 0, kind := .proven,
+  { decl := ``motherEnergy_u1_eq_kuramoto, rung := 0, kind := .proven, root := .rooted,
     title := "MOTHER PRIMITIVE — HEADLINE: Kuramoto IS the U(1) restriction of the mother energy H_G = −∑ K_ij Re Tr(UᵢᴴRᵢⱼUⱼ). At d=1, Uₖ=e^{iθₖ}, R=1, motherEnergy = kuramotoEnergy EXACTLY (via frozen matrixBond_scalar_eq_cos) — a specialization, not a sibling",
     paper := "MOTHER_PRIMITIVE_2026-07-21.md §1 (C1); load-bearing kuramotoEnergy + matrixBond_scalar_eq_cos" }
 

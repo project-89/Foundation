@@ -292,6 +292,7 @@ def node_runtimeKuramotoDriftAt_eq_neg_kuramotoGrad : NodeMeta :=
   { decl := ``EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad
     rung := 0
     kind := .proven
+    root := .rooted
     title := "ENGINE DYNAMICS NORMALIZATION (CONDITIONAL): for an exactly reciprocal decoded runtime matrix, the single-neighbor-sum drift equals -kuramotoGrad at K_Lean=K_runtime/2. The half is required because Foundation kuramotoEnergy double-sums (i,j); sparse/f32/time-step conformance remains open"
     paper := "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md section 2; factor-of-two refinement audit 2026-07-11" }
 

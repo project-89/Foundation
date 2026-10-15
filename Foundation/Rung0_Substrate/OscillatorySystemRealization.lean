@@ -777,6 +777,7 @@ def node_CLRFiniteTempTask_localDescent : NodeMeta :=
   { decl := ``CLRFiniteTempTaskRealization.expectedTaskLoss_alongCLRLine_hasDerivAt
     rung := 0
     kind := .proven
+    root := .rooted
     title := "CLR/TASK JUNCTION (EXPLICIT BRIDGE): when finite-temperature EP's exact task gradient is certified equal to negative CLR drift at one coupling state, expected task loss changes at -clrDrift^2 along the CLR tangent; the equality is a named realization premise"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-G3/G4" }
 

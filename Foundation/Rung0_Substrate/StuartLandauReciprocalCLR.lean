@@ -602,7 +602,7 @@ def node_amplitudeWeighted_plane_off_unit_witness : NodeMeta :=
     paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §3" }
 
 def node_fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad : NodeMeta :=
-  { decl := ``fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad, rung := 0, kind := .proven,
+  { decl := ``fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad, rung := 0, kind := .proven, root := .rooted,
     title := "FIXED-RADIUS PHASE PROJECTION: the reciprocal diffusive tangent projection equals (-1/2) times the ordered-energy Kuramoto gradient under positive common radius; SCOPE: projection identity, not invariant-manifold or full-system equivalence",
     paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §4" }
 

@@ -397,14 +397,14 @@ def node_grounded_quadform_posDef : NodeMeta :=
 /-- The Hessian identity on the real energy: second directional derivative = weighted
 Dirichlet form with w_ij = K_ij cos(θ_i − θ_j). -/
 def node_kuramotoLine_secondDeriv : NodeMeta :=
-  { decl := ``kuramotoLine_secondDeriv, rung := 0, kind := .proven,
+  { decl := ``kuramotoLine_secondDeriv, rung := 0, kind := .proven, root := .rooted,
     title := "Second directional derivative of the certified Kuramoto energy = grounded Dirichlet form ∑ K_ij cos(θ_i−θ_j)(x_i−x_j)² (clamped-Hessian identity, proved by HasDerivAt chains — no matrix Hessian assumed)",
     paper := "foundation/docs/E1_DISCHARGE_2026-07-04.md §2; instantiates on Kuramoto.lean kuramotoEnergy" }
 
 /-- The E1 capstone: coherent clamped critical points are strict second-order minima along
 every admissible line (zero slope + strictly positive second derivative). -/
 def node_kuramoto_coherent_critical_strict : NodeMeta :=
-  { decl := ``kuramoto_coherent_critical_strict, rung := 0, kind := .proven,
+  { decl := ``kuramoto_coherent_critical_strict, rung := 0, kind := .proven, root := .rooted,
     title := "E1 discharge kernel: at a clamped critical point with coherent weights (w_ij = K_ij cos ≥ 0 on F-incident bonds, τ*-coherent ⇒ cos ≥ R₀(K_BKT)=0.3032 > 0) and grounded free components, every admissible line has zero slope and positive second derivative — the clamped Hessian is PD; E1 holds AT such points (reaching them stays open)",
     paper := "foundation/docs/E1_DISCHARGE_2026-07-04.md; EP_GAP_LEDGER_2026-07-03.md Gap 3; EP_KURAMOTO_2026-07-02.md §2.2 (E1), §3.2 (toy instance check min-eigs 0.416–0.667)" }
 

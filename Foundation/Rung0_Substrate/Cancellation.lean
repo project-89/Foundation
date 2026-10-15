@@ -218,25 +218,25 @@ def node_antisym_dsum_zero : NodeMeta :=
 
 /-- Energy cancellation: an antisymmetric coupling stores zero coherence energy. -/
 def node_kuramotoEnergy_antisym_eq_zero : NodeMeta :=
-  { decl := ``kuramotoEnergy_antisym_eq_zero, rung := 0, kind := .proven,
+  { decl := ``kuramotoEnergy_antisym_eq_zero, rung := 0, kind := .proven, root := .rooted,
     title := "ANTISYMMETRIC COUPLING ⇒ ZERO ENERGY: for antisymmetric A, kuramotoEnergy A φ = 0 (cancellation lemma with the even pair-function cos(φ_i−φ_j)). The directed part of a coupling stores no coherence energy",
     paper := "instantiates antisym_dsum_symm_zero on kuramotoEnergy; READOUT_LEDGER §1; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 
 /-- Energy invariance: only the symmetric part of a coupling enters the coherence energy. -/
 def node_kuramotoEnergy_eq_symPart : NodeMeta :=
-  { decl := ``kuramotoEnergy_eq_symPart, rung := 0, kind := .proven,
+  { decl := ``kuramotoEnergy_eq_symPart, rung := 0, kind := .proven, root := .rooted,
     title := "ONLY THE SYMMETRIC PART ENTERS THE ENERGY: kuramotoEnergy K φ = kuramotoEnergy K⁺ φ where K⁺_ij=(K_ij+K_ji)/2 — no coupling (uniform/staggered/bipartite) makes its directed part visible to the energy. Graph-independent",
     paper := "antisym_dsum_symm_zero + coupling split; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 
 /-- Force cancellation: an antisymmetric coupling exerts zero force. -/
 def node_kuramotoGrad_antisym_eq_zero : NodeMeta :=
-  { decl := ``kuramotoGrad_antisym_eq_zero, rung := 0, kind := .proven,
+  { decl := ``kuramotoGrad_antisym_eq_zero, rung := 0, kind := .proven, root := .rooted,
     title := "ANTISYMMETRIC COUPLING ⇒ ZERO FORCE: for antisymmetric A, kuramotoGrad A φ = 0 (vector cancellation on the terms (A_ij sin(φ_i−φ_j))·(e_i−e_j), each odd under i↔j). A purely directed coupling exerts no force",
     paper := "instantiates antisym_dsum_zero on kuramotoGrad; READOUT_LEDGER §1; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 
 /-- The cancellation theorem, force form: only the symmetric part exerts force (reproduces ROUTING-FAILS). -/
 def node_kuramotoGrad_eq_symPart : NodeMeta :=
-  { decl := ``kuramotoGrad_eq_symPart, rung := 0, kind := .proven,
+  { decl := ``kuramotoGrad_eq_symPart, rung := 0, kind := .proven, root := .rooted,
     title := "CANCELLATION THEOREM (force form): kuramotoGrad K φ = kuramotoGrad K⁺ φ — the force −∇H depends ONLY on the symmetric part K⁺; the antisymmetric (directed, query≠key) part cancels identically. Reproduces ROUTING-FAILS: directed association cannot act inside the energy on ANY graph",
     paper := "antisym_dsum_zero + coupling split; STATE.md:63 (ROUTING-FAILS 7560544); docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 

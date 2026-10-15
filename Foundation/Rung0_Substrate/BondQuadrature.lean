@@ -177,7 +177,7 @@ def node_twist_eq_neg_force : NodeMeta :=
     paper := "QUADRATURE_CONJECTURE_2026-07-20.md §1.1-§1.3" }
 
 def node_kuramotoEnergy_eq_bondH_sum : NodeMeta :=
-  { decl := ``kuramotoEnergy_eq_bondH_sum, rung := 0, kind := .proven,
+  { decl := ``kuramotoEnergy_eq_bondH_sum, rung := 0, kind := .proven, root := .rooted,
     title := "ROOTING: bondH IS the substrate bond term — kuramotoEnergy K φ = ∑_ij bondH (K_ij) 0 (φ_i)(φ_j); so twist_eq_neg_force and the quadrature identity are about the ACTUAL Kuramoto/XY energy's single bond, not a lookalike (cf. twistedBondEnergy_eq_bondH_sum for the twisted energy)",
     paper := "QUADRATURE_CONJECTURE_2026-07-20.md §1.1; roots bondH on kuramotoEnergy (Kuramoto.lean) / twistedBondEnergy (BondTwistAlgebra.lean)" }
 

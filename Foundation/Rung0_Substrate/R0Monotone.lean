@@ -223,13 +223,13 @@ theorem R0_strictMonoOn : StrictMonoOn R0 (Set.Ici (0:ℝ)) := by
 
 /-- χ > 0: susceptibility positivity via von Mises variance. -/
 def node_R0_deriv_pos : NodeMeta :=
-  { decl := ``R0_deriv_pos, rung := 0, kind := .proven,
+  { decl := ``R0_deriv_pos, rung := 0, kind := .proven, root := .mathematics,
     title := "χ = dR₀/dK > 0 for K > 0 — von Mises variance positivity (R₀′ = Var[cosθ]/(π·I₀²), two HasDerivAt values equated by uniqueness); T5 prerequisite: a* = R₀⁻¹(r) well-defined",
     paper := "foundation/docs/LEARNING_THERMODYNAMICS_2026-07-02.md §3-T5; corpus 57 Thm 3.5 (χ identity) — positivity was the missing inequality" }
 
 /-- R₀ strictly monotone on [0, ∞). -/
 def node_R0_strictMono : NodeMeta :=
-  { decl := ``R0_strictMonoOn, rung := 0, kind := .proven,
+  { decl := ``R0_strictMonoOn, rung := 0, kind := .proven, root := .mathematics,
     title := "R₀ STRICTLY MONOTONE on [0,∞) (StrictMonoOn R0 (Ici 0)): continuous on the closed ray + derivative positive on the interior — the order parameter is an invertible dial",
     paper := "foundation/docs/LEARNING_THERMODYNAMICS_2026-07-02.md §3-T5 (R₀⁻¹ well-defined); rides continuous_R0 (EntropySpectrum) + R0_deriv_pos" }
 

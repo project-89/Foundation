@@ -744,6 +744,7 @@ def node_oscillatorCapital_hybrid_restore : NodeMeta :=
   { decl := ``realizedAcceptedProductiveStep_and_exactRollback
     rung := 0
     kind := .proven
+    root := .rooted
     title := "OSCILLATORY HYBRID LAW: strict dissipation-budget slack accepts a strictly capital-producing whole-state step; a capital-decreasing proposal restores the complete pre-step state exactly"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 
@@ -751,6 +752,7 @@ def node_oscillatorCapital_excess_power_control : NodeMeta :=
   { decl := ``oscillatorCapital_gainControlled_deriv_neg_of_excessPower
     rung := 0
     kind := .proven
+    root := .rooted
     title := "HOSTILE POWER BOUNDARY: positive richness plus directed residual power above the reciprocal half-gradient budget forces negative coherence-capital production"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 

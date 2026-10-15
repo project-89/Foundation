@@ -133,7 +133,7 @@ theorem hasDerivAt_R0 (K : ℝ) (hK : K ≠ 0) :
 
 /-- Node record (unforgeable DAG entry). -/
 def node_bessel_R0_deriv : NodeMeta :=
-  { decl := ``hasDerivAt_R0, rung := 0, kind := .proven,
+  { decl := ``hasDerivAt_R0, rung := 0, kind := .proven, root := .mathematics,
     title := "von Mises R₀′(K) = 1 − R₀² − R₀/K (Bessel recurrence via IBP; companion for N-CLR-REPEL)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §3; certs/clr_repulsion/repel_cert.py" }
 

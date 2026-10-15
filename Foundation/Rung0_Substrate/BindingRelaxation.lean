@@ -197,7 +197,7 @@ def node_binding_unique_critical_of_strictMonoGrad : NodeMeta :=
 
 /-- Leg (ii) instantiated on the ACTUAL Kuramoto energy (hbdd automatic; only hflow frontier). -/
 def node_kuramoto_binding_omegaLimit_subset_critical : NodeMeta :=
-  { decl := ``kuramoto_binding_omegaLimit_subset_critical, rung := 0, kind := .proven,
+  { decl := ``kuramoto_binding_omegaLimit_subset_critical, rung := 0, kind := .proven, root := .rooted,
     title := "Binding by relaxation on the REAL Kuramoto energy: clamp a subset, clamped flow ⇒ ω-limit ⊆ {∇H_S=0}; discharges continuity/gradient/bddBelow for the actual coherence energy (hbdd AUTOMATIC via kuramoto_bddBelow), only hflow frontier",
     paper := "instantiates binding_omegaLimit_subset_critical on kuramotoEnergy; corpus LT-02 …pure_math.md; docs/GENERATION_AS_ROLLING_RELAXATION_2026-07-08.md" }
 

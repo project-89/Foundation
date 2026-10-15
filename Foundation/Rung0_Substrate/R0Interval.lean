@@ -318,7 +318,7 @@ theorem R0_two_div_pi_bound :
 /-- Node record — the flagship `cert → kernel-certified` value bound. Rung 0 (a theorem about the
 substrate von Mises function R₀ at the literal `2/π`; depends on no Rung-≥1 node). -/
 def node_R0_value : NodeMeta :=
-  { decl := ``R0_two_div_pi_bound, rung := 0, kind := .proven,
+  { decl := ``R0_two_div_pi_bound, rung := 0, kind := .proven, root := .mathematics,
     title := "R₀(2/π) ∈ (0.3031,0.3033): kernel-certified value bound (= 0.30320246, ≠ 0.2975 erratum)",
     paper := "foundation/certs/R0_value/r0_cert.py; OPEN_DERIVATIONS.md (kind-A flagship)" }
 
@@ -343,7 +343,7 @@ theorem inv_R0_pow4_skeleton :
 /-- Node record — the α `R₀⁻⁴` skeleton (rigid core of 1/α). Rung 0 (mechanically just `R₀⁻⁴` at the
 R₀ value; the z=4 physics reading is interpretive, not a Lean dep). -/
 def node_alpha_skeleton : NodeMeta :=
-  { decl := ``inv_R0_pow4_skeleton, rung := 0, kind := .proven,
+  { decl := ``inv_R0_pow4_skeleton, rung := 0, kind := .proven, root := .mathematics,
     title := "α skeleton 1/R₀(2/π)⁴ ∈ (118.1,118.6) (= 118.32, ~97% of ln(1/α) on log scale; rigid core)",
     paper := "foundation/certs/alpha_readout/alpha_cert.py; OPEN_DERIVATIONS.md (LT-106/187)" }
 

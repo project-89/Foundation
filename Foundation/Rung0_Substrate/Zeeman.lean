@@ -212,7 +212,7 @@ def node_zeemanEnergy_bddBelow : NodeMeta :=
 
 /-- (i): the DRIVEN total (substrate + phase-clamp) stays bounded below. -/
 def node_drivenEnergy_bddBelow : NodeMeta :=
-  { decl := ``drivenEnergy_bddBelow, rung := 0, kind := .proven,
+  { decl := ``drivenEnergy_bddBelow, rung := 0, kind := .proven, root := .rooted,
     title := "DRIVEN total bounded below: kuramotoEnergy K + zeemanEnergy h φ ≥ −∑|Kᵢⱼ| −∑|hᵢ| — the phase-clamped substrate KEEPS binding-convergence + Gibbs equilibrium (what the ω-tilt destroys). The EP premise transfers to the driven system",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(i)/(ii); composes kuramoto_bddBelow + zeemanEnergy_bddBelow" }
 

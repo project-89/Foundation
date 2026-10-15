@@ -294,7 +294,7 @@ def node_thermal_joint_dissipation : NodeMeta :=
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (thermal extension of JointCoherenceAscent)" }
 
 def node_thermal_joint_coherence_ascent : NodeMeta :=
-  { decl := ``thermal_joint_coherence_ascent, rung := 0, kind := .proven,
+  { decl := ``thermal_joint_coherence_ascent, rung := 0, kind := .proven, root := .rooted,
     title := "THERMAL JOINT COHERENCE ASCENT: finite noisy Kuramoto phases + bulk A_K on ⟨cos⟩ make ⟨Σk c⟩+T·S−ΣU(k) non-decreasing (no adiabatic assumption)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (scope: finite phase grid, full-support rates, bulk channel, fixed T)" }
 

@@ -241,6 +241,7 @@ def node_reciprocalEngineSnapshot_generates_gradientDynamics : NodeMeta :=
   { decl := ``OscillatorySubstrateRealization.reciprocalEngineSnapshot_generates_gradientDynamics
     rung := 0
     kind := .proven
+    root := .rooted
     title := "PRIMITIVE-GENERATION RUNG 1: every nonnegative reciprocal decoded phase/coupling snapshot constructively yields Foundation oscillator/coupling carriers and the exact factor-correct reciprocal Kuramoto gradient field; numeric time-step conformance remains separate"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md Phase 5 / OSR-G2" }
 
@@ -248,6 +249,7 @@ def node_binaryCLRTask_generates_exactTaskDescent : NodeMeta :=
   { decl := ``binaryCLRTask_generates_exactTaskDescent
     rung := 0
     kind := .proven
+    root := .rooted
     title := "PRIMITIVE-GENERATION RUNG 2: every scalar CLR parameter triple admits an explicit centered two-state finite-temperature task at zero coupling for which the EP task gradient equals negative CLR drift and the exact local loss rate is minus drift squared; arbitrary runtime tasks remain unbound"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md Phase 5 / OSR-G4" }
 
