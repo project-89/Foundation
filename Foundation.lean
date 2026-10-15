@@ -206,3 +206,40 @@ import Foundation.Rung2_Matter_3D.BravaisBound
 import Foundation.Rung2_Matter_3D.CodimTwo
 import Foundation.Rung2_Matter_3D.Simplex
 import Foundation.Rung2_Matter_3D.CoherenceSelection
+
+-- CONNECTED 2026-10-14 (Lean↔sim audit): 28 modules that existed in Foundation/ but were unreachable from this
+-- root, so CI never checked them. Each was built individually on main (lake build, no sorry) and the set was
+-- verified to import together with `Foundation` without name collisions.
+import Foundation.Rung0_Substrate.BindingSettledState
+import Foundation.Rung0_Substrate.CoherenceGatedPlasticity
+import Foundation.Rung0_Substrate.ConsistencyThreshold
+import Foundation.Rung0_Substrate.CueWithdrawalRecall
+import Foundation.Rung0_Substrate.CyclicLRUThrash
+import Foundation.Rung0_Substrate.EPAlternation
+import Foundation.Rung0_Substrate.EndpointArrowBlind
+import Foundation.Rung0_Substrate.EstimatorDescentMargin
+import Foundation.Rung0_Substrate.EvidenceGatedRevision
+import Foundation.Rung0_Substrate.EvidenceGatedScaling
+import Foundation.Rung0_Substrate.ExecutableAssociationController
+import Foundation.Rung0_Substrate.ExecutableAssociationKernel
+import Foundation.Rung0_Substrate.FiniteMarkedJumpCensor
+import Foundation.Rung0_Substrate.MultiwellPhaseMemory
+import Foundation.Rung0_Substrate.MultiwellPhaseMemoryCurvature
+import Foundation.Rung0_Substrate.NestedAddressCount
+import Foundation.Rung0_Substrate.ReciprocalBackAction
+import Foundation.Rung0_Substrate.SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCoreUpdateCompatibility
+import Foundation.Rung0_Substrate.SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCountCoreGeneratorCompatibility
+import Foundation.Rung0_Substrate.SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetCylinderCompatibility
+import Foundation.Rung0_Substrate.SizeParametricStarChainJointAdaptiveProcessLocalFixedBudgetSharpGood
+import Foundation.Rung0_Substrate.SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTrace
+import Foundation.Rung0_Substrate.SizeParametricStarChainJointAdaptiveProcessLocalSelectedStarTraceContinuousTime
+import Foundation.Rung0_Substrate.SizeParametricStarChainJointAdaptiveProcessLocalVolumeRateStabilization
+import Foundation.Rung0_Substrate.SquareChainLearningLiveness
+import Foundation.Rung0_Substrate.StrongPLMBasin
+import Foundation.Rung0_Substrate.SupportedKuramotoStationarity
+import Foundation.Rung0_Substrate.SupportedStationarityGeometry
+-- Nursery organism-mechanism bridges (2026-10-14): the evidence gate as the organism runs it, the prototype
+-- centroid law, and the organism's statistical tests.
+import Foundation.Rung0_Substrate.OrganismEvidenceGate
+import Foundation.Rung0_Substrate.PrototypeCentroidLaw
+import Foundation.Rung0_Substrate.OrganismStatisticalTests
