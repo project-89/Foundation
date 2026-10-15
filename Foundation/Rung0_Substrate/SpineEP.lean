@@ -63,8 +63,8 @@ theorem ep_on_spine_grid [NeZero m] (β : ℝ) (K0 : Coupling (Fin n)) (L : (Fin
         (fun g => -(energy K0 (gridState g)))) 0)) κ0 := by
   refine finiteTempEP β (gridUtility K0) (fun g => -(energy K0 (gridState g))) L κ0 (fun g => ?_)
   unfold gridUtility
-  have h := (hasDerivAt_id κ0).mul_const (energy K0 (gridState g))
-  simpa using h.neg
+  have h := ((hasDerivAt_id κ0).mul_const (energy K0 (gridState g))).neg
+  convert h using 1; simp
 
 /-! ## Registered nodes -/
 
