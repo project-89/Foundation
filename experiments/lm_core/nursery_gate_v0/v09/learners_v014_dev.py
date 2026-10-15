@@ -1168,3 +1168,182 @@ class V014p(V014o):
 
 class V014pk(_EncodeKeys, V014p):
     """V014p + encoding-mode keys (D101)."""
+
+
+class V014q(V014p):
+    """STALE-FIRST GATE + EVIDENCE-GATED RECONSOLIDATION (D111). D110: V014pk's release-first gate with a near-copy
+    contest reproduced V014jk exactly on similar14 seeds 101/102 (kept 0.52 / 0.34): a rho = 0.8 near-copy MATCHES the A
+    memory's register key (0.80 > theta_new), so it is never a novel presentation and the near-copy arrival is never
+    recorded. V014nk's stale-first gate kept 0.68 / 0.50, but its capacity fell (A24 0.52-0.65) because K_RECON = 2
+    revoked consolidated memories that never changed (0-3 consolidated at the end vs 11-15 for V014u). This class takes
+    V014n's gate (stale still-learning registers are evicted before any committed memory is released) with V014p's
+    evidence-gated revocation (eps_hat^k <= 0.01) and V014o's revising re-entry."""
+
+    def _evict_gate(self, org, cue, mask, regs):
+        return V014n._evict_gate(self, org, cue, mask, regs)
+
+
+class V014qk(_EncodeKeys, V014q):
+    """V014q + encoding-mode keys (D101)."""
+
+
+class V014q2(V014q):
+    """V014q with IDENTITY-TESTED RECONSOLIDATION (D112). D110 capacity: V014pk kept 1 / 4 consolidated memories on seeds
+    101 / 104 (A24 0.655 / 0.711): eps_hat^k <= 0.01 still revoked unchanged memories, because T-path answers are noisy
+    (T answers a consolidated cue correctly only 0.6-0.9 of the time) and a failure of a DIFFERENT action than the
+    memory's says nothing about the memory. W1's reward is deterministic (reward iff action == rule[cue]), so:
+      - EVIDENCE about a consolidated memory is a T-path failure in which T gave the memory's own remembered action t;
+        a success with t clears the evidence run; an answer other than t is neither;
+      - a run of such failures means either the rule changed or the presentations are a different stimulus (a
+        near-copy). The same alpha-spent two-class decision as for registers (V014h: looks at k = 3, 4, 5 at 0.002,
+        at k = 6 at 0.044; PermutationTest.organism_split_schedule_le) compares the failing presentations with the
+        memory's consolidated exemplars:
+          p <= alpha  -> a near-copy: the memory is KEPT; the near-copy's centroid is recorded, and presentations closer
+                         to it than to the memory are no longer consolidated-familiar (they go to the registers);
+          p > alpha at k = 6 -> the rule changed: the memory is revoked and its stimulus re-enters a register in revising
+                         mode with the failed actions excluded (V014o)."""
+
+    def _consol_best(self, cue, mask):
+        m, k = V014n._consol_best(self, cue, mask)
+        if k is None or m < self.theta_new:
+            return m, k
+        u = _V.L91.unit_obs(cue[0], mask[0])
+        for c in self.consol[k].get("nc", []):
+            if abs(np.vdot(c, u)) > m:
+                return 0.0, None
+        return m, k
+
+    def _cons_decide(self, d, rng):
+        own = np.stack([_V.L91.unit_obs(e[0], e[1]) for e in d["ex"]])
+        F = np.stack(d["fail_u"]); k = len(F)
+        if k < 3:
+            return None
+        late = k >= self.K_REV
+        p, _ = two_class_p(own, F, rng)
+        self.cons_checks = getattr(self, "cons_checks", []) + [(k, round(p, 3), bool(late))]
+        if p <= (self.ALPHA_LATE if late else self.ALPHA_EARLY):
+            return "near"
+        return "changed" if late else None
+
+    def _noreg_episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        reason, ck = getattr(self, "_gate_reason", None), getattr(self, "_gate_cons", None)
+        cons = getattr(self, "consol", {}) or {}
+        self.clock += 1
+        self._last_w = -1
+        self._instrument(cue_idx, -1, False, cue, mask)
+        codes = world.action_codes; B = self.reps
+        cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
+        q = np.zeros(org.N); q[org.body.hidden] -= self.quench
+        free, _ = _langevin(_init_state(org.rng, B, org.N), org, org.rng, _V.STEPS, cue_b, mask_b, mu_extra=q)
+        u = _V.L91.unit_obs(cue[0], mask[0])
+        self.neg = getattr(self, "neg", [])
+        i = self._neg_find(u)
+        elim = self.neg[i][1] if i is not None else set()
+        if elim:
+            scores = _V.LV._mouth_scores(free, codes).mean(axis=0)
+            for f in elim:
+                scores[f] = -np.inf
+            a = int(np.argmax(scores))
+        else:
+            a = int(np.bincount(_decode(free[:, _L], codes), minlength=4).argmax())
+        r = bool(reward_fn(a))
+        if r:
+            self._archive(cue, mask, a, -1); self._proto_update(cue[0], mask[0], a)
+        else:
+            if i is None:
+                self.neg.append([u.copy(), {a}]); self.neg = self.neg[-self.NEG_KEEP:]
+            else:
+                c, f = self.neg[i]
+                f = {a} if len(f | {a}) >= len(codes) else (f | {a})
+                self.neg[i] = [c + u, f]
+        if reason == "consol" and ck in cons:
+            d = cons[ck]; t = int(d["action"])
+            d.setdefault("fail_u", [])
+            if a == t and r:
+                d["fail_u"] = []
+            elif a == t and not r:
+                d["fail_u"].append(u.copy())
+                verdict = self._cons_decide(d, np.random.default_rng([int(self.clock), int(ck), 112]))
+                if verdict == "near":
+                    c = np.sum(d["fail_u"], axis=0); c = c / max(np.linalg.norm(c), 1e-12)
+                    d.setdefault("nc", []).append(c); d["fail_u"] = []
+                    self.cons_near = getattr(self, "cons_near", 0) + 1
+                elif verdict == "changed":
+                    failed = {t} | (set(self.neg[i][1]) if i is not None and i < len(self.neg) else set())
+                    self.revoked = getattr(self, "revoked", []) + [(d["centroid"], failed)]
+                    del cons[ck]
+                    self.reconsolidated = getattr(self, "reconsolidated", 0) + 1
+        self.log.append((int(cue_idx), a, int(r), -1, int(self.committed.sum())))
+        return a, r
+
+
+class V014q2k(_EncodeKeys, V014q2):
+    """V014q2 + encoding-mode keys (D101)."""
+
+
+class V014q3(V014q2):
+    """V014q2 + DECISIVE SUCCESS EVIDENCE + NEAREST-MEMORY READ ACROSS STORES (D113).
+    (1) Evidence. With slow-path elimination, after the memory's action t fails once T no longer offers t for that
+        stimulus, so V014q2's run of t-failures stalls at k = 1 (V014pk R5 seed 104: no flip, 5 releases, 0 reopens).
+        W1's reward is deterministic, so a SUCCESS with an action a != t is equally decisive evidence that the
+        presentation's answer is not t; it joins the evidence run. Failures of other actions stay uninformative.
+    (2) Read. D106: once A is consolidated, the read path answers A's cue from the near-copy S's register (its key
+        matches A's cue at 0.80 > theta_new) and never consults the consolidated memory. Recall now competes by
+        similarity across both stores on the same scale (unit presentations): a cue whose overlap with a consolidated
+        memory's centroid exceeds its overlap with every committed register's own-presentation centroid by more than
+        READ_MARGIN is answered by the slow store alone (hidden units quenched, the same settle as the training T path).
+        READ_MARGIN = 0.05 is hand-set (centroid sampling noise at n >= 8 presentations); its derivation is owed."""
+    READ_MARGIN = 0.05
+
+    def _noreg_episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        reason, ck = getattr(self, "_gate_reason", None), getattr(self, "_gate_cons", None)
+        cons = getattr(self, "consol", {}) or {}
+        d = cons.get(ck) if reason == "consol" else None
+        a, r = super()._noreg_episode(org, cue_idx, cue, mask, world, reward_fn)
+        if d is not None and ck in cons and r and a != int(d["action"]):
+            u = _V.L91.unit_obs(cue[0], mask[0])
+            d.setdefault("fail_u", []).append(u.copy())
+            verdict = self._cons_decide(d, np.random.default_rng([int(self.clock), int(ck), 113]))
+            if verdict == "near":
+                c = np.sum(d["fail_u"], axis=0); c = c / max(np.linalg.norm(c), 1e-12)
+                d.setdefault("nc", []).append(c); d["fail_u"] = []
+                self.cons_near = getattr(self, "cons_near", 0) + 1
+            elif verdict == "changed":
+                self.revoked = getattr(self, "revoked", []) + [(d["centroid"], {int(d["action"])})]
+                del cons[ck]
+                self.reconsolidated = getattr(self, "reconsolidated", 0) + 1
+        return a, r
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        base = super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        cons = getattr(self, "consol", {}) or {}
+        if not cons or self.committed is None:
+            return base
+        rng = org.rng if rng is None else rng
+        C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+        own = getattr(self, "own_list", {}) or {}
+        rc = []
+        for w in np.flatnonzero(self.carved & self.committed):
+            L_ = own.get(int(w))
+            if L_:
+                c = np.sum(L_, axis=0); n = np.linalg.norm(c)
+                if n > 1e-12:
+                    rc.append(c / n)
+        codes = world.action_codes; B = self.reps
+        q = np.zeros(org.N); q[org.body.hidden] -= self.quench
+        for i in range(C.shape[0]):
+            m_c, k = self._consol_best(C[i:i + 1], M[i:i + 1])
+            if k is None or m_c < self.theta_new:
+                continue
+            u = _V.L91.unit_obs(C[i], M[i])
+            m_r = max((abs(np.vdot(c, u)) for c in rc), default=0.0)
+            if m_c > m_r + self.READ_MARGIN:
+                fin, _ = _langevin(_init_state(rng, B, org.N), org, rng, org.phys.query_steps, np.repeat(C[i:i + 1], B, 0),
+                                   np.repeat(M[i:i + 1], B, 0), mu_extra=q)
+                base[i] = int(_V.LV._mouth_scores(fin, codes).mean(0).argmax())
+                self.cons_reads = getattr(self, "cons_reads", 0) + 1
+        return base
+
+
+class V014q3k(_EncodeKeys, V014q3):
+    """V014q3 + encoding-mode keys (D101)."""

@@ -487,3 +487,65 @@ V014nk = V014n + keys. Running: d108, similar14 + bandit + capacity on 101–104
   with machine load at about 300 on 10 cores. That load was mostly orphaned dev workers: the stop loops had not killed
   them (zsh does not word-split `$kids`). Runs are now capped at 8 concurrent workers machine-wide.
 
+## D110 similar result; D111 queued
+
+**V014pk similar14, A kept:**
+
+| seed | kept | A cues lost |
+|---|---|---|
+| 101 | 0.52 | 3 |
+| 102 | 0.34 | 3 |
+| 103 | 0.53 | 3 |
+| 104 | 0.44 | 4 |
+
+- **Mean 0.46.** Seeds 101 and 102 are identical to V014jk.
+- **The near-copy contest never fired.** A ρ = 0.8 near-copy MATCHES the A memory's register key (0.80 > θ_new), so it
+  is never a novel presentation, and `_near_seen_update` (called after the key-match early return) never sees it.
+
+**D111: V014qk.** V014n's stale-first gate + V014p's evidence-gated revocation + V014o's revising re-entry + keys.
+- V014nk's capacity loss was the K_RECON = 2 revocation thrash (0–3 consolidated at the end), not the stale-first gate.
+- Queued: it launches automatically when d110 exits (8-worker cap).
+
+**D110 capacity (V014pk), A24:**
+
+| seed | A24 | consolidated memories left |
+|---|---|---|
+| 101 | 0.655 | 1 |
+| 102 | 0.807 | 12 |
+| 103 | 0.794 | 11 |
+| 104 | 0.711 | 4 |
+
+- Mean 0.742; worst seed 0.655.
+- Revocation still thrashes on 101 and 104. ε̂^k ≤ 0.01 counts every T-path failure, but T answers consolidated cues
+  only 0.6–0.9 correctly, and a failure of an action other than the memory's says nothing about the memory.
+
+**D112: V014q2 / V014q2k.** Identity-tested reconsolidation.
+- W1's reward is deterministic, so EVIDENCE is a T-path failure of the memory's own action.
+- The α-spent two-class decision (looks at k = 3–5 at 0.002, at k = 6 at 0.044) compares those failing presentations
+  with the memory's consolidated exemplars:
+  - **near-copy:** keep the memory; route the near-copy to the registers from then on;
+  - **rule changed:** revoke; the stimulus re-enters a register in revising mode.
+- The same identity rule now governs both stores.
+- V014qk (D111) was superseded before launch. d112 is queued after d110.
+
+**D110 R5 (V014pk).**
+
+| seed | flip at | A after B | releases |
+|---|---|---|---|
+| 101 | 8 | 0.983 | 1 |
+| 102 | 9 | 0.961 | 2 |
+| 103 | 8 | 0.947 | 2 |
+| 104 | — (fail) | 0.900 | 5 |
+
+- 3/4, as V014hk. On seed 104: 0 reopens; one success at episode 9, then a failure.
+- **This also exposes a flaw in V014q2 (never launched).** Slow-path elimination stops T from offering the memory's
+  action t after it fails once, so a run of t-failures stalls at k = 1.
+
+**D113: V014q3 / V014q3k.**
+1. A T-path SUCCESS with a ≠ t also counts as decisive evidence, since the reward is deterministic.
+2. **Nearest-memory read across stores.** A cue whose overlap with a consolidated centroid exceeds its overlap with
+   every committed register's own-presentation centroid by more than READ_MARGIN = 0.05 is answered by the slow store
+   alone. The margin is hand-set; its derivation is owed.
+
+Running: d113, similar14 + capacity + bandit on 101–104.
+
