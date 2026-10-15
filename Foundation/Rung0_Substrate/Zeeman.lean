@@ -206,7 +206,7 @@ theorem zeemanEarPhaseEP {JointCfg : Type*} [Fintype JointCfg] [Nonempty JointCf
 
 /-- (i): the phase-clamp energy is bounded below (the strongest target). -/
 def node_zeemanEnergy_bddBelow : NodeMeta :=
-  { decl := ``zeemanEnergy_bddBelow, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``zeemanEnergy_bddBelow, rung := 0, kind := .proven, root := .rooted,
     title := "PHASE-CLAMP/ZEEMAN energy bounded below E_in = −∑ hᵢ cos(θᵢ−φᵢ) ≥ −∑|hᵢ| (Real.abs_cos_le_one, the exact step the ω-tilt's LINEAR term ωᵢθᵢ cannot take — no abs_id_le_one). Periodicity ⇒ bounded ⇒ Gibbs ⇒ EP applies; the EP-clean input channel that dissolves THE FORK",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(i); mirrors Kuramoto.lean:51 kuramoto_bddBelow single-index; contrast THE_EAR §2.2 (ω-tilt fails bddBelow)" }
 
@@ -218,7 +218,7 @@ def node_drivenEnergy_bddBelow : NodeMeta :=
 
 /-- (iii): the Zeeman force field is DIAGONAL — the H_FS crux. -/
 def node_zeeman_hasGradientAt : NodeMeta :=
-  { decl := ``zeeman_hasGradientAt, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``zeeman_hasGradientAt, rung := 0, kind := .proven, root := .rooted,
     title := "PHASE-CLAMP force field (∇E_in)ₖ = hₖ sin(θₖ−φₖ) — DIAGONAL per-site (HasFDerivAt chain + Riesz toDual(eᵢ)=projᵢ, mirror of kuramoto_hasGradientAt). H_FS = ∂(force)/∂(param) is DIAGONAL in the site basis, generically full-rank, NOT the ω-tilt's identity — the crux of soft-mode driving (iii)",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(iii); mirrors Kuramoto.lean:79 kuramoto_hasGradientAt (single single_i, no eᵢ−eⱼ)" }
 

@@ -139,7 +139,9 @@ def spineRootedObjects : List Name := [
   ``Foundation.Rung0.JointCoherenceAscent.phaseGrad,   -- SpineCoherenceAscent.phaseDrift_unit_eq_neg_phaseGrad
   ``Foundation.Rung0.JointCoherenceAscent.freeCapital, -- SpineCoherenceAscent.freeCapital_eq_spine
   ``Foundation.Rung0.SpineFamiliarity.registerEnergy,  -- SpineFamiliarity.star_energy_eq_register
-  ``Foundation.Rung0.SpineEP.gridUtility]              -- SpineEP.gridUtility_eq_neg_energy
+  ``Foundation.Rung0.SpineEP.gridUtility,              -- SpineEP.gridUtility_eq_neg_energy
+  ``Foundation.Rung0.zeemanEnergy,                     -- SpineDrive.energy_clamp_eq_driven
+  ``Foundation.Rung0.zeemanGrad]                       -- SpineDrive.phaseDrift_clamp_free
 
 /-- Does any constant in `start` reach a spine-rooted object through Foundation definitions? -/
 partial def reachesSpine (env : Environment) (start : List Name) : Bool :=
