@@ -750,7 +750,7 @@ def node_finiteFourierTaylorEnvelope : NodeMeta :=
   { decl := ``finiteFourierGenerator_dyadic_eventually_uniform
     rung := 0
     kind := .proven
-    root := .unrooted
+    root := .mathematics
     title := "FINITE FOURIER TAYLOR ENVELOPE: explicit coefficient/frequency moments yield configuration-uniform dyadic generator consistency"
     paper := "Concrete finite trigonometric class for the seam-safe thermal torus generator" }
 

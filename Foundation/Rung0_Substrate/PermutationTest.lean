@@ -1,0 +1,207 @@
+/-
+Rung 0 (mathematics, used by the organism) — VALIDITY OF PERMUTATION P-VALUES.
+
+The nursery organism decides two things by permutation tests:
+* the pattern-separation split (v0.14 dev, `learners_v014_dev.two_class_p`): are the failing presentations of a memory a
+  DIFFERENT stimulus? 199 relabelings of the pooled own + failing presentations, reject "same stimulus" when p <= 0.05;
+* R1's decode null (`suites_v013.suite_r1y`): 100 shuffled-cue relabelings.
+Both rest on one fact: under exchangeability the Monte Carlo permutation p-value `(1 + #{replicates >= observed}) /
+(m + 1)` is SUPER-UNIFORM, `P(p <= alpha) <= alpha`. This file proves it.
+
+WHAT IS PROVEN (kernel-checked; Mathlib only):
+* `card_nAbove_lt_le`: at most `k` coordinates of any real vector have fewer than `k` other coordinates at least as large
+  (ties counted against the coordinate: the conservative rank).
+* `nAbove_comp_swap`: relabeling by the transposition `(0 i)` moves the count at `i` to the count at `0`.
+* `measurableSet_nAbove_lt`: the events are measurable.
+* `perm_pvalue_valid`: for an exchangeable law `mu` on `(m + 1)`-vectors (invariant under every relabeling),
+  `mu {fewer than k replicates >= observed} <= k / (m + 1)`.
+* `perm_pvalue_le_alpha`: `mu {p <= alpha} <= alpha` for every `alpha >= 0`.
+
+SCOPE (do not round up):
+- Exchangeability of the statistic vector is the HYPOTHESIS (it holds under the null when the replicates are computed from
+  uniformly random relabelings of exchangeable observations: the standard Monte Carlo argument, not formalized here).
+- For the split test the null is "the own and failing presentations are exchangeable" (a genuine rule change leaves the
+  presentation distribution unchanged). Selection of the OWN presentations by reward is a modelling caveat, not covered.
+- Validity only (type I error). Power (D85: PROTECT 0.91 / 0.98 at k = 4 / 8 failures, rho = 0.8) is empirical.
+-/
+import Mathlib
+import Foundation.Meta
+
+namespace Foundation.Rung0.PermutationTest
+
+open MeasureTheory Finset
+
+variable {n : ℕ}
+
+/-- The number of OTHER coordinates whose value is at least the value at `i` (ties count against `i`). -/
+noncomputable def nAbove (x : Fin n → ℝ) (i : Fin n) : ℕ :=
+  (univ.filter (fun j => j ≠ i ∧ x i ≤ x j)).card
+
+/-- At most `k` coordinates have fewer than `k` other coordinates at least as large. -/
+theorem card_nAbove_lt_le (x : Fin n → ℝ) (k : ℕ) :
+    (univ.filter (fun i => nAbove x i < k)).card ≤ k := by
+  by_contra h
+  rw [not_le] at h
+  set S := univ.filter (fun i => nAbove x i < k) with hS
+  have hne : S.Nonempty := by
+    rw [← Finset.card_pos]; omega
+  obtain ⟨i, hi, hmin⟩ := S.exists_min_image x hne
+  have hsub : S.erase i ⊆ univ.filter (fun j => j ≠ i ∧ x i ≤ x j) := by
+    intro j hj
+    rw [Finset.mem_erase] at hj
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact ⟨hj.1, hmin j hj.2⟩
+  have hcard := Finset.card_le_card hsub
+  rw [Finset.card_erase_of_mem hi] at hcard
+  have hk : nAbove x i < k := (Finset.mem_filter.mp hi).2
+  unfold nAbove at hk
+  omega
+
+/-- Relabeling by the transposition `(0 i)` moves the count at `i` to the count at `0`. -/
+theorem nAbove_comp_swap {m : ℕ} (x : Fin (m + 1) → ℝ) (i : Fin (m + 1)) :
+    nAbove (x ∘ Equiv.swap 0 i) 0 = nAbove x i := by
+  unfold nAbove
+  apply Finset.card_bij (fun j _ => Equiv.swap 0 i j)
+  · intro j hj
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Function.comp, Equiv.swap_apply_left] at hj ⊢
+    refine ⟨?_, hj.2⟩
+    intro h
+    apply hj.1
+    have := congrArg (Equiv.swap 0 i) h
+    simpa using this
+  · intro a _ b _ h
+    exact (Equiv.swap 0 i).injective h
+  · intro j hj
+    refine ⟨Equiv.swap 0 i j, ?_, by simp⟩
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Function.comp, Equiv.swap_apply_left,
+      Equiv.swap_apply_self] at hj ⊢
+    refine ⟨?_, hj.2⟩
+    intro h
+    apply hj.1
+    have := congrArg (Equiv.swap 0 i) h
+    simpa using this
+
+/-- The event "fewer than `k` other coordinates are at least the one at `i`" is measurable. -/
+theorem measurableSet_nAbove_lt {m : ℕ} (i : Fin (m + 1)) (k : ℕ) :
+    MeasurableSet {x : Fin (m + 1) → ℝ | nAbove x i < k} := by
+  classical
+  set g : (Fin (m + 1) → ℝ) → ℝ := fun x => ∑ j, (if j ≠ i ∧ x i ≤ x j then (1 : ℝ) else 0) with hg
+  have h : ∀ x, (nAbove x i : ℝ) = g x := by
+    intro x
+    simp only [nAbove, hg, Finset.card_filter, Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+  have hm : Measurable g := by
+    apply Finset.measurable_sum
+    intro j _
+    by_cases hj : j = i
+    · simp [hj]
+    · have hs : MeasurableSet {x : Fin (m + 1) → ℝ | j ≠ i ∧ x i ≤ x j} := by
+        simp only [hj, ne_eq, not_false_eq_true, true_and]
+        exact measurableSet_le (measurable_pi_apply i) (measurable_pi_apply j)
+      exact Measurable.ite hs measurable_const measurable_const
+  have hset : {x : Fin (m + 1) → ℝ | nAbove x i < k} = g ⁻¹' Set.Iio (k : ℝ) := by
+    ext x
+    simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_Iio, ← h x]
+    exact_mod_cast Iff.rfl
+  rw [hset]
+  exact hm measurableSet_Iio
+
+/-- **PERMUTATION P-VALUE VALIDITY (Monte Carlo form).** Let `x 0` be the observed statistic and `x 1, …, x m` its
+permutation replicates, with an EXCHANGEABLE joint law `μ` (invariant under every relabeling of the `m + 1` indices; this
+holds under the null when the replicates come from uniformly random relabelings of exchangeable data). Then the event
+"fewer than `k` replicates are at least the observed value", i.e. the permutation p-value `(1 + #{j ≥ 1 : x j ≥ x 0}) /
+(m + 1)` is at most `k / (m + 1)`, has probability at most `k / (m + 1)`. -/
+theorem perm_pvalue_valid {m : ℕ} (μ : Measure (Fin (m + 1) → ℝ)) [IsProbabilityMeasure μ]
+    (hexch : ∀ σ : Equiv.Perm (Fin (m + 1)), μ.map (fun x => x ∘ σ) = μ) (k : ℕ) :
+    μ {x | nAbove x 0 < k} ≤ (k : ENNReal) / (m + 1) := by
+  classical
+  set A : Fin (m + 1) → Set (Fin (m + 1) → ℝ) := fun i => {x | nAbove x i < k} with hAdef
+  have hA : ∀ i, MeasurableSet (A i) := fun i => measurableSet_nAbove_lt i k
+  have heq : ∀ i, μ (A i) = μ (A 0) := by
+    intro i
+    have hmeas : Measurable (fun x : Fin (m + 1) → ℝ => x ∘ Equiv.swap 0 i) :=
+      measurable_pi_lambda _ (fun j => measurable_pi_apply _)
+    have hpre : (fun x : Fin (m + 1) → ℝ => x ∘ Equiv.swap 0 i) ⁻¹' (A 0) = A i := by
+      ext x
+      simp only [hAdef, Set.mem_preimage, Set.mem_setOf_eq, nAbove_comp_swap]
+    rw [← hpre, ← Measure.map_apply hmeas (hA 0), hexch]
+  have hpt : ∀ x, ∑ i, (A i).indicator (fun _ => (1 : ENNReal)) x ≤ k := by
+    intro x
+    have : ∑ i, (A i).indicator (fun _ => (1 : ENNReal)) x = ((univ.filter (fun i => nAbove x i < k)).card : ENNReal) := by
+      simp only [Set.indicator_apply, hAdef, Set.mem_setOf_eq]
+      rw [Finset.sum_boole]
+    rw [this]
+    exact_mod_cast card_nAbove_lt_le x k
+  have hsum : ∑ i, μ (A i) ≤ k := by
+    calc ∑ i, μ (A i) = ∑ i, ∫⁻ x, (A i).indicator (fun _ => (1 : ENNReal)) x ∂μ := by
+          refine Finset.sum_congr rfl (fun i _ => ?_)
+          rw [lintegral_indicator_const (hA i), one_mul]
+      _ = ∫⁻ x, ∑ i, (A i).indicator (fun _ => (1 : ENNReal)) x ∂μ := by
+          rw [lintegral_finsetSum]
+          intro i _
+          exact measurable_const.indicator (hA i)
+      _ ≤ ∫⁻ _x, (k : ENNReal) ∂μ := lintegral_mono hpt
+      _ = k := by simp
+  have hmul : ((m : ENNReal) + 1) * μ (A 0) ≤ k := by
+    calc ((m : ENNReal) + 1) * μ (A 0) = ∑ _i : Fin (m + 1), μ (A 0) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring
+      _ = ∑ i, μ (A i) := Finset.sum_congr rfl (fun i _ => (heq i).symm)
+      _ ≤ k := hsum
+  rw [ENNReal.le_div_iff_mul_le (Or.inl (by positivity)) (Or.inl (by simp))]
+  rw [mul_comm]; exact hmul
+
+/-- **THE ORGANISM'S RULE "p ≤ α".** With `m` permutation replicates, the permutation p-value
+`p = (1 + #{j ≥ 1 : x j ≥ x 0}) / (m + 1)` of an exchangeable statistic vector satisfies `P(p ≤ α) ≤ α` for every `α ≥ 0`
+(the organism's split test uses `m = 199`, `α = 0.05`; R1's decode null uses `m = 100`). -/
+theorem perm_pvalue_le_alpha {m : ℕ} (μ : Measure (Fin (m + 1) → ℝ)) [IsProbabilityMeasure μ]
+    (hexch : ∀ σ : Equiv.Perm (Fin (m + 1)), μ.map (fun x => x ∘ σ) = μ) {α : ℝ} (hα : 0 ≤ α) :
+    μ {x | (1 + (nAbove x 0 : ℝ)) / (m + 1) ≤ α} ≤ ENNReal.ofReal α := by
+  set k : ℕ := ⌊α * (m + 1)⌋₊ with hk
+  have hpos : (0 : ℝ) < m + 1 := by positivity
+  have hset : {x : Fin (m + 1) → ℝ | (1 + (nAbove x 0 : ℝ)) / (m + 1) ≤ α} = {x | nAbove x 0 < k} := by
+    ext x
+    simp only [Set.mem_setOf_eq]
+    rw [div_le_iff₀ hpos, hk]
+    constructor
+    · intro h
+      have h1 : ((nAbove x 0 + 1 : ℕ) : ℝ) ≤ α * (m + 1) := by push_cast; linarith
+      have h2 := Nat.le_floor h1
+      omega
+    · intro h
+      have h1 : nAbove x 0 + 1 ≤ ⌊α * (m + 1)⌋₊ := h
+      have h2 : ((nAbove x 0 + 1 : ℕ) : ℝ) ≤ α * (m + 1) :=
+        le_trans (by exact_mod_cast h1) (Nat.floor_le (by positivity))
+      push_cast at h2; linarith
+  rw [hset]
+  refine le_trans (perm_pvalue_valid μ hexch k) ?_
+  have hkle : (k : ℝ) / (m + 1) ≤ α := by
+    rw [div_le_iff₀ hpos]; exact Nat.floor_le (by positivity)
+  have e1 : ENNReal.ofReal ((m : ℝ) + 1) = (m : ENNReal) + 1 := by
+    rw [ENNReal.ofReal_add (by positivity) zero_le_one, ENNReal.ofReal_natCast, ENNReal.ofReal_one]
+  have : (k : ENNReal) / (m + 1) = ENNReal.ofReal ((k : ℝ) / (m + 1)) := by
+    rw [ENNReal.ofReal_div_of_pos hpos, e1, ENNReal.ofReal_natCast]
+  rw [this]
+  exact ENNReal.ofReal_le_ofReal hkle
+
+/-! ## Registered nodes -/
+
+open Foundation.Meta in
+def node_perm_pvalue_valid : NodeMeta :=
+  { decl := ``perm_pvalue_valid, rung := 0, kind := .proven, root := .mathematics,
+    imports := ["SCOPE: exchangeability of the statistic vector is a hypothesis (the Monte Carlo relabeling argument is not formalized)"],
+    title := "PERMUTATION P-VALUE VALIDITY: for an exchangeable statistic vector, P(fewer than k of m replicates >= observed) <= k/(m+1)",
+    paper := "PermutationTest.lean; organism split test (learners_v014_dev.two_class_p) and R1 decode null (suites_v013.suite_r1y)" }
+
+open Foundation.Meta in
+def node_perm_pvalue_le_alpha : NodeMeta :=
+  { decl := ``perm_pvalue_le_alpha, rung := 0, kind := .proven, root := .mathematics,
+    imports := ["SCOPE: exchangeability of the statistic vector is a hypothesis (the Monte Carlo relabeling argument is not formalized)"],
+    title := "THE ORGANISM'S RULE p <= alpha: the Monte Carlo permutation p-value (1 + #{replicates >= observed})/(m+1) satisfies P(p <= alpha) <= alpha",
+    paper := "PermutationTest.lean; v0.14 split rule alpha = 0.05 with 199 relabelings; R1 null with 100" }
+
+open Foundation.Meta in
+def node_card_nAbove_lt_le : NodeMeta :=
+  { decl := ``card_nAbove_lt_le, rung := 0, kind := .proven, root := .mathematics,
+    title := "At most k coordinates of a real vector have fewer than k other coordinates at least as large (conservative rank count)",
+    paper := "PermutationTest.lean" }
+
+end Foundation.Rung0.PermutationTest

@@ -620,7 +620,7 @@ def node_sparseMarkov_secondLaw : NodeMeta :=
   { decl := ``ReversibleSparseMarkovRates.entropyProduction_nonnegative
     rung := 0
     kind := .proven
-    root := .unrooted
+    root := .mathematics
     title := "SPARSE REVERSIBLE SECOND LAW: reciprocal positive support suffices for nonnegative finite entropy production; absent edges contribute exactly zero"
     paper := "Sparse finite-state stochastic thermodynamics" }
 
@@ -628,7 +628,7 @@ def node_sparseNoisyKuramoto_localDetailedBalance : NodeMeta :=
   { decl := ``sparseNoisyKuramoto_localDetailedBalance
     rung := 0
     kind := .proven
-    root := .unrooted
+    root := .rooted
     title := "LOCAL NOISY KURAMOTO LAW: exact one-site phase moves obey Boltzmann local detailed balance on the certified finite Kuramoto energy landscape"
     paper := "Local finite oscillator thermalization; continuum limit deferred" }
 
@@ -636,7 +636,7 @@ def node_sparseNoisyKuramoto_hTheorem : NodeMeta :=
   { decl := ``sparseNoisyKuramoto_relativeEntropyVelocity
     rung := 0
     kind := .proven
-    root := .unrooted
+    root := .rooted
     title := "LOCAL OSCILLATOR H THEOREM: single-site noisy Kuramoto dynamics dissipate relative entropy exactly as minus sparse entropy production"
     paper := "Oscillatory-system thermodynamics program" }
 

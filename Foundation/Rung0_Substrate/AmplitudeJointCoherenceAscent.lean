@@ -472,12 +472,12 @@ def node_driven_joint_integral_balance : NodeMeta :=
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4" }
 
 def node_sl_joint_coherence_ascent : NodeMeta :=
-  { decl := ``sl_joint_coherence_ascent, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``sl_joint_coherence_ascent, rung := 0, kind := .proven, root := .rooted, imports := ["SCOPE: rooted only for V = Landau (uniform parameters) and bond strengths k >= 0 (SpineStuartLandau)"],
     title := "AMPLITUDE JOINT COHERENCE ASCENT: Stuart–Landau units (any V) + amplitude-weighted bulk CLR make Σk a a cosΔθ − ΣV − ΣU non-decreasing",
     paper := "STUART_LANDAU_CLR_SEAM_PREREG_V1 §3 (deferred amplitude-weighted CLR); scope: real symmetric couplings, no rotation" }
 
 def node_sl_driven_capital_balance : NodeMeta :=
-  { decl := ``sl_driven_capital_balance, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``sl_driven_capital_balance, rung := 0, kind := .proven, root := .rooted, imports := ["SCOPE: rooted only for V = Landau (uniform parameters) and bond strengths k >= 0 (SpineStuartLandau)"],
     title := "Driven SL capital balance: with a moving clamp/nudge u(t), d𝒞/dt = D + Σ(x u̇x + y u̇y) ≥ drive power",
     paper := "nursery organism physics (v05/organism.py H_drive); scope as sl_joint_coherence_ascent" }
 

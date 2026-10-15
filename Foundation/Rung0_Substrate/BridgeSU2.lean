@@ -133,22 +133,22 @@ theorem toMatrixℂ_tangentProj {z g : ℍ} (hz : ⟪z, z⟫ = 1) :
 /-! ### Node records — Rung 0 (bridge 2). -/
 
 def node_tangentProj_linearIsometryEquiv : NodeMeta :=
-  { decl := ``tangentProj_linearIsometryEquiv, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``tangentProj_linearIsometryEquiv, rung := 0, kind := .proven, root := .mathematics,
     title := "BRIDGE 2b — VECTOR-FIELD INVARIANCE (general): the mother-primitive generic unit-sphere tangent projection tangentProj z g = g − ⟪g,z⟫z is EQUIVARIANT under any linear isometry f (f∘P_z = P_{f z}∘f), via LinearIsometryEquiv.inner_map_map — the tangent field is natural under isometric identification of the constraint sphere",
     paper := "BRIDGE_SU2_2026-07-22.md; closes mother-primitive bridge (2) vector-field invariance on the upstream SU(2)≅S³ iso" }
 
 def node_tangentProj_quaternion_sphere : NodeMeta :=
-  { decl := ``tangentProj_quaternion_sphere, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``tangentProj_quaternion_sphere, rung := 0, kind := .proven, root := .mathematics,
     title := "GENERIC S³ vector-field invariance (RESCOPED): the generic unit-sphere tangent projection pulled back through the ℝ⁴-ISOMETRY Quaternion.linearIsometryEquivTuple (ℍ≅ℝ⁴, unit sphere S³) equals the quaternion-side projection. GT: this routes through ℝ⁴, NOT the genuine SU(2) map. Generic S³ result; the GENUINE SU(2) transport (through toMatrixℂ, ×2 metric handled) is toMatrixℂ_tangentProj.",
     paper := "BRIDGE_SU2_2026-07-22.md; GENERIC (ℝ⁴ isometry); genuine SU(2) route = toMatrixℂ_tangentProj" }
 
 def node_frobReInner_toMatrixℂ : NodeMeta :=
-  { decl := ``frobReInner_toMatrixℂ, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``frobReInner_toMatrixℂ, rung := 0, kind := .proven, root := .mathematics,
     title := "BRIDGE 2 — METRIC-DOUBLING LEMMA (GT-requested): the GENUINE SU(2) representation Quaternion.toMatrixℂ scales the real Frobenius inner product by exactly 2: ⟪toMatrixℂ p, toMatrixℂ q⟫_F = 2·⟪p,q⟫. The ×2 is Tr I₂ from the 2×2 embedding. Proof: toMatrixℂ *-hom ((toMatrixℂ p)ᴴ=toMatrixℂ(star p)) + multiplicative + Tr(toMatrixℂ w)=2 Re w. Load-bearing normalization for the non-isometric SU(2) transport.",
     paper := "BRIDGE_SU2_2026-07-22.md; the ×2 Frobenius factor; QuaternionSU2.toMatrixℂ_conjTranspose/_trace" }
 
 def node_toMatrixℂ_tangentProj : NodeMeta :=
-  { decl := ``toMatrixℂ_tangentProj, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``toMatrixℂ_tangentProj, rung := 0, kind := .proven, root := .mathematics,
     title := "BRIDGE 2 — GENUINE SU(2) VECTOR-FIELD INVARIANCE (defect-1 repair): for unit z (toMatrixℂ z ∈ SU(2)), the mother-primitive projection pushed through the GENUINE representation toMatrixℂ equals the HOMOGENEOUS Frobenius tangent projection at the SU(2) matrix: toMatrixℂ(tangentProj z g)=frobTangentProj(toMatrixℂ z)(toMatrixℂ g). Routes through Matrix.specialUnitaryGroup, NOT ℝ⁴; the ×2 conformal factor (2⟪g,z⟫/2⟪z,z⟫) is carried explicitly and cancels. Load-bearing: frobReInner_toMatrixℂ.",
     paper := "BRIDGE_SU2_2026-07-22.md; genuine toMatrixℂ transport with ×2 handled" }
 

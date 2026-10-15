@@ -63,17 +63,17 @@ theorem slFlow_rate_nonpositive_of_residualPower_le {n : ℕ} (μ ω c : Fin n �
   linarith
 
 def node_slPotentialGrad_inner_slFlow : NodeMeta :=
-  { decl := ``slPotentialGrad_inner_slFlow, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``slPotentialGrad_inner_slFlow, rung := 0, kind := .proven, root := .rooted,
     title := "STUART–LANDAU INSTANTANEOUS ENERGY RATE: gradient paired with the full field equals minus gradient norm-square plus exact rotational/directed residual work; SCOPE: pointwise only",
     paper := "LMFORMAL-0021; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §5" }
 
 def node_slPotential_slFlow_hasDerivAt : NodeMeta :=
-  { decl := ``slPotential_slFlow_hasDerivAt, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``slPotential_slFlow_hasDerivAt, rung := 0, kind := .proven, root := .rooted,
     title := "STUART–LANDAU TRAJECTORY ENERGY RATE: a trajectory matching the declared field has the exact instantaneous potential derivative; SCOPE: no sustained descent, stability, or convergence",
     paper := "LMFORMAL-0021; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §5" }
 
 def node_abs_slResidualPower_le : NodeMeta :=
-  { decl := ``abs_slResidualPower_le, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``abs_slResidualPower_le, rung := 0, kind := .proven, root := .rooted,
     title := "STUART–LANDAU RESIDUAL-WORK BOUND: absolute residual power is bounded by gradient norm times residual norm via Cauchy–Schwarz; SCOPE: instantaneous bound only",
     paper := "LMFORMAL-0021; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §5" }
 

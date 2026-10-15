@@ -140,17 +140,17 @@ theorem twistedTwist_active :
 /-! ### Node records — Rung 0. -/
 
 def node_twistedBondEnergy_channel_split : NodeMeta :=
-  { decl := ``twistedBondEnergy_channel_split, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``twistedBondEnergy_channel_split, rung := 0, kind := .proven, root := .rooted,
     title := "Twisted bond splits into a symmetric cos-channel weight J·cosΔ and a J·sinΔ current-channel weight (Real.cos_sub decomposition)",
     paper := "LMH_BOND_ALGEBRA_2026-07-20.md §1.4" }
 
 def node_twistedWeight_inert : NodeMeta :=
-  { decl := ``twistedWeight_inert, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``twistedWeight_inert, rung := 0, kind := .proven, root := .mathematics,
     title := "DATA/CONTROL SEPARATION (inert leg): an antisymmetric WEIGHT stores zero twisted-bond energy — cites the frozen kuramotoEnergy_antisym_eq_zero (Cancellation)",
     paper := "LMH_BOND_ALGEBRA_2026-07-20.md §1.4; instantiates frozen Cancellation" }
 
 def node_twistedTwist_active : NodeMeta :=
-  { decl := ``twistedTwist_active, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``twistedTwist_active, rung := 0, kind := .proven, root := .rooted,
     title := "DATA/CONTROL SEPARATION (ACTIVE leg, LOAD-BEARING): an antisymmetric TWIST is non-inert on the current channel inside a reciprocal energy — the SAME object that is inert as a WEIGHT (Cancellation)",
     paper := "LMH_BOND_ALGEBRA_2026-07-20.md §1.4, §4.1" }
 

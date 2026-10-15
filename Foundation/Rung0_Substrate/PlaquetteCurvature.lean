@@ -96,7 +96,7 @@ def node_plaquette_so3 : NodeMeta :=
     paper := "LMH_PLAQUETTE_MULTIPLIER_2026-07-20.md §1, §6" }
 
 def node_flatHolonomy_append : NodeMeta :=
-  { decl := ``flatHolonomy_append, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``flatHolonomy_append, rung := 0, kind := .proven, root := .rooted,
     title := "Flat path holonomy is additive: Hol(p++q)=Hol p+Hol q (abelian sum) — the sums-vs-products contrast to the curvature bracket",
     paper := "LMH_BOND_ALGEBRA_2026-07-20.md §2.1" }
 

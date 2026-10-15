@@ -164,12 +164,12 @@ theorem frobReInner_riesz_generic {E : Type*} [NormedAddCommGroup E] [InnerProdu
 /-! ### Node records — Rung 0 (bridge 1: Riesz representation). -/
 
 def node_bondReLin_eq_frobReInner : NodeMeta :=
-  { decl := ``bondReLin_eq_frobReInner, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``bondReLin_eq_frobReInner, rung := 0, kind := .proven, root := .mathematics,
     title := "NON-ABELIAN BRIDGE (1) — RIESZ REPRESENTATION: the mother primitive's ambient DIFFERENTIAL bondReLin R V (U↦Re Tr(UᴴRV)) equals inner-with-gradient-vector for the real Frobenius inner product ⟪A,B⟫_F=Re Tr(AᴴB): bondReLin R V U = ⟪R·V, U⟫_F. Gradient VECTOR = R·V explicit (energy gradient −K·R·V = the −R·z_j form). Closes bridge 1 zero-sorry on the SAME flat ambient space the differential lives on.",
     paper := "MOTHER_PRIMITIVE_2026-07-21.md Target 5 bridge (1); load-bearing bondReLin + Matrix.trace_conjTranspose/conjTranspose_mul/Complex.conj_re" }
 
 def node_bondReTr_hasGradientAt : NodeMeta :=
-  { decl := ``bondReTr_hasGradientAt, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``bondReTr_hasGradientAt, rung := 0, kind := .proven, root := .mathematics,
     title := "NON-ABELIAN BRIDGE (1) — gradient form: the bond's Fréchet differential (bondReTr_hasFDerivAt) acts as δU ↦ ⟪R·V, δU⟫_F — the differential IS inner-product-with-the-explicit-gradient-vector R·V. Differential→gradient upgrade of the Mathlib dodge.",
     paper := "MOTHER_PRIMITIVE_2026-07-21.md Target 5 bridge (1); combines bondReTr_hasFDerivAt + bondReLin_eq_frobReInner" }
 

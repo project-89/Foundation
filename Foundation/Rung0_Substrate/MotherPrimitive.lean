@@ -232,17 +232,17 @@ def node_motherEnergy_bond_symm : NodeMeta :=
     paper := "MOTHER_PRIMITIVE_2026-07-21.md §4; roots on matrixBond_reciprocal" }
 
 def node_bondReTr_hasFDerivAt : NodeMeta :=
-  { decl := ``bondReTr_hasFDerivAt, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``bondReTr_hasFDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "MOTHER PRIMITIVE — THE MATHLIB DODGE: the ambient bond U↦Re Tr(UᴴRV) is ℝ-linear on the FLAT matrix space, so its DIFFERENTIAL is an ordinary Fréchet fderiv (= its own linear map bondReLin), NO Lie-group Riemannian gradient invoked (this is the differential, NOT the gradient vector — Riesz step is deferred bridge 1)",
     paper := "MOTHER_PRIMITIVE_2026-07-21.md §4 (C3)" }
 
 def node_tangentProj_tangent : NodeMeta :=
-  { decl := ``tangentProj_tangent, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``tangentProj_tangent, rung := 0, kind := .proven, root := .mathematics,
     title := "MOTHER PRIMITIVE — generic unit-sphere tangent projection (a): P_z g = g − ⟪g,z⟫z lands in the unit-norm constraint tangent space (⟪P_z g,z⟫=0) — the generic flat-space projection; identification with intrinsic SU(2)/Lohe descent is deferred (bridges 2 & 3)",
     paper := "MOTHER_PRIMITIVE_2026-07-21.md §4 (C3), tangent projection" }
 
 def node_tangentProj_idem : NodeMeta :=
-  { decl := ``tangentProj_idem, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``tangentProj_idem, rung := 0, kind := .proven, root := .mathematics,
     title := "MOTHER PRIMITIVE — generic unit-sphere tangent projection (b): P_z is idempotent (P_z∘P_z = P_z) — with (a) certifies it as the orthogonal projection onto the generic unit-sphere constraint tangent space (SU(2)/Lohe identification deferred, bridges 2 & 3)",
     paper := "MOTHER_PRIMITIVE_2026-07-21.md §4 (C3), tangent projection" }
 

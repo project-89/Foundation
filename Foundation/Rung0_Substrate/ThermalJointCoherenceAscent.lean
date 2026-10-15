@@ -289,7 +289,7 @@ theorem boltzmannRates_realize (attempts : FiniteNoisyOscillatorThermodynamics.S
 
 /-- Node records. -/
 def node_thermal_joint_dissipation : NodeMeta :=
-  { decl := ``thermal_joint_dissipation, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``thermal_joint_dissipation, rung := 0, kind := .proven, root := .mathematics,
     title := "Thermal joint dissipation: detailed-balance phase noise at the current couplings + mobility-weighted coupling gradient on ensemble alignment raise ⟨A⟩+T·S−ΣU at rate T·σ + Σ m(U′−⟨c⟩)²",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (thermal extension of JointCoherenceAscent)" }
 
@@ -304,7 +304,7 @@ def node_thermal_joint_ascent_hebbian : NodeMeta :=
     paper := "corpus LT-67 CLR potential theory (adiabatic single bond); this file (joint, finite grid)" }
 
 def node_thermalCapital_equilibrium_bridge : NodeMeta :=
-  { decl := ``thermalCapital_eq_equilibrium_sub_negentropy, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``thermalCapital_eq_equilibrium_sub_negentropy, rung := 0, kind := .proven, root := .mathematics,
     title := "Thermal capital = T log Z_T(k) − ΣU − T·D(q‖Gibbs_T(k)): free capital is equilibrium capital minus thermal negentropy",
     paper := "FiniteNonequilibriumFreeEnergy (F[p]−F_eq = T·D) specialized to the coupling-weighted alignment energy" }
 

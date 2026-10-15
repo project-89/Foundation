@@ -168,12 +168,12 @@ theorem oneSiteRotation_no_scalarPotential :
   linarith
 
 def node_slDirectedDiffusive_no_scalarPotential : NodeMeta :=
-  { decl := ``slDirectedDiffusive_no_scalarPotential, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``slDirectedDiffusive_no_scalarPotential, rung := 0, kind := .proven, root := .rooted,
     title := "DIRECTED CARTESIAN DIFFUSION OBSTRUCTION: unequal off-diagonal coupling blocks forbid a global C² Euclidean scalar-gradient representation of the named finite diffusive field; SCOPE: no claim about Lyapunov functions, other metrics, or local restrictions",
     paper := "LMFORMAL-0022; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §5" }
 
 def node_oneSiteRotation_no_scalarPotential : NodeMeta :=
-  { decl := ``oneSiteRotation_no_scalarPotential, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``oneSiteRotation_no_scalarPotential, rung := 0, kind := .proven, root := .rooted,
     title := "ONE-SITE ROTATION OBSTRUCTION: explicit cross derivatives -1 and +1 at zero forbid a global C² Euclidean scalar potential for unit Cartesian rotation; SCOPE: named field and metric only",
     paper := "LMFORMAL-0022; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §5" }
 

@@ -402,7 +402,7 @@ def node_sparsePathIntegralFluctuationTheorem : NodeMeta :=
   { decl := ``integral_fluctuation_theorem
     rung := 0
     kind := .proven
-    root := .unrooted
+    root := .mathematics
     title := "SPARSE INTEGRAL FLUCTUATION THEOREM: reversible zero support pairs impossible paths exactly, and the normalized supported path law satisfies expectation exp(-Sigma)=1"
     paper := "Support-aware finite path thermodynamics" }
 
@@ -410,7 +410,7 @@ def node_sparseNoisyKuramotoIntegralFluctuationTheorem : NodeMeta :=
   { decl := ``sparseNoisyKuramoto_integralFluctuationTheorem
     rung := 0
     kind := .proven
-    root := .unrooted
+    root := .rooted
     title := "LOCAL NOISY KURAMOTO FLUCTUATION LAW: uniformized one-site oscillator trajectories satisfy the exact support-aware integral fluctuation theorem"
     paper := "Finite local thermal Kuramoto paths; continuum limit deferred" }
 

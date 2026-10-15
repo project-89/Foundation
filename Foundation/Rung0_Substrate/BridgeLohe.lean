@@ -308,37 +308,37 @@ theorem lohe_drive_is_frobRiesz {d : ℕ} (R V U : Matrix (Fin d) (Fin d) ℂ) :
 /-! ### Node records — Rung 0 (bridge 3: induced-metric equivalence to the intrinsic Lohe flow). -/
 
 def node_induced_metric_lohe_flow_eq : NodeMeta :=
-  { decl := ``induced_metric_lohe_flow_eq, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``induced_metric_lohe_flow_eq, rung := 0, kind := .proven, root := .mathematics,
     title := "GENERIC unit-sphere descent ≡ induced-metric constrained gradient (RESCOPED — was mislabeled 'intrinsic Lohe flow'): for a unit-sphere point z, MINUS the UNIQUE induced-metric constrained gradient t EQUALS the generic descent velocity loheVelocity z g = −tangentProj z g. GT: this is CIRCULAR as a Lohe claim (loheVelocity DEFINED as −tangentProj). True generic-sphere result over any E; the GENUINE su(2) Lohe closure is lohe_rhs_eq_induced_metric_gradient. Load-bearing: isConstrainedGradient_projTangent + .unique.",
     paper := "BRIDGE_LOHE_2026-07-21.md; GENERIC (rescoped); genuine Lohe = lohe_rhs_eq_induced_metric_gradient" }
 
 def node_lohe_flow_eq_induced_metric_gradient_flow : NodeMeta :=
-  { decl := ``lohe_flow_eq_induced_metric_gradient_flow, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``lohe_flow_eq_induced_metric_gradient_flow, rung := 0, kind := .proven, root := .mathematics,
     title := "GENERIC unit-sphere descent, energy HasGradientAt form (RESCOPED): for f with ambient gradient g at unit z, MINUS the induced-metric constrained gradient of f|_sphere EQUALS the generic descent velocity −tangentProj. True over any E; NOT itself a genuine Lohe ODE (loheVelocity is −tangentProj by definition). Load-bearing: HasGradientAt.isConstrainedGradient_sphere.",
     paper := "BRIDGE_LOHE_2026-07-21.md; GENERIC (rescoped); consumes HasGradientAt.isConstrainedGradient_sphere" }
 
 def node_loheVelocity_quaternion_sphere : NodeMeta :=
-  { decl := ``loheVelocity_quaternion_sphere, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``loheVelocity_quaternion_sphere, rung := 0, kind := .proven, root := .mathematics,
     title := "GENERIC descent naturality on S³ (RESCOPED): the generic descent velocity pulled through the ℝ⁴-ISOMETRY Quaternion.linearIsometryEquivTuple (ℍ≅ℝ⁴) equals the quaternion-side velocity. This routes through the GENERIC ℝ⁴ isometry, NOT the genuine SU(2) map toMatrixℂ — the genuine SU(2) transport (with the ×2 metric factor) is BridgeSU2.toMatrixℂ_tangentProj. Generic sphere naturality only.",
     paper := "BRIDGE_LOHE_2026-07-21.md; GENERIC (ℝ⁴ isometry); genuine SU(2) transport = BridgeSU2.toMatrixℂ_tangentProj" }
 
 def node_su2Proj_genuine : NodeMeta :=
-  { decl := ``toMatrixℂ_su2Proj_conjTranspose, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``toMatrixℂ_su2Proj_conjTranspose, rung := 0, kind := .proven, root := .mathematics,
     title := "DEFECT-2 su(2) GENUINENESS: the quaternion 𝔰𝔲(2) projection su2Proj q = Im q maps under the genuine SU(2) representation toMatrixℂ to a SKEW-HERMITIAN ((toMatrixℂ(su2Proj q))ᴴ = −toMatrixℂ(su2Proj q)) and TRACELESS (toMatrixℂ_su2Proj_trace) matrix — a genuine element of the Lie algebra 𝔰𝔲(2), the identity tangent space of the Lohe model. Load-bearing: Quaternion.toMatrixℂ_conjTranspose.",
     paper := "BRIDGE_LOHE_2026-07-21.md; genuine su(2) via QuaternionSU2.toMatrixℂ_conjTranspose" }
 
 def node_loheRHS_eq_neg_tangentProj : NodeMeta :=
-  { decl := ``loheRHS_eq_neg_tangentProj, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``loheRHS_eq_neg_tangentProj, rung := 0, kind := .proven, root := .rooted,
     title := "DEFECT-2 CORE IDENTITY (non-circular): the INDEPENDENTLY-defined Lohe RHS loheRHS z g = −(z·su2Proj(star z·g)) — built from quaternion multiplication (group left-translation) + the 𝔰𝔲(2) projection, NO reference to tangentProj — EQUALS −tangentProj z g for unit z. Genuine quaternion-algebra identity z·Im(star z·g)=tangentProj z g (content: z·star z=‖z‖²=1, Re(star z·g)=⟪g,z⟫), NOT a definitional restatement. This breaks the circularity GT flagged.",
     paper := "BRIDGE_LOHE_2026-07-21.md; independent su(2) Lohe RHS matched to projected gradient" }
 
 def node_lohe_rhs_eq_induced_metric_gradient : NodeMeta :=
-  { decl := ``lohe_rhs_eq_induced_metric_gradient, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``lohe_rhs_eq_induced_metric_gradient, rung := 0, kind := .proven, root := .rooted,
     title := "DEFECT-2 CLOSURE (non-circular) — INDEPENDENT su(2) Lohe RHS ≡ induced-metric constrained gradient: for unit z, the independently-specified loheRHS z g EQUALS MINUS the UNIQUE induced-metric constrained (Riemannian) gradient t (IsConstrainedGradient z g t). Proof: t=projTangent (uniqueness), projTangent=tangentProj, and loheRHS=−tangentProj by the CORE ALGEBRAIC IDENTITY (not unfolding). The repaired bridge (3): projected-gradient flow = an independently-defined su(2) Lohe ODE. Load-bearing: loheRHS_eq_neg_tangentProj + IsConstrainedGradient.unique.",
     paper := "BRIDGE_LOHE_2026-07-21.md; the non-circular Lohe closure" }
 
 def node_lohe_drive_is_frobRiesz : NodeMeta :=
-  { decl := ``lohe_drive_is_frobRiesz, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``lohe_drive_is_frobRiesz, rung := 0, kind := .proven, root := .mathematics,
     title := "NON-ABELIAN BRIDGE (3)×(1) — the Lohe DRIVE is R·V: on the flat matrix substrate the ambient gradient vector the Lohe flow projects is bridge-(1)'s Frobenius Riesz vector R·V (energy −K·R·V), via bondReLin_eq_frobReInner. Load-bearing: bridge-1 bondReTr_gradient.",
     paper := "BRIDGE_LOHE_2026-07-21.md; consumes BridgeRiesz.bondReLin_eq_frobReInner" }
 

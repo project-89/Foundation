@@ -185,12 +185,12 @@ end DirectedLoheStep
 /-! ## Node metadata -/
 
 def node_normalizedResidualUpdate_eq_retractionEuler : NodeMeta :=
-  { decl := ``normalizedResidualUpdate_eq_retractionEuler, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``normalizedResidualUpdate_eq_retractionEuler, rung := 0, kind := .proven, root := .mathematics,
     title := "Normalized residual addition is exactly a sphere retraction-Euler step; no exact ODE-flow claim",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0023" }
 
 def node_norm_normalizedResidualUpdate_of_tangent : NodeMeta :=
-  { decl := ``norm_normalizedResidualUpdate_of_tangent, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``norm_normalizedResidualUpdate_of_tangent, rung := 0, kind := .proven, root := .mathematics,
     title := "Retraction Euler preserves the unit sphere for every tangent finite increment",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0023" }
 

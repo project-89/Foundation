@@ -800,62 +800,62 @@ theorem su2TangentAt_right_form {U A : Matrix (Fin 2) (Fin 2) ℂ}
 /-! ### Node records — Rung 0 (network composition). -/
 
 def node_motherEnergy_update_expansion : NodeMeta :=
-  { decl := ``motherEnergy_update_expansion, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``motherEnergy_update_expansion, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: R ≡ 1 / r ≡ 1 slice rooted by SpineSU2.su2Energy_eq_motherEnergy / su2Energy_ofQuat"],
     title := "NETWORK COMPOSITION step 1 — SITEWISE DERIVATIVE OF THE ACTUAL MOTHER ENERGY (exact first variation): perturbing site i of the in-kernel double-sum H = −ΣΣ K_ab Re Tr(U_aᴴR_abU_b) by Δ gives H(U+Δe_i) = H(U) − ⟪2•motherDrive_i, Δ⟫_F − K_ii⟪Δ, R_iiΔ⟫_F under symmetric K + reciprocal R. Factor 2 DERIVED (incoming+outgoing copies of each ordered bond; self-term = its two slots). Exact quadratic remainder; pure trace algebra (matrix substrate lacks the Frobenius InnerProductSpace instance — the HasGradientAt form is the quaternion-side hasGradientAt_quatEnergy_update).",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 1" }
 
 def node_motherEnergy_toMatrixℂ : NodeMeta :=
-  { decl := ``motherEnergy_toMatrixℂ, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``motherEnergy_toMatrixℂ, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: R ≡ 1 / r ≡ 1 slice rooted by SpineSU2.su2Energy_eq_motherEnergy / su2Energy_ofQuat"],
     title := "NETWORK COMPOSITION step 2 — ENERGY TRANSPORT: the ACTUAL mother energy on a quaternion-realized SU(2) configuration equals TWICE the quaternion-native network energy: motherEnergy K (toMℂ∘r) (toMℂ∘q) = 2·quatEnergy K r q, bond-by-bond via the metric-doubling lemma frobReInner_toMatrixℂ. States exactly what the pulled-back energy on (unit quaternion)ⁿ is.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 2; consumes frobReInner_toMatrixℂ" }
 
 def node_hasGradientAt_quatEnergy_update : NodeMeta :=
-  { decl := ``hasGradientAt_quatEnergy_update, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``hasGradientAt_quatEnergy_update, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: R ≡ 1 / r ≡ 1 slice rooted by SpineSU2.su2Energy_eq_motherEnergy / su2Energy_ofQuat"],
     title := "NETWORK COMPOSITION step 1 (genuine gradient) — the sitewise network energy z ↦ quatEnergy K r (q with site i := z) has GRADIENT −2•quatDrive_i(q) = −2 Σ_j K_ij r_ij q_j at q_i (bona fide Mathlib HasGradientAt on ℍ; remainder O(‖h‖²) = o(‖h‖) from the exact expansion). The derivative of THE energy — no arbitrary vector.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 1; from quatEnergy_update_expansion" }
 
 def node_sitewise_gradient_transport : NodeMeta :=
-  { decl := ``sitewise_gradient_transport, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``sitewise_gradient_transport, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: R ≡ 1 / r ≡ 1 slice rooted by SpineSU2.su2Energy_eq_motherEnergy / su2Energy_ofQuat"],
     title := "NETWORK COMPOSITION step 4 — FACTOR-TWO RESOLUTION: toMatrixℂ(−2•quatDrive_i) = −2•motherDrive_i — the conformal metric ×2 (frobReInner_toMatrixℂ) and the energy ×2 (motherEnergy_toMatrixℂ) CANCEL in the gradient: the quaternion-metric flow of quatEnergy IS the Frobenius-metric flow of motherEnergy, same time parametrization (each energy in its own metric). The ×2 survives only when a pulled-back energy is read in the other metric — the explicit factor 4 of network_composition_mother.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 4" }
 
 def node_network_composition : NodeMeta :=
-  { decl := ``network_composition, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``network_composition, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: untwisted slice r ≡ 1 rooted by SpineSU2.su2Flow_eq_neg_constrainedGradient"],
     title := "★ NETWORK COMPOSITION THEOREM (step 5) — for symmetric K, reciprocal r, unit q_i: the UNIQUE constrained (induced-metric) gradient t of the ACTUAL sitewise network energy z ↦ quatEnergy K r (q site i := z) (hf-load-bearing IsConstrainedGradientFor — about the energy FUNCTION) satisfies t = −2 • networkLoheVelocity K r q i, networkLoheVelocity = +(q_i·su2Proj(star q_i·Σ_j K_ij r_ij q_j)) = +P(Drive) built from group+𝔰𝔲(2) alone. SIGN-REPAIRED (GT hard-stop 1): the object named 'velocity' is the DESCENT direction q̇_i = −t = 2•networkLoheVelocity (downhill), NOT the uphill gradient; the 2 = derived double-sum bond counting. Statement contains the energy, K, r, and the network sum — no arbitrary g, no single bond standing in for the network. Physical flow = node_network_composition_descent.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 5" }
 
 def node_network_composition_descent : NodeMeta :=
-  { decl := ``network_composition_descent, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``network_composition_descent, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: untwisted slice r ≡ 1 rooted by SpineSU2.su2Flow_eq_neg_constrainedGradient"],
     title := "NETWORK COMPOSITION step 5 (descent form) — the PHYSICAL Lohe flow: −t = 2 • networkLoheVelocity K r q i, i.e. q̇_i = −t = +2P(Drive) points DOWNHILL on quatEnergy (two-site sanity q₁=1,q₂=i with zero diagonal in the def docstring). The named field has the correct descent orientation and the theorem exposes its exact factor two. Sign-repair witness for GT hard-stop 1.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 5 / sign convention" }
 
 def node_network_composition_mother : NodeMeta :=
-  { decl := ``network_composition_mother, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``network_composition_mother, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: untwisted slice r ≡ 1 rooted by SpineSU2.su2Flow_eq_neg_constrainedGradient"],
     title := "★ NETWORK COMPOSITION THEOREM on the PULLED-BACK MOTHER ENERGY (step 5′) — with the sitewise energy the ACTUAL in-kernel motherEnergy on the transported SU(2) configuration (read in the quaternion metric): t = −4 • networkLoheVelocity K r q i, the 4 = 2_networksum × 2_conformal, every factor accounted; descent flow q̇_i = −t = 4•networkLoheVelocity (node_network_composition_mother_descent). The grep-test form: motherEnergy, K, r, the site update, and the network sum all in the statement.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 5; consumes motherEnergy_toMatrixℂ + hasGradientAt_quatEnergy_update" }
 
 def node_network_composition_mother_descent : NodeMeta :=
-  { decl := ``network_composition_mother_descent, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``network_composition_mother_descent, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: untwisted slice r ≡ 1 rooted by SpineSU2.su2Flow_eq_neg_constrainedGradient"],
     title := "NETWORK COMPOSITION step 5′ (descent form) — the physical Lohe flow on the pulled-back mother energy: −t = 4 • networkLoheVelocity K r q i (downhill), coupling 4K = 2_networksum × 2_conformal.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 5′ / sign convention" }
 
 def node_su2_membership_tangent_certified : NodeMeta :=
-  { decl := ``su2_membership_tangent_certified, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``su2_membership_tangent_certified, rung := 0, kind := .proven, root := .mathematics,
     title := "NETWORK COMPOSITION step 6 — SU(2) MEMBERSHIP + TANGENT CERTIFICATION (transport upgrade): for unit z the TYPE certifies toMatrixℂ z ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ AND toMatrixℂ(tangentProj z g) ∈ su2TangentAt (toMatrixℂ z) = the left-translate U·𝔰𝔲(2) (X skew-Hermitian + traceless, A = U·X). Repairs GT's finding that toMatrixℂ_tangentProj's type mentioned neither. Right-translate (X·U) form: su2TangentAt_right_form.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 6" }
 
 def node_networkLoheVelocity_tangent_certified : NodeMeta :=
-  { decl := ``networkLoheVelocity_tangent_certified, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``networkLoheVelocity_tangent_certified, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: r ≡ 1 slice rooted; spine form = SpineSU2.su2Flow_mem_su2TangentAt"],
     title := "NETWORK COMPOSITION step 6 — the network projected-drive field has the algebraic U·𝔰𝔲(2) form: toMatrixℂ(networkLoheVelocity K r q i) ∈ su2TangentAt (toMatrixℂ q_i), X = toMatrixℂ(su2Proj(star q_i·Drive)) skew-Hermitian+traceless. Unconditional in the states: this carrier fact alone does NOT witness that U is special-unitary and therefore is not, by itself, a genuine SU(2)-tangent certificate; the single-site and SU(2)^N conjunctions supply membership. Sign-repaired: positive projected drive, no leading negation.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 6" }
 
 def node_networkLoheVelocity_su2_certified : NodeMeta :=
-  { decl := ``networkLoheVelocity_su2_certified, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``networkLoheVelocity_su2_certified, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: r ≡ 1 slice rooted; spine form = SpineSU2.su2Flow_mem_su2TangentAt"],
     title := "NETWORK COMPOSITION step 6 — SINGLE-SITE SU(2) CERTIFICATION (both memberships, unit-load-bearing): for ‖q_i‖=1, toMatrixℂ q_i ∈ specialUnitaryGroup (Fin 2) ℂ AND toMatrixℂ(networkLoheVelocity_i) ∈ su2TangentAt(toMatrixℂ q_i). The conjunction is NOT satisfiable at q_i=0 (0 ∉ specialUnitaryGroup) — GT hard-stop 2 domain repair. Unit hyp load-bearing via normSq_one_of_norm_one.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 6" }
 
 def node_network_su2N_certified : NodeMeta :=
-  { decl := ``network_su2N_certified, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``network_su2N_certified, rung := 0, kind := .proven, root := .unrooted, imports := ["PARTIAL: r ≡ 1 slice rooted; spine form = SpineSU2.su2Flow_mem_su2TangentAt"],
     title := "★ NETWORK COMPOSITION step 6 — THE SU(2)^N COROLLARY (GT hard-stop 2 closure): under ∀j ‖q j‖=1 AND ∀ab ‖r a b‖=1, (i) ∀j toMatrixℂ(q j) ∈ specialUnitaryGroup (transported config is a genuine SU(2)^N point), (ii) ∀ab toMatrixℂ(r a b) ∈ specialUnitaryGroup (genuine SU(2) connection), (iii) ∀i toMatrixℂ(networkLoheVelocity_i) ∈ su2TangentAt(toMatrixℂ q_i) (velocity tangent at each site's SU(2) point). Both unit hyps LOAD-BEARING (hq→states, hr→connections via normSq_one_of_norm_one→toMatrixℂ_mem_specialUnitaryGroup); the full conjunction cannot hold at zero because group membership fails, although the bare algebraic tangent-form conjunct can.",
     paper := "NETWORK_COMPOSITION_2026-07-22.md step 6" }
 

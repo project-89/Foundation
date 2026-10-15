@@ -405,7 +405,7 @@ def node_continuumThermodynamicScalarInheritance : NodeMeta :=
   { decl := ``ThermodynamicScalarLimits.continuumLaw
     rung := 0
     kind := .proven
-    root := .unrooted
+    root := .mathematics
     imports := ["receipt: ContinuumThermodynamicLimitTransfer.FiniteThermodynamicLedger"]
     title := "CONTINUUM THERMODYNAMIC SCALAR TRANSFER: convergent finite free-energy-gap, named negentropy, production, velocity, and equilibrium-residual scalars inherit the ledger identities and inequalities"
     paper := "Closed-limit transfer from finite stochastic thermodynamics; process and PDE convergence remain explicit premises" }
@@ -414,7 +414,7 @@ def node_dyadicSparseKuramotoThermodynamicInheritance : NodeMeta :=
   { decl := ``dyadicSparseKuramoto_continuumLaw
     rung := 0
     kind := .proven
-    root := .unrooted
+    root := .rooted
     title := "DYADIC KURAMOTO THERMODYNAMIC INHERITANCE: the actual sparse cyclic Gibbs grids transfer their finite thermodynamic laws to every explicitly certified scalar continuum limit"
     paper := "Finite phase-grid to continuum thermodynamics; Gibbs-measure convergence and uniform integrability are not inferred" }
 
