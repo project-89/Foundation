@@ -126,13 +126,13 @@ theorem clamps_separate_of_nondegen
 
 /-- (a) Free-state erasure: the clamped settle forgets the free-sites' initial condition on `C`. -/
 def node_binding_omegaLimit_indep_of_init : NodeMeta :=
-  { decl := ``binding_omegaLimit_indep_of_init, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``binding_omegaLimit_indep_of_init, rung := 0, kind := .proven, root := .mathematics,
     title := "CONTRACTION COROLLARY (free-state erasure) CONDITIONAL: two clamped trajectories from DIFFERENT initial conditions whose ω-limits lie in the convex branch C settle to the SAME point (settle erases free-site initial state) — FREE composition of binding leg (ii)+(iii); carries hflow, hmono, and the INDEPENDENT into-C basin hypothesis (hbdd automatic on the real Kuramoto energy)",
     paper := "docs/CONTRACTION_COROLLARY_DESIGN_2026-07-08.md §1.2; composes binding_omegaLimit_subset_critical + binding_unique_critical_of_strictMonoGrad; SETTLE-TIMECOURSE null framing (W2 fork, NOT resolved)" }
 
 /-- (b) Clamp-change = free-projected gradient difference (the witness, made explicit). -/
 def node_restrictedGrad_sub_offset : NodeMeta :=
-  { decl := ``restrictedGrad_sub_offset, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``restrictedGrad_sub_offset, rung := 0, kind := .proven, root := .mathematics,
     title := "CLAMP-CHANGE = FREE-PROJECTED GRADIENT DIFFERENCE: gSB(y)−gSA(y) = L†(g(ιB y)−g(ιA y)) — two clamps separate at y IFF this free-projected gradient difference ≠ 0 (the clamp must COUPLE to the free reservoir). map_sub on the adjoint",
     paper := "docs/CONTRACTION_COROLLARY_DESIGN_2026-07-08.md §2.2 (clamp-difference witness)" }
 
@@ -144,7 +144,7 @@ def node_fixedpoints_ne_of_nondegen : NodeMeta :=
 
 /-- (b) Clamp separation on the convex branch (names yB as the unique settled state). -/
 def node_clamps_separate_of_nondegen : NodeMeta :=
-  { decl := ``clamps_separate_of_nondegen, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``clamps_separate_of_nondegen, rung := 0, kind := .proven, root := .mathematics,
     title := "CLAMP SEPARATION on the convex branch: B's fixed point yB is the UNIQUE critical point in C (leg iii) and the witness gSB yA≠0 ⇒ yA≠yB; the inequality rides ONLY the witness (hmonoB/hCA/hCB carried to NAME yB)",
     paper := "docs/CONTRACTION_COROLLARY_DESIGN_2026-07-08.md §2.3; composes fixedpoints_ne_of_nondegen with binding_unique_critical_of_strictMonoGrad" }
 

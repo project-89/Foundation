@@ -15,6 +15,8 @@ WHAT IS PROVEN (kernel-checked; Mathlib + Spine + CoherenceGatedPlasticity):
   register's ground-state coupling energy.
 * `re_phasor_eq_cos`: Re(e^{iα} · conj e^{iθ}) = cos(α − θ). The register energy is the A_H cosine energy of the
   register–site bonds.
+* `localSpawnEnergy_eq_star`: the growth module's spawn energy (a new oscillator at phase x bonded to sites θ_j with
+  weights K_j ≥ 0) IS spine A_H on the same star. Spawning is the register problem.
 * `star_energy_eq_register`: in spine A_H on a STAR (one register oscillator at site 0, the presented sites as
   leaves, symmetric couplings w_b/2 each way, unit amplitudes) the spine energy IS −Σ w_b cos(α_b − θ).
 
@@ -29,6 +31,7 @@ import Mathlib
 import Foundation.Meta
 import Foundation.Rung0_Substrate.Spine
 import Foundation.Rung0_Substrate.CoherenceGatedPlasticity
+import Foundation.Rung0_Substrate.Growth
 
 namespace Foundation.Rung0.SpineFamiliarity
 
@@ -98,6 +101,16 @@ theorem star_energy_eq_register {m : ℕ} (w : Fin m → NNReal) (θ : ℝ) (α 
   rw [show θ - α b = -(α b - θ) by ring, Real.cos_neg]
   push_cast; ring
 
+/-- **ROOTING THE SPAWN ENERGY.** `Growth.localSpawnEnergy` (a new oscillator at x bonded to sites θ_j with weights
+K_j ≥ 0) IS spine A_H on the star. -/
+theorem localSpawnEnergy_eq_star {m : ℕ} (w : Fin m → NNReal) (θ : Fin m → ℝ) (x : ℝ) :
+    localSpawnEnergy (fun j => (w j : ℝ)) θ x = energy (starCoupling w) (starState x θ) := by
+  rw [star_energy_eq_register]
+  unfold localSpawnEnergy
+  congr 1
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  rw [← Real.cos_neg, neg_sub]
+
 /-! ## Registered nodes -/
 
 open Foundation.Meta in
@@ -112,5 +125,11 @@ def node_star_energy_eq_register : NodeMeta :=
   { decl := ``star_energy_eq_register, rung := 0, kind := .proven, root := .spine,
     title := "ROOTING: spine A_H on a star (register + clamped presented sites, symmetric couplings w_b/2) IS the register energy −Σ w_b cos(α_b − θ)",
     paper := "SpineFamiliarity.lean" }
+
+open Foundation.Meta in
+def node_localSpawnEnergy_eq_star : NodeMeta :=
+  { decl := ``localSpawnEnergy_eq_star, rung := 0, kind := .proven, root := .spine,
+    title := "ROOTING THE SPAWN ENERGY: Growth.localSpawnEnergy (new oscillator bonded to sites with K ≥ 0) IS spine A_H on the star",
+    paper := "SpineFamiliarity.lean; Growth.lean" }
 
 end Foundation.Rung0.SpineFamiliarity

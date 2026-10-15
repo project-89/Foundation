@@ -434,7 +434,7 @@ theorem isolationBoundary_of_globalQuadraticLower {E : Type*} [PseudoMetricSpace
 /-! ### Registry nodes -/
 
 def node_windingResidual_closure : NodeMeta :=
-  { decl := ``windingResidual_closure, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``windingResidual_closure, rung := 0, kind := .proven, root := .mathematics,
     title := "Uniform cycle winding residual closes exactly: n*rho_q + Delta = 2*pi*q",
     paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (constraint-subsystem theory only)" }
 
@@ -444,52 +444,52 @@ def node_anchoredUniformCycleHessian_posDef : NodeMeta :=
     paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md; specializes grounded_quadform_posDef" }
 
 def node_c9StrictBranches_card : NodeMeta :=
-  { decl := ``c9StrictBranches_card, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9StrictBranches_card, rung := 0, kind := .proven, root := .mathematics,
     title := "The disclosed C9(w=2) strict-branch list {-1,0,1,2} has cardinality four",
     paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (does not prove full-torus persistence)" }
 
 def node_c9ReplicatedStrictBranches_card : NodeMeta :=
-  { decl := ``c9ReplicatedStrictBranches_card, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9ReplicatedStrictBranches_card, rung := 0, kind := .proven, root := .mathematics,
     title := "At zero medium, three independent B_BAND=3 copies of the four scalar C9 strict branches form 4^3 = 64 product branches",
     paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (endpoint count only; no positive-medium persistence)" }
 
 def node_c9ReplicatedDiagonal_card : NodeMeta :=
-  { decl := ``c9ReplicatedDiagonal_card, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9ReplicatedDiagonal_card, rung := 0, kind := .proven, root := .mathematics,
     title := "Only four of the 64 zero-medium replicated C9 products are diagonal across all three band channels",
     paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (diagonal ansatz count only)" }
 
 def node_c9ReplicatedOffDiagonal_card : NodeMeta :=
-  { decl := ``c9ReplicatedOffDiagonal_card, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9ReplicatedOffDiagonal_card, rung := 0, kind := .proven, root := .mathematics,
     title := "The zero-medium replicated C9 branch product contains 60 off-diagonal channel assignments omitted by the synchronized ansatz",
     paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (counting obstruction; no survival claim)" }
 
 def node_c9CoordinatePartition_exact : NodeMeta :=
-  { decl := ``c9CoordinatePartition_exact, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9CoordinatePartition_exact, rung := 0, kind := .proven, root := .mathematics,
     title := "The exact L=10 scaffold partitions 100 sites into 3 clamped-band, 27 free constraint-band, and 70 background coordinates with disjoint full coverage",
     paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (source-faithful site-map partition)" }
 
 def node_c9ZeroMediumHessian_not_injective : NodeMeta :=
-  { decl := ``c9ZeroMediumHessian_not_injective, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9ZeroMediumHessian_not_injective, rung := 0, kind := .proven, root := .mathematics,
     title := "A Hessian whose columns vanish on the 70 C9 background coordinates is non-injective; deriving those zero columns from a production energy remains a separate obligation",
     paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (conditional zero-medium no-go only)" }
 
 def node_c9BackgroundBasis_mem_hessianKernel : NodeMeta :=
-  { decl := ``c9BackgroundBasis_mem_hessianKernel, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9BackgroundBasis_mem_hessianKernel, rung := 0, kind := .proven, root := .mathematics,
     title := "Each C9 background coordinate basis vector lies in the kernel under the explicit premise that all background Hessian columns vanish",
     paper := "docs/N2_C9_REPLICATION_GATE_2026-07-11.md (conditional kernel witness; concrete energy premise remains open)" }
 
 def node_c9Principal_cos_pos_iff_mem : NodeMeta :=
-  { decl := ``c9Principal_cos_pos_iff_mem, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9Principal_cos_pos_iff_mem, rung := 0, kind := .proven, root := .mathematics,
     title := "On the principal representative, C9(w=2) has positive cosine curvature iff q is in the disclosed list {-1,0,1,2}",
     paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (analytic constraint subsystem only)" }
 
 def node_c9ConstraintBranchHessian_posDef : NodeMeta :=
-  { decl := ``c9ConstraintBranchHessian_posDef, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9ConstraintBranchHessian_posDef, rung := 0, kind := .proven, root := .mathematics,
     title := "Every disclosed C9(w=2) analytic residual has a positive-definite generic grounded form under explicit graph hypotheses; no concrete Fin 9 critical point is constructed",
     paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (constraint skeleton only; no concrete C9/full-N1 root)" }
 
 def node_c9StrictIndex_cos_pos : NodeMeta :=
-  { decl := ``c9StrictIndex_cos_pos, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``c9StrictIndex_cos_pos, rung := 0, kind := .proven, root := .mathematics,
     title := "Each of the four C9(w=2) strict indices has positive cosine curvature in the constraint subsystem",
     paper := "docs/N2_STRICT_MINIMUM_VEHICLE_DESIGN_2026-07-11.md (analytic constraint branch only)" }
 

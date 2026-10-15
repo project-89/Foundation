@@ -22,16 +22,16 @@ Most of the tree proves things about its own representations: real phase vectors
 graphs, unit amplitudes. A **rooting lemma** proves that such a representation EQUALS a spine object
 specialized. Once an object is rooted, a theorem about it is a theorem about the spine.
 
-## The flags (`Foundation.Meta.Root`), all 626 nodes
+## The flags (`Foundation.Meta.Root`), all 627 nodes
 
 | flag | nodes | meaning |
 |---|---:|---|
-| `spine` | 13 | states a spine law over the Primitives, or is a rooting lemma |
-| `rooted` | 90 | the statement is about an object a rooting lemma identifies with a spine object |
+| `spine` | 14 | states a spine law over the Primitives, or is a rooting lemma |
+| `rooted` | 93 | the statement is about an object a rooting lemma identifies with a spine object |
 | `controller` | 62 | digital-controller mechanism: gate, statistical test, transaction, receipt ledger, instrument, runtime |
-| `mathematics` | 164 | the statement is pure mathematics. Either it names no Foundation object, or only mathematical ones (Bessel, Gibbs averages, Markov chains, clocks, Pauli matrices). Its physical reading is in its title. |
+| `mathematics` | 201 | the statement is pure mathematics. Either it names no Foundation object, or only mathematical ones (Bessel, Gibbs averages, Markov chains, clocks, Pauli matrices). Its physical reading is in its title. |
 | `scaffold` | 39 | learning or memory stated over a digital representation (linear addressed banks, protected innovation, association tables) that the substrate vision intends to replace. Rooting is OWED. |
-| `unrooted` | 258 | substrate or higher-rung physics stated over its own representation, with no rooting lemma yet. Rooting is OWED (worklist below). |
+| `unrooted` | 218 | substrate or higher-rung physics stated over its own representation, with no rooting lemma yet. Rooting is OWED (worklist below). |
 | `unflagged` | 0 | — |
 
 `imports` is set on 28 nodes:
@@ -71,6 +71,7 @@ Spine-rooted objects, each with the rooting lemma behind it:
 | `SpineEP.gridUtility` | `SpineEP.gridUtility_eq_neg_energy` |
 | `zeemanEnergy` | `SpineDrive.energy_clamp_eq_driven` |
 | `zeemanGrad` | `SpineDrive.phaseDrift_clamp_free` |
+| `localSpawnEnergy` | `SpineFamiliarity.localSpawnEnergy_eq_star` |
 
 Caveat. Objects that accept real couplings (for example `kuramotoEnergy K` with K of any sign) are rooted only on
 the K ≥ 0 domain. Since `Coupling` is NNReal, the lemma specializes through `Kr`.
@@ -90,10 +91,12 @@ the K ≥ 0 domain. Since `Coupling` is NNReal, the lemma specializes through `K
 - **`SpineFamiliarity.familiarity_is_min_energy`**: the organism's match statistic is minus the ground-state
   coupling energy of a register.
   - Supporting lemma: `star_energy_eq_register`.
+  - `localSpawnEnergy_eq_star`: the growth module's spawn energy is the same star energy. Spawning a node and
+    reading a register are one problem.
 - **`SpineEP.ep_on_spine_grid`**: finite-temperature EP holds for the Gibbs ensemble of spine A_H on a finite phase
   grid.
 
-## Worklist: the 258 `unrooted` nodes, by what the spine is missing
+## Worklist: the 218 `unrooted` nodes, by what the spine is missing
 
 A node can appear in more than one family. "Rootable now" means the spine already has the law and only a rooting
 lemma is missing. "Decision owed" means the spine itself lacks the law. Adding it is a canon decision for Michael,
@@ -101,14 +104,15 @@ not a proof task.
 
 | family | nodes | status | main files |
 |---|---:|---|---|
-| A_H/A_φ representations | 58 | **rootable now**: restate over `unitState` / `bondCoupling` (the `SpineCoherenceAscent` template) | BoundedNonsettling 11, CycleWinding 11, FiedlerEdgeIntegrity 6, BindingContraction 3, BindingRelaxation 3, BondTwistAlgebra 3, GaugeRooting 3, Growth 3, ThermalJointCoherenceAscent 3, WeightedDirectedQuotient 3, BondQuadrature 2, KuramotoTopologyTransport 2 |
+| A_H/A_φ representations | 6 | **rootable now**: restate over `unitState` / `bondCoupling` (the `SpineCoherenceAscent` template) | WeightedDirectedQuotient 3, KuramotoTopologyTransport 2, NPDGeometricCoarsening 1 |
 | A_K / CLR learning witnesses | 30 | **rootable now**: their couplings are Couplings; restate each write as `Spine.clr` | SubstrateHybridLearningRegistry 13, TargetCausal* 4, SizeParametricStarChain* 6, Explicit*/Nonorthogonal* 4, CLRCouplingFieldDynamics 1 |
-| NOISE | 46 | **decision owed**: spine A_φ omits ξ_i. Canon §3 has ω_i + d_i + ξ_i. Needs a spine noise law (Langevin or a finite-grid Markov law). | TorusHaarGibbsLimit, Finite/SparseNoisyOscillatorThermodynamics, Finite/SparseOscillatorFluctuationTheorem, FinitePhaseGridGeneratorConsistency, Dyadic* bindings, Oscillator* process limits |
+| NOISE | 49 | **decision owed**: spine A_φ omits ξ_i. Canon §3 has ω_i + d_i + ξ_i. Needs a spine noise law (Langevin or a finite-grid Markov law). | TorusHaarGibbsLimit 4, ThermalJointCoherenceAscent 3, Finite/SparseNoisyOscillatorThermodynamics 6, Finite/SparseOscillatorFluctuationTheorem 6, FinitePhaseGridGeneratorConsistency 3, Dyadic* bindings, Oscillator* process limits |
 | NONRECIPROCAL | 44 | **decision owed**: spine A_φ is the symmetric (gradient) part, `K_kj + K_jk`. Directed flow `Σ_j K_kj sin` has no spine law. | NestedFoldComplexity 9, CurrentMemorySeparation 6, NestedDepth 5, NPDGeometricCoarsening 4, NonreciprocalFlow 3, FoldCurrentIntegrity 3, TransitiveTriadResidualAlgebra 3, WeightedDirectedQuotient 3 |
 | NON-ABELIAN | 44 | **decision owed**: the Primitives are U(1). The SU(2)/Lohe sector descends from `MotherPrimitive`, a second primitive. | NetworkComposition 12, BridgeLohe 7, GeneralizedDirectedLoheField 5, BridgeSU2 4, AttentionResidualJacobianBridge 3, LoheContinuousDepthLimit 3, MotherPrimitive 3, NormalizedResidualRetraction 3 |
 | CAPITAL / REALIZATION surfaces | 24 | rootable after capital C = I_φ·ρ is stated over `State` | CoherenceCapitalThermodynamics 4, OscillatorySystemRealization 4, Capital 3, OscillatoryStructuralCapitalGrowth 3, UniversalCoherenceProduction 3 |
 | HIGHER-RUNG / continuum | 18 | rung program | CoherenceSelection 7, NelsonKosterlitz 6, VortexMarginality 3, FluidPacket 2 |
 | AMPLITUDE (Stuart–Landau) | 11 | **decision owed**: see below | StuartLandauReciprocalCLR 6, StuartLandauEnergyRate 3, StuartLandauNoPotential 2 |
+| GAUGE TWIST | 8 | **decision owed**: spine A_H has no bond connection. Exact (pure-gauge) twists are rooted by GaugeRooting; general twists are not. | BondTwistAlgebra 3, GaugeRooting 3, BondQuadrature 2 |
 
 ### Stuart–Landau decision
 

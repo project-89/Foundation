@@ -553,7 +553,7 @@ def node_nested_capital_growth : NodeMeta :=
     paper := "UniversalCoherenceProduction.lean; NestedDepth.lean structural npd" }
 
 def node_fiedler_structural_production : NodeMeta :=
-  { decl := ``fiedlerCentered_pairing_eq_sum_sq, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``fiedlerCentered_pairing_eq_sum_sq, rung := 0, kind := .proven, root := .mathematics,
     title := "Exact centered-direction projection identity: sum g_i(g_i-mean g) = sum(g_i-mean g)^2 (Euclidean algebra only; gradient, mobility, and richness-dynamics bridges remain open)",
     paper := "UniversalCoherenceProduction.lean; Fiedler.lean" }
 

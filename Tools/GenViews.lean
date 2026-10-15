@@ -139,6 +139,7 @@ def spineRootedObjects : List Name := [
   ``Foundation.Rung0.JointCoherenceAscent.phaseGrad,   -- SpineCoherenceAscent.phaseDrift_unit_eq_neg_phaseGrad
   ``Foundation.Rung0.JointCoherenceAscent.freeCapital, -- SpineCoherenceAscent.freeCapital_eq_spine
   ``Foundation.Rung0.SpineFamiliarity.registerEnergy,  -- SpineFamiliarity.star_energy_eq_register
+  ``Foundation.Rung0.localSpawnEnergy,                 -- SpineFamiliarity.localSpawnEnergy_eq_star
   ``Foundation.Rung0.SpineEP.gridUtility,              -- SpineEP.gridUtility_eq_neg_energy
   ``Foundation.Rung0.zeemanEnergy,                     -- SpineDrive.energy_clamp_eq_driven
   ``Foundation.Rung0.zeemanGrad]                       -- SpineDrive.phaseDrift_clamp_free

@@ -329,13 +329,13 @@ theorem differentiation_energy (a b ψ : ℝ) (ha : 0 < a) (hb : 0 < b)
 
 /-- Leg (a) collapse: the new node's local energy is a single shifted cosine `−R cos(x−x⋆)`. -/
 def node_localSpawnEnergy_polar : NodeMeta :=
-  { decl := ``localSpawnEnergy_polar, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``localSpawnEnergy_polar, rung := 0, kind := .proven, root := .rooted,
     title := "SPAWN energy collapse: the new node's local energy −∑ K_j cos(x−θ_j) = −R cos(x−x⋆) where (R,x⋆) is the polar form of ∑ K_j e^{iθ_j} (the engine's consensus). Sum of cosines ⇒ ONE cosine",
     paper := "lattice_engine/src/growth.rs:165–174 (θ_new = arg ∑ e^{iθ}); docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (a) headline: SPAWN-IS-DESCENT — the consensus is the GLOBAL argmin of the local energy. -/
 def node_localSpawnEnergy_ge : NodeMeta :=
-  { decl := ``localSpawnEnergy_ge, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``localSpawnEnergy_ge, rung := 0, kind := .proven, root := .rooted,
     title := "SPAWN-IS-DESCENT: the consensus phase x⋆ = arg ∑ K_j e^{iθ_j} is the GLOBAL argmin of the new node's local energy −∑ K cos(x−θ) — spawning does not raise energy at birth; growth ⊆ descent structure",
     paper := "lattice_engine/src/growth.rs (spawn at neighbour consensus); ties BindingRelaxation (new free site); docs/GROWTH_LEAN_2026-07-08.md" }
 
@@ -377,7 +377,7 @@ def node_differentiation_separates : NodeMeta :=
 
 /-- Leg (c): DIFFERENTIATION destabilises the collision (energy strictly lowered away from it). -/
 def node_differentiation_energy : NodeMeta :=
-  { decl := ``differentiation_energy, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``differentiation_energy, rung := 0, kind := .proven, root := .rooted,
     title := "DIFFERENTIATION collision destabilised: node 1's energy at its new equilibrium x₁⋆ is STRICTLY below its energy at the collision phase 0 — the discriminating coupling lowers the energy away from the collision (the collided config is no longer node 1's minimum)",
     paper := "bridge.rs:2720 directed collision-spawn; consensus value of leg (a); docs/GROWTH_LEAN_2026-07-08.md" }
 
