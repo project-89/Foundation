@@ -34,7 +34,7 @@ open Foundation.Meta
 /-- NEGATIVE TEST: a fake "proven" theorem backed by `sorry`. The gate MUST reject it. -/
 theorem fake_proven : (0 : Nat) = 1 := by sorry
 def node_fake : NodeMeta :=
-  { decl := ``fake_proven, rung := 0, kind := .proven, title := "NEGATIVE TEST (sorry)", paper := "" }
+  { decl := ``fake_proven, rung := 0, kind := .proven, root := .mathematics, title := "NEGATIVE TEST (sorry)", paper := "" }
 end Foundation.NegTest
 EOF
 cp Foundation.lean Foundation.lean.negbak
