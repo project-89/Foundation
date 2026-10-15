@@ -1,0 +1,39 @@
+{
+ "$schema": "../hypothesis.schema.json",
+ "schema_version": 1,
+ "hypothesis_id": "LMHYP-0046",
+ "definition_sha256": "05ba860acbfbef5214a1e926e697671385dcff295c1c6dad952e6350bdeba2cf",
+ "domain_id": "formal_foundations",
+ "subdomain_id": "dynamical_systems",
+ "title": "Amplitude (Stuart-Landau) joint ascent and a driven capital balance",
+ "statement": "(T1) For any finite state x, couplings k and energy E(x,k), the state gradient flow together with a mobility-weighted coupling gradient descends E + sum_e U(k_e) at rate -|dE/dx|^2 - sum_e mob(k_e)(dE/dk_e + U'(k_e))^2. (T2) With an explicit time-dependent drive E(x,k,t), d/dt[E + sum U] = -D + dE/dt (partial), so the free capital C = -(E + sum U) obeys dC/dt = D - dE/dt and C(b) - C(a) = int D - int dE/dt: capital can exceed its undriven relaxation only through drive power. (T1') For Stuart-Landau units w = x + iy with a Landau potential V(|w|^2), real symmetric bond couplings and a sensory drive u(t), the amplitude-weighted bulk CLR k' = eta[R0(k)(x_s x_d + y_s y_d) - 2k/r] is the mobility form of the same functional (the alignment is the canon's amplitudeWeightedCoherence), so without drive the amplitude free capital is non-decreasing along the joint flow with positive couplings, and with drive dC/dt = D + sum(x u'x + y u'y).",
+ "kind": "formal",
+ "state": "open",
+ "state_authority": "reviewed_synthesis_only",
+ "claim_ceiling": {
+  "max_rung": 0,
+  "statement": "Finite deterministic theorems only. Real symmetric couplings with no rotation or nonisochrony (StuartLandauNoPotential: none otherwise). Not covered: Hermitian complex, diffusive or module-inhibition instances (covered only abstractly by T1), boundedness or convergence for amplitude units (a quartic-only potential runs away numerically; confinement is required), equilibrium existence, positivity invariance of couplings (a hypothesis), global existence (assumed), equivalence with the canon composite C = I_phi * rho or with the negentropy-calibrated capital of CoherenceCapitalThermodynamics, any closure of PHY-NEGENTROPY-ACCOUNTING, the organisms' EP learning rule (the theorems cover their state physics plus a CLR-type coupling law), and any empirical, capability, or rung credit."
+ },
+ "strongest_falsifier": "The Lean module fails to build, rests on sorry or an axiom outside the blessed three, or any of the four registered hostile mutations (driven balance with +D; driven balance with -drive power; amplitude alignment without the quadrature terms; driven capital rate at least drive power + 1) elaborates.",
+ "synthesis_note": "Proposed 2026-09-28 after LMHYP-0044/0045. Source Foundation/Rung0_Substrate/AmplitudeJointCoherenceAscent.lean; prior art experiments/lm_core/theory/joint_ascent/PRIOR_ART_AMPLITUDE.md (four-modality sweep) and PRIOR_ART_SL.md (builder check); numerics check_amplitude_joint.py/.log (incl. the quartic-only Hebbian runaway). Fulfils the theorem family deferred by STUART_LANDAU_CLR_SEAM_PREREG_V1 (LMHYP-0016) for the real-symmetric case; reuses amplitudeWeightedCoherence (StuartLandauReciprocalCLR). Open until a registered formal Work, independent review and Decision.",
+ "parent_hypothesis_ids": [
+  "LMHYP-0044"
+ ],
+ "competing_hypothesis_ids": [],
+ "links": {
+  "work_ids": [
+   "lmw2-80be22fc8e651a49bb8ab4d04a77a0ea"
+  ],
+  "claim_ids": [],
+  "lean_declarations": [
+   "Foundation.Rung0.AmplitudeJointCoherenceAscent.driven_joint_balance",
+   "Foundation.Rung0.AmplitudeJointCoherenceAscent.driven_joint_integral_balance",
+   "Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_joint_coherence_ascent",
+   "Foundation.Rung0.AmplitudeJointCoherenceAscent.sl_driven_capital_balance"
+  ],
+  "architecture_ids": [
+   "LEARNING"
+  ],
+  "evidence": []
+ }
+}

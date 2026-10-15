@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-10-01T00:44:27.408723Z",
+  "branch": "codex/register-09963438-809e2569",
+  "commit": "f025cb8669b2d83a4edabeea45f2552f16a4256c",
+  "content_sha256": "b6c749b9419e3b1a5eb785489e0eb497eca043b13e700660a07f93a64ce0275e",
+  "id": "20261001T004427Z-LM-CORE-RIG-handoff-b6c749b9419e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-a28130263031c8c12e66bf7509963438"
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20261001T004420Z-codex-retention-sensitivity-v12-author-45c10fc4",
+    "status": "complete",
+    "summary": "Registered bounded research manifest LM_SSC_STRUCTURE_SPECIFIC_CAPITAL_REPLAY (lmw2-a28130263031c8c12e66bf7509963438).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

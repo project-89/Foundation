@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-10-11T02:20:53.465802Z",
+  "branch": "claude/review-v092",
+  "commit": "e55a29b797766dbe625935985e5dae5860040a19",
+  "content_sha256": "d41ebe44896333c18aaa3db20bcaed747c45480deef0bfefc80fb0bdb0100913",
+  "id": "20261011T022053Z-LM-CORE-RIG-handoff-d41ebe448963",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Integrate; dev: register binding for a physical prototype store; simulate the coherence-gated rule as dynamics."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20261011T022043Z-fresh-lm-core-evidence-adjudicator-21294c09",
+    "status": "complete",
+    "summary": "Published Decision for nursery v0.9.2 (Candidate 24b8232f): complete, narrowed grant at rung 0. PRIMARY passed as registered (G2 >= 0.75 on 5/5, seed 44 by one trial: floor met, not robust; mean -0.068 vs twin-rule, trails it on 5/5). Drives body-measured; plasticity a digital closed form; wake guidance inert. Lower than v0.9.1 on 4/5 seeds; no memory claim; algorithmic.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-2d52135324546602c1ecabd529b9907a: stage complete"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,57 @@
+{
+  "verdict": "PASS",
+  "attack_manifest": [
+    {
+      "attack_id": "CUSTODY",
+      "description": "Source sha256/bytes, candidate content_inventory git blob + sha256 re-hashed independently, commit chain 2221f995->de91622e->a74dbad5->ba18b703 verified via git show.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "AXIOM_AND_ESCAPE_AUDIT",
+      "description": "Independently ran #print axioms for all 10 theorems against foundation-meter's build; matches formal_check.json, all within blessed three. grep for escapes found none (only 'sorry' inside a docstring).",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "MUTATION_GENUINENESS",
+      "description": "All 4 mutations mathematically false (falsified by comp=twoNodes, n=2). Re-elaborated S1/S2/S3 myself, reproduced registered errors incl. exact line:col match for S2. Built and confirmed one additional false mutation (npd_twoCliques=3).",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "STATEMENT_FIDELITY",
+      "description": "canon_metrics.py:452-453 vs :484-486 confirmed; PAS-gating nuance disclosed in NestedDepth.lean header. npdProgress/shatterEnd defs match description. twoCliques/twoNodes match static cases; hand-verified PAS~0.737>=0.5 for both witnesses, consistent with npd_dynamics.log.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "VACUITY",
+      "description": "All hypotheses satisfiable and actually instantiated; general theorems proved by real induction over all comp,n; witness theorems compute distinct concrete numbers actually used.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "CONTEXT_CONSISTENCY",
+      "description": "PREREG.md §1/§3 accurately cites the Lean file; meter_v2.py npd_ms guard '2 <= c < n' confirmed in source; file correctly states NPD_ms geometry not formalised.",
+      "outcome": "resisted"
+    },
+    {
+      "attack_id": "SCOPE_OVERCLAIM",
+      "description": "Manifest claim, docstrings, and node records consistently restrict to Layer B only, disclaiming PAS gate, geometric coarsening, capacity, empirical validation, capability credit.",
+      "outcome": "resisted"
+    }
+  ],
+  "punches": [
+    {
+      "punch_id": "P3-1",
+      "severity": "P3",
+      "description": "'Defect' framing is a normative/design judgment (representation-dependence argument), not strict math necessity; PAS-gating nuance disclosed in NestedDepth.lean header but not restated in this file's own header."
+    },
+    {
+      "punch_id": "P3-2",
+      "severity": "P3",
+      "description": "LMHYP-0031.json links.evidence/lean_declarations do not yet reference this candidate; likely bookkeeping lag since claim explicitly disclaims capacity/capability credit."
+    },
+    {
+      "punch_id": "P3-3",
+      "severity": "P3",
+      "description": "work_spec JSON raw sha256 differs from its own filename/object_sha256 because it embeds that hash in a self field (hash-before-embed convention); note so it isn't mistaken for a custody break."
+    }
+  ]
+}

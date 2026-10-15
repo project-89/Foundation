@@ -1,0 +1,26 @@
+{
+  "actor": "codex-retention-sensitivity-v12-author",
+  "at": "2026-10-13T00:11:23.021152Z",
+  "branch": "codex/register-21f19016-df8226e2",
+  "commit": "af19670cf1edd70e07f3d9cb972b0aa459b9dc68",
+  "content_sha256": "505e456a7d741231c459ae01b378275a6765d549c23b1028d2ed12138299f39c",
+  "id": "20261013T001123Z-LM-CORE-RIG-handoff-505e456a7d74",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [
+      "researchctl plan --work lmw2-f5b6436bcacd9964e34fd9a321f19016"
+    ],
+    "provider": "anthropic",
+    "role": "author",
+    "session": "20261013T001116Z-codex-retention-sensitivity-v12-author-1eadd7e6",
+    "status": "complete",
+    "summary": "Registered bounded research manifest NURSERY_V011_GATE_FIRST_SENTENCE_R1_R4 (lmw2-f5b6436bcacd9964e34fd9a321f19016).",
+    "validation": [
+      "WorkSpec schema and proposed-object publication PASS"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,98 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "c244997feefea0ee160556dba461716f2b5e33f0d85f760652efb03fa392fafd",
+    "role": "author",
+    "session_id": "20261008T200523Z-codex-retention-sensitivity-v12-author-d3cfb9f0"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-organism-v09",
+      "max_rung": 0,
+      "statement": "Rung 0 development evidence only: Gate-rung and token outcomes of the v0.9 organism (v0.8 learner, cue clamp x16, organ-only read) on fresh seeds 21-25 in W1, bounded to this organism, W1's Fourier codes and these splits; no capability, growth, general substrate-advantage, retention-over-time or physical-law claim; consolidation efficacy is relative to the organism's own replay controls only; the clamp is a disclosed body change selected on dev seeds."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_V09_CLAMP_ORGAN_READ",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/v09/run_v09.py",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/v09/artifacts/v09_registered"
+      ],
+      "command_id": "RUN_NURSERY_V09_CLAMP_ORGAN_READ",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "c825e9ef9fa03736407ef3a46cbcbbcdf1d3da8e857e3c2a5ba0f85a441c9bcc",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "4c1faab61c6de0f2bc58dac63d8e04fe89335091",
+  "prepublication_tree": "29ac2077a9c7cb40a8728faa3165291079d2b565",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-v09-stiff-clamp-organ-read-registered",
+    "statement": "Pre-registered in experiments/lm_core/nursery_gate_v0/v09/PREREG_V09.md. On fresh seeds 21-25 in world W1 (all suites), does the v0.9 candidate -- the v0.8 learner in a body whose EAR cue clamp is 16x W1's (reciprocity tradeoff: the organ's back-action on its sensory input), answering with the organ-only read -- pass the Gate rungs (R2, R4, R5, R6 all seeds; GEN_G1, GEN_G2 >= 4/5) and the candidate tokens (>= 4/5 seeds): PRIMARY GEN_G2_BEATS_DIGITAL_GUARDED (G2 >= 0.40 and >= max(KV, reservoir) + 0.15), V09_BEATS_V06_G2 (+0.10 over the plain v0.6 organ), V09_IMPROVES_G2 (+0.15 over v0.8), V09_IMPROVES_A24 (+0.10 over v0.8), CONSOLIDATION_EFFICACY_G1/G2 (relative only), BEATS_EQUAL_STORAGE_G1/G2 (vs KV), ARCHIVE_DISCONNECTED? Stated prior: R2, GEN_G1 pass; G2 tokens about 0.55; R4 about 0.25; R5, R6 fail. The clamp and read were selected on dev seeds 101-104 (disclosed)."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c244997feefea0ee160556dba461716f",
+      "experiments/lm_core/research_manifests/lmw2-c244997feefea0ee160556dba461716f.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v09_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-c244997feefea0ee160556dba461716f"
+    ]
+  },
+  "work_id": "lmw2-c244997feefea0ee160556dba461716f"
+}

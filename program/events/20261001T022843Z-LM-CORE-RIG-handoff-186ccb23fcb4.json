@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-10-01T02:28:43.668365Z",
+  "branch": "claude/review-ssc",
+  "commit": "f970993e6f77b194c25688a355fe9025a30617c4",
+  "content_sha256": "186ccb23fcb4da2bf1c8b8c5e2a5f0ce065d2ba08d73d5e8f2730e6c75860618",
+  "id": "20261001T022843Z-LM-CORE-RIG-handoff-186ccb23fcb4",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5",
+    "next_actions": [
+      "Integrate into main; follow-ups: non-EP learner, consistent-wrong-mapping learner, natives-only dose design."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20261001T022830Z-fresh-lm-core-evidence-adjudicator-75099386",
+    "status": "complete",
+    "summary": "Published independent toy Decision for SSC replay D2: complete, narrowed grant at ceiling ssc-instrument (max_rung 0). SSC_PARTIAL: v0.3 T1 6/6, T2 rho 0.82; v0.5 T1 1/1, T2 fail (rho 0.33). Narrowed: SSC is a world-rule-supervised readout of EP-trained associations, not a validated learner-independent capital meter; within-learner ranking not shown; v0.5 dissociation.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-79f10c9bc19200c66ad6a153dcc49214: stage complete"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,120 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "80be22fc8e651a49bb8ab4d04a77a0eae333a37f9de6d601c295913aa8fdc2f1",
+    "role": "author",
+    "session_id": "20260928T203105Z-codex-retention-sensitivity-v12-author-f9ca5f05"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "lmhyp-0046-amplitude-joint-ascent-v1",
+      "max_rung": 0,
+      "statement": "At exact source AmplitudeJointCoherenceAscent.lean 4ce9570f6af2d318d35421a6b3ff7ef424ec0055d8b6ccde3c875ee3fa67d6e8 (32012 bytes) under the pinned Lean toolchain, the module proves the abstract joint dissipation identity, the driven capital balance (rate and integrated form), and the Stuart-Landau instance: the amplitude-weighted bulk CLR is the mobility form, the undriven amplitude free capital is non-decreasing along the joint flow with positive couplings, and the driven capital rate equals dissipation plus drive power; the amplitude alignment equals the canon's amplitudeWeightedCoherence. This grants no claim about Hermitian complex, diffusive or inhibition instances beyond the abstract theorem, boundedness or convergence for amplitude units (a quartic-only potential runs away), coupling positivity (a hypothesis), global existence, the canon composite C = I_phi * rho, the negentropy-calibrated capital, the organisms' EP learning rule, empirical validation, or capability credit."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "formal-amplitude-joint-ascent",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "formalization"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LMFORMAL_AMPLITUDE_JOINT_ASCENT_V1",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/formalization/amplitude_joint_ascent/formal_check.py",
+        "--out",
+        "experiments/lm_core/formalization/amplitude_joint_ascent/artifacts/registered/formal_check.json"
+      ],
+      "command_id": "CHECK_AMPLITUDE_JOINT_ASCENT_EXACT",
+      "cwd": ".",
+      "environment_sha256": "4fddab1b3c58e4d3cd8850d835f7d5266822e268d10c67266006dc0983316c46"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "1238f7b6698511dadc40f02576cfb1ecfae95169f9a9302c5ea8f23b4d58fa5a",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "a13be45a2623f63d35665c2adefb3b2b320c1dca",
+  "prepublication_tree": "28b79a8840cb40176b793ec0530ee0d5e35aa138",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "FORMAL:LMHYP-0046:AMPLITUDE_JOINT_ASCENT:V1",
+    "statement": "Does Foundation/Rung0_Substrate/AmplitudeJointCoherenceAscent.lean, at its registered bytes and under the pinned Lean toolchain, build and prove (T1) the abstract joint dissipation for a state gradient flow plus a mobility-weighted coupling gradient, (T2) the driven capital balance d/dt[E + sum U] = -D + dE/dt and its integrated form, and (T1') the Stuart-Landau instance (Landau potential, real symmetric couplings, sensory drive) in which the amplitude-weighted bulk CLR makes the undriven amplitude free capital non-decreasing and the driven capital rate equal dissipation plus drive power, with the alignment equal to the canon's amplitudeWeightedCoherence; with every theorem's axiom basis within the blessed three and all four registered hostile mutations failing to elaborate?"
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "Foundation/Meta.lean",
+      "Foundation/Rung0_Substrate/AmplitudeJointCoherenceAscent.lean",
+      "Foundation/Rung0_Substrate/Ascent.lean",
+      "Foundation/Rung0_Substrate/Bessel.lean",
+      "Foundation/Rung0_Substrate/BesselDeriv.lean",
+      "Foundation/Rung0_Substrate/CLR.lean",
+      "Foundation/Rung0_Substrate/Cancellation.lean",
+      "Foundation/Rung0_Substrate/EntropySpectrum.lean",
+      "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+      "Foundation/Rung0_Substrate/Kuramoto.lean",
+      "Foundation/Rung0_Substrate/LaSalle.lean",
+      "Foundation/Rung0_Substrate/NonreciprocalFlow.lean",
+      "Foundation/Rung0_Substrate/StuartLandauReciprocalCLR.lean",
+      "ci/lean_cache.py",
+      "docs/COHERENCE_FIRST_FOUNDATION.md",
+      "experiments/lm_core/formalization/amplitude_joint_ascent/formal_check.py",
+      "experiments/lm_core/hypotheses/LMHYP-0046.json",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea",
+      "experiments/lm_core/research_manifests/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea.json",
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/theory/joint_ascent",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
+      "program/packets/LM-CORE-RIG.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/formalization/amplitude_joint_ascent/artifacts/registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-80be22fc8e651a49bb8ab4d04a77a0ea"
+    ]
+  },
+  "work_id": "lmw2-80be22fc8e651a49bb8ab4d04a77a0ea"
+}

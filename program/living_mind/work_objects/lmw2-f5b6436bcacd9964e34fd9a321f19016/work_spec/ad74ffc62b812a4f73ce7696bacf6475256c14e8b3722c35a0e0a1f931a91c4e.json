@@ -1,0 +1,98 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "f5b6436bcacd9964e34fd9a321f190167326f73b484656d114c44f38e9e89556",
+    "role": "author",
+    "session_id": "20261013T001116Z-codex-retention-sensitivity-v12-author-1eadd7e6"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "nursery-organism-v011",
+      "max_rung": 0,
+      "statement": "Rung 0 development evidence only: Gate-rung (R1-R6) and token outcomes of the v0.11 organism on fresh seeds 61-65 in W1, bounded to this organism, W1's Fourier codes, its suites, the pooled 5-draw evaluation and these splits; R3 is a single-machine fresh-process restart from serialized state; revision/consolidation/read control remains learner-side digital machinery on a simulated oscillator body; no capability, growth, substrate-advantage, physical-law or hardware claim; design selected on dev seeds (disclosed)."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_V011_GATE_FIRST_SENTENCE_R1_R4",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/nursery_gate_v0/v09/run_v011.py",
+        "--out",
+        "experiments/lm_core/nursery_gate_v0/v09/artifacts/v011_registered"
+      ],
+      "command_id": "RUN_NURSERY_V011_GATE_FIRST_SENTENCE",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "ad74ffc62b812a4f73ce7696bacf6475256c14e8b3722c35a0e0a1f931a91c4e",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "28c5c85c3c8e14af01a1a924a0a4d313d2ded832",
+  "prepublication_tree": "e986bf1272855d29302b9bb0391550a581879a54",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "nursery-v011-gate-first-sentence-registered",
+    "statement": "Pre-registered in experiments/lm_core/nursery_gate_v0/v09/PREREG_V011.md. On fresh seeds 61-65 in world W1, does the v0.11 organism (learners_v011_dev.V011d: the v0.10 organism with a leaky evidence gate (tau derived from the Lean liveness condition), k >= 2, own-stimulus evidence, commit-streak reliability, identity-level prototype/stale retirement, and GATED engagement that disconnects non-engaged registers) pass PRIMARY = R1 AND R2 AND R3 AND R4 on all 5 seeds, with every rung quantity pooled over 5 evaluation draws and R3 a SAVE / TERMINATE / FRESH-PROCESS restart; and the secondary tokens R5 (robust: per-cue, every unchanged cue drops < 0.25), R5_SLEEP, R6, ROBUST_G2, GEN_G1/G2, EVIDENCE_GATE_PROTECTS_RETENTION, HOP_CAUSES_R6 and the ablation differences? Stated prior: PRIMARY 0.70. Design selected on dev seeds 101-116 and the spent v0.10 seeds 51-55 (disclosed)."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f5b6436bcacd9964e34fd9a321f19016",
+      "experiments/lm_core/research_manifests/lmw2-f5b6436bcacd9964e34fd9a321f19016.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v011_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-f5b6436bcacd9964e34fd9a321f19016"
+    ]
+  },
+  "work_id": "lmw2-f5b6436bcacd9964e34fd9a321f19016"
+}

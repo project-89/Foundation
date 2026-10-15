@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "1cb56417c6d4bd6be2db4f80f4a75d58af9e4102c5af86da2f8cece1a13f2f01",
+    "4ef1dcb5f1d18736b9499ada7e30bee5dbabb52f61c4f8a5c6f500588fa52034",
+    "c24c60a104ec99f15abc7ba3d59a8847c81d8a975e60f11c29296bc28545854c"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-organism-v012",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8c7e94af4608308faa5d3d1f4c046c1",
+          "experiments/lm_core/research_manifests/lmw2-e8c7e94af4608308faa5d3d1f4c046c1.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/v09/artifacts/v012_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8c7e94af4608308faa5d3d1f4c046c1"
+        ]
+      },
+      "statement": "Rung 0 dev evidence, v0.12 organism, W1 seeds 71-75, one machine. PRIMARY FAILED: R3 4/5 (seed 73 interference retention 0.836 vs 0.90; candidate sleep-consolidation defect). Gate sentence NOT earned. Credited, narrowed: R2 (A 0.98-0.99; leak control structural); R4 per cue (gain kept 0.98-1.00, worst cue drop <=0.058; union of registers + slow store carries A, its ablation takes A to chance); R5/R6/G1/G2; evidence-gate +0.171. R1 is plasticity-dependent cue echo, not learning. No capability, substrate or hardware claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "30fa254b6c880c201544331c37e45290a0ab25fb54a6b801e6d4c78df919d1c4",
+    "role": "decision_maker",
+    "session_id": "20261013T210755Z-fresh-lm-core-evidence-adjudicator-29061f5a"
+  },
+  "display_id": "NURSERY_V012_GATE_FIRST_SENTENCE_WITH_CONTROLS",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20261013T142001Z-codex-retention-sensitivity-v12-author-2a7c1ef6",
+      "20261013T142222Z-codex-retention-builder-v1-4-102689f7",
+      "20261013T210123Z-fresh-lm-core-software-referee-adbffea2"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "69515d839e20d1cb8438e93a58e00ea44527a74d",
+  "integration_tree": "1f54cdc1a2f656c939699ea4dd46b308cc3a0214",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8c7e94af4608308faa5d3d1f4c046c1",
+      "experiments/lm_core/research_manifests/lmw2-e8c7e94af4608308faa5d3d1f4c046c1.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v012_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8c7e94af4608308faa5d3d1f4c046c1"
+    ]
+  },
+  "object_sha256": "49644a30976dacbf2679a460f03807c768fc864093ae574c61919f9b27ee916f",
+  "object_type": "decision",
+  "prepublication_commit": "a758dd8c36e1880f50d6b220e45ff26145ebec36",
+  "prepublication_tree": "c7e4e4644abbc32e0c4a44482bd792899b30a685",
+  "report": {
+    "bytes": 6997,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-e8c7e94af4608308faa5d3d1f4c046c1/V012_TOY_DECISION.md",
+    "sha256": "30fa254b6c880c201544331c37e45290a0ab25fb54a6b801e6d4c78df919d1c4"
+  },
+  "review_sha256s": [
+    "4ef1dcb5f1d18736b9499ada7e30bee5dbabb52f61c4f8a5c6f500588fa52034"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-e8c7e94af4608308faa5d3d1f4c046c1",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "c24c60a104ec99f15abc7ba3d59a8847c81d8a975e60f11c29296bc28545854c"
+}

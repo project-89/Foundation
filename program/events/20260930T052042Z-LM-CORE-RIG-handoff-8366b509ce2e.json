@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-30T05:20:42.197613Z",
+  "branch": "codex/run-eecb6f95-20260930t051559z-1ed6a5bc",
+  "commit": "a74dbad529dbfaf1c6ee59fc378f9df715d5aaf0",
+  "content_sha256": "8366b509ce2e3d241262cc8372d6ed31164680f018bbc33edbe9e53689fbbd83",
+  "id": "20260930T052042Z-LM-CORE-RIG-handoff-8366b509ce2e",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20260930T051740Z-codex-retention-builder-v1-4-26ba7d0a",
+    "status": "complete",
+    "summary": "researchctl run 20260930T051559Z-eecb6f95-check-npd-progress-exact-1ed6a5bc: passed",
+    "validation": [
+      "command=CHECK_NPD_PROGRESS_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

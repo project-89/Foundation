@@ -1,0 +1,49 @@
+{
+  "actual_environment": {
+    "sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+    "variables": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "$RUN_HOME",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TMPDIR": "$RUN_TMP",
+      "TZ": "UTC"
+    }
+  },
+  "argv": [
+    "experiments/lm_core/run_exact_python.sh",
+    "experiments/lm_core/meter_v2/run_all.py",
+    "--out",
+    "experiments/lm_core/meter_v2/artifacts/meter_v2_registered"
+  ],
+  "authority_commit": "2221f995a1ed4cc0f477e62e1236b5b84b54b346",
+  "authority_tree": "dd12df8aa5b6be4f63b6023202ac9ee7b80c2d5a",
+  "command_id": "RUN_LM_METER_V2_REPAIR_CERT_REPLAY",
+  "command_outcome": "passed",
+  "cwd": ".",
+  "exit_code": 0,
+  "expected_environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb",
+  "passed": true,
+  "producer": {
+    "actor_id": "codex-retention-builder-v1-4",
+    "context_sha256": "3151349ba55eb2af08897a1b70271bfa815d75ac9e79e7973d8c8be15f978c37",
+    "role": "producer",
+    "session_id": "20260930T051445Z-codex-retention-builder-v1-4-855b6404"
+  },
+  "receipt_kind": "focused_command_receipt_v1",
+  "schema_version": 1,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 708,
+    "sha256": "c96fd1f69e5e5cdbe7e808c676a4b1862a1eeb737eb22edefd5329ff20143f4d"
+  },
+  "work_id": "lmw2-8f4f3e1adb521d647e72e20be439bb58",
+  "work_spec_sha256": "8c9c3576600a64be529296255eeca880a917be61f7032b40a1cba852d5c0820b"
+}

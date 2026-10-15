@@ -15,6 +15,7 @@ import Foundation.Rung0_Substrate.ThermalJointCoherenceAscent
 import Foundation.Rung0_Substrate.JointCoherenceAscentExtensions
 import Foundation.Rung0_Substrate.JointCoherenceConvergence
 import Foundation.Rung0_Substrate.JointCoherenceConvergenceUC
+import Foundation.Rung0_Substrate.AmplitudeJointCoherenceAscent
 import Foundation.Rung0_Substrate.Fiedler
 import Foundation.Rung0_Substrate.FiedlerEdgeIntegrity
 import Foundation.Rung0_Substrate.R0Interval
@@ -42,6 +43,7 @@ import Foundation.Rung0_Substrate.BindingRelaxation
 import Foundation.Rung0_Substrate.ProjectedAscent
 import Foundation.Rung0_Substrate.BesselTuran
 import Foundation.Rung0_Substrate.NestedDepth
+import Foundation.Rung0_Substrate.NestedDepthProgress
 import Foundation.Rung0_Substrate.WeightedDirectedQuotient
 import Foundation.Rung0_Substrate.ApproximateLockedQuotient
 import Foundation.Rung0_Substrate.NPDGeometricCoarsening

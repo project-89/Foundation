@@ -1,0 +1,56 @@
+{
+  "claim": {
+    "claim_id": "nursery-organism-v013",
+    "max_rung": 0,
+    "statement": "Rung 0 development evidence only: Gate-rung (R1-R6) and token outcomes of the v0.13 organism on fresh seeds 81-85 in W1, bounded to this organism, W1's Fourier codes, its suites, the pooled evaluation and these splits; R3 is a single-machine fresh-process restart from serialized state; consolidation/revision/read control remains learner-side digital machinery on a simulated oscillator body; no capability, growth, substrate-advantage, physical-law or hardware claim; design selected on dev seeds (disclosed)."
+  },
+  "command": {
+    "argv": [
+      "experiments/lm_core/run_exact_python.sh",
+      "experiments/lm_core/nursery_gate_v0/v09/run_v013.py",
+      "--out",
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v013_registered"
+    ],
+    "command_id": "RUN_NURSERY_V013_GATE_FIRST_SENTENCE",
+    "cwd": "."
+  },
+  "dependencies": [],
+  "display_id": "NURSERY_V013_GATE_FIRST_SENTENCE_SLEEP_REPAIR",
+  "experiment_type": "toy",
+  "hypothesis_links": [
+    {
+      "hypothesis_definition_sha256": "d9d3e978a4e02c1952a61bab2a5c056749620676d9212ea7d57179c57ba562c5",
+      "hypothesis_id": "LMHYP-0009",
+      "relation": "test",
+      "role": "primary"
+    },
+    {
+      "hypothesis_definition_sha256": "b5e341d47d5ec43558e88daa3e13f7a8eac86108fbe7b9641c4d993333c94728",
+      "hypothesis_id": "LMHYP-0010",
+      "relation": "test",
+      "role": "secondary"
+    },
+    {
+      "hypothesis_definition_sha256": "fb5377e12784b4d2e0c010f662834c793570c00a9b8d783214351e24ae22653f",
+      "hypothesis_id": "LMHYP-0012",
+      "relation": "test",
+      "role": "secondary"
+    }
+  ],
+  "protocol_evidence_id": null,
+  "question": "Pre-registered in experiments/lm_core/nursery_gate_v0/v09/PREREG_V013.md. On fresh seeds 81-85 in world W1, does the v0.13 organism (learners_v013_dev.V013d: the v0.12 organism with committed-memory sleep acceptance and coherent-prototype familiarity) pass PRIMARY = R1 AND R2 AND R3 AND R4 on all 5 seeds with the Gate's controls: R1 within-episode cue information with a causal cut; R2 with an answer-leak control proven sensitive by positive controls; R3 under interference on every one of 3 distractor draws with fresh-process restarts; R4 per cue with the union-carrier ablation and its matched irrelevant control; plus seed-level secondary tokens? Stated prior: PRIMARY 0.65. Design selected on dev seeds 101-116 and the spent seeds 61-65 and 73 (disclosed).",
+  "question_key": "nursery-v013-gate-first-sentence-sleep-repair-registered",
+  "read_paths": [
+    "experiments/lm_core/nursery_gate_v0"
+  ],
+  "scheduling": {
+    "concurrency_group": "nursery-organism",
+    "conflicts_with": [],
+    "priority": "P1",
+    "resource_class": "experiment_heavy"
+  },
+  "schema_version": 2,
+  "write_paths": [
+    "experiments/lm_core/nursery_gate_v0/v09/artifacts/v013_registered"
+  ]
+}

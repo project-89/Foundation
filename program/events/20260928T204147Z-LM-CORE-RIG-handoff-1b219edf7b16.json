@@ -1,0 +1,24 @@
+{
+  "actor": "codex-retention-builder-v1-4",
+  "at": "2026-09-28T20:41:47.413383Z",
+  "branch": "codex/run-4a77a0ea-20260928t203559z-24fb93b9",
+  "commit": "8d062626fac2874ac99e05a23e7d01c807254274",
+  "content_sha256": "1b219edf7b1624b9c9ba3382578bf926165213a796c28949701d3acf0251b027",
+  "id": "20260928T204147Z-LM-CORE-RIG-handoff-1b219edf7b16",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-opus-5-5",
+    "next_actions": [],
+    "provider": "anthropic",
+    "role": "builder",
+    "session": "20260928T203745Z-codex-retention-builder-v1-4-ce218126",
+    "status": "complete",
+    "summary": "researchctl run 20260928T203559Z-4a77a0ea-check-amplitude-joint-as-24fb93b9: passed",
+    "validation": [
+      "command=CHECK_AMPLITUDE_JOINT_ASCENT_EXACT"
+    ]
+  },
+  "schema_version": 1
+}

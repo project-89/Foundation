@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-10-13T05:52:19.221081Z",
+  "branch": "claude/review-v011",
+  "commit": "8e45f0bb5755f445f35e2b267d63bd061fe23d21",
+  "content_sha256": "66a571035062deef31ec4d6e595a7460dd69a0cdb2ad60b03e0857d6a1f981d8",
+  "id": "20261013T055219Z-LM-CORE-RIG-handoff-66a571035062",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 54f5470f."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20261013T055211Z-fresh-lm-core-software-referee-22d30f06",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 54f5470f (nursery v0.11, seeds 61-65). Custody, byte-identical analysis, bit-exact pinned reruns, R3 fresh-process genuineness and leakage tests hold. P2: seed 61 R4 passes with A cue 3 destroyed by a false reopen; gate-retention token +0.0037 over its bar; gating does not cover EP write settles (learners_2s.langevin); R3 cannot fail by decay; two GATE_SCOPED must-fail controls not run (answer-leak, carrier ablation) and R1 passes untrained.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-f5b6436bcacd9964e34fd9a321f19016"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "24b8232fd29db4103834fcf3a95294fd52ba15497e0159fae6b53ba40e3f3995",
+    "4230c5a2dba3085d63bf47dc102b10a3cf26770fdbf9cb14c9b4dac9df4fcfbc",
+    "b234fb1d60c7ceec70b3ddc796083ce3b0b83eb298076a7eb35db3776e13670e"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-organism-v092",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d52135324546602c1ecabd529b9907a",
+          "experiments/lm_core/research_manifests/lmw2-2d52135324546602c1ecabd529b9907a.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/v09/artifacts/v092_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d52135324546602c1ecabd529b9907a"
+        ]
+      },
+      "statement": "Rung 0 development evidence, v0.9.2 organism, W1 seeds 41-45 only. PRIMARY passed as registered: G2 >= 0.75 on 5/5 (0.924/0.917/0.875/0.750/0.889; the 0.750 is exactly 108/144, a one-trial margin: floor met, not robust) and mean G2 -0.068 vs twin-rule (0.10 mean non-inferiority; trails the twin on 5/5, ~2x its error). Drives body-measured; plasticity a digital closed form, rule table learner-held; wake guidance inert. Lower than v0.9.1 on 4/5 seeds; A24 0.50, R4-R6 fail, no memory claim; R2 5/5 memorizer-carried. Algorithmic; physical measurement not shown necessary."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "81f99b35d7790db5f253d1bebff2ee15eb04d3c874fa8dbe5945b0017942f8b5",
+    "role": "decision_maker",
+    "session_id": "20261011T022043Z-fresh-lm-core-evidence-adjudicator-21294c09"
+  },
+  "display_id": "NURSERY_V092_PHYSICAL_CONSISTENCY",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20261010T191802Z-codex-retention-sensitivity-v12-author-af5671bc",
+      "20261010T192009Z-codex-retention-builder-v1-4-31f00beb",
+      "20261011T021607Z-fresh-lm-core-software-referee-e09d9d7c"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "a070412ff6cc57c7b8e802ae6bc0916fcfd4429a",
+  "integration_tree": "dbf00b6df472feb8b50879fb0ab1b835b7845d70",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d52135324546602c1ecabd529b9907a",
+      "experiments/lm_core/research_manifests/lmw2-2d52135324546602c1ecabd529b9907a.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v092_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d52135324546602c1ecabd529b9907a"
+    ]
+  },
+  "object_sha256": "3673ac70453def9f3afa8d47834ef7ddf419892d01da77609cecc3290cabc526",
+  "object_type": "decision",
+  "prepublication_commit": "55c066ceefca9e18897c8e048da24cc8cd02e4fe",
+  "prepublication_tree": "0c7b612d9d1641ec05836dffe8b2f447657c231d",
+  "report": {
+    "bytes": 6994,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-2d52135324546602c1ecabd529b9907a/V092_TOY_DECISION.md",
+    "sha256": "81f99b35d7790db5f253d1bebff2ee15eb04d3c874fa8dbe5945b0017942f8b5"
+  },
+  "review_sha256s": [
+    "b234fb1d60c7ceec70b3ddc796083ce3b0b83eb298076a7eb35db3776e13670e"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-2d52135324546602c1ecabd529b9907a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "4230c5a2dba3085d63bf47dc102b10a3cf26770fdbf9cb14c9b4dac9df4fcfbc"
+}

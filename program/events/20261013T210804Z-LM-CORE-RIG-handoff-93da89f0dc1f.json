@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-10-13T21:08:04.908619Z",
+  "branch": "claude/review-v012",
+  "commit": "0e6ec1324e6b5c09125b99925251be859cb911f3",
+  "content_sha256": "93da89f0dc1f562db510a525854a3892af199aececd3c5caea5c1a6f840af2a2",
+  "id": "20261013T210804Z-LM-CORE-RIG-handoff-93da89f0dc1f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Integrate; next leg: repair the archive-validated sleep path, R1 with shuffled-reward comparator, R3 over many distractor draws."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20261013T210755Z-fresh-lm-core-evidence-adjudicator-29061f5a",
+    "status": "complete",
+    "summary": "Published Decision for nursery v0.12 (Candidate 1cb56417): complete, narrowed grant at rung 0. PRIMARY FAILED on R3 (seed 73 interference retention 0.836; candidate sleep-consolidation defect: archive flushed by distractors, dense sleep accepted vs noise); Gate sentence NOT earned. Credited narrowed: R2 (<=12 cues), R4 per cue (union of carriers), R5/R6/G1/G2, evidence gate +0.171. R1 = plasticity cue echo, not learning; leak control structural; identity token one-seed, not credited; proto token failed.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-e8c7e94af4608308faa5d3d1f4c046c1: stage complete"
+    ]
+  },
+  "schema_version": 1
+}

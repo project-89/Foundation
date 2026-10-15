@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-10-10T04:43:19.251727Z",
+  "branch": "claude/review-v091",
+  "commit": "0618921604f22ef2915b63ae4d8a6c1409c93208",
+  "content_sha256": "05b02d61efcf91897fecc925283b49a0ad0c89ff99c2fc23a909a03fc09c1c52",
+  "id": "20261010T044319Z-LM-CORE-RIG-handoff-05b02d61efcf",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 3344210e."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20261010T044253Z-fresh-lm-core-software-referee-07b71a27",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 3344210e (nursery v0.9.1, seeds 31-35). Custody, arithmetic, prereg fidelity, implementation and determinism reproduced bit-exactly. P2: TWIN_PARITY_G2 is a mean pass (-0.083, slack 0.017) carried by 4 seeds (seed 34 -0.458; eval-draw pass prob ~0.71); parity is vs twin-cls (vs twin-rule -0.136); trained digital baselines sit at the Latin-square split's structural floor; seed-34 rule-organ recall failure; rule organ/arbitration live in the learner, zero fitted means zero tuned.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-8839f3aff5bdf8df2d61fe727a05af6a"
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "624f9f0065d509ebc369563a498bd402f0581a8aafd2bbd1436f5e965c20c638",
+    "6dc0907f75730e5793cfdde4c3e7f1668a37e4ca1396234237e5a894356417bc",
+    "78297fad3e6f3e5671bee477daf3954258dbbcf07c4fc47c60ff4e9cc55bb219"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-organism-v010",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4f692e3040bb2efdfd2947b59201d211",
+          "experiments/lm_core/research_manifests/lmw2-4f692e3040bb2efdfd2947b59201d211.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/v09/artifacts/v010_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-4f692e3040bb2efdfd2947b59201d211"
+        ]
+      },
+      "statement": "Rung 0 development evidence, v0.10 organism, W1 seeds 51-55, one registered evaluation draw. PRIMARY (R4, R5, R6 each 5/5) passed as registered, thinly: R4 seed 54 retention 122/144, 0-trial margin; R5 'others' is an 11-cue mean (seed 52 0.091, over 0.10 on 4/4 re-drawn evaluations; cues lost on seeds 52, 55); R6 needs the read-time hop. alpha=1 ablation also passes R5/R6; the gate buys G2 +0.119, retention +0.175. Restore is organism-only, no process restart. Learner-side digital machinery; no capability, growth or substrate claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "4ade95c6fe512791a29af2e9fb765fe9c524a33ea83c8f947253044c3f4da561",
+    "role": "decision_maker",
+    "session_id": "20261012T085826Z-fresh-lm-core-evidence-adjudicator-7455da55"
+  },
+  "display_id": "NURSERY_V010_GATE_RUNGS_R4_R5_R6",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20261012T041306Z-codex-retention-sensitivity-v12-author-0ccf2f41",
+      "20261012T041514Z-codex-retention-builder-v1-4-01712a04",
+      "20261012T085211Z-fresh-lm-core-software-referee-45bd67d6"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "71baeca72b512ba46d0a5b917a38ceff1c3e0c27",
+  "integration_tree": "b50ef8c68a5d2f2be58a134d6bf57aee127c6c70",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4f692e3040bb2efdfd2947b59201d211",
+      "experiments/lm_core/research_manifests/lmw2-4f692e3040bb2efdfd2947b59201d211.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v09/artifacts/v010_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-4f692e3040bb2efdfd2947b59201d211"
+    ]
+  },
+  "object_sha256": "0d5d013a73ec039122d1fdba207f063ee1f6f452c7ee6e0ea7034945752914e5",
+  "object_type": "decision",
+  "prepublication_commit": "b4e6ca99f77257686f506d6e64125b2a80067da4",
+  "prepublication_tree": "7ae2df8691dc81e2907d34d04d89fd62ef1e29ee",
+  "report": {
+    "bytes": 7043,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-4f692e3040bb2efdfd2947b59201d211/V010_TOY_DECISION.md",
+    "sha256": "4ade95c6fe512791a29af2e9fb765fe9c524a33ea83c8f947253044c3f4da561"
+  },
+  "review_sha256s": [
+    "624f9f0065d509ebc369563a498bd402f0581a8aafd2bbd1436f5e965c20c638"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-4f692e3040bb2efdfd2947b59201d211",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "78297fad3e6f3e5671bee477daf3954258dbbcf07c4fc47c60ff4e9cc55bb219"
+}

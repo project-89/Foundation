@@ -1,0 +1,99 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "79f10c9bc19200c66ad6a153dcc4921477c3d766760da4e9657420493500a4d7",
+    "role": "author",
+    "session_id": "20261001T011947Z-codex-retention-sensitivity-v12-author-2062b267"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "ssc-instrument",
+      "max_rung": 0,
+      "statement": "Instrument evidence only: whether structure-specific capital (the organism-energy gap between world-consistent and world-inconsistent cue-consequence configurations) co-moves with learning in two registered toy runs; no claim that capital causes or is intelligence, no growth, capability, causal or physical-law claim, no test of LMHYP-0031's capacity statement, and no change to any canon definition."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LM_SSC_STRUCTURE_SPECIFIC_CAPITAL_REPLAY_D2",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/ssc/run_all.py",
+        "--out",
+        "experiments/lm_core/ssc/artifacts/ssc_registered"
+      ],
+      "command_id": "RUN_LM_SSC_REPLAY",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "1e791b296411a58f535e61b162853fa7f3cfa81b48ef252ef90e3bbd71ada41f",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "f23bee74c78572ba1f5c886339b33358bf516e35",
+  "prepublication_tree": "a84d45826f68a304f7c28c8e9c599ae29dbb37b6",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "ssc-structure-specific-capital-qc1-replay-dispatch2",
+    "statement": "Administrative dispatch-only replacement of withdrawn lmw2-a28130263031c8c12e66bf7509963438, whose attempt-1 process was killed by the operator harness time limit after the v0.3 replay and before v0.5 (no result produced or read); code, command and pre-registration are identical. Pre-registered in experiments/lm_core/ssc/PREREG.md. On QC-1's bit-exact replays of the registered v0.3 (90 jobs) and v0.5 checkpoint (40 oscillator jobs) runs, does structure-specific capital SSC = mean over set-A cues of [mean energy of (cue, wrong outcome) joint settles minus energy of (cue, correct outcome)] -- the organism's own energy, cue soft-clamped on P and the outcome code driven on L at 16x clamp, 8 settles, common random numbers across checkpoints -- track learning under QC-1's frozen T1 (control specificity vs same-seed shuffled and frozen) and T2 (Spearman >= 0.5, permutation p <= 0.01) for pre->A_96 (v0.3) and A_0->A_96 (v0.5)? Token SSC_TRACKS_LEARNING / SSC_PARTIAL / SSC_DOES_NOT_TRACK / INVALID (fidelity). SSC_norm and coupling_mass are description only. Pre-stated: v0.3 T1 and T2 pass; v0.5 T1 pass; v0.5 T2 uncertain (gaussian-twin dissociation); expected SSC_PARTIAL."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79f10c9bc19200c66ad6a153dcc49214",
+      "experiments/lm_core/research_manifests/lmw2-79f10c9bc19200c66ad6a153dcc49214.json",
+      "experiments/lm_core/ssc"
+    ],
+    "write_paths": [
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-79f10c9bc19200c66ad6a153dcc49214",
+      "experiments/lm_core/ssc/artifacts/ssc_registered"
+    ]
+  },
+  "work_id": "lmw2-79f10c9bc19200c66ad6a153dcc49214"
+}

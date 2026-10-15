@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-10-08T04:51:18.437623Z",
+  "branch": "claude/review-v08",
+  "commit": "de9fecb16cd1d3a2e78ca2a4fdf0edafb9a70c28",
+  "content_sha256": "5cb7d3a0b96d636c540995d4b67cb30daebad5d5be42610b170617d7c9e34bed",
+  "id": "20261008T045118Z-LM-CORE-RIG-handoff-5cb7d3a0b96d",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 10b91b27."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20261008T045051Z-fresh-lm-core-software-referee-055d58d2",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 10b91b27 (nursery v0.8, seeds 11-15). Custody, arithmetic, prereg fidelity and determinism reproduced. P2: G1 below sleep-free v0.6 organ (0.835 vs 0.931) and not separated from reservoir; ~87% of G1 gain over v0.7 is the vote_fam read; equal-storage only vs KV recall; R2 at 6 cues, seed 13 via read policy; retention is immediate interference not over time, costs revision; CE_G1 relative only; no G2 claim.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-dd13f68e39a0398edbe81e930772303a"
+    ]
+  },
+  "schema_version": 1
+}

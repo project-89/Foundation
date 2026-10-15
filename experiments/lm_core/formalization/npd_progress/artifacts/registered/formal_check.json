@@ -1,0 +1,111 @@
+{
+ "axioms": {
+  "all_blessed": true,
+  "bases": {
+   "NestedDepthProgress.npdProgress_eq_zero_of_shatter": [
+    "Quot.sound",
+    "propext"
+   ],
+   "NestedDepthProgress.npdProgress_le_npd": [
+    "Quot.sound",
+    "propext"
+   ],
+   "NestedDepthProgress.npdProgress_twoCliques": [
+    "Quot.sound",
+    "propext"
+   ],
+   "NestedDepthProgress.npdProgress_twoNodes": [
+    "Quot.sound",
+    "propext"
+   ],
+   "NestedDepthProgress.npd_eq_npdProgress_add_shatterEnd": [
+    "Quot.sound",
+    "propext"
+   ],
+   "NestedDepthProgress.npd_eq_one_of_shatter": [
+    "Quot.sound",
+    "propext"
+   ],
+   "NestedDepthProgress.npd_le_npdProgress_add_one": [
+    "Quot.sound",
+    "propext"
+   ],
+   "NestedDepthProgress.npd_twoCliques": [
+    "Quot.sound",
+    "propext"
+   ],
+   "NestedDepthProgress.npd_twoNodes": [
+    "Quot.sound",
+    "propext"
+   ],
+   "NestedDepthProgress.shatterEnd_le_one": [
+    "Quot.sound"
+   ]
+  },
+  "returncode": 0,
+  "theorem_count": 10
+ },
+ "build": {
+  "log_tail": "\u26a0 [8495/8495] Built Foundation.Rung0_Substrate.NestedDepthProgress (28s)\nwarning: Foundation/Rung0_Substrate/NestedDepthProgress.lean:43:7: Variable name `h` is not explicitly referenced.\n\nThe binding can be removed (if unused) or named `_` (if used implicitly).\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (8495 jobs).\n",
+  "returncode": 0,
+  "seconds": 35.9
+ },
+ "hostile_mutations": {
+  "S1_no_terminal_count": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95/20260930T051559Z-eecb6f95-check-npd-progress-exact-1ed6a5bc/tmp/tmpk9s9ksqd/S1_no_terminal_count.lean:68:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+   "module": "NestedDepthProgress",
+   "returncode": 1,
+   "seconds": 22.9
+  },
+  "S2_shatter_progress_one": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95/20260930T051559Z-eecb6f95-check-npd-progress-exact-1ed6a5bc/tmp/tmpk9s9ksqd/S2_shatter_progress_one.lean:94:30: error: unsolved goals",
+   "module": "NestedDepthProgress",
+   "returncode": 1,
+   "seconds": 23.5
+  },
+  "S3_two_cliques_canon_one": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95/20260930T051559Z-eecb6f95-check-npd-progress-exact-1ed6a5bc/tmp/tmpk9s9ksqd/S3_two_cliques_canon_one.lean:106:2: error: 'show' tactic failed, pattern",
+   "module": "NestedDepthProgress",
+   "returncode": 1,
+   "seconds": 23.3
+  },
+  "S4_no_plus_one_slack": {
+   "failed_as_required": true,
+   "first_error": "/Users/parzival/workspace/oneirocom/project89/wayfaring/06_intelligence/coherence_lattice/foundation/.git/foundation-coordination-v1/research-runtime-v1/runs/lmw2-8ac6a0b4e8120aa35a5a8338eecb6f95/20260930T051559Z-eecb6f95-check-npd-progress-exact-1ed6a5bc/tmp/tmpk9s9ksqd/S4_no_plus_one_slack.lean:85:42: error: omega could not prove the goal:",
+   "module": "NestedDepthProgress",
+   "returncode": 1,
+   "seconds": 25.1
+  }
+ },
+ "modules": {
+  "NestedDepthProgress": {
+   "bytes": 8505,
+   "declarations": [
+    "npdProgress",
+    "shatterEnd",
+    "shatterEnd_le_one",
+    "npd_eq_npdProgress_add_shatterEnd",
+    "npdProgress_le_npd",
+    "npd_le_npdProgress_add_one",
+    "npd_eq_one_of_shatter",
+    "npdProgress_eq_zero_of_shatter",
+    "twoCliques",
+    "twoNodes",
+    "npd_twoCliques",
+    "npdProgress_twoCliques",
+    "npd_twoNodes",
+    "npdProgress_twoNodes",
+    "node_npd_eq_npdProgress_add_shatterEnd",
+    "node_npd_eq_one_of_shatter",
+    "node_npdProgress_eq_zero_of_shatter",
+    "node_npd_twoCliques"
+   ],
+   "source": "Foundation/Rung0_Substrate/NestedDepthProgress.lean",
+   "source_sha256": "ece177f4eb0db26a73d7bd2157e14deadfd26177bb2b8315896a156b67251aef"
+  }
+ },
+ "verdict": "FORMAL_CHECK_PASS"
+}

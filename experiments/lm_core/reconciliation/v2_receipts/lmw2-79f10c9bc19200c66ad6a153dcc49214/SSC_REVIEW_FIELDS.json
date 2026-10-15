@@ -1,0 +1,72 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY_REPRODUCIBILITY",
+   "description": "Receipt/inventory hashes bind; code and PREREG unchanged since abcd6ae3; analysis.json reproduced byte-identical; flat-herm s2 native+frozen rerun matches ssc/qc1 rows exactly.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VERDICT_ARITHMETIC",
+   "description": "Recomputed contrasts, T1 and Spearman independently: v0.3 T1 6/6, rho .824; v0.5 T1 1/1, rho .3266 p .020 -> SSC_PARTIAL; fidelity true 130/130.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "INSTRUMENT_CORRECTNESS_AND_LEAKAGE",
+   "description": "Own RNG streams, no org.rng/C touch (checkpoint sha in fidelity); frozen exactly constant; near-clamp verified v0.3 (coherence .98-.996); v0.5 energy drive-excluded, mu_extra excluded. v0.5 reach not measured.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "CIRCULARITY_AND_CONFOUNDS",
+   "description": "Shuffled (random consequence) SSC ~0 despite coupling growth; coupling_mass does not track (T2 rho .07/.02). But SSC mirrors the EP training clamp and no consistent-wrong-mapping learner was tested.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "THE_V05_DISSOCIATION",
+   "description": "Twin dSSC +20.5, dA .004; also v05-shared-read dSSC +5.7, dA -.03 (unnamed in PREREG). Excluding twin alone rho .43 <.5. Twin included per QC-1 T2 rule; principled.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "REPLACEMENT_INTEGRITY",
+   "description": "Handoff, manifest diff (3 lines), WorkSpec prepub f23bee74 consistent; no attempt-1 artifacts used. No formal withdrawal object; predecessor digest null.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PRIOR_ART_AND_SCOPE",
+   "description": "PREREG positioning and claim ceiling respected; SSC_PARTIAL supports only instrument co-movement, not capital=intelligence.",
+   "outcome": "resisted"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "P2-1",
+   "severity": "P2",
+   "description": "SSC measures energy of the same clamped (cue,outcome) configuration EP trains on, so rising under EP learning is near built-in; non-EP learners untested."
+  },
+  {
+   "punch_id": "P2-2",
+   "severity": "P2",
+   "description": "v0.5 T2 failure is two dissociations (gaussian-twin +20.5, shared-read +5.7, both dA~0); excluding twin gives rho .43. v0.5 T1 rests on one arm."
+  },
+  {
+   "punch_id": "P2-3",
+   "severity": "P2",
+   "description": "v0.3 T2 rho .82 is mostly native-vs-control separation; native-only rho is .47 (<.5). Ranking within learners is not shown."
+  },
+  {
+   "punch_id": "P3-1",
+   "severity": "P3",
+   "description": "SSC needs world.rule: a supervised external probe, not an organism-intrinsic readout."
+  },
+  {
+   "punch_id": "P3-2",
+   "severity": "P3",
+   "description": "No formal withdrawal record for a2813; replacement WorkSpec predecessor_work_spec_sha256 null, lineage only textual (handoff event, manifest text)."
+  },
+  {
+   "punch_id": "P3-3",
+   "severity": "P3",
+   "description": "coupling_mass passes v0.3 T1 (4/6 bodies); PREREG prediction 5 holds only at T2. 15/130 jobs seen in dev (disclosed)."
+  }
+ ]
+}

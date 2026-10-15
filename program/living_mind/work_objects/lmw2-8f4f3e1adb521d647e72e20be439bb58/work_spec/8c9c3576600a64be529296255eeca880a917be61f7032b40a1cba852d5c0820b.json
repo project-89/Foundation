@@ -1,0 +1,99 @@
+{
+  "author": {
+    "actor_id": "codex-retention-sensitivity-v12-author",
+    "context_sha256": "8f4f3e1adb521d647e72e20be439bb58ac52ba8f79c7194112548a84c5151dd3",
+    "role": "author",
+    "session_id": "20260930T051004Z-codex-retention-sensitivity-v12-author-2a1287fd"
+  },
+  "authorizing_decision_sha256": null,
+  "claim_ceiling": [
+    {
+      "claim_id": "meter-v2-instrument",
+      "max_rung": 0,
+      "statement": "Instrument evidence only: whether two repaired capital-meter readouts (NPD_ms, B_fb_v2) pass a pre-registered planted-structure certification, and whether the repaired quotient capital co-moves with learning in two registered toy runs; no claim that capital tracks or fails to track intelligence in general, no causal, capability, growth, substrate or physical-law claim, no test of LMHYP-0031's capacity statement, no change to beta_npd, and no retirement of any canon definition."
+    }
+  ],
+  "controls": {
+    "require_clean_main_candidate": true,
+    "require_complete_release_replay": true,
+    "require_immutable_run_receipt": false,
+    "require_separate_executor": false,
+    "required_review_kinds": [
+      "software"
+    ],
+    "scheduling": {
+      "concurrency_group": "nursery-organism",
+      "conflicts_with": [],
+      "priority": "P1",
+      "resource_class": "experiment_heavy"
+    }
+  },
+  "dependencies": [],
+  "display_id": "LM_METER_V2_REPAIR_CERT_REPLAY",
+  "exact_commands": [
+    {
+      "argv": [
+        "experiments/lm_core/run_exact_python.sh",
+        "experiments/lm_core/meter_v2/run_all.py",
+        "--out",
+        "experiments/lm_core/meter_v2/artifacts/meter_v2_registered"
+      ],
+      "command_id": "RUN_LM_METER_V2_REPAIR_CERT_REPLAY",
+      "cwd": ".",
+      "environment_sha256": "42fe4e9f1d758c56dee4bfb7ebe608ba376bde88e6c1e697b4108aa290845deb"
+    }
+  ],
+  "gate": "engineering",
+  "generation": 0,
+  "object_sha256": "8c9c3576600a64be529296255eeca880a917be61f7032b40a1cba852d5c0820b",
+  "object_type": "work_spec",
+  "predecessor_work_spec_sha256": null,
+  "prepublication_commit": "b8094df37064b6aed55d7ecf4fec58202f4fd9fc",
+  "prepublication_tree": "2553a60da3f7505448b230e0449b6e2c89cc7343",
+  "question": {
+    "protocol_evidence_id": null,
+    "question_key": "meter-v2-npd-ms-bfb-lazy-certification-and-qc1-replay",
+    "statement": "Pre-registered in experiments/lm_core/meter_v2/PREREG.md. (1) Are the two repaired capital-meter readouts certified on planted structure: NPD_ms (multiscale nested depth: average-linkage plateaus of the debiased pairwise phase-consistency matrix over >= 128 unclamped settles, counting only genuinely coarsening levels, W_MIN 0.15) and B_fb_v2 (canon Def 1.9 with the lazy walk (I+P)/2 that Def 1.9 names)? Criteria C1-C7 on registered seed block 20260929: nulls read 0, kinematic planted depths 1-3 and dynamical depths 1-2 recovered, representation invariance, declared core-plus-gas semantics, B_fb_v2 analytic and canon/2 identities, canon defect documented. (2) On QC-1's bit-exact replays of the registered v0.3 (90 jobs) and v0.5 checkpoint (40 oscillator jobs) runs, does the Meter v2 quotient capital Q_C_v2 = I_phase * N_active * K_bar * B_fb_v2 * (1 + 0.1 * NPD_ms) track learning under QC-1's frozen T1 (control specificity) and T2 (Spearman >= 0.5, permutation p <= 0.01) on cue states? Token METER_V2_TRACKS_LEARNING / METER_V2_PARTIAL / METER_V2_DOES_NOT_TRACK / INVALID (fidelity, including reproduction of QC-1's replayed Q_C) / METER_V2_UNCERTIFIED. The decomposition (B_fb repair only, NPD repair only), full-graph composites, the factors alone and NPD_ms occupancy are description only. Pre-stated prediction: certification passes and the token is METER_V2_DOES_NOT_TRACK."
+  },
+  "roles": {
+    "allowed_roles": [
+      "author",
+      "producer",
+      "software_reviewer",
+      "decision_maker",
+      "integrator"
+    ],
+    "required_separations": [
+      {
+        "left_role": "author",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "software_reviewer"
+      },
+      {
+        "left_role": "producer",
+        "right_role": "decision_maker"
+      },
+      {
+        "left_role": "software_reviewer",
+        "right_role": "decision_maker"
+      }
+    ]
+  },
+  "schema_version": 2,
+  "scope": {
+    "read_paths": [
+      "experiments/lm_core/meter_v2",
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8f4f3e1adb521d647e72e20be439bb58",
+      "experiments/lm_core/research_manifests/lmw2-8f4f3e1adb521d647e72e20be439bb58.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/meter_v2/artifacts/meter_v2_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-8f4f3e1adb521d647e72e20be439bb58"
+    ]
+  },
+  "work_id": "lmw2-8f4f3e1adb521d647e72e20be439bb58"
+}

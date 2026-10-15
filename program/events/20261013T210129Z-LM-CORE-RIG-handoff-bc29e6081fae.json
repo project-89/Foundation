@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-10-13T21:01:29.884959Z",
+  "branch": "claude/review-v012",
+  "commit": "0f0c3d2eed894d197bd58543fd809cc9d49e9826",
+  "content_sha256": "bc29e6081fae4e638853eafac3d298d15a8324b31bcab34f02c383adcceffdad",
+  "id": "20261013T210129Z-LM-CORE-RIG-handoff-bc29e6081fae",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate 1cb56417."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20261013T210123Z-fresh-lm-core-software-referee-adbffea2",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate 1cb56417 (nursery v0.12, seeds 71-75). Custody, arithmetic, prereg fidelity and bit-exact reruns hold; PRIMARY failed on R3 (seed 73 interference 0.836, 35 trials short). P2: R1 not outcome-contingent (shuffled-reward organism decodes as well); R3 loss = archive flushed by distractors + dense sleep accepted vs noise; tokens hinge on seed 73; leak control structural; A carried redundantly (union of carriers).",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-e8c7e94af4608308faa5d3d1f4c046c1"
+    ]
+  },
+  "schema_version": 1
+}

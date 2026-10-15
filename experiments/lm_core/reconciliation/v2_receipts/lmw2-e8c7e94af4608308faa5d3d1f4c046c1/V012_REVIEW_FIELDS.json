@@ -1,0 +1,102 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY_REPRODUCIBILITY",
+   "description": "Code identical from frozen 7b37e81f to the run; artifact hashes match seal; analyzer rerun byte-identical; seeds 71-75 unused earlier; seed-73 r3x and seed-75 r1x reproduced bit-exactly, so hibernation/wall-clock cannot matter.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VERDICT_ARITHMETIC",
+   "description": "Independent script reproduces every rung, token and per-seed field. Seed 73 r3x is 35/720 trials short of the bar; seed 75 r1x gain is 3.6/144 trials over 0.10; seed 72 untrained 0.632 confirmed.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PREREG_FIDELITY",
+   "description": "analyze_v012.py implements R1-R4, tokens, all-seed rule and PRIMARY=AND exactly. Minor: r1x and leak are single-draw despite the pooled wording; fresh-process pid check applies to r3x only.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "CANDIDATE_IMPLEMENTATION",
+   "description": "Spy: all 54 V012e write settles gated (2 active hidden rows) vs 44/44 ungated in V011d and no-write-gating. LOO identity test with deferral and confirmed-only prototypes match prereg; ablation methods are V011d's own functions.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "SUITE_LEAK",
+   "description": "Only world.rule is corrupted and no learner reads it, so trajectories are bit-identical and effect 0 is structurally guaranteed. It proves no .rule read (a grep does too); no positive control, counterfactual reward queries untested.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "SUITE_CARRIER",
+   "description": "A's blocks correctly identified; full 2x2 ablation reaches chance with B spared. But A is redundant: either carrier alone leaves 0.68-0.99; irrelevant control is blocks-only and count-mismatched on seeds 72/74.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "SUITE_R1X",
+   "description": "Gain is not outcome-contingent: shuffled-reward-trained organisms (A at chance) decode 0.90 (s75) and 0.96 (s74) vs trained 0.70 (s75). Seed 75 gain over 5 noise draws averages 0.082 (<0.10); the registered 0.125 is a lucky draw.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "SUITE_R3X_R3I",
+   "description": "r3x is a genuine fresh-process restart from pickle+checkpoint; controls at 0; the suite can fail (v011 0.32). Distractor volume ~ archive capacity. r3i is vacuous (idle run cannot touch memory) and fails only by regression.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "R3_FAILURE_ANALYSIS",
+   "description": "Seed 73's 0.836 is real and reproduced exactly. Distractors flush the 128-entry archive; the sleep raises theta_fam and, when the dense sleep is accepted against the noise archive, A drops. 2 of 6 draws fail; maintenance-disabled is 1.0.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "TOKEN_INTERPRETATION",
+   "description": "Identity token passes only via seed 73 (+0.285; without it +0.039) and its mechanism prior was wrong; proto token fails only because of seed 73 (-0.034; without it +0.034). Evidence-gate token is robust (+0.171). D74 not contradicted.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "HIBERNATION_DETERMINISM",
+   "description": "No wall-clock, pid or hash-order dependence in results; rerun under different hash seed and system state gives 16-digit identical values. The 22-minute host hibernation cannot have affected the outputs.",
+   "outcome": "resisted"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "P2-1",
+   "severity": "P2",
+   "description": "R1 passed as registered but is not outcome-contingent: a shuffled-reward organism decodes better than the trained one, and seed 75's gain averages 0.082 over 5 draws. Do not word R1 as 'because of what it learned'."
+  },
+  {
+   "punch_id": "P2-2",
+   "severity": "P2",
+   "description": "R3 fails by a real mechanism: flushed archive, then dense sleep accepted against noise (2/6 distractor draws fail on seed 73's state). Correct D69 (dense sleep not the channel) and D70 (hygiene closes it); the 0.85 prior rested on 6 dev seeds."
+  },
+  {
+   "punch_id": "P2-3",
+   "severity": "P2",
+   "description": "Cite tokens with their seed-73 dependence: identity passes only through seed 73 (prior 0.20, mechanism wrong); proto fails only because of seed 73; evidence gate is robust (+0.171, all seeds positive)."
+  },
+  {
+   "punch_id": "P2-4",
+   "severity": "P2",
+   "description": "The R2 leak control is structural: the corrupted answer table is never read, so an effect of exactly 0 is by construction. Cite it as a static no-read audit, not an empirical must-fail control."
+  },
+  {
+   "punch_id": "P2-5",
+   "severity": "P2",
+   "description": "A is carried redundantly by registers and slow store; only the union ablation reaches chance. Word R4 as 'union of carriers', not single identified carriers; the irrelevant control is blocks-only, not matched to the union."
+  },
+  {
+   "punch_id": "P3-1",
+   "severity": "P3",
+   "description": "r1x and leak use one evaluation draw although PREREG says all A/B quantities are pooled over 5 draws; the identity check was inert in the R4 bandit suite on 71-75 (similar-stimulus limit untested)."
+  },
+  {
+   "punch_id": "P3-2",
+   "severity": "P3",
+   "description": "r3i cannot touch memory (regression-only). The maintenance-disabled control retains 1.0, so it is not a Gate must-fail; do not claim all Gate must-fail controls."
+  },
+  {
+   "punch_id": "P3-3",
+   "severity": "P3",
+   "description": "Dev used Python 3.11; my reproduction ran under the pinned 3.12.11 only and found no difference. Key 27 of the multi-draw diagnosis was killed at the time cap."
+  }
+ ]
+}

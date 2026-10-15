@@ -1,0 +1,79 @@
+{
+  "causal_inputs": [
+    "10b91b27b411bd0f0dc86fde5c5a2464a63ecf68e06361d422d4f92959f9e3fa",
+    "41d2d8bc5bbae0efc7e908d8cd8a38bddc5385ec3e0fa427a807c16c6529deb4",
+    "6d0b17070bb21b1067bc4e108111f6ab699ce88786f02ecf0a46a560836936ec"
+  ],
+  "correction_edges": [],
+  "credit_effects": [
+    {
+      "claim_id": "nursery-organism-v08",
+      "effect": "grant",
+      "scope": {
+        "read_paths": [
+          "experiments/lm_core/nursery_gate_v0",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd13f68e39a0398edbe81e930772303a",
+          "experiments/lm_core/research_manifests/lmw2-dd13f68e39a0398edbe81e930772303a.json"
+        ],
+        "write_paths": [
+          "experiments/lm_core/nursery_gate_v0/v08/artifacts/v08_registered",
+          "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd13f68e39a0398edbe81e930772303a"
+        ]
+      },
+      "statement": "Rung 0 development evidence, v0.8 organism (v0.7 two-system + reconsolidation gate + vote_fam read), W1 seeds 11-15 only. Credited: R2 5/5 (6 cues; seed 13 needs vote_fam); GEN_G1 5/5 (0.835; KV also passes it); G1 above own no/random-replay controls (relative only) and above KV recall 5/5; G1 and A-after-B above v0.7 on 4/5 (G1 gain ~87% read policy; A-after-B is immediate interference). Failed: R4, R5, R6, GEN_G2. Below the sleep-free v0.6 organ on G1 and G2, so no claim that registers+sleep produce generalization; no digital-baseline, retention-over-time, G2 or capability claim."
+    }
+  ],
+  "decision_maker": {
+    "actor_id": "fresh-lm-core-evidence-adjudicator",
+    "context_sha256": "b1a83da39db2c66680a97ac1d2040d40f4c0064cd5df36a470e8b2107126d90e",
+    "role": "decision_maker",
+    "session_id": "20261008T045630Z-fresh-lm-core-evidence-adjudicator-9e584636"
+  },
+  "display_id": "NURSERY_V08_GATE_VOTEFAM",
+  "disposition": "complete",
+  "independence": {
+    "actor_is_distinct": true,
+    "causal_actor_ids": [
+      "codex-retention-builder-v1-4",
+      "codex-retention-sensitivity-v12-author",
+      "fresh-lm-core-software-referee"
+    ],
+    "causal_session_ids": [
+      "20261002T233431Z-codex-retention-sensitivity-v12-author-35397a4d",
+      "20261007T221722Z-codex-retention-builder-v1-4-04ea9282",
+      "20261008T045051Z-fresh-lm-core-software-referee-055d58d2"
+    ],
+    "role_is_permitted": true,
+    "session_is_distinct": true
+  },
+  "integration_commit": "90dd7300203167a0d85697ccebf113784ae76ade",
+  "integration_tree": "d6e0e847643305094ede9bcd2112cce19699c1b6",
+  "narrowed_scope": {
+    "read_paths": [
+      "experiments/lm_core/nursery_gate_v0",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd13f68e39a0398edbe81e930772303a",
+      "experiments/lm_core/research_manifests/lmw2-dd13f68e39a0398edbe81e930772303a.json"
+    ],
+    "write_paths": [
+      "experiments/lm_core/nursery_gate_v0/v08/artifacts/v08_registered",
+      "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd13f68e39a0398edbe81e930772303a"
+    ]
+  },
+  "object_sha256": "9b040d5fbf9672e8cc00832d8d04631e1140716652a7a6f0f9396bb3c6463699",
+  "object_type": "decision",
+  "prepublication_commit": "453e0d5661305e598b76cb61033c75fc0529c3cb",
+  "prepublication_tree": "379f371556124201d342957356df379cbf4b4eca",
+  "report": {
+    "bytes": 6823,
+    "path": "experiments/lm_core/reconciliation/v2_receipts/lmw2-dd13f68e39a0398edbe81e930772303a/V08_TOY_DECISION.md",
+    "sha256": "b1a83da39db2c66680a97ac1d2040d40f4c0064cd5df36a470e8b2107126d90e"
+  },
+  "review_sha256s": [
+    "41d2d8bc5bbae0efc7e908d8cd8a38bddc5385ec3e0fa427a807c16c6529deb4"
+  ],
+  "schema_version": 2,
+  "supersession_edges": [],
+  "work_id": "lmw2-dd13f68e39a0398edbe81e930772303a",
+  "work_spec_generation": 0,
+  "work_spec_sha256": "6d0b17070bb21b1067bc4e108111f6ab699ce88786f02ecf0a46a560836936ec"
+}
