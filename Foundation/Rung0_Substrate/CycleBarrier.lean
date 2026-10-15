@@ -86,7 +86,7 @@ theorem positiveLowerEscapeBarrier_of_ballQuadraticLower {E : Type*}
   · exact lowerEscapeBarrier_of_ballQuadraticLower H gamma m r hr.le hy hquad
 
 def node_positiveLowerEscapeBarrier_of_ballQuadraticLower : NodeMeta :=
-  { decl := ``positiveLowerEscapeBarrier_of_ballQuadraticLower, rung := 0, kind := .proven, root := .mathematics,
+  { decl := ``positiveLowerEscapeBarrier_of_ballQuadraticLower, rung := 0, kind := .proven,
     title := "A positive quadratic enclosure on a closed ball forces every continuous path escaping its positive radius to encounter a strictly positive gap m*r^2/2",
     paper := "docs/N2_STRICT_MINIMUM_SAFE_BARRIER_2026-07-12.md (conditional path-crossing implication; no C9 root or enclosure witness)" }
 

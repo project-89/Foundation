@@ -45,6 +45,8 @@ structure NodeRow where
   offlist : Bool
   root : String := "unflagged"
   imports : List String := []
+  /-- The flag written in the node's own module (before the frozen-module table). -/
+  inFileRoot : String := "unflagged"
 
 /-- evalExpr the `NodeMeta` value of a registered node. -/
 unsafe def getNodeMeta (n : Name) : MetaM Foundation.Meta.NodeMeta :=
@@ -63,9 +65,13 @@ unsafe def scan (allow : List Name) : MetaM (List NodeRow) := do
         let axList := ax.toList
         let hasSorry := axList.contains ``sorryAx
         let offlist := axList.any fun a => !allow.contains a
+        -- A node in a FROZEN module takes its root flag from `Foundation.Meta.frozenRootFlags`.
+        let root := match nm.root, Foundation.Meta.frozenRootFlags.lookup nm.decl with
+          | .unflagged, some r => rootStr r
+          | r, _ => rootStr r
         rows := { decl := nm.decl, rung := nm.rung, kind := kindStr nm.kind,
                   title := nm.title, axioms := axList, hasSorry, offlist,
-                  root := rootStr nm.root, imports := nm.imports } :: rows
+                  root, imports := nm.imports, inFileRoot := rootStr nm.root } :: rows
   return rows
 
 /-! ### Rung-monotonicity gate
@@ -164,7 +170,12 @@ partial def reachesSpine (env : Environment) (start : List Name) : Bool :=
 /-- Root-flag violations: a node with no flag, or flagged `spine`/`rooted` with a statement that reaches no
 spine-rooted object. -/
 def rootFlagViolations (env : Environment) (rows : List NodeRow) : List (Name × String) :=
-  rows.filterMap fun r =>
+  -- the frozen-module table must name real nodes that carry no in-file flag
+  let tableBad := Foundation.Meta.frozenRootFlags.filterMap fun (d, _) =>
+    match rows.find? (·.decl == d) with
+    | none => some (d, "frozenRootFlags entry names no registered node")
+    | some r => if r.inFileRoot != "unflagged" then some (d, "flagged both in-file and in frozenRootFlags") else none
+  tableBad ++ rows.filterMap fun r =>
     if r.root == "unflagged" then some (r.decl, "no root flag")
     else if r.root == "spine" || r.root == "rooted" then
       match env.find? r.decl with

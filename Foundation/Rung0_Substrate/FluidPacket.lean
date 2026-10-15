@@ -73,13 +73,13 @@ theorem fluidWeightedDirectionTerm_le_gradient {J V : Type*} [Fintype J]
 
 /-- Node record: finite weighted vorticity-gradient decomposition. -/
 def node_fluidWeightedGradientDecomposition : NodeMeta :=
-  { decl := ``fluidWeightedGradientDecomposition, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``fluidWeightedGradientDecomposition, rung := 0, kind := .proven,
     title := "Finite weighted vorticity-gradient algebra: if ⟪n,n⟫=1 and ⟪n,dn_j⟫=0, then ∑‖(da_j)n+a dn_j‖² = ∑(da_j)² + a²∑‖dn_j‖²",
     paper := "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md §6; finite algebra only, no NS regularity claim" }
 
 /-- Node record: finite weighted direction term bounded by total gradient. -/
 def node_fluidWeightedDirectionTerm_le_gradient : NodeMeta :=
-  { decl := ``fluidWeightedDirectionTerm_le_gradient, rung := 0, kind := .proven, root := .unrooted,
+  { decl := ``fluidWeightedDirectionTerm_le_gradient, rung := 0, kind := .proven,
     title := "Finite weighted direction term bound: a²∑‖dn_j‖² ≤ ∑‖(da_j)n+a dn_j‖² under unit-direction and orthogonality hypotheses",
     paper := "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md §6; orthogonality mutation V=ℝ, singleton, all ones gives 4≠2" }
 
