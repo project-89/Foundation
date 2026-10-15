@@ -1023,3 +1023,148 @@ class V014n(V014j):
 
 class V014nk(_EncodeKeys, V014n):
     """V014n + encoding-mode keys (D101)."""
+
+
+class V014o(V014n):
+    """V014n + RECONSOLIDATION INTO A REVISING REGISTER (D109). D107 (decision trace, V014hk bandit seed 104): 5
+    releases in a 12-cue suite, the revised cue's memory among them; its 10 revision presentations were answered by T
+    (old rule), so no CUSUM opened (0 reopens, no identity checks) and no revision happened. V014n revokes such a memory
+    after K_RECON failures, but a fresh register needs commit_streak = 6 consecutive successes before the read path
+    uses it, which does not fit the 10-episode budget. Here the register that next takes a revoked stimulus starts in
+    REVISING mode (V010's supersede path): the actions that already failed for that stimulus are excluded, and its
+    first success commits it with authority (exactly what a genuine revision of a committed memory gets)."""
+
+    def _noreg_episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        n0 = getattr(self, "reconsolidated", 0)
+        reason, ck = getattr(self, "_gate_reason", None), getattr(self, "_gate_cons", None)
+        cons_before = dict(getattr(self, "consol", {}) or {})
+        a, r = super()._noreg_episode(org, cue_idx, cue, mask, world, reward_fn)
+        if getattr(self, "reconsolidated", 0) > n0 and ck in cons_before:
+            u = _V.L91.unit_obs(cue[0], mask[0])
+            i = self._neg_find(u)
+            failed = set(self.neg[i][1]) if i is not None else {int(a)}
+            c = cons_before[ck].get("centroid")
+            self.revoked = getattr(self, "revoked", []) + [(c if c is not None else u, failed | {int(a)})]
+        return a, r
+
+    def _instrument(self, cue_idx, w, familiar, cue, mask):
+        rv = getattr(self, "revoked", None)
+        if rv and w is not None and w >= 0 and not familiar:
+            u = _V.L91.unit_obs(cue[0], mask[0])
+            for j, (c, failed) in enumerate(rv):
+                if abs(np.vdot(c, u)) >= self.theta_new:
+                    if not hasattr(self, "revising"):
+                        self.revising = {}
+                    self.revising[int(w)] = set(int(f) for f in failed)
+                    rv.pop(j)
+                    self.recon_registers = getattr(self, "recon_registers", 0) + 1
+                    break
+        return super()._instrument(cue_idx, w, familiar, cue, mask)
+
+
+class V014ok(_EncodeKeys, V014o):
+    """V014o + encoding-mode keys (D101)."""
+
+
+class V014p(V014o):
+    """RELEASE-FIRST GATE WITH NEAR-COPY CONTEST + EVIDENCE-GATED RECONSOLIDATION (D110). D108: V014nk's stale-first gate
+    and K_RECON = 2 cost capacity (A24 101 / 104: 0.522 / 0.596 vs 0.756 / 0.699 for V014z; 671 recycles; 7 releases
+    left 1 consolidated memory): slow-store answers on consolidated cues are only 0.6-0.9 correct, so two failures in a
+    row revoke memories that never changed (thrash). The two suites want opposite things from release: 24 distinct
+    cues need it, near-copies must not trigger it. The discriminating event is a NEAR-COPY ARRIVAL: a NOVEL
+    presentation (no register key matches at theta_new) whose stimulus overlaps a committed memory's centroid at
+    >= theta_new (unit-presentation scale). So:
+    (1) the gate is V014u's (release before stale eviction), but a committed memory that has seen a near-copy arrival
+        (or has a split, authority, or a committed conflicting near-copy: V014i/V014j) is never released;
+    (2) a consolidated memory is revoked only on EVIDENCE of a changed rule, with the same reset-CUSUM arithmetic as the
+        register gate (EvidenceGatedRevision.opens_iff_run): a run of k failures since its last success, with
+        eps_hat^k <= ALPHA_RECON, eps_hat = (T-path failures + 1) / (T-path answers + 2). A well-held memory revokes
+        after about 2 failures; a poorly held one practically never by chance;
+    (3) a revoked stimulus re-enters a register in revising mode (V014o)."""
+    ALPHA_RECON = 0.01
+
+    NEAR_THETA = 0.55
+
+    def _near_seen_update(self, cue, mask):
+        """Record, per committed memory, the clock of the latest NEAR-COPY ARRIVAL (a novel presentation whose stimulus
+        overlaps the memory's centroid at >= NEAR_THETA). The contest is RECENT, not permanent: chance overlaps among
+        24 distinct cues (about 1 % of presentations at this threshold) would otherwise mark every memory over a run."""
+        own = getattr(self, "own_list", {}) or {}
+        u = _V.L91.unit_obs(cue[0], mask[0])
+        ns = getattr(self, "near_seen", {})
+        if not isinstance(ns, dict):
+            ns = {}
+        for v in np.flatnonzero(self.carved & self.committed):
+            v = int(v); L_ = own.get(v)
+            if not L_:
+                continue
+            c = np.sum(L_, axis=0); n = np.linalg.norm(c)
+            if n > 1e-12 and abs(np.vdot(c / n, u)) >= self.NEAR_THETA:
+                ns[v] = int(self.clock)
+        self.near_seen = ns
+
+    def _contested(self):
+        ns = getattr(self, "near_seen", {}) or {}
+        win = 2 * self._stale_k() if len(getattr(self, "_rec", [])) >= 8 else 10 ** 9
+        recent = {int(v) for v, t in ns.items() if self.clock - t <= win}
+        return V014j._contested(self) | recent
+
+    def _evict_gate(self, org, cue, mask, regs):
+        self._gate_reason, self._gate_cons = None, None
+        if self.committed is None or getattr(self, "_codes", None) is None:
+            return None
+        alive = getattr(self, "alive", None)
+        al = np.ones(len(self.carved), bool) if alive is None else alive
+        carved = np.flatnonzero(self.carved & al)
+        ms = [self.key_match(org, cue, mask, regs[w]) for w in carved]
+        m = max(ms, default=0.0)
+        if m >= self.theta_new:
+            self._note_recurrence(int(carved[int(np.argmax(ms))]))
+            return None
+        self._near_seen_update(cue, mask)                    # a novel presentation: record near-copy arrivals
+        if (~self.carved & al).any():
+            return None
+        self._last_match, self._matches = float(m), {}
+        cm, ck = self._consol_best(cue, mask)
+        if cm >= self.theta_new:
+            self.consol_hits = getattr(self, "consol_hits", 0) + 1
+            self._gate_reason, self._gate_cons = "consol", ck
+            return -1, False
+        v = self._try_release(org, regs)                     # release first (capacity throughput), contested excluded
+        if v is not None:
+            return v, False
+        unc = np.flatnonzero(~self.committed & al)
+        stale = unc[(self.clock - self.last_use[unc]) >= self._stale_k()] if unc.size else unc
+        if stale.size:
+            return None
+        self.refused_evict = getattr(self, "refused_evict", 0) + 1
+        self._gate_reason = "refused"
+        return -1, False
+
+    def _noreg_episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        reason, ck = getattr(self, "_gate_reason", None), getattr(self, "_gate_cons", None)
+        cons = getattr(self, "consol", {}) or {}
+        if reason == "consol" and ck in cons:
+            d = cons[ck]
+            d.setdefault("t_n", 0); d.setdefault("t_f", 0); d.setdefault("run", 0)
+            saved_k = self.K_RECON
+            eps = (d["t_f"] + 1.0) / (d["t_n"] + 2.0)
+            k_need = int(np.ceil(np.log(1.0 / self.ALPHA_RECON) / np.log(1.0 / min(max(eps, 1e-6), 0.999))))
+            self.K_RECON = max(2, k_need)                    # V014n revokes when 'fails' reaches K_RECON
+            d["fails"] = d["run"]
+            try:
+                a, r = super()._noreg_episode(org, cue_idx, cue, mask, world, reward_fn)
+            finally:
+                self.K_RECON = saved_k
+            if ck in cons:                                   # not revoked: update the T-path record
+                d["t_n"] += 1
+                if r:
+                    d["run"] = 0
+                else:
+                    d["t_f"] += 1; d["run"] += 1
+            return a, r
+        return super()._noreg_episode(org, cue_idx, cue, mask, world, reward_fn)
+
+
+class V014pk(_EncodeKeys, V014p):
+    """V014p + encoding-mode keys (D101)."""

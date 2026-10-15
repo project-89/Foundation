@@ -444,3 +444,46 @@ split-target / authority set.
 
 V014nk = V014n + keys. Running: d108, similar14 + bandit + capacity on 101–104.
 
+## D107: the R5 failure is also RELEASE (decision trace, V014hk bandit, seed 104)
+
+- **The organism never decided anything.** cusum_reopens 0, identity/split checks 0, protected failures 3.
+- **Five memories were released in a 12-cue suite**, the revised cue's among them.
+- **Its 10 revision presentations were all answered by T**, which still held the old rule. No evidence gate opened.
+  New rule 0.008; after sleep, old rule 0.825.
+- **The fix in progress.** V014n's reconsolidation revokes such a memory after 2 failures. But a fresh register needs
+  6 consecutive successes before the read path uses it, which does not fit the budget.
+
+**D109: V014o.** The register that next takes a revoked stimulus starts in REVISING mode (V010's supersede path).
+- Actions that already failed are excluded.
+- The first success commits the register with authority, as a genuine revision of a committed memory does.
+- V014ok = V014o + keys. Running: d109, bandit on 101–104.
+
+## D103 complete; D108 partial; D110 (session crash at 15:41)
+
+- **V014h R5 (alpha-spent, no keys) passes 3/4.**
+
+  | seed | flip at | A after B |
+  |---|---|---|
+  | 101 | 8 | 0.983 |
+  | 102 | — (fail) | 0.885 |
+  | 103 | 7 | 0.968 |
+  | 104 | 6 | 0.803 |
+
+  - V014hk fails seed 104 instead. Each variant loses one seed, through the release channel of D106/D107.
+  - The 103/104 results were written by orphaned workers after their batch was "stopped". They are valid runs of the
+    same code.
+- **V014nk** (stale-first gate + K_RECON = 2):
+
+  | suite | 101 | 102 | 103 | 104 |
+  |---|---|---|---|---|
+  | similar kept | 0.68 | 0.50 | | |
+  | A24 | 0.522 | 0.536 | 0.653 | 0.596 |
+
+  - Capacity is lost: the gate thrashes (500–670 recycles) and revokes memories that never changed.
+- **V014pk (D110).** Release first, but never release a memory with a RECENT near-copy arrival (overlap ≥ 0.55 within
+  2 × stale_k). Revoke a consolidated memory only on evidence: ε̂^k ≤ 0.01. Revoked stimuli re-enter in revising mode.
+  Running: d110, similar14 + capacity + bandit on 101–104.
+- **Operations note.** The 15:41 crash of the GUI session (Chrome/Spotify aborts, the Claude Code session lost) came
+  with machine load at about 300 on 10 cores. That load was mostly orphaned dev workers: the stop loops had not killed
+  them (zsh does not word-split `$kids`). Runs are now capped at 8 concurrent workers machine-wide.
+
