@@ -581,6 +581,7 @@ def node_centeredFiniteTempEP_conditionalResidualDecomposition : NodeMeta :=
     rung := 0
     kind := .proven
     root := .scaffold
+    imports := ["receipt: CenteredEPScalarTelemetry"]
     title := "CENTERED EP CONDITIONAL RESIDUAL DECOMPOSITION: exact finite-Gibbs derivative plus supplied telemetry gives an exact identity and norm budget with separate alignment, nudge, settle, sampling, calibration, observation, projection, and device-write debts; no residual bound, novelty, rank-growth, or task theorem"
     paper := "CenteredEPRefinesTwoSlotProtectedUpdate.lean; EngineRuntimeBridge.lean; ApproximateProtectedRetention.lean" }
 

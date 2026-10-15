@@ -244,6 +244,7 @@ def node_coherenceIntervalCertificate_certifiedStep : NodeMeta :=
     rung := 0
     kind := .proven
     root := .controller
+    imports := ["receipt: PhysicalNursery.CoherenceIntervalCertificate"]
     title := "ROBUST MEASURED CAPITAL CERTIFICATE: supplied interval-error bounds and a robust product margin produce a capital-legal state step; no device, measurement calibration, or universal physical monotonicity is inferred"
     paper := "NurseryGrowthCertificate.lean; conditional physical Nursery bridge" }
 

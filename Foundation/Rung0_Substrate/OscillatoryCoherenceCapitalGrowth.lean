@@ -740,6 +740,7 @@ def node_fullRealization_capital_monotone : NodeMeta :=
     rung := 0
     kind := .proven
     root := .unrooted
+    imports := ["receipt: EmittedNativeScoreReceipt", "receipt: EmittedPhysicalScoreReceipt"]
     title := "JOINED REALIZATION CAPITAL LAW: an explicit dynamics receipt instantiates the six-layer OscillatoryFullMathematicalRealization as an oscillator capital-production realization and derives monotonic declared capital"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 

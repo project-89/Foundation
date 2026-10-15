@@ -406,6 +406,7 @@ def node_continuumThermodynamicScalarInheritance : NodeMeta :=
     rung := 0
     kind := .proven
     root := .unrooted
+    imports := ["receipt: ContinuumThermodynamicLimitTransfer.FiniteThermodynamicLedger"]
     title := "CONTINUUM THERMODYNAMIC SCALAR TRANSFER: convergent finite free-energy-gap, named negentropy, production, velocity, and equilibrium-residual scalars inherit the ledger identities and inequalities"
     paper := "Closed-limit transfer from finite stochastic thermodynamics; process and PDE convergence remain explicit premises" }
 

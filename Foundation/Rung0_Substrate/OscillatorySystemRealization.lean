@@ -787,6 +787,7 @@ def node_oscillatoryMemory_exactRecovery : NodeMeta :=
     rung := 0
     kind := .proven
     root := .unrooted
+    imports := ["receipt: EmittedNativeScoreReceipt", "receipt: EmittedPhysicalScoreReceipt"]
     title := "OSCILLATORY MEMORY REALIZATION: a Fold/NPD composition witness plus its winner margin preserves the physical candidate through quotienting and recursively returns through the deployed flat node to exactly its retained ordered archive leaves"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-G9" }
 
@@ -803,6 +804,7 @@ def node_fullOscillatoryMathematicalConsequences : NodeMeta :=
     rung := 0
     kind := .proven
     root := .unrooted
+    imports := ["receipt: EmittedNativeScoreReceipt", "receipt: EmittedPhysicalScoreReceipt"]
     title := "CROSS-BOUND OSCILLATORY SYSTEM CORE: exact phase/mass/coupling/score/winner bindings join the reciprocal+directed oscillator, CLR/EP learning, quotient computation, NPD/Fold archive, winner stability, live-work, and capital-legality consequences in one theorem; constructing the bindings from runtime primitives remains OSR-C2"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-C1/C2" }
 

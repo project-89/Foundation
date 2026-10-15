@@ -580,6 +580,7 @@ def node_gridGenerator_quantitativeConsistency : NodeMeta :=
     rung := 0
     kind := .proven
     root := .unrooted
+    imports := ["receipt: FinitePhaseGridGeneratorConsistency.LocalGeneratorConsistencyCertificate"]
     title := "FINITE GRID-TO-LANGEVIN CONSISTENCY BOUND: explicit derivative and coefficient remainders control the full multi-oscillator generator error"
     paper := "Quantitative consistency target; analytic remainder convergence deferred" }
 

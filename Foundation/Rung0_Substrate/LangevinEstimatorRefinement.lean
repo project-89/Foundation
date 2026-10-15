@@ -377,6 +377,7 @@ def node_stagedEstimatorReceipt_observed_error_le_total : NodeMeta :=
     rung := 0
     kind := .proven
     root := .controller
+    imports := ["receipt: LangevinEstimatorRefinement.StagedEstimatorReceipt"]
     title := "STAGED THERMAL ESTIMATOR BUDGET: device error from its typed target is bounded by six supplied burn-in, sampling, discretization, nudge, settling, and device allowances; no mixing theorem"
     paper := "LangevinEstimatorRefinement.lean; FiniteTempEP.lean" }
 
