@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-software-referee",
+  "at": "2026-10-15T03:54:31.262707Z",
+  "branch": "claude/review-v013",
+  "commit": "212d8cf1b14fbb33e25c42d360ea2e60deed38a2",
+  "content_sha256": "d48e0674dd38a9005f74ea35ce1069e14711d021fe01a4f2f17a75e652f7bd76",
+  "id": "20261015T035431Z-LM-CORE-RIG-handoff-d48e0674dd38",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Distinct adjudicator Decision on Candidate a01dcc1c."
+    ],
+    "provider": "anthropic",
+    "role": "built_rig_referee",
+    "session": "20261015T035423Z-fresh-lm-core-software-referee-6fe360b5",
+    "status": "complete",
+    "summary": "Independent SOFTWARE Review PASS for Candidate a01dcc1c (nursery v0.13, seeds 81-85). Custody, arithmetic, prereg fidelity and reruns hold; PRIMARY R1-R4 5/5 reproduced. P2: R1 passes untrained and shuffled (channel-level relay only); R3 not attributable to the sleep repairs (one vulnerable draw; protection tokens failed; maintenance-off control does not fail); R4 carrier is a union double dissociation only; leak_candidate 0 by construction; Gate first sentence only for distinct W1 cues (similar cues erase A 5/5).",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-b60db136b555508ed4924e9d8963746a"
+    ]
+  },
+  "schema_version": 1
+}

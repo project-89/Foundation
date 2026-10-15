@@ -1,0 +1,92 @@
+{
+ "verdict": "PASS",
+ "attack_manifest": [
+  {
+   "attack_id": "CUSTODY_REPRODUCIBILITY",
+   "description": "Code byte-identical 658ae06e..bf9765d1 except artifacts; candidate object hash and artifact hashes reproduce; analysis.json byte-identical on rerun; seeds 81-85 unused earlier; 75 distinct restart PIDs; r3i fresh-process eval equals in-process eval; cross-suite determinism.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "VERDICT_ARITHMETIC",
+   "description": "Independent script (no analyze_* import) reproduces every rung/token. Tightest: R1 p-gate .040 (structural), R1 cut .075, R5 others .089, R3 worst draw .0946, G2 .111, R4 per-cue .142. Protection tokens fail as stated (3/5 +.062; 4/5 +.013).",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "PREREG_FIDELITY",
+   "description": "analyze_v013.py implements PREREG_V013 thresholds, arms, roles, pooling, all-seed rule, R1/R3 definitions and R4 carrier conditions exactly. Only P3 slips: docstring says 200 permutations (code 100); n_irrelevant==n_A unenforced; R1 gain clause dropped vs v0.12.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "CANDIDATE_IMPLEMENTATION",
+   "description": "Spies (seed 82, reduced budget): committed set (<=8/register) used whenever any register has one, archive otherwise; coherent P_unit rows equal my coherent set; leak controls genuinely leak; candidate training byte-identical under corrupted table/scrambled cue_idx; cut zeroes C and T. P3 notes only.",
+   "outcome": "resisted"
+  },
+  {
+   "attack_id": "R1_MEANING",
+   "description": "Untrained organism passes R1 on 5/5 seeds (.613 vs bar .317, p .0099) and shuffled-reward organism too (.841; seed 83 shuffled > trained). Cut is structural (untrained+cut .183). R1 is a pre-existing sensory-body relay, citable only narrowly; no update-channel attribution.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "R3_DISCRIMINATION",
+   "description": "R3 15/15 draws >=.9946 is not attributable to the repairs: only draw 82/21 vulnerable (v012 .738, no-CA .778); P(15/15 without repair) ~.4; maintenance-disabled = 1.0 (Gate must-fail control passes); V013a passes 15/15; both protection tokens fail.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "R4_AND_LEAK_VALIDITY",
+   "description": "Carrier double dissociation is clean but is a union result: A's registers alone keep .70-.84, slow store alone .88-.95, so the Gate's literal A's-blocks control is not met. leak_candidate=0 is by construction; positive controls show only instrument sensitivity.",
+   "outcome": "exploited"
+  },
+  {
+   "attack_id": "FIRST_SENTENCE_OVERREACH",
+   "description": "Similar-stimulus learning (rho .8) erases A on 5/5 seeds: 3-5 of 6 cues lost, gain kept mean +.02 vs R4 bar .80 (D83 'one cue' understates). Gate first sentence needs the exception: distinct W1 cues, 5 seeds, rung 0, learner-side machinery.",
+   "outcome": "exploited"
+  }
+ ],
+ "punches": [
+  {
+   "punch_id": "P2-1",
+   "severity": "P2",
+   "description": "R1 passes for untrained (.613) and shuffled-reward (.841) organisms; the cut is structural. Cite R1 only as channel-level, pre-existing within-episode cue information, never as acquisition; update-channel attribution untested."
+  },
+  {
+   "punch_id": "P2-2",
+   "severity": "P2",
+   "description": "R3 pass cannot be attributed to the repairs: one vulnerable draw (82/21), protection tokens failed, V013a passes 15/15, maintenance-disabled retains 1.0. Cite as persistence under random-distractor interference plus fresh-process restart."
+  },
+  {
+   "punch_id": "P2-3",
+   "severity": "P2",
+   "description": "R4 carrier control is the union only (A registers + slow store .012 vs matched irrelevant union .917); A's blocks alone keep .70-.84, so the Gate's literal control is not met. Cite the union double dissociation."
+  },
+  {
+   "punch_id": "P2-4",
+   "severity": "P2",
+   "description": "leak_candidate is exactly 0 by construction (learners read only action_codes; byte-identical training under corrupted table/cue_idx). Do not cite as evidence that no other leak channel exists; positive controls prove instrument sensitivity only."
+  },
+  {
+   "punch_id": "P2-5",
+   "severity": "P2",
+   "description": "Do not state the Gate's first sentence unqualified: similar-stimulus learning erases old memories (kept +.02, 3-5/6 cues lost on 5/5 seeds). Restrict to distinct W1 cues, rung-0 development evidence, 5 seeds (per-seed pass-rate 95% LB .55)."
+  },
+  {
+   "punch_id": "P3-1",
+   "severity": "P3",
+   "description": "Protected set is the <=8 most recent post-commit confirming presentations, not those that built the commitment; late registers are unprotected, archive fallback fires when none exists, misrouted distractors enter the window (2 of 35 slots at 192 distractors)."
+  },
+  {
+   "punch_id": "P3-2",
+   "severity": "P3",
+   "description": "EVIDENCE_GATE pass (+.0755) and COMMITTED_ACCEPTANCE (+.0623) hinge on seed 82; without it +.020 and +.023. Coherent vs all-confirmed theta_fam differ by .0002 in the spy; no detectable role."
+  },
+  {
+   "punch_id": "P3-3",
+   "severity": "P3",
+   "description": "suites_v013 docstring says 200 permutations (code and PREREG: 100); R1 p-gate floor 1/101 is structural; n_irrelevant==n_A not enforced (6=6); R3 pre-learning and memory-reset controls equal A_pre by construction."
+  },
+  {
+   "punch_id": "P3-4",
+   "severity": "P3",
+   "description": "R1 definition changed from v0.12 (dropped trained-untrained>=.10; would still pass, gains .14-.41); theta_join constants derive from W1's known noise model (kappa 4, 1/3 masked), not from learning."
+  }
+ ]
+}
