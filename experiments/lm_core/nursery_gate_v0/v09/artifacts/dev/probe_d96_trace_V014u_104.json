@@ -1,0 +1,656 @@
+{
+ "spec": "learners_v014_dev:V014u",
+ "seed": 104,
+ "per_cue": 96,
+ "A": 0.8215277777777779,
+ "slow_only": 0.7079861111111111,
+ "days": [
+  {
+   "committed": 1,
+   "carved": 16,
+   "released": 1,
+   "refused": 247,
+   "recycled": 126,
+   "consolidated": 1,
+   "ls": [
+    true,
+    0.4,
+    0.9,
+    138
+   ]
+  },
+  {
+   "committed": 2,
+   "carved": 16,
+   "released": 1,
+   "refused": 1968,
+   "recycled": 310,
+   "consolidated": 1,
+   "ls": [
+    false,
+    0.542,
+    0.5,
+    152
+   ]
+  },
+  {
+   "committed": 5,
+   "carved": 16,
+   "released": 1,
+   "refused": 2430,
+   "recycled": 414,
+   "consolidated": 1,
+   "ls": [
+    false,
+    0.805,
+    0.78,
+    169
+   ]
+  },
+  {
+   "committed": 8,
+   "carved": 16,
+   "released": 5,
+   "refused": 2572,
+   "recycled": 444,
+   "consolidated": 5,
+   "ls": [
+    true,
+    0.732,
+    0.938,
+    225
+   ]
+  },
+  {
+   "committed": 8,
+   "carved": 16,
+   "released": 12,
+   "refused": 2572,
+   "recycled": 449,
+   "consolidated": 12,
+   "ls": [
+    true,
+    0.825,
+    0.905,
+    254
+   ]
+  },
+  {
+   "committed": 12,
+   "carved": 16,
+   "released": 15,
+   "refused": 2572,
+   "recycled": 451,
+   "consolidated": 15,
+   "ls": [
+    true,
+    0.745,
+    0.898,
+    324
+   ]
+  }
+ ],
+ "per_cue_trace": {
+  "0": {
+   "acc": 0.483,
+   "slow": 0.525,
+   "consolidated": 0,
+   "noreg": [
+    5,
+    0.2
+   ],
+   "familiar": [
+    68,
+    0.456
+   ],
+   "novel_proposed": [
+    15,
+    0.067
+   ],
+   "novel_explored": [
+    8,
+    0.25
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.312
+  },
+  "1": {
+   "acc": 0.842,
+   "slow": 0.3,
+   "consolidated": 0,
+   "noreg": [
+    10,
+    0.2
+   ],
+   "familiar": [
+    63,
+    0.603
+   ],
+   "novel_proposed": [
+    12,
+    0.167
+   ],
+   "novel_explored": [
+    11,
+    0.273
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 1.0
+  },
+  "2": {
+   "acc": 0.842,
+   "slow": 0.658,
+   "consolidated": 0,
+   "noreg": [
+    9,
+    0.0
+   ],
+   "familiar": [
+    56,
+    0.5
+   ],
+   "novel_proposed": [
+    16,
+    0.125
+   ],
+   "novel_explored": [
+    15,
+    0.2
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.875
+  },
+  "3": {
+   "acc": 0.633,
+   "slow": 0.692,
+   "consolidated": 1,
+   "noreg": [
+    27,
+    0.407
+   ],
+   "familiar": [
+    66,
+    0.909
+   ],
+   "novel_proposed": [
+    0,
+    null
+   ],
+   "novel_explored": [
+    3,
+    0.667
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.375
+  },
+  "4": {
+   "acc": 0.808,
+   "slow": 0.475,
+   "consolidated": 0,
+   "noreg": [
+    15,
+    0.2
+   ],
+   "familiar": [
+    60,
+    0.717
+   ],
+   "novel_proposed": [
+    11,
+    0.182
+   ],
+   "novel_explored": [
+    10,
+    0.1
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 1.0
+  },
+  "5": {
+   "acc": 0.925,
+   "slow": 0.875,
+   "consolidated": 1,
+   "noreg": [
+    15,
+    1.0
+   ],
+   "familiar": [
+    54,
+    0.778
+   ],
+   "novel_proposed": [
+    18,
+    0.944
+   ],
+   "novel_explored": [
+    9,
+    0.333
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 1.0
+  },
+  "6": {
+   "acc": 0.95,
+   "slow": 0.892,
+   "consolidated": 0,
+   "noreg": [
+    7,
+    0.143
+   ],
+   "familiar": [
+    61,
+    0.508
+   ],
+   "novel_proposed": [
+    15,
+    0.267
+   ],
+   "novel_explored": [
+    13,
+    0.077
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.562
+  },
+  "7": {
+   "acc": 0.958,
+   "slow": 0.817,
+   "consolidated": 1,
+   "noreg": [
+    27,
+    0.926
+   ],
+   "familiar": [
+    59,
+    0.847
+   ],
+   "novel_proposed": [
+    0,
+    null
+   ],
+   "novel_explored": [
+    10,
+    0.1
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 1.0
+  },
+  "8": {
+   "acc": 0.542,
+   "slow": 0.6,
+   "consolidated": 1,
+   "noreg": [
+    28,
+    0.393
+   ],
+   "familiar": [
+    51,
+    0.569
+   ],
+   "novel_proposed": [
+    9,
+    0.0
+   ],
+   "novel_explored": [
+    8,
+    0.0
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.438
+  },
+  "9": {
+   "acc": 0.95,
+   "slow": 0.842,
+   "consolidated": 1,
+   "noreg": [
+    25,
+    0.8
+   ],
+   "familiar": [
+    44,
+    0.705
+   ],
+   "novel_proposed": [
+    19,
+    0.895
+   ],
+   "novel_explored": [
+    8,
+    0.75
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.812
+  },
+  "10": {
+   "acc": 0.925,
+   "slow": 0.942,
+   "consolidated": 1,
+   "noreg": [
+    31,
+    0.677
+   ],
+   "familiar": [
+    42,
+    0.738
+   ],
+   "novel_proposed": [
+    13,
+    0.231
+   ],
+   "novel_explored": [
+    10,
+    0.4
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.812
+  },
+  "11": {
+   "acc": 0.9,
+   "slow": 0.883,
+   "consolidated": 2,
+   "noreg": [
+    22,
+    0.864
+   ],
+   "familiar": [
+    60,
+    0.817
+   ],
+   "novel_proposed": [
+    5,
+    0.6
+   ],
+   "novel_explored": [
+    9,
+    0.444
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.938
+  },
+  "12": {
+   "acc": 0.858,
+   "slow": 0.667,
+   "consolidated": 0,
+   "noreg": [
+    8,
+    0.25
+   ],
+   "familiar": [
+    71,
+    0.535
+   ],
+   "novel_proposed": [
+    7,
+    0.714
+   ],
+   "novel_explored": [
+    10,
+    0.3
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.938
+  },
+  "13": {
+   "acc": 0.892,
+   "slow": 0.95,
+   "consolidated": 1,
+   "noreg": [
+    29,
+    0.931
+   ],
+   "familiar": [
+    45,
+    0.689
+   ],
+   "novel_proposed": [
+    16,
+    0.812
+   ],
+   "novel_explored": [
+    6,
+    0.5
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.938
+  },
+  "14": {
+   "acc": 0.867,
+   "slow": 0.708,
+   "consolidated": 0,
+   "noreg": [
+    11,
+    0.091
+   ],
+   "familiar": [
+    68,
+    0.574
+   ],
+   "novel_proposed": [
+    12,
+    0.25
+   ],
+   "novel_explored": [
+    5,
+    0.4
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 1.0
+  },
+  "15": {
+   "acc": 0.942,
+   "slow": 0.883,
+   "consolidated": 1,
+   "noreg": [
+    24,
+    1.0
+   ],
+   "familiar": [
+    55,
+    0.727
+   ],
+   "novel_proposed": [
+    12,
+    0.917
+   ],
+   "novel_explored": [
+    5,
+    0.4
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 1.0
+  },
+  "16": {
+   "acc": 0.95,
+   "slow": 0.942,
+   "consolidated": 1,
+   "noreg": [
+    18,
+    0.889
+   ],
+   "familiar": [
+    54,
+    0.537
+   ],
+   "novel_proposed": [
+    11,
+    0.818
+   ],
+   "novel_explored": [
+    13,
+    0.385
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.625
+  },
+  "17": {
+   "acc": 0.883,
+   "slow": 0.883,
+   "consolidated": 1,
+   "noreg": [
+    47,
+    0.532
+   ],
+   "familiar": [
+    32,
+    0.688
+   ],
+   "novel_proposed": [
+    8,
+    0.0
+   ],
+   "novel_explored": [
+    9,
+    0.222
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.438
+  },
+  "18": {
+   "acc": 0.942,
+   "slow": 0.8,
+   "consolidated": 1,
+   "noreg": [
+    6,
+    0.167
+   ],
+   "familiar": [
+    62,
+    0.855
+   ],
+   "novel_proposed": [
+    12,
+    0.0
+   ],
+   "novel_explored": [
+    16,
+    0.125
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.875
+  },
+  "19": {
+   "acc": 0.808,
+   "slow": 0.333,
+   "consolidated": 0,
+   "noreg": [
+    10,
+    0.3
+   ],
+   "familiar": [
+    62,
+    0.661
+   ],
+   "novel_proposed": [
+    10,
+    0.2
+   ],
+   "novel_explored": [
+    14,
+    0.143
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 1.0
+  },
+  "20": {
+   "acc": 0.3,
+   "slow": 0.275,
+   "consolidated": 0,
+   "noreg": [
+    7,
+    0.0
+   ],
+   "familiar": [
+    67,
+    0.313
+   ],
+   "novel_proposed": [
+    12,
+    0.167
+   ],
+   "novel_explored": [
+    10,
+    0.0
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.312
+  },
+  "21": {
+   "acc": 0.858,
+   "slow": 0.883,
+   "consolidated": 1,
+   "noreg": [
+    47,
+    0.936
+   ],
+   "familiar": [
+    47,
+    0.468
+   ],
+   "novel_proposed": [
+    0,
+    null
+   ],
+   "novel_explored": [
+    2,
+    0.5
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.312
+  },
+  "22": {
+   "acc": 0.825,
+   "slow": 0.817,
+   "consolidated": 1,
+   "noreg": [
+    34,
+    0.618
+   ],
+   "familiar": [
+    44,
+    0.523
+   ],
+   "novel_proposed": [
+    8,
+    0.625
+   ],
+   "novel_explored": [
+    10,
+    0.4
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.562
+  },
+  "23": {
+   "acc": 0.833,
+   "slow": 0.35,
+   "consolidated": 0,
+   "noreg": [
+    9,
+    0.222
+   ],
+   "familiar": [
+    60,
+    0.483
+   ],
+   "novel_proposed": [
+    13,
+    0.0
+   ],
+   "novel_explored": [
+    14,
+    0.214
+   ],
+   "first_reward_day": 0,
+   "last_day_reward_rate": 0.875
+  }
+ },
+ "counters": {
+  "explored": 228,
+  "proposed": 254,
+  "released": 15,
+  "refused_evict": 2572,
+  "recycled": 451,
+  "consol_hits": 3509,
+  "release_refused": 3023
+ }
+}

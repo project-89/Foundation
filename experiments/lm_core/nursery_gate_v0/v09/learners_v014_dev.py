@@ -711,3 +711,188 @@ class V014x(V014w, V014g):
         sr = getattr(self, "split_reg", {})
         for key in [k for k, tgt in sr.items() if k[0] == int(v) or tgt == int(v)]:
             sr.pop(key, None)
+
+
+class V014y(V014u, V014g):
+    """COMPOSITE on the better capacity base (D99): V014u (LS consolidation with V013a acceptance, committed replay,
+    consolidate-then-release, working eviction gate; A24 0.743 vs V014v's 0.565, whose always-accepted LS starved
+    registers) + V014g's pattern separation (two-class split, K_REV = 6, contested-region authority). Same composition
+    as V014x: address = V014g's split routing over the gated base address; a released register drops its splits."""
+
+    def address(self, org, cue, mask, regs):
+        return V014g.address(self, org, cue, mask, regs)
+
+    def _release(self, org, regs, v, ex, t):
+        super()._release(org, regs, v, ex, t)
+        getattr(self, "splits", {}).pop(int(v), None)
+        sr = getattr(self, "split_reg", {})
+        for key in [k for k, tgt in sr.items() if k[0] == int(v) or tgt == int(v)]:
+            sr.pop(key, None)
+
+
+from learners_2s import organ_off as _organ_off  # noqa: E402
+
+
+class _EncodeKeys:
+    """ENCODING-MODE KEYS (D101). D96 traces (seed 104): V014v's lost cues were presented as NOVEL again and again
+    (cue 4: 60 'novel, T proposes' presentations at reward 0.017; cue 18: 40 at 0.0; V014u: 0-19 per cue). A novel
+    presentation's register key is carved (crm_key) from the settle in which the slow organ T PROPOSED the answer; a
+    confident T exerts back-action on the sensory phases (v09 C4: ReciprocalBackAction), so the carved key encodes T's
+    completion, not the stimulus: the cue never matches its own register (key_match < theta_new), stays novel, and T
+    proposes the same wrong answer forever. Encoding must be stimulus-driven: when this episode's settle had the slow
+    organ engaged, the key is carved from a second settle with the organ OFF (the answer is still T's proposal).
+    Hippocampal analogy: acetylcholine-gated encoding suppresses recurrent (cortical) feedback while new patterns are
+    stored (Hasselmo); here the gate is the organ switch the learner already has."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        self._enc = (cue, mask, int(getattr(self, "proposed", 0) or 0))
+        try:
+            return super().episode(org, cue_idx, cue, mask, world, reward_fn)
+        finally:
+            self._enc = None
+
+    def crm_key(self, org, free, units, m):
+        enc = getattr(self, "_enc", None)
+        if enc is not None and int(getattr(self, "proposed", 0) or 0) > enc[2] and org.T is not None:
+            cue, mask, _ = enc
+            B = self.reps
+            cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
+            with _organ_off(org):
+                free, _ = _langevin(_init_state(org.rng, B, org.N), org, org.rng, _V.STEPS, cue_b, mask_b,
+                                    mu_extra=self.engage(org, self._regs(org), m))
+            self.encode_resettles = getattr(self, "encode_resettles", 0) + 1
+            self._enc = (cue, mask, int(getattr(self, "proposed", 0) or 0))      # once per proposal
+        return super().crm_key(org, free, units, m)
+
+
+class V014z(_EncodeKeys, V014y):
+    """V014y (V014u CLS loop + V014g pattern separation) + encoding-mode keys (D101)."""
+
+
+class V014z2(_EncodeKeys, V014x):
+    """V014x (V014w CLS loop with always-accepted LS + slow-path elimination + V014g) + encoding-mode keys (D101)."""
+
+
+class V014uk(_EncodeKeys, V014u):
+    """V014u + encoding-mode keys only (one-factor control for D101)."""
+
+
+class V014h(V014y):
+    """V014y with an ALPHA-SPENT identity decision (D102). V014g/V014y run the two-class permutation test at EVERY failure
+    k >= 2 of an evidence run and split on p <= 0.05; each look is valid at alpha (PermutationTest.perm_pvalue_le_alpha)
+    but the FAMILY of looks is not: on genuine rule changes 9.6-16.9 % of runs were split falsely (D102), the run
+    restarted, and the Gate's 10-episode R5 budget ran out (dev seed 102: no flip in 10). Here the looks share one
+    budget (union bound, PermutationTest.perm_family_le_sum): k < K_REV split only on p <= ALPHA_EARLY = 0.002; at
+    k >= K_REV one look at ALPHA_LATE = 0.05 - 3 * 0.002 = 0.044 decides SPLIT (p <= ALPHA_LATE) or REVISE (p > ALPHA_LATE).
+    The registered one-sided V012e check is no longer applied at revision: its guarantee does not transfer (the
+    correspondence suite measures 2.4-15 % false blocks against its 1 % design alpha) and the two-class test replaces it.
+    D102 (W1 presentations, 384 runs per rule): genuine revision by episode 8: 0.896 -> 0.974; any false split 0.096 ->
+    0.026; near-copy revised at the first decision 0.026 -> 0.039."""
+    K_REV = 6
+    ALPHA_EARLY = 0.002
+    ALPHA_LATE = 0.05 - 3 * 0.002
+
+    def _confirm_change(self, w):
+        own = getattr(self, "own_list", {}).get(w, [])
+        if len(own) < 3:
+            return True
+        fails = self._fails(w)
+        k = len(fails)
+        late = k >= self.K_REV
+        a = self.ALPHA_LATE if late else self.ALPHA_EARLY
+        rng = np.random.default_rng([int(self.clock), int(w), 102])
+        p, d = two_class_p(np.stack(own), np.stack(fails), rng)
+        self.sep_checks = getattr(self, "sep_checks", []) + [(int(w), k, len(own), round(p, 3), round(d, 4), bool(late))]
+        if p <= a:                                                      # a different stimulus: protect + split
+            c = np.sum(fails, axis=0); c = c / max(np.linalg.norm(c), 1e-12)
+            self.splits = getattr(self, "splits", {}); self.splits.setdefault(int(w), []).append(c)
+            self.splits_made = getattr(self, "splits_made", 0) + 1
+            self.cus[w] = 0.0
+            getattr(self, "run_list", {}).pop(w, None)
+            self.authority = getattr(self, "authority", set()) | {int(w)}     # V014g's contested-region authority
+            return False
+        if not late:                                                    # not enough evidence for "same": defer
+            self.misroute_defers = getattr(self, "misroute_defers", 0) + 1
+            return False
+        return True                                                     # same stimulus, rule changed: revise
+
+
+class V014hk(_EncodeKeys, V014h):
+    """V014h + encoding-mode keys (D101)."""
+
+
+class V014i(V014h):
+    """V014h + NO RELEASE OF CONTESTED MEMORIES (D104). V014y (V014u's CLS loop + V014g's separation) kept only 0.42 of A
+    under similar cues on dev seed 101 (V014g alone: 0.71) with ZERO supersedes: the loss is the read path. Splits take
+    registers, the bank fills, and the eviction gate RELEASES consolidated A memories into the slow store T, which cannot
+    separate near-copies with different answers (the classic interference case of complementary learning systems:
+    McClelland, McNaughton & O'Reilly 1995). A memory in a CONTESTED region (it has a split, it is a split's register,
+    or it holds authority because it superseded or separated) is never released: it stays pattern-separated in the
+    fast system. The same rule keeps a REVISED memory out of T, which still holds the old answer (no resurrection)."""
+
+    def _contested(self):
+        return (set(int(v) for v in getattr(self, "authority", set()))
+                | set(int(w) for w in getattr(self, "splits", {}))
+                | set(int(t) for t in getattr(self, "split_reg", {}).values()))
+
+    def _try_release(self, org, regs):
+        ep = getattr(self, "_sleep_epoch", 0)
+        cache = getattr(self, "_rel_cache", {})
+        contested = self._contested()
+        cands = sorted((int(v) for v in np.flatnonzero(self.carved & self.committed) if int(v) not in contested),
+                       key=lambda v: self.last_use[v])
+        tried = 0
+        for v in cands:
+            if tried >= self.RELEASE_TRIES:
+                break
+            if cache.get(v) == ep:
+                continue
+            t = getattr(self, "mem_action", {}).get(v)
+            ex = [e for e in getattr(self, "own_raw", {}).get(v, []) if e[2] == t]
+            if t is None or len(ex) < self.PROT_KEEP:
+                continue
+            tried += 1
+            if int((self._organ_answers(org, ex) == t).sum()) >= self.CONSOL_OK:
+                self._release(org, regs, v, ex, t)
+                return v
+            cache[v] = ep
+        self._rel_cache = cache
+        self.release_refused = getattr(self, "release_refused", 0) + 1
+        self.contested_kept = getattr(self, "contested_kept", 0) + int(bool(contested))
+        return None
+
+
+class V014ik(_EncodeKeys, V014i):
+    """V014i + encoding-mode keys (D101)."""
+
+
+class V014j(V014i):
+    """V014i + CONFLICT-DETECTED CONTEST (D105). D104 input: V014y lost ALL six A cues under similar cues on dev seed 104
+    (kept -0.05) with only 2 splits: the read path answers a familiar cue from the best-matching COMMITTED register
+    (V010z FAMILIAR_READ), so once an A memory is RELEASED into T its cue is read by the S near-copy's register (key
+    match 0.80 > theta_new 0.5: the Gram-law misroute the correspondence suite measured) and gets S's answer. V014i only
+    shields memories that already have a split. Here a committed memory is also CONTESTED when another committed memory's
+    stimulus centroid overlaps its own (|<c_v, c_w>| >= theta_new on unit presentations) with a DIFFERENT remembered
+    action: a near-copy with a conflicting answer exists, so T cannot hold both and neither may be released."""
+
+    def _contested(self):
+        out = V014i._contested(self)
+        own = getattr(self, "own_list", {}) or {}
+        act = getattr(self, "mem_action", {}) or {}
+        cents = {}
+        for v in np.flatnonzero(self.carved & self.committed):
+            v = int(v); L_ = own.get(v)
+            if L_ and act.get(v) is not None:
+                c = np.sum(L_, axis=0); n = np.linalg.norm(c)
+                if n > 1e-12:
+                    cents[v] = c / n
+        ks = list(cents)
+        for i, v in enumerate(ks):
+            for w in ks[i + 1:]:
+                if act[v] != act[w] and abs(np.vdot(cents[v], cents[w])) >= self.theta_new:
+                    out.add(v); out.add(w)
+        return out
+
+
+class V014jk(_EncodeKeys, V014j):
+    """V014j + encoding-mode keys (D101)."""

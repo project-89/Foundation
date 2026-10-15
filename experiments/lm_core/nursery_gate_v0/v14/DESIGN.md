@@ -223,3 +223,169 @@ learner-level `address` override never sees a novel presentation while every reg
   - a released register drops its splits and split routes.
 - Running: d98, similar14 + capacity on 101–104 and bandit (R5) on 101–102.
 
+## D100: the split test against `PermutationTest.lean` (`probe_d100_permtest_validity.py`)
+
+The question: does the organism's two-class test, `learners_v014_dev.two_class_p` (199 random relabelings,
+p = (1 + #≥)/200), satisfy the Lean guarantee `perm_pvalue_le_alpha` (P(p ≤ α) ≤ α under exchangeability) on W1's
+actual presentation model?
+
+**H0 rows.** O and F are iid presentations of one stimulus, 400 trials per cell over seeds 101–104.
+
+| n, k | α = 0.01 | α = 0.05 | α = 0.10 |
+|---|---|---|---|
+| 8, 2 | 0.003 | 0.062 | 0.120 |
+| 8, 4 | 0.005 | 0.045 | 0.107 |
+| 32, 2 | 0.010 | 0.045 | 0.087 |
+| 32, 4 | 0.010 | 0.048 | 0.102 |
+| 32, 8 | 0.015 | 0.062 | 0.113 |
+
+- **Verdict: MATCH.** Every cell is ≤ α + 3 binomial SE; the worst excess is 1.33 SE.
+- **Teeth.** The same test with ties counted against the observed statistic (strict >) exceeds α. At n = 8, k = 2:
+  0.04 / 0.11 / 0.20.
+- **Power at ρ = 0.8**, P(p ≤ 0.05): 0.52 / 0.88 / 0.54 / 0.95 / 0.99 for the five cells. This agrees with D85.
+- This is the Lean ↔ organism correspondence for edge E30 (`docs/LEAN_TO_ORGANISM_EDGES_2026-10-15.md`). The
+  registered one-sided test it replaces falsely blocks 2.4–15 % of genuine reopens against its own 1 % design α (the
+  correspondence suite's G2 finding).
+
+## D96/D97 outcome and D101: encoding-mode keys
+
+**V014w (slow-path elimination) did NOT fix V014v.** A24 by seed (101 / 102 / 103 / 104):
+
+| class | 101 | 102 | 103 | 104 | registers committed at end |
+|---|---|---|---|---|---|
+| V014w | 0.640 | 0.538 | (= V014x) | 0.610 | 0–1 |
+| V014x | (similar run only) | 0.538 | 0.658 | 0.610 | 0–3 |
+| V014u (reference) | 0.768 | 0.577 | 0.803 | 0.822 | 4–12 |
+
+On distinct cues the split machinery never fires, so V014x reproduces V014w exactly (same counters). This doubles as a
+determinism check. The refused-presentation trap (D97) was real but minor.
+
+**D96 traces (seed 104, V014u vs V014v; `probe_d96_capacity_trace.py`).**
+
+The lost cues of V014v are presented as NOVEL again and again: on each presentation the slow organ T proposes, and
+the proposal fails.
+
+| cue | V014v "novel, T proposes" presentations (reward) | V014v final accuracy | V014u final accuracy |
+|---|---|---|---|
+| 4 | 60 (0.017) | 0.06 | 0.81 |
+| 18 | 40 (0.0) | 0.02 | 0.94 |
+| 23 | 46 (0.0) | 0.00 | 0.83 |
+| 20 | 26 (0.0) | 0.00 | 0.30 |
+| 6 | 47 (0.19) | 0.08 | 0.95 |
+
+- In total, V014v made 648 T proposals against V014u's 254.
+- **Mechanism.** A novel presentation's register key is carved (`crm_key`) from the settle in which a CONFIDENT T
+  proposed the answer.
+  - T's back-action pulls the sensory phases off the cue (v09 C4; `ReciprocalBackAction`). The carved key therefore
+    encodes T's completion, not the stimulus.
+  - The cue never matches its own register (key_match < θ_new), stays novel, and T proposes the same wrong answer
+    forever.
+- **Why V014u survives.** Its acceptance test REJECTED the LS T on days 1–2, so T was weak while most keys were carved.
+
+**D101: encoding-mode keys (`_EncodeKeys` mixin).** When an episode's settle had the slow organ engaged, the key is
+carved from a second settle with the organ OFF. The answer is still T's proposal.
+- Hippocampal analogy: acetylcholine-gated encoding suppresses recurrent cortical feedback while new patterns are
+  stored (Hasselmo).
+- Variants running:
+  - **V014z** = V014y + keys: capacity and similar14 on 101–104.
+  - **V014uk** = V014u + keys: capacity, the one-factor control.
+  - **V014z2** = V014x + keys: capacity on 102 and 104. This asks whether the always-accepted LS base becomes the
+    better one once the trap is closed.
+
+## D102: alpha-spent identity decisions (`probe_d102_revision_budget.py`)
+
+**V014g fails R5 on dev seed 102.** Its curve is 0 for all 10 REVISE_EPISODES. Seeds 101 / 103 / 104 flip at
+exactly episode 7: 6 failures, then the new action. Other cues ≤ 0.002 and worst drop ≤ 0.008 on all four seeds.
+
+The cause is repeated looks. V014g tests at every failure k ≥ 2 at α = 0.05. Each look is valid, but the family is
+not. A false split restarts the evidence run, and the 10-episode budget cannot absorb that.
+
+Simulated on W1 presentations: n = 32 own presentations, failures one per episode, first look at k = 3. 384 runs per
+rule.
+
+| rule | genuine change revised by episode 8 | by 10 | any false split | near-copy revised at the first decision |
+|---|---|---|---|---|
+| g6 (V014g: every k, α 0.05, + V012e check) | 0.896 | 0.974 | 0.096 | 0.026 |
+| g6n (same, no V012e check) | 0.831 | 0.940 | 0.169 | 0.047 |
+| s6 (one look at k = 6, α 0.05) | 0.945 | 0.945 | 0.055 | 0.029 |
+| **s6a (α 0.002 at k = 3–5, 0.044 at k = 6)** | **0.974** | **0.974** | **0.026** | **0.039** |
+| s5 (one look at k = 5) | 0.956 | 0.997 | 0.044 | 0.102 |
+| s4 (one look at k = 4) | 1.000 | 1.000 | 0.055 | 0.208 |
+
+- **V014h** uses s6a and drops the registered V012e check. The correspondence suite measures its false-block rate at
+  2.4–15 % against its 1 % design α.
+- **Lean.** `PermutationTest.alpha_spending_le` is a union bound over valid looks.
+  `organism_split_schedule_le`: 3 × 0.002 + 0.044 spends 0.05, so a genuine change is falsely split with
+  probability ≤ 0.05 per evidence run.
+- **V014hk** = V014h + encoding-mode keys.
+- Running: d103, bandit on 101–104 for both; similar14 on 101–104 for V014hk.
+
+## D99: the R3 stress test (pressure suite) on V014u
+
+Protocol: A (6 cues), then 16 new cues (22 > 16 registers), then a fresh-process restart, then a retest. `nomaint`
+disables consolidated and committed replay on a fork.
+
+| seed | A kept (maintenance on) | A kept (maintenance off) | B (on / off) | pre-learning restart / memory reset |
+|---|---|---|---|---|
+| 102 | 0.452 (A 0.604) | **−0.130 (A 0.188)** | 0.959 / 0.912 | 0.0 / 0.0 |
+
+- **The maintenance-off control FAILS, as it must.** This is the R3 stress the Gate asks for. The v0.13 controls
+  could not fail.
+- **Maintenance on is weak on this seed.** Seed 102 is also V014u's weak capacity seed (0.577).
+
+**D99, seed 101.**
+- Maintenance on: A kept 0.691 (A 0.772, B 0.933, 15 releases).
+- Maintenance off: A kept −0.068 (A 0.228, B 0.888).
+- Pre-learning restart and memory reset: both 0.0.
+
+## D104: never release contested memories (V014i / V014ik)
+
+V014y on similar14, seed 101, kept 0.42 of A, against V014g's 0.71. There were 0 supersedes, 8 splits, and 4 A cues
+lost on the read path.
+
+- **Mechanism.** Splits take registers, so the bank fills and the eviction gate RELEASES consolidated A memories into
+  T. T cannot separate near-copies that carry different answers. This is the CLS interference case.
+- **V014i.** A memory in a contested region is never released. Contested means one of:
+  - it has a split;
+  - it is a split's register;
+  - it holds authority (it superseded or separated).
+
+  The same rule keeps a revised memory out of T, which still holds the old answer.
+- **V014ik** = V014i + encoding-mode keys.
+- Running: d104, similar14 on 101–104.
+
+## D101 result: encoding-mode keys trade the mean for the worst seed
+
+A24, dev seeds 101–104:
+
+| class | 101 | 102 | 103 | 104 | mean | worst |
+|---|---|---|---|---|---|---|
+| V014y (= V014u on distinct cues) | 0.768 | 0.577 | 0.803 | 0.822 | 0.743 | 0.577 |
+| V014z (V014y + keys) | 0.756 | **0.815** | 0.753 | 0.699 | 0.756 | **0.699** |
+| V014uk (V014u + keys) | 0.756 | — | — | — | | |
+
+- On seed 102, with 13 registers committed against 4, the keys close the novel-presentation trap (D96).
+- Elsewhere they cost 0.01–0.12.
+- The means are equal; the keys raise the worst seed by 0.12.
+- The extra organ-off settle also shifts the random stream, so per-seed differences of a few hundredths are noise.
+
+## D99y: the capacity loop breaks pattern separation (V014y similar14)
+
+| seed | V014g kept | V014y kept | V014y supersedes / splits / A cues lost |
+|---|---|---|---|
+| 101 | 0.71 | 0.42 | 0 / 8 / 4 |
+| 102 | 0.63 | 0.29 | 1 / 9 / 4 |
+| 103 | 0.67 | 0.43 | 1 / 3 / 3 |
+| 104 | 0.85 | **−0.05** | 1 / 2 / **6** |
+
+- The read path (V010z FAMILIAR_READ) answers a familiar cue from the best-matching COMMITTED register.
+- Once an A memory is RELEASED, its cue is read by the S near-copy's register. Key match is 0.80 > θ_new: the
+  Gram-law near-copy misroute the correspondence suite measured.
+- V014i shields only memories with a split, and seed 104 made just 2.
+
+**D105, V014j.** A committed memory is CONTESTED, and therefore never released, when another committed memory's
+stimulus centroid overlaps its own (≥ θ_new) with a different remembered action. This adds to V014i's split /
+split-target / authority set.
+- V014jk = V014j + keys.
+- Running: d105, similar14 on 101–104.
+
