@@ -35,6 +35,7 @@ SCOPE (do not round up):
   in the failure run. Liveness is guaranteed only when no interval in the run exceeds iv.
 -/
 import Mathlib
+import Foundation.Meta
 
 namespace Foundation.Rung0.OrganismEvidenceGate
 
@@ -215,5 +216,49 @@ theorem other_reward_implies_fail {A : Type*} {a b r : A} (hba : b ≠ a) (hrew 
 cannot cause a false opening of a stable memory. -/
 theorem stable_no_other_reward {A : Type*} {a b r : A} (hstable : r = a) (hba : b ≠ a) : ¬ (b = r) := by
   intro h; exact hba (h.trans hstable)
+
+
+/-! ## Registered nodes (rooting program 2026-10-14) -/
+
+open Foundation.Meta in
+section RegisteredNodes
+
+def node_vopens_needs_run : Foundation.Meta.NodeMeta :=
+  { decl := ``vopens_needs_run, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: leak factors in [0,1] (λ_i = exp(−Δt_i/τ))"],
+    title := "The organism's VARIABLE-leak gate opens only after ⌈h/inc⌉ consecutive failures: the ideal per-window safety applies verbatim",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_veventually_opens : Foundation.Meta.NodeMeta :=
+  { decl := ``veventually_opens, rung := 0, kind := .proven, root := .controller,
+    imports := [],
+    title := "Variable-leak liveness: every leak factor ≥ λ₀ < 1 and h < inc/(1−λ₀) ⇒ a long enough failure run opens the gate",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_tau_design_rule : Foundation.Meta.NodeMeta :=
+  { decl := ``tau_design_rule, rung := 0, kind := .proven, root := .controller,
+    imports := ["SCOPE: needs the MAXIMUM interval D in the run; the organism uses the MEAN interval (C_τ · iv)"],
+    title := "τ design rule: τ > D·C_τ, C_τ = 1/(−log(1 − log2/log(1/α))), gives liveness for inc ≥ log 2",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_safety_under_overestimate : Foundation.Meta.NodeMeta :=
+  { decl := ``safety_under_overestimate, rung := 0, kind := .proven, root := .controller,
+    imports := ["ASSUMPTION: the organism's ε̂ OVERestimates the true failure rate (not proven for its Laplace estimate)"],
+    title := "Safety under an overestimate: ε ≤ ε̂ ⇒ ε^k ≤ α with k computed from ε̂",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_floor_forces_kmin : Foundation.Meta.NodeMeta :=
+  { decl := ``floor_forces_kmin, rung := 0, kind := .proven, root := .controller,
+    imports := [],
+    title := "The floor ε̂ ≥ α^{1/K} forces at least K failures before any reopen (no single observation)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_stable_no_other_reward : Foundation.Meta.NodeMeta :=
+  { decl := ``stable_no_other_reward, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: one rewarded action per stimulus"],
+    title := "A stable memory never sees a reward for another action: the other-action evidence rule cannot cause a false opening",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+end RegisteredNodes
 
 end Foundation.Rung0.OrganismEvidenceGate

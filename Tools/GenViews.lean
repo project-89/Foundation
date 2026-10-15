@@ -24,6 +24,10 @@ def parseAllowlist (s : String) : List Name :=
     let t := line.trim
     if t.isEmpty || t.startsWith "#" then none else some t.toName
 
+def rootStr : Foundation.Meta.Root → String
+  | .spine => "spine" | .rooted => "rooted" | .controller => "controller"
+  | .mathematics => "mathematics" | .unflagged => "unflagged"
+
 def kindStr : Foundation.Meta.NodeKind → String
   | .proven => "proven" | .assumed => "assumed" | .empirical => "empirical"
   | .numeric => "numeric" | .frontier => "frontier"
@@ -36,6 +40,8 @@ structure NodeRow where
   axioms : List Name
   hasSorry : Bool
   offlist : Bool
+  root : String := "unflagged"
+  imports : List String := []
 
 /-- evalExpr the `NodeMeta` value of a registered node. -/
 unsafe def getNodeMeta (n : Name) : MetaM Foundation.Meta.NodeMeta :=
@@ -55,7 +61,8 @@ unsafe def scan (allow : List Name) : MetaM (List NodeRow) := do
         let hasSorry := axList.contains ``sorryAx
         let offlist := axList.any fun a => !allow.contains a
         rows := { decl := nm.decl, rung := nm.rung, kind := kindStr nm.kind,
-                  title := nm.title, axioms := axList, hasSorry, offlist } :: rows
+                  title := nm.title, axioms := axList, hasSorry, offlist,
+                  root := rootStr nm.root, imports := nm.imports } :: rows
   return rows
 
 /-! ### Rung-monotonicity gate
@@ -111,7 +118,8 @@ def rungLeaks (env : Environment) (rows : List NodeRow) : List RungLeak :=
 
 def renderRow (r : NodeRow) : String :=
   let axStr := String.intercalate ", " (r.axioms.map toString)
-  s!"  - decl: {r.decl}\n    rung: {r.rung}\n    kind: {r.kind}\n    axiom_basis: [{axStr}]\n    sorry: {r.hasSorry}\n    title: \"{r.title}\"\n"
+  let impStr := String.intercalate ", " (r.imports.map fun i => s!"\"{i}\"")
+  s!"  - decl: {r.decl}\n    rung: {r.rung}\n    kind: {r.kind}\n    axiom_basis: [{axStr}]\n    sorry: {r.hasSorry}\n    title: \"{r.title}\"\n    root: {r.root}\n    imports: [{impStr}]\n"
 
 def renderYaml (rows : List NodeRow) : String :=
   let header :=

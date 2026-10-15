@@ -32,6 +32,7 @@ SCOPE (do not round up):
   real numbers).
 -/
 import Mathlib
+import Foundation.Meta
 
 namespace Foundation.Rung0.PrototypeCentroidLaw
 
@@ -131,5 +132,37 @@ theorem S_law_lt_sqrt_c {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) {n : ℕ} (hn : 0 
   have hpos : 0 < 1 + (n - 1) * c := by nlinarith
   rw [div_lt_iff₀ hpos]
   nlinarith
+
+
+/-! ## Registered nodes (rooting program 2026-10-14) -/
+
+open Foundation.Meta in
+section RegisteredNodes
+
+def node_S_law_eq : Foundation.Meta.NodeMeta :=
+  { decl := ``S_law_eq, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: equicorrelated presentations (mean-field: real overlaps are random with mean c = f·R₀(κ)²)"],
+    title := "The organism's S(n) = c/√(1/n+(1−1/n)c) is EXACTLY the fresh-presentation match in the equicorrelated model",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_fresh_match_sq : Foundation.Meta.NodeMeta :=
+  { decl := ``fresh_match_sq, rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "Equicorrelated centroid: fresh normalized match² = n c²/(1+(n−1)c)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_in_sample_bias_pos : Foundation.Meta.NodeMeta :=
+  { decl := ``in_sample_bias_pos, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: equicorrelated presentations"],
+    title := "IN-SAMPLE BIAS: a member matches its own centroid strictly better than a fresh presentation; the leave-one-out correction removes it",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_S_law_mono : Foundation.Meta.NodeMeta :=
+  { decl := ``S_law_mono, rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "S(n)² is nondecreasing in n for 0 ≤ c ≤ 1",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+end RegisteredNodes
 
 end Foundation.Rung0.PrototypeCentroidLaw

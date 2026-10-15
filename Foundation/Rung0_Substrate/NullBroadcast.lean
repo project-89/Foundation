@@ -182,27 +182,27 @@ theorem traceLaw_globalScalar_kuramotoGrad_null {n : ℕ} (κ η r : ℝ) (θ : 
 
 /-- Registry record. -/
 def node_symUpdate_broadcast_null : NodeMeta :=
-  { decl := ``symUpdate_broadcast_null, rung := 0, kind := .proven,
+  { decl := ``symUpdate_broadcast_null, rung := 0, kind := .proven, root := .mathematics,
     title := "NULL-BROADCAST: eligibility antisymmetric in (i,j) + bond-symmetric (in particular global-scalar) learning signal ⇒ the projection of the three-factor update onto the SYMMETRIC trainable couplings is IDENTICALLY ZERO (the zero projection is the claim, not the sym/antisym decomposition)",
     paper := "TRACE_LAW_DERIVATION_2026-07-20.md §2.1/§4.2; TRACE_LAW_RESULTS_2026-07-20.md verdict (c)" }
 
 def node_symUpdate_differenced_active : NodeMeta :=
-  { decl := ``symUpdate_differenced_active, rung := 0, kind := .proven,
+  { decl := ``symUpdate_differenced_active, rung := 0, kind := .proven, root := .mathematics,
     title := "NON-VACUITY COMPLEMENT: a per-site error DIFFERENCED across the bond (L_ij = δ_i − δ_j) has NONZERO symmetric part — the null theorem separates the two error-delivery channels rather than killing both",
     paper := "TRACE_LAW_RESULTS_2026-07-20.md verdict (c)" }
 
 def node_eligibility_antisym : NodeMeta :=
-  { decl := ``eligibility_antisym, rung := 0, kind := .proven,
+  { decl := ``eligibility_antisym, rung := 0, kind := .proven, root := .mathematics,
     title := "The leaky eligibility recursion e(t+1)=κe(t)−ηf(t) preserves bond-antisymmetry at every time — the null theorem's hypothesis is DERIVED from the XY torque, not assumed",
     paper := "TRACE_LAW_DERIVATION_2026-07-20.md §2.2" }
 
 def node_broadcast_kuramotoGrad_null : NodeMeta :=
-  { decl := ``broadcast_kuramotoGrad_null, rung := 0, kind := .proven,
+  { decl := ``broadcast_kuramotoGrad_null, rung := 0, kind := .proven, root := .rooted,
     title := "NULL BROADCAST ⇒ ZERO SUBSTRATE FORCE (rooted to kuramotoGrad): a bond-symmetric-gated antisymmetric-trace update exerts IDENTICALLY ZERO Kuramoto force kuramotoGrad Δ φ = 0 — via kuramotoGrad_eq_symPart (force sees only symPart) + symUpdate_broadcast_null (symPart = 0); the null result on the REAL phase dynamics φ̇=−kuramotoGrad, not just the symmetric-subspace projection",
     paper := "roots symUpdate_broadcast_null on kuramotoGrad via Cancellation.kuramotoGrad_eq_symPart; TRACE_LAW_DERIVATION_2026-07-20.md §2.1/§4.2" }
 
 def node_traceLaw_globalScalar_kuramotoGrad_null : NodeMeta :=
-  { decl := ``traceLaw_globalScalar_kuramotoGrad_null, rung := 0, kind := .proven,
+  { decl := ``traceLaw_globalScalar_kuramotoGrad_null, rung := 0, kind := .proven, root := .rooted,
     title := "END-TO-END SUBSTRATE FORCE NULLITY (rooted): the XY-torque eligibility trace (antisymmetry DERIVED via eligibility_antisym∘xyDrive_antisym), gated by a global scalar, exerts ZERO Kuramoto force on the oscillators",
     paper := "eligibility_antisym + broadcast_kuramotoGrad_null; TRACE_LAW_RESULTS_2026-07-20.md verdict (c)" }
 

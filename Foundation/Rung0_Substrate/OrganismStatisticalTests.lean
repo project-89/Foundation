@@ -38,6 +38,7 @@ SCOPE (do not round up):
   organism only absorbs a pair already matching at θ*, which this file does not condition on.
 -/
 import Mathlib
+import Foundation.Meta
 import Foundation.Rung0_Substrate.EvidenceGatedScaling
 
 namespace Foundation.Rung0.OrganismStatisticalTests
@@ -177,5 +178,43 @@ theorem example_acceptance : Real.exp (-2 * ((96 : ℕ) : ℝ) * (3 / 20 : ℝ) 
   have hm := mul_lt_mul'' h4 h032 (Real.exp_pos _).le (Real.exp_pos _).le
   have hn : (0.0184 : ℝ) * 0.73 < 0.014 := by norm_num
   linarith
+
+
+/-! ## Registered nodes (rooting program 2026-10-14) -/
+
+open Foundation.Meta in
+section RegisteredNodes
+
+def node_identity_test_false_block_le : Foundation.Meta.NodeMeta :=
+  { decl := ``identity_test_false_block_le, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: independent sub-Gaussian match deviations with KNOWN proxy σ² (the organism estimates σ and uses the normal quantile z_α < √(2 log(1/α)))"],
+    title := "Identity test: a genuine group falls below μ − t with probability ≤ exp(−k t²/(2σ²))",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_identity_test_alpha : Foundation.Meta.NodeMeta :=
+  { decl := ``identity_test_alpha, rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "With t = σ√(2 log(1/α)/k) the sub-Gaussian false-block bound equals α",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_chance_pair_coheres_le : Foundation.Meta.NodeMeta :=
+  { decl := ``chance_pair_coheres_le, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: independent uniform random phases; REAL part (the organism uses the modulus); unconditional"],
+    title := "Coherence filter: an unrelated chance pair reaches overlap θ with probability ≤ exp(−dθ²/2) (W1: ≤ 0.14; the filter does not exclude chance pairs)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_degrading_sleep_accept_le : Foundation.Meta.NodeMeta :=
+  { decl := ``degrading_sleep_accept_le, rung := 0, kind := .proven, root := .controller,
+    imports := [],
+    title := "Committed-memory acceptance: a sleep that truly costs ≥ 2δ protected accuracy is accepted with probability ≤ the sum of the two deviation probabilities",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_mean_dev_le : Foundation.Meta.NodeMeta :=
+  { decl := ``mean_dev_le, rung := 0, kind := .proven, root := .mathematics,
+    imports := ["MODEL: m independent validation outcomes"],
+    title := "Hoeffding for an empirical accuracy: P(deviation ≥ δ) ≤ exp(−2 m δ²)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+end RegisteredNodes
 
 end Foundation.Rung0.OrganismStatisticalTests

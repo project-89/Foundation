@@ -25,6 +25,7 @@ Nursery capability. The theorem explains the A24 mechanism class (cyclic working
 not certify the organism.
 -/
 import Mathlib
+import Foundation.Meta
 
 namespace Foundation.Rung0.CyclicLRUThrash
 
@@ -228,5 +229,25 @@ theorem admit_hits_per_window (R n a : ℕ) (hRn : R ≤ n) (ha : R ≤ a) :
     exact admit_hit_iff R n hRn t (by omega)
   rw [hc]
   exact window_residues_below n R a hRn
+
+
+/-! ## Registered nodes (rooting program 2026-10-14) -/
+
+open Foundation.Meta in
+section RegisteredNodes
+
+def node_lru_zero_hits : Foundation.Meta.NodeMeta :=
+  { decl := ``lru_zero_hits, rung := 0, kind := .proven, root := .controller,
+    imports := [],
+    title := "LRU recycling under cyclic access of more stimuli than slots never hits (thrash)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_admit_hits_per_window : Foundation.Meta.NodeMeta :=
+  { decl := ``admit_hits_per_window, rung := 0, kind := .proven, root := .controller,
+    imports := [],
+    title := "Admission control bounds the hits per access window",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+end RegisteredNodes
 
 end Foundation.Rung0.CyclicLRUThrash

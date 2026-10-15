@@ -52,7 +52,7 @@ theorem clrDrift_eq_neg_grad_vonMisesPotential (η r c K : ℝ) :
 
 /-- Node record (unforgeable DAG entry). -/
 def node_clr_grad : NodeMeta :=
-  { decl := ``clrDrift_eq_neg_grad_vonMisesPotential, rung := 0, kind := .proven,
+  { decl := ``clrDrift_eq_neg_grad_vonMisesPotential, rung := 0, kind := .proven, root := .rooted,
     title := "N-CLR-GRAD: bulk Shannon CLR K̇=η[c·R₀−2K/r] = −∇_K V, V=η[−c·log I₀+K²/r] (gradient flow)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §3 (A_K); α-paper §2.1; LT-21" }
 

@@ -243,3 +243,5 @@ import Foundation.Rung0_Substrate.SupportedStationarityGeometry
 import Foundation.Rung0_Substrate.OrganismEvidenceGate
 import Foundation.Rung0_Substrate.PrototypeCentroidLaw
 import Foundation.Rung0_Substrate.OrganismStatisticalTests
+-- The SPINE: the substrate laws over the Primitives, with rooting lemmas (2026-10-14).
+import Foundation.Rung0_Substrate.Spine

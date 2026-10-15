@@ -44,6 +44,7 @@ SCOPE (do not round up):
 - Settling time, learning across depth, and whether the physical substrate realizes these variables are not addressed.
 -/
 import Mathlib
+import Foundation.Meta
 
 namespace Foundation.Rung0.EvidenceGatedScaling
 
@@ -211,5 +212,43 @@ theorem leaky_eventually_opens {lam inc h : ℝ} (_hl0 : 0 ≤ lam) (hl1 : lam <
     have : h * (1 - lam) / inc ≤ 1 - lam ^ r := by linarith
     rwa [div_le_iff₀ hinc, mul_comm (1 - lam ^ r)] at this
   rw [mul_div_assoc', le_div_iff₀ h1l]; linarith
+
+
+/-! ## Registered nodes (rooting program 2026-10-14) -/
+
+open Foundation.Meta in
+section RegisteredNodes
+
+def node_population_gate_le_alpha : Foundation.Meta.NodeMeta :=
+  { decl := ``population_gate_le_alpha, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: routed presentations of a STABLE memory fail independently at a KNOWN rate ε (iid Bernoulli)"],
+    title := "Population safety: N·T windows all safe with probability ≥ 1−α once k ≥ log(N·T/α)/log(1/ε) (union bound, dependence-free across memories)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_overlap_tail : Foundation.Meta.NodeMeta :=
+  { decl := ``overlap_tail, rung := 0, kind := .proven, root := .mathematics,
+    imports := ["MODEL: overlap = sum of d independent mean-zero terms in [−1,1] (independent uniform random phases); REAL part only (the organism uses the modulus)"],
+    title := "Hoeffding overlap tail: P(sum ≥ d·t) ≤ exp(−d t²/2)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_capacity_dimension : Foundation.Meta.NodeMeta :=
+  { decl := ``capacity_dimension, rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "P confusable pairs stay below margin t with probability ≥ 1−α once d ≥ 2 log(P/α)/t²",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_leaky_opens_implies_plain : Foundation.Meta.NodeMeta :=
+  { decl := ``leaky_opens_implies_plain, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: CONSTANT leak factor λ (the organism's λ varies; see OrganismEvidenceGate.vopens_needs_run)"],
+    title := "A constant leak only slows the gate: leaky opening implies plain opening, inheriting ε^k ≤ α",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_leaky_eventually_opens : Foundation.Meta.NodeMeta :=
+  { decl := ``leaky_eventually_opens, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: CONSTANT leak factor λ"],
+    title := "Leaky gate liveness when h < inc/(1−λ)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+end RegisteredNodes
 
 end Foundation.Rung0.EvidenceGatedScaling
