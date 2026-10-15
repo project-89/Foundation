@@ -592,7 +592,7 @@ def node_slJ_xAxis_one_site : NodeMeta :=
     paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §2 hostile control" }
 
 def node_normalizedAlignment_unitVec : NodeMeta :=
-  { decl := ``normalizedAlignment_unitVec, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``normalizedAlignment_unitVec, rung := 0, kind := .proven, root := .unrooted,
     title := "NORMALIZED CARTESIAN ALIGNMENT: unit planar carriers reduce exactly to cos(phi-psi); SCOPE: normalized nonzero-carrier observable, not amplitude-weighted coherence or a learned CLR law",
     paper := "LMFORMAL-0020; STUART_LANDAU_CLR_SEAM_PREREG_V1.md §3" }
 
