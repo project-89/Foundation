@@ -1,0 +1,157 @@
+{
+ "spec": "learners_v014_dev:V014g",
+ "seed": 104,
+ "suite": {
+  "rho": 0.8,
+  "A_pre": 0.23472222222222222,
+  "A_after_A": 0.9958333333333332,
+  "A_after_S": 0.8805555555555555,
+  "A_cue_worst_drop": 0.3583333333333334,
+  "S_after_S": 0.7861111111111112
+ },
+ "A_full": 0.8805555555555555,
+ "A_slow_only": 0.37638888888888883,
+ "A_registers_only": 0.8819444444444444,
+ "A_full_per_cue": {
+  "0": 1.0,
+  "1": 0.85,
+  "2": 0.9333333333333333,
+  "3": 0.8666666666666668,
+  "4": 0.9916666666666668,
+  "5": 0.6416666666666666
+ },
+ "A_slow_per_cue": {
+  "0": 0.33333333333333337,
+  "1": 0.20833333333333334,
+  "2": 0.025,
+  "3": 0.0,
+  "4": 0.8333333333333333,
+  "5": 0.8583333333333334
+ },
+ "A_regs_per_cue": {
+  "0": 1.0,
+  "1": 0.8583333333333334,
+  "2": 0.9333333333333333,
+  "3": 0.8666666666666668,
+  "4": 0.9916666666666666,
+  "5": 0.6416666666666666
+ },
+ "committed": [
+  {
+   "reg": 0,
+   "nearest_cue": "A0",
+   "action": 2,
+   "authority": true,
+   "splits": 1
+  },
+  {
+   "reg": 1,
+   "nearest_cue": "S35",
+   "action": 3,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 2,
+   "nearest_cue": "A2",
+   "action": 1,
+   "authority": true,
+   "splits": 1
+  },
+  {
+   "reg": 3,
+   "nearest_cue": "S34",
+   "action": 1,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 4,
+   "nearest_cue": "S31",
+   "action": 0,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 5,
+   "nearest_cue": "A1",
+   "action": 2,
+   "authority": true,
+   "splits": 2
+  },
+  {
+   "reg": 6,
+   "nearest_cue": "A3",
+   "action": 2,
+   "authority": true,
+   "splits": 3
+  },
+  {
+   "reg": 8,
+   "nearest_cue": "A4",
+   "action": 3,
+   "authority": true,
+   "splits": 2
+  },
+  {
+   "reg": 10,
+   "nearest_cue": "S33",
+   "action": 3,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 11,
+   "nearest_cue": "A5",
+   "action": 0,
+   "authority": true,
+   "splits": 2
+  },
+  {
+   "reg": 12,
+   "nearest_cue": "S31",
+   "action": 0,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 13,
+   "nearest_cue": "S30",
+   "action": 3,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 15,
+   "nearest_cue": "S32",
+   "action": 0,
+   "authority": true,
+   "splits": 0
+  }
+ ],
+ "truth": {
+  "A0": 2,
+  "A1": 2,
+  "A2": 1,
+  "A3": 2,
+  "A4": 3,
+  "A5": 0,
+  "S30": 3,
+  "S31": 0,
+  "S32": 0,
+  "S33": 3,
+  "S34": 1,
+  "S35": 3
+ },
+ "counters": {
+  "released": 0,
+  "refused_evict": 0,
+  "recycled": 3,
+  "consol_hits": 0,
+  "splits_made": 11,
+  "split_routes": 6,
+  "superseded": 0,
+  "misroute_defers": 17
+ },
+ "n_consolidated": 0
+}

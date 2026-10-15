@@ -896,3 +896,130 @@ class V014j(V014i):
 
 class V014jk(_EncodeKeys, V014j):
     """V014j + encoding-mode keys (D101)."""
+
+
+class V014n(V014j):
+    """STALE-FIRST GATE + RECONSOLIDATION (D106). The D106 read-path probe (similar14, seed 104) located the V014y loss:
+    A full 0.194, registers alone 0.101, slow store alone 0.421; the 7 committed registers at the end ALL hold S cues;
+    7 releases, 7 consolidated memories, 66 consolidated-familiar presentations. V014g on the same seed: A 0.881 from its
+    registers (0.882), 0 releases. The eviction gate RELEASED the A memories into T while their near-copies were still
+    arriving (bank full of still-learning S registers), and T cannot keep near-copies apart. The same channel defeats R5
+    when the revised cue's memory was released: its presentations go to T, T answers the old rule, and T changes only at
+    sleep, so no revision can happen inside the 10-episode budget.
+    Two rules:
+    (1) STALE FIRST. When no register is free, a stale still-learning (uncommitted) register is evicted before any
+        committed memory is released; release (moving a memory into T) is the last resort before refusal.
+    (2) RECONSOLIDATION. A presentation answered by T because it is familiar to a CONSOLIDATED memory carries that
+        memory's index; if T's answer fails K_RECON times without a success in between, the memory is revoked (removed
+        from the consolidated set, so it is no longer replayed with the old answer) and the stimulus competes for a
+        register again (prediction error re-engages the fast system). T-path answers exclude actions that already
+        failed for that stimulus (V014w's slow-path elimination)."""
+    K_RECON = 2
+    NEG_KEEP = 64
+
+    def _consol_best(self, cue, mask):
+        cons = getattr(self, "consol", {}) or {}
+        if not cons:
+            return 0.0, None
+        u = _V.L91.unit_obs(cue[0], mask[0])
+        best, bk = 0.0, None
+        for k, d in cons.items():
+            c = d.get("centroid")
+            if c is not None:
+                m = abs(np.vdot(c, u))
+                if m > best:
+                    best, bk = m, k
+        return best, bk
+
+    def _evict_gate(self, org, cue, mask, regs):
+        self._gate_reason, self._gate_cons = None, None
+        if self.committed is None or getattr(self, "_codes", None) is None:
+            return None
+        alive = getattr(self, "alive", None)
+        al = np.ones(len(self.carved), bool) if alive is None else alive
+        if (~self.carved & al).any():
+            return None
+        carved = np.flatnonzero(self.carved & al)
+        ms = [self.key_match(org, cue, mask, regs[w]) for w in carved]
+        m = max(ms, default=0.0)
+        if m >= self.theta_new:
+            self._note_recurrence(int(carved[int(np.argmax(ms))]))
+            return None
+        self._last_match, self._matches = float(m), {}
+        cm, ck = self._consol_best(cue, mask)
+        if cm >= self.theta_new:
+            self.consol_hits = getattr(self, "consol_hits", 0) + 1
+            self._gate_reason, self._gate_cons = "consol", ck
+            return -1, False
+        unc = np.flatnonzero(~self.committed & al)
+        stale = unc[(self.clock - self.last_use[unc]) >= self._stale_k()] if unc.size else unc
+        if stale.size:
+            return None                                   # the base address recycles the least-recently-used one
+        v = self._try_release(org, regs)
+        if v is not None:
+            return v, False
+        self.refused_evict = getattr(self, "refused_evict", 0) + 1
+        self._gate_reason = "refused"
+        return -1, False
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        self._evict_gate_on = True
+        self._codes = world.action_codes
+        if not self.frozen and self.committed is not None and self.last_use is not None:
+            r0 = self._evict_gate(org, cue, mask, self._regs(org))
+            if r0 is not None and r0[0] < 0:
+                return self._noreg_episode(org, cue_idx, cue, mask, world, reward_fn)
+        return super().episode(org, cue_idx, cue, mask, world, reward_fn)
+
+    def _neg_find(self, u):
+        best, bi = -1.0, None
+        for i, (c, _f) in enumerate(getattr(self, "neg", [])):
+            m = abs(np.vdot(c / max(np.linalg.norm(c), 1e-12), u))
+            if m > best:
+                best, bi = m, i
+        return bi if best >= self.theta_new else None
+
+    def _noreg_episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        reason, ck = getattr(self, "_gate_reason", None), getattr(self, "_gate_cons", None)
+        self.clock += 1
+        self._last_w = -1
+        self._instrument(cue_idx, -1, False, cue, mask)
+        codes = world.action_codes; B = self.reps
+        cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
+        q = np.zeros(org.N); q[org.body.hidden] -= self.quench
+        free, _ = _langevin(_init_state(org.rng, B, org.N), org, org.rng, _V.STEPS, cue_b, mask_b, mu_extra=q)
+        u = _V.L91.unit_obs(cue[0], mask[0])
+        self.neg = getattr(self, "neg", [])
+        i = self._neg_find(u)
+        elim = self.neg[i][1] if i is not None else set()
+        if elim:
+            scores = _V.LV._mouth_scores(free, codes).mean(axis=0)
+            for f in elim:
+                scores[f] = -np.inf
+            a = int(np.argmax(scores))
+        else:
+            a = int(np.bincount(_decode(free[:, _L], codes), minlength=4).argmax())
+        r = bool(reward_fn(a))
+        cons = getattr(self, "consol", {}) or {}
+        if r:
+            self._archive(cue, mask, a, -1); self._proto_update(cue[0], mask[0], a)
+            if reason == "consol" and ck in cons:
+                cons[ck]["fails"] = 0
+        else:
+            if i is None:
+                self.neg.append([u.copy(), {a}]); self.neg = self.neg[-self.NEG_KEEP:]
+            else:
+                c, f = self.neg[i]
+                f = {a} if len(f | {a}) >= len(codes) else (f | {a})
+                self.neg[i] = [c + u, f]
+            if reason == "consol" and ck in cons:
+                cons[ck]["fails"] = int(cons[ck].get("fails", 0)) + 1
+                if cons[ck]["fails"] >= self.K_RECON:            # prediction error: revoke, re-engage the fast system
+                    del cons[ck]
+                    self.reconsolidated = getattr(self, "reconsolidated", 0) + 1
+        self.log.append((int(cue_idx), a, int(r), -1, int(self.committed.sum())))
+        return a, r
+
+
+class V014nk(_EncodeKeys, V014n):
+    """V014n + encoding-mode keys (D101)."""

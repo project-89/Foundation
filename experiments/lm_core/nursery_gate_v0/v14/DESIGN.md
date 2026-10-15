@@ -389,3 +389,58 @@ split-target / authority set.
 - V014jk = V014j + keys.
 - Running: d105, similar14 on 101–104.
 
+## D99 complete: R3 stress on V014u (pressure suite, dev 101–104)
+
+| seed | A kept (maintenance on) | A kept (maintenance off) | gap | B (on / off) | releases (on) |
+|---|---|---|---|---|---|
+| 101 | 0.691 | −0.068 | 0.76 | 0.933 / 0.888 | 15 |
+| 102 | 0.452 | −0.130 | 0.58 | 0.959 / 0.912 | 11 |
+| 103 | 0.462 | 0.128 | 0.33 | 0.913 / 0.926 | 12 |
+| 104 | 0.578 | 0.220 | 0.36 | 0.890 / 0.857 | 10 |
+
+- **The maintenance-off control FAILS on 4/4 seeds.** Gaps are 0.33–0.76 (mean 0.51), and the pre-learning-restart
+  and memory-reset controls are 0.
+- This is the R3 stress the Gate's must-fail control needs. The v0.13 controls could not fail, because nothing in
+  them pressured memory.
+- **Absolute retention with maintenance on is moderate** (mean 0.55): 22 cues share 16 registers.
+
+## D103: alpha-spent decisions in the composite, R5 (bandit suite)
+
+| class | 101 | 102 | 103 | 104 |
+|---|---|---|---|---|
+| V014g (every-k rule, no CLS loop) | flip at 7 | **never** | flip at 7 | flip at 7 |
+| V014h (alpha-spent + CLS loop) | flip at 8 | **never** | (running) | (running) |
+| V014hk (V014h + keys) | flip at 8 | flip at 9 | flip at 8 | **never** |
+
+- **A after B is lower with the CLS loop:**
+  - V014hk 0.983 / 0.961 / 0.947 / 0.851;
+  - V014h 0.983 / 0.885;
+  - V014g 0.985–0.992.
+- In the composite the flip lands at episode 8–9, against a 10-episode budget, so one extra delay fails it.
+- d107 re-runs V014hk on seed 104 with the decision trace now saved by `run_v014_dev`: `sep_checks`, `id_checks`,
+  counters, authority.
+
+## D106: the similar-cue loss is RELEASE (`probe_d106_similar_readpath.py`, seed 104)
+
+| class | A full | A registers only | A slow store only | committed registers at end | releases / consolidated-familiar hits |
+|---|---|---|---|---|---|
+| V014g | 0.881 | 0.882 | 0.376 | 13: 6 hold A (all with authority and splits), 7 hold S | 0 / 0 |
+| V014y | 0.194 | 0.101 | 0.421 | 7: ALL hold S | 7 / 66 |
+
+- **What happened.** The eviction gate released the A memories into T while their near-copies were still arriving.
+  The bank was full of still-learning S registers.
+- **Why T could not keep A.** T keeps A apart from its near-copies poorly (0.42).
+- **Why the contested rules came too late.** V014i/V014j only shield memories already contested (a split, authority,
+  or a committed conflicting near-copy). At release time A had none of these.
+- **The same channel likely defeats R5 on V014hk seed 104.** Once the revised cue's memory has been released, its
+  presentations go to T, T answers the old rule, and T changes only at sleep.
+
+**D108: V014n.**
+1. **Stale first.** When no register is free, a stale still-learning register is evicted BEFORE any committed memory is
+   released. Release is the last resort before refusal.
+2. **Reconsolidation.** A T-answered presentation familiar to a consolidated memory that fails K_RECON = 2 times
+   revokes that memory. The stimulus then competes for a register again: prediction error re-engages the fast system.
+   T-path answers exclude actions that already failed (V014w's elimination).
+
+V014nk = V014n + keys. Running: d108, similar14 + bandit + capacity on 101–104.
+

@@ -1,0 +1,115 @@
+{
+ "spec": "learners_v014_dev:V014y",
+ "seed": 104,
+ "suite": {
+  "rho": 0.8,
+  "A_pre": 0.23472222222222222,
+  "A_after_A": 0.9833333333333334,
+  "A_after_S": 0.19444444444444445,
+  "A_cue_worst_drop": 0.9916666666666667,
+  "S_after_S": 0.9555555555555555
+ },
+ "A_full": 0.19444444444444448,
+ "A_slow_only": 0.4208333333333333,
+ "A_registers_only": 0.10138888888888889,
+ "A_full_per_cue": {
+  "0": 0.2,
+  "1": 0.008333333333333333,
+  "2": 0.6166666666666667,
+  "3": 0.25833333333333336,
+  "4": 0.075,
+  "5": 0.008333333333333333
+ },
+ "A_slow_per_cue": {
+  "0": 0.5416666666666666,
+  "1": 0.4916666666666666,
+  "2": 0.6333333333333333,
+  "3": 0.275,
+  "4": 0.5416666666666667,
+  "5": 0.041666666666666664
+ },
+ "A_regs_per_cue": {
+  "0": 0.09999999999999999,
+  "1": 0.008333333333333333,
+  "2": 0.19166666666666665,
+  "3": 0.26666666666666666,
+  "4": 0.03333333333333333,
+  "5": 0.008333333333333333
+ },
+ "committed": [
+  {
+   "reg": 2,
+   "nearest_cue": "S32",
+   "action": 0,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 6,
+   "nearest_cue": "S30",
+   "action": 3,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 7,
+   "nearest_cue": "S34",
+   "action": 1,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 9,
+   "nearest_cue": "S34",
+   "action": 1,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 11,
+   "nearest_cue": "S35",
+   "action": 3,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 13,
+   "nearest_cue": "S33",
+   "action": 3,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 14,
+   "nearest_cue": "S31",
+   "action": 0,
+   "authority": true,
+   "splits": 0
+  }
+ ],
+ "truth": {
+  "A0": 2,
+  "A1": 2,
+  "A2": 1,
+  "A3": 2,
+  "A4": 3,
+  "A5": 0,
+  "S30": 3,
+  "S31": 0,
+  "S32": 0,
+  "S33": 3,
+  "S34": 1,
+  "S35": 3
+ },
+ "counters": {
+  "released": 7,
+  "refused_evict": 0,
+  "recycled": 4,
+  "consol_hits": 66,
+  "splits_made": 2,
+  "split_routes": 11,
+  "superseded": 1,
+  "misroute_defers": 6
+ },
+ "n_consolidated": 7
+}

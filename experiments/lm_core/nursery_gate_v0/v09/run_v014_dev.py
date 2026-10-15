@@ -49,7 +49,16 @@ def run_job(job):
     spec, suite, seed, per_cue, outdir = job
     t0 = time.time()
     if suite in ARM_SUITES:
+        G13._BUILT.clear()
         res = ARM_SUITES[suite](arm_for(spec), seed, per_cue)
+        if G13._BUILT:                                    # decision trace of the (last) learner the suite built
+            lr = G13._BUILT[-1]
+            res["learner_counters"] = {k: int(getattr(lr, k, 0) or 0) for k in (
+                "cusum_reopens", "superseded", "misroute_defers", "splits_made", "split_routes", "persistence_revisions",
+                "protected_failures", "released", "refused_evict", "recycled", "encode_resettles", "slow_elims")}
+            res["sep_checks"] = [list(x) for x in getattr(lr, "sep_checks", [])][-80:]
+            res["id_checks"] = [list(x) for x in getattr(lr, "id_checks", [])][-80:]
+            res["authority"] = sorted(int(v) for v in getattr(lr, "authority", set()))
     else:
         fn = S14.SUITES.get(suite) or V13_SUITES[suite]
         res = fn(make_build(spec), seed, per_cue)
