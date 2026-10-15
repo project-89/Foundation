@@ -16,6 +16,8 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
 * `perm_pvalue_valid`: for an exchangeable law `mu` on `(m + 1)`-vectors (invariant under every relabeling),
   `mu {fewer than k replicates >= observed} <= k / (m + 1)`.
 * `perm_pvalue_le_alpha`: `mu {p <= alpha} <= alpha` for every `alpha >= 0`.
+* `alpha_spending_le`: a finite run of looks valid at levels `alpha_i` rejects somewhere with probability <= `sum alpha_i`;
+  `organism_split_schedule_le`: the organism's schedule (3 x 0.002 + 0.044) spends exactly 0.05.
 
 SCOPE (do not round up):
 - Exchangeability of the statistic vector is the HYPOTHESIS (it holds under the null when the replicates are computed from
@@ -182,6 +184,31 @@ theorem perm_pvalue_le_alpha {m : ℕ} (μ : Measure (Fin (m + 1) → ℝ)) [IsP
   rw [this]
   exact ENNReal.ofReal_le_ofReal hkle
 
+/-- **ALPHA SPENDING (the organism's split/revise decision sequence, v0.14 D102).** A run of looks `i ∈ s`, each a valid
+test of the same null (`μ (E i) ≤ α_i`, e.g. `perm_pvalue_le_alpha` at level `α_i`), rejects SOMEWHERE with probability at
+most `Σ α_i`. Looking at every failure at level 0.05 has no such bound: on W1 presentations it split 9.6-16.9 % of genuine
+rule changes (D102), which then ran out of the Gate's 10-episode revision budget. -/
+theorem alpha_spending_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {ι : Type*} (s : Finset ι)
+    (E : ι → Set Ω) (α : ι → ℝ) (hα : ∀ i ∈ s, 0 ≤ α i) (hE : ∀ i ∈ s, μ (E i) ≤ ENNReal.ofReal (α i)) :
+    μ (⋃ i ∈ s, E i) ≤ ENNReal.ofReal (∑ i ∈ s, α i) := by
+  calc μ (⋃ i ∈ s, E i) ≤ ∑ i ∈ s, μ (E i) := measure_biUnion_finset_le s E
+    _ ≤ ∑ i ∈ s, ENNReal.ofReal (α i) := Finset.sum_le_sum hE
+    _ = ENNReal.ofReal (∑ i ∈ s, α i) := (ENNReal.ofReal_sum_of_nonneg hα).symm
+
+/-- **THE ORGANISM'S SCHEDULE.** Three early looks (failures k = 3, 4, 5) at level 0.002 and one look at k = 6 at level
+0.044 (`learners_v014_dev.V014h`): the probability that a genuine rule change is split falsely in an evidence run is at
+most 0.05. -/
+theorem organism_split_schedule_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (E : Fin 4 → Set Ω)
+    (hE : ∀ i, μ (E i) ≤ ENNReal.ofReal (if i = 3 then 0.044 else 0.002)) :
+    μ (⋃ i, E i) ≤ ENNReal.ofReal 0.05 := by
+  have h := alpha_spending_le μ Finset.univ E (fun i => if i = 3 then (0.044 : ℝ) else 0.002)
+    (fun i _ => by split_ifs <;> norm_num) (fun i _ => hE i)
+  have hU : (⋃ i ∈ (Finset.univ : Finset (Fin 4)), E i) = ⋃ i, E i := by simp
+  have hS : (∑ i : Fin 4, (if i = 3 then (0.044 : ℝ) else 0.002)) = 0.05 := by
+    simp [Fin.sum_univ_four]; norm_num
+  rw [hU, hS] at h
+  exact h
+
 /-! ## Registered nodes -/
 
 open Foundation.Meta in
@@ -203,5 +230,18 @@ def node_card_nAbove_lt_le : NodeMeta :=
   { decl := ``card_nAbove_lt_le, rung := 0, kind := .proven, root := .mathematics,
     title := "At most k coordinates of a real vector have fewer than k other coordinates at least as large (conservative rank count)",
     paper := "PermutationTest.lean" }
+
+open Foundation.Meta in
+def node_alpha_spending_le : NodeMeta :=
+  { decl := ``alpha_spending_le, rung := 0, kind := .proven, root := .mathematics,
+    title := "ALPHA SPENDING: a finite run of looks, each valid at level alpha_i, rejects somewhere with probability <= sum alpha_i (union bound); the organism's split decisions share one 0.05 budget",
+    paper := "PermutationTest.lean; v14/DESIGN.md D102; learners_v014_dev.V014h" }
+
+open Foundation.Meta in
+def node_organism_split_schedule_le : NodeMeta :=
+  { decl := ``organism_split_schedule_le, rung := 0, kind := .proven, root := .mathematics,
+    imports := ["SCOPE: each look's validity (mu E_i <= alpha_i) is a premise, supplied per look by perm_pvalue_le_alpha under exchangeability"],
+    title := "THE ORGANISM'S SPLIT SCHEDULE: three looks at 0.002 (failures 3-5) and one at 0.044 (failure 6) split a genuine rule change falsely with probability <= 0.05",
+    paper := "PermutationTest.lean; v14/DESIGN.md D102 (genuine revision by episode 8: 0.896 -> 0.974 on W1 presentations)" }
 
 end Foundation.Rung0.PermutationTest

@@ -16,20 +16,22 @@ axiom basis is {propext, Classical.choice, Quot.sound}.
 | `SpineSU2` | **Second primitive.** SU(2) oscillators (`SU2Oscillator` over `Matrix.specialUnitaryGroup (Fin 2) ℂ`, with amplitude), plus the energy, flow, canon flow, drive and capacity. | `su2Energy_embedState`: on the embedded U(1) sector the SU(2) energy is 2 × spine A_H (2 = tr I₂). `su2Flow_embedState`: the SU(2) flow there is spine A_φ times the circle tangent. `embedOsc_injective`: the abelian sector is a faithful copy. |
 | `SpineGauge` | **Bond twists.** Twists enter as a gauge connection: `Twist`, `twistedEnergy`, `twistedPhaseDrift`, `canonTwistedFlow`, `holonomy`. | `twistedEnergy_zero`, `twistedPhaseDrift_zero`, `canonTwistedFlow_zero`: a zero twist gives back the spine. `twistedEnergy_pureGauge`: pure-gauge twists are spine A_H of a rotated state. `gauge_invariance`: energy, flow and holonomy are invariant under gauge transformation. |
 
-`PermutationTest.lean` (flagged `mathematics`) also landed. `perm_pvalue_le_alpha` proves P(p ≤ α) ≤ α under
-exchangeability. It underwrites the v0.14 two-class identity test.
+`PermutationTest.lean` (flagged `mathematics`) also landed.
+- `perm_pvalue_le_alpha` proves P(p ≤ α) ≤ α under exchangeability. It underwrites the v0.14 two-class identity test.
+- `alpha_spending_le` and `organism_split_schedule_le` were added later the same day. They bound the organism's
+  split decisions over a whole evidence run: 3 × 0.002 + 0.044 = 0.05 (v14 DESIGN D102).
 
-## Counts (all 786 nodes; `lake exe gen_views` OK on 2026-10-15)
+## Counts (`lake exe gen_views` OK on 2026-10-15)
 
-| flag | 10-14 (637 nodes) | 10-15 (786 nodes) |
+| flag | 10-14 (637 nodes) | 10-15 (788 nodes) |
 |---|---:|---:|
 | `spine` | 16 | 140 |
 | `rooted` | 96 | 155 |
-| `mathematics` | 207 | 249 |
+| `mathematics` | 207 | 251 |
 | `unrooted` | 217 | 141 |
 | `controller` | 62 | 62 |
 | `scaffold` | 39 | 39 |
-| **spine + rooted** | **112 (17.6 %)** | **295 (37.5 %)** |
+| **spine + rooted** | **112 (17.6 %)** | **295 (37.4 %)** |
 
 - 149 new nodes come from the five new modules.
 - 89 existing nodes were reflagged across 34 files:
