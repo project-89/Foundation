@@ -435,3 +435,279 @@ class V014e(V014d):
         if sr and w >= 0 and int(w) in set(sr.values()):
             self.authority = getattr(self, "authority", set()) | {int(w)}
         return w, fam
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# D92: the registered lineage (V012c onward) PEEKS the address at the start of every episode with an explicit
+# `TwoSystemV092.address(self, ...)` call (bookkeeping of w_pre). That call runs TwoSystemV09.address in full, including
+# its least-recently-used RECYCLE side effect, so a learner-level `address` override never sees a novel presentation
+# with every register carved: V014r/V014s's release and eviction guard were inert (D88: recycled 805, released 0,
+# refused 0). (TwoSystemV09 is NOT in the candidate chain; the recycle lives in learners_2s.TwoSystemEP.address, which
+# TwoSystemV08.address calls.) A transparent wrapper on TwoSystemEP.address consults an instance EVICTION GATE when one
+# is set (only V014u sets it); every other class is unchanged. The gate runs identically in the peek and the real call.
+# ------------------------------------------------------------------------------------------------------------------
+import learners_2s as _L2S_  # noqa: E402   (TwoSystemEP: the recycle lives in its address; V08.address calls it)
+
+if not getattr(_L2S_.TwoSystemEP.address, "_evict_gated", False):
+    _orig_ep_address = _L2S_.TwoSystemEP.address
+
+    def _ep_address_gated(self, org, cue, mask, regs):
+        if getattr(self, "_evict_gate_on", False):
+            r = type(self)._evict_gate(self, org, cue, mask, regs)
+            if r is not None:
+                return r
+        return _orig_ep_address(self, org, cue, mask, regs)
+    _ep_address_gated._evict_gated = True
+    _L2S_.TwoSystemEP.address = _ep_address_gated
+
+
+class V014u(V014t):
+    """V014t (LS consolidation + committed replay + release) with a WORKING eviction gate (D92): when a presentation is
+    NOVEL (no carved, alive register matches at theta_new) and no register is free, then
+      (1) familiar to a consolidated memory -> no register (T answers it);
+      (2) else release the least-recently-used committed register whose exemplars T answers (>= CONSOL_OK of PROT_KEEP)
+          -> the freed register serves the new cue;
+      (3) else evict an uncommitted register only if it is STALE (idle >= 2 x the median observed recurrence); otherwise
+          no register (CyclicLRUThrash: refusing eviction is optimal for a cyclic working set larger than the bank)."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        self._evict_gate_on = True
+        return super().episode(org, cue_idx, cue, mask, world, reward_fn)
+
+    def address(self, org, cue, mask, regs):
+        return V13.V013d.address(self, org, cue, mask, regs)          # the gate lives in TwoSystemEP.address
+
+    def _evict_gate(self, org, cue, mask, regs):
+        if self.committed is None or getattr(self, "_codes", None) is None:
+            return None
+        alive = getattr(self, "alive", None)
+        al = np.ones(len(self.carved), bool) if alive is None else alive
+        if (~self.carved & al).any():
+            return None
+        carved = np.flatnonzero(self.carved & al)
+        ms = [self.key_match(org, cue, mask, regs[w]) for w in carved]
+        m = max(ms, default=0.0)
+        if m >= self.theta_new:
+            self._note_recurrence(int(carved[int(np.argmax(ms))]))
+            return None
+        self._last_match, self._matches = float(m), {}
+        if self._consol_match(cue, mask) >= self.theta_new:
+            self.consol_hits = getattr(self, "consol_hits", 0) + 1
+            return -1, False
+        v = self._try_release(org, regs)
+        if v is not None:
+            return v, False
+        unc = np.flatnonzero(~self.committed & al)
+        stale = unc[(self.clock - self.last_use[unc]) >= self._stale_k()] if unc.size else unc
+        if not stale.size:
+            self.refused_evict = getattr(self, "refused_evict", 0) + 1
+            return -1, False
+        return None
+
+
+class V014v(V014u):
+    """V014u + a better-conditioned LS consolidation (D93). D90 (V014t, seed 101): the LS T was accepted at the first
+    sleep (protected accuracy 0.78 -> 1.00 on 128 items) and REJECTED at every later sleep (e.g. 0.78 -> 0.63 on 160-192
+    items): about 190 noisy masked presentations against 120 complex pair features over-fits. The LS fit now also uses
+    every committed register's OWN presentations (own_list: up to 32 unit-normalized rewarded presentations per register,
+    labelled with its remembered action), roughly tripling the sample, and the ridge scales with the sample
+    (lambda = LS_LAMBDA * n / 128)."""
+
+    def _ls_T(self, org, items, codes):
+        W = [np.where(m, np.exp(1j * c), 0.0) for (c, m, _a) in items]
+        W = [w / max(np.linalg.norm(w), 1e-12) for w in W]
+        acts = [a for (_c, _m, a) in items]
+        if self.consol_replay and self.committed is not None:
+            for w in np.flatnonzero(self.carved & self.committed):
+                w = int(w); t = getattr(self, "mem_action", {}).get(w)
+                if t is None:
+                    continue
+                for u in getattr(self, "own_list", {}).get(w, []):
+                    W.append(np.asarray(u)); acts.append(int(t))
+        W = np.stack(W)
+        X = W[:, _IU] * W[:, _JU]
+        Y = np.exp(1j * codes[np.array(acts)])
+        lam = self.LS_LAMBDA * max(1.0, len(acts) / 128.0)
+        T = np.linalg.solve(X.conj().T @ X + lam * np.eye(X.shape[1]), X.conj().T @ Y).T
+        T = T * (org.t_cap / max(np.abs(T).max(), 1e-12))
+        self.ls_n = getattr(self, "ls_n", []) + [len(acts)]
+        return _project_T(T, org.t_cap, org.t_scope)
+
+
+class V014f(V014e):
+    """V014e + ADAPTIVE SPLITS (D94). D91 (V014e, seed 102): A after S 0.163 (V014b 0.393). After a split the S presentations
+    kept routing to A's register: the split centroid was frozen at the k = 3 presentations that made it, so it could
+    not out-match A's 32-presentation centroid for near-copies; the next conflict then looked like PERSISTENCE and the
+    rule revised A. Two fixes:
+    (1) every presentation routed to a split register UPDATES that split's centroid (a running sum), so the split
+        memory's key sharpens as fast as A's did;
+    (2) a later conflict on a split memory first asks WHICH stimulus the failures resemble: if their mean match to a
+        split centroid is at least their mean match to the memory's own centroid, they are more presentations of the
+        split stimulus (protect; add them to that split); otherwise the two-class test decides between a NEW split
+        (p <= alpha) and a genuine rule change (revision)."""
+
+    def _split_add(self, w, j, vecs):
+        self.split_sum = getattr(self, "split_sum", {})
+        key = (int(w), int(j))
+        tot = self.split_sum.get(key)
+        if tot is None:
+            tot = np.asarray(self.splits[int(w)][j]).copy() * 0.0
+        tot = tot + np.sum(vecs, axis=0)
+        self.split_sum[key] = tot
+        self.splits[int(w)][j] = tot / max(np.linalg.norm(tot), 1e-12)
+
+    def _confirm_change(self, w):
+        own = getattr(self, "own_list", {}).get(w, [])
+        sp = getattr(self, "splits", {}).get(int(w))
+        if len(own) < 3 or not sp:
+            n0 = len(sp) if sp else 0
+            out = super()._confirm_change(w)
+            sp2 = getattr(self, "splits", {}).get(int(w))
+            if sp2 and len(sp2) > n0:                                    # a new split: seed its running sum
+                self._split_add(w, len(sp2) - 1, self._fails_cache)
+            return out
+        fails = self._fails(w)
+        c = np.sum(own, axis=0); c = c / max(np.linalg.norm(c), 1e-12)
+        m_own = float(np.mean([abs(np.vdot(c, u)) for u in fails]))
+        ms = [float(np.mean([abs(np.vdot(s_, u)) for u in fails])) for s_ in sp]
+        j = int(np.argmax(ms))
+        self.sep_checks = getattr(self, "sep_checks", []) + [(int(w), len(fails), len(own), round(m_own, 3), round(ms[j], 3), "resemble")]
+        if ms[j] >= m_own:                                              # more of the split stimulus: protect, sharpen
+            self._split_add(w, j, fails)
+            self.cus[w] = 0.0
+            getattr(self, "run_list", {}).pop(w, None)
+            self.split_absorbs = getattr(self, "split_absorbs", 0) + 1
+            return False
+        n0 = len(sp)
+        out = super()._confirm_change(w)
+        sp2 = getattr(self, "splits", {}).get(int(w))
+        if sp2 and len(sp2) > n0:
+            self._split_add(w, len(sp2) - 1, fails)
+        return out
+
+    def _fails(self, w):
+        f = super()._fails(w)
+        self._fails_cache = f
+        return f
+
+    def address(self, org, cue, mask, regs):
+        n0 = getattr(self, "split_routes", 0)
+        w, fam = super().address(org, cue, mask, regs)
+        if getattr(self, "split_routes", 0) > n0:                        # this presentation was routed to a split register
+            sr = getattr(self, "split_reg", {})
+            u = _V.L91.unit_obs(cue[0], mask[0])
+            for (w0, j), tgt in sr.items():
+                if tgt == w:
+                    self._split_add(w0, j, [u])
+                    break
+        return w, fam
+
+
+class V014g(V014c):
+    """V014c (two-class split + revision only at k >= 6) + CONTESTED-REGION AUTHORITY (D95). D89 (V014c, seed 101): zero
+    supersedes, six splits, yet A after S 0.588: with revisions fixed, the remaining loss is the READ path (familiar
+    cues are answered by the dense organ T, which mixes near-copies). Inside a contested region (a memory with a split,
+    and every register a split routes to) the separated registers answer their own cues (V014e's authority rule)."""
+
+    def _confirm_change(self, w):
+        n0 = getattr(self, "splits_made", 0)
+        out = super()._confirm_change(w)
+        if getattr(self, "splits_made", 0) > n0:
+            self.authority = getattr(self, "authority", set()) | {int(w)}
+        return out
+
+    def address(self, org, cue, mask, regs):
+        w, fam = super().address(org, cue, mask, regs)
+        sr = getattr(self, "split_reg", {})
+        if sr and w >= 0 and int(w) in set(sr.values()):
+            self.authority = getattr(self, "authority", set()) | {int(w)}
+        return w, fam
+
+
+class V014w(V014v):
+    """V014v + SLOW-PATH ELIMINATION (D97). D93 (V014v, dev 101/103/104): with the working eviction gate, presentations
+    refused a register are answered by the body with every register quenched (the slow store T alone), and a rewarded
+    answer is the ONLY way such a cue enters the archive, hence the LS consolidation. When T is confidently WRONG for an
+    unregistered cue, the same wrong action is produced every time: the cue is never rewarded, never archived, never
+    learned (5-6 cues per seed at accuracy < 0.15, refused 1266-2018 presentations, 1-2 registers committed at the end).
+    Fix: the slow path keeps NEGATIVE prototypes (failure centroids with the actions that failed there; FIFO NEG_KEEP);
+    an unregistered presentation matching one (|<c,u>| >= theta_new, V014r's consolidated-match scale) is answered by the
+    body's own mouth scores with those actions excluded (the elimination the register path already uses while revising).
+    Under a deterministic rule this finds the rewarded action within |A| - 1 failures; the rewarded presentation is
+    archived (as before) and LS consolidation learns it at the next sleep. The excluded set resets when every action has
+    failed (a rule change). CONTROLLER bookkeeping (digital exploration policy), labelled as such: the answer itself is
+    always the body's readout, and evaluation (respond) is unchanged.
+    Also: the noreg decision is made ONCE per episode (the lineage's three address peeks are skipped for refused
+    presentations, so refused_evict counts each refusal once; V014u/V014v counted each refusal up to 4 times)."""
+    NEG_KEEP = 64
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        self._evict_gate_on = True
+        self._codes = world.action_codes
+        if not self.frozen and self.committed is not None and self.last_use is not None:
+            r0 = self._evict_gate(org, cue, mask, self._regs(org))
+            if r0 is not None and r0[0] < 0:
+                return self._noreg_episode(org, cue_idx, cue, mask, world, reward_fn)
+        return super().episode(org, cue_idx, cue, mask, world, reward_fn)
+
+    def _neg_find(self, u):
+        best, bi = -1.0, None
+        for i, (c, _f) in enumerate(getattr(self, "neg", [])):
+            m = abs(np.vdot(c / max(np.linalg.norm(c), 1e-12), u))
+            if m > best:
+                best, bi = m, i
+        return bi if best >= self.theta_new else None
+
+    def _noreg_episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        self.clock += 1
+        self._last_w = -1
+        self._instrument(cue_idx, -1, False, cue, mask)
+        codes = world.action_codes; B = self.reps
+        cue_b, mask_b = np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0)
+        q = np.zeros(org.N); q[org.body.hidden] -= self.quench
+        free, _ = _langevin(_init_state(org.rng, B, org.N), org, org.rng, _V.STEPS, cue_b, mask_b, mu_extra=q)
+        u = _V.L91.unit_obs(cue[0], mask[0])
+        self.neg = getattr(self, "neg", [])
+        i = self._neg_find(u)
+        elim = self.neg[i][1] if i is not None else set()
+        if elim:
+            scores = _V.LV._mouth_scores(free, codes).mean(axis=0)
+            for f in elim:
+                scores[f] = -np.inf
+            a = int(np.argmax(scores))
+            self.slow_elims = getattr(self, "slow_elims", 0) + 1
+        else:
+            a = int(np.bincount(_decode(free[:, _L], codes), minlength=4).argmax())
+        r = bool(reward_fn(a))
+        if r:
+            self._archive(cue, mask, a, -1); self._proto_update(cue[0], mask[0], a)
+        elif i is None:
+            self.neg.append([u.copy(), {a}])
+            self.neg = self.neg[-self.NEG_KEEP:]
+        else:
+            c, f = self.neg[i]
+            f = {a} if len(f | {a}) >= len(codes) else (f | {a})
+            self.neg[i] = [c + u, f]
+        self.log.append((int(cue_idx), a, int(r), -1, int(self.committed.sum())))
+        return a, r
+
+
+class V014x(V014w, V014g):
+    """COMPOSITE (D98): V014w's complementary-learning loop (committed-register replay into T, LS consolidation with
+    acceptance, consolidate-then-release, working eviction gate, slow-path elimination) + V014g's pattern separation
+    (two-class split test, revision only at k >= K_REV = 6, contested-region authority). D89/D95: with revisions nearly
+    fixed (V014c: 0-1 supersedes per seed), A cues still drop through the READ path because T, trained mostly on S's
+    recent exemplars, answers A's near-copies with S's answers; committed-register replay and LS consolidation train T
+    on A's and S's exemplars INTERLEAVED (the CLS remedy), and authority covers what T still mixes.
+    Composition: address = V014g's split routing over the gated base address (the gate lives in TwoSystemEP.address);
+    a released register also drops its splits and split routes (they described the released memory)."""
+
+    def address(self, org, cue, mask, regs):
+        return V014g.address(self, org, cue, mask, regs)
+
+    def _release(self, org, regs, v, ex, t):
+        super()._release(org, regs, v, ex, t)
+        getattr(self, "splits", {}).pop(int(v), None)
+        sr = getattr(self, "split_reg", {})
+        for key in [k for k, tgt in sr.items() if k[0] == int(v) or tgt == int(v)]:
+            sr.pop(key, None)
