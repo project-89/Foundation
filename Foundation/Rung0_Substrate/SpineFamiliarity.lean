@@ -79,7 +79,7 @@ theorem re_phasor_eq_cos (α θ : ℝ) :
 
 /-- The STAR coupling on sites `Fin (m+1)`: the register (site 0) is bonded to leaf `b+1` with weight `w_b/2` in each
 direction; no other bonds. -/
-def starCoupling {m : ℕ} (w : Fin m → NNReal) : Coupling (Fin (m + 1)) := fun i j =>
+noncomputable def starCoupling {m : ℕ} (w : Fin m → NNReal) : Coupling (Fin (m + 1)) := fun i j =>
   Fin.cases (Fin.cases 0 (fun b => w b / 2) j) (fun a => Fin.cases (w a / 2) (fun _ => 0) j) i
 
 /-- The star state: the register at phase θ, the leaves at the presented phases, unit amplitudes. -/
