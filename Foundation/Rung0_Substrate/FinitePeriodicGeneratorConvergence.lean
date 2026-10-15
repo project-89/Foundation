@@ -593,6 +593,7 @@ def node_finitePeriodicGeneratorConvergence : NodeMeta :=
   { decl := ``multivariateThermalGridGenerator_dyadic_tendsto_at_configuration
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "FINITE MULTIVARIATE PERIODIC GENERATOR LIMIT: at every fixed full configuration, the summed thermal coordinate-jump generator converges along dyadic meshes to the finite overdamped Langevin generator"
     paper := "Finite-dimensional pointwise closure of seam-safe periodic grid generator consistency" }
 

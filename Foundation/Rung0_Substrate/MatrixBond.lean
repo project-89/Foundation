@@ -47,7 +47,7 @@ theorem matrixBond_reciprocal {d : ℕ} {ι : Type*}
 /-! ### Node record — Rung 0. -/
 
 def node_matrixBond_reciprocal : NodeMeta :=
-  { decl := ``matrixBond_reciprocal, rung := 0, kind := .proven,
+  { decl := ``matrixBond_reciprocal, rung := 0, kind := .proven, root := .mathematics,
     title := "SU(2) FIXED-CONNECTION RECIPROCITY: Rⱼᵢ=Rᵢⱼᴴ ⇒ Re Tr(UᵢᴴRᵢⱼUⱼ)=Re Tr(UⱼᴴRⱼᵢUᵢ) — a fixed reciprocal non-abelian connection gives an EP-legal (reciprocal) bond energy (energy-symmetry level; NOT the gradient-flow claim)",
     paper := "LMH_PLAQUETTE_MULTIPLIER_2026-07-20.md §5" }
 

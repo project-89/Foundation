@@ -299,12 +299,12 @@ theorem foldError_le_additive
 /-! ### Formal registry nodes -/
 
 def node_massWeightedAggregateComponent_approx_locked : NodeMeta :=
-  { decl := ``massWeightedAggregateComponent_approx_locked, rung := 0, kind := .proven,
+  { decl := ``massWeightedAggregateComponent_approx_locked, rung := 0, kind := .proven, root := .unrooted,
     title := "NPD-Fold approximate directed aggregation: error is bounded explicitly by inverse cluster mass times the source-mass-weighted directed row-L1 sum of both endpoint locking radii",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer C" }
 
 def node_foldError_le_additive : NodeMeta :=
-  { decl := ``foldError_le_additive, rung := 0, kind := .proven,
+  { decl := ``foldError_le_additive, rung := 0, kind := .proven, root := .mathematics,
     title := "Multilevel Fold error obeys the Lipschitz-amplified recurrence and reduces to a simple sum only when every later fold is nonexpansive",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer E" }
 

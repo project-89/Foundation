@@ -210,6 +210,7 @@ def node_compensatedRichnessReceipt_capital_nondec : NodeMeta :=
   { decl := ``CompensatedRichnessReceipt.capital_nondec
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "COMPENSATED QUALIFIED RICHNESS: supplied coordinatewise richness evidence plus exact cross-sector compensation makes C = I rho nondecreasing; no dynamics or NPD-to-learning bridge"
     paper := "PersistenceQualifiedRichness.lean; UniversalCoherenceProduction.lean" }
 

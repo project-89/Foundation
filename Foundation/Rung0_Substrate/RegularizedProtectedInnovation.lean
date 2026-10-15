@@ -147,17 +147,17 @@ end RegularizedProtectedInnovation
 /-! ### Candidate theorem-graph nodes — scratch only. -/
 
 def node_regularizedProtectedInnovationUpdate_preserves_readout : NodeMeta :=
-  { decl := ``regularizedProtectedInnovationUpdate_preserves_readout, rung := 0, kind := .proven,
+  { decl := ``regularizedProtectedInnovationUpdate_preserves_readout, rung := 0, kind := .proven, root := .scaffold,
     title := "REGULARIZED PROTECTION LAW: ridge-bounded protected-innovation writes exactly preserve every supplied protected-cue readout; SCOPE: deterministic linear algebra, not empirical retention",
     paper := "bounded successor to SequentialAddressedLearning protected correction" }
 
 def node_abs_regularizedProtectedInnovationGain_le : NodeMeta :=
-  { decl := ``abs_regularizedProtectedInnovationGain_le, rung := 0, kind := .proven,
+  { decl := ``abs_regularizedProtectedInnovationGain_le, rung := 0, kind := .proven, root := .scaffold,
     title := "REGULARIZED GAIN BOUND: positive ridge lambda bounds protected-innovation gain magnitude by current target error divided by lambda, removing the inverse-innovation-energy blow-up",
     paper := "explicit stability/plasticity tradeoff for protected innovation" }
 
 def node_addressedTargetError_after_regularizedProtectedInnovation : NodeMeta :=
-  { decl := ``addressedTargetError_after_regularizedProtectedInnovation, rung := 0, kind := .proven,
+  { decl := ``addressedTargetError_after_regularizedProtectedInnovation, rung := 0, kind := .proven, root := .scaffold,
     title := "REGULARIZED RESIDUAL LAW: new-cue target error is multiplied exactly by lambda/(innovation-energy+lambda); exact one-step correction is deliberately sacrificed",
     paper := "quantified bounded protected-learning frontier" }
 

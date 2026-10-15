@@ -38,6 +38,10 @@ inductive Root where
   | rooted       -- proved about an object a rooting lemma identifies with a spine object (derived from the spine)
   | controller   -- a digital-controller mechanism (gate, bookkeeping, statistical test): no substrate content
   | mathematics  -- general mathematics the program uses (probability, algebra): no substrate content
+  | scaffold     -- a learning/memory mechanism stated over a digital representation (linear bank, register table)
+                 --   that the substrate vision intends to replace with oscillator dynamics: rooting OWED
+  | unrooted     -- substrate or higher-rung physics stated over its own representation, with no rooting lemma
+                 --   to the spine yet: rooting OWED (the worklist)
   | unflagged    -- not yet classified (the default for nodes registered before the rooting program)
   deriving Repr, DecidableEq, Inhabited
 

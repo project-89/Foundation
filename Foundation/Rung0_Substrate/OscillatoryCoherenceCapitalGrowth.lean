@@ -723,6 +723,7 @@ def node_oscillatorCapital_directed_rate : NodeMeta :=
   { decl := ``oscillatorCapital_gainControlled_hasDerivAt
     rung := 0
     kind := .proven
+    root := .rooted
     title := "OSCILLATOR-DERIVED CAPITAL RATE: for energy-reserve alignment and fixed structural richness, gain-controlled directed phase flow gives C' = richness * (half gradient dissipation - gain times residual power) exactly"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 
@@ -730,6 +731,7 @@ def node_oscillatorCapital_system_monotone : NodeMeta :=
   { decl := ``OscillatoryCapitalProductionRealization.declaredCapitalMonotone
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "SYSTEM CAPITAL ASCENT FROM OSCILLATORS: a channel-binding realization plus the explicit directed residual-power budget derives monotonicity of the system's declared coherence capital"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 
@@ -737,6 +739,7 @@ def node_fullRealization_capital_monotone : NodeMeta :=
   { decl := ``OscillatoryFullMathematicalRealization.CapitalProductionDynamics.declaredCapitalMonotone
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "JOINED REALIZATION CAPITAL LAW: an explicit dynamics receipt instantiates the six-layer OscillatoryFullMathematicalRealization as an oscillator capital-production realization and derives monotonic declared capital"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 

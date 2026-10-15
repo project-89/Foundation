@@ -210,12 +210,12 @@ theorem matrixBond_scalar_eq_cos (θi θj Δ : ℝ) :
 /-! ### Node records — Rung 0 (gauge rooting). -/
 
 def node_bondH_twist_periodic : NodeMeta :=
-  { decl := ``bondH_twist_periodic, rung := 0, kind := .proven,
+  { decl := ``bondH_twist_periodic, rung := 0, kind := .proven, root := .unrooted,
     title := "CHARACTER-LATTICE ROOTING: the substrate coherence energy bondH is 2π-periodic in the twist — the settle reads a bond only through its U(1) phasor, never the ℝ-lift (the oscillator-level reason the substrate is a U(1) GROUP calculator, not a RING calculator)",
     paper := "LMH_BOND_ALGEBRA_2026-07-20.md §2.1–2.2; docs/ROOT_GAUGE_2026-07-21.md" }
 
 def node_no_substrate_bond_phasor_product : NodeMeta :=
-  { decl := ``no_substrate_bond_phasor_product, rung := 0, kind := .proven,
+  { decl := ``no_substrate_bond_phasor_product, rung := 0, kind := .proven, root := .unrooted,
     title := "CHARACTER-LATTICE ROOTING: no map multiplies two SUBSTRATE bond phases (bondArg is onto ℝ ⇒ no_variable_angle_product bites the substrate's own holonomy) — the substrate composes bond holonomies by SUM, never PRODUCT",
     paper := "roots CharacterLattice.no_variable_angle_product onto bondArg; docs/ROOT_GAUGE_2026-07-21.md" }
 
@@ -244,7 +244,7 @@ def node_kuramoto_negativeGradient_to_exactTwist : NodeMeta :=
     paper := "LMFORMAL-0014; reverse constant-translation derivative" }
 
 def node_matrixBond_scalar_eq_cos : NodeMeta :=
-  { decl := ``matrixBond_scalar_eq_cos, rung := 0, kind := .proven,
+  { decl := ``matrixBond_scalar_eq_cos, rung := 0, kind := .proven, root := .unrooted,
     title := "MATRIX-BOND ROOTING (abelian sector): the 1×1 matrix-Lohe bond energy Re Tr(UᴴRU) IS the twisted Kuramoto bond cos(bondArg) — matrixBond_reciprocal in the abelian sector is the frozen scalar reciprocity; the non-abelian extension awaits the SU(2)-bond energy primitive",
     paper := "roots MatrixBond.matrixBond_reciprocal (abelian sector) onto bondArg; docs/ROOT_GAUGE_2026-07-21.md" }
 

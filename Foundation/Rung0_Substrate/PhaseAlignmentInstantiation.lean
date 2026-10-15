@@ -234,18 +234,18 @@ theorem deployedPasTwoBand_globalDenominator_collapse_counterexample :
     pasRankOneCoupling, kuramotoEnergy, Complex.exp_zero]
 
 def node_pasPerBand_mean_sq_eq_mean_normalizedEnergy : NodeMeta :=
-  { decl := ``pasPerBand_mean_sq_eq_mean_normalizedEnergy, rung := 0, kind := .proven,
+  { decl := ``pasPerBand_mean_sq_eq_mean_normalizedEnergy, rung := 0, kind := .proven, root := .controller,
     title := "PAS multi-band mean-square bridge: the unweighted mean of per-band score squares equals the unweighted mean of their separately normalized rank-one Kuramoto energies (no pooled denominator or cross-band energy)",
     paper := "WAYFARING canon_metrics.py compute_I_phase @ a6cdaa1, blob 5a5297e4; LMFORMAL-0009" }
 
 def node_pasMultiBand_sq_le_mean_normalizedEnergy : NodeMeta :=
-  { decl := ``pasMultiBand_sq_le_mean_normalizedEnergy, rung := 0, kind := .proven,
+  { decl := ``pasMultiBand_sq_le_mean_normalizedEnergy, rung := 0, kind := .proven, root := .controller,
     title := "PAS multi-band Cauchy--Schwarz bridge: the square of the source-faithful unweighted mean is bounded by the mean per-band normalized energy (inequality, not an RMS identity)",
     paper := "WAYFARING canon_metrics.py compute_I_phase @ a6cdaa1, blob 5a5297e4; LMFORMAL-0009" }
 
 def node_deployedPasTwoBand_globalDenominator_collapse_counterexample : NodeMeta :=
   { decl := ``deployedPasTwoBand_globalDenominator_collapse_counterexample,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .controller,
     title := "PAS two-band exact deployed-epsilon witness: the source's row-wise normalization cannot be replaced by the stated pooled-energy/pooled-denominator shortcut (no universal encoding impossibility claim)",
     paper := "WAYFARING canon_metrics.py compute_I_phase @ a6cdaa1, blob 5a5297e4; LMFORMAL-0009" }
 

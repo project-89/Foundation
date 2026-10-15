@@ -817,6 +817,7 @@ def node_uniformTorusGeneratorConsistency : NodeMeta :=
   { decl := ``dyadic_eventually_all_configurationGenerator_errors_lt
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "UNIFORM FINITE-TORUS GENERATOR CONSISTENCY: a global Taylor envelope gives one dyadic cutoff controlling the full thermal-generator error at every configuration"
     paper := "Configuration-uniform quantitative bridge from seam-safe thermal phase grids to the finite Langevin generator" }
 

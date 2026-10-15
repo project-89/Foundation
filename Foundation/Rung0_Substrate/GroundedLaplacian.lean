@@ -390,7 +390,7 @@ theorem kuramoto_coherent_critical_strict (K : Fin n → Fin n → ℝ)
 
 /-- The abstract grounded-Laplacian positive-definiteness theorem. -/
 def node_grounded_quadform_posDef : NodeMeta :=
-  { decl := ``grounded_quadform_posDef, rung := 0, kind := .proven,
+  { decl := ``grounded_quadform_posDef, rung := 0, kind := .proven, root := .mathematics,
     title := "Grounded weighted-Laplacian quadratic form is positive definite: nonneg weights + every vertex reaches a positively grounded vertex through positive-weight edges (ReflTransGen reachability) ⇒ form > 0 for x ≠ 0",
     paper := "foundation/docs/E1_DISCHARGE_2026-07-04.md §3; EP gap ledger Gap 3 (EP_GAP_LEDGER_2026-07-03.md)" }
 

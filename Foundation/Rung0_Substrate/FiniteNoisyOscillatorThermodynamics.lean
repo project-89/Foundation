@@ -235,6 +235,7 @@ def node_finiteNoisyOscillator_localDetailedBalance : NodeMeta :=
   { decl := ``SymmetricAttemptRates.log_boltzmannRates_ratio
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "FINITE NOISY-OSCILLATOR LOCAL DETAILED BALANCE: symmetric attempts biased by destination Boltzmann weight obey log(q_xy/q_yx) = -beta(E_y-E_x)"
     paper := "Finite-state thermal jump realization; continuum Langevin limit deferred" }
 
@@ -242,6 +243,7 @@ def node_finiteNoisyKuramoto_gibbsStationary : NodeMeta :=
   { decl := ``finiteNoisyKuramoto_gibbsDetailedBalance
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "FINITE NOISY KURAMOTO GIBBS LAW: the actual certified Kuramoto energy restricted to a finite phase alphabet generates detailed-balance jump dynamics with exact Gibbs equilibrium"
     paper := "Finite phase discretization of thermal Kuramoto dynamics" }
 
@@ -249,6 +251,7 @@ def node_passiveNoisyKuramoto_capitalRate : NodeMeta :=
   { decl := ``passive_noisyKuramoto_capitalRate_nonpositive
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "PASSIVE OSCILLATOR CAPITAL BOUNDARY: calibrated coherence-capital rate cannot be positive under unpowered detailed-balance relaxation because Gibbs negentropy dissipates as -entropy production"
     paper := "Oscillatory-system thermodynamics program; calibration remains explicit" }
 

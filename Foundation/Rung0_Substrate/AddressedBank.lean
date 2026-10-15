@@ -57,12 +57,12 @@ end FiniteAddressing
 /-! ### Node records — exact linear addressing, with scope fences. -/
 
 def node_cue_conditioned_linear_addressing : NodeMeta :=
-  { decl := ``cue_conditioned_linear_addressing, rung := 0, kind := .proven,
+  { decl := ``cue_conditioned_linear_addressing, rung := 0, kind := .proven, root := .scaffold,
     title := "CUE-CONDITIONED LINEAR ADDRESSING: an exact cue readout of a finite orthonormal superposition bank returns precisely that cue's scalar payload; SCOPE: assumes exact orthonormal cues and linear superposition — no learning, settle, noisy/partial-cue correction, or nonorthogonal retrieval claim",
     paper := "formal consequence of priorReadout in RetentionPlasticity.lean; finite orthonormal-coordinate identity (valid beyond finite dimension)" }
 
 def node_orthonormal_address_capacity_le_finrank : NodeMeta :=
-  { decl := ``orthonormal_address_capacity_le_finrank, rung := 0, kind := .proven,
+  { decl := ``orthonormal_address_capacity_le_finrank, rung := 0, kind := .proven, root := .mathematics,
     title := "ORTHOGONAL ADDRESS CAPACITY: a finite orthonormal cue family has cardinality at most finrank ℝ V; SCOPE: counts exact mutually non-interfering linear addresses only — not Shannon bit-capacity, nonlinear associative-memory capacity, or robustness under overlapping cues",
     paper := "finite-dimensional linear independence of orthonormal families; scope companion to cue_conditioned_linear_addressing" }
 

@@ -51,7 +51,7 @@ theorem gS1_strictAnti : StrictAntiOn (fun K => R0 K / K) (Set.Ioi (0:ℝ)) :=
 
 /-- LT-62 Thm 3.1 (abelian S¹ boundary max), unconditional via `scha_sharp`. -/
 def node_gS1_strictAnti : NodeMeta :=
-  { decl := ``gS1_strictAnti, rung := 0, kind := .proven,
+  { decl := ``gS1_strictAnti, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-62 Thm 3.1 ABELIAN BOUNDARY MAX (unconditional): g_{S¹}(K)=R₀(K)/K strictly DECREASING on (0,∞) — no interior max, boundary max at K→0⁺, no bistability (the S¹ side of the Weyl-denominator dichotomy). Made unconditional by discharging hsharp with scha_sharp (rides turan). The non-abelian SO(3) interior-max half (Bessel-DIFFERENCE ratios) is NOT covered — MED-HARD, open",
     paper := "papers/current/lattice_theory/weyl_denominator_bifurcation_origin.md Thm 3.1; docs/PHYSICS_QUEUE_DESIGN_2026-07-08.md §3; instantiates R0_div_id_strictAntiOn scha_sharp; LT-62" }
 

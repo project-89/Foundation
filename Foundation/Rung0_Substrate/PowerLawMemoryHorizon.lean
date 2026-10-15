@@ -110,6 +110,7 @@ def node_powerLaw_memoryHorizon_tendsto_atTop : NodeMeta :=
   { decl := ``powerLaw_memoryHorizon_tendsto_atTop
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "POWER-LAW PERSISTENCE HORIZON: a positive shifted power kernel with exponent at most one has a divergent integrated cutoff horizon; persistence only, not task memory or finite-substrate capacity"
     paper := "PowerLawMemoryHorizon.lean" }
 

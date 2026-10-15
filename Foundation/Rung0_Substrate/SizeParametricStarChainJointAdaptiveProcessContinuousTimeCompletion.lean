@@ -1234,6 +1234,7 @@ def node_sizeParametricStarChain_continuousTimeCompletion_capstone : NodeMeta :=
   { decl := ``sizeParametricStarChain_continuousTimeCompletion_capstone
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "DIRECT CONTINUOUS-TIME COMPLETION FOR EVERY FIXED STAR-CHAIN BUDGET: true pushed exit rates give conditional exponential holds, almost-sure nonexplosion and finite terminal recovery, with an explicit budget-independent exp-quadratic physical-time envelope"
     paper := "OSCILLATORY_SYSTEM_REALIZATION Phase45 continuous-time frontier" }
 

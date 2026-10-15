@@ -374,6 +374,7 @@ def node_oscillatorContinuumRestingPoint : NodeMeta :=
   { decl := ``restingPointBundle
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "OSCILLATOR CONTINUUM RESTING POINT: one nonempty positive-temperature finite-Fourier Kuramoto system definitionally binds actual sparse rates, canonical clocks, Gibbs initials, generator/Dynkin laws, a common Poisson finite-word PMF, exact clock-scaled QV, Gibbs/Haar equilibrium limits, and local bracket/drift bounds"
     paper := "Declaration-level composition only; equilibrium marginal convergence remains separate from future path-law convergence" }
 

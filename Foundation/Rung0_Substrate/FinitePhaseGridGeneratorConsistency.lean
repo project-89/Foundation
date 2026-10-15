@@ -563,6 +563,7 @@ def node_thermalGridEdge_localDetailedBalance : NodeMeta :=
   { decl := ``finiteGridKuramotoEdge_localDetailedBalance
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "DIFFUSION-SCALED KURAMOTO EDGE LAW: h^-2 symmetric-splitting rates on every finite cyclic phase grid obey exact local detailed balance"
     paper := "Finite phase-grid bridge toward overdamped noisy Kuramoto dynamics" }
 
@@ -570,6 +571,7 @@ def node_gridGenerator_exactDecomposition : NodeMeta :=
   { decl := ``localJumpGenerator_eq_centralDecomposition
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "GRID GENERATOR DECOMPOSITION: every two-neighbor jump generator is exactly discrete diffusion times the central second difference plus discrete drift times the central first difference"
     paper := "Finite-difference generator algebra; no limit assumed" }
 
@@ -577,6 +579,7 @@ def node_gridGenerator_quantitativeConsistency : NodeMeta :=
   { decl := ``finiteGridGenerator_error_bound
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "FINITE GRID-TO-LANGEVIN CONSISTENCY BOUND: explicit derivative and coefficient remainders control the full multi-oscillator generator error"
     paper := "Quantitative consistency target; analytic remainder convergence deferred" }
 

@@ -63,12 +63,12 @@ theorem candidateIndependentBypass_zero (serial : α → ℝ) (candidate : α) :
   simp [candidateIndependentBypassScore]
 
 def node_candidateIndependentBypass_strictTopOne_iff : NodeMeta :=
-  { decl := ``candidateIndependentBypass_strictTopOne_iff, rung := 0, kind := .proven,
+  { decl := ``candidateIndependentBypass_strictTopOne_iff, rung := 0, kind := .proven, root := .controller,
     title := "A positive candidate-independent bypass multiplier preserves the serial strict-winner predicate exactly",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 
 def node_candidateIndependentBypass_selector_obstruction : NodeMeta :=
-  { decl := ``candidateIndependentBypass_selector_obstruction, rung := 0, kind := .proven,
+  { decl := ``candidateIndependentBypass_selector_obstruction, rung := 0, kind := .proven, root := .controller,
     title := "A positive candidate-independent bypass cannot change a deterministic top-one winner already strict under serial current",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 

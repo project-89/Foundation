@@ -86,17 +86,17 @@ theorem flatHolonomy_append (p q : List ℝ) :
 /-! ### Node records — Rung 0. -/
 
 def node_bracket_smul_smul : NodeMeta :=
-  { decl := ``bracket_smul_smul, rung := 0, kind := .proven,
+  { decl := ``bracket_smul_smul, rung := 0, kind := .proven, root := .mathematics,
     title := "Plaquette bilinearity: ⁅a•X,b•Y⁆=(a*b)•⁅X,Y⁆ — the product a·b is the coefficient of the curvature generator (leading commutator term)",
     paper := "LMH_PLAQUETTE_MULTIPLIER_2026-07-20.md §1.2" }
 
 def node_plaquette_so3 : NodeMeta :=
-  { decl := ``plaquette_so3, rung := 0, kind := .proven,
+  { decl := ``plaquette_so3, rung := 0, kind := .proven, root := .unrooted,
     title := "so(3) product is bilinear AND non-degenerate: (a•J_x)⨯₃(b•J_y)=(a*b)•J_z with J_z≠0 — a genuine variable×variable operation absent from the flat sector (load-bearing = the non-degeneracy)",
     paper := "LMH_PLAQUETTE_MULTIPLIER_2026-07-20.md §1, §6" }
 
 def node_flatHolonomy_append : NodeMeta :=
-  { decl := ``flatHolonomy_append, rung := 0, kind := .proven,
+  { decl := ``flatHolonomy_append, rung := 0, kind := .proven, root := .unrooted,
     title := "Flat path holonomy is additive: Hol(p++q)=Hol p+Hol q (abelian sum) — the sums-vs-products contrast to the curvature bracket",
     paper := "LMH_BOND_ALGEBRA_2026-07-20.md §2.1" }
 

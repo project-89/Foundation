@@ -640,6 +640,7 @@ def node_finiteFourierGeneratorAlgebra : NodeMeta :=
   { decl := ``actualDyadicSparseKuramotoGenerator_converges_to_finiteFourierImage
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "FINITE FOURIER GENERATOR-STABLE ALGEBRA: for beta > 0, the actual dyadic sparse Kuramoto rate generator converges uniformly to an explicitly represented finite-Fourier analytic-generator image"
     paper := "All-real totalized-operator stability is separated from the nonzero-beta analytic limit and the positive-rate sparse-chain binding; graph-norm density remains separate" }
 

@@ -109,6 +109,7 @@ def node_finiteTrace_shadowing_le : NodeMeta :=
   { decl := ``finiteTrace_shadowing_le
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "FINITE PHYSICAL TRACE SHADOWING: supplied uniform ideal-step stability and quadratic implementation defect yield the canonical discrete-Gronwall endpoint bound; no infinite-horizon or hardware conformance claim"
     paper := "BoundedPhysicalUpdateRefinement.lean; LoheContinuousDepthLimit.lean" }
 

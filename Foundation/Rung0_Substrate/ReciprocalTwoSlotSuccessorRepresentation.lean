@@ -335,6 +335,7 @@ def node_reciprocalTwoSlotSuccessorRepresentation : NodeMeta :=
   { decl := ``reciprocalTwoSlotSuccessorRepresentation
     rung := 0
     kind := .proven
+    root := .scaffold
     title := "RECIPROCAL TWO-SLOT SUCCESSOR REPRESENTATION: a supplied linear successor map is read directionally through typed clamp/read ports while the carrier remains reciprocal; realization only, not learning or autonomous directionality"
     paper := "ReciprocalTwoSlotSuccessorRepresentation.lean; AddressedTransitionBank.lean" }
 

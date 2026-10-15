@@ -138,22 +138,22 @@ end Interference
 /-! ### Node records — deterministic linear interference, with scope fences. -/
 
 def node_addressedBank_readout_eq_gram : NodeMeta :=
-  { decl := ``addressedBank_readout_eq_gram, rung := 0, kind := .proven,
+  { decl := ``addressedBank_readout_eq_gram, rung := 0, kind := .proven, root := .scaffold,
     title := "ADDRESSED-BANK GRAM LAW: arbitrary finite-cue readout equals payload multiplication by the cue Gram matrix; SCOPE: deterministic linear identity only — no cue learning, nonlinear settling, or noisy associative capacity",
     paper := "Nursery linear-address interference frontier; builds on AddressedBank.lean and RetentionPlasticity.lean" }
 
 def node_addressedBank_update_readout_delta : NodeMeta :=
-  { decl := ``addressedBank_update_readout_delta, rung := 0, kind := .proven,
+  { decl := ``addressedBank_update_readout_delta, rung := 0, kind := .proven, root := .scaffold,
     title := "EXACT COLLATERAL UPDATE LAW: changing one payload shifts any query by the payload delta times the target/query Gram entry; SCOPE: supplied scalar coordinate update in a finite linear bank",
     paper := "Nursery continual-update interference frontier; generalizes the orthonormal preservation result in SelectiveMemoryUpdate.lean" }
 
 def node_abs_addressedBankCrosstalk_le : NodeMeta :=
-  { decl := ``abs_addressedBankCrosstalk_le, rung := 0, kind := .proven,
+  { decl := ``abs_addressedBankCrosstalk_le, rung := 0, kind := .proven, root := .scaffold,
     title := "FINITE CROSSTALK BOUND: bounded payload amplitudes and off-address coherence bound deterministic readout crosstalk by address count times amplitude times coherence; SCOPE: worst-case finite-sum bound, not stochastic or Shannon capacity",
     paper := "Nursery linear-address interference frontier; deterministic coherence control" }
 
 def node_addressedBank_hostile_controls : NodeMeta :=
-  { decl := ``identical_unit_cues_full_collision, rung := 0, kind := .proven,
+  { decl := ``identical_unit_cues_full_collision, rung := 0, kind := .proven, root := .scaffold,
     title := "ADDRESSED-BANK HOSTILE CONTROLS: identical unit cues suffer full collision, while companion theorems certify zero crosstalk for orthonormal cues and no effect for a zero-amplitude write; SCOPE: diagnostic linear controls",
     paper := "Nursery linear-address interference frontier; falsification controls" }
 

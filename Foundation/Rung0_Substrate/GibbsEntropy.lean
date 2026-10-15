@@ -186,31 +186,31 @@ theorem gibbsEntropy_antitoneOn : AntitoneOn (gibbsEntropy u) (Set.Ici 0) := by
 
 /-- The Gibbs fluctuation identity `d⟨u⟩/dβ = Var` — the exponential-family engine of LT-18. -/
 def node_gibbsMean_hasDerivAt : NodeMeta :=
-  { decl := ``gibbsMean_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``gibbsMean_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-18 fluctuation identity (finite ensemble): d⟨u⟩_β/dβ = Var_β[u] (exponential-family first→second moment law); engine of the entropy bridge",
     paper := "corpus 18_entropy_bridge_theorem.md §4.1 (d⟨u⟩/dβ = ⟨u²⟩−⟨u⟩²)" }
 
 /-- Nonnegativity of the Gibbs variance via discrete Cauchy–Schwarz. -/
 def node_gibbsVar_nonneg : NodeMeta :=
-  { decl := ``gibbsVar_nonneg, rung := 0, kind := .proven,
+  { decl := ``gibbsVar_nonneg, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-18 (finite ensemble): Gibbs variance Var_β[u] ≥ 0 via discrete Cauchy–Schwarz ⟨u⟩² ≤ ⟨u²⟩·Z/Z",
     paper := "corpus 18_entropy_bridge_theorem.md §4.1 (Var ≥ 0, nonneg fluctuation)" }
 
 /-- Coherence/order monotone in β — the content of corpus Theorem 4.2. -/
 def node_gibbsMean_monotone : NodeMeta :=
-  { decl := ``gibbsMean_monotone, rung := 0, kind := .proven,
+  { decl := ``gibbsMean_monotone, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-18 Thm 4.2 (finite ensemble): expected coherence ⟨u⟩_β is MONOTONE increasing in β (order rises as temperature falls); from d⟨u⟩/dβ = Var ≥ 0",
     paper := "corpus 18_entropy_bridge_theorem.md Thm 4.2 (dC/dβ = Var/|E| > 0)" }
 
 /-- Theorem 4.1's entropy-derivative identity `dS_G/dβ = −β·Var`. -/
 def node_gibbsEntropy_hasDerivAt : NodeMeta :=
-  { decl := ``gibbsEntropy_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``gibbsEntropy_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-18 Thm 4.1 identity (finite ensemble): dS_G/dβ = −β·Var_β[u] (S_G = ln Z − β⟨u⟩, ln-Z derivative cancels the product-rule mean term)",
     paper := "corpus 18_entropy_bridge_theorem.md Thm 4.1 (dS_G/dβ = −β·Var[H/K])" }
 
 /-- Theorem 4.1's conclusion: entropy antitone in β for β ≥ 0. -/
 def node_gibbsEntropy_antitoneOn : NodeMeta :=
-  { decl := ``gibbsEntropy_antitoneOn, rung := 0, kind := .proven,
+  { decl := ``gibbsEntropy_antitoneOn, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-18 Thm 4.1 (finite ensemble): Gibbs entropy S_G is ANTITONE on β ≥ 0 (dS_G/dβ = −β·Var ≤ 0; entropy falls as inverse temperature rises)",
     paper := "corpus 18_entropy_bridge_theorem.md Thm 4.1 (dS_G/dβ = −β·Var ≤ 0); continuum T^N + §6 heat-capacity + §7 KL extension are carried physics, not migrated" }
 

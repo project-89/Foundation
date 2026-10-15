@@ -160,33 +160,33 @@ theorem lasalle_gradientFlow_omegaLimit_subset_critical_of_bddBelow
 
 /-- Node records — the LaSalle invariance-principle core (Stage 2 of the ascent-law arc), Rung 0. -/
 def node_lyapunov_tendsto : NodeMeta :=
-  { decl := ``tendsto_lyapunov_atInf, rung := 0, kind := .proven,
+  { decl := ``tendsto_lyapunov_atInf, rung := 0, kind := .proven, root := .mathematics,
     title := "Lyapunov convergence: V antitone-along-flow + bounded-below ⇒ V(ϕ t x) → inf (monotone convergence)",
     paper := "mathlib tendsto_atTop_ciInf; Theorem-L arc Stage 2 (feeds the LaSalle core)" }
 
 def node_lasalle_core : NodeMeta :=
-  { decl := ``lasalle_const_on_omegaLimit, rung := 0, kind := .proven,
+  { decl := ``lasalle_const_on_omegaLimit, rung := 0, kind := .proven, root := .mathematics,
     title := "LaSalle core: V continuous, V(ϕ t x)→c ⇒ V≡c on the ω-limit (descent stops on the invariant limit set)",
     paper := "mathlib Dynamics/OmegaLimit (isInvariant_omegaLimit); LaSalle absent from mathlib (upstreamable); Theorem-L arc Stage 2" }
 
 def node_lasalle_critical : NodeMeta :=
-  { decl := ``lasalle_gradientFlow_omegaLimit_subset_critical, rung := 0, kind := .proven,
+  { decl := ``lasalle_gradientFlow_omegaLimit_subset_critical, rung := 0, kind := .proven, root := .mathematics,
     title := "Ascent law (capstone): gradient flow ⇒ ω-limit ⊆ {∇H=0} = phase-locked modes (the genuine 'converges to PLMs'; replaces circular canon Thm 7.1)",
     paper := "Ascent.lean (Stage 1) + LaSalle.lean (Stage 2); LT-01 Thm 7.1 (demoted, circular); Theorem-L arc Stage 3" }
 
 /-- Node records — Stage 4 hardening (rate at all times → antitone → convergence DERIVED), Rung 0. -/
 def node_flow_gradientVelocity : NodeMeta :=
-  { decl := ``flow_gradientVelocity, rung := 0, kind := .proven,
+  { decl := ``flow_gradientVelocity, rung := 0, kind := .proven, root := .mathematics,
     title := "Flow velocity at every time: gradient-flow Flow ⇒ d/ds ϕ s x = −g(ϕ t x) at any t (group-law propagation of the Stage-1 rate)",
     paper := "LaSalle.lean Stage 4; mathlib Dynamics/Flow (map_add) + HasDerivAt.scomp" }
 
 def node_gradientFlow_antitone : NodeMeta :=
-  { decl := ``gradientFlow_antitone, rung := 0, kind := .proven,
+  { decl := ``gradientFlow_antitone, rung := 0, kind := .proven, root := .mathematics,
     title := "Gradient-flow descent at all times ⇒ Antitone (fun t => H(ϕ t x)) (the monotone Lyapunov descent feeding convergence)",
     paper := "LaSalle.lean Stage 4; mathlib antitone_of_deriv_nonpos; Ascent.lean (Stage-1 rate)" }
 
 def node_lasalle_critical_bddBelow : NodeMeta :=
-  { decl := ``lasalle_gradientFlow_omegaLimit_subset_critical_of_bddBelow, rung := 0, kind := .proven,
+  { decl := ``lasalle_gradientFlow_omegaLimit_subset_critical_of_bddBelow, rung := 0, kind := .proven, root := .mathematics,
     title := "Ascent law (hardened): gradient flow + H bounded-below ⇒ ω-limit ⊆ {∇H=0} (convergence DERIVED not assumed; hbdd is automatic for Kuramoto H ≥ −Σ|K|)",
     paper := "LaSalle.lean Stage 4; strengthens lasalle_gradientFlow_omegaLimit_subset_critical (removes assumed hc)" }
 

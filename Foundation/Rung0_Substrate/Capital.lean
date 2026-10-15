@@ -67,17 +67,17 @@ theorem capital_le_of_le {Iφ ρ Imax ρmax : ℝ}
 theorem breaks the build). All three are `proven`; their honest scope is the product-structure
 algebra, NOT the conditional ascent law (which is a separate frontier node). -/
 def node_capital_both_required : NodeMeta :=
-  { decl := ``capital_both_required, rung := 0, kind := .proven,
+  { decl := ``capital_both_required, rung := 0, kind := .proven, root := .unrooted,
     title := "Coherence capital both-required: I_φ=0 ∨ ρ=0 ⇒ C=0 (LT-01 product structure)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 (LT-01)" }
 
 def node_capital_deriv : NodeMeta :=
-  { decl := ``capital_deriv, rung := 0, kind := .proven,
+  { decl := ``capital_deriv, rung := 0, kind := .proven, root := .unrooted,
     title := "Coherence-flux product rule dC/dt = I_φ'·ρ + I_φ·ρ' (LT-01 Prop 2.3)",
     paper := "01_coherence_capital_product_theorem.md Prop 2.3" }
 
 def node_capital_saturation : NodeMeta :=
-  { decl := ``capital_le_of_le, rung := 0, kind := .proven,
+  { decl := ``capital_le_of_le, rung := 0, kind := .proven, root := .unrooted,
     title := "Coherence capital saturation bound C ≤ I_max·ρ_max (LT-01 Thm 5.3, boundedness step)",
     paper := "01_coherence_capital_product_theorem.md Thm 5.3" }
 

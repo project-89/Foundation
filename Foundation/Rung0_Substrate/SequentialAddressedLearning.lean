@@ -246,17 +246,17 @@ end ProtectedCorrection
 /-! ### Candidate node records — scratch only, no registration credit. -/
 
 def node_addressedDeltaUpdate_commute_of_orthogonal : NodeMeta :=
-  { decl := ``addressedDeltaUpdate_commute_of_orthogonal, rung := 0, kind := .proven,
+  { decl := ``addressedDeltaUpdate_commute_of_orthogonal, rung := 0, kind := .proven, root := .scaffold,
     title := "ORTHOGONAL ONLINE UPDATES COMMUTE: addressed delta writes on orthogonal cues commute exactly for arbitrary gains and targets; SCOPE: supplied linear cues and deterministic one-step rules only",
     paper := "sequential consequence of OnlineAddressedLearning.lean" }
 
 def node_applyAddressedCorrections_recovers_mem : NodeMeta :=
-  { decl := ``applyAddressedCorrections_recovers_mem, rung := 0, kind := .proven,
+  { decl := ``applyAddressedCorrections_recovers_mem, rung := 0, kind := .proven, root := .scaffold,
     title := "FINITE SEQUENTIAL ADDRESS RECOVERY: a finite unit-step schedule over orthonormal cues recovers every named target and later writes do not erase it; repeated names reassert the same target; SCOPE: supplied schedule/targets, not causal or empirical continual learning",
     paper := "formal A→B cumulative-learning substrate boundary" }
 
 def node_protectedInnovationCorrection_two_phase : NodeMeta :=
-  { decl := ``protectedInnovationCorrection_two_phase, rung := 0, kind := .proven,
+  { decl := ``protectedInnovationCorrection_two_phase, rung := 0, kind := .proven, root := .scaffold,
     title := "CONSTRUCTIVE PROTECTED A→B UPDATE: a nonzero innovation outside a finite orthonormal protected family can be gain-corrected to its target while every protected readout is exactly retained; SCOPE: gain may be unbounded for small innovation and no cue-learning or Nursery capability is claimed",
     paper := "composition of OnlineAddressedLearning and frozen ProtectedInnovationUpdate source API" }
 

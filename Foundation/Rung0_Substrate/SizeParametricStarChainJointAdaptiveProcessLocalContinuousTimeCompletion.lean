@@ -1247,6 +1247,7 @@ def node_sizeParametricStarChain_localPolynomialCompletion_capstone : NodeMeta :
   { decl := ``sizeParametricStarChain_localPolynomialCompletion_capstone
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "PHASE-LOCAL POLYNOMIAL CONTINUOUS-TIME COMPLETION: exact direct skeleton, true conditional exponential holds, almost-sure terminal recovery, O((m+1)^5) genuine jumps and O((m+1)^4) physical time"
     paper := "OSCILLATORY_SYSTEM_REALIZATION Phase46 local sufficient-statistic sibling" }
 

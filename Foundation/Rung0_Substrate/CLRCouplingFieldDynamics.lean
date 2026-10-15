@@ -200,7 +200,7 @@ theorem frozen_couplingVec_forbids_nontrivial_addressedUpdate {n : ℕ}
     (couplingVec field) cue rate target hrate herror hcue
 
 def node_selectedReciprocalCLREuler : NodeMeta :=
-  { decl := ``selectedReciprocalCLREuler_symmetric, rung := 0, kind := .proven,
+  { decl := ``selectedReciprocalCLREuler_symmetric, rung := 0, kind := .proven, root := .unrooted,
     title := "SELECTED RECIPROCAL CLR FIELD WRITE: the post-coupling matrix is definitionally one Euler step of the existing scalar CLR drift on the nominated bond, and reciprocal input remains reciprocal; no supplied after-field equality",
     paper := "two-timescale oscillator/coupling learning seam; immutable-Parameters boundary explicit" }
 

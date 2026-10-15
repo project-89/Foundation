@@ -525,12 +525,12 @@ theorem targetCausalTwoStepCompositeGuarantees :
   stagedPhysics := targetCausalTwoStepPhysicalGuarantees
 
 def node_targetCausalTwoStepPhysicalGuarantees : NodeMeta :=
-  { decl := ``targetCausalTwoStepPhysicalGuarantees, rung := 0, kind := .proven,
+  { decl := ``targetCausalTwoStepPhysicalGuarantees, rung := 0, kind := .proven, root := .unrooted,
     title := "TARGET-CAUSAL TWO-STAGE PHYSICS: target alignment mismatch assigns strict energy descent and exact positive sparse thermal rates to two validated hard-clamp proposals under their own frozen coupling fields; the pre-fields differ but the selected second-edge rate is invariant, the second move is bare-energy uphill, and reverse support remains positive",
     paper := "OSCILLATORY_SYSTEM_REALIZATION_2026-08-28 Phase 38 physical receipt; explicitly not one adaptive CTMC cylinder" }
 
 def node_targetCausalTwoStepCompositeGuarantees : NodeMeta :=
-  { decl := ``targetCausalTwoStepCompositeGuarantees, rung := 0, kind := .proven,
+  { decl := ``targetCausalTwoStepCompositeGuarantees, rung := 0, kind := .proven, root := .unrooted,
     title := "TARGET-CAUSAL TWO-STEP CLR WITH STAGED PHYSICS: the prospective target-conditioned residual selector chooses each address before the subsequent target phase nudge feeds its theorem-derived CLR write; constructed target-nudged sparse rates certify each supported energy-descending proposal under its own frozen field, and their positive product is staged physics rather than an adaptive-cylinder law",
     paper := "OSCILLATORY_SYSTEM_REALIZATION_2026-08-28 Phase 38 composite receipt; causal core plus separately frozen physical stages" }
 

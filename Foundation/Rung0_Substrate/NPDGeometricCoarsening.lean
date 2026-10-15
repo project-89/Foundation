@@ -316,23 +316,23 @@ theorem NPDDirectedGeometricProcess.split_npd_positive_and_local_error
 
 def node_npd_eq_zero_of_coherentConnected : NodeMeta :=
   { decl := ``NPDGeometricComponentSystem.npd_eq_zero_of_coherentConnected,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .unrooted,
     title := "Concrete geometric component-count bridge: an exact coherence-connected CoherentBond level has structural npd=0",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold structural bridge" }
 
 def node_one_le_npd_of_geometric_splits : NodeMeta :=
   { decl := ``NPDGeometricComponentSystem.one_le_npd_of_splits,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .unrooted,
     title := "Concrete geometric component-count bridge: a genuine exact CoherentBond split gives structural npd at least one, with componentCount n <= n",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold structural bridge" }
 
 def node_npdFold_locked_directed_aggregation : NodeMeta :=
-  { decl := ``npdFold_locked_directed_aggregation, rung := 0, kind := .proven,
+  { decl := ``npdFold_locked_directed_aggregation, rung := 0, kind := .proven, root := .unrooted,
     title := "Structural NPD directed-phase bridge: a positive-mass snapshot whose coupling support, cosine coherence, and exact CoherentBond components are explicit has exact locked mass-weighted quotient aggregation",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer F" }
 
 def node_npdFold_approx_directed_aggregation : NodeMeta :=
-  { decl := ``npdFold_approx_directed_aggregation, rung := 0, kind := .proven,
+  { decl := ``npdFold_approx_directed_aggregation, rung := 0, kind := .proven, root := .unrooted,
     title := "Structural NPD directed-phase bridge: the same coupling-supported cosine-coherence snapshot has explicit per-child-radius mass-weighted directed quotient error",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer F" }
 

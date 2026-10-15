@@ -318,6 +318,7 @@ def node_joint_scaling_yields_unbounded_connectedTaskSignalHorizon : NodeMeta :=
   { decl := ``joint_scaling_yields_unbounded_connectedTaskSignalHorizon
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "CONDITIONAL SPATIAL-TO-TASK HORIZON: supplied dynamic scaling, carrier lower envelope, and task-readability bridge yield unbounded cutoff horizons; not fixed-capacity or NPD-caused memory"
     paper := "SpatialTemporalMemoryBridge.lean; PowerLawMemoryHorizon.lean" }
 

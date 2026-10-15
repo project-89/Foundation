@@ -567,6 +567,7 @@ def node_cyclicGrid_quantitativeHaarLimit : NodeMeta :=
   { decl := ``cyclic_average_error
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "CYCLIC GRID RIEMANN BOUND: the q-point phase average differs from normalized Haar integration by at most Lip(f) * T / q"
     paper := "Dyadic phase-grid equilibrium bridge; explicit finite inequality before the weak limit" }
 
@@ -574,6 +575,7 @@ def node_dyadicProductGrid_weakHaarLimit : NodeMeta :=
   { decl := ``dyadicProductGridLaw_tendsto_torusHaar
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "FINITE-TORUS HAAR LIMIT: fixed finite products of dyadic cyclic-grid probability laws converge weakly to product normalized Haar measure"
     paper := "ProbabilityMeasure Portmanteau plus continuity of finite product formation" }
 
@@ -581,6 +583,7 @@ def node_gridHaar_mutualSingularity : NodeMeta :=
   { decl := ``gridLaw_mutuallySingular_haar
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "ATOMIC/CONTINUOUS BOUNDARY: every finite cyclic-grid law is mutually singular with positive-period Haar measure despite weak convergence"
     paper := "Prevents false raw KL or entropy convergence claims" }
 
@@ -588,6 +591,7 @@ def node_dyadicGridGibbs_weakHaarLimit : NodeMeta :=
   { decl := ``dyadicProductGridGibbsLaw_tendsto_torusHaarGibbsLaw
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "HAAR-REFERENCE GIBBS LIMIT: bounded-continuous exponential tilting transports the dyadic finite-grid weak limit to the torus Gibbs law"
     paper := "Uses q^-N partition normalization; raw log partition differs by exactly N log q" }
 

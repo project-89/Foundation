@@ -494,7 +494,7 @@ def node_joint_coherence_convergence : NodeMeta :=
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (long-time form; global existence assumed, single-equilibrium convergence not claimed)" }
 
 def node_barbalat : NodeMeta :=
-  { decl := ``barbalat, rung := 0, kind := .proven,
+  { decl := ``barbalat, rung := 0, kind := .proven, root := .mathematics,
     title := "Barbalat's lemma on [0,∞): nonnegative, uniformly continuous, bounded integrals ⇒ f → 0",
     paper := "Standard (Barbalat 1959); not in mathlib" }
 

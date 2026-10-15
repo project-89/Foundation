@@ -397,6 +397,7 @@ def node_sparseKuramotoGibbs_exactFiniteBinding : NodeMeta :=
   { decl := ``pushedFiniteKuramotoGibbsLaw_eq_productGridKuramotoGibbsLaw
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "SPARSE KURAMOTO GIBBS BINDING: the actual finite Gibbs equilibrium pushes forward exactly to the product-grid exponential tilt with potential -beta*E and explicit q^(-N) normalization"
     paper := "Finite sparse-Kuramoto equilibrium / Haar-limit bridge; no entropy or process convergence" }
 
@@ -404,6 +405,7 @@ def node_sparseKuramotoGibbs_weakHaarLimit : NodeMeta :=
   { decl := ``dyadicSparseKuramotoRateEquilibria_tendsto
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "ACTUAL SPARSE KURAMOTO EQUILIBRIUM LIMIT: the detailed-balance equilibria of the certified dyadic sparse thermal rates converge weakly, after phase embedding, to the same Haar-reference torus Gibbs law"
     paper := "Fixed finite site count, positive mobility/inverse temperature; weak equilibrium convergence only" }
 

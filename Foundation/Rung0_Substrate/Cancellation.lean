@@ -206,13 +206,13 @@ theorem kuramotoGrad_eq_symPart {n : ℕ} (K : Fin n → Fin n → ℝ)
 
 /-- The atom: antisymmetric × even pair-function ⇒ double sum zero (scalar, graph-independent). -/
 def node_antisym_dsum_symm_zero : NodeMeta :=
-  { decl := ``antisym_dsum_symm_zero, rung := 0, kind := .proven,
+  { decl := ``antisym_dsum_symm_zero, rung := 0, kind := .proven, root := .mathematics,
     title := "CANCELLATION LEMMA (scalar): an ANTISYMMETRIC array A (A_ij=−A_ji) times a SYMMETRIC pair-function g (g_ij=g_ji) sums to ZERO: ∑_ij A_ij g_ij = 0. Graph-independent (any n, any A). The atom under routing wall W1",
     paper := "READOUT_LEDGER_2026-07-08.md §1; LIVING_MIND_ARCHITECTURE:2209-2241; ROUTING_SCOUT_FASTWEIGHT:113-127; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 
 /-- The vector twin: antisymmetric M-valued array ⇒ double sum zero (real module, force terms). -/
 def node_antisym_dsum_zero : NodeMeta :=
-  { decl := ``antisym_dsum_zero, rung := 0, kind := .proven,
+  { decl := ``antisym_dsum_zero, rung := 0, kind := .proven, root := .mathematics,
     title := "CANCELLATION LEMMA (vector, any ℝ-module): an ANTISYMMETRIC M-valued array F (F_ij=−F_ji) sums to ZERO: ∑_ij F_ij = 0 (swap ⇒ S=−S; real module torsion-free). The force-level twin — Kuramoto gradient terms are such vectors",
     paper := "READOUT_LEDGER_2026-07-08.md §1; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 

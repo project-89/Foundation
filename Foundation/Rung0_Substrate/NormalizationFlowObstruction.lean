@@ -95,17 +95,17 @@ theorem normalizationFactoredBlock_ne_flowTime
     (not_injective_of_factorsThrough block normalization hfactor hnorm) φ t
 
 def node_flowTime_injective : NodeMeta :=
-  { decl := ``flowTime_injective, rung := 0, kind := .proven,
+  { decl := ``flowTime_injective, rung := 0, kind := .proven, root := .mathematics,
     title := "Every time slice of a genuine two-sided flow is injective (inverse time gives a homeomorphism)",
     paper := "LMHYP-0028; RSCH-a8e32efcd2d0b51859e4" }
 
 def node_noninjectiveBlock_ne_flowTime : NodeMeta :=
-  { decl := ``noninjectiveBlock_ne_flowTime, rung := 0, kind := .proven,
+  { decl := ``noninjectiveBlock_ne_flowTime, rung := 0, kind := .proven, root := .mathematics,
     title := "A genuinely non-injective ambient block cannot equal a time slice of a genuine two-sided flow",
     paper := "LMHYP-0028; RSCH-a8e32efcd2d0b51859e4" }
 
 def node_normalizationFactoredBlock_ne_flowTime : NodeMeta :=
-  { decl := ``normalizationFactoredBlock_ne_flowTime, rung := 0, kind := .proven,
+  { decl := ``normalizationFactoredBlock_ne_flowTime, rung := 0, kind := .proven, root := .mathematics,
     title := "No-restoring-bypass specialization: factorization through non-injective normalization obstructs an ambient flow time slice",
     paper := "LMHYP-0028; RSCH-a8e32efcd2d0b51859e4" }
 

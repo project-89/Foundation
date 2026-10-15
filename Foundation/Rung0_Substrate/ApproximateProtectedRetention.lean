@@ -207,6 +207,7 @@ def node_observedTargetError_le_regularizedFactor_add : NodeMeta :=
   { decl := ``observedTargetError_le_regularizedFactor_add
     rung := 0
     kind := .proven
+    root := .scaffold
     title := "APPROXIMATE PHYSICAL TARGET LAW: exact ridge contraction survives supplied state-refinement and observation errors as explicit additive terms; no substrate error bound or deployed retention guarantee is inferred"
     paper := "ApproximateProtectedRetention.lean; RegularizedProtectedInnovation.lean" }
 

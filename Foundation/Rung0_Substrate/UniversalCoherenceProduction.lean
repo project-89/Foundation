@@ -543,17 +543,17 @@ theorem finiteAggregate_deriv_nonneg
 /-! ## Bounded theorem-DAG proposals (not registered by this scratch artifact) -/
 
 def node_two_sector_capital_ascent : NodeMeta :=
-  { decl := ``capital_deriv_nonneg_of_sector_rates, rung := 0, kind := .proven,
+  { decl := ``capital_deriv_nonneg_of_sector_rates, rung := 0, kind := .proven, root := .unrooted,
     title := "Universal two-sector capital ascent: nonnegative phase and richness values with nonnegative supplied sector rates imply d(I*rho)/dt >= 0 (conditional algebra; no sector dynamics inferred)",
     paper := "UniversalCoherenceProduction.lean; LT-01 capital product rule" }
 
 def node_nested_capital_growth : NodeMeta :=
-  { decl := ``nestedCapital_mono, rung := 0, kind := .proven,
+  { decl := ``nestedCapital_mono, rung := 0, kind := .proven, root := .unrooted,
     title := "Nested capital discrete growth: coordinatewise nondecrease of nonnegative alignment/base-richness and Nat depth implies C_next >= C_old (does not assert raw NPD monotonicity)",
     paper := "UniversalCoherenceProduction.lean; NestedDepth.lean structural npd" }
 
 def node_fiedler_structural_production : NodeMeta :=
-  { decl := ``fiedlerCentered_pairing_eq_sum_sq, rung := 0, kind := .proven,
+  { decl := ``fiedlerCentered_pairing_eq_sum_sq, rung := 0, kind := .proven, root := .unrooted,
     title := "Exact centered-direction projection identity: sum g_i(g_i-mean g) = sum(g_i-mean g)^2 (Euclidean algebra only; gradient, mobility, and richness-dynamics bridges remain open)",
     paper := "UniversalCoherenceProduction.lean; Fiedler.lean" }
 
@@ -573,7 +573,7 @@ def node_pas_capital_ascent : NodeMeta :=
     paper := "UniversalCoherenceProduction.lean; Capital.lean + PhaseAlignmentInstantiation.lean" }
 
 def node_weighted_composition : NodeMeta :=
-  { decl := ``weightedAggregate_deriv_nonneg, rung := 0, kind := .proven,
+  { decl := ``weightedAggregate_deriv_nonneg, rung := 0, kind := .proven, root := .unrooted,
     title := "Finite substrate composition: a chosen weighted sum of local observables has nonnegative derivative when every included weight and certified local rate is nonnegative (additivity explicitly modeled)",
     paper := "UniversalCoherenceProduction.lean; algebraic composition only" }
 

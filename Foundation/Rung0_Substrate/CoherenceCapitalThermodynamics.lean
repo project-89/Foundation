@@ -207,6 +207,7 @@ def node_generalizedCapitalSecondLaw : NodeMeta :=
   { decl := ``generalizedCapitalEntropyProduction_nonnegative
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "GENERALIZED COHERENCE-CAPITAL SECOND LAW: explicit capital-to-negentropy calibration plus nonnegative open-system waste imply beta*W + I - scale*DeltaC >= 0"
     paper := "Oscillatory realization thermodynamics program; pathwise fluctuation theorem deferred" }
 
@@ -214,6 +215,7 @@ def node_positiveCapital_requiresResource : NodeMeta :=
   { decl := ``positiveCapitalChange_requires_positiveResource
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "NO FREE COHERENCE CAPITAL: every strictly positive calibrated capital increment requires strictly positive supplied work-or-information resource"
     paper := "Open-system negentropy accounting" }
 
@@ -221,6 +223,7 @@ def node_noInput_capitalNonpositive : NodeMeta :=
   { decl := ``noInput_capitalChange_nonpositive
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "HOSTILE CLOSED-SYSTEM BOUNDARY: zero work and zero information input forbid positive calibrated coherence-capital production"
     paper := "Open-system negentropy accounting; prevents perpetual-motion interpretation" }
 
@@ -228,6 +231,7 @@ def node_capitalStorage_requires_freeEnergy : NodeMeta :=
   { decl := ``capitalStorage_requires_freeEnergy
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "CAPITAL STORAGE COST: at fixed positive temperature, calibrated coherence-capital gain is bounded by the actual increase in finite nonequilibrium Gibbs free energy"
     paper := "Finite Gibbs resource specialization; physical calibration remains external" }
 

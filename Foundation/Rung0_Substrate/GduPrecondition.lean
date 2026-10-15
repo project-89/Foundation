@@ -105,7 +105,7 @@ theorem transitionForm_symm_of_kuramotoEnergy {n : ℕ} (K : Fin n → Fin n →
   exact transitionForm_symm_of_energy h1 h2 η v w
 
 def node_transitionForm_symm_of_energy : NodeMeta :=
-  { decl := ``transitionForm_symm_of_energy, rung := 0, kind := .proven,
+  { decl := ``transitionForm_symm_of_energy, rung := 0, kind := .proven, root := .unrooted,
     title := "GDU PRECONDITION: the settle deriving from a scalar energy Φ FORCES the transition form I − ηH to be symmetric (via Clairaut on Φ) — the structural clause the finite-horizon EP line stands on; NOT the trivial matrix corollary from an assumed symmetric H",
     paper := "LMH_FHEP_DERIVATION_2026-07-20.md §0 clause 1" }
 

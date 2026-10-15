@@ -173,22 +173,22 @@ theorem tryCommit_valid_fields {Identity Learned Metadata Owner : Type*} [Decida
 end NurseryTxnState
 
 def node_nurseryTxn_begin_abort_roundtrip : NodeMeta :=
-  { decl := ``NurseryTxnState.begin_abort_roundtrip, rung := 0, kind := .proven,
+  { decl := ``NurseryTxnState.begin_abort_roundtrip, rung := 0, kind := .proven, root := .controller,
     title := "NURSERY PURE ABORT ROUNDTRIP: beginning then aborting an unowned reference transaction restores the entire versioned checkpoint exactly; SCOPE: pure typed model, not serializer/filesystem/scheduler refinement",
     paper := "Nursery transaction lifecycle; LMHYP-0013 typed checkpoint boundary" }
 
 def node_nurseryTxn_tryCommit_rejects_stale : NodeMeta :=
-  { decl := ``NurseryTxnState.tryCommit_stale, rung := 0, kind := .proven,
+  { decl := ``NurseryTxnState.tryCommit_stale, rung := 0, kind := .proven, root := .controller,
     title := "NURSERY CAS STALE-TICKET REJECTION: a mismatched expected version returns none before any pure state transition; SCOPE: reference machine, not concurrent-executor equivalence",
     paper := "Nursery transaction lifecycle; compare-and-swap hostile control" }
 
 def node_nurseryTxn_tryCommit_rejects_wrongOwner : NodeMeta :=
-  { decl := ``NurseryTxnState.tryCommit_wrongOwner, rung := 0, kind := .proven,
+  { decl := ``NurseryTxnState.tryCommit_wrongOwner, rung := 0, kind := .proven, root := .controller,
     title := "NURSERY CAS WRONG-OWNER REJECTION: at the expected version, a mismatched consequence owner returns none; SCOPE: decidable owner equality in a pure reference machine",
     paper := "Nursery transaction lifecycle; single-owner hostile control" }
 
 def node_nurseryTxn_tryCommit_valid_fields : NodeMeta :=
-  { decl := ``NurseryTxnState.tryCommit_valid_fields, rung := 0, kind := .proven,
+  { decl := ``NurseryTxnState.tryCommit_valid_fields, rung := 0, kind := .proven, root := .controller,
     title := "NURSERY CAS VALID COMMIT: matching owner and version preserve identity and metadata, install learned state, clear ownership, and increment version once; SCOPE: pure reference transition only",
     paper := "Nursery transaction lifecycle; typed commit boundary" }
 

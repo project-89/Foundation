@@ -172,7 +172,7 @@ theorem quadrature_amplitude_asymmetry :
   simp [bondPhasor, bondArg]
 
 def node_twist_eq_neg_force : NodeMeta :=
-  { decl := ``twist_eq_neg_force, rung := 0, kind := .proven,
+  { decl := ``twist_eq_neg_force, rung := 0, kind := .proven, root := .unrooted,
     title := "SINGLE-BOND QUADRATURE, load-bearing leg: the twist-gradient IS minus the settle force (∂H/∂φ = −∂H/∂θᵢ) — the identity licensing the trace law's force-sensitivity to be read as the current/twist channel; NOT the Re/Im repackaging of e^{iD}",
     paper := "QUADRATURE_CONJECTURE_2026-07-20.md §1.1-§1.3" }
 
@@ -182,7 +182,7 @@ def node_kuramotoEnergy_eq_bondH_sum : NodeMeta :=
     paper := "QUADRATURE_CONJECTURE_2026-07-20.md §1.1; roots bondH on kuramotoEnergy (Kuramoto.lean) / twistedBondEnergy (BondTwistAlgebra.lean)" }
 
 def node_quadrature_channels : NodeMeta :=
-  { decl := ``quadrature_channels, rung := 0, kind := .proven,
+  { decl := ``quadrature_channels, rung := 0, kind := .proven, root := .unrooted,
     title := "the medium (−∂H/∂K = Re B) and current (−∂H/∂φ = K·Im B) channels are the two quadratures of the UNIT bond phasor B = e^{iD}, with the amplitude weighting stated honestly (see quadrature_amplitude_asymmetry)",
     paper := "QUADRATURE_CONJECTURE_2026-07-20.md §1.2" }
 

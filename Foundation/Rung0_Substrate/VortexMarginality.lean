@@ -480,67 +480,67 @@ theorem vortex_octave_slope_tail {a K Cinf R t₁ t₂ : ℝ}
 
 /-- THE MARGINALITY LEMMA node — role: universal-jump condition; [H-STIFF] not proven here. -/
 def node_vortex_marginality : NodeMeta :=
-  { decl := ``vortex_marginality, rung := 0, kind := .proven,
+  { decl := ``vortex_marginality, rung := 0, kind := .proven, root := .unrooted,
     title := "vortex-pair free energy F(R)=(πK−2)log(R/a): K>2/π confined (F>0), K<2/π proliferating (F<0), K=2/π MARGINAL (F=0 ∀R), and 2/π is the UNIQUE marginal coupling (F=0 ↔ K=2/π) — role: universal-jump / MARGINALITY condition (α paper part (ii), paper.tex:753-759); [H-STIFF] the identification of this K with the substrate frozen CLR coupling is NOT proven here (HYPOTHESIS, ALPHA_2PI_ROLE_AUDIT_2026-07-05); 2/π stays IMPORTED",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:753-759 (part ii); foundation/docs/ALPHA_2PI_ROLE_AUDIT_2026-07-05.md §1-2; EDGE_LAW_PINNING_2026-07-04.md §9" }
 
 /-- The binding/confined-regime StrictMono node — the "F → +∞" content. -/
 def node_vortex_free_energy_binding : NodeMeta :=
-  { decl := ``vortex_free_energy_binding, rung := 0, kind := .proven,
+  { decl := ``vortex_free_energy_binding, rung := 0, kind := .proven, root := .unrooted,
     title := "vortex binding (confined regime K>2/π): F(R)=(πK−2)log(R/a) StrictMono ↑ in R on (a,∞) — attractive pair binding force, a single free vortex costs unbounded free energy (α paper part (ii), confined branch)",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:753-759 (confined branch); foundation/docs/EDGE_LAW_PINNING_2026-07-04.md §9" }
 
 /-- THE COMPOSED EDGE LAW node — nonvanishing-gradient KKT point ⇒ boundary-pinned, μ > 0. -/
 def node_edge_law_pinned : NodeMeta :=
-  { decl := ``edge_law_pinned, rung := 0, kind := .proven,
+  { decl := ``edge_law_pinned, rung := 0, kind := .proven, root := .mathematics,
     title := "Edge Law statics (composed, kernel): a KKT point of f on {g≤0} with NONVANISHING objective gradient (deriv f Kstar ≠ 0 — discharged by the repel cert +0.1192·η) is BOUNDARY-PINNED — g(Kstar)=0 AND multiplier μ>0 STRICTLY (interior branch impossible); the constrained-ascent pin in one statement; rides kkt_stationarity_1d",
     paper := "foundation/docs/EDGE_LAW_PINNING_2026-07-04.md §2,4,7; certs/clr_repulsion/repel_cert.py:44-62 (deriv f = −0.1192·η ≠ 0, CERT); rides KKT.lean kkt_stationarity_1d" }
 
 /-- The QLRO spin-wave amplitude node — the Gaussian identity A = exp(−Var/2) (wrapper). -/
 def node_qlro_amplitude : NodeMeta :=
-  { decl := ``qlro_amplitude, rung := 0, kind := .proven,
+  { decl := ``qlro_amplitude, rung := 0, kind := .proven, root := .mathematics,
     title := "QLRO spin-wave amplitude A = ⟨e^{iθ}⟩ = exp(−Var/2) for a centered Gaussian phase (charFun of gaussianReal 0 v at t=1; kernel wrapper over mathlib charFun_gaussianReal) — the Gaussian identity ONLY; the lattice Green-function log-divergence Var∼(T/2πK)log(L/a) yielding the QLRO power law stays DERIVED-paper, NOT kernel",
     paper := "mathlib ProbabilityTheory.charFun_gaussianReal; QLRO/Debye–Waller amplitude; lattice log-divergence step is DERIVED-paper (not formalized here)" }
 
 /-- THE VORTEX ENERGY COEFFICIENT node — the `π` in the `F`-form is the angular integral (kernel; D2). -/
 def node_vortex_energy_coefficient : NodeMeta :=
-  { decl := ``vortex_energy_coefficient, rung := 0, kind := .proven,
+  { decl := ``vortex_energy_coefficient, rung := 0, kind := .proven, root := .mathematics,
     title := "vortex energy coefficient (D2): (K/2)·∫_{a≤r≤R}(1/r)²(2πr)dr = πK·log(R/a) — the coefficient π of the F-form is the ANGULAR integral (2π area element × K/2 prefactor × radial ∫r⁻¹=log(R/a), mathlib integral_inv_of_pos); CARRIED continuum inputs = the 1/r far-field profile + the 2πr dr measure (standard 2D-XY, paper.tex:751-759); DERIVED in-kernel = the integral + the π-coefficient assembly (upgrades the F-form from assumed-shape); 2/π stays IMPORTED",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-759 (part ii, vortex-line transverse cross-section, NelsonKosterlitz1977); mathlib integral_inv_of_pos / intervalIntegral.integral_const_mul; D1 quantifies the lattice corrections to the carried profile+measure" }
 
 /-- THE VORTEX ENTROPY COEFFICIENT node — the `2` in the `F`-form is the cross-section dimension (kernel; D2). -/
 def node_vortex_entropy_coefficient : NodeMeta :=
-  { decl := ``vortex_entropy_coefficient, rung := 0, kind := .proven,
+  { decl := ``vortex_entropy_coefficient, rung := 0, kind := .proven, root := .mathematics,
     title := "vortex entropy coefficient (D2): log((R/a)²) = 2·log(R/a) — the coefficient 2 of the F-form is the SPATIAL DIMENSION d_perp=2 of the vortex-line cross-section, entering as the placement-count exponent (mathlib Real.log_pow); CARRIED = the count ∼(R/a)² (the d_perp=2 transverse area); DERIVED in-kernel = the exponent-as-coefficient identity log(x²)=2log x",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-757 (transverse cross-section, d_perp=2); mathlib Real.log_pow; the (R/a)² count is CARRIED continuum/counting physics" }
 
 /-- THE 2/π BALANCE node — the `F`-form assembled from the two derived coefficients, marginal at 2/π (kernel; D2). -/
 def node_two_over_pi_balance : NodeMeta :=
-  { decl := ``two_over_pi_balance, rung := 0, kind := .proven,
+  { decl := ``two_over_pi_balance, rung := 0, kind := .proven, root := .unrooted,
     title := "2/π balance (D2): F(R) = E − S = (K/2)∫|∇θ|²(2πr)dr − log((R/a)²) = (πK−2)log(R/a), assembled from the DERIVED energy coefficient (π = angular integral) and entropy coefficient (2 = cross-section dimension) — upgrades the F-form from assumed-shape to assembled-shape — and F=0 ∀R ⟺ K=2/π (reuses vortex_marginality uniqueness); exhibits 2/π = (cross-section dimension)/(angular integral); 2/π stays IMPORTED (Kosterlitz), the 1/r profile + (R/a)² count are CARRIED; rides vortex_energy_coefficient · vortex_entropy_coefficient · vortex_marginality",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-773 (part ii + [H-STIFF] note); foundation/docs/ALPHA_2PI_ROLE_AUDIT_2026-07-05.md; STATE.md keystone-2 (attack 2/π irreducibility — the coefficients derived, the value still imported)" }
 
 /-- THE AZIMUTHAL GRADIENT node — the `1/r` angular profile is the winding per circumference (T-3). -/
 def node_vortex_azimuthal_gradient : NodeMeta :=
-  { decl := ``vortex_azimuthal_gradient, rung := 0, kind := .proven,
+  { decl := ``vortex_azimuthal_gradient, rung := 0, kind := .proven, root := .mathematics,
     title := "vortex azimuthal gradient (T-3): winding ∮∇θ·dl=2π spread by rotational symmetry over a circle of circumference 2πr forces g·(2πr)=2π ⇒ g=1/r — the ANGULAR half of the 1/r far-field profile that vortex_energy_coefficient CARRIES is DERIVED (the 1/r is the winding per unit circumference, π₁(S¹)=ℤ), not posited; CARRIED = the unit-winding selection + rotational symmetry",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:451 (winding π₁(S¹)=ℤ); foundation/docs/VORTEX_ENERGY_FROM_PRIMITIVES_2026-07-07.md §azimuthal; Foundation/Rung2_Matter_3D/CodimTwo.lean (codim-2 winding)" }
 
 /-- THE VORTEX ENERGY MINIMIZER node — the `1/r` profile is energy-SELECTED, not assumed (T-3). -/
 def node_vortex_energy_minimizing : NodeMeta :=
-  { decl := ``vortex_energy_minimizing, rung := 0, kind := .proven,
+  { decl := ``vortex_energy_minimizing, rung := 0, kind := .proven, root := .mathematics,
     title := "vortex profile energy-selected (T-3): among rotationally-symmetric unit-winding profiles (azimuthal 1/r + radial gradient s), E[s]=(K/2)∫(1/r²+s²)(2πr)dr = πK·log(R/a) + (K/2)∫s²(2πr)dr ≥ πK·log(R/a), the excess a MANIFESTLY NONNEGATIVE radial-gradient energy (azimuthal⊥radial ⇒ NO cross term, the Pythagorean split), minimum at s≡0 i.e. |∇θ|=1/r — UPGRADES the 1/r profile from the ASSUMED input of vortex_energy_coefficient to the energy-MINIMIZER (PSD graph Laplacian: any radial deviation only ADDS energy); rides vortex_energy_coefficient; CARRIED residual = the 2D→rotationally-symmetric reduction (cross term ≈0 NUMERIC) + the exact-1/r-vs-discrete-harmonic continuum limit (O((a/r)²) NUMERIC); 2/π stays IMPORTED",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:751-759; foundation/docs/VORTEX_ENERGY_FROM_PRIMITIVES_2026-07-07.md; NUMERIC foundation/experiments/ep_kuramoto/vortex_profile_from_energy.py (minimises H=−K∑cos(Δθ): minimiser discrete-harmonic (Lθ)→8e-7, |∇θ|→1/r to 0.1%, slope→π)" }
 
 /-- THE LOG-SLOPE PINNED node — a bounded additive tail is 1/log(window)-suppressed (item-3). -/
 def node_vortex_log_slope_pinned : NodeMeta :=
-  { decl := ``vortex_log_slope_pinned, rung := 0, kind := .proven,
+  { decl := ``vortex_log_slope_pinned, rung := 0, kind := .proven, root := .mathematics,
     title := "continuum-limit log-slope pinned (item-3): if E(R)=πK·log(R/a)+C(R) with |C|≤B BOUNDED, then any windowed log-slope [E R₂−E R₁]/log(R₂/R₁) equals πK up to ≤2B/log(R₂/R₁) — a BOUNDED additive core correction is 1/log(window)-SUPPRESSED and CANNOT renormalize the log coefficient (which stays EXACTLY πK): ADDITIVE, not multiplicative (a real coeff change πK→πK' would survive with no 1/log suppression); K free, no 2/π assumed; the physics input (E has this decomposition, C bounded) is DERIVED+NUMERIC (winding fixes leading 1/r exactly ⇒ corrections subleading; continuum_limit_tail.py)",
     paper := "foundation/docs/CONTINUUM_LIMIT_RIGOR_2026-07-07.md §Lean; NUMERIC foundation/experiments/ep_kuramoto/continuum_limit_tail.py (reduced log-slope→π universal across square/honeycomb/triangular, additive constant lattice-dependent, synthetic-multiplicative control fails); rides vortex_energy_coefficient (the leading form)" }
 
 /-- THE OCTAVE-SLOPE TAIL node — a convergent tail drives the octave slope to πK at the tail rate (item-3). -/
 def node_vortex_octave_slope_tail : NodeMeta :=
-  { decl := ``vortex_octave_slope_tail, rung := 0, kind := .proven,
+  { decl := ``vortex_octave_slope_tail, rung := 0, kind := .proven, root := .mathematics,
     title := "continuum-limit octave slope → πK (item-3): if E(R)=πK·log(R/a)+C(R) with C CONVERGENT to C_∞ (|C R−C_∞|≤t₁, |C 2R−C_∞|≤t₂), then the octave slope [E 2R−E R]/log2 equals πK up to (t₁+t₂)/log2 — a DECAYING additive tail (t→0, NUMERIC t∼(a/R)^q, q≈1 counting-cutoff boundary layer) drives the octave slope to the EXACT πK at the tail rate, the lattice correction living entirely in the vanishing additive tail; K free, no 2/π assumed",
     paper := "foundation/docs/CONTINUUM_LIMIT_RIGOR_2026-07-07.md §Lean; NUMERIC foundation/experiments/ep_kuramoto/continuum_limit_tail.py (octave-excess eps(R)=s(R)−π ∼ R^−q, q≈1>0 additive, bounded away from the multiplicative q=0)" }
 

@@ -147,7 +147,7 @@ namespace Foundation.Rung0
 def node_finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles :
     Foundation.Meta.NodeMeta :=
   { decl := ``finite_exactRealTwist_iff_antisymmetric_and_zeroDistinctTriangles,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .mathematics,
     title := "FINITE EXACT-REAL-TWIST CYCLE CRITERION: on a finite nonempty complete-directed real-lift site set, exactness is equivalent to antisymmetry plus zero sums on all pairwise-distinct oriented triangles",
     paper := "LMFORMAL-0015; finite nonempty complete-directed real-lift scope only; no sparse-graph, Circle-valued, non-abelian, dynamics, routing, addressing, learning, memory, experiment, or capability claim" }
 

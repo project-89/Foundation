@@ -651,47 +651,47 @@ theorem topOne_stable_of_additive_fold_error [Fintype candidate]
 /-! ## Registered theorem nodes -/
 
 def node_balanced_leafCount_sandwich : NodeMeta :=
-  { decl := ``balanced_leafCount_sandwich, rung := 0, kind := .proven,
+  { decl := ``balanced_leafCount_sandwich, rung := 0, kind := .proven, root := .unrooted,
     title := "Full-depth finite parent fibers with minimum and maximum branching place leaf count between c_min^D and c_max^D; inequality directions are explicit",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layers G-H" }
 
 def node_balanced_depth_log_sandwich : NodeMeta :=
-  { decl := ``balanced_depth_log_sandwich, rung := 0, kind := .proven,
+  { decl := ``balanced_depth_log_sandwich, rung := 0, kind := .proven, root := .unrooted,
     title := "Balanced full-depth branching gives clog_(c_max)(leaves)<=D<=log_(c_min)(leaves), exposing the corrected opposite roles of maximum and minimum branching",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer G" }
 
 def node_contraction_depth_le_log : NodeMeta :=
-  { decl := ``contraction_depth_le_log, rung := 0, kind := .proven,
+  { decl := ``contraction_depth_le_log, rung := 0, kind := .proven, root := .unrooted,
     title := "A nonempty terminal layer under genuine c-fold contraction c*next<=current has depth at most Nat.log c of the initial size, for c>1",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer G" }
 
 def node_boundedTraversal_with_logDepth : NodeMeta :=
-  { decl := ``boundedTraversal_with_logDepth, rung := 0, kind := .proven,
+  { decl := ``boundedTraversal_with_logDepth, rung := 0, kind := .proven, root := .unrooted,
     title := "At most b scored candidates per level plus explicit endpoint work is bounded by endpoint+b*log_c(initial-size) under genuine contraction; no latency claim",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer G" }
 
 def node_topOne_stable_of_pairwise_error : NodeMeta :=
-  { decl := ``topOne_stable_of_pairwise_error, rung := 0, kind := .proven,
+  { decl := ``topOne_stable_of_pairwise_error, rung := 0, kind := .proven, root := .unrooted,
     title := "A unique exact winner margin strictly above a supplied pairwise score-difference error preserves the folded top-one winner",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer H" }
 
 def node_topOneSelector_invariant_of_pairwise_error : NodeMeta :=
-  { decl := ``topOneSelector_invariant_of_pairwise_error, rung := 0, kind := .proven,
+  { decl := ``topOneSelector_invariant_of_pairwise_error, rung := 0, kind := .proven, root := .unrooted,
     title := "Every deterministic selector satisfying the repository top-one contract is invariant under an explicit pairwise score-error margin",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer H" }
 
 def node_topOne_stable_of_foldErrorEnvelope : NodeMeta :=
-  { decl := ``topOne_stable_of_foldErrorEnvelope, rung := 0, kind := .proven,
+  { decl := ``topOne_stable_of_foldErrorEnvelope, rung := 0, kind := .proven, root := .unrooted,
     title := "The core Lipschitz-amplified multilevel fold-error envelope preserves top-one selection under the existing strict 2E pointwise margin contract",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer H" }
 
 def node_topOne_stable_of_additive_fold_error : NodeMeta :=
-  { decl := ``topOne_stable_of_additive_fold_error, rung := 0, kind := .proven,
+  { decl := ``topOne_stable_of_additive_fold_error, rung := 0, kind := .proven, root := .unrooted,
     title := "Nonexpansive multilevel folds have the core additive error envelope, whose doubled pointwise margin preserves the unique top-one winner",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layer H" }
 
 def node_topOne_stable_of_candidateDirectedFoldProcess : NodeMeta :=
-  { decl := ``topOne_stable_of_candidateDirectedFoldProcess, rung := 0, kind := .proven,
+  { decl := ``topOne_stable_of_candidateDirectedFoldProcess, rung := 0, kind := .proven, root := .unrooted,
     title := "A populated multilevel directed quotient process derives every local score error from the actual aggregate theorem and a Lipschitz score map, accumulates the envelope, and preserves the strict top-one winner",
     paper := "NPD-Fold geometric coarsening intake RSCH-2f74eb67bf4fd7bd9b42, layers E and H" }
 

@@ -843,6 +843,7 @@ def node_sizeParametric_joint_process_capstone : NodeMeta :=
   { decl := ``sizeParametric_joint_process_capstone
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "NORMALIZED FIXED-m DISCRETE JOINT PHASE/CLR LAW FOR EVERY m: the canonical raw-capacity-m path decodes to actualField, has an exact positive product of frozen physical rate/clock atoms, and terminates in every-action absorption"
     paper := "OSCILLATORY_SYSTEM_REALIZATION Phase 43" }
 

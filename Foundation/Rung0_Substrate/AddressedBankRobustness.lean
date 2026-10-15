@@ -34,7 +34,7 @@ theorem addressedBank_query_error_zero {ι V : Type*} [Fintype ι]
   simp
 
 def node_addressedBank_query_error_le : NodeMeta :=
-  { decl := ``addressedBank_query_error_le, rung := 0, kind := .proven,
+  { decl := ``addressedBank_query_error_le, rung := 0, kind := .proven, root := .scaffold,
     title := "ADDRESSED-BANK QUERY ROBUSTNESS BOUND: absolute scalar readout error is bounded by bank norm times cue perturbation norm; SCOPE: deterministic Lipschitz bound only — no noise law, learned robustness, or capacity curve",
     paper := "LMHYP-0006 formal boundary; Cauchy–Schwarz consequence of AddressedBank.lean" }
 

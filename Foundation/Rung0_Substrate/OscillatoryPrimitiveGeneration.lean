@@ -227,6 +227,7 @@ def node_generatedReceipt_sound : NodeMeta :=
   { decl := ``PrimitiveGenerationSpecification.generatedReceipt_sound
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "PRIMITIVE-GENERATION CAPSTONE SHAPE (CONDITIONAL): if every admissible oscillator/coupling state generates a receipt accepted by one fixed six-layer realization, then each state has a primitive-bound receipt carrying all system guarantees; existence remains OSR-C2, not asserted"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-C2" }
 
@@ -234,6 +235,7 @@ def node_bareCoupling_does_not_determine_topology : NodeMeta :=
   { decl := ``bareCoupling_does_not_determine_topology
     rung := 0
     kind := .proven
+    root := .rooted
     title := "PRIMITIVE UNDERDETERMINATION CONTROL: Foundation's bare nonnegative Coupling carrier admits both empty and linked two-site supports, so graph emergence requires a dynamics/selection theorem or checked topology receipt"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-G1" }
 

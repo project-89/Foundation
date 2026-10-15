@@ -119,6 +119,7 @@ def node_actualTimedOscillatorBinding : NodeMeta :=
   { decl := ``actualTimed_phasorSquaredJumpVariation_transport_and_bound
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "ACTUAL TIMED OSCILLATOR BINDING: the shared dyadic Kuramoto system's canonical clock, Gibbs initial law, actual kernel, and phasor embedding instantiate one finite-horizon timed-word probability law with exact forget/count marginals and transported skeleton squared-jump control"
     paper := "Finite-horizon timed-word binding only; no endpoint law or stochastic-process convergence claim" }
 

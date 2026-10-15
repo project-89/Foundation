@@ -217,12 +217,12 @@ theorem directNonreciprocalFlow_no_scalarPotential
   linarith
 
 def node_directPhaseComponent_basisLine_hasDerivAt : NodeMeta :=
-  { decl := ``directPhaseComponent_basisLine_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``directPhaseComponent_basisLine_hasDerivAt, rung := 0, kind := .proven, root := .unrooted,
     title := "DIRECT PHASE FIELD CROSS-PARTIAL: at the explicit zero phase, the i←j component differentiated along basis j is K_ij because cos(0)=1; orientation and sign are visible",
     paper := "BIPARTITE_NONRECIPROCITY_2026-07-08.md §3; LMFORMAL-0003" }
 
 def node_directNonreciprocalFlow_no_scalarPotential : NodeMeta :=
-  { decl := ``directNonreciprocalFlow_no_scalarPotential, rung := 0, kind := .proven,
+  { decl := ``directNonreciprocalFlow_no_scalarPotential, rung := 0, kind := .proven, root := .unrooted,
     title := "DIRECT NONRECIPROCAL FLOW OBSTRUCTION: if one distinct pair has K_ij≠K_ji, the directly postulated finite phase field F_i=Σ_j K_ij sin(φ_j−φ_i) is not −∇Φ for any global C² scalar Φ; explicit cross partials at zero contradict Clairaut; no routing, Lyapunov, stability, EP, or capability claim",
     paper := "BIPARTITE_NONRECIPROCITY_2026-07-08.md §3; LMFORMAL-0003" }
 
@@ -601,7 +601,7 @@ theorem nonreciprocalPowerWitness_gain_one_not_nonpositive :
   norm_num
 
 def node_gainControlledNonreciprocalFlow_one : NodeMeta :=
-  { decl := ``gainControlledNonreciprocalFlow_one, rung := 0, kind := .proven,
+  { decl := ``gainControlledNonreciprocalFlow_one, rung := 0, kind := .proven, root := .unrooted,
     title := "GAIN-CONTROLLED UNIT SEAM: gain=1 recovers the accepted direct nonreciprocal field exactly because gain scales only its antisymmetric residual",
     paper := "LMFORMAL-0018" }
 

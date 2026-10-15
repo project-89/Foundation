@@ -281,6 +281,7 @@ def node_oscillatorPathTightnessSeam : NodeMeta :=
   { decl := ``TightIdentifiedUniqueCertificate.tendsto
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "OSCILLATOR PATH-LAW SEAM: polygonal finite-word interpolation is continuous with an exact variation modulus, and tightness plus cluster identification plus uniqueness forces weak convergence"
     paper := "Prokhorov compact-carrier construction; actual stochastic tightness remains an explicit obligation" }
 

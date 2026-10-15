@@ -164,13 +164,13 @@ theorem renyi2_eq_capacity_add (K : ℝ) :
 
 /-- Capacity = entropy deficit from uniform (LT-64 Thm 2.1's content, definitional bridge). -/
 def node_capacity_entropy_deficit : NodeMeta :=
-  { decl := ``channelCapacity_eq_entropy_deficit, rung := 0, kind := .proven,
+  { decl := ``channelCapacity_eq_entropy_deficit, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-64 Thm 2.1 (bridge): C(β) = log 2π − S_vM(β) — capacity is the entropy deficit from uniform; also C = zpe − β(1−R₀) on the LT-57 nodes (channelCapacity_eq_zpe_sub) and C(0)=0 (the correct half of Cor 2.2; its β→∞ half is WRONG, survey ERROR 1)",
     paper := "corpus information_theoretic_bridge_theorem.md Thm 2.1 (operational MI meaning carried); foundation/docs/SHANNON_INFORMATION_SURVEY_2026-07-03.md §3.2, Tier-1 items 1+3" }
 
 /-- The capacity derivative node — the LT-78 refutation. -/
 def node_channelCapacity_deriv : NodeMeta :=
-  { decl := ``channelCapacity_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``channelCapacity_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "dC/dβ = β·χ > 0 — kernel-refutes LT-78 Cor 9.2's dC/dK=R₀ (capacity-as-CLR-objective FALSE: argmax χ=2/r ≠ CLR fixed point R₀=2K/r); positivity corollary channelCapacity_deriv_pos rides R0_deriv_pos; retires LT-64 §8 roadmap item",
     paper := "coulomb_gas_schwinger_correspondence.md:882-899 REFUTED; information_theoretic_bridge_theorem.md §8; foundation/docs/SHANNON_INFORMATION_SURVEY_2026-07-03.md ERROR 3 + §3.4, Tier-1 item 2" }
 
@@ -182,7 +182,7 @@ def node_clrPotential_capacity_decomp : NodeMeta :=
 
 /-- LT-68 Cor 4.2b — Rényi-2 ↔ capacity at doubled coupling. -/
 def node_renyi2_capacity : NodeMeta :=
-  { decl := ``renyi2_eq_capacity_add, rung := 0, kind := .proven,
+  { decl := ``renyi2_eq_capacity_add, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-68 Cor 4.2b: S₂(K) = C(2K) + 2K(1−R₀(2K)) (= zpe(2K)) — Rényi-2 purity is capacity at doubled coupling plus the coherence-deficit term; S₂'s Parseval identification −log Σpₙ² is CARRIED (Σ Iₙ² = I₀(2K) not migrated)",
     paper := "corpus entanglement_spectral_entropy_theorem.md Thm 4.1 + Cor 4.2b; foundation/docs/SHANNON_INFORMATION_SURVEY_2026-07-03.md Tier-1 item 5 (Parseval = Tier-2 item 8)" }
 

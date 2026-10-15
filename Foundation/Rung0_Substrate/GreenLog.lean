@@ -213,43 +213,43 @@ theorem greenDiff_le_continuum {ι : Type*} (S : Finset ι) (κ : ι → ℝ × 
 
 /-- Lattice symbol nonnegativity node. -/
 def node_latticeSymbol_nonneg : NodeMeta :=
-  { decl := ``latticeSymbol_nonneg, rung := 0, kind := .proven,
+  { decl := ``latticeSymbol_nonneg, rung := 0, kind := .proven, root := .mathematics,
     title := "2D lattice Laplacian symbol λ(k)=4−2cos k₁−2cos k₂ ≥ 0 (positive-semidefinite; cos ≤ 1) — the symbol whose inverse is the lattice Green function; K/model NOWHERE",
     paper := "foundation/docs/GREEN_LOG_LEMMA_2026-07-08.md §2; mathlib Real.cos_le_one" }
 
 /-- Lattice symbol positivity off the zero mode node. -/
 def node_latticeSymbol_pos : NodeMeta :=
-  { decl := ``latticeSymbol_pos, rung := 0, kind := .proven,
+  { decl := ``latticeSymbol_pos, rung := 0, kind := .proven, root := .mathematics,
     title := "2D lattice symbol λ(k) > 0 off the zero mode (cos k₁ < 1 ∨ cos k₂ < 1) — the 'k ≠ 0' condition under which the Green summand (1−cos(k·x))/λ(k) is well-defined; the removed constant/zero mode is the grounding; K/model NOWHERE",
     paper := "foundation/docs/GREEN_LOG_LEMMA_2026-07-08.md §2; mathlib Real.cos_le_one" }
 
 /-- Upper pinch node — λ(k) ≤ ‖k‖² (the MS-load-bearing half). -/
 def node_latticeSymbol_le_normSq : NodeMeta :=
-  { decl := ``latticeSymbol_le_normSq, rung := 0, kind := .proven,
+  { decl := ``latticeSymbol_le_normSq, rung := 0, kind := .proven, root := .mathematics,
     title := "GREEN-LOG upper pinch: λ(k) ≤ k₁²+k₂² = ‖k‖² (from 1−x²/2 ≤ cos x) — the lattice symbol dominated by the continuum symbol; gives 1/λ ≥ 1/‖k‖², so G(0)−G(x) ≥ Σ(1−cos)/‖k‖², whose classical (1/2π)ln|x| leading term yields the McBryan–Spencer power law |x|^{−1/(2πK)} with the EXACT exponent constant. K/model NOWHERE",
     paper := "foundation/docs/GREEN_LOG_LEMMA_2026-07-08.md §2,§3 (MS discharge); mathlib Real.one_sub_sq_div_two_le_cos" }
 
 /-- Lower pinch node — 4‖k‖² ≤ π²λ(k) on the Brillouin zone (the H2 half). -/
 def node_latticeSymbol_ge : NodeMeta :=
-  { decl := ``latticeSymbol_ge, rung := 0, kind := .proven,
+  { decl := ``latticeSymbol_ge, rung := 0, kind := .proven, root := .mathematics,
     title := "GREEN-LOG lower pinch: 4(k₁²+k₂²) ≤ π²·λ(k) on |kᵢ| ≤ π, i.e. λ(k) ≥ (4/π²)‖k‖² (Jordan-type, from cos x ≤ 1−(2/π²)x²) — the lattice symbol bounded below by a constant multiple of the continuum symbol; certifies the NONDEGENERATE quadratic zero (4/π²)‖k‖² ≤ λ ≤ ‖k‖² that produces the 2D log. K/model NOWHERE",
     paper := "foundation/docs/GREEN_LOG_LEMMA_2026-07-08.md §2; mathlib Real.cos_le_one_sub_mul_cos_sq" }
 
 /-- Green difference nonnegativity node — G(0) ≥ G(x). -/
 def node_greenDiff_nonneg : NodeMeta :=
-  { decl := ``greenDiff_nonneg, rung := 0, kind := .proven,
+  { decl := ``greenDiff_nonneg, rung := 0, kind := .proven, root := .mathematics,
     title := "GREEN-LOG finite-volume Green difference G_Λ(0)−G_Λ(x) ≥ 0 (spectral Fourier-mode sum Σ_{k≠0}(1−cos(k·x))/λ(k) over a finite mode set) — the lattice Green function is maximal at the origin; a finite sum of nonnegative modes. greenDiff is DEFINED as the spectral sum (the (−Δ)⁻¹ identification is carried). K/model NOWHERE",
     paper := "foundation/docs/GREEN_LOG_LEMMA_2026-07-08.md §2,§5; mathlib Finset.sum_nonneg/div_nonneg" }
 
 /-- Lattice ≥ continuum summed node — the MS-discharge lower bound. -/
 def node_greenDiff_ge_continuum : NodeMeta :=
-  { decl := ``greenDiff_ge_continuum, rung := 0, kind := .proven,
+  { decl := ``greenDiff_ge_continuum, rung := 0, kind := .proven, root := .mathematics,
     title := "GREEN-LOG lattice ≥ continuum (summed): Σ(1−cos(κ·x))/‖κ‖² ≤ greenDiff — the finite-volume Green difference dominates the continuum-symbol sum mode-by-mode (rides the upper pinch). Composed with the classical Σ(1−cos)/‖k‖² ~ (1/2π)ln|x| (paper-level), gives G(0)−G(x) ≥ (1/2π)ln|x|−O(1) — the exact input the McBryan–Spencer bound needs for |x|^{−1/(2πK)}. K/model NOWHERE",
     paper := "foundation/docs/GREEN_LOG_LEMMA_2026-07-08.md §3 (MS discharge); rides latticeSymbol_le_normSq; McBryanSpencer.lean §1.6" }
 
 /-- Lattice ≤ (π²/4)·continuum summed node — the H2-direction upper bound (two-sided sandwich). -/
 def node_greenDiff_le_continuum : NodeMeta :=
-  { decl := ``greenDiff_le_continuum, rung := 0, kind := .proven,
+  { decl := ``greenDiff_le_continuum, rung := 0, kind := .proven, root := .mathematics,
     title := "GREEN-LOG lattice ≤ (π²/4)·continuum (summed): greenDiff ≤ (π²/4)Σ(1−cos(κ·x))/‖κ‖² on the Brillouin zone (rides the lower pinch) — with greenDiff_ge_continuum the two-sided sandwich Σ(1−cos)/‖k‖² ≤ greenDiff ≤ (π²/4)Σ(1−cos)/‖k‖²; composed with the classical continuum log gives the two-sided log bound (1/2π)ln|x|−C ≤ G(0)−G(x) ≤ (π/8)ln|x|+C (the EXACT matching 1/2π is paper-level). K/model NOWHERE",
     paper := "foundation/docs/GREEN_LOG_LEMMA_2026-07-08.md §3,§4 (H2 discharge, two-sided); rides latticeSymbol_ge; VortexMarginality.lean:175 (qlro_amplitude)" }
 

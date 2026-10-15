@@ -342,7 +342,7 @@ theorem kuramoto_converges_to_PLMs (x : EuclideanSpace ℝ (Fin n)) :
 /-! ### Node records -/
 
 def node_kuramoto_exists_global_hasDerivAt : NodeMeta :=
-  { decl := ``kuramoto_exists_global_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``kuramoto_exists_global_hasDerivAt, rung := 0, kind := .proven, root := .rooted,
     title := "Global existence for the Kuramoto field: through every initial point a trajectory with HasDerivAt γ (−∇H(γ t)) t for ALL t (manifold integral curve → native HasDerivAt)",
     paper := "mathlib exists_isMIntegralCurve_of_isMIntegralCurveOn + IsPicardLindelof; Ascent-law arc Stage 6 (global existence)" }
 

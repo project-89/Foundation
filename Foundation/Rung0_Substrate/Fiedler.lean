@@ -33,7 +33,7 @@ theorem fiedler_sum_zero {n : ℕ} (hn : 0 < n) (g : Fin n → ℝ) :
 
 /-- Node record. -/
 def node_fiedler_budget : NodeMeta :=
-  { decl := ``fiedler_sum_zero, rung := 0, kind := .proven,
+  { decl := ``fiedler_sum_zero, rung := 0, kind := .proven, root := .unrooted,
     title := "N-CLR-FIEDLER budget neutrality: Σ_i (g_i − ⟨g⟩) = 0 (structural channel can't move ⟨K⟩)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §3; LT-174 (Shannon-sensitive/Fiedler CLR)" }
 

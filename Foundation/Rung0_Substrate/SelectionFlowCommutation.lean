@@ -89,17 +89,17 @@ theorem selectionFlow_commutes_of_winnerMargins
     wn wp δn δp hn hn' hp hp'
 
 def node_channelMargin_preserves_residualSign : NodeMeta :=
-  { decl := ``channelMargin_preserves_residualSign, rung := 0, kind := .proven,
+  { decl := ``channelMargin_preserves_residualSign, rung := 0, kind := .proven, root := .mathematics,
     title := "Serial-plus-bypass residual sign is preserved when the supplied total channel error is smaller than the supplied nonzero residual margin",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 
 def node_pairedTopOneSelector_invariant : NodeMeta :=
-  { decl := ``pairedTopOneSelector_invariant, rung := 0, kind := .proven,
+  { decl := ``pairedTopOneSelector_invariant, rung := 0, kind := .proven, root := .controller,
     title := "Independent native/path winner-margin certificates preserve the budget-one candidate pair",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 
 def node_selectionFlow_commutes_of_winnerMargins : NodeMeta :=
-  { decl := ``selectionFlow_commutes_of_winnerMargins, rung := 0, kind := .proven,
+  { decl := ``selectionFlow_commutes_of_winnerMargins, rung := 0, kind := .proven, root := .controller,
     title := "Budget-one selection commutes with fixed candidate-level flow evaluation when both selected arms satisfy explicit winner-margin stability",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 

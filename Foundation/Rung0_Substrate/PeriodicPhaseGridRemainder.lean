@@ -579,6 +579,7 @@ def node_periodicGrid_fourRemaindersVanish : NodeMeta :=
   { decl := ``fourErrorTotal_dyadic_tendsto_zero
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "PERIODIC GRID REMAINDER CLOSURE: under periodic C3 energy and C4 observables, all four finite-generator consistency errors vanish along the dyadic phase meshes"
     paper := "Taylor remainder and thermal-slope closure of the finite noisy-oscillator grid bridge" }
 
@@ -586,6 +587,7 @@ def node_periodicGrid_seamExact : NodeMeta :=
   { decl := ``periodic_forward_seam_value
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "PHASE-SEAM EXACTNESS: cyclic neighbors crossing 0 = 2*pi differ from raw Taylor points by an integer winding and periodic lifts identify them exactly"
     paper := "Seam-safe periodic real-lift semantics for cyclic finite differences" }
 

@@ -152,43 +152,43 @@ theorem wta_nowinner_det (h₁ h₂ g : ℝ) :
 
 /-- T2: the readout-layer EP instantiation (FREE). -/
 def node_mouthCouplingEP : NodeMeta :=
-  { decl := ``mouthCouplingEP, rung := 0, kind := .proven,
+  { decl := ``mouthCouplingEP, rung := 0, kind := .proven, root := .mathematics,
     title := "MOUTH-LEARNS-BY-EP (FREE): finiteTempEP at ι := joint (substrate ⊕ output-oscillator) microstates, training one Mouth bond J — the readout learns by the SAME two-phase EP rule as the substrate (finiteTempEP is architecture-agnostic: arbitrary ι, arbitrary energy u, NO cosine). Instantiation, no new axiom",
     paper := "docs/MOUTH_LEAN_DESIGN_2026-07-08.md T2.2; docs/MULTIBAND_LEAN_OBLIGATIONS_2026-07-08.md; FiniteTempEP.lean:206 (general ι, general u)" }
 
 /-- T2: the readout bond's `hu` discharge (affine in J). -/
 def node_mouth_bond_hasDerivAt : NodeMeta :=
-  { decl := ``mouth_bond_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``mouth_bond_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "MOUTH bond hu discharge (CHEAP): a single output bond enters the joint energy AFFINELY in J (u J c = u₀ c + (J−J₀)·w c) ⇒ ∂_J u = w, one-line affine derivative — the readout's hu is strictly easier than the substrate's (a single bond is linear); w-agnostic (no cosine assumption)",
     paper := "docs/MOUTH_LEAN_DESIGN_2026-07-08.md T2.3 (affine-in-J discharge)" }
 
 /-- T2: the readout bond is EP-trainable with `hu` auto-discharged (FREE). -/
 def node_mouthCouplingEP_affine : NodeMeta :=
-  { decl := ``mouthCouplingEP_affine, rung := 0, kind := .proven,
+  { decl := ``mouthCouplingEP_affine, rung := 0, kind := .proven, root := .mathematics,
     title := "MOUTH bond EP-trainable (FREE, hu auto-discharged): for an affine-in-J output bond u J c = u₀ c + (J−J₀)·w c, ∂_J⟨L⟩_free = −∂_λ|₀⟨w⟩_nudged — the readout coupling is trained by the two-phase contrast of thermal averages of ∂_J u = w. Composes finiteTempEP + mouth_bond_hasDerivAt",
     paper := "docs/MOUTH_LEAN_DESIGN_2026-07-08.md T2.2/T2.3; HONEST scope: BOTH magnitude J AND phase δ EP-trainable (δ enters via cosine, ∂_δ u = J·sin; DELTA_QUESTION_2026-07-08.md, ERRATA E5, Zeeman.lean); shared carried caveat: estimator rides OPEN GAP-3 (multi-basin WTA sharpens it)" }
 
 /-- T3: the WTA clean-winner Hessian determinant (pure algebra). -/
 def node_wta_hess_det : NodeMeta :=
-  { decl := ``wta_hess_det, rung := 0, kind := .proven,
+  { decl := ``wta_hess_det, rung := 0, kind := .proven, root := .mathematics,
     title := "WTA clean-winner Hessian det: (h₁+g)(g−h₂)−g² = g(h₁−h₂)−h₁h₂ (the determinant of the WTA energy's Hessian at the intended winner (0,π); pure ring)",
     paper := "docs/MOUTH_LEAN_DESIGN_2026-07-08.md T3.4 (T3-L3a)" }
 
 /-- T3: the WTA clean-winner margin law (det>0 iff g·margin > product). -/
 def node_wta_clean_winner_iff : NodeMeta :=
-  { decl := ``wta_clean_winner_iff, rung := 0, kind := .proven,
+  { decl := ``wta_clean_winner_iff, rung := 0, kind := .proven, root := .mathematics,
     title := "WTA MARGIN LAW: (0,π) is a stable min (Hessian det>0) IFF h₁h₂ < g·(h₁−h₂) — inhibition beats product over margin. STATIC: says the winner basin EXISTS and is deepest, NOT that the settle reaches it (dynamical selection is OPEN, Flow/GAP-3)",
     paper := "docs/MOUTH_LEAN_DESIGN_2026-07-08.md T3.4 (T3-L3b); dynamical winner-selection leg OPEN (do NOT conflate with the static min condition)" }
 
 /-- T3: the WTA winner energy gap = twice the field margin. -/
 def node_wta_energy_gap : NodeMeta :=
-  { decl := ``wta_energy_gap, rung := 0, kind := .proven,
+  { decl := ``wta_energy_gap, rung := 0, kind := .proven, root := .mathematics,
     title := "WTA energy gap: E(π,0)−E(0,π)=2·(h₁−h₂) for E=−h₁cosψ₁−h₂cosψ₂+g cos(ψ₁−ψ₂) — the intended winner (0,π) is deeper by twice the field margin (basin-depth advantage)",
     paper := "docs/MOUTH_LEAN_DESIGN_2026-07-08.md T3.4 (T3-L3c)" }
 
 /-- T3: the WTA no-winner (averaging) failure-mode determinant. -/
 def node_wta_nowinner_det : NodeMeta :=
-  { decl := ``wta_nowinner_det, rung := 0, kind := .proven,
+  { decl := ``wta_nowinner_det, rung := 0, kind := .proven, root := .mathematics,
     title := "WTA no-winner (averaging) failure: the both-on (0,0) Hessian det (h₁−g)(h₂−g)−g² = h₁h₂−g(h₁+h₂) ⇒ (0,0) is a min iff g < h₁h₂/(h₁+h₂) (weak inhibition ⇒ layer averages, emits no symbol). Cure: raise g",
     paper := "docs/MOUTH_LEAN_DESIGN_2026-07-08.md T3.5 (failure mode 1)" }
 

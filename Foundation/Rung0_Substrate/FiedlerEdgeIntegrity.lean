@@ -341,32 +341,32 @@ Registry integration, claim mapping, and any credit decision belong to a distinc
 step. -/
 
 def node_weightedLaplacian_pairing_comm : NodeMeta :=
-  { decl := ``weightedLaplacian_pairing_comm, rung := 0, kind := .proven,
+  { decl := ``weightedLaplacian_pairing_comm, rung := 0, kind := .proven, root := .unrooted,
     title := "finite symmetric weighted Laplacian is self-adjoint under the ordered-row convention",
     paper := "LMFORMAL-0002 conditional Fiedler edge-integrity bridge" }
 
 def node_edgeLaplacian_pairing_self : NodeMeta :=
-  { decl := ``edgeLaplacian_pairing_self, rung := 0, kind := .proven,
+  { decl := ``edgeLaplacian_pairing_self, rung := 0, kind := .proven, root := .unrooted,
     title := "one unordered edge contributes exactly (v_a-v_b)^2, with no hidden factor two",
     paper := "LMFORMAL-0002 conditional Fiedler edge-integrity bridge" }
 
 def node_differentiableEdgeEigenbranch_derivative : NodeMeta :=
-  { decl := ``differentiableEdgeEigenbranch_derivative, rung := 0, kind := .proven,
+  { decl := ``differentiableEdgeEigenbranch_derivative, rung := 0, kind := .proven, root := .unrooted,
     title := "conditional one-edge eigenbranch derivative: lambda'(0) = (v_a-v_b)^2",
     paper := "LMFORMAL-0002; branch existence and multiplicity remain an explicit frontier" }
 
 def node_simpleFiedlerEdgeEigenbranch_derivative : NodeMeta :=
-  { decl := ``simpleFiedlerEdgeEigenbranch_derivative, rung := 0, kind := .proven,
+  { decl := ``simpleFiedlerEdgeEigenbranch_derivative, rung := 0, kind := .proven, root := .unrooted,
     title := "simple-Fiedler edge derivative: eigenspace simplicity identifies the normalized branch with the canonical Fiedler vector up to sign, giving lambda'(0)=(f_a-f_b)^2",
     paper := "LMFORMAL-0002; differentiable branch existence remains an explicit frontier" }
 
 def node_finiteStep_positiveIntegrity : NodeMeta :=
-  { decl := ``finiteStep_positiveIntegrity, rung := 0, kind := .proven,
+  { decl := ``finiteStep_positiveIntegrity, rung := 0, kind := .proven, root := .mathematics,
     title := "scalar finite-step positivity lemma under an explicit remainder budget smaller than lambda_0",
     paper := "LMFORMAL-0002; perturbation bound is a premise, not inferred from first order" }
 
 def node_simpleFiedlerBranch_finiteStep_positiveIntegrity : NodeMeta :=
-  { decl := ``simpleFiedlerBranch_finiteStep_positiveIntegrity, rung := 0, kind := .proven,
+  { decl := ``simpleFiedlerBranch_finiteStep_positiveIntegrity, rung := 0, kind := .proven, root := .unrooted,
     title := "simple-Fiedler branch remains positive at a finite edge step under an explicit branch-value remainder budget",
     paper := "LMFORMAL-0002; branch and remainder bound are premises, not inferred from first order" }
 
@@ -517,7 +517,7 @@ theorem equalWeightK3_repeatedFiedler_edgeGap_not_unique :
 
 def node_equalWeightK3_repeatedFiedler_edgeGap_not_unique : Foundation.Meta.NodeMeta :=
   { decl := ``equalWeightK3_repeatedFiedler_edgeGap_not_unique,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .unrooted,
     title := "REPEATED-FIEDLER EDGE-GAP NONUNIQUENESS: equal-weight K3 has least positive eigenvalue 3 with two zero-sum unit eigenvectors whose squared gap on edge {0,1} is respectively 2 and 0; a scalar edge derivative is not canonical without eigendirection selection",
     paper := "LMFORMAL-0011; finite repeated-eigenspace witness only; no branch-existence or controller claim" }
 

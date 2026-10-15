@@ -84,19 +84,19 @@ theorem tau_star_coherent_pos {c : ℝ} (hc : R0 (2 / π) ≤ c) : 0 < c := by
 
 /-- The edge identity: the legality band's hot edge is the BKT line, `R₀(K/D)=τ* ↔ β=K_BKT`. -/
 def node_band_edge_is_KBKT : NodeMeta :=
-  { decl := ``band_edge_is_KBKT, rung := 0, kind := .proven,
+  { decl := ``band_edge_is_KBKT, rung := 0, kind := .proven, root := .mathematics,
     title := "the legality band's hot edge IS the BKT line: R₀(K/D)=τ* ↔ β=K/D=K_BKT=2/π (kernel, via R₀ strict-mono injectivity on [0,∞)) — 2/π stays IMPORTED; this pins WHERE the edge sits (the edge locus), not 2/π itself; graph-local per-bond analogue of the 2D-XY BKT line",
     paper := "foundation/docs/EDGE_LAW_PINNING_2026-07-04.md §1-2; certs/lt03_decalibration/decalibration_cert.py:13-16,102-107; rides R0Monotone.R0_strictMonoOn" }
 
 /-- The D_high corollary: at the edge, D_high = πK/2 (β = 2/π exactly). -/
 def node_band_edge_D_high : NodeMeta :=
-  { decl := ``band_edge_D_high, rung := 0, kind := .proven,
+  { decl := ``band_edge_D_high, rung := 0, kind := .proven, root := .mathematics,
     title := "band-edge noise D_high = π·K/2 (kernel corollary): the hot edge pins K/D = 2/π so the largest band-legal noise is πK/2 (K=2 ⇒ D=π) — LT-03's D_high form, β_edge = 2/π exactly",
     paper := "foundation/docs/EDGE_LAW_PINNING_2026-07-04.md §1; LT03_DECALIBRATION_2026-06-24.md:13,23-26" }
 
 /-- The τ*-coherence positivity margin feeding the grounded-Laplacian weight hypothesis. -/
 def node_tau_star_coherent_pos : NodeMeta :=
-  { decl := ``tau_star_coherent_pos, rung := 0, kind := .proven,
+  { decl := ``tau_star_coherent_pos, rung := 0, kind := .proven, root := .mathematics,
     title := "τ*-coherent bond ⇒ cos > 0: R₀(2/π) > 0.3031 > 0 (rides R0Interval kernel bound), so band-edge coherence forces positive effective weights w_ij = K_ij cos — discharges the GroundedLaplacian PD-Hessian sign hypothesis from the edge",
     paper := "foundation/docs/EDGE_LAW_PINNING_2026-07-04.md §2(e); ties GroundedLaplacian.lean weight hypothesis; rides R0Interval.R0_two_div_pi_bound" }
 

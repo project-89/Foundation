@@ -231,31 +231,31 @@ theorem zpe_eq_integral (β : ℝ) (hβ : 0 ≤ β) :
 
 /-- Supporting analytic fact: `I₁ > 0` on `K > 0`. -/
 def node_I1_pos : NodeMeta :=
-  { decl := ``I1_pos, rung := 0, kind := .proven,
+  { decl := ``I1_pos, rung := 0, kind := .proven, root := .mathematics,
     title := "I₁(K) > 0 for K > 0 (π−θ reflection: π·I₁ = ∫₀^{π/2}(e^{K cos u} − e^{−K cos u})cos u > 0) — supporting fact for LT-57's dictionary",
     paper := "corpus 57_entropy_spectrum_correspondence_theorem.md (supporting; Bessel positivity)" }
 
 /-- LT-57 Theorem 3.1 — the central identity. -/
 def node_massGap_eq_neg_log_R0 : NodeMeta :=
-  { decl := ``massGap_eq_neg_log_R0, rung := 0, kind := .proven,
+  { decl := ``massGap_eq_neg_log_R0, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-57 Thm 3.1 (central identity): mass gap m = −log C — the gap IS minus-log-coherence (m = log(I₀/I₁), C = R₀ = I₁/I₀)",
     paper := "corpus 57_entropy_spectrum_correspondence_theorem.md Thm 3.1 (LT-53 transfer matrix λₙ = 2πIₙ is carried context)" }
 
 /-- LT-57 Corollary 3.2 — coherence is the exponentially damped gap. -/
 def node_R0_eq_exp_neg_massGap : NodeMeta :=
-  { decl := ``R0_eq_exp_neg_massGap, rung := 0, kind := .proven,
+  { decl := ``R0_eq_exp_neg_massGap, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-57 Cor 3.2: C = e^{−m} — coherence is the exponentially damped mass gap (inverse of Thm 3.1)",
     paper := "corpus 57_entropy_spectrum_correspondence_theorem.md Cor 3.2" }
 
 /-- LT-57 Theorem 3.5 — susceptibility; rides the existing `hasDerivAt_R0`. -/
 def node_susceptibility_eq : NodeMeta :=
-  { decl := ``susceptibility_eq, rung := 0, kind := .proven,
+  { decl := ``susceptibility_eq, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-57 Thm 3.5: susceptibility χ = dC/dβ = 1 − C² − C/β — rides the kernel-certified hasDerivAt_R0 (BesselDeriv); correspondence made explicit",
     paper := "corpus 57_entropy_spectrum_correspondence_theorem.md Thm 3.5" }
 
 /-- LT-57 Theorem 3.3 — zero-point energy accumulates the coherence deficit. -/
 def node_zpe_integral : NodeMeta :=
-  { decl := ``zpe_eq_integral, rung := 0, kind := .proven,
+  { decl := ``zpe_eq_integral, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-57 Thm 3.3: ZPE = ∫₀^β (1−C) — zero-point energy accumulates the coherence deficit (differential form d/dβ ZPE = 1 − C also proven, zpe_hasDerivAt)",
     paper := "corpus 57_entropy_spectrum_correspondence_theorem.md Thm 3.3; Thm 4.1 recursion PROMOTED (BesselFamily.lean, spectralRatio_recurrence); Thm 3.6+4.2+Cor 4.3 bijection / Thm 5.1 Third-Law limits are carried physics, not migrated" }
 

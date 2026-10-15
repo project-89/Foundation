@@ -318,12 +318,12 @@ theorem kuramotoEnergy_two_step_transport
 /-! ### Rung-0 node records -/
 
 def node_totalMass_eq_of_fiber_conservative : NodeMeta :=
-  { decl := ``totalMass_eq_of_fiber_conservative, rung := 0, kind := .proven,
+  { decl := ``totalMass_eq_of_fiber_conservative, rung := 0, kind := .proven, root := .unrooted,
     title := "Conservative sibling split preserves total mass: exact parent-fiber child sums imply exact global mass equality",
     paper := "Nursery topology-transport kernel; static finite-sum identity only" }
 
 def node_totalCoupling_eq_of_fiber_conservative : NodeMeta :=
-  { decl := ``totalCoupling_eq_of_fiber_conservative, rung := 0, kind := .proven,
+  { decl := ``totalCoupling_eq_of_fiber_conservative, rung := 0, kind := .proven, root := .unrooted,
     title := "Conservative sibling split preserves total ordered coupling: exact child block sums reproduce the parent coupling",
     paper := "Nursery topology-transport kernel; directed finite couplings allowed" }
 

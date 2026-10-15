@@ -509,37 +509,37 @@ the visible `z < 6` premise; it does not certify the still-open sustainability c
 -/
 
 def node_plane_wave_current_balance : NodeMeta :=
-  { decl := ``planeWaveCurrent_directional_hasDerivAt, rung := 2, kind := .proven,
+  { decl := ``planeWaveCurrent_directional_hasDerivAt, rung := 2, kind := .proven, root := .unrooted,
     title := "Plane-wave Kuramoto current: its zero-twist directional derivative reads the bond-vector sum",
     paper := "docs/Z4_COHERENCE_SELECTION_2026-07-21.md §2" }
 
 def node_plane_wave_energy_stiffness : NodeMeta :=
-  { decl := ``planeWaveEnergy_directional_second_response, rung := 2, kind := .proven,
+  { decl := ``planeWaveEnergy_directional_second_response, rung := 2, kind := .proven, root := .unrooted,
     title := "Plane-wave Kuramoto energy: zero-twist second directional response is the bond-frame quadratic form",
     paper := "docs/Z4_COHERENCE_SELECTION_2026-07-21.md §2" }
 
 def node_five_arm_parity_obstruction : NodeMeta :=
-  { decl := ``no_balanced_unit_tight_frame_fin5_dim3', rung := 2, kind := .proven,
+  { decl := ``no_balanced_unit_tight_frame_fin5_dim3', rung := 2, kind := .proven, root := .unrooted,
     title := "Five-arm parity obstruction: no equal-response balanced unit tight frame exists in ℝ³",
     paper := "docs/Z4_COHERENCE_SELECTION_2026-07-21.md §3" }
 
 def node_four_arm_tetrahedral_rigidity : NodeMeta :=
-  { decl := ``balanced_unit_tight_four_equiangular, rung := 2, kind := .proven,
+  { decl := ``balanced_unit_tight_four_equiangular, rung := 2, kind := .proven, root := .unrooted,
     title := "Four-arm rigidity: balance plus isotropic unit stiffness forces the tetrahedral Gram matrix",
     paper := "docs/Z4_COHERENCE_SELECTION_2026-07-21.md §4" }
 
 def node_conditional_z4_selector : NodeMeta :=
-  { decl := ``coherent_spanning_corridor_forces_z4, rung := 2, kind := .proven,
+  { decl := ``coherent_spanning_corridor_forces_z4, rung := 2, kind := .proven, root := .unrooted,
     title := "CONDITIONAL z=4 selector: 3D spanning + homogeneous balance/tightness response premises + explicit z<6 ceiling force z=4",
     paper := "docs/Z4_COHERENCE_SELECTION_2026-07-21.md §5" }
 
 def node_raw_energy_coordination_no_go : NodeMeta :=
-  { decl := ``planeWaveEnergy_zero_prefers_more_bonds, rung := 2, kind := .proven,
+  { decl := ``planeWaveEnergy_zero_prefers_more_bonds, rung := 2, kind := .proven, root := .unrooted,
     title := "Raw-energy no-go: synchronized Kuramoto energy at fixed positive per-bond coupling favors larger coordination",
     paper := "docs/Z4_COHERENCE_SELECTION_2026-07-21.md §6" }
 
 def node_weighted_z5_counterexample : NodeMeta :=
-  { decl := ``weightedFiveStar_counterexample, rung := 2, kind := .proven,
+  { decl := ``weightedFiveStar_counterexample, rung := 2, kind := .proven, root := .unrooted,
     title := "Weighted z=5 counterexample: unequal positive responses evade the homogeneous parity obstruction",
     paper := "docs/Z4_COHERENCE_SELECTION_2026-07-21.md §7" }
 

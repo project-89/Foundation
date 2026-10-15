@@ -33,7 +33,7 @@ theorem addressedBank_update_readout_other {ι V : Type*} [Fintype ι]
   simp [Function.update, h]
 
 def node_addressedBank_update_readout_other : NodeMeta :=
-  { decl := ``addressedBank_update_readout_other, rung := 0, kind := .proven,
+  { decl := ``addressedBank_update_readout_other, rung := 0, kind := .proven, root := .scaffold,
     title := "SELECTIVE ADDRESSED-BANK REVISION: changing one scalar payload leaves every distinct orthonormal cue readout exactly unchanged; SCOPE: supplied coordinate update under exact orthogonality — no learned plasticity or Nursery behavior",
     paper := "LMHYP-0010 formal boundary; selective-update consequence of AddressedBank.lean" }
 

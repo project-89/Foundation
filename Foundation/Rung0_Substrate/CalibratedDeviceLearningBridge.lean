@@ -447,6 +447,7 @@ def node_calibratedDeviceBridge_closesCanonicalLeaves : NodeMeta :=
   { decl := ``calibratedDeviceBridge_closesCanonicalLeaves
     rung := 0
     kind := .proven
+    root := .controller
     title := "CALIBRATED DEVICE BRIDGE: a fresh rational calibration gate plus decomposed write, score, residual, energy, and capital enclosures compile to the canonical Physical Nursery leaf receipts; invalid calibration quarantines, and empirical conformance remains external"
     paper := "CalibratedDeviceLearningBridge.lean; EXPERIMENTAL_HARDWARE_BRIDGE_2026-08-19; SKYRMION_NATIVE_SUBSTRATE_V2" }
 

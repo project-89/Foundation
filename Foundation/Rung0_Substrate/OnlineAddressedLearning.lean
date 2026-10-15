@@ -127,17 +127,17 @@ end OnlineAddressedLearning
 /-! ### Node records — only the load-bearing one-step laws. -/
 
 def node_addressedTargetError_after_delta : NodeMeta :=
-  { decl := ``addressedTargetError_after_delta, rung := 0, kind := .proven,
+  { decl := ``addressedTargetError_after_delta, rung := 0, kind := .proven, root := .scaffold,
     title := "ONLINE DELTA ERROR LAW: w' = w + η(y-⟪w,c⟫)c multiplies the addressed error exactly by 1-η⟪c,c⟫; SCOPE: one deterministic linear-readout step, not a continual-learning or noisy-convergence theorem",
     paper := "formal bridge from AddressedBank and RetentionPlasticity to an explicit online update rule" }
 
 def node_addressedDelta_unit_strictly_contracts : NodeMeta :=
-  { decl := ``addressedDelta_unit_strictly_contracts, rung := 0, kind := .proven,
+  { decl := ``addressedDelta_unit_strictly_contracts, rung := 0, kind := .proven, root := .scaffold,
     title := "DELTA-RULE CONTRACTION FENCE: for a unit cue, 0<η<2 strictly reduces every nonzero addressed error; endpoints remain explicit (η=0 is vacuous, η=2 need not contract)",
     paper := "exact consequence of addressedTargetError_after_delta; step-size boundary companion to the η>2 expansion theorem" }
 
 def node_addressedDelta_collateral_displacement : NodeMeta :=
-  { decl := ``addressedDelta_collateral_displacement, rung := 0, kind := .proven,
+  { decl := ``addressedDelta_collateral_displacement, rung := 0, kind := .proven, root := .scaffold,
     title := "ONLINE-LEARNING INTERFERENCE LAW: an update on cue c displaces readout d by exactly η·error·⟪c,d⟫; orthogonal addresses are preserved, overlapping addresses pay the measured collateral term",
     paper := "dynamic one-step specialization of writeDisplacement_eq in RetentionPlasticity.lean" }
 
