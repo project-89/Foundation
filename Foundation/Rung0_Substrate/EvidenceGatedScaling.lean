@@ -216,7 +216,6 @@ theorem leaky_eventually_opens {lam inc h : ℝ} (_hl0 : 0 ≤ lam) (hl1 : lam <
 
 /-! ## Registered nodes (rooting program 2026-10-14) -/
 
-open Foundation.Meta in
 section RegisteredNodes
 
 def node_population_gate_le_alpha : Foundation.Meta.NodeMeta :=

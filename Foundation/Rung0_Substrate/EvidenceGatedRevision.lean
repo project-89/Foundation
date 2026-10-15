@@ -211,7 +211,6 @@ theorem unreliable_pass_le (p q : NNReal) (hp : p ≤ 1) (hpq : p ≤ q) (B : �
 
 /-! ## Registered nodes (rooting program 2026-10-14) -/
 
-open Foundation.Meta in
 section RegisteredNodes
 
 def node_stat_eq_inc_mul_run : Foundation.Meta.NodeMeta :=

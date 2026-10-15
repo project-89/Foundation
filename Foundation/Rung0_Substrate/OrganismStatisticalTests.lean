@@ -182,7 +182,6 @@ theorem example_acceptance : Real.exp (-2 * ((96 : ℕ) : ℝ) * (3 / 20 : ℝ) 
 
 /-! ## Registered nodes (rooting program 2026-10-14) -/
 
-open Foundation.Meta in
 section RegisteredNodes
 
 def node_identity_test_false_block_le : Foundation.Meta.NodeMeta :=

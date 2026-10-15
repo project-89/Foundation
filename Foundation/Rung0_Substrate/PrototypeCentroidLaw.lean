@@ -136,7 +136,6 @@ theorem S_law_lt_sqrt_c {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) {n : ℕ} (hn : 0 
 
 /-! ## Registered nodes (rooting program 2026-10-14) -/
 
-open Foundation.Meta in
 section RegisteredNodes
 
 def node_S_law_eq : Foundation.Meta.NodeMeta :=

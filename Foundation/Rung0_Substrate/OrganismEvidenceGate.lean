@@ -220,7 +220,6 @@ theorem stable_no_other_reward {A : Type*} {a b r : A} (hstable : r = a) (hba : 
 
 /-! ## Registered nodes (rooting program 2026-10-14) -/
 
-open Foundation.Meta in
 section RegisteredNodes
 
 def node_vopens_needs_run : Foundation.Meta.NodeMeta :=

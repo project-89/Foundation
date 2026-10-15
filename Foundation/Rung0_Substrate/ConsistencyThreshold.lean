@@ -63,7 +63,6 @@ theorem count_bound (N : ℝ) (hN : 2 ≤ N) : (N - 1) ^ 2 + 1 < N ^ 2 := by
 
 /-! ## Registered nodes (rooting program 2026-10-14) -/
 
-open Foundation.Meta in
 section RegisteredNodes
 
 def node_dissent_bound_lt_full : Foundation.Meta.NodeMeta :=

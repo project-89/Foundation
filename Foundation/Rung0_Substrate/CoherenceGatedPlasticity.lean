@@ -75,7 +75,6 @@ theorem noisy_unanimous_resultant_ge {ι : Type*} (s : Finset ι) (w : ι → �
 
 /-! ## Registered nodes (rooting program 2026-10-14) -/
 
-open Foundation.Meta in
 section RegisteredNodes
 
 def node_drift_pos_iff : Foundation.Meta.NodeMeta :=

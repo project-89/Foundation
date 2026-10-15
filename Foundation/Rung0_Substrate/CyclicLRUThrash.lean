@@ -233,7 +233,6 @@ theorem admit_hits_per_window (R n a : ℕ) (hRn : R ≤ n) (ha : R ≤ a) :
 
 /-! ## Registered nodes (rooting program 2026-10-14) -/
 
-open Foundation.Meta in
 section RegisteredNodes
 
 def node_lru_zero_hits : Foundation.Meta.NodeMeta :=
