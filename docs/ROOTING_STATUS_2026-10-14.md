@@ -23,16 +23,16 @@ Most of the tree proves things about its own representations: real phase vectors
 graphs, unit amplitudes. A **rooting lemma** proves that such a representation EQUALS a spine object
 specialized. Once an object is rooted, a theorem about it is a theorem about the spine.
 
-## The flags (`Foundation.Meta.Root`), all 629 nodes
+## The flags (`Foundation.Meta.Root`), all 637 nodes
 
 | flag | nodes | meaning |
 |---|---:|---|
 | `spine` | 16 | states a spine law over the Primitives, or is a rooting lemma |
 | `rooted` | 96 | the statement is about an object a rooting lemma identifies with a spine object |
 | `controller` | 62 | digital-controller mechanism: gate, statistical test, transaction, receipt ledger, instrument, runtime |
-| `mathematics` | 201 | the statement is pure mathematics. Either it names no Foundation object, or only mathematical ones (Bessel, Gibbs averages, Markov chains, clocks, Pauli matrices). Its physical reading is in its title. |
+| `mathematics` | 207 | the statement is pure mathematics. Either it names no Foundation object, or only mathematical ones (Bessel, Gibbs averages, Markov chains, clocks, Pauli matrices). Its physical reading is in its title. |
 | `scaffold` | 39 | learning or memory stated over a digital representation (linear addressed banks, protected innovation, association tables) that the substrate vision intends to replace. Rooting is OWED. |
-| `unrooted` | 215 | substrate or higher-rung physics stated over its own representation, with no rooting lemma yet. Rooting is OWED (worklist below). |
+| `unrooted` | 217 | substrate or higher-rung physics stated over its own representation, with no rooting lemma yet. Rooting is OWED (worklist below). |
 | `unflagged` | 0 | — |
 
 `imports` is set on 28 nodes:
@@ -103,7 +103,7 @@ the K ≥ 0 domain. Since `Coupling` is NNReal, the lemma specializes through `K
 - **`SpineEP.ep_on_spine_grid`**: finite-temperature EP holds for the Gibbs ensemble of spine A_H on a finite phase
   grid.
 
-## Worklist: the 215 `unrooted` nodes, by what the spine is missing
+## Worklist: the 217 `unrooted` nodes, by what the spine is missing
 
 A node can appear in more than one family. "Rootable now" means the spine already has the law and only a rooting
 lemma is missing. "Decision owed" means the spine itself lacks the law. Adding it is a canon decision for Michael,
@@ -118,7 +118,7 @@ not a proof task.
 | NON-ABELIAN | 44 | **decision owed**: the Primitives are U(1). The SU(2)/Lohe sector descends from `MotherPrimitive`, a second primitive. | NetworkComposition 12, BridgeLohe 7, GeneralizedDirectedLoheField 5, BridgeSU2 4, AttentionResidualJacobianBridge 3, LoheContinuousDepthLimit 3, MotherPrimitive 3, NormalizedResidualRetraction 3 |
 | CAPITAL / REALIZATION surfaces | 24 | rootable after capital C = I_φ·ρ is stated over `State` | CoherenceCapitalThermodynamics 4, OscillatorySystemRealization 4, Capital 3, OscillatoryStructuralCapitalGrowth 3, UniversalCoherenceProduction 3 |
 | HIGHER-RUNG / continuum | 18 | rung program | CoherenceSelection 7, NelsonKosterlitz 6, VortexMarginality 3, FluidPacket 2 |
-| AMPLITUDE (Stuart–Landau) | 11 | **decision owed**: see below | StuartLandauReciprocalCLR 6, StuartLandauEnergyRate 3, StuartLandauNoPotential 2 |
+| AMPLITUDE (Stuart–Landau) | 13 | **decision owed**: see below | StuartLandauReciprocalCLR 6, StuartLandauEnergyRate 3, StuartLandauNoPotential 2, AmplitudeJointCoherenceAscent 2 |
 | GAUGE TWIST | 8 | **decision owed**: spine A_H has no bond connection. Exact (pure-gauge) twists are rooted by GaugeRooting; general twists are not. | BondTwistAlgebra 3, GaugeRooting 3, BondQuadrature 2 |
 
 ### Stuart–Landau decision
@@ -126,7 +126,11 @@ not a proof task.
 The nursery organism's body is Stuart–Landau: `ż = (μ + iω − |z|²) z + Σ K z`. With ω = 0 and symmetric K, that is
 the gradient flow of A_H plus a LOCAL amplitude potential `−μa²/2 + a⁴/4`, a soft A_bound. The spine's A_a is the
 Fisher form `ȧ = γ(r − a)`, which SL does not obey. The SL phase flow also carries `a_j/a_i` where the spine
-carries `a_k a_j`. Rooting the organism's body therefore needs one of:
+carries `a_k a_j`. Prior art on main: `AmplitudeJointCoherenceAscent.lean` (LMHYP-0046, unregistered theory) proves the Stuart–Landau
+joint ascent and the driven capital balance for an amplitude-weighted CLR. Its own scope says that coupling law is
+not canon A_K, and that the organisms do not learn by it.
+
+Rooting the organism's body therefore needs one of:
 - adopt SL's amplitude law, with A_bound as its soft saturation, as a second licensed A_a;
 - show SL reduces to the spine at fixed amplitude (true at unit amplitude, with the factor-2 convention
   `K_Lean = K_runtime/2` of `EngineRuntimeBridge`).
