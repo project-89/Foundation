@@ -1,0 +1,26 @@
+{
+  "actor": "fresh-lm-core-evidence-adjudicator",
+  "at": "2026-10-15T04:01:46.261453Z",
+  "branch": "claude/review-v013",
+  "commit": "21a77a219e2912f79c444bd73cc0824408d8a5bc",
+  "content_sha256": "6c916347691fb84b28a27a7cc022733b7200c98b4f67a4dba85ed09e62adae91",
+  "id": "20261015T040146Z-LM-CORE-RIG-handoff-6c916347691f",
+  "kind": "handoff",
+  "packet": "LM-CORE-RIG",
+  "payload": {
+    "dirty_paths": [],
+    "model": "claude-sonnet-5-5",
+    "next_actions": [
+      "Integrate; next leg: pattern separation for similar cues; R3 stress that discriminates; composed A-restart-B-retest sequence."
+    ],
+    "provider": "anthropic",
+    "role": "adjudicator",
+    "session": "20261015T040134Z-fresh-lm-core-evidence-adjudicator-1909a266",
+    "status": "complete",
+    "summary": "Published Decision for nursery v0.13 (Candidate a01dcc1c): complete, narrowed grant at rung 0. PRIMARY R1-R4 passed 5/5 as registered; Gate sentence 1 earned ONLY as narrowed (distinct W1 cues; similar cues rho .8 erase A). R1 channel-level only; R3 persistence not attributable to the sleep repairs (protection tokens failed); R4 union carrier; evidence-gate effect seed-82 driven; A24 not credited.",
+    "validation": [
+      "foundationctl lm-work-object-check --work lmw2-b60db136b555508ed4924e9d8963746a: stage complete"
+    ]
+  },
+  "schema_version": 1
+}
