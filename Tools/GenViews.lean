@@ -132,7 +132,9 @@ def spineRootedObjects : List Name := [
   ``Foundation.Rung0.Spine.ampDrift, ``Foundation.Rung0.Spine.withinCapacity,
   ``Foundation.Rung0.Spine.originalAmpDrift,                                       -- the spine laws
   ``Foundation.Rung0.kuramotoEnergy,                   -- Spine.energy_unit_eq_kuramoto
+  ``Foundation.Rung0.Spine.canonPhaseFlow,              -- canon A_φ (directed part included)
   ``Foundation.Rung0.kuramotoGrad,                     -- Spine.phaseDrift_unit_eq_neg_kuramotoGrad
+  ``Foundation.Rung0.directPhaseComponent,             -- Spine.canonPhaseFlow_unit_eq_direct
   ``Foundation.Rung0.clrDrift,                         -- Spine.clr_eq_clrDrift
   ``Foundation.Rung0.vonMisesPotential,                -- Spine.clr_is_gradient
   ``Foundation.Rung0.JointCoherenceAscent.energy,      -- SpineCoherenceAscent.energy_unit_eq_bondEnergy

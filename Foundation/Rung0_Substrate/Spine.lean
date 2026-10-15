@@ -18,6 +18,12 @@ THE LAWS (definitions) AND THEIR ROOTS (kernel-checked; Mathlib + the existing t
   exact a_i a_j product (spine erratum 2026-07-03).
   - `phaseDrift_unit_eq_neg_kuramotoGrad`: at unit amplitude it IS `−kuramotoGrad` (the gradient field proven in
     `kuramoto_hasGradientAt`), so A_φ is rooted as the gradient flow of A_H.
+* A_φ AS THE CANON WRITES IT, `canonPhaseFlow K ω d s i = ω_i + Σ_j K_ij a_i a_j sin(φ_j − φ_i) + d_i`, with a
+  possibly non-symmetric K.
+  - `canonPhaseFlow_unit_eq_direct`: at unit amplitude (ω = d = 0) it IS `directPhaseComponent`, the directed
+    phase field of NonreciprocalFlow.lean.
+  - `canonPhaseFlow_symm_eq_half_phaseDrift`: for symmetric K it is half the gradient flow `phaseDrift` (the
+    double-sum factor 2).
 * A_K, plastic coupling (the CLR) `clr η λ Δφ K = η [R₀(K) cos Δφ − 2λK]`.
   - `clr_eq_clrDrift`: it IS `clrDrift η (1/λ) (cos Δφ) K` (CLR.lean).
   - `clr_is_gradient`: through `clrDrift_eq_neg_grad_vonMisesPotential`, its bulk channel is the gradient flow of
@@ -95,6 +101,33 @@ theorem phaseDrift_unit_eq_neg_kuramotoGrad (K : Coupling (Fin n)) (φ : Euclide
 theorem phaseDrift_is_gradient_flow (K : Coupling (Fin n)) (φ : EuclideanSpace ℝ (Fin n)) :
     HasGradientAt (kuramotoEnergy (Kr K)) (kuramotoGrad (Kr K) φ) φ :=
   kuramoto_hasGradientAt (Kr K) φ
+
+/-- **A_φ AS THE CANON WRITES IT** (COHERENCE_FIRST_FOUNDATION §3):
+`φ̇_i = ω_i + Σ_j K_ij a_i a_j sin(φ_j − φ_i) + d_i (+ ξ_i)`, with the intrinsic frequency `ω` and the drive `d` as
+inputs. The noise `ξ_i` is not stated here. `K` need not be symmetric: the directed (nonreciprocal) part is part of
+the law. -/
+noncomputable def canonPhaseFlow (K : Coupling (Fin n)) (ω d : Fin n → ℝ) (s : State n) (i : Fin n) : ℝ :=
+  ω i + ∑ j, Kr K i j * ((s i).amp : ℝ) * ((s j).amp : ℝ) * Real.Angle.sin ((s j).phase - (s i).phase) + d i
+
+/-- **ROOTING THE DIRECTED FLOW.** At unit amplitude, with no intrinsic frequency or drive, canon A_φ IS
+`directPhaseComponent` (NonreciprocalFlow.lean), the directly postulated directed phase field. -/
+theorem canonPhaseFlow_unit_eq_direct (K : Coupling (Fin n)) (φ : EuclideanSpace ℝ (Fin n)) (i : Fin n) :
+    canonPhaseFlow K 0 0 (unitState (fun i => φ i)) i = directPhaseComponent (Kr K) i φ := by
+  unfold canonPhaseFlow unitState directPhaseComponent
+  simp only [Pi.zero_apply, zero_add, add_zero, NNReal.coe_one, mul_one, ← Real.Angle.coe_sub, Real.Angle.sin_coe]
+
+/-- For a SYMMETRIC coupling, canon A_φ (no ω, no d) is half the gradient flow `phaseDrift`: the gradient of the
+double-sum A_H counts each bond twice. This is the factor-2 convention `K_Lean = K_runtime/2` of
+`EngineRuntimeBridge`. -/
+theorem canonPhaseFlow_symm_eq_half_phaseDrift (K : Coupling (Fin n)) (hK : ∀ i j, K i j = K j i)
+    (s : State n) (i : Fin n) :
+    canonPhaseFlow K 0 0 s i = phaseDrift K s i / 2 := by
+  unfold canonPhaseFlow phaseDrift Kr
+  simp only [Pi.zero_apply, zero_add, add_zero]
+  rw [neg_div, Finset.sum_div, ← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  rw [hK j i, show (s j).phase - (s i).phase = -((s i).phase - (s j).phase) by abel, Real.Angle.sin_neg]
+  ring
 
 /-! ## A_K — plastic coupling (the CLR) -/
 
@@ -182,5 +215,15 @@ def node_original_A_a_collapses : NodeMeta :=
   { decl := ``original_A_a_collapses, rung := 0, kind := .proven, root := .spine,
     title := "The ORIGINAL A_a (ȧ_i = γ(r_i ā − a_i)) has mean drift γā(⟨r⟩−1) ≤ 0 for r_i ≤ 1: the documented collapse, kernel-checked",
     paper := "COHERENCE_FIRST_FOUNDATION.md §3 A_a status note; T5_AMPLITUDE_PRECISION_2026-07-02.md §3" }
+
+def node_canonPhaseFlow_unit_eq_direct : NodeMeta :=
+  { decl := ``canonPhaseFlow_unit_eq_direct, rung := 0, kind := .proven, root := .spine,
+    title := "ROOTING THE DIRECTED FLOW: canon A_φ (Σ_j K_ij a_i a_j sin(φ_j − φ_i), K not necessarily symmetric) at unit amplitude IS directPhaseComponent",
+    paper := "COHERENCE_FIRST_FOUNDATION.md §3 A_φ; Spine.lean; NonreciprocalFlow.lean" }
+
+def node_canonPhaseFlow_symm_eq_half_phaseDrift : NodeMeta :=
+  { decl := ``canonPhaseFlow_symm_eq_half_phaseDrift, rung := 0, kind := .proven, root := .spine,
+    title := "For symmetric K, canon A_φ is half the gradient flow of the double-sum A_H (the factor-2 convention K_Lean = K_runtime/2)",
+    paper := "COHERENCE_FIRST_FOUNDATION.md §3 A_φ; EngineRuntimeBridge factor-of-two audit" }
 
 end Foundation.Rung0.Spine

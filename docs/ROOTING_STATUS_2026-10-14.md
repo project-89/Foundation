@@ -13,7 +13,8 @@ K ≥ 0. `Spine.lean` states the laws over them as definitions:
 | law | meaning |
 |---|---|
 | A_H `energy` | coupling energy |
-| A_φ `phaseDrift` | phase flow |
+| A_φ `phaseDrift` | phase flow, in gradient form |
+| A_φ `canonPhaseFlow` | phase flow as the canon writes it: `ω_i + Σ_j K_ij a_i a_j sin(φ_j − φ_i) + d_i`, with K possibly non-symmetric |
 | A_K `clr` | plastic coupling |
 | A_a `ampDrift`, plus the original form `originalAmpDrift` | amplitude law |
 | A_bound `withinCapacity` | capacity bound |
@@ -22,16 +23,16 @@ Most of the tree proves things about its own representations: real phase vectors
 graphs, unit amplitudes. A **rooting lemma** proves that such a representation EQUALS a spine object
 specialized. Once an object is rooted, a theorem about it is a theorem about the spine.
 
-## The flags (`Foundation.Meta.Root`), all 627 nodes
+## The flags (`Foundation.Meta.Root`), all 629 nodes
 
 | flag | nodes | meaning |
 |---|---:|---|
-| `spine` | 14 | states a spine law over the Primitives, or is a rooting lemma |
-| `rooted` | 93 | the statement is about an object a rooting lemma identifies with a spine object |
+| `spine` | 16 | states a spine law over the Primitives, or is a rooting lemma |
+| `rooted` | 96 | the statement is about an object a rooting lemma identifies with a spine object |
 | `controller` | 62 | digital-controller mechanism: gate, statistical test, transaction, receipt ledger, instrument, runtime |
 | `mathematics` | 201 | the statement is pure mathematics. Either it names no Foundation object, or only mathematical ones (Bessel, Gibbs averages, Markov chains, clocks, Pauli matrices). Its physical reading is in its title. |
 | `scaffold` | 39 | learning or memory stated over a digital representation (linear addressed banks, protected innovation, association tables) that the substrate vision intends to replace. Rooting is OWED. |
-| `unrooted` | 218 | substrate or higher-rung physics stated over its own representation, with no rooting lemma yet. Rooting is OWED (worklist below). |
+| `unrooted` | 215 | substrate or higher-rung physics stated over its own representation, with no rooting lemma yet. Rooting is OWED (worklist below). |
 | `unflagged` | 0 | — |
 
 `imports` is set on 28 nodes:
@@ -59,9 +60,10 @@ Spine-rooted objects, each with the rooting lemma behind it:
 | object | rooting lemma |
 |---|---|
 | `Oscillator`, `Coupling` | the Primitives |
-| `Spine.energy / phaseDrift / clr / ampDrift / originalAmpDrift / withinCapacity` | the spine laws |
+| `Spine.energy / phaseDrift / canonPhaseFlow / clr / ampDrift / originalAmpDrift / withinCapacity` | the spine laws |
 | `kuramotoEnergy` | `Spine.energy_unit_eq_kuramoto` |
 | `kuramotoGrad` | `Spine.phaseDrift_unit_eq_neg_kuramotoGrad` |
+| `directPhaseComponent` (and `directNonreciprocalFlow`, built from it) | `Spine.canonPhaseFlow_unit_eq_direct` |
 | `clrDrift` | `Spine.clr_eq_clrDrift` |
 | `vonMisesPotential` | `Spine.clr_is_gradient` |
 | `JointCoherenceAscent.energy` | `SpineCoherenceAscent.energy_unit_eq_bondEnergy` |
@@ -83,6 +85,11 @@ the K ≥ 0 domain. Since `Coupling` is NNReal, the lemma specializes through `K
   - If phases follow spine A_φ and the positive couplings follow spine A_K on a bond graph, at unit amplitude, then
     the free capital `−A_H − Σ_e U(k_e)` never decreases.
   - Supporting lemmas: `energy_unit_eq_bondEnergy`, `phaseDrift_unit_eq_neg_phaseGrad`, `freeCapital_eq_spine`.
+- **`Spine.canonPhaseFlow`**: A_φ exactly as the canon writes it.
+  - `canonPhaseFlow_unit_eq_direct`: at unit amplitude it IS the directed field `directPhaseComponent`. The
+    nonreciprocal flow is therefore part of the spine law, not an extension.
+  - `canonPhaseFlow_symm_eq_half_phaseDrift`: for symmetric K it is half the gradient flow. This is the factor-2
+    convention, now a theorem.
 - **`SpineDrive.energy_clamp_eq_driven`** and **`phaseDrift_clamp_free`**: the input clamp is coupling to a HELD
   oscillator.
   - On free sites plus held reference sites, spine A_H and A_φ of one coupling are exactly the driven energy and
@@ -96,7 +103,7 @@ the K ≥ 0 domain. Since `Coupling` is NNReal, the lemma specializes through `K
 - **`SpineEP.ep_on_spine_grid`**: finite-temperature EP holds for the Gibbs ensemble of spine A_H on a finite phase
   grid.
 
-## Worklist: the 218 `unrooted` nodes, by what the spine is missing
+## Worklist: the 215 `unrooted` nodes, by what the spine is missing
 
 A node can appear in more than one family. "Rootable now" means the spine already has the law and only a rooting
 lemma is missing. "Decision owed" means the spine itself lacks the law. Adding it is a canon decision for Michael,
@@ -107,7 +114,7 @@ not a proof task.
 | A_H/A_φ representations | 6 | **rootable now**: restate over `unitState` / `bondCoupling` (the `SpineCoherenceAscent` template) | WeightedDirectedQuotient 3, KuramotoTopologyTransport 2, NPDGeometricCoarsening 1 |
 | A_K / CLR learning witnesses | 30 | **rootable now**: their couplings are Couplings; restate each write as `Spine.clr` | SubstrateHybridLearningRegistry 13, TargetCausal* 4, SizeParametricStarChain* 6, Explicit*/Nonorthogonal* 4, CLRCouplingFieldDynamics 1 |
 | NOISE | 49 | **decision owed**: spine A_φ omits ξ_i. Canon §3 has ω_i + d_i + ξ_i. Needs a spine noise law (Langevin or a finite-grid Markov law). | TorusHaarGibbsLimit 4, ThermalJointCoherenceAscent 3, Finite/SparseNoisyOscillatorThermodynamics 6, Finite/SparseOscillatorFluctuationTheorem 6, FinitePhaseGridGeneratorConsistency 3, Dyadic* bindings, Oscillator* process limits |
-| NONRECIPROCAL | 44 | **decision owed**: spine A_φ is the symmetric (gradient) part, `K_kj + K_jk`. Directed flow `Σ_j K_kj sin` has no spine law. | NestedFoldComplexity 9, CurrentMemorySeparation 6, NestedDepth 5, NPDGeometricCoarsening 4, NonreciprocalFlow 3, FoldCurrentIntegrity 3, TransitiveTriadResidualAlgebra 3, WeightedDirectedQuotient 3 |
+| DIRECTED | 41 | **rootable now**: canon A_φ includes the directed part (`Spine.canonPhaseFlow`; `canonPhaseFlow_unit_eq_direct` roots `directPhaseComponent`). Each module's own directed objects still need a rooting lemma. | NestedFoldComplexity 9, CurrentMemorySeparation 6, NestedDepth 5, NPDGeometricCoarsening 4, FoldCurrentIntegrity 3, TransitiveTriadResidualAlgebra 3, WeightedDirectedQuotient 3 |
 | NON-ABELIAN | 44 | **decision owed**: the Primitives are U(1). The SU(2)/Lohe sector descends from `MotherPrimitive`, a second primitive. | NetworkComposition 12, BridgeLohe 7, GeneralizedDirectedLoheField 5, BridgeSU2 4, AttentionResidualJacobianBridge 3, LoheContinuousDepthLimit 3, MotherPrimitive 3, NormalizedResidualRetraction 3 |
 | CAPITAL / REALIZATION surfaces | 24 | rootable after capital C = I_φ·ρ is stated over `State` | CoherenceCapitalThermodynamics 4, OscillatorySystemRealization 4, Capital 3, OscillatoryStructuralCapitalGrowth 3, UniversalCoherenceProduction 3 |
 | HIGHER-RUNG / continuum | 18 | rung program | CoherenceSelection 7, NelsonKosterlitz 6, VortexMarginality 3, FluidPacket 2 |
