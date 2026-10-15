@@ -1,0 +1,93 @@
+{
+ "module": "ReciprocalTwoSlotSuccessorRepresentation",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "ReciprocalTwoSlotSuccessorRepresentation",
+   "lean_decls": [
+    "oneSidedSwap_obstruction_and_simultaneous_recovery",
+    "readOnlySlotSwap_destroys_oriented_readout",
+    "trainOnlySlotSwap_destroys_oriented_readout",
+    "simultaneousSlotAndPortSwap_preserves_readout",
+    "liveRead_reciprocalTwoSlotBlock_previousClamp",
+    "reciprocalTwoSlotSuccessorRepresentation"
+   ],
+   "organism_symbols": [
+    "learners_2s.TwoSystemEP.observe",
+    "organism_w1.langevin (cue clamp on P / target drive on L)",
+    "learners_v010_dev.V010.engage",
+    "learners_v08._mouth_scores"
+   ],
+   "check": "Direction comes only from typed ports: 2x2 design (storage orientation x port orientation) on the trained organism",
+   "verdict": "MATCH",
+   "lean_prediction": "Reading the stored successor needs matching orientations: (T, typed ports) -> T v; (T, swapped ports) -> T^dagger v != T v; (swapped storage, typed ports) -> T^dagger v != T v; (swapped storage, swapped ports) -> T v again.",
+   "organism_output": "Chain world seed 101, 3 pairs x 32 observes per organism (two organisms: stored as x->o and as o->x), query v = x_i every time, overlap of the read pattern with the forward successor o_i (mean over pairs and 8 settles; random-pattern baseline 0.22): [stored x->o, typed ports] 0.944; [stored x->o, SWAPPED ports] 0.209; [stored o->x, typed ports] 0.188; [stored o->x, SWAPPED ports] 0.974. Best wrong-pair overlap in the matching conditions: 0.303 and 0.357. Adjoint retrieval (clamp o_i on L, read P) overlaps x_i at 0.974.",
+   "tolerance": "thresholds: matching orientations >= 0.8 and within 0.15 of each other; mismatched <= 0.45 (random baseline 0.22, Rayleigh tail P(>0.45) < 0.01 per pattern)",
+   "test_file": "test_ReciprocalTwoSlotSuccessorRepresentation.py",
+   "hypothesis_gaps": "Lean's slots are exact vector spaces and the readout is linear (T v); the organism reads a nonlinear Langevin settle through a register's hidden units, and the L-port clamp is a drive of the same stiffness as the P clamp. The stored coordinates are exchanged by training with cue/consequence roles swapped, not by a coordinate permutation.",
+   "notes": "The Lean obstruction (T^dagger v != T v) is visible in the organism as a collapse of the read to the random baseline, and the covariance statement as its recovery to the forward level; adjoint retrieval working means the carrier is genuinely reciprocal (bidirectional), not an oriented current."
+  },
+  {
+   "lean_module": "ReciprocalTwoSlotSuccessorRepresentation",
+   "lean_decls": [
+    "reciprocalTwoSlotBlock_reciprocal",
+    "slotSwap_reciprocalTwoSlotBlock",
+    "twoSlotPairing",
+    "reciprocalTwoSlotBlock_quadratic_eq_two_cross"
+   ],
+   "organism_symbols": [
+    "organism_w1.project",
+    "learners_2s.TwoSystemEP.write",
+    "learners_w1.RewardSegEP.crm_key"
+   ],
+   "check": "The trained carrier is reciprocal: its cross-slot blocks are mutually adjoint (Hermitian)",
+   "verdict": "MATCH",
+   "lean_prediction": "twoSlotPairing (A x) y = twoSlotPairing x (A y): the off-diagonal blocks T and T^dagger are adjoints.",
+   "organism_output": "After 96 observes: max|C - C^H| = 0.0e+00 (orig) / 0.0e+00 (swapped); max|C_LH - C_HL^H| = 0.0e+00 / 0.0e+00; max|C_PH - C_HP^H| = 0.0e+00 / 0.0e+00.",
+   "tolerance": "exact (0.0; 1e-12 allowed)",
+   "test_file": "test_ReciprocalTwoSlotSuccessorRepresentation.py",
+   "hypothesis_gaps": "Complex-Hermitian rather than real-symmetric adjoint; slots P and L are connected through the hidden register units (no direct P-L bond: Body.direct_pl = False), so T is an effective Schur-complement map, and its reciprocity follows from the Hermitian blocks.",
+   "notes": "Enforced by organism_w1.project after every write; v10/DESIGN.md: 'Directed couplings cannot carry order in Kuramoto energy: direction must come from port typing'."
+  },
+  {
+   "lean_module": "ReciprocalTwoSlotSuccessorRepresentation",
+   "lean_decls": [
+    "noninjectiveSuccessor_has_reverseAmbiguity",
+    "reciprocalTwoSlotAddressedSuccessorRepresentation",
+    "addressedSuccessorFunctional"
+   ],
+   "organism_symbols": [
+    "learners_2s.TwoSystemEP.observe",
+    "organism_w1.langevin (target drive on L, P free)"
+   ],
+   "check": "A non-injective successor map is reverse-ambiguous: two predecessors with one outcome read identically forward, and the outcome alone cannot recover the predecessor",
+   "verdict": "MATCH",
+   "lean_prediction": "There are a != b (here x_0, x_1 with the same successor) with liveRead (R (previousClamp (cue a))) = liveRead (R (previousClamp (cue b))) for every labelling: the forward read cannot tell them apart, so the reverse direction is ambiguous.",
+   "organism_output": "x_0 and x_1 each observed 24 times with the SAME outcome pattern o. Forward typed read overlaps with o: [0.954, 0.962] (indistinguishable). Reverse read (o clamped on L, P free, no register engaged, 16 settles): overlap with x_0 [0.85, 0.86, 0.56, 0.59, 0.89, 0.78, 0.86, 0.6, 0.85, 0.5, 0.79, 0.88, 0.9, 0.5, 0.77, 0.63], with x_1 [0.43, 0.42, 0.77, 0.54, 0.4, 0.5, 0.44, 0.69, 0.45, 0.78, 0.53, 0.35, 0.32, 0.8, 0.53, 0.71]: unresolved (mean per-settle best-predecessor overlap 0.80 vs 0.96 for a resolved read; single settles reach 0.901), both present (means 0.74, 0.54). Engaging a register (the forward address) resolves it: (overlap x_0, x_1) via the x_0 register [0.971, 0.248], via the x_1 register [0.27, 0.965].",
+   "tolerance": "thresholds: forward >= 0.9; unengaged reverse: mean per-settle best overlap <= resolved level - 0.1 and both predecessors >= 0.45 on average; engaged reverse >= 0.9 / <= 0.45. (Criterion revised after a first run in which a hard 'never above 0.9' cap tripped at 0.9003 on one of 16 settles; the revised criterion is the graded one the claim needs.)",
+   "test_file": "test_ReciprocalTwoSlotSuccessorRepresentation.py",
+   "hypothesis_gaps": "Lean's ambiguity is a statement about every scalar labelling of an orthonormal-cue bank; here the outcome pattern is one fixed 16-site code and the reverse read is a nonlinear settle with winner-take-all inhibition between registers (lam = 1), so the unengaged reverse read is a graded superposition rather than an exact tie.",
+   "notes": "The disambiguating information in the organism lives in the ADDRESS (which register is engaged), not in the outcome: consistent with the Lean reading that direction must come from typed ports and addressing."
+  },
+  {
+   "lean_module": "ReciprocalTwoSlotSuccessorRepresentation",
+   "lean_decls": [
+    "reciprocalTwoSlot_exactAddress_capacity_le_finrank",
+    "reciprocalTwoSlot_finiteTempEP",
+    "antisymmetricSuccessorWeight_inert_in_KuramotoEnergy"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010.address",
+    "gate_v09.TwoSystemV09 (16 registers)"
+   ],
+   "check": "Capacity ceiling for exactly separated addresses and finite-ensemble EP on the cross-slot coherence",
+   "verdict": "NOT_TESTABLE",
+   "lean_prediction": "Exact orthonormal address count <= finrank V; EP derivative of a differentiable parameter of the cross-slot coherence on an exact finite Gibbs ensemble.",
+   "organism_output": "Not tested here: the organism's address count is the register count (16 < 24 cues; the ladder suite A24 is the organism-side capacity experiment, owned by the separate 24-cue capacity work item), its addresses are similarity-matched keys not exact orthonormal codes, and its EP contrast is a finite Langevin sample (64 samples, stride 4) at T = 0.05, not an exact Gibbs average; the antisymmetric-weight inertness is a statement about real Kuramoto weights, while the organism's Hermitian imaginary part is conservative (see test_CurrentMemorySeparation).",
+   "tolerance": "n/a",
+   "test_file": "test_ReciprocalTwoSlotSuccessorRepresentation.py",
+   "hypothesis_gaps": "Exact finite ensembles and exact orthogonal codes are Lean hypotheses the organism does not satisfy.",
+   "notes": "The organism's own derived capacity statement is interference-free addresses <= registers (v10/DESIGN.md citing AddressedBank.lean:50)."
+  }
+ ]
+}

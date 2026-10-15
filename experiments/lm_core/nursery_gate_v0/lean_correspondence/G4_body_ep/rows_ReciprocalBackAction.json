@@ -1,0 +1,88 @@
+[
+ {
+  "lean_module": "ReciprocalBackAction",
+  "lean_decls": [
+   "torque_reciprocal"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift (Hermitian pair coupling)",
+   "organism_w1.triad_drift (triadic organ)",
+   "v05.organism.energy"
+  ],
+  "check": "For any energy coupling of relative phase f(theta - phi) the torque on the input is minus the torque on the output (action = reaction); EP-legal organs must push back",
+  "verdict": "MATCH",
+  "lean_prediction": "tau_k + tau_j = 0 for every Hermitian bond; dH/dtheta_k = -f'(theta_j - theta_k), dH/dtheta_j = +f'; triad: tau_j = tau_k = -tau_out",
+  "organism_output": "30 random Hermitian bonds: max |tau_k + tau_j|/(|tau_k| + |tau_j|) = 4.2e-14; same bond made non-Hermitian: min 0.02 (reciprocity broken); energy derivatives vs Lean torque_reciprocal: 6.3e-10; 20 random single-triad organs: max sum-rule violation 7.3e-14",
+  "tolerance": "1e-12 (float64), 1e-6 for the finite-difference energy derivatives",
+  "test_file": "test_ReciprocalBackAction.py",
+  "hypothesis_gaps": "Lean: general differentiable f of a RELATIVE phase for a two-body term. The triadic organ is a three-body term in theta_j + theta_k - theta_i, a charge-1 form not covered by torque_reciprocal; its torque sum rule (inputs equal each other, output opposite) is shown here, and follows from invariance under the joint rotation of the three phases.",
+  "notes": "This is exactly the C4 mechanism of v09/DESIGN.md: the organ that drives L from sensory pairs necessarily torques P (dP_j = sum conj(S) w_i conj(w_k))."
+ },
+ {
+  "lean_module": "ReciprocalBackAction",
+  "lean_decls": [
+   "deltaStar_stationary",
+   "deltaStar_zero",
+   "deltaStar_mono",
+   "deltaStar_tendsto",
+   "captureRatio"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (T=0 relaxation to steady state)",
+   "Physics.clamp_strength",
+   "organism_w1.fast_drift"
+  ],
+  "check": "Input clamped to its cue with stiffness kappa and read by an output at relative phase psi with coupling g settles at delta* = arctan(g sin psi / (kappa + g cos psi)); kappa sin(delta*) = g sin(psi - delta*)",
+  "verdict": "MATCH",
+  "lean_prediction": "delta_measured = deltaStar(kappa = clamp_strength, g = |C| b, psi); stationarity; zero at g = 0; monotone in g; -> psi as g/kappa -> infinity",
+  "organism_output": "18 (kappa,|C|,psi) steady states (kappa in {0.5,6,96}, |C| in {0.3,1,3}, sensory amplitude a = 1.33..4.79): max|delta_measured - deltaStar| = 1.9e-10; max|kappa sin(delta) - g sin(psi - delta)| = 1.9e-10; steady-state force residual 1.9e-10; no coupling: delta = -1.3e-15; monotone in |C| at kappa=6: [0.0266, 0.0742, 0.1953, 0.3505, 0.4625], kappa=96: [0.0017, 0.0048, 0.0136, 0.0284, 0.0476]; large-g/kappa limit (kappa=0.05, g=8.0): |delta - psi| = 4.4e-03",
+  "tolerance": "1e-9 on delta (deterministic fixed point to 1e-8 residual); 0.01 rad for the limit statement",
+  "test_file": "test_ReciprocalBackAction.py",
+  "hypothesis_gaps": "Lean: phase-only two-body problem with the reader HELD at relative phase psi. The organism reader is pinned by a large nudge (nu = 160) rather than held: psi and the reader amplitude b are READ from the steady state, which makes the sensory stationarity exact. g = |C| b (not |C|): the sensory amplitude a cancels, the reader amplitude b does not -- g is the bond energy |C| a b divided by the sensory amplitude a. Noise-free (T=0); at T = 0.05 the deviations are the thermal averages (R0(A/T) law, DERIVATION_MAP T1).",
+  "notes": "The capture law is the exact mechanism of the clamp x16 improvement (see notes of the direction-bound row)."
+ },
+ {
+  "lean_module": "ReciprocalBackAction",
+  "lean_decls": [
+   "stationary_sin_le",
+   "near_cos_ge",
+   "pair_alignment_ge",
+   "pair_fidelity_of_clamp",
+   "fidelity_floor_mono"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (full candidate body, organ only, T=0 steady state)",
+   "organism_w1.triad_drift",
+   "Physics.clamp_strength"
+  ],
+  "check": "At a stationary point a sensory phase obeys |sin delta| <= B/kappa; near-cue pair features keep alignment >= 1 - 2 (B/kappa)^2, rising to 1 as the clamp stiffens",
+  "verdict": "MATCH",
+  "lean_prediction": "kappa sin(delta_k) = tau_k (stationarity); |sin delta_k| <= B/kappa with B = max|tau|; cos(delta_a + delta_b) >= 1 - 2 (B/kappa)^2 for all pairs when B <= kappa; floor non-decreasing in kappa",
+  "organism_output": "|T|max=0.146, kappa=6: B=2.81 (rms 1.50), |kappa sin d - tau|=2e-10, floor=0.563, min measured pair alignment=0.605, mean |w_P|=2.32, steady-state resid=7e-10; |T|max=0.146, kappa=24: B=4.49 (rms 2.00), |kappa sin d - tau|=7e-11, floor=0.930, min measured pair alignment=0.950, mean |w_P|=3.22, steady-state resid=8e-10; |T|max=0.146, kappa=96: B=8.29 (rms 3.69), |kappa sin d - tau|=1e-12, floor=0.985, min measured pair alignment=0.991, mean |w_P|=4.82, steady-state resid=3e-11; |T|max=0.058, kappa=6: B=0.79 (rms 0.35), |kappa sin d - tau|=3e-11, floor=0.965, min measured pair alignment=0.977, mean |w_P|=2.09, steady-state resid=5e-10; |T|max=0.058, kappa=24: B=1.32 (rms 0.59), |kappa sin d - tau|=5e-12, floor=0.994, min measured pair alignment=0.996, mean |w_P|=3.06, steady-state resid=2e-10; |T|max=0.058, kappa=96: B=2.45 (rms 1.11), |kappa sin d - tau|=1e-12, floor=0.999, min measured pair alignment=0.999, mean |w_P|=4.70, steady-state resid=7e-11",
+  "tolerance": "stationarity |kappa sin d - tau| <= 2 x steady-state force residual (algebraically equal to the tangential residual); bounds hold to 1e-9",
+  "test_file": "test_ReciprocalBackAction.py",
+  "hypothesis_gaps": "Lean: single-site stationary balance with a SUPPLIED torque bound B; no noise, no multi-site self-consistency, far branch excluded. Here B is MEASURED from the organism's own steady state (tangential non-clamp force per unit amplitude), the organ T is random and dense, scaled so |T| max is 0.15 / 0.06 (trained organs reach |T| max 0.09-0.16, B rms 0.85-1.0 at x1 and ~3.0 at x16, v09/DESIGN.md; a cap-sized random organ (|T|=0.5) drives the amplitude into the amp_max guard and was excluded: it is the off-regime implant case), hidden layer disconnected, T=0 physics, random cue.The bound is TIGHT: cos(2 asin r) = 1 - 2 r^2, attained when the two largest-torque sites deviate the same way.",
+  "notes": "LEAN EXPLAINS THE ORGANISM AFTER THE FACT (provenance corrected by the independent audit): the clamp x16 body (v09/gate_v09.py CLAMP_MULT=16) was found empirically in the v09 dev loop (DESIGN C1-C4, D10) and was not motivated by the Lean; this theorem's direction (fidelity rises with phase stiffness, falls with back-action) explains and validates that finding post hoc. Dev record: G2 held-out 0.24 -> 0.50/0.60, A24 0.41 -> 0.57. The mechanism attribution was first confounded with amplitude, then settled by D13 (phase-only x16: G2 0.35/0.41 and best A12; amplitude-only x16: G2 0.13, harmful). Quantitative corollaries did NOT survive: 'W1 was over-coupled (t_cap past the back-action edge)' was refuted for trained organisms (trained |T| 3-6x below the cap). So the direction is verified by an organism experiment; the optimum g* = kappa/(b sqrt6) is a noiseless certificate, not the device optimum."
+ },
+ {
+  "lean_module": "ReciprocalBackAction",
+  "lean_decls": [
+   "certifiedSignal_le",
+   "certifiedSignal_opt",
+   "certifiedSignal_nonpos",
+   "cubic_le",
+   "aligned_drive_ge"
+  ],
+  "organism_symbols": [
+   "(none: certificate algebra)"
+  ],
+  "check": "certifiedSignal = g S (1 - 2 (g b/kappa)^2) <= (2/(3 sqrt6)) S kappa / b, attained at g* = kappa/(b sqrt6), non-positive beyond g = kappa/(b sqrt2); ceiling linear in kappa",
+  "verdict": "NOT_TESTABLE",
+  "lean_prediction": "pure real algebra: nothing in the organism's code to compare",
+  "organism_output": "numeric scan agrees with the Lean algebra (max over g of the certificate - bound = -5.3e-08; value at g* - bound = 8.9e-16; argmax 2.5519 vs g* 2.5516; non-positive beyond kappa/(b sqrt2): True; ceiling ratio for kappa x1/x4/x16 = 1/4/16... vs bound); the organism-side corollary (back-action EDGE scales exactly with kappa: 0.25/1/4 at x1/x4/x16, law_c5_optimum.py) is dev-recorded, not re-run here (24-cue implanted-organ settles are far over this script's budget)",
+  "tolerance": "n/a",
+  "test_file": "test_ReciprocalBackAction.py",
+  "hypothesis_gaps": "The certificate is the optimum of the NOISELESS bound; D12/C5 found the noise-limited device optimum does not move with kappa. Implant experiments C2-C6 were off-regime (|T| at cap, amplitude at the guard).",
+  "notes": "Verdict is NOT_TESTABLE for the organism: the statement is a property of a real-valued function, not of a mechanism the organism runs."
+ }
+]

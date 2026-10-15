@@ -1,0 +1,84 @@
+[
+ {
+  "lean_module": "AmplitudeJointCoherenceAscent",
+  "lean_decls": [
+   "sl_driven_dissipation",
+   "ampAlign_eq_amplitudeWeightedCoherence",
+   "driven_joint_balance"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (clamp + nudge drive, Landau (mu,g,s))",
+   "v05.organism.energy",
+   "v05.organism.pair_moments"
+  ],
+  "check": "The Lean slEnergy / slGradX,Y with a general Landau V, real symmetric bond couplings and a sensory drive describe the organism's state flow and energy",
+  "verdict": "MATCH",
+  "lean_prediction": "organism dw/dt = -(slGradX + i slGradY) for P/L (cubic) and hidden (sextic) units with clamp + nudge drive; E_org = slEnergy; dE/dk_e = -ampAlign = -Re(pair moment)",
+  "organism_output": "N=64 (registered candidate body, real symmetric C on the allowed bonds, clamp 96, nudge 1): max|F + (gradX + i gradY)|=3.9e-12; Landau term alone (C=0, no drive) vs -2 w V'(|w|^2): rel. error 4.5e-14; |E_lean - E_organism|=9.1e-13; |dE/dk_e - (-ampAlign)| + |dE/dk_e + Re M_sd|=5.6e-08",
+  "tolerance": "1e-9 (float64; FD of the energy w.r.t. k with step 1e-6 gives 1e-6)",
+  "test_file": "test_AmplitudeJointCoherenceAscent.py",
+  "hypothesis_gaps": "Lean: a single V for all units; the organism has two Landau types (P/L cubic, hidden sextic). The theorem is termwise so a per-unit V_i is the same statement (implemented per unit here). Lean: real symmetric couplings, no inhibition, no triadic organ (rows 3 covers those); the organism's C is complex Hermitian.",
+  "notes": "The amplitude-weighted ampAlign IS the pair-moment observable the EP contrast accumulates (Re v05.pair_moments), so the Lean's coupling observable and the organism's learning observable are the same object."
+ },
+ {
+  "lean_module": "AmplitudeJointCoherenceAscent",
+  "lean_decls": [
+   "sl_driven_dissipation",
+   "driven_joint_balance",
+   "driven_joint_integral_balance",
+   "autonomous_joint_dissipation"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (T=0, dt=1e-4, moving cue)",
+   "v05.organism.energy"
+  ],
+  "check": "d/dt E = -sum (dE/dx)^2 - sum (dE/dy)^2 - sum_i (x_i dux/dt + y_i duy/dt): relaxation dissipates, the moving clamp adds its power; integrated form E(b)-E(a) = integral",
+  "verdict": "MATCH",
+  "lean_prediction": "per-step dE/dt equals -D - drive power; the cumulative energy change equals the cumulative balance; Omega = 0 is the autonomous (T1) case",
+  "organism_output": "cue phase rate Omega=0: max per-step err (rel. to D+|P|+1) 2.0e-03, total dE -1.1444e+03 vs integrated balance -1.1425e+03; cue phase rate Omega=3: max per-step err (rel. to D+|P|+1) 1.8e-03, total dE -1.1161e+03 vs integrated balance -1.1143e+03; cue phase rate Omega=12: max per-step err (rel. to D+|P|+1) 1.6e-03, total dE -8.9450e+02 vs integrated balance -8.9286e+02 (400 organism steps, dt=1e-4, N=64 candidate body, clamp 96)",
+  "tolerance": "2e-2 per step relative to (D + |drive power| + 1) (explicit-Euler O(dt) with dt*clamp/a ~ 2e-3; the plain relative error is meaningless where D and the drive power cancel); 2e-2 on the cumulative balance",
+  "test_file": "test_AmplitudeJointCoherenceAscent.py",
+  "hypothesis_gaps": "Couplings are frozen during a settle in the organism (no k_dot), so the mobility terms vanish (mob = 0): this checks the state/drive part of the first law. The coupling flow k_dot of the theorem is not what the organism does (row 4). Window = 0.04 time units, a spot check not a settle-to-equilibrium run.",
+  "notes": "The moving-clamp power term is what the organism's cue switch between episodes injects; the first law says capital only rises by relaxation plus that work."
+ },
+ {
+  "lean_module": "AmplitudeJointCoherenceAscent",
+  "lean_decls": [
+   "driven_joint_balance",
+   "sl_driven_dissipation"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (full candidate body: Hermitian complex C, lam=1 inhibition, triadic T, clamp)",
+   "organism_w1.triad_drift",
+   "v05.organism.energy"
+  ],
+  "check": "The abstract first law covers any smooth energy: complex Hermitian couplings, module inhibition H_inh and the triadic organ H_T (Lean says 'no instance spelled out')",
+  "verdict": "MATCH",
+  "lean_prediction": "d/dt E_full = -sum|f|^2 - drive power along the organism's flow, E_full written independently from the docstrings",
+  "organism_output": "independent E_full vs v05.energy + H_T + H_drive: 0.0e+00; per-step max err (rel. to D+|P|+1) of dE/dt vs -sum|f|^2 - drive power over 300 steps: 1.0e-03 (static clamp), 1.1e-03 (moving clamp, Omega=6)",
+  "tolerance": "2e-2 per step relative to (D + |drive power| + 1) (explicit Euler); 1e-9 for the energy bookkeeping",
+  "test_file": "test_AmplitudeJointCoherenceAscent.py",
+  "hypothesis_gaps": "Abstract theorem needs a differentiable E with Frechet derivative: satisfied. The organism's T is capped (|T| <= t_cap = 0.5), couplings capped at entry_cap = 6 by project(); neither cap is active in this random state. Amplitude clip amp_max=6 never binds here.",
+  "notes": "This is the numerical instance the Lean file leaves unwritten: the relaxation of the full organism (all energy terms) is a pure dissipative descent plus drive work."
+ },
+ {
+  "lean_module": "AmplitudeJointCoherenceAscent",
+  "lean_decls": [
+   "sl_joint_coherence_ascent",
+   "sl_driven_capital_balance",
+   "clrDrift_eq_mobility_form"
+  ],
+  "organism_symbols": [
+   "learners_w1.RewardSegEP.write",
+   "learners_2s.TwoSystemEP.write"
+  ],
+  "check": "Couplings follow the amplitude-weighted bulk CLR k_dot = eta [R0(k) a_s a_d cos(dtheta) - 2k/r] so the amplitude free capital is non-decreasing",
+  "verdict": "NOT_IMPLEMENTED",
+  "lean_prediction": "k_dot_e = eta [R0(k_e) ampAlign_e - 2 k_e / r]",
+  "organism_output": "the candidate learns couplings by the reward-gated centered EP contrast with common random numbers, applied at discrete writes (eta=0.05, nu=1), then project(); no continuous coupling flow, no R0(k), no -2k/r decay. The Lean file itself states 'the nursery organisms do NOT learn by it'.",
+  "tolerance": "n/a",
+  "test_file": "test_AmplitudeJointCoherenceAscent.py",
+  "hypothesis_gaps": "Lean scope note (verbatim in the file): the amplitude-weighted CLR is a NEW coupling law proposed there, not canon A_K and not what the organisms learn by. Rows 1-3 cover the part the organisms DO run (state physics + drive).",
+  "notes": "If the organism's EP step were taken continuously (eta -> 0) its coupling flow is minus the gradient of the nudge loss in k, a different Lyapunov function (the free-ensemble loss), not the CLR capital."
+ }
+]

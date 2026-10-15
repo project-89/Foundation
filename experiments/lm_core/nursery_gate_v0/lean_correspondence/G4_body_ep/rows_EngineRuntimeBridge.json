@@ -1,0 +1,70 @@
+[
+ {
+  "lean_module": "EngineRuntimeBridge",
+  "lean_decls": [
+   "EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad",
+   "EngineEnergySnapshot.toKuramotoMatrix",
+   "EngineEnergySnapshot.Reciprocal"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift (w @ C.T)",
+   "organism_w1.langevin (T=0 step)",
+   "v05.organism.energy (-1/2 Re sum C conj w w)"
+  ],
+  "check": "Factor-of-two dynamics bridge: the runtime's single neighbour sum equals -kuramotoGrad at K_Lean = K_runtime/2; without the half the Lean gradient is twice the runtime drift",
+  "verdict": "MATCH",
+  "lean_prediction": "organism unit-amplitude phase velocity = sum_j C_ij sin(phi_j - phi_i) = -kuramotoGrad(C/2) = (1/2)(-kuramotoGrad(C))",
+  "organism_output": "nonnegative reciprocal E: |organism - runtimeDrift|=6.2e-15, |organism - (-kuramotoGrad(E/2))|=8.9e-15, without the /2 the Lean gradient is 2x the drift (|kuramotoGrad(E) - 2 kuramotoGrad(E/2)|=0.0e+00); signed reciprocal E: |organism - runtimeDrift|=5.7e-15, |organism - (-kuramotoGrad(E/2))|=5.9e-15, without the /2 the Lean gradient is 2x the drift (|kuramotoGrad(E) - 2 kuramotoGrad(E/2)|=0.0e+00)",
+  "tolerance": "1e-12 (float64)",
+  "test_file": "test_EngineRuntimeBridge.py",
+  "hypothesis_gaps": "Lean snapshot structure requires energyCoupling_nonneg; the organism's learned C is signed and complex Hermitian, so EngineEnergySnapshot.toCoupling is not a valid carrier for it (the DRIFT identity itself needs only reciprocity, and holds for signed E, as shown). Unit amplitude (see test_Spine.py row 3). f32/sparse/time-step refinement is the Lean file's own open obligation; the organism is float64 dense with Euler dt=0.01.",
+  "notes": "The half is already built into the organism: its energy carries the explicit -1/2 in -1/2 Re sum C conj(w) w, so H_organism = A_H(C/2) and the drift w @ C.T is exactly the single-neighbour sum."
+ },
+ {
+  "lean_module": "EngineRuntimeBridge",
+  "lean_decls": [
+   "centeredFiniteEP_decomposition",
+   "centeredSettleError_abs_le",
+   "centeredEPContrast",
+   "centeredNudgeError",
+   "centeredSettleError"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write (contrast = (pair_moments(s_to) - pair_moments(s_aw))/(2 nu))",
+   "organism_w1.langevin",
+   "v05.organism.pair_moments"
+  ],
+  "check": "observed centered contrast = exact gradient + finite-nudge error + finite-settle error (exact), and |settle error| <= (eps_minus + eps_plus)/(2 nu)",
+  "verdict": "NOT_TESTABLE",
+  "lean_prediction": "(M_minus - M_plus)/(2 nu) with minus := away (-nu), plus := toward (+nu), compared with the exact gradient d_K<L>; the organism's own contrast equals MINUS this (update = +eta*contrast = -eta*gradient)",
+  "organism_output": "A Re: observed -0.08760 = grad -0.10103 + nudge +0.00086 + settle +0.01257 (identity err 0e+00); |settle| 0.0126 <= bound 0.0126; A Im: observed +0.16784 = grad +0.19267 + nudge -0.00059 + settle -0.02424 (identity err 0e+00); |settle| 0.0242 <= bound 0.0242; B Re: observed -0.08420 = grad -0.09475 + nudge +0.00083 + settle +0.00972 (identity err 0e+00); |settle| 0.0097 <= bound 0.0097; B Im: observed -0.10202 = grad -0.11058 + nudge +0.00003 + settle +0.00853 (identity err 0e+00); |settle| 0.0085 <= bound 0.0087; sign convention check |Lean contrast + organism contrast| < 1e-12: True; time 54s",
+  "tolerance": "1e-12 for the exact decomposition and for the sign mapping; the bound is an inequality checked to 1e-12",
+  "test_file": "test_EngineRuntimeBridge.py",
+  "hypothesis_gaps": "The ledger identity is algebra and cannot fail; what the numbers add is the SIZE and STRUCTURE of each debt in the organism's regime. At the default budget (856 steps, burn-in 600, 64 samples, B=1500): the finite-settle error is the dominant debt (see test_FiniteTempEP.py row 4 for its size relative to the gradient), the finite-nudge error is under 1%. Measured |settle|/bound = 1.00, 1.00, 1.00, 0.98 for the four components, i.e. the settle error SATURATES the Lean bound: the under-relaxation is DIFFERENTIAL (the +nu and -nu branches under-shoot in opposite directions, because the unrelaxed part is the response to the nudge itself), so symmetric nudging does NOT cancel it -- the Lean caveat (cancels common-mode settle error only when the two branches share it) applies: they do not share it here. The organism's real sampling budget is 4 replicas, not 1500: see test_LangevinEstimatorRefinement.py.",
+  "notes": "The Lean file's warning that smallness of the settle error is a runtime premise is borne out: the premise is met only to ~10% at the default settle length (the numbers above give the exact debts). VERDICT NOTE (independent audit): NOT_TESTABLE, not MATCH -- the ledger telescopes by construction and |settle| <= (eps_minus + eps_plus)/(2 nu) is the triangle inequality, so neither can fail for any organism output; the debt sizes are informative only."
+ },
+ {
+  "lean_module": "EngineRuntimeBridge",
+  "lean_decls": [
+   "epMeasurementState_safe",
+   "epUpdateState_trainable_iff",
+   "epMeasurementState",
+   "epUpdateState"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write",
+   "learners_v010_dev.V010j.write",
+   "learners_2s.TwoSystemEP.sleep",
+   "learners_v092.TwoSystemV092.sleep",
+   "organism_w1.Organism.checkpoint_bytes"
+  ],
+  "check": "During every free / +nu / -nu measurement all parameter blocks are frozen and the directed overlay and K_succ are off; in the update state only the reciprocal fast energy coupling is trainable",
+  "verdict": "PARTIAL",
+  "lean_prediction": "write: measurements leave (C, T, mask, body, phys) unchanged; the update touches only C on the register's bonds; no directed overlay / K_succ exists",
+  "organism_output": "candidate write on a 33-unit organism with a random triadic T: 2 langevin measurements (nudge [1.0, -1.0]) each left the parameter blocks byte-identical: True; the update changed 64 entries of C, all inside the register's write mask (units x P/L, P/L x units): True; T/mask/body/phys unchanged by the write: True; C Hermitian after the write (dev 0e+00); attributes naming a directed overlay or successor line: none. AST inventory (file:Class.function) of assignments to org.C in the candidate chain: ['learners_2s:TwoSystemEP.address', 'learners_2s:TwoSystemEP.write', 'learners_v010_dev:V010j._clear_outputs', 'learners_v010_dev:V010z._free_register', 'learners_v011_dev:wrapped', 'learners_v012_dev:wrapped', 'learners_v091:TwoSystemV091Heb._gated_settle', 'learners_v092:body_drive', 'learners_w1:RewardSegEP.crm_key', 'learners_w1:RewardSegEP.depress', 'learners_w1:RewardSegEP.write']; to org.T: ['learners_2s:TwoSystemEP.sleep', 'learners_2s:organ_off', 'learners_v08:_sleep_v08', 'learners_v091:TwoSystemV091.respond', 'learners_v091:TwoSystemV091Heb.sleep', 'learners_v092:TwoSystemV092.episode', 'learners_v092:body_drive', 'learners_w1:RewardSegEP.depress', 'learners_w1:RewardSegEP.write']; the online T write of RewardSegEP.write is dead code in the candidate (write() resolves to TwoSystemEP.write): True",
+  "tolerance": "byte-identical hashes (sha256 of C, T, mask, body, phys); exact set containment",
+  "test_file": "test_EngineRuntimeBridge.py",
+  "hypothesis_gaps": "Partial because the Lean contract is the FIRST bridge ('K_slow, directed overlay, K_succ, natural frequency, clamp/target, readout all frozen'): the organism satisfies it for the wake EP window (C = K_fast is the only block written; there is no directed overlay, no K_succ, no natural frequency), BUT it adds a slow organ T that is written by sleep() (heterosynaptic-pruned EP contrast of triple moments, plus the rule organ of V092) -- exactly the 'K_slow write law is new, uncertified ground' that two_system/PRIOR_ART.md flags. The sleep window is not an EP measurement window of the Lean contract. Also T is swapped (set to None / T_rule) inside the engagement contexts organ_off and V092.episode: a temporary block substitution, restored in finally. Between the free settle and the nudged runs of ONE probe, TwoSystemEP.episode calls crm_key for an uncommitted register, rewriting that register's P-H key rows: each measurement is frozen, but the free and nudged measurements of that probe do not share a coupling matrix, so the nudged runs start from a free sample of the pre-update ensemble (an extra transient, common to +nu and -nu, absorbed by the settle error).",
+  "notes": "LEAN -> ORGANISM design flow (confirmed): two_system/PRIOR_ART.md cites epUpdateState_trainable_iff to forbid treating K_slow as certified-trainable; v0.7+ writes T only in an explicit sleep phase with a cold-commit legality gate and exact restore (T0 copy) rather than online."
+ }
+]

@@ -1,0 +1,73 @@
+{
+ "module": "SuccessorTrajectoryPushforward",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "SuccessorTrajectoryPushforward",
+   "lean_decls": [
+    "zero_kernel_uniform",
+    "zero_physical_action_uniform",
+    "actual_pair_uniform",
+    "fair_pair_mass",
+    "raw_query_physical_law"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010.respond",
+    "organism_w1.decode",
+    "organism_w1.langevin"
+   ],
+   "check": "Untrained organism: the one-step output law is uniform and two independent explorations are a uniform fair pair",
+   "verdict": "MATCH",
+   "lean_prediction": "kernel zero previous = uniform on the label alphabet; the controlled pair (first, second) is uniform: every pair has mass 1/4 (1/16 for 4 actions).",
+   "organism_output": "2400 untrained respond() calls (6 cues x 400): marginal counts [620, 602, 572, 606] (chi2_3 = 2.04); 1200 consecutive pairs: chi2_15 vs uniform 1/16 = 11.52, chi2_9 vs independence = 6.36.",
+   "tolerance": "statistical: chi2 below the p = 0.001 critical values 16.27 (df 3), 37.70 (df 15), 27.88 (df 9)",
+   "test_file": "test_SuccessorTrajectoryPushforward.py",
+   "hypothesis_gaps": "Four-way MOUTH argmax instead of a binary label; pair of consecutive reads instead of two controlled predecessor starts.",
+   "notes": "Holds because the untrained output slot is decoupled from the cue (H-L bonds start at 0 and P-L bonds are masked), so each read is a free-phase draw."
+  },
+  {
+   "lean_module": "SuccessorTrajectoryPushforward",
+   "lean_decls": [
+    "whole_physical_trace_law",
+    "physical_survival_law",
+    "learned_raw_physical_path_bound",
+    "untrained_raw_physical_path",
+    "trace_scoring_law (FiniteSuccessorTrajectories)"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010.respond",
+    "learners_v010_dev.V010.hop_enabled",
+    "gate_w1.suite_chain"
+   ],
+   "check": "Two-hop trajectory probability composes from the one-hop pieces measured separately, with K frozen during the read",
+   "verdict": "PARTIAL",
+   "lean_prediction": "Path survival is a product of one-hop kernels along the reached states, so P(chain correct) = P(hop 1 lands on a state whose own read is correct); learned paths survive with probability >= (1025/2048)^n = 0.250 for n = 2 (weak); untrained (1/2)^n.",
+   "organism_output": "Chain world seed 101 (3 pairs; A' 64 observes per x; B' 64 rewarded episodes for o_0, o_1 only; one shortened sleep). Per cue: predicted accuracy = (measured admit fraction) x (separately measured direct o->a accuracy) + (1 - admit) x (hop-off accuracy), versus the measured hop-on accuracy: x0: admit 1.00 x direct 1.00 + 0.00 x hop-off 0.29 = predicted 1.000, observed 1.000 (3 sd = 0.132); x1: admit 0.79 x direct 1.00 + 0.21 x hop-off 0.46 = predicted 0.887, observed 0.792 (3 sd = 0.195); x2: admit 0.00 x direct 0.00 + 1.00 x hop-off 0.00 = predicted 0.000, observed 0.000 (3 sd = 0.132). K frozen during all reads (C and T bit-identical before/after the evaluation block): True. Admitted-cue accuracies [1.0, 0.792] all exceed the Lean survival bound 0.250.",
+   "tolerance": "statistical: |observed - predicted| <= 3 sd with sd = sqrt(p(1-p)/24) (floor p(1-p) = 0.0475)",
+   "test_file": "test_SuccessorTrajectoryPushforward.py",
+   "hypothesis_gaps": "Lean's bound is for binary single-bit hops under bounded servo error; the organism's hop is an analog pattern re-presentation, its per-hop success is not 1025/2048-bounded by a theorem but empirically ~1.0 on admitted cues. The 'actually reached state' is the admitted pattern p (circular mean of 4 settles).",
+   "notes": "Composition is exercised through the learner's own hops counter and respond(); the per-hop law of the real organism (admission rate, direct accuracy) is measured, not derived. LEAN->ORGANISM (D34, recorded in v10/DESIGN.md): this trace-law reading of R6 as 'two-step inference through the body's own output' is what turned chain accuracy from chance to ~1."
+  },
+  {
+   "lean_module": "SuccessorTrajectoryPushforward",
+   "lean_decls": [
+    "physical_prefix_certificates",
+    "physical_trace_ofFn",
+    "physical_trace_length",
+    "physical_run_tail",
+    "raw_words_length",
+    "controlledPair",
+    "rawPair"
+   ],
+   "organism_symbols": [],
+   "check": "Prefix certificates (admissibility, noise shadow 3/64, control budget n * 361/512) and list/ofFn bookkeeping",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "safeRun = some (physicalRun ...), all phases admissible, phase within 3/64 of the noiseless run, accumulated control cost <= n * 361/512.",
+   "organism_output": "The organism computes none of these quantities (no admissible window, no noiseless shadow run, no control-cost ledger).",
+   "tolerance": "n/a",
+   "test_file": "test_SuccessorTrajectoryPushforward.py",
+   "hypothesis_gaps": "SH-03/04a finite certificates about the servo-controlled discrete phase machine.",
+   "notes": "The organism's hop has no iterated safe run: it is at most one re-addressing per read, so the induction these theorems certify is never exercised."
+  }
+ ]
+}

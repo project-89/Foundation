@@ -1,0 +1,82 @@
+[
+ {
+  "lean_decls": [
+   "registerEnergy_ge",
+   "registerEnergy_locked",
+   "familiarity_is_min_energy",
+   "sum_proj_eq"
+  ],
+  "organism_symbols": [
+   "w1/learners_w1.py:RewardSegEP.key_match",
+   "w1/learners_w1.py:RewardSegEP.crm_key",
+   "v05/organism.py:energy (body energy H(w))",
+   "v09/learners_v010_dev.py:V010.respond (register familiar read uses key_match)"
+  ],
+  "check": "156 (register unit x W1 probe) cases on organism-learned keys: numerically minimise the BODY's own coupling energy over the register phase theta (2049-point grid + bounded Brent to 1e-13) and compare with -||sum_b K_hb u_b||; compare key_match with the mean over the register's units of (-E_min)/(|K_h||u|); check E >= -||Z|| on the whole grid, argmin theta = arg Z, and the same at random Stuart-Landau amplitudes (P in [0.5,5], register in [0.3,2]).",
+  "verdict": "MATCH",
+  "lean_prediction": "min_theta E_h(theta) = -||sum_b K_hb u_b||, attained at arg Z; key_match = mean_h ||Z_h||/(|K_h||u|) = -E_min/(|K_h||u|)",
+  "organism_output": "max|E_min+||Z|||=4.44e-16; max violation of E>=-||Z|| on grid=0.00e+00; max |argmin-arg Z|=2.51e-08 rad; max|key_match - mean_h(-E_min/(|K||u|))|=2.22e-16; sum_proj_eq 8.9e-16; at Stuart-Landau amplitudes: max|E_min+a_h||Z_w|||=3.55e-15, phase 3.06e-08; discrimination control: the phase-blind value sum_b|K_hb||u_b| exceeds ||Z|| by >= 0.244 (so agreement is not trivial)",
+  "tolerance": "energies/key_match 1e-9 (quadratic well: energy error ~ delta_theta^2; key_match carries +1e-12 in its denominator); argmin PHASE 1e-6 rad (a value-based minimiser resolves theta only to ~sqrt(eps*|E|/|Z|) ~ 3e-8 rad)",
+  "hypothesis_gaps": "Lean: ONE register oscillator, deterministic energy, no noise/settle. Organism: a register is a MODULE of 2 hidden units and key_match averages the per-unit statistic (each unit satisfies the Lean statement; the two units are uncoupled inside the key-forming phase but write() may add intra-register bonds, which this check does not exercise). Stuart-Landau amplitudes are NOT unit (P ~4.7 clamped / ~1.3 free, hidden ~0.6-1.6): the Lean weights w_b absorb the clamped amplitudes, so the statement survives (checked), but the Lean's 'unit amplitude' reading of the statistic changes by the amplitude factor. OUTSIDE THE HYPOTHESES (non-unit amplitudes, 2-unit register, masked probes) the check still passes to 1e-9.",
+  "notes": "The statistic the organism thresholds (theta_new=0.5, theta_protect=0.7, the V010z familiar read) is exactly minus the ground-state coupling energy of a register unit, normalised by |K_h||u|. Digital in the organism (key_match reads C), physical in the Lean. LEAN->ORGANISM: none (a rooting identity after the fact: it legitimises the statistic as physics but changed no organism code).",
+  "lean_module": "SpineFamiliarity",
+  "test_file": "test_SpineFamiliarity.py"
+ },
+ {
+  "lean_decls": [
+   "star_energy_eq_register",
+   "re_phasor_eq_cos"
+  ],
+  "organism_symbols": [
+   "v05/organism.py:energy (A_H cosine energy of the bonds)",
+   "v05/organism.py:build_structure (Hermitian complex C)"
+  ],
+  "check": "200 random stars (2-16 leaves, random w>=0, alpha, theta, key-phase gauge) and 6x2x13 learned-key states: the body's energy() equals -sum_b w_b cos(alpha_b - theta), also equals an independent spine A_H -sum_ij K_ij cos(phi_i-phi_j) with K = w/2 each way; Re(e^{ia} conj e^{it}) = cos(a-t).",
+  "verdict": "MATCH",
+  "lean_prediction": "energy(starCoupling w, starState theta alpha) = -sum_b w_b cos(alpha_b - theta), alpha_b = cue phase - key phase",
+  "organism_output": "max|E_body - E_Lean|=5.3e-15; max|E_spine - E_Lean|=1.8e-15; re_phasor_eq_cos 9.4e-16; learned keys 6.9e-16",
+  "tolerance": "1e-11 absolute (float64 sums of <= 16 cosines)",
+  "hypothesis_gaps": "Organism couplings are complex Hermitian with |C_hb| = w_b (runtime convention); the Lean K = |C|/2 per direction (the factor-2 convention of EngineRuntimeBridge), and the key PHASE kappa_b is the gauge that turns the Lean's real star into the organism's complex one. P-P and H-H bonds are zero for these states (build_structure touches only H bonds). OUTSIDE the star (a full body state with P-P/H-H/L bonds and Landau terms) the identity is not claimed; the register read only uses the star part.",
+  "notes": "The organism's body energy and the Lean spine energy are the same function on the register star: a rooting identity verified by evaluating the organism's own energy().",
+  "lean_module": "SpineFamiliarity",
+  "test_file": "test_SpineFamiliarity.py"
+ },
+ {
+  "lean_decls": [
+   "familiarity_is_min_energy"
+  ],
+  "organism_symbols": [
+   "v09/learners_v010_dev.py:langevin (gated engaged settle)",
+   "two_system/learners_2s.py:organ_off",
+   "v09/learners_v011_dev.py:V011d.engage",
+   "w1/organism_w1.py:langevin"
+  ],
+  "check": "the organism's own engaged register read (organ off, other registers disconnected+quenched, 800 steps, 64 independent settles) on the learned keys: circular-mean phase of each register unit vs arg(K_h . u) (the Lean's locked phase), for 6 fully observed and 6 masked probes.",
+  "verdict": "MATCH",
+  "lean_prediction": "the register unit relaxes to v = Z/||Z|| (the energy minimiser); Lean SCOPE: convergence itself is Kuramoto/LaSalle, NOT proven in this file",
+  "organism_output": "max |circ mean - arg Z|: fully observed 0.007 rad, masked 0.013 rad (24 unit-settles each); min phase concentration R=0.998; gated-engagement wrapper active on learners_v010_dev.langevin: True",
+  "tolerance": "0.1 rad (settle noise T=0.05 over 800 steps; unobserved P sites free-run at amplitude ~1.3 and add a small aligned drive)",
+  "hypothesis_gaps": "Beyond the theorem. In the settle the unobserved sensory units are NOT absent: mu_io = 1 so they oscillate (amp ~1.3) with free phases that align to the register, adding drive the clamped-only energy does not contain; the masked offset (0.013 rad vs 0.007 rad fully observed) is that effect.",
+  "notes": "The dynamics realise the landscape: with 64/64 settles agreeing (R>0.95) the register unit sits on the Lean minimiser. This is physical evidence for the 'familiarity is minimal coupling energy' reading; the organism nevertheless thresholds the digital key_match, not the settled amplitude/energy.",
+  "lean_module": "SpineFamiliarity",
+  "test_file": "test_SpineFamiliarity.py"
+ },
+ {
+  "lean_decls": [
+   "localSpawnEnergy_eq_star"
+  ],
+  "organism_symbols": [
+   "v09/learners_v09.py:StructuralGrowthV09._spawn",
+   "v09/learners_v09.py:TwoSystemV09.address (grow=True activates a dormant register)"
+  ],
+  "check": "static: does any nursery code place a NEW oscillator at the minimum of localSpawnEnergy (arg of the weighted neighbour phasor sum)?",
+  "verdict": "NOT_IMPLEMENTED",
+  "lean_prediction": "a spawned node bonded to sites theta_j with weights K_j>=0 has local energy -sum K_j cos(x - theta_j) = star A_H; the engine places it at the consensus phase x*",
+  "organism_output": "StructuralGrowthV09._spawn draws Hermitian Gaussian bonds from a dedicated stream (standard_normal in source: True); no occurrence of localSpawn/consensus placement in nursery python sources (hits=0)",
+  "tolerance": "n/a",
+  "hypothesis_gaps": "The Lean Growth module models the lattice ENGINE's growth.rs (spawn at neighbour consensus), a different code base from the nursery organism.",
+  "notes": "The ENERGY identity (localSpawnEnergy = star energy) is exercised by the star row above with the organism's energy(); what is missing is the spawn OPERATION in the nursery. A register hidden unit does reach its consensus phase dynamically (settle row), so a consensus-placed spawn would be a free initialisation (init at arg of K . u) rather than a new law. NOT claimed to improve G2/R4; open design option only.",
+  "lean_module": "SpineFamiliarity",
+  "test_file": "test_SpineFamiliarity.py"
+ }
+]

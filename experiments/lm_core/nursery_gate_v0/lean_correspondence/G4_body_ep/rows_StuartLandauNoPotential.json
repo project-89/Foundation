@@ -1,0 +1,60 @@
+[
+ {
+  "lean_module": "StuartLandauNoPotential",
+  "lean_decls": [
+   "slDirectedDiffusiveComponent_basisLine_hasDerivAt",
+   "slDirectedDiffusive_no_scalarPotential"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift (raw non-Hermitian C)",
+   "v05.organism.project",
+   "organism_w1.langevin (T=0 step)"
+  ],
+  "check": "Unequal off-diagonal blocks K_ij != K_ji make the mixed partials differ (K_ij vs K_ji), so no C^2 scalar potential exists; symmetric K has none of this obstruction",
+  "verdict": "MATCH",
+  "lean_prediction": "d F_(i,a)/d z_(j,a) = K_ij; Jacobian asymmetry (J - J^T)_(i,a),(j,a) = K_ij - K_ji; a potential requires J = J^T",
+  "organism_output": "raw organism flow with random non-Hermitian C: max|dF_i/dz_j - K_ij|=2.2e-16; asymmetry vs K - K^T: 4.4e-16 (x), 4.4e-16 (y); max|J - J^T| = 2.93; after the organism's project(): max|J - J^T| = 0.0e+00 (a potential can exist)",
+  "tolerance": "1e-6 (central-difference Jacobian, step 1e-4)",
+  "test_file": "test_StuartLandauNoPotential.py",
+  "hypothesis_gaps": "The Lean proves the NECESSARY direction (obstruction => no potential); symmetric J does not by itself construct the potential (that is the slPotential_hasGradientAt of test_StuartLandauReciprocalCLR). Jacobian taken at z=0 (the Lean basepoint) plus the cubic and degree terms which are symmetric.",
+  "notes": "The organism sits exactly on the symmetric-Jacobian slice because every write ends in project(); the obstruction is what the guard prevents."
+ },
+ {
+  "lean_module": "StuartLandauNoPotential",
+  "lean_decls": [
+   "slDirectedDiffusive_no_scalarPotential"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift",
+   "v05.organism.build_structure (Hermitian C)"
+  ],
+  "check": "Obstruction requires K_ij != K_ji; the organism's Hermitian C has C_ji = conj(C_ij): its real-coordinate Jacobian is symmetric, so no obstruction arises (not in the Lean's real-K statement)",
+  "verdict": "MATCH",
+  "lean_prediction": "Hermitian C: J = J^T at any state; non-Hermitian C: J != J^T",
+  "organism_output": "complex Hermitian C at a generic state (amplitudes 0.4-1.8): max|J - J^T| = 1.1e-10; non-Hermitian complex C: max|J - J^T| = 1.37",
+  "tolerance": "1e-6",
+  "test_file": "test_StuartLandauNoPotential.py",
+  "hypothesis_gaps": "Lean's K is real. Re C acts identically on x and y; Im C (antisymmetric when C is Hermitian) enters as the block [[0,-Im C],[Im C,0]], which is a SYMMETRIC real operator, so the imaginary part of a Hermitian C is NOT a rotation obstruction. This extends the no-obstruction conclusion from real symmetric K to Hermitian C.",
+  "notes": "The EP-trained phase offsets (zeemanEarPhaseEP precedent) therefore keep the gradient structure; only a non-Hermitian C would break it."
+ },
+ {
+  "lean_module": "StuartLandauNoPotential",
+  "lean_decls": [
+   "oneSiteRotation_x_along_y_hasDerivAt",
+   "oneSiteRotation_y_along_x_hasDerivAt",
+   "oneSiteRotation_no_scalarPotential"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift (diagonal of C)",
+   "v05.organism.project / build_structure (zero diagonal)"
+  ],
+  "check": "A unit rotation (natural frequency) has cross derivatives -omega and +omega and therefore no scalar potential",
+  "verdict": "MATCH",
+  "lean_prediction": "dFx/dy = -omega = -0.7, dFy/dx = +omega = 0.7",
+  "organism_output": "injecting i*omega on a diagonal entry of C into the organism's flow: dFx/dy = -0.700000, dFy/dx = +0.700000; the organism's project() zeroes the diagonal (max |project(diag)| = 0e+00) so no rotation exists in the candidate: J symmetric (0e+00)",
+  "tolerance": "1e-6",
+  "test_file": "test_StuartLandauNoPotential.py",
+  "hypothesis_gaps": "The candidate has NO natural-frequency or nonisochrony parameters (omega_i, c_i): v05.mu_g_vectors returns (mu, g, s) only and project() fills the diagonal with 0. EngineRuntimeBridge lists naturalFrequency as a frozen block; in the organism it does not exist, which keeps the potential.",
+  "notes": "The Zeeman 'fork' (tilt energy -sum omega_i theta_i vs clamp) is the omega-in-the-input version of the same obstruction: the Lean fixes the input as a clamp, the organism has the clamp."
+ }
+]

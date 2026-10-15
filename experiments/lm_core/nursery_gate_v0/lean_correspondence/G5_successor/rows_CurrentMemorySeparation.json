@@ -1,0 +1,111 @@
+{
+ "module": "CurrentMemorySeparation",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "reciprocalMemoryMatrix_symmetric",
+    "reciprocalMemoryOfMatrix_apply",
+    "antisymPart_directedCurrentMatrix"
+   ],
+   "organism_symbols": [
+    "organism_w1.project",
+    "v05.organism.build_structure",
+    "organism_w1.Organism.C"
+   ],
+   "check": "The stored coupling is a reciprocal memory object: exactly Hermitian at birth and after learning",
+   "verdict": "MATCH",
+   "lean_prediction": "every value of the reciprocal-memory wrapper has an exactly symmetric matrix view (reciprocalMemoryMatrix_symmetric).",
+   "organism_output": "max|C - C^H| = 0.0e+00 at birth and 0.0e+00 after 32 learning episodes (zero diagonal: 0.0e+00); in real terms Re(C) symmetric to 0.0e+00 and Im(C) antisymmetric to 0.0e+00, with max|Im C| = 0.627 (a nonzero antisymmetric-real part is stored).",
+   "tolerance": "exact (0.0; 1e-12 allowed)",
+   "test_file": "test_CurrentMemorySeparation.py",
+   "hypothesis_gaps": "Lean's memory is a real symmetric matrix; the organism's is complex Hermitian, so the antisymmetric real part is a stored, trainable coordinate B.",
+   "notes": "Enforced by project() = 0.5 (C + C^H) after every write."
+  },
+  {
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "phaseOnlyCurrentField",
+    "phaseOnlyCurrentField_memoryVelocity",
+    "phaseOnlyCurrentField_currentVelocity",
+    "directedCurrentMatrix_antisymmetric",
+    "DirectedCurrent",
+    "antisymmetricSuccessorWeight_inert_in_KuramotoEnergy (ReciprocalTwoSlot)"
+   ],
+   "organism_symbols": [
+    "organism_w1.fast_drift",
+    "organism_w1.triad_drift",
+    "v05.organism.energy",
+    "organism_w1.langevin"
+   ],
+   "check": "The organism stores no directed current: its drift is exactly the Wirtinger gradient of its energy (dw/dt = -2 dH/d conj(w))",
+   "verdict": "MATCH",
+   "lean_prediction": "A directed current is a non-gradient (antisymmetric-weight) phase flow with zero coupling velocity; a purely reciprocal memory has none: the flow is -grad H.",
+   "organism_output": "Learned C (Im part included) plus a synthetic triadic organ T (|T| ~ 0.05), 3 random states x 64 sites: max |drift + 2 dH/d conj(w)| = 4.20e-08 against max|drift| = 44.18 (relative 9.5e-10; central differences, h = 1e-6, energy = v05.energy + H_T from the organism_w1 docstring).",
+   "tolerance": "finite-difference accuracy: relative 1e-6 allowed (observed ~1e-9)",
+   "test_file": "test_CurrentMemorySeparation.py",
+   "hypothesis_gaps": "Lean separates two TYPES inside one real coupling vector; the organism rules the current out by making the whole flow a gradient (EP needs it), so the typed wrapper has nothing to wrap. The Hermitian imaginary part B enters the energy (conservatively), it is not a current.",
+   "notes": "A design-level confirmation of the 'reciprocal memory only' side of the separation, and the reason EP is legal here (Capital + couplings canon: Hermitian couplings EP-legal)."
+  },
+  {
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "segregated_escape",
+    "not_every_nonzero_encoding_displaces_prior",
+    "overlappingRankOneMemoryWrite_changes_readout",
+    "phaseOnlyCurrentField_phaseVelocity_memory_independent",
+    "plastic_write_displaces"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011d.engage (GatedMu: shunting inhibition)",
+    "learners_v012_dev.V012a.engage (gate_writes)",
+    "learners_v010_dev.langevin (gated wrapper)",
+    "learners_2s.TwoSystemEP.write"
+   ],
+   "check": "An orthogonal write cannot displace another memory's readout: exact independence under gated engagement; dependence when the other register is only quenched",
+   "verdict": "MATCH",
+   "lean_prediction": "A nonzero write displaces a prior code's readout only if it overlaps it (overlappingRankOneMemoryWrite_changes_readout); a nonzero encoding that is orthogonal to the prior code leaves its readout unchanged (segregated_escape). Memory coordinates do not move a phase velocity that is current-driven (memory_independent).",
+   "organism_output": "Real EP write into register 1 (changed hidden rows [34, 35]); free-run read of cue A through register 0 with identical initial state and noise: GATED engagement (other registers disconnected): max|difference| = 0.0 (bit-identical); same read with other registers only QUENCHED: 3.676e-01. Hostile case (register 1's rows/columns overwritten by a large random Hermitian matrix): gated 0.0, quenched-only 2.849e+00.",
+   "tolerance": "exact for the gated reads (zero); the quenched-only reads must be nonzero (non-vacuity)",
+   "test_file": "test_CurrentMemorySeparation.py",
+   "hypothesis_gaps": "Lean's displacement is through a linear readout overlap; the organism's coupling is local to a register's hidden units, and disconnection makes the read a function of only the engaged register's couplings. Cross-talk survives wherever disconnection is not applied (quench alone relays drive linearly, per the V011d docstring).",
+   "notes": "ORGANISM-SIDE REALISATION (the organism code does not cite this Lean file): gated engagement (V011d for reads, V012a for EP write settles) exists because quenching alone leaked (V011d docstring: a quenched oscillator still relays drive linearly; the D59d bug where a rewritten register's new answer leaked into a similar cue's read). Measured here: quench-only dependence is large, gated dependence is exactly zero, which is why register-level retention can be exact."
+  },
+  {
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "phaseOnlyCurrentField_phaseVelocity_memory_independent",
+    "phaseOnlyCurrentTrajectory_suppliedMemoryReadout",
+    "phaseOnlyCurrentTrajectory_hasDerivAt"
+   ],
+   "organism_symbols": [
+    "organism_w1.fast_drift"
+   ],
+   "check": "Opposite design: in the organism the memory coordinate is what drives the phase velocity",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "At fixed phase and typed current, changing the reciprocal-memory coordinate cannot change the phase velocity.",
+   "organism_output": "At one fixed oscillator state, replacing C by the same C after one EP write changes the drift by max|df| = 0.036 (nonzero): recall IS memory-fed phase drive (w @ C^T in fast_drift), there is no separate stored current.",
+   "tolerance": "n/a",
+   "test_file": "test_CurrentMemorySeparation.py",
+   "hypothesis_gaps": "Lean's example field is a current-driven flow whose memory coordinate is inert; the organism has no current, so the example construct does not exist.",
+   "notes": "Not a conflict: Lean documents this as the 'memory-fed-phase-drive hostile boundary' that the typed separation excludes for its own field; the organism sits on the other side of it by design."
+  },
+  {
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "separatedCurrentMemoryState",
+    "SwapMustFail (#check_failure)"
+   ],
+   "organism_symbols": [],
+   "check": "Type-level separation (exchanging the wrappers must not typecheck)",
+   "verdict": "NOT_TESTABLE",
+   "lean_prediction": "separatedCurrentMemoryState phase current memory is ill-typed.",
+   "organism_output": "A statement about Lean's type checker.",
+   "tolerance": "n/a",
+   "test_file": "test_CurrentMemorySeparation.py",
+   "hypothesis_gaps": "n/a",
+   "notes": "The runtime analogue (numpy arrays are untyped) is the Hermitian projection of Row A."
+  }
+ ]
+}

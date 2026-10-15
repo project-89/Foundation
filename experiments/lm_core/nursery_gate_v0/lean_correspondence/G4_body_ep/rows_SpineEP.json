@@ -1,0 +1,42 @@
+[
+ {
+  "lean_module": "SpineEP",
+  "lean_decls": [
+   "energy_smul",
+   "gridUtility_eq_neg_energy",
+   "ep_on_spine_grid"
+  ],
+  "organism_symbols": [
+   "v05.organism.energy (coupling energy linear in C)"
+  ],
+  "check": "Gibbs ensemble of spine coherence on an m-angle grid obeys d_kappa <L> = -d_lambda|_0 <d_kappa u>_{u - lambda L} = beta Cov(L, d_kappa u); A_H is linear in K",
+  "verdict": "MATCH",
+  "lean_prediction": "LHS = RHS = beta Cov on the grid for every m; energy(cK) = c energy(K); the grid derivative converges to its continuum value as m grows",
+  "organism_output": "n=3, K0 = [[0,1,.6],[1,0,.8],[.6,.8,0]], kappa0=0.15, beta=20, L = -cos(t1-t2) - 0.5 cos(t2-t3-0.4): max over m in {6..64} of |LHS - RHS|, |LHS - beta Cov| = 8.4e-07; grid EP gradient: m=6: -0.628748, m=8: -1.043497, m=12: -0.709716, m=16: -0.687669, m=24: -0.687479, m=32: -0.687479, m=48: -0.687479, m=64: -0.687479; |g(m) - g(64)| for m = 32/48: 1.1e-12/2.2e-12; energy_smul 4e-16; the organism's coupling energy is linear in C: 2e-15",
+  "tolerance": "1e-6 (finite-difference derivatives, step 1e-4); 1e-12 for the linearity statements",
+  "test_file": "test_SpineEP.py",
+  "hypothesis_gaps": "Lean scope: finite phase GRID (m angles), unit amplitude, one scalar strength along a fixed pattern. The grid derivative is NOT the continuum one for coarse grids (see the m-table in the output column): the grid scope gap vanishes only once m resolves the Gibbs concentration beta*kappa*K.",
+  "notes": ""
+ },
+ {
+  "lean_module": "SpineEP",
+  "lean_decls": [
+   "ep_on_spine_grid",
+   "gibbsLossGrad_hasDerivAt",
+   "gridUtility_eq_neg_energy"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (stiff-amplitude hidden units 32-34)",
+   "v05.organism.energy",
+   "v05.organism.mu_g_vectors"
+  ],
+  "check": "The organism's Gibbs ensemble IS the spine ensemble (up to amplitude) and its kappa-gradient of a thermal average equals the Lean K-face beta Cov(L, d_kappa u) and the grid value",
+  "verdict": "PARTIAL",
+  "lean_prediction": "grid(m=64) d_kappa<L> with the organism's measured effective couplings K0_eff = K0 <a_i a_j>: covariance face -0.6724, finite difference (step 0.02) -0.6860; uncorrected unit-amplitude values -0.6875 / -0.7014",
+  "organism_output": "organism (B=2000, kappa0 +/- 0.02, common random numbers, amplitude sd ~0.04, mean |w|=1.0098): CRN finite difference -0.6979 +/- 0.0096; K-face beta Cov(L, d_kappa u) -0.7269 +/- 0.0091 (same samples with the unit-amplitude observable: -0.7000); internal consistency |FD - K-face| = 0.0290; thermal average <L> -1.36285 vs grid -1.36208 (diff 7.7e-04); time 70s",
+  "tolerance": "finite difference within 3 s.e. + 3%, K-face within 3 s.e. + 8% of the amplitude-corrected grid value, FD and K-face within 3 combined s.e. + 3% of each other (the organism's ensemble has amplitude fluctuations -- amplitude-phase covariance enters the K-face -- and an O(dt) Euler bias on the stiff amplitude mode, dt*V''/2 = 9% variance inflation); <L> within 0.5%; the group-based s.e. of a covariance is itself uncertain (a repeat run at another seed moved the K-face by 0.02-0.04)",
+  "test_file": "test_SpineEP.py",
+  "hypothesis_gaps": "Hypothesis gaps: (i) the Lean grid is exactly unit amplitude, the organism has Stuart-Landau amplitude (here stiff: V''=36, sd 0.04 -> a 2% effective-coupling correction, included); (ii) continuous torus vs the grid (converged for m >= 32); (iii) only the K-face (score identity) and a derivative of the thermal average are tested -- the two-phase nudge contrast cannot be applied to hidden units in this body (the nudge drive acts on L only, and L units are not amplitude-stiff): the two-phase contrast on the real wiring is tested in test_FiniteTempEP.py; (iv) 2000 replicas: statistical error ~2%.",
+  "notes": "Rooting claim LM-EP-LOCAL-LEARNING: the EP update of the organism uses only LOCAL pair observables Re/Im(w_i conj w_j) of the bond being trained -- the same local observables d(-H)/dC_ij."
+ }
+]

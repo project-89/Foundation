@@ -1,0 +1,143 @@
+[
+ {
+  "lean_module": "FiniteTempEP",
+  "lean_decls": [
+   "finiteTempEP",
+   "gibbsTilt_hasDerivAt",
+   "gibbsLossGrad_hasDerivAt",
+   "gibbsCov_symm"
+  ],
+  "organism_symbols": [
+   "v05.organism.energy (the Gibbs energy)",
+   "organism_w1.langevin drive (nudge = loss tilt)",
+   "exact quadrature of exp(-H/T) for the organism's H"
+  ],
+  "check": "d_K <L>_free = -d_lambda|_0 <d_K u>_{u - lambda L} for every parameter of the energy; here K = Re,Im of the two bonds C[P0,H32], C[L16,H32], u = -H, loss = -(1/16) Re(conj(w_L16) e^{i theta_t})",
+  "verdict": "MATCH",
+  "lean_prediction": "LHS (finite-difference gradient of the free-ensemble loss) == RHS (minus the lambda-derivative of the nudged pair moment, Richardson lambda -> 0)",
+  "organism_output": "bond P0-H32: LHS -0.101034+0.192667j, RHS -0.101033+0.192667j, rel. diff 2.3e-06; bond L16-H32: LHS -0.094748-0.110584j, RHS -0.094748-0.110584j, rel. diff 1.2e-06; Lean finite-ensemble identity on a random 40-state ensemble (both faces): 1.1e-10; the organism's finite-nudge (nu=1) centered contrast differs from the lambda -> 0 gradient by 0.48% / 0.57% (O(nu^2) nudge error); quadrature time 34s",
+  "tolerance": "2e-3 relative for LHS vs RHS (observed 2e-6: grid error is common to both sides; the absolute quadrature accuracy is ~1e-3 relative); central differences step 1e-3 in C, Richardson in lambda",
+  "test_file": "test_FiniteTempEP.py",
+  "hypothesis_gaps": "Lean: FINITE ensemble ('carried physics: continuum/Langevin'); here the organism's continuum Stuart-Landau Gibbs measure, evaluated by quadrature, obeys the same identity (not a Lean consequence, a numerical extension). Real and imaginary parts of the Hermitian bond are both parameters (zeemanEarPhaseEP precedent). The EP of the Stuart-Landau sector was explicitly listed as unformalised in v05/learners.py: this closes it numerically for pair bonds.",
+  "notes": "Confirms the premise `hu` of finiteTempEP for every learned parameter: d(-H)/dRe C_kj = Re(w_k conj w_j), d(-H)/dIm C_kj = Im(w_k conj w_j), i.e. exactly the entries of v05.pair_moments."
+ },
+ {
+  "lean_module": "FiniteTempEP",
+  "lean_decls": [
+   "gibbsMeanOf",
+   "gibbsMeanOf_self"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (Euler-Maruyama dt=0.01, noise sqrt(2 T dt) per real component)",
+   "v05.organism.pair_moments"
+  ],
+  "check": "The settled state of the organism is the Gibbs ensemble exp(beta u) with u = -H (LT-18 / A9''); averages are Gibbs means",
+  "verdict": "MATCH",
+  "lean_prediction": "organism long-run averages == exact Gibbs quadrature: E[w_X conj w_M] (both bonds), <loss>, <|w_M|>",
+  "organism_output": "B=1500 replicas, 500 samples after 1500 burn-in steps at the candidate's dt=0.01, kappa=96, T=0.05: rel. dev. of E[w_P0 conj w_H32] 0.54%, E[w_L16 conj w_H32] 0.23% (sampling s.e. 8.6e-03, 4.6e-03), <loss> 0.77%, <|w_H32|> 0.01%",
+  "tolerance": "1% on the pair moments and mean amplitude, 3% on the (small, 0.03) mean loss; includes O(dt) Euler discretisation + sampling error",
+  "test_file": "test_FiniteTempEP.py",
+  "hypothesis_gaps": "Euler-Maruyama at dt=0.01 with the stiff x16 clamp (radial rate ~60/time unit at a~4.8, so rate*dt ~ 0.6) has O(dt) stationary-law bias (the Lean 'discretizationError' budget); measured here at <= 0.5% on these observables. A coarser organism dt or a stiffer clamp (x32) would raise it.",
+  "notes": "Equivalently: the drift (-2 dH/dconj w) and the noise (sqrt(2 T dt)(xi_x + i xi_y)) of organism_w1.langevin are mutually consistent with the energy v05.energy -- the GIBBS premise of every EP statement."
+ },
+ {
+  "lean_module": "FiniteTempEP",
+  "lean_decls": [
+   "finiteTempEP"
+  ],
+  "organism_symbols": [
+   "learners_v010_dev.V010j.write",
+   "learners_2s.TwoSystemEP.write",
+   "organism_w1.langevin",
+   "v05.organism.pair_moments",
+   "v05.organism.project"
+  ],
+  "check": "Sign and direction: the organism's update dC = +eta (M(+nu) - M(-nu))/(2 nu) (toward minus away) is gradient DESCENT on the expected loss; the Hermitian partner moves consistently",
+  "verdict": "MATCH",
+  "lean_prediction": "dC_XM/eta = -(d/dx + i d/dy)<l> up to O(nu^2); <l> decreases; C stays Hermitian; bonds outside the write mask untouched",
+  "organism_output": "candidate write (B=1500, nu=1, eta=0.05) vs exact finite-nu centered contrast: direction cosine 1.00000 (P0-H32), 0.99998 (L16-H32); exact free-ensemble loss 0.029865 -> 0.026853 after the write (first-order prediction of the change -3.43e-03, actual -3.01e-03); Hermitian deviation 0e+00, untouched P0-L16 bond 0e+00; time 33s",
+  "tolerance": "direction cosine > 0.999; exact (bitwise) for structural properties",
+  "test_file": "test_FiniteTempEP.py",
+  "hypothesis_gaps": "Sign convention mapping to the Lean ledger: the organism's contrast is (M_toward - M_away)/(2 nu), so with Lean's centeredEPContrast(minus, plus) = (minus - plus)/(2 nu) the organism corresponds to minus := M(-nu) [away], plus := M(+nu) [toward]; the Lean 'exactGradient' is d_K <L>_free (a LOSS gradient), and the update adds -eta times it.",
+  "notes": ""
+ },
+ {
+  "lean_module": "FiniteTempEP",
+  "lean_decls": [
+   "finiteTempEP",
+   "centeredFiniteEP_decomposition"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (ep_burn_in=600, ep_samples=64, ep_stride=4)",
+   "learners_2s.TwoSystemEP.write",
+   "v05.organism.pair_moments"
+  ],
+  "check": "The organism's finite-time centered contrast converges to the exact finite-temperature EP contrast; at its DEFAULT budget it carries a finite-settle error",
+  "verdict": "PARTIAL",
+  "lean_prediction": "organism contrast (B=1500) == exact centered contrast at nu=1 (and within O(nu^2) of the lambda->0 gradient)",
+  "organism_output": "default burn-in 600 steps: |contrast|/|exact| = 0.868 (P0-H32), 0.911 (L16-H32), rel. error 13.2% / 8.9% (s.e. 1.5e-03, 1.3e-03); burn-in 2400 steps: ratio 1.001 / 1.006, rel. error 0.12% / 0.62% (s.e. 1.2e-03, 9.4e-04); exact centered contrast 0.10017-0.19208j / 0.09392+0.11055j; lambda->0 gradient 0.10103-0.19267j / 0.09475+0.11058j; time 60s",
+  "tolerance": "MATCH requires <5% error at the default budget AND agreement of the long-burn-in estimate within 3 s.e. + 2%; PARTIAL if only the latter holds (the default-budget deficit is then the finite-settle error)",
+  "test_file": "test_FiniteTempEP.py",
+  "hypothesis_gaps": "Hypothesis gaps: (i) continuous Langevin vs exact Gibbs (Euler dt=0.01); (ii) FINITE SETTLE: the nudged ensembles relax from the free state with a slow mode (rate ~0.27 per time unit here: the weakly coupled H32-L16 bond, |C|=0.45, behind a soft hidden unit), so 6 time units of burn-in leave ~13% of the response unrelaxed; the error is one-signed (the estimator under-reports the gradient: a systematic shrinkage of the effective learning rate); (iii) finite nudge nu=1 (1% here); (iv) the organism's real budget is 4 replicas, not 2000 (sampling error, see test_LangevinEstimatorRefinement.py); (v) configuration is a 3-unit chain with real EP wiring, not a trained organism, where H-L couplings are larger (faster settling).",
+  "notes": "This is the first quantified instance in the program of the Lean file's own caveat that smallness of the settle error is a runtime premise: the DERIVATION_MAP 'settle lengths' row (steps >= ln(1/eps)/(mu dt), status P) is supported by the sign and size of this effect."
+ },
+ {
+  "lean_module": "FiniteTempEP",
+  "lean_decls": [
+   "finiteTempEP",
+   "gibbsLossGrad_hasDerivAt"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write",
+   "organism_w1.langevin",
+   "v09/derive_ep_alignment.py (protocol precedent)"
+  ],
+  "check": "EP is the gradient of the quantity the finite-time dynamics actually produce: the contrast at the default budget should equal the derivative of the organism's own finite-settle free-phase loss",
+  "verdict": "MATCH",
+  "lean_prediction": "EP contrast (default budget) == -(d_x + i d_y) of the organism's own 856-step free loss <l>, shared noise",
+  "organism_output": "P0-H32 bond: EP contrast +0.08594-0.16736j (s.e. 0.0015); finite difference of the organism's own free loss (step 0.01, B=1500, common random numbers) +0.08532-0.17919j (s.e. 0.0026, 0.0038); differences 0.0006 (Re), 0.0118 (Im); the exact long-time gradient is +0.10017-0.19208j; time 20s",
+  "tolerance": "within 3 combined s.e. + 5% of the finite-difference value",
+  "test_file": "test_FiniteTempEP.py",
+  "hypothesis_gaps": "This is a consistency check of the protocol (same settle budget on both sides), not of the Gibbs identity: the finite-time loss itself is less sensitive to C than the equilibrium loss (the system has not relaxed after 8.6 time units), so the EP contrast and the finite-time finite difference are SHRUNK TOGETHER relative to the exact gradient. EP is a faithful gradient of the organism's finite-time objective, and the shortfall in row 4 is the gap between that objective and the equilibrium one.",
+  "notes": "Matches the earlier dev result of v09/derive_ep_alignment.py (alignment of the EP estimate with finite-difference gradients 0.84-1.00 independent of nu): the organism's EP is not biased relative to its own objective, it is shrunk relative to the equilibrium gradient."
+ },
+ {
+  "lean_module": "FiniteTempEP",
+  "lean_decls": [
+   "gibbsMeanOf",
+   "gibbsMeanOf_self"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (noise sqrt(2 T dt)(xi_x + i xi_y))",
+   "v05.organism.Physics.T"
+  ],
+  "check": "Noise law: the Euler-Maruyama noise scale sqrt(2 T dt) per real component corresponds to the Gibbs measure exp(-H/T), beta = 1/T (no hidden factor 2 in the temperature)",
+  "verdict": "MATCH",
+  "lean_prediction": "free L unit (mu=1, g=-1): <a> and Var(a) equal the radial Gibbs integrals of a exp(-V(a)/T)",
+  "organism_output": "B=3000, 200 samples, dt=0.01, T=0.05: <a> organism 0.9868 vs exact 0.9865 (0.03%); Var(a) 0.0280 vs exact 0.0276 (1.3%, half-sample spread 5.0e-04); a wrong temperature (T/2, i.e. noise sqrt(T dt)) would give Var(a) = 0.0131",
+  "tolerance": "2% on <a>; 6% on Var(a) (Euler O(dt) inflation of the radial variance: rate*dt/2 ~ 1%) and at least 3x closer to the exact value than to the T/2 value",
+  "test_file": "test_FiniteTempEP.py",
+  "hypothesis_gaps": "The deviation includes the O(dt) Euler bias of the radial mode; the organism's real clamp units have stiffer radial modes (see row 2). <a^2> is not used: it is ~1.00 at any small T.",
+  "notes": "Direct check of the hint 'Euler-Maruyama noise sqrt(2 T dt)': the body's temperature is T, not T/2 or 2T."
+ },
+ {
+  "lean_module": "FiniteTempEP",
+  "lean_decls": [
+   "finiteTempEP",
+   "gibbsLossGrad_hasDerivAt"
+  ],
+  "organism_symbols": [
+   "organism_w1.triple_moments",
+   "organism_w1.triad_drift",
+   "learners_2s.TwoSystemEP.sleep / learners_v092.body_drive (EP contrast of triple moments)"
+  ],
+  "check": "hu for the organ parameters: every learned parameter must enter the energy differentiably with a local observable; for the triadic organ T this observable is the triple moment",
+  "verdict": "MATCH",
+  "lean_prediction": "d(-H_T)/dRe T_ip + i d(-H_T)/dIm T_ip = w_i conj(w_j) conj(w_k) = organism_w1.triple_moments sample",
+  "organism_output": "4 random (output, pair) entries at a random state (amplitudes 0.4-1.6): max |finite-difference complex gradient of -H_T - triple_moments| = 1.8e-09",
+  "tolerance": "1e-7 (central difference, step 1e-6)",
+  "test_file": "test_FiniteTempEP.py",
+  "hypothesis_gaps": "Only the hu premise (local differentiable observable) is checked numerically for T; the two-phase EP identity for T is not run here (the triad couples three units so the exact quadrature does not reduce). The organ is written only in sleep, never online.",
+  "notes": "[ORGANISM->LEAN] the organ T enters the energy linearly, so finiteTempEP covers it exactly as it covers C; no separate theorem was stated for the cubic organ."
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "lean_module": "CyclicLRUThrash",
+  "lean_decls": [
+   "lruRun_eq",
+   "lru_every_access_misses",
+   "lru_zero_hits",
+   "admitRun_eq",
+   "admit_hit_iff",
+   "hits_per_window_le",
+   "admit_hits_per_window"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.address (LRU recycle of uncommitted registers; inherited by V013d)",
+   "learners_v013_dev.V013d.episode",
+   "learners_w1.RewardSegEP.crm_key / key_match",
+   "learners_churn.ChurnV09(churn='staleonly') eviction guard",
+   "gate_v013.build"
+  ],
+  "check": "Real V013d episodes on a strictly cyclic stream of 24 / 17 / 16 clean near-orthogonal cues through its 16 registers: resident set and recency order vs lruRun at every access, zero hits, recycle counts; hybrid (committed pinned) pool; the admission-guard variant vs admit_hit_iff and R hits per window",
+  "verdict": "MATCH",
+  "lean_prediction": "n=24>R=16 strict cycle: bank = last 16 items MRU-first at every k, 0 hits forever, recycled = k-16; n=17: 0 hits; n=16: all hits after cycle 1; admission: 16 hits in every window of 24",
+  "organism_output": "V013d: resident set + order match lruRun at all 72 accesses; hits 0; recycled 56; committed 0. n=17 hits 0; n=16 per-cycle [0, 16]. Hybrid: committed 10/10 pinned (hits [10, 10]), new-cue hits [0, 0] with R_eff=6. Admission guard: window counts [16], hits 32, streaks [3] (LRU max streak 1). Shuffled cycles: hits/cycle [0, 8, 7]",
+  "tolerance": "exact integer/set/list equality (deterministic given the clean near-orthogonal stimuli; settled keys match own cue >0.99 vs others <0.3)",
+  "test_file": "test_CyclicLRUThrash.py",
+  "hypothesis_gaps": "(1) Lean's stream is strictly cyclic with perfect item identity; the organism's addressing is a thresholded noisy key match, so the check uses clean near-orthogonal cues. Under the world's real noise/masking and shuffled cycles the hit rate is small-but-nonzero (T5 per-cycle hits [0, 8, 7]) and false-familiar matches (W1 cue pairs with overlap >= theta_new=0.5) add hits even under strict order (T6: 3/24 accesses of the first pass). (2) The organism's policy is LRU only among UNCOMMITTED registers (committed ones are pinned): the theorem applies to the evictable pool (T3), and the pure-LRU regime is reached because zero hits means no streak ever reaches commit_streak. (3) hits_per_window_le is proved for strictly cyclic streams; the aligned-cycle form on shuffled cycles is an extension verified here, not a theorem. (4) Reward is always True: the Lean model has no reward, and the organism's reopen/depress logic never fires.",
+  "notes": "LEAN->ORGANISM EDGE, NOT YET ADOPTED: the theorem says admission (never evict; refuse) is optimal for cyclic working sets > R and LRU is the worst possible policy. The candidate V013d still uses LRU recycling (TwoSystemEP.address); the eviction guard ChurnV09 'staleonly' (dev, v09 D6) is the admission policy and the test shows it attains exactly R hits per window and advances every register's commit streak (16/16 commit after 6 cycles in an earlier, longer run of this script) where V013d commits none. This is the 24-cue-capacity lever, and the D46 note ('remaining B cues thrash the LRU recycling of registers in formation') is T3b reproduced exactly. 'Replay budget' read as the per-window hit budget R; the Lean file contains no statement about s_replay. 14/14 sub-checks pass; runtime 195.8s."
+ }
+]

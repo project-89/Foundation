@@ -1,0 +1,183 @@
+{
+ "module": "EvidenceGatedRevision",
+ "rows": [
+  {
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "stat_eq_inc_mul_run",
+    "opens_iff_run",
+    "foldl_step"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010z4._run_eps",
+    "learners_v010_dev.V010z4.episode",
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v010_dev.V010s.episode"
+   ],
+   "check": "Ideal gate: for random Boolean outcome sequences driven through the organism's REAL episode chain (V010z4, settle+addressing replaced only), the gate statistic equals inc * (trailing failure run) at every step, and the gate opens exactly when the run reaches k = ceil(h/inc).",
+   "verdict": "MATCH",
+   "lean_prediction": "S_t = inc * run_t (inc = log(1/eps_hat) frozen at the run start, h = log(1/alpha)); open <=> run >= ceil(h/inc)",
+   "organism_output": "12000 steps, 165 opens, max |S - inc*run|/run = 1.48e-16; decision mismatches = 0; exact-tie cases (h = inc*k, decided by float64 rounding) = 3, opened in 3; run length at open: {1: 3, 2: 41, 3: 36, 4: 29, 5: 23, 6: 8, 7: 9, 8: 4, 9: 2, 10: 4, 11: 1, 12: 2, 13: 3}. Negative control V010z3 (pre-fix gate, eps re-estimated inside the run): max dS = 0.235, decision mismatches = 5 (the check has teeth).",
+   "tolerance": "|S - inc*run| <= 1e-12 per failure (float64 repeated addition); decisions exact away from exact ties; ties (h = inc*k exactly) are reported (they open on this platform)",
+   "test_file": "test_EvidenceGatedRevision.py",
+   "hypothesis_gaps": "Lean: eps known and constant. Organism V010z4 uses the Laplace estimate (f+1)/(t+2) frozen at each run start (pre-run counts), which is what makes the increment constant within a run; the check takes inc from that rule. The CURRENT candidate (V013d) adds a leak, a floor and a commitment prior and no longer satisfies the identity literally (see OrganismEvidenceGate).",
+   "notes": "Mature memories (>= 98 clean trials) reach k = 1 under V010z4: a single failure opens (the P2-2 'degrades to one-mismatch' finding, fixed in V011a by the K_MIN floor). LEAN->ORGANISM IMPROVEMENT FLAG: the freeze-eps-per-run rule of V010z4 was introduced to make the organism satisfy this theorem (v10/DESIGN D50b)."
+  },
+  {
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "liveness",
+    "run_append_replicate"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010z4.episode",
+    "learners_v010_dev.V010z4._run_eps",
+    "learners_v010_dev.V010s._reopen_decision"
+   ],
+   "check": "Liveness: after an arbitrary non-opening history (random age, random success/failure mix, random intervals) the rule changes (every routed trial fails); the gate must open within k = ceil(h/inc) trials, and exactly when the run reaches k.",
+   "verdict": "MATCH",
+   "lean_prediction": "opens after at most k = ceil(h/inc) post-change failures, whatever the history; with a partial run of r0 failures already present it opens after k - r0 further failures",
+   "organism_output": "52 histories (of 80 drawn; 28 opened during the history and were skipped: liveness is about histories that have not already reopened); opened at exactly k - r0 in 52/52; within k in 52/52; slowest = 6 post-change failures",
+   "tolerance": "exact integer agreement (no tolerance)",
+   "test_file": "test_EvidenceGatedRevision.py",
+   "hypothesis_gaps": "The increment is the organism's own frozen Laplace estimate; liveness is stated for a constant inc (true within a run). Presentation intervals are irrelevant for V010z4 (no leak).",
+   "notes": "Bounds revision latency: a mature memory (eps_hat <= 0.1) reopens after k <= 2 failures, a fresh memory (eps_hat = 1/2) after 7 (log 100 / log 2 = 6.64), which is longer than the 10-episode revision window used by the harness (v11 DESIGN)."
+  },
+  {
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "window_all_fail",
+    "pow_le_alpha",
+    "gate_window_le_alpha"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010z4._run_eps",
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v010_dev.V010s.ALPHA",
+    "learners_v010_dev.V010s.episode"
+   ],
+   "check": "False-open rate of a STABLE memory (iid failures at rate eps) against the alpha budget, Monte Carlo on the organism's gate code (Light driver, bit-identical to the real episode chain): (A) eps_hat pinned to eps (Lean hypothesis), (B) the organism's learned Laplace eps_hat, (C) eps_hat under-estimating eps, (D) bursty (non-iid) failures.",
+   "verdict": "PARTIAL",
+   "lean_prediction": "P(a window of k = ceil(log(1/alpha)/log(1/eps)) consecutive routed trials all fail) = eps^k <= alpha; the gate opens only inside such a window, so its per-trial false-open rate is <= eps^k (renewal rate (1-eps) eps^k / (1-eps^k))",
+   "organism_output": "(A) eps_hat pinned to eps, 300k trials per eps in [0.02, 0.05, 0.1, 0.2, 0.3, 0.4]: opened counts within 4 sqrt(E)+3 of the renewal prediction (1-eps)eps^k/(1-eps^k), run length at every open == k, windows of k failures occur at frequency eps^k; max F = 9.27e-03 <= eps^k <= alpha (exact tie at eps = 0.1: eps^k = alpha). (B) learned Laplace eps_hat, 600k trials per eps: max F = 6.56e-03 (eps = 0.2, CI99.9 hi 6.9e-03) < alpha for all 7 eps. (C) eps_hat pinned at 0.1 but eps = 0.3: F = 6.871e-02 = 6.9 x alpha (predicted 6.923e-02). (D) eps = 0.2 pinned, lag-1-correlated failures (rho = 0.5, same marginal): F = 3.67e-02 = 5.7 x the iid rate 6.40e-03.",
+   "tolerance": "(A) opens within 4 sqrt(E)+3 of the renewal prediction, run-at-open == k exactly, F <= eps^k <= alpha; (B) one-sided: 99.9% CI upper bound of F <= alpha",
+   "test_file": "test_EvidenceGatedRevision.py",
+   "hypothesis_gaps": "Lean hypotheses: eps KNOWN (or over-estimated) and failures iid. In the organism eps_hat is the Laplace estimate (f+1)/(t+2) (no overestimation theorem; (C) shows the budget is exceeded by a factor 6.9 when it under-estimates) and the real failures of a stable memory are misroutes of sibling stimuli, which are bursty, not iid ((D)); the Lean module scopes both out (SCOPE; D63/D74) and gives per-window bounds only (no ARL / horizon union).",
+   "notes": "Check passes on every Lean-hypothesis scenario; (B) is an empirical observation for the tested eps, not a guarantee (the population Monte Carlo in test_EvidenceGatedScaling exceeds the budget at eps = 0.5). The V012e identity test (LOO match of the failing presentations to the memory's own centroid) is the organism's answer to (D) and is not in Lean. Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  },
+  {
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "one_mismatch_window",
+    "window_all_fail"
+   ],
+   "organism_symbols": [
+    "ablations_v013.V013OneMismatch",
+    "learners_v010_dev.V010s.ALPHA",
+    "learners_v010_dev.V010s._reopen_decision"
+   ],
+   "check": "The canon one-mismatch gate is the k = 1 window: set ALPHA = 1 (h = log(1/1) = 0) and measure the per-trial false-open probability of a stable memory failing at rate eps.",
+   "verdict": "MATCH",
+   "lean_prediction": "windowLaw eps 1 = eps: per-trial false-open probability = eps, above the alpha budget whenever eps > alpha",
+   "organism_output": "8 (class, eps) cases, 300k trials each: F equals eps (99.9% CI contains eps) in 8/8, the run length at every open is 1, and F/alpha = 2.0..30.0 (every case above the alpha budget).",
+   "tolerance": "99.9% Wilson CI of F contains eps; run length at every open is exactly 1",
+   "test_file": "test_EvidenceGatedRevision.py",
+   "hypothesis_gaps": "Lean: iid failures at rate eps. Organism: a counted failure also needs a key match >= the own-stimulus floor, so the measured rate is eps * P(counted); the Monte Carlo counts every failure (P(counted)=1).",
+   "notes": "Reproduces the mechanism behind the D36 churn (about 106 reopens per run in a world whose rules never change) and the registered D53/v0.10 ablation (G2 0.879 -> 0.814, retention 0.944 -> 0.777; recorded in v10/DESIGN, not re-run here). Direction of credit: the reset-CUSUM was derived in the dev loop (D36-D44, a Wald SPRT) and this theorem then explains and bounds it (post hoc), so this is Lean JUSTIFYING the organism, not Lean improving it. Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  },
+  {
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "example_latency",
+    "opens_iff_run",
+    "pow_le_alpha"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v010_dev.V010z4._run_eps",
+    "learners_v010_dev.V010z3",
+    "v09/artifacts/dev/probe_d39b_trace_103.log",
+    "v09/artifacts/dev/probe_d50b_trace_110.log"
+   ],
+   "check": "example_latency (eps = 1/10, alpha = 1/100 -> k = 2) on the organism's gate, plus a replay of the RECORDED dev traces (D39b seed 103: mature memories with eps_hat = 1/56 and 1/30; D50b seed 110: the register whose CUSUM went 1.10, 1.79, 2.30, 2.71, 3.04) through the organism's gate code, comparing the recorded statistic.",
+   "verdict": "MATCH",
+   "lean_prediction": "k = ceil(log 100 / log 10) = 2 routed failures; D39b: statistics log 56 = 4.03 and log 30 = 3.40 < log 100, reopen exactly on the 2nd routed failure",
+   "organism_output": "V010z4 with eps_hat = 1/10: S after the 1st failure = 2.302585 = log 10 < h (gate still closed: True); it opens on the 2nd failure: True. Replay of 13 recorded rows: max |recorded - organism| statistic = 0.0046 (the log rounds to 2 decimals); recorded pre-states (trials, fails, cus_before) reproduced: True; D39b registers 7 and 8 each reopen on the 2nd routed failure: True; Lean k for registers 7 and 8: 2 and 2; D50b (pre-fix gate) statistics reproduced [1.1, 1.79, 2.3, 2.71, 3.04, 0.0, 0.41, 0.76, 1.08]",
+   "tolerance": "replay: |dS| < 0.0051 (recorded values are rounded to 2 decimals); example: exact",
+   "test_file": "test_EvidenceGatedRevision.py",
+   "hypothesis_gaps": "Recorded sequences are real organism runs (stable and revising worlds); replay feeds the recorded (answer, reward, key match) to the gate, so it tests the gate arithmetic, not the physics that produced the observations.",
+   "notes": "The Lean docstring's D39b claim is reproduced from the organism's code, not just quoted."
+  },
+  {
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "barrier_gate_correspondence"
+   ],
+   "organism_symbols": [
+    "(none) learners_v010_dev reopening is the digital CUSUM; no code computes an escape rate"
+   ],
+   "check": "A thermally activated reopening with barrier B >= T log(A H / alpha) keeps the finite-horizon escape probability <= alpha.",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "1 - S <= alpha once B >= T log(A H/alpha) (conditional on the external ConstantHazardRateReceipt / BarrierToRateBridgeReceipt)",
+   "organism_output": "The organism never reopens a memory by escape from a barrier: reopening is the digital reset-CUSUM (V010s._reopen_decision). Arithmetic sanity of the Lean inequality only (A=3.0, H=50.0, T=1.0, alpha=0.01): B = 9.616, A e^(-B/T) H = 1.000e-02 <= alpha: True.",
+   "tolerance": "-",
+   "test_file": "test_EvidenceGatedRevision.py",
+   "hypothesis_gaps": "Needs the external Arrhenius/Kramers receipt; nothing in the nursery substrate measures a barrier or an escape rate.",
+   "notes": "The substrate-vision note classifies the CUSUM as a digital controller; the barrier statement is a target for a physical (hardware) realization, not something the organism currently runs."
+  },
+  {
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "stat_eq_inc_mul_run",
+    "liveness",
+    "opens_iff_run"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010z4._run_eps",
+    "learners_v010_dev.V010s._run_eps",
+    "learners_v010_dev.V010z3",
+    "learners_v010_dev.V010z4.episode"
+   ],
+   "check": "Lean-guided fix, gate level (D50b: young register, 1 trial, 0 failures, rule just changed) and organism level with REAL physics (one cue trained to commitment, rule changed right after commit or after 3 more clean presentations): failures needed to reopen with the PRE-fix gate (eps re-estimated inside the run, V010z3) vs the POST-fix gate (eps frozen per run, V010z4) vs the Lean k.",
+   "verdict": "MATCH",
+   "lean_prediction": "constant increment inc = log 3 = 1.0986: S_j = j*inc, opens at k = ceil(log 100 / log 3) = 5; in general k = ceil(h/log(1/eps_hat)) with eps_hat frozen at the run start",
+   "organism_output": "Gate level: V010z4 opens after 5 failures (S_1..S_4 = [1.099, 2.197, 3.296, 4.394] = j*log 3, then S_5 = 5.493 >= h reopens); the pre-fix V010z3 statistic is log((J+1)(J+2)/2) = [1.099, 1.792, 2.303, 2.708, 3.045] (recorded in D50b: 1.10, 1.79, 2.30, 2.71, 3.04) and needs 13 failures. Organism level (real settles): memory changed after 0 routed trials: Lean k = 7 -> V010z4 reopened at failure 7 and first rewarded the new rule at episode 10; pre-fix V010z3 needs about 100 failures by its own arithmetic and had NOT reopened after 40 failures (no reward in 40 episodes) | memory changed after 3 routed trials: Lean k = 3 -> V010z4 reopened at failure 3 and first rewarded the new rule at episode 6; pre-fix V010z3 needs about 5 failures by its own arithmetic and reopened at failure 5 (first reward at episode 8)",
+   "tolerance": "gate level exact to 1e-9; organism level: reopening failure count equals the Lean k (V010z4) / the pre-fix closed form (V010z3) exactly",
+   "test_file": "test_EvidenceGatedRevision.py",
+   "hypothesis_gaps": "Young memory with the V010 prior (f+1)/(t+2); with the V011 commitment prior and floor both gates differ (not relevant here). One seed (101), one cue.",
+   "notes": "LEAN->ORGANISM IMPROVEMENT (verified, high value): the freeze-eps-per-run rule and the 'reward for another action is evidence' rule in V010z4 were written to bring the code in line with this module's constant-increment hypothesis (docstring of V010z4 and v10/DESIGN D50b/D51). Effect recorded in v10/DESIGN: untuned seed 110 R5 new rule 0.0 -> 0.958, R5 7/8 -> 8/8 on untuned seeds 109-116 (not re-run here). Reproduced here at gate level (13 -> 5 failures) and with the real organism (a just-committed memory never reopened within 40 failures before the fix; reopens at the Lean k = 7 after it)."
+  },
+  {
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "unanimous_pass",
+    "unreliable_pass_le",
+    "window_all_fail"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010v._all_say",
+    "learners_v010_dev.V010v._reliable_rewrite",
+    "learners_v010_dev.langevin (real gated settles)"
+   ],
+   "check": "Real physics: B = reps = 4 independent settles of a committed register's engaged (gated) read of a FIXED presentation; the organism's unanimity predicate (_all_say) must pass with probability p^B where p = per-settle reliability (measured separately on 2000 settles). p is dialled below 1 by shortening the read window (org.phys.query_steps), a physics parameter.",
+   "verdict": "MATCH",
+   "lean_prediction": "P(all B=4 settles decode the target) = p^B; and <= q^B for any q >= p",
+   "organism_output": "query_steps=130: p=0.477, predicted p^4=0.052, measured 0.071 over 350 calls CI99.9=(0.04,0.13); q^4 bound 0.068 respected: True; query_steps=250: p=0.782, predicted p^4=0.374, measured 0.414 over 350 calls CI99.9=(0.33,0.50); q^4 bound 0.430 respected: True",
+   "tolerance": "prediction within the 99.9% Wilson interval widened by 3 SE of p-hat",
+   "test_file": "test_EvidenceGatedRevision.py",
+   "hypothesis_gaps": "Lean: B independent settles with the SAME success probability p. At the organism's registered read window (800 steps) a committed register is essentially deterministic on its own stimulus (measured p = 1.000; 0.993 on a random-phase cue with 8 masked sites), so the product law is only exercised non-trivially at shortened windows; the registered verified rewrite therefore passes almost always for a register that reads reliably, and the unanimity predicate is not a strong filter at p ~ 1.",
+   "notes": "Statistical power is modest (350 calls per window); it rules out strongly correlated settles (P ~ p instead of p^4). NOTE: settles share one organism and one RNG stream but draw independent initial states and noise."
+  }
+ ],
+ "details": [
+  "",
+  "",
+  "(A) pinned eps_hat, 300k trials each: eps=0.02: k=2, eps^k=4.00e-04, pred F=3.92e-04, measured F=4.23e-04 CI99.9=(3.2e-04,5.7e-04), run-at-open all = k: True, window freq 4.23e-04; eps=0.05: k=2, eps^k=2.50e-03, pred F=2.38e-03, measured F=2.36e-03 CI99.9=(2.1e-03,2.7e-03), run-at-open all = k: True, window freq 2.48e-03; eps=0.1: k=2(tie), eps^k=1.00e-02, pred F=9.09e-03, measured F=9.27e-03 CI99.9=(8.7e-03,9.9e-03), run-at-open all = k: True, window freq 1.02e-02; eps=0.2: k=3, eps^k=8.00e-03, pred F=6.45e-03, measured F=6.52e-03 CI99.9=(6.1e-03,7.0e-03), run-at-open all = k: True, window freq 8.09e-03; eps=0.3: k=4, eps^k=8.10e-03, pred F=5.72e-03, measured F=5.77e-03 CI99.9=(5.3e-03,6.2e-03), run-at-open all = k: True, window freq 8.49e-03; eps=0.4: k=6, eps^k=4.10e-03, pred F=2.47e-03, measured F=2.58e-03 CI99.9=(2.3e-03,2.9e-03), run-at-open all = k: True, window freq 4.33e-03 | (B) learned eps_hat, 600k trials each: eps=0.02: F=4.15e-04 (CI99.9 hi 5.1e-04); eps=0.05: F=2.41e-03 (CI99.9 hi 2.6e-03); eps=0.1: F=4.89e-03 (CI99.9 hi 5.2e-03); eps=0.15: F=2.87e-03 (CI99.9 hi 3.1e-03); eps=0.2: F=6.56e-03 (CI99.9 hi 6.9e-03); eps=0.3: F=5.77e-03 (CI99.9 hi 6.1e-03); eps=0.4: F=2.56e-03 (CI99.9 hi 2.8e-03)",
+  "AB.V013OneMismatch eps=0.02: F=0.0200 CI99.9=(0.0191,0.0208) run-at-open==1: True F/alpha=2.0; AB.V013OneMismatch eps=0.05: F=0.0498 CI99.9=(0.0485,0.0511) run-at-open==1: True F/alpha=5.0; AB.V013OneMismatch eps=0.1: F=0.1003 CI99.9=(0.0985,0.1021) run-at-open==1: True F/alpha=10.0; AB.V013OneMismatch eps=0.3: F=0.3004 CI99.9=(0.2977,0.3032) run-at-open==1: True F/alpha=30.0; V010z4 eps=0.02: F=0.0200 CI99.9=(0.0191,0.0208) run-at-open==1: True F/alpha=2.0; V010z4 eps=0.05: F=0.0498 CI99.9=(0.0485,0.0511) run-at-open==1: True F/alpha=5.0; V010z4 eps=0.1: F=0.1003 CI99.9=(0.0985,0.1021) run-at-open==1: True F/alpha=10.0; V010z4 eps=0.3: F=0.3004 CI99.9=(0.2977,0.3032) run-at-open==1: True F/alpha=30.0",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "seconds": 112.1
+}

@@ -1,0 +1,70 @@
+{
+ "module": "DelayedSuccessorEligibility",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "DelayedSuccessorEligibility",
+   "lean_decls": [
+    "afterTicks",
+    "tick",
+    "ticks",
+    "ticks_start_pending",
+    "delayed_refines_same_episode",
+    "expired_no_write",
+    "wrong_token_ignored",
+    "matched_consumed_once",
+    "declared_lifetimes"
+   ],
+   "organism_symbols": [
+    "learners_w1.RewardSegEP.episode",
+    "learners_v010_dev.V010.episode",
+    "learners_2s.TwoSystemEP.write"
+   ],
+   "check": "Delayed eligibility latch (lifetime countdown, token match, consume-once, expiry): does the organism run one?",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "Lean: a latched event survives `delay < lifetime` ticks, then credit fires once, exactly like the same-episode write; past the lifetime it expires with no write (expired_no_write).",
+   "organism_output": "Static scan of the NAME tokens of every class in V013d's inheritance chain + the oscillator body for lifetime|eligib|latch|expir|token|tick|pending: {'learners_v08.py': ['n_eligible_log']} (the only hit, learners_v08 `n_eligible_log`, counts sleep clusters that pass n_min, unrelated to credit). Dynamic: one forced-success episode logged the sequence ['reward', 'write'] (reward queried once, EP write immediately after, inside the same episode() call); coupling matrix after the episode == coupling matrix after 3 later reads: True. The organism lives entirely in the delay = 0 case.",
+   "tolerance": "exact (static name scan; array_equal on C)",
+   "test_file": "test_DelayedSuccessorEligibility.py",
+   "hypothesis_gaps": "Lean models a delayed observed return with a 9-valued remaining-lifetime counter; the organism's reward is revealed inside episode() and credit is applied before it returns, so there is no pending state to expire.",
+   "notes": "What the organism does instead: same-episode reward-gated EP write (success) or multiplicative output depression (failure). Time-bounded memory of evidence exists only as the CUSUM leak exp(-dt/tau) in learners_v011_dev (`_decay_cus`, tau = C_TAU * iv), which implements EvidenceGatedScaling.leaky_run, not this latch."
+  },
+  {
+   "lean_module": "DelayedSuccessorEligibility",
+   "lean_decls": [
+    "antisymmetric_scalar_debt",
+    "traceLaw_globalScalar_null (NullBroadcast)",
+    "eligibility_antisym"
+   ],
+   "organism_symbols": [
+    "organism_w1.langevin (phases)",
+    "learners_2s.TwoSystemEP.write",
+    "organism_w1.project"
+   ],
+   "check": "antisymmetric_scalar_debt: symPart(reward * eligibility(sin-torque trace)) = 0 for any reward scalar, on the organism's own settled phases; and is that the channel the organism's credit actually uses?",
+   "verdict": "PARTIAL",
+   "lean_prediction": "symPart(r * e) = 0 identically (e is bond-antisymmetric, derived from sin(theta_i - theta_j)); a per-site error differenced across the bond gives a NONZERO symmetric part (symUpdate_differenced_active).",
+   "organism_output": "Identity on 64 organism sample phases x 64 sites (kappa=0.9, eta=0.05): max|e+e^T| = 0.00e+00, max|symPart(r e)| = 0.00e+00 over r in (1,-2.5,0.37,0) with max|e| = 0.499; differenced channel max|symPart| = 0.832 (non-vacuous). Organism's actual EP write dC on 4 registers: Hermitian error 0.0e+00; Re(dC) symmetric error 0.0e+00, Im(dC) antisymmetric error 0.0e+00; over 4 writes ||Re dC|| = [0.115, 0.137, 0.144, 0.113], ||Im dC|| = [0.116, 0.096, 0.157, 0.124], so the imaginary (real-antisymmetric) channel carries 33-55% (mean 48%) of the squared update norm; min ||symPart(Re dC)|| = 0.1131 > 0.",
+   "tolerance": "identity: float rounding only (1e-12 * max|e|; sin is odd and a-b = -(b-a) exactly); channel shares: descriptive",
+   "test_file": "test_DelayedSuccessorEligibility.py",
+   "hypothesis_gaps": "Lean's trainable coupling is a REAL SYMMETRIC K; the organism's is a COMPLEX HERMITIAN C = A + iB (B real antisymmetric), so the antisymmetric channel the null theorem kills for K is a trainable coordinate B here. Also: the organism keeps no leaky eligibility trace at all; its learning signal is the difference of two equilibrium pair-moment estimates under +/- nudge (a state-differenced signal), gated by the reward scalar.",
+   "notes": "The identity is exact on organism data but is not a protection the organism relies on: its update is a reward-gated symmetric (Hermitian) contrast, never a scalar times a sine trace (learners_w1 docstring cites NullBroadcast.lean:107,135 for exactly this design choice). LEAN->ORGANISM DESIGN CONSTRAINT: the null result ruled out reward-modulated Hebbian credit on the XY trace and pushed the learner to EP contrast. A Hermitian version of the null theorem (scalar x anti-Hermitian trace) is not in Lean and is the missing statement for the organism's actual channel."
+  },
+  {
+   "lean_module": "DelayedSuccessorEligibility",
+   "lean_decls": [
+    "eligibility_cardinality",
+    "finite_eligibility_memory"
+   ],
+   "organism_symbols": [],
+   "check": "Finite eligibility state count (73 states, fits 7 bits)",
+   "verdict": "NOT_TESTABLE",
+   "lean_prediction": "Fintype.card (Option Eligibility) = 73 <= 2^7: a count of the reference machine's latch states.",
+   "organism_output": "The organism has no latch type to count; its learner state is dicts/arrays (committed, streak, cus, revising, ...) with no fixed-width encoding.",
+   "tolerance": "n/a",
+   "test_file": "test_DelayedSuccessorEligibility.py",
+   "hypothesis_gaps": "State-space counting for a finite reference machine.",
+   "notes": "Nothing to compare: the organism's analogous resource ledger (plastic bytes) is accounted separately in the gate harness (gate_v09* plastic_bytes_*), not in this module's terms."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "lean_module": "NestedAddressCount",
+  "lean_decls": [
+   "addrCount",
+   "addrCount_succ",
+   "addrCount_uniform",
+   "addrDepth_le_nodes"
+  ],
+  "organism_symbols": [
+   "world1.make_factor_world / fourier_codes",
+   "organism_w1.Body.module_index (v05.Body)",
+   "learners_w1.RewardSegEP.crm_key",
+   "learners_w1.RewardSegEP.key_match",
+   "TwoSystemEP.address (theta_new)"
+  ],
+  "check": "addrCount = M^d on the organism's factor-world cue table (4 symbols x 2 tiers = 16 distinct codes, 10 instances); flat 16-register bank = 16^1; numeric version of the Lean scope caveat: resolvable addresses at theta_new vs representable ones",
+  "verdict": "PARTIAL",
+  "lean_prediction": "addrCount(4,2)=16, addrCount(16,1)=16, addrCount_succ; (no claim that the addresses are resolvable/retained)",
+  "organism_output": "16 distinct codes = 4x4 in all 10 world instances; 16 flat registers; sibling overlap exactly 0.5 (alg err 1.665e-16), organism keys 0.499957 +- 0.0008812; max mutually-resolvable set at theta_new=0.5 is 4 of 16; P(wrong register >= theta_new) 0.556 (nested) vs 0.206 (random cues); argmax-wrong 0.008 vs 0.005",
+  "tolerance": "exact integer equality for counts; 1e-12 for Gram algebra; 0.02 for settled keys",
+  "test_file": "test_NestedAddressCount.py",
+  "hypothesis_gaps": "The count identity is true of the WORLD's cue table and of the flat register index, but V013d implements no nested (tiered) address geometry or NPD-based depth: its 16 registers form one tier, its familiarity/identity tables are flat prototypes. 'Representable' is not 'resolvable': at theta_new = 0.5 the 16 factor cues form a rook graph (siblings overlap exactly 0.5), so at most 4 are mutually resolvable by key_match, and under the world's noise a wrong register reaches the familiarity threshold far more often for the nested cues (argmax itself stays reliable with clean keys). Lean explicitly disclaims retention/reachability, so this is the intended gap, not a violation. addrDepth_le_nodes (NPD) is not exercised: the candidate never computes NPD.",
+  "notes": "MATCH on the arithmetic; PARTIAL overall because no nested geometry is realized by the learner. Useful edge: the 4-of-16 resolvable fact and the exact 1/2 sibling overlap give a derived (exact) account of the 'misrouted sibling' failures of the factor worlds noted in v10 D37 (a sibling looks like a rule change from the register's side). 7/7 sub-checks pass; runtime 4.7s."
+ }
+]

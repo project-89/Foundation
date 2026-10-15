@@ -1,0 +1,89 @@
+{
+ "module": "RewardCreditAlignment",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "RewardCreditAlignment",
+   "lean_decls": [
+    "actual_bond_delta_symmetric",
+    "localBondDelta",
+    "nonzero_bank_has_active_bond",
+    "actual_rewarded_symmetric_active"
+   ],
+   "organism_symbols": [
+    "learners_2s.TwoSystemEP.write",
+    "organism_w1.project"
+   ],
+   "check": "The actual rewarded write is bond-reciprocal (symmetric) and nonzero",
+   "verdict": "MATCH",
+   "lean_prediction": "localBondDelta k i p q = localBondDelta k i q p for all (p,q) (reciprocal), and a nonzero bank has an active bond (some localBondDelta != 0).",
+   "organism_output": "3 seeds (101-103), one rewarded episode each: dC Hermitian error 0.0e+00; Re(dC) symmetric error 0.0e+00; Im(dC) antisymmetric error 0.0e+00 (all exactly 0: C is re-Hermitianised by organism_w1.project after every write); ||dC_HL||_F = [0.1313, 0.1225, 0.1287] > 0 on every seed.",
+   "tolerance": "exact (0.0 deviation; 1e-12 allowed)",
+   "test_file": "test_RewardCreditAlignment.py",
+   "hypothesis_gaps": "Lean's delta is a real-symmetric 3x3 local coupling per cell; the organism's is a complex-Hermitian block between register hidden units and the 16 output sites. 'Reciprocal' therefore means Hermitian symmetry here.",
+   "notes": "Reciprocity is enforced by construction (project() averages C with C^H), so this row cannot fail unless the projection is removed; it does confirm the EP contrast itself is never written asymmetrically."
+  },
+  {
+   "lean_module": "RewardCreditAlignment",
+   "lean_decls": [
+    "actual_rewarded_bank_improves",
+    "actual_rewarded_write_nonzero",
+    "reward_improves_each_task (RewardCreditControls)"
+   ],
+   "organism_symbols": [
+    "learners_w1.RewardSegEP.episode (success branch)",
+    "learners_v010_dev.V010.episode",
+    "learners_2s.TwoSystemEP.write"
+   ],
+   "check": "One rewarded write improves the written coordinate's fresh-query accuracy",
+   "verdict": "MATCH",
+   "lean_prediction": "bankRisk(rewarded target target ..) <= 1/2 - 1/2048 < 1/2 = bankRisk zero: strict improvement of fresh-query risk after the rewarded write (on the common good training event).",
+   "organism_output": "Register-only read of the cue (64 settles, organ off, other registers disconnected): probability of the taken action BEFORE the write [0.234, 0.141, 0.125], AFTER one forced-success write [0.531, 0.422, 0.469] (taken actions [0, 2, 1]); gain [0.297, 0.281, 0.344] (binomial sd 0.054).",
+   "tolerance": "statistical: every gain > 2 sd = 0.108 and mean gain > 0.1 (Lean's bound 1/2048 is far weaker)",
+   "test_file": "test_RewardCreditAlignment.py",
+   "hypothesis_gaps": "Lean's improvement is conditional on a good-training event of probability >= 7/8 over its finite training words; the organism's improvement is measured over the Langevin noise of the read, not over training words. The improvement above is for the register's own settle; the organism's respond() reads it only after sleep (see test_RewardGatedSuccessorCredit Row C).",
+   "notes": "Directional agreement with a far larger effect than the Lean margin. Probability of the taken action after 0, 1, 2, 3, 4 writes toward it (rows = seeds 101-103): [[0.23, 0.53, 0.95, 0.98, 1.0], [0.14, 0.42, 0.77, 0.95, 1.0], [0.12, 0.47, 0.83, 0.97, 0.98]]; the error 1 - P declines monotonically in every seed (first-write factor e1/e0 = [0.61, 0.67, 0.61], then faster: sigmoidal saturation, not a fixed-ratio geometric envelope), an empirical analogue of the ridge contraction factor lambda / (||innovation||^2 + lambda) with no derived value."
+  },
+  {
+   "lean_module": "RewardCreditAlignment",
+   "lean_decls": [
+    "null_broadcast_preserved",
+    "traceLaw_globalScalar_null (NullBroadcast)"
+   ],
+   "organism_symbols": [
+    "organism_w1.langevin (phases)",
+    "learners_2s.TwoSystemEP.write",
+    "organism_w1.project"
+   ],
+   "check": "null_broadcast_preserved: eligibility lifetime and a global scalar cannot turn the antisymmetric XY torque into reciprocal credit",
+   "verdict": "PARTIAL",
+   "lean_prediction": "symPart(reward * eligibility kappa eta (sin(theta_i - theta_j)) delay) = 0 for every kappa, eta, reward, delay.",
+   "organism_output": "On the organism's own 64 sampled phase vectors (64 sites) for (kappa, eta) in {(0.9,0.05),(0.5,1.0),(0.0,0.3)} and reward in {1,-2.5,0.37}: max|symPart(r e)| = 0.00e+00 (max|e| = 1.999).",
+   "tolerance": "float rounding only (1e-12 * max|e|)",
+   "test_file": "test_RewardCreditAlignment.py",
+   "hypothesis_gaps": "Identity is about a REAL symmetric coupling and a sine-trace update; the organism's trainable C is complex Hermitian and its update is a reward-gated difference of equilibrium pair moments, not a trace (see test_DelayedSuccessorEligibility Row B for the Re/Im split of the actual write).",
+   "notes": "Holds exactly outside the organism's hypotheses (it is linear algebra on any phase history), so it is true of the organism's data but not a statement about its learner."
+  },
+  {
+   "lean_module": "RewardCreditAlignment",
+   "lean_decls": [
+    "forward_reward_score",
+    "useful_forward_alignment",
+    "ideal_return_factorization",
+    "ideal_choice_derivative",
+    "ideal_bptt_diagnostic",
+    "eventScore",
+    "modulatedScore"
+   ],
+   "organism_symbols": [],
+   "check": "Forward-score expectation = sign(task)/4, alignment 1/2, and equality with the reverse-mode derivative of the ideal Gibbs return",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "average over fair action pairs of the reward-modulated score = sign(task target i)/4; sum_i sign * average = 1/2; d/dx idealReturn at 0 equals that average.",
+   "organism_output": "The organism computes no score function and no derivative of an ideal Gibbs return: its credit signal is the EP contrast (M(+nu) - M(-nu)) / (2 nu) of two equilibrium pair-moment estimates, applied only after success.",
+   "tolerance": "n/a",
+   "test_file": "test_RewardCreditAlignment.py",
+   "hypothesis_gaps": "Lean's score lives on a 2-cell binary action pair with an ideal Gibbs policy tanh(d); the organism's policy is a 4-way MOUTH argmax over a Langevin settle.",
+   "notes": "The one organism-visible shadow of the 1/4 factor is that an untrained exploration succeeds w.p. 1/4, so the expected reward-gated update is (1/4) x the update toward the correct code; that is measured in test_RewardGatedSuccessorCredit Row D (success rate 0.235 vs 0.25)."
+  }
+ ]
+}

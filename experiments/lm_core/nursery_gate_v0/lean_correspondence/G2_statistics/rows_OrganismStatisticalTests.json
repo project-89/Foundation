@@ -1,0 +1,276 @@
+[
+ {
+  "lean_decls": [
+   "identity_test_alpha",
+   "sqrt_two_log_hundred_gt"
+  ],
+  "organism_symbols": [
+   "v09/learners_v012_dev.py:V012c._z (inherited by V012e)",
+   "v09/learners_v010_dev.py:V010s.ALPHA"
+  ],
+  "check": "the organism's alpha and one-sided normal quantile z_alpha against the Lean sub-Gaussian constant: exp(-k t^2/(2 sigma^2)) = alpha at t = sigma sqrt(2 ln(1/alpha)/k) (k=1..64, four sigmas); z_0.01 < sqrt(2 ln 100); the Lean bound evaluated at the organism's own threshold.",
+  "verdict": "MATCH",
+  "lean_prediction": "exp(-k t^2/(2 sigma^2)) = alpha at t = sigma*sqrt(2 ln(1/alpha)/k) (z_Lean = 3.0349); organism z_0.01 = 2.3263 < 3.0349",
+  "organism_output": "alpha=0.01; organism z=2.3263 < Lean z=3.0349; max rel err of the identity = 2.3e-15; the Lean bound at the ORGANISM's threshold is exp(-z^2/2) = 0.0668 (6.7%, not 1%)",
+  "tolerance": "1e-12 relative (algebraic identity, float64)",
+  "hypothesis_gaps": "Constants only. The organism's threshold t = z sigma_hat/sqrt(k) uses the NORMAL quantile (z=2.326), so the sub-Gaussian theorem guarantees only 6.7% at that t, not alpha = 1% (the Lean file says so). To obtain alpha from the theorem one needs z = 3.035 (and known sigma).",
+  "notes": "No code/theory disagreement in the constants; the gap lies in what the guarantee does and does not cover (next rows). The Lean file's remark is confirmed numerically: the organism's z is 23% below the sub-Gaussian z, which is why the theorem certifies 6.7% (not 1%) at the organism's own threshold.",
+  "lean_module": "OrganismStatisticalTests",
+  "test_file": "test_OrganismStatisticalTests.py"
+ },
+ {
+  "lean_decls": [
+   "identity_test_false_block_le",
+   "identity_test_alpha"
+  ],
+  "organism_symbols": [
+   "v09/learners_v091.py:unit_obs / the match statistic abs(vdot(centroid, u)) of learners_v012_dev.V012e._confirm_change",
+   "world1.py:World1.present"
+  ],
+  "check": "the Lean tail bound on the organism's OWN match statistic with mu, sigma KNOWN given the centroid (oracle test): 3 centroids of n=32 W1 presentations, 100k reference + 200k fresh presentations, k in {1,2,3,5,9}; the sub-Gaussian proxy is estimated from the empirical MGF over lambda in [-60,60]; compare the false-block rate at the organism's t = z_0.01 sigma/sqrt(k) with exp(-k t^2/(2 proxy)) and at the Lean t with alpha.",
+  "verdict": "NOT_TESTABLE",
+  "lean_prediction": "P(mean_k X <= mu - t) <= exp(-k t^2/(2 sigma_proxy^2)); = alpha at t = sigma_proxy sqrt(2 ln(1/alpha)/k) (sigma_proxy^2 >= Var)",
+  "organism_output": "all 15 (centroid,k) cells within the bound (3 SE slack): True; the match statistic is left-skewed and its one-sided sub-Gaussian proxy is up to 2.19 x its variance, so the Lean bound AT THE ORGANISM'S THRESHOLD is 0.240-0.290 (not exp(-z^2/2) = 0.0668); the realised oracle rate at the organism's z is up to 0.0244 (normal prediction 0.01); with the proxy-calibrated Lean threshold (z_eff ~ 4.49) the rate is <= alpha everywhere; rate at the organism's z by k=1/2/3/5/9 (centroid 101): 0.022/0.019/0.0179/0.0159/0.014 (all cells in rows_OrganismStatisticalTests.json: detail)",
+  "detail": [
+   {
+    "centroid": 101,
+    "k": 1,
+    "rate_at_organism_z": 0.022,
+    "lean_bound_at_organism_t": 0.2402,
+    "rate_at_lean_z": 0.0009,
+    "alpha": 0.01,
+    "proxy_over_var": 1.897
+   },
+   {
+    "centroid": 101,
+    "k": 2,
+    "rate_at_organism_z": 0.019,
+    "lean_bound_at_organism_t": 0.2402,
+    "rate_at_lean_z": 0.00047,
+    "alpha": 0.01,
+    "proxy_over_var": 1.897
+   },
+   {
+    "centroid": 101,
+    "k": 3,
+    "rate_at_organism_z": 0.0179,
+    "lean_bound_at_organism_t": 0.2402,
+    "rate_at_lean_z": 0.00023,
+    "alpha": 0.01,
+    "proxy_over_var": 1.897
+   },
+   {
+    "centroid": 101,
+    "k": 5,
+    "rate_at_organism_z": 0.0159,
+    "lean_bound_at_organism_t": 0.2402,
+    "rate_at_lean_z": 0.00013,
+    "alpha": 0.01,
+    "proxy_over_var": 1.897
+   },
+   {
+    "centroid": 101,
+    "k": 9,
+    "rate_at_organism_z": 0.014,
+    "lean_bound_at_organism_t": 0.2402,
+    "rate_at_lean_z": 0.00014,
+    "alpha": 0.01,
+    "proxy_over_var": 1.897
+   },
+   {
+    "centroid": 102,
+    "k": 1,
+    "rate_at_organism_z": 0.0242,
+    "lean_bound_at_organism_t": 0.2431,
+    "rate_at_lean_z": 0.00103,
+    "alpha": 0.01,
+    "proxy_over_var": 1.913
+   },
+   {
+    "centroid": 102,
+    "k": 2,
+    "rate_at_organism_z": 0.0206,
+    "lean_bound_at_organism_t": 0.2431,
+    "rate_at_lean_z": 0.0005,
+    "alpha": 0.01,
+    "proxy_over_var": 1.913
+   },
+   {
+    "centroid": 102,
+    "k": 3,
+    "rate_at_organism_z": 0.0186,
+    "lean_bound_at_organism_t": 0.2431,
+    "rate_at_lean_z": 0.00048,
+    "alpha": 0.01,
+    "proxy_over_var": 1.913
+   },
+   {
+    "centroid": 102,
+    "k": 5,
+    "rate_at_organism_z": 0.017,
+    "lean_bound_at_organism_t": 0.2431,
+    "rate_at_lean_z": 0.0002,
+    "alpha": 0.01,
+    "proxy_over_var": 1.913
+   },
+   {
+    "centroid": 102,
+    "k": 9,
+    "rate_at_organism_z": 0.0157,
+    "lean_bound_at_organism_t": 0.2431,
+    "rate_at_lean_z": 0.00018,
+    "alpha": 0.01,
+    "proxy_over_var": 1.913
+   },
+   {
+    "centroid": 103,
+    "k": 1,
+    "rate_at_organism_z": 0.0244,
+    "lean_bound_at_organism_t": 0.2899,
+    "rate_at_lean_z": 0.0006,
+    "alpha": 0.01,
+    "proxy_over_var": 2.186
+   },
+   {
+    "centroid": 103,
+    "k": 2,
+    "rate_at_organism_z": 0.0206,
+    "lean_bound_at_organism_t": 0.2899,
+    "rate_at_lean_z": 0.00027,
+    "alpha": 0.01,
+    "proxy_over_var": 2.186
+   },
+   {
+    "centroid": 103,
+    "k": 3,
+    "rate_at_organism_z": 0.0185,
+    "lean_bound_at_organism_t": 0.2899,
+    "rate_at_lean_z": 0.00015,
+    "alpha": 0.01,
+    "proxy_over_var": 2.186
+   },
+   {
+    "centroid": 103,
+    "k": 5,
+    "rate_at_organism_z": 0.016,
+    "lean_bound_at_organism_t": 0.2899,
+    "rate_at_lean_z": 0.0001,
+    "alpha": 0.01,
+    "proxy_over_var": 2.186
+   },
+   {
+    "centroid": 103,
+    "k": 9,
+    "rate_at_organism_z": 0.015,
+    "lean_bound_at_organism_t": 0.2899,
+    "rate_at_lean_z": 5e-05,
+    "alpha": 0.01,
+    "proxy_over_var": 2.186
+   }
+  ],
+  "tolerance": "3 binomial standard errors of the Monte-Carlo estimate (n_groups = 200000/k)",
+  "hypothesis_gaps": "Oracle regime only: mu and sigma known, k deviations independent GIVEN the centroid c. Sub-Gaussianity of X is a numerical LOWER-BOUND estimate of the proxy (empirical MGF at |lambda| <= 60; the true supremum is not estimable from samples). The organism's own test (next row) estimates mu, sigma by leave-one-out from n presentations and scores all k failures against the same random centroid. Inside the oracle regime the check passes; outside it (next row) it does not.",
+  "notes": "Theorem holds on the organism's real statistic (every realised rate is below the bound it implies). But the statistic's lower tail is heavier than Gaussian (skew -0.65, excess kurtosis +0.8): at KNOWN mu, sigma the normal-quantile threshold already false-blocks 1.4-2.4% (nominal 1%), and the proxy the theorem needs is ~2x the variance, so the Lean guarantee at that threshold is only ~0.24-0.29. OUTSTANDING LEAN POINT: a statement with the statistic's actual (skewed) proxy or a Bernstein/one-sided form, instead of 'sub-Gaussian with proxy sigma^2' identified with the sample variance. VERDICT NOTE (independent audit): NOT_TESTABLE, not MATCH -- the sub-Gaussian proxy is fitted from the same samples, so the comparison is near-vacuous and cannot discriminate the organism.",
+  "lean_module": "OrganismStatisticalTests",
+  "test_file": "test_OrganismStatisticalTests.py"
+ },
+ {
+  "lean_decls": [
+   "identity_test_false_block_le",
+   "identity_test_alpha"
+  ],
+  "organism_symbols": [
+   "v09/learners_v012_dev.py:V012e._confirm_change",
+   "v09/learners_v012_dev.py:V012c._z",
+   "v09/learners_v011_dev.py:V011a._tau (inf here: no leak)"
+  ],
+  "check": "V012e._confirm_change on GENUINE groups: n own presentations (3,4,6,8,16,32) and k failing presentations (1,2,3,5,9), all iid W1 presentations of one stimulus, 1500 trials per cell. False block = _confirm_change returns False (defer). Paired rerun with the Lean constant z=sqrt(2 ln 100)=3.035, and an n=256 asymptote.",
+  "verdict": "PARTIAL",
+  "lean_prediction": "false-block rate <= alpha = 0.01 (design target); the Lean theorem at the organism's own threshold bounds it only by exp(-z^2/2) = 0.0668, and only for KNOWN mu, sigma",
+  "organism_output": "rates in 30 cells: min 0.0240, max 0.1507, mean 0.0672; cells above alpha: 30/30; cells above the Lean bound exp(-z^2/2)=0.0668: 12/30 [(3, 1), (3, 2), (3, 3), (3, 5), (3, 9), (4, 1), (4, 3), (4, 5), (4, 9), (6, 5), (6, 9), (8, 9)]; organism z table {\"n=3\": {\"k=1\": 0.0827, \"k=2\": 0.096, \"k=3\": 0.0987, \"k=5\": 0.11, \"k=9\": 0.1507}, \"n=4\": {\"k=1\": 0.07, \"k=2\": 0.0647, \"k=3\": 0.0807, \"k=5\": 0.1007, \"k=9\": 0.138}, \"n=6\": {\"k=1\": 0.044, \"k=2\": 0.0513, \"k=3\": 0.0527, \"k=5\": 0.0893, \"k=9\": 0.1153}, \"n=8\": {\"k=1\": 0.0407, \"k=2\": 0.0547, \"k=3\": 0.0453, \"k=5\": 0.0633, \"k=9\": 0.0953}, \"n=16\": {\"k=1\": 0.044, \"k=2\": 0.0407, \"k=3\": 0.0453, \"k=5\": 0.0393, \"k=9\": 0.0413}, \"n=32\": {\"k=1\": 0.0387, \"k=2\": 0.024, \"k=3\": 0.034, \"k=5\": 0.0267, \"k=9\": 0.0393}}; with the Lean z=3.035 (paired): min 0.0093, max 0.1160, cells above alpha 27/30, table {\"n=3\": {\"k=1\": 0.058, \"k=2\": 0.064, \"k=3\": 0.0693, \"k=5\": 0.08, \"k=9\": 0.116}, \"n=4\": {\"k=1\": 0.0393, \"k=2\": 0.0367, \"k=3\": 0.058, \"k=5\": 0.0633, \"k=9\": 0.1027}, \"n=6\": {\"k=1\": 0.02, \"k=2\": 0.0247, \"k=3\": 0.0273, \"k=5\": 0.054, \"k=9\": 0.0693}, \"n=8\": {\"k=1\": 0.0167, \"k=2\": 0.0273, \"k=3\": 0.0193, \"k=5\": 0.028, \"k=9\": 0.0567}, \"n=16\": {\"k=1\": 0.0213, \"k=2\": 0.0167, \"k=3\": 0.02, \"k=5\": 0.0147, \"k=9\": 0.0173}, \"n=32\": {\"k=1\": 0.0093, \"k=2\": 0.01, \"k=3\": 0.0133, \"k=5\": 0.01, \"k=9\": 0.0107}}; n=256 asymptote (organism z) k=1,3,9: {1: 0.03125, 3: 0.0175, 9: 0.01375}",
+  "tolerance": "binomial; each cell has 1500 trials (95% Wilson half-width 0.009 at a 3% rate, 0.018 at 15%); the smallest observed rate exceeds alpha by more than that half-width",
+  "hypothesis_gaps": "The Lean theorem assumes (a) KNOWN mu and sigma, (b) k independent deviations. The organism (i) estimates mu and sigma_hat by leave-one-out from only n presentations (a young memory has n=3..8), (ii) scores all k failures against the SAME random n-member centroid (their deviations share its error, so they are NOT independent and the floor shrinks as 1/sqrt(k) while the common error does not), (iii) uses the normal quantile on a skewed, bounded statistic (heavier lower tail: 1.4-2.4% at KNOWN parameters, previous row). The Lean file flags (a) and the normal-quantile choice; (b) is not flagged. OUTSIDE the hypotheses the Lean guarantee does not transfer: the check FAILS (rates above alpha in 30/30 cells).",
+  "notes": "DESIGN GAP: not a Lean violation (the Lean hypotheses -- known mu, sigma and independent deviations -- are unmet by the organism's estimated, shared-centroid test), hence PARTIAL, not MISMATCH. The realised false-block rate of the registered identity test is 0.024-0.151 against the design alpha = 0.01 (a false block DEFERS a genuine reopen; best case n=32: 0.024-0.039; young memories n=3-8: 0.041-0.151). It rises with k at small n (shared centroid + sigma_hat error: the floor tightens as 1/sqrt(k) while the common error does not) and floors near 0.014-0.031 even at n=256 (non-normal tail). The Lean's conservative z=3.035 reaches ~alpha only for n>=32 (0.009-0.013) and still false-blocks 0.020-0.116 for n<=6. The Lean theorem is not violated (it assumes known mu, sigma, independent k); the organism's estimated, shared-centroid, normal-quantile version is outside it. Candidate repairs (NOT in the registered organism): a prediction-interval floor mu_hat - t_{n-1,1-alpha} sigma_hat sqrt(1/k + 1/n), or a z calibrated to the one-sided proxy. CONTEXT: the registered R5 suites revise MATURE memories (n=32, k=2-3, D72) where the measured rate is 0.024-0.034, so the effect on registered results is a delay/blocked-revision risk of a few percent, not a failure of the suites; the 5-15% regime is young memories. LEAN->ORGANISM: this module, run against the code, is what exposes the gap.",
+  "lean_module": "OrganismStatisticalTests",
+  "test_file": "test_OrganismStatisticalTests.py"
+ },
+ {
+  "lean_decls": [
+   "chance_pair_coheres_le",
+   "example_w1_chance_pair"
+  ],
+  "organism_symbols": [
+   "v09/learners_v013_dev.py:_coherent",
+   "v09/learners_v010_dev.py:theta_join",
+   "v09/learners_v091.py:THETA_STAR"
+  ],
+  "check": "250000 unrelated random-phase observation pairs (d=16, 5/16 masked each as in W1): the organism's _coherent on 2 members (mean LOO match = their mutual overlap >= theta_join(2)=0.5036) vs the Lean bound exp(-d theta^2/2); real part (the Lean event) vs modulus (the organism's); unmasked d=16 at theta=1/2; and CONDITIONAL on being absorbed at theta*=0.3593 (the organism's actual flow, which the Lean does not condition on).",
+  "verdict": "MATCH",
+  "lean_prediction": "P(real overlap >= theta) <= exp(-d theta^2/2): 0.1353 at theta=1/2, 0.1314 at theta_join(2) (example_w1_chance_pair: exp(-2) < 0.14); a chance pair CAN pass",
+  "organism_output": "_coherent(2 unrelated members) passes 0.0131 of pairs (vectorised test agrees with the organism function on 20000 pairs: True); real-part event 0.0015; unmasked d=16 theta=1/2: real 0.0020, modulus 0.0157; absorbed pairs (match >= theta*, 31249 of them) pass 0.1049; mask-aware Lean bound (expectation over joint-observed counts) = 0.1315; unmasked Lean bound 0.1353",
+  "tolerance": "Monte-Carlo standard error <= 0.0012 at N=250000 (<= 0.0018 for the conditional rate with ~31000 absorbed pairs)",
+  "hypothesis_gaps": "(i) The Lean event is the REAL part of the overlap; the organism thresholds the MODULUS (about 8x more probable). (ii) The Lean has d independent unmasked sites; W1 masks 5 of 16 per presentation, leaving ~7.6 jointly observed sites (the mask-aware Lean bound is 0.132, essentially the unmasked 0.135 because n1 n2/m_j ~ d). (iii) The organism only absorbs a pair already matching at theta*; the Lean bound is unconditional (conditional pass rate shown). OUTSIDE the hypotheses (modulus, masks, conditioning on absorption) the numerical bound still holds, loosely, in all three regimes.",
+  "notes": "Direction and size confirmed: the filter passes ~1.3% of unrelated pairs (10% of absorbed ones) and ~64% of genuine pairs (PrototypeCentroidLaw test); n>=3 chance agglomerations essentially never cohere (<0.1%). The Lean bound exp(-2) is ~10x loose for the modulus; a Rayleigh/modulus version (exp(-d theta^2)) would match the organism's P95_OTHER = sqrt(ln 20/d) = 0.433 exactly and is an outstanding sharpening.",
+  "lean_module": "OrganismStatisticalTests",
+  "test_file": "test_OrganismStatisticalTests.py"
+ },
+ {
+  "lean_decls": [
+   "accept_implies_deviation"
+  ],
+  "organism_symbols": [
+   "v09/learners_v092.py:TwoSystemV092.sleep",
+   "v08/learners_v08.py:_sleep_v08 (accepted = after >= before - commit_tol)",
+   "v09/learners_v013_dev.py:V013a.slow_accuracy (stubbed here)"
+  ],
+  "check": "20000 calls of the organism's own sleep() with supplied validation accuracies (p_hat_before, p_hat_after; ties included): accepted iff after >= before; rejected sleeps roll T back; and in every accepted call whose true accuracy fell by >= 2 delta, delta <= p_hat_after - p_after or delta <= p_before - p_hat_before.",
+  "verdict": "MATCH",
+  "lean_prediction": "accepted (p_hat_b <= p_hat_a) and p_a <= p_b - 2 delta  =>  delta <= p_hat_a - p_a  or  delta <= p_b - p_hat_b",
+  "organism_output": "accept-rule violations 0/20000; rollback failures 0; accepted degrading sleeps checked 3468; implication violations 0",
+  "tolerance": "exact (deterministic logic; commit_tol default 0.0, ties accepted exactly as the Lean hypothesis hacc: phb <= pha)",
+  "hypothesis_gaps": "The Lean deterministic core is independent of any distribution (no hypothesis to violate: the check passes for arbitrary supplied accuracies, including paired common-random-number ones). The organism's accuracies come from V013a.slow_accuracy (stubbed here; see the last row for its structure).",
+  "notes": "The organism's accept rule is the Lean hypothesis verbatim (after >= before, ties accepted); T is restored exactly on rejection.",
+  "lean_module": "OrganismStatisticalTests",
+  "test_file": "test_OrganismStatisticalTests.py"
+ },
+ {
+  "lean_decls": [
+   "degrading_sleep_accept_le",
+   "mean_dev_le",
+   "example_acceptance"
+  ],
+  "organism_symbols": [
+   "v09/learners_v092.py:TwoSystemV092.sleep",
+   "v08/learners_v08.py:_sleep_v08"
+  ],
+  "check": "acceptance probability of a sleep that truly costs >= 2 delta = 0.3 of protected accuracy, with the two validation accuracies empirical means of m independent Bernoulli outcomes: EXACT binomial acceptance probability over pb in [0.3,1] (pa = pb - 0.3), and 10000 Monte-Carlo draws per cell fed through the organism's own sleep(); m = 96 and m = 48; plus mean_dev_le on exact binomial tails (m in {8..128}, p, delta grids) and example_acceptance.",
+  "verdict": "MATCH",
+  "lean_prediction": "P(accept) <= 2 exp(-2 m delta^2): m=96, delta=0.15 => 0.0266 (each term exp(-4.32) < 0.014, total < 0.03); m=48 => 0.231; each one-sided tail <= exp(-2 m delta^2)",
+  "organism_output": "{\"96\": {\"lean_bound\": 0.0266, \"exact_worst_over_pb\": 1.41e-05, \"worst_pb\": 0.65, \"mc_through_sleep\": {\"0.65\": 0.0, \"0.95\": 0.0}, \"mc_N\": 10000}, \"48\": {\"lean_bound\": 0.23065, \"exact_worst_over_pb\": 0.0017838, \"worst_pb\": 0.65, \"mc_through_sleep\": {\"0.65\": 0.0014, \"0.95\": 0.0}, \"mc_N\": 10000}}; mean_dev_le: max (exact tail)/(Hoeffding) = 0.690 <= 1; example_acceptance exp(-4.32)=0.01330 < 0.014 and 2*that=0.0266 < 0.03; smallest true drop accepted with prob <= 5% (exact, worst pb): {48: 0.18, 96: 0.13, 128: 0.11}; smallest drop the LEAN bound certifies at 5%: {48: 0.392, 96: 0.277, 128: 0.24}; Lean bound vacuous (>=1) below drop {48: 0.17, 96: 0.12, 128: 0.104}",
+  "tolerance": "exact binomial arithmetic; Monte-Carlo within 4 SE of the exact value",
+  "hypothesis_gaps": "(i) m = 96 only when 12 memories are committed (PROT_KEEP = 8 per memory; A-only phase has m = 48 and the bound is 0.23, not 0.03). (ii) the Lean bound is loose by ~3 orders of magnitude at the stated drop (exact worst case 1.4e-5 at m=96, drop 0.3) and certifies 5% acceptance only for drops >= 0.28 (m=96) / 0.39 (m=48), about twice the drop the exact binomial test already rejects (0.13 / 0.18); (iii) independence of the two accuracies is not needed (union bound) but each must be a mean of independent outcomes: checked in the last row.",
+  "notes": "The Lean guarantee holds with a wide margin. For a seed-73-type loss (a sleep costing ~0.16: delta=0.08) the Lean bound is 0.59 while the exact acceptance probability is 3.7e-04 at (0.95 -> 0.79): outstanding Lean sharpening = a Bernstein/exact-binomial bound for the pair of empirical means. The deterministic union-bound step (degrading_sleep_accept_le) is distribution-free and also covers the organism's paired, common-random-number accuracies; only the Hoeffding step needs the independence checked next.",
+  "lean_module": "OrganismStatisticalTests",
+  "test_file": "test_OrganismStatisticalTests.py"
+ },
+ {
+  "lean_decls": [
+   "mean_dev_le",
+   "example_acceptance"
+  ],
+  "organism_symbols": [
+   "v09/learners_v013_dev.py:V013a._protected_set",
+   "v09/learners_v013_dev.py:V013a.slow_accuracy",
+   "v09/learners_v013_dev.py:V013a.PROT_KEEP"
+  ],
+  "check": "structure of the organism's validation accuracy: protected-set size for 12 and 6 committed memories (8 own rewarded presentations each, entries with a different action excluded); slow_accuracy is a mean of m Bernoulli outcomes; fixed-seed determinism; its sampling sd over 30 replacement seeds vs the Hoeffding maximum 1/(2 sqrt(m)) and the iid-Bernoulli value.",
+  "verdict": "PARTIAL",
+  "lean_prediction": "example_acceptance assumes m = 96 independent [0,1] outcomes; mean_dev_le: P(|p_hat - p| >= delta) one-sided <= exp(-2 m delta^2); sd(p_hat) <= 1/(2 sqrt(m))",
+  "organism_output": "|protected set| = 96 with 12 committed memories (the Lean example's m), 48 with 6 (A-only); wrong-action entries excluded: True; accuracy is a multiple of 1/m: True; validated on the committed set (not the archive): True; repeat calls identical (frozen seed [777, m]): True; across 30 settle-noise seeds p_hat mean 0.246, sd 0.0408 <= Hoeffding max 0.0510 (iid-Bernoulli value 0.0439)",
+  "tolerance": "structure exact; sd below 1.25x the Hoeffding maximum (30 seeds => relative sd error ~13%)",
+  "hypothesis_gaps": "(i) m = 8 x #committed: 96 only for the A+B phase (12 memories), 48 for A alone, 128 at most (16 registers); the Lean example is the 12-memory case. (ii) The 'true accuracy' is the accuracy on the SAME fixed protected presentations (8 most recent own presentations per memory), not on fresh presentations: the guarantee is about settle noise only, and the set is reused at every sleep. (iii) slow_accuracy is evaluated with a FIXED rng seed [777, m]: before and after share the same noise realisation (common random numbers) and repeated sleeps with an unchanged set reuse it, so a single sleep's decision is deterministic given the state; the probability in the Lean bound is over that frozen draw. (iv) measured on an UNTRAINED organism (random decode, p~0.25): checks outcome independence of the batch, not the accuracy level.",
+  "notes": "Independence of the settle noise across the batch rows holds (sd of p_hat equals the iid value to within sampling error), so mean_dev_le applies to V013a's accuracy given the protected set. The m = 96 example is the A+B regime; the A-only first sleeps (m = 48) are guaranteed only to 0.23 for a 0.3 loss. Raising PROT_KEEP (8 -> 16) would restore the 0.03 guarantee in the A-only phase: m >= ln(2/0.03)/(2 delta^2) = 94 presentations (6 memories x 16). LEAN->ORGANISM candidate (not adopted): PROT_KEEP is a sampling budget with no derivation; mean_dev_le + example_acceptance derive the m that a stated guarantee needs. The acceptance RULE itself came from the protected-innovation canon (V013a docstring), not from this module.",
+  "lean_module": "OrganismStatisticalTests",
+  "test_file": "test_OrganismStatisticalTests.py"
+ }
+]

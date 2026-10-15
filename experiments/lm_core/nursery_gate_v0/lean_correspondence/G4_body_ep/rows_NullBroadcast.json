@@ -1,0 +1,49 @@
+[
+ {
+  "lean_module": "NullBroadcast",
+  "lean_decls": [
+   "xyDrive_antisym",
+   "xyGatedDrive_antisym",
+   "eligibility_antisym",
+   "symUpdate_broadcast_null",
+   "symUpdate_globalScalar_null",
+   "traceLaw_globalScalar_null",
+   "broadcast_kuramotoGrad_null",
+   "traceLaw_globalScalar_kuramotoGrad_null"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (phase trajectory)",
+   "v05.organism.project",
+   "organism_w1.fast_drift"
+  ],
+  "check": "Trace built from the organism's own trajectory is antisymmetric; a global reward scalar (or any bond-symmetric L) gating it has zero symmetric projection, zero Kuramoto force, and leaves the organism's C and flow unchanged after its write-path projection",
+  "verdict": "MATCH",
+  "lean_prediction": "max|e + e^T| = 0 for e(t+1) = kappa e(t) - eta sin(theta_i - theta_j); symPart(L o e) = 0; kuramotoGrad(L o e) = 0",
+  "organism_output": "over 80 organism Langevin steps (N=32): max|f + f^T|=0e+00, max|gated f + gated f^T|=0e+00, max|e + e^T|=0e+00; max|symPart(r e)|=0e+00, max|symPart(L o e)| (random symmetric L)=0e+00; Lean kuramotoGrad(r e)=2.6e-15; organism: |project(r e)|=0e+00 (exact), |project(C + r e) - C|=1e-16, change of organism_w1 flow=1e-15 (float rounding of C + u)",
+  "tolerance": "exact (bitwise zero) for f, e, symPart(L o e) and project(r e): a - b = -(b - a) and sin(-x) = -sin(x) hold exactly in IEEE float64; 1e-12 for the literal kuramotoGrad sum; 1e-14 for C + update after projection (float rounding of (c+u)+(c-u))",
+  "test_file": "test_NullBroadcast.py",
+  "hypothesis_gaps": "Lean: real eligibility from XY torques, frozen amplitude. The organism never forms such a trace (its learner has no eligibility recursion); the test shows what WOULD happen to one: project() removes it. Amplitude-weighted or complex traces are not covered by the Lean statement; the Hermitian projection kills the anti-Hermitian part of any complex update by the same argument.",
+  "notes": "Lean -> organism design rule (documented in code and docs): GATE_SCOPED_v0.md section 2 ('corrected wording': a scalar reward that gates a SYMMETRIC EP contrast is NOT ruled out; a consequence enters as a per-site clamp or as a reward gating a symmetric contrast, never as a broadcast times an antisymmetric trace), learners_w1.RewardSegEP and world1.py cite NullBroadcast.lean:107,135, and two_system/DESIGN.md:109 states the standing invariant 'every scalar gates a symmetric contrast or a bond-symmetric rescaling'. The result is the W1 learner: reward gates the symmetric EP write, failure triggers a bond-symmetric multiplicative depression. The reading of the no-go was corrected once: section 6 of GATE_SCOPED_v0.md still carries the earlier over-broad wording ('rules out the scalar-reward design')."
+ },
+ {
+  "lean_module": "NullBroadcast",
+  "lean_decls": [
+   "symUpdate_differenced_active",
+   "symUpdate_broadcast_null"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write",
+   "v05.organism.pair_moments",
+   "organism_w1.langevin (nudge on L)",
+   "v05.organism.project"
+  ],
+  "check": "The surviving channel: a symmetric (Hermitian) pair-moment contrast, or a per-site differenced signal, passes the Hermitian projection; the reward scalar gates it",
+  "verdict": "MATCH",
+  "lean_prediction": "symPart(delta_i - delta_j) o e != 0 (witness symPart = 1); the organism's contrast is Hermitian so it survives project() intact",
+  "organism_output": "organism EP contrast (centered, nu=1, 32 replicas): ||Hermitian part||=2.531, ||anti-Hermitian part||=0.0e+00; surviving fraction after project(): 1.000000; differenced signal on the organism-trajectory trace: max|symPart|=1.701 (nonzero); Lean Fin 2 witness symPart(0,1) = 1.0",
+  "tolerance": "1e-12 relative for the Hermitian structure; thresholds as stated",
+  "test_file": "test_NullBroadcast.py",
+  "hypothesis_gaps": "The per-site nudge on L (u_k = nu/16 e^{i target_k}) is itself a per-site, bond-differenced error delivery: the pair-moment response to it is symmetric. The NullBroadcast no-go (global scalar x antisymmetric trace) does not apply because the organism's eligibility object is a symmetric moment, not a torque trace. The reward is a scalar branch (success -> write, failure -> multiplicative depression), so it carries information only through WHICH symmetric update is applied.",
+  "notes": "Real-valued Lean trace vs complex Hermitian organism: the null mechanism (antisymmetric x symmetric) carries over to anti-Hermitian x Hermitian."
+ }
+]

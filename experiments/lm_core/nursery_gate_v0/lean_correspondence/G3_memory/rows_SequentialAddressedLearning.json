@@ -1,0 +1,30 @@
+[
+ {
+  "lean_module": "SequentialAddressedLearning",
+  "lean_decls": [
+   "addressedDeltaUpdate_commute_of_orthogonal",
+   "addressedDeltaUpdate_nonorthogonal_not_commute",
+   "addressedDelta_two_phase_exact",
+   "applyAddressedCorrections_preserves_of_not_mem",
+   "applyAddressedCorrections_recovers_mem",
+   "applyAddressedCorrections_recovers_all",
+   "protectedInnovationCorrection_exact_newCue",
+   "protectedInnovationCorrection_two_phase",
+   "protectedInnovationCorrection_protectedCue_eq"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write / learners_w1.RewardSegEP.crm_key",
+   "learners_v011_dev.V011d.engage + learners_v012_dev.V012a (gated writes)",
+   "learners_v013_dev.V013d.episode (success gate of a committed register)",
+   "organism_w1.triple_moments / triad_drift / project_T"
+  ],
+  "check": "Real EP register writes: different registers commute bit-exactly (gated), same-register/different-target writes do not; a 6-register schedule keeps every earlier register's engaged read bit-identical; the composed sequence A -> restart -> B -> restart -> retest A (byte-exact checkpoints) keeps A bit-identical; committed-register success writes nothing; dense-carrier orthonormal schedule recovers all targets; protected-innovation correction realized on the carrier",
+  "verdict": "PARTIAL",
+  "lean_prediction": "orthogonal-cue updates commute exactly; A kept exactly after B; schedule recovers every target with no erasure; repeated names re-assert; protected correction exact on the new cue and exact retention on the old",
+  "organism_output": "S1a commute diff 0.0 (quench-only 0.015687); S2 same-register order diff 0.034175; S3 earlier reads identical True; S4 own-target accuracy mean 0.99 (min 0.97); S5 write-quiet from episode 6; S7 A->restart->B->restart->retest A bit-identical True (B accuracy 1.00); S6a carrier schedule exact True; raw carrier re-write ratio 2.00 (not idempotent); S6c protected correction on carrier protected change 7.772e-16 / new error 6.684e-16; unprojected write leak 0.214955",
+  "tolerance": "bit-exact (0.0) for gated register identities (same RNG stream); 1e-12 for carrier algebra; accuracy >=0.6 mean (statistical, 6x32 settles)",
+  "test_file": "test_SequentialAddressedLearning.py",
+  "hypothesis_gaps": "(1) Lean's update is a unit-step delta rule (exact one-step correction, idempotent re-assertion); the organism's register write is a gradual EP contrast (about 5 writes to reach ~0.9 target score) and a raw carrier write accumulates. Idempotence/'no write at zero error' is supplied by the success GATE of a committed register, not by an error term. (2) Orthogonal cues are realized by SEGREGATION (disjoint bonds + gated engagement), not by orthonormal sensory codes; commutation/retention are exact only because gating removes other registers from the settle (quench-only fails S1b). (3) The learner never builds the protected-innovation correction: S6c evaluates the Lean construction through the organism's own readout path to show the carrier can host it.",
+  "notes": "Strong parts (exact): commutation, no-erasure and idempotence-by-gate. The unit-step exact correction and the protected-innovation gain are NOT what the organism runs. 11/11 sub-checks pass (soft descriptive ones included); runtime 27.4s."
+ }
+]

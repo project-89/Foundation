@@ -1,0 +1,271 @@
+[
+ {
+  "lean_decls": [
+   "projection_le_resultant",
+   "locked_projection"
+  ],
+  "organism_symbols": [
+   "v09/learners_v092.py:cgp_organ",
+   "v09/learners_v091.py:S_T"
+  ],
+  "check": "cgp_organ on 6 blocks x 4000 random complex drives with random positive weights (1976 entries survive the gate): output equals the independent Lean-side S_T*max(0,|Z|/W-rho*(N_eff))*e^{i arg Z}/max; the organism's coupling phase makes the projected drive exactly |Z|; no phase (40 random v per entry, 3600-point grid on 300 entries) exceeds |Z|.",
+  "verdict": "MATCH",
+  "lean_prediction": "coupling phase = arg Z (locked); projected drive there = |Z| = max over unit v of sum w Re(u conj v)",
+  "organism_output": "max|T_org - T_Lean|=1.8e-16; max| projection(arg T) - |Z| |=5.3e-15; max excess of any projection over |Z|=-3.5e-12; grid argmax equals arg T within 8.7e-04 rad (grid step 1.7e-03)",
+  "tolerance": "1e-12 absolute (float64 sums of 6 phasors); grid argmax within one grid step 1.7e-3 rad",
+  "hypothesis_gaps": "Lean: averaged (cycle-mean) dynamics, coupling treated as a phase oscillator entrained by replay. Organism: the closed form is computed once per sleep from K_REPLAY-averaged body-measured drives (body_drive) and written as a static T_rule; no per-coupling dynamics run in the registered code. OUTSIDE the unanimous/Z4 setting (arbitrary complex drives, random weights) the identities still hold to 1e-12 because they are closed-form.",
+  "notes": "The registered organ takes exactly the Lean locked phase and the rectified-margin magnitude; the output normalisation (max |T| = S_T = 0.1) is a global rescale the Lean does not model (LocalCGP in learners_v093_dev removes it but is dev-only).",
+  "lean_module": "CoherenceGatedPlasticity",
+  "test_file": "test_CoherenceGatedPlasticity.py"
+ },
+ {
+  "lean_decls": [
+   "drift_pos_iff"
+  ],
+  "organism_symbols": [
+   "v09/learners_v092.py:cgp_organ",
+   "v09/learners_v091.py:rho_star",
+   "v09/learners_v092.py:site_reliability"
+  ],
+  "check": "(a) support of cgp_organ on 6000 random entries equals {|Z| - rho*(N_eff) W > 0} = {rho (V/W) < |Z|/W} with V = W; (b) at the exact boundary angle Delta*(N) (N=2..8 equal-weight votes, one rotated) the entry is kept at Delta*-1e-5 and dropped at Delta*+1e-5; (c) N_eff<2 abstains; (d) what the Lean general form (V<W, V = sum w E cos eps) would keep for noisy unanimous votes vs the registered V = W rule.",
+  "verdict": "MATCH",
+  "lean_prediction": "entry grows (nonzero strength) iff C = |Z|/W > rho*(N_eff) C_max; the organism's C_max = 1",
+  "organism_output": "support equal in all 6000 entries: True (closest entry to the boundary: |C-rho|=8.6e-06); boundary flips exact for N=2..8 at Delta*(deg)={2: 62.799, 3: 62.385, 4: 61.916, 5: 61.577, 6: 61.334, 7: 61.153, 8: 61.014}: True; N_eff<2 abstains while an equal-weight pair is kept: True; noisy unanimous votes (N=6, sigma=0.5 rad): registered V=W keeps 0.407, Lean general form with V = sum w e^(-sigma^2/2) would keep 0.907",
+  "tolerance": "support/sign exact (no entry within 1e-9 of the boundary); boundary offset 1e-5 rad",
+  "hypothesis_gaps": "(i) The organism implements ONLY V = W (reliability enters through the vote weights w_b = r_j r_k, not through a separate V integrator). The noise-lowered rule |Z| > rho V (V<W) is covered by the Lean theorem but exists only as dev probe D18 and was rejected (spurious entries admitted). (ii) Averaged dynamics: no finite-sleep or stochastic-approximation statement, as the Lean says.",
+  "notes": "A derived angular reading, checked at the boundary: with the zero-parameter threshold a LONE dissenting stimulus is tolerated up to Delta* = 62.8 deg (N=2) ... 61.0 deg (N=8), limit 60 deg as N->inf (cos Delta* -> 1/2), i.e. essentially N-independent: two equal-weight stimuli must agree within 62.8 deg for an entry to survive. The exact-rho* decision (V=W) vetoes most noisy unanimous entries that the Lean's V-form would keep (numbers above); that is the design choice recorded in D18, not a Lean violation.",
+  "lean_module": "CoherenceGatedPlasticity",
+  "test_file": "test_CoherenceGatedPlasticity.py"
+ },
+ {
+  "lean_decls": [
+   "noisy_unanimous_resultant_ge"
+  ],
+  "organism_symbols": [
+   "v09/learners_v092.py:cgp_organ",
+   "v09/learners_v092.py:site_reliability (the reliability weights w_b = r_j r_k that realise the Lean cos(eps) discount)"
+  ],
+  "check": "N=3,5,10 blocks (equal and random weights) x sigma in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0] rad: unanimous direction per entry with Gaussian vote-phase errors, 20000 entries each. (a) |Z|/W >= sum w cos eps / W for every entry; (b) every entry whose Lean lower bound exceeds rho*(N_eff) is kept by cgp_organ (sufficient condition); (c) kept fraction vs sigma (the noise tolerance of the registered rule).",
+  "verdict": "MATCH",
+  "lean_prediction": "C >= sum w cos eps/W; hence cos-bound > rho*(N_eff) guarantees the entry is kept; vetoing begins when the mean cosine falls to rho* (N_eff=10: rho*=0.953, e^(-sigma^2/2)=rho* at sigma=0.31 rad)",
+  "organism_output": "bound holds on every entry: True; sufficient-condition entries kept 611286/611286; mean slack of the Lean bound C - L = 0.0275; vote-phase noise sigma (rad) at which half of unanimous entries survive, by N: {3: 0.768, 5: 0.528, 10: 0.347}; kept fraction of unanimous entries at sigma = 0.2/0.3/0.5/0.7 rad: N=3: 1.0/0.987/0.795/0.551; N=5: 1.0/0.96/0.543/0.236; N=10: 0.996/0.708/0.074/0.007 (full table in rows_CoherenceGatedPlasticity.json: detail)",
+  "detail": [
+   {
+    "N": 3,
+    "sigma": 0.0,
+    "kept": 1.0,
+    "rho_star": 0.8727,
+    "mean_C": 1.0,
+    "mean_lean_bound": 1.0
+   },
+   {
+    "N": 3,
+    "sigma": 0.1,
+    "kept": 1.0,
+    "rho_star": 0.8727,
+    "mean_C": 0.9967,
+    "mean_lean_bound": 0.995
+   },
+   {
+    "N": 3,
+    "sigma": 0.2,
+    "kept": 1.0,
+    "rho_star": 0.8727,
+    "mean_C": 0.9868,
+    "mean_lean_bound": 0.9801
+   },
+   {
+    "N": 3,
+    "sigma": 0.3,
+    "kept": 0.987,
+    "rho_star": 0.8727,
+    "mean_C": 0.9703,
+    "mean_lean_bound": 0.956
+   },
+   {
+    "N": 3,
+    "sigma": 0.4,
+    "kept": 0.914,
+    "rho_star": 0.8727,
+    "mean_C": 0.9482,
+    "mean_lean_bound": 0.9233
+   },
+   {
+    "N": 3,
+    "sigma": 0.5,
+    "kept": 0.795,
+    "rho_star": 0.8727,
+    "mean_C": 0.9206,
+    "mean_lean_bound": 0.883
+   },
+   {
+    "N": 3,
+    "sigma": 0.7,
+    "kept": 0.551,
+    "rho_star": 0.8727,
+    "mean_C": 0.8504,
+    "mean_lean_bound": 0.7819
+   },
+   {
+    "N": 3,
+    "sigma": 1.0,
+    "kept": 0.326,
+    "rho_star": 0.8727,
+    "mean_C": 0.7309,
+    "mean_lean_bound": 0.6068
+   },
+   {
+    "N": 5,
+    "sigma": 0.0,
+    "kept": 1.0,
+    "rho_star": 0.9123,
+    "mean_C": 1.0,
+    "mean_lean_bound": 1.0
+   },
+   {
+    "N": 5,
+    "sigma": 0.1,
+    "kept": 1.0,
+    "rho_star": 0.9123,
+    "mean_C": 0.996,
+    "mean_lean_bound": 0.995
+   },
+   {
+    "N": 5,
+    "sigma": 0.2,
+    "kept": 1.0,
+    "rho_star": 0.9123,
+    "mean_C": 0.9841,
+    "mean_lean_bound": 0.9803
+   },
+   {
+    "N": 5,
+    "sigma": 0.3,
+    "kept": 0.96,
+    "rho_star": 0.9123,
+    "mean_C": 0.9646,
+    "mean_lean_bound": 0.956
+   },
+   {
+    "N": 5,
+    "sigma": 0.4,
+    "kept": 0.776,
+    "rho_star": 0.9123,
+    "mean_C": 0.9381,
+    "mean_lean_bound": 0.923
+   },
+   {
+    "N": 5,
+    "sigma": 0.5,
+    "kept": 0.543,
+    "rho_star": 0.9123,
+    "mean_C": 0.9054,
+    "mean_lean_bound": 0.8829
+   },
+   {
+    "N": 5,
+    "sigma": 0.7,
+    "kept": 0.236,
+    "rho_star": 0.9123,
+    "mean_C": 0.8233,
+    "mean_lean_bound": 0.7833
+   },
+   {
+    "N": 5,
+    "sigma": 1.0,
+    "kept": 0.077,
+    "rho_star": 0.9123,
+    "mean_C": 0.6789,
+    "mean_lean_bound": 0.6043
+   },
+   {
+    "N": 10,
+    "sigma": 0.0,
+    "kept": 1.0,
+    "rho_star": 0.9528,
+    "mean_C": 1.0,
+    "mean_lean_bound": 1.0
+   },
+   {
+    "N": 10,
+    "sigma": 0.1,
+    "kept": 1.0,
+    "rho_star": 0.9528,
+    "mean_C": 0.9955,
+    "mean_lean_bound": 0.995
+   },
+   {
+    "N": 10,
+    "sigma": 0.2,
+    "kept": 0.996,
+    "rho_star": 0.9528,
+    "mean_C": 0.9821,
+    "mean_lean_bound": 0.9801
+   },
+   {
+    "N": 10,
+    "sigma": 0.3,
+    "kept": 0.708,
+    "rho_star": 0.9528,
+    "mean_C": 0.9603,
+    "mean_lean_bound": 0.9561
+   },
+   {
+    "N": 10,
+    "sigma": 0.4,
+    "kept": 0.263,
+    "rho_star": 0.9528,
+    "mean_C": 0.9304,
+    "mean_lean_bound": 0.923
+   },
+   {
+    "N": 10,
+    "sigma": 0.5,
+    "kept": 0.074,
+    "rho_star": 0.9528,
+    "mean_C": 0.8934,
+    "mean_lean_bound": 0.8821
+   },
+   {
+    "N": 10,
+    "sigma": 0.7,
+    "kept": 0.007,
+    "rho_star": 0.9528,
+    "mean_C": 0.8031,
+    "mean_lean_bound": 0.7825
+   },
+   {
+    "N": 10,
+    "sigma": 1.0,
+    "kept": 0.001,
+    "rho_star": 0.9528,
+    "mean_C": 0.6431,
+    "mean_lean_bound": 0.6071
+   }
+  ],
+  "tolerance": "1e-12 on the inequality; implication exact",
+  "hypothesis_gaps": "Lean: unanimity with phase noise e^{i eps_b} v, deterministic weights. Organism: vote noise is whatever the body-measured drives carry (not Gaussian, correlated across entries sharing sites); the weights w_b = r_j r_k are estimated reliabilities. The bound is a one-sided sufficient certificate (mean slack shown), not the organism's decision rule. OUTSIDE the hypotheses (non-unanimous, i.e. real dissent) the Lean bound says nothing and the check is not applicable.",
+  "notes": "Quantifies the 'veto by noise' scope limit of ConsistencyThreshold: the registered rule keeps a noisy unanimous entry only when its resultant ratio beats rho*(N_eff); Lean's bound turns that into a checkable sufficient condition (mean cos eps > rho*). PROVENANCE: the lemma was added after the organism hit the failure (DERIVATION_MAP post-hoc seed 34: 'extend ConsistencyThreshold with a noisy-vote bound'), so it formalises and explains the v0.9.2 reliability weighting; it did not precede it.",
+  "lean_module": "CoherenceGatedPlasticity",
+  "test_file": "test_CoherenceGatedPlasticity.py"
+ },
+ {
+  "lean_decls": [
+   "drift_pos_iff",
+   "projection_le_resultant"
+  ],
+  "organism_symbols": [
+   "v09/learners_v093_dev.py:LocalCGP.sleep (persistent integrators _Z, _W; dev)",
+   "v09/learners_v092.py:TwoSystemV092.sleep (registered: closed-form cgp_organ)"
+  ],
+  "check": "static: is the coupling's local integrator dynamics (Z += w u, W += w, strength = rectified margin) present in the REGISTERED candidate V013d's class chain?",
+  "verdict": "NOT_IMPLEMENTED",
+  "lean_prediction": "each organ coupling keeps integrators Z, W (V) across replay and its strength follows the averaged drift |Z| - rho V",
+  "organism_output": "learners_v093_dev in V013d.__mro__ modules: False; LocalCGP defined in the dev module: True; V013d.sleep resolves to TwoSystemV092.sleep, which calls cgp_organ once per sleep (closed form over the K_REPLAY-averaged drives of the current prototype table)",
+  "tolerance": "n/a",
+  "hypothesis_gaps": "The Lean 'local rule' is a statement about coupling DYNAMICS; the registered organism computes the same closed form digitally (the Lean node already flags this: imports 'the organism computes the organ in closed form digitally').",
+  "notes": "Only the closed-form identity (rows above) is verified. The persistent-integrator variant (LocalCGP) is a dev class not on the V013d path; it also replaces the global max rescale by S_T*m/(1-rho). Registered empirical claim cited in the Lean header (G2 rule-only 0.928, min 0.903 over 8 seeds) is NOT re-run here (hours of full-budget training).",
+  "lean_module": "CoherenceGatedPlasticity",
+  "test_file": "test_CoherenceGatedPlasticity.py"
+ }
+]

@@ -1,0 +1,27 @@
+[
+ {
+  "lean_module": "RegularizedProtectedInnovation",
+  "lean_decls": [
+   "regularizedProtectedInnovationUpdate_preserves_readout",
+   "abs_regularizedProtectedInnovationGain_le",
+   "norm_regularizedProtectedInnovationUpdate_sub_le",
+   "addressedTargetError_after_regularizedProtectedInnovation",
+   "regularizedProtectedInnovation_strictly_contracts",
+   "regularizedProtectedInnovationUpdate_protectedCue_eq"
+  ],
+  "organism_symbols": [
+   "learners_v013_dev.V013a.slow_accuracy / _protected_set (committed-memory sleep acceptance)",
+   "learners_v08._sleep_v08 (cold-commit sleep, exact org.T restore on reject)",
+   "learners_v012_dev.V012e (archive-validated predecessor)",
+   "organism_w1.triad_drift / triple_moments / project_T (carrier for the ridge construction)"
+  ],
+  "check": "V012e vs V013a on the same miniature of the v0.12 failure (committed readouts vs a distractor-flushed archive); gate accepts a benign sleep; the Lean ridge construction through the organism's carrier (exact preservation, lambda/(E+lambda) residual law, gain and update-size bounds, zero-innovation no-op)",
+  "verdict": "PARTIAL",
+  "lean_prediction": "a ridge-protected write preserves every protected readout exactly, shrinks the new-cue error by exactly lambda/(||innov||^2+lambda), |gain|<=|err|/lambda",
+  "organism_output": "V012e accepted the harmful sleep: committed accuracy 1.0 -> 0.916667 (drop 0.083333); V013a rejected it: accepted=False, org.T restored bit-exactly=True, committed accuracy 1.0 -> 1.0; benign sleep accepted=True (1.0 -> 1.0); ridge construction on the carrier: protected change 1.001e-15, residual-law dev 5.73e-17; unprojected Hebbian write displaces protected readouts by 0.201",
+  "tolerance": "exact (bit-identical T / identical validator) for the gate; 1e-11 for carrier algebra",
+  "test_file": "test_RegularizedProtectedInnovation.py",
+  "hypothesis_gaps": "V013a enforces the CONCLUSION (committed readouts do not get worse across a sleep) by validate-and-roll-back at the level of decoded answers on <=8 presentations per committed memory, not by constructing a ridge-protected write: no innovation projection, no gain cap, no lambda/(E+lambda) residual law exist in the learner. Preservation is therefore only as good as the validation set (it checks decoded accuracy on stored presentations, not every readout) and it costs a whole rejected sleep rather than a damped step. The Lean theorem needs an orthonormal protected family and exact linear readouts; the organism's committed memories are noisy masked presentations and its readout is a thresholded settled answer.",
+  "notes": "LEAN->ORGANISM EDGE (real, measured): the Lean statement that protected readouts are what a consolidation write must preserve was used as the design criterion of v0.13 ('Consolidation must be judged by what it does to the PROTECTED (committed) readouts', v13/DESIGN.md). Effect: R3 worst-draw gain kept 0.783 (V012e, spent seed 73) -> 0.979 (V013a), V012e accepted dense sleeps in exactly its failing draws and V013b (same committed-memory acceptance rule as V013a) rejects every one (v13/DESIGN.md D76). Miniature reproduced here: committed accuracy 1.000 -> 0.917 after a V012e-accepted sleep vs unchanged under V013a. Honest limit: the theorem is cited as motivation; the implemented mechanism (acceptance test) is not derived from it, and the ridge-protected write itself remains an unbuilt option whose price (error removed per step = E/(E+lambda)) is computed in C1. 7/7 sub-checks pass; runtime 86.2s."
+ }
+]

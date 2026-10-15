@@ -1,0 +1,136 @@
+{
+ "module": "ObservedSuccessorAssociationLearning",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "unobserved_address_unchanged",
+    "learned_coordinate",
+    "train_other_cell",
+    "selected_update_locality",
+    "observed_data_indistinguishability"
+   ],
+   "organism_symbols": [
+    "learners_2s.TwoSystemEP.observe",
+    "learners_w1.RewardSegEP.write",
+    "organism_w1.project"
+   ],
+   "check": "An observed pair changes only its own address: every other register's couplings are bit-identical",
+   "verdict": "MATCH",
+   "lean_prediction": "episode k pair c w j = k j for every cell j != address pair.1 (unobserved_address_unchanged); separate cells compose (learned_coordinate).",
+   "organism_output": "24 consecutive observes (3 pairs x 8) on a fresh organism: after each one the set of changed hidden rows belongs to exactly ONE register, and no coupling outside that register's write mask (its rows/columns against P, L and itself) changed by even one bit: violations = []; registers touched over the run = [0, 3, 8].",
+   "tolerance": "exact (zero tolerance on every entry outside the mask)",
+   "test_file": "test_ObservedSuccessorAssociationLearning.py",
+   "hypothesis_gaps": "Lean addresses a cell by the decoded previous symbol; the organism addresses a register by winner-take-all amplitude + key match (vigilance 0.5), so one pair can occupy several registers over repeated noisy observations (3 pairs used 7 registers in development).",
+   "notes": "The locality is exact because the EP write is masked to the engaged register and C is otherwise untouched; this is the mechanism behind retention in the segregated store (see test_PhysicalNurseryGrowthRefinement and test_CurrentMemorySeparation)."
+  },
+  {
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "observed_outcome_calls_same_learner",
+    "episode_exact",
+    "matched_positive_same_learner",
+    "observation_consumed_once"
+   ],
+   "organism_symbols": [
+    "learners_2s.TwoSystemEP.observe",
+    "learners_w1.RewardSegEP.episode",
+    "learners_2s.TwoSystemEP.write"
+   ],
+   "check": "The observed-pair write and the rewarded-success write are the same local learner",
+   "verdict": "MATCH",
+   "lean_prediction": "advance (advance .. (.previous p c)) (.current y) = train k (address p) c (alignment y c): the observed outcome calls exactly the SH-01 learner, once.",
+   "organism_output": "One observe call -> 1 call(s) of TwoSystemEP.write with s = 1.0 and target equal to the revealed consequence pattern: True; one forced-success episode -> 1 call(s) of the same function with s = 1.0 and target equal to the code of the taken action: True.",
+   "tolerance": "exact (array equality / allclose of the target vector)",
+   "test_file": "test_ObservedSuccessorAssociationLearning.py",
+   "hypothesis_gaps": "Lean's observation pair is two latched symbols in order; the organism's `observe` is a single call carrying cue and consequence together, so there is no previous/current latch.",
+   "notes": "The unification the Lean file proves for observed vs rewarded credit is literal in the organism: both paths bottom out in the one EP-contrast write."
+  },
+  {
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "unseen_edge_no_acquisition",
+    "zero_polarity_averaged_error",
+    "unseen_task_counterpair",
+    "four_task_capacity"
+   ],
+   "organism_symbols": [
+    "learners_v08.TwoSystemV08.address (via learners_v09)",
+    "learners_2s.TwoSystemEP.observe"
+   ],
+   "check": "An address never observed has no advantage: training one pair leaves an unseen pair at chance",
+   "verdict": "MATCH",
+   "lean_prediction": "unseen_edge_no_acquisition: for j != address pair.1 the polarity-averaged risk of episode zero pair c w at j is 1/2 (no acquisition at unobserved addresses).",
+   "organism_output": "One pair (x_0 -> o_0, 32 observes) stored: its own read overlaps o_0 at 0.970. The unseen cue x_1: best key match to any carved register 0.287 < theta_new = 0.5, router says familiar = False (a free register 1 is assigned); that register's read overlaps o_1 at 0.238 and o_0 at 0.240 (random-pattern baseline 0.22).",
+   "tolerance": "thresholds: stored read >= 0.8; unseen overlaps <= 0.45 (baseline 0.22); unseen key match below theta_new",
+   "test_file": "test_ObservedSuccessorAssociationLearning.py",
+   "hypothesis_gaps": "Lean's chance is 1/2 risk of a 2-label readout; the organism's chance is the random-pattern overlap level of a 16-site pattern.",
+   "notes": "Routing is the organism-side part of 'unobserved address': a similar enough unseen cue would be routed to the stored register (that is the v0.13 similar-cue suite)."
+  },
+  {
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "one_sided_swap_witness_untouched",
+    "one_sided_swap_strictly_worse",
+    "one_sided_swap_changes_learned_state",
+    "one_sided_swaps_agree",
+    "simultaneous_slot_port_swap_covariance"
+   ],
+   "organism_symbols": [
+    "learners_2s.TwoSystemEP.observe (cue/consequence roles exchanged)",
+    "learners_v08.TwoSystemV08.address"
+   ],
+   "check": "Storing the pair with exchanged slots leaves the original forward query at chance (storage-only swap)",
+   "verdict": "MATCH",
+   "lean_prediction": "portedEpisode zero true (false,true) c w 0 = 0: the swapped write goes to the other cell and the original predecessor stays fresh, so the forward query is strictly worse.",
+   "organism_output": "Pairs stored as o_i (cue on P) -> x_i (consequence on L), 24 observes each; forward query x_i through the organism's own router: (best key match, familiar) = [(0.255, False), (0.54, True)] (a stored register may still capture a cue by chance, 16 registers x several duplicates sample the tail of the other-cue match distribution); the read through the register the router assigns overlaps the forward successor o_i at [0.215, 0.146] (baseline 0.22).",
+   "tolerance": "threshold: overlap with the forward successor <= 0.45 (baseline 0.22); the routing outcome is reported, not required",
+   "test_file": "test_ObservedSuccessorAssociationLearning.py",
+   "hypothesis_gaps": "Exchanging slots is realised by swapping the roles of cue and consequence at training time.",
+   "notes": "The full 2x2 (storage x ports) design including the recovery under simultaneous swap is in test_ReciprocalTwoSlotSuccessorRepresentation."
+  },
+  {
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "shuffled_transition_zero_mean_write",
+    "opposite_teacher_label (BoundedLocalAssociationLearning)",
+    "matchedEpisode"
+   ],
+   "organism_symbols": [
+    "learners_2s.TwoSystemEP.write",
+    "world1.fourier_codes (Z4 action codes)"
+   ],
+   "check": "Balanced replacement of the observed outcome writes zero on average",
+   "verdict": "PARTIAL",
+   "lean_prediction": "integral over (fair label, training words) of decode(shuffled write) - decode(k) = 0: a balanced random outcome has zero mean signed write.",
+   "organism_output": "Write toward each of the 4 action codes from the same start and the same EP noise, averaged over the 4 codes (uniform replacement), ratio ||mean_a dC_HL|| / mean_a ||dC_HL|| per output quarter q = 0..3: fresh register: [1.0, 0.0, 0.0, 0.0]; after 12 observes: [1.0, 0.004, 0.005, 0.005]. Sign oddness: max|write(s=-1) + write(s=+1)| = 0.0e+00 / 6.9e-18.",
+   "tolerance": "thresholds: quarters 1-3 ratio <= 0.05, quarter 0 ratio >= 0.9, oddness 1e-12 (the response is linear in the drive up to sampling noise shared by common random numbers)",
+   "test_file": "test_ObservedSuccessorAssociationLearning.py",
+   "hypothesis_gaps": "Zero mean holds only on the 12 output sites whose code phase rotates with the action (Z4 Fourier quarters q = 1,2,3); the 4 quarter-0 sites carry the SAME phase in every action code, so a shuffled label writes the same non-zero amount there. Lean's binary label has no such action-invariant coordinates.",
+   "notes": "A real property of the W1 code design: shuffled-reward learning cannot be exactly neutral on quarter-0 sites, but those sites carry no action information, so it is invisible to MOUTH. (Shuffled-reward writes in the organism are also reward-gated, not label-randomised; this tests the identity, not the control arm.)"
+  },
+  {
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "acquisition_trace_counts",
+    "acquisition_resource_ledger",
+    "acquisition_trial_reset_count",
+    "observationSchedule",
+    "sh02_observed_successor_probability",
+    "sh02_literal_fresh_readout_probability",
+    "learned_replay",
+    "acquireRecords"
+   ],
+   "organism_symbols": [],
+   "check": "Finite training-word measure (31/32, 15/16 probability bounds), resource ledger and four-observation schedule",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "With probability >= 15/16 over two training-word draws the acquired bank is initial, physical and improves every fresh query polarity by 1/2048.",
+   "organism_output": "The organism has no finite training-word space: its training noise is the Langevin path itself (64 samples, stride 4, 856 steps). No probability-over-words statement is checkable, and the 3342337-operation ledger belongs to the integer learner.",
+   "tolerance": "n/a",
+   "test_file": "test_ObservedSuccessorAssociationLearning.py",
+   "hypothesis_gaps": "Probabilities are over SH-01's finite product measure.",
+   "notes": "Organism-side counterpart: per-write statistical error of the EP contrast, which the Lean file does not model."
+  }
+ ]
+}

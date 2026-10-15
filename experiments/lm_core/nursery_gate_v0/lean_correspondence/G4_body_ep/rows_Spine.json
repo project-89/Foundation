@@ -1,0 +1,122 @@
+[
+ {
+  "lean_module": "Spine",
+  "lean_decls": [
+   "energy_unit_eq_kuramoto",
+   "phaseDrift_unit_eq_neg_kuramotoGrad",
+   "canonPhaseFlow_symm_eq_half_phaseDrift",
+   "phaseDrift_is_gradient_flow"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (one T=0 step = organism force)",
+   "organism_w1.fast_drift",
+   "v05.organism.energy"
+  ],
+  "check": "A_H/A_phi at unit amplitude: body coupling flow == -kuramotoGrad(K=C/2) == canonPhaseFlow(C) == phaseDrift(C)/2; coupling energy == kuramotoEnergy(C/2)",
+  "verdict": "MATCH",
+  "lean_prediction": "theta_dot_k = -kuramotoGrad(C/2)_k = sum_j C_kj sin(theta_j - theta_k) for every k (32 sites, random real symmetric C, random phases, a=1); H_coupling = kuramotoEnergy(C/2)",
+  "organism_output": "max|theta_dot - (-kuramotoGrad(C/2))|=6.22e-15; vs canonPhaseFlow(C)=4.88e-15; vs phaseDrift(C)/2=4.88e-15; vs phaseDrift(C/2)=4.88e-15; |H_coupling - kuramotoEnergy(C/2)|=0.00e+00; max|dH/dtheta(FD of v05.energy) - kuramotoGrad(C/2)|=2.70e-10; max|theta_dot + dH/dtheta|=2.70e-10",
+  "tolerance": "forces/energy 1e-12 (float64 sums of 32 terms); finite-difference gradient 1e-7 (central difference, step 1e-5)",
+  "test_file": "test_Spine.py",
+  "hypothesis_gaps": "Lean: real symmetric K, unit amplitude, omega = d = 0, no noise. Organism regime: complex Hermitian C, amplitudes != 1, noise sqrt(2 T dt), Euler dt=0.01 (see rows 3-4). The factor 2 is real: without K_Lean = C/2 the Lean gradient is twice the organism's flow (the organism energy carries the explicit -1/2 in -1/2 Re sum C conj(w) w).",
+  "notes": "The organism energy is -1/2 Re sum_kj C_kj conj(w_k) w_j (v05 docstring), the Spine energy is the double sum -sum K cos, so H_organism = A_H(K=C/2): the same factor-2 audit that EngineRuntimeBridge states for the Rust runtime already holds in the Python organism, so no hidden factor-2 slip exists in the body."
+ },
+ {
+  "lean_module": "Spine",
+  "lean_decls": [
+   "canonPhaseFlow_unit_eq_direct",
+   "canonPhaseFlow_symm_eq_half_phaseDrift"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift (w @ C.T)",
+   "v05.organism.project"
+  ],
+  "check": "Directed K: raw body flow == canonPhaseFlow == directPhaseComponent(K); after the organism's Hermitian projection the flow == (1/2) phaseDrift == -(1/2) kuramotoGrad(K) (only the symmetric part survives)",
+  "verdict": "MATCH",
+  "lean_prediction": "sum_j K_ij sin(phi_j - phi_i) for raw non-symmetric K; sum_j symPart(K)_ij sin(phi_j - phi_i) = -(1/2) kuramotoGrad(K)_i after project()",
+  "organism_output": "raw: max|theta_dot - directPhaseComponent(K)|=6.22e-15, vs canonPhaseFlow=6.22e-15; projected: max|theta_dot - phaseDrift(K)/2|=7.11e-15, vs -(1/2)kuramotoGrad(K)=7.11e-15; |project(K) - symPart(K)|=0.00e+00",
+  "tolerance": "1e-12 (float64)",
+  "test_file": "test_Spine.py",
+  "hypothesis_gaps": "Lean covers real K; the organism's C is complex Hermitian by construction. The raw (unprojected) organism force does NOT come from an energy for non-symmetric K; the organism relies on project() after every write (v05/organism.py:project) to stay on the gradient slice.",
+  "notes": "This is the organism-side proof that the Spine's two flows (directed canon flow vs gradient flow) differ exactly by the antisymmetric part, and that project() = symPart is the guard."
+ },
+ {
+  "lean_module": "Spine",
+  "lean_decls": [
+   "canonPhaseFlow_symm_eq_half_phaseDrift",
+   "phaseDrift_unit_eq_neg_kuramotoGrad",
+   "fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift",
+   "organism_w1.langevin"
+  ],
+  "check": "A_phi with the exact a_i a_j product (canonPhaseFlow) is the phase flow; Lean states the rooting only at unit amplitude",
+  "verdict": "PARTIAL",
+  "lean_prediction": "canonPhaseFlow_i = sum_j K_ij a_i a_j sin(phi_j - phi_i) (flat phi-metric: phi_dot = -dH/dphi)",
+  "organism_output": "organism theta_dot_i = canonPhaseFlow_i / a_i^2 exactly (max err 7.99e-15; ratio organism/spine = 1/a_i^2, max err 1.55e-14); relative deviation from the literal spine law at a in [0.5,4]: 0.83; common radius r=3.0: organism flow is r-independent (== directPhaseComponent, err 8.44e-15) while spine scales as r^2 (organism/spine = 0.1111 = 1/r^2 = 0.1111)",
+  "tolerance": "1e-11 for the exact SL relation theta_dot = canonPhaseFlow/a_i^2",
+  "test_file": "test_Spine.py",
+  "hypothesis_gaps": "Hypothesis gap (amplitudes): Lean's rooting is at unit amplitude. The organism is a complex Stuart-Landau gradient flow w_dot = -2 dH/dconj(w): in polar coordinates a_dot = -dH/da, phi_dot = -(1/a^2) dH/dphi, i.e. a Wirtinger metric a^2 on the phase. The Spine's A_phi (phi_dot = -dH/dphi, flat) agrees only where a_i = 1. At the organism's real amplitudes (clamped P units 2-5, L ~1-2, hidden 0-1) the two flows differ by the per-site factor 1/a_i^2 (the phase relaxation rate of a clamped unit is clamp/a, not clamp). Not a body bug: a statement that A_phi's a_i a_j form is NOT rooted in the SL organism off the unit slice; the correct SL phase law is sum_j |C_ij| (a_j/a_i) sin(.).",
+  "notes": "A_a (amplitude reinforcement) is the licensed route by which the Spine lets amplitude move; the organism instead has Landau radial relaxation (row 6). Both differences point at the same open item: which metric the canon A_phi uses for amplitude units."
+ },
+ {
+  "lean_module": "Spine",
+  "lean_decls": [
+   "canonPhaseFlow",
+   "energy (Spine A_H)"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift",
+   "v05.organism.build_structure (Hermitian C)"
+  ],
+  "check": "Spine/Kuramoto cover real K (bond phase offset 0 or pi); the organism's C is complex Hermitian (learned bond phase offsets)",
+  "verdict": "PARTIAL",
+  "lean_prediction": "theta_dot_k = sum_j |K_kj| sin(phi_j - phi_k) with no bond phase",
+  "organism_output": "organism theta_dot_k = sum_j |C_kj| (a_j/a_k) sin(phi_j - phi_k + arg C_kj) (gauge-twisted Kuramoto), exact to 6.00e-15; dropping the bond phase arg C changes the flow by 1.29 (relative)",
+  "tolerance": "1e-11",
+  "test_file": "test_Spine.py",
+  "hypothesis_gaps": "Hypothesis gap (bond gauge): Spine.canonPhaseFlow has a real nonnegative K. The organism's learned C has a bond phase alpha_kj (EP trains Re and Im, zeemanEarPhaseEP precedent). The faithful Spine statement for the organism is the bond-gauge-twisted law; this is the 'bond gauge twist' Spine extension that is still in progress.",
+  "notes": "Unit-amplitude Hermitian case is an exact gauge twist of the rooted law (energy -1/2 Re sum C conj(w) w = -sum |C|/2 cos(theta_j - theta_k + alpha))."
+ },
+ {
+  "lean_module": "Spine",
+  "lean_decls": [
+   "clr_eq_clrDrift",
+   "clr_is_gradient"
+  ],
+  "organism_symbols": [
+   "learners_w1.RewardSegEP.write",
+   "learners_2s.TwoSystemEP.write",
+   "learners_v010_dev.V010j.write"
+  ],
+  "check": "A_K: K_dot = eta [R0(K) cos(dphi) - 2 lambda K] is the coupling plasticity law",
+  "verdict": "NOT_IMPLEMENTED",
+  "lean_prediction": "dC = eta * R0(|C|) cos(.) - 2 eta lambda C for plastic bonds",
+  "organism_output": "none: the candidate (V013d chain) changes C only by the reward-gated EP pair-moment contrast eta (M(+nu)-M(-nu))/(2nu) followed by project() (mask, Hermitian, |C|<=entry_cap=6) and multiplicative depression (1-rho) on failure; there is no R0(K) Hebbian term and no -2 lambda K decay (v05 EPAmp had decay=0). T is shrunk by a soft threshold (kappa_T), an L1 step, not the CLR fixed-point renormalisation.",
+  "tolerance": "n/a",
+  "test_file": "test_Spine.py",
+  "hypothesis_gaps": "The CLR exists only in the legacy v0.4 arm (v04/learners.py GatedEP.clr_step, optional, off in the candidate); see test_CLR.py. DERIVATION_MAP lists kappa_T as 'CLR-type renormalisation, needs theory' (status T).",
+  "notes": "Spine-level fact the organism does use: the CLR's alignment observable at amplitude is the AMPLITUDE-WEIGHTED pair moment (StuartLandauReciprocalCLR), which is exactly what pair_moments() accumulates for the EP contrast."
+ },
+ {
+  "lean_module": "Spine",
+  "lean_decls": [
+   "ampDrift_fixed_point",
+   "original_A_a_mean_drift",
+   "original_A_a_collapses"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift (Landau term (mu + g|w|^2 - s|w|^4) w)",
+   "v05.organism.mu_g_vectors"
+  ],
+  "check": "A_a: a_dot = gamma (r - a); fixed point a = r (local coherence r); original law has mean drift <= 0",
+  "verdict": "NOT_IMPLEMENTED",
+  "lean_prediction": "a_dot_i = gamma (r_i - a_i) with r_i the local coherence",
+  "organism_output": "organism radial law for an isolated unit is Landau: a_dot = a(mu + g a^2 - s a^4); a_dot(1.0)=0.00e+00 (fixed point a*=sqrt(mu/|g|)=1, independent of any coherence), slope at a*: -2.000 (rate 2); with coupling the fixed point moves with the field |sum_j C_ij w_j|, not with a Fisher-form coherence",
+  "tolerance": "n/a",
+  "test_file": "test_Spine.py",
+  "hypothesis_gaps": "The licensed Fisher law and the original collapse law are canon amplitude dynamics; the candidate has neither. Spine withinCapacity (sum a^2 <= E) is only a predicate; the organism enforces boundedness by the Landau quartic/sextic and an amp_max guard (v09 guard check: trained organisms never reach amp_max=6).",
+  "notes": "No claim; recorded so the Spine coverage is complete: 4 of 6 spine laws (A_H, A_phi, directed canon flow, energy) are mirrored by the body; A_K and A_a are not."
+ }
+]

@@ -1,0 +1,181 @@
+{
+ "module": "ContinualAssociationControls",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "matched_success_no_permission",
+    "empty_tick",
+    "empty_series",
+    "no_write_entire_lineage"
+   ],
+   "organism_symbols": [
+    "learners_w1.RewardSegEP.episode (committed branch)",
+    "learners_v010_dev.V010.episode"
+   ],
+   "check": "A matched success (own answer = outcome) on a committed memory opens no write",
+   "verdict": "MATCH",
+   "lean_prediction": "grant (cue i e) (some y) y = emptyControl: when the memory's own prediction equals the observed outcome, no permission opens and the series of writes is the identity (empty_series).",
+   "organism_output": "Committed register 0 (remembered action 2, committed after 15 episodes + 6 aged successes): one more success (answer 2, reward True): max|dC| = 0.0 (exactly 0), max|dT| = 0.0, still committed = True, CUSUM statistic = 0.0.",
+   "tolerance": "exact (bit-identical C and T)",
+   "test_file": "test_ContinualAssociationControls.py",
+   "hypothesis_gaps": "Lean's prediction is the memory's cue-0 answer under a noisy-oscillator sense; the organism's is the settled MOUTH decode of a Langevin read (stochastic). Equality here is the answered action == remembered action on this draw.",
+   "notes": "The organism's 'success closes a committed register's write gate' is literally this theorem's no-permission branch."
+  },
+  {
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "mismatch_opens",
+    "fullPermission"
+   ],
+   "organism_symbols": [
+    "learners_v013_dev.V013d with ALPHA = 1 (ablations_v013.V013OneMismatch)",
+    "learners_v010_dev.V010s._reopen_decision"
+   ],
+   "check": "mismatch_opens: ONE mismatch of the memory's own answer opens the revision (organism with the evidence gate removed, alpha = 1)",
+   "verdict": "MATCH",
+   "lean_prediction": "grant (cue 0 e) (some old) (!old) = fullPermission (!old): a single mismatch at the revisable port opens the permission (k = 1 failure).",
+   "organism_output": "V013OneMismatch, rule changed so the remembered action 2 fails: failures needed to reopen k = 1; failure 1: answered 2 (remembered 2), committed False, max|dC| 0.0409, CUSUM 0.000.",
+   "tolerance": "exact (integer k)",
+   "test_file": "test_ContinualAssociationControls.py",
+   "hypothesis_gaps": "SH05's grant also requires the sensed port to be cell 0; the organism routes by key match >= theta_new (see Row C).",
+   "notes": "This is the arm the registered v0.13 gate carries as 'v013-one-mismatch'. Its reopen also writes (output depression: dC = 0.0409)."
+  },
+  {
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "mismatch_opens",
+    "one_mismatch_window (EvidenceGatedRevision)",
+    "opens_iff_run (EvidenceGatedRevision)",
+    "leaky_run (EvidenceGatedScaling)"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v011_dev.V011a (_decay_cus, _floor_eps)",
+    "learners_v011_dev.V011c._run_eps",
+    "learners_v013_dev.V013d"
+   ],
+   "check": "The candidate replaces the canon one-mismatch gate by an evidence gate: how many consecutive failures reopen a mature memory?",
+   "verdict": "PARTIAL",
+   "lean_prediction": "No-leak run law (opens_iff_run): k = ceil(log(1/alpha) / log(1/eps_floor)) = 2 (alpha = 0.01, eps floored at alpha^(1/K_MIN) = 0.100); leaky run law (leaky_run, lambda = exp(-1/tau), tau = C_TAU * iv): smallest r with sum_(i<r) inc*lambda^i >= log(1/alpha) is 3 (lambda = 0.849, iv = 1.00, C_TAU = 6.13, inc = 2.303).",
+   "organism_output": "Candidate V013d, same rule change: failures needed to reopen k = 3; failure 1: answered 2 (remembered 2), committed True, max|dC| 0.0000, CUSUM 2.303; failure 2: answered 2 (remembered 2), committed True, max|dC| 0.0000, CUSUM 3.971; failure 3: answered 2 (remembered 2), committed False, max|dC| 0.0409, CUSUM 0.000.",
+   "tolerance": "exact (integer k); the leaky prediction uses only class constants and the measured presentation interval iv",
+   "test_file": "test_ContinualAssociationControls.py",
+   "hypothesis_gaps": "Lean's no-leak law assumes a constant increment and no memory loss; the organism's evidence leaks between presentations (Lean liveness condition) and its failure-rate estimate is refreshed when the decayed statistic falls below one failure's worth (V011c), so the increment is not constant (2.30, then 2.08 here).",
+   "notes": "LEAN EXPLAINS THE ORGANISM AFTER THE FACT (provenance corrected by the independent audit; recorded, not re-run here): the CUSUM gate (the V010s/V010z4/V011 line) was derived empirically in the v10 dev loop (v10/DESIGN.md D36-D39) and was not motivated by the Lean; EvidenceGatedRevision.one_mismatch_window explains formally, post hoc, why the SH05 k = 1 gate churns (false-open probability eps per trial > alpha) and validates the CUSUM gate. V010z4 (D50b/c) also fixed two departures of the code from the proven gate (eps re-estimated inside a failure run; an other-action reward reset the statistic), which repaired untuned seed 110's R5 (new rule 0.0 -> 0.958, D51). v10/DESIGN.md D53 ablation (alpha = 1 vs candidate, dev 101-108): G2 0.814 -> 0.879 (+0.064 paired), reopens per stable G2 run 6-20 -> 0, A kept after B 0.777 -> 0.944, seeds with A kept < 0.80: 4/8 -> 0/8. The observed k = 3 matches the LEAKY law, not the no-leak opens_iff_run (k = 2): a hypothesis gap in the Lean statement the organism's design follows."
+  },
+  {
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "mismatch_opens",
+    "gate_window_le_alpha (EvidenceGatedRevision)",
+    "population_gate_le_alpha (EvidenceGatedScaling)"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010s._reopen_decision (cusum_reopens counter)",
+    "learners_v013_dev.V013d",
+    "ablations_v013.V013OneMismatch"
+   ],
+   "check": "Stable rule with 10% spurious failures: does the committed memory survive (false-alarm control, paired arms)?",
+   "verdict": "MATCH",
+   "lean_prediction": "One-mismatch gate reopens at the first spurious failure of the remembered action (probability eps = 0.1 per trial); the evidence gate needs k = 3 consecutive failures: false-open probability per window eps^k = 1e-03 <= alpha = 0.01, i.e. 0.25 expected false reopens in 250 trials.",
+   "organism_output": "Same cue, same presentations, same spurious-failure draws (n_max = 250 trials): alpha = 1 arm made its first evidence-gate reopen at trial 3 (1 spurious failures so far); candidate: first evidence-gate reopen at trial None, 0 evidence-gate reopens in 250 trials (24 spurious failures), plus 2 benign merge-at-commit retirement(s) of a duplicate register (a committed register can also disappear this way without any failure).",
+   "tolerance": "deterministic dominance: both arms are identical until the first spurious failure, and the evidence gate cannot open earlier than the one-mismatch gate; candidate reopens <= 1 in 250 trials (Lean per-window bound: 0.25 expected)",
+   "test_file": "test_ContinualAssociationControls.py",
+   "hypothesis_gaps": "Spurious failures here are iid; the organism's real misroute failures are correlated with the stimulus mix (v10/DESIGN.md P2-2), which is where the minimum run length k >= 2 was added (V011a).",
+   "notes": "This reproduces in miniature the protection that the registered v0.10 evidence-gate ablation measured. NOTE for any 'memory still committed' test: V010z's merge-at-commit can free a committed duplicate register in a stable world, so the committed flag is not a reopen detector; the learner's own cusum_reopens counter is."
+  },
+  {
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "other_port_no_permission",
+    "absent_prediction_no_permission",
+    "ambiguous_port_no_permission",
+    "grant"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v010_dev.V010s._evidence_match_floor"
+   ],
+   "check": "No permission without the revisable port and the memory's own answer being the one that failed",
+   "verdict": "MATCH",
+   "lean_prediction": "grant opens only if the sensed port is cell 0 AND a prediction exists AND p != outcome; any other combination returns emptyControl.",
+   "organism_output": "_reopen_decision on a committed register: failure of a DIFFERENT action (recall error) -> 'protect', failure of the remembered action on a presentation not routed to it (match 0.0 < floor) -> 'protect', CUSUM table unchanged by both: True; a routed failure of the remembered action -> 'protect' with statistic 2.303 > 0 (accumulating, not yet at log(1/alpha) = 4.605).",
+   "tolerance": "exact (string verdicts, dict equality)",
+   "test_file": "test_ContinualAssociationControls.py",
+   "hypothesis_gaps": "The organism has no 'sensed port = cell 0' notion: routing is key-match >= theta_new (0.5) among 16 registers, and absence of a prediction is replaced by the recall-error test.",
+   "notes": "Sub-claim of SH05 that the organism realises almost verbatim (V010k docstring: 'canon SH05: a correct own-prediction opens no write; only a mismatch of the memory's own answer revises')."
+  },
+  {
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "permitted_eight_refines",
+    "permission_consumed",
+    "ready_series_memory",
+    "fullPermission"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010t._surprise_grant",
+    "learners_v010_dev.V010b.SUPERSEDE_BUDGET",
+    "learners_v010_dev.V010v.REWRITE_BUDGET"
+   ],
+   "check": "A revision grant is a bounded series of exactly 8 writes after which the permission is consumed",
+   "verdict": "PARTIAL",
+   "lean_prediction": "writeSeries 8 k (fullPermission y) w = run 8 k (revisionJobs 8 y) w; afterwards permitted = false, remaining = 0 (always exactly 8 write ticks).",
+   "organism_output": "Grant with the register's verification forced to never succeed: 8 EP writes (SUPERSEDE_BUDGET = 8, REWRITE_BUDGET = 8); verification forced to succeed after 3 settles: 3 writes (early exit); the grant is consumed (the loop ends) in both cases.",
+   "tolerance": "exact (integer write counts)",
+   "test_file": "test_ContinualAssociationControls.py",
+   "hypothesis_gaps": "Lean's series always runs all 8 ticks (the ticks are the physical resource); the organism stops as soon as its own settle decodes the new action ('write until verified'), so 8 is a cap, not a count.",
+   "notes": "LEAN->ORGANISM: the constant 8 and the 'bounded permission' form come from SH05 (v10/DESIGN.md D35b cites 'SH05 bounded writes'); the verified early exit is the organism's addition and has no Lean counterpart."
+  },
+  {
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "reboot_memory",
+    "reboot_phases",
+    "reboot_control",
+    "reboot_query",
+    "wire_round_trip",
+    "wire_current_memory"
+   ],
+   "organism_symbols": [
+    "organism_w1.Organism.checkpoint_bytes",
+    "organism_w1.Organism.from_checkpoint",
+    "pickle of V013d (R3 restart protocol)"
+   ],
+   "check": "Checkpoint -> restore keeps the memory and the query, resets phases; control state?",
+   "verdict": "PARTIAL",
+   "lean_prediction": "reboot s has the same memory, queryRisk after reboot = before, all phases = 0 and control = emptyControl.",
+   "organism_output": "Organism checkpoint keys ['C_im', 'C_re', 'T_im', 'T_re', 'body', 'mask', 'phys', 'rng', 't_cap', 't_scope', 'version'] (coupling matrices, triadic organ, mask, rng state, body/physics; NO oscillator phases): C, T, mask bit-identical and sha256 equal = True; respond() on 12 presentations with the same noise before/after restore identical = True; 4 further learning episodes from the restored organism+learner pair reproduce the original's answers, rewards and coupling matrix exactly = True; learner control tables (committed, mem_action, CUSUM keys) preserved by the pickle = True.",
+   "tolerance": "exact (array_equal / sha256 / identical action sequence)",
+   "test_file": "test_ContinualAssociationControls.py",
+   "hypothesis_gaps": "Lean's reboot resets control (emptyControl); the organism's restart protocol deliberately persists learner state (R3: the learner tables are part of the memory; v10/DESIGN.md P2-4). Phases are never stored, so 'phases reset' is vacuous.",
+   "notes": "Memory and query halves match; the control-reset half is a design difference, not a failure."
+  },
+  {
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "lookup_strictly_beats_final_sampled",
+    "concrete_protocol_field_ranges",
+    "protocol_used_bits",
+    "reference_storage_census",
+    "entire_training_census",
+    "actual_saturation_witness",
+    "saturation_has_positive_mass",
+    "committed_travel_bound",
+    "collision_cannot_both_learn",
+    "tape_steps_exact"
+   ],
+   "organism_symbols": [],
+   "check": "SH05 finite census, lookup-table baseline, saturation guard, and sampled-risk floors",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "Fixed-width control record (107 used bits of 128), 36765696 trace steps for 3+8 training words, integer saturation guard at |K| = 65536, sampled-risk floor 1/4 for bounded K, lookup (planted) loss 0.",
+   "organism_output": "None of these objects exists in the organism: float64 complex couplings clipped at entry_cap = 6.0 by project(), no integer saturation guard, no fixed-width control record, no lookup baseline arm.",
+   "tolerance": "n/a",
+   "test_file": "test_ContinualAssociationControls.py",
+   "hypothesis_gaps": "SH05 is the integer-state substrate-hybrid learner.",
+   "notes": "Closest organism-side counterpart of 'collision_cannot_both_learn': two similar stimuli routed to one register cannot both be learned (v0.13 'similar' suite, rho = 0.8); that is a behavioural suite, not a theorem check, and is owned by the organism work list."
+  }
+ ]
+}

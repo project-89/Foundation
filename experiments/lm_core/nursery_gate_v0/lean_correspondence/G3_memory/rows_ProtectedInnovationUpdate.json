@@ -1,0 +1,28 @@
+[
+ {
+  "lean_module": "ProtectedInnovationUpdate",
+  "lean_decls": [
+   "protectedInnovation",
+   "protectedInnovation_orthogonal",
+   "protectedInnovation_newCue_readout_eq_norm_sq",
+   "protectedInnovationUpdate_preserves_readout",
+   "protectedInnovation_ne_zero_of_not_mem_span",
+   "protectedInnovation_protectedCue_eq_zero",
+   "protectedInnovationUpdate_protectedCue_eq"
+  ],
+  "organism_symbols": [
+   "(none: no projected write in the V013d MRO)",
+   "organism_w1.triad_drift / triple_moments (carrier that could host it)",
+   "learners_v08._sleep_v08 (the dense store's unprojected EP replay write)",
+   "learners_w1.RewardSegEP.key_match (key space of rank 16)"
+  ],
+  "check": "static scan for a projected write; innovation energies of the 24 W1 cues in the 16-d key space (saturates at 16) and the 120-d pair-feature space (never saturates); Lean construction realized exactly on the carrier; measured leak of the organism's real dense-store sleep write into the protected span vs the Lean geometry prediction",
+  "verdict": "NOT_IMPLEMENTED",
+  "lean_prediction": "a write along newCue minus its projection on the protected span leaves every protected readout unchanged and reads ||innov||^2 at the new cue; zero innovation once newCue is in the span",
+  "organism_output": "no executable projection/QR/lstsq in the chain (10 modules scanned); key space: 16 non-zero innovations then ~0 (max after 16 = 1.527e-30); pair space min energy fraction 0.701623; carrier realization: protected change 9.55e-16, new readout = gain*0.919003; the organism's actual write: 0.355 of it inside the protected span (geometry predicts 0.237), protected readouts displaced 0.023; projected counterpart displacement 9.5e-17, plasticity retained 0.916 (Lean 0.919)",
+  "tolerance": "1e-12 for exact identities; +-0.15 for the statistical leak prediction (noisy clamped presentations)",
+  "test_file": "test_ProtectedInnovationUpdate.py",
+  "hypothesis_gaps": "Not implemented in V013d, so there is no organism output to match: the claim is about a write rule it does not run. Where retention exists it comes from segregation (registers) + gated engagement + a committed-memory acceptance test, not from projection. The Lean theorem needs an exactly orthonormal protected family and an exact innovation; the organism's protected set would be noisy masked presentations (<=8 per committed memory) of a 16-site, 120-feature code, and its replay write is a stochastic EP contrast. A1 (v08) showed projection in the 16-d key space is self-defeating (saturation, self-match 0.73 -> 0.34 at 24 cues): the Lean caveat 'zero when the cue is already in the protected span' binds exactly there (N1). In the 120-d dense space it would not (N2).",
+  "notes": "LEAN->ORGANISM EDGE (negative result, and one open lever): the Lean zero-innovation caveat ('zero when the cue is already in the protected span') is the exact reason projected register keys cannot work for 17+ cues in 16 dims; v08/DESIGN.md A1 invoked it to interpret the measured failure (self-match 0.73 -> 0.34 at 24 cues), and N1 reproduces the saturation from the cue geometry alone. OPEN LEVER: the dense organ's 120-d pair-feature space has room for all 24 cues at >=70% innovation energy, and the organism's current sleep write puts 36% of its norm inside the protected span (fraction of norm; displacing protected readouts by ~2.3% of their size per 4 replays), so an innovation-projected (or ridge-projected) dense write is available at a plasticity cost of ~8% for 6 protected cues. The hint that v0.10 'arrived' with this write is not borne out by the code: the realized R4 mechanism was familiar-read + merge-at-commit + elimination (v10 D46-D49). 8/8 sub-checks pass; runtime 2.8s."
+ }
+]

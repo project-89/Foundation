@@ -1,0 +1,52 @@
+{
+ "module": "GroundedSymbolContract",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "GroundedSymbolContract",
+   "lean_decls": [
+    "groundedSymbol_revision_preserves_protected",
+    "GroundedRevision.support_exact",
+    "GroundedRevision.restart_local",
+    "GroundedRevision.protected_word_local",
+    "GroundedRevision.effective"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010b.episode (supersede)",
+    "learners_v010_dev.V010t._surprise_grant",
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v011_dev.V011d.engage"
+   ],
+   "check": "C4 analogue: revising ONE memory changes its own view and behaviour and leaves every protected memory's view and behaviour unchanged",
+   "verdict": "PARTIAL",
+   "lean_prediction": "A nonempty proper support (exactly the classes whose view changes) changes inside; every q outside the support keeps its view, restart view, carrier trace and behaviour; some q inside the support really changes behaviour.",
+   "organism_output": "Three committed memories (cues [0, 1, 2], registers {0: 0, 1: 2, 2: 3}); rule of cue 0 changed (2 -> 3); 5 revision episodes (superseded: True, revised stimulus now served by register 0). Registers whose coupling rows changed (the support): [0]; protected registers [2, 3] bit-identical: True; register-only answers before {0: 2, 1: 2, 2: 1} -> after {0: 3, 1: 2, 2: 1} (rules {0: 2, 1: 2, 2: 1}, new rule 3 for 0): protected answers unchanged and correct: True; revised answer changed to the new action: True.",
+   "tolerance": "exact for the views (array_equal); answers are majorities of 8 settles (reported, deterministic given the seeds)",
+   "test_file": "test_GroundedSymbolContract.py",
+   "hypothesis_gaps": "Instantiation is mine, not the contract's: the contract is generic (setoids, partial returns, order witnesses, surface languages) and no Lean premise of C4 (support_exact as an iff on views, restart_local, protected_word_local over a language of words) is established for the organism; only the conclusion's shape (protected views preserved, inside behaviour changed) is observed.",
+   "notes": "The nursery revision (R5) is a behavioural suite that passed 8/8 dev seeds and 5/5 registered seeds in v0.10; the only new information here is the exactness of the protected views."
+  },
+  {
+   "lean_module": "GroundedSymbolContract",
+   "lean_decls": [
+    "groundedSymbol_abstraction_descends",
+    "groundedSymbol_return_class_invariant",
+    "groundedSymbol_ordered_composition_distinct",
+    "groundedSymbol_surface_replacement_transparent",
+    "GroundedAbstraction",
+    "GroundedReturn",
+    "GroundedComposition",
+    "GroundedSurface"
+   ],
+   "organism_symbols": [],
+   "check": "C1 (fiber-exact quotient), C2 (partial return on the reachable domain), C3 (ordered composition), C5 (surface replacement)",
+   "verdict": "NOT_TESTABLE",
+   "lean_prediction": "Conditional on supplied structures with their witnesses (abstraction and discrimination witnesses, exact reachable domain with return correctness, effect-level order witness, retraction + surface invariance).",
+   "organism_output": "The file proves only conditional consequences and states that nothing here asserts a current carrier realises the premises. The nursery organism supplies none of these structures: it has no public history/world model with a return function rho, no symbol composition operator, and no removable surface language.",
+   "tolerance": "n/a",
+   "test_file": "test_GroundedSymbolContract.py",
+   "hypothesis_gaps": "Premises (not the nursery's): GroundedAbstraction.fiber_exact, GroundedReturn.domain_exact / return_correct / class_return, GroundedComposition.prefix_bind / compose_fiber, GroundedSurface.surface_invariant.",
+   "notes": "The closest nursery objects are the prototype/identity tables (a symbol-like quotient of presentations at theta_join) and the R6 hop (two-step composition); whether they are GroundedAbstraction / GroundedComposition instances is a contract-level question for experiments/lm_core/grounded_symbol, not something this correspondence suite can establish numerically."
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "module": "EvidenceGatedScaling",
+ "rows": [
+  {
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "union_le_card_mul",
+    "population_threshold",
+    "example_trillion_memories"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011a._tau",
+    "learners_v011_dev.V011a._floor_eps",
+    "learners_v011_dev.V011c._run_eps",
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v010_dev.V010s.ALPHA"
+   ],
+   "check": "population_threshold on 20000 random (eps, alpha, M) triples (pure arithmetic of the Lean inequality M eps^k <= alpha for k = ceil(log(M/alpha)/log(1/eps))), and example_trillion_memories on the organism: set ALPHA = alpha/(N T) = 1e-20 (N T = 1e18, alpha = 1/100), pin eps_hat = 1/100, and count the consecutive remembered-action failures that reopen a memory.",
+   "verdict": "MATCH",
+   "lean_prediction": "k = ceil(log(10^18 / (1/100))/log(100)) = 10 consecutive failures; M eps^k <= alpha",
+   "organism_output": "inequality violated in 0/20000 random triples (worst M eps^k/alpha = 0.999996); Lean k = 10; organism reopens after 10 failures (ideal V010z4 gate; float64 repeated addition reaches log(1e20) exactly at the 10th) and after 11 failures with the V011 leaky gate at mean-interval spacing (closed form 11, C_tau(1e-20) = 65.94)",
+   "tolerance": "arithmetic: M eps^k <= alpha (1 + 1e-9); organism: exact integers",
+   "test_file": "test_EvidenceGatedScaling.py",
+   "hypothesis_gaps": "union_le_card_mul needs no model (any dependence). The k formula is the per-window ideal-gate k; the leaky gate needs more (here 11 vs 10).",
+   "notes": "The organism's ALPHA is a class constant (0.01) and is NOT scaled with the number of memories times windows: this check shows the lever works (ALPHA <- alpha/(N T) gives k = 10 at 10^18 windows) but nothing in the organism sets it. The hard-coded floor max(eps, 1e-6) in the increment caps inc at log(1e6) = 13.8, so for alpha < 1e-12 the K_MIN floor value alpha^(1/2) is no longer what limits inc (still safe: more evidence is needed)."
+  },
+  {
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "population_gate_le_alpha",
+    "union_le_card_mul",
+    "population_threshold"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011a._tau",
+    "learners_v011_dev.V011a._floor_eps",
+    "learners_v011_dev.V011c._run_eps",
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v010_dev.V010s.ALPHA",
+    "learners_v011_dev.c_tau"
+   ],
+   "check": "Population Monte Carlo through the organism's gate (Light driver): 16 committed stable memories, 1600 episodes per run (one routed presentation per episode, memory chosen uniformly: ~100 windows per memory, m = 1600), each presentation fails independently with probability eps; 200 runs per configuration. Compare the probability that ANY memory falsely reopens with the family-wise budget alpha_fam = 0.05, with the organism's per-memory ALPHA = 0.01 and with the Lean prescription ALPHA = alpha_fam/m.",
+   "verdict": "PARTIAL",
+   "lean_prediction": "P(any false reopen over m windows) <= m * eps^k <= alpha_fam once k >= log(m/alpha_fam)/log(1/eps): evidence grows like log(N T)",
+   "organism_output": "200 runs x 16 memories x 1600 windows per configuration. Organism default ALPHA = 0.01, eps = 0.2: P(any false reopen) = 1.000 (CI99.9 0.949-1.000), 4.4 false reopens per run: the family budget 0.05 is violated. Lean-scaled ALPHA = alpha_fam/m = 3.13e-05: P(any) = eps=0.1: 0.015 (CI99.9 0.003-0.077; Lean union bound 0.016); eps=0.2: 0.025 (CI99.9 0.006-0.092; Lean union bound 0.020); eps=0.3: 0.015 (CI99.9 0.003-0.077; Lean union bound 0.031); eps=0.5: 0.245 (CI99.9 0.160-0.356; Lean union bound 0.049). Within budget for eps <= 0.3; exceeded at eps = 0.5. Cost of the scaled ALPHA in revision latency (failures to reopen at regular spacing, eps_hat = 0.1 / 0.2 / 0.3): 6 / 9 / 13 versus 3 / 4 / 6 at ALPHA = 0.01.",
+   "tolerance": "99.9% Wilson interval; 'exceeds' means the lower bound of the interval is above alpha_fam",
+   "test_file": "test_EvidenceGatedScaling.py",
+   "hypothesis_gaps": "Per-window bounds use eps^k with the TRUE eps; the organism's eps_hat is a Laplace estimate that under-estimates eps in a memory's early life (commitment prior 1/8), so the family-wise bound is exceeded for large eps even with the scaled ALPHA: see the eps = 0.5 entry. Also: failures are modelled iid; real misroutes are bursty.",
+   "notes": "With the default ALPHA the family-wise false-reopen probability over 1600 windows is ~1 (about 4 false reopens per run at eps = 0.2): the per-memory alpha = 0.01 convention does not survive a population. The Lean prescription (ALPHA <- alpha_fam/m) restores the budget for eps <= 0.3 but the organism has no mechanism that sets it, and the early-life estimation error remains. Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  },
+  {
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "overlap_tail",
+    "capacity_dimension",
+    "example_trillion_capacity"
+   ],
+   "organism_symbols": [
+    "learners_w1.RewardSegEP.key_match",
+    "learners_w1.RewardSegEP.crm_key",
+    "learners_2s.TwoSystemEP.address",
+    "learners_v010_dev.P95_OTHER",
+    "learners_v010_dev.theta_join"
+   ],
+   "check": "Addressing overlaps of UNRELATED random-phase cues with register keys, measured with the organism's own key_match (40k samples each for synthetic keys written by crm_key, 30k for the learned keys of a trained organism): empirical tails of the real part and of the modulus against the Lean Hoeffding bound exp(-d t^2/2) (d = observed sites, margin rescaled: exponent 8 t^2) and the union-of-components modulus bound; capacity_dimension for the organism's 16 sites; example_trillion_capacity arithmetic.",
+   "verdict": "PARTIAL",
+   "lean_prediction": "P(sum of d independent mean-zero terms in [-1,1] >= d t) <= exp(-d t^2/2); keys of d >= 2 log(P/alpha)/t^2 sites keep P confusable pairs below margin t",
+   "organism_output": "Real-part tail of the organism's key_match overlap for unrelated random-phase cues stays below the Lean bound exp(-8 t^2) at every t in [0.3, 0.4, 0.5, 0.6, 0.7] for the three key sets (synthetic, synthetic with 5 masked sites, learned keys): slack 11x at t = 0.3 and 87x at t = 0.5 (measured 1.55e-03 vs bound 0.135). The MODULUS tail the organism actually uses follows the Rayleigh law exp(-16 t^2) (t = 0.5: 1.58e-02 vs 1.83e-02), the union-of-components Lean-style bound 4exp(-4t^2) is vacuous (= 1) for t <= 0.5, and the organism's own constant P95_OTHER = 0.4327 matches the measured 95th percentile 0.4300. capacity_dimension: 16 registers at alpha = 0.05 need d = 67.8 sites at margin 0.5 (34.6 at 0.7) but the organism has 16; example_trillion_capacity 478.9 <= 500 holds. The organism's real address() routes 0.213 of unrelated random cues to an existing register at theta_new = 0.5 (Rayleigh prediction 0.256).",
+   "tolerance": "tail check: Wilson 99.9% lower bound of the empirical tail <= the Lean bound at every t",
+   "test_file": "test_EvidenceGatedScaling.py",
+   "hypothesis_gaps": "The Lean bound is for the REAL part with independent uniform phases. The organism uses the modulus (union factor 4 and t^2/4 are not formalized; the resulting bound is >= 0.95 for t <= 0.6, i.e. vacuous at the operating threshold 0.5) and has d = 16 sites: Hoeffding at d = 16, t = 0.5 gives exp(-2) = 0.135 for ONE pair (measured real-part tail ~ 1e-3), and the sufficient dimension for 16 registers is 4x the organism's 16 sites. The measured modulus tail follows the Rayleigh law exp(-16 t^2) that the organism's theta_join / P95_OTHER constants are derived from, not the Lean bound.",
+   "notes": "Valid but not usable for the organism: the Lean capacity statements cannot certify 16-register addressing at d = 16. The organism's real false-capture rate for a novel cue is ~0.2; misroutes are handled downstream (own-stimulus evidence floor theta_join, the reset-CUSUM, the V012e identity test), not prevented by key separation. A sharper Lean statement would be the Rayleigh (CLT) tail of the modulus, the L1 law the organism already uses (theta_join)."
+  },
+  {
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "leaky_run",
+    "leaky_opens_implies_plain",
+    "leakyStep"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011a._tau",
+    "learners_v011_dev.V011a._floor_eps",
+    "learners_v011_dev.V011c._run_eps",
+    "learners_v011_dev.c_tau"
+   ],
+   "check": "Constant-leak trajectory of the organism's gate (intervals equal to the memory's mean interval, so lam = exp(-1/C_tau) is constant, eps_hat pinned so inc is constant): S_r = inc * sum_{i<r} lam^i, checked for 300 consecutive failures; the same on the real episode chain for a mature memory; and leaky_opens_implies_plain: every leaky opening happens at r with inc*r >= h.",
+   "verdict": "MATCH",
+   "lean_prediction": "S_r = inc * sum_{i<r} lam^i  (leaky_run);  leaky opening after r failures => h <= inc*r (leaky_opens_implies_plain)",
+   "organism_output": "S_r tracks inc * sum_(i<r) lam^i for 300 consecutive failures at eps_hat = 0.55 / 0.6 / 0.8 (max error 2.7e-15; S_300 equals the fixed point inc/(1-lam)); on the real episode chain with a mature memory (inc = log 10) S_1 = 2.3026, S_2 = 4.2586 match the closed form (error 0e+00) and the gate opens on failure 3 (the ideal gate opens on failure 2); leaky_opens_implies_plain: for eps_hat = 0.05 / 0.2 / 0.3 / 0.45 the leaky gate opens after r = 3, 4, 6, 13 failures, each with inc*r >= h.",
+   "tolerance": "|S_r - closed form| < 1e-9 over 300 steps; chain < 1e-12",
+   "test_file": "test_EvidenceGatedScaling.py",
+   "hypothesis_gaps": "Lean's lam is constant. The organism's lam is exp(-dt/(C_tau iv)) with the EMA interval: constant only for exactly regular presentation (the cases tested). inc is pinned (the organism re-freezes eps at the second failure of a run; irrelevant at the floor).",
+   "notes": "The statement 'a leak only slows the gate' is visible in the data: opening takes 3 failures for the leaky organism, 2 for the ideal gate at the same inc. Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  },
+  {
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "leaky_never_opens",
+    "leaky_eventually_opens",
+    "geom_sum_alt"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.c_tau",
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011a._tau"
+   ],
+   "check": "Liveness / deadness of the leaky gate at constant spacing: for each eps_hat compare 'h < inc/(1-lam)' (Lean: a long enough failure run opens it) and 'inc/(1-lam) < h' (Lean: it never opens) with the organism's behaviour over up to 3000 failures, the exact opening step against the closed form r* = ceil(log(1 - h(1-lam)/inc)/log lam), and the effect of a stronger leak than the design rule allows.",
+   "verdict": "MATCH",
+   "lean_prediction": "h < inc/(1-lam) => exists r with S_r >= h (first at r*); inc/(1-lam) < h => S_r < h for all r",
+   "organism_output": "Constant spacing, pinned eps_hat: for eps_hat = 0.05 / 0.2 / 0.3 / 0.4 / 0.45 / 0.49 the organism reopens after r = 3, 4, 6, 9, 13, 22 failures = the closed-form r*; for eps_hat = 0.51 / 0.6 / 0.8 / 0.95 (inc/(1-lam) < h) it never opens in 3000 failures (S stays below h); at eps_hat = 0.5 the fixed point equals h to 1.8e-15 and the organism does not open in 6000 failures. A leak only 10% stronger than the design rule (0.9 C_tau) freezes the eps_hat = 0.49 memory forever, and the naive tau = iv freezes even a mature memory: design C_tau, eps_hat=0.49: opened after 22 failures; 0.9*C_tau, eps_hat=0.49: NEVER opened (max S 4.303 < h); tau = 1.0*iv, mature eps_hat<=0.1: NEVER opened (max S 3.643 < h).",
+   "tolerance": "exact integer r*; never-open: S stays below h for the whole horizon",
+   "test_file": "test_EvidenceGatedScaling.py",
+   "hypothesis_gaps": "Lean's strict inequalities leave the boundary inc/(1-lam) = h (eps_hat = 1/2) uncovered; in float64 the organism ends at S = h - 7.1e-15 and does not open. The design rule 1 - lam < inc/h is the hardware form tau >~ dt*h/inc (first order: C_tau >= h/log 2 = 6.64); the organism uses the exact C_tau = 6.130 < 6.64, which is the exact liveness boundary for inc = log 2 (what the Lean file proves is tau > D*C_tau).",
+   "notes": "LEAN->ORGANISM: C_tau (V011a) is the largest leak that keeps the weakest-increment memory live; the check shows that a leak only 10% stronger freezes the weakest-evidence memory (eps_hat = 0.49) forever and that the naive tau = iv freezes even a mature one, i.e. the derived constant is tight, not conservative. HOLE found: eps_hat >= 1/2 memories are frozen under regular spacing and nearly so under irregular spacing (see the tau_design_rule row of test_OrganismEvidenceGate). Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  }
+ ],
+ "details": [
+  "",
+  "default ALPHA=0.01, eps=0.2: P(any false reopen in 1600 windows) = 1.000 CI99.9=(0.949,1.000), 4.4 false reopens per run -> budget violated (family-wise alpha = 0.05) | ALPHA = alpha_fam/m = 3.13e-05, eps=0.1: P(any) = 0.015 CI99.9=(0.003,0.077); Lean union bound m*eps^k = 0.0160 (k_ideal=5); <= family alpha | ALPHA = alpha_fam/m = 3.13e-05, eps=0.2: P(any) = 0.025 CI99.9=(0.006,0.092); Lean union bound m*eps^k = 0.0205 (k_ideal=7); <= family alpha | ALPHA = alpha_fam/m = 3.13e-05, eps=0.3: P(any) = 0.015 CI99.9=(0.003,0.077); Lean union bound m*eps^k = 0.0315 (k_ideal=9); <= family alpha | ALPHA = alpha_fam/m = 3.13e-05, eps=0.5: P(any) = 0.245 CI99.9=(0.160,0.356); Lean union bound m*eps^k = 0.0488 (k_ideal=15); EXCEEDS family alpha 0.05",
+  "[synthetic keys, cue fully observed] t=0.3: Re 4.43e-02 <= exp(-8t^2)=0.487; |.| 2.42e-01 <= 4exp(-4t^2)=1.000 (Rayleigh exp(-16t^2)=2.37e-01); t=0.4: Re 1.06e-02 <= exp(-8t^2)=0.278; |.| 7.75e-02 <= 4exp(-4t^2)=1.000 (Rayleigh exp(-16t^2)=7.73e-02); t=0.5: Re 1.55e-03 <= exp(-8t^2)=0.135; |.| 1.58e-02 <= 4exp(-4t^2)=1.000 (Rayleigh exp(-16t^2)=1.83e-02); t=0.6: Re 1.25e-04 <= exp(-8t^2)=0.056; |.| 2.25e-03 <= 4exp(-4t^2)=0.948 (Rayleigh exp(-16t^2)=3.15e-03); t=0.7: Re 0.00e+00 <= exp(-8t^2)=0.020; |.| 1.75e-04 <= 4exp(-4t^2)=0.563 (Rayleigh exp(-16t^2)=3.94e-04) || [synthetic keys, 5 of 16 sites masked] t=0.3: Re 4.42e-02 <= exp(-8t^2)=0.487; |.| 2.40e-01 <= 4exp(-4t^2)=1.000 (Rayleigh exp(-16t^2)=2.37e-01); t=0.4: Re 1.08e-02 <= exp(-8t^2)=0.278; |.| 7.57e-02 <= 4exp(-4t^2)=1.000 (Rayleigh exp(-16t^2)=7.73e-02); t=0.5: Re 1.58e-03 <= exp(-8t^2)=0.135; |.| 1.58e-02 <= 4exp(-4t^2)=1.000 (Rayleigh exp(-16t^2)=1.83e-02); t=0.6: Re 7.50e-05 <= exp(-8t^2)=0.056; |.| 1.37e-03 <= 4exp(-4t^2)=0.948 (Rayleigh exp(-16t^2)=3.15e-03); t=0.7: Re 2.50e-05 <= exp(-8t^2)=0.020; |.| 1.00e-04 <= 4exp(-4t^2)=0.563 (Rayleigh exp(-16t^2)=3.94e-04) || [learned keys (12 carved registers of a trained organism), 5 masked] t=0.3: Re 4.61e-02 <= exp(-8t^2)=0.487; |.| 2.47e-01 <= 4exp(-4t^2)=1.000 (Rayleigh exp(-16t^2)=2.37e-01); t=0.4: Re 1.07e-02 <= exp(-8t^2)=0.278; |.| 7.42e-02 <= 4exp(-4t^2)=1.000 (Rayleigh exp(-16t^2)=7.73e-02); t=0.5: Re 1.43e-03 <= exp(-8t^2)=0.135; |.| 1.41e-02 <= 4exp(-4t^2)=1.000 (Rayleigh exp(-16t^2)=1.83e-02); t=0.6: Re 6.67e-05 <= exp(-8t^2)=0.056; |.| 1.47e-03 <= 4exp(-4t^2)=0.948 (Rayleigh exp(-16t^2)=3.15e-03); t=0.7: Re 0.00e+00 <= exp(-8t^2)=0.020; |.| 1.00e-04 <= 4exp(-4t^2)=0.563 (Rayleigh exp(-16t^2)=3.94e-04) || N=16 registers (P=240 ordered pairs), alpha=0.05, margin t=0.5: d_needed = 67.8 sites (organism has 16); N=16 registers (P=240 ordered pairs), alpha=0.05, margin t=0.7: d_needed = 34.6 sites (organism has 16); N=24 registers (P=552 ordered pairs), alpha=0.05, margin t=0.5: d_needed = 74.5 sites (organism has 16); N=1e+12 registers (P=1e+24 ordered pairs), alpha=0.01, margin t=0.5: d_needed = 478.9 sites (organism has 16)",
+  "eps_hat=0.55: inc=0.5978, 300 steps never opened (True), max |S_r - inc*sum_(i<r) lam^i| = 2.7e-15, S_300 = 3.971943 vs inc/(1-lam) = 3.971943 | eps_hat=0.6: inc=0.5108, 300 steps never opened (True), max |S_r - inc*sum_(i<r) lam^i| = 2.7e-15, S_300 = 3.393852 vs inc/(1-lam) = 3.393852 | eps_hat=0.8: inc=0.2231, 300 steps never opened (True), max |S_r - inc*sum_(i<r) lam^i| = 1.1e-15, S_300 = 1.482534 vs inc/(1-lam) = 1.482534 | eps_hat=0.05: leaky opens after r=3 failures, inc*r=6.908 >= h=4.605; ideal k=2 | eps_hat=0.2: leaky opens after r=4 failures, inc*r=6.438 >= h=4.605; ideal k=3 | eps_hat=0.3: leaky opens after r=6 failures, inc*r=7.224 >= h=4.605; ideal k=4 | eps_hat=0.45: leaky opens after r=13 failures, inc*r=10.381 >= h=4.605; ideal k=6",
+  "eps_hat=0.05: h=4.605 < inc/(1-lam)=15.298; predicted r*=3, organism r=3 | eps_hat=0.2: h=4.605 < inc/(1-lam)=10.693; predicted r*=4, organism r=4 | eps_hat=0.3: h=4.605 < inc/(1-lam)=7.999; predicted r*=6, organism r=6 | eps_hat=0.4: h=4.605 < inc/(1-lam)=6.088; predicted r*=9, organism r=9 | eps_hat=0.45: h=4.605 < inc/(1-lam)=5.305; predicted r*=13, organism r=13 | eps_hat=0.49: h=4.605 < inc/(1-lam)=4.739; predicted r*=22, organism r=22 || eps_hat=0.51: inc/(1-lam)=4.474 < h; never opened in 3000 failures (max S = 4.4736) | eps_hat=0.6: inc/(1-lam)=3.394 < h; never opened in 3000 failures (max S = 3.3939) | eps_hat=0.8: inc/(1-lam)=1.483 < h; never opened in 3000 failures (max S = 1.4825) | eps_hat=0.95: inc/(1-lam)=0.341 < h; never opened in 3000 failures (max S = 0.3408) || boundary eps_hat=0.5 (inc = log 2): inc/(1-lam) = h to 1.8e-15; organism opened within 6000 failures: False; max S = 4.605170185988 vs h = 4.605170185988"
+ ],
+ "seconds": 74.1
+}

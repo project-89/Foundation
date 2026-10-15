@@ -1,0 +1,25 @@
+[
+ {
+  "lean_module": "NonorthogonalAddressedLearning",
+  "lean_decls": [
+   "addressedTargetError_after_other_delta",
+   "addressedDeltaUpdate_order_defect",
+   "addressedDeltaUpdate_order_defect_eq_zero_of_orthogonal",
+   "addressedTargetError_after_other_delta_of_first_error_zero",
+   "addressedTargetError_after_other_delta_zero_rate"
+  ],
+  "organism_symbols": [
+   "organism_w1.triple_moments / triad_drift (carrier)",
+   "learners_2s.TwoSystemEP.write + learners_v011_dev.V011d.engage (segregated registers)",
+   "learners_v08._sleep_v08 (dense-store EP replay write, prune, clip)"
+  ],
+  "check": "Lean's delta writes through the organism's carrier reproduce the transported-residual and commutator formulas exactly; overlapping cues in segregated registers commute bit-exactly under gated engagement; the dense store's real sleep write has an order defect that is not governed by cue overlap",
+  "verdict": "PARTIAL",
+  "lean_prediction": "residual at d after a write at c: err_d - eta_c err_c <c,d>; order defect = eta_c eta_d <c,d>(err_d c - err_c d) (0 iff orthogonal / zero gain / zero error)",
+  "organism_output": "carrier: residual law 2.483e-16, commutator formula 1.434e-17, orthogonal/zero-rate/zero-error 7.758e-18/0.0/8.886e-17; segregated registers with overlap 0.85: order defect 0.0 (quench-only: 0.033953); dense sleep write: orthogonal-pair relative order defect 0.214 (prune-off fourier0-1: 0.481), Spearman(overlap, defect)=-0.31 over 8 pairs",
+  "tolerance": "1e-11 for carrier algebra; exact 0.0 for gated registers; the dense-store defect is descriptive (stochastic EP settles)",
+  "test_file": "test_NonorthogonalAddressedLearning.py",
+  "hypothesis_gaps": "The Lean commutator is for error-driven delta writes on one linear bank. The organism has no such write on a shared bank: (i) segregated registers make the effective cue overlap zero (D4), so overlap never produces an order defect there; (ii) the dense store's write is a stochastic EP contrast followed by a state-dependent soft-threshold prune and a clip, so order matters even for orthogonal cues and the size of the defect is not set by <c,d>. The formula is exact only on the carrier algebra (D1-D3).",
+  "notes": "Useful reading: Lean says WHY interleaved replay matters (write order changes the final state exactly when cues overlap and errors are non-zero); the organism sidesteps it in the fast store by segregation, and in the dense store order sensitivity exists but is dominated by prune/clip/stochastic-settle effects (~21% of the write for orthogonal cues). 6/6 sub-checks pass; runtime 58.4s."
+ }
+]

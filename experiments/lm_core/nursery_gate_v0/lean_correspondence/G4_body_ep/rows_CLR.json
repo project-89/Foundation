@@ -1,0 +1,80 @@
+[
+ {
+  "lean_module": "CLR",
+  "lean_decls": [
+   "clrDrift_eq_neg_grad_vonMisesPotential (via Bessel.hasDerivAt_log_I0)",
+   "Bessel.R0"
+  ],
+  "organism_symbols": [
+   "v09/scipy_free_bessel.iv_ratio",
+   "learners_v091.THETA_STAR",
+   "learners_v010_dev.theta_join"
+  ],
+  "check": "R0(K) = I1(K)/I0(K) = d/dK log I0(K) (the identity the CLR gradient structure rests on), and the organism's derived thresholds use that R0",
+  "verdict": "MATCH",
+  "lean_prediction": "iv_ratio(1, K) == R0(K) from the integral definitions; its integral is log I0",
+  "organism_output": "max over K in [0, 30] |iv_ratio(1,K) - R0_quadrature(K)| = 4.4e-16; max|FD d/dK log I0 - iv_ratio(1,K)| = 1.1e-11; learners_v091.THETA_STAR (= 1/2 (sqrt(pi/4d) + f R0(4)^2)) vs the quadrature R0: 0.0e+00",
+  "tolerance": "1e-12 for the ratio (continued fraction), 1e-8 for the finite-difference derivative",
+  "test_file": "test_CLR.py",
+  "hypothesis_gaps": "Pure special-function identity: the organism uses R0 only through its familiarity/prototype laws (THETA_STAR, theta_join, the L1 separation law), NOT in a coupling flow. Lean's R0 is the real-valued function; the organism's is a pure-numpy continued fraction (the pinned runtime has no scipy).",
+  "notes": "A place where the Lean-side Bessel canon is load-bearing for the organism: the derived sleep-clustering threshold theta* = (sqrt(pi/4d) + f R0(kappa_world)^2)/2 (DERIVATION_MAP D2; learners_v091.THETA_STAR, used by cluster_buckets) replaced a hand-set cluster threshold and is checked here against the Lean integral definition of R0."
+ },
+ {
+  "lean_module": "CLR",
+  "lean_decls": [
+   "clrDrift_eq_neg_grad_vonMisesPotential",
+   "vonMisesPotential",
+   "clrDrift"
+  ],
+  "organism_symbols": [
+   "v09/scipy_free_bessel.iv_ratio"
+  ],
+  "check": "The bulk CLR drift is minus the gradient of the von Mises potential",
+  "verdict": "MATCH",
+  "lean_prediction": "d/dK V(K) = -clrDrift(eta, r, c, K) for any c = cos(dphi), r, eta",
+  "organism_output": "5 parameter sets (including the 2/pi BKT point and a negative alignment): max|dV/dK + clrDrift(organism R0)| = 9.4e-11",
+  "tolerance": "1e-8 (central difference of the Lean potential, step 1e-6)",
+  "test_file": "test_CLR.py",
+  "hypothesis_gaps": "Scalar identity. Lean scope (verbatim): the bulk channel is a gradient flow; K_BKT = 2/pi is IMPORTED, the 'repulsion from 2/pi' is a one-slice numeric cert, not flow-wide.",
+  "notes": ""
+ },
+ {
+  "lean_module": "CLR",
+  "lean_decls": [
+   "clrDrift_eq_neg_grad_vonMisesPotential",
+   "clr_eq_clrDrift"
+  ],
+  "organism_symbols": [
+   "v04/learners.py GatedEP.clr_step",
+   "v04/learners.py r0 (power series)"
+  ],
+  "check": "The legacy v0.4 recruitment arm applies the bulk CLR to bond magnitudes: |C| <- |C| + eta_c (c R0(|C|) - 2|C|/r), c = E[cos(theta_j - theta_i + arg C_ij)]",
+  "verdict": "MATCH",
+  "lean_prediction": "C_new = C + symmetrised clrDrift(eta, r, c = align, |C|) * unit(C) on the write mask",
+  "organism_output": "v0.4 GatedEP.clr_step on a random Hermitian 40-unit body (8 hidden, 40 x 30 phase samples): max|C_new - Lean-predicted| = 0.0e+00 (max change 1.57e-02); its r0 power series vs the Lean integral R0 on [0, 6]: max error 6.7e-16",
+  "tolerance": "1e-10",
+  "test_file": "test_CLR.py",
+  "hypothesis_gaps": "LEGACY ARM, NOT THE CANDIDATE: v04 (phase-only body, optional 'clr' flag, off in every later version). It is the only place in the lineage where the CLR is applied.",
+  "notes": "Shows the Lean formula can be implemented faithfully in the organism lineage (K_dot = eta[c R0(K) - 2K/r]); it was an optional recruitment channel, superseded by EP contrast."
+ },
+ {
+  "lean_module": "CLR",
+  "lean_decls": [
+   "clrDrift_eq_neg_grad_vonMisesPotential",
+   "clr_is_gradient"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write",
+   "learners_w1.RewardSegEP.depress",
+   "learners_v010_dev.V010j.write"
+  ],
+  "check": "If the organism uses the CLR for its coupling update, its drift should be eta [R0(K) cos(dphi) - 2 lambda K]",
+  "verdict": "NOT_IMPLEMENTED",
+  "lean_prediction": "dK/dt = eta [c R0(K) - 2K/r] with a -2K/r restoring term and an R0(K) Hebbian-saturation",
+  "organism_output": "the candidate (V013d) updates C by dC = eta (M(+nu) - M(-nu))/(2 nu) (pair-moment contrast) at reward-gated writes, then project() (cap |C| <= 6), plus multiplicative depression (1 - rho) on failure and an L1 soft-threshold on T (kappa_T); no -2K/r decay and no R0(K) factor. v05 EPAmp had an optional decay=0.",
+  "tolerance": "n/a",
+  "test_file": "test_CLR.py",
+  "hypothesis_gaps": "DERIVATION_MAP lists kappa_T as 'CLR-type renormalisation, needs theory (T)': the CLR fixed point R0(K*) = 2K*/r is the proposed derivation route for the shrinkage; not implemented.",
+  "notes": "EP's contrast IS a gradient of a (free-ensemble loss) potential, so the candidate's learning has its own gradient structure (FiniteTempEP), but it is a different potential from the von Mises one."
+ }
+]

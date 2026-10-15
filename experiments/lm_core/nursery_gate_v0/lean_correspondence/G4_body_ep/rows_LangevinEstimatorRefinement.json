@@ -1,0 +1,86 @@
+[
+ {
+  "lean_module": "LangevinEstimatorRefinement",
+  "lean_decls": [
+   "StagedEstimatorReceipt.observed_error_le_total",
+   "EstimatorErrorBudget.total",
+   "checkEstimatorTolerance",
+   "acceptedEstimator_error_le",
+   "checkEstimatorTolerance_rejects_of_excess",
+   "checkEstimatorTolerance_accepts_of_within"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write",
+   "organism_w1.langevin",
+   "v05.organism.pair_moments"
+  ],
+  "check": "The device observation of the EP derivative is within the sum of six independently supplied allowances of the exact target, and a fail-closed gate accepts iff the total fits the tolerance",
+  "verdict": "NOT_TESTABLE",
+  "lean_prediction": "|observed - target| <= burnIn + sampling + discretization + nudge + settle + device; gate accepts iff total <= tolerance",
+  "organism_output": "measured chain for P0-H32 (Re part, organism sign): exact grad +0.10103 -> [nudge nu=1] +0.10017 -> [burn-in/long run, dt=0.005] +0.09890 -> [discretisation, dt=0.01] +0.09973 -> [finite settle, default 600-step burn-in] +0.08680 -> [sampling, one real B=4 write] +0.09660 -> [device: float64] same; budgets 0.0009, 0.0013, 0.0008, 0.0129, 0.0098, 0.0000; total 0.0257 >= |observed - target| = 0.0044: True; gate at tol 5% of the gradient: rejected, at 200%: accepted",
+  "tolerance": "1e-12 on the triangle inequality (it is an exact consequence of the stage definitions); gate semantics exact",
+  "test_file": "test_LangevinEstimatorRefinement.py",
+  "hypothesis_gaps": "The receipt theorem is bookkeeping: any chain of stages satisfies it; the content is the sizes measured below. Stage ordering of the Lean list is a modelling choice; the budget names are assigned here as stated.",
+  "notes": "Fail-closed behaviour has an organism counterpart in the sleep legality gate (cold commit with exact restore), not in the EP write itself, which has no tolerance gate. VERDICT NOTE (independent audit): NOT_TESTABLE, not MATCH -- the receipt inequality is the triangle inequality over stages defined as consecutive differences and the gate compares the same sum with a tolerance, so neither can fail for any organism output; the measured budgets are informative only."
+ },
+ {
+  "lean_module": "LangevinEstimatorRefinement",
+  "lean_decls": [
+   "EstimatorErrorBudget (six allowances)",
+   "finiteGibbsEstimator_refines_finiteTempEP"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write",
+   "organism_w1.langevin (dt, ep_burn_in=600, ep_samples=64, ep_stride=4)",
+   "learners_w1.RewardSegEP.reps=4"
+  ],
+  "check": "Each allowance is nonnegative and independently auditable; the organism's actual EP estimator has a quantifiable value for each",
+  "verdict": "PARTIAL",
+  "lean_prediction": "all six budgets small relative to the gradient so that the receipt would pass a useful tolerance",
+  "organism_output": "relative to |exact gradient| (P0-H32 Re): nudge error 0.86% (nu=1); long-run residual burn-in/sampling 1.26% (population s.e. 0.92%); discretisation dt 0.01 vs 0.005 0.82% (resolved only to the s.e.); FINITE SETTLE at the default 600-step burn-in 13.2% (dominant systematic); SAMPLING at the real budget B=4: per-write sd 17% (Re) / 14% (Im) of the gradient (48 writes; mean of the 48 writes +0.08724); device error 0 (float64); times: quad 15s, population 118s, single writes 7s",
+  "tolerance": "budgets are measured differences with their standard errors; the verdict is PARTIAL because the default-budget systematic settle error and the B=4 sampling error exceed a few percent",
+  "test_file": "test_LangevinEstimatorRefinement.py",
+  "hypothesis_gaps": "Hypothesis gaps: Lean allows each allowance to be supplied by a typed receipt; the organism has none: no settle certificate (the 600-step burn-in is hand-set; DERIVATION_MAP 'settle lengths' status P), no burn-in diagnostic, no discretisation check (dt hand-set; stability only). The EP write is a stochastic-gradient step whose bias is dominated by the finite-settle shortfall and whose variance comes from only 4 replicas: per-write sd 17% / 14% of the gradient in this configuration (Re / Im), so the gradient direction is resolved well per write HERE; in a trained organism with larger H-L couplings and more bonds per write the per-bond signal-to-noise differs and is not measured by this test.",
+  "notes": "Concrete audit finding: the organism's EP gradient estimate is biased LOW by about the settle fraction (13%, one-signed, equivalent to a learning-rate rescale of 1/(1-settle) = 1.15x), and the mean of 48 independent B=4 writes (+0.08724) agrees with the large-batch default-budget population value (+0.08680) to 0.4% of the gradient: the population-level debts (settle, nudge, discretisation) are the systematic ones; the B=4 sampling error averages out."
+ },
+ {
+  "lean_module": "LangevinEstimatorRefinement",
+  "lean_decls": [
+   "GlobalLangevinFiniteGibbsBridge",
+   "globalLangevinEstimator_conditionally_refines_finiteTempEP",
+   "ThermalTargetScope"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin",
+   "v05.organism.pair_moments"
+  ],
+  "check": "A global-Langevin estimate reaches the finite-Gibbs EP target only through a comparisonError receipt |langevinTarget - finiteGibbsTarget| <= comparisonError; basin-conditioned estimates need two bridges",
+  "verdict": "PARTIAL",
+  "lean_prediction": "an explicit bridge receipt with a finite comparisonError",
+  "organism_output": "measured comparison error for the organism's long-run pair moment E[w_P0 conj w_H32] against the exact Gibbs value: 3.787e-03 (0.06% relative), i.e. the bridge exists numerically for this configuration, but the organism produces no such receipt",
+  "tolerance": "numbers as stated (population B=1500)",
+  "test_file": "test_LangevinEstimatorRefinement.py",
+  "hypothesis_gaps": "The organism's body is a single-basin ensemble in this configuration (strongly driven hidden unit); the candidate's real hidden registers are near-bistable with a barrier ~0.012 (V = 0.1a^2 - 0.25a^4 + a^6/6) below T = 0.05, i.e. thermally mixed, so the basin-conditioned scope does not arise for the default register parameters. With the register quench (mu_extra = -4) the basin is selected by design, which IS a basin-conditioned estimator in the Lean sense; no bridge is supplied or needed for the organism's reading, but a Gibbs-level EP claim for quenched registers would need one.",
+  "notes": ""
+ },
+ {
+  "lean_module": "LangevinEstimatorRefinement",
+  "lean_decls": [
+   "ConstantHazardRateReceipt.probability_bounds",
+   "ConstantHazardRateReceipt.escapeProbability_le_rate_mul_horizon",
+   "escapeProbability_le_arrheniusBudget",
+   "quadraticBarrier_conditionally_bounds_escape"
+  ],
+  "organism_symbols": [
+   "(none)"
+  ],
+  "check": "Finite-horizon escape from a basin is bounded by rate x horizon given an EXTERNAL barrier-to-rate receipt (Arrhenius/Kramers) -- never derived",
+  "verdict": "NOT_TESTABLE",
+  "lean_prediction": "1 - exp(-r h) <= r h; escape <= A exp(-B/T) h given the external bridge",
+  "organism_output": "the inequality 1 - exp(-r h) <= r h holds (0.2592 <= 0.30); the organism has no escape-rate estimator or barrier receipt: its register stability is enforced by evidence thresholds (reopen at cumulative evidence log(1/alpha), alpha = 0.01, v10 DESIGN; see group G1) and by theta_protect, not by a barrier/rate law (v10 DESIGN lists barrier_gate_correspondence as a Lean-side correspondence between the gate's alpha budget and a Kramers receipt, not an implemented check)",
+  "tolerance": "n/a",
+  "test_file": "test_LangevinEstimatorRefinement.py",
+  "hypothesis_gaps": "The Lean module states that no Arrhenius/Kramers law is proved; the organism offers nothing to compare it with.",
+  "notes": ""
+ }
+]

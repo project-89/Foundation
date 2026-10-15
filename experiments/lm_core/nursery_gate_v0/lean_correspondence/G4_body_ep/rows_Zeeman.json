@@ -1,0 +1,62 @@
+[
+ {
+  "lean_module": "Zeeman",
+  "lean_decls": [
+   "zeeman_hasGradientAt",
+   "zeemanGrad (diagonal field)"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (cue clamp drive on P)",
+   "Physics.clamp_strength"
+  ],
+  "check": "(nabla E_in)_k = h_k sin(theta_k - phi_k): a diagonal per-site field; the organism's sensory clamp is exactly this force",
+  "verdict": "MATCH",
+  "lean_prediction": "organism clamp phase velocity = -h_k sin(theta_k - cue_k) (h = clamp strength on observed sites, 0 on masked); depends on site k only",
+  "organism_output": "Lean gradient vs finite differences of zeemanEnergy: 1.5e-09; organism clamp phase velocity vs -zeemanGrad: 4.4e-15; clamp force changes by 1e-14 under arbitrary changes of all other units (state-independent); off-diagonal Hessian of E_in: 8.9e-10",
+  "tolerance": "1e-7 (FD), 1e-11 (float64), 1e-12 for the state-independence of the clamp force (difference of two float64 forces)",
+  "test_file": "test_Zeeman.py",
+  "hypothesis_gaps": "Unit amplitude (see test_SpineDrive.py row 2: at amplitude a the organism's clamp phase stiffness is h/a). Masked sites carry h=0, which is the Lean's h >= 0 case.",
+  "notes": "The clamp being a constant external force on the Wirtinger gradient (H_drive = -Re sum conj(w) u) is why the organism's input channel never creates a non-potential force."
+ },
+ {
+  "lean_module": "Zeeman",
+  "lean_decls": [
+   "zeemanEnergy_bddBelow",
+   "drivenEnergy_bddBelow",
+   "bddBelow_range_add"
+  ],
+  "organism_symbols": [
+   "v05.organism.energy (Landau potential)",
+   "organism_w1.langevin drive"
+  ],
+  "check": "E_in >= -sum|h_i| globally (periodicity), and kuramotoEnergy + zeemanEnergy >= -sum|K| - sum|h|; this is what keeps a Gibbs equilibrium (and EP) alive, unlike the omega-tilt -sum omega_i theta_i",
+  "verdict": "PARTIAL",
+  "lean_prediction": "unit amplitude: E_in >= -78.0 with equality at theta = phi; driven total >= -131.54",
+  "organism_output": "unit amplitude: min over 100000 random phases -58.359 >= -78.000; E_in(theta=phi) = -78.000; driven total min over 2000 samples -47.895 >= -131.538. With amplitude the organism energy of a clamped unit is V(a) - h a, minimised at a* = 2.000 with value -10.00 < the unit-amplitude bound -h = -6.0: boundedness is restored by the Landau quartic, not by the Lean bound",
+  "tolerance": "1e-12",
+  "test_file": "test_Zeeman.py",
+  "hypothesis_gaps": "Hypothesis gap (amplitude): the Lean bound is for unit amplitudes; the organism's clamped sensory unit lowers its energy by growing its amplitude (to a* = 2.0 at h=6 and 4.65 at h=96, observed 2.2 / 4.8 with thermal noise), so the numerical bound -sum|h| is violated by the organism's total energy while the energy stays finite (V quartic or sextic confinement, amp_max=6 guard). The EP premise (Gibbs equilibrium exists) therefore rests on the Landau confinement, not on zeemanEnergy_bddBelow alone.",
+  "notes": "Zeeman.lean resolved 'THE FORK': the engine's token drive was a natural frequency omega (tilt, unbounded below, not EP-clean). The nursery organism inherited the clamp channel from the start (v0.2 'soft Zeeman clamp', EP-legal per Zeeman.lean:107) and never had an omega drive: a Lean result that fixed the input design before the organism was built."
+ },
+ {
+  "lean_module": "Zeeman",
+  "lean_decls": [
+   "zeemanEarMagEP",
+   "zeemanEarPhaseEP",
+   "zeeman_ear_mag_hasDerivAt",
+   "zeeman_ear_phase_hasDerivAt"
+  ],
+  "organism_symbols": [
+   "v05.organism.energy / organism_w1.langevin clamp drive (energy side)",
+   "star_expect (exact Gibbs quadrature of the organism's H)"
+  ],
+  "check": "BOTH h_i and phi_i of the ear are EP-clean: d_h <L>_free = -d_lambda|_0 <cos(theta - phi)>_nudged, d_phi <L>_free = -d_lambda|_0 <h sin(theta - phi)>_nudged (finiteTempEP with d_h u = cos, d_phi u = h sin)",
+  "verdict": "PARTIAL",
+  "lean_prediction": "LHS (finite-difference of the free-ensemble loss in h, phi) == RHS (nudge response of the Zeeman observables)",
+  "organism_output": "clamp h=6: d_h LHS 8.242e-05 RHS 8.242e-05 (rel 4.0e-05); d_phi LHS -6.2750e-02 RHS -6.2750e-02 (rel 2.1e-07); clamp h=1: d_h LHS 9.177e-04 RHS 9.177e-04 (rel 6.2e-05); d_phi LHS -6.0231e-02 RHS -6.0231e-02 (rel 2.8e-07) on the 3-unit star (P0 clamped -- hidden -- L16 nudged) with the organism's Landau parameters; time 37s",
+  "tolerance": "3e-3 relative (same quadrature/Richardson as test_FiniteTempEP)",
+  "test_file": "test_Zeeman.py",
+  "hypothesis_gaps": "The identity holds on the organism's energy (numerical extension of the finite-ensemble Lean theorem to the continuum). BUT THE ORGANISM DOES NOT TRAIN ITS EAR: clamp_strength is a Physics constant (6, then 96 by a hand-set x16) and the cue phases are world inputs; the learner never forms a Zeeman contrast. So 'trainable' is a verified capability of the energy, unused by the organism. At the organism's stiff clamps the free-ensemble loss is nearly insensitive to h (d_h <l> ~ 1e-5), which is also why a hand-set number suffices there.",
+  "notes": "A possible Lean -> organism lever (not implemented): the clamp stiffness (one of the most consequential hand-set numbers: G2 roughly doubles from x1 to x16, DERIVATION_MAP row 'clamp kappa', status P) is an EP-trainable parameter by this theorem, which would replace the hand-set x16 by a learned/derived one."
+ }
+]

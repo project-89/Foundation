@@ -1,0 +1,2355 @@
+{
+ "schema": 1,
+ "note": "Expected verdict of every Lean<->organism correspondence row, keyed by (group, test, row index). run_all.py exits 1 if a run differs. Rewrite only deliberately: run_all.py --update-expected, then review the diff.",
+ "counts": {
+  "rows": 180,
+  "by_verdict": {
+   "MATCH": 97,
+   "PARTIAL": 46,
+   "NOT_IMPLEMENTED": 24,
+   "NOT_TESTABLE": 12,
+   "MISMATCH": 1
+  },
+  "by_group": {
+   "G1_evidence": {
+    "rows": 21,
+    "MATCH": 13,
+    "PARTIAL": 7,
+    "NOT_IMPLEMENTED": 1,
+    "NOT_TESTABLE": 0,
+    "MISMATCH": 0
+   },
+   "G2_statistics": {
+    "rows": 27,
+    "MATCH": 17,
+    "PARTIAL": 7,
+    "NOT_IMPLEMENTED": 2,
+    "NOT_TESTABLE": 1,
+    "MISMATCH": 0
+   },
+   "G3_memory": {
+    "rows": 13,
+    "MATCH": 4,
+    "PARTIAL": 7,
+    "NOT_IMPLEMENTED": 2,
+    "NOT_TESTABLE": 0,
+    "MISMATCH": 0
+   },
+   "G4_body_ep": {
+    "rows": 58,
+    "MATCH": 37,
+    "PARTIAL": 11,
+    "NOT_IMPLEMENTED": 5,
+    "NOT_TESTABLE": 5,
+    "MISMATCH": 0
+   },
+   "G5_successor": {
+    "rows": 61,
+    "MATCH": 26,
+    "PARTIAL": 14,
+    "NOT_IMPLEMENTED": 14,
+    "NOT_TESTABLE": 6,
+    "MISMATCH": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedRevision",
+   "row": 0,
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "stat_eq_inc_mul_run",
+    "opens_iff_run",
+    "foldl_step"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedRevision",
+   "row": 1,
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "liveness",
+    "run_append_replicate"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedRevision",
+   "row": 2,
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "window_all_fail",
+    "pow_le_alpha",
+    "gate_window_le_alpha"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedRevision",
+   "row": 3,
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "one_mismatch_window",
+    "window_all_fail"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedRevision",
+   "row": 4,
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "example_latency",
+    "opens_iff_run",
+    "pow_le_alpha"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedRevision",
+   "row": 5,
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "barrier_gate_correspondence"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedRevision",
+   "row": 6,
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "stat_eq_inc_mul_run",
+    "liveness",
+    "opens_iff_run"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedRevision",
+   "row": 7,
+   "lean_module": "EvidenceGatedRevision",
+   "lean_decls": [
+    "unanimous_pass",
+    "unreliable_pass_le",
+    "window_all_fail"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedScaling",
+   "row": 0,
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "union_le_card_mul",
+    "population_threshold",
+    "example_trillion_memories"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedScaling",
+   "row": 1,
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "population_gate_le_alpha",
+    "union_le_card_mul",
+    "population_threshold"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedScaling",
+   "row": 2,
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "overlap_tail",
+    "capacity_dimension",
+    "example_trillion_capacity"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedScaling",
+   "row": 3,
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "leaky_run",
+    "leaky_opens_implies_plain",
+    "leakyStep"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "EvidenceGatedScaling",
+   "row": 4,
+   "lean_module": "EvidenceGatedScaling",
+   "lean_decls": [
+    "leaky_never_opens",
+    "leaky_eventually_opens",
+    "geom_sum_alt"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "OrganismEvidenceGate",
+   "row": 0,
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "vstep",
+    "vstat",
+    "run",
+    "foldl_vstep_le"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "OrganismEvidenceGate",
+   "row": 1,
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "vstat_le_run",
+    "vopens_needs_run",
+    "foldl_vstep_le"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "OrganismEvidenceGate",
+   "row": 2,
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "vstat_fail_run_ge",
+    "veventually_opens",
+    "fold_fail_ge"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "OrganismEvidenceGate",
+   "row": 3,
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "tau_design_rule",
+    "veventually_opens",
+    "leaky_eventually_opens"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "OrganismEvidenceGate",
+   "row": 4,
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "safety_under_overestimate",
+    "pow_le_alpha",
+    "gate_window_le_alpha"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "OrganismEvidenceGate",
+   "row": 5,
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "floor_forces_kmin"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "OrganismEvidenceGate",
+   "row": 6,
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "other_reward_implies_fail",
+    "stable_no_other_reward"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G1_evidence",
+   "test": "OrganismEvidenceGate",
+   "row": 7,
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "vstep",
+    "vstat",
+    "vopens_needs_run",
+    "stable_no_other_reward",
+    "tau_design_rule"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "CoherenceGatedPlasticity",
+   "row": 0,
+   "lean_module": "CoherenceGatedPlasticity",
+   "lean_decls": [
+    "projection_le_resultant",
+    "locked_projection"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "CoherenceGatedPlasticity",
+   "row": 1,
+   "lean_module": "CoherenceGatedPlasticity",
+   "lean_decls": [
+    "drift_pos_iff"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "CoherenceGatedPlasticity",
+   "row": 2,
+   "lean_module": "CoherenceGatedPlasticity",
+   "lean_decls": [
+    "noisy_unanimous_resultant_ge"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "CoherenceGatedPlasticity",
+   "row": 3,
+   "lean_module": "CoherenceGatedPlasticity",
+   "lean_decls": [
+    "drift_pos_iff",
+    "projection_le_resultant"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "ConsistencyThreshold",
+   "row": 0,
+   "lean_module": "ConsistencyThreshold",
+   "lean_decls": [
+    "count_bound",
+    "dissent_bound_lt_full",
+    "midpoint_separates",
+    "unanimous_resultant"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "ConsistencyThreshold",
+   "row": 1,
+   "lean_module": "ConsistencyThreshold",
+   "lean_decls": [
+    "z4_resultant_le",
+    "split_le_of_dissent",
+    "dissent_bound_lt_full",
+    "midpoint_separates",
+    "unanimous_resultant"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "ConsistencyThreshold",
+   "row": 2,
+   "lean_module": "ConsistencyThreshold",
+   "lean_decls": [
+    "z4_resultant_le",
+    "split_le_of_dissent",
+    "dissent_bound_lt_full",
+    "unanimous_resultant"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "ConsistencyThreshold",
+   "row": 3,
+   "lean_module": "ConsistencyThreshold",
+   "lean_decls": [
+    "dissent_bound_lt_full",
+    "midpoint_separates"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "OrganismStatisticalTests",
+   "row": 0,
+   "lean_module": "OrganismStatisticalTests",
+   "lean_decls": [
+    "identity_test_alpha",
+    "sqrt_two_log_hundred_gt"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "OrganismStatisticalTests",
+   "row": 1,
+   "lean_module": "OrganismStatisticalTests",
+   "lean_decls": [
+    "identity_test_false_block_le",
+    "identity_test_alpha"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "OrganismStatisticalTests",
+   "row": 2,
+   "lean_module": "OrganismStatisticalTests",
+   "lean_decls": [
+    "identity_test_false_block_le",
+    "identity_test_alpha"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "OrganismStatisticalTests",
+   "row": 3,
+   "lean_module": "OrganismStatisticalTests",
+   "lean_decls": [
+    "chance_pair_coheres_le",
+    "example_w1_chance_pair"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "OrganismStatisticalTests",
+   "row": 4,
+   "lean_module": "OrganismStatisticalTests",
+   "lean_decls": [
+    "accept_implies_deviation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "OrganismStatisticalTests",
+   "row": 5,
+   "lean_module": "OrganismStatisticalTests",
+   "lean_decls": [
+    "degrading_sleep_accept_le",
+    "mean_dev_le",
+    "example_acceptance"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "OrganismStatisticalTests",
+   "row": 6,
+   "lean_module": "OrganismStatisticalTests",
+   "lean_decls": [
+    "mean_dev_le",
+    "example_acceptance"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "PrototypeCentroidLaw",
+   "row": 0,
+   "lean_module": "PrototypeCentroidLaw",
+   "lean_decls": [
+    "S_law_eq",
+    "fresh_match_sq",
+    "norm_sq_sum",
+    "inner_sum_fresh",
+    "inner_sum_member",
+    "sum_gram_row"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "PrototypeCentroidLaw",
+   "row": 1,
+   "lean_module": "PrototypeCentroidLaw",
+   "lean_decls": [
+    "member_match_sq",
+    "inner_sum_member",
+    "in_sample_bias_pos"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "PrototypeCentroidLaw",
+   "row": 2,
+   "lean_module": "PrototypeCentroidLaw",
+   "lean_decls": [
+    "in_sample_bias_pos",
+    "member_match_sq",
+    "fresh_match_sq"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "PrototypeCentroidLaw",
+   "row": 3,
+   "lean_module": "PrototypeCentroidLaw",
+   "lean_decls": [
+    "S_law_mono",
+    "S_law_lt_sqrt_c"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "PrototypeCentroidLaw",
+   "row": 4,
+   "lean_module": "PrototypeCentroidLaw",
+   "lean_decls": [
+    "norm_sq_sum",
+    "inner_sum_fresh",
+    "inner_sum_member"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "PrototypeCentroidLaw",
+   "row": 5,
+   "lean_module": "PrototypeCentroidLaw",
+   "lean_decls": [
+    "norm_sq_sum",
+    "inner_sum_fresh"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "PrototypeCentroidLaw",
+   "row": 6,
+   "lean_module": "PrototypeCentroidLaw",
+   "lean_decls": [
+    "S_law_eq",
+    "fresh_match_sq"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "PrototypeCentroidLaw",
+   "row": 7,
+   "lean_module": "PrototypeCentroidLaw",
+   "lean_decls": [
+    "in_sample_bias_pos",
+    "member_match_sq"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "SpineFamiliarity",
+   "row": 0,
+   "lean_module": "SpineFamiliarity",
+   "lean_decls": [
+    "registerEnergy_ge",
+    "registerEnergy_locked",
+    "familiarity_is_min_energy",
+    "sum_proj_eq"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "SpineFamiliarity",
+   "row": 1,
+   "lean_module": "SpineFamiliarity",
+   "lean_decls": [
+    "star_energy_eq_register",
+    "re_phasor_eq_cos"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "SpineFamiliarity",
+   "row": 2,
+   "lean_module": "SpineFamiliarity",
+   "lean_decls": [
+    "familiarity_is_min_energy"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G2_statistics",
+   "test": "SpineFamiliarity",
+   "row": 3,
+   "lean_module": "SpineFamiliarity",
+   "lean_decls": [
+    "localSpawnEnergy_eq_star"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G3_memory",
+   "test": "AddressedBank",
+   "row": 0,
+   "lean_module": "AddressedBank",
+   "lean_decls": [
+    "cue_conditioned_linear_addressing",
+    "orthonormal_address_capacity_le_finrank",
+    "addressedBank"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G3_memory",
+   "test": "AddressedBankInterference",
+   "row": 0,
+   "lean_module": "AddressedBankInterference",
+   "lean_decls": [
+    "addressedBank_readout_eq_gram",
+    "addressedBank_readout_eq_payload_add_crosstalk",
+    "addressedBank_update_readout_delta",
+    "abs_addressedBankCrosstalk_le",
+    "identical_unit_cues_full_collision",
+    "orthonormal_cues_zero_crosstalk",
+    "zero_coordinate_write_no_effect"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G3_memory",
+   "test": "AddressedBankRobustness",
+   "row": 0,
+   "lean_module": "AddressedBankRobustness",
+   "lean_decls": [
+    "addressedBank_query_error_le",
+    "addressedBank_query_error_zero"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G3_memory",
+   "test": "ApproximateProtectedRetention",
+   "row": 0,
+   "lean_module": "ApproximateProtectedRetention",
+   "lean_decls": [
+    "abs_priorReadout_sub_le_of_norm_sub_le",
+    "approximateProtectedRetention",
+    "approximateProtectedRetention_unit",
+    "observedProtectedForgetting_le",
+    "abs_addressedTargetError_sub_le_of_norm_sub_le",
+    "physicalTargetError_le_regularizedFactor_add",
+    "observedTargetError_le_regularizedFactor_add"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G3_memory",
+   "test": "CyclicLRUThrash",
+   "row": 0,
+   "lean_module": "CyclicLRUThrash",
+   "lean_decls": [
+    "lruRun_eq",
+    "lru_every_access_misses",
+    "lru_zero_hits",
+    "admitRun_eq",
+    "admit_hit_iff",
+    "hits_per_window_le",
+    "admit_hits_per_window"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G3_memory",
+   "test": "MultiwellPhaseMemory",
+   "row": 0,
+   "lean_module": "MultiwellPhaseMemory",
+   "lean_decls": [
+    "multiwellPhasePotential_line_hasDerivAt_zero",
+    "multiwellPhasePotential_insert_preserves_prior_stationarity",
+    "multiwellStoredCurvatureWeight_insert",
+    "multiwellStoredCurvatureWeight_insert_eq_zero_of_cos_eq_one",
+    "phaseMemoryFactor_eq_zero_of_realizes"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G3_memory",
+   "test": "NestedAddressCount",
+   "row": 0,
+   "lean_module": "NestedAddressCount",
+   "lean_decls": [
+    "addrCount",
+    "addrCount_succ",
+    "addrCount_uniform",
+    "addrDepth_le_nodes"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G3_memory",
+   "test": "NonorthogonalAddressedLearning",
+   "row": 0,
+   "lean_module": "NonorthogonalAddressedLearning",
+   "lean_decls": [
+    "addressedTargetError_after_other_delta",
+    "addressedDeltaUpdate_order_defect",
+    "addressedDeltaUpdate_order_defect_eq_zero_of_orthogonal",
+    "addressedTargetError_after_other_delta_of_first_error_zero",
+    "addressedTargetError_after_other_delta_zero_rate"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G3_memory",
+   "test": "OnlineAddressedLearning",
+   "row": 0,
+   "lean_module": "OnlineAddressedLearning",
+   "lean_decls": [
+    "addressedTargetError_after_delta",
+    "addressedDelta_unit_nonexpansive",
+    "addressedDelta_unit_strictly_contracts",
+    "addressedDelta_unit_exact_correction",
+    "addressedDelta_unit_expands_of_two_lt",
+    "addressedDelta_zero_rate",
+    "addressedDelta_collateral_displacement",
+    "addressedDelta_preserves_orthogonal_readout"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G3_memory",
+   "test": "ProtectedInnovationUpdate",
+   "row": 0,
+   "lean_module": "ProtectedInnovationUpdate",
+   "lean_decls": [
+    "protectedInnovation",
+    "protectedInnovation_orthogonal",
+    "protectedInnovation_newCue_readout_eq_norm_sq",
+    "protectedInnovationUpdate_preserves_readout",
+    "protectedInnovation_ne_zero_of_not_mem_span",
+    "protectedInnovation_protectedCue_eq_zero",
+    "protectedInnovationUpdate_protectedCue_eq"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G3_memory",
+   "test": "RegularizedProtectedInnovation",
+   "row": 0,
+   "lean_module": "RegularizedProtectedInnovation",
+   "lean_decls": [
+    "regularizedProtectedInnovationUpdate_preserves_readout",
+    "abs_regularizedProtectedInnovationGain_le",
+    "norm_regularizedProtectedInnovationUpdate_sub_le",
+    "addressedTargetError_after_regularizedProtectedInnovation",
+    "regularizedProtectedInnovation_strictly_contracts",
+    "regularizedProtectedInnovationUpdate_protectedCue_eq"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G3_memory",
+   "test": "RetentionPlasticity",
+   "row": 0,
+   "lean_module": "RetentionPlasticity",
+   "lean_decls": [
+    "writeDisplacement_eq",
+    "displacement_plasticity_relation",
+    "retention_forces_zero_plasticity",
+    "plastic_write_displaces",
+    "lossless_plastic_write_impossible",
+    "segregated_escape",
+    "kuramotoEnergy_eq_neg_inner",
+    "retention_forces_zero_plasticity_kuramoto"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G3_memory",
+   "test": "SequentialAddressedLearning",
+   "row": 0,
+   "lean_module": "SequentialAddressedLearning",
+   "lean_decls": [
+    "addressedDeltaUpdate_commute_of_orthogonal",
+    "addressedDeltaUpdate_nonorthogonal_not_commute",
+    "addressedDelta_two_phase_exact",
+    "applyAddressedCorrections_preserves_of_not_mem",
+    "applyAddressedCorrections_recovers_mem",
+    "applyAddressedCorrections_recovers_all",
+    "protectedInnovationCorrection_exact_newCue",
+    "protectedInnovationCorrection_two_phase",
+    "protectedInnovationCorrection_protectedCue_eq"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "AmplitudeJointCoherenceAscent",
+   "row": 0,
+   "lean_module": "AmplitudeJointCoherenceAscent",
+   "lean_decls": [
+    "sl_driven_dissipation",
+    "ampAlign_eq_amplitudeWeightedCoherence",
+    "driven_joint_balance"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "AmplitudeJointCoherenceAscent",
+   "row": 1,
+   "lean_module": "AmplitudeJointCoherenceAscent",
+   "lean_decls": [
+    "sl_driven_dissipation",
+    "driven_joint_balance",
+    "driven_joint_integral_balance",
+    "autonomous_joint_dissipation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "AmplitudeJointCoherenceAscent",
+   "row": 2,
+   "lean_module": "AmplitudeJointCoherenceAscent",
+   "lean_decls": [
+    "driven_joint_balance",
+    "sl_driven_dissipation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "AmplitudeJointCoherenceAscent",
+   "row": 3,
+   "lean_module": "AmplitudeJointCoherenceAscent",
+   "lean_decls": [
+    "sl_joint_coherence_ascent",
+    "sl_driven_capital_balance",
+    "clrDrift_eq_mobility_form"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "CLR",
+   "row": 0,
+   "lean_module": "CLR",
+   "lean_decls": [
+    "clrDrift_eq_neg_grad_vonMisesPotential (via Bessel.hasDerivAt_log_I0)",
+    "Bessel.R0"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "CLR",
+   "row": 1,
+   "lean_module": "CLR",
+   "lean_decls": [
+    "clrDrift_eq_neg_grad_vonMisesPotential",
+    "vonMisesPotential",
+    "clrDrift"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "CLR",
+   "row": 2,
+   "lean_module": "CLR",
+   "lean_decls": [
+    "clrDrift_eq_neg_grad_vonMisesPotential",
+    "clr_eq_clrDrift"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "CLR",
+   "row": 3,
+   "lean_module": "CLR",
+   "lean_decls": [
+    "clrDrift_eq_neg_grad_vonMisesPotential",
+    "clr_is_gradient"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Cancellation",
+   "row": 0,
+   "lean_module": "Cancellation",
+   "lean_decls": [
+    "kuramotoEnergy_eq_symPart",
+    "kuramotoEnergy_antisym_eq_zero",
+    "antisym_dsum_symm_zero"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Cancellation",
+   "row": 1,
+   "lean_module": "Cancellation",
+   "lean_decls": [
+    "kuramotoGrad_eq_symPart",
+    "kuramotoGrad_antisym_eq_zero",
+    "antisym_dsum_zero"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Cancellation",
+   "row": 2,
+   "lean_module": "Cancellation",
+   "lean_decls": [
+    "kuramotoGrad_eq_symPart",
+    "coupling_split"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "CenteredEPRefinesTwoSlotProtectedUpdate",
+   "row": 0,
+   "lean_module": "CenteredEPRefinesTwoSlotProtectedUpdate",
+   "lean_decls": [
+    "centeredEPContrast_full_decomposition",
+    "scalarCenteredEPContrast_full_decomposition",
+    "CenteredEPScalarTelemetry",
+    "centeredNudgeError",
+    "centeredSettleError",
+    "centeredSamplingError",
+    "centeredCalibrationError",
+    "centeredObservationError"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "CenteredEPRefinesTwoSlotProtectedUpdate",
+   "row": 1,
+   "lean_module": "CenteredEPRefinesTwoSlotProtectedUpdate",
+   "lean_decls": [
+    "epDeviceWriteResidual",
+    "epProjectionResidual"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "CenteredEPRefinesTwoSlotProtectedUpdate",
+   "row": 2,
+   "lean_module": "CenteredEPRefinesTwoSlotProtectedUpdate",
+   "lean_decls": [
+    "protectedTwoSlot_finiteTempEP",
+    "protectedReadoutPath_preserves",
+    "centeredEP_physicalUpdate_sub_regularizedProtectedUpdate",
+    "epProtectedAlignmentResidual",
+    "centeredEP_exactRefinement_of_zeroResiduals",
+    "norm_centeredEP_physicalUpdate_sub_regularizedProtectedUpdate_le"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "EngineRuntimeBridge",
+   "row": 0,
+   "lean_module": "EngineRuntimeBridge",
+   "lean_decls": [
+    "EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad",
+    "EngineEnergySnapshot.toKuramotoMatrix",
+    "EngineEnergySnapshot.Reciprocal"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "EngineRuntimeBridge",
+   "row": 1,
+   "lean_module": "EngineRuntimeBridge",
+   "lean_decls": [
+    "centeredFiniteEP_decomposition",
+    "centeredSettleError_abs_le",
+    "centeredEPContrast",
+    "centeredNudgeError",
+    "centeredSettleError"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "EngineRuntimeBridge",
+   "row": 2,
+   "lean_module": "EngineRuntimeBridge",
+   "lean_decls": [
+    "epMeasurementState_safe",
+    "epUpdateState_trainable_iff",
+    "epMeasurementState",
+    "epUpdateState"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "FiniteTempEP",
+   "row": 0,
+   "lean_module": "FiniteTempEP",
+   "lean_decls": [
+    "finiteTempEP",
+    "gibbsTilt_hasDerivAt",
+    "gibbsLossGrad_hasDerivAt",
+    "gibbsCov_symm"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "FiniteTempEP",
+   "row": 1,
+   "lean_module": "FiniteTempEP",
+   "lean_decls": [
+    "gibbsMeanOf",
+    "gibbsMeanOf_self"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "FiniteTempEP",
+   "row": 2,
+   "lean_module": "FiniteTempEP",
+   "lean_decls": [
+    "finiteTempEP"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "FiniteTempEP",
+   "row": 3,
+   "lean_module": "FiniteTempEP",
+   "lean_decls": [
+    "finiteTempEP",
+    "centeredFiniteEP_decomposition"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "FiniteTempEP",
+   "row": 4,
+   "lean_module": "FiniteTempEP",
+   "lean_decls": [
+    "finiteTempEP",
+    "gibbsLossGrad_hasDerivAt"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "FiniteTempEP",
+   "row": 5,
+   "lean_module": "FiniteTempEP",
+   "lean_decls": [
+    "gibbsMeanOf",
+    "gibbsMeanOf_self"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "FiniteTempEP",
+   "row": 6,
+   "lean_module": "FiniteTempEP",
+   "lean_decls": [
+    "finiteTempEP",
+    "gibbsLossGrad_hasDerivAt"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "LangevinEstimatorRefinement",
+   "row": 0,
+   "lean_module": "LangevinEstimatorRefinement",
+   "lean_decls": [
+    "StagedEstimatorReceipt.observed_error_le_total",
+    "EstimatorErrorBudget.total",
+    "checkEstimatorTolerance",
+    "acceptedEstimator_error_le",
+    "checkEstimatorTolerance_rejects_of_excess",
+    "checkEstimatorTolerance_accepts_of_within"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "LangevinEstimatorRefinement",
+   "row": 1,
+   "lean_module": "LangevinEstimatorRefinement",
+   "lean_decls": [
+    "EstimatorErrorBudget (six allowances)",
+    "finiteGibbsEstimator_refines_finiteTempEP"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "LangevinEstimatorRefinement",
+   "row": 2,
+   "lean_module": "LangevinEstimatorRefinement",
+   "lean_decls": [
+    "GlobalLangevinFiniteGibbsBridge",
+    "globalLangevinEstimator_conditionally_refines_finiteTempEP",
+    "ThermalTargetScope"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "LangevinEstimatorRefinement",
+   "row": 3,
+   "lean_module": "LangevinEstimatorRefinement",
+   "lean_decls": [
+    "ConstantHazardRateReceipt.probability_bounds",
+    "ConstantHazardRateReceipt.escapeProbability_le_rate_mul_horizon",
+    "escapeProbability_le_arrheniusBudget",
+    "quadraticBarrier_conditionally_bounds_escape"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "NullBroadcast",
+   "row": 0,
+   "lean_module": "NullBroadcast",
+   "lean_decls": [
+    "xyDrive_antisym",
+    "xyGatedDrive_antisym",
+    "eligibility_antisym",
+    "symUpdate_broadcast_null",
+    "symUpdate_globalScalar_null",
+    "traceLaw_globalScalar_null",
+    "broadcast_kuramotoGrad_null",
+    "traceLaw_globalScalar_kuramotoGrad_null"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "NullBroadcast",
+   "row": 1,
+   "lean_module": "NullBroadcast",
+   "lean_decls": [
+    "symUpdate_differenced_active",
+    "symUpdate_broadcast_null"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "ReciprocalBackAction",
+   "row": 0,
+   "lean_module": "ReciprocalBackAction",
+   "lean_decls": [
+    "torque_reciprocal"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "ReciprocalBackAction",
+   "row": 1,
+   "lean_module": "ReciprocalBackAction",
+   "lean_decls": [
+    "deltaStar_stationary",
+    "deltaStar_zero",
+    "deltaStar_mono",
+    "deltaStar_tendsto",
+    "captureRatio"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "ReciprocalBackAction",
+   "row": 2,
+   "lean_module": "ReciprocalBackAction",
+   "lean_decls": [
+    "stationary_sin_le",
+    "near_cos_ge",
+    "pair_alignment_ge",
+    "pair_fidelity_of_clamp",
+    "fidelity_floor_mono"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "ReciprocalBackAction",
+   "row": 3,
+   "lean_module": "ReciprocalBackAction",
+   "lean_decls": [
+    "certifiedSignal_le",
+    "certifiedSignal_opt",
+    "certifiedSignal_nonpos",
+    "cubic_le",
+    "aligned_drive_ge"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Spine",
+   "row": 0,
+   "lean_module": "Spine",
+   "lean_decls": [
+    "energy_unit_eq_kuramoto",
+    "phaseDrift_unit_eq_neg_kuramotoGrad",
+    "canonPhaseFlow_symm_eq_half_phaseDrift",
+    "phaseDrift_is_gradient_flow"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Spine",
+   "row": 1,
+   "lean_module": "Spine",
+   "lean_decls": [
+    "canonPhaseFlow_unit_eq_direct",
+    "canonPhaseFlow_symm_eq_half_phaseDrift"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Spine",
+   "row": 2,
+   "lean_module": "Spine",
+   "lean_decls": [
+    "canonPhaseFlow_symm_eq_half_phaseDrift",
+    "phaseDrift_unit_eq_neg_kuramotoGrad",
+    "fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Spine",
+   "row": 3,
+   "lean_module": "Spine",
+   "lean_decls": [
+    "canonPhaseFlow",
+    "energy (Spine A_H)"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Spine",
+   "row": 4,
+   "lean_module": "Spine",
+   "lean_decls": [
+    "clr_eq_clrDrift",
+    "clr_is_gradient"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Spine",
+   "row": 5,
+   "lean_module": "Spine",
+   "lean_decls": [
+    "ampDrift_fixed_point",
+    "original_A_a_mean_drift",
+    "original_A_a_collapses"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "SpineDrive",
+   "row": 0,
+   "lean_module": "SpineDrive",
+   "lean_decls": [
+    "phaseDrift_clamp_free",
+    "energy_clamp_eq_driven",
+    "zeemanGrad_apply"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "SpineDrive",
+   "row": 1,
+   "lean_module": "SpineDrive",
+   "lean_decls": [
+    "phaseDrift_clamp_free",
+    "zeemanGrad_apply"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "SpineEP",
+   "row": 0,
+   "lean_module": "SpineEP",
+   "lean_decls": [
+    "energy_smul",
+    "gridUtility_eq_neg_energy",
+    "ep_on_spine_grid"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "SpineEP",
+   "row": 1,
+   "lean_module": "SpineEP",
+   "lean_decls": [
+    "ep_on_spine_grid",
+    "gibbsLossGrad_hasDerivAt",
+    "gridUtility_eq_neg_energy"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauEnergyRate",
+   "row": 0,
+   "lean_module": "StuartLandauEnergyRate",
+   "lean_decls": [
+    "slPotentialGrad_inner_slFlow",
+    "abs_slResidualPower_le",
+    "slFlow_rate_nonpositive_of_residualPower_le"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauEnergyRate",
+   "row": 1,
+   "lean_module": "StuartLandauEnergyRate",
+   "lean_decls": [
+    "slPotential_slFlow_hasDerivAt",
+    "slPotentialGrad_inner_slFlow"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauEnergyRate",
+   "row": 2,
+   "lean_module": "StuartLandauEnergyRate",
+   "lean_decls": [
+    "slFlow_rate_nonpositive_of_residualPower_le",
+    "abs_slResidualPower_le"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauNoPotential",
+   "row": 0,
+   "lean_module": "StuartLandauNoPotential",
+   "lean_decls": [
+    "slDirectedDiffusiveComponent_basisLine_hasDerivAt",
+    "slDirectedDiffusive_no_scalarPotential"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauNoPotential",
+   "row": 1,
+   "lean_module": "StuartLandauNoPotential",
+   "lean_decls": [
+    "slDirectedDiffusive_no_scalarPotential"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauNoPotential",
+   "row": 2,
+   "lean_module": "StuartLandauNoPotential",
+   "lean_decls": [
+    "oneSiteRotation_x_along_y_hasDerivAt",
+    "oneSiteRotation_y_along_x_hasDerivAt",
+    "oneSiteRotation_no_scalarPotential"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauReciprocalCLR",
+   "row": 0,
+   "lean_module": "StuartLandauReciprocalCLR",
+   "lean_decls": [
+    "slPotential_hasGradientAt",
+    "slPotentialGrad_apply",
+    "slFlow_eq_neg_grad_of_symmetric",
+    "ordered_pair_dual_identity"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauReciprocalCLR",
+   "row": 1,
+   "lean_module": "StuartLandauReciprocalCLR",
+   "lean_decls": [
+    "slFlow_eq_neg_grad_add_residuals",
+    "directedDiffusiveResidual_two_site_nonzero",
+    "directedDiffusiveResidual_eq_zero_of_symmetric"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauReciprocalCLR",
+   "row": 2,
+   "lean_module": "StuartLandauReciprocalCLR",
+   "lean_decls": [
+    "fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad",
+    "fixedRadiusProjectedComponent_eq_directPhaseComponent_symPart",
+    "unitRadiusProjectedFlow_eq_neg_half_kuramotoGrad"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauReciprocalCLR",
+   "row": 3,
+   "lean_module": "StuartLandauReciprocalCLR",
+   "lean_decls": [
+    "slRadialPotential_hasGradientAt",
+    "slPotential_hasGradientAt"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "StuartLandauReciprocalCLR",
+   "row": 4,
+   "lean_module": "StuartLandauReciprocalCLR",
+   "lean_decls": [
+    "amplitudeWeighted_amplitudeCarrier",
+    "normalizedAlignment_amplitudeCarrier",
+    "amplitudeWeighted_plane_off_unit_witness",
+    "slJ_xAxis_one_site"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Zeeman",
+   "row": 0,
+   "lean_module": "Zeeman",
+   "lean_decls": [
+    "zeeman_hasGradientAt",
+    "zeemanGrad (diagonal field)"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Zeeman",
+   "row": 1,
+   "lean_module": "Zeeman",
+   "lean_decls": [
+    "zeemanEnergy_bddBelow",
+    "drivenEnergy_bddBelow",
+    "bddBelow_range_add"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G4_body_ep",
+   "test": "Zeeman",
+   "row": 2,
+   "lean_module": "Zeeman",
+   "lean_decls": [
+    "zeemanEarMagEP",
+    "zeemanEarPhaseEP",
+    "zeeman_ear_mag_hasDerivAt",
+    "zeeman_ear_phase_hasDerivAt"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "BoundedSuccessorActuation",
+   "row": 0,
+   "lean_module": "BoundedSuccessorActuation",
+   "lean_decls": [
+    "safeHop",
+    "settle_commits_derived",
+    "failed_settle_retains_logical",
+    "failed_unrestored_quarantined",
+    "failed_safe_run_absorbing",
+    "physical_hop_prediction",
+    "learned_physical_error_improves"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "BoundedSuccessorActuation",
+   "row": 1,
+   "lean_module": "BoundedSuccessorActuation",
+   "lean_decls": [
+    "readLabel",
+    "label_is_cosine_sign",
+    "query_phase_without_servo",
+    "signedMargin",
+    "readLabel_of_margin"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "BoundedSuccessorActuation",
+   "row": 2,
+   "lean_module": "BoundedSuccessorActuation",
+   "lean_decls": [
+    "SmallErrors",
+    "actuation_error",
+    "actuation_noise_error",
+    "actuation_margin",
+    "noisy_score_margin",
+    "step_displacement"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "BoundedSuccessorActuation",
+   "row": 3,
+   "lean_module": "BoundedSuccessorActuation",
+   "lean_decls": [
+    "actuation_formula",
+    "step_invariant",
+    "actuation_invariant",
+    "control_cost_bound",
+    "energy_abs_bound",
+    "energy_change_bound",
+    "binary_embedding_exact",
+    "cue_ports_protected",
+    "causal_movement",
+    "reversed_command",
+    "fair_command_error",
+    "symmetric_midpoint_no_margin"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ContinualAssociationControls",
+   "row": 0,
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "matched_success_no_permission",
+    "empty_tick",
+    "empty_series",
+    "no_write_entire_lineage"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ContinualAssociationControls",
+   "row": 1,
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "mismatch_opens",
+    "fullPermission"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ContinualAssociationControls",
+   "row": 2,
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "mismatch_opens",
+    "one_mismatch_window (EvidenceGatedRevision)",
+    "opens_iff_run (EvidenceGatedRevision)",
+    "leaky_run (EvidenceGatedScaling)"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ContinualAssociationControls",
+   "row": 3,
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "mismatch_opens",
+    "gate_window_le_alpha (EvidenceGatedRevision)",
+    "population_gate_le_alpha (EvidenceGatedScaling)"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ContinualAssociationControls",
+   "row": 4,
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "other_port_no_permission",
+    "absent_prediction_no_permission",
+    "ambiguous_port_no_permission",
+    "grant"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ContinualAssociationControls",
+   "row": 5,
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "permitted_eight_refines",
+    "permission_consumed",
+    "ready_series_memory",
+    "fullPermission"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ContinualAssociationControls",
+   "row": 6,
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "reboot_memory",
+    "reboot_phases",
+    "reboot_control",
+    "reboot_query",
+    "wire_round_trip",
+    "wire_current_memory"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ContinualAssociationControls",
+   "row": 7,
+   "lean_module": "ContinualAssociationControls",
+   "lean_decls": [
+    "lookup_strictly_beats_final_sampled",
+    "concrete_protocol_field_ranges",
+    "protocol_used_bits",
+    "reference_storage_census",
+    "entire_training_census",
+    "actual_saturation_witness",
+    "saturation_has_positive_mass",
+    "committed_travel_bound",
+    "collision_cannot_both_learn",
+    "tape_steps_exact"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "CurrentMemorySeparation",
+   "row": 0,
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "reciprocalMemoryMatrix_symmetric",
+    "reciprocalMemoryOfMatrix_apply",
+    "antisymPart_directedCurrentMatrix"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "CurrentMemorySeparation",
+   "row": 1,
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "phaseOnlyCurrentField",
+    "phaseOnlyCurrentField_memoryVelocity",
+    "phaseOnlyCurrentField_currentVelocity",
+    "directedCurrentMatrix_antisymmetric",
+    "DirectedCurrent",
+    "antisymmetricSuccessorWeight_inert_in_KuramotoEnergy (ReciprocalTwoSlot)"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "CurrentMemorySeparation",
+   "row": 2,
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "segregated_escape",
+    "not_every_nonzero_encoding_displaces_prior",
+    "overlappingRankOneMemoryWrite_changes_readout",
+    "phaseOnlyCurrentField_phaseVelocity_memory_independent",
+    "plastic_write_displaces"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "CurrentMemorySeparation",
+   "row": 3,
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "phaseOnlyCurrentField_phaseVelocity_memory_independent",
+    "phaseOnlyCurrentTrajectory_suppliedMemoryReadout",
+    "phaseOnlyCurrentTrajectory_hasDerivAt"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "CurrentMemorySeparation",
+   "row": 4,
+   "lean_module": "CurrentMemorySeparation",
+   "lean_decls": [
+    "separatedCurrentMemoryState",
+    "SwapMustFail (#check_failure)"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G5_successor",
+   "test": "DelayedSuccessorEligibility",
+   "row": 0,
+   "lean_module": "DelayedSuccessorEligibility",
+   "lean_decls": [
+    "afterTicks",
+    "tick",
+    "ticks",
+    "ticks_start_pending",
+    "delayed_refines_same_episode",
+    "expired_no_write",
+    "wrong_token_ignored",
+    "matched_consumed_once",
+    "declared_lifetimes"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "DelayedSuccessorEligibility",
+   "row": 1,
+   "lean_module": "DelayedSuccessorEligibility",
+   "lean_decls": [
+    "antisymmetric_scalar_debt",
+    "traceLaw_globalScalar_null (NullBroadcast)",
+    "eligibility_antisym"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "DelayedSuccessorEligibility",
+   "row": 2,
+   "lean_module": "DelayedSuccessorEligibility",
+   "lean_decls": [
+    "eligibility_cardinality",
+    "finite_eligibility_memory"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G5_successor",
+   "test": "GroundedSymbolContract",
+   "row": 0,
+   "lean_module": "GroundedSymbolContract",
+   "lean_decls": [
+    "groundedSymbol_revision_preserves_protected",
+    "GroundedRevision.support_exact",
+    "GroundedRevision.restart_local",
+    "GroundedRevision.protected_word_local",
+    "GroundedRevision.effective"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "GroundedSymbolContract",
+   "row": 1,
+   "lean_module": "GroundedSymbolContract",
+   "lean_decls": [
+    "groundedSymbol_abstraction_descends",
+    "groundedSymbol_return_class_invariant",
+    "groundedSymbol_ordered_composition_distinct",
+    "groundedSymbol_surface_replacement_transparent",
+    "GroundedAbstraction",
+    "GroundedReturn",
+    "GroundedComposition",
+    "GroundedSurface"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G5_successor",
+   "test": "NurseryTransactionLifecycle",
+   "row": 0,
+   "lean_module": "NurseryTransactionLifecycle",
+   "lean_decls": [
+    "begin_abort_roundtrip",
+    "abortConsequence_learnedState",
+    "abortConsequence_identity",
+    "abortConsequence_metadata",
+    "abortConsequence_version"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "NurseryTransactionLifecycle",
+   "row": 1,
+   "lean_module": "NurseryTransactionLifecycle",
+   "lean_decls": [
+    "tryCommit_valid_fields",
+    "commitConsequence_learnedState",
+    "commitConsequence_identity",
+    "commitConsequence_metadata",
+    "commitConsequence_version"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "NurseryTransactionLifecycle",
+   "row": 2,
+   "lean_module": "NurseryTransactionLifecycle",
+   "lean_decls": [
+    "tryCommit_stale",
+    "tryCommit_wrongOwner",
+    "tryCommit_valid",
+    "beginConsequence",
+    "NurseryTxnTicket",
+    "commitConsequence_owner_cleared"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ObservedSuccessorAssociationLearning",
+   "row": 0,
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "unobserved_address_unchanged",
+    "learned_coordinate",
+    "train_other_cell",
+    "selected_update_locality",
+    "observed_data_indistinguishability"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ObservedSuccessorAssociationLearning",
+   "row": 1,
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "observed_outcome_calls_same_learner",
+    "episode_exact",
+    "matched_positive_same_learner",
+    "observation_consumed_once"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ObservedSuccessorAssociationLearning",
+   "row": 2,
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "unseen_edge_no_acquisition",
+    "zero_polarity_averaged_error",
+    "unseen_task_counterpair",
+    "four_task_capacity"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ObservedSuccessorAssociationLearning",
+   "row": 3,
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "one_sided_swap_witness_untouched",
+    "one_sided_swap_strictly_worse",
+    "one_sided_swap_changes_learned_state",
+    "one_sided_swaps_agree",
+    "simultaneous_slot_port_swap_covariance"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ObservedSuccessorAssociationLearning",
+   "row": 4,
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "shuffled_transition_zero_mean_write",
+    "opposite_teacher_label (BoundedLocalAssociationLearning)",
+    "matchedEpisode"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ObservedSuccessorAssociationLearning",
+   "row": 5,
+   "lean_module": "ObservedSuccessorAssociationLearning",
+   "lean_decls": [
+    "acquisition_trace_counts",
+    "acquisition_resource_ledger",
+    "acquisition_trial_reset_count",
+    "observationSchedule",
+    "sh02_observed_successor_probability",
+    "sh02_literal_fresh_readout_probability",
+    "learned_replay",
+    "acquireRecords"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "PhysicalNurseryGrowthRefinement",
+   "row": 0,
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "protectedForgetting_endpoint_le_accumulated",
+    "repeatedPhysicalWrites_protectedForgetting_le",
+    "protectedInnovationCorrection_preserves_mem_protectedSpan",
+    "approximateProtectedRetention",
+    "exactPrefixRun_step_recovers"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "PhysicalNurseryGrowthRefinement",
+   "row": 1,
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "exactPrefixBank_capacity",
+    "exactPrefixBank_rank_succ",
+    "extendedProtectedCue_card_le_finrank (via exactFiniteSuppliedNovelPrefixStream)"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "PhysicalNurseryGrowthRefinement",
+   "row": 2,
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "finiteTransactionalOutcomes_dispositions",
+    "finiteAbortSettlements_dispositions",
+    "physical_eq_before_of_restored_kind"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "PhysicalNurseryGrowthRefinement",
+   "row": 3,
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "protectedInnovationCorrection",
+    "exactFiniteSuppliedNovelPrefixStream",
+    "exactFiniteSuppliedNovelPrefixStream_boundedLocalWrites",
+    "targetError_le_envelope",
+    "repeatedPhysicalWrites_targetError_le_envelope",
+    "observedPhysicalTargetError_strictly_decreases_of_error_lt_gap",
+    "protectedInnovation_orthogonal_mem_protectedSpan"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "PhysicalNurseryGrowthRefinement",
+   "row": 4,
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "physicalNurseryCertificateGate",
+    "heterogeneousSingleStep",
+    "PhysicalNurseryCertificateVerdict",
+    "physicalNursery_finiteTrace_core",
+    "physicalNursery_committedFiniteTrace",
+    "committedOutcome_certifiedStep"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ReciprocalTwoSlotSuccessorRepresentation",
+   "row": 0,
+   "lean_module": "ReciprocalTwoSlotSuccessorRepresentation",
+   "lean_decls": [
+    "oneSidedSwap_obstruction_and_simultaneous_recovery",
+    "readOnlySlotSwap_destroys_oriented_readout",
+    "trainOnlySlotSwap_destroys_oriented_readout",
+    "simultaneousSlotAndPortSwap_preserves_readout",
+    "liveRead_reciprocalTwoSlotBlock_previousClamp",
+    "reciprocalTwoSlotSuccessorRepresentation"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ReciprocalTwoSlotSuccessorRepresentation",
+   "row": 1,
+   "lean_module": "ReciprocalTwoSlotSuccessorRepresentation",
+   "lean_decls": [
+    "reciprocalTwoSlotBlock_reciprocal",
+    "slotSwap_reciprocalTwoSlotBlock",
+    "twoSlotPairing",
+    "reciprocalTwoSlotBlock_quadratic_eq_two_cross"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ReciprocalTwoSlotSuccessorRepresentation",
+   "row": 2,
+   "lean_module": "ReciprocalTwoSlotSuccessorRepresentation",
+   "lean_decls": [
+    "noninjectiveSuccessor_has_reverseAmbiguity",
+    "reciprocalTwoSlotAddressedSuccessorRepresentation",
+    "addressedSuccessorFunctional"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ReciprocalTwoSlotSuccessorRepresentation",
+   "row": 3,
+   "lean_module": "ReciprocalTwoSlotSuccessorRepresentation",
+   "lean_decls": [
+    "reciprocalTwoSlot_exactAddress_capacity_le_finrank",
+    "reciprocalTwoSlot_finiteTempEP",
+    "antisymmetricSuccessorWeight_inert_in_KuramotoEnergy"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardCreditAlignment",
+   "row": 0,
+   "lean_module": "RewardCreditAlignment",
+   "lean_decls": [
+    "actual_bond_delta_symmetric",
+    "localBondDelta",
+    "nonzero_bank_has_active_bond",
+    "actual_rewarded_symmetric_active"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardCreditAlignment",
+   "row": 1,
+   "lean_module": "RewardCreditAlignment",
+   "lean_decls": [
+    "actual_rewarded_bank_improves",
+    "actual_rewarded_write_nonzero",
+    "reward_improves_each_task (RewardCreditControls)"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardCreditAlignment",
+   "row": 2,
+   "lean_module": "RewardCreditAlignment",
+   "lean_decls": [
+    "null_broadcast_preserved",
+    "traceLaw_globalScalar_null (NullBroadcast)"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardCreditAlignment",
+   "row": 3,
+   "lean_module": "RewardCreditAlignment",
+   "lean_decls": [
+    "forward_reward_score",
+    "useful_forward_alignment",
+    "ideal_return_factorization",
+    "ideal_choice_derivative",
+    "ideal_bptt_diagnostic",
+    "eventScore",
+    "modulatedScore"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardCreditControls",
+   "row": 0,
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "passive_fresh_risk",
+    "no_write_fresh_risk",
+    "passive_same_proposal",
+    "no_write_chance"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardCreditControls",
+   "row": 1,
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "treatment_beats_strongest_null",
+    "shuffled_consequence_chance",
+    "shuffled_risk_exact",
+    "reward_improves_task_average",
+    "wrong_event_chance (partially)"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardCreditControls",
+   "row": 2,
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "zero_bank_risk",
+    "task_average_chance",
+    "carrier_reset_chance (ContinualAssociationControls)"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardCreditControls",
+   "row": 3,
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "wrong_event_chance",
+    "wrong_risk_exact",
+    "diagonal_wrong_event_ties",
+    "shuffled_inner_exact",
+    "one_step_fresh_risk",
+    "swapActions"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardCreditControls",
+   "row": 4,
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "direct_supervision_beats_reward",
+    "reward_acquired_physical_trajectory"
+   ],
+   "verdict": "NOT_TESTABLE"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardGatedSuccessorCredit",
+   "row": 0,
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "failure_no_write",
+    "credit_live",
+    "rewarded_refinement",
+    "terminal_consumes_all"
+   ],
+   "verdict": "MISMATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardGatedSuccessorCredit",
+   "row": 1,
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "same_local_information",
+    "terminal_consumes_all",
+    "return_consumed_once",
+    "credit_live",
+    "rewarded_refinement"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardGatedSuccessorCredit",
+   "row": 2,
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "credit_live",
+    "rewarded_refinement",
+    "reward_improves_each_task (RewardCreditControls)"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardGatedSuccessorCredit",
+   "row": 3,
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "terminal_success_probability",
+    "fair_pair_mass (SuccessorTrajectoryPushforward)",
+    "zero_physical_action_uniform"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "RewardGatedSuccessorCredit",
+   "row": 4,
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "eligibility_job_capacity",
+    "eligibility_job_bits",
+    "finite_episode_budget",
+    "frozen_delay_ladder",
+    "no_live_slot_no_credit",
+    "one_step_expires",
+    "one_step_zero_keeps_latest",
+    "first_expires_at_nine",
+    "second_still_live_at_nine",
+    "physical_acquisition_refines",
+    "physical_first_rejection_aborts"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "SuccessorTrajectoryPushforward",
+   "row": 0,
+   "lean_module": "SuccessorTrajectoryPushforward",
+   "lean_decls": [
+    "zero_kernel_uniform",
+    "zero_physical_action_uniform",
+    "actual_pair_uniform",
+    "fair_pair_mass",
+    "raw_query_physical_law"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "SuccessorTrajectoryPushforward",
+   "row": 1,
+   "lean_module": "SuccessorTrajectoryPushforward",
+   "lean_decls": [
+    "whole_physical_trace_law",
+    "physical_survival_law",
+    "learned_raw_physical_path_bound",
+    "untrained_raw_physical_path",
+    "trace_scoring_law (FiniteSuccessorTrajectories)"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "SuccessorTrajectoryPushforward",
+   "row": 2,
+   "lean_module": "SuccessorTrajectoryPushforward",
+   "lean_decls": [
+    "physical_prefix_certificates",
+    "physical_trace_ofFn",
+    "physical_trace_length",
+    "physical_run_tail",
+    "raw_words_length",
+    "controlledPair",
+    "rawPair"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ThermalEpochCapitalLegality",
+   "row": 0,
+   "lean_module": "ThermalEpochCapitalLegality",
+   "lean_decls": [
+    "rejected_settles_canonical_transaction",
+    "accepted_settles_canonical_transaction",
+    "settleAbort_logicalState_eq_base",
+    "settleAbort_exact_kind",
+    "ThermalEpochCertificateVerdict.settleCanonical"
+   ],
+   "verdict": "MATCH"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ThermalEpochCapitalLegality",
+   "row": 1,
+   "lean_module": "ThermalEpochCapitalLegality",
+   "lean_decls": [
+    "certifiedCredit_of_accepted",
+    "ColdReconsolidationReceipt.protectedRetention",
+    "ColdReconsolidationReceipt.estimatorError_le"
+   ],
+   "verdict": "PARTIAL"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ThermalEpochCapitalLegality",
+   "row": 2,
+   "lean_module": "ThermalEpochCapitalLegality",
+   "lean_decls": [
+    "ColdReconsolidationReceipt",
+    "StateBoundedEnergyReceipt",
+    "HotExplorationRecord",
+    "capitalLegal_of_calibratedIntervalMargin",
+    "CompensatedTwoSectorFlowLaw",
+    "escapeProbability_le",
+    "richness_increase_cannot_authorize_capital_drop",
+    "pas_drop_legal_of_exact_compensation"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  },
+  {
+   "group": "G5_successor",
+   "test": "ThermalEpochCapitalLegality",
+   "row": 3,
+   "lean_module": "ThermalEpochCapitalLegality",
+   "lean_decls": [
+    "PhysicalRestoreEvidence.unavailable",
+    "settleAbort_unavailable_kind",
+    "rejected_settles_canonical_transaction (.unavailable branch)"
+   ],
+   "verdict": "NOT_IMPLEMENTED"
+  }
+ ]
+}

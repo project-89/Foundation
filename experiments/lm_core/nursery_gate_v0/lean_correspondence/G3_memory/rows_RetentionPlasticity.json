@@ -1,0 +1,33 @@
+[
+ {
+  "lean_module": "RetentionPlasticity",
+  "lean_decls": [
+   "writeDisplacement_eq",
+   "displacement_plasticity_relation",
+   "retention_forces_zero_plasticity",
+   "plastic_write_displaces",
+   "lossless_plastic_write_impossible",
+   "segregated_escape",
+   "kuramotoEnergy_eq_neg_inner",
+   "retention_forces_zero_plasticity_kuramoto"
+  ],
+  "organism_symbols": [
+   "v05.energy / organism_w1.v05",
+   "organism_w1.pair_moments",
+   "organism_w1.triple_moments",
+   "organism_w1.triad_drift",
+   "TwoSystemEP.write / RewardSegEP.crm_key",
+   "learners_v011_dev.V011d.engage (gated engagement)",
+   "learners_v012_dev.V012a (gate_writes)",
+   "learners_v010_dev.V010z4.engage (quench-only)"
+  ],
+  "check": "energy is linear in the coupling (rooting bridge); displacement of a prior code by the organism's REAL register write is state-independent; exact tie and no-go for a rank-one write; register write supported only on its own bonds and (gated engagement) leaves another register's engaged read bit-identical; the shared dense carrier obeys the overlap-ratio law",
+  "verdict": "MATCH",
+  "lean_prediction": "E_pair = -1/2<C,M(w)>; displacement of prior code = <u,c> for any base state; displacement/encoding = <cnew,c>/<cnew,cnew> for a=any; a segregated write has zero displacement at non-zero encoding",
+  "organism_output": "P1 rel err 8.051e-14; P2 state-independence spread 0.0; P3 tie err 2.98e-08; P4 write support outside own register = 0, gated A-read change = 0.0 (bit-identical) vs quench-only 0.611897 (target-score shift -0.044068); P5 overlap-ratio err 8.969e-16 (mean interference/plasticity 0.07 on the shared carrier)",
+  "tolerance": "1e-10 (float64 algebra on 64x64 complex couplings); exact 0.0 for the gated bit-identity (same RNG stream)",
+  "test_file": "test_RetentionPlasticity.py",
+  "hypothesis_gaps": "(1) The organism's register write is an EP-contrast matrix on ~130 bonds, not the rank-one a.cnew of the tie; Part 3 therefore uses an explicit rank-one write in the same coupling space (the state-level statements P2/P4 use the real write). (2) Lean's readout is the linear energy functional; the organism's observable is the settled, decoded answer, so P4b measures the dynamics directly. (3) Escape is EXACT only because gating removes the new register's bonds from the old register's read path: quench-only engagement (V010z4) leaks (P4c; unit amplitudes are not exactly 0 under mu_extra=-4). (4) Part 5's rank-one Hebbian write is the idealised dense-organ write; sleep adds prune/clip nonlinearities. (5) P1 uses the Hermitian-complex energy, i.e. Lean's real Kuramoto instantiation up to the realification C^{NxN} = R^{2N^2} and the factor 1/2 of the organism's H.",
+  "notes": "Strong edge: the Lean no-go + escape (RetentionPlasticity) is the stated reason for the two-system design (two_system/INTENT.md, DESIGN.md) and the register write is measurably the escape (support-disjoint, bit-identical protected read under gating). The Lean displacement law also reads the empirical v0.11 D59d finding (a quenched but connected register still relays drive; V011d added gating): quench-only engagement displaces a protected read by -0.044068 in target score here. That fix was found empirically; the Lean law is a consistent explanation, not its source. 7/7 sub-checks pass; runtime 2.4s."
+ }
+]

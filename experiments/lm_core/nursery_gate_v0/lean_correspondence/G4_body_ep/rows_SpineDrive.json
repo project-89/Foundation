@@ -1,0 +1,41 @@
+[
+ {
+  "lean_module": "SpineDrive",
+  "lean_decls": [
+   "phaseDrift_clamp_free",
+   "energy_clamp_eq_driven",
+   "zeemanGrad_apply"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (cue clamp drive on P)",
+   "Physics.clamp_strength",
+   "organism_w1.fast_drift"
+  ],
+  "check": "The EAR clamp is coupling to a held oscillator: Spine A_phi of a free site under the clamp coupling == -(kuramotoGrad + zeemanGrad)_i with h_i = clamp strength, phase = cue",
+  "verdict": "MATCH",
+  "lean_prediction": "theta_dot_i = -(kuramotoGrad(C/2)_i + h_i sin(theta_i - cue_i)); spine energy(clamp state) = kuramotoEnergy(C/2) + zeemanEnergy; masked sites unforced",
+  "organism_output": "max|organism theta_dot - Spine.phaseDrift(clampCoupling)|=4.20e-15; vs -(kuramotoGrad+zeemanGrad)=4.15e-15; clamp force alone vs -zeemanGrad=7.11e-15; |H_drive - zeemanEnergy|=2.13e-14; |spine energy(clamp state) - (kuramotoEnergy+zeemanEnergy)|=1.78e-15; masked-site drive=0.0e+00 (h=6, 13 observed + 3 masked sites)",
+  "tolerance": "1e-11 (float64)",
+  "test_file": "test_SpineDrive.py",
+  "hypothesis_gaps": "Lean scope: unit amplitudes, h >= 0, held reference. The clamp strength h = 6 (W1) / 96 (v0.9+ candidate) satisfies h >= 0; the reference IS held (a constant force, no dynamics). Amplitude gap in row 2.",
+  "notes": "The factor 2 enters twice and consistently: the bond to the reference carries h_i/2 in each direction in the Lean double sum, which is the organism's one-directional clamp strength h_i in the runtime convention (K_Lean = K_runtime/2)."
+ },
+ {
+  "lean_module": "SpineDrive",
+  "lean_decls": [
+   "phaseDrift_clamp_free",
+   "zeemanGrad_apply"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (clamp drive)"
+  ],
+  "check": "Unit-amplitude Zeeman force h sin(theta - phi) applies at the organism's sensory amplitudes",
+  "verdict": "PARTIAL",
+  "lean_prediction": "phase velocity from the clamp = -h sin(theta - phi) independent of amplitude",
+  "organism_output": "organism phase velocity from the clamp = -(h/a) sin(theta - phi): ratio organism/Lean = 1/a exactly; a=1: median ratio 1.0000 (1/a=1.0000, max err 8.2e-15); a=2.2: median ratio 0.4545 (1/a=0.4545, max err 1.3e-14); a=4.77: median ratio 0.2096 (1/a=0.2096, max err 4.3e-15)",
+  "tolerance": "1e-10",
+  "test_file": "test_SpineDrive.py",
+  "hypothesis_gaps": "Hypothesis gap (amplitude): a clamped sensory unit sits at a ~ 2.2 (clamp 6) or ~ 4.8 (clamp 96, observed in the v0.9 guard check), so its dynamical phase stiffness is h/a, not h. The EQUILIBRIUM torque balance is amplitude-free (the amplitude cancels in h sin(delta) = tangential back-action), which is why ReciprocalBackAction's stationary bound still applies (see that test).",
+  "notes": "The phase-only clamp mode of v09/body_modes.py (an exact tangential rotation that keeps amplitude fixed) is the organism-side realisation of the Lean's unit-amplitude Zeeman field."
+ }
+]

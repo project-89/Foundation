@@ -1,0 +1,118 @@
+{
+ "module": "RewardGatedSuccessorCredit",
+ "overall": "MISMATCH",
+ "rows": [
+  {
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "failure_no_write",
+    "credit_live",
+    "rewarded_refinement",
+    "terminal_consumes_all"
+   ],
+   "organism_symbols": [
+    "learners_w1.RewardSegEP.depress",
+    "learners_w1.RewardSegEP.crm_key",
+    "learners_w1.RewardSegEP.episode",
+    "learners_v010_dev.V010.episode"
+   ],
+   "check": "failure_no_write: with reward = false the memory is exactly unchanged (finish m false = empty m.memory)",
+   "verdict": "MISMATCH",
+   "lean_prediction": "reward = false  =>  K_after = K_before exactly (max|dK| = 0): a failed episode writes nothing.",
+   "organism_output": "Forced failure on a register with output bonds (0 EP write calls): max|dC| = 0.0830 != 0. Output (H-L) bonds were multiplied by (1 - rho): ||H-L after|| / ||H-L before|| = 0.500000 with rho = 0.5 (max deviation from exactly (1-rho)*before = 0.0e+00); the register's key bonds (P-H) also changed by ||dC_PH|| = 0.2785 because crm_key refreshes the key from every presentation before the reward is known; the register was un-committed (committed = False, streak = 0).",
+   "tolerance": "exact: depression factor checked to float rounding (1e-12); 'no write' is a zero test on max|dC|",
+   "test_file": "test_RewardGatedSuccessorCredit.py",
+   "hypothesis_gaps": "Lean credit has no failure branch: the only effect of reward = false is that the latch is consumed. The organism adds (i) a reward-free key write (addressing) and (ii) a failure-driven output depression, which are not in the Lean model.",
+   "notes": "BY DESIGN (learners_w1 docstring): an 'away' nudge is useless because MOUTH is global-phase invariant, so the learner depresses instead. Consequence for the Lean<->organism map: credit_live / rewarded_refinement describe only the success branch; no Lean theorem bounds the depression step (a contraction of the H-L block by 1-rho, which can only shrink the bank and cannot move it toward another action). SUGGESTED LEAN STATEMENT: monotone decrease of |K_HL| under depress and preservation of the sign pattern."
+  },
+  {
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "same_local_information",
+    "terminal_consumes_all",
+    "return_consumed_once",
+    "credit_live",
+    "rewarded_refinement"
+   ],
+   "organism_symbols": [
+    "learners_w1.RewardSegEP.episode",
+    "learners_v010_dev.V010.episode",
+    "learners_2s.TwoSystemEP.write"
+   ],
+   "check": "Credit depends only on the local episode record and ONE Boolean return; the hidden target map never enters; a success writes toward the executed action",
+   "verdict": "MATCH",
+   "lean_prediction": "The student's terminal operation has an executed pair and one Boolean return, not a target map (same_local_information): identical local latch + identical return => identical jobs; each return is consumed once.",
+   "organism_output": "10 episodes on one cue with the SAME Boolean reward sequence [True, False, True, True, False, True, False, False, True, True] (independent of the action), run in three worlds (two sealed stubs whose hidden `rule` raises on access, and the real World1): final coupling matrices bit-identical = True; reward_fn called exactly once per episode = True; EP write calls on the success path = 6 with sign s in [1.0]; each write's target equals codes[a_taken] of the corresponding success episode: True (write_targets = [0, 0, 2, 0, 3, 3], successes took [0, 0, 2, 0, 3, 3]).",
+   "tolerance": "exact (np.array_equal on C; array_equal on code vectors)",
+   "test_file": "test_RewardGatedSuccessorCredit.py",
+   "hypothesis_gaps": "Lean's two binary cells and conjunctive return vs the organism's one cue -> 4 actions with a single Boolean; the organism also uses the world object for action_codes only.",
+   "notes": "This is the organism's literal 'reward is a Boolean, truth lives only in the world' contract (world1 docstring), checked by sealing the rule, not by reading the code."
+  },
+  {
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "credit_live",
+    "rewarded_refinement",
+    "reward_improves_each_task (RewardCreditControls)"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010.respond",
+    "learners_v092.TwoSystemV092._absorb (via sleep)",
+    "learners_v091.TwoSystemV091.respond"
+   ],
+   "check": "After rewarded episodes the credited memory is what a fresh query reads (immediately)",
+   "verdict": "PARTIAL",
+   "lean_prediction": "credit_live / rewarded_refinement: right after the rewarded finish the memory equals learned(task) and fresh-query risk is already below chance; no further consolidation step is needed to read it.",
+   "organism_output": "3 cues x 16 rewarded episodes (committed registers = 3; P_unit is None before sleep: True), accuracy of the organism's own respond() on 24 fresh noisy presentations per cue: BEFORE any sleep 0.278 (= untrained chance level, the credited registers are not consulted); AFTER one sleep (dense replay shortened to s_replay = 8, which also runs _absorb and builds the familiarity table P_unit/theta_fam) 1.000 (per cue [1.0, 1.0, 1.0]).",
+   "tolerance": "descriptive; chance level 0.25 with 72 presentations per condition has sd 0.05",
+   "test_file": "test_RewardGatedSuccessorCredit.py",
+   "hypothesis_gaps": "Lean's readout (readSuccessor) reads K directly. The organism's read path is arbitrated by a familiarity table that is only built at sleep (V010.respond returns the dense-organ read while P_unit is None), so credit becomes readable at the next sleep, not at the episode.",
+   "notes": "In every registered harness a sleep follows each 16-episode day, which hides this latency. It is a real gap between 'the memory is written' (immediate) and 'the memory is read' (after _absorb); any Lean theorem that composes credit with a fresh-query bound is silent about it. Dense-organ replay was shortened (s_replay 288 -> 8) for runtime."
+  },
+  {
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "terminal_success_probability",
+    "fair_pair_mass (SuccessorTrajectoryPushforward)",
+    "zero_physical_action_uniform"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010.respond",
+    "organism_w1.decode"
+   ],
+   "check": "Untrained success probability under the organism's own exploration is 1/4 for every hidden target",
+   "verdict": "MATCH",
+   "lean_prediction": "fairPair is uniform on the 4 outcome pairs and success(target, actual) holds iff actual = target: probability 1/4 for every target.",
+   "organism_output": "Untrained organism, 2400 respond() calls over 6 cues x 400 noisy presentations: action counts [620, 602, 572, 606] (chi2_3 = 2.04); success rate against each cue's rewarded action = 0.2350 (target 0.25, sd 0.0088).",
+   "tolerance": "statistical: |p - 1/4| <= 4 sd = 0.0354 and chi2_3 < 16.27 (p = 0.001)",
+   "test_file": "test_RewardGatedSuccessorCredit.py",
+   "hypothesis_gaps": "Lean's 1/4 is two fair bits; the organism has 4 actions, so 1/4 is one 4-ary draw. Same number, different sample space.",
+   "notes": "The untrained output slot L is decoupled from the cue (H-L bonds start at 0, direct P-L bonds are masked off), so the action is a free-phase draw and the Z4 Fourier codes make the 4 MOUTH scores exchangeable."
+  },
+  {
+   "lean_module": "RewardGatedSuccessorCredit",
+   "lean_decls": [
+    "eligibility_job_capacity",
+    "eligibility_job_bits",
+    "finite_episode_budget",
+    "frozen_delay_ladder",
+    "no_live_slot_no_credit",
+    "one_step_expires",
+    "one_step_zero_keeps_latest",
+    "first_expires_at_nine",
+    "second_still_live_at_nine",
+    "physical_acquisition_refines",
+    "physical_first_rejection_aborts"
+   ],
+   "organism_symbols": [],
+   "check": "Latch lifetimes, slot ages, delay ladder, two-start physical acquisition abort, and state/step-count ledgers",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "A 19-valued remaining-lifetime per slot, two ageing slots (first slot ages through the 9-step second query), |Slots x Jobs| = 148225 <= 2^18, 393234 + delay primitive operations per episode.",
+   "organism_output": "No such objects exist in the organism (see test_DelayedSuccessorEligibility: static scan finds no lifetime/latch names; credit is same-episode). The organism's 'two starts' analogue is the chain protocol (phase A' observe, phase B' reward), where the two phases are separated by training, not by a latch.",
+   "tolerance": "n/a",
+   "test_file": "test_RewardGatedSuccessorCredit.py",
+   "hypothesis_gaps": "SH-04b model learner (the substrate-hybrid registry) is a different program from the nursery organism.",
+   "notes": "The step budget of one organism write is 3 x 856 Langevin steps at batch 4 (free + two nudged runs), plus the 856-step search settle; the Lean ledger counts a different machine."
+  }
+ ]
+}

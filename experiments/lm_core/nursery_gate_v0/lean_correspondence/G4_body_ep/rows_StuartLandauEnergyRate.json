@@ -1,0 +1,58 @@
+[
+ {
+  "lean_module": "StuartLandauEnergyRate",
+  "lean_decls": [
+   "slPotentialGrad_inner_slFlow",
+   "abs_slResidualPower_le",
+   "slFlow_rate_nonpositive_of_residualPower_le"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift",
+   "organism_w1.langevin (T=0 step)"
+  ],
+  "check": "<grad Phi, F> = -||grad Phi||^2 + residual power, pointwise, with |residual power| <= ||grad Phi|| ||residual||",
+  "verdict": "MATCH",
+  "lean_prediction": "organism symmetric slice: residual power 0 so <grad Phi, F> = -||grad Phi||^2; raw directed slice: exact residual power term",
+  "organism_output": "symmetric: max rel. identity err 6.2e-16, Cauchy-Schwarz slack violation 0.0e+00, max |residual power| 0.00e+00; directed: max rel. identity err 1.6e-15, Cauchy-Schwarz slack violation 0.0e+00, max |residual power| 3.35e+02 (20 random states each, N=32)",
+  "tolerance": "1e-12 relative",
+  "test_file": "test_StuartLandauEnergyRate.py",
+  "hypothesis_gaps": "Real K, omega = c = 0 (the candidate has no rotation or nonisochrony), quartic radial potential (P/L units). Complex Hermitian C, inhibition and the triadic organ are outside these Lean definitions; the general first-law identity for them is checked in test_AmplitudeJointCoherenceAscent.py.",
+  "notes": "In the candidate the directed residual is identically zero (Hermitian projection), so the instantaneous energy rate equals minus the squared gradient norm: the organism's settle is a pure descent, which is the premise EP needs."
+ },
+ {
+  "lean_module": "StuartLandauEnergyRate",
+  "lean_decls": [
+   "slPotential_slFlow_hasDerivAt",
+   "slPotentialGrad_inner_slFlow"
+  ],
+  "organism_symbols": [
+   "organism_w1.langevin (T=0, dt=1e-4)"
+  ],
+  "check": "Along a trajectory matching the field, dPhi/dt = <grad Phi, F> = -||grad Phi||^2 + residual power (instantaneous only)",
+  "verdict": "MATCH",
+  "lean_prediction": "finite-difference dPhi/dt of the organism's own steps equals <grad Phi, F> at the step midpoint; symmetric slice: equals -||grad Phi||^2 and Phi never rises",
+  "organism_output": "300 organism steps (dt=1e-4): max rel. |dPhi/dt - <grad,F>| = 2.3e-04 (symmetric), 2.5e-04 (directed); symmetric slice monotone non-increasing: True; |<grad,F> - (-||grad||^2)|/||grad||^2 = 1.8e-16; directed slice max dPhi/dt = -313.963 (does not rise on this trajectory)",
+  "tolerance": "1e-3 relative (Euler step error O(dt) in the midpoint rule; dt=1e-4)",
+  "test_file": "test_StuartLandauEnergyRate.py",
+  "hypothesis_gaps": "Instantaneous statement only (Lean scope: no sustained descent, stability or convergence); the 300-step window is a spot check, not a convergence claim.",
+  "notes": "On the organism's slice (symmetric, omega = c = 0) the Lean rate is a strict Lyapunov descent along the T=0 settle."
+ },
+ {
+  "lean_module": "StuartLandauEnergyRate",
+  "lean_decls": [
+   "slFlow_rate_nonpositive_of_residualPower_le",
+   "abs_slResidualPower_le"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift (raw directed C)"
+  ],
+  "check": "residualPower <= ||grad||^2 implies <grad Phi, F> <= 0 (sufficient condition); nothing is claimed beyond it (no sustained descent)",
+  "verdict": "MATCH",
+  "lean_prediction": "implication holds on every applicable random directed state; the energy may rise outside the condition",
+  "organism_output": "implication held on 300/300 applicable random states (worst rate +0.0e+00); hill-climb on a strongly directed 4-ring: max rate found +52.73 > 0 (energy rises), organism raw flow on the same embedded state gives +52.73",
+  "tolerance": "1e-9",
+  "test_file": "test_StuartLandauEnergyRate.py",
+  "hypothesis_gaps": "The rising state is reachable only by feeding the organism a non-Hermitian C, which its write path projects away; the claim 'the energy can rise' is an existence fact about the Lean field, not asserted by the Lean file itself.",
+  "notes": "Illustrates why the guard matters: a non-reciprocal organism would not be a Lyapunov system, and EP (an equilibrium identity) would have no ensemble to speak about."
+ }
+]

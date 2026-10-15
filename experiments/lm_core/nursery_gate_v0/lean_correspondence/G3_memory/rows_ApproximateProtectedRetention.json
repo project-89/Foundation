@@ -1,0 +1,28 @@
+[
+ {
+  "lean_module": "ApproximateProtectedRetention",
+  "lean_decls": [
+   "abs_priorReadout_sub_le_of_norm_sub_le",
+   "approximateProtectedRetention",
+   "approximateProtectedRetention_unit",
+   "observedProtectedForgetting_le",
+   "abs_addressedTargetError_sub_le_of_norm_sub_le",
+   "physicalTargetError_le_regularizedFactor_add",
+   "observedTargetError_le_regularizedFactor_add"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write + learners_v011_dev.V011d.engage (register store)",
+   "v05.energy / organism_w1.pair_moments",
+   "learners_v08._sleep_v08 (dense-store EP replay write)",
+   "organism_w1.triad_drift / triple_moments"
+  ],
+  "check": "Register store: epsilon = 0 under gated engagement (forgetting exactly 0) and the energy-readout bound under quench-only engagement; dense store: epsilon = distance of the organism's real sleep write to the closest Lean ridge-protected ideal, then |forgetting| <= epsilon for all protected readouts and the target-error bound",
+  "verdict": "PARTIAL",
+  "lean_prediction": "|<physicalAfter,cue a> - <before,cue a>| <= epsilon ||cue a||; |target error after| <= lambda/(E+lambda)|error before| + epsilon ||newCue||",
+  "organism_output": "registers/gated: epsilon 0.0, forgetting 0.0; quench-only: forgetting 0.467471 <= bound 622.992341; dense store: epsilon 0.07576 (0.98 of the write, lambda*=25.1), max forgetting/epsilon 0.837191 (<=1), target-error bound ratio 0.945562 (<=1)",
+  "tolerance": "exact 0.0 for gated registers; 1e-9 slack on deterministic Cauchy-Schwarz inequalities",
+  "test_file": "test_ApproximateProtectedRetention.py",
+  "hypothesis_gaps": "The inequalities are Cauchy-Schwarz facts and hold for any state pair, so they cannot fail; what the check adds is the organism's actual epsilon: exactly 0 for the segregated store under gated engagement (retention is exact, not merely bounded) and a LARGE epsilon (a sizeable fraction of the write) for the dense store, whose real write is not close to any ridge-protected ideal. The theorem requires the protected cues to be orthonormal and the ideal to be the exact ridge update; the organism's protected readout is a settled, thresholded answer and its committed memories are noisy masked presentations. observedProtectedForgetting_le (observation errors) is NOT exercised: the organism's observable (decoded accuracy over few settles) is not a bounded-error observation of the linear readout.",
+  "notes": "The bound is not predictive for the organism: for registers it is loose by orders of magnitude (the exact statement is epsilon = 0), for the dense store epsilon is of the order of the write itself. The useful quantity is epsilon: it measures how far the real sleep write is from a protected write (0.98 of its size). VERDICT NOTE (independent audit): PARTIAL, not MATCH -- the inequality rows rest on Cauchy-Schwarz facts that hold for any write (mutation: random noise in the dense write still passes). 4/4 sub-checks pass; runtime 5.5s."
+ }
+]

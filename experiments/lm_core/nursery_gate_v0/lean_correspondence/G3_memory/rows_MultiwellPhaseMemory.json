@@ -1,0 +1,26 @@
+[
+ {
+  "lean_module": "MultiwellPhaseMemory",
+  "lean_decls": [
+   "multiwellPhasePotential_line_hasDerivAt_zero",
+   "multiwellPhasePotential_insert_preserves_prior_stationarity",
+   "multiwellStoredCurvatureWeight_insert",
+   "multiwellStoredCurvatureWeight_insert_eq_zero_of_cos_eq_one",
+   "phaseMemoryFactor_eq_zero_of_realizes"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift / v05.organism.drift (bilinear pair drift)",
+   "v05.energy",
+   "organism_w1.triad_drift (energy linear in T)",
+   "(none: no product-of-cosines carrier)"
+  ],
+  "check": "AST scan for a product-of-wells energy in the body code; Lean multiwell reference behaviour on the organism-sized 16-site/120-edge graph; the organism's additive carrier (fast_drift) under insertion of orthogonal vs overlapping memories",
+  "verdict": "NOT_IMPLEMENTED",
+  "lean_prediction": "multiwell product: every stored pattern stays stationary under insertion of any memory, prior curvature multiplied by (1 - cos(gap difference))",
+  "organism_output": "no cos/prod in the energy modules; reference multiwell gradient after insertion 8.078e-22; additive carrier tangential force on the prior pattern: orthogonal memory 5.257e-15, overlapping memories [('noisy copy kappa=8', 0.91, 21.371786), ('noisy copy kappa=4', 0.87, 19.638483), ('factor-world sibling (overlap 1/2)', 0.5, 13.2)]",
+  "tolerance": "1e-12 for the organism-drift fixed point and orthogonal control; 1e-7 for finite-difference multiwell gradients",
+  "test_file": "test_MultiwellPhaseMemory.py",
+  "hypothesis_gaps": "Not implemented: the organism has no nonlinear (product) phase carrier. Its memories are additive (pair coupling linear in what is stored, dense organ linear in T) or bond-disjoint (registers), so overlap-immune stationarity is obtained, if at all, by orthogonal codes (the Z4 action codes: M4 control) and segregation, never by a multiwell product. The Lean file itself disclaims basin stability, addressability and capacity (curvature may vanish; hybrid zero-energy patterns exist), so no capability claim is at stake. Stationarity here is the phase-tangential force of the isolated-memory fixed point of the organism's drift (inhibition off); the organism never stores sensory patterns on shared pair bonds.",
+  "notes": "Documented contrast: with the organism's own drift, an overlapping second memory destroys phase-stationarity of the first in proportion to the overlap (forces [21.371786, 19.638483, 13.2]) whereas the multiwell product keeps it exactly (M5) and pays with curvature (M2). This is the same trade as RetentionPlasticity seen from the nonlinear side and explains why the organism segregates instead. Potential (unbuilt) lever: a multiwell-type shared carrier would give overlap-immune retention of fixed points but not of basins. 6/6 sub-checks pass; runtime 0.1s."
+ }
+]

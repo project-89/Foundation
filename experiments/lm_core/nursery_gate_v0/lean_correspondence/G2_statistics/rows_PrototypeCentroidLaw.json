@@ -1,0 +1,172 @@
+[
+ {
+  "lean_decls": [
+   "S_law_eq",
+   "fresh_match_sq",
+   "norm_sq_sum",
+   "inner_sum_fresh",
+   "inner_sum_member",
+   "sum_gram_row"
+  ],
+  "organism_symbols": [
+   "v09/learners_v010_dev.py:S_law",
+   "v09/learners_v010_dev.py:theta_join",
+   "v09/learners_v010_dev.py:_F",
+   "v09/learners_v010_dev.py:_R1",
+   "v09/learners_v012_dev.py:V012e._confirm_change (match arithmetic)",
+   "v09/learners_v013_dev.py:_coherent"
+  ],
+  "check": "(a) organism S_law(n), theta_join(n), f*R0(4)^2 equal the Lean closed form c/sqrt(1/n+(1-1/n)c) for n=1..500 and 1e3..1e6; (b) V012e._confirm_change on exactly equicorrelated unit vectors (random unitary, c in {.1,.25,c*,.6,.9}, n=3..64): fresh match m_f = S_c(n), fresh^2 = n c^2/(1+(n-1)c), leave-one-out mean = S_c(n-1).",
+  "verdict": "MATCH",
+  "lean_prediction": "S(n)=c/sqrt(1/n+(1-1/n)c) with c=f R0(4)^2=0.497114199834; fresh^2=n c^2/(1+(n-1)c); LOO = S(n-1)",
+  "organism_output": "max|S_law-Lean|=3.33e-16; max|theta_join-Lean|=2.22e-16; |f R1^2 - c|=2.22e-16; |P95-Lean|=0.00e+00; equicorrelated (35 cases): max|m_f-S(n)|=3.33e-16, max|m_f^2-fresh^2|=6.66e-16, max|LOO-S(n-1)|=5.55e-16; organism S_law vs its own match arithmetic 4.44e-16; _coherent(2 members at overlap c*)=False (S(1)=0.4971 < theta_join(2)=0.5036), _coherent(3 members)=True",
+  "tolerance": "1e-10 absolute (float64 algebra; the organism's Bessel ratio is a continued fraction, scipy's iv is independent)",
+  "hypothesis_gaps": "Lean works in a real inner-product space with EXACT equicorrelation; the organism uses |complex overlap| of masked von Mises presentations whose overlaps are random with mean ~c (see the realized-world row). c = f R0^2 uses the nominal f = 2/3 while W1 masks round(16/3) = 5 of 16 sites (observed fraction 11/16). OUTSIDE THE HYPOTHESES the exact equalities do not apply and the formula becomes a mean-field value that underestimates the realized fresh match by 0.02-0.03 (the 'S(n) vs realized fresh match' row).",
+  "notes": "Closed-form agreement is exact; the organism's S(n) IS the Lean fresh match in the equicorrelated model. LEAN->ORGANISM: S(n) and theta_join(n) were derived from the L1 law (DERIVATION_MAP D2) and drive V010g/h joins, V011a's evidence floor, V010z2._theta_merge and V013d._coherent; this module supplies the exact algebra after the fact (no code change resulted). Side effect worth noting: two members at exactly the mean overlap c* do NOT pass V013d's coherence rule (S(1)=c < theta_join(2)); a genuine pair passes only when its realized overlap exceeds the mean (see realized-world row: 64% of genuine pairs).",
+  "lean_module": "PrototypeCentroidLaw",
+  "test_file": "test_PrototypeCentroidLaw.py"
+ },
+ {
+  "lean_decls": [
+   "member_match_sq",
+   "inner_sum_member",
+   "in_sample_bias_pos"
+  ],
+  "organism_symbols": [
+   "v09/learners_v012_dev.py:V012c._confirm_change (in-sample own mean)",
+   "v09/learners_v012_dev.py:V012e._confirm_change (leave-one-out own mean)"
+  ],
+  "check": "exact equicorrelated model: V012c's own mean = member match sqrt((1+(n-1)c)/n); member^2 - fresh^2 = (1-c)(1+(2n-1)c)/(n(1+(n-1)c)) > 0; at the organism's quantile the in-sample test BLOCKS every genuine presentation (sd=0) while the LOO test (V012e) passes it.",
+  "verdict": "MATCH",
+  "lean_prediction": "member^2=(1+(n-1)c)/n > fresh^2=n c^2/(1+(n-1)c); at n=32, c*=0.4971: member-fresh = 0.02194",
+  "organism_output": "max|V012c own mean - member|=3.33e-16; max|(member^2-fresh^2)-Lean|=3.33e-16; bias>0 in all 30 cases: True; decisions V012c=blocked / V012e=pass in all 30 cases: True; n=32 in-sample inflation (Lean) = 0.0219 vs D72 trace estimate ~0.025",
+  "tolerance": "1e-10 absolute for the identities; the decision flip is exact (no tolerance)",
+  "hypothesis_gaps": "Exact equicorrelation (sd = 0) is the Lean model. OUTSIDE it (random overlaps) the direction of the bias survives and its size is the mean-field value, 7-10% above the realized bias (next row); the decision flip is then statistical (rates in OrganismStatisticalTests).",
+  "notes": "This is the Lean statement of the defect V012e repaired (V012c scored each own presentation against a centroid containing it). PROVENANCE: the repair came from the D72 empirical trace in v12/DESIGN.md (blocked genuine revisions on seeds 107/113, in-sample inflation estimated ~+0.025 at n=32); PrototypeCentroidLaw.lean states the law that explains it and cites the v0.12/v0.13 tests as already existing, so here the Lean CONFIRMS and sizes an empirical repair rather than driving it. n=32 inflation: Lean 0.0219 (mean-field) vs D72 ~0.025 vs realized ~0.020 (next row).",
+  "lean_module": "PrototypeCentroidLaw",
+  "test_file": "test_PrototypeCentroidLaw.py"
+ },
+ {
+  "lean_decls": [
+   "in_sample_bias_pos",
+   "member_match_sq",
+   "fresh_match_sq"
+  ],
+  "organism_symbols": [
+   "v09/learners_v012_dev.py:V012c._confirm_change",
+   "v09/learners_v012_dev.py:V012e._confirm_change",
+   "world1.py:World1.present",
+   "v09/learners_v091.py:unit_obs"
+  ],
+  "check": "same two organism tests on 1500 real W1 presentation sets per n (n=3,4,8,16,32): sign and size of the in-sample bias, and the ordering in-sample > fresh(n) > LOO(n).",
+  "verdict": "PARTIAL",
+  "lean_prediction": "in-sample > fresh strictly (bias = sqrt((1+(n-1)c)/n) - S(n) > 0, e.g. 0.2056 at n=3, 0.0219 at n=32); LOO(n) = S(n-1) < S(n)",
+  "organism_output": "[{\"n\": 3, \"in_sample\": 0.8279, \"fresh\": 0.6371, \"loo\": 0.608, \"lean_member\": 0.8153, \"lean_S_n\": 0.6097, \"lean_S_nm1\": 0.5746, \"bias_real\": 0.1907, \"bias_lean\": 0.2056, \"rel_err\": -0.072}, {\"n\": 4, \"in_sample\": 0.8037, \"fresh\": 0.6574, \"loo\": 0.6402, \"lean_member\": 0.7892, \"lean_S_n\": 0.6299, \"lean_S_nm1\": 0.6097, \"bias_real\": 0.1464, \"bias_lean\": 0.1593, \"rel_err\": -0.081}, {\"n\": 8, \"in_sample\": 0.7649, \"fresh\": 0.689, \"loo\": 0.6833, \"lean_member\": 0.7483, \"lean_S_n\": 0.6643, \"lean_S_nm1\": 0.659, \"bias_real\": 0.0759, \"bias_lean\": 0.084, \"rel_err\": -0.096}, {\"n\": 16, \"in_sample\": 0.7458, \"fresh\": 0.7071, \"loo\": 0.7052, \"lean_member\": 0.727, \"lean_S_n\": 0.6838, \"lean_S_nm1\": 0.6824, \"bias_real\": 0.0387, \"bias_lean\": 0.0432, \"rel_err\": -0.104}, {\"n\": 32, \"in_sample\": 0.7357, \"fresh\": 0.7157, \"loo\": 0.7154, \"lean_member\": 0.7161, \"lean_S_n\": 0.6942, \"lean_S_nm1\": 0.6938, \"bias_real\": 0.0201, \"bias_lean\": 0.0219, \"rel_err\": -0.086}]",
+  "tolerance": "direction exact; magnitude within 25% of the mean-field formula (realized overlaps are random, Jensen + modulus terms)",
+  "hypothesis_gaps": "Random overlaps: the organism's S(n) is the model value at the mean, not an expectation of the ratio (Lean SCOPE). Modulus of a complex overlap is used (positively biased vs the real part). Nominal f=2/3 vs actual 11/16 observed.",
+  "notes": "Direction holds in every cell; relative error of the Lean bias formula runs -0.104 to -0.072 (the formula OVERSTATES the realized bias by 7-10%; at n=32 realized 0.0201 vs formula 0.0219). LOO(n) tracks fresh(n-1) as exchangeability demands (an exact statement for iid presentations, stronger than the equicorrelated model).",
+  "lean_module": "PrototypeCentroidLaw",
+  "test_file": "test_PrototypeCentroidLaw.py"
+ },
+ {
+  "lean_decls": [
+   "S_law_mono",
+   "S_law_lt_sqrt_c"
+  ],
+  "organism_symbols": [
+   "v09/learners_v010_dev.py:S_law",
+   "v09/learners_v010_dev.py:theta_join"
+  ],
+  "check": "S_law(n) nondecreasing for n=1..20000, S_law(n)^2 < c = f R0^2, S_law(1e9)^2 -> c; theta_join nondecreasing.",
+  "verdict": "MATCH",
+  "lean_prediction": "S(n)^2 = n c^2/(1+(n-1)c) nondecreasing in n and < c, limit c",
+  "organism_output": "S monotone=True; theta_join monotone=True; max S^2=0.497089 < c=0.497114: True; S(1e9)^2=0.497114199 (rel err 1.0e-09)",
+  "tolerance": "monotonicity to 1e-15 float noise; limit to 1e-6 relative",
+  "hypothesis_gaps": "none beyond the model value c; monotonicity and the bound are properties of the formula. OUTSIDE the hypotheses (realized matches) monotonicity in n also holds (table in the 'S(n) vs realized fresh match' row: fresh match rises 0.607 -> 0.706 from n=2 to n=16).",
+  "notes": "Consequence used by the organism: bigger prototypes are held to a higher own-boundary theta_join(n) (0.5036 at n=2 -> 0.5634 at n=32).",
+  "lean_module": "PrototypeCentroidLaw",
+  "test_file": "test_PrototypeCentroidLaw.py"
+ },
+ {
+  "lean_decls": [
+   "norm_sq_sum",
+   "inner_sum_fresh",
+   "inner_sum_member"
+  ],
+  "organism_symbols": [
+   "v09/learners_v010_dev.py:V010z2._theta_merge (same expression S_law(n1)*S_law(n2)/(_F*_R1**2))",
+   "v09/learners_v011_dev.py:V011b._retire_stale (also uses _theta_merge)"
+  ],
+  "check": "two-group overlap |<sum_1 u, sum_2 u>|/(||sum_1||*||sum_2||) in the equicorrelated model equals S(n1) S(n2)/c (the organism's key-vs-key law).",
+  "verdict": "MATCH",
+  "lean_prediction": "<sum_1,sum_2> = n1 n2 c with the Lean norms => overlap = n1 n2 c/sqrt(n1(1+(n1-1)c) n2(1+(n2-1)c)) = S(n1)S(n2)/c",
+  "organism_output": "max|exact overlap - S_law(n1)S_law(n2)/(f R1^2)| = 3.33e-16 over 6 (n1,n2) pairs",
+  "tolerance": "1e-10 absolute",
+  "hypothesis_gaps": "Same equicorrelated/mean-field model; the cross-group correlation is assumed equal to the within-group c (same stimulus). OUTSIDE it: see the register-key row.",
+  "notes": "OUTSTANDING LEAN POINT: this two-group law (theta_merge: key-vs-key boundary at commit) is used by V013d via V010z2._theta_merge and V011b._retire_stale but is not a theorem in PrototypeCentroidLaw.lean. It follows from the same Gram algebra (norm_sq_sum + a bilinear inner_sum) and is a 3-line addition.",
+  "lean_module": "PrototypeCentroidLaw",
+  "test_file": "test_PrototypeCentroidLaw.py"
+ },
+ {
+  "lean_decls": [
+   "norm_sq_sum",
+   "inner_sum_fresh"
+  ],
+  "organism_symbols": [
+   "v09/learners_v010_dev.py:_key_overlap",
+   "w1/learners_w1.py:RewardSegEP.crm_key",
+   "v09/learners_v010_dev.py:V010z2._theta_merge"
+  ],
+  "check": "the same law against the organism's REGISTER KEYS: two registers each fed n1 and n2 presentations (crm_key running mean) of the same W1 cue, 12 trials, organism's _key_overlap vs S(n1) S(n2)/c.",
+  "verdict": "PARTIAL",
+  "lean_prediction": "mean-field same-stimulus key overlap = S(n1)S(n2)/c (0.664 at (2,2), 0.888 at (8,8))",
+  "organism_output": "[{\"n1\": 2, \"n2\": 2, \"key_overlap\": 0.7484, \"law\": 0.6641, \"gap\": 0.0843}, {\"n1\": 4, \"n2\": 4, \"key_overlap\": 0.8574, \"law\": 0.7981, \"gap\": 0.0592}, {\"n1\": 8, \"n2\": 8, \"key_overlap\": 0.9219, \"law\": 0.8877, \"gap\": 0.0342}, {\"n1\": 2, \"n2\": 8, \"key_overlap\": 0.8069, \"law\": 0.7678, \"gap\": 0.0391}, {\"n1\": 4, \"n2\": 8, \"key_overlap\": 0.8827, \"law\": 0.8418, \"gap\": 0.041}]",
+  "tolerance": "agreement within 0.10 absolute (register keys are not the digital centroid)",
+  "hypothesis_gaps": "The Lean/organism law models keys as centroids of masked unit presentations. A register key is a running mean of the SETTLED P-phasors e^{i theta_h} conj(w_P): the 5/16 unobserved sensory units free-run (amp ~1.3) and align to the register, so keys from different presentations agree on more sites than the masked centroid model (likely cause; not isolated here). OUTSIDE the Lean model the law underestimates the same-stimulus key overlap.",
+  "notes": "Register-key overlap exceeds the law by 0.034-0.084 (decreasing with n; 0.034 at (8,8), the commit-time regime). V010z2._theta_merge = midpoint of this 'same' term and the measured different-stimulus tail, so the merge boundary is ~0.02 low at commit-time n, i.e. slightly merge-eager (D47b/D48: similar stimuli were merged). Refinement: calibrate `same` on register keys (effective f ~ 1 in key space) rather than on masked centroids.",
+  "lean_module": "PrototypeCentroidLaw",
+  "test_file": "test_PrototypeCentroidLaw.py"
+ },
+ {
+  "lean_decls": [
+   "S_law_eq",
+   "fresh_match_sq"
+  ],
+  "organism_symbols": [
+   "v09/learners_v010_dev.py:S_law",
+   "v09/learners_v010_dev.py:theta_join",
+   "v09/learners_v013_dev.py:_coherent",
+   "world1.py:World1.present"
+  ],
+  "check": "S(n) (organism mean-field) vs the realized fresh match |<centroid_n, u>| on iid W1 presentations, n=2..16 (3000 sets each); realized mean pair overlap vs c; fraction of GENUINE n-member prototypes that pass V013d's _coherent.",
+  "verdict": "PARTIAL",
+  "lean_prediction": "S(n)=c/sqrt(1/n+(1-1/n)c) with c=f R0^2=0.4971",
+  "organism_output": "realized pair overlap: real part mean 0.5118 (11/16 R0^2 = 0.5126; f=2/3 gives c=0.4971), modulus mean 0.5329; per n: [{\"n\": 2, \"fresh_real\": 0.6066, \"S_n\": 0.5746, \"gap\": 0.032, \"genuine_coherent\": 0.639, \"theta_join\": 0.5036}, {\"n\": 3, \"fresh_real\": 0.6369, \"S_n\": 0.6097, \"gap\": 0.0272, \"genuine_coherent\": 0.922, \"theta_join\": 0.5212}, {\"n\": 4, \"fresh_real\": 0.6564, \"S_n\": 0.6299, \"gap\": 0.0265, \"genuine_coherent\": 0.988, \"theta_join\": 0.5313}, {\"n\": 8, \"fresh_real\": 0.6886, \"S_n\": 0.6643, \"gap\": 0.0243, \"genuine_coherent\": 1.0, \"theta_join\": 0.5485}, {\"n\": 16, \"fresh_real\": 0.7061, \"S_n\": 0.6838, \"gap\": 0.0223, \"genuine_coherent\": 1.0, \"theta_join\": 0.5582}]",
+  "tolerance": "agreement within 0.04 absolute in the match (4-6% relative)",
+  "hypothesis_gaps": "(i) f=2/3 vs the exact observed fraction 11/16 (+3%); (ii) modulus vs real part of the complex overlap (+4%); (iii) mean-field (S evaluated at the mean overlap, not the mean of the ratio).",
+  "notes": "S(n) UNDERESTIMATES the realized fresh match by 0.022-0.032 at every n (all positive: True), so theta_join(n) sits ~0.01-0.016 below the midpoint of the realized own match and the chance tail. Refinement available from the Lean: use the exact observed fraction (11/16) and the modulus mean in c; effect is small (<0.04 in match). A genuine 2-member prototype passes the coherence rule only 64% of the time (n=2), ~92% at n=3, ~99% at n=4.",
+  "lean_module": "PrototypeCentroidLaw",
+  "test_file": "test_PrototypeCentroidLaw.py"
+ },
+ {
+  "lean_decls": [
+   "in_sample_bias_pos",
+   "member_match_sq"
+  ],
+  "organism_symbols": [
+   "v09/learners_v013_dev.py:_coherent_units",
+   "v09/learners_v013_dev.py:V013d._absorb",
+   "v09/learners_v013_dev.py:V013d._id_unit",
+   "v09/learners_v013_dev.py:_coherent (the filter DOES use leave-one-out)"
+  ],
+  "check": "12 W1 stimuli x n members (n=3,6,12,32; 20 replicates): the organism's own _coherent_units boundary theta_fam (median IN-SAMPLE member match + max cross-action prototype overlap)/2 vs the same midpoint rule with the Lean's unbiased (leave-one-out) own match; fraction of 1200 fresh genuine presentations and of 1200 unrelated random cues per replicate that clear each boundary through the organism's read statistic max|P_unit . u|.",
+  "verdict": "PARTIAL",
+  "lean_prediction": "in-sample member match exceeds the fresh match (in_sample_bias_pos), so a boundary built from it sits above the own/other midpoint by ~half the bias; the LOO correction is the Lean's remedy",
+  "organism_output": "[{\"n\": 3, \"theta_fam_organism\": 0.6445, \"theta_fam_loo\": 0.5507, \"shift\": 0.0938, \"genuine_familiar_organism\": 0.426, \"genuine_familiar_loo\": 0.771, \"novel_familiar_organism\": 0.0068, \"novel_familiar_loo\": 0.0589}, {\"n\": 6, \"theta_fam_organism\": 0.6441, \"theta_fam_loo\": 0.5906, \"shift\": 0.0535, \"genuine_familiar_organism\": 0.698, \"genuine_familiar_loo\": 0.891, \"novel_familiar_organism\": 0.0077, \"novel_familiar_loo\": 0.03}, {\"n\": 12, \"theta_fam_organism\": 0.6352, \"theta_fam_loo\": 0.6086, \"shift\": 0.0266, \"genuine_familiar_organism\": 0.869, \"genuine_familiar_loo\": 0.932, \"novel_familiar_organism\": 0.0064, \"novel_familiar_loo\": 0.0143}, {\"n\": 32, \"theta_fam_organism\": 0.6215, \"theta_fam_loo\": 0.6115, \"shift\": 0.0101, \"genuine_familiar_organism\": 0.945, \"genuine_familiar_loo\": 0.958, \"novel_familiar_organism\": 0.0109, \"novel_familiar_loo\": 0.0146}]",
+  "tolerance": "direction exact; magnitudes are Monte-Carlo means over 20 replicates (se < 0.003)",
+  "hypothesis_gaps": "Lean: exact bias formula in the equicorrelated model; here measured on real W1 presentations. The correction has not been applied to theta_fam, only to the identity test (V012e) and the coherence filter (V013d._coherent). Whether the stricter boundary is protective is NOT established: D75/D79 report that LOWERING the familiarity boundary (V013b's fixed theta_join) cost G2 by 0.11 because novel combinations then count as familiar.",
+  "notes": "RESIDUAL IN-SAMPLE BIAS (Lean-identified, small except for young prototypes): the organism's theta_fam is 0.010-0.094 above the unbiased midpoint (n=32: 0.010; n=6: 0.053; n=3: 0.094). Consequence: only 70% of fresh presentations of a 6-member prototype are called familiar (LOO boundary: 89%); 94% at n=32. The same bias is in V012d's _absorb/_id_unit lineage. This is a Lean->organism IMPROVEMENT CANDIDATE, not an adopted change: test the LOO boundary on G2 (novel combinations) and R4 before touching a registered candidate.",
+  "lean_module": "PrototypeCentroidLaw",
+  "test_file": "test_PrototypeCentroidLaw.py"
+ }
+]

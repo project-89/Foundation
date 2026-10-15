@@ -1,0 +1,23 @@
+[
+ {
+  "lean_module": "AddressedBankRobustness",
+  "lean_decls": [
+   "addressedBank_query_error_le",
+   "addressedBank_query_error_zero"
+  ],
+  "organism_symbols": [
+   "organism_w1.triad_drift",
+   "organism_w1.triple_moments",
+   "world1.World1.present (kappa=4, 1/3 mask)",
+   "world1.make_bandit_world"
+  ],
+  "check": "Dense-organ bank read under the world's own query noise: literal Lean bound on 8 orthonormal pair-feature cues (8 x 200 draws x 16 outputs) and the hypothesis-free Lipschitz form on the world's 24 non-orthonormal cues (3 seeds x 24 x 200 draws x 16 outputs)",
+  "verdict": "MATCH",
+  "lean_prediction": "|<bank,query> - payload a| <= ||bank|| * ||query - cue a|| (orthonormal cues); 0 at query = cue a",
+  "organism_output": "Part1: 0/25600 violations, median err/bound 0.22194; bank norm sqrt120*||T_i|| matches Lean to 2.22e-16; Part2b (24 real cues): 0/230400 violations, median ratio 0.139468; Part2a literal-form violations 0/230400",
+  "tolerance": "1e-12 absolute slack on a deterministic inequality (float64); 0 violations required",
+  "test_file": "test_AddressedBankRobustness.py",
+  "hypothesis_gaps": "The Lean theorem needs an orthonormal cue family; the organism's real cues (24 random-phase cues in the 120-d pair-feature space) have max |complex Gram - I| = 0.503026, so <bank,cue a> != payload a and the literal statement is not guaranteed there (observed literal-form violations: 0/230400); only the hypothesis-free form is a theorem for them. The bound is a worst-case Lipschitz bound: it is loose (median err/bound 0.22194 in Part 1) and gives no noise law / accuracy prediction. Real inputs also zero all pair features that touch a masked site, so the 'query' moves in norm as well as direction. The organism's answer is a thresholded (phase-only) function of this readout, which the bound does not address.",
+  "notes": "The organism's drive is exactly the bank-linear functional the theorem bounds (R0: realized bank norm equals Lean's). The inequality is a Cauchy-Schwarz identity-level fact, so it cannot fail on a linear read path; its value is confirming that no hidden nonlinearity sits between the world's noisy presentation and triad_drift. 4/4 sub-checks pass; runtime 0.9s."
+ }
+]

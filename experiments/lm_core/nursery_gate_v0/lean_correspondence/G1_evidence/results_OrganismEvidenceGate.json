@@ -1,0 +1,202 @@
+{
+ "module": "OrganismEvidenceGate",
+ "rows": [
+  {
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "vstep",
+    "vstat",
+    "run",
+    "foldl_vstep_le"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011a._tau",
+    "learners_v011_dev.V011a._floor_eps",
+    "learners_v011_dev.V011c._run_eps",
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v010_dev.V010z4.episode",
+    "learners_v011_dev.V011a.episode",
+    "learners_v011_dev.c_tau",
+    "learners_v013_dev.V013d"
+   ],
+   "check": "Step-by-step: drive the organism's REAL episode chain (V013NoIdentityCheck = V013d with the identity test off; an authority-memory variant that executes V010w._authority_episode; and V013d itself on noisy cues with the identity test live) with Boolean outcome sequences and random presentation intervals; after EVERY routed presentation compare the gate statistic with the Lean fold S_j = vstep(inc_j, S_{j-1}, (lam_j, fail_j)), lam_j = exp(-dt_j/(C_tau * iv_j)) computed from the observed intervals, and the open/closed decision with S_j >= log(1/alpha).",
+   "verdict": "PARTIAL",
+   "lean_prediction": "S_j = lam_j S_{j-1} + inc_j on a failure, 0 on a success; the gate is open iff S >= h (ONE inc per list)",
+   "organism_output": "14000 steps (5 interval/age/failure-rate scenarios + 2000 authority-path steps, 2000 authority episodes executed) and 3000 V013d steps with noisy cues (1 opens, 1 identity-test deferrals): max |S_org - vstep| = 8.9e-16 (V013d: 8.9e-16); decision mismatches = 0 (V013d: monotonicity violations 0, illegal deferrals 0); eps_run mismatches = 0; interval-EMA mismatches = 0; vstat_le_run violations = 0. STRICT single-increment vstat (inc = the first failure's increment): runs starting at the floor (eps_hat <= 0.1): 1/18 deviate (max 0.124; they deviate only when the advanced counters lift eps_hat over the floor); eps_hat above the floor: 631/631 runs used a second, different increment (max deviation 0.351). Negative control (organism tau scaled by 1.2, same comparison): max |S_org - vstep| = 0.146, decision mismatches = 0 (the check detects a wrong tau constant).",
+   "tolerance": "|S_org - vstep| <= 1e-11 (float64: two exp() factors vs one); decisions exact; eps_run equal to 1e-15",
+   "test_file": "test_OrganismEvidenceGate.py",
+   "hypothesis_gaps": "Lean: ONE increment inc per list. V011c refreezes eps_hat at the SECOND failure of every run (the decayed statistic is then below one failure's worth, S < log(1/floor(eps))), with the counters advanced by one failure, so inc_2 < inc_1 whenever eps_hat is above the floor; afterwards it stays constant unless a long gap decays S below one failure's worth again. The fold with the realized per-step inc_j matches exactly. Also outside Lean: protected failures (recall errors, low key match) decay S without incrementing or resetting it, and the other-action rule decays by dt-1; the V012e identity test can defer an opening (never create one).",
+   "notes": "The single-increment form of vstat is the PARTIAL part: the organism satisfies the generalized fold (inc_j per step) exactly, and the single-inc statement only while eps_hat stays at the floor alpha^(1/2) = 0.1 over the whole run (inc_1 = inc_2). Suggest generalizing vstat/vstat_le_run to a list of (lam_i, inc_i) pairs (the proofs go through with inc_max). The authority path (a separate copy of the gate in V010w._authority_episode) matches the same fold. Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  },
+  {
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "vstat_le_run",
+    "vopens_needs_run",
+    "foldl_vstep_le"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011a._tau",
+    "learners_v011_dev.V011a._floor_eps",
+    "learners_v011_dev.V011c._run_eps",
+    "learners_v010_dev.V010s._reopen_decision"
+   ],
+   "check": "Monte Carlo over random outcome streams (6 failure rates x 3 interval laws x 2 memory ages, stable AND high-failure memories): at every step the leaky statistic is <= inc_max * (trailing failure run), and every reopening is preceded by at least ceil(h/inc_max) consecutive failures (and at least K_MIN = 2).",
+   "verdict": "MATCH",
+   "lean_prediction": "vstat inc xs <= inc * run  and  h <= vstat => ceil(h/inc) <= run  (any leak factors in [0,1])",
+   "organism_output": "36 configurations, 900000 routed presentations, 847 reopenings: S <= inc_max*run violations = 0; opening before ceil(h/inc_max) failures = 0; opening before K_MIN=2 failures = 0; shortest failure run that ever opened the gate = 3",
+   "tolerance": "S <= inc_max*run + 1e-9; integer run bounds exact",
+   "test_file": "test_OrganismEvidenceGate.py",
+   "hypothesis_gaps": "inc_max is the largest floored, frozen increment actually used in the run (read from the organism's own _floor_eps/eps_run), because the organism's inc varies slightly within a run (see the vstep/vstat row). Failures are counted failures (key match above the own-stimulus floor).",
+   "notes": "Safety inherited from the ideal gate: the leak can only delay a reopening. The SMALLEST failure run that ever opened the gate is 3 = K_MIN + 1: with the floor eps >= 0.1 and a leak lam < 1 two failures can never reach h (2 inc = h only at lam = 1), so the organism is strictly more conservative than floor_forces_kmin guarantees. Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  },
+  {
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "vstat_fail_run_ge",
+    "veventually_opens",
+    "fold_fail_ge"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011a._tau",
+    "learners_v011_dev.V011a._floor_eps",
+    "learners_v011_dev.V011c._run_eps",
+    "learners_v010_dev.V010s._reopen_decision"
+   ],
+   "check": "Liveness under a variable leak: from rest, a run of failures with random intervals (4 interval laws x 3 failure-rate estimates, 200 runs each). At every step the organism's statistic must lie between the Lean lower bound inc_min * sum_{i<r} lam0^i (lam0 = smallest leak factor of the run) and the upper bound inc_max * r, and the gate must open no later than the first r at which the lower bound reaches h.",
+   "verdict": "MATCH",
+   "lean_prediction": "inc * sum_{i<r} lam0^i <= S_r <= inc * r; if every lam_i >= lam0 and h < inc/(1-lam0), the gate opens within the r at which the lower bound reaches h",
+   "organism_output": "2400 failure runs over 4 interval laws x 3 failure-rate estimates: lower/upper/guarantee violations = 0; runs that never opened = 0. Failures needed (median/max) for eps_hat = 0.1, 0.3, 0.45 respectively: constant spacing 3/3, 6/6, 13/13; geometric(mean 6) spacing 3/3, 6/8, 11/21; bimodal 3/3, 5/8, 7/14; Pareto(1.2) 3/4, 5/8, 8/15. Runs whose longest interval exceeded the mean interval iv (Lean's D <= iv violated): 27-96% in the irregular laws.",
+   "tolerance": "bounds with 1e-9 float slack; integer comparison of opening step with the guaranteed step",
+   "test_file": "test_OrganismEvidenceGate.py",
+   "hypothesis_gaps": "The guarantee is conditional on lam0 and inc_min of the REALIZED run. The Lean design rule needs D = the longest interval of the run; the organism sets tau from the EMA (mean) interval, so in the irregular laws the hypothesis tau > D*C_tau is violated in a large fraction of runs (last number in each entry), yet every run still opened (see the tau_design_rule row for the adversarial exception).",
+   "notes": "The sandwich is exact. Irregular presentation shortened the MEDIAN latency relative to the constant-interval prediction (Jensen: E[exp(-dt/tau)] >= exp(-E[dt]/tau)) but lengthened the TAIL (e.g. max 21 vs 13 failures at eps_hat = 0.45, geometric spacing). Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  },
+  {
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "tau_design_rule",
+    "veventually_opens",
+    "leaky_eventually_opens"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.c_tau",
+    "learners_v011_dev.V011a._tau",
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011c._run_eps"
+   ],
+   "check": "tau design rule: (i) the organism's c_tau(alpha) equals Lean's C_tau = 1/(-log(1 - log 2/log(1/alpha))); (ii) with tau = C_tau * iv and every interval equal to iv, the number of failures to reopen equals the Lean closed form r* = ceil(log(1 - h(1-lam)/inc)/log(lam)) for inc > log 2, and the gate NEVER opens for inc <= log 2 (eps_hat >= 1/2); (iii) what happens when the hypothesis D <= iv fails.",
+   "verdict": "PARTIAL",
+   "lean_prediction": "tau > D*C_tau, inc >= log 2, h = log(1/alpha) > log 2  =>  h < inc/(1 - exp(-D/tau)): liveness; for inc < log 2 the leak can exceed the evidence (leaky_never_opens)",
+   "organism_output": "(i) V11.c_tau equals the Lean constant to 0.0e+00 relative (6 alphas); lam = exp(-1/C_tau) = 0.849485 = 1 - log2/h. (ii) constant spacing: failures-to-open equals the closed-form r* for all 7 eps_hat in 0.05..0.49 (3, 3, 4, 6, 9, 13, 22); for eps_hat >= 0.5 (inc <= log 2) the gate NEVER opened in 4000 failures (S converges to inc/(1-lam) <= h; at exactly 0.5 the fixed point equals h to 1e-15 and float64 stays below it); under IRREGULAR spacing (the real regime) the dead zone is soft: eps_hat = 0.5 / 0.55 / 0.6 / 0.8 open after 14 / 19 / 200 / never (40000) failures with geometric spacing, and after 11 / 16 / 33 / 10389 with heavy-tailed spacing. (iii) adversarial gaps dt_j = g * iv_{j-1}: opened at failure 3 / 3 / 7 for g = 1 / 5 / 20 but NOT within 12 failures for g = 100 and 400 (max S 4.236 < h 4.605). (iv) with tau = 1.2 C_tau iv every eps_hat in (0.1, 0.3, 0.49, 0.5) opens at the predicted r* = 3, 5, 13, 14 (eps_hat = 0.5 included).",
+   "tolerance": "(i) 1e-12 relative; (ii) exact integer r*; the never-open cases checked over 4000 failures",
+   "test_file": "test_OrganismEvidenceGate.py",
+   "hypothesis_gaps": "Three departures from the hypotheses: (a) the organism uses the MEAN (EMA) interval iv where the Lean rule needs the MAXIMUM D (see the variable-leak liveness row: violated in 27-96% of failure runs under irregular presentation, liveness still held); (b) inc >= log 2 requires eps_hat <= 1/2, but the Laplace estimate (f+1)/(t+8) exceeds 1/2 whenever f > (t+6)/2: then S_inf < h and under regular spacing the memory can NEVER be reopened (the v11 comment 'weakest increment of any memory is log 2 (Laplace eps <= 1/2)' is false for such counters); the liveness cliff is sharp (22 failures at eps_hat = 0.49, never at 0.50) and, with the irregular spacing of the real regime, softens to tens-hundreds of failures at 0.55-0.6 and effectively never (>= 10^4) at 0.8; (c) gaps that grow geometrically with the current iv defeat liveness within the horizon tested.",
+   "notes": "At eps_hat = 1/2 exactly (inc = log 2) the Lean fixed point equals h; in float64 the organism never crossed it in 4000 steps. Lean->organism: C_tau is the single constant the organism took from the Lean liveness condition (v11 DESIGN: 'DERIVED from the Lean liveness condition'); this check shows it is exactly the liveness boundary (r* grows without bound as eps_hat -> 1/2). The organism sits ON the Lean boundary tau = D*C_tau (D = iv), not strictly above it; (iv) shows a 20% margin makes the Lean hypothesis strict for D < 1.2 iv, makes even eps_hat = 1/2 live, and never lengthens any latency, at the price of keeping stale misroute evidence 20% longer (the reason the leak exists). Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  },
+  {
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "safety_under_overestimate",
+    "pow_le_alpha",
+    "gate_window_le_alpha"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011a._tau",
+    "learners_v011_dev.V011a._floor_eps",
+    "learners_v011_dev.V011c._run_eps",
+    "learners_v010_dev.V010s._reopen_decision"
+   ],
+   "check": "Safety with an estimated rate: pin the organism's eps_hat (counters held) and let the true rate eps be <= eps_hat (Lean hypothesis) or > eps_hat; Monte Carlo of the V011 leaky/floored gate (150k routed trials each, intervals geometric mean 6).",
+   "verdict": "PARTIAL",
+   "lean_prediction": "eps <= eps_hat < 1 and k >= log(1/alpha)/log(1/eps_hat)  =>  eps^k <= alpha; the leaky gate needs at least that run, so its false-open rate is <= the ideal gate's",
+   "organism_output": "eps <= eps_hat (7 cases): eps^k <= alpha in all, the leaky gate's false-open rate is 0.000-0.204 x the ideal gate's and its 99.9% upper bound is <= 1.7e-03 < alpha. eps > eps_hat (3 cases): the budget is exceeded, F = 1.7-3.3 x alpha (ideal eps^k up to 12.5 x alpha).",
+   "tolerance": "99.9% Wilson upper bound of the leaky false-open rate <= alpha; eps^k <= alpha for the ideal k",
+   "test_file": "test_OrganismEvidenceGate.py",
+   "hypothesis_gaps": "The theorem is sound; its HYPOTHESIS (eps_hat is an overestimate) is not a property of the organism's estimator: the Laplace estimate (f+1)/(t+commit_streak+2) with a floor at 0.1 is >= eps only on average/for mature memories. Violation rows show the budget exceeded when eps_hat < eps (e.g. eps = 0.3 vs 0.1). No confidence-bound estimator exists in the organism or in Lean.",
+   "notes": "The commitment prior (1/8 for a fresh memory) and the K_MIN floor 0.1 act as overestimates for memories with true failure rates up to ~0.1; above that, safety rests on the leak. Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  },
+  {
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "floor_forces_kmin"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011a._floor_eps",
+    "learners_v011_dev.V011a.K_MIN"
+   ],
+   "check": "The organism's floor eps_hat >= alpha^(1/K_MIN) (V011a._floor_eps) forces ceil(log(1/alpha)/log(1/eps_hat)) >= K_MIN for every raw estimate, including tiny ones; plus the float64 edge of the tie K * log(1/alpha^(1/K)) = log(1/alpha).",
+   "verdict": "MATCH",
+   "lean_prediction": "alpha^(1/K) <= eps_hat < 1  =>  K <= log(1/alpha)/log(1/eps_hat)",
+   "organism_output": "floor(1e-12) = 0.1 (= alpha^0.5); smallest required run over 13 raw estimates = 2 (K_MIN = 2); violations = 0. Tie at the floor in float64 (K * inc >= h by repeated addition) for K in [1, 2, 3, 4, 5, 6, 8]: K=1: True, K=2: True, K=3: False, K=4: False, K=5: False, K=6: False, K=8: False. In the vstat_le_run Monte Carlo the shortest run that actually reopened a memory was K_MIN + 1.",
+   "tolerance": "exact (integer k); tie compared with float >=",
+   "test_file": "test_OrganismEvidenceGate.py",
+   "hypothesis_gaps": "Lean is over the reals; at the exact tie (eps_hat = alpha^(1/K)) float rounding can make the accumulated K*inc fall one ulp short of h, so the ideal (no-leak) gate would need K + 1 failures: this happens for K in [3, 4, 5, 6, 8] (not for the registered K_MIN = 2, where it is exact). Harmless for safety (needs MORE evidence) but it falsifies 'exactly K' there. With the leak the minimum is always K_MIN + 1.",
+   "notes": "Engineering note: if K_MIN is ever raised above 2 the floor should be set a hair above alpha^(1/K) or the test should use '>= h - 1e-12'."
+  },
+  {
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "other_reward_implies_fail",
+    "stable_no_other_reward"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010z4.episode (other-action branch)",
+    "learners_v010_dev.V010z4._run_eps",
+    "learners_v010_dev.V010z4.other_success_grants"
+   ],
+   "check": "(a) the W1 bandit world satisfies the theorem's hypothesis (one rewarded action per cue); (b) the organism's other-action rule: a reward for an action other than the remembered one is processed as a failure of the remembered action; compare the increment it adds with the increment a failure adds, in identical states; (c) the rule lifts the statistic to h and fires the supersede grant; (d) the identity-level instance of the rule (V010x id_cus) obeys the constant-increment identity.",
+   "verdict": "PARTIAL",
+   "lean_prediction": "b != a and b rewarded => a would have failed (a != r); a stable memory (r = a) never sees such a reward",
+   "organism_output": "(a) hypothesis holds on all 30 W1 cues x 16 action pairs: True. (b) increments (t0 trials, f0 failures: failure-path S, other-action S): (0,0): 2.0794 vs 0.6931; (2,0): 2.3026 vs 1.3863; (5,0): 2.3026 vs 1.9459; (8,0): 2.3026 vs 2.3026; (30,1): 2.3026 vs 2.3026; (100,2): 2.3026 vs 2.3026. Different in 3 of 6 states. (c) with a mature memory (inc = log 10 per event) the grant fired after 3 other-action rewards (grants: 1). (d) identity-level statistic id_cus (V010x): 6 consecutive contradictions give id_cus = j * 2.1972 (= j log 9, frozen pre-run Laplace 1/9) with max error 1.8e-15; reset to 0 by a reward for the identity's own action: True.",
+   "tolerance": "increments compared to 1e-9",
+   "test_file": "test_OrganismEvidenceGate.py",
+   "hypothesis_gaps": "The Lean statement is world-level (one rewarded action per stimulus). The organism treats the event as evidence with a DIFFERENT prior: the failure path uses eps_hat = (f+1)/(t+commit_streak+2) (V011c, commitment is evidence) while the inline other-action branch of V010z4.episode still uses (f+1)/(t_pre+2) without the commitment prior, and decays the statistic over dt-1 instead of dt. For memories with fewer than ~8 routed trials the other-action increment is up to 3x smaller (0.69 vs 2.08 for a fresh memory): the same observation (b rewarded) counts for less than a failure of a. Safe direction (slower), but inconsistent with 'reward for b IS a failure of a'.",
+   "notes": "Possible one-line fix in the organism: route the other-action increment through self._run_eps(w) so both paths share the estimator. (Not changed here.)"
+  },
+  {
+   "lean_module": "OrganismEvidenceGate",
+   "lean_decls": [
+    "vstep",
+    "vstat",
+    "vopens_needs_run",
+    "stable_no_other_reward",
+    "tau_design_rule"
+   ],
+   "organism_symbols": [
+    "learners_v011_dev.V011a._decay_cus",
+    "learners_v011_dev.V011a._tau",
+    "learners_v011_dev.V011a._floor_eps",
+    "learners_v011_dev.V011c._run_eps",
+    "learners_v010_dev.V010s._reopen_decision",
+    "learners_v010_dev.V010z4.episode",
+    "learners_v011_dev.V011a.episode",
+    "learners_v011_dev.c_tau",
+    "learners_v013_dev.V013d"
+   ],
+   "check": "REAL physics (no stubs): a V013d organism is trained for 204 episodes on 6 random-phase cues (real oscillator settles, real EP writes, real noisy cues, real addressing; no sleep), then the rule of one cue is revised; every routed presentation of that cue's committed register is classified (success / counted failure / protected failure / other-action reward) from the organism's own (answer, reward, key match) and fed to the Lean+documented-estimator fold; the organism's statistic is compared after every one.",
+   "verdict": "MATCH",
+   "lean_prediction": "S_j = vstep(inc_j, S_{j-1}, (lam_j, fail_j)) with lam_j = exp(-dt_j/(C_tau iv_j)); gate opens when S >= h; a stable world produces no other-action rewards",
+   "organism_output": "6 committed memories after training; stable phase: other-action rewards at committed memories = 0; register 3 (cue 1, remembered action 2, iv = 5.66); routed presentations compared: 4 (0 success, 3 counted failures, 1 protected, 0 other-action); max |S_org - fold| = 0.0e+00; reopened: True; intervals between the routed presentations = [14, 1, 7, 2] vs mean interval iv = 5.66 (longest = 14: the Lean hypothesis D <= iv is violated: True); timeline (clock, kind, S, committed, deferred) = [(213, 'fail', 2.3026, True, False), (214, 'prot', 2.3026, True, False), (221, 'fail', 3.4975, True, False), (223, 'fail', 0.0, False, False)]",
+   "tolerance": "|dS| <= 1e-9; decisions equal",
+   "test_file": "test_OrganismEvidenceGate.py",
+   "hypothesis_gaps": "Single seed (101), one cue revised: this is an end-to-end witness that the real chain follows the fold, not a statistical test. The identity test (V012e) may defer an opening; deferrals are read from the organism's counter and passed to the oracle.",
+   "notes": "Intervals in the real run are random (cues are presented in random order): the Lean D = max interval hypothesis is violated in practice and the gate still opened after a few failures. Light driver == real episode chain bit-for-bit over 6000 steps (state, counters, eps_run, iv, decisions), max |dS| = 0.0e+00"
+  }
+ ],
+ "details": [
+  "geo6/young/pf=.45: steps=1500 opens=0 max|dS|=8.9e-16; bimodal/young/pf=.45: steps=1500 opens=5 max|dS|=8.9e-16; const6/pf=.45: steps=1500 opens=1 max|dS|=8.9e-16; const1/pf=.45: steps=1500 opens=1 max|dS|=0.0e+00; geo6/mature/pf=.05 (eps_hat near the floor): steps=6000 opens=3 max|dS|=8.9e-16",
+  "",
+  "const6/eps_hat=0.1: runs=200 never_opened=0 median=3 p99=3 max=3 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=0 | const6/eps_hat=0.3: runs=200 never_opened=0 median=6 p99=6 max=6 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=0 | const6/eps_hat=0.45: runs=200 never_opened=0 median=13 p99=13 max=13 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=0 | geo6/eps_hat=0.1: runs=200 never_opened=0 median=3 p99=3 max=3 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=136 | geo6/eps_hat=0.3: runs=200 never_opened=0 median=6 p99=7 max=8 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=168 | geo6/eps_hat=0.45: runs=200 never_opened=0 median=11 p99=17 max=21 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=191 | bimodal/eps_hat=0.1: runs=200 never_opened=0 median=3 p99=3 max=3 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=59 | bimodal/eps_hat=0.3: runs=200 never_opened=0 median=5 p99=7 max=8 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=90 | bimodal/eps_hat=0.45: runs=200 never_opened=0 median=7 p99=12 max=14 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=112 | pareto1.2/eps_hat=0.1: runs=200 never_opened=0 median=3 p99=3 max=4 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=54 | pareto1.2/eps_hat=0.3: runs=200 never_opened=0 median=5 p99=6 max=8 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=73 | pareto1.2/eps_hat=0.45: runs=200 never_opened=0 median=8 p99=14 max=15 runs whose max interval exceeded iv (Lean hypothesis D<=iv violated)=117",
+  "(ii) eps_hat=0.05: inc=2.303 S_inf=15.298/h=4.605 predicted r*=3 organism=3; eps_hat=0.1: inc=2.303 S_inf=15.298/h=4.605 predicted r*=3 organism=3; eps_hat=0.2: inc=1.609 S_inf=10.693/h=4.605 predicted r*=4 organism=4; eps_hat=0.3: inc=1.204 S_inf=7.999/h=4.605 predicted r*=6 organism=6; eps_hat=0.4: inc=0.916 S_inf=6.088/h=4.605 predicted r*=9 organism=9; eps_hat=0.45: inc=0.799 S_inf=5.305/h=4.605 predicted r*=13 organism=13; eps_hat=0.49: inc=0.713 S_inf=4.739/h=4.605 predicted r*=22 organism=22 | holes: eps_hat=0.5: inc=0.693 < log 2 -> S_inf=4.605 <= h; organism opened within 4000 failures: False (final S=4.605170); eps_hat=0.51: inc=0.673 < log 2 -> S_inf=4.474 <= h; organism opened within 4000 failures: False (final S=4.473604); eps_hat=0.6: inc=0.511 < log 2 -> S_inf=3.394 <= h; organism opened within 4000 failures: False (final S=3.393852); eps_hat=0.8: inc=0.223 < log 2 -> S_inf=1.483 <= h; organism opened within 4000 failures: False (final S=1.482534) | (iii) gap = 1 x current iv: opened at failure 3; gap = 5 x current iv: opened at failure 3; gap = 20 x current iv: opened at failure 7; gap = 100 x current iv: NOT opened in 12 failures (max S 4.236 < h 4.605); gap = 400 x current iv: NOT opened in 12 failures (max S 4.156 < h 4.605) | (iv) eps_hat=0.1: predicted r*=3, organism=3; eps_hat=0.3: predicted r*=5, organism=5; eps_hat=0.49: predicted r*=13, organism=13; eps_hat=0.5: predicted r*=14, organism=14",
+  "eps=0.02<=eps_hat=0.05: k_ideal=2, eps^k=4.00e-04<=alpha, ideal-gate rate 3.92e-04, leaky F=0.00e+00 (no reopening in 150000); eps=0.05<=eps_hat=0.1: k_ideal=2, eps^k=2.50e-03<=alpha, ideal-gate rate 2.38e-03, leaky F=1.33e-04 (CI99.9 hi 2.7e-04; 0.06 x ideal; shortest run at open 3 = k_ideal+1); eps=0.1<=eps_hat=0.1: k_ideal=2, eps^k=1.00e-02<=alpha, ideal-gate rate 9.09e-03, leaky F=8.73e-04 (CI99.9 hi 1.2e-03; 0.10 x ideal; shortest run at open 3 = k_ideal+1); eps=0.2<=eps_hat=0.2: k_ideal=3, eps^k=8.00e-03<=alpha, ideal-gate rate 6.45e-03, leaky F=1.31e-03 (CI99.9 hi 1.7e-03; 0.20 x ideal; shortest run at open 3 = k_ideal+0); eps=0.2<=eps_hat=0.3: k_ideal=4, eps^k=1.60e-03<=alpha, ideal-gate rate 1.28e-03, leaky F=1.60e-04 (CI99.9 hi 3.1e-04; 0.12 x ideal; shortest run at open 5 = k_ideal+1); eps=0.3<=eps_hat=0.3: k_ideal=4, eps^k=8.10e-03<=alpha, ideal-gate rate 5.72e-03, leaky F=9.33e-04 (CI99.9 hi 1.2e-03; 0.16 x ideal; shortest run at open 4 = k_ideal+0); eps=0.4<=eps_hat=0.4: k_ideal=6, eps^k=4.10e-03<=alpha, ideal-gate rate 2.47e-03, leaky F=3.87e-04 (CI99.9 hi 5.9e-04; 0.16 x ideal; shortest run at open 6 = k_ideal+0) || hypothesis violated: eps=0.3>eps_hat=0.1: k_ideal=2, eps^k=9.00e-02 (9.0 x alpha), leaky F=1.94e-02 (CI99.9 lo 1.8e-02, 1.94 x alpha); eps=0.4>eps_hat=0.2: k_ideal=3, eps^k=6.40e-02 (6.4 x alpha), leaky F=1.65e-02 (CI99.9 lo 1.5e-02, 1.65 x alpha); eps=0.5>eps_hat=0.2: k_ideal=3, eps^k=1.25e-01 (12.5 x alpha), leaky F=3.32e-02 (CI99.9 lo 3.2e-02, 3.32 x alpha)",
+  "",
+  "",
+  ""
+ ],
+ "seconds": 93.9
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "lean_module": "AddressedBankInterference",
+  "lean_decls": [
+   "addressedBank_readout_eq_gram",
+   "addressedBank_readout_eq_payload_add_crosstalk",
+   "addressedBank_update_readout_delta",
+   "abs_addressedBankCrosstalk_le",
+   "identical_unit_cues_full_collision",
+   "orthonormal_cues_zero_crosstalk",
+   "zero_coordinate_write_no_effect"
+  ],
+  "organism_symbols": [
+   "organism_w1.triad_drift",
+   "organism_w1.triple_moments",
+   "organism_w1.project_T",
+   "organism_w1.decode",
+   "learners_w1.RewardSegEP.key_match",
+   "learners_w1.RewardSegEP.crm_key",
+   "learners_v091.TwoSystemV091Heb._gated_settle",
+   "world1.make_bandit_world (24 W1 cues + action codes)"
+  ],
+  "check": "Dense organ T as a linear bank over pair features: Gram law, payload+crosstalk, exact collateral delta, coherence bound, 3 hostile controls on the world's 24 cues (3 seeds); register key_match as the |Gram| readout; organ-only settle vs its Gram-law drive",
+  "verdict": "MATCH",
+  "lean_prediction": "readout(q)=sum_i payload_i<cue_i,cue_q>; = payload_q + crosstalk; update shifts every query by dpayload*<cue_t,cue_q>; |crosstalk|<=(M-1)*A*mu; identical cues collide fully; orthonormal cues give 0",
+  "organism_output": "max abs deviation over all checks 1.977e-15 (float64 level); crosstalk/bound max ratio 0.118844 (mu~0.33725); key_match vs |Gram|/16 max dev 0.007961; similar cues rho=0.8: key_match 0.802959 (>= theta_new 0.5 => routed to the old register), dense crosstalk 0.663464; organ settle agrees with Gram-law drive on 0.969 (accuracy 0.958); exact-bank accuracy at 24 cues 0.887153 vs organism organ-only 0.395-0.473",
+  "tolerance": "1e-11 for algebraic identities (float64 sums of 120 terms); 0.02 for settled register keys (thermal); >=0.9 agreement for dynamics (binomial)",
+  "test_file": "test_AddressedBankInterference.py",
+  "hypothesis_gaps": "(1) T here is the exact Hebbian bank built with the organism's own triple_moments; the organism's learned T (EP replay + heterosynaptic prune + |T|<=0.5 clip, sleep-gated) is not exactly in the span of the stored cues, so the identity is about the READ/WRITE algebra, not about what sleep stores. (2) project_T clip and prune are nonlinear: the linear law is exact only while max|T|<=t_cap (here max|T|=0.070597); at 12x gain 4% of entries clip and the law breaks (dev 0.933266). (3) Real inputs are noisy/masked (kappa=4, 1/3 masked), so cues are not unit/exact; the settled L answer is the PHASE of the drive (decode is amplitude-blind). (4) Lean is real-linear; the complex organism is mapped through a doubled real family.",
+  "notes": "All algebraic identities hold to float rounding on the organism's own read/write code paths. mu (max off-diagonal pair-feature coherence of the 24 W1 cues) = 0.33725 (mean over 3 seeds) vs the 0.0 needed for exact addressing, yet an exact Hebbian bank still decodes 0.887153 at 24 cues (Q1; DESIGN C1 reports 0.874): the Gram-law crosstalk does NOT explain the organism's organ-only A24 of 0.395-0.473 (D9) -- that is a realization/back-action limit (DESIGN C2-C4), which this module's algebra cannot see. PATTERN SEPARATION (v0.13 `similar`, rho=0.8): the Gram law gives from cue geometry alone that cosine/linear addressing cannot separate near-copies: key_match = rho = 0.8 > theta_new = 0.5 (misroute), dense crosstalk 0.663464; only a nonlinear separation stage (or theta_new > rho, which the own-cue p05 ~0.54 forbids) can. 13/13 sub-checks pass; runtime 6.4s."
+ }
+]

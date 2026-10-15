@@ -1,0 +1,108 @@
+{
+ "module": "RewardCreditControls",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "passive_fresh_risk",
+    "no_write_fresh_risk",
+    "passive_same_proposal",
+    "no_write_chance"
+   ],
+   "organism_symbols": [
+    "learners_w1.RewardSegEP.episode (frozen branch)",
+    "learners_v010_dev.V010.episode (frozen branch)"
+   ],
+   "check": "Passive arm: the organism acts and is scored but writes nothing; its fresh-query accuracy stays at the untrained level",
+   "verdict": "MATCH",
+   "lean_prediction": "passive_fresh_risk: bankRisk of the discarded-proposal arm = bankRisk zero = 1/2 (chance), memory = zero exactly.",
+   "organism_output": "frozen role, 96 episodes each on seeds [101]: max|dC| = [0.0], max|dT| = [0.0]; accuracy before/after training+sleep = [(0.271, 0.271)] (identical).",
+   "tolerance": "exact (bit-identical C and T; identical accuracy under identical noise)",
+   "test_file": "test_RewardCreditControls.py",
+   "hypothesis_gaps": "The organism's frozen arm never computes a discarded proposal; Lean's passive arm computes the same proposal and throws it away to equalise trace accounting.",
+   "notes": "Chance for the organism is 1/4 (four actions), for Lean 1/2 (two labels)."
+  },
+  {
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "treatment_beats_strongest_null",
+    "shuffled_consequence_chance",
+    "shuffled_risk_exact",
+    "reward_improves_task_average",
+    "wrong_event_chance (partially)"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010.episode",
+    "gate_w1.train (shuffled role)",
+    "learners_v013_dev.V013d"
+   ],
+   "check": "Native reward learning beats the shuffled-consequence null, which stays at chance",
+   "verdict": "MATCH",
+   "lean_prediction": "task-averaged shuffled risk = 1/2 exactly (chance) for any bank; reward-trained risk <= 1/2 - 1/8192; hence treatment beats the strongest null by >= 1/8192.",
+   "organism_output": "6 cues x 16 episodes per arm, accuracy of respond() after one shortened sleep, seeds [101]: NATIVE [0.972] (committed registers [6], train success [0.771]); SHUFFLED [0.347] (per-cue [[0.17, 0.12, 0.0, 0.79, 0.92, 0.08]], train success [0.177] vs the 0.25 reward rate, committed [0]); chance = 0.25. Native - shuffled margin 0.625.",
+   "tolerance": "statistical: shuffled mean <= 0.25 + 3 sd with sd = sqrt(0.25*0.75/6) = 0.177 (cue-level Bernoulli: a shuffled organism answers each cue with one fixed action); native - shuffled >= 0.3",
+   "test_file": "test_RewardCreditControls.py",
+   "hypothesis_gaps": "Lean's null is exact in expectation over the 4 task maps; the organism's shuffled arm is one realisation with ~6 effective samples (one per cue), so only a coarse chance band is testable. Chance level is 1/4 not 1/2.",
+   "notes": "The registered gate runs the same roles at full budget (D54: shuffled A 0.15-0.21, native ~1.0); this is a reduced-budget replication of the direction, not of the margins. A development run of this same script with seeds (101, 102) gave native 0.972 / 0.993, shuffled 0.347 / 0.486 (mean 0.417, 5 of 12 cue-draws matching the rule vs 3 expected), frozen exactly equal to untrained; the single-seed version is kept to stay inside the runtime budget."
+  },
+  {
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "zero_bank_risk",
+    "task_average_chance",
+    "carrier_reset_chance (ContinualAssociationControls)"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010.respond",
+    "organism_w1.decode"
+   ],
+   "check": "Untrained organism: fresh-query accuracy is chance for EVERY possible hidden target",
+   "verdict": "MATCH",
+   "lean_prediction": "bankRisk zero (task a) = 1/2 for every task a: the zero state is at chance for all four task maps.",
+   "organism_output": "Untrained respond() action frequencies over 2400 presentations: [0.2583, 0.2508, 0.2383, 0.2525]; the probability of answering any specific target action is within 0.0117 of 1/4.",
+   "tolerance": "statistical: each frequency within 4 sd = 0.0354 of 0.25",
+   "test_file": "test_RewardCreditControls.py",
+   "hypothesis_gaps": "Four actions instead of two labels.",
+   "notes": "Because the untrained L slot is decoupled from the cue, chance holds for every cue and every target simultaneously."
+  },
+  {
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "wrong_event_chance",
+    "wrong_risk_exact",
+    "diagonal_wrong_event_ties",
+    "shuffled_inner_exact",
+    "one_step_fresh_risk",
+    "swapActions"
+   ],
+   "organism_symbols": [],
+   "check": "Wrong-owner event association, one-step lifetime expiry, diagonal ties",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "Corrupting only the event-to-local-action association (swapActions) while keeping the genuine return gives chance on average over task maps; lifetime 1 expires every latch.",
+   "organism_output": "The organism has no event-ownership latch to corrupt (reward attaches to the current episode's cue), no lifetime to shorten, and no action-pair structure to swap.",
+   "tolerance": "n/a",
+   "test_file": "test_RewardCreditControls.py",
+   "hypothesis_gaps": "Needs the SH-04b two-slot latch.",
+   "notes": "The organism's analogue of 'wrong owner' is the cue-routing error (a presentation captured by another cue's register), which is controlled by the identity / group tests of v0.12-v0.13 (see the CUSUM and similar-cue suites), not by this module."
+  },
+  {
+   "lean_module": "RewardCreditControls",
+   "lean_decls": [
+    "direct_supervision_beats_reward",
+    "reward_acquired_physical_trajectory"
+   ],
+   "organism_symbols": [
+    "learners_2s.TwoSystemEP.observe (W0 consequence-clamp write)"
+   ],
+   "check": "Informative direct supervision is a ceiling above reward-only learning at equal episode budget",
+   "verdict": "NOT_TESTABLE",
+   "lean_prediction": "bankRisk(learned task) + 3/8192 <= rewardRisk: the supervised bank beats the reward bank.",
+   "organism_output": "The organism's supervised path (`observe`, W0 write) builds no prototypes (V010 episodes call _proto_update, observe does not), so respond() cannot read an observe-trained bandit cue and an equal-budget comparison through the same read path does not exist; a register-only readout would be a different instrument.",
+   "tolerance": "n/a",
+   "test_file": "test_RewardCreditControls.py",
+   "hypothesis_gaps": "Comparison would need a bandit world with action-code consequences and a read path for observed registers.",
+   "notes": "The chain suite uses `observe` only for phase A' and reads it through the hop's register settle (test_BoundedSuccessorActuation)."
+  }
+ ]
+}

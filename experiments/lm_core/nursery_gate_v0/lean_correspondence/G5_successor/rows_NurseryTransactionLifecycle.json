@@ -1,0 +1,75 @@
+{
+ "module": "NurseryTransactionLifecycle",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "NurseryTransactionLifecycle",
+   "lean_decls": [
+    "begin_abort_roundtrip",
+    "abortConsequence_learnedState",
+    "abortConsequence_identity",
+    "abortConsequence_metadata",
+    "abortConsequence_version"
+   ],
+   "organism_symbols": [
+    "organism_w1.Organism.checkpoint_bytes",
+    "organism_w1.Organism.from_checkpoint",
+    "organism_w1.Organism.checkpoint_sha256",
+    "learners_v08._sleep_v08"
+   ],
+   "check": "begin then abort restores the whole durable state exactly",
+   "verdict": "MATCH",
+   "lean_prediction": "(s.beginConsequence owner hfree).abortConsequence = s: the entire versioned checkpoint is restored exactly.",
+   "organism_output": "Checkpoint -> restore -> checkpoint: sha256 identical = True; pickled learner (committed, carved, mem_action, CUSUM, archive and prototype tables, and the organism reference it holds) round-trips to an object graph that is identical field by field = True (first difference: None); pickle bytes of the re-serialised copy identical = False (not required: pickle output is not canonical); a sleep whose cold commit is forced to reject leaves coupling matrices, organ and mask bit-identical to the pre-sleep memory: logged accepted = False, memory hash equal = True. (The rng stream advances during a sleep, so the full checkpoint hash after the aborted sleep differs by design: True.)",
+   "tolerance": "exact (sha256 equality; array equality through the memory hash)",
+   "test_file": "test_NurseryTransactionLifecycle.py",
+   "hypothesis_gaps": "Lean's state is (checkpoint, version, owner); the organism's durable state is (C, T, mask, body, physics, rng) plus learner tables; the rng position is not restored by an abort.",
+   "notes": "The memory (coupling) part of the round trip is exact; the 'version unchanged' half has nothing to compare (see Row C)."
+  },
+  {
+   "lean_module": "NurseryTransactionLifecycle",
+   "lean_decls": [
+    "tryCommit_valid_fields",
+    "commitConsequence_learnedState",
+    "commitConsequence_identity",
+    "commitConsequence_metadata",
+    "commitConsequence_version"
+   ],
+   "organism_symbols": [
+    "learners_v08._sleep_v08",
+    "learners_2s.TwoSystemEP.state (sleep_accepted counter)"
+   ],
+   "check": "A commit installs the proposed learned state, leaves identity/metadata alone, and advances the commit count exactly once",
+   "verdict": "PARTIAL",
+   "lean_prediction": "tryCommit_valid_fields: identity and metadata preserved, learnedState = nextLearned, ownership cleared, version = version + 1 (once).",
+   "organism_output": "Four forced sleeps (reject, accept, reject, accept): per sleep (forced verdict, logged accepted, change of the learner's own sleep_accepted counter, dense organ replaced, C/mask/body/physics untouched) = [('reject', False, 0, False, True), ('accept', True, 1, True, True), ('reject', False, 0, False, True), ('accept', True, 1, True, True)].",
+   "tolerance": "exact (counters, array equality)",
+   "test_file": "test_NurseryTransactionLifecycle.py",
+   "hypothesis_gaps": "The only 'version' the organism has is the sleep_accepted counter (the number of accepted sleeps); it is a statistic, not a precondition anyone checks. Ownership clearing has no counterpart.",
+   "notes": "The identity/metadata-preservation half is a real property: sleeps write only the dense organ T (and the learner's prototype/rule tables), never the register couplings."
+  },
+  {
+   "lean_module": "NurseryTransactionLifecycle",
+   "lean_decls": [
+    "tryCommit_stale",
+    "tryCommit_wrongOwner",
+    "tryCommit_valid",
+    "beginConsequence",
+    "NurseryTxnTicket",
+    "commitConsequence_owner_cleared"
+   ],
+   "organism_symbols": [
+    "organism_w1.VERSION (code version string only)",
+    "learners_v08.TwoSystemV08.owner (instrumentation: register -> carving cue)"
+   ],
+   "check": "Compare-and-swap commit with version and single-owner discipline",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "A stale expected version, or an owner other than the open consequence's, is rejected (none); begin requires an unowned state.",
+   "organism_output": "Static scan for version|ticket|expected owner|compare-and-swap|consequence owner: {'organism_w1.py': ['VERSION'], 'organism.py': ['VERSION']} (VERSION is the organism-code string in the checkpoint header, `owner` is a diagnostic dict, neither gates a commit). Hostile controls: (i) a stale dense organ taken before an accepted sleep (the live organ advanced) was assigned back over the advanced state and NOTHING refused it: True; (ii) a nested episode started inside the reward callback of an open one completed without error: True (exception: None).",
+   "tolerance": "exact (booleans from the hostile controls)",
+   "test_file": "test_NurseryTransactionLifecycle.py",
+   "hypothesis_gaps": "Lean's reference machine is the specification a concurrent implementation would have to refine; the organism is a single-threaded Python object with no concurrency control.",
+   "notes": "Nothing breaks today because episodes and sleeps are strictly sequential, but the CAS/stale/owner guarantees are NOT provided by the code; they matter only when the learner and the organism checkpoint are driven concurrently (e.g. async sleep, multi-process serving)."
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+[
+ {
+  "lean_decls": [
+   "count_bound",
+   "dissent_bound_lt_full",
+   "midpoint_separates",
+   "unanimous_resultant"
+  ],
+  "organism_symbols": [
+   "v09/learners_v091.py:rho_star"
+  ],
+  "check": "rho_star(N) vs the Lean midpoint (1+sqrt((W-m)^2+m^2)/W)/2: unweighted W=N, m=1 for N=2..2000 and four non-integers; weighted W~U(1,500), m=W/N_eff, N_eff~U(2,50) x 2000; and the strict separation sqrt((N-1)^2+1)/N < rho*(N) < 1.",
+  "verdict": "MATCH",
+  "lean_prediction": "rho*(N_eff) = (1+sqrt((W-m)^2+m^2)/W)/2 with m = W/N_eff; sqrt((W-m)^2+m^2)/W < rho* < 1 (e.g. 0.8727 at N=3, 0.9526 at N=10)",
+  "organism_output": "max|rho_star - Lean| = 2.2e-16; strict separation and count_bound hold for all cases: True",
+  "tolerance": "1e-13 absolute (a sqrt and a division in float64)",
+  "hypothesis_gaps": "The Lean needs 0 < m <= W/2, i.e. N_eff >= 2; the organism returns the sentinel 2.0 (never keep) when N_eff < 2, which is exactly the boundary of the hypothesis. Weighted use identifies m with W/N_eff = sum n_b^2/sum n_b (size-biased mean weight), a convention the Lean docstring states but does not prove optimal.",
+  "notes": "LEAN->ORGANISM IMPROVEMENT (verified): this theorem's midpoint rule REPLACED the hand-set kappa_T soft threshold in v0.9.1 with zero fitted parameters: fair-twin G2 0.932 vs the hand-tuned optimum 0.938, G1 1.000 (DERIVATION_MAP D1), and the registered v0.9.1 PRIMARY passed 5/5 (GEN_G2_BEATS_TRAINED_DIGITAL). The clearest case in this group of a derived and kernel-checked bound removing a tuned parameter without loss (the derivation sits in DERIVATION_MAP D1 and the Lean file states it as 'the bound that replaces kappa_T'; the snapshot has no history to order the two).",
+  "lean_module": "ConsistencyThreshold",
+  "test_file": "test_ConsistencyThreshold.py"
+ },
+ {
+  "lean_decls": [
+   "z4_resultant_le",
+   "split_le_of_dissent",
+   "dissent_bound_lt_full",
+   "midpoint_separates",
+   "unanimous_resultant"
+  ],
+  "organism_symbols": [
+   "v09/learners_v092.py:cgp_organ",
+   "v09/learners_v091.py:rho_star"
+  ],
+  "check": "all 4^N Z4 vote configurations (N=2..6 buckets, 29 weight vectors: equal, random integer 1..6, and one dominated by a weight-10 bucket) as entries of the registered rule organ cgp_organ; Lean-side decision from integer class weights (C = sqrt((A-C)^2+(B-D)^2)/W vs rho*(N_eff)).",
+  "verdict": "MATCH",
+  "lean_prediction": "unanimous (N_eff>=2) => kept; dissent weight >= m=W/N_eff with a majority class => dropped; resultant^2 <= A^2+(W-A)^2; equal weights => kept set = exactly the 4 unanimous configs",
+  "organism_output": "organism keep-set == Lean rule in all 29 cases: True; unanimous kept 92/92; Lean-covered dissent dropped 13536/13536; z4_resultant_le on every entry: True; equal-weight kept sets are exactly the unanimous configs: True; max|arg T - arg Z|=2.4e-16; OUTSIDE the Lean: 312/17700 non-unanimous entries with dissent < m or no majority are KEPT; N_eff<2 (dominated) cases: 1392 entries, unanimous kept 0 (abstains); implemented tolerance of a lone 90-degree dissenter, d_crit/m by N_eff: {2: 0.324, 3: 0.415, 5: 0.462, 10: 0.485, 100: 0.499}",
+  "tolerance": "decisions exact (integer class weights; no tie within 1e-9 of rho*); phase 1e-12",
+  "hypothesis_gaps": "(i) With unequal bucket weights, dissent from a bucket lighter than m = W/N_eff = sum n^2/sum n is NOT caught (the Lean guarantee needs dissent >= m): 312 such entries are kept here. (ii) N_eff < 2 (one stimulus dominates) makes the organism abstain even on unanimous entries; the Lean hypothesis m <= W/2 excludes this case, so no Lean statement is violated. (iii) Exact Z4 votes only.",
+  "notes": "The rule organ is exactly the Lean midpoint rule; the Lean guarantee is a one-sided sufficient statement (dissent >= m caught) and the implementation also tolerates very light dissent by design ('one stimulus, one vote'). Exact implemented tolerance for a lone 90-degree dissenter: kept iff d < d_crit = W(1-sqrt(2 rho*^2-1))/2, which is only 0.32-0.49 of m for N_eff = 2..100 (values above), so the Lean's m is a conservative sufficient bound and a one-line quadratic-root addition (d_crit) would make the Lean state exactly what the organism does. Candidate Lean addition (outstanding).",
+  "lean_module": "ConsistencyThreshold",
+  "test_file": "test_ConsistencyThreshold.py"
+ },
+ {
+  "lean_decls": [
+   "z4_resultant_le",
+   "split_le_of_dissent",
+   "dissent_bound_lt_full",
+   "unanimous_resultant"
+  ],
+  "organism_symbols": [
+   "v09/learners_v091.py:consistency_organ",
+   "v09/learners_v091.py:rho_star"
+  ],
+  "check": "the v0.9.1 digital rule organ on 24 structured exact-Z4 bucket sets (N=2..8 buckets of 1..6 identical entries, dissent probability 0.02/0.08/0.25 on the shared rule sites; 46080 (output x pair) entries): keep-mask vs the Lean-derived rule from integer class weights.",
+  "verdict": "MATCH",
+  "lean_prediction": "mask == (C > rho*(N_eff)); every unanimous entry kept; every entry with dissent >= W/N_eff and a majority class dropped",
+  "organism_output": "mask equals the Lean rule in all 24 cases: True; unanimous kept 7104/7104; Lean-covered dissent dropped 22784/22784; outside the Lean (dissent < m or no majority) kept 1472/16192",
+  "tolerance": "exact integer-class decisions; no entry within 1e-9 of the threshold",
+  "hypothesis_gaps": "Exact Z4 phases and identical entries per bucket (so A_b has full modulus); real archives have noisy within-bucket votes (see the noisy row). consistency_organ is the v0.9.1 organ; V013d uses cgp_organ (previous row) for the same rule. OUTSIDE the hypotheses (sub-m dissent, N_eff<2) the organism rule still equals the C > rho*(N_eff) criterion in all cases; only the Lean's 'dissent => dropped' implication stops applying (kept entries counted above).",
+  "notes": "Same rule, second implementation path: the digital archive pass agrees with the Lean midpoint rule entry by entry.",
+  "lean_module": "ConsistencyThreshold",
+  "test_file": "test_ConsistencyThreshold.py"
+ },
+ {
+  "lean_decls": [
+   "dissent_bound_lt_full",
+   "midpoint_separates"
+  ],
+  "organism_symbols": [
+   "v09/learners_v091.py:consistency_organ",
+   "world1.py:World1.present noise model (von Mises kappa=4, 5/16 masked)"
+  ],
+  "check": "consistency_organ on noisy buckets (N=3,6,10 stimuli x m=1,3,8,24 noisy presentations each; rule entries unanimous by construction on 6 site-pairs; stimulus 0 is shifted by 90 degrees on each site of 6 other pairs, i.e. a 180-degree vote dissent): fraction of unanimous entries kept, of dissent entries kept, and how many of the kept dissent entries are pairs the dissenting bucket never observed (abstention).",
+  "verdict": "PARTIAL",
+  "lean_prediction": "exact Z4: unanimous kept (fraction 1.0), dissent >= m dropped (fraction 0.0).  Lean SCOPE: nothing about noisy phases.",
+  "organism_output": "[{\"N\": 3, \"m\": 1, \"kept_unanimous\": 0.275, \"kept_dissent\": 0.054, \"kept_dissent_that_were_abstentions\": 0.923, \"rho_star\": 0.8727}, {\"N\": 3, \"m\": 3, \"kept_unanimous\": 0.588, \"kept_dissent\": 0.083, \"kept_dissent_that_were_abstentions\": 0.85, \"rho_star\": 0.8727}, {\"N\": 3, \"m\": 8, \"kept_unanimous\": 0.883, \"kept_dissent\": 0.025, \"kept_dissent_that_were_abstentions\": 0.667, \"rho_star\": 0.8727}, {\"N\": 3, \"m\": 24, \"kept_unanimous\": 1.0, \"kept_dissent\": 0.0, \"kept_dissent_that_were_abstentions\": 0.0, \"rho_star\": 0.8727}, {\"N\": 6, \"m\": 1, \"kept_unanimous\": 0.438, \"kept_dissent\": 0.212, \"kept_dissent_that_were_abstentions\": 0.961, \"rho_star\": 0.9249}, {\"N\": 6, \"m\": 3, \"kept_unanimous\": 0.237, \"kept_dissent\": 0.067, \"kept_dissent_that_were_abstentions\": 1.0, \"rho_star\": 0.9249}, {\"N\": 6, \"m\": 8, \"kept_unanimous\": 0.571, \"kept_dissent\": 0.017, \"kept_dissent_that_were_abstentions\": 1.0, \"rho_star\": 0.9249}, {\"N\": 6, \"m\": 24, \"kept_unanimous\": 0.992, \"kept_dissent\": 0.0, \"kept_dissent_that_were_abstentions\": 0.0, \"rho_star\": 0.9249}, {\"N\": 10, \"m\": 1, \"kept_unanimous\": 0.279, \"kept_dissent\": 0.158, \"kept_dissent_that_were_abstentions\": 1.0, \"rho_star\": 0.9528}, {\"N\": 10, \"m\": 3, \"kept_unanimous\": 0.037, \"kept_dissent\": 0.025, \"kept_dissent_that_were_abstentions\": 1.0, \"rho_star\": 0.9528}, {\"N\": 10, \"m\": 8, \"kept_unanimous\": 0.188, \"kept_dissent\": 0.0, \"kept_dissent_that_were_abstentions\": 0.0, \"rho_star\": 0.9528}, {\"N\": 10, \"m\": 24, \"kept_unanimous\": 0.933, \"kept_dissent\": 0.0, \"kept_dissent_that_were_abstentions\": 0.0, \"rho_star\": 0.9528}]",
+  "tolerance": "n/a (operating characteristic); the check is that the Lean separation does NOT carry over unchanged to noisy votes",
+  "hypothesis_gaps": "Exact Z4 votes are the entire hypothesis; with W1 noise the resultant of a TRUE rule entry falls below W and can fall below rho*(N_eff) (vetoed by noise, DERIVATION_MAP seed-34 post-hoc: median unanimous C 0.923 vs rho* 0.947), while dissent can HIDE by abstention: an entry the dissenting bucket never observed abstains, so the observers look unanimous (abstention column).",
+  "notes": "Kept fraction of true rule entries ranges 0.037..1.000; false keeps of 180-degree dissent up to 0.212, of which 0.85-1.00 (cells with >5% kept) are pairs the dissenting bucket never observed (abstention, not noise). The curve is NON-monotone in m: at m=1 the pair is unobserved in most buckets (abstention), so N_eff and the bar rho*(N_eff) are low and coincidental keeps appear; at m=3-8 more buckets observe the entry, the bar rises faster than the noise averages out and true rule entries are vetoed; only m>=24 presentations per bucket recovers the Lean regime (kept >= 0.93, false keeps 0). This is the 'evidence starvation' mode of D20/D21. The registered organism counters it with reliability weights (cgp_organ; CoherenceGatedPlasticity rows) and keeps rho* exact (a noise-lowered threshold admitted spurious entries, D18). LEAN SCOPE -> ORGANISM: the Lean's own scope line ('nothing about noisy phases') is exactly the failure that the v0.9.1 registered run showed on seed 34 (G2 0.451; median unanimous C 0.923 vs rho*(N_eff) 0.947, DERIVATION_MAP post-hoc) and that v0.9.2's reliability-weighted physical organ removed (dev seeds 101-108: min arbitrated G2 0.875, DERIVATION_MAP D19).",
+  "lean_module": "ConsistencyThreshold",
+  "test_file": "test_ConsistencyThreshold.py"
+ }
+]

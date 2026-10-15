@@ -1,0 +1,110 @@
+{
+ "module": "PhysicalNurseryGrowthRefinement",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "protectedForgetting_endpoint_le_accumulated",
+    "repeatedPhysicalWrites_protectedForgetting_le",
+    "protectedInnovationCorrection_preserves_mem_protectedSpan",
+    "approximateProtectedRetention",
+    "exactPrefixRun_step_recovers"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev (register segregation: write mask, engage/gating)",
+    "learners_2s.TwoSystemEP.write",
+    "learners_v010_dev.V010z.merge/_free_register"
+   ],
+   "check": "Protected forgetting across a later learning phase: bound = sum of per-write errors on the protected readout; organism writes are masked to disjoint registers",
+   "verdict": "MATCH",
+   "lean_prediction": "|priorReadout (run N) q - priorReadout (run 0) q| <= sum_n writeError n; with exact protected corrections (writeError = 0 on protected span) retention is exact.",
+   "organism_output": "Phase A: 3 cues x 16 episodes -> carved registers [0, 1, 2, 3, 4, 5], committed [0, 1, 4]. Phase B: 3 further cues x 16 episodes (new registers carved: [6, 7, 8, 9]). Max change of every A register's coupling rows across phase B: {0: 0.0, 1: 0.0, 2: 0.0, 3: 0.0, 4: 0.0, 5: 0.0} (all exactly 0 required); structural events during B (recycled, merged, cusum_reopens, retired) before/after: (0, 0, 0, 0) -> (0, 0, 0, 0); the gated read of an untouched register is bit-identical by construction (test_CurrentMemorySeparation Row C).",
+   "tolerance": "exact (zero change in every A register's rows)",
+   "test_file": "test_PhysicalNurseryGrowthRefinement.py",
+   "hypothesis_gaps": "Lean bounds the forgetting of a linear readout under ridge-regularised or exact corrections; the organism's retention is obtained by locality (disjoint units + disconnection), so each write's error on every protected readout is exactly zero, but only as long as no register is recycled, merged, reopened or retired.",
+   "notes": "THE ORGANISM DOES NOT USE THE LEAN MECHANISM: v10/DESIGN.md planned 'protected-innovation projection of the dense organ's EP write off committed-cue prototypes' (citing this file), and the delivered R4 retention is segregation + merge + elimination instead. The exactness it achieves is the same fact (zero write error on the protected span) by a different construction."
+  },
+  {
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "exactPrefixBank_capacity",
+    "exactPrefixBank_rank_succ",
+    "extendedProtectedCue_card_le_finrank (via exactFiniteSuppliedNovelPrefixStream)"
+   ],
+   "organism_symbols": [
+    "learners_v010_dev.V010.address / gate_v09.TwoSystemV09.address (LRU recycle)",
+    "learners_v08.TwoSystemV08._instrument (owner)"
+   ],
+   "check": "Capacity: the number of simultaneously protected memories cannot exceed the number of independent addresses",
+   "verdict": "PARTIAL",
+   "lean_prediction": "n + 1 <= finrank V for every accepted prefix: a finite substrate cannot protect an unbounded stream; rank grows by exactly one per accepted prefix.",
+   "organism_output": "24 cues x 16 shuffled episodes on the 16-register body: carved registers never exceeded 16 (<= 16); committed registers 2; distinct cues that own a committed register: 2 (<= 16); registers recycled by the LRU rule: 137 (> 0, the overflow path is exercised). With 24 interleaved cues and only 16 registers the recycle rule thrashes registers that are still in formation, so the ceiling is approached from below, not reached as a plateau.",
+   "tolerance": "exact (integer bounds)",
+   "test_file": "test_PhysicalNurseryGrowthRefinement.py",
+   "hypothesis_gaps": "The organism's 'dimension' is the register count (16), fixed by the body, not the rank of a learned protected span; addresses are similarity-matched keys, so the true protected rank can be lower than the count when registers duplicate a stimulus.",
+   "notes": "The organism-side capacity experiment (24-cue ladder accuracy, capacity curve) is a separate work item; this row only confirms the structural ceiling the Lean statement predicts."
+  },
+  {
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "finiteTransactionalOutcomes_dispositions",
+    "finiteAbortSettlements_dispositions",
+    "physical_eq_before_of_restored_kind"
+   ],
+   "organism_symbols": [
+    "learners_v08._sleep_v08 (cold commit and restore)",
+    "learners_v092.TwoSystemV092.sleep"
+   ],
+   "check": "A finite family of settlements: every one is committed or restored; restored implies the physical state equals the pre-state",
+   "verdict": "MATCH",
+   "lean_prediction": "each outcome is committed, restored or quarantined (exhaustive); a restored outcome carries the equality physicalObserved = physicalBefore; abort rolls the logical state back exactly.",
+   "organism_output": "Three consecutive sleeps with validation sequences forced to reject / accept / reject: (forced verdict, logged accepted, T restored exactly, C unchanged) = [('reject', False, True, True), ('accept', True, False, True), ('reject', False, True, True)].",
+   "tolerance": "exact (array_equal)",
+   "test_file": "test_PhysicalNurseryGrowthRefinement.py",
+   "hypothesis_gaps": "Only two dispositions occur in the organism (no quarantine).",
+   "notes": "See test_ThermalEpochCapitalLegality for the single-transaction version and the speculative-state observation."
+  },
+  {
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "protectedInnovationCorrection",
+    "exactFiniteSuppliedNovelPrefixStream",
+    "exactFiniteSuppliedNovelPrefixStream_boundedLocalWrites",
+    "targetError_le_envelope",
+    "repeatedPhysicalWrites_targetError_le_envelope",
+    "observedPhysicalTargetError_strictly_decreases_of_error_lt_gap",
+    "protectedInnovation_orthogonal_mem_protectedSpan"
+   ],
+   "organism_symbols": [],
+   "check": "Protected-innovation correction (exact new-target recovery, exact retention on the span), ridge-factor error envelope, strict decrease below the gap",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "state' = state + ((target - <state, newCue>) / ||innovation||^2) innovation with innovation = newCue - sum_i <newCue, cue_i> cue_i: the new cue's readout equals its target exactly and every protected readout is unchanged; with ridge lambda the target error contracts by lambda / (||innovation||^2 + lambda).",
+   "organism_output": "No protected-innovation projection, Gram-Schmidt step or ridge factor exists in the organism chain: static scan for innovation|protected span|Gram|Schmidt|orthogonalis/z: {} (the only textual mention is the V013a docstring citing RegularizedProtectedInnovation.lean for the sleep-acceptance rule). The EP contrast is the write.",
+   "tolerance": "exact (static name scan)",
+   "test_file": "test_PhysicalNurseryGrowthRefinement.py",
+   "hypothesis_gaps": "Linear readout on orthonormal cues vs a nonlinear oscillator settle; exact unregularised corrections vs a stochastic contrast of finite samples with step eta = 0.05.",
+   "notes": "Canon cited, mechanism not used: the nearest organism analogue of the envelope is the repeated-write saturation of a register (probability of the written action 0.12-0.23 -> 0.42-0.53 after one write, 0.98-1.0 after four: see test_RewardCreditAlignment), an empirical contraction without a derived factor. A Lean statement for the contrast write's contraction (factor vs eta, nu, samples) is the missing piece."
+  },
+  {
+   "lean_module": "PhysicalNurseryGrowthRefinement",
+   "lean_decls": [
+    "physicalNurseryCertificateGate",
+    "heterogeneousSingleStep",
+    "PhysicalNurseryCertificateVerdict",
+    "physicalNursery_finiteTrace_core",
+    "physicalNursery_committedFiniteTrace",
+    "committedOutcome_certifiedStep"
+   ],
+   "organism_symbols": [],
+   "check": "The conditional composition capstone (bridge, refinement receipt, rank bridge, energy ledger, capital reflection, observation errors)",
+   "verdict": "NOT_TESTABLE",
+   "lean_prediction": "Under all the stated receipts: committed outcome, candidate pair equals ideal, residual signs preserved, observed errors bounded, protected rank +1, capital legal, energy and work within budget.",
+   "organism_output": "Premises such as PhysicalLearningBridge, UpdateRefinementReceipt.writeError, ProtectedRankRichnessBridge and a calibrated EnergyAccountedStep have no organism-side values: the organism produces no write-error receipt, no richness bridge and no energy ledger (see Thermal Row C). The file says it proves nothing about whether a device realises the bridge.",
+   "tolerance": "n/a",
+   "test_file": "test_PhysicalNurseryGrowthRefinement.py",
+   "hypothesis_gaps": "Every green-light premise is an externally supplied receipt.",
+   "notes": "Closing this seam needs a measured write-error bound for the contrast write; that is the single quantity that would instantiate refinement.writeError."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+[
+ {
+  "lean_module": "StuartLandauReciprocalCLR",
+  "lean_decls": [
+   "slPotential_hasGradientAt",
+   "slPotentialGrad_apply",
+   "slFlow_eq_neg_grad_of_symmetric",
+   "ordered_pair_dual_identity"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift",
+   "organism_w1.langevin (T=0 step)",
+   "v05.organism.energy"
+  ],
+  "check": "With real symmetric C, omega = c = 0, g = -1, s = 0 the organism flow IS -grad of the Lean potential at mu_eff = mu + degree(C), and its energy IS that potential",
+  "verdict": "MATCH",
+  "lean_prediction": "F_i = -slPotentialGrad(mu + rowsum(C), C, z)_i for all 32 units; H_organism = slPotential(mu + rowsum(C), C, z)",
+  "organism_output": "max|F - (-slPotentialGrad)|=1.1e-14; max|F - slFlow|=1.1e-14; Lean gradient vs finite differences of slPotential: 3.7e-09; |H_organism - slPotential|=5.3e-15 (with the coefficient doubled the energy would differ by 17.77)",
+  "tolerance": "1e-12 (float64) for flow identities; 1e-7 for the finite-difference gradient (step 1e-6); 1e-11 for the energy",
+  "test_file": "test_StuartLandauReciprocalCLR.py",
+  "hypothesis_gaps": "Hypothesis gaps: (i) Lean K is real; the organism's learned C is complex Hermitian (its imaginary part acts as a symmetric real operator mixing x,y -- still a gradient, but not of the Lean's slCouplingPotential); (ii) the organism's coupling is bilinear -1/2 Re sum C conj(w) w, the Lean's is diffusive: they differ only by the degree shift mu_i -> mu_i + sum_j C_ij (exact here, an extra bookkeeping step); (iii) quartic radial potential only: P/L units have g=-1,s=0, but the hidden units of the candidate have the sextic subcritical Landau (g_h=+1, s6_h=+1) which is NOT the Lean's radial potential (row 4).",
+  "notes": "This is the exact EP-legality premise for the SL body: the organism flow on the symmetric slice is a gradient flow of a named scalar potential whose coefficient 1/4 is load-bearing -- the organism's -1/2 Re sum C conj(w) w with Hermitian C reproduces it exactly."
+ },
+ {
+  "lean_module": "StuartLandauReciprocalCLR",
+  "lean_decls": [
+   "slFlow_eq_neg_grad_add_residuals",
+   "directedDiffusiveResidual_two_site_nonzero",
+   "directedDiffusiveResidual_eq_zero_of_symmetric"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift (raw non-Hermitian C)",
+   "v05.organism.project"
+  ],
+  "check": "Gradient/current split: slFlow = -grad + rotation + directed residual; the directed residual vanishes iff K is symmetric",
+  "verdict": "MATCH",
+  "lean_prediction": "F_raw = -slPotentialGrad(mu_eff, K, z) + directedDiffusiveResidual(K, z) for non-symmetric K; zero residual after symmetrisation",
+  "organism_output": "max|F_raw - (-grad + residual)|=1.0e-14 with max residual 6.76; after the organism's project(): flow = -slPotentialGrad(symPart K) to 9.5e-15",
+  "tolerance": "1e-12",
+  "test_file": "test_StuartLandauReciprocalCLR.py",
+  "hypothesis_gaps": "The organism never runs with a non-Hermitian C (project() after every write), so the directed residual is identically zero in the candidate; this row shows the split is exactly what project() removes. Rotation/nonisochrony (omega_i, c_i) do not exist in the candidate (v05.mu_g_vectors returns only (mu, g, s)).",
+  "notes": "Confirms the organism sits on the 'reciprocal zero-residual slice' of the Lean seam."
+ },
+ {
+  "lean_module": "StuartLandauReciprocalCLR",
+  "lean_decls": [
+   "fixedRadiusProjectedFlow_eq_neg_half_kuramotoGrad",
+   "fixedRadiusProjectedComponent_eq_directPhaseComponent_symPart",
+   "unitRadiusProjectedFlow_eq_neg_half_kuramotoGrad"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift",
+   "organism_w1.langevin"
+  ],
+  "check": "At a COMMON positive radius the tangential projection of the reciprocal coupling is -(1/2) kuramotoGrad K, independent of r",
+  "verdict": "MATCH",
+  "lean_prediction": "theta_dot_i = -(1/2) kuramotoGrad(K)_i for every common radius r > 0",
+  "organism_output": "r=0.5: |theta_dot - fixedRadiusProjectedComponent|=4.4e-15, |theta_dot - (-1/2)kuramotoGrad|=4.4e-15; r=1: |theta_dot - fixedRadiusProjectedComponent|=7.1e-15, |theta_dot - (-1/2)kuramotoGrad|=7.1e-15; r=2.2: |theta_dot - fixedRadiusProjectedComponent|=5.3e-15, |theta_dot - (-1/2)kuramotoGrad|=5.3e-15; r=4.8: |theta_dot - fixedRadiusProjectedComponent|=4.4e-15, |theta_dot - (-1/2)kuramotoGrad|=4.4e-15",
+  "tolerance": "1e-11",
+  "test_file": "test_StuartLandauReciprocalCLR.py",
+  "hypothesis_gaps": "Common radius only (the Lean slice). With heterogeneous radii the flow picks up the a_j/a_i weights (see test_Spine.py row 3). Radial dynamics (whether the common-radius slice is invariant) is not claimed by Lean and not tested.",
+  "notes": "This extends the Spine unit-amplitude rooting to ANY common radius for the SL body: the SL phase law is r-independent, whereas the Spine a_i a_j law scales as r^2."
+ },
+ {
+  "lean_module": "StuartLandauReciprocalCLR",
+  "lean_decls": [
+   "slRadialPotential_hasGradientAt",
+   "slPotential_hasGradientAt"
+  ],
+  "organism_symbols": [
+   "v05.organism.mu_g_vectors",
+   "organism_w1.fast_drift"
+  ],
+  "check": "The Lean radial potential is the quartic |z|^4/4 - mu|z|^2/2 (g = -1, s = 0) for every unit",
+  "verdict": "PARTIAL",
+  "lean_prediction": "radial force (mu_i - |z_i|^2) z_i on every unit",
+  "organism_output": "P/L units (g=-1, s=0): max deviation 1.0e-14; hidden units of the registered candidate body (mu_h=-0.2, g_h=+1, s6_h=+1): max deviation 1.05",
+  "tolerance": "1e-12 for P/L",
+  "test_file": "test_StuartLandauReciprocalCLR.py",
+  "hypothesis_gaps": "Hypothesis gap (Landau form): the candidate's hidden register units use the subcritical sextic V = -(mu/2)a^2 - (g/4)a^4 + (s/6)a^6 with g=+1, s=+1, which is not the Lean's quartic. The general-V statement is AmplitudeJointCoherenceAscent (sl_driven_dissipation takes any differentiable V) -- see that test.",
+  "notes": "A reciprocal gradient flow with a different radial potential is still a gradient flow; only the named closed form is missing."
+ },
+ {
+  "lean_module": "StuartLandauReciprocalCLR",
+  "lean_decls": [
+   "amplitudeWeighted_amplitudeCarrier",
+   "normalizedAlignment_amplitudeCarrier",
+   "amplitudeWeighted_plane_off_unit_witness",
+   "slJ_xAxis_one_site"
+  ],
+  "organism_symbols": [
+   "v05.organism.pair_moments"
+  ],
+  "check": "The CLR/EP observable must be named: amplitude-weighted <u,v> = r s cos(dphi) vs normalised cos(dphi)",
+  "verdict": "MATCH",
+  "lean_prediction": "Re(w_k conj(w_j)) = r_k r_j cos(phi_k - phi_j) = <u_k, u_j>; normalised alignment = cos; J(1,0) = (0,1) (multiplication by i)",
+  "organism_output": "max|Re pair_moments - <u,v>|=8.9e-16; max|<u,v> - r s cos|=4.0e-15; max|normalised - cos|=5.6e-16; Lean off-unit witness 2*2*cos 0 = 4.0 vs normalised 1; slJ convention J(1,0)=(0,1) matches multiplication by i",
+  "tolerance": "1e-12",
+  "test_file": "test_StuartLandauReciprocalCLR.py",
+  "hypothesis_gaps": "The candidate does not apply a CLR to its couplings (see test_CLR.py); its EP contrast uses the AMPLITUDE-WEIGHTED pair moment (v05.pair_moments: 'amplitude-weighted; Hermitian; zero diagonal'), i.e. the Lean's amplitudeWeightedCoherence, never the normalised alignment.",
+  "notes": "The Lean file's explicit warning against silently substituting observables off the unit slice is respected by the organism by construction (a quiet unit, small |w|, is written weakly -- v05 docstring -- which is exactly the amplitude-weighted behaviour)."
+ }
+]

@@ -1,0 +1,89 @@
+{
+ "module": "ThermalEpochCapitalLegality",
+ "overall": "PARTIAL",
+ "rows": [
+  {
+   "lean_module": "ThermalEpochCapitalLegality",
+   "lean_decls": [
+    "rejected_settles_canonical_transaction",
+    "accepted_settles_canonical_transaction",
+    "settleAbort_logicalState_eq_base",
+    "settleAbort_exact_kind",
+    "ThermalEpochCertificateVerdict.settleCanonical"
+   ],
+   "organism_symbols": [
+    "learners_v08._sleep_v08 (cold commit, `org.T = T0`)",
+    "learners_v092.TwoSystemV092.sleep",
+    "learners_v013_dev.V013a.slow_accuracy"
+   ],
+   "check": "Fail-closed cold commit: a rejected sleep restores the durable state exactly; an accepted one installs only the proposed organ",
+   "verdict": "MATCH",
+   "lean_prediction": "rejected: settled.logicalState = base (exact rollback; .exact receipt -> kind restored and hotObserved = before); accepted: committed, learned state = decode after, and nothing else of the base changes.",
+   "organism_output": "State: 2 committed memories, archive 24. FORCED REJECT (validation 0.9 -> 0.1): logged (False, 0.9, 0.1); dense organ T bit-identical to its pre-sleep value: True; coupling matrix C unchanged: True; learner tables (committed/carved/mem_action) unchanged: True. FORCED ACCEPT (0.1 -> 0.9): logged (True, 0.1, 0.9); T changed: True; C, mask, body, physics unchanged: True. The speculative T was live while being validated in both runs (True, True) and the physical temperature was constant across the epoch (True, True).",
+   "tolerance": "exact (np.array_equal on T, C, mask; repr equality of body/physics)",
+   "test_file": "test_ThermalEpochCapitalLegality.py",
+   "hypothesis_gaps": "Lean's hot leg is an uncertified thermal flow with a calibration/energy/entropy ledger; the organism's 'hot' leg is the replay write itself at the SAME temperature T = 0.05 (no heating), so 'speculative' means 'in place but revertible', and the receipt is a single accuracy comparison.",
+   "notes": "LEAN->ORGANISM (code comment in learners_2s.sleep: 'exact restore (the .restored branch)', i.e. the TransactionalGrowthSemantics settle that ThermalEpoch builds on): rollback on a failed cold commit follows the transaction semantics. The registered consequence for the validation set is V013a (next row)."
+  },
+  {
+   "lean_module": "ThermalEpochCapitalLegality",
+   "lean_decls": [
+    "certifiedCredit_of_accepted",
+    "ColdReconsolidationReceipt.protectedRetention",
+    "ColdReconsolidationReceipt.estimatorError_le"
+   ],
+   "organism_symbols": [
+    "learners_v013_dev.V013a._protected_set",
+    "learners_v013_dev.V013a.slow_accuracy",
+    "learners_v08._sleep_v08"
+   ],
+   "check": "Acceptance = protected-measure non-decrease: accepted <=> validation accuracy on the committed memories' own presentations did not get worse",
+   "verdict": "PARTIAL",
+   "lean_prediction": "accepted evidence carries protectedMeasure before <= protectedMeasure after (and the estimator, energy, entropy and escape receipts); an accepted verdict without them cannot be formed.",
+   "organism_output": "All 4 logged sleeps (forced and real) satisfy accepted == (after >= before - commit_tol = 0.0): True. Real sleeps: [(True, 0.14285714285714285, 0.14285714285714285, 24), (True, 0.14285714285714285, 0.14285714285714285, 24)]; validation sets used ['committed', 'committed', 'committed', 'committed'] ('committed' = the V013a protected set, 'archive' = recent-experience archive); protected set size 7 with entry actions per committed register {0: [2], 7: [1, 1, 1, 1, 1, 1]} all equal to that register's remembered action: True.",
+   "tolerance": "exact (boolean equivalence per logged sleep; action equality)",
+   "test_file": "test_ThermalEpochCapitalLegality.py",
+   "hypothesis_gaps": "Lean's protectedMeasure is an abstract capital-compatible functional of the durable state; the organism's is the slow organ's decode accuracy on 8 most recent own presentations per committed register. No capital meter, estimator tolerance or escape budget is part of the acceptance.",
+   "notes": "LEAN->ORGANISM IMPROVEMENT (recorded in v13/DESIGN.md D76/D79-D81 and the V013a docstring, which cites RegularizedProtectedInnovation / RetentionPlasticity; the numbers are the dev record's, not re-measured here): v0.12 validated sleeps against the 128-entry recent-experience archive, which distractor experience turns into noise, so a sleep that moved T away from A was ACCEPTED (registered seed 73 kept 0.836 of A). Judging consolidation by what it does to the protected (committed) readouts, as protectedRetention demands, rejected every such sleep: failing R3 interference draws 2/36 (V012e) -> 1/36 (V013a alone) -> 0/36 (V013b = committed acceptance + per-prototype familiarity) -> 0/30 for the final V013d (D79/D80), with R4 21/21 on 21 seeds (D81). Both repairs were needed (committed acceptance alone was not uniformly better than V012e on seeds 101, 102)."
+  },
+  {
+   "lean_module": "ThermalEpochCapitalLegality",
+   "lean_decls": [
+    "ColdReconsolidationReceipt",
+    "StateBoundedEnergyReceipt",
+    "HotExplorationRecord",
+    "capitalLegal_of_calibratedIntervalMargin",
+    "CompensatedTwoSectorFlowLaw",
+    "escapeProbability_le",
+    "richness_increase_cannot_authorize_capital_drop",
+    "pas_drop_legal_of_exact_compensation"
+   ],
+   "organism_symbols": [],
+   "check": "Capital legality, calibrated capital interval margin, energy/work/entropy ledgers, constant-hazard escape budget",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "Acceptance requires CapitalLegal (capital(before) <= capital(after)) by two independent receipts (calibrated interval margin; product-rule compensation), nonnegative total entropy production, energy and work within the declared ledger, and rate*horizon within an escape budget.",
+   "organism_output": "The sleep gate in the organism consults none of these. Static scan of the learner chain for capital|ledger|hazard|entropy|calibrat|work_?cost|escape|budget: hits = {'learners_v010_dev.py': ['REWRITE_BUDGET', 'SUPERSEDE_BUDGET']}; the only names matched are the write-count caps SUPERSEDE_BUDGET / REWRITE_BUDGET (a number of EP writes, not an energy budget); the oscillator `energy` function exists in v05/organism.py but is not consulted by any learner accept/reject.",
+   "tolerance": "exact (static name scan)",
+   "test_file": "test_ThermalEpochCapitalLegality.py",
+   "hypothesis_gaps": "Capital C = I_phi * rho (canon) and the device energy ledger are measured by the separate meter (meter v2) and the Lean bridge files, not by the learner's accept/reject.",
+   "notes": "Outstanding Lean/organism join: the legality premise of this file (capital non-decrease at the commit boundary) is checked by an accuracy proxy, not by the capital observable."
+  },
+  {
+   "lean_module": "ThermalEpochCapitalLegality",
+   "lean_decls": [
+    "PhysicalRestoreEvidence.unavailable",
+    "settleAbort_unavailable_kind",
+    "rejected_settles_canonical_transaction (.unavailable branch)"
+   ],
+   "organism_symbols": [],
+   "check": "Rollback without an exact receipt is quarantined, not claimed restored",
+   "verdict": "NOT_IMPLEMENTED",
+   "lean_prediction": "(.unavailable) -> settled.kind = quarantined: when exact physical restoration cannot be shown the branch is quarantined.",
+   "organism_output": "The organism restores by assigning an in-process copy (`org.T = T0`), which is exact by construction; there is no unavailable branch and no quarantine disposition.",
+   "tolerance": "n/a",
+   "test_file": "test_ThermalEpochCapitalLegality.py",
+   "hypothesis_gaps": "A device-bridge notion: physical restoration of a material state can fail; a Python array copy cannot.",
+   "notes": "Becomes relevant only if the dense organ is moved to hardware."
+  }
+ ]
+}

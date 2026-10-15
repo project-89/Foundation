@@ -1,0 +1,70 @@
+[
+ {
+  "lean_module": "CenteredEPRefinesTwoSlotProtectedUpdate",
+  "lean_decls": [
+   "centeredEPContrast_full_decomposition",
+   "scalarCenteredEPContrast_full_decomposition",
+   "CenteredEPScalarTelemetry",
+   "centeredNudgeError",
+   "centeredSettleError",
+   "centeredSamplingError",
+   "centeredCalibrationError",
+   "centeredObservationError"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write",
+   "organism_w1.langevin",
+   "v05.organism.pair_moments"
+  ],
+  "check": "measured contrast = exact gradient + nudge + settle + sampling + calibration + observation error (exact algebra), each stage a named physical boundary",
+  "verdict": "NOT_TESTABLE",
+  "lean_prediction": "ledger residual 0; for the organism calibration = observation = 0 (no calibrated readout stage: measured = sampled = the float64 pair-moment contrast)",
+  "organism_output": "P0-H32 bond, complex contrast, 12 real B=4 writes: ledger identity err 0e+00; exact gradient +0.10103-0.19267j; nudge error (nu=1) -0.00086+0.00059j; settle error (default 600-step burn-in, population) -0.01403+0.02561j; sampling error per write: sd 0.0284 (mean +0.0037-0.0071j); calibration 0; observation 0; time 47s",
+  "tolerance": "1e-12 (exact algebra)",
+  "test_file": "test_CenteredEPRefinesTwoSlotProtectedUpdate.py",
+  "hypothesis_gaps": "The Lean ledger is the right audit instrument and the organism's stages map onto it with two of the six identically zero. The Lean file says nothing about sizes; here the dominant debts are settle (one-signed) and sampling (zero-mean). 'Calibration' would be the place for a settle-length correction (rescale by 1/(1-settle)), which the organism does not apply.",
+  "notes": "PRIOR_ART_W1_POSTREG.md listed this file as a DECLINED 'unused instrument'; this test is its first use. VERDICT NOTE (independent audit): NOT_TESTABLE, not MATCH -- the six-stage ledger telescopes by construction (each stage error is a difference of consecutive estimators), so the identity cannot fail for any organism output; the stage sizes are informative only."
+ },
+ {
+  "lean_module": "CenteredEPRefinesTwoSlotProtectedUpdate",
+  "lean_decls": [
+   "epDeviceWriteResidual",
+   "epProjectionResidual"
+  ],
+  "organism_symbols": [
+   "learners_2s.TwoSystemEP.write",
+   "v05.organism.project (mask, Hermitian, |C| <= entry_cap = 6)"
+  ],
+  "check": "The physical result differs from the nominal EP write by an explicit device residual (and a projection residual if the implemented direction differs from the exact one)",
+  "verdict": "MATCH",
+  "lean_prediction": "residual = physicalAfter - (before - step * contrast * direction) = 0 when the device applies the nominal write; nonzero only where the device deviates",
+  "organism_output": "normal write (eta=0.05, |C_AM|=0.30): max|C_after - (C_before + eta*contrast on the write mask)| = 0.0e+00 (the write is nominal); cap case (eta forced to 100 so the nominal |C| = 18.7 > 6): physical |C| = 6.000000000, device residual 27.05 (the cap clip), phase preserved to 3e-17",
+  "tolerance": "1e-14 for the nominal case; the cap case checked as magnitude exactly 6 with the phase kept",
+  "test_file": "test_CenteredEPRefinesTwoSlotProtectedUpdate.py",
+  "hypothesis_gaps": "The organism's device residuals are the Hermitian projection (zero for a Hermitian contrast), the structural mask (excludes P-L and cross-module H-H bonds), and the entry cap (clip at |C| = 6, which the v09 guard check says trained organisms never reach). The Lean 'projection residual' (implemented direction vs exact protected innovation) does not exist: the organism's direction is the raw EP contrast.",
+  "notes": ""
+ },
+ {
+  "lean_module": "CenteredEPRefinesTwoSlotProtectedUpdate",
+  "lean_decls": [
+   "protectedTwoSlot_finiteTempEP",
+   "protectedReadoutPath_preserves",
+   "centeredEP_physicalUpdate_sub_regularizedProtectedUpdate",
+   "epProtectedAlignmentResidual",
+   "centeredEP_exactRefinement_of_zeroResiduals",
+   "norm_centeredEP_physicalUpdate_sub_regularizedProtectedUpdate_le"
+  ],
+  "organism_symbols": [
+   "learners_v013_dev.V013a.slow_accuracy / _protected_set",
+   "learners_v010_dev (R4 retention machinery)"
+  ],
+  "check": "A scalar parameter moves a learned readout only along a supplied protected innovation (orthogonal to committed cues): committed readouts are exactly unchanged, and the EP-vs-ridge gain mismatch is an explicit residual",
+  "verdict": "NOT_IMPLEMENTED",
+  "lean_prediction": "protectedInnovationUpdate / regularizedProtectedInnovationGain computed from the committed-cue family; EP direction projected off it",
+  "organism_output": "no function in the candidate chain forms an innovation vector or ridge gain; keyword audit (counts of 'innovation'/'gram'/'orthogonal'/'ridge' in the learner sources): {'learners_v013_dev': {'innovation': 1}}. What exists instead is V013a's committed-memory SLEEP ACCEPTANCE: a sleep is accepted only if the slow store's answers on the committed memories' own rewarded presentations do not get worse (an empirical retention guard on the validation set), and the register-level write gating (hold on success of a committed register, reopen on mismatch).",
+  "tolerance": "n/a",
+  "test_file": "test_CenteredEPRefinesTwoSlotProtectedUpdate.py",
+  "hypothesis_gaps": "Lean hypotheses violated by the organism if one tried to apply the theorem: (i) orthonormal cue family (the organism's cues are random phase patterns, |cos| ~ 0.2-0.4, not orthonormal); (ii) a supplied target and ridge lambda (none); (iii) a linear readout functional of a state vector (the organ T enters through a cubic pair-product pathway and dense settle). The theorem's retention guarantee therefore says nothing about the organism's R3/R4 behaviour; the v0.10 DESIGN lists protected-innovation projection as a PLAN item ('R4: protected-innovation projection of the dense organ's EP write off committed-cue prototypes') and the R4 rung was met by register capacity/evidence gating instead.",
+  "notes": "LEAN -> ORGANISM design influence (weak, conceptual): V013a's docstring cites RegularizedProtectedInnovation.lean ('protected addressed readouts are preserved') as the canon motivation for validating sleeps against committed memories rather than the recent archive; the guard follows the theorem's principle, not its construction. Its effect (v0.12 R3 failure on seed 73 -> v0.13) is outside this snapshot's verifiable record."
+ }
+]

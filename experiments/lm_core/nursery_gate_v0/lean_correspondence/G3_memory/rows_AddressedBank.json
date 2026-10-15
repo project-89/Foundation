@@ -1,0 +1,27 @@
+[
+ {
+  "lean_module": "AddressedBank",
+  "lean_decls": [
+   "cue_conditioned_linear_addressing",
+   "orthonormal_address_capacity_le_finrank",
+   "addressedBank"
+  ],
+  "organism_symbols": [
+   "organism_w1.triad_drift",
+   "organism_w1.triple_moments",
+   "organism_w1.decode",
+   "learners_w1.RewardSegEP.crm_key",
+   "learners_w1.RewardSegEP.key_match",
+   "world1.make_bandit_world(action_codes)",
+   "gate_v013.build -> learners_v013_dev.V013d"
+  ],
+  "check": "(A) dense-organ T as an exact bank on 8 orthonormal pair-feature cues; (B) Z4 action codes orthonormal + mouth; (C) register-key capacity <= finrank 16 (Parseval/Welch) with the organism's own key_match",
+  "verdict": "PARTIAL",
+  "lean_prediction": "triad_drift readout at cue q == payload q exactly for orthonormal cues; <= 16 orthogonal addresses in C^16 (17th cue has max overlap >= 0.25; 24 cues >= Welch 0.147)",
+  "organism_output": "A: max|R-payload|=1.332e-15 (float level); B: codes Gram err 4.291e-16, mouth(phase-only) argmax agrees with payload argmax on 0.828 of random banks; C: 16 Fourier keys off-diag max 0.005398, 17th-cue best max-overlap 0.300963 (>=0.25), W1 24-cue max cross [0.545927, 0.571864, 0.693217]",
+  "tolerance": "algebra 1e-12 (float64); key readouts 0.02 abs (thermal noise of settled keys, T=0.05)",
+  "test_file": "test_AddressedBank.py",
+  "hypothesis_gaps": "Orthonormal+exact cue holds only for the constructed 8 Fourier pair-feature cues, the Z4 action codes and the 16-Fourier register keys. The organism's real sensory cues (24 random-phase cues, von Mises kappa=4, 1/3 masked) are non-orthogonal: key_match cross terms reach 0.54-0.70 and noisy/masked queries break exact addressing (rel. error 0.66). The MOUTH is phase-only (amplitude-discarding), not the linear readout (agrees with argmax payload on 0.828 of random banks). Lean counts REAL dims; the organism's matching is phase-invariant |complex inner product| so capacity is 16 complex (not 32 real) addresses.",
+  "notes": "Segregated registers realize the orthonormal-address hypothesis by construction at the second stage (one-hot engagement; see RetentionPlasticity/SequentialAddressedLearning tests); the first stage (cue->register by key_match) is where the finrank=16 bound bites: 16 registers = finrank_C(P). The 24-cue ladder (A24) therefore exceeds the exact-addressing capacity (CyclicLRUThrash covers the replacement consequence). 9/9 sub-checks pass; runtime 11.1s."
+ }
+]

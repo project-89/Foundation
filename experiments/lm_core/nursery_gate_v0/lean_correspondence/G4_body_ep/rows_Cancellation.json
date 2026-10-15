@@ -1,0 +1,63 @@
+[
+ {
+  "lean_module": "Cancellation",
+  "lean_decls": [
+   "kuramotoEnergy_eq_symPart",
+   "kuramotoEnergy_antisym_eq_zero",
+   "antisym_dsum_symm_zero"
+  ],
+  "organism_symbols": [
+   "v05.organism.energy"
+  ],
+  "check": "Energy sees only the symmetric part: H(K) = H(K^+) and H(K^-) = 0 for antisymmetric K^-",
+  "verdict": "MATCH",
+  "lean_prediction": "organism energy of C == organism energy of its Hermitian part; anti-Hermitian / real-antisymmetric C store zero energy (at any complex state)",
+  "organism_output": "|H(X) - H(herm X)|=0.00e+00; |H(anti-Hermitian X) - H(0)|=0.00e+00; |H(real antisymmetric) - H(0)|=0.00e+00 (amplitudes in [0.6, 3]); Lean unit-amplitude identities on random real K: 4.0e-15, 0.0e+00",
+  "tolerance": "1e-11 (float64 sums)",
+  "test_file": "test_Cancellation.py",
+  "hypothesis_gaps": "Lean: real couplings at unit amplitude. The organism extends it exactly to complex Hermitian/anti-Hermitian parts at arbitrary Stuart-Landau amplitudes (Re sum C conj(w) w only sees the Hermitian part).",
+  "notes": "Cancellation is what makes 'directed associations cannot act inside the energy' true for the organism; the Hermitian C of v0.3+ (v03/DESIGN.md COUPLING row cites Cancellation.lean) was chosen so the remaining structure stays EP-legal."
+ },
+ {
+  "lean_module": "Cancellation",
+  "lean_decls": [
+   "kuramotoGrad_eq_symPart",
+   "kuramotoGrad_antisym_eq_zero",
+   "antisym_dsum_zero"
+  ],
+  "organism_symbols": [
+   "organism_w1.fast_drift",
+   "v05.organism.project",
+   "v05.organism.energy"
+  ],
+  "check": "The force -grad H depends only on K^+; an antisymmetric coupling exerts NO force (graph-independent)",
+  "verdict": "MATCH",
+  "lean_prediction": "energy-gradient force of raw C == flow of symPart(C); antisymmetric C: zero gradient force",
+  "organism_output": "max|flow(project(X)) - (-2 dH/dconj(w))(raw X)| = 2.4e-08 (FD of v05.energy); project(X) == Hermitian part exactly (0e+00); antisymmetric real A: energy-gradient force 0.0e+00, projected flow 0.0e+00 (exactly zero), but the RAW fast_drift flow of A is NOT zero (8.96); the raw flow exceeds the energy gradient by exactly the anti-Hermitian part acting on w (max err 2.4e-08); Lean unit-amplitude: |kuramotoGrad(K^-)|=1.5e-15, |kuramotoGrad(K)-kuramotoGrad(K^+)|=5.3e-15",
+  "tolerance": "FD gradient 1e-6 (step 1e-6, central difference; observed 2.4e-8); exact (bitwise zero) for the projection of an antisymmetric A",
+  "test_file": "test_Cancellation.py",
+  "hypothesis_gaps": "Hypothesis gap: Lean's force IS the energy gradient. The organism's fast_drift (w @ C.T) is not: for non-Hermitian C it applies the directed part (NonreciprocalFlow), which the energy cannot see. Cancellation therefore holds for the organism only because every write path ends in v05.project (Hermitian part) -- the guard is load-bearing, not decorative.",
+  "notes": "This is the concrete mechanism behind 'the antisymmetric part exerts no force' in the nursery: the update never reaches the dynamics because project() = symPart. Verified in row 3 for the learner's actual write methods."
+ },
+ {
+  "lean_module": "Cancellation",
+  "lean_decls": [
+   "kuramotoGrad_eq_symPart",
+   "coupling_split"
+  ],
+  "organism_symbols": [
+   "learners_w1.RewardSegEP.crm_key/depress",
+   "learners_2s.TwoSystemEP.write",
+   "learners_v010_dev.V010j.write/_clear_outputs",
+   "v05.organism.project"
+  ],
+  "check": "Antisymmetric parts are invisible to energy and force, so the organism must not let them accumulate in C",
+  "verdict": "MATCH",
+  "lean_prediction": "after every learner write C = symPart(C) (Hermitian, zero diagonal)",
+  "organism_output": "max|C - C^H| and max|diag C| after each method of the candidate V013d learner on the registered organism build: initial: 0e+00/0e+00; crm_key: 0e+00/0e+00; write: 0e+00/0e+00; depress: 0e+00/0e+00; _clear_outputs: 0e+00/0e+00; T changed by write/depress/crm_key: 0e+00",
+  "tolerance": "exactly 0 (project() halves C + C^H bitwise, depress scales both blocks by the same real factor)",
+  "test_file": "test_Cancellation.py",
+  "hypothesis_gaps": "Checked: crm_key, write (V010j -> TwoSystemEP.write), depress and _clear_outputs on one episode of the registered build (seed 101). Not exhaustively audited: V010 supersede paths that zero blocks (they zero both triangles).",
+  "notes": "No Hermiticity violation found in the candidate write paths; the antisymmetric trace route (NullBroadcast) is closed by construction."
+ }
+]

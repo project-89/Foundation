@@ -1,0 +1,3 @@
+# ../.gitignore ignores results/; keep the latest-run record results/summary.json (and summary_subset.json), but not the raw per-test logs.
+!results/
+results/logs/
