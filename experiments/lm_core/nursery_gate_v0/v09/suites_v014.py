@@ -86,6 +86,10 @@ def suite_capacity(build, seed, per_cue, n_a=24):
     out["registers_only"], _ = _pooled_world(lr_r, org_r, world, "A")
     out["n_cues_ge_0p7"] = int(sum(v >= 0.7 for v in per.values()))
     out["archive_len"] = len(getattr(lr, "archive", []) or [])
+    for k in ("released", "refused_evict", "consol_hits", "release_refused", "recycled"):
+        out[k] = int(getattr(lr, k, 0) or 0)
+    out["n_consolidated"] = len(getattr(lr, "consol", {}) or {})
+    out["ls_log"] = [list(x) for x in getattr(lr, "ls_log", [])][-24:]
     return out
 
 
@@ -99,7 +103,10 @@ def suite_similar14(build, seed, per_cue, rho=0.8):
     out = S13.suite_similar(b, seed, per_cue, rho=rho)
     lr = holder["lr"]
     out["id_checks"] = [list(x) for x in getattr(lr, "id_checks", [])][-200:]
+    out["sep_checks"] = [list(x) for x in getattr(lr, "sep_checks", [])][-200:]
     out["superseded"] = int(getattr(lr, "superseded", 0) or 0)
+    out["splits_made"] = int(getattr(lr, "splits_made", 0) or 0)
+    out["split_routes"] = int(getattr(lr, "split_routes", 0) or 0)
     return out
 
 
