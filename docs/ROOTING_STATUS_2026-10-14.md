@@ -45,6 +45,14 @@ specialized. Once an object is rooted, a theorem about it is a theorem about the
   - the device calibrations.
 - The rest carry SCOPE notes on the spine theorems.
 
+**Frozen modules.** Four Lean modules are frozen artifacts: a work packet records their SHA-256 and byte count.
+- `EngineRuntimeBridge.lean` (FND-LEAN-MIND-BRIDGES, verified);
+- `CycleWinding.lean` and `CycleBarrier.lean` (LM-N2-C9-THEORY);
+- `FluidPacket.lean` (PHY-FLUID-MIGRATION).
+
+Their bytes are unchanged. Their 23 nodes take their flags from `Foundation/FrozenRootFlags.lean`, and `gen_views` reads
+that table. The gate rejects a table entry for a node that is also flagged in-file, and an entry that names no node.
+
 ## The gate (`Tools/GenViews.lean`, `lake exe gen_views`)
 
 CI fails on either of these:
