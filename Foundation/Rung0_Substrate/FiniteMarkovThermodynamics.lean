@@ -525,6 +525,7 @@ def node_relativeEntropy_nonnegative : NodeMeta :=
   { decl := ``StrictProbabilityDistribution.relativeEntropy_nonnegative
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "FINITE KL NONNEGATIVITY: full-support probability distributions satisfy D(p||q) >= 0 by the scalar log tangent inequality; equality/physical realization boundaries remain explicit"
     paper := "Finite Gibbs inequality; stochastic-thermodynamics phase-1 kernel" }
 
@@ -532,6 +533,7 @@ def node_probabilityVelocity_total_zero : NodeMeta :=
   { decl := ``StrictFiniteMarkovRates.probabilityVelocity_total_zero
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "FINITE MASTER-EQUATION CONSERVATION: explicit inflow-minus-outflow jump dynamics preserve total probability exactly"
     paper := "Finite continuous-time Markov jump process algebra" }
 
@@ -539,6 +541,7 @@ def node_entropyProduction_nonnegative : NodeMeta :=
   { decl := ``StrictFiniteMarkovRates.entropyProduction_nonnegative
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "FINITE STOCHASTIC SECOND LAW: the current-times-log-force entropy-production sum is nonnegative edgewise and globally for strictly supported jump rates"
     paper := "Finite stochastic thermodynamics; sparse support and pathwise fluctuation theorem deferred" }
 
@@ -546,6 +549,7 @@ def node_entropyProduction_zero_iff_edgeBalance : NodeMeta :=
   { decl := ``StrictFiniteMarkovRates.entropyProduction_eq_zero_iff_edgeBalance
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "FINITE SECOND-LAW EQUALITY CASE: entropy production is zero exactly when every oriented probability activity equals its reverse"
     paper := "Finite stochastic thermodynamics; strict full support" }
 
@@ -553,6 +557,7 @@ def node_detailedBalance_stationary_zeroProduction : NodeMeta :=
   { decl := ``StrictFiniteMarkovRates.entropyProduction_eq_zero_of_detailedBalance
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "DETAILED-BALANCE EQUILIBRIUM: pairwise balanced activities are stationary and have exactly zero finite Markov entropy production"
     paper := "Finite continuous-time Markov jump process detailed balance" }
 
@@ -560,6 +565,7 @@ def node_relativeEntropyVelocity_eq_negProduction : NodeMeta :=
   { decl := ``StrictFiniteMarkovRates.relativeEntropyVelocity_eq_neg_entropyProduction
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "FINITE H-THEOREM IDENTITY: under detailed balance, the master-equation directional derivative of D(p||equilibrium) is exactly minus current-times-log-force entropy production"
     paper := "Finite stochastic thermodynamics; integrated semigroup and pathwise fluctuation layers deferred" }
 
@@ -567,6 +573,7 @@ def node_relativeEntropyAlong_deriv_nonpositive : NodeMeta :=
   { decl := ``StrictFiniteMarkovRates.relativeEntropyAlong_deriv_nonpositive
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "TIME-DEPENDENT FINITE H-THEOREM: any positive differentiable trajectory following the detailed-balance master equation has d/dt D(p_t||equilibrium) = -entropyProduction <= 0"
     paper := "Finite stochastic thermodynamics; full-support differentiable trajectory" }
 
@@ -574,6 +581,7 @@ def node_relativeEntropyAlong_strictAwayFromBalance : NodeMeta :=
   { decl := ``StrictFiniteMarkovRates.relativeEntropyAlong_deriv_negative_of_unbalanced
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "STRICT FINITE H-THEOREM: detailed-balance relaxation strictly decreases D(p_t||equilibrium) whenever any oriented edge activity is unbalanced"
     paper := "Finite stochastic thermodynamics equality case" }
 

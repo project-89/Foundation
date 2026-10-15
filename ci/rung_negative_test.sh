@@ -40,7 +40,7 @@ theorem leaky {d z : ℕ} (hz : 0 < z) (δ : Fin z → (Fin d → ℝ))
     (htop : vectorSpan ℝ (Set.range δ) = ⊤) : d + 1 ≤ z :=
   Foundation.Rung2.bravais_rank_bound hz δ htop
 def node_leaky : NodeMeta :=
-  { decl := ``leaky, rung := 0, kind := .proven, title := "NEGATIVE TEST (rung leak)", paper := "" }
+  { decl := ``leaky, rung := 0, kind := .proven, root := .mathematics, title := "NEGATIVE TEST (rung leak)", paper := "" }
 end Foundation.RungNegTest
 EOF
 cp Foundation.lean Foundation.lean.rungnegbak

@@ -178,27 +178,27 @@ end AttentionGaugeCovariance
 /-! ## Node metadata -/
 
 def node_generalizedDirectedLoheField_tangent : NodeMeta :=
-  { decl := ``generalizedDirectedLoheField_tangent, rung := 0, kind := .proven,
+  { decl := ``generalizedDirectedLoheField_tangent, rung := 0, kind := .proven, root := .unrooted,
     title := "A state-dependent directed matrix-coupled Lohe field is tangent at every unit token state",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0022" }
 
 def node_transformerAttentionWrite_eq_directedMatrixCoupling : NodeMeta :=
-  { decl := ``transformerAttentionWrite_eq_directedMatrixCoupling, rung := 0, kind := .proven,
+  { decl := ``transformerAttentionWrite_eq_directedMatrixCoupling, rung := 0, kind := .proven, root := .unrooted,
     title := "Single-head Q/K/V/O attention write equals the directed matrix-coupling write under the explicit softmax and O∘V mapping",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0022" }
 
 def node_tangentialAttention_eq_generalizedDirectedLoheField : NodeMeta :=
-  { decl := ``tangentialAttention_eq_generalizedDirectedLoheField, rung := 0, kind := .proven,
+  { decl := ``tangentialAttention_eq_generalizedDirectedLoheField, rung := 0, kind := .proven, root := .unrooted,
     title := "Tangential attention is exactly the generalized directed Lohe field at one discrete state; no continuous-flow claim",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0022" }
 
 def node_generalizedDirectedLoheField_linearIsometryEquiv : NodeMeta :=
-  { decl := ``generalizedDirectedLoheField_linearIsometryEquiv, rung := 0, kind := .proven,
+  { decl := ``generalizedDirectedLoheField_linearIsometryEquiv, rung := 0, kind := .proven, root := .unrooted,
     title := "Directed matrix-coupled Lohe field is common-isometry covariant under explicit weight and transport intertwining",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0022" }
 
 def node_tangentialAttention_commonIsometry : NodeMeta :=
-  { decl := ``tangentialAttention_commonIsometry, rung := 0, kind := .proven,
+  { decl := ``tangentialAttention_commonIsometry, rung := 0, kind := .proven, root := .unrooted,
     title := "Tangential Q/K/V/O attention is common-isometry covariant when every learned operator intertwines the isometry",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0022" }
 

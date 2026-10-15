@@ -8,6 +8,8 @@ with no `sorryAx`. The YAML registry is a *report*, never a source (ARCHITECTURE
   3. `Lean.collectAxioms node.decl` → transitive axiom basis; flag hasSorry / offlist.
   4. emit `generated/registry.yaml` (sorted by decl for byte-stability).
   5. GATE: if any `proven` node has a sorry or an off-allowlist axiom → exit 1 (CI red).
+  6. GATES: rung-monotonicity (no cross-rung leaks) and root flags (every node flagged; `spine`/`rooted` claims
+     reach a spine-rooted object).
 
 CI then runs `lake exe gen_views && git diff --exit-code generated/`: a hand-edit, a Lean change
 without regenerating, or a fake `proven` all fail the build.
@@ -24,6 +26,11 @@ def parseAllowlist (s : String) : List Name :=
     let t := line.trim
     if t.isEmpty || t.startsWith "#" then none else some t.toName
 
+def rootStr : Foundation.Meta.Root → String
+  | .spine => "spine" | .rooted => "rooted" | .controller => "controller"
+  | .mathematics => "mathematics" | .scaffold => "scaffold" | .unrooted => "unrooted"
+  | .unflagged => "unflagged"
+
 def kindStr : Foundation.Meta.NodeKind → String
   | .proven => "proven" | .assumed => "assumed" | .empirical => "empirical"
   | .numeric => "numeric" | .frontier => "frontier"
@@ -36,6 +43,8 @@ structure NodeRow where
   axioms : List Name
   hasSorry : Bool
   offlist : Bool
+  root : String := "unflagged"
+  imports : List String := []
 
 /-- evalExpr the `NodeMeta` value of a registered node. -/
 unsafe def getNodeMeta (n : Name) : MetaM Foundation.Meta.NodeMeta :=
@@ -55,7 +64,8 @@ unsafe def scan (allow : List Name) : MetaM (List NodeRow) := do
         let hasSorry := axList.contains ``sorryAx
         let offlist := axList.any fun a => !allow.contains a
         rows := { decl := nm.decl, rung := nm.rung, kind := kindStr nm.kind,
-                  title := nm.title, axioms := axList, hasSorry, offlist } :: rows
+                  title := nm.title, axioms := axList, hasSorry, offlist,
+                  root := rootStr nm.root, imports := nm.imports } :: rows
   return rows
 
 /-! ### Rung-monotonicity gate
@@ -109,9 +119,65 @@ def rungLeaks (env : Environment) (rows : List NodeRow) : List RungLeak :=
       else none
     leaks ++ acc
 
+/-! ### Root-flag gate (rooting program 2026-10-14)
+
+Every node carries an explicit `root` flag (`Foundation.Meta.Root`). A node flagged `spine` or `rooted` claims its
+STATEMENT is about the spine. The gate checks the claim: the statement's type must reach, through Foundation
+definitions, a SPINE-ROOTED OBJECT, i.e. a Primitive, a spine law, or an object a rooting lemma identifies with one. -/
+
+/-- The spine-rooted objects, each with the rooting lemma that identifies it with a spine law. -/
+def spineRootedObjects : List Name := [
+  ``Foundation.Rung0.Oscillator, ``Foundation.Rung0.Coupling,                      -- the Primitives
+  ``Foundation.Rung0.Spine.energy, ``Foundation.Rung0.Spine.phaseDrift, ``Foundation.Rung0.Spine.clr,
+  ``Foundation.Rung0.Spine.ampDrift, ``Foundation.Rung0.Spine.withinCapacity,
+  ``Foundation.Rung0.Spine.originalAmpDrift,                                       -- the spine laws
+  ``Foundation.Rung0.kuramotoEnergy,                   -- Spine.energy_unit_eq_kuramoto
+  ``Foundation.Rung0.Spine.canonPhaseFlow,              -- canon A_φ (directed part included)
+  ``Foundation.Rung0.kuramotoGrad,                     -- Spine.phaseDrift_unit_eq_neg_kuramotoGrad
+  ``Foundation.Rung0.directPhaseComponent,             -- Spine.canonPhaseFlow_unit_eq_direct
+  ``Foundation.Rung0.clrDrift,                         -- Spine.clr_eq_clrDrift
+  ``Foundation.Rung0.vonMisesPotential,                -- Spine.clr_is_gradient
+  ``Foundation.Rung0.JointCoherenceAscent.energy,      -- SpineCoherenceAscent.energy_unit_eq_bondEnergy
+  ``Foundation.Rung0.JointCoherenceAscent.phaseGrad,   -- SpineCoherenceAscent.phaseDrift_unit_eq_neg_phaseGrad
+  ``Foundation.Rung0.JointCoherenceAscent.freeCapital, -- SpineCoherenceAscent.freeCapital_eq_spine
+  ``Foundation.Rung0.SpineFamiliarity.registerEnergy,  -- SpineFamiliarity.star_energy_eq_register
+  ``Foundation.Rung0.localSpawnEnergy,                 -- SpineFamiliarity.localSpawnEnergy_eq_star
+  ``Foundation.Rung0.SpineEP.gridUtility,              -- SpineEP.gridUtility_eq_neg_energy
+  ``Foundation.Rung0.zeemanEnergy,                     -- SpineDrive.energy_clamp_eq_driven
+  ``Foundation.Rung0.zeemanGrad]                       -- SpineDrive.phaseDrift_clamp_free
+
+/-- Does any constant in `start` reach a spine-rooted object through Foundation definitions? -/
+partial def reachesSpine (env : Environment) (start : List Name) : Bool :=
+  let rec go (frontier : List Name) (seen : NameSet) : Bool :=
+    match frontier with
+    | [] => false
+    | c :: rest =>
+      if spineRootedObjects.contains c then true
+      else if seen.contains c || !(`Foundation).isPrefixOf c then go rest seen
+      else
+        match env.find? c with
+        | some (.defnInfo d) =>
+          go (d.value.getUsedConstants.toList ++ d.type.getUsedConstants.toList ++ rest) (seen.insert c)
+        | _ => go rest (seen.insert c)
+  go start {}
+
+/-- Root-flag violations: a node with no flag, or flagged `spine`/`rooted` with a statement that reaches no
+spine-rooted object. -/
+def rootFlagViolations (env : Environment) (rows : List NodeRow) : List (Name × String) :=
+  rows.filterMap fun r =>
+    if r.root == "unflagged" then some (r.decl, "no root flag")
+    else if r.root == "spine" || r.root == "rooted" then
+      match env.find? r.decl with
+      | some ci =>
+        if reachesSpine env ci.type.getUsedConstants.toList then none
+        else some (r.decl, s!"flagged {r.root}, but its statement reaches no spine-rooted object")
+      | none => some (r.decl, "decl not found")
+    else none
+
 def renderRow (r : NodeRow) : String :=
   let axStr := String.intercalate ", " (r.axioms.map toString)
-  s!"  - decl: {r.decl}\n    rung: {r.rung}\n    kind: {r.kind}\n    axiom_basis: [{axStr}]\n    sorry: {r.hasSorry}\n    title: \"{r.title}\"\n"
+  let impStr := String.intercalate ", " (r.imports.map fun i => s!"\"{i}\"")
+  s!"  - decl: {r.decl}\n    rung: {r.rung}\n    kind: {r.kind}\n    axiom_basis: [{axStr}]\n    sorry: {r.hasSorry}\n    title: \"{r.title}\"\n    root: {r.root}\n    imports: [{impStr}]\n"
 
 def renderYaml (rows : List NodeRow) : String :=
   let header :=
@@ -139,12 +205,16 @@ unsafe def main : IO UInt32 := do
   let leaks := rungLeaks env rows
   for l in leaks do
     IO.eprintln s!"RUNG LEAK: node {l.decl} (rung {l.rung}) depends on {l.dep} (rung {l.depRung} > {l.rung})"
-  if violations.isEmpty && leaks.isEmpty then
-    IO.println s!"gen_views OK — {rows.length} nodes; all `proven` nodes ⊆ allowlist, no sorry; rung-clean (no cross-rung leaks)."
+  -- ROOT-FLAG GATE: every node is flagged, and every `spine`/`rooted` claim reaches a spine-rooted object.
+  let rootBad := rootFlagViolations env rows
+  for (d, why) in rootBad do
+    IO.eprintln s!"ROOT FLAG: node {d}: {why}"
+  if violations.isEmpty && leaks.isEmpty && rootBad.isEmpty then
+    IO.println s!"gen_views OK — {rows.length} nodes; all `proven` nodes ⊆ allowlist, no sorry; rung-clean (no cross-rung leaks); root flags checked."
     return 0
   else
     IO.eprintln s!"gen_views FAILED — {violations.length} proven node(s) violate the axiom gate; \
-      {leaks.length} cross-rung leak(s)."
+      {leaks.length} cross-rung leak(s); {rootBad.length} root-flag violation(s)."
     return 1
 
 end GenViews

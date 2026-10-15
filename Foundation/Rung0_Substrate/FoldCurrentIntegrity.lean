@@ -271,17 +271,17 @@ theorem currentIntegrity_residualPower_of_bounds
 /-! ## Theorem-graph registration -/
 
 def node_foldValueCurrent_rotate : NodeMeta :=
-  { decl := ``foldValueCurrent_rotate, rung := 0, kind := .proven,
+  { decl := ``foldValueCurrent_rotate, rung := 0, kind := .proven, root := .unrooted,
     title := "R24 fold current is invariant under common phase rotation: the value-weighted directed sine current depends only on the two chain-bond phase differences",
     paper := "R24-CURRENT-INTEGRITY-CONFIRMED; compression commit f2f9456f (formal definition and gauge law only)" }
 
 def node_groundedWorkForm_coercive : NodeMeta :=
-  { decl := ``groundedWorkForm_coercive, rung := 0, kind := .proven,
+  { decl := ``groundedWorkForm_coercive, rung := 0, kind := .proven, root := .unrooted,
     title := "decoder-grounded 2×2 work operator has the exact sharp gap λg=(2a+b-sqrt(4a²+b²))/2: its Dirichlet form dominates λg‖x‖², with an explicit saturating lower mode",
     paper := "R24 current-integrity formalization; grounded-operator spectral kernel" }
 
 def node_currentIntegrity_residualPower_of_bounds : NodeMeta :=
-  { decl := ``currentIntegrity_residualPower_of_bounds, rung := 0, kind := .proven,
+  { decl := ``currentIntegrity_residualPower_of_bounds, rung := 0, kind := .proven, root := .unrooted,
     title := "conditional R24 integrity bridge: if measured value current sandwiches the harmful residual-power channel, CurrentIntegrityDominates gives no greater disruptive injection and no weaker grounded relaxation; no proxy equality is assumed",
     paper := "R24-CURRENT-INTEGRITY-CONFIRMED; bridge obligation remains model-specific" }
 

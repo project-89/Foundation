@@ -382,17 +382,17 @@ theorem restrictedKuramoto_omegaLimit_indep_of_init
 /-! Only the three contract capstones are registered.  Generic/support plumbing remains unregistered. -/
 
 def node_restrictedKuramotoFlow_velocity : NodeMeta :=
-  { decl := ``restrictedKuramotoFlow_velocity, rung := 0, kind := .proven,
+  { decl := ``restrictedKuramotoFlow_velocity, rung := 0, kind := .proven, root := .rooted,
     title := "The constructed restricted Flow has velocity exactly -L† kuramotoGrad(K)(e₀+Ly), discharging BindingRelaxation's clamped hflow premise",
     paper := "BindingRelaxation.lean kuramoto_binding_omegaLimit_subset_critical; reusable bounded-autonomous global-flow construction" }
 
 def node_restrictedKuramoto_omegaLimit_subset_critical : NodeMeta :=
-  { decl := ``restrictedKuramoto_omegaLimit_subset_critical, rung := 0, kind := .proven,
+  { decl := ``restrictedKuramoto_omegaLimit_subset_critical, rung := 0, kind := .proven, root := .rooted,
     title := "Restricted Kuramoto omega-limit INCLUSION: every existing omega-limit point is restricted-critical; no nonemptiness, point convergence, branch uniqueness, cross-init equality, or WTA selection",
     paper := "restrictedKuramotoFlow + kuramoto_binding_omegaLimit_subset_critical; strict scope ceiling" }
 
 def node_restrictedKuramoto_omegaLimit_indep_of_init : NodeMeta :=
-  { decl := ``restrictedKuramoto_omegaLimit_indep_of_init, rung := 0, kind := .proven,
+  { decl := ``restrictedKuramoto_omegaLimit_indep_of_init, rung := 0, kind := .proven, root := .rooted,
     title := "Restricted Kuramoto cross-initial omega-limit equality CONDITIONAL on StrictMonoGradOn over C and both independently supplied into-C memberships; no omega-limit nonemptiness, basin entry, global uniqueness, or WTA selection",
     paper := "restrictedKuramoto_omegaLimit_subset_critical + binding_unique_critical_of_strictMonoGrad; hmono/hC₁/hC₂ remain explicit" }
 

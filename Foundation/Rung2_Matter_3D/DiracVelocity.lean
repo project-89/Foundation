@@ -107,25 +107,25 @@ theorem contraction_zero_iff_uniform (w : Fin 4 → ℝ) (hnorm : ∑ j, w j = 4
 
 /-- A1: LT-97 Thm 3.1 Peierls Velocity Exclusion. -/
 def node_peierls_exclusion : NodeMeta :=
-  { decl := ``peierls_exclusion, rung := 2, kind := .proven,
+  { decl := ``peierls_exclusion, rung := 2, kind := .proven, root := .mathematics,
     title := "LT-97 Thm 3.1 PEIERLS VELOCITY EXCLUSION: σx·M·σx+σy·M·σy = 2a·I−2e·σz annihilates the σx/σy content of any M=a·I+b·σx+c·σy+e·σz (δv_D^Peierls=0). EXACT 2×2 Clifford algebra; the DERIVED core of LT-97 (v_D flow + C_v=0.297 stay EMP/HYP). Critical velocity v_D²=1/2 NOT 1/3 (triage row #3 mis-cite)",
     paper := "papers/current/lattice_theory/dirac_velocity_renormalization_theorem.md Thm 3.1 (ledger 570-572); docs/PHYSICS_QUEUE_DESIGN_2026-07-08.md §1; LT-97" }
 
 /-- A2: LT-101 the v_D²=1/3 no-go (algebraic core). -/
 def node_vD_sq_ge_third : NodeMeta :=
-  { decl := ``vD_sq_ge_third, rung := 2, kind := .proven,
+  { decl := ``vD_sq_ge_third, rung := 2, kind := .proven, root := .mathematics,
     title := "LT-101 v_D²≥1/3 NO-GO (algebraic core): for tetrahedral weights w:Fin 4→ℝ with ∑w=4, v_D²=(∑w²)/12 ≥ 1/3 (sum-of-squares pinned by the mean). HONEST SCOPE: the identity v_D²=(∑w²)/12 is the CARRIED geometric input (diamond δ_j·δ_k=(3δ_jk−1)/16); this node is the no-go ON it",
     paper := "journal/theory/2026-03-11-vD-no-go-theorem.md; registry LT-101; docs/PHYSICS_QUEUE_DESIGN_2026-07-08.md §2" }
 
 /-- A2: the vertex contraction factor is non-positive (g ≤ 2, diamagnetic). -/
 def node_contraction_nonpos : NodeMeta :=
-  { decl := ``contraction_nonpos, rung := 2, kind := .proven,
+  { decl := ``contraction_nonpos, rung := 2, kind := .proven, root := .mathematics,
     title := "LT-101 contraction factor 1−3v_D²≤0 (any weight config is diamagnetic g<2 or borderline; the paramagnetic g=2 sits at the boundary). Rides vD_sq_ge_third",
     paper := "journal/theory/2026-03-11-vD-no-go-theorem.md §3; docs/PHYSICS_QUEUE_DESIGN_2026-07-08.md §2" }
 
 /-- A2: the g=2 paramagnetic threshold holds iff the weights are uniform. -/
 def node_contraction_zero_iff_uniform : NodeMeta :=
-  { decl := ``contraction_zero_iff_uniform, rung := 2, kind := .proven,
+  { decl := ``contraction_zero_iff_uniform, rung := 2, kind := .proven, root := .mathematics,
     title := "LT-101 paramagnetic threshold 1−3v_D²=0 ⟺ weights uniform (w_j=1 ∀j): the g=2 isotropic point is the UNIQUE boundary case (1−3v_D²=−(∑(w_j−1)²)/4); any anisotropy strictly lowers g",
     paper := "journal/theory/2026-03-11-vD-no-go-theorem.md §3; docs/PHYSICS_QUEUE_DESIGN_2026-07-08.md §2" }
 

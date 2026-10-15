@@ -50,12 +50,12 @@ theorem pauli_sq_x : σx * σx = 1 := by
 
 /-- Node records. -/
 def node_chiral_grading : NodeMeta :=
-  { decl := ``chiral_anticomm, rung := 2, kind := .proven,
+  { decl := ``chiral_anticomm, rung := 2, kind := .proven, root := .mathematics,
     title := "LT-89 chiral grading: {Γ,H}=0 for the bipartite Dirac Hamiltonian (particle-hole symmetry)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §6 (Rung 2); LT-89" }
 
 def node_clifford_g2 : NodeMeta :=
-  { decl := ``pauli_anticomm_xy, rung := 2, kind := .proven,
+  { decl := ``pauli_anticomm_xy, rung := 2, kind := .proven, root := .mathematics,
     title := "LT-80 Clifford anticommutator {σx,σy}=0 (Cl(3) generator relation; the tree-level g=2 root)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §6 (Rung 2); LT-80" }
 

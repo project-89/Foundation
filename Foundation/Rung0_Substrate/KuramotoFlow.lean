@@ -150,12 +150,12 @@ theorem kuramoto_integralCurve_unique
 
 /-- Node records — the analytic core of the Kuramoto Flow construction (Stage 6), Rung 0. -/
 def node_kuramoto_field_lipschitz : NodeMeta :=
-  { decl := ``kuramoto_field_lipschitz, rung := 0, kind := .proven,
+  { decl := ``kuramoto_field_lipschitz, rung := 0, kind := .proven, root := .rooted,
     title := "Kuramoto velocity field φ̇=−∇H is GLOBALLY Lipschitz on EuclideanSpace ℝ (Fin n) (∃ constant; sin 1-Lipschitz + PiLp coordinate dist) — ingredient (a) of the Flow construction",
     paper := "corpus LT-02 …pure_math.md (Kuramoto dynamics); Ascent-law arc Stage 6 (Flow construction, analytic core)" }
 
 def node_kuramoto_integralCurve_unique : NodeMeta :=
-  { decl := ``kuramoto_integralCurve_unique, rung := 0, kind := .proven,
+  { decl := ``kuramoto_integralCurve_unique, rung := 0, kind := .proven, root := .rooted,
     title := "Kuramoto integral curves are UNIQUE (deterministic dynamics): two solutions of φ̇=−∇H agreeing at one time agree everywhere (ODE_solution_unique_univ) — ingredient (b), the determinism half of the flow group law",
     paper := "corpus LT-02 …pure_math.md (Kuramoto dynamics); Ascent-law arc Stage 6; mathlib ODE_solution_unique_univ" }
 

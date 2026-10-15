@@ -790,6 +790,7 @@ def node_dyadicKuramotoGeneratorDynkinBinding : NodeMeta :=
   { decl := ``dyadicPeriodicGrid_prefixDynkin
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "DYADIC KURAMOTO GENERATOR/DYNKIN BINDING: the actual sparse cyclic rate generator is exactly the seam-safe multivariate thermal grid generator, its finite-prefix Dynkin identity is exact, and its configuration-uniform error vanishes under the explicit Taylor envelope"
     paper := "Exact support enumeration and integer-winding seam transport; no process convergence inferred" }
 

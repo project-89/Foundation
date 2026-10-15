@@ -193,6 +193,7 @@ def node_settleAbort_unavailable_kind : NodeMeta :=
   { decl := ``settleAbort_unavailable_kind
     rung := 0
     kind := .proven
+    root := .controller
     title := "PHYSICALLY HONEST ABORT DISPOSITION: an abort without an exact restore receipt is quarantined; the restored branch is available only through ExactPhysicalRestoreReceipt, while durable logical rollback remains exact"
     paper := "TransactionalGrowthSemantics.lean; NurseryTransactionLifecycle.lean" }
 

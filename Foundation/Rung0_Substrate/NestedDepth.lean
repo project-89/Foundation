@@ -250,31 +250,31 @@ theorem npd_le (comp : ℕ → ℕ) (hcomp : ∀ n, comp n ≤ n) (n : ℕ) : np
 
 /-- Level-local NPD=0 anchor: a τ-coherent connected graph does not split. -/
 def node_not_splits_of_coherent : NodeMeta :=
-  { decl := ``not_splits_of_coherent, rung := 0, kind := .proven,
+  { decl := ``not_splits_of_coherent, rung := 0, kind := .proven, root := .unrooted,
     title := "NPD single-split anchor: a τ-coherent connected graph does NOT split (every base edge coherent w≥τ + base graph reachability-connected ⇒ the coherence-gated graph is one component) — the NPD=0 side and the tie to the GroundedLaplacian PD block (τ*=R₀(2/π) ⇒ cos>0)",
     paper := "foundation/docs/NPD_LEAN_2026-07-07.md §A; mirrors compute_NPD_canon plm_adj gate (canon_metrics.py:353); ties GroundedLaplacian.lean / BandEdge.tau_star_coherent_pos" }
 
 /-- τ-monotonicity of splitting: split at the weaker threshold ⇒ split at the stronger. -/
 def node_splits_mono : NodeMeta :=
-  { decl := ``splits_mono, rung := 0, kind := .proven,
+  { decl := ``splits_mono, rung := 0, kind := .proven, root := .unrooted,
     title := "NPD τ-monotonicity (weaker threshold ⇒ no deeper): if the coherence graph splits at τ' it splits at every τ ≥ τ' — removing gated edges cannot reconnect (contrapositive of coherentConnected_antitone); the level-local content of NPD non-decreasing in τ_PLM",
     paper := "foundation/docs/NPD_LEAN_2026-07-07.md §A; matches the tau_PLM monotonicity of compute_NPD_canon (canon_metrics.py:395)" }
 
 /-- Disjoint-union split: a graph with an uncrossed two-part label splits at every τ. -/
 def node_splits_of_cut : NodeMeta :=
-  { decl := ``splits_of_cut, rung := 0, kind := .proven,
+  { decl := ``splits_of_cut, rung := 0, kind := .proven, root := .unrooted,
     title := "NPD disjoint-union theorem: a base-edge-respecting two-part label with both parts inhabited ⇒ the coherence graph splits at EVERY τ (coherent reachability preserves the label) — the honest level-local G⊔H fact; the exact depth formula NPD(G⊔H)=1+max is deferred to the full geometric recursion",
     paper := "foundation/docs/NPD_LEAN_2026-07-07.md §A (disjoint union)" }
 
 /-- The depth recursion terminates with `npd comp n ≤ n` (the ≤ N bound). -/
 def node_npd_le : NodeMeta :=
-  { decl := ``npd_le, rung := 0, kind := .proven,
+  { decl := ``npd_le, rung := 0, kind := .proven, root := .unrooted,
     title := "NPD termination + bound: the coherence-gated coarse-graining descent terminates and npd comp n ≤ n under the contract comp n ≤ n (#components ≤ #nodes) — the multi-way ≤ N bound (NOT log₂N: the instrument splits into ALL components per level, not a balanced two)",
     paper := "foundation/docs/NPD_LEAN_2026-07-07.md §B; mirrors compute_NPD_canon recursion + break conditions (canon_metrics.py:391,400,448)" }
 
 /-- The NPD=0/1 characterisation: depth 0 ⟺ the top level does not split. -/
 def node_npd_eq_zero_iff : NodeMeta :=
-  { decl := ``npd_eq_zero_iff, rung := 0, kind := .proven,
+  { decl := ``npd_eq_zero_iff, rung := 0, kind := .proven, root := .unrooted,
     title := "NPD=0/1 characterisation: npd comp n = 0 ⟺ comp n < 2 (the top level does not split); a splitting top (comp n ≥ 2) has depth ≥ 1 — matches the instrument's n_clusters<2 break (npd=0) and n_clusters≥2 count",
     paper := "foundation/docs/NPD_LEAN_2026-07-07.md §B; compute_NPD_canon (canon_metrics.py:400,416)" }
 

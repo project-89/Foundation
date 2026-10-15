@@ -102,17 +102,17 @@ theorem marginAuthorizedTopOne_abstains [DecidableEq α]
   simp [marginAuthorizedTopOne, h]
 
 def node_topOne_stable_of_winnerMargin : NodeMeta :=
-  { decl := ``topOne_stable_of_winnerMargin, rung := 0, kind := .proven,
+  { decl := ``topOne_stable_of_winnerMargin, rung := 0, kind := .proven, root := .controller,
     title := "A winner/competitor gap above twice a supplied uniform score-error bound preserves the strict top-one winner; no empirical threshold is selected",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 
 def node_topOneSelector_invariant : NodeMeta :=
-  { decl := ``topOneSelector_invariant, rung := 0, kind := .proven,
+  { decl := ``topOneSelector_invariant, rung := 0, kind := .proven, root := .controller,
     title := "Every deterministic selector satisfying the top-one contract is invariant under an explicit winner margin and uniform perturbation bound",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 
 def node_marginAuthorizedTopOne_abstains : NodeMeta :=
-  { decl := ``marginAuthorizedTopOne_abstains, rung := 0, kind := .proven,
+  { decl := ``marginAuthorizedTopOne_abstains, rung := 0, kind := .proven, root := .controller,
     title := "Budget-one selection abstains when the supplied margin authorization is absent; the margin is an input, never tuned from R27/R28",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 

@@ -2073,7 +2073,7 @@ theorem n100_initialCoupling_has_no_inert_site (x : Site 49) :
     ∃ y, 0 < initialCoupling 49 x y := initialCoupling_every_site_active x
 
 def node_aggregateActualSquaredError_total_drop : NodeMeta :=
-  { decl := ``aggregateActualSquaredError_total_drop, rung := 0, kind := .proven,
+  { decl := ``aggregateActualSquaredError_total_drop, rung := 0, kind := .proven, root := .unrooted,
     title := "SIZE-PARAMETRIC STAR-CHAIN CLR ERROR LEDGER: for every positive task count m on the exact 2m+2-site degree-three tree, the fail-closed unique-hot executor recursively applies actual three-bond scalar CLR writes and decreases aggregate represented squared error by exactly (20m+40)d^2",
     paper := "OSCILLATORY_SYSTEM_REALIZATION Phase 42; generic degree-three star-chain CLR family" }
 

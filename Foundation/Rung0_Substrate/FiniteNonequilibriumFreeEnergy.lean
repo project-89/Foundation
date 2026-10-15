@@ -141,6 +141,7 @@ def node_thermodynamicNegentropy_nonnegative : NodeMeta :=
   { decl := ``thermodynamicNegentropy_nonnegative
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "FINITE THERMODYNAMIC NEGENTROPY: KL distance from the exact Gibbs equilibrium is nonnegative; it is a resource distance, not negative total entropy"
     paper := "Finite nonequilibrium statistical mechanics" }
 
@@ -148,6 +149,7 @@ def node_freeEnergy_relativeEntropy : NodeMeta :=
   { decl := ``freeEnergy_sub_equilibrium_eq_relativeEntropy
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "FINITE NONEQUILIBRIUM FREE ENERGY: F[p]-F[eq] = beta^-1 D(p||eq), exactly identifying relative entropy with excess free energy in thermal units"
     paper := "Finite isothermal Gibbs ensemble; work protocol and runtime realization deferred" }
 
@@ -155,6 +157,7 @@ def node_equilibriumFreeEnergy_minimal : NodeMeta :=
   { decl := ``equilibriumFreeEnergy_le
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "FINITE GIBBS VARIATIONAL BOUND: at positive inverse temperature the normalized Gibbs state minimizes nonequilibrium free energy"
     paper := "Finite Gibbs variational principle" }
 

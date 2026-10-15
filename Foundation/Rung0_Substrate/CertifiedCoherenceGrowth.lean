@@ -505,6 +505,7 @@ def node_regularizedProtectedInnovation_taskFit_protection : NodeMeta :=
   { decl := ``regularizedProtectedInnovation_taskFit_and_protection
     rung := 0
     kind := .proven
+    root := .scaffold
     title := "NURSERY TASK-FIT + PROTECTION: positive-ridge protected innovation exactly preserves every supplied protected readout and nondecreases local score -error^2, with strict score growth when innovation and current error are nonzero; SCOPE: a task-performance certificate, NOT oscillator coherence-capital ascent"
     paper := "CertifiedCoherenceGrowth.lean; RegularizedProtectedInnovation.lean" }
 
@@ -512,6 +513,7 @@ def node_certifiedCoherenceEpoch_conditional_composition : NodeMeta :=
   { decl := ``CertifiedCoherenceEpoch.productionNonnegative
     rung := 0
     kind := .proven
+    root := .controller
     title := "LOUDLY CONDITIONAL HYBRID COHERENCE COMPOSITION: supplied globally lawful nonnegative two-sector flow + supplied capital-legal hybrid boundary imply nonnegative epoch production; sector derivative signs are derived into dC/dt through UniversalCoherence, but neither physical sector law nor boundary legality is inferred for arbitrary systems"
     paper := "CertifiedCoherenceGrowth.lean; UniversalCoherenceProduction.lean continuous ledger" }
 

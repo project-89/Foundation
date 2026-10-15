@@ -77,7 +77,7 @@ theorem currentIntegrityDominates_residualPower_groundedRelaxation {m n : ℕ}
 def node_currentIntegrityDominates_residualPower_groundedRelaxation : NodeMeta :=
   { decl := ``currentIntegrityDominates_residualPower_groundedRelaxation,
     rung := 0,
-    kind := .proven,
+    kind := .proven, root := .unrooted,
     title := "conditional value-current/residual-power bridge: explicit one-sided model premises plus CurrentIntegrityDominates imply no greater signed disruptive injection and no weaker decoder-grounded relaxation",
     paper := "LMHYP-0027; RSCH-3c0bf946b459b584012d; bridge premises remain model-specific" }
 

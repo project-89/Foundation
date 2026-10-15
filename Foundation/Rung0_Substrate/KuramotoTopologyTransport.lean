@@ -318,32 +318,32 @@ theorem kuramotoEnergy_two_step_transport
 /-! ### Rung-0 node records -/
 
 def node_totalMass_eq_of_fiber_conservative : NodeMeta :=
-  { decl := ``totalMass_eq_of_fiber_conservative, rung := 0, kind := .proven,
+  { decl := ``totalMass_eq_of_fiber_conservative, rung := 0, kind := .proven, root := .unrooted,
     title := "Conservative sibling split preserves total mass: exact parent-fiber child sums imply exact global mass equality",
     paper := "Nursery topology-transport kernel; static finite-sum identity only" }
 
 def node_totalCoupling_eq_of_fiber_conservative : NodeMeta :=
-  { decl := ``totalCoupling_eq_of_fiber_conservative, rung := 0, kind := .proven,
+  { decl := ``totalCoupling_eq_of_fiber_conservative, rung := 0, kind := .proven, root := .unrooted,
     title := "Conservative sibling split preserves total ordered coupling: exact child block sums reproduce the parent coupling",
     paper := "Nursery topology-transport kernel; directed finite couplings allowed" }
 
 def node_kuramotoEnergy_conservative_transport : NodeMeta :=
-  { decl := ``kuramotoEnergy_conservative_transport, rung := 0, kind := .proven,
+  { decl := ``kuramotoEnergy_conservative_transport, rung := 0, kind := .proven, root := .rooted,
     title := "Equal-phase conservative sibling refinement preserves the actual finite Kuramoto energy exactly",
     paper := "Kuramoto.lean energy + finite block-pushforward algebra; no topology dynamics" }
 
 def node_kuramotoGrad_conservative_transport : NodeMeta :=
-  { decl := ``kuramotoGrad_conservative_transport, rung := 0, kind := .proven,
+  { decl := ``kuramotoGrad_conservative_transport, rung := 0, kind := .proven, root := .rooted,
     title := "Equal-sibling force conjugacy: fiber-summed child Kuramoto gradient equals the parent gradient under exact block conservation",
     paper := "Kuramoto.lean gradient; aggregate force only, not childwise stationarity or manifold invariance" }
 
 def node_parent_critical_of_child_critical : NodeMeta :=
-  { decl := ``parent_critical_of_child_critical, rung := 0, kind := .proven,
+  { decl := ``parent_critical_of_child_critical, rung := 0, kind := .proven, root := .rooted,
     title := "One-way criticality transport: a critical equal-sibling child state induces a critical conservative parent state",
     paper := "Converse intentionally absent: zero summed sibling force does not imply every child force vanishes" }
 
 def node_kuramotoEnergy_two_step_transport : NodeMeta :=
-  { decl := ``kuramotoEnergy_two_step_transport, rung := 0, kind := .proven,
+  { decl := ``kuramotoEnergy_two_step_transport, rung := 0, kind := .proven, root := .rooted,
     title := "Two conservative equal-phase topology refinements compose for exact Kuramoto-energy preservation",
     paper := "Static two-step composition only; no slow-growth, basin, memory, or capacity claim" }
 

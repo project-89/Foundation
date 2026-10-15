@@ -163,19 +163,19 @@ theorem plmFingerprint_lipschitz (k : ℕ) (hm : 2 ≤ m) (Φ Φ' : Fin m → �
 
 /-- Theorem 3.3's Lipschitz mechanism: the fingerprint is stable under phase perturbation. -/
 def node_plmFingerprint_lipschitz : NodeMeta :=
-  { decl := ``plmFingerprint_lipschitz, rung := 0, kind := .proven,
+  { decl := ``plmFingerprint_lipschitz, rung := 0, kind := .proven, root := .controller,
     title := "LT-15 Thm 3.3 kernel — PLM fingerprint is Lipschitz in cluster phases, |c_k(Φ)−c_k(Φ')| ≤ k·2·sup|ΦΔ|",
     paper := "corpus 15_mode_extraction_theorem.md Thm 3.3 (fingerprint Lipschitz; chord bound + 2δ pair perturbation). Thm 3.2 (frequency Lipschitz) NOT migrated: blocked on Weyl's eigenvalue perturbation inequality, absent from mathlib (no Weyl, no Courant–Fischer) — named formalization gap" }
 
 /-- Corollary 8.2: gauge invariance of the fingerprint. -/
 def node_plmFingerprint_phase_shift : NodeMeta :=
-  { decl := ``plmFingerprint_phase_shift, rung := 0, kind := .proven,
+  { decl := ``plmFingerprint_phase_shift, rung := 0, kind := .proven, root := .controller,
     title := "LT-15 Cor 8.2: gauge invariance under global phase rotation — c_k(Φ+c) = c_k(Φ)",
     paper := "corpus 15_mode_extraction_theorem.md Cor 8.2 (Mu invariant under global phase shift; fingerprint component proven here)" }
 
 /-- Corollary 8.3 (fingerprint component): cluster-relabeling invariance. -/
 def node_plmFingerprint_perm : NodeMeta :=
-  { decl := ``plmFingerprint_perm, rung := 0, kind := .proven,
+  { decl := ``plmFingerprint_perm, rung := 0, kind := .proven, root := .controller,
     title := "LT-15 Cor 8.3: cluster-relabeling invariance — c_k(Φ∘σ) = c_k(Φ) for any permutation σ",
     paper := "corpus 15_mode_extraction_theorem.md Cor 8.3 (Mu equivariant under oscillator permutations; fingerprint component proven here)" }
 

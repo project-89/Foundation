@@ -578,6 +578,7 @@ def node_oscillatorLearningRealizationBridge : NodeMeta :=
   { decl := ``OscillatorLearningRealization.guarantees
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "OSCILLATOR-TO-LEARNING REALIZATION: one nonempty class of actual sparse Kuramoto transitions, explicitly decoded as stable addressed updates and selected by nonincreasing physical energy, inherits the shared continuum/timed substrate laws, strict task-error contraction, protected readouts, CLR local descent, and derived nondecreasing coherence capital"
     paper := "Explicit realization seam; no runtime decoder, universal semantics, unfiltered-path capital ascent, or stochastic-process convergence claim" }
 

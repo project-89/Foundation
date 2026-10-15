@@ -608,7 +608,7 @@ theorem twoSquare_phase50_capstone :
     fun j => ((cascade_terminal_retention g hq).2 j).2⟩
 
 def node_twoSquare_phase50_capstone : NodeMeta :=
-  { decl := ``twoSquare_phase50_capstone, rung := 0, kind := .proven,
+  { decl := ``twoSquare_phase50_capstone, rung := 0, kind := .proven, root := .unrooted,
     title := "FINITE BOUNDED-DEGREE LOCAL LEARNING: structural CLR cascade, raw-record replay and positive two-step learning on two fully active four-cycles",
     paper := "RSCH-da622ed4f0e74fd717e3 original Phase50; finite sufficient-hypothesis non-star capstone" }
 

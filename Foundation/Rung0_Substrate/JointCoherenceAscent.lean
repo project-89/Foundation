@@ -252,17 +252,17 @@ theorem joint_coherence_ascent (g : BondGraph n m) (η r : ℝ) (hη : 0 ≤ η)
 
 /-- Node records. -/
 def node_joint_dissipation : NodeMeta :=
-  { decl := ``joint_dissipation, rung := 0, kind := .proven,
+  { decl := ``joint_dissipation, rung := 0, kind := .proven, root := .rooted,
     title := "Joint dissipation: Kuramoto phases + mobility-weighted coupling gradient descend G = H + ΣU at rate −‖∂H/∂φ‖² − Σ m(U′−c)² (living alignment)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4, §8 (Theorem L, A_K)" }
 
 def node_clrDrift_eq_mobility_form : NodeMeta :=
-  { decl := ``clrDrift_eq_mobility_form, rung := 0, kind := .proven,
+  { decl := ``clrDrift_eq_mobility_form, rung := 0, kind := .proven, root := .rooted,
     title := "A_K bulk drift η[R₀c − 2k/r] = −ηR₀(k)(U′(k) − c), U′ = 2k/(rR₀): the CLR is the natural gradient of the joint functional",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §3 (A_K; 'plausibly derivable as ∇_K C')" }
 
 def node_joint_coherence_ascent : NodeMeta :=
-  { decl := ``joint_coherence_ascent, rung := 0, kind := .proven,
+  { decl := ``joint_coherence_ascent, rung := 0, kind := .proven, root := .rooted,
     title := "JOINT COHERENCE ASCENT: under A_φ (identical ω) + bulk A_K with positive couplings, free capital Σk cosΔφ − ΣU(k) never decreases",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (non-circular joint form; scope: bulk channel, a≡1, deterministic)" }
 

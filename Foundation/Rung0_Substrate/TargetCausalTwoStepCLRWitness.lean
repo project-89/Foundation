@@ -1243,7 +1243,7 @@ theorem targetCausalTwoStepGuarantees : TargetCausalTwoStepGuarantees where
   targetBlindAlignmentFails := oneAlignment_cannot_realize_both_targets
 
 def node_targetCausalTwoStepGuarantees : NodeMeta :=
-  { decl := ``targetCausalTwoStepGuarantees, rung := 0, kind := .proven,
+  { decl := ``targetCausalTwoStepGuarantees, rung := 0, kind := .proven, root := .unrooted,
     title := "TARGET-CAUSAL TWO-STEP CLR WITNESS: one fixed target table drives actual phase alignment before target-blind CLR; one represented-error selector chooses left, the first lawful derived contraction changes the ranking, and the same selector then chooses right; both guarded coupling writes are theorem-derived addressed updates with one normalized gain, while freezing the first write makes the repeated phase clamp unsupported and fail closed",
     paper := "OSCILLATORY_SYSTEM_REALIZATION_2026-08-28 Phase 38; RSCH-3682144572b6bcbaf7f6 partial closure" }
 

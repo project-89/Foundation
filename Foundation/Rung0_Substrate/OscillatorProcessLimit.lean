@@ -103,6 +103,8 @@ def node_oscillatorProcess_compactIdentifiedUnique : NodeMeta :=
   { decl := ``WeakProcessLimitCertificate.tendsto
     rung := 0
     kind := .proven
+    root := .unrooted
+    imports := ["receipt: OscillatorProcessLimit.WeakProcessLimitCertificate"]
     title := "WEAK OSCILLATOR-PROCESS LIMIT: compact path-law confinement, identification of every cluster law, and uniqueness force convergence of the full law sequence"
     paper := "Compactness-identification-uniqueness closure for periodic oscillator process laws" }
 

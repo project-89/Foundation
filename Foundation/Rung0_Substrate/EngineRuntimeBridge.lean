@@ -278,6 +278,7 @@ def node_engineRefinement_preserves_carriers : NodeMeta :=
   { decl := ``EngineEnergySnapshot.refinement_preserves_carriers
     rung := 0
     kind := .proven
+    root := .controller
     title := "ENGINE REFINEMENT CARRIER: decoded phase radians map to Real.Angle, the phase-only engine maps to unit-amplitude Oscillator, and an explicitly non-negative decoded in-energy field maps value-preservingly to Coupling. This is a typed decoding boundary, NOT Rust conformance"
     paper := "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md section 2; docs/EP_ENGINE_PORT_SPEC_2026-07-05.md" }
 
@@ -285,6 +286,7 @@ def node_engineRefinement_reciprocal : NodeMeta :=
   { decl := ``EngineEnergySnapshot.refinement_reciprocal
     rung := 0
     kind := .proven
+    root := .controller
     title := "ENGINE REFINEMENT RECIPROCITY (CONDITIONAL): if the decoded in-energy coupling satisfies K_ij=K_ji, its Foundation Coupling refinement remains reciprocal. The premise must be certified by a concrete adapter/runtime receipt"
     paper := "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md section 2; EP_ENGINE_PORT_SPEC guard c" }
 
@@ -292,6 +294,7 @@ def node_runtimeKuramotoDriftAt_eq_neg_kuramotoGrad : NodeMeta :=
   { decl := ``EngineEnergySnapshot.runtimeKuramotoDriftAt_eq_neg_kuramotoGrad
     rung := 0
     kind := .proven
+    root := .rooted
     title := "ENGINE DYNAMICS NORMALIZATION (CONDITIONAL): for an exactly reciprocal decoded runtime matrix, the single-neighbor-sum drift equals -kuramotoGrad at K_Lean=K_runtime/2. The half is required because Foundation kuramotoEnergy double-sums (i,j); sparse/f32/time-step conformance remains open"
     paper := "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md section 2; factor-of-two refinement audit 2026-07-11" }
 
@@ -299,6 +302,7 @@ def node_centeredFiniteEP_decomposition : NodeMeta :=
   { decl := ``centeredFiniteEP_decomposition
     rung := 0
     kind := .proven
+    root := .controller
     title := "CENTERED FINITE-TIME EP ACCOUNTING: observed (M_minus-M_plus)/(2*nudge) = exact gradient + finite-nudge error + finite-settle error. Pure exact decomposition; it proves neither error is small nor engine parity"
     paper := "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md section 3; EP_BOUNDS_2026-07-03.md section 1.5" }
 
@@ -306,6 +310,7 @@ def node_centeredSettleError_abs_le : NodeMeta :=
   { decl := ``centeredSettleError_abs_le
     rung := 0
     kind := .proven
+    root := .controller
     title := "CENTERED SETTLE-ERROR BOUND: per-sign settle errors eps_minus/eps_plus imply |E_settle| <= (eps_minus+eps_plus)/(2*nudge) for nudge>0. Exposes the 1/nudge amplification; smallness remains a runtime premise"
     paper := "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md section 3; EP_BOUNDS_2026-07-03.md section 1.3/1.5" }
 
@@ -313,6 +318,7 @@ def node_epMeasurementState_safe : NodeMeta :=
   { decl := ``epMeasurementState_safe
     rung := 0
     kind := .proven
+    root := .controller
     title := "EP MEASUREMENT SCHEDULER CONTRACT: every free, positive-nudge, and negative-nudge measurement state has directed overlays OFF, K_succ OFF, and every parameter block frozen. Oscillator phase remains evolving dynamical state; Rust refinement is not asserted"
     paper := "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md section 4; EP_ENGINE_PORT_SPEC guards b/c" }
 
@@ -320,6 +326,7 @@ def node_epUpdateState_trainable_iff : NodeMeta :=
   { decl := ``epUpdateState_trainable_iff
     rung := 0
     kind := .proven
+    root := .controller
     title := "EP UPDATE PARTITION: a parameter block is trainable iff it is reciprocal energy K_fast; K_slow, directed overlay, K_succ, natural frequency, clamp/target, and readout stay frozen in the first bridge contract"
     paper := "docs/EP_RUNTIME_BRIDGE_FORMAL_2026-07-11.md section 4; EP_ENGINE_PORT_SPEC section 2 step 6" }
 

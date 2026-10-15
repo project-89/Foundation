@@ -210,41 +210,41 @@ theorem matrixBond_scalar_eq_cos (θi θj Δ : ℝ) :
 /-! ### Node records — Rung 0 (gauge rooting). -/
 
 def node_bondH_twist_periodic : NodeMeta :=
-  { decl := ``bondH_twist_periodic, rung := 0, kind := .proven,
+  { decl := ``bondH_twist_periodic, rung := 0, kind := .proven, root := .unrooted,
     title := "CHARACTER-LATTICE ROOTING: the substrate coherence energy bondH is 2π-periodic in the twist — the settle reads a bond only through its U(1) phasor, never the ℝ-lift (the oscillator-level reason the substrate is a U(1) GROUP calculator, not a RING calculator)",
     paper := "LMH_BOND_ALGEBRA_2026-07-20.md §2.1–2.2; docs/ROOT_GAUGE_2026-07-21.md" }
 
 def node_no_substrate_bond_phasor_product : NodeMeta :=
-  { decl := ``no_substrate_bond_phasor_product, rung := 0, kind := .proven,
+  { decl := ``no_substrate_bond_phasor_product, rung := 0, kind := .proven, root := .unrooted,
     title := "CHARACTER-LATTICE ROOTING: no map multiplies two SUBSTRATE bond phases (bondArg is onto ℝ ⇒ no_variable_angle_product bites the substrate's own holonomy) — the substrate composes bond holonomies by SUM, never PRODUCT",
     paper := "roots CharacterLattice.no_variable_angle_product onto bondArg; docs/ROOT_GAUGE_2026-07-21.md" }
 
 def node_twistedBondEnergy_exactTwist_eq_shifted_kuramoto : NodeMeta :=
   { decl := ``twistedBondEnergy_exactTwist_eq_shifted_kuramoto,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .rooted,
     title := "PURE-GAUGE REMOVABILITY: an exact U(1) real-lift twist Δᵢⱼ=χᵢ-χⱼ is the untwisted Kuramoto energy after the sitewise phase translation φ↦φ-χ — activity at fixed coordinates does not imply a distinct energy landscape up to that translation",
     paper := "docs/ROUTING_SCOUT_GAUGE_2026-07-06.md §1.2 pure-gauge guard; Foundation/Rung0_Substrate/BondTwistAlgebra.lean; LMFORMAL-0012" }
 
 def node_twistedBondEnergy_exactTwist_hasGradientAt : NodeMeta :=
   { decl := ``twistedBondEnergy_exactTwist_hasGradientAt,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .rooted,
     title := "PURE-GAUGE DIFFERENTIAL: for Δᵢⱼ=χᵢ-χⱼ the exact-twist energy has gradient kuramotoGrad J (φ-χ) at φ — identity-derivative translation, no symmetry or connectivity premise",
     paper := "LMFORMAL-0014; differentiates LMFORMAL-0012 through kuramoto_hasGradientAt" }
 
 def node_exactTwist_negativeGradient_to_kuramoto : NodeMeta :=
   { decl := ``exactTwist_negativeGradient_to_kuramoto,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .rooted,
     title := "PURE-GAUGE FLOW CONJUGACY (forward, pointwise): φdot=−gradient(H_exact-twist)(φ) implies (φ−χ)dot=−kuramotoGrad J (φ−χ), using the certified exact-twist gradient for Δᵢⱼ=χᵢ−χⱼ — no global-flow claim",
     paper := "LMFORMAL-0014; constant-translation derivative from exact-twist gradient" }
 
 def node_kuramoto_negativeGradient_to_exactTwist : NodeMeta :=
   { decl := ``kuramoto_negativeGradient_to_exactTwist,
-    rung := 0, kind := .proven,
+    rung := 0, kind := .proven, root := .rooted,
     title := "PURE-GAUGE FLOW CONJUGACY (reverse, pointwise): ψdot=−kuramotoGrad J ψ implies (ψ+χ)dot=−gradient(H_exact-twist)(ψ+χ), using the certified exact-twist gradient — bidirectional only at the stated derivative point",
     paper := "LMFORMAL-0014; reverse constant-translation derivative" }
 
 def node_matrixBond_scalar_eq_cos : NodeMeta :=
-  { decl := ``matrixBond_scalar_eq_cos, rung := 0, kind := .proven,
+  { decl := ``matrixBond_scalar_eq_cos, rung := 0, kind := .proven, root := .unrooted,
     title := "MATRIX-BOND ROOTING (abelian sector): the 1×1 matrix-Lohe bond energy Re Tr(UᴴRU) IS the twisted Kuramoto bond cos(bondArg) — matrixBond_reciprocal in the abelian sector is the frozen scalar reciprocity; the non-abelian extension awaits the SU(2)-bond energy primitive",
     paper := "roots MatrixBond.matrixBond_reciprocal (abelian sector) onto bondArg; docs/ROOT_GAUGE_2026-07-21.md" }
 

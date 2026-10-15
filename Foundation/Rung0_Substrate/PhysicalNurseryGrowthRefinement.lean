@@ -1346,6 +1346,7 @@ def node_physicalNurseryCertificateGate : NodeMeta :=
   { decl := ``physicalNurseryCertificateGate
     rung := 0
     kind := .proven
+    root := .scaffold
     title := "PHYSICAL NURSERY CERTIFICATE GATE: primitive accepted evidence derives heterogeneous commit, stable native/path selection and residual sign, observed retention and strict target progress, actual protected-rank/richness/capital growth, and bounded energy/work; rejection rolls logical state back and requires an exact receipt for physical restoration, otherwise quarantine"
     paper := "PhysicalNurseryGrowthRefinement.lean; conditional composition over seven proved leaf APIs" }
 

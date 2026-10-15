@@ -42,6 +42,7 @@ SCOPE (do not round up):
   oscillator substrate realizes the barrier.
 -/
 import Mathlib
+import Foundation.Meta
 import Foundation.Rung0_Substrate.LangevinEstimatorRefinement
 
 namespace Foundation.Rung0.EvidenceGatedRevision
@@ -206,5 +207,48 @@ theorem unreliable_pass_le (p q : NNReal) (hp : p ≤ 1) (hpq : p ≤ q) (B : �
     windowLaw p hp B (Set.univ.pi fun _ => {true}) ≤ (q : ENNReal) ^ B := by
   rw [unanimous_pass]
   exact pow_le_pow_left₀ (by positivity) (by exact_mod_cast hpq) B
+
+
+/-! ## Registered nodes (rooting program 2026-10-14) -/
+
+section RegisteredNodes
+
+def node_stat_eq_inc_mul_run : Foundation.Meta.NodeMeta :=
+  { decl := ``stat_eq_inc_mul_run, rung := 0, kind := .proven, root := .controller,
+    imports := [],
+    title := "The reset-CUSUM statistic equals inc × (trailing failure run)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_liveness : Foundation.Meta.NodeMeta :=
+  { decl := ``liveness, rung := 0, kind := .proven, root := .controller,
+    imports := [],
+    title := "LIVENESS: after a genuine rule change the gate opens within ⌈h/inc⌉ routed trials, whatever the history",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_gate_window_le_alpha : Foundation.Meta.NodeMeta :=
+  { decl := ``gate_window_le_alpha, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: routed presentations of a STABLE memory fail independently at a KNOWN rate ε (iid Bernoulli)", "SCOPE: misroutes of a different stimulus are outside the model (nursery D63/D74)"],
+    title := "SAFETY: with inc = log(1/ε), h = log(1/α), a stable memory opens a given window with probability ≤ α",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_one_mismatch_window : Foundation.Meta.NodeMeta :=
+  { decl := ``one_mismatch_window, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: routed presentations of a STABLE memory fail independently at a KNOWN rate ε (iid Bernoulli)"],
+    title := "The canon one-mismatch gate is the k = 1 window: per-trial false-open probability ε",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_barrier_gate_correspondence : Foundation.Meta.NodeMeta :=
+  { decl := ``barrier_gate_correspondence, rung := 0, kind := .proven, root := .controller,
+    imports := ["RECEIPT: external Arrhenius/Kramers barrier-to-rate law (LangevinEstimatorRefinement.ConstantHazardRateReceipt); never derived"],
+    title := "A barrier B ≥ T log(A·H/α) keeps the finite-horizon escape probability ≤ α (CONDITIONAL on the external rate receipt)",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_unanimous_pass : Foundation.Meta.NodeMeta :=
+  { decl := ``unanimous_pass, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: B independent settles"],
+    title := "B independent settles all decode the target with probability p^B",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+end RegisteredNodes
 
 end Foundation.Rung0.EvidenceGatedRevision

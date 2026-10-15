@@ -249,37 +249,37 @@ end CouplingRoot
 /-! ### Node records — Rung 0, GT seam 3. -/
 
 def node_displacement_plasticity_relation : NodeMeta :=
-  { decl := ``displacement_plasticity_relation, rung := 0, kind := .proven,
+  { decl := ``displacement_plasticity_relation, rung := 0, kind := .proven, root := .mathematics,
     title := "RETENTION–PLASTICITY TIE: for a single-variable write u=a•cnew, ⟪u,c⟫·⟪cnew,cnew⟫ = ⟪u,cnew⟫·⟪cnew,c⟫ — displacement of the prior code and the new encoding are the SAME amplitude read through two overlaps, so they cannot be set independently within one shared variable",
     paper := "SELECTIVE_PLASTICITY_2026-07-20.md §5 (displacement is total-phase); GT seam 3" }
 
 def node_retention_forces_zero_plasticity : NodeMeta :=
-  { decl := ``retention_forces_zero_plasticity, rung := 0, kind := .proven,
+  { decl := ``retention_forces_zero_plasticity, rung := 0, kind := .proven, root := .mathematics,
     title := "RETENTION–PLASTICITY IMPOSSIBILITY (load-bearing): with NON-ORTHOGONAL codes (⟪cnew,c⟫≠0), perfect retention (⟪u,c⟫=0) FORCES zero plasticity (⟪u,cnew⟫=0) for a single shared-variable write u=a•cnew — exact, no smallness hypothesis; NOT the vacuous 'a=0 ⇒ retention' trap",
     paper := "SELECTIVE_PLASTICITY_2026-07-20.md §1 (frontier IRREDUCIBLE in the pair-local single-variable class); GT seam 3" }
 
 def node_plastic_write_displaces : NodeMeta :=
-  { decl := ``plastic_write_displaces, rung := 0, kind := .proven,
+  { decl := ``plastic_write_displaces, rung := 0, kind := .proven, root := .mathematics,
     title := "PLASTIC WRITE DISPLACES: with overlapping codes, any non-zero new encoding (⟪u,cnew⟫≠0) necessarily moves the prior code's readout (⟪u,c⟫≠0) — the contrapositive impossibility",
     paper := "SELECTIVE_PLASTICITY_2026-07-20.md §5; GT seam 3" }
 
 def node_writeDisplacement_eq : NodeMeta :=
-  { decl := ``writeDisplacement_eq, rung := 0, kind := .proven,
+  { decl := ``writeDisplacement_eq, rung := 0, kind := .proven, root := .scaffold,
     title := "HOLOGRAPHIC DISPLACEMENT: the displacement a write u inflicts on a prior code c equals ⟪u,c⟫, INDEPENDENT of the stored state w — interference does not care what is already stored",
     paper := "SELECTIVE_PLASTICITY_2026-07-20.md §5 (holographic catalogue)" }
 
 def node_segregated_escape : NodeMeta :=
-  { decl := ``segregated_escape, rung := 0, kind := .proven,
+  { decl := ``segregated_escape, rung := 0, kind := .proven, root := .mathematics,
     title := "SEGREGATED ESCAPE (existence / non-vacuity): a second variable ORTHOGONAL to the prior code (an added coordinate it does not occupy) achieves a NON-ZERO new encoding at ZERO displacement — the impossibility is a SHARED/overlapping-regime property, not a universal no-write law",
     paper := "TWO_VARIABLE_SUBSTRATE_2026-07-21.md §8; FACTORIZED_SUBSTRATE_2026-07-21.md §Q2" }
 
 def node_kuramotoEnergy_eq_neg_inner : NodeMeta :=
-  { decl := ``kuramotoEnergy_eq_neg_inner, rung := 0, kind := .proven,
+  { decl := ``kuramotoEnergy_eq_neg_inner, rung := 0, kind := .proven, root := .rooted,
     title := "ROOTING BRIDGE: kuramotoEnergy K φ = −⟪couplingVec K, cosCode φ⟫ — the coherence energy IS a Frobenius readout of the actual coupling against a configuration's cosine-code; load-bearing use of the kuramotoEnergy primitive that roots the retention–plasticity impossibility on the real substrate",
     paper := "instantiates retention_forces_zero_plasticity at V := the Kuramoto coupling space; SELECTIVE_PLASTICITY_2026-07-20.md §5" }
 
 def node_retention_forces_zero_plasticity_kuramoto : NodeMeta :=
-  { decl := ``retention_forces_zero_plasticity_kuramoto, rung := 0, kind := .proven,
+  { decl := ``retention_forces_zero_plasticity_kuramoto, rung := 0, kind := .proven, root := .rooted,
     title := "ROOTED IMPOSSIBILITY: on the REAL Kuramoto couplings, overlapping cosine-codes (⟪cosCode ψ,cosCode φ⟫≠0) ⇒ a rank-one write preserving the prior configuration's coherence energy (kuramotoEnergy=0 at φ) stores ZERO coherence energy at ψ — retention–plasticity impossibility written into the actual couplings via kuramotoEnergy_eq_neg_inner",
     paper := "roots retention_forces_zero_plasticity on kuramotoEnergy; SELECTIVE_PLASTICITY_2026-07-20.md §1,§5; GT seam 3" }
 

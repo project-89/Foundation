@@ -612,6 +612,7 @@ def node_uniformization_preservesDetailedBalance : NodeMeta :=
   { decl := ``Uniformization.Clock.preserves_detailedBalance
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "UNIFORMIZED THERMAL DYNAMICS: a clock above every escape rate produces a strictly positive normalized Markov kernel and preserves exact detailed balance"
     paper := "Finite continuous-time Markov uniformization" }
 
@@ -619,6 +620,7 @@ def node_integralFluctuationTheorem : NodeMeta :=
   { decl := ``integral_fluctuation_theorem
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "FINITE INTEGRAL FLUCTUATION THEOREM: for normalized forward and time-reversed backward path ensembles, expectation exp(-Sigma) equals one exactly"
     paper := "Finite path-probability ratio theorem; runtime conformance deferred" }
 
@@ -626,6 +628,7 @@ def node_noisyKuramoto_pathEnergyLaw : NodeMeta :=
   { decl := ``finiteNoisyKuramoto_mediumEntropy
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "NOISY KURAMOTO PATH LAW: every uniformized finite-phase trajectory has medium entropy equal to -beta times its exact certified Kuramoto-energy change"
     paper := "Finite thermal Kuramoto path accounting; continuum diffusion limit deferred" }
 
@@ -633,6 +636,7 @@ def node_noisyKuramoto_integralFluctuationTheorem : NodeMeta :=
   { decl := ``finiteNoisyKuramoto_integralFluctuationTheorem
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "NOISY KURAMOTO INTEGRAL FLUCTUATION THEOREM: the constructed uniformized finite-phase oscillator path law satisfies expectation exp(-Sigma)=1 exactly"
     paper := "Finite thermal Kuramoto trajectories; initial reverse ensemble explicit" }
 

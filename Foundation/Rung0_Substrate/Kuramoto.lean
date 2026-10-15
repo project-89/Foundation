@@ -133,27 +133,27 @@ theorem kuramoto_lasalle (ϕ : Flow ℝ (EuclideanSpace ℝ (Fin n)))
 
 /-- Node records — the concrete Kuramoto energy (Stage 5 of the ascent-law arc), Rung 0. -/
 def node_kuramoto_hasGradientAt : NodeMeta :=
-  { decl := ``kuramoto_hasGradientAt, rung := 0, kind := .proven,
+  { decl := ``kuramoto_hasGradientAt, rung := 0, kind := .proven, root := .rooted,
     title := "Kuramoto energy has gradient ∇H = ∑ K_ij sin(φ_i−φ_j)(e_i−e_j) at every point (HasFDerivAt chain + Riesz toDual(e_i)=proj_i)",
     paper := "corpus LT-02 …pure_math.md:109 (gradient sign); Ascent-law arc Stage 5/6" }
 
 def node_kuramoto_gradientFlow_descent : NodeMeta :=
-  { decl := ``kuramoto_gradientFlow_descent, rung := 0, kind := .proven,
+  { decl := ``kuramoto_gradientFlow_descent, rung := 0, kind := .proven, root := .rooted,
     title := "Descent on the ACTUAL Kuramoto energy: φ̇=−∇H ⇒ dH/dt≤0 (abstract gradientFlow_descent fired on kuramotoEnergy — genuine LT-02 Prop 3.1)",
     paper := "corpus LT-02 …pure_math.md:119,127; instantiates Ascent.lean gradientFlow_descent" }
 
 def node_kuramoto_lasalle : NodeMeta :=
-  { decl := ``kuramoto_lasalle, rung := 0, kind := .proven,
+  { decl := ``kuramoto_lasalle, rung := 0, kind := .proven, root := .rooted,
     title := "Ascent law for the REAL Kuramoto system (modulo Flow): Kuramoto gradient flow ⇒ ω-limit ⊆ {∇H=0}; discharges hH/hgrad/hbdd, only hflow (Flow construction) frontier",
     paper := "instantiates lasalle_…_of_bddBelow on kuramotoEnergy; LT-02 Thm 6.1 (genuine, non-circular)" }
 
 def node_kuramoto_continuous : NodeMeta :=
-  { decl := ``kuramoto_continuous, rung := 0, kind := .proven,
+  { decl := ``kuramoto_continuous, rung := 0, kind := .proven, root := .rooted,
     title := "Kuramoto/XY energy H(φ) = −∑ K_ij cos(φ_i−φ_j) is continuous (discharges the capstone's hH on the real energy)",
     paper := "corpus LT-02 …pure_math.md:61 (energy); Ascent-law arc Stage 5 (Kuramoto instantiation)" }
 
 def node_kuramoto_bddBelow : NodeMeta :=
-  { decl := ``kuramoto_bddBelow, rung := 0, kind := .proven,
+  { decl := ``kuramoto_bddBelow, rung := 0, kind := .proven, root := .rooted,
     title := "Kuramoto energy bounded below H ≥ −∑|K_ij| (makes the hardened capstone's hbdd AUTOMATIC for the real system ⇒ convergence derived, not assumed)",
     paper := "corpus LT-02 …pure_math.md:170,575 (bounded-below invoked, not proved there); discharges lasalle_…_of_bddBelow hbdd" }
 

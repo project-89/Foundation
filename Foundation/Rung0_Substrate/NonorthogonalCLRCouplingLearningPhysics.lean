@@ -407,7 +407,7 @@ theorem nonorthogonalTwoStepCompositeGuarantees :
   stagedPhysics := nonorthogonalTwoStagePhysicalGuarantees
 
 def node_nonorthogonalTwoStepCompositeGuarantees : NodeMeta :=
-  { decl := ``nonorthogonalTwoStepCompositeGuarantees, rung := 0, kind := .proven,
+  { decl := ``nonorthogonalTwoStepCompositeGuarantees, rung := 0, kind := .proven, root := .unrooted,
     title := "NONORTHOGONAL CLR WITH STAGED PHYSICS: an overlapping first CLR field write creates the residual cross-term that switches the next address and also changes the selected second edge's exact frozen-law rate; both validated phase proposals descend one explicit mismatch-nudged energy, while reverse thermal support remains positive",
     paper := "OSCILLATORY_SYSTEM_REALIZATION_2026-08-28 Phase 39 composite receipt; explicitly not one adaptive CTMC cylinder" }
 

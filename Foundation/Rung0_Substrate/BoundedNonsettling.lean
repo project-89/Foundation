@@ -148,57 +148,57 @@ theorem memoryConditionedDrive_identity_witness :
   exact memoryConditionedDrive_depends_on_memory id 1 2 (by norm_num)
 
 def node_rotationOrbit_hasDerivAt : NodeMeta :=
-  { decl := ``rotationOrbit_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``rotationOrbit_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "BOUNDED NON-SETTLING POSITIVE CONTROL: the explicit unit-circle orbit solves the autonomous skew-current ODE x'=(-y,x); instrument existence only, not a lattice/thought claim",
     paper := "LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md F-C" }
 
 def node_rotationOrbit_unit : NodeMeta :=
-  { decl := ``rotationOrbit_unit, rung := 0, kind := .proven,
+  { decl := ``rotationOrbit_unit, rung := 0, kind := .proven, root := .mathematics,
     title := "COMPACTNESS WITNESS: the autonomous rotation orbit stays exactly on x²+y²=1",
     paper := "LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md F-C" }
 
 def node_rotationDrive_rotationOrbit_ne_zero : NodeMeta :=
-  { decl := ``rotationDrive_rotationOrbit_ne_zero, rung := 0, kind := .proven,
+  { decl := ``rotationDrive_rotationOrbit_ne_zero, rung := 0, kind := .proven, root := .mathematics,
     title := "NON-SETTLING WITNESS: the skew current never vanishes on its unit-circle orbit; no useful-computation or energetic-sufficiency claim",
     paper := "LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md F-C" }
 
 def node_protectedOrbit_memory : NodeMeta :=
-  { decl := ``protectedOrbit_memory, rung := 0, kind := .proven,
+  { decl := ``protectedOrbit_memory, rung := 0, kind := .proven, root := .mathematics,
     title := "PROTECTED PRODUCT TAG: a supplied coordinate of the explicit orbit is constant by construction; no dynamical, learned, or task-memory claim",
     paper := "LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md F-C" }
 
 def node_protectedOrbit_hasDerivAt : NodeMeta :=
-  { decl := ``protectedOrbit_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``protectedOrbit_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "PROTECTED PRODUCT DYNAMICS: rotation paired with zero coordinate velocity solves one bounded autonomous product ODE; the protected value is supplied, not learned or task-tested",
     paper := "LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md F-C; follow-up closing the constant-tag dynamics scope" }
 
 def node_memoryConditionedOrbit_hasDerivAt : NodeMeta :=
-  { decl := ``memoryConditionedOrbit_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``memoryConditionedOrbit_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "MEMORY-CONDITIONED POSITIVE CONTROL: (rotationOrbit (ω(m)t),m) solves the declared autonomous product ODE with phase velocity ω(m) rotationDrive and zero protected-coordinate velocity; supplied scalar only, not learned memory",
     paper := "LMFORMAL-0016" }
 
 def node_memoryConditionedOrbit_unit : NodeMeta :=
-  { decl := ``memoryConditionedOrbit_unit, rung := 0, kind := .proven,
+  { decl := ``memoryConditionedOrbit_unit, rung := 0, kind := .proven, root := .mathematics,
     title := "MEMORY-CONDITIONED BOUND: the explicit phase component remains exactly on x²+y²=1 for every supplied frequency law, memory value, and time",
     paper := "LMFORMAL-0016" }
 
 def node_memoryConditionedOrbit_memory : NodeMeta :=
-  { decl := ``memoryConditionedOrbit_memory, rung := 0, kind := .proven,
+  { decl := ``memoryConditionedOrbit_memory, rung := 0, kind := .proven, root := .mathematics,
     title := "MEMORY-CONDITIONED INVARIANT: the supplied protected scalar is constant along the explicit product orbit by construction; no write, retention, retrieval, or task-memory claim",
     paper := "LMFORMAL-0016" }
 
 def node_memoryConditionedDrive_orbit_ne_zero_iff : NodeMeta :=
-  { decl := ``memoryConditionedDrive_orbit_ne_zero_iff, rung := 0, kind := .proven,
+  { decl := ``memoryConditionedDrive_orbit_ne_zero_iff, rung := 0, kind := .proven, root := .mathematics,
     title := "EXACT NON-SETTLING CRITERION: along the explicit memory-conditioned orbit the declared autonomous drive is nonzero iff ω(m)≠0; positive-control statement only",
     paper := "LMFORMAL-0016" }
 
 def node_memoryConditionedDrive_depends_on_memory : NodeMeta :=
-  { decl := ``memoryConditionedDrive_depends_on_memory, rung := 0, kind := .proven,
+  { decl := ``memoryConditionedDrive_depends_on_memory, rung := 0, kind := .proven, root := .mathematics,
     title := "LOAD-BEARING CONDITIONING: at the common phase point (1,0), unequal ω(m₁) and ω(m₂) give unequal phase velocities; no learned-memory or lattice-realization claim",
     paper := "LMFORMAL-0016" }
 
 def node_memoryConditionedDrive_identity_witness : NodeMeta :=
-  { decl := ``memoryConditionedDrive_identity_witness, rung := 0, kind := .proven,
+  { decl := ``memoryConditionedDrive_identity_witness, rung := 0, kind := .proven, root := .mathematics,
     title := "NON-VACUITY WITNESS: ω=id with supplied m=1 versus m=2 yields distinct velocities at the same phase point, so a constant-frequency mutation cannot satisfy the result",
     paper := "LMFORMAL-0016" }
 

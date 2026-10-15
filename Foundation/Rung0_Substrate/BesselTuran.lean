@@ -398,19 +398,19 @@ theorem collective_saturated_ascent_tendsto_wall {ι : Type*}
 
 /-- The modified-Bessel Turán inequality, proven from the von Mises integral. -/
 def node_turan : NodeMeta :=
-  { decl := ``turan, rung := 0, kind := .proven,
+  { decl := ``turan, rung := 0, kind := .proven, root := .mathematics,
     title := "modified-Bessel TURÁN inequality I₀(K)·I₂(K) < I₁(K)² for K>0 (von Mises integral I₂=In 2) — proven by the DERIVATIVE-ASCENT route (the symmetrized pointwise kernel 1+ab−a²−b² is NOT sign-definite, S(0,π)=−2, so the pointwise/moment route DIES as the ProjectedAscent docstring predicted): D=I₁²−I₀I₂ has D(0)=0 and D′=(I₀/2)(I₁−I₃)>0 (I₂ cross-terms cancel; I₁−I₃>0 via π−θ reflection, cos u−cos 3u=4cos u sin²u), so strictMonoOn on [0,∞). Discharges the numeric cert certs/bessel_ratios point 7 = LT-61 Thm 3",
     paper := "Bessel.lean/BesselFamily.lean von Mises Iₙ; LT-61 Thm 3 (certs/bessel_ratios/bessel_ratios_cert.py point 7); ProjectedAscent.lean Part 3 [SCHA-SHARP]" }
 
 /-- [SCHA-SHARP] discharged: the sharp susceptibility-gap inequality is now proven. -/
 def node_scha_sharp : NodeMeta :=
-  { decl := ``scha_sharp, rung := 0, kind := .proven,
+  { decl := ``scha_sharp, rung := 0, kind := .proven, root := .mathematics,
     title := "[SCHA-SHARP] PROVEN: K·(1−R₀(K)²) < 2·R₀(K) for K>0 — the sharp susceptibility-gap inequality previously CARRIED as hsharp in ProjectedAscent.lean Part 3, from the Turán inequality (turan) + recurrence I₂=I₀−2I₁/K (In_recurrence 0): 2I₀I₁ > K(I₀²−I₁²), divide by I₀²>0. Makes R₀/K strictly antitone and the CLR dressed coupling UNCONDITIONALLY single-valued (scha_fixed_point_existsUnique_uncond, c>2) — no longer carried",
     paper := "discharges ProjectedAscent.lean R0_div_id_strictAntiOn / scha_fixed_point_existsUnique hsharp; LT-61 Thm 3; α-paper.tex remark ≈:779" }
 
 /-- R2 collective-coordinate lift of the reduced-L2 saturated ascent. -/
 def node_collective_saturated_ascent : NodeMeta :=
-  { decl := ``collective_saturated_ascent_tendsto_wall, rung := 0, kind := .proven,
+  { decl := ``collective_saturated_ascent_tendsto_wall, rung := 0, kind := .proven, root := .mathematics,
     title := "N-BODY LIFT (collective-coordinate reduced L2): the collective coordinate K_eff(t)=Φ(Kvec t) of the N-body vector flow rides to the wall K_eff→w — GIVEN each bond ascends (Monotone) + stays below the wall, Φ isotone-along-the-flow + wall-respecting (a weighted mean/order parameter is such a Φ) ⇒ K_eff inherits the monotone+bounded reduced-L2 hypotheses AT THE COLLECTIVE LEVEL; rides saturated_ascent_tendsto_wall through Φ. HONEST: the collective drive (interior-fixed-point-free + drive-following) is ASSUMED not derived; the per-bond VECTOR statement (each Kvec t i→wᵢ under the coupled T-PD flow) stays CARRIED FRONTIER",
     paper := "foundation/docs/RG_BRIDGE_IDENTITY_2026-07-05.md (T-PD, coupled case CARRIED); rides Foundation.Rung0.saturated_ascent_tendsto_wall (ProjectedAscent.lean)" }
 

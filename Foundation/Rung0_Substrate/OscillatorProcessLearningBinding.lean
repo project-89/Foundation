@@ -556,6 +556,7 @@ def node_oscillatorProcessLearningBinding : NodeMeta :=
   { decl := ``processLearningGuarantees
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "OSCILLATOR PROCESS LEARNING BINDING: the exact nominated learning edge has positive Gibbs-initialized probability in the infinite Ionescu--Tulcea skeleton and joint clocked law, while retaining exact contraction, protected readouts, capital legality, reciprocal-support selection, nonexplosion, and primitive-carrier identity"
     paper := "Conditional on the supplied learning-event decoder/selection witness; no claim that arbitrary thermal trajectories learn or have monotone coherence capital" }
 

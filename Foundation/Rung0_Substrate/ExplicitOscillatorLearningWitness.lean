@@ -639,6 +639,7 @@ def node_explicitOscillatorLearningWitness : NodeMeta :=
   { decl := ``explicitWitnessGuarantees
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "EXPLICIT OSCILLATOR LEARNING WITNESS: one two-site dyadic phase edge has exact thermal rate 4*exp(1)/pi^2, positive process support, strict physical energy descent, an exact substrate-derived addressed update, strict error contraction, protected readout invariance, and strict derived coherence-capital growth"
     paper := "Constructive existence plus coupling-zero, reverse-edge, decoder-freeze, invariant-decoder, energy-flat-support, and reciprocal-support orientation controls; trivial CLR channel kept separate" }
 

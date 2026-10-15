@@ -206,37 +206,37 @@ theorem kuramotoGrad_eq_symPart {n : ℕ} (K : Fin n → Fin n → ℝ)
 
 /-- The atom: antisymmetric × even pair-function ⇒ double sum zero (scalar, graph-independent). -/
 def node_antisym_dsum_symm_zero : NodeMeta :=
-  { decl := ``antisym_dsum_symm_zero, rung := 0, kind := .proven,
+  { decl := ``antisym_dsum_symm_zero, rung := 0, kind := .proven, root := .mathematics,
     title := "CANCELLATION LEMMA (scalar): an ANTISYMMETRIC array A (A_ij=−A_ji) times a SYMMETRIC pair-function g (g_ij=g_ji) sums to ZERO: ∑_ij A_ij g_ij = 0. Graph-independent (any n, any A). The atom under routing wall W1",
     paper := "READOUT_LEDGER_2026-07-08.md §1; LIVING_MIND_ARCHITECTURE:2209-2241; ROUTING_SCOUT_FASTWEIGHT:113-127; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 
 /-- The vector twin: antisymmetric M-valued array ⇒ double sum zero (real module, force terms). -/
 def node_antisym_dsum_zero : NodeMeta :=
-  { decl := ``antisym_dsum_zero, rung := 0, kind := .proven,
+  { decl := ``antisym_dsum_zero, rung := 0, kind := .proven, root := .mathematics,
     title := "CANCELLATION LEMMA (vector, any ℝ-module): an ANTISYMMETRIC M-valued array F (F_ij=−F_ji) sums to ZERO: ∑_ij F_ij = 0 (swap ⇒ S=−S; real module torsion-free). The force-level twin — Kuramoto gradient terms are such vectors",
     paper := "READOUT_LEDGER_2026-07-08.md §1; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 
 /-- Energy cancellation: an antisymmetric coupling stores zero coherence energy. -/
 def node_kuramotoEnergy_antisym_eq_zero : NodeMeta :=
-  { decl := ``kuramotoEnergy_antisym_eq_zero, rung := 0, kind := .proven,
+  { decl := ``kuramotoEnergy_antisym_eq_zero, rung := 0, kind := .proven, root := .rooted,
     title := "ANTISYMMETRIC COUPLING ⇒ ZERO ENERGY: for antisymmetric A, kuramotoEnergy A φ = 0 (cancellation lemma with the even pair-function cos(φ_i−φ_j)). The directed part of a coupling stores no coherence energy",
     paper := "instantiates antisym_dsum_symm_zero on kuramotoEnergy; READOUT_LEDGER §1; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 
 /-- Energy invariance: only the symmetric part of a coupling enters the coherence energy. -/
 def node_kuramotoEnergy_eq_symPart : NodeMeta :=
-  { decl := ``kuramotoEnergy_eq_symPart, rung := 0, kind := .proven,
+  { decl := ``kuramotoEnergy_eq_symPart, rung := 0, kind := .proven, root := .rooted,
     title := "ONLY THE SYMMETRIC PART ENTERS THE ENERGY: kuramotoEnergy K φ = kuramotoEnergy K⁺ φ where K⁺_ij=(K_ij+K_ji)/2 — no coupling (uniform/staggered/bipartite) makes its directed part visible to the energy. Graph-independent",
     paper := "antisym_dsum_symm_zero + coupling split; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 
 /-- Force cancellation: an antisymmetric coupling exerts zero force. -/
 def node_kuramotoGrad_antisym_eq_zero : NodeMeta :=
-  { decl := ``kuramotoGrad_antisym_eq_zero, rung := 0, kind := .proven,
+  { decl := ``kuramotoGrad_antisym_eq_zero, rung := 0, kind := .proven, root := .rooted,
     title := "ANTISYMMETRIC COUPLING ⇒ ZERO FORCE: for antisymmetric A, kuramotoGrad A φ = 0 (vector cancellation on the terms (A_ij sin(φ_i−φ_j))·(e_i−e_j), each odd under i↔j). A purely directed coupling exerts no force",
     paper := "instantiates antisym_dsum_zero on kuramotoGrad; READOUT_LEDGER §1; docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 
 /-- The cancellation theorem, force form: only the symmetric part exerts force (reproduces ROUTING-FAILS). -/
 def node_kuramotoGrad_eq_symPart : NodeMeta :=
-  { decl := ``kuramotoGrad_eq_symPart, rung := 0, kind := .proven,
+  { decl := ``kuramotoGrad_eq_symPart, rung := 0, kind := .proven, root := .rooted,
     title := "CANCELLATION THEOREM (force form): kuramotoGrad K φ = kuramotoGrad K⁺ φ — the force −∇H depends ONLY on the symmetric part K⁺; the antisymmetric (directed, query≠key) part cancels identically. Reproduces ROUTING-FAILS: directed association cannot act inside the energy on ANY graph",
     paper := "antisym_dsum_zero + coupling split; STATE.md:63 (ROUTING-FAILS 7560544); docs/BIPARTITE_NONRECIPROCITY_2026-07-08.md" }
 

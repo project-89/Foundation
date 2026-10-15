@@ -181,13 +181,13 @@ theorem gibbs_kkt_stationarity {ι : Type*} [Fintype ι] [Nonempty ι]
 
 /-- The general 1-D KKT kernel: multiplier exists, ≥ 0, complementary-slack, stationary. -/
 def node_kkt_stationarity_1d : NodeMeta :=
-  { decl := ``kkt_stationarity_1d, rung := 0, kind := .proven,
+  { decl := ``kkt_stationarity_1d, rung := 0, kind := .proven, root := .mathematics,
     title := "1-D KKT stationarity with complementary slackness (one inequality constraint, CQ = nonvanishing constraint derivative on the boundary) — absent from mathlib (checked 2026-07-03: LagrangeMultipliers.lean TODO), upstreamable",
     paper := "foundation/docs/UNIFIED_FUNCTIONAL_CONSTRAINED_2026-07-02.md §4.1 (G1); boundary case via mathlib posTangentConeAt Fermat lemmas" }
 
 /-- The Gibbs instantiation: the legality multiplier of the constrained unified functional. -/
 def node_gibbs_kkt_stationarity : NodeMeta :=
-  { decl := ``gibbs_kkt_stationarity, rung := 0, kind := .proven,
+  { decl := ``gibbs_kkt_stationarity, rung := 0, kind := .proven, root := .mathematics,
     title := "constrained-Gibbs KKT: legality multiplier exists, ≥0, complementary-slack (μ=0 interior = exp17 regime), balances β·Cov(L,∂_K u) on the boundary — UNIFIED §4.1 kernel",
     paper := "foundation/docs/UNIFIED_FUNCTIONAL_CONSTRAINED_2026-07-02.md §2.2/§4.1; objective derivative = gibbsLossGrad_hasDerivAt (FiniteTempEP.lean, LT-21 score identity with task cost)" }
 

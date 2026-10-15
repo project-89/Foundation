@@ -185,17 +185,17 @@ end DirectedLoheStep
 /-! ## Node metadata -/
 
 def node_normalizedResidualUpdate_eq_retractionEuler : NodeMeta :=
-  { decl := ``normalizedResidualUpdate_eq_retractionEuler, rung := 0, kind := .proven,
+  { decl := ``normalizedResidualUpdate_eq_retractionEuler, rung := 0, kind := .proven, root := .unrooted,
     title := "Normalized residual addition is exactly a sphere retraction-Euler step; no exact ODE-flow claim",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0023" }
 
 def node_norm_normalizedResidualUpdate_of_tangent : NodeMeta :=
-  { decl := ``norm_normalizedResidualUpdate_of_tangent, rung := 0, kind := .proven,
+  { decl := ``norm_normalizedResidualUpdate_of_tangent, rung := 0, kind := .proven, root := .unrooted,
     title := "Retraction Euler preserves the unit sphere for every tangent finite increment",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0023" }
 
 def node_norm_generalizedDirectedLoheRetractionStep : NodeMeta :=
-  { decl := ``norm_generalizedDirectedLoheRetractionStep, rung := 0, kind := .proven,
+  { decl := ``norm_generalizedDirectedLoheRetractionStep, rung := 0, kind := .proven, root := .unrooted,
     title := "A generalized directed Lohe tangent field gives an exact sphere-valued normalized residual step",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0023" }
 

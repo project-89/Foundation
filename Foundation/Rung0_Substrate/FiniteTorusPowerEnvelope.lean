@@ -312,6 +312,8 @@ def node_greenKernel_power_sandwich : NodeMeta :=
   { decl := ``greenKernel_power_sandwich
     rung := 0
     kind := .proven
+    root := .mathematics
+    imports := ["receipt: FiniteTorusPowerEnvelope.GreenLogBandReceipt"]
     title := "FINITE-TORUS GREEN POWER SANDWICH: a supplied continuum log-band receipt yields a two-sided finite-window envelope for the normalized Gaussian Green kernel; not an interacting XY lower bound or BKT theorem"
     paper := "FiniteTorusPowerEnvelope.lean; GreenLog.lean" }
 

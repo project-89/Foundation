@@ -770,6 +770,7 @@ def node_oscillatorySystem_validate_sound : NodeMeta :=
   { decl := ``OscillatorySystemRealization.validate_sound
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "OSCILLATORY REALIZATION RECEIPT KERNEL: one composed Boolean accepts iff six independently specified raw-receipt validators earn substrate, learning, computation, memory, capital/transaction, and custody meanings; conditional interface, not current-runtime conformance"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-C1" }
 
@@ -777,6 +778,7 @@ def node_CLRFiniteTempTask_localDescent : NodeMeta :=
   { decl := ``CLRFiniteTempTaskRealization.expectedTaskLoss_alongCLRLine_hasDerivAt
     rung := 0
     kind := .proven
+    root := .rooted
     title := "CLR/TASK JUNCTION (EXPLICIT BRIDGE): when finite-temperature EP's exact task gradient is certified equal to negative CLR drift at one coupling state, expected task loss changes at -clrDrift^2 along the CLR tangent; the equality is a named realization premise"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-G3/G4" }
 
@@ -784,6 +786,8 @@ def node_oscillatoryMemory_exactRecovery : NodeMeta :=
   { decl := ``OscillatoryMemoryRealization.selectedPath_exactRecovery
     rung := 0
     kind := .proven
+    root := .unrooted
+    imports := ["receipt: EmittedNativeScoreReceipt", "receipt: EmittedPhysicalScoreReceipt"]
     title := "OSCILLATORY MEMORY REALIZATION: a Fold/NPD composition witness plus its winner margin preserves the physical candidate through quotienting and recursively returns through the deployed flat node to exactly its retained ordered archive leaves"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-G9" }
 
@@ -791,6 +795,7 @@ def node_oscillatoryCoreConsequences : NodeMeta :=
   { decl := ``OscillatoryCoreRealization.coreConsequences
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "OSCILLATORY MATHEMATICAL CORE: one explicit bundle simultaneously earns factor-correct reciprocal Kuramoto dynamics, separate directed-current decomposition, local CLR/EP task descent at -drift^2, NPD/Fold winner stability, and capital legality for a protected task step; runtime and semantic generation remain open"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-C1 / Phase 3" }
 
@@ -798,6 +803,8 @@ def node_fullOscillatoryMathematicalConsequences : NodeMeta :=
   { decl := ``OscillatoryFullMathematicalRealization.fullMathematicalConsequences
     rung := 0
     kind := .proven
+    root := .unrooted
+    imports := ["receipt: EmittedNativeScoreReceipt", "receipt: EmittedPhysicalScoreReceipt"]
     title := "CROSS-BOUND OSCILLATORY SYSTEM CORE: exact phase/mass/coupling/score/winner bindings join the reciprocal+directed oscillator, CLR/EP learning, quotient computation, NPD/Fold archive, winner stability, live-work, and capital-legality consequences in one theorem; constructing the bindings from runtime primitives remains OSR-C2"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md OSR-C1/C2" }
 

@@ -31,7 +31,7 @@ theorem no_single_secondOrder_reader_6_to_3
   norm_num at hdim
 
 def node_no_single_secondOrder_reader_6_to_3 : NodeMeta :=
-  { decl := ``no_single_secondOrder_reader_6_to_3, rung := 0, kind := .proven,
+  { decl := ``no_single_secondOrder_reader_6_to_3, rung := 0, kind := .proven, root := .mathematics,
     title := "6-TO-3 LINEAR READOUT DIMENSION SURROGATE: no real-linear map from Fin 6 coefficients to one Fin 3 observation is injective; connection to the concrete SU(2) encoder/Lie algebra and all nonlinear, conditioned, multi-time or multi-observation readers remain open",
     paper := "LIVING_SYSTEM_ROOTING_FRONTIER_2026-08-10.md F-B" }
 

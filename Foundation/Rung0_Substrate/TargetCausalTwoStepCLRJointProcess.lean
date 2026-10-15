@@ -738,6 +738,7 @@ def node_targetCausalTwoStepCLRJointProcessGuarantees : NodeMeta :=
   { decl := ``targetCausalTwoStepCLRJointProcessGuarantees
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "FINITE JOINT PHASE/CLR PROCESS: one prospective pre-state selector, fail-closed controlled action, total CLR actuator, and frozen-pre-field uniformized phase PMF form a stopped directed Markov history lift whose desired two-step path has exact positive normalized mass"
     paper := "OSCILLATORY_SYSTEM_REALIZATION_2026-08-30 Phase 41 joint adaptive-process milestone" }
 

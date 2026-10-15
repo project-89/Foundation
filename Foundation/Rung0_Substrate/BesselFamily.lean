@@ -191,19 +191,19 @@ theorem spectralRatio_recurrence (n : ℕ) (K : ℝ) (hK : K ≠ 0) :
 /-- The family/tree compatibility node: `In 0 = I0`, `In 1 = I1` (decl points at `In_one`;
 `In_zero` is its sibling in the same file). -/
 def node_In_compat : NodeMeta :=
-  { decl := ``In_one, rung := 0, kind := .proven,
+  { decl := ``In_one, rung := 0, kind := .proven, root := .mathematics,
     title := "General von Mises Bessel family Iₙ ties to the existing tree: I₍₀₎ = I0, I₍₁₎ = I1 (In_zero / In_one)",
     paper := "corpus 57_entropy_spectrum_correspondence_theorem.md §4 (family needed for Thm 4.1); Bessel.lean I0/I1" }
 
 /-- The three-term recurrence node. -/
 def node_In_recurrence : NodeMeta :=
-  { decl := ``In_recurrence, rung := 0, kind := .proven,
+  { decl := ``In_recurrence, rung := 0, kind := .proven, root := .mathematics,
     title := "Modified-Bessel three-term recurrence (n+1)Iₙ₊₁ = (K/2)(Iₙ − Iₙ₊₂) — von Mises integral, FTC + product-to-sum, no axiom",
     paper := "corpus 57_entropy_spectrum_correspondence_theorem.md §4; classical Iₙ₋₁ − Iₙ₊₁ = (2n/K)Iₙ in ℕ-safe form" }
 
 /-- LT-57 Theorem 4.1, promoted. -/
 def node_spectralRatio_recurrence : NodeMeta :=
-  { decl := ``spectralRatio_recurrence, rung := 0, kind := .proven,
+  { decl := ``spectralRatio_recurrence, rung := 0, kind := .proven, root := .mathematics,
     title := "LT-57 Thm 4.1 PROMOTED carried→proven: spectral-ratio recursion r_{n+2} = r_n − (2(n+1)/K)·r_{n+1} (all ratios determined by C=r₁ and K)",
     paper := "corpus 57_entropy_spectrum_correspondence_theorem.md Thm 4.1 (transfer-matrix λₙ = 2πIₙ per LT-53 stays carried context — the 2π cancels in every ratio)" }
 

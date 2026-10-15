@@ -58,3 +58,6 @@ jobs:
 
       - name: Rung gate negative control
         run: bash ci/rung_negative_test.sh
+
+      - name: Root gate negative control
+        run: bash ci/root_negative_test.sh

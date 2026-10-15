@@ -444,49 +444,49 @@ theorem reduced_l2_converges_and_pinned
 
 /-- L2 REDUCED (1-D) — the constrained-ascent convergence-to-wall theorem. -/
 def node_saturated_ascent_tendsto_wall : NodeMeta :=
-  { decl := ``saturated_ascent_tendsto_wall, rung := 0, kind := .proven,
+  { decl := ``saturated_ascent_tendsto_wall, rung := 0, kind := .proven, root := .mathematics,
     title := "L2 REDUCED (1-D): constrained ascent with interior-fixed-point-free drive converges to the wall with μ>0 — the network-level L2 stays FRONTIER (K(t)→w for a monotone, wall-bounded, drive-following trajectory whose drive v>0 on [K0,w); extreme-value theorem + Lagrange MVT + tendsto_atTop_ciSup); the invariance hypotheses ARE the projection/saturation guarantees, the N-body T-PD flow + 7 missing L2 lemmas are NOT closed here; (iii) at the wall the active-constraint multiplier μ=v(w)>0 IS edge_law_pinned, discharged by the repel cert (drift +0.1192·η at 2/π, well K*=2.7242)",
     paper := "foundation/docs/RG_BRIDGE_IDENTITY_2026-07-05.md (L2/T-PD scoping); docs/L1_STIFFNESS_SCOPING_2026-07-05.md; ties VortexMarginality.edge_law_pinned + certs/clr_repulsion/repel_cert.py" }
 
 /-- Companion: the ascent is strictly increasing below the wall (no interior fixed point). -/
 def node_drive_ascent_strictMonoOn : NodeMeta :=
-  { decl := ``drive_ascent_strictMonoOn, rung := 0, kind := .proven,
+  { decl := ``drive_ascent_strictMonoOn, rung := 0, kind := .proven, root := .mathematics,
     title := "constrained ascent is STRICTLY increasing below the wall: drive v(K t)>0 on (a,b) ⇒ StrictMonoOn K [a,b] (interior-fixed-point-free ⇒ reaches every intermediate level; strictMonoOn_of_deriv_pos) — the 'monotone + no interior fixed point' half of the reduced L2",
     paper := "foundation/docs/RG_BRIDGE_IDENTITY_2026-07-05.md §2 (CLR-FLOW below the edge); companion to saturated_ascent_tendsto_wall" }
 
 /-- The SCHA / CLR self-consistent fixed point exists (pinned by the dressing function R₀). -/
 def node_scha_fixed_point_exists : NodeMeta :=
-  { decl := ``scha_fixed_point_exists, rung := 0, kind := .proven,
+  { decl := ``scha_fixed_point_exists, rung := 0, kind := .proven, root := .mathematics,
     title := "SCHA/CLR self-consistent fixed point EXISTS: c=(r/2)cos>2 ⇒ ∃ K*∈(0,c), K*=c·R₀(K*) — the CLR per-bond fixed point (clrDrift zero) pinned by the thermal-average dressing R₀ (trivial K=0 unstable: R₀(0)=0, χ(0)=R₀'(0)=1/2, loop slope c/2−1>0; R₀<1 ⇒ g(c)<0; IVT). CENTRAL PHYSICS CANDIDATE: R₀=⟨cos⟩_vonMises is a thermal average, so CLR renormalizes the SCHA-half by construction and the band supplies the vortex-half (2/π enters as the constraint boundary, NOT the Kosterlitz flow fixed point — that reading REFUTED). HONEST: existence for c>2 only; uniqueness / c≤2-nonexistence (need R₀(K)/K ↓ / R₀<K/2 = I₂>0) + [H-STIFF] stay CARRIED FRONTIER",
     paper := "α-paper.tex remark ≈:779 (K_ij=(r/2)cos(Δθ)R₀(K_ij)); CLR.lean clrDrift; foundation/docs/L1_STIFFNESS_SCOPING_2026-07-05.md; RG_BRIDGE_IDENTITY_2026-07-05.md (Kosterlitz-identity REFUTED)" }
 
 /-- Coherence bounded: R₀ < 1 (the eventual-negativity ingredient of the SCHA fixed point). -/
 def node_R0_lt_one : NodeMeta :=
-  { decl := ``R0_lt_one, rung := 0, kind := .proven,
+  { decl := ``R0_lt_one, rung := 0, kind := .proven, root := .mathematics,
     title := "coherence bounded: R₀(K) < 1 for every K (I₁ < I₀ via ∫₀^π e^{K cosθ}(1−cosθ) dθ > 0, cos θ<1 strictly on (0,π)) — the order parameter never saturates at finite coupling; the 'eventual negativity' ingredient g(c)=c·R₀(c)−c<0 of the SCHA fixed point",
     paper := "supporting fact for scha_fixed_point_exists; von Mises order parameter R₀=I₁/I₀ (Bessel.lean)" }
 
 /-- `R₀(K)/K` strictly antitone on (0,∞) — the invertible dressed-coupling dial (modulo [SCHA-SHARP]). -/
 def node_R0_div_id_strictAntiOn : NodeMeta :=
-  { decl := ``R0_div_id_strictAntiOn, rung := 0, kind := .proven,
+  { decl := ``R0_div_id_strictAntiOn, rung := 0, kind := .proven, root := .mathematics,
     title := "R₀(K)/K STRICTLY ANTITONE on (0,∞) — GIVEN the sharp susceptibility-gap inequality [SCHA-SHARP] K(1−R₀²)<2R₀ (carried hypothesis hsharp; = the modified-Bessel Turán inequality I₁²>I₀·I₂, = R₀/K boundary-max 1/2 strictly decreasing, LT-61 Thm 3, numerically certified certs/bessel_ratios point 7; gap ~K³/8 near 0, →1 at ∞, tight at BOTH ends so NOT reducible to R0_deriv_pos's lower bound R₀<K(1−R₀²) nor any moment inequality). Proof: d/dK(R₀/K)=(K(1−R₀²)−2R₀)/K²<0 via certified hasDerivAt_R0 + strictAntiOn_of_deriv_neg. The dressed-coupling dial R₀/K=1/c is invertible ⇒ single-valued fixed point",
     paper := "carried: [SCHA-SHARP] = LT-61 Thm 3 (abelian/S¹ g(K)=R₀/K ↓, boundary max 1/2); certs/bessel_ratios/bessel_ratios_cert.py point 7; rides hasDerivAt_R0 (BesselDeriv) + continuous_R0 (EntropySpectrum)" }
 
 /-- The CLR dressed coupling is single-valued: unique positive SCHA fixed point (modulo [SCHA-SHARP]). -/
 def node_scha_fixed_point_existsUnique : NodeMeta :=
-  { decl := ``scha_fixed_point_existsUnique, rung := 0, kind := .proven,
+  { decl := ``scha_fixed_point_existsUnique, rung := 0, kind := .proven, root := .mathematics,
     title := "CLR dressed coupling WELL-DEFINED (single-valued): for c=(r/2)cos>2 there is a UNIQUE positive K*=c·R₀(K*) — existence unconditional (scha_fixed_point_exists), uniqueness GIVEN [SCHA-SHARP] (hsharp: K(1−R₀²)<2R₀ ∀K>0, carried; R₀/K strictly antitone ⇒ the dial R₀/K=1/c has one preimage, R0_div_id_strictAntiOn.injOn). RIGOROUS REDUCTION: single-valuedness modulo exactly the one sharp Turán/LT-61-Thm-3 inequality (numerically certified), which stays HONESTLY CARRIED — it is tight at both K→0 and K→∞ and does not reduce to the certified lower bound",
     paper := "existence: scha_fixed_point_exists; uniqueness carried on [SCHA-SHARP]=LT-61 Thm 3 (certs/bessel_ratios point 7); makes K* a single-valued function of c on c>2" }
 
 /-- Multi-dim DECOUPLED reduced L2: the product ascent converges to the product wall (coupled CARRIED). -/
 def node_product_saturated_ascent_tendsto_wall : NodeMeta :=
-  { decl := ``product_saturated_ascent_tendsto_wall, rung := 0, kind := .proven,
+  { decl := ``product_saturated_ascent_tendsto_wall, rung := 0, kind := .proven, root := .mathematics,
     title := "multi-dim DECOUPLED reduced L2: coordinatewise saturated ascents (each Kᵢ monotone, wall-bounded, drive vᵢ>0 on [Kᵢ0,wᵢ), no cross-coupling) ⇒ the product flow t↦(i↦Kᵢ t) → the product wall (i↦wᵢ) in the product topology (tendsto_pi_nhds reduces to the componentwise 1-D saturated_ascent_tendsto_wall). HONEST: the DECOUPLED/product case ONLY; the coupled N-body T-PD flow (drive on Kᵢ depends on the whole vector) is NOT this and stays CARRIED FRONTIER",
     paper := "foundation/docs/RG_BRIDGE_IDENTITY_2026-07-05.md (L2/T-PD scoping — coupled case CARRIED); rides saturated_ascent_tendsto_wall componentwise via mathlib tendsto_pi_nhds" }
 
 /-- Composed reduced L2: converges to the wall AND pinned there with μ = v(w) = −f′(w) > 0. -/
 def node_reduced_l2_converges_and_pinned : NodeMeta :=
-  { decl := ``reduced_l2_converges_and_pinned, rung := 0, kind := .proven,
+  { decl := ``reduced_l2_converges_and_pinned, rung := 0, kind := .proven, root := .mathematics,
     title := "reduced L2 SEAMLESS (dynamics+statics in one statement): under the saturated-ascent hypotheses PLUS the Edge-Law/KKT hypotheses at the wall w, with the link deriv f w = −v w (drive = downhill objective's negative gradient) and deriv g w = 1 (unit outward constraint slope): K(t)→w AND the constraint is active (g w=0) with the KKT multiplier equal to the DYNAMICAL drive at the wall, μ = v w = −deriv f w > 0. Composes saturated_ascent_tendsto_wall (dynamics) with edge_law_pinned (statics); the nonvanishing-gradient hf' is the repel cert V′(K_BKT)=−0.1192·η≠0",
     paper := "foundation/docs/L2_PRECHECK_2026-07-05.md; EDGE_LAW_PINNING_2026-07-04.md §2,4,7; composes saturated_ascent_tendsto_wall + VortexMarginality.edge_law_pinned; certs/clr_repulsion/repel_cert.py" }
 

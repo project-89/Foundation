@@ -543,37 +543,37 @@ theorem finiteAggregate_deriv_nonneg
 /-! ## Bounded theorem-DAG proposals (not registered by this scratch artifact) -/
 
 def node_two_sector_capital_ascent : NodeMeta :=
-  { decl := ``capital_deriv_nonneg_of_sector_rates, rung := 0, kind := .proven,
+  { decl := ``capital_deriv_nonneg_of_sector_rates, rung := 0, kind := .proven, root := .unrooted,
     title := "Universal two-sector capital ascent: nonnegative phase and richness values with nonnegative supplied sector rates imply d(I*rho)/dt >= 0 (conditional algebra; no sector dynamics inferred)",
     paper := "UniversalCoherenceProduction.lean; LT-01 capital product rule" }
 
 def node_nested_capital_growth : NodeMeta :=
-  { decl := ``nestedCapital_mono, rung := 0, kind := .proven,
+  { decl := ``nestedCapital_mono, rung := 0, kind := .proven, root := .unrooted,
     title := "Nested capital discrete growth: coordinatewise nondecrease of nonnegative alignment/base-richness and Nat depth implies C_next >= C_old (does not assert raw NPD monotonicity)",
     paper := "UniversalCoherenceProduction.lean; NestedDepth.lean structural npd" }
 
 def node_fiedler_structural_production : NodeMeta :=
-  { decl := ``fiedlerCentered_pairing_eq_sum_sq, rung := 0, kind := .proven,
+  { decl := ``fiedlerCentered_pairing_eq_sum_sq, rung := 0, kind := .proven, root := .mathematics,
     title := "Exact centered-direction projection identity: sum g_i(g_i-mean g) = sum(g_i-mean g)^2 (Euclidean algebra only; gradient, mobility, and richness-dynamics bridges remain open)",
     paper := "UniversalCoherenceProduction.lean; Fiedler.lean" }
 
 def node_clr_potential_production : NodeMeta :=
-  { decl := ``clrPotential_along_drift_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``clrPotential_along_drift_hasDerivAt, rung := 0, kind := .proven, root := .rooted,
     title := "Fixed-c scalar CLR trajectory descends its own von-Mises potential at -clrDrift^2 (not an identification of -V with PAS or capital; joint c(t) dynamics excluded)",
     paper := "UniversalCoherenceProduction.lean; CLR.lean N-CLR-GRAD" }
 
 def node_pas_squared_rate : NodeMeta :=
-  { decl := ``pasSingleBand_sq_hasDerivAt_of_kuramotoFlow, rung := 0, kind := .proven,
+  { decl := ``pasSingleBand_sq_hasDerivAt_of_kuramotoFlow, rung := 0, kind := .proven, root := .rooted,
     title := "Exact PAS-squared production for fixed-weight single-band rank-one Kuramoto flow: derivative = norm(grad H)^2/denominator^2 >= 0 (restricted bridge, not deployed-general PAS)",
     paper := "UniversalCoherenceProduction.lean; PhaseAlignmentInstantiation.lean" }
 
 def node_pas_capital_ascent : NodeMeta :=
-  { decl := ``pasCapital_monotone_of_kuramotoFlow, rung := 0, kind := .proven,
+  { decl := ``pasCapital_monotone_of_kuramotoFlow, rung := 0, kind := .proven, root := .rooted,
     title := "Global unsquared PAS capital monotonicity away from PAS=0 under the all-time restricted rank-one Kuramoto bridge plus differentiable positive PAS and nonnegative/nondecreasing richness premises",
     paper := "UniversalCoherenceProduction.lean; Capital.lean + PhaseAlignmentInstantiation.lean" }
 
 def node_weighted_composition : NodeMeta :=
-  { decl := ``weightedAggregate_deriv_nonneg, rung := 0, kind := .proven,
+  { decl := ``weightedAggregate_deriv_nonneg, rung := 0, kind := .proven, root := .unrooted,
     title := "Finite substrate composition: a chosen weighted sum of local observables has nonnegative derivative when every included weight and certified local rate is nonnegative (additivity explicitly modeled)",
     paper := "UniversalCoherenceProduction.lean; algebraic composition only" }
 

@@ -25,6 +25,7 @@ SCOPE (do not round up):
   entries, D18) is empirical, not proven here.
 -/
 import Mathlib
+import Foundation.Meta
 
 namespace Foundation.Rung0.CoherenceGatedPlasticity
 
@@ -70,5 +71,24 @@ theorem noisy_unanimous_resultant_ge {ι : Type*} (s : Finset ι) (w : ι → �
       = ∑ b ∈ s, w b * (Complex.exp ((ε b : ℂ) * Complex.I) * v * (starRingEnd ℂ) v).re := by
         refine Finset.sum_congr rfl (fun b _ => ?_); rw [key]
     _ ≤ _ := projection_le_resultant s w (fun b => Complex.exp ((ε b : ℂ) * Complex.I) * v) v hv
+
+
+/-! ## Registered nodes (rooting program 2026-10-14) -/
+
+section RegisteredNodes
+
+def node_drift_pos_iff : Foundation.Meta.NodeMeta :=
+  { decl := ``drift_pos_iff, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: averaged (cycle-mean) coupling dynamics; the organism computes the organ in closed form digitally"],
+    title := "The locked coupling's strength drift is positive iff the consistency C = |Z|/W exceeds ρ·C_max",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_noisy_unanimous_resultant_ge : Foundation.Meta.NodeMeta :=
+  { decl := ``noisy_unanimous_resultant_ge, rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "Noisy unanimous votes e^{iε_b}v build a resultant ≥ Σ w_b cos ε_b",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+end RegisteredNodes
 
 end Foundation.Rung0.CoherenceGatedPlasticity

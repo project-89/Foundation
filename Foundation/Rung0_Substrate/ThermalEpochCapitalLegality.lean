@@ -475,6 +475,7 @@ def node_accepted_settles_canonical_transaction : NodeMeta :=
   { decl := ``ThermalEpochCertificateVerdict.accepted_settles_canonical_transaction
     rung := 0
     kind := .proven
+    root := .controller
     title := "ACCEPTED THERMAL EPOCH SETTLES CANONICAL NURSERY: a fully supplied accepted certificate and decoder produce a canonical commit with protected retention; no device-conformance, mixing, or Kramers theorem"
     paper := "ThermalEpochCapitalLegality.lean; CalibratedDeviceLearningBridge.lean" }
 

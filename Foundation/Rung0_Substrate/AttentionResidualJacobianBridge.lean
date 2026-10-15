@@ -80,18 +80,18 @@ theorem attentionResidualJacobianWrite_commonIsometry
 
 def node_attentionResidualJacobianWrite_eq_directedMatrixCoupling : NodeMeta :=
   { decl := ``attentionResidualJacobianWrite_eq_directedMatrixCoupling, rung := 0,
-    kind := .proven,
+    kind := .proven, root := .unrooted, imports := ["receipt: AttentionResidualJacobianReceipt"],
     title := "A frozen attention/value-transport/residual-Jacobian receipt induces an exact directed matrix-coupling write; measurement accuracy remains external",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 
 def node_tangentialAttentionResidualJacobianWrite_eq_generalizedDirectedLoheField : NodeMeta :=
   { decl := ``tangentialAttentionResidualJacobianWrite_eq_generalizedDirectedLoheField, rung := 0,
-    kind := .proven,
+    kind := .proven, root := .unrooted, imports := ["receipt: AttentionResidualJacobianReceipt"],
     title := "The tangential receipt-bound attention/Jacobian write equals its generalized directed Lohe field structurally, without trained-transformer identification",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 
 def node_attentionResidualJacobianWrite_commonIsometry : NodeMeta :=
-  { decl := ``attentionResidualJacobianWrite_commonIsometry, rung := 0, kind := .proven,
+  { decl := ``attentionResidualJacobianWrite_commonIsometry, rung := 0, kind := .proven, root := .unrooted, imports := ["receipt: AttentionResidualJacobianReceipt"],
     title := "Receipt-bound attention/Jacobian writes are common-isometry covariant only under explicit value-transport and Jacobian intertwining",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 

@@ -82,17 +82,17 @@ theorem transitiveTriad_armDifference_decomposition
     (triadSerialImbalance I01n I12n) (triadSerialImbalance I01p I12p)
 
 def node_transitiveTriadResidualPower_closedForm : NodeMeta :=
-  { decl := ``transitiveTriadResidualPower_closedForm, rung := 0, kind := .proven,
+  { decl := ``transitiveTriadResidualPower_closedForm, rung := 0, kind := .proven, root := .unrooted,
     title := "Directed transitive-triad residual power has exact supplied-current form P = I02*(I01-I12)",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 
 def node_transitiveTriadResidualPower_commonRotation : NodeMeta :=
-  { decl := ``transitiveTriadResidualPower_commonRotation, rung := 0, kind := .proven,
+  { decl := ``transitiveTriadResidualPower_commonRotation, rung := 0, kind := .proven, root := .unrooted,
     title := "Phase-instantiated transitive-triad residual power is invariant under a common rotation",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 
 def node_transitiveTriad_armDifference_decomposition : NodeMeta :=
-  { decl := ``transitiveTriad_armDifference_decomposition, rung := 0, kind := .proven,
+  { decl := ``transitiveTriad_armDifference_decomposition, rung := 0, kind := .proven, root := .unrooted,
     title := "Native-minus-path triad residual power splits exactly into midpoint serial and bypass channels",
     paper := "R28 selection autopsy b56dae71e; evidence-only motivation" }
 

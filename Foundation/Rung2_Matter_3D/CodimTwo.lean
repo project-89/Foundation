@@ -64,22 +64,22 @@ theorem codim_two_nodal_surface (L : (Fin 4 → ℝ) →ₗ[ℝ] ℂ) (hL : Func
 /-- Node records. All `proven` — the codim-2 core + the d=2/3/4 dimensional ladder. The GLOBAL
 `(d−2)`-manifold statement is a mathlib gap (header), documented as FRONTIER, not a node. -/
 def node_codim_two : NodeMeta :=
-  { decl := ``codim_two_kernel, rung := 2, kind := .proven,
+  { decl := ``codim_two_kernel, rung := 2, kind := .proven, root := .mathematics,
     title := "Codim-2 core: submersive ℂ-valued constraint ⇒ kernel/tangent dim d−2 (codim = real-dim ℂ = 2; LT-85 Thm 4.1)",
     paper := "papers/current/lattice_theory/d_dim_geometry_selection_theorem.md §4 Thm 4.1 (LT-85); 3d_geometry_selection_theorem.md §4 (LT-82)" }
 
 def node_dirac_points : NodeMeta :=
-  { decl := ``codim_two_dirac_points, rung := 2, kind := .proven,
+  { decl := ``codim_two_dirac_points, rung := 2, kind := .proven, root := .mathematics,
     title := "d=2: Dirac POINTS (tangent dim 0) — the honeycomb band touching is codim-2 points (LT-77/81)",
     paper := "papers/current/lattice_theory/honeycomb_dirac_propagator.md (LT-77); geometry_selection_theorem.md (LT-81)" }
 
 def node_nodal_line : NodeMeta :=
-  { decl := ``codim_two_nodal_line, rung := 2, kind := .proven,
+  { decl := ``codim_two_nodal_line, rung := 2, kind := .proven, root := .mathematics,
     title := "d=3: nodal LINE (tangent dim 1) — the diamond band touching is a codim-2 line ⇒ persistent matter (LT-82)",
     paper := "papers/current/lattice_theory/3d_geometry_selection_theorem.md §4 (LT-82)" }
 
 def node_nodal_surface : NodeMeta :=
-  { decl := ``codim_two_nodal_surface, rung := 2, kind := .proven,
+  { decl := ``codim_two_nodal_surface, rung := 2, kind := .proven, root := .mathematics,
     title := "d=4: nodal SURFACE (tangent dim 2) — completes the point→line→surface ladder (LT-85)",
     paper := "papers/current/lattice_theory/d_dim_geometry_selection_theorem.md §4 (LT-85)" }
 

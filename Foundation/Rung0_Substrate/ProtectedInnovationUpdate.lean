@@ -126,32 +126,32 @@ end ProtectedInnovation
 /-! ## Theorem-graph registration -/
 
 def node_protectedInnovation_orthogonal_projection : NodeMeta :=
-  { decl := ``protectedInnovation_orthogonal_projection, rung := 0, kind := .proven,
+  { decl := ``protectedInnovation_orthogonal_projection, rung := 0, kind := .proven, root := .scaffold,
     title := "Protected innovation is orthogonal to its finite protected-cue projection",
     paper := "LMHYP-0009; LMHYP-0010; ProtectedInnovation formal qualification" }
 
 def node_protectedInnovation_newCue_readout_eq_norm_sq : NodeMeta :=
-  { decl := ``protectedInnovation_newCue_readout_eq_norm_sq, rung := 0, kind := .proven,
+  { decl := ``protectedInnovation_newCue_readout_eq_norm_sq, rung := 0, kind := .proven, root := .scaffold,
     title := "The proposed-cue readout of protected innovation equals its squared norm",
     paper := "LMHYP-0009; LMHYP-0010; ProtectedInnovation formal qualification" }
 
 def node_protectedInnovationUpdate_preserves_readout : NodeMeta :=
-  { decl := ``protectedInnovationUpdate_preserves_readout, rung := 0, kind := .proven,
+  { decl := ``protectedInnovationUpdate_preserves_readout, rung := 0, kind := .proven, root := .scaffold,
     title := "A protected-innovation write exactly preserves every protected-cue readout",
     paper := "LMHYP-0009; LMHYP-0010; ProtectedInnovation formal qualification" }
 
 def node_protectedInnovation_ne_zero_of_not_mem_span : NodeMeta :=
-  { decl := ``protectedInnovation_ne_zero_of_not_mem_span, rung := 0, kind := .proven,
+  { decl := ``protectedInnovation_ne_zero_of_not_mem_span, rung := 0, kind := .proven, root := .scaffold,
     title := "A proposed cue outside the protected span has nonzero protected innovation",
     paper := "LMHYP-0009; LMHYP-0010; ProtectedInnovation formal qualification" }
 
 def node_protectedInnovation_protectedCue_eq_zero : NodeMeta :=
-  { decl := ``protectedInnovation_protectedCue_eq_zero, rung := 0, kind := .proven,
+  { decl := ``protectedInnovation_protectedCue_eq_zero, rung := 0, kind := .proven, root := .scaffold,
     title := "An already-protected cue has zero protected innovation",
     paper := "LMHYP-0009; LMHYP-0010; ProtectedInnovation formal qualification" }
 
 def node_protectedInnovationUpdate_protectedCue_eq : NodeMeta :=
-  { decl := ``protectedInnovationUpdate_protectedCue_eq, rung := 0, kind := .proven,
+  { decl := ``protectedInnovationUpdate_protectedCue_eq, rung := 0, kind := .proven, root := .scaffold,
     title := "An already-protected cue produces a no-op protected-innovation update",
     paper := "LMHYP-0009; LMHYP-0010; ProtectedInnovation formal qualification" }
 

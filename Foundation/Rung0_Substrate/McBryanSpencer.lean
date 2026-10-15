@@ -191,32 +191,32 @@ theorem mcbryan_spencer_two_point_bound
 
 /-- MS analyticity identity node — `Re cos(θ+iφ) = cos θ cosh φ` (the complex-translation core). -/
 def node_mcbryan_spencer_shift_re : NodeMeta :=
-  { decl := ``mcbryan_spencer_shift_re, rung := 0, kind := .proven,
+  { decl := ``mcbryan_spencer_shift_re, rung := 0, kind := .proven, root := .mathematics,
     title := "McBryan–Spencer analyticity identity: Re cos(θ+iφ) = cos θ·cosh φ — shifting a bond angle-difference by the imaginary amount i·(a_i−a_j) (the MS complex translation) has real part cos·cosh; the bond Boltzmann-weight modulus gains exactly the cosh factor (cos_add + cos_mul_I + sin_mul_I). Model scope = cosine XY (NOT Villain/height/Coulomb); K free, no 2/π",
     paper := "McBryan & Spencer, Commun. Math. Phys. 53, 299 (1977); foundation/docs/MCBRYAN_SPENCER_LEAN_2026-07-07.md §1.3 (identity A); mathlib Complex.cos_add/cos_mul_I/sin_mul_I" }
 
 /-- MS shifted-weight modulus node — ‖exp(K cos(θ+iφ))‖ = exp(K cos θ cosh φ). -/
 def node_mcbryan_spencer_shift_modulus : NodeMeta :=
-  { decl := ``mcbryan_spencer_shift_modulus, rung := 0, kind := .proven,
+  { decl := ``mcbryan_spencer_shift_modulus, rung := 0, kind := .proven, root := .mathematics,
     title := "McBryan–Spencer shifted-weight modulus: ‖exp(K·cos(θ+iφ))‖ = exp(K·cos θ·cosh φ) — the per-bond complex-shifted Boltzmann weight's modulus (Complex.norm_exp + the analyticity identity); K free, no 2/π",
     paper := "McBryan & Spencer 1977; foundation/docs/MCBRYAN_SPENCER_LEAN_2026-07-07.md §1.3; rides mcbryan_spencer_shift_re; mathlib Complex.norm_exp" }
 
 /-- MS cosh bond bound node — the θ-independent constant extraction (cos ≤ 1). -/
 def node_mcbryan_spencer_bond_bound : NodeMeta :=
-  { decl := ``mcbryan_spencer_bond_bound, rung := 0, kind := .proven,
+  { decl := ``mcbryan_spencer_bond_bound, rung := 0, kind := .proven, root := .mathematics,
     title := "McBryan–Spencer cosh bond bound (K≥0): K·cos θ·cosh φ ≤ K·cos θ + K·(cosh φ − 1), gap K·(1−cos θ)(cosh φ−1) ≥ 0 — where cos ≤ 1 pulls the θ-INDEPENDENT constant K·(cosh φ−1) out of the Gibbs integral; K free, no 2/π",
     paper := "McBryan & Spencer 1977; foundation/docs/MCBRYAN_SPENCER_LEAN_2026-07-07.md §1.4 (identity B); mathlib Real.cos_le_one/Real.one_le_cosh" }
 
 /-- MS pointwise core node — the assembled per-configuration inequality over a finite bond set. -/
 def node_mcbryan_spencer_pointwise : NodeMeta :=
-  { decl := ``mcbryan_spencer_pointwise, rung := 0, kind := .proven,
+  { decl := ``mcbryan_spencer_pointwise, rung := 0, kind := .proven, root := .mathematics,
     title := "McBryan–Spencer POINTWISE core: ‖exp(K·Σ_E cos(Δθ+iΔa))‖ ≤ exp(K·Σ_E cos Δθ)·exp(K·Σ_E(cosh Δa−1)) — the modulus of the complex-shifted finite-volume Boltzmann weight bounded by the ORIGINAL weight times the θ-INDEPENDENT MS constant (norm_exp + re_sum + shift_re + summed bond bound + exp monotone); the constant that factors out of the integral; rides mcbryan_spencer_shift_re; cosine XY, K free, no 2/π",
     paper := "McBryan & Spencer 1977; foundation/docs/MCBRYAN_SPENCER_LEAN_2026-07-07.md §1.4 (POINTWISE core); mathlib Complex.re_sum/Finset.sum_le_sum" }
 
 /-- MS finite-volume two-point bound node — the McBryan–Spencer correlation bound, conditional on the
 contour-shift (Cauchy) identity supplied as a named hypothesis. -/
 def node_mcbryan_spencer_two_point_bound : NodeMeta :=
-  { decl := ``mcbryan_spencer_two_point_bound, rung := 0, kind := .proven,
+  { decl := ``mcbryan_spencer_two_point_bound, rung := 0, kind := .proven, root := .mathematics,
     title := "McBryan–Spencer finite-volume TWO-POINT BOUND (conditional): ‖(∫ s·w)/Z‖ ≤ exp(−(a₀−a_x) + K·Σ_E(cosh(da b)−1)) for the cosine-XY Gibbs measure — the 'no true LRO / at-most-power-law' upper bound (item-4 Link C upper half). CONDITIONAL on the contour-shift identity ∫ s·w = e^{−bdry}·∫ F (analytic continuation of the periodic finite-dim Gibbs integral, STANDARD/Cauchy) supplied as a NAMED hypothesis, like edge_law_pinned's cert-fact; everything downstream (‖∫‖≤∫‖·‖, integral_mono, integral_mul_const, normalize by Z>0) proved in-kernel via mcbryan_spencer_pointwise. Model scope = cosine XY (NOT Villain/height/Coulomb); K free, no 2/π. The Green-profile + discrete-Green log-asymptotics giving the explicit exponent η=1/(2πK) stay CARRIED/paper-level (mathlib has no discrete lattice Green machinery). Rides mcbryan_spencer_pointwise",
     paper := "McBryan & Spencer, Commun. Math. Phys. 53, 299 (1977); foundation/docs/MCBRYAN_SPENCER_LEAN_2026-07-07.md §1.5,§2.1,§5; docs/MARGINALITY_TRANSITION_LOGIC_2026-07-07.md (item-4 Link C); mathlib MeasureTheory.norm_integral_le_integral_norm/integral_mono/integral_mul_const" }
 

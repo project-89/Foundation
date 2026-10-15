@@ -329,55 +329,55 @@ theorem differentiation_energy (a b ψ : ℝ) (ha : 0 < a) (hb : 0 < b)
 
 /-- Leg (a) collapse: the new node's local energy is a single shifted cosine `−R cos(x−x⋆)`. -/
 def node_localSpawnEnergy_polar : NodeMeta :=
-  { decl := ``localSpawnEnergy_polar, rung := 0, kind := .proven,
+  { decl := ``localSpawnEnergy_polar, rung := 0, kind := .proven, root := .rooted,
     title := "SPAWN energy collapse: the new node's local energy −∑ K_j cos(x−θ_j) = −R cos(x−x⋆) where (R,x⋆) is the polar form of ∑ K_j e^{iθ_j} (the engine's consensus). Sum of cosines ⇒ ONE cosine",
     paper := "lattice_engine/src/growth.rs:165–174 (θ_new = arg ∑ e^{iθ}); docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (a) headline: SPAWN-IS-DESCENT — the consensus is the GLOBAL argmin of the local energy. -/
 def node_localSpawnEnergy_ge : NodeMeta :=
-  { decl := ``localSpawnEnergy_ge, rung := 0, kind := .proven,
+  { decl := ``localSpawnEnergy_ge, rung := 0, kind := .proven, root := .rooted,
     title := "SPAWN-IS-DESCENT: the consensus phase x⋆ = arg ∑ K_j e^{iθ_j} is the GLOBAL argmin of the new node's local energy −∑ K cos(x−θ) — spawning does not raise energy at birth; growth ⊆ descent structure",
     paper := "lattice_engine/src/growth.rs (spawn at neighbour consensus); ties BindingRelaxation (new free site); docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (a) stationarity: the first-order condition ∑ K_j sin(x⋆−θ_j)=0 holds at the consensus. -/
 def node_localSpawnEnergy_foc : NodeMeta :=
-  { decl := ``localSpawnEnergy_foc, rung := 0, kind := .proven,
+  { decl := ``localSpawnEnergy_foc, rung := 0, kind := .proven, root := .mathematics,
     title := "SPAWN first-order condition: ∑_j K_j sin(x⋆−θ_j)=0 at the consensus (the torque-balance the engine's arg ∑ e^{iθ} satisfies) — x⋆ is a critical point of the local energy (∇E=0, the new free site of the binding atom)",
     paper := "growth.rs consensus phase; LaSalle critical-set sense; docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (a) local-min certificate: the curvature at the consensus is R = |∑ K e^{iθ}| ≥ 0. -/
 def node_localSpawnEnergy_soc : NodeMeta :=
-  { decl := ``localSpawnEnergy_soc, rung := 0, kind := .proven,
+  { decl := ``localSpawnEnergy_soc, rung := 0, kind := .proven, root := .mathematics,
     title := "SPAWN second-order term: ∑_j K_j cos(x⋆−θ_j)=R≥0 at the consensus (curvature = coherence amplitude R=|∑ K e^{iθ}|); a local MIN, strict on the aligned branch R>0",
     paper := "growth.rs; docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (a) existence: the consensus polar form always exists (x⋆ = Complex.arg ∑ K e^{iθ}). -/
 def node_exists_consensus_polar : NodeMeta :=
-  { decl := ``exists_consensus_polar, rung := 0, kind := .proven,
+  { decl := ``exists_consensus_polar, rung := 0, kind := .proven, root := .mathematics,
     title := "SPAWN consensus exists: (R,x⋆)=(|∑ K e^{iθ}|, arg ∑ K e^{iθ}) always exists with ∑ K cos θ = R cos x⋆, ∑ K sin θ = R sin x⋆ — ties x⋆ to Complex.arg, matching the engine's θ_new = arg ∑ e^{iθ}",
     paper := "growth.rs:165–174; docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (b) headline: PRUNE IS AN EXACT RESTRICTION — a decoupled node contributes nothing. -/
 def node_kuramoto_prune_energy : NodeMeta :=
-  { decl := ``kuramoto_prune_energy, rung := 0, kind := .proven,
+  { decl := ``kuramoto_prune_energy, rung := 0, kind := .proven, root := .rooted,
     title := "PRUNE exact restriction: a fully decoupled last node (all incident K=0) ⇒ kuramotoEnergy K φ = kuramotoEnergy (restrictLast K)(φ∘castSucc) EXACTLY — removal does not change the energy landscape (preserves every critical point / min / level set)",
     paper := "lattice_engine/src/growth.rs:81–100 (death by K_slow starvation); ties NestedDepth splits_of_cut; docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (b) free direction: the decoupled node is its own component (energy invariant under it). -/
 def node_kuramoto_prune_free : NodeMeta :=
-  { decl := ``kuramoto_prune_free, rung := 0, kind := .proven,
+  { decl := ``kuramoto_prune_free, rung := 0, kind := .proven, root := .rooted,
     title := "PRUNE free direction: the coherence energy is INVARIANT under the decoupled node's phase (configs agreeing off the last node have equal energy) — a decoupled node is its own component, the substrate places no constraint on it",
     paper := "growth.rs death; NestedDepth (decoupled = own component); docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (c) crown: DIFFERENTIATION — a discriminating spawn strictly separates a collided pair. -/
 def node_differentiation_separates : NodeMeta :=
-  { decl := ``differentiation_separates, rung := 0, kind := .proven,
+  { decl := ``differentiation_separates, rung := 0, kind := .proven, root := .mathematics,
     title := "DIFFERENTIATION strict separation (2-site minimal): a discriminator clamped at ψ∈(0,π) coupled to node 1 only ⇒ node 1's new equilibrium x₁⋆=arg(a+b e^{iψ}) satisfies 0<x₁⋆ (node 2 stays 0) — the collided pair acquires DISTINCT fixed points; phase gap 0→x₁⋆>0",
     paper := "lattice_engine/src/bridge.rs:2720 compute_directed_spawn (differentiate collided memories); builds on leg (a); docs/GROWTH_LEAN_2026-07-08.md" }
 
 /-- Leg (c): DIFFERENTIATION destabilises the collision (energy strictly lowered away from it). -/
 def node_differentiation_energy : NodeMeta :=
-  { decl := ``differentiation_energy, rung := 0, kind := .proven,
+  { decl := ``differentiation_energy, rung := 0, kind := .proven, root := .rooted,
     title := "DIFFERENTIATION collision destabilised: node 1's energy at its new equilibrium x₁⋆ is STRICTLY below its energy at the collision phase 0 — the discriminating coupling lowers the energy away from the collision (the collided config is no longer node 1's minimum)",
     paper := "bridge.rs:2720 directed collision-spawn; consensus value of leg (a); docs/GROWTH_LEAN_2026-07-08.md" }
 

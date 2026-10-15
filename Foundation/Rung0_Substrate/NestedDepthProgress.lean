@@ -121,25 +121,25 @@ theorem npdProgress_twoNodes : npdProgress twoNodes 2 = 0 :=
 
 /-- The canon/progress decomposition. -/
 def node_npd_eq_npdProgress_add_shatterEnd : NodeMeta :=
-  { decl := ``npd_eq_npdProgress_add_shatterEnd, rung := 0, kind := .proven,
+  { decl := ``npd_eq_npdProgress_add_shatterEnd, rung := 0, kind := .proven, root := .mathematics,
     title := "NPD defect decomposed: canon structural depth npd = progress-only depth npdProgress (count a level only if it genuinely coarsens, 2 ≤ comp n < n) + a 0/1 terminal count of a level that splits without coarsening; so canon over-counts by at most one level (npdProgress_le_npd, npd_le_npdProgress_add_one)",
     paper := "experiments/lm_core/meter_v2/PREREG.md (Meter v2); mirrors compute_NPD_canon's level count before its no-reduction break (canon_metrics.py:452-453 vs :484-486)" }
 
 /-- Canon counts a fully shattered level as depth 1. -/
 def node_npd_eq_one_of_shatter : NodeMeta :=
-  { decl := ``npd_eq_one_of_shatter, rung := 0, kind := .proven,
+  { decl := ``npd_eq_one_of_shatter, rung := 0, kind := .proven, root := .mathematics,
     title := "NPD defect, kernel-certified: a level that splits into ≥2 components without coarsening (every component a single node) reads canon depth 1 — including the fully shattered, cluster-free state",
     paper := "experiments/lm_core/meter_v2/PREREG.md; theory/joint_ascent/npd_dynamics.log instrument check" }
 
 /-- The repair reads a fully shattered level as depth 0. -/
 def node_npdProgress_eq_zero_of_shatter : NodeMeta :=
-  { decl := ``npdProgress_eq_zero_of_shatter, rung := 0, kind := .proven,
+  { decl := ``npdProgress_eq_zero_of_shatter, rung := 0, kind := .proven, root := .mathematics,
     title := "NPD progress repair: a non-coarsening level (comp n = n) has progress depth 0 — no coherent cluster, no depth",
     paper := "experiments/lm_core/meter_v2/PREREG.md; the NPD_ms guard 2 ≤ c < n (meter_v2.py)" }
 
 /-- Representation dependence of canon depth (two cliques vs two nodes). -/
 def node_npd_twoCliques : NodeMeta :=
-  { decl := ``npd_twoCliques, rung := 0, kind := .proven,
+  { decl := ``npd_twoCliques, rung := 0, kind := .proven, root := .mathematics,
     title := "NPD representation defect witness: two coherent cliques whose super-nodes do not merge (component counts 12 → 2 → 2) read canon depth 2, while the same two units as single nodes read 1 (npd_twoNodes); progress depth reads 1 and 0 (npdProgress_twoCliques, npdProgress_twoNodes)",
     paper := "experiments/lm_core/theory/joint_ascent/npd_dynamics.log (static instrument check: size-1 modules NPD 1, size-2/6 modules NPD 2 at an 85° lag)" }
 

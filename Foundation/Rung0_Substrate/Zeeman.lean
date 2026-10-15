@@ -206,43 +206,43 @@ theorem zeemanEarPhaseEP {JointCfg : Type*} [Fintype JointCfg] [Nonempty JointCf
 
 /-- (i): the phase-clamp energy is bounded below (the strongest target). -/
 def node_zeemanEnergy_bddBelow : NodeMeta :=
-  { decl := ``zeemanEnergy_bddBelow, rung := 0, kind := .proven,
+  { decl := ``zeemanEnergy_bddBelow, rung := 0, kind := .proven, root := .rooted,
     title := "PHASE-CLAMP/ZEEMAN energy bounded below E_in = −∑ hᵢ cos(θᵢ−φᵢ) ≥ −∑|hᵢ| (Real.abs_cos_le_one, the exact step the ω-tilt's LINEAR term ωᵢθᵢ cannot take — no abs_id_le_one). Periodicity ⇒ bounded ⇒ Gibbs ⇒ EP applies; the EP-clean input channel that dissolves THE FORK",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(i); mirrors Kuramoto.lean:51 kuramoto_bddBelow single-index; contrast THE_EAR §2.2 (ω-tilt fails bddBelow)" }
 
 /-- (i): the DRIVEN total (substrate + phase-clamp) stays bounded below. -/
 def node_drivenEnergy_bddBelow : NodeMeta :=
-  { decl := ``drivenEnergy_bddBelow, rung := 0, kind := .proven,
+  { decl := ``drivenEnergy_bddBelow, rung := 0, kind := .proven, root := .rooted,
     title := "DRIVEN total bounded below: kuramotoEnergy K + zeemanEnergy h φ ≥ −∑|Kᵢⱼ| −∑|hᵢ| — the phase-clamped substrate KEEPS binding-convergence + Gibbs equilibrium (what the ω-tilt destroys). The EP premise transfers to the driven system",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(i)/(ii); composes kuramoto_bddBelow + zeemanEnergy_bddBelow" }
 
 /-- (iii): the Zeeman force field is DIAGONAL — the H_FS crux. -/
 def node_zeeman_hasGradientAt : NodeMeta :=
-  { decl := ``zeeman_hasGradientAt, rung := 0, kind := .proven,
+  { decl := ``zeeman_hasGradientAt, rung := 0, kind := .proven, root := .rooted,
     title := "PHASE-CLAMP force field (∇E_in)ₖ = hₖ sin(θₖ−φₖ) — DIAGONAL per-site (HasFDerivAt chain + Riesz toDual(eᵢ)=projᵢ, mirror of kuramoto_hasGradientAt). H_FS = ∂(force)/∂(param) is DIAGONAL in the site basis, generically full-rank, NOT the ω-tilt's identity — the crux of soft-mode driving (iii)",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(iii); mirrors Kuramoto.lean:79 kuramoto_hasGradientAt (single single_i, no eᵢ−eⱼ)" }
 
 /-- (ii) magnitude: the field-strength hu discharge (affine). -/
 def node_zeeman_ear_mag_hasDerivAt : NodeMeta :=
-  { decl := ``zeeman_ear_mag_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``zeeman_ear_mag_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "EAR MAGNITUDE hu discharge (CHEAP): field strength h enters the joint energy AFFINELY (u = u₀ + (h−h₀)·w) ⇒ ∂_h u = w, one-line affine derivative; w-agnostic. Mirror of Mouth.lean:81 for the INPUT side",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(ii); mirrors Mouth.lean:81 mouth_bond_hasDerivAt" }
 
 /-- (ii) magnitude: the field strength is EP-trainable (hu auto-discharged). -/
 def node_zeemanEarMagEP : NodeMeta :=
-  { decl := ``zeemanEarMagEP, rung := 0, kind := .proven,
+  { decl := ``zeemanEarMagEP, rung := 0, kind := .proven, root := .mathematics,
     title := "EAR MAGNITUDE EP-trainable (FREE): for an affine-in-h Zeeman bond, ∂_h⟨L⟩_free = −∂_λ|₀⟨w⟩_nudged — the ear's field strength trained by the SAME two-phase contrast as a Mouth/substrate bond. Composes finiteTempEP + zeeman_ear_mag_hasDerivAt",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(ii); mirrors Mouth.lean:92 mouthCouplingEP_affine" }
 
 /-- (ii) phase: the reference-phase hu discharge (through the cosine). -/
 def node_zeeman_ear_phase_hasDerivAt : NodeMeta :=
-  { decl := ``zeeman_ear_phase_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``zeeman_ear_phase_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "EAR PHASE hu discharge: reference phase φ enters through the cosine (u = u₀ + Jc·cos(yc−φ)) ⇒ ∂_φ u = Jc·sin(yc−φ), the QUADRATURE torque — non-affine but one-line differentiable. The δ-precedent: a phase inside a cosine is NOT outside EP",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(ii); docs/DELTA_QUESTION_2026-07-08.md §3 (mouth_phase_hasDerivAt)" }
 
 /-- (ii) phase: the reference phase is EP-trainable (hu auto-discharged). -/
 def node_zeemanEarPhaseEP : NodeMeta :=
-  { decl := ``zeemanEarPhaseEP, rung := 0, kind := .proven,
+  { decl := ``zeemanEarPhaseEP, rung := 0, kind := .proven, root := .mathematics,
     title := "EAR PHASE EP-trainable: finiteTempEP at trained parameter φ (the clamped token code), ∂_φ⟨L⟩_free = −∂_λ|₀⟨Jc·sin(yc−φ)⟩_nudged — the meaning-carrying phase channel trained by the SAME rule as the magnitude. BOTH hᵢ AND φᵢ EP-clean ⇒ the phase-clamp input is ONE learning law (closes (ii))",
     paper := "docs/THE_CHANNEL_2026-07-08.md §(ii); docs/DELTA_QUESTION_2026-07-08.md §3 (mouthPhaseEP); composes finiteTempEP + zeeman_ear_phase_hasDerivAt" }
 

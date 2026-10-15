@@ -279,6 +279,7 @@ def node_physicalCapital_mono_of_rankBridge : NodeMeta :=
   { decl := ``physicalCapital_mono_of_rankBridge
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "PROTECTED-RANK CAPITAL BRIDGE: a supplied equality between physical richness and protected finrank, together with alignment and subspace monotonicity, yields nondecreasing two-sector capital; no substrate realizes the bridge here"
     paper := "ProtectedSubspaceGrowth.lean; UniversalCoherenceProduction.lean" }
 

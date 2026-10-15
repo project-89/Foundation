@@ -706,6 +706,7 @@ def node_dyadicKuramotoLocalCharacteristics : NodeMeta :=
   { decl := ``exists_uniform_dyadicPhasorRateDrift_bound
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "DYADIC KURAMOTO LOCAL CHARACTERISTICS: coupling L1 controls energy and supported rates; exact two-neighbor enumeration yields a canonical diffusion-scaled clock, a uniform actual-chain phasor bracket density, and a uniform statewise phasor drift bound derived through actual cosine/sine Fourier generator images"
     paper := "Finite Kuramoto energy, exact cyclic support, thermal edge rates, seam-safe phasor geometry, and finite-Fourier generator convergence; no process, predictability, tightness, or convergence inferred" }
 

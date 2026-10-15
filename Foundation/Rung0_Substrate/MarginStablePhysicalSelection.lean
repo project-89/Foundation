@@ -96,6 +96,7 @@ def node_physicalCandidatePair_eq_ideal_of_scoreError : NodeMeta :=
   { decl := ``physicalCandidatePair_eq_ideal_of_scoreError
     rung := 0
     kind := .proven
+    root := .controller
     title := "MARGIN-STABLE PHYSICAL PAIR SELECTION: supplied native/path winner margins and uniform score-error receipts preserve both ideal top-one candidates; no threshold fitting or device score calibration is inferred"
     paper := "MarginStablePhysicalSelection.lean; R28 TopOneMarginStability and SelectionFlowCommutation" }
 

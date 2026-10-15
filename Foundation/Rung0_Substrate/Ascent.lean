@@ -52,12 +52,12 @@ theorem gradientFlow_descent {F : Type*} [NormedAddCommGroup F] [InnerProductSpa
 
 /-- Node records — the genuine ascent-law core (gradient-flow descent), Rung 0. -/
 def node_gradientFlow_rate : NodeMeta :=
-  { decl := ``gradientFlow_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``gradientFlow_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "Gradient-flow rate: φ̇=−∇H ⇒ d/dt H(φ)=−‖∇H‖² (genuine ascent-law core; LT-02 Prop 3.1)",
     paper := "papers/.../canon/v4_2026-02-14/02_coherence_energy_matter_pure_math.md (LT-02); STATE.md (canon Thm 7.1 circular)" }
 
 def node_gradientFlow_descent : NodeMeta :=
-  { decl := ``gradientFlow_descent, rung := 0, kind := .proven,
+  { decl := ``gradientFlow_descent, rung := 0, kind := .proven, root := .mathematics,
     title := "Coherence-ascent core: φ̇=−∇H ⇒ d/dt H(φ)≤0 (Lyapunov descent; the law canon Thm 7.1 only ASSUMED)",
     paper := "papers/.../canon/v4_2026-02-14/01_coherence_capital_product_theorem.md (Thm 7.1, demoted); 02_...pure_math.md (LT-02)" }
 

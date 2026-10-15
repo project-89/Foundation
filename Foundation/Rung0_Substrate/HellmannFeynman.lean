@@ -93,13 +93,13 @@ theorem gibbsFree_linear_hasDerivAt (β : ℝ) (hβ : β ≠ 0) (v : ι → ℝ)
 
 /-- The Hellmann–Feynman kernel node. -/
 def node_gibbsFree_hasDerivAt : NodeMeta :=
-  { decl := ``gibbsFree_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``gibbsFree_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "Hellmann–Feynman dF/dK = −⟨∂_K u⟩ (finite ensemble) — slow-K learning descends the averaged free energy; T1 kernel (full unified F[θ,a,K] deliberately deferred)",
     paper := "foundation/docs/LEARNING_THERMODYNAMICS_2026-07-02.md §3-T1; extends GibbsEntropy.lean (LT-18 finite-ensemble Gibbs core)" }
 
 /-- The linear-parametrization corollary, connecting the kernel to `gibbsMean`. -/
 def node_gibbsFree_linear : NodeMeta :=
-  { decl := ``gibbsFree_linear_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``gibbsFree_linear_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "Hellmann–Feynman, linear parametrization u = K·v: dF/dK = −gibbsMean v (βK) — the T1 kernel lands on GibbsEntropy's canonical Gibbs mean at effective inverse temperature βK",
     paper := "foundation/docs/LEARNING_THERMODYNAMICS_2026-07-02.md §3-T1; ties to corpus 18_entropy_bridge_theorem.md §3.3 (gibbsMean)" }
 

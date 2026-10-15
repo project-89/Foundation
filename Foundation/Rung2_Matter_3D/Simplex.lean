@@ -165,22 +165,22 @@ theorem equiangular_le_four_dim3 {n : ℕ} (hn : 0 < n)
 
 /-- Node records. -/
 def node_simplex_upper_bound : NodeMeta :=
-  { decl := ``equiangular_card_le_dim, rung := 2, kind := .proven,
+  { decl := ``equiangular_card_le_dim, rung := 2, kind := .proven, root := .mathematics,
     title := "Simplex UPPER bound: n common-inner-product (c<s) vectors in ℝ^d ⇒ n ≤ d+1 (affine-independence of differences; the ceiling companion to the z≥d+1 floor — no 5 equiangular bonds in ℝ³)",
     paper := "docs/Z4_SELECTION_DERIVATION_2026-07-07.md §4 (this session); classical regular-simplex / Gram-rank bound" }
 
 def node_simplex_upper_bound_d3 : NodeMeta :=
-  { decl := ``equiangular_le_four_dim3, rung := 2, kind := .proven,
+  { decl := ``equiangular_le_four_dim3, rung := 2, kind := .proven, root := .mathematics,
     title := "d=3 upper bound: at most 4 equiangular bonds in ℝ³ ⇒ z=5 equiangular coordination impossible; with diamond_z_ge_four (z≥4): equiangular ∧ spanning ⇒ z=4",
     paper := "docs/Z4_SELECTION_DERIVATION_2026-07-07.md §3.1,§4 (this session)" }
 
 def node_simplex_equiangular : NodeMeta :=
-  { decl := ``equiangular_zero_sum_inner, rung := 2, kind := .proven,
+  { decl := ``equiangular_zero_sum_inner, rung := 2, kind := .proven, root := .mathematics,
     title := "Simplex equiangularity: equal-norm, equiangular, zero-sum d+1 vectors ⇒ s + d·c = 0 (the maximally-symmetric z=d+1 simplex; LT-85 §2.1)",
     paper := "papers/current/lattice_theory/d_dim_geometry_selection_theorem.md §2.1/§3 (LT-85)" }
 
 def node_diamond_equiangular : NodeMeta :=
-  { decl := ``diamond_equiangular, rung := 2, kind := .proven,
+  { decl := ``diamond_equiangular, rung := 2, kind := .proven, root := .mathematics,
     title := "Diamond (d=3) instantiates simplex equiangularity: the tetrahedron's δᵢ·δⱼ=−1, |δ|²=3 give s+3c=0 (ties Diamond.lean to the general theorem)",
     paper := "papers/current/lattice_theory/d_dim_geometry_selection_theorem.md §2.1 (LT-85); 3d_geometry_selection_theorem.md §2 (LT-82)" }
 

@@ -469,37 +469,37 @@ theorem joint_coherence_convergence (g : BondGraph n m) (η r : ℝ) (hη : 0 �
 
 /-- Node records. -/
 def node_freeCapital_le : NodeMeta :=
-  { decl := ``freeCapital_le, rung := 0, kind := .proven,
+  { decl := ``freeCapital_le, rung := 0, kind := .proven, root := .rooted,
     title := "Free coherence capital Σk cosΔφ − ΣU(k) is bounded above over positive couplings: ≤ m·(r/4 + 1/r + 1 + 2/(rR₀(1))) (R₀<1; Turán ⇒ R₀(K)/K antitone)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (long-time consequences of the joint form)" }
 
 def node_joint_capital_tendsto : NodeMeta :=
-  { decl := ``joint_capital_tendsto, rung := 0, kind := .proven,
+  { decl := ``joint_capital_tendsto, rung := 0, kind := .proven, root := .rooted,
     title := "Joint coherence convergence: along a global joint A_φ + bulk A_K trajectory with positive couplings, the free capital converges to a finite limit",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (convergence; positivity hypothesis discharged by JointCoherenceAscentExtensions)" }
 
 def node_joint_dissipation_integral_le : NodeMeta :=
-  { decl := ``joint_dissipation_integral_le, rung := 0, kind := .proven,
+  { decl := ``joint_dissipation_integral_le, rung := 0, kind := .proven, root := .rooted,
     title := "Finite total dissipation: ∫₀^T (‖∂H/∂φ‖² + Σ ηR₀(U′−cosΔφ)²) ≤ m·capBound r − 𝒞(0) for all T",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L" }
 
 def node_joint_dissipation_frequently_small : NodeMeta :=
-  { decl := ``joint_dissipation_frequently_small, rung := 0, kind := .proven,
+  { decl := ``joint_dissipation_frequently_small, rung := 0, kind := .proven, root := .rooted,
     title := "liminf of the joint dissipation is 0: the trajectory returns arbitrarily close to the joint equilibrium condition infinitely often (unconditional)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L" }
 
 def node_joint_coherence_convergence : NodeMeta :=
-  { decl := ``joint_coherence_convergence, rung := 0, kind := .proven,
+  { decl := ``joint_coherence_convergence, rung := 0, kind := .proven, root := .rooted,
     title := "JOINT COHERENCE CONVERGENCE: from positive initial couplings, the joint A_φ + bulk A_K flow keeps couplings positive, the free capital converges to a finite limit, total dissipation is finite, and liminf of the dissipation is 0",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (long-time form; global existence assumed, single-equilibrium convergence not claimed)" }
 
 def node_barbalat : NodeMeta :=
-  { decl := ``barbalat, rung := 0, kind := .proven,
+  { decl := ``barbalat, rung := 0, kind := .proven, root := .mathematics,
     title := "Barbalat's lemma on [0,∞): nonnegative, uniformly continuous, bounded integrals ⇒ f → 0",
     paper := "Standard (Barbalat 1959); not in mathlib" }
 
 def node_joint_dissipation_tendsto_zero : NodeMeta :=
-  { decl := ``joint_dissipation_tendsto_zero, rung := 0, kind := .proven,
+  { decl := ``joint_dissipation_tendsto_zero, rung := 0, kind := .proven, root := .rooted,
     title := "Joint dissipation → 0 given uniform continuity along the trajectory: ‖∂H/∂φ‖² → 0 and each ηR₀(k)(U′−cosΔφ)² → 0 (approach to the equilibrium set, not to a point)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (uniform continuity carried as hypothesis)" }
 

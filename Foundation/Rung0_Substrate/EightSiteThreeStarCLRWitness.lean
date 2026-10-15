@@ -1907,7 +1907,7 @@ theorem eightSiteThreeStarGuarantees : EightSiteThreeStarGuarantees where
     thirdCoupling_nonnegative⟩
 
 def node_eightSiteThreeStarGuarantees : NodeMeta :=
-  { decl := ``eightSiteThreeStarGuarantees, rung := 0, kind := .proven,
+  { decl := ``eightSiteThreeStarGuarantees, rung := 0, kind := .proven, root := .unrooted,
     title := "EIGHT-SITE THREE-STAR CLR WITNESS: a unique-hot target residual selects three lawful dyadic phase actions on a connected seven-edge plastic tree; one common prospective gain decodes all three actual CLR fields, aggregate loss strictly descends at every stage, all tasks remain contracted, and connector/private-write ablations separately destroy routing and retention",
     paper := "OSCILLATORY_SYSTEM_REALIZATION Phase 40; non-inert n=8 continuation of the Phase 39 overlap witness" }
 

@@ -61,6 +61,7 @@ def node_actualTimed_exactRestrictionProjectivity : NodeMeta :=
   { decl := ``actualTimed_restrictHorizon_restrictHorizon
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "ACTUAL TIMED OSCILLATOR RESTRICTION: the shared dyadic oscillator carrier inherits exact pathwise finite-horizon restriction projectivity"
     paper := "Carrier specialization only; no cross-horizon equality of actualTimedMeasure, independent increments, restart, or process-law claim" }
 

@@ -28,7 +28,7 @@ theorem cue_conditioned_successor_readout {ι V : Type*} [Fintype ι]
   exact cue_conditioned_linear_addressing cue (fun i => label (next i)) hcue address
 
 def node_cue_conditioned_successor_readout : NodeMeta :=
-  { decl := ``cue_conditioned_successor_readout, rung := 0, kind := .proven,
+  { decl := ``cue_conditioned_successor_readout, rung := 0, kind := .proven, root := .scaffold,
     title := "CUE-ADDRESSED SUCCESSOR TABLE: exact orthonormal cue readout returns the scalar label of the declared directed successor; SCOPE: supplied finite map and exact cues only — no learning, dynamics, planning, or agency",
     paper := "LMHYP-0004 formal boundary; successor-bank consequence of AddressedBank.lean" }
 

@@ -1444,6 +1444,7 @@ def node_sizeParametricStarChain_absorption_capstone : NodeMeta :=
   { decl := ``sizeParametricStarChain_absorption_capstone
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "ARBITRARY FIXED RECORD BUDGET ABSORBS ALMOST SURELY: genuine four-point phase routes give a conservative geometric block minorant, finite expected sampled-clock completion, and terminal CLR recovery"
     paper := "OSCILLATORY_SYSTEM_REALIZATION post-Phase43 absorption" }
 

@@ -1267,7 +1267,7 @@ theorem nonorthogonalTwoStepGuarantees : NonorthogonalTwoStepGuarantees where
   postSupportConnected := second_positiveSupportGraph_connected
 
 def node_nonorthogonalTwoStepGuarantees : NodeMeta :=
-  { decl := ``nonorthogonalTwoStepGuarantees, rung := 0, kind := .proven,
+  { decl := ``nonorthogonalTwoStepGuarantees, rung := 0, kind := .proven, root := .unrooted,
     title := "NONORTHOGONAL TWO-STEP CLR WITNESS: two actual reciprocal masks overlap on one coupling coordinate; the first lawful CLR write creates the cross-term required to switch the same selector, a same-source norm-matched orthogonal CLR control provably does not switch, and the second lawful write contracts its task while imposing a bounded collateral cost and decreasing aggregate loss",
     paper := "OSCILLATORY_SYSTEM_REALIZATION_2026-08-28 Phase 39; RSCH-3682144572b6bcbaf7f6 nonorthogonal continuation" }
 

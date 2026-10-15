@@ -86,12 +86,12 @@ theorem NurseryCheckpoint.beginConsequence_owner_unique
   simpa [NurseryCheckpoint.beginConsequence] using Option.some.inj howner
 
 def node_nurseryCheckpoint_learnFromAnswer_separation : NodeMeta :=
-  { decl := ``NurseryCheckpoint.learnFromAnswer_metadata, rung := 0, kind := .proven,
+  { decl := ``NurseryCheckpoint.learnFromAnswer_metadata, rung := 0, kind := .proven, root := .controller,
     title := "NURSERY TYPED ANSWER-SEPARATION MODEL: answer-dependent learning can change only learned state and leaves causal metadata definitionally unchanged; SCOPE: pure reference transaction, not yet a concrete serializer/runtime refinement",
     paper := "LMHYP-0013 architecture boundary; Nursery checkpoint reference model" }
 
 def node_nurseryCheckpoint_beginConsequence_owner_unique : NodeMeta :=
-  { decl := ``NurseryCheckpoint.beginConsequence_owner_unique, rung := 0, kind := .proven,
+  { decl := ``NurseryCheckpoint.beginConsequence_owner_unique, rung := 0, kind := .proven, root := .controller,
     title := "NURSERY SINGLE-OWNER REFERENCE MODEL: a transaction begun from an unowned checkpoint installs one uniquely recoverable consequence owner; SCOPE: pure typed snapshot, not concurrency/runtime equivalence",
     paper := "LMHYP-0013 architecture boundary; Nursery checkpoint reference model" }
 

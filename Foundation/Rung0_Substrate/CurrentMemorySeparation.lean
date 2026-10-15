@@ -276,32 +276,32 @@ end SwapMustFail
 /-! ### Registry nodes -/
 
 def node_reciprocalMemoryMatrix_symmetric : NodeMeta :=
-  { decl := ``reciprocalMemoryMatrix_symmetric, rung := 0, kind := .proven,
+  { decl := ``reciprocalMemoryMatrix_symmetric, rung := 0, kind := .proven, root := .unrooted,
     title := "TYPED RECIPROCAL MEMORY: every value of the symmetric subspace wrapper has an exactly symmetric matrix view; typing invariant only, not learned memory",
     paper := "LMFORMAL-0017" }
 
 def node_directedCurrentMatrix_antisymmetric : NodeMeta :=
-  { decl := ``directedCurrentMatrix_antisymmetric, rung := 0, kind := .proven,
+  { decl := ``directedCurrentMatrix_antisymmetric, rung := 0, kind := .proven, root := .unrooted,
     title := "TYPED DIRECTED CURRENT: every value of the antisymmetric subspace wrapper has an exactly antisymmetric matrix view; typing invariant only",
     paper := "LMFORMAL-0017" }
 
 def node_antisymPart_directedCurrentMatrix : NodeMeta :=
-  { decl := ``antisymPart_directedCurrentMatrix, rung := 0, kind := .proven,
+  { decl := ``antisymPart_directedCurrentMatrix, rung := 0, kind := .proven, root := .unrooted,
     title := "STORED-CURRENT PROJECTION: the matrix view of a typed directed current already equals its antisymmetric projection exactly",
     paper := "LMFORMAL-0017" }
 
 def node_phaseOnlyCurrentTrajectory_ofMatrices_hasDerivAt : NodeMeta :=
-  { decl := ``phaseOnlyCurrentTrajectory_ofMatrices_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``phaseOnlyCurrentTrajectory_ofMatrices_hasDerivAt, rung := 0, kind := .proven, root := .unrooted,
     title := "CURRENT–MEMORY PRODUCT POSITIVE CONTROL: a supplied phase path following antisymPart Kcurrent lifts with zero typed coupling velocities; explicit constructed path only",
     paper := "LMFORMAL-0017" }
 
 def node_phaseOnlyCurrentTrajectory_suppliedMemoryReadout : NodeMeta :=
-  { decl := ``phaseOnlyCurrentTrajectory_suppliedMemoryReadout, rung := 0, kind := .proven,
+  { decl := ``phaseOnlyCurrentTrajectory_suppliedMemoryReadout, rung := 0, kind := .proven, root := .unrooted,
     title := "SUPPLIED-MEMORY READOUT CONTROL: every pure readout agrees along the exact constructed lift because its complete typed memory coordinate is reused definitionally; no arbitrary-solution or empirical retention claim",
     paper := "LMFORMAL-0017" }
 
 def node_overlappingRankOneMemoryWrite_changes_readout : NodeMeta :=
-  { decl := ``overlappingRankOneMemoryWrite_changes_readout, rung := 0, kind := .proven,
+  { decl := ``overlappingRankOneMemoryWrite_changes_readout, rung := 0, kind := .proven, root := .unrooted,
     title := "OVERLAP-ONLY WRITE DETECTOR: a typed reciprocal rank-one write changes one selected prior-code readout under explicit nonzero overlap and reciprocal-code encoding; no all-write or orthogonal-write claim",
     paper := "LMFORMAL-0017" }
 

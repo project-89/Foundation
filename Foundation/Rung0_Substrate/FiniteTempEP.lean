@@ -214,19 +214,19 @@ theorem finiteTempEP (β : ℝ) (u : ℝ → ι → ℝ) (u' L : ι → ℝ) (K�
 
 /-- The EP engine: nudge-response of a thermal average = −β·Cov. -/
 def node_gibbsTilt_hasDerivAt : NodeMeta :=
-  { decl := ``gibbsTilt_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``gibbsTilt_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "EP engine (finite ensemble): nudge-response of a thermal average — (d/dλ)|₀ ⟨A⟩_{u−λL} = −β·Cov_free(A,L); loss-penalizing tilt, quotient rule in λ",
     paper := "foundation/docs/EP_GAP_LEDGER_2026-07-03.md GAP 2; EP_KURAMOTO_2026-07-02.md §2.5; sibling of gibbsFree_hasDerivAt (Hellmann–Feynman λ-face)" }
 
 /-- The K-face: LT-21 score identity with task cost, kernel-certified. -/
 def node_gibbsLossGrad : NodeMeta :=
-  { decl := ``gibbsLossGrad_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``gibbsLossGrad_hasDerivAt, rung := 0, kind := .proven, root := .mathematics,
     title := "K-gradient of expected loss = β·Cov_free(L, ∂_K u) — LT-21 score identity with TASK COST in place of I_H, kernel-certified (the covariance face of finite-T EP)",
     paper := "foundation/docs/EP_KURAMOTO_2026-07-02.md §2.5 (sharpest form); EP_GAP_LEDGER_2026-07-03.md GAP 2" }
 
 /-- The capstone: finite-temperature equilibrium propagation, exact at finite ensemble. -/
 def node_finiteTempEP : NodeMeta :=
-  { decl := ``finiteTempEP, rung := 0, kind := .proven,
+  { decl := ``finiteTempEP, rung := 0, kind := .proven, root := .mathematics,
     title := "FINITE-TEMPERATURE EP: ∂_K⟨L⟩_free = −∂_λ|₀⟨∂_K u⟩_nudged — gradient descent via entropy and free energy, exact at finite ensemble; two-phase contrast of local thermal averages IS the loss gradient",
     paper := "foundation/docs/EP_GAP_LEDGER_2026-07-03.md GAP 2 (closed by this node); EP_KURAMOTO_2026-07-02.md (zero-T envelope form = β→∞ limit, carried)" }
 

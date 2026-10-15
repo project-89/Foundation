@@ -342,17 +342,17 @@ theorem kuramoto_converges_to_PLMs (x : EuclideanSpace ℝ (Fin n)) :
 /-! ### Node records -/
 
 def node_kuramoto_exists_global_hasDerivAt : NodeMeta :=
-  { decl := ``kuramoto_exists_global_hasDerivAt, rung := 0, kind := .proven,
+  { decl := ``kuramoto_exists_global_hasDerivAt, rung := 0, kind := .proven, root := .rooted,
     title := "Global existence for the Kuramoto field: through every initial point a trajectory with HasDerivAt γ (−∇H(γ t)) t for ALL t (manifold integral curve → native HasDerivAt)",
     paper := "mathlib exists_isMIntegralCurve_of_isMIntegralCurveOn + IsPicardLindelof; Ascent-law arc Stage 6 (global existence)" }
 
 def node_kuramotoFlow_velocity : NodeMeta :=
-  { decl := ``kuramotoFlow_velocity, rung := 0, kind := .proven,
+  { decl := ``kuramotoFlow_velocity, rung := 0, kind := .proven, root := .rooted,
     title := "The constructed global Flow IS the Kuramoto gradient flow: velocity at t=0 is −∇H z (discharges kuramoto_lasalle's hflow)",
     paper := "kuramotoSol_hasDerivAt; Ascent-law arc Stage 6 (Flow construction)" }
 
 def node_kuramoto_converges_to_PLMs : NodeMeta :=
-  { decl := ``kuramoto_converges_to_PLMs, rung := 0, kind := .proven,
+  { decl := ``kuramoto_converges_to_PLMs, rung := 0, kind := .proven, root := .rooted,
     title := "Ascent law UNCONDITIONAL for the real Kuramoto system: coherence gradient flow ⇒ ω-limit ⊆ {∇H=0} (global Flow constructed; discharges kuramoto_lasalle's hflow)",
     paper := "kuramotoFlow + kuramotoFlow_velocity fed to kuramoto_lasalle; LT-02 Thm 6.1 (genuine, non-circular); Ascent-law arc Stage 6 capstone" }
 

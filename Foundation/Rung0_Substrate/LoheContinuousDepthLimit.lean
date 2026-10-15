@@ -304,27 +304,27 @@ end StateFamily
 /-! ## Node metadata -/
 
 def node_normalizedResidualUpdate_geometricDefect_le : NodeMeta :=
-  { decl := ``normalizedResidualUpdate_geometricDefect_le, rung := 0, kind := .proven,
+  { decl := ``normalizedResidualUpdate_geometricDefect_le, rung := 0, kind := .proven, root := .unrooted,
     title := "Normalized residual retraction has a quadratic geometric defect; no ODE LTE claim",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0024 prerequisite" }
 
 def node_normalizedResidualUpdate_dist_le_of_lipschitz : NodeMeta :=
-  { decl := ``normalizedResidualUpdate_dist_le_of_lipschitz, rung := 0, kind := .proven,
+  { decl := ``normalizedResidualUpdate_dist_le_of_lipschitz, rung := 0, kind := .proven, root := .unrooted,
     title := "A tangent-field Lipschitz bound gives the normalized residual step the Euler stability factor",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0024 stability frontier" }
 
 def node_normalizedResidualUpdate_ode_localError_le : NodeMeta :=
-  { decl := ``normalizedResidualUpdate_ode_localError_le, rung := 0, kind := .proven,
+  { decl := ``normalizedResidualUpdate_ode_localError_le, rung := 0, kind := .proven, root := .unrooted,
     title := "A supplied exact integral trajectory with linear field variation gives quadratic normalized-step local error",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0024 local-error frontier" }
 
 def node_endpointError_le_inv_depth : NodeMeta :=
-  { decl := ``endpointError_le_inv_depth, rung := 0, kind := .proven,
+  { decl := ``endpointError_le_inv_depth, rung := 0, kind := .proven, root := .mathematics,
     title := "Uniform stability and quadratic local defect imply an inverse-depth endpoint bound",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0024" }
 
 def node_nonautonomous_residualDepth_terminalDist_tendsto_zero : NodeMeta :=
-  { decl := ``nonautonomous_residualDepth_terminalDist_tendsto_zero, rung := 0, kind := .proven,
+  { decl := ``nonautonomous_residualDepth_terminalDist_tendsto_zero, rung := 0, kind := .proven, root := .mathematics,
     title := "A nonautonomous residual-depth family conditionally converges to its supplied reference",
     paper := "docs/intake/TRANSFORMER_LOHE_2026-08-18/README.md; LMHYP-0024" }
 

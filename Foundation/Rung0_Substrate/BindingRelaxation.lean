@@ -179,25 +179,25 @@ theorem kuramoto_binding_omegaLimit_subset_critical
 /-- Leg (i): clamping commutes with the gradient (the restricted functional is what the free sites
 descend). -/
 def node_restrictedEnergy_hasGradientAt : NodeMeta :=
-  { decl := ``restrictedEnergy_hasGradientAt, rung := 0, kind := .proven,
+  { decl := ``restrictedEnergy_hasGradientAt, rung := 0, kind := .proven, root := .mathematics,
     title := "Binding leg (i): clamping commutes with the gradient — H_S(y)=H(e₀+Ly) has gradient L†(∇H(ι y)) (free-coord part of ∇H); chain rule + Riesz adjoint. The free sites descend the RESTRICTED functional",
     paper := "docs/GENERATION_AS_ROLLING_RELAXATION_2026-07-08.md; binding_by_relaxation.py (clamp partial sites, one gradient-flow settle)" }
 
 /-- Leg (ii): the clamped flow converges to the joint critical set (rides LaSalle). -/
 def node_binding_omegaLimit_subset_critical : NodeMeta :=
-  { decl := ``binding_omegaLimit_subset_critical, rung := 0, kind := .proven,
+  { decl := ``binding_omegaLimit_subset_critical, rung := 0, kind := .proven, root := .mathematics,
     title := "Binding leg (ii): clamped gradient flow of H_S ⇒ ω-limit ⊆ {∇H_S=0} (joint critical set); instantiates the hardened LaSalle capstone with the restricted gradient (leg i), only hflow (Flow construction) frontier",
     paper := "instantiates lasalle_gradientFlow_omegaLimit_subset_critical_of_bddBelow on the restricted energy; docs/GENERATION_AS_ROLLING_RELAXATION_2026-07-08.md" }
 
 /-- Leg (iii): CONDITIONAL uniqueness on the convex (high-coherence) branch — the hypothesis binder. -/
 def node_binding_unique_critical_of_strictMonoGrad : NodeMeta :=
-  { decl := ``binding_unique_critical_of_strictMonoGrad, rung := 0, kind := .proven,
+  { decl := ``binding_unique_critical_of_strictMonoGrad, rung := 0, kind := .proven, root := .mathematics,
     title := "Binding leg (iii) CONDITIONAL: StrictMonoGradOn gS C (strict-convexity signature on the aligned basin) ⇒ the clamped fixed point in C is UNIQUE; joint satisfaction well-defined GIVEN the convex branch (NOT global — XY non-convex globally)",
     paper := "binding_by_relaxation.py §A punch-1 (anchored clamps ⇒ unique global-min); convex-branch hypothesis binder (StrictConvexOn⟹StrictMonoGrad carried)" }
 
 /-- Leg (ii) instantiated on the ACTUAL Kuramoto energy (hbdd automatic; only hflow frontier). -/
 def node_kuramoto_binding_omegaLimit_subset_critical : NodeMeta :=
-  { decl := ``kuramoto_binding_omegaLimit_subset_critical, rung := 0, kind := .proven,
+  { decl := ``kuramoto_binding_omegaLimit_subset_critical, rung := 0, kind := .proven, root := .rooted,
     title := "Binding by relaxation on the REAL Kuramoto energy: clamp a subset, clamped flow ⇒ ω-limit ⊆ {∇H_S=0}; discharges continuity/gradient/bddBelow for the actual coherence energy (hbdd AUTOMATIC via kuramoto_bddBelow), only hflow frontier",
     paper := "instantiates binding_omegaLimit_subset_critical on kuramotoEnergy; corpus LT-02 …pure_math.md; docs/GENERATION_AS_ROLLING_RELAXATION_2026-07-08.md" }
 

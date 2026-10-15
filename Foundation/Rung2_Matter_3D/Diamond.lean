@@ -39,7 +39,7 @@ theorem diamond_sum_zero (k : Fin 3) : ∑ i, δ i k = 0 := by
 
 /-- Node record (the unforgeable DAG entry; `decl` is a name literal). -/
 def node_diamond_simplex : NodeMeta :=
-  { decl := ``diamond_dot_offdiag, rung := 2, kind := .proven,
+  { decl := ``diamond_dot_offdiag, rung := 2, kind := .proven, root := .mathematics,
     title := "Diamond tetrahedral simplex: pairwise bond dot = -1",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md" }
 

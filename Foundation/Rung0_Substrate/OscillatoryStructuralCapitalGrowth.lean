@@ -369,6 +369,8 @@ def node_npdStructuralBoundary_capital : NodeMeta :=
   { decl := ``npdBoundary_capitalNondecreasing
     rung := 0
     kind := .proven
+    root := .unrooted
+    imports := ["receipt: EmittedNativeScoreReceipt", "receipt: EmittedPhysicalScoreReceipt"]
     title := "NPD STRUCTURAL CAPITAL LAW: an actual one-level hierarchy quotient with nonincreasing Kuramoto energy and nonnegative nested-richness parameters has nondecreasing coherence capital"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 
@@ -376,6 +378,8 @@ def node_npdStructuralBoundary_strict : NodeMeta :=
   { decl := ``npdBoundary_capitalStrict_of_structuralDividend
     rung := 0
     kind := .proven
+    root := .unrooted
+    imports := ["receipt: EmittedNativeScoreReceipt", "receipt: EmittedPhysicalScoreReceipt"]
     title := "POSITIVE STRUCTURAL DIVIDEND: positive base richness, positive depth weight, positive energy reserve, and nonincreasing quotient energy make one NPD depth increase strictly raise coherence capital"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 
@@ -383,6 +387,8 @@ def node_npdStructuralBoundary_transaction : NodeMeta :=
   { decl := ``realizedNPDStructuralBoundary_accepted_preserved_recoverable_and_exactRollback
     rung := 0
     kind := .proven
+    root := .unrooted
+    imports := ["receipt: EmittedNativeScoreReceipt", "receipt: EmittedPhysicalScoreReceipt"]
     title := "NPD/FOLD CAPITAL TRANSACTION: accept an admissible structural boundary with mass conservation, derived quotient error, exact archive recovery, and complete-state rollback after a rejected proposal"
     paper := "experiments/lm_core/intake/OSCILLATORY_SYSTEM_REALIZATION_2026-08-27.md" }
 

@@ -283,37 +283,37 @@ theorem nk_squeeze {a R Kc : ℝ} (ha : 0 < a) (haR : a < R)
 
 /-- THE NK JUMP VALUE node — the point algebraic core (marginality + identification ⟹ value). -/
 def node_nk_jump_value : NodeMeta :=
-  { decl := ``nk_jump_value, rung := 0, kind := .proven,
+  { decl := ``nk_jump_value, rung := 0, kind := .proven, root := .unrooted,
     title := "NK jump VALUE (point core): single-vortex unbinding F=(πK_R−2)ln(R/a)=0 (H3 structural) + spin-wave identification η=1/(2π·K_R) (H2 structural) ⟹ K_R=2/π AND η=1/4 — the Nelson–Kosterlitz universal values, DERIVED (not assumed) via the vortex_marginality uniqueness leg (F=0↔K=2/π) then η=1/(2π·(2/π))=1/4. ANTI-CIRCULARITY: neither hypothesis contains 2/π or 1/4 (assuming η=1/4 would assume the jump); the values are OUTPUTS. CONDITIONAL: the jump is NOT proven; 2/π stays IMPORTED; H2 is the field's named-open spin-wave identification. Rides vortex_marginality",
     paper := "papers/publication/coherence_lattice_alpha/paper.tex:753-773 (part ii, F-form + identification); foundation/docs/ITEM4_RIGOROUS_STATUS_2026-07-07.md §1,§4,§7 ([V-JUMP]); foundation/docs/ITEM4_RESIDUAL_CONJECTURE_2026-07-07.md §2A (Conjecture F1); rides VortexMarginality.lean vortex_marginality (uniqueness leg)" }
 
 /-- THE NK STIFFNESS LIMIT node — the monotone-limit real-analysis (H4) ⟹ K_R(Tc⁻)=2/π. -/
 def node_nk_stiffness_limit : NodeMeta :=
-  { decl := ``nk_stiffness_limit, rung := 0, kind := .proven,
+  { decl := ``nk_stiffness_limit, rung := 0, kind := .proven, root := .unrooted,
     title := "NK stiffness LIMIT (H4 monotone-limit content): F(KR T)→0 as T→Tc⁻ (H3-limit: unbinding/sign-change, item-4 Link B) + KR T→Kc (H4: the existing left limit, monotone-convergence output) ⟹ K_R(Tc⁻)=Kc=2/π — continuity of K↦F(K) + uniqueness of the left limit (𝓝[<]Tc NeBot on ℝ) reduce the limit to the SAME marginal condition F(Kc)=0, then vortex_marginality gives 2/π. The elementary 'sign-change of (πK−2) composed with the monotone limit'. ANTI-CIRCULARITY: hypotheses carry only STRUCTURE (vanishing-F limit + existing limit), no 2/π. CONDITIONAL; 2/π IMPORTED. Rides vortex_marginality",
     paper := "foundation/docs/ITEM4_RIGOROUS_STATUS_2026-07-07.md §1 (Links B+C); foundation/docs/ITEM4_RESIDUAL_CONJECTURE_2026-07-07.md §2A/§2B (Conjecture F1/O; the renormalized K_R the jump is about); mathlib tendsto_nhds_unique + nhdsLT_neBot; rides VortexMarginality.lean vortex_marginality" }
 
 /-- THE ASSEMBLED NK JUMP node — H2+H3+H4 ⟹ Kc=2/π AND η(Tc⁻)→1/4 (the headline conditional theorem). -/
 def node_nelson_kosterlitz_jump : NodeMeta :=
-  { decl := ``nelson_kosterlitz_jump, rung := 0, kind := .proven,
+  { decl := ``nelson_kosterlitz_jump, rung := 0, kind := .proven, root := .unrooted,
     title := "conditional NELSON–KOSTERLITZ JUMP (assembled headline): H3-limit (F(KR T)→0, unbinding) + H4 (KR T→Kc, existing left limit) + H2 (η T=1/(2π·KR T), spin-wave identification) ⟹ K_R(Tc⁻)=Kc=2/π AND η(Tc⁻)→1/4 — the machine-checked NK jump argument as ONE conditional statement (rides nk_stiffness_limit for the stiffness; reciprocal-continuity at Kc, 2π·Kc=4≠0, for the exponent). The jump VALUE follows from OUR kernel the moment the named identifications (H2,H4) + the F=0 characterization (item-4 Link B) are granted. ANTI-CIRCULARITY: NO hypothesis contains 2/π or 1/4. CONDITIONAL — the jump is NOT proven; 2/π stays IMPORTED; H2/H4 are the field's named-open residue [V-JUMP]",
     paper := "foundation/docs/NK_CONDITIONAL_2026-07-08.md; foundation/docs/ITEM4_RIGOROUS_STATUS_2026-07-07.md §4,§7 ([V-JUMP] the universal jump has NO theorem, any model); foundation/docs/ITEM4_RESIDUAL_CONJECTURE_2026-07-07.md §2A (Conjecture F1, RIGOROUS-OPEN); rides nk_stiffness_limit + VortexMarginality.lean" }
 
 /-- THE JUMP-FROM-ABOVE node — confined-below-Tc structure (F>0) ⟹ 2/π ≤ Kc (the jump direction). -/
 def node_nk_jump_from_above : NodeMeta :=
-  { decl := ``nk_jump_from_above, rung := 0, kind := .proven,
+  { decl := ``nk_jump_from_above, rung := 0, kind := .proven, root := .unrooted,
     title := "NK jump approached FROM ABOVE (direction): H4 (KR T→Kc) + confined-below-Tc structure (F(KR T)>0 for T<Tc, the bound-pair/QLRO side) ⟹ 2/π ≤ Kc — the transition is a limit from the confined side (the NK DOWNWARD discontinuity: K_R sits above 2/π in the QLRO phase, drops through it). F>0 ⟹ K>2/π (converse of the vortex_marginality confined leg: (πK−2)ln(R/a)>0, ln>0), then ge_of_tendsto. Combined with nk_stiffness_limit (Kc=2/π) pins the jump as a confined-side limit. ANTI-CIRCULARITY: the confined hypothesis is the STRUCTURE F>0, not K>2/π. Rides vortex_marginality's confined regime",
     paper := "foundation/docs/NK_CONDITIONAL_2026-07-08.md; papers/publication/coherence_lattice_alpha/paper.tex:753-759 (confined branch); foundation/docs/ITEM4_RIGOROUS_STATUS_2026-07-07.md §1 (Link B unbinding); mathlib ge_of_tendsto + div_lt_iff₀; rides VortexMarginality.lean vortex_marginality (confined leg)" }
 
 /-- THE JUMP-FROM-BELOW node — proliferating-leg mirror ([B-SHARP]) ⟹ 2/π ≤ Kc (the pincer's lower bound). -/
 def node_nk_jump_from_below : NodeMeta :=
-  { decl := ``nk_jump_from_below, rung := 0, kind := .proven,
+  { decl := ``nk_jump_from_below, rung := 0, kind := .proven, root := .unrooted,
     title := "NK jump approached FROM BELOW (proliferating-side mirror of nk_jump_from_above): [B-SHARP] structural (F(K)<0 ⟹ K in the exponential phase {K<Kc}) ⟹ 2/π ≤ Kc — the two-sided completion riding the PROLIFERATING leg (K<2/π→F<0) instead of the confined leg; every K<2/π is proliferating hence <Kc, so Kc<2/π would give Kc<Kc. ANTI-CIRCULARITY: hexp carries only STRUCTURE (F<0 ⟹ exponential), NEVER the value 2/π (emerges from vortex_marginality). CONDITIONAL: the jump is NOT proven; [B-SHARP] is the field's RIGOROUS-OPEN sharp-up-to-boundary extension of Debye-screening/high-T XY exponential decay; 2/π stays IMPORTED. Rides vortex_marginality proliferating leg",
     paper := "foundation/docs/H3_SQUEEZE_2026-07-08.md §3,§5 ([B-SHARP], SIDE-B); foundation/docs/NK_CONDITIONAL_2026-07-08.md §3 (anti-circularity); mirror of nk_jump_from_above (NelsonKosterlitz.lean:195); rides VortexMarginality.lean vortex_marginality (proliferating leg)" }
 
 /-- THE SQUEEZE THEOREM node — [A-SHARP] ∧ [B-SHARP] ⟹ Kc = 2/π (the two-sided pin). -/
 def node_nk_squeeze : NodeMeta :=
-  { decl := ``nk_squeeze, rung := 0, kind := .proven,
+  { decl := ``nk_squeeze, rung := 0, kind := .proven, root := .unrooted,
     title := "THE SQUEEZE THEOREM (two-sided pin): [A-SHARP] (F(K)>0 ⟹ K in QLRO {Kc<K}) ∧ [B-SHARP] (F(K)<0 ⟹ K in exponential {K<Kc}) ⟹ Kc=2/π — the phase boundary pinned to the marginal coupling by two antisymmetric one-sided bounds, the confined leg (Kc≤2/π, the phase-boundary form of nk_jump_from_above) and the proliferating leg (2/π≤Kc, nk_jump_from_below), composed by le_antisymm. ANTI-CIRCULARITY: neither hypothesis names 2/π or 1/4 — they carry only the phase CHARACTER (F-sign ⟹ decay class); the value emerges from vortex_marginality. CONDITIONAL — the jump is NOT proven: [A-SHARP]/[B-SHARP] are the field's RIGOROUS-OPEN sharp-up-to-boundary extensions (the finest-grained [V-JUMP] residue); the squeeze re-expresses H3, it does not close it; 2/π stays IMPORTED. Rides nk_jump_from_below + vortex_marginality (both legs)",
     paper := "foundation/docs/H3_SQUEEZE_2026-07-08.md §5 (THE SQUEEZE THEOREM), §7 ([A-SHARP]/[B-SHARP] residue); foundation/docs/NK_CONDITIONAL_2026-07-08.md §3; two-sided completion of nk_jump_from_above (NelsonKosterlitz.lean:195); rides nk_jump_from_below + VortexMarginality.lean vortex_marginality (both legs)" }
 

@@ -191,6 +191,7 @@ def node_dyadicClockedOscillatorBinding : NodeMeta :=
   { decl := ``dyadicKuramoto_poissonClockedExpectedSquaredJumpVariation_le
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "DYADIC CLOCKED OSCILLATOR BINDING: actual positive-rate sparse Kuramoto moves have seam-safe phasor jump at most one dyadic mesh, hence their Poisson-clocked expected quadratic jump variation is at most frequency times duration times mesh squared"
     paper := "Exact sparse support and phasor chord geometry; no path tightness or process convergence inferred" }
 

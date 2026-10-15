@@ -498,6 +498,7 @@ def node_timedFiniteWord_exactRestrictionProjectivity : NodeMeta :=
   { decl := ``restrictHorizon_restrictHorizon
     rung := 0
     kind := .proven
+    root := .mathematics
     title := "TIMED FINITE-WORD RESTRICTION: measurable survivor filtering, correct auxiliary-label re-enumeration, chronological-prefix truncation, and exact pathwise projectivity"
     paper := "Raw-carrier projectivity only; no timed-law pushforward, independent increments, restart, cadlag process, tightness, or process-limit claim" }
 

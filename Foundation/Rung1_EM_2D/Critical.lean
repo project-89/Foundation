@@ -29,13 +29,13 @@ theorem pi_mul_K_BKT : Real.pi * K_BKT = 2 := by
 /-- Imported-status node: `K_BKT = 2/π` is taken from established physics, NOT derived. Marked
 `assumed` (the closest Lean `NodeKind` to the spine's IMPORTED label). -/
 def node_K_BKT_imported : NodeMeta :=
-  { decl := ``K_BKT, rung := 1, kind := .assumed,
+  { decl := ``K_BKT, rung := 1, kind := .assumed, root := .mathematics,
     title := "K_BKT = 2/π — IMPORTED Kosterlitz vortex-marginality value (2D-XY); NOT a CLR output",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §3 (imported ledger), §7" }
 
 /-- The marginality arithmetic as a (trivial) proven node. -/
 def node_marginality : NodeMeta :=
-  { decl := ``pi_mul_K_BKT, rung := 1, kind := .proven,
+  { decl := ``pi_mul_K_BKT, rung := 1, kind := .proven, root := .mathematics,
     title := "Marginality condition at K_BKT: π·K_BKT = 2 (πK−2=0, the NK separatrix)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §6 (Rung 1)" }
 

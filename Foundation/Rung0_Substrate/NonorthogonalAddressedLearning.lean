@@ -89,7 +89,7 @@ theorem addressedTargetError_after_other_delta_zero_rate
 end ExactInterference
 
 def node_addressedDeltaUpdate_order_defect : NodeMeta :=
-  { decl := ``addressedDeltaUpdate_order_defect, rung := 0, kind := .proven,
+  { decl := ``addressedDeltaUpdate_order_defect, rung := 0, kind := .proven, root := .scaffold,
     title := "NONORTHOGONAL ADDRESSED-UPDATE COMMUTATOR: reversing two fixed delta writes produces exactly the cue-overlap times a gain/error-weighted vector defect; overlap alone remains insufficient when gains, errors, or the weighted cue difference vanish",
     paper := "OSCILLATORY_SYSTEM_REALIZATION_2026-08-28 nonorthogonal/interference continuation" }
 

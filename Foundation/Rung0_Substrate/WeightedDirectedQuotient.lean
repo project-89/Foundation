@@ -530,22 +530,22 @@ theorem lockedEmbedding_comp
 /-! ### Formal registry nodes -/
 
 def node_massWeightedAggregateComponent_locked : NodeMeta :=
-  { decl := ``massWeightedAggregateComponent_locked, rung := 0, kind := .proven,
+  { decl := ``massWeightedAggregateComponent_locked, rung := 0, kind := .proven, root := .unrooted,
     title := "NPD-Fold exact locked aggregation: the mass-weighted aggregate of the actual directed phase field equals the mass-normalized quotient field; directed, zero-mass-totalized, and not a childwise invariance claim",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer B" }
 
 def node_directPhaseComponent_locked_of_lumpable : NodeMeta :=
-  { decl := ``directPhaseComponent_locked_of_lumpable, rung := 0, kind := .proven,
+  { decl := ``directPhaseComponent_locked_of_lumpable, rung := 0, kind := .proven, root := .unrooted,
     title := "NPD-Fold autonomous locked reduction: every child velocity equals its quotient velocity under explicit directed row lumpability; locking alone is insufficient",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer B" }
 
 def node_pushforwardCoupling_comp : NodeMeta :=
-  { decl := ``pushforwardCoupling_comp, rung := 0, kind := .proven,
+  { decl := ``pushforwardCoupling_comp, rung := 0, kind := .proven, root := .unrooted,
     title := "Nested finite directed quotients compose exactly: two ordered block-sum pushforwards equal one pushforward by the composed cluster map",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer D" }
 
 def node_normalizedDirectedCoupling_comp : NodeMeta :=
-  { decl := ``normalizedDirectedCoupling_comp, rung := 0, kind := .proven,
+  { decl := ``normalizedDirectedCoupling_comp, rung := 0, kind := .proven, root := .unrooted,
     title := "Nested mass-normalized directed quotients compose exactly when every intermediate source cluster has nonzero mass; the hypothesis excludes signed zero-mass cancellation that would erase extensive flux",
     paper := "RSCH-2f74eb67bf4fd7bd9b42; NPD-Fold geometric coarsening layer D" }
 

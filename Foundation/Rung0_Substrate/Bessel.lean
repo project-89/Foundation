@@ -92,7 +92,7 @@ theorem hasDerivAt_log_I0 (K : ℝ) : HasDerivAt (fun k => Real.log (I0 k)) (R0 
 
 /-- Node record (unforgeable DAG entry). -/
 def node_bessel_grad : NodeMeta :=
-  { decl := ``hasDerivAt_log_I0, rung := 0, kind := .proven,
+  { decl := ``hasDerivAt_log_I0, rung := 0, kind := .proven, root := .mathematics,
     title := "von Mises Bessel-ratio identity: d/dK log I₀(K) = R₀(K) = I₁/I₀ (CLR gradient flow)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §3 (A_K); LT-60 / α-paper §2.1" }
 

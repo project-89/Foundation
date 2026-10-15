@@ -101,6 +101,8 @@ def node_energyChange_le_accumulatedLedger : NodeMeta :=
   { decl := ``energyChange_le_accumulatedLedger
     rung := 0
     kind := .proven
+    root := .controller
+    imports := ["receipt: PhysicalNursery.LearningEnergyLedger"]
     title := "FINITE ENERGY LEDGER BOUND: supplied per-step state-energy bounds telescope beneath accumulated declared ledger totals; entries are abstract accounting values, not heat, free energy, entropy, or Landauer cost"
     paper := "EnergyAccountedLearningStep.lean; frozen-boundary accounting only" }
 

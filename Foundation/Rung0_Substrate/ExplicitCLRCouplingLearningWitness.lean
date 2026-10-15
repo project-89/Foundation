@@ -769,7 +769,7 @@ theorem derivedCLRCouplingStepGuarantees : DerivedCLRCouplingStepGuarantees wher
   unselectedWriteBreaksProtected := unselected_write_breaks_protected23
 
 def node_explicitCLRCouplingLearningWitness : NodeMeta :=
-  { decl := ``derivedCLRCouplingStepGuarantees, rung := 0, kind := .proven,
+  { decl := ``derivedCLRCouplingStepGuarantees, rung := 0, kind := .proven, root := .unrooted,
     title := "EXPLICIT CLR-DERIVED COUPLING LEARNING: a positive-rate four-site path edge changes c=0 to c=1 and turns on nonzero R0(2) feedback in a definitionally CLR reciprocal field write; the actual coupling vector provably realizes an exact addressed update with strict contraction, two nonzero protected bonds, and connected post-support",
     paper := "operator-split oscillator-to-coupling-learning witness; fixed target K=7/4, pre-update K=2, c=1, eta=r=1, h=1/8; source c=0 ablation is noncontracting; target-causality and immutable-Parameters boundaries explicit" }
 

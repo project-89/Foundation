@@ -30,6 +30,21 @@ inductive NodeKind where
     0 substrate · 1 EM/2D · 2 matter/3D · 3 strong/SO(3) · 4 gravity/dyn-K. -/
 abbrev Rung := Nat
 
+/-- Where a node stands relative to the substrate SPINE (`Foundation.Rung0_Substrate.Spine`; rooting program
+2026-10-14). The flag is a declaration of intent that a reviewer checks against the node's imports; it is not
+enforced by the kernel. -/
+inductive Root where
+  | spine        -- states a spine law over the Primitives, or a rooting lemma identifying a representation with one
+  | rooted       -- proved about an object a rooting lemma identifies with a spine object (derived from the spine)
+  | controller   -- a digital-controller mechanism (gate, bookkeeping, statistical test): no substrate content
+  | mathematics  -- general mathematics the program uses (probability, algebra): no substrate content
+  | scaffold     -- a learning/memory mechanism stated over a digital representation (linear bank, register table)
+                 --   that the substrate vision intends to replace with oscillator dynamics: rooting OWED
+  | unrooted     -- substrate or higher-rung physics stated over its own representation, with no rooting lemma
+                 --   to the spine yet: rooting OWED (the worklist)
+  | unflagged    -- not yet classified (the default for nodes registered before the rooting program)
+  deriving Repr, DecidableEq, Inhabited
+
 /-- One node of the derivation DAG. `decl` is a name literal → unforgeable edge. -/
 structure NodeMeta where
   decl   : Name
@@ -39,6 +54,9 @@ structure NodeMeta where
   paper  : String := ""   -- source doc establishing this node
   cert   : String := ""   -- numeric: path to interval/repro cert (Gate 4)
   script : String := ""   -- empirical: path to verification artifact (Gate 5)
+  root   : Root := .unflagged      -- relation to the spine (see `Root`)
+  imports : List String := []      -- EXTERNAL results the node takes as hypotheses (receipts, imported constants,
+                                   -- modelling correspondences), each flagged by name; empty = none
   deriving Repr, Inhabited
 
 end Foundation.Meta

@@ -116,22 +116,22 @@ theorem diamond_tetrahedron_spans :
 scope = the rank *floor* z ≥ d+1 AND its *tightness/saturation* (z=d+1 achieved, the diamond at
 d=3), NOT the (open) dynamical selection of z = exactly d+1. -/
 def node_bravais_bound : NodeMeta :=
-  { decl := ``bravais_rank_bound, rung := 2, kind := .proven,
+  { decl := ``bravais_rank_bound, rung := 2, kind := .proven, root := .mathematics,
     title := "Bravais rank bound: bipartite NN bonds spanning ℝ^d ⇒ z ≥ d+1 (LT-85 Thm 2.1; floor under z=4)",
     paper := "papers/current/lattice_theory/d_dim_geometry_selection_theorem.md §2 Thm 2.1 (LT-85)" }
 
 def node_diamond_z_ge_four : NodeMeta :=
-  { decl := ``diamond_z_ge_four, rung := 2, kind := .proven,
+  { decl := ``diamond_z_ge_four, rung := 2, kind := .proven, root := .mathematics,
     title := "Diamond floor: bipartite 2-site lattice spanning ℝ³ ⇒ z ≥ 4 (LT-82 Thm 3.1; proven floor under the diamond)",
     paper := "papers/current/lattice_theory/3d_geometry_selection_theorem.md §3 Thm 3.1 (LT-82)" }
 
 def node_bravais_tight : NodeMeta :=
-  { decl := ``bravais_bound_tight, rung := 2, kind := .proven,
+  { decl := ``bravais_bound_tight, rung := 2, kind := .proven, root := .mathematics,
     title := "Bravais floor is TIGHT: ∃ d+1 vectors spanning ℝ^d (corner simplex) ⇒ z=d+1 is the EXACT minimum",
     paper := "papers/current/lattice_theory/d_dim_geometry_selection_theorem.md §2.1 (LT-85, simplex saturation)" }
 
 def node_diamond_spans : NodeMeta :=
-  { decl := ``diamond_tetrahedron_spans, rung := 2, kind := .proven,
+  { decl := ``diamond_tetrahedron_spans, rung := 2, kind := .proven, root := .mathematics,
     title := "Diamond tetrahedron spans ℝ³ ⇒ z=4 ACHIEVED (saturates the z≥4 floor); with diamond_z_ge_four: z=4 exactly realized",
     paper := "papers/current/lattice_theory/3d_geometry_selection_theorem.md §2 (LT-82); d_dim §2.1 (LT-85)" }
 

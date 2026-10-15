@@ -306,27 +306,27 @@ theorem groundedSymbol_surface_replacement_transparent
 /-! ## Exactly five creditless Rung-0 registry candidates -/
 
 def node_groundedSymbol_abstraction_descends : NodeMeta :=
-  { decl := ``groundedSymbol_abstraction_descends, rung := 0, kind := .proven,
+  { decl := ``groundedSymbol_abstraction_descends, rung := 0, kind := .proven, root := .controller,
     title := "GROUNDED SYMBOL C1 — exact abstraction fibers induce a unique injective quotient map; representative choice is irrelevant",
     paper := "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md §7" }
 
 def node_groundedSymbol_return_class_invariant : NodeMeta :=
-  { decl := ``groundedSymbol_return_class_invariant, rung := 0, kind := .proven,
+  { decl := ``groundedSymbol_return_class_invariant, rung := 0, kind := .proven, root := .controller,
     title := "GROUNDED SYMBOL C2 — on the exact reachable domain, equivalent carriers return one common nonempty action plan with certified consequences",
     paper := "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md §7" }
 
 def node_groundedSymbol_ordered_composition_distinct : NodeMeta :=
-  { decl := ``groundedSymbol_ordered_composition_distinct, rung := 0, kind := .proven,
+  { decl := ``groundedSymbol_ordered_composition_distinct, rung := 0, kind := .proven, root := .controller,
     title := "GROUNDED SYMBOL C3 — a common-world effect witness forces ordered prefix folds to have distinct composed symbols and carrier classes",
     paper := "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md §7" }
 
 def node_groundedSymbol_revision_preserves_protected : NodeMeta :=
-  { decl := ``groundedSymbol_revision_preserves_protected, rung := 0, kind := .proven,
+  { decl := ``groundedSymbol_revision_preserves_protected, rung := 0, kind := .proven, root := .controller,
     title := "GROUNDED SYMBOL C4 — a nonempty proper exact revision support changes inside while preserving every protected class and word through restart",
     paper := "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md §7" }
 
 def node_groundedSymbol_surface_replacement_transparent : NodeMeta :=
-  { decl := ``groundedSymbol_surface_replacement_transparent, rung := 0, kind := .proven,
+  { decl := ``groundedSymbol_surface_replacement_transparent, rung := 0, kind := .proven, root := .controller,
     title := "GROUNDED SYMBOL C5 — competent surface replacement preserves fixed-core carrier, action, and world behavior for the same internal word",
     paper := "experiments/lm_core/formalization/GROUNDED_SYMBOL_CONTRACT_V1.md §7" }
 

@@ -72,7 +72,7 @@ theorem angle_sum_welldefined (ψ₁ ψ₂ : ℝ) :
 /-! ### Node record — Rung 0. -/
 
 def node_no_variable_angle_product : NodeMeta :=
-  { decl := ``no_variable_angle_product, rung := 0, kind := .proven,
+  { decl := ``no_variable_angle_product, rung := 0, kind := .proven, root := .mathematics,
     title := "NO VARIABLE ANGLE PRODUCT: no f : Circle→Circle→Circle satisfies f(exp ψ₁)(exp ψ₂)=exp(ψ₁ψ₂) — the substrate is an abelian-GROUP calculator, not a RING calculator (lift-dependence impossibility, NOT the trivial 'sum is a hom' converse)",
     paper := "LMH_BOND_ALGEBRA_2026-07-20.md §2.1–2.2; EXTREVIEW_GEOMETRIC_COMPUTER_2026-07-20.md CE1" }
 

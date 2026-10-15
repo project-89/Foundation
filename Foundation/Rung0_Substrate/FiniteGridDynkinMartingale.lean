@@ -416,6 +416,7 @@ def node_dyadicSparseKuramoto_DynkinMartingale : NodeMeta :=
   { decl := ``dyadicSparseKuramoto_prefixDynkin
     rung := 0
     kind := .proven
+    root := .unrooted
     title := "FINITE DYADIC KURAMOTO DYNKIN PREFIX IDENTITY: on every complete prefix, the actual uniformized sparse cyclic oscillator chain's joint path-weighted compensated observable obeys the exact division-free conditional-integral equality"
     paper := "Finite-state Dynkin identity; Poisson-clock interpolation and continuum martingale problem remain open" }
 

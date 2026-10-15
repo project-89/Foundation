@@ -24,6 +24,7 @@ SCOPE (do not round up). Exact Z4 votes; the bound says nothing about noisy phas
 resultant below `W`, and whether it clears `ρ*` is an empirical matter), nor about which entries carry the rule.
 -/
 import Mathlib
+import Foundation.Meta
 
 namespace Foundation.Rung0.ConsistencyThreshold
 
@@ -58,5 +59,24 @@ theorem midpoint_separates (W m : ℝ) (hW : 0 < W) (hm : 0 < m) (hmW : m ≤ W 
 /-- The unweighted case: `N ≥ 2` buckets, one dissenting. -/
 theorem count_bound (N : ℝ) (hN : 2 ≤ N) : (N - 1) ^ 2 + 1 < N ^ 2 := by
   nlinarith
+
+
+/-! ## Registered nodes (rooting program 2026-10-14) -/
+
+section RegisteredNodes
+
+def node_dissent_bound_lt_full : Foundation.Meta.NodeMeta :=
+  { decl := ``dissent_bound_lt_full, rung := 0, kind := .proven, root := .controller,
+    imports := ["MODEL: exact Z4 votes (the organism's votes are noisy)"],
+    title := "The midpoint threshold ρ* strictly separates unanimous organ entries from any entry with dissent ≥ m",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+def node_z4_resultant_le : Foundation.Meta.NodeMeta :=
+  { decl := ``z4_resultant_le, rung := 0, kind := .proven, root := .mathematics,
+    imports := [],
+    title := "Z4 votes: the squared resultant is bounded by the largest class against everything else",
+    paper := "nursery Lean bridges; Lean↔sim audit 2026-10-14" }
+
+end RegisteredNodes
 
 end Foundation.Rung0.ConsistencyThreshold

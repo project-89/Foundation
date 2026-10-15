@@ -539,27 +539,27 @@ theorem fiedler_coherence_ascent (g : BondGraph n m) (η r β : ℝ) (hη : 0 �
 /-! ### Node records -/
 
 def node_clr_coupling_pos : NodeMeta :=
-  { decl := ``clr_coupling_pos, rung := 0, kind := .proven,
+  { decl := ``clr_coupling_pos, rung := 0, kind := .proven, root := .rooted,
     title := "Bulk CLR positivity invariance: |c|≤1, η≥0, r>0, k(0)>0 ⇒ k(t) ≥ k(0)e^{−η(1+2/r)t} > 0 on [0,T] (discharges hpos of joint_coherence_ascent)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (joint form; positivity hypothesis)" }
 
 def node_joint_coherence_ascent_on_interval : NodeMeta :=
-  { decl := ``joint_coherence_ascent_on_interval, rung := 0, kind := .proven,
+  { decl := ``joint_coherence_ascent_on_interval, rung := 0, kind := .proven, root := .rooted,
     title := "Joint coherence ascent on [0,T] with positivity discharged: positive initial couplings stay positive and free capital Σk cosΔφ − ΣU(k) is monotone",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §4 Theorem L (non-circular joint form; scope: bulk channel, a≡1, deterministic)" }
 
 def node_joint_dissipation_structural : NodeMeta :=
-  { decl := ``joint_dissipation_structural, rung := 0, kind := .proven,
+  { decl := ``joint_dissipation_structural, rung := 0, kind := .proven, root := .rooted,
     title := "Structural dissipation (matched metric): k̇ = −m(U′ − c − β∂Λ) gives d/dt(H + ΣU − βΛ) = −‖∂H/∂φ‖² − Σ m(U′ − c − β∂Λ)² for Fréchet-differentiable Λ",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §3 (Fiedler/structural channel), §4 Theorem L" }
 
 def node_structural_coherence_ascent : NodeMeta :=
-  { decl := ``structural_coherence_ascent, rung := 0, kind := .proven,
+  { decl := ``structural_coherence_ascent, rung := 0, kind := .proven, root := .rooted,
     title := "Structural coherence ascent: bulk CLR + β·ηR₀(k)·∂Λ (same mobility) makes Σk cosΔφ − ΣU + βΛ non-decreasing (abstract Λ, positive couplings)",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §3–§4 (structural channel in the matched metric)" }
 
 def node_fiedler_coherence_ascent : NodeMeta :=
-  { decl := ``fiedler_coherence_ascent, rung := 0, kind := .proven,
+  { decl := ``fiedler_coherence_ascent, rung := 0, kind := .proven, root := .rooted,
     title := "Fiedler coherence ascent, CONDITIONAL: given a simple Fiedler pair, Fréchet-differentiable λ₂ and supplied eigenbranches, the drift CLR + β·ηR₀(k)(f_i−f_j)² ascends Σk cosΔφ − ΣU + βλ₂",
     paper := "foundation/docs/COHERENCE_FIRST_FOUNDATION.md §3 (Fiedler channel); FiedlerEdgeIntegrity.lean (Hellmann–Feynman); branch existence open" }
 
