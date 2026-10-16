@@ -1,0 +1,171 @@
+{
+ "spec": "learners_v014_dev:V014q3k",
+ "seed": 104,
+ "suite": {
+  "rho": 0.8,
+  "A_pre": 0.23472222222222222,
+  "A_after_A": 0.9847222222222224,
+  "A_after_S": 0.5625,
+  "A_cue_worst_drop": 0.9,
+  "S_after_S": 0.925
+ },
+ "A_full": 0.5625,
+ "A_slow_only": 0.6861111111111111,
+ "A_registers_only": 0.4416666666666666,
+ "A_full_per_cue": {
+  "0": 0.7166666666666666,
+  "1": 0.26666666666666666,
+  "2": 0.925,
+  "3": 0.8583333333333334,
+  "4": 0.575,
+  "5": 0.03333333333333333
+ },
+ "A_slow_per_cue": {
+  "0": 0.7,
+  "1": 0.8333333333333333,
+  "2": 0.6583333333333333,
+  "3": 0.15833333333333333,
+  "4": 0.8416666666666668,
+  "5": 0.925
+ },
+ "A_regs_per_cue": {
+  "0": 0.29166666666666663,
+  "1": 0.2166666666666667,
+  "2": 0.9166666666666667,
+  "3": 0.8583333333333334,
+  "4": 0.35,
+  "5": 0.016666666666666666
+ },
+ "committed": [
+  {
+   "reg": 0,
+   "nearest_cue": "A0",
+   "action": 2,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 1,
+   "nearest_cue": "A1",
+   "action": 2,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 2,
+   "nearest_cue": "A2",
+   "action": 1,
+   "authority": true,
+   "splits": 1
+  },
+  {
+   "reg": 3,
+   "nearest_cue": "S34",
+   "action": 1,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 4,
+   "nearest_cue": "A1",
+   "action": 0,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 5,
+   "nearest_cue": "S31",
+   "action": 0,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 6,
+   "nearest_cue": "A3",
+   "action": 2,
+   "authority": true,
+   "splits": 1
+  },
+  {
+   "reg": 7,
+   "nearest_cue": "S34",
+   "action": 1,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 8,
+   "nearest_cue": "A4",
+   "action": 3,
+   "authority": false,
+   "splits": 0
+  },
+  {
+   "reg": 9,
+   "nearest_cue": "S33",
+   "action": 3,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 10,
+   "nearest_cue": "S33",
+   "action": 3,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 12,
+   "nearest_cue": "S35",
+   "action": 3,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 13,
+   "nearest_cue": "S35",
+   "action": 3,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 14,
+   "nearest_cue": "S30",
+   "action": 3,
+   "authority": true,
+   "splits": 0
+  },
+  {
+   "reg": 15,
+   "nearest_cue": "S32",
+   "action": 0,
+   "authority": true,
+   "splits": 0
+  }
+ ],
+ "truth": {
+  "A0": 2,
+  "A1": 2,
+  "A2": 1,
+  "A3": 2,
+  "A4": 3,
+  "A5": 0,
+  "S30": 3,
+  "S31": 0,
+  "S32": 0,
+  "S33": 3,
+  "S34": 1,
+  "S35": 3
+ },
+ "counters": {
+  "released": 0,
+  "refused_evict": 0,
+  "recycled": 0,
+  "consol_hits": 0,
+  "splits_made": 3,
+  "split_routes": 10,
+  "superseded": 0,
+  "misroute_defers": 26
+ },
+ "n_consolidated": 0
+}

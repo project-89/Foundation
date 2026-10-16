@@ -582,3 +582,25 @@ L1–L8 test the docstring claim "gradient system, Gibbs stationary law, EP lega
 
 Full runs on trained organisms (per_cue 24, seeds 101 and 104) are running.
 
+## D114: V014q3k read-path probe; the similar-cue loss is in the REGISTER system
+
+| seed | A full | registers only | slow store only | releases / consolidated | splits / defers / supersedes / recycled |
+|---|---|---|---|---|---|
+| 104 | 0.562 | 0.442 | **0.686** | 0 / 0 | 3 / 26 / 0 / 0 |
+| 102 | 0.610 | 0.624 | 0.482 | 0 / 0 | 6 / 38 / 1 / 3 |
+
+The CLS loop is inert in similar14 for this class: no release, no consolidation. Three register-side causes:
+
+1. **Authority asymmetry and mixed registers (seed 104).**
+   - 10 of 15 committed registers hold authority. Most are S registers; A0, A1, A4 and A5's registers do not.
+   - A register nearest A1 holds S31's action. The slow store alone answers A better than the full system.
+2. **A false supersede (seed 102).** A1's register now holds S31's action (3) with authority and a split. The α-spent
+   decision accepted near-copy failures as "same stimulus, rule changed". D102 predicted this at 3.9 % per evidence
+   run.
+3. **Duplicate registers per near-copy, and recycling.**
+   - On 102, S32, S33 and S35 hold two registers each; on 104, S33, S34 and S35 do. This wastes bank capacity.
+   - On 102, A2's register was recycled (3 recycles), and A2 is now answered by S32's register.
+
+Next: the mechanism inventory (`v14/MECHANISMS_V014q3k.md`) should show where authority is granted and why duplicate
+registers are carved, before the next integration attempt.
+

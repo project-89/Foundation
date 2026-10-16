@@ -1,0 +1,4 @@
+# ../.gitignore ignores results/; keep the JSON records, not trained organism binaries or logs.
+!results/
+results/*.bin
+results/*.log
