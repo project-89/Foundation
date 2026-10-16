@@ -632,3 +632,38 @@ Also from the inventory:
 flattened single-class implementation of the candidate in place of the 56-class wrapper chain. Then re-measure all
 three suites.
 
+## Body legality on trained organisms (per_cue 24 on bandit A then B; `legality/results/body_legality_{101,104}_24.json`)
+
+| check | seed 101 | seed 104 |
+|---|---|---|
+| trained slow store T | max \|T\| 0.156, per-output row sum 0.9 (sparse) | max \|T\| 0.500 (at cap), row sum 20.6 (dense; least-squares refit) |
+| L1 gradient identity | PASS (1.5e-8) | PASS (2.7e-9) |
+| L2 couplings | Hermitian, in mask, within caps | same |
+| L3 confinement | PASS: bound −7.7e3 ≤ deepest found −4.0e3 | bounded below (the quartic beats the cubic eventually), but the bound is −3.0e6 and the deepest minimum found is −2.9e4, at amplitudes far outside amp_max |
+| L4 amplitude clip | **never hit** (34 settles; max \|w\| P 5.0, L 2.5) | **hit in 34/34 settles**, 2.2 M clipped unit-steps; unclipped amplitude would reach P 11.5, L 7.1 |
+| L5 stiffness (dt·λ) | −0.70 … −0.01: stable | −1.65 (near the EM limit of −2) and +0.23 (growing directions at clipped states) |
+| L6 sampler bias (small body) | ≤ 0.16 % | same |
+| L7 settle | answers unchanged after 8000 more steps; H drop ≤ 6 T | answers unchanged; H drop ≤ 6.6 T |
+| L8 EP nudge | ν = 1 ≡ ν = 0.25 (cos 0.99999999); B = 4 spread 6.9 % | same; spread 0.9 % |
+
+**Verdict.**
+- **The body as written is a legal energy system:** an exact gradient of one explicit energy, Hermitian, bounded below.
+  The integrator's bias and the EP nudge are negligible. The smoke run's "not equilibrated" flag (L7) went away on
+  trained organisms.
+- **A dense least-squares slow store breaks it in practice.** With the row sums the V014t refit produces (≈ 21 per
+  output unit), the triad's cubic drive pushes sensory and output amplitudes far past amp_max. The "numerical guard"
+  clip then binds in every settle, so the code's dynamics are the clip, not the energy's gradient flow, and EP's Gibbs
+  premise fails.
+- The inventory flagged this risk (the refit rescales to max \|T\| = 0.5; v09 records showed at-cap implants drove
+  sensory amplitude into the guard).
+- Seed 104 is also V014q3k's worst capacity seed (0.624).
+
+**Fix candidates.**
+- (a) **Bound the refit by a derived row-sum cap**, so the triad drive cannot push \|w_L\| past O(2–3) at clamped
+  \|w_P\| ≈ 4.6. This requires Σ_pairs \|T_i,pair\| ≲ 1, which is seed 101's operating point.
+- (b) Make the wall part of the energy (reflecting boundary). That is legal, but it leaves the organism computing
+  against a wall.
+- (c) Drop the least-squares refit for EP replay, which is physical but slow.
+
+(a) is recommended, with L4 "zero clip hits on trained organisms" as a standing check.
+
