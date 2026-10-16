@@ -406,3 +406,28 @@ centroid below 0.5 (single-observation noise at overlap 0.86), so the guard neve
    the split test gave p = 0.046 (threshold 0.044) and the near-copy test 0.024, so it was called a positive 'changed'
    and overwritten. ρ0 is a design choice: raising it protects closer copies and delays genuine revisions.
 3. **R5 seed 102** is a false split within the 0.05 budget.
+
+### 5.11 Robustness check on fresh dev seeds 105–108 (d127): the seed-101–104 gains are partly seed-specific
+
+Seeds 101–116 are the established dev range; the registered runs used 1–85.
+
+| suite | d115 `NurseryV015` | `U4` |
+|---|---|---|
+| capacity A24 | 0.895 / 0.955 / 0.769 / 0.922, mean 0.885, worst **0.769** | 0.881 / 0.924 / 0.839 / 0.892, mean 0.884, worst **0.839** |
+| slow store alone | 0.772 | 0.791 |
+| similar14 A kept | 0.563 / 0.563 / 0.486 / 0.548, mean 0.540 | 0.672 / 0.553 / 0.585 / 0.435, mean 0.562 |
+| R5 | **3/4** (106 fails) | **1/4** (106, 107, 108 fail) |
+
+- **Capacity.** The worst-case gain holds on fresh seeds.
+- **Similar cues.** The gain shrinks to +0.02, within seed noise (per seed +0.11, −0.01, +0.10, −0.11). Seeds 101–104
+  are where every trace-driven fix was found, so part of their +0.08 was specific to them. Near-copy retention
+  (about 0.54–0.56 on fresh seeds) is the open problem.
+- **`U4`'s undecided→split costs R5, as the probe predicted.** Seeds 107 and 108 are genuine changes the near-copy
+  test could not positively call 'same' by failure 6:
+  - 107: p_near = 0.29–0.40 at failures 3–6;
+  - 108: p_near = 0.0515 at failure 6, just above 0.044.
+  - `U4` split them and the revision never happened; the baseline (and `U3`'s demotion) revise them.
+  - About 36 % of genuine changes are undecided at failure 6 (`probe_tiebreak`: P('changed' by 6 | same stimulus)
+    = 0.635). **`U4` is rejected; `U3` (undecided → demote) is the candidate.** d128 runs `U3` on these seeds.
+- **R5 seed 106 fails for both.** Re-engagement never fired: no link, no linked evidence, no identity checks.
+  Traced in `probe_d128_r5_trace.py`.
