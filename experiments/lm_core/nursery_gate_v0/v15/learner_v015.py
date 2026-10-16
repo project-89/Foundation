@@ -24,7 +24,53 @@ Fixes (each a class flag on NurseryV015; v14/DESIGN.md "Mechanism inventory and 
   FIX_DISCONNECT   a settle that should be the slow store alone DISCONNECTS all hidden units, as the read path
                    always did: the T path, the release test, sleep acceptance, the nearest-memory read and the EP
                    replay into T. Before, these only quenched them, and quenched registers leak (D59d). The
-                   encoding-mode key settle is gated like every other engaged settle."""
+                   encoding-mode key settle is gated like every other engaged settle.
+
+Integration flags (off on NurseryV015, on in NurseryV015R; v15/DESIGN.md section 4):
+  REENGAGE_CONSOL  prediction error re-engages the fast system at once; the identity decision only settles the slow
+                   store. A register newly engaged for a stimulus that a consolidated memory claims is LINKED to it.
+                   When the memory's own action fails (on the slow store or on a linked register), the stimulus is due
+                   a register: the eviction gate offers it a stale one or a release instead of the slow store, and
+                   the register runs in revising mode with every failed action excluded (first success commits). A
+                   linked register's episodes are evidence for the memory's k = 6 identity decision (successes with
+                   another action and own-action failures add evidence, own-action successes reset it): 'changed'
+                   revokes the consolidated memory, 'near' keeps it with the near-copy centroid. A linked register
+                   is not released while the decision is pending, and the nearest-memory read sees its centroid.
+  SPLIT_INHERIT    a split register starts with the split memory's failed action eliminated and keeps it eliminated
+                   until it commits; reads route through splits as episodes do (address__V014a).
+  LINK_REVOKES     (default True) a linked register's 'changed' verdict revokes the consolidated memory. False: the
+                   verdict ends the link and KEEPS the memory, because the register already answers the stimulus and
+                   the read margin arbitrates (d116: the default 'changed' revoked a near-copy's original, similar14
+                   seed 102). Linked evidence can then only add a near-copy centroid.
+  READ_EXCESS      the nearest-memory read compares each memory's match to the stimulus MINUS the L1-law expected
+                   match of a fresh member to a centroid of that memory's size, S(n) = f R^2 / sqrt(1/n + (1 - 1/n)
+                   f R^2) (S_law; theta_join is built on it). The slow store answers only if its excess beats every
+                   register's by READ_MARGIN. Without it a consolidated centroid of 8 examples (S = 0.664) beats a
+                   young register's centroid of 3 (S = 0.610) by more than the 0.05 margin for the SAME stimulus
+                   (d117 seed 104: register right, reads from T wrong).
+  PERM_N           relabelings of the identity test (two_class_p). Legacy 199 makes the smallest p 0.005, above the
+                   early looks' 0.002: those looks can never split (PermutationTest.organism_early_looks_dead). 1999
+                   puts the floor at 0.0005 (organism_schedule_attainable_1999). Same statistic, vectorised.
+  SPLIT_EXCESS     episode routing through a split compares m - S(n) of the register's own centroid (n = its own
+                   successes) and of the split centroid (n = the failures that formed it), as READ_EXCESS does for
+                   reads. Raw matches favour the larger own list (S(32) = 0.694 vs S(6) = 0.65), so splits rarely
+                   routed (per_cue 16 smoke: 0 routes after a split).
+  IDENTITY2        the two-sided identity decision (v15/DESIGN.md section 5). A destructive "same stimulus, rule
+                   changed" call (overwrite a register in place, revoke a consolidated memory, retire prototypes and
+                   registers near the stimulus) needs POSITIVE evidence: the L1 statistic (mean match of the failures
+                   to the memory's own centroid) must be implausibly high for a near-copy of overlap <= 0.9
+                   (results/l1_near_tables.npz, identity_tables.py), at the same per-look levels as the split side.
+                   Split when the permutation test rejects "same"; otherwise UNDECIDED: at the register's last look the
+                   old memory is DEMOTED to the slow store (its examples, action and centroid become a consolidated
+                   memory, linked to the register, which re-keys and revises), and the decision continues on the linked
+                   evidence up to 16 failures (looks 3, 4, 5, 6, 9, 12, 16; levels 0.002 x 3, 0.011 x 4 on each side),
+                   ending in 'keep' if still undecided. Retiring prototypes or registers near a stimulus happens only
+                   after a positive 'changed' (single-event surprise grants and undecided revisions retire nothing).
+                   Near-copy exclusion in _consol_best is size-aware. d119 traces: every lost similar14 A cue died by
+                   one of these single-event or default-'changed' paths.
+  REENGAGE_PROVISIONAL  (d117, rejected) the re-engaged register commits with read authority but none of the
+                   supersede machinery. It also skips the supersede writes, so weakly written registers answer reads
+                   (capacity registers-only 0.43-0.53)."""
 import os, sys
 _V09 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'v09')
 sys.path.insert(0, _V09)
@@ -69,6 +115,17 @@ _m_lv = _b_learners_v092.LV
 _sleep_v08 = _m_lv._sleep_v08
 from learners_w1 import triple_moments  # noqa: E402
 
+_NEAR = {}
+
+
+def _near_tables():
+    """L1 statistic under the near-copy hypothesis (overlap 0.9), per (own n, failures k); identity_tables.py."""
+    if not _NEAR:
+        z = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results', 'l1_near_tables.npz'))
+        _NEAR.update({key: z[key] for key in z.files})
+    return _NEAR
+
+
 class NurseryV015:
     """The v0.15 learner; see the module docstring. NurseryV015Legacy (all fixes off) equals V014q3k exactly."""
     FIX_RECURRENCE = True
@@ -76,6 +133,260 @@ class NurseryV015:
     FIX_ALPHA_LOOKS = True
     T_ROW_CAP = 1.10
     FIX_DISCONNECT = True
+    REENGAGE_CONSOL = False
+    SPLIT_INHERIT = False
+    REENGAGE_PROVISIONAL = False
+    LINK_REVOKES = True
+    READ_EXCESS = False
+    PERM_N = None
+    SPLIT_EXCESS = False
+    IDENTITY2 = False
+    CONS_LOOKS = {3: 0.002, 4: 0.002, 5: 0.002, 6: 0.011, 9: 0.011, 12: 0.011, 16: 0.011}
+
+    def _l1_stat(self, own, fails):
+        """L1 identity statistic: mean match of the failures to the normalised own centroid (L1Law)."""
+        c = np.sum(own, axis=0)
+        c = c / max(np.linalg.norm(c), 1e-12)
+        return float(np.mean(np.abs(np.stack(fails) @ c.conj())))
+
+    def _near_p(self, n, k, t):
+        """P(T >= t) for failures from a near-copy of overlap 0.9 (upper tail; tables from identity_tables.py)."""
+        tab = _near_tables()
+        x = tab[f"n{min(max(int(n), 3), 32)}_k{min(max(int(k), 3), 16)}"]
+        return float((1 + len(x) - np.searchsorted(x, t, side='left')) / (len(x) + 1))
+
+    def _may_retire(self, w):
+        """IDENTITY2: retirements near a stimulus only after a positive 'changed' decision for register w."""
+        return (not self.IDENTITY2) or int(w) in getattr(self, 'strong_rev', set())
+
+    def _maybe_demote(self, org, w):
+        if self.IDENTITY2 and getattr(self, '_reopen_demote', None) == int(w):
+            self._reopen_demote = None
+            self._demote(org, w)
+
+    def _demote(self, org, w):
+        """IDENTITY2, undecided at the register's last look: before register w is overwritten, its memory moves to the
+        slow store as a consolidated memory (own examples, action, centroid; the own observations and the failures so
+        far are kept for the identity decision, which continues on the linked register's evidence). The register
+        re-keys (n_acc = 0) and revises for the failing stimulus."""
+        w = int(w)
+        t = getattr(self, 'mem_action', {}).get(w)
+        ex = [e for e in getattr(self, 'own_raw', {}).get(w, []) if t is not None and e[2] == t]
+        own = list(getattr(self, 'own_list', {}).get(w, []))
+        if t is None or len(ex) < 3 or len(own) < 3:
+            return
+        self.consol = getattr(self, 'consol', {})
+        k = getattr(self, '_consol_next', max(self.consol, default=-1) + 1)
+        self._consol_next = k + 1
+        c = np.sum(own, axis=0)
+        c = c / max(np.linalg.norm(c), 1e-12)
+        self.consol[k] = {'ex': [(e[0].copy(), e[1].copy(), int(e[2])) for e in ex], 'action': int(t), 'from_reg': w,
+                          'centroid': c, 'clock': int(self.clock), 'own_u': [u.copy() for u in own],
+                          'fail_u': [u.copy() for u in self._fails(w)], 'demoted': True}
+        for dd in ('own_list', 'own_raw', 'run_list'):
+            getattr(self, dd, {}).pop(w, None)
+        self.n_acc[w] = 0
+        if self.REENGAGE_CONSOL:
+            self.cons_link = getattr(self, 'cons_link', {})
+            self.link_u = getattr(self, 'link_u', {})
+            self.cons_link[w] = k
+            self.link_u[w] = []
+            self._cons_fail_add(k, t)
+        self.demoted = getattr(self, 'demoted', 0) + 1
+
+    def _two_class_p(self, O, F, rng):
+        """The identity test: two_class_p's statistic and Monte Carlo p-value; PERM_N relabelings (None: legacy 199,
+        the original implementation)."""
+        if self.PERM_N is None:
+            return two_class_p(O, F, rng)
+        X = np.concatenate([O, F])
+        P = np.abs(X.conj() @ X.T)
+        lab = np.r_[np.zeros(len(O), bool), np.ones(len(F), bool)]
+        L = np.stack([lab] + [rng.permutation(lab) for _ in range(self.PERM_N)])
+        A, Bm = ((~L).astype(float), L.astype(float))
+        na, nb = (A.sum(1), Bm.sum(1))
+        caa = (np.einsum('bi,ij,bj->b', A, P, A) - na) / (na * (na - 1))
+        cbb = np.where(nb > 1, (np.einsum('bi,ij,bj->b', Bm, P, Bm) - nb) / np.maximum(nb * (nb - 1), 1), caa)
+        stat = 0.5 * (caa + cbb) - np.einsum('bi,ij,bj->b', A, P, Bm) / (na * nb)
+        return (float((1 + np.sum(stat[1:] >= stat[0])) / (self.PERM_N + 1)), float(stat[0]))
+
+    def _read_centroids(self):
+        """READ_EXCESS: (centroid, sample count) of every committed register: its own successes and, for a linked
+        register, every stimulus it was engaged for."""
+        own = getattr(self, 'own_list', {}) or {}
+        link = getattr(self, 'link_u', {}) if self.REENGAGE_CONSOL else {}
+        out = []
+        for w in np.flatnonzero(self.carved & self.committed):
+            for U in (own.get(int(w)), link.get(int(w))):
+                if U:
+                    c = np.sum(U, axis=0)
+                    n = np.linalg.norm(c)
+                    if n > 1e-12:
+                        out.append((c / n, len(U)))
+        return out
+
+    # ---- v0.15 integration: prediction error re-engages the fast system ----------------------------------------
+    def _link_register(self, w, cue, mask):
+        """REENGAGE_CONSOL: a register newly engaged (not familiar) for a stimulus that a consolidated memory claims is
+        linked to that memory. If the memory's own action has already failed, the register revises from the start."""
+        self.cons_link = getattr(self, 'cons_link', {})
+        self.link_u = getattr(self, 'link_u', {})
+        m, ck = self._consol_best(cue, mask)
+        if ck is None or m < self.theta_new:
+            self.cons_link.pop(int(w), None)
+            self.link_u.pop(int(w), None)
+            return
+        self.cons_link[int(w)] = ck
+        self.link_u[int(w)] = []
+        failed = getattr(self, 'cons_fail', {}).get(ck)
+        if self.REENGAGE_PROVISIONAL:
+            getattr(self, 'provisional', set()).discard(int(w))
+        if failed:
+            self.revising[int(w)] = set(self.revising.get(int(w), set())) | set(failed)
+            self.reengaged = getattr(self, 'reengaged', 0) + 1
+            if self.REENGAGE_PROVISIONAL:
+                self.provisional = getattr(self, 'provisional', set()) | {int(w)}
+
+    def _cons_fail_add(self, ck, a):
+        """Action a failed on consolidated memory ck's stimulus (once every action has failed, start over)."""
+        self.cons_fail = getattr(self, 'cons_fail', {})
+        f = self.cons_fail.setdefault(ck, set())
+        f.add(int(a))
+        if len(f) >= len(self._codes):
+            self.cons_fail[ck] = {int(a)}
+
+    def _cons_resolved(self, ck):
+        """The identity decision on consolidated memory ck is taken: drop its failures and links. True when a live
+        register was linked to it (that register now holds the stimulus, so no `revoked` entry is needed)."""
+        getattr(self, 'cons_fail', {}).pop(ck, None)
+        link = getattr(self, 'cons_link', {})
+        ws = [w for w, k in link.items() if k == ck]
+        for w in ws:
+            link.pop(w, None)
+            getattr(self, 'link_u', {}).pop(w, None)
+        return any(bool(self.carved[w]) for w in ws)
+
+    def _pending_links(self):
+        """Registers linked to a consolidated memory whose identity decision is pending (not released meanwhile)."""
+        cons, fail = (getattr(self, 'consol', {}) or {}, getattr(self, 'cons_fail', {}))
+        return {int(w) for w, ck in getattr(self, 'cons_link', {}).items() if ck in cons and ck in fail}
+
+    def _link_centroids(self):
+        """Read-path centroids of committed linked registers: the mean of every stimulus they were engaged for."""
+        out = []
+        for w, U in getattr(self, 'link_u', {}).items():
+            if U and self.carved[w] and self.committed[w]:
+                c = np.sum(U, axis=0)
+                n = np.linalg.norm(c)
+                if n > 1e-12:
+                    out.append(c / n)
+        return out
+
+    def _link_evidence(self, cue, mask, w, a, r):
+        """REENGAGE_CONSOL: a linked register's episode is evidence for its consolidated memory's identity decision,
+        exactly as the slow-store episode's is (_noreg_episode): another action succeeding or the memory's own action
+        failing adds the stimulus to fail_u; the own action succeeding resets it. The first own-action failure turns
+        a forming register into a revising one."""
+        link = getattr(self, 'cons_link', {})
+        if w not in link:
+            return
+        ck = link[w]
+        cons = getattr(self, 'consol', {}) or {}
+        if ck not in cons or not self.carved[w]:
+            link.pop(w, None)
+            self.link_u.pop(w, None)
+            return
+        d = cons[ck]
+        t = int(d['action'])
+        u = unit_obs(cue[0], mask[0])
+        self.link_u[w] = (self.link_u.get(w, []) + [u.copy()])[-self.OWN_KEEP:]
+        d.setdefault('fail_u', [])
+        if a == t and r:
+            d['fail_u'] = []
+            return
+        if not r:
+            if a == t or ck in getattr(self, 'cons_fail', {}):
+                self._cons_fail_add(ck, a)
+            if a != t:
+                return
+            if not self.committed[w] and w not in self.revising:
+                self.revising[w] = set(self.tried.pop(w, set())) | set(self.cons_fail[ck])
+                self.reengaged = getattr(self, 'reengaged', 0) + 1
+                if self.REENGAGE_PROVISIONAL:
+                    self.provisional = getattr(self, 'provisional', set()) | {int(w)}
+        d['fail_u'].append(u.copy())
+        verdict = self._cons_decide(d, np.random.default_rng([int(self.clock), int(ck), 115]))
+        if verdict == 'near':
+            c = np.sum(d['fail_u'], axis=0)
+            d.setdefault('nc', []).append(c / max(np.linalg.norm(c), 1e-12))
+            d['fail_u'] = []
+            self.cons_near = getattr(self, 'cons_near', 0) + 1
+            self._cons_resolved(ck)
+        elif verdict == 'keep':
+            self.cons_kept = getattr(self, 'cons_kept', 0) + 1
+            self._cons_resolved(ck)
+        elif verdict == 'changed':
+            if self.REENGAGE_PROVISIONAL or not self.LINK_REVOKES:
+                d['fail_u'] = []
+                self.cons_kept = getattr(self, 'cons_kept', 0) + 1
+            else:
+                del cons[ck]
+                self.reconsolidated = getattr(self, 'reconsolidated', 0) + 1
+            self._cons_resolved(ck)
+
+    def _after_core(self, org, cue, mask, a, r):
+        """After a register episode: split-register elimination (SPLIT_INHERIT), linked-register evidence
+        (REENGAGE_CONSOL)."""
+        w = getattr(self, '_last_w', -1)
+        routed = getattr(self, '_split_routed', None)
+        self._split_routed = None
+        if w < 0:
+            return
+        inh = getattr(self, 'split_inherit', {})
+        if self.SPLIT_INHERIT and w in inh:
+            if self.committed[w] or not self.carved[w]:
+                inh.pop(w, None)
+            elif w not in self.revising:
+                t = set(self.tried.get(w, set()))
+                if routed == w:                                    # V010z3 keyed this episode on the pre-route register
+                    t = set() if r else t | {int(a)}
+                t |= inh[w]
+                self.tried[w] = t if len(t) < len(self._codes) else set(inh[w])
+        if self.REENGAGE_CONSOL:
+            self._link_evidence(cue, mask, w, a, r)
+
+    def _split_reads(self, org, cue, mask, world, reps, rng, base):
+        """SPLIT_INHERIT: a read routes through a split as an episode does (address__V014a): when the nearest register
+        has split centroids and the cue matches one better than the register's own centroid, the committed split
+        register answers."""
+        sp_all, sr = (getattr(self, 'splits', {}) or {}, getattr(self, 'split_reg', {}) or {})
+        carved = np.flatnonzero(self.carved) if self.committed is not None else np.zeros(0, int)
+        if not sp_all or not sr or not carved.size:
+            return base
+        rng = org.rng if rng is None else rng
+        C, M = (np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0))
+        regs = self._regs(org)
+        codes = world.action_codes
+        own = getattr(self, 'own_list', {}) or {}
+        B = self.reps
+        for i in range(C.shape[0]):
+            km = [self.key_match(org, C[i:i + 1], M[i:i + 1], regs[v]) for v in carved]
+            w = int(carved[int(np.argmax(km))])
+            if max(km) < self.theta_new or not sp_all.get(w) or not own.get(w):
+                continue
+            u = unit_obs(C[i], M[i])
+            c = np.sum(own[w], axis=0)
+            c = c / max(np.linalg.norm(c), 1e-12)
+            ms = [abs(np.vdot(s, u)) for s in sp_all[w]]
+            j = int(np.argmax(ms))
+            tgt = sr.get((w, j))
+            if ms[j] <= abs(np.vdot(c, u)) or tgt is None or tgt == w or not (self.carved[tgt] and self.committed[tgt]):
+                continue
+            with organ_off(org):
+                fin, _ = settle_gated(init_state(rng, B, org.N), org, rng, org.phys.query_steps, np.repeat(C[i:i + 1], B, 0), np.repeat(M[i:i + 1], B, 0), mu_extra=self.engage(org, regs, tgt))
+            base[i] = int(mouth_scores(fin, codes).mean(0).argmax())
+            self.split_reads = getattr(self, 'split_reads', 0) + 1
+        return base
 
     # ---- v0.15 helpers -----------------------------------------------------------------------------------------
     def _cap_T_rows(self, T):
@@ -190,6 +501,7 @@ class NurseryV015:
             if self.cus[w] >= np.log(1.0 / self.ALPHA) and self._confirm_change(w):
                 self.cus[w] = 0.0
                 self.cusum_reopens = getattr(self, 'cusum_reopens', 0) + 1
+                self._maybe_demote(org, w)
                 self.archive = [e for e in self.archive if not (e['reg'] == w and e['action'] == t)]
                 self.committed[w] = False
                 self.streak[w] = 0
@@ -274,18 +586,33 @@ class NurseryV015:
         late = k >= self.K_REV
         a = self.ALPHA_LATE if late else self.ALPHA_EARLY
         rng = np.random.default_rng([int(self.clock), int(w), 102])
-        p, d = two_class_p(np.stack(own), np.stack(fails), rng)
+        p, d = self._two_class_p(np.stack(own), np.stack(fails), rng)
         self.sep_checks = getattr(self, 'sep_checks', []) + [(int(w), k, len(own), round(p, 3), round(d, 4), bool(late))]
         if p <= a:
             c = np.sum(fails, axis=0)
             c = c / max(np.linalg.norm(c), 1e-12)
             self.splits = getattr(self, 'splits', {})
             self.splits.setdefault(int(w), []).append(c)
+            if self.SPLIT_EXCESS:
+                self.split_n = getattr(self, 'split_n', {})
+                self.split_n.setdefault(int(w), []).append(len(fails))
             self.splits_made = getattr(self, 'splits_made', 0) + 1
             self.cus[w] = 0.0
             getattr(self, 'run_list', {}).pop(w, None)
             self.authority = getattr(self, 'authority', set()) | {int(w)}
             return False
+        if self.IDENTITY2:                                   # two-sided: positive evidence of the same stimulus
+            pn = self._near_p(len(own), k, self._l1_stat(own, fails))
+            self.near_checks = getattr(self, 'near_checks', []) + [(int(w), k, len(own), round(pn, 4), bool(late))]
+            if pn <= a:
+                self.strong_rev = getattr(self, 'strong_rev', set()) | {int(w)}
+                self.strong_changes = getattr(self, 'strong_changes', 0) + 1
+                return True
+            if not late:
+                self.misroute_defers = getattr(self, 'misroute_defers', 0) + 1
+                return False
+            self._reopen_demote = int(w)                     # undecided: revise, demoting the old memory first
+            return True
         if not late:
             self.misroute_defers = getattr(self, 'misroute_defers', 0) + 1
             return False
@@ -298,8 +625,27 @@ class NurseryV015:
         k = len(F)
         if k < 3:
             return None
+        if self.IDENTITY2:                                   # two-sided, longer horizon (CONS_LOOKS)
+            own = np.stack(d['own_u']) if d.get('own_u') else own
+            lv = self.CONS_LOOKS.get(k)
+            if k > max(self.CONS_LOOKS):
+                d['fail_u'] = []
+                return 'keep'
+            if lv is None:
+                return None
+            p, _ = self._two_class_p(own, F, rng)
+            pn = self._near_p(len(own), k, self._l1_stat(own, F))
+            self.cons_checks = getattr(self, 'cons_checks', []) + [(k, round(p, 4), round(pn, 4))]
+            if p <= lv:
+                return 'near'
+            if pn <= lv:
+                return 'changed'
+            if k == max(self.CONS_LOOKS):
+                d['fail_u'] = []
+                return 'keep'
+            return None
         late = k >= self.K_REV
-        p, _ = two_class_p(own, F, rng)
+        p, _ = self._two_class_p(own, F, rng)
         self.cons_checks = getattr(self, 'cons_checks', []) + [(k, round(p, 3), bool(late))]
         if p <= (self.ALPHA_LATE if late else self.ALPHA_EARLY):
             return 'near'
@@ -311,6 +657,12 @@ class NurseryV015:
         if k is None or m < self.theta_new:
             return (m, k)
         u = unit_obs(cue[0], mask[0])
+        if self.IDENTITY2:                                   # size-aware: a near-copy centroid of k failures vs 8 examples
+            mc = m - S_law(len(self.consol[k]['ex']))
+            for c in self.consol[k].get('nc', []):
+                if abs(np.vdot(c, u)) - S_law(self.K_REV) > mc:
+                    return (0.0, None)
+            return (m, k)
         for c in self.consol[k].get('nc', []):
             if abs(np.vdot(c, u)) > m:
                 return (0.0, None)
@@ -336,7 +688,10 @@ class NurseryV015:
         ns = getattr(self, 'near_seen', {}) or {}
         win = 2 * self._stale_k() if len(getattr(self, '_rec', [])) >= 8 else 10 ** 9
         recent = {int(v) for v, t in ns.items() if self.clock - t <= win}
-        return self._contested__V014j() | recent
+        out = self._contested__V014j() | recent
+        if self.REENGAGE_CONSOL:
+            out |= self._pending_links()
+        return out
 
     # _contested: version of V014j [v09/learners_v014_dev.py:878]
     def _contested__V014j(self):
@@ -414,10 +769,14 @@ class NurseryV015:
             return None
         self._last_match, self._matches = (float(m), {})
         cm, ck = self._consol_best(cue, mask)
+        pending = None
         if cm >= self.theta_new:
-            self.consol_hits = getattr(self, 'consol_hits', 0) + 1
-            self._gate_reason, self._gate_cons = ('consol', ck)
-            return (-1, False)
+            if self.REENGAGE_CONSOL and ck in getattr(self, 'cons_fail', {}):
+                pending = ck                                 # its own action failed: due a register (stale, release)
+            else:
+                self.consol_hits = getattr(self, 'consol_hits', 0) + 1
+                self._gate_reason, self._gate_cons = ('consol', ck)
+                return (-1, False)
         unc = np.flatnonzero(~self.committed & al)
         stale = unc[self.clock - self.last_use[unc] >= self._stale_k()] if unc.size else unc
         if stale.size:
@@ -425,6 +784,11 @@ class NurseryV015:
         v = self._try_release(org, regs)
         if v is not None:
             return (v, False)
+        if pending is not None:                              # no register to be had: the slow store answers
+            self.consol_hits = getattr(self, 'consol_hits', 0) + 1
+            self.reengage_refused = getattr(self, 'reengage_refused', 0) + 1
+            self._gate_reason, self._gate_cons = ('consol', pending)
+            return (-1, False)
         self.refused_evict = getattr(self, 'refused_evict', 0) + 1
         self._gate_reason = 'refused'
         return (-1, False)
@@ -538,6 +902,8 @@ class NurseryV015:
                     rv.pop(j)
                     self.recon_registers = getattr(self, 'recon_registers', 0) + 1
                     break
+        if self.REENGAGE_CONSOL and w is not None and w >= 0 and not familiar:
+            self._link_register(w, cue, mask)
         return self._instrument__TwoSystemV08(cue_idx, w, familiar, cue, mask)
 
     # _instrument: version of TwoSystemV08 [v08/learners_v08.py:71]
@@ -597,8 +963,11 @@ class NurseryV015:
                 d.setdefault('nc', []).append(c)
                 d['fail_u'] = []
                 self.cons_near = getattr(self, 'cons_near', 0) + 1
+                if self.REENGAGE_CONSOL:
+                    self._cons_resolved(ck)
             elif verdict == 'changed':
-                self.revoked = getattr(self, 'revoked', []) + [(d['centroid'], {int(d['action'])})]
+                if not (self.REENGAGE_CONSOL and self._cons_resolved(ck)):
+                    self.revoked = getattr(self, 'revoked', []) + [(d['centroid'], {int(d['action'])})]
                 del cons[ck]
                 self.reconsolidated = getattr(self, 'reconsolidated', 0) + 1
         return (a, r)
@@ -636,6 +1005,8 @@ class NurseryV015:
             c, f = self.neg[i]
             f = {a} if len(f | {a}) >= len(codes) else f | {a}
             self.neg[i] = [c + u, f]
+        if self.REENGAGE_CONSOL and reason == 'consol' and ck in cons and not r and (a == int(cons[ck]['action']) or ck in getattr(self, 'cons_fail', {})):
+            self._cons_fail_add(ck, a)
         if reason == 'consol' and ck in cons:
             d = cons[ck]
             t = int(d['action'])
@@ -651,9 +1022,12 @@ class NurseryV015:
                     d.setdefault('nc', []).append(c)
                     d['fail_u'] = []
                     self.cons_near = getattr(self, 'cons_near', 0) + 1
+                    if self.REENGAGE_CONSOL:
+                        self._cons_resolved(ck)
                 elif verdict == 'changed':
                     failed = {t} | (set(self.neg[i][1]) if i is not None and i < len(self.neg) else set())
-                    self.revoked = getattr(self, 'revoked', []) + [(d['centroid'], failed)]
+                    if not (self.REENGAGE_CONSOL and self._cons_resolved(ck)):
+                        self.revoked = getattr(self, 'revoked', []) + [(d['centroid'], failed)]
                     del cons[ck]
                     self.reconsolidated = getattr(self, 'reconsolidated', 0) + 1
         self.log.append((int(cue_idx), a, int(r), -1, int(self.committed.sum())))
@@ -756,6 +1130,8 @@ class NurseryV015:
     def _release__V014y(self, org, regs, v, ex, t):
         self._release__V014r(org, regs, v, ex, t)
         getattr(self, 'splits', {}).pop(int(v), None)
+        if self.SPLIT_EXCESS:
+            getattr(self, 'split_n', {}).pop(int(v), None)
         sr = getattr(self, 'split_reg', {})
         for key in [k for k, tgt in sr.items() if k[0] == int(v) or tgt == int(v)]:
             sr.pop(key, None)
@@ -915,8 +1291,9 @@ class NurseryV015:
             self.auth_action[w] = a
             self.mem_action[w] = a
             self.archive = [e for e in self.archive if not (e['reg'] == w and e['action'] != a)]
-            self._retire_prototypes(cue[0], mask[0], keep_action=a)
-            self._retire_stale(org, cue, mask, w, proto_act)
+            if self._may_retire(w):
+                self._retire_prototypes(cue[0], mask[0], keep_action=a)
+                self._retire_stale(org, cue, mask, w, proto_act)
             self.surprise_supersedes = getattr(self, 'surprise_supersedes', 0) + 1
 
     # _surprise_source: version of V010x [v09/learners_v010_dev.py:972]
@@ -997,12 +1374,18 @@ class NurseryV015:
         c = c / max(np.linalg.norm(c), 1e-12)
         m_own = abs(np.vdot(c, u))
         ms = [abs(np.vdot(s, u)) for s in sp]
+        if self.SPLIT_EXCESS:                                # size-aware: m - S(n) for both centroids (L1Law)
+            sn = getattr(self, 'split_n', {}).get(int(w), [])
+            m_own = m_own - S_law(len(own))
+            ms = [m - S_law(sn[i] if i < len(sn) else self.K_REV) for i, m in enumerate(ms)]
         j = int(np.argmax(ms))
         if ms[j] <= m_own:
             return (w, fam)
         self.split_reg = getattr(self, 'split_reg', {})
         tgt = self.split_reg.get((int(w), j))
         if tgt is not None and self.carved[tgt] and (tgt != w):
+            if self.SPLIT_INHERIT:
+                self._split_routed = int(tgt)
             self._last_w = tgt
             self.split_routes = getattr(self, 'split_routes', 0) + 1
             return (int(tgt), True)
@@ -1011,6 +1394,13 @@ class NurseryV015:
             return (w, fam)
         tgt = int(free[0])
         self.split_reg[int(w), j] = tgt
+        if self.SPLIT_INHERIT and getattr(self, 'mem_action', {}).get(int(w)) is not None:
+            self.split_inherit = getattr(self, 'split_inherit', {})
+            self.split_inherit[tgt] = {int(self.mem_action[int(w)])}
+            self.tried = getattr(self, 'tried', {})
+            self.tried[tgt] = set(self.split_inherit[tgt])
+            self._split_routed = tgt
+            self.split_inherits = getattr(self, 'split_inherits', 0) + 1
         self._last_w = tgt
         self.split_routes = getattr(self, 'split_routes', 0) + 1
         return (tgt, False)
@@ -1119,7 +1509,14 @@ class NurseryV015:
             r0 = self._evict_gate(org, cue, mask, self._regs(org))
             if r0 is not None and r0[0] < 0:
                 return self._noreg_episode(org, cue_idx, cue, mask, world, reward_fn)
-        return self.episode__V014u(org, cue_idx, cue, mask, world, reward_fn)
+        a, r = self.episode__V014u(org, cue_idx, cue, mask, world, reward_fn)
+        if (self.REENGAGE_CONSOL or self.SPLIT_INHERIT) and not self.frozen:
+            self._after_core(org, cue, mask, a, r)
+        if self.IDENTITY2:
+            sr = getattr(self, 'strong_rev', set())
+            for v in [v for v in sr if self.committed[v] or not self.carved[v]]:
+                sr.discard(v)                                # a positive revision is consumed once committed
+        return (a, r)
 
     # episode: version of V014u [v09/learners_v014_dev.py:473]
     def episode__V014u(self, org, cue_idx, cue, mask, world, reward_fn):
@@ -1213,6 +1610,7 @@ class NurseryV015:
             self.eps_run[w] = eps
             if self.cus[w] >= np.log(1.0 / self.ALPHA) and self._confirm_change(w):
                 self.cus[w] = 0.0
+                self._maybe_demote(org, w)
                 n_s = getattr(self, 'surprise_supersedes', 0)
                 self._surprise_grant(org, w, a, cue, mask, world, t)
                 if getattr(self, 'surprise_supersedes', 0) > n_s:
@@ -1332,7 +1730,8 @@ class NurseryV015:
         if w < 0:
             return (a, r)
         if getattr(self, 'superseded', 0) > n_sup and old_mem is not None and (old_mem != a):
-            self._retire_stale(org, cue, mask, w, old_mem)
+            if self._may_retire(w):
+                self._retire_stale(org, cue, mask, w, old_mem)
         elif r and (not was_c) and (not self.committed[w]) and (proto_act is not None) and (proto_act != a) and (proto_n >= self.commit_streak):
             self._surprise_grant(org, w, a, cue, mask, world, proto_act)
         return (a, r)
@@ -1417,7 +1816,7 @@ class NurseryV015:
                 self.amb_last[w_pre] = (cue[0].copy(), mask[0].copy())
             else:
                 self.amb_last.pop(w_pre, None)
-        if getattr(self, 'superseded', 0) > n_sup:
+        if getattr(self, 'superseded', 0) > n_sup and self._may_retire(self._last_w):
             w = self._last_w
             for v in np.flatnonzero(self.carved):
                 if v != w and self.key_match(org, cue, mask, regs[v]) >= self.theta_protect:
@@ -1552,8 +1951,13 @@ class NurseryV015:
                 self.streak[w] = self.commit_streak
                 with organ_off(org):
                     self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, mu_extra)
-                self._retire_prototypes(cue[0], mask[0], keep_action=a)
-                self.superseded = getattr(self, 'superseded', 0) + 1
+                if self.REENGAGE_PROVISIONAL and w in getattr(self, 'provisional', set()):
+                    self.provisional.discard(w)              # commit with read authority, no supersede clean-up
+                    self.authority = getattr(self, 'authority', set()) | {w}
+                    self.provisional_commits = getattr(self, 'provisional_commits', 0) + 1
+                else:
+                    self._retire_prototypes(cue[0], mask[0], keep_action=a)
+                    self.superseded = getattr(self, 'superseded', 0) + 1
             elif not was_committed:
                 self._archive(cue, mask, a, w)
                 self.streak[w] += 1
@@ -1573,6 +1977,7 @@ class NurseryV015:
                 self.log.append((int(cue_idx), a, int(r), 4, int(self.committed.sum())))
                 return (a, r)
             if was_committed:
+                self._maybe_demote(org, w)
                 self.archive = [e for e in self.archive if not (e['reg'] == w and self._cue_cos(e['cue'], e['mask'], cue[0], mask[0]) >= self.theta_new)]
                 if self.supersede_enabled:
                     self.revising[w] = {a}
@@ -1622,6 +2027,8 @@ class NurseryV015:
     # respond: version of V014q3 [v09/learners_v014_dev.py:1317]
     def respond__V014q3(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
         base = self.respond__V010z(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        if self.SPLIT_INHERIT:
+            base = self._split_reads(org, cue, mask, world, reps, rng, base)
         cons = getattr(self, 'consol', {}) or {}
         if not cons or self.committed is None:
             return base
@@ -1636,6 +2043,8 @@ class NurseryV015:
                 n = np.linalg.norm(c)
                 if n > 1e-12:
                     rc.append(c / n)
+        if self.REENGAGE_CONSOL:
+            rc += self._link_centroids()
         codes = world.action_codes
         B = self.reps
         q = np.zeros(org.N)
@@ -1645,8 +2054,13 @@ class NurseryV015:
             if k is None or m_c < self.theta_new:
                 continue
             u = unit_obs(C[i], M[i])
-            m_r = max((abs(np.vdot(c, u)) for c in rc), default=0.0)
-            if m_c > m_r + self.READ_MARGIN:
+            if self.READ_EXCESS:
+                x_r = max((abs(np.vdot(c, u)) - S_law(n) for c, n in self._read_centroids()), default=-1.0)
+                t_read = m_c - S_law(len(cons[k]['ex'])) > x_r + self.READ_MARGIN
+            else:
+                m_r = max((abs(np.vdot(c, u)) for c in rc), default=0.0)
+                t_read = m_c > m_r + self.READ_MARGIN
+            if t_read:
                 fin, _ = self._settle_store_only(init_state(rng, B, org.N), org, rng, org.phys.query_steps, np.repeat(C[i:i + 1], B, 0), np.repeat(M[i:i + 1], B, 0))
                 base[i] = int(mouth_scores(fin, codes).mean(0).argmax())
                 self.cons_reads = getattr(self, 'cons_reads', 0) + 1
@@ -2125,3 +2539,43 @@ class NurseryV015Legacy(NurseryV015):
 class NurseryV015NoDisconnect(NurseryV015):
     """v0.15 with FIX_DISCONNECT off (one-factor ablation of the largest behavioural change)."""
     FIX_DISCONNECT = False
+
+
+class NurseryV015R(NurseryV015):
+    """v0.15 with both integration flags: prediction error re-engages the fast system (DESIGN.md section 4)."""
+    REENGAGE_CONSOL = True
+    SPLIT_INHERIT = True
+
+
+class NurseryV015RConsol(NurseryV015):
+    """One-factor: REENGAGE_CONSOL only."""
+    REENGAGE_CONSOL = True
+
+
+class NurseryV015R2(NurseryV015):
+    """REENGAGE_CONSOL with the provisional register (d117; rejected, DESIGN.md section 4). SPLIT_INHERIT off."""
+    REENGAGE_CONSOL = True
+    REENGAGE_PROVISIONAL = True
+
+
+class NurseryV015R3(NurseryV015):
+    """REENGAGE_CONSOL, full revising mode, linked evidence never revokes (defined; not measured)."""
+    REENGAGE_CONSOL = True
+    LINK_REVOKES = False
+
+
+class NurseryV015U(NurseryV015):
+    """The unified identity candidate (d119): re-engagement, two-sided identity decision with demotion, size-aware
+    reads, near-copy exclusion and split routing, attainable permutation test. DESIGN.md section 5."""
+    REENGAGE_CONSOL = True
+    READ_EXCESS = True
+    PERM_N = 1999
+    SPLIT_EXCESS = True
+    IDENTITY2 = True
+
+
+class NurseryV015R4(NurseryV015):
+    """REENGAGE_CONSOL, full revising mode, linked evidence never revokes, size-aware read (d118; DESIGN.md s. 4)."""
+    REENGAGE_CONSOL = True
+    LINK_REVOKES = False
+    READ_EXCESS = True

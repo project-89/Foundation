@@ -97,3 +97,196 @@ identity decision only decides what happens to the slow-store memory.
 - The k = 6 decision then only chooses between revoking the consolidated memory (genuine change) and keeping it
   (near-copy).
 - For false splits: give the split register the eliminated actions, and route reads through splits.
+
+## 4. Prediction error re-engages the fast system (built: `NurseryV015R`)
+
+**Why seed 104 failed, read from the code.**
+- `commit_streak` is 6. In seed 104, the revised cue's consolidated memory had no register. The registers were not
+  full, so the cue got a free register in FORMING mode.
+- T proposed the old action. A forming register's elimination list is cleared on every success, so the old action
+  came back after each success: failures at 6 and 7.
+- Its successes (episodes 5, 8, 9, 10) never made 6 in a row. It never committed, and reads fell through to T's old
+  answer.
+- No identity evidence reached the consolidated memory, because only the slow-store episode (`_noreg_episode`)
+  reports to it.
+
+**What was built (two class flags; `NurseryV015R` sets both, `NurseryV015RConsol` only the first).**
+- `REENGAGE_CONSOL`
+  - **Link.** A register newly engaged for a stimulus that a consolidated memory claims (`_consol_best`, which
+    respects near-copy centroids) is linked to that memory.
+  - **Re-engage.** When the memory's own action fails, either on the slow store or on a linked register, the stimulus
+    is due a register.
+    - The eviction gate skips the slow-store diversion for it and offers a stale register, then a release (the gate's
+      usual way to make room; release keeps its T-answers-7/8 safety test). If neither exists, the slow store answers
+      as before.
+    - The register runs in revising mode with every failed action excluded, so its first success commits it.
+  - **Evidence.** A linked register's episodes count toward the memory's identity decision exactly as slow-store
+    episodes do. Another action's success, or an own-action failure, adds the stimulus to `fail_u`. An own-action
+    success resets it.
+  - **Decision.** The k = 6 decision only settles the slow store: 'changed' revokes the consolidated memory, 'near'
+    keeps it with the near-copy centroid. When a live register holds the stimulus, no `revoked` entry is made.
+  - **Protection.** While the decision is pending, the linked register is contested, so it is not released.
+  - **Reads.** The nearest-memory read sees the linked register's centroid (all stimuli it was engaged for), so the
+    existing 0.05 margin sends the same stimulus to the register and a near-copy's original stimulus to T.
+- `SPLIT_INHERIT`
+  - A split register starts with the split memory's failed action eliminated, and keeps it eliminated until it
+    commits.
+  - Reads route through splits as episodes do (`address__V014a`).
+- Both flags off (`NurseryV015`, `NurseryV015Legacy`): unchanged. `NurseryV015Legacy` still replays V014q3k exactly
+  (smoke 49/49, similar14 seed 104 195/195, similar14 seed 102 583/583).
+
+**Expected limit.** A false split on a genuine change (seed 102) is not repaired by `SPLIT_INHERIT`.
+- After the split, a test stimulus routes to the split register only if it matches the split centroid (6 failures)
+  better than the register's own centroid (32 successes). For identically distributed stimuli, the larger sample
+  usually wins.
+- A per_cue 16 smoke run (seed 104) showed this: split at failure 6, then 0 split routes in the remaining 4
+  episodes.
+
+**d116 results** (dev seeds 101–104, per_cue 96; scored by `v15/score_dev.py`).
+
+| suite | d115 `NurseryV015` | d116 `NurseryV015R` (both flags) | d116 `NurseryV015RConsol` (re-engagement only) |
+|---|---|---|---|
+| capacity A24 | 0.853 / 0.857 / 0.925 / 0.778, mean 0.853 | 0.904 / 0.815 / 0.915 / 0.777, mean 0.853 | — |
+| slow store alone | mean 0.760 | mean 0.774 | — |
+| similar14 A kept | 0.797 / 0.647 / 0.662 / 0.552, mean 0.665 | 0.691 / 0.418 / 0.748 / 0.468, mean **0.581** | 0.797 / **0.448** / 0.662 / 0.552, mean 0.615 |
+| R5 | 2/4 (102, 104 fail) | **3/4**: 104 passes, new 0.975, first success at episode 3 | — |
+| R5_SLEEP | 2/4 | 3/4: 104 new 0.975, old 0.008 | — |
+
+- **Seed 104's R5 is repaired as designed.**
+  - The re-engaged register found the new action at episode 3 and committed on that success.
+  - The k = 6 decision then revoked the stale consolidated memory (p = 0.45, 0.45, 0.70, 0.70).
+- **Seed 102's R5 is unchanged**: a false split at failure 6, as expected.
+- **`SPLIT_INHERIT` costs similar-cue retention and buys nothing.** Seed 101 fell from 0.797 to 0.691, and split
+  routes rose from 18 to 39. The re-engagement-only arm is identical to d115 there. It stays off.
+- **Re-engagement itself destroyed near-copy originals** on similar14 seed 102: cues 2 and 3 dropped by 0.97. The
+  trace is in `v09/probe_d116_similar_trace.py` and `v09/artifacts/dev/probe_d116_RConsol_102.log`.
+  1. An S cue (a near-copy of an A cue, code overlap about 0.85) got a register linked to the A cue's consolidated
+     memory.
+  2. T proposed the A action, which failed. The register turned into revising mode, and its first success ran the
+     supersede clean-up, which retires prototypes of other actions near the stimulus.
+  3. Its successes fed the identity test: p = 0.02, 0.005, 0.005 at k = 3–5 (threshold 0.002) and 0.05 at k = 6
+     (threshold 0.044). It never separated, so the decision defaulted to 'changed' and revoked the A memory. No
+     consolidated memory was left at the end, and the A cue had no register.
+- **Conclusion.** The proposal's "k = 6 decides revoke vs keep" is unsafe once a register already serves the stimulus.
+  - The default ('changed') destroys a near-copy's original whenever the test lacks power. The consolidated memory
+    keeps only 8 examples.
+  - It gains little for a genuine change, because the register answers and the read margin arbitrates.
+  - The first fix tried was `REENGAGE_PROVISIONAL` (class `NurseryV015R2`). The re-engaged register commits on its
+    first success with read authority and no supersede clean-up. Linked evidence can add a near-copy centroid but
+    never revokes. Measured as d117.
+
+**d117 (`NurseryV015R2`): rejected.**
+
+| suite | result | compared with |
+|---|---|---|
+| capacity A24 | 0.766 / 0.790 / 0.869 / 0.744, mean **0.792** | d115 0.853 |
+| registers alone | 0.43–0.53 | d116 0.53–0.60 |
+| similar14 A kept | 0.797 / 0.588 / 0.662 / 0.552, mean 0.650 | seed 102 recovers most of the revocation loss |
+| R5 | 2/4 | 104 fails again |
+
+- **Capacity.** Skipping the supersede machinery also skipped the supersede WRITES, which make a committed register
+  answer reliably. Weakly written registers with read authority then answered reads.
+- **Seed 104.** The register found the new action at episode 3, but the reads came from T.
+  - With the consolidated memory kept, the nearest-memory read compared the consolidated centroid (8 examples) with
+    the register's young centroid (a few examples).
+  - For the SAME stimulus, the expected match grows with sample count: S(8) = 0.664 against S(3) = 0.610. That gap
+    beats the 0.05 margin by itself.
+
+**The size-aware read (`READ_EXCESS`, L1 law).** The canon already gives the expected match of a fresh member stimulus
+to a centroid of n unit observations: S(n) = f R² / √(1/n + (1 − 1/n) f R²). This is `S_law`, which `theta_join` is
+built on. The read compares each memory's EXCESS, m − S(n), and the slow store answers only if its excess beats every
+register's by READ_MARGIN.
+- The same stimulus gives both memories an excess near 0, so the register answers.
+- A near-copy (code overlap about 0.85) falls about 0.1 below, so the original's memory answers.
+
+**d118 = `NurseryV015R4`:** `REENGAGE_CONSOL`, full revising mode (supersede writes and clean-up), `LINK_REVOKES =
+False` and `READ_EXCESS`. (`NurseryV015R3`, the same without `READ_EXCESS`, was stopped one minute into its run. It
+would hit the d117 read failure on seed 104.)
+
+## 5. One identity model (2026-10-16, overnight; Michael: "line up all 3 next … close the gap on our substrate learning")
+
+Three steps: a decision-level feasibility probe, Lean for the identity model, then rebuilding the learner's
+same/different decisions on that model.
+
+### 5.1 The identity test could not do what its schedule said
+
+`two_class_p` uses 199 relabelings, so its smallest p-value is 1/200 = 0.005.
+- The schedule's early looks (failures 3–5) test at 0.002, so they could never split. In effect the schedule was one
+  look at failure 6, at level 0.044.
+- Proven in Lean: `PermutationTest.organism_early_looks_dead`.
+- In d115 similar14, many near-copy looks sat at the floor p = 0.005 at failures 3–5 (seed 104: register 6 twice,
+  register 8 twice, register 0 once) and could not split.
+- The consolidated-memory decision (8 examples) is worse. At 3 failures there are only C(11,3) = 165 relabelings, so
+  no permutation test, exact or not, reaches 0.002 (`consolidated_first_look_dead`).
+
+### 5.2 Feasibility probe (`probe_identity_power.py`, no organism; the W1 noise model at the organism's sample sizes)
+
+P(split by failure 6) under the organism's schedule, 600 trials per cell:
+
+| failures from | own 8: 199 relabelings | own 8: exact | own 8: L1 test | own 32: 199 relabelings |
+|---|---|---|---|---|
+| same stimulus (false split) | 0.057 | 0.057 | 0.055 | 0.035 |
+| near-copy, overlap 0.95 | 0.29 | 0.31 | 0.32 | 0.41 |
+| overlap 0.90 | 0.55 | 0.58 | 0.61 | 0.78 |
+| overlap 0.85 | 0.79 | 0.79 | 0.80 | 0.90 |
+| overlap 0.80 (similar14's ρ) | 0.88 | 0.89 | 0.91 | — |
+
+With looks up to 16 failures (`identity_power_long_400`, own 8), power at overlap 0.85 is 0.93–0.95 and at overlap 0.8
+it is 0.97. False splits stay ≤ 0.05.
+
+- **No test fixes near-copies at 6 failures.** A better statistic gains about 3 points. With the default 'changed',
+  about 20 % of overlap-0.85 near-copies (12 % at 0.8) have their original memory overwritten.
+- **Evidence helps.** Both more own examples and more failures help a lot. Re-engagement makes behaviour fast, so the
+  identity decision no longer has to finish at failure 6.
+- **The permutation test only controls false splits. Nothing bounds a wrongful 'changed'.** The L1 law gives the
+  statistic's distribution under a near-copy hypothesis too, so the destructive side can have its own error budget.
+
+### 5.3 Lean (commit `34b7bb9c9`; lake build + gen_views OK, 803 nodes, standard axioms)
+
+- **`PermutationTest`, attainability.**
+  - `perm_pvalue_ge_floor`, `perm_look_dead`, `exact_perm_pvalue_ge_floor`: a p-value is never below its floor, so a
+    look at a lower level never rejects.
+  - `organism_early_looks_dead`, `consolidated_first_look_dead`: the two defects above.
+  - `organism_schedule_attainable_1999`: with 1999 relabelings every level is attainable.
+- **`L1Law` (new).**
+  - S(n) = ρ/√(ρ + (1 − ρ)/n) is the moment ratio of a fresh observation against an n-observation memory
+    (`sLaw_eq_moment_ratio`).
+  - S(1) = ρ, S grows with n (`sLaw_mono`, `sLaw_strictMono`), and S(n) ≤ √ρ.
+  - The raw nearest-memory read prefers the larger memory (`rawRead_prefers_larger`). For the organism this gap
+    exceeds the 0.05 margin (`organism_raw_read_gap`, 8 vs 3 examples).
+  - The size-aware read is unbiased (`excessRead_unbiased`), and a near-copy's original keeps its memory
+    (`excessRead_nearCopy`).
+- **Finding.** The canon's f = 2/3 (`F_OBS`) is the nominal visible fraction. The W1 world shows exactly 11 of 16
+  sites, so f = 11/16, a 3 % difference in every L1 constant. Not changed yet.
+
+### 5.4 How near-copy originals are lost (d119 traces, `v09/probe_d119_similar_loss.py`, `artifacts/dev/probe_d119_*`)
+
+Every lost A cue in the d115 baseline (seeds 102, 103, 104) and in R4 seed 102 died by one of four single-event or
+default-'changed' paths. Each acts as if "a stimulus close to X IS X". The thresholds involved (0.5, 0.7,
+`theta_join`) all sit below a near-copy's expected match.
+
+1. **Reopen in place on the default 'changed'.** S cue 30 fails on A cue 0's register. CUSUM triggers, and the
+   identity check gives p = 0.09 at failure 7, so the register is overwritten (seed 103 cue 0). Also seed 104 cue 5 and
+   R4 seed 102 cue 3.
+2. **Surprise grants.** One success of an S cue with a different action retires the A cue's coarse prototypes
+   (`_retire_prototypes`) and the registers serving it (`_retire_stale`). Seeds 104 (cues 1, 5) and 102 (cue 2).
+3. **Losing familiarity.** After its prototypes were retired, A cue 3's stimulus no longer counted as familiar. The
+   read skipped its intact register (key match 0.77, correct action) and answered from T_rule, which by then held the
+   S cue's prototype (seed 102 cue 3).
+4. **Release for room, then misread.** A cue 2's register was released to make room for S cue 32. Reads then went to
+   S cue 32's authority register, or a noisy raw-match near-copy exclusion hid the consolidated memory (seed 102,
+   baseline and R4).
+
+### 5.5 The candidate `NurseryV015U` (flag `IDENTITY2` plus the earlier flags)
+
+- **Two-sided identity decision.**
+  - Split when the permutation test (1999 relabelings) rejects "same".
+  - Call 'changed' (overwrite in place, revoke, retire) only when the L1 statistic is implausibly high for a near-copy
+    of overlap ≤ 0.9 (`identity_tables.py`), at the same per-look levels. Check at 6 failures, 32 own examples:
+    P('changed') = 0.047 for overlap 0.9 (budget 0.044), 0.007 for 0.8, and 0.64 for the same stimulus.
+  - Otherwise undecided: at the register's last look its memory is DEMOTED to the slow store. It becomes a consolidated
+    memory with its examples, own observations and failures so far, linked to the register, which re-keys and revises.
+    The decision continues on linked evidence up to 16 failures (looks 3, 4, 5, 6, 9, 12, 16) and ends in 'keep'.
+- **Retirements only after a positive 'changed'.** Surprise grants and undecided revisions retire nothing.
+- **Re-engagement**, the **size-aware read**, **near-copy exclusion** and **split routing**. Split inheritance stays
+  off.
