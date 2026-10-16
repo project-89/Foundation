@@ -37,13 +37,33 @@ from twin_notebook import NotebookTwinU3  # noqa: E402
 # (lam, clamp, organ on, hidden-quiet start). lam is capped at 8: explicit Euler needs dt * |mu_eff| < 2, and
 # |mu_eff| = 0.2 + 2 lam A_win; with transients above A_win ~ 6 the integrator leaves its stable range.
 # d132 smoke (capacity 101): lam 8 diverged (module power pinned at the amplitude clip, 72), so lam <= 3 here.
-VARIANTS = [(1.0, 96.0, False, False), (2.0, 96.0, False, False), (3.0, 96.0, False, False), (1.0, 12.0, False, False),
-            (3.0, 12.0, False, False), (1.0, 96.0, True, False), (2.0, 96.0, True, False), (3.0, 96.0, True, False),
-            (3.0, 96.0, False, True), (3.0, 96.0, True, True)]
+# 5th element: SYNAPTIC SCALING of the keys. The L1 law says a key averaged over n presentations matches a fresh
+# presentation of its own stimulus at S(n) (L1Law.lean sLaw), so a mature register out-drives a young one on a raw
+# match (rawRead_prefers_larger). Scaling register m's sensory coupling rows by S(1)/S(n_m) keeps the expected own
+# drive constant in n: the ratio read m / S(n), unbiased under the same-stimulus hypothesis like the notebook's
+# m - S(n). Physically a homeostatic rescaling of a register's input couplings (synaptic scaling).
+VARIANTS = [(1.0, 96.0, False, False, False), (2.0, 96.0, False, False, False), (3.0, 96.0, False, False, False),
+            (1.0, 12.0, False, False, False), (3.0, 12.0, False, False, False), (1.0, 96.0, True, False, False),
+            (2.0, 96.0, True, False, False), (3.0, 96.0, True, False, False), (3.0, 96.0, False, True, False),
+            (3.0, 96.0, True, True, False), (1.0, 96.0, False, False, True), (2.0, 96.0, False, False, True),
+            (1.0, 96.0, True, False, True), (2.0, 96.0, True, False, True)]
 
 
 def vkey(v):
-    return f"lam{v[0]:g}_clamp{v[1]:g}_{'organ' if v[2] else 'noorgan'}{'_quiet' if v[3] else ''}"
+    return (f"lam{v[0]:g}_clamp{v[1]:g}_{'organ' if v[2] else 'noorgan'}{'_quiet' if v[3] else ''}"
+            f"{'_scaled' if v[4] else ''}")
+
+
+def scaled_C(org, lr, regs):
+    """Key rows (sensory -> register couplings) of register m scaled by S(1)/S(n_m), n_m = its key-update count."""
+    C = org.C.copy()
+    P = np.arange(16)
+    for m, u in enumerate(regs):
+        n = int(lr.n_acc[m]) if lr.n_acc is not None else 0
+        c = LV.S_law(1) / LV.S_law(max(n, 1))
+        C[np.ix_(u, P)] *= c
+        C[np.ix_(P, u)] *= c
+    return C
 
 
 def auc(pos, neg):
@@ -85,7 +105,9 @@ def main():
     act = getattr(lr, "mem_action", {}) or {}
     rng = np.random.default_rng([seed, 1320])
     rows, t0 = [], time.time()
-    orgs = {v: replace(org, body=replace(org.body, lam=v[0]), phys=replace(org.phys, clamp_strength=v[1])) for v in VARIANTS}
+    Cs = scaled_C(org, lr, regs)
+    orgs = {v: replace(org, body=replace(org.body, lam=v[0]), phys=replace(org.phys, clamp_strength=v[1]),
+                       C=(Cs if v[4] else org.C)) for v in VARIANTS}
 
     def free(v, c1, m1, r2):
         o = orgs[v]
