@@ -604,3 +604,31 @@ The CLS loop is inert in similar14 for this class: no release, no consolidation.
 Next: the mechanism inventory (`v14/MECHANISMS_V014q3k.md`) should show where authority is granted and why duplicate
 registers are carved, before the next integration attempt.
 
+## Mechanism inventory and verified bugs (2026-10-15)
+
+`v14/MECHANISMS_V014q3k.md` lists 69 mechanisms over a 56-class MRO: 10 SUBSTRATE, 7 BROADCAST, 40 SCAFFOLD,
+12 INERT. Only the amplitude clip acts DURING a settle; every other intervention on C, T or mu happens between settles.
+
+Confirmed:
+
+- **BUG 1, repeated gate.** The eviction gate runs 12× per episode: 10 wrappers "peek" at the address, plus the
+  pre-gate and the core call.
+  - Its side effects repeat with it: `_note_recurrence` 9× per episode; the `refused_evict` and `consol_hits` counters
+    are inflated about 12×, so earlier tables' refusal counts overstate events by about that factor.
+  - The stale threshold is mis-estimated: median interval 5, stale_k 10, against an intended ~24 in a 12-cue rotation.
+    Registers become recyclable early. This likely contributes to the recycling and to A2's loss in D114.
+- **BUG 2, key collision.** `V014r._release` keys consolidated memories by `len(self.consol)`. After any revocation
+  the next release overwrites a live consolidated memory.
+- **BUG 3, alpha accounting (code-read).** For mature memories the ε floor allows a first look at k = 2, which spends
+  4 × 0.002 + 0.044 = 0.052 against the 0.05 that `organism_split_schedule_le` certifies.
+
+Also from the inventory:
+- **Physics inconsistency.** Reads disconnect hidden units, but sleep acceptance, release tests, T-path answers, the
+  nearest-memory read and the encoding-mode re-settle only quench them; D59d showed quenched registers leak.
+- **Inert code.** The 12 INERT mechanisms include the V012e identity test, the V014p near-copy contest and K_RECON.
+- **Constants.** `theta_new` is documented as 0.60 but runs at 0.5.
+
+**Next integration step.** Fix bugs 1–3, unify quench vs disconnect, and remove the inert code. Ideally that means a
+flattened single-class implementation of the candidate in place of the 56-class wrapper chain. Then re-measure all
+three suites.
+
