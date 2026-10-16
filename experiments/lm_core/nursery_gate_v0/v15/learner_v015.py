@@ -78,6 +78,15 @@ Integration flags (off on NurseryV015, on in NurseryV015R; v15/DESIGN.md section
   REPURPOSE_V2     FIX_REPURPOSE without its d121 bug: a register that has just been allocated as a split target keeps
                    the split mapping pointing at it. d121 erased that mapping on allocation, so split routing never
                    stuck (similar14 101: 10 splits, 3 routes).
+  UNDECIDED_SPLIT  (with IDENTITY2) an undecided register-path decision at the last look SPLITS (the original keeps its
+                   register, the failing stimulus gets a split register) instead of demoting the original to the slow
+                   store: the d122 traces show T answering near-copy originals with the near-copy's action (a smooth
+                   triad map blurs overlap-0.8 stimuli), while registers keep them apart. Cost: an undecided genuine
+                   change is split, not revised.
+  NEAR_RELEASE_GUARD  the eviction gate never releases, to make room for a stimulus, a memory whose stimulus that
+                   newcomer is a near-copy of (own centroid match >= theta_new). The release test checks that T answers
+                   the memory NOW; once the near-copy is learned next to it, T (a smooth triad map) blurs the two
+                   (d124 trace, similar14 102: A cue 2 released for S cue 32, then answered with S cue 32's action).
   REENGAGE_PROVISIONAL  (d117, rejected) the re-engaged register commits with read authority but none of the
                    supersede machinery. It also skips the supersede writes, so weakly written registers answer reads
                    (capacity registers-only 0.43-0.53)."""
@@ -154,6 +163,8 @@ class NurseryV015:
     IDENTITY2_FULL = False
     FIX_REPURPOSE = False
     REPURPOSE_V2 = False
+    UNDECIDED_SPLIT = False
+    NEAR_RELEASE_GUARD = False
 
     def _reset_register_state(self, w):
         """FIX_REPURPOSE: drop every per-register record of register w's previous stimulus."""
@@ -640,6 +651,20 @@ class NurseryV015:
             if not late:
                 self.misroute_defers = getattr(self, 'misroute_defers', 0) + 1
                 return False
+            if self.UNDECIDED_SPLIT:                         # undecided: keep the original in its register; the failing
+                c = np.sum(fails, axis=0)                    # stimulus gets a split register (T blurs near-copies)
+                c = c / max(np.linalg.norm(c), 1e-12)
+                self.splits = getattr(self, 'splits', {})
+                self.splits.setdefault(int(w), []).append(c)
+                if self.SPLIT_EXCESS:
+                    self.split_n = getattr(self, 'split_n', {})
+                    self.split_n.setdefault(int(w), []).append(len(fails))
+                self.splits_made = getattr(self, 'splits_made', 0) + 1
+                self.undecided_splits = getattr(self, 'undecided_splits', 0) + 1
+                self.cus[w] = 0.0
+                getattr(self, 'run_list', {}).pop(w, None)
+                self.authority = getattr(self, 'authority', set()) | {int(w)}
+                return False
             self._reopen_demote = int(w)                     # undecided: revise, demoting the old memory first
             return True
         if not late:
@@ -810,6 +835,8 @@ class NurseryV015:
         stale = unc[self.clock - self.last_use[unc] >= self._stale_k()] if unc.size else unc
         if stale.size:
             return None
+        if self.NEAR_RELEASE_GUARD:
+            self._gate_u = unit_obs(cue[0], mask[0])
         v = self._try_release(org, regs)
         if v is not None:
             return (v, False)
@@ -1364,6 +1391,13 @@ class NurseryV015:
             ex = [e for e in getattr(self, 'own_raw', {}).get(v, []) if e[2] == t]
             if t is None or len(ex) < self.PROT_KEEP:
                 continue
+            gu = getattr(self, '_gate_u', None) if self.NEAR_RELEASE_GUARD else None
+            own_v = getattr(self, 'own_list', {}).get(v)
+            if gu is not None and own_v:
+                cv = np.sum(own_v, axis=0)
+                if abs(np.vdot(cv / max(np.linalg.norm(cv), 1e-12), gu)) >= self.theta_new:
+                    self.near_release_guarded = getattr(self, 'near_release_guarded', 0) + 1
+                    continue                                 # the newcomer is this memory's near-copy: keep it a register
             tried += 1
             if int((self._organ_answers(org, ex) == t).sum()) >= self.CONSOL_OK:
                 self._release(org, regs, v, ex, t)
@@ -2617,6 +2651,16 @@ class NurseryV015U2(NurseryV015U):
 class NurseryV015U3(NurseryV015U2):
     """NurseryV015U2 with the split-target fix of FIX_REPURPOSE (REPURPOSE_V2)."""
     REPURPOSE_V2 = True
+
+
+class NurseryV015U4(NurseryV015U3):
+    """NurseryV015U3, but an undecided identity decision splits instead of demoting (UNDECIDED_SPLIT)."""
+    UNDECIDED_SPLIT = True
+
+
+class NurseryV015U5(NurseryV015U4):
+    """NurseryV015U4 with the near-copy release guard (NEAR_RELEASE_GUARD)."""
+    NEAR_RELEASE_GUARD = True
 
 
 class NurseryV015R4(NurseryV015):
