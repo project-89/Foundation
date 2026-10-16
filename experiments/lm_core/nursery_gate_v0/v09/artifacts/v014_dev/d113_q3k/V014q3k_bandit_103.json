@@ -1,0 +1,165 @@
+{
+ "class": "learners_v014_dev:V014q3k",
+ "suite": "bandit",
+ "seed": 103,
+ "per_cue": 96,
+ "secs": 1381.3,
+ "result": {
+  "A_pre": 0.2013888888888889,
+  "A_pre_pooled": 0.25,
+  "train_success_A": 0.9739583333333334,
+  "A_after_A": 1.0,
+  "A_per_cue_after_A": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 1.0
+  },
+  "A_after_A_pooled": 0.9930555555555557,
+  "A_per_cue_after_A_pooled": {
+   "0": 0.9833333333333334,
+   "1": 0.9833333333333334,
+   "2": 0.9916666666666668,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 1.0
+  },
+  "B_pre": 0.3611111111111111,
+  "train_success_B": 0.9392361111111112,
+  "B_after_B": 0.9791666666666666,
+  "B_per_cue_after_B": {
+   "24": 1.0,
+   "25": 1.0,
+   "26": 1.0,
+   "27": 1.0,
+   "28": 0.875,
+   "29": 1.0
+  },
+  "A_after_B": 0.9930555555555556,
+  "A_per_cue_after_B": {
+   "0": 0.9583333333333334,
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 1.0
+  },
+  "B_after_B_pooled": 0.9819444444444445,
+  "B_per_cue_after_B_pooled": {
+   "24": 1.0,
+   "25": 0.9916666666666668,
+   "26": 0.9916666666666668,
+   "27": 0.9916666666666666,
+   "28": 0.925,
+   "29": 0.9916666666666668
+  },
+  "A_after_B_pooled": 0.9847222222222222,
+  "A_per_cue_after_B_pooled": {
+   "0": 0.975,
+   "1": 0.95,
+   "2": 0.9916666666666668,
+   "3": 0.9916666666666668,
+   "4": 1.0,
+   "5": 1.0
+  },
+  "revision": {
+   "cue": 4,
+   "old_action": 1,
+   "new_action": 0,
+   "train_success_curve": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "changed_new_rule_acc": 1.0,
+   "others_mean_abs_change": 0.0,
+   "changed_after_delay_restore": 1.0,
+   "old_rule_after_delay_restore": 0.0
+  },
+  "revision_pooled": {
+   "new": 1.0,
+   "others_mean_abs_change": 0.0015151515151515097,
+   "worst_drop": 0.008333333333333193,
+   "per_cue_drop": {
+    "0": 0.0,
+    "1": -0.008333333333333415,
+    "2": 0.0,
+    "3": 0.0,
+    "5": 0.0,
+    "24": 0.008333333333333193,
+    "25": 0.0,
+    "26": 0.0,
+    "27": 0.0,
+    "28": 0.0,
+    "29": 0.0
+   },
+   "restored_new": 1.0
+  },
+  "post_sleep_pooled": {
+   "new": 1.0,
+   "old": 0.0,
+   "worst_drop": 0.06666666666666665
+  },
+  "learner_counters": {
+   "cusum_reopens": 1,
+   "superseded": 1,
+   "misroute_defers": 3,
+   "splits_made": 0,
+   "split_routes": 0,
+   "persistence_revisions": 0,
+   "protected_failures": 9,
+   "released": 0,
+   "refused_evict": 0,
+   "recycled": 3,
+   "encode_resettles": 7,
+   "slow_elims": 0
+  },
+  "sep_checks": [
+   [
+    7,
+    3,
+    32,
+    0.995,
+    -0.0564,
+    false
+   ],
+   [
+    7,
+    4,
+    32,
+    0.925,
+    -0.0288,
+    false
+   ],
+   [
+    7,
+    5,
+    32,
+    0.975,
+    -0.0281,
+    false
+   ],
+   [
+    7,
+    6,
+    32,
+    0.81,
+    -0.014,
+    true
+   ]
+  ],
+  "id_checks": [],
+  "authority": [
+   7
+  ]
+ }
+}

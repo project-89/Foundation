@@ -549,3 +549,36 @@ V014nk = V014n + keys. Running: d108, similar14 + bandit + capacity on 101–104
 
 Running: d113, similar14 + capacity + bandit on 101–104.
 
+## D113 complete: V014q3k (dev 101–104)
+
+| suite | 101 | 102 | 103 | 104 | summary |
+|---|---|---|---|---|---|
+| similar14, A kept | 0.68 | 0.50 | 0.53 | 0.44 | mean 0.54 (V014g alone: 0.72) |
+| capacity A24 | 0.748 | 0.758 | 0.828 | 0.624 | mean 0.740, worst 0.624; every released memory still consolidated at the end |
+| R5 flip at episode | 8 | 9 | 9 | 8 | **4/4**: new 0.975–1.000; others ≤ 0.002; old after sleep ≤ 0.017; A after B 0.969–0.990 |
+
+- **First composite to pass R5 on all four seeds.** Identity-tested reconsolidation with decisive success evidence
+  revises released memories within budget.
+- **Similar-cue results are identical to V014pk on 103/104 and to V014nk on 101.** The read-path and evidence changes
+  never fire in similar14. A second A-loss channel remains; the D114 read-path probe (V014q3k, seeds 104 and 102) is
+  running.
+
+## Body legality checks (`legality/body_legality.py`, 2026-10-15)
+
+L1–L8 test the docstring claim "gradient system, Gibbs stationary law, EP legal" on the candidate body.
+
+**Smoke run** (seed 101, per_cue 2, barely trained; `legality/results/body_legality_101_2_smoke.json`):
+
+| check | result |
+|---|---|
+| L1 gradient | the code's drift equals −2∂H/∂w̄ term by term (Landau, Hermitian pairs, inhibition, triad, drives, mu_extra): worst relative error 2e-8 |
+| L2 couplings | C exactly Hermitian, inside the mask, within caps |
+| L3 confinement | rigorous bound H ≥ −7504 (deepest minimum found −4031); every unit coercive (quartic on P/L, sextic on hidden) |
+| L4 amplitude clip | never hit in 34 settles; max \|w\| P 5.1, L 2.6, hidden 1.8 vs amp_max 6 |
+| L5 stiffness | Euler–Maruyama stable (min dt·λ = −0.72 > −2); P radial stiffness from the clamp is the stiffest direction |
+| L6 sampler bias | 4-unit body, EM at dt 0.01 vs exact Gibbs (MALA): max relative bias 0.16 % free, 0.03 % clamped |
+| L7 settle length | 800-step settles are NOT equilibrated: 8000 more steps lower H by up to 62 T; answers stay the same on average 0.94 (min 0.5) |
+| L8 EP nudge | ν = 1 vs ν = 0.25 contrast: cosine 0.99999999, norm ratio 0.9997 (finite-ν bias negligible); B = 4 seed spread 2.9 % |
+
+Full runs on trained organisms (per_cue 24, seeds 101 and 104) are running.
+
