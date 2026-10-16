@@ -1,0 +1,147 @@
+{
+ "class": "learner_v015:NurseryV015U3",
+ "suite": "bandit",
+ "seed": 101,
+ "per_cue": 8,
+ "secs": 689.7,
+ "result": {
+  "A_pre": 0.24305555555555555,
+  "A_pre_pooled": 0.23333333333333334,
+  "train_success_A": 0.625,
+  "A_after_A": 0.7638888888888888,
+  "A_per_cue_after_A": {
+   "0": 0.9583333333333334,
+   "1": 0.16666666666666666,
+   "2": 0.875,
+   "3": 0.8333333333333334,
+   "4": 0.9166666666666666,
+   "5": 0.8333333333333334
+  },
+  "A_after_A_pooled": 0.7791666666666667,
+  "A_per_cue_after_A_pooled": {
+   "0": 0.9166666666666667,
+   "1": 0.20833333333333334,
+   "2": 0.8,
+   "3": 0.9416666666666667,
+   "4": 0.8916666666666666,
+   "5": 0.9166666666666667
+  },
+  "B_pre": 0.22916666666666666,
+  "train_success_B": 0.3958333333333333,
+  "B_after_B": 0.3333333333333333,
+  "B_per_cue_after_B": {
+   "24": 0.16666666666666666,
+   "25": 0.3333333333333333,
+   "26": 0.5,
+   "27": 0.4166666666666667,
+   "28": 0.16666666666666666,
+   "29": 0.4166666666666667
+  },
+  "A_after_B": 0.5833333333333334,
+  "A_per_cue_after_B": {
+   "0": 0.5416666666666666,
+   "1": 0.20833333333333334,
+   "2": 0.5833333333333334,
+   "3": 0.6666666666666666,
+   "4": 0.875,
+   "5": 0.625
+  },
+  "B_after_B_pooled": 0.3819444444444445,
+  "B_per_cue_after_B_pooled": {
+   "24": 0.25,
+   "25": 0.2916666666666667,
+   "26": 0.5833333333333334,
+   "27": 0.4666666666666667,
+   "28": 0.23333333333333334,
+   "29": 0.4666666666666667
+  },
+  "A_after_B_pooled": 0.6222222222222222,
+  "A_per_cue_after_B_pooled": {
+   "0": 0.6416666666666667,
+   "1": 0.2833333333333333,
+   "2": 0.6250000000000001,
+   "3": 0.6916666666666667,
+   "4": 0.7916666666666667,
+   "5": 0.7
+  },
+  "revision": {
+   "cue": 2,
+   "old_action": 1,
+   "new_action": 0,
+   "train_success_curve": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "changed_new_rule_acc": 0.20833333333333334,
+   "others_mean_abs_change": 0.0,
+   "changed_after_delay_restore": 0.20833333333333334,
+   "old_rule_after_delay_restore": 0.5833333333333334
+  },
+  "revision_pooled": {
+   "new": 0.19166666666666668,
+   "others_mean_abs_change": 0.0,
+   "worst_drop": 0.0,
+   "per_cue_drop": {
+    "0": 0.0,
+    "1": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "24": 0.0,
+    "25": 0.0,
+    "26": 0.0,
+    "27": 0.0,
+    "28": 0.0,
+    "29": 0.0
+   },
+   "restored_new": 0.19166666666666668
+  },
+  "post_sleep_pooled": {
+   "new": 0.5333333333333333,
+   "old": 0.20833333333333334,
+   "worst_drop": 0.1333333333333333
+  },
+  "learner_counters": {
+   "cusum_reopens": 0,
+   "superseded": 0,
+   "misroute_defers": 0,
+   "splits_made": 0,
+   "split_routes": 0,
+   "persistence_revisions": 0,
+   "protected_failures": 0,
+   "released": 0,
+   "refused_evict": 10,
+   "recycled": 5,
+   "encode_resettles": 5,
+   "slow_elims": 0,
+   "consol_hits": 0,
+   "reengaged": 0,
+   "reengage_refused": 0,
+   "reconsolidated": 0,
+   "cons_near": 0,
+   "split_inherits": 0,
+   "split_reads": 0,
+   "recon_registers": 0,
+   "provisional_commits": 0,
+   "cons_kept": 0,
+   "demoted": 0,
+   "strong_changes": 0,
+   "nb_calls": 0,
+   "nb_agree": 0,
+   "nb_fallback": 0
+  },
+  "cons_checks": [],
+  "near_checks": [],
+  "sep_checks": [],
+  "id_checks": [],
+  "authority": []
+ }
+}

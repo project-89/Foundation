@@ -1,0 +1,57 @@
+{
+ "class": "learner_v015:NurseryV015U3",
+ "suite": "similar14",
+ "seed": 101,
+ "per_cue": 8,
+ "secs": 292.0,
+ "result": {
+  "rho": 0.8,
+  "code_overlap": [
+   0.7717329361637203,
+   0.8645640733506968,
+   0.7637902666714041,
+   0.7281186250490943,
+   0.9118430010891064,
+   0.7742233238467015
+  ],
+  "A_pre": 0.23333333333333334,
+  "A_after_A": 0.8513888888888889,
+  "A_after_S": 0.4305555555555556,
+  "A_cue_drops": {
+   "0": 0.2833333333333333,
+   "1": 0.4,
+   "2": 0.5583333333333333,
+   "3": 0.27500000000000013,
+   "4": 0.5166666666666666,
+   "5": 0.49166666666666664
+  },
+  "A_cue_worst_drop": 0.5583333333333333,
+  "S_after_S": 0.40694444444444444,
+  "counters": {
+   "cusum_reopens": 0,
+   "superseded": 0,
+   "misroute_defers": 0
+  },
+  "id_checks": [],
+  "sep_checks": [],
+  "superseded": 0,
+  "splits_made": 0,
+  "split_routes": 0,
+  "learner_extra": {
+   "cusum_reopens": 0,
+   "superseded": 0,
+   "surprise_supersedes": 0,
+   "retired": 0,
+   "protos_retired": 0,
+   "released": 0,
+   "reengaged": 0,
+   "reconsolidated": 0,
+   "cons_near": 0,
+   "cons_kept": 0,
+   "demoted": 0,
+   "strong_changes": 0,
+   "merged": 0
+  },
+  "near_checks": []
+ }
+}

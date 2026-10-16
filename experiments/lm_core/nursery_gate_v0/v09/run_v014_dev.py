@@ -57,7 +57,8 @@ def run_job(job):
                 "cusum_reopens", "superseded", "misroute_defers", "splits_made", "split_routes", "persistence_revisions",
                 "protected_failures", "released", "refused_evict", "recycled", "encode_resettles", "slow_elims",
                 "consol_hits", "reengaged", "reengage_refused", "reconsolidated", "cons_near", "split_inherits",
-                "split_reads", "recon_registers", "provisional_commits", "cons_kept", "demoted", "strong_changes")}
+                "split_reads", "recon_registers", "provisional_commits", "cons_kept", "demoted", "strong_changes",
+                "nb_calls", "nb_agree", "nb_fallback")}
             res["cons_checks"] = [list(x) for x in getattr(lr, "cons_checks", [])][-80:]
             res["near_checks"] = [list(x) for x in getattr(lr, "near_checks", [])][-80:]
             res["sep_checks"] = [list(x) for x in getattr(lr, "sep_checks", [])][-80:]
