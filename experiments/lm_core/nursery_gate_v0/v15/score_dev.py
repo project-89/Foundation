@@ -51,6 +51,18 @@ def main():
             print("  worst A drop   ", " ".join(f"{x:.3f}" for x in wd))
             print("  S after S      ", " ".join(f"{x:.3f}" for x in ss), f"| mean {np.nanmean(ss):.3f}")
             print("  splits/routes  ", " ".join(sp))
+        com = [load(tag, cls, "composed", s) for s in SEEDS]
+        if any(com):
+            f = lambda d, k: d[k] if d and d.get(k) is not None else np.nan  # noqa: E731
+            for k in ("A_restart_kept", "A_after_B_kept", "A_final_kept", "B_final_kept", "A_final_cue_worst_drop"):
+                v = [f(d, k) for d in com]
+                print(f"composed {k:22s}", " ".join(f"{x:.3f}" for x in v), f"| mean {np.nanmean(v):.3f}")
+            print("  fresh processes ", [d.get("fresh_processes") if d else None for d in com])
+        pre = [load(tag, cls, "pressure", s) for s in SEEDS]
+        if any(pre):
+            for k in ("maint_A_kept", "nomaint_A_kept", "maint_B", "nomaint_B", "A_restart_prelearning_kept", "A_memory_reset_kept"):
+                v = [d.get(k) if d and d.get(k) is not None else np.nan for d in pre]
+                print(f"pressure {k:26s}", " ".join(f"{x:.3f}" for x in v), f"| mean {np.nanmean(v):.3f}")
         ban = [load(tag, cls, "bandit", s) for s in SEEDS]
         if any(ban):
             n_ok = n_ok_s = 0

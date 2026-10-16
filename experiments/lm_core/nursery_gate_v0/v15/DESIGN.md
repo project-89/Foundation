@@ -290,3 +290,62 @@ default-'changed' paths. Each acts as if "a stimulus close to X IS X". The thres
 - **Retirements only after a positive 'changed'.** Surprise grants and undecided revisions retire nothing.
 - **Re-engagement**, the **size-aware read**, **near-copy exclusion** and **split routing**. Split inheritance stays
   off.
+
+### 5.6 d119: `NurseryV015U`, the first candidate that beats d115 without a regression
+
+| suite | d115 `NurseryV015` | d118 R4 | **d119 `NurseryV015U`** |
+|---|---|---|---|
+| capacity A24 | 0.853 / 0.857 / 0.925 / 0.778, mean 0.853 | mean 0.853 | 0.907 / 0.815 / 0.912 / 0.777, mean **0.853** |
+| slow store alone | mean 0.760 | 0.774 | **0.774** |
+| similar14 A kept | 0.797 / 0.647 / 0.662 / 0.552, mean 0.665 | 0.633 | 0.788 / 0.611 / **0.791** / **0.698**, mean **0.722** |
+| similar14 worst drop | 0.258 / 0.675 / 0.817 / 0.775 | | 0.408 / 0.658 / 0.475 / 0.642 |
+| R5 / R5_SLEEP | 2/4, 2/4 | 3/4 (104 thin, new 0.742) | **3/4, 3/4**: 104 new 0.958, old 0.033 after sleep |
+
+- **Seed 104 now passes without revocation.** The positive-'changed' evidence was not met (p_near = 0.20 at failure 6),
+  so the consolidated memory stays pending, yet reads come from the register.
+- **Seed 102 is the false split the budget allows** (p = 0.024 at failure 6, 1999 relabelings).
+- **Side probes:**
+  - *Reward-selection bias of the own list does not inflate false splits* (`probe_selection_bias.py`: 0.025–0.08
+    across error rates 0–0.3 and own sizes 4–32, no trend).
+  - *A tie-break would barely help* (split only if the near-copy test does not also call it the same stimulus;
+    `probe_tiebreak.py`). Both tests reject together in at most 2 % of trials, so same-stimulus false splits fall only
+    from 0.040 to 0.025 (own 32). Not adopted.
+
+### 5.7 What still loses A cues under `NurseryV015U` (traces `probe_d119_U_102/104`)
+
+1. **Registers kept their previous owner's records (legacy bug).** Only release cleared the own lists.
+   - When a register is recycled, retired, merged or allocated as a split target, its new stimulus inherits the old
+     owner's success list, CUSUM, intervals, splits and revising set.
+   - The read centroid of S cue 34's register (seed 102), and of S cue 30's register (seed 104), still held A-cue
+     stimuli. So the size-aware read saw the register as matching the A cue as well as its consolidated memory did,
+     and answered with the S action.
+   - The same stale lists feed the identity test and the contested set.
+   - Fix: `FIX_REPURPOSE` (a new owner starts clean).
+2. **Retirement gates were incomplete.** Two call sites still retired near a stimulus without a positive 'changed':
+   - a revising register's first success still retired the original's prototypes (seed 102, S cue 32 vs A cue 2);
+   - `_reliable_rewrite` still retires uncommitted registers matching the stimulus, including a demoted register that
+     had just started revising (seed 104, register 11).
+   - Fix: `IDENTITY2_FULL`.
+3. **Demotion works.** A cue 5 (seed 104) went from reads of 0.17 (baseline) to 0.67, served by its demoted
+   consolidated memory.
+
+`NurseryV015U2` = `NurseryV015U` + `FIX_REPURPOSE` + `IDENTITY2_FULL` → d121.
+
+### 5.8 d120: the composed sequence and the R3 stress on `NurseryV015U` (first v0.15 measurement of both)
+
+| suite | 101 | 102 | 103 | 104 | mean | reference |
+|---|---|---|---|---|---|---|
+| composed: A kept after restart 1 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | |
+| composed: A kept at the end (after B and restart 2) | 0.980 | 0.966 | 0.993 | 0.982 | **0.980** | V013d (d84) 0.991–1.002 |
+| composed: B kept at the end | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | V013d 1.0 |
+| composed: worst A-cue drop | 0.042 | 0.092 | 0.025 | 0.050 | 0.052 | V013d ≤ 0.025 |
+| pressure: A kept, maintenance ON | 0.779 | 0.625 | 0.656 | 0.723 | **0.696** | V014u (d99) 0.546 |
+| pressure: A kept, maintenance OFF | 0.021 | −0.080 | 0.092 | 0.015 | **0.012** | V014u 0.04 |
+| pressure: B, maintenance ON | 0.974 | 0.971 | 0.928 | 0.912 | 0.946 | |
+
+- **Composed.** All three steps ran in fresh processes. The composed sequence holds; learning B costs A about 2 %
+  (V013d lost about 0.5 %).
+- **R3 stress.** Maintenance is load-bearing: 22 cues for 16 registers, A kept 0.70 with maintenance on and 0.01 with
+  it off. Both controls (pre-learning restart, memory reset) are at 0.
+- **Fix to the harness.** `composed_step_v014.py` now puts v15 on its import path. Its fresh `python -I` process
+  ignores PYTHONPATH, so the first d120 attempt failed when it unpickled a v0.15 learner.

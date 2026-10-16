@@ -107,6 +107,10 @@ def suite_similar14(build, seed, per_cue, rho=0.8):
     out["superseded"] = int(getattr(lr, "superseded", 0) or 0)
     out["splits_made"] = int(getattr(lr, "splits_made", 0) or 0)
     out["split_routes"] = int(getattr(lr, "split_routes", 0) or 0)
+    out["learner_extra"] = {k: int(getattr(lr, k, 0) or 0) for k in (
+        "cusum_reopens", "superseded", "surprise_supersedes", "retired", "protos_retired", "released", "reengaged",
+        "reconsolidated", "cons_near", "cons_kept", "demoted", "strong_changes", "merged")}
+    out["near_checks"] = [list(x) for x in getattr(lr, "near_checks", [])][-200:]
     return out
 
 

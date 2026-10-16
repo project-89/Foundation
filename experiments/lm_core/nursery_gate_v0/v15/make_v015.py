@@ -91,6 +91,13 @@ Integration flags (off on NurseryV015, on in NurseryV015R; v15/DESIGN.md section
                    after a positive 'changed' (single-event surprise grants and undecided revisions retire nothing).
                    Near-copy exclusion in _consol_best is size-aware. d119 traces: every lost similar14 A cue died by
                    one of these single-event or default-'changed' paths.
+  IDENTITY2_FULL   (with IDENTITY2) also gates the prototype retirement of a revising register's first success (missed
+                   in d119: a re-engaged near-copy register still retired the original's prototypes, similar14 102).
+  FIX_REPURPOSE    a register handed to a new stimulus (recycled, released, retired, merged, or a new split target)
+                   starts clean: own successes, own examples, failure run, CUSUM and trial counts, recurrence interval,
+                   ambiguity record, revising set, splits and links of its previous owner are dropped. Legacy kept them
+                   (only release cleared the own lists), so a recycled register's read centroid, identity test and
+                   CUSUM mixed two stimuli (d119 trace, similar14 102: A cue 2 read through S cue 34's register).
   REENGAGE_PROVISIONAL  (d117, rejected) the re-engaged register commits with read authority but none of the
                    supersede machinery. It also skips the supersede writes, so weakly written registers answer reads
                    (capacity registers-only 0.43-0.53)."""''')
@@ -120,6 +127,22 @@ class NurseryV015:
     PERM_N = None
     SPLIT_EXCESS = False
     IDENTITY2 = False
+    IDENTITY2_FULL = False
+    FIX_REPURPOSE = False
+
+    def _reset_register_state(self, w):
+        """FIX_REPURPOSE: drop every per-register record of register w's previous stimulus."""
+        w = int(w)
+        for dd in ('own_list', 'own_raw', 'run_list', 'cus', 'cus_t', 'c_trials', 'c_fails', 'eps_run', 'iv', 'last_route',
+                   'amb_fail', 'amb_last', 'revising', 'tried', 'splits', 'split_n', 'cons_link', 'link_u', 'split_inherit'):
+            dct = getattr(self, dd, None)
+            if isinstance(dct, dict):
+                dct.pop(w, None)
+        sr = getattr(self, 'split_reg', None)
+        if isinstance(sr, dict):
+            for key in [k for k, t in sr.items() if k[0] == w or t == w]:
+                sr.pop(key, None)
+        self.repurposed = getattr(self, 'repurposed', 0) + 1
     CONS_LOOKS = {3: 0.002, 4: 0.002, 5: 0.002, 6: 0.011, 9: 0.011, 12: 0.011, 16: 0.011}
 
     def _l1_stat(self, own, fails):
@@ -570,6 +593,12 @@ edit('''        if cm >= self.theta_new:
             self._gate_reason, self._gate_cons = ('consol', pending)
             return (-1, False)
         self.refused_evict = getattr(self, 'refused_evict', 0) + 1''')
+edit('''    def _instrument__V014o(self, cue_idx, w, familiar, cue, mask):
+        rv = getattr(self, 'revoked', None)''',
+     '''    def _instrument__V014o(self, cue_idx, w, familiar, cue, mask):
+        if self.FIX_REPURPOSE and w is not None and w >= 0 and not familiar and not self.carved[w]:
+            self._reset_register_state(w)                    # a new owner: nothing of the previous stimulus carries over
+        rv = getattr(self, 'revoked', None)''')
 edit('''                    self.recon_registers = getattr(self, 'recon_registers', 0) + 1
                     break
         return self._instrument__TwoSystemV08(cue_idx, w, familiar, cue, mask)''',
@@ -650,7 +679,8 @@ edit('''                with organ_off(org):
                     self.authority = getattr(self, 'authority', set()) | {w}
                     self.provisional_commits = getattr(self, 'provisional_commits', 0) + 1
                 else:
-                    self._retire_prototypes(cue[0], mask[0], keep_action=a)
+                    if not (self.IDENTITY2_FULL and not self._may_retire(w)):
+                        self._retire_prototypes(cue[0], mask[0], keep_action=a)
                     self.superseded = getattr(self, 'superseded', 0) + 1''')
 
 # ---- READ_EXCESS ---------------------------------------------------------------------------------------------------
@@ -795,6 +825,9 @@ edit('''        u = unit_obs(cue[0], mask[0])
             if abs(np.vdot(c, u)) > m:
                 return (0.0, None)''')
 
+edit('''            if v != w and (self.RETIRE_COMMITTED or not self.committed[v]) and (self.key_match(org, cue, mask, regs[v]) >= self.theta_new):''',
+     '''            if v != w and (self.RETIRE_COMMITTED or not self.committed[v]) and (self.key_match(org, cue, mask, regs[v]) >= self.theta_new) and not (self.IDENTITY2_FULL and not self._may_retire(w)):''')
+
 # ---- SPLIT_INHERIT -------------------------------------------------------------------------------------------------
 edit('''        if tgt is not None and self.carved[tgt] and (tgt != w):
             self._last_w = tgt''',
@@ -868,6 +901,12 @@ class NurseryV015U(NurseryV015):
     PERM_N = 1999
     SPLIT_EXCESS = True
     IDENTITY2 = True
+
+
+class NurseryV015U2(NurseryV015U):
+    """NurseryV015U with the missed revising-retirement gate (IDENTITY2_FULL) and clean repurposing (FIX_REPURPOSE)."""
+    IDENTITY2_FULL = True
+    FIX_REPURPOSE = True
 
 
 class NurseryV015R4(NurseryV015):
