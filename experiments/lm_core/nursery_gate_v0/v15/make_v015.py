@@ -98,6 +98,9 @@ Integration flags (off on NurseryV015, on in NurseryV015R; v15/DESIGN.md section
                    ambiguity record, revising set, splits and links of its previous owner are dropped. Legacy kept them
                    (only release cleared the own lists), so a recycled register's read centroid, identity test and
                    CUSUM mixed two stimuli (d119 trace, similar14 102: A cue 2 read through S cue 34's register).
+  REPURPOSE_V2     FIX_REPURPOSE without its d121 bug: a register that has just been allocated as a split target keeps
+                   the split mapping pointing at it. d121 erased that mapping on allocation, so split routing never
+                   stuck (similar14 101: 10 splits, 3 routes).
   REENGAGE_PROVISIONAL  (d117, rejected) the re-engaged register commits with read authority but none of the
                    supersede machinery. It also skips the supersede writes, so weakly written registers answer reads
                    (capacity registers-only 0.43-0.53)."""''')
@@ -129,6 +132,7 @@ class NurseryV015:
     IDENTITY2 = False
     IDENTITY2_FULL = False
     FIX_REPURPOSE = False
+    REPURPOSE_V2 = False
 
     def _reset_register_state(self, w):
         """FIX_REPURPOSE: drop every per-register record of register w's previous stimulus."""
@@ -139,9 +143,11 @@ class NurseryV015:
             if isinstance(dct, dict):
                 dct.pop(w, None)
         sr = getattr(self, 'split_reg', None)
-        if isinstance(sr, dict):
-            for key in [k for k, t in sr.items() if k[0] == w or t == w]:
+        fresh = self.REPURPOSE_V2 and getattr(self, '_fresh_split_tgt', None) == w
+        if isinstance(sr, dict):                         # REPURPOSE_V2: keep the mapping that just made w a split target
+            for key in [k for k, t in sr.items() if k[0] == w or (t == w and not fresh)]:
                 sr.pop(key, None)
+        self._fresh_split_tgt = None
         self.repurposed = getattr(self, 'repurposed', 0) + 1
     CONS_LOOKS = {3: 0.002, 4: 0.002, 5: 0.002, 6: 0.011, 9: 0.011, 12: 0.011, 16: 0.011}
 
@@ -840,6 +846,8 @@ edit('''        tgt = int(free[0])
         self._last_w = tgt''',
      '''        tgt = int(free[0])
         self.split_reg[int(w), j] = tgt
+        if self.REPURPOSE_V2:
+            self._fresh_split_tgt = tgt
         if self.SPLIT_INHERIT and getattr(self, 'mem_action', {}).get(int(w)) is not None:
             self.split_inherit = getattr(self, 'split_inherit', {})
             self.split_inherit[tgt] = {int(self.mem_action[int(w)])}
@@ -907,6 +915,11 @@ class NurseryV015U2(NurseryV015U):
     """NurseryV015U with the missed revising-retirement gate (IDENTITY2_FULL) and clean repurposing (FIX_REPURPOSE)."""
     IDENTITY2_FULL = True
     FIX_REPURPOSE = True
+
+
+class NurseryV015U3(NurseryV015U2):
+    """NurseryV015U2 with the split-target fix of FIX_REPURPOSE (REPURPOSE_V2)."""
+    REPURPOSE_V2 = True
 
 
 class NurseryV015R4(NurseryV015):

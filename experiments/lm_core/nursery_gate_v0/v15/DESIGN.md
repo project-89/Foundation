@@ -349,3 +349,25 @@ default-'changed' paths. Each acts as if "a stimulus close to X IS X". The thres
   it off. Both controls (pre-learning restart, memory reset) are at 0.
 - **Fix to the harness.** `composed_step_v014.py` now puts v15 on its import path. Its fresh `python -I` process
   ignores PYTHONPATH, so the first d120 attempt failed when it unpickled a v0.15 learner.
+
+### 5.9 d121 (`NurseryV015U2`) and d122 (`NurseryV015U3`)
+
+| suite | d115 | d119 `U` | d121 `U2` | **d122 `U3`** |
+|---|---|---|---|---|
+| capacity A24 | 0.853 (worst 0.778) | 0.853 (0.777) | 0.874 (0.851) | **0.874 (0.851)**: 0.861 / 0.855 / 0.928 / 0.851 |
+| slow store alone | 0.760 | 0.774 | 0.785 | **0.785** |
+| similar14 A kept | 0.665 | 0.722 | 0.665 | **0.729**: 0.799 / 0.659 / 0.845 / 0.611 |
+| similar14 S after S | 0.865 | 0.859 | 0.872 | 0.831 |
+| R5 / R5_SLEEP | 2/4, 2/4 | 3/4, 3/4 | 3/4, 3/4 | **3/4, 3/4** (104: new 0.975, old 0.017) |
+
+- **Clean repurposing (`FIX_REPURPOSE`) lifts capacity.** The worst seed went from 0.777 to 0.851; the capacity suite
+  recycles registers hundreds of times.
+- **`U2` erased each new split target's mapping on allocation**, so split routing never stuck (similar14: 10/3, 8/4,
+  5/3, 7/0 splits/routes) and retention fell back to 0.665.
+- **`U3` (`REPURPOSE_V2`) keeps that mapping.** Seeds 101 and 103 reach 0.799 and 0.845 (worst drops 0.35 and
+  0.27).
+- **Open:**
+  - seed 104 still makes 7 splits with 0 routes, and loses A cues 1 (0.617) and 5 (0.742);
+  - seed 102 loses cues 2 (0.708) and 3 (0.517);
+  - S learning dipped to 0.831.
+  - Traces `probe_d119_U3_102/104`; composed and pressure on `U3` = d123.
