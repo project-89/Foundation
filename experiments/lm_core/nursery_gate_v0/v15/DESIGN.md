@@ -431,3 +431,21 @@ Seeds 101–116 are the established dev range; the registered runs used 1–85.
     = 0.635). **`U4` is rejected; `U3` (undecided → demote) is the candidate.** d128 runs `U3` on these seeds.
 - **R5 seed 106 fails for both.** Re-engagement never fired: no link, no linked evidence, no identity checks.
   Traced in `probe_d128_r5_trace.py`.
+
+**d128: `U3` on fresh seeds 105–108.**
+
+| suite | baseline | `U3` |
+|---|---|---|
+| similar14 A kept | 0.540 | 0.816 / 0.553 / 0.585 / 0.341, mean 0.574 |
+| R5, R5_SLEEP | 3/4, 3/4 (106 fails) | 3/4, 3/4 (106 fails) |
+
+- R5 passes on 107 and 108 are thinner than the baseline's: new 0.850 and 0.783, against 1.000. The demoted old memory
+  in the slow store still takes some reads.
+- **R5 seed 106 fails for every learner, and the trace (`probe_d128_U3_106.log`) shows why.**
+  - The revised cue's memory had been released into the slow store (consolidated memory 0, action 1).
+  - During the revision, its presentations were routed by KEY MATCH (≥ 0.5) to other cues' registers (1, 10, 14, 0).
+    Those answered with their own actions, and the failures were charged to the wrong registers.
+  - The consolidated memory matched the stimulus better (m_c 0.65–0.81), but episode routing does not consult it.
+    Only 2 of 10 presentations reached it, so it never got a register or enough evidence.
+- **Next integration point:** route EPISODES by the same size-aware nearest-memory rule as reads, over registers and
+  consolidated memories. Episode routing and reads currently use two different identity rules.
