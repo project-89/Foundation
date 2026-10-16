@@ -214,6 +214,23 @@ theorem organism_split_schedule_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measu
   rw [hU, hS] at h
   exact h
 
+/-- **THE CONSOLIDATED-MEMORY SCHEDULE (v0.15 `IDENTITY2`, `CONS_LOOKS`).** The slow-store identity decision looks at
+failures 3, 4, 5 (level 0.002 each) and 6, 9, 12, 16 (0.011 each), on EACH side. It spends exactly 0.05 per side:
+- the split side ('near': a near-copy, keep the memory) falsely fires on a genuine change with probability ≤ 0.05;
+- the destructive side ('changed': revoke the memory) fires on a near-copy of overlap ≤ 0.9 with probability ≤ 0.05.
+(Each look's level is a premise. It is supplied by `perm_pvalue_le_alpha` on the split side, and by the L1 near-copy
+tables on the destructive side; the latter is a model-based premise.) -/
+theorem consolidated_schedule_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (E : Fin 7 → Set Ω)
+    (hE : ∀ i, μ (E i) ≤ ENNReal.ofReal (if (i : ℕ) < 3 then 0.002 else 0.011)) :
+    μ (⋃ i, E i) ≤ ENNReal.ofReal 0.05 := by
+  have h := alpha_spending_le μ Finset.univ E (fun i => if (i : ℕ) < 3 then (0.002 : ℝ) else 0.011)
+    (fun i _ => by split_ifs <;> norm_num) (fun i _ => hE i)
+  have hU : (⋃ i ∈ (Finset.univ : Finset (Fin 7)), E i) = ⋃ i, E i := by simp
+  have hS : (∑ i : Fin 7, (if (i : ℕ) < 3 then (0.002 : ℝ) else 0.011)) = 0.05 := by
+    simp [Fin.sum_univ_seven]; norm_num
+  rw [hU, hS] at h
+  exact h
+
 /-! ## Attainability: a look below the p-value floor never rejects
 
 Validity bounds the false-rejection rate from above; it says nothing about whether a look CAN reject. A Monte Carlo
@@ -300,6 +317,13 @@ def node_organism_split_schedule_le : NodeMeta :=
     imports := ["SCOPE: each look's validity (mu E_i <= alpha_i) is a premise, supplied per look by perm_pvalue_le_alpha under exchangeability"],
     title := "THE ORGANISM'S SPLIT SCHEDULE: three looks at 0.002 (failures 3-5) and one at 0.044 (failure 6) split a genuine rule change falsely with probability <= 0.05",
     paper := "PermutationTest.lean; v14/DESIGN.md D102 (genuine revision by episode 8: 0.896 -> 0.974 on W1 presentations)" }
+
+open Foundation.Meta in
+def node_consolidated_schedule_le : NodeMeta :=
+  { decl := ``consolidated_schedule_le, rung := 0, kind := .proven, root := .controller,
+    imports := ["SCOPE: each look's level is a premise; on the destructive side it comes from the L1 near-copy tables (model-based: W1 noise, near-copy overlap <= 0.9)"],
+    title := "THE CONSOLIDATED-MEMORY SCHEDULE: looks at failures 3-5 (0.002) and 6, 9, 12, 16 (0.011) spend exactly 0.05 on each side of the two-sided identity decision",
+    paper := "PermutationTest.lean; v15 learner IDENTITY2 CONS_LOOKS; v15/DESIGN.md section 5" }
 
 open Foundation.Meta in
 def node_perm_pvalue_ge_floor : NodeMeta :=
