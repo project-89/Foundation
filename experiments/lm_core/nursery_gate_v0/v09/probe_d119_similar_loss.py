@@ -26,7 +26,7 @@ A, S = world.cues("A"), world.cues("S")
 COUNTERS = ("released", "retired", "merged", "recycled", "splits_made", "split_routes", "superseded", "surprise_supersedes",
             "cusum_reopens", "protos_retired", "reconsolidated", "cons_near", "refused_evict", "consol_hits", "reengaged",
             "recon_registers", "misroute_defers", "protected_failures", "identity_reopens", "other_success_grants",
-            "demoted", "strong_changes", "cons_kept", "merged")
+            "demoted", "strong_changes", "cons_kept", "merged", "near_release_guarded", "release_refused", "undecided_splits")
 EV, A_REGS = [], {}
 orig_episode = Cls.episode
 

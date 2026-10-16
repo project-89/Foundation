@@ -8,7 +8,7 @@ similar14 'A kept' = (A after S - A pre) / (A after A - A pre)."""
 import json, os, sys  # noqa: E401
 import numpy as np
 DEV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "v09", "artifacts", "v014_dev")
-SEEDS = (101, 102, 103, 104)
+SEEDS = tuple(int(x) for x in os.environ.get("SCORE_SEEDS", "101,102,103,104").split(","))
 
 
 def load(tag, cls, suite, seed):

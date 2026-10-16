@@ -371,3 +371,38 @@ default-'changed' paths. Each acts as if "a stimulus close to X IS X". The thres
   - seed 102 loses cues 2 (0.708) and 3 (0.517);
   - S learning dipped to 0.831.
   - Traces `probe_d119_U3_102/104`; composed and pressure on `U3` = d123.
+
+### 5.10 Keeping undecided originals in registers (`NurseryV015U4`), and the slow store's limit
+
+**`U3` traces.**
+- The retirement paths are gone.
+- The near-copy originals still lost are answered by the SLOW STORE: they were demoted (undecided identity) or
+  released to make room.
+- T is a smooth triad map. Once a near-copy (overlap about 0.85) is learned next to it, T answers the original with
+  the near-copy's action, even when the read correctly goes to the original's consolidated memory (`probe_d119_U3_*`,
+  `U5_102`: reads with m_c about 0.70 still answer the S action).
+
+**`UNDECIDED_SPLIT` (`U4`).** When the register's identity decision is still undecided at its last look, `U4` splits
+(the original keeps its register) instead of demoting.
+
+| suite | d115 | `U3` | **`U4`** |
+|---|---|---|---|
+| capacity A24 | 0.853 (0.778) | 0.874 (0.851) | **0.874 (0.851)**, identical |
+| similar14 A kept | 0.665 | 0.729 | **0.744**: 0.799 / 0.746 / 0.845 / 0.587 |
+| R5 / R5_SLEEP | 2/4, 2/4 | 3/4, 3/4 | **3/4, 3/4** |
+
+- **No R5 cost.** Genuine rule changes come out as a POSITIVE 'changed' (p_near = 0.0017 and 0.0055 at failure 6 on
+  bandit 101 and 103), so they never reach the undecided path.
+- **Similar seed 102 improves** from 0.659 to 0.746; A cue 3 is kept.
+
+**`NEAR_RELEASE_GUARD` (`U5`): no effect.** The arriving near-copy observation (S cue 32) matched the original's
+centroid below 0.5 (single-observation noise at overlap 0.86), so the guard never fired. `U5` equals `U4`.
+
+**What remains:**
+1. **The slow store cannot hold near-copies apart.** A memory released into T, whose near-copy is learned later, is
+   answered with the near-copy's action (seed 102, A cue 2). A remedy needs a new mechanism: return a consolidated
+   memory to a register when a near-copy of it is detected (the reverse of release), or give T more resolution.
+2. **Near-copies above the protected overlap.** Seed 104's A cue 5 has overlap 0.915, above ρ0 = 0.9. At failure 6
+   the split test gave p = 0.046 (threshold 0.044) and the near-copy test 0.024, so it was called a positive 'changed'
+   and overwritten. ρ0 is a design choice: raising it protects closer copies and delays genuine revisions.
+3. **R5 seed 102** is a false split within the 0.05 budget.
