@@ -55,4 +55,45 @@ slow-store answers divert the episode at the first gate call.
 
 ## 3. Dev results
 
-d115: `NurseryV015` on similar14 + capacity + bandit, dev seeds 101–104, running.
+d115: `NurseryV015` (all five fixes), dev seeds 101–104, per_cue 96. Comparison rows are the d113 (V014q3k) and d95 (V014g) records.
+
+| suite | 101 | 102 | 103 | 104 | mean | V014q3k mean | other reference |
+|---|---|---|---|---|---|---|---|
+| capacity A24 | 0.853 | 0.857 | **0.925** | 0.778 | **0.853** (worst 0.778) | 0.740 (worst 0.624) | V014z 0.756, v0.13 0.583 |
+| capacity, slow store alone | 0.754 | 0.752 | 0.793 | 0.742 | 0.760 | ~0.58–0.62 | |
+| similar14, A kept | 0.80 | 0.65 | 0.66 | 0.55 | **0.665** | 0.54 | V014g 0.72 (no capacity loop) |
+| R5, flip at episode | 8 | — (fail) | 9 | — (fail) | **2/4** | 4/4 | |
+
+**Capacity.**
+- Every released memory is still consolidated at the end, and no cue is near zero.
+- The slow store alone rose from about 0.6 to about 0.76. The row cap and disconnect made T itself learn better.
+
+**Similar cues.**
+- The fixes recover most of the loss the capacity loop caused.
+- v0.15 is at or above V014g on seeds 101–103.
+- Seed 104 lags: 3 cues lost and 1 supersede.
+
+**R5 fails in two structural ways (decision traces in the d115 JSONs):**
+1. **Seed 102, a false split.** A genuine rule change on memory 2 (32 own presentations) gave p = 0.13, 0.075, 0.075 at
+   failures 3–5 and 0.02 at failure 6, below the 0.044 late threshold, so the test called a split.
+   - Selection bias was tested and refuted. On the recorded organisms' real own lists (780 draws), P(p ≤ 0.044) is
+     0.044 for the reward-selected presentations and 0.041 for fresh ones.
+   - So this is the ~α false-split risk per genuine revision that the budget allows. Across 4 seeds, at least one false
+     split happens about 19 % of the time.
+   - A split also cannot recover inside the budget: the split register does not inherit the eliminated actions, and
+     the read path does not route through splits.
+2. **Seed 104, revision of a CONSOLIDATED memory is too slow.**
+   - The revised cue's memory had been released into T: 3 releases, no CUSUM and no identity check.
+   - Training found the new action (successes at episodes 5, 8, 9, 10). But revoking a consolidated memory needs 6
+     pieces of evidence, so at evaluation T still answers the old rule: new 0.017, old 0.783 after sleep.
+   - V014q3k passed 104 because the memory was not released there; FIX_RECURRENCE changed the release dynamics.
+
+**Next integration point (proposed, not built).** Prediction error re-engages the fast system IMMEDIATELY, and the
+identity decision only decides what happens to the slow-store memory.
+- On the first failure of a consolidated memory's own action, the stimulus gets a register if a free or stale one
+  exists. That register runs in revising mode, with the failed actions excluded.
+- The read path's nearest-memory rule then answers from that register for the same stimulus. Its centroid matches as
+  well as the consolidated one, so no read margin applies. A near-copy's centroid stays ≥ 0.05 farther, so it does not.
+- The k = 6 decision then only chooses between revoking the consolidated memory (genuine change) and keeping it
+  (near-copy).
+- For false splits: give the split register the eliminated actions, and route reads through splits.
