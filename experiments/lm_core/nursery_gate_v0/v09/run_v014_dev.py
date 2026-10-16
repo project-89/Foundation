@@ -42,7 +42,9 @@ def arm_for(spec):
 
 
 ARM_SUITES = {"bandit": lambda arm, s, p: G13.G11.suite_bandit(arm, "native", s, p),
-              "chain": lambda arm, s, p: G13.G.suite_chain(arm, "native", s, p)}
+              "chain": lambda arm, s, p: G13.G.suite_chain(arm, "native", s, p),
+              "G1": lambda arm, s, p: G13.G.suite_factor(arm, "native", s, p, "G1"),
+              "G2": lambda arm, s, p: G13.G.suite_factor(arm, "native", s, p, "G2")}
 
 
 def run_job(job):
@@ -58,7 +60,7 @@ def run_job(job):
                 "protected_failures", "released", "refused_evict", "recycled", "encode_resettles", "slow_elims",
                 "consol_hits", "reengaged", "reengage_refused", "reconsolidated", "cons_near", "split_inherits",
                 "split_reads", "recon_registers", "provisional_commits", "cons_kept", "demoted", "strong_changes",
-                "nb_calls", "nb_agree", "nb_fallback")}
+                "nb_calls", "nb_agree", "nb_fallback", "pr_calls", "pr_agree")}
             res["cons_checks"] = [list(x) for x in getattr(lr, "cons_checks", [])][-80:]
             res["near_checks"] = [list(x) for x in getattr(lr, "near_checks", [])][-80:]
             res["sep_checks"] = [list(x) for x in getattr(lr, "sep_checks", [])][-80:]
