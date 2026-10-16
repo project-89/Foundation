@@ -613,8 +613,9 @@ Confirmed:
 
 - **BUG 1, repeated gate.** The eviction gate runs 12× per episode: 10 wrappers "peek" at the address, plus the
   pre-gate and the core call.
-  - Its side effects repeat with it: `_note_recurrence` 9× per episode; the `refused_evict` and `consol_hits` counters
-    are inflated about 12×, so earlier tables' refusal counts overstate events by about that factor.
+  - Its side effects repeat with it, but only on the gate's "no action" path: `_note_recurrence` 9× per episode.
+    CORRECTION (v0.15 flattening): a refusal or a consolidated-familiar answer diverts the episode at the FIRST gate
+    call, before any peek, so the `refused_evict` and `consol_hits` counters are NOT inflated; earlier tables stand.
   - The stale threshold is mis-estimated: median interval 5, stale_k 10, against an intended ~24 in a 12-cue rotation.
     Registers become recyclable early. This likely contributes to the recycling and to A2's loss in D114.
 - **BUG 2, key collision.** `V014r._release` keys consolidated memories by `len(self.consol)`. After any revocation
