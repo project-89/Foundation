@@ -1,0 +1,57 @@
+{
+ "class": "substrate_arms:OnlineSlowStorePhysReadU3",
+ "suite": "chain",
+ "seed": 101,
+ "per_cue": 96,
+ "secs": 231.1,
+ "result": {
+  "CHAIN": {
+   "chained_x_to_a": 0.9583333333333334,
+   "B_prime_o_to_a": 0.9895833333333334
+  },
+  "A_ONLY": {
+   "chained_x_to_a": 0.21875,
+   "B_prime_o_to_a": 0.20833333333333334
+  },
+  "B_ONLY": {
+   "chained_x_to_a": 0.23958333333333334,
+   "B_prime_o_to_a": 1.0
+  },
+  "learner_counters": {
+   "cusum_reopens": 0,
+   "superseded": 0,
+   "misroute_defers": 0,
+   "splits_made": 0,
+   "split_routes": 0,
+   "persistence_revisions": 0,
+   "protected_failures": 2,
+   "released": 0,
+   "refused_evict": 0,
+   "recycled": 0,
+   "encode_resettles": 4,
+   "slow_elims": 0,
+   "consol_hits": 0,
+   "reengaged": 0,
+   "reengage_refused": 0,
+   "reconsolidated": 0,
+   "cons_near": 0,
+   "split_inherits": 0,
+   "split_reads": 0,
+   "recon_registers": 0,
+   "provisional_commits": 0,
+   "cons_kept": 0,
+   "demoted": 0,
+   "strong_changes": 0,
+   "nb_calls": 0,
+   "nb_agree": 0,
+   "nb_fallback": 0,
+   "pr_calls": 192,
+   "pr_agree": 98
+  },
+  "cons_checks": [],
+  "near_checks": [],
+  "sep_checks": [],
+  "id_checks": [],
+  "authority": []
+ }
+}

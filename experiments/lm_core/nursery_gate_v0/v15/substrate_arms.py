@@ -269,6 +269,42 @@ class OnlineSlowStore2TPhysReadU3(OnlineSlowStore2TU3):
     respond = None  # set below
 
 
+class OnlineSlowStore2TReplayU3(OnlineSlowStore2TU3):
+    """Complementary learning systems with a LOCAL write (d150): the slow store learns online from every rewarded
+    presentation (two-timescale delta rule, slow weight a moving average with OT_TAU_MAX) AND, in each sleep, from an
+    interleaved replay of the controller's exemplar items (the same set U3's least-squares refit used: the archive,
+    committed registers' own examples, consolidated memories' examples), OT_REPLAY_PASSES shuffled passes through the
+    same local rule. d140 showed an online-only store forgets under sequential learning (R3 stress A kept -0.06 vs U3
+    0.694; bandit A after B 0.796/0.629 vs 0.989/0.976): catastrophic interference, which U3's refit avoided by
+    re-fitting from stored exemplars every sleep. The WRITE is local; the replay SOURCE stays a named scaffold (a
+    physical source - registers reactivating their memories - needs a phase reference, the canon's pacemaker problem)."""
+    OT_TAU_MAX = 600
+    OT_REPLAY_PASSES = 2
+
+    def sleep(self, org, world):
+        r = self.sleep__V014s(org, world)
+        self._sleep_epoch = getattr(self, '_sleep_epoch', 0) + 1
+        if self.frozen or org.T is None:
+            return r
+        items = self._ls_items()
+        if not items:
+            return r
+        rng = np.random.default_rng([4244, self._sleep_epoch])
+        codes = world.action_codes
+        for _ in range(self.OT_REPLAY_PASSES):
+            for i in rng.permutation(len(items)):
+                c, m, a = items[i]
+                self._online_T(org, np.atleast_2d(c), np.atleast_2d(m), int(a), codes)
+        self.ot_replays = getattr(self, 'ot_replays', 0) + self.OT_REPLAY_PASSES * len(items)
+        return r
+
+
+class OnlineSlowStore2TReplayPhysReadU3(OnlineSlowStore2TReplayU3):
+    """OnlineSlowStore2TReplayU3 with the hybrid physical read (lam 3, slow-store gain 0.5)."""
+    PR_LAM, PR_CLAMP, PR_ORGAN, PR_QUIET, PR_GAIN = 3.0, 96.0, True, False, 0.5
+    respond = None  # set below
+
+
 class OnlineSlowStorePhysReadU3(OnlineSlowStoreU3):
     """OnlineSlowStoreU3 with the free physical read at the d137 balance (lam 3, slow-store gain 0.5)."""
     PR_LAM, PR_CLAMP, PR_ORGAN, PR_QUIET, PR_GAIN = 3.0, 96.0, True, False, 0.5
@@ -368,3 +404,4 @@ def _phys_read2(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
 OnlineSlowStorePhysReadU3.respond = _phys_read2
 MostPhysicalU3.respond = _phys_read2
 OnlineSlowStore2TPhysReadU3.respond = _phys_read2
+OnlineSlowStore2TReplayPhysReadU3.respond = _phys_read2

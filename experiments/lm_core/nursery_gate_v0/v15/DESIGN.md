@@ -600,3 +600,19 @@ store alone 0.823 vs 0.754 (the probe's weakest state for the plain rule).
   success drive), replacing the stored-pair permutation test and the world-simulated near-copy tables. On real
   registers (similar14 states) it gives stronger 'changed' evidence for genuine changes and clean splits for
   near-copy failures; its split test keeps U3's false-split rate ~alpha.
+
+### 7.9 An online-only slow store forgets: catastrophic interference (d140)
+`OnlineSlowStorePhysReadU3` (plain online delta-rule store, no sleep write; hybrid physical read), seeds 101-104:
+capacity 0.853 (worst 0.835) vs U3 0.874, slow store alone 0.843 vs 0.785. But the R3 stress loses A even with
+maintenance on (A kept -0.052 / -0.060 / -0.057 / 0.024 vs U3 0.779 / 0.625 / 0.610 / 0.760), and in the bandit
+suite A after B falls to 0.796 / 0.629 (U3 0.989 / 0.976). Learning online from the current stream only, the store
+drifts to B and loses A; the free read then lets the stale store compete with A's correct registers. U3's refit
+avoided this only because it re-fit every sleep from stored exemplars of old memories (interleaved replay). Fix,
+the complementary-learning-systems design with a local write: `OnlineSlowStore2TReplayU3` (two-timescale online
+store, slow weight a moving average with tau 600, plus 2 shuffled sleep passes of the same local rule over the
+controller's exemplar items). The replay SOURCE stays a named scaffold: a physical source (registers reactivating
+their memories) needs a phase reference, because the triad organ is not invariant to a global phase shift (the
+canon's pacemaker problem).
+
+Scheduling: `queue_dyn.py` (worker loops over an editable job list, machine-wide slot tokens, claim files) replaces
+the pool queues; `artifacts/v014_dev/jobs_dyn.txt` is the live priority list.
