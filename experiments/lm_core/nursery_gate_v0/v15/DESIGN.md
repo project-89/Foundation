@@ -506,3 +506,71 @@ The bandit suite's notebook answers equal the physics answers in 93–98 % of re
 - The slow store's read fidelity is the largest single gap: 0.785 against 0.991 for the records it was built from.
   It is refit by least squares (a scaffold) and blurs near-copies.
 - Add suites the notebook cannot pass (compositional generalization, chaining), so that substrate learning is visible.
+
+## 7. Closing the gaps on the substrate (d130-d143, 2026-10-16)
+
+Michael 2026-10-16: "The more we can have on the substrate and physics the better" and "we need to close the gaps
+first" (before a minimal rebuild, a paper or an open-source release).
+
+### 7.1 What only the substrate does (d130)
+U3 vs its notebook twins on identical training (`train_success` identical on every G1/G2 seed), seeds 101-104:
+G1 held-out 0.953 vs 0.517 / 0.531; G2 held-out 0.863 vs 0.010 / 0.014; chaining x->a 0.977 vs 0.273 / 0.273
+(chance 0.25). Caveats from the evidence inventory: these results run with every revision/identity counter at 0
+(the base wake loop, the rule organ T_rule, the hop); T_rule is written in sleep by a closed-form formula
+(cgp_organ) over the controller's prototype phase sums; and the registered digital twin-rule baseline beats the
+organism on G2. The substrate computes compositional generalization natively; it is not the only system that can.
+
+### 7.2 Physical selection (d132, 8 trained U3 states)
+- Registers express their own recorded label on 8/8 states; physics errors are routing between memories and
+  slow-store misreads.
+- The replica-mean physical winner of a free settle equals the digital key-match argmax on 89-95% of presentations
+  (per-replica 67-90%). The Lean contract `physicalSelector_eq_ideal_of_scoreError` certifies 28-54% of them, with
+  agreement 1.000 there (`check_margin_contract.py`).
+- One free settle (no register choice, quench or disconnection; slow store on) reads capacity 0.862 vs the routed
+  0.867 and similar14 0.799 vs 0.821 (lam 3). Synaptic scaling of keys by S(1)/S(n): mixed, not adopted. Physical
+  novelty (winner power) AUC: capacity 0.78 vs digital 0.76; similar14 0.93 vs 0.99.
+
+### 7.3 What limits the physical memory (d137, 7 of 8 states so far)
+The slow store is a linear map from the 120 sensory pair products to L, written each sleep by ridge least squares
+on <= 315 stored items, while the controller holds every labelled presentation (1600-1860). Refit on all of them,
+the store alone reads 0.87-0.95 (as trained 0.70-0.80): the gap is INFORMATION, not capacity. A local Hebbian
+write on all presentations reads 0.77-0.91; the local delta rule (LMS, eta 0.01) in ONE pass, i.e. online as the
+presentations happen, reads 0.83-0.90. In the free physical read (lam 3, slow-store gain 0.5), means over the 7
+states: current store 0.851, online delta rule 0.886, least squares on all presentations 0.943; notebook 0.970;
+routed U3 0.851. Silencing unobserved sensory units hurts (-0.03); longer settles change nothing.
+
+### 7.4 The dense store does not generalize (d139)
+Delta rule or least squares on the 10 trained combinations of G1/G2 worlds (fresh body), read alone: G1 held-out
+0.71-0.85, G2 0.00-0.03 (U3's rule organ: 0.953 / 0.863). A dense fit over all pair products memorizes the
+combinations; T_rule's consistency filter keeps only phase relations shared across cues. So a read must route
+novel cues to T_rule (and through the hop for chaining): the free physical read is used for prototype-familiar
+cues only (`_phys_read2`), keeping U3's digital familiarity gate as a named scaffold (CLS arbitration).
+
+### 7.5 Training arms (in progress; capacity numbers, seeds 101-104)
+| arm | capacity A24 mean (worst) | slow store alone |
+|---|---|---|
+| U3 | 0.874 (0.851) | 0.785 |
+| PhysReadTwinU3L2 (paired single-settle read, lam 2) | 0.847 (0.828) | 0.787 |
+| PhysAddrU3 (physical selection AND novelty in training) | 0.640 (0.554) | 0.618 |
+| PhysAddrPhysReadU3 | 0.646 | 0.625 |
+| NurseryV015U3EP (EP sleep replay only, 3 seeds) | 0.668 | 0.509 |
+
+- Physical NOVELTY fails in learning: registers never commit on two seeds (3 and 6 committed; 1191 and 908
+  recycles) and duplicate on the others (16 and 14 committed for 7 and 6 distinct cues). Young registers settle
+  below a threshold calibrated on mature ones. Remaining PhysAddrU3 jobs were blocked; replaced by `PhysSelectU3`
+  (physical selection among carved registers, digital novelty on the key match, i.e. the registers' input drive).
+- EP sleep replay cannot replace the least-squares write (slow store 0.509 vs 0.785), as the records predicted.
+- Queued (d140-d143): `OnlineSlowStorePhysReadU3` (online delta-rule store + hybrid physical read),
+  `MostPhysicalU3` (+ physical selection), `PhysSelectU3`, `OnlineSlowStoreU3`.
+
+### 7.6 Remaining controller jobs (the gap list)
+1. Novelty (familiar vs recruit): digital threshold on the key match (a sensed physical drive); a physical
+   power threshold failed in learning.
+2. CLS arbitration (memory store vs rule organ): digital prototype familiarity.
+3. The rule organ's write: closed-form consistency formula over stored prototype phase sums; an online form needs
+   cue-level grouping (each register as its cue's prototype).
+4. Chaining hop: controller orchestration (an L -> P feedback settle).
+5. Revision and identity (CUSUM, permutation tests, splits, demotion): digital records. U3 passes R5 3/4 vs the
+   registered V013d 21/21 (dev).
+6. Consolidation and maintenance replay: scaffold; maintenance replay carries the R3 stress result.
+7. Write isolation (disconnect gate): a broadcast gate line, allowed by the substrate vision.

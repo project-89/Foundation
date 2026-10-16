@@ -22,6 +22,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import learner_v015 as LV  # noqa: E402
 from learner_v015 import NurseryV015U3  # noqa: E402
+import organism_w1 as _ow  # noqa: E402  (importable once learner_v015 has set the body paths)
+_IU, _JU = _ow.IU, _ow.JU
 
 
 class NurseryV015U3EP(NurseryV015U3):
@@ -131,3 +133,144 @@ class PhysAddrU3(NurseryV015U3):
 
 class PhysAddrPhysReadU3(PhysReadTwinU3L2, PhysAddrU3):
     """Both moves: physical addressing in training (PhysAddrU3) and the free physical read (PhysReadTwinU3L2)."""
+
+
+class OnlineSlowStoreU3(NurseryV015U3):
+    """The slow store learns ONLINE from every rewarded presentation by the local delta rule (d138); sleep no longer
+    writes it (no EP replay into T, no least-squares refit; T_rule, the rule organ, is unchanged).
+
+    d137 probe (U3 end states): the slow store's gap to the controller's records is information, not capacity. Fitted on
+    every labelled presentation the controller holds instead of its <= 8-exemplar items, the slow store alone reads
+    0.912 vs 0.787 (capacity 101); one pass of the delta rule over the same presentations reads 0.839, and the full
+    physical read with it 0.906 (with the current T 0.880). The delta rule is local: for the clamped cue's pair products
+    x (unit phasors at observed sites) and the rewarded action's code y on L, T += eta (y - T x) conj(x) - output error
+    at L times the input pair product, the clamped-limit form of an EP contrast on T. Each presentation is used once,
+    as it happens; nothing is stored for it. T_lin is the learned map; org.T = T_lin projected (entry cap t_cap) and
+    row-capped (T_ROW_CAP, the organ's saturation), as every T write in this learner."""
+    OT_ETA = 0.01
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        a, r = NurseryV015U3.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        if r and not self.frozen and org.T is not None:
+            self._online_T(org, cue, mask, int(a), world.action_codes)
+        return a, r
+
+    def _online_T(self, org, cue, mask, a, codes):
+        c, m = np.atleast_2d(cue)[0], np.atleast_2d(mask)[0]
+        w = np.where(m, np.exp(1j * c), 0.0)
+        x = w[_IU] * w[_JU]
+        T = getattr(self, '_T_lin', None)
+        if T is None:
+            T = np.zeros((codes.shape[1], len(_IU)), complex)
+        T = T + self.OT_ETA * np.outer(np.exp(1j * codes[a]) - T @ x, x.conj())
+        self._T_lin = T
+        org.T = self._cap_T_rows(_ow.project_T(T, org.t_cap, org.t_scope))
+        self.ot_updates = getattr(self, 'ot_updates', 0) + 1
+
+    def sleep(self, org, world):
+        r = self.sleep__V014s(org, world)
+        self._sleep_epoch = getattr(self, '_sleep_epoch', 0) + 1
+        return r
+
+    def _sleep_ep_replay(self, org, world):
+        return
+
+
+class OnlineSlowStorePhysReadU3(OnlineSlowStoreU3):
+    """OnlineSlowStoreU3 with the free physical read at the d137 balance (lam 3, slow-store gain 0.5)."""
+    PR_LAM, PR_CLAMP, PR_ORGAN, PR_QUIET, PR_GAIN = 3.0, 96.0, True, False, 0.5
+    respond = None  # set below
+
+
+class PhysSelectU3(NurseryV015U3):
+    """Training-time SELECTION by the body's own competition, with the familiar/novel decision kept digital (d143).
+
+    d135: PhysAddrU3 (novelty by an absolute module-power threshold calibrated on END states) collapsed in learning:
+    capacity 0.640 vs U3 0.874. Registers never committed on two seeds (3 and 6 committed; 1191 and 908 recycles) and
+    duplicated on the others (16 and 14 committed for 7 and 6 distinct cues): young registers settle below the
+    end-state threshold and are judged novel. Here U3 decides familiar vs novel exactly as before (max key match over
+    carved registers >= theta_new: the registers' input drive), and for a familiar cue the address is the physical
+    winner among the carved registers of one free settle (organ off, the body's lam), not the digital argmax."""
+    PA_ORGAN = False
+    _pa_power = PhysAddrU3._pa_power
+
+    def fn__learners_2s__address(self, org, cue, mask, regs):
+        carved = np.flatnonzero(self.carved)
+        if carved.size:
+            m = np.array([self.key_match(org, cue, mask, regs[w]) for w in carved])
+            if m.max() >= self.theta_new:
+                A = self._pa_power(org, cue, mask, regs)
+                w = int(carved[int(np.argmax(A[carved]))])
+                self.ps_select = getattr(self, 'ps_select', 0) + 1
+                self.ps_agree = getattr(self, 'ps_agree', 0) + int(w == int(carved[int(m.argmax())]))
+                return (w, True)
+        return NurseryV015U3.fn__learners_2s__address(self, org, cue, mask, regs)
+
+
+class MostPhysicalU3(PhysSelectU3, OnlineSlowStoreU3):
+    """Every substrate move that survived dev so far: physical selection in training (PhysSelectU3; d135 showed
+    physical NOVELTY fails in learning), the online slow store, and the free physical read for familiar cues."""
+    PR_LAM, PR_CLAMP, PR_ORGAN, PR_QUIET, PR_GAIN = 3.0, 96.0, True, False, 0.5
+    respond = None  # set below
+
+
+def _phys_read(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+    """The free physical read with a slow-store gain (PR_GAIN), after the inherited read (kept for stream pairing)."""
+    base = np.asarray(NurseryV015U3.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng))
+    C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+    if C.shape[0] != base.shape[0]:
+        return base
+    self._pr_calls = getattr(self, '_pr_calls', 0) + 1
+    r = np.random.default_rng([4242, self._pr_calls])
+    gT = None if org.T is None else org.T * self.PR_GAIN
+    o = replace(org, T=gT, body=replace(org.body, lam=self.PR_LAM), phys=replace(org.phys, clamp_strength=self.PR_CLAMP))
+    B, N, n = self.reps, org.N, C.shape[0]
+    w0 = LV.init_state(r, n * B, N)
+    if self.PR_QUIET:
+        w0[:, org.body.hidden] = 0.0
+    ctx = contextlib.nullcontext() if self.PR_ORGAN else LV.organ_off(o)
+    with ctx:
+        fin, _ = LV.settle_raw(w0, o, r, org.phys.query_steps, np.repeat(C, B, 0), np.repeat(M, B, 0))
+    out = LV.mouth_scores(fin, world.action_codes).reshape(n, B, -1).mean(1).argmax(1)
+    self.pr_calls = getattr(self, 'pr_calls', 0) + int(n)
+    self.pr_agree = getattr(self, 'pr_agree', 0) + int((out == base).sum())
+    return out
+
+
+def _phys_read2(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+    """The free physical read for FAMILIAR cues only; U3's own read for the rest (d139/d140).
+
+    d139: a single free settle drives only the dense memory store, which memorises training pairs and anti-generalizes
+    on held-out combinations (G2 0.00-0.03), and it skips the controller's hop (chaining). U3 reads unfamiliar cues
+    through the rule organ T_rule and the hop. So: rows familiar by U3's prototype familiarity test (the same test as
+    respond__V010's cue_fam: max |<P_unit, u>| >= theta_fam; a remaining digital scaffold, CLS arbitration) are answered
+    by the free physical settle (registers compete, dense store at gain PR_GAIN, inhibition PR_LAM); the others keep
+    U3's answer (rule organ, hop)."""
+    base = np.asarray(NurseryV015U3.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng))
+    C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+    if C.shape[0] != base.shape[0] or self.P_unit is None:
+        return base
+    U = np.stack([LV.unit_obs(C[i], M[i]) for i in range(C.shape[0])])
+    fam = np.abs(U @ self.P_unit.conj().T).max(axis=1) >= self.theta_fam
+    self.pr_fam = getattr(self, 'pr_fam', 0) + int(fam.sum())
+    self.pr_calls = getattr(self, 'pr_calls', 0) + int(fam.size)
+    if not fam.any():
+        return base
+    rows = np.flatnonzero(fam)
+    self._pr_count = getattr(self, '_pr_count', 0) + 1
+    r = np.random.default_rng([4243, self._pr_count])
+    gT = None if org.T is None else org.T * self.PR_GAIN
+    o = replace(org, T=gT, body=replace(org.body, lam=self.PR_LAM), phys=replace(org.phys, clamp_strength=self.PR_CLAMP))
+    B, N, n = self.reps, org.N, rows.size
+    w0 = LV.init_state(r, n * B, N)
+    ctx = contextlib.nullcontext() if self.PR_ORGAN else LV.organ_off(o)
+    with ctx:
+        fin, _ = LV.settle_raw(w0, o, r, org.phys.query_steps, np.repeat(C[rows], B, 0), np.repeat(M[rows], B, 0))
+    out = base.copy()
+    out[rows] = LV.mouth_scores(fin, world.action_codes).reshape(n, B, -1).mean(1).argmax(1)
+    self.pr_agree = getattr(self, 'pr_agree', 0) + int((out[rows] == base[rows]).sum())
+    return out
+
+
+OnlineSlowStorePhysReadU3.respond = _phys_read2
+MostPhysicalU3.respond = _phys_read2

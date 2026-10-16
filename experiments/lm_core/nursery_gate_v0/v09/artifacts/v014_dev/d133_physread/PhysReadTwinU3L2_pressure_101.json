@@ -1,0 +1,43 @@
+{
+ "class": "substrate_arms:PhysReadTwinU3L2",
+ "suite": "pressure",
+ "seed": 101,
+ "per_cue": 96,
+ "secs": 2941.5,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.24583333333333335,
+  "B_pre": 0.2338541666666667,
+  "A_after_A": 0.9569444444444445,
+  "maint_A": 0.6986111111111112,
+  "maint_B": 0.9421875,
+  "maint_A_kept": 0.63671875,
+  "maint_A_per_cue": {
+   "0": 0.7916666666666667,
+   "1": 0.7499999999999999,
+   "2": 0.3083333333333333,
+   "3": 0.9083333333333334,
+   "4": 0.6333333333333333,
+   "5": 0.8
+  },
+  "maint_released": 8,
+  "maint_consolidated": 8,
+  "maint_pid": 51049,
+  "nomaint_A": 0.21944444444444447,
+  "nomaint_B": 0.6270833333333333,
+  "nomaint_A_kept": -0.037109374999999986,
+  "nomaint_A_per_cue": {
+   "0": 0.025,
+   "1": 0.13333333333333333,
+   "2": 0.45,
+   "3": 0.13333333333333333,
+   "4": 0.3833333333333333,
+   "5": 0.19166666666666668
+  },
+  "nomaint_released": 8,
+  "nomaint_consolidated": 8,
+  "nomaint_pid": 74730,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}
