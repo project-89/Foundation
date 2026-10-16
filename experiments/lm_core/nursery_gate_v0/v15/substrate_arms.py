@@ -131,6 +131,68 @@ class PhysAddrU3(NurseryV015U3):
         return NurseryV015U3.fn__learners_2s__address(self, org, cue, mask, regs)
 
 
+class PhysAddrU3b(PhysAddrU3):
+    """PhysAddrU3 with the LIKE-FOR-LIKE novelty threshold (d147). d135 calibrated PA_THETA = 2.91 by matching the
+    digital rule's familiar RATE on trained cues at END states; on the d132 power-vs-key-match curve that threshold
+    sits at key match ~0.65, far above the digital rule's theta_new = 0.5, so young registers (own match S(1)..S(6)
+    ~ 0.50-0.65) were judged novel and churned. Here PA_THETA = A(key match 0.5) on the pooled curve (1.53; capacity
+    states 1.66-1.68, similar14 states 1.34-1.42), rounded to 1.55."""
+    PA_THETA = 1.55
+
+
+class DriveIdentityU3(NurseryV015U3):
+    """Revision decided from RUNNING DRIVE STATISTICS a register can hold, not from stored observation sets (d148).
+
+    U3's two-sided identity decision uses (a) a permutation two-class test over all pairwise overlaps of the stored
+    success and failure observations (split if the failures form their own cluster), and (b) a near-copy test: the
+    failures' mean match to the own centroid, against tables SIMULATED from the world generator at overlap 0.9.
+    Here, with the register's key standing for the own centroid (the CRM key is the running mean of the same
+    successes), only per-register running statistics are used:
+      drive_s  each success's match to the centroid of the other successes (leave-one-out: the drive the key gave
+               before the success was added), mean and sd;  drive_f  each failure's match to the success centroid.
+      split    one-sided two-sample z test: failures drive the register LESS than successes (a different stimulus);
+      changed  reject 'near-copy at overlap RHO0': mean drive_f above RHO0 * mean(drive_s) by z_alpha * sd / sqrt(k)
+               (L1 law: a near-copy's expected match is the overlap times the same-stimulus match).
+    Same alpha schedule and looks as U3; the decisions just change their statistic."""
+    RHO0 = 0.9
+
+    def _drive_stats(self, O, F):
+        O, F = np.asarray(O), np.asarray(F)
+        n = len(O)
+        tot = O.sum(0)
+        loo = []
+        for i in range(n):
+            c = tot - O[i]
+            c = c / max(np.linalg.norm(c), 1e-12)
+            loo.append(abs(np.vdot(c, O[i])))
+        c = tot / max(np.linalg.norm(tot), 1e-12)
+        df = np.abs(F @ c.conj())
+        return np.array(loo), df
+
+    def _two_class_p(self, O, F, rng):
+        ds, df = self._drive_stats(O, F)
+        sd = max(float(ds.std(ddof=1)) if len(ds) > 1 else 0.1, 1e-3)
+        z = (df.mean() - ds.mean()) / (sd * np.sqrt(1.0 / len(df) + 1.0 / len(ds)))
+        self.drive_split_checks = getattr(self, 'drive_split_checks', 0) + 1
+        return float(_norm_cdf(z)), float(df.mean() - ds.mean())
+
+    def _l1_stat(self, own, fails):
+        ds, df = self._drive_stats(own, fails)
+        self._drive_ctx = (float(ds.mean()), max(float(ds.std(ddof=1)) if len(ds) > 1 else 0.1, 1e-3))
+        return float(df.mean())
+
+    def _near_p(self, n, k, t):
+        mu_s, sd = getattr(self, '_drive_ctx', (0.6, 0.1))
+        z = (t - self.RHO0 * mu_s) / (sd / np.sqrt(max(int(k), 1)))
+        self.drive_near_checks = getattr(self, 'drive_near_checks', 0) + 1
+        return float(1.0 - _norm_cdf(z))
+
+
+def _norm_cdf(z):
+    import math
+    return 0.5 * (1.0 + math.erf(float(z) / math.sqrt(2.0)))
+
+
 class PhysAddrPhysReadU3(PhysReadTwinU3L2, PhysAddrU3):
     """Both moves: physical addressing in training (PhysAddrU3) and the free physical read (PhysReadTwinU3L2)."""
 
@@ -174,6 +236,37 @@ class OnlineSlowStoreU3(NurseryV015U3):
 
     def _sleep_ep_replay(self, org, world):
         return
+
+
+class OnlineSlowStore2TU3(OnlineSlowStoreU3):
+    """The online slow store with TWO-TIMESCALE synapses (d149): a fast weight learns by the delta rule (OT_ETA) and the
+    organ uses a slow weight that tracks the fast weight's running average, S += (T - S) / tau with tau = the update
+    count (Polyak averaging) capped at OT_TAU_MAX (None: no cap). d145 (5 U3 states, one pass over every labelled
+    presentation): slow store alone 0.923 vs plain one-pass delta rule 0.835 and least squares 0.924; free physical
+    read 0.929 vs 0.880 and 0.941. The cap trades precision for adaptability when a rule changes."""
+    OT_TAU_MAX = None
+
+    def _online_T(self, org, cue, mask, a, codes):
+        c, m = np.atleast_2d(cue)[0], np.atleast_2d(mask)[0]
+        w = np.where(m, np.exp(1j * c), 0.0)
+        x = w[_IU] * w[_JU]
+        T = getattr(self, '_T_lin', None)
+        if T is None:
+            T = np.zeros((codes.shape[1], len(_IU)), complex)
+        T = T + self.OT_ETA * np.outer(np.exp(1j * codes[a]) - T @ x, x.conj())
+        self._T_lin = T
+        self.ot_updates = getattr(self, 'ot_updates', 0) + 1
+        tau = self.ot_updates if self.OT_TAU_MAX is None else min(self.ot_updates, self.OT_TAU_MAX)
+        S = getattr(self, '_T_slow', None)
+        S = T.copy() if S is None else S + (T - S) / tau
+        self._T_slow = S
+        org.T = self._cap_T_rows(_ow.project_T(S, org.t_cap, org.t_scope))
+
+
+class OnlineSlowStore2TPhysReadU3(OnlineSlowStore2TU3):
+    """OnlineSlowStore2TU3 with the hybrid physical read (lam 3, slow-store gain 0.5)."""
+    PR_LAM, PR_CLAMP, PR_ORGAN, PR_QUIET, PR_GAIN = 3.0, 96.0, True, False, 0.5
+    respond = None  # set below
 
 
 class OnlineSlowStorePhysReadU3(OnlineSlowStoreU3):
@@ -274,3 +367,4 @@ def _phys_read2(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
 
 OnlineSlowStorePhysReadU3.respond = _phys_read2
 MostPhysicalU3.respond = _phys_read2
+OnlineSlowStore2TPhysReadU3.respond = _phys_read2

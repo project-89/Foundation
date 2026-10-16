@@ -574,3 +574,29 @@ cues only (`_phys_read2`), keeping U3's digital familiarity gate as a named scaf
    registered V013d 21/21 (dev).
 6. Consolidation and maintenance replay: scaffold; maintenance replay carries the R3 stress result.
 7. Write isolation (disconnect gate): a broadcast gate line, allowed by the substrate vision.
+
+### 7.7 A one-pass local rule matches least squares (d145, 8 U3 states)
+Every labelled presentation fed once, shuffled, to a local rule; reads as d137 (mean (worst) of 8 states):
+
+| rule | slow store alone | free physical read |
+|---|---|---|
+| delta rule, eta 0.01 | 0.849 (0.828) | 0.885 (0.839) |
+| two-timescale synapse: fast delta rule, slow running average (Polyak) | **0.921 (0.896)** | **0.931 (0.896)** |
+| decaying rate eta0 / (1 + t / tau) | 0.909 (0.875) | 0.930 (0.885) |
+| slow weight as moving average, tau 600 | 0.888 (0.854) | 0.924 (0.896) |
+| ridge least squares on all presentations (reference) | 0.915 (0.865) | 0.943 (0.927) |
+
+A synapse with a fast and a slow component (the slow one averaging the fast) closes the slow-store gap with a local,
+online, one-pass rule and nothing stored. The all-history average adapts slowly when a rule changes; the moving
+average trades a little precision for adaptability. Arms: `OnlineSlowStore2TU3`, `OnlineSlowStore2TPhysReadU3`
+(d149). First end-to-end result of the plain-rule arm (d140, capacity seed 102): overall 0.835 vs U3 0.855, slow
+store alone 0.823 vs 0.754 (the probe's weakest state for the plain rule).
+
+### 7.8 Physical novelty failed by miscalibration (d147) and revision from drive statistics (d148)
+- The d135 power threshold (2.91) sits at key match ~0.65 on the pooled d132 power-vs-match curve, far above the
+  digital rule's 0.5 (power 1.53 there; capacity states 1.66-1.68, similar14 1.34-1.42). `PhysAddrU3b` uses 1.55.
+- `DriveIdentityU3`: the identity decision from running drive statistics a register can hold (success drives via
+  the key, failure drives, their means and spread; the near-copy test from the L1-law expectation RHO0 * mean
+  success drive), replacing the stored-pair permutation test and the world-simulated near-copy tables. On real
+  registers (similar14 states) it gives stronger 'changed' evidence for genuine changes and clean splits for
+  near-copy failures; its split test keeps U3's false-split rate ~alpha.
