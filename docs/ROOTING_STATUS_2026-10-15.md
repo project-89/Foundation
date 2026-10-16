@@ -21,6 +21,19 @@ axiom basis is {propext, Classical.choice, Quot.sound}.
 - `alpha_spending_le` and `organism_split_schedule_le` were added later the same day. They bound the organism's
   split decisions over a whole evidence run: 3 × 0.002 + 0.044 = 0.05 (v14 DESIGN D102).
 
+**Late 10-15: identity-decision Lean (803 nodes; +8 `mathematics`, +7 `controller`).** gen_views OK; standard axioms.
+- `PermutationTest` gains ATTAINABILITY. A p-value is never below its floor: 1/(m+1) for m relabelings, or
+  1/#relabelings for an exact test. A look at a level below the floor never rejects.
+  - `organism_early_looks_dead`: with 199 relabelings the schedule's three 0.002 looks were dead.
+  - `consolidated_first_look_dead`: with C(11,3) = 165 relabelings no test reaches 0.002 at the consolidated memory's
+    first look.
+- New module `L1Law` (the canon's L1 law, S(n) = ρ/√(ρ + (1 − ρ)/n)):
+  - `sLaw_eq_moment_ratio`: S(n) is the moment ratio of a fresh observation against an n-observation memory.
+  - Monotonicity and bounds: S(1) = ρ, S grows with n, S(n) ≤ √ρ.
+  - The nearest-memory read: the raw read prefers the larger memory, by more than the 0.05 margin for the organism
+    (`organism_raw_read_gap`, 8 vs 3 examples). The size-aware read is unbiased (`excessRead_unbiased`).
+  - Context: v15/DESIGN.md sections 4–5.
+
 ## Counts (`lake exe gen_views` OK on 2026-10-15)
 
 | flag | 10-14 (637 nodes) | 10-15 (788 nodes) |

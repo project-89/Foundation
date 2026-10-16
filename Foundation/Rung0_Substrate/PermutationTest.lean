@@ -18,6 +18,11 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
 * `perm_pvalue_le_alpha`: `mu {p <= alpha} <= alpha` for every `alpha >= 0`.
 * `alpha_spending_le`: a finite run of looks valid at levels `alpha_i` rejects somewhere with probability <= `sum alpha_i`;
   `organism_split_schedule_le`: the organism's schedule (3 x 0.002 + 0.044) spends exactly 0.05.
+* ATTAINABILITY (validity says nothing about whether a look CAN reject):
+  `perm_pvalue_ge_floor` (a Monte Carlo p-value is >= 1/(m+1)), `perm_look_dead` (a look at alpha < 1/(m+1) never
+  rejects), `organism_early_looks_dead` (with 199 relabelings the three 0.002 looks were dead: the schedule acted as one
+  look at failure 6), `organism_schedule_attainable_1999`, `exact_perm_pvalue_ge_floor` (exact tests: p >= 1/#relabelings),
+  `consolidated_first_look_dead` (8 examples vs 3 failures: C(11,3) = 165 relabelings, so no test reaches 0.002).
 
 SCOPE (do not round up):
 - Exchangeability of the statistic vector is the HYPOTHESIS (it holds under the null when the replicates are computed from
@@ -209,6 +214,58 @@ theorem organism_split_schedule_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measu
   rw [hU, hS] at h
   exact h
 
+/-! ## Attainability: a look below the p-value floor never rejects
+
+Validity bounds the false-rejection rate from above; it says nothing about whether a look CAN reject. A Monte Carlo
+p-value with `m` replicates is at least `1 / (m + 1)`, and an exact permutation p-value over a finite set of relabelings
+is at least `1 / #relabelings`. A look whose level is below that floor spends its alpha and never rejects. -/
+
+/-- **THE MONTE CARLO P-VALUE FLOOR.** With `m` replicates, `(1 + #{replicates ≥ observed}) / (m + 1) ≥ 1 / (m + 1)`. -/
+theorem perm_pvalue_ge_floor {m : ℕ} (x : Fin (m + 1) → ℝ) :
+    1 / ((m : ℝ) + 1) ≤ (1 + (nAbove x 0 : ℝ)) / (m + 1) := by
+  have h0 : (0 : ℝ) ≤ nAbove x 0 := Nat.cast_nonneg _
+  have hpos : (0 : ℝ) < (m : ℝ) + 1 := by positivity
+  rw [div_le_div_iff_of_pos_right hpos]
+  linarith
+
+/-- **A LOOK BELOW THE FLOOR IS DEAD.** If `α < 1 / (m + 1)`, the rule "p ≤ α" never fires, whatever the data. -/
+theorem perm_look_dead {m : ℕ} {α : ℝ} (hα : α < 1 / ((m : ℝ) + 1)) (x : Fin (m + 1) → ℝ) :
+    ¬ ((1 + (nAbove x 0 : ℝ)) / (m + 1) ≤ α) := by
+  intro h
+  have := perm_pvalue_ge_floor x
+  linarith
+
+/-- **THE ORGANISM'S EARLY LOOKS WERE DEAD (v0.14/v0.15 `two_class_p`, 199 relabelings).** The smallest attainable p is
+`1/200 = 0.005 > 0.002`, so the three early looks of `organism_split_schedule_le` can never split: the schedule acts as
+ONE look at failure 6 with level 0.044 (similar14 seed 102, d116: a near-copy reached the floor p = 0.005 at failures 4
+and 5 and was still not split). -/
+theorem organism_early_looks_dead (x : Fin (199 + 1) → ℝ) :
+    ¬ ((1 + (nAbove x 0 : ℝ)) / ((199 : ℕ) + 1) ≤ (0.002 : ℝ)) := by
+  apply perm_look_dead (m := 199)
+  norm_num
+
+/-- With 1999 replicates the floor is `1/2000 = 0.0005`, below every level of the organism's schedule. -/
+theorem organism_schedule_attainable_1999 :
+    ∀ i : Fin 4, 1 / (((1999 : ℕ) : ℝ) + 1) ≤ (if i = 3 then (0.044 : ℝ) else 0.002) := by
+  intro i
+  split_ifs <;> norm_num
+
+/-- **THE EXACT PERMUTATION P-VALUE FLOOR.** Over any finite set `S` of relabelings that contains the observed one `o`,
+`#{s ∈ S : stat s ≥ stat o} / #S ≥ 1 / #S`. -/
+theorem exact_perm_pvalue_ge_floor {L : Type*} (S : Finset L) (stat : L → ℝ) (o : L) (ho : o ∈ S) :
+    1 / (S.card : ℝ) ≤ ((S.filter (fun s => stat o ≤ stat s)).card : ℝ) / S.card := by
+  have hpos : (0 : ℝ) < S.card := by exact_mod_cast Finset.card_pos.mpr ⟨o, ho⟩
+  rw [div_le_div_iff_of_pos_right hpos]
+  have hmem : o ∈ S.filter (fun s => stat o ≤ stat s) := Finset.mem_filter.mpr ⟨ho, le_refl _⟩
+  exact_mod_cast Finset.card_pos.mpr ⟨o, hmem⟩
+
+/-- **THE CONSOLIDATED-MEMORY DECISION AT ITS FIRST LOOK IS DEAD EVEN WHEN EXACT.** It tests the 8 consolidated examples
+against the failures; at 3 failures there are only `C(11, 3) = 165` relabelings, so no permutation test, exact or not,
+reaches 0.002. -/
+theorem consolidated_first_look_dead : (0.002 : ℝ) < 1 / ((Nat.choose 11 3 : ℕ) : ℝ) := by
+  rw [show Nat.choose 11 3 = 165 by decide]
+  norm_num
+
 /-! ## Registered nodes -/
 
 open Foundation.Meta in
@@ -243,5 +300,41 @@ def node_organism_split_schedule_le : NodeMeta :=
     imports := ["SCOPE: each look's validity (mu E_i <= alpha_i) is a premise, supplied per look by perm_pvalue_le_alpha under exchangeability"],
     title := "THE ORGANISM'S SPLIT SCHEDULE: three looks at 0.002 (failures 3-5) and one at 0.044 (failure 6) split a genuine rule change falsely with probability <= 0.05",
     paper := "PermutationTest.lean; v14/DESIGN.md D102 (genuine revision by episode 8: 0.896 -> 0.974 on W1 presentations)" }
+
+open Foundation.Meta in
+def node_perm_pvalue_ge_floor : NodeMeta :=
+  { decl := ``perm_pvalue_ge_floor, rung := 0, kind := .proven, root := .mathematics,
+    title := "THE MONTE CARLO P-VALUE FLOOR: with m replicates the permutation p-value is at least 1/(m+1)",
+    paper := "PermutationTest.lean; v15/DESIGN.md section 5" }
+
+open Foundation.Meta in
+def node_perm_look_dead : NodeMeta :=
+  { decl := ``perm_look_dead, rung := 0, kind := .proven, root := .mathematics,
+    title := "A LOOK BELOW THE FLOOR IS DEAD: a permutation look at level alpha < 1/(m+1) never rejects",
+    paper := "PermutationTest.lean; v15/DESIGN.md section 5" }
+
+open Foundation.Meta in
+def node_organism_early_looks_dead : NodeMeta :=
+  { decl := ``organism_early_looks_dead, rung := 0, kind := .proven, root := .controller,
+    title := "THE ORGANISM'S EARLY LOOKS WERE DEAD: with 199 relabelings the smallest p is 0.005 > 0.002, so the 3 early looks of the split schedule never split",
+    paper := "PermutationTest.lean; learners_v014_dev.two_class_p (n_perm = 199); v15/DESIGN.md section 5 (similar14 seed 102 d116)" }
+
+open Foundation.Meta in
+def node_organism_schedule_attainable_1999 : NodeMeta :=
+  { decl := ``organism_schedule_attainable_1999, rung := 0, kind := .proven, root := .controller,
+    title := "With 1999 relabelings every level of the organism's split schedule (0.002 x 3, 0.044) is above the p-value floor 0.0005",
+    paper := "PermutationTest.lean; v15/DESIGN.md section 5" }
+
+open Foundation.Meta in
+def node_exact_perm_pvalue_ge_floor : NodeMeta :=
+  { decl := ``exact_perm_pvalue_ge_floor, rung := 0, kind := .proven, root := .mathematics,
+    title := "THE EXACT PERMUTATION P-VALUE FLOOR: over a finite relabeling set containing the observed labeling, p >= 1/#relabelings",
+    paper := "PermutationTest.lean" }
+
+open Foundation.Meta in
+def node_consolidated_first_look_dead : NodeMeta :=
+  { decl := ``consolidated_first_look_dead, rung := 0, kind := .proven, root := .controller,
+    title := "The consolidated-memory decision (8 examples vs 3 failures) has only C(11,3) = 165 relabelings: no permutation test reaches 0.002 at its first look",
+    paper := "PermutationTest.lean; learners_v014_dev.V014q2._cons_decide; v15/DESIGN.md section 5" }
 
 end Foundation.Rung0.PermutationTest
