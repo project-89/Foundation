@@ -16,6 +16,8 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
 * `indexClaim_stable`: a store-vs-register decision computed from physical excesses whose DIFFERENCE is within δ of the
   reference difference agrees with the reference decision whenever the reference difference is more than δ from the
   margin; `excessDiff_err_le`: the difference errs by at most the sum of the two excess errors.
+* `biasedCurrent_younger_wins`: in the winner-take-all on biased currents (current − S(n), n the successes since the
+  register's last rewrite), the younger memory wins at equal current (L1Law.sLaw_strictMono).
 * `indexRead_eq_reference`: the body's three-branch exclusive read (index claim → the dense store alone; else familiar
   → the qualifying registers compete, store off; else the novel branch) returns the reference read's answer under the
   index margin, the familiarity margin (FamiliarityGate) and the register competition's winner margin
@@ -80,6 +82,15 @@ theorem excessDiff_err_le {eIdxRef eIdxPhys eRegRef eRegPhys a b : ℝ}
   calc |(eIdxPhys - eIdxRef) - (eRegPhys - eRegRef)| ≤ |eIdxPhys - eIdxRef| + |eRegPhys - eRegRef| := abs_sub _ _
     _ ≤ a + b := add_le_add hIdx hReg
 
+/-- **A JUST-REWRITTEN REGISTER WINS TIES.** In the winner-take-all on biased currents (a register's current less
+S(n), n its successes since its last rewrite), two registers drawing the same current are ordered by their counts: the
+one with fewer successes (the younger memory) has the larger biased current, for noisy observations (ρ < 1). After a
+revision the rewritten register outranks the old one at equal drive (d165: the CLS arm's seed 101). -/
+theorem biasedCurrent_younger_wins (ρ : ℝ) (hρ0 : 0 < ρ) (hρ1 : ρ < 1) {nYoung nOld : ℕ} (hn : 1 ≤ nYoung)
+    (hlt : nYoung < nOld) (m : ℝ) : m - sLaw ρ nOld < m - sLaw ρ nYoung := by
+  have := sLaw_strictMono ρ hn hlt hρ0 hρ1
+  linarith
+
 /-- The body's three-branch exclusive read: the dense store alone when the index's excess over the best register's
 (`dExc`) beats the margin; otherwise FamiliarityGate's exclusive read (familiar → the registers compete; novel → the
 novel branch). -/
@@ -119,6 +130,11 @@ def node_indexClaim_stable : NodeMeta :=
   { decl := ``indexClaim_stable, rung := 0, kind := .proven, root := .controller,
     title := "A store-vs-register decision from physical excesses whose difference is within delta of the reference decides as the reference whenever the reference difference is more than delta from the margin",
     paper := "StoreIndexRead.lean" }
+
+def node_biasedCurrent_younger_wins : NodeMeta :=
+  { decl := ``biasedCurrent_younger_wins, rung := 0, kind := .proven, root := .mathematics,
+    title := "In a winner-take-all on biased currents (current minus the L1-law self-match S(n)), the register with fewer successes since its last rewrite wins at equal current",
+    paper := "StoreIndexRead.lean; L1Law.lean" }
 
 def node_indexRead_eq_reference : NodeMeta :=
   { decl := ``indexRead_eq_reference, rung := 0, kind := .proven, root := .controller,

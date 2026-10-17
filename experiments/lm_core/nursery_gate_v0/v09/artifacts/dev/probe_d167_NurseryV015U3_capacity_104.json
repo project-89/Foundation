@@ -27,7 +27,12 @@
    "idx_qual_veto_own": 0.8698,
    "idx_auth0.5_0.65_veto": 0.8333,
    "idx_auth0.5_0.75_veto": 0.8125,
-   "idx_qual_exc0.05_t0.5_veto": 0.8594
+   "idx_qual_exc0.05_t0.5_veto": 0.8594,
+   "qual_exc0.05_t0.5_own": 0.8125,
+   "idx_qual_exc0.05_t0.5_own": 0.8906,
+   "idx_qual_exc0.05_t0.5_own_veto": 0.849,
+   "idx_qual_exc0.05_own_veto": 0.8698,
+   "idx_qual_exc0_t0.5_own_veto": 0.849
   }
  },
  "branches": {
@@ -141,8 +146,33 @@
     "store": 0.479,
     "register": 0.474,
     "novel": 0.047
+   },
+   "qual_exc0.05_t0.5_own": {
+    "store": 0.0,
+    "register": 0.568,
+    "novel": 0.432
+   },
+   "idx_qual_exc0.05_t0.5_own": {
+    "store": 0.552,
+    "register": 0.391,
+    "novel": 0.057
+   },
+   "idx_qual_exc0.05_t0.5_own_veto": {
+    "store": 0.422,
+    "register": 0.521,
+    "novel": 0.057
+   },
+   "idx_qual_exc0.05_own_veto": {
+    "store": 0.469,
+    "register": 0.453,
+    "novel": 0.078
+   },
+   "idx_qual_exc0_t0.5_own_veto": {
+    "store": 0.422,
+    "register": 0.521,
+    "novel": 0.057
    }
   }
  },
- "secs": 123.7
+ "secs": 143.4
 }

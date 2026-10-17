@@ -40,8 +40,34 @@ class CaptureCLS(SA.OnlineSlowStore2TReplayU3):
 
 class CaptureU3L(NurseryV015U3):
     """d166: U3 with the L1 law's f from Lean (learner_v015.F_SITE = 11/16, MaskOverlap.lean), captured to
-    eval_capture/lean_<suite>_<seed>. Refuses to capture under any other f."""
+    eval_capture/lean_<suite>_<seed>. Refuses to capture under any other f.
+
+    Also records, for every consolidated memory, the PHYSICAL key it came from: the released (or demoted) register's
+    sensory -> register coupling rows at that moment, and the register's n_acc then (index_keys_phys[k] = (rows,
+    n_acc)), so the store's index can be read through the register's own couplings rather than the example centroid
+    (d167: record centroids match fresh observations about 0.035 above physical keys). Bookkeeping only: no random
+    draws, no state the learner reads, so training is U3's."""
     CAPTURE_PREFIX = "lean_"
+
+    def _keep_index_keys(self, before, K, n0):
+        new = set(getattr(self, 'consol', {}) or {}) - before
+        if new:
+            self.index_keys_phys = getattr(self, 'index_keys_phys', {})
+            for k in new:
+                self.index_keys_phys[k] = (K, n0)
+
+    def _release__V014r(self, org, regs, v, ex, t):
+        before = set(getattr(self, 'consol', {}) or {})
+        K, n0 = np.array(org.C[np.ix_(regs[int(v)], np.arange(16))], copy=True), int(self.n_acc[int(v)])
+        NurseryV015U3._release__V014r(self, org, regs, v, ex, t)
+        self._keep_index_keys(before, K, n0)
+
+    def _demote(self, org, w):
+        before = set(getattr(self, 'consol', {}) or {})
+        regs = self._regs(org)
+        K, n0 = np.array(org.C[np.ix_(regs[int(w)], np.arange(16))], copy=True), int(self.n_acc[int(w)])
+        NurseryV015U3._demote(self, org, w)
+        self._keep_index_keys(before, K, n0)
 
 
 _CAPTURED = (CaptureU3, CaptureCLS, CaptureU3L)

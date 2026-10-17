@@ -27,7 +27,12 @@
    "idx_qual_veto_own": 1.0,
    "idx_auth0.5_0.65_veto": 1.0,
    "idx_auth0.5_0.75_veto": 1.0,
-   "idx_qual_exc0.05_t0.5_veto": 1.0
+   "idx_qual_exc0.05_t0.5_veto": 1.0,
+   "qual_exc0.05_t0.5_own": 1.0,
+   "idx_qual_exc0.05_t0.5_own": 1.0,
+   "idx_qual_exc0.05_t0.5_own_veto": 1.0,
+   "idx_qual_exc0.05_own_veto": 1.0,
+   "idx_qual_exc0_t0.5_own_veto": 1.0
   },
   "held_out": {
    "routed": 0.9583,
@@ -52,7 +57,12 @@
    "idx_qual_veto_own": 0.9583,
    "idx_auth0.5_0.65_veto": 0.9583,
    "idx_auth0.5_0.75_veto": 0.9583,
-   "idx_qual_exc0.05_t0.5_veto": 0.9792
+   "idx_qual_exc0.05_t0.5_veto": 0.9792,
+   "qual_exc0.05_t0.5_own": 0.9792,
+   "idx_qual_exc0.05_t0.5_own": 0.9792,
+   "idx_qual_exc0.05_t0.5_own_veto": 0.9792,
+   "idx_qual_exc0.05_own_veto": 0.9583,
+   "idx_qual_exc0_t0.5_own_veto": 0.9792
   }
  },
  "branches": {
@@ -166,6 +176,31 @@
     "store": 0.0,
     "register": 1.0,
     "novel": 0.0
+   },
+   "qual_exc0.05_t0.5_own": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_exc0.05_t0.5_own": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_exc0.05_t0.5_own_veto": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_exc0.05_own_veto": {
+    "store": 0.0,
+    "register": 0.95,
+    "novel": 0.05
+   },
+   "idx_qual_exc0_t0.5_own_veto": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
    }
   },
   "held_out": {
@@ -278,8 +313,33 @@
     "store": 0.0,
     "register": 0.417,
     "novel": 0.583
+   },
+   "qual_exc0.05_t0.5_own": {
+    "store": 0.0,
+    "register": 0.417,
+    "novel": 0.583
+   },
+   "idx_qual_exc0.05_t0.5_own": {
+    "store": 0.0,
+    "register": 0.417,
+    "novel": 0.583
+   },
+   "idx_qual_exc0.05_t0.5_own_veto": {
+    "store": 0.0,
+    "register": 0.417,
+    "novel": 0.583
+   },
+   "idx_qual_exc0.05_own_veto": {
+    "store": 0.0,
+    "register": 0.188,
+    "novel": 0.812
+   },
+   "idx_qual_exc0_t0.5_own_veto": {
+    "store": 0.0,
+    "register": 0.417,
+    "novel": 0.583
    }
   }
  },
- "secs": 83.2
+ "secs": 93.6
 }

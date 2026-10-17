@@ -27,7 +27,12 @@
    "idx_qual_veto_own": 0.625,
    "idx_auth0.5_0.65_veto": 0.6042,
    "idx_auth0.5_0.75_veto": 0.5625,
-   "idx_qual_exc0.05_t0.5_veto": 0.5625
+   "idx_qual_exc0.05_t0.5_veto": 0.5625,
+   "qual_exc0.05_t0.5_own": 0.5417,
+   "idx_qual_exc0.05_t0.5_own": 0.6458,
+   "idx_qual_exc0.05_t0.5_own_veto": 0.5417,
+   "idx_qual_exc0.05_own_veto": 0.5625,
+   "idx_qual_exc0_t0.5_own_veto": 0.5417
   },
   "S": {
    "routed": 0.8958,
@@ -52,7 +57,12 @@
    "idx_qual_veto_own": 0.9792,
    "idx_auth0.5_0.65_veto": 0.9375,
    "idx_auth0.5_0.75_veto": 0.8333,
-   "idx_qual_exc0.05_t0.5_veto": 1.0
+   "idx_qual_exc0.05_t0.5_veto": 1.0,
+   "qual_exc0.05_t0.5_own": 1.0,
+   "idx_qual_exc0.05_t0.5_own": 0.9583,
+   "idx_qual_exc0.05_t0.5_own_veto": 1.0,
+   "idx_qual_exc0.05_own_veto": 1.0,
+   "idx_qual_exc0_t0.5_own_veto": 1.0
   }
  },
  "branches": {
@@ -163,6 +173,31 @@
     "novel": 0.125
    },
    "idx_qual_exc0.05_t0.5_veto": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "qual_exc0.05_t0.5_own": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_exc0.05_t0.5_own": {
+    "store": 0.167,
+    "register": 0.833,
+    "novel": 0.0
+   },
+   "idx_qual_exc0.05_t0.5_own_veto": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_exc0.05_own_veto": {
+    "store": 0.083,
+    "register": 0.875,
+    "novel": 0.042
+   },
+   "idx_qual_exc0_t0.5_own_veto": {
     "store": 0.0,
     "register": 1.0,
     "novel": 0.0
@@ -278,8 +313,33 @@
     "store": 0.0,
     "register": 1.0,
     "novel": 0.0
+   },
+   "qual_exc0.05_t0.5_own": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_exc0.05_t0.5_own": {
+    "store": 0.062,
+    "register": 0.938,
+    "novel": 0.0
+   },
+   "idx_qual_exc0.05_t0.5_own_veto": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_exc0.05_own_veto": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_exc0_t0.5_own_veto": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
    }
   }
  },
- "secs": 72.1
+ "secs": 84.6
 }

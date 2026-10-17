@@ -112,6 +112,31 @@ READS9 = [("routed", None)] + [(name, dict(g=0.25, di=kw)) for name, kw in (
     ("idx_auth0.5_0.65_veto", dict(index=True, authority=True, theta_auth=0.5, theta_other=0.65, index_veto="auth")),
     ("idx_auth0.5_0.75_veto", dict(index=True, authority=True, theta_auth=0.5, theta_other=0.75, index_veto="auth")),
     ("idx_qual_exc0.05_t0.5_veto", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5, index_veto="auth")))]
+# set10 (d158j): the biased-current WTA with each register's bias from its successes since the last rewrite (d165: after
+# a CLS revision the new and the old register tie on drive and n_acc; by own count the new one leads by 0.2), theta 0.5
+READS10 = [("routed", None)] + [(name, dict(g=0.25, di=kw)) for name, kw in (
+    ("qual_exc0.05_t0.5_own", dict(index=False, committed_only=True, excess_wta=0.05, theta=0.5, reg_count="own")),
+    ("idx_qual_exc0.05_t0.5_own", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5, reg_count="own")),
+    ("idx_qual_exc0.05_t0.5_own_veto", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5, reg_count="own",
+                                             index_veto="auth")),
+    ("idx_qual_exc0.05_own_veto", dict(index=True, committed_only=True, excess_wta=0.05, reg_count="own", index_veto="auth")),
+    ("idx_qual_exc0_t0.5_own_veto", dict(index=True, committed_only=True, excess_wta=0.0, theta=0.5, reg_count="own",
+                                          index_veto="auth")))]
+# set11 (d158k): the veto restricted to authority registers whose key overlaps the claiming index unit's key (the
+# blanket veto cost pressure retention: 0.658 vs 0.694 on U3, 0.624 vs 0.652 on CLS)
+READS11 = [("routed", None)] + [(f"idx_qual_exc0.05_t0.5_own_kveto{kap:g}", dict(g=0.25, di=dict(
+    index=True, committed_only=True, excess_wta=0.05, theta=0.5, reg_count="own", index_veto="auth_key", veto_kappa=kap)))
+    for kap in (0.7, 0.75, 0.8)]
+# set12 (d170): on U3's own training at the Lean f (d166 captures, lean_*): the index through PHYSICAL keys (the released
+# register's coupling rows, recorded by CaptureU3L) against the centroid keys, with and without the key-matched veto
+_OWN = dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5, reg_count="own")
+READS12 = [("routed", None), ("drive0.55_g0.25", dict(theta=0.55, g=0.25, drive=True, com=False))] + [
+    (name, dict(g=0.25, di=kw)) for name, kw in (
+        ("qual_exc0.05_t0.5_own", dict(_OWN, index=False)),
+        ("idx_qual_exc0.05_t0.5_own", dict(_OWN)),
+        ("idx_qual_exc0.05_t0.5_own_phys", dict(_OWN, index_keys="phys")),
+        ("idx_qual_exc0.05_t0.5_own_kveto0.75", dict(_OWN, index_veto="auth_key", veto_kappa=0.75)),
+        ("idx_qual_exc0.05_t0.5_own_phys_m0.05", dict(_OWN, index_keys="phys", margin=0.05)))]
 
 
 def reconsolidate(org, lr, world, index, k, seed, kappa):
@@ -146,6 +171,13 @@ def plan(suite, index):
         out += [(e["k"], "A", keys(e, "A")) for e in index if e["k"] < steps[0] and len(keys(e, "A")) >= 5]
         for k in steps:
             out += [(k, w, keys(index[k], w)) for w in ("A", "B") if len(keys(index[k], w)) >= 5]
+    elif suite == "capacity":                       # A_pre (the first state) and A_after (the next one; the
+        a = [e["k"] for e in index if len(keys(e, "A")) >= 5]     # ablation reads come after it)
+        out += [(a[0], "A", keys(index[a[0]], "A")), (a[1], "A", keys(index[a[1]], "A"))]
+    elif suite == "similar14":                      # A_pre, A_after_A, and the after-S state (A and S)
+        a = [e["k"] for e in index if len(keys(e, "A")) >= 5]
+        out += [(a[0], "A", keys(index[a[0]], "A")), (a[1], "A", keys(index[a[1]], "A")),
+                (a[2], "A", keys(index[a[2]], "A")), (a[2], "S", keys(index[a[2]], "S"))]
     return out
 
 
@@ -224,6 +256,15 @@ def metrics(suite, index, res):
                        sleep_worst_drop=float(max(bp[c] - sp[c] for c in others)))
             out["R5_SLEEP"] = bool(out["sleep_new"] >= 0.70 and out["sleep_old"] <= 0.30 and out["sleep_worst_drop"] < 0.25)
         return out
+    if suite in ("capacity", "similar14"):
+        ks = sorted({int(x[1:].split("_")[0]) for x in res})
+        if suite == "capacity":
+            return {"A_pre": res[f"s{ks[0]}_A"]["acc"], "A_after": res[f"s{ks[1]}_A"]["acc"]}
+        a_pre, a_aa, a_as = (res[f"s{k}_A"]["acc"] for k in ks[:3])
+        pa, pb = res[f"s{ks[1]}_A"]["per"], res[f"s{ks[2]}_A"]["per"]
+        return {"A_pre": a_pre, "A_after_A": a_aa, "A_after_S": a_as, "S_after_S": res[f"s{ks[2]}_S"]["acc"],
+                "A_kept": (a_as - a_pre) / (a_aa - a_pre) if a_aa > a_pre else None,
+                "A_cue_worst_drop": float(max(pa[c] - pb[c] for c in pa))}
     steps = [e["k"] for e in index if e["how"] == "step"]
     a_pre, a_aa = res["s0_A"]["acc"], res["s1_A"]["acc"]
     gain = a_aa - a_pre
@@ -237,7 +278,9 @@ def metrics(suite, index, res):
 def main():
     sub = sys.argv[1]
     rset = sys.argv[2] if len(sys.argv) > 2 else ""
-    reads = {"": READS, "set2": READS2, "set3": READS3, "set4": READS4, "set5": READS5, "set6": READS6, "set7": READS7, "set8": READS8, "set9": READS9}[rset]
+    while os.environ.get("D158_WAIT_FOR") and not os.path.exists(os.environ["D158_WAIT_FOR"]):
+        time.sleep(30)                               # the capture job's completion marker
+    reads = {"": READS, "set2": READS2, "set3": READS3, "set4": READS4, "set5": READS5, "set6": READS6, "set7": READS7, "set8": READS8, "set9": READS9, "set10": READS10, "set11": READS11, "set12": READS12}[rset]
     d = os.path.join(CAP, sub)
     index = json.load(open(os.path.join(d, "index.json")))
     for e in index:

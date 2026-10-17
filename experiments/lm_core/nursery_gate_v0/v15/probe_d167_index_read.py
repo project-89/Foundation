@@ -44,7 +44,16 @@ VARIANTS = [
     ("idx_auth0.5_0.65_veto", dict(index=True, authority=True, theta_auth=0.5, theta_other=0.65, index_veto="auth")),
     ("idx_auth0.5_0.75_veto", dict(index=True, authority=True, theta_auth=0.5, theta_other=0.75, index_veto="auth")),
     ("idx_qual_exc0.05_t0.5_veto", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5, index_veto="auth")),
-]
+    ("qual_exc0.05_t0.5_own", dict(index=False, committed_only=True, excess_wta=0.05, theta=0.5, reg_count="own")),
+    ("idx_qual_exc0.05_t0.5_own", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5, reg_count="own")),
+    ("idx_qual_exc0.05_t0.5_own_veto", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5, reg_count="own",
+                                             index_veto="auth")),
+    ("idx_qual_exc0.05_own_veto", dict(index=True, committed_only=True, excess_wta=0.05, reg_count="own", index_veto="auth")),
+    ("idx_qual_exc0_t0.5_own_veto", dict(index=True, committed_only=True, excess_wta=0.0, theta=0.5, reg_count="own",
+                                          index_veto="auth")),
+] + [(f"idx_qual_exc0.05_t0.5_own_kveto{kap:g}", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5,
+                                                    reg_count="own", index_veto="auth_key", veto_kappa=kap))
+     for kap in (0.7, 0.75, 0.8)]
 
 
 def main():

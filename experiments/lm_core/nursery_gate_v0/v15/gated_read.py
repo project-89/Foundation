@@ -157,21 +157,69 @@ def drive_gated_read(org, lr, C, M, codes, rng, theta, g, r=2.0, lam=3.0, commit
 
 
 
-def index_claims(lr, C, M):
+def index_claims_phys(org, lr, C, M):
+    """The slow store's index read through PHYSICAL keys (capture_eval.CaptureU3L records them): each consolidated
+    memory's index unit carries the released register's own sensory -> register coupling rows, copied at release, and
+    its current is computed exactly as a register's (register_drive: the mean over rows of the normalized current),
+    with the bias S(n_acc at release). Memories without a recorded key fall back to the example centroid. The
+    near-copy exclusion keys are as in index_claims. Returns (match, excess) per presentation (excess -inf: no claim)."""
+    import learner_v015 as LV
+    n = C.shape[0]
+    m_out, e_out = np.zeros(n), np.full(n, -np.inf)
+    cons = getattr(lr, "consol", {}) or {}
+    phys = getattr(lr, "index_keys_phys", {}) or {}
+    if not cons:
+        return m_out, e_out
+    U = np.where(M, np.exp(1j * C), 0.0)
+    nu = np.linalg.norm(U, axis=1)[:, None]
+    Uo = np.stack([LV.unit_obs(C[i], M[i]) for i in range(n)])
+    cur, bias, ncs = [], [], []
+    for k, d in cons.items():
+        if k in phys:
+            K, n0 = phys[k]
+            cur.append((np.abs(U @ K.T) / (np.linalg.norm(K, axis=1)[None, :] * nu + 1e-12)).mean(axis=1))
+            bias.append(LV.S_law(max(int(n0), 1)))
+        elif d.get("centroid") is not None:
+            cur.append(np.abs(Uo @ np.asarray(d["centroid"]).conj()))
+            bias.append(LV.S_law(len(d["ex"])))
+        else:
+            continue
+        ncs.append(d.get("nc", []) or [])
+    if not cur:
+        return m_out, e_out
+    cur = np.stack(cur, axis=1)
+    best = cur.argmax(1)
+    s_rev = LV.S_law(lr.K_REV)
+    for i in range(n):
+        k = int(best[i])
+        m = float(cur[i, k])
+        m_out[i] = m
+        if m < lr.theta_new:
+            continue
+        e = m - bias[k]
+        if any(abs(np.vdot(c, Uo[i])) - s_rev > e for c in ncs[k]):
+            m_out[i] = 0.0
+            continue
+        e_out[i] = e
+    return m_out, e_out
+
+
+def index_claims(lr, C, M, with_keys=False):
     """The slow store's INDEX (d163/d166): one key per consolidated memory, the normalized centroid of the memory's
     examples, read as a coupling current exactly like a register key (match |<c, u>| for the normalized cue u), with the
     L1-law bias S(n_ex), the expected self-match of a key built from n_ex observations (an intrinsic threshold set by
     the unit's sample count). The strongest index unit claims the presentation when its match reaches theta_new and no
     near-copy exclusion key of that memory (the centroid of the cues that failed with the memory's action, bias
     S(K_REV)) carries a larger biased current. Mirrors U3's _consol_best (V014n, V014q2 with IDENTITY2).
-    Returns (match, excess) per presentation; excess = -inf where nothing claims."""
+    Returns (match, excess) per presentation; excess = -inf where nothing claims. With with_keys=True also the
+    claiming unit (an index into keys) and the keys themselves."""
     import learner_v015 as LV
     n = C.shape[0]
     m_out, e_out = np.zeros(n), np.full(n, -np.inf)
     cons = getattr(lr, "consol", {}) or {}
     items = [(d["centroid"], len(d["ex"]), d.get("nc", []) or []) for d in cons.values() if d.get("centroid") is not None]
     if not items:
-        return m_out, e_out
+        return (m_out, e_out, np.full(n, -1), None) if with_keys else (m_out, e_out)
     K = np.stack([np.asarray(c) for c, _, _ in items])
     U = np.stack([LV.unit_obs(C[i], M[i]) for i in range(n)])
     cur = np.abs(U @ K.conj().T)
@@ -188,6 +236,8 @@ def index_claims(lr, C, M):
             m_out[i] = 0.0
             continue
         e_out[i] = e
+    if with_keys:
+        return m_out, e_out, best, K
     return m_out, e_out
 
 
@@ -213,7 +263,7 @@ def _settle_rows(org, lr, rng, rows, C, M, codes, T, lam, connected=None):
 
 def drive_index_read(org, lr, C, M, codes, rng, theta=0.55, g=0.25, r=2.0, r_fam=2.0, lam=3.0, margin=0.02,
                      index=True, authority=False, theta_auth=0.5, theta_other=0.75, committed_only=False, disconnect=False,
-                     excess_wta=None, index_veto=None, reg_count="acc"):
+                     excess_wta=None, index_veto=None, reg_count="acc", veto_kappa=0.75, index_keys="centroid"):
     """The drive-gated exclusive read (drive_gated_read) with the slow store's index (index_claims) and, optionally,
     register authority as a per-register input gain. Three branches, each one physical settle:
       store    a presentation the index claims, by a size-aware excess larger than every committed register's
@@ -230,9 +280,15 @@ def drive_index_read(org, lr, C, M, codes, rng, theta=0.55, g=0.25, r=2.0, r_fam
                L1Law.excessRead_unbiased)
     index_veto: "auth" - a presentation that drives an authority register (a register the identity controller just
                rewrote: a revision or a split) to its threshold is never claimed by the index (the rewritten register
-               inhibits the index pathway; U3's records keep the superseded memory, d165)
-    reg_count: the count behind a register's L1-law bias: "acc" (n_acc, every accumulated observation) or "own" (its
-               successes since its last rewrite, U3's own_list: a just-revised memory is young)
+               inhibits the index pathway; U3's records keep the superseded memory, d165); "auth_key": only an
+               authority register whose key overlaps the claiming index unit's key by veto_kappa or more (the
+               rewritten register is about that memory's stimulus: 0.80-0.86 on the revision states; other cues'
+               registers under capacity pressure overlap by 0.60 or less)
+    index_keys: "centroid" (the example centroid U3 records) or "phys" (the released register's own coupling rows,
+               index_claims_phys; needs capture_eval.CaptureU3L states)
+    reg_count: the count behind a register's L1-law bias, in the index comparison and the biased-current WTA: "acc"
+               (n_acc, every accumulated observation) or "own" (its successes since its last rewrite, U3's own_list,
+               capped at 32: a just-rewritten register reads as a young memory, so it wins ties)
       novel    registers disconnected, g T + r T_rule
     Returns (answers, {"store": fraction, "register": fraction, "novel": fraction})."""
     import learner_v015 as LV
@@ -248,27 +304,37 @@ def drive_index_read(org, lr, C, M, codes, rng, theta=0.55, g=0.25, r=2.0, r_fam
     else:
         q = (drv >= theta) & (com[None, :] if committed_only else True)
     known = q.any(1)
+    if reg_count == "own":
+        own = getattr(lr, "own_list", {}) or {}
+        cnt = np.array([len(own.get(w, []) or []) or int(lr.n_acc[w]) for w in range(drv.shape[1])])
+    else:
+        cnt = np.asarray(lr.n_acc, dtype=int)
+    bias = np.array([LV.S_law(max(int(x), 1)) for x in cnt])
     if excess_wta is not None:
-        n_acc0 = np.asarray(lr.n_acc, dtype=int)
-        bias0 = np.array([LV.S_law(max(int(x), 1)) for x in n_acc0])
-        ex = np.where(q, drv - bias0[None, :], -np.inf)
+        ex = np.where(q, drv - bias[None, :], -np.inf)
         q = q & (ex >= ex.max(1, keepdims=True) - excess_wta)
         disconnect = True
     claim = np.zeros(n, bool)
     if index:
-        _, e_c = index_claims(lr, C, M)
-        if reg_count == "own":
-            own = getattr(lr, "own_list", {}) or {}
-            cnt = np.array([len(own.get(w, []) or []) or int(lr.n_acc[w]) for w in range(drv.shape[1])])
-        else:
-            cnt = np.asarray(lr.n_acc, dtype=int)
-        bias = np.array([LV.S_law(max(int(x), 1)) for x in cnt])
+        _, e_c, k_best, Kidx = index_claims(lr, C, M, with_keys=True)
+        if index_keys == "phys":
+            _, e_c = index_claims_phys(org, lr, C, M)
         e_r = np.where(com[None, :], drv - bias[None, :], -np.inf).max(1) if com.any() else np.full(n, -np.inf)
         claim = np.isfinite(e_c) & (e_c > e_r + margin)
-        if index_veto == "auth":
+        if index_veto in ("auth", "auth_key"):
             auth_m = np.zeros(drv.shape[1], bool)
             auth_m[list(getattr(lr, "authority", set()) or [])] = True
-            claim &= ~((drv >= (theta_auth if authority else theta)) & auth_m[None, :]).any(1)
+            driven = (drv >= (theta_auth if authority else theta)) & auth_m[None, :]
+            if index_veto == "auth_key" and Kidx is not None:
+                regs = lr._regs(org)
+                ov = np.zeros((Kidx.shape[0], drv.shape[1]))      # register key vs index key, the coupling's pairing
+                for w in np.flatnonzero(auth_m):
+                    Kw = org.C[np.ix_(regs[w], np.arange(16))]
+                    ov[:, w] = (np.abs(Kidx @ Kw.T) / (np.linalg.norm(Kidx, axis=1)[:, None] * np.linalg.norm(Kw, axis=1)[None, :]
+                                                       + 1e-12)).mean(1)
+                kb = np.clip(k_best, 0, None)
+                driven &= ov[kb] >= veto_kappa
+            claim &= ~driven.any(1)
     ans = np.zeros(n, dtype=int)
     rows = np.flatnonzero(claim)
     if rows.size:

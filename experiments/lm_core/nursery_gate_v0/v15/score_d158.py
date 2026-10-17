@@ -24,10 +24,12 @@ def fmt(v):
 def main():
     args = sys.argv[1:]
     rset = args.pop(0) if args and args[0].startswith("set") else ""
-    pfx = args.pop(0) if args and args[0] == "cls_" else ""
+    pfx = args.pop(0) if args and args[0] in ("cls_", "lean_") else ""
     seeds = [int(x) for x in args] or [101, 102, 103, 104]
     ban, pre = load(pfx + "bandit", seeds, rset), load(pfx + "pressure", seeds, rset)
-    reads = list(dict.fromkeys([r for m in list(ban.values()) + list(pre.values()) for r in m]))
+    cap, sim = load(pfx + "capacity", seeds, rset), load(pfx + "similar14", seeds, rset)
+    reads = list(dict.fromkeys([r for m in list(ban.values()) + list(pre.values()) + list(cap.values()) + list(sim.values())
+                                for r in m]))
     if ban:
         print(f"## bandit (seeds {sorted(ban)}): R5 = new >= 0.70, others' mean |change| < 0.10, worst drop < 0.25;"
               " R5_SLEEP = new >= 0.70, old <= 0.30, worst drop < 0.25")
@@ -56,6 +58,22 @@ def main():
             print(f"{r:22s} {' '.join(fmt(v) for v in mk):>30s} {fmt(np.mean([v for v in mk if v is not None])):>6s} | "
                   f"{fmt(np.mean([x.get('nomaint_A_kept') or 0 for x in ms])):>6s} | "
                   f"{fmt(np.mean([x['maint_B'] for x in ms])):>7s} {fmt(np.mean([x['A_after_A'] for x in ms])):>6s}")
+
+    if cap:
+        print(f"\n## capacity (seeds {sorted(cap)}): A24 = accuracy after training on 24 cues")
+        for r in reads:
+            ms = [m[r] for m in cap.values() if r in m]
+            if ms:
+                v = [x["A_after"] for x in ms]
+                print(f"{r:30s} {' '.join(fmt(x) for x in v):>30s} {fmt(np.mean(v)):>6s} worst {fmt(min(v))}")
+    if sim:
+        print(f"\n## similar14 (seeds {sorted(sim)}): A kept = (A_after_S - A_pre) / (A_after_A - A_pre); S after S")
+        for r in reads:
+            ms = [m[r] for m in sim.values() if r in m]
+            if ms:
+                kept = [x.get("A_kept") for x in ms]
+                print(f"{r:30s} A kept {' '.join(fmt(x) for x in kept):>30s} {fmt(np.mean([k for k in kept if k is not None])):>6s} | "
+                      f"S {fmt(np.mean([x['S_after_S'] for x in ms])):>6s} | worst A drop {fmt(max(x['A_cue_worst_drop'] for x in ms))}")
 
 
 if __name__ == "__main__":
