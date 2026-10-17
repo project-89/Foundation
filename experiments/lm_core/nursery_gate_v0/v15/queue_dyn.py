@@ -3,7 +3,8 @@
 can change while jobs run (edit the file; every pick re-reads it).
 
 Job list: one job per line 'TAG CLASS_SPEC SUITE SEED', run in file order; blank lines and '#' comments are ignored;
-a line 'STOP' makes idle loops exit. A job is skipped if its output JSON exists or its .claim file exists (claims are
+a line 'STOP' makes idle loops exit. A line 'CMD TAG NAME ARGV...' runs ARGV (no shell; cwd v09, PYTHONPATH v15) as a job:
+its output marker is <TAG>/<NAME>.json (written by the queue on rc 0) and its stdout/stderr go to <TAG>/<NAME>.log. A job is skipped if its output JSON exists or its .claim file exists (claims are
 O_EXCL, so loops and the pool queues of queue_dev.py never duplicate work). A failed job keeps its claim, rewritten as
 'failed rc=N', and is not retried.
 Slots: <v014_dev>/.slots/slot_<i> files hold '<pid> <owner>'; a slot whose pid has died is reaped, so in-flight jobs
@@ -55,7 +56,8 @@ def acquire(nslots, owner):
 
 
 def pick(jobs_file):
-    """(spec, suite, seed, outdir, claim, name) of the first runnable job, claimed; None if none; 'STOP' on STOP."""
+    """(spec, suite, seed, outdir, claim, name) of the first runnable job, claimed (('CMD', argv, None, ...) for a CMD
+    line); None if none; 'STOP' on STOP."""
     with LOCK:
         for line in open(jobs_file):
             line = line.split("#")[0].strip()
@@ -63,10 +65,14 @@ def pick(jobs_file):
                 continue
             if line == "STOP":
                 return "STOP"
-            tag, spec, suite, seed = line.split()
+            parts = line.split()
+            if parts[0] == "CMD":
+                tag, name, argv = parts[1], parts[2], parts[3:]
+            else:
+                tag, spec, suite, seed = parts
+                name = f"{spec.split(':')[1]}_{suite}_{seed}"
             outdir = os.path.join(DEV, tag)
             os.makedirs(outdir, exist_ok=True)
-            name = f"{spec.split(':')[1]}_{suite}_{seed}"
             if os.path.exists(os.path.join(outdir, name + ".json")):
                 continue
             claim = os.path.join(outdir, name + ".claim")
@@ -76,6 +82,8 @@ def pick(jobs_file):
                 os.close(fd)
             except FileExistsError:
                 continue
+            if parts[0] == "CMD":
+                return "CMD", argv, None, outdir, claim, name
             return spec, suite, int(seed), outdir, claim, name
     return None
 
@@ -94,11 +102,18 @@ def loop(k, a, fh):
             continue
         spec, suite, seed, outdir, claim, name = job
         log(fh, loop=k, event="start", job=name, tag=os.path.basename(outdir), slot=os.path.basename(slot))
-        code = (f"import sys; sys.path[:0] = [{V09!r}, {HERE!r}]; import run_v014_dev as R; "
-                f"print(R.run_job(({spec!r}, {suite!r}, {seed}, 96, {outdir!r})))")
         t0 = time.time()
-        with open(os.path.join(DEV, "queue_dyn_jobs.log"), "a") as jl:
-            rc = subprocess.run([sys.executable, "-c", code], cwd=V09, env=env, stdout=jl, stderr=jl).returncode
+        if spec == "CMD":
+            with open(os.path.join(outdir, name + ".log"), "a") as jl:
+                rc = subprocess.run(suite, cwd=V09, env=env, stdout=jl, stderr=jl).returncode
+            if rc == 0:
+                with open(os.path.join(outdir, name + ".json"), "w") as mk:
+                    json.dump({"cmd": suite, "rc": rc, "secs": round(time.time() - t0, 1)}, mk)
+        else:
+            code = (f"import sys; sys.path[:0] = [{V09!r}, {HERE!r}]; import run_v014_dev as R; "
+                    f"print(R.run_job(({spec!r}, {suite!r}, {seed}, 96, {outdir!r})))")
+            with open(os.path.join(DEV, "queue_dyn_jobs.log"), "a") as jl:
+                rc = subprocess.run([sys.executable, "-c", code], cwd=V09, env=env, stdout=jl, stderr=jl).returncode
         ok = rc == 0 and os.path.exists(os.path.join(outdir, name + ".json"))
         if ok:
             os.remove(claim)

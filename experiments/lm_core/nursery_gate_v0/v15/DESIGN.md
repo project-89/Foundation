@@ -651,3 +651,44 @@ capacity 0.801 / 0.848 / 0.877 / 0.886, mean 0.853 (worst 0.801) vs U3 0.874 (0.
 match 0.65). Recycles 171 / 185 / 142 / 112 vs U3 508 / 379 / 306 / 261; committed registers nearly all distinct (seed
 104: 15 committed for 15 cues vs U3 12 for 9). Near-copy runs pending. Combined arm `MostPhysical2U3` (d157):
 physical addressing + CLS store + fully physical read.
+
+### 7.14 Muting the organs by register activity does not help on end states (d152, 12 U3 states)
+`probe_d152_gated_read.py`: the fully physical read over organ gains (g T + r T_rule) x the activity gate
+(`gated_langevin`, organ drive x 1 / (1 + (A_max / a0)^2)), fresh presentations of the trained (and held-out) cues.
+Means over states (n = states):
+
+| state set | U3 routed | g 0.25, r 2 ungated | g 0.25, r 2, a0 2.5 | g 0.5, r 2 ungated | g 0.5, r 2, a0 2.5 |
+|---|---|---|---|---|---|
+| capacity (3) | 0.854 | **0.858** | 0.795 | 0.847 | 0.837 |
+| similar14 A (4) | 0.792 | **0.802** | 0.771 | 0.797 | 0.792 |
+| similar14 S (4) | 0.797 | 0.885 | 0.896 | 0.844 | **0.922** |
+| G1 held-out (2) | 0.969 | **0.979** | 0.979 | 0.979 | 0.979 |
+| G2 held-out (3) | 0.819 | **0.903** | 0.840 | 0.819 | 0.771 |
+
+Ungated g 0.25, r 2 is the best single setting on end states. The gate costs capacity and, by muting the rule organ
+along with the store, G2 held-out; it helps near-copy S cues. In lookup worlds the rule organ is empty (g 0.5 with
+r 0, 1, 2 read identically). If a gate is needed, it should mute the dense store only (the rule organ is the
+generalizer). Its real test is the stale-store case, which end states do not contain.
+
+### 7.15 The paired read twin: the fully physical read loses revision and pressure retention (d156)
+`BothReadTwinU3` trains exactly as U3 (every training field identical, `check_twin_identity.py`; bandit differs only in
+read counters absent from the older U3 files) and answers by one free settle (g 0.25, r 2, lam 3). Seeds 101-104:
+
+| suite | U3 routed | fully physical read |
+|---|---|---|
+| capacity A24 | 0.874 (worst 0.851) | 0.872 (0.855) |
+| similar14 A kept / S after S | 0.729 / 0.831 | 0.718 / **0.872** |
+| G1 held-out | 0.953 | **1.000** |
+| G2 held-out | 0.863 | **0.894** |
+| pressure maint A kept / nomaint / maint B | **0.694** / -0.005 / 0.940 | 0.523 / 0.022 / 0.961 |
+| bandit R5 / R5_SLEEP | **3/4 / 3/4** | 0/4 / 0/4 |
+
+Revision new-rule accuracy 0.017 / 0.000 / 0.125 / 0.000 (U3 1.000 / 0.000 / 1.000 / 0.975); after two sleeps new
+0.242 / 0.000 / 0.667 / 0.292 with the old rule still answered 0.758 / 1.000 / 0.317 / 0.642. U3 revises the
+register itself (depress the old action, write the new one) and answers a familiar cue from that register with
+the organ off; the free read hears the whole body, and something in it still holds the old rule. Next (d158):
+capture U3's bandit and pressure evaluation states (`capture_eval.py`; CaptureU3 is U3 with the evaluation states
+saved) and probe reads offline on exactly those states (`probe_d158_capture_reads.py`): registers only (no organs),
+organs only (registers disconnected), and the activity gate at several gains, to find which part of the body
+carries the stale answer and whether muting the store restores revision and retention. `MostPhysical2U3` (d157) is
+held until the read is fixed.

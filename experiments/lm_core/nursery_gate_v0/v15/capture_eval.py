@@ -1,0 +1,116 @@
+"""d158 capture: U3's training, unchanged (CaptureU3 is NurseryV015U3 under another name), with every DISTINCT state the
+bandit (R5 revision) and pressure suites evaluate saved to disk, so read variants can be probed offline on exactly the
+states those suites score. d156 (paired read twin): the fully physical read matches or beats U3's routed read on
+capacity, similar14, G1 and G2 but loses revision (R5 0/4 vs 3/4) and pressure retention (maint 0.523 vs 0.694).
+
+Importing this module (run_v014_dev.load_class does, for the class spec capture_eval:CaptureU3) wraps, for this process
+only:
+  gate_w1.evaluate     every in-process evaluation (bandit: every stage; pressure: A_pre, A_after_A, memory reset)
+  suites_v014._step    pressure's fresh-process evaluations (mode 'eval'): the state handed to the step, whose world the
+                       step rebuilds from (seed, n_a, n_b)
+Neither wrapper draws from any random stream, so the suite's results are U3's. A state is saved once per fingerprint
+(couplings C, slow store T, rule organ T_rule, the world's rule, learner clock and sleep epoch), with every (set, key)
+evaluated on it and the calling lines. Output: v09/artifacts/v015_states/eval_capture/<suite>_<seed>/s<k>.pkl
+({org, lr, world} bytes) and index.json. Environment D158_CAPTURE=0 disables the wrappers (offline probes)."""
+import hashlib
+import json
+import os
+import pickle
+import sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from learner_v015 import NurseryV015U3  # noqa: E402
+
+V09 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "v09")
+OUT = os.path.join(V09, "artifacts", "v015_states", "eval_capture")
+KEYS = {"A": [0, 100, 101, 102, 103], "B": [1, 200, 201, 202, 203]}
+_STATE = {}
+
+
+class CaptureU3(NurseryV015U3):
+    """NurseryV015U3, unchanged; the class name routes the job through this module's capture wrappers."""
+
+
+def _ctx():
+    f = sys._getframe(2)
+    while f is not None:
+        if f.f_code.co_name == "run_job" and "suite" in f.f_locals and "seed" in f.f_locals:
+            return str(f.f_locals["suite"]), int(f.f_locals["seed"])
+        f = f.f_back
+    return "unknown", -1
+
+
+def _callers(depth=4):
+    out, f = [], sys._getframe(3)
+    while f is not None and len(out) < depth:
+        out.append(f"{os.path.basename(f.f_code.co_filename)}:{f.f_code.co_name}:{f.f_lineno}")
+        f = f.f_back
+    return out
+
+
+def _fp(org, lr, world):
+    h = hashlib.md5()
+    for a in (org.C, org.T, getattr(lr, "T_rule", None)):
+        if a is not None:
+            h.update(np.ascontiguousarray(a).tobytes())
+    h.update(repr(sorted(world.rule.items())).encode())
+    h.update(repr((int(getattr(lr, "clock", 0) or 0), int(getattr(lr, "_sleep_epoch", 0) or 0))).encode())
+    return h.hexdigest()
+
+
+def _save(org, lr, world, which, key, how):
+    suite, seed = _ctx()
+    d = os.path.join(OUT, f"{suite}_{seed}")
+    os.makedirs(d, exist_ok=True)
+    st = _STATE.setdefault(d, {"seq": {}, "index": []})
+    fp = _fp(org, lr, world)
+    if fp not in st["seq"]:
+        k = len(st["index"])
+        st["seq"][fp] = k
+        blob = {"org": org.checkpoint_bytes(), "lr": pickle.dumps(lr, protocol=5), "world": pickle.dumps(world, protocol=5),
+                "suite": suite, "seed": seed, "fp": fp}
+        tmp = os.path.join(d, f"s{k}.pkl.tmp")
+        with open(tmp, "wb") as fh:
+            pickle.dump(blob, fh, protocol=5)
+        os.replace(tmp, os.path.join(d, f"s{k}.pkl"))
+        st["index"].append({"k": k, "fp": fp, "how": how, "callers": _callers(), "evals": [],
+                            "rule": {str(c): int(a) for c, a in sorted(world.rule.items())}})
+    st["index"][st["seq"][fp]]["evals"].append([which, int(key)])
+    tmp = os.path.join(d, "index.json.tmp")
+    with open(tmp, "w") as fh:
+        json.dump(st["index"], fh, indent=1)
+    os.replace(tmp, os.path.join(d, "index.json"))
+
+
+def _install():
+    if os.environ.get("D158_CAPTURE", "1") != "1":          # probes that only unpickle captured learners set "0"
+        return
+    gw = sys.modules.get("gate_w1")
+    if gw is None:
+        import gate_w1 as gw  # noqa: F401
+    if getattr(gw.evaluate, "_d158", False):
+        return
+    orig_eval = gw.evaluate
+
+    def evaluate(learner, org, world, which, key=0):
+        if isinstance(learner, CaptureU3) and org is not None:
+            _save(org, learner, world, which, key, "eval")
+        return orig_eval(learner, org, world, which, key)
+    evaluate._d158 = True
+    gw.evaluate = evaluate
+
+    import suites_v014 as S14
+    from world1 import make_bandit_world
+    orig_step = S14._step
+
+    def _step(mode, org, lr, seed, per_cue, **world_kw):
+        if mode == "eval" and isinstance(lr, CaptureU3):
+            world = make_bandit_world(seed, n_a=int(world_kw.get("n_a", 6)), n_b=int(world_kw.get("n_b", 6)))
+            for which in world_kw.get("sets", ["A", "B"]):
+                for k in KEYS[which]:
+                    _save(org, lr, world, which, k, "step")
+        return orig_step(mode, org, lr, seed, per_cue, **world_kw)
+    S14._step = _step
+
+
+_install()

@@ -1,0 +1,43 @@
+{
+ "class": "substrate_arms:BothReadTwinU3",
+ "suite": "pressure",
+ "seed": 103,
+ "per_cue": 96,
+ "secs": 2363.9,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.2861111111111111,
+  "B_pre": 0.26302083333333337,
+  "A_after_A": 0.9986111111111111,
+  "maint_A": 0.586111111111111,
+  "maint_B": 0.9567708333333333,
+  "maint_A_kept": 0.4210526315789473,
+  "maint_A_per_cue": {
+   "0": 0.5833333333333333,
+   "1": 0.55,
+   "2": 0.5583333333333333,
+   "3": 0.6333333333333334,
+   "4": 0.775,
+   "5": 0.41666666666666663
+  },
+  "maint_released": 9,
+  "maint_consolidated": 9,
+  "maint_pid": 21122,
+  "nomaint_A": 0.2347222222222222,
+  "nomaint_B": 0.890625,
+  "nomaint_A_kept": -0.07212475633528266,
+  "nomaint_A_per_cue": {
+   "0": 0.3,
+   "1": 0.14166666666666666,
+   "2": 0.3666666666666667,
+   "3": 0.3416666666666667,
+   "4": 0.15,
+   "5": 0.10833333333333332
+  },
+  "nomaint_released": 10,
+  "nomaint_consolidated": 10,
+  "nomaint_pid": 32839,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}

@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""d158 probe: read variants on the captured evaluation states of U3's bandit (R5 revision) and pressure suites
+(capture_eval.py). d156 (paired read twin): the fully physical read (one free settle, organ 0.25 T + 2 T_rule, lam 3)
+matches or beats U3's routed read on capacity, similar14, G1 and G2, but loses revision (R5 0/4 vs 3/4) and pressure
+retention (maint 0.523 vs 0.694). Which part of the body carries the stale answer, and does muting the organs by
+register activity (substrate_arms.gated_langevin) restore revision and retention?
+
+Every read is scored as gate_w1.evaluate scores: the same presentation streams ([EVAL_SEED, key], EVAL_REPS per cue),
+pooled over the keys the suite evaluated on that state; the free reads draw settle noise from [EVAL_SEED, 2, key], the
+stream U3's read receives. Reads:
+  routed              U3's own read (lr.respond); reproduces the suite (capture fidelity check)
+  free_g{g}_r{r}      one free settle, organ g T + r T_rule, lam 3 (free_g0.25_r2 is d156's read)
+  regsout_g{g}_r{r}   the same with every register disconnected (hidden rows and columns of C zeroed): the organs alone
+  gate{a0}_g{g}_r{r}  the organ's drive scaled per replica by 1 / (1 + (A_max / a0)^2), A_max the strongest register's
+                      power (an engaged register mutes the organs)
+Metrics per read, recomputed with that read at every stage: bandit R5 / R5_SLEEP quantities (restored_new is not
+recomputed: the delay-and-restore state equals the revision state up to the organism's own random stream); pressure
+A kept (maint, nomaint) and B.
+Output: v09/artifacts/dev/probe_d158_<suite>_<seed>.json
+argv: CAPTURE_SUBDIR (e.g. bandit_101)   (run from v09 with PYTHONPATH=../v15)"""
+import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+os.environ["D158_CAPTURE"] = "0"
+import json, pickle, sys, time  # noqa: E401,E402
+from dataclasses import replace  # noqa: E402
+import numpy as np  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+V09 = os.path.join(os.path.dirname(HERE), "v09")
+sys.path[:0] = [V09, HERE]
+import run_v014_dev as R  # noqa: E402  (loads the harness chain, so pickled learners resolve)
+import learner_v015 as LV  # noqa: E402
+import organism_w1 as ow  # noqa: E402
+import substrate_arms as SA  # noqa: E402
+import capture_eval  # noqa: E402,F401
+GW = R.G13.G11.G
+CAP = os.path.join(V09, "artifacts", "v015_states", "eval_capture")
+
+READS = ([("routed", None)]
+         + [(f"free_g{g:g}_r{r:g}", dict(g=g, r=r)) for g, r in ((0.25, 2.0), (0.0, 0.0), (0.25, 0.0), (0.0, 2.0), (1.0, 2.0))]
+         + [(f"regsout_g{g:g}_r{r:g}", dict(g=g, r=r, out=True)) for g, r in ((0.25, 2.0), (1.0, 2.0))]
+         + [(f"gate{a0:g}_g{g:g}_r2", dict(g=g, r=2.0, a0=a0)) for a0, g in ((1.5, 0.25), (1.5, 1.0), (2.5, 0.25), (2.5, 0.5),
+                                                                              (2.5, 1.0), (4.0, 0.25), (4.0, 1.0))])
+
+
+def plan(suite, index):
+    """(k, set, keys) to score: bandit from the after-B state on; pressure A_pre, A_after_A and the two forks."""
+    def keys(e, which):
+        return sorted({k for w, k in e["evals"] if w == which})
+    out = []
+    if suite == "bandit":
+        first = min(e["k"] for e in index if len(keys(e, "B")) >= 5)
+        for e in index[first:]:
+            out += [(e["k"], w, keys(e, w)) for w in ("A", "B") if len(keys(e, w)) >= 5]
+    elif suite == "pressure":
+        steps = [e["k"] for e in index if e["how"] == "step"]
+        out += [(e["k"], "A", keys(e, "A")) for e in index if e["k"] < steps[0] and len(keys(e, "A")) >= 5]
+        for k in steps:
+            out += [(k, w, keys(index[k], w)) for w in ("A", "B") if len(keys(index[k], w)) >= 5]
+    return out
+
+
+def present(world, which, key):
+    rng = np.random.default_rng([GW.EVAL_SEED, key])
+    C, M, truth, ids = [], [], [], []
+    for c in world.cues(which):
+        n, m = world.present(c, rng, GW.EVAL_REPS)
+        C.append(n); M.append(m); truth += [world.rule[c]] * GW.EVAL_REPS; ids.append(c)
+    return np.concatenate(C), np.concatenate(M), np.array(truth), ids
+
+
+def free_answers(org, lr, C, M, codes, dyn, g, r, a0=None, out=False):
+    Tr = getattr(lr, "T_rule", None)
+    Te = g * org.T + (0.0 if Tr is None else r * Tr)
+    o = replace(org, body=replace(org.body, lam=3.0))
+    if out:
+        h = np.arange(org.N)[org.body.hidden]
+        Cc = np.array(org.C, copy=True); Cc[h, :] = 0.0; Cc[:, h] = 0.0
+        o = replace(o, C=Cc)
+    B, N, n = lr.reps, org.N, C.shape[0]
+    w0 = LV.init_state(dyn, n * B, N)
+    Cr, Mr = np.repeat(C, B, 0), np.repeat(M, B, 0)
+    if a0 is None:
+        fin, _ = LV.settle_raw(w0, replace(o, T=Te), dyn, org.phys.query_steps, Cr, Mr)
+    else:
+        fin = SA.gated_langevin(w0, o, dyn, org.phys.query_steps, Cr, Mr, Te, a0, lr._regs(org))
+    return LV.mouth_scores(fin, codes).reshape(n, B, -1).mean(1).argmax(1)
+
+
+def score(org, lr, world, which, keys, spec):
+    accs, per = [], {}
+    for key in keys:
+        if spec is None:
+            a, p = GW.evaluate(lr, org, world, which, key)
+        else:
+            C, M, truth, ids = present(world, which, key)
+            ok = free_answers(org, lr, C, M, world.action_codes, np.random.default_rng([GW.EVAL_SEED, 2, key]), **spec) == truth
+            a = float(ok.mean())
+            p = {int(c): float(ok[i * GW.EVAL_REPS:(i + 1) * GW.EVAL_REPS].mean()) for i, c in enumerate(ids)}
+        accs.append(a)
+        for c, v in p.items():
+            per.setdefault(int(c), []).append(v)
+    return float(np.mean(accs)), {c: float(np.mean(v)) for c, v in per.items()}
+
+
+def metrics(suite, index, res):
+    if suite == "bandit":
+        orig = index[0]["rule"]
+        ks = sorted({int(s[1:].split("_")[0]) for s in res})
+        rev_ks = [k for k in ks if index[k]["rule"] != orig]
+        rev, post = min(rev_ks), max(rev_ks)
+        before = max(k for k in ks if k < rev and f"s{k}_B" in res)
+        olds = [k for k in ks if k > rev and index[k]["rule"] == orig]
+        c_star = int(next(c for c in orig if index[rev]["rule"][c] != orig[c]))
+        bp = {**res[f"s{before}_A"]["per"], **res[f"s{before}_B"]["per"]}
+        ap = {**res[f"s{rev}_A"]["per"], **res[f"s{rev}_B"]["per"]}
+        others = [c for c in bp if c != c_star]
+        out = {"c_star": c_star, "A_after_B": res[f"s{before}_A"]["acc"], "B_after_B": res[f"s{before}_B"]["acc"],
+               "new": ap[c_star], "others_mean_abs_change": float(np.mean([abs(ap[c] - bp[c]) for c in others])),
+               "worst_drop": float(max(bp[c] - ap[c] for c in others))}
+        out["R5"] = bool(out["new"] >= 0.70 and out["others_mean_abs_change"] < 0.10 and out["worst_drop"] < 0.25)
+        if post != rev and f"s{post}_B" in res and olds:
+            sp = {**res[f"s{post}_A"]["per"], **res[f"s{post}_B"]["per"]}
+            out.update(sleep_new=sp[c_star], sleep_old=res[f"s{max(olds)}_A"]["per"][c_star],
+                       sleep_worst_drop=float(max(bp[c] - sp[c] for c in others)))
+            out["R5_SLEEP"] = bool(out["sleep_new"] >= 0.70 and out["sleep_old"] <= 0.30 and out["sleep_worst_drop"] < 0.25)
+        return out
+    steps = [e["k"] for e in index if e["how"] == "step"]
+    a_pre, a_aa = res["s0_A"]["acc"], res["s1_A"]["acc"]
+    gain = a_aa - a_pre
+    out = {"A_pre": a_pre, "A_after_A": a_aa}
+    for arm, k in zip(("maint", "nomaint"), steps):
+        out[f"{arm}_A"], out[f"{arm}_B"] = res[f"s{k}_A"]["acc"], res[f"s{k}_B"]["acc"]
+        out[f"{arm}_A_kept"] = (out[f"{arm}_A"] - a_pre) / gain if gain > 0 else None
+    return out
+
+
+def main():
+    sub = sys.argv[1]
+    d = os.path.join(CAP, sub)
+    index = json.load(open(os.path.join(d, "index.json")))
+    for e in index:
+        e["rule"] = {int(c): a for c, a in e["rule"].items()}
+    suite, seed = sub.rsplit("_", 1)
+    todo = plan(suite, index)
+    out = {"capture": sub, "suite": suite, "seed": int(seed), "plan": todo, "reads": {}, "metrics": {}, "secs": {}}
+    cache = {}
+    for name, spec in READS:
+        t0 = time.time()
+        res = {}
+        for k, which, keys in todo:
+            if k not in cache:
+                cache.clear()
+                blob = pickle.load(open(os.path.join(d, f"s{k}.pkl"), "rb"))
+                cache[k] = (ow.Organism.from_checkpoint(blob["org"]), pickle.loads(blob["lr"]), pickle.loads(blob["world"]))
+            org, lr, world = cache[k]
+            acc, per = score(org, lr, world, which, keys, spec)
+            res[f"s{k}_{which}"] = {"acc": round(acc, 4), "per": {c: round(v, 4) for c, v in per.items()}}
+        out["reads"][name] = res
+        out["metrics"][name] = metrics(suite, index, res)
+        out["secs"][name] = round(time.time() - t0, 1)
+        print(json.dumps({"read": name, "secs": out["secs"][name], **out["metrics"][name]}, default=float), flush=True)
+        tmp = os.path.join(V09, "artifacts", "dev", f"probe_d158_{sub}.json.tmp")
+        json.dump(out, open(tmp, "w"), indent=1, default=float)
+        os.replace(tmp, tmp[:-4])
+
+
+if __name__ == "__main__":
+    main()
