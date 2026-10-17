@@ -114,13 +114,16 @@ def _drive_read(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
 
 class DriveReadTwinU3(NurseryV015U3):
     """Read twin of U3 (d160): U3's training exactly; answers by exclusive arbitration with familiarity from the
-    registers' input drive. theta = U3's own novelty threshold (theta_new 0.5); store 0.25 and rule organ 2 (d146)."""
-    DR_THETA, DR_G, DR_R, DR_COMMITTED, DR_GFAM = 0.5, 0.25, 2.0, False, 0.15
+    registers' input drive. theta = U3's own novelty threshold (theta_new 0.5); store 0.25 and rule organ 2 (d146) in
+    the novel branch; store OFF in the familiar branch (DR_GFAM 0: any store vote there breaks revision, d158e: 0.05 ->
+    R5 2/4, 0.15 -> 0/4)."""
+    DR_THETA, DR_G, DR_R, DR_COMMITTED, DR_GFAM = 0.5, 0.25, 2.0, False, 0.0
     respond = _drive_read
 
 
 class CLSDriveReadU3(SA.OnlineSlowStore2TReplayU3):
-    """The CLS store (local two-timescale write + interleaved replay) with the drive-arbitrated physical read (d161)."""
-    DR_THETA, DR_G, DR_R, DR_COMMITTED, DR_GFAM = 0.5, 0.25, 2.0, False, 0.15
+    """The CLS store (local two-timescale write + interleaved replay) with the drive-arbitrated physical read (d161),
+    the store off in the familiar branch."""
+    DR_THETA, DR_G, DR_R, DR_COMMITTED, DR_GFAM = 0.5, 0.25, 2.0, False, 0.0
     respond = _drive_read
 
