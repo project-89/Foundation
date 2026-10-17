@@ -727,3 +727,65 @@ Next (d158c / d159b): exclusive arbitration done by the body (`gated_read.two_ph
 off; a presentation whose pooled winning-register power (time and replica average) stays below the novelty threshold
 theta is answered by a second settle with every register disconnected and the store on. theta is the novelty
 sensor's own threshold (1.55, used by physical addressing in learning); the two lines are broadcast gates.
+
+### 7.17 Familiarity is a physical current; arbitrating on it (d158c-e, d159b-d)
+- **Register power is the wrong familiarity signal.** A register is a bistable switch: on seed 104 a cue with key
+  match 0.44 (below the learner's 0.5) still switches a strongly trained register fully on (power 2.6), and
+  half-written registers switch on too. Gating on settled power (two-phase read, d158c) sends those cues to the wrong
+  register (A after B 0.80 on seed 104 vs routed 0.96).
+- **U3's key match IS the physical current.** NurseryV015U3 runs with `use_proto = False`: its key match is
+  `key_match__RewardSegEP`, the mean over a register's units of |K_u . u| / (|K_u| |u|) with K_u the sensory ->
+  register coupling row. The key writer rescales every row to 1.2 and every presentation observes 11 of 16 sites, so
+  this is the raw input current up to one constant (Lean: `FamiliarityGate.registerCurrent_threshold_iff`). On every
+  captured state the coupling value equals the learner's key match to two decimals with the same best register 100%
+  of the time. So the learner's familiar/novel decision (gap list item 1) was always a threshold on a physical
+  current, not a record lookup; what remains of digital addressing is the argmax over currents, which free
+  competition reproduces 89-95% of the time (d132).
+- **Exclusive arbitration on the input current** (`gated_read.drive_gated_read`; familiar = strongest register
+  drive >= 0.5, the learner's own threshold; familiar -> one free settle, store off, registers compete; novel -> one
+  settle, registers disconnected, store on):
+
+| read | R5 | new rule (per seed) | R5_SLEEP | A / B after B | capacity | near-copy A / S | G1 / G2 held-out |
+|---|---|---|---|---|---|---|---|
+| U3 routed | 3/4 | 1.00 / 0.00 / 1.00 / 0.975 | 3/4 | 0.979 / 0.982 | 0.854 | 0.792 / 0.797 | 0.969 / 0.819 |
+| free, store 0.25 (d156) | 0/4 | 0.02 / 0.00 / 0.13 / 0.00 | 0/4 | 0.970 / 0.989 | 0.858 | 0.802 / 0.885 | 0.979 / 0.903 |
+| drive gate, theta 0.5 | **3/4** | 0.96 / 0.00 / 1.00 / **1.00** | **3/4** | 0.964 / 0.971 | 0.802 | 0.677 / 0.844 | 0.979 / **0.938** |
+
+  (Capacity, near-copies, G1, G2: d159c end states, means over 3 / 4 / 2 / 3 states.) Pressure on seeds 101 and 104:
+  maintenance-on A kept 0.724-0.738 vs routed 0.770; without maintenance 0.15-0.16 vs 0.02. The drive gate revises
+  as U3 does (seed 104 now 1.00) and generalizes best, but with the store fully off for familiar cues, a cue that
+  drives the wrong register above threshold (a near-copy's register; an overloaded register) has nothing to correct
+  it: capacity -0.05 and near-copy A -0.12 vs routed (seed 104 A 0.40 vs 0.65). U3's routed read adds finer
+  arbitration there (size-aware consolidated-memory reads). Next (d158e / d159d): keep the store at a small gain in
+  the familiar branch, enough to break such ties without outvoting a revised register.
+- **Lean** (810 nodes, gen_views OK): `FamiliarityGate.lean` proves the key match is a normalized overlap in [0, 1],
+  that a threshold on the raw current is exactly the familiarity test when row norms and the observed count are
+  fixed, that the decision is stable outside a delta band, and that the body's exclusive arbitration returns the
+  routed read's answer when the decision is outside the band and the register competition has the winner margin
+  (with delta = 0 in the U3 case, the selection margin alone). `MaskOverlap.lean` derives the L1 law's f: a fresh W1
+  observation sees on average exactly 11/16 of a presentation's sites (double counting over 11-site masks), not the
+  code's 2/3.
+
+### 7.18 What the drive gate still lacks: store-vs-register specificity (d158e, d159d, offline tests)
+- **A small store vote in the familiar branch** (store gain g_fam for presentations that drive a register; d159d,
+  12 end states): g_fam 0.15 gives capacity 0.870 (U3 routed 0.854), near-copy A / S 0.781 / 0.906 (0.792 / 0.797),
+  G1 / G2 held-out 0.979 / 0.924 (0.969 / 0.819). But revision breaks even at g_fam 0.05 (seed 101 new 0.35 vs 0.96
+  at 0; d158e). No fixed store gain serves both.
+- **Making the store not stale fails.** One-shot prediction-error-gated reconsolidation of the store (local
+  delta-rule steps for the revised cue, kappa / 55 per step) fixes the revised cue (store alone 0.04 -> 1.00 on seed
+  101) but damages the rest (B 0.91 -> 0.61 at kappa 0.5, 0.77 at 0.2), with or without the row cap: the store is a
+  dense memory whose entries are tiny (|T| <= 0.025), so one step is as large as everything it holds per cue
+  (catastrophic interference; the reason the CLS store learns slowly).
+- **Making the revised register stronger fails.** Extra EP writes for the revised memory saturate (seed 101: 0.06 ->
+  0.10 after four more writes at g_fam 0.15; seed 103 0.42 -> 0.65).
+- **Selection fidelity is not the race.** In the familiar branch, a quiet start or a doubled clamp changes nothing;
+  lam 4 helps marginally (capacity_104 0.755 -> 0.766, near-copy A 0.396 -> 0.438). d132: on capacity states the
+  winning (or digital) register holds the right answer for only 51-69% of presentations: with 24 cues for 16
+  registers, unowned cues drive another cue's register past threshold by chance, and on near-copies U3 demotes the
+  original to the store while the copy's register owns the shared input.
+- **The gap, precisely:** U3 answers those cases from the store through its size-aware consolidated-memory read (the
+  store's consolidated memory matches the cue more specifically, after the L1-law correction, than the register's own
+  memory). The physical read has the familiarity signal (the register's input current) but no physical measure of
+  how specifically the STORE knows the cue. That comparison is the one remaining read arbitration owed to physics.
+  Until then, the drive gate (g_fam 0) is the physical read that keeps revision; it trails U3 on capacity (-0.05) and
+  near-copies (-0.12) and beats it on generalization.

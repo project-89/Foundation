@@ -22,7 +22,7 @@ def fmt(v):
 
 def main():
     args = sys.argv[1:]
-    rset = args.pop(0) if args and args[0] in ("set2", "set3") else ""
+    rset = args.pop(0) if args and args[0] in ("set2", "set3", "set4", "set5", "set6") else ""
     seeds = [int(x) for x in args] or [101, 102, 103, 104]
     ban, pre = load("bandit", seeds, rset), load("pressure", seeds, rset)
     reads = list(dict.fromkeys([r for m in list(ban.values()) + list(pre.values()) for r in m]))

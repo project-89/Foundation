@@ -53,3 +53,74 @@ class CLSGatedReadU3(SA.OnlineSlowStore2TReplayU3):
     """The CLS store (local two-timescale write + interleaved replay) with the arbitrated physical read."""
     GT_G, GT_R, GT_LAM, GT_A0, GT_GRAD = 1.0, 2.0, 3.0, 2.5, False
     respond = _gated_read
+
+
+def _two_phase(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+    """Exclusive arbitration done by the body (gated_read.two_phase_read): settle with the dense store off; presentations
+    no register engages (pooled winning-register power below TP_THETA, the novelty sensor's threshold) are answered by a
+    second settle with every register disconnected and the store on (TP_G T + TP_R T_rule)."""
+    base = np.asarray(NurseryV015U3.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng))
+    C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+    if C.shape[0] != base.shape[0] or org.T is None:
+        return base
+    self._tp_count = getattr(self, '_tp_count', 0) + 1
+    out, frac, _ = GR2.two_phase_read(org, self, C, M, world.action_codes, np.random.default_rng([4247, self._tp_count]),
+                                      self.TP_THETA, self.TP_G, r=self.TP_R)
+    self.tp_calls = getattr(self, 'tp_calls', 0) + int(C.shape[0])
+    self.tp_agree = getattr(self, 'tp_agree', 0) + int((out == base).sum())
+    self.tp_phase2 = getattr(self, 'tp_phase2', 0) + int(round(frac * C.shape[0]))
+    return out
+
+
+class TwoPhaseTwinU3(NurseryV015U3):
+    """Read twin of U3: U3's training exactly, answers by exclusive arbitration done by the body."""
+    TP_THETA, TP_G, TP_R = 1.55, 0.25, 2.0
+    respond = _two_phase
+
+
+class CLSTwoPhaseU3(SA.OnlineSlowStore2TReplayU3):
+    """The CLS store (local two-timescale write + interleaved replay) with the body's exclusive arbitration."""
+    TP_THETA, TP_G, TP_R = 1.55, 0.25, 2.0
+    respond = _two_phase
+
+
+class MostPhysical3U3(SA.PhysAddrU3b, CLSTwoPhaseU3):
+    """Every substrate move that survived dev: addressing and novelty by the body's own competition (PhysAddrU3b), the
+    CLS store, and the body's exclusive arbitration at read (the same novelty threshold decides familiarity in learning
+    and in the read). Remaining named scaffolds: the replay source, the rule organ's write, revision/identity
+    bookkeeping, consolidation policy, the chaining hop."""
+
+
+def _drive_read(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+    """Exclusive arbitration by the body with familiarity from the registers' INPUT drive (gated_read.drive_gated_read):
+    a presentation whose strongest register drive (the normalized current from the clamped sensory layer; U3's own key
+    match, use_proto = False) reaches DR_THETA is answered by one free settle with the dense store off and the registers
+    competing; the others by one settle with every register disconnected and the store on (DR_G T + DR_R T_rule). DR_GFAM:
+    the store's gain in the familiar branch (0 = exclusive; d159d: 0.15 lets the store break near-copy and overload
+    ties)."""
+    base = np.asarray(NurseryV015U3.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng))
+    C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+    if C.shape[0] != base.shape[0] or org.T is None:
+        return base
+    self._dr_count = getattr(self, '_dr_count', 0) + 1
+    out, frac, _ = GR2.drive_gated_read(org, self, C, M, world.action_codes, np.random.default_rng([4248, self._dr_count]),
+                                        self.DR_THETA, self.DR_G, r=self.DR_R, committed_only=self.DR_COMMITTED,
+                                        g_fam=self.DR_GFAM)
+    self.dr_calls = getattr(self, 'dr_calls', 0) + int(C.shape[0])
+    self.dr_agree = getattr(self, 'dr_agree', 0) + int((out == base).sum())
+    self.dr_novel = getattr(self, 'dr_novel', 0) + int(round(frac * C.shape[0]))
+    return out
+
+
+class DriveReadTwinU3(NurseryV015U3):
+    """Read twin of U3 (d160): U3's training exactly; answers by exclusive arbitration with familiarity from the
+    registers' input drive. theta = U3's own novelty threshold (theta_new 0.5); store 0.25 and rule organ 2 (d146)."""
+    DR_THETA, DR_G, DR_R, DR_COMMITTED, DR_GFAM = 0.5, 0.25, 2.0, False, 0.15
+    respond = _drive_read
+
+
+class CLSDriveReadU3(SA.OnlineSlowStore2TReplayU3):
+    """The CLS store (local two-timescale write + interleaved replay) with the drive-arbitrated physical read (d161)."""
+    DR_THETA, DR_G, DR_R, DR_COMMITTED, DR_GFAM = 0.5, 0.25, 2.0, False, 0.15
+    respond = _drive_read
+

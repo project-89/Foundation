@@ -19,7 +19,7 @@ Metrics per read, recomputed with that read at every stage: bandit R5 / R5_SLEEP
 recomputed: the delay-and-restore state equals the revision state up to the organism's own random stream); pressure
 A kept (maint, nomaint) and B.
 Output: v09/artifacts/dev/probe_d158_<suite>_<seed>.json
-argv: CAPTURE_SUBDIR (e.g. bandit_101) [READ_SET: '' (default) | set2 | set3]   (run from v09 with PYTHONPATH=../v15);
+argv: CAPTURE_SUBDIR (e.g. bandit_101) [READ_SET: '' (default) | set2 | set3 | set4 | set5 | set6]   (run from v09 with PYTHONPATH=../v15);
 the read set's name is added to the output name (probe_d158_set2_<capture>.json)."""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
@@ -63,6 +63,44 @@ READS3 = ([("routed", None)]
           + [(f"twophase{th:g}_g{g:g}", dict(theta=th, g=g, two=True)) for th, g in ((1.55, 0.25), (1.55, 0.5), (1.55, 1.0),
                                                                                     (1.2, 0.25), (1.2, 1.0), (2.0, 0.25),
                                                                                     (2.0, 1.0))])
+# set4 (d158d): exclusive arbitration with familiarity from the registers' input drive (gated_read.drive_gated_read)
+READS4 = ([("routed", None)]
+          + [(f"drive{th:g}_g{g:g}{'_com' if com else ''}", dict(theta=th, g=g, drive=True, com=com))
+             for th, g, com in ((0.5, 0.25, False), (0.5, 0.5, False), (0.5, 1.0, False), (0.45, 0.25, False),
+                                (0.55, 0.25, False), (0.55, 1.0, False), (0.5, 0.25, True))])
+# set5 (d158e): the drive gate with the store at a small gain in the familiar branch (g_fam)
+READS5 = ([("routed", None)]
+          + [(f"drive{th:g}_f{gf:g}_g{g:g}", dict(theta=th, g=g, drive=True, gf=gf)) for th, gf, g in (
+              (0.5, 0.05, 0.25), (0.5, 0.1, 0.25), (0.5, 0.15, 0.25), (0.5, 0.1, 1.0), (0.55, 0.1, 0.25), (0.55, 0.15, 0.25))])
+# set6 (d158f): prediction-error-gated reconsolidation of the store. d158e: even a store gain of 0.05 in the familiar
+# branch lets the stale store outvote a revised register (seed 101 new 0.35), while capacity and near-copies need
+# ~0.15. So the store must not stay stale: at every successful revision episode (the revised cue answered with the new
+# action after a prediction error), the store takes one local delta-rule step toward the new outcome,
+# T += (kappa / 55) (y_new - T x) conj(x) (55 observed pairs), then the learner's own entry and row caps. Simulated on
+# the captured revised states (bandit only) with as many steps as the run had revision successes, on fresh
+# presentations of the revised cue; the post-sleep states get the same correction (as if the sleep's records kept it).
+READS6 = ([("routed", None)]
+          + [("recon1_free_g0.25", dict(g=0.25, r=2.0, recon=1.0))]
+          + [(f"recon{k:g}_drive0.5_f{gf:g}_g0.25", dict(theta=0.5, g=0.25, drive=True, gf=gf, recon=k)) for k, gf in (
+              (0.25, 0.15), (0.5, 0.15), (1.0, 0.15), (1.0, 0.1))])
+
+
+def reconsolidate(org, lr, world, index, k, seed, kappa):
+    """d158f: the store's prediction-error-gated reconsolidation on a captured revised state (see READS6)."""
+    orig = index[0]["rule"]
+    c_star = int(next(c for c in orig if index[k]["rule"][c] != orig[c]))
+    new_a = int(index[k]["rule"][c_star])
+    res = json.load(open(os.path.join(V09, "artifacts", "v014_dev", "d158_capture", f"CaptureU3_bandit_{seed}.json")))
+    n_succ = int(sum(res["result"]["revision"]["train_success_curve"]))
+    rng = np.random.default_rng([seed, 9158])
+    y = np.exp(1j * world.action_codes[new_a])
+    T = np.array(org.T, copy=True)
+    for _ in range(n_succ):
+        c, m = world.present(c_star, rng, 1)
+        w = np.where(m[0], np.exp(1j * c[0]), 0.0)
+        x = w[SA._IU] * w[SA._JU]
+        T = T + (kappa / max(float(np.vdot(x, x).real), 1.0)) * np.outer(y - T @ x, x.conj())
+    org.T = lr._cap_T_rows(ow.project_T(T, org.t_cap, org.t_scope))
 
 
 def plan(suite, index):
@@ -92,7 +130,9 @@ def present(world, which, key):
 
 
 def free_answers(org, lr, C, M, codes, dyn, g, r=2.0, a0=None, out=False, grad=False, split=False, p=2.0, theta=None,
-                 two=False):
+                 two=False, drive=False, com=False, gf=0.0, recon=None):
+    if drive:
+        return GR2.drive_gated_read(org, lr, C, M, codes, dyn, theta, g, r=r, committed_only=com, g_fam=gf)[0]
     if two:
         return GR2.two_phase_read(org, lr, C, M, codes, dyn, theta, g, r=r)[0]
     Tr = getattr(lr, "T_rule", None)
@@ -166,7 +206,7 @@ def metrics(suite, index, res):
 def main():
     sub = sys.argv[1]
     rset = sys.argv[2] if len(sys.argv) > 2 else ""
-    reads = {"": READS, "set2": READS2, "set3": READS3}[rset]
+    reads = {"": READS, "set2": READS2, "set3": READS3, "set4": READS4, "set5": READS5, "set6": READS6}[rset]
     d = os.path.join(CAP, sub)
     index = json.load(open(os.path.join(d, "index.json")))
     for e in index:
@@ -183,6 +223,8 @@ def main():
                 cache.clear()
                 blob = pickle.load(open(os.path.join(d, f"s{k}.pkl"), "rb"))
                 cache[k] = (ow.Organism.from_checkpoint(blob["org"]), pickle.loads(blob["lr"]), pickle.loads(blob["world"]))
+                if spec and spec.get("recon") and suite == "bandit" and index[k]["rule"] != index[0]["rule"]:
+                    reconsolidate(*cache[k], index, k, int(seed), spec["recon"])
             org, lr, world = cache[k]
             acc, per = score(org, lr, world, which, keys, spec)
             res[f"s{k}_{which}"] = {"acc": round(acc, 4), "per": {c: round(v, 4) for c, v in per.items()}}

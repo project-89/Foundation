@@ -96,3 +96,58 @@ def two_phase_read(org, lr, C, M, codes, rng, theta, g, r=2.0, lam=3.0, tail=200
                                 np.repeat(M[nov], B, 0))
         ans[nov] = LV.mouth_scores(fin2, codes).reshape(nov.size, B, -1).mean(1).argmax(1)
     return ans, float(nov.size / max(n, 1)), fam
+
+
+def register_drive(org, lr, C, M, committed_only=False):
+    """Per presentation and register: the normalized input current from the clamped sensory layer into the register's
+    units, mean over units of |K_u . u| / (|K_u| |u|), K_u the unit's P -> register coupling row. The key writer keeps
+    every row at the same norm (1.2) and every presentation observes the same number of sites (11 of 16), so this is the
+    raw current up to one constant: a physical quantity. It equals the learner's prototype key match to two decimals on
+    every captured state (d158 diagnostic). Returns (n, n_registers)."""
+    regs = lr._regs(org)
+    U = np.where(M, np.exp(1j * C), 0.0)
+    nu = np.linalg.norm(U, axis=1)[:, None]
+    out = np.zeros((C.shape[0], len(regs)))
+    use = np.flatnonzero(lr.carved & lr.committed) if committed_only and lr.committed is not None else range(len(regs))
+    for w in use:
+        K = org.C[np.ix_(regs[w], np.arange(16))]
+        out[:, w] = (np.abs(U @ K.T) / (np.linalg.norm(K, axis=1)[None, :] * nu + 1e-12)).mean(axis=1)
+    return out
+
+
+def drive_gated_read(org, lr, C, M, codes, rng, theta, g, r=2.0, lam=3.0, committed_only=False, g_fam=0.0):
+    """Exclusive arbitration by the body, familiarity from the registers' INPUT drive (d158d). A register is a bistable
+    switch, so its settled power is nearly binary: a cue that only partly matches a strongly trained register (key match
+    0.44) still flips it on, and half-written registers switch on too (d158c: false familiarity on seed 104). The input
+    current is graded and set by the clamped cue, so the gate is fixed before the settle:
+      familiar (strongest register drive >= theta, the novelty threshold): one free settle, dense store off, rule organ
+               on (r T_rule), registers compete through lam (no register is chosen)
+      novel:   one settle with every register disconnected (a broadcast line) and the store on (g T + r T_rule)
+    g_fam (default 0, exclusive): the dense store's gain in the familiar branch. d159c: with the store fully off, a cue
+    that drives the wrong register above theta (a near-copy's register; an overloaded register) has nothing to correct
+    it (capacity 0.802, near-copy A 0.677 vs routed 0.854 / 0.792); a small gain lets the store vote without
+    outvoting a revised register.
+    Returns (answers, fraction novel, familiarity)."""
+    from dataclasses import replace
+    import learner_v015 as LV
+    Tr = getattr(lr, "T_rule", None)
+    Tr = np.zeros_like(org.T) if Tr is None else Tr
+    B, N, n, steps = lr.reps, org.N, C.shape[0], org.phys.query_steps
+    fam = register_drive(org, lr, C, M, committed_only).max(axis=1)
+    ans = np.zeros(n, dtype=int)
+    rows = np.flatnonzero(fam >= theta)
+    if rows.size:
+        o1 = replace(org, T=g_fam * org.T + r * Tr, body=replace(org.body, lam=lam))
+        fin, _ = LV.settle_raw(LV.init_state(rng, rows.size * B, N), o1, rng, steps, np.repeat(C[rows], B, 0),
+                               np.repeat(M[rows], B, 0))
+        ans[rows] = LV.mouth_scores(fin, codes).reshape(rows.size, B, -1).mean(1).argmax(1)
+    nov = np.flatnonzero(fam < theta)
+    if nov.size:
+        h = np.arange(N)[org.body.hidden]
+        Cc = np.array(org.C, copy=True); Cc[h, :] = 0.0; Cc[:, h] = 0.0
+        o2 = replace(org, C=Cc, T=g * org.T + r * Tr, body=replace(org.body, lam=lam))
+        fin2, _ = LV.settle_raw(LV.init_state(rng, nov.size * B, N), o2, rng, steps, np.repeat(C[nov], B, 0),
+                                np.repeat(M[nov], B, 0))
+        ans[nov] = LV.mouth_scores(fin2, codes).reshape(nov.size, B, -1).mean(1).argmax(1)
+    return ans, float(nov.size / max(n, 1)), fam
+

@@ -7,7 +7,7 @@ answered) and capacity. d158 located R5's stale answer in the dense store alone 
 correctly). If the gate is the arbitration, it must leave the end-state reads intact; this probe checks that.
 Presentations and settle noise as d152 ([seed, 1520, len(set)], [seed, 1522]), so free_g0.25_r2 reproduces d152.
 Output: v09/artifacts/dev/probe_d159_<state>.json
-argv: STATE_PKL [READ_SET: '' (default) | two] [N_OBS (default 8)]   (PYTHONPATH must include v15; run from v09)"""
+argv: STATE_PKL [READ_SET: '' (default) | two | drive | drive2] [N_OBS (default 8)]   (PYTHONPATH must include v15; run from v09)"""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -35,6 +35,15 @@ READS = [("free_g0.25_r2", dict(g=0.25))] + [
 READS_TWO = [("free_g0.25_r2", dict(g=0.25))] + [
     (f"twophase{th:g}_g{g:g}", dict(theta=th, g=g, two=True)) for th, g in ((1.55, 0.25), (1.55, 0.5), (1.55, 1.0),
                                                                            (1.2, 0.25), (1.2, 1.0), (2.0, 0.25), (2.0, 1.0))]
+# set 'drive' (d159c): familiarity from the registers' input drive (gated_read.drive_gated_read), the d158d settings
+READS_DRIVE = [("free_g0.25_r2", dict(g=0.25))] + [
+    (f"drive{th:g}_g{g:g}{'_com' if com else ''}", dict(theta=th, g=g, drive=True, com=com))
+    for th, g, com in ((0.5, 0.25, False), (0.5, 0.5, False), (0.5, 1.0, False), (0.45, 0.25, False), (0.55, 0.25, False),
+                       (0.55, 1.0, False), (0.5, 0.25, True))]
+# set 'drive2' (d159d): the drive gate with the store at a small gain in the familiar branch, the d158e settings
+READS_DRIVE2 = [("free_g0.25_r2", dict(g=0.25))] + [
+    (f"drive{th:g}_f{gf:g}_g{g:g}", dict(theta=th, g=g, drive=True, com=False, gf=gf)) for th, gf, g in (
+        (0.5, 0.05, 0.25), (0.5, 0.1, 0.25), (0.5, 0.15, 0.25), (0.5, 0.1, 1.0), (0.55, 0.1, 0.25), (0.55, 0.15, 0.25))]
 
 
 def main():
@@ -42,7 +51,7 @@ def main():
     rest = sys.argv[2:]
     rset = rest.pop(0) if rest and not rest[0].isdigit() else ""
     n_obs = int(rest[0]) if rest else 8
-    reads = {"": READS, "two": READS_TWO}[rset]
+    reads = {"": READS, "two": READS_TWO, "drive": READS_DRIVE, "drive2": READS_DRIVE2}[rset]
     d = pickle.load(open(path, "rb"))
     org = ow.Organism.from_checkpoint(d["org"])
     lr = pickle.loads(d["lr"])
@@ -73,6 +82,11 @@ def main():
         Cr, Mr = np.repeat(C, B, 0), np.repeat(M, B, 0)
         for key, sp in reads:
             r2 = np.random.default_rng([seed, 1522])
+            if sp.get("drive"):
+                a = GR2.drive_gated_read(org, lr, C, M, codes, r2, sp["theta"], sp["g"], committed_only=sp["com"],
+                                         g_fam=sp.get("gf", 0.0))[0]
+                out["free"].setdefault(key, {})[name] = round(float((a == T).mean()), 4)
+                continue
             if sp.get("two"):
                 a = GR2.two_phase_read(org, lr, C, M, codes, r2, sp["theta"], sp["g"])[0]
                 out["free"].setdefault(key, {})[name] = round(float((a == T).mean()), 4)
