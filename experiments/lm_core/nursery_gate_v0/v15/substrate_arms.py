@@ -485,6 +485,14 @@ class CLSBothReadU3(OnlineSlowStore2TReplayU3):
     respond = _phys_read_both
 
 
+class MostPhysical2U3(PhysAddrU3b, CLSBothReadU3):
+    """Every substrate move that survived dev (d157): addressing by the body's own competition with the like-for-like
+    novelty threshold (PhysAddrU3b; d147 capacity 0.853 vs U3 0.874, recycles 112-185 vs 261-508), the CLS store (local
+    two-timescale write + interleaved replay; d151 capacity 0.925) and the fully physical read (both organs, no register
+    choice, no digital CLS gate; d146). Remaining named scaffolds: the replay source, the rule organ's write, the
+    revision/identity bookkeeping, consolidation policy, the chaining hop."""
+
+
 OnlineSlowStorePhysReadU3.respond = _phys_read2
 MostPhysicalU3.respond = _phys_read2
 OnlineSlowStore2TPhysReadU3.respond = _phys_read2

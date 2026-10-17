@@ -644,3 +644,10 @@ and no digital CLS gate - matches or beats U3's routed and gated read on capacit
 vs 0.785), G1 (held-out 0.972 / 0.986 vs 0.958 / 0.944) and G2 (held-out 0.903 / 0.847 / 0.903 / 0.833 vs 0.889 /
 0.778 / 0.931 / 0.736). The rule organ is empty in lookup worlds (row sums 0.00). Arms: `BothReadTwinU3` (d156, read
 twin of U3) and `CLSBothReadU3` (d155, CLS store + this read). Chaining still needs the controller's hop.
+
+### 7.13 Physical addressing works in learning with the like-for-like threshold (d147)
+`PhysAddrU3b` (selection AND novelty by the body's own competition, PA_THETA 1.55 = module power at key match 0.5):
+capacity 0.801 / 0.848 / 0.877 / 0.886, mean 0.853 (worst 0.801) vs U3 0.874 (0.851) and d135 0.640 (threshold at key
+match 0.65). Recycles 171 / 185 / 142 / 112 vs U3 508 / 379 / 306 / 261; committed registers nearly all distinct (seed
+104: 15 committed for 15 cues vs U3 12 for 9). Near-copy runs pending. Combined arm `MostPhysical2U3` (d157):
+physical addressing + CLS store + fully physical read.
