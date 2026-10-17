@@ -87,7 +87,7 @@ def two_phase_read(org, lr, C, M, codes, rng, theta, g, r=2.0, lam=3.0, tail=200
     pw = np.mean([(np.abs(x) ** 2) @ R for x in S], axis=0)                    # (n B, regs), time-averaged
     fam = pw.max(axis=1).reshape(n, B).mean(axis=1)
     ans = LV.mouth_scores(fin, codes).reshape(n, B, -1).mean(1).argmax(1)
-    nov = np.flatnonzero(fam < theta)
+    nov = np.flatnonzero(~known)
     if nov.size:
         h = np.arange(N)[org.body.hidden]
         Cc = np.array(org.C, copy=True); Cc[h, :] = 0.0; Cc[:, h] = 0.0
@@ -115,7 +115,7 @@ def register_drive(org, lr, C, M, committed_only=False):
     return out
 
 
-def drive_gated_read(org, lr, C, M, codes, rng, theta, g, r=2.0, lam=3.0, committed_only=False, g_fam=0.0):
+def drive_gated_read(org, lr, C, M, codes, rng, theta, g, r=2.0, lam=3.0, committed_only=False, g_fam=0.0, theta_reg=None):
     """Exclusive arbitration by the body, familiarity from the registers' INPUT drive (d158d). A register is a bistable
     switch, so its settled power is nearly binary: a cue that only partly matches a strongly trained register (key match
     0.44) still flips it on, and half-written registers switch on too (d158c: false familiarity on seed 104). The input
@@ -127,21 +127,25 @@ def drive_gated_read(org, lr, C, M, codes, rng, theta, g, r=2.0, lam=3.0, commit
     that drives the wrong register above theta (a near-copy's register; an overloaded register) has nothing to correct
     it (capacity 0.802, near-copy A 0.677 vs routed 0.854 / 0.792); a small gain lets the store vote without
     outvoting a revised register.
+    theta_reg (optional, one threshold per register): familiar iff some register's drive reaches its own threshold (U3's
+    size-aware read rule: theta_join(n_acc[w]), the L1-law midpoint for a register of n observations).
     Returns (answers, fraction novel, familiarity)."""
     from dataclasses import replace
     import learner_v015 as LV
     Tr = getattr(lr, "T_rule", None)
     Tr = np.zeros_like(org.T) if Tr is None else Tr
     B, N, n, steps = lr.reps, org.N, C.shape[0], org.phys.query_steps
-    fam = register_drive(org, lr, C, M, committed_only).max(axis=1)
+    drv = register_drive(org, lr, C, M, committed_only)
+    fam = drv.max(axis=1)
+    known = (drv >= np.asarray(theta_reg)[None, :]).any(axis=1) if theta_reg is not None else fam >= theta
     ans = np.zeros(n, dtype=int)
-    rows = np.flatnonzero(fam >= theta)
+    rows = np.flatnonzero(known)
     if rows.size:
         o1 = replace(org, T=g_fam * org.T + r * Tr, body=replace(org.body, lam=lam))
         fin, _ = LV.settle_raw(LV.init_state(rng, rows.size * B, N), o1, rng, steps, np.repeat(C[rows], B, 0),
                                np.repeat(M[rows], B, 0))
         ans[rows] = LV.mouth_scores(fin, codes).reshape(rows.size, B, -1).mean(1).argmax(1)
-    nov = np.flatnonzero(fam < theta)
+    nov = np.flatnonzero(~known)
     if nov.size:
         h = np.arange(N)[org.body.hidden]
         Cc = np.array(org.C, copy=True); Cc[h, :] = 0.0; Cc[:, h] = 0.0

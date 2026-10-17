@@ -789,3 +789,30 @@ sensor's own threshold (1.55, used by physical addressing in learning); the two 
   how specifically the STORE knows the cue. That comparison is the one remaining read arbitration owed to physics.
   Until then, the drive gate (g_fam 0) is the physical read that keeps revision; it trails U3 on capacity (-0.05) and
   near-copies (-0.12) and beats it on generalization.
+
+### 7.19 The drive-read arms on the full dev suites (d160, d161) and U3's size-aware threshold (d159e, d158e)
+- **The size-aware threshold is not the gap** (d159e, 12 end states). U3's per-register theta_join(n_acc[w])
+  (0.50-0.57; f 2/3 or 11/16) against fixed 0.55 / 0.6: capacity 0.828 / 0.835 vs 0.826 / 0.837 (U3 routed 0.854);
+  near-copy A 0.630 / 0.677 vs 0.677 / 0.703 (0.792); G2 held-out 0.917 / 0.938 vs 0.937 / 0.917. The arms stay at
+  0.55.
+- **A store vote in the familiar branch fails on U3's captured states too** (d158e, set5): at theta 0.55, g_fam 0.1 /
+  0.15 gives R5 0/4 and pressure 0.670 / 0.666 (g_fam 0: 0.707). Confirms 7.18.
+- **d160 `DriveReadTwinU3`**: U3's training, read through the drive gate at evaluation. Training is identical to U3
+  (check_twin_identity: capacity, similar14, pressure, bandit, where only unused zero counters differ; G2 101's
+  training fields). **d161 `CLSDriveReadU3`**: the CLS slow store with the same read. Dev seeds 101-104; U3 from
+  d122 / d123 / d130:
+
+  | suite | U3 (routed read) | d160 twin (drive read) | d161 CLS + drive read |
+  |---|---|---|---|
+  | capacity A24, mean / worst | 0.874 / 0.851 | 0.856 / 0.806 | **0.883** / 0.843 |
+  | similar14 A kept / S after S | **0.729** / 0.831 | 0.621 / 0.859 | 0.475 / 0.872 |
+  | pressure maint A kept | 0.694 | 0.693 | 0.626 |
+  | bandit R5 / R5_SLEEP | 3/4 / 3/4 | 3/4 / 3/4 (U3's own seed 102 fails) | 2/4 / 2/4 |
+  | G1 / G2 held-out | 0.953 / 0.863 | **0.998 / 0.936** | 0.997 / 0.920 |
+
+- **Reading.** With U3's training unchanged, the physical read matches U3 on revision and pressure and beats it on
+  generalization (G2 +0.07). It trails on near-copy retention (-0.11; seed 104 0.333 vs 0.611) and on the worst
+  capacity seed (0.806 vs 0.851): the store-specificity case of 7.18. The CLS arm's slow store lifts capacity (store
+  alone 0.878 vs U3's 0.785) but loses revision on seeds 101 and 104 (101: new 0.29 before sleep, old 0.62 after) and
+  near-copies (0.475, worst A drops 0.95). Cause not yet diagnosed. Candidates: released registers hand the revised
+  cue to the stale slow store; the records bug (7.16).

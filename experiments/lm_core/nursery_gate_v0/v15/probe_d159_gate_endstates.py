@@ -7,7 +7,7 @@ answered) and capacity. d158 located R5's stale answer in the dense store alone 
 correctly). If the gate is the arbitration, it must leave the end-state reads intact; this probe checks that.
 Presentations and settle noise as d152 ([seed, 1520, len(set)], [seed, 1522]), so free_g0.25_r2 reproduces d152.
 Output: v09/artifacts/dev/probe_d159_<state>.json
-argv: STATE_PKL [READ_SET: '' (default) | two | drive | drive2] [N_OBS (default 8)]   (PYTHONPATH must include v15; run from v09)"""
+argv: STATE_PKL [READ_SET: '' (default) | two | drive | drive2 | drive3] [N_OBS (default 8)]   (PYTHONPATH must include v15; run from v09)"""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -44,6 +44,27 @@ READS_DRIVE = [("free_g0.25_r2", dict(g=0.25))] + [
 READS_DRIVE2 = [("free_g0.25_r2", dict(g=0.25))] + [
     (f"drive{th:g}_f{gf:g}_g{g:g}", dict(theta=th, g=g, drive=True, com=False, gf=gf)) for th, gf, g in (
         (0.5, 0.05, 0.25), (0.5, 0.1, 0.25), (0.5, 0.15, 0.25), (0.5, 0.1, 1.0), (0.55, 0.1, 0.25), (0.55, 0.15, 0.25))]
+# set 'drive3' (d159e): the read threshold as U3's own size-aware rule theta_join(n_acc[w]) per register (L1 law, with the
+# code's f = 2/3 and with the derived f = 11/16, MaskOverlap.lean), against fixed 0.55 and 0.6; store off when familiar
+READS_DRIVE3 = [("free_g0.25_r2", dict(g=0.25)),
+                ("drive0.55_g0.25", dict(theta=0.55, g=0.25, drive=True, com=False)),
+                ("drive0.6_g0.25", dict(theta=0.6, g=0.25, drive=True, com=False)),
+                ("drive_tj_g0.25", dict(theta=0.55, g=0.25, drive=True, com=False, tj="code")),
+                ("drive_tj1116_g0.25", dict(theta=0.55, g=0.25, drive=True, com=False, tj="11/16"))]
+
+
+def theta_join_per_register(lr, f_obs=None):
+    """U3's size-aware read threshold for each register: theta_join(n_acc[w]) = (P95_OTHER + S(n)) / 2,
+    S(n) = f R^2 / sqrt(1/n + (1 - 1/n) f R^2); f_obs overrides the code's f (2/3), e.g. the derived 11/16."""
+    import inspect
+    mod = inspect.getmodule(LV.theta_join)
+    f = mod._F if f_obs is None else f_obs
+    R2 = mod._R1 ** 2
+    out = []
+    for n in np.asarray(lr.n_acc, dtype=int):
+        n = max(int(n), 1)
+        out.append(0.5 * (mod.P95_OTHER + f * R2 / np.sqrt(1.0 / n + (1.0 - 1.0 / n) * f * R2)))
+    return np.array(out)
 
 
 def main():
@@ -51,7 +72,7 @@ def main():
     rest = sys.argv[2:]
     rset = rest.pop(0) if rest and not rest[0].isdigit() else ""
     n_obs = int(rest[0]) if rest else 8
-    reads = {"": READS, "two": READS_TWO, "drive": READS_DRIVE, "drive2": READS_DRIVE2}[rset]
+    reads = {"": READS, "two": READS_TWO, "drive": READS_DRIVE, "drive2": READS_DRIVE2, "drive3": READS_DRIVE3}[rset]
     d = pickle.load(open(path, "rb"))
     org = ow.Organism.from_checkpoint(d["org"])
     lr = pickle.loads(d["lr"])
@@ -83,8 +104,11 @@ def main():
         for key, sp in reads:
             r2 = np.random.default_rng([seed, 1522])
             if sp.get("drive"):
+                treg = None
+                if sp.get("tj"):
+                    treg = theta_join_per_register(lr, None if sp["tj"] == "code" else 11.0 / 16.0)
                 a = GR2.drive_gated_read(org, lr, C, M, codes, r2, sp["theta"], sp["g"], committed_only=sp["com"],
-                                         g_fam=sp.get("gf", 0.0))[0]
+                                         g_fam=sp.get("gf", 0.0), theta_reg=treg)[0]
                 out["free"].setdefault(key, {})[name] = round(float((a == T).mean()), 4)
                 continue
             if sp.get("two"):

@@ -1,0 +1,43 @@
+{
+ "class": "gated_arms:DriveReadTwinU3",
+ "suite": "pressure",
+ "seed": 103,
+ "per_cue": 96,
+ "secs": 2313.6,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.24444444444444446,
+  "B_pre": 0.2453125,
+  "A_after_A": 0.9527777777777777,
+  "maint_A": 0.6777777777777778,
+  "maint_B": 0.9692708333333334,
+  "maint_A_kept": 0.611764705882353,
+  "maint_A_per_cue": {
+   "0": 0.8,
+   "1": 0.6083333333333334,
+   "2": 0.5833333333333333,
+   "3": 0.675,
+   "4": 0.7249999999999999,
+   "5": 0.675
+  },
+  "maint_released": 9,
+  "maint_consolidated": 9,
+  "maint_pid": 94557,
+  "nomaint_A": 0.22777777777777777,
+  "nomaint_B": 0.9307291666666668,
+  "nomaint_A_kept": -0.02352941176470592,
+  "nomaint_A_per_cue": {
+   "0": 0.30833333333333335,
+   "1": 0.175,
+   "2": 0.3416666666666667,
+   "3": 0.08333333333333333,
+   "4": 0.25,
+   "5": 0.20833333333333331
+  },
+  "nomaint_released": 10,
+  "nomaint_consolidated": 10,
+  "nomaint_pid": 7094,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}
