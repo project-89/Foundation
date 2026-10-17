@@ -631,3 +631,16 @@ drive scaled by 1 / (1 + (A_max / a0)^2), A_max the strongest register's power; 
 Free read (registers compete, lam 3) with organ g * T + r * T_rule: G2 trained / held-out, seeds 101 and 102:
 U3 routed 0.983 / 0.889 and 0.967 / 0.778; g 0.25, r 2: 0.983 / 0.903 and 1.000 / 0.847; g 0, r 2: 0.967 / 0.958 and
 1.000 / 0.917; g 0.5, r 0: held-out 0.000 (the dense store memorizes). Lookup-world states pending.
+
+### 7.12 The paired twin: the CLS store helps under routing; one physical read setting fits every state (d151, d146)
+d151 (CLS store, U3's routed read; seeds 101-104 unless noted): capacity 0.925 (worst 0.915) vs U3 0.874; slow store
+0.884; R3 stress maintenance-on A kept 0.670 vs 0.694 (d150 with the free read: 0.579); R5 2/2 so far (seed 102
+passes, U3 fails it); similar14 A kept 0.641 on 2 seeds (U3 0.729 there; d150 0.640). So the free read caused the
+revision and pressure losses (the stale store voting); the near-copy loss is a store property: the tau-600 moving
+average leans to recent data. Store schedules d154a (online eta 0.003, 4 replay passes) and d154b (tau 1500, 4
+passes) are queued.
+d146 (8 states): ONE free-read setting - registers compete (lam 3), organ 0.25 * T + 2 * T_rule, no register choice
+and no digital CLS gate - matches or beats U3's routed and gated read on capacity (0.889 vs 0.885), similar14 (0.799
+vs 0.785), G1 (held-out 0.972 / 0.986 vs 0.958 / 0.944) and G2 (held-out 0.903 / 0.847 / 0.903 / 0.833 vs 0.889 /
+0.778 / 0.931 / 0.736). The rule organ is empty in lookup worlds (row sums 0.00). Arms: `BothReadTwinU3` (d156, read
+twin of U3) and `CLSBothReadU3` (d155, CLS store + this read). Chaining still needs the controller's hop.

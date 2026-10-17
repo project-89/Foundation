@@ -1,0 +1,43 @@
+{
+ "class": "substrate_arms:OnlineSlowStore2TReplayU3",
+ "suite": "pressure",
+ "seed": 101,
+ "per_cue": 96,
+ "secs": 1174.6,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.2763888888888889,
+  "B_pre": 0.24635416666666665,
+  "A_after_A": 0.9986111111111111,
+  "maint_A": 0.8638888888888889,
+  "maint_B": 0.9802083333333332,
+  "maint_A_kept": 0.8134615384615385,
+  "maint_A_per_cue": {
+   "0": 0.875,
+   "1": 0.8083333333333332,
+   "2": 0.9916666666666668,
+   "3": 0.8583333333333334,
+   "4": 0.7000000000000001,
+   "5": 0.95
+  },
+  "maint_released": 9,
+  "maint_consolidated": 9,
+  "maint_pid": 68801,
+  "nomaint_A": 0.4375,
+  "nomaint_B": 0.9864583333333334,
+  "nomaint_A_kept": 0.22307692307692306,
+  "nomaint_A_per_cue": {
+   "0": 0.5333333333333333,
+   "1": 0.2416666666666667,
+   "2": 0.975,
+   "3": 0.29166666666666663,
+   "4": 0.2666666666666667,
+   "5": 0.3166666666666667
+  },
+  "nomaint_released": 10,
+  "nomaint_consolidated": 10,
+  "nomaint_pid": 76477,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}

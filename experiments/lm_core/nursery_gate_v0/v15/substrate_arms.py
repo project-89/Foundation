@@ -331,6 +331,21 @@ class OnlineSlowStore2TReplayU3(OnlineSlowStore2TU3):
         return r
 
 
+class CLSStoreSlowOnlineU3(OnlineSlowStore2TReplayU3):
+    """CLS store schedule (d154a): the slow store learns SLOWLY online (eta 0.003) and mostly from interleaved sleep
+    replay (4 passes). d151 (CLS store + U3 routing) kept capacity 0.925 but lost near-copy retention (similar14 A kept
+    0.641 vs 0.729): the tau-600 moving average leans to recent data (S learned after A) and 2 replay passes do not
+    rebalance it; ridge least squares weights every exemplar equally."""
+    OT_ETA = 0.003
+    OT_REPLAY_PASSES = 4
+
+
+class CLSStoreLongAvgU3(OnlineSlowStore2TReplayU3):
+    """CLS store schedule (d154b): online eta 0.01, slow weight a longer moving average (tau 1500), 4 replay passes."""
+    OT_TAU_MAX = 1500
+    OT_REPLAY_PASSES = 4
+
+
 class OnlineSlowStore2TReplayPhysReadU3(OnlineSlowStore2TReplayU3):
     """OnlineSlowStore2TReplayU3 with the hybrid physical read (lam 3, slow-store gain 0.5)."""
     PR_LAM, PR_CLAMP, PR_ORGAN, PR_QUIET, PR_GAIN = 3.0, 96.0, True, False, 0.5
@@ -431,6 +446,43 @@ def _phys_read2(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
     out[rows] = LV.mouth_scores(fin, world.action_codes).reshape(n, B, -1).mean(1).argmax(1)
     self.pr_agree = getattr(self, 'pr_agree', 0) + int((out[rows] == base[rows]).sum())
     return out
+
+
+def _phys_read_both(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+    """The FULLY physical read (d155/d156): one free settle of the whole body for every cue - registers compete through
+    inhibition (PB_LAM), no register choice, no quench or disconnection, no digital familiarity (CLS) gate - with BOTH
+    triad organs acting as the single tensor PB_G * T (dense memory store) + PB_R * T_rule (rule organ). d146 (8 U3
+    states): g 0.25, r 2 matches or beats U3's routed and gated read on capacity, similar14, G1 and G2 (the rule organ
+    is empty in lookup worlds). No hop: chaining still needs the controller's hop. U3's own read runs first only for
+    the agreement counters (reads do not affect training)."""
+    base = np.asarray(NurseryV015U3.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng))
+    C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+    if C.shape[0] != base.shape[0] or org.T is None:
+        return base
+    self._pb_count = getattr(self, '_pb_count', 0) + 1
+    r = np.random.default_rng([4245, self._pb_count])
+    Tr = getattr(self, 'T_rule', None)
+    Te = self.PB_G * org.T + (0.0 if Tr is None else self.PB_R * Tr)
+    o = replace(org, T=Te, body=replace(org.body, lam=self.PB_LAM))
+    B, N, n = self.reps, org.N, C.shape[0]
+    fin, _ = LV.settle_raw(LV.init_state(r, n * B, N), o, r, org.phys.query_steps, np.repeat(C, B, 0), np.repeat(M, B, 0))
+    out = LV.mouth_scores(fin, world.action_codes).reshape(n, B, -1).mean(1).argmax(1)
+    self.pb_calls = getattr(self, 'pb_calls', 0) + int(n)
+    self.pb_agree = getattr(self, 'pb_agree', 0) + int((out == base).sum())
+    return out
+
+
+class BothReadTwinU3(NurseryV015U3):
+    """Read twin of U3 (d156): U3's training exactly, answers by the fully physical read (_phys_read_both)."""
+    PB_G, PB_R, PB_LAM = 0.25, 2.0, 3.0
+    respond = _phys_read_both
+
+
+class CLSBothReadU3(OnlineSlowStore2TReplayU3):
+    """Candidate design (d155): the CLS store (local two-timescale write + interleaved replay) and the fully physical
+    read (_phys_read_both, g 0.25, r 2, lam 3)."""
+    PB_G, PB_R, PB_LAM = 0.25, 2.0, 3.0
+    respond = _phys_read_both
 
 
 OnlineSlowStorePhysReadU3.respond = _phys_read2
