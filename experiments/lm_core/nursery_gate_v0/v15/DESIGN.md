@@ -884,3 +884,57 @@ sensor's own threshold (1.55, used by physical addressing in learning); the two 
   revision or a split). The physical candidates: authority as an input gain (theta 0.5 for authority registers, a
   higher one for the others; FamiliarityGate), or a winner-take-all on biased currents (drive - S(n), which favours
   the younger memory: L1Law.excessRead_unbiased).
+
+### 8.4 The physical read (DI_KW_V2): every routing decision on currents (set7-set11, d167; f 2/3)
+- **The read** (`gated_read.drive_index_read` with `gated_arms.DI_KW_V2`):
+  - **Familiar:** some committed register's input current reaches theta_new (0.5). The registers compete on their
+    BIASED current, drive - S(n), with n the register's successes since its last rewrite (U3's own_list count).
+    Only those within 0.05 of the best take part; the others are disconnected. One free settle follows, with the
+    dense store off and the rule organ at 2.
+  - **Store:** the index claims the presentation when its excess beats every committed register's by 0.02. The claim
+    is vetoed when an authority register whose key overlaps the claiming index unit's key by 0.75 or more is driven
+    to theta. The dense store then answers alone (`_settle_store_only`).
+  - **Novel:** registers disconnected, 0.25 T + 2 T_rule.
+- **Why each piece:**
+  - **Biased-current competition with the since-rewrite count** (d165, CLS seed 101). After a revision the new and
+    the old register tie on drive and on n_acc. By successes since the rewrite the new register leads by 0.2, so it
+    wins: the younger memory (`biasedCurrent_younger_wins`, L1Law's excessRead_unbiased).
+  - **theta 0.5** (CLS seed 104): the rewritten register's drive often sits in [0.5, 0.55). At 0.5 the
+    qualifying-only competition keeps pressure (0.69, against 0.62 for d158d's all-register read).
+  - **Key-matched veto** (U3 seed 104): U3's records keep the superseded memory, and record-centroid keys match
+    about 0.035 above physical keys, so the index claimed the revised cue.
+    - Key overlaps: the stale entry vs the revised register 0.80-0.86; near-copy index vs copy register 0.78-0.88;
+      other cues' authority registers under capacity pressure 0.60 or less.
+    - At kappa 0.75 the veto restores revision without the blanket veto's costs (pressure 0.658, near-copy A 0.760).
+    - kappa 0.8 misses CLS seed 104 (overlap 0.799).
+- **Results** (U3 = routed read on the same states):
+
+  | | U3 routed | physical read |
+  |---|---|---|
+  | revision R5 / R5_SLEEP (U3 training) | 3/4 / 3/4 | 3/4 / 3/4 (new 1.000 / 0 / 0.992 / 0.967 vs 1.000 / 0 / 1.000 / 0.975) |
+  | A / B retention after B (U3 training) | 0.979 / 0.982 | 0.986 / 0.990 |
+  | pressure maint A kept (U3 training) | 0.693 | 0.694 |
+  | capacity (end states) | 0.875 | 0.898 |
+  | near-copy A / S (end states) | 0.792 / 0.797 | 0.781 / 0.875 |
+  | G1 / G2 held-out (end states) | 0.969 / 0.802 | 0.990 / 0.911 |
+  | revision R5 (CLS training; CLS routed read) | 4/4, new 0.708 / 0.867 / 1.000 / 0.708 | 4/4, new 0.983 / 0.942 / 0.992 / 0.850 |
+  | R5_SLEEP old after sleep (CLS) | 0.154 | 0.046 |
+  | pressure (CLS training) | 0.670 | 0.645 |
+
+- **Classification** (substrate vision): the routing is physical (currents, biases, the exclusive settles). The
+  learning controller writes three unit-level quantities:
+  - the index keys (from the records at consolidation: a scaffold write; `index_claims_phys` reads the released
+    register's own coupling rows instead, recorded by CaptureU3L from d166 on);
+  - the per-unit counts behind the biases;
+  - the authority mark (the identity decision).
+  No read decision is taken from records.
+- **Open:**
+  - the near-copy A gap (-0.011) and CLS pressure (-0.025);
+  - whether physical index keys remove the need for the veto (set12 on d166, at 11/16);
+  - the records bug itself (consolidated memories are never purged on revision).
+- **Lean:** StoreIndexRead.lean:
+  - `indexClaim_iff_excessRead`: the index claim is L1Law's excessRead on currents;
+  - `indexClaim_stable`, `indexRead_eq_reference`: margin stability of the three-branch read;
+  - `biasedCurrent_younger_wins`.
+- **Live runs at the Lean f:** d166 (U3: bandit, pressure, capacity and similar14 captured, others snapshotted),
+  d170 (set12 on d166's captures) and d168 (DriveIndexTwinU3, full suites).

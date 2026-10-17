@@ -150,20 +150,30 @@ def _drive_index(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
     return out
 
 
+# The physical read (DESIGN.md 8.4), chosen on U3's and the CLS arm's captured states and U3's end states (f 2/3):
+DI_KW_V2 = dict(theta=0.5, g=0.25, r=2.0, r_fam=2.0, margin=0.02, index=True, committed_only=True, excess_wta=0.05,
+                reg_count="own", index_veto="auth_key", veto_kappa=0.75)
+
+
 class DriveIndexTwinU3(NurseryV015U3):
-    """Read twin of U3 (d168): U3's training exactly; every read is physical (DESIGN.md 7.20). Familiarity is the
-    registers' input current (committed registers at 0.55); a presentation that drives some register is answered by
-    one free settle in which only the registers it drives above threshold take part (the others are disconnected),
-    the dense store off and the rule organ on; the slow store's INDEX (one key per consolidated memory, read as a
-    coupling current with the L1-law bias S(n_ex)) sends a presentation to the store alone when its size-aware excess
-    beats every committed register's (drive - S(n_acc)) by 0.02; the rest are novel (registers off, 0.25 T + 2 T_rule).
-    d163/d164 (U3 end states): capacity 0.893 vs U3's routed read 0.875, near-copy A / S 0.781 / 0.885 vs 0.792 /
-    0.797, G2 held-out 0.901 vs 0.802."""
-    DI_KW = dict(theta=0.55, g=0.25, r=2.0, r_fam=2.0, margin=0.02, index=True, committed_only=True, disconnect=True)
+    """Read twin of U3 (d168): U3's training exactly; the read routes on physical currents only (DESIGN.md 8.4).
+    familiar   a committed register's input current reaches theta_new (0.5); of those, only the registers whose
+               biased current (drive - S(n), n the successes since the register's last rewrite) is within 0.05 of
+               the best take part (the others disconnected): one free settle, dense store off, rule organ 2 T_rule
+    store      the slow store's INDEX (one key per consolidated memory, read as a coupling current, bias S(n_ex))
+               claims a presentation when its excess beats every committed register's by 0.02, unless an authority
+               register (one the identity controller just rewrote) whose key overlaps the index key by 0.75 or more
+               is driven to theta: the dense store answers alone
+    novel      registers disconnected, 0.25 T + 2 T_rule
+    Captured states (f 2/3): revision R5 3/4 as U3 (U3's own seed 102 fails), pressure 0.694 vs 0.693; end states:
+    capacity 0.898 vs 0.875, near-copy A / S 0.781 / 0.875 vs 0.792 / 0.797, G2 held-out 0.911 vs 0.802."""
+    DI_KW = DI_KW_V2
     respond = _drive_index
 
 
 class CLSDriveIndexU3(SA.OnlineSlowStore2TReplayU3):
-    """The CLS store (local two-timescale write + interleaved replay) with DriveIndexTwinU3's read (d169)."""
-    DI_KW = dict(theta=0.55, g=0.25, r=2.0, r_fam=2.0, margin=0.02, index=True, committed_only=True, disconnect=True)
+    """The CLS store (local two-timescale write + interleaved replay) with DriveIndexTwinU3's read (d169). Captured
+    states (f 2/3): revision 4/4, new 0.98 / 0.94 / 0.99 / 0.85 vs the CLS arm's routed read 0.71 / 0.87 / 1.0 / 0.71
+    (d161's drive read: 2/4); pressure 0.645 vs 0.670."""
+    DI_KW = DI_KW_V2
     respond = _drive_index
