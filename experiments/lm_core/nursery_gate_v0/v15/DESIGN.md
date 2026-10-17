@@ -938,3 +938,51 @@ sensor's own threshold (1.55, used by physical addressing in learning); the two 
   - `biasedCurrent_younger_wins`.
 - **Live runs at the Lean f:** d166 (U3: bandit, pressure, capacity and similar14 captured, others snapshotted),
   d170 (set12 on d166's captures) and d168 (DriveIndexTwinU3, full suites).
+
+### 8.5 At the Lean f: U3 unchanged; physical index keys make the read authority-free (d166, d170)
+- **U3 at f = 11/16** (d166, the full dev suite) against 2/3 (d122 / d123 / d130):
+
+  | suite | f 2/3 | f 11/16 |
+  |---|---|---|
+  | revision R5 / R5_SLEEP | 3/4 / 3/4 | 3/4 / 3/4 (identical per seed) |
+  | pressure maint A kept | 0.694 | 0.692 |
+  | capacity A24 | 0.874 | 0.877 |
+  | near-copy A kept / S | 0.729 / 0.831 | 0.707 / 0.832 |
+  | composed A final kept | 0.979 | 0.978 |
+  | G1 / G2 held-out | 0.953 / 0.863 | 0.961 (3 seeds) / 0.859 |
+
+  Following Lean leaves U3 essentially unchanged. The near-copy change is one seed (101: 0.799 to 0.711).
+- **Physical index keys.** CaptureU3L records, for every consolidated memory, the released or demoted register's own
+  sensory-to-register coupling rows and its n_acc (`index_keys_phys`). `index_claims_phys` reads them as a register is
+  read (register_drive's current), with the bias S(n_acc at release). The index and the registers are then
+  calibrated alike, so the authority veto is no longer needed.
+- **d170** (set12 on d166's captures; each read scored as the suites score it; routed reproduces d166 exactly):
+
+  | read | R5 (seed 104 new) | pressure | capacity | near-copy A kept / S |
+  |---|---|---|---|---|
+  | U3 routed | 3/4 (0.975) | 0.692 | 0.877 | 0.707 / 0.832 |
+  | centroid keys, no veto | 2/4 (0.642) | 0.691 | 0.893 | 0.731 / 0.885 |
+  | centroid keys + key-matched veto 0.75 (DI_KW_V2) | 3/4 (0.967) | 0.691 | 0.894 | 0.647 / 0.894 |
+  | physical keys, margin 0.02 | 3/4 (0.750) | 0.691 | 0.892 | 0.707 / 0.894 |
+  | **physical keys, margin 0.05 (DI_KW_V3)** | **3/4 (0.817)** | **0.691** | **0.887** | **0.698 / 0.898** |
+
+  DI_KW_V3 also gives A / B after B of 0.985 / 0.990 (U3 0.978 / 0.980) and maint B of 0.984 (U3 0.937).
+- **The read (DI_KW_V3, `gated_arms.DriveIndexPhysTwinU3`) uses no record and no authority.** Every routing decision
+  is on currents through couplings:
+  - the registers' input currents (familiarity at theta_new 0.5);
+  - a winner-take-all on biased currents (drive - S(n_own));
+  - the index units' currents through the released registers' own keys (bias S(n_acc at release));
+  - the exclusive settles.
+
+  What the learning controller still writes are unit-level quantities:
+  - the counts behind the biases;
+  - the copy of a register's coupling rows into an index unit at release (a transfer: the scaffold left in the read
+    path);
+  - which register is released (the identity decision).
+- **d171** (live twin, U3's training, DI_KW_V3, the full dev suite at the Lean f) is queued and running; d168
+  (DI_KW_V2) is held.
+- **Open:**
+  - the near-copy A gap (-0.009) and seed 104's revision margin (0.817 vs 0.975);
+  - the CLS arm at the Lean f with DI_KW_V3 (CLSDriveIndexPhysU3, d172; it needs a CLS baseline at 11/16);
+  - a physical form of the transfer (an index unit learning the register's key by Hebbian replay);
+  - the records bug (superseded consolidated memories are never purged).

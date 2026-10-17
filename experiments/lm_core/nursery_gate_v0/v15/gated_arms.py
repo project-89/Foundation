@@ -155,6 +155,38 @@ DI_KW_V2 = dict(theta=0.5, g=0.25, r=2.0, r_fam=2.0, margin=0.02, index=True, co
                 reg_count="own", index_veto="auth_key", veto_kappa=0.75)
 
 
+class IndexKeysMixin:
+    """Keeps, for every consolidated memory, the released (or demoted) register's own sensory -> register coupling rows
+    and its n_acc at that moment (index_keys_phys[k]), as capture_eval.CaptureU3L does: the store's index units carry
+    physical keys (gated_read.index_claims_phys). Bookkeeping only (no random draws, nothing the learner reads)."""
+
+    def _keep_index_keys(self, before, K, n0):
+        new = set(getattr(self, 'consol', {}) or {}) - before
+        if new:
+            self.index_keys_phys = getattr(self, 'index_keys_phys', {})
+            for k in new:
+                self.index_keys_phys[k] = (K, n0)
+
+    def _release__V014r(self, org, regs, v, ex, t):
+        before = set(getattr(self, 'consol', {}) or {})
+        K, n0 = np.array(org.C[np.ix_(regs[int(v)], np.arange(16))], copy=True), int(self.n_acc[int(v)])
+        NurseryV015U3._release__V014r(self, org, regs, v, ex, t)
+        self._keep_index_keys(before, K, n0)
+
+    def _demote(self, org, w):
+        before = set(getattr(self, 'consol', {}) or {})
+        regs = self._regs(org)
+        K, n0 = np.array(org.C[np.ix_(regs[int(w)], np.arange(16))], copy=True), int(self.n_acc[int(w)])
+        NurseryV015U3._demote(self, org, w)
+        self._keep_index_keys(before, K, n0)
+
+
+# The physical read with PHYSICAL index keys and no authority (DESIGN.md 8.5): every routing decision on currents through
+# couplings, d170 (U3 at the Lean f): revision 3/4 as U3, capacity 0.887-0.892, near-copy A kept 0.698-0.707 / S 0.89.
+DI_KW_V3 = dict(theta=0.5, g=0.25, r=2.0, r_fam=2.0, margin=0.05, index=True, committed_only=True, excess_wta=0.05,
+                reg_count="own", index_keys="phys")
+
+
 class DriveIndexTwinU3(NurseryV015U3):
     """Read twin of U3 (d168): U3's training exactly; the read routes on physical currents only (DESIGN.md 8.4).
     familiar   a committed register's input current reaches theta_new (0.5); of those, only the registers whose
@@ -176,4 +208,17 @@ class CLSDriveIndexU3(SA.OnlineSlowStore2TReplayU3):
     states (f 2/3): revision 4/4, new 0.98 / 0.94 / 0.99 / 0.85 vs the CLS arm's routed read 0.71 / 0.87 / 1.0 / 0.71
     (d161's drive read: 2/4); pressure 0.645 vs 0.670."""
     DI_KW = DI_KW_V2
+    respond = _drive_index
+
+
+class DriveIndexPhysTwinU3(IndexKeysMixin, NurseryV015U3):
+    """Read twin of U3 (d171) with DI_KW_V3: the store's index through the released registers' own keys, no authority
+    in the read."""
+    DI_KW = DI_KW_V3
+    respond = _drive_index
+
+
+class CLSDriveIndexPhysU3(IndexKeysMixin, SA.OnlineSlowStore2TReplayU3):
+    """The CLS store with DriveIndexPhysTwinU3's read (d172)."""
+    DI_KW = DI_KW_V3
     respond = _drive_index
