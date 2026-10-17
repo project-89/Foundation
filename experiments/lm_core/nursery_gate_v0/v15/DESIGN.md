@@ -1058,4 +1058,32 @@ sensor's own threshold (1.55, used by physical addressing in learning); the two 
   - which register is released.
 
   No routing decision, and no hop decision, is the controller's.
-- **d173** (live twin of DI_KW_V4: `gated_arms.DriveIndexHopTwinU3`, the full dev suite at the Lean f) is running.
+- **d173** (live twin of DI_KW_V4: `gated_arms.DriveIndexHopTwinU3`, the full dev suite at the Lean f). The training
+  is identical to d166 on all eight suites (check_twin_identity on capacity, similar14, bandit, pressure and composed;
+  counters, train_success and T_absmean on G1, G2 and chain).
+
+  | suite | U3 (d166) | DI_KW_V3 (d171) | DI_KW_V4 (d173) |
+  |---|---|---|---|
+  | revision R5 / R5_SLEEP | 3/4 / 3/4 | 3/4 / 3/4 | 3/4 / 3/4 (seed 104 new 0.817) |
+  | A / B after revision | 0.978 / 0.980 | 0.988 / 0.988 | 0.988 / 0.988 |
+  | pressure maint A kept / maint B | 0.692 / 0.937 | 0.686 / 0.983 | 0.686 / 0.983 |
+  | capacity A24 | 0.877 | 0.889 | 0.887 |
+  | near-copy A kept / S | 0.707 / 0.832 | 0.696 / 0.895 | 0.696 / 0.895 |
+  | composed A final kept | 0.978 | 0.982 | 0.982 |
+  | G1 / G2 held-out | 0.953 / 0.859 | 0.998 / 0.939 | 0.990 / 0.937 |
+  | chain: chained x -> a (controls A_ONLY / B_ONLY) | 0.977 (0.224 / 0.250) | 0.234 (0.227 / 0.203): R6 fails | **0.961 (0.227 / 0.203): R6 passes 4/4** |
+
+  - The live chain scores match the offline d172 ones (0.961 vs 0.964); o -> a is 0.979.
+  - Against d171 the beat moves only chain, G1, G2 and capacity:
+    - G1 loses 1 or 2 held-out presentations per seed (of 144);
+    - G2 loses one presentation, on seed 101;
+    - capacity is -0.002.
+  - Against U3, V4 trails by at most 0.016: pressure A kept -0.006, near-copy A kept -0.011, chain -0.016, and seed
+    104's revision margin (0.817 vs 0.975). It leads on G1 (+0.037), G2 (+0.078), near-copy S (+0.063), pressure
+    maint B (+0.046) and capacity (+0.010).
+  - This is the first read twin with no routing or hop decision left to the controller that meets three conditions:
+    - it stays within 0.016 of U3 on every suite mean (seed 104's revision margin is the one larger gap);
+    - it passes R5 on the same 3 of 4 seeds as U3;
+    - it passes R6 on all 4 seeds.
+
+    Dev scale only (4 seeds, not registered).
