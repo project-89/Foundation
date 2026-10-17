@@ -129,3 +129,41 @@ class CLSDriveReadU3(SA.OnlineSlowStore2TReplayU3):
     DR_THETA, DR_G, DR_R, DR_COMMITTED, DR_GFAM = 0.55, 0.25, 2.0, False, 0.0
     respond = _drive_read
 
+
+
+def _drive_index(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+    """The drive-gated exclusive read with the slow store's index and qualifying-only register competition
+    (gated_read.drive_index_read, DI_KW). The parent's read runs first, so every random stream is consumed as the
+    parent consumes it; the read draws its settle noise from a counter-seeded generator."""
+    base = np.asarray(NurseryV015U3.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng))
+    C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+    if C.shape[0] != base.shape[0] or org.T is None:
+        return base
+    self._di_count = getattr(self, '_di_count', 0) + 1
+    out, br = GR2.drive_index_read(org, self, C, M, world.action_codes, np.random.default_rng([4249, self._di_count]),
+                                   **self.DI_KW)
+    n = int(C.shape[0])
+    self.di_calls = getattr(self, 'di_calls', 0) + n
+    self.di_agree = getattr(self, 'di_agree', 0) + int((out == base).sum())
+    self.di_store = getattr(self, 'di_store', 0) + int(round(br["store"] * n))
+    self.di_novel = getattr(self, 'di_novel', 0) + int(round(br["novel"] * n))
+    return out
+
+
+class DriveIndexTwinU3(NurseryV015U3):
+    """Read twin of U3 (d168): U3's training exactly; every read is physical (DESIGN.md 7.20). Familiarity is the
+    registers' input current (committed registers at 0.55); a presentation that drives some register is answered by
+    one free settle in which only the registers it drives above threshold take part (the others are disconnected),
+    the dense store off and the rule organ on; the slow store's INDEX (one key per consolidated memory, read as a
+    coupling current with the L1-law bias S(n_ex)) sends a presentation to the store alone when its size-aware excess
+    beats every committed register's (drive - S(n_acc)) by 0.02; the rest are novel (registers off, 0.25 T + 2 T_rule).
+    d163/d164 (U3 end states): capacity 0.893 vs U3's routed read 0.875, near-copy A / S 0.781 / 0.885 vs 0.792 /
+    0.797, G2 held-out 0.901 vs 0.802."""
+    DI_KW = dict(theta=0.55, g=0.25, r=2.0, r_fam=2.0, margin=0.02, index=True, committed_only=True, disconnect=True)
+    respond = _drive_index
+
+
+class CLSDriveIndexU3(SA.OnlineSlowStore2TReplayU3):
+    """The CLS store (local two-timescale write + interleaved replay) with DriveIndexTwinU3's read (d169)."""
+    DI_KW = dict(theta=0.55, g=0.25, r=2.0, r_fam=2.0, margin=0.02, index=True, committed_only=True, disconnect=True)
+    respond = _drive_index

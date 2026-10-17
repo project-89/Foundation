@@ -20,6 +20,7 @@ import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from learner_v015 import NurseryV015U3  # noqa: E402
+import substrate_arms as SA  # noqa: E402
 
 V09 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "v09")
 OUT = os.path.join(V09, "artifacts", "v015_states", "eval_capture")
@@ -29,6 +30,21 @@ _STATE = {}
 
 class CaptureU3(NurseryV015U3):
     """NurseryV015U3, unchanged; the class name routes the job through this module's capture wrappers."""
+
+
+class CaptureCLS(SA.OnlineSlowStore2TReplayU3):
+    """d162: the CLS arm's training (OnlineSlowStore2TReplayU3, d151; d161 = the same training with the drive read),
+    unchanged, captured to eval_capture/cls_<suite>_<seed>."""
+    CAPTURE_PREFIX = "cls_"
+
+
+class CaptureU3L(NurseryV015U3):
+    """d166: U3 with the L1 law's f from Lean (learner_v015.F_SITE = 11/16, MaskOverlap.lean), captured to
+    eval_capture/lean_<suite>_<seed>. Refuses to capture under any other f."""
+    CAPTURE_PREFIX = "lean_"
+
+
+_CAPTURED = (CaptureU3, CaptureCLS, CaptureU3L)
 
 
 def _ctx():
@@ -60,7 +76,10 @@ def _fp(org, lr, world):
 
 def _save(org, lr, world, which, key, how):
     suite, seed = _ctx()
-    d = os.path.join(OUT, f"{suite}_{seed}")
+    if isinstance(lr, CaptureU3L):
+        import learner_v015 as _LV
+        assert abs(_LV.F_SITE - 11.0 / 16.0) < 1e-12, "CaptureU3L needs learner_v015.F_SITE = 11/16"
+    d = os.path.join(OUT, f"{getattr(lr, 'CAPTURE_PREFIX', '')}{suite}_{seed}")
     os.makedirs(d, exist_ok=True)
     st = _STATE.setdefault(d, {"seq": {}, "index": []})
     fp = _fp(org, lr, world)
@@ -93,7 +112,7 @@ def _install():
     orig_eval = gw.evaluate
 
     def evaluate(learner, org, world, which, key=0):
-        if isinstance(learner, CaptureU3) and org is not None:
+        if isinstance(learner, _CAPTURED) and org is not None:
             _save(org, learner, world, which, key, "eval")
         return orig_eval(learner, org, world, which, key)
     evaluate._d158 = True
@@ -104,7 +123,7 @@ def _install():
     orig_step = S14._step
 
     def _step(mode, org, lr, seed, per_cue, **world_kw):
-        if mode == "eval" and isinstance(lr, CaptureU3):
+        if mode == "eval" and isinstance(lr, _CAPTURED):
             world = make_bandit_world(seed, n_a=int(world_kw.get("n_a", 6)), n_b=int(world_kw.get("n_b", 6)))
             for which in world_kw.get("sets", ["A", "B"]):
                 for k in KEYS[which]:

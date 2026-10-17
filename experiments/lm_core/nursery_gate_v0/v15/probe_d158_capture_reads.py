@@ -19,7 +19,7 @@ Metrics per read, recomputed with that read at every stage: bandit R5 / R5_SLEEP
 recomputed: the delay-and-restore state equals the revision state up to the organism's own random stream); pressure
 A kept (maint, nomaint) and B.
 Output: v09/artifacts/dev/probe_d158_<suite>_<seed>.json
-argv: CAPTURE_SUBDIR (e.g. bandit_101) [READ_SET: '' (default) | set2 | set3 | set4 | set5 | set6]   (run from v09 with PYTHONPATH=../v15);
+argv: CAPTURE_SUBDIR (e.g. bandit_101) [READ_SET: '' (default) | set2 | set3 | set4 | set5 | set6 | set7]   (run from v09 with PYTHONPATH=../v15);
 the read set's name is added to the output name (probe_d158_set2_<capture>.json)."""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
@@ -33,6 +33,9 @@ V09 = os.path.join(os.path.dirname(HERE), "v09")
 sys.path[:0] = [V09, HERE]
 import run_v014_dev as R  # noqa: E402  (loads the harness chain, so pickled learners resolve)
 import learner_v015 as LV  # noqa: E402
+if os.environ.get("NURSERY_F_SITE"):                # reproduce a run under another L1-law f (e.g. "2/3" for runs before
+    _a, _b = os.environ["NURSERY_F_SITE"].split("/")  # the Lean f): S_law / theta_join read LV.F_SITE when called
+    LV.F_SITE = float(_a) / float(_b)
 import organism_w1 as ow  # noqa: E402
 import substrate_arms as SA  # noqa: E402
 import gated_read as GR2  # noqa: E402
@@ -83,6 +86,32 @@ READS6 = ([("routed", None)]
           + [("recon1_free_g0.25", dict(g=0.25, r=2.0, recon=1.0))]
           + [(f"recon{k:g}_drive0.5_f{gf:g}_g0.25", dict(theta=0.5, g=0.25, drive=True, gf=gf, recon=k)) for k, gf in (
               (0.25, 0.15), (0.5, 0.15), (1.0, 0.15), (1.0, 0.1))])
+# set7 (d158g): the drive read with the slow store's index and qualifying-only register competition
+# (gated_read.drive_index_read), with and without register authority (d164/d167 end-state winners)
+READS7 = ([("routed", None), ("drive0.55_g0.25", dict(theta=0.55, g=0.25, drive=True, com=False))]
+          + [(name, dict(g=0.25, di=kw)) for name, kw in (
+              ("idx", dict(index=True)),
+              ("qual", dict(index=False, committed_only=True, disconnect=True)),
+              ("idx_qual", dict(index=True, committed_only=True, disconnect=True)),
+              ("idx_qual_m0.05", dict(index=True, committed_only=True, disconnect=True, margin=0.05)),
+              ("idx_auth0.55_0.65", dict(index=True, authority=True, theta_auth=0.55, theta_other=0.65)),
+              ("idx_auth0.5_0.65", dict(index=True, authority=True, theta_auth=0.5, theta_other=0.65)),
+              ("idx_qual_exc0.05", dict(index=True, committed_only=True, excess_wta=0.05)),
+              ("idx_qual_exc0.05_t0.5", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5)),
+              ("idx_qual_exc0_t0.5", dict(index=True, committed_only=True, excess_wta=0.0, theta=0.5)))])
+# set8 (d158h): the biased-current winner-take-all variants of set7 alone (for captures probed before they were added)
+READS8 = [(name, sp) for name, sp in READS7 if "exc" in name]
+# set9 (d158i): tie-breaks for the index on a just-revised cue (d165: U3 keeps the superseded memory in its records,
+# so the index claims the revised cue): authority registers veto the index; registers' bias from successes since
+# the last rewrite; a larger margin
+READS9 = [("routed", None)] + [(name, dict(g=0.25, di=kw)) for name, kw in (
+    ("idx_qual_veto", dict(index=True, committed_only=True, disconnect=True, index_veto="auth")),
+    ("idx_qual_own", dict(index=True, committed_only=True, disconnect=True, reg_count="own")),
+    ("idx_qual_m0.08", dict(index=True, committed_only=True, disconnect=True, margin=0.08)),
+    ("idx_qual_veto_own", dict(index=True, committed_only=True, disconnect=True, index_veto="auth", reg_count="own")),
+    ("idx_auth0.5_0.65_veto", dict(index=True, authority=True, theta_auth=0.5, theta_other=0.65, index_veto="auth")),
+    ("idx_auth0.5_0.75_veto", dict(index=True, authority=True, theta_auth=0.5, theta_other=0.75, index_veto="auth")),
+    ("idx_qual_exc0.05_t0.5_veto", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5, index_veto="auth")))]
 
 
 def reconsolidate(org, lr, world, index, k, seed, kappa):
@@ -130,7 +159,9 @@ def present(world, which, key):
 
 
 def free_answers(org, lr, C, M, codes, dyn, g, r=2.0, a0=None, out=False, grad=False, split=False, p=2.0, theta=None,
-                 two=False, drive=False, com=False, gf=0.0, recon=None):
+                 two=False, drive=False, com=False, gf=0.0, recon=None, di=None):
+    if di is not None:
+        return GR2.drive_index_read(org, lr, C, M, codes, dyn, g=g, r=r, **di)[0]
     if drive:
         return GR2.drive_gated_read(org, lr, C, M, codes, dyn, theta, g, r=r, committed_only=com, g_fam=gf)[0]
     if two:
@@ -206,12 +237,13 @@ def metrics(suite, index, res):
 def main():
     sub = sys.argv[1]
     rset = sys.argv[2] if len(sys.argv) > 2 else ""
-    reads = {"": READS, "set2": READS2, "set3": READS3, "set4": READS4, "set5": READS5, "set6": READS6}[rset]
+    reads = {"": READS, "set2": READS2, "set3": READS3, "set4": READS4, "set5": READS5, "set6": READS6, "set7": READS7, "set8": READS8, "set9": READS9}[rset]
     d = os.path.join(CAP, sub)
     index = json.load(open(os.path.join(d, "index.json")))
     for e in index:
         e["rule"] = {int(c): a for c, a in e["rule"].items()}
     suite, seed = sub.rsplit("_", 1)
+    suite = suite.split("_")[-1]                     # capture prefixes (cls_, lean_) name the arm, not the suite
     todo = plan(suite, index)
     out = {"capture": sub, "suite": suite, "seed": int(seed), "plan": todo, "reads": {}, "metrics": {}, "secs": {}}
     cache = {}

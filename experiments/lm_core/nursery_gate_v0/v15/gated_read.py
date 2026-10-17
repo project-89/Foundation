@@ -155,3 +155,139 @@ def drive_gated_read(org, lr, C, M, codes, rng, theta, g, r=2.0, lam=3.0, commit
         ans[nov] = LV.mouth_scores(fin2, codes).reshape(nov.size, B, -1).mean(1).argmax(1)
     return ans, float(nov.size / max(n, 1)), fam
 
+
+
+def index_claims(lr, C, M):
+    """The slow store's INDEX (d163/d166): one key per consolidated memory, the normalized centroid of the memory's
+    examples, read as a coupling current exactly like a register key (match |<c, u>| for the normalized cue u), with the
+    L1-law bias S(n_ex), the expected self-match of a key built from n_ex observations (an intrinsic threshold set by
+    the unit's sample count). The strongest index unit claims the presentation when its match reaches theta_new and no
+    near-copy exclusion key of that memory (the centroid of the cues that failed with the memory's action, bias
+    S(K_REV)) carries a larger biased current. Mirrors U3's _consol_best (V014n, V014q2 with IDENTITY2).
+    Returns (match, excess) per presentation; excess = -inf where nothing claims."""
+    import learner_v015 as LV
+    n = C.shape[0]
+    m_out, e_out = np.zeros(n), np.full(n, -np.inf)
+    cons = getattr(lr, "consol", {}) or {}
+    items = [(d["centroid"], len(d["ex"]), d.get("nc", []) or []) for d in cons.values() if d.get("centroid") is not None]
+    if not items:
+        return m_out, e_out
+    K = np.stack([np.asarray(c) for c, _, _ in items])
+    U = np.stack([LV.unit_obs(C[i], M[i]) for i in range(n)])
+    cur = np.abs(U @ K.conj().T)
+    best = cur.argmax(1)
+    s_rev = LV.S_law(lr.K_REV)
+    for i in range(n):
+        k = int(best[i])
+        m = float(cur[i, k])
+        m_out[i] = m
+        if m < lr.theta_new:
+            continue
+        e = m - LV.S_law(items[k][1])
+        if any(abs(np.vdot(c, U[i])) - s_rev > e for c in items[k][2]):
+            m_out[i] = 0.0
+            continue
+        e_out[i] = e
+    return m_out, e_out
+
+
+def _settle_rows(org, lr, rng, rows, C, M, codes, T, lam, connected=None):
+    """One settle for the given presentations with the dense coupling T; hidden units outside `connected` (a set of
+    register indices; None: all registers) are disconnected (their rows and columns of C zeroed)."""
+    from dataclasses import replace
+    import learner_v015 as LV
+    B, N = lr.reps, org.N
+    Cc = np.array(org.C, copy=True)
+    if connected is not None:
+        regs = lr._regs(org)
+        keep = set(u for w in connected for u in np.atleast_1d(regs[w]).tolist())
+        drop = np.array(sorted(set(np.arange(N)[org.body.hidden].tolist()) - keep), dtype=int)
+        if drop.size:
+            Cc[drop, :] = 0.0
+            Cc[:, drop] = 0.0
+    o = replace(org, C=Cc, T=T, body=replace(org.body, lam=lam))
+    fin, _ = LV.settle_raw(LV.init_state(rng, len(rows) * B, N), o, rng, org.phys.query_steps, np.repeat(C[rows], B, 0),
+                           np.repeat(M[rows], B, 0))
+    return LV.mouth_scores(fin, codes).reshape(len(rows), B, -1).mean(1).argmax(1)
+
+
+def drive_index_read(org, lr, C, M, codes, rng, theta=0.55, g=0.25, r=2.0, r_fam=2.0, lam=3.0, margin=0.02,
+                     index=True, authority=False, theta_auth=0.5, theta_other=0.75, committed_only=False, disconnect=False,
+                     excess_wta=None, index_veto=None, reg_count="acc"):
+    """The drive-gated exclusive read (drive_gated_read) with the slow store's index (index_claims) and, optionally,
+    register authority as a per-register input gain. Three branches, each one physical settle:
+      store    a presentation the index claims, by a size-aware excess larger than every committed register's
+               (drive - S(n_acc)) by `margin`: the dense store alone (registers disconnected and quenched: the
+               learner's _settle_store_only, U3's consolidated-memory read)
+      register some register qualifies (drive >= theta; with authority: an authority register at theta_auth, another
+               committed register at theta_other, i.e. a register outside authority runs at input gain
+               theta_auth / theta_other, FamiliarityGate.lean): one free settle, store off, rule organ r_fam T_rule,
+               the qualifying registers compete (with authority or `disconnect`, the others are disconnected: a
+               register whose input current stays below its threshold takes no part in the settle);
+               `committed_only`: only committed registers can qualify; `excess_wta` (eps): of the qualifying
+               registers only those whose size-aware excess (drive - S(n_acc), the L1-law bias) is within eps of
+               the best take part (a winner-take-all on biased currents: at equal drive the younger memory wins,
+               L1Law.excessRead_unbiased)
+    index_veto: "auth" - a presentation that drives an authority register (a register the identity controller just
+               rewrote: a revision or a split) to its threshold is never claimed by the index (the rewritten register
+               inhibits the index pathway; U3's records keep the superseded memory, d165)
+    reg_count: the count behind a register's L1-law bias: "acc" (n_acc, every accumulated observation) or "own" (its
+               successes since its last rewrite, U3's own_list: a just-revised memory is young)
+      novel    registers disconnected, g T + r T_rule
+    Returns (answers, {"store": fraction, "register": fraction, "novel": fraction})."""
+    import learner_v015 as LV
+    Tr = getattr(lr, "T_rule", None)
+    Tr = np.zeros_like(org.T) if Tr is None else Tr
+    n = C.shape[0]
+    drv = register_drive(org, lr, C, M)
+    com = (np.asarray(lr.carved, bool) & np.asarray(lr.committed, bool)) if lr.committed is not None else np.zeros(drv.shape[1], bool)
+    if authority:
+        auth = np.zeros(drv.shape[1], bool)
+        auth[list(getattr(lr, "authority", set()) or [])] = True
+        q = (auth[None, :] & (drv >= theta_auth)) | (com[None, :] & ~auth[None, :] & (drv >= theta_other))
+    else:
+        q = (drv >= theta) & (com[None, :] if committed_only else True)
+    known = q.any(1)
+    if excess_wta is not None:
+        n_acc0 = np.asarray(lr.n_acc, dtype=int)
+        bias0 = np.array([LV.S_law(max(int(x), 1)) for x in n_acc0])
+        ex = np.where(q, drv - bias0[None, :], -np.inf)
+        q = q & (ex >= ex.max(1, keepdims=True) - excess_wta)
+        disconnect = True
+    claim = np.zeros(n, bool)
+    if index:
+        _, e_c = index_claims(lr, C, M)
+        if reg_count == "own":
+            own = getattr(lr, "own_list", {}) or {}
+            cnt = np.array([len(own.get(w, []) or []) or int(lr.n_acc[w]) for w in range(drv.shape[1])])
+        else:
+            cnt = np.asarray(lr.n_acc, dtype=int)
+        bias = np.array([LV.S_law(max(int(x), 1)) for x in cnt])
+        e_r = np.where(com[None, :], drv - bias[None, :], -np.inf).max(1) if com.any() else np.full(n, -np.inf)
+        claim = np.isfinite(e_c) & (e_c > e_r + margin)
+        if index_veto == "auth":
+            auth_m = np.zeros(drv.shape[1], bool)
+            auth_m[list(getattr(lr, "authority", set()) or [])] = True
+            claim &= ~((drv >= (theta_auth if authority else theta)) & auth_m[None, :]).any(1)
+    ans = np.zeros(n, dtype=int)
+    rows = np.flatnonzero(claim)
+    if rows.size:
+        B = lr.reps
+        fin, _ = lr._settle_store_only(LV.init_state(rng, rows.size * B, org.N), org, rng, org.phys.query_steps,
+                                       np.repeat(C[rows], B, 0), np.repeat(M[rows], B, 0))
+        ans[rows] = LV.mouth_scores(fin, codes).reshape(rows.size, B, -1).mean(1).argmax(1)
+    rows = np.flatnonzero(known & ~claim)
+    if rows.size:
+        if authority or disconnect:
+            groups = {}
+            for i in rows:
+                groups.setdefault(tuple(np.flatnonzero(q[i]).tolist()), []).append(i)
+            for keep, rr in groups.items():
+                rr = np.array(rr)
+                ans[rr] = _settle_rows(org, lr, rng, rr, C, M, codes, r_fam * Tr, lam, connected=keep)
+        else:
+            ans[rows] = _settle_rows(org, lr, rng, rows, C, M, codes, r_fam * Tr, lam)
+    rows = np.flatnonzero(~known & ~claim)
+    if rows.size:
+        ans[rows] = _settle_rows(org, lr, rng, rows, C, M, codes, g * org.T + r * Tr, lam, connected=())
+    return ans, {"store": float(claim.mean()), "register": float((known & ~claim).mean()), "novel": float((~known & ~claim).mean())}

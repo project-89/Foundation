@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Score the d158 read probes (probe_d158_capture_reads.py) across seeds: per read, the bandit R5 / R5_SLEEP quantities
 and the pressure retention, each recomputed with that read at every stage.
-argv: [set2 | set3] [SEED ...] (default 101 102 103 104); a set name scores that read set (probe_d158_<set>_*)."""
+argv: [setN] [cls_] [SEED ...] (default 101 102 103 104); a set name scores that read set (probe_d158_<set>_*); cls_
+scores the CLS arm's captures (probe_d158_<set>_cls_<suite>_<seed>)."""
 import json, os, sys  # noqa: E401
 import numpy as np
 DEV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "v09", "artifacts", "dev")
@@ -22,9 +23,10 @@ def fmt(v):
 
 def main():
     args = sys.argv[1:]
-    rset = args.pop(0) if args and args[0] in ("set2", "set3", "set4", "set5", "set6") else ""
+    rset = args.pop(0) if args and args[0].startswith("set") else ""
+    pfx = args.pop(0) if args and args[0] == "cls_" else ""
     seeds = [int(x) for x in args] or [101, 102, 103, 104]
-    ban, pre = load("bandit", seeds, rset), load("pressure", seeds, rset)
+    ban, pre = load(pfx + "bandit", seeds, rset), load(pfx + "pressure", seeds, rset)
     reads = list(dict.fromkeys([r for m in list(ban.values()) + list(pre.values()) for r in m]))
     if ban:
         print(f"## bandit (seeds {sorted(ban)}): R5 = new >= 0.70, others' mean |change| < 0.10, worst drop < 0.25;"

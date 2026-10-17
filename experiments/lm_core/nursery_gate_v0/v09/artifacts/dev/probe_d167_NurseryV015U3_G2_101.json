@@ -1,0 +1,285 @@
+{
+ "state": "NurseryV015U3_G2_101.pkl",
+ "suite": "G2",
+ "seed": 101,
+ "F_SITE": 0.6666666666666666,
+ "acc": {
+  "trained": {
+   "routed": 0.9875,
+   "drive": 0.9875,
+   "idx": 0.9875,
+   "idx_m0.05": 0.9875,
+   "auth0.5_0.75": 1.0,
+   "idx_auth0.5_0.75": 1.0,
+   "idx_auth0.55_0.75": 1.0,
+   "idx_auth0.5_0.65": 0.9875,
+   "idx_auth0.55_0.65": 0.9875,
+   "qual": 0.9875,
+   "idx_qual": 0.9875,
+   "idx_qual_m0.05": 0.9875,
+   "idx_qual_all": 0.9875,
+   "idx_qual_exc0.05": 0.9875,
+   "idx_qual_exc0.05_t0.5": 0.9875,
+   "idx_qual_exc0_t0.5": 0.9875,
+   "idx_qual_veto": 0.9875,
+   "idx_qual_own": 0.9875,
+   "idx_qual_m0.08": 0.9875,
+   "idx_qual_veto_own": 0.9875,
+   "idx_auth0.5_0.65_veto": 0.9875,
+   "idx_auth0.5_0.75_veto": 1.0,
+   "idx_qual_exc0.05_t0.5_veto": 0.9875
+  },
+  "held_out": {
+   "routed": 0.8958,
+   "drive": 0.8958,
+   "idx": 0.8958,
+   "idx_m0.05": 0.8958,
+   "auth0.5_0.75": 0.8958,
+   "idx_auth0.5_0.75": 0.8958,
+   "idx_auth0.55_0.75": 0.8958,
+   "idx_auth0.5_0.65": 0.8958,
+   "idx_auth0.55_0.65": 0.8958,
+   "qual": 0.9375,
+   "idx_qual": 0.9375,
+   "idx_qual_m0.05": 0.9375,
+   "idx_qual_all": 0.8958,
+   "idx_qual_exc0.05": 0.9375,
+   "idx_qual_exc0.05_t0.5": 0.9167,
+   "idx_qual_exc0_t0.5": 0.8958,
+   "idx_qual_veto": 0.9375,
+   "idx_qual_own": 0.9375,
+   "idx_qual_m0.08": 0.9375,
+   "idx_qual_veto_own": 0.9375,
+   "idx_auth0.5_0.65_veto": 0.8958,
+   "idx_auth0.5_0.75_veto": 0.8958,
+   "idx_qual_exc0.05_t0.5_veto": 0.9167
+  }
+ },
+ "branches": {
+  "trained": {
+   "drive": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_m0.05": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "auth0.5_0.75": {
+    "store": 0.0,
+    "register": 0.25,
+    "novel": 0.75
+   },
+   "idx_auth0.5_0.75": {
+    "store": 0.0,
+    "register": 0.25,
+    "novel": 0.75
+   },
+   "idx_auth0.55_0.75": {
+    "store": 0.0,
+    "register": 0.25,
+    "novel": 0.75
+   },
+   "idx_auth0.5_0.65": {
+    "store": 0.0,
+    "register": 0.812,
+    "novel": 0.188
+   },
+   "idx_auth0.55_0.65": {
+    "store": 0.0,
+    "register": 0.812,
+    "novel": 0.188
+   },
+   "qual": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_qual": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_qual_m0.05": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_qual_all": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_qual_exc0.05": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_qual_exc0.05_t0.5": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_exc0_t0.5": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "idx_qual_veto": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_qual_own": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_qual_m0.08": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_qual_veto_own": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "idx_auth0.5_0.65_veto": {
+    "store": 0.0,
+    "register": 0.812,
+    "novel": 0.188
+   },
+   "idx_auth0.5_0.75_veto": {
+    "store": 0.0,
+    "register": 0.25,
+    "novel": 0.75
+   },
+   "idx_qual_exc0.05_t0.5_veto": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   }
+  },
+  "held_out": {
+   "drive": {
+    "store": 0.0,
+    "register": 0.208,
+    "novel": 0.792
+   },
+   "idx": {
+    "store": 0.0,
+    "register": 0.208,
+    "novel": 0.792
+   },
+   "idx_m0.05": {
+    "store": 0.0,
+    "register": 0.208,
+    "novel": 0.792
+   },
+   "auth0.5_0.75": {
+    "store": 0.0,
+    "register": 0.0,
+    "novel": 1.0
+   },
+   "idx_auth0.5_0.75": {
+    "store": 0.0,
+    "register": 0.0,
+    "novel": 1.0
+   },
+   "idx_auth0.55_0.75": {
+    "store": 0.0,
+    "register": 0.0,
+    "novel": 1.0
+   },
+   "idx_auth0.5_0.65": {
+    "store": 0.0,
+    "register": 0.0,
+    "novel": 1.0
+   },
+   "idx_auth0.55_0.65": {
+    "store": 0.0,
+    "register": 0.0,
+    "novel": 1.0
+   },
+   "qual": {
+    "store": 0.0,
+    "register": 0.167,
+    "novel": 0.833
+   },
+   "idx_qual": {
+    "store": 0.0,
+    "register": 0.167,
+    "novel": 0.833
+   },
+   "idx_qual_m0.05": {
+    "store": 0.0,
+    "register": 0.167,
+    "novel": 0.833
+   },
+   "idx_qual_all": {
+    "store": 0.0,
+    "register": 0.208,
+    "novel": 0.792
+   },
+   "idx_qual_exc0.05": {
+    "store": 0.0,
+    "register": 0.167,
+    "novel": 0.833
+   },
+   "idx_qual_exc0.05_t0.5": {
+    "store": 0.0,
+    "register": 0.479,
+    "novel": 0.521
+   },
+   "idx_qual_exc0_t0.5": {
+    "store": 0.0,
+    "register": 0.479,
+    "novel": 0.521
+   },
+   "idx_qual_veto": {
+    "store": 0.0,
+    "register": 0.167,
+    "novel": 0.833
+   },
+   "idx_qual_own": {
+    "store": 0.0,
+    "register": 0.167,
+    "novel": 0.833
+   },
+   "idx_qual_m0.08": {
+    "store": 0.0,
+    "register": 0.167,
+    "novel": 0.833
+   },
+   "idx_qual_veto_own": {
+    "store": 0.0,
+    "register": 0.167,
+    "novel": 0.833
+   },
+   "idx_auth0.5_0.65_veto": {
+    "store": 0.0,
+    "register": 0.0,
+    "novel": 1.0
+   },
+   "idx_auth0.5_0.75_veto": {
+    "store": 0.0,
+    "register": 0.0,
+    "novel": 1.0
+   },
+   "idx_qual_exc0.05_t0.5_veto": {
+    "store": 0.0,
+    "register": 0.479,
+    "novel": 0.521
+   }
+  }
+ },
+ "secs": 76.6
+}

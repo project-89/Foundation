@@ -816,3 +816,71 @@ sensor's own threshold (1.55, used by physical addressing in learning); the two 
   alone 0.878 vs U3's 0.785) but loses revision on seeds 101 and 104 (101: new 0.29 before sleep, old 0.62 after) and
   near-copies (0.475, worst A drops 0.95). Cause not yet diagnosed. Candidates: released registers hand the revised
   cue to the stale slow store; the records bug (7.16).
+
+## 8. The L1 law follows Lean; the store's index; the CLS arm's revision loss (2026-10-17, night)
+
+### 8.1 f = 11/16 (Michael: "Always follow lean, so yes on 11/16")
+- `MaskOverlap.lean` derives the L1 law's observed-site overlap: a fresh W1 observation sees on average exactly 11/16
+  of a presentation's 11 observed sites. The code used 2/3 (`learners_v091.F_OBS`).
+- learner_v015.py now carries its own `F_SITE = 11/16`, `S_law`, `theta_join` and `THETA_STAR`. The registered and
+  frozen modules (learners_v091, learners_v010*) keep 2/3, as do `learner_v015_exact.py` / `learner_flat.py` (the
+  flattening references).
+- The switch was applied at 02:21 on 2026-10-17, once no job started under 2/3 could still import the module.
+- Every result up to commit 03b92a4e3, and the probes on those states, are at 2/3. To reproduce them, set
+  `F_SITE = 2/3` (and `THETA_STAR = learners_v091.THETA_STAR`). Probes take `NURSERY_F_SITE=2/3`.
+- Check: under that override S_law and theta_join equal the old functions for every n < 200, and U3's routed read on
+  a 2/3 end state is unchanged (capacity_104: 0.849 under 2/3, and 0.849 under 11/16).
+- d166: U3's full dev suite at 11/16, with bandit and pressure captured (`capture_eval:CaptureU3L`, which refuses any
+  other f) and end-state snapshots for the other suites (`run_snap.py`).
+
+### 8.2 What the drive read lacked: two controller reads, located (d163, d164; U3's end states, f 2/3)
+- **Attribution.** Each presentation's final writer in U3's routed read was found by instrumenting
+  `settle_gated`, `_settle_store_only` and the two-system settle; the chronologically last write is the answer.
+  - **Capacity:** the gap to the drive read is U3's consolidated-memory read (`respond__V014q3`, t_read).
+  - **Near-copies:** the gap sits below that read. U3 reads one register: the authority register (V010y), or the
+    best key match by argmax. The physical free competition lets a wrong register win, or one whose drive is below
+    threshold, often with the right register also driven above it.
+- **The store's index.** One index unit per consolidated memory, its coupling row the memory's key (the example
+  centroid U3 keeps), read as a current like a register key, with the L1-law bias S(n_ex)
+  (`gated_read.index_claims`). It mirrors `_consol_best`, including the near-copy exclusion keys.
+  - Rule: the index sends a presentation to the store alone when its size-aware excess beats every committed
+    register's (drive - S(n_acc)) by 0.02. This is L1Law's `excessRead`, with currents in place of records
+    (`StoreIndexRead.lean`).
+- **Qualifying-only competition.** Only committed registers driven above 0.55 take part in the familiar settle; the
+  others are disconnected. A register whose input current stays below threshold does not join the settle.
+- **End states** (d167, 4 seeds; G1 2):
+
+  | read | capacity | near-copy A | near-copy S | G2 held-out |
+  |---|---|---|---|---|
+  | U3 routed | 0.875 | 0.792 | 0.797 | 0.802 |
+  | drive read (d160's) | 0.850 | 0.677 | 0.844 | 0.917 |
+  | qualifying only | 0.867 | 0.760 | 0.875 | 0.917 |
+  | qualifying + index (`idx_qual`) | **0.909** | 0.781 | 0.870 | 0.917 |
+  | idx_qual, biased-current WTA at theta 0.5 | 0.909 | **0.797** | 0.875 | 0.911 |
+
+  The index adds no harm on G1/G2: there are no consolidated memories there.
+- **Revision and pressure** (set7 on U3's captured states):
+  - Qualifying only: R5 3/4 (U3's own seed 102 fails), pressure 0.661 against U3's 0.693.
+  - Every index variant: R5 2/4, with pressure 0.697-0.737. On seed 104 the index claims the revised cue
+    (new 0.28-0.51), because U3's records keep the superseded memory. U3 cleans up revisions by register id, and the
+    revision happened in a different register: the records bug of 7.16. Record-centroid keys also match fresh
+    observations about 0.035 above the physical keys of registers, which favours the index on the same stimulus.
+  - U3's own read escapes because its register side is also a record centroid of only the successes since the
+    rewrite: n 1-6, so a low bias.
+- Tie-breaks under test: an authority register vetoes the index; the register's bias counts its successes since the
+  last rewrite; margin 0.08.
+
+### 8.3 The CLS arm's revision loss (d162 capture, d165)
+- `capture_eval:CaptureCLS` reproduces d151 exactly (training fields identical; revision new 0.708 on seed 101).
+- d161's training is identical to d151's (check_twin_identity: capacity, similar14, bandit, pressure). Revision is
+  lost by the read alone: the routed read passes 4/4.
+- **Seed 101:** revision leaves TWO committed registers driven by the revised cue: the new one (register 8, the new
+  action, authority) and the old one (register 1, the old action). The free competition gives the old answer on 74 of
+  120 presentations; register 1 is the strongest drive on only 34. U3's routed read reads the authority register.
+- **Seed 104:** the authority register's drive lies in [0.5, 0.55) on 25% of the presentations. Those go to the novel
+  branch, where the stale store answers the old action. U3 reads authority registers from theta_new = 0.5.
+- In both seeds the dense store alone answers the old action for the revised cue (the online CLS store, a tau-600
+  moving average, has not caught up). Authority is the identity controller's mark on a register it just rewrote (a
+  revision or a split). The physical candidates: authority as an input gain (theta 0.5 for authority registers, a
+  higher one for the others; FamiliarityGate), or a winner-take-all on biased currents (drive - S(n), which favours
+  the younger memory: L1Law.excessRead_unbiased).

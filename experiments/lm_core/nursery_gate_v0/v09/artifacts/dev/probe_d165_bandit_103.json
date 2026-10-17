@@ -1,0 +1,187 @@
+{
+ "capture": "bandit_103",
+ "c_star": 4,
+ "old_action": 1,
+ "new_action": 0,
+ "states": {
+  "s3": {
+   "routed": 1.0,
+   "drive": 0.9666666666666667,
+   "familiar": 0.9583333333333334,
+   "regs_only": 1.0,
+   "novel_branch": 0.03333333333333333,
+   "store_alone": 0.008333333333333333,
+   "rule_alone": 0.2833333333333333,
+   "routed_writers": {
+    "V010y:reg:7": 120
+   },
+   "w_d": {
+    "7": 120
+   },
+   "w_d_mem_action": {
+    "0": 120
+   },
+   "drive_ans": {
+    "0": 116,
+    "1": 4
+   },
+   "regs_only_ans": {
+    "0": 120
+   },
+   "novel_branch_ans": {
+    "3": 2,
+    "1": 114,
+    "0": 4
+   },
+   "store_alone_ans": {
+    "1": 119,
+    "0": 1
+   },
+   "rule_alone_ans": {
+    "0": 34,
+    "3": 32,
+    "1": 33,
+    "2": 21
+   },
+   "fam_mean": 0.6832166666666667,
+   "authority": [
+    7
+   ],
+   "committed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    12,
+    13,
+    14
+   ],
+   "rule_now": 0
+  },
+  "s5": {
+   "routed": 1.0,
+   "drive": 0.9666666666666667,
+   "familiar": 0.9583333333333334,
+   "regs_only": 1.0,
+   "novel_branch": 0.25,
+   "store_alone": 0.21666666666666667,
+   "rule_alone": 0.2833333333333333,
+   "routed_writers": {
+    "V010y:reg:7": 120
+   },
+   "w_d": {
+    "7": 120
+   },
+   "w_d_mem_action": {
+    "0": 120
+   },
+   "drive_ans": {
+    "0": 116,
+    "1": 4
+   },
+   "regs_only_ans": {
+    "0": 120
+   },
+   "novel_branch_ans": {
+    "1": 85,
+    "0": 30,
+    "3": 5
+   },
+   "store_alone_ans": {
+    "1": 90,
+    "0": 26,
+    "3": 4
+   },
+   "rule_alone_ans": {
+    "0": 34,
+    "3": 32,
+    "1": 33,
+    "2": 21
+   },
+   "fam_mean": 0.6832166666666667,
+   "authority": [
+    7
+   ],
+   "committed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    12,
+    13,
+    14
+   ],
+   "rule_now": 0
+  },
+  "s6": {
+   "routed": 0.0,
+   "drive": 0.03333333333333333,
+   "familiar": 0.9583333333333334,
+   "regs_only": 0.0,
+   "novel_branch": 0.7083333333333334,
+   "store_alone": 0.75,
+   "rule_alone": 0.275,
+   "routed_writers": {
+    "V010y:reg:7": 120
+   },
+   "w_d": {
+    "7": 120
+   },
+   "w_d_mem_action": {
+    "0": 120
+   },
+   "drive_ans": {
+    "0": 116,
+    "1": 4
+   },
+   "regs_only_ans": {
+    "0": 120
+   },
+   "novel_branch_ans": {
+    "1": 85,
+    "0": 30,
+    "3": 5
+   },
+   "store_alone_ans": {
+    "1": 90,
+    "0": 26,
+    "3": 4
+   },
+   "rule_alone_ans": {
+    "0": 34,
+    "3": 32,
+    "1": 33,
+    "2": 21
+   },
+   "fam_mean": 0.6832166666666667,
+   "authority": [
+    7
+   ],
+   "committed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    12,
+    13,
+    14
+   ],
+   "rule_now": 1
+  }
+ }
+}

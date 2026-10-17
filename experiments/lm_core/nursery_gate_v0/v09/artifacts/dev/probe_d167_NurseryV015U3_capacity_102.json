@@ -1,0 +1,148 @@
+{
+ "state": "NurseryV015U3_capacity_102.pkl",
+ "suite": "capacity",
+ "seed": 102,
+ "F_SITE": 0.6666666666666666,
+ "acc": {
+  "trained": {
+   "routed": 0.8646,
+   "drive": 0.8698,
+   "idx": 0.9115,
+   "idx_m0.05": 0.9167,
+   "auth0.5_0.75": 0.7708,
+   "idx_auth0.5_0.75": 0.8385,
+   "idx_auth0.55_0.75": 0.8385,
+   "idx_auth0.5_0.65": 0.8698,
+   "idx_auth0.55_0.65": 0.8698,
+   "qual": 0.8281,
+   "idx_qual": 0.9062,
+   "idx_qual_m0.05": 0.901,
+   "idx_qual_all": 0.9115,
+   "idx_qual_exc0.05": 0.9062,
+   "idx_qual_exc0.05_t0.5": 0.901,
+   "idx_qual_exc0_t0.5": 0.901,
+   "idx_qual_veto": 0.901,
+   "idx_qual_own": 0.901,
+   "idx_qual_m0.08": 0.901,
+   "idx_qual_veto_own": 0.8906,
+   "idx_auth0.5_0.65_veto": 0.8594,
+   "idx_auth0.5_0.75_veto": 0.8281,
+   "idx_qual_exc0.05_t0.5_veto": 0.8906
+  }
+ },
+ "branches": {
+  "trained": {
+   "drive": {
+    "store": 0.0,
+    "register": 0.661,
+    "novel": 0.339
+   },
+   "idx": {
+    "store": 0.464,
+    "register": 0.531,
+    "novel": 0.005
+   },
+   "idx_m0.05": {
+    "store": 0.458,
+    "register": 0.536,
+    "novel": 0.005
+   },
+   "auth0.5_0.75": {
+    "store": 0.0,
+    "register": 0.177,
+    "novel": 0.823
+   },
+   "idx_auth0.5_0.75": {
+    "store": 0.464,
+    "register": 0.109,
+    "novel": 0.427
+   },
+   "idx_auth0.55_0.75": {
+    "store": 0.464,
+    "register": 0.104,
+    "novel": 0.432
+   },
+   "idx_auth0.5_0.65": {
+    "store": 0.464,
+    "register": 0.328,
+    "novel": 0.208
+   },
+   "idx_auth0.55_0.65": {
+    "store": 0.464,
+    "register": 0.328,
+    "novel": 0.208
+   },
+   "qual": {
+    "store": 0.0,
+    "register": 0.547,
+    "novel": 0.453
+   },
+   "idx_qual": {
+    "store": 0.464,
+    "register": 0.464,
+    "novel": 0.073
+   },
+   "idx_qual_m0.05": {
+    "store": 0.458,
+    "register": 0.469,
+    "novel": 0.073
+   },
+   "idx_qual_all": {
+    "store": 0.464,
+    "register": 0.531,
+    "novel": 0.005
+   },
+   "idx_qual_exc0.05": {
+    "store": 0.464,
+    "register": 0.464,
+    "novel": 0.073
+   },
+   "idx_qual_exc0.05_t0.5": {
+    "store": 0.464,
+    "register": 0.474,
+    "novel": 0.062
+   },
+   "idx_qual_exc0_t0.5": {
+    "store": 0.464,
+    "register": 0.474,
+    "novel": 0.062
+   },
+   "idx_qual_veto": {
+    "store": 0.411,
+    "register": 0.516,
+    "novel": 0.073
+   },
+   "idx_qual_own": {
+    "store": 0.479,
+    "register": 0.432,
+    "novel": 0.089
+   },
+   "idx_qual_m0.08": {
+    "store": 0.448,
+    "register": 0.479,
+    "novel": 0.073
+   },
+   "idx_qual_veto_own": {
+    "store": 0.406,
+    "register": 0.505,
+    "novel": 0.089
+   },
+   "idx_auth0.5_0.65_veto": {
+    "store": 0.396,
+    "register": 0.396,
+    "novel": 0.208
+   },
+   "idx_auth0.5_0.75_veto": {
+    "store": 0.396,
+    "register": 0.177,
+    "novel": 0.427
+   },
+   "idx_qual_exc0.05_t0.5_veto": {
+    "store": 0.396,
+    "register": 0.542,
+    "novel": 0.062
+   }
+  }
+ },
+ "secs": 120.7
+}

@@ -115,13 +115,30 @@ def settle_gated(*args, mu_extra=None, **kw):
         org.C = C0
 
 from learners_2s import L, STEPS, decode, init_state, pair_moments, project  # noqa: E402
-from learners_v010_dev import _F as F_SITE, P95_OTHER, _R1 as R1, S_law, _key_overlap as key_overlap, organ_off, theta_join  # noqa: E402
+from learners_v010_dev import P95_OTHER, _R1 as R1, _key_overlap as key_overlap, organ_off  # noqa: E402
 from learners_v011_dev import GatedMu, c_tau  # noqa: E402
 from learners_v012_dev import V012b  # noqa: E402
 import learners_v012_dev as _b_learners_v012_dev  # noqa: E402
 _m__l91 = _b_learners_v012_dev._L91
 N_PROTO_MAX = _m__l91.N_PROTO_MAX
-THETA_STAR = _m__l91.THETA_STAR
+# The L1 law's observed-site overlap f follows Lean (Foundation/Rung0_Substrate/MaskOverlap.lean, w1_overlap_fraction):
+# a fresh W1 observation sees on average exactly 11/16 of a presentation's 11 observed sites. Runs up to commit
+# 03b92a4e3 used the earlier estimate f = 2/3 (learners_v091.F_OBS); to reproduce them set F_SITE = 2 / 3 and
+# THETA_STAR = learners_v091.THETA_STAR (S_law and theta_join read F_SITE when called).
+F_SITE = 11.0 / 16.0
+THETA_STAR = 0.5 * (np.sqrt(np.pi / (4 * _m__l91.D_SITES)) + F_SITE * R1 ** 2)
+
+
+def S_law(n):
+    """L1 law: the expected match of a fresh observation to the normalized sum of n observations of its stimulus,
+    S(n) = f R^2 / sqrt(1/n + (1 - 1/n) f R^2)."""
+    n = max(int(n), 1)
+    return F_SITE * R1 ** 2 / np.sqrt(1.0 / n + (1.0 - 1.0 / n) * F_SITE * R1 ** 2)
+
+
+def theta_join(n):
+    """L1-law size-aware join threshold: the midpoint of the other-cue tail and S(n)."""
+    return 0.5 * (P95_OTHER + S_law(n))
 from learners_v013_dev import _coherent_units as coherent_units  # noqa: E402
 from learners_v014_dev import _IU as IU, _JU as JU, _project_T as project_T, two_class_p  # noqa: E402
 from learners_v091 import unit_obs  # noqa: E402
