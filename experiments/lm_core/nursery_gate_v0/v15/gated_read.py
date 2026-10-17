@@ -1,0 +1,98 @@
+"""Activity-gated organ, exact-gradient form (d158).
+
+substrate_arms.gated_langevin scales the organ's drive by gamma(A) = 1 / (1 + (A / a0)^2), A the strongest register's
+power sum_k |w_k|^2, and owes the gradient form. The organ's energy, in the convention of organism_w1 (drift
+f = -2 dH / d conj(w)), is
+    E_T(w) = -Re sum_i conj(w_L,i) sum_pair T[i, pair] w_P,j w_P,k = -Re <w_L, dL>,
+so the gated energy H = H_fast + gamma(A) E_T(w) has the drift
+    f = f_fast + gamma (dL, dP) - 2 E_T gamma'(A) dA / d conj(w),   gamma'(A) = -(2 A / a0^2) gamma^2,
+and the last term acts only on the winning register's units k: + (4 A gamma^2 / a0^2) E_T w_k. When the gated organ
+agrees with the output (E_T < 0) it shrinks the register; when it disagrees (E_T > 0) the register grows and mutes the
+organ: store and register arbitrate by which one the output agrees with, in one energy (a Lyapunov function of the
+noiseless flow, so the read stays an EP-legal settle). The max over registers makes A a sub-gradient choice; with the
+body's winner-take-all competition the winner is unambiguous almost everywhere.
+
+gated_langevin2 also splits the organ: T_gated (muted by register activity: the dense memory store) and T_free (always
+on: the rule organ, the generalizer, which d152 showed must not be muted). p sets the gate's steepness,
+gamma = 1 / (1 + (A / a0)^p) (default 2, the form above); the gradient term is then + 2 p A^(p-1) gamma^2 / a0^p E_T w_k."""
+import os
+import sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import learner_v015  # noqa: E402,F401  (sets the body paths)
+import organism_w1 as ow  # noqa: E402
+
+
+def gated_langevin2(w0, org, rng, steps, cue, cue_mask, T_gated, T_free, a0, regs, grad=False, p=2.0):
+    b, phys, C = org.body, org.phys, org.C
+    mu, g, s = ow.v05.mu_g_vectors(b)
+    modidx = b.module_index()
+    onehot = np.stack([(modidx == m).astype(float) for m in range(b.modules)], axis=1)
+    w = np.array(w0, dtype=np.complex128, copy=True)
+    B, N = w.shape
+    scale = np.sqrt(2.0 * phys.T * phys.dt)
+    drive = np.zeros((B, N), dtype=np.complex128)
+    drive[:, ow.P] = phys.clamp_strength * np.where(cue_mask, np.exp(1j * cue), 0.0)
+    R = np.stack([np.isin(np.arange(N), u).astype(float) for u in regs], axis=1)          # (N, n_regs)
+    rows = np.arange(B)
+    for _ in range(steps):
+        f = ow.fast_drift(w, C, mu, g, s, b.lam, onehot) + drive
+        if T_free is not None:
+            dL, dP = ow.triad_drift(w, T_free)
+            f[:, ow.L] += dL
+            f[:, ow.P] += dP
+        if T_gated is not None:
+            dL, dP = ow.triad_drift(w, T_gated)
+            pw = (np.abs(w) ** 2) @ R
+            win = pw.argmax(axis=1)
+            amax = pw[rows, win]
+            gam = 1.0 / (1.0 + (amax / a0) ** p)
+            f[:, ow.L] += gam[:, None] * dL
+            f[:, ow.P] += gam[:, None] * dP
+            if grad:
+                e_t = -np.real(np.sum(np.conj(w[:, ow.L]) * dL, axis=1))
+                coef = 2.0 * p * amax ** (p - 1.0) * gam ** 2 / a0 ** p * e_t
+                f += (coef[:, None] * R[:, win].T) * w
+        w = w + phys.dt * f + scale * (rng.standard_normal((B, N)) + 1j * rng.standard_normal((B, N)))
+        a = np.abs(w)
+        over = a > phys.amp_max
+        if over.any():
+            w = np.where(over, w * (phys.amp_max / np.maximum(a, 1e-300)), w)
+    return w
+
+
+def two_phase_read(org, lr, C, M, codes, rng, theta, g, r=2.0, lam=3.0, tail=200, stride=10):
+    """Exclusive arbitration done by the body (d158c): the canon's two-system read (a familiar cue answered by its
+    register with the dense store disengaged; a novel cue by the organs with the registers quenched) with familiarity
+    MEASURED physically instead of looked up.
+      phase 1  one free settle, dense store off, rule organ on (r T_rule), registers compete through lam; familiarity of
+               a presentation = the winning register's module power, averaged over the last `tail` steps and over the
+               presentation's replicas (pooling suppresses the thermal noise of a single replica's power, which sits near
+               the subcritical register's noise floor)
+      phase 2  for presentations whose familiarity is below theta: a broadcast 'registers off' (every register's
+               couplings disconnected) and 'store on': one settle with g T + r T_rule
+    theta is the novelty sensor's threshold (PhysAddrU3b uses 1.55, the module power at key match 0.5). The two lines
+    (store on/off, registers on/off) are broadcast gates, which the substrate vision allows; nothing is chosen or looked
+    up. Returns (answers, fraction of presentations sent to phase 2, per-presentation familiarity)."""
+    from dataclasses import replace
+    import learner_v015 as LV
+    Tr = getattr(lr, "T_rule", None)
+    Tr = np.zeros_like(org.T) if Tr is None else Tr
+    regs = lr._regs(org)
+    B, N, n, steps = lr.reps, org.N, C.shape[0], org.phys.query_steps
+    R = np.stack([np.isin(np.arange(N), u).astype(float) for u in regs], axis=1)
+    o1 = replace(org, T=r * Tr, body=replace(org.body, lam=lam))
+    fin, S = LV.settle_raw(LV.init_state(rng, n * B, N), o1, rng, steps, np.repeat(C, B, 0), np.repeat(M, B, 0),
+                           burn_in=steps - tail, samples=1, stride=stride)
+    pw = np.mean([(np.abs(x) ** 2) @ R for x in S], axis=0)                    # (n B, regs), time-averaged
+    fam = pw.max(axis=1).reshape(n, B).mean(axis=1)
+    ans = LV.mouth_scores(fin, codes).reshape(n, B, -1).mean(1).argmax(1)
+    nov = np.flatnonzero(fam < theta)
+    if nov.size:
+        h = np.arange(N)[org.body.hidden]
+        Cc = np.array(org.C, copy=True); Cc[h, :] = 0.0; Cc[:, h] = 0.0
+        o2 = replace(org, C=Cc, T=g * org.T + r * Tr, body=replace(org.body, lam=lam))
+        fin2, _ = LV.settle_raw(LV.init_state(rng, nov.size * B, N), o2, rng, steps, np.repeat(C[nov], B, 0),
+                                np.repeat(M[nov], B, 0))
+        ans[nov] = LV.mouth_scores(fin2, codes).reshape(nov.size, B, -1).mean(1).argmax(1)
+    return ans, float(nov.size / max(n, 1)), fam

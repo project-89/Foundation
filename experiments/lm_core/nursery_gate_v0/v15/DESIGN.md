@@ -692,3 +692,38 @@ saved) and probe reads offline on exactly those states (`probe_d158_capture_read
 organs only (registers disconnected), and the activity gate at several gains, to find which part of the body
 carries the stale answer and whether muting the store restores revision and retention. `MostPhysical2U3` (d157) is
 held until the read is fixed.
+
+### 7.16 Both losses are arbitration failures (d158: U3's own evaluation states, read offline)
+`CaptureU3` (U3 under another name) saved every distinct state the bandit and pressure suites evaluate; its suite
+results reproduce d122 / d123 field for field, and the probe's routed read reproduces U3's R5 numbers. Each read below
+is used at every stage of the suite (seeds 101-104):
+
+| read | R5 | new rule (per seed) | A / B after B | pressure maint A kept | maint B |
+|---|---|---|---|---|---|
+| U3 routed | 3/4 | 1.00 / 0.00 / 1.00 / 0.98 | 0.979 / 0.982 | 0.693 | 0.940 |
+| free, store 0.25 (d156's read) | 0/4 | 0.02 / 0.00 / 0.13 / 0.00 | 0.970 / 0.989 | 0.518 | 0.963 |
+| free, store 1.0 | 0/4 | 0.03 / 0.00 / 0.01 / 0.00 | 0.956 / 0.962 | 0.659 | 0.921 |
+| registers alone (no organs) | 3/4 | 0.96 / 0.00 / 1.00 / 0.98 | 0.877 / 0.970 | 0.113 | 0.892 |
+| store alone (registers disconnected), 0.25 | 0/4 | 0.05 / 0.00 / 0.03 / 0.00 | 0.908 / 0.894 | **0.726** | 0.830 |
+| store muted by register power (a0 1.5, store 0.25) | 2/4 | 0.89 / 0.00 / 0.99 / 0.61 | 0.954 / 0.992 | | |
+
+(Seed 102 fails for every read: U3 never learns the new rule there.) Registers alone revise; the store alone keeps A
+under pressure better than U3's routed read. The free read sums the two, so a stale store pollutes the cue a register
+owns (revision), and registers now holding B pollute the cues only the store holds (pressure). After two sleeps U3's
+store still answers the old rule (0.79 on the store alone): the sleep refit trains on the archive, which still holds
+old-rule exemplars of the revised cue (12 old vs 1 new on seed 101, 6 vs 1 on 103, 8 vs 3 on 104, plus 8 old
+consolidated exemplars on 104). U3's revision clean-up deletes archive entries by register id, and these were filed
+under another register. The routed read hides this records bug. The canon's exclusive
+arbitration (two_system/DESIGN.md section 5: a familiar cue answered by its register with the organ disengaged, a novel
+cue by the organ with the registers quenched; its no-arbitration arm lost retention) is the missing piece.
+
+Muting only the store by register power (`gated_read.gated_langevin2`, gamma = 1 / (1 + (A / a0)^p); the exact
+gradient of the gated energy derived and implemented) half-works: it restores revision where the revised register
+engages strongly, but a noisy presentation engages its register only to ~1.3-1.6 (the subcritical module's thermal
+floor is ~1.0 at T 0.05), the store gets through, and seed 104 fails (0.61). It costs capacity on end states (d159:
+0.766-0.818 vs 0.844-0.870 ungated; the store also corrects register cross-talk in the free read) and cannot fix
+pressure (it never mutes registers). The exact-gradient form is worse: it reinforces whichever side dominates first.
+Next (d158c / d159b): exclusive arbitration done by the body (`gated_read.two_phase_read`): settle with the store
+off; a presentation whose pooled winning-register power (time and replica average) stays below the novelty threshold
+theta is answered by a second settle with every register disconnected and the store on. theta is the novelty
+sensor's own threshold (1.55, used by physical addressing in learning); the two lines are broadcast gates.

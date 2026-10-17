@@ -13,11 +13,14 @@ stream U3's read receives. Reads:
   regsout_g{g}_r{r}   the same with every register disconnected (hidden rows and columns of C zeroed): the organs alone
   gate{a0}_g{g}_r{r}  the organ's drive scaled per replica by 1 / (1 + (A_max / a0)^2), A_max the strongest register's
                       power (an engaged register mutes the organs)
+  gradgate{a0}_...    the exact-gradient form (gated_read.gated_langevin2): only the dense store is gated, the rule
+                      organ stays on, and the winning register feels + (4 A gamma^2 / a0^2) E_T w_k
 Metrics per read, recomputed with that read at every stage: bandit R5 / R5_SLEEP quantities (restored_new is not
 recomputed: the delay-and-restore state equals the revision state up to the organism's own random stream); pressure
 A kept (maint, nomaint) and B.
 Output: v09/artifacts/dev/probe_d158_<suite>_<seed>.json
-argv: CAPTURE_SUBDIR (e.g. bandit_101)   (run from v09 with PYTHONPATH=../v15)"""
+argv: CAPTURE_SUBDIR (e.g. bandit_101) [READ_SET: '' (default) | set2 | set3]   (run from v09 with PYTHONPATH=../v15);
+the read set's name is added to the output name (probe_d158_set2_<capture>.json)."""
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -32,6 +35,7 @@ import run_v014_dev as R  # noqa: E402  (loads the harness chain, so pickled lea
 import learner_v015 as LV  # noqa: E402
 import organism_w1 as ow  # noqa: E402
 import substrate_arms as SA  # noqa: E402
+import gated_read as GR2  # noqa: E402
 import capture_eval  # noqa: E402,F401
 GW = R.G13.G11.G
 CAP = os.path.join(V09, "artifacts", "v015_states", "eval_capture")
@@ -40,7 +44,25 @@ READS = ([("routed", None)]
          + [(f"free_g{g:g}_r{r:g}", dict(g=g, r=r)) for g, r in ((0.25, 2.0), (0.0, 0.0), (0.25, 0.0), (0.0, 2.0), (1.0, 2.0))]
          + [(f"regsout_g{g:g}_r{r:g}", dict(g=g, r=r, out=True)) for g, r in ((0.25, 2.0), (1.0, 2.0))]
          + [(f"gate{a0:g}_g{g:g}_r2", dict(g=g, r=2.0, a0=a0)) for a0, g in ((1.5, 0.25), (1.5, 1.0), (2.5, 0.25), (2.5, 0.5),
-                                                                              (2.5, 1.0), (4.0, 0.25), (4.0, 1.0))])
+                                                                              (2.5, 1.0), (4.0, 0.25), (4.0, 1.0))]
+         + [(f"gradgate{a0:g}_g{g:g}_r2", dict(g=g, r=2.0, a0=a0, grad=True)) for a0, g in ((2.5, 0.5), (2.5, 1.0))])
+# set2 (d158b): toward U3's exclusive arbitration - its routed read switches the store fully off once a register is
+# familiar (a step in register power at the novelty boundary, ~1.55), and reads unowned cues from the store at full
+# gain. So: steeper gates (p 4, 8) at a0 ~ the novelty power, the store at gain 0.5-1 for unowned cues; plus the soft
+# gate at low a0 and the exact-gradient form at the setting that restored revision on two seeds. Gated variants mute
+# the store only (gated_langevin2); in lookup worlds the rule organ is empty, so this equals muting both.
+READS2 = ([("routed", None)]
+          + [(f"gateT{a0:g}{'p%g' % p if p != 2 else ''}_g{g:g}_r2", dict(g=g, r=2.0, a0=a0, split=True, p=p))
+             for a0, p, g in ((0.75, 2.0, 1.0), (1.0, 2.0, 1.0), (1.5, 2.0, 0.5), (1.5, 4.0, 0.5), (1.5, 4.0, 1.0),
+                              (2.0, 4.0, 1.0), (1.5, 8.0, 0.5), (1.5, 8.0, 1.0), (2.0, 8.0, 1.0), (1.0, 8.0, 1.0))]
+          + [("gradgate1.5_g0.25_r2", dict(g=0.25, r=2.0, a0=1.5, grad=True))])
+# set3 (d158c): exclusive arbitration by the body (gated_read.two_phase_read): settle with the store off; presentations
+# whose pooled winning-register power stays below theta are answered by a second settle with the registers off and the
+# store on (g T + 2 T_rule)
+READS3 = ([("routed", None)]
+          + [(f"twophase{th:g}_g{g:g}", dict(theta=th, g=g, two=True)) for th, g in ((1.55, 0.25), (1.55, 0.5), (1.55, 1.0),
+                                                                                    (1.2, 0.25), (1.2, 1.0), (2.0, 0.25),
+                                                                                    (2.0, 1.0))])
 
 
 def plan(suite, index):
@@ -69,7 +91,10 @@ def present(world, which, key):
     return np.concatenate(C), np.concatenate(M), np.array(truth), ids
 
 
-def free_answers(org, lr, C, M, codes, dyn, g, r, a0=None, out=False):
+def free_answers(org, lr, C, M, codes, dyn, g, r=2.0, a0=None, out=False, grad=False, split=False, p=2.0, theta=None,
+                 two=False):
+    if two:
+        return GR2.two_phase_read(org, lr, C, M, codes, dyn, theta, g, r=r)[0]
     Tr = getattr(lr, "T_rule", None)
     Te = g * org.T + (0.0 if Tr is None else r * Tr)
     o = replace(org, body=replace(org.body, lam=3.0))
@@ -80,7 +105,10 @@ def free_answers(org, lr, C, M, codes, dyn, g, r, a0=None, out=False):
     B, N, n = lr.reps, org.N, C.shape[0]
     w0 = LV.init_state(dyn, n * B, N)
     Cr, Mr = np.repeat(C, B, 0), np.repeat(M, B, 0)
-    if a0 is None:
+    if grad or split:
+        fin = GR2.gated_langevin2(w0, o, dyn, org.phys.query_steps, Cr, Mr, g * org.T, None if Tr is None else r * Tr,
+                                  a0, lr._regs(org), grad=grad, p=p)
+    elif a0 is None:
         fin, _ = LV.settle_raw(w0, replace(o, T=Te), dyn, org.phys.query_steps, Cr, Mr)
     else:
         fin = SA.gated_langevin(w0, o, dyn, org.phys.query_steps, Cr, Mr, Te, a0, lr._regs(org))
@@ -137,6 +165,8 @@ def metrics(suite, index, res):
 
 def main():
     sub = sys.argv[1]
+    rset = sys.argv[2] if len(sys.argv) > 2 else ""
+    reads = {"": READS, "set2": READS2, "set3": READS3}[rset]
     d = os.path.join(CAP, sub)
     index = json.load(open(os.path.join(d, "index.json")))
     for e in index:
@@ -145,7 +175,7 @@ def main():
     todo = plan(suite, index)
     out = {"capture": sub, "suite": suite, "seed": int(seed), "plan": todo, "reads": {}, "metrics": {}, "secs": {}}
     cache = {}
-    for name, spec in READS:
+    for name, spec in reads:
         t0 = time.time()
         res = {}
         for k, which, keys in todo:
@@ -160,7 +190,7 @@ def main():
         out["metrics"][name] = metrics(suite, index, res)
         out["secs"][name] = round(time.time() - t0, 1)
         print(json.dumps({"read": name, "secs": out["secs"][name], **out["metrics"][name]}, default=float), flush=True)
-        tmp = os.path.join(V09, "artifacts", "dev", f"probe_d158_{sub}.json.tmp")
+        tmp = os.path.join(V09, "artifacts", "dev", f"probe_d158{'_' + rset if rset else ''}_{sub}.json.tmp")
         json.dump(out, open(tmp, "w"), indent=1, default=float)
         os.replace(tmp, tmp[:-4])
 
