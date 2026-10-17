@@ -1,0 +1,43 @@
+{
+ "class": "substrate_arms:OnlineSlowStore2TReplayPhysReadU3",
+ "suite": "pressure",
+ "seed": 104,
+ "per_cue": 96,
+ "secs": 1394.4,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.24027777777777776,
+  "B_pre": 0.25625,
+  "A_after_A": 0.9958333333333333,
+  "maint_A": 0.7236111111111111,
+  "maint_B": 0.9541666666666666,
+  "maint_A_kept": 0.6397058823529412,
+  "maint_A_per_cue": {
+   "0": 0.3666666666666667,
+   "1": 0.9583333333333334,
+   "2": 0.625,
+   "3": 0.8083333333333333,
+   "4": 0.9166666666666667,
+   "5": 0.6666666666666667
+  },
+  "maint_released": 9,
+  "maint_consolidated": 9,
+  "maint_pid": 41947,
+  "nomaint_A": 0.29861111111111116,
+  "nomaint_B": 0.9604166666666668,
+  "nomaint_A_kept": 0.07720588235294128,
+  "nomaint_A_per_cue": {
+   "0": 0.2,
+   "1": 0.45833333333333337,
+   "2": 0.11666666666666665,
+   "3": 0.3916666666666667,
+   "4": 0.45,
+   "5": 0.175
+  },
+  "nomaint_released": 14,
+  "nomaint_consolidated": 14,
+  "nomaint_pid": 49589,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}

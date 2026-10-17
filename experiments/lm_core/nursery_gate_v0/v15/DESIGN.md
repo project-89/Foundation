@@ -616,3 +616,18 @@ canon's pacemaker problem).
 
 Scheduling: `queue_dyn.py` (worker loops over an editable job list, machine-wide slot tokens, claim files) replaces
 the pool queues; `artifacts/v014_dev/jobs_dyn.txt` is the live priority list.
+
+### 7.10 The CLS arm: better store, but the free read lets a stale store outvote fresh registers (d150)
+`OnlineSlowStore2TReplayPhysReadU3`, seeds 101-104, vs U3: capacity 0.920 (worst 0.910) vs 0.874 (0.851); slow
+store alone 0.883 vs 0.785; R3 stress maintenance-on A kept 0.579 vs 0.694 (off 0.012 vs -0.005; B 0.965 vs
+0.940); similar14 A kept 0.640 vs 0.729 (S after S 0.897 vs 0.831); R5 1/4 vs 3/4, R5_SLEEP 2/4 vs 3/4. The R5
+failures are reads: on seed 101 the learner succeeded with the new action from episode 3 while the evaluation
+answered the old rule (new 0.008); the moving-average store still holds the old mapping and the free read lets it
+outvote the register that learned the new one (U3 switches the organ off for register-owned cues). Next:
+d151 (paired twin: same CLS training, U3's routed read) and an activity-gated organ (`gated_langevin`: the organ's
+drive scaled by 1 / (1 + (A_max / a0)^2), A_max the strongest register's power; the exact gradient form is owed).
+
+### 7.11 Both organs in one settle replace the CLS gate on G2 (d146, 2 states so far)
+Free read (registers compete, lam 3) with organ g * T + r * T_rule: G2 trained / held-out, seeds 101 and 102:
+U3 routed 0.983 / 0.889 and 0.967 / 0.778; g 0.25, r 2: 0.983 / 0.903 and 1.000 / 0.847; g 0, r 2: 0.967 / 0.958 and
+1.000 / 0.917; g 0.5, r 0: held-out 0.000 (the dense store memorizes). Lookup-world states pending.

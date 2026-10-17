@@ -188,6 +188,38 @@ class DriveIdentityU3(NurseryV015U3):
         return float(1.0 - _norm_cdf(z))
 
 
+def gated_langevin(w0, org, rng, steps, cue, cue_mask, T_eff, a0, regs):
+    """organism_w1.langevin (no nudge, no sampling) with the triad organ's drive scaled per replica by
+    gamma = 1 / (1 + (A_max / a0)^2), A_max = the strongest register's power sum_k |w_k|^2 at that step: an engaged
+    register mutes the slow organ, an unengaged body leaves it on (d152). Scaling only the organ's drive is not the
+    exact gradient of a gated energy (that adds a force on the register units); the gradient form is owed if this
+    survives."""
+    b, phys, C = org.body, org.phys, org.C
+    mu, g, s = _ow.v05.mu_g_vectors(b)
+    modidx = b.module_index()
+    onehot = np.stack([(modidx == m).astype(float) for m in range(b.modules)], axis=1)
+    w = np.array(w0, dtype=np.complex128, copy=True)
+    B, N = w.shape
+    scale = np.sqrt(2.0 * phys.T * phys.dt)
+    drive = np.zeros((B, N), dtype=np.complex128)
+    drive[:, _ow.P] = phys.clamp_strength * np.where(cue_mask, np.exp(1j * cue), 0.0)
+    R = np.stack([np.isin(np.arange(N), u).astype(float) for u in regs], axis=1)          # (N, n_regs)
+    for _ in range(steps):
+        f = _ow.fast_drift(w, C, mu, g, s, b.lam, onehot) + drive
+        if T_eff is not None:
+            dL, dP = _ow.triad_drift(w, T_eff)
+            amax = ((np.abs(w) ** 2) @ R).max(axis=1)
+            gam = (1.0 / (1.0 + (amax / a0) ** 2))[:, None]
+            f[:, _ow.L] += gam * dL
+            f[:, _ow.P] += gam * dP
+        w = w + phys.dt * f + scale * (rng.standard_normal((B, N)) + 1j * rng.standard_normal((B, N)))
+        a = np.abs(w)
+        over = a > phys.amp_max
+        if over.any():
+            w = np.where(over, w * (phys.amp_max / np.maximum(a, 1e-300)), w)
+    return w
+
+
 def _norm_cdf(z):
     import math
     return 0.5 * (1.0 + math.erf(float(z) / math.sqrt(2.0)))
