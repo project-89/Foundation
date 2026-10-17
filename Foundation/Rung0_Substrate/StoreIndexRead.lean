@@ -22,6 +22,9 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
   → the qualifying registers compete, store off; else the novel branch) returns the reference read's answer under the
   index margin, the familiarity margin (FamiliarityGate) and the register competition's winner margin
   (MarginStablePhysicalSelection).
+* The re-entrant beat (the physical chaining hop, d172): `reentrantRead_eq_indexRead_of_noHop` (without a hop the read
+  is the three-branch read, so the beat changes only chained answers), `reentrantRead_of_hop` (a chained cue gets the
+  read of its outcome pattern) and `reentrantRead_eq_reference` (margin stability of the whole read).
 
 SCOPE: as in FamiliarityGate, each branch's answer given its decision is the same function in both reads; the register
 competition is modelled as a top-one selector on a score uniformly within `scoreError` of the ideal one. The index keys
@@ -119,6 +122,96 @@ theorem indexRead_eq_reference {Candidate Answer : Type*}
     exact exclusiveRead_eq_routed select hselect answerOf novel herr hmarginFam idealScore physicalScore winner
       scoreError hmargin hscore
 
+/-! ## The re-entrant beat: the physical form of the chaining hop (d172)
+
+U3 answers a chained cue x (phase A' wrote x → o's pattern on the output layer by observation; phase B' rewarded
+o → a) with the controller's hop: x is unfamiliar, so the controller engages the best-matching carved register, reads the
+output layer's phase pattern p and, if p is familiar, answers the read of p. The physical read
+(`gated_read.reentrant_hop`) replaces both choices by currents: a presentation the three-branch read sends to the novel
+branch gets a first beat when some carved register's current reaches θ (`famC`), with the store off and those registers
+attached; its output pattern is re-entered on the sensory layer and read again by the three-branch read when it drives a
+committed register to θ (`famP`). -/
+
+/-- **THE READ WITH THE RE-ENTRANT BEAT.** The three-branch read of the presentation, except that a novel presentation
+(no index claim, `fam < θ`) whose first beat runs (`θ ≤ famC`) and whose output pattern is familiar (`θ ≤ famP`) is
+answered by the three-branch read of that pattern (index excess `dExcP`, competition score `scoreP`, store answer
+`storeAloneP`). -/
+noncomputable def reentrantRead {Candidate Answer : Type*} (θ m fam dExc famC famP dExcP : ℝ)
+    (select : (Candidate → ℝ) → Candidate) (score scoreP : Candidate → ℝ) (answerOf : Candidate → Answer)
+    (storeAlone storeAloneP novel : Answer) : Answer :=
+  if m < dExc ∨ θ ≤ fam then indexRead θ m fam dExc select score answerOf storeAlone novel
+  else if θ ≤ famC ∧ θ ≤ famP then indexRead θ m famP dExcP select scoreP answerOf storeAloneP novel
+  else novel
+
+/-- **THE BEAT CHANGES ONLY CHAINED ANSWERS.** Without a hop (no carved register reaches θ, or the output pattern is
+unfamiliar) the re-entrant read is the three-branch read: every presentation the store or a register answers, and every
+novel presentation without a familiar output pattern, keeps its answer (set13, d172: revision, pressure, capacity and
+near-copy reads unchanged). -/
+theorem reentrantRead_eq_indexRead_of_noHop {Candidate Answer : Type*} {θ m fam dExc famC famP dExcP : ℝ}
+    (select : (Candidate → ℝ) → Candidate) (score scoreP : Candidate → ℝ) (answerOf : Candidate → Answer)
+    (storeAlone storeAloneP novel : Answer) (hno : ¬(θ ≤ famC ∧ θ ≤ famP)) :
+    reentrantRead θ m fam dExc famC famP dExcP select score scoreP answerOf storeAlone storeAloneP novel =
+      indexRead θ m fam dExc select score answerOf storeAlone novel := by
+  unfold reentrantRead
+  by_cases h : m < dExc ∨ θ ≤ fam
+  · rw [if_pos h]
+  · rw [if_neg h, if_neg hno]
+    have h1 : ¬ m < dExc := fun hh => h (Or.inl hh)
+    have h2 : ¬ θ ≤ fam := fun hh => h (Or.inr hh)
+    unfold indexRead exclusiveRead
+    rw [if_neg h1, if_neg h2]
+
+/-- **A CHAINED CUE IS ANSWERED BY THE READ OF ITS OUTCOME PATTERN.** A novel presentation whose first beat runs and
+whose output pattern is familiar gets the three-branch read of that pattern. -/
+theorem reentrantRead_of_hop {Candidate Answer : Type*} {θ m fam dExc famC famP dExcP : ℝ}
+    (select : (Candidate → ℝ) → Candidate) (score scoreP : Candidate → ℝ) (answerOf : Candidate → Answer)
+    (storeAlone storeAloneP novel : Answer) (hidx : ¬ m < dExc) (hfam : fam < θ) (hC : θ ≤ famC) (hP : θ ≤ famP) :
+    reentrantRead θ m fam dExc famC famP dExcP select score scoreP answerOf storeAlone storeAloneP novel =
+      indexRead θ m famP dExcP select scoreP answerOf storeAloneP novel := by
+  unfold reentrantRead
+  have h : ¬(m < dExc ∨ θ ≤ fam) := fun hh => hh.elim hidx (fun h2 => absurd hfam (not_lt.mpr h2))
+  rw [if_neg h, if_pos ⟨hC, hP⟩]
+
+/-- **THE RE-ENTRANT READ RETURNS THE REFERENCE READ'S ANSWER** under the margins of every decision it takes (the
+presentation's index and familiarity decisions, the first beat's carved-register decision, the output pattern's
+familiarity and index decisions) and the winner margins of both register competitions. -/
+theorem reentrantRead_eq_reference {Candidate Answer : Type*}
+    (select : (Candidate → ℝ) → Candidate) (hselect : ∀ s, IsTopOne s (select s))
+    (answerOf : Candidate → Answer) (storeAlone storeAloneP novel : Answer)
+    {θ m famRef famPhys δ dRef dPhys δ' cRef cPhys δC pRef pPhys δP dPRef dPPhys δP' : ℝ}
+    (herr : |famPhys - famRef| ≤ δ) (hmarginFam : δ < |famRef - θ|)
+    (herrIdx : |dPhys - dRef| ≤ δ') (hmarginIdx : δ' < |dRef - m|)
+    (herrC : |cPhys - cRef| ≤ δC) (hmarginC : δC < |cRef - θ|)
+    (herrP : |pPhys - pRef| ≤ δP) (hmarginP : δP < |pRef - θ|)
+    (herrIdxP : |dPPhys - dPRef| ≤ δP') (hmarginIdxP : δP' < |dPRef - m|)
+    (idealScore physicalScore idealScoreP physicalScoreP : Candidate → ℝ) (winner winnerP : Candidate)
+    (scoreError scoreErrorP : ℝ)
+    (hmargin : HasWinnerMargin idealScore winner scoreError)
+    (hscore : UniformScorePerturbation idealScore physicalScore scoreError)
+    (hmarginSP : HasWinnerMargin idealScoreP winnerP scoreErrorP)
+    (hscoreP : UniformScorePerturbation idealScoreP physicalScoreP scoreErrorP) :
+    reentrantRead θ m famPhys dPhys cPhys pPhys dPPhys select physicalScore physicalScoreP answerOf storeAlone
+        storeAloneP novel =
+      reentrantRead θ m famRef dRef cRef pRef dPRef select idealScore idealScoreP answerOf storeAlone storeAloneP
+        novel := by
+  unfold reentrantRead
+  have hidx := indexClaim_stable herrIdx hmarginIdx
+  have hfam := familiarDecision_eq_of_margin herr hmarginFam
+  have hC := familiarDecision_eq_of_margin herrC hmarginC
+  have hP := familiarDecision_eq_of_margin herrP hmarginP
+  have h0 : (m < dPhys ∨ θ ≤ famPhys) ↔ (m < dRef ∨ θ ≤ famRef) := by rw [hidx, hfam]
+  have h1 : (θ ≤ cPhys ∧ θ ≤ pPhys) ↔ (θ ≤ cRef ∧ θ ≤ pRef) := by rw [hC, hP]
+  by_cases hd : m < dRef ∨ θ ≤ famRef
+  · rw [if_pos (h0.mpr hd), if_pos hd]
+    exact indexRead_eq_reference select hselect answerOf storeAlone novel herr hmarginFam herrIdx hmarginIdx
+      idealScore physicalScore winner scoreError hmargin hscore
+  · rw [if_neg (fun hh => hd (h0.mp hh)), if_neg hd]
+    by_cases hh : θ ≤ cRef ∧ θ ≤ pRef
+    · rw [if_pos (h1.mpr hh), if_pos hh]
+      exact indexRead_eq_reference select hselect answerOf storeAloneP novel herrP hmarginP herrIdxP hmarginIdxP
+        idealScoreP physicalScoreP winnerP scoreErrorP hmarginSP hscoreP
+    · rw [if_neg (fun h2 => hh (h1.mp h2)), if_neg hh]
+
 /-! ## Bounded theorem-graph surface -/
 
 def node_indexClaim_iff_excessRead : NodeMeta :=
@@ -141,5 +234,21 @@ def node_indexRead_eq_reference : NodeMeta :=
     imports := ["receipt: d163/d164 - on U3's end states the physical index read (gated_read.drive_index_read) scores capacity 0.893 vs U3's routed read 0.875"],
     title := "The body's three-branch exclusive read (index claim: the store alone; familiar: the qualifying registers compete, store off; novel: the novel branch) returns the reference read's answer under the index, familiarity and selection margins",
     paper := "StoreIndexRead.lean; FamiliarityGate.lean; v15/DESIGN.md section 7.20" }
+
+def node_reentrantRead_eq_indexRead_of_noHop : NodeMeta :=
+  { decl := ``reentrantRead_eq_indexRead_of_noHop, rung := 0, kind := .proven, root := .mathematics,
+    title := "Without a hop (no carved register reaches threshold, or the first beat's output pattern is unfamiliar) the read with the re-entrant beat is the three-branch read: the beat changes only chained answers",
+    paper := "StoreIndexRead.lean; v15/DESIGN.md section 8.6" }
+
+def node_reentrantRead_of_hop : NodeMeta :=
+  { decl := ``reentrantRead_of_hop, rung := 0, kind := .proven, root := .mathematics,
+    title := "A novel presentation whose first beat runs and whose output pattern is familiar is answered by the three-branch read of that pattern re-entered on the sensory layer",
+    paper := "StoreIndexRead.lean; v15/DESIGN.md section 8.6" }
+
+def node_reentrantRead_eq_reference : NodeMeta :=
+  { decl := ``reentrantRead_eq_reference, rung := 0, kind := .proven, root := .controller,
+    imports := ["receipt: d172 - on the chain suite's CHAIN states the re-entrant read scores chained x -> a 0.958/0.969/0.969/0.958 vs U3's controller hop 0.958/1.000/0.979/0.969 and 0.28/0.19/0.25/0.24 without the beat"],
+    title := "The read with the re-entrant beat (the physical form of the controller's chaining hop) returns the reference read's answer under the margins of its index, familiarity, first-beat and output-pattern decisions and both competitions' winner margins",
+    paper := "StoreIndexRead.lean; FamiliarityGate.lean; v15/DESIGN.md section 8.6" }
 
 end Foundation.Rung0.StoreIndexRead

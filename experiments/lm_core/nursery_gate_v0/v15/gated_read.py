@@ -263,7 +263,7 @@ def _settle_rows(org, lr, rng, rows, C, M, codes, T, lam, connected=None):
 
 def drive_index_read(org, lr, C, M, codes, rng, theta=0.55, g=0.25, r=2.0, r_fam=2.0, lam=3.0, margin=0.02,
                      index=True, authority=False, theta_auth=0.5, theta_other=0.75, committed_only=False, disconnect=False,
-                     excess_wta=None, index_veto=None, reg_count="acc", veto_kappa=0.75, index_keys="centroid"):
+                     excess_wta=None, index_veto=None, reg_count="acc", veto_kappa=0.75, index_keys="centroid", hop=None):
     """The drive-gated exclusive read (drive_gated_read) with the slow store's index (index_claims) and, optionally,
     register authority as a per-register input gain. Three branches, each one physical settle:
       store    a presentation the index claims, by a size-aware excess larger than every committed register's
@@ -290,8 +290,14 @@ def drive_index_read(org, lr, C, M, codes, rng, theta=0.55, g=0.25, r=2.0, r_fam
                (n_acc, every accumulated observation) or "own" (its successes since its last rewrite, U3's own_list,
                capped at 32: a just-rewritten register reads as a young memory, so it wins ties)
       novel    registers disconnected, g T + r T_rule
-    Returns (answers, {"store": fraction, "register": fraction, "novel": fraction})."""
+    hop:       the RE-ENTRANT BEAT for novel presentations (reentrant_hop; None: off): "best" (the carved register with
+               the strongest input current attached in the first beat), "q" (every carved register at theta), "all"
+    Returns (answers, {"store": fraction, "register": fraction, "novel": fraction[, "hop": fraction]})."""
     import learner_v015 as LV
+    kw = dict(theta=theta, g=g, r=r, r_fam=r_fam, lam=lam, margin=margin, index=index, authority=authority,
+              theta_auth=theta_auth, theta_other=theta_other, committed_only=committed_only, disconnect=disconnect,
+              excess_wta=excess_wta, index_veto=index_veto, reg_count=reg_count, veto_kappa=veto_kappa,
+              index_keys=index_keys)
     Tr = getattr(lr, "T_rule", None)
     Tr = np.zeros_like(org.T) if Tr is None else Tr
     n = C.shape[0]
@@ -356,4 +362,74 @@ def drive_index_read(org, lr, C, M, codes, rng, theta=0.55, g=0.25, r=2.0, r_fam
     rows = np.flatnonzero(~known & ~claim)
     if rows.size:
         ans[rows] = _settle_rows(org, lr, rng, rows, C, M, codes, g * org.T + r * Tr, lam, connected=())
-    return ans, {"store": float(claim.mean()), "register": float((known & ~claim).mean()), "novel": float((~known & ~claim).mean())}
+    br = {"store": float(claim.mean()), "register": float((known & ~claim).mean()), "novel": float((~known & ~claim).mean())}
+    if hop is not None:
+        br["hop"] = 0.0
+        if rows.size:
+            taken, a2 = reentrant_hop(org, lr, C[rows], M[rows], codes, rng, drv[rows], kw, beat1=hop)
+            ans[rows[taken]] = a2
+            br["hop"] = float(taken.size / max(n, 1))
+    return ans, br
+
+
+def settle_out_phase(org, lr, rng, C, M, T, lam, connected=None):
+    """One settle per presentation (lr.reps replicas) with dense coupling T and only the `connected` registers'
+    units attached (None: all); returns each presentation's settled output-layer phase pattern, the circular mean
+    over the replicas (U3's hop reads the same quantity)."""
+    from dataclasses import replace
+    import learner_v015 as LV
+    B, N, n = lr.reps, org.N, C.shape[0]
+    Cc = np.array(org.C, copy=True)
+    if connected is not None:
+        regs = lr._regs(org)
+        keep = set(u for w in connected for u in np.atleast_1d(regs[w]).tolist())
+        drop = np.array(sorted(set(np.arange(N)[org.body.hidden].tolist()) - keep), dtype=int)
+        if drop.size:
+            Cc[drop, :] = 0.0
+            Cc[:, drop] = 0.0
+    o = replace(org, C=Cc, T=T, body=replace(org.body, lam=lam))
+    fin, _ = LV.settle_raw(LV.init_state(rng, n * B, N), o, rng, org.phys.query_steps, np.repeat(C, B, 0),
+                           np.repeat(M, B, 0))
+    return np.angle(np.exp(1j * np.angle(fin[:, LV.L])).reshape(n, B, -1).mean(1))
+
+
+def reentrant_hop(org, lr, C, M, codes, rng, drv, kw, beat1="best"):
+    """THE RE-ENTRANT BEAT (d172): the physical form of U3's chaining hop (respond__V010) for presentations the read
+    sends to the novel branch. U3: a cue unfamiliar to the dense store's prototypes engages the best-matching carved
+    register (the one phase A' wrote by observation, x -> o's pattern on the output layer L) with every other register
+    disconnected and the store off, reads L's phase pattern p and, if p is familiar, answers the read of p. Here:
+      beat 1   one settle with the dense store off and the carved registers chosen by `beat1` attached ("best": the
+               one with the strongest input current, a WTA on currents; "q": every carved register whose current reaches
+               kw["theta"]; "all": every carved register); p = the output layer's settled phase pattern
+      beat 2   p re-entered on the sensory layer (all 16 sites: an output -> sensory relay) and read by
+               drive_index_read with the same settings when p drives a committed register to kw["theta"] (the same
+               familiarity as the first read); otherwise the novel answer stands
+    drv: the presentations' register drives (register_drive). Returns (indices taken, their answers)."""
+    carved = np.asarray(lr.carved, bool)
+    com = carved & np.asarray(lr.committed, bool) if lr.committed is not None else np.zeros_like(carved)
+    if not carved.any() or not com.any():
+        return np.zeros(0, int), np.zeros(0, int)
+    groups = {}
+    for i in range(C.shape[0]):
+        d = np.where(carved, drv[i], -np.inf)
+        if beat1 == "best":
+            keep = (int(d.argmax()),)
+        elif beat1 == "q":
+            keep = tuple(np.flatnonzero(d >= kw["theta"]).tolist())
+        else:
+            keep = tuple(np.flatnonzero(carved).tolist())
+        if keep:
+            groups.setdefault(keep, []).append(i)
+    taken, answers = [], []
+    for keep, rows in groups.items():
+        rows = np.array(rows)
+        p = settle_out_phase(org, lr, rng, C[rows], M[rows], np.zeros_like(org.T), kw.get("lam", 3.0), keep)
+        Mp = np.ones(p.shape, dtype=bool)
+        dp = np.where(com[None, :], register_drive(org, lr, p, Mp), -np.inf).max(1)
+        ok = dp >= kw["theta"]
+        if ok.any():
+            a2, _ = drive_index_read(org, lr, p[ok], Mp[ok], codes, rng, **kw)
+            taken += rows[ok].tolist()
+            answers += np.asarray(a2).tolist()
+    order = np.argsort(taken)
+    return np.asarray(taken, int)[order], np.asarray(answers, int)[order]

@@ -54,6 +54,13 @@ VARIANTS = [
 ] + [(f"idx_qual_exc0.05_t0.5_own_kveto{kap:g}", dict(index=True, committed_only=True, excess_wta=0.05, theta=0.5,
                                                     reg_count="own", index_veto="auth_key", veto_kappa=kap))
      for kap in (0.7, 0.75, 0.8)]
+# d172: DI_KW_V3 and the re-entrant beat (the physical chaining hop); D167_ONLY=name,name,... runs a subset
+_V3 = dict(theta=0.5, g=0.25, r=2.0, r_fam=2.0, margin=0.05, index=True, committed_only=True, excess_wta=0.05,
+           reg_count="own", index_keys="phys")
+VARIANTS += [("v3", dict(_V3)), ("v3_hop_best", dict(_V3, hop="best")), ("v3_hop_q", dict(_V3, hop="q"))]
+if os.environ.get("D167_ONLY"):
+    _only = set(os.environ["D167_ONLY"].split(","))
+    VARIANTS = [v for v in VARIANTS if v[0] in _only]
 
 
 def main():

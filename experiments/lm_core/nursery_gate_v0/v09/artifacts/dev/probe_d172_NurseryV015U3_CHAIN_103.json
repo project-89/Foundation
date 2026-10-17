@@ -1,0 +1,199 @@
+{
+ "state": "NurseryV015U3_CHAIN_103.pkl",
+ "seed": 103,
+ "F_SITE": 0.6875,
+ "sets": {
+  "x": {
+   "u3": 0.9791666666666666,
+   "u3_hops": 93,
+   "drive_committed_max": [
+    0.221,
+    0.373,
+    0.342,
+    0.23
+   ],
+   "drive_uncommitted_max": [
+    0.71,
+    0.781,
+    0.756,
+    0.725
+   ],
+   "best_carved": [
+    13,
+    2,
+    11,
+    12
+   ],
+   "v3": 0.25,
+   "v3_branches": {
+    "store": 0.0,
+    "register": 0.041666666666666664,
+    "novel": 0.9583333333333334
+   },
+   "hop_best": 0.9583333333333334,
+   "hop_best_branches": {
+    "store": 0.0,
+    "register": 0.041666666666666664,
+    "novel": 0.9583333333333334,
+    "hop": 0.9375
+   },
+   "hop_best_stats": {
+    "novel_rows": 92,
+    "hop_tried": 92,
+    "hop_taken": 90,
+    "p_drive": [
+     0.918,
+     0.931,
+     0.869,
+     0.965
+    ]
+   },
+   "hop_q": 0.96875,
+   "hop_q_branches": {
+    "store": 0.0,
+    "register": 0.041666666666666664,
+    "novel": 0.9583333333333334,
+    "hop": 0.9583333333333334
+   },
+   "hop_q_stats": {
+    "novel_rows": 92,
+    "hop_tried": 92,
+    "hop_taken": 92,
+    "p_drive": [
+     0.918,
+     0.924,
+     0.87,
+     0.932
+    ]
+   },
+   "hop_all": 0.96875,
+   "hop_all_branches": {
+    "store": 0.0,
+    "register": 0.041666666666666664,
+    "novel": 0.9583333333333334,
+    "hop": 0.9583333333333334
+   },
+   "hop_all_stats": {
+    "novel_rows": 92,
+    "hop_tried": 92,
+    "hop_taken": 92,
+    "p_drive": [
+     0.907,
+     0.923,
+     0.876,
+     0.966
+    ]
+   }
+  },
+  "o": {
+   "u3": 0.9895833333333334,
+   "u3_hops": 0,
+   "drive_committed_max": [
+    0.681,
+    0.715,
+    0.616,
+    0.707
+   ],
+   "drive_uncommitted_max": [
+    0.517,
+    0.402,
+    0.519,
+    0.562
+   ],
+   "best_carved": [
+    0,
+    8,
+    5,
+    3
+   ],
+   "v3": 1.0,
+   "v3_branches": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0
+   },
+   "hop_best": 1.0,
+   "hop_best_branches": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0,
+    "hop": 0.0
+   },
+   "hop_best_stats": {
+    "novel_rows": 0,
+    "hop_tried": 0,
+    "hop_taken": 0,
+    "p_drive": []
+   },
+   "hop_q": 1.0,
+   "hop_q_branches": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0,
+    "hop": 0.0
+   },
+   "hop_q_stats": {
+    "novel_rows": 0,
+    "hop_tried": 0,
+    "hop_taken": 0,
+    "p_drive": []
+   },
+   "hop_all": 1.0,
+   "hop_all_branches": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0,
+    "hop": 0.0
+   },
+   "hop_all_stats": {
+    "novel_rows": 0,
+    "hop_tried": 0,
+    "hop_taken": 0,
+    "p_drive": []
+   }
+  }
+ },
+ "registers": {
+  "carved": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "committed": [
+   0,
+   3,
+   5,
+   8
+  ],
+  "n_acc": [
+   9,
+   1,
+   96,
+   13,
+   25,
+   9,
+   1,
+   7,
+   8,
+   3,
+   2,
+   71,
+   94,
+   97,
+   0,
+   0
+  ]
+ },
+ "secs": 66.6
+}

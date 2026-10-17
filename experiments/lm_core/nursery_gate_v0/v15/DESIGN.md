@@ -983,6 +983,79 @@ sensor's own threshold (1.55, used by physical addressing in learning); the two 
   (DI_KW_V2) is held.
 - **Open:**
   - the near-copy A gap (-0.009) and seed 104's revision margin (0.817 vs 0.975);
-  - the CLS arm at the Lean f with DI_KW_V3 (CLSDriveIndexPhysU3, d172; it needs a CLS baseline at 11/16);
+  - the CLS arm at the Lean f with DI_KW_V3 (CLSDriveIndexPhysU3, not yet run; it needs a CLS baseline at 11/16);
   - a physical form of the transfer (an index unit learning the register's key by Hebbian replay);
   - the records bug (superseded consolidated memories are never purged).
+
+### 8.6 The live twin matches U3 except chaining; the re-entrant beat (d171, d172, d173)
+- **d171** (live twin: U3's training, the DI_KW_V3 read, the full dev suite at f 11/16). The training is identical to
+  d166 on all eight suites (check_twin_identity on capacity, similar14, bandit, pressure and composed; counters, checks,
+  train_success and T_absmean on G1, G2 and chain). Only the pre-training reads differ.
+
+  | suite | U3 (d166) | DI_KW_V3 (d171) |
+  |---|---|---|
+  | revision R5 / R5_SLEEP | 3/4 / 3/4 | 3/4 / 3/4 (seed 104 new 0.817 vs 0.975) |
+  | A / B after revision | 0.978 / 0.980 | 0.988 / 0.988 |
+  | pressure maint A kept / maint B | 0.692 / 0.937 | 0.686 / 0.983 |
+  | capacity A24 | 0.877 | 0.889 |
+  | near-copy A kept / S | 0.707 / 0.832 | 0.696 / 0.895 |
+  | composed A final kept | 0.978 | 0.982 |
+  | G1 / G2 held-out | 0.953 / 0.859 | **0.998 / 0.939** |
+  | chain: chained x -> a (controls A_ONLY / B_ONLY) | 0.977 (0.224 / 0.250) | **0.234 (0.227 / 0.203): R6 fails** |
+
+  The live numbers reproduce the offline ones (d170) to within the live read's own noise stream. Pressure is 0.686 vs
+  0.691, capacity 0.889 vs 0.887, near-copy 0.696 / 0.895 vs 0.698 / 0.898, and seed 104's new answer 0.817 in both.
+- **The chain loss is U3's hop.** U3 answers a chained cue x with the controller's hop (respond__V010):
+  - x is unfamiliar to the dense store's prototypes, so the controller engages the best-matching carved register,
+    which is the register phase A' wrote by observation (x -> o's pattern on the output layer L);
+  - it settles with every other register disconnected and the store off, and reads L's phase pattern p;
+  - if p is familiar, it answers the read of p (o -> a).
+
+  Observation-written registers are carved but never committed, because commits come only from rewarded successes.
+  DI_KW_V3 lets only committed registers qualify, so it sends 94-97% of the x presentations to the novel branch, whose
+  organs know nothing of the chain. The hop was on the gap list as a controller job (7.6). The read twins since d156
+  dropped it instead of keeping it, and none of them ran the chain suite before d171, so this is the first time the
+  loss shows.
+- **The re-entrant beat** (`gated_read.reentrant_hop`; `drive_index_read(hop=...)`). It applies to a presentation the
+  read sends to the novel branch:
+  - **beat 1:** if a carved register's input current reaches theta (0.5), one settle runs with the dense store off and
+    those registers attached;
+  - **beat 2:** the output layer's settled phase pattern p is re-entered on the sensory layer (all 16 sites) and read
+    by the same three-branch read, provided p drives a committed register to theta;
+  - otherwise the novel answer stands.
+
+  Every decision compares a current with the same theta. The physical additions are an output-to-sensory relay and a
+  second beat.
+- **d172** (offline). The chain suite's CHAIN states are rebuilt as the suite builds them, and they reproduce d166's
+  CHAIN scores exactly (0.958 / 1.000 / 0.979 / 0.969). Set13 is run on d166's captures, and G1/G2 on d166's end
+  states. The end-state presentations differ from the suites' own.
+
+  | read | chain x -> a | G1 / G2 held-out (end states) | R5 | pressure | capacity | near-copy A / S |
+  |---|---|---|---|---|---|---|
+  | U3 routed (controller hop) | 0.977 | 0.969 / 0.802 | 3/4 | 0.692 | 0.877 | 0.707 / 0.832 |
+  | DI_KW_V3 | 0.240 | 0.995 / 0.906 | 3/4 | 0.691 | 0.887 | 0.698 / 0.898 |
+  | + beat, first beat on the carved register with the strongest current | 0.961 | 0.865 / 0.823 | 3/4 | 0.688 | 0.884 | 0.699 / 0.898 |
+  | **+ beat, first beat on the carved registers at theta (DI_KW_V4)** | **0.964** | **0.984 / 0.906** | **3/4** | **0.691** | **0.885** | **0.698 / 0.898** |
+
+  - On the chained presentations p drives the committed o register at 0.83-0.97 (theta 0.5). The beat never runs on
+    the o cues, which are answered directly.
+  - A first beat on the strongest carved register runs for every novel presentation, and on held-out factor cues its
+    output pattern sometimes drives a committed register to theta. That costs G1 0.13 and G2 0.08.
+  - Gating the first beat by the same theta (DI_KW_V4) confines the beat almost entirely to the chain suite:
+    revision, pressure and near-copy are unchanged; one held-out presentation in 48 changes on two G1 seeds; capacity
+    is -0.002.
+- **Lean** (StoreIndexRead.lean, standard axioms only; registry 817 nodes, gen_views OK):
+  - `reentrantRead` models the read;
+  - `reentrantRead_eq_indexRead_of_noHop`: without a hop it is the three-branch read, so the beat changes only
+    chained answers;
+  - `reentrantRead_of_hop`: a chained cue gets the read of its outcome pattern;
+  - `reentrantRead_eq_reference`: the whole read is margin-stable.
+- **What the learning controller still writes into the read path:** unit-level quantities only:
+  - the counts behind the biases;
+  - the commit bit, which decides which registers qualify in the first read (carved but uncommitted registers take part
+    only in the first beat);
+  - the copy of a register's coupling rows into an index unit at release;
+  - which register is released.
+
+  No routing decision, and no hop decision, is the controller's.
+- **d173** (live twin of DI_KW_V4: `gated_arms.DriveIndexHopTwinU3`, the full dev suite at the Lean f) is running.

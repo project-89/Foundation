@@ -147,6 +147,7 @@ def _drive_index(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
     self.di_agree = getattr(self, 'di_agree', 0) + int((out == base).sum())
     self.di_store = getattr(self, 'di_store', 0) + int(round(br["store"] * n))
     self.di_novel = getattr(self, 'di_novel', 0) + int(round(br["novel"] * n))
+    self.di_hop = getattr(self, 'di_hop', 0) + int(round(br.get("hop", 0.0) * n))
     return out
 
 
@@ -219,6 +220,20 @@ class DriveIndexPhysTwinU3(IndexKeysMixin, NurseryV015U3):
 
 
 class CLSDriveIndexPhysU3(IndexKeysMixin, SA.OnlineSlowStore2TReplayU3):
-    """The CLS store with DriveIndexPhysTwinU3's read (d172)."""
+    """The CLS store with DriveIndexPhysTwinU3's read (not yet run; it needs a CLS baseline at the Lean f)."""
     DI_KW = DI_KW_V3
+    respond = _drive_index
+
+
+# The physical read with the RE-ENTRANT BEAT (DESIGN.md 8.6, d172): DI_KW_V3 plus the physical form of U3's chaining
+# hop (gated_read.reentrant_hop). d171: without it the chain suite falls to chance (chained 0.23 vs U3 0.98).
+DI_KW_V4 = dict(DI_KW_V3, hop="q")
+
+
+class DriveIndexHopTwinU3(IndexKeysMixin, NurseryV015U3):
+    """Read twin of U3 (d173) with DI_KW_V4: a presentation the read sends to the novel branch that drives a carved
+    register to theta gets a first beat with the dense store off and those registers attached; the output layer's
+    settled pattern is re-entered on the sensory layer and read again when it drives a committed register to theta
+    (U3's hop: the controller engages the best carved register and tests the output pattern against its prototypes)."""
+    DI_KW = DI_KW_V4
     respond = _drive_index

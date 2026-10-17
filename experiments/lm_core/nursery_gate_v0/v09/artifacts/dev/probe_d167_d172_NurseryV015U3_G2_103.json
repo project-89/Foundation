@@ -1,0 +1,61 @@
+{
+ "state": "NurseryV015U3_G2_103.pkl",
+ "suite": "G2",
+ "seed": 103,
+ "F_SITE": 0.6875,
+ "acc": {
+  "trained": {
+   "routed": 0.9875,
+   "v3": 1.0,
+   "v3_hop_best": 1.0,
+   "v3_hop_q": 1.0
+  },
+  "held_out": {
+   "routed": 0.8125,
+   "v3": 0.9375,
+   "v3_hop_best": 0.8958,
+   "v3_hop_q": 0.9375
+  }
+ },
+ "branches": {
+  "trained": {
+   "v3": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013
+   },
+   "v3_hop_best": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013,
+    "hop": 0.0
+   },
+   "v3_hop_q": {
+    "store": 0.0,
+    "register": 0.988,
+    "novel": 0.013,
+    "hop": 0.0
+   }
+  },
+  "held_out": {
+   "v3": {
+    "store": 0.0,
+    "register": 0.458,
+    "novel": 0.542
+   },
+   "v3_hop_best": {
+    "store": 0.0,
+    "register": 0.458,
+    "novel": 0.542,
+    "hop": 0.042
+   },
+   "v3_hop_q": {
+    "store": 0.0,
+    "register": 0.458,
+    "novel": 0.542,
+    "hop": 0.0
+   }
+  }
+ },
+ "secs": 21.1
+}

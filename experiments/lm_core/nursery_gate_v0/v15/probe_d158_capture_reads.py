@@ -137,6 +137,12 @@ READS12 = [("routed", None), ("drive0.55_g0.25", dict(theta=0.55, g=0.25, drive=
         ("idx_qual_exc0.05_t0.5_own_phys", dict(_OWN, index_keys="phys")),
         ("idx_qual_exc0.05_t0.5_own_kveto0.75", dict(_OWN, index_veto="auth_key", veto_kappa=0.75)),
         ("idx_qual_exc0.05_t0.5_own_phys_m0.05", dict(_OWN, index_keys="phys", margin=0.05)))]
+# set13 (d172): DI_KW_V3 with the re-entrant beat (gated_read.reentrant_hop, the physical form of U3's chaining hop);
+# the hop must leave these suites unchanged (it fires only where the first beat's output pattern drives a committed
+# register to theta, which an action pattern does not)
+_V3 = dict(_OWN, index_keys="phys", margin=0.05)
+READS13 = [("routed", None)] + [(name, dict(g=0.25, di=kw)) for name, kw in (
+    ("v3", dict(_V3)), ("v3_hop_best", dict(_V3, hop="best")), ("v3_hop_q", dict(_V3, hop="q")))]
 
 
 def reconsolidate(org, lr, world, index, k, seed, kappa):
@@ -280,7 +286,7 @@ def main():
     rset = sys.argv[2] if len(sys.argv) > 2 else ""
     while os.environ.get("D158_WAIT_FOR") and not os.path.exists(os.environ["D158_WAIT_FOR"]):
         time.sleep(30)                               # the capture job's completion marker
-    reads = {"": READS, "set2": READS2, "set3": READS3, "set4": READS4, "set5": READS5, "set6": READS6, "set7": READS7, "set8": READS8, "set9": READS9, "set10": READS10, "set11": READS11, "set12": READS12}[rset]
+    reads = {"": READS, "set2": READS2, "set3": READS3, "set4": READS4, "set5": READS5, "set6": READS6, "set7": READS7, "set8": READS8, "set9": READS9, "set10": READS10, "set11": READS11, "set12": READS12, "set13": READS13}[rset]
     d = os.path.join(CAP, sub)
     index = json.load(open(os.path.join(d, "index.json")))
     for e in index:
