@@ -1267,7 +1267,14 @@ register commits on its 6th consecutive success, and a failure un-commits it and
   stream before the first training episode (k = 1, 2; the original runs are k = 0). World, cue order and presentations
   are unchanged, and every training settle draws different noise. Three realizations each of V4 and d178 on seeds
   101–108 give each seed's noise spread and paired differences. d177c's single draw at clock 900 perturbed only the late
-  phase; these perturb the whole run. Pending.
+  phase; these perturb the whole run.
+  - *So far* (`summary_d179.py`). V4's within-seed SD is 0.050; its three realizations on seed 105 span 0.770–0.878.
+    d178 − V4, using each seed's mean over its realizations, is −0.005 ± 0.017 over 8 seeds. d178's own within-seed
+    SD is 0.078: its divergent runs sometimes end with far fewer committed registers.
+  - *Rule for capacity comparisons.* An arm that changes training differs from V4 per seed with SD ≈ √2 × 0.05 ≈
+    0.07. On 8 seeds with one realization each, the mean difference has SE ≈ 0.025, so differences below about 0.05
+    are unresolved. Read twins (identical training, e.g. V4 vs U3 or d176 where it never wrote) compare the same
+    states and are not affected.
 - **d180: the top-up at the end of the supersede episode** (`commit_arms.PhysCommitTopUpU3`).
   - Training is V4's through the whole episode, reliable rewrite included.
   - Afterwards, if the episode superseded, surprise-granted or recall-fixed a register (counters `superseded`,
@@ -1352,7 +1359,8 @@ What 8.7 and the capacity runs showed follows from the organism's physics and th
 3. until-says loops stop at the competition;
 4. cues sharing a register write interfering bonds, which a register-referenced nudge removes;
 5. capacity is set by how many cues the registers hold;
-6. the store's load curve is its least-squares refit sitting at its interpolation threshold.
+6. the store's load curve comes from the archive's examples being shared among the cues the store holds; its
+   least-squares refit overfits when examples per cue are few.
 
 Each item gives its test. The parameters are the body's (L units supercritical,
 amplitude 1; hidden units bistable with mu_h -0.2, g_h 1, s6_h 1; clamp 96, so a_P = 4.65), the settle's (856 steps at
@@ -1491,7 +1499,8 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     - Whatever changes register allocation moves capacity through this lever, in either direction.
     - Capacity comparisons need several noise realizations per seed, or the number of distinct owned cues as a
       covariate.
-- **The store's load curve is its least-squares refit overfitting** (d183; `probe_d183_store_capacity.py`).
+- **The store's load curve: examples per cue, and how the refit uses them** (d183; `probe_d183_store_capacity.py`,
+  `probe_d183_double_descent.py`, `probe_d183_real_items.py`).
   - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,
     on masked cue-pair products → code phasors; scaled to t_cap; entry and row caps), to m cues of a capacity world
     with 6 presentations each. Then read fresh presentations with the store alone.
@@ -1508,11 +1517,11 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       0.59 when it holds 15 or more.
     - Seeds 101 / 103 / 105 give the same shape. At 24 cues: λ = 1 0.50–0.57; λ = 10 0.73–0.76; λ = 30 0.78–0.84;
       λ = 100 0.83–0.88; Hebbian 0.80–0.87.
-  - *Reading.* With the 4–6 noisy, masked examples per cue that the archive holds, the 120-parameter LS fit per
-    output overfits. The ridge limit, the plain correlation of pair products with codes, nearly doubles the store's
-    effective capacity. It also needs no matrix solve: it is the outer-product rule that a correlation-based replay
-    accumulates, so it is a step toward physics.
-  - *Why λ = 1 overfits: the refit sits at its interpolation threshold* (`probe_d183_double_descent.py`). Each
+  - *Reading.* With few noisy, masked examples per cue, the 120-parameter LS fit per output overfits. The ridge
+    limit, the plain correlation of pair products with codes, then reads far better. It also needs no matrix solve:
+    it is the outer-product rule that a correlation-based replay accumulates, so it is a step toward physics. At the
+    live learner's sample sizes the two are close (below), so d183's expected gain is in the bad runs, not on average.
+  - *Why λ = 1 overfits at small samples: the interpolation threshold* (`probe_d183_double_descent.py`). Each
     output row is a fit of D = 120 pair features to N = m × n_ex examples. For every m tested, store accuracy dips at
     N ≈ 120 and recovers with more data, the double-descent peak of a weakly regularized LS fit:
 
@@ -1522,9 +1531,21 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     | 12 | 0.897 | 0.778 | **0.778** | 0.814 | 0.944 | 0.978 |
     | 24 | 0.589 | 0.540 | **0.503** | 0.550 | 0.729 | 0.858 |
 
-    The learner's archive holds 128 items (capacity runs: archive_len 128), plus a few protected and consolidated
-    examples. So its sleep refit runs almost exactly at N ≈ D, the worst place on the curve. Strong ridge or the
-    correlation rule removes the peak; so would an archive several times larger than D.
+    **Correction (same night): the live learner is not at this peak.** Its sleep refit uses the archive (128) plus
+    the protected examples of committed registers and the consolidated memories: 285–351 items on U3's eight
+    capacity end states (N ≈ 2.7 D, about 13 per cue).
+  - *What sets the load curve in the live learner* (`probe_d183_real_items.py`, U3's eight capacity end states,
+    refitting from the learner's own items):
+    - A cue's store accuracy follows its number of sleep items (r = 0.62): fewer than 5 items 0.35; 5–8 0.65; 9–13
+      0.78; 14 or more 0.88.
+    - The archive mostly holds the store's own cues: 88–117 of its 128 entries. Those cues get 12–18 items each,
+      owned cues 9–13.
+    - So the more cues the store must hold, the fewer archive examples each gets, and its accuracy falls. That is
+      the load curve.
+    - At these sample sizes the λ = 1 refit and the correlation rule read alike: all 24 cues 0.783 vs 0.752, the
+      cues no register owns 0.826 vs 0.849. The λ = 1 refit reproduces the runs' store-only accuracy (0.77–0.80).
+    - The correlation rule's large advantage needs few examples per cue (the 6-per-cue test above): plausibly the
+      bad runs, where many cues share the archive.
   - *Risk.* Correlation stores blur correlated patterns more than LS does, so near-copy retention is the suite to
     watch.
   - **d183** (`store_arms.HebbRefitV4`): V4 with the correlation refit. The refit's items, scaling, caps and sleep

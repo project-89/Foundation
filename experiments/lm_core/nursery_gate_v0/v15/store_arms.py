@@ -1,12 +1,13 @@
 """d183: the slow store's sleep refit as a correlation (Hebbian) outer product instead of a ridge least-squares solve.
-_ls_T__V014t fits T by ridge LS (LS_LAMBDA 1.0) on the archive's masked cue pair products -> code phasors, then scales
-to t_cap and applies the entry and row caps (T_ROW_CAP 1.10). With the ~4-6 noisy, masked presentations per cue the
-archive holds, the LS solve overfits: fitted offline to m cues of the capacity world, the store reads its cues at
-1.00 / 0.99 / 0.83 / 0.66 / 0.58 / 0.55 for m = 4 / 8 / 12 / 16 / 20 / 24, which is the load curve the capacity runs show
-(DESIGN 8.9). The ridge limit lambda -> infinity is T ∝ X^H Y, the correlation of pair products with codes: 1.00 /
-1.00 / 0.99 / 0.94 / 0.93 / 0.83 on the same test (three seeds: 24 cues 0.80-0.87). It needs no matrix solve; it is
-the outer-product rule a correlation-based replay accumulates. HebbRefitV4 is V4 (gated_arms.DriveIndexHopTwinU3) with
-that refit; the refit's scaling, caps, items and the sleep acceptance test (slow accuracy must not drop) are V4's."""
+_ls_T__V014t fits T by ridge LS (LS_LAMBDA 1.0) on the sleep items' masked cue pair products -> code phasors, then
+scales to t_cap and applies the entry and row caps (T_ROW_CAP 1.10). Offline, with few examples per cue the LS solve
+overfits (6 presentations per cue: 24 cues read at 0.50-0.57; double-descent peak at N ~ 120 = the pair-feature count),
+while the ridge limit lambda -> infinity, T ∝ X^H Y (the correlation of pair products with codes), reads 0.80-0.87
+(DESIGN 8.9). It needs no matrix solve; it is the outer-product rule a correlation-based replay accumulates. The live
+learner refits from 285-351 items (about 13 per cue), where the two rules read alike on U3's capacity end states (24
+cues 0.783 vs 0.752), so the expected gain is in runs where many cues share the archive. HebbRefitV4 is V4
+(gated_arms.DriveIndexHopTwinU3) with that refit; the refit's scaling, caps, items and the sleep acceptance test (slow
+accuracy must not drop) are V4's."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
