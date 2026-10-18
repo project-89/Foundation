@@ -1480,8 +1480,11 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       test the whole learner.
   - **d182b** (`relnudge_arms.RegRefV4`): V4 with the register-referenced nudge on every action-code register write.
     Observation writes and the store's sleep replay keep the absolute nudge, because the hop re-enters consequence
-    patterns on the clamped sensory layer. Queued on capacity and bandit, seeds 101–108. The pure phase-relative arm
-    (d182, `RelNudgeV4`) is built but not run.
+    patterns on the clamped sensory layer. Queued on capacity (three noise realizations) and bandit, seeds 101–108.
+    The pure phase-relative arm (d182, `RelNudgeV4`) is built but not run.
+    - *First capacity results* (k = 0; about 510–710 referenced writes per run). Seeds 105 / 107 / 108 give 0.889 /
+      0.865 / 0.939, against V4's per-seed realization means 0.835 / 0.876 / 0.881: +0.034 ± 0.022 (3 seeds).
+      Store-only accuracy is 0.80–0.82. Promising but not resolved; the other seeds and the replicates are running.
 - **Capacity is set by how many cues the registers hold; the store's load turns each lost register into a collective
   loss** (208 capacity runs on disk, every arm and leg; dev seeds 101–108).
   - *Correlations.* A24 correlates with the number of distinct register-owned cues (r = 0.80) and with the slow
@@ -1561,7 +1564,13 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
   - *Risk.* Correlation stores blur correlated patterns more than LS does, so near-copy retention is the suite to
     watch.
   - **d183** (`store_arms.HebbRefitV4`): V4 with the correlation refit. The refit's items, scaling, caps and sleep
-    acceptance test (slow accuracy must not drop) are V4's. Queued on capacity and near-copy, seeds 101–108.
+    acceptance test (slow accuracy must not drop) are V4's.
+    - **Result: negative.** Capacity on seeds 101–108 is 0.769 / 0.781 / 0.910 / 0.743 / 0.807 / 0.894 / 0.863 /
+      0.809, mean 0.822.
+    - Against V4's per-seed means over its noise realizations that is −0.058 ± 0.014 (8 seeds), with every seed
+      lower. Store-only accuracy is 0.67–0.77 against V4's 0.77–0.84.
+    - At the live learner's sample sizes the λ = 1 refit is the better store (the live-item analysis above), so this
+      lever is closed. Near-copy runs are still queued.
 - **Why R5 fails on seeds 102 and 106 for every arm: the identity guard's power within 10 revision episodes**
   (`probe_d184_revision_exact.py`, `probe_d184_revision_gate.py`).
   - *Exact replay.* Reconstruct the suite's stream rng [seed, 7] through A and B training, start from U3's captured
