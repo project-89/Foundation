@@ -1647,7 +1647,13 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
           0.495 / 0.957).
         - Mean A kept / S 0.604 / 0.904 vs V4 0.618 / 0.902. Against V4's two-realization mean: −0.030 ± 0.023, i.e.
           unchanged within noise.
-      - Pending: pressure, and d186b / d187.
+      - *Pressure, all 8 seeds.* Maint B unchanged (0.981 vs 0.980). Maint A kept 0.644 vs 0.676: −0.032, lower on
+        7 of 8 seeds (per seed −0.007 / +0.055 / −0.076 / −0.079 / −0.013 / −0.016 / −0.066 / −0.055), about 2 SE.
+        Pressure's own noise is not yet calibrated.
+        - A plausible mechanism: an A register that has just failed has streak 0, so shortest-streak recycling takes
+          it first, where LRU might have taken a newer B register.
+        - So d186 may trade a little retention under pressure for its capacity gain. d186b (weakest-bond recycling)
+          and d187 are queued.
   - **d186b** (`alloc_arms.WeakestRecycleV4`): the physical form of d186. Each streak write raises a register's output
     current by about 0.1, so it recycles the uncommitted register with the weakest output bonds (smallest
     along-code current), least recently used among ties. The choice is then read from the couplings, not the streak

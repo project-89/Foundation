@@ -1,0 +1,43 @@
+{
+ "class": "alloc_arms:StreakProtectV4",
+ "suite": "pressure",
+ "seed": 108,
+ "per_cue": 96,
+ "secs": 2267.6,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.2652777777777778,
+  "B_pre": 0.2572916666666667,
+  "A_after_A": 0.9958333333333333,
+  "maint_A": 0.7263888888888889,
+  "maint_B": 0.975,
+  "maint_A_kept": 0.6311787072243346,
+  "maint_A_per_cue": {
+   "0": 0.775,
+   "1": 0.4083333333333333,
+   "2": 0.7166666666666667,
+   "3": 0.7499999999999999,
+   "4": 0.9333333333333332,
+   "5": 0.7750000000000001
+  },
+  "maint_released": 12,
+  "maint_consolidated": 12,
+  "maint_pid": 22493,
+  "nomaint_A": 0.16111111111111112,
+  "nomaint_B": 0.9692708333333334,
+  "nomaint_A_kept": -0.14258555133079845,
+  "nomaint_A_per_cue": {
+   "0": 0.125,
+   "1": 0.14999999999999997,
+   "2": 0.23333333333333334,
+   "3": 0.049999999999999996,
+   "4": 0.325,
+   "5": 0.08333333333333333
+  },
+  "nomaint_released": 12,
+  "nomaint_consolidated": 12,
+  "nomaint_pid": 31039,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}
