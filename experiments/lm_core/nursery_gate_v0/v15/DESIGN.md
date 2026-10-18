@@ -1642,7 +1642,12 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
           fail) and 107 (0.975 vs 0.942).
         - A / B after training are unchanged (0.951–0.999 / 0.982–0.996).
         - Seeds 101 / 102 are identical to V4: they had 1–2 recycles each.
-      - Pending: near-copy and pressure. The policy changes which register is recycled in every suite.
+      - *Near-copy, all 8 seeds.* Identical to V4 on 6 seeds (no recycling difference).
+        - 103: 0.861 / 0.890 (V4 0.857 / 0.904). 104: 0.491 / 0.910 (V4 0.609 / 0.881, but V4's second realization
+          0.495 / 0.957).
+        - Mean A kept / S 0.604 / 0.904 vs V4 0.618 / 0.902. Against V4's two-realization mean: −0.030 ± 0.023, i.e.
+          unchanged within noise.
+      - Pending: pressure, and d186b / d187.
   - **d186b** (`alloc_arms.WeakestRecycleV4`): the physical form of d186. Each streak write raises a register's output
     current by about 0.1, so it recycles the uncommitted register with the weakest output bonds (smallest
     along-code current), least recently used among ties. The choice is then read from the couplings, not the streak
