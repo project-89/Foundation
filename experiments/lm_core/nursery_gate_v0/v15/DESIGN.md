@@ -1276,6 +1276,11 @@ register commits on its 6th consecutive success, and a failure un-commits it and
     0.07. On 8 seeds with one realization each, the mean difference has SE ≈ 0.025, so differences below about 0.05
     are unresolved. Read twins (identical training, e.g. V4 vs U3 or d176 where it never wrote) compare the same
     states and are not affected.
+  - *Near-copy is as noisy.* One V4 noise replicate per seed on similar14 (k = 1 against k = 0) gives per-realization
+    SDs of about 0.10 for A kept and 0.05 for S.
+    - Seed 105: 0.609 vs 0.835; seed 108: 0.409 vs 0.617; seeds 102–104 move 0.10–0.11 the other way.
+    - The realizations trade A kept against S.
+    - For training-changing arms, near-copy differences below about 0.1 on 8 seeds are unresolved.
   - *Earlier claims this touches.* These compared training-changing arms on capacity with one run per seed on 4 seeds
     (SE of the mean difference ≈ 0.035):
     - 5.9: FIX_REPURPOSE "lifts capacity", mean +0.021, worst seed 0.777 → 0.851;
@@ -1391,6 +1396,9 @@ Method:
 - **Both reads are weak on near-copy retention here.** A kept is 0.53–0.54 on the fresh seeds against 0.70 on the dev
   seeds (seed 108: 0.34 / 0.41). The dev seeds flattered this measure for both reads, so it is a learner limit, not a read
   difference.
+  - **Correction (d179n, 2026-10-18).** This was mostly noise. A second noise realization of V4 on the fresh seeds
+    gives A kept 0.835 / 0.629 / 0.647 / 0.617 (mean 0.682, against 0.539). Near-copy A kept varies with SD ≈ 0.10
+    per realization (8.7, d179n).
 - **Overall.** Across 8 seeds V4 stays within 0.017 of U3 on every suite mean, with no routing or hop decision left to
   the controller. Its gains on the dev seeds were partly seed-specific (as 5.11 found for U).
 
