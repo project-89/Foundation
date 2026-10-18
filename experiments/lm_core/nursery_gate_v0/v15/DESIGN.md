@@ -1620,6 +1620,10 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     - This is the predicted mechanism: protecting streaks breaks the thrashing, fewer recycles let more registers
       commit, and the store holds fewer cues. The other seeds, the replicates and the side-effect suites (bandit,
       near-copy, pressure) are queued.
+  - **d186b** (`alloc_arms.WeakestRecycleV4`): the physical form of d186. Each streak write raises a register's output
+    current by about 0.1, so it recycles the uncommitted register with the weakest output bonds (smallest
+    along-code current), least recently used among ties. The choice is then read from the couplings, not the streak
+    counter. Queued on capacity.
 - **The store's load curve: examples per cue, and how the refit uses them** (d183; `probe_d183_store_capacity.py`,
   `probe_d183_double_descent.py`, `probe_d183_real_items.py`).
   - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,

@@ -15,6 +15,7 @@ ARMS = {
     "d186": [lambda s: f"d186_streak_protect/StreakProtectV4_capacity_{s}.json",
              lambda s: f"d179_noise/StreakProtectNoise1V4_capacity_{s}.json", lambda s: f"d179_noise/StreakProtectNoise2V4_capacity_{s}.json"],
     "d180": [lambda s: f"d180_physcommit_topup/PhysCommitTopUpU3_capacity_{s}.json"],
+    "d186b": [lambda s: f"d186b_weakest/WeakestRecycleV4_capacity_{s}.json"],
     "ctl900": [lambda s: f"d177c_jolt/DriveIndexHopJoltU3_capacity_{s}.json"],
 }
 SEEDS = range(101, 109)
