@@ -1654,3 +1654,20 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     - So R5 ≈ 3/4 on both seed sets reflects the identity guard's power, which is by design (it protects
       near-copies, v0.12–v0.13), and the store's inertia.
   - The levers are protocol (more revision episodes) or a more powerful identity statistic, not d176–d180.
+- **Synthesis (what limits the learner, as derived tonight).**
+  1. *Writes.* An EP write moves the outputs only as far as one finite nudged settle lets them. A register reaches
+     the commit level (0.38) in exactly the five writes of a commit streak and would keep growing. Keys hardly move
+     under EP (cue-locked hidden units are stiff), so `crm_key` does all key learning, and it gives every register
+     one key.
+  2. *Phase.* EP targets are absolute output phases, but the mouth is phase-invariant and a register's phase is
+     cue-specific. Cues that share a register therefore write against each other. Referencing the target to the
+     register fixes that at the register level, but the store's patterns are absolute, so the two organs then
+     disagree in phase and capacity does not improve (d182b).
+  3. *Store.* The slow store reads a cue as well as its share of the 128-entry archive allows. The more cues the
+     registers fail to hold, the thinner that share and the worse every store cue reads. This feedback turns
+     register churn into capacity cascades, and it is why capacity's per-seed noise is large (V4 alone: 0.698–0.934
+     on one seed).
+  4. *Revision.* The identity guard needs about 6 failures for positive evidence and gets it ~60% of the time;
+     store-held cues have no register to revise. Together these set R5 at about 3/4.
+  - The physical commit state (d175–d180) touches none of these limits. Its job is to make the read's
+    qualification physical, and d180 does that with one output-only write where a supersede ends below threshold.
