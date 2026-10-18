@@ -1314,8 +1314,19 @@ register commits on its 6th consecutive success, and a failure un-commits it and
     - Top-ups fired on 104 and 107 only, one write each. On the other seeds every supersede ended above threshold.
   - *Near-copy, all 8 seeds.* A kept / S 0.620 / 0.904, against V4 0.618 / 0.902 and d178 0.632 / 0.901.
     Training equals V4's wherever no top-up fired (seed 101 identical).
-  - Pressure runs next. On G1 / G2 / chain / composed no supersede ends below threshold (d178 = d176 there), so
-    d180 there is the hp read on V4's training, i.e. d176's numbers; the remainder run will confirm.
+  - *Pressure, all 8 seeds.* Maint A kept / maint B 0.672 / 0.973, against V4 0.676 / 0.980 and d178
+    0.665 / 0.983.
+    - Training is identical to V4's on 101, 102 and 105–108, with identical scores. On 103 only the no-maintenance
+      arm differs.
+    - On 104 top-ups changed the trajectory: maint A kept 0.698 vs 0.734, maint B 0.919 vs 0.977. The hp read alone
+      cost maint B −0.028 on this seed in d175.
+  - *Verdict so far.* d180 equals V4 everywhere except where a supersede ends below threshold.
+    - There it restores the physical read's coverage with one output-only write: bandit 104 / 107 R5 kept,
+      pc_missing 0 on all seeds.
+    - Its one visible cost is pressure seed 104.
+    - On G1 / G2 / chain / composed no supersede ends below threshold (d178 = d176 there), so d180 there is the hp
+      read on V4's training, i.e. d176's numbers. The remainder run will confirm.
+    - It is the cleanest "commit bit on physics" candidate so far; registration is Michael's call.
 - **d177: the floor on the output bonds and on the authority path** (`commit_arms.PhysCommitLearnU3b`).
   - The floor writes only the bonds that a failure's depression scales (units × L). It applies the same EP contrast
     toward the taken action's code, masked to the output block, so the key and internal bonds stay as committed. The

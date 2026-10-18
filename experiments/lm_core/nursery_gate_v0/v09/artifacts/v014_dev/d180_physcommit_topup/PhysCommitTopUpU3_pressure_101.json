@@ -1,0 +1,43 @@
+{
+ "class": "commit_arms:PhysCommitTopUpU3",
+ "suite": "pressure",
+ "seed": 101,
+ "per_cue": 96,
+ "secs": 2193.8,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.2625,
+  "B_pre": 0.25625,
+  "A_after_A": 0.9958333333333333,
+  "maint_A": 0.85,
+  "maint_B": 0.978125,
+  "maint_A_kept": 0.8011363636363634,
+  "maint_A_per_cue": {
+   "0": 0.8666666666666666,
+   "1": 0.8083333333333333,
+   "2": 0.95,
+   "3": 0.95,
+   "4": 0.6833333333333333,
+   "5": 0.8416666666666666
+  },
+  "maint_released": 8,
+  "maint_consolidated": 8,
+  "maint_pid": 98064,
+  "nomaint_A": 0.31527777777777777,
+  "nomaint_B": 0.9515625,
+  "nomaint_A_kept": 0.07196969696969693,
+  "nomaint_A_per_cue": {
+   "0": 0.041666666666666664,
+   "1": 0.175,
+   "2": 0.9416666666666667,
+   "3": 0.19166666666666668,
+   "4": 0.3333333333333333,
+   "5": 0.20833333333333331
+  },
+  "nomaint_released": 8,
+  "nomaint_consolidated": 8,
+  "nomaint_pid": 6428,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}
