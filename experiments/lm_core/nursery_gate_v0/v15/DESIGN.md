@@ -1187,8 +1187,44 @@ register commits on its 6th consecutive success, and a failure un-commits it and
     - The learner's full write does touch the key, but about 25× less than the outputs (one write on bandit 107's
       register: key 1.2e-3, outputs 3.1e-2). In capacity 103, d176's full-write floor and d177's output-only floor gave
       results identical in every field.
-    - The capacity loss follows from these floor writes. Whether it is systematic or the suite's sensitivity to any
-      change in trajectory is open; d177's other capacity seeds will tell.
+    - The capacity loss follows from these floor writes.
+  - **Capacity's sensitivity to the trajectory (d177c, `control_arms.DriveIndexHopJoltU3`).** The control is V4 with
+    one extra draw from the organism's noise stream at clock 900. Nothing is written; later settles draw different noise.
+    Training differs from V4 on 7 of 8 seeds.
+
+    | capacity A24, seeds 101–108 | mean | worst | change vs V4, per seed |
+    |---|---|---|---|
+    | U3 | 0.880 | 0.838 | |
+    | V4 | 0.883 | 0.821 | |
+    | control (one noise draw) | 0.878 | 0.808 | -0.016 … +0.006 |
+    | d176 | 0.870 | 0.813 | 103 / 105 (floor fired): -0.037 / -0.058; elsewhere read only: -0.019 … +0.023 |
+    | d177 | 0.866 | **0.757** | -0.101 … +0.045 (102 +0.043, 104 +0.045, 105 -0.101, 107 -0.064) |
+
+    - A neutral perturbation moves capacity by at most 0.016. d177's floor moves it by up to 0.10 both ways (3 seeds
+      up, 4 down), so it is a substantive intervention in the capacity suite, not noise.
+    - Net effect: -0.017 mean, and the lowest worst seed of any arm. Most of d177's extra effect over d176 comes from
+      the authority-path floor: training differs from V4 on 7 of 8 seeds with it, 2 of 8 without.
+    - The read alone (hp, d176 where training matched) costs nothing on capacity: -0.019 to +0.023, mean -0.001.
+- **d177 first results.** Bandit 107 is restored: R5 new 0.942 (V4 0.942; one authority-path floor write, pc_missing 0).
+  Bandit 104 is unchanged (0.800). There the register the read misses is register 6: authority from an earlier
+  supersede, 0.208, serving no cue trained during the revision. No later success reaches it, so no floor can write it.
+- **d178: the physical commit state in the supersede, no floor** (`commit_arms.PhysCommitSupU3`).
+  - All three supersede loops (learner_v015.py:547, 1358, 1954; SUPERSEDE_BUDGET 8) stop when `_register_says` returns
+    the target. Here a register that says the target but is below the physical commit state does not count, so each
+    supersede writes until the register is physically committed.
+  - Streak commits are U3's, and nothing is written on later successes.
+  - Smoke test on bandit 107's captured register 4: one more write, 0.220 -> 0.293.
+
+  | diagnostic | V4 | d177 | d178 |
+  |---|---|---|---|
+  | bandit 104: R5 new (after sleep new / old) | 0.817 (0.833 / 0.108) | 0.800 | **0.833** (0.850 / 0.092); 3 extra supersede writes, pc_missing 0 |
+  | bandit 107: R5 new (after sleep new / old) | 0.942 (0.933 / 0.033) | 0.942 | 0.942 (0.942 / 0.025); 1 extra write |
+  | near-copy 102: A kept / S | 0.598 / 0.882 | – | 0.612 / 0.883 |
+  | near-copy 107: A kept / S | 0.616 / 0.897 | 0.624 / 0.908 | 0.580 / 0.914 |
+
+  - On bandit 104 only `sup_extra` differs among the training counters. The revision curve, authority set and checks
+    equal V4's.
+  - The full d178 run (all suites, seeds 101–108) runs ahead of d177's remaining suites.
 - **d177: the floor on the output bonds and on the authority path** (`commit_arms.PhysCommitLearnU3b`).
   - The floor writes only the bonds that a failure's depression scales (units × L). It applies the same EP contrast
     toward the taken action's code, masked to the output block, so the key and internal bonds stay as committed. The

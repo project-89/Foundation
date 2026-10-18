@@ -309,3 +309,25 @@ class PhysCommitLearnU3b(PhysCommitLearnU3):
         self._last_w = w
         self.log.append((int(cue_idx), a, int(r), 3, int(self.committed.sum())))
         return (a, r)
+
+
+class PhysCommitSupU3(IndexKeysMixin, NurseryV015U3):
+    """d178: the physical commit state in the read (as PhysCommitHopTwinU3) and in the supersede, with no write floor.
+    A supersede (_surprise_grant, episode__V010b after a revision, the authority path's recall fix) writes until the
+    register's own settle says the target (_register_says, learner_v015.py:547/1358/1954; SUPERSEDE_BUDGET 8) and then
+    grants authority, leaving the register at 0.20-0.26 along the new code: bandit 107's revised register (0.220) and
+    bandit 104's register 6 (0.208), which no later success reaches. Here a register that says the target but is below
+    the physical commit state does not count as saying it, so the supersede keeps writing until the register is
+    physically committed (usually one or two more writes). Streak commits are U3's, so registers committed by the
+    ordinary streak below COMMIT_ACT (capacity, DESIGN 8.7) are left to the read, not written."""
+    DI_KW = DI_KW_V4
+    COMMIT_ACT = COMMIT_ACT
+    respond = _drive_index_phys
+
+    def _register_says(self, org, cue_b, mask_b, regs, w, codes):
+        a = NurseryV015U3._register_says(self, org, cue_b, mask_b, regs, w, codes)
+        t = getattr(self, '_sup_target', None)
+        if t is not None and a == t and not phys_committed_units(org, regs[w], codes, self.COMMIT_ACT):
+            self.sup_extra = getattr(self, 'sup_extra', 0) + 1
+            return -1
+        return a
