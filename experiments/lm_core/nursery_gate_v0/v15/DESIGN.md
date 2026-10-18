@@ -1592,6 +1592,13 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     - The run that does not keeps recycling about 100 per day. It ends with 10 committed registers and 7 owned cues.
     - So it is an allocation race decided early by noise: early commits take cues off the recycling pool and make
       later commits easier. Positive feedback, two outcomes.
+  - *Why the race is hard: the learner recycles least-recently-used.* When no carved register matches and none is
+    free, `fn__learners_2s__address` takes the least recently used uncommitted register. With a working set (24
+    cues) larger than the pool (16 registers), that is the register whose cue is most overdue, the one about to
+    return: classic LRU thrashing. Streaks are cut until enough registers commit to shrink the working set.
+  - **d186** (`alloc_arms.StreakProtectV4`): V4 recycling the uncommitted register with the shortest streak, least
+    recently used among ties, so registers close to committing are kept. The diff from the base is exactly that
+    choice. Queued on capacity with three noise realizations per seed.
 - **The store's load curve: examples per cue, and how the refit uses them** (d183; `probe_d183_store_capacity.py`,
   `probe_d183_double_descent.py`, `probe_d183_real_items.py`).
   - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,
