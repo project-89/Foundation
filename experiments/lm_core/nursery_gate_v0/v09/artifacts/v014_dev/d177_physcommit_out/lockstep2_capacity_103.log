@@ -1,0 +1,10 @@
+A_pre [0.2513888888888889, 0.2513888888888889] diff after A_pre: ['lr.committed: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] vs None']
+day 0 + sleep: identical (episodes 384; 404s; ls_log [(True, 0.25, 1.0, 136)])
+day 1 + sleep: identical (episodes 768; 614s; ls_log [(True, 0.719, 1.0, 160)])
+DIVERGED after episode 887 (day 2, cue 12): results (3, True) vs (3, True)
+  arm 0 gated_arms:DriveIndexHopTwinU3: log[-3:] [(2, 3, 1, 1, 4), (3, 1, 1, 0, 4), (12, 3, 1, 0, 4)] ls_log[-2:] [(True, 0.25, 1.0, 136), (True, 0.719, 1.0, 160)]
+  arm 1 commit_arms:PhysCommitLearnU3b: log[-3:] [(2, 3, 1, 1, 4), (3, 1, 1, 0, 4), (12, 3, 1, 0, 4)] ls_log[-2:] [(True, 0.25, 1.0, 136), (True, 0.719, 1.0, 160)]
+   C (max |dC| 2.724e-02 at 30,41; n diff 64)
+   org.rng state
+   lr.floor_writes: None vs 1
+done 636s

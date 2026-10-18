@@ -1629,14 +1629,19 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       - Protecting streaks halves recycling, more registers commit and release, and the churn cascades disappear:
         the worst seed is 0.918.
       - It is a one-line change of the recycling choice, derived from the LRU-thrashing analysis above.
-      - *Noise replicates* (k = 1, 2 on seeds 101 / 105 / 107 / 108):
+      - *Noise replicates* (k = 0 / 1 / 2 on all 8 seeds; completed 2026-10-18 morning):
         - 101: 0.931 / 0.937 / 0.934 (V4: 0.850 / 0.698 / 0.934);
+        - 102: 0.934 / 0.928 / 0.951 (V4: 0.877 / 0.864 / 0.833);
+        - 103: 0.955 / 0.929 / 0.949 (V4: 0.941 / 0.928 / 0.881);
+        - 104: 0.919 / 0.919 / 0.920 (V4: 0.878);
         - 105: 0.918 / 0.943 / 0.906 (V4: 0.878 / 0.770 / 0.857);
+        - 106: 0.956 / 0.916 / 0.956 (V4: 0.923);
         - 107: 0.952 / 0.880 / 0.940 (V4: 0.821 / 0.923 / 0.884);
         - 108: 0.924 / 0.928 / 0.908 (V4: 0.895 / 0.834 / 0.914).
 
-        Within-seed SD is 0.018 against V4's 0.054. The paired gain over 8 seeds is +0.059 ± 0.010. The gain is
-        robust, and the cascades it removes were most of capacity's noise.
+        24 runs: mean of seed means 0.931 (SE 0.004), within-seed SD 0.015 against V4's 0.054, worst run 0.880.
+        Paired against V4's realization means: +0.056 ± 0.011, positive on every seed. The gain is robust, and the
+        cascades it removes were most of capacity's noise.
       - *Bandit, all 8 seeds.* R5 6/8 (= V4; the same seeds 102 / 106 fail).
         - The new rule is learned better on 104 (0.992 vs 0.817), 105 (1.000 vs 0.983), 106 (0.325 vs 0.117, still a
           fail) and 107 (0.975 vs 0.942).
@@ -1650,14 +1655,43 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       - *Pressure, all 8 seeds.* Maint B unchanged (0.981 vs 0.980). Maint A kept 0.644 vs 0.676: −0.032, lower on
         7 of 8 seeds (per seed −0.007 / +0.055 / −0.076 / −0.079 / −0.013 / −0.016 / −0.066 / −0.055), about 2 SE.
         Pressure's own noise is not yet calibrated.
-        - A plausible mechanism: an A register that has just failed has streak 0, so shortest-streak recycling takes
-          it first, where LRU might have taken a newer B register.
-        - So d186 may trade a little retention under pressure for its capacity gain. d186b (weakest-bond recycling)
-          and d187 are queued.
+        - *Correction (morning):* the mechanism first written here ("an A register that has just failed has streak
+          0, so shortest-streak recycling takes it first") cannot be right. The suite trains B alone after A, so A's
+          registers are never presented during B and cannot fail. A's registers are committed by the end of A
+          (A after A 0.996), and recycling only takes uncommitted registers.
+        - *What the counts show.* d186 releases more committed memories into the slow store under pressure: 11.1 vs
+          8.6 per run, more on 7 seeds and equal on 1 (107). With maintenance off, A kept is about 0 in both arms
+          (V4 0.011, d186 0.044), so after B the old set lives in the slow store in both arms, not in registers.
+          Release happens only when no stale uncommitted register exists (`_evict_gate__V014n`), and the released memory is the
+          least recently used committed one, i.e. A's first. Faster B commits leave fewer uncommitted registers, so
+          more committed memories get released.
+        - *Hypothesis (not yet shown):* store load. Every consolidated memory's exemplars join the store's refit
+          (`_ls_items__V014t`), so more consolidated B memories mean a smaller share for A in a store whose reads fall
+          with load (the load curve below). The per-seed correlation of extra releases with the A loss is weak
+          (r ≈ −0.24; seed 107 loses 0.066 with no extra release), so this may not be the whole story.
+        - *A second candidate, in the code:* the eviction gate lets recycling proceed when a *stale* uncommitted
+          register exists, and V4's least-recently-used choice then takes that stale one. d186's choice ranges over
+          all uncommitted registers, so it can recycle a recently used one (an active B cue with a short streak),
+          and that cue then needs a register again. The two rules disagree about which register the gate approved.
+        - *Tests queued (2026-10-18 10:30, top of the queue):*
+          - d188 (`probe_d188_pressure_trace.py`): the maint fork re-run with the suite's exact streams on 103 / 104 /
+            107 for V4 and d186, logging every release (which cue), committed registers by set, the store's item
+            composition and store-only reads per day;
+          - pressure noise replicates for V4 and d186 (k = 1, 2), paired by seed;
+          - d186b and d187 pressure. d186b releases no more than V4 on capacity (12.6 vs 12.9; d186 16.0), so if
+            the cost is store load, d186b should not pay it.
   - **d186b** (`alloc_arms.WeakestRecycleV4`): the physical form of d186. Each streak write raises a register's output
     current by about 0.1, so it recycles the uncommitted register with the weakest output bonds (smallest
     along-code current), least recently used among ties. The choice is then read from the couplings, not the streak
-    counter. Queued on capacity.
+    counter.
+    - **Capacity, all 8 seeds (k = 0): 0.939 / 0.958 / 0.959 / 0.911 / 0.926 / 0.952 / 0.947 / 0.962, mean 0.944
+      (SE 0.006).** Paired against V4: +0.070 ± 0.011, positive on every seed. Against d186's three-realization
+      means: about +0.014, higher on 6 of 8 seeds, so at least as good, possibly better (one realization only).
+    - It gets there differently from d186: recycles 174 (d186 204, V4 388), releases 12.6 (d186 16.0, V4 12.9),
+      committed registers 14.6, owned cues 13.4 (d186 11.9, V4 11.6), registers-only read 0.645 (d186 0.574, V4
+      0.577). It holds more cues in registers and moves fewer into the store.
+    - So the physical form of the recycling choice loses nothing against the counter form. Pressure is queued
+      (above).
   - **d187** (`alloc_arms.TopUpStreakProtectU3`): d180 (the physical commit read and the top-up) with d186's
     recycling choice, the natural combined candidate. The two touch disjoint steps. Queued on capacity, bandit,
     near-copy and pressure.
