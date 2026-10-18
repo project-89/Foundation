@@ -1351,7 +1351,8 @@ register commits on its 6th consecutive success, and a failure un-commits it and
   - `misaligned_not_physCommitted`: observation registers never commit.
   - `saturated_physCommitted`: a saturated, aligned register is committed.
   - `revising_not_physCommitted` / `revised_physCommitted_of_dominant`: a revision commits once its new code dominates.
-  - Added 2026-10-18 (852 nodes with the new modules `EPWriteGrowth.lean` and `SlowStoreRefit.lean`; 8.9):
+  - Added 2026-10-18 (856 nodes with the new modules `EPWriteGrowth.lean`, `SlowStoreRefit.lean` and
+    `RegisterRecycling.lean`; 8.9):
     `failure_survives_iff` (a register survives one failure iff P ≥ 2 Psat and it is aligned, i.e. act ≥ 0.537).
     Also where an until-says loop stops (`supersede_stop_le`,
     `supersede_stop_not_physCommitted`, `supersede_band_straddles`, `writes_reach_threshold`; 8.9) and what d178/d180
