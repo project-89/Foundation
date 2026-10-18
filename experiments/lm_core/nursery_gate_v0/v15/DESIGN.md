@@ -1524,8 +1524,8 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     | correlation (Hebbian) T ∝ XᴴY | 1.00 | 1.00 | 0.99 | 0.94 | 0.93 | 0.83 |
     | λ = 1 with 16 presentations per cue | 1.00 | 0.91 | 0.94 | 0.89 | 0.85 | 0.88 |
 
-    - The λ = 1 curve is the in-run load curve above: store cues read at 0.84 when the store holds 12–13 of them and
-      0.59 when it holds 15 or more.
+    - The λ = 1 curve looks like the in-run load curve above (store cues read at 0.84 when the store holds 12–13 of
+      them, 0.59 at 15 or more), but the live mechanism is different (below).
     - Seeds 101 / 103 / 105 give the same shape. At 24 cues: λ = 1 0.50–0.57; λ = 10 0.73–0.76; λ = 30 0.78–0.84;
       λ = 100 0.83–0.88; Hebbian 0.80–0.87.
   - *Reading.* With few noisy, masked examples per cue, the 120-parameter LS fit per output overfits. The ridge
@@ -1561,8 +1561,6 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       Since per-cue accuracy is concave in the count, the same number of items spread evenly over the same cues reads
       better on all 8 states: 0.780 → 0.813 (+0.010 … +0.063). That would need a per-cue quota (by prototype, since
       the learner does not know cue identities), a controller policy. It is noted as an option, not run.
-  - *Risk.* Correlation stores blur correlated patterns more than LS does, so near-copy retention is the suite to
-    watch.
   - **d183** (`store_arms.HebbRefitV4`): V4 with the correlation refit. The refit's items, scaling, caps and sleep
     acceptance test (slow accuracy must not drop) are V4's.
     - **Result: negative.** Capacity on seeds 101–108 is 0.769 / 0.781 / 0.910 / 0.743 / 0.807 / 0.894 / 0.863 /
@@ -1570,7 +1568,7 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     - Against V4's per-seed means over its noise realizations that is −0.058 ± 0.014 (8 seeds), with every seed
       lower. Store-only accuracy is 0.67–0.77 against V4's 0.77–0.84.
     - At the live learner's sample sizes the λ = 1 refit is the better store (the live-item analysis above), so this
-      lever is closed. Near-copy runs are still queued.
+      lever is closed. Its near-copy runs were dropped from the queue.
 - **Why R5 fails on seeds 102 and 106 for every arm: the identity guard's power within 10 revision episodes**
   (`probe_d184_revision_exact.py`, `probe_d184_revision_gate.py`).
   - *Exact replay.* Reconstruct the suite's stream rng [seed, 7] through A and B training, start from U3's captured
@@ -1604,10 +1602,11 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     | 101 reg 5 | 0.047 / 0.053 / 0.057 / 0.453 | 0.61 | 0.017 | 0.37 |
 
     The two-class test is calibrated: P(p ≤ 0.044) = 0.037 / 0.013. Seed 102's split was its designed 4% event.
-  - *Reading.* Two learner limits, neither a read or commit-state effect. For a register-held cue (102), with this
-    presentation noise (κ 4, a third of sites masked), positive evidence of "same stimulus, not a 0.9-overlap
-    near-copy" takes about 6 failures and comes ~60% of the time. For a store-held cue (106), nothing captures the
-    revision. R5's 10-episode budget leaves no room for
-    later looks. So R5 ≈ 3/4 on both seed sets is the identity guard's power, as designed (it protects near-copies,
-    v0.12–v0.13), not a read or commit-state effect.
+  - *Reading.* Two learner limits, neither a read or commit-state effect.
+    - For a register-held cue (102), with this presentation noise (κ 4, a third of sites masked), positive evidence
+      of "same stimulus, not a 0.9-overlap near-copy" takes about 6 failures and comes ~60% of the time. R5's
+      10-episode budget leaves no room for later looks.
+    - For a store-held cue (106), nothing captures the revision.
+    - So R5 ≈ 3/4 on both seed sets reflects the identity guard's power, which is by design (it protects
+      near-copies, v0.12–v0.13), and the store's inertia.
   - The levers are protocol (more revision episodes) or a more powerful identity statistic, not d176–d180.
