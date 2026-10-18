@@ -1313,6 +1313,8 @@ register commits on its 6th consecutive success, and a failure un-commits it and
 
     - On capacity most supersedes already end above threshold after the reliable rewrite.
     - The capacity scores are single realizations, within noise but on the low side.
+  - *Capacity, all 8 seeds.* 0.850 / 0.899 / 0.920 / 0.939 / 0.837 / 0.927 / 0.794 / 0.857, mean 0.878. Against V4's
+    per-seed realization means that is +0.004 ± 0.015: no capacity cost.
   - *Bandit, all 8 seeds.*
     - R5 / R5_SLEEP 6/8 (= V4 and d178); A / B after revision 0.983 / 0.986 (V4 0.984 / 0.987).
     - pc_missing 0 on every seed: the physical read misses no committed register.
@@ -1611,6 +1613,13 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
   - **d186** (`alloc_arms.StreakProtectV4`): V4 recycling the uncommitted register with the shortest streak, least
     recently used among ties, so registers close to committing are kept. The diff from the base is exactly that
     choice. Queued on capacity with three noise realizations per seed.
+    - *First results* (k = 0). Seeds 101 / 107 score **0.931 / 0.952**, against V4's realizations 0.850 / 0.698 /
+      0.934 and 0.821 / 0.923 / 0.884: +0.090 ± 0.014 on the realization means.
+    - Recycles are 176 / 165 (V4's realizations on these seeds: 336–661 / 209–600). Committed registers 14 / 15,
+      owned cues 12 / 14.
+    - This is the predicted mechanism: protecting streaks breaks the thrashing, fewer recycles let more registers
+      commit, and the store holds fewer cues. The other seeds, the replicates and the side-effect suites (bandit,
+      near-copy, pressure) are queued.
 - **The store's load curve: examples per cue, and how the refit uses them** (d183; `probe_d183_store_capacity.py`,
   `probe_d183_double_descent.py`, `probe_d183_real_items.py`).
   - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,
