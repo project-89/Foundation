@@ -1,0 +1,11 @@
+{"day": 1, "committed": 2, "n_owned": 2, "store_acc": 0.5208333333333334, "recycled": 131, "released": 0, "superseded": 0} 103s
+{"day": 2, "committed": 2, "n_owned": 2, "store_acc": 0.5486111111111112, "recycled": 275, "released": 2, "superseded": 0} 210s
+{"day": 3, "committed": 5, "n_owned": 5, "store_acc": 0.5902777777777778, "recycled": 384, "released": 2, "superseded": 2} 317s
+{"day": 4, "committed": 5, "n_owned": 4, "store_acc": 0.6527777777777778, "recycled": 489, "released": 6, "superseded": 4} 424s
+{"day": 5, "committed": 7, "n_owned": 5, "store_acc": 0.6875, "recycled": 582, "released": 7, "superseded": 7} 531s
+{"day": 6, "committed": 10, "n_owned": 7, "store_acc": 0.6805555555555556, "recycled": 661, "released": 7, "superseded": 9} 636s
+Traceback (most recent call last):
+  File "/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v09/../v15/probe_d185_churn_trace.py", line 62, in <module>
+    A_after, per = S12._pooled_world(lr, org, world, "A")
+                   ^^^^^^^^^^^^^^^^^
+AttributeError: module 'suites_v012' has no attribute '_pooled_world'

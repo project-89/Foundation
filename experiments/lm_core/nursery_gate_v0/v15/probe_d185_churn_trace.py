@@ -13,6 +13,7 @@ V09 = os.getcwd()
 sys.path[:0] = [V09, os.path.join(os.path.dirname(V09), "v15")]
 import run_v014_dev as R  # noqa: E402
 import suites_v012 as S12  # noqa: E402
+import suites_v014 as S14  # noqa: E402
 from world1 import make_bandit_world  # noqa: E402
 from learner_v015 import init_state, decode, L  # noqa: E402
 import gate_2s as G2S  # noqa: E402
@@ -59,6 +60,6 @@ while done < per_cue:
     day += 1
     log.append(snapshot(day))
     print(json.dumps({x: log[-1][x] for x in ("day", "committed", "n_owned", "store_acc", "recycled", "released", "superseded")}), f"{time.time() - t0:.0f}s", flush=True)
-A_after, per = S12._pooled_world(lr, org, world, "A")
+A_after, per = S14._pooled_world(lr, org, world, "A")
 json.dump({"spec": spec, "seed": seed, "A_pre": A_pre, "A_after": A_after, "per_cue": per, "days": log}, open(out, "w"))
 print("A_after", round(A_after, 3))

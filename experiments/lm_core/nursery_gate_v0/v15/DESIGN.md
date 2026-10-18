@@ -1572,6 +1572,26 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       released, fewer stay committed, the store must hold more cues and reads them worse, and more cues fail.
     - This is the register-churn bottleneck of earlier legs, now with the store's load curve as the feedback that
       makes it cascade.
+  - *When the cascade is decided* (`probe_d185_churn_trace.py`). Per-day traces of V4 on seed 101's noise
+    realizations k = 1 (0.698) and k = 2 (0.934) reproduce d179n's end states exactly (committed, recycled,
+    released).
+
+    | after day | k = 1: committed / recycled / store | k = 2: committed / recycled / store |
+    |---|---|---|
+    | 1 | 2 / 131 / 0.52 | 2 / 131 / 0.51 |
+    | 2 | **2** / 275 / 0.55 | **7** / 228 / 0.58 |
+    | 3 | 5 / 384 / 0.59 | 9 / 274 / 0.69 |
+    | 4 | 5 / 489 / 0.65 | 8 / 318 / 0.79 |
+    | 5 | 7 / 582 / 0.69 | 13 / 331 / 0.83 |
+    | 6 | 10 / 661 / 0.68 | 14 / 336 / 0.81 |
+
+    - The runs are identical through day 1 and split on day 2. With 24 cues for 16 registers, recycling interrupts
+      the six-success streaks a commit needs.
+    - The run that commits 7 registers by the end of day 2 stabilizes: recycling falls to 5–44 per day and it ends
+      with 14 committed registers, 14 owned cues.
+    - The run that does not keeps recycling about 100 per day. It ends with 10 committed registers and 7 owned cues.
+    - So it is an allocation race decided early by noise: early commits take cues off the recycling pool and make
+      later commits easier. Positive feedback, two outcomes.
 - **The store's load curve: examples per cue, and how the refit uses them** (d183; `probe_d183_store_capacity.py`,
   `probe_d183_double_descent.py`, `probe_d183_real_items.py`).
   - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,
