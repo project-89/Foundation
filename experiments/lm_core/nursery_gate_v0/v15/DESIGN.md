@@ -1306,7 +1306,9 @@ register commits on its 6th consecutive success, and a failure un-commits it and
   - `misaligned_not_physCommitted`: observation registers never commit.
   - `saturated_physCommitted`: a saturated, aligned register is committed.
   - `revising_not_physCommitted` / `revised_physCommitted_of_dominant`: a revision commits once its new code dominates.
-  - Added 2026-10-18 (833 nodes): where an until-says loop stops (`supersede_stop_le`,
+  - Added 2026-10-18 (851 nodes with the new modules `EPWriteGrowth.lean` and `SlowStoreRefit.lean`; 8.9):
+    `failure_survives_iff` (a register survives one failure iff P ≥ 2 Psat and it is aligned, i.e. act ≥ 0.537).
+    Also where an until-says loop stops (`supersede_stop_le`,
     `supersede_stop_not_physCommitted`, `supersede_band_straddles`, `writes_reach_threshold`; 8.9) and what d178/d180
     guarantee. `RegState.run_inv`: if every commit and every rewrite of a committed register lands in the physical
     commit state, every run keeps "committed ⇒ physically committed", so the read misses none (`pc_missing` 0).
@@ -1468,6 +1470,11 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       every cue's write lands on the same bond direction from the first write, and a shared register grows like a
       single-cue one.
     - Referencing the mean of the two units fails when δ is near π: the mean cancels (single-cue 0.181 after 5 writes).
+    - *A register carries one key.* All 72 carved registers in five captures have key-row coherence
+      |⟨K₁, K₂⟩|/(‖K₁‖‖K₂‖) = 1.000; uncarved registers, still at the random initial projection, have 0.42.
+      `crm_key`'s first carving sets both rows ∝ e^{iφ_h} conj(cue), and proportionality is a fixed point of its
+      running average. So the 32 hidden units hold 16 independent keys; the second unit of a register adds output
+      drive, not addressing.
     - Caveat: the register then drives the outputs at its own global phase, while the slow store's patterns are
       absolute. Settles where both organs drive the outputs could see them disagree in phase. That is the reason to
       test the whole learner.
@@ -1570,8 +1577,15 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     - The split register never wins routing: for the same stimulus the two excess matches tie. So the cue keeps the
       old action (R5 new 0.000).
     - d180 = V4 here: no supersede, so no top-up.
-  - *Seed 106.* The register is never confirmed either: no look is reached within the revision (no reopen; 8
-    protected failures). Its three successes come without a supersede, and the new rule does not hold.
+  - *Seed 106 is a different failure: the revised cue is held by the slow store.* No committed register owns cue 2.
+    In the exact replay its 10 episodes route to registers 1, 10, 14, 0, 10, 10, none, 0, none, 0, with key matches
+    0.40–0.60 straddling the evidence floors (0.55–0.57).
+    - No register accumulates evidence: CUSUM 2.3–4.4 at most, no look reached.
+    - The three successes (episodes 3, 7, 10) come from different registers or none.
+    - After sleep the store still answers the old rule (old 0.79, new 0.18); its archive holds the old rule's
+      examples.
+    - Revising a store-held cue needs a register to capture it and the store to unlearn, and neither fits in 10
+      episodes.
   - *The guard's power, measured* on the captured registers with fresh same-cue presentations as the failures (300
     trials each):
 
@@ -1581,8 +1595,10 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     | 101 reg 5 | 0.047 / 0.053 / 0.057 / 0.453 | 0.61 | 0.017 | 0.37 |
 
     The two-class test is calibrated: P(p ≤ 0.044) = 0.037 / 0.013. Seed 102's split was its designed 4% event.
-  - *Reading.* With this presentation noise (κ 4, a third of sites masked), positive evidence of "same stimulus, not a
-    0.9-overlap near-copy" takes about 6 failures and comes ~60% of the time. R5's 10-episode budget leaves no room for
+  - *Reading.* Two learner limits, neither a read or commit-state effect. For a register-held cue (102), with this
+    presentation noise (κ 4, a third of sites masked), positive evidence of "same stimulus, not a 0.9-overlap
+    near-copy" takes about 6 failures and comes ~60% of the time. For a store-held cue (106), nothing captures the
+    revision. R5's 10-episode budget leaves no room for
     later looks. So R5 ≈ 3/4 on both seed sets is the identity guard's power, as designed (it protects near-copies,
     v0.12–v0.13), not a read or commit-state effect.
   - The levers are protocol (more revision episodes) or a more powerful identity statistic, not d176–d180.
