@@ -1637,8 +1637,12 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
 
         Within-seed SD is 0.018 against V4's 0.054. The paired gain over 8 seeds is +0.059 ± 0.010. The gain is
         robust, and the cascades it removes were most of capacity's noise.
-      - Pending: the side-effect suites (bandit R5, near-copy, pressure). The policy changes which register is
-        recycled in every suite.
+      - *Bandit, all 8 seeds.* R5 6/8 (= V4; the same seeds 102 / 106 fail).
+        - The new rule is learned better on 104 (0.992 vs 0.817), 105 (1.000 vs 0.983), 106 (0.325 vs 0.117, still a
+          fail) and 107 (0.975 vs 0.942).
+        - A / B after training are unchanged (0.951–0.999 / 0.982–0.996).
+        - Seeds 101 / 102 are identical to V4: they had 1–2 recycles each.
+      - Pending: near-copy and pressure. The policy changes which register is recycled in every suite.
   - **d186b** (`alloc_arms.WeakestRecycleV4`): the physical form of d186. Each streak write raises a register's output
     current by about 0.1, so it recycles the uncommitted register with the weakest output bonds (smallest
     along-code current), least recently used among ties. The choice is then read from the couplings, not the streak
