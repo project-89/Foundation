@@ -16,11 +16,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np  # noqa: E402
 from gated_arms import DriveIndexHopTwinU3  # noqa: E402
+from commit_arms import PhysCommitTopUpU3  # noqa: E402
 
 LIDX = np.arange(16, 32)
 
 
-class StreakProtectV4(DriveIndexHopTwinU3):
+class StreakProtectMixin:
+    """The recycling choice of d186 (shortest streak, then least recently used), for any NurseryV015U3 arm."""
+
     def _recycle_order(self, org, regs, unc):
         return np.lexsort((self.last_use[unc], self.streak[unc]))      # shortest streak first, then least recently used
 
@@ -47,6 +50,17 @@ class StreakProtectV4(DriveIndexHopTwinU3):
         org.C = C
         self.recycled += 1
         return (w, False)
+
+
+class StreakProtectV4(StreakProtectMixin, DriveIndexHopTwinU3):
+    pass
+
+
+class TopUpStreakProtectU3(StreakProtectMixin, PhysCommitTopUpU3):
+    """d187: d180 (the physical commit read and the output-only top-up after a supersede episode) with d186's
+    recycling choice. The two touch disjoint steps: d180 the read and the end of supersede episodes, d186 the choice
+    of the register to recycle."""
+    pass
 
 
 class WeakestRecycleV4(StreakProtectV4):

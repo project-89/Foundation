@@ -1635,6 +1635,9 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     current by about 0.1, so it recycles the uncommitted register with the weakest output bonds (smallest
     along-code current), least recently used among ties. The choice is then read from the couplings, not the streak
     counter. Queued on capacity.
+  - **d187** (`alloc_arms.TopUpStreakProtectU3`): d180 (the physical commit read and the top-up) with d186's
+    recycling choice, the natural combined candidate. The two touch disjoint steps. Queued on capacity, bandit,
+    near-copy and pressure.
 - **The store's load curve: examples per cue, and how the refit uses them** (d183; `probe_d183_store_capacity.py`,
   `probe_d183_double_descent.py`, `probe_d183_real_items.py`).
   - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,
