@@ -33,7 +33,8 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
   weakens its owner iff cos Δ < −1/10).
 * The register-referenced nudge (d182b): `regref_increment` (with the target entered as a coupling from the register's
   first hidden unit, each unit's bond increment is code · e^{−iδ}, free of the cue's drive phase), against
-  `absolute_increment_turns` (the absolute nudge's increment turns with the cue's phase).
+  `absolute_increment_turns` (the absolute nudge's increment turns with the cue's phase); `crm_keeps_proportional` (why
+  δ is fixed: key carving keeps a register's two key rows proportional, so each register carries one key).
 
 RECEIPTS (d181, v15/DESIGN.md section 8.9). At η = 0.05, a_h = 1.85, T = 0.05 and the sampling window t ∈ [6, 8.56]
 (mean e^{−λt} 0.694): (√2/8) η a_h · 0.306/0.05 = 0.100; measured first writes from cleared outputs on 8 registers of two
@@ -237,9 +238,25 @@ theorem absolute_increment_turns (code : ℂ) (φ₁ φ₂ : ℝ) :
   push_cast
   ring
 
+/-- **PROPORTIONAL KEYS STAY PROPORTIONAL UNDER KEY CARVING.** `crm_key` replaces a register's key rows by the running
+average `(n · row + sample) / (n + 1)` of hidden × cue correlation samples (then rescales each row). If the two rows
+are proportional, `r₁ = c · r₂`, the two hidden units are driven at phases differing by a fixed `δ`, so every new sample
+is proportional by the same factor, `s₁ = c · s₂`; then the averaged rows are proportional by `c` again. The first
+carving (n = 0) makes both rows proportional to the presentation, so this is the fixed point every carved register
+sits on (72 of 72 carved registers in five captures: key-row coherence 1.000). -/
+theorem crm_keeps_proportional {V : Type*} [AddCommGroup V] [Module ℂ V] (c : ℂ) (n : ℝ) (r₂ s₂ : V) :
+    ((n + 1 : ℂ)⁻¹) • ((n : ℂ) • (c • r₂) + c • s₂) = c • (((n + 1 : ℂ)⁻¹) • ((n : ℂ) • r₂ + s₂)) := by
+  rw [smul_comm (n : ℂ) c r₂, ← smul_add, smul_comm]
+
+def node_crm_keeps_proportional : NodeMeta :=
+  { decl := ``crm_keeps_proportional, rung := 0, kind := .proven, root := .controller,
+    imports := ["receipt: d181 - all 72 carved registers in five captures (capacity 103/107, bandit 102/107, similar14 107) have key-row coherence |<K1,K2>|/(|K1||K2|) = 1.000 (uncarved, at the random initial projection: 0.42); capacity 103 register 10 holds a fixed relative phase -2.90/-2.91/-2.93/-2.91 across four cues"],
+    title := "The running average of key carving keeps a register's two key rows proportional by the same factor when every new sample is: proportional keys are a fixed point of crm_key (each register carries one key)",
+    paper := "EPWriteGrowth.lean; v15/DESIGN.md section 8.9" }
+
 def node_regref_increment : NodeMeta :=
   { decl := ``regref_increment, rung := 0, kind := .proven, root := .unrooted,
-    imports := ["receipt: d182 - a register's two hidden units keep a fixed relative phase across cues (keys carved from the same samples; capacity 103 register 10: -2.90/-2.91/-2.93/-2.91); with the target entered as a temporary coupling from hidden unit 1 to the outputs (relnudge.langevin_regref, an exact energy gradient), single-cue growth 0.109/0.206/0.279/0.333/0.378 after 1-5 writes (absolute 0.104/0.194/0.254/0.321/0.364) and a register written by two cues (capacity 103 register 4, cues 12 and 2) 0.412 after 6 writes vs 0.271 absolute"],
+    imports := ["receipt: d182 - a register's two hidden units keep a fixed relative phase across cues (keys carved from the same samples; capacity 103 register 10: -2.90/-2.91/-2.93/-2.91); with the target entered as a temporary coupling from hidden unit 1 to the outputs (relnudge.langevin_regref, an exact energy gradient), single-cue growth 0.109/0.206/0.279/0.333/0.378 after 1-5 writes (absolute 0.104/0.194/0.254/0.321/0.364) and a register written by two cues (capacity 103 register 4, cues 12 and 2) 0.412 after 6 writes vs 0.271 absolute; live (d182b, V4 with the referenced nudge on every action write) capacity is not improved: -0.014 +- 0.020 over 8 seeds, registers-only 0.503 vs 0.542"],
     title := "Under the register-referenced EP nudge the bond increment of each hidden unit is code e^{i phi} conj(e^{i(phi+delta)}) = code e^{-i delta}, independent of the cue's drive phase phi",
     paper := "EPWriteGrowth.lean; v15/DESIGN.md section 8.9" }
 
