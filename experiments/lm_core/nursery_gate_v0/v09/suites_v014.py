@@ -90,6 +90,9 @@ def suite_capacity(build, seed, per_cue, n_a=24):
         out[k] = int(getattr(lr, k, 0) or 0)
     out["n_consolidated"] = len(getattr(lr, "consol", {}) or {})
     out["ls_log"] = [list(x) for x in getattr(lr, "ls_log", [])][-24:]
+    out["learner_counters"] = {k: int(getattr(lr, k, 0) or 0) for k in (                   # d180: supersede events
+        "superseded", "surprise_supersedes", "recall_fixes", "rewrite_capped", "sup_extra", "floor_writes", "floor_auth",
+        "topups", "topup_writes", "topup_capped", "topup_checks", "rel_writes")}
     return out
 
 

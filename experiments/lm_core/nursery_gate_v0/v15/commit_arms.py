@@ -331,3 +331,65 @@ class PhysCommitSupU3(IndexKeysMixin, NurseryV015U3):
             self.sup_extra = getattr(self, 'sup_extra', 0) + 1
             return -1
         return a
+
+
+def output_ep_write(lr, org, free, units, cue_b, mask_b, target, mu_extra):
+    """write__TwoSystemEP's EP contrast toward target, masked to the register's output bonds (units x L): the bonds a
+    failure's depression scales. Organ off, as every register write. (PhysCommitLearnU3b._floor_write without its
+    pending output clear, which a finished episode never has: episode__V010j resets _clear_next.)"""
+    with organ_off(org):
+        phys = org.phys
+        tgt = np.repeat(target[None, :], cue_b.shape[0], axis=0)
+        seed = int(org.rng.integers(2 ** 63))
+        _, s_to = settle_gated(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, tgt, +lr.nu, phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=mu_extra)
+        _, s_aw = settle_gated(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, tgt, -lr.nu, phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=mu_extra)
+        contrast = (pair_moments(s_to) - pair_moments(s_aw)) / (2.0 * lr.nu)
+        W = np.zeros((org.N, org.N), dtype=bool)
+        W[np.ix_(units, LIDX)] = True
+        W[np.ix_(LIDX, units)] = True
+        org.C = project(np.where(W, org.C + lr.eta * contrast, org.C), org.mask, org.body.hermitian, phys.entry_cap)
+
+
+class PhysCommitTopUpU3(IndexKeysMixin, NurseryV015U3):
+    """d180: the physical commit state in the read (as PhysCommitHopTwinU3) and a top-up at the END of a supersede.
+    d178 made the supersede loop itself write until the register is physically committed. On capacity 108 (lockstep,
+    DESIGN 8.7) that pre-empted the reliable rewrite that follows every supersede (_reliable_rewrite__V010v: write, with a
+    key re-carve, until every evidence presentation says the target): V4's register ended at 0.321 after 0 + 3 writes and
+    3 key re-carves, d178's at 0.297 after 2 + 0 writes and none, and capacity fell on seeds 107/108. Here training is
+    U3's through the whole episode; afterwards, if the episode superseded, surprise-granted or recall-fixed a register
+    (counters superseded, surprise_supersedes, recall_fixes) and that register is committed but below the physical commit
+    state, it gets output-only EP writes toward its authority code until it is physically committed (TOPUP_BUDGET).
+    Keys, n_acc and every other bond are untouched; when the register already qualifies nothing differs from V4 but the
+    read."""
+    DI_KW = DI_KW_V4
+    COMMIT_ACT = COMMIT_ACT
+    respond = _drive_index_phys
+    TOPUP_BUDGET = 8
+    _TOPUP_EVENTS = ('superseded', 'surprise_supersedes', 'recall_fixes')
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        before = [getattr(self, k, 0) for k in self._TOPUP_EVENTS]
+        a, r = super().episode(org, cue_idx, cue, mask, world, reward_fn)
+        if not self.frozen and [getattr(self, k, 0) for k in self._TOPUP_EVENTS] != before:
+            w = int(getattr(self, '_last_w', -1))
+            if w >= 0 and self.committed is not None and bool(self.committed[w]):
+                self._top_up(org, w, cue, mask, world.action_codes, a)
+        return (a, r)
+
+    def _top_up(self, org, w, cue, mask, codes, a):
+        regs = self._regs(org)
+        t = getattr(self, 'auth_action', {}).get(w, getattr(self, 'mem_action', {}).get(w, a))
+        B = self.reps
+        cue_b, mask_b = (np.repeat(cue, B, 0), np.repeat(mask, B, 0))
+        mu = self.engage(org, regs, w)
+        n = 0
+        while n < self.TOPUP_BUDGET and not phys_committed_units(org, regs[w], codes, self.COMMIT_ACT):
+            with organ_off(org):
+                free, _ = settle_gated(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu)
+            output_ep_write(self, org, free, regs[w], cue_b, mask_b, codes[t], mu)
+            n += 1
+        self.topup_checks = getattr(self, 'topup_checks', 0) + 1
+        if n:
+            self.topups = getattr(self, 'topups', 0) + 1
+            self.topup_writes = getattr(self, 'topup_writes', 0) + n
+            self.topup_capped = getattr(self, 'topup_capped', 0) + int(n >= self.TOPUP_BUDGET and not phys_committed_units(org, regs[w], codes, self.COMMIT_ACT))

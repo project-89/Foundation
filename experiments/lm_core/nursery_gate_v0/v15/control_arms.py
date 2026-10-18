@@ -9,12 +9,13 @@ trajectory sensitivity.
 d179n: noise replicates. The same jolt at the first training episode, drawing NOISE_K numbers: the world, the cue order
 and the presentations are unchanged (their streams are the suite's own), and every settle of training draws different
 organism noise. Replicates k = 1, 2 of V4 and of d178 (commit_arms.PhysCommitSupU3), with the original runs as k = 0,
-give three noise realizations per arm and seed."""
+give three noise realizations per arm and seed. Also for d182b (relnudge_arms.RegRefV4)."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gated_arms import DriveIndexHopTwinU3  # noqa: E402
 from commit_arms import PhysCommitSupU3  # noqa: E402
+from relnudge_arms import RegRefV4  # noqa: E402
 
 
 class DriveIndexHopJoltU3(DriveIndexHopTwinU3):
@@ -52,4 +53,12 @@ class PhysCommitSupNoise1U3(NoiseReplicaMixin, PhysCommitSupU3):
 
 
 class PhysCommitSupNoise2U3(NoiseReplicaMixin, PhysCommitSupU3):
+    NOISE_K = 2
+
+
+class RegRefNoise1V4(NoiseReplicaMixin, RegRefV4):
+    NOISE_K = 1
+
+
+class RegRefNoise2V4(NoiseReplicaMixin, RegRefV4):
     NOISE_K = 2

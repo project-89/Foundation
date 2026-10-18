@@ -7,13 +7,13 @@ one EP contrast toward the taken action's code on the register's bonds, the comm
 it, a committed register is not written, and a failure un-commits it and scales its output bonds by 1 − ρ = 1/2. The
 physical read (gated_read.drive_index_read, DI_KW_V4) let only committed registers answer its first read. d175 measures
 what the bit corresponds to in the couplings: a register's output current along its best action code (|c_aᴴ v| / 4,
-v = C[L, units]) grows by about 0.1 per rewarded write and saturates at the commit point (committed registers: median
-0.380, 98% of their output current along one code); observation-written registers (chain phase A') carry at most 0.47 of
+v = C[L, units]) grows by about 0.1 per rewarded write, more slowly as it rises, and stops at the commit point because a
+committed register is not written (committed registers: median 0.380, 98% of their output current along one code); observation-written registers (chain phase A') carry at most 0.47 of
 their output current along an action code. The physical commit state replaces the bit in the read with two half-power
 conditions, stated here on output POWERS (squared currents) so no square roots appear:
   P   the output power along the register's best action code (act²)
   Q   the register's largest output power (σ_max(v)²); P ≤ Q
-  Psat the saturated along-code power (0.380²)
+  Psat the along-code power at commit (0.380², the level after a commit streak's five writes; called saturated below)
   physCommitted Psat P Q  :=  Psat / 2 ≤ P  ∧  Q / 2 ≤ P
 
 WHAT IS PROVEN (kernel-checked; Mathlib only):
@@ -39,9 +39,13 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
   none); `RegState.commit_below_breaks`: U3's commit at a stop below half power breaks it; `committed_failed_gap`: under
   the invariant a committed register and a just-failed one differ by a factor of two in power.
 
-SCOPE: the saturation bound P ≤ Psat and the per-write growth are measured (d175 receipt), not derived; EP's own
-convergence (the contrast vanishes as the free state matches the target) is the physical reason the writes saturate.
-The learner still keeps its bit for its write gate; this is the read's qualification rule.
+SCOPE: Psat and the per-write growth are measured (d175 receipt). Psat is NOT an EP fixed point (correction, d181): the
+writes slow but keep raising the output current (0.40 / 0.43 / … 0.55 after 6 / 7 / … 12 writes from cleared outputs;
+EPWriteGrowth.lean derives the write's size as a finite-time response of the nudged settle and a reduced simulation
+reproduces the measured curve). The hypothesis P ≤ Psat (depress_uncommits, committed_failed_gap) therefore holds for
+registers written only up to their commit, which U3's write gate gives (a committed register is not written) except
+inside the supersede and rewrite loops. The learner still keeps its bit for its write gate; this is the read's
+qualification rule.
 -/
 import Mathlib
 import Foundation.Meta

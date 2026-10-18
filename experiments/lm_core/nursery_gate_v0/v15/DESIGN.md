@@ -1202,6 +1202,11 @@ register commits on its 6th consecutive success, and a failure un-commits it and
 
     - A neutral perturbation moves capacity by at most 0.016. d177's floor moves it by up to 0.10 both ways (3 seeds
       up, 4 down), so it is a substantive intervention in the capacity suite, not noise.
+    - **Correction (d179n, 2026-10-18 02:20): this control was too weak.** A draw at clock 900 perturbs only the late
+      phase. Re-drawing the organism's noise from the first training episode moves V4's capacity on one seed by 0.08–0.10
+      (108: 0.895 / 0.834 / 0.914; 107: 0.821 / 0.923) and d178's by 0.15–0.20 (108: 0.723 / 0.785 / 0.938; 107:
+      0.700 / 0.899). Single-run per-seed capacity differences of 0.1–0.17, including d177's and d178's, are within the
+      suite's noise. The full replicate table is in d179n below.
     - Net effect: -0.017 mean, and the lowest worst seed of any arm. Most of d177's extra effect over d176 comes from
       the authority-path floor: training differs from V4 on 7 of 8 seeds with it, 2 of 8 without.
     - The read alone (hp, d176 where training matched) costs nothing on capacity: -0.019 to +0.023, mean -0.001.
@@ -1224,7 +1229,57 @@ register commits on its 6th consecutive success, and a failure un-commits it and
 
   - On bandit 104 only `sup_extra` differs among the training counters. The revision curve, authority set and checks
     equal V4's.
-  - The full d178 run (all suites, seeds 101–108) runs ahead of d177's remaining suites.
+  - **Full run** (8 suites × seeds 101–108; `d178_summary.py`, scratchpad):
+
+    | suite | V4 dev | d178 dev | V4 fresh | d178 fresh |
+    |---|---|---|---|---|
+    | R5 / R5_SLEEP | 3/4 / 3/4 | 3/4 / 3/4 | 3/4 / 3/4 | 3/4 / 3/4 (107 fixed; d176 2/4) |
+    | pressure maint A kept / maint B | 0.686 / 0.983 | 0.677 / 0.985 | 0.666 / 0.978 | 0.654 / 0.980 |
+    | capacity A24 (worst) | 0.887 (0.850) | 0.896 (0.837) | 0.879 (0.821) | **0.812 (0.700)** |
+    | near-copy A kept / S | 0.696 / 0.895 | 0.699 / 0.888 | 0.539 / 0.910 | 0.566 / 0.914 |
+    | composed A final kept | 0.982 | 0.983 | 0.981 | 0.979 |
+    | G1 / G2 held-out | 0.990 / 0.937 | 0.997 / 0.936 | 0.974 / 0.920 | 0.988 / 0.920 |
+    | chain x -> a | 0.961 | 0.961 | 0.969 | 0.969 |
+
+    - G1, G2, chain and composed equal d176's (the hp read on V4's training): no supersede there ends below threshold.
+    - Capacity per seed vs V4: 101 -0.013, 102 +0.073, 103 -0.029, 104 +0.006, 105 -0.006, 106 +0.033, **107 -0.121
+      (0.700), 108 -0.172 (0.723)**. On 107 and 108 several cues are answered confidently wrong (below chance, 0.10–0.30)
+      by the full read and by the slow store alone, and fewer registers end committed (108: 11 vs 14, with three cues
+      owned twice).
+  - **Where d178 first differs from V4 on capacity 108** (d179 lockstep, `d177_lockstep2.py`): episode 723 (day 1), the
+    run's first supersede (register 8). Every supersede is followed by `_reliable_rewrite__V010v`
+    (learner_v015.py:1257), another until-says loop: it writes, with a key re-carve (`crm_key`), until every stored
+    evidence presentation says the target.
+
+    | register 8 after the episode | V4 | d178 |
+    |---|---|---|
+    | supersede-loop writes / reliable-rewrite writes | 0 / 3 | 2 (sup_extra) / 0 |
+    | key re-carves in the rewrite loop (n_acc) | 3 (10) | 0 (7) |
+    | act along the new code | 0.321 | 0.297 |
+
+    In V4 the reliable rewrite already took this register past COMMIT_ACT, with its key averaged over the evidence;
+    d178's extra writes on the current presentation pre-empted it, leaving a weaker register with a less averaged key.
+    d178 changes key carving, not only output strength.
+  - **Verdict (revised by d179n).** d178 fixes R5 on both seed sets. It changes capacity training through the
+    reliable rewrite, but its 107/108 capacity scores are within the suite's noise: other noise realizations give
+    0.899 and 0.785 / 0.938.
+- **d179n: capacity noise replicates** (`control_arms.NoiseReplicaMixin`). k extra draws from the organism's noise
+  stream before the first training episode (k = 1, 2; the original runs are k = 0). World, cue order and presentations
+  are unchanged, and every training settle draws different noise. Three realizations each of V4 and d178 on seeds
+  101–108 give each seed's noise spread and paired differences. d177c's single draw at clock 900 perturbed only the late
+  phase; these perturb the whole run. Pending.
+- **d180: the top-up at the end of the supersede episode** (`commit_arms.PhysCommitTopUpU3`).
+  - Training is V4's through the whole episode, reliable rewrite included.
+  - Afterwards, if the episode superseded, surprise-granted or recall-fixed a register (counters `superseded`,
+    `surprise_supersedes`, `recall_fixes`) that is committed but below the physical commit state, the register gets
+    output-only EP writes toward its authority code until it qualifies (TOPUP_BUDGET 8).
+  - Keys, n_acc and all other bonds are untouched. Where the reliable rewrite already qualified the register (capacity
+    108's register 8), nothing differs from V4 but the read.
+  - Smoke test on bandit 107's captured register 4: one write, 0.220 -> 0.292; only the output block changes; a second
+    call writes nothing.
+  - Counters `topups`, `topup_writes`, `topup_capped`, `topup_checks`. Capacity results now record supersede and top-up
+    counters (`suites_v014.suite_capacity`).
+  - Queued: bandit 107/104 and capacity 108/107 first, the full run after the noise replicates.
 - **d177: the floor on the output bonds and on the authority path** (`commit_arms.PhysCommitLearnU3b`).
   - The floor writes only the bonds that a failure's depression scales (units × L). It applies the same EP contrast
     toward the taken action's code, masked to the output block, so the key and internal bonds stay as committed. The
@@ -1236,14 +1291,20 @@ register commits on its 6th consecutive success, and a failure un-commits it and
   - Smoke test on U3's captured bandit-107 state: one floor write takes register 4 from 0.220 to 0.292 (past COMMIT_ACT),
     and 0.358 / 0.398 after two / three. Only the output block changes; key rows and every other entry are exactly 0.
   - The full d177 run (64 jobs) is queued, with bandit 107/104, capacity 105/103 and similar14 107 first.
-- **Lean** (`PhysicalCommit.lean`). Stated on output powers, so the thresholds are half-power points; registry 824
-  nodes, gen_views OK, standard axioms only.
+- **Lean** (`PhysicalCommit.lean`). Stated on output powers, so the thresholds are half-power points; standard axioms
+  only. "Saturated" means the commit level (0.380, five writes); it is not an EP fixed point (8.9).
   - `physCommitted_smul_iff`: alignment is scale-free.
   - `depress_uncommits` / `failure_uncommits`: one failure takes a register at or below saturation out of the commit
     state.
   - `misaligned_not_physCommitted`: observation registers never commit.
   - `saturated_physCommitted`: a saturated, aligned register is committed.
   - `revising_not_physCommitted` / `revised_physCommitted_of_dominant`: a revision commits once its new code dominates.
+  - Added 2026-10-18 (833 nodes): where an until-says loop stops (`supersede_stop_le`,
+    `supersede_stop_not_physCommitted`, `supersede_band_straddles`, `writes_reach_threshold`; 8.9) and what d178/d180
+    guarantee. `RegState.run_inv`: if every commit and every rewrite of a committed register lands in the physical
+    commit state, every run keeps "committed ⇒ physically committed", so the read misses none (`pc_missing` 0).
+    `RegState.commit_below_breaks`: U3's commit at a stop below threshold breaks it. `committed_failed_gap`: under the
+    invariant, committed and just-failed registers differ by a factor of 2 in power.
 - **What still uses the bit.**
   - The learner keeps its commit bit for the evidence gate (6 consecutive successes; EvidenceGatedRevision) and its
     other decisions (protect, identity, eviction).
@@ -1283,3 +1344,115 @@ Method:
   difference.
 - **Overall.** Across 8 seeds V4 stays within 0.017 of U3 on every suite mean, with no routing or hop decision left to
   the controller. Its gains on the dev seeds were partly seed-specific (as 5.11 found for U).
+
+### 8.9 Derivations: the write's size, the frozen keys, where until-says loops stop (d181, 2026-10-18 night)
+Three things seen in 8.7 follow from the organism's physics. The parameters are the body's (L units supercritical,
+amplitude 1; hidden units bistable with mu_h -0.2, g_h 1, s6_h 1; clamp 96, so a_P = 4.65), the settle's (856 steps at
+dt 0.01; a write's two nudged settles start from the free state, with burn-in 600 and 64 samples every 4 steps, nudge
+±ν/16 per output, T 0.05) and the learner's (η 0.05). An engaged register's hidden units are locked to the cue: cue
+drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured on the free states).
+
+- **The write's size is a finite-time response; there is no saturation** (`EPWriteGrowth.lean`; scratchpad
+  `d181_growth.py`, `d181_reduced.py`).
+  - *Measured.* Clear a captured register's outputs and write toward its own cue's code. 8 registers of two states
+    (bandit 107, capacity 107) give 0.104 / 0.192 / 0.255 / 0.320 / 0.359 after 1–5 writes. The curve then keeps
+    rising: 0.40 / 0.43 / 0.46 / 0.49 / 0.51 / 0.53 / 0.55 after 6–12 writes. 8.7's "EP's writes saturate" was wrong:
+    0.380 is the level after the five writes of a commit streak, and committed registers are not written.
+  - *First write, derived.* With zero output bonds the output phases start uniform. Under the nudge's pull the mean
+    phasor relaxes as m(t) = (c/λ)(1 − e^{−λt}), with c = (ν/16)/2 and λ = T (rotational diffusion). The step in the
+    output current is (√2/8) η a_h (1 − e^{−λt})/λ, which is 0.100 over the sampling window (measured 0.093–0.131).
+    - The equilibrium-susceptibility step would be 0.327. The window reaches only 1 − e^{−λt} ≈ 0.31 of it, so the
+      post-burn-in mean is far from the Gibbs mean that `FiniteTempEP` assumes. This is the
+      `LangevinEstimatorRefinement` burn-in edge, and here it sets the write.
+    - In the short-time limit the step is (√2/8) η a_h t: it does not depend on T or on ν.
+  - *Whole curve.* A reduced simulation of one output unit with the exact dynamics, noise and schedule (hidden units
+    cue-locked at a_h = 1.85) reproduces the curve with no fitted parameter:
+
+    | writes | 1 | 2 | 3 | 4 | 5 | 8 | 12 |
+    |---|---|---|---|---|---|---|---|
+    | reduced model | 0.115 | 0.215 | 0.285 | 0.336 | 0.377 | 0.466 | 0.554 |
+    | measured (cleared outputs, 8 registers) | 0.104 | 0.192 | 0.255 | 0.320 | 0.359 | 0.464 | 0.556 |
+    | d175 live (streak writes) | 0.108 | 0.197 | 0.288 | 0.349 | 0.385 | – | – |
+
+    The writes slow because a stronger register already aligns the outputs in the free state (0.30 → 0.89 over the
+    12 writes) and pulls them back against the away-nudge. They never stop.
+  - *Consequences.*
+    - The commit level is set by commit_streak, η, a_h and the settle schedule, not by a physical fixed point.
+    - A failure (×1/2) leaves a committed register near the 2-write level (0.19 vs 0.197). This is why 8.7 found the
+      couplings unable to tell "two rewarded writes" from "saturated, then one failure".
+    - The half-power threshold 0.269 lies between the 2- and 3-write levels.
+- **EP barely moves the keys** (scratchpad `d181_keyratio.py`).
+  - *Mechanism.* A key entry's contrast is a_P (E₊[w_h] − E₋[w_h])/(2ν). The hidden unit, locked by the cue, responds
+    to the nudge only through the output back-reaction 16|C_lh| a (m₊ − m₋). The response along its phase is opposed
+    by the radial stiffness k = 5a_h⁴ − 3a_h² + 0.2 = 48.5. Predicted key/output ratio:
+    a_P · 16|C_lh| / (a_h k) ≈ 0.147 act.
+  - *Measured.*
+    - The first write moves the key by exactly 0: there are no outputs, so there is no back-reaction.
+    - The systematic part (along K) tracks the prediction: correlation 0.89, about 0.6× its size; 0.015 / 0.028 / 0.042
+      of the output change at act 0.05–0.2 / 0.2–0.35 / 0.35–0.6, against 0.025 / 0.048 / 0.067 predicted.
+    - On top of it is a perpendicular jitter (the hidden phase's stiffness is only D/a ≈ 7.6), 3–4× larger at act > 0.2
+      but zero-mean, so it does not accumulate coherently.
+    - 8.7's "keys about 25× less" (bandit 107 register, act 0.22: predicted 0.033, measured 0.039) is this ratio.
+  - *Consequence for the gap list.* Under EP a cue-locked register's key is nearly frozen. Key learning is the
+    controller's `crm_key`, an explicit running average of hidden × cue correlations. EP cannot take it over at these
+    stiffnesses; a physical replacement needs a weaker cue drive during learning or a separate Hebbian phase.
+- **Until-says loops stop at the competition, not at a strength** (`PhysicalCommit.lean`: `supersede_stop_le`,
+  `supersede_stop_not_physCommitted`, `supersede_band_straddles`).
+  - The supersede loop and the reliable rewrite both write until the register's settle says the target. So they stop
+    within one write of the old code's residual (0.19 after one failure from the commit level). At the growth there
+    (0.06–0.09 per write) the stop band, roughly (0.19, 0.28], straddles the half-power threshold 0.269.
+  - U3's revision-committed registers land in it: 0.20–0.26 in d175, bandit 107's register 4 at 0.220 and bandit 104's
+    register 6 at 0.208. A top-up past the threshold takes one or two writes (`writes_reach_threshold`).
+  - The supersede-to-physical invariant (`RegState.run_inv`) holds when every commit lands in the commit state. d178
+    and d180 enforce that at supersedes. The remaining gap is streak commits below threshold mid-training (capacity
+    103: 0.185), which the hp read excludes at evaluation; the next item explains them.
+- **Cues that share a register write interfering bonds** (`EPWriteGrowth.lean`: `twoCue_normSq`, `twoCue_le_coherent`,
+  `extraWrite_lowers_iff`, `newcomer_lowers_owner`).
+  - *Mechanism.* An engaged register's hidden units lock to the cue at phase arg(K·cue), which differs from cue to
+    cue. The nudge targets the code's absolute phases ((ν/16)e^{i code}), but `decode` is global-phase invariant. So a
+    write for cue k adds a bond increment along c_a ⊗ e^{−iφ_h(k)}. Cue c's drive on the outputs is then proportional
+    to |Σ_k n_k e^{i(φ(c) − φ(k))}|, which is at most the coherent sum; for two cues it is √(n₁² + n₂² + 2n₁n₂ cos Δ).
+  - *The 0.185 streak commit (capacity 103, register 4).* Its six successes came from two cues, 12 (4) and 2 (2), both
+    action 3. Their hidden phases differ by 2.55 rad. Cue 12's drive is aligned with the written bond (1.00) and cue 2's
+    is anti-aligned (−0.83), so cue 2's writes cancelled part of cue 12's. The coherent equivalent is about 1.7 writes
+    (0.17–0.19 on the growth curve; measured 0.185, alignment 0.80 because the incoherent noise remains). Single-cue
+    registers in the same state reach 0.35–0.40. The read still decodes action 3 for both cues (phase-invariant), but
+    with a weak drive.
+  - *Across U3's eight capacity end states* (`d181_shared.py`): registers whose archive holds two or more cues of
+    their action (7 of 49) carry 0.244 against 0.336 for single-cue registers, despite more writes (6.4 vs 5.3). Two
+    of the seven have a cue whose drive is anti-aligned with the bond. The archive keeps only recent successes, so
+    sharing is under-counted.
+  - *Why extra writes swing capacity both ways.* Capacity has 24 cues for 16 registers, so sharing is forced. One more
+    write for cue A lowers cue B's drive exactly when 2n_A + 1 + 2n_B cos Δ < 0. For a newcomer's first write on a
+    register its owner wrote 5 times, that is cos Δ < −1/10, about 47% of random offsets. Interventions that add writes
+    can therefore strengthen some shared cues and weaken others. But the noise replicates (d179n) show that the
+    measured swings of d177 (−0.10 … +0.05) and d178 (−0.17 … +0.07) are mostly the capacity suite's own noise
+    (re-drawn noise alone moves one seed by up to 0.2). The mechanism is real at the register level; its net effect on
+    capacity is not resolved by single runs.
+  - *Physical options, tested at the register level* (d182; `relnudge.py`, scratchpad `d182_alpha.py`). Three nudges,
+    each an exact energy gradient (checked numerically to 1e-11), so EP stays exact. Each was tested on capacity 103's
+    register 4 (cues 12, 2, 12, 2, 12, 12) and on 4 single-cue registers of bandit 107 (cleared outputs):
+
+    | nudge on action writes | energy | single cue, act after 1 / 3 / 5 writes | shared, after the 6 writes |
+    |---|---|---|---|
+    | absolute (current) | −(ν/16) Re Σ w̄_l e^{i code_l} | 0.104 / 0.254 / 0.364 | 0.271 (cue 2's writes: 0.103→0.102, 0.174→0.146) |
+    | phase-relative | −(ν/16) \|Σ w_l e^{−i code_l}\| | 0.024 / 0.099 / 0.256 | 0.331 |
+    | phase-relative + 0.35 absolute | mixture | 0.042 / 0.176 / 0.319 | 0.302 |
+    | **register-referenced** (one hidden unit) | −(ν/16) Re Σ w̄_l e^{i code_l} h₁/a_ref | **0.109 / 0.279 / 0.378** | **0.412** |
+
+    - The phase-relative loss matches the phase-invariant mouth. But its minima form a U(1) family, so the first writes
+      from cleared outputs add in random directions (symmetry breaking) and single-cue registers lag by about 2 writes.
+    - The register-referenced nudge enters the target as a temporary coupling between the engaged register's first
+      hidden unit and the outputs, along the code. The target phase then rotates with the register's own phase, which
+      is cue-specific. A register's two hidden units keep a fixed relative phase across cues, because their keys are
+      carved from the same samples (capacity 103, register 10: δ = −2.90 / −2.91 / −2.93 / −2.91 over four cues). So
+      every cue's write lands on the same bond direction from the first write, and a shared register grows like a
+      single-cue one.
+    - Referencing the mean of the two units fails when δ is near π: the mean cancels (single-cue 0.181 after 5 writes).
+    - Caveat: the register then drives the outputs at its own global phase, while the slow store's patterns are
+      absolute. Settles where both organs drive the outputs could see them disagree in phase. That is the reason to
+      test the whole learner.
+  - **d182b** (`relnudge_arms.RegRefV4`): V4 with the register-referenced nudge on every action-code register write.
+    Observation writes and the store's sleep replay keep the absolute nudge, because the hop re-enters consequence
+    patterns on the clamped sensory layer. Queued on capacity and bandit, seeds 101–108. The pure phase-relative arm
+    (d182, `RelNudgeV4`) is built but not run.
