@@ -1534,6 +1534,16 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     - Whatever changes register allocation moves capacity through this lever, in either direction.
     - Capacity comparisons need several noise realizations per seed, or the number of distinct owned cues as a
       covariate.
+  - *What makes a run end with few owned cues: churn* (237 capacity runs).
+    - A24 correlates with the registers that end committed (r = 0.79) and against recycling (r = −0.58).
+      Duplicate owners barely matter (r = +0.20; −0.016 per duplicate given the committed count, against +0.030 per
+      committed register).
+    - Runs below 0.80 end with 8.3 committed registers after 565 recycles and 8.4 releases. Runs at 0.88 or more end
+      with 13.7 after 318 recycles and 13.1 releases.
+    - Bad runs are churn cascades. Registers that lose their cues are recycled rather than consolidated and
+      released, fewer stay committed, the store must hold more cues and reads them worse, and more cues fail.
+    - This is the register-churn bottleneck of earlier legs, now with the store's load curve as the feedback that
+      makes it cascade.
 - **The store's load curve: examples per cue, and how the refit uses them** (d183; `probe_d183_store_capacity.py`,
   `probe_d183_double_descent.py`, `probe_d183_real_items.py`).
   - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,
