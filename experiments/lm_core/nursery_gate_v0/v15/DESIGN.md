@@ -1308,7 +1308,11 @@ register commits on its 6th consecutive success, and a failure un-commits it and
 
     - On capacity most supersedes already end above threshold after the reliable rewrite.
     - The capacity scores are single realizations, within noise but on the low side.
-  - Near-copy, pressure and the rest of bandit run next; then the remaining suites.
+  - *Bandit, all 8 seeds.*
+    - R5 / R5_SLEEP 6/8 (= V4 and d178); A / B after revision 0.983 / 0.986 (V4 0.984 / 0.987).
+    - pc_missing 0 on every seed: the physical read misses no committed register.
+    - Top-ups fired on 104 and 107 only, one write each. On the other seeds every supersede ended above threshold.
+  - Near-copy and pressure run next, then the remaining suites.
 - **d177: the floor on the output bonds and on the authority path** (`commit_arms.PhysCommitLearnU3b`).
   - The floor writes only the bonds that a failure's depression scales (units × L). It applies the same EP contrast
     toward the taken action's code, masked to the output block, so the key and internal bonds stay as committed. The
