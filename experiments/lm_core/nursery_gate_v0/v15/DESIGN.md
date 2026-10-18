@@ -1629,8 +1629,16 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       - Protecting streaks halves recycling, more registers commit and release, and the churn cascades disappear:
         the worst seed is 0.918.
       - It is a one-line change of the recycling choice, derived from the LRU-thrashing analysis above.
-      - Pending: the noise replicates (k = 1, 2) and the side-effect suites (bandit R5, near-copy, pressure). The
-        policy changes which register is recycled in every suite.
+      - *Noise replicates* (k = 1, 2 on seeds 101 / 105 / 107 / 108):
+        - 101: 0.931 / 0.937 / 0.934 (V4: 0.850 / 0.698 / 0.934);
+        - 105: 0.918 / 0.943 / 0.906 (V4: 0.878 / 0.770 / 0.857);
+        - 107: 0.952 / 0.880 / 0.940 (V4: 0.821 / 0.923 / 0.884);
+        - 108: 0.924 / 0.928 / 0.908 (V4: 0.895 / 0.834 / 0.914).
+
+        Within-seed SD is 0.018 against V4's 0.054. The paired gain over 8 seeds is +0.059 ± 0.010. The gain is
+        robust, and the cascades it removes were most of capacity's noise.
+      - Pending: the side-effect suites (bandit R5, near-copy, pressure). The policy changes which register is
+        recycled in every suite.
   - **d186b** (`alloc_arms.WeakestRecycleV4`): the physical form of d186. Each streak write raises a register's output
     current by about 0.1, so it recycles the uncommitted register with the weakest output bonds (smallest
     along-code current), least recently used among ties. The choice is then read from the couplings, not the streak
