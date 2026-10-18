@@ -1491,7 +1491,11 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
         registers alone read worse. A plausible cost is that the registers now drive the outputs at their own
         global phase while parts of the learner assume absolute output phases: the read's re-entrant beat puts the
         output pattern back on the clamped sensory layer, and organ-on settles add the store's absolute pattern.
-        That is not tested.
+      - *Register-level check of the second* (`probe_d182_organ_conflict.py`; 12 registers of three capacity states,
+        cleared and written 5 times). With the store off, the register reads its own cue at 1.000 (absolute) and
+        0.993 (referenced). With the store on, it reads 0.854 and 0.802. The referenced register's rotated output
+        partly cancels against the store's absolute pattern, so its advantage on shared registers is spent where both
+        organs drive the outputs.
       - Its unstarted capacity replicates were dropped; its bandit and near-copy runs stay queued.
 - **Capacity is set by how many cues the registers hold; the store's load turns each lost register into a collective
   loss** (208 capacity runs on disk, every arm and leg; dev seeds 101–108).
