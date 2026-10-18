@@ -1491,7 +1491,8 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
 
   - *Model.* With n owned cues, a_reg ≈ 0.92 on them, and the store holding m = 24 − n at a_store(m) = 1.20 − 0.032m,
     A = (n·a_reg + m·a_store(m))/24. One more owned cue adds (a_reg − a_store(m) + 0.032m)/24 ≈ 0.015 at m = 10:
-    0.0014 from the cue itself and 0.013 from relieving the store's load on its other cues.
+    0.0014 from the cue itself and 0.013 from relieving the store's load on its other cues. The load works through
+    the archive: the store's cues share its 128 examples, so each extra store cue thins the rest (next item).
   - *Consequences.*
     - Failures are correlated. A run that ends with fewer distinct owned cues (duplicate owners, shared or cancelled
       registers, d181) loses accuracy on every store-held cue at once. This is the cascade behind d179n's observed SD
@@ -1546,23 +1547,42 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       cues no register owns 0.826 vs 0.849. The λ = 1 refit reproduces the runs' store-only accuracy (0.77–0.80).
     - The correlation rule's large advantage needs few examples per cue (the 6-per-cue test above): plausibly the
       bad runs, where many cues share the archive.
+    - *Balance* (`probe_d183_balance.py`). The archive keeps the most recent successes, so items per cue range 2–29.
+      Since per-cue accuracy is concave in the count, the same number of items spread evenly over the same cues reads
+      better on all 8 states: 0.780 → 0.813 (+0.010 … +0.063). That would need a per-cue quota (by prototype, since
+      the learner does not know cue identities), a controller policy. It is noted as an option, not run.
   - *Risk.* Correlation stores blur correlated patterns more than LS does, so near-copy retention is the suite to
     watch.
   - **d183** (`store_arms.HebbRefitV4`): V4 with the correlation refit. The refit's items, scaling, caps and sleep
     acceptance test (slow accuracy must not drop) are V4's. Queued on capacity and near-copy, seeds 101–108.
-- **Why R5 fails on seeds 102 and 106 for every arm: the 10-episode revision budget** (`probe_d184_revision_gate.py`).
-  - *The real runs.* Seed 102 (V4, U3 and the twins) never answered the revised cue with the new action in its 10
-    revision episodes. Seed 106 found it at episode 3, but the new rule did not hold (new 0.12).
-  - *Replay of 102's revision* from U3's captured pre-revision state (capture s2, clock 1152; V4's training is
-    identical). The presentation noise differs from the real run, so this shows the mechanism, not the run itself.
-    - The engaged register (2) fails with the old action.
-    - The CUSUM gains log(1/ε) ≈ 2.3–2.5 per failure (ε 0.04–0.08), so it passes log(1/α) = 4.61 after the 2nd
-      failure. But the reopen also needs the identity confirmation, which looks only at failures 3, 4, 5 (α 0.002) and
-      6 (α 0.044); here it reopened at failure 6.
-    - The revising register found the new action at episode 7 and was superseded with authority.
-    - It then answered 2, 1, 3 over the last three episodes: an until-says stop leaves a weak register (above).
-  - *Reading.* R5 needs reopen (≥ 3, often 6 failures) + discovery (up to 3 tries with exclusion) + a stable
-    superseded register, all within 10 episodes. On seeds where confirmation takes 6 failures there is no margin, and
-    the weak post-supersede register decides the outcome.
-  - d180's top-up acts exactly there (one output-only write past threshold after the supersede episode). d180 on
-    bandit 102 / 106 runs next (d184).
+- **Why R5 fails on seeds 102 and 106 for every arm: the identity guard's power within 10 revision episodes**
+  (`probe_d184_revision_exact.py`, `probe_d184_revision_gate.py`).
+  - *Exact replay.* Reconstruct the suite's stream rng [seed, 7] through A and B training, start from U3's captured
+    pre-revision state (s2, clock 1152; V4's training is identical) and run the 10 revision episodes. Both seeds'
+    real success curves are reproduced exactly.
+  - *Seed 102 (revised cue 1, action 1 → 3; register 2, whose 16 own observations are all cue 1).*
+    - The CUSUM passes log(1/α) = 4.61 from the 3rd counted failure (2.3 per failure; two failures at the evidence
+      floor are not counted).
+    - Every identity look fails to confirm. The positive same-stimulus test gives p = 0.30 / 0.28 / 0.15 at looks
+      3 / 4 / 5 (α 0.002).
+    - At the late look (failure 6, α 0.044) the two-class test's p = 0.028 splits the failures off as a different
+      stimulus. The register keeps its authority.
+    - The split register never wins routing: for the same stimulus the two excess matches tie. So the cue keeps the
+      old action (R5 new 0.000).
+    - d180 = V4 here: no supersede, so no top-up.
+  - *Seed 106.* The register is never confirmed either: no look is reached within the revision (no reopen; 8
+    protected failures). Its three successes come without a supersede, and the new rule does not hold.
+  - *The guard's power, measured* on the captured registers with fresh same-cue presentations as the failures (300
+    trials each):
+
+    | register | confirmed by look 3 / 4 / 5 / 6 | total | false split | undecided after 6 failures |
+    |---|---|---|---|---|
+    | 102 reg 2 | 0.043 / 0.050 / 0.053 / 0.430 | 0.58 | 0.037 | 0.39 |
+    | 101 reg 5 | 0.047 / 0.053 / 0.057 / 0.453 | 0.61 | 0.017 | 0.37 |
+
+    The two-class test is calibrated: P(p ≤ 0.044) = 0.037 / 0.013. Seed 102's split was its designed 4% event.
+  - *Reading.* With this presentation noise (κ 4, a third of sites masked), positive evidence of "same stimulus, not a
+    0.9-overlap near-copy" takes about 6 failures and comes ~60% of the time. R5's 10-episode budget leaves no room for
+    later looks. So R5 ≈ 3/4 on both seed sets is the identity guard's power, as designed (it protects near-copies,
+    v0.12–v0.13), not a read or commit-state effect.
+  - The levers are protocol (more revision episodes) or a more powerful identity statistic, not d176–d180.
