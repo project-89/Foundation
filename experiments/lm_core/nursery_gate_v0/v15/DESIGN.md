@@ -1604,6 +1604,9 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     free, `fn__learners_2s__address` takes the least recently used uncommitted register. With a working set (24
     cues) larger than the pool (16 registers), that is the register whose cue is most overdue, the one about to
     return: classic LRU thrashing. Streaks are cut until enough registers commit to shrink the working set.
+    `RegisterRecycling.lean` proves the core: under LRU with capacity k, a cyclic sequence over n > k items misses
+    on every access (`lru_cyclic_always_misses`; the cache is exactly the last min(k, t) items, `lruRun_eq_window`).
+    The suite's per-day shuffle softens this but does not remove it.
   - **d186** (`alloc_arms.StreakProtectV4`): V4 recycling the uncommitted register with the shortest streak, least
     recently used among ties, so registers close to committing are kept. The diff from the base is exactly that
     choice. Queued on capacity with three noise realizations per seed.

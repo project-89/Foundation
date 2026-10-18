@@ -259,6 +259,7 @@ import Foundation.Rung0_Substrate.StoreIndexRead
 import Foundation.Rung0_Substrate.PhysicalCommit
 import Foundation.Rung0_Substrate.EPWriteGrowth
 import Foundation.Rung0_Substrate.SlowStoreRefit
+import Foundation.Rung0_Substrate.RegisterRecycling
 import Foundation.Rung0_Substrate.SpineNoise
 import Foundation.Rung0_Substrate.SpineStuartLandau
 import Foundation.Rung0_Substrate.SpineSU2
