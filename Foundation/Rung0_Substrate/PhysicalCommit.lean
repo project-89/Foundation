@@ -21,6 +21,8 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
   growth) leaves the alignment condition unchanged; only the strength condition moves.
 * `depress_uncommits`, `failure_uncommits`: a register at or below saturation leaves the commit state after any
   depression whose power factor is below 1/2; one failure of the learner (amplitude × 1/2, power × 1/4) is one.
+  `failure_survives_iff`: without that hypothesis, a register survives one failure exactly when P ≥ 2 Psat (act ≥ 0.537,
+  about 11–12 writes on the measured curve) and it is aligned.
 * `misaligned_not_physCommitted`: a register with less than half its output power along every action code is never
   committed, whatever its strength (the observation-written registers).
 * `saturated_physCommitted`: a register at saturation with at least half its output power along its code is committed.
@@ -82,6 +84,19 @@ powers by `1/4`; a register at or below saturation leaves the commit state. -/
 theorem failure_uncommits {Psat P Q : ℝ} (hsat : 0 < Psat) (hP : P ≤ Psat) :
     ¬ physCommitted Psat ((1 / 2) ^ 2 * P) ((1 / 2) ^ 2 * Q) :=
   depress_uncommits hsat hP (by norm_num) (by norm_num)
+
+/-- **EXACTLY WHICH REGISTERS SURVIVE ONE FAILURE.** The writes do not saturate (EPWriteGrowth; d181: 0.55 after 12
+writes), so `P ≤ Psat` is not automatic. After one failure (powers × 1/4) a register is still physically committed iff
+its along-code power was at least twice the commit level and it was aligned: `2 Psat ≤ P ∧ Q / 2 ≤ P`. On the measured
+growth curve that is act ≥ √2 · 0.380 ≈ 0.537, about 11–12 writes, which only long write loops reach. -/
+theorem failure_survives_iff {Psat P Q : ℝ} :
+    physCommitted Psat ((1 / 2) ^ 2 * P) ((1 / 2) ^ 2 * Q) ↔ 2 * Psat ≤ P ∧ Q / 2 ≤ P := by
+  unfold physCommitted
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨by nlinarith, by nlinarith⟩
+  · rintro ⟨h1, h2⟩
+    exact ⟨by nlinarith, by nlinarith⟩
 
 /-- **MISALIGNED REGISTERS ARE NEVER COMMITTED.** Less than half the output power along the best action code excludes a
 register at any strength (the registers written by observation, whose output lies along consequence patterns). -/
@@ -265,6 +280,11 @@ def node_failure_uncommits : NodeMeta :=
     imports := ["receipt: d175 - on 937 carved registers of U3's captured, end and chain states the output current along the best action code is 0.11/0.20/0.29/0.35/0.39 after 1-5 rewarded writes and 0.381 (median) when committed, 98.6% along one code; observation-written registers carry at most 0.47 of their current along an action code. With the physical commit state in place of the bit the physical read scores R5 3/4 (as the bit), capacity 0.892 vs 0.885, near-copy A kept 0.732 vs 0.698 and S 0.836 vs 0.898 (registers committed by a revision stay below threshold)"],
     title := "One failure of the learner (output bonds x 1/2, output powers x 1/4) takes a register at or below saturation out of the physical commit state (half the saturated along-code power and half its own output power along its best action code)",
     paper := "PhysicalCommit.lean; v15/DESIGN.md section 8.7" }
+
+def node_failure_survives_iff : NodeMeta :=
+  { decl := ``failure_survives_iff, rung := 0, kind := .proven, root := .mathematics,
+    title := "After one failure (output powers x 1/4) a register is still in the physical commit state exactly when its along-code power was at least twice the commit level and it was aligned",
+    paper := "PhysicalCommit.lean; v15/DESIGN.md sections 8.7, 8.9" }
 
 def node_misaligned_not_physCommitted : NodeMeta :=
   { decl := ``misaligned_not_physCommitted, rung := 0, kind := .proven, root := .mathematics,
