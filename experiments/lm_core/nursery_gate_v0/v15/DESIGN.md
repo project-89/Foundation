@@ -1312,7 +1312,10 @@ register commits on its 6th consecutive success, and a failure un-commits it and
     - R5 / R5_SLEEP 6/8 (= V4 and d178); A / B after revision 0.983 / 0.986 (V4 0.984 / 0.987).
     - pc_missing 0 on every seed: the physical read misses no committed register.
     - Top-ups fired on 104 and 107 only, one write each. On the other seeds every supersede ended above threshold.
-  - Near-copy and pressure run next, then the remaining suites.
+  - *Near-copy, all 8 seeds.* A kept / S 0.620 / 0.904, against V4 0.618 / 0.902 and d178 0.632 / 0.901.
+    Training equals V4's wherever no top-up fired (seed 101 identical).
+  - Pressure runs next. On G1 / G2 / chain / composed no supersede ends below threshold (d178 = d176 there), so
+    d180 there is the hp read on V4's training, i.e. d176's numbers; the remainder run will confirm.
 - **d177: the floor on the output bonds and on the authority path** (`commit_arms.PhysCommitLearnU3b`).
   - The floor writes only the bonds that a failure's depression scales (units × L). It applies the same EP contrast
     toward the taken action's code, masked to the output block, so the key and internal bonds stay as committed. The
