@@ -1268,9 +1268,10 @@ register commits on its 6th consecutive success, and a failure un-commits it and
   are unchanged, and every training settle draws different noise. Three realizations each of V4 and d178 on seeds
   101–108 give each seed's noise spread and paired differences. d177c's single draw at clock 900 perturbed only the late
   phase; these perturb the whole run.
-  - *So far* (`summary_d179.py`). V4's within-seed SD is 0.050; its three realizations on seed 105 span 0.770–0.878.
-    d178 − V4, using each seed's mean over its realizations, is −0.005 ± 0.017 over 8 seeds. d178's own within-seed
-    SD is 0.078: its divergent runs sometimes end with far fewer committed registers.
+  - *So far* (`summary_d179.py`). V4's within-seed SD is 0.050. Its three realizations span 0.770–0.878 on seed 105
+    and **0.698–0.934 on seed 101**, so V4 alone produces cascade runs as bad as d178's 0.700.
+  - d178 − V4, using each seed's mean over its realizations, is −0.005 ± 0.015 over 8 seeds. d178's own within-seed
+    SD is 0.076.
   - *Rule for capacity comparisons.* An arm that changes training differs from V4 per seed with SD ≈ √2 × 0.05 ≈
     0.07. On 8 seeds with one realization each, the mean difference has SE ≈ 0.025, so differences below about 0.05
     are unresolved. Read twins (identical training, e.g. V4 vs U3 or d176 where it never wrote) compare the same
@@ -1286,7 +1287,18 @@ register commits on its 6th consecutive success, and a failure un-commits it and
     call writes nothing.
   - Counters `topups`, `topup_writes`, `topup_capped`, `topup_checks`. Capacity results now record supersede and top-up
     counters (`suites_v014.suite_capacity`).
-  - Queued: bandit 107/104 and capacity 108/107 first, the full run after the noise replicates.
+  - *Diagnostics.*
+
+    | run | d180 | V4 | top-ups |
+    |---|---|---|---|
+    | bandit 107: R5 new (after sleep new / old) | 0.942 (0.942 / 0.025), pass | 0.942, pass | 1 write, pc_missing 0 |
+    | bandit 104: R5 new (after sleep new / old) | 0.808 (0.825 / 0.117), pass | 0.817, pass | 1 write, pc_missing 0 |
+    | bandit 102 / 106 | identical to V4 (fail) | fail | none: no supersede happens (8.9) |
+    | capacity 108 / 107 | 0.857 / 0.794 | realizations 0.834–0.914 / 0.821–0.923 | 2 of 7 / 1 of 2 supersedes topped up |
+
+    - On capacity most supersedes already end above threshold after the reliable rewrite.
+    - The capacity scores are single realizations, within noise but on the low side.
+  - Near-copy, pressure and the rest of bandit run next; then the remaining suites.
 - **d177: the floor on the output bonds and on the authority path** (`commit_arms.PhysCommitLearnU3b`).
   - The floor writes only the bonds that a failure's depression scales (units × L). It applies the same EP contrast
     toward the taken action's code, masked to the output block, so the key and internal bonds stay as committed. The
