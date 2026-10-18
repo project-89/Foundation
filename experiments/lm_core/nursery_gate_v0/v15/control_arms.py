@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gated_arms import DriveIndexHopTwinU3  # noqa: E402
 from commit_arms import PhysCommitSupU3  # noqa: E402
 from relnudge_arms import RegRefV4  # noqa: E402
+from alloc_arms import StreakProtectV4  # noqa: E402
 
 
 class DriveIndexHopJoltU3(DriveIndexHopTwinU3):
@@ -61,4 +62,12 @@ class RegRefNoise1V4(NoiseReplicaMixin, RegRefV4):
 
 
 class RegRefNoise2V4(NoiseReplicaMixin, RegRefV4):
+    NOISE_K = 2
+
+
+class StreakProtectNoise1V4(NoiseReplicaMixin, StreakProtectV4):
+    NOISE_K = 1
+
+
+class StreakProtectNoise2V4(NoiseReplicaMixin, StreakProtectV4):
     NOISE_K = 2
