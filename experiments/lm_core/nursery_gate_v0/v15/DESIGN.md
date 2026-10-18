@@ -1345,8 +1345,16 @@ Method:
 - **Overall.** Across 8 seeds V4 stays within 0.017 of U3 on every suite mean, with no routing or hop decision left to
   the controller. Its gains on the dev seeds were partly seed-specific (as 5.11 found for U).
 
-### 8.9 Derivations: the write's size, the frozen keys, where until-says loops stop (d181, 2026-10-18 night)
-Three things seen in 8.7 follow from the organism's physics. The parameters are the body's (L units supercritical,
+### 8.9 Derivations: the EP write, the frozen keys, shared registers, the store's refit (d181–d183, 2026-10-18 night)
+What 8.7 and the capacity runs showed follows from the organism's physics and the store's refit:
+1. the EP write is a finite-time response and never saturates;
+2. EP barely moves keys;
+3. until-says loops stop at the competition;
+4. cues sharing a register write interfering bonds, which a register-referenced nudge removes;
+5. capacity is set by how many cues the registers hold;
+6. the store's load curve is its least-squares refit sitting at its interpolation threshold.
+
+Each item gives its test. The parameters are the body's (L units supercritical,
 amplitude 1; hidden units bistable with mu_h -0.2, g_h 1, s6_h 1; clamp 96, so a_P = 4.65), the settle's (856 steps at
 dt 0.01; a write's two nudged settles start from the free state, with burn-in 600 and 64 samples every 4 steps, nudge
 ±ν/16 per output, T 0.05) and the learner's (η 0.05). An engaged register's hidden units are locked to the cue: cue
@@ -1521,3 +1529,19 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     watch.
   - **d183** (`store_arms.HebbRefitV4`): V4 with the correlation refit. The refit's items, scaling, caps and sleep
     acceptance test (slow accuracy must not drop) are V4's. Queued on capacity and near-copy, seeds 101–108.
+- **Why R5 fails on seeds 102 and 106 for every arm: the 10-episode revision budget** (`probe_d184_revision_gate.py`).
+  - *The real runs.* Seed 102 (V4, U3 and the twins) never answered the revised cue with the new action in its 10
+    revision episodes. Seed 106 found it at episode 3, but the new rule did not hold (new 0.12).
+  - *Replay of 102's revision* from U3's captured pre-revision state (capture s2, clock 1152; V4's training is
+    identical). The presentation noise differs from the real run, so this shows the mechanism, not the run itself.
+    - The engaged register (2) fails with the old action.
+    - The CUSUM gains log(1/ε) ≈ 2.3–2.5 per failure (ε 0.04–0.08), so it passes log(1/α) = 4.61 after the 2nd
+      failure. But the reopen also needs the identity confirmation, which looks only at failures 3, 4, 5 (α 0.002) and
+      6 (α 0.044); here it reopened at failure 6.
+    - The revising register found the new action at episode 7 and was superseded with authority.
+    - It then answered 2, 1, 3 over the last three episodes: an until-says stop leaves a weak register (above).
+  - *Reading.* R5 needs reopen (≥ 3, often 6 failures) + discovery (up to 3 tries with exclusion) + a stable
+    superseded register, all within 10 episodes. On seeds where confirmation takes 6 failures there is no margin, and
+    the weak post-supersede register decides the outcome.
+  - d180's top-up acts exactly there (one output-only write past threshold after the supersede episode). d180 on
+    bandit 102 / 106 runs next (d184).

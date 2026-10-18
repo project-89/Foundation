@@ -31,6 +31,9 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
   `twoCue_le_coherent` (sharing never beats the coherent sum), `extraWrite_lowers_iff` (one more write for cue A lowers
   cue B's drive iff 2n_A + 1 + 2n_B cos Δ < 0), `newcomer_lowers_owner` (a newcomer's first write on a 5-write register
   weakens its owner iff cos Δ < −1/10).
+* The register-referenced nudge (d182b): `regref_increment` (with the target entered as a coupling from the register's
+  first hidden unit, each unit's bond increment is code · e^{−iδ}, free of the cue's drive phase), against
+  `absolute_increment_turns` (the absolute nudge's increment turns with the cue's phase).
 
 RECEIPTS (d181, v15/DESIGN.md section 8.9). At η = 0.05, a_h = 1.85, T = 0.05 and the sampling window t ∈ [6, 8.56]
 (mean e^{−λt} 0.694): (√2/8) η a_h · 0.306/0.05 = 0.100; measured first writes from cleared outputs on 8 registers of two
@@ -203,6 +206,48 @@ theorem newcomer_lowers_owner (Δ : ℝ) :
   rw [extraWrite_lowers_iff]
   constructor <;> intro h <;> linarith
 
+/-! ### The register-referenced nudge writes every cue along one bond (d182b)
+
+A register's two hidden units carry keys carved from the same samples, so `K₂ = e^{iδ} K₁` and any cue drives them at
+phases `φ` and `φ + δ` with `δ` fixed (capacity 103, register 10: δ = −2.90 / −2.91 / −2.93 / −2.91 over four cues). The
+absolute nudge writes the bond of hidden unit `h` along `code · conj(e^{iφ_h})`, which turns with the cue's `φ`. The
+register-referenced nudge (the target as a temporary coupling from hidden unit 1 to the outputs) makes the nudged
+outputs `code · e^{iφ}`, so the increment is `code · e^{iφ} · conj(e^{iφ_h})`: `code` for unit 1 and `code · e^{−iδ}` for
+unit 2, whatever the cue. -/
+
+/-- **THE REFERENCED INCREMENT DOES NOT DEPEND ON THE CUE.** -/
+theorem regref_increment (code : ℂ) (φ δ : ℝ) :
+    code * Complex.exp (φ * Complex.I) * (starRingEnd ℂ) (Complex.exp ((φ + δ : ℝ) * Complex.I)) =
+      code * Complex.exp (-(δ * Complex.I)) := by
+  rw [← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_assoc, ← Complex.exp_add]
+  congr 2
+  push_cast
+  ring
+
+/-- **THE ABSOLUTE INCREMENT DOES.** Under the absolute nudge the increment of hidden unit 1 is `code · e^{−iφ}`: two
+cues whose drive phases differ give increments that differ by the factor `e^{−i(φ₂ − φ₁)}`. -/
+theorem absolute_increment_turns (code : ℂ) (φ₁ φ₂ : ℝ) :
+    code * (starRingEnd ℂ) (Complex.exp (φ₂ * Complex.I)) =
+      Complex.exp (-((φ₂ - φ₁ : ℝ) * Complex.I)) * (code * (starRingEnd ℂ) (Complex.exp (φ₁ * Complex.I))) := by
+  rw [← Complex.exp_conj, ← Complex.exp_conj, map_mul, map_mul, Complex.conj_ofReal, Complex.conj_ofReal, Complex.conj_I]
+  rw [show Complex.exp (-((φ₂ - φ₁ : ℝ) * Complex.I)) * (code * Complex.exp (φ₁ * -Complex.I)) =
+      code * (Complex.exp (-((φ₂ - φ₁ : ℝ) * Complex.I)) * Complex.exp (φ₁ * -Complex.I)) by ring]
+  rw [← Complex.exp_add]
+  congr 2
+  push_cast
+  ring
+
+def node_regref_increment : NodeMeta :=
+  { decl := ``regref_increment, rung := 0, kind := .proven, root := .unrooted,
+    imports := ["receipt: d182 - a register's two hidden units keep a fixed relative phase across cues (keys carved from the same samples; capacity 103 register 10: -2.90/-2.91/-2.93/-2.91); with the target entered as a temporary coupling from hidden unit 1 to the outputs (relnudge.langevin_regref, an exact energy gradient), single-cue growth 0.109/0.206/0.279/0.333/0.378 after 1-5 writes (absolute 0.104/0.194/0.254/0.321/0.364) and a register written by two cues (capacity 103 register 4, cues 12 and 2) 0.412 after 6 writes vs 0.271 absolute"],
+    title := "Under the register-referenced EP nudge the bond increment of each hidden unit is code e^{i phi} conj(e^{i(phi+delta)}) = code e^{-i delta}, independent of the cue's drive phase phi",
+    paper := "EPWriteGrowth.lean; v15/DESIGN.md section 8.9" }
+
+def node_absolute_increment_turns : NodeMeta :=
+  { decl := ``absolute_increment_turns, rung := 0, kind := .proven, root := .mathematics,
+    title := "Under the absolute EP nudge the bond increment code conj(e^{i phi}) turns with the cue's drive phase: two cues' increments differ by the factor e^{-i(phi2 - phi1)}",
+    paper := "EPWriteGrowth.lean; v15/DESIGN.md section 8.9" }
+
 def node_twoCue_normSq : NodeMeta :=
   { decl := ``twoCue_normSq, rung := 0, kind := .proven, root := .mathematics,
     title := "The squared magnitude of n1 + n2 exp(i Delta) is n1^2 + n2^2 + 2 n1 n2 cos Delta (the output bond of a register written by two cues whose hidden phases differ by Delta)",
@@ -266,7 +311,7 @@ def node_firstWrite_lt_equilibrium : NodeMeta :=
 
 def node_firstWrite_equilibrium_ratio : NodeMeta :=
   { decl := ``firstWrite_equilibrium_ratio, rung := 0, kind := .proven, root := .unrooted,
-    imports := ["receipt: d181 - at eta 0.05, measured hidden amplitude a_h 1.85, T 0.05 and the settle's sampling window (burn-in 600 and 64 x 4 steps at dt 0.01; mean exp(-T t) 0.694) the first write is 0.100 against the equilibrium value 0.327; measured first writes from cleared outputs on 8 registers of two captured states (bandit 107, capacity 107) 0.093-0.131, mean 0.104 (d175 live 0.108); a reduced one-output simulation with the exact dynamics and schedule reproduces the measured curve 0.104/0.192/0.255/0.320/0.359 ... 0.556 after 1-5 ... 12 writes (8 registers) (model 0.115/0.215/0.285/0.336/0.377 ... 0.554): no saturation; 0.380 is the five-write commit level"],
+    imports := ["receipt: d181 - at eta 0.05, measured hidden amplitude a_h 1.85, T 0.05 and the settle's sampling window (burn-in 600 and 64 x 4 steps at dt 0.01; mean exp(-T t) 0.694) the first write is 0.100 against the equilibrium value 0.327; varying the burn-in (300 / 600 / 1200 steps) the measured first write is 0.070 / 0.105 / 0.167 (12 writes each) against predicted 0.062 / 0.098 / 0.156 (equilibrium: 0.327 for all); measured first writes from cleared outputs on 8 registers of two captured states (bandit 107, capacity 107) 0.093-0.131, mean 0.104 (d175 live 0.108); a reduced one-output simulation with the exact dynamics and schedule reproduces the measured curve 0.104/0.192/0.255/0.320/0.359 ... 0.556 after 1-5 ... 12 writes (8 registers) (model 0.115/0.215/0.285/0.336/0.377 ... 0.554): no saturation; 0.380 is the five-write commit level"],
     title := "The organism's first EP write on a register's output bonds is the fraction 1 - exp(-lambda t) of the equilibrium-susceptibility write: a finite-time response (0.31 at T = 0.05 and the organism's settle)",
     paper := "EPWriteGrowth.lean; v15/DESIGN.md section 8.9" }
 
