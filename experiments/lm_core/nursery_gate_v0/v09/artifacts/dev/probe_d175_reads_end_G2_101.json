@@ -1,0 +1,86 @@
+{
+ "suite": "G2",
+ "seed": 101,
+ "acc": {
+  "trained": {
+   "bit": 1.0,
+   "hp": 1.0,
+   "half": 1.0,
+   "hp_or_bit": 1.0,
+   "hp_and_bit": 1.0
+  },
+  "held_out": {
+   "bit": 0.875,
+   "hp": 0.875,
+   "half": 0.875,
+   "hp_or_bit": 0.875,
+   "hp_and_bit": 0.875
+  }
+ },
+ "branches": {
+  "trained": {
+   "bit": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0,
+    "hop": 0.0
+   },
+   "hp": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0,
+    "hop": 0.0
+   },
+   "half": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0,
+    "hop": 0.0
+   },
+   "hp_or_bit": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0,
+    "hop": 0.0
+   },
+   "hp_and_bit": {
+    "store": 0.0,
+    "register": 1.0,
+    "novel": 0.0,
+    "hop": 0.0
+   }
+  },
+  "held_out": {
+   "bit": {
+    "store": 0.0,
+    "register": 0.458,
+    "novel": 0.542,
+    "hop": 0.0
+   },
+   "hp": {
+    "store": 0.0,
+    "register": 0.458,
+    "novel": 0.542,
+    "hop": 0.0
+   },
+   "half": {
+    "store": 0.0,
+    "register": 0.458,
+    "novel": 0.542,
+    "hop": 0.0
+   },
+   "hp_or_bit": {
+    "store": 0.0,
+    "register": 0.458,
+    "novel": 0.542,
+    "hop": 0.0
+   },
+   "hp_and_bit": {
+    "store": 0.0,
+    "register": 0.458,
+    "novel": 0.542,
+    "hop": 0.0
+   }
+  }
+ }
+}

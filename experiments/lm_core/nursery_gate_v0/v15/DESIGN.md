@@ -1087,3 +1087,81 @@ sensor's own threshold (1.55, used by physical addressing in learning); the two 
     - it passes R6 on all 4 seeds.
 
     Dev scale only (4 seeds, not registered).
+
+### 8.7 The read's commit bit as a physical state (d175, d176)
+The physical read (V4) lets only committed registers answer its first read. The commit bit is controller state: a
+register commits on its 6th consecutive success, and a failure un-commits it and halves its output bonds.
+
+- **What the bit is in the couplings** (`probe_d175_commit_phys.py stats`). The probe covers 937 carved registers: every
+  d166 capture, the d166 G1/G2/chain end states and the d172 chain states. The composed end states are excluded:
+  probe_d163's `suite_sets` builds a world that does not match the composed suite's, and every read, the bit included,
+  scores chance on it. Define:
+  - `v = C[L, units]`, the register's output couplings;
+  - act = |c_aᴴ v| / 4, the output current along the register's best action code.
+
+  Findings:
+  - **Growth per write.** On uncommitted registers, by streak, act after k rewarded writes is 0.108 / 0.197 / 0.288 /
+    0.349 / 0.385 (k = 1–5).
+  - **Commit level.** Committed registers have median act 0.381 (IQR 0.370–0.392), with median 98.6% of their output
+    current along one code. EP's writes saturate: the contrast vanishes as the free state matches the target.
+    ACT_SAT = 0.380 is the median before the composed states were excluded.
+  - **Observation registers.** Registers written by observation (chain phase A') are strong (σ_max 1.63) but carry at
+    most 0.47 of their current along an action code.
+  - **Separation.** AUC, committed vs not: alignment 0.96, act 0.92.
+- **The physical commit state** (`commit_arms.phys_committed`): act ≥ COMMIT_ACT, with at least 1/√2 of the largest
+  output current along that code. Two thresholds were tried:
+
+  | variant | COMMIT_ACT | meaning |
+  |---|---|---|
+  | hp | 0.380/√2 = 0.269 | half the saturated power; one failure falls below it |
+  | half | 0.190 | half the saturated amplitude; a just-depressed committed register sits on it |
+
+- **d175 offline.** The read is DI_KW_V4 with the variant in place of the bit. States: U3's d166 captures, the d172
+  CHAIN states and the d166 end states.
+
+  | suite | bit | hp | half |
+  |---|---|---|---|
+  | R5 (seed 104 new) | 3/4 (0.817) | 3/4 (0.808) | 3/4 (0.817) |
+  | pressure maint A kept / maint B | 0.691 / 0.984 | 0.692 / 0.977 | 0.691 / 0.984 |
+  | capacity A24 | 0.885 | 0.892 | 0.894 |
+  | near-copy A kept / S | 0.698 / 0.898 | **0.732** / **0.836** | 0.685 / 0.898 |
+  | chain x -> a | 0.966 | 0.966 | 0.951 |
+  | G1 / G2 held-out (end states) | 0.969 / 0.891 | 0.969 / 0.891 | 0.969 / 0.885 |
+
+  - **Where hp and the bit disagree on committed registers.** All 21 such registers (capture states) were committed by
+    a revision or the authority path, on their first success after a depression. They sit at act 0.20–0.26 with alignment 0.93–0.97, and
+    they are right on their own cues. U3's write gate closes at commit, so they never climb.
+  - **Effect of hp.** Excluding these registers costs near-copy S (-0.062) and pressure maint B on seed 104 (-0.028). It
+    gains where they intrude on A cues (near-copy A kept +0.034). Admitting uncommitted registers with 3–5 successes adds
+    capacity +0.007.
+  - **Why half is not the answer.** half keeps these registers, but a saturated register that has just failed sits on
+    its threshold (0.38 × 0.5 = 0.19). At ρ = 0.5 the couplings cannot tell two rewarded writes from saturated-then-one-
+    failure. The last outcome is the one piece of history that the bit carries and the couplings do not.
+- **d176: the physical commit state in both the read and the write gate** (`commit_arms.PhysCommitLearnU3`). The read
+  uses hp, and learning gets a physical write floor: a committed register below COMMIT_ACT is still written on its
+  successes, so a revision-committed register climbs past the read's threshold. Only `episode__V010` differs from U3's,
+  by that one branch. Training therefore differs from U3's, so compare against d166 / d173 on dev seeds and d174 on
+  fresh seeds.
+
+  First checks (live suites):
+
+  | check | U3 | V4 (bit) | d176 |
+  |---|---|---|---|
+  | near-copy seed 102: A kept / S | 0.659 / 0.824 | 0.598 / 0.882 | 0.610 / 0.889 |
+  | bandit seed 104: R5 new | 0.975 | 0.817 | 0.800 (R5 pass) |
+
+  - The S loss of the read-only hp is gone.
+  - Seed 104's margin is the read's (V4's), not the commit state's.
+  - The full d176 (all 8 suites, seeds 101–108; 64 jobs) is queued behind d174.
+- **Lean** (`PhysicalCommit.lean`). Stated on output powers, so the thresholds are half-power points; registry 824
+  nodes, gen_views OK, standard axioms only.
+  - `physCommitted_smul_iff`: alignment is scale-free.
+  - `depress_uncommits` / `failure_uncommits`: one failure takes a register at or below saturation out of the commit
+    state.
+  - `misaligned_not_physCommitted`: observation registers never commit.
+  - `saturated_physCommitted`: a saturated, aligned register is committed.
+  - `revising_not_physCommitted` / `revised_physCommitted_of_dominant`: a revision commits once its new code dominates.
+- **What still uses the bit.**
+  - The learner keeps its commit bit for the evidence gate (6 consecutive successes; EvidenceGatedRevision) and its
+    other decisions (protect, identity, eviction).
+  - In d176 the read no longer reads the bit.

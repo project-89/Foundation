@@ -1,0 +1,221 @@
+"""d175: the read's commit bit replaced by a physical commit state.
+
+The physical read (DI_KW_V4, gated_arms.DriveIndexHopTwinU3) lets only committed registers answer in its first read, and
+the commit bit is controller state. Here the read sees, instead of the bit, a register's PHYSICAL commit state
+(probe_d175_commit_phys, DESIGN.md 8.7): a carved register qualifies when its output current along its best action code
+reaches COMMIT_ACT, with at least half its output power along that code.
+  - The learning rule writes a register's output bonds only on rewarded successes, toward the taken action's code, and
+    halves them on a failure. Its output current along the best code grows 0.11 / 0.20 / 0.29 / 0.35 / 0.39 after 1-5
+    rewarded writes and saturates at the commit point (committed registers: median 0.380, 98% of the current along one
+    code).
+  - COMMIT_ACT = 0.380 / sqrt 2: half the saturated output power. One failure (amplitude x 0.5, a quarter of the power)
+    takes a saturated register below it.
+  - The alignment condition excludes the registers written by observation (chain phase A'): their output lies along the
+    revealed consequence patterns (at most 0.47 of the current along an action code).
+Learning is unchanged (the learner still keeps and uses its bit), so the twin trains exactly as U3 and the scores are a
+paired comparison of the read's qualification rule."""
+import os
+import sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from learner_v015 import NurseryV015U3, L, STEPS, decode, init_state, mouth_scores, organ_off, settle_gated  # noqa: E402
+import gated_read as GR2  # noqa: E402
+from gated_arms import IndexKeysMixin, DI_KW_V4  # noqa: E402
+
+LIDX = np.arange(16, 32)
+ACT_SAT = 0.380
+COMMIT_ACT = ACT_SAT * 2 ** -0.5
+ALIGN_MIN = 2 ** -0.5
+
+
+def phys_committed(org, lr, codes, act_min=COMMIT_ACT, align_min=ALIGN_MIN):
+    """A carved register whose output current along its best action code (|c_a^H v| / 4, v = C[L, units],
+    c_a = exp(i code_a)) reaches act_min, with at least align_min of its largest output current (sigma_max v) along that
+    code. Same rule as probe_d175_commit_phys.phys_committed."""
+    regs = lr._regs(org)
+    carved = np.asarray(lr.carved, bool)
+    c = np.exp(1j * np.asarray(codes))
+    out = np.zeros(carved.size, bool)
+    for w in np.flatnonzero(carved):
+        v = org.C[np.ix_(LIDX, np.atleast_1d(regs[w]))]
+        sig = np.linalg.svd(v, compute_uv=False)[0]
+        act = (np.linalg.norm(np.conj(c) @ v, axis=1) / 4.0).max()
+        out[w] = act >= act_min and act >= align_min * sig
+    return out
+
+
+def _drive_index_phys(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+    """gated_arms._drive_index with the read seeing the physical commit state instead of the learner's bit. The parent's
+    read runs first with the bit (every random stream consumed as the parent consumes it); the bit is restored before
+    returning, so learning never sees the physical state."""
+    base = np.asarray(NurseryV015U3.respond(self, org, cue_idx, cue, mask, world, reps=reps, rng=rng))
+    C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+    if C.shape[0] != base.shape[0] or org.T is None:
+        return base
+    self._di_count = getattr(self, '_di_count', 0) + 1
+    bit = self.committed
+    phys = phys_committed(org, self, world.action_codes, self.COMMIT_ACT)
+    try:
+        self.committed = phys
+        out, br = GR2.drive_index_read(org, self, C, M, world.action_codes, np.random.default_rng([4249, self._di_count]),
+                                       **self.DI_KW)
+    finally:
+        self.committed = bit
+    n = int(C.shape[0])
+    com_bit = np.asarray(self.carved, bool) & np.asarray(bit, bool)
+    self.di_calls = getattr(self, 'di_calls', 0) + n
+    self.di_agree = getattr(self, 'di_agree', 0) + int((out == base).sum())
+    self.di_store = getattr(self, 'di_store', 0) + int(round(br["store"] * n))
+    self.di_novel = getattr(self, 'di_novel', 0) + int(round(br["novel"] * n))
+    self.di_hop = getattr(self, 'di_hop', 0) + int(round(br.get("hop", 0.0) * n))
+    self.pc_extra = getattr(self, 'pc_extra', 0) + int((phys & ~com_bit).sum())     # qualify physically, not by the bit
+    self.pc_missing = getattr(self, 'pc_missing', 0) + int((com_bit & ~phys).sum())  # committed, not physically
+    return out
+
+
+class PhysCommitHopTwinU3(IndexKeysMixin, NurseryV015U3):
+    """Read twin of U3 (d176): DI_KW_V4 (the physical read with the re-entrant beat) with the physical commit state in
+    place of the commit bit."""
+    DI_KW = DI_KW_V4
+    COMMIT_ACT = COMMIT_ACT
+    respond = _drive_index_phys
+
+def phys_committed_units(org, units, codes, act_min=COMMIT_ACT, align_min=ALIGN_MIN):
+    """phys_committed for one register's units."""
+    v = org.C[np.ix_(LIDX, np.atleast_1d(units))]
+    sig = np.linalg.svd(v, compute_uv=False)[0]
+    act = (np.linalg.norm(np.conj(np.exp(1j * np.asarray(codes))) @ v, axis=1) / 4.0).max()
+    return bool(act >= act_min and act >= align_min * sig)
+
+
+class PhysCommitLearnU3(IndexKeysMixin, NurseryV015U3):
+    """d176: U3 with the physical commit state in the read (DI_KW_V4 with phys_committed in place of the bit, as
+    PhysCommitHopTwinU3) AND a physical write floor in learning: a committed register whose output along its code is
+    below COMMIT_ACT is still written on its successes. U3's write gate closes at commit, so a register committed by a
+    revision or the authority path (one write after a depression) stays at 0.20-0.26, below the read's threshold, and the
+    read-only twin loses those registers' cues (d175: near-copy S 0.836 vs 0.898). Training differs from U3's: compare
+    against d166 / d173 (dev seeds) and d174 (fresh seeds).
+    The method below is NurseryV015U3.episode__V010 (learner_v015.py) verbatim except the marked branch."""
+    DI_KW = DI_KW_V4
+    COMMIT_ACT = COMMIT_ACT
+    PHYS_WRITE_FLOOR = True
+    respond = _drive_index_phys
+
+    def episode__V010(self, org, cue_idx, cue, mask, world, reward_fn):
+        if not hasattr(self, 'revising'):
+            self.revising = {}
+        regs = self._regs(org)
+        if self.last_use is None:
+            self.last_use = np.zeros(len(regs), dtype=int)
+        self.clock += 1
+        codes = world.action_codes
+        B = self.reps
+        cue_b, mask_b = (np.repeat(cue, B, axis=0), np.repeat(mask, B, axis=0))
+        if self.frozen:
+            a = int(np.bincount(self.respond(org, cue_idx, cue_b, mask_b, world, rng=org.rng), minlength=4).argmax())
+            r = bool(reward_fn(a))
+            self.log.append((int(cue_idx), a, int(r), -3, 0))
+            return (a, r)
+        full_before = self.committed is not None and not (~self.carved).any()
+        w, familiar = self.address(org, cue, mask, regs)
+        if self.FIX_RECURRENCE and full_before and familiar and w >= 0:
+            self._note_recurrence(int(w))                    # once per episode, true interval (clock already advanced)
+        self._instrument(cue_idx, w, familiar, cue, mask)
+        if w < 0:
+            q = np.zeros(org.N)
+            q[org.body.hidden] -= self.quench
+            free, _ = settle_gated(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=q)
+            a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
+            r = bool(reward_fn(a))
+            if r:
+                self._archive(cue, mask, a, -1)
+                self._proto_update(cue[0], mask[0], a)
+            self.log.append((int(cue_idx), a, int(r), -1, int(self.committed.sum())))
+            return (a, r)
+        self.last_use[w] = self.clock
+        mu_extra = self.engage(org, regs, w)
+        if familiar or not self.arbitrate or org.T is None:
+            ctx = organ_off(org) if familiar and self.arbitrate else __import__('contextlib').nullcontext()
+            with ctx:
+                free, _ = settle_gated(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
+        else:
+            free, _ = settle_gated(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
+            th = np.angle(free[:, L])
+            conf = float(np.abs(np.mean(np.exp(1j * (th[:, None, :] - codes[None, :, :])), axis=2)).max(axis=1).mean())
+            if conf < self.tau_conf:
+                with organ_off(org):
+                    free, _ = settle_gated(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu_extra)
+                self.explored += 1
+            else:
+                self.proposed += 1
+        scores = mouth_scores(free, codes).mean(axis=0)
+        if self.supersede_enabled and w in self.revising:
+            for f in self.revising[w]:
+                scores[f] = -np.inf
+            a = int(np.argmax(scores))
+        elif self._eliminated(w):
+            for f in self._eliminated(w):
+                scores[f] = -np.inf
+            a = int(np.argmax(scores))
+        else:
+            a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
+        r = bool(reward_fn(a))
+        if r and self.use_proto:
+            self._proto_write(w, cue, mask, init=False)
+        was_committed = bool(self.committed[w])
+        if not was_committed:
+            self.crm_key(org, free, regs[w], w)
+            self.carved[w] = True
+        if r:
+            if self.supersede_enabled and w in self.revising:
+                old = self.revising.pop(w)
+                self.archive = [e for e in self.archive if not (e['reg'] == w and e['action'] != a)]
+                self._archive(cue, mask, a, w)
+                self.committed[w] = True
+                self.streak[w] = self.commit_streak
+                with organ_off(org):
+                    self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, mu_extra)
+                if self.REENGAGE_PROVISIONAL and w in getattr(self, 'provisional', set()):
+                    self.provisional.discard(w)              # commit with read authority, no supersede clean-up
+                    self.authority = getattr(self, 'authority', set()) | {w}
+                    self.provisional_commits = getattr(self, 'provisional_commits', 0) + 1
+                else:
+                    if not (self.IDENTITY2_FULL and not self._may_retire(w)):
+                        self._retire_prototypes(cue[0], mask[0], keep_action=a)
+                    self.superseded = getattr(self, 'superseded', 0) + 1
+            elif not was_committed:
+                self._archive(cue, mask, a, w)
+                self.streak[w] += 1
+                if self.streak[w] >= self.commit_streak:
+                    self.committed[w] = True
+                else:
+                    with organ_off(org):
+                        self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, mu_extra)
+            elif self.PHYS_WRITE_FLOOR and not phys_committed_units(org, regs[w], codes, self.COMMIT_ACT):
+                # d176: a committed register below the physical commit threshold keeps its write gate open, so a
+                # register committed by a revision (one write after a depression) climbs to the read's threshold
+                with organ_off(org):
+                    self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, mu_extra)
+                self.floor_writes = getattr(self, 'floor_writes', 0) + 1
+            self._proto_update(cue[0], mask[0], a)
+        else:
+            decision = self._reopen_decision(org, w, a, cue, mask, was_committed, codes)
+            if was_committed and decision == 'protect':
+                self.protected_failures += 1
+                self.log.append((int(cue_idx), a, int(r), 2, int(self.committed.sum())))
+                return (a, r)
+            if was_committed and decision == 'reinforce':
+                self.log.append((int(cue_idx), a, int(r), 4, int(self.committed.sum())))
+                return (a, r)
+            if was_committed:
+                self._maybe_demote(org, w)
+                self.archive = [e for e in self.archive if not (e['reg'] == w and self._cue_cos(e['cue'], e['mask'], cue[0], mask[0]) >= self.theta_new)]
+                if self.supersede_enabled:
+                    self.revising[w] = {a}
+            elif self.supersede_enabled and w in self.revising:
+                self.revising[w].add(a)
+            self.committed[w] = False
+            self.streak[w] = 0
+            self.depress(org, regs[w], free)
+        self.log.append((int(cue_idx), a, int(r), 0 if familiar else 1, int(self.committed.sum())))
+        return (a, r)

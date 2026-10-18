@@ -15,6 +15,9 @@ TRAIN_FIELDS = {
     "pressure": ("maint_released", "maint_consolidated", "nomaint_released", "nomaint_consolidated"),
 }
 NB_KEYS = ("nb_calls", "nb_agree", "nb_fallback")
+# read-side counters (set by answers, not by training) are never compared; a counter missing from an older record is 0
+READ_KEYS = NB_KEYS + ("pr_calls", "pr_agree", "di_calls", "di_agree", "di_store", "di_novel", "di_hop", "pc_extra",
+                       "pc_missing")
 
 
 def load(tags, cls, suite, seed):
@@ -32,7 +35,7 @@ def get(d, f):
         return d
     v = d.get(f)
     if isinstance(v, dict):
-        v = {k: x for k, x in v.items() if k not in NB_KEYS}
+        v = {k: x for k, x in v.items() if k not in READ_KEYS and x != 0}
     return v
 
 
