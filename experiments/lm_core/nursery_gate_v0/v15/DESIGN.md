@@ -1482,9 +1482,17 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     Observation writes and the store's sleep replay keep the absolute nudge, because the hop re-enters consequence
     patterns on the clamped sensory layer. Queued on capacity (three noise realizations) and bandit, seeds 101–108.
     The pure phase-relative arm (d182, `RelNudgeV4`) is built but not run.
-    - *First capacity results* (k = 0; about 510–710 referenced writes per run). Seeds 105 / 107 / 108 give 0.889 /
-      0.865 / 0.939, against V4's per-seed realization means 0.835 / 0.876 / 0.881: +0.034 ± 0.022 (3 seeds).
-      Store-only accuracy is 0.80–0.82. Promising but not resolved; the other seeds and the replicates are running.
+    - **Capacity, all 8 seeds (k = 0; 500–700 referenced writes per run): no gain.**
+      - d182b − V4 per seed: +0.030 / −0.077 / −0.039 / −0.094 / +0.054 / −0.036 / −0.011 / +0.058, mean −0.014 ±
+        0.020. The first three seeds' +0.034 did not hold.
+      - Means over runs: A24 0.863 vs 0.865; registers-only 0.503 vs 0.542; store-only 0.801 vs 0.787; committed
+        registers and owned cues are equal (12.8, 10.9).
+      - The register-level coherence is real (`probe_d182_nudges.py`), but it does not reach capacity, and the
+        registers alone read worse. A plausible cost is that the registers now drive the outputs at their own
+        global phase while parts of the learner assume absolute output phases: the read's re-entrant beat puts the
+        output pattern back on the clamped sensory layer, and organ-on settles add the store's absolute pattern.
+        That is not tested.
+      - Its unstarted capacity replicates were dropped; its bandit and near-copy runs stay queued.
 - **Capacity is set by how many cues the registers hold; the store's load turns each lost register into a collective
   loss** (208 capacity runs on disk, every arm and leg; dev seeds 101–108).
   - *Correlations.* A24 correlates with the number of distinct register-owned cues (r = 0.80) and with the slow
