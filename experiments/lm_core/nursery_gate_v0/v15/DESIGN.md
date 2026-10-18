@@ -1176,7 +1176,7 @@ register commits on its 6th consecutive success, and a failure un-commits it and
     cost (0.800 vs 0.817).
   - **Where the floor did fire.** Capacity fell on both jobs (103: 0.904 vs V4 0.941; 105: 0.820 vs 0.878), and
     similar14 107 S rose (0.917 vs 0.897).
-  - **Lockstep** (`d177_lockstep2.py`, scratchpad). It trains V4 and the floor arm side by side on the capacity suite's
+  - **Lockstep** (`probe_d177_lockstep.py`). It trains V4 and the floor arm side by side on the capacity suite's
     exact protocol: gate_2s.train, a day of 16 per cue then a sleep. States are compared after every episode and sleep.
     - Training is identical until the first floor write: capacity 103 at episode 887 (day 2), capacity 105 at episode
       1190 (day 3). Each is an `episode__V010` floor write that changes only the register's output block.
@@ -1229,7 +1229,7 @@ register commits on its 6th consecutive success, and a failure un-commits it and
 
   - On bandit 104 only `sup_extra` differs among the training counters. The revision curve, authority set and checks
     equal V4's.
-  - **Full run** (8 suites × seeds 101–108; `d178_summary.py`, scratchpad):
+  - **Full run** (8 suites × seeds 101–108; `summary_d178.py`):
 
     | suite | V4 dev | d178 dev | V4 fresh | d178 fresh |
     |---|---|---|---|---|
@@ -1246,7 +1246,7 @@ register commits on its 6th consecutive success, and a failure un-commits it and
       (0.700), 108 -0.172 (0.723)**. On 107 and 108 several cues are answered confidently wrong (below chance, 0.10–0.30)
       by the full read and by the slow store alone, and fewer registers end committed (108: 11 vs 14, with three cues
       owned twice).
-  - **Where d178 first differs from V4 on capacity 108** (d179 lockstep, `d177_lockstep2.py`): episode 723 (day 1), the
+  - **Where d178 first differs from V4 on capacity 108** (d179 lockstep, `probe_d177_lockstep.py`): episode 723 (day 1), the
     run's first supersede (register 8). Every supersede is followed by `_reliable_rewrite__V010v`
     (learner_v015.py:1257), another until-says loop: it writes, with a key re-carve (`crm_key`), until every stored
     evidence presentation says the target.
@@ -1352,8 +1352,8 @@ dt 0.01; a write's two nudged settles start from the free state, with burn-in 60
 ±ν/16 per output, T 0.05) and the learner's (η 0.05). An engaged register's hidden units are locked to the cue: cue
 drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured on the free states).
 
-- **The write's size is a finite-time response; there is no saturation** (`EPWriteGrowth.lean`; scratchpad
-  `d181_growth.py`, `d181_reduced.py`).
+- **The write's size is a finite-time response; there is no saturation** (`EPWriteGrowth.lean`; `probe_d181_growth.py`,
+  `probe_d181_reduced.py`).
   - *Measured.* Clear a captured register's outputs and write toward its own cue's code. 8 registers of two states
     (bandit 107, capacity 107) give 0.104 / 0.192 / 0.255 / 0.320 / 0.359 after 1–5 writes. The curve then keeps
     rising: 0.40 / 0.43 / 0.46 / 0.49 / 0.51 / 0.53 / 0.55 after 6–12 writes. 8.7's "EP's writes saturate" was wrong:
@@ -1365,6 +1365,9 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       post-burn-in mean is far from the Gibbs mean that `FiniteTempEP` assumes. This is the
       `LangevinEstimatorRefinement` burn-in edge, and here it sets the write.
     - In the short-time limit the step is (√2/8) η a_h t: it does not depend on T or on ν.
+    - *Prediction tested* (`probe_d181_burnin.py`; 4 registers × 3 presentations). The step should follow the
+      nudged settles' burn-in. Burn-in 300 / 600 / 1200 steps gives 0.070 ± 0.003 / 0.105 ± 0.005 / 0.167 ± 0.004,
+      against 0.062 / 0.098 / 0.156 predicted. The equilibrium account predicts 0.327 for all three.
   - *Whole curve.* A reduced simulation of one output unit with the exact dynamics, noise and schedule (hidden units
     cue-locked at a_h = 1.85) reproduces the curve with no fitted parameter:
 
@@ -1381,7 +1384,7 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     - A failure (×1/2) leaves a committed register near the 2-write level (0.19 vs 0.197). This is why 8.7 found the
       couplings unable to tell "two rewarded writes" from "saturated, then one failure".
     - The half-power threshold 0.269 lies between the 2- and 3-write levels.
-- **EP barely moves the keys** (scratchpad `d181_keyratio.py`).
+- **EP barely moves the keys** (`probe_d181_keyratio.py`).
   - *Mechanism.* A key entry's contrast is a_P (E₊[w_h] − E₋[w_h])/(2ν). The hidden unit, locked by the cue, responds
     to the nudge only through the output back-reaction 16|C_lh| a (m₊ − m₋). The response along its phase is opposed
     by the radial stiffness k = 5a_h⁴ − 3a_h² + 0.2 = 48.5. Predicted key/output ratio:
@@ -1418,7 +1421,7 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     (0.17–0.19 on the growth curve; measured 0.185, alignment 0.80 because the incoherent noise remains). Single-cue
     registers in the same state reach 0.35–0.40. The read still decodes action 3 for both cues (phase-invariant), but
     with a weak drive.
-  - *Across U3's eight capacity end states* (`d181_shared.py`): registers whose archive holds two or more cues of
+  - *Across U3's eight capacity end states* (`probe_d181_shared.py`): registers whose archive holds two or more cues of
     their action (7 of 49) carry 0.244 against 0.336 for single-cue registers, despite more writes (6.4 vs 5.3). Two
     of the seven have a cue whose drive is anti-aligned with the bond. The archive keeps only recent successes, so
     sharing is under-counted.
@@ -1429,7 +1432,7 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     measured swings of d177 (−0.10 … +0.05) and d178 (−0.17 … +0.07) are mostly the capacity suite's own noise
     (re-drawn noise alone moves one seed by up to 0.2). The mechanism is real at the register level; its net effect on
     capacity is not resolved by single runs.
-  - *Physical options, tested at the register level* (d182; `relnudge.py`, scratchpad `d182_alpha.py`). Three nudges,
+  - *Physical options, tested at the register level* (d182; `relnudge.py`, `probe_d182_nudges.py`). Three nudges,
     each an exact energy gradient (checked numerically to 1e-11), so EP stays exact. Each was tested on capacity 103's
     register 4 (cues 12, 2, 12, 2, 12, 12) and on 4 single-cue registers of bandit 107 (cleared outputs):
 
@@ -1456,3 +1459,65 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     Observation writes and the store's sleep replay keep the absolute nudge, because the hop re-enters consequence
     patterns on the clamped sensory layer. Queued on capacity and bandit, seeds 101–108. The pure phase-relative arm
     (d182, `RelNudgeV4`) is built but not run.
+- **Capacity is set by how many cues the registers hold; the store's load turns each lost register into a collective
+  loss** (208 capacity runs on disk, every arm and leg; dev seeds 101–108).
+  - *Correlations.* A24 correlates with the number of distinct register-owned cues (r = 0.80) and with the slow
+    store's accuracy on the cues no register owns (r = 0.95).
+  - *The store's load curve.* The store's accuracy on the cues it must hold falls with how many it holds, by −0.032
+    per extra cue (linear fit; intercept 1.20):
+
+    | owned cues | runs | A24 | store on its cues | full read on owned cues |
+    |---|---|---|---|---|
+    | < 9 | 48 | 0.654 | 0.591 | 0.888 |
+    | 9–10 | 51 | 0.798 | 0.723 | 0.914 |
+    | 11–12 | 76 | 0.873 | 0.838 | 0.916 |
+    | ≥ 13 | 33 | 0.912 | 0.873 | 0.949 |
+
+  - *Model.* With n owned cues, a_reg ≈ 0.92 on them, and the store holding m = 24 − n at a_store(m) = 1.20 − 0.032m,
+    A = (n·a_reg + m·a_store(m))/24. One more owned cue adds (a_reg − a_store(m) + 0.032m)/24 ≈ 0.015 at m = 10:
+    0.0014 from the cue itself and 0.013 from relieving the store's load on its other cues.
+  - *Consequences.*
+    - Failures are correlated. A run that ends with fewer distinct owned cues (duplicate owners, shared or cancelled
+      registers, d181) loses accuracy on every store-held cue at once. This is the cascade behind d179n's observed SD
+      of 2–3× the independent-cue prediction.
+    - Whatever changes register allocation moves capacity through this lever, in either direction.
+    - Capacity comparisons need several noise realizations per seed, or the number of distinct owned cues as a
+      covariate.
+- **The store's load curve is its least-squares refit overfitting** (d183; `probe_d183_store_capacity.py`).
+  - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,
+    on masked cue-pair products → code phasors; scaled to t_cap; entry and row caps), to m cues of a capacity world
+    with 6 presentations each. Then read fresh presentations with the store alone.
+
+    | store accuracy on its m cues (capacity 107) | m = 4 | 8 | 12 | 16 | 20 | 24 |
+    |---|---|---|---|---|---|---|
+    | ridge LS, λ = 1 (the learner's) | 1.00 | 0.99 | 0.83 | 0.66 | 0.58 | 0.55 |
+    | same, no row cap | 1.00 | 0.97 | 0.81 | 0.39 | 0.39 | 0.34 |
+    | ridge LS, λ = 100 | 1.00 | 1.00 | 0.98 | 0.94 | 0.90 | 0.84 |
+    | correlation (Hebbian) T ∝ XᴴY | 1.00 | 1.00 | 0.99 | 0.94 | 0.93 | 0.83 |
+    | λ = 1 with 16 presentations per cue | 1.00 | 0.91 | 0.94 | 0.89 | 0.85 | 0.88 |
+
+    - The λ = 1 curve is the in-run load curve above: store cues read at 0.84 when the store holds 12–13 of them and
+      0.59 when it holds 15 or more.
+    - Seeds 101 / 103 / 105 give the same shape. At 24 cues: λ = 1 0.50–0.57; λ = 10 0.73–0.76; λ = 30 0.78–0.84;
+      λ = 100 0.83–0.88; Hebbian 0.80–0.87.
+  - *Reading.* With the 4–6 noisy, masked examples per cue that the archive holds, the 120-parameter LS fit per
+    output overfits. The ridge limit, the plain correlation of pair products with codes, nearly doubles the store's
+    effective capacity. It also needs no matrix solve: it is the outer-product rule that a correlation-based replay
+    accumulates, so it is a step toward physics.
+  - *Why λ = 1 overfits: the refit sits at its interpolation threshold* (`probe_d183_double_descent.py`). Each
+    output row is a fit of D = 120 pair features to N = m × n_ex examples. For every m tested, store accuracy dips at
+    N ≈ 120 and recovers with more data, the double-descent peak of a weakly regularized LS fit:
+
+    | m cues | N = 48 | 96 | 120 | 144 | 240 | 480 |
+    |---|---|---|---|---|---|---|
+    | 8 | 0.975 | 0.925 | **0.879** | 0.946 | 0.979 | 0.992 |
+    | 12 | 0.897 | 0.778 | **0.778** | 0.814 | 0.944 | 0.978 |
+    | 24 | 0.589 | 0.540 | **0.503** | 0.550 | 0.729 | 0.858 |
+
+    The learner's archive holds 128 items (capacity runs: archive_len 128), plus a few protected and consolidated
+    examples. So its sleep refit runs almost exactly at N ≈ D, the worst place on the curve. Strong ridge or the
+    correlation rule removes the peak; so would an archive several times larger than D.
+  - *Risk.* Correlation stores blur correlated patterns more than LS does, so near-copy retention is the suite to
+    watch.
+  - **d183** (`store_arms.HebbRefitV4`): V4 with the correlation refit. The refit's items, scaling, caps and sleep
+    acceptance test (slow accuracy must not drop) are V4's. Queued on capacity and near-copy, seeds 101–108.
