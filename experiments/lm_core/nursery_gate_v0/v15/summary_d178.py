@@ -1,4 +1,4 @@
-"""Suite means for U3, V4, d177 and d178 on dev seeds 101-104, fresh seeds 105-108 and all 8 (markdown table).
+"""Suite means for U3, V4, d176-d178, d180, d182b, d183 on dev seeds 101-104, fresh seeds 105-108 and all 8 (markdown table).
 argv: [arms ...] (default U3 V4 d177 d178)"""
 import json, os, sys  # noqa: E401
 import numpy as np
@@ -14,6 +14,9 @@ ARMS = {
     "d176": lambda s, sd: ("d176_physcommit_learn", "PhysCommitLearnU3"),
     "d177": lambda s, sd: ("d177_physcommit_out", "PhysCommitLearnU3b"),
     "d178": lambda s, sd: ("d178_physcommit_sup", "PhysCommitSupU3"),
+    "d180": lambda s, sd: ("d180_physcommit_topup", "PhysCommitTopUpU3"),
+    "d182b": lambda s, sd: ("d182b_regref", "RegRefV4"),
+    "d183": lambda s, sd: ("d183_hebb_store", "HebbRefitV4"),
 }
 
 
