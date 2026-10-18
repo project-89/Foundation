@@ -1613,13 +1613,24 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
   - **d186** (`alloc_arms.StreakProtectV4`): V4 recycling the uncommitted register with the shortest streak, least
     recently used among ties, so registers close to committing are kept. The diff from the base is exactly that
     choice. Queued on capacity with three noise realizations per seed.
-    - *First results* (k = 0). Seeds 101 / 107 score **0.931 / 0.952**, against V4's realizations 0.850 / 0.698 /
-      0.934 and 0.821 / 0.923 / 0.884: +0.090 ± 0.014 on the realization means.
-    - Recycles are 176 / 165 (V4's realizations on these seeds: 336–661 / 209–600). Committed registers 14 / 15,
-      owned cues 12 / 14.
-    - This is the predicted mechanism: protecting streaks breaks the thrashing, fewer recycles let more registers
-      commit, and the store holds fewer cues. The other seeds, the replicates and the side-effect suites (bandit,
-      near-copy, pressure) are queued.
+    - **Capacity, all 8 seeds (k = 0): 0.931 / 0.934 / 0.955 / 0.919 / 0.918 / 0.956 / 0.952 / 0.924, mean 0.936.**
+
+      | capacity A24 | V4 (20 runs: 3 realizations on most seeds) | d186 (8 runs) |
+      |---|---|---|
+      | mean | 0.869 | **0.936** |
+      | worst run | 0.698 | **0.918** |
+      | SD across runs | 0.059 | 0.016 |
+      | recycles | 397 | 204 |
+      | committed registers / owned cues | 12.8 / 11.0 | 14.9 / 11.9 |
+      | releases | 12.8 | 16.0 |
+      | store alone | 0.788 | 0.814 |
+
+      - Paired against V4's per-seed realization means: +0.062 ± 0.009, positive on every seed (+0.033 … +0.104).
+      - Protecting streaks halves recycling, more registers commit and release, and the churn cascades disappear:
+        the worst seed is 0.918.
+      - It is a one-line change of the recycling choice, derived from the LRU-thrashing analysis above.
+      - Pending: the noise replicates (k = 1, 2) and the side-effect suites (bandit R5, near-copy, pressure). The
+        policy changes which register is recycled in every suite.
   - **d186b** (`alloc_arms.WeakestRecycleV4`): the physical form of d186. Each streak write raises a register's output
     current by about 0.1, so it recycles the uncommitted register with the weakest output bonds (smallest
     along-code current), least recently used among ties. The choice is then read from the couplings, not the streak
