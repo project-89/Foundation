@@ -1175,11 +1175,24 @@ register commits on its 6th consecutive success, and a failure un-commits it and
     committed register below threshold in that state. Dev seed 104 has the same signature (pc_missing 31) and a smaller
     cost (0.800 vs 0.817).
   - **Where the floor did fire.** Capacity fell on both jobs (103: 0.904 vs V4 0.941; 105: 0.820 vs 0.878), and
-    similar14 107 S rose (0.917 vs 0.897). The floor used the learner's full write, which also writes the register's key
-    (sensory -> register) and so can change routing. The cause of the capacity loss is not isolated.
+    similar14 107 S rose (0.917 vs 0.897).
+  - **Lockstep** (`d177_lockstep2.py`, scratchpad). It trains V4 and the floor arm side by side on the capacity suite's
+    exact protocol: gate_2s.train, a day of 16 per cue then a sleep. States are compared after every episode and sleep.
+    - Training is identical until the first floor write: capacity 103 at episode 887 (day 2), capacity 105 at episode
+      1190 (day 3). Each is an `episode__V010` floor write that changes only the register's output block.
+    - The register written in 103 (cue 12's) was committed by the ordinary six-success streak, at act 0.185 with
+      alignment 0.80. So committed registers can sit below COMMIT_ACT mid-training on the ordinary path too. d175's
+      finding (only revision- and authority-committed registers below threshold) holds at the captured evaluation
+      points, not throughout training.
+    - The learner's full write does touch the key, but about 25× less than the outputs (one write on bandit 107's
+      register: key 1.2e-3, outputs 3.1e-2). In capacity 103, d176's full-write floor and d177's output-only floor gave
+      results identical in every field.
+    - The capacity loss follows from these floor writes. Whether it is systematic or the suite's sensitivity to any
+      change in trajectory is open; d177's other capacity seeds will tell.
 - **d177: the floor on the output bonds and on the authority path** (`commit_arms.PhysCommitLearnU3b`).
   - The floor writes only the bonds that a failure's depression scales (units × L). It applies the same EP contrast
-    toward the taken action's code, masked to the output block, so the key and internal bonds stay as committed.
+    toward the taken action's code, masked to the output block, so the key and internal bonds stay as committed. The
+    lockstep above shows this changes little relative to d176's full write.
   - It applies in `_authority_episode` too. That method is copied verbatim except the floor branch, and the diff against
     learner_v015 shows only that branch.
   - d176's floor branch now calls a `_floor_write` method with the same calls in the same order, so d176's behavior is

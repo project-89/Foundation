@@ -234,11 +234,11 @@ class PhysCommitLearnU3b(PhysCommitLearnU3):
     then on its episodes go through _authority_episode (learner_v015.py:530, dispatched at 1930), which writes nothing on
     a success. Bandit 107: the revised register (authority, 0.220) stayed below COMMIT_ACT, the physical read left it out
     and the cue fell back to the old rule (R5 new 0.000; floor_writes 0, training identical to d174's). Where d176's
-    floor did fire (capacity 103/105, similar14 107) it used the full write, which also writes the register's key
-    (sensory -> register) and so can change routing; capacity fell 0.04-0.06 on both (cause not isolated). Here the
-    floor writes only the bonds
-    a failure's depression scales (depress__RewardSegEP: units x L): the same EP contrast toward the taken action's
-    code, masked to the output block, so the key and the register's internal bonds stay as committed."""
+    floor did fire (capacity 103/105, similar14 107; on streak-committed registers below COMMIT_ACT mid-training, per the
+    lockstep in DESIGN 8.7) capacity fell 0.04-0.06. Here the floor writes only the bonds a failure's depression scales
+    (depress__RewardSegEP: units x L): the same EP contrast toward the taken action's code, masked to the output block.
+    The learner's full write moves the key about 25x less than the outputs, so this differs little from d176's floor
+    (capacity 103: identical results)."""
 
     def _floor_write(self, org, free, units, cue_b, mask_b, target, mu_extra):
         """write__V010j (its pending output clear, then write__TwoSystemEP's EP contrast toward target) with the update
