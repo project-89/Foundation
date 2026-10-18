@@ -1165,3 +1165,38 @@ register commits on its 6th consecutive success, and a failure un-commits it and
   - The learner keeps its commit bit for the evidence gate (6 consecutive successes; EvidenceGatedRevision) and its
     other decisions (protect, identity, eviction).
   - In d176 the read no longer reads the bit.
+
+### 8.8 Fresh dev seeds 105–108: the physical read holds; the G1 lead was seed-specific (d174)
+Method:
+- U3 (d174_u3_fresh, d166's layout) and the physical read with the re-entrant beat (V4, d174_drivehop_fresh) were run
+  on dev seeds 105–108 at f = 11/16.
+- Neither the read nor the beat was developed on these seeds.
+- Training is identical between the two on all 8 suites × 4 seeds:
+  - check_twin_identity on capacity, similar14, bandit, pressure and composed;
+  - train_success, T_absmean and the training counters on G1, G2 and chain.
+
+| suite | U3 | V4 | Δ fresh | Δ dev (8.6) |
+|---|---|---|---|---|
+| revision R5 / R5_SLEEP | 3/4 / 3/4 | 3/4 / 3/4 | = | = |
+| A / B after revision | 0.962 / 0.972 | 0.979 / 0.986 | +0.017 / +0.014 | +0.010 / +0.008 |
+| pressure maint A kept / maint B | 0.683 / 0.945 | 0.666 / 0.978 | -0.017 / +0.033 | -0.006 / +0.046 |
+| capacity A24 | 0.883 | 0.879 | -0.004 | +0.010 |
+| near-copy A kept / S | 0.527 / 0.838 | 0.539 / 0.910 | +0.012 / +0.072 | -0.011 / +0.063 |
+| composed A final kept | 0.983 | 0.981 | -0.002 | +0.004 |
+| G1 / G2 held-out | 0.981 / 0.884 | 0.974 / 0.920 | -0.007 / +0.036 | +0.037 / +0.078 |
+| chain: chained x -> a (controls) | 0.982 (0.253 / 0.216) | 0.969 (0.245 / 0.193): R6 4/4 | -0.013 | -0.016 |
+
+- **Consistent on both seed sets.**
+  - V4 is ahead on near-copy S, pressure maint B, G2 held-out and A/B after revision.
+  - It trails slightly on chaining (-0.01 to -0.02, R6 4/4 on both) and on pressure A kept.
+  - It passes R5 on the same 3 of 4 seeds as U3. On the fresh seeds the failing seed is 106, a training failure, as seed
+    102 is on the dev seeds.
+- **Seed-specific.**
+  - The dev seeds' G1 lead (+0.037): U3 reaches 0.981 here, V4 0.974.
+  - Capacity +0.010 becomes -0.004.
+  - Near-copy A kept -0.011 becomes +0.012.
+- **Both reads are weak on near-copy retention here.** A kept is 0.53–0.54 on the fresh seeds against 0.70 on the dev
+  seeds (seed 108: 0.34 / 0.41). The dev seeds flattered this measure for both reads, so it is a learner limit, not a read
+  difference.
+- **Overall.** Across 8 seeds V4 stays within 0.017 of U3 on every suite mean, with no routing or hop decision left to
+  the controller. Its gains on the dev seeds were partly seed-specific (as 5.11 found for U).
