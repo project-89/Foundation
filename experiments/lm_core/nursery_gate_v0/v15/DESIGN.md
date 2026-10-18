@@ -1276,6 +1276,16 @@ register commits on its 6th consecutive success, and a failure un-commits it and
     0.07. On 8 seeds with one realization each, the mean difference has SE ≈ 0.025, so differences below about 0.05
     are unresolved. Read twins (identical training, e.g. V4 vs U3 or d176 where it never wrote) compare the same
     states and are not affected.
+  - *Earlier claims this touches.* These compared training-changing arms on capacity with one run per seed on 4 seeds
+    (SE of the mean difference ≈ 0.035):
+    - 5.9: FIX_REPURPOSE "lifts capacity", mean +0.021, worst seed 0.777 → 0.851;
+    - 7.9: the online-only store, −0.021;
+    - 7.13: physical addressing, −0.021, worst 0.801;
+    - 7.19: the drive-read training arms;
+    - 7.10 / 7.12: the CLS arms, +0.05, are borderline.
+
+    They are within or at this noise. The fixes were adopted for their bug-level reasons as well, and nothing here
+    reverses a decision, but their capacity effects are unmeasured, not shown.
 - **d180: the top-up at the end of the supersede episode** (`commit_arms.PhysCommitTopUpU3`).
   - Training is V4's through the whole episode, reliable rewrite included.
   - Afterwards, if the episode superseded, surprise-granted or recall-fixed a register (counters `superseded`,
