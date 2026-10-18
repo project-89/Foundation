@@ -1088,7 +1088,7 @@ sensor's own threshold (1.55, used by physical addressing in learning); the two 
 
     Dev scale only (4 seeds, not registered).
 
-### 8.7 The read's commit bit as a physical state (d175, d176)
+### 8.7 The read's commit bit as a physical state (d175–d177)
 The physical read (V4) lets only committed registers answer its first read. The commit bit is controller state: a
 register commits on its 6th consecutive success, and a failure un-commits it and halves its output bonds.
 
@@ -1143,16 +1143,50 @@ register commits on its 6th consecutive success, and a failure un-commits it and
   by that one branch. Training therefore differs from U3's, so compare against d166 / d173 on dev seeds and d174 on
   fresh seeds.
 
-  First checks (live suites):
+  First checks (live suites; the full run reproduced both exactly):
 
   | check | U3 | V4 (bit) | d176 |
   |---|---|---|---|
   | near-copy seed 102: A kept / S | 0.659 / 0.824 | 0.598 / 0.882 | 0.610 / 0.889 |
   | bandit seed 104: R5 new | 0.975 | 0.817 | 0.800 (R5 pass) |
 
-  - The S loss of the read-only hp is gone.
-  - Seed 104's margin is the read's (V4's), not the commit state's.
-  - The full d176 (all 8 suites, seeds 101–108; 64 jobs) is queued behind d174.
+  Full run (8 suites × seeds 101–108):
+
+  | suite | U3 dev | V4 dev | d176 dev | U3 fresh | V4 fresh | d176 fresh |
+  |---|---|---|---|---|---|---|
+  | R5 | 3/4 | 3/4 | 3/4 | 3/4 | 3/4 | **2/4** (107 new 0.000) |
+  | pressure maint A kept / maint B | 0.692 / 0.937 | 0.686 / 0.983 | 0.689 / 0.975 | 0.683 / 0.945 | 0.666 / 0.978 | 0.667 / 0.978 |
+  | capacity A24 | 0.877 | 0.887 | 0.882 | 0.883 | 0.879 | **0.858** |
+  | near-copy A kept / S | 0.707 / 0.832 | 0.696 / 0.895 | 0.718 / 0.899 | 0.527 / 0.838 | 0.539 / 0.910 | 0.543 / 0.916 |
+  | composed A final kept | 0.978 | 0.982 | 0.983 | 0.983 | 0.981 | 0.979 |
+  | G1 / G2 held-out | 0.953 / 0.859 | 0.990 / 0.937 | 0.997 / 0.936 | 0.981 / 0.884 | 0.974 / 0.920 | 0.988 / 0.920 |
+  | chain x -> a | 0.977 | 0.961 | 0.961 | 0.982 | 0.969 | 0.969 |
+
+  - **The floor almost never fired.** `floor_writes` is 0 in every bandit, G1, G2 and chain job. check_twin_identity
+    against V4 finds training identical in all but three jobs: capacity 103, capacity 105 and similar14 107. Everywhere
+    else d176 is the read-only hp twin.
+  - **Why: the registers it was built for take another path.** A supersede writes only until the register's own settle
+    says the new action (learner_v015.py:1954), then grants it authority. From then on its episodes go through
+    `_authority_episode` (learner_v015.py:530, dispatched at 1930), which writes nothing on a success. The floor sits in
+    `episode__V010`, so it never sees them.
+  - **Bandit 107 (the R5 failure).** Training is identical to V4's. In U3's captured post-revision state, the revised
+    register (register 4, authority) carries 0.220 along the new code (alignment 0.97), below COMMIT_ACT. hp leaves it
+    out of the first read, and the cue falls back to the old rule (new 0.000; V4 0.942, U3 0.833). It is the only
+    committed register below threshold in that state. Dev seed 104 has the same signature (pc_missing 31) and a smaller
+    cost (0.800 vs 0.817).
+  - **Where the floor did fire.** Capacity fell on both jobs (103: 0.904 vs V4 0.941; 105: 0.820 vs 0.878), and
+    similar14 107 S rose (0.917 vs 0.897). The floor used the learner's full write, which also writes the register's key
+    (sensory -> register) and so can change routing. The cause of the capacity loss is not isolated.
+- **d177: the floor on the output bonds and on the authority path** (`commit_arms.PhysCommitLearnU3b`).
+  - The floor writes only the bonds that a failure's depression scales (units × L). It applies the same EP contrast
+    toward the taken action's code, masked to the output block, so the key and internal bonds stay as committed.
+  - It applies in `_authority_episode` too. That method is copied verbatim except the floor branch, and the diff against
+    learner_v015 shows only that branch.
+  - d176's floor branch now calls a `_floor_write` method with the same calls in the same order, so d176's behavior is
+    unchanged.
+  - Smoke test on U3's captured bandit-107 state: one floor write takes register 4 from 0.220 to 0.292 (past COMMIT_ACT),
+    and 0.358 / 0.398 after two / three. Only the output block changes; key rows and every other entry are exactly 0.
+  - The full d177 run (64 jobs) is queued, with bandit 107/104, capacity 105/103 and similar14 107 first.
 - **Lean** (`PhysicalCommit.lean`). Stated on output powers, so the thresholds are half-power points; registry 824
   nodes, gen_views OK, standard axioms only.
   - `physCommitted_smul_iff`: alignment is scale-free.

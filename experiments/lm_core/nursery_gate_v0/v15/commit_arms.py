@@ -19,6 +19,7 @@ import sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from learner_v015 import NurseryV015U3, L, STEPS, decode, init_state, mouth_scores, organ_off, settle_gated  # noqa: E402
+from learner_v015 import pair_moments, project  # noqa: E402
 import gated_read as GR2  # noqa: E402
 from gated_arms import IndexKeysMixin, DI_KW_V4  # noqa: E402
 
@@ -100,6 +101,13 @@ class PhysCommitLearnU3(IndexKeysMixin, NurseryV015U3):
     COMMIT_ACT = COMMIT_ACT
     PHYS_WRITE_FLOOR = True
     respond = _drive_index_phys
+
+    def _floor_write(self, org, free, units, cue_b, mask_b, target, mu_extra):
+        """d176's floor write: the learner's full write (write__V010j: the register's key, internal and output bonds).
+        Moved out of the branch below unchanged (same calls, same order) so d177 can replace it."""
+        with organ_off(org):
+            self.write(org, free, units, cue_b, mask_b, target, +1.0, mu_extra)
+        self.floor_writes = getattr(self, 'floor_writes', 0) + 1
 
     def episode__V010(self, org, cue_idx, cue, mask, world, reward_fn):
         if not hasattr(self, 'revising'):
@@ -194,9 +202,7 @@ class PhysCommitLearnU3(IndexKeysMixin, NurseryV015U3):
             elif self.PHYS_WRITE_FLOOR and not phys_committed_units(org, regs[w], codes, self.COMMIT_ACT):
                 # d176: a committed register below the physical commit threshold keeps its write gate open, so a
                 # register committed by a revision (one write after a depression) climbs to the read's threshold
-                with organ_off(org):
-                    self.write(org, free, regs[w], cue_b, mask_b, codes[a], +1.0, mu_extra)
-                self.floor_writes = getattr(self, 'floor_writes', 0) + 1
+                self._floor_write(org, free, regs[w], cue_b, mask_b, codes[a], mu_extra)
             self._proto_update(cue[0], mask[0], a)
         else:
             decision = self._reopen_decision(org, w, a, cue, mask, was_committed, codes)
@@ -218,4 +224,88 @@ class PhysCommitLearnU3(IndexKeysMixin, NurseryV015U3):
             self.streak[w] = 0
             self.depress(org, regs[w], free)
         self.log.append((int(cue_idx), a, int(r), 0 if familiar else 1, int(self.committed.sum())))
+        return (a, r)
+
+
+class PhysCommitLearnU3b(PhysCommitLearnU3):
+    """d177: d176 with the write floor (1) on the register's OUTPUT bonds only and (2) on the authority path too.
+    d176's floor never reached the registers it was built for. A supersede writes only until the register's own settle
+    says the new action (learner_v015.py:1954; 0.20-0.26 along the new code) and grants the register authority; from
+    then on its episodes go through _authority_episode (learner_v015.py:530, dispatched at 1930), which writes nothing on
+    a success. Bandit 107: the revised register (authority, 0.220) stayed below COMMIT_ACT, the physical read left it out
+    and the cue fell back to the old rule (R5 new 0.000; floor_writes 0, training identical to d174's). Where d176's
+    floor did fire (capacity 103/105, similar14 107) it used the full write, which also writes the register's key
+    (sensory -> register) and so can change routing; capacity fell 0.04-0.06 on both (cause not isolated). Here the
+    floor writes only the bonds
+    a failure's depression scales (depress__RewardSegEP: units x L): the same EP contrast toward the taken action's
+    code, masked to the output block, so the key and the register's internal bonds stay as committed."""
+
+    def _floor_write(self, org, free, units, cue_b, mask_b, target, mu_extra):
+        """write__V010j (its pending output clear, then write__TwoSystemEP's EP contrast toward target) with the update
+        masked to the register's output bonds; organ off, as every register write."""
+        with organ_off(org):
+            if getattr(self, '_clear_next', None) is not None:
+                self._clear_outputs(org, self._clear_next)
+                self._clear_next = None
+            phys = org.phys
+            tgt = np.repeat(target[None, :], cue_b.shape[0], axis=0)
+            seed = int(org.rng.integers(2 ** 63))
+            _, s_to = settle_gated(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, tgt, +self.nu, phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=mu_extra)
+            _, s_aw = settle_gated(free, org, np.random.default_rng(seed), STEPS, cue_b, mask_b, tgt, -self.nu, phys.ep_burn_in, phys.ep_samples, phys.ep_stride, mu_extra=mu_extra)
+            contrast = (pair_moments(s_to) - pair_moments(s_aw)) / (2.0 * self.nu)
+            W = np.zeros((org.N, org.N), dtype=bool)
+            W[np.ix_(units, LIDX)] = True
+            W[np.ix_(LIDX, units)] = True
+            org.C = project(np.where(W, org.C + self.eta * contrast, org.C), org.mask, org.body.hermitian, phys.entry_cap)
+        self.floor_writes = getattr(self, 'floor_writes', 0) + 1
+
+    def _authority_episode(self, org, cue_idx, cue, mask, world, reward_fn, w, t):
+        """NurseryV015U3._authority_episode (_authority_episode__V010w, learner_v015.py:530) verbatim except the marked
+        branch: a success on an authority register below COMMIT_ACT gets the floor write."""
+        regs = self._regs(org)
+        codes = world.action_codes
+        B = self.reps
+        cue_b, mask_b = (np.repeat(cue, B, 0), np.repeat(mask, B, 0))
+        self.clock += 1
+        self.last_use[w] = self.clock
+        mu = self.engage(org, regs, w)
+        with organ_off(org):
+            free, _ = settle_gated(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu)
+        a = int(np.bincount(decode(free[:, L], codes), minlength=4).argmax())
+        r = bool(reward_fn(a))
+        if r:
+            self._proto_update(cue[0], mask[0], a)
+            if self.PHYS_WRITE_FLOOR and not phys_committed_units(org, regs[w], codes, self.COMMIT_ACT):
+                # d177: an authority register below the physical commit threshold is written on its successes
+                self._floor_write(org, free, regs[w], cue_b, mask_b, codes[a], mu)
+                self.floor_auth = getattr(self, 'floor_auth', 0) + 1
+        elif a != t:
+            n = 0
+            self._sup_target = t
+            while n < self.SUPERSEDE_BUDGET and self._register_says(org, cue_b, mask_b, regs, w, codes) != t:
+                with organ_off(org):
+                    f2, _ = settle_gated(init_state(org.rng, B, org.N), org, org.rng, STEPS, cue_b, mask_b, mu_extra=mu)
+                    self.write(org, f2, regs[w], cue_b, mask_b, codes[t], +1.0, mu)
+                n += 1
+            self.recall_fixes = getattr(self, 'recall_fixes', 0) + 1
+        elif self._last_match < self._evidence_match_floor(w):
+            self.protected_failures += 1
+        else:
+            eps = self._run_eps(w)
+            self.cus[w] = self.cus.get(w, 0.0) + np.log(1.0 / max(eps, 1e-06))
+            if self.cus[w] >= np.log(1.0 / self.ALPHA) and self._confirm_change(w):
+                self.cus[w] = 0.0
+                self.cusum_reopens = getattr(self, 'cusum_reopens', 0) + 1
+                self._maybe_demote(org, w)
+                self.archive = [e for e in self.archive if not (e['reg'] == w and e['action'] == t)]
+                self.committed[w] = False
+                self.streak[w] = 0
+                self.revising[w] = {a}
+                self.authority.discard(w)
+                self.auth_action.pop(w, None)
+                self.depress(org, regs[w], free)
+            else:
+                self.protected_failures += 1
+        self._last_w = w
+        self.log.append((int(cue_idx), a, int(r), 3, int(self.committed.sum())))
         return (a, r)
