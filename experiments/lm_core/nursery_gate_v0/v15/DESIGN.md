@@ -2503,3 +2503,56 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
   - So 107 sits at the same information limit as the undecided calls (DESIGN 9.10, `IdentityInformationLimit`): with
     6 failures the organism cannot tell "my stimulus changed" from "a near copy arrived", and the two requirements want
     opposite actions on the duplicate.
+
+### 9.26 Attribution of the near-copy costs; d214 (co-tenant splits only)
+
+- **d211 alone (split budget) on near copies:** 102 A 0.725 (d202 0.805), S 0.91; 104 identical to d202 (A 0.893,
+  S 0.78). So d212's S cost on 104 (0.63) comes from split-revises: the copy commits on its first success with a thin
+  key. The budget costs part of 102's A (fewer near-copy splits, more undecided outcomes).
+- **d213 (split-aware read) on near copies:** 101 0.749, 102 **0.476**, 103 0.794 (d202 0.834 / 0.805 / 0.834). After
+  a NEAR-COPY split, noisy A presentations that the size-aware rule puts nearer the copy's split centroid are kept out
+  of A's register at read time. The router's misroute rate (8 %, 20 % above 0.9 overlap; separation report) then
+  becomes a read error.
+- **The observable that separates the two splits:** after a co-tenant's rule changes, the failing stimulus is already
+  in the register's own observations (world 106: 15 of 32 are cue 24, 17 are cue 2); a near copy never is.
+- **d214 `address_arms.CoTenantU3`:** d211 + split-revises + the split-aware read, both only for CO-TENANT splits. At a
+  split, O_F is the own observations nearer to the failures' centroid than to the own centroid (the router's size-aware
+  rule). The split is co-tenant iff |O_F| ≥ k (the register has seen the failing stimulus at least as often as it
+  failed on it) and the angular two-class test does not separate the failures from O_F at the late level. Nothing is
+  tuned.
+- Revision first, then near-copy.
+- **d213 near-copy, all 8 worlds:** A kept 0.749 / 0.476 / 0.794 / 0.763 / 0.847 / 0.758 / 0.607 / 0.519, mean
+  **0.689** (d202 0.795, d212 0.826 on 7). S after S recovers to 0.85–0.96 (d212 0.63–0.87): the read mask gives the
+  copy's presentations to the copy's register, and A's noisy presentations go there too. So d213 buys revision (7/8)
+  with near copies. d214 keeps both mechanisms off near-copy splits.
+- **d212 near-copy, all 8 worlds:** mean 0.804 (108: 0.652, S 0.76), with S after S down to 0.63–0.87.
+- Scoreboard so far (near-copy mean A kept; lowest S after S; revision passes):
+
+  | arm | R4 | S min | R5 |
+  |---|---|---|---|
+  | d196 (angular + levers) | 0.656 | 0.84 | 8/8 |
+  | d202 (+ duplicate hygiene) | 0.795 | 0.78 | 5/8 |
+  | d211 (+ split budget) | (102 0.725, 104 0.893) | 0.78 | 6/8 |
+  | d212 (+ split-revises) | 0.804 | 0.63 | 6/8 |
+  | d213 (+ split-aware read) | 0.689 | 0.85 | 7/8 |
+- **Early regression check, d202 capacity (24 cues):** 101 0.982 (d187b 0.939), 102 0.959 (d187b 0.958). No
+  capacity cost from duplicate hygiene on these worlds. Pressure 101–104 and capacity 103–104 are running.
+- **d214:** revision passes 101–104 and 106. World 106 passes with exactly one co-tenant split (new 0.725). But on the
+  near-copy suite the co-tenant test fires on near-copy splits too (world 101: 5 co-tenant calls; A kept 0.749, the
+  same as d213). Choosing the A observations most like the copy biases the two-class test toward "one stimulus".
+- **d215 `address_arms.CoTenantBandU3`: the co-tenant test by the L1-law band.** An own observation belongs to the
+  failing stimulus iff its match to the failures' centroid reaches θ_hi(k) = (1 + ρ₀)/2 · S(k), the near guard's
+  derived boundary between the same stimulus and a ρ₀-copy. The split is co-tenant iff at least k own observations
+  do. Targeted runs first (bandit 106; near-copy 101, 102, 104).
+- **d215 (band test) fires on near copies too:** world 101 near-copy has 5 of 5 splits co-tenant, A kept 0.749. A
+  single own observation's match to a k-sample centroid spreads too widely, so an original's observations reach the
+  band against its 0.8 copy often enough to count k of them. Its unstarted runs were dropped; five started revision
+  runs were stopped by PID (no orphans).
+- **d216 `address_arms.CoTenantPurityU3`: co-tenancy as the IMPURITY of the register's own population.** For a pure
+  register the mean leave-one-out match of the own observations is S(n − 1) by the L1 law; a register holding two
+  stimuli falls below it. Co-tenant iff the mean is below S(n − 1) by more than z(α_late) standard errors (the sample's
+  own SD). Offline on the W1 world model (`n` 16 / 32):
+  - pure registers are called impure 0.3 % / 0.0 % of the time;
+  - 50/50 two-stimulus registers are detected 100 % / 100 % at code overlap 0.3, 97 % / 99 % at 0.5, 82 % / 91 % at
+    0.67, and 49 % / 67 % at 0.8.
+  - A near copy's original register is pure, so near-copy splits are not co-tenant.

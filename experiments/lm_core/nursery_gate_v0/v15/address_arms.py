@@ -273,3 +273,214 @@ class SplitAwareReadMixin:
 
 class SplitAwareReadU3(SplitAwareReadMixin, SplitRevisesBudgetU3):
     """d213: d212 (duplicate hygiene + split budget + split targets revise) + the split-aware read."""
+
+
+
+class CoTenantMixin:
+    """d214: split-revises (d212) and the split-aware read (d213) apply only to CO-TENANT splits. d213 fixed revision
+    (7/8) but cost near copies (world 102 A kept 0.476): after a near-copy split, noisy A presentations that are nearer
+    (size-aware) to the copy's split centroid are kept out of A's register at read time, and the fast commit leaves the
+    copy with a thin key (d212: S after S 0.63 on 104). The two splits differ in one observable: after a co-tenant's rule
+    changes (world 106: cue 2 shares its register with cue 24), the failing stimulus is already in the register's OWN
+    observations; a near copy never is. Test at the split, with the organism's own machinery: O_F = the own observations
+    nearer to the failures' centroid than to the own centroid (the training router's size-aware rule); the split is a
+    co-tenant split iff |O_F| >= k (the register has seen the failing stimulus at least as often as it failed on it) and
+    the angular two-class test does NOT separate the failures from O_F at the late level (they are one stimulus).
+    Nothing is tuned: k, the router, the statistic and its level are the existing ones."""
+
+    def _confirm_change(self, w):
+        before = int(getattr(self, 'splits_made', 0) or 0)
+        own = list(getattr(self, 'own_list', {}).get(w, []) or [])
+        try:
+            fails = list(self._fails(w))
+        except Exception:
+            fails = []
+        res = super()._confirm_change(w)
+        if int(getattr(self, 'splits_made', 0) or 0) > before and own and len(fails) >= 3:
+            try:
+                O, F = np.stack(own), np.stack(fails)
+                cO = O.sum(0); cO = cO / max(np.linalg.norm(cO), 1e-12)
+                cF = F.sum(0); cF = cF / max(np.linalg.norm(cF), 1e-12)
+                mO = np.abs(O @ np.conj(cO)) - LV.S_law(len(O))
+                mF = np.abs(O @ np.conj(cF)) - LV.S_law(len(F))
+                OF = O[mF > mO]
+                co = False
+                if len(OF) >= max(3, len(F)):
+                    p, _ = super()._two_class_p(OF, F, None)
+                    co = p > self.ALPHA_LATE
+                j = len((getattr(self, 'splits', {}) or {}).get(int(w), [])) - 1
+                if co and j >= 0:
+                    self.cotenant = getattr(self, 'cotenant', set()) | {(int(w), int(j))}
+                    self.cotenant_splits = getattr(self, 'cotenant_splits', 0) + 1
+            except Exception as e:
+                self._cotenant_err = repr(e)
+        return res
+
+
+
+class CoTenantRevisesMixin:
+    """Split-revises (d212) restricted to co-tenant splits."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        a, r = super().episode(org, cue_idx, cue, mask, world, reward_fn)
+        if self.frozen or self.committed is None:
+            return (a, r)
+        w = getattr(self, '_last_w', None)
+        w = -1 if w is None else int(w)
+        if w >= 0 and bool(self.carved[w]) and not bool(self.committed[w]):
+            sr = getattr(self, 'split_reg', {}) or {}
+            co = getattr(self, 'cotenant', set()) or set()
+            keys = [k for k, t in sr.items() if int(t) == w and (int(k[0]), int(k[1])) in co]
+            if keys:
+                act = (getattr(self, 'mem_action', {}) or {}).get(int(keys[0][0]))
+                if not hasattr(self, 'revising'):
+                    self.revising = {}
+                if act is not None and w not in self.revising:
+                    self.revising[w] = {int(act)}
+                    self.split_revisions = getattr(self, 'split_revisions', 0) + 1
+        return (a, r)
+
+
+class CoTenantReadMixin:
+    """The split-aware read (d213) restricted to co-tenant splits: the parent or its split target stays out of the read
+    per presentation only for splits whose failing stimulus was already one of the parent's own stimuli."""
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        sp = getattr(self, 'splits', {}) or {}
+        co = getattr(self, 'cotenant', set()) or set()
+        if not sp or not co or self.committed is None:
+            return super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        sr = getattr(self, 'split_reg', {}) or {}
+        own = getattr(self, 'own_list', {}) or {}
+        sn_all = getattr(self, 'split_n', {}) or {}
+        C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+        U = np.where(M, np.exp(1j * C), 0.0)
+        U = U / np.maximum(np.linalg.norm(U, axis=1, keepdims=True), 1e-12)
+        keep = np.ones((C.shape[0], len(self.carved)), bool)
+        carved, com = np.asarray(self.carved, bool), np.asarray(self.committed, bool)
+        for w, cents in sp.items():
+            w = int(w)
+            o = own.get(w) or []
+            if not carved[w] or not o:
+                continue
+            c = np.sum(o, axis=0)
+            c = c / max(np.linalg.norm(c), 1e-12)
+            m_own = np.abs(U @ np.conj(c)) - LV.S_law(len(o))
+            sn = sn_all.get(w, [])
+            for j, cj in enumerate(cents):
+                if (w, j) not in co:
+                    continue
+                tgt = sr.get((w, j))
+                if tgt is None or tgt == w or not (carved[int(tgt)] and com[int(tgt)]):
+                    continue
+                m_j = np.abs(U @ np.conj(cj)) - LV.S_law(sn[j] if j < len(sn) else self.K_REV)
+                nearer = m_j > m_own
+                keep[nearer, w] = False
+                keep[~nearer, int(tgt)] = False
+        if keep.all():
+            return super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        self.split_read_masks = getattr(self, 'split_read_masks', 0) + int((~keep).any(axis=1).sum())
+        orig = _GR2.register_drive
+        me = self
+
+        def masked(org_, lr_, C_, M_, committed_only=False):
+            d = orig(org_, lr_, C_, M_, committed_only)
+            if lr_ is me and d.shape == keep.shape:
+                return np.where(keep, d, 0.0)
+            return d
+        _GR2.register_drive = masked
+        try:
+            return super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        finally:
+            _GR2.register_drive = orig
+
+
+class CoTenantU3(CoTenantMixin, CoTenantRevisesMixin, CoTenantReadMixin, SplitBudgetDupFreeU3):
+    """d214: d211 (duplicate hygiene + split budget) + split-revises and the split-aware read, both only for co-tenant
+    splits (CoTenantMixin)."""
+
+
+
+class CoTenantBandMixin(CoTenantMixin):
+    """d215: the co-tenant test by the L1-law band. d214's test (own observations nearer the failures' centroid, then the
+    two-class test against them) fired on near-copy splits too (world 101: 5 co-tenant calls, A kept = d213's 0.749):
+    selecting the A observations most like the copy biases that test toward 'one stimulus'. Use the boundary the near
+    guard already derives instead (separation_arms.NearGuardMixin._theta_hi): an own observation belongs to the failing
+    stimulus iff its match to the failures' centroid reaches theta_hi(k) = (1 + rho0)/2 S(k), the midpoint of the
+    same-stimulus match S(k) and a rho0-copy's rho0 S(k). The split is co-tenant iff at least k own observations do
+    (the register has seen the failing stimulus at least as often as it failed on it). A shared register's other
+    stimulus reaches the band about half the time (it IS the failing stimulus); an original's observations against its
+    near copy at rho 0.8 rarely do. Nothing is tuned: rho0, S(k) and k are the existing ones."""
+
+    def _confirm_change(self, w):
+        before = int(getattr(self, 'splits_made', 0) or 0)
+        own = list(getattr(self, 'own_list', {}).get(w, []) or [])
+        try:
+            fails = list(self._fails(w))
+        except Exception:
+            fails = []
+        res = super(CoTenantMixin, self)._confirm_change(w)
+        if int(getattr(self, 'splits_made', 0) or 0) > before and own and len(fails) >= 3:
+            try:
+                O, F = np.stack(own), np.stack(fails)
+                cF = F.sum(0)
+                cF = cF / max(np.linalg.norm(cF), 1e-12)
+                k = len(F)
+                th = 0.5 * (1.0 + float(getattr(self, 'RHO0', 0.9))) * float(LV.S_law(k))
+                m = int((np.abs(O @ np.conj(cF)) >= th).sum())
+                j = len((getattr(self, 'splits', {}) or {}).get(int(w), [])) - 1
+                if m >= k and j >= 0:
+                    self.cotenant = getattr(self, 'cotenant', set()) | {(int(w), int(j))}
+                    self.cotenant_splits = getattr(self, 'cotenant_splits', 0) + 1
+            except Exception as e:
+                self._cotenant_err = repr(e)
+        return res
+
+
+class CoTenantBandU3(CoTenantBandMixin, CoTenantRevisesMixin, CoTenantReadMixin, SplitBudgetDupFreeU3):
+    """d215: d214 with the band-based co-tenant test."""
+
+
+
+class CoTenantPurityMixin(CoTenantMixin):
+    """d216: the co-tenant test as a PURITY test of the register's own population. d214/d215 classified single own
+    observations against the failures' centroid and fired on most near-copy splits (world 101: 5 of 5): one
+    observation's match spreads too widely. A shared register differs in an aggregate the L1 law predicts: for a pure
+    register, the leave-one-out match of each own observation to the sum of the others has mean S(n - 1); for a register
+    holding two stimuli (world 106: cue 2 and cue 24 at code overlap 0.67) the mean falls well below it (about 0.63
+    against 0.71 at n = 32). Rule: at a split, the split is co-tenant iff the own observations' mean leave-one-out match
+    is below S(n - 1) by more than z(alpha_late) standard errors (its own sample SD over sqrt(n)). A near copy's
+    original register is pure, so near-copy splits are never co-tenant. Nothing is tuned: S, alpha_late and the
+    sample's own SD."""
+
+    def _confirm_change(self, w):
+        before = int(getattr(self, 'splits_made', 0) or 0)
+        own = list(getattr(self, 'own_list', {}).get(w, []) or [])
+        res = super(CoTenantMixin, self)._confirm_change(w)
+        if int(getattr(self, 'splits_made', 0) or 0) > before and len(own) >= 4:
+            try:
+                O = np.stack(own)
+                tot = O.sum(0)
+                loo = []
+                for o in O:
+                    r = tot - o
+                    loo.append(abs(np.vdot(r / max(np.linalg.norm(r), 1e-12), o)))
+                loo = np.asarray(loo)
+                n = len(loo)
+                se = float(loo.std(ddof=1)) / np.sqrt(n)
+                from statistics import NormalDist
+                z = NormalDist().inv_cdf(1.0 - float(self.ALPHA_LATE))
+                impure = float(loo.mean()) < float(LV.S_law(n - 1)) - z * se
+                self.purity_checks = getattr(self, 'purity_checks', []) + [(int(w), n, round(float(loo.mean()), 4),
+                                                                           round(float(LV.S_law(n - 1)), 4), round(se, 4), bool(impure))]
+                j = len((getattr(self, 'splits', {}) or {}).get(int(w), [])) - 1
+                if impure and j >= 0:
+                    self.cotenant = getattr(self, 'cotenant', set()) | {(int(w), int(j))}
+                    self.cotenant_splits = getattr(self, 'cotenant_splits', 0) + 1
+            except Exception as e:
+                self._cotenant_err = repr(e)
+        return res
+
+
+class CoTenantPurityU3(CoTenantPurityMixin, CoTenantRevisesMixin, CoTenantReadMixin, SplitBudgetDupFreeU3):
+    """d216: d214 with the purity-based co-tenant test."""
