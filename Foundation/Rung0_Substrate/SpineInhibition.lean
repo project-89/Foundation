@@ -1,5 +1,5 @@
 /-
-Rung 0 (substrate) — BETWEEN-MODULE INHIBITION AS AN ENERGY TERM (PROPOSED SPINE LAW A_inh).
+Rung 0 (substrate) — BETWEEN-MODULE INHIBITION AS AN ENERGY TERM (SPINE LAW A_inh).
 
 THE ORGANISM PIECE (experiments/lm_core/nursery_gate_v0/w1/organism_w1.py `fast_drift`, inherited from v05 `drift`):
 the hidden units are partitioned into modules (registers) m; with the module power `A_m = Σ_{k∈m} |w_k|²`, every hidden
@@ -19,8 +19,7 @@ WHAT IS PROVEN (kernel-checked; Mathlib):
   IS MINUS THE CARTESIAN GRADIENT OF `inhEnergy` (in the metric of SpineStuartLandau / SpineGauge's Cartesian chart).
 * `inhEnergy_nonneg`: for λ ≥ 0 the term is bounded below by 0, so it never breaks the body's coercivity (TG4).
 
-STATUS: PROPOSED. Adding `inhEnergy` to GenViews' `spineRootedObjects` (making it a spine law) is a canon decision
-owed to Michael; until then its nodes are flagged `mathematics`.
+STATUS: ADMITTED. `inhEnergy` is a spine law (A_inh) and in GenViews' `spineRootedObjects` (Michael, 2026-10-19).
 -/
 import Mathlib
 import Foundation.Meta
@@ -164,7 +163,7 @@ theorem inhEnergy_nonneg {lam : ℝ} (hlam : 0 ≤ lam) (mods : Fin M → Finset
   · apply mul_nonneg <;> (unfold modPower; exact Finset.sum_nonneg (fun k _ => Complex.normSq_nonneg _))
   · exact le_refl 0
 
-/-! ## Registered nodes (flagged `mathematics` until `inhEnergy` is admitted as a spine law) -/
+/-! ## Registered nodes -/
 
 def node_modPower_line : NodeMeta :=
   { decl := ``modPower_line, rung := 0, kind := .proven, root := .mathematics,
@@ -172,7 +171,7 @@ def node_modPower_line : NodeMeta :=
     paper := "SpineInhibition.lean" }
 
 def node_inhEnergy_hasDerivAt_line : NodeMeta :=
-  { decl := ``inhEnergy_hasDerivAt_line, rung := 0, kind := .proven, root := .mathematics,
+  { decl := ``inhEnergy_hasDerivAt_line, rung := 0, kind := .proven, root := .rooted,
     title := "The directional derivative of the between-module inhibition energy lambda sum_{a<b} A_a A_b",
     paper := "SpineInhibition.lean" }
 
@@ -182,13 +181,12 @@ def node_pair_sum_symm : NodeMeta :=
     paper := "SpineInhibition.lean" }
 
 def node_inhEnergy_grad_eq_organism : NodeMeta :=
-  { decl := ``inhEnergy_grad_eq_organism, rung := 0, kind := .proven, root := .mathematics,
-    imports := ["PROPOSED SPINE LAW A_inh: admitting inhEnergy to spineRootedObjects is a canon decision owed to Michael"],
+  { decl := ``inhEnergy_grad_eq_organism, rung := 0, kind := .proven, root := .spine,
     title := "THE ORGANISM'S BETWEEN-MODULE INHIBITION DRIFT IS MINUS THE CARTESIAN GRADIENT OF lambda sum_{a<b} A_a A_b (fast_drift's -2 lambda (sum_{m' != m} A_m') w_k)",
     paper := "SpineInhibition.lean; w1/organism_w1.py fast_drift; knob audit B14/B15; AUDIT TG1" }
 
 def node_inhEnergy_nonneg : NodeMeta :=
-  { decl := ``inhEnergy_nonneg, rung := 0, kind := .proven, root := .mathematics,
+  { decl := ``inhEnergy_nonneg, rung := 0, kind := .proven, root := .rooted,
     title := "For lambda >= 0 the between-module inhibition energy is nonnegative (it cannot break the body's coercivity)",
     paper := "SpineInhibition.lean; AUDIT TG4" }
 

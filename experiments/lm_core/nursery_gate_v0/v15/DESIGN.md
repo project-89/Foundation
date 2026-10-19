@@ -2556,3 +2556,94 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
   - 50/50 two-stimulus registers are detected 100 % / 100 % at code overlap 0.3, 97 % / 99 % at 0.5, 82 % / 91 % at
     0.67, and 49 % / 67 % at 0.8.
   - A near copy's original register is pure, so near-copy splits are not co-tenant.
+
+### 9.27 Decisions (Michael, 2026-10-19 morning: "yes to all")
+
+- Tonight's 10 commits pushed (claude/nursery-v09 f3a87c2a6..07bb7712d).
+- A_inh and A_T admitted as spine laws: `inhEnergy` and `triEnergy` are in GenViews' `spineRootedObjects`. Their
+  gradient theorems are flagged `spine`; their properties, `SpineCoercivity.triad_lower` and
+  `SpineCoercivity.body_bounded_below` are flagged `rooted`.
+- R4 near-copy criterion for un-narrowing (recorded as the reading of "yes"; correct at preregistration): A keeps
+  ≥ 80 % of its gain on average over the world's A cues, and the per-cue "no drop ≥ 0.25" rule applies only to pairs
+  below ρ₀. ρ₀ stays 0.9.
+- The split side gets its own budget, b = 1 − 0.95^{1/5} per revision, b/4 per look (d211;
+  `IdentityInformationLimit.splitBudget_exact`).
+- d216 is the candidate: R5 passes 101 and 106, and it makes no co-tenant calls on near copies. Fresh-world revision
+  109–116 (with the d187b baseline), near-copy noise replicates (k = 1, 2) and the full battery are queued on it.
+
+## 10. First principles: identity is coherence, not reward (2026-10-19)
+
+### 10.1 The task has two hidden variables
+
+Every presentation carries two hidden facts: WHICH stimulus produced the observation (identity), and WHAT that
+stimulus's rule is now (its action, which can change). The two open Gate requirements are one each:
+- R4 (near copies) is an identity problem: two stimuli whose codes overlap 0.6–0.95 must stay separate memories.
+- R5 (revision) is a change problem: one stimulus's rule changes and its memory must follow within 10 hearings.
+
+They look the same at the moment they bite (a familiar stimulus, a known answer, a failure). Telling them apart is a
+question about the OBSERVATIONS (the same code or a nearby one?), not about the reward.
+
+### 10.2 How the organism decides identity
+
+- A memory is a register, and identity is which register a hearing reaches.
+- The assignment is made by hard thresholds at each hearing (key match ≥ θ_new, argmax). It is revised only by
+  events the reward stream triggers: a commit (merge check), a failure run (identity test), an eviction (release), a
+  split (allocation).
+- A register's key averages whatever hearings were routed to it, misroutes and failures included.
+- While answers are right, nothing checks that a register holds exactly one stimulus, or that a stimulus lives in
+  exactly one register.
+
+### 10.3 Every failure traced last night was a register↔stimulus mapping that was not one-to-one
+
+| failure | mapping error | formed | noticed |
+|---|---|---|---|
+| shadow capture (R4; d199, d204) | one stimulus in two registers, one uncommitted and growing | during A training | when S captured the spare |
+| co-tenant (R5 world 106; d207b) | two stimuli (same action) in one register | during training | at the rule change |
+| duplicate (R5 world 107) | one stimulus in two committed registers | during training | at the rule change |
+| false split (R5 world 102; d207) | one stimulus cut in two at an α event | during revision | never undone |
+
+- Census from the d204 traces (d202, duplicate hygiene on):
+  - world 104, S phase: 4 of 6 S cues are routed to 2–3 registers (cue 34 → registers 11 / 5 / 9 at 32 / 13 / 7);
+  - world 106, A phase: A4's hearings split 26 / 25 between registers 5 and 0, and A4 later lost 0.82 of its gain.
+- Each fix last night (spares freed, split budget, fast commit, split-aware read, purity) patched one way the mapping
+  goes wrong. Each cost something elsewhere, because the mapping is decided in many places by many thresholds.
+
+### 10.4 The principle (already in the canon)
+
+- Identity is a property of the observations, available at every hearing and independent of reward. Hearings of one
+  stimulus are mutually coherent at the L1-law level (mean resultant S(n)); hearings of two stimuli are not (the d216
+  purity statistic: a 50/50 register at code overlap 0.67 sits at 0.63 against S(31) = 0.71).
+- `NestedDepth` (NPD) defines a substrate's tiers by coherence-gated components. A coherent group does not split
+  (`not_splits_of_coherent`); an incoherent cut does (`splits_of_cut`). The July reframe calls deep NPD "the missing
+  pattern-separation / dentate-gyrus function arising from STRUCTURE, not from an encoder".
+- The spine's own plasticity A_K (the CLR, K̇ = η[R₀(K) cos Δφ − 2λK]) strengthens couplings between coherently
+  driven units and lets incoherent ones decay. In the physics, a population fed by two stimuli loses coupling along
+  the sites where they disagree, and two populations locked to one stimulus gain coupling between them.
+- So identity should be maintained CONTINUOUSLY by coherence:
+  - a register whose own population is incoherent at the stimulus tier splits;
+  - registers whose union is coherent at that tier merge.
+  Reward should only drive what a coherent register answers, and when that answer changes. The organism has it the
+  other way round: identity is decided at reward events.
+
+### 10.5 What the principle predicts
+
+- Co-tenants split during learning, before any rule change, so world 106 becomes a clean single-stimulus revision.
+- Duplicates and shadows merge as soon as they are coherent with their twin (world 107, the captures).
+- A false split re-merges when the next hearings show one code (world 102).
+- Near copies at ρc ≤ 0.9 stay apart. As hearings accumulate the tier sharpens (S(n) grows), so the 0.9–0.95 pairs
+  become separable over time instead of being decided at failures 3–6. The information limit
+  (`IdentityInformationLimit`) binds SHORT evidence windows; continuous identity escapes it for stimuli that keep
+  appearing.
+- At a failure, R5's identity question reduces to the same test: does the failing population stay coherent with the
+  register's own? It is asked on registers that are already pure.
+
+### 10.6 Next steps
+
+1. **Controller version (fast to test).** Replace the event-triggered identity machinery with one continuous rule on
+   the L1-law tiers. At every sleep (or every N episodes): split registers whose own population is impure (d216's
+   test, run always, not only at failures); merge register pairs whose union is coherent (the key-to-key law); route
+   by excess on the same tiers. Measure R4, R5 and capacity on the dev suites.
+2. **Physical version.** Let the CLR form registers as coherent hidden-unit components, measure NPD per tier, and
+   compare with the controller version (the substrate vision).
+3. **Lean.** State the invariant "the register partition equals the coherence partition at the stimulus tier", and
+   prove that the merge and split rules preserve it at the expected matches (DuplicateHygiene plus a purity lemma).

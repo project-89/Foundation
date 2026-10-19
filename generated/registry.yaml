@@ -2457,8 +2457,8 @@ nodes:
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
     title: "THE ORGANISM'S BODY ENERGY IS BOUNDED BELOW FOR EVERY COUPLING AND EVERY TRIAD (explicit constant): legality needs no cap on T; T_ROW_CAP is clip avoidance"
-    root: mathematics
-    imports: ["PROPOSED SPINE LAWS A_inh and A_T: admitting inhEnergy and triEnergy to spineRootedObjects is a canon decision owed to Michael"]
+    root: rooted
+    imports: []
   - decl: Foundation.Rung0.SpineCoercivity.cubic_lower
     rung: 0
     kind: proven
@@ -2513,8 +2513,8 @@ nodes:
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
     title: "The triad energy is at least -sum_k tau_k |w_k|^3 with tau_k = sum_tau |T_tau| #(slots at k)/3 (AM-GM)"
-    root: mathematics
-    imports: ["PROPOSED SPINE LAW A_T: admitting triEnergy to spineRootedObjects is a canon decision owed to Michael"]
+    root: rooted
+    imports: []
   - decl: Foundation.Rung0.SpineCoherenceAscent.coherence_ascent_on_spine
     rung: 0
     kind: proven
@@ -2825,15 +2825,15 @@ nodes:
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
     title: "THE ORGANISM'S BETWEEN-MODULE INHIBITION DRIFT IS MINUS THE CARTESIAN GRADIENT OF lambda sum_{a<b} A_a A_b (fast_drift's -2 lambda (sum_{m' != m} A_m') w_k)"
-    root: mathematics
-    imports: ["PROPOSED SPINE LAW A_inh: admitting inhEnergy to spineRootedObjects is a canon decision owed to Michael"]
+    root: spine
+    imports: []
   - decl: Foundation.Rung0.SpineInhibition.inhEnergy_hasDerivAt_line
     rung: 0
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
     title: "The directional derivative of the between-module inhibition energy lambda sum_{a<b} A_a A_b"
-    root: mathematics
+    root: rooted
     imports: []
   - decl: Foundation.Rung0.SpineInhibition.inhEnergy_nonneg
     rung: 0
@@ -2841,7 +2841,7 @@ nodes:
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
     title: "For lambda >= 0 the between-module inhibition energy is nonnegative (it cannot break the body's coercivity)"
-    root: mathematics
+    root: rooted
     imports: []
   - decl: Foundation.Rung0.SpineInhibition.modPower_line
     rung: 0
@@ -4057,15 +4057,15 @@ nodes:
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
     title: "THE ORGANISM'S TRIAD DRIFT IS MINUS THE CARTESIAN GRADIENT OF THE TRIADIC ENERGY: the binding organ and the slow store keep the dynamics a gradient system"
-    root: mathematics
-    imports: ["PROPOSED SPINE LAW A_T: admitting triEnergy to spineRootedObjects is a canon decision owed to Michael"]
+    root: spine
+    imports: []
   - decl: Foundation.Rung0.SpineTriad.triEnergy_hasDerivAt_line
     rung: 0
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
     title: "The directional derivative of the triadic energy -Re sum T conj(w_i) w_j w_k"
-    root: mathematics
+    root: rooted
     imports: []
   - decl: Foundation.Rung0.SpineTriad.triTerm_line
     rung: 0

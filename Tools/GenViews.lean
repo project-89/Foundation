@@ -228,6 +228,8 @@ def spineRootedObjects : List Name := [
   ``Foundation.Rung0.SpineGauge.canonTwistedFlow,
   ``Foundation.Rung0.SpineGauge.holonomy,
   ``Foundation.Rung0.SpineGauge.cartesianEnergy,
+  ``Foundation.Rung0.SpineInhibition.inhEnergy,       -- spine law A_inh (admitted 2026-10-19; SpineInhibition.inhEnergy_grad_eq_organism)
+  ``Foundation.Rung0.SpineTriad.triEnergy,            -- spine law A_T (admitted 2026-10-19; SpineTriad.triEnergy_grad_eq_force)
   ``Foundation.Rung0.twistedBondEnergy,
   ``Foundation.Rung0.bondH,
   ``Foundation.Rung0.bondArg,

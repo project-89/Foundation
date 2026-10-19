@@ -484,3 +484,14 @@ class CoTenantPurityMixin(CoTenantMixin):
 
 class CoTenantPurityU3(CoTenantPurityMixin, CoTenantRevisesMixin, CoTenantReadMixin, SplitBudgetDupFreeU3):
     """d216: d214 with the purity-based co-tenant test."""
+
+
+
+class CoTenantPurityNoise1U3(NoiseReplicaMixin, CoTenantPurityU3):
+    """d216 noise replicate k = 1."""
+    NOISE_K = 1
+
+
+class CoTenantPurityNoise2U3(NoiseReplicaMixin, CoTenantPurityU3):
+    """d216 noise replicate k = 2."""
+    NOISE_K = 2

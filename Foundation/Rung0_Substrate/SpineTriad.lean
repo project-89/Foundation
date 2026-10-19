@@ -1,5 +1,5 @@
 /-
-Rung 0 (substrate) — THE TRIADIC ORGAN AS AN ENERGY TERM (PROPOSED SPINE LAW A_T).
+Rung 0 (substrate) — THE TRIADIC ORGAN AS AN ENERGY TERM (SPINE LAW A_T).
 
 THE ORGANISM PIECE (experiments/lm_core/nursery_gate_v0/w1/organism_w1.py, `triad_drift`): the binding organ and the
 slow store are a three-body term `H_T(w) = −Re Σ_{i∈L} Σ_{j<k∈P} T_ijk conj(w_i) w_j w_k`, whose drift is
@@ -19,8 +19,7 @@ WHAT IS PROVEN (kernel-checked; Mathlib):
   CARTESIAN GRADIENT OF `triEnergy`, so the organ keeps the dynamics a gradient system (the docstring's claim, now a
   theorem).
 
-STATUS: PROPOSED. Admitting `triEnergy` to `spineRootedObjects` is a canon decision owed to Michael; until then the
-nodes are flagged `mathematics`.
+STATUS: ADMITTED. `triEnergy` is a spine law (A_T) and in GenViews' `spineRootedObjects` (Michael, 2026-10-19).
 -/
 import Mathlib
 import Foundation.Meta
@@ -119,13 +118,12 @@ def node_triTerm_line : NodeMeta :=
     paper := "SpineTriad.lean" }
 
 def node_triEnergy_hasDerivAt_line : NodeMeta :=
-  { decl := ``triEnergy_hasDerivAt_line, rung := 0, kind := .proven, root := .mathematics,
+  { decl := ``triEnergy_hasDerivAt_line, rung := 0, kind := .proven, root := .rooted,
     title := "The directional derivative of the triadic energy -Re sum T conj(w_i) w_j w_k",
     paper := "SpineTriad.lean" }
 
 def node_triEnergy_grad_eq_force : NodeMeta :=
-  { decl := ``triEnergy_grad_eq_force, rung := 0, kind := .proven, root := .mathematics,
-    imports := ["PROPOSED SPINE LAW A_T: admitting triEnergy to spineRootedObjects is a canon decision owed to Michael"],
+  { decl := ``triEnergy_grad_eq_force, rung := 0, kind := .proven, root := .spine,
     title := "THE ORGANISM'S TRIAD DRIFT IS MINUS THE CARTESIAN GRADIENT OF THE TRIADIC ENERGY: the binding organ and the slow store keep the dynamics a gradient system",
     paper := "SpineTriad.lean; w1/organism_w1.py triad_drift; AUDIT TG1" }
 

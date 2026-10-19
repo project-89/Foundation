@@ -18,8 +18,8 @@ WHAT IS PROVEN (kernel-checked; Mathlib):
   `−Σ_k κ_k |w_k|²`, `κ_k = (Σ_j |C_kj| + Σ_j |C_jk|)/4` (Gershgorin form; no operator norm, any complex C).
 * `triad_lower`: the three-body term is at least `−Σ_k τ_k |w_k|³`, `τ_k = Σ_τ |T_τ| · #(slots of τ at k)/3` (AM-GM).
 * `drive_lower`: the drive term is at least `−Σ_k |u_k| |w_k|`.
-* `slBody_bounded_below` (ROOTED: twisted A_H + Stuart–Landau + drive) and `body_bounded_below` (adds the proposed
-  laws A_inh and A_T): if every unit is sextic or quartic (and λ ≥ 0), then `H(w) ≥ −Σ_k siteM_k` for EVERY `w`,
+* `slBody_bounded_below` and `body_bounded_below` (both ROOTED; the second adds the spine laws A_inh and A_T,
+  admitted 2026-10-19): if every unit is sextic or quartic (and λ ≥ 0), then `H(w) ≥ −Σ_k siteM_k` for EVERY `w`,
   with `siteM_k` explicit in `(μ_k, g_k, s_k, κ_k, τ_k, |u_k|)`.
 
 CONSEQUENCES FOR THE KNOBS:
@@ -282,12 +282,12 @@ theorem drive_lower (u w : Fin n → ℂ) :
 
 /-! ## 4. The body -/
 
-/-- The Stuart–Landau body without the proposed laws: twisted A_H (`cartesianEnergy`), the Landau potentials and the
+/-- The Stuart–Landau body without A_inh and A_T: twisted A_H (`cartesianEnergy`), the Landau potentials and the
 drive. -/
 noncomputable def slBodyEnergy (C : Fin n → Fin n → ℂ) (μ g s : Fin n → ℝ) (u w : Fin n → ℂ) : ℝ :=
   cartesianEnergy C w + ∑ k, landau (μ k) (g k) (s k) (‖w k‖ ^ 2) - (∑ k, (starRingEnd ℂ) (w k) * u k).re
 
-/-- The organism's full body energy: `slBodyEnergy` plus between-module inhibition (A_inh) and the triad (A_T). -/
+/-- The organism's full body energy: `slBodyEnergy` plus the spine laws A_inh (between-module inhibition) and A_T (the triad). -/
 noncomputable def bodyEnergy (C : Fin n → Fin n → ℂ) (μ g s : Fin n → ℝ) (lam : ℝ) (mods : Fin M → Finset (Fin n))
     (T : ι → ℂ) (tri : ι → Fin n × Fin n × Fin n) (u w : Fin n → ℂ) : ℝ :=
   slBodyEnergy C μ g s u w + inhEnergy lam mods w + triEnergy T tri w
@@ -355,8 +355,7 @@ def node_pair_lower : NodeMeta :=
     paper := "SpineCoercivity.lean; SpineGauge.cartesianEnergy_eq_twistedEnergy" }
 
 def node_triad_lower : NodeMeta :=
-  { decl := ``triad_lower, rung := 0, kind := .proven, root := .mathematics,
-    imports := ["PROPOSED SPINE LAW A_T: admitting triEnergy to spineRootedObjects is a canon decision owed to Michael"],
+  { decl := ``triad_lower, rung := 0, kind := .proven, root := .rooted,
     title := "The triad energy is at least -sum_k tau_k |w_k|^3 with tau_k = sum_tau |T_tau| #(slots at k)/3 (AM-GM)",
     paper := "SpineCoercivity.lean; SpineTriad.triEnergy" }
 
@@ -371,8 +370,7 @@ def node_slBody_bounded_below : NodeMeta :=
     paper := "SpineCoercivity.lean; AUDIT TG4" }
 
 def node_body_bounded_below : NodeMeta :=
-  { decl := ``body_bounded_below, rung := 0, kind := .proven, root := .mathematics,
-    imports := ["PROPOSED SPINE LAWS A_inh and A_T: admitting inhEnergy and triEnergy to spineRootedObjects is a canon decision owed to Michael"],
+  { decl := ``body_bounded_below, rung := 0, kind := .proven, root := .rooted,
     title := "THE ORGANISM'S BODY ENERGY IS BOUNDED BELOW FOR EVERY COUPLING AND EVERY TRIAD (explicit constant): legality needs no cap on T; T_ROW_CAP is clip avoidance",
     paper := "SpineCoercivity.lean; legality/body_legality.py L3; AUDIT TG4" }
 
