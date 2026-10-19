@@ -1724,7 +1724,10 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
       0.577). It holds more cues in registers and moves fewer into the store.
     - So the physical form of the recycling choice loses nothing against the counter form.
     - *Pressure (one run):* maint A kept / maint B 0.658 / 0.980; −0.019 ± 0.012 against V4's three-run means
-      (above). Bandit and near-copy were not run; queued 2026-10-18 18:17.
+      (above).
+    - *Bandit (run 2026-10-18 18:17):* R5 7/8, R5_SLEEP 7/8. Seed 106 passes (new 0.783, old after sleep 0.242; V4
+      new 0.117, the run that failed in every earlier arm); 102 fails as in every arm (new 0.000). A / B 0.980 / 0.989.
+    - *Near-copy:* A kept / S 0.600 / 0.906 (V4 0.618 / 0.902), unchanged within the near-copy noise.
   - **d187** (`alloc_arms.TopUpStreakProtectU3`): d180 (the physical commit read and the top-up) with d186's
     recycling choice, the natural combined candidate. The two touch disjoint steps. Run on capacity, bandit, near-copy
     and pressure, all 8 seeds:
@@ -1735,8 +1738,21 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
     - Pressure: 0.654 / 0.978 (one run; −0.023 ± 0.013, above).
     - So d180 and d186 compose without interference: d187 has d186's capacity and d180's physical commit read.
   - **d187b** (`alloc_arms.TopUpWeakestRecycleU3`): d180 with d186b's recycling choice, so the commit bit and the
-    recycling choice are both read from the couplings. Queued 2026-10-18 18:17 on capacity, bandit, near-copy and
-    pressure, with d186b's bandit and near-copy.
+    recycling choice are both read from the couplings. Run 2026-10-18 18:17–21:05 on capacity, bandit, near-copy and
+    pressure, all 8 seeds, one run each:
+    - Capacity 0.947 (worst 0.926). Against V4's three-run means +0.076 ± 0.010, i.e. d186b's capacity (0.944,
+      +0.073 ± 0.010).
+    - Bandit: R5 7/8, R5_SLEEP 7/8. Seed 106 passes (new 0.783, old after sleep 0.242), as under d186b; 102 fails
+      (new 0.000). A / B 0.981 / 0.989.
+    - Near-copy: A kept / S 0.612 / 0.910 (V4 0.618 / 0.902).
+    - Pressure: maint A kept / maint B 0.650 / 0.981, nomaint 0.039. Against V4's three-run means −0.026 ± 0.014,
+      lower on 6 of 8 seeds. Every protective-recycling arm now sits 0.01–0.03 below V4 (d186 −0.011 ± 0.012 over
+      three runs; d186b −0.019, d187 −0.023, d187b −0.026 single runs). These share the recycling rule and V4's
+      baseline, so they are not independent: a cost of about 0.02 is possible, not established. It is a third or
+      less of the capacity gain. Pressure replicates of d187b would settle it.
+    - So the all-physical combination keeps both parents' results: d186b's capacity and R5, d180's commit read. The
+      106 flip is one realization per arm, and both arms that show it share the recycling rule; the mechanism is
+      not yet traced.
 - **The store's load curve: examples per cue, and how the refit uses them** (d183; `probe_d183_store_capacity.py`,
   `probe_d183_double_descent.py`, `probe_d183_real_items.py`).
   - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,

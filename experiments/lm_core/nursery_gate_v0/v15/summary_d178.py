@@ -20,6 +20,7 @@ ARMS = {
     "d186": lambda s, sd: ("d186_streak_protect", "StreakProtectV4"),
     "d186b": lambda s, sd: ("d186b_weakest", "WeakestRecycleV4"),
     "d187": lambda s, sd: ("d187_topup_streak", "TopUpStreakProtectU3"),
+    "d187b": lambda s, sd: ("d187b_topup_weakest", "TopUpWeakestRecycleU3"),
 }
 
 
