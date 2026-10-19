@@ -208,3 +208,68 @@ class SplitRevisesMixin:
 
 class SplitRevisesBudgetU3(SplitRevisesMixin, SplitBudgetDupFreeU3):
     """d212: d211 (duplicate hygiene + split budget) + split targets revise."""
+
+
+
+import gated_read as _GR2  # noqa: E402
+
+
+class SplitAwareReadMixin:
+    """d213: reading follows routing. In training, a presentation that reaches a register with splits goes to the split
+    target when it is closer, size-aware, to a split centroid than to the register's own centroid (address__V014a with
+    SPLIT_EXCESS: |<c, u>| - S(n) for both). The read (V4) ignores that structure, so after a split both registers
+    compete for both stimuli: world 106's revised cue 2 is answered by its shared parent (old action) though its split
+    target holds the new one (d212: new 0.317), and on the near-copy suite an A cue loses presentations to its near copy's
+    split register (d204: 20 % at overlap 0.86). Rule: at read time, for every committed split target, apply the same
+    comparison per presentation; when the split centroid wins, the parent stays out of the read, otherwise the split
+    target stays out. Nothing is tuned: the centroids, counts and S(n) are training's own."""
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        sp = getattr(self, 'splits', {}) or {}
+        if not sp or self.committed is None:
+            return super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        sr = getattr(self, 'split_reg', {}) or {}
+        own = getattr(self, 'own_list', {}) or {}
+        sn_all = getattr(self, 'split_n', {}) or {}
+        C, M = np.repeat(np.atleast_2d(cue), reps, 0), np.repeat(np.atleast_2d(mask), reps, 0)
+        U = np.where(M, np.exp(1j * C), 0.0)
+        U = U / np.maximum(np.linalg.norm(U, axis=1, keepdims=True), 1e-12)
+        keep = np.ones((C.shape[0], len(self.carved)), bool)
+        carved, com = np.asarray(self.carved, bool), np.asarray(self.committed, bool)
+        for w, cents in sp.items():
+            w = int(w)
+            o = own.get(w) or []
+            if not carved[w] or not o:
+                continue
+            c = np.sum(o, axis=0)
+            c = c / max(np.linalg.norm(c), 1e-12)
+            m_own = np.abs(U @ np.conj(c)) - LV.S_law(len(o))
+            sn = sn_all.get(w, [])
+            for j, cj in enumerate(cents):
+                tgt = sr.get((w, j))
+                if tgt is None or tgt == w or not (carved[int(tgt)] and com[int(tgt)]):
+                    continue
+                m_j = np.abs(U @ np.conj(cj)) - LV.S_law(sn[j] if j < len(sn) else self.K_REV)
+                nearer = m_j > m_own
+                keep[nearer, w] = False
+                keep[~nearer, int(tgt)] = False
+        if keep.all():
+            return super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        self.split_read_masks = getattr(self, 'split_read_masks', 0) + int((~keep).any(axis=1).sum())
+        orig = _GR2.register_drive
+        me = self
+
+        def masked(org_, lr_, C_, M_, committed_only=False):
+            d = orig(org_, lr_, C_, M_, committed_only)
+            if lr_ is me and d.shape == keep.shape:
+                return np.where(keep, d, 0.0)
+            return d
+        _GR2.register_drive = masked
+        try:
+            return super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        finally:
+            _GR2.register_drive = orig
+
+
+class SplitAwareReadU3(SplitAwareReadMixin, SplitRevisesBudgetU3):
+    """d213: d212 (duplicate hygiene + split budget + split targets revise) + the split-aware read."""

@@ -2473,3 +2473,33 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
 - What separates the d202 family from d196 on R5 is now located in two specific register-to-stimulus mappings that
   are not one-to-one: a register shared by two same-action stimuli (106) and a memory duplicated across two committed
   registers (107). Both are bookkeeping, like the near-copy shadows.
+
+### 9.25 d213: reading follows routing (the split-aware read)
+
+- After a split, training routes each presentation to the parent or the split target by a size-aware centroid
+  comparison (`address__V014a`, SPLIT_EXCESS: |⟨c, u⟩| − S(n) for the parent's own centroid and each split centroid).
+  The V4 read ignores that structure, so both registers compete for both stimuli:
+  - world 106 (R5): the shared parent still answers the revised cue 2 with the old action, though its split target
+    holds the new one (d212: new 0.317);
+  - near copies (R4): an A cue loses presentations to its near copy's split register (d204: 20 % of A3 on world 106 at
+    overlap 0.86).
+- **d213 `address_arms.SplitAwareReadU3` (d212 + split-aware read).** At read time, for every committed split target,
+  the same comparison is made per presentation. When the split centroid wins, the parent stays out of the read;
+  otherwise the split target stays out. Implementation: the read's register drives are masked per presentation, and
+  the store claim sees the same masked drives. Nothing is tuned: the centroids, counts and S(n) are training's own.
+- Revision first, then near-copy.
+- **d212 final revision: 6/8** (108 passes; 106 at 0.317 and 107 fail). **d212 near-copy (5 worlds):** A kept
+  0.846 / 0.590 / 0.899 / 0.893 / 0.928, but S after S falls to 0.85 / 0.79 / 0.80 / 0.63 / 0.81 (d202
+  0.94 / 0.90 / 0.91 / 0.78 / 0.89). A split target that commits on its first success holds the copy with a key of a
+  few samples, so the copy is learned worse; 104's 0.63 would fail the prereg's new-set level (0.70). World 102's A
+  also drops (0.805 → 0.590). Split-revises is not free: it trades S for R5.
+- **d213 revision: 7/8.** World 106 now passes (new 0.725, old after sleep 0.267; d212 0.317): with the split
+  target committed, the split-aware read keeps the shared parent out of cue 2's presentations. Only world 107 fails:
+  the revised cue's memory is duplicated in two committed same-action registers, and the decision is undecided at
+  look 6.
+  - The existing `_retire_stale` would remove the stale duplicate, but only after a positive 'changed' decision
+    (IDENTITY2): after an undecided call the stimulus may be a near copy, and its original's duplicates must survive
+    (R4).
+  - So 107 sits at the same information limit as the undecided calls (DESIGN 9.10, `IdentityInformationLimit`): with
+    6 failures the organism cannot tell "my stimulus changed" from "a near copy arrived", and the two requirements want
+    opposite actions on the duplicate.
