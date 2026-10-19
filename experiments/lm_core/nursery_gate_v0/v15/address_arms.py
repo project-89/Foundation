@@ -174,3 +174,37 @@ class SplitBudgetMixin:
 
 class SplitBudgetDupFreeU3(SplitBudgetMixin, DupFreeEvidenceLeversU3):
     """d211: d202 (duplicate hygiene) + the split budget."""
+
+
+
+class SplitRevisesMixin:
+    """d212: a split-off register is a revision. d207b (identity trace, d202 world 106): the revised cue 2 shares its
+    register with cue 24 (same action, code overlap 0.67; 15 of the register's 32 own observations), so after cue 2's
+    rule changes its failures really are a different population from the register's own, and the split is CORRECT. R5
+    still fails because the split target must earn a fresh commit streak while the old register keeps answering cue 2.
+    But the split-off stimulus is not new: its presentations were routed to the parent as familiar and failed with the
+    parent's action, which is exactly the evidence a revising register carries. Rule: a split target (uncommitted, its
+    parent known) revises with the parent's action eliminated, so it commits on its first success like any revision
+    (and the existing top-up makes it physically committed). Nothing is tuned."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        a, r = super().episode(org, cue_idx, cue, mask, world, reward_fn)
+        if self.frozen or self.committed is None:
+            return (a, r)
+        w = getattr(self, '_last_w', None)
+        w = -1 if w is None else int(w)
+        if w >= 0 and bool(self.carved[w]) and not bool(self.committed[w]):
+            sr = getattr(self, 'split_reg', {}) or {}
+            parents = [int(k[0]) for k, t in sr.items() if int(t) == w]
+            if parents:
+                act = (getattr(self, 'mem_action', {}) or {}).get(parents[0])
+                if not hasattr(self, 'revising'):
+                    self.revising = {}
+                if act is not None and w not in self.revising:
+                    self.revising[w] = {int(act)}
+                    self.split_revisions = getattr(self, 'split_revisions', 0) + 1
+        return (a, r)
+
+
+class SplitRevisesBudgetU3(SplitRevisesMixin, SplitBudgetDupFreeU3):
+    """d212: d211 (duplicate hygiene + split budget) + split targets revise."""

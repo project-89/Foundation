@@ -2441,3 +2441,35 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
     (MERGE_AT_COMMIT below its boundary) survive, and the reference samples grow.
 - R5 across the d202 family: d202 5/8, d208 5/8, d211 6/8, against d196 8/8. So the near-copy lever and the revision
   win are not yet combined on the dev worlds.
+
+### 9.23 d207b: world 106's split is correct (a shared register); d212 (split targets revise)
+
+- The identity trace of d202 world 106 shows the revised cue 2's register holding TWO stimuli: 17 of its 32 own
+  observations are cue 2, 15 are cue 24 (the same action, code overlap 0.67). The counted failures after the change are
+  cue 2 (one misrouted cue 28 at the first looks). So the failures really are a different population from the
+  register's own, and the two-class test's split (p ≈ 0 at look 4) is correct: one of the register's two stimuli
+  changed.
+- R5 fails anyway. The split target has to earn a fresh commit streak with only the remaining revision episodes,
+  while the parent keeps answering cue 2 with the old action.
+- **d212 `address_arms.SplitRevisesBudgetU3` (d211 + split targets revise).** The split-off stimulus is not new. Its
+  presentations reached the parent as familiar and failed with the parent's action, which is the evidence a revising
+  register carries. So a split target (uncommitted, parent known) gets `revising = {the parent's action}`: it commits on
+  its first success like any revision, and the existing top-up makes it physically committed. Nothing is tuned. For
+  near copies this only speeds up the copy's own commit (the copy's answer differs from the parent's by construction).
+  Revision first, then near-copy.
+
+### 9.24 The pressure replicates are complete: d187b has no pressure cost
+
+- Three runs per world on all 8 dev worlds (k = 0, 1, 2 noise replicates), maintained A kept:
+  - V4 0.677 (SE 0.024), d186 0.665 (0.027), d187b 0.675 (0.017).
+  - Paired by world: **d187b − V4 = −0.002 ± 0.014**, and d186 − V4 = −0.011 ± 0.012.
+- The single-run 0.650 against 0.677 (DESIGN 8.9) was noise. d187b's +0.076 on capacity costs nothing on pressure.
+- **d212 revision (101–107):** 101–105 pass (same decisions as d211). World 106 still fails but moves: the split
+  target now commits on its first success (episode 8; new 0.008 → 0.317), yet the parent keeps answering cue 2 most of
+  the time (old 0.70 after sleep). The parent's key is still a mixture of cue 2 and cue 24, so it keeps attracting
+  cue 2. The missing step is to drop the changed stimulus from the shared parent's key. World 107 is unchanged: two
+  committed same-action registers hold the revised cue (MERGE_AT_COMMIT found their young keys below its boundary),
+  and the 4 episodes after the undecided look are split between them.
+- What separates the d202 family from d196 on R5 is now located in two specific register-to-stimulus mappings that
+  are not one-to-one: a register shared by two same-action stimuli (106) and a memory duplicated across two committed
+  registers (107). Both are bookkeeping, like the near-copy shadows.
