@@ -2269,3 +2269,38 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
     restores R4, it joins both levers.
 - d193 R5 / R5_SLEEP: 7/8 (world 102 fails, new 0.00; d196 8/8). Without room no register is free for the
   re-engagement after world 102's look-6 demotion.
+
+### 9.17 d201 rejected (re-key costs revision); d203 (routing follows reading); Lean: the body is bounded below
+
+- **d201 (d196 + commit-time re-key), similar14 A kept:** 0.758 / 0.665 / 0.813 / 0.453 / 0.847 / 0.682 / 0.835 / 0.348,
+  mean 0.675 (d196 0.656, d192 0.727). It repairs the capture worlds (106 0.532 → 0.682, 107 0.641 → 0.835) but 104 and
+  108 get worse, with full losses (104: a 0.63-overlap cue lost entirely; 108: the 0.90 and 0.95 pairs).
+- **d201 revision: R5 fails on worlds 102 and 107 (5/7 finished; new 0.000 on both).** 102: the angular test called a
+  SPLIT at look 6 on a genuine change. 107: the revised cue reached its first success at episode 9, but at test the old
+  memory answers every presentation (new 0.000, old after sleep 0.975). A register committed from a short streak has a
+  key of 3–6 samples; against the old memory's large key it loses the read. d201 is rejected.
+- **The shadow mechanism, located in the code.** The base address (`fn__learners_2s__address`) routes a presentation to
+  the RAW key-match argmax among carved registers, committed or not, and `crm_key` adds every routed presentation to
+  an uncommitted register's key (failures included), while a committed register's key is frozen. By the L1 law the
+  expected self-match of an n-sample key is S(n), increasing in n (`L1Law.sLaw_strictMono`,
+  `L1Law.rawRead_prefers_larger`). So a spare that once caught a few of A's presentations overtakes A's memory on raw
+  match, wins more of A's routes, grows its key further, and stays uncommitted (its own answers mostly fail): the
+  shadow d199 saw, which the near-copy then captures.
+- **d203 `address_arms.ExcessAddressEvidenceLeversU3`: routing follows reading.** The read already corrects the size
+  bias (the excess m − S(n), `L1Law.excessRead_unbiased`) and settles every register within its excess band. The
+  address now does the same: among carved registers above θ_new it takes the best EXCESS, and if that register is
+  uncommitted while a committed register lies within the read's band (excess_wta), the committed register takes the
+  presentation. A spare then gets a presentation only when no memory explains it as well. Nothing is tuned (S(n) is
+  the L1 law, θ_new the novelty boundary, the band the read's own). Near-copy and revision runs are queued first.
+- **Lean (`SpineCoercivity.lean`, AUDIT TG4): the body energy is bounded below, explicitly, for every C and every T.**
+  - `site_lower`: a sextic (s > 0) or quartic (s = 0, g < 0) unit's energy V(a²) − κa² − τa³ − νa is at least an
+    explicit −siteM; AM-GM absorbs the cubic and the linear terms.
+  - `pair_lower` (rooted, the twisted spine A_H): −½ Re w†Cw ≥ −Σ κ_k|w_k|², κ_k = (Σ_j|C_kj| + Σ_j|C_jk|)/4.
+  - `triad_lower`: the triad is at least −Σ τ_k|w_k|³, τ_k the triad's AM-GM row weight.
+  - `slBody_bounded_below` (rooted) and `body_bounded_below` (with the proposed A_inh, A_T): H ≥ −Σ siteM_k.
+  - Consequence: `T_ROW_CAP` is not a legality condition. A quartic unit's a⁴ dominates any cubic triad term, so
+    exp(−H/T) is integrable for every trained T; the cap is the clip-avoidance condition its docstring derives. L3's
+    verdict on seed 104 (`all_units_coercive` False) cannot mean an unbounded energy: every W1 unit is quartic (P, L:
+    g = −1, s = 0) or sextic (hidden: s6_h = 1), so the failing part is the grid's own test (the flag also requires the
+    site function's minimum inside |w| ≤ 30 and a rise at the grid's end). What T sets is the depth: a quartic unit's
+    constant grows like τ⁴/|g|³ (its minimum sits at |w| ≈ 3τ/(4γ)).
