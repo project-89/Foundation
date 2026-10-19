@@ -9,14 +9,15 @@ trajectory sensitivity.
 d179n: noise replicates. The same jolt at the first training episode, drawing NOISE_K numbers: the world, the cue order
 and the presentations are unchanged (their streams are the suite's own), and every settle of training draws different
 organism noise. Replicates k = 1, 2 of V4 and of d178 (commit_arms.PhysCommitSupU3), with the original runs as k = 0,
-give three noise realizations per arm and seed. Also for d182b (relnudge_arms.RegRefV4)."""
+give three noise realizations per arm and seed. Also for d182b (relnudge_arms.RegRefV4), d186
+(alloc_arms.StreakProtectV4) and d187b (alloc_arms.TopUpWeakestRecycleU3)."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gated_arms import DriveIndexHopTwinU3  # noqa: E402
 from commit_arms import PhysCommitSupU3  # noqa: E402
 from relnudge_arms import RegRefV4  # noqa: E402
-from alloc_arms import StreakProtectV4  # noqa: E402
+from alloc_arms import StreakProtectV4, TopUpWeakestRecycleU3  # noqa: E402
 
 
 class DriveIndexHopJoltU3(DriveIndexHopTwinU3):
@@ -70,4 +71,12 @@ class StreakProtectNoise1V4(NoiseReplicaMixin, StreakProtectV4):
 
 
 class StreakProtectNoise2V4(NoiseReplicaMixin, StreakProtectV4):
+    NOISE_K = 2
+
+
+class TopUpWeakestRecycleNoise1U3(NoiseReplicaMixin, TopUpWeakestRecycleU3):
+    NOISE_K = 1
+
+
+class TopUpWeakestRecycleNoise2U3(NoiseReplicaMixin, TopUpWeakestRecycleU3):
     NOISE_K = 2

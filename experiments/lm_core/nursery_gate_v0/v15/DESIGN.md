@@ -1870,3 +1870,207 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
      store-held cues have no register to revise. Together these set R5 at about 3/4.
   - The physical commit state (d175–d180) touches none of these limits. Its job is to make the read's
     qualification physical, and d180 does that with one output-only write where a supersede ends below threshold.
+
+## 9. Closing the Gate gaps (night 2026-10-18/19; Michael: "push it up, replicate, and keep working overnight … close the gaps left")
+
+The pushes and replicates: claude/nursery-v09 pushed aed70ab9a..f3a87c2a6 (23:16). d187b pressure noise replicates k = 1, 2
+on 101–108 (control_arms.TopUpWeakestRecycleNoise{1,2}U3, tag d179_noise), paired with V4's d179_noise replicates.
+
+### 9.1 Where the two remaining gaps come from (reading, before new runs)
+
+- **R4 (near-copies).** d187b's similar14 A after S is 0.546–0.864 by seed (normalized kept 0.61; the bar is 0.80,
+  about 0.84 raw). The losses are large single-cue drops (≥ 0.4: 1–3 cues per seed). Releases and demotions are rare
+  in this suite (0–2 per seed); merges (3–5) and surprise supersedes (2–5) are frequent.
+  - Information is not the limit: the Bayes-optimal one-presentation A-vs-near-copy decision is 0.96 (dev mean over
+    the 8 worlds' realized pairs; d' 1.6), 0.99 pooled over two presentations (research_night/frame/bayes_limit.py).
+  - The store path (5.10) remains: T is a smooth triad map and answers a released or demoted original with its
+    near-copy's action even when the read routes correctly to the original's consolidated memory.
+- **R5 (revision).** The identity guard protects near-copies up to ρ₀ = 0.9. One failed presentation carries
+  d' ≈ 1.1 of same-vs-0.9-copy evidence (a rough Gaussian estimate), so a positive 'changed' at α 0.044 with power
+  0.95 would need about 9 failures. Behaviour waits for the decision (measured power by look 6 ≈ 0.6, 8.9). Two
+  levers: decouple behaviour from the decision (d191), or sharpen the test.
+  - **Correction (same night, separation report, 9.5):** the d' ≈ 1.1 estimate was too pessimistic. The exact Bayes
+    test, with the copy marginalized in closed form on the organism's own schedule and own 32, confirms a genuine
+    change by failure 6 with probability 0.949. The current L1 test reaches 0.64, so sharpening the test IS a large
+    lever.
+
+### 9.2 Two arms (v15/index_value_arms.py)
+
+- **d190 `IndexValueReadU3` (a read twin of d187b; training identical).** The slow store's index units already
+  carry the released register's key rows (gated_arms.IndexKeysMixin). They now also carry its output rows and
+  internal block (IndexValuesMixin, bookkeeping at release and demotion). A presentation the index claims (V4's
+  rule unchanged) is answered by one settle with that index unit attached exactly as a register (dense store off,
+  rule organ 2 T_rule, other registers disconnected): the index unit is a slow register. d187b's read runs first,
+  unchanged; only claimed presentations are re-answered (paired). The copy is a controller step of the ledger's
+  "index key copy" class; the read is currents and one settle. The bank grows one unit per consolidated memory, as
+  V4's index keys already do (iv_units records the size).
+- **d191 `EarlyDemoteIndexValueU3` (training changes).** d190 plus EARLY DEMOTION: an undecided identity look at
+  any failure k ≥ 3 demotes the register's memory to the slow store (now exact, d190) and revises the register at
+  once; U3 waits for its last look (k = 6). The split and positive-'changed' tests keep their designed per-look
+  levels; the decision continues on linked evidence. Expected, at the read's expected matches:
+  - same stimulus (R5): the fresh register wins the tie, since the store must beat it by the margin
+    (L1Law.excessRead_unbiased); the old memory survives in the store until the decision ends;
+  - a near-copy's original (R4): its index unit wins by (1 − ρc) S(n) ≈ 0.136 > margin 0.05
+    (SpineRead.storeClaim_nearCopy_iff), answering with the original's own output rows.
+  - Risk: R5_SLEEP's "old ≤ 0.30" if an exact old index unit keeps claiming after sleep.
+- d191b `EarlyDemoteU3` (early demotion without index values) is the ablation.
+
+### 9.3 Lean: the read's signal is a spine energy; its tolerances are derived (`SpineRead.lean`, 14 theorems)
+
+- `bindingEnergy_eq_spine` (rooted): a unit's binding energy to a set of units, the part of −½ Re(w†Cw) on those
+  bonds, IS the sum of twisted spine A_H bond energies (K = |C|/2, A = arg C). `well_ge` / `well_attained`: over
+  the unit's phase it is ≥ −a|h| with equality at arg h. So `register_drive` |h| is the depth of the register
+  unit's binding well per unit amplitude: a spine quantity, not a controller statistic.
+- The near-copy L1 law: `sNear_eq_moment_ratio` (a near-copy observation matches an n-observation memory of the
+  original at ρc S(n)) and `nearExcess` (its size-aware excess is −(1 − ρc) S(n)).
+- The tolerances, derived: `protected_nearCopies_resolved` (ε < (1 − ρ₀) ρ resolves every protected near-copy at
+  every memory size), `tolerance_bound_tight`, `storeClaim_nearCopy_iff` (the store margin obeys the same bound),
+  `familiar_all_iff` (θ ≤ S(1) = ρ admits every same-stimulus presentation). For W1 (f = 11/16,
+  R² = (I₁(4)/I₀(4))² = 0.7457, ρ₀ = 0.9): ε, margin ≤ 0.0513 and θ_new ≤ 0.5127. The code's 0.05 / 0.05 / 0.5 sit
+  just inside, so three hand-set constants now hang on f, R (the world) and ρ₀ (the one remaining design choice).
+
+### 9.4 Correction to 8.9: world 102's split had no register to go to (d189, `probe_d189_split_route.py`)
+
+The d184 exact replay, with every split comparison logged (`artifacts/dev/d189/route_{102,101}.json`, curves exact):
+- **102.** Looks at failures 3–5 do not confirm (near p 0.30 / 0.28 / 0.15). At failure 6 the two-class test splits
+  (p 0.028 ≤ 0.044). In episodes 8–9 the cue still reaches register 2 and answers the old action. At episode 8 the
+  split centroid's excess (+0.084, n 6) BEATS the own centroid's (+0.036, n 16). But `free = 0`: all 16 registers are
+  carved after A and B, and `address__V014a` allocates a split target only from free registers. The split never got
+  a register.
+  - 8.9's "the split register never wins routing: the two excess matches tie" is WRONG. Corrected: there was no split
+    register, and the comparison favoured the split once.
+- **101.** A positive 'changed' at failure 6 (near p 0.0017 ≤ 0.044) reopens register 5. It tries action 2 (fail),
+  then action 0 succeeds at episode 7, and the cue passes.
+- Consequences:
+  1. Under capacity pressure a split can never take effect, because it does not go through the eviction gate.
+  2. d191's early demotion avoids the path: at failure 3, world 102's register would be undecided (near p 0.30), so
+     it is demoted and revised at once.
+  3. A split that allocates through the eviction gate (stale recycle, then release) is the remaining repair if early
+     demotion is not enough.
+
+### 9.5 The researchers' reports (research_night/, 2026-10-19 00:05)
+
+- **Frame sector and gauge (negative).**
+  - Information: one W1 presentation of A against its ρ 0.8 copy is Bayes-separable at 0.960 (exact similar14 worlds,
+    seeds 101–108), and the optimal statistic is first-order, an ordinary U(1) key.
+  - Capacity: SU(2) frames pass a fraction 1 − 1/D of the crosstalk, so stored overlaps settle at D·O₀ (measured 2.000
+    for U(1), 3.995 for SU(2)). Hebbian capacity falls about 4×. At matched parameters U(1) holds 43 patterns to
+    SU(2)'s 25.
+  - Near-copies at matched parameters: SU(2) ties or loses in every store type (+0.000 / −0.011 / −0.014).
+  - Gauge is not a separate memory resource. One memory is a flat connection; curvature appears only under
+    superposition, and it is the crosstalk. Hermitian C already carries every U(1) holonomy. Non-abelian holonomy is
+    new only for sequence order.
+  - Side leads for the slow store (toys): ridge λ by evidence maximization (near-copy A 0.657 → 0.829), and a
+    relative-phase triad channel conj(w_i) w_j conj(w_k) (+0.052 ± 0.004, 32/32 worlds).
+- **Pattern separation (diagnosis + ranked levers).**
+  - Bayes limits:
+    - true codes: 0.959 raw (≈ 0.946 kept);
+    - keys from k presentations: 0.927 (k 6), 0.945 (k 10), 0.958 (k 32);
+    - the current read: 0.880 / 0.908 / 0.940;
+    - the notebook twin's 0.928 kept is 0.02 under the ceiling.
+  - **Root cause: RELOCATION.** A's memory leaves its register during B. The channels:
+    - releases, which are least-recently-used and so take A registers;
+    - demotion after an undecided identity;
+    - a positive 'changed' above 0.9 overlap;
+    - a reopen with NO test when own < 3 (`_confirm_change__V014h`; probably world 106).
+  - Evidence: per-seed events match the lost cues, and kept = 0.720 − 0.072 per event over 93 V4-family runs. Kept
+    cues read 0.869; relocated cues read 0.31.
+  - Once relocated, B's register is driven ≥ θ by A in 78 % of presentations; the index claims only part of the time,
+    and then T answers B's action.
+  - The levers, ranked by the report:
+    - P1: the angular identity statistic D, precision-weighted angle between the register's key and a failure key.
+      Near-Bayes power is 0.94 by failure 6 (L1 0.64), and ρ 0.8 copies are left undecided in under 0.1 %.
+    - P2: a near-band release guard plus a near-seen trace.
+    - P3: saturating keys.
+    - P4: label-carrying index units = d190.
+    - P5: no untested reopen.
+    - P6: physical post-split routing.
+    - P7: a balanced refit.
+    - Projection (hypothesis): P1+P2+P5 0.80–0.83, all of them 0.86–0.88.
+  - Rejected: DG expansion (adds no information, amplifies noise; v0.9 D1 was worse), a third-order store, raising
+    θ_new.
+  - Dead code found: `near_seen` (read by `_contested__V014p`) is written by nothing in v15.
+- **Lean audit** (AUDIT.md):
+  - 856 nodes; 34.5 % descend from the spine (295).
+  - The 18 organism-mechanism modules hold 105 nodes, none spine or rooted, and 17 of the 18 have no import link to
+    the spine.
+  - 90 behaviour constants in d187b: 41 hand-tuned, 17 partly derived, 7 derived.
+  - Top gaps:
+    1. spine laws for between-module inhibition and the triadic organ;
+    2. PhysicalCommit rooted, with Psat derived;
+    3. the failure-depression row, the one MISMATCH among d187b's correspondence rows;
+    4. body coercivity;
+    5. the L1 thresholds as decision boundaries.
+
+### 9.6 d190: index values (paired read twin of d187b)
+
+| seed | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 |
+|---|---|---|---|---|---|---|---|---|
+| d187b A kept | 0.721 | 0.653 | 0.828 | 0.542 | 0.609 | 0.523 | 0.619 | 0.405 |
+| d190 A kept | 0.753 | 0.786 | 0.828 | 0.600 | 0.686 | 0.523 | 0.730 | 0.471 |
+| index units / claims / answers changed | 1 / 58 / 21 | 2 / 201 / 80 | 0 | 2 / 84 / 35 | 2 / 120 / 45 | 0 | | |
+
+- Mean A kept 0.672 against d187b's 0.612 on all 8 worlds (+0.060, paired, identical training). The gain is exactly
+  where memories were relocated (+0.03 … +0.13).
+
+- Worlds without relocations (103) or with the untested-reopen channel (106) are unchanged. S after S is unchanged
+  (0.903 vs 0.910).
+
+### 9.7 Lean: the organism's Lean descends from the spine (night 2026-10-19; the audit's TG1, TG2, TG3, TG9)
+
+Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was spine or rooted. New modules:
+
+- **`SpineRead.lean`** (25 theorems): the read and the commit state on spine energies.
+  - Rooted:
+    - `bindingEnergy_eq_spine`;
+    - `keyMatch_eq_spine`: FamiliarityGate's key match, hence the read's familiarity test and StoreIndexRead's index
+      claim, is the depth of a register unit's twisted-A_H binding well;
+    - `alongCodePower_eq_spine` and `physCommitted_spine_iff`: PhysicalCommit's P and its commit predicate are spine
+      binding powers. This closes TG2's link; Q and a derived Psat stay open.
+  - TG3, the failure-depression lemma (the correspondence suite's one MISMATCH): `failure_depression_uncommits`. A
+    failure scales the output block by 1 − ρ and the power by (1 − ρ)², and un-commits whenever ρ > 1 − 1/√2. The
+    organism's ρ = 1/2 is `organism_failure_uncommits`.
+  - Derived read constants (9.3): ε, margin ≤ (1 − ρ₀) f R², θ_new ≤ S(1).
+- **`SpineCoherenceGate.lean`** (TG9, rooted): the rule organ's coherence-gated rule IS the cycle-averaged spine CLR
+  (`clr_locked_sum`). Its consistency threshold ρ·C_max is the CLR relation 2λK/R₀(K) (`clr_locked_pos_iff`), not
+  a separate constant.
+- **`SpineInhibition.lean`, `SpineTriad.lean`** (TG1; PROPOSED spine laws, flagged `mathematics`):
+  - `inhEnergy_grad_eq_organism`: the body's between-register inhibition force −2λ(Σ_{m'≠m} A_m')w_k is minus the
+    Cartesian gradient of A_inh = λ Σ_{a<b} A_a A_b, which is ≥ 0 (`inhEnergy_nonneg`).
+  - `triEnergy_grad_eq_force`: `triad_drift` (dL and dP's two pair slots) is minus the Cartesian gradient of
+    A_T = −Re Σ T conj(w_i) w_j w_k. The organ's "declared, not derived" gradient claim is now a theorem.
+  - With SpineGauge (couplings) and SpineStuartLandau (Landau), every term of the body's drift except the clamp, the
+    noise and the amplitude clip is the gradient of a stated energy.
+  - **Owed to Michael:** admitting A_inh and A_T to `spineRootedObjects` (canon spine laws), as for the four laws on
+    2026-10-15.
+
+### 9.8 d191 rejected; the separation levers as arms (d192–d195)
+
+- **d191 (early demotion + index values): REJECTED on R4.**
+  - Seeds 101–106: A kept 0.551 / 0.548 / 0.574 / 0.450 / 0.552 / 0.372, mean 0.508, against d190's 0.696 on the same
+    worlds.
+  - Early demotion relocated 3–6 A memories per world. The index units claimed 238–511 reads, but relocated memories
+    still lose: the report's diagnosis (relocation is the cause) confirmed by a manipulation.
+  - S learning was faster (S after S 0.953 vs 0.903), which does not help R4. Its remaining jobs were dropped.
+- **d192 `separation_arms.NearGuardIndexValueU3`:** d190 + P2 + P5.
+  - P2, the near-band release guard: never release a register the newcomer matches at ≥ P95_OTHER. The near-seen
+    trace marks committed registers a presentation drives in [P95_OTHER, (1 + ρ₀)/2·S(n)), so
+    `_contested__V014p` protects them; nothing in v15 wrote `near_seen` before.
+  - P5: no untested reopen when own < 3.
+- **d193 `combined_arms.SeparationLeversU3`:** P1 + P2 + P4 + P5.
+  - P1 is `angular_arms.AngularIdentityU3`, the report's angular statistic. Its tables `angular_tables.npz` are built
+    by `identity_tables_angular.py` from the W1 world model, ρ₀ 0.9, the look schedule and the learner's evidence
+    floor.
+  - Integration self-test (`angular_selftest.py`, 118 real registers):
+    - same stimulus: 'changed' 0.862 / split 0.042 / undecided 0.096 (L1 test: 'changed' ~0.64);
+    - ρ 0.8 copies: split 0.982, 'changed' 0.005;
+    - wrong 'changed' ≤ 0.047 and false split ≤ 0.043 per test, against the 0.05 budget.
+  - **d193a** (P1 alone) is the ablation.
+- **d194 `combined_arms.SplitRoomLeversU3`:** d193 + room for pending splits (P6-room, 9.4). After an episode, if a
+  split has no target and no register is free, recycle the stalest uncommitted register idle for the stale window,
+  else release (CONSOL_OK, guarded). These are the gate's own rules.
+- **d195 `store_evidence_arms.EvidenceRidgeU3`:** the slow store's ridge λ by evidence maximization (MacKay), not the
+  hand-set 1 (knob S06).
+  - On captured capacity archives the evidence picks λ ≈ 35–40 (γ ≈ 70 well-determined directions of 120).
+  - Strong ridge tends to the correlation rule (SlowStoreRefit.lean), which lost capacity in d183. So the offline
+    store-only probe (`probe_d195_evidence_store.py`) decides before any live run.

@@ -264,4 +264,9 @@ import Foundation.Rung0_Substrate.SpineNoise
 import Foundation.Rung0_Substrate.SpineStuartLandau
 import Foundation.Rung0_Substrate.SpineSU2
 import Foundation.Rung0_Substrate.SpineGauge
+import Foundation.Rung0_Substrate.SpineRead
+import Foundation.Rung0_Substrate.SpineCoherenceGate
+import Foundation.Rung0_Substrate.SpineTriad
+import Foundation.Rung0_Substrate.SpineInhibition
+import Foundation.Rung0_Substrate.SpineClampBackAction
 import Foundation.FrozenRootFlags

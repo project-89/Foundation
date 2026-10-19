@@ -39,6 +39,7 @@ far branch (|δ| > π/2) is excluded. It states the DIRECTION of the C4 mechanis
 falls with back-action), not the organism's accuracy.
 -/
 import Mathlib
+import Foundation.Meta
 
 namespace Foundation.Rung0.ReciprocalBackAction
 
@@ -235,5 +236,37 @@ theorem certifiedSignal_nonpos (S b κ g : ℝ) (hS : 0 ≤ S) (_hb : 0 < b) (h�
   exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg hg hS) h
 
 end Tradeoff
+
+/-! ## Registered nodes (AUDIT TG10; the spine-rooted forms are in SpineClampBackAction.lean) -/
+
+section RegisteredNodes
+open Foundation.Meta
+
+def node_stationary_sin_le : NodeMeta :=
+  { decl := ``stationary_sin_le, rung := 0, kind := .proven, root := .mathematics,
+    title := "Stationary balance of a clamp torque against a back-action torque bounded by B bounds the phase deviation: |sin delta| <= B / kappa",
+    paper := "ReciprocalBackAction.lean; rooted form SpineClampBackAction.clamp_stationary_sin_le" }
+
+def node_pair_fidelity_of_clamp : NodeMeta :=
+  { decl := ``pair_fidelity_of_clamp, rung := 0, kind := .proven, root := .mathematics,
+    title := "Clamp stiffness bounds back-action corruption: pair features keep alignment >= 1 - 2 (B/kappa)^2",
+    paper := "ReciprocalBackAction.lean; rooted form SpineClampBackAction.clamp_pair_fidelity" }
+
+def node_torque_reciprocal : NodeMeta :=
+  { decl := ``torque_reciprocal, rung := 0, kind := .proven, root := .mathematics,
+    title := "For any energy coupling of relative phase, the torque on the input is the exact negative of the torque on the output (reciprocity is forced by a gradient, EP-legal organ)",
+    paper := "ReciprocalBackAction.lean; v09 C1-C4" }
+
+def node_deltaStar_tendsto : NodeMeta :=
+  { decl := ``deltaStar_tendsto, rung := 0, kind := .proven, root := .mathematics,
+    title := "Two-body capture: as coupling/clamp grows the input's stationary deviation tends to the reader's relative phase (the input stops encoding its cue)",
+    paper := "ReciprocalBackAction.lean; law_c5_optimum.py" }
+
+def node_certifiedSignal_le : NodeMeta :=
+  { decl := ``certifiedSignal_le, rung := 0, kind := .proven, root := .mathematics,
+    title := "The certified readout signal of a reciprocal organ never exceeds (2/(3 sqrt 6)) S kappa / b: usable readout is linear in clamp stiffness",
+    paper := "ReciprocalBackAction.lean; v09 C1-C4" }
+
+end RegisteredNodes
 
 end Foundation.Rung0.ReciprocalBackAction
