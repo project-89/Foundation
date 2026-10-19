@@ -134,3 +134,43 @@ class OwnFloorDupFreeU3(OwnFloorMixin, DupFreeEvidenceLeversU3):
 
 class OwnFloorDupFreeExcessU3(OwnFloorMixin, DupFreeMixin, ExcessAddressMixin, EvidenceLeversU3):
     """d209: d205 (spares freed at commit + routing follows reading) + d208's own-observation floor."""
+
+
+
+class ExclusiveDupFreeU3(DupFreeEvidenceLeversU3):
+    """d210: a READ twin of d202 (identical training) with an exclusive excess winner (excess_wta 0). d204: with the
+    captures mostly gone, d202 still loses A3 on world 106 to S33's own register at overlap 0.86 (20% of presentations):
+    read mixing, which d197 could not show while captures dominated. SpineRead.noisy_band_empty derives the band 0 for
+    young near-copy registers."""
+    DI_KW = dict(DupFreeEvidenceLeversU3.DI_KW, excess_wta=0.0)
+
+
+
+class SplitBudgetMixin:
+    """d211: the split side gets its own budget. A false 'split' on a genuine rule change is an R5 failure (the
+    revision episodes go to a fresh register while the old memory keeps answering: d201/d202/d208 world 102, d202 world
+    106). The shared schedule spends 0.002 + 0.002 + 0.002 + 0.044 = 0.05 per run on EACH side; on the split side that
+    is a ~4 % false-split rate per revision (the tables' validation: <= 0.043), so five fresh worlds fail at least one
+    about 19 % of the time. Budget from the registration criterion: P(5/5) >= 0.95 needs <= 1 - 0.95^(1/5) = 0.0102 per
+    revision, spent equally over the four looks (b/4 = 0.00255 each; near copies at the protected overlaps reach p <<
+    0.002 by look 6, validation: rho 0.8 split 0.99). The 'changed' side keeps the shared schedule. Implemented by
+    scaling the split p by (the shared level) / (b/4) at each look of the register identity test."""
+    SPLIT_BUDGET = 1.0 - 0.95 ** (1.0 / 5.0)
+
+    def _confirm_change(self, w):
+        self._split_budget_on = True
+        try:
+            return super()._confirm_change(w)
+        finally:
+            self._split_budget_on = False
+
+    def _two_class_p(self, O, F, rng):
+        p, d = super()._two_class_p(O, F, rng)
+        if getattr(self, '_split_budget_on', False) and len(F) >= 3:
+            shared = self.ALPHA_LATE if len(F) >= self.K_REV else self.ALPHA_EARLY
+            p = min(1.0, p * (shared / (self.SPLIT_BUDGET / 4.0)))
+        return p, d
+
+
+class SplitBudgetDupFreeU3(SplitBudgetMixin, DupFreeEvidenceLeversU3):
+    """d211: d202 (duplicate hygiene) + the split budget."""

@@ -2390,3 +2390,54 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
 - Rooting status of tonight's new nodes: `pair_lower` and `slBody_bounded_below` are rooted (twisted A_H, Landau);
   the triad/inhibition parts are flagged mathematics pending the canon decision; the statistical and regression
   results are mathematics by nature.
+
+### 9.21 d207: world 102's false split is not contamination
+
+- The identity trace of d202 world 102 reproduces the run (revision new 0.000, the same four looks). At every look the
+  register's 32 own observations and its 3–6 counted failures are ALL the revised cue (nearest code), with ordinary
+  matches (per-site resultant about 0.26 of the unit-norm observation, both samples). D still climbs 4.4 → 7.9 → 9.8
+  → 13.4 (p 0.077 → 0.018 → 0.016 → 0.003): the six revision presentations of cue 1 sit unusually far from its own
+  resultant at a few sites.
+- The revision presentations are the same in every arm (the presentation stream does not depend on the arm), so d201
+  and d202 see the same six failures. Against d196's 16 own observations the same failures give p 0.071 (no split);
+  against 32 they give 0.003 (split).
+- So world 102 is the split side's α at work, a false split of probability ≤ 0.05 per revision by design (the tables'
+  validation: ≤ 0.043), made reachable here by the larger reference sample. The own-floor hypothesis (d208) can only
+  explain contaminated cases such as world 106 (identity trace d207b queued). For five fresh worlds a 4 % false-split
+  rate fails at least one world about 19 % of the time: the split side needs its own budget (Michael's call; a
+  derivation from the registration criterion gives 1 − 0.95^{1/5} ≈ 0.010 per revision).
+
+### 9.22 d208 rejected; the split side's budget (d211); per-look power of the 'changed' call
+
+- **d208 (d202 + own floor), revision:** 101 fails (undecided at look 6, first success at episode 9, new 0.092) and
+  102 fails exactly as d202 (the floor removed none of world 102's own observations: all are cue 1 above the floor).
+  Its near-copy runs were dropped.
+- **Per-look power of the 'changed' call on a genuine change** (from the angular tables: P_same(D ≤ the near-copy
+  quantile at level α)):
+
+  | own n | look (failures) | α 0.002 | α 0.0125 | α 0.044 |
+  |---|---|---|---|---|
+  | 16 | 3 / 4 / 5 / 6 | 0.08 / 0.13 / 0.19 / 0.30 | 0.22 / 0.37 / 0.50 / 0.61 | 0.46 / 0.63 / 0.75 / 0.83 |
+  | 32 | 3 / 4 / 5 / 6 | 0.08 / 0.17 / 0.26 / 0.38 | 0.26 / 0.43 / 0.59 / 0.72 | 0.52 / 0.70 / 0.83 / 0.91 |
+
+  With the shared schedule most genuine changes are decided at look 6, leaving 4 of the 10 revision episodes. Equal
+  spending (0.0125 per look) would decide earlier but lose final power (0.72 against 0.91 at n = 32): more undecided
+  outcomes. The schedule is not the lever. The per-world risk comes from false splits (≈ 4 %, the tables'
+  validation) and undecided outcomes (≈ 5 % at own n 32, ≈ 20 % at n 10), which pass only when re-learning fits in
+  the episodes left (d196 world 102 did; d202 world 107 and d208 world 101 did not). If half the undecided cases fail,
+  P(pass) ≈ 0.93 per world at n 32 and P(5/5) ≈ 0.7; d196's 8/8 was not a guarantee.
+- **d211 `address_arms.SplitBudgetDupFreeU3` = d202 + the split side's own budget.** b = 1 − 0.95^{1/5} = 0.0102 per
+  revision (five fresh worlds pass together with 95 % if nothing else fails), spent equally over the four looks
+  (0.00255 each, against the shared 0.002 / 0.002 / 0.002 / 0.044). Near copies at ρ 0.8 reach p ≪ 0.002 by look 6,
+  so the split side's power on copies barely moves; the 'changed' side keeps the shared schedule. World 102's split
+  (p 0.003 at look 6) becomes undecided. Revision first, then near-copy.
+- **d211 revision: 6/8.** The split budget rescues world 102 (look-6 split p 0.003 → scaled 0.053, undecided →
+  demotion → re-learned: new 0.775, like d196). Still failing:
+  - 106: a split at look 4 with p ≈ 0 even after scaling. That is a strong two-class signal, not α luck (identity
+    trace d207b running).
+  - 107: undecided at look 6. A second committed register (2) holds the same cue and action and runs its own look,
+    so the revision presentations divide between two memories and neither re-learns in the 4 episodes left.
+  - Both pass under d196. Duplicate hygiene frees only UNCOMMITTED spares, so committed same-action duplicates
+    (MERGE_AT_COMMIT below its boundary) survive, and the reference samples grow.
+- R5 across the d202 family: d202 5/8, d208 5/8, d211 6/8, against d196 8/8. So the near-copy lever and the revision
+  win are not yet combined on the dev worlds.
