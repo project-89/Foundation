@@ -495,3 +495,152 @@ class CoTenantPurityNoise1U3(NoiseReplicaMixin, CoTenantPurityU3):
 class CoTenantPurityNoise2U3(NoiseReplicaMixin, CoTenantPurityU3):
     """d216 noise replicate k = 2."""
     NOISE_K = 2
+
+
+
+import math as _math  # noqa: E402
+from statistics import NormalDist as _NormalDist  # noqa: E402
+
+
+class ContinuousIdentityMixin:
+    """d217: identity maintained CONTINUOUSLY by coherence (DESIGN 10). Every traced failure of the night was a
+    register-stimulus mapping that was not one-to-one (shadows, duplicates, co-tenants, false splits), formed while
+    answers were right and noticed only at a failure. After every training episode, on the routed register w:
+
+    MERGE (a stimulus lives in one register). For every other carved register v whose key overlaps w's at the
+    same-stimulus tier, theta = max(_theta_merge, (1 + rho0)/2 * same(n_w, n_v)) with same = S(n_w) S(n_v)/(f R^2) the
+    key-to-key L1 law (DuplicateHygiene; the rho0 term protects every near copy the identity test protects):
+      - w committed, v uncommitted: v is a spare of w's stimulus -> freed (d202 at every episode, not only at commits);
+      - both committed with the same action: duplicates -> the one with fewer own observations is freed and its own
+        observations join the survivor's (world 107).
+      Different actions are left to the identity test (a near copy above the tier is the test's to call), and split
+      targets are left to the split machinery (a false split's target may be learning the new rule).
+
+    SPLIT (a register holds one stimulus). When w is committed and its own observations grew, the purity test (d216:
+    the mean leave-one-out match below S(n - 1) by z SE) runs at the family-wise level alpha_late * (6/pi^2)/r^2 for
+    the register's r-th test (IdentitySpending: the levels sum to alpha_late over the register's life). An impure
+    register is cut in two by 2-means on its own observations; the majority stays, and the minority becomes a split of w
+    (its centroid and count, as the identity test records splits). Training's split routing then sends the minority's
+    hearings to their own register, and the split-aware read keeps the parent out of them once that register commits.
+    The split target learns normally (no action is eliminated: co-tenants share the parent's action).
+
+    Nothing is tuned: rho0, alpha_late, S, the Basel weights and K_REV are the existing ones."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        a, r = super().episode(org, cue_idx, cue, mask, world, reward_fn)
+        if self.frozen or self.committed is None:
+            return (a, r)
+        w = getattr(self, '_last_w', None)
+        w = -1 if w is None else int(w)
+        if w < 0 or not bool(self.carved[w]):
+            return (a, r)
+        try:
+            if bool(self.committed[w]) and self._ci_merge(org, w):
+                return (a, r)
+            if bool(self.carved[w]) and bool(self.committed[w]):
+                self._ci_purity_split(w)
+        except Exception as e:  # never break training
+            self._ci_err = repr(e)
+        return (a, r)
+
+    def _ci_theta(self, org, regs, n1, n2):
+        same = min(1.0, float(LV.S_law(max(n1, 1)) * LV.S_law(max(n2, 1)) / (LV.F_SITE * LV.R1 ** 2)))
+        rho0 = float(getattr(self, 'RHO0', 0.9))
+        return max(float(self._theta_merge(org, regs, n1, n2)), 0.5 * (1.0 + rho0) * same)
+
+    def _ci_merge(self, org, w):
+        """Returns True when w itself was freed."""
+        regs = self._regs(org)
+        ma = getattr(self, 'mem_action', {}) or {}
+        own = getattr(self, 'own_list', {}) or {}
+        targets = set(int(t) for t in (getattr(self, 'split_reg', {}) or {}).values())   # managed by the split machinery
+        for v in [int(x) for x in np.flatnonzero(np.asarray(self.carved, bool))]:
+            if v == w or not bool(self.carved[v]) or not bool(self.carved[w]) or v in targets or w in targets:
+                continue
+            th = self._ci_theta(org, regs, int(self.n_acc[w]), int(self.n_acc[v]))
+            if LV.key_overlap(org, regs, w, v) < th:
+                continue
+            if not bool(self.committed[v]):
+                self._free_register(org, v)
+                self.ci_spares_freed = getattr(self, 'ci_spares_freed', 0) + 1
+            elif ma.get(w) is not None and ma.get(w) == ma.get(v):
+                keep, drop = (w, v) if len(own.get(w, []) or []) >= len(own.get(v, []) or []) else (v, w)
+                moved = list(own.get(drop, []) or [])
+                if moved:
+                    own.setdefault(keep, [])
+                    own[keep] = (own[keep] + moved)[-self.OWN_KEEP:]
+                self._free_register(org, drop)
+                getattr(self, 'own_list', {}).pop(drop, None)
+                self.ci_dups_merged = getattr(self, 'ci_dups_merged', 0) + 1
+                if drop == w:
+                    return True
+        return False
+
+    def _ci_purity_split(self, w):
+        own = getattr(self, 'own_list', {}).get(w) or []
+        n = len(own)
+        last = getattr(self, '_ci_last_n', None)
+        if last is None:
+            last = self._ci_last_n = {}
+        if n < self.K_REV or last.get(w) == n:
+            return
+        last[w] = n
+        O = np.stack(own)
+        tot = O.sum(0)
+        loo = np.array([abs(np.vdot((tot - o) / max(np.linalg.norm(tot - o), 1e-12), o)) for o in O])
+        runs = getattr(self, '_ci_runs', None)
+        if runs is None:
+            runs = self._ci_runs = {}
+        runs[w] = runs.get(w, 0) + 1
+        alpha = float(self.ALPHA_LATE) * (6.0 / _math.pi ** 2) / (runs[w] ** 2)
+        z = _NormalDist().inv_cdf(1.0 - alpha)
+        se = float(loo.std(ddof=1)) / np.sqrt(n)
+        self.ci_purity_tests = getattr(self, 'ci_purity_tests', 0) + 1
+        if float(loo.mean()) >= float(LV.S_law(n - 1)) - z * se:
+            return
+        # 2-means on the own observations, seeded by the least similar pair
+        G = np.abs(O @ O.conj().T)
+        np.fill_diagonal(G, np.inf)
+        i0, j0 = np.unravel_index(int(np.argmin(G)), G.shape)
+        c = [O[i0] / max(np.linalg.norm(O[i0]), 1e-12), O[j0] / max(np.linalg.norm(O[j0]), 1e-12)]
+        lab = None
+        for _ in range(20):
+            m = np.stack([np.abs(O @ np.conj(ck)) for ck in c], axis=1)
+            new = m.argmax(1)
+            if lab is not None and np.array_equal(new, lab):
+                break
+            lab = new
+            for k in (0, 1):
+                if (lab == k).any():
+                    sk = O[lab == k].sum(0)
+                    c[k] = sk / max(np.linalg.norm(sk), 1e-12)
+        sizes = [int((lab == k).sum()) for k in (0, 1)]
+        major = int(np.argmax(sizes))
+        minor = 1 - major
+        if sizes[minor] < 3:
+            return
+        self.own_list[w] = [own[i] for i in range(n) if lab[i] == major]
+        last[w] = len(self.own_list[w])
+        self.splits = getattr(self, 'splits', {}) or {}
+        self.splits.setdefault(int(w), []).append(c[minor])
+        self.split_n = getattr(self, 'split_n', {}) or {}
+        self.split_n.setdefault(int(w), []).append(sizes[minor])
+        j = len(self.splits[int(w)]) - 1
+        self.ci_splits = getattr(self, 'ci_splits', set()) | {(int(w), int(j))}
+        self.ci_purity_splits = getattr(self, 'ci_purity_splits', 0) + 1
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        ci = getattr(self, 'ci_splits', set()) or set()
+        if not ci:
+            return super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        co = getattr(self, 'cotenant', set()) or set()
+        self.cotenant = set(co) | set(ci)          # the split-aware read covers continuous splits too
+        try:
+            return super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        finally:
+            self.cotenant = co
+
+
+class ContinuousIdentityU3(ContinuousIdentityMixin, CoTenantPurityU3):
+    """d217: d216 (the candidate) + identity maintained continuously by coherence (merge at the stimulus tier, purity
+    splits at a family-wise level)."""

@@ -2647,3 +2647,23 @@ question about the OBSERVATIONS (the same code or a nearby one?), not about the 
    compare with the controller version (the substrate vision).
 3. **Lean.** State the invariant "the register partition equals the coherence partition at the stimulus tier", and
    prove that the merge and split rules preserve it at the expected matches (DuplicateHygiene plus a purity lemma).
+
+### 10.7 Step 1 started: d217, continuous identity on the controller (Michael: "yes start step 1 alongside those checks")
+
+- **d217 `address_arms.ContinuousIdentityU3` = d216 + `ContinuousIdentityMixin`.** After every training episode, on
+  the routed register w:
+  - **merge** every carved register v whose key overlaps w's at the stimulus tier,
+    max(`_theta_merge`, (1 + ρ₀)/2 · same(n_w, n_v)):
+    - an uncommitted spare is freed;
+    - committed same-action duplicates keep the one with more own observations, which takes the other's own
+      observations;
+    - different actions and split targets are left to the identity test and the split machinery;
+  - **split** a committed register whose own population fails the purity test, at the family-wise level
+    α_late · (6/π²)/r² for its r-th test. 2-means cuts the own observations; the majority stays, and the minority
+    becomes a split of w (centroid and count). Training's split routing then gives the minority its own register, and
+    the split-aware read covers it once that register commits. No action is eliminated, since co-tenants share the
+    parent's action.
+- Smoke (near-copy world 106, per_cue 24): no error; 67 purity tests and no splits (A's registers are pure); no merges
+  beyond d202's commit-time frees (5). A after S 0.874 (A after A 1.000), S 0.843.
+- Queue, interleaved with the d216 checks: d216 fresh revision 109–116 → d217 revision 101–108 → d187b fresh baseline
+  → d217 near-copy 101–108 → d216 near-copy noise replicates → d216 battery.
