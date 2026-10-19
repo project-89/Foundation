@@ -204,3 +204,43 @@ class _RekeyResetMixin:
 
 class RekeyEvidenceLeversU3(_RekeyResetMixin, CommitRekeyMixin, EvidenceLeversU3):
     """d201: d196 + commit-time re-keying from the committing streak's samples."""
+
+
+
+from learner_v015 import key_overlap as _key_overlap  # noqa: E402
+
+
+class DupFreeMixin:
+    """d202: duplicate hygiene at the source (d199). When a register commits, every UNCOMMITTED carved register whose
+    key overlaps it at or above the existing same-stimulus merge boundary `_theta_merge` (the midpoint of the L1-law
+    same-stimulus key overlap and the largest overlap among committed registers with different actions, i.e. the
+    near-copies the world has shown) is freed: it is a spare duplicate of the committed stimulus, and a near-copy would
+    otherwise capture it with the original's key. MERGE_AT_COMMIT already frees committed duplicates of the same
+    action; this extends it to uncommitted spares. Nothing is tuned."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        before = None if self.committed is None else np.asarray(self.committed, bool).copy()
+        a, r = super().episode(org, cue_idx, cue, mask, world, reward_fn)
+        if self.frozen or before is None:
+            return (a, r)
+        now = np.asarray(self.committed, bool)
+        new = np.flatnonzero(now & ~before)
+        if new.size:
+            regs = self._regs(org)
+            carved = np.asarray(self.carved, bool)
+            for w in new:
+                w = int(w)
+                for v in np.flatnonzero(carved & ~now):
+                    v = int(v)
+                    if v == w:
+                        continue
+                    th = self._theta_merge(org, regs, int(self.n_acc[w]), int(self.n_acc[v]))
+                    if _key_overlap(org, regs, w, v) >= th:
+                        self._free_register(org, v)
+                        self.dup_freed = getattr(self, 'dup_freed', 0) + 1
+                        carved = np.asarray(self.carved, bool)
+        return (a, r)
+
+
+class DupFreeEvidenceLeversU3(DupFreeMixin, EvidenceLeversU3):
+    """d202: d196 + freeing uncommitted duplicates of a committing register's stimulus."""

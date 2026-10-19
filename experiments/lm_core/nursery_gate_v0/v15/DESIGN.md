@@ -2251,3 +2251,21 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
     the key to one sample.
   - Samples are cleared when a register is repurposed. Nothing is tuned: the streak is the commit rule's own evidence.
   - Near-copy and revision runs are first in the queue.
+
+### 9.16 d200 (family-wise identity budget) and the state of R4
+
+- d200 (d193 + run-indexed Basel spending), similar14 A kept: 0.804 / 0.696 / 0.857 / 0.540 / 0.854 / 0.858 / 0.682 / 0.420,
+  mean 0.714 (d193 0.703, d192 0.727).
+  - The budget does its job. World 103's full overwrite is gone (0.614 → 0.857), and world 102's shrinks (cue 2: 0.96 →
+    0.65).
+  - Worlds 107 and 108 move down. World 108's large drops (0.76, 0.97) are its 0.90 and 0.95 overlap pairs, at the
+    information limit.
+  - Net: within seed noise (SD ~0.10 per world).
+- R4 ladder so far (mean A kept, 8 worlds):
+  - d187b 0.612 → d190 0.672 → **d192 0.727**;
+  - d193 0.703 and d200 0.714 add the angular identity statistic (R5 7/8);
+  - d196 0.656 adds room + evidence (R5 8/8; the duplicate capture of 9.15).
+  - d201 (commit-time re-key) and d202 (duplicate hygiene) target the capture: if either keeps d196's R5 8/8 and
+    restores R4, it joins both levers.
+- d193 R5 / R5_SLEEP: 7/8 (world 102 fails, new 0.00; d196 8/8). Without room no register is free for the
+  re-engagement after world 102's look-6 demotion.

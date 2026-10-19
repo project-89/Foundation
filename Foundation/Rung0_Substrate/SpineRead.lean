@@ -363,6 +363,33 @@ theorem familiar_all_iff (ρ θ : ℝ) (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :
     rw [L1Law.sLaw_one] at hm
     linarith
 
+/-! ## A mixed key favours its majority stimulus (d199, d201) -/
+
+/-- The numerator of a mixed key's moment-ratio match: a key summing `nA` observations of A and `nS` observations of
+its near-copy S (code overlap ρc) has `E⟨key, u_A⟩ = nA ρ + nS ρ ρc` against a fresh A observation and
+`nA ρ ρc + nS ρ` against a fresh S observation (both share the key's normalization). -/
+def mixedMatchA (ρ ρc : ℝ) (nA nS : ℕ) : ℝ := nA * ρ + nS * (ρ * ρc)
+def mixedMatchS (ρ ρc : ℝ) (nA nS : ℕ) : ℝ := nA * (ρ * ρc) + nS * ρ
+
+/-- **A MIXED KEY FAVOURS ITS MAJORITY STIMULUS.** For `ρ > 0` and `ρc < 1`, the key matches A better than S exactly
+when it holds more A observations: `nS < nA ↔ match_S < match_A`. A register that commits S's action with a key
+accumulated mostly from A (the captured duplicate of d199) answers A's presentations with S's action; a key built from
+the committing streak alone (d201: nA = 0) favours S. -/
+theorem mixedKey_favours_majority (ρ ρc : ℝ) (nA nS : ℕ) (hρ : 0 < ρ) (hc : ρc < 1) :
+    mixedMatchS ρ ρc nA nS < mixedMatchA ρ ρc nA nS ↔ nS < nA := by
+  unfold mixedMatchA mixedMatchS
+  have hk : 0 < ρ * (1 - ρc) := mul_pos hρ (by linarith)
+  have key : (nA : ℝ) * ρ + nS * (ρ * ρc) - (nA * (ρ * ρc) + nS * ρ) = ((nA : ℝ) - nS) * (ρ * (1 - ρc)) := by ring
+  constructor
+  · intro h
+    have : 0 < ((nA : ℝ) - nS) * (ρ * (1 - ρc)) := by linarith
+    have h2 : 0 < (nA : ℝ) - nS := pos_of_mul_pos_left this hk.le
+    exact_mod_cast (by linarith : (nS : ℝ) < nA)
+  · intro h
+    have h2 : (nS : ℝ) < nA := by exact_mod_cast h
+    have : 0 < ((nA : ℝ) - nS) * (ρ * (1 - ρc)) := mul_pos (by linarith) hk
+    linarith
+
 /-! ## The band under noise (d197) -/
 
 /-- **WITH NOISE, THE BAND MUST SHRINK.** If the near-copy memory's excess may exceed its expected value by up to `δ`
@@ -524,6 +551,11 @@ def node_familiar_all_iff : NodeMeta :=
   { decl := ``familiar_all_iff, rung := 0, kind := .proven, root := .controller,
     title := "THE FAMILIARITY THRESHOLD, DERIVED: every same-stimulus presentation clears theta at the expected match for every memory size iff theta <= S(1) = rho",
     paper := "SpineRead.lean; v15 theta_new" }
+
+def node_mixedKey_favours_majority : NodeMeta :=
+  { decl := ``mixedKey_favours_majority, rung := 0, kind := .proven, root := .controller,
+    title := "A MIXED KEY FAVOURS ITS MAJORITY STIMULUS: a key of nA observations of A and nS of its near-copy matches A better than S iff nA > nS (the captured duplicate of d199; d201 re-keys from the committing streak)",
+    paper := "SpineRead.lean; v15/DESIGN.md 9.15; v15/combined_arms.py CommitRekeyMixin" }
 
 def node_nearCopy_excluded_noisy_iff : NodeMeta :=
   { decl := ``nearCopy_excluded_noisy_iff, rung := 0, kind := .proven, root := .controller,
