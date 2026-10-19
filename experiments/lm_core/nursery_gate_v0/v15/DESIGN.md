@@ -2163,3 +2163,91 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
   them is 0: an exclusive winner.
 - **d197 `combined_arms.EvidenceLeversExclusiveU3`:** a read twin of d196 (identical training) with `excess_wta = 0`.
   It isolates the read.
+- **d196 on revision: R5 and R5_SLEEP pass on ALL 8 dev worlds**, the first arm to do so.
+
+  | world | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 |
+  |---|---|---|---|---|---|---|---|---|
+  | new | 0.98 | **0.78** | 0.98 | 0.96 | 1.00 | 0.96 | 1.00 | 0.99 |
+  | first success (episode) | 9 | 10 | 6 | 7 | 6 | 9 | 8 | 9 |
+
+  - World 102 failed in every earlier arm (new 0.00).
+  - The angular statistic called a positive 'changed' on 7/8 worlds. World 102 was undecided at the last look and
+    demoted; it still passed (new 0.78, old after sleep 0.20 ≤ 0.30).
+  - So d196 closes R5 on the dev worlds and opens a near-copy cost. d197 asks whether that cost is the read.
+
+### 9.13 d197: the read-mixing hypothesis is rejected; the rule organ is next (d198)
+
+- d197 (d196's training, exclusive excess WTA) on similar14:
+  - A kept 0.826 / 0.642 / 0.769 / 0.475 / 0.713 / 0.546 / 0.604 / 0.580, mean **0.644**, against d196's 0.656.
+  - The partial drops are unchanged (world 106: 0.28 / 0.50 / 0.22 / 0.52 / 0.51).
+  - The competition among registers is not the cause. Its revision jobs were stopped.
+- Training counters barely differ between d192 and d196 (surprise supersedes 2–5, merges 3–5, few reopens).
+  - The large difference is split ROUTES: world 105 3 → 17, 107 21 → 45, 102 33 → 58.
+  - d196 trains S in its own registers, so S is learned better.
+- New hypothesis, the rule organ (knob R03, r_fam = 2, hand-set). The register branch settles with r_fam·T_rule.
+  - T_rule is a smooth map rebuilt from prototypes.
+  - Once S is well learned it leans toward S's answers near A's inputs, and at gain 2 it can flip A's register settle.
+  - That gives the A/S trade-off and the partial drops. Registers alone read A at about 0.91 (separation report).
+- **d198 `combined_arms.EvidenceLeversNoOrganFamU3`:** a read twin of d196 with r_fam = 0, the rule organ off in the
+  register branch only. The novel branch keeps g T + r T_rule, G2's generalization path.
+
+### 9.14 Attribution so far: d193 (angular, no room, no evidence ridge) and d198 (rule organ off)
+
+- similar14 A kept by world:
+
+  | world | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | mean |
+  |---|---|---|---|---|---|---|---|---|---|
+  | d192 (P2 + P4 + P5) | 0.753 | 0.758 | 0.828 | 0.555 | 0.833 | 0.845 | 0.774 | 0.471 | 0.727 |
+  | d193 (+ P1 angular) | 0.804 | 0.614 | 0.614 | 0.587 | 0.854 | 0.858 | 0.739 | 0.552 | 0.703 |
+  | d196 (+ room + evidence) | 0.826 | 0.616 | 0.798 | 0.515 | 0.768 | 0.532 | 0.641 | 0.555 | 0.656 |
+  | d198 (d196 read, r_fam 0) | 0.826 | 0.612 | 0.798 | 0.515 | 0.768 | 0.533 | | | |
+
+- d193 keeps world 106 (0.858, like d192). So d196's 106 loss comes from the split room or the evidence ridge, not
+  from the angular statistic; d194 (+ room only) separates the two.
+- d193's own losses (102 cue 2: 0.96, 103 cue 1: 1.00) are FULL overwrites of pairs at overlap 0.84–0.86.
+  - A world runs 11–27 identity tests, so a ~1 % per-test false 'changed' compounds.
+  - The principled fix is a family-wise budget per register (the levels of all looks on one register's failure runs
+    summing to α), not per test. Open.
+- d198 equals d196 to three decimals: the rule organ in the register branch does not matter.
+  - With d197 (exclusive WTA) also null, changes to the register branch move nothing.
+  - Hypothesis: A's presentations are not answered by the register branch at all. A's register may fail the physical
+    commit check at test, sending A to the novel branch (0.25 T + 2 T_rule), which leans to S.
+  - d199 (`diag_arms.DiagEvidenceLeversU3`, d196 with a read observer) records per A cue the answering branch, the
+    best register, its physical and bit commit state and its memory action; worlds 106 and 104.
+- d198 equals d196 on all 7 finished worlds (0.671 vs 0.671). The register branch's rule organ does not matter either.
+- d199's first run stored nothing: `gate_w1.evaluate` calls `respond` with cue_idx None and every cue concatenated. The
+  observer now records per presentation: nearest cue code, answer, recomputed branch (store / register / novel),
+  drive-argmax register, its physical and bit commit state and its memory action. World 106 is rerun (d199_diag2).
+- **d200 `combined_arms.SpendingLeversU3`:** d193 (P1 + P2 + P4 + P5) with a FAMILY-WISE identity budget per register.
+  - Run r of a register (counted at its first look; reset when the register is repurposed) spends the schedule's
+    levels times (6/π²)/r².
+  - The multipliers sum to 1 (Basel; `IdentitySpending.runBudget_hasSum`, `familywise_le`), so a register's total
+    false-'changed' risk stays within the schedule's 0.05 however many runs a near-copy causes.
+  - Run 1 spends at 0.608 of the schedule: the late look moves from 0.044 to 0.027, which costs a little R5 power.
+
+### 9.15 d199: the near-copy loss mechanism, found (duplicate capture); d201 (commit-time re-key)
+
+- d199 (`diag_arms.DiagEvidenceLeversU3`, d196 with a per-presentation observer; it reproduces d196's world 106
+  exactly: A after S 0.646, S 0.928). In the final A evaluation EVERY presentation is answered by the register branch,
+  never the store or the novel branch.
+- On the lossy cues the drive-argmax register is split about 50/50 between a register holding A's action and one
+  holding S's action:
+  - cue 1: reg 2 (A) 67 vs reg 1 (S) 52;
+  - cue 4: reg 12 (S) 71 vs reg 11 (A) 51, with 65 of reg 12's answers wrong;
+  - cue 5: reg 10 (S) 63 vs reg 8 (A) 57.
+- **At the A-after-A evaluation (clock 576), regs 12 and 10 were already the drive-argmax registers for A cues 4 and 5,
+  with NO memory action: uncommitted DUPLICATE registers keyed on A.**
+  - During S training the near-copy captured them: it failed with A's answer, explored, and committed S's answer.
+  - Each kept a key accumulated mostly from A's presentations, because `crm_key` averages every presentation routed
+    to a register, failures included.
+  - So A presentations drive the captured duplicate as much as A's own register, and get S's answer half the time:
+    exactly the partial drops. The split room makes the capture likelier.
+  - This also accounts for d197 (exclusive WTA) and d198 (r_fam 0) being null: the wrong register is not a weaker
+    competitor, it is an equally A-keyed one.
+- **d201 `combined_arms.RekeyEvidenceLeversU3`: the key is the evidence that earned the action.**
+  - When a FORMING register commits (its commit_streak successes in a row), its key is reset to the normalized mean of
+    that streak's correlation samples, and n_acc to the streak length.
+  - A REVISING register (committing on its first success) keeps its key, so revising the same stimulus does not shrink
+    the key to one sample.
+  - Samples are cleared when a register is repurposed. Nothing is tuned: the streak is the commit rule's own evidence.
+  - Near-copy and revision runs are first in the queue.

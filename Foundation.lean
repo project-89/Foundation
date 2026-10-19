@@ -270,4 +270,5 @@ import Foundation.Rung0_Substrate.SpineTriad
 import Foundation.Rung0_Substrate.SpineInhibition
 import Foundation.Rung0_Substrate.SpineClampBackAction
 import Foundation.Rung0_Substrate.FrameGaugeNegative
+import Foundation.Rung0_Substrate.IdentitySpending
 import Foundation.FrozenRootFlags
