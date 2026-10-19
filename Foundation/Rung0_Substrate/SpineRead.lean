@@ -363,6 +363,49 @@ theorem familiar_all_iff (ρ θ : ℝ) (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :
     rw [L1Law.sLaw_one] at hm
     linarith
 
+/-! ## The band under noise (d197) -/
+
+/-- **WITH NOISE, THE BAND MUST SHRINK.** If the near-copy memory's excess may exceed its expected value by up to `δ`
+(presentation noise), it stays out of the original's settle for every such realization iff `ε < (1 − ρc) S(n) − δ`. -/
+theorem nearCopy_excluded_noisy_iff (ρ ρc ε δ : ℝ) (n : ℕ) :
+    (∀ e : ℝ, e ≤ δ → excluded ε 0 (sNear ρ ρc n - L1Law.sLaw ρ n + e)) ↔ ε < (1 - ρc) * L1Law.sLaw ρ n - δ := by
+  unfold excluded
+  rw [nearExcess]
+  constructor
+  · intro h; have := h δ le_rfl; linarith
+  · intro h e he; linarith
+
+/-- **THE DERIVED BAND IS ZERO FOR YOUNG NEAR-COPY REGISTERS.** When the noise bound reaches the one-observation gap of
+a protected near-copy, `δ ≥ (1 − ρ₀) S(1) = (1 − ρ₀) ρ`, no nonnegative band excludes it at `n = 1`: only an
+exclusive winner (ε = 0, with ties at the noise bound itself) can. -/
+theorem noisy_band_empty (ρ ρ₀ ε δ : ℝ) (hε : 0 ≤ ε) (hδ : (1 - ρ₀) * ρ ≤ δ) :
+    ¬ (∀ e : ℝ, e ≤ δ → excluded ε 0 (sNear ρ ρ₀ 1 - L1Law.sLaw ρ 1 + e)) := by
+  rw [nearCopy_excluded_noisy_iff, L1Law.sLaw_one]
+  linarith
+
+/-! ## The near band of the release guard (d192) -/
+
+/-- **A PROTECTED NEAR-COPY FALLS IN THE NEAR BAND.** For `ρc ≤ ρ₀ < 1` and a memory with positive expected self-match,
+a near-copy's expected match `ρc S(n)` lies below the band's upper edge `(1 + ρ₀)/2 · S(n)`, and above any lower edge
+`θ_lo ≤ ρc S(n)`: the separation report's guard band [P95_OTHER, (1 + ρ₀)/2 S(n)) marks it. -/
+theorem nearCopy_in_band (ρ ρ₀ ρc θlo : ℝ) (n : ℕ) (hc : ρc ≤ ρ₀) (h₀ : ρ₀ < 1) (hS : 0 < L1Law.sLaw ρ n)
+    (hlo : θlo ≤ ρc * L1Law.sLaw ρ n) :
+    θlo ≤ sNear ρ ρc n ∧ sNear ρ ρc n < (1 + ρ₀) / 2 * L1Law.sLaw ρ n := by
+  unfold sNear
+  refine ⟨hlo, ?_⟩
+  have : ρc < (1 + ρ₀) / 2 := by linarith
+  exact mul_lt_mul_of_pos_right this hS
+
+/-- **THE SAME STIMULUS NEVER FALLS IN THE NEAR BAND.** Its expected match `S(n)` is at or above the upper edge
+`(1 + ρ₀)/2 · S(n)` whenever `ρ₀ ≤ 1`. -/
+theorem same_not_in_band (ρ ρ₀ : ℝ) (n : ℕ) (h₀ : ρ₀ ≤ 1) (hS : 0 ≤ L1Law.sLaw ρ n) :
+    ¬ (L1Law.sLaw ρ n < (1 + ρ₀) / 2 * L1Law.sLaw ρ n) := by
+  intro h
+  have : (1 + ρ₀) / 2 * L1Law.sLaw ρ n ≤ L1Law.sLaw ρ n := by
+    have hk : (1 + ρ₀) / 2 ≤ 1 := by linarith
+    nlinarith
+  linarith
+
 /-! ## The organism's numbers -/
 
 /-- **THE READ'S 0.05 TOLERANCE AND MARGIN ARE INSIDE THE DERIVED BOUND.** With f = 11/16 (W1 shows 11 of 16 sites),
@@ -481,6 +524,26 @@ def node_familiar_all_iff : NodeMeta :=
   { decl := ``familiar_all_iff, rung := 0, kind := .proven, root := .controller,
     title := "THE FAMILIARITY THRESHOLD, DERIVED: every same-stimulus presentation clears theta at the expected match for every memory size iff theta <= S(1) = rho",
     paper := "SpineRead.lean; v15 theta_new" }
+
+def node_nearCopy_excluded_noisy_iff : NodeMeta :=
+  { decl := ``nearCopy_excluded_noisy_iff, rung := 0, kind := .proven, root := .controller,
+    title := "Under excess noise up to delta a near-copy's memory stays out of the original's settle iff eps < (1 - rho_c) S(n) - delta",
+    paper := "SpineRead.lean; v15/combined_arms.py EvidenceLeversExclusiveU3 (d197)" }
+
+def node_noisy_band_empty : NodeMeta :=
+  { decl := ``noisy_band_empty, rung := 0, kind := .proven, root := .controller,
+    title := "THE DERIVED BAND IS ZERO FOR YOUNG NEAR-COPY REGISTERS: once the noise reaches (1 - rho0) S(1), no nonnegative band excludes a protected near-copy of a one-observation memory",
+    paper := "SpineRead.lean; v15/DESIGN.md 9.12 (d196 read mixing, d197)" }
+
+def node_nearCopy_in_band : NodeMeta :=
+  { decl := ``nearCopy_in_band, rung := 0, kind := .proven, root := .controller,
+    title := "THE RELEASE GUARD'S BAND, DERIVED: a protected near-copy's expected match rho_c S(n) lies below (1 + rho0)/2 S(n) (and above any lower edge it clears)",
+    paper := "SpineRead.lean; v15/separation_arms.py NearGuardMixin (d192)" }
+
+def node_same_not_in_band : NodeMeta :=
+  { decl := ``same_not_in_band, rung := 0, kind := .proven, root := .controller,
+    title := "The same stimulus's expected match S(n) never falls in the near band [., (1 + rho0)/2 S(n))",
+    paper := "SpineRead.lean; v15/separation_arms.py NearGuardMixin (d192)" }
 
 def node_organism_tolerance : NodeMeta :=
   { decl := ``organism_tolerance, rung := 0, kind := .proven, root := .controller,

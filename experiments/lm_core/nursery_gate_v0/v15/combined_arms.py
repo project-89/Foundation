@@ -52,3 +52,34 @@ class SplitRoomMixin:
 
 class SplitRoomLeversU3(SplitRoomMixin, SeparationLeversU3):
     """d194: d193 + room for pending splits (P6-room)."""
+
+
+from store_evidence_arms import EvidenceRidgeMixin  # noqa: E402
+
+
+class EvidenceLeversU3(EvidenceRidgeMixin, SplitRoomLeversU3):
+    """d196: d194 + the slow store's ridge by evidence maximization (store_evidence_arms; offline on 8 captured
+    capacity states: store-only 0.783 -> 0.834 on all cues, 0.826 -> 0.887 on store-held cues, 8/8)."""
+
+
+from control_arms import NoiseReplicaMixin  # noqa: E402
+
+
+class EvidenceLeversNoise1U3(NoiseReplicaMixin, EvidenceLeversU3):
+    """d196 noise replicate k = 1 (control_arms.NoiseReplicaMixin)."""
+    NOISE_K = 1
+
+
+class EvidenceLeversNoise2U3(NoiseReplicaMixin, EvidenceLeversU3):
+    """d196 noise replicate k = 2."""
+    NOISE_K = 2
+
+
+
+class EvidenceLeversExclusiveU3(EvidenceLeversU3):
+    """d197: a read twin of d196 (identical training) with an EXCLUSIVE excess winner-take-all (excess_wta 0): only the
+    register with the best size-aware excess settles. d196's near-copy losses are partial (read mixing: an A presentation
+    reaches a young near-copy register within the 0.05 band about half the time, since its excess is only
+    -(1 - rho_c) S(n_S)), and SpineRead.protected_nearCopies_resolved with presentation noise leaves no positive band
+    that resolves young near-copy registers: the derived band is 0."""
+    DI_KW = dict(EvidenceLeversU3.DI_KW, excess_wta=0.0)

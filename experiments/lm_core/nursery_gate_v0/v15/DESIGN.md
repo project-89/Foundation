@@ -2074,3 +2074,92 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
   - On captured capacity archives the evidence picks λ ≈ 35–40 (γ ≈ 70 well-determined directions of 120).
   - Strong ridge tends to the correlation rule (SlowStoreRefit.lean), which lost capacity in d183. So the offline
     store-only probe (`probe_d195_evidence_store.py`) decides before any live run.
+
+### 9.9 d192 and the evidence ridge (offline)
+
+- **d192, similar14 A kept:**
+
+  | seed | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | mean |
+  |---|---|---|---|---|---|---|---|---|---|
+  | d187b | 0.721 | 0.653 | 0.828 | 0.542 | 0.609 | 0.523 | 0.619 | 0.405 | 0.612 |
+  | d190 | 0.753 | 0.786 | 0.828 | 0.600 | 0.686 | 0.523 | 0.730 | 0.471 | 0.672 |
+  | d192 | 0.753 | 0.758 | 0.828 | 0.555 | 0.833 | 0.845 | 0.774 | 0.471 | 0.727 |
+
+  - S after S 0.890 (d190 0.903).
+  - World 106 goes 0.523 → 0.845: P5 confirms the untested-reopen channel the report hypothesized.
+  - 105 and 107 gain from the guard. 102 and 104 lose a little. One realization each, training differs, and
+    near-copy SD is ~0.10 per world.
+  - World 108 is unchanged (0.471). Three of its six pairs overlap 0.90 / 0.95 / 0.90, above ρ₀: the information
+    limit, and 'changed' by design.
+- **The evidence ridge, offline** (`probe_d195_evidence_store.py`, U3's 8 captured capacity end states; the refit from
+  `lr._ls_items()`, the store read alone on fresh presentations):
+
+  | | λ = 1 (hand-set) | evidence (λ 43–49) | λ = 10 |
+  |---|---|---|---|
+  | all 24 cues | 0.783 | **0.834** | 0.822 |
+  | store-held cues | 0.826 | **0.887** | 0.871 |
+
+  - Every state improves.
+  - The derivation replaces knob S06 and beats it. It sits between λ = 1 and the correlation rule (λ → ∞, d183:
+    worse), where the evidence says it should.
+  - d196 = d194 + the evidence ridge.
+
+### 9.10 What "closing" R4 for near-copies would have to mean (PREREG_V013)
+
+- In the v0.13 registration, R4 (in PRIMARY) uses DISTINCT B cues, with every condition required:
+  - B ≥ 0.70 and ≥ +0.20 over frozen and shuffled;
+  - A keeps ≥ 80 % of its gain;
+  - no A cue drops ≥ 0.25;
+  - the union ablations.
+- The ρ 0.8 `similar` suite was descriptive ("the pattern-separation limit … not part of PRIMARY"; known limit 7).
+  Decision 1d8dcc19 therefore earned sentence 1 NARROWED to distinct cues.
+- Un-narrowing sentence 1 to near-copies needs a criterion that respects the information limit, and that choice is
+  Michael's at preregistration.
+  - The world draws near-copies at ρ 0.8, but realized code overlaps run 0.61–0.95.
+  - At 0.95 overlap the Bayes-optimal one-presentation decision is 0.84 raw (9.5).
+  - A per-cue "no A cue drops ≥ 0.25" rule therefore fails on such pairs for ANY reader, organism or ideal observer.
+  - Defensible forms:
+    1. A keeps ≥ 80 % of its gain on average over the world's A cues, with the per-cue rule only for pairs below ρ₀
+       (the overlap the identity guard protects);
+    2. per-cue drops measured against the pair's own Bayes limit.
+- The dev metric used here, mean A kept per world, is form 1 without the per-cue clause.
+
+### 9.11 d192 on revision: 6/8 (104 thin), and why the identity statistic is the lever
+
+- R5 / R5_SLEEP by world:
+
+  | | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | pass |
+  |---|---|---|---|---|---|---|---|---|---|
+  | d187b | 1.00 | 0.00 F | 1.00 | 0.90 | 0.98 | 0.78 | 0.97 | 0.72 | 7/8 |
+  | d192 | 1.00 | 0.00 F | 1.00 | 0.68 F | 1.00 | 0.88 | 0.97 | 0.72 | 6/8 |
+
+- World 104 under d192: training diverged.
+  - The revised cue's register reached failure 6 undecided and was demoted; its old memory became an EXACT index unit.
+  - The register revised, with first success at episode 8.
+  - The index unit then claimed 114 reads, 27 of them with the old answer: new 0.675, old after sleep 0.258.
+- This is the risk 9.2 named. Index values make a demoted memory's answer exact, so an undecided identity decision
+  that should have been 'changed' now costs revision.
+- A register veto of its own index unit would break R4 again (a near-copy's register is linked to the original's
+  index too). The lever is the identity statistic: the angular test confirms a genuine change by failure 6 with
+  0.86–0.91, against the L1 test's ~0.6, so the old memory is revoked instead of demoted. That is d193 / d196.
+
+### 9.12 d196 (all levers + evidence ridge): better S, WORSE A; the read-mixing hypothesis (d197)
+
+- similar14 A kept: 0.826 / 0.616 / 0.798 / 0.515 / 0.768 / 0.532 / 0.641 / 0.555, mean **0.656**.
+  - Against d192 0.727 and d187b 0.612.
+  - S after S 0.901: on world 106 0.928 vs 0.831; on 107 0.928 vs 0.846.
+- Demotions fell to 0 on 7/8 worlds: the angular statistic decides. Releases 0 (the guard). Split routes rose:
+  world 104 gets 19 routes against d192's 0, so the split room works.
+- **The losses are PARTIAL.** World 106 drops 0.30 / 0.52 / 0.20 / 0.54 / 0.53 against d192's 0.22 / 0.15 / 0.13 /
+  0.17 / 0.03. That is the signature of read mixing, not overwrite.
+- **Hypothesis.** With S in its own register, an A presentation meets a young near-copy register.
+  - Its expected excess is −(1 − ρc) S(n_S), only −0.05 … −0.09 for young n_S and ρc 0.85–0.9.
+  - So about half the time it falls inside the excess-WTA band (0.05), both registers join one settle, and the
+    freshly written S register often wins.
+  - In d192, S was mostly confined to A's register (splits without routes, protected failures). A read cleanly and
+    S learned worse: the A/S trade-off.
+- **Derivation.** `SpineRead.protected_nearCopies_resolved` needs ε < (1 − ρ₀) S(n) at the expected matches. With the
+  excess difference's noise (SD ~0.04), no positive band resolves young near-copy registers, so the band derived for
+  them is 0: an exclusive winner.
+- **d197 `combined_arms.EvidenceLeversExclusiveU3`:** a read twin of d196 (identical training) with `excess_wta = 0`.
+  It isolates the read.
