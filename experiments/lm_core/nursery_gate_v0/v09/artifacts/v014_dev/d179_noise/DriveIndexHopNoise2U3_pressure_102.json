@@ -1,0 +1,43 @@
+{
+ "class": "control_arms:DriveIndexHopNoise2U3",
+ "suite": "pressure",
+ "seed": 102,
+ "per_cue": 96,
+ "secs": 2110.1,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.2666666666666667,
+  "B_pre": 0.26302083333333337,
+  "A_after_A": 0.9944444444444445,
+  "maint_A": 0.7375,
+  "maint_B": 0.9947916666666667,
+  "maint_A_kept": 0.6469465648854962,
+  "maint_A_per_cue": {
+   "0": 0.6083333333333333,
+   "1": 0.6333333333333333,
+   "2": 0.9333333333333332,
+   "3": 0.5416666666666666,
+   "4": 0.9416666666666668,
+   "5": 0.7666666666666666
+  },
+  "maint_released": 7,
+  "maint_consolidated": 7,
+  "maint_pid": 88641,
+  "nomaint_A": 0.21805555555555559,
+  "nomaint_B": 0.9911458333333332,
+  "nomaint_A_kept": -0.06679389312977102,
+  "nomaint_A_per_cue": {
+   "0": 0.016666666666666666,
+   "1": 0.2416666666666667,
+   "2": 0.125,
+   "3": 0.275,
+   "4": 0.5916666666666667,
+   "5": 0.05833333333333333
+  },
+  "nomaint_released": 6,
+  "nomaint_consolidated": 6,
+  "nomaint_pid": 96271,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}

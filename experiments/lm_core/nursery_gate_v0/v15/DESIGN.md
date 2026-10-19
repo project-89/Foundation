@@ -1332,7 +1332,12 @@ register commits on its 6th consecutive success, and a failure un-commits it and
       pc_missing 0 on all seeds.
     - Its one visible cost is pressure seed 104.
     - On G1 / G2 / chain / composed no supersede ends below threshold (d178 = d176 there), so d180 there is the hp
-      read on V4's training, i.e. d176's numbers. The remainder run will confirm.
+      read on V4's training, i.e. d176's numbers. *Confirmed (remainder run, 2026-10-18):* d180 equals d176 exactly
+      on G1, G2 and composed on all 8 seeds, and chain equals V4 exactly.
+      - The differences from V4 there are therefore the hp read's own: G1 0.992 vs 0.982 (higher on 5 seeds, lower
+        on none), G2 0.928 vs 0.929 (two up, two down), composed A final kept 0.981 vs 0.981.
+      - So d180 is complete on all eight suites. Against V4 it is neutral everywhere except pressure seed 104 (above),
+        with a small G1 gain from the hp read.
     - It is the cleanest "commit bit on physics" candidate so far; registration is Michael's call.
 - **d177: the floor on the output bonds and on the authority path** (`commit_arms.PhysCommitLearnU3b`).
   - The floor writes only the bonds that a failure's depression scales (units × L). It applies the same EP contrast
@@ -1642,6 +1647,9 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
         24 runs: mean of seed means 0.931 (SE 0.004), within-seed SD 0.015 against V4's 0.054, worst run 0.880.
         Paired against V4's realization means: +0.056 ± 0.011, positive on every seed. The gain is robust, and the
         cascades it removes were most of capacity's noise.
+        - V4's replicates later completed too (24 runs, three per seed; 104: 0.878 / 0.827 / 0.855, 106: 0.923 /
+          0.913 / 0.923): mean of seed means 0.871 (SE 0.012), within-seed SD 0.044. Three runs against three:
+          d186 − V4 = +0.060 ± 0.011.
       - *Bandit, all 8 seeds.* R5 6/8 (= V4; the same seeds 102 / 106 fail).
         - The new rule is learned better on 104 (0.992 vs 0.817), 105 (1.000 vs 0.983), 106 (0.325 vs 0.117, still a
           fail) and 107 (0.975 vs 0.942).
@@ -1654,7 +1662,8 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
           unchanged within noise.
       - *Pressure, all 8 seeds.* Maint B unchanged (0.981 vs 0.980). Maint A kept 0.644 vs 0.676: −0.032, lower on
         7 of 8 seeds (per seed −0.007 / +0.055 / −0.076 / −0.079 / −0.013 / −0.016 / −0.066 / −0.055), about 2 SE.
-        Pressure's own noise is not yet calibrated.
+        Pressure's own noise is not yet calibrated. (These are the k = 0 runs; the replicates below shrink the
+        difference to −0.011 ± 0.012.)
         - *Correction (morning):* the mechanism first written here ("an A register that has just failed has streak
           0, so shortest-streak recycling takes it first") cannot be right. The suite trains B alone after A, so A's
           registers are never presented during B and cannot fail. A's registers are committed by the end of A
@@ -1673,28 +1682,61 @@ drive about 14, output back-reaction about 1, amplitude a_h ≈ 1.85 (measured o
           register exists, and V4's least-recently-used choice then takes that stale one. d186's choice ranges over
           all uncommitted registers, so it can recycle a recently used one (an active B cue with a short streak),
           and that cue then needs a register again. The two rules disagree about which register the gate approved.
-        - *Tests queued (2026-10-18 10:30, top of the queue):*
+        - *Tests queued (2026-10-18 10:15–10:20, top of the queue):*
           - d188 (`probe_d188_pressure_trace.py`): the maint fork re-run with the suite's exact streams on 103 / 104 /
             107 for V4 and d186, logging every release (which cue), committed registers by set, the store's item
             composition and store-only reads per day;
           - pressure noise replicates for V4 and d186 (k = 1, 2), paired by seed;
           - d186b and d187 pressure. d186b releases no more than V4 on capacity (12.6 vs 12.9; d186 16.0), so if
             the cost is store load, d186b should not pay it.
+        - *Results (2026-10-18 afternoon): the cost was mostly noise.*
+          - Replicates, three runs per seed in both arms: maint A kept 0.665 (d186) vs 0.677 (V4); paired
+            −0.011 ± 0.012, lower on 5 of 8 seeds (95% interval about −0.04 … +0.02). Within-seed SD is 0.036 (V4)
+            and 0.028 (d186), so one run per seed could not resolve a 0.03 difference (paired SE about 0.016).
+            Maint B 0.981 vs 0.978.
+          - The extra releases are robust: +1.7 ± 0.35 per run, more on every seed.
+          - The d188 traces reproduce the suite runs exactly (maint A to six decimals, release counts).
+            - In all six runs the old set's six memories are released on day 1: on 104 and 107 at the same clock in
+              both arms, and on d186 103 the last two on day 2.
+            - d186's extra releases are B memories (103: 7 vs 3; 104: 7 vs 5; 107: 4 vs 4).
+            - The store then holds 323–351 items against 314–322, so A's share is 13.4–14.9% against 14.7–16.1%.
+            - Store-only reads of A on the probe set swing by ±0.1 from day to day, too noisy to resolve an effect
+              this small.
+          - So the store-load channel exists (more B memories in the store, a slightly smaller share for A), but its
+            effect on the old set is small: the best estimate is about 0.01, consistent with zero. The trace did not
+            separate the second candidate (recycling a non-stale register); it stays a code note.
+          - The single-run arms: d186b −0.019 ± 0.012 and d187 −0.023 ± 0.013 against V4's three-run means (one run
+            against a three-run mean has an expected SE of about 0.013). All three streak-protecting arms come out
+            slightly below V4, so a cost of 0.01–0.02 is not excluded. Against capacity gains of 0.05–0.07 it is the
+            smaller effect by a factor of three or more.
+          - d186b's prediction did not apply: under pressure it releases more than V4 as well (10.4 vs 9.0), unlike on
+            capacity.
   - **d186b** (`alloc_arms.WeakestRecycleV4`): the physical form of d186. Each streak write raises a register's output
     current by about 0.1, so it recycles the uncommitted register with the weakest output bonds (smallest
     along-code current), least recently used among ties. The choice is then read from the couplings, not the streak
     counter.
     - **Capacity, all 8 seeds (k = 0): 0.939 / 0.958 / 0.959 / 0.911 / 0.926 / 0.952 / 0.947 / 0.962, mean 0.944
-      (SE 0.006).** Paired against V4: +0.070 ± 0.011, positive on every seed. Against d186's three-realization
-      means: about +0.014, higher on 6 of 8 seeds, so at least as good, possibly better (one realization only).
+      (SE 0.006).** Paired against V4: +0.070 ± 0.011, positive on every seed (+0.073 ± 0.010 once V4's
+      replicates completed). Against d186's three-realization means: +0.014 ± 0.005, higher on 7 of 8 seeds (the
+      morning note said 6, a miscount), so at least as good, probably slightly better (one realization only).
     - It gets there differently from d186: recycles 174 (d186 204, V4 388), releases 12.6 (d186 16.0, V4 12.9),
       committed registers 14.6, owned cues 13.4 (d186 11.9, V4 11.6), registers-only read 0.645 (d186 0.574, V4
       0.577). It holds more cues in registers and moves fewer into the store.
-    - So the physical form of the recycling choice loses nothing against the counter form. Pressure is queued
-      (above).
+    - So the physical form of the recycling choice loses nothing against the counter form.
+    - *Pressure (one run):* maint A kept / maint B 0.658 / 0.980; −0.019 ± 0.012 against V4's three-run means
+      (above). Bandit and near-copy were not run; queued 2026-10-18 18:17.
   - **d187** (`alloc_arms.TopUpStreakProtectU3`): d180 (the physical commit read and the top-up) with d186's
-    recycling choice, the natural combined candidate. The two touch disjoint steps. Queued on capacity, bandit,
-    near-copy and pressure.
+    recycling choice, the natural combined candidate. The two touch disjoint steps. Run on capacity, bandit, near-copy
+    and pressure, all 8 seeds:
+    - Capacity 0.932 / 0.880 / 0.957 / 0.918 / 0.924 / 0.956 / 0.930 / 0.900, mean 0.924 (worst 0.880). Against V4
+      +0.053 ± 0.011, against d186's three-run means −0.006 ± 0.008, i.e. d186's capacity. Top-ups 0–3 per run.
+    - Bandit: R5 6/8 (the same 102 / 106 fail), A / B 0.984 / 0.988.
+    - Near-copy: A kept / S 0.619 / 0.907 (V4 0.618 / 0.902).
+    - Pressure: 0.654 / 0.978 (one run; −0.023 ± 0.013, above).
+    - So d180 and d186 compose without interference: d187 has d186's capacity and d180's physical commit read.
+  - **d187b** (`alloc_arms.TopUpWeakestRecycleU3`): d180 with d186b's recycling choice, so the commit bit and the
+    recycling choice are both read from the couplings. Queued 2026-10-18 18:17 on capacity, bandit, near-copy and
+    pressure, with d186b's bandit and near-copy.
 - **The store's load curve: examples per cue, and how the refit uses them** (d183; `probe_d183_store_capacity.py`,
   `probe_d183_double_descent.py`, `probe_d183_real_items.py`).
   - *Test.* Fit the triad organ offline, with the learner's own sleep refit (`_ls_T__V014t`: ridge LS, LS_LAMBDA 1.0,

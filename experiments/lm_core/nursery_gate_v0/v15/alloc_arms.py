@@ -10,6 +10,8 @@ day) and ends with fewer committed registers (DESIGN 8.9, d185 churn traces).
   about 0.1 (EPWriteGrowth), so the register with the WEAKEST output bonds (smallest along-code current
   |c_a^H C[L, units]| / 4 over the action codes) is recycled, least recently used among ties: the choice is read from
   the couplings, not from the streak counter.
+- TopUpWeakestRecycleU3 (d187b): d180 with d186b's recycling choice (the commit bit and the recycling choice both
+  read from the couplings).
 Everything else (the eviction gate, release, the read) is V4's."""
 import os
 import sys
@@ -70,3 +72,14 @@ class WeakestRecycleV4(StreakProtectV4):
         act = np.array([(np.linalg.norm(np.conj(cexp) @ org.C[np.ix_(LIDX, np.atleast_1d(regs[int(w)]))], axis=1) / 4.0).max()
                         for w in unc])
         return np.lexsort((self.last_use[unc], np.round(act, 6)))      # weakest output current first, then LRU
+
+
+class WeakestRecycleMixin(StreakProtectMixin):
+    """The recycling choice of d186b (weakest output bonds, then least recently used), for any NurseryV015U3 arm."""
+    _recycle_order = WeakestRecycleV4._recycle_order
+
+
+class TopUpWeakestRecycleU3(WeakestRecycleMixin, PhysCommitTopUpU3):
+    """d187b: d180 (the physical commit read and the output-only top-up after a supersede episode) with d186b's
+    recycling choice, so both the commit bit and the recycling choice are read from the couplings."""
+    pass

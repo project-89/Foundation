@@ -1,0 +1,43 @@
+{
+ "class": "alloc_arms:WeakestRecycleV4",
+ "suite": "pressure",
+ "seed": 105,
+ "per_cue": 96,
+ "secs": 2155.3,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.23194444444444445,
+  "B_pre": 0.2619791666666667,
+  "A_after_A": 0.9888888888888889,
+  "maint_A": 0.7513888888888889,
+  "maint_B": 0.9848958333333332,
+  "maint_A_kept": 0.6862385321100917,
+  "maint_A_per_cue": {
+   "0": 0.7166666666666667,
+   "1": 0.6416666666666667,
+   "2": 0.85,
+   "3": 0.875,
+   "4": 0.9666666666666666,
+   "5": 0.4583333333333333
+  },
+  "maint_released": 9,
+  "maint_consolidated": 9,
+  "maint_pid": 48763,
+  "nomaint_A": 0.16527777777777777,
+  "nomaint_B": 0.9161458333333332,
+  "nomaint_A_kept": -0.08807339449541286,
+  "nomaint_A_per_cue": {
+   "0": 0.25,
+   "1": 0.058333333333333334,
+   "2": 0.075,
+   "3": 0.225,
+   "4": 0.2,
+   "5": 0.18333333333333332
+  },
+  "nomaint_released": 8,
+  "nomaint_consolidated": 8,
+  "nomaint_pid": 56451,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}

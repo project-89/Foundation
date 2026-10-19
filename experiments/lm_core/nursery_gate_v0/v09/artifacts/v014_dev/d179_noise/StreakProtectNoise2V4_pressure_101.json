@@ -1,0 +1,43 @@
+{
+ "class": "control_arms:StreakProtectNoise2V4",
+ "suite": "pressure",
+ "seed": 101,
+ "per_cue": 96,
+ "secs": 2132.7,
+ "result": {
+  "n_new": 16,
+  "A_pre": 0.2625,
+  "B_pre": 0.25625,
+  "A_after_A": 1.0,
+  "maint_A": 0.8055555555555556,
+  "maint_B": 0.9838541666666668,
+  "maint_A_kept": 0.736346516007533,
+  "maint_A_per_cue": {
+   "0": 0.925,
+   "1": 0.8833333333333332,
+   "2": 0.7583333333333333,
+   "3": 0.7916666666666667,
+   "4": 0.575,
+   "5": 0.9
+  },
+  "maint_released": 10,
+  "maint_consolidated": 10,
+  "maint_pid": 72760,
+  "nomaint_A": 0.4666666666666667,
+  "nomaint_B": 0.9807291666666667,
+  "nomaint_A_kept": 0.2768361581920904,
+  "nomaint_A_per_cue": {
+   "0": 0.275,
+   "1": 0.9916666666666668,
+   "2": 0.175,
+   "3": 0.5583333333333333,
+   "4": 0.39166666666666666,
+   "5": 0.4083333333333334
+  },
+  "nomaint_released": 11,
+  "nomaint_consolidated": 11,
+  "nomaint_pid": 80442,
+  "A_restart_prelearning_kept": 0.0,
+  "A_memory_reset_kept": 0.0
+ }
+}
