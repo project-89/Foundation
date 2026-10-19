@@ -145,3 +145,48 @@ from combined_arms import DupFreeEvidenceLeversU3  # noqa: E402
 
 class TraceDupFreeU3(LifecycleTraceMixin, DupFreeEvidenceLeversU3):
     """d202 traced."""
+
+
+
+class IdentityTraceMixin:
+    """d207: what does the identity test see? At every _two_class_p call, record the register, the look, the nearest
+    cue code of each OWN observation and each counted FAILURE (identity by |sum u conj(e^{i code})|), their matches to
+    the true code of the register's majority cue, and the returned (p, D). Output: JSON at $TRACE_OUT (rewritten at
+    each call). Observes only (the statistic is computed by the arm as before)."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        self._id_world = world
+        return super().episode(org, cue_idx, cue, mask, world, reward_fn)
+
+    def _two_class_p(self, own, fails, rng):
+        p, d = super()._two_class_p(own, fails, rng)
+        try:
+            world = getattr(self, '_id_world', None)
+            if world is not None:
+                codes = np.exp(-1j * np.asarray(world.cue_codes))          # (n_cues, 16)
+                def ident(U):
+                    M = np.abs(np.asarray(U) @ codes.T)                   # unit_obs rows are masked phasors
+                    return M.argmax(1).tolist(), np.round(M.max(1) / np.maximum((np.abs(np.asarray(U)) > 0).sum(1), 1), 3).tolist()
+                io, mo = ident(own)
+                jf, mf = ident(fails)
+                rec = getattr(self, '_id_trace', [])
+                rec.append({"clock": int(self.clock), "w": int(getattr(self, '_id_w', -1)), "n_own": len(io), "k": len(jf),
+                            "own_cues": io, "own_match": mo, "fail_cues": jf, "fail_match": mf,
+                            "p": round(float(p), 4), "D": round(float(d), 4)})
+                self._id_trace = rec
+                path = os.environ.get("TRACE_OUT")
+                if path:
+                    with open(path + ".tmp", "w") as fh:
+                        json.dump(rec, fh)
+                    os.replace(path + ".tmp", path)
+        except Exception as e:  # observing must never change the run
+            self._id_trace_err = repr(e)
+        return p, d
+
+    def _confirm_change(self, w):
+        self._id_w = int(w)
+        return super()._confirm_change(w)
+
+
+class TraceIdDupFreeU3(IdentityTraceMixin, DupFreeEvidenceLeversU3):
+    """d202 with the identity-test observer."""

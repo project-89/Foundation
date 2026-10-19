@@ -2304,3 +2304,89 @@ Before tonight, none of the 105 nodes in the 18 organism-mechanism modules was s
     g = −1, s = 0) or sextic (hidden: s6_h = 1), so the failing part is the grid's own test (the flag also requires the
     site function's minimum inside |w| ≤ 30 and a rise at the grid's end). What T sets is the depth: a quartic unit's
     constant grows like τ⁴/|g|³ (its minimum sits at |w| ≈ 3τ/(4γ)).
+
+### 9.18 d202 (duplicate hygiene) and d203 (routing follows reading) on all 8 near-copy worlds
+
+- similar14 A kept by world:
+
+  | world | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | mean |
+  |---|---|---|---|---|---|---|---|---|---|
+  | d187b | 0.721 | 0.653 | 0.828 | 0.542 | 0.609 | 0.523 | 0.619 | 0.405 | 0.612 |
+  | d192 (P2 + P4 + P5) | 0.753 | 0.758 | 0.828 | 0.555 | 0.833 | 0.845 | 0.774 | 0.471 | 0.727 |
+  | d196 (all levers + evidence) | 0.826 | 0.616 | 0.798 | 0.515 | 0.768 | 0.532 | 0.641 | 0.555 | 0.656 |
+  | d201 (d196 + re-key) | 0.758 | 0.665 | 0.813 | 0.453 | 0.847 | 0.682 | 0.835 | 0.348 | 0.675 |
+  | **d202 (d196 + duplicate hygiene)** | 0.834 | 0.805 | 0.834 | **0.893** | 0.875 | 0.672 | 0.821 | 0.625 | **0.795** |
+  | d203 (d196 + routing follows reading) | 0.842 | 0.698 | 0.841 | 0.841 | 0.683 | 0.686 | 0.740 | 0.602 | 0.742 |
+
+- **d202 lifts R4 to the 0.80 line: mean 0.795, six of eight worlds at or above 0.80** (single run; the per-world
+  seed SD is about 0.10, so the mean's SD is about 0.035). The worst per-cue drop is at most 0.31 on six worlds.
+  - World 106: one 0.85-overlap cue drops 0.81 (one demotion in the counters: a relocation).
+  - World 108: the 0.95-overlap pair drops 0.98 (one strong 'changed' call). With ρ₀ = 0.9 the identity test treats
+    copies above 0.9 as the same stimulus, so this overwrite is by design; Lean `IdentityInformationLimit` says no
+    test with R5 power can avoid it at that overlap.
+  - Cost: S after S 0.78 on world 104 (0.82–0.94 elsewhere). The prereg level for the new set is 0.70.
+- d202 frees 3–6 spares per world (`dup_freed`), and no rule constant is new: the boundary is `_theta_merge`, the
+  midpoint of the L1-law same-stimulus key overlap and the world's observed near-copy overlap (Lean
+  `DuplicateHygiene.keyOverlap_eq_moment_ratio`, `mergeBoundary_separates`).
+- d203 alone (excess routing, committed-first) helps less (0.742). It reroutes 500–940 presentations per world, a
+  larger change to training than d202's few frees. d205 (both) is queued.
+- d201's final revision score: R5 6/8 (102 and 107 fail). Rejected.
+- Queued, in order: d202 revision (bandit 101–108), a d202 life-cycle trace on world 104 (the S cost), d205
+  near-copy, d202 revision on fresh worlds 109–116 with the d187b baseline, d202 near-copy noise replicates (k = 1,
+  2), the d187b pressure replicates' wave 2, then the battery switched from d196 to d202.
+
+### 9.19 d202 on revision: 5/8 (false splits); what d202 still loses on near copies (d204 traces); d208 (own floor)
+
+- **d202 R5 / R5_SLEEP: 5/8.** Pass 101, 103, 104, 105, 108. Fail:
+  - 102: the angular test calls a SPLIT on the genuine change at look 6 (p 0.003, own n 32), like d201 (p 0.004–0.005,
+    own 18); d196 escaped with p 0.071 (own 16) and the demotion path.
+  - 106: a split at look 4 with p 0.000 (own 32): the failures look like a different stimulus.
+  - 107: undecided at look 6 (p 0.344), CUSUM reopen, no re-engagement in the remaining episodes (new 0.000).
+- **Why a genuine change looks two-class (hypothesis, d207 trace running):** the test compares the memory's OWN
+  observations (successes) with its counted FAILURES. Failures count only above the evidence floor max(θ_new,
+  θ_join(n_acc)); successes join `own_list` at any match above θ_new. In world 106 the revised cue 2 has a neighbour,
+  cue 24, at code overlap 0.67 with the SAME action: routed to cue 2's register at a low match, it succeeds and enters
+  the reference sample. After the change the failures are cue 2 alone, so the test sees two populations. d202 sends
+  more presentations to committed memories (no spares absorb them), so the reference samples are larger and more
+  contaminated: own n reaches 32.
+- **d208 `address_arms.OwnFloorDupFreeU3`: own observations pass the same floor as counted failures** (like with like;
+  the floor is the existing one). Revision first, then near-copy.
+- **d204 traces of d202 (reproduce d202 exactly; `trace_report.py`):**
+  - World 104, A4 (acc 0.78): a SHADOW carved on A4 at t = 23 was not freed at A4's commit (t = 79; below the merge
+    boundary then) and S34 captured it (19 wrong answers).
+  - World 106, A1 (0.78): a shadow carved on A1 at t = 146, AFTER the home register committed (free-at-commit cannot
+    see it); captured (15).
+  - World 106, A3 (0.71): S33's own register wins the read for A3 at overlap 0.86 (24 wrong): read competition.
+  - World 106, A4 (0.18): the home register's identity test was undecided at t = 983 → demotion → revised to S34's
+    action at t = 1063 (40 wrong), and S34's register answers the rest (54); the demoted memory's index unit claims
+    little (iv_claims 12).
+  - So the remaining channels are late or unfreed shadows (d203's committed-first routing targets these: d205 = d202
+    + d203 is running), read competition at 0.85+ overlap, and undecided-identity demotions.
+
+### 9.20 Lean gap ledger after the night (AUDIT TG1–TG15 plus tonight's mechanisms)
+
+| gap | status after the night | where |
+|---|---|---|
+| TG1 spine laws A_inh, A_T | PROPOSED (drifts are minus gradients); admission is Michael's canon decision | SpineInhibition, SpineTriad |
+| TG2 PhysicalCommit on spine energies | rooted: power = spine binding energies; Psat level still a simulation receipt | SpineRead |
+| TG3 failure depression (the MISMATCH) | closed | SpineRead.failure_depression_uncommits |
+| TG4 body coercivity (legality) | closed: bounded below for every C and T, explicit constant; T_ROW_CAP is clip avoidance | SpineCoercivity |
+| TG5 estimated-ε evidence gate | open | — |
+| TG6 polar Itô (phase diffusion T/a²) | open | — |
+| TG7 L1 law → decision boundaries | partial: tolerance, familiarity, near band; Rayleigh tails open | SpineRead |
+| TG8 identity: dominance + joint budget | joint budget closed (Basel); dominance in ρ open; NEW: the information-limit trade-off | IdentitySpending, IdentityInformationLimit |
+| TG9 coherence gate = Spine.clr | closed (rooted) | SpineCoherenceGate |
+| TG10 ReciprocalBackAction rooted | closed for the clamp balance and pair fidelity (rooted); 5 nodes registered | SpineClampBackAction |
+| TG11 EP write recursion (non-saturating) | open (first write proven) | EPWriteGrowth |
+| TG12 read margin, noise side | partial: noisy band empty at young near-copy registers | SpineRead |
+| TG13 sleep acceptance | open | — |
+| TG14 settle-to-basin | open | — |
+| TG15 recycling under shuffled epochs | open | — |
+| S06 store ridge (knob) | derived: evidence stationarity = MacKay's update | EvidenceRidge |
+| d202 merge boundary | derived: key-to-key L1 law; the midpoint separates spares from copies | DuplicateHygiene |
+| angular identity statistic | Lean anchor only for the von Mises log-likelihood; its p-value tables are simulated from the world model (no theorem) | FrameGaugeNegative.vmLogLik |
+| index values, split room, own floor, excess address | controller rules; excess address rests on L1Law.excessRead_unbiased; the rest have no Lean | — |
+
+- Rooting status of tonight's new nodes: `pair_lower` and `slBody_bounded_below` are rooted (twisted A_H, Landau);
+  the triad/inhibition parts are flagged mathematics pending the canon decision; the statistical and regression
+  results are mathematics by nature.

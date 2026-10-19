@@ -84,3 +84,53 @@ from combined_arms import DupFreeMixin  # noqa: E402
 class DupFreeExcessAddressU3(DupFreeMixin, ExcessAddressMixin, EvidenceLeversU3):
     """d205: d202 (free uncommitted same-stimulus spares at commit) + d203 (routing follows reading): the spare is
     removed when the memory commits, and a spare formed later cannot grow on the memory's presentations."""
+
+
+from combined_arms import DupFreeEvidenceLeversU3  # noqa: E402
+
+
+class DupFreeNoise1U3(NoiseReplicaMixin, DupFreeEvidenceLeversU3):
+    """d202 noise replicate k = 1."""
+    NOISE_K = 1
+
+
+class DupFreeNoise2U3(NoiseReplicaMixin, DupFreeEvidenceLeversU3):
+    """d202 noise replicate k = 2."""
+    NOISE_K = 2
+
+
+
+class OwnFloorMixin:
+    """d208: the identity test compares like with like. A failure counts as evidence only when the presentation matched
+    the memory at or above the evidence floor max(theta_new, theta_join(n_acc)) (`_reopen_decision`; theta_join is the
+    L1-law midpoint of the other-cue tail and S(n)), but a SUCCESS joined the memory's own observations (`own_list`,
+    the test's reference sample) at any match above theta_new. So a different cue with the same action, routed to the
+    memory at a low match (world 106: cue 24 at code overlap 0.67 shares cue 2's action), succeeds and enters the
+    reference sample; after a genuine change the failures are the memory's own stimulus alone, and the two-class test
+    sees two populations and calls a split (d202 R5: 102, 106 fail). Rule: an own observation must pass the same floor
+    as a counted failure. Nothing is tuned: the floor is the existing one."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        a, r = super().episode(org, cue_idx, cue, mask, world, reward_fn)
+        if self.frozen or self.committed is None:
+            return (a, r)
+        w = int(getattr(self, '_last_w', -1) if getattr(self, '_last_w', None) is not None else -1)
+        own = getattr(self, 'own_list', {}) or {}
+        L_ = own.get(w)
+        if w >= 0 and L_ and L_[-1] is getattr(self, '_cur_u', None) and self._last_match < self._evidence_match_floor(w):
+            L_.pop()
+            raw = getattr(self, 'own_raw', {}) or {}
+            R_ = raw.get(w)
+            if R_ and np.array_equal(R_[-1][0], cue[0]) and np.array_equal(R_[-1][1], mask[0]):
+                R_.pop()
+            self.own_floored = getattr(self, 'own_floored', 0) + 1
+        return (a, r)
+
+
+class OwnFloorDupFreeU3(OwnFloorMixin, DupFreeEvidenceLeversU3):
+    """d208: d202 + the own-observation evidence floor."""
+
+
+
+class OwnFloorDupFreeExcessU3(OwnFloorMixin, DupFreeMixin, ExcessAddressMixin, EvidenceLeversU3):
+    """d209: d205 (spares freed at commit + routing follows reading) + d208's own-observation floor."""

@@ -63,7 +63,7 @@ def run_job(job):
                 "nb_calls", "nb_agree", "nb_fallback", "pr_calls", "pr_agree",
                 "di_calls", "di_agree", "di_store", "di_novel", "di_hop", "pc_extra", "pc_missing", "floor_writes",
                 "floor_auth",
-                "sup_extra", "topups", "topup_writes", "topup_capped", "topup_checks", "rel_writes", "iv_claims", "iv_changed", "iv_units", "early_demotes", "near_marks", "near_release_guarded", "untested_protects", "angular_tests", "release_refused", "committed_first_routes", "excess_reroutes", "commit_rekeys", "dup_freed", "split_room_recycles", "split_room_releases")}
+                "sup_extra", "topups", "topup_writes", "topup_capped", "topup_checks", "rel_writes", "iv_claims", "iv_changed", "iv_units", "early_demotes", "near_marks", "near_release_guarded", "untested_protects", "angular_tests", "release_refused", "committed_first_routes", "excess_reroutes", "commit_rekeys", "dup_freed", "split_room_recycles", "split_room_releases", "own_floored")}
             res["cons_checks"] = [list(x) for x in getattr(lr, "cons_checks", [])][-80:]
             res["near_checks"] = [list(x) for x in getattr(lr, "near_checks", [])][-80:]
             res["sep_checks"] = [list(x) for x in getattr(lr, "sep_checks", [])][-80:]

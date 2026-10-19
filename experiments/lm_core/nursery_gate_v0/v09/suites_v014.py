@@ -92,7 +92,7 @@ def suite_capacity(build, seed, per_cue, n_a=24):
     out["ls_log"] = [list(x) for x in getattr(lr, "ls_log", [])][-24:]
     out["learner_counters"] = {k: int(getattr(lr, k, 0) or 0) for k in (                   # d180: supersede events
         "superseded", "surprise_supersedes", "recall_fixes", "rewrite_capped", "sup_extra", "floor_writes", "floor_auth",
-        "topups", "topup_writes", "topup_capped", "topup_checks", "rel_writes", "iv_claims", "iv_changed", "iv_units", "early_demotes", "near_marks", "near_release_guarded", "untested_protects", "angular_tests", "release_refused", "committed_first_routes", "excess_reroutes", "commit_rekeys", "dup_freed", "split_room_recycles", "split_room_releases")}
+        "topups", "topup_writes", "topup_capped", "topup_checks", "rel_writes", "iv_claims", "iv_changed", "iv_units", "early_demotes", "near_marks", "near_release_guarded", "untested_protects", "angular_tests", "release_refused", "committed_first_routes", "excess_reroutes", "commit_rekeys", "dup_freed", "split_room_recycles", "split_room_releases", "own_floored")}
     return out
 
 
@@ -112,7 +112,7 @@ def suite_similar14(build, seed, per_cue, rho=0.8):
     out["split_routes"] = int(getattr(lr, "split_routes", 0) or 0)
     out["learner_extra"] = {k: int(getattr(lr, k, 0) or 0) for k in (
         "cusum_reopens", "superseded", "surprise_supersedes", "retired", "protos_retired", "released", "reengaged",
-        "reconsolidated", "cons_near", "cons_kept", "demoted", "strong_changes", "merged", "iv_claims", "iv_changed", "iv_units", "early_demotes", "near_marks", "near_release_guarded", "untested_protects", "angular_tests", "release_refused", "committed_first_routes", "excess_reroutes", "commit_rekeys", "dup_freed", "split_room_recycles", "split_room_releases")}
+        "reconsolidated", "cons_near", "cons_kept", "demoted", "strong_changes", "merged", "iv_claims", "iv_changed", "iv_units", "early_demotes", "near_marks", "near_release_guarded", "untested_protects", "angular_tests", "release_refused", "committed_first_routes", "excess_reroutes", "commit_rekeys", "dup_freed", "split_room_recycles", "split_room_releases", "own_floored")}
     out["near_checks"] = [list(x) for x in getattr(lr, "near_checks", [])][-200:]
     return out
 
