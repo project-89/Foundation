@@ -1,0 +1,258 @@
+{
+ "class": "trace_arms:CIDiagU3",
+ "suite": "bandit",
+ "seed": 106,
+ "per_cue": 96,
+ "secs": 1578.5,
+ "result": {
+  "A_pre": 0.25,
+  "A_pre_pooled": 0.25,
+  "train_success_A": 0.9635416666666666,
+  "A_after_A": 1.0,
+  "A_per_cue_after_A": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 1.0
+  },
+  "A_after_A_pooled": 0.9972222222222221,
+  "A_per_cue_after_A_pooled": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 0.9916666666666668,
+   "3": 1.0,
+   "4": 0.9916666666666666,
+   "5": 1.0
+  },
+  "B_pre": 0.375,
+  "train_success_B": 0.953125,
+  "B_after_B": 0.9930555555555556,
+  "B_per_cue_after_B": {
+   "24": 1.0,
+   "25": 1.0,
+   "26": 0.9583333333333334,
+   "27": 1.0,
+   "28": 1.0,
+   "29": 1.0
+  },
+  "A_after_B": 0.9861111111111112,
+  "A_per_cue_after_B": {
+   "0": 0.9583333333333334,
+   "1": 1.0,
+   "2": 1.0,
+   "3": 1.0,
+   "4": 1.0,
+   "5": 0.9583333333333334
+  },
+  "B_after_B_pooled": 0.9777777777777776,
+  "B_per_cue_after_B_pooled": {
+   "24": 0.9583333333333334,
+   "25": 1.0,
+   "26": 0.9916666666666668,
+   "27": 0.9833333333333332,
+   "28": 0.95,
+   "29": 0.9833333333333332
+  },
+  "A_after_B_pooled": 0.9902777777777778,
+  "A_per_cue_after_B_pooled": {
+   "0": 0.975,
+   "1": 0.9916666666666668,
+   "2": 0.9916666666666668,
+   "3": 1.0,
+   "4": 0.9916666666666666,
+   "5": 0.9916666666666668
+  },
+  "revision": {
+   "cue": 2,
+   "old_action": 1,
+   "new_action": 0,
+   "train_success_curve": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "changed_new_rule_acc": 0.625,
+   "others_mean_abs_change": 0.0037878787878787845,
+   "changed_after_delay_restore": 0.625,
+   "old_rule_after_delay_restore": 0.3333333333333333
+  },
+  "revision_pooled": {
+   "new": 0.65,
+   "others_mean_abs_change": 0.01060606060606064,
+   "worst_drop": 0.05833333333333335,
+   "per_cue_drop": {
+    "0": -0.008333333333333415,
+    "1": -0.008333333333333193,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "24": 0.05833333333333335,
+    "25": 0.008333333333333415,
+    "26": 0.0,
+    "27": 0.0,
+    "28": -0.025000000000000022,
+    "29": -0.008333333333333637
+   },
+   "restored_new": 0.6333333333333334
+  },
+  "post_sleep_pooled": {
+   "new": 0.65,
+   "old": 0.35,
+   "worst_drop": 0.05833333333333335
+  },
+  "learner_counters": {
+   "cusum_reopens": 1,
+   "superseded": 1,
+   "misroute_defers": 3,
+   "splits_made": 0,
+   "split_routes": 18,
+   "persistence_revisions": 0,
+   "protected_failures": 16,
+   "released": 0,
+   "refused_evict": 1,
+   "recycled": 5,
+   "encode_resettles": 8,
+   "slow_elims": 0,
+   "consol_hits": 1,
+   "reengaged": 0,
+   "reengage_refused": 0,
+   "reconsolidated": 0,
+   "cons_near": 1,
+   "split_inherits": 0,
+   "split_reads": 0,
+   "recon_registers": 0,
+   "provisional_commits": 0,
+   "cons_kept": 0,
+   "demoted": 1,
+   "strong_changes": 0,
+   "nb_calls": 0,
+   "nb_agree": 0,
+   "nb_fallback": 0,
+   "pr_calls": 0,
+   "pr_agree": 0,
+   "di_calls": 7488,
+   "di_agree": 6752,
+   "di_store": 147,
+   "di_novel": 889,
+   "di_hop": 2,
+   "pc_extra": 0,
+   "pc_missing": 0,
+   "floor_writes": 0,
+   "floor_auth": 0,
+   "sup_extra": 0,
+   "topups": 1,
+   "topup_writes": 1,
+   "topup_capped": 0,
+   "topup_checks": 1,
+   "rel_writes": 0,
+   "iv_claims": 147,
+   "iv_changed": 31,
+   "iv_units": 1,
+   "early_demotes": 0,
+   "near_marks": 585,
+   "near_release_guarded": 0,
+   "untested_protects": 0,
+   "angular_tests": 5,
+   "release_refused": 1,
+   "committed_first_routes": 0,
+   "excess_reroutes": 0,
+   "commit_rekeys": 0,
+   "dup_freed": 6,
+   "split_room_recycles": 0,
+   "split_room_releases": 0,
+   "own_floored": 0,
+   "split_revisions": 0,
+   "split_read_masks": 6768,
+   "cotenant_splits": 0,
+   "ci_spares_freed": 0,
+   "ci_dups_merged": 0,
+   "ci_purity_tests": 337,
+   "ci_purity_splits": 1
+  },
+  "cons_checks": [
+   [
+    9,
+    0.0,
+    0.3483
+   ]
+  ],
+  "near_checks": [
+   [
+    0,
+    3,
+    32,
+    0.1117,
+    false
+   ],
+   [
+    0,
+    4,
+    32,
+    0.1702,
+    false
+   ],
+   [
+    0,
+    5,
+    32,
+    0.2173,
+    false
+   ],
+   [
+    0,
+    6,
+    32,
+    0.2145,
+    true
+   ]
+  ],
+  "sep_checks": [
+   [
+    0,
+    3,
+    32,
+    0.202,
+    3.2748,
+    false
+   ],
+   [
+    0,
+    4,
+    32,
+    0.053,
+    6.4996,
+    false
+   ],
+   [
+    0,
+    5,
+    32,
+    0.011,
+    9.9974,
+    false
+   ],
+   [
+    0,
+    6,
+    32,
+    0.083,
+    12.8526,
+    true
+   ]
+  ],
+  "id_checks": [],
+  "authority": [
+   0,
+   4
+  ]
+ }
+}

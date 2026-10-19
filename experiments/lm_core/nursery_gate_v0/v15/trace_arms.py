@@ -190,3 +190,78 @@ class IdentityTraceMixin:
 
 class TraceIdDupFreeU3(IdentityTraceMixin, DupFreeEvidenceLeversU3):
     """d202 with the identity-test observer."""
+
+
+
+from address_arms import ContinuousIdentityU3  # noqa: E402
+
+
+class CIDiagMixin(IdentityTraceMixin):
+    """d218: diagnosis of d217 (continuous identity) on the revision suite. Records (i) every identity test with the
+    cue identities of own observations and failures (IdentityTraceMixin), (ii) every purity split with the cue
+    identities of the majority and the minority, and (iii) at each evaluation a register census: commit state, action,
+    n_acc, own-observation cue identities, and for every committed same-action pair the key overlap against the merge
+    tier. Writes everything to $TRACE_OUT at each evaluation. Observes only."""
+
+    def _ci_ident(self, U):
+        world = getattr(self, '_id_world', None)
+        if world is None or not len(U):
+            return []
+        codes = np.exp(-1j * np.asarray(world.cue_codes))
+        return np.abs(np.asarray(U) @ codes.T).argmax(1).tolist()
+
+    def _ci_purity_split(self, w):
+        own_before = list(getattr(self, 'own_list', {}).get(w) or [])
+        before = int(getattr(self, 'ci_purity_splits', 0) or 0)
+        super()._ci_purity_split(w)
+        if int(getattr(self, 'ci_purity_splits', 0) or 0) > before:
+            after = list(getattr(self, 'own_list', {}).get(w) or [])
+            keep_ids = set(id(o) for o in after)
+            maj = [o for o in own_before if id(o) in keep_ids]
+            mino = [o for o in own_before if id(o) not in keep_ids]
+            rec = getattr(self, '_ci_split_log', [])
+            rec.append({"clock": int(self.clock), "w": int(w), "n": len(own_before),
+                        "majority_cues": self._ci_ident(maj), "minority_cues": self._ci_ident(mino)})
+            self._ci_split_log = rec
+
+    def respond(self, org, cue_idx, cue, mask, world, reps=1, rng=None):
+        out = super().respond(org, cue_idx, cue, mask, world, reps=reps, rng=rng)
+        path = os.environ.get("TRACE_OUT")
+        try:
+            if path and np.atleast_2d(cue).shape[0] * reps >= 12:
+                regs = self._regs(org)
+                ma = getattr(self, 'mem_action', {}) or {}
+                own = getattr(self, 'own_list', {}) or {}
+                census = {}
+                for v in range(len(self.carved)):
+                    if not bool(self.carved[v]):
+                        continue
+                    census[v] = {"committed": bool(self.committed[v]), "action": ma.get(v), "n_acc": int(self.n_acc[v]),
+                                 "own_cues": self._ci_ident(own.get(v, []) or [])}
+                pairs = []
+                com = [v for v in census if census[v]["committed"]]
+                for i, a in enumerate(com):
+                    for b in com[i + 1:]:
+                        if ma.get(a) is not None and ma.get(a) == ma.get(b):
+                            pairs.append([a, b, round(float(LV.key_overlap(org, regs, a, b)), 4),
+                                          round(float(self._ci_theta(org, regs, int(self.n_acc[a]), int(self.n_acc[b]))), 4)])
+                ev = getattr(self, '_ci_census', [])
+                ev.append({"clock": int(self.clock), "census": census, "same_action_pairs": pairs})
+                self._ci_census = ev
+                blob = {"identity_tests": getattr(self, '_id_trace', []), "purity_splits": getattr(self, '_ci_split_log', []),
+                        "census": ev}
+                with open(path + ".tmp", "w") as fh:
+                    json.dump(blob, fh)
+                os.replace(path + ".tmp", path)
+        except Exception as e:
+            if path:
+                with open(path + ".err", "w") as fh:
+                    fh.write(repr(e))
+        return out
+
+
+import learner_v015 as LV  # noqa: E402
+
+
+class CIDiagU3(CIDiagMixin, ContinuousIdentityU3):
+    """d217 with the d218 diagnosis."""

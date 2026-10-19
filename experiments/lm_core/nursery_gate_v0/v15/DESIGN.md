@@ -2667,3 +2667,78 @@ question about the OBSERVATIONS (the same code or a nearby one?), not about the 
   beyond d202's commit-time frees (5). A after S 0.874 (A after A 1.000), S 0.843.
 - Queue, interleaved with the d216 checks: d216 fresh revision 109–116 → d217 revision 101–108 → d187b fresh baseline
   → d217 near-copy 101–108 → d216 near-copy noise replicates → d216 battery.
+
+### 10.8 First results: d216 holds on fresh worlds (7/8); d217 revision 5/8
+
+- **d216 (candidate) revision:**
+  - dev 7/8 (only 107 fails);
+  - **fresh worlds 109–116: 7/8.** 115 fails narrowly: new 0.600 against 0.70, R5_SLEEP new 0.625 and old 0.292,
+    through the re-engagement and reconsolidation path.
+  - 14 of 16 worlds overall. At that rate, five fresh registered worlds pass together about half the time.
+- **d217 (continuous identity) revision: 5/8**, below d216's 7/8.
+  - World 106 shows the principle: a purity split separated the co-tenant during training, and revision then ran
+    the ordinary 'changed' path (first success at episode 5, against 8 before). But at test 35 % of cue 2's hearings
+    still get the old answer (new 0.650; consol_hits 1, cons_near 1).
+  - World 107: the duplicate memory was not merged (`ci_dups_merged` 0); the two keys sit below the tier.
+  - World 108: two purity splits during training, then no success in all 10 revision episodes (new 0.025).
+  - Purity tests run 320–400 times per world. The family-wise level holds per register, not per world, so up to
+    16 registers each spend up to α_late over a life.
+- d218 diagnosis (identity tests, purity splits with cue identities, register census) is queued for bandit 106, 107
+  and 108.
+
+
+### 10.9 d218 diagnosis of d217, and d219 (duplicates merged by own population)
+
+Traces (`trace_arms.CIDiagU3`, per_cue 96, artifacts/dev/d218/cidiag_{106,107,108}.json):
+
+- **Every purity split was false (3 of 3).** Each cut a single-cue register, early, at n = 6–9 own observations:
+  - 106: clock 121, register 3, cue 0 split 5/4;
+  - 108: clock 78, register 0, cue 4 split 5/3;
+  - 108: clock 94, register 2, cue 2 split 3/3.
+  - Two causes. (i) The family is per register: about 16 registers each spend up to α_late, about one false split
+    per world. (ii) At n = 6–9 the z test with the sample SD understates the null spread.
+  - **Correction to 10.8:** 106's purity split was not the co-tenant. Register 0's co-tenant population
+    {cue 2: 15, cue 24: 16} was never tested. The test runs only when n grows, and n sat at the 32-observation window
+    while cue 24 replaced half of it.
+- **108.** The false splits manufactured duplicates: their targets (registers 7 and 6) hold the same cues as their
+  parents, at key overlaps 0.880 and 0.865, above the merge tier. Split targets are exempt from merging, so they stayed.
+  The revised cue 5 lives alone in register 5. The 'changed' call came only at the sixth counted failure (clock 1160),
+  because two of the ten revision episodes did not count, leaving two episodes to relearn (new 0.025). d216 on the
+  same world passed (first success at episode 7). This is a timing margin, reached through the changed trajectory.
+- **107.** Registers 1 and 2 are committed with the same action, and their 28 and 29 own observations are all cue 5,
+  yet their key overlap is 0.697 against a tier of 0.862. The L1 law predicts same(8, 11) = 0.907 for two keys of one
+  stimulus. Keys drift under EP writing and carry pre-commit hearings, so **the key law cannot see this duplicate.**
+  At revision the failures split between the two registers: register 1 reaches k = 6 and reopens at the last
+  episode, register 2 reaches only k = 3, and the old answer stays (old 1.000).
+- **106.** At revision, register 0 (cue 2 + cue 24, one action) takes the ordinary path, cusum reopen then supersede.
+  Cue 2 is relearned in register 0 (new action, thin key, n_acc 4), while cue 24's own register 5 (old action, key
+  overlap 0.59 with register 0) still answers about 35 % of cue 2's hearings. d216 passes this world through the
+  revision-time co-tenant split and the masked read (0.725).
+
+**d219 `address_arms.PopulationMergeU3` = d216 + `PopulationMergeMixin` (no continuous purity splits).**
+- After every training episode on a committed register w, compare it with every other committed register v that has
+  the same action and at least K_REV own observations. If v's own-observation centroid overlaps w's at
+  (1 + ρ₀)/2 · same(n_w, n_v), with same = S(n_w)S(n_v)/(fR²) (the DuplicateHygiene law with own counts), they hold
+  one stimulus: the smaller is freed and its observations join the survivor's.
+- Registers in the split machinery (authority, split parents and targets) and under revision are left alone.
+- World-model check (identity_tables_angular.present, 20 000 pairs):
+  - the law's same-stimulus overlap matches simulation to within 0.005;
+  - P(merge | one stimulus) is 0.92 at n = 6 and ≥ 0.999 at n ≥ 16;
+  - P(merge | copy at ρ) is 0.007–0.063 at ρ = 0.80, 0.03–0.13 at 0.85 and 0.12–0.30 at 0.90.
+  - Copies never merge in the near-copy suite, because S's answer always differs from A's and merging needs the
+    same action. Same-action pairs above 0.9 are below the information limit anyway (IdentityInformationLimit).
+- Counters `pop_merges` and `pop_merge_checks`. Queued: revision 107 first, then dev 101–108, fresh 109–116, near
+  copy 101–108.
+
+**Other results since 10.8:**
+- Near copies (A kept, mean of 8): d216 0.780; noise replicates 0.782 and 0.738; d217 0.786; d202 0.795.
+  - World spread under noise is large: 102 gives 0.725, 0.673, 0.447; 108 sits at 0.54–0.63.
+  - R4 at ≥ 0.80 is not met by the d216 family.
+- Fresh revision baseline: d187b is 7/8 on 109–116 (fails 113, new 0.00); d216 is 7/8 (fails 115). Different worlds
+  fail; on fresh worlds the d196 lineage does not beat the old baseline's count.
+- d216 battery so far:
+  - capacity 0.982 / 0.959 / 0.958 / 0.927 (101–104; d187b 0.939–0.962);
+  - **pressure A kept 0.991 / 0.989 / 0.996 / 0.965 (d187b 0.53–0.75)**, with the no-maintenance fork identical, so
+    this lineage keeps A under pressure without consolidation replay; to be confirmed on 105–108;
+  - composed A kept 0.998 / 0.974 / 0.998;
+  - chain, G1 and G2 are running.

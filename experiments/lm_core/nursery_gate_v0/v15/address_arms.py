@@ -644,3 +644,85 @@ class ContinuousIdentityMixin:
 class ContinuousIdentityU3(ContinuousIdentityMixin, CoTenantPurityU3):
     """d217: d216 (the candidate) + identity maintained continuously by coherence (merge at the stimulus tier, purity
     splits at a family-wise level)."""
+
+
+
+class PopulationMergeMixin:
+    """d219: a stimulus lives in one register, judged by the register's OWN POPULATION (d218). d217 merged committed
+    same-action duplicates when their KEYS overlapped at the same-stimulus tier; world 107's duplicate (registers 1
+    and 2, 28 and 29 own observations, every one of them cue 5) has key overlap 0.70 against a tier of 0.86: keys drift
+    under EP writing and carry hearings from before the commit, so the key law misses the duplicate that breaks R5 on
+    107 (the revision's failures split between the two registers). The own observations are the stimulus evidence.
+    For two independent samples of one stimulus the L1 law gives the centroid-to-centroid overlap
+    same(n1, n2) = S(n1) S(n2) / (f R^2) (the DuplicateHygiene law with own counts for key counts); a copy at code
+    overlap rho reaches rho * same. After every training episode on a committed register w, every other committed
+    register v with the same action and at least K_REV own observations whose own centroid overlaps w's at
+    (1 + rho0)/2 * same(n_w, n_v) holds w's stimulus: the one with fewer own observations is freed and its
+    observations join the survivor's (at most one merge per episode). Registers in the split machinery (authority,
+    split parents and targets) and registers under revision are left to it. d217's continuous purity splits are not
+    used (d218: all three were false; they cut single-cue registers at n = 6..9). Nothing is tuned: rho0, S, f R^2 and
+    K_REV are the existing ones."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        a, r = super().episode(org, cue_idx, cue, mask, world, reward_fn)
+        if self.frozen or self.committed is None:
+            return (a, r)
+        w = getattr(self, '_last_w', None)
+        w = -1 if w is None else int(w)
+        if w < 0 or not bool(self.carved[w]) or not bool(self.committed[w]):
+            return (a, r)
+        try:
+            self._pop_merge(org, w)
+        except Exception as e:  # never break training
+            self._pm_err = repr(e)
+        return (a, r)
+
+    def _pop_theta(self, n1, n2):
+        same = min(1.0, float(LV.S_law(n1) * LV.S_law(n2) / (LV.F_SITE * LV.R1 ** 2)))
+        return 0.5 * (1.0 + float(getattr(self, 'RHO0', 0.9))) * same
+
+    def _pop_busy(self):
+        busy = set(int(x) for x in (getattr(self, 'authority', set()) or set()))
+        busy |= set(int(k) for k in (getattr(self, 'splits', {}) or {}).keys())
+        busy |= set(int(t) for t in (getattr(self, 'split_reg', {}) or {}).values())
+        busy |= set(int(k) for k in (getattr(self, 'revising', {}) or {}).keys())
+        return busy
+
+    def _pop_merge(self, org, w):
+        ma = getattr(self, 'mem_action', {}) or {}
+        own = getattr(self, 'own_list', None)
+        if own is None:
+            return
+        aw, ow = ma.get(w), list(own.get(w) or [])
+        busy = self._pop_busy()
+        if aw is None or len(ow) < self.K_REV or w in busy:
+            return
+        cw = np.sum(ow, axis=0)
+        cw = cw / max(np.linalg.norm(cw), 1e-12)
+        live = np.asarray(self.carved, bool) & np.asarray(self.committed, bool)
+        for v in [int(x) for x in np.flatnonzero(live)]:
+            if v == w or v in busy or ma.get(v) != aw:
+                continue
+            ov = list(own.get(v) or [])
+            if len(ov) < self.K_REV:
+                continue
+            cv = np.sum(ov, axis=0)
+            cv = cv / max(np.linalg.norm(cv), 1e-12)
+            m = float(abs(np.vdot(cw, cv)))
+            th = self._pop_theta(len(ow), len(ov))
+            self.pop_merge_checks = getattr(self, 'pop_merge_checks', 0) + 1
+            if m < th:
+                continue
+            keep, drop = (w, v) if len(ow) >= len(ov) else (v, w)
+            moved = list(own.get(drop) or [])
+            own[keep] = (list(own.get(keep) or []) + moved)[-self.OWN_KEEP:]
+            self._free_register(org, drop)
+            own.pop(drop, None)
+            self.pop_merges = getattr(self, 'pop_merges', 0) + 1
+            self.pop_merge_log = getattr(self, 'pop_merge_log', []) + [
+                (int(self.clock), int(keep), int(drop), len(ow), len(ov), round(m, 4), round(th, 4))]
+            return
+
+
+class PopulationMergeU3(PopulationMergeMixin, CoTenantPurityU3):
+    """d219: d216 (the candidate) + duplicates merged by own population (no continuous purity splits)."""
