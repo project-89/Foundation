@@ -154,6 +154,11 @@ class MinimalScaffold:
 
         # Assign new register (wrap around if full)
         reg = self.next_register % self.n_registers
+
+        # Clean up stale prototypes for this register when wrapping around
+        if self.next_register >= self.n_registers:
+            self.identity_protos = [(p, r) for p, r in self.identity_protos if r != reg]
+
         self.identity_protos.append((u.copy(), reg))
         self.next_register += 1
 
@@ -198,62 +203,6 @@ class MinimalScaffold:
                 org.C = C_orig
 
         return _gate()
-
-    def isolate_write(self, register: int):
-        """Context manager: temporarily disconnect non-engaged registers for writes.
-
-        This ensures EP writes only affect:
-        1. Couplings WITHIN the engaged register
-        2. Couplings from INPUT units to engaged register
-        3. Couplings from engaged register to OUTPUT units
-
-        Cross-register couplings (engaged↔other_registers) are NOT updated.
-        """
-        import contextlib
-
-        @contextlib.contextmanager
-        def _isolate():
-            org = self.organism
-            C_orig = org.C.copy()
-            regs = self._registers()
-            engaged_units = regs[register]
-
-            # Define input and output unit indices
-            input_units = np.arange(16)  # P units (visible input)
-            output_units = np.arange(16, 32)  # L units (visible output)
-            io_units = np.concatenate([input_units, output_units])
-
-            # Build mask of units we're allowed to update couplings for
-            # Allowed: engaged_units, input_units, output_units
-            allowed_units = np.concatenate([engaged_units, io_units])
-
-            # Zero out couplings TO and FROM non-engaged HIDDEN registers
-            for m, units in enumerate(regs):
-                if m != register:
-                    org.C[units, :] = 0.0
-                    org.C[:, units] = 0.0
-
-            try:
-                yield
-            finally:
-                # Get the updates (delta)
-                dC = org.C - C_orig  # Note: C_orig has zeros where we zeroed
-
-                # Restore original
-                org.C = C_orig
-
-                # Apply updates to:
-                # 1. WITHIN engaged register (internal pattern)
-                org.C[np.ix_(engaged_units, engaged_units)] += dC[np.ix_(engaged_units, engaged_units)]
-                # 2. Input → engaged (cue binding)
-                org.C[np.ix_(input_units, engaged_units)] += dC[np.ix_(input_units, engaged_units)]
-                org.C[np.ix_(engaged_units, input_units)] += dC[np.ix_(engaged_units, input_units)]
-                # 3. Output ↔ engaged (action encoding - THE KEY PATHWAY)
-                org.C[np.ix_(output_units, engaged_units)] += dC[np.ix_(output_units, engaged_units)]
-                org.C[np.ix_(engaged_units, output_units)] += dC[np.ix_(engaged_units, output_units)]
-                # NOTE: No input↔output update - that path is shared and causes interference
-
-        return _isolate()
 
     # -------------------------------------------------------------------------
     # INTERFACE: present, read, reward
@@ -337,7 +286,7 @@ class MinimalScaffold:
         with self.gate_settle(reg):
             w0 = init_state(np.random.default_rng(seed), cue.shape[0], org.N)
             _, s_toward = langevin(
-                w0, org, np.random.default_rng(seed), phys.query_steps, cue, cue_mask, target, +self.nu,
+                w0, org, np.random.default_rng(seed), phys.query_steps, cue, cue_mask, target, +nudge,
                 burn_in=phys.ep_burn_in, samples=phys.ep_samples, stride=phys.ep_stride,
                 mu_extra=mu_extra
             )
@@ -346,13 +295,13 @@ class MinimalScaffold:
         with self.gate_settle(reg):
             w0 = init_state(np.random.default_rng(seed), cue.shape[0], org.N)
             _, s_away = langevin(
-                w0, org, np.random.default_rng(seed), phys.query_steps, cue, cue_mask, target, -self.nu,
+                w0, org, np.random.default_rng(seed), phys.query_steps, cue, cue_mask, target, -nudge,
                 burn_in=phys.ep_burn_in, samples=phys.ep_samples, stride=phys.ep_stride,
                 mu_extra=mu_extra
             )
 
         # EP contrast: difference between toward and away
-        contrast = (pair_moments(s_toward) - pair_moments(s_away)) / (2.0 * self.nu)
+        contrast = (pair_moments(s_toward) - pair_moments(s_away)) / (2.0 * nudge)
 
         # Write mask: engaged register ↔ visible (input + output)
         regs = self._registers()
@@ -527,11 +476,11 @@ def build(structure_seed: int, rng_seed: int, n_actions: int = 2,
     organism = Organism.grow(body, structure_seed, rng_seed, triad=triad)
 
     # Output codes for L units (16 elements) - orthogonal patterns
-    # Use evenly spaced phases with action-specific offset
+    # Use evenly spaced phases across [0, 2π) for any number of actions
     codes = np.zeros((n_actions, 16))
     for a in range(n_actions):
-        # Action a gets phases [a*π, a*π, ...] - maximally different
-        codes[a] = np.full(16, a * np.pi)
+        # Action a gets phases evenly spaced: 0, 2π/n, 4π/n, ...
+        codes[a] = np.full(16, a * 2 * np.pi / n_actions)
 
     return MinimalScaffold(organism=organism, codes=codes)
 

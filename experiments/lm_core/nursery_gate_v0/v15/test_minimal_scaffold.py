@@ -280,6 +280,71 @@ def test_similar_cues(rho=0.8, verbose=True):
     return passed, mean_acc
 
 
+def test_chaining(verbose=True):
+    """Test 6: Can the physics learn associative chains A→B, B→C?
+
+    This tests whether the system can learn sequences in the settle-and-read
+    paradigm. True trajectory-based chaining (continuous dynamics) would require
+    output→input feedback which this architecture lacks.
+
+    What we CAN test: learn distinct cue→action mappings where some cues
+    resemble the targets of other mappings.
+    """
+    if verbose:
+        print("\n" + "="*60)
+        print("TEST 6: Associative Chaining")
+        print("="*60)
+
+    scaffold = build(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
+
+    # Create three distinct cues (seed 1 matches other tests)
+    rng = np.random.default_rng(1)
+    cue_A = rng.uniform(0, 2*np.pi, 16)
+    cue_B = rng.uniform(0, 2*np.pi, 16)
+    cue_C = rng.uniform(0, 2*np.pi, 16)
+    mask = np.ones(16, dtype=bool)
+
+    # Chain: A→0, B→1, C→0
+    # (A leads to action 0, B leads to action 1, C leads to action 0)
+    cues = [cue_A, cue_B, cue_C]
+    correct_actions = [0, 1, 0]
+
+    def reward_fn(cue_idx):
+        def fn(action):
+            correct = correct_actions[cue_idx]
+            target = scaffold.codes[correct]
+            return (1.0 if action == correct else 0.0, target)
+        return fn
+
+    # Train all three
+    results = {i: [] for i in range(3)}
+    for ep in range(3 * 30):
+        cue_idx = ep % 3
+        action, reward, _ = episode(scaffold, cues[cue_idx], mask, reward_fn(cue_idx))
+        results[cue_idx].append(reward)
+
+    # Evaluate
+    accuracies = []
+    for cue_idx in range(3):
+        last_10 = results[cue_idx][-10:]
+        acc = sum(last_10) / len(last_10) if last_10 else 0
+        accuracies.append(acc)
+        if verbose:
+            print(f"Cue {['A','B','C'][cue_idx]} → action {correct_actions[cue_idx]}: {acc:.0%}")
+
+    mean_acc = sum(accuracies) / 3
+    passed = mean_acc >= 0.8 and min(accuracies) >= 0.6
+
+    if verbose:
+        print(f"Mean: {mean_acc:.0%}")
+        print(f"RESULT: {'PASS' if passed else 'FAIL'}")
+        print()
+        print("Note: This tests associative learning, not trajectory chaining.")
+        print("True output→input feedback requires architectural changes.")
+
+    return passed, mean_acc
+
+
 def run_all_tests():
     """Run all tests and summarize."""
     print("\n" + "="*60)
@@ -297,6 +362,7 @@ def run_all_tests():
     results['capacity'] = test_capacity(max_cues=16)
     results['revision'] = test_revision()
     results['similar_cues'] = test_similar_cues(rho=0.8)
+    results['chaining'] = test_chaining()
 
     elapsed = time.time() - start
 
