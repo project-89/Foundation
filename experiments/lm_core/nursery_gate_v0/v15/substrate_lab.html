@@ -1,0 +1,1000 @@
+<title>Substrate Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+/* Layout: scientific instrument panel with dark theme for visibility of phase colors */
+:root {
+  --bg: #0a0a0f;
+  --bg-panel: #12121a;
+  --bg-card: #1a1a24;
+  --fg: #e8e8ed;
+  --fg-dim: #888894;
+  --accent: #4f9eff;
+  --accent-dim: #2a5a99;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --phase-0: #ff6b6b;    /* 0° red */
+  --phase-90: #ffd93d;   /* 90° yellow */
+  --phase-180: #6bcb77;  /* 180° green */
+  --phase-270: #4d96ff;  /* 270° blue */
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+}
+
+.lab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--bg-card);
+  margin-bottom: 16px;
+}
+
+.lab-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lab-title::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.status-bar {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--fg-dim);
+  display: flex;
+  gap: 16px;
+}
+
+.status-item { display: flex; align-items: center; gap: 4px; }
+.status-value { color: var(--accent); }
+
+/* Main grid layout */
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 300px;
+  grid-template-rows: auto auto 1fr;
+  gap: 16px;
+  min-height: calc(100vh - 120px);
+}
+
+@media (max-width: 1200px) {
+  .lab-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .control-panel { grid-column: 1 / -1; }
+}
+
+@media (max-width: 800px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panel styling */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--bg-card);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-body {
+  padding: 16px;
+}
+
+/* Oscillator lattice visualization */
+.lattice-container {
+  aspect-ratio: 1;
+  max-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lattice-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Coupling matrix heatmap */
+.matrix-container {
+  aspect-ratio: 1;
+  max-height: 400px;
+}
+
+.matrix-canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Metrics grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  background: var(--bg-card);
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.metric-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.metric-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+  margin-top: 4px;
+}
+
+/* Module bars */
+.module-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.module-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.module-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  width: 24px;
+  color: var(--fg-dim);
+}
+
+.module-track {
+  flex: 1;
+  height: 16px;
+  background: var(--bg-card);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.module-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.module-fill.coherence { background: linear-gradient(90deg, var(--accent-dim), var(--accent)); }
+.module-fill.response { background: linear-gradient(90deg, var(--warning), var(--success)); }
+.module-fill.bonds { background: linear-gradient(90deg, var(--danger), var(--warning)); }
+
+/* Control panel */
+.control-panel {
+  grid-column: 3;
+  grid-row: 1 / -1;
+}
+
+.control-section {
+  margin-bottom: 16px;
+}
+
+.control-section-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim);
+  margin-bottom: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent-dim);
+  background: transparent;
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  background: var(--accent-dim);
+  color: var(--fg);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent-dim);
+  color: var(--fg);
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Input styling */
+.input-group {
+  margin-bottom: 12px;
+}
+
+.input-label {
+  display: block;
+  font-size: 11px;
+  color: var(--fg-dim);
+  margin-bottom: 4px;
+}
+
+.input {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card);
+  border-radius: 4px;
+  color: var(--fg);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent-dim);
+}
+
+/* Log console */
+.log-console {
+  background: var(--bg);
+  border: 1px solid var(--bg-card);
+  border-radius: 4px;
+  padding: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  height: 150px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  padding: 2px 0;
+  border-bottom: 1px solid var(--bg-card);
+}
+
+.log-time { color: var(--fg-dim); }
+.log-info { color: var(--accent); }
+.log-success { color: var(--success); }
+.log-warning { color: var(--warning); }
+.log-error { color: var(--danger); }
+
+/* Eigenvalue spectrum */
+.spectrum-container {
+  height: 100px;
+}
+
+.spectrum-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Phase wheel legend */
+.phase-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px;
+  font-size: 10px;
+}
+
+.phase-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.phase-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Data connection indicator */
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.connection-dot.connected {
+  background: var(--success);
+  animation: pulse 2s infinite;
+}
+
+.connection-text {
+  font-size: 11px;
+  color: var(--fg-dim);
+}
+
+/* Timeline / history */
+.timeline {
+  display: flex;
+  gap: 2px;
+  height: 40px;
+  align-items: flex-end;
+}
+
+.timeline-bar {
+  flex: 1;
+  background: var(--accent-dim);
+  border-radius: 2px 2px 0 0;
+  min-width: 4px;
+  transition: height 0.2s;
+}
+
+.timeline-bar.success { background: var(--success); }
+.timeline-bar.failure { background: var(--danger); }
+</style>
+
+<div class="lab-header">
+  <div class="lab-title">Substrate Lab</div>
+  <div class="status-bar">
+    <div class="status-item">N: <span class="status-value" id="status-n">64</span></div>
+    <div class="status-item">Modules: <span class="status-value" id="status-modules">16</span></div>
+    <div class="status-item">T: <span class="status-value" id="status-temp">0.05</span></div>
+    <div class="status-item">Episode: <span class="status-value" id="status-episode">0</span></div>
+  </div>
+</div>
+
+<div class="lab-grid">
+  <!-- Oscillator Lattice -->
+  <div class="panel">
+    <div class="panel-header">
+      <span>Oscillator Lattice</span>
+      <span style="color: var(--fg-dim)">Phase = hue, Amplitude = size</span>
+    </div>
+    <div class="panel-body">
+      <div class="lattice-container">
+        <svg class="lattice-svg" id="lattice-svg" viewBox="0 0 400 400"></svg>
+      </div>
+      <div class="phase-legend">
+        <div class="phase-legend-item"><div class="phase-swatch" style="background: var(--phase-0)"></div> 0°</div>
+        <div class="phase-legend-item"><div class="phase-swatch" style="background: var(--phase-90)"></div> 90°</div>
+        <div class="phase-legend-item"><div class="phase-swatch" style="background: var(--phase-180)"></div> 180°</div>
+        <div class="phase-legend-item"><div class="phase-swatch" style="background: var(--phase-270)"></div> 270°</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coupling Matrix -->
+  <div class="panel">
+    <div class="panel-header">
+      <span>Coupling Matrix C</span>
+      <span style="color: var(--fg-dim)">|C_ij| magnitude</span>
+    </div>
+    <div class="panel-body">
+      <div class="matrix-container">
+        <canvas class="matrix-canvas" id="matrix-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Control Panel -->
+  <div class="panel control-panel">
+    <div class="panel-header">Controls</div>
+    <div class="panel-body">
+
+      <div class="connection-status">
+        <div class="connection-dot" id="connection-dot"></div>
+        <span class="connection-text" id="connection-text">Disconnected</span>
+        <button class="btn" id="btn-connect" style="margin-left: auto; padding: 4px 8px;">Connect</button>
+      </div>
+
+      <div class="control-section">
+        <div class="control-section-title">Manual Data Source</div>
+        <div class="btn-group">
+          <button class="btn" id="btn-load">Load File</button>
+          <button class="btn" id="btn-demo">Demo Data</button>
+        </div>
+        <input type="file" id="file-input" hidden accept=".json">
+      </div>
+
+      <div class="control-section">
+        <div class="control-section-title">Cue Input</div>
+        <div class="input-group">
+          <label class="input-label">Cue Index</label>
+          <input type="number" class="input" id="cue-index" value="0" min="0" max="11">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-present">Present Cue</button>
+          <button class="btn" id="btn-train">Train Episode</button>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <div class="control-section-title">Reward History</div>
+        <div class="timeline" id="reward-timeline"></div>
+      </div>
+
+      <div class="control-section">
+        <div class="control-section-title">Eigenvalue Spectrum</div>
+        <div class="spectrum-container">
+          <svg class="spectrum-svg" id="spectrum-svg" viewBox="0 0 280 80"></svg>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <div class="control-section-title">Console</div>
+        <div class="log-console" id="log-console"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Module Coherence -->
+  <div class="panel">
+    <div class="panel-header">Module Coherence</div>
+    <div class="panel-body">
+      <div class="module-bars" id="coherence-bars"></div>
+    </div>
+  </div>
+
+  <!-- Module Response -->
+  <div class="panel">
+    <div class="panel-header">Module Response (Amplitude)</div>
+    <div class="panel-body">
+      <div class="module-bars" id="response-bars"></div>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="panel" style="grid-column: 1 / 3">
+    <div class="panel-header">Substrate Metrics</div>
+    <div class="panel-body">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value" id="metric-energy">-</div>
+          <div class="metric-label">Energy H</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" id="metric-coherence">-</div>
+          <div class="metric-label">Global Coherence</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" id="metric-bonds">-</div>
+          <div class="metric-label">Total |C|</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" id="metric-active">-</div>
+          <div class="metric-label">Active Modules</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" id="metric-action">-</div>
+          <div class="metric-label">Last Action</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" id="metric-reward">-</div>
+          <div class="metric-label">Last Reward</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =============================================================================
+// SUBSTRATE LAB - Data Interface & Visualization
+// =============================================================================
+
+const Lab = {
+  // Current state
+  state: null,
+  history: [],
+  connected: false,
+
+  // DOM elements
+  elements: {},
+
+  // Initialize
+  init() {
+    this.cacheElements();
+    this.bindEvents();
+    this.loadDemoData();
+    this.log('Substrate Lab initialized', 'info');
+    this.log('Load state via paste, file, or demo data', 'info');
+  },
+
+  cacheElements() {
+    this.elements = {
+      latticeSvg: document.getElementById('lattice-svg'),
+      matrixCanvas: document.getElementById('matrix-canvas'),
+      coherenceBars: document.getElementById('coherence-bars'),
+      responseBars: document.getElementById('response-bars'),
+      spectrumSvg: document.getElementById('spectrum-svg'),
+      rewardTimeline: document.getElementById('reward-timeline'),
+      logConsole: document.getElementById('log-console'),
+      connectionDot: document.getElementById('connection-dot'),
+      connectionText: document.getElementById('connection-text'),
+      fileInput: document.getElementById('file-input'),
+    };
+  },
+
+  bindEvents() {
+    document.getElementById('btn-connect').onclick = () => this.connect();
+    document.getElementById('btn-load').onclick = () => this.elements.fileInput.click();
+    document.getElementById('btn-demo').onclick = () => this.loadDemoData();
+    document.getElementById('btn-present').onclick = () => this.presentCue();
+    document.getElementById('btn-train').onclick = () => this.trainEpisode();
+    this.elements.fileInput.onchange = (e) => this.loadFile(e);
+  },
+
+  // ==========================================================================
+  // DATA INTERFACE
+  // ==========================================================================
+
+  // State schema (what the Python bridge sends)
+  // {
+  //   meta: { n: 64, modules: 16, T: 0.05, episode: 0 },
+  //   oscillators: {
+  //     w_re: Float64Array(64), w_im: Float64Array(64),  // complex state
+  //     phases: Float64Array(64), amplitudes: Float64Array(64)
+  //   },
+  //   couplings: {
+  //     C_re: Float64Array(64*64), C_im: Float64Array(64*64),  // flattened
+  //     C_mag: Float64Array(64*64)  // |C_ij|
+  //   },
+  //   modules: {
+  //     coherence: Float64Array(16),
+  //     response: Float64Array(16),
+  //     bonds: Float64Array(16)
+  //   },
+  //   metrics: { energy: f64, globalCoherence: f64, totalBonds: f64 },
+  //   eigenvalues: Float64Array(64),  // spectrum of C
+  //   episode: { action: i32, reward: f64, cue_idx: i32 }
+  // }
+
+  loadState(state) {
+    this.state = state;
+    this.history.push({ ...state.episode, time: Date.now() });
+    if (this.history.length > 50) this.history.shift();
+    this.render();
+    this.log(`State loaded: episode ${state.meta?.episode || 0}`, 'success');
+  },
+
+
+  loadFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const state = JSON.parse(e.target.result);
+        this.loadState(state);
+      } catch (err) {
+        this.log(`File parse error: ${err.message}`, 'error');
+      }
+    };
+    reader.readAsText(file);
+  },
+
+  loadDemoData() {
+    // Generate realistic demo data
+    const n = 64, modules = 16;
+    const state = {
+      meta: { n, modules, T: 0.05, episode: 10 },
+      oscillators: {
+        phases: Array.from({length: n}, () => Math.random() * 2 * Math.PI),
+        amplitudes: Array.from({length: n}, (_, i) => {
+          if (i < 32) return 0.8 + Math.random() * 0.4; // P,L always active
+          return Math.random() < 0.3 ? 0.6 + Math.random() * 0.4 : 0.1 + Math.random() * 0.2;
+        })
+      },
+      couplings: {
+        C_mag: Array.from({length: n*n}, () => Math.random() * 0.5)
+      },
+      modules: {
+        coherence: Array.from({length: modules}, () => Math.random() * 0.8),
+        response: Array.from({length: modules}, () => Math.random()),
+        bonds: Array.from({length: modules}, () => Math.random() * 2)
+      },
+      metrics: {
+        energy: -15.4,
+        globalCoherence: 0.42,
+        totalBonds: 28.7
+      },
+      eigenvalues: Array.from({length: 20}, (_, i) => 2 - i * 0.2 + Math.random() * 0.1),
+      episode: { action: 0, reward: 1.0, cue_idx: 3 }
+    };
+    this.loadState(state);
+  },
+
+  // Simulated actions (these would call Python in a real setup)
+  presentCue() {
+    const idx = parseInt(document.getElementById('cue-index').value);
+    this.log(`Presenting cue ${idx}...`, 'info');
+    // In real setup: call Python, get new state
+    setTimeout(() => {
+      this.loadDemoData(); // Simulate response
+      this.log(`Cue ${idx} presented, substrate settled`, 'success');
+    }, 500);
+  },
+
+  trainEpisode() {
+    this.log('Training episode...', 'info');
+    setTimeout(() => {
+      this.loadDemoData();
+      const reward = Math.random() > 0.3 ? 1.0 : 0.0;
+      this.state.episode.reward = reward;
+      this.render();
+      this.log(`Episode complete: reward=${reward}`, reward > 0.5 ? 'success' : 'warning');
+    }, 500);
+  },
+
+  // ==========================================================================
+  // RENDERING
+  // ==========================================================================
+
+  render() {
+    if (!this.state) return;
+    this.renderLattice();
+    this.renderMatrix();
+    this.renderModuleBars();
+    this.renderMetrics();
+    this.renderSpectrum();
+    this.renderTimeline();
+    this.updateStatus();
+  },
+
+  renderLattice() {
+    const svg = this.elements.latticeSvg;
+    const { phases, amplitudes } = this.state.oscillators;
+    const n = this.state.meta.n;
+
+    // Layout: P (16) top, L (16) middle, H (32) bottom in 4x8 grid
+    const positions = [];
+    const w = 400, h = 400;
+    const margin = 40;
+
+    // P units (0-15): top row
+    for (let i = 0; i < 16; i++) {
+      positions.push({ x: margin + (i + 0.5) * (w - 2*margin) / 16, y: margin + 30 });
+    }
+    // L units (16-31): second row
+    for (let i = 0; i < 16; i++) {
+      positions.push({ x: margin + (i + 0.5) * (w - 2*margin) / 16, y: margin + 90 });
+    }
+    // H units (32-63): grid below
+    const hCols = 8, hRows = 4;
+    for (let i = 0; i < 32; i++) {
+      const row = Math.floor(i / hCols);
+      const col = i % hCols;
+      positions.push({
+        x: margin + 40 + (col + 0.5) * (w - 2*margin - 80) / hCols,
+        y: margin + 160 + (row + 0.5) * (h - margin - 200) / hRows
+      });
+    }
+
+    // Generate SVG
+    let html = '';
+
+    // Labels
+    html += `<text x="20" y="${margin + 33}" fill="var(--fg-dim)" font-size="10" font-family="JetBrains Mono">P</text>`;
+    html += `<text x="20" y="${margin + 93}" fill="var(--fg-dim)" font-size="10" font-family="JetBrains Mono">L</text>`;
+    html += `<text x="20" y="${margin + 200}" fill="var(--fg-dim)" font-size="10" font-family="JetBrains Mono">H</text>`;
+
+    // Oscillators
+    for (let i = 0; i < n; i++) {
+      const { x, y } = positions[i];
+      const phase = phases[i];
+      const amp = amplitudes[i];
+      const hue = (phase * 180 / Math.PI) % 360;
+      const r = 4 + amp * 10;
+      const opacity = 0.3 + amp * 0.7;
+      html += `<circle cx="${x}" cy="${y}" r="${r}" fill="hsl(${hue}, 70%, 60%)" opacity="${opacity}"/>`;
+    }
+
+    svg.innerHTML = html;
+  },
+
+  renderMatrix() {
+    const canvas = this.elements.matrixCanvas;
+    const ctx = canvas.getContext('2d');
+    const n = this.state.meta.n;
+    const C_mag = this.state.couplings.C_mag;
+
+    // Set canvas size
+    const size = Math.min(canvas.parentElement.clientWidth, 400);
+    canvas.width = size;
+    canvas.height = size;
+
+    const cellSize = size / n;
+    const maxC = Math.max(...C_mag);
+
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        const val = C_mag[i * n + j] / (maxC || 1);
+        const intensity = Math.floor(val * 255);
+        ctx.fillStyle = `rgb(${intensity * 0.3}, ${intensity * 0.6}, ${intensity})`;
+        ctx.fillRect(j * cellSize, i * cellSize, cellSize, cellSize);
+      }
+    }
+
+    // Draw module boundaries
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+    ctx.lineWidth = 1;
+    // P-L boundary
+    ctx.beginPath();
+    ctx.moveTo(0, 16 * cellSize);
+    ctx.lineTo(size, 16 * cellSize);
+    ctx.moveTo(16 * cellSize, 0);
+    ctx.lineTo(16 * cellSize, size);
+    ctx.stroke();
+    // L-H boundary
+    ctx.beginPath();
+    ctx.moveTo(0, 32 * cellSize);
+    ctx.lineTo(size, 32 * cellSize);
+    ctx.moveTo(32 * cellSize, 0);
+    ctx.lineTo(32 * cellSize, size);
+    ctx.stroke();
+  },
+
+  renderModuleBars() {
+    const { coherence, response, bonds } = this.state.modules;
+    const n = this.state.meta.modules;
+
+    // Coherence bars
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const pct = (coherence[i] * 100).toFixed(0);
+      html += `<div class="module-bar">
+        <span class="module-label">${i}</span>
+        <div class="module-track">
+          <div class="module-fill coherence" style="width: ${pct}%"></div>
+        </div>
+      </div>`;
+    }
+    this.elements.coherenceBars.innerHTML = html;
+
+    // Response bars
+    const maxResp = Math.max(...response);
+    html = '';
+    for (let i = 0; i < n; i++) {
+      const pct = (response[i] / (maxResp || 1) * 100).toFixed(0);
+      html += `<div class="module-bar">
+        <span class="module-label">${i}</span>
+        <div class="module-track">
+          <div class="module-fill response" style="width: ${pct}%"></div>
+        </div>
+      </div>`;
+    }
+    this.elements.responseBars.innerHTML = html;
+  },
+
+  renderMetrics() {
+    const { metrics, episode, modules } = this.state;
+    document.getElementById('metric-energy').textContent = metrics.energy.toFixed(2);
+    document.getElementById('metric-coherence').textContent = metrics.globalCoherence.toFixed(3);
+    document.getElementById('metric-bonds').textContent = metrics.totalBonds.toFixed(1);
+    document.getElementById('metric-active').textContent = modules.response.filter(r => r > 0.3).length;
+    document.getElementById('metric-action').textContent = episode.action;
+    document.getElementById('metric-reward').textContent = episode.reward.toFixed(1);
+  },
+
+  renderSpectrum() {
+    const svg = this.elements.spectrumSvg;
+    const eigenvalues = this.state.eigenvalues || [];
+    if (!eigenvalues.length) return;
+
+    const w = 280, h = 80;
+    const margin = { left: 30, right: 10, top: 10, bottom: 20 };
+    const plotW = w - margin.left - margin.right;
+    const plotH = h - margin.top - margin.bottom;
+
+    const maxEig = Math.max(...eigenvalues.map(Math.abs));
+    const barW = plotW / eigenvalues.length - 1;
+
+    let html = '';
+    // Zero line
+    const zeroY = margin.top + plotH / 2;
+    html += `<line x1="${margin.left}" y1="${zeroY}" x2="${w - margin.right}" y2="${zeroY}" stroke="var(--fg-dim)" stroke-width="0.5"/>`;
+
+    // Eigenvalue bars
+    eigenvalues.forEach((eig, i) => {
+      const x = margin.left + i * (plotW / eigenvalues.length);
+      const barH = (eig / maxEig) * (plotH / 2);
+      const y = eig >= 0 ? zeroY - barH : zeroY;
+      const color = eig >= 0 ? 'var(--accent)' : 'var(--danger)';
+      html += `<rect x="${x}" y="${y}" width="${barW}" height="${Math.abs(barH)}" fill="${color}" opacity="0.8"/>`;
+    });
+
+    // Axis labels
+    html += `<text x="${margin.left - 5}" y="${margin.top + 5}" fill="var(--fg-dim)" font-size="8" text-anchor="end">+</text>`;
+    html += `<text x="${margin.left - 5}" y="${h - margin.bottom}" fill="var(--fg-dim)" font-size="8" text-anchor="end">-</text>`;
+    html += `<text x="${w/2}" y="${h - 2}" fill="var(--fg-dim)" font-size="8" text-anchor="middle">Eigenvalue index</text>`;
+
+    svg.innerHTML = html;
+  },
+
+  renderTimeline() {
+    const container = this.elements.rewardTimeline;
+    let html = '';
+    const last20 = this.history.slice(-20);
+    last20.forEach(ep => {
+      const height = 10 + (ep.reward || 0) * 30;
+      const cls = ep.reward > 0.5 ? 'success' : 'failure';
+      html += `<div class="timeline-bar ${cls}" style="height: ${height}px" title="R=${ep.reward}"></div>`;
+    });
+    container.innerHTML = html;
+  },
+
+  updateStatus() {
+    const { meta } = this.state;
+    document.getElementById('status-n').textContent = meta.n;
+    document.getElementById('status-modules').textContent = meta.modules;
+    document.getElementById('status-temp').textContent = meta.T;
+    document.getElementById('status-episode').textContent = meta.episode;
+  },
+
+  log(msg, type = 'info') {
+    const console = this.elements.logConsole;
+    const time = new Date().toLocaleTimeString();
+    const entry = document.createElement('div');
+    entry.className = 'log-entry';
+    entry.innerHTML = `<span class="log-time">${time}</span> <span class="log-${type}">${msg}</span>`;
+    console.appendChild(entry);
+    console.scrollTop = console.scrollHeight;
+  },
+
+  // ==========================================================================
+  // LIVE WEBSOCKET CONNECTION
+  // ==========================================================================
+
+  ws: null,
+  reconnectTimer: null,
+
+  connect(url = 'ws://localhost:8765') {
+    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+      return; // already connected
+    }
+
+    this.log(`Connecting to ${url}...`, 'info');
+
+    try {
+      this.ws = new WebSocket(url);
+
+      this.ws.onopen = () => {
+        this.connected = true;
+        this.updateConnectionStatus();
+        this.log('Connected to substrate server', 'success');
+        // Clear any reconnect timer
+        if (this.reconnectTimer) {
+          clearTimeout(this.reconnectTimer);
+          this.reconnectTimer = null;
+        }
+      };
+
+      this.ws.onmessage = (e) => {
+        try {
+          const state = JSON.parse(e.data);
+          this.loadState(state);
+        } catch (err) {
+          this.log(`Parse error: ${err.message}`, 'error');
+        }
+      };
+
+      this.ws.onclose = () => {
+        this.connected = false;
+        this.updateConnectionStatus();
+        this.log('Disconnected from server', 'warning');
+        // Try to reconnect after 2 seconds
+        this.reconnectTimer = setTimeout(() => this.connect(url), 2000);
+      };
+
+      this.ws.onerror = (err) => {
+        this.log('Connection error', 'error');
+      };
+
+    } catch (err) {
+      this.log(`Connection failed: ${err.message}`, 'error');
+      // Try to reconnect after 2 seconds
+      this.reconnectTimer = setTimeout(() => this.connect(url), 2000);
+    }
+  },
+
+  disconnect() {
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    if (this.ws) {
+      this.ws.close();
+      this.ws = null;
+    }
+  },
+
+  updateConnectionStatus() {
+    this.elements.connectionDot.classList.toggle('connected', this.connected);
+    this.elements.connectionText.textContent = this.connected ? 'Connected (live)' : 'Disconnected';
+  }
+};
+
+// Initialize on load
+Lab.init();
+
+// Auto-connect to local server
+Lab.connect();
+</script>
