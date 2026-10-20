@@ -4,9 +4,9 @@
   2. The detuned integrator with omega = 0 equals w1.langevin bit for bit (so omega is the only departure).
   3. A clamp held for k steps acts for exactly k steps: chunked [k with cue, rest without] equals one langevin call
      with the cue followed by one without, and the cue moves P.
-  4. The body keeps its meanings: lam is inhibition (changing lam changes the drift only through module amplitudes),
-     and the hidden units are the W1 bistable sextic (g_h = 1, s6_h = 1): quiet and engaged states both stable.
-  5. Features are global-phase invariant.
+  4. Smoke checks of the body (the physics itself is pinned by 1 and 3): changing lam changes the drift; and an
+     analytic check that the isolated W1 hidden unit (g_h = 1, s6_h = 1, mu_h = -0.2) is bistable.
+  5. Features are global-phase invariant (both references).
 """
 import os
 import sys
@@ -54,16 +54,18 @@ check("3 a clamp held k steps acts exactly k steps, and moves P to the cue", np.
 b0 = Organism.grow(Body(**{**W1_BODY, "lam": 0.0}), [101, 101], [101, 202])
 x0, _ = langevin(w0, b0, np.random.default_rng(9), 1, None, None)
 x1, _ = langevin(w0, org, np.random.default_rng(9), 1, None, None)
-check("4a lam (module inhibition) changes the drift", not np.array_equal(x0, x1))
+check("4a smoke: lam (module inhibition) changes the drift", not np.array_equal(x0, x1))
 mu, g, s6 = W1_BODY["mu_h"], W1_BODY["g_h"], W1_BODY["s6_h"]
 roots = np.sort(np.roots([-s6, g, mu]).real)            # x = a^2 where mu + g x - s x^2 = 0
 engaged = np.sqrt(roots[1])
 stiff = 2 * (g - 2 * s6 * roots[1]) * roots[1]           # d/da of the radial drift (mu + g a^2 - s a^4) a at the root
-check("4b hidden units are bistable (quiet stable, engaged stable)", mu < 0 and roots.min() > 0 and stiff < 0,
-      f"(barrier |w| {np.sqrt(roots[0]):.3f}, engaged |w| {engaged:.3f})")
+check("4b analytic: the isolated W1 hidden unit is bistable (quiet stable, engaged stable)",
+      mu < 0 and roots.min() > 0 and stiff < 0, f"(barrier |w| {np.sqrt(roots[0]):.3f}, engaged |w| {engaged:.3f})")
 
 w = s.w
-check("5 features are U(1) invariant", np.allclose(features(w), features(w * np.exp(1j * 1.234))))
+rot = w * np.exp(1j * 1.234)
+check("5 features are U(1) invariant", np.allclose(features(w), features(rot))
+      and np.allclose(features(w, slice(32, 64), ref="own"), features(rot, slice(32, 64), ref="own")))
 
 print(f"\n{len(failures)} failing: {failures}")
 sys.exit(1 if failures else 0)

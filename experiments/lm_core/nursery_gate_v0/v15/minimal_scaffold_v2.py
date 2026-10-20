@@ -34,6 +34,9 @@ class MinimalScaffoldV2(MinimalScaffold):
             return reg
         self.confusion[reg] = 0
         self.splits += 1
+        if self._absorbed is not None and self._absorbed[0].register == reg:   # the failing presentation leaves
+            p, x, m = self._absorbed                                           # the prototype that absorbed it
+            p.S = p.S - np.where(m, np.exp(1j * x), 0.0)
         return self._allocate(np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel())
 
 

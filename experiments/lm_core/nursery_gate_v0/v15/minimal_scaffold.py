@@ -90,6 +90,7 @@ class MinimalScaffold:
     nu: float = 1.0              # EP nudge strength (the estimator is normalized by it)
     eta: float = 0.05            # learning rate
     fail_scale: float = 0.7      # learning-rate factor for the write after a failed trial
+    rho: float = 0.5             # output-bond depression on a failed read (W1 LEARNER rho)
     quench: float = 10.0         # excitability removed from non-engaged registers
     hard_gate: bool = True       # also cut non-engaged registers' couplings during settles (no physical analogue)
     theta_match: float = 0.55    # prototype match needed to join a register (DESIGN 11.3 calibration)
@@ -106,16 +107,19 @@ class MinimalScaffold:
         self.recycled = 0
         self.C0 = self.organism.C.copy()
         self._current_register = 0
+        self._absorbed = None
 
     # ---- routing (scaffold) --------------------------------------------------------------------------------------
     def _registers(self) -> list:
         size = self.organism.body.n_hidden // self.n_registers
         return [np.arange(32 + m * size, 32 + (m + 1) * size) for m in range(self.n_registers)]
 
-    def find_or_assign_register(self, cue: np.ndarray, mask: np.ndarray, learn: bool = True) -> int:
+    def find_or_assign_register(self, cue: np.ndarray, mask: np.ndarray, learn: bool = True, rng=None) -> int:
         """The best-matching prototype's register. Learning: a match >= theta_match absorbs the presentation, otherwise
-        a fresh register is allocated (the oldest is recycled when all are taken). Frozen: nearest prototype, no change."""
+        a fresh register is allocated (the oldest is recycled when all are taken). Frozen: nearest prototype, no change.
+        rng is unused here (the table needs no noise); physical routers use it."""
         cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        self._absorbed = None
         best, p_best = -1.0, None
         for p in self.protos:
             s = p.match(cue, mask)
@@ -125,6 +129,7 @@ class MinimalScaffold:
             return p_best.register if p_best is not None else 0
         if p_best is not None and best >= self.theta_match:
             p_best.absorb(cue, mask)
+            self._absorbed = (p_best, cue, mask)
             return p_best.register
         return self._allocate(cue, mask)
 
@@ -185,7 +190,7 @@ class MinimalScaffold:
     def present(self, cue, cue_mask, register: int | None = None, learn: bool = True, rng=None):
         """Route (or use `register`), settle with that register engaged, read the action. Returns (w, action, register)."""
         cue, cue_mask = np.atleast_2d(cue), np.atleast_2d(cue_mask)
-        reg = self.find_or_assign_register(cue[0], cue_mask[0], learn) if register is None else register
+        reg = self.find_or_assign_register(cue[0], cue_mask[0], learn, rng) if register is None else register
         self._current_register = reg
         w_final, samples = self._settle(reg, cue, cue_mask, rng=rng)
         self._observe(w_final, samples)
@@ -220,11 +225,15 @@ class MinimalScaffold:
         rate = self.eta * (1.0 if success else self.fail_scale)
         self._write(self._current_register, rate * dM, None if dX is None else rate * dX)
 
-    def depress(self, cue, cue_mask, wrong_code):
-        """EP write away from a wrong code on the current register."""
-        cue, cue_mask, wrong = np.atleast_2d(cue), np.atleast_2d(cue_mask), np.atleast_2d(wrong_code)
-        dM, dX = self._contrast(cue, cue_mask, wrong, self._current_register)
-        self._write(self._current_register, -self.eta * dM, None if dX is None else -self.eta * dX)
+    def depress(self):
+        """The W1 failure rule (learners_w1.RewardSegEP.depress): shrink the current register's output bonds by rho.
+        Not an 'away' contrast: MOUTH is global-phase invariant, and a sign-flipped contrast pushes L toward code + pi,
+        the same code rotated, which reinforced the failed action in the W1 dev pilot."""
+        org, u, Lu = self.organism, self._registers()[self._current_register], np.arange(16, 32)
+        C = org.C.copy()
+        C[np.ix_(u, Lu)] *= (1.0 - self.rho)
+        C[np.ix_(Lu, u)] *= (1.0 - self.rho)
+        org.C = C
 
     # ---- observation ---------------------------------------------------------------------------------------------
     def _observe(self, w_final, samples):
@@ -269,7 +278,7 @@ def episode(scaffold: MinimalScaffold, cue, cue_mask, reward_fn: Callable[[int],
             _, again, _ = scaffold.present(cue, cue_mask, register=reg)
             if reward_fn(again)[0] > 0.5:
                 break
-            scaffold.depress(cue, cue_mask, scaffold.codes[again])
+            scaffold.depress()
             scaffold.reward(cue, cue_mask, target, True)
     report = scaffold.report()
     report['register'] = reg

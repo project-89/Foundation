@@ -272,10 +272,10 @@ def integrate_with_scaffold(scaffold, bridge: SubstrateBridge):
     original_present = scaffold.present
     original_reward = scaffold.reward
 
-    def wrapped_present(cue, cue_mask):
-        w_final, action = original_present(cue, cue_mask)
+    def wrapped_present(cue, cue_mask, **kw):
+        w_final, action, reg = original_present(cue, cue_mask, **kw)
         bridge.last_w = w_final
-        return w_final, action
+        return w_final, action, reg
 
     scaffold.present = wrapped_present
     return scaffold

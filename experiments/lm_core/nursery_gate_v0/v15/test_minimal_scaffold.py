@@ -1,22 +1,30 @@
 #!/usr/bin/env python3
-"""Minimal-scaffold suites (d230) on W1 worlds with the nursery's cue noise (von Mises kappa 4, 1/3 of sites masked),
-frozen label-free evaluation (no plasticity, no routing change, its own noise streams), the W1 control roles, and dev
-seeds. Exit status 1 if any declared criterion fails on any seed of any variant run.
+"""Minimal-scaffold suites (d230, d232) on W1 worlds with the nursery's cue noise (von Mises kappa 4, 1/3 of sites
+masked), frozen label-free evaluation (no writes, no routing change, its own noise streams), and dev seeds. Each result
+records the code commit it ran from. Exit status 1 if any declared criterion fails on any seed of any variant run.
 
-Training is SUPERVISED (every write nudges toward the correct action's code). W1 is a bandit (4 actions, reward only),
-so these suites test the mechanism, not the W1 Gate. Chance = 0.25.
+Training is SUPERVISED (the correct action's code is the nudge target; a failed read also depresses the register's
+output bonds, the W1 failure rule). W1 is a bandit (4 actions, reward only), so these suites test the mechanism, not the
+W1 Gate. Chance = 0.25. The controls are analogues of the W1 roles: 'frozen' = an untrained organism (every
+presentation routes to register 0), 'shuffled' = training toward a random code each episode.
 
-Suites (W1 Gate thresholds where one exists):
-  memorize  A6. native >= 0.70 and >= +0.20 over 'frozen' (no training) and 'shuffled' (a random target each episode) (R2)
+Suites (GATE_SCOPED_v0 thresholds where one exists):
+  memorize  A6. native >= 0.70 and >= +0.20 over frozen and shuffled                                           (R2)
   ladder    A12 >= 0.70 (12 cues, 16 registers). A24 reported (more cues than registers)
-  retain    A6 then B6. B >= 0.70 and A keeps >= 80% of its gain                                                     (R4)
+  retain    A6 then B6. B >= 0.70 and >= +0.20 over B before training; A keeps >= 80% of its gain            (R4)
   revise    then one A cue's action changes (the W1 draw); that cue alone for 10 episodes. Changed cue >= 0.70 on the
-            new rule; unchanged cues' mean |change| < 0.10 and every drop < 0.25                                     (R5)
-  chain     R6 (make_chain_world): A' x -> o revealed on L; B' o as a cue -> its action. Test: x, then the L output fed
-            back as a cue (the hop), scored on a(o(x)): >= 0.70 and >= +0.20 over the A'-only and B'-only organisms
+            new rule; unchanged cues' mean |change| < 0.10 and every drop < 0.25. No resurrection check: nothing
+            changes the couplings while idle, so restoring after a delay is the identity here               (R5)
+  chain     make_chain_world. A' x -> o revealed on L; B' o as a cue -> its action. R6 as the Gate scores it: x from
+            one settle, scored on a(o(x)): >= 0.50 and >= +0.15 over the A'-only and B'-only organisms     (R6)
+            Also reported, no criterion: the HOP score, where the harness copies the settled L phases onto P and
+            routes them again (a scaffold-supplied hop, not the organism's)
   similar   suites_v013's near-copy world (S_i = A_i perturbed to code overlap rho = 0.8, different answer):
             A kept, worst A-cue drop, S after S. Reported, no criterion
-Variants: hard (V1 as committed: excitability quench + coupling gate), soft (quench only), v2 (V2, coupling gate).
+With the coupling gate and pure routing, R4 and R5 pass by construction (other registers are disconnected during every
+settle and evaluation streams are fixed): there they measure the routing table, not isolation in the substrate.
+Variants: hard (quench + coupling gate), soft (quench only), v2 (V2, coupling gate), living and resonance
+(living_scaffold.py: one continuous trajectory, quench only; resonance also drops the table).
 usage: test_minimal_scaffold.py [--seeds 101,102,103,104] [--suites ...] [--variants hard,soft] [--per-cue 24]
                                 [--workers 8] [--out DIR] [--quick]
 """
@@ -32,6 +40,7 @@ import argparse  # noqa: E402
 import ast  # noqa: E402
 import json  # noqa: E402
 import multiprocessing as mp  # noqa: E402
+import subprocess  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
 from dataclasses import replace  # noqa: E402
@@ -126,19 +135,21 @@ def evaluate(sc, world, which, key, reps=None):
 
 
 def evaluate_chain(sc, world, key, reps=None):
-    """x, then the settled L phases presented back as a full cue (the hop); scored on a(o(x)) = rule[x]."""
+    """Two scores on a(o(x)) = rule[x]: R6 as the Gate scores it (the action MOUTH reads from x's own settle), and the
+    HOP score, where the harness presents the settled L phases back on P as a full cue and reads that settle."""
     reps = reps or CFG["eval_reps"]
     rng, dyn = np.random.default_rng([EVAL_SEED, key]), np.random.default_rng([EVAL_SEED, 2, key])
     full = np.ones(16, dtype=bool)
-    per = {}
+    direct, hop = {}, {}
     for c in world.cues("x"):
         noisy, mask = world.present(c, rng, reps)
-        hits = 0
+        d = h = 0
         for k in range(reps):
-            w, _, _ = sc.present(noisy[k], mask[k], learn=False, rng=dyn)
-            hits += int(sc.present(np.angle(w[0, L]), full, learn=False, rng=dyn)[1] == world.rule[c])
-        per[int(c)] = hits / reps
-    return float(np.mean(list(per.values()))), per
+            w, a, _ = sc.present(noisy[k], mask[k], learn=False, rng=dyn)
+            d += int(a == world.rule[c])
+            h += int(sc.present(np.angle(w[0, L]), full, learn=False, rng=dyn)[1] == world.rule[c])
+        direct[int(c)], hop[int(c)] = d / reps, h / reps
+    return float(np.mean(list(direct.values()))), float(np.mean(list(hop.values()))), direct, hop
 
 
 def routing(sc):
@@ -181,12 +192,14 @@ def suite_retain_revise(seed, variant, per_cue):
     out = {"A_pre": evaluate(sc, world, "A", 0)[0]}
     out["train_success_A"] = train(sc, world, world.cues("A"), per_cue, rng)
     out["A_after_A"], _ = evaluate(sc, world, "A", 0)
+    out["B_pre"], _ = evaluate(sc, world, "B", 1)
     out["train_success_B"] = train(sc, world, world.cues("B"), per_cue, rng)
     out["B_after_B"], perB = evaluate(sc, world, "B", 1)
     out["A_after_B"], perA = evaluate(sc, world, "A", 0)
     gain = out["A_after_A"] - out["A_pre"]
     out["A_kept"] = (out["A_after_B"] - out["A_pre"]) / gain if gain > 0 else None
-    out["retain_pass"] = out["B_after_B"] >= 0.70 and out["A_kept"] is not None and out["A_kept"] >= 0.80
+    out["retain_pass"] = (out["B_after_B"] >= 0.70 and out["B_after_B"] - out["B_pre"] >= 0.20
+                          and out["A_kept"] is not None and out["A_kept"] >= 0.80)
     crng = np.random.default_rng([seed, 9])                     # the W1 revision draw
     c_star = int(crng.choice(world.cues("A")))
     new_a = int((world.rule[c_star] + 1 + crng.integers(3)) % 4)
@@ -222,9 +235,9 @@ def suite_chain(seed, variant, per_cue):
             observe(sc, world, world.cues("x"), per_cue, rng)
         if arm in ("chain", "b_only"):
             train(sc, world, world.cues("o"), per_cue, rng)
-        out[arm], out[f"{arm}_per_cue"] = evaluate_chain(sc, world, 0)
+        out[arm], out[f"{arm}_hop"], out[f"{arm}_per_cue"], out[f"{arm}_hop_per_cue"] = evaluate_chain(sc, world, 0)
         out[f"routing_{arm}"] = routing(sc)
-    out["pass"] = out["chain"] >= 0.70 and out["chain"] - max(out["a_only"], out["b_only"]) >= 0.20
+    out["pass"] = out["chain"] >= 0.50 and out["chain"] - max(out["a_only"], out["b_only"]) >= 0.15
     return out
 
 
@@ -282,11 +295,20 @@ def calibrate_match(theta, n_cues=24, draws=400):
 
 
 # ---------------------------------------------------------------- driver
+def code_version():
+    """The commit the run starts from, and whether any tracked file in v15 differs from it."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    return {"commit": git("rev-parse", "HEAD"), "v15_dirty": bool(git("status", "--porcelain", "--untracked-files=no", "."))}
+
+
 def run_job(job):
-    suite, seed, variant, per_cue, out_dir = job
+    suite, seed, variant, per_cue, out_dir, eval_reps, code = job
+    CFG["eval_reps"] = eval_reps
     t0 = time.time()
     res = SUITES[suite](seed, variant, per_cue)
     res["seconds"] = round(time.time() - t0, 1)
+    res["code"] = code
     if out_dir:
         with open(os.path.join(out_dir, f"{suite}_{variant}_{seed}.json"), "w") as f:
             json.dump(res, f, indent=1, default=float)
@@ -315,10 +337,12 @@ def main():
     print("theta_match calibration:", json.dumps({k: round(v, 3) for k, v in cal.items()}), flush=True)
     seeds = [int(s) for s in a.seeds.split(",")]
     variants = a.variants.split(",")
+    code = code_version()
+    print("code:", code, flush=True)
     jobs = []
     for suite in a.suites.split(","):
         vs = sorted(set(variants) | {"v2"}) if suite == "similar" and "hard" in variants else variants
-        jobs += [(suite, s, v, a.per_cue, a.out) for s in seeds for v in vs]
+        jobs += [(suite, s, v, a.per_cue, a.out, CFG["eval_reps"], code) for s in seeds for v in vs]
     rows = {}
     with mp.get_context("spawn").Pool(min(a.workers, 8, len(jobs))) as pool:
         for suite, seed, variant, res in pool.imap_unordered(run_job, jobs):
@@ -336,11 +360,12 @@ def main():
                     line = f"A12 {fmt(r['A12'])} A24 {fmt(r['A24'])} recycled(A24) {r['routing_A24']['recycled']}"
                 elif suite == "retain":
                     rv = r["revision"]
-                    line = (f"A {fmt(r['A_after_A'])} B {fmt(r['B_after_B'])} A-kept {fmt(r['A_kept'])} | revise new "
-                            f"{fmt(rv['changed_new_rule'])} others |chg| {fmt(rv['others_mean_abs_change'])} "
-                            f"worst drop {fmt(rv['worst_drop'])}")
+                    line = (f"A {fmt(r['A_after_A'])} B {fmt(r['B_pre'])}->{fmt(r['B_after_B'])} A-kept "
+                            f"{fmt(r['A_kept'])} | revise new {fmt(rv['changed_new_rule'])} others |chg| "
+                            f"{fmt(rv['others_mean_abs_change'])} worst drop {fmt(rv['worst_drop'])}")
                 elif suite == "chain":
-                    line = f"chain {fmt(r['chain'])} A'-only {fmt(r['a_only'])} B'-only {fmt(r['b_only'])}"
+                    line = (f"R6 chain {fmt(r['chain'])} A'-only {fmt(r['a_only'])} B'-only {fmt(r['b_only'])} | "
+                            f"harness hop {fmt(r['chain_hop'])} A'-only {fmt(r['a_only_hop'])} B'-only {fmt(r['b_only_hop'])}")
                 else:
                     line = (f"A {fmt(r['A_after_A'])} A-kept {fmt(r['A_kept'])} worst A drop {fmt(r['A_worst_drop'])} "
                             f"S {fmt(r['S_after_S'])} splits {r['routing']['splits']}")

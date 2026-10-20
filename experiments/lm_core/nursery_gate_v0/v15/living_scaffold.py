@@ -3,10 +3,11 @@
 LivingScaffold     a presentation is a free gap then a clamp window, starting from wherever the substrate is; the EP
                    write uses two further windows of the same trajectory, the clamp still on, with the L nudge +nu then
                    -nu (sequential centered EP: no cloned states, no shared noise). Engagement is the excitability
-                   quench only (no coupling gate). Routing is still the prototype table.
+                   quench only (no coupling gate). Routing is still the prototype table. Evaluation is experience too:
+                   it advances the same trajectory (with its own noise stream), without writes.
 ResonanceScaffold  no prototype table: the cue is clamped with every register excitable, inhibition between modules
-                   lets the most strongly driven register win (the W1 RewardSegEP winner rule, without vigilance), and
-                   that winner is engaged for the read. The label never routes; nothing is allocated.
+                   lets the most strongly driven register win (the W1 RewardSegEP winner rule, without its vigilance
+                   search and CRM key formation), and that winner is engaged for the read. The label never routes.
 """
 
 from __future__ import annotations
@@ -56,9 +57,10 @@ class LivingScaffold(MinimalScaffold):
 
 @dataclass
 class ResonanceScaffold(LivingScaffold):
-    def find_or_assign_register(self, cue, mask, learn: bool = True) -> int:
-        self.sub.run(self.gap)
-        _, rec = self._window(None, np.atleast_2d(cue), np.atleast_2d(mask))
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        self._absorbed = None
+        self.sub.run(self.gap, rng=rng)
+        _, rec = self._window(None, np.atleast_2d(cue), np.atleast_2d(mask), rng=rng)
         act = np.abs(rec[:, 0, 32:]).reshape(len(rec), self.n_registers, -1).mean(axis=(0, 2))
         return int(np.argmax(act))
 

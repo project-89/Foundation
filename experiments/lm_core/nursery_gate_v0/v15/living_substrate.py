@@ -86,11 +86,12 @@ class LivingSubstrate:
         self.w = init_state(self.organism.rng if rng is None else rng, self.w.shape[0], self.organism.N)
 
 
-def features(w: np.ndarray, units=slice(None), kind: str = "both") -> np.ndarray:
-    """Global-phase-invariant features of states w (B, N) on `units`: amplitudes ("amp"), unit phasors relative to the
-    sensory mean field ("phase"), or amplitudes plus relative phasors ("both"). The reference turns with any global
-    rotation, so every feature is U(1) invariant."""
-    ref = w[:, P].sum(axis=1, keepdims=True)
+def features(w: np.ndarray, units=slice(None), kind: str = "both", ref: str = "P") -> np.ndarray:
+    """Global-phase-invariant features of states w (B, N) on `units`: amplitudes ("amp"), unit phasors relative to a
+    reference mean field ("phase"), or amplitudes plus relative phasors ("both"). ref "P": the sensory mean field;
+    "own": the mean field of `units` themselves (so a readout of H does not depend on the sensory state). The reference
+    turns with any global rotation, so every feature is U(1) invariant."""
+    ref = w[:, P].sum(axis=1, keepdims=True) if ref == "P" else w[:, units].sum(axis=1, keepdims=True)
     ref = ref / np.maximum(np.abs(ref), 1e-12)
     rel = (w * np.conj(ref))[:, units]
     amp = np.abs(w[:, units])
