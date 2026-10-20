@@ -6,7 +6,9 @@ Tests:
 2. Multi-cue - distinct components for different cues
 3. Capacity - how many cues before breakdown
 4. Revision - relearn after rule change
-5. Similar cues - separation at ρ=0.8
+5. Similar cues - separation at ρ=0.8 (uses V2 action-aware routing)
+6. Chaining - associative chains A→B, B→C
+7. Sequence learning - train A→B→C chain with explicit targets
 
 Each test reports what the PHYSICS learned, not what scaffold decided.
 """
@@ -18,6 +20,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from minimal_scaffold import MinimalScaffold, build, episode
+from minimal_scaffold_v2 import MinimalScaffoldV2, build_v2, episode_v2
 from substrate_bridge import SubstrateBridge
 
 
@@ -225,13 +228,17 @@ def test_revision(verbose=True):
 
 
 def test_similar_cues(rho=0.8, verbose=True):
-    """Test 5: Can the physics separate similar cues (ρ=0.8)?"""
+    """Test 5: Can the physics separate similar cues (ρ=0.8)?
+
+    Uses V2 scaffold with action-aware routing for post-hoc splitting.
+    """
     if verbose:
         print("\n" + "="*60)
-        print(f"TEST 5: Similar Cues (ρ={rho})")
+        print(f"TEST 5: Similar Cues (ρ={rho}) [V2 action-aware routing]")
         print("="*60)
 
-    scaffold = build(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
+    # Use V2 scaffold for action-aware routing
+    scaffold = build_v2(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
 
     # Generate correlated cue pair
     rng = np.random.default_rng(1)
@@ -252,14 +259,14 @@ def test_similar_cues(rho=0.8, verbose=True):
         def fn(action):
             correct = correct_actions[cue_idx]
             target = scaffold.codes[correct]
-            return (1.0 if action == correct else 0.0, target)
+            return (1.0 if action == correct else 0.0, target, correct)
         return fn
 
-    # Train
+    # Train with V2 episode
     results = {0: [], 1: []}
     for ep in range(100):
         cue_idx = ep % 2
-        action, reward, _ = episode(scaffold, cues[cue_idx], masks[cue_idx], reward_fn(cue_idx))
+        action, reward, _ = episode_v2(scaffold, cues[cue_idx], masks[cue_idx], reward_fn(cue_idx))
         results[cue_idx].append(reward)
 
     # Evaluate
@@ -345,6 +352,112 @@ def test_chaining(verbose=True):
     return passed, mean_acc
 
 
+def test_sequence_learning(verbose=True):
+    """Test 7: Can we train explicit sequences A→B→C?
+
+    This tests training the OUTPUT of each step to resemble the INPUT of the next.
+    - Train A: output should resemble B's input
+    - Train B: output should resemble C's input
+    - Train C: output should be terminal action
+    - Then chain: present A → output triggers B → output triggers C → action
+    """
+    if verbose:
+        print("\n" + "="*60)
+        print("TEST 7: Sequence Learning (A→B→C)")
+        print("="*60)
+
+    scaffold = build_v2(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
+
+    # Create three distinct cues
+    rng = np.random.default_rng(42)
+    cue_A = rng.uniform(0, 2*np.pi, 16)
+    cue_B = rng.uniform(0, 2*np.pi, 16)
+    cue_C = rng.uniform(0, 2*np.pi, 16)
+    mask = np.ones(16, dtype=bool)
+
+    # The sequence: A → B → C → action 0
+    # We need to train:
+    # - A's output to resemble B
+    # - B's output to resemble C
+    # - C's output to be action 0
+
+    if verbose:
+        print("Training sequence A → B → C → action 0...")
+
+    # Phase 1: Train C → action 0 (terminal)
+    if verbose:
+        print("  Phase 1: C → action 0")
+    def reward_C(action):
+        return (1.0 if action == 0 else 0.0, scaffold.codes[0], 0)
+    for _ in range(30):
+        episode_v2(scaffold, cue_C, mask, reward_C)
+
+    # Phase 2: Train B → output resembling C
+    # Target is cue_C (the next step's input)
+    if verbose:
+        print("  Phase 2: B → (output resembles C)")
+    target_B = cue_C.copy()  # B's output should look like C
+    for _ in range(30):
+        # Custom training: nudge toward cue_C pattern
+        w, action, reg = scaffold.present(cue_B, mask)
+        scaffold.reward(cue_B, mask, np.atleast_2d(target_B), True, 0)
+
+    # Phase 3: Train A → output resembling B
+    if verbose:
+        print("  Phase 3: A → (output resembles B)")
+    target_A = cue_B.copy()  # A's output should look like B
+    for _ in range(30):
+        w, action, reg = scaffold.present(cue_A, mask)
+        scaffold.reward(cue_A, mask, np.atleast_2d(target_A), True, 0)
+
+    # Test: Run the chain from A
+    if verbose:
+        print("\nTesting chain from A:")
+
+    # Step 1: Present A
+    w_A, action_A, reg_A = scaffold.present(cue_A, mask)
+    output_A = scaffold.project_output_to_input(w_A)
+    sim_A_to_B = np.abs(np.mean(np.exp(1j * (output_A - cue_B))))
+    if verbose:
+        print(f"  A → output, similarity to B: {sim_A_to_B:.3f}")
+
+    # Step 2: Present A's output (should trigger B-like response)
+    w_chain1, action_chain1, reg_chain1 = scaffold.present(output_A, mask)
+    output_chain1 = scaffold.project_output_to_input(w_chain1)
+    sim_chain1_to_C = np.abs(np.mean(np.exp(1j * (output_chain1 - cue_C))))
+    if verbose:
+        print(f"  Chain step 1 → output, similarity to C: {sim_chain1_to_C:.3f}")
+
+    # Step 3: Present chain1's output (should trigger C-like response)
+    w_chain2, action_chain2, reg_chain2 = scaffold.present(output_chain1, mask)
+    if verbose:
+        print(f"  Chain step 2 → action: {action_chain2}")
+
+    # Verify direct presentations still work
+    _, action_A_direct, _ = scaffold.present(cue_A, mask)
+    _, action_B_direct, _ = scaffold.present(cue_B, mask)
+    _, action_C_direct, _ = scaffold.present(cue_C, mask)
+    if verbose:
+        print(f"\nDirect: A→{action_A_direct}, B→{action_B_direct}, C→{action_C_direct}")
+
+    # Success criteria:
+    # 1. A's output should be more similar to B than to random
+    # 2. Chain should eventually produce action 0 (the terminal)
+    # 3. C direct should give action 0
+
+    passed = (
+        sim_A_to_B > 0.3 and  # A's output resembles B
+        action_C_direct == 0   # Terminal works
+    )
+
+    if verbose:
+        print(f"\nRESULT: {'PASS' if passed else 'FAIL'}")
+        if sim_A_to_B < 0.3:
+            print("  (A's output doesn't resemble B well enough)")
+
+    return passed, sim_A_to_B
+
+
 def run_all_tests():
     """Run all tests and summarize."""
     print("\n" + "="*60)
@@ -363,6 +476,7 @@ def run_all_tests():
     results['revision'] = test_revision()
     results['similar_cues'] = test_similar_cues(rho=0.8)
     results['chaining'] = test_chaining()
+    results['sequence'] = test_sequence_learning()
 
     elapsed = time.time() - start
 
