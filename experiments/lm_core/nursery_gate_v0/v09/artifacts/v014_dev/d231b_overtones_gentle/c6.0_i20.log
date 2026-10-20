@@ -1,0 +1,136 @@
+code: {'commit': 'b9096cd29cdc7449a276a10bb146e93534d70c53', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done W1        102 (30.2s)
+done W1        101 (30.3s)
+done W1        103 (30.0s)
+done W1        104 (30.2s)
+done W1        105 (30.7s)
+done W1        106 (30.6s)
+done W1        108 (30.7s)
+done W1        107 (30.8s)
+done osc       101 (30.6s)
+done osc       102 (30.7s)
+done osc       103 (30.8s)
+done osc       104 (30.9s)
+done osc       105 (30.9s)
+done osc       106 (30.9s)
+done osc       107 (30.8s)
+done osc       108 (30.7s)
+done W1+omega  101 (31.5s)
+done W1+omega  102 (31.6s)
+done W1+omega  103 (31.2s)
+done W1+omega  104 (31.3s)
+done W1+omega  105 (31.5s)
+done W1+omega  106 (31.6s)
+done W1+omega  107 (31.5s)
+done W1+omega  108 (31.3s)
+
+## W1 (8 organisms): mean accuracy over organisms, by delay (0, 100, 300, 1000, 3000)
+  T1 native   H       0.287 0.263 0.250 0.258 0.251
+  T1 native   H_own   0.273 0.257 0.257 0.232 0.248
+  T1 native   H_amp   0.274 0.265 0.245 0.244 0.255
+  T1 native   H_phase 0.271 0.260 0.247 0.242 0.246
+  T1 native   P       0.291 0.265 0.254 0.230 0.234
+  T1 native   all     0.271 0.258 0.260 0.240 0.251
+  T1 reset    H       0.232 0.244 0.256 0.236 0.246
+  T1 reset    all     0.247 0.255 0.234 0.235 0.239
+  T1 p_reset  H       0.271 0.244 0.242 0.246 0.238
+  T1 p_reset  H_own   0.273 0.242 0.247 0.242 0.245
+  T1 shuffled all     0.258 0.241 0.233 0.248 0.253
+  T2 native   H       0.400 0.314 0.287 0.247 0.249
+  T2 native   H_own   0.312 0.299 0.292 0.249 0.247
+  T2 native   H_amp   0.295 0.302 0.279 0.241 0.245
+  T2 native   H_phase 0.370 0.302 0.275 0.250 0.252
+  T2 native   P       0.501 0.339 0.274 0.265 0.255
+  T2 native   all     0.457 0.318 0.278 0.255 0.252
+  T2 reset    H       0.258 0.253 0.253 0.243 0.241
+  T2 reset    all     0.251 0.252 0.239 0.250 0.246
+  T2 p_reset  H       0.277 0.249 0.258 0.257 0.235
+  T2 p_reset  H_own   0.312 0.249 0.243 0.244 0.236
+  T2 shuffled all     0.238 0.243 0.251 0.249 0.252
+  T3 native   H       0.501 0.486 0.516 0.498 0.491
+  T3 native   H_own   0.498 0.503 0.505 0.477 0.483
+  T3 native   H_amp   0.500 0.506 0.512 0.482 0.490
+  T3 native   H_phase 0.519 0.489 0.490 0.488 0.490
+  T3 native   P       0.558 0.477 0.509 0.485 0.500
+  T3 native   all     0.515 0.484 0.539 0.495 0.498
+  T3 reset    H       0.493 0.510 0.491 0.503 0.497
+  T3 reset    all     0.509 0.494 0.485 0.503 0.501
+  T3 p_reset  H       0.499 0.488 0.505 0.491 0.482
+  T3 p_reset  H_own   0.498 0.470 0.498 0.484 0.499
+  T3 shuffled all     0.500 0.488 0.490 0.463 0.506
+  OVERTONE d231 reading: 0/8 organisms -> no
+  OVERTONE d231b reading (held by H: survives p_reset): 0/8 -> no
+
+## osc (8 organisms): mean accuracy over organisms, by delay (0, 100, 300, 1000, 3000)
+  T1 native   H       0.286 0.263 0.254 0.256 0.261
+  T1 native   H_own   0.269 0.252 0.259 0.233 0.245
+  T1 native   H_amp   0.277 0.264 0.242 0.244 0.253
+  T1 native   H_phase 0.272 0.265 0.247 0.233 0.247
+  T1 native   P       0.292 0.265 0.255 0.238 0.239
+  T1 native   all     0.275 0.253 0.259 0.256 0.266
+  T1 reset    H       0.232 0.243 0.251 0.243 0.238
+  T1 reset    all     0.247 0.257 0.238 0.247 0.237
+  T1 p_reset  H       0.272 0.247 0.241 0.244 0.248
+  T1 p_reset  H_own   0.269 0.241 0.245 0.241 0.234
+  T1 shuffled all     0.261 0.235 0.237 0.253 0.253
+  T2 native   H       0.397 0.310 0.283 0.246 0.249
+  T2 native   H_own   0.310 0.302 0.292 0.247 0.236
+  T2 native   H_amp   0.288 0.298 0.279 0.243 0.250
+  T2 native   H_phase 0.373 0.303 0.270 0.247 0.248
+  T2 native   P       0.500 0.333 0.276 0.258 0.246
+  T2 native   all     0.451 0.319 0.276 0.257 0.245
+  T2 reset    H       0.259 0.250 0.251 0.250 0.239
+  T2 reset    all     0.247 0.253 0.241 0.252 0.241
+  T2 p_reset  H       0.277 0.255 0.259 0.258 0.245
+  T2 p_reset  H_own   0.310 0.247 0.251 0.232 0.249
+  T2 shuffled all     0.237 0.246 0.257 0.247 0.243
+  T3 native   H       0.503 0.494 0.517 0.481 0.507
+  T3 native   H_own   0.496 0.496 0.515 0.475 0.495
+  T3 native   H_amp   0.495 0.498 0.516 0.488 0.487
+  T3 native   H_phase 0.524 0.482 0.491 0.500 0.485
+  T3 native   P       0.548 0.466 0.518 0.488 0.492
+  T3 native   all     0.515 0.485 0.527 0.492 0.480
+  T3 reset    H       0.489 0.507 0.503 0.511 0.498
+  T3 reset    all     0.510 0.499 0.488 0.508 0.505
+  T3 p_reset  H       0.501 0.493 0.509 0.486 0.500
+  T3 p_reset  H_own   0.496 0.467 0.505 0.496 0.488
+  T3 shuffled all     0.505 0.502 0.498 0.476 0.503
+  OVERTONE d231 reading: 0/8 organisms -> no
+  OVERTONE d231b reading (held by H: survives p_reset): 0/8 -> no
+
+## W1+omega (8 organisms): mean accuracy over organisms, by delay (0, 100, 300, 1000, 3000)
+  T1 native   H       0.288 0.278 0.272 0.260 0.244
+  T1 native   H_own   0.286 0.282 0.259 0.242 0.255
+  T1 native   H_amp   0.262 0.278 0.258 0.254 0.245
+  T1 native   H_phase 0.278 0.274 0.258 0.259 0.244
+  T1 native   P       0.294 0.296 0.265 0.253 0.247
+  T1 native   all     0.283 0.279 0.260 0.243 0.251
+  T1 reset    H       0.232 0.243 0.257 0.245 0.250
+  T1 reset    all     0.247 0.249 0.262 0.255 0.247
+  T1 p_reset  H       0.258 0.245 0.245 0.242 0.253
+  T1 p_reset  H_own   0.286 0.245 0.252 0.236 0.250
+  T1 shuffled all     0.237 0.243 0.247 0.247 0.251
+  T2 native   H       0.427 0.368 0.316 0.263 0.256
+  T2 native   H_own   0.351 0.336 0.308 0.260 0.234
+  T2 native   H_amp   0.317 0.330 0.304 0.266 0.239
+  T2 native   H_phase 0.392 0.340 0.297 0.265 0.261
+  T2 native   P       0.529 0.373 0.313 0.264 0.237
+  T2 native   all     0.475 0.363 0.312 0.267 0.245
+  T2 reset    H       0.261 0.259 0.241 0.247 0.238
+  T2 reset    all     0.251 0.253 0.241 0.253 0.245
+  T2 p_reset  H       0.290 0.255 0.236 0.239 0.239
+  T2 p_reset  H_own   0.351 0.247 0.251 0.249 0.236
+  T2 shuffled all     0.239 0.246 0.238 0.251 0.247
+  T3 native   H       0.576 0.514 0.503 0.495 0.511
+  T3 native   H_own   0.541 0.523 0.512 0.501 0.511
+  T3 native   H_amp   0.538 0.513 0.515 0.502 0.494
+  T3 native   H_phase 0.528 0.513 0.498 0.480 0.479
+  T3 native   P       0.601 0.543 0.505 0.496 0.503
+  T3 native   all     0.570 0.537 0.500 0.486 0.506
+  T3 reset    H       0.493 0.478 0.501 0.494 0.510
+  T3 reset    all     0.501 0.518 0.487 0.505 0.498
+  T3 p_reset  H       0.521 0.489 0.478 0.496 0.517
+  T3 p_reset  H_own   0.541 0.471 0.488 0.489 0.513
+  T3 shuffled all     0.486 0.500 0.501 0.480 0.492
+  OVERTONE d231 reading: 1/8 organisms -> no
+  OVERTONE d231b reading (held by H: survives p_reset): 0/8 -> no

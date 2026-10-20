@@ -1,0 +1,17 @@
+cue similarity |mean exp(i(a-b))| = 0.931
+
+== split bookkeeping (routing only, no physics) ==
+before split: base->0 similar->0 prototypes(reg)=[0]
+after force_new_register(similar)->1: prototypes(reg)=[1]; label-free routing now base->1 similar->1
+
+== train exactly as test_similar_cues, counting label-routed presentations ==
+presentations routed WITH the correct label during training: 6
+final prototype table (reg, |sim to base|, |sim to similar|, learned action):
+   reg 1: 0.931 1.000 action=1
+   reg 2: 1.000 0.931 action=0
+
+== frozen, label-free evaluation (10 presentations per cue per noise level) ==
+sigma=0.0  cue0: acc 1.0 regs [2] | cue1: acc 1.0 regs [1]
+sigma=0.1  cue0: acc 1.0 regs [2] | cue1: acc 1.0 regs [1]
+sigma=0.2  cue0: acc 1.0 regs [2] | cue1: acc 1.0 regs [1]
+sigma=0.3  cue0: acc 1.0 regs [2] | cue1: acc 1.0 regs [1]

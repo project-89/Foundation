@@ -1,0 +1,60 @@
+{
+ "train_success_native": 0.75,
+ "native": 0.9930555555555555,
+ "native_per_cue": {
+  "0": 1.0,
+  "1": 1.0,
+  "2": 1.0,
+  "3": 1.0,
+  "4": 0.9583333333333334,
+  "5": 1.0
+ },
+ "routing_native": {
+  "allocated": 8,
+  "recycled": 0,
+  "prototypes": 8,
+  "splits": 0,
+  "engaged_registers": null
+ },
+ "frozen": 0.28472222222222227,
+ "frozen_per_cue": {
+  "0": 0.16666666666666666,
+  "1": 0.2916666666666667,
+  "2": 0.4166666666666667,
+  "3": 0.375,
+  "4": 0.16666666666666666,
+  "5": 0.2916666666666667
+ },
+ "routing_frozen": {
+  "allocated": 0,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": null
+ },
+ "train_success_shuffled": 0.19444444444444445,
+ "shuffled": 0.18750000000000003,
+ "shuffled_per_cue": {
+  "0": 0.08333333333333333,
+  "1": 0.20833333333333334,
+  "2": 0.375,
+  "3": 0.08333333333333333,
+  "4": 0.20833333333333334,
+  "5": 0.16666666666666666
+ },
+ "routing_shuffled": {
+  "allocated": 8,
+  "recycled": 0,
+  "prototypes": 8,
+  "splits": 0,
+  "engaged_registers": null
+ },
+ "pass": true,
+ "seconds": 49.2,
+ "code": {
+  "commit": "b9096cd29cdc7449a276a10bb146e93534d70c53",
+  "v15_modified": [
+   "experiments/lm_core/nursery_gate_v0/v15/trace_arms.py"
+  ]
+ }
+}

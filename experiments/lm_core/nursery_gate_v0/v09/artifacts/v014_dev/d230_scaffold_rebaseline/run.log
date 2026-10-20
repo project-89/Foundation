@@ -1,0 +1,114 @@
+theta_match calibration: {"theta": 0.55, "same_1proto_p1": 0.503, "same_20proto_p1": 0.733, "other_20proto_p99": 0.615, "same_1proto_below_theta": 0.028, "other_above_theta": 0.033}
+code: {'commit': 'b9096cd29cdc7449a276a10bb146e93534d70c53', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done memorize hard 102 pass=True (48.5s)
+done memorize hard 103 pass=True (49.0s)
+done memorize hard 101 pass=True (49.2s)
+done memorize soft 102 pass=True (49.6s)
+done memorize soft 101 pass=True (50.5s)
+done memorize soft 103 pass=True (52.0s)
+done memorize hard 104 pass=True (45.8s)
+done memorize soft 104 pass=True (51.9s)
+done ladder   hard 102 pass=True (134.1s)
+done ladder   hard 101 pass=True (135.9s)
+done ladder   soft 101 pass=True (148.9s)
+done ladder   soft 102 pass=True (153.5s)
+done ladder   hard 103 pass=True (133.9s)
+done retain   hard 101 pass=True (47.7s)
+done ladder   soft 103 pass=True (148.7s)
+done retain   soft 101 pass=False (69.5s)
+done retain   hard 102 pass=True (49.1s)
+done retain   hard 103 pass=True (47.0s)
+done retain   soft 102 pass=True (56.5s)
+done ladder   hard 104 pass=True (133.9s)
+done retain   hard 104 pass=True (46.2s)
+done ladder   soft 104 pass=True (147.1s)
+done retain   soft 103 pass=False (69.7s)
+done chain    hard 101 pass=False (47.1s)
+done retain   soft 104 pass=False (66.6s)
+done chain    hard 102 pass=False (45.3s)
+done chain    soft 101 pass=False (52.8s)
+done chain    soft 102 pass=False (50.1s)
+done chain    hard 103 pass=False (44.9s)
+done chain    soft 103 pass=False (50.6s)
+done chain    hard 104 pass=False (45.1s)
+done similar  hard 101 pass=None (38.6s)
+done chain    soft 104 pass=False (52.3s)
+done similar  soft 101 pass=None (45.2s)
+done similar  v2   101 pass=None (41.6s)
+done similar  hard 102 pass=None (39.7s)
+done similar  soft 102 pass=None (40.1s)
+done similar  v2   102 pass=None (41.8s)
+done similar  hard 103 pass=None (38.4s)
+done similar  soft 103 pass=None (41.2s)
+done similar  v2   103 pass=None (39.1s)
+done similar  hard 104 pass=None (35.2s)
+done similar  soft 104 pass=None (40.1s)
+done similar  v2   104 pass=None (40.0s)
+
+## memorize [hard]
+  101: PASS   native 0.993 frozen 0.285 shuffled 0.188  [registers allocated 8]
+  102: PASS   native 1.000 frozen 0.250 shuffled 0.215  [registers allocated 6]
+  103: PASS   native 0.986 frozen 0.201 shuffled 0.264  [registers allocated 7]
+  104: PASS   native 1.000 frozen 0.257 shuffled 0.243  [registers allocated 7]
+
+## memorize [soft]
+  101: PASS   native 0.833 frozen 0.285 shuffled 0.243  [registers allocated 8]
+  102: PASS   native 0.993 frozen 0.250 shuffled 0.257  [registers allocated 6]
+  103: PASS   native 0.833 frozen 0.201 shuffled 0.201  [registers allocated 7]
+  104: PASS   native 0.979 frozen 0.257 shuffled 0.319  [registers allocated 7]
+
+## ladder [hard]
+  101: PASS   A12 0.997 A24 0.319 recycled(A24) 129  [registers allocated 13]
+  102: PASS   A12 0.997 A24 0.358 recycled(A24) 115  [registers allocated 12]
+  103: PASS   A12 0.948 A24 0.328 recycled(A24) 112  [registers allocated 13]
+  104: PASS   A12 0.990 A24 0.358 recycled(A24) 106  [registers allocated 14]
+
+## ladder [soft]
+  101: PASS   A12 0.924 A24 0.300 recycled(A24) 129  [registers allocated 13]
+  102: PASS   A12 0.882 A24 0.306 recycled(A24) 115  [registers allocated 12]
+  103: PASS   A12 0.774 A24 0.286 recycled(A24) 112  [registers allocated 13]
+  104: PASS   A12 0.785 A24 0.311 recycled(A24) 106  [registers allocated 14]
+
+## retain [hard]
+  101: PASS   A 0.993 B 0.375->0.972 A-kept 0.804 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 14]
+  102: PASS   A 1.000 B 0.236->1.000 A-kept 0.907 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 12]
+  103: PASS   A 0.986 B 0.326->0.986 A-kept 1.000 | revise new 0.917 others |chg| 0.004 worst drop 0.042  [registers allocated 15]
+  104: PASS   A 1.000 B 0.188->1.000 A-kept 1.000 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 14]
+
+## retain [soft]
+  101: FAIL   A 0.833 B 0.292->0.493 A-kept 0.797 | revise new 0.958 others |chg| 0.008 worst drop 0.042  [registers allocated 14]
+  102: PASS   A 0.993 B 0.229->0.833 A-kept 0.813 | revise new 0.792 others |chg| 0.019 worst drop 0.042  [registers allocated 12]
+  103: FAIL   A 0.833 B 0.347->0.493 A-kept 1.000 | revise new 0.292 others |chg| 0.038 worst drop 0.042  [registers allocated 15]
+  104: FAIL   A 0.979 B 0.160->0.604 A-kept 1.000 | revise new 0.875 others |chg| 0.015 worst drop 0.125  [registers allocated 14]
+
+## chain [hard]
+  101: FAIL   R6 chain 0.260 A'-only 0.250 B'-only 0.156 | harness hop 0.823 A'-only 0.365 B'-only 0.229  [registers allocated 10]
+  102: FAIL   R6 chain 0.354 A'-only 0.344 B'-only 0.323 | harness hop 0.958 A'-only 0.167 B'-only 0.260  [registers allocated 9]
+  103: FAIL   R6 chain 0.312 A'-only 0.167 B'-only 0.135 | harness hop 1.000 A'-only 0.479 B'-only 0.375  [registers allocated 8]
+  104: FAIL   R6 chain 0.156 A'-only 0.073 B'-only 0.281 | harness hop 0.792 A'-only 0.208 B'-only 0.229  [registers allocated 11]
+
+## chain [soft]
+  101: FAIL   R6 chain 0.250 A'-only 0.323 B'-only 0.260 | harness hop 0.792 A'-only 0.240 B'-only 0.198  [registers allocated 10]
+  102: FAIL   R6 chain 0.302 A'-only 0.271 B'-only 0.281 | harness hop 0.833 A'-only 0.187 B'-only 0.312  [registers allocated 9]
+  103: FAIL   R6 chain 0.323 A'-only 0.188 B'-only 0.208 | harness hop 0.812 A'-only 0.469 B'-only 0.312  [registers allocated 8]
+  104: FAIL   R6 chain 0.229 A'-only 0.073 B'-only 0.271 | harness hop 0.573 A'-only 0.333 B'-only 0.281  [registers allocated 11]
+
+## similar [hard]
+  101: report A 0.993 A-kept -0.010 worst A drop 1.000 S 0.979 splits 0  [registers allocated 12]
+  102: report A 1.000 A-kept -0.333 worst A drop 1.000 S 0.972 splits 0  [registers allocated 9]
+  103: report A 0.986 A-kept -0.204 worst A drop 1.000 S 0.993 splits 0  [registers allocated 8]
+  104: report A 1.000 A-kept -0.308 worst A drop 1.000 S 1.000 splits 0  [registers allocated 8]
+
+## similar [soft]
+  101: report A 0.833 A-kept -0.127 worst A drop 1.000 S 0.965 splits 0  [registers allocated 12]
+  102: report A 0.993 A-kept -0.336 worst A drop 1.000 S 0.979 splits 0  [registers allocated 9]
+  103: report A 0.833 A-kept -0.319 worst A drop 1.000 S 0.993 splits 0  [registers allocated 8]
+  104: report A 0.979 A-kept -0.327 worst A drop 1.000 S 0.903 splits 0  [registers allocated 8]
+
+## similar [v2]
+  101: report A 0.903 A-kept 0.011 worst A drop 0.917 S 0.861 splits 9  [registers allocated 19]
+  102: report A 0.896 A-kept -0.097 worst A drop 1.000 S 0.944 splits 10  [registers allocated 17]
+  103: report A 0.917 A-kept 0.087 worst A drop 1.000 S 0.924 splits 12  [registers allocated 20]
+  104: report A 0.972 A-kept -0.136 worst A drop 1.000 S 0.993 splits 8  [registers allocated 15]
+
+11 failing (suite, variant, seed): [('retain', 'soft', 101), ('retain', 'soft', 103), ('retain', 'soft', 104), ('chain', 'hard', 101), ('chain', 'hard', 102), ('chain', 'hard', 103), ('chain', 'hard', 104), ('chain', 'soft', 101), ('chain', 'soft', 102), ('chain', 'soft', 103), ('chain', 'soft', 104)]

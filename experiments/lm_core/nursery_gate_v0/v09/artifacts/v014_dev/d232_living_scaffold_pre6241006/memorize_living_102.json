@@ -1,0 +1,54 @@
+{
+ "train_success_native": 0.625,
+ "native": 0.9722222222222222,
+ "native_per_cue": {
+  "0": 1.0,
+  "1": 0.875,
+  "2": 1.0,
+  "3": 1.0,
+  "4": 1.0,
+  "5": 0.9583333333333334
+ },
+ "routing_native": {
+  "allocated": 6,
+  "recycled": 0,
+  "prototypes": 6,
+  "splits": 0,
+  "engaged_registers": 6
+ },
+ "frozen": 0.2569444444444445,
+ "frozen_per_cue": {
+  "0": 0.375,
+  "1": 0.20833333333333334,
+  "2": 0.20833333333333334,
+  "3": 0.4166666666666667,
+  "4": 0.125,
+  "5": 0.20833333333333334
+ },
+ "routing_frozen": {
+  "allocated": 0,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": 1
+ },
+ "train_success_shuffled": 0.2152777777777778,
+ "shuffled": 0.2916666666666667,
+ "shuffled_per_cue": {
+  "0": 0.5833333333333334,
+  "1": 0.875,
+  "2": 0.0,
+  "3": 0.16666666666666666,
+  "4": 0.125,
+  "5": 0.0
+ },
+ "routing_shuffled": {
+  "allocated": 6,
+  "recycled": 0,
+  "prototypes": 6,
+  "splits": 0,
+  "engaged_registers": 6
+ },
+ "pass": true,
+ "seconds": 86.6
+}

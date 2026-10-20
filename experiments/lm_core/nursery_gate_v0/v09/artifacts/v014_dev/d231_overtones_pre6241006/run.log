@@ -1,0 +1,140 @@
+done W1        102 (25.1s)
+done W1        101 (25.6s)
+done W1        103 (26.0s)
+done W1        104 (25.7s)
+done W1        105 (25.8s)
+done W1        106 (25.7s)
+done W1        108 (25.4s)
+done W1        107 (25.8s)
+done mono      101 (26.6s)
+done mono      102 (26.5s)
+done mono      103 (29.8s)
+done mono      104 (30.1s)
+done mono      105 (30.2s)
+done mono      106 (30.0s)
+done mono      107 (30.1s)
+done mono      108 (30.6s)
+done osc       101 (29.7s)
+done osc       102 (29.4s)
+done osc       103 (26.8s)
+done osc       104 (26.8s)
+done osc       105 (26.1s)
+done osc       106 (26.4s)
+done osc       107 (26.2s)
+done osc       108 (26.4s)
+done W1+omega  101 (28.2s)
+done W1+omega  102 (29.2s)
+done W1+omega  103 (27.2s)
+done W1+omega  104 (27.9s)
+done W1+omega  105 (24.5s)
+done W1+omega  106 (25.2s)
+done W1+omega  107 (21.5s)
+done W1+omega  108 (23.2s)
+
+## W1 (8 organisms): mean accuracy over organisms, by delay (0, 100, 300, 1000, 3000)
+  T1 native   H       0.690 0.632 0.528 0.335 0.260
+  T1 native   H_amp   0.596 0.559 0.475 0.341 0.249
+  T1 native   H_phase 0.582 0.544 0.456 0.326 0.254
+  T1 native   P       0.675 0.634 0.534 0.342 0.270
+  T1 native   all     0.703 0.644 0.530 0.336 0.262
+  T1 reset    H       0.236 0.271 0.258 0.237 0.244
+  T1 reset    all     0.240 0.245 0.242 0.239 0.247
+  T1 shuffled all     0.239 0.252 0.244 0.246 0.240
+  T2 native   H       0.240 0.250 0.252 0.264 0.236
+  T2 native   H_amp   0.250 0.250 0.236 0.248 0.235
+  T2 native   H_phase 0.236 0.246 0.250 0.252 0.257
+  T2 native   P       0.245 0.246 0.252 0.252 0.252
+  T2 native   all     0.235 0.239 0.246 0.257 0.246
+  T2 reset    H       0.243 0.243 0.246 0.257 0.238
+  T2 reset    all     0.235 0.245 0.259 0.259 0.245
+  T2 shuffled all     0.253 0.249 0.232 0.244 0.245
+  T3 native   H       0.503 0.480 0.488 0.495 0.505
+  T3 native   H_amp   0.503 0.469 0.484 0.503 0.493
+  T3 native   H_phase 0.489 0.491 0.484 0.476 0.489
+  T3 native   P       0.513 0.486 0.475 0.501 0.492
+  T3 native   all     0.501 0.487 0.499 0.467 0.497
+  T3 reset    H       0.496 0.471 0.493 0.497 0.491
+  T3 reset    all     0.503 0.483 0.492 0.491 0.513
+  T3 shuffled all     0.503 0.479 0.483 0.506 0.500
+  OVERTONE (declared): 0/8 organisms -> no
+
+## mono (8 organisms): mean accuracy over organisms, by delay (0, 100, 300, 1000, 3000)
+  T1 native   H       0.536 0.413 0.298 0.245 0.236
+  T1 native   H_amp   0.482 0.388 0.301 0.271 0.239
+  T1 native   H_phase 0.489 0.400 0.290 0.261 0.229
+  T1 native   P       0.548 0.416 0.304 0.275 0.253
+  T1 native   all     0.524 0.385 0.291 0.267 0.242
+  T1 reset    H       0.236 0.245 0.238 0.240 0.244
+  T1 reset    all     0.240 0.258 0.257 0.245 0.241
+  T1 shuffled all     0.252 0.249 0.247 0.239 0.260
+  T2 native   H       0.294 0.274 0.279 0.250 0.251
+  T2 native   H_amp   0.296 0.277 0.256 0.258 0.258
+  T2 native   H_phase 0.292 0.277 0.274 0.253 0.249
+  T2 native   P       0.288 0.277 0.262 0.247 0.243
+  T2 native   all     0.293 0.271 0.276 0.244 0.246
+  T2 reset    H       0.243 0.236 0.250 0.241 0.242
+  T2 reset    all     0.234 0.250 0.267 0.240 0.245
+  T2 shuffled all     0.250 0.242 0.236 0.241 0.245
+  T3 native   H       0.518 0.526 0.493 0.493 0.508
+  T3 native   H_amp   0.517 0.510 0.495 0.499 0.513
+  T3 native   H_phase 0.519 0.531 0.511 0.499 0.522
+  T3 native   P       0.513 0.495 0.500 0.478 0.481
+  T3 native   all     0.514 0.512 0.493 0.495 0.514
+  T3 reset    H       0.507 0.493 0.491 0.485 0.508
+  T3 reset    all     0.518 0.493 0.500 0.503 0.528
+  T3 shuffled all     0.483 0.494 0.487 0.491 0.473
+  OVERTONE (declared): 0/8 organisms -> no
+
+## osc (8 organisms): mean accuracy over organisms, by delay (0, 100, 300, 1000, 3000)
+  T1 native   H       0.689 0.632 0.534 0.342 0.260
+  T1 native   H_amp   0.593 0.556 0.476 0.349 0.247
+  T1 native   H_phase 0.583 0.546 0.460 0.334 0.250
+  T1 native   P       0.679 0.635 0.533 0.344 0.261
+  T1 native   all     0.699 0.644 0.523 0.345 0.246
+  T1 reset    H       0.236 0.265 0.256 0.237 0.250
+  T1 reset    all     0.240 0.248 0.236 0.238 0.236
+  T1 shuffled all     0.240 0.251 0.235 0.252 0.240
+  T2 native   H       0.243 0.248 0.248 0.260 0.242
+  T2 native   H_amp   0.245 0.249 0.238 0.248 0.235
+  T2 native   H_phase 0.236 0.247 0.252 0.254 0.251
+  T2 native   P       0.247 0.249 0.255 0.243 0.245
+  T2 native   all     0.231 0.242 0.244 0.262 0.243
+  T2 reset    H       0.244 0.245 0.241 0.255 0.240
+  T2 reset    all     0.237 0.245 0.259 0.254 0.241
+  T2 shuffled all     0.252 0.243 0.237 0.249 0.249
+  T3 native   H       0.508 0.476 0.499 0.492 0.491
+  T3 native   H_amp   0.497 0.478 0.489 0.510 0.498
+  T3 native   H_phase 0.489 0.484 0.491 0.485 0.493
+  T3 native   P       0.511 0.484 0.474 0.483 0.493
+  T3 native   all     0.505 0.485 0.496 0.469 0.497
+  T3 reset    H       0.482 0.475 0.501 0.496 0.489
+  T3 reset    all     0.504 0.471 0.490 0.493 0.521
+  T3 shuffled all     0.505 0.476 0.488 0.502 0.512
+  OVERTONE (declared): 0/8 organisms -> no
+
+## W1+omega (8 organisms): mean accuracy over organisms, by delay (0, 100, 300, 1000, 3000)
+  T1 native   H       0.686 0.652 0.556 0.351 0.245
+  T1 native   H_amp   0.626 0.591 0.529 0.342 0.265
+  T1 native   H_phase 0.586 0.564 0.478 0.319 0.239
+  T1 native   P       0.659 0.648 0.553 0.348 0.255
+  T1 native   all     0.697 0.671 0.578 0.349 0.249
+  T1 reset    H       0.236 0.271 0.243 0.251 0.252
+  T1 reset    all     0.240 0.246 0.247 0.256 0.242
+  T1 shuffled all     0.245 0.252 0.239 0.238 0.259
+  T2 native   H       0.236 0.243 0.246 0.247 0.241
+  T2 native   H_amp   0.243 0.248 0.256 0.243 0.245
+  T2 native   H_phase 0.231 0.245 0.244 0.246 0.248
+  T2 native   P       0.235 0.253 0.251 0.240 0.225
+  T2 native   all     0.246 0.248 0.244 0.247 0.238
+  T2 reset    H       0.241 0.231 0.237 0.249 0.243
+  T2 reset    all     0.236 0.249 0.235 0.246 0.237
+  T2 shuffled all     0.247 0.252 0.251 0.246 0.247
+  T3 native   H       0.518 0.514 0.498 0.495 0.504
+  T3 native   H_amp   0.505 0.478 0.505 0.504 0.504
+  T3 native   H_phase 0.504 0.495 0.497 0.485 0.479
+  T3 native   P       0.505 0.477 0.462 0.480 0.483
+  T3 native   all     0.500 0.495 0.490 0.480 0.505
+  T3 reset    H       0.511 0.490 0.483 0.496 0.491
+  T3 reset    all     0.494 0.491 0.495 0.497 0.508
+  T3 shuffled all     0.486 0.491 0.497 0.506 0.448
+  OVERTONE (declared): 0/8 organisms -> no

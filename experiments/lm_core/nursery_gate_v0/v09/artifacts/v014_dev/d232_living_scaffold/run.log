@@ -1,0 +1,104 @@
+theta_match calibration: {"theta": 0.55, "same_1proto_p1": 0.503, "same_20proto_p1": 0.733, "other_20proto_p99": 0.615, "same_1proto_below_theta": 0.028, "other_above_theta": 0.033}
+code: {'commit': 'b9096cd29cdc7449a276a10bb146e93534d70c53', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done memorize living 103 pass=False (63.8s)
+done memorize living 101 pass=True (64.2s)
+done memorize living 102 pass=False (67.4s)
+done memorize resonance 103 pass=False (78.5s)
+done memorize resonance 101 pass=False (81.1s)
+done memorize resonance 102 pass=False (84.4s)
+done memorize living 104 pass=True (63.0s)
+done memorize resonance 104 pass=False (87.5s)
+done ladder   living 101 pass=True (190.1s)
+done ladder   living 102 pass=False (190.4s)
+done ladder   living 103 pass=False (184.7s)
+done ladder   resonance 102 pass=False (232.3s)
+done ladder   resonance 101 pass=False (238.9s)
+done ladder   resonance 103 pass=False (227.9s)
+done retain   living 102 pass=True (67.6s)
+done retain   living 101 pass=False (79.8s)
+done retain   resonance 101 pass=False (102.1s)
+done ladder   living 104 pass=True (175.2s)
+done retain   living 103 pass=False (92.4s)
+done retain   resonance 102 pass=False (103.9s)
+done retain   living 104 pass=False (74.7s)
+done retain   resonance 103 pass=False (102.7s)
+done ladder   resonance 104 pass=False (226.6s)
+done retain   resonance 104 pass=False (97.8s)
+done chain    living 101 pass=False (59.4s)
+done chain    living 102 pass=False (56.8s)
+done chain    living 103 pass=False (61.7s)
+done chain    resonance 101 pass=False (87.6s)
+done chain    resonance 102 pass=False (85.7s)
+done chain    living 104 pass=False (62.2s)
+done similar  living 101 pass=None (58.3s)
+done chain    resonance 103 pass=False (88.8s)
+done similar  living 102 pass=None (50.4s)
+done chain    resonance 104 pass=False (89.7s)
+done similar  resonance 101 pass=None (78.7s)
+done similar  living 103 pass=None (52.6s)
+done similar  living 104 pass=None (46.2s)
+done similar  resonance 102 pass=None (81.5s)
+done similar  resonance 103 pass=None (76.8s)
+done similar  resonance 104 pass=None (75.5s)
+
+## memorize [living]
+  101: PASS   native 0.757 frozen 0.306 shuffled 0.278  [registers allocated 8, engaged 8]
+  102: FAIL   native 0.674 frozen 0.257 shuffled 0.215  [registers allocated 6, engaged 6]
+  103: FAIL   native 0.667 frozen 0.236 shuffled 0.299  [registers allocated 7, engaged 7]
+  104: PASS   native 0.868 frozen 0.215 shuffled 0.222  [registers allocated 7, engaged 7]
+
+## memorize [resonance]
+  101: FAIL   native 0.354 frozen 0.153 shuffled 0.319  [registers allocated 0, engaged 16]
+  102: FAIL   native 0.340 frozen 0.271 shuffled 0.257  [registers allocated 0, engaged 14]
+  103: FAIL   native 0.583 frozen 0.229 shuffled 0.306  [registers allocated 0, engaged 16]
+  104: FAIL   native 0.451 frozen 0.250 shuffled 0.243  [registers allocated 0, engaged 14]
+
+## ladder [living]
+  101: PASS   A12 0.701 A24 0.321 recycled(A24) 129  [registers allocated 13, engaged 13]
+  102: FAIL   A12 0.688 A24 0.306 recycled(A24) 115  [registers allocated 12, engaged 12]
+  103: FAIL   A12 0.653 A24 0.321 recycled(A24) 112  [registers allocated 13, engaged 13]
+  104: PASS   A12 0.771 A24 0.328 recycled(A24) 106  [registers allocated 14, engaged 14]
+
+## ladder [resonance]
+  101: FAIL   A12 0.326 A24 0.267 recycled(A24) 0  [registers allocated 0, engaged 16]
+  102: FAIL   A12 0.274 A24 0.267 recycled(A24) 0  [registers allocated 0, engaged 16]
+  103: FAIL   A12 0.382 A24 0.269 recycled(A24) 0  [registers allocated 0, engaged 16]
+  104: FAIL   A12 0.344 A24 0.262 recycled(A24) 0  [registers allocated 0, engaged 15]
+
+## retain [living]
+  101: FAIL   A 0.722 B 0.278->0.521 A-kept 0.721 | revise new 0.833 others |chg| 0.030 worst drop 0.042  [registers allocated 14, engaged 14]
+  102: PASS   A 0.674 B 0.194->0.812 A-kept 0.932 | revise new 1.000 others |chg| 0.045 worst drop 0.125  [registers allocated 12, engaged 12]
+  103: FAIL   A 0.701 B 0.326->0.465 A-kept 0.924 | revise new 0.208 others |chg| 0.045 worst drop 0.042  [registers allocated 15, engaged 15]
+  104: FAIL   A 0.944 B 0.236->0.521 A-kept 1.009 | revise new 1.000 others |chg| 0.034 worst drop 0.250  [registers allocated 14, engaged 14]
+
+## retain [resonance]
+  101: FAIL   A 0.396 B 0.326->0.403 A-kept 0.286 | revise new 0.542 others |chg| 0.220 worst drop 0.500  [registers allocated 0, engaged 16]
+  102: FAIL   A 0.354 B 0.257->0.229 A-kept 0.000 | revise new 0.375 others |chg| 0.076 worst drop 0.208  [registers allocated 0, engaged 16]
+  103: FAIL   A 0.660 B 0.312->0.361 A-kept -0.033 | revise new 0.875 others |chg| 0.125 worst drop 0.417  [registers allocated 0, engaged 16]
+  104: FAIL   A 0.514 B 0.201->0.604 A-kept -0.359 | revise new 0.708 others |chg| 0.205 worst drop 0.583  [registers allocated 0, engaged 14]
+
+## chain [living]
+  101: FAIL   R6 chain 0.312 A'-only 0.198 B'-only 0.240 | harness hop 0.479 A'-only 0.198 B'-only 0.188  [registers allocated 10, engaged 10]
+  102: FAIL   R6 chain 0.281 A'-only 0.208 B'-only 0.240 | harness hop 0.625 A'-only 0.250 B'-only 0.240  [registers allocated 9, engaged 9]
+  103: FAIL   R6 chain 0.271 A'-only 0.198 B'-only 0.240 | harness hop 0.635 A'-only 0.260 B'-only 0.250  [registers allocated 8, engaged 8]
+  104: FAIL   R6 chain 0.375 A'-only 0.198 B'-only 0.302 | harness hop 0.458 A'-only 0.344 B'-only 0.240  [registers allocated 11, engaged 11]
+
+## chain [resonance]
+  101: FAIL   R6 chain 0.188 A'-only 0.271 B'-only 0.375 | harness hop 0.208 A'-only 0.271 B'-only 0.271  [registers allocated 0, engaged 16]
+  102: FAIL   R6 chain 0.271 A'-only 0.250 B'-only 0.323 | harness hop 0.167 A'-only 0.302 B'-only 0.240  [registers allocated 0, engaged 16]
+  103: FAIL   R6 chain 0.271 A'-only 0.302 B'-only 0.219 | harness hop 0.240 A'-only 0.354 B'-only 0.219  [registers allocated 0, engaged 16]
+  104: FAIL   R6 chain 0.260 A'-only 0.229 B'-only 0.260 | harness hop 0.250 A'-only 0.260 B'-only 0.208  [registers allocated 0, engaged 16]
+
+## similar [living]
+  101: report A 0.722 A-kept -0.410 worst A drop 1.000 S 0.896 splits 0  [registers allocated 12, engaged 12]
+  102: report A 0.674 A-kept -0.644 worst A drop 1.000 S 0.993 splits 0  [registers allocated 9, engaged 9]
+  103: report A 0.701 A-kept -0.530 worst A drop 1.000 S 0.833 splits 0  [registers allocated 8, engaged 8]
+  104: report A 0.944 A-kept -0.208 worst A drop 1.000 S 0.979 splits 0  [registers allocated 8, engaged 8]
+
+## similar [resonance]
+  101: report A 0.396 A-kept 0.257 worst A drop 0.542 S 0.514 splits 0  [registers allocated 0, engaged 16]
+  102: report A 0.354 A-kept -0.750 worst A drop 0.333 S 0.410 splits 0  [registers allocated 0, engaged 16]
+  103: report A 0.660 A-kept -0.361 worst A drop 0.917 S 0.535 splits 0  [registers allocated 0, engaged 16]
+  104: report A 0.514 A-kept -0.077 worst A drop 0.792 S 0.424 splits 0  [registers allocated 0, engaged 14]
+
+27 failing (suite, variant, seed): [('memorize', 'living', 102), ('memorize', 'living', 103), ('memorize', 'resonance', 101), ('memorize', 'resonance', 102), ('memorize', 'resonance', 103), ('memorize', 'resonance', 104), ('ladder', 'living', 102), ('ladder', 'living', 103), ('ladder', 'resonance', 101), ('ladder', 'resonance', 102), ('ladder', 'resonance', 103), ('ladder', 'resonance', 104), ('retain', 'living', 101), ('retain', 'living', 103), ('retain', 'living', 104), ('retain', 'resonance', 101), ('retain', 'resonance', 102), ('retain', 'resonance', 103), ('retain', 'resonance', 104), ('chain', 'living', 101), ('chain', 'living', 102), ('chain', 'living', 103), ('chain', 'living', 104), ('chain', 'resonance', 101), ('chain', 'resonance', 102), ('chain', 'resonance', 103), ('chain', 'resonance', 104)]

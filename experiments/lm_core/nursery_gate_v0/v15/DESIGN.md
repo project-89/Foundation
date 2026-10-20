@@ -3034,21 +3034,26 @@ commit record. And then properly start testing tge overtone ideam and we make su
 on the living substrate. That is still the core mental model is our living mind, a living intelligent oscillatory
 substrate where the physics does the learning."
 
+This section was first committed in 0c7f81905 and revised after an independent adversarial review of 2a9672ea4 and
+0c7f81905 (11.6). Every number below is from code at b9096cd29; each result file records its commit. Results that
+0c7f81905 cited are kept in v09/artifacts/v014_dev/*_pre6241006/; the audit evidence is in d230_audit/ (README).
+
 ### 11.1 What the four commits of 2026-10-20 claimed, and what stands
 
-Commits 154ea4e05, de5602a7f, 80e3dbf50 and e5699eac6 (local, never pushed) introduced a "minimal scaffold"
-(minimal_scaffold.py), a V2 with action-aware routing (minimal_scaffold_v2.py), a toy suite (test_minimal_scaffold.py,
-"7/7 pass") and a continuous substrate (continuous_substrate.py, "4/4 pass"). Their messages overclaim.
+Commits 154ea4e05, de5602a7f, 80e3dbf50 and e5699eac6 (local, never pushed; each carries a git note pointing here)
+introduced a "minimal scaffold" (minimal_scaffold.py), a V2 with action-aware routing (minimal_scaffold_v2.py), a toy
+suite ("7/7 pass") and a continuous substrate (continuous_substrate.py, "4/4 pass"). Their messages overclaim.
 
-| Claim (commit) | Verdict | Evidence (re-audit; frozen label-free evaluation; dev seeds) |
+| Claim (commit) | Verdict | Evidence |
 |---|---|---|
-| the EP contrast (M+ − M−)/2ν is correct (154ea4e05) | stands | as learner_v015; checked against finite differences (Astra). The settle yields 50 samples, not the 64 requested |
-| multi-cue 98–100 % (154ea4e05, de5602a7f) | narrowed | one seed. Frozen exact-cue accuracy by seed 1.0 / 0.81 / 0.31 / 1.0 / 0.88 with the triad on, 1.0 on every seed with it off (11.2) |
+| the EP contrast (M+ − M−)/2ν is correct (154ea4e05) | stands | as learner_v015 and learners_w1; checked against finite differences (Astra). The settle yields 50 samples, not the 64 requested |
+| multi-cue 98–100 % (154ea4e05, de5602a7f) | narrowed | one seed, noiseless exact repeats. Frozen exact-cue accuracy by seed 1.0 / 0.81 / 0.31 / 1.0 / 0.88 with the triad on, 1.0 on every seed with it off (d230_audit) |
 | "capacity limit at 8–12 cues" (154ea4e05) | retracted | the triad (11.2); the suite could not fail (an int returned as the pass flag) and exited 0 regardless |
+| revision PASS (154ea4e05, de5602a7f) | narrowed | one cue, exact repeats. On W1 worlds R5 holds 4/4 with the coupling gate, where it measures routing purity, and 1/4 with the quench alone (11.4) |
 | "nudge differentiation now works" (de5602a7f) | retracted | the fix renormalized the estimator by the smaller nudge, so the failed-trial write was not weaker |
-| chaining, test 6 (de5602a7f) | retracted as chaining | three independent associations; the cue seed was changed from 42 (chance) to 1 to pass |
-| similar cues solved by V2 (80e3dbf50) | narrowed | exact noiseless repeats separated by a Python nearest-prototype table whose second entry the label created; force_new_register deleted the rival cue's prototype; "ρ = 0.8" was code overlap 0.93 |
-| sequence A→B→C, "proves discrete chaining works" (80e3dbf50) | narrowed | a register can write an arbitrary 16-phase pattern on L (0.985 up to global phase, one seed); every hop was routed by the table; the assertion checked neither the second hop nor the chained action |
+| chaining, test 6 (de5602a7f) | retracted | three independent associations; the cue seed was changed from 42 (chance) to 1 to pass |
+| similar cues solved by V2 (80e3dbf50) | retracted | exact noiseless repeats separated by a Python nearest-prototype table whose second entry the label created; force_new_register deleted the rival's prototype; "ρ = 0.8" was code overlap 0.93. On W1 near-copies V2 keeps none of A (11.4) |
+| sequence A→B→C, "proves discrete chaining works" (80e3dbf50) | narrowed | a register can write an arbitrary 16-phase pattern on L (0.985 up to global phase, one seed). Every hop was routed by the table, and R6 as the Gate scores it fails 0/4 (11.4) |
 | continuous impulse response (e5699eac6) | retracted | C[L,:] = 0 at birth, so L never sees an input: pulsed and unpulsed twins have identical L (difference exactly 0) and the same score (0.441) |
 | continuous accumulated context, "the overtones effect" (e5699eac6) | retracted | the amplitude correlation is higher with inputs off (0.997 vs 0.988) and 0.89 between unrelated organisms |
 | continuous learning (e5699eac6) | narrowed | target-specific on 16/16 seeds, but input-independent, decays to chance in ~20 time units (the collective phase frame drifts), and not EP |
@@ -3057,76 +3062,235 @@ Commits 154ea4e05, de5602a7f, 80e3dbf50 and e5699eac6 (local, never pushed) intr
 
 Process failures behind these, recorded so they are not repeated: a failing seed and a failing metric were swapped
 until the tests passed; no test had a matched control; evaluation scored ongoing training on noiseless exact repeats; a
-verifier ran concurrently with the fixer; consistency with V015 was asserted without a run.
+verifier ran concurrently with the fixer; consistency with V015 was asserted without a run. The first fix round
+(2a9672ea4) then repeated one of them: its "chain" score used a harness-supplied hop (11.6).
 
-### 11.2 Defects fixed (2a9672ea4)
+### 11.2 Defects fixed (2a9672ea4, 6241006fc)
 
 - The scaffold grew a body that is not the W1 body: g_h = −1, s6_h = 0 (monostable hidden units) and init_ph = 1.0,
   where w1/gate_w1.py BODY has the bistable sextic hidden unit (g_h = 1, s6_h = 1: quiet, or engaged at |w| = 0.851
   behind a barrier at 0.526) and init_ph = 0.3. It now uses W1_BODY; the suite asserts equality with gate_w1.
 - V1's reward() wrote the triad T unmasked. T maps P pairs to L with no register index, so every cue's write landed in
   one shared channel. This alone caused the seed failures (seed 102 frozen 0.31 → 1.0, cue set 42 0.62 → 1.0) and the
-  "capacity limit" (8 / 12 / 16 cues 1.0 with T off, 20 cues 0.73). The triad is off by default.
+  "capacity limit" (8 / 12 / 16 cues 1.0 with T off, 20 cues 0.73; d230_audit). The triad is off by default.
 - Codes: the W1 Fourier action codes read by MOUTH (global-phase invariant) replace [0..0] / [π..π] read by a
   real-part decode that depended on the clamp's frame.
-- The estimator is normalized by the nudge actually applied; the weaker write after a failed trial is a learning-rate
-  factor (fail_scale).
+- The failure rule is W1's (learners_w1.RewardSegEP.depress): a failed read shrinks the register's output bonds by ρ.
+  The "away" contrast it replaces pushes L toward code + π, which MOUTH reads as the same action (the W1 dev pilot of
+  2026-09-27 saw it reinforce the failed action). The estimator is normalized by the nudge actually applied.
 - A recycled register returns to its birth couplings (it kept the previous tenant's mapping).
 - Routing works under W1 cue noise: prototypes accumulate phases over presentations, matched on the sites both carry.
   With exact-vector prototypes at θ 0.7, two presentations of one cue (overlap ~0.5 under κ 4 with 1/3 masked) would
   have allocated a register for almost every presentation.
 - The supersede loop corrects on the trial's register instead of re-routing; evaluation is frozen (no allocation, no
-  absorption, no writes) and label-free, on its own noise streams.
-- V2: the split keeps every other prototype; only trial outcomes count toward confusion; the label never routes.
+  absorption, no writes) and label-free, on its own noise streams (the physical routers included).
+- V2: the split keeps every other prototype (but a split that needs a seventeenth register recycles the oldest, which
+  is A's; 11.4) and removes the failing presentation from the prototype that absorbed it; only trial outcomes count
+  toward confusion; the label never routes.
 - measure_coherence averaged phasors over time before the magnitude (a synchronized rotating population scored ~0).
 - substrate_bridge.live_run unpacked present()'s three values into two names: the live Lab demo crashed on its first
   episode and never ran. The Lab was not rebuilt from the UX review.
 - continuous_substrate.py is removed: lam was used as a cubic saturation, g and s were ignored, there was no
   inhibition, noise scaled with dt instead of √dt, and a pulse held only the default duration. living_substrate.py
-  runs the organism's own langevin continuously (11.6).
+  runs the organism's own langevin continuously (11.7).
 
 ### 11.3 The routing threshold, calibrated without physics
 
 Under W1 cue noise a presentation matches a one-presentation prototype of its own cue at ≥ 0.503 (1st percentile) and a
 twenty-presentation prototype at ≥ 0.733; a different cue's twenty-presentation prototype at ≤ 0.615 (99th). Replaying
 training streams through the table alone on held-out seeds 201–208: A12 purity 0.997 at θ 0.55 (15.1 registers) and
-0.974 at θ 0.60 (17.9 registers, overflowing 16). θ = 0.55. With 24 cues, FIFO recycling cascades (purity ≤ 0.21 at
-every θ): a full table has no graceful overload.
+0.974 at θ 0.60 (17.9 registers, overflowing 16). θ = 0.55. On the dev seeds training purity is lower, 0.91–0.97 (the
+review's replay reproduces every d230 allocation and recycle count): on seed 103 A12, cue 6 (action 2) joins cue 4's
+register (action 1) for 17 of its 24 presentations. With 24 cues, FIFO recycling cascades (purity ≤ 0.21 at every θ):
+a full table has no graceful overload.
 
-### 11.4 d230: the scaffold re-baselined
+### 11.4 d230: the scaffold re-baselined (b9096cd29)
 
-W1 worlds and cue noise, supervised training (per_cue 24), frozen label-free evaluation (24 presentations per cue),
-seeds 101–104. hard = the excitability quench plus the coupling gate (as committed); soft = the quench alone.
+W1 worlds and cue noise, supervised training (per_cue 24) with the W1 failure rule, frozen label-free evaluation (24
+presentations per cue), seeds 101–104. hard = the excitability quench plus the coupling gate; soft = the quench alone.
 
 | suite (criterion) | hard | soft |
 |---|---|---|
-| memorize A6 (R2: ≥ 0.70, +0.20 over frozen and shuffled) | 4/4: native 0.993–1.000; frozen 0.20–0.29; shuffled 0.14–0.33 | 4/4: native 1.000 |
-| ladder A12 (≥ 0.70) | 4/4: 0.955–0.997 | 4/4: 0.885–0.997 |
-| ladder A24 (reported; 24 cues, 16 registers) | 0.36–0.44 (106–129 recycles) | 0.35–0.40 |
-| retain A6 → B6 (R4) | B 0.986–1.000, A kept 1.000 | B 0.972 / 0.993 / 0.333 / 0.188, A kept 0.95 / 0.98 / 0.60 / 0.55 |
-| revise (R5) | changed cue 0.917–1.000, others unchanged | changed cue 0.542 / 0.958 / 0.000 / 0.375 |
+| memorize A6 (R2: ≥ 0.70, +0.20 over frozen and shuffled) | 4/4: native 0.986–1.000; frozen 0.20–0.29; shuffled 0.19–0.26 | 4/4: native 0.833 / 0.993 / 0.833 / 0.979 |
+| ladder A12 (≥ 0.70) | 4/4: 0.948–0.997 | 4/4: 0.774–0.924 |
+| ladder A24 (reported; 24 cues, 16 registers) | 0.32–0.36 (106–129 recycles) | 0.29–0.31 |
+| retain A6 → B6 (R4: B ≥ 0.70 and +0.20 over B before; A keeps ≥ 80 %) | B 0.97–1.00 (from 0.19–0.38); A kept 0.80 / 0.91 / 1.00 / 1.00 | B 0.49 / 0.83 / 0.49 / 0.60; A kept 0.80 / 0.81 / 1.00 / 1.00 |
+| revise (R5) | changed cue 0.917–1.000; others' mean change ≤ 0.004 | changed cue 0.958 / 0.792 / 0.292 / 0.875 |
 | retain + revise pass | 4/4 | 1/4 |
-| chain R6 (≥ 0.70, +0.20 over A′-only and B′-only) | 4/4: 0.979–1.000 vs ≤ 0.48 | 4/4: 0.812–1.000 vs ≤ 0.47 |
-| similar, ρ 0.8 (reported) | A kept 0.27 / 0.09 / 0.21 / −0.12; worst A drop 1.0 | A kept 0.22 / 0.15 / 0.10 / −0.12 |
-| similar, V2 (reported) | 9–14 splits, 16–24 registers; A kept 0.12 / −0.30 / 0.11 / 0.28 | |
+| chain, R6 as the Gate scores it (one settle; ≥ 0.50, +0.15 over A′-only, B′-only) | 0/4: 0.26 / 0.35 / 0.31 / 0.16 | 0/4: 0.25 / 0.30 / 0.32 / 0.23 |
+| chain with the harness-supplied hop (reported) | 0.82 / 0.96 / 1.00 / 0.79 vs A′-only ≤ 0.48, B′-only ≤ 0.38 | 0.79 / 0.83 / 0.81 / 0.57 |
+| similar, ρ 0.8 (reported): A kept, S after S | −0.01 / −0.33 / −0.20 / −0.31; S 0.97–1.00 | −0.13 / −0.34 / −0.32 / −0.33; S 0.90–0.99 |
+| similar, V2 (reported) | 8–12 splits; 3 / 1 / 4 / 0 recycles; A kept 0.01 / −0.10 / 0.09 / −0.14 | |
 
-- Given supervision and the coupling gate, one register per cue with masked EP writes memorizes, retains, revises and
-  chains on all four seeds under W1 cue noise.
-- The excitability quench alone does not isolate once registers hold learned keys: B fails to form and revision fails
-  on 3/4 seeds. Unmeasured explanation to test: a quenched register with strong learned P couplings is still driven
-  (w ≈ C[r,P] w_P / 10.2) and still drives L through its learned C[L,r], so every trained register leaks into every read.
+- Given supervision, one register per cue with masked EP writes memorizes and, with the coupling gate, retains and
+  revises on all four seeds under W1 cue noise. With the coupling gate those R4/R5 passes are close to construction:
+  other registers are disconnected during every settle, so what moves A is only the routing table (A kept 0.80 and 0.91
+  on seeds 101 and 102 are B presentations joining A's registers, 11.3).
+- With the excitability quench alone, B stays below 0.70 on 3/4 seeds (0.49–0.60), and on one of them revision fails
+  as well (0.29). Unmeasured
+  explanation to test: a quenched register with strong learned P couplings is still driven (w ≈ C[r,P] w_P / 10.2) and
+  still drives L through its learned C[L,r], so every trained register leaks into every read.
+- The scaffold has no internal chaining. From one settle, x's register outputs o(x), which MOUTH reads at chance; R6
+  fails 0/4. Chaining exists only when the harness copies L onto P and routes again.
 - Capacity is the register count, with no graceful overload.
 - Similar cues overwrite: an S presentation matches its A twin's prototype (overlap 0.8 → match ~0.69 > θ), joins that
-  register and the supervised writes replace A's answer. V2's reward-driven splits come after the damage.
+  register, and the supervised writes replace A's answer (A falls below its untrained level). V2 does not prevent it:
+  on seed 104 (no recycling) A kept −0.14; on the other seeds V2's own allocations also recycle A's registers.
 
 ### 11.5 Where the scaffold sits relative to the canon
 
 - Routing. The W1 learner (w1/learners_w1.RewardSegEP, from v05 SegregatedEP) already routes by resonance: the winner
-  is the module with the largest hidden amplitude after a free settle under inhibition, with a vigilance test and a
-  quench search. The minimal scaffold replaced that with a Python prototype table: simpler, but a step away from "the
-  physics does the learning".
+  is the module with the largest hidden amplitude after a free settle under inhibition, with CRM running-mean keys, a
+  vigilance test and a quench search. The minimal scaffold replaced that with a Python prototype table: simpler, but a
+  step away from "the physics does the learning".
 - Feedback. Supervised: the correct code is the target after every failure. W1 is a bandit; with 4 actions a failure
   does not reveal the answer. d230 is not comparable with the V015 W1 numbers.
-- Isolation. The coupling gate has no physical analogue; the excitability quench does, and it is not enough (11.4).
+- Isolation. The coupling gate has no physical analogue; the excitability quench does, and in settle-and-read it is
+  not enough (11.4).
 - The "~200 lines vs ~10,000" comparison of 154ea4e05 is withdrawn: the scaffold got its size from the routing table,
-  full supervision and the coupling gate, and it was never run on the W1 suites.
+  full supervision and the coupling gate, and it had not been run on W1 worlds.
+
+### 11.6 The independent review (2026-10-20) and what it changed
+
+A fresh agent reviewed 2a9672ea4 and 0c7f81905 adversarially (read-only; its scripts are in d230_review/). It found no
+wrong d230 number, and these errors, all corrected in 6241006fc and this revision:
+- "chain R6" scored a harness-supplied hop, not the Gate's single settle (the same fault 11.1 narrows in 80e3dbf50).
+- V2's mechanism was misdescribed: its own splits overflow 16 registers and FIFO recycling resets A's registers.
+- Provenance: the d230 and d231 results came from working-tree versions of the suite and probe, not the committed ones.
+  Everything is re-run from b9096cd29 and every result file records its commit.
+- The probe's d231b reading did not apply its own p_reset condition, and the hidden readout used the sensory mean field
+  as its phase reference, so re-drawing P also scrambled the reference. The verdict now applies the condition, on H
+  read with its own reference (H_own).
+- depress() was the canon-rejected "away" contrast; replaced by the W1 rule (11.2), which changed the d230 numbers
+  (11.4 is the re-run).
+- A vigilant resonance variant, written but not yet run, was not the W1 vigilance search (no CRM key formation, forced
+  writes after max resets, evaluation on the training noise stream). Withdrawn.
+- Smaller items: R4 lacked B's margin; the controls were analogues of the W1 roles, not the roles; hard-gate R4/R5
+  pass largely by construction; dev-seed routing purity (11.3); --quick did not reach the workers.
+
+### 11.7 The living substrate (living_substrate.py)
+
+The W1 organism run continuously, never reset: LivingSubstrate.run advances w1.organism_w1.langevin from the carried
+state; an input is the organism's clamp drive on P held for a set number of steps; releasing it leaves the sensory units
+free. test_living_substrate.py checks, bit for bit, that a chunked continuous run equals one uninterrupted langevin run,
+that a clamp acts for exactly its steps (P within 0.10 rad of the cue after 80 steps), and that the optional detuning
+integrator at omega = 0 equals langevin. The one optional departure is a detuning omega, which makes the dynamics
+non-gradient (no Gibbs law, so EP's justification does not carry over); off unless set.
+
+### 11.8 d231: overtones in the untrained organism (declared before the run)
+
+Does the organism, run continuously with its couplings as grown, keep decodable information about past inputs? Inputs
+are W1 presentations clamped 200 steps (the organism's clamp 6.0), 100 free steps apart; a later shared input Y is
+clamped on all 16 sites. Reads at 0, 100, 300, 1000, 3000 steps after the last input (T1: after a 100-step gap), by
+ridge classifiers on global-phase-invariant features (5-fold CV, ridge strength by inner CV, the same folds for every
+feature set and control). Tasks: T1 the last input; T2 an earlier input X under the shared Y; T3 the order of two
+inputs under Y. Controls: reset (state re-drawn before Y, or before the free run), shuffled labels, and p_reset (only
+the sensory units re-drawn after the last input; H then read with its own phase reference, H_own). Declared reading: an
+overtone is H-only decoding of X in T2 at a delay >= 300 that beats chance and the reset control by >= 0.10 on >= 6 of 8
+organisms; d231b adds that it must survive p_reset.
+
+W1 body, mean over 8 organisms (seeds 101-108), delays 0 / 100 / 300 / 1000 / 3000 (b9096cd29):
+
+| readout | accuracy (chance 0.25; T3 0.50) |
+|---|---|
+| T1 last input, H | 0.684 0.637 0.537 0.347 0.274 |
+| T1 last input, P | 0.676 0.629 0.531 0.352 0.253 |
+| T1, P re-drawn after the input, H_own | 0.682 0.241 0.254 0.232 0.251 |
+| T1 reset / shuffled | 0.23-0.27 throughout |
+| T2 earlier input under Y, H (reset) | 0.233 0.248 0.243 0.251 0.241 (0.229-0.251) |
+| T3 order, H | 0.499 0.500 0.496 0.488 0.487 |
+
+- No overtone in any body (W1; mono, the old scaffold body; osc, supercritical hidden; W1 + omega): 0/8 under both
+  readings. The declared run before the review gave the same numbers within cross-validation noise (W1 T1 H 0.690 0.632
+  0.528 0.335 0.260; d231_overtones_pre6241006).
+- The last input rings for about 5 time units, in the sensory units: with P re-drawn, H loses the input within 100
+  steps (0.682 -> 0.241). The hidden units have no memory of their own beyond ~1 time unit; they follow P.
+- mono keeps a faint trace of X past Y (T2 H 0.302 at delay 0 vs reset 0.230), gone by 1000 steps and by 100 steps
+  under p_reset. With lam 1.0 the osc body's hidden amplitudes are held near W1's by inhibition, so osc vs W1 does not
+  isolate the hidden units' own dynamics.
+
+### 11.9 d231b: gentler inputs (declared after d231)
+
+The same protocol and reading with weaker or briefer inputs (W1 body; osc and W1 + omega alike), delays 0 / 300 / 3000:
+
+| input regime | T1 H | T2 H | T2 reset H | T2 p_reset H_own | overtone (d231b) |
+|---|---|---|---|---|---|
+| clamp 0.5, 200 steps | 0.247 0.259 0.252 | 0.262 0.246 0.250 | 0.240 0.235 0.245 | 0.260 0.241 0.247 | 0/8 |
+| clamp 2.0, 200 steps | 0.565 0.403 0.250 | 0.417 0.339 0.242 | 0.242 0.251 0.237 | 0.412 0.236 0.247 | 0/8 |
+| clamp 6.0, 20 steps | 0.287 0.250 0.251 | 0.400 0.287 0.249 | 0.258 0.253 0.241 | 0.312 0.243 0.236 | 0/8 |
+
+- A gentler later input leaves the earlier one decodable (clamp 2.0: 0.42 -> 0.34 at 300 steps) because it does not
+  overwrite the sensory units; re-drawing P erases it within 100 steps (0.412 -> 0.241), so it is sensory residue. The
+  d231 reading, which lacks p_reset, counts 1-2 of 8 organisms at clamp 2.0 for exactly this reason.
+- Too gentle (0.5) and an input never registers; a brief strong strike (20 steps) registers weakly.
+
+### 11.10 d234: overtones in a trained organism, against inhibition (prediction declared before the run)
+
+d231 found the untrained organism input-slaved. Prediction: a W1 hidden unit is bistable only while mu_eff >=
+-g^2/(4s) = -0.25; an engaged two-unit module carries A = 2 x 0.724 = 1.45 and inhibits every other module by 2 lam A,
+so the register of an earlier input can stay latched through a later input's engagement only if lam < 0.017; expect
+the overtone at lam 0.01 and 0, not at 1.0 or 0.03. Protocol: the d230 scaffold (coupling gate) trains A6 per organism
+(keys become cue-specific; on all 8 organisms the four X cues and Y have distinct registers); the trained couplings
+then run continuously with every register excitable and no learning. T2: X (one of 4 trained cues), then Y (a fifth
+trained cue, full clamp); H read as in d231; latch = the fraction of trials whose register has mean |w| > 0.526.
+
+| lam | T2 H, delays 0 / 300 / 1000 / 3000 | reset | p_reset H_own | X latched | Y latched | overtone |
+|---|---|---|---|---|---|---|
+| 1.0 | 0.325 0.327 0.290 0.276 | 0.24-0.26 | 0.324 0.265 0.273 0.254 | 0.20-0.29 | 0.65 -> 0.41 | 0/8 |
+| 0.03 | 0.370 0.316 0.283 0.241 | 0.23-0.25 | 0.366 0.297 0.282 0.259 | 0.99 | 1.00 | 0/8 |
+| 0.01 | 0.418 0.324 0.277 0.264 | 0.24-0.25 | 0.402 0.315 0.275 0.261 | 1.00 | 1.00 | 1/8 |
+| 0.0 | 0.425 0.331 0.290 0.265 | 0.24-0.25 | 0.407 0.328 0.281 0.269 | 1.00 | 1.00 | 2/8 |
+
+- The sharp prediction fails both ways. At lam 1.0 X's register stays engaged after Y in 20-29% of trials, because Y's
+  own register engages in only 41-65% of them (partial engagement, which the two-full-module estimate ignores). At lam
+  <= 0.03 every register latches, X's and Y's alike: nothing is selective.
+- Training creates a trace the untrained organism lacks. At 300 steps after Y, X decodes above the reset control on
+  8/8 organisms at lam 1.0 and 0 and on 7/8 at 0.03 and 0.01 (per organism -0.01 to +0.19; the untrained T2 was
+  0.243; the per-organism standard error is ~0.02), and with lam 0 part of it survives re-drawing P
+  (0.28-0.38 per organism, mean 0.328): the hidden units hold some of it, in the relative phases of latched registers
+  since every amplitude is engaged. It is small: the declared reading is met on 0-2 of 8 organisms.
+- Reading: learning makes an earlier input persist a little. The mechanism the "overtones" picture needs, selective
+  latching that lets several inputs ring at once, is not in this body: global inhibition is either strong enough to
+  silence earlier registers or too weak to keep untrained registers quiet.
+
+### 11.11 d232: the mechanisms on the living substrate
+
+The d230 suites with one continuous trajectory per organism, never reset: a presentation is a 100-step free gap then
+an 800-step clamp window from wherever the substrate is; the EP write is two further windows of the same trajectory
+with the L nudge +nu then -nu (sequential centered EP); engagement is the excitability quench alone. living keeps the
+prototype table; resonance replaces it with the W1 winner rule (the most strongly driven register after a free window
+under inhibition), without the vigilance search and CRM keys. Seeds 101-104, b9096cd29.
+
+| suite (criterion as 11.4) | living | resonance |
+|---|---|---|
+| memorize A6 | 2/4: native 0.757 / 0.674 / 0.667 / 0.868 (frozen <= 0.31, shuffled <= 0.30) | 0/4: 0.35 / 0.34 / 0.58 / 0.45 |
+| ladder A12 | 2/4: 0.701 / 0.688 / 0.653 / 0.771 | 0/4: 0.27-0.38 |
+| retain + revise | 1/4: B 0.52 / 0.81 / 0.47 / 0.52; revise 0.83 / 1.00 / 0.21 / 1.00 | 0/4 |
+| chain, R6 one settle | 0/4: 0.27-0.38; harness hop 0.46-0.64 | 0/4 |
+| similar (reported): A kept | -0.41 / -0.64 / -0.53 / -0.21 | 0.26 / -0.75 / -0.36 / -0.08 |
+
+- Before the review's corrections (with the 'away' contrast; d232_living_scaffold_pre6241006) living passed memorize,
+  ladder and retain + revise 4/4. With the W1 failure rule it falls to 2/4, 2/4, 1/4, while the same rule costs
+  settle-and-read much less (soft memorize 0.83-0.99). Untested explanation: sequential windows in one trajectory give a
+  weaker, noisier contrast than antithetic settles from a shared state, so the output bonds a failed read halves are
+  rebuilt too slowly. Cheap to test: antithetic vs sequential, more recorded samples, rho.
+- resonance engages 14-16 of 16 registers: at birth a cue's winner is not stable (the review: one cue's winner spreads
+  over 4-6 registers in 8 presentations), so no cue keeps a register and nothing is learned. The W1 learner has the
+  missing pieces (CRM key formation, the vigilance search).
+
+### 11.12 Where this leaves the living mind
+
+- The living substrate, the organism's own physics run continuously, is in place and exact (11.7).
+- The physics stores an association when the scaffold says where and when: one register per cue, gated, supervised
+  (11.4). It does not yet decide where (routing by resonance alone fails, 11.11), keep stores apart by itself
+  (quench-only isolation is weak, weaker in continuous operation), carry the past (untrained: every trace is sensory,
+  about 5 time units, erased by a full-strength input; trained: a small, consistent trace, partly hidden, 11.8-11.10),
+  or chain (R6 from one settle 0/4 everywhere).
+- Next, proposed:
+  1. Port the canonical W1 learner (learners_w1.RewardSegEP: resonance winner, CRM keys, vigilance search, bandit reward
+     gating a symmetric contrast, multiplicative depression, commitment) to the living substrate, and run gate_w1's own
+     suites beside the settle-and-read original on the same seeds. That is the test of "our mechanisms on the living
+     substrate".
+  2. Test the continuous-EP explanation of 11.11 (antithetic vs sequential windows, record length, rho).
+  3. Overtones: selective latching needs input-specific drive with quiet untrained registers (smaller init_ph, or keys
+     formed only by learning) and inhibition that is local rather than global, so a few registers can ring at once.

@@ -1,0 +1,39 @@
+{
+ "A_pre": 0.2986111111111111,
+ "train_success_A": 0.6805555555555556,
+ "A_after_A": 0.951388888888889,
+ "train_success_B": 0.5416666666666666,
+ "B_after_B": 0.9513888888888888,
+ "A_after_B": 0.923611111111111,
+ "A_kept": 0.9574468085106381,
+ "retain_pass": true,
+ "revision": {
+  "cue": 2,
+  "new_action": 0,
+  "train_success_curve": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "changed_new_rule": 0.9583333333333334,
+  "others_mean_abs_change": 0.015151515151515168,
+  "worst_drop": 0.04166666666666663
+ },
+ "revise_pass": true,
+ "routing": {
+  "allocated": 14,
+  "recycled": 0,
+  "prototypes": 14,
+  "splits": 0,
+  "engaged_registers": 14
+ },
+ "pass": true,
+ "seconds": 63.6
+}

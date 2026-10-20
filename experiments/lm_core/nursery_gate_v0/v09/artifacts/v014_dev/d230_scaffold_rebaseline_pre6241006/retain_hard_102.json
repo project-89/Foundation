@@ -1,0 +1,38 @@
+{
+ "A_pre": 0.24999999999999997,
+ "train_success_A": 0.8680555555555556,
+ "A_after_A": 1.0,
+ "train_success_B": 0.9166666666666666,
+ "B_after_B": 1.0,
+ "A_after_B": 1.0,
+ "A_kept": 1.0,
+ "retain_pass": true,
+ "revision": {
+  "cue": 1,
+  "new_action": 3,
+  "train_success_curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "changed_new_rule": 1.0,
+  "others_mean_abs_change": 0.0,
+  "worst_drop": 0.0
+ },
+ "revise_pass": true,
+ "routing": {
+  "allocated": 12,
+  "recycled": 0,
+  "prototypes": 12,
+  "splits": 0
+ },
+ "pass": true,
+ "seconds": 48.0
+}

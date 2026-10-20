@@ -1,0 +1,73 @@
+{
+ "chain": 0.375,
+ "chain_hop": 0.4583333333333333,
+ "chain_per_cue": {
+  "0": 0.7083333333333334,
+  "1": 0.2916666666666667,
+  "2": 0.2916666666666667,
+  "3": 0.20833333333333334
+ },
+ "chain_hop_per_cue": {
+  "0": 0.875,
+  "1": 0.25,
+  "2": 0.20833333333333334,
+  "3": 0.5
+ },
+ "routing_chain": {
+  "allocated": 11,
+  "recycled": 0,
+  "prototypes": 11,
+  "splits": 0,
+  "engaged_registers": 11
+ },
+ "a_only": 0.19791666666666666,
+ "a_only_hop": 0.34375,
+ "a_only_per_cue": {
+  "0": 0.125,
+  "1": 0.041666666666666664,
+  "2": 0.25,
+  "3": 0.375
+ },
+ "a_only_hop_per_cue": {
+  "0": 0.16666666666666666,
+  "1": 0.2916666666666667,
+  "2": 0.5416666666666666,
+  "3": 0.375
+ },
+ "routing_a_only": {
+  "allocated": 6,
+  "recycled": 0,
+  "prototypes": 6,
+  "splits": 0,
+  "engaged_registers": 6
+ },
+ "b_only": 0.30208333333333337,
+ "b_only_hop": 0.23958333333333331,
+ "b_only_per_cue": {
+  "0": 0.4166666666666667,
+  "1": 0.4166666666666667,
+  "2": 0.25,
+  "3": 0.125
+ },
+ "b_only_hop_per_cue": {
+  "0": 0.5416666666666666,
+  "1": 0.16666666666666666,
+  "2": 0.125,
+  "3": 0.125
+ },
+ "routing_b_only": {
+  "allocated": 5,
+  "recycled": 0,
+  "prototypes": 5,
+  "splits": 0,
+  "engaged_registers": 5
+ },
+ "pass": false,
+ "seconds": 62.2,
+ "code": {
+  "commit": "b9096cd29cdc7449a276a10bb146e93534d70c53",
+  "v15_modified": [
+   "experiments/lm_core/nursery_gate_v0/v15/trace_arms.py"
+  ]
+ }
+}
