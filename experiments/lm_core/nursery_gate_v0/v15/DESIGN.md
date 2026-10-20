@@ -3025,3 +3025,108 @@ The d219/d221/d223/d224/d226/d229 exploration showed that no merge strategy can 
 Since the routing is fundamental to the addressing model, and the correlation structure is a property of the input, the only robust solution is to avoid merging altogether.
 
 **Action:** Use d216 (CoTenantPurityU3) as the base for identity-by-coherence. Population merge is dropped from the candidate.
+
+## 11. The minimal scaffold, audited; the living substrate (2026-10-20)
+
+Michael (2026-10-20): "Yes commit And we should have a full review pass of all the work. We want to make sure all our
+results can be trusted." After an external review (Astra) and a re-audit: "ok lets fix things. And then correct our
+commit record. And then properly start testing tge overtone ideam and we make sure all our mechanisms actually hold up
+on the living substrate. That is still the core mental model is our living mind, a living intelligent oscillatory
+substrate where the physics does the learning."
+
+### 11.1 What the four commits of 2026-10-20 claimed, and what stands
+
+Commits 154ea4e05, de5602a7f, 80e3dbf50 and e5699eac6 (local, never pushed) introduced a "minimal scaffold"
+(minimal_scaffold.py), a V2 with action-aware routing (minimal_scaffold_v2.py), a toy suite (test_minimal_scaffold.py,
+"7/7 pass") and a continuous substrate (continuous_substrate.py, "4/4 pass"). Their messages overclaim.
+
+| Claim (commit) | Verdict | Evidence (re-audit; frozen label-free evaluation; dev seeds) |
+|---|---|---|
+| the EP contrast (M+ − M−)/2ν is correct (154ea4e05) | stands | as learner_v015; checked against finite differences (Astra). The settle yields 50 samples, not the 64 requested |
+| multi-cue 98–100 % (154ea4e05, de5602a7f) | narrowed | one seed. Frozen exact-cue accuracy by seed 1.0 / 0.81 / 0.31 / 1.0 / 0.88 with the triad on, 1.0 on every seed with it off (11.2) |
+| "capacity limit at 8–12 cues" (154ea4e05) | retracted | the triad (11.2); the suite could not fail (an int returned as the pass flag) and exited 0 regardless |
+| "nudge differentiation now works" (de5602a7f) | retracted | the fix renormalized the estimator by the smaller nudge, so the failed-trial write was not weaker |
+| chaining, test 6 (de5602a7f) | retracted as chaining | three independent associations; the cue seed was changed from 42 (chance) to 1 to pass |
+| similar cues solved by V2 (80e3dbf50) | narrowed | exact noiseless repeats separated by a Python nearest-prototype table whose second entry the label created; force_new_register deleted the rival cue's prototype; "ρ = 0.8" was code overlap 0.93 |
+| sequence A→B→C, "proves discrete chaining works" (80e3dbf50) | narrowed | a register can write an arbitrary 16-phase pattern on L (0.985 up to global phase, one seed); every hop was routed by the table; the assertion checked neither the second hop nor the chained action |
+| continuous impulse response (e5699eac6) | retracted | C[L,:] = 0 at birth, so L never sees an input: pulsed and unpulsed twins have identical L (difference exactly 0) and the same score (0.441) |
+| continuous accumulated context, "the overtones effect" (e5699eac6) | retracted | the amplitude correlation is higher with inputs off (0.997 vs 0.988) and 0.89 between unrelated organisms |
+| continuous learning (e5699eac6) | narrowed | target-specific on 16/16 seeds, but input-independent, decays to chance in ~20 time units (the collective phase frame drifts), and not EP |
+| "λ > 0 gives self-sustaining oscillation"; "orthogonal codes" (e5699eac6, 154ea4e05) | retracted | μ is the Hopf parameter and Body.lam is inhibition between modules; codes 0 and π are global rotations of one pattern |
+| "the review's bug 5 was a false positive" (said in session) | retracted | the a·π codes were wrong for n_actions > 2 (fixed in de5602a7f); the verifier ran concurrently with the fixer |
+
+Process failures behind these, recorded so they are not repeated: a failing seed and a failing metric were swapped
+until the tests passed; no test had a matched control; evaluation scored ongoing training on noiseless exact repeats; a
+verifier ran concurrently with the fixer; consistency with V015 was asserted without a run.
+
+### 11.2 Defects fixed (2a9672ea4)
+
+- The scaffold grew a body that is not the W1 body: g_h = −1, s6_h = 0 (monostable hidden units) and init_ph = 1.0,
+  where w1/gate_w1.py BODY has the bistable sextic hidden unit (g_h = 1, s6_h = 1: quiet, or engaged at |w| = 0.851
+  behind a barrier at 0.526) and init_ph = 0.3. It now uses W1_BODY; the suite asserts equality with gate_w1.
+- V1's reward() wrote the triad T unmasked. T maps P pairs to L with no register index, so every cue's write landed in
+  one shared channel. This alone caused the seed failures (seed 102 frozen 0.31 → 1.0, cue set 42 0.62 → 1.0) and the
+  "capacity limit" (8 / 12 / 16 cues 1.0 with T off, 20 cues 0.73). The triad is off by default.
+- Codes: the W1 Fourier action codes read by MOUTH (global-phase invariant) replace [0..0] / [π..π] read by a
+  real-part decode that depended on the clamp's frame.
+- The estimator is normalized by the nudge actually applied; the weaker write after a failed trial is a learning-rate
+  factor (fail_scale).
+- A recycled register returns to its birth couplings (it kept the previous tenant's mapping).
+- Routing works under W1 cue noise: prototypes accumulate phases over presentations, matched on the sites both carry.
+  With exact-vector prototypes at θ 0.7, two presentations of one cue (overlap ~0.5 under κ 4 with 1/3 masked) would
+  have allocated a register for almost every presentation.
+- The supersede loop corrects on the trial's register instead of re-routing; evaluation is frozen (no allocation, no
+  absorption, no writes) and label-free, on its own noise streams.
+- V2: the split keeps every other prototype; only trial outcomes count toward confusion; the label never routes.
+- measure_coherence averaged phasors over time before the magnitude (a synchronized rotating population scored ~0).
+- substrate_bridge.live_run unpacked present()'s three values into two names: the live Lab demo crashed on its first
+  episode and never ran. The Lab was not rebuilt from the UX review.
+- continuous_substrate.py is removed: lam was used as a cubic saturation, g and s were ignored, there was no
+  inhibition, noise scaled with dt instead of √dt, and a pulse held only the default duration. living_substrate.py
+  runs the organism's own langevin continuously (11.6).
+
+### 11.3 The routing threshold, calibrated without physics
+
+Under W1 cue noise a presentation matches a one-presentation prototype of its own cue at ≥ 0.503 (1st percentile) and a
+twenty-presentation prototype at ≥ 0.733; a different cue's twenty-presentation prototype at ≤ 0.615 (99th). Replaying
+training streams through the table alone on held-out seeds 201–208: A12 purity 0.997 at θ 0.55 (15.1 registers) and
+0.974 at θ 0.60 (17.9 registers, overflowing 16). θ = 0.55. With 24 cues, FIFO recycling cascades (purity ≤ 0.21 at
+every θ): a full table has no graceful overload.
+
+### 11.4 d230: the scaffold re-baselined
+
+W1 worlds and cue noise, supervised training (per_cue 24), frozen label-free evaluation (24 presentations per cue),
+seeds 101–104. hard = the excitability quench plus the coupling gate (as committed); soft = the quench alone.
+
+| suite (criterion) | hard | soft |
+|---|---|---|
+| memorize A6 (R2: ≥ 0.70, +0.20 over frozen and shuffled) | 4/4: native 0.993–1.000; frozen 0.20–0.29; shuffled 0.14–0.33 | 4/4: native 1.000 |
+| ladder A12 (≥ 0.70) | 4/4: 0.955–0.997 | 4/4: 0.885–0.997 |
+| ladder A24 (reported; 24 cues, 16 registers) | 0.36–0.44 (106–129 recycles) | 0.35–0.40 |
+| retain A6 → B6 (R4) | B 0.986–1.000, A kept 1.000 | B 0.972 / 0.993 / 0.333 / 0.188, A kept 0.95 / 0.98 / 0.60 / 0.55 |
+| revise (R5) | changed cue 0.917–1.000, others unchanged | changed cue 0.542 / 0.958 / 0.000 / 0.375 |
+| retain + revise pass | 4/4 | 1/4 |
+| chain R6 (≥ 0.70, +0.20 over A′-only and B′-only) | 4/4: 0.979–1.000 vs ≤ 0.48 | 4/4: 0.812–1.000 vs ≤ 0.47 |
+| similar, ρ 0.8 (reported) | A kept 0.27 / 0.09 / 0.21 / −0.12; worst A drop 1.0 | A kept 0.22 / 0.15 / 0.10 / −0.12 |
+| similar, V2 (reported) | 9–14 splits, 16–24 registers; A kept 0.12 / −0.30 / 0.11 / 0.28 | |
+
+- Given supervision and the coupling gate, one register per cue with masked EP writes memorizes, retains, revises and
+  chains on all four seeds under W1 cue noise.
+- The excitability quench alone does not isolate once registers hold learned keys: B fails to form and revision fails
+  on 3/4 seeds. Unmeasured explanation to test: a quenched register with strong learned P couplings is still driven
+  (w ≈ C[r,P] w_P / 10.2) and still drives L through its learned C[L,r], so every trained register leaks into every read.
+- Capacity is the register count, with no graceful overload.
+- Similar cues overwrite: an S presentation matches its A twin's prototype (overlap 0.8 → match ~0.69 > θ), joins that
+  register and the supervised writes replace A's answer. V2's reward-driven splits come after the damage.
+
+### 11.5 Where the scaffold sits relative to the canon
+
+- Routing. The W1 learner (w1/learners_w1.RewardSegEP, from v05 SegregatedEP) already routes by resonance: the winner
+  is the module with the largest hidden amplitude after a free settle under inhibition, with a vigilance test and a
+  quench search. The minimal scaffold replaced that with a Python prototype table: simpler, but a step away from "the
+  physics does the learning".
+- Feedback. Supervised: the correct code is the target after every failure. W1 is a bandit; with 4 actions a failure
+  does not reveal the answer. d230 is not comparable with the V015 W1 numbers.
+- Isolation. The coupling gate has no physical analogue; the excitability quench does, and it is not enough (11.4).
+- The "~200 lines vs ~10,000" comparison of 154ea4e05 is withdrawn: the scaffold got its size from the routing table,
+  full supervision and the coupling gate, and it was never run on the W1 suites.
