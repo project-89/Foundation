@@ -409,7 +409,7 @@ def live_run(scaffold, bridge: SubstrateBridge, cues: list, masks: list, reward_
         cue, mask = cues[idx], masks[idx]
 
         # Present and get action
-        w_final, action = scaffold.present(cue, mask)
+        w_final, action, _ = scaffold.present(cue, mask)
         reward, target = reward_fn(idx, action)
 
         # Update bridge and push to Lab

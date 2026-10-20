@@ -31,7 +31,7 @@ def main():
 
     # Build minimal scaffold organism
     print("Building substrate...")
-    scaffold = build(structure_seed=42, rng_seed=0, n_actions=2, modules=16, triad=True)
+    scaffold = build(structure_seed=101, rng_seed=101, n_actions=2)
     bridge = SubstrateBridge(scaffold.organism)
 
     # Start server (auto-connects Lab when opened)

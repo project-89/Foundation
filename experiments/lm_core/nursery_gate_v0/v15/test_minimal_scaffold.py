@@ -1,500 +1,358 @@
 #!/usr/bin/env python3
-"""Test suite for minimal scaffold: does the physics alone learn?
+"""Minimal-scaffold suites (d230) on W1 worlds with the nursery's cue noise (von Mises kappa 4, 1/3 of sites masked),
+frozen label-free evaluation (no plasticity, no routing change, its own noise streams), the W1 control roles, and dev
+seeds. Exit status 1 if any declared criterion fails on any seed of any variant run.
 
-Tests:
-1. Single cue - basic learning
-2. Multi-cue - distinct components for different cues
-3. Capacity - how many cues before breakdown
-4. Revision - relearn after rule change
-5. Similar cues - separation at ρ=0.8 (uses V2 action-aware routing)
-6. Chaining - associative chains A→B, B→C
-7. Sequence learning - train A→B→C chain with explicit targets
+Training is SUPERVISED (every write nudges toward the correct action's code). W1 is a bandit (4 actions, reward only),
+so these suites test the mechanism, not the W1 Gate. Chance = 0.25.
 
-Each test reports what the PHYSICS learned, not what scaffold decided.
+Suites (W1 Gate thresholds where one exists):
+  memorize  A6. native >= 0.70 and >= +0.20 over 'frozen' (no training) and 'shuffled' (a random target each episode) (R2)
+  ladder    A12 >= 0.70 (12 cues, 16 registers). A24 reported (more cues than registers)
+  retain    A6 then B6. B >= 0.70 and A keeps >= 80% of its gain                                                     (R4)
+  revise    then one A cue's action changes (the W1 draw); that cue alone for 10 episodes. Changed cue >= 0.70 on the
+            new rule; unchanged cues' mean |change| < 0.10 and every drop < 0.25                                     (R5)
+  chain     R6 (make_chain_world): A' x -> o revealed on L; B' o as a cue -> its action. Test: x, then the L output fed
+            back as a cue (the hop), scored on a(o(x)): >= 0.70 and >= +0.20 over the A'-only and B'-only organisms
+  similar   suites_v013's near-copy world (S_i = A_i perturbed to code overlap rho = 0.8, different answer):
+            A kept, worst A-cue drop, S after S. Reported, no criterion
+Variants: hard (V1 as committed: excitability quench + coupling gate), soft (quench only), v2 (V2, coupling gate).
+usage: test_minimal_scaffold.py [--seeds 101,102,103,104] [--suites ...] [--variants hard,soft] [--per-cue 24]
+                                [--workers 8] [--out DIR] [--quick]
 """
 
-import numpy as np
-import sys, os
-import time
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from minimal_scaffold import MinimalScaffold, build, episode
-from minimal_scaffold_v2 import MinimalScaffoldV2, build_v2, episode_v2
-from substrate_bridge import SubstrateBridge
-
-
-def generate_cues(n_cues: int, dim: int = 16, seed: int = 0, correlation: float = 0.0) -> list:
-    """Generate cues, optionally with inter-cue correlation."""
-    rng = np.random.default_rng(seed)
-
-    if correlation == 0.0:
-        # Independent random cues
-        return [rng.uniform(0, 2*np.pi, dim) for _ in range(n_cues)]
-    else:
-        # Correlated cues (for similar-cue test)
-        base = rng.uniform(0, 2*np.pi, dim)
-        cues = [base]
-        for _ in range(n_cues - 1):
-            noise = rng.uniform(-np.pi, np.pi, dim) * (1 - correlation)
-            cues.append((base + noise) % (2 * np.pi))
-        return cues
-
-
-def test_single_cue(verbose=True):
-    """Test 1: Can the physics learn a single cue→action mapping?"""
-    if verbose:
-        print("\n" + "="*60)
-        print("TEST 1: Single Cue Learning")
-        print("="*60)
-
-    scaffold = build(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
-    bridge = SubstrateBridge(scaffold.organism)
-
-    # Single cue, correct action = 0
-    cue = np.random.default_rng(1).uniform(0, 2*np.pi, 16)
-    mask = np.ones(16, dtype=bool)
-
-    def reward_fn(action):
-        target = scaffold.codes[0]
-        return (1.0 if action == 0 else 0.0, target)
-
-    # Train
-    results = []
-    for ep in range(50):
-        action, reward, report = episode(scaffold, cue, mask, reward_fn)
-        results.append(reward)
-        bridge.update_episode(scaffold.organism.rest(1, scaffold.organism.rng), action, reward, 0)
-
-    # Evaluate last 10
-    accuracy = sum(results[-10:]) / 10
-    passed = accuracy >= 0.9
-
-    if verbose:
-        print(f"Final accuracy: {accuracy:.0%}")
-        print(f"Bonds grown: {bridge.extract_state().total_bonds:.1f}")
-        print(f"RESULT: {'PASS' if passed else 'FAIL'}")
-
-    return passed, accuracy
-
-
-def test_multi_cue(n_cues=4, verbose=True):
-    """Test 2: Can the physics form distinct components for different cues?"""
-    if verbose:
-        print("\n" + "="*60)
-        print(f"TEST 2: Multi-Cue Learning ({n_cues} cues)")
-        print("="*60)
-
-    scaffold = build(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
-    bridge = SubstrateBridge(scaffold.organism)
-
-    # Generate cues with alternating correct actions
-    cues = generate_cues(n_cues, seed=1)
-    masks = [np.ones(16, dtype=bool) for _ in range(n_cues)]
-    correct_actions = [i % 2 for i in range(n_cues)]  # 0, 1, 0, 1, ...
-
-    def reward_fn(cue_idx):
-        def fn(action):
-            correct = correct_actions[cue_idx]
-            target = scaffold.codes[correct]
-            return (1.0 if action == correct else 0.0, target)
-        return fn
-
-    # Train: cycle through cues
-    results = {i: [] for i in range(n_cues)}
-    for ep in range(n_cues * 25):
-        cue_idx = ep % n_cues
-        action, reward, _ = episode(scaffold, cues[cue_idx], masks[cue_idx], reward_fn(cue_idx))
-        results[cue_idx].append(reward)
-
-    # Evaluate last 10 per cue
-    accuracies = {}
-    for cue_idx in range(n_cues):
-        last_10 = results[cue_idx][-10:]
-        accuracies[cue_idx] = sum(last_10) / len(last_10) if last_10 else 0
-
-    mean_acc = sum(accuracies.values()) / n_cues
-    passed = mean_acc >= 0.8 and min(accuracies.values()) >= 0.6
-
-    if verbose:
-        for cue_idx, acc in accuracies.items():
-            print(f"Cue {cue_idx} (action={correct_actions[cue_idx]}): {acc:.0%}")
-        print(f"Mean accuracy: {mean_acc:.0%}")
-        print(f"RESULT: {'PASS' if passed else 'FAIL'}")
-
-    return passed, mean_acc
-
-
-def test_capacity(max_cues=24, verbose=True):
-    """Test 3: How many cues can the physics learn?"""
-    if verbose:
-        print("\n" + "="*60)
-        print(f"TEST 3: Capacity (up to {max_cues} cues)")
-        print("="*60)
-
-    for n_cues in [4, 8, 12, 16, 20, 24]:
-        if n_cues > max_cues:
-            break
-
-        scaffold = build(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
-
-        cues = generate_cues(n_cues, seed=1)
-        masks = [np.ones(16, dtype=bool) for _ in range(n_cues)]
-        correct_actions = [i % 2 for i in range(n_cues)]
-
-        def reward_fn(cue_idx):
-            def fn(action):
-                correct = correct_actions[cue_idx]
-                target = scaffold.codes[correct]
-                return (1.0 if action == correct else 0.0, target)
-            return fn
-
-        # Train
-        results = {i: [] for i in range(n_cues)}
-        for ep in range(n_cues * 30):
-            cue_idx = ep % n_cues
-            action, reward, _ = episode(scaffold, cues[cue_idx], masks[cue_idx], reward_fn(cue_idx))
-            results[cue_idx].append(reward)
-
-        # Evaluate
-        accuracies = []
-        for cue_idx in range(n_cues):
-            last_10 = results[cue_idx][-10:]
-            accuracies.append(sum(last_10) / len(last_10) if last_10 else 0)
-
-        mean_acc = sum(accuracies) / n_cues
-        min_acc = min(accuracies)
-
-        if verbose:
-            print(f"{n_cues} cues: mean={mean_acc:.0%}, min={min_acc:.0%}")
-
-        if mean_acc < 0.7:
-            if verbose:
-                print(f"Capacity limit reached at {n_cues} cues")
-            return n_cues - 4, mean_acc  # Return last passing count
-
-    if verbose:
-        print(f"Capacity >= {max_cues} cues")
-    return max_cues, mean_acc
-
-
-def test_revision(verbose=True):
-    """Test 4: Can the physics relearn when a rule changes?"""
-    if verbose:
-        print("\n" + "="*60)
-        print("TEST 4: Revision (rule change)")
-        print("="*60)
-
-    scaffold = build(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
-
-    cue = np.random.default_rng(1).uniform(0, 2*np.pi, 16)
-    mask = np.ones(16, dtype=bool)
-
-    # Phase 1: Learn action 0
-    correct_action = 0
-    def reward_fn(action):
-        target = scaffold.codes[correct_action]
-        return (1.0 if action == correct_action else 0.0, target)
-
-    results_phase1 = []
-    for ep in range(50):
-        action, reward, _ = episode(scaffold, cue, mask, reward_fn)
-        results_phase1.append(reward)
-
-    phase1_acc = sum(results_phase1[-10:]) / 10
-
-    if verbose:
-        print(f"Phase 1 (action=0): {phase1_acc:.0%}")
-
-    # Phase 2: Switch to action 1
-    correct_action = 1
-
-    results_phase2 = []
-    for ep in range(50):
-        action, reward, _ = episode(scaffold, cue, mask, reward_fn)
-        results_phase2.append(reward)
-
-    phase2_acc = sum(results_phase2[-10:]) / 10
-
-    if verbose:
-        print(f"Phase 2 (action=1): {phase2_acc:.0%}")
-
-    passed = phase1_acc >= 0.8 and phase2_acc >= 0.8
-
-    if verbose:
-        print(f"RESULT: {'PASS' if passed else 'FAIL'}")
-
-    return passed, (phase1_acc, phase2_acc)
-
-
-def test_similar_cues(rho=0.8, verbose=True):
-    """Test 5: Can the physics separate similar cues (ρ=0.8)?
-
-    Uses V2 scaffold with action-aware routing for post-hoc splitting.
-    """
-    if verbose:
-        print("\n" + "="*60)
-        print(f"TEST 5: Similar Cues (ρ={rho}) [V2 action-aware routing]")
-        print("="*60)
-
-    # Use V2 scaffold for action-aware routing
-    scaffold = build_v2(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
-
-    # Generate correlated cue pair
-    rng = np.random.default_rng(1)
-    base = rng.uniform(0, 2*np.pi, 16)
-    noise = rng.uniform(-np.pi, np.pi, 16) * (1 - rho)
-    similar = (base + noise) % (2 * np.pi)
-
-    cues = [base, similar]
-    masks = [np.ones(16, dtype=bool), np.ones(16, dtype=bool)]
-    correct_actions = [0, 1]  # Different actions for similar cues
-
-    # Verify correlation
-    cos_sim = np.abs(np.mean(np.exp(1j * (base - similar))))
-    if verbose:
-        print(f"Actual cue similarity: {cos_sim:.3f}")
-
-    def reward_fn(cue_idx):
-        def fn(action):
-            correct = correct_actions[cue_idx]
-            target = scaffold.codes[correct]
-            return (1.0 if action == correct else 0.0, target, correct)
-        return fn
-
-    # Train with V2 episode
-    results = {0: [], 1: []}
-    for ep in range(100):
-        cue_idx = ep % 2
-        action, reward, _ = episode_v2(scaffold, cues[cue_idx], masks[cue_idx], reward_fn(cue_idx))
-        results[cue_idx].append(reward)
-
-    # Evaluate
-    acc_0 = sum(results[0][-20:]) / 20
-    acc_1 = sum(results[1][-20:]) / 20
-    mean_acc = (acc_0 + acc_1) / 2
-
-    if verbose:
-        print(f"Cue A (action=0): {acc_0:.0%}")
-        print(f"Cue B (action=1): {acc_1:.0%}")
-        print(f"Mean: {mean_acc:.0%}")
-
-    passed = mean_acc >= 0.7 and min(acc_0, acc_1) >= 0.5
-
-    if verbose:
-        print(f"RESULT: {'PASS' if passed else 'FAIL'}")
-
-    return passed, mean_acc
-
-
-def test_chaining(verbose=True):
-    """Test 6: Can the physics learn associative chains A→B, B→C?
-
-    This tests whether the system can learn sequences in the settle-and-read
-    paradigm. True trajectory-based chaining (continuous dynamics) would require
-    output→input feedback which this architecture lacks.
-
-    What we CAN test: learn distinct cue→action mappings where some cues
-    resemble the targets of other mappings.
-    """
-    if verbose:
-        print("\n" + "="*60)
-        print("TEST 6: Associative Chaining")
-        print("="*60)
-
-    scaffold = build(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
-
-    # Create three distinct cues (seed 1 matches other tests)
-    rng = np.random.default_rng(1)
-    cue_A = rng.uniform(0, 2*np.pi, 16)
-    cue_B = rng.uniform(0, 2*np.pi, 16)
-    cue_C = rng.uniform(0, 2*np.pi, 16)
-    mask = np.ones(16, dtype=bool)
-
-    # Chain: A→0, B→1, C→0
-    # (A leads to action 0, B leads to action 1, C leads to action 0)
-    cues = [cue_A, cue_B, cue_C]
-    correct_actions = [0, 1, 0]
-
-    def reward_fn(cue_idx):
-        def fn(action):
-            correct = correct_actions[cue_idx]
-            target = scaffold.codes[correct]
-            return (1.0 if action == correct else 0.0, target)
-        return fn
-
-    # Train all three
-    results = {i: [] for i in range(3)}
-    for ep in range(3 * 30):
-        cue_idx = ep % 3
-        action, reward, _ = episode(scaffold, cues[cue_idx], mask, reward_fn(cue_idx))
-        results[cue_idx].append(reward)
-
-    # Evaluate
-    accuracies = []
-    for cue_idx in range(3):
-        last_10 = results[cue_idx][-10:]
-        acc = sum(last_10) / len(last_10) if last_10 else 0
-        accuracies.append(acc)
-        if verbose:
-            print(f"Cue {['A','B','C'][cue_idx]} → action {correct_actions[cue_idx]}: {acc:.0%}")
-
-    mean_acc = sum(accuracies) / 3
-    passed = mean_acc >= 0.8 and min(accuracies) >= 0.6
-
-    if verbose:
-        print(f"Mean: {mean_acc:.0%}")
-        print(f"RESULT: {'PASS' if passed else 'FAIL'}")
-        print()
-        print("Note: This tests associative learning, not trajectory chaining.")
-        print("True output→input feedback requires architectural changes.")
-
-    return passed, mean_acc
-
-
-def test_sequence_learning(verbose=True):
-    """Test 7: Can we train explicit sequences A→B→C?
-
-    This tests training the OUTPUT of each step to resemble the INPUT of the next.
-    - Train A: output should resemble B's input
-    - Train B: output should resemble C's input
-    - Train C: output should be terminal action
-    - Then chain: present A → output triggers B → output triggers C → action
-    """
-    if verbose:
-        print("\n" + "="*60)
-        print("TEST 7: Sequence Learning (A→B→C)")
-        print("="*60)
-
-    scaffold = build_v2(structure_seed=42, rng_seed=0, n_actions=2, modules=16)
-
-    # Create three distinct cues
-    rng = np.random.default_rng(42)
-    cue_A = rng.uniform(0, 2*np.pi, 16)
-    cue_B = rng.uniform(0, 2*np.pi, 16)
-    cue_C = rng.uniform(0, 2*np.pi, 16)
-    mask = np.ones(16, dtype=bool)
-
-    # The sequence: A → B → C → action 0
-    # We need to train:
-    # - A's output to resemble B
-    # - B's output to resemble C
-    # - C's output to be action 0
-
-    if verbose:
-        print("Training sequence A → B → C → action 0...")
-
-    # Phase 1: Train C → action 0 (terminal)
-    if verbose:
-        print("  Phase 1: C → action 0")
-    def reward_C(action):
-        return (1.0 if action == 0 else 0.0, scaffold.codes[0], 0)
-    for _ in range(30):
-        episode_v2(scaffold, cue_C, mask, reward_C)
-
-    # Phase 2: Train B → output resembling C
-    # Target is cue_C (the next step's input)
-    if verbose:
-        print("  Phase 2: B → (output resembles C)")
-    target_B = cue_C.copy()  # B's output should look like C
-    for _ in range(30):
-        # Custom training: nudge toward cue_C pattern
-        w, action, reg = scaffold.present(cue_B, mask)
-        scaffold.reward(cue_B, mask, np.atleast_2d(target_B), True, 0)
-
-    # Phase 3: Train A → output resembling B
-    if verbose:
-        print("  Phase 3: A → (output resembles B)")
-    target_A = cue_B.copy()  # A's output should look like B
-    for _ in range(30):
-        w, action, reg = scaffold.present(cue_A, mask)
-        scaffold.reward(cue_A, mask, np.atleast_2d(target_A), True, 0)
-
-    # Test: Run the chain from A
-    if verbose:
-        print("\nTesting chain from A:")
-
-    # Step 1: Present A
-    w_A, action_A, reg_A = scaffold.present(cue_A, mask)
-    output_A = scaffold.project_output_to_input(w_A)
-    sim_A_to_B = np.abs(np.mean(np.exp(1j * (output_A - cue_B))))
-    if verbose:
-        print(f"  A → output, similarity to B: {sim_A_to_B:.3f}")
-
-    # Step 2: Present A's output (should trigger B-like response)
-    w_chain1, action_chain1, reg_chain1 = scaffold.present(output_A, mask)
-    output_chain1 = scaffold.project_output_to_input(w_chain1)
-    sim_chain1_to_C = np.abs(np.mean(np.exp(1j * (output_chain1 - cue_C))))
-    if verbose:
-        print(f"  Chain step 1 → output, similarity to C: {sim_chain1_to_C:.3f}")
-
-    # Step 3: Present chain1's output (should trigger C-like response)
-    w_chain2, action_chain2, reg_chain2 = scaffold.present(output_chain1, mask)
-    if verbose:
-        print(f"  Chain step 2 → action: {action_chain2}")
-
-    # Verify direct presentations still work
-    _, action_A_direct, _ = scaffold.present(cue_A, mask)
-    _, action_B_direct, _ = scaffold.present(cue_B, mask)
-    _, action_C_direct, _ = scaffold.present(cue_C, mask)
-    if verbose:
-        print(f"\nDirect: A→{action_A_direct}, B→{action_B_direct}, C→{action_C_direct}")
-
-    # Success criteria:
-    # 1. A's output should be more similar to B than to random
-    # 2. Chain should eventually produce action 0 (the terminal)
-    # 3. C direct should give action 0
-
-    passed = (
-        sim_A_to_B > 0.3 and  # A's output resembles B
-        action_C_direct == 0   # Terminal works
-    )
-
-    if verbose:
-        print(f"\nRESULT: {'PASS' if passed else 'FAIL'}")
-        if sim_A_to_B < 0.3:
-            print("  (A's output doesn't resemble B well enough)")
-
-    return passed, sim_A_to_B
-
-
-def run_all_tests():
-    """Run all tests and summarize."""
-    print("\n" + "="*60)
-    print("MINIMAL SCAFFOLD TEST SUITE")
-    print("Testing: Does the physics alone learn?")
-    print("="*60)
-
-    start = time.time()
-
-    results = {}
-
-    # Run tests
-    results['single_cue'] = test_single_cue()
-    results['multi_cue'] = test_multi_cue(n_cues=4)
-    results['capacity'] = test_capacity(max_cues=16)
-    results['revision'] = test_revision()
-    results['similar_cues'] = test_similar_cues(rho=0.8)
-    results['chaining'] = test_chaining()
-    results['sequence'] = test_sequence_learning()
-
-    elapsed = time.time() - start
-
-    # Summary
-    print("\n" + "="*60)
-    print("SUMMARY")
-    print("="*60)
-
-    for name, (passed, metric) in results.items():
-        status = "PASS" if passed else "FAIL"
-        print(f"{name}: {status} ({metric})")
-
-    n_passed = sum(1 for p, _ in results.values() if p)
-    n_total = len(results)
-    print(f"\nTotal: {n_passed}/{n_total} passed in {elapsed:.1f}s")
-
-    return results
+from __future__ import annotations
+
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
+import argparse  # noqa: E402
+import ast  # noqa: E402
+import json  # noqa: E402
+import multiprocessing as mp  # noqa: E402
+import sys  # noqa: E402
+import time  # noqa: E402
+from dataclasses import replace  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path[:0] = [HERE, ROOT, os.path.join(ROOT, "v09")]
+
+from living_scaffold import LivingScaffold, ResonanceScaffold  # noqa: E402
+from minimal_scaffold import W1_BODY, MinimalScaffold, episode  # noqa: E402
+from minimal_scaffold_v2 import MinimalScaffoldV2  # noqa: E402
+from scipy_free_bessel import iv_ratio  # noqa: E402
+from w1.organism_w1 import L, Body, Organism  # noqa: E402
+from world1 import make_bandit_world, make_chain_world  # noqa: E402
+
+EVAL_SEED = 424242
+REVISE_EPISODES = 10
+CFG = {"per_cue": 24, "eval_reps": 24}
+OUT_DEFAULT = os.path.join(ROOT, "v09", "artifacts", "v014_dev", "d230_scaffold_rebaseline")
+
+
+# ---------------------------------------------------------------- worlds and organisms
+def kappa_for(rho):
+    lo, hi = 1e-3, 200.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if iv_ratio(1, mid) < rho else (lo, mid)
+    return 0.5 * (lo + hi)
+
+
+def similar_world(seed, rho=0.8):
+    """suites_v013.similar_world, same RNG stream: S_i = A_i's code perturbed to mean resultant rho, a different answer."""
+    w = make_bandit_world(seed)
+    rng = np.random.default_rng([20261013, 7, seed, int(round(rho * 1000))])
+    kap = kappa_for(rho)
+    A, base = w.cues("A"), w.cue_codes.shape[0]
+    new = np.stack([(w.cue_codes[c] + rng.vonmises(0.0, kap, size=16) + np.pi) % (2 * np.pi) - np.pi for c in A])
+    rule = dict(w.rule)
+    for i, c in enumerate(A):
+        rule[base + i] = int((w.rule[c] + 1 + (i % 3)) % 4)
+    sets = dict(w.sets)
+    sets["S"] = list(range(base, base + len(A)))
+    return replace(w, cue_codes=np.concatenate([w.cue_codes, new]), rule=rule, sets=sets)
+
+
+VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "v2": (MinimalScaffoldV2, True),
+            "living": (LivingScaffold, False), "resonance": (ResonanceScaffold, False)}
+
+
+def make(seed, variant, world, tag=0):
+    org = Organism.grow(Body(**W1_BODY), [seed, 101], [seed, 202, tag], triad=False)
+    cls, hard = VARIANTS[variant]
+    return cls(organism=org, codes=world.action_codes, hard_gate=hard)
+
+
+# ---------------------------------------------------------------- train / evaluate
+def train(sc, world, cues, per_cue, rng, target_rng=None):
+    """Shuffled order, one noisy presentation per episode. target_rng: the 'shuffled' role (a random target per episode)."""
+    order = [c for c in cues for _ in range(per_cue)]
+    rng.shuffle(order)
+    wins = 0
+    for c in order:
+        noisy, mask = world.present(c, rng, 1)
+        truth = world.rule[c] if target_rng is None else int(target_rng.integers(len(sc.codes)))
+        _, r, _ = episode(sc, noisy[0], mask[0], lambda a, t=truth: (float(a == t), sc.codes[t]))
+        wins += int(r)
+    return wins / max(len(order), 1)
+
+
+def observe(sc, world, cues, per_cue, rng):
+    """R6 phase A': the consequence pattern is revealed on L (a supervised pattern write, no action involved)."""
+    order = [c for c in cues for _ in range(per_cue)]
+    rng.shuffle(order)
+    for c in order:
+        noisy, mask = world.present(c, rng, 1)
+        sc.present(noisy[0], mask[0])
+        sc.reward(noisy[0], mask[0], world.consequence(c), True)
+
+
+def evaluate(sc, world, which, key, reps=None):
+    """Frozen and label-free: nearest-prototype routing without allocation or absorption, no writes."""
+    reps = reps or CFG["eval_reps"]
+    rng, dyn = np.random.default_rng([EVAL_SEED, key]), np.random.default_rng([EVAL_SEED, 2, key])
+    per = {}
+    for c in world.cues(which):
+        noisy, mask = world.present(c, rng, reps)
+        hits = sum(int(sc.present(noisy[k], mask[k], learn=False, rng=dyn)[1] == world.rule[c]) for k in range(reps))
+        per[int(c)] = hits / reps
+    return float(np.mean(list(per.values()))), per
+
+
+def evaluate_chain(sc, world, key, reps=None):
+    """x, then the settled L phases presented back as a full cue (the hop); scored on a(o(x)) = rule[x]."""
+    reps = reps or CFG["eval_reps"]
+    rng, dyn = np.random.default_rng([EVAL_SEED, key]), np.random.default_rng([EVAL_SEED, 2, key])
+    full = np.ones(16, dtype=bool)
+    per = {}
+    for c in world.cues("x"):
+        noisy, mask = world.present(c, rng, reps)
+        hits = 0
+        for k in range(reps):
+            w, _, _ = sc.present(noisy[k], mask[k], learn=False, rng=dyn)
+            hits += int(sc.present(np.angle(w[0, L]), full, learn=False, rng=dyn)[1] == world.rule[c])
+        per[int(c)] = hits / reps
+    return float(np.mean(list(per.values()))), per
+
+
+def routing(sc):
+    return {"allocated": sc.next_register, "recycled": sc.recycled, "prototypes": len(sc.protos),
+            "splits": getattr(sc, "splits", 0),
+            "engaged_registers": len(sc.engaged) if hasattr(sc, "engaged") else None}
+
+
+# ---------------------------------------------------------------- suites
+def suite_memorize(seed, variant, per_cue):
+    world = make_bandit_world(seed)
+    out = {}
+    for tag, role in enumerate(("native", "frozen", "shuffled")):
+        sc = make(seed, variant, world, tag)
+        if role != "frozen":
+            out[f"train_success_{role}"] = train(sc, world, world.cues("A"), per_cue, np.random.default_rng([seed, 7]),
+                                                 np.random.default_rng([seed, 8]) if role == "shuffled" else None)
+        out[role], out[f"{role}_per_cue"] = evaluate(sc, world, "A", 0)
+        out[f"routing_{role}"] = routing(sc)
+    out["pass"] = out["native"] >= 0.70 and out["native"] - max(out["frozen"], out["shuffled"]) >= 0.20
+    return out
+
+
+def suite_ladder(seed, variant, per_cue):
+    world = make_bandit_world(seed)
+    out = {}
+    for n in (12, 24):
+        sc = make(seed, variant, world, n)
+        out[f"train_success_A{n}"] = train(sc, world, world.cues(f"A{n}"), per_cue, np.random.default_rng([seed, 7]))
+        out[f"A{n}"], out[f"A{n}_per_cue"] = evaluate(sc, world, f"A{n}", n)
+        out[f"routing_A{n}"] = routing(sc)
+    out["pass"] = out["A12"] >= 0.70
+    return out
+
+
+def suite_retain_revise(seed, variant, per_cue):
+    world = make_bandit_world(seed)
+    sc = make(seed, variant, world)
+    rng = np.random.default_rng([seed, 7])
+    out = {"A_pre": evaluate(sc, world, "A", 0)[0]}
+    out["train_success_A"] = train(sc, world, world.cues("A"), per_cue, rng)
+    out["A_after_A"], _ = evaluate(sc, world, "A", 0)
+    out["train_success_B"] = train(sc, world, world.cues("B"), per_cue, rng)
+    out["B_after_B"], perB = evaluate(sc, world, "B", 1)
+    out["A_after_B"], perA = evaluate(sc, world, "A", 0)
+    gain = out["A_after_A"] - out["A_pre"]
+    out["A_kept"] = (out["A_after_B"] - out["A_pre"]) / gain if gain > 0 else None
+    out["retain_pass"] = out["B_after_B"] >= 0.70 and out["A_kept"] is not None and out["A_kept"] >= 0.80
+    crng = np.random.default_rng([seed, 9])                     # the W1 revision draw
+    c_star = int(crng.choice(world.cues("A")))
+    new_a = int((world.rule[c_star] + 1 + crng.integers(3)) % 4)
+    w2 = world.revise(c_star, new_a)
+    before = {**perA, **perB}
+    curve = []
+    for _ in range(REVISE_EPISODES):
+        noisy, mask = w2.present(c_star, rng, 1)
+        _, r, _ = episode(sc, noisy[0], mask[0], lambda a: (float(a == new_a), sc.codes[new_a]))
+        curve.append(int(r))
+    _, pA = evaluate(sc, w2, "A", 0)
+    _, pB = evaluate(sc, w2, "B", 1)
+    after = {**pA, **pB}
+    others = [c for c in before if c != c_star]
+    drops = [before[c] - after[c] for c in others]
+    out["revision"] = {"cue": c_star, "new_action": new_a, "train_success_curve": curve, "changed_new_rule": after[c_star],
+                       "others_mean_abs_change": float(np.mean([abs(after[c] - before[c]) for c in others])),
+                       "worst_drop": float(max(drops))}
+    rv = out["revision"]
+    out["revise_pass"] = rv["changed_new_rule"] >= 0.70 and rv["others_mean_abs_change"] < 0.10 and rv["worst_drop"] < 0.25
+    out["routing"] = routing(sc)
+    out["pass"] = out["retain_pass"] and out["revise_pass"]
+    return out
+
+
+def suite_chain(seed, variant, per_cue):
+    world = make_chain_world(seed)
+    out = {}
+    for tag, arm in enumerate(("chain", "a_only", "b_only")):
+        sc = make(seed, variant, world, tag)
+        rng = np.random.default_rng([seed, 7])
+        if arm in ("chain", "a_only"):
+            observe(sc, world, world.cues("x"), per_cue, rng)
+        if arm in ("chain", "b_only"):
+            train(sc, world, world.cues("o"), per_cue, rng)
+        out[arm], out[f"{arm}_per_cue"] = evaluate_chain(sc, world, 0)
+        out[f"routing_{arm}"] = routing(sc)
+    out["pass"] = out["chain"] >= 0.70 and out["chain"] - max(out["a_only"], out["b_only"]) >= 0.20
+    return out
+
+
+def suite_similar(seed, variant, per_cue):
+    world = similar_world(seed)
+    sc = make(seed, variant, world)
+    rng = np.random.default_rng([seed, 7])
+    out = {"A_pre": evaluate(sc, world, "A", 0)[0]}
+    train(sc, world, world.cues("A"), per_cue, rng)
+    out["A_after_A"], pa = evaluate(sc, world, "A", 0)
+    train(sc, world, world.cues("S"), per_cue, rng)
+    out["A_after_S"], ps = evaluate(sc, world, "A", 0)
+    out["S_after_S"], _ = evaluate(sc, world, "S", 1)
+    gain = out["A_after_A"] - out["A_pre"]
+    out["A_kept"] = (out["A_after_S"] - out["A_pre"]) / gain if gain > 0 else None
+    out["A_worst_drop"] = float(max(pa[c] - ps[c] for c in pa))
+    out["routing"] = routing(sc)
+    out["pass"] = None
+    return out
+
+
+SUITES = {"memorize": suite_memorize, "ladder": suite_ladder, "retain": suite_retain_revise, "chain": suite_chain,
+          "similar": suite_similar}
+
+
+# ---------------------------------------------------------------- checks that need no physics
+def check_body():
+    src = open(os.path.join(ROOT, "w1", "gate_w1.py")).read()
+    call = next(n.value for n in ast.parse(src).body
+                if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "BODY")
+    canon = {kw.arg: ast.literal_eval(kw.value) for kw in call.keywords}
+    assert canon == W1_BODY, f"W1_BODY drifted from w1/gate_w1.py: {canon} vs {W1_BODY}"
+
+
+def calibrate_match(theta, n_cues=24, draws=400):
+    """Prototype match under W1 cue noise: a presentation against a 1-presentation and a 20-presentation prototype of the
+    same cue, and of a different cue. Returns the 1st/99th percentiles that bracket theta_match."""
+    from minimal_scaffold import Prototype
+    world = make_bandit_world(999)
+    rng = np.random.default_rng(5)
+    same1, same20, other = [], [], []
+    for _ in range(draws):
+        c, d = rng.choice(n_cues, 2, replace=False)
+        x, m = world.present(c, rng, 21)
+        p1 = Prototype(0, np.where(m[0], np.exp(1j * x[0]), 0.0))
+        p20 = Prototype(0, np.where(m[:20], np.exp(1j * x[:20]), 0.0).sum(axis=0))
+        y, my = world.present(d, rng, 1)
+        same1.append(p1.match(x[20], m[20]))
+        same20.append(p20.match(x[20], m[20]))
+        other.append(p20.match(y[0], my[0]))
+    q = lambda v, p: float(np.percentile(v, p))  # noqa: E731
+    return {"theta": theta, "same_1proto_p1": q(same1, 1), "same_20proto_p1": q(same20, 1),
+            "other_20proto_p99": q(other, 99), "same_1proto_below_theta": float(np.mean(np.array(same1) < theta)),
+            "other_above_theta": float(np.mean(np.array(other) >= theta))}
+
+
+# ---------------------------------------------------------------- driver
+def run_job(job):
+    suite, seed, variant, per_cue, out_dir = job
+    t0 = time.time()
+    res = SUITES[suite](seed, variant, per_cue)
+    res["seconds"] = round(time.time() - t0, 1)
+    if out_dir:
+        with open(os.path.join(out_dir, f"{suite}_{variant}_{seed}.json"), "w") as f:
+            json.dump(res, f, indent=1, default=float)
+    return suite, seed, variant, res
+
+
+def fmt(x):
+    return "  -  " if x is None else f"{x:.3f}"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seeds", default="101,102,103,104")
+    ap.add_argument("--suites", default="memorize,ladder,retain,chain,similar")
+    ap.add_argument("--variants", default="hard,soft")
+    ap.add_argument("--per-cue", type=int, default=CFG["per_cue"])
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--out", default=OUT_DEFAULT)
+    ap.add_argument("--quick", action="store_true", help="smoke: per_cue 3, eval reps 3")
+    a = ap.parse_args()
+    if a.quick:
+        a.per_cue, CFG["eval_reps"] = 3, 3
+    os.makedirs(a.out, exist_ok=True)
+    check_body()
+    cal = calibrate_match(MinimalScaffold.theta_match)
+    print("theta_match calibration:", json.dumps({k: round(v, 3) for k, v in cal.items()}), flush=True)
+    seeds = [int(s) for s in a.seeds.split(",")]
+    variants = a.variants.split(",")
+    jobs = []
+    for suite in a.suites.split(","):
+        vs = sorted(set(variants) | {"v2"}) if suite == "similar" and "hard" in variants else variants
+        jobs += [(suite, s, v, a.per_cue, a.out) for s in seeds for v in vs]
+    rows = {}
+    with mp.get_context("spawn").Pool(min(a.workers, 8, len(jobs))) as pool:
+        for suite, seed, variant, res in pool.imap_unordered(run_job, jobs):
+            rows[(suite, variant, seed)] = res
+            print(f"done {suite:8s} {variant:4s} {seed} pass={res['pass']} ({res['seconds']}s)", flush=True)
+    failed = []
+    for suite in a.suites.split(","):
+        for variant in sorted({v for (s, v, _) in rows if s == suite}):
+            print(f"\n## {suite} [{variant}]")
+            for seed in seeds:
+                r = rows[(suite, variant, seed)]
+                if suite == "memorize":
+                    line = f"native {fmt(r['native'])} frozen {fmt(r['frozen'])} shuffled {fmt(r['shuffled'])}"
+                elif suite == "ladder":
+                    line = f"A12 {fmt(r['A12'])} A24 {fmt(r['A24'])} recycled(A24) {r['routing_A24']['recycled']}"
+                elif suite == "retain":
+                    rv = r["revision"]
+                    line = (f"A {fmt(r['A_after_A'])} B {fmt(r['B_after_B'])} A-kept {fmt(r['A_kept'])} | revise new "
+                            f"{fmt(rv['changed_new_rule'])} others |chg| {fmt(rv['others_mean_abs_change'])} "
+                            f"worst drop {fmt(rv['worst_drop'])}")
+                elif suite == "chain":
+                    line = f"chain {fmt(r['chain'])} A'-only {fmt(r['a_only'])} B'-only {fmt(r['b_only'])}"
+                else:
+                    line = (f"A {fmt(r['A_after_A'])} A-kept {fmt(r['A_kept'])} worst A drop {fmt(r['A_worst_drop'])} "
+                            f"S {fmt(r['S_after_S'])} splits {r['routing']['splits']}")
+                verdict = {True: "PASS", False: "FAIL", None: "report"}[r["pass"]]
+                rt = next(r[k] for k in ("routing", "routing_native", "routing_A12", "routing_chain") if k in r)
+                eng = "" if rt.get("engaged_registers") is None else f", engaged {rt['engaged_registers']}"
+                print(f"  {seed}: {verdict:6s} {line}  [registers allocated {rt['allocated']}{eng}]")
+                if r["pass"] is False:
+                    failed.append((suite, variant, seed))
+    print(f"\n{len(failed)} failing (suite, variant, seed): {failed}")
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":
-    run_all_tests()
+    main()
