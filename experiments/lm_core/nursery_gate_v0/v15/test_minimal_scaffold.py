@@ -299,8 +299,7 @@ def code_version():
     """The commit the run starts from, and the tracked files in v15 that differ from it."""
     def git(*args):
         return subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True).stdout.strip()
-    modified = [ln[3:] for ln in git("status", "--porcelain", "--untracked-files=no", ".").splitlines()]
-    return {"commit": git("rev-parse", "HEAD"), "v15_modified": modified}
+    return {"commit": git("rev-parse", "HEAD"), "v15_modified": git("diff", "--name-only", "HEAD", "--", ".").split()}
 
 
 def run_job(job):
