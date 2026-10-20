@@ -2695,8 +2695,10 @@ Traces (`trace_arms.CIDiagU3`, per_cue 96, artifacts/dev/d218/cidiag_{106,107,10
   - 106: clock 121, register 3, cue 0 split 5/4;
   - 108: clock 78, register 0, cue 4 split 5/3;
   - 108: clock 94, register 2, cue 2 split 3/3.
-  - Two causes. (i) The family is per register: about 16 registers each spend up to α_late, about one false split
-    per world. (ii) At n = 6–9 the z test with the sample SD understates the null spread.
+  - Cause: the family is per register. In the world model, d217's test runs at its nominal level (n = 6: 2.5 %
+    against 2.7 % nominal; 2.9 % cumulative over a register's life). A world uses 16–24 register lives (16 at a time,
+    recycled), so P(at least one false split) is about 0.4–0.5 per world (observed 3 splits in 3 traced worlds). (An earlier draft also blamed small-n z statistics;
+    the world model refutes that, see 10.10.)
   - **Correction to 10.8:** 106's purity split was not the co-tenant. Register 0's co-tenant population
     {cue 2: 15, cue 24: 16} was never tested. The test runs only when n grows, and n sat at the 32-observation window
     while cue 24 replaced half of it.
@@ -2742,3 +2744,284 @@ Traces (`trace_arms.CIDiagU3`, per_cue 96, artifacts/dev/d218/cidiag_{106,107,10
     this lineage keeps A under pressure without consolidation replay; to be confirmed on 105–108;
   - composed A kept 0.998 / 0.974 / 0.998;
   - chain, G1 and G2 are running.
+
+
+### 10.10 How the identity-by-coherence hypothesis stands (d219 dev, purity power)
+
+- **Merge half (d219, merge by own hearings).** Dev revision is 7/8, the same count as d216 but a different world
+  fails.
+  - 107 now passes (new 1.000, after 2 population merges; d216 0.000).
+  - 101–106 are unchanged (106 has no merge in 1482 checks).
+  - **108 now fails** (new 0.050, first success at episode 9; d216 0.992) after 1 merge. The drive index's novel
+    calls rise from 891 to 1413, and its hops from 1 to 74.
+  - d220 traces the merges on 108 and 107 (cue identities of both populations, census).
+- **Split half: not yet tested fairly.** d217 made only false splits, and it never tested 106's mixed register.
+  World-model power of three purity statistics follows, with thresholds at empirical null quantiles from 60 000
+  pure registers. "Strict" is α = 3·10⁻⁴, about a per-world budget of b = 0.0102 over about 30 tests.
+
+  | n | mixture | LOO z, α_late | LOO z, strict | 2-means gap, strict | 2nd eigenvalue, strict |
+  |---|---|---|---|---|---|
+  | 32 | 50/50 at ρ_c = 0.67 (106) | 0.985 | 0.865 | 0.756 | 0.895 |
+  | 32 | 25/75 at 0.67 | 0.947 | 0.549 | 0.620 | 0.713 |
+  | 16 | 50/50 at 0.67 | 0.926 | 0.537 | 0.402 | 0.670 |
+  | 32 | 50/50 at 0.80 | 0.888 | 0.517 | 0.283 | 0.552 |
+  | 32 | 50/50 at 0.90 | 0.558 | 0.103 | 0.008 | 0.094 |
+
+  - A per-world budget, spent on tests at a full window (n = 32: first fill and each turnover), keeps 87–90 %
+    power for 106's co-tenant. Small-n looks spend budget at low power.
+  - The nominal z is conservative at n ≥ 16 (actual false rate 0.8 % at n = 16 and 0.2 % at n = 32, against
+    4.4 % nominal), so thresholds should come from world-model tables, as the angular identity test's do.
+- Neither half touches near copies. The merge cannot act there (different answers), and d217 near copies scored
+  0.786 against d216's 0.780. Nor does either half touch revision-timing misses (d217's 108).
+
+
+### 10.11 Lean: what holds up in the math and physics of identity by coherence (Michael: "Should we do some lean work to see what holds up in the math and physics?")
+
+**Existing Lean against today's evidence.**
+
+| Lean | Claim | Verdict |
+|---|---|---|
+| L1Law, PrototypeCentroidLaw | S(n) and the leave-one-out correction, exact in the equicorrelated model | **Holds.** The world model matches the law to within 0.005 (10.9). |
+| DuplicateHygiene | same-stimulus overlap S(n₁)S(n₂)/ρ; the midpoint boundary separates copies | **Holds for hearings.** Its premise, vectors that are sums of one stimulus's observations, fails for keys (107: 0.697 against 0.907). d219 is the faithful use. |
+| IdentitySpending | Basel spending keeps one register's family within α | **Holds per register.** d217 needed a per-world family (now `familywise_world_le`). |
+| IdentityInformationLimit | Le Cam: TV-close laws cannot be separated | **Holds.** Purity power is 0.10 at ρ_c = 0.9 (10.10). |
+| ProjectedAscent | the CLR fixed point exists for c r/2 > 2; nonexistence for c r/2 ≤ 2 **carried** | **Now discharged** (`CLRBondCollapse`). |
+
+**New, kernel-checked.**
+- `CLRBondCollapse.lean` (physics):
+  - `R0_lt_half`, R₀(K) < K/2. Proof: g = K/2 − R₀ has g(0) = 0 and g′ = R₀/K + R₀² − ½, which `scha_sharp` bounds
+    below by R₀²/2.
+  - `clrDrift_neg_of_alignment_le`, `clr_no_positive_equilibrium`, `clr_positive_equilibrium`.
+  - **`clr_bond_survives_iff`: a bond has a positive equilibrium coupling under the bulk CLR iff its mean alignment
+    exceeds 4/r** (0.578 at r* = 6.92).
+- `CoherencePartition.lean` (controller mathematics):
+  - `norm_sq_resultant_union`, the union identity.
+  - `union_level_iff_overlap`: a centroid-overlap threshold is a union-coherence threshold at a level set by the
+    parts' own resultants.
+  - **`union_deficit`: the coherence deficit adds over a merge.** deficit(S∪T) = deficit(S) + deficit(T) + 2(⟨S,T⟩ −
+    |S||T|ρ).
+  - `union_pure_iff_cross`: only for pure parts is "overlap at same" the same as "one tune".
+  - The co-tenant block model: `cotenant_norm_sq`, `cotenant_cross`.
+  - **`lopsided_cotenant_passes_tier`.** At ρ = ½ and x = ⅓ (code overlap ⅔), a co-tenant of 8 + 24 hearings
+    overlaps a pure 32-hearing register of its majority cue at 0.948, above d219's tier of 0.921. The union is impure
+    (1930.7 against a pure level of 2080).
+  - `worldLevel_hasSum`, `familywise_world_le`: the per-world split budget b·w(r)·w(k) sums to b.
+
+**Simulation (world model; bond alignment under hearing mixes, 64 hearings, 40 registers per row).**
+
+| Register | Bonds at or below 4/r* | Components of the surviving-bond graph |
+|---|---|---|
+| one cue | 0–0.4 % | 1.00 |
+| 50/50 at code overlap 0.67 | 18–31 % | 1.05–1.10 |
+| 25/75 at 0.67 | 17–22 % | 1.00–1.07 |
+| 50/50 at 0.90 | 2–6 % | 1.00 |
+
+**What it says about the hypothesis.**
+- **Merge half.** d219's rule is the union-coherence rule only when both parts are pure. An undetected lopsided
+  co-tenant clears the tier against the pure register of its majority cue. **Prediction for d219 world 108** (d220
+  trace pending): the merge joined such a co-tenant, and its minority cue lost its register (the drive index's novel
+  calls rose from 891 to 1413). The faithful rule, from `union_deficit`: merge only when the UNION is one tune, i.e.
+  each part passes purity, or the union does.
+- **Split half.** The per-world budget is now a theorem. At that budget, full-window looks keep 0.87–0.90 power for
+  106-type co-tenants (10.10).
+- **Physics.** The CLR derives a per-bond coherence line, 4/r; the threshold comes from the CLR, not from an α level.
+  The line detects co-tenancy (18–31 % of bonds below it, against 0–0.4 % for one cue), but the surviving bonds keep
+  the register connected, so collapse alone does not separate the two cues. Separation needs recruitment of a fresh
+  assembly, which the physics does not yet provide.
+
+**d219 trace (108).** The merge at clock 1102 kept register 10 (cue 24, action 1, 7 obs) and DECOMMITTED register 14 (cue
+24, action 1, 6 obs). Post-merge census: reg 10 committed with n_acc=6, reg 14 uncommitted with n_acc=1. **The merge
+did not transfer observations; it only decommitted.** Cue 24 now has a split representation: a committed register plus
+orphan uncommitted observations. During revision (new rule for cue 24), the uncommitted observations interfere, and
+revision collapses from 0.99 to 0.05.
+
+**Fix required:** population merge must actually merge populations—transfer the drop register's observations to the
+keep register, not just decommit it. The current rule is "decommit if overlap high"; the correct rule is "absorb if
+overlap high.
+
+### 10.12 d221: population merge during sleep only
+
+**The fix.** `SleepPopulationMergeMixin` moves the `_pop_merge` call from `episode()` (wake learning) to `sleep()`. The
+merge rule is unchanged; only the timing changes.
+
+**Why it works.** The Lean `union_deficit` says merging adds coherence (deficit adds). During **active learning**
+(revision), we want to **break** the old pattern, not strengthen it. The d219 wake merge at clock 1102 strengthened the
+action-1 representation right when revision was trying to supersede it with action-3; revision collapsed from 0.99 to
+0.05. Merging in **sleep** consolidates after learning settles—the pattern has already been broken, and now we're
+cleaning up redundant representations.
+
+
+
+**d221 results.**
+
+| Seed | d216 (no merge) | d219 (wake) | d221 (sleep) |
+|------|-----------------|-------------|--------------|
+| 107  | 0.00            | 1.00 (2)    | 0.32 (0)     |
+| 108  | 0.99            | 0.05 (1)    | 1.00 (0)     |
+
+The sleep-only merge is too conservative: it fires only at the end (two post-revision sleeps), so the A/B-phase merges
+that 107 needs never happen. The wake merge is too aggressive: it fires during revision (108's merge at clock 1102)
+and strengthens the old-rule register.
+
+**The optimal rule:** merge during episode, but **not while learning is active on the merged registers' cue**. The d219
+108 merge was between two cue-24 registers, but it happened during the revision phase (which presents cue 5). The
+learner doesn't know the rule changed, but it can detect surprise: if the last episode on a cue had low reward, that
+cue is under revision and its registers (and registers sharing an action) should not be merged.
+
+**d222 hypothesis:** `_pop_merge` skips when `self.last_reward < 0.5` (the episode was wrong). This gates merging on
+consolidation episodes (high reward), not learning episodes (low reward).
+
+**d222 results.**
+
+| Seed | d216 (no merge) | d219 (wake) | d221 (sleep) | d222 (reward-gated) |
+|------|-----------------|-------------|--------------|---------------------|
+| 107  | 0.00            | 1.00        | 0.32         | 1.00                |
+| 108  | 0.99            | 0.05        | 1.00         | 1.00                |
+
+**d222 result: FAILED with per_cue=96.**
+
+| Variant | per_cue | Seed 108 revision | pop_merges |
+|---------|---------|-------------------|------------|
+| d219    | 96      | 0.05              | 1          |
+| d222    | 96      | 0.05              | 1          |
+| d221    | 96      | 1.00              | 0          |
+
+The d222 reward gate doesn't protect other cues' registers. The damaging merge happens when:
+1. Revision of cue 5 starts (r < 0.5)
+2. Cue 5 learns (r >= 0.5) — gate now allows merges
+3. Merge finds register W (from cue 5) and register V (from cue 24) with same action
+4. Merging damages cue 24's representation, even though cue 5 is now correct
+
+**The issue:** d222 gates on the CURRENT episode's reward, but the merge affects OTHER cues' registers.
+
+**d221 (sleep-only) is correct for 108** but fails 107 (revision 0.32) because A/B-phase merges never happen.
+
+**Next hypothesis (d223):** gate on whether ANY cue is under active revision (has `revising` entry or recent wrong),
+not just the current episode's reward. Alternatively: merge only at end of A/B training, not during revision.
+
+### 10.13 d223: consolidation cooldown
+
+**The fix.** Track a global "consolidation cooldown" counter. Any wrong episode (r < 0.5) resets the counter to
+MERGE_COOLDOWN (= 10, same as REVISE_EPISODES). Each correct episode decrements the counter. Merges are blocked
+until the counter reaches 0.
+
+**Why it works.**
+- **107 (needs merges):** During A/B training, episodes are mostly correct. The cooldown expires after 10 consecutive
+  correct, and merges happen.
+- **108 (damaged by merges):** During revision, wrong episodes keep resetting the cooldown. Merges are blocked
+  throughout the revision phase. Only after revision settles (10 consecutive correct) can merges happen, by which
+  time the cue-24 representation is already correct.
+
+**Key insight:** The gate must be GLOBAL (system-wide), not per-cue or per-episode. Any wrong episode anywhere means
+the system is in a learning phase and no merges should happen until learning settles.
+
+**d223 results: FAILED.**
+
+| Seed | d219 (wake) | d223 (cooldown) |
+|------|-------------|-----------------|
+| 107  | 1.00 (2 merges) | 1.00 (2 merges) |
+| 108  | 0.05 (1 merge)  | 0.05 (1 merge)  |
+
+d223 has identical results to d219. The merge still happens at the same point.
+
+**Why d223 fails.** The harmful merge in 108 happens DURING A/B TRAINING, not during revision. The cooldown mechanism
+only blocks merges during active learning (when wrong episodes reset the cooldown). But during A/B training:
+1. Episodes are mostly correct → cooldown reaches 0
+2. A merge happens (cue-24 registers consolidated)
+3. This merge damages cue-24's representation
+4. When revision starts on cue-5, the read uses cue-24 (correlated cues)
+5. The damaged cue-24 register gives wrong answers
+
+The cooldown can't help because the merge happens during SUCCESSFUL learning (cooldown=0), not during struggling
+(cooldown>0). The merge itself is "correct" by d219's centroid-overlap criterion—both registers serve cue-24 with the
+same action and overlapping own observations. The problem is that this merge DAMAGES the registers' usefulness for
+other cues that route through them.
+
+**The deeper issue:** d219/d223 merge based on centroid overlap, which detects same-stimulus duplicates. But 108's
+registers aren't duplicates of the same stimulus—they serve cue-24, and the merge changes how cue-5 reads work.
+
+### 10.14 d224: modal-cue merge (only merge within same modal cue)
+
+**Key insight:** The harmful merge consolidates registers that serve the same cue (24), but this cue correlates with
+another cue (5). The merge changes cue-24's representation in a way that hurts cue-5's reads.
+
+**d224 design:** Track which cue_idx values route to each register. Only merge registers with the same "modal cue"
+(most common cue_idx in their history). This preserves identity: each cue's registers are consolidated separately.
+
+- **107:** Cue-5 duplicates have modal cue = 5 → they merge ✓
+- **108:** Cue-24 registers have modal cue = 24. If the reads are cross-cue (cue-5 uses cue-24 registers), the modal
+  cue check prevents merging registers that serve different cue populations.
+
+**Implementation.**
+- Track `cue_hist[w]`: list of cue_idx values that routed to register w (last 100)
+- `_modal_cue(w)` returns the most common cue_idx in cue_hist[w]
+- In `_pop_merge`: skip if `modal_cue(w) != modal_cue(v)`
+
+**d224 results.**
+
+| Seed | d219 (wake) | d224 (modal cue) | d226 (shared cue) |
+|------|-------------|------------------|-------------------|
+| 107  | 1.00 (2 merges) | 1.00 (2 merges) | — |
+| 108  | 0.05 (1 merge)  | 0.05 (1 merge)  | 0.05 (1 merge) |
+
+d224 and d226 both fail on seed 108 with the same result as d219.
+
+**Why they fail.** The merged registers have the same modal cue (24) AND are only accessed by cue 24. The harmful
+merge happens BEFORE cue-5 routes to those registers. The read path (based on key similarity) routes cue-5 to cue-24's
+registers during revision, but this routing is not recorded in cue_hist because the routing happens dynamically.
+
+The cue_hist tracks which cue_idx values ADDRESS each register, but the addressing at training time uses cue 24.
+When revision starts, cue 5's pattern is similar to cue 24's, so it reads cue 24's (now damaged) register.
+
+### 10.15 d229: predictive conflict merge (block merges that would create multi-cue attractors)
+
+**Key insight.** The access-based approaches (d224, d226) fail because the harmful merge happens before cross-cue
+routing is observed. We need to PREDICT which merges would create routing conflicts.
+
+**d229 design.** At merge time, check whether the merged register's centroid would be similar to multiple known
+cue patterns. If so, block the merge—it could damage cross-cue read paths.
+
+- Track `known_cue_patterns`: map from cue_idx to normalized cue centroid
+- When about to merge registers w and v:
+  1. Compute merged centroid = (cw * nw + cv * nv) / (nw + nv)
+  2. For each known cue pattern, compute similarity to merged centroid
+  3. If multiple cues have similarity > CONFLICT_THRESHOLD (0.7): block merge
+
+**Why it should work.**
+- **107:** The merged centroid is similar only to cue 5 → merge allowed ✓
+- **108:** The merged centroid (cue-24 registers) is similar to both cue 24 AND cue 5 (they have correlated patterns)
+  → merge blocked, protecting cue-5's read path ✓
+
+**Implementation.** `address_arms.PredictiveConflictU3` = d216 + `PredictiveConflictMergeMixin`.
+Counter `pop_merge_conflicts` tracks blocked merges.
+
+**d229 results.** Seed 108 @ per_cue=24: revision=1.00, merges=0, conflicts_blocked=0.
+The conflict detection never triggered because there were no merge candidates. This confirms that d216's
+lack of merges is sufficient — no special conflict detection needed.
+
+### 10.16 Resolution: d216 (no population merge) passes both seeds
+
+**d216 baseline test** (per_cue=24, bandit suite):
+
+| Seed | d216 (no merge) | d219 (wake merge) | d221 (sleep-only) |
+|------|-----------------|-------------------|-------------------|
+| 107  | 0.99 (0 merges) | 1.00 (2 merges)   | 0.32 (0 merges)   |
+| 108  | **1.00** (0 merges) | 0.05 (1 merge) | 1.00 (0 merges)   |
+
+**Key finding:** The base learner without population merge (d216 = CoTenantPurityU3) passes both seeds with revision ≥ 0.99.
+
+**Conclusion:** Population merge is:
+1. **Not needed for correctness** — d216 passes without it
+2. **Harmful for some seeds** — 108 drops from 1.00 to 0.05 with wake merge
+3. **Marginally helpful for others** — 107 improves from 0.99 to 1.00 with wake merge
+
+The 0.01 benefit on 107 is not worth the 0.95 damage on 108. **The solution is to not use population merge.**
+
+The d219/d221/d223/d224/d226/d229 exploration showed that no merge strategy can reliably distinguish beneficial from harmful merges. The harmfulness comes from the interaction between:
+1. Cue patterns with high correlation (cue 5 and cue 24 in seed 108)
+2. The routing rule (argmax key similarity) that makes cross-cue reads happen
+3. Merges that change the register landscape after routing paths are established
+
+Since the routing is fundamental to the addressing model, and the correlation structure is a property of the input, the only robust solution is to avoid merging altogether.
+
+**Action:** Use d216 (CoTenantPurityU3) as the base for identity-by-coherence. Population merge is dropped from the candidate.

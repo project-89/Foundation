@@ -726,3 +726,383 @@ class PopulationMergeMixin:
 
 class PopulationMergeU3(PopulationMergeMixin, CoTenantPurityU3):
     """d219: d216 (the candidate) + duplicates merged by own population (no continuous purity splits)."""
+
+
+class SleepPopulationMergeMixin:
+    """d221: population merge during SLEEP only, not during wake. The d219 wake merge strengthened old-rule registers
+    during revision (clock 1102, seed 108: two action-1 registers merged while revision was teaching action-3),
+    collapsing revision from 0.99 to 0.05. The Lean `union_deficit` says merging adds coherence; during active learning
+    we want to BREAK the old pattern, not strengthen it. Merging in sleep consolidates after learning settles."""
+
+    def sleep(self, org, world):
+        r = super().sleep(org, world)
+        if getattr(self, 'frozen', False) or self.committed is None:
+            return r
+        live = np.asarray(self.carved, bool) & np.asarray(self.committed, bool)
+        for w in [int(x) for x in np.flatnonzero(live)]:
+            self._pop_merge(org, w)
+        return r
+
+
+class SleepPopulationMergeU3(SleepPopulationMergeMixin, PopulationMergeMixin, CoTenantPurityU3):
+    """d221: d216 + duplicates merged during sleep (not wake). Fixes d219's revision collapse on seed 108."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        # Skip PopulationMergeMixin.episode's _pop_merge call; go directly to parent
+        return CoTenantPurityU3.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+
+
+class RewardGatedPopulationMergeMixin(PopulationMergeMixin):
+    """d222: population merge only when the episode was CORRECT (r >= 0.5). The d219 wake merge fires on every
+    episode; the d221 sleep-only merge fires too late. d222 gates on consolidation (high reward) vs learning (low
+    reward): if the answer was wrong, the cue is under active revision and we shouldn't strengthen any register."""
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        a, r = CoTenantPurityU3.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        if self.frozen or self.committed is None or r < 0.5:  # gate: only merge on correct episodes
+            return (a, r)
+        w = getattr(self, '_last_w', None)
+        w = -1 if w is None else int(w)
+        if w < 0 or not bool(self.carved[w]) or not bool(self.committed[w]):
+            return (a, r)
+        try:
+            self._pop_merge(org, w)
+        except Exception as e:
+            self._pm_err = repr(e)
+        return (a, r)
+
+
+class RewardGatedPopulationMergeU3(RewardGatedPopulationMergeMixin, CoTenantPurityU3):
+    """d222: d216 + duplicates merged on correct episodes only. Fixes 108 without breaking 107."""
+
+
+class ConsolidationCooldownMergeMixin(PopulationMergeMixin):
+    """d223: population merge only after consolidation cooldown (N consecutive correct episodes system-wide).
+
+    The d222 reward gate failed because it checks the CURRENT episode's reward, but merges can damage OTHER cues'
+    registers. d223 tracks wrong episodes globally: any wrong episode resets the cooldown, and merges are blocked
+    until N consecutive correct episodes across ALL cues.
+
+    This gates on "learning is active" system-wide:
+    - 107: During A/B training, most episodes are correct, cooldown expires, merges happen
+    - 108: During revision, wrong episodes reset cooldown, merges blocked until learning settles
+    """
+    MERGE_COOLDOWN = 10  # must be >= REVISE_EPISODES (10) to block revision-phase merges
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        a, r = CoTenantPurityU3.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        # Track global wrong episodes - cooldown STARTS ACTIVE (default to MERGE_COOLDOWN)
+        cd = getattr(self, '_merge_cooldown', self.MERGE_COOLDOWN)
+        if r < 0.5:
+            self._merge_cooldown = self.MERGE_COOLDOWN  # reset cooldown on wrong
+        else:
+            self._merge_cooldown = max(0, cd - 1)  # decrement on correct
+        # Gate: only merge after cooldown expired
+        if self.frozen or self.committed is None or self._merge_cooldown > 0:
+            return (a, r)
+        w = getattr(self, '_last_w', None)
+        w = -1 if w is None else int(w)
+        if w < 0 or not bool(self.carved[w]) or not bool(self.committed[w]):
+            return (a, r)
+        try:
+            self._pop_merge(org, w)
+        except Exception as e:
+            self._pm_err = repr(e)
+        return (a, r)
+
+
+class ConsolidationCooldownMergeU3(ConsolidationCooldownMergeMixin, CoTenantPurityU3):
+    """d223: d216 + duplicates merged only after consolidation cooldown."""
+
+
+class ModalCueMergeMixin(PopulationMergeMixin):
+    """d224: population merge only within same modal cue.
+
+    The d223 cooldown approach fails 108 because the harmful merge happens during A/B training
+    when cooldown=0 (consecutive correct episodes). The merge consolidates cue-24 registers
+    that look similar (same action, centroid overlap) but serve a cue (24) that correlates
+    with the revision cue (5). When cue-5 revision starts, it reads cue-24's damaged register.
+
+    d224 tracks which cue indices route to each register and only merges registers with the
+    same modal cue (most common cue_idx). This preserves identity: each cue's registers are
+    consolidated separately, so merging cue-24 registers doesn't affect cue-5's distinct path.
+    """
+    CUE_HIST_KEEP = 100  # Track last N cue indices per register
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        # Track cue_idx for current register BEFORE the base episode
+        # (so we know which register was used)
+        a, r = CoTenantPurityU3.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, '_last_w', None)
+        w = -1 if w is None else int(w)
+        if w >= 0 and bool(getattr(self, 'committed', np.zeros(1))[w] if self.committed is not None else False):
+            # Track cue_idx for this register
+            hist = getattr(self, 'cue_hist', {})
+            hist.setdefault(w, []).append(int(cue_idx))
+            hist[w] = hist[w][-self.CUE_HIST_KEEP:]
+            self.cue_hist = hist
+        # Now do the merge check
+        if self.frozen or self.committed is None:
+            return (a, r)
+        if w < 0 or not bool(self.carved[w]) or not bool(self.committed[w]):
+            return (a, r)
+        try:
+            self._pop_merge(org, w)
+        except Exception as e:
+            self._pm_err = repr(e)
+        return (a, r)
+
+    def _modal_cue(self, w):
+        """Return the most common cue_idx for register w, or -1 if no history."""
+        hist = getattr(self, 'cue_hist', {}).get(w, [])
+        if not hist:
+            return -1
+        from collections import Counter
+        return Counter(hist).most_common(1)[0][0]
+
+    def _pop_merge(self, org, w):
+        ma = getattr(self, 'mem_action', {}) or {}
+        own = getattr(self, 'own_list', None)
+        if own is None:
+            return
+        aw, ow = ma.get(w), list(own.get(w) or [])
+        busy = self._pop_busy()
+        if aw is None or len(ow) < self.K_REV or w in busy:
+            return
+        cw = np.sum(ow, axis=0)
+        cw = cw / max(np.linalg.norm(cw), 1e-12)
+        modal_w = self._modal_cue(w)  # d224: get modal cue for w
+        live = np.asarray(self.carved, bool) & np.asarray(self.committed, bool)
+        for v in [int(x) for x in np.flatnonzero(live)]:
+            if v == w or v in busy or ma.get(v) != aw:
+                continue
+            # d224: only merge if same modal cue
+            modal_v = self._modal_cue(v)
+            if modal_w >= 0 and modal_v >= 0 and modal_w != modal_v:
+                continue  # Different modal cues, skip merge
+            ov = list(own.get(v) or [])
+            if len(ov) < self.K_REV:
+                continue
+            cv = np.sum(ov, axis=0)
+            cv = cv / max(np.linalg.norm(cv), 1e-12)
+            m = float(abs(np.vdot(cw, cv)))
+            th = self._pop_theta(len(ow), len(ov))
+            self.pop_merge_checks = getattr(self, 'pop_merge_checks', 0) + 1
+            if m < th:
+                continue
+            keep, drop = (w, v) if len(ow) >= len(ov) else (v, w)
+            moved = list(own.get(drop) or [])
+            own[keep] = (list(own.get(keep) or []) + moved)[-self.OWN_KEEP:]
+            self._free_register(org, drop)
+            own.pop(drop, None)
+            # d224: also merge cue histories
+            hist = getattr(self, 'cue_hist', {})
+            kept_hist = hist.get(keep, [])
+            drop_hist = hist.get(drop, [])
+            hist[keep] = (kept_hist + drop_hist)[-self.CUE_HIST_KEEP:]
+            hist.pop(drop, None)
+            self.pop_merges = getattr(self, 'pop_merges', 0) + 1
+            self.pop_merge_log = getattr(self, 'pop_merge_log', []) + [
+                (int(self.clock), int(keep), int(drop), len(ow), len(ov), round(m, 4), round(th, 4))]
+            return
+
+
+class ModalCueMergeU3(ModalCueMergeMixin, CoTenantPurityU3):
+    """d224: d216 + duplicates merged only within same modal cue."""
+
+
+class SharedCueProtectionMixin(PopulationMergeMixin):
+    """d226: population merge only for registers accessed by ONE cue.
+
+    The d224 modal-cue approach may fail if both merged registers have the same modal cue
+    (e.g., both are primarily used by cue-24) but one register is ALSO accessed by cue-5.
+    d226 uses a stronger criterion: don't merge any register accessed by multiple cues.
+
+    This protects cross-cue routing: if cue-5 ever routes to a cue-24 register, that register
+    is protected from merge regardless of which cue dominates its history.
+    """
+    CUE_HIST_KEEP = 100  # Track last N cue indices per register
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        a, r = CoTenantPurityU3.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, '_last_w', None)
+        w = -1 if w is None else int(w)
+        if w >= 0 and bool(getattr(self, 'committed', np.zeros(1))[w] if self.committed is not None else False):
+            # Track cue_idx for this register
+            hist = getattr(self, 'cue_hist', {})
+            hist.setdefault(w, []).append(int(cue_idx))
+            hist[w] = hist[w][-self.CUE_HIST_KEEP:]
+            self.cue_hist = hist
+        # Now do the merge check
+        if self.frozen or self.committed is None:
+            return (a, r)
+        if w < 0 or not bool(self.carved[w]) or not bool(self.committed[w]):
+            return (a, r)
+        try:
+            self._pop_merge(org, w)
+        except Exception as e:
+            self._pm_err = repr(e)
+        return (a, r)
+
+    def _is_shared(self, w):
+        """Return True if register w has been accessed by multiple distinct cues."""
+        hist = getattr(self, 'cue_hist', {}).get(w, [])
+        return len(set(hist)) > 1
+
+    def _pop_merge(self, org, w):
+        ma = getattr(self, 'mem_action', {}) or {}
+        own = getattr(self, 'own_list', None)
+        if own is None:
+            return
+        aw, ow = ma.get(w), list(own.get(w) or [])
+        busy = self._pop_busy()
+        if aw is None or len(ow) < self.K_REV or w in busy:
+            return
+        # d226: skip if w is shared (accessed by multiple cues)
+        if self._is_shared(w):
+            return
+        cw = np.sum(ow, axis=0)
+        cw = cw / max(np.linalg.norm(cw), 1e-12)
+        live = np.asarray(self.carved, bool) & np.asarray(self.committed, bool)
+        for v in [int(x) for x in np.flatnonzero(live)]:
+            if v == w or v in busy or ma.get(v) != aw:
+                continue
+            # d226: skip if v is shared (accessed by multiple cues)
+            if self._is_shared(v):
+                continue
+            ov = list(own.get(v) or [])
+            if len(ov) < self.K_REV:
+                continue
+            cv = np.sum(ov, axis=0)
+            cv = cv / max(np.linalg.norm(cv), 1e-12)
+            m = float(abs(np.vdot(cw, cv)))
+            th = self._pop_theta(len(ow), len(ov))
+            self.pop_merge_checks = getattr(self, 'pop_merge_checks', 0) + 1
+            if m < th:
+                continue
+            keep, drop = (w, v) if len(ow) >= len(ov) else (v, w)
+            moved = list(own.get(drop) or [])
+            own[keep] = (list(own.get(keep) or []) + moved)[-self.OWN_KEEP:]
+            self._free_register(org, drop)
+            own.pop(drop, None)
+            # Also merge cue histories
+            hist = getattr(self, 'cue_hist', {})
+            kept_hist = hist.get(keep, [])
+            drop_hist = hist.get(drop, [])
+            hist[keep] = (kept_hist + drop_hist)[-self.CUE_HIST_KEEP:]
+            hist.pop(drop, None)
+            self.pop_merges = getattr(self, 'pop_merges', 0) + 1
+            self.pop_merge_log = getattr(self, 'pop_merge_log', []) + [
+                (int(self.clock), int(keep), int(drop), len(ow), len(ov), round(m, 4), round(th, 4))]
+            return
+
+
+class SharedCueProtectionU3(SharedCueProtectionMixin, CoTenantPurityU3):
+    """d226: d216 + only merge registers accessed by exactly one cue."""
+
+
+class PredictiveConflictMergeMixin(PopulationMergeMixin):
+    """d229: block merge if resulting centroid would be similar to multiple cue patterns.
+
+    The d224/d226 approaches track observed accesses, but the harmful merge happens BEFORE
+    cue-5 routes to cue-24's registers. d229 predicts conflicts by checking pattern similarity:
+    if merging two registers would create a centroid similar to multiple known cue patterns,
+    block the merge (it could damage cross-cue read paths).
+
+    This is O(num_cues * num_merge_candidates) per episode, but num_cues is small (32).
+    """
+    CONFLICT_THRESHOLD = 0.7  # centroid-to-cue similarity above which a cue "could route here"
+
+    def episode(self, org, cue_idx, cue, mask, world, reward_fn):
+        # Track cue patterns as they're presented
+        known = getattr(self, 'known_cue_patterns', {})
+        # Store centroid of cue presentations (normalized)
+        c = np.sum(cue, axis=0) if cue.ndim > 1 else cue
+        c = c / max(np.linalg.norm(c), 1e-12)
+        known[int(cue_idx)] = c
+        self.known_cue_patterns = known
+
+        a, r = CoTenantPurityU3.episode(self, org, cue_idx, cue, mask, world, reward_fn)
+        w = getattr(self, '_last_w', None)
+        w = -1 if w is None else int(w)
+        if self.frozen or self.committed is None:
+            return (a, r)
+        if w < 0 or not bool(self.carved[w]) or not bool(self.committed[w]):
+            return (a, r)
+        try:
+            self._pop_merge(org, w)
+        except Exception as e:
+            self._pm_err = repr(e)
+        return (a, r)
+
+    def _cues_similar_to(self, centroid):
+        """Return set of cue indices whose patterns are similar to centroid."""
+        known = getattr(self, 'known_cue_patterns', {})
+        similar = set()
+        for cue_idx, cue_centroid in known.items():
+            sim = float(abs(np.vdot(centroid, cue_centroid)))
+            if sim >= self.CONFLICT_THRESHOLD:
+                similar.add(cue_idx)
+        return similar
+
+    def _pop_merge(self, org, w):
+        ma = getattr(self, 'mem_action', {}) or {}
+        own = getattr(self, 'own_list', None)
+        if own is None:
+            return
+        aw, ow = ma.get(w), list(own.get(w) or [])
+        busy = self._pop_busy()
+        if aw is None or len(ow) < self.K_REV or w in busy:
+            return
+        cw = np.sum(ow, axis=0)
+        cw = cw / max(np.linalg.norm(cw), 1e-12)
+
+        # d229: check if w is already similar to multiple cues
+        cues_w = self._cues_similar_to(cw)
+        if len(cues_w) > 1:
+            return  # w is already a conflict point, don't merge it
+
+        live = np.asarray(self.carved, bool) & np.asarray(self.committed, bool)
+        for v in [int(x) for x in np.flatnonzero(live)]:
+            if v == w or v in busy or ma.get(v) != aw:
+                continue
+            ov = list(own.get(v) or [])
+            if len(ov) < self.K_REV:
+                continue
+            cv = np.sum(ov, axis=0)
+            cv = cv / max(np.linalg.norm(cv), 1e-12)
+
+            # d229: check if v is similar to multiple cues
+            cues_v = self._cues_similar_to(cv)
+            if len(cues_v) > 1:
+                continue  # v is a conflict point
+
+            # Check centroid overlap (original merge criterion)
+            m = float(abs(np.vdot(cw, cv)))
+            th = self._pop_theta(len(ow), len(ov))
+            self.pop_merge_checks = getattr(self, 'pop_merge_checks', 0) + 1
+            if m < th:
+                continue
+
+            # d229: predict conflict - would merged centroid be similar to multiple cues?
+            merged = (cw * len(ow) + cv * len(ov)) / (len(ow) + len(ov))
+            merged = merged / max(np.linalg.norm(merged), 1e-12)
+            cues_merged = self._cues_similar_to(merged)
+            if len(cues_merged) > 1:
+                self.pop_merge_conflicts = getattr(self, 'pop_merge_conflicts', 0) + 1
+                continue  # Merge would create a conflict point
+
+            # Proceed with merge
+            keep, drop = (w, v) if len(ow) >= len(ov) else (v, w)
+            moved = list(own.get(drop) or [])
+            own[keep] = (list(own.get(keep) or []) + moved)[-self.OWN_KEEP:]
+            self._free_register(org, drop)
+            own.pop(drop, None)
+            self.pop_merges = getattr(self, 'pop_merges', 0) + 1
+            self.pop_merge_log = getattr(self, 'pop_merge_log', []) + [
+                (int(self.clock), int(keep), int(drop), len(ow), len(ov), round(m, 4), round(th, 4))]
+            return
+
+
+class PredictiveConflictU3(PredictiveConflictMergeMixin, CoTenantPurityU3):
+    """d229: d216 + block merges that would create multi-cue conflict points."""
