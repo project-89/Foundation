@@ -408,6 +408,72 @@ class _MatchTracking:
         return win
 
 
+class _MaturityVigilance:
+    """MATURITY VIGILANCE (DESIGN 11.24; OSCILLATORY_BIOLOGY.md Lesson 12). A carved winner is accepted at the
+    calibrated vigilance (0.401) while its key is young, and at V_WRITE once it is mature (n_acc >= N_MATURE), whatever
+    the trial's outcome. A consolidated register is joined, keyed and written only by cues that match it strongly;
+    weaker matches search on, to a fresh register or a better-matching one. Biology: the modification threshold rises
+    with a synapse's history (BCM; metaplasticity). Otherwise the base arm's search, step for step; evaluation is
+    unchanged."""
+    v_write = V_WRITE
+    n_mature = N_MATURE
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        if not learn:
+            return _W1Address.find_or_assign_register(self, cue, mask, learn, rng)
+        cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        cue2, mask2 = cue[None, :], mask[None, :]
+        regs = self._registers()
+        mu = np.zeros(self.organism.N)
+        resets = 0
+        w, rec = self._compete(cue2, mask2, mu, rng, first=True)
+        while True:
+            win = self._winner(rec)
+            vig = self.v_write if self.n_acc[win] >= self.n_mature else self.vigilance
+            if not self.carved[win] or self.key_match(cue, mask, regs[win]) >= vig:
+                ok = True
+                break
+            if resets >= self.max_resets:
+                ok = False
+                break
+            mu = mu.copy()
+            mu[regs[win]] -= self.search_quench
+            resets += 1
+            w, rec = self._compete(cue2, mask2, mu, rng, first=False)
+        self._mu_search, self._accepted, self._search_out = mu, ok, (w, rec)
+        st = self.addr_stats
+        st["searches"] += 1
+        st["resets"] += resets
+        st["no_accept"] += int(not ok)
+        if ok:
+            st["carved_events"] += int(not self.carved[win])
+            self._crm(rec, regs[win], win)
+            self.carved[win] = True
+            self.next_register = int(self.carved.sum())
+        return win
+
+
+@dataclass
+class LVAddressCcalL4MV(_MaturityVigilance, LVAddressCcalL4):
+    """lv-resC-cal-L4 with maturity vigilance."""
+
+
+@dataclass
+class SRAddressCcalL4MV(_MaturityVigilance, SRAddressCcalL4):
+    """sr-resC-cal-L4 with maturity vigilance."""
+
+
+# d243's secondary threshold (rule declared in DESIGN 11.24 before any d243 run): a mature register accepts only
+# matches typical of its own cue, the 5th percentile of own-cue matches for 16-presentation keys (0.5833).
+V_OWN = 0.583
+
+
+@dataclass
+class LVAddressCcalL4MV583(_MaturityVigilance, LVAddressCcalL4):
+    """lv-resC-cal-L4 with maturity vigilance at V_OWN."""
+    v_write = V_OWN
+
+
 @dataclass
 class LVAddressCcalL4MT(_MatchTracking, LVAddressCcalL4):
     """lv-resC-cal-L4 with match tracking."""

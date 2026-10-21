@@ -3847,3 +3847,69 @@ above V_WRITE and are revised in place, as designed; similar is reported with no
 Replication (declared 2026-10-21 after d241 launched and before any of its retain results were read): if M1 holds,
 lv-resC-cal-L4-MT and its twin lv-resC-cal-L4 run memorize and retain on FRESH seeds 109-116 (never used in v15), with
 M1's criterion (MT retain >= 5/8) and M3's memorize criterion (MT native within 0.05 of the twin's) as the test.
+
+- Results (2026-10-21; commit 1ac9a82fb; memorize, retain and ladder on all 8 seeds; similar still running):
+
+  | arm | memorize native (pass) | leak | retain pass | B after B | A kept (mean; per seed) | revise pass | A12 (pass) |
+  |---|---|---|---|---|---|---|---|
+  | lv-resC-cal-L4-MT | 0.950 (8/8) | 0.12 | 3/8 | 0.94 | 0.76; 1.00 0.64 0.83 0.68 0.70 0.84 0.77 0.64 | 3/8 | 0.844 (7/8) |
+  | twin lv-resC-cal-L4 | 0.907 (8/8) | 0.12 | 1/8 | 0.91 | 0.49 | 4/8 | 0.832 (8/8) |
+  | sr-resC-cal-L4-MT | 0.965 (8/8) | 0.12 | 2/8 | 0.82 | 0.66 | 6/8 | 0.809 (7/8) |
+  | twin sr-resC-cal-L4 | 0.971 (8/8) | 0.12 | 0/8 | 0.89 | 0.28 | 7/8 | 0.782 (7/8) |
+  | lv-resQ-cal-MT | 0.985 (8/8) | 0.22 | 1/8 | 0.75 | 0.64 | 2/8 | 0.772 (6/8) |
+  | twin lv-resQ-cal | 0.951 (8/8) | 0.23 | 0/8 | 0.83 | 0.12 | 4/8 | 0.754 (4/8) |
+
+  Match tracking fired 6-33 times per retain run.
+- Declared predictions. M1 FAILS (3/8). M2 HOLDS: A kept rises by 0.27, 0.38 and 0.52. M3 HOLDS: memorize is unchanged or
+  better (+0.04, -0.01, +0.03), and A12 passes 7, 7 and 6 against 8, 7 and 4. M4 FAILS: lv-resQ-cal-MT revises on 2/8
+  against its twin's 4/8 (the other two arms are within 1). M5 FAILS: restoring A still adds >= 0.10 on 6/8 seeds
+  (0.00 0.22 0.09 0.13 0.17 0.17 0.17 0.28). The replication is not run (M1 failed).
+- Where the rest of the damage comes from (probe_d242_writes.py, after the result; artifacts/v014_dev/d242_write_probe).
+  The probe logs, for each B trial in the MT arms, the register written and why. Writes into registers carved during A
+  still happen by four paths. Counts are per run for lv-resC-cal-L4-MT; sr is similar:
+  - success in place: 0-21. B's answer happened to equal the register's, so match tracking never sees an error, and
+    the key update and EP write drag the key toward the B cue (the misroutes, home share down to 0.79-0.83).
+  - revised in place at a strong match (>= V_WRITE): 0-15.
+  - young (duplicate) registers: 0-14.
+  - re-filed into another A register: 0-6. ARTMAP's raised vigilance only has to beat the first register's match.
+  A single overwrite of an A home costs one cue (0.17 of A): seed 105 had one strong-match revision and lost 0.17.
+- Reading. Match tracking is the right idea, applied too narrowly. It protects a mature register only when an error
+  shows up, while key drift arrives through successes and through re-filed searches that land on another mature
+  register. Its gains are large (A kept +0.27 to +0.52 and better memorize, from fewer A-A collisions) but not enough
+  to keep old memories on most seeds.
+
+### 11.24 d243: consolidated registers accept only strong matches (maturity vigilance; predictions committed before the run)
+
+The narrow point of 11.23: a mature register should not be joined, keyed or written by a cue it barely recognizes,
+whatever the outcome. Biology: the threshold for modifying a synapse rises with its history. In BCM theory the
+modification threshold slides up with the neuron's past activity (Bienenstock, Cooper & Munro 1982). Prior activity
+raises the bar for later plasticity (metaplasticity: Abraham & Bear 1996). Consolidated synapses are stable
+(complex-synapse models: Fusi, Drew & Abbott 2005; Benna & Fusi 2016). OSCILLATORY_BIOLOGY.md Lesson 12.
+
+Rule (physical_filing._MaturityVigilance). In the search, a carved winner needs key_match >= 0.401 while young and
+>= V_MATURE once mature (n_acc >= N_MATURE = 8). A weaker match searches on, so a mature register is never joined,
+keyed or written by it. No match tracking. Evaluation is unchanged, and until a register matures the arm is its twin
+step for step (--quick memorize and retain, seed 101, sr-resC-cal-L4: identical).
+
+Thresholds from calibrate_vigilance.json, declared here before any d243 run:
+- PRIMARY V_MATURE = V_WRITE = 0.540: the midpoint of own-cue p05 and other-cue p99 at n = 16, as in 11.23.
+- SECONDARY V_MATURE = V_OWN = 0.583: the own-cue p05 at n = 16. A mature register accepts only matches typical of
+  its own cue, which rejects 5% of its own presentations (more duplicates) and nearly every other cue.
+
+Arms: lv-resC-cal-L4-MV (primary), lv-resC-cal-L4-MV583, sr-resC-cal-L4-MV; twins lv-resC-cal-L4 and sr-resC-cal-L4
+(d238). Suites memorize, retain and ladder (similar dropped for time), seeds 101-108. Plus the d240 probe on
+lv-resC-cal-L4-MV.
+
+Declared predictions (scored by analyze_d237.py):
+- V1 (primary): lv-resC-cal-L4-MV passes retain on >= 5/8 seeds. V1b: lv-resC-cal-L4-MV583 passes retain on >= 5/8.
+- V2: mean A kept >= 0.80 in lv-resC-cal-L4-MV and sr-resC-cal-L4-MV. V2b: the same for lv-resC-cal-L4-MV583.
+- V3, no cost to filing: every MV arm keeps its twin's memorize native within 0.05 and passes A12 on at least the
+  twin's count minus 1 (the duplicate cost of rejecting own cues).
+- V4: every MV arm passes revise on at least its twin's count minus 1.
+- V5, the mechanism: in the probe of lv-resC-cal-L4-MV, at most 5% of B's accepted presentations land in an A register
+  on >= 6/8 seeds, and restoring A adds < 0.10 on >= 6/8 seeds.
+
+Expected failure mode, stated in advance: strong-match collisions (>= V_MATURE) are not blocked, and one costs a cue.
+If V5's collision part holds and V1 fails, the remaining loss is strong collisions plus young duplicates. That is the
+limit of a key-match test with these keys, and points at key selectivity (sparser, larger registers) rather than at
+filing rules.

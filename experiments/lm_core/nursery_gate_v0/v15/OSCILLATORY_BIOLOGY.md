@@ -359,6 +359,24 @@ whether the physics then keeps old memories (retain >= 5/8 on the competition-on
 collision costs them up to a fifth of the first set. The rule is not about physical addressing. It is about what an
 error means.
 
+**Result (d241).** Old-memory retention rose from 0.49 to 0.76 (and 0.28 -> 0.66, 0.12 -> 0.64 in the other arms),
+with no cost to new learning. But it passed the full retention test on only 3 of 8 seeds. A write log showed why. Most
+of the remaining damage arrives *without* an error: a new cue that happens to share the old memory's answer is written
+into the old register as a success, and that slowly drags the register's key toward the new cue.
+
+### Lesson 12 — Consolidated memories raise their own bar for change
+
+**Biology.** The threshold for modifying a synapse is not fixed. In BCM theory it slides upward with the neuron's
+history of activity (Bienenstock, Cooper & Munro 1982) **[established as theory; supported]**. Prior activity changes
+how easily later plasticity is induced (metaplasticity; Abraham & Bear 1996) **[supported]**. Models in which synapses
+move into progressively more stable internal states explain how memories can last while the system keeps learning
+(Fusi, Drew & Abbott 2005; Benna & Fusi 2016) **[theory]**.
+
+**For us [mapping] (d243, pre-registered).** Once a register is mature (8 presentations), it accepts only cues that
+match its key strongly (0.540, or 0.583 in a stricter arm, both from the calibration), *whatever the outcome*. Weaker
+matches look elsewhere. This closes the success path that match tracking left open. It does not close strong-match
+collisions, which only better keys can prevent.
+
 ## References
 
 Cited from the author's knowledge, not re-fetched tonight. The works are standard, but check volume and page numbers before
@@ -369,7 +387,11 @@ any external use.
 - Bastos AM et al. (2015). Visual areas exert feedforward and feedback influences through distinct frequency channels.
   *Neuron* 85:390.
 - Bouton ME (2004). Context and behavioral processes in extinction. *Learn Mem* 11:485.
+- Abraham WC, Bear MF (1996). Metaplasticity: the plasticity of synaptic plasticity. *TINS* 19:126.
 - Beggs JM, Plenz D (2003). Neuronal avalanches in neocortical circuits. *J Neurosci* 23:11167.
+- Benna MK, Fusi S (2016). Computational principles of synaptic memory consolidation. *Nat Neurosci* 19:1697.
+- Bienenstock EL, Cooper LN, Munro PW (1982). Theory for the development of neuron selectivity: orientation
+  specificity and binocular interaction in visual cortex. *J Neurosci* 2:32.
 - Bittner KC et al. (2017). Behavioral time scale synaptic plasticity underlies CA1 place fields. *Science* 357:1033.
 - Buzsáki G (2006). *Rhythms of the Brain*. Oxford UP. Buzsáki G, Draguhn A (2004). Neuronal oscillations in cortical
   networks. *Science* 304:1926.
@@ -380,6 +402,7 @@ any external use.
 - de Almeida L, Idiart M, Lisman JE (2009). A second function of gamma frequency oscillations: an E%-max
   winner-take-all mechanism selects which cells fire. *J Neurosci* 29:7497.
 - Frey U, Morris RGM (1997). Synaptic tagging and long-term potentiation. *Nature* 385:533.
+- Fusi S, Drew PJ, Abbott LF (2005). Cascade models of synaptically stored memories. *Neuron* 45:599.
 - Fries P (2005). A mechanism for cognitive dynamics: neuronal communication through neuronal coherence. *TICS* 9:474.
   Fries P (2015). Rhythms for cognition: communication through coherence. *Neuron* 88:220.
 - Ge S et al. (2007). A critical period for enhanced synaptic plasticity in newly generated neurons of the adult brain.

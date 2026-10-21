@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Score d237 (DESIGN 11.19, P1-P6), d238 (11.20, Q1-Q4), d239 (11.21, R1-R3) and d241 (11.23, M1-M5) exactly as
-declared, and tabulate every arm.
-usage: analyze_d237.py [--d237 DIR] [--d238 DIR] [--d239 DIR] [--d241 DIR] [--d241-probe DIR]"""
+"""Score d237 (DESIGN 11.19, P1-P6), d238 (11.20, Q1-Q4), d239 (11.21, R1-R3), d241 (11.23, M1-M5) and d243 (11.24,
+V1-V5) exactly as declared, and tabulate every arm.
+usage: analyze_d237.py [--d237 DIR] [--d238 DIR] [--d239 DIR] [--d241 DIR] [--d241-probe DIR] [--d243 DIR]
+                       [--d243-probe DIR]"""
 
 from __future__ import annotations
 
@@ -120,6 +121,8 @@ def main():
     ap.add_argument("--d239", default=os.path.join(ART, "d239_lockin"))
     ap.add_argument("--d241", default=os.path.join(ART, "d241_match_tracking"))
     ap.add_argument("--d241-probe", dest="d241_probe", default=os.path.join(ART, "d241_match_tracking", "probe"))
+    ap.add_argument("--d243", default=os.path.join(ART, "d243_maturity_vigilance"))
+    ap.add_argument("--d243-probe", dest="d243_probe", default=os.path.join(ART, "d243_maturity_vigilance", "probe"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -263,6 +266,47 @@ def main():
         k5 = sum(x < 0.10 for x in gains)
         print(f"M5 probe: restoring A adds < 0.10 on >= 6/8 (lv-resC-cal-L4-MT): {k5}/{len(gains)} "
               f"{[round(x, 3) for x in gains]} -> {'HOLDS' if k5 >= 6 and len(gains) == 8 else 'FAILS'}")
+    r43 = load(a.d243)
+    if r43:
+        V43 = ["lv-resC-cal-L4-MV", "lv-resC-cal-L4-MV583", "sr-resC-cal-L4-MV"]
+        t43 = table(r43, V43)
+        t8_ = t8 if r8 else {}
+        tw = {"lv-resC-cal-L4-MV": t8_.get("lv-resC-cal-L4", {}), "lv-resC-cal-L4-MV583": t8_.get("lv-resC-cal-L4", {}),
+              "sr-resC-cal-L4-MV": t8_.get("sr-resC-cal-L4", {})}
+        print("\n== d243 (maturity vigilance) ==")
+        show(t43)
+        print("\n== d243 predictions (DESIGN 11.24) ==")
+        g = lambda tab, v, suite, key: tab.get(v, {}).get(suite, {}).get(key)  # noqa: E731
+        for name, v in (("V1", "lv-resC-cal-L4-MV"), ("V1b", "lv-resC-cal-L4-MV583")):
+            k = g(t43, v, "retain", "retain_pass") or 0
+            print(f"{name} {v} retain >= 5/8: {k} (twin {g(tw, v, 'retain', 'retain_pass')}) -> "
+                  f"{'HOLDS' if k >= 5 else 'FAILS'}")
+        kept = {v: [k for k in (g(t43, v, "retain", "A_kept") or []) if k is not None] for v in V43}
+        for name, vs in (("V2", ("lv-resC-cal-L4-MV", "sr-resC-cal-L4-MV")), ("V2b", ("lv-resC-cal-L4-MV583",))):
+            ok2 = all(kept[v] and np.mean(kept[v]) >= 0.80 for v in vs)
+            print(f"{name} mean A_kept >= 0.80: " + "; ".join(
+                f"{v} {np.mean(kept[v]):.2f}" if kept[v] else f"{v} -" for v in vs) + f" -> {'HOLDS' if ok2 else 'FAILS'}")
+        ok3, p3 = True, []
+        for v in V43:
+            n_, nt = g(t43, v, "memorize", "native"), g(tw, v, "memorize", "native")
+            a12, a12t = g(t43, v, "ladder", "A12_pass"), g(tw, v, "ladder", "A12_pass")
+            ok3 = ok3 and None not in (n_, nt, a12, a12t) and abs(n_ - nt) <= 0.05 and a12 >= a12t - 1
+            p3.append(f"{v} native {fmt(n_)} vs {fmt(nt)}, A12 {a12} vs {a12t}")
+        print("V3 native within 0.05 and A12 passes >= twin - 1: " + "; ".join(p3) + f" -> {'HOLDS' if ok3 else 'FAILS'}")
+        ok4, p4 = True, []
+        for v in V43:
+            rv, rvt = g(t43, v, "retain", "revise_pass"), g(tw, v, "retain", "revise_pass")
+            ok4 = ok4 and None not in (rv, rvt) and rv >= rvt - 1
+            p4.append(f"{v} {rv} vs {rvt}")
+        print("V4 revise passes >= twin - 1: " + "; ".join(p4) + f" -> {'HOLDS' if ok4 else 'FAILS'}")
+        pr = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(a.d243_probe,
+                                                                          "retain_probe_lv-resC-cal-L4-MV_*.json")))]
+        coll = [r["B_into_A_registers"] / max(r["B_accepted"], 1) for r in pr]
+        gain = [r["A_restoreA"] - r["A_after_B"] for r in pr]
+        k5a, k5b = sum(c <= 0.05 for c in coll), sum(x < 0.10 for x in gain)
+        print(f"V5 probe (lv-resC-cal-L4-MV): collisions <= 0.05 on {k5a}/{len(pr)} {[round(c, 3) for c in coll]}; "
+              f"restoring A adds < 0.10 on {k5b}/{len(pr)} {[round(x, 3) for x in gain]} -> "
+              f"{'HOLDS' if len(pr) == 8 and k5a >= 6 and k5b >= 6 else 'FAILS'}")
 
 
 if __name__ == "__main__":
