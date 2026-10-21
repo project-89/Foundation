@@ -4609,3 +4609,76 @@ Not run; for Michael's choice:
   old home. This would be derived on held-out seeds, then tested. G3's contradiction retirement was an attempt at this
   and rarely fired.
 - Sharper keys, the other open limit.
+
+### 11.35 The race for a revised cue, derived (derive_race.py; part 2's expectations committed before its numbers)
+
+Michael (2026-10-21), on deriving the race before any new mechanism: "yes lets do it".
+
+The canon has the pieces of the race but not the race itself:
+- CompetitiveLatch.lean names it a receipt ("the register with the largest current switches on first").
+- quiet_persists_under_more_load: inhibition can only prevent a switch.
+- 11.20: under CRM keys the competition is a soft winner-take-all.
+- 11.21: the previous presentation's state carries over. The living gap is 1 tu.
+
+Correction to the explanation given Michael after d251: its "up to x1.41" is CompetitiveLatch's room-limit factor for an
+undriven latch. 11.20 already found that filing is not that latch race, so the incumbent's margin is derived again below
+for the driven competition.
+
+**Part 1 (derived; canon parameters and canon-level currents; no run data).**
+- The model is the mean-field amplitude equations of the competition window (organism_w1.fast_drift):
+  - each register's two units sit at amplitude x and are driven in phase by their key current h;
+  - each is loaded by every other register's module power, at 2 lam (mu_h -0.2, g = s = 1, lam 4).
+- Currents are key match x 1.2 x |w_P| x sqrt(11):
+  - old home: own-cue median at 16 presentations (0.700);
+  - copy: at 4 (0.647);
+  - 14 rivals: at the other-cue median (0.21).
+- The protocol follows the living arm: the previous episode, a 100-step gap without drive, then 800 steps, with the
+  winner taken as the larger mean amplitude over the last 200.
+- The winner flips at r = h_old / h_copy:
+
+| start | r at which the old home starts winning, |w_P| 1.5 / 2.0 / 2.5 |
+|---|---|
+| the copy engaged (it won the previous episode) | 1.43 / 1.35 / 1.30 |
+| the old home engaged | 0.77 / 0.80 / 0.83 |
+| fresh (every hidden unit at init_state's mean amplitude) | 1.00 / 1.00 / 1.00 |
+
+- The driven winner-take-all is BISTABLE: an engaged register keeps a cue against a rival with up to 1.3-1.4 times its
+  drive.
+- The canon's own-cue medians give the old home 1.08 times a 4-presentation copy's current, well inside that window.
+- Prediction, with no fitted parameter: a copy that wins one practice episode keeps the cue for the rest of practice.
+  At test, where neither is engaged, the larger current wins, and that is the old home.
+
+**Part 2 (measured).** Replays of the suite on its own streams, as probe_d250_revise.py:
+- FEMSG4 fresh 173, 174 and 179, and FEMSG (d250) fresh 177, 178 and 179.
+- Snapshots are taken before each practice episode and before the revised cue's first test presentation. On copies of
+  each snapshot:
+  - the first race is rerun;
+  - the incumbent after the gap is measured;
+  - the static key matches are measured;
+  - the race is run from AS IS, FRESH and SWAP starts (SWAP: the old home and its rival exchange hidden states);
+  - the key strength is scanned: f* is the least factor on the old home's keys at which it wins 2 of 3 paired draws,
+    from as-is and from fresh. At the test the rival is scanned instead (g*).
+- The rival is the register that won most practice races against the old home.
+
+Declared expectations (derive_race_part2.json; a mechanism check, no learning outcome):
+- X1, reproduction: every rerun race reproduces the actual winner (practice and test).
+- X2, incumbency. On the practice races the old home loses:
+  - (a) the winner was the incumbent after the gap on >= 80% of them;
+  - (b) SWAP makes the old home win on >= 80%;
+  - (c) f*(as is) > f*(fresh) on >= 80%.
+- X3, margin: the median f*(as is) / f*(fresh) on those races is in [1.1, 1.7] (part 1: 1.30-1.43, at the scan's grid
+  resolution).
+- X4, not the key: on those races, the old home's static key match exceeds the rival's on >= half. The copy wins
+  practice by incumbency, not by a better key.
+- X5, test:
+  - the old home wins every rerun test race;
+  - the rival is never the incumbent after the gap;
+  - the old home's static key match exceeds the rival's in every run;
+  - g*(as is) is within one grid step of g*(fresh) on >= 4/6 runs, so the rival has no incumbency at test.
+
+What each outcome means:
+- X2-X5 holding make the race a property of the driven winner-take-all. A fix must then do one of three things:
+  - keep the copy from winning the first practice episode;
+  - give it the cue at test (succession);
+  - or remove the incumbent between practice episodes.
+- X2 failing with X4 failing means the copy wins on a better key. The race is then about key formation, not incumbency.
