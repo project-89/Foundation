@@ -20,8 +20,10 @@ between modules, and a loaded rival needs a larger drive. This file proves the f
   `δ/k < disc(μ, g, s)/(4s)`: the room a site has for competition is set by its distance from the fold
   (`disc = 0`). The W1 hidden unit (`μ = −0.2`, `g = s = 1`) has `disc/(4s) = 0.05`, little room.
 * `excitation_widens_room`: excitation `J` between a register's aligned engaged units adds `J` to the gain of an
-  engaged unit (a quiet unit's partner is quiet, so it adds nothing there), and widens the room by `J` per unit of
-  depth: `4 s δ < k · disc(μ + J, g, s) ↔ δ/k < disc(μ, g, s)/(4s) + J`.
+  engaged unit, and widens the room by `J` per unit of depth: `4 s δ < k · disc(μ + J, g, s) ↔ δ/k < disc(μ, g, s)/(4s) + J`.
+  CORRECTION (2026-10-20, `CooperativeExcitation`): for a LINEAR bond the quiet side is not spared. A quiet pair's
+  in-phase fluctuation also relaxes at `μ + J` (`linear_pair_energy`), so a linear `J` is the parameter shift toward the
+  Hopf point. Only an amplitude-gated (cooperative) excitation leaves the quiet state alone (`excitation_decoupling`).
 
 NOT PROVEN HERE (receipts, named in the nodes): the race (the register with the largest current switches on first),
 and the per-presentation currents (measured: derive_latch_competition.py).
