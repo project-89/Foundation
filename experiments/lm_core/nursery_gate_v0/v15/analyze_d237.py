@@ -132,6 +132,8 @@ def main():
     ap.add_argument("--d247-fresh", dest="d247_fresh", default=os.path.join(ART, "d247_encoding", "fresh"))
     ap.add_argument("--d248", default=os.path.join(ART, "d248_two_level", "dev"))
     ap.add_argument("--d248-fresh", dest="d248_fresh", default=os.path.join(ART, "d248_two_level", "fresh"))
+    ap.add_argument("--d249", default=os.path.join(ART, "d249_merge", "dev"))
+    ap.add_argument("--d249-fresh", dest="d249_fresh", default=os.path.join(ART, "d249_merge", "fresh"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -457,6 +459,40 @@ def main():
                   f"{'HOLDS' if np.median(fe['noacc']) <= 2 else 'FAILS'}; FE3a dev retain >= 6/8: {fe['retain']}/{fe['n']} "
                   f"-> {'HOLDS' if fe['retain'] >= 6 and fe['n'] == 8 else 'FAILS'}; FE4: {fmt(fe['native'])}, "
                   f"{sum(x >= 0.70 for x in fe['a12'])}/{len(fe['a12'])} -> {'HOLDS' if fe4 else 'FAILS'}")
+        r49, r49f = load(a.d249), load(a.d249_fresh)
+        if r49:
+            FEMS, FMS, FS = "lv-resC-cal-L4-MV583-FEMS", "lv-resC-cal-L4-MV583-FMS", "lv-resC-cal-L4-MV583-FS"
+            t49 = table(r49, [FEMS, FMS, FS])
+            print("\n== d249 (consolidation: merge duplicates, recycle stale young registers) ==")
+            show(t49)
+            fe_ = stats48(r48, FE, SEEDS)
+            rows49 = {v: stats48(r49, v, SEEDS) for v in (FEMS, FMS, FS)}
+            for v, s_ in rows49.items():
+                if s_["n"]:
+                    ret = [r49[("retain", v, s)] for s in SEEDS if ("retain", v, s) in r49]
+                    ad = [(r["routing"].get("address") or {}) for r in ret]
+                    print(f"{v}: retain {s_['retain']}/{s_['n']}, A kept {fmt(s_['kept'], 2)}, B {s_['B']}, no-accepts "
+                          f"{s_['noacc']}, merges {[d.get('merges', 0) for d in ad]}, evictions "
+                          f"{[d.get('evictions', 0) for d in ad]}, revise {s_['revise']}/{s_['n']}; memorize "
+                          f"{fmt(s_['native'])} carved {s_['carved']}; A12 {[round(x, 3) for x in s_['a12']]}")
+            p = rows49[FEMS]
+            c1 = p["noacc"] and np.median(p["noacc"]) <= 2
+            print(f"C1 FEMS median retain no-accepts <= 2: {np.median(p['noacc'])} (FE {np.median(fe_['noacc'])}) -> "
+                  f"{'HOLDS' if c1 else 'FAILS'}")
+            print(f"C2a FEMS dev retain >= 6/8: {p['retain']}/{p['n']} -> "
+                  f"{'HOLDS' if p['retain'] >= 6 and p['n'] == 8 else 'FAILS'}")
+            if r49f:
+                pf = stats48(r49f, FEMS, list(range(157, 165)))
+                print(f"C2b FEMS fresh (157-164) retain >= 6/8 with A kept >= 0.85: {pf['retain']}/{pf['n']}, "
+                      f"{fmt(pf['kept'], 2)}, B {pf['B']}, no-accepts {pf['noacc']}, memorize {fmt(pf['native'])} -> "
+                      f"{'HOLDS' if pf['retain'] >= 6 and (pf['kept'] or 0) >= 0.85 and pf['n'] == 8 else 'FAILS'}")
+            c3 = None not in (p["native"], fe_["native"]) and p["native"] >= fe_["native"] - 0.05 and \
+                sum(x >= 0.70 for x in p["a12"]) >= 6 and p["revise"] >= fe_["revise"] - 1
+            print(f"C3 FEMS memorize >= FE - 0.05, A12 >= 0.70 on >= 6/8, revise >= FE - 1: {fmt(p['native'])} vs "
+                  f"{fmt(fe_['native'])}, {sum(x >= 0.70 for x in p['a12'])}/{len(p['a12'])}, revise {p['revise']} vs "
+                  f"{fe_['revise']} -> {'HOLDS' if c3 else 'FAILS'}")
+            print(f"C4 FEMS mean A kept >= 0.85 (dev): {fmt(p['kept'], 2)} -> "
+                  f"{'HOLDS' if (p['kept'] or 0) >= 0.85 else 'FAILS'}")
         for name, v, seeds in (("F3b", F, list(range(141, 149))), ("FE3b", FE, list(range(149, 157)))):
             ff = stats48(r48f, v, seeds) if r48f else {"n": 0}
             if ff["n"]:

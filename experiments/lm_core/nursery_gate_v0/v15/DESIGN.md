@@ -4240,3 +4240,57 @@ Reading:
 
 Two-level filing by content (the NPD tree) is closed for random cues on this body (P1, and H-ROUTE in July). It could
 matter only in a world whose cues share structure, such as the factor world.
+
+### 11.31 d249: consolidation, merge the duplicates and recycle stale young registers (predictions committed before the run)
+
+Michael's call (2026-10-21): "lets try merging them." Canon read first:
+- DuplicateHygiene.lean gives the key-to-key law: two keys of one stimulus overlap S(n1)S(n2)/rho.
+- d202 freed uncommitted spares at the law's midpoint. d219 merged duplicates by their own observation populations.
+- The d218 trace found the coupling keys could not see one duplicate (0.697 against a law of 0.907).
+- The U3 lineage (V014s) recycles a STALE UNCOMMITTED register when a new stimulus needs one. Stale means unused for
+  max(8, 2 x the median recurrence interval).
+
+Derivations (held-out seeds 201-208; no learning outcome; each rule or expectation committed before its run):
+
+| step | rule (commit) | result |
+|---|---|---|
+| derive_merge.py | THETA_MERGE = the largest DIFFERENT-cue key overlap, rounded up to 0.05 (b7c2f9a40) | 0.85, which would merge 7 of 132 same-cue pairs. The labels were wrong: a register was labelled by the cue it was carved for, and collisions mixed the classes. |
+| derive_merge_census.py | registers labelled by the cues they accepted (their census) | Pure same-cue pairs overlap 0.654 (p05) / 0.783 (median); different cues reach 0.754 (0.759 when their answers agree). Answers agree in 29/30 same-cue pairs, 24% of different-cue pairs. THETA_MERGE = 0.80 by the same rule on census labels. |
+| derive_merge_check.py (merge at 0.80 plus the same answer, -FM/-FEM; 178435eeb) | expected: no false merge in >= 15/16 runs; fewer registers than the twin at the end of A | Holds: 15/16 runs with no false merge, carved 9.1 vs 9.5. But only 1.5 merges per run against 3-6 duplicates, and the registers still run out in B. |
+| derive_key_drift.py (00d88f943) | hypothesis: EP writes drift the keys apart | **Refuted.** Physical rows match a pure CRM copy at 0.998. Same-cue overlap (~0.8) is limited by each key's own noisy presentations (16 sites, kappa 4, 1/3 masked), against a different-cue tail that reaches 0.75. |
+| co-recognition merging (-FC/-FEC) | expected: <= 1 false merge per arm, >= 3 merges per run, <= 7.5 carved at the end of A | **Fails** (2 and 1 false merges; 1.75 and 3.1 merges; carved 9.1 and 8.0). Dropped. Many duplicates are made once and never win again, so they stay at n = 1, too young to identify. |
+| stale eviction on demand (_StaleEviction; -FMS/-FEMS, -FS eviction only; 9ef28c499) | expected: <= 1 false merge and <= 1 SOLE eviction (a cue's only register) per arm; <= 2 no-accepts in B in >= 6/8 runs | **Holds for all three arms.** SOLE evictions: 0 of 48. No-accepts in B: FMS [0,0,1,2,1,8,1,1], FEMS [0,1,0,0,0,0,0,0], FS [1,1,1,2,1,8,1,2]. The twins: F [4,3,10,2,11,29,14,2], FE [2,25,4,1,3,17,18,2]. |
+
+Mechanism, as run:
+- **Merging** (_DuplicateMerge). Before each learning search, in the gap, every pair of carved registers whose keys
+  overlap >= 0.80 and whose output bonds read the same answer is merged.
+  - The register with fewer presentations is freed: its couplings go back to birth and it is uncarved.
+  - The survivor absorbs the freed register's count and its key (the presentation-weighted, phase-aligned mean at the
+    CRM row norm).
+- **Stale eviction on demand** (_StaleEviction).
+  - The trigger: a new cue finds no spare.
+  - What is freed, and the cue filed there: the stalest young register (n_acc < 8) unused for >= max(8, 2 x the median
+    recurrence interval).
+  - Never evicted: mature registers, and any register before 8 intervals are logged.
+- Evaluation is unchanged.
+- Biology: in rest, consolidation merges redundant traces; a trace neither consolidated nor reinforced fades, and its
+  cells return to the pool.
+
+Arms and seeds:
+- PRIMARY lv-resC-cal-L4-MV583-FEMS (FE + both). Twin: FE (d248).
+- Secondary, dev only and reported: lv-resC-cal-L4-MV583-FMS (F + both) and lv-resC-cal-L4-MV583-FS (F + eviction
+  only); twin F. These attribute the effect.
+- Dev seeds 101-108 run retain, memorize and ladder in all three arms.
+- FRESH seeds 157-164 (never used in v15) run retain and memorize in FEMS.
+
+Declared predictions (analyze_d237.py):
+- C1, allocation: FEMS's median no-accepts per retain run <= 2 (FE: 10.5).
+- C2, retention:
+  - C2a: FEMS passes retain on >= 6/8 dev seeds.
+  - C2b: FEMS passes on >= 6/8 fresh seeds with mean A kept >= 0.85. This is one seed above FE's fresh 5/8.
+- C3, no cost: FEMS's memorize native >= FE's - 0.05 (one-sided), A12 >= 0.70 on >= 6/8 dev seeds, and revise passes
+  >= FE's - 1.
+- C4, no damage to the first memory: FEMS's mean A kept >= 0.85 on dev.
+
+Risk stated in advance: merging is rare, so most of the effect is eviction. A key that stays young because its cue
+is rarely presented could be evicted as stale; the derivation saw none in 48 runs of 6-cue sets.
