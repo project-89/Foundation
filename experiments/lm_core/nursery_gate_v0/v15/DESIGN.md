@@ -3848,7 +3848,7 @@ Replication (declared 2026-10-21 after d241 launched and before any of its retai
 lv-resC-cal-L4-MT and its twin lv-resC-cal-L4 run memorize and retain on FRESH seeds 109-116 (never used in v15), with
 M1's criterion (MT retain >= 5/8) and M3's memorize criterion (MT native within 0.05 of the twin's) as the test.
 
-- Results (2026-10-21; commit 1ac9a82fb; memorize, retain and ladder on all 8 seeds; similar still running):
+- Results (2026-10-21; commit 1ac9a82fb; all four suites on all 8 seeds):
 
   | arm | memorize native (pass) | leak | retain pass | B after B | A kept (mean; per seed) | revise pass | A12 (pass) |
   |---|---|---|---|---|---|---|---|
@@ -3859,7 +3859,8 @@ M1's criterion (MT retain >= 5/8) and M3's memorize criterion (MT native within 
   | lv-resQ-cal-MT | 0.985 (8/8) | 0.22 | 1/8 | 0.75 | 0.64 | 2/8 | 0.772 (6/8) |
   | twin lv-resQ-cal | 0.951 (8/8) | 0.23 | 0/8 | 0.83 | 0.12 | 4/8 | 0.754 (4/8) |
 
-  Match tracking fired 6-33 times per retain run.
+  Match tracking fired 6-33 times per retain run. Similar (finished after scoring; reported, no prediction): A kept
+  -0.35, -0.31 and -0.28, S 0.95 in all three. Near-copies still overwrite, as expected.
 - Declared predictions. M1 FAILS (3/8). M2 HOLDS: A kept rises by 0.27, 0.38 and 0.52. M3 HOLDS: memorize is unchanged or
   better (+0.04, -0.01, +0.03), and A12 passes 7, 7 and 6 against 8, 7 and 4. M4 FAILS: lv-resQ-cal-MT revises on 2/8
   against its twin's 4/8 (the other two arms are within 1). M5 FAILS: restoring A still adds >= 0.10 on 6/8 seeds
