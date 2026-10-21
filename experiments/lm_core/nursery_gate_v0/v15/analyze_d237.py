@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score d237 (DESIGN 11.19, P1-P6), d238 (11.20, Q1-Q4), d239 (11.21, R1-R3), d241 (11.23, M1-M5) and d243 (11.24,
-V1-V5), d245 (11.26, X1-X4), d246 (11.27, G1-G4), d247 (11.28, E1-E4) and d248 (11.30, F1-F4; FE secondary) exactly
-as declared, and tabulate every arm.
+V1-V5), d245 (11.26, X1-X4), d246 (11.27, G1-G4), d247 (11.28, E1-E4), d248 (11.30, F1-F4; FE secondary), d249 (11.31,
+C1-C4), d250 (11.32, E1-E4) and d251 (11.34, H1-H5) exactly as declared, and tabulate every arm.
 usage: analyze_d237.py [--d237 DIR] [--d238 DIR] [--d239 DIR] [--d241 DIR] [--d241-probe DIR] [--d243 DIR]
                        [--d243-probe DIR]"""
 
@@ -136,6 +136,8 @@ def main():
     ap.add_argument("--d249-fresh", dest="d249_fresh", default=os.path.join(ART, "d249_merge", "fresh"))
     ap.add_argument("--d250", default=os.path.join(ART, "d250_evidence_gate", "dev"))
     ap.add_argument("--d250-fresh", dest="d250_fresh", default=os.path.join(ART, "d250_evidence_gate", "fresh"))
+    ap.add_argument("--d251", default=os.path.join(ART, "d251_remembered_action", "dev"))
+    ap.add_argument("--d251-fresh", dest="d251_fresh", default=os.path.join(ART, "d251_remembered_action", "fresh"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -524,6 +526,63 @@ def main():
                 print(f"E4 memorize >= FEMS - 0.05, A12 >= 0.70 on >= 6/8, B >= FEMS - 0.05: {fmt(q['native'])} vs "
                       f"{fmt(p['native'])}, {sum(x >= 0.70 for x in q['a12'])}/{len(q['a12'])}, B {mb:.3f} vs {mbp:.3f} -> "
                       f"{'HOLDS' if e4 else 'FAILS'}")
+            r51, r51f = load(a.d251), load(a.d251_fresh)
+            if r51:
+                G, G4, FR = "lv-resC-cal-L4-MV583-FEMSG", "lv-resC-cal-L4-MV583-FEMSG4", list(range(173, 181))
+                print("\n== d251 (the evidence gate counting only failures of the remembered action) ==")
+                show(table(r51, [FEMS, G, G4]))
+                diff = [(v, s) for v, old in ((FEMS, r49), (G, r50)) for s in SEEDS
+                        if ("retain", v, s) in r51 and ("retain", v, s) in old and
+                        any(r51[("retain", v, s)][k] != old[("retain", v, s)][k]
+                            for k in ("retain_pass", "revise_pass", "A_kept", "B_after_B"))]
+                print(f"R0 dev twins re-run (FEMS, FEMSG retain) reproduce d249/d250: {'YES' if not diff else f'NO {diff}'}")
+
+                def arm51(rows_, v, seeds):
+                    s_ = stats48(rows_, v, seeds)
+                    ret = [rows_[("retain", v, s)] for s in seeds if ("retain", v, s) in rows_]
+                    ad = [(r["routing"].get("address") or {}) for r in ret]
+                    s_["kept_l"] = [r["A_kept"] for r in ret]
+                    s_["new"] = [round(r["revision"]["changed_new_rule"], 2) for r in ret]
+                    s_["gate"] = [tuple(d.get(k, 0) for k in ("eg_refiled", "eg_held", "eg_opened", "eg_read_errors"))
+                                  for d in ad]
+                    s_["mB"] = float(np.mean(s_["B"])) if s_["B"] else None
+                    return s_
+
+                d4, dG, dF = (arm51(r51, v, SEEDS) for v in (G4, G, FEMS))
+                fF = arm51(r49, FEMS, SEEDS)                      # FEMS dev memorize and ladder (d249, not re-run)
+                f4, fG, fF2 = (arm51(r51f, v, FR) for v in (G4, G, FEMS))
+                for name, s_ in (("FEMSG4 dev", d4), ("FEMSG dev", dG), ("FEMS dev", dF), ("FEMSG4 fresh", f4),
+                                 ("FEMSG fresh", fG), ("FEMS fresh", fF2)):
+                    if s_["n"]:
+                        print(f"{name}: retain {s_['retain']}/{s_['n']}, A kept {[round(k, 2) for k in s_['kept_l']]}, "
+                              f"B {s_['B']}, revise {s_['revise']}/{s_['n']} (new rule {s_['new']}), gate "
+                              f"refiled/held/opened/read-errors {s_['gate']}; memorize {fmt(s_['native'])}; "
+                              f"A12 {[round(x, 3) for x in s_['a12']]}")
+                full = d4["n"] == 8 and all(s_["n"] == 8 for s_ in (f4, fG, fF2))
+                k_d, k_f = sum(k >= 0.85 for k in d4["kept_l"]), sum(k >= 0.85 for k in f4["kept_l"])
+                print(f"H1 A kept >= 0.85 on >= 7/8 dev and >= 7/8 fresh: {k_d}/{d4['n']}, {k_f}/{f4['n']} -> "
+                      f"{'HOLDS' if full and k_d >= 7 and k_f >= 7 else 'FAILS'}")
+                print(f"H2a dev retain >= 7/8: {d4['retain']}/{d4['n']} -> "
+                      f"{'HOLDS' if d4['retain'] >= 7 and d4['n'] == 8 else 'FAILS'}")
+                h2b = full and f4["retain"] >= 6 and (f4["kept"] or 0) >= 0.90
+                print(f"H2b fresh (173-180) retain >= 6/8 with mean A kept >= 0.90: {f4['retain']}/{f4['n']}, "
+                      f"{fmt(f4['kept'], 2)} -> {'HOLDS' if h2b else 'FAILS'}")
+                print(f"H3a dev revise >= FEMS - 1: {d4['revise']} vs {dF['revise']} -> "
+                      f"{'HOLDS' if d4['n'] == 8 and d4['revise'] >= dF['revise'] - 1 else 'FAILS'}")
+                print(f"H3b fresh revise >= FEMS fresh - 1: {f4['revise']} vs {fF2['revise']} -> "
+                      f"{'HOLDS' if full and f4['revise'] >= fF2['revise'] - 1 else 'FAILS'}")
+                h4 = full and d4["revise"] >= dG["revise"] and f4["revise"] >= fG["revise"] and \
+                    d4["revise"] + f4["revise"] > dG["revise"] + fG["revise"]
+                print(f"H4 revise >= FEMSG on each set and more in total: dev {d4['revise']} vs {dG['revise']}, fresh "
+                      f"{f4['revise']} vs {fG['revise']} -> {'HOLDS' if h4 else 'FAILS'}")
+                vals = (d4["native"], fF["native"], f4["native"], fF2["native"], d4["mB"], dF["mB"], f4["mB"], fF2["mB"])
+                h5 = full and None not in vals and d4["native"] >= fF["native"] - 0.05 and \
+                    f4["native"] >= fF2["native"] - 0.05 and sum(x >= 0.70 for x in d4["a12"]) >= 6 and \
+                    d4["mB"] >= dF["mB"] - 0.05 and f4["mB"] >= fF2["mB"] - 0.05
+                print(f"H5 memorize >= FEMS - 0.05 (dev, fresh), A12 >= 0.70 on >= 6/8, B >= FEMS - 0.05 (dev, fresh): "
+                      f"{fmt(d4['native'])} vs {fmt(fF['native'])}, {fmt(f4['native'])} vs {fmt(fF2['native'])}, "
+                      f"{sum(x >= 0.70 for x in d4['a12'])}/{len(d4['a12'])}, B {fmt(d4['mB'])} vs {fmt(dF['mB'])}, "
+                      f"{fmt(f4['mB'])} vs {fmt(fF2['mB'])} -> {'HOLDS' if h5 else 'FAILS'}")
         for name, v, seeds in (("F3b", F, list(range(141, 149))), ("FE3b", FE, list(range(149, 157)))):
             ff = stats48(r48f, v, seeds) if r48f else {"n": 0}
             if ff["n"]:

@@ -4473,3 +4473,49 @@ Reading:
 - Three corrections were tuned on the same held-out seeds, so none is claimed. The test standing is d250 (FEMSG):
   retain 8/8 dev and 8/8 fresh, revise 4/8 dev. FEMSG4 is the most canon-faithful form (failures of the remembered
   action, the porting error fixed, both referee fixes); its dev and fresh run is the next test if it is taken further.
+
+### 11.34 d251: the evidence gate counting only failures of the remembered action (predictions committed before the run)
+
+Michael's call (2026-10-21): run the dev and fresh test of FEMSG4.
+
+Arm: lv-resC-cal-L4-MV583-FEMSG4 (physical_filing._EvidenceGate4, 11.33). Against FEMSG (d250) it changes three things:
+1. The gate stays open until a success, the canon's reset. d250 reset S on opening, a porting error.
+2. Every conflict is evidence. The identity test decides only where a failed presentation is written.
+3. Only failures of the remembered action count. A failed read whose register already stores the rewarded answer is a
+   read error: it is corrected as before and it resets S.
+Both referee fixes stay: the increment is capped at log(1/alpha)/2, and identity decides placement.
+
+Twins: FEMS (d249, no gate) and FEMSG (d250, the gate as tested).
+- Dev seeds 101-108: FEMSG4 runs retain, memorize and ladder.
+  - FEMS and FEMSG retain are re-run under the d251 code. They must reproduce d249 and d250 exactly (R0, a
+    reproduction check; 17a289b20 checked seed 101 only).
+  - FEMS's memorize and ladder come from d249.
+- FRESH seeds 173-180, never used in v15: all three arms run retain and memorize.
+- The dev seeds are not independent evidence for revision. d250's revision failures on 102, 104 and 107 were traced
+  there (11.32), and the corrections target them. The fresh seeds are the clean test of revision (H3b, and the fresh
+  half of H4).
+
+Declared predictions (analyze_d237.py, d251 section):
+- H1, protection: A kept >= 0.85 on >= 7/8 dev seeds and on >= 7/8 fresh seeds.
+- H2, retention:
+  - H2a: retain >= 7/8 dev.
+  - H2b: retain >= 6/8 fresh, with mean A kept >= 0.90.
+- H3, revision cost bounded (d250's E3, which FEMSG failed):
+  - H3a: revise >= FEMS's dev count - 1.
+  - H3b: revise >= FEMS's fresh count - 1, on the same seeds.
+- H4, the corrections help: revise >= FEMSG's count on each set, and more than FEMSG over the two sets together.
+- H5, no cost elsewhere:
+  - memorize native >= FEMS's - 0.05, on dev and on fresh;
+  - A12 >= 0.70 on >= 6/8 dev seeds;
+  - mean B after B >= FEMS's - 0.05, on dev and on fresh.
+
+What a pass supports: if H1-H3 hold on both sets, "with the canon-faithful evidence gate, retention passes and revision
+costs at most one seed against the ungated twin". Revision at FEMS's level (>= 7/8) is not predicted: held-out G4
+revised 6/8.
+
+Risks stated in advance:
+- Revision (H3b, H4) is the likeliest failure. On held-out seeds G4 revised 6/8, tied with FEMSG. A refiled copy can
+  still take the revised cue's training trials while the old register wins evaluation (11.33, seed 202).
+- Retention (H2a): G4 lost held-out seed 205 on B (B after B 0.667 < 0.70). A kept was >= 0.93 on every held-out seed.
+
+Order: dev FEMSG4, then the dev twins, then fresh. At most 8 workers at a time.
