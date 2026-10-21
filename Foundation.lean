@@ -275,4 +275,6 @@ import Foundation.Rung0_Substrate.DuplicateHygiene
 import Foundation.Rung0_Substrate.EvidenceRidge
 import Foundation.Rung0_Substrate.FrameGaugeNegative
 import Foundation.Rung0_Substrate.IdentitySpending
+import Foundation.Rung0_Substrate.LatchWindow
+import Foundation.Rung0_Substrate.MemoryKernel
 import Foundation.FrozenRootFlags
