@@ -400,6 +400,13 @@ time. Protection is solved in principle. Allocation is the next problem.
   0.995), and sent novel cues to better-matching registers. Novel cues still mostly land in trained registers (91%), so
   something in the trained keys themselves favours them. Our candidate is that a trained register's two units respond
   in lockstep, which widens its response spread, and a winner-take-all picks extremes.
+- **Where the spare capacity goes (d245-d246).** Letting the search try every register did not help. Neither did a bar
+  that rises smoothly with each register's age. The spare registers are used up before the second set arrives: the
+  first six memories take 9-11 of the 16 registers. The duplicates are not made by young memories refusing their own
+  cue. They come from routing errors: a familiar cue's competition is won by the wrong register, that register
+  correctly refuses it, and the next winner is a spare register, which takes the cue as if it were new. So the fix for
+  allocation is better routing of *familiar* cues. Lesson 3's encoding mode does exactly that (0.92 -> 0.995 in the
+  measurement), and it is the last test of the night (d247).
 
 ## References
 

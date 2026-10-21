@@ -4006,7 +4006,7 @@ Declared predictions (analyze_d237.py):
   may use up the 16 registers on the 12-cue ladder.
 
 - Results (commit 606328173). Dev: retain 6/8 (X1 HOLDS), A kept 0.98, B 0.76, no-accepts 6-26 per run (X3 FAILS),
-  memorize 0.926 against MV583's 0.937 (ladder pending for X4). Fresh 117-124: retain 3/8 (X2 FAILS), A kept 0.96
+  memorize 0.926 against MV583's 0.937 and A12 >= 0.70 on 7/8 (X4 HOLDS). Fresh 117-124: retain 3/8 (X2 FAILS), A kept 0.96
   (0.72-1.01), B 0.66, no-accepts 6-42.
 - Why the exhaustive search did not help (one fresh seed, 118, B phase logged after the result): 33 of 144 B
   searches end with no accepting register, although each tries 16 winners. A rejected register's -4 quench does not
@@ -4039,7 +4039,7 @@ so young registers collide more while A is being learned. Memorize and the ladde
 
 - Results (commit d083f9118). Every prediction FAILS. Dev: carved 9.0 per 6 cues (MV583 8.9; G1), median no-accepts
   26.5 against 19 (G2), retain 4/8 (G3a), A kept 0.92, B 0.71. Fresh 125-132: retain 2/8 (G3b), A kept 0.81, B 0.76.
-  (G4's ladder is pending.)
+  G4 HOLDS: memorize 0.955 (+0.018 over MV583), A12 >= 0.70 on 8/8.
 - Where the duplicates come from (seed 101, A training, logged after the result). A graded bar does not reduce
   duplicates because they are not own-cue rejections by young keys. Of 6 duplicate carvings, 5 (GV) and 5 (MV583)
   follow a REJECTED first winner. The cue's competition is won by a register that is not its home, that register

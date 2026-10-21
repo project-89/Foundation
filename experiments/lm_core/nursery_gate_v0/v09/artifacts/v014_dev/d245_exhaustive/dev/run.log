@@ -1,0 +1,58 @@
+theta_match calibration: {"theta": 0.55, "same_1proto_p1": 0.503, "same_20proto_p1": 0.733, "other_20proto_p99": 0.615, "same_1proto_below_theta": 0.028, "other_above_theta": 0.033}
+code: {'commit': '606328173df5dfceac2f943defc1bc8a14514a2a', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done retain   lv-resC-cal-L4-MV583-X 102 pass=True (69.2s)
+done retain   lv-resC-cal-L4-MV583-X 101 pass=True (76.5s)
+done retain   lv-resC-cal-L4-MV583-X 103 pass=True (68.3s)
+done retain   lv-resC-cal-L4-MV583-X 104 pass=False (80.1s)
+done retain   lv-resC-cal-L4-MV583-X 105 pass=False (62.8s)
+done retain   lv-resC-cal-L4-MV583-X 106 pass=False (82.2s)
+done retain   lv-resC-cal-L4-MV583-X 107 pass=False (62.7s)
+done memorize lv-resC-cal-L4-MV583-X 101 pass=True (54.2s)
+done retain   lv-resC-cal-L4-MV583-X 108 pass=False (92.5s)
+done memorize lv-resC-cal-L4-MV583-X 102 pass=True (51.7s)
+done memorize lv-resC-cal-L4-MV583-X 103 pass=True (59.9s)
+done memorize lv-resC-cal-L4-MV583-X 104 pass=True (52.8s)
+done memorize lv-resC-cal-L4-MV583-X 105 pass=True (56.5s)
+done memorize lv-resC-cal-L4-MV583-X 106 pass=True (52.6s)
+done memorize lv-resC-cal-L4-MV583-X 107 pass=True (55.0s)
+done memorize lv-resC-cal-L4-MV583-X 108 pass=True (50.5s)
+done ladder   lv-resC-cal-L4-MV583-X 101 pass=False (219.8s)
+done ladder   lv-resC-cal-L4-MV583-X 102 pass=True (209.4s)
+done ladder   lv-resC-cal-L4-MV583-X 103 pass=True (228.9s)
+done ladder   lv-resC-cal-L4-MV583-X 104 pass=True (220.2s)
+done ladder   lv-resC-cal-L4-MV583-X 105 pass=True (359.2s)
+done ladder   lv-resC-cal-L4-MV583-X 106 pass=True (363.4s)
+done ladder   lv-resC-cal-L4-MV583-X 107 pass=True (241.3s)
+done ladder   lv-resC-cal-L4-MV583-X 108 pass=True (271.2s)
+
+## retain [lv-resC-cal-L4-MV583-X]
+  101: PASS   A 1.000 B 0.486->0.736 A-kept 1.000 | revise new 0.917 others |chg| 0.019 worst drop 0.000  [registers allocated 16, engaged 16]
+  102: PASS   A 1.000 B 0.229->0.861 A-kept 0.991 | revise new 0.958 others |chg| 0.008 worst drop 0.042  [registers allocated 16, engaged 16]
+  103: PASS   A 0.979 B 0.333->0.806 A-kept 1.009 | revise new 1.000 others |chg| 0.019 worst drop 0.042  [registers allocated 16, engaged 16]
+  104: FAIL   A 0.833 B 0.188->0.681 A-kept 1.078 | revise new 0.792 others |chg| 0.049 worst drop 0.167  [registers allocated 15, engaged 15]
+  105: FAIL   A 0.896 B 0.222->0.986 A-kept 1.074 | revise new 0.917 others |chg| 0.049 worst drop 0.292  [registers allocated 15, engaged 15]
+  106: FAIL   A 0.944 B 0.354->0.785 A-kept 0.968 | revise new 0.958 others |chg| 0.155 worst drop 0.750  [registers allocated 14, engaged 14]
+  107: FAIL   A 1.000 B 0.139->0.882 A-kept 0.827 | revise new 0.958 others |chg| 0.053 worst drop 0.292  [registers allocated 16, engaged 16]
+  108: FAIL   A 0.889 B 0.188->0.333 A-kept 0.875 | revise new 0.958 others |chg| 0.061 worst drop 0.250  [registers allocated 16, engaged 16]
+
+## memorize [lv-resC-cal-L4-MV583-X]
+  101: PASS   native 0.979 frozen 0.306 shuffled 0.250  [registers allocated 10, engaged 8]
+  102: PASS   native 1.000 frozen 0.257 shuffled 0.257  [registers allocated 10, engaged 10]
+  103: PASS   native 0.882 frozen 0.236 shuffled 0.208  [registers allocated 10, engaged 8]
+  104: PASS   native 0.799 frozen 0.215 shuffled 0.257  [registers allocated 8, engaged 7]
+  105: PASS   native 0.896 frozen 0.236 shuffled 0.361  [registers allocated 8, engaged 8]
+  106: PASS   native 0.958 frozen 0.285 shuffled 0.146  [registers allocated 9, engaged 8]
+  107: PASS   native 0.924 frozen 0.278 shuffled 0.229  [registers allocated 11, engaged 11]
+  108: PASS   native 0.972 frozen 0.229 shuffled 0.326  [registers allocated 12, engaged 11]
+
+## ladder [lv-resC-cal-L4-MV583-X]
+  101: FAIL   A12 0.580 A24 0.526 recycled(A24) 0  [registers allocated 16, engaged 16]
+  102: PASS   A12 0.938 A24 0.417 recycled(A24) 0  [registers allocated 15, engaged 15]
+  103: PASS   A12 0.993 A24 0.424 recycled(A24) 0  [registers allocated 15, engaged 15]
+  104: PASS   A12 0.899 A24 0.554 recycled(A24) 0  [registers allocated 16, engaged 16]
+  105: PASS   A12 0.747 A24 0.382 recycled(A24) 0  [registers allocated 15, engaged 15]
+  106: PASS   A12 0.736 A24 0.359 recycled(A24) 0  [registers allocated 15, engaged 15]
+  107: PASS   A12 0.889 A24 0.519 recycled(A24) 0  [registers allocated 15, engaged 15]
+  108: PASS   A12 0.764 A24 0.490 recycled(A24) 0  [registers allocated 16, engaged 16]
+
+6 failing (suite, variant, seed): [('retain', 'lv-resC-cal-L4-MV583-X', 104), ('retain', 'lv-resC-cal-L4-MV583-X', 105), ('retain', 'lv-resC-cal-L4-MV583-X', 106), ('retain', 'lv-resC-cal-L4-MV583-X', 107), ('retain', 'lv-resC-cal-L4-MV583-X', 108), ('ladder', 'lv-resC-cal-L4-MV583-X', 101)]
