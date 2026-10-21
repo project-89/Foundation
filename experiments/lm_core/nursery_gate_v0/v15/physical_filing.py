@@ -732,6 +732,76 @@ class LVAddressCcalL4MV583FEM(_DuplicateMerge, LVAddressCcalL4MV583FE):
     """d249: two-level filing in encoding mode (d248 FE) with duplicate merging."""
 
 
+# the calibrated own-cue median key match by presentations (calibrate_vigilance.json, summary own_p50)
+OWN_P50 = ((1, 0.492), (2, 0.580), (4, 0.647), (8, 0.678), (16, 0.700))
+CORECOG_K = 2
+
+
+class _CoRecognitionMerge(_DuplicateMerge):
+    """DUPLICATE MERGING BY CO-RECOGNITION (DESIGN 11.31). derive_key_drift.py: two keys of one cue overlap only ~0.8
+    (each is built from its own noisy presentations; EP writes do not drift them, 0.998), and different cues reach 0.75,
+    so key overlap alone merges only the clearest pairs. A learning presentation is also evidence. When it is accepted
+    by a register w, every other carved register v whose answer is w's is checked: if the presentation, before the
+    search, matched BOTH keys at or above the calibrated own-cue MEDIAN for each key's age (OWN_P50; registers with >= 2
+    presentations, where the median 0.58 clears other cues' p99 0.49), the pair co-recognized it. A pair that
+    co-recognizes CORECOG_K presentations holds one cue and merges at the next consolidation, as does a pair at
+    THETA_MERGE. A merge clears the freed register's counts. Physically: two engrams that respond as their own to the
+    same inputs link (a Hebbian bond between them would carry the count). Otherwise as _DuplicateMerge."""
+    corecog_k = CORECOG_K
+
+    def _merge_pair(self, s: int, d: int):
+        super()._merge_pair(s, d)
+        self._corecog = {k: n for k, n in self._corecog.items() if d not in k}
+
+    def _consolidate(self):
+        self._corecog = getattr(self, "_corecog", {})
+        regs = self._registers()
+        for (v, w), k in sorted(list(self._corecog.items()), key=lambda kv: -kv[1]):
+            if (v, w) in self._corecog and k >= self.corecog_k and self.carved[v] and self.carved[w]:
+                C = self.organism.C
+                if bond_answer(C, regs[v], self.codes) == bond_answer(C, regs[w], self.codes):
+                    s, d = (v, w) if self.n_acc[v] >= self.n_acc[w] else (w, v)
+                    self.addr_stats["corecog_merges"] = self.addr_stats.get("corecog_merges", 0) + 1
+                    self._merge_pair(s, d)
+        super()._consolidate()
+        self._pre_C, self._pre_n = self.organism.C.copy(), self.n_acc.copy()     # the state the search starts from
+
+    def _pre_match(self, m: int, c, mk) -> float:
+        u = np.where(mk, np.exp(1j * c), 0.0)
+        K = self._pre_C[np.ix_(self._registers()[m], np.arange(0, 16))]
+        return float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
+
+    def _p50(self, m: int) -> float:
+        return max(v for n, v in OWN_P50 if n <= max(int(self._pre_n[m]), 1))
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        win = super().find_or_assign_register(cue, mask, learn, rng)      # consolidates first, then searches
+        if not (learn and self._accepted and self._pre_n[win] >= 2):
+            return win
+        c, mk = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        if self._pre_match(win, c, mk) < self._p50(win):
+            return win
+        regs, C = self._registers(), self.organism.C
+        aw = bond_answer(C, regs[win], self.codes)
+        for v in range(self.n_registers):
+            if v == win or not self.carved[v] or self._pre_n[v] < 2 or bond_answer(C, regs[v], self.codes) != aw:
+                continue
+            if self._pre_match(v, c, mk) >= self._p50(v):
+                key = (min(v, win), max(v, win))
+                self._corecog[key] = self._corecog.get(key, 0) + 1
+        return win
+
+
+@dataclass
+class LVAddressCcalL4MV583FC(_CoRecognitionMerge, LVAddressCcalL4MV583F):
+    """d249: two-level filing (d248 F) with duplicate merging by key overlap or co-recognition."""
+
+
+@dataclass
+class LVAddressCcalL4MV583FEC(_CoRecognitionMerge, LVAddressCcalL4MV583FE):
+    """d249: two-level filing in encoding mode (d248 FE) with duplicate merging by key overlap or co-recognition."""
+
+
 @dataclass
 class LVAddressCcalL4MV583X(LVAddressCcalL4MV583):
     """d245 (DESIGN 11.26): lv-resC-cal-L4-MV583 with an EXHAUSTIVE search, as ART's: every register may be tried once

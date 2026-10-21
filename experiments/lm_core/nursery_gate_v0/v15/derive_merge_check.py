@@ -7,8 +7,11 @@ B6 (the derive_*.py stream) with every accepted presentation logged against its 
 logged with both registers' majority cues and purities. Reported per arm: merges, merges joining two registers whose
 majority cues DIFFER (false merges), and registers carved at the end of A and of B against the arm without merging.
 Expected, stated before the run: no false merge in at least 15 of the 16 runs, and fewer carved registers than the
-twin at the end of A.
-usage: derive_merge_check.py [--workers 8]
+twin at the end of A. (Result for -FM/-FEM: 15/16 runs with none, but only 1.5 merges per run.)
+--arms co: the co-recognition arms -FC/-FEC (_CoRecognitionMerge). Expected, stated before that run: at most 1 false
+merge per arm over its 8 runs, at least 3 merges per run on average, and a mean of at most 7.5 carved registers at the
+end of A.
+usage: derive_merge_check.py [--workers 8] [--arms overlap|co]
 """
 
 from __future__ import annotations
@@ -73,9 +76,14 @@ def job(args):
 
 
 def main():
+    global ARMS, OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--arms", default="overlap", choices=("overlap", "co"))
     a = ap.parse_args()
+    if a.arms == "co":
+        ARMS = {"lv-resC-cal-L4-MV583-FC": "lv-resC-cal-L4-MV583-F", "lv-resC-cal-L4-MV583-FEC": "lv-resC-cal-L4-MV583-FE"}
+        OUT = OUT.replace(".json", "_co.json")
     jobs = [(s, arm) for arm in list(ARMS) + list(ARMS.values()) for s in SEEDS]
     with mp.get_context("spawn").Pool(a.workers) as pool:
         res = list(pool.imap_unordered(job, jobs))

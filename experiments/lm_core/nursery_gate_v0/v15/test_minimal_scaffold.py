@@ -61,7 +61,8 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4LI, LVAddressCcalL4MT, LVAddressCcalL4MV, LVAddressCcalL4MV583,
                              LVAddressCcalL4MV583X, LVAddressCcalL4GV, LVAddressCcalL4MV583R,
                              LVAddressCcalL4MV583E, LVAddressCcalL4MV583F, LVAddressCcalL4MV583FE,
-                             LVAddressCcalL4MV583FM, LVAddressCcalL4MV583FEM,
+                             LVAddressCcalL4MV583FM, LVAddressCcalL4MV583FEM, LVAddressCcalL4MV583FC,
+                             LVAddressCcalL4MV583FEC,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -133,7 +134,10 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resC-cal-L4-MV583-FE": (LVAddressCcalL4MV583FE, False),
             # d249 (DESIGN 11.31): the same with duplicate merging (key overlap >= 0.80 and the same answer)
             "lv-resC-cal-L4-MV583-FM": (LVAddressCcalL4MV583FM, False),
-            "lv-resC-cal-L4-MV583-FEM": (LVAddressCcalL4MV583FEM, False)}
+            "lv-resC-cal-L4-MV583-FEM": (LVAddressCcalL4MV583FEM, False),
+            # ... and by co-recognition (two presentations both registers match at their own-cue median)
+            "lv-resC-cal-L4-MV583-FC": (LVAddressCcalL4MV583FC, False),
+            "lv-resC-cal-L4-MV583-FEC": (LVAddressCcalL4MV583FEC, False)}
 
 
 def make(seed, variant, world, tag=0):
