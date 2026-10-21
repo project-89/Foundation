@@ -3920,3 +3920,67 @@ arm passed its own prediction (V1b: lv-resC-cal-L4-MV583 retain 6/8, A kept 0.96
 tried, so it is replicated before anything is claimed. lv-resC-cal-L4-MV583 and its twin lv-resC-cal-L4 run memorize
 and retain on FRESH seeds 109-116 (never used in v15). Test: MV583 passes retain on >= 5/8 fresh seeds, and its
 memorize native is within 0.05 of the twin's.
+
+- Results (2026-10-21; commit 7cc6efbab; dev seeds 101-108; ladder is added below when it finishes):
+
+  | arm | retain pass | A kept (mean; per seed) | B after B | no-accepts per retain run | revise pass | memorize native |
+  |---|---|---|---|---|---|---|
+  | lv-resC-cal-L4-MV (0.540) | 3/8 | 0.83; 0.99 0.57 1.01 0.98 0.79 0.90 0.77 0.67 | 0.85 | 2-29 | 5/8 | 0.944 (first 4 seeds) |
+  | lv-resC-cal-L4-MV583 (0.583) | 6/8 | 0.96; 1.01 1.00 0.97 0.95 1.09 0.87 0.96 0.83 | 0.81 | 12-49 | 5/8 | 0.993 (first 3 seeds) |
+  | sr-resC-cal-L4-MV (0.540) | 3/8 | 0.74 | 0.78 | 8-26 | 3/8 | 0.961 (first 3 seeds) |
+  | twin lv-resC-cal-L4 (d238) | 1/8 | 0.49 | 0.91 | - | 4/8 | 0.907 |
+
+- Declared predictions. V1 FAILS (3/8). V1b HOLDS (6/8). V2 FAILS (sr arm 0.74). V2b HOLDS (0.96). V4 FAILS: sr-MV
+  revises 3/8 against its twin's 7/8 (both lv arms 5 against 4). V5 FAILS: collisions at most 5% on 2/8 seeds
+  (0.04 0.37 0.46 0.21 0.01 0.07 0.11 0.15), restoring A adds < 0.10 on 3/8. V3: memorize so far within or above the
+  twins; ladder pending.
+- Fresh-seed replication (seeds 109-116, commit cf11a8e84). MV583 passes retain on 4/8: THE REPLICATION FAILS by one
+  seed. Its memorize native is 0.947 against the twin's 0.905 (within 0.05, as required). It keeps the first memory
+  on every fresh seed: A kept 0.91 (0.79-1.07), against the twin's 0.37 (-0.18-0.59). What fails is B: B after B is
+  0.48, 0.68 and 0.69 on three seeds, with 11-46 searches per run ending with no accepting register. The twin keeps
+  B (no-accepts 0-14) and loses A (retain 0/8).
+- Reading.
+  1. **Protection works and replicates.** A consolidated register that accepts only cues typical of its own (match
+     >= the own-cue p05) keeps the first memory through the second on every seed, dev and fresh (A kept 0.79-1.09).
+     The midpoint threshold (0.540) still admits strong collisions (V5), as stated in advance.
+  2. **What remains is allocation.** With the old registers closed to them, novel cues must find a spare register
+     within W1's 8 resets, and often do not, so B is under-learned on some seeds. That is a filing problem of its own
+     (11.25), not a retention problem.
+
+### 11.25 Why novel cues do not reach spare registers (diagnoses; held-out seeds 201-208; no learning outcome)
+
+Both measurements use organisms trained by lv-resC-cal-L4-MV583 on A6 (per_cue 24). Each takes 8 noisy presentations
+of every A6 cue (own) and every B6 cue (novel), and runs each as a competition from the arm's own living trajectory.
+Measured: own -> home (the first winner is the cue's register) and novel -> spare (the first winner is uncarved,
+hence accepted at once).
+
+1. **An excitability bonus on spare registers does nothing** (derive_allocation_bias.py; rule declared in its
+   docstring). Lesson 1's mechanism adds +delta_mu to every uncarved register's hidden units. At delta_mu 0 to 0.15
+   (below Hopf, mu_h + delta_mu < 0), novel -> spare stays at 1.0-1.3% and own -> home at 0.922. The rule's fallback
+   names 0.15, which changes nothing, so no arm was run on it. The competition is decided by drive differences far
+   larger than any excitability offset the quiet state tolerates.
+2. **Recall feedback is part of the reason** (derive_encoding_feedback.py; hypothesis stated in its docstring before
+   it ran). A trained register's output bonds carry L's drive (supercritical, always on) back into it, and a spare
+   register has none: output row norm 0.39-0.40 against exactly 0. Scaling every L <-> H coupling by f for the
+   competition only (a global broadcast, Hasselmo's encoding mode; OSCILLATORY_BIOLOGY.md Lesson 3) gives:
+
+   | f | 1 | 0.5 | 0.25 | 0.1 | 0 |
+   |---|---|---|---|---|---|
+   | own -> home | 0.922 | 0.995 | 0.997 | 0.995 | 0.995 |
+   | novel -> spare | 0.010 | 0.034 | 0.070 | 0.091 | 0.094 |
+   | winner's key match, novel cues | 0.307 | 0.361 | 0.375 | 0.377 | 0.378 |
+
+   With feedback suppressed while routing, own cues route home almost perfectly, and novel cues pick better-matching
+   registers. **But a novel cue still goes to a trained register 91% of the time.**
+3. **What else favours trained registers is open.** The key row norms barely differ (carved 1.201, spare 1.16-1.18),
+   and the intra-register bond is small (0.009-0.016). One candidate, untested: a CRM key gives a register's two units
+   the same row up to phase, so their drives from a random cue are identical. A spare register's two independent birth
+   rows average out instead. The trained register's drive to a novel cue then has twice the variance, and a
+   winner-take-all picks extremes. Test: make the spare registers' two birth rows equal and re-measure.
+
+Next on filing, in order:
+- (a) Encoding mode as a mechanism: L <-> H suppressed during the search competition, restored for the read and the EP
+  windows. It is a global broadcast, and on these numbers it fixes own-cue routing (0.92 -> 0.995).
+- (b) The key-variance test of point 3.
+- (c) A search allowed to visit every register, if (a) and (b) leave no-accepts.
+Retention itself is handled by maturity vigilance (11.24).

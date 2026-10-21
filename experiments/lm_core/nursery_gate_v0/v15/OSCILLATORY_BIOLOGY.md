@@ -288,7 +288,12 @@ a derivation before a run, matched controls and dev seeds 101-108:
    depth 1. The amplitude-gated output (Lesson 2) is not needed for filing single memories.
 2. **Theta-cycled EP on the living substrate** (Lesson 4): DONE, fails at this budget (section 5). The living arm's
    weakness was read carry-over instead.
-2b. **Match tracking for retention** (Lesson 11; d241, running). Added after d240 found that forgetting is collision.
+2b. **Match tracking for retention** (Lesson 11; d241): DONE, halves the forgetting but does not pass. Added after
+   d240 found that forgetting is collision.
+2c. **Maturity vigilance** (Lesson 12; d243): DONE, protects old memories on every seed. Allocation of new ones is the
+   remaining gap.
+3. (revised) **Excitability-biased allocation** (Lesson 1): DONE, no effect within the stable range (section 5).
+   **Encoding-mode feedback suppression** (Lesson 3) is the next allocation test.
 3. **Excitability-biased allocation** (Lesson 1): a young-register delta_mu derived from drive distributions, replacing
    the computed vigilance match. This is the physical novelty test our calibration says we need: a young key's own-cue
    match overlaps other cues' matches.
@@ -376,6 +381,25 @@ move into progressively more stable internal states explain how memories can las
 match its key strongly (0.540, or 0.583 in a stricter arm, both from the calibration), *whatever the outcome*. Weaker
 matches look elsewhere. This closes the success path that match tracking left open. It does not close strong-match
 collisions, which only better keys can prevent.
+
+**Result (d243 + fresh-seed replication).** At the strict bar (a match typical of the register's own cue), the old
+memory survives the new set on every seed tested, dev and fresh: kept 0.96 and 0.91, never below 0.79, against 0.37-0.49
+without the rule. The full retention test passed 6/8 on dev seeds and 4/8 on fresh seeds (it needed 5). The failures
+are now on the other side: the *new* memories are under-learned, because novel cues cannot find a free register in
+time. Protection is solved in principle. Allocation is the next problem.
+
+### What the allocation tests said about Lessons 1 and 3 (2026-10-21)
+
+- **Lesson 1, excitable spare capacity: no effect at the doses the physics allows.** An excitability bonus on unused
+  registers, up to the point where they would start oscillating on their own, moved novel cues to spare registers 1%
+  of the time. In our body the competition is decided by drive differences far larger than any excitability offset.
+  Biology's excitability bias works on neurons near threshold. Our units sit far above it under the cue clamp.
+- **Lesson 3, encoding suppresses recall: confirmed in part.** Trained registers receive a constant drive from the
+  output units through their learned output bonds, which spare registers lack. Turning that feedback down during
+  routing (a single global signal, as acetylcholine does) made familiar cues route home almost perfectly (0.92 ->
+  0.995), and sent novel cues to better-matching registers. Novel cues still mostly land in trained registers (91%), so
+  something in the trained keys themselves favours them. Our candidate is that a trained register's two units respond
+  in lockstep, which widens its response spread, and a winner-take-all picks extremes.
 
 ## References
 
