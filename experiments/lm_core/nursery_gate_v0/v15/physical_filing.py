@@ -1070,6 +1070,42 @@ class LVAddressCcalL4MV583FEMSG3(_StaleEviction, _DuplicateMerge, _EvidenceGate3
     """d251: FEMS (d249) with the corrected evidence gate and contradiction evidence (_EvidenceGate3)."""
 
 
+class _EvidenceGate4(_EvidenceGate2):
+    """d251 (DESIGN 11.33): _EvidenceGate2 counting only failures OF THE REMEMBERED ACTION, as the canon states. A failed
+    trial on a register that was mature before it is a CONFLICT only if the register's stored answer (MOUTH's reading of
+    its output bonds before the trial) differs from the rewarded action (episode stores the trial's target). If they
+    agree, the read failed while the memory holds the right answer: a read error, which is corrected as before (the
+    correction reinforces the stored answer), adds a trial without a failure, and resets S (the world still rewards
+    the remembered action). Conflicts follow _EvidenceGate2: every conflict adds evidence, and the identity test decides
+    where the presentation is written. Successes reset S, as before. So eps counts conflicts, not read errors, and a
+    stable memory that still misreads now and then is neither frozen nor slow to revise (probe_d250_revise.py, seed
+    201: a register failing half its mature trials by misreading never reached the threshold in 10 revision trials)."""
+
+    def after_trial(self, reg, cue, mask, success):
+        snap = getattr(self, "_eg_snap", None)
+        target = getattr(self, "_trial_target", None)
+        if success or snap is None or target is None or not self._accepted:
+            return super().after_trial(reg, cue, mask, success)
+        C0, n0, carved0 = snap
+        if not carved0[reg] or n0[reg] < self.n_mature:
+            return super().after_trial(reg, cue, mask, success)
+        regs = self._registers()
+        stored = bond_answer(C0, regs[reg], self.codes)
+        wanted = int(decode(np.exp(1j * np.asarray(target))[None, :], self.codes)[0])     # target: the code's phases
+        if stored != wanted:
+            return super().after_trial(reg, cue, mask, success)
+        self._eg_snap = None
+        g = self._eg(reg)
+        g["S"], g["trials"] = 0.0, g["trials"] + 1
+        self.addr_stats["eg_read_errors"] = self.addr_stats.get("eg_read_errors", 0) + 1
+        return super(_EvidenceGate, self).after_trial(reg, cue, mask, success)
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSG4(_StaleEviction, _DuplicateMerge, _EvidenceGate4, LVAddressCcalL4MV583FE):
+    """d251: FEMS (d249) with the evidence gate counting only failures of the remembered action (_EvidenceGate4)."""
+
+
 @dataclass
 class LVAddressCcalL4MV583FC(_CoRecognitionMerge, LVAddressCcalL4MV583F):
     """d249: two-level filing (d248 F) with duplicate merging by key overlap or co-recognition."""

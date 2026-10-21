@@ -7,7 +7,8 @@ the register the search routed the cue to (the cue's old home after A, or anothe
 the gate did (refiled / held / opened, from the counters), the old home's evidence S, and the register the
 correction was written to. After revision it records where evaluation routes the revised cue, with the key overlap and
 answers of every register holding it.
-usage: probe_d250_revise.py [--seeds 102,104,107] [--workers 3]
+--variant picks the arm (default lv-resC-cal-L4-MV583-FEMSG); the output name carries it.
+usage: probe_d250_revise.py [--seeds 102,104,107] [--workers 3] [--variant V]
 """
 
 from __future__ import annotations
@@ -32,7 +33,8 @@ VARIANT = "lv-resC-cal-L4-MV583-FEMSG"
 OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d250_evidence_gate", "probe_revise.json")
 
 
-def job(seed):
+def job(args):
+    seed, VARIANT = args
     world = T.make_bandit_world(seed)
     sc = T.make(seed, VARIANT, world)
     rng = np.random.default_rng([seed, 7])
@@ -82,16 +84,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="102,104,107")
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--variant", default=VARIANT)
     a = ap.parse_args()
     with mp.get_context("spawn").Pool(a.workers) as pool:
-        res = sorted(pool.imap_unordered(job, [int(s) for s in a.seeds.split(",")]), key=lambda r: r["seed"])
+        res = sorted(pool.imap_unordered(job, [(int(s), a.variant) for s in a.seeds.split(",")]), key=lambda r: r["seed"])
     for r in res:
         print(f"seed {r['seed']}: cue {r['cue']} old home {r['old_home']} (action {r['old_action']} -> {r['new_action']}); "
               f"new-rule score {r['new_rule_score']:.2f}; evaluation routes {r['eval_routes']}; {r['routed_registers']}")
         for i, e in enumerate(r["episodes"]):
             print(f"   ep {i + 1}: routed {e['routed']}{' (old)' if e['routed_is_old'] else ''} success {e['success']} "
                   f"gate {e['gate']} written to {e['written_to']} S_old {e['S_old']}")
-    json.dump(res, open(OUT, "w"), indent=1)
+    json.dump(res, open(OUT.replace(".json", f"_{a.variant.split('-')[-1]}_{a.seeds.replace(',', '_')}.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

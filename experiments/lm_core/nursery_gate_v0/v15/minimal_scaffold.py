@@ -298,6 +298,7 @@ def episode(scaffold: MinimalScaffold, cue, cue_mask, reward_fn: Callable[[int],
     _, action, reg = scaffold.present(cue, cue_mask)
     reward, target = reward_fn(action)
     success = reward > 0.5
+    scaffold._trial_target = target     # the rewarded code, for rules that compare it with a register's stored answer
     reg = scaffold.after_trial(reg, cue, cue_mask, success)
     scaffold._current_register = reg
     scaffold.reward(cue, cue_mask, target, success)

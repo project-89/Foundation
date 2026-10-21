@@ -14,7 +14,11 @@ FEMSG2 passes retain on >= 7/8 with A kept >= 0.85 on >= 7/8, and revise on >= F
 won the training episodes while the old register still won evaluation.)
 --arm g3 (d251): FEMS against lv-resC-cal-L4-MV583-FEMSG3 (g2 plus contradiction evidence and retirement). Expected,
 stated before that run: retain >= 7/8 with A kept >= 0.85 on >= 7/8, and revise >= 7/8.
-usage: derive_evidence_gate.py [--workers 8] [--arm g|g2|g3]
+(Result for g3: retain 8/8, revise 5/8: the expectation fails, and g3 is dropped.)
+--arm g4 (d251): FEMS against lv-resC-cal-L4-MV583-FEMSG4 (g2 counting only failures of the remembered action: a failed
+read whose register stores the rewarded answer is a read error, corrected as before). Expected, stated before that run:
+retain >= 7/8 with A kept >= 0.85 on >= 7/8, and revise >= 7/8.
+usage: derive_evidence_gate.py [--workers 8] [--arm g|g2|g3|g4]
 """
 
 from __future__ import annotations
@@ -43,7 +47,7 @@ def job(args):
             "revise": bool(r["revise_pass"]), "new_rule": r["revision"]["changed_new_rule"],
             "worst_drop": r["revision"]["worst_drop"],
             "gate": {k: a.get(k, 0) for k in ("eg_refiled", "eg_held", "eg_opened", "eg_refile_none", "eg_contradicted",
-                                              "eg_retired")},
+                                              "eg_retired", "eg_read_errors")},
             "no_accept": a.get("no_accept"), "carved": a.get("carved")}
 
 
@@ -51,9 +55,9 @@ def main():
     global ARMS, OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--arm", default="g", choices=("g", "g2", "g3"))
+    ap.add_argument("--arm", default="g", choices=("g", "g2", "g3", "g4"))
     a = ap.parse_args()
-    if a.arm in ("g2", "g3"):
+    if a.arm in ("g2", "g3", "g4"):
         ARMS = ("lv-resC-cal-L4-MV583-FEMS", "lv-resC-cal-L4-MV583-FEMSG" + a.arm[1])
         OUT = OUT.replace(".json", f"_{a.arm}.json")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -65,7 +69,7 @@ def main():
         print(f"{arm}: retain {sum(r['retain'] for r in rows)}/8, revise {sum(r['revise'] for r in rows)}/8; A kept "
               f"{[round(r['A_kept'], 2) for r in rows]}; B {[round(r['B'], 2) for r in rows]}; new rule "
               f"{[round(r['new_rule'], 2) for r in rows]}; no-accepts {[r['no_accept'] for r in rows]}")
-        if arm.endswith(("G", "G2", "G3")):
+        if arm.endswith(("G", "G2", "G3", "G4")):
             print("   gate per run (refiled/held/opened/refile-none): "
                   + " ".join(f"{r['gate']['eg_refiled']}/{r['gate']['eg_held']}/{r['gate']['eg_opened']}/"
                              f"{r['gate']['eg_refile_none']}" for r in rows))
@@ -83,7 +87,7 @@ def main():
     else:
         k5 = sum(by[(g, s)]["retain"] for s in SEEDS) >= 7
         k6 = sum(by[(g, s)]["revise"] for s in SEEDS) >= 7
-        print(f"expected (g3): retain >= 7/8 {k5}; A kept >= 0.85 on >= 7/8 {k2}; revise >= 7/8 {k6}; contradictions/"
+        print(f"expected ({a.arm}): retain >= 7/8 {k5}; A kept >= 0.85 on >= 7/8 {k2}; revise >= 7/8 {k6}; contradictions/"
               f"retirements per run {[(by[(g, s)]['gate']['eg_contradicted'], by[(g, s)]['gate']['eg_retired']) for s in SEEDS]}")
     json.dump(res, open(OUT, "w"), indent=1)
 

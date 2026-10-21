@@ -64,7 +64,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FM, LVAddressCcalL4MV583FEM, LVAddressCcalL4MV583FC,
                              LVAddressCcalL4MV583FEC, LVAddressCcalL4MV583FMS, LVAddressCcalL4MV583FEMS,
                              LVAddressCcalL4MV583FS, LVAddressCcalL4MV583FEMSG, LVAddressCcalL4MV583FEMSG2,
-                             LVAddressCcalL4MV583FEMSG3,
+                             LVAddressCcalL4MV583FEMSG3, LVAddressCcalL4MV583FEMSG4,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -150,7 +150,9 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             # deciding only where a failed presentation is written
             "lv-resC-cal-L4-MV583-FEMSG2": (LVAddressCcalL4MV583FEMSG2, False),
             # ... plus contradiction evidence: a rewarded different answer on an input a mature register claims as its own
-            "lv-resC-cal-L4-MV583-FEMSG3": (LVAddressCcalL4MV583FEMSG3, False)}
+            "lv-resC-cal-L4-MV583-FEMSG3": (LVAddressCcalL4MV583FEMSG3, False),
+            # ... G2 counting only failures of the remembered action (stored answer differs from the rewarded one)
+            "lv-resC-cal-L4-MV583-FEMSG4": (LVAddressCcalL4MV583FEMSG4, False)}
 
 
 def make(seed, variant, world, tag=0):
