@@ -474,6 +474,14 @@ class LVAddressCcalL4MV583(_MaturityVigilance, LVAddressCcalL4):
     v_write = V_OWN
 
 
+@dataclass
+class LVAddressCcalL4MV583X(LVAddressCcalL4MV583):
+    """d245 (DESIGN 11.26): lv-resC-cal-L4-MV583 with an EXHAUSTIVE search, as ART's: every register may be tried once
+    (max_resets = n_registers - 1 = 15, against W1's 8), so a novel cue refused by every mature register still reaches a
+    spare one."""
+    max_resets: int = 15
+
+
 class _ExcitableSpares:
     """EAGER SPARE REGISTERS (DESIGN 11.25; OSCILLATORY_BIOLOGY.md Lesson 1). Every uncarved register's hidden units carry
     an excitability offset +dmu_spare in all the dynamics the scaffold drives: competitions (search and evaluation),

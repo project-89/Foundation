@@ -59,9 +59,9 @@ from minimal_scaffold import W1_BODY, MinimalScaffold, episode  # noqa: E402
 from minimal_scaffold_v2 import MinimalScaffoldV2  # noqa: E402
 from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal, LVAddressCcalL4,  # noqa: E402
                              LVAddressCcalL4LI, LVAddressCcalL4MT, LVAddressCcalL4MV, LVAddressCcalL4MV583,
-                             LVAddressCL4, LVAddressQ, LVAddressQcal, LVAddressQcalLI, LVAddressQcalMT, SRAddressC,
-                             SRAddressCcal, SRAddressCcalL4, SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4,
-                             SRAddressQ, SRAddressQcal)
+                             LVAddressCcalL4MV583X, LVAddressCL4, LVAddressQ, LVAddressQcal, LVAddressQcalLI,
+                             LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4, SRAddressCcalL4MT,
+                             SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
 from scipy_free_bessel import iv_ratio  # noqa: E402
 from w1.organism_w1 import L, Body, Organism  # noqa: E402
 from world1 import make_bandit_world, make_chain_world  # noqa: E402
@@ -117,7 +117,9 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resQ-cal-MT": (LVAddressQcalMT, False),
             # d243 (DESIGN 11.24): maturity vigilance (a mature register accepts only matches >= V_WRITE)
             "lv-resC-cal-L4-MV": (LVAddressCcalL4MV, False), "sr-resC-cal-L4-MV": (SRAddressCcalL4MV, False),
-            "lv-resC-cal-L4-MV583": (LVAddressCcalL4MV583, False)}
+            "lv-resC-cal-L4-MV583": (LVAddressCcalL4MV583, False),
+            # d245 (DESIGN 11.26): the same with an exhaustive search (max_resets 15)
+            "lv-resC-cal-L4-MV583-X": (LVAddressCcalL4MV583X, False)}
 
 
 def make(seed, variant, world, tag=0):

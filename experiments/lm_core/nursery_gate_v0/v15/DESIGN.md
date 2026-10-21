@@ -3984,3 +3984,22 @@ Next on filing, in order:
 - (b) The key-variance test of point 3.
 - (c) A search allowed to visit every register, if (a) and (b) leave no-accepts.
 Retention itself is handled by maturity vigilance (11.24).
+
+### 11.26 d245: the search may try every register (predictions committed before the run)
+
+(c) first, because it is the smallest change and goes straight at what failed in the replication: novel cues
+refused by every mature register that the search reaches before giving up. ART's search is exhaustive: it tries
+committed categories until one resonates, else it commits a new one. W1's max_resets 8 lets a search try 9 of 16
+registers. lv-resC-cal-L4-MV583-X is lv-resC-cal-L4-MV583 with max_resets 15 (= n_registers - 1: every register at
+most once). Nothing else changes, and it is the twin step for step until a search would have stopped at 8 resets.
+
+Seeds: dev 101-108 (retain, memorize, ladder). FRESH seeds 117-124 (retain, memorize), never used in v15. 109-116 are
+no longer fresh, because their replication motivated this arm.
+
+Declared predictions (analyze_d237.py):
+- X1: retain >= 6/8 on dev seeds.
+- X2: retain >= 5/8 on fresh seeds, with mean A kept >= 0.85.
+- X3, the mechanism: at most 2 no-accepts per retain run on >= 6/8 dev seeds (MV583: 12-49).
+- X4, no cost: memorize native within 0.05 of MV583's on dev seeds, and A12 >= 0.70 on >= 6/8 dev seeds.
+  The risk stated in advance: own cues refused by their mature register now always find a spare one, so duplicates
+  may use up the 16 registers on the 12-cue ladder.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Score d237 (DESIGN 11.19, P1-P6), d238 (11.20, Q1-Q4), d239 (11.21, R1-R3), d241 (11.23, M1-M5) and d243 (11.24,
-V1-V5) exactly as declared, and tabulate every arm.
+V1-V5) and d245 (11.26, X1-X4) exactly as declared, and tabulate every arm.
 usage: analyze_d237.py [--d237 DIR] [--d238 DIR] [--d239 DIR] [--d241 DIR] [--d241-probe DIR] [--d243 DIR]
                        [--d243-probe DIR]"""
 
@@ -123,6 +123,8 @@ def main():
     ap.add_argument("--d241-probe", dest="d241_probe", default=os.path.join(ART, "d241_match_tracking", "probe"))
     ap.add_argument("--d243", default=os.path.join(ART, "d243_maturity_vigilance"))
     ap.add_argument("--d243-probe", dest="d243_probe", default=os.path.join(ART, "d243_maturity_vigilance", "probe"))
+    ap.add_argument("--d245", default=os.path.join(ART, "d245_exhaustive", "dev"))
+    ap.add_argument("--d245-fresh", dest="d245_fresh", default=os.path.join(ART, "d245_exhaustive", "fresh"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -307,6 +309,33 @@ def main():
         print(f"V5 probe (lv-resC-cal-L4-MV): collisions <= 0.05 on {k5a}/{len(pr)} {[round(c, 3) for c in coll]}; "
               f"restoring A adds < 0.10 on {k5b}/{len(pr)} {[round(x, 3) for x in gain]} -> "
               f"{'HOLDS' if len(pr) == 8 and k5a >= 6 and k5b >= 6 else 'FAILS'}")
+    for label, d, seeds in (("dev", a.d245, SEEDS), ("fresh", a.d245_fresh, list(range(117, 125)))):
+        r45 = load(d)
+        if not r45:
+            continue
+        v, tw = "lv-resC-cal-L4-MV583-X", "lv-resC-cal-L4-MV583"
+        ref = load(os.path.join(ART, "d243_maturity_vigilance")) if label == "dev" else {}
+        rows = [r45[("retain", v, s)] for s in seeds if ("retain", v, s) in r45]
+        mem = [r45[("memorize", v, s)]["native"] for s in seeds if ("memorize", v, s) in r45]
+        memt = [ref[("memorize", tw, s)]["native"] for s in seeds if ("memorize", tw, s) in ref]
+        na = [(r["routing"].get("address") or {}).get("no_accept", 0) for r in rows]
+        kept = [r["A_kept"] for r in rows if r["A_kept"] is not None]
+        rp = sum(bool(r["retain_pass"]) for r in rows)
+        print(f"\n== d245 {label} (exhaustive search) ==\n{v}: retain {rp}/{len(rows)}, A kept {np.mean(kept):.2f} "
+              f"{[round(k, 2) for k in kept]}, B {np.mean([r['B_after_B'] for r in rows]):.2f}, no-accepts {na}, "
+              f"revise {sum(bool(r['revise_pass']) for r in rows)}/{len(rows)}; memorize {fmt(np.mean(mem) if mem else None)}"
+              f" vs MV583 {fmt(np.mean(memt) if memt else None)}")
+        if label == "dev":
+            lad = [r45[("ladder", v, s)]["A12"] for s in seeds if ("ladder", v, s) in r45]
+            print(f"X1 dev retain >= 6/8: {rp} -> {'HOLDS' if rp >= 6 and len(rows) == 8 else 'FAILS'}")
+            print(f"X3 no-accepts <= 2 per retain run on >= 6/8: {sum(n <= 2 for n in na)} -> "
+                  f"{'HOLDS' if sum(n <= 2 for n in na) >= 6 else 'FAILS'}")
+            print(f"X4 memorize within 0.05 of MV583 and A12 >= 0.70 on >= 6/8: {np.mean(mem) - np.mean(memt):+.3f}, "
+                  f"{sum(x >= 0.70 for x in lad)}/{len(lad)} -> "
+                  f"{'HOLDS' if abs(np.mean(mem) - np.mean(memt)) <= 0.05 and sum(x >= 0.70 for x in lad) >= 6 else 'FAILS'}")
+        else:
+            print(f"X2 fresh retain >= 5/8 with A kept >= 0.85 (mean): {rp}, {np.mean(kept):.2f} -> "
+                  f"{'HOLDS' if rp >= 5 and np.mean(kept) >= 0.85 and len(rows) == 8 else 'FAILS'}")
 
 
 if __name__ == "__main__":
