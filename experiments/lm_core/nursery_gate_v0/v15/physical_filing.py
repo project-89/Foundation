@@ -569,6 +569,79 @@ class LVAddressCcalL4MV583E(_RecallWindow, LVAddressCcalL4MV583):
     enc_f = 0.0
 
 
+class _FamiliarityFiling:
+    """TWO-LEVEL FILING (DESIGN 11.30): familiar or new first, then which register. Level 1: the cue is FAMILIAR iff some
+    carved register would accept it, i.e. its key match (the current its units receive; FamiliarityGate.lean) reaches
+    that register's maturity vigilance (0.401 young, v_write mature). Level 2: a familiar cue's competitions run with
+    every spare register quenched by branch_quench, and only a carved register that passes vigilance is accepted, so a
+    rejected first winner can no longer hand the cue to a spare (the duplicates of 11.27). A new cue's competitions run
+    with every carved register quenched, and a spare winner is accepted at once. A search that finds nothing within
+    max_resets writes nothing (W1's rule), and so does a new cue when no spare is left. The branch quench acts in the
+    competitions only: the read is the last competition's end state, as in the base arm, and the EP windows carry only
+    the search's rejections. Biology: novelty decides between encoding a new trace and reactivating an old one (ART
+    searches committed categories before an uncommitted one; hippocampal novelty and familiarity: Lisman & Grace 2005,
+    Hasselmo 2006). Evaluation is unchanged."""
+    branch_quench = 10.0      # MinimalScaffold.quench: the scaffold's declared excitability removal
+
+    def _vig(self, m: int) -> float:
+        return self.v_write if self.n_acc[m] >= self.n_mature else self.vigilance
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        if not learn:
+            return _W1Address.find_or_assign_register(self, cue, mask, learn, rng)
+        cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        cue2, mask2 = cue[None, :], mask[None, :]
+        regs = self._registers()
+        familiar = any(self.carved[m] and self.key_match(cue, mask, regs[m]) >= self._vig(m)
+                       for m in range(self.n_registers))
+        open_branch = familiar or not self.carved.all()
+        branch = np.zeros(self.organism.N)
+        if open_branch:
+            for m, units in enumerate(regs):
+                if bool(self.carved[m]) != familiar:          # familiar: quench the spares; new: quench the carved
+                    branch[units] -= self.branch_quench
+        mu = np.zeros(self.organism.N)
+        resets = 0
+        ok = False
+        w, rec = self._compete(cue2, mask2, mu + branch, rng, first=True)
+        win = self._winner(rec)
+        while open_branch:
+            if familiar:
+                ok = bool(self.carved[win]) and self.key_match(cue, mask, regs[win]) >= self._vig(win)
+            else:
+                ok = not self.carved[win]
+            if ok or resets >= self.max_resets:
+                break
+            mu = mu.copy()
+            mu[regs[win]] -= self.search_quench
+            resets += 1
+            w, rec = self._compete(cue2, mask2, mu + branch, rng, first=False)
+            win = self._winner(rec)
+        self._mu_search, self._accepted, self._search_out = mu, ok, (w, rec)
+        st = self.addr_stats
+        st["searches"] += 1
+        st["familiar"] = st.get("familiar", 0) + int(familiar)
+        st["resets"] += resets
+        st["no_accept"] += int(not ok)
+        if ok:
+            st["carved_events"] += int(not self.carved[win])
+            self._crm(rec, regs[win], win)
+            self.carved[win] = True
+            self.next_register = int(self.carved.sum())
+        return win
+
+
+@dataclass
+class LVAddressCcalL4MV583F(_FamiliarityFiling, LVAddressCcalL4MV583):
+    """d248: lv-resC-cal-L4-MV583 with two-level filing."""
+
+
+@dataclass
+class LVAddressCcalL4MV583FE(_RecallWindow, _FamiliarityFiling, LVAddressCcalL4MV583):
+    """d248: lv-resC-cal-L4-MV583-E (encoding mode, recall window) with two-level filing."""
+    enc_f = 0.0
+
+
 @dataclass
 class LVAddressCcalL4MV583X(LVAddressCcalL4MV583):
     """d245 (DESIGN 11.26): lv-resC-cal-L4-MV583 with an EXHAUSTIVE search, as ART's: every register may be tried once
