@@ -3835,3 +3835,7 @@ two thresholds calibrated from the physics without learning (vigilance and write
 the write mask and the supervised target. M2 without M1 would mean collisions were the main loss, but another (B's
 learning, or key drift from collisions that happen to share A's answer) remains. Near-copies (similar) match at or
 above V_WRITE and are revised in place, as designed; similar is reported with no prediction.
+
+Replication (declared 2026-10-21 after d241 launched and before any of its retain results were read): if M1 holds,
+lv-resC-cal-L4-MT and its twin lv-resC-cal-L4 run memorize and retain on FRESH seeds 109-116 (never used in v15), with
+M1's criterion (MT retain >= 5/8) and M3's memorize criterion (MT native within 0.05 of the twin's) as the test.
