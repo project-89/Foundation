@@ -279,4 +279,5 @@ import Foundation.Rung0_Substrate.LatchWindow
 import Foundation.Rung0_Substrate.MemoryKernel
 import Foundation.Rung0_Substrate.TraceInformation
 import Foundation.Rung0_Substrate.CompetitiveLatch
+import Foundation.Rung0_Substrate.CooperativeExcitation
 import Foundation.FrozenRootFlags
