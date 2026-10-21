@@ -3921,19 +3921,20 @@ tried, so it is replicated before anything is claimed. lv-resC-cal-L4-MV583 and 
 and retain on FRESH seeds 109-116 (never used in v15). Test: MV583 passes retain on >= 5/8 fresh seeds, and its
 memorize native is within 0.05 of the twin's.
 
-- Results (2026-10-21; commit 7cc6efbab; dev seeds 101-108; ladder is added below when it finishes):
+- Results (2026-10-21; commit 7cc6efbab; dev seeds 101-108):
 
-  | arm | retain pass | A kept (mean; per seed) | B after B | no-accepts per retain run | revise pass | memorize native |
-  |---|---|---|---|---|---|---|
-  | lv-resC-cal-L4-MV (0.540) | 3/8 | 0.83; 0.99 0.57 1.01 0.98 0.79 0.90 0.77 0.67 | 0.85 | 2-29 | 5/8 | 0.944 (first 4 seeds) |
-  | lv-resC-cal-L4-MV583 (0.583) | 6/8 | 0.96; 1.01 1.00 0.97 0.95 1.09 0.87 0.96 0.83 | 0.81 | 12-49 | 5/8 | 0.993 (first 3 seeds) |
-  | sr-resC-cal-L4-MV (0.540) | 3/8 | 0.74 | 0.78 | 8-26 | 3/8 | 0.961 (first 3 seeds) |
-  | twin lv-resC-cal-L4 (d238) | 1/8 | 0.49 | 0.91 | - | 4/8 | 0.907 |
+  | arm | retain pass | A kept (mean; per seed) | B after B | no-accepts per retain run | revise pass | memorize native (carved) | A12 (pass) |
+  |---|---|---|---|---|---|---|---|
+  | lv-resC-cal-L4-MV (0.540) | 3/8 | 0.83; 0.99 0.57 1.01 0.98 0.79 0.90 0.77 0.67 | 0.85 | 2-29 | 5/8 | 0.949 (7.6) | 0.830 (7/8) |
+  | lv-resC-cal-L4-MV583 (0.583) | 6/8 | 0.96; 1.01 1.00 0.97 0.95 1.09 0.87 0.96 0.83 | 0.81 | 12-49 | 5/8 | 0.937 (8.9) | 0.780 (5/8) |
+  | sr-resC-cal-L4-MV (0.540) | 3/8 | 0.74 | 0.78 | 8-26 | 3/8 | 0.970 (8.4) | 0.789 (8/8) |
+  | twin lv-resC-cal-L4 (d238) | 1/8 | 0.49 | 0.91 | - | 4/8 | 0.907 (7.2) | 0.832 (8/8) |
 
 - Declared predictions. V1 FAILS (3/8). V1b HOLDS (6/8). V2 FAILS (sr arm 0.74). V2b HOLDS (0.96). V4 FAILS: sr-MV
   revises 3/8 against its twin's 7/8 (both lv arms 5 against 4). V5 FAILS: collisions at most 5% on 2/8 seeds
-  (0.04 0.37 0.46 0.21 0.01 0.07 0.11 0.15), restoring A adds < 0.10 on 3/8. V3: memorize so far within or above the
-  twins; ladder pending.
+  (0.04 0.37 0.46 0.21 0.01 0.07 0.11 0.15), restoring A adds < 0.10 on 3/8. V3 FAILS: memorize is within or above
+  the twins (+0.04, +0.03, -0.00), but MV583 passes A12 on 5/8 against its twin's 8/8, the duplicate cost stated in
+  advance.
 - Fresh-seed replication (seeds 109-116, commit cf11a8e84). MV583 passes retain on 4/8: THE REPLICATION FAILS by one
   seed. Its memorize native is 0.947 against the twin's 0.905 (within 0.05, as required). It keeps the first memory
   on every fresh seed: A kept 0.91 (0.79-1.07), against the twin's 0.37 (-0.18-0.59). What fails is B: B after B is
