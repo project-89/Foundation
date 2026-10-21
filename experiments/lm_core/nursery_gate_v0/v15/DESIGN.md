@@ -3294,3 +3294,113 @@ under inhibition), without the vigilance search and CRM keys. Seeds 101-104, b90
   2. Test the continuous-EP explanation of 11.11 (antithetic vs sequential windows, record length, rho).
   3. Overtones: selective latching needs input-specific drive with quiet untrained registers (smaller init_ph, or keys
      formed only by learning) and inhibition that is local rather than global, so a few registers can ring at once.
+
+### 11.13 The latch window: depth derived, not chosen (derive_latch_depth.py; LatchWindow.lean; d235)
+
+Michael (2026-10-20): "looking at the amplify and deeper latches, that seems like an area where we can work on a
+derivation and not have it be a free flaoting parameter".
+
+- Measured first: the W1 hidden unit's barrier seen from the engaged state is dV1 = 0.00745 against T = 0.05 (dV1/T =
+  0.149). It is bistable on paper and thermally washed out: an isolated unit started engaged falls quiet in 8-14 time
+  units (k <= 10). This is why the untrained hidden layer holds nothing (11.8).
+- The depth k scales the hidden site potential (states fixed; barrier and forces x k). Five requirements bound it (W1
+  body: mu -0.2, g = s = 1, A = 1.447 for an engaged module, h_on1 = 0.0358 the k = 1 switch-on force maximum, quench 10):
+
+  | requirement | bound | W1 (lam 1.0, init_ph 0.3) | weak (lam 0.1, init_ph 0.03) |
+  |---|---|---|---|
+  | hold (Arrhenius fit ln dwell = 1.81 + 0.53 k dV1/T) | dwell >= 100 / 1000 tu | k >= 35 / 65 | same |
+  | coexist: bistable under another module's 2 lam A | k disc > 8 s lam A | k >= 57.9 | k >= 5.8 |
+  | erasable by the training quench | k disc <= 4 s q | k <= 200 | same |
+  | write: own-cue current (q01) above k h_on1 | k < q01 / h_on1 | k < 14.1 | k < 31.1 |
+  | no false write: other currents (q99) below k h_on1 | k > q99 / h_on1 | k > 154 | untrained k > 12.9; other trained cues k > 45.1 (median 17.6) |
+  | window | | EMPTY | EMPTY at the 1%/99% bounds; pinched near 30 at the medians |
+
+- Currents |sum_j C_hj w_j| from the sensory units under a W1 presentation (8 organisms, after supervised A6 training):
+  W1 keys: untrained median 2.08 (q99 5.49), own cue 3.32 (q01 0.51), another trained cue 2.19 (q99 5.53). Birth keys
+  0.03: 0.18 (0.46), 1.96 (1.11), 0.63 (1.61). Ideal formed keys (the CRM limit): own 5.91 (q01 4.34) vs other 1.84
+  (q99 4.53), selectivity 0.96. KEY SELECTIVITY, NOT DEPTH, IS THE BOTTLENECK: the random birth keys dominate the W1
+  currents, and at 16 sensory sites with kappa 4 and 1/3 masked even ideal keys overlap in the tails (the separation
+  grows like the square root of the active sites).
+- Lean (Foundation/Rung0_Substrate/LatchWindow.lean, over SpineStuartLandau.landau; standard axioms only):
+  `landauGain_factor`, `roots_pos_ordered`, `barrier_scale` (the depth is the barrier's multiplier), `coexist_iff`,
+  `erased_iff`, `quiet_fixed_point_exists` and `switch_forced` (the write threshold scales with k),
+  `window_iff`, `window_needs_selectivity`, `arrhenius_hold_iff` (the lifetime law is a named receipt).
+- d235 (predictions committed in 52ce14a66 before the run; 8 organisms per cell; frozen A6 = training accuracy):
+
+  | k | 1 | 10 | 20 | 30 | 60 | 150 |
+  |---|---|---|---|---|---|---|
+  | W1: frozen A6 | 0.996 | 0.793 | 0.691 | 0.551 | 0.333 | 0.269 |
+  | W1: hidden-held trace (p_reset H_own, 300 steps) | 0.265 | 0.250 | 0.255 | 0.250 | 0.260 | 0.245 |
+  | weak: frozen A6 | 0.997 | 0.964 | 0.929 | 0.688 | 0.286 | 0.275 |
+  | weak: hidden-held trace (300 steps) | 0.252 | 0.251 | 0.258 | **0.338** | 0.260 | 0.253 |
+  | weak: X's register still engaged 300 steps after Y | 0.83 | 0.81 | 0.77 | 0.57 | 0.10 | 0.13 |
+
+  - P1 holds: in the W1 arm no depth gives an overtone (0/8 everywhere) and writing degrades from k ~ 10, at the derived
+    write bound (14), well before 154.
+  - P2 holds in location: the hidden-held trace appears only at k = 30, inside the predicted 20-30 band; absent at
+    k <= 20 (every trained register latches, so which one says nothing), gone at 60 where writes fail; untrained
+    registers stay quiet (4-10% engaged). At k = 30 per organism the trace is 0.26-0.40 (0.304 at 1000 steps), and X
+    decodes above the reset control by +0.03 to +0.13 (>= +0.10 on 6/8); the declared overtone reading (both at one
+    delay on 6/8) is met on 1/8. P3 holds: where writes fail, training falls to chance.
+  - The largest hidden-held memory measured so far, small, at the predicted depth, pinched where derived: the write
+    bound and the cross-talk tail meet near k = 30.
+- Reading: the latch depth is a derived quantity. Widening the window needs key selectivity: formed and normalized
+  keys, more sensory sites, or switching by integrated evidence rather than an instantaneous threshold.
+
+### 11.14 The derived memory kernel (MemoryKernel.lean; check_memory_kernel.py)
+
+Michael: "The derived memory kernel seems crucial. My understanding was always that resonant substartes take on unique
+characteristics at near critical dynamics and maybe we are missing that here."
+
+- Lean (Foundation/Rung0_Substrate/MemoryKernel.lean, on PowerLawMemoryHorizon; standard axioms only). Near a stable
+  state the dynamics relax along linear modes; the persistence kernel is `modeKernel = sum_i c_i (e^{-lambda_i dt})^k`:
+  - `modeKernel_horizon_le`, `modeKernel_horizon_le_gap`: finitely many relaxing modes give a bounded horizon, and a
+    spectral gap gamma bounds it by (sum c)/(1 - e^{-gamma dt}).
+  - `gapped_cannot_dominate_powerLaw`: LONG MEMORY NEEDS A CLOSING GAP. No finite gapped substrate's kernel dominates a
+    power law with alpha <= 1; scale-free persistence needs the gap to close (a critical point) or a continuum of slow
+    modes. This is the formal side of the near-critical intuition; SpatialTemporalMemoryBridge's scaling premise is
+    exactly such a continuum.
+  - `singleMode_horizon_tendsto`, `horizon_diverges_as_gap_closes`: critical slowing down, the horizon diverges as the
+    gap closes.
+  - `gaussian_phase_coherence`, `phaseMemory_horizon_le`, `phaseMemory_diverges`: a neutral phase forgets only by
+    diffusion (coherence e^{-Dt}, D = T/a^2 a named receipt); its horizon diverges as T/a^2 -> 0.
+  The correspondence (the organism linearizes to these modes) is a receipt, checked numerically:
+- The organism's kernel (check_memory_kernel.py, organisms 101-104):
+  - free state: 17 neutral modes (the 16 output phases, uncoupled at birth, and the global phase); the slowest relaxing
+    modes have rates 0.069-0.127 per time unit (time constants 8-14), 90-96% on the sensory units;
+  - under a clamp the hidden-dominated modes relax at 3.6-24 per time unit (time constants 0.18-0.27): the hidden
+    layer is 30-300x faster than the sensory phases, which is why it holds nothing of its own (11.8);
+  - after release the sensory phase coherence decays at 0.11-0.18 per time unit, 4-7x faster than diffusion alone
+    (T/<a_P^2> = 0.027): the sensory memory is a gapped relaxation through the birth keys, not neutral diffusion.
+- Reading: the organism is far from criticality, so its memory horizon is bounded and scale-free persistence is
+  impossible in it (by the theorem). Near-critical operation means closing the gap where memory should live: weaker
+  sensory-to-hidden coupling (the sensory gap comes from the birth keys), hidden units tuned toward their Hopf point
+  (mu_h -> 0) so their own modes slow, and a lower T/a^2 for the neutral floor. Small birth keys serve both routes to
+  memory: a longer sensory ring here and more selective learned keys in 11.13.
+
+### 11.15 Learning away from equilibrium (scope)
+
+- What holds: FiniteTempEP proves EP's identity for a Gibbs law. The organism's own dynamics (omega = 0) are a gradient
+  flow, so its stationary law is Gibbs and EP is exact there; the d232 living variant learns in this regime.
+- What breaks: detuning, directed couplings, adaptation or a persistent drive give a non-equilibrium steady state with
+  probability currents. EP's local moment contrast then estimates the score of a Gibbs law the system does not have.
+- The general identity: for any smooth positive family pi_theta on a finite set, d/dtheta E[L] = Cov(L, d/dtheta log
+  pi_theta). EP is the case where d/dtheta log pi_theta = beta (du/dtheta - <du/dtheta>) is a local pair moment.
+- Proposed Lean, in order: (1) the score identity with its Gibbs specialization (recovering FiniteTempEP's K-face);
+  (2) a three-state cyclic chain where the local EP estimate differs from the true gradient by a term proportional to
+  the cycle current; (3) a bias bound by the entropy production rate (near-equilibrium learning is approximately
+  exact). For the living mind: learn in near-equilibrium windows, or derive a non-equilibrium estimator.
+
+### 11.16 Where this leaves the living mind (after 11.13-11.15)
+
+- Memory in this substrate is gapped and lives in the sensory phases; the hidden layer is fast. There are two derived
+  routes to long memory, both now in Lean: close the gap (near-critical; MemoryKernel) or latch (metastable;
+  LatchWindow).
+- The first measured hidden-held memory sits at the derived latch depth (d235, k = 30, weak inhibition, small birth
+  keys), limited by key selectivity, as derived.
+- Next, in order: key selectivity (formed keys, more sensory sites, evidence integration) to widen the latch window; a
+  near-critical arm for the kernel (mu_h toward the Hopf point, weaker sensory coupling); the W1 learner on the living
+  substrate (11.12); the non-equilibrium items (11.15).
+- Lean integration is pending: LatchWindow.lean and MemoryKernel.lean were checked standalone (`lake env lean` against
+  foundation-lean-check's build at c743ffa74) because that worktree carries another session's uncommitted edits; adding
+  them to Foundation.lean and the gen_views registry needs that worktree free.

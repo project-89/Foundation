@@ -1,0 +1,135 @@
+{
+ "arm": "WEAK",
+ "k": 30.0,
+ "seed": 108,
+ "code": {
+  "commit": "52ce14a66def6e385de9fda14f4ae8ae61ffea65",
+  "v15_modified": [
+   "experiments/lm_core/nursery_gate_v0/v15/trace_arms.py"
+  ]
+ },
+ "train_success": 0.4027777777777778,
+ "frozen_A6": 0.7083333333333334,
+ "registers": {
+  "0": 5,
+  "1": 0,
+  "2": 4,
+  "3": 1,
+  "4": 3,
+  "5": 2
+ },
+ "x_registers_distinct": true,
+ "y_register_separate": true,
+ "native": {
+  "0": {
+   "acc": 0.443359375,
+   "acc_own": 0.45703125,
+   "x_latched": 0.54296875,
+   "y_latched": 0.927734375,
+   "others_latched": 0.036576704545454544
+  },
+  "100": {
+   "acc": 0.373046875,
+   "acc_own": 0.400390625,
+   "x_latched": 0.525390625,
+   "y_latched": 0.923828125,
+   "others_latched": 0.033203125
+  },
+  "300": {
+   "acc": 0.3515625,
+   "acc_own": 0.369140625,
+   "x_latched": 0.5078125,
+   "y_latched": 0.923828125,
+   "others_latched": 0.031782670454545456
+  },
+  "1000": {
+   "acc": 0.2890625,
+   "acc_own": 0.3046875,
+   "x_latched": 0.509765625,
+   "y_latched": 0.92578125,
+   "others_latched": 0.04367897727272727
+  },
+  "3000": {
+   "acc": 0.27734375,
+   "acc_own": 0.236328125,
+   "x_latched": 0.51171875,
+   "y_latched": 0.9140625,
+   "others_latched": 0.06356534090909091
+  }
+ },
+ "reset": {
+  "0": {
+   "acc": 0.228515625,
+   "acc_own": 0.26171875,
+   "x_latched": 0.318359375,
+   "y_latched": 0.93359375,
+   "others_latched": 0.05752840909090909
+  },
+  "100": {
+   "acc": 0.25,
+   "acc_own": 0.267578125,
+   "x_latched": 0.3515625,
+   "y_latched": 0.927734375,
+   "others_latched": 0.042436079545454544
+  },
+  "300": {
+   "acc": 0.23828125,
+   "acc_own": 0.271484375,
+   "x_latched": 0.388671875,
+   "y_latched": 0.9296875,
+   "others_latched": 0.03391335227272727
+  },
+  "1000": {
+   "acc": 0.26171875,
+   "acc_own": 0.2421875,
+   "x_latched": 0.451171875,
+   "y_latched": 0.93359375,
+   "others_latched": 0.03781960227272727
+  },
+  "3000": {
+   "acc": 0.251953125,
+   "acc_own": 0.244140625,
+   "x_latched": 0.474609375,
+   "y_latched": 0.92578125,
+   "others_latched": 0.06374289772727272
+  }
+ },
+ "p_reset": {
+  "0": {
+   "acc": 0.333984375,
+   "acc_own": 0.45703125,
+   "x_latched": 0.54296875,
+   "y_latched": 0.927734375,
+   "others_latched": 0.036576704545454544
+  },
+  "100": {
+   "acc": 0.3359375,
+   "acc_own": 0.376953125,
+   "x_latched": 0.515625,
+   "y_latched": 0.8125,
+   "others_latched": 0.03515625
+  },
+  "300": {
+   "acc": 0.322265625,
+   "acc_own": 0.341796875,
+   "x_latched": 0.51171875,
+   "y_latched": 0.75390625,
+   "others_latched": 0.03604403409090909
+  },
+  "1000": {
+   "acc": 0.2578125,
+   "acc_own": 0.271484375,
+   "x_latched": 0.51171875,
+   "y_latched": 0.7734375,
+   "others_latched": 0.049360795454545456
+  },
+  "3000": {
+   "acc": 0.228515625,
+   "acc_own": 0.28125,
+   "x_latched": 0.513671875,
+   "y_latched": 0.837890625,
+   "others_latched": 0.06480823863636363
+  }
+ },
+ "seconds": 47.5
+}
