@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Evidence-gated revision, checked on held-out seeds before the d250 test (DESIGN 11.32; seeds 201-208; a mechanism
+check, not a test).
+
+Runs test_minimal_scaffold.suite_retain_revise (the exact retain + revise procedure) for lv-resC-cal-L4-MV583-FEMS and
+lv-resC-cal-L4-MV583-FEMSG, and reports per seed: A kept, B after B, retain and revise passes, the revised cue's score on
+its new rule, and the gate's counters (collisions refiled, own-looking failures held, gates opened, refiles that found
+no register).
+Expected, stated before the run: FEMSG's A kept is >= FEMS's - 0.02 on every seed and >= 0.85 on >= 7/8; FEMSG passes
+revise on at least FEMS's count - 1; at least one gate opens in every run whose revision passes.
+usage: derive_evidence_gate.py [--workers 8]
+"""
+
+from __future__ import annotations
+
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
+import argparse  # noqa: E402
+import json  # noqa: E402
+import multiprocessing as mp  # noqa: E402
+
+import test_minimal_scaffold as T  # noqa: E402
+
+SEEDS = tuple(range(201, 209))
+ARMS = ("lv-resC-cal-L4-MV583-FEMS", "lv-resC-cal-L4-MV583-FEMSG")
+OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d250_evidence_gate", "derive_evidence_gate.json")
+
+
+def job(args):
+    seed, arm = args
+    r = T.suite_retain_revise(seed, arm, T.CFG["per_cue"])
+    a = r["routing"].get("address") or {}
+    return {"seed": seed, "arm": arm, "A_kept": r["A_kept"], "B": r["B_after_B"], "retain": bool(r["retain_pass"]),
+            "revise": bool(r["revise_pass"]), "new_rule": r["revision"]["changed_new_rule"],
+            "worst_drop": r["revision"]["worst_drop"],
+            "gate": {k: a.get(k, 0) for k in ("eg_refiled", "eg_held", "eg_opened", "eg_refile_none")},
+            "no_accept": a.get("no_accept"), "carved": a.get("carved")}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", type=int, default=8)
+    a = ap.parse_args()
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with mp.get_context("spawn").Pool(a.workers) as pool:
+        res = sorted(pool.imap_unordered(job, [(s, arm) for arm in ARMS for s in SEEDS]), key=lambda r: (r["arm"], r["seed"]))
+    by = {(r["arm"], r["seed"]): r for r in res}
+    for arm in ARMS:
+        rows = [by[(arm, s)] for s in SEEDS]
+        print(f"{arm}: retain {sum(r['retain'] for r in rows)}/8, revise {sum(r['revise'] for r in rows)}/8; A kept "
+              f"{[round(r['A_kept'], 2) for r in rows]}; B {[round(r['B'], 2) for r in rows]}; new rule "
+              f"{[round(r['new_rule'], 2) for r in rows]}; no-accepts {[r['no_accept'] for r in rows]}")
+        if arm.endswith("G"):
+            print("   gate per run (refiled/held/opened/refile-none): "
+                  + " ".join(f"{r['gate']['eg_refiled']}/{r['gate']['eg_held']}/{r['gate']['eg_opened']}/"
+                             f"{r['gate']['eg_refile_none']}" for r in rows))
+    f, g = ARMS
+    k1 = all(by[(g, s)]["A_kept"] >= by[(f, s)]["A_kept"] - 0.02 for s in SEEDS)
+    k2 = sum(by[(g, s)]["A_kept"] >= 0.85 for s in SEEDS) >= 7
+    k3 = sum(by[(g, s)]["revise"] for s in SEEDS) >= sum(by[(f, s)]["revise"] for s in SEEDS) - 1
+    k4 = all(by[(g, s)]["gate"]["eg_opened"] >= 1 for s in SEEDS if by[(g, s)]["revise"])
+    print(f"expected: A kept >= FEMS - 0.02 on every seed {k1}; >= 0.85 on >= 7/8 {k2}; revise >= FEMS - 1 {k3}; a gate "
+          f"opens in every passing revision {k4}")
+    json.dump(res, open(OUT, "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()

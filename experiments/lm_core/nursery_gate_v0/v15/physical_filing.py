@@ -595,7 +595,8 @@ class _FamiliarityFiling:
         cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
         cue2, mask2 = cue[None, :], mask[None, :]
         regs = self._registers()
-        familiar = any(self.carved[m] and self.key_match(cue, mask, regs[m]) >= self._vig(m)
+        excl = getattr(self, "_exclude", ())                  # registers a refiling search may not use (d250)
+        familiar = any(self.carved[m] and m not in excl and self.key_match(cue, mask, regs[m]) >= self._vig(m)
                        for m in range(self.n_registers))
         if not familiar and self.carved.all():
             self._make_room()
@@ -603,7 +604,7 @@ class _FamiliarityFiling:
         branch = np.zeros(self.organism.N)
         if open_branch:
             for m, units in enumerate(regs):
-                if bool(self.carved[m]) != familiar:          # familiar: quench the spares; new: quench the carved
+                if bool(self.carved[m]) != familiar or m in excl:   # familiar: quench the spares; new: the carved
                     branch[units] -= self.branch_quench
         mu = np.zeros(self.organism.N)
         resets = 0
@@ -611,7 +612,9 @@ class _FamiliarityFiling:
         w, rec = self._compete(cue2, mask2, mu + branch, rng, first=True)
         win = self._winner(rec)
         while open_branch:
-            if familiar:
+            if win in excl:
+                ok = False
+            elif familiar:
                 ok = bool(self.carved[win]) and self.key_match(cue, mask, regs[win]) >= self._vig(win)
             else:
                 ok = not self.carved[win]
@@ -869,6 +872,87 @@ class LVAddressCcalL4MV583FEMS(_StaleEviction, _DuplicateMerge, LVAddressCcalL4M
 @dataclass
 class LVAddressCcalL4MV583FS(_StaleEviction, LVAddressCcalL4MV583F):
     """d249: two-level filing (d248 F) with stale eviction on demand only."""
+
+
+ALPHA_REVISE = 0.01      # EvidenceGatedRevision / v10 D39: the false-reopen budget (the convention)
+
+
+class _EvidenceGate:
+    """EVIDENCE-GATED REVISION (DESIGN 11.32; EvidenceGatedRevision.lean; v10 D39 with the referee's fixes 1 and 3, v10
+    DESIGN P2-2). A register that was MATURE before the trial and reads the wrong answer is not rewritten at once:
+    - If the presentation matched its key (as it was before the trial) below the calibrated own-cue MEDIAN for its age
+      (OWN_P50), the cue does not look like the memory's own: a COLLISION. The trial's key update is undone, and the
+      presentation is filed elsewhere by a two-level search that may not use this register; the correction goes there.
+    - At or above the median it is EVIDENCE that the rule changed. A reset-CUSUM S adds min(log(1/eps), log(1/alpha)/2)
+      (eps the register's Laplace failure rate over its routed own-looking trials since maturity, alpha = 0.01; the cap
+      makes at least 2 failures necessary, the referee's fix 1), and any success resets S. At S >= log(1/alpha) the
+      register is revised in place, as before, and S restarts. Below it, the key update is undone and nothing is written.
+    Young registers are corrected as before; evaluation is unchanged. Biology: a consolidated memory is reopened
+    (reconsolidated) only by repeated prediction error about its own cue; a one-off conflict is encoded apart."""
+    alpha_revise = ALPHA_REVISE
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        if learn:
+            for m in [m for m in getattr(self, "_eg_state", {}) if not self.carved[m]]:
+                del self._eg_state[m]                       # a freed register's evidence goes with its memory
+            self._eg_snap = (self.organism.C.copy(), self.n_acc.copy(), self.carved.copy())
+        return super().find_or_assign_register(cue, mask, learn, rng)
+
+    def _eg(self, m: int) -> dict:
+        if not hasattr(self, "_eg_state"):
+            self._eg_state = {}
+        return self._eg_state.setdefault(m, {"S": 0.0, "trials": 0, "fails": 0})
+
+    def _eg_undo(self, C0, n0, carved0):
+        self.organism.C, self.n_acc, self.carved = C0.copy(), n0.copy(), carved0.copy()
+        self.next_register = int(self.carved.sum())
+
+    def after_trial(self, reg, cue, mask, success):
+        snap, self._eg_snap = getattr(self, "_eg_snap", None), None
+        if snap is None or not self._accepted:
+            return super().after_trial(reg, cue, mask, success)
+        C0, n0, carved0 = snap
+        if not carved0[reg] or n0[reg] < self.n_mature:
+            return super().after_trial(reg, cue, mask, success)
+        g, st = self._eg(reg), self.addr_stats
+        if success:
+            g["S"], g["trials"] = 0.0, g["trials"] + 1
+            return super().after_trial(reg, cue, mask, success)
+        c, mk = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        u = np.where(mk, np.exp(1j * c), 0.0)
+        K = C0[np.ix_(self._registers()[reg], np.arange(0, 16))]
+        match = float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
+        p50 = max(v for n, v in OWN_P50 if n <= max(int(n0[reg]), 1))
+        if match >= p50:
+            eps = (g["fails"] + 1.0) / (g["trials"] + 2.0)
+            g["S"] += min(np.log(1.0 / eps), 0.5 * np.log(1.0 / self.alpha_revise))
+            g["trials"], g["fails"] = g["trials"] + 1, g["fails"] + 1
+            if g["S"] >= np.log(1.0 / self.alpha_revise) - 1e-9:
+                g["S"] = 0.0
+                st["eg_opened"] = st.get("eg_opened", 0) + 1
+                return super().after_trial(reg, cue, mask, success)
+            self._eg_undo(C0, n0, carved0)
+            self._accepted = False
+            st["eg_held"] = st.get("eg_held", 0) + 1
+            return reg
+        self._eg_undo(C0, n0, carved0)
+        st["eg_refiled"] = st.get("eg_refiled", 0) + 1
+        self._exclude = {int(reg)}
+        try:
+            new = _FamiliarityFiling.find_or_assign_register(self, cue, mask, True, None)
+        finally:
+            self._exclude = ()
+        if not self._accepted:
+            st["eg_refile_none"] = st.get("eg_refile_none", 0) + 1
+            return reg
+        if hasattr(self, "_last_use"):
+            self._last_use[new] = self._clock
+        return new
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSG(_StaleEviction, _DuplicateMerge, _EvidenceGate, LVAddressCcalL4MV583FE):
+    """d250: FEMS (d249) with evidence-gated revision of mature registers."""
 
 
 @dataclass
