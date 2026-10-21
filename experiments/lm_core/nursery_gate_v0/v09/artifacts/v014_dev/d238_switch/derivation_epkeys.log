@@ -1,0 +1,20 @@
+1. Linear vs cooperative excitation inside a register (W1 unit mu -0.2, g = s = 1):
+  linear      J 0.00: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter -0.200
+  linear      J 0.05: quiet in-phase relaxation rate -0.150; engaged unit's effective site parameter -0.150
+  linear      J 0.10: quiet in-phase relaxation rate -0.100; engaged unit's effective site parameter -0.100
+  linear      J 0.15: quiet in-phase relaxation rate -0.050; engaged unit's effective site parameter -0.050
+  cooperative J 0.00: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter -0.200
+  cooperative J 0.25: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter +0.476
+  cooperative J 0.50: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter +1.694
+  cooperative J 1.00: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter +5.664
+
+3. Competition-only read on hard-trained organisms (held-out seeds 201-208, 6 cues x 8 presentations):
+  lam   1.0: routing 0.471 | leak 0.902 | winner amp 1.070 loser amp 0.265 | read acc 0.583 (reported only) | dt*kappa_loser 0.05
+  lam   2.0: routing 0.466 | leak 0.592 | winner amp 1.053 loser amp 0.184 | read acc 0.604 (reported only) | dt*kappa_loser 0.09
+  lam   3.0: routing 0.471 | leak 0.486 | winner amp 1.016 loser amp 0.151 | read acc 0.589 (reported only) | dt*kappa_loser 0.13
+  lam   4.0: routing 0.471 | leak 0.464 | winner amp 0.980 loser amp 0.151 | read acc 0.589 (reported only) | dt*kappa_loser 0.16
+  lam   6.0: routing 0.385 | leak 1.650 | winner amp 1.917 loser amp 1.348 | read acc 0.513 (reported only) | dt*kappa_loser 0.92
+  lam   8.0: routing 0.237 | leak 2.880 | winner amp 4.784 loser amp 4.620 | read acc 0.326 (reported only) | dt*kappa_loser 7.35
+  lam  12.0: routing 0.143 | leak 3.284 | winner amp 5.971 loser amp 5.969 | read acc 0.255 (reported only) | dt*kappa_loser 17.11
+
+lam* = 4.0 (does NOT meet the leak target 0.15; routing condition vs lam 1: 0.471 - 0.02)

@@ -57,8 +57,9 @@ sys.path[:0] = [HERE, ROOT, os.path.join(ROOT, "v09")]
 from living_scaffold import LivingScaffold, ResonanceScaffold  # noqa: E402
 from minimal_scaffold import W1_BODY, MinimalScaffold, episode  # noqa: E402
 from minimal_scaffold_v2 import MinimalScaffoldV2  # noqa: E402
-from physical_filing import (LVAddressC, LVAddressCcal, LVAddressQ, LVAddressQcal, SRAddressC,  # noqa: E402
-                             SRAddressCcal, SRAddressQ, SRAddressQcal)
+from physical_filing import (LVAddressC, LVAddressCcal, LVAddressCcalL4, LVAddressCL4, LVAddressQ,  # noqa: E402
+                             LVAddressQcal, SRAddressC, SRAddressCcal, SRAddressCcalL4, SRAddressCL4, SRAddressQ,
+                             SRAddressQcal)
 from scipy_free_bessel import iv_ratio  # noqa: E402
 from w1.organism_w1 import L, Body, Organism  # noqa: E402
 from world1 import make_bandit_world, make_chain_world  # noqa: E402
@@ -101,7 +102,10 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resQ": (LVAddressQ, False), "lv-resC": (LVAddressC, False),
             # the same at the calibrated vigilance 0.401 (calibrate_vigilance.py) instead of W1's 0.5
             "sr-resQ-cal": (SRAddressQcal, False), "sr-resC-cal": (SRAddressCcal, False),
-            "lv-resQ-cal": (LVAddressQcal, False), "lv-resC-cal": (LVAddressCcal, False)}
+            "lv-resQ-cal": (LVAddressQcal, False), "lv-resC-cal": (LVAddressCcal, False),
+            # d238 (DESIGN 11.20): competition only with the body's inhibition at the derived lam* = 4
+            "sr-resC-L4": (SRAddressCL4, False), "sr-resC-cal-L4": (SRAddressCcalL4, False),
+            "lv-resC-L4": (LVAddressCL4, False), "lv-resC-cal-L4": (LVAddressCcalL4, False)}
 
 
 def make(seed, variant, world, tag=0):

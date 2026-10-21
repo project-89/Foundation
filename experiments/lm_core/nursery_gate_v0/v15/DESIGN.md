@@ -3588,3 +3588,45 @@ Declared predictions:
 Reading if P3 holds: the physics routes but cannot keep stores apart with the W1 body's inhibition. d238 (11.20, the
 switch) is then aimed at the leak. A pass of lv-resC on memorize and retain on >= 6/8 would mean the physics files
 without the scaffold.
+
+### 11.20 The switch for filing, derived; d238 (predictions committed before the run)
+
+The plan of 11.18 was a latch shape fixed by excitation inside a register. Two findings change it.
+
+- **Correction to 11.18's last bullet.** A LINEAR bond J between a register's two units does not leave the quiet
+  state alone. On the in-phase manifold the pair is twice a Landau site at mu + J, quiet side included
+  (CooperativeExcitation.linear_pair_energy). The quiet pair's in-phase fluctuation relaxes at mu + J, so linear
+  excitation is exactly 11.18's shift toward the Hopf point. Excitation that decouples the two sides must vanish with
+  the partner's amplitude: the COOPERATIVE term -J_c |w1|^2 |w2|^2, the inhibition term with the opposite sign inside a
+  module. It shifts the in-phase gain g -> g + 2 J_c and keeps the quiet rate at mu (excitation_decoupling). It widens
+  the room by J_c (g + J_c) / s, and the engaged unit's site parameter rises by +0.48 / +1.69 / +5.66 at J_c 0.25 / 0.5
+  / 1 (derive_filing_switch.py part 1). This is the NMDA trick (OSCILLATORY_BIOLOGY.md Lesson 5), and it is for HOLDING.
+- **Filing is not a latch race.** With CRM keys at row norm 1.2 and the clamp, every register is driven far above the
+  W1 unit's switch-on force (0.036). Inhibition between modules is a soft winner-take-all. A loser sits at its linear
+  response plus a thermal floor, both scaling as 1/kappa with kappa = |mu_h| + 2 lam A_w. The leak d237 measures is
+  that response reaching L. Raising lam shrinks it, and the winner's own load from the shrinking losers falls with it.
+  11.18's trade-off concerned an older latch holding without drive, which filing does not need.
+- **Derived (derive_filing_switch.py, held-out seeds 201-208, no learning outcome; rule declared in its docstring:
+  the least lam reaching the coupling gate's smoke leak 0.15 with routing within 0.02 of lam 1, plus the stiffness cap
+  dt kappa <= 0.5).** The table is the competition-only read on organisms trained by sr-resQ-cal:
+
+  | birth keys | lam 1 | lam 2 | lam 3 | lam 4 | lam 5 | lam 6 |
+  |---|---|---|---|---|---|---|
+  | 0.3 (W1), routing / leak | 0.888 / 0.564 | 0.919 / 0.270 | 0.932 / 0.169 | 0.927 / 0.142 | 0.898 / 0.288 | 0.732 / 1.83 (Euler fails) |
+  | 0.03, routing / leak | 0.318 / 0.484 | 0.328 / 0.548 | 0.331 / 0.618 | 0.336 / 0.697 | 0.323 / 1.39 | 0.268 / 3.40 |
+
+  **lam* = 4.** Small birth keys route badly in the dynamics (0.32): their currents (row norm 0.12) lose to the L
+  feedback and the noise at depth 1, which 11.18's static selectivity did not see. They are dropped. On hard-trained
+  organisms (EP keys, derivation_epkeys) routing was 0.47 at every lam, so that run measured the keys, not the switch.
+- **d238 arms** (physical_filing.py): sr-resC-L4, sr-resC-cal-L4, lv-resC-L4 and lv-resC-cal-L4 are the d237 C arms
+  with the body's lam at 4 for everything their organism does. Same suites, seeds 101-108, 2 workers alongside d237.
+  The references are d237's arms at lam 1, run from code identical to theirs (390d3393a).
+- **Predictions.**
+  - Q1, isolation: the eval leak of every L4 arm is <= 0.25 on memorize, against its d237 lam-1 twin.
+  - Q2, filing: sr-resC-cal-L4 and lv-resC-cal-L4 pass memorize on >= 6/8 seeds.
+  - Q3, old memories still play: lv-resC-cal-L4 passes retain (R4: B learned, A kept >= 80%) on >= 5/8 seeds, more
+    than its lam-1 twin.
+  - Q4, capacity: lv-resC-cal-L4's A12 >= 0.70 on >= 5/8 seeds.
+  A pass of Q2-Q3 on the living arm would mean the physics files and keeps old memories with no scaffold isolation, at
+  the same leak as the coupling gate. The controller would still hold only the vigilance match, the carved flags, the
+  write mask and the supervised target.

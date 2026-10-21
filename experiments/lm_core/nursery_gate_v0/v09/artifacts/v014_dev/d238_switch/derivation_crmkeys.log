@@ -1,0 +1,27 @@
+1. Linear vs cooperative excitation inside a register (W1 unit mu -0.2, g = s = 1):
+  linear      J 0.00: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter -0.200
+  linear      J 0.05: quiet in-phase relaxation rate -0.150; engaged unit's effective site parameter -0.150
+  linear      J 0.10: quiet in-phase relaxation rate -0.100; engaged unit's effective site parameter -0.100
+  linear      J 0.15: quiet in-phase relaxation rate -0.050; engaged unit's effective site parameter -0.050
+  cooperative J 0.00: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter -0.200
+  cooperative J 0.25: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter +0.476
+  cooperative J 0.50: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter +1.694
+  cooperative J 1.00: quiet in-phase relaxation rate -0.200; engaged unit's effective site parameter +5.664
+
+3. Competition-only read, crm keys, birth keys 0.3 (held-out seeds 201-208, 6 cues x 8 presentations; registers distinct for all six cues on 4/8):
+  lam   1.0: routing 0.888 | leak 0.564 | winner amp 1.435 loser amp 0.229 | read acc 0.875 (reported only) | dt*kappa_loser 0.08
+  lam   2.0: routing 0.919 | leak 0.270 | winner amp 1.547 loser amp 0.131 | read acc 0.914 (reported only) | dt*kappa_loser 0.19
+  lam   3.0: routing 0.932 | leak 0.169 | winner amp 1.600 loser amp 0.092 | read acc 0.917 (reported only) | dt*kappa_loser 0.31
+  lam   4.0: routing 0.927 | leak 0.142 | winner amp 1.622 loser amp 0.090 | read acc 0.922 (reported only) | dt*kappa_loser 0.42
+  lam   5.0: routing 0.898 | leak 0.288 | winner amp 1.735 loser amp 0.235 | read acc 0.904 (reported only) | dt*kappa_loser 0.61
+  lam   6.0: routing 0.732 | leak 1.827 | winner amp 2.532 loser amp 1.312 | read acc 0.784 (reported only) | dt*kappa_loser 1.56
+  lam* = 4.0 (meets the leak target 0.15; routing condition vs lam 1: 0.888 - 0.02; stiffness cap 0.5)
+
+3. Competition-only read, crm keys, birth keys 0.03 (held-out seeds 201-208, 6 cues x 8 presentations; registers distinct for all six cues on 7/8):
+  lam   1.0: routing 0.318 | leak 0.484 | winner amp 0.927 loser amp 0.150 | read acc 0.477 (reported only) | dt*kappa_loser 0.04
+  lam   2.0: routing 0.328 | leak 0.548 | winner amp 0.773 loser amp 0.123 | read acc 0.466 (reported only) | dt*kappa_loser 0.06
+  lam   3.0: routing 0.331 | leak 0.618 | winner amp 0.643 loser amp 0.115 | read acc 0.448 (reported only) | dt*kappa_loser 0.06
+  lam   4.0: routing 0.336 | leak 0.697 | winner amp 0.555 loser amp 0.126 | read acc 0.440 (reported only) | dt*kappa_loser 0.06
+  lam   5.0: routing 0.323 | leak 1.390 | winner amp 0.628 loser amp 0.276 | read acc 0.445 (reported only) | dt*kappa_loser 0.09
+  lam   6.0: routing 0.268 | leak 3.398 | winner amp 1.574 loser amp 1.333 | read acc 0.417 (reported only) | dt*kappa_loser 0.62
+  lam* = 1.0 (does NOT meet the leak target 0.15; routing condition vs lam 1: 0.318 - 0.02; stiffness cap 0.5)

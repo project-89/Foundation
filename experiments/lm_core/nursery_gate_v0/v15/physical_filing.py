@@ -235,3 +235,45 @@ class LVAddressQcal(LVAddressQ):
 @dataclass
 class LVAddressCcal(LVAddressC):
     vigilance: float = VIGILANCE_CAL
+
+
+# d238 (DESIGN 11.20): the switch for filing. derive_filing_switch.py --keys crm (held-out seeds 201-208; rule declared in
+# its docstring): with CRM keys on W1 birth keys, the competition-only read reaches the coupling gate's leak (<= 0.15) at
+# lam 4 (leak 0.142, routing 0.927 vs 0.888 at lam 1; dt * kappa_loser 0.42 <= 0.5); lam >= 6 breaks the Euler step.
+LAM_STAR = 4.0
+
+
+class _StrongInhibition:
+    """The body's inhibition between modules set to LAM_STAR for everything this scaffold's organism does."""
+
+    def _set_lam(self):
+        from dataclasses import replace
+        self.organism.body = replace(self.organism.body, lam=LAM_STAR)
+
+
+@dataclass
+class SRAddressCL4(_StrongInhibition, SRAddressC):
+    def __post_init__(self):
+        SRAddressC.__post_init__(self)
+        self._set_lam()
+
+
+@dataclass
+class SRAddressCcalL4(_StrongInhibition, SRAddressCcal):
+    def __post_init__(self):
+        SRAddressCcal.__post_init__(self)
+        self._set_lam()
+
+
+@dataclass
+class LVAddressCL4(_StrongInhibition, LVAddressC):
+    def __post_init__(self):
+        LVAddressC.__post_init__(self)
+        self._set_lam()
+
+
+@dataclass
+class LVAddressCcalL4(_StrongInhibition, LVAddressCcal):
+    def __post_init__(self):
+        LVAddressCcal.__post_init__(self)
+        self._set_lam()
