@@ -4901,3 +4901,35 @@ Reading:
    and G2 corrected (stay open until a success; every remembered-action failure counts), plus the threshold that needs
    three own-looking failures.
 3. The clear is not claimed. FEMSG (d250) stays the standing arm.
+
+### 11.37 How sharp are the keys? (derive_keys.py; decision rule committed before part 2's numbers)
+
+Michael (2026-10-21): "ok lets try 2" (sharper keys).
+
+Canon first: v08/DESIGN.md A1-A2 (the addressing verdict).
+- With one presentation, kappa 4 and 5 of 16 sites masked, the best-matching clean key is wrong only 0.15-0.31%.
+- Any absolute familiar/new threshold costs about 3.4% at best.
+- Pooling two presentations would allow theta 0.70 at about 0.25%.
+- CRM keys converge to the clean direction, so key DIRECTION cannot beat that floor. The cue's information sets it.
+
+Part 1 (derive_keys_part1.json): random 16-site cues, ideal keys, World1's presentation noise, 12 cues. It reproduces
+the canon.
+
+| presentations | own p05 / p50 | best other p95 / p99 | ranking error | best theta | threshold error (mean of the two kinds) |
+|---|---|---|---|---|---|
+| 1 | 0.637 / 0.733 | 0.555 / 0.620 | 0.14% | 0.60 | 1.65% (3.3% summed; v0.8: 3.4%) |
+| 2, pooled | 0.769 / 0.832 | 0.554 / 0.617 | 0.00% | 0.685 | 0.08% |
+
+Part 2 (to run): FEMSG replayed on held-out seeds 201-208 through A and B training.
+- Every carved register's key is compared with the 12 cues' clean codes: its best overlap, and its second best (a
+  co-tenant key holds two cues).
+- For every cue, 400 fresh presentations are matched against all carved registers twice: with the ACTUAL keys, and
+  with IDEAL keys under the same register-to-cue assignment.
+
+**Decision rule (declared before part 2's numbers):**
+- **At the floor.** Mean ranking error with actual keys <= 2x ideal, and mean error at V_OWN (0.583) <= 1.5x ideal.
+  Then sharper keys cannot help in this cue format. The lever is pooling evidence over presentations, or richer cues.
+  That is reported instead of building a sharper-key arm.
+- **Contaminated.** Otherwise, if the excess sits in co-tenant registers (second-best overlap >= 0.5), the lever is
+  cleaner keys (keep collisions out of key updates). That gets derived next.
+- **Otherwise.** The excess is reported and its cause looked for.
