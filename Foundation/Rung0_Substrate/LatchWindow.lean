@@ -27,7 +27,8 @@ WHAT IS PROVEN (kernel-checked; Mathlib + SpineStuartLandau; no axiom, no sorry)
 * `landauGain_factor`: `landauGain μ g s ρ = −s (ρ − ρ₋)(ρ − ρ₊)` (s ≠ 0, disc ≥ 0).
 * `roots_pos_ordered`: `0 < ρ₋ < ρ₊` in the bistable regime.
 * `landau_scale`, `landauGain_scale`, `rootMinus_scale`, `rootPlus_scale`, `barrier_scale`: depth homogeneity.
-* `bistable_under_shift_iff`, `coexist_iff`, `erased_iff`: the coexistence and erasure depths.
+* `bistable_under_shift_iff`, `coexist_iff`, `erased_iff`: the coexistence and erasure depths (discriminant algebra);
+  `bistable_zeros_iff`: the same condition stated on the spine gain itself (a barrier and an engaged zero exist).
 * `force_scale`, `quiet_fixed_point_exists`, `switch_forced`: the write threshold scales with `k`.
 * `window_iff`, `window_needs_selectivity`: the window and its selectivity precondition.
 * `arrhenius_hold_iff`: the hold depth (lifetime law as a receipt).
@@ -156,6 +157,38 @@ theorem erased_iff {k s : ℝ} (hk : 0 < k) (μ g q : ℝ) :
     disc (k * μ - q) (k * g) (k * s) ≤ 0 ↔ k * disc μ g s ≤ 4 * s * q := by
   rw [← not_lt, bistable_under_shift_iff hk, not_lt]
 
+/-- ROOTED BISTABILITY UNDER A SHIFT: the k-scaled spine gain with its excitability lowered by `δ ≥ 0` (another
+module's inhibition `2λA`, or a quench) has two distinct positive zeros, a barrier and an engaged state, iff
+`k · disc > 4 s δ`. -/
+theorem bistable_zeros_iff {k μ g s δ : ℝ} (hk : 0 < k) (hμ : μ < 0) (hg : 0 < g) (hs : 0 < s) (hδ : 0 ≤ δ) :
+    (∃ ρ₁ ρ₂, 0 < ρ₁ ∧ ρ₁ < ρ₂ ∧ landauGain (k * μ - δ) (k * g) (k * s) ρ₁ = 0 ∧
+        landauGain (k * μ - δ) (k * g) (k * s) ρ₂ = 0) ↔ 4 * s * δ < k * disc μ g s := by
+  rw [← bistable_under_shift_iff hk]
+  have hs' : 0 < k * s := mul_pos hk hs
+  constructor
+  · rintro ⟨ρ₁, ρ₂, _, h12, z1, z2⟩
+    unfold landauGain at z1 z2
+    have hsum : k * g = k * s * (ρ₁ + ρ₂) := by
+      have h' : (ρ₁ - ρ₂) * (k * g - k * s * (ρ₁ + ρ₂)) = 0 := by linear_combination z1 - z2
+      rcases mul_eq_zero.mp h' with h | h
+      · exact absurd (by linarith : ρ₁ = ρ₂) (ne_of_lt h12)
+      · linarith
+    have hmu : k * μ - δ = -(k * g) * ρ₁ + k * s * ρ₁ ^ 2 := by linarith
+    have hdisc : disc (k * μ - δ) (k * g) (k * s) = (k * s) ^ 2 * (ρ₂ - ρ₁) ^ 2 := by
+      unfold disc
+      rw [hmu, hsum]
+      ring
+    rw [hdisc]
+    exact mul_pos (pow_pos hs' 2) (pow_pos (sub_pos.mpr h12) 2)
+  · intro hd
+    have hμ' : k * μ - δ < 0 := by nlinarith
+    obtain ⟨h1, h12⟩ := roots_pos_ordered hμ' (mul_pos hk hg) hs' hd
+    refine ⟨rootMinus _ _ _, rootPlus _ _ _, h1, h12, ?_, ?_⟩
+    · rw [landauGain_factor hs'.ne' hd.le]
+      ring
+    · rw [landauGain_factor hs'.ne' hd.le]
+      ring
+
 /-! ## Writing: the switch-on threshold scales with the depth -/
 
 /-- The restoring force toward quiet at amplitude `a` (positive below the barrier): `−landauGain(a²) · a`. -/
@@ -233,7 +266,7 @@ def node_landauGain_factor : NodeMeta :=
     paper := "LatchWindow.lean; SpineStuartLandau.landauGain; v15/DESIGN.md 11.13" }
 
 def node_roots_pos_ordered : NodeMeta :=
-  { decl := ``roots_pos_ordered, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``roots_pos_ordered, rung := 0, kind := .proven, root := .mathematics,
     title := "Bistable Stuart-Landau unit (mu < 0 < g, s; disc > 0): barrier and engaged roots satisfy 0 < rho_minus < rho_plus",
     paper := "LatchWindow.lean; v15/DESIGN.md 11.13" }
 
@@ -243,12 +276,17 @@ def node_barrier_scale : NodeMeta :=
     paper := "LatchWindow.lean; v15/DESIGN.md 11.13" }
 
 def node_coexist_iff : NodeMeta :=
-  { decl := ``coexist_iff, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``coexist_iff, rung := 0, kind := .proven, root := .mathematics,
     title := "COEXISTENCE DEPTH: an engaged k-scaled unit stays bistable under inhibition 2 lam A iff k disc > 8 s lam A (57.9 for the W1 body)",
     paper := "LatchWindow.lean; SpineInhibition; v15/DESIGN.md 11.13" }
 
+def node_bistable_zeros_iff : NodeMeta :=
+  { decl := ``bistable_zeros_iff, rung := 0, kind := .proven, root := .rooted,
+    title := "ROOTED BISTABILITY: the k-scaled spine gain lowered by delta >= 0 has a barrier and an engaged zero iff k disc > 4 s delta",
+    paper := "LatchWindow.lean; SpineStuartLandau.landauGain; v15/DESIGN.md 11.13" }
+
 def node_erased_iff : NodeMeta :=
-  { decl := ``erased_iff, rung := 0, kind := .proven, root := .rooted,
+  { decl := ``erased_iff, rung := 0, kind := .proven, root := .mathematics,
     title := "ERASURE DEPTH: a quench q removes the engaged state of a k-scaled unit iff k disc <= 4 s q (200 for quench 10)",
     paper := "LatchWindow.lean; v15/DESIGN.md 11.13" }
 
