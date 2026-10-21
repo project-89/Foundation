@@ -1,0 +1,129 @@
+{
+ "train_success_native": 0.3263888888888889,
+ "native": 0.8263888888888888,
+ "native_per_cue": {
+  "0": 1.0,
+  "1": 1.0,
+  "2": 0.9166666666666666,
+  "3": 0.9583333333333334,
+  "4": 0.25,
+  "5": 0.8333333333333334
+ },
+ "routing_native": {
+  "allocated": 6,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": 6,
+  "address": {
+   "searches": 144,
+   "resets": 6,
+   "no_accept": 0,
+   "carved_events": 6,
+   "carved": 6,
+   "mean_resets": 0.041666666666666664,
+   "no_accept_rate": 0.0
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 0.3855832777347814,
+    "other_mean": 0.04370956338270627,
+    "leak": 0.11335959287314151,
+    "reads": 144
+   },
+   "train": {
+    "own_mean": 0.19076332291101794,
+    "other_mean": 0.027838783952544955,
+    "leak": 0.14593362879053237,
+    "reads": 374
+   }
+  }
+ },
+ "frozen": 0.2152777777777778,
+ "frozen_per_cue": {
+  "0": 0.25,
+  "1": 0.25,
+  "2": 0.125,
+  "3": 0.20833333333333334,
+  "4": 0.25,
+  "5": 0.20833333333333334
+ },
+ "routing_frozen": {
+  "allocated": 0,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 0,
+   "resets": 0,
+   "no_accept": 0,
+   "carved_events": 0,
+   "carved": 0,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 0.0,
+    "other_mean": 0.0,
+    "leak": null,
+    "reads": 144
+   },
+   "train": {
+    "own_mean": 0.0,
+    "other_mean": 0.0,
+    "leak": null,
+    "reads": 0
+   }
+  }
+ },
+ "train_success_shuffled": 0.2638888888888889,
+ "shuffled": 0.22222222222222218,
+ "shuffled_per_cue": {
+  "0": 0.125,
+  "1": 0.4583333333333333,
+  "2": 0.3333333333333333,
+  "3": 0.125,
+  "4": 0.08333333333333333,
+  "5": 0.20833333333333334
+ },
+ "routing_shuffled": {
+  "allocated": 8,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": 6,
+  "address": {
+   "searches": 144,
+   "resets": 11,
+   "no_accept": 0,
+   "carved_events": 8,
+   "carved": 8,
+   "mean_resets": 0.0763888888888889,
+   "no_accept_rate": 0.0
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 0.18754723501642975,
+    "other_mean": 0.025136217404046972,
+    "leak": 0.1340260622975591,
+    "reads": 144
+   },
+   "train": {
+    "own_mean": 0.1476557331822345,
+    "other_mean": 0.021248607130106685,
+    "leak": 0.14390641441522609,
+    "reads": 459
+   }
+  }
+ },
+ "pass": true,
+ "seconds": 61.6,
+ "code": {
+  "commit": "a09a478dda4d907c8fc8b56f1a0fedfadf988be6",
+  "v15_modified": [
+   "experiments/lm_core/nursery_gate_v0/v15/trace_arms.py"
+  ]
+ }
+}

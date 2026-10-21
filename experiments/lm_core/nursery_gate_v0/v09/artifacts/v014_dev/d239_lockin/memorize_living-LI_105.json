@@ -1,0 +1,105 @@
+{
+ "train_success_native": 0.25,
+ "native": 0.3263888888888889,
+ "native_per_cue": {
+  "0": 0.3333333333333333,
+  "1": 0.16666666666666666,
+  "2": 0.6666666666666666,
+  "3": 0.2916666666666667,
+  "4": 0.20833333333333334,
+  "5": 0.2916666666666667
+ },
+ "routing_native": {
+  "allocated": 6,
+  "recycled": 0,
+  "prototypes": 6,
+  "splits": 0,
+  "engaged_registers": 6,
+  "address": null,
+  "leak": {
+   "eval": {
+    "own_mean": 0.09957257982263817,
+    "other_mean": 0.023678061322722196,
+    "leak": 0.23779700561036288,
+    "reads": 144
+   },
+   "train": {
+    "own_mean": 0.08957284533508843,
+    "other_mean": 0.020874537110076644,
+    "leak": 0.2330453725343416,
+    "reads": 461
+   }
+  }
+ },
+ "frozen": 0.23611111111111113,
+ "frozen_per_cue": {
+  "0": 0.20833333333333334,
+  "1": 0.20833333333333334,
+  "2": 0.3333333333333333,
+  "3": 0.20833333333333334,
+  "4": 0.3333333333333333,
+  "5": 0.125
+ },
+ "routing_frozen": {
+  "allocated": 0,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": 1,
+  "address": null,
+  "leak": {
+   "eval": {
+    "own_mean": 0.0,
+    "other_mean": 0.0,
+    "leak": null,
+    "reads": 144
+   },
+   "train": {
+    "own_mean": 0.0,
+    "other_mean": 0.0,
+    "leak": null,
+    "reads": 0
+   }
+  }
+ },
+ "train_success_shuffled": 0.22916666666666666,
+ "shuffled": 0.28472222222222215,
+ "shuffled_per_cue": {
+  "0": 0.3333333333333333,
+  "1": 0.08333333333333333,
+  "2": 0.2916666666666667,
+  "3": 0.3333333333333333,
+  "4": 0.3333333333333333,
+  "5": 0.3333333333333333
+ },
+ "routing_shuffled": {
+  "allocated": 6,
+  "recycled": 0,
+  "prototypes": 6,
+  "splits": 0,
+  "engaged_registers": 6,
+  "address": null,
+  "leak": {
+   "eval": {
+    "own_mean": 0.08776560862796348,
+    "other_mean": 0.026262906923486835,
+    "leak": 0.2992391590972123,
+    "reads": 144
+   },
+   "train": {
+    "own_mean": 0.08335921043917786,
+    "other_mean": 0.01982402635821308,
+    "leak": 0.23781446889636101,
+    "reads": 486
+   }
+  }
+ },
+ "pass": false,
+ "seconds": 71.3,
+ "code": {
+  "commit": "a09a478dda4d907c8fc8b56f1a0fedfadf988be6",
+  "v15_modified": [
+   "experiments/lm_core/nursery_gate_v0/v15/trace_arms.py"
+  ]
+ }
+}

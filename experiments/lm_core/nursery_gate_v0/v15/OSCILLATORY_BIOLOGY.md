@@ -406,7 +406,24 @@ time. Protection is solved in principle. Allocation is the next problem.
   cue. They come from routing errors: a familiar cue's competition is won by the wrong register, that register
   correctly refuses it, and the next winner is a spare register, which takes the cue as if it were new. So the fix for
   allocation is better routing of *familiar* cues. Lesson 3's encoding mode does exactly that (0.92 -> 0.995 in the
-  measurement), and it is the last test of the night (d247).
+  measurement), and it was the last test of the night (d247).
+- **Encoding mode in the organism (d247).** Routing with recall feedback off, then recalling, helped the *new*
+  memories. The second set was learned better (0.85 against 0.77), revisions passed 8/8, and the full retention test
+  passed 5/8 on fresh seeds with the old memory kept at 0.94. But it did not reduce duplicates (more, not fewer). An
+  organism that learns in encoding mode forms its keys differently, so the routing gain measured on a normally
+  trained organism did not carry over.
+
+**Where this leaves the biology question.** Three of the brain's oscillatory-era solutions held up in our substrate:
+- hard competition for isolation (Lesson 2);
+- consolidated memories raising their own bar (Lesson 12), which protects old memories on every seed set;
+- separating input-driven routing from recall (Lesson 3), which helps new learning.
+
+Two did not transfer at our scale:
+- fast rhythmic plasticity (Lesson 4), too fast for our units;
+- excitability-biased allocation (Lesson 1), because our units are driven far above threshold.
+
+The remaining gap is capacity: 16 registers against duplicates. Biology closes it with sheer numbers and with
+consolidation that merges traces, which is the next thing to build.
 
 ## References
 

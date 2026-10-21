@@ -3729,7 +3729,8 @@ continuous-operation cost is read carry-over, not EP; both means both.
   | lv-resC-cal-L4-LI | 0.764 (6/8) | 0.13 | 0/8 | 0.61 | 0.51 | 7/8 |
 
   Paired by seed, living-long beats living on 8/8 (0.79-0.98 against 0.52-0.87). living-LI is at chance on every seed
-  (0.24-0.51).
+  (0.24-0.51). Reported, no prediction (finished last): A12 living-long 0.799 (7/8), the lock-in arms 0.32-0.57;
+  similar A kept living-long -0.21 (near-copies overwrite here too).
 - Declared predictions. R1 FAILS (living-LI above living on 0/8). R2 HOLDS (8/8). R3 FAILS: lock-in costs the physical
   arms 0.17 and 0.14 of memorize native.
 - Why lock-in failed (derive_lockin_bandwidth.py, after the result; artifacts/v014_dev/d239_lockin/bandwidth.json).
@@ -4086,7 +4087,7 @@ Declared predictions (analyze_d237.py):
   organisms trained with feedback ON, and an organism trained in encoding mode forms its keys from feedback-free
   settles. The own-routing gain did not carry over, so the duplicate mechanism of 11.27 is still open.
 
-### 11.29 Where the night leaves filing (2026-10-21, 04:30)
+### 11.29 Where the night leaves filing (2026-10-21, 04:15)
 
 All results on the W1 body (16 registers of 2 units), dev seeds 101-108 plus four sets of fresh seeds, each used once.
 
