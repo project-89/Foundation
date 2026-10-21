@@ -57,9 +57,9 @@ sys.path[:0] = [HERE, ROOT, os.path.join(ROOT, "v09")]
 from living_scaffold import LivingScaffold, ResonanceScaffold  # noqa: E402
 from minimal_scaffold import W1_BODY, MinimalScaffold, episode  # noqa: E402
 from minimal_scaffold_v2 import MinimalScaffoldV2  # noqa: E402
-from physical_filing import (LVAddressC, LVAddressCcal, LVAddressCcalL4, LVAddressCL4, LVAddressQ,  # noqa: E402
-                             LVAddressQcal, SRAddressC, SRAddressCcal, SRAddressCcalL4, SRAddressCL4, SRAddressQ,
-                             SRAddressQcal)
+from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal, LVAddressCcalL4,  # noqa: E402
+                             LVAddressCcalL4LI, LVAddressCL4, LVAddressQ, LVAddressQcal, LVAddressQcalLI, SRAddressC,
+                             SRAddressCcal, SRAddressCcalL4, SRAddressCL4, SRAddressQ, SRAddressQcal)
 from scipy_free_bessel import iv_ratio  # noqa: E402
 from w1.organism_w1 import L, Body, Organism  # noqa: E402
 from world1 import make_bandit_world, make_chain_world  # noqa: E402
@@ -105,7 +105,10 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resQ-cal": (LVAddressQcal, False), "lv-resC-cal": (LVAddressCcal, False),
             # d238 (DESIGN 11.20): competition only with the body's inhibition at the derived lam* = 4
             "sr-resC-L4": (SRAddressCL4, False), "sr-resC-cal-L4": (SRAddressCcalL4, False),
-            "lv-resC-L4": (LVAddressCL4, False), "lv-resC-cal-L4": (LVAddressCcalL4, False)}
+            "lv-resC-L4": (LVAddressCL4, False), "lv-resC-cal-L4": (LVAddressCcalL4, False),
+            # d239 (DESIGN 11.21): theta-cycled (lock-in) EP on the living substrate, and living with lv-res read timing
+            "living-LI": (LivingLockIn, False), "living-long": (LivingLong, False),
+            "lv-resQ-cal-LI": (LVAddressQcalLI, False), "lv-resC-cal-L4-LI": (LVAddressCcalL4LI, False)}
 
 
 def make(seed, variant, world, tag=0):

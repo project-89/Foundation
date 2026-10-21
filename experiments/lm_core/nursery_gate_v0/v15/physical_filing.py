@@ -31,7 +31,7 @@ import numpy as np
 
 from living_scaffold import LivingScaffold
 from minimal_scaffold import MinimalScaffold
-from w1.organism_w1 import L, decode, init_state, langevin, project
+from w1.organism_w1 import L, decode, init_state, langevin, pair_moments, project
 
 
 class _W1Address:
@@ -277,3 +277,56 @@ class LVAddressCcalL4(_StrongInhibition, LVAddressCcal):
     def __post_init__(self):
         LVAddressCcal.__post_init__(self)
         self._set_lam()
+
+
+class _LockInEP:
+    """THETA-CYCLED (lock-in) EP on the living substrate (DESIGN 11.21; OSCILLATORY_BIOLOGY.md Lesson 4). living_scaffold's
+    sequential EP runs one +nu window and then one -nu window (800 steps each), so any slow drift of the trajectory
+    between them enters the contrast as bias. Here the L nudge alternates sign every half-cycle of a slow rhythm, and the
+    pair moments recorded in each half are accumulated with that half's sign: a chopper / lock-in, in which drift that is
+    slow against the cycle cancels to first order. Biology: plasticity whose sign is locked to theta phase (Huerta & Lisman
+    1995; Hölscher et al. 1997). Theory: oscillating-nudge EP (Laborieux & Zenke 2022). Budget as sequential EP: 4 cycles
+    x 2 halves x 200 steps = 1600 nudged steps. Each half follows for 150 steps (1.5 relaxation times of L, mu_L = 1)
+    and records 50 (every 4 steps: 12 samples, 48 per sign against sequential EP's 50)."""
+    li_cycles = 4
+    li_follow = 150
+    li_record = 50
+
+    def _contrast(self, cue, mask, target, reg):
+        mu = self.engage(reg)
+        acc = {+1: 0.0, -1: 0.0}
+        for _ in range(self.li_cycles):
+            for sign in (+1, -1):
+                self.sub.run(self.li_follow, cue, mask, target, sign * self.nu, mu_extra=mu)
+                rec = self.sub.run(self.li_record, cue, mask, target, sign * self.nu, mu_extra=mu, record_every=4)
+                acc[sign] = acc[sign] + pair_moments(rec)
+        return (acc[+1] - acc[-1]) / (self.li_cycles * 2.0 * self.nu), None
+
+
+@dataclass
+class LivingLockIn(_LockInEP, LivingScaffold):
+    """living (prototype table, quench isolation) with lock-in EP."""
+
+
+@dataclass
+class LivingLong(LivingScaffold):
+    """living with the lv-res arms' read timing (DESIGN 11.21). A read follows an extra full clamp window with the routed
+    register engaged before the usual window, so the cue has held ~1700 steps when the read is taken, as in lv-resQ
+    (competition window, then engaged read). The EP windows are unchanged. This tests carry-over from the previous
+    presentation, the alternative to 11.11's EP explanation of living's deficit."""
+
+    def _settle(self, reg, cue, mask, target=None, nudge=0.0, rng=None):
+        self.engaged[reg] += 1
+        self.sub.run(self.gap, rng=rng)
+        self.sub.run(self.window, cue, mask, target, nudge, mu_extra=self.engage(reg), rng=rng)
+        return self._window(reg, cue, mask, target, nudge, rng)
+
+
+@dataclass
+class LVAddressQcalLI(_LockInEP, LVAddressQcal):
+    """lv-resQ-cal with lock-in EP."""
+
+
+@dataclass
+class LVAddressCcalL4LI(_LockInEP, LVAddressCcalL4):
+    """lv-resC-cal-L4 with lock-in EP."""

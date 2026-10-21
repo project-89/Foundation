@@ -3630,3 +3630,32 @@ The plan of 11.18 was a latch shape fixed by excitation inside a register. Two f
   A pass of Q2-Q3 on the living arm would mean the physics files and keeps old memories with no scaffold isolation, at
   the same leak as the coupling gate. The controller would still hold only the vigilance match, the carved flags, the
   write mask and the supervised target.
+
+### 11.21 d239: why the living substrate costs the table arm, and theta-cycled EP (predictions committed before the run)
+
+On d237's memorize (all 8 seeds), living (table, quench) scores native 0.698 and passes 4/8, against soft's 0.931 and
+8/8. The physical-routing living arm lv-resQ, with the same quench and the same sequential EP, scores 0.996 (8/8). Two
+explanations compete:
+- **EP drift (11.11).** One +nu window then one -nu window, 800 steps apart: drift of the trajectory between them biases
+  the contrast.
+- **Read carry-over.** The table arm reads after a 100-step gap and 800 clamped steps, so the previous presentation's
+  state (L still on the previous answer) can survive into the read and into the EP windows. lv-resQ reads after ~1700
+  clamped steps (competition window, then engaged read).
+
+Arms (physical_filing.py):
+- living-LI: living with THETA-CYCLED (lock-in) EP. The L nudge alternates sign every half-cycle (4 cycles x 2 halves x
+  200 steps, the same 1600 nudged steps). Moments from each half's last 50 steps are accumulated with that half's sign,
+  so drift slow against the cycle cancels. Biology: theta-phase-locked plasticity (OSCILLATORY_BIOLOGY.md Lesson 4).
+- living-long: living whose reads follow an extra 800-step engaged clamp (lv-res timing); EP windows unchanged.
+- lv-resQ-cal-LI and lv-resC-cal-L4-LI: lock-in EP on the two physical-filing living arms.
+
+Suites as d237, seeds 101-108.
+
+Declared predictions:
+- R1, EP drift: living-LI's memorize native exceeds living's on >= 6/8 seeds (paired by seed).
+- R2, carry-over: living-long's memorize native exceeds living's on >= 6/8 seeds (paired).
+- R3, no cost to the physical arms: lv-resQ-cal-LI and lv-resC-cal-L4-LI keep their twins' memorize native within
+  0.05 (means), and their retain passes within 1.
+
+Reading: R1 without R2 means 11.11's explanation, fixed by the theta-cycled write; R2 without R1 means the
+continuous-operation cost is read carry-over, not EP; both means both.
