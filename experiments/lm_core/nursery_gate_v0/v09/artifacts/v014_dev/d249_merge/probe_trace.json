@@ -1,0 +1,220 @@
+[
+ {
+  "seed": 102,
+  "A_after_A": 1.0,
+  "A_after_B": 0.8541666666666666,
+  "home": {
+   "0": 14,
+   "1": 12,
+   "2": 15,
+   "3": 5,
+   "4": 7,
+   "5": 10
+  },
+  "events": [
+   {
+    "kind": "B_into_A",
+    "register": 13,
+    "A_cue": 1,
+    "B_cue": 28,
+    "n_acc": 2
+   },
+   {
+    "kind": "evict",
+    "register": 2,
+    "A_cue": 0,
+    "sole": false,
+    "n_acc": 1
+   },
+   {
+    "kind": "B_into_A",
+    "register": 15,
+    "A_cue": 2,
+    "B_cue": 25,
+    "n_acc": 18
+   },
+   {
+    "kind": "B_into_A",
+    "register": 6,
+    "A_cue": 3,
+    "B_cue": 24,
+    "n_acc": 7
+   },
+   {
+    "kind": "evict",
+    "register": 11,
+    "A_cue": 0,
+    "sole": false,
+    "n_acc": 1
+   },
+   {
+    "kind": "evict",
+    "register": 1,
+    "A_cue": 3,
+    "sole": false,
+    "n_acc": 1
+   },
+   {
+    "kind": "B_into_A",
+    "register": 13,
+    "A_cue": 1,
+    "B_cue": 28,
+    "n_acc": 3
+   },
+   {
+    "kind": "evict",
+    "register": 6,
+    "A_cue": 3,
+    "sole": false,
+    "n_acc": 7
+   }
+  ],
+  "dropped": [
+   {
+    "cue": 2,
+    "after_A": 1.0,
+    "after_B": 0.125,
+    "home": 15,
+    "routed_after_B": 15,
+    "events_on_home": [
+     {
+      "kind": "B_into_A",
+      "register": 15,
+      "A_cue": 2,
+      "B_cue": 25,
+      "n_acc": 18
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 105,
+  "A_after_A": 0.9652777777777777,
+  "A_after_B": 0.8194444444444445,
+  "home": {
+   "0": 0,
+   "1": 6,
+   "2": 14,
+   "3": 4,
+   "4": 12,
+   "5": 11
+  },
+  "events": [
+   {
+    "kind": "B_into_A",
+    "register": 9,
+    "A_cue": 0,
+    "B_cue": 28,
+    "n_acc": 4
+   },
+   {
+    "kind": "B_into_A",
+    "register": 9,
+    "A_cue": 0,
+    "B_cue": 28,
+    "n_acc": 5
+   },
+   {
+    "kind": "B_into_A",
+    "register": 7,
+    "A_cue": 4,
+    "B_cue": 28,
+    "n_acc": 3
+   },
+   {
+    "kind": "B_into_A",
+    "register": 14,
+    "A_cue": 2,
+    "B_cue": 24,
+    "n_acc": 25
+   },
+   {
+    "kind": "evict",
+    "register": 7,
+    "A_cue": 4,
+    "sole": false,
+    "n_acc": 3
+   }
+  ],
+  "dropped": [
+   {
+    "cue": 2,
+    "after_A": 1.0,
+    "after_B": 0.3333333333333333,
+    "home": 14,
+    "routed_after_B": 14,
+    "events_on_home": [
+     {
+      "kind": "B_into_A",
+      "register": 14,
+      "A_cue": 2,
+      "B_cue": 24,
+      "n_acc": 25
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "seed": 108,
+  "A_after_A": 0.9027777777777778,
+  "A_after_B": 0.7569444444444445,
+  "home": {
+   "0": 14,
+   "1": 11,
+   "2": 2,
+   "3": 9,
+   "4": 12,
+   "5": 5
+  },
+  "events": [
+   {
+    "kind": "evict",
+    "register": 10,
+    "A_cue": 5,
+    "sole": false,
+    "n_acc": 1
+   },
+   {
+    "kind": "B_into_A",
+    "register": 11,
+    "A_cue": 1,
+    "B_cue": 25,
+    "n_acc": 18
+   },
+   {
+    "kind": "B_into_A",
+    "register": 11,
+    "A_cue": 1,
+    "B_cue": 28,
+    "n_acc": 19
+   }
+  ],
+  "dropped": [
+   {
+    "cue": 1,
+    "after_A": 0.9583333333333334,
+    "after_B": 0.041666666666666664,
+    "home": 11,
+    "routed_after_B": 11,
+    "events_on_home": [
+     {
+      "kind": "B_into_A",
+      "register": 11,
+      "A_cue": 1,
+      "B_cue": 25,
+      "n_acc": 18
+     },
+     {
+      "kind": "B_into_A",
+      "register": 11,
+      "A_cue": 1,
+      "B_cue": 28,
+      "n_acc": 19
+     }
+    ]
+   }
+  ]
+ }
+]

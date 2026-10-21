@@ -1,0 +1,40 @@
+theta_match calibration: {"theta": 0.55, "same_1proto_p1": 0.503, "same_20proto_p1": 0.733, "other_20proto_p99": 0.615, "same_1proto_below_theta": 0.028, "other_above_theta": 0.033}
+code: {'commit': '9b2923e3a0303bdb5c474aaa15eb9f2619b6d95b', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done retain   lv-resC-cal-L4-MV583-FEMS 163 pass=False (134.6s)
+done retain   lv-resC-cal-L4-MV583-FEMS 162 pass=False (137.1s)
+done retain   lv-resC-cal-L4-MV583-FEMS 157 pass=False (141.1s)
+done retain   lv-resC-cal-L4-MV583-FEMS 161 pass=True (143.8s)
+done retain   lv-resC-cal-L4-MV583-FEMS 159 pass=True (143.8s)
+done retain   lv-resC-cal-L4-MV583-FEMS 158 pass=True (145.5s)
+done retain   lv-resC-cal-L4-MV583-FEMS 160 pass=False (148.8s)
+done retain   lv-resC-cal-L4-MV583-FEMS 164 pass=False (159.1s)
+done memorize lv-resC-cal-L4-MV583-FEMS 157 pass=True (75.2s)
+done memorize lv-resC-cal-L4-MV583-FEMS 158 pass=True (74.5s)
+done memorize lv-resC-cal-L4-MV583-FEMS 161 pass=True (73.8s)
+done memorize lv-resC-cal-L4-MV583-FEMS 159 pass=True (77.7s)
+done memorize lv-resC-cal-L4-MV583-FEMS 160 pass=True (93.0s)
+done memorize lv-resC-cal-L4-MV583-FEMS 162 pass=True (93.3s)
+done memorize lv-resC-cal-L4-MV583-FEMS 163 pass=True (95.2s)
+done memorize lv-resC-cal-L4-MV583-FEMS 164 pass=True (89.7s)
+
+## retain [lv-resC-cal-L4-MV583-FEMS]
+  157: FAIL   A 0.993 B 0.347->0.632 A-kept 0.951 | revise new 0.000 others |chg| 0.038 worst drop 0.083  [registers allocated 16, engaged 16]
+  158: PASS   A 1.000 B 0.062->1.000 A-kept 0.870 | revise new 1.000 others |chg| 0.011 worst drop 0.083  [registers allocated 13, engaged 15]
+  159: PASS   A 0.861 B 0.090->0.875 A-kept 1.034 | revise new 1.000 others |chg| 0.015 worst drop 0.042  [registers allocated 15, engaged 16]
+  160: FAIL   A 0.951 B 0.201->0.944 A-kept 0.762 | revise new 1.000 others |chg| 0.015 worst drop 0.042  [registers allocated 16, engaged 15]
+  161: PASS   A 1.000 B 0.264->0.993 A-kept 0.991 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 15, engaged 15]
+  162: FAIL   A 0.944 B 0.222->0.799 A-kept 0.505 | revise new 0.167 others |chg| 0.015 worst drop 0.000  [registers allocated 16, engaged 16]
+  163: FAIL   A 1.000 B 0.132->0.736 A-kept 0.844 | revise new 0.042 others |chg| 0.049 worst drop 0.292  [registers allocated 15, engaged 16]
+  164: FAIL   A 1.000 B 0.354->0.646 A-kept 0.971 | revise new 1.000 others |chg| 0.019 worst drop 0.042  [registers allocated 16, engaged 16]
+
+## memorize [lv-resC-cal-L4-MV583-FEMS]
+  157: PASS   native 1.000 frozen 0.278 shuffled 0.181  [registers allocated 12, engaged 10]
+  158: PASS   native 1.000 frozen 0.250 shuffled 0.285  [registers allocated 7, engaged 9]
+  159: PASS   native 0.875 frozen 0.257 shuffled 0.222  [registers allocated 10, engaged 11]
+  160: PASS   native 1.000 frozen 0.215 shuffled 0.236  [registers allocated 8, engaged 9]
+  161: PASS   native 1.000 frozen 0.208 shuffled 0.257  [registers allocated 8, engaged 9]
+  162: PASS   native 0.993 frozen 0.250 shuffled 0.118  [registers allocated 10, engaged 11]
+  163: PASS   native 0.868 frozen 0.160 shuffled 0.076  [registers allocated 7, engaged 8]
+  164: PASS   native 1.000 frozen 0.271 shuffled 0.188  [registers allocated 8, engaged 8]
+
+5 failing (suite, variant, seed): [('retain', 'lv-resC-cal-L4-MV583-FEMS', 157), ('retain', 'lv-resC-cal-L4-MV583-FEMS', 160), ('retain', 'lv-resC-cal-L4-MV583-FEMS', 162), ('retain', 'lv-resC-cal-L4-MV583-FEMS', 163), ('retain', 'lv-resC-cal-L4-MV583-FEMS', 164)]

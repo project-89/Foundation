@@ -4294,3 +4294,45 @@ Declared predictions (analyze_d237.py):
 
 Risk stated in advance: merging is rare, so most of the effect is eviction. A key that stays young because its cue
 is rarely presented could be evicted as stale; the derivation saw none in 48 runs of 6-cue sets.
+
+Results (commit 9b2923e3a). Dev runs are seeds 101-108; the twins are from d248.
+
+| arm | seeds | retain pass | A kept | B after B | no-accepts per retain run | merges / evictions per run | revise | memorize (carved) | A12 (pass) |
+|---|---|---|---|---|---|---|---|---|---|
+| **FEMS** | dev | 5/8 | 0.92 | **0.93** | 0-3 (median 0.5) | 1.5 / 3.1 | 7/8 | 0.991 (9.9) | 0.882 (7/8) |
+| FMS | dev | 6/8 | 0.91 | 0.89 | 0-2 | 1.6 / 2.4 | 5/8 | 0.936 (9.5) | 0.822 (7/8) |
+| FS | dev | 5/8 | 0.90 | 0.80 | 0-3 | 0 / 3.3 | 7/8 | 0.959 (10.1) | 0.814 (7/8) |
+| FE (d248) | dev | 6/8 | 0.91 | 0.86 | 4-26 (median 10.5) | - | 7/8 | 0.998 (10.4) | 0.852 (7/8) |
+| F (d248) | dev | 3/8 | 0.92 | 0.72 | 1-25 (median 7.5) | - | 5/8 | 0.959 (10.1) | 0.778 (7/8) |
+| **FEMS** | fresh 157-164 | 4/8 | 0.87 | 0.83 | 0-8 | - | - | 0.967 | - |
+
+Declared predictions:
+- **C1 HOLDS.** Median no-accepts 0.5, against FE's 10.5.
+- **C2a FAILS** (dev 5/8). **C2b FAILS** (fresh 4/8, A kept 0.87).
+- **C3 HOLDS** (memorize 0.991 against 0.998; A12 7/8; revise 7 against 7).
+- **C4 HOLDS** (A kept 0.92).
+
+Consolidation fixes what it was built for: allocation. B is learned far better, 0.93 against 0.86 with encoding mode
+(FEMS against FE), and 0.89 or 0.80 against 0.72 without it (FMS, FS against F). Eviction does most of it (FS), and
+merging adds a little (FMS).
+
+Where the retain misses come from (probe_d240_retain.py on FEMS and probe_d249_trace.py; logged after the result):
+- The three dev misses (102, 105, 108) have B learned (0.83-0.97) and A kept just under the bar (0.79-0.80).
+- On each, restoring A's registers' couplings brings A back (0.993 / 0.944 / 0.868).
+- The trace shows each seed loses exactly ONE A cue, to one or two B presentations accepted into that cue's MATURE home
+  register (n_acc 18-25): cue 2 on 102 falls 1.00 -> 0.12, cue 2 on 105 falls 1.00 -> 0.33, cue 1 on 108 falls
+  0.96 -> 0.04.
+- The B cue matched the mature key at >= 0.583, and the failed read's supersede loop (depress and rewrite) replaced
+  A's answer in a single trial.
+- No eviction and no merge touched an A home register, and no eviction removed a cue's only register.
+
+This is the failure stated in advance in 11.24: a strong-match collision is not blocked, and one costs a cue. The
+remaining limit has two parts:
+1. Key selectivity: B cues reach a mature A key's bar on about one presentation in a thousand (other-cue tail).
+2. Fragility: one such presentation rewrites a consolidated memory completely.
+
+Next:
+- The second part is in reach. A consolidated memory should change only on repeated evidence. The canon has this:
+  EvidenceGatedRevision.lean and the v0.10 CUSUM rule. A one-off conflicting presentation would then be filed
+  elsewhere, while a real revision (the same cue failing again and again) still rewrites.
+- The first part needs sharper keys (more units per register, or more cue sites).
