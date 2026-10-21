@@ -1,0 +1,57 @@
+{
+ "seed": 105,
+ "variant": "lv-resQ-cal",
+ "A_pre": 0.24305555555555555,
+ "train_success_A": 0.8263888888888888,
+ "A_after_A": 0.826388888888889,
+ "home": {
+  "0": 12,
+  "1": 13,
+  "2": 14,
+  "3": 4,
+  "4": 3,
+  "5": 11
+ },
+ "home_share_after_A": 0.9513888888888888,
+ "registers_A": [
+  3,
+  4,
+  11,
+  12,
+  13,
+  14
+ ],
+ "B_pre": 0.34722222222222227,
+ "train_success_B": 0.6527777777777778,
+ "B_after_B": 0.7222222222222223,
+ "registers_B_new": [
+  0,
+  1,
+  2,
+  5,
+  6,
+  9,
+  10,
+  15
+ ],
+ "B_trials": 144,
+ "B_accepted": 138,
+ "B_into_A_registers": 3,
+ "B_into_A_by_register": {
+  "14": 3
+ },
+ "B_into_home_registers": 3,
+ "A_after_B": 0.5416666666666666,
+ "home_share_after_B": 0.9583333333333334,
+ "acc_routed_home": 0.5652173913043478,
+ "acc_misrouted": 0.0,
+ "misrouted_to_B_register": 0.3333333333333333,
+ "acc_routed_home_after_A": 0.8686131386861314,
+ "A_restoreA": 0.75,
+ "home_share_restoreA": 0.9583333333333334,
+ "A_removeB": 0.6736111111111112,
+ "home_share_removeB": 0.9583333333333334,
+ "A_oracle": 0.638888888888889,
+ "A_both": 0.8125,
+ "seconds": 106.1
+}

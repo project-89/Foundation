@@ -282,12 +282,13 @@ the canon is missing, the pacemaker problem. Low priority until filing works.
 All within the substrate's primitive set (oscillators, couplings, inhibition, excitability, global broadcasts), each with
 a derivation before a run, matched controls and dev seeds 101-108:
 
-1. **Hard isolation (d238, running).** Inhibition at lam* = 4, derived as the least lam that brings the
+1. **Hard isolation (d238): DONE, works.** Inhibition at lam* = 4, derived as the least lam that brings the
    competition-only leak to the coupling gate's level under the integrator's stiffness cap, with the canon's CRM keys.
-   Small birth keys were tried in the derivation and route badly at depth 1. If the full suites still leak, add the
-   amplitude-gated output (Lesson 2).
-2. **Theta-cycled EP on the living substrate** (Lesson 4). The cleanest biology-to-physics translation, and it targets a
-   measured weakness (11.11: continuous learning is weaker than settle-and-read).
+   Leak 0.12 on the full suites; memorize 0.91-0.98. Small birth keys were tried in the derivation and route badly at
+   depth 1. The amplitude-gated output (Lesson 2) is not needed for filing single memories.
+2. **Theta-cycled EP on the living substrate** (Lesson 4): DONE, fails at this budget (section 5). The living arm's
+   weakness was read carry-over instead.
+2b. **Match tracking for retention** (Lesson 11; d241, running). Added after d240 found that forgetting is collision.
 3. **Excitability-biased allocation** (Lesson 1): a young-register delta_mu derived from drive distributions, replacing
    the computed vigilance match. This is the physical novelty test our calibration says we need: a young key's own-cue
    match overlaps other cues' matches.
@@ -313,6 +314,51 @@ a derivation before a run, matched controls and dev seeds 101-108:
 - **Status.** The biology above is the mainstream reading, with debated items marked. It is a source of *hypotheses
   with a good prior*, not evidence about our organism. Each proposal still has to pass our own controls.
 
+## 5. What the first night of tests taught (2026-10-21; DESIGN 11.19-11.23)
+
+Four runs on dev seeds 101-108, each with predictions committed before it ran.
+
+**Hard isolation works (Lesson 2, d238).** With inhibition at the derived lam* = 4, competition alone keeps the other
+strings quiet as well as the scaffold's software gate (leak 0.12 vs 0.07-0.15). The physics then files a single memory
+on its own: 0.91-0.98 on 6 cues, 0.78-0.83 on 12. Biology's gamma-style hard competition carries over directly.
+
+**Learning locked to a fast rhythm fails here (Lesson 4, d239), for a measurable reason.** The output units take ~680
+steps to follow the teaching signal, so a 200-step half-cycle averages it away (11% of the signal reaches the
+couplings). The lesson is biology's own, with a number attached: a gating rhythm must be slow compared with what it
+gates.
+
+**Continuous life costs only a timing detail (d239).** On the living substrate, reading a cue only after it has held for
+a while removes the carry-over from the previous cue: memorize 0.70 -> 0.86. The same fix lets the living organism keep
+its old memories through a second set on 5 of 8 seeds (old memory kept 0.91), the first time a living-substrate arm has
+done so on most seeds. Brains do the same: retrieval waits for the network to settle into the new input; a stale
+assembly is not read.
+
+**Forgetting here is overwriting, not fading (d240).** When the physics chooses the slots, a quarter of the second set's
+cues get filed into the first set's slots, and the correction rule erases the old answer. Restore those slots' couplings
+and the first memory returns in full. So the piano holds its tune; what we lacked was a rule that keeps a new song off
+strings that already carry one.
+
+### Lesson 11 — An error on a weak match makes a new memory; an error on a strong match updates the old one
+
+**Biology.** Extinction does not erase a conditioned memory. It writes a new, competing one, and the old memory
+returns with time or a change of context (spontaneous recovery, renewal; Bouton 2004) **[established]**. The hippocampus
+signals match against mismatch: a familiar configuration with a novel element drives it as novelty (Kumaran & Maguire
+2007), and novelty gates new encoding through the dopamine loop (Lisman & Grace 2005) **[supported]**. A retrieved memory
+becomes labile and is updated in place (reconsolidation; Nader, Schafe & LeDoux 2000) only when retrieval carries a
+prediction error (Sevenster, Beckers & Kindt 2013) **[supported]**. Silent engrams persist after amnesia and can be
+reactivated (Ryan et al. 2015) **[supported]**. Put together: **old traces are protected by default; an error with a
+good match updates the trace, an error with a poor match makes a new trace.**
+
+**For us [mapping] (d241, pre-registered).** This is ART's match tracking (Lesson 9), and the calibration already holds
+the two numbers it needs. Once a key is mature (8 presentations), its own cue matches it at >= 0.55 95% of the time and
+other cues reach 0.50 only 1% of the time. So a failed read is a *revision* when the match is >= 0.540 (correct in
+place) and a *collision* when it is below (undo the key update, quench that register, search for another). The test is
+whether the physics then keeps old memories (retain >= 5/8 on the competition-only living arm, against 1/8).
+
+**Why this is the right repair and not a patch.** The scaffold's table arms collide too (0-4 times in 144), and each
+collision costs them up to a fifth of the first set. The rule is not about physical addressing. It is about what an
+error means.
+
 ## References
 
 Cited from the author's knowledge, not re-fetched tonight. The works are standard, but check volume and page numbers before
@@ -322,6 +368,7 @@ any external use.
   and pattern separation. *Neuron* 70:589.
 - Bastos AM et al. (2015). Visual areas exert feedforward and feedback influences through distinct frequency channels.
   *Neuron* 85:390.
+- Bouton ME (2004). Context and behavioral processes in extinction. *Learn Mem* 11:485.
 - Beggs JM, Plenz D (2003). Neuronal avalanches in neocortical circuits. *J Neurosci* 23:11167.
 - Bittner KC et al. (2017). Behavioral time scale synaptic plasticity underlies CA1 place fields. *Science* 357:1033.
 - Buzsáki G (2006). *Rhythms of the Brain*. Oxford UP. Buzsáki G, Draguhn A (2004). Neuronal oscillations in cortical
@@ -358,16 +405,22 @@ any external use.
 - Jensen O, Mazaheri A (2010). Shaping functional architecture by oscillatory alpha activity: gating by inhibition.
   *Front Hum Neurosci* 4:186.
 - Josselyn SA, Frankland PW (2018). Memory allocation: mechanisms and function. *Annu Rev Neurosci* 41:389.
+- Kumaran D, Maguire EA (2007). Match-mismatch processes underlie human hippocampal responses to associative novelty.
+  *J Neurosci* 27:8517.
 - Laborieux A, Zenke F (2022). Holomorphic equilibrium propagation computes exact gradients through finite size
   oscillations. *NeurIPS 2022*.
 - Latchoumane C-FV et al. (2017). Thalamic spindles promote memory formation during sleep through triple phase-locking
   of cortical, thalamic, and hippocampal rhythms. *Neuron* 95:424.
+- Lisman JE, Grace AA (2005). The hippocampal-VTA loop: controlling the entry of information into long-term memory.
+  *Neuron* 46:703.
 - Lisman JE, Idiart MAP (1995). Storage of 7 ± 2 short-term memories in oscillatory subcycles. *Science* 267:1512.
   Lisman JE, Jensen O (2013). The theta-gamma neural code. *Neuron* 77:1002.
 - Lundqvist M et al. (2016). Gamma and beta bursts underlie working memory. *Neuron* 90:152.
 - McClelland JL, McNaughton BL, O'Reilly RC (1995). Why there are complementary learning systems in the hippocampus and
   neocortex. *Psychol Rev* 102:419.
 - Mongillo G, Barak O, Tsodyks M (2008). Synaptic theory of working memory. *Science* 319:1543.
+- Nader K, Schafe GE, LeDoux JE (2000). Fear memories require protein synthesis in the amygdala for reconsolidation
+  after retrieval. *Nature* 406:722.
 - Nakashiba T et al. (2012). Young dentate granule cells mediate pattern separation, whereas old granule cells
   facilitate pattern completion. *Cell* 149:188.
 - O'Keefe J, Recce ML (1993). Phase relationship between hippocampal place units and the EEG theta rhythm.
@@ -375,8 +428,12 @@ any external use.
 - Pavlides C, Greenstein YJ, Grudman M, Winson J (1988). Long-term potentiation in the dentate gyrus is induced
   preferentially on the positive phase of theta-rhythm. *Brain Res* 439:383.
 - Rashid AJ et al. (2016). Competition between engrams influences fear memory formation and recall. *Science* 353:383.
+- Ryan TJ, Roy DS, Pignatelli M, Arons A, Tonegawa S (2015). Engram cells retain memory under retrograde amnesia.
+  *Science* 348:1007.
 - Sahay A et al. (2011). Increasing adult hippocampal neurogenesis is sufficient to improve pattern separation.
   *Nature* 472:466.
+- Sevenster D, Beckers T, Kindt M (2013). Prediction error governs pharmacologically induced amnesia for learned fear.
+  *Science* 339:830.
 - Schmidt-Hieber C, Jonas P, Bischofberger J (2004). Enhanced synaptic plasticity in newly generated granule cells of
   the adult hippocampus. *Nature* 429:184.
 - Shew WL, Plenz D (2013). The functional benefits of criticality in the cortex. *Neuroscientist* 19:88.

@@ -1,0 +1,57 @@
+{
+ "seed": 107,
+ "variant": "soft",
+ "A_pre": 0.2569444444444445,
+ "train_success_A": 0.625,
+ "A_after_A": 0.9027777777777777,
+ "home": {
+  "0": 5,
+  "1": 4,
+  "2": 0,
+  "3": 3,
+  "4": 1,
+  "5": 2
+ },
+ "home_share_after_A": 1.0,
+ "registers_A": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "B_pre": 0.15277777777777776,
+ "train_success_B": 0.6458333333333334,
+ "B_after_B": 0.8611111111111112,
+ "registers_B_new": [
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "B_trials": 144,
+ "B_accepted": 144,
+ "B_into_A_registers": 3,
+ "B_into_A_by_register": {
+  "3": 1,
+  "1": 1,
+  "0": 1
+ },
+ "B_into_home_registers": 3,
+ "A_after_B": 0.6736111111111112,
+ "home_share_after_B": 1.0,
+ "acc_routed_home": 0.6736111111111112,
+ "acc_misrouted": null,
+ "misrouted_to_B_register": null,
+ "acc_routed_home_after_A": 0.9027777777777778,
+ "A_restoreA": 0.8819444444444443,
+ "home_share_restoreA": 1.0,
+ "A_removeB": 0.7013888888888888,
+ "home_share_removeB": 1.0,
+ "A_oracle": 0.6736111111111112,
+ "A_both": 0.8819444444444443,
+ "seconds": 87.3
+}

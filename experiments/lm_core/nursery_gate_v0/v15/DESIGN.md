@@ -3760,8 +3760,9 @@ register in every arm, so A can be lost in three ways only:
 - MISROUTE: at evaluation A's cue wins a register other than its home (the register it read from after A).
 - CROSSTALK: A's cue routes home and A's couplings are intact, but other registers corrupt the read.
 
-The probe replays suite_retain_revise up to A_after_B on the same streams (its baseline equals the recorded A_after_B
-on every run checked) and logs each training presentation's register. It then evaluates A after B on copies of the
+The probe replays suite_retain_revise up to A_after_B on the same streams and logs each training presentation's
+register. On all 40 runs its A_pre, A_after_A, B_pre, B_after_B, A_after_B and training successes equal the recorded
+d237/d238 values exactly. It then evaluates A after B on copies of the
 organism:
 - restoreA: A's registers' couplings back to their post-A values.
 - removeB: the registers first used in B back to birth.
@@ -3774,17 +3775,24 @@ Results (means over seeds; B->A = the fraction of accepted B presentations filed
 |---|---|---|---|---|---|---|---|---|---|
 | hard | 8 | 0.996 | 0.913 | 0.995 | 0.913 | 0.917 | 0.998 | 0.99 -> 0.99 (0.99) | 0.015 (0-4 of 144) |
 | soft | 8 | 0.931 | 0.852 | 0.918 | 0.861 | 0.854 | 0.919 | 0.99 -> 0.99 (0.99) | 0.015 (0-4 of 144) |
-| lv-resQ-cal | 4 (running) | 0.856 | 0.214 | 0.828 | 0.347 | 0.278 | 0.880 | 0.97 -> 0.87 (0.95) | 0.262 (14-51 of 130-144) |
+| lv-resQ-cal | 8 | 0.904 | 0.309 | 0.873 | 0.393 | 0.343 | 0.917 | 0.98 -> 0.88 (0.97) | 0.252 (3-60 of 130-144) |
+| sr-resC-cal-L4 | 8 | 0.971 | 0.463 | 0.951 | 0.516 | 0.493 | 1.000 | 0.95 -> 0.87 (0.94) | 0.283 (24-63 of 133-140) |
+| lv-resC-cal-L4 | 8 | 0.930 | 0.582 | 0.934 | 0.627 | 0.590 | 0.945 | 0.97 -> 0.95 (0.96) | 0.225 (2-64 of 134-144) |
 
-Reading (the remaining physical arms are still running; the table is completed when they finish):
+restoreA's gain over A after B, per seed: hard 0.14 0.07 0 0 0 0 0.23 0.22; lv-resC-cal-L4 0.38 0.40 0.62 0.49 0.07 0.33
+0.32 0.22.
+
+Reading:
 1. **The first memory is not forgotten. It is overwritten by collisions.** In every arm, restoring A's own couplings
-   brings A back to its post-A level, and neither removing B's registers nor reading on the home register does. The
-   table arms collide rarely (0-4 B presentations of 144, through prototype matches above theta). Each collision
-   still costs up to 0.2 of A. The supersede loop depresses the register's output bonds by half on every failed
-   re-read and rewrites them toward B's answer, so one collision erases that register's memory. Physical addressing at
-   vigilance 0.401 collides 26% of the time. A B cue faces every mature A register in turn, so the chance that one of
-   them accepts it is far above a single key's false-accept rate (6.9%). Through the key updates, collisions also
-   move A's keys, which causes the misroutes (home share 0.97 -> 0.87, back to 0.95 with A restored).
+   brings A back to its post-A level (0.87-1.00 of 0.90-1.00). Neither removing B's registers (+0.00 to +0.08) nor
+   reading on the home register (+0.00 to +0.03) does. The table arms collide rarely: 0-4 of 144 B presentations
+   match a prototype above theta. Each collision still costs up to 0.2 of A. The supersede loop depresses the
+   register's output bonds by half on every failed re-read and rewrites them toward B's answer, so one collision
+   erases that register's memory.
+   Physical addressing at vigilance 0.401 collides on 23-28% of B's accepted presentations. A B cue faces every mature
+   A register in turn, so the chance that one of them accepts it is far above a single key's false-accept rate (6.9%).
+   Through the key updates, collisions also move A's keys, which causes the misroutes: home share 0.95-0.98 -> 0.87-0.95,
+   back to 0.94-0.97 with A restored.
 2. This is Michael's piano picture, confirmed in the organism: the notes hold their tune in the couplings. They are
    lost only when a different song is written into the same strings. What is missing is the rule that keeps a new
    song off strings that already hold one.
