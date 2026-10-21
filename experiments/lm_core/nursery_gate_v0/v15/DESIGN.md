@@ -4189,3 +4189,54 @@ Risks stated in advance:
   fail on those seeds.
 - Young duplicates accept about a fifth of novel presentations at 0.401 (P2c), so B can still collide with A's
   duplicates.
+
+Results (commit e4d421aa6). Dev runs are seeds 101-108; MV583 is the d243 reference.
+
+| arm | seeds | retain pass | A kept | B after B | no-accepts per retain run (median) | registers carved after retain | revise | memorize (carved) | A12 (pass) |
+|---|---|---|---|---|---|---|---|---|---|
+| F | dev | 3/8 | 0.92 | 0.72 | 1-25 (7.5) | 16 on every seed | 5/8 | 0.959 (10.1) | 0.778 (7/8) |
+| FE | dev | 6/8 | 0.91 | 0.86 | 4-26 (10.5) | 16 on every seed | 7/8 | 0.998 (10.4) | 0.852 (7/8) |
+| MV583 (d243) | dev | 6/8 | 0.96 | 0.81 | 12-49 (19) | 14-15 | 5/8 | 0.937 (8.9) | 0.780 (5/8) |
+| F | fresh 141-148 | 4/8 | 0.91 | 0.78 | 1-31 | 16 on every seed | - | 0.924 (10.5) | - |
+| FE | fresh 149-156 | 5/8 | 0.90 | 0.79 | 5-57 | 16 on every seed | - | 0.966 (11.0) | - |
+
+Declared predictions:
+- **F1 FAILS.** Memorize carves 10.1 registers, against MV583's 8.9: more duplicates, not fewer.
+- **F2 FAILS.** The median no-accepts fall 60% (7.5 against 19) but stay above 2.
+- **F3a FAILS** (3/8). **F3b FAILS** (fresh 4/8, A kept 0.91).
+- **F4 HOLDS** (memorize 0.959 against 0.937; A12 7/8).
+- **FE2 FAILS** (median no-accepts 10.5). **FE3a HOLDS** (6/8). **FE3b HOLDS** (fresh 5/8, A kept 0.90).
+- **FE4 FAILS as written.** Memorize is 0.998, 0.061 ABOVE MV583's, outside the ±0.05 band declared. The intent, no cost,
+  holds. A12 7/8.
+
+Where the duplicates come from (probe_d248_duplicates.py, logged after the result; no criterion):
+- The probe's stream reproduces the scored memorize runs' carved counts exactly: [10, 10, 8, 8, 8, 8, 9, 10] for
+  MV583 and [10, 8, 11, 10, 9, 10, 14, 9] for F.
+- MV583 files 24 duplicates over the 8 seeds. In 12 of them the cue's existing register had <= 2 presentations, and the
+  existing registers' own matches at that moment have median 0.373, under the young bar.
+- F files 33. Only 14 follow a young register, and the existing registers' median own match is 0.521: between the young
+  bar and the mature bar 0.583.
+- Under two-level filing every duplicate is a gate miss by construction. Most of the extra ones are own presentations
+  that a MATURE register turns away at 0.583, the own-cue p05 that d243 chose to keep other cues out.
+- The flat search mostly wrote such a presentation nowhere (own -> nothing 0.018 in the probe). Two-level filing sends
+  it straight to a spare.
+
+Reading:
+1. Two-level filing did what it was built for: while spares last, a new cue is filed in one competition. It costs more
+   than it saves, though. Every own presentation below its register's bar becomes a duplicate, so all 16 registers are
+   carved in every F and FE retain run, and late B cues starve.
+2. The root is key selectivity, not search order.
+   - A cue's own match and other cues' matches overlap: at 16 presentations, own p05 is 0.583 and other p99 is 0.49,
+     over 10-16 registers.
+   - So any single bar either lets other cues in (collisions, d241-d243) or turns some own presentations away.
+   - A turned-away presentation becomes a duplicate once a spare is reachable. A young duplicate then accepts about a
+     fifth of novel cues (P2c).
+3. FE is the first arm to reach 6/8 on dev and 5/8 on fresh seeds. It was the secondary arm, and E alone (d247) reached
+   5/8 and 5/8, so the gain over encoding mode is within a seed.
+4. Next, in order:
+   - Merge duplicates, which removes them whatever their source (DuplicateHygiene.lean; d202, d219).
+   - Sharper keys, so own and other matches separate: more units per register, or more cue sites.
+   - The 32-register body, to separate capacity from filing.
+
+Two-level filing by content (the NPD tree) is closed for random cues on this body (P1, and H-ROUTE in July). It could
+matter only in a world whose cues share structure, such as the factor world.

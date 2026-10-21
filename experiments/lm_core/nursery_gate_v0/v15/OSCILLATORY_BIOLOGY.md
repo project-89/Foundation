@@ -425,6 +425,35 @@ Two did not transfer at our scale:
 The remaining gap is capacity: 16 registers against duplicates. Biology closes it with sheer numbers and with
 consolidation that merges traces, which is the next thing to build.
 
+### Lesson 13 — Novelty decides between a new trace and an old one, and the decision is only as sharp as familiarity (2026-10-21, d248)
+
+**Biology.**
+- The hippocampus compares input with what it predicts, and a mismatch (novelty) drives the entry of new information
+  into memory (Lisman & Grace 2005; Kumaran & Maguire 2007) **[supported]**.
+- ART searches its committed categories before it commits a new one (Grossberg 2013) **[theory]**.
+- Familiarity is a graded signal, so the gate inherits its errors.
+
+**For us [mapping] (d248, pre-registered).** Filing runs in two levels. A cue that some used register would accept is
+familiar: it searches only the used registers, and it can never take a spare. A new cue searches only the spares and is
+filed at once. Familiarity is a threshold on the current a register's units receive (FamiliarityGate.lean).
+
+**Result.**
+- New cues were filed at once while spares lasted: failed searches fell from a third of novel presentations to none.
+- Duplicates rose (10.1 registers for 6 cues, against 8.9), because every own presentation that falls below its
+  register's bar now goes straight to a spare.
+- All 16 registers were used in every run, and the full test passed 3/8 (4/8 on fresh seeds).
+- With encoding mode added it passed 6/8 and 5/8, no better than encoding mode alone.
+- The lesson is in the second half of the title. A novelty gate needs a familiarity signal that separates a cue's own
+  matches from other cues' matches. With 2 units per register and 16 cue sites, ours overlap, so any single bar either
+  admits strangers or turns away some of a cue's own presentations.
+- Biology separates them with numbers: sparse codes over many cells make own and other matches far apart (Lesson 9).
+
+**Nesting as an address (the NPD question).** A tree of register groups (pick a group, then a register in it) was
+scored with ideal key-match scores. It found a cue's register less often than flat selection did: 0.84-0.94 against
+0.96. The cues here are random, so a group shares no content. The July deep-substrate test found the same on the XY
+lattice: routing did not improve with nesting depth. Nesting can only help addressing when the world's cues share
+structure that the groups can mirror.
+
 ## References
 
 Cited from the author's knowledge, not re-fetched tonight. The works are standard, but check volume and page numbers before
