@@ -4752,3 +4752,42 @@ Reading:
    - do not let a refiled correction create a new incumbent during a revision run (the protection trade-off, 11.34);
    - succession, which gives the cue to the practice winner.
    The first is a timing change, not a new rule.
+
+### 11.36 The between-item clear, derived (derive_clear.py; depth rule committed before part 2's numbers)
+
+Michael (2026-10-21): "yeah do 1. Lets see how this goes". He also asked what does the gating: the substrate or the
+harness. The current arm (FEMSG) splits as follows.
+- **Physics:** the race (routing), isolation, holding the memories, the settle and read, and the incumbency.
+- **Harness:** every gating decision. That covers familiarity and vigilance, maturity counts, search resets, the write
+  mask and target, the supersede loop, merging, eviction and the evidence gate. Each is motivated and some have Lean
+  correspondences, but all run digitally.
+- The clear below is built as physics plus a broadcast: one excitability signal for whole layers, timed by the
+  presentation clock, addressed to no register.
+
+**The clear.** During the 100-step free gap before every presentation, in learning and evaluation alike, every sensory
+(P) and hidden (H) unit's excitability is lowered by q. L is untouched. The canon says how it works on each carrier:
+- **Register carrier.** LatchWindow.erased_iff: any q > disc/(4s) = 0.05 removes the engaged state. The gap's length
+  decides whether it is gone in time.
+- **Sensory carrier.** P units are supercritical (mu_io = 1), so their phases forget only by diffusion:
+  MemoryKernel's e^{-Dt}, D = T/a^2 = 0.05, which is 0.95 after the 1-tu gap. With q > mu_io they are subcritical, and
+  the imprint decays with their amplitude.
+
+Part 1 (canon parameters, single units, Langevin, 400 draws; derive_clear_part1.json):
+
+| q | engaged register's power after the gap (x quiet) | sensory imprint left |
+|---|---|---|
+| 0 (now) | 1.72 (x4.0) | 0.95 |
+| 0.5 | 1.02 (x4.1) | 0.74 |
+| 1 | 0.54 (x3.3) | 0.53 |
+| 2 | 0.15 (x1.6) | 0.24 |
+| 4 | 0.048 (x1.0) | 0.024 |
+| 8 | 0.025 (x1.0) | -0.005 |
+
+**Depth rule (declared before part 2's numbers).** q* is the least q in {0.5, 1, 2, 4, 8} meeting three conditions:
+- part 1: engaged power within x1.5 of quiet;
+- part 1: sensory imprint <= 0.1;
+- part 2: the cleared race is decided by the key, i.e. f*(cleared) is within one grid step of f*(FRESH-HP) on >= 80%
+  of the held-out practice races the old home loses as is. These are FEMSG replays on seeds 201-208 with
+  derive_race.replay.
+
+Part 1 alone gives q = 4. If no q meets the part 2 condition, the clear is not run, and that is reported.

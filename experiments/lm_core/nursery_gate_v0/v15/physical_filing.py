@@ -189,10 +189,14 @@ class LVAddress(_W1Address, LivingScaffold):
 
     def _compete(self, cue, mask, mu, rng, first):
         if first:
-            self.sub.run(self.gap, rng=rng)
+            self.sub.run(self.gap, mu_extra=self._gap_mu(), rng=rng)
         self.sub.run(self.window - self.record, cue, mask, mu_extra=mu, rng=rng)
         rec = self.sub.run(self.record, cue, mask, mu_extra=mu, rng=rng, record_every=4)
         return self.sub.w.copy(), rec
+
+    def _gap_mu(self):
+        """The excitability offset during the free gap before a presentation: none (d252 adds the between-item clear)."""
+        return None
 
     def _settle(self, reg, cue, mask, target=None, nudge=0.0, rng=None):
         """As ResonanceScaffold: the competition already followed the gap, so a read continues the same trajectory."""
