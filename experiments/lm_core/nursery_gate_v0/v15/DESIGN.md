@@ -4933,3 +4933,45 @@ Part 2 (to run): FEMSG replayed on held-out seeds 201-208 through A and B traini
 - **Contaminated.** Otherwise, if the excess sits in co-tenant registers (second-best overlap >= 0.5), the lever is
   cleaner keys (keep collisions out of key updates). That gets derived next.
 - **Otherwise.** The excess is reported and its cause looked for.
+
+Part 2 results (derive_keys_part2.json).
+- The first run counted a cue's own duplicate registers as rivals. That is an analysis error, corrected before reading
+  the results: only registers that belong to other cues count.
+- The replay is deterministic, and adding the composition log reproduced every number.
+
+| keys (8 seeds, 96 cues) | own p05 / p50 | other p99 | cross-cue ranking error | error at V_OWN |
+|---|---|---|---|---|
+| actual | 0.606 / 0.710 | 0.628 | 0.76% | 4.69% |
+| ideal (same assignment) | 0.639 / 0.732 | 0.596 | 0.12% | 1.61% |
+| actual, co-tenant keys replaced by ideal | 0.621 / 0.717 | 0.607 | 0.33% | 2.48% |
+
+- **NOT at the floor.** The ranking error is 6.3x ideal and the error at V_OWN 2.9x. Replacing only the 42 co-tenant
+  keys (of 125) removes 67% and 72% of the excess. **The rule's second branch applies: the lever is cleaner keys.**
+- Where contamination comes from. This is instrumentation: the true cue of each kept key update, merges and
+  evictions followed.
+  - Of 2145 kept key updates, 127 (5.9%) are another cue's presentation, in 63 registers.
+  - 118 of the 127 went into YOUNG registers (n_acc < 8). Young registers accept at 0.401, and the evidence gate guards
+    only mature ones.
+  - 33 were successes; 26 were both young and successes.
+  - The co-tenant registers hold 87 of the 127.
+- The canon's young bars do not reach this. d246's graded bar LOWERED the bar for 1-presentation keys (0.306). A
+  higher young bar meets the information limit for young keys: at 0.5 a 1-presentation key rejects 54% of its own
+  cue's next presentations (calibration), which makes duplicates.
+
+**Oracle diagnostic before any mechanism (declared before its numbers).** FEMSG-O (lv-resC-cal-L4-MV583-FEMSGO) is
+FEMSG whose key writer skips a presentation of any cue other than the one that carved the register. It reads the
+suite's true label (test_minimal_scaffold sets sc._true_cue; no learner reads it), so it is NEVER claimable.
+Acceptance, counts, answer writes, the gate, merges and evictions are unchanged: only keys stay pure. It measures the
+payoff of clean keys before one is built. It runs retain, memorize and ladder on dev 101-108; the twin is FEMSG (d250,
+d251 R0).
+
+Manipulation check: derive_keys on FEMSG-O (held-out 201-208) shows co-tenant keys near zero and the errors near the
+ideal row.
+
+Decision rule:
+- Key purity is worth building as a physical mechanism if FEMSG-O improves on FEMSG (dev) by any of:
+  - revise >= 2 seeds;
+  - A12 >= 1 seed and mean A12 >= +0.05;
+  - mean A24 >= +0.05;
+  - memorize native >= +0.02.
+- Otherwise contaminated keys are not what limits these outcomes, and sharper keys are not the lever for them.

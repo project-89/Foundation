@@ -1144,6 +1144,48 @@ class LVAddressCcalL4MV583FEMSW(_BetweenItemClear, LVAddressCcalL4MV583FEMS):
     """d253: FEMS (d249) with the between-item clear."""
 
 
+class _OracleKeyHygiene:
+    """ORACLE KEY HYGIENE (DESIGN 11.37; a diagnostic, NEVER claimable: it reads the suite's true cue label). The key
+    writer (CRM) skips a presentation whose cue is not the one that carved the register: the presentation is still
+    accepted, counted and written (answers, the gate, merges and evictions are untouched); only the KEY stays pure.
+    It measures what clean keys alone would buy."""
+
+    def _carvers(self) -> dict:
+        if not hasattr(self, "_carver_of"):
+            self._carver_of = {}
+        return self._carver_of
+
+    def _crm(self, samples, units, m):
+        cue, car = getattr(self, "_true_cue", None), self._carvers()
+        if cue is not None and self.carved[m] and car.get(int(m)) not in (None, cue):
+            self.n_acc[m] += 1
+            self.addr_stats["oracle_skips"] = self.addr_stats.get("oracle_skips", 0) + 1
+            return
+        if cue is not None and not self.carved[m]:
+            car[int(m)] = cue
+        return super()._crm(samples, units, m)
+
+    def _eg_undo(self, C0, n0, carved0):
+        out = super()._eg_undo(C0, n0, carved0)
+        car = self._carvers()
+        for m in [k for k in car if not self.carved[k]]:
+            car.pop(m)
+        return out
+
+    def _free(self, v):
+        self._carvers().pop(int(v), None)
+        return super()._free(v)
+
+    def _merge_pair(self, s, d):
+        self._carvers().pop(int(d), None)
+        return super()._merge_pair(s, d)
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGO(_OracleKeyHygiene, LVAddressCcalL4MV583FEMSG):
+    """11.37 diagnostic: FEMSG with oracle key hygiene (never claimable)."""
+
+
 @dataclass
 class LVAddressCcalL4MV583FC(_CoRecognitionMerge, LVAddressCcalL4MV583F):
     """d249: two-level filing (d248 F) with duplicate merging by key overlap or co-recognition."""

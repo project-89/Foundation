@@ -65,7 +65,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FEC, LVAddressCcalL4MV583FMS, LVAddressCcalL4MV583FEMS,
                              LVAddressCcalL4MV583FS, LVAddressCcalL4MV583FEMSG, LVAddressCcalL4MV583FEMSG2,
                              LVAddressCcalL4MV583FEMSG3, LVAddressCcalL4MV583FEMSG4,
-                             LVAddressCcalL4MV583FEMSGW, LVAddressCcalL4MV583FEMSW,
+                             LVAddressCcalL4MV583FEMSGW, LVAddressCcalL4MV583FEMSW, LVAddressCcalL4MV583FEMSGO,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -156,7 +156,9 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resC-cal-L4-MV583-FEMSG4": (LVAddressCcalL4MV583FEMSG4, False),
             # d253 (DESIGN 11.36): FEMSG and FEMS with the between-item clear (a broadcast quench of P and H in the gap)
             "lv-resC-cal-L4-MV583-FEMSGW": (LVAddressCcalL4MV583FEMSGW, False),
-            "lv-resC-cal-L4-MV583-FEMSW": (LVAddressCcalL4MV583FEMSW, False)}
+            "lv-resC-cal-L4-MV583-FEMSW": (LVAddressCcalL4MV583FEMSW, False),
+            # 11.37 DIAGNOSTIC (never claimable): FEMSG whose key writer skips other cues' presentations (true labels)
+            "lv-resC-cal-L4-MV583-FEMSGO": (LVAddressCcalL4MV583FEMSGO, False)}
 
 
 def make(seed, variant, world, tag=0):
@@ -174,6 +176,7 @@ def train(sc, world, cues, per_cue, rng, target_rng=None):
     for c in order:
         noisy, mask = world.present(c, rng, 1)
         truth = world.rule[c] if target_rng is None else int(target_rng.integers(len(sc.codes)))
+        sc._true_cue = int(c)            # instrumentation for the 11.37 oracle only; no learner reads it
         _, r, _ = episode(sc, noisy[0], mask[0], lambda a, t=truth: (float(a == t), sc.codes[t]))
         wins += int(r)
     return wins / max(len(order), 1)
@@ -277,6 +280,7 @@ def suite_retain_revise(seed, variant, per_cue):
     curve = []
     for _ in range(REVISE_EPISODES):
         noisy, mask = w2.present(c_star, rng, 1)
+        sc._true_cue = int(c_star)       # instrumentation for the 11.37 oracle only
         _, r, _ = episode(sc, noisy[0], mask[0], lambda a: (float(a == new_a), sc.codes[new_a]))
         curve.append(int(r))
     _, pA = evaluate(sc, w2, "A", 0)

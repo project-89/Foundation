@@ -1,0 +1,4277 @@
+{
+ "runs": [
+  {
+   "seed": 201,
+   "registers": [
+    {
+     "register": 0,
+     "n_acc": 9,
+     "best_cue": 29,
+     "best": 0.839,
+     "second_cue": 4,
+     "second": 0.519,
+     "kept": 9,
+     "foreign": 2,
+     "foreign_success": 1,
+     "foreign_young": 2,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 1,
+     "n_acc": 22,
+     "best_cue": 4,
+     "best": 0.961,
+     "second_cue": 2,
+     "second": 0.374,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 2,
+     "n_acc": 22,
+     "best_cue": 1,
+     "best": 0.977,
+     "second_cue": 26,
+     "second": 0.403,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 3,
+     "n_acc": 2,
+     "best_cue": 26,
+     "best": 0.85,
+     "second_cue": 5,
+     "second": 0.435,
+     "kept": 2,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 4,
+     "n_acc": 21,
+     "best_cue": 3,
+     "best": 0.972,
+     "second_cue": 27,
+     "second": 0.421,
+     "kept": 21,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 5,
+     "n_acc": 17,
+     "best_cue": 26,
+     "best": 0.959,
+     "second_cue": 1,
+     "second": 0.506,
+     "kept": 17,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 6,
+     "n_acc": 23,
+     "best_cue": 25,
+     "best": 0.98,
+     "second_cue": 4,
+     "second": 0.31,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 7,
+     "n_acc": 17,
+     "best_cue": 5,
+     "best": 0.972,
+     "second_cue": 2,
+     "second": 0.467,
+     "kept": 17,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 8,
+     "n_acc": 17,
+     "best_cue": 29,
+     "best": 0.976,
+     "second_cue": 26,
+     "second": 0.51,
+     "kept": 17,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 9,
+     "n_acc": 23,
+     "best_cue": 27,
+     "best": 0.977,
+     "second_cue": 3,
+     "second": 0.44,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 10,
+     "n_acc": 1,
+     "best_cue": 25,
+     "best": 0.577,
+     "second_cue": 28,
+     "second": 0.374,
+     "kept": 1,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 11,
+     "n_acc": 24,
+     "best_cue": 24,
+     "best": 0.977,
+     "second_cue": 2,
+     "second": 0.575,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 12,
+     "n_acc": 21,
+     "best_cue": 28,
+     "best": 0.977,
+     "second_cue": 0,
+     "second": 0.383,
+     "kept": 21,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 13,
+     "n_acc": 22,
+     "best_cue": 2,
+     "best": 0.959,
+     "second_cue": 24,
+     "second": 0.486,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 14,
+     "n_acc": 27,
+     "best_cue": 0,
+     "best": 0.933,
+     "second_cue": 5,
+     "second": 0.519,
+     "kept": 27,
+     "foreign": 5,
+     "foreign_success": 1,
+     "foreign_young": 5,
+     "foreign_success_young": 1
+    }
+   ],
+   "cues": [
+    {
+     "cue": 0,
+     "home": 14,
+     "home_clean_overlap": 0.933,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.58,
+      "own_p50": 0.689,
+      "other_p99": 0.587,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0387
+     },
+     "ideal": {
+      "own_p05": 0.645,
+      "own_p50": 0.737,
+      "other_p99": 0.585,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0112
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.645,
+      "own_p50": 0.737,
+      "other_p99": 0.587,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0138
+     }
+    },
+    {
+     "cue": 1,
+     "home": 2,
+     "home_clean_overlap": 0.977,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.607,
+      "own_p50": 0.716,
+      "other_p99": 0.666,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.035
+     },
+     "ideal": {
+      "own_p05": 0.63,
+      "own_p50": 0.734,
+      "other_p99": 0.626,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0138
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.607,
+      "own_p50": 0.716,
+      "other_p99": 0.637,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.025
+     }
+    },
+    {
+     "cue": 2,
+     "home": 13,
+     "home_clean_overlap": 0.959,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.594,
+      "own_p50": 0.703,
+      "other_p99": 0.682,
+      "ranking_error": 0.0225,
+      "error_at_v_own": 0.0838
+     },
+     "ideal": {
+      "own_p05": 0.642,
+      "own_p50": 0.726,
+      "other_p99": 0.673,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0387
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.594,
+      "own_p50": 0.703,
+      "other_p99": 0.673,
+      "ranking_error": 0.0175,
+      "error_at_v_own": 0.0612
+     }
+    },
+    {
+     "cue": 3,
+     "home": 4,
+     "home_clean_overlap": 0.972,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.606,
+      "own_p50": 0.712,
+      "other_p99": 0.586,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.02
+     },
+     "ideal": {
+      "own_p05": 0.649,
+      "own_p50": 0.729,
+      "other_p99": 0.586,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0088
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.606,
+      "own_p50": 0.712,
+      "other_p99": 0.596,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0212
+     }
+    },
+    {
+     "cue": 4,
+     "home": 1,
+     "home_clean_overlap": 0.961,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.598,
+      "own_p50": 0.699,
+      "other_p99": 0.619,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.035
+     },
+     "ideal": {
+      "own_p05": 0.636,
+      "own_p50": 0.732,
+      "other_p99": 0.568,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.598,
+      "own_p50": 0.699,
+      "other_p99": 0.553,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0175
+     }
+    },
+    {
+     "cue": 5,
+     "home": 7,
+     "home_clean_overlap": 0.972,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.607,
+      "own_p50": 0.711,
+      "other_p99": 0.647,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0537
+     },
+     "ideal": {
+      "own_p05": 0.636,
+      "own_p50": 0.735,
+      "other_p99": 0.629,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0163
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.607,
+      "own_p50": 0.711,
+      "other_p99": 0.633,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0375
+     }
+    },
+    {
+     "cue": 24,
+     "home": 11,
+     "home_clean_overlap": 0.977,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.609,
+      "own_p50": 0.715,
+      "other_p99": 0.653,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0325
+     },
+     "ideal": {
+      "own_p05": 0.627,
+      "own_p50": 0.731,
+      "other_p99": 0.681,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0425
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.627,
+      "own_p50": 0.731,
+      "other_p99": 0.653,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0287
+     }
+    },
+    {
+     "cue": 25,
+     "home": 6,
+     "home_clean_overlap": 0.98,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.629,
+      "own_p50": 0.716,
+      "other_p99": 0.606,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0163
+     },
+     "ideal": {
+      "own_p05": 0.641,
+      "own_p50": 0.732,
+      "other_p99": 0.553,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.629,
+      "own_p50": 0.716,
+      "other_p99": 0.606,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.015
+     }
+    },
+    {
+     "cue": 26,
+     "home": 5,
+     "home_clean_overlap": 0.959,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.592,
+      "own_p50": 0.706,
+      "other_p99": 0.63,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.04
+     },
+     "ideal": {
+      "own_p05": 0.624,
+      "own_p50": 0.732,
+      "other_p99": 0.621,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0163
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.624,
+      "own_p50": 0.734,
+      "other_p99": 0.588,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0138
+     }
+    },
+    {
+     "cue": 27,
+     "home": 9,
+     "home_clean_overlap": 0.977,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.615,
+      "own_p50": 0.724,
+      "other_p99": 0.588,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0175
+     },
+     "ideal": {
+      "own_p05": 0.64,
+      "own_p50": 0.738,
+      "other_p99": 0.598,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0175
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.615,
+      "own_p50": 0.724,
+      "other_p99": 0.571,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.015
+     }
+    },
+    {
+     "cue": 28,
+     "home": 12,
+     "home_clean_overlap": 0.977,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.612,
+      "own_p50": 0.714,
+      "other_p99": 0.587,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0187
+     },
+     "ideal": {
+      "own_p05": 0.642,
+      "own_p50": 0.73,
+      "other_p99": 0.58,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.01
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.612,
+      "own_p50": 0.714,
+      "other_p99": 0.587,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0187
+     }
+    },
+    {
+     "cue": 29,
+     "home": 8,
+     "home_clean_overlap": 0.976,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.615,
+      "own_p50": 0.714,
+      "other_p99": 0.599,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.025
+     },
+     "ideal": {
+      "own_p05": 0.635,
+      "own_p50": 0.731,
+      "other_p99": 0.577,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0112
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.635,
+      "own_p50": 0.731,
+      "other_p99": 0.591,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.015
+     }
+    }
+   ]
+  },
+  {
+   "seed": 202,
+   "registers": [
+    {
+     "register": 0,
+     "n_acc": 24,
+     "best_cue": 2,
+     "best": 0.98,
+     "second_cue": 1,
+     "second": 0.465,
+     "kept": 24,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 1,
+     "n_acc": 5,
+     "best_cue": 3,
+     "best": 0.698,
+     "second_cue": 1,
+     "second": 0.585,
+     "kept": 5,
+     "foreign": 4,
+     "foreign_success": 2,
+     "foreign_young": 4,
+     "foreign_success_young": 2
+    },
+    {
+     "register": 2,
+     "n_acc": 19,
+     "best_cue": 1,
+     "best": 0.979,
+     "second_cue": 2,
+     "second": 0.478,
+     "kept": 19,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 3,
+     "n_acc": 23,
+     "best_cue": 5,
+     "best": 0.964,
+     "second_cue": 4,
+     "second": 0.405,
+     "kept": 23,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 4,
+     "n_acc": 23,
+     "best_cue": 26,
+     "best": 0.971,
+     "second_cue": 4,
+     "second": 0.524,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 5,
+     "n_acc": 22,
+     "best_cue": 28,
+     "best": 0.972,
+     "second_cue": 3,
+     "second": 0.493,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 6,
+     "n_acc": 22,
+     "best_cue": 25,
+     "best": 0.975,
+     "second_cue": 29,
+     "second": 0.433,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 7,
+     "n_acc": 22,
+     "best_cue": 0,
+     "best": 0.925,
+     "second_cue": 25,
+     "second": 0.358,
+     "kept": 22,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 8,
+     "n_acc": 2,
+     "best_cue": 25,
+     "best": 0.664,
+     "second_cue": 4,
+     "second": 0.562,
+     "kept": 2,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 9,
+     "n_acc": 23,
+     "best_cue": 24,
+     "best": 0.979,
+     "second_cue": 29,
+     "second": 0.418,
+     "kept": 23,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 10,
+     "n_acc": 20,
+     "best_cue": 3,
+     "best": 0.931,
+     "second_cue": 2,
+     "second": 0.394,
+     "kept": 20,
+     "foreign": 3,
+     "foreign_success": 0,
+     "foreign_young": 3,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 11,
+     "n_acc": 3,
+     "best_cue": 29,
+     "best": 0.786,
+     "second_cue": 24,
+     "second": 0.566,
+     "kept": 3,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 12,
+     "n_acc": 21,
+     "best_cue": 4,
+     "best": 0.937,
+     "second_cue": 26,
+     "second": 0.479,
+     "kept": 21,
+     "foreign": 4,
+     "foreign_success": 0,
+     "foreign_young": 4,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 13,
+     "n_acc": 24,
+     "best_cue": 27,
+     "best": 0.961,
+     "second_cue": 24,
+     "second": 0.439,
+     "kept": 24,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 14,
+     "n_acc": 20,
+     "best_cue": 29,
+     "best": 0.984,
+     "second_cue": 25,
+     "second": 0.402,
+     "kept": 20,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 15,
+     "n_acc": 2,
+     "best_cue": 29,
+     "best": 0.631,
+     "second_cue": 24,
+     "second": 0.622,
+     "kept": 2,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    }
+   ],
+   "cues": [
+    {
+     "cue": 0,
+     "home": 7,
+     "home_clean_overlap": 0.925,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.562,
+      "own_p50": 0.68,
+      "other_p99": 0.593,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0525
+     },
+     "ideal": {
+      "own_p05": 0.643,
+      "own_p50": 0.735,
+      "other_p99": 0.558,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0037
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.562,
+      "own_p50": 0.68,
+      "other_p99": 0.593,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0525
+     }
+    },
+    {
+     "cue": 1,
+     "home": 2,
+     "home_clean_overlap": 0.979,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.615,
+      "own_p50": 0.715,
+      "other_p99": 0.674,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.055
+     },
+     "ideal": {
+      "own_p05": 0.64,
+      "own_p50": 0.731,
+      "other_p99": 0.58,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.01
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.615,
+      "own_p50": 0.715,
+      "other_p99": 0.593,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0175
+     }
+    },
+    {
+     "cue": 2,
+     "home": 0,
+     "home_clean_overlap": 0.98,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.63,
+      "own_p50": 0.712,
+      "other_p99": 0.653,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0325
+     },
+     "ideal": {
+      "own_p05": 0.648,
+      "own_p50": 0.733,
+      "other_p99": 0.615,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0187
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.63,
+      "own_p50": 0.712,
+      "other_p99": 0.653,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.025
+     }
+    },
+    {
+     "cue": 3,
+     "home": 10,
+     "home_clean_overlap": 0.931,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.57,
+      "own_p50": 0.683,
+      "other_p99": 0.627,
+      "ranking_error": 0.02,
+      "error_at_v_own": 0.055
+     },
+     "ideal": {
+      "own_p05": 0.64,
+      "own_p50": 0.735,
+      "other_p99": 0.568,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0088
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.643,
+      "own_p50": 0.737,
+      "other_p99": 0.627,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0225
+     }
+    },
+    {
+     "cue": 4,
+     "home": 12,
+     "home_clean_overlap": 0.937,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.576,
+      "own_p50": 0.688,
+      "other_p99": 0.688,
+      "ranking_error": 0.0225,
+      "error_at_v_own": 0.0925
+     },
+     "ideal": {
+      "own_p05": 0.635,
+      "own_p50": 0.734,
+      "other_p99": 0.684,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0625
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.576,
+      "own_p50": 0.688,
+      "other_p99": 0.684,
+      "ranking_error": 0.0325,
+      "error_at_v_own": 0.0912
+     }
+    },
+    {
+     "cue": 5,
+     "home": 3,
+     "home_clean_overlap": 0.964,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.597,
+      "own_p50": 0.706,
+      "other_p99": 0.583,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.025
+     },
+     "ideal": {
+      "own_p05": 0.634,
+      "own_p50": 0.735,
+      "other_p99": 0.577,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0075
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.597,
+      "own_p50": 0.706,
+      "other_p99": 0.583,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0238
+     }
+    },
+    {
+     "cue": 24,
+     "home": 9,
+     "home_clean_overlap": 0.979,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.625,
+      "own_p50": 0.713,
+      "other_p99": 0.668,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0738
+     },
+     "ideal": {
+      "own_p05": 0.641,
+      "own_p50": 0.731,
+      "other_p99": 0.601,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0138
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.625,
+      "own_p50": 0.713,
+      "other_p99": 0.617,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0213
+     }
+    },
+    {
+     "cue": 25,
+     "home": 6,
+     "home_clean_overlap": 0.975,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.611,
+      "own_p50": 0.713,
+      "other_p99": 0.598,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.02
+     },
+     "ideal": {
+      "own_p05": 0.645,
+      "own_p50": 0.732,
+      "other_p99": 0.56,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0025
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.646,
+      "own_p50": 0.737,
+      "other_p99": 0.569,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.005
+     }
+    },
+    {
+     "cue": 26,
+     "home": 4,
+     "home_clean_overlap": 0.971,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.598,
+      "own_p50": 0.71,
+      "other_p99": 0.652,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0513
+     },
+     "ideal": {
+      "own_p05": 0.632,
+      "own_p50": 0.73,
+      "other_p99": 0.672,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.06
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.632,
+      "own_p50": 0.73,
+      "other_p99": 0.625,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0175
+     }
+    },
+    {
+     "cue": 27,
+     "home": 13,
+     "home_clean_overlap": 0.961,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.607,
+      "own_p50": 0.708,
+      "other_p99": 0.603,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.02
+     },
+     "ideal": {
+      "own_p05": 0.645,
+      "own_p50": 0.732,
+      "other_p99": 0.561,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.607,
+      "own_p50": 0.708,
+      "other_p99": 0.561,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0125
+     }
+    },
+    {
+     "cue": 28,
+     "home": 5,
+     "home_clean_overlap": 0.972,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.611,
+      "own_p50": 0.718,
+      "other_p99": 0.637,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.035
+     },
+     "ideal": {
+      "own_p05": 0.642,
+      "own_p50": 0.739,
+      "other_p99": 0.578,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0075
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.611,
+      "own_p50": 0.718,
+      "other_p99": 0.563,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.015
+     }
+    },
+    {
+     "cue": 29,
+     "home": 14,
+     "home_clean_overlap": 0.984,
+     "own_registers": 3,
+     "actual": {
+      "own_p05": 0.642,
+      "own_p50": 0.724,
+      "other_p99": 0.63,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0288
+     },
+     "ideal": {
+      "own_p05": 0.648,
+      "own_p50": 0.738,
+      "other_p99": 0.606,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0175
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.657,
+      "own_p50": 0.741,
+      "other_p99": 0.618,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0238
+     }
+    }
+   ]
+  },
+  {
+   "seed": 203,
+   "registers": [
+    {
+     "register": 0,
+     "n_acc": 24,
+     "best_cue": 5,
+     "best": 0.969,
+     "second_cue": 27,
+     "second": 0.389,
+     "kept": 24,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 1,
+     "n_acc": 20,
+     "best_cue": 29,
+     "best": 0.96,
+     "second_cue": 25,
+     "second": 0.463,
+     "kept": 20,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 2,
+     "n_acc": 25,
+     "best_cue": 3,
+     "best": 0.975,
+     "second_cue": 26,
+     "second": 0.368,
+     "kept": 25,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 3,
+     "n_acc": 8,
+     "best_cue": 27,
+     "best": 0.673,
+     "second_cue": 25,
+     "second": 0.657,
+     "kept": 8,
+     "foreign": 4,
+     "foreign_success": 1,
+     "foreign_young": 4,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 4,
+     "n_acc": 22,
+     "best_cue": 1,
+     "best": 0.982,
+     "second_cue": 26,
+     "second": 0.458,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 5,
+     "n_acc": 23,
+     "best_cue": 2,
+     "best": 0.985,
+     "second_cue": 1,
+     "second": 0.364,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 6,
+     "n_acc": 21,
+     "best_cue": 25,
+     "best": 0.962,
+     "second_cue": 29,
+     "second": 0.409,
+     "kept": 21,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 7,
+     "n_acc": 22,
+     "best_cue": 4,
+     "best": 0.979,
+     "second_cue": 27,
+     "second": 0.309,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 8,
+     "n_acc": 10,
+     "best_cue": 27,
+     "best": 0.787,
+     "second_cue": 24,
+     "second": 0.672,
+     "kept": 10,
+     "foreign": 5,
+     "foreign_success": 2,
+     "foreign_young": 5,
+     "foreign_success_young": 2
+    },
+    {
+     "register": 9,
+     "n_acc": 18,
+     "best_cue": 28,
+     "best": 0.948,
+     "second_cue": 0,
+     "second": 0.414,
+     "kept": 18,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 10,
+     "n_acc": 9,
+     "best_cue": 0,
+     "best": 0.735,
+     "second_cue": 1,
+     "second": 0.499,
+     "kept": 9,
+     "foreign": 3,
+     "foreign_success": 1,
+     "foreign_young": 3,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 11,
+     "n_acc": 3,
+     "best_cue": 27,
+     "best": 0.914,
+     "second_cue": 5,
+     "second": 0.512,
+     "kept": 3,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 12,
+     "n_acc": 14,
+     "best_cue": 0,
+     "best": 0.965,
+     "second_cue": 28,
+     "second": 0.364,
+     "kept": 14,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 13,
+     "n_acc": 16,
+     "best_cue": 26,
+     "best": 0.961,
+     "second_cue": 1,
+     "second": 0.52,
+     "kept": 16,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 14,
+     "n_acc": 15,
+     "best_cue": 24,
+     "best": 0.962,
+     "second_cue": 3,
+     "second": 0.303,
+     "kept": 15,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 15,
+     "n_acc": 10,
+     "best_cue": 27,
+     "best": 0.874,
+     "second_cue": 24,
+     "second": 0.569,
+     "kept": 10,
+     "foreign": 3,
+     "foreign_success": 0,
+     "foreign_young": 3,
+     "foreign_success_young": 0
+    }
+   ],
+   "cues": [
+    {
+     "cue": 0,
+     "home": 12,
+     "home_clean_overlap": 0.965,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.595,
+      "own_p50": 0.712,
+      "other_p99": 0.667,
+      "ranking_error": 0.0175,
+      "error_at_v_own": 0.0925
+     },
+     "ideal": {
+      "own_p05": 0.636,
+      "own_p50": 0.734,
+      "other_p99": 0.603,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.01
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.595,
+      "own_p50": 0.712,
+      "other_p99": 0.637,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.03
+     }
+    },
+    {
+     "cue": 1,
+     "home": 4,
+     "home_clean_overlap": 0.982,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.616,
+      "own_p50": 0.723,
+      "other_p99": 0.653,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0525
+     },
+     "ideal": {
+      "own_p05": 0.632,
+      "own_p50": 0.732,
+      "other_p99": 0.611,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0138
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.616,
+      "own_p50": 0.723,
+      "other_p99": 0.62,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0362
+     }
+    },
+    {
+     "cue": 2,
+     "home": 5,
+     "home_clean_overlap": 0.985,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.62,
+      "own_p50": 0.72,
+      "other_p99": 0.591,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.015
+     },
+     "ideal": {
+      "own_p05": 0.631,
+      "own_p50": 0.732,
+      "other_p99": 0.553,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0088
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.62,
+      "own_p50": 0.72,
+      "other_p99": 0.591,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.015
+     }
+    },
+    {
+     "cue": 3,
+     "home": 2,
+     "home_clean_overlap": 0.975,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.614,
+      "own_p50": 0.712,
+      "other_p99": 0.599,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0238
+     },
+     "ideal": {
+      "own_p05": 0.633,
+      "own_p50": 0.73,
+      "other_p99": 0.591,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.015
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.614,
+      "own_p50": 0.712,
+      "other_p99": 0.591,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0225
+     }
+    },
+    {
+     "cue": 4,
+     "home": 7,
+     "home_clean_overlap": 0.979,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.624,
+      "own_p50": 0.722,
+      "other_p99": 0.542,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     },
+     "ideal": {
+      "own_p05": 0.644,
+      "own_p50": 0.735,
+      "other_p99": 0.521,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.005
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.624,
+      "own_p50": 0.722,
+      "other_p99": 0.542,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0075
+     }
+    },
+    {
+     "cue": 5,
+     "home": 0,
+     "home_clean_overlap": 0.969,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.594,
+      "own_p50": 0.705,
+      "other_p99": 0.634,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0488
+     },
+     "ideal": {
+      "own_p05": 0.634,
+      "own_p50": 0.729,
+      "other_p99": 0.566,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.594,
+      "own_p50": 0.705,
+      "other_p99": 0.595,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0275
+     }
+    },
+    {
+     "cue": 24,
+     "home": 14,
+     "home_clean_overlap": 0.962,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.584,
+      "own_p50": 0.704,
+      "other_p99": 0.712,
+      "ranking_error": 0.04,
+      "error_at_v_own": 0.1338
+     },
+     "ideal": {
+      "own_p05": 0.621,
+      "own_p50": 0.736,
+      "other_p99": 0.581,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0088
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.584,
+      "own_p50": 0.704,
+      "other_p99": 0.579,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0275
+     }
+    },
+    {
+     "cue": 25,
+     "home": 6,
+     "home_clean_overlap": 0.962,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.6,
+      "own_p50": 0.709,
+      "other_p99": 0.717,
+      "ranking_error": 0.0225,
+      "error_at_v_own": 0.09
+     },
+     "ideal": {
+      "own_p05": 0.646,
+      "own_p50": 0.735,
+      "other_p99": 0.59,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0112
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.6,
+      "own_p50": 0.709,
+      "other_p99": 0.609,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0275
+     }
+    },
+    {
+     "cue": 26,
+     "home": 13,
+     "home_clean_overlap": 0.961,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.594,
+      "own_p50": 0.702,
+      "other_p99": 0.628,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.03
+     },
+     "ideal": {
+      "own_p05": 0.636,
+      "own_p50": 0.732,
+      "other_p99": 0.631,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0212
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.636,
+      "own_p50": 0.732,
+      "other_p99": 0.628,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0238
+     }
+    },
+    {
+     "cue": 27,
+     "home": 11,
+     "home_clean_overlap": 0.914,
+     "own_registers": 4,
+     "actual": {
+      "own_p05": 0.597,
+      "own_p50": 0.695,
+      "other_p99": 0.617,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0375
+     },
+     "ideal": {
+      "own_p05": 0.637,
+      "own_p50": 0.735,
+      "other_p99": 0.633,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0225
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.637,
+      "own_p50": 0.735,
+      "other_p99": 0.617,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.025
+     }
+    },
+    {
+     "cue": 28,
+     "home": 9,
+     "home_clean_overlap": 0.948,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.591,
+      "own_p50": 0.692,
+      "other_p99": 0.588,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0275
+     },
+     "ideal": {
+      "own_p05": 0.64,
+      "own_p50": 0.731,
+      "other_p99": 0.575,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.01
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.591,
+      "own_p50": 0.692,
+      "other_p99": 0.588,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0275
+     }
+    },
+    {
+     "cue": 29,
+     "home": 1,
+     "home_clean_overlap": 0.96,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.61,
+      "own_p50": 0.703,
+      "other_p99": 0.694,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0813
+     },
+     "ideal": {
+      "own_p05": 0.655,
+      "own_p50": 0.735,
+      "other_p99": 0.576,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0075
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.61,
+      "own_p50": 0.703,
+      "other_p99": 0.591,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.02
+     }
+    }
+   ]
+  },
+  {
+   "seed": 204,
+   "registers": [
+    {
+     "register": 0,
+     "n_acc": 24,
+     "best_cue": 0,
+     "best": 0.982,
+     "second_cue": 29,
+     "second": 0.426,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 1,
+     "n_acc": 17,
+     "best_cue": 27,
+     "best": 0.968,
+     "second_cue": 25,
+     "second": 0.538,
+     "kept": 17,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 2,
+     "n_acc": 9,
+     "best_cue": 28,
+     "best": 0.829,
+     "second_cue": 29,
+     "second": 0.585,
+     "kept": 9,
+     "foreign": 2,
+     "foreign_success": 1,
+     "foreign_young": 2,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 3,
+     "n_acc": 16,
+     "best_cue": 2,
+     "best": 0.951,
+     "second_cue": 24,
+     "second": 0.474,
+     "kept": 16,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 4,
+     "n_acc": 9,
+     "best_cue": 2,
+     "best": 0.855,
+     "second_cue": 1,
+     "second": 0.491,
+     "kept": 9,
+     "foreign": 1,
+     "foreign_success": 1,
+     "foreign_young": 1,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 5,
+     "n_acc": 18,
+     "best_cue": 26,
+     "best": 0.972,
+     "second_cue": 5,
+     "second": 0.317,
+     "kept": 18,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 6,
+     "n_acc": 13,
+     "best_cue": 28,
+     "best": 0.921,
+     "second_cue": 3,
+     "second": 0.395,
+     "kept": 13,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 7,
+     "n_acc": 23,
+     "best_cue": 24,
+     "best": 0.954,
+     "second_cue": 2,
+     "second": 0.519,
+     "kept": 23,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 8,
+     "n_acc": 20,
+     "best_cue": 29,
+     "best": 0.969,
+     "second_cue": 0,
+     "second": 0.437,
+     "kept": 20,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 9,
+     "n_acc": 22,
+     "best_cue": 1,
+     "best": 0.969,
+     "second_cue": 25,
+     "second": 0.573,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 11,
+     "n_acc": 24,
+     "best_cue": 5,
+     "best": 0.977,
+     "second_cue": 28,
+     "second": 0.344,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 12,
+     "n_acc": 23,
+     "best_cue": 4,
+     "best": 0.975,
+     "second_cue": 25,
+     "second": 0.334,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 13,
+     "n_acc": 24,
+     "best_cue": 3,
+     "best": 0.987,
+     "second_cue": 1,
+     "second": 0.43,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 14,
+     "n_acc": 25,
+     "best_cue": 25,
+     "best": 0.975,
+     "second_cue": 1,
+     "second": 0.648,
+     "kept": 25,
+     "foreign": 2,
+     "foreign_success": 1,
+     "foreign_young": 2,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 15,
+     "n_acc": 8,
+     "best_cue": 27,
+     "best": 0.848,
+     "second_cue": 25,
+     "second": 0.653,
+     "kept": 8,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    }
+   ],
+   "cues": [
+    {
+     "cue": 0,
+     "home": 0,
+     "home_clean_overlap": 0.982,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.626,
+      "own_p50": 0.721,
+      "other_p99": 0.59,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0175
+     },
+     "ideal": {
+      "own_p05": 0.639,
+      "own_p50": 0.735,
+      "other_p99": 0.598,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0163
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.626,
+      "own_p50": 0.721,
+      "other_p99": 0.59,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0163
+     }
+    },
+    {
+     "cue": 1,
+     "home": 9,
+     "home_clean_overlap": 0.969,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.601,
+      "own_p50": 0.708,
+      "other_p99": 0.709,
+      "ranking_error": 0.03,
+      "error_at_v_own": 0.1313
+     },
+     "ideal": {
+      "own_p05": 0.627,
+      "own_p50": 0.731,
+      "other_p99": 0.636,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0488
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.627,
+      "own_p50": 0.731,
+      "other_p99": 0.639,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0612
+     }
+    },
+    {
+     "cue": 2,
+     "home": 3,
+     "home_clean_overlap": 0.951,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.601,
+      "own_p50": 0.707,
+      "other_p99": 0.659,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.04
+     },
+     "ideal": {
+      "own_p05": 0.628,
+      "own_p50": 0.735,
+      "other_p99": 0.606,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0163
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.601,
+      "own_p50": 0.707,
+      "other_p99": 0.616,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0325
+     }
+    },
+    {
+     "cue": 3,
+     "home": 13,
+     "home_clean_overlap": 0.987,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.623,
+      "own_p50": 0.723,
+      "other_p99": 0.615,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.025
+     },
+     "ideal": {
+      "own_p05": 0.635,
+      "own_p50": 0.726,
+      "other_p99": 0.602,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0175
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.623,
+      "own_p50": 0.723,
+      "other_p99": 0.616,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0238
+     }
+    },
+    {
+     "cue": 4,
+     "home": 12,
+     "home_clean_overlap": 0.975,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.617,
+      "own_p50": 0.714,
+      "other_p99": 0.603,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.015
+     },
+     "ideal": {
+      "own_p05": 0.641,
+      "own_p50": 0.727,
+      "other_p99": 0.583,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0088
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.617,
+      "own_p50": 0.714,
+      "other_p99": 0.583,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0125
+     }
+    },
+    {
+     "cue": 5,
+     "home": 11,
+     "home_clean_overlap": 0.977,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.626,
+      "own_p50": 0.714,
+      "other_p99": 0.556,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     },
+     "ideal": {
+      "own_p05": 0.645,
+      "own_p50": 0.732,
+      "other_p99": 0.563,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.626,
+      "own_p50": 0.714,
+      "other_p99": 0.567,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     }
+    },
+    {
+     "cue": 24,
+     "home": 7,
+     "home_clean_overlap": 0.954,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.594,
+      "own_p50": 0.696,
+      "other_p99": 0.615,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.035
+     },
+     "ideal": {
+      "own_p05": 0.648,
+      "own_p50": 0.733,
+      "other_p99": 0.588,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.01
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.648,
+      "own_p50": 0.733,
+      "other_p99": 0.615,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0175
+     }
+    },
+    {
+     "cue": 25,
+     "home": 14,
+     "home_clean_overlap": 0.975,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.6,
+      "own_p50": 0.718,
+      "other_p99": 0.716,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.1313
+     },
+     "ideal": {
+      "own_p05": 0.627,
+      "own_p50": 0.733,
+      "other_p99": 0.691,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.06
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.627,
+      "own_p50": 0.733,
+      "other_p99": 0.691,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0587
+     }
+    },
+    {
+     "cue": 26,
+     "home": 5,
+     "home_clean_overlap": 0.972,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.609,
+      "own_p50": 0.712,
+      "other_p99": 0.598,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0188
+     },
+     "ideal": {
+      "own_p05": 0.638,
+      "own_p50": 0.733,
+      "other_p99": 0.566,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0075
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.609,
+      "own_p50": 0.712,
+      "other_p99": 0.541,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0138
+     }
+    },
+    {
+     "cue": 27,
+     "home": 1,
+     "home_clean_overlap": 0.968,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.617,
+      "own_p50": 0.714,
+      "other_p99": 0.686,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0625
+     },
+     "ideal": {
+      "own_p05": 0.632,
+      "own_p50": 0.734,
+      "other_p99": 0.634,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0288
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.632,
+      "own_p50": 0.734,
+      "other_p99": 0.634,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0275
+     }
+    },
+    {
+     "cue": 28,
+     "home": 6,
+     "home_clean_overlap": 0.921,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.562,
+      "own_p50": 0.689,
+      "other_p99": 0.546,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0413
+     },
+     "ideal": {
+      "own_p05": 0.629,
+      "own_p50": 0.732,
+      "other_p99": 0.586,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.02
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.629,
+      "own_p50": 0.733,
+      "other_p99": 0.553,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.015
+     }
+    },
+    {
+     "cue": 29,
+     "home": 8,
+     "home_clean_overlap": 0.969,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.601,
+      "own_p50": 0.709,
+      "other_p99": 0.646,
+      "ranking_error": 0.0125,
+      "error_at_v_own": 0.0525
+     },
+     "ideal": {
+      "own_p05": 0.641,
+      "own_p50": 0.734,
+      "other_p99": 0.587,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0138
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.601,
+      "own_p50": 0.709,
+      "other_p99": 0.59,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0238
+     }
+    }
+   ]
+  },
+  {
+   "seed": 205,
+   "registers": [
+    {
+     "register": 0,
+     "n_acc": 1,
+     "best_cue": 27,
+     "best": 0.489,
+     "second_cue": 5,
+     "second": 0.313,
+     "kept": 1,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 1,
+     "n_acc": 1,
+     "best_cue": 27,
+     "best": 0.616,
+     "second_cue": 26,
+     "second": 0.446,
+     "kept": 1,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 2,
+     "n_acc": 8,
+     "best_cue": 26,
+     "best": 0.726,
+     "second_cue": 27,
+     "second": 0.668,
+     "kept": 8,
+     "foreign": 7,
+     "foreign_success": 2,
+     "foreign_young": 7,
+     "foreign_success_young": 2
+    },
+    {
+     "register": 3,
+     "n_acc": 18,
+     "best_cue": 26,
+     "best": 0.961,
+     "second_cue": 3,
+     "second": 0.455,
+     "kept": 18,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 4,
+     "n_acc": 24,
+     "best_cue": 3,
+     "best": 0.984,
+     "second_cue": 26,
+     "second": 0.467,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 5,
+     "n_acc": 23,
+     "best_cue": 1,
+     "best": 0.976,
+     "second_cue": 0,
+     "second": 0.481,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 6,
+     "n_acc": 21,
+     "best_cue": 28,
+     "best": 0.97,
+     "second_cue": 0,
+     "second": 0.385,
+     "kept": 21,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 7,
+     "n_acc": 1,
+     "best_cue": 27,
+     "best": 0.818,
+     "second_cue": 26,
+     "second": 0.47,
+     "kept": 1,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 8,
+     "n_acc": 23,
+     "best_cue": 24,
+     "best": 0.957,
+     "second_cue": 27,
+     "second": 0.607,
+     "kept": 23,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 9,
+     "n_acc": 24,
+     "best_cue": 2,
+     "best": 0.969,
+     "second_cue": 25,
+     "second": 0.424,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 10,
+     "n_acc": 9,
+     "best_cue": 27,
+     "best": 0.908,
+     "second_cue": 29,
+     "second": 0.706,
+     "kept": 9,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 11,
+     "n_acc": 20,
+     "best_cue": 4,
+     "best": 0.921,
+     "second_cue": 25,
+     "second": 0.509,
+     "kept": 20,
+     "foreign": 1,
+     "foreign_success": 1,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 12,
+     "n_acc": 25,
+     "best_cue": 0,
+     "best": 0.96,
+     "second_cue": 1,
+     "second": 0.528,
+     "kept": 25,
+     "foreign": 3,
+     "foreign_success": 2,
+     "foreign_young": 2,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 13,
+     "n_acc": 23,
+     "best_cue": 25,
+     "best": 0.95,
+     "second_cue": 4,
+     "second": 0.534,
+     "kept": 23,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 14,
+     "n_acc": 22,
+     "best_cue": 5,
+     "best": 0.977,
+     "second_cue": 4,
+     "second": 0.406,
+     "kept": 22,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 15,
+     "n_acc": 21,
+     "best_cue": 29,
+     "best": 0.97,
+     "second_cue": 27,
+     "second": 0.612,
+     "kept": 21,
+     "foreign": 1,
+     "foreign_success": 1,
+     "foreign_young": 1,
+     "foreign_success_young": 1
+    }
+   ],
+   "cues": [
+    {
+     "cue": 0,
+     "home": 12,
+     "home_clean_overlap": 0.96,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.594,
+      "own_p50": 0.697,
+      "other_p99": 0.628,
+      "ranking_error": 0.015,
+      "error_at_v_own": 0.0475
+     },
+     "ideal": {
+      "own_p05": 0.631,
+      "own_p50": 0.729,
+      "other_p99": 0.616,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.025
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.631,
+      "own_p50": 0.729,
+      "other_p99": 0.621,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0288
+     }
+    },
+    {
+     "cue": 1,
+     "home": 5,
+     "home_clean_overlap": 0.976,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.61,
+      "own_p50": 0.713,
+      "other_p99": 0.629,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0375
+     },
+     "ideal": {
+      "own_p05": 0.628,
+      "own_p50": 0.732,
+      "other_p99": 0.596,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.01
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.61,
+      "own_p50": 0.713,
+      "other_p99": 0.598,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0212
+     }
+    },
+    {
+     "cue": 2,
+     "home": 9,
+     "home_clean_overlap": 0.969,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.604,
+      "own_p50": 0.715,
+      "other_p99": 0.635,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0287
+     },
+     "ideal": {
+      "own_p05": 0.645,
+      "own_p50": 0.733,
+      "other_p99": 0.614,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0163
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.604,
+      "own_p50": 0.715,
+      "other_p99": 0.614,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0325
+     }
+    },
+    {
+     "cue": 3,
+     "home": 4,
+     "home_clean_overlap": 0.984,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.608,
+      "own_p50": 0.719,
+      "other_p99": 0.626,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0262
+     },
+     "ideal": {
+      "own_p05": 0.629,
+      "own_p50": 0.733,
+      "other_p99": 0.564,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0112
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.608,
+      "own_p50": 0.719,
+      "other_p99": 0.596,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.025
+     }
+    },
+    {
+     "cue": 4,
+     "home": 11,
+     "home_clean_overlap": 0.921,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.556,
+      "own_p50": 0.68,
+      "other_p99": 0.636,
+      "ranking_error": 0.0275,
+      "error_at_v_own": 0.09
+     },
+     "ideal": {
+      "own_p05": 0.645,
+      "own_p50": 0.729,
+      "other_p99": 0.596,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.01
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.645,
+      "own_p50": 0.729,
+      "other_p99": 0.623,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0175
+     }
+    },
+    {
+     "cue": 5,
+     "home": 14,
+     "home_clean_overlap": 0.977,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.626,
+      "own_p50": 0.717,
+      "other_p99": 0.568,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0138
+     },
+     "ideal": {
+      "own_p05": 0.649,
+      "own_p50": 0.73,
+      "other_p99": 0.567,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.01
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.626,
+      "own_p50": 0.717,
+      "other_p99": 0.569,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.015
+     }
+    },
+    {
+     "cue": 24,
+     "home": 8,
+     "home_clean_overlap": 0.957,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.601,
+      "own_p50": 0.705,
+      "other_p99": 0.668,
+      "ranking_error": 0.0125,
+      "error_at_v_own": 0.0575
+     },
+     "ideal": {
+      "own_p05": 0.642,
+      "own_p50": 0.737,
+      "other_p99": 0.608,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0138
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.642,
+      "own_p50": 0.737,
+      "other_p99": 0.608,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0163
+     }
+    },
+    {
+     "cue": 25,
+     "home": 13,
+     "home_clean_overlap": 0.95,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.57,
+      "own_p50": 0.694,
+      "other_p99": 0.645,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0813
+     },
+     "ideal": {
+      "own_p05": 0.634,
+      "own_p50": 0.73,
+      "other_p99": 0.632,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.025
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.634,
+      "own_p50": 0.73,
+      "other_p99": 0.621,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0238
+     }
+    },
+    {
+     "cue": 26,
+     "home": 3,
+     "home_clean_overlap": 0.961,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.607,
+      "own_p50": 0.695,
+      "other_p99": 0.65,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0475
+     },
+     "ideal": {
+      "own_p05": 0.64,
+      "own_p50": 0.727,
+      "other_p99": 0.593,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0112
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.65,
+      "own_p50": 0.733,
+      "other_p99": 0.648,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0325
+     }
+    },
+    {
+     "cue": 27,
+     "home": 10,
+     "home_clean_overlap": 0.908,
+     "own_registers": 4,
+     "actual": {
+      "own_p05": 0.575,
+      "own_p50": 0.68,
+      "other_p99": 0.711,
+      "ranking_error": 0.0775,
+      "error_at_v_own": 0.1975
+     },
+     "ideal": {
+      "own_p05": 0.633,
+      "own_p50": 0.728,
+      "other_p99": 0.652,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0475
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.638,
+      "own_p50": 0.731,
+      "other_p99": 0.652,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0512
+     }
+    },
+    {
+     "cue": 28,
+     "home": 6,
+     "home_clean_overlap": 0.97,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.608,
+      "own_p50": 0.709,
+      "other_p99": 0.58,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0138
+     },
+     "ideal": {
+      "own_p05": 0.636,
+      "own_p50": 0.73,
+      "other_p99": 0.562,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0088
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.608,
+      "own_p50": 0.709,
+      "other_p99": 0.58,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0138
+     }
+    },
+    {
+     "cue": 29,
+     "home": 15,
+     "home_clean_overlap": 0.97,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.609,
+      "own_p50": 0.709,
+      "other_p99": 0.698,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.1487
+     },
+     "ideal": {
+      "own_p05": 0.632,
+      "own_p50": 0.73,
+      "other_p99": 0.607,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0263
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.632,
+      "own_p50": 0.73,
+      "other_p99": 0.607,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.03
+     }
+    }
+   ]
+  },
+  {
+   "seed": 206,
+   "registers": [
+    {
+     "register": 1,
+     "n_acc": 21,
+     "best_cue": 4,
+     "best": 0.973,
+     "second_cue": 24,
+     "second": 0.419,
+     "kept": 21,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 2,
+     "n_acc": 8,
+     "best_cue": 4,
+     "best": 0.788,
+     "second_cue": 24,
+     "second": 0.572,
+     "kept": 8,
+     "foreign": 5,
+     "foreign_success": 1,
+     "foreign_young": 5,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 3,
+     "n_acc": 21,
+     "best_cue": 2,
+     "best": 0.97,
+     "second_cue": 4,
+     "second": 0.389,
+     "kept": 21,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 4,
+     "n_acc": 1,
+     "best_cue": 27,
+     "best": 0.478,
+     "second_cue": 28,
+     "second": 0.414,
+     "kept": 1,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 5,
+     "n_acc": 18,
+     "best_cue": 1,
+     "best": 0.968,
+     "second_cue": 3,
+     "second": 0.421,
+     "kept": 18,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 6,
+     "n_acc": 20,
+     "best_cue": 25,
+     "best": 0.976,
+     "second_cue": 5,
+     "second": 0.384,
+     "kept": 20,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 7,
+     "n_acc": 22,
+     "best_cue": 5,
+     "best": 0.977,
+     "second_cue": 4,
+     "second": 0.337,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 8,
+     "n_acc": 25,
+     "best_cue": 26,
+     "best": 0.952,
+     "second_cue": 24,
+     "second": 0.529,
+     "kept": 25,
+     "foreign": 5,
+     "foreign_success": 2,
+     "foreign_young": 4,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 9,
+     "n_acc": 19,
+     "best_cue": 28,
+     "best": 0.962,
+     "second_cue": 4,
+     "second": 0.369,
+     "kept": 19,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 10,
+     "n_acc": 24,
+     "best_cue": 0,
+     "best": 0.975,
+     "second_cue": 24,
+     "second": 0.401,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 11,
+     "n_acc": 22,
+     "best_cue": 29,
+     "best": 0.968,
+     "second_cue": 26,
+     "second": 0.477,
+     "kept": 22,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 12,
+     "n_acc": 25,
+     "best_cue": 3,
+     "best": 0.921,
+     "second_cue": 1,
+     "second": 0.694,
+     "kept": 25,
+     "foreign": 7,
+     "foreign_success": 6,
+     "foreign_young": 3,
+     "foreign_success_young": 2
+    },
+    {
+     "register": 13,
+     "n_acc": 1,
+     "best_cue": 24,
+     "best": 0.732,
+     "second_cue": 4,
+     "second": 0.398,
+     "kept": 1,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 14,
+     "n_acc": 11,
+     "best_cue": 24,
+     "best": 0.942,
+     "second_cue": 4,
+     "second": 0.644,
+     "kept": 11,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 15,
+     "n_acc": 23,
+     "best_cue": 27,
+     "best": 0.975,
+     "second_cue": 3,
+     "second": 0.427,
+     "kept": 23,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    }
+   ],
+   "cues": [
+    {
+     "cue": 0,
+     "home": 10,
+     "home_clean_overlap": 0.975,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.621,
+      "own_p50": 0.716,
+      "other_p99": 0.609,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0238
+     },
+     "ideal": {
+      "own_p05": 0.65,
+      "own_p50": 0.733,
+      "other_p99": 0.613,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0163
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.621,
+      "own_p50": 0.716,
+      "other_p99": 0.613,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0213
+     }
+    },
+    {
+     "cue": 1,
+     "home": 5,
+     "home_clean_overlap": 0.968,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.602,
+      "own_p50": 0.703,
+      "other_p99": 0.717,
+      "ranking_error": 0.03,
+      "error_at_v_own": 0.1263
+     },
+     "ideal": {
+      "own_p05": 0.639,
+      "own_p50": 0.731,
+      "other_p99": 0.616,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0175
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.602,
+      "own_p50": 0.703,
+      "other_p99": 0.613,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0325
+     }
+    },
+    {
+     "cue": 2,
+     "home": 3,
+     "home_clean_overlap": 0.97,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.622,
+      "own_p50": 0.712,
+      "other_p99": 0.632,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0175
+     },
+     "ideal": {
+      "own_p05": 0.654,
+      "own_p50": 0.735,
+      "other_p99": 0.576,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.005
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.622,
+      "own_p50": 0.712,
+      "other_p99": 0.603,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.015
+     }
+    },
+    {
+     "cue": 3,
+     "home": 12,
+     "home_clean_overlap": 0.921,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.559,
+      "own_p50": 0.67,
+      "other_p99": 0.606,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.0638
+     },
+     "ideal": {
+      "own_p05": 0.634,
+      "own_p50": 0.728,
+      "other_p99": 0.601,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.015
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.634,
+      "own_p50": 0.728,
+      "other_p99": 0.602,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0175
+     }
+    },
+    {
+     "cue": 4,
+     "home": 1,
+     "home_clean_overlap": 0.973,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.597,
+      "own_p50": 0.715,
+      "other_p99": 0.682,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.0788
+     },
+     "ideal": {
+      "own_p05": 0.618,
+      "own_p50": 0.731,
+      "other_p99": 0.59,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0125
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.624,
+      "own_p50": 0.735,
+      "other_p99": 0.612,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.015
+     }
+    },
+    {
+     "cue": 5,
+     "home": 7,
+     "home_clean_overlap": 0.977,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.607,
+      "own_p50": 0.716,
+      "other_p99": 0.618,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.025
+     },
+     "ideal": {
+      "own_p05": 0.645,
+      "own_p50": 0.733,
+      "other_p99": 0.563,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.005
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.607,
+      "own_p50": 0.716,
+      "other_p99": 0.572,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0187
+     }
+    },
+    {
+     "cue": 24,
+     "home": 14,
+     "home_clean_overlap": 0.942,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.58,
+      "own_p50": 0.692,
+      "other_p99": 0.68,
+      "ranking_error": 0.0175,
+      "error_at_v_own": 0.08
+     },
+     "ideal": {
+      "own_p05": 0.629,
+      "own_p50": 0.734,
+      "other_p99": 0.602,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0188
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.63,
+      "own_p50": 0.734,
+      "other_p99": 0.607,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0188
+     }
+    },
+    {
+     "cue": 25,
+     "home": 6,
+     "home_clean_overlap": 0.976,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.622,
+      "own_p50": 0.718,
+      "other_p99": 0.59,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0138
+     },
+     "ideal": {
+      "own_p05": 0.649,
+      "own_p50": 0.731,
+      "other_p99": 0.594,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0125
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.622,
+      "own_p50": 0.718,
+      "other_p99": 0.591,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0125
+     }
+    },
+    {
+     "cue": 26,
+     "home": 8,
+     "home_clean_overlap": 0.952,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.572,
+      "own_p50": 0.695,
+      "other_p99": 0.611,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.0525
+     },
+     "ideal": {
+      "own_p05": 0.638,
+      "own_p50": 0.731,
+      "other_p99": 0.613,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0238
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.638,
+      "own_p50": 0.731,
+      "other_p99": 0.633,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0312
+     }
+    },
+    {
+     "cue": 27,
+     "home": 15,
+     "home_clean_overlap": 0.975,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.616,
+      "own_p50": 0.714,
+      "other_p99": 0.578,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0163
+     },
+     "ideal": {
+      "own_p05": 0.641,
+      "own_p50": 0.732,
+      "other_p99": 0.607,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0163
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.616,
+      "own_p50": 0.714,
+      "other_p99": 0.607,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0238
+     }
+    },
+    {
+     "cue": 28,
+     "home": 9,
+     "home_clean_overlap": 0.962,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.6,
+      "own_p50": 0.711,
+      "other_p99": 0.606,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0275
+     },
+     "ideal": {
+      "own_p05": 0.642,
+      "own_p50": 0.736,
+      "other_p99": 0.563,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.6,
+      "own_p50": 0.711,
+      "other_p99": 0.606,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0262
+     }
+    },
+    {
+     "cue": 29,
+     "home": 11,
+     "home_clean_overlap": 0.968,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.594,
+      "own_p50": 0.707,
+      "other_p99": 0.667,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0387
+     },
+     "ideal": {
+      "own_p05": 0.625,
+      "own_p50": 0.736,
+      "other_p99": 0.621,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0175
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.594,
+      "own_p50": 0.707,
+      "other_p99": 0.629,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0325
+     }
+    }
+   ]
+  },
+  {
+   "seed": 207,
+   "registers": [
+    {
+     "register": 0,
+     "n_acc": 1,
+     "best_cue": 27,
+     "best": 0.606,
+     "second_cue": 26,
+     "second": 0.382,
+     "kept": 1,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 1,
+     "n_acc": 21,
+     "best_cue": 5,
+     "best": 0.965,
+     "second_cue": 24,
+     "second": 0.408,
+     "kept": 21,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 2,
+     "n_acc": 23,
+     "best_cue": 4,
+     "best": 0.963,
+     "second_cue": 28,
+     "second": 0.419,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 3,
+     "n_acc": 23,
+     "best_cue": 27,
+     "best": 0.979,
+     "second_cue": 26,
+     "second": 0.373,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 4,
+     "n_acc": 2,
+     "best_cue": 5,
+     "best": 0.765,
+     "second_cue": 27,
+     "second": 0.359,
+     "kept": 2,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 5,
+     "n_acc": 25,
+     "best_cue": 25,
+     "best": 0.952,
+     "second_cue": 24,
+     "second": 0.497,
+     "kept": 25,
+     "foreign": 2,
+     "foreign_success": 2,
+     "foreign_young": 2,
+     "foreign_success_young": 2
+    },
+    {
+     "register": 6,
+     "n_acc": 23,
+     "best_cue": 29,
+     "best": 0.986,
+     "second_cue": 24,
+     "second": 0.474,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 7,
+     "n_acc": 24,
+     "best_cue": 2,
+     "best": 0.977,
+     "second_cue": 5,
+     "second": 0.404,
+     "kept": 24,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 8,
+     "n_acc": 19,
+     "best_cue": 3,
+     "best": 0.985,
+     "second_cue": 0,
+     "second": 0.403,
+     "kept": 19,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 9,
+     "n_acc": 22,
+     "best_cue": 26,
+     "best": 0.988,
+     "second_cue": 27,
+     "second": 0.387,
+     "kept": 22,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 10,
+     "n_acc": 24,
+     "best_cue": 1,
+     "best": 0.953,
+     "second_cue": 28,
+     "second": 0.435,
+     "kept": 24,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 11,
+     "n_acc": 3,
+     "best_cue": 0,
+     "best": 0.478,
+     "second_cue": 4,
+     "second": 0.447,
+     "kept": 3,
+     "foreign": 2,
+     "foreign_success": 1,
+     "foreign_young": 2,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 12,
+     "n_acc": 25,
+     "best_cue": 24,
+     "best": 0.973,
+     "second_cue": 25,
+     "second": 0.542,
+     "kept": 25,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 13,
+     "n_acc": 23,
+     "best_cue": 28,
+     "best": 0.966,
+     "second_cue": 4,
+     "second": 0.54,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 14,
+     "n_acc": 2,
+     "best_cue": 29,
+     "best": 0.632,
+     "second_cue": 0,
+     "second": 0.576,
+     "kept": 2,
+     "foreign": 1,
+     "foreign_success": 1,
+     "foreign_young": 1,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 15,
+     "n_acc": 25,
+     "best_cue": 0,
+     "best": 0.929,
+     "second_cue": 3,
+     "second": 0.526,
+     "kept": 25,
+     "foreign": 3,
+     "foreign_success": 1,
+     "foreign_young": 3,
+     "foreign_success_young": 1
+    }
+   ],
+   "cues": [
+    {
+     "cue": 0,
+     "home": 15,
+     "home_clean_overlap": 0.929,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.573,
+      "own_p50": 0.681,
+      "other_p99": 0.678,
+      "ranking_error": 0.02,
+      "error_at_v_own": 0.07
+     },
+     "ideal": {
+      "own_p05": 0.65,
+      "own_p50": 0.731,
+      "other_p99": 0.601,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0125
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.65,
+      "own_p50": 0.731,
+      "other_p99": 0.606,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0125
+     }
+    },
+    {
+     "cue": 1,
+     "home": 10,
+     "home_clean_overlap": 0.953,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.594,
+      "own_p50": 0.694,
+      "other_p99": 0.563,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0187
+     },
+     "ideal": {
+      "own_p05": 0.64,
+      "own_p50": 0.732,
+      "other_p99": 0.568,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0075
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.594,
+      "own_p50": 0.694,
+      "other_p99": 0.568,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0175
+     }
+    },
+    {
+     "cue": 2,
+     "home": 7,
+     "home_clean_overlap": 0.977,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.612,
+      "own_p50": 0.716,
+      "other_p99": 0.582,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0138
+     },
+     "ideal": {
+      "own_p05": 0.642,
+      "own_p50": 0.73,
+      "other_p99": 0.555,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0037
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.612,
+      "own_p50": 0.716,
+      "other_p99": 0.581,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0138
+     }
+    },
+    {
+     "cue": 3,
+     "home": 8,
+     "home_clean_overlap": 0.985,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.626,
+      "own_p50": 0.726,
+      "other_p99": 0.67,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0425
+     },
+     "ideal": {
+      "own_p05": 0.634,
+      "own_p50": 0.736,
+      "other_p99": 0.608,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0113
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.626,
+      "own_p50": 0.726,
+      "other_p99": 0.608,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0187
+     }
+    },
+    {
+     "cue": 4,
+     "home": 2,
+     "home_clean_overlap": 0.963,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.6,
+      "own_p50": 0.706,
+      "other_p99": 0.668,
+      "ranking_error": 0.0125,
+      "error_at_v_own": 0.05
+     },
+     "ideal": {
+      "own_p05": 0.634,
+      "own_p50": 0.734,
+      "other_p99": 0.658,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.02
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.6,
+      "own_p50": 0.706,
+      "other_p99": 0.671,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.04
+     }
+    },
+    {
+     "cue": 5,
+     "home": 1,
+     "home_clean_overlap": 0.965,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.607,
+      "own_p50": 0.711,
+      "other_p99": 0.619,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0287
+     },
+     "ideal": {
+      "own_p05": 0.631,
+      "own_p50": 0.732,
+      "other_p99": 0.59,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0112
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.607,
+      "own_p50": 0.711,
+      "other_p99": 0.594,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0238
+     }
+    },
+    {
+     "cue": 24,
+     "home": 12,
+     "home_clean_overlap": 0.973,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.613,
+      "own_p50": 0.71,
+      "other_p99": 0.649,
+      "ranking_error": 0.0125,
+      "error_at_v_own": 0.0587
+     },
+     "ideal": {
+      "own_p05": 0.644,
+      "own_p50": 0.731,
+      "other_p99": 0.64,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0437
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.644,
+      "own_p50": 0.731,
+      "other_p99": 0.649,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0512
+     }
+    },
+    {
+     "cue": 25,
+     "home": 5,
+     "home_clean_overlap": 0.952,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.584,
+      "own_p50": 0.703,
+      "other_p99": 0.623,
+      "ranking_error": 0.0125,
+      "error_at_v_own": 0.0488
+     },
+     "ideal": {
+      "own_p05": 0.643,
+      "own_p50": 0.735,
+      "other_p99": 0.62,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.02
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.584,
+      "own_p50": 0.703,
+      "other_p99": 0.62,
+      "ranking_error": 0.0125,
+      "error_at_v_own": 0.0437
+     }
+    },
+    {
+     "cue": 26,
+     "home": 9,
+     "home_clean_overlap": 0.988,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.628,
+      "own_p50": 0.724,
+      "other_p99": 0.644,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.0312
+     },
+     "ideal": {
+      "own_p05": 0.641,
+      "own_p50": 0.73,
+      "other_p99": 0.608,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0238
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.628,
+      "own_p50": 0.724,
+      "other_p99": 0.634,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.03
+     }
+    },
+    {
+     "cue": 27,
+     "home": 3,
+     "home_clean_overlap": 0.979,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.608,
+      "own_p50": 0.719,
+      "other_p99": 0.569,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0163
+     },
+     "ideal": {
+      "own_p05": 0.638,
+      "own_p50": 0.737,
+      "other_p99": 0.544,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0087
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.608,
+      "own_p50": 0.719,
+      "other_p99": 0.569,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0163
+     }
+    },
+    {
+     "cue": 28,
+     "home": 13,
+     "home_clean_overlap": 0.966,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.61,
+      "own_p50": 0.702,
+      "other_p99": 0.628,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.0325
+     },
+     "ideal": {
+      "own_p05": 0.642,
+      "own_p50": 0.726,
+      "other_p99": 0.611,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0275
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.642,
+      "own_p50": 0.726,
+      "other_p99": 0.616,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0212
+     }
+    },
+    {
+     "cue": 29,
+     "home": 6,
+     "home_clean_overlap": 0.986,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.622,
+      "own_p50": 0.723,
+      "other_p99": 0.626,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0312
+     },
+     "ideal": {
+      "own_p05": 0.636,
+      "own_p50": 0.735,
+      "other_p99": 0.602,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0188
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.648,
+      "own_p50": 0.738,
+      "other_p99": 0.62,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0212
+     }
+    }
+   ]
+  },
+  {
+   "seed": 208,
+   "registers": [
+    {
+     "register": 0,
+     "n_acc": 12,
+     "best_cue": 27,
+     "best": 0.953,
+     "second_cue": 1,
+     "second": 0.456,
+     "kept": 12,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 1,
+     "n_acc": 17,
+     "best_cue": 29,
+     "best": 0.955,
+     "second_cue": 0,
+     "second": 0.533,
+     "kept": 17,
+     "foreign": 1,
+     "foreign_success": 1,
+     "foreign_young": 1,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 2,
+     "n_acc": 21,
+     "best_cue": 28,
+     "best": 0.961,
+     "second_cue": 26,
+     "second": 0.526,
+     "kept": 21,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 3,
+     "n_acc": 24,
+     "best_cue": 0,
+     "best": 0.98,
+     "second_cue": 29,
+     "second": 0.421,
+     "kept": 24,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 4,
+     "n_acc": 24,
+     "best_cue": 3,
+     "best": 0.964,
+     "second_cue": 2,
+     "second": 0.395,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 5,
+     "n_acc": 2,
+     "best_cue": 26,
+     "best": 0.815,
+     "second_cue": 2,
+     "second": 0.371,
+     "kept": 2,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 6,
+     "n_acc": 14,
+     "best_cue": 26,
+     "best": 0.937,
+     "second_cue": 27,
+     "second": 0.551,
+     "kept": 14,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 7,
+     "n_acc": 12,
+     "best_cue": 24,
+     "best": 0.944,
+     "second_cue": 29,
+     "second": 0.401,
+     "kept": 12,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 8,
+     "n_acc": 17,
+     "best_cue": 25,
+     "best": 0.895,
+     "second_cue": 2,
+     "second": 0.339,
+     "kept": 17,
+     "foreign": 1,
+     "foreign_success": 1,
+     "foreign_young": 1,
+     "foreign_success_young": 1
+    },
+    {
+     "register": 9,
+     "n_acc": 9,
+     "best_cue": 24,
+     "best": 0.802,
+     "second_cue": 1,
+     "second": 0.567,
+     "kept": 9,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 10,
+     "n_acc": 3,
+     "best_cue": 27,
+     "best": 0.732,
+     "second_cue": 26,
+     "second": 0.644,
+     "kept": 3,
+     "foreign": 1,
+     "foreign_success": 0,
+     "foreign_young": 1,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 11,
+     "n_acc": 23,
+     "best_cue": 4,
+     "best": 0.968,
+     "second_cue": 29,
+     "second": 0.434,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 12,
+     "n_acc": 8,
+     "best_cue": 29,
+     "best": 0.804,
+     "second_cue": 28,
+     "second": 0.511,
+     "kept": 8,
+     "foreign": 2,
+     "foreign_success": 0,
+     "foreign_young": 2,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 13,
+     "n_acc": 24,
+     "best_cue": 5,
+     "best": 0.975,
+     "second_cue": 24,
+     "second": 0.276,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 14,
+     "n_acc": 24,
+     "best_cue": 2,
+     "best": 0.972,
+     "second_cue": 26,
+     "second": 0.374,
+     "kept": 24,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    },
+    {
+     "register": 15,
+     "n_acc": 23,
+     "best_cue": 1,
+     "best": 0.97,
+     "second_cue": 28,
+     "second": 0.452,
+     "kept": 23,
+     "foreign": 0,
+     "foreign_success": 0,
+     "foreign_young": 0,
+     "foreign_success_young": 0
+    }
+   ],
+   "cues": [
+    {
+     "cue": 0,
+     "home": 3,
+     "home_clean_overlap": 0.98,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.609,
+      "own_p50": 0.717,
+      "other_p99": 0.625,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0387
+     },
+     "ideal": {
+      "own_p05": 0.635,
+      "own_p50": 0.732,
+      "other_p99": 0.564,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0075
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.609,
+      "own_p50": 0.717,
+      "other_p99": 0.575,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0163
+     }
+    },
+    {
+     "cue": 1,
+     "home": 15,
+     "home_clean_overlap": 0.97,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.606,
+      "own_p50": 0.71,
+      "other_p99": 0.668,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0775
+     },
+     "ideal": {
+      "own_p05": 0.639,
+      "own_p50": 0.732,
+      "other_p99": 0.603,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0113
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.606,
+      "own_p50": 0.71,
+      "other_p99": 0.65,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0375
+     }
+    },
+    {
+     "cue": 2,
+     "home": 14,
+     "home_clean_overlap": 0.972,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.615,
+      "own_p50": 0.714,
+      "other_p99": 0.597,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.015
+     },
+     "ideal": {
+      "own_p05": 0.642,
+      "own_p50": 0.735,
+      "other_p99": 0.55,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0063
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.615,
+      "own_p50": 0.714,
+      "other_p99": 0.585,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0138
+     }
+    },
+    {
+     "cue": 3,
+     "home": 4,
+     "home_clean_overlap": 0.964,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.603,
+      "own_p50": 0.707,
+      "other_p99": 0.584,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0225
+     },
+     "ideal": {
+      "own_p05": 0.648,
+      "own_p50": 0.734,
+      "other_p99": 0.566,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.01
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.603,
+      "own_p50": 0.707,
+      "other_p99": 0.574,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.02
+     }
+    },
+    {
+     "cue": 4,
+     "home": 11,
+     "home_clean_overlap": 0.968,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.604,
+      "own_p50": 0.715,
+      "other_p99": 0.637,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.04
+     },
+     "ideal": {
+      "own_p05": 0.639,
+      "own_p50": 0.738,
+      "other_p99": 0.604,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.02
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.604,
+      "own_p50": 0.715,
+      "other_p99": 0.604,
+      "ranking_error": 0.01,
+      "error_at_v_own": 0.0312
+     }
+    },
+    {
+     "cue": 5,
+     "home": 13,
+     "home_clean_overlap": 0.975,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.612,
+      "own_p50": 0.717,
+      "other_p99": 0.617,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0238
+     },
+     "ideal": {
+      "own_p05": 0.632,
+      "own_p50": 0.731,
+      "other_p99": 0.545,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0075
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.612,
+      "own_p50": 0.717,
+      "other_p99": 0.553,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0125
+     }
+    },
+    {
+     "cue": 24,
+     "home": 7,
+     "home_clean_overlap": 0.944,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.59,
+      "own_p50": 0.694,
+      "other_p99": 0.541,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.025
+     },
+     "ideal": {
+      "own_p05": 0.638,
+      "own_p50": 0.735,
+      "other_p99": 0.547,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0112
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.638,
+      "own_p50": 0.74,
+      "other_p99": 0.551,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0075
+     }
+    },
+    {
+     "cue": 25,
+     "home": 8,
+     "home_clean_overlap": 0.895,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.54,
+      "own_p50": 0.653,
+      "other_p99": 0.584,
+      "ranking_error": 0.015,
+      "error_at_v_own": 0.0787
+     },
+     "ideal": {
+      "own_p05": 0.644,
+      "own_p50": 0.734,
+      "other_p99": 0.582,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0088
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.54,
+      "own_p50": 0.653,
+      "other_p99": 0.584,
+      "ranking_error": 0.0125,
+      "error_at_v_own": 0.0775
+     }
+    },
+    {
+     "cue": 26,
+     "home": 6,
+     "home_clean_overlap": 0.937,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.589,
+      "own_p50": 0.688,
+      "other_p99": 0.673,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.095
+     },
+     "ideal": {
+      "own_p05": 0.643,
+      "own_p50": 0.729,
+      "other_p99": 0.614,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0138
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.643,
+      "own_p50": 0.73,
+      "other_p99": 0.623,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0175
+     }
+    },
+    {
+     "cue": 27,
+     "home": 0,
+     "home_clean_overlap": 0.953,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.596,
+      "own_p50": 0.699,
+      "other_p99": 0.638,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.05
+     },
+     "ideal": {
+      "own_p05": 0.635,
+      "own_p50": 0.732,
+      "other_p99": 0.596,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0163
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.641,
+      "own_p50": 0.737,
+      "other_p99": 0.611,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0138
+     }
+    },
+    {
+     "cue": 28,
+     "home": 2,
+     "home_clean_overlap": 0.961,
+     "own_registers": 1,
+     "actual": {
+      "own_p05": 0.595,
+      "own_p50": 0.703,
+      "other_p99": 0.652,
+      "ranking_error": 0.0075,
+      "error_at_v_own": 0.0475
+     },
+     "ideal": {
+      "own_p05": 0.632,
+      "own_p50": 0.73,
+      "other_p99": 0.597,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0175
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.632,
+      "own_p50": 0.73,
+      "other_p99": 0.624,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0213
+     }
+    },
+    {
+     "cue": 29,
+     "home": 1,
+     "home_clean_overlap": 0.955,
+     "own_registers": 2,
+     "actual": {
+      "own_p05": 0.606,
+      "own_p50": 0.706,
+      "other_p99": 0.64,
+      "ranking_error": 0.005,
+      "error_at_v_own": 0.0238
+     },
+     "ideal": {
+      "own_p05": 0.65,
+      "own_p50": 0.737,
+      "other_p99": 0.612,
+      "ranking_error": 0.0,
+      "error_at_v_own": 0.0163
+     },
+     "cotenants_cleaned": {
+      "own_p05": 0.65,
+      "own_p50": 0.737,
+      "other_p99": 0.64,
+      "ranking_error": 0.0025,
+      "error_at_v_own": 0.0187
+     }
+    }
+   ]
+  }
+ ]
+}

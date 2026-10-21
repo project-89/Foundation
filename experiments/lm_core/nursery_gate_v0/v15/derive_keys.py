@@ -20,8 +20,10 @@ streams). Then, for every carved register:
   key holds two cues);
 - for every cue, 400 fresh presentations matched against all carved registers' ACTUAL keys and against IDEAL keys for
   the same register-to-cue assignment: own p05/p50, best-other p99, ranking error, and the threshold error at the
-  mature bar V_OWN 0.583.
-usage: derive_keys.py [--part 1|2] [--workers 8]
+  mature bar V_OWN 0.583. "Own" is the best of the cue's own registers (home and duplicates: registers whose best cue
+  it is); "other" the best of the registers that belong to other cues, so only cross-cue confusion counts. (The first
+  run counted a cue's duplicates as rivals, an analysis error; corrected before reading it.)
+usage: derive_keys.py [--part 1|2] [--workers 8] [--variant V]
 """
 
 from __future__ import annotations
@@ -91,16 +93,70 @@ def part1(n_cues=12, n_worlds=200, n_pres=40):
     return out
 
 
-def job(seed):
-    variant = "lv-resC-cal-L4-MV583-FEMSG"
+def train_logged(sc, world, cues, per_cue, rng, log):
+    """test_minimal_scaffold.train, step for step (same streams), logging where each presentation's key update was KEPT
+    (a CRM update the evidence gate did not undo), and every merge and eviction. The true cue is instrumentation only."""
+    order = [c for c in cues for _ in range(per_cue)]
+    rng.shuffle(order)
+    for c in order:
+        noisy, mask = world.present(c, rng, 1)
+        truth = world.rule[c]
+        sc._true_cue = int(c)                          # as test_minimal_scaffold.train (read only by the 11.37 oracle)
+        pending = []
+        crm0, undo0, merge0, free0 = sc._crm, getattr(sc, "_eg_undo", None), sc._merge_pair, sc._free
+
+        def crm(rec, units, m, _o=crm0, _p=pending):
+            _p.append((int(m), int(sc.n_acc[m]) < 8))
+            return _o(rec, units, m)
+
+        def undo(C0, n0, carved0, _o=undo0, _p=pending):
+            _p.clear()
+            return _o(C0, n0, carved0)
+
+        def merge(s, d, _o=merge0):
+            log.append({"merge": [int(s), int(d)]})
+            return _o(s, d)
+
+        def free(v, _o=free0):
+            log.append({"free": int(v)})
+            return _o(v)
+
+        sc._crm, sc._merge_pair, sc._free = crm, merge, free
+        if undo0 is not None:
+            sc._eg_undo = undo
+        _, r, _ = T.episode(sc, noisy[0], mask[0], lambda a, t=truth: (float(a == t), sc.codes[t]))
+        for name in ("_crm", "_merge_pair", "_free", "_eg_undo"):
+            sc.__dict__.pop(name, None)
+        for m, young in pending:
+            log.append({"cue": int(c), "register": m, "success": bool(r > 0.5), "young": young})
+
+
+def compositions(log, n_registers):
+    held = {m: [] for m in range(n_registers)}
+    for e in log:
+        if "merge" in e:
+            s, d = e["merge"]
+            held[s].extend(held[d])
+            held[d] = []
+        elif "free" in e:
+            held[e["free"]] = []
+        else:
+            held[e["register"]].append((e["cue"], e["success"], e["young"]))
+    return held
+
+
+def job(args):
+    seed, variant = args
     world = T.make_bandit_world(seed)
     sc = T.make(seed, variant, world)
     rng = np.random.default_rng([seed, 7])
+    log = []
     T.evaluate(sc, world, "A", 0)
-    T.train(sc, world, world.cues("A"), T.CFG["per_cue"], rng)
+    train_logged(sc, world, world.cues("A"), T.CFG["per_cue"], rng, log)
     T.evaluate(sc, world, "A", 0)
     T.evaluate(sc, world, "B", 1)
-    T.train(sc, world, world.cues("B"), T.CFG["per_cue"], rng)
+    train_logged(sc, world, world.cues("B"), T.CFG["per_cue"], rng, log)
+    held = compositions(log, sc.n_registers)
     cues = list(world.cues("A")) + list(world.cues("B"))
     codes = {int(c): np.asarray(world.cue_codes[c]) for c in cues}
     regs, C = sc._registers(), sc.organism.C
@@ -109,23 +165,33 @@ def job(seed):
     clean = {c: np.exp(1j * codes[c])[None, :] for c in cues}
     ov = {m: {c: float(match(K[m], clean[c])[0]) for c in cues} for m in carved}
     reg_rows = []
+    owner = {m: max(ov[m], key=ov[m].get) for m in carved}             # each register's best cue
     for m in carved:
         srt = sorted(ov[m].items(), key=lambda kv: -kv[1])
+        foreign = [h for h in held[m] if h[0] != owner[m]]
         reg_rows.append({"register": m, "n_acc": int(sc.n_acc[m]), "best_cue": srt[0][0], "best": round(srt[0][1], 3),
-                         "second_cue": srt[1][0], "second": round(srt[1][1], 3)})
+                         "second_cue": srt[1][0], "second": round(srt[1][1], 3), "kept": len(held[m]),
+                         "foreign": len(foreign), "foreign_success": sum(h[1] for h in foreign),
+                         "foreign_young": sum(h[2] for h in foreign),
+                         "foreign_success_young": sum(h[1] and h[2] for h in foreign)})
     home = {c: max(carved, key=lambda m: ov[m][c]) for c in cues}
+    cot = {m for m in carved if sorted(ov[m].values())[-2] >= 0.5}       # co-tenant keys
     prng = np.random.default_rng([seed, 254])
     cue_rows = []
     for c in cues:
+        mine = [i for i, m in enumerate(carved) if owner[m] == c]       # the cue's own registers (home and duplicates)
+        rest = [i for i, m in enumerate(carved) if owner[m] != c]      # registers that belong to other cues
+        if not mine or not rest:
+            continue
         u = draw(codes[c], prng, 400)
         act = np.stack([match(K[m], u) for m in carved], axis=1)         # actual keys (K . u, as key_match)
         # ideal keys: each carved register keeps its assignment (best cue) with that cue's clean conjugate as its key
-        ideal = np.stack([match(np.exp(-1j * codes[ov_best])[None, :], u)
-                          for ov_best in (max(ov[m], key=ov[m].get) for m in carved)], axis=1)
-        hi = carved.index(home[c])
-        row = {"cue": int(c), "home": int(home[c]), "home_clean_overlap": round(ov[home[c]][c], 3)}
-        for name, M in (("actual", act), ("ideal", ideal)):
-            own, oth = M[:, hi], np.delete(M, hi, axis=1).max(axis=1)
+        ideal = np.stack([match(np.exp(-1j * codes[owner[m]])[None, :], u) for m in carved], axis=1)
+        cleaned = np.stack([ideal[:, i] if m in cot else act[:, i] for i, m in enumerate(carved)], axis=1)
+        row = {"cue": int(c), "home": int(home[c]), "home_clean_overlap": round(ov[home[c]][c], 3),
+               "own_registers": len(mine)}
+        for name, M in (("actual", act), ("ideal", ideal), ("cotenants_cleaned", cleaned)):
+            own, oth = M[:, mine].max(axis=1), M[:, rest].max(axis=1)   # cross-cue confusion only
             row[name] = {"own_p05": round(float(np.quantile(own, 0.05)), 3), "own_p50": round(float(np.median(own)), 3),
                          "other_p99": round(float(np.quantile(oth, 0.99)), 3),
                          "ranking_error": round(float(np.mean(oth > own)), 4),
@@ -134,16 +200,23 @@ def job(seed):
     return {"seed": seed, "registers": reg_rows, "cues": cue_rows}
 
 
-def part2(workers):
+def part2(workers, variant):
     with mp.get_context("spawn").Pool(min(workers, 8)) as pool:
-        res = sorted(pool.imap_unordered(job, list(range(201, 209))), key=lambda r: r["seed"])
+        res = sorted(pool.imap_unordered(job, [(s, variant) for s in range(201, 209)]), key=lambda r: r["seed"])
     regs = [r for x in res for r in x["registers"]]
     cues = [c for x in res for c in x["cues"]]
     cot = [r for r in regs if r["second"] >= 0.5]
     print(f"part 2: {len(regs)} carved registers; key overlap with its best cue: median "
           f"{np.median([r['best'] for r in regs]):.3f} (p10 {np.quantile([r['best'] for r in regs], 0.1):.3f}); "
           f"second-best overlap >= 0.5 (co-tenant keys): {len(cot)}")
-    for name in ("actual", "ideal"):
+    kept = sum(r["kept"] for r in regs)
+    fr = [r for r in regs if r["foreign"]]
+    print(f"part 2: kept key updates {kept}; foreign (another cue's presentation in a register) "
+          f"{sum(r['foreign'] for r in regs)} in {len(fr)} registers; of them successes "
+          f"{sum(r['foreign_success'] for r in regs)}, into young registers {sum(r['foreign_young'] for r in regs)}, "
+          f"both {sum(r['foreign_success_young'] for r in regs)}; co-tenant registers' foreign updates "
+          f"{sum(r['foreign'] for r in cot)} (of {len(cot)} co-tenants)")
+    for name in ("actual", "ideal", "cotenants_cleaned"):
         g = lambda k: [c[name][k] for c in cues]
         print(f"part 2, {name} keys over {len(cues)} cues: own p05 median {np.median(g('own_p05')):.3f}, own p50 median "
               f"{np.median(g('own_p50')):.3f}, other p99 median {np.median(g('other_p99')):.3f}; ranking error mean "
@@ -159,10 +232,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="1")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--variant", default="lv-resC-cal-L4-MV583-FEMSG")
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    out = part1() if a.part == "1" else part2(a.workers)
-    json.dump(out, open(os.path.join(OUT, f"derive_keys_part{a.part}.json"), "w"), indent=1)
+    out = part1() if a.part == "1" else part2(a.workers, a.variant)
+    tag = "" if a.part == "1" or a.variant.endswith("FEMSG") else "_" + a.variant.split("-")[-1]
+    json.dump(out, open(os.path.join(OUT, f"derive_keys_part{a.part}{tag}.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":
