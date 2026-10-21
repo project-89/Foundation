@@ -4112,3 +4112,80 @@ All results on the W1 body (16 registers of 2 units), dev seeds 101-108 plus fou
   3. A larger body (32 registers), to separate capacity from filing.
 - **Out of scope tonight, unchanged.** Near-copies still overwrite in every arm (similar suite), the controller still
   computes key matches against calibrated thresholds, and every write is still masked to the routed register.
+
+### 11.30 d248: two-level filing, familiar or new first, then which register (predictions committed before the run)
+
+Origin (2026-10-21, with Michael). Michael pictures a memory as a whole-network pattern and NPD as an address. The
+proposal was to file in two levels, a group of registers first, then a register in it.
+
+What the canon already says:
+- NPD counts levels of clusters within clusters (NestedDepth.lean). Its supportable role is an address space (H-ROUTE,
+  docs/NPD_COMPLETE_2026-07-07.md §4.2).
+- The July deep-substrate test ran H-ROUTE on the XY lattice. Its verdict was DEPTH-IRRELEVANT-TO-ROUTING (d' 1.05,
+  0.98, 0.79 at NPD 1, 2, 3). H-MEM came out DEPTH-NEUTRAL (experiments/ep_kuramoto/out_deep_substrate2.log).
+- The retention survey of 2026-09-26 records that depth alone does not buy retention.
+- FamiliarityGate.lean proves that "familiar" is a threshold on the physical current a register's units receive.
+
+**A content tree does not help on this body.** Source: derive_two_level.py, held-out seeds 201-208, the organisms of
+11.25; P1 was committed in dd2b319cf before the run.
+- An ideal observer scores every register by its key match. Flat selection takes the best register; two-level
+  selection takes 4 groups of 4, picks a group by pooled score, then the best register in it.
+- Own -> home: flat 0.956, two-level with mean pooling 0.844, with energy pooling 0.943. **P1 HOLDS.**
+- Why: the bandit cues are random, so a group shares no content, and pooling adds the home group's non-matching members.
+  It is not pursued.
+
+**The status tree** (physical_filing._FamiliarityFiling):
+- Level 1: the cue is familiar iff some carved register would accept it, i.e. its key match reaches that register's
+  maturity vigilance (0.401 young, 0.583 mature).
+- Level 2, familiar: the competitions run with every spare register quenched (-10, the scaffold's isolation quench).
+  Only a carved register that passes vigilance is accepted.
+- Level 2, new: the competitions run with every carved register quenched, and a spare winner is accepted at once.
+- A search that finds nothing writes nothing, as in W1. So does a new cue when no spare is left.
+- Everything else is MV583 step for step. The branch quench acts in the competitions only, and evaluation is unchanged.
+- Biology: ART searches committed categories before an uncommitted one. Novelty decides between encoding a new trace and
+  reactivating an old one.
+
+The probe compares one learning search per presentation, with paired noise, on the same organisms (MV583 trained on
+A6, 8 presentations of each cue):
+
+| search | own -> home | own -> spare | own -> other carved | own -> nothing | novel -> spare | novel -> carved | novel -> nothing | resets per novel search |
+|---|---|---|---|---|---|---|---|---|
+| MV583 (flat) | 0.938 | 0.005 | 0.039 | 0.018 | 0.479 | 0.190 | 0.331 | 5.46 |
+| two-level | 0.935 | 0.023 | 0.042 | 0.000 | 0.805 | 0.195 | 0.000 | 0.38 |
+
+The gate calls 97.7% of own presentations familiar, and 19.5% of novel ones.
+
+- **P2a FAILS.** Own -> spare is 0.023 against 0.005. The gate's 2.3% misses go straight to a spare, which the flat
+  search rarely reaches in a trained organism.
+- **P2b HOLDS.** Novel -> nothing falls from 0.331 to 0.
+- **P2c HOLDS.** Novel -> carved is 0.195 against 0.190.
+
+Reading:
+1. In mature organisms, two-level filing fixes allocation: every novel cue reaches a spare, in one competition instead
+   of 5.5 resets.
+2. It does not fix duplicates there. Mature keys rarely make duplicates under either search, and the gate's own misses
+   add a few.
+3. The duplicates of 11.26-11.27 were made while the keys were young, which this probe does not measure.
+4. The 19.5% of novel presentations called familiar are accepted by young registers (duplicates) at the young bar.
+   Both searches share these collisions.
+
+Arms and seeds:
+- lv-resC-cal-L4-MV583-F (primary).
+- lv-resC-cal-L4-MV583-FE (secondary): F plus d247's encoding mode and recall window.
+- References: MV583 (d243, dev) and E (d247).
+- Dev seeds 101-108 run retain, memorize and ladder in both arms.
+- FRESH seeds, never used in v15, run retain and memorize: 141-148 for F and 149-156 for FE.
+
+Declared predictions (scored by analyze_d237.py):
+- F1, fewer duplicates: F's memorize carves <= 7 registers on average for 6 cues, and fewer than MV583 (8.9). P2a gives
+  reason to doubt it. It stays as the mechanism's claim for the young-key phase, where 11.27 located the duplicates.
+- F2, allocation: F's median no-accepts per retain run is <= 2 (MV583: 19).
+- F3: F passes retain on >= 6/8 dev seeds (F3a), and on >= 5/8 fresh seeds with mean A kept >= 0.85 (F3b).
+- F4, no cost: F's memorize native is within 0.05 of MV583's, and A12 >= 0.70 on >= 6/8 dev seeds.
+- FE, secondary: FE2-FE4 as F2-F4 (with FE3a as F3a), and FE3b as F3b on fresh seeds 149-156.
+
+Risks stated in advance:
+- Duplicates made while keys are young still use up spares. A new cue with no spare left is not written, and F2 would
+  fail on those seeds.
+- Young duplicates accept about a fifth of novel presentations at 0.401 (P2c), so B can still collide with A's
+  duplicates.

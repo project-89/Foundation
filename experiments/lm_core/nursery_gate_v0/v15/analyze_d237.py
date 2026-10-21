@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score d237 (DESIGN 11.19, P1-P6), d238 (11.20, Q1-Q4), d239 (11.21, R1-R3), d241 (11.23, M1-M5) and d243 (11.24,
-V1-V5), d245 (11.26, X1-X4), d246 (11.27, G1-G4) and d247 (11.28, E1-E4) exactly as declared, and tabulate every
-arm.
+V1-V5), d245 (11.26, X1-X4), d246 (11.27, G1-G4), d247 (11.28, E1-E4) and d248 (11.30, F1-F4; FE secondary) exactly
+as declared, and tabulate every arm.
 usage: analyze_d237.py [--d237 DIR] [--d238 DIR] [--d239 DIR] [--d241 DIR] [--d241-probe DIR] [--d243 DIR]
                        [--d243-probe DIR]"""
 
@@ -130,6 +130,8 @@ def main():
     ap.add_argument("--d246-fresh", dest="d246_fresh", default=os.path.join(ART, "d246_graded", "fresh"))
     ap.add_argument("--d247", default=os.path.join(ART, "d247_encoding", "dev"))
     ap.add_argument("--d247-fresh", dest="d247_fresh", default=os.path.join(ART, "d247_encoding", "fresh"))
+    ap.add_argument("--d248", default=os.path.join(ART, "d248_two_level", "dev"))
+    ap.add_argument("--d248-fresh", dest="d248_fresh", default=os.path.join(ART, "d248_two_level", "fresh"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -412,6 +414,55 @@ def main():
             sum(x >= 0.70 for x in e["a12"]) >= 6
         print(f"E4 memorize within 0.05 of R and A12 >= 0.70 on >= 6/8: {fmt(e['native'])} vs {fmt(r_['native'])}, "
               f"{sum(x >= 0.70 for x in e['a12'])}/{len(e['a12'])} -> {'HOLDS' if e4 else 'FAILS'}")
+    r48, r48f = load(a.d248), load(a.d248_fresh)
+    if r48:
+        F, FE, TW = "lv-resC-cal-L4-MV583-F", "lv-resC-cal-L4-MV583-FE", "lv-resC-cal-L4-MV583"
+        t48 = table(r48, [F, FE])
+        print("\n== d248 (two-level filing: familiar or new first, then which register) ==")
+        show(t48)
+
+        def stats48(rows_, v, seeds):
+            ret = [rows_[("retain", v, s)] for s in seeds if ("retain", v, s) in rows_]
+            mem = [rows_[("memorize", v, s)] for s in seeds if ("memorize", v, s) in rows_]
+            lad = [rows_[("ladder", v, s)]["A12"] for s in seeds if ("ladder", v, s) in rows_]
+            return {"retain": sum(bool(r["retain_pass"]) for r in ret), "n": len(ret),
+                    "kept": float(np.mean([r["A_kept"] for r in ret if r["A_kept"] is not None])) if ret else None,
+                    "B": [round(r["B_after_B"], 2) for r in ret],
+                    "noacc": [(r["routing"].get("address") or {}).get("no_accept", 0) for r in ret],
+                    "carved": [(m["routing_native"].get("address") or {}).get("carved") for m in mem],
+                    "native": float(np.mean([m["native"] for m in mem])) if mem else None, "a12": lad,
+                    "revise": sum(bool(r["revise_pass"]) for r in ret)}
+        f, tw = stats48(r48, F, SEEDS), stats48(ref43, TW, SEEDS)
+        for name, s_ in (("F", f), ("FE", stats48(r48, FE, SEEDS)), ("MV583 (d243)", tw)):
+            if s_["n"] or s_["carved"]:
+                print(f"{name}: retain {s_['retain']}/{s_['n']}, A kept {fmt(s_['kept'], 2)}, B {s_['B']}, no-accepts "
+                      f"{s_['noacc']}, revise {s_['revise']}/{s_['n']}; memorize {fmt(s_['native'])} carved {s_['carved']}; "
+                      f"A12 {[round(x, 3) for x in s_['a12']]}")
+        f1 = f["carved"] and np.mean(f["carved"]) <= 7.0 and np.mean(f["carved"]) < np.mean(tw["carved"])
+        print(f"F1 memorize carved (mean) <= 7 and below MV583's: {np.mean(f['carved']):.2f} vs "
+              f"{np.mean(tw['carved']):.2f} -> {'HOLDS' if f1 else 'FAILS'}")
+        f2 = f["noacc"] and np.median(f["noacc"]) <= 2
+        print(f"F2 median retain no-accepts <= 2: {np.median(f['noacc'])} (MV583 {np.median(tw['noacc'])}) -> "
+              f"{'HOLDS' if f2 else 'FAILS'}")
+        print(f"F3a dev retain >= 6/8: {f['retain']}/{f['n']} -> {'HOLDS' if f['retain'] >= 6 and f['n'] == 8 else 'FAILS'}")
+        f4 = None not in (f["native"], tw["native"]) and abs(f["native"] - tw["native"]) <= 0.05 and \
+            sum(x >= 0.70 for x in f["a12"]) >= 6
+        print(f"F4 memorize within 0.05 of MV583 and A12 >= 0.70 on >= 6/8: {fmt(f['native'])} vs {fmt(tw['native'])}, "
+              f"{sum(x >= 0.70 for x in f['a12'])}/{len(f['a12'])} -> {'HOLDS' if f4 else 'FAILS'}")
+        fe = stats48(r48, FE, SEEDS)
+        if fe["n"]:
+            fe4 = fe["native"] is not None and abs(fe["native"] - tw["native"]) <= 0.05 and \
+                sum(x >= 0.70 for x in fe["a12"]) >= 6
+            print(f"FE (secondary): FE2 median no-accepts <= 2: {np.median(fe['noacc'])} -> "
+                  f"{'HOLDS' if np.median(fe['noacc']) <= 2 else 'FAILS'}; FE3a dev retain >= 6/8: {fe['retain']}/{fe['n']} "
+                  f"-> {'HOLDS' if fe['retain'] >= 6 and fe['n'] == 8 else 'FAILS'}; FE4: {fmt(fe['native'])}, "
+                  f"{sum(x >= 0.70 for x in fe['a12'])}/{len(fe['a12'])} -> {'HOLDS' if fe4 else 'FAILS'}")
+        for name, v, seeds in (("F3b", F, list(range(141, 149))), ("FE3b", FE, list(range(149, 157)))):
+            ff = stats48(r48f, v, seeds) if r48f else {"n": 0}
+            if ff["n"]:
+                print(f"{name} fresh ({seeds[0]}-{seeds[-1]}) retain >= 5/8 with A kept >= 0.85: {ff['retain']}/{ff['n']}, "
+                      f"{fmt(ff['kept'], 2)}, B {ff['B']}, no-accepts {ff['noacc']}, memorize {fmt(ff['native'])} carved "
+                      f"{ff['carved']} -> {'HOLDS' if ff['retain'] >= 5 and (ff['kept'] or 0) >= 0.85 and ff['n'] == 8 else 'FAILS'}")
 
 
 if __name__ == "__main__":

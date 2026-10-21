@@ -1,0 +1,7 @@
+content tree (ideal observer, own -> home): flat 0.956, tree_mean 0.844, tree_energy 0.943
+flat     : own_home 0.938, own_spare 0.005, own_carved 0.039, own_nothing 0.018, own_familiar 0.000, own_resets 0.401, novel_spare 0.479, novel_carved 0.190, novel_nothing 0.331, novel_familiar 0.000, novel_resets 5.458
+two_level: own_home 0.935, own_spare 0.023, own_carved 0.042, own_nothing 0.000, own_familiar 0.977, own_resets 0.326, novel_spare 0.805, novel_carved 0.195, novel_nothing 0.000, novel_familiar 0.195, novel_resets 0.375
+P1  two-level content tree <= flat + 0.01: True
+P2a own -> spare halved: False (0.023 vs 0.005)
+P2b novel -> nothing <= 0.02: True (0.000; flat 0.331)
+P2c novel -> carved <= flat + 0.02: True (0.195 vs 0.190)
