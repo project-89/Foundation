@@ -1,0 +1,11 @@
+part 2: 120 carved registers; key overlap with its best cue: median 0.964 (p10 0.778); second-best overlap >= 0.5 (co-tenant keys): 22
+part 2: kept key updates 2172; foreign (another cue's presentation in a register) 112 in 61 registers; of them successes 29, into young registers 107, both 25; co-tenant registers' foreign updates 27 (of 22 co-tenants)
+part 2, actual keys over 96 cues: own p05 median 0.607, own p50 median 0.710, other p99 median 0.617; ranking error mean 0.0043; error at V_OWN mean 0.0320
+part 2, ideal keys over 96 cues: own p05 median 0.639, own p50 median 0.732, other p99 median 0.596; ranking error mean 0.0012; error at V_OWN mean 0.0161
+part 2, cotenants_cleaned keys over 96 cues: own p05 median 0.611, own p50 median 0.716, other p99 median 0.609; ranking error mean 0.0028; error at V_OWN mean 0.0265
+  largest gaps: cue 27 home 15 (clean overlap 0.95): ranking actual 0.0275 ideal 0.0025
+  largest gaps: cue 2 home 13 (clean overlap 0.97): ranking actual 0.0225 ideal 0.0075
+  largest gaps: cue 4 home 11 (clean overlap 0.955): ranking actual 0.0125 ideal 0.0
+  largest gaps: cue 3 home 10 (clean overlap 0.977): ranking actual 0.01 ideal 0.0
+  largest gaps: cue 29 home 14 (clean overlap 0.969): ranking actual 0.01 ideal 0.0
+  largest gaps: cue 25 home 5 (clean overlap 0.954): ranking actual 0.0125 ideal 0.0025

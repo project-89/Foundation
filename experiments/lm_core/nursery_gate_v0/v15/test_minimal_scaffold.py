@@ -66,6 +66,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FS, LVAddressCcalL4MV583FEMSG, LVAddressCcalL4MV583FEMSG2,
                              LVAddressCcalL4MV583FEMSG3, LVAddressCcalL4MV583FEMSG4,
                              LVAddressCcalL4MV583FEMSGW, LVAddressCcalL4MV583FEMSW, LVAddressCcalL4MV583FEMSGO,
+                             LVAddressCcalL4MV583FEMSGK50, LVAddressCcalL4MV583FEMSGKGM,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -158,7 +159,10 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resC-cal-L4-MV583-FEMSGW": (LVAddressCcalL4MV583FEMSGW, False),
             "lv-resC-cal-L4-MV583-FEMSW": (LVAddressCcalL4MV583FEMSW, False),
             # 11.37 DIAGNOSTIC (never claimable): FEMSG whose key writer skips other cues' presentations (true labels)
-            "lv-resC-cal-L4-MV583-FEMSGO": (LVAddressCcalL4MV583FEMSGO, False)}
+            "lv-resC-cal-L4-MV583-FEMSGO": (LVAddressCcalL4MV583FEMSGO, False),
+            # 11.38 candidates: key plasticity gated by the register's own drive (own-cue median; p05/median midpoint)
+            "lv-resC-cal-L4-MV583-FEMSGK50": (LVAddressCcalL4MV583FEMSGK50, False),
+            "lv-resC-cal-L4-MV583-FEMSGKGM": (LVAddressCcalL4MV583FEMSGKGM, False)}
 
 
 def make(seed, variant, world, tag=0):

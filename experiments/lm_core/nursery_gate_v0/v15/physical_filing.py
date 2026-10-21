@@ -1186,6 +1186,67 @@ class LVAddressCcalL4MV583FEMSGO(_OracleKeyHygiene, LVAddressCcalL4MV583FEMSG):
     """11.37 diagnostic: FEMSG with oracle key hygiene (never claimable)."""
 
 
+class _KeyGate:
+    """KEY PLASTICITY GATED BY THE REGISTER'S OWN DRIVE (DESIGN 11.38). A carved register's CRM key update is applied
+    only when the presentation's match to its pre-update key (the register's input current, FamiliarityGate.lean)
+    reaches a bar for the key's own consolidation n_key, the number of updates the key has taken: kg_bar 'p50' is the
+    calibrated own-cue median OWN_P50, 'mid' the midpoint of OWN_P05 and OWN_P50. Carving always writes the key (n_key
+    1). A skipped presentation is still accepted, counted (n_acc) and written, as in the 11.37 oracle; acceptance stays
+    at the young bar, so duplicates are not made. Biology: BCM-like plasticity, an activity threshold that rises as the
+    trace consolidates. Placed after _DuplicateMerge in the MRO, so its snapshot is taken where the evidence gate takes
+    its own (after consolidation, before the search). Otherwise the base arm, step for step."""
+    kg_bar = "p50"
+
+    def _nkey(self) -> np.ndarray:
+        if not hasattr(self, "_n_key"):
+            self._n_key = np.zeros(self.n_registers, dtype=int)
+        return self._n_key
+
+    def _kg_threshold(self, n: int) -> float:
+        n = max(int(n), 1)
+        p50 = max(v for k, v in OWN_P50 if k <= n)
+        if self.kg_bar == "p50":
+            return p50
+        return 0.5 * (max(v for k, v in OWN_P05 if k <= n) + p50)
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        nk = self._nkey()
+        nk[~self.carved] = 0                             # freed by a merge or an eviction since the last search
+        self._kg_cue = (np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel())
+        self._kg_snap = nk.copy()
+        return super().find_or_assign_register(cue, mask, learn, rng)
+
+    def _crm(self, samples, units, m):
+        nk = self._nkey()
+        if not self.carved[m]:
+            nk[m] = 1
+            return super()._crm(samples, units, m)
+        cue, mask = self._kg_cue
+        if self.key_match(cue, mask, units) < self._kg_threshold(nk[m]):
+            self.n_acc[m] += 1
+            self.addr_stats["kg_skips"] = self.addr_stats.get("kg_skips", 0) + 1
+            return
+        nk[m] += 1
+        return super()._crm(samples, units, m)
+
+    def _eg_undo(self, C0, n0, carved0):
+        out = super()._eg_undo(C0, n0, carved0)
+        self._n_key = self._kg_snap.copy()
+        return out
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGK50(_StaleEviction, _DuplicateMerge, _KeyGate, _EvidenceGate, LVAddressCcalL4MV583FE):
+    """11.38 candidate KG50: FEMSG with key plasticity gated at the own-cue median for the key's consolidation."""
+    kg_bar = "p50"
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGKGM(_StaleEviction, _DuplicateMerge, _KeyGate, _EvidenceGate, LVAddressCcalL4MV583FE):
+    """11.38 candidate KGM: FEMSG with key plasticity gated at the midpoint of the own-cue p05 and median."""
+    kg_bar = "mid"
+
+
 @dataclass
 class LVAddressCcalL4MV583FC(_CoRecognitionMerge, LVAddressCcalL4MV583F):
     """d249: two-level filing (d248 F) with duplicate merging by key overlap or co-recognition."""

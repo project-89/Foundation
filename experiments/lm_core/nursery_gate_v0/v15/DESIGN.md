@@ -4975,3 +4975,52 @@ Decision rule:
   - mean A24 >= +0.05;
   - memorize native >= +0.02.
 - Otherwise contaminated keys are not what limits these outcomes, and sharper keys are not the lever for them.
+
+Oracle results (dev 101-108; d254_keys/oracle; run_oracle.sh). The _true_cue hook leaves FEMSG bit-identical: retain
+101 reproduces d251's twin in every field.
+
+| dev 101-108 | retain | revise | A kept min | B (mean) | memorize | A12 (pass, mean) | A24 (mean) |
+|---|---|---|---|---|---|---|---|
+| FEMSG | 8/8 | 4/8 | 0.96 | 0.916 | 0.965 | 7/8, 0.857 | 0.352 |
+| FEMSG-O (oracle keys) | 8/8 | **7/8** | 0.98 | 0.979 | 0.984 | **8/8, 0.968** | **0.544** |
+
+- **By the rule, key purity is worth building.** Every criterion clears except memorize (+0.019): revise +3, A12 +1
+  seed and +0.11, A24 +0.19.
+- Pure keys alone, with the gate, the race and the answers unchanged, bring revision to FEMS's level (7/8) and raise
+  24-cue capacity by half.
+- The oracle skipped 12-24 key updates per retain run.
+- Manipulation check (derive_keys on FEMSG-O, held-out 201-208; derive_keys_part2_FEMSGO.json):
+  - co-tenant keys 42 -> 22;
+  - ranking error 0.76% -> 0.43% (ideal 0.12%);
+  - error at V_OWN 4.69% -> 3.20% (ideal 1.61%).
+  - The oracle halves the contamination. The rest enters by paths it leaves open. A candidate, not verified: d249's
+    merges, which pool two registers' keys when their answers agree.
+
+#### 11.38 Key plasticity gated by the register's own drive: candidates on held-out seeds (rule declared before the numbers)
+
+A physical stand-in for the oracle must decide from the presentation alone whether a key should learn from it. The
+acceptance decision (answer write) stays at the young bar 0.401: raising it makes duplicates, as d246 and the
+calibration show. Only the KEY update is gated.
+
+Candidate rule, KG ("key gate"; physical_filing._KeyGate):
+- A carved register's CRM key update is applied only when the presentation's match to its pre-update key reaches a
+  bar for the key's own consolidation. That is the number of updates the key has actually taken, n_key.
+- The match is the register's input current (FamiliarityGate.lean), so this is plasticity gated by how strongly the
+  register's own drive engages it: a BCM-like activity threshold that rises as the key consolidates.
+- Carving always writes the key. A skipped presentation is still accepted, counted (n_acc) and written, exactly as in
+  the oracle.
+- Two bars from the calibration (calibrate_vigilance.json), at n_key:
+  - **KG50**: the own-cue median OWN_P50 (0.492 / 0.580 / 0.647 / 0.678 / 0.700 at 1 / 2 / 4 / 8 / 16);
+  - **KGM**: the midpoint of OWN_P05 and OWN_P50.
+
+Run on held-out 201-208 (retain, memorize, ladder):
+- FEMSG-K50 and FEMSG-KGM;
+- references FEMSG and FEMSG-O (the oracle).
+
+Rule:
+- For each candidate, gain share = the mean over revise count, mean A12 and mean A24 of
+  (candidate - FEMSG) / (oracle - FEMSG). Use only the components where the oracle gains.
+- Eligible: retain >= 7/8, and memorize >= FEMSG - 0.02.
+- The eligible candidate with the larger share is chosen if its share is >= 1/3. That candidate then gets a dev and
+  fresh test.
+- If neither is chosen, no label-free key gate recovers enough of the oracle's gain, and that is reported.

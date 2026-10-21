@@ -1,0 +1,8 @@
+theta_match calibration: {"theta": 0.55, "same_1proto_p1": 0.503, "same_20proto_p1": 0.733, "other_20proto_p99": 0.615, "same_1proto_below_theta": 0.028, "other_above_theta": 0.033}
+code: {'commit': '39f0d185794be401caf782ff58dc6d6e7707713b', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done retain   lv-resC-cal-L4-MV583-FEMSG 101 pass=True (86.2s)
+
+## retain [lv-resC-cal-L4-MV583-FEMSG]
+  101: PASS   A 1.000 B 0.556->0.854 A-kept 1.000 | revise new 1.000 others |chg| 0.008 worst drop 0.083  [registers allocated 16, engaged 15]
+
+0 failing (suite, variant, seed): []
