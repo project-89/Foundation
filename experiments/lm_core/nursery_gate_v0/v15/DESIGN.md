@@ -4441,3 +4441,35 @@ Two corrections, for d251:
    a failed presentation is written: own-looking presentations may rewrite the register when the gate is open;
    collision-looking ones are always filed elsewhere and never rewrite it. Collisions in B (when A's cues are absent)
    can then raise S, but only an own-looking failure rewrites, and A's next success resets S.
+
+### 11.33 Revision under the evidence gate: three corrections checked on held-out seeds (no test run; 2026-10-21)
+
+Each correction below was checked with derive_evidence_gate.py on held-out seeds 201-208 against FEMS, which reaches
+retain 6/8 and revise 7/8 there. Each expectation was committed before its run. These are mechanism checks, not tests.
+
+| arm | change | expected (committed) | retain | A kept (min) | revise | revised cue on its new rule |
+|---|---|---|---|---|---|---|
+| FEMSG (d250) | identity-attributed evidence, S reset on opening | - | 8/8 | 0.98 | 6/8 | 0.54 0.50 0.92 0.71 0.96 1 1 1 |
+| FEMSG2 (c5760a645) | the canon's reset (open until a success); every failure is evidence; identity decides placement only | retain >= 7/8, A kept >= 0.85 on >= 7/8, revise >= 6 | 8/8 | 0.95 | 6/8 | 0.00 0.50 1 1 1 1 1 1 |
+| FEMSG3 (a4530876d) | G2 plus contradiction evidence: a rewarded different answer on an input a mature register claims; retire at the threshold | revise >= 7/8: **FAILS** | 8/8 | 0.95 | 5/8 | 0.00 0.50 1 1 1 1 1 1 |
+| FEMSG4 (17a289b20) | G2 counting only failures OF THE REMEMBERED ACTION: a failed read whose register stores the rewarded answer is a read error, corrected as before | revise >= 7/8: **FAILS** | 7/8 | 0.93 | 6/8 | 0.58 0.92 1 1 0.79 0.83 0.00 1 |
+
+What the traces showed (probe_d250_revise.py with --variant; logged after each check):
+- **G2, seed 201.** The revised cue's register had failed 4 of its 8 mature trials by MISREADING its own cue, so its
+  Laplace eps was 0.5. The increments shrank from 0.69 to 0.30 and S reached 4.52 after 10 consecutive failures, short
+  of 4.61. Under G1 and G2 a misreading memory is never corrected (its failures are held), so it stays weak. G4 fixes
+  this case (0.58 on its new rule, against 0.00).
+- **G2, seed 202.** The revised cue routed to copies (registers 1 and 15) from the first episode. The copy learned the
+  new answer and won 19 of 24 evaluations; the old register (22 presentations) won 5 and kept the old answer.
+- G3's contradiction evidence fired 0-3 times per run and retired 2 registers in total. It did not reach the cases it
+  was meant for.
+
+Reading:
+- The gate's protection holds in every variant: A kept >= 0.93 on every held-out seed, and retain 7-8/8.
+- Revision stays at 5-6/8 against 7/8 without the gate. The misses move between seeds and between variants. A memory
+  that must survive one-off conflicts needs at least two conflicts to change. Ten revision trials are enough only if
+  the cue keeps routing to the old register while it changes, and in the living substrate a fresh copy often takes the
+  cue's training trials (carry-over) while the old register still wins evaluation.
+- Three corrections were tuned on the same held-out seeds, so none is claimed. The test standing is d250 (FEMSG):
+  retain 8/8 dev and 8/8 fresh, revise 4/8 dev. FEMSG4 is the most canon-faithful form (failures of the remembered
+  action, the porting error fixed, both referee fixes); its dev and fresh run is the next test if it is taken further.
