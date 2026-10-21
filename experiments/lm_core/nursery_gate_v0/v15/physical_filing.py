@@ -642,6 +642,96 @@ class LVAddressCcalL4MV583FE(_RecallWindow, _FamiliarityFiling, LVAddressCcalL4M
     enc_f = 0.0
 
 
+# d249 (DESIGN 11.31): derive_merge_census.py (held-out seeds 201-208; registers labelled by the cues they accepted):
+# the largest key overlap of two registers holding DIFFERENT cues whose answers agree is 0.759; rounded up to the next
+# 0.05. (derive_merge.py's declared rule gave 0.85 on carving labels, which collisions had mixed: DESIGN 11.31.)
+THETA_MERGE = 0.80
+
+
+def key_overlap(C, a, b) -> float:
+    """Mean over the two registers' unit pairs of |<K_i, K_j>| / (|K_i| |K_j|), K a unit's P -> H coupling row."""
+    Ka, Kb = C[np.ix_(a, np.arange(16))], C[np.ix_(b, np.arange(16))]
+    G = np.abs(Ka @ np.conj(Kb).T) / (np.linalg.norm(Ka, axis=1)[:, None] * np.linalg.norm(Kb, axis=1)[None, :] + 1e-12)
+    return float(G.mean())
+
+
+def bond_answer(C, units, codes) -> int:
+    """MOUTH's reading of a register's output bonds C[L, u] (the unit with the larger output row)."""
+    rows = C[np.ix_(np.arange(16, 32), units)].T
+    return int(decode(rows[int(np.argmax(np.linalg.norm(rows, axis=1)))][None, :], codes)[0])
+
+
+class _DuplicateMerge:
+    """DUPLICATE MERGING (DESIGN 11.31). Before each learning search, in the free gap between presentations, every pair
+    of carved registers whose keys overlap at THETA_MERGE or more and whose output bonds read the same answer holds one
+    memory, and is merged. The register with fewer presentations is freed: its couplings return to their birth values,
+    and it is uncarved, a spare again. The survivor absorbs its presentations (n_acc) and its key: each survivor row
+    becomes the presentation-weighted mean of its own unit-norm row and the freed register's rows phase-aligned to it,
+    at the CRM row norm. The survivor's output bonds are kept. Merging repeats until no pair qualifies. Biology:
+    consolidation in rest merges redundant traces and returns their cells to the pool. Otherwise the base arm, step for
+    step; evaluation is unchanged."""
+    theta_merge = THETA_MERGE
+
+    def _merge_pair(self, s: int, d: int):
+        org, regs = self.organism, self._registers()
+        target = 4.0 * org.body.init_ph
+        us, ud, P = regs[s], regs[d], np.arange(0, 16)
+        Ks, Kd = org.C[np.ix_(us, P)], org.C[np.ix_(ud, P)]
+        ns, nd = int(self.n_acc[s]), int(self.n_acc[d])
+        new = np.empty_like(Ks)
+        for i, r in enumerate(Ks):
+            al = [k * np.exp(1j * np.angle(np.vdot(k, r))) for k in Kd]      # each freed row, phase-aligned to r
+            kd = np.mean(al, axis=0)
+            m = (ns * r / max(np.linalg.norm(r), 1e-12) + nd * kd / max(np.linalg.norm(kd), 1e-12)) / max(ns + nd, 1)
+            new[i] = m * (target / max(np.linalg.norm(m), 1e-12))
+        C = org.C.copy()
+        C[np.ix_(us, P)] = new
+        C[np.ix_(P, us)] = np.conj(new).T
+        C[ud, :] = self.C0[ud, :]
+        C[:, ud] = self.C0[:, ud]
+        org.C = project(C, org.mask, org.body.hermitian, org.phys.entry_cap)
+        self.n_acc[s] = ns + nd
+        self.n_acc[d] = 0
+        self.carved[d] = False
+        self.next_register = int(self.carved.sum())
+        self.addr_stats["merges"] = self.addr_stats.get("merges", 0) + 1
+
+    def _consolidate(self):
+        regs = self._registers()
+        while True:
+            carved = [m for m in range(self.n_registers) if self.carved[m]]
+            C = self.organism.C
+            ans = {m: bond_answer(C, regs[m], self.codes) for m in carved}
+            best = None
+            for i, v in enumerate(carved):
+                for w in carved[i + 1:]:
+                    if ans[v] != ans[w]:
+                        continue
+                    ov = key_overlap(C, regs[v], regs[w])
+                    if ov >= self.theta_merge and (best is None or ov > best[0]):
+                        best = (ov, v, w)
+            if best is None:
+                return
+            _, v, w = best
+            s, d = (v, w) if self.n_acc[v] >= self.n_acc[w] else (w, v)
+            self._merge_pair(s, d)
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        if learn:
+            self._consolidate()
+        return super().find_or_assign_register(cue, mask, learn, rng)
+
+
+@dataclass
+class LVAddressCcalL4MV583FM(_DuplicateMerge, LVAddressCcalL4MV583F):
+    """d249: two-level filing (d248 F) with duplicate merging."""
+
+
+@dataclass
+class LVAddressCcalL4MV583FEM(_DuplicateMerge, LVAddressCcalL4MV583FE):
+    """d249: two-level filing in encoding mode (d248 FE) with duplicate merging."""
+
+
 @dataclass
 class LVAddressCcalL4MV583X(LVAddressCcalL4MV583):
     """d245 (DESIGN 11.26): lv-resC-cal-L4-MV583 with an EXHAUSTIVE search, as ART's: every register may be tried once
