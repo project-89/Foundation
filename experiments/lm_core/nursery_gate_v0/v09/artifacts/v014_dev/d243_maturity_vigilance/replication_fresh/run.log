@@ -1,0 +1,76 @@
+theta_match calibration: {"theta": 0.55, "same_1proto_p1": 0.503, "same_20proto_p1": 0.733, "other_20proto_p99": 0.615, "same_1proto_below_theta": 0.028, "other_above_theta": 0.033}
+code: {'commit': 'cf11a8e846783c5a8e36cd8c2b9cf5f16bc102d6', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done retain   lv-resC-cal-L4 110 pass=False (72.9s)
+done retain   lv-resC-cal-L4-MV583 109 pass=True (84.3s)
+done retain   lv-resC-cal-L4 109 pass=False (85.7s)
+done retain   lv-resC-cal-L4-MV583 110 pass=False (93.6s)
+done retain   lv-resC-cal-L4 111 pass=False (73.4s)
+done retain   lv-resC-cal-L4-MV583 111 pass=True (87.1s)
+done retain   lv-resC-cal-L4-MV583 112 pass=True (74.3s)
+done retain   lv-resC-cal-L4 112 pass=False (72.7s)
+done retain   lv-resC-cal-L4 113 pass=False (160.0s)
+done retain   lv-resC-cal-L4 114 pass=False (169.6s)
+done retain   lv-resC-cal-L4-MV583 113 pass=False (179.9s)
+done retain   lv-resC-cal-L4-MV583 114 pass=False (179.5s)
+done retain   lv-resC-cal-L4-MV583 115 pass=False (61.5s)
+done retain   lv-resC-cal-L4 115 pass=False (67.0s)
+done retain   lv-resC-cal-L4 116 pass=False (64.7s)
+done retain   lv-resC-cal-L4-MV583 116 pass=False (77.7s)
+done memorize lv-resC-cal-L4-MV583 109 pass=True (59.1s)
+done memorize lv-resC-cal-L4-MV583 110 pass=True (55.8s)
+done memorize lv-resC-cal-L4 109 pass=True (58.9s)
+done memorize lv-resC-cal-L4 110 pass=True (54.5s)
+done memorize lv-resC-cal-L4-MV583 111 pass=True (56.0s)
+done memorize lv-resC-cal-L4 111 pass=True (58.4s)
+done memorize lv-resC-cal-L4-MV583 112 pass=True (60.3s)
+done memorize lv-resC-cal-L4 112 pass=True (57.9s)
+done memorize lv-resC-cal-L4-MV583 113 pass=True (58.2s)
+done memorize lv-resC-cal-L4 113 pass=True (57.7s)
+done memorize lv-resC-cal-L4-MV583 114 pass=True (56.7s)
+done memorize lv-resC-cal-L4 114 pass=True (56.0s)
+done memorize lv-resC-cal-L4-MV583 115 pass=True (58.8s)
+done memorize lv-resC-cal-L4 115 pass=True (58.9s)
+done memorize lv-resC-cal-L4-MV583 116 pass=True (59.1s)
+done memorize lv-resC-cal-L4 116 pass=True (59.9s)
+
+## retain [lv-resC-cal-L4]
+  109: FAIL   A 0.993 B 0.264->0.458 A-kept 0.347 | revise new 1.000 others |chg| 0.064 worst drop 0.042  [registers allocated 13, engaged 13]
+  110: FAIL   A 0.986 B 0.313->0.958 A-kept 0.577 | revise new 1.000 others |chg| 0.053 worst drop 0.167  [registers allocated 13, engaged 12]
+  111: FAIL   A 0.819 B 0.167->0.958 A-kept 0.563 | revise new 1.000 others |chg| 0.030 worst drop 0.167  [registers allocated 13, engaged 13]
+  112: FAIL   A 0.993 B 0.174->0.958 A-kept 0.229 | revise new 1.000 others |chg| 0.004 worst drop 0.042  [registers allocated 13, engaged 13]
+  113: FAIL   A 0.910 B 0.208->0.514 A-kept 0.585 | revise new 1.000 others |chg| 0.030 worst drop 0.083  [registers allocated 11, engaged 11]
+  114: FAIL   A 0.826 B 0.389->0.757 A-kept 0.396 | revise new 1.000 others |chg| 0.042 worst drop 0.167  [registers allocated 12, engaged 12]
+  115: FAIL   A 0.875 B 0.069->0.729 A-kept 0.407 | revise new 1.000 others |chg| 0.011 worst drop 0.000  [registers allocated 12, engaged 12]
+  116: FAIL   A 0.965 B 0.014->0.826 A-kept -0.176 | revise new 1.000 others |chg| 0.030 worst drop 0.083  [registers allocated 12, engaged 12]
+
+## retain [lv-resC-cal-L4-MV583]
+  109: PASS   A 0.993 B 0.472->0.826 A-kept 0.990 | revise new 1.000 others |chg| 0.015 worst drop 0.000  [registers allocated 16, engaged 16]
+  110: FAIL   A 0.993 B 0.049->0.479 A-kept 0.848 | revise new 0.917 others |chg| 0.072 worst drop 0.208  [registers allocated 15, engaged 15]
+  111: PASS   A 0.972 B 0.181->0.833 A-kept 0.835 | revise new 1.000 others |chg| 0.008 worst drop 0.083  [registers allocated 15, engaged 15]
+  112: PASS   A 0.958 B 0.229->0.986 A-kept 1.066 | revise new 1.000 others |chg| 0.004 worst drop 0.042  [registers allocated 14, engaged 13]
+  113: FAIL   A 0.972 B 0.340->0.903 A-kept 0.786 | revise new 0.250 others |chg| 0.095 worst drop 0.750  [registers allocated 15, engaged 14]
+  114: FAIL   A 0.993 B 0.174->0.681 A-kept 0.967 | revise new 1.000 others |chg| 0.133 worst drop 0.958  [registers allocated 14, engaged 14]
+  115: FAIL   A 0.917 B 0.229->0.826 A-kept 0.828 | revise new 1.000 others |chg| 0.038 worst drop 0.333  [registers allocated 15, engaged 15]
+  116: FAIL   A 1.000 B 0.042->0.694 A-kept 0.991 | revise new 1.000 others |chg| 0.102 worst drop 1.000  [registers allocated 13, engaged 13]
+
+## memorize [lv-resC-cal-L4]
+  109: PASS   native 0.806 frozen 0.312 shuffled 0.444  [registers allocated 7, engaged 7]
+  110: PASS   native 0.875 frozen 0.222 shuffled 0.354  [registers allocated 8, engaged 8]
+  111: PASS   native 0.868 frozen 0.229 shuffled 0.306  [registers allocated 6, engaged 6]
+  112: PASS   native 0.986 frozen 0.312 shuffled 0.319  [registers allocated 6, engaged 6]
+  113: PASS   native 0.847 frozen 0.264 shuffled 0.139  [registers allocated 6, engaged 6]
+  114: PASS   native 0.924 frozen 0.160 shuffled 0.146  [registers allocated 8, engaged 7]
+  115: PASS   native 0.986 frozen 0.312 shuffled 0.188  [registers allocated 7, engaged 7]
+  116: PASS   native 0.951 frozen 0.264 shuffled 0.312  [registers allocated 8, engaged 8]
+
+## memorize [lv-resC-cal-L4-MV583]
+  109: PASS   native 0.903 frozen 0.312 shuffled 0.257  [registers allocated 8, engaged 8]
+  110: PASS   native 0.993 frozen 0.222 shuffled 0.299  [registers allocated 11, engaged 9]
+  111: PASS   native 0.972 frozen 0.229 shuffled 0.410  [registers allocated 9, engaged 8]
+  112: PASS   native 0.986 frozen 0.312 shuffled 0.201  [registers allocated 8, engaged 8]
+  113: PASS   native 0.896 frozen 0.264 shuffled 0.111  [registers allocated 9, engaged 8]
+  114: PASS   native 0.931 frozen 0.160 shuffled 0.035  [registers allocated 10, engaged 9]
+  115: PASS   native 0.903 frozen 0.312 shuffled 0.250  [registers allocated 10, engaged 10]
+  116: PASS   native 0.993 frozen 0.264 shuffled 0.229  [registers allocated 9, engaged 9]
+
+13 failing (suite, variant, seed): [('retain', 'lv-resC-cal-L4', 109), ('retain', 'lv-resC-cal-L4', 110), ('retain', 'lv-resC-cal-L4', 111), ('retain', 'lv-resC-cal-L4', 112), ('retain', 'lv-resC-cal-L4', 113), ('retain', 'lv-resC-cal-L4', 114), ('retain', 'lv-resC-cal-L4', 115), ('retain', 'lv-resC-cal-L4', 116), ('retain', 'lv-resC-cal-L4-MV583', 110), ('retain', 'lv-resC-cal-L4-MV583', 113), ('retain', 'lv-resC-cal-L4-MV583', 114), ('retain', 'lv-resC-cal-L4-MV583', 115), ('retain', 'lv-resC-cal-L4-MV583', 116)]
