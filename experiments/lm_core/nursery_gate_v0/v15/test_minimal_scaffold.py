@@ -58,8 +58,9 @@ from living_scaffold import LivingScaffold, ResonanceScaffold  # noqa: E402
 from minimal_scaffold import W1_BODY, MinimalScaffold, episode  # noqa: E402
 from minimal_scaffold_v2 import MinimalScaffoldV2  # noqa: E402
 from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal, LVAddressCcalL4,  # noqa: E402
-                             LVAddressCcalL4LI, LVAddressCL4, LVAddressQ, LVAddressQcal, LVAddressQcalLI, SRAddressC,
-                             SRAddressCcal, SRAddressCcalL4, SRAddressCL4, SRAddressQ, SRAddressQcal)
+                             LVAddressCcalL4LI, LVAddressCcalL4MT, LVAddressCL4, LVAddressQ, LVAddressQcal,
+                             LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
+                             SRAddressCcalL4MT, SRAddressCL4, SRAddressQ, SRAddressQcal)
 from scipy_free_bessel import iv_ratio  # noqa: E402
 from w1.organism_w1 import L, Body, Organism  # noqa: E402
 from world1 import make_bandit_world, make_chain_world  # noqa: E402
@@ -108,7 +109,11 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resC-L4": (LVAddressCL4, False), "lv-resC-cal-L4": (LVAddressCcalL4, False),
             # d239 (DESIGN 11.21): theta-cycled (lock-in) EP on the living substrate, and living with lv-res read timing
             "living-LI": (LivingLockIn, False), "living-long": (LivingLong, False),
-            "lv-resQ-cal-LI": (LVAddressQcalLI, False), "lv-resC-cal-L4-LI": (LVAddressCcalL4LI, False)}
+            "lv-resQ-cal-LI": (LVAddressQcalLI, False), "lv-resC-cal-L4-LI": (LVAddressCcalL4LI, False),
+            # d241 (DESIGN 11.23): match tracking (a failed read on a mature register that matches the cue weakly files
+            # the correction elsewhere)
+            "lv-resC-cal-L4-MT": (LVAddressCcalL4MT, False), "sr-resC-cal-L4-MT": (SRAddressCcalL4MT, False),
+            "lv-resQ-cal-MT": (LVAddressQcalMT, False)}
 
 
 def make(seed, variant, world, tag=0):

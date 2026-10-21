@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Score d237 (DESIGN 11.19, P1-P6) and d238 (11.20, Q1-Q4) exactly as declared, and tabulate every arm.
-usage: analyze_d237.py [--d237 DIR] [--d238 DIR]"""
+"""Score d237 (DESIGN 11.19, P1-P6), d238 (11.20, Q1-Q4), d239 (11.21, R1-R3) and d241 (11.23, M1-M5) exactly as
+declared, and tabulate every arm.
+usage: analyze_d237.py [--d237 DIR] [--d238 DIR] [--d239 DIR] [--d241 DIR] [--d241-probe DIR]"""
 
 from __future__ import annotations
 
@@ -116,6 +117,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--d237", default=os.path.join(ART, "d237_filing"))
     ap.add_argument("--d238", default=os.path.join(ART, "d238_switch", "runs"))
+    ap.add_argument("--d239", default=os.path.join(ART, "d239_lockin"))
+    ap.add_argument("--d241", default=os.path.join(ART, "d241_match_tracking"))
+    ap.add_argument("--d241-probe", dest="d241_probe", default=os.path.join(ART, "d241_match_tracking", "probe"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -181,6 +185,84 @@ def main():
               f"{'HOLDS' if rp >= 5 and rp > rp1 else 'FAILS'}")
         a12 = t8["lv-resC-cal-L4"].get("ladder", {}).get("A12_pass", 0)
         print(f"Q4 lv-resC-cal-L4 A12 >= 0.70 on >= 5/8: {a12} -> {'HOLDS' if a12 >= 5 else 'FAILS'}")
+    r9 = load(a.d239)
+    if r9:
+        V9 = ["living-LI", "living-long", "lv-resQ-cal-LI", "lv-resC-cal-L4-LI"]
+        t9 = table(r9, V9)
+        print("\n== d239 (lock-in EP; read carry-over) ==")
+        show(t9)
+        print("\n== d239 predictions (DESIGN 11.21) ==")
+
+        def paired(v):
+            pairs = [(r9[("memorize", v, s)]["native"], r7[("memorize", "living", s)]["native"]) for s in SEEDS
+                     if ("memorize", v, s) in r9 and ("memorize", "living", s) in r7]
+            return sum(x > y for x, y in pairs), len(pairs)
+        for name, v in (("R1 EP drift", "living-LI"), ("R2 carry-over", "living-long")):
+            k, n = paired(v)
+            print(f"{name}: {v} memorize native > living's on {k}/{n} seeds (paired) -> {'HOLDS' if k >= 6 else 'FAILS'}")
+        twins = {"lv-resQ-cal-LI": t7.get("lv-resQ-cal", {}), "lv-resC-cal-L4-LI": (t8 if r8 else {}).get("lv-resC-cal-L4", {})}
+        ok3, parts = True, []
+        for v, tw in twins.items():
+            m9, mt = t9[v].get("memorize", {}), tw.get("memorize", {})
+            rt9, rtt = t9[v].get("retain", {}), tw.get("retain", {})
+            if not (m9 and mt and rt9 and rtt):
+                ok3 = False
+                parts.append(f"{v} incomplete")
+                continue
+            d = m9["native"] - mt["native"]
+            dr = rt9["retain_pass"] - rtt["retain_pass"]
+            ok3 = ok3 and abs(d) <= 0.05 and abs(dr) <= 1
+            parts.append(f"{v} native {m9['native']:.3f} vs twin {mt['native']:.3f} ({d:+.3f}); retain {rt9['retain_pass']} "
+                         f"vs {rtt['retain_pass']}")
+        print("R3 no cost to the physical arms (native within 0.05, retain passes within 1): " + "; ".join(parts)
+              + f" -> {'HOLDS' if ok3 else 'FAILS'}")
+    r41 = load(a.d241)
+    if r41:
+        V41 = ["lv-resC-cal-L4-MT", "sr-resC-cal-L4-MT", "lv-resQ-cal-MT"]
+        t41 = table(r41, V41)
+        t8_ = t8 if r8 else {}
+        tw = {"lv-resC-cal-L4-MT": t8_.get("lv-resC-cal-L4", {}), "sr-resC-cal-L4-MT": t8_.get("sr-resC-cal-L4", {}),
+              "lv-resQ-cal-MT": t7.get("lv-resQ-cal", {})}
+        print("\n== d241 (match tracking) ==")
+        show(t41)
+        for v in V41:
+            mt = [((r41[("retain", v, s)]["routing"].get("address") or {}).get("mt_events", 0)) for s in SEEDS
+                  if ("retain", v, s) in r41]
+            print(f"{'':16s} retain match-tracking events per run {mt}")
+        print("\n== d241 predictions (DESIGN 11.23) ==")
+        g = lambda tab, v, suite, key: tab.get(v, {}).get(suite, {}).get(key)  # noqa: E731
+        m1 = g(t41, "lv-resC-cal-L4-MT", "retain", "retain_pass") or 0
+        print(f"M1 lv-resC-cal-L4-MT retain >= 5/8: {m1} (twin {g(tw, 'lv-resC-cal-L4-MT', 'retain', 'retain_pass')}) "
+              f"-> {'HOLDS' if m1 >= 5 else 'FAILS'}")
+
+        def mean_kept(line):
+            ks = [k for k in (line.get("retain", {}).get("A_kept") or []) if k is not None]
+            return float(np.mean(ks)) if ks else None
+        ok2, p2 = True, []
+        for v in V41:
+            a_, b_ = mean_kept(t41.get(v, {})), mean_kept(tw[v])
+            ok2 = ok2 and a_ is not None and b_ is not None and a_ - b_ >= 0.25
+            p2.append(f"{v} {fmt(a_, 2)} vs {fmt(b_, 2)}")
+        print("M2 mean A_kept >= twin + 0.25: " + "; ".join(p2) + f" -> {'HOLDS' if ok2 else 'FAILS'}")
+        ok3, p3 = True, []
+        for v in V41:
+            n_, nt = g(t41, v, "memorize", "native"), g(tw, v, "memorize", "native")
+            a12, a12t = g(t41, v, "ladder", "A12_pass"), g(tw, v, "ladder", "A12_pass")
+            ok3 = ok3 and None not in (n_, nt, a12, a12t) and abs(n_ - nt) <= 0.05 and a12 >= a12t - 1
+            p3.append(f"{v} native {fmt(n_)} vs {fmt(nt)}, A12 {a12} vs {a12t}")
+        print("M3 native within 0.05 and A12 passes >= twin - 1: " + "; ".join(p3) + f" -> {'HOLDS' if ok3 else 'FAILS'}")
+        ok4, p4 = True, []
+        for v in V41:
+            rv, rvt = g(t41, v, "retain", "revise_pass"), g(tw, v, "retain", "revise_pass")
+            ok4 = ok4 and None not in (rv, rvt) and rv >= rvt - 1
+            p4.append(f"{v} {rv} vs {rvt}")
+        print("M4 revise passes >= twin - 1: " + "; ".join(p4) + f" -> {'HOLDS' if ok4 else 'FAILS'}")
+        probe = sorted(glob.glob(os.path.join(a.d241_probe, "retain_probe_lv-resC-cal-L4-MT_*.json")))
+        gains = [json.load(open(f)) for f in probe]
+        gains = [r["A_restoreA"] - r["A_after_B"] for r in gains]
+        k5 = sum(x < 0.10 for x in gains)
+        print(f"M5 probe: restoring A adds < 0.10 on >= 6/8 (lv-resC-cal-L4-MT): {k5}/{len(gains)} "
+              f"{[round(x, 3) for x in gains]} -> {'HOLDS' if k5 >= 6 and len(gains) == 8 else 'FAILS'}")
 
 
 if __name__ == "__main__":

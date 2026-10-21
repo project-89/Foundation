@@ -1,0 +1,814 @@
+theta_match calibration: {"theta": 0.55, "same_1proto_p1": 0.503, "same_20proto_p1": 0.733, "other_20proto_p99": 0.615, "same_1proto_below_theta": 0.028, "other_above_theta": 0.033}
+code: {'commit': '390d3393a071064970fd0402e9a557ce188360fd', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done memorize hard 101 pass=True (50.1s)
+done memorize soft 101 pass=True (51.9s)
+done memorize living 101 pass=True (62.6s)
+done memorize sr-resC 101 pass=False (63.1s)
+done memorize sr-resQ 101 pass=True (66.2s)
+done memorize lv-resQ 101 pass=True (75.9s)
+done memorize sr-resQ-cal 101 pass=True (59.3s)
+done memorize sr-resC-cal 101 pass=True (58.7s)
+done memorize lv-resC 101 pass=False (71.3s)
+done memorize hard 102 pass=True (48.4s)
+done memorize lv-resC-cal 101 pass=True (67.4s)
+done memorize lv-resQ-cal 101 pass=True (72.7s)
+done memorize soft 102 pass=True (49.7s)
+done memorize sr-resC 102 pass=True (52.7s)
+done memorize sr-resQ 102 pass=True (59.9s)
+done memorize living 102 pass=False (75.5s)
+done memorize lv-resQ 102 pass=True (70.4s)
+done memorize lv-resC 102 pass=True (70.1s)
+done memorize sr-resQ-cal 102 pass=True (63.6s)
+done memorize sr-resC-cal 102 pass=True (51.1s)
+done memorize lv-resQ-cal 102 pass=True (66.7s)
+done memorize hard 103 pass=True (47.7s)
+done memorize lv-resC-cal 102 pass=True (63.9s)
+done memorize soft 103 pass=True (55.2s)
+done memorize living 103 pass=False (61.0s)
+done memorize sr-resQ 103 pass=True (61.8s)
+done memorize sr-resC 103 pass=False (61.8s)
+done memorize sr-resQ-cal 103 pass=True (60.2s)
+done memorize lv-resQ 103 pass=True (70.4s)
+done memorize lv-resC 103 pass=False (70.9s)
+done memorize sr-resC-cal 103 pass=True (51.2s)
+done memorize lv-resQ-cal 103 pass=True (67.3s)
+done memorize hard 104 pass=True (47.5s)
+done memorize soft 104 pass=True (51.5s)
+done memorize lv-resC-cal 103 pass=False (65.5s)
+done memorize living 104 pass=True (65.1s)
+done memorize sr-resQ 104 pass=True (62.9s)
+done memorize sr-resC 104 pass=False (62.2s)
+done memorize sr-resQ-cal 104 pass=True (60.9s)
+done memorize lv-resQ 104 pass=True (81.4s)
+done memorize lv-resC 104 pass=False (78.1s)
+done memorize sr-resC-cal 104 pass=True (59.0s)
+done memorize lv-resQ-cal 104 pass=True (72.5s)
+done memorize hard 105 pass=True (51.2s)
+done memorize lv-resC-cal 104 pass=False (75.5s)
+done memorize soft 105 pass=True (55.4s)
+done memorize living 105 pass=True (67.3s)
+done memorize sr-resQ 105 pass=True (68.2s)
+done memorize sr-resC 105 pass=False (69.6s)
+done memorize lv-resQ 105 pass=True (76.7s)
+done memorize lv-resC 105 pass=True (70.4s)
+done memorize sr-resQ-cal 105 pass=True (65.3s)
+done memorize sr-resC-cal 105 pass=False (58.3s)
+done memorize lv-resQ-cal 105 pass=True (73.9s)
+done memorize lv-resC-cal 105 pass=True (66.9s)
+done memorize hard 106 pass=True (51.9s)
+done memorize soft 106 pass=True (57.3s)
+done memorize living 106 pass=False (67.7s)
+done memorize sr-resQ 106 pass=True (63.5s)
+done memorize sr-resC 106 pass=True (52.8s)
+done memorize lv-resQ 106 pass=True (68.3s)
+done memorize lv-resC 106 pass=False (66.7s)
+done memorize sr-resQ-cal 106 pass=True (60.3s)
+done memorize sr-resC-cal 106 pass=False (51.4s)
+done memorize lv-resC-cal 106 pass=False (58.5s)
+done memorize lv-resQ-cal 106 pass=True (70.9s)
+done memorize hard 107 pass=True (49.0s)
+done memorize soft 107 pass=True (59.3s)
+done memorize living 107 pass=False (78.1s)
+done memorize sr-resQ 107 pass=True (71.4s)
+done memorize sr-resC 107 pass=False (73.7s)
+done memorize lv-resQ 107 pass=True (78.5s)
+done memorize sr-resQ-cal 107 pass=True (63.1s)
+done memorize sr-resC-cal 107 pass=True (66.2s)
+done memorize lv-resC 107 pass=False (102.6s)
+done memorize hard 108 pass=True (48.7s)
+done memorize lv-resQ-cal 107 pass=True (95.3s)
+done memorize soft 108 pass=True (51.7s)
+done memorize lv-resC-cal 107 pass=False (88.4s)
+done memorize sr-resC 108 pass=False (61.5s)
+done memorize sr-resQ 108 pass=True (83.2s)
+done memorize living 108 pass=True (91.5s)
+done memorize lv-resC 108 pass=True (242.7s)
+done memorize sr-resQ-cal 108 pass=True (234.8s)
+done memorize lv-resQ 108 pass=True (249.9s)
+done memorize sr-resC-cal 108 pass=False (220.0s)
+done memorize lv-resQ-cal 108 pass=True (245.9s)
+done memorize lv-resC-cal 108 pass=False (242.7s)
+done retain   hard 101 pass=True (64.8s)
+done retain   soft 101 pass=False (95.9s)
+done retain   living 101 pass=False (214.5s)
+done retain   sr-resQ 101 pass=False (228.4s)
+done retain   sr-resC 101 pass=False (212.2s)
+done retain   lv-resC 101 pass=False (214.8s)
+done retain   lv-resQ 101 pass=False (234.5s)
+done retain   sr-resC-cal 101 pass=False (80.4s)
+done retain   sr-resQ-cal 101 pass=False (204.1s)
+done retain   hard 102 pass=True (58.6s)
+done retain   lv-resQ-cal 101 pass=False (107.3s)
+done retain   soft 102 pass=True (67.4s)
+done retain   living 102 pass=True (79.1s)
+done retain   lv-resC-cal 101 pass=False (117.3s)
+done retain   sr-resQ 102 pass=False (98.3s)
+done retain   sr-resC 102 pass=False (86.2s)
+done retain   lv-resC 102 pass=False (87.1s)
+done retain   lv-resQ 102 pass=False (102.8s)
+done retain   sr-resC-cal 102 pass=False (73.8s)
+done retain   sr-resQ-cal 102 pass=False (89.0s)
+done retain   hard 103 pass=True (55.4s)
+done retain   lv-resC-cal 102 pass=False (83.6s)
+done retain   lv-resQ-cal 102 pass=False (105.2s)
+done retain   soft 103 pass=False (80.2s)
+done retain   sr-resQ 103 pass=False (98.0s)
+done retain   living 103 pass=False (110.3s)
+done retain   sr-resC 103 pass=False (91.9s)
+done retain   lv-resQ 103 pass=False (108.6s)
+done retain   sr-resQ-cal 103 pass=False (79.5s)
+done retain   lv-resC 103 pass=False (116.0s)
+done retain   sr-resC-cal 103 pass=False (67.7s)
+done retain   hard 104 pass=True (51.4s)
+done retain   lv-resQ-cal 103 pass=False (103.0s)
+done retain   lv-resC-cal 103 pass=False (91.5s)
+done retain   soft 104 pass=False (73.7s)
+done retain   living 104 pass=False (85.7s)
+done retain   sr-resQ 104 pass=False (111.4s)
+done retain   sr-resQ-cal 104 pass=False (85.5s)
+done retain   sr-resC 104 pass=False (118.7s)
+done retain   lv-resQ 104 pass=False (114.1s)
+done retain   sr-resC-cal 104 pass=False (79.1s)
+done retain   lv-resC 104 pass=False (115.2s)
+done retain   hard 105 pass=True (55.9s)
+done retain   lv-resQ-cal 104 pass=False (98.1s)
+done retain   lv-resC-cal 104 pass=False (88.9s)
+done retain   soft 105 pass=False (79.7s)
+done retain   living 105 pass=False (96.2s)
+done retain   sr-resQ 105 pass=False (115.5s)
+done retain   sr-resC 105 pass=False (107.1s)
+done retain   lv-resQ 105 pass=False (116.5s)
+done retain   sr-resQ-cal 105 pass=False (96.3s)
+done retain   sr-resC-cal 105 pass=False (89.8s)
+done retain   lv-resC 105 pass=False (121.7s)
+done retain   hard 106 pass=True (53.9s)
+done retain   lv-resQ-cal 105 pass=False (112.6s)
+done retain   soft 106 pass=True (78.9s)
+done retain   lv-resC-cal 105 pass=False (114.9s)
+done retain   living 106 pass=False (91.6s)
+done retain   sr-resQ 106 pass=False (107.3s)
+done retain   sr-resC 106 pass=False (104.6s)
+done retain   sr-resC-cal 106 pass=False (60.9s)
+done retain   lv-resQ 106 pass=False (130.6s)
+done retain   sr-resQ-cal 106 pass=False (101.8s)
+done retain   lv-resC 106 pass=False (129.6s)
+done retain   hard 107 pass=False (48.8s)
+done retain   lv-resQ-cal 106 pass=False (87.7s)
+done retain   lv-resC-cal 106 pass=False (100.5s)
+done retain   soft 107 pass=False (82.1s)
+done retain   sr-resC 107 pass=False (75.4s)
+done retain   living 107 pass=True (100.1s)
+done retain   lv-resQ 107 pass=False (104.3s)
+done retain   sr-resQ 107 pass=False (120.8s)
+done retain   sr-resC-cal 107 pass=False (71.9s)
+done retain   lv-resC 107 pass=False (131.5s)
+done retain   sr-resQ-cal 107 pass=False (107.5s)
+done retain   hard 108 pass=False (73.3s)
+done retain   lv-resC-cal 107 pass=False (82.5s)
+done retain   lv-resQ-cal 107 pass=False (122.4s)
+done retain   soft 108 pass=False (77.7s)
+done retain   living 108 pass=False (88.5s)
+done retain   sr-resQ 108 pass=False (108.9s)
+done retain   sr-resC 108 pass=False (102.7s)
+done retain   lv-resQ 108 pass=False (110.7s)
+done retain   sr-resQ-cal 108 pass=False (86.9s)
+done retain   lv-resC 108 pass=False (141.6s)
+done retain   sr-resC-cal 108 pass=False (93.5s)
+done retain   lv-resQ-cal 108 pass=False (103.4s)
+done retain   lv-resC-cal 108 pass=False (97.1s)
+done ladder   hard 101 pass=True (140.1s)
+done ladder   soft 101 pass=True (156.8s)
+done ladder   living 101 pass=True (296.2s)
+done ladder   sr-resQ 101 pass=False (326.8s)
+done ladder   sr-resC 101 pass=False (352.6s)
+done ladder   lv-resQ 101 pass=True (356.7s)
+done ladder   sr-resQ-cal 101 pass=False (288.2s)
+done ladder   lv-resC 101 pass=False (374.8s)
+done ladder   sr-resC-cal 101 pass=False (214.8s)
+done ladder   hard 102 pass=True (143.8s)
+done ladder   soft 102 pass=True (166.5s)
+done ladder   lv-resQ-cal 101 pass=True (242.7s)
+done ladder   lv-resC-cal 101 pass=False (252.2s)
+done ladder   living 102 pass=False (199.0s)
+done ladder   sr-resQ 102 pass=True (221.9s)
+done ladder   sr-resC 102 pass=False (241.4s)
+done ladder   lv-resQ 102 pass=True (270.3s)
+done ladder   lv-resC 102 pass=False (279.7s)
+done ladder   sr-resQ-cal 102 pass=True (224.2s)
+done ladder   sr-resC-cal 102 pass=False (204.9s)
+done ladder   lv-resQ-cal 102 pass=True (238.6s)
+done ladder   hard 103 pass=True (152.6s)
+done ladder   lv-resC-cal 102 pass=False (219.2s)
+done ladder   soft 103 pass=True (170.7s)
+done ladder   living 103 pass=False (187.9s)
+done ladder   sr-resQ 103 pass=True (234.3s)
+done ladder   sr-resQ-cal 103 pass=True (186.2s)
+done ladder   sr-resC 103 pass=False (254.3s)
+done ladder   lv-resC 103 pass=False (238.7s)
+done ladder   lv-resQ 103 pass=True (266.9s)
+done ladder   sr-resC-cal 103 pass=False (222.6s)
+done ladder   lv-resQ-cal 103 pass=True (218.9s)
+done ladder   hard 104 pass=True (146.1s)
+done ladder   soft 104 pass=True (155.8s)
+done ladder   lv-resC-cal 103 pass=False (217.0s)
+done ladder   living 104 pass=True (185.6s)
+done ladder   sr-resQ 104 pass=True (222.4s)
+done ladder   sr-resC 104 pass=False (231.5s)
+done ladder   lv-resQ 104 pass=False (252.4s)
+done ladder   sr-resQ-cal 104 pass=False (200.0s)
+done ladder   sr-resC-cal 104 pass=False (217.5s)
+done ladder   lv-resC 104 pass=False (273.9s)
+done ladder   lv-resQ-cal 104 pass=False (231.3s)
+done ladder   hard 105 pass=True (137.7s)
+done ladder   soft 105 pass=True (154.4s)
+done ladder   lv-resC-cal 104 pass=False (226.8s)
+done ladder   living 105 pass=False (186.8s)
+done ladder   sr-resQ 105 pass=True (220.5s)
+done ladder   sr-resC 105 pass=False (233.2s)
+done ladder   sr-resQ-cal 105 pass=False (203.7s)
+done ladder   lv-resQ 105 pass=True (237.2s)
+done ladder   lv-resC 105 pass=False (247.4s)
+done ladder   sr-resC-cal 105 pass=False (193.7s)
+done ladder   hard 106 pass=True (136.7s)
+done ladder   lv-resQ-cal 105 pass=False (240.3s)
+done ladder   soft 106 pass=True (144.8s)
+done ladder   lv-resC-cal 105 pass=False (233.4s)
+done ladder   living 106 pass=True (184.0s)
+done ladder   sr-resQ 106 pass=False (215.9s)
+done ladder   sr-resC 106 pass=False (242.5s)
+done ladder   lv-resC 106 pass=False (245.3s)
+done ladder   lv-resQ 106 pass=True (262.7s)
+done ladder   sr-resQ-cal 106 pass=True (210.1s)
+done ladder   sr-resC-cal 106 pass=False (218.7s)
+done ladder   lv-resQ-cal 106 pass=False (237.1s)
+done ladder   hard 107 pass=True (142.6s)
+done ladder   soft 107 pass=True (181.6s)
+done ladder   lv-resC-cal 106 pass=False (230.7s)
+done ladder   living 107 pass=False (195.4s)
+done ladder   sr-resQ 107 pass=True (235.5s)
+done ladder   sr-resC 107 pass=False (252.2s)
+done ladder   lv-resQ 107 pass=True (254.5s)
+done ladder   sr-resC-cal 107 pass=False (188.5s)
+done ladder   sr-resQ-cal 107 pass=True (205.7s)
+done ladder   lv-resC 107 pass=False (251.1s)
+done ladder   lv-resQ-cal 107 pass=False (246.1s)
+done ladder   hard 108 pass=True (159.8s)
+done ladder   soft 108 pass=False (162.8s)
+done ladder   lv-resC-cal 107 pass=False (244.4s)
+done ladder   living 108 pass=False (208.9s)
+done ladder   sr-resQ 108 pass=True (210.3s)
+done ladder   sr-resC 108 pass=False (233.0s)
+done ladder   sr-resQ-cal 108 pass=True (219.0s)
+done ladder   lv-resC 108 pass=False (262.1s)
+done ladder   sr-resC-cal 108 pass=False (208.1s)
+done ladder   lv-resQ 108 pass=False (283.0s)
+done similar  hard 101 pass=None (43.3s)
+done ladder   lv-resQ-cal 108 pass=True (252.6s)
+done similar  living 101 pass=None (76.6s)
+done similar  lv-resC 101 pass=None (81.0s)
+done similar  lv-resC-cal 101 pass=None (74.9s)
+done similar  lv-resQ 101 pass=None (72.3s)
+done similar  soft 101 pass=None (53.2s)
+done similar  lv-resQ-cal 101 pass=None (78.8s)
+done similar  sr-resC-cal 101 pass=None (73.4s)
+done similar  sr-resC 101 pass=None (86.4s)
+done similar  sr-resQ 101 pass=None (80.3s)
+done ladder   lv-resC-cal 108 pass=False (267.4s)
+done similar  sr-resQ-cal 101 pass=None (70.4s)
+done similar  v2   101 pass=None (50.0s)
+done similar  hard 102 pass=None (45.7s)
+done similar  living 102 pass=None (55.6s)
+done similar  soft 102 pass=None (45.3s)
+done similar  lv-resC-cal 102 pass=None (59.2s)
+done similar  lv-resC 102 pass=None (64.7s)
+done similar  lv-resQ 102 pass=None (65.5s)
+done similar  lv-resQ-cal 102 pass=None (69.5s)
+done similar  sr-resC 102 pass=None (61.5s)
+done similar  v2   102 pass=None (46.6s)
+done similar  sr-resC-cal 102 pass=None (59.4s)
+done similar  hard 103 pass=None (48.6s)
+done similar  sr-resQ 102 pass=None (62.4s)
+done similar  sr-resQ-cal 102 pass=None (67.9s)
+done similar  living 103 pass=None (61.8s)
+done similar  soft 103 pass=None (50.8s)
+done similar  lv-resQ 103 pass=None (69.7s)
+done similar  lv-resQ-cal 103 pass=None (69.4s)
+done similar  lv-resC-cal 103 pass=None (77.8s)
+done similar  lv-resC 103 pass=None (79.9s)
+done similar  sr-resC 103 pass=None (78.9s)
+done similar  hard 104 pass=None (42.0s)
+done similar  sr-resC-cal 103 pass=None (59.8s)
+done similar  v2   103 pass=None (48.8s)
+done similar  sr-resQ-cal 103 pass=None (63.2s)
+done similar  sr-resQ 103 pass=None (66.1s)
+done similar  living 104 pass=None (58.9s)
+done similar  lv-resC-cal 104 pass=None (64.5s)
+done similar  soft 104 pass=None (49.7s)
+done similar  lv-resQ-cal 104 pass=None (65.2s)
+done similar  lv-resQ 104 pass=None (78.7s)
+done similar  lv-resC 104 pass=None (90.9s)
+done similar  sr-resC-cal 104 pass=None (55.5s)
+done similar  sr-resC 104 pass=None (75.9s)
+done similar  hard 105 pass=None (46.1s)
+done similar  v2   104 pass=None (53.3s)
+done similar  sr-resQ 104 pass=None (70.4s)
+done similar  sr-resQ-cal 104 pass=None (66.6s)
+done similar  living 105 pass=None (56.8s)
+done similar  soft 105 pass=None (45.1s)
+done similar  lv-resC-cal 105 pass=None (64.1s)
+done similar  lv-resQ-cal 105 pass=None (65.6s)
+done similar  lv-resC 105 pass=None (80.2s)
+done similar  lv-resQ 105 pass=None (79.3s)
+done similar  sr-resC 105 pass=None (81.6s)
+done similar  v2   105 pass=None (53.7s)
+done similar  hard 106 pass=None (49.1s)
+done similar  sr-resC-cal 105 pass=None (70.7s)
+done similar  sr-resQ 105 pass=None (71.3s)
+done similar  sr-resQ-cal 105 pass=None (73.5s)
+done similar  living 106 pass=None (64.8s)
+done similar  soft 106 pass=None (54.9s)
+done similar  lv-resQ-cal 106 pass=None (72.1s)
+done similar  lv-resC-cal 106 pass=None (80.3s)
+done similar  lv-resQ 106 pass=None (80.5s)
+done similar  lv-resC 106 pass=None (93.3s)
+done similar  sr-resC-cal 106 pass=None (53.7s)
+done similar  sr-resC 106 pass=None (66.7s)
+done similar  v2   106 pass=None (48.0s)
+done similar  hard 107 pass=None (43.9s)
+done similar  sr-resQ 106 pass=None (65.6s)
+done similar  sr-resQ-cal 106 pass=None (64.1s)
+done similar  living 107 pass=None (58.8s)
+done similar  lv-resC-cal 107 pass=None (61.0s)
+done similar  soft 107 pass=None (47.6s)
+done similar  lv-resQ 107 pass=None (68.8s)
+done similar  lv-resC 107 pass=None (76.3s)
+done similar  lv-resQ-cal 107 pass=None (62.7s)
+done similar  sr-resC-cal 107 pass=None (51.2s)
+done similar  sr-resC 107 pass=None (61.8s)
+done similar  v2   107 pass=None (42.2s)
+done similar  hard 108 pass=None (40.1s)
+done similar  sr-resQ 107 pass=None (59.6s)
+done similar  sr-resQ-cal 107 pass=None (58.0s)
+done similar  living 108 pass=None (60.7s)
+done similar  soft 108 pass=None (42.0s)
+done similar  lv-resC-cal 108 pass=None (60.7s)
+done similar  lv-resQ 108 pass=None (67.2s)
+done similar  lv-resQ-cal 108 pass=None (64.5s)
+done similar  lv-resC 108 pass=None (77.4s)
+done similar  v2   108 pass=None (39.1s)
+done similar  sr-resC-cal 108 pass=None (53.3s)
+done similar  sr-resQ 108 pass=None (56.6s)
+done similar  sr-resC 108 pass=None (63.7s)
+done similar  sr-resQ-cal 108 pass=None (54.7s)
+
+## memorize [hard]
+  101: PASS   native 0.993 frozen 0.285 shuffled 0.188  [registers allocated 8]
+  102: PASS   native 1.000 frozen 0.250 shuffled 0.215  [registers allocated 6]
+  103: PASS   native 0.986 frozen 0.201 shuffled 0.264  [registers allocated 7]
+  104: PASS   native 1.000 frozen 0.257 shuffled 0.243  [registers allocated 7]
+  105: PASS   native 1.000 frozen 0.292 shuffled 0.319  [registers allocated 6]
+  106: PASS   native 0.986 frozen 0.264 shuffled 0.229  [registers allocated 6]
+  107: PASS   native 1.000 frozen 0.257 shuffled 0.271  [registers allocated 6]
+  108: PASS   native 1.000 frozen 0.312 shuffled 0.250  [registers allocated 6]
+
+## memorize [living]
+  101: PASS   native 0.757 frozen 0.306 shuffled 0.278  [registers allocated 8, engaged 8]
+  102: FAIL   native 0.674 frozen 0.257 shuffled 0.215  [registers allocated 6, engaged 6]
+  103: FAIL   native 0.667 frozen 0.236 shuffled 0.299  [registers allocated 7, engaged 7]
+  104: PASS   native 0.868 frozen 0.215 shuffled 0.222  [registers allocated 7, engaged 7]
+  105: PASS   native 0.722 frozen 0.236 shuffled 0.382  [registers allocated 6, engaged 6]
+  106: FAIL   native 0.653 frozen 0.285 shuffled 0.250  [registers allocated 6, engaged 6]
+  107: FAIL   native 0.521 frozen 0.278 shuffled 0.208  [registers allocated 6, engaged 6]
+  108: PASS   native 0.722 frozen 0.229 shuffled 0.389  [registers allocated 6, engaged 6]
+
+## memorize [lv-resC]
+  101: FAIL   native 0.688 frozen 0.306 shuffled 0.243  [registers allocated 14, engaged 14]
+  102: PASS   native 0.917 frozen 0.257 shuffled 0.208  [registers allocated 10, engaged 9]
+  103: FAIL   native 0.667 frozen 0.236 shuffled 0.361  [registers allocated 11, engaged 10]
+  104: FAIL   native 0.521 frozen 0.215 shuffled 0.139  [registers allocated 12, engaged 10]
+  105: PASS   native 0.722 frozen 0.236 shuffled 0.153  [registers allocated 10, engaged 8]
+  106: FAIL   native 0.667 frozen 0.285 shuffled 0.257  [registers allocated 10, engaged 9]
+  107: FAIL   native 0.347 frozen 0.278 shuffled 0.382  [registers allocated 10, engaged 10]
+  108: PASS   native 0.826 frozen 0.229 shuffled 0.271  [registers allocated 13, engaged 10]
+
+## memorize [lv-resC-cal]
+  101: PASS   native 0.826 frozen 0.306 shuffled 0.208  [registers allocated 10, engaged 10]
+  102: PASS   native 0.813 frozen 0.257 shuffled 0.264  [registers allocated 8, engaged 8]
+  103: FAIL   native 0.576 frozen 0.236 shuffled 0.444  [registers allocated 8, engaged 8]
+  104: FAIL   native 0.597 frozen 0.215 shuffled 0.285  [registers allocated 7, engaged 6]
+  105: PASS   native 0.736 frozen 0.236 shuffled 0.250  [registers allocated 8, engaged 8]
+  106: FAIL   native 0.694 frozen 0.285 shuffled 0.257  [registers allocated 7, engaged 7]
+  107: FAIL   native 0.514 frozen 0.278 shuffled 0.188  [registers allocated 9, engaged 7]
+  108: FAIL   native 0.514 frozen 0.229 shuffled 0.340  [registers allocated 8, engaged 8]
+
+## memorize [lv-resQ]
+  101: PASS   native 0.993 frozen 0.153 shuffled 0.285  [registers allocated 15, engaged 15]
+  102: PASS   native 1.000 frozen 0.271 shuffled 0.201  [registers allocated 10, engaged 10]
+  103: PASS   native 0.972 frozen 0.229 shuffled 0.201  [registers allocated 12, engaged 12]
+  104: PASS   native 1.000 frozen 0.250 shuffled 0.354  [registers allocated 11, engaged 11]
+  105: PASS   native 1.000 frozen 0.229 shuffled 0.285  [registers allocated 11, engaged 11]
+  106: PASS   native 1.000 frozen 0.236 shuffled 0.285  [registers allocated 10, engaged 10]
+  107: PASS   native 1.000 frozen 0.201 shuffled 0.104  [registers allocated 11, engaged 11]
+  108: PASS   native 1.000 frozen 0.194 shuffled 0.250  [registers allocated 12, engaged 12]
+
+## memorize [lv-resQ-cal]
+  101: PASS   native 0.833 frozen 0.153 shuffled 0.215  [registers allocated 8, engaged 8]
+  102: PASS   native 1.000 frozen 0.271 shuffled 0.354  [registers allocated 9, engaged 9]
+  103: PASS   native 0.972 frozen 0.229 shuffled 0.257  [registers allocated 9, engaged 9]
+  104: PASS   native 0.924 frozen 0.250 shuffled 0.264  [registers allocated 7, engaged 7]
+  105: PASS   native 0.979 frozen 0.229 shuffled 0.236  [registers allocated 6, engaged 6]
+  106: PASS   native 0.951 frozen 0.236 shuffled 0.222  [registers allocated 8, engaged 8]
+  107: PASS   native 0.951 frozen 0.201 shuffled 0.201  [registers allocated 7, engaged 7]
+  108: PASS   native 0.993 frozen 0.194 shuffled 0.424  [registers allocated 8, engaged 8]
+
+## memorize [soft]
+  101: PASS   native 0.833 frozen 0.285 shuffled 0.243  [registers allocated 8]
+  102: PASS   native 0.993 frozen 0.250 shuffled 0.257  [registers allocated 6]
+  103: PASS   native 0.833 frozen 0.201 shuffled 0.201  [registers allocated 7]
+  104: PASS   native 0.979 frozen 0.257 shuffled 0.319  [registers allocated 7]
+  105: PASS   native 1.000 frozen 0.292 shuffled 0.257  [registers allocated 6]
+  106: PASS   native 0.951 frozen 0.264 shuffled 0.250  [registers allocated 6]
+  107: PASS   native 0.903 frozen 0.257 shuffled 0.181  [registers allocated 6]
+  108: PASS   native 0.958 frozen 0.312 shuffled 0.285  [registers allocated 6]
+
+## memorize [sr-resC]
+  101: FAIL   native 0.618 frozen 0.285 shuffled 0.236  [registers allocated 13]
+  102: PASS   native 0.854 frozen 0.250 shuffled 0.174  [registers allocated 10]
+  103: FAIL   native 0.653 frozen 0.201 shuffled 0.208  [registers allocated 13]
+  104: FAIL   native 0.493 frozen 0.257 shuffled 0.236  [registers allocated 13]
+  105: FAIL   native 0.382 frozen 0.292 shuffled 0.271  [registers allocated 12]
+  106: PASS   native 0.701 frozen 0.264 shuffled 0.264  [registers allocated 8]
+  107: FAIL   native 0.556 frozen 0.257 shuffled 0.313  [registers allocated 11]
+  108: FAIL   native 0.604 frozen 0.312 shuffled 0.236  [registers allocated 12]
+
+## memorize [sr-resC-cal]
+  101: PASS   native 0.854 frozen 0.285 shuffled 0.229  [registers allocated 9]
+  102: PASS   native 0.840 frozen 0.250 shuffled 0.215  [registers allocated 9]
+  103: PASS   native 0.764 frozen 0.201 shuffled 0.264  [registers allocated 9]
+  104: PASS   native 0.910 frozen 0.257 shuffled 0.132  [registers allocated 9]
+  105: FAIL   native 0.597 frozen 0.292 shuffled 0.396  [registers allocated 5]
+  106: FAIL   native 0.681 frozen 0.264 shuffled 0.243  [registers allocated 7]
+  107: PASS   native 0.868 frozen 0.257 shuffled 0.264  [registers allocated 9]
+  108: FAIL   native 0.500 frozen 0.312 shuffled 0.306  [registers allocated 9]
+
+## memorize [sr-resQ]
+  101: PASS   native 0.951 frozen 0.222 shuffled 0.215  [registers allocated 13]
+  102: PASS   native 0.979 frozen 0.264 shuffled 0.285  [registers allocated 11]
+  103: PASS   native 0.958 frozen 0.194 shuffled 0.194  [registers allocated 13]
+  104: PASS   native 0.965 frozen 0.306 shuffled 0.271  [registers allocated 11]
+  105: PASS   native 0.965 frozen 0.264 shuffled 0.271  [registers allocated 11]
+  106: PASS   native 0.875 frozen 0.285 shuffled 0.139  [registers allocated 10]
+  107: PASS   native 0.958 frozen 0.257 shuffled 0.125  [registers allocated 10]
+  108: PASS   native 0.986 frozen 0.222 shuffled 0.229  [registers allocated 13]
+
+## memorize [sr-resQ-cal]
+  101: PASS   native 0.965 frozen 0.222 shuffled 0.153  [registers allocated 9]
+  102: PASS   native 0.965 frozen 0.264 shuffled 0.188  [registers allocated 8]
+  103: PASS   native 0.965 frozen 0.194 shuffled 0.389  [registers allocated 7]
+  104: PASS   native 0.965 frozen 0.306 shuffled 0.278  [registers allocated 8]
+  105: PASS   native 0.819 frozen 0.264 shuffled 0.271  [registers allocated 5]
+  106: PASS   native 0.854 frozen 0.285 shuffled 0.299  [registers allocated 8]
+  107: PASS   native 0.875 frozen 0.257 shuffled 0.201  [registers allocated 7]
+  108: PASS   native 0.972 frozen 0.222 shuffled 0.396  [registers allocated 9]
+
+## retain [hard]
+  101: PASS   A 0.993 B 0.375->0.972 A-kept 0.804 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 14]
+  102: PASS   A 1.000 B 0.236->1.000 A-kept 0.907 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 12]
+  103: PASS   A 0.986 B 0.326->0.986 A-kept 1.000 | revise new 0.917 others |chg| 0.004 worst drop 0.042  [registers allocated 15]
+  104: PASS   A 1.000 B 0.188->1.000 A-kept 1.000 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 14]
+  105: PASS   A 1.000 B 0.250->0.993 A-kept 1.000 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 12]
+  106: PASS   A 0.986 B 0.340->0.993 A-kept 1.000 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 12]
+  107: FAIL   A 1.000 B 0.139->1.000 A-kept 0.692 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 12]
+  108: FAIL   A 1.000 B 0.167->0.896 A-kept 0.677 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 15]
+
+## retain [living]
+  101: FAIL   A 0.722 B 0.278->0.521 A-kept 0.721 | revise new 0.833 others |chg| 0.030 worst drop 0.042  [registers allocated 14, engaged 14]
+  102: PASS   A 0.674 B 0.194->0.812 A-kept 0.932 | revise new 1.000 others |chg| 0.045 worst drop 0.125  [registers allocated 12, engaged 12]
+  103: FAIL   A 0.701 B 0.326->0.465 A-kept 0.924 | revise new 0.208 others |chg| 0.045 worst drop 0.042  [registers allocated 15, engaged 15]
+  104: FAIL   A 0.944 B 0.236->0.521 A-kept 1.009 | revise new 1.000 others |chg| 0.034 worst drop 0.250  [registers allocated 14, engaged 14]
+  105: FAIL   A 0.799 B 0.299->0.493 A-kept 1.000 | revise new 0.917 others |chg| 0.023 worst drop 0.083  [registers allocated 12, engaged 12]
+  106: FAIL   A 0.722 B 0.250->0.632 A-kept 1.097 | revise new 1.000 others |chg| 0.087 worst drop 0.125  [registers allocated 12, engaged 12]
+  107: PASS   A 0.743 B 0.160->0.729 A-kept 0.910 | revise new 1.000 others |chg| 0.045 worst drop 0.167  [registers allocated 12, engaged 12]
+  108: FAIL   A 0.632 B 0.229->0.743 A-kept 1.034 | revise new 0.958 others |chg| 0.129 worst drop 0.208  [registers allocated 15, engaged 15]
+
+## retain [lv-resC]
+  101: FAIL   A 0.729 B 0.396->0.368 A-kept 0.290 | revise new 1.000 others |chg| 0.057 worst drop 0.042  [registers allocated 16, engaged 16]
+  102: FAIL   A 0.958 B 0.194->0.451 A-kept 0.320 | revise new 0.167 others |chg| 0.019 worst drop 0.042  [registers allocated 16, engaged 16]
+  103: FAIL   A 0.674 B 0.347->0.347 A-kept 1.000 | revise new 0.000 others |chg| 0.011 worst drop 0.042  [registers allocated 14, engaged 14]
+  104: FAIL   A 0.500 B 0.167->0.250 A-kept 0.976 | revise new 0.000 others |chg| 0.008 worst drop 0.042  [registers allocated 16, engaged 16]
+  105: FAIL   A 0.583 B 0.222->0.375 A-kept 0.898 | revise new 0.000 others |chg| 0.061 worst drop 0.250  [registers allocated 16, engaged 15]
+  106: FAIL   A 0.500 B 0.167->0.167 A-kept 1.000 | revise new 0.000 others |chg| 0.000 worst drop 0.000  [registers allocated 15, engaged 15]
+  107: FAIL   A 0.576 B 0.125->0.514 A-kept 0.512 | revise new 0.042 others |chg| 0.030 worst drop 0.125  [registers allocated 15, engaged 15]
+  108: FAIL   A 0.535 B 0.132->0.194 A-kept 0.867 | revise new 0.042 others |chg| 0.193 worst drop 0.583  [registers allocated 16, engaged 16]
+
+## retain [lv-resC-cal]
+  101: FAIL   A 0.819 B 0.382->0.188 A-kept 0.373 | revise new 0.000 others |chg| 0.011 worst drop 0.042  [registers allocated 15, engaged 15]
+  102: FAIL   A 0.993 B 0.299->0.653 A-kept -0.210 | revise new 0.167 others |chg| 0.042 worst drop 0.042  [registers allocated 14, engaged 14]
+  103: FAIL   A 0.667 B 0.333->0.625 A-kept 1.115 | revise new 0.125 others |chg| 0.053 worst drop 0.083  [registers allocated 14, engaged 14]
+  104: FAIL   A 0.667 B 0.104->0.542 A-kept 0.227 | revise new 1.000 others |chg| 0.023 worst drop 0.083  [registers allocated 13, engaged 13]
+  105: FAIL   A 0.653 B 0.333->0.500 A-kept 0.339 | revise new 0.958 others |chg| 0.091 worst drop 0.292  [registers allocated 13, engaged 13]
+  106: FAIL   A 0.660 B 0.167->0.535 A-kept 0.189 | revise new 0.417 others |chg| 0.295 worst drop 0.875  [registers allocated 14, engaged 14]
+  107: FAIL   A 0.562 B 0.104->0.785 A-kept -0.317 | revise new 0.208 others |chg| 0.106 worst drop 0.750  [registers allocated 12, engaged 12]
+  108: FAIL   A 0.993 B 0.306->0.632 A-kept 0.144 | revise new 0.833 others |chg| 0.072 worst drop 0.208  [registers allocated 14, engaged 14]
+
+## retain [lv-resQ]
+  101: FAIL   A 0.986 B 0.528->0.674 A-kept 0.658 | revise new 0.333 others |chg| 0.148 worst drop 0.292  [registers allocated 15, engaged 16]
+  102: FAIL   A 1.000 B 0.160->0.958 A-kept -0.038 | revise new 0.958 others |chg| 0.027 worst drop 0.208  [registers allocated 16, engaged 16]
+  103: FAIL   A 1.000 B 0.354->0.354 A-kept 0.655 | revise new 0.958 others |chg| 0.027 worst drop 0.125  [registers allocated 15, engaged 15]
+  104: FAIL   A 1.000 B 0.167->0.618 A-kept 0.477 | revise new 1.000 others |chg| 0.034 worst drop 0.250  [registers allocated 16, engaged 16]
+  105: FAIL   A 0.861 B 0.243->0.486 A-kept 0.798 | revise new 0.958 others |chg| 0.087 worst drop 0.208  [registers allocated 15, engaged 16]
+  106: FAIL   A 1.000 B 0.299->0.722 A-kept 0.661 | revise new 1.000 others |chg| 0.250 worst drop 0.958  [registers allocated 12, engaged 16]
+  107: FAIL   A 0.861 B 0.160->0.632 A-kept 0.526 | revise new 1.000 others |chg| 0.110 worst drop 0.375  [registers allocated 15, engaged 16]
+  108: FAIL   A 1.000 B 0.181->0.618 A-kept 0.526 | revise new 1.000 others |chg| 0.155 worst drop 0.708  [registers allocated 15, engaged 16]
+
+## retain [lv-resQ-cal]
+  101: FAIL   A 0.854 B 0.472->0.917 A-kept 0.386 | revise new 0.125 others |chg| 0.057 worst drop 0.042  [registers allocated 15, engaged 16]
+  102: FAIL   A 0.854 B 0.292->0.694 A-kept -0.310 | revise new 1.000 others |chg| 0.053 worst drop 0.208  [registers allocated 15, engaged 16]
+  103: FAIL   A 0.882 B 0.243->0.847 A-kept -0.108 | revise new 1.000 others |chg| 0.023 worst drop 0.208  [registers allocated 12, engaged 15]
+  104: FAIL   A 0.833 B 0.201->0.972 A-kept -0.118 | revise new 1.000 others |chg| 0.106 worst drop 1.000  [registers allocated 13, engaged 15]
+  105: FAIL   A 0.826 B 0.347->0.722 A-kept 0.512 | revise new 1.000 others |chg| 0.061 worst drop 0.125  [registers allocated 14, engaged 15]
+  106: FAIL   A 1.000 B 0.431->0.826 A-kept 0.156 | revise new 1.000 others |chg| 0.246 worst drop 0.958  [registers allocated 13, engaged 16]
+  107: FAIL   A 0.979 B 0.167->0.819 A-kept 0.295 | revise new 1.000 others |chg| 0.015 worst drop 0.125  [registers allocated 14, engaged 16]
+  108: FAIL   A 1.000 B 0.188->0.826 A-kept 0.112 | revise new 1.000 others |chg| 0.102 worst drop 0.542  [registers allocated 13, engaged 15]
+
+## retain [soft]
+  101: FAIL   A 0.833 B 0.292->0.493 A-kept 0.797 | revise new 0.958 others |chg| 0.008 worst drop 0.042  [registers allocated 14]
+  102: PASS   A 0.993 B 0.229->0.833 A-kept 0.813 | revise new 0.792 others |chg| 0.019 worst drop 0.042  [registers allocated 12]
+  103: FAIL   A 0.833 B 0.347->0.493 A-kept 1.000 | revise new 0.292 others |chg| 0.038 worst drop 0.042  [registers allocated 15]
+  104: FAIL   A 0.979 B 0.160->0.604 A-kept 1.000 | revise new 0.875 others |chg| 0.015 worst drop 0.125  [registers allocated 14]
+  105: FAIL   A 1.000 B 0.250->0.625 A-kept 1.000 | revise new 0.958 others |chg| 0.053 worst drop 0.208  [registers allocated 12]
+  106: PASS   A 0.951 B 0.326->0.840 A-kept 0.960 | revise new 0.917 others |chg| 0.023 worst drop 0.000  [registers allocated 12]
+  107: FAIL   A 0.903 B 0.153->0.861 A-kept 0.645 | revise new 1.000 others |chg| 0.023 worst drop 0.208  [registers allocated 12]
+  108: FAIL   A 0.958 B 0.167->0.618 A-kept 0.806 | revise new 1.000 others |chg| 0.072 worst drop 0.042  [registers allocated 15]
+
+## retain [sr-resC]
+  101: FAIL   A 0.618 B 0.312->0.368 A-kept 1.000 | revise new 0.125 others |chg| 0.045 worst drop 0.083  [registers allocated 16]
+  102: FAIL   A 0.854 B 0.299->0.417 A-kept 0.460 | revise new 0.000 others |chg| 0.008 worst drop 0.042  [registers allocated 15]
+  103: FAIL   A 0.653 B 0.319->0.306 A-kept 1.046 | revise new 0.333 others |chg| 0.049 worst drop 0.083  [registers allocated 14]
+  104: FAIL   A 0.493 B 0.174->0.188 A-kept 1.000 | revise new 0.208 others |chg| 0.045 worst drop 0.167  [registers allocated 15]
+  105: FAIL   A 0.382 B 0.188->0.375 A-kept 1.615 | revise new 0.208 others |chg| 0.019 worst drop 0.042  [registers allocated 15]
+  106: FAIL   A 0.701 B 0.333->0.507 A-kept 0.333 | revise new 0.167 others |chg| 0.458 worst drop 0.917  [registers allocated 14]
+  107: FAIL   A 0.556 B 0.215->0.507 A-kept -0.302 | revise new 0.125 others |chg| 0.049 worst drop 0.125  [registers allocated 15]
+  108: FAIL   A 0.604 B 0.132->0.299 A-kept 0.714 | revise new 0.875 others |chg| 0.242 worst drop 0.750  [registers allocated 16]
+
+## retain [sr-resC-cal]
+  101: FAIL   A 0.854 B 0.431->0.493 A-kept 0.293 | revise new 0.750 others |chg| 0.038 worst drop 0.125  [registers allocated 14]
+  102: FAIL   A 0.840 B 0.299->0.521 A-kept 0.035 | revise new 0.167 others |chg| 0.023 worst drop 0.042  [registers allocated 15]
+  103: FAIL   A 0.764 B 0.340->0.604 A-kept 0.370 | revise new 0.792 others |chg| 0.057 worst drop 0.042  [registers allocated 13]
+  104: FAIL   A 0.910 B 0.188->0.458 A-kept -0.032 | revise new 0.958 others |chg| 0.049 worst drop 0.125  [registers allocated 14]
+  105: FAIL   A 0.597 B 0.299->0.653 A-kept 0.886 | revise new 0.917 others |chg| 0.030 worst drop 0.167  [registers allocated 11]
+  106: FAIL   A 0.681 B 0.278->0.757 A-kept 0.217 | revise new 0.750 others |chg| 0.182 worst drop 0.875  [registers allocated 14]
+  107: FAIL   A 0.868 B 0.208->0.556 A-kept 0.239 | revise new 0.792 others |chg| 0.136 worst drop 0.292  [registers allocated 14]
+  108: FAIL   A 0.500 B 0.132->0.528 A-kept -0.296 | revise new 0.958 others |chg| 0.098 worst drop 0.292  [registers allocated 14]
+
+## retain [sr-resQ]
+  101: FAIL   A 0.951 B 0.403->0.618 A-kept 0.543 | revise new 0.292 others |chg| 0.042 worst drop 0.083  [registers allocated 15]
+  102: FAIL   A 0.979 B 0.257->0.826 A-kept 0.155 | revise new 1.000 others |chg| 0.061 worst drop 0.208  [registers allocated 15]
+  103: FAIL   A 0.958 B 0.368->0.576 A-kept 0.645 | revise new 1.000 others |chg| 0.057 worst drop 0.083  [registers allocated 15]
+  104: FAIL   A 0.965 B 0.201->0.660 A-kept 0.379 | revise new 0.875 others |chg| 0.038 worst drop 0.167  [registers allocated 15]
+  105: FAIL   A 0.965 B 0.257->0.521 A-kept 0.386 | revise new 0.958 others |chg| 0.023 worst drop 0.083  [registers allocated 16]
+  106: FAIL   A 0.875 B 0.410->0.771 A-kept 0.659 | revise new 0.958 others |chg| 0.114 worst drop 0.750  [registers allocated 15]
+  107: FAIL   A 0.958 B 0.181->0.931 A-kept 0.069 | revise new 1.000 others |chg| 0.231 worst drop 0.958  [registers allocated 15]
+  108: FAIL   A 0.986 B 0.222->0.562 A-kept 0.318 | revise new 1.000 others |chg| 0.061 worst drop 0.125  [registers allocated 16]
+
+## retain [sr-resQ-cal]
+  101: FAIL   A 0.965 B 0.410->0.757 A-kept 0.486 | revise new 0.958 others |chg| 0.080 worst drop 0.292  [registers allocated 15]
+  102: FAIL   A 0.965 B 0.278->0.931 A-kept 0.020 | revise new 0.958 others |chg| 0.072 worst drop 0.542  [registers allocated 13]
+  103: FAIL   A 0.965 B 0.396->0.903 A-kept 0.153 | revise new 1.000 others |chg| 0.045 worst drop 0.167  [registers allocated 13]
+  104: FAIL   A 0.965 B 0.208->0.896 A-kept 0.063 | revise new 1.000 others |chg| 0.117 worst drop 0.958  [registers allocated 12]
+  105: FAIL   A 0.819 B 0.278->0.951 A-kept 0.637 | revise new 1.000 others |chg| 0.129 worst drop 0.625  [registers allocated 12]
+  106: FAIL   A 0.854 B 0.236->0.875 A-kept 0.378 | revise new 1.000 others |chg| 0.178 worst drop 0.917  [registers allocated 14]
+  107: FAIL   A 0.875 B 0.181->0.979 A-kept 0.045 | revise new 1.000 others |chg| 0.140 worst drop 0.833  [registers allocated 13]
+  108: FAIL   A 0.972 B 0.264->0.729 A-kept 0.111 | revise new 1.000 others |chg| 0.049 worst drop 0.167  [registers allocated 15]
+
+## ladder [hard]
+  101: PASS   A12 0.997 A24 0.319 recycled(A24) 129  [registers allocated 13]
+  102: PASS   A12 0.997 A24 0.358 recycled(A24) 115  [registers allocated 12]
+  103: PASS   A12 0.948 A24 0.328 recycled(A24) 112  [registers allocated 13]
+  104: PASS   A12 0.990 A24 0.358 recycled(A24) 106  [registers allocated 14]
+  105: PASS   A12 0.997 A24 0.358 recycled(A24) 121  [registers allocated 13]
+  106: PASS   A12 0.997 A24 0.349 recycled(A24) 124  [registers allocated 13]
+  107: PASS   A12 0.976 A24 0.398 recycled(A24) 98  [registers allocated 16]
+  108: PASS   A12 0.983 A24 0.391 recycled(A24) 122  [registers allocated 18]
+
+## ladder [living]
+  101: PASS   A12 0.701 A24 0.321 recycled(A24) 129  [registers allocated 13, engaged 13]
+  102: FAIL   A12 0.688 A24 0.306 recycled(A24) 115  [registers allocated 12, engaged 12]
+  103: FAIL   A12 0.653 A24 0.321 recycled(A24) 112  [registers allocated 13, engaged 13]
+  104: PASS   A12 0.771 A24 0.328 recycled(A24) 106  [registers allocated 14, engaged 14]
+  105: FAIL   A12 0.545 A24 0.339 recycled(A24) 121  [registers allocated 13, engaged 13]
+  106: PASS   A12 0.802 A24 0.306 recycled(A24) 124  [registers allocated 13, engaged 13]
+  107: FAIL   A12 0.549 A24 0.316 recycled(A24) 98  [registers allocated 16, engaged 16]
+  108: FAIL   A12 0.590 A24 0.319 recycled(A24) 122  [registers allocated 18, engaged 16]
+
+## ladder [lv-resC]
+  101: FAIL   A12 0.399 A24 0.248 recycled(A24) 0  [registers allocated 16, engaged 16]
+  102: FAIL   A12 0.347 A24 0.271 recycled(A24) 0  [registers allocated 15, engaged 15]
+  103: FAIL   A12 0.389 A24 0.286 recycled(A24) 0  [registers allocated 16, engaged 16]
+  104: FAIL   A12 0.344 A24 0.274 recycled(A24) 0  [registers allocated 16, engaged 16]
+  105: FAIL   A12 0.417 A24 0.283 recycled(A24) 0  [registers allocated 15, engaged 13]
+  106: FAIL   A12 0.476 A24 0.253 recycled(A24) 0  [registers allocated 15, engaged 15]
+  107: FAIL   A12 0.333 A24 0.276 recycled(A24) 0  [registers allocated 16, engaged 16]
+  108: FAIL   A12 0.267 A24 0.269 recycled(A24) 0  [registers allocated 16, engaged 16]
+
+## ladder [lv-resC-cal]
+  101: FAIL   A12 0.417 A24 0.307 recycled(A24) 0  [registers allocated 14, engaged 14]
+  102: FAIL   A12 0.361 A24 0.311 recycled(A24) 0  [registers allocated 13, engaged 13]
+  103: FAIL   A12 0.455 A24 0.219 recycled(A24) 0  [registers allocated 14, engaged 13]
+  104: FAIL   A12 0.434 A24 0.273 recycled(A24) 0  [registers allocated 14, engaged 14]
+  105: FAIL   A12 0.490 A24 0.267 recycled(A24) 0  [registers allocated 13, engaged 13]
+  106: FAIL   A12 0.396 A24 0.245 recycled(A24) 0  [registers allocated 13, engaged 13]
+  107: FAIL   A12 0.441 A24 0.333 recycled(A24) 0  [registers allocated 13, engaged 13]
+  108: FAIL   A12 0.479 A24 0.274 recycled(A24) 0  [registers allocated 15, engaged 14]
+
+## ladder [lv-resQ]
+  101: PASS   A12 0.788 A24 0.372 recycled(A24) 0  [registers allocated 16, engaged 16]
+  102: PASS   A12 0.951 A24 0.389 recycled(A24) 0  [registers allocated 15, engaged 15]
+  103: PASS   A12 0.726 A24 0.299 recycled(A24) 0  [registers allocated 16, engaged 16]
+  104: FAIL   A12 0.663 A24 0.444 recycled(A24) 0  [registers allocated 14, engaged 14]
+  105: PASS   A12 0.750 A24 0.424 recycled(A24) 0  [registers allocated 14, engaged 14]
+  106: PASS   A12 0.781 A24 0.415 recycled(A24) 0  [registers allocated 14, engaged 14]
+  107: PASS   A12 0.896 A24 0.415 recycled(A24) 0  [registers allocated 16, engaged 16]
+  108: FAIL   A12 0.698 A24 0.356 recycled(A24) 0  [registers allocated 16, engaged 16]
+
+## ladder [lv-resQ-cal]
+  101: PASS   A12 0.771 A24 0.443 recycled(A24) 0  [registers allocated 14, engaged 14]
+  102: PASS   A12 0.882 A24 0.455 recycled(A24) 0  [registers allocated 12, engaged 12]
+  103: PASS   A12 0.931 A24 0.309 recycled(A24) 0  [registers allocated 13, engaged 13]
+  104: FAIL   A12 0.681 A24 0.420 recycled(A24) 0  [registers allocated 13, engaged 13]
+  105: FAIL   A12 0.688 A24 0.366 recycled(A24) 0  [registers allocated 12, engaged 12]
+  106: FAIL   A12 0.573 A24 0.321 recycled(A24) 0  [registers allocated 14, engaged 14]
+  107: FAIL   A12 0.681 A24 0.464 recycled(A24) 0  [registers allocated 14, engaged 14]
+  108: PASS   A12 0.826 A24 0.391 recycled(A24) 0  [registers allocated 15, engaged 15]
+
+## ladder [soft]
+  101: PASS   A12 0.924 A24 0.300 recycled(A24) 129  [registers allocated 13]
+  102: PASS   A12 0.882 A24 0.306 recycled(A24) 115  [registers allocated 12]
+  103: PASS   A12 0.774 A24 0.286 recycled(A24) 112  [registers allocated 13]
+  104: PASS   A12 0.785 A24 0.311 recycled(A24) 106  [registers allocated 14]
+  105: PASS   A12 0.993 A24 0.306 recycled(A24) 121  [registers allocated 13]
+  106: PASS   A12 0.993 A24 0.307 recycled(A24) 124  [registers allocated 13]
+  107: PASS   A12 0.830 A24 0.351 recycled(A24) 98  [registers allocated 16]
+  108: FAIL   A12 0.573 A24 0.352 recycled(A24) 122  [registers allocated 18]
+
+## ladder [sr-resC]
+  101: FAIL   A12 0.340 A24 0.278 recycled(A24) 0  [registers allocated 16]
+  102: FAIL   A12 0.368 A24 0.248 recycled(A24) 0  [registers allocated 16]
+  103: FAIL   A12 0.302 A24 0.292 recycled(A24) 0  [registers allocated 16]
+  104: FAIL   A12 0.399 A24 0.257 recycled(A24) 0  [registers allocated 15]
+  105: FAIL   A12 0.368 A24 0.271 recycled(A24) 0  [registers allocated 14]
+  106: FAIL   A12 0.330 A24 0.260 recycled(A24) 0  [registers allocated 15]
+  107: FAIL   A12 0.451 A24 0.316 recycled(A24) 0  [registers allocated 16]
+  108: FAIL   A12 0.167 A24 0.361 recycled(A24) 0  [registers allocated 16]
+
+## ladder [sr-resC-cal]
+  101: FAIL   A12 0.507 A24 0.292 recycled(A24) 0  [registers allocated 13]
+  102: FAIL   A12 0.438 A24 0.281 recycled(A24) 0  [registers allocated 13]
+  103: FAIL   A12 0.358 A24 0.266 recycled(A24) 0  [registers allocated 13]
+  104: FAIL   A12 0.358 A24 0.273 recycled(A24) 0  [registers allocated 13]
+  105: FAIL   A12 0.514 A24 0.285 recycled(A24) 0  [registers allocated 11]
+  106: FAIL   A12 0.354 A24 0.259 recycled(A24) 0  [registers allocated 14]
+  107: FAIL   A12 0.372 A24 0.302 recycled(A24) 0  [registers allocated 14]
+  108: FAIL   A12 0.483 A24 0.306 recycled(A24) 0  [registers allocated 15]
+
+## ladder [sr-resQ]
+  101: FAIL   A12 0.688 A24 0.497 recycled(A24) 0  [registers allocated 15]
+  102: PASS   A12 0.809 A24 0.382 recycled(A24) 0  [registers allocated 15]
+  103: PASS   A12 0.719 A24 0.488 recycled(A24) 0  [registers allocated 16]
+  104: PASS   A12 0.809 A24 0.457 recycled(A24) 0  [registers allocated 14]
+  105: PASS   A12 0.705 A24 0.450 recycled(A24) 0  [registers allocated 14]
+  106: FAIL   A12 0.642 A24 0.398 recycled(A24) 0  [registers allocated 16]
+  107: PASS   A12 0.792 A24 0.486 recycled(A24) 0  [registers allocated 16]
+  108: PASS   A12 0.767 A24 0.441 recycled(A24) 0  [registers allocated 16]
+
+## ladder [sr-resQ-cal]
+  101: FAIL   A12 0.632 A24 0.462 recycled(A24) 0  [registers allocated 13]
+  102: PASS   A12 0.774 A24 0.344 recycled(A24) 0  [registers allocated 13]
+  103: PASS   A12 0.885 A24 0.455 recycled(A24) 0  [registers allocated 14]
+  104: FAIL   A12 0.625 A24 0.420 recycled(A24) 0  [registers allocated 12]
+  105: FAIL   A12 0.566 A24 0.434 recycled(A24) 0  [registers allocated 11]
+  106: PASS   A12 0.816 A24 0.370 recycled(A24) 0  [registers allocated 13]
+  107: PASS   A12 0.903 A24 0.439 recycled(A24) 0  [registers allocated 12]
+  108: PASS   A12 0.806 A24 0.493 recycled(A24) 0  [registers allocated 15]
+
+## similar [hard]
+  101: report A 0.993 A-kept -0.010 worst A drop 1.000 S 0.979 splits 0  [registers allocated 12]
+  102: report A 1.000 A-kept -0.333 worst A drop 1.000 S 0.972 splits 0  [registers allocated 9]
+  103: report A 0.986 A-kept -0.204 worst A drop 1.000 S 0.993 splits 0  [registers allocated 8]
+  104: report A 1.000 A-kept -0.308 worst A drop 1.000 S 1.000 splits 0  [registers allocated 8]
+  105: report A 1.000 A-kept -0.402 worst A drop 1.000 S 0.944 splits 0  [registers allocated 10]
+  106: report A 0.986 A-kept 0.125 worst A drop 1.000 S 0.986 splits 0  [registers allocated 9]
+  107: report A 1.000 A-kept -0.346 worst A drop 1.000 S 0.972 splits 0  [registers allocated 7]
+  108: report A 1.000 A-kept -0.455 worst A drop 1.000 S 1.000 splits 0  [registers allocated 6]
+
+## similar [living]
+  101: report A 0.722 A-kept -0.410 worst A drop 1.000 S 0.896 splits 0  [registers allocated 12, engaged 12]
+  102: report A 0.674 A-kept -0.644 worst A drop 1.000 S 0.993 splits 0  [registers allocated 9, engaged 9]
+  103: report A 0.701 A-kept -0.530 worst A drop 1.000 S 0.833 splits 0  [registers allocated 8, engaged 8]
+  104: report A 0.944 A-kept -0.208 worst A drop 1.000 S 0.979 splits 0  [registers allocated 8, engaged 8]
+  105: report A 0.799 A-kept -0.363 worst A drop 1.000 S 0.868 splits 0  [registers allocated 10, engaged 10]
+  106: report A 0.722 A-kept 0.242 worst A drop 1.000 S 0.826 splits 0  [registers allocated 9, engaged 9]
+  107: report A 0.743 A-kept -0.448 worst A drop 1.000 S 0.924 splits 0  [registers allocated 7, engaged 7]
+  108: report A 0.632 A-kept -0.424 worst A drop 1.000 S 0.736 splits 0  [registers allocated 6, engaged 6]
+
+## similar [lv-resC]
+  101: report A 0.729 A-kept -0.500 worst A drop 1.000 S 0.389 splits 0  [registers allocated 14, engaged 14]
+  102: report A 0.958 A-kept -0.380 worst A drop 1.000 S 0.674 splits 0  [registers allocated 14, engaged 14]
+  103: report A 0.674 A-kept -0.532 worst A drop 1.000 S 0.646 splits 0  [registers allocated 13, engaged 13]
+  104: report A 0.500 A-kept -0.405 worst A drop 1.000 S 0.479 splits 0  [registers allocated 14, engaged 14]
+  105: report A 0.583 A-kept 0.184 worst A drop 1.000 S 0.674 splits 0  [registers allocated 13, engaged 12]
+  106: report A 0.500 A-kept -0.500 worst A drop 1.000 S 0.271 splits 0  [registers allocated 13, engaged 13]
+  107: report A 0.576 A-kept -0.233 worst A drop 1.000 S 0.417 splits 0  [registers allocated 14, engaged 13]
+  108: report A 0.535 A-kept 0.378 worst A drop 0.917 S 0.479 splits 0  [registers allocated 12, engaged 12]
+
+## similar [lv-resC-cal]
+  101: report A 0.819 A-kept -0.453 worst A drop 1.000 S 0.826 splits 0  [registers allocated 12, engaged 12]
+  102: report A 0.993 A-kept -0.352 worst A drop 1.000 S 0.819 splits 0  [registers allocated 9, engaged 9]
+  103: report A 0.667 A-kept -0.574 worst A drop 1.000 S 0.667 splits 0  [registers allocated 8, engaged 8]
+  104: report A 0.667 A-kept -0.091 worst A drop 1.000 S 0.701 splits 0  [registers allocated 7, engaged 7]
+  105: report A 0.653 A-kept -0.169 worst A drop 1.000 S 0.826 splits 0  [registers allocated 9, engaged 9]
+  106: report A 0.660 A-kept -0.264 worst A drop 1.000 S 0.632 splits 0  [registers allocated 10, engaged 10]
+  107: report A 0.562 A-kept -0.268 worst A drop 1.000 S 0.694 splits 0  [registers allocated 8, engaged 8]
+  108: report A 0.993 A-kept -0.252 worst A drop 1.000 S 0.785 splits 0  [registers allocated 8, engaged 8]
+
+## similar [lv-resQ]
+  101: report A 0.986 A-kept -0.183 worst A drop 1.000 S 0.889 splits 0  [registers allocated 14, engaged 16]
+  102: report A 1.000 A-kept -0.371 worst A drop 1.000 S 1.000 splits 0  [registers allocated 15, engaged 15]
+  103: report A 1.000 A-kept -0.309 worst A drop 1.000 S 0.840 splits 0  [registers allocated 14, engaged 15]
+  104: report A 1.000 A-kept -0.312 worst A drop 1.000 S 0.972 splits 0  [registers allocated 14, engaged 14]
+  105: report A 0.861 A-kept -0.393 worst A drop 1.000 S 0.951 splits 0  [registers allocated 13, engaged 16]
+  106: report A 1.000 A-kept -0.138 worst A drop 1.000 S 0.868 splits 0  [registers allocated 11, engaged 16]
+  107: report A 0.861 A-kept -0.137 worst A drop 1.000 S 0.917 splits 0  [registers allocated 15, engaged 16]
+  108: report A 1.000 A-kept -0.233 worst A drop 1.000 S 0.840 splits 0  [registers allocated 13, engaged 14]
+
+## similar [lv-resQ-cal]
+  101: report A 0.854 A-kept -0.208 worst A drop 1.000 S 0.951 splits 0  [registers allocated 13, engaged 16]
+  102: report A 0.854 A-kept -0.369 worst A drop 1.000 S 0.840 splits 0  [registers allocated 10, engaged 15]
+  103: report A 0.882 A-kept -0.366 worst A drop 1.000 S 1.000 splits 0  [registers allocated 9, engaged 15]
+  104: report A 0.833 A-kept -0.400 worst A drop 1.000 S 0.972 splits 0  [registers allocated 8, engaged 13]
+  105: report A 0.826 A-kept -0.131 worst A drop 1.000 S 0.833 splits 0  [registers allocated 9, engaged 15]
+  106: report A 1.000 A-kept -0.321 worst A drop 1.000 S 1.000 splits 0  [registers allocated 10, engaged 16]
+  107: report A 0.979 A-kept -0.250 worst A drop 1.000 S 0.951 splits 0  [registers allocated 10, engaged 16]
+  108: report A 1.000 A-kept -0.241 worst A drop 1.000 S 0.889 splits 0  [registers allocated 10, engaged 14]
+
+## similar [soft]
+  101: report A 0.833 A-kept -0.127 worst A drop 1.000 S 0.965 splits 0  [registers allocated 12]
+  102: report A 0.993 A-kept -0.336 worst A drop 1.000 S 0.979 splits 0  [registers allocated 9]
+  103: report A 0.833 A-kept -0.319 worst A drop 1.000 S 0.993 splits 0  [registers allocated 8]
+  104: report A 0.979 A-kept -0.327 worst A drop 1.000 S 0.903 splits 0  [registers allocated 8]
+  105: report A 1.000 A-kept -0.412 worst A drop 1.000 S 0.944 splits 0  [registers allocated 10]
+  106: report A 0.951 A-kept 0.202 worst A drop 1.000 S 0.979 splits 0  [registers allocated 9]
+  107: report A 0.903 A-kept -0.398 worst A drop 1.000 S 0.944 splits 0  [registers allocated 7]
+  108: report A 0.958 A-kept -0.484 worst A drop 1.000 S 1.000 splits 0  [registers allocated 6]
+
+## similar [sr-resC]
+  101: report A 0.618 A-kept -0.083 worst A drop 0.750 S 0.396 splits 0  [registers allocated 15]
+  102: report A 0.854 A-kept -0.414 worst A drop 1.000 S 0.667 splits 0  [registers allocated 14]
+  103: report A 0.653 A-kept -0.369 worst A drop 1.000 S 0.653 splits 0  [registers allocated 14]
+  104: report A 0.493 A-kept -0.265 worst A drop 1.000 S 0.514 splits 0  [registers allocated 14]
+  105: report A 0.382 A-kept 0.000 worst A drop 1.000 S 0.368 splits 0  [registers allocated 13]
+  106: report A 0.701 A-kept -0.238 worst A drop 0.958 S 0.576 splits 0  [registers allocated 12]
+  107: report A 0.556 A-kept -0.047 worst A drop 1.000 S 0.521 splits 0  [registers allocated 13]
+  108: report A 0.604 A-kept -0.762 worst A drop 0.958 S 0.729 splits 0  [registers allocated 12]
+
+## similar [sr-resC-cal]
+  101: report A 0.854 A-kept -0.305 worst A drop 1.000 S 0.424 splits 0  [registers allocated 13]
+  102: report A 0.840 A-kept -0.365 worst A drop 1.000 S 0.778 splits 0  [registers allocated 10]
+  103: report A 0.764 A-kept -0.346 worst A drop 1.000 S 0.667 splits 0  [registers allocated 10]
+  104: report A 0.910 A-kept -0.394 worst A drop 1.000 S 0.896 splits 0  [registers allocated 9]
+  105: report A 0.597 A-kept 0.136 worst A drop 1.000 S 0.681 splits 0  [registers allocated 9]
+  106: report A 0.681 A-kept -0.483 worst A drop 1.000 S 0.722 splits 0  [registers allocated 10]
+  107: report A 0.868 A-kept -0.307 worst A drop 1.000 S 0.625 splits 0  [registers allocated 10]
+  108: report A 0.500 A-kept -0.667 worst A drop 1.000 S 0.618 splits 0  [registers allocated 10]
+
+## similar [sr-resQ]
+  101: report A 0.951 A-kept -0.248 worst A drop 1.000 S 0.792 splits 0  [registers allocated 14]
+  102: report A 0.979 A-kept -0.369 worst A drop 1.000 S 0.986 splits 0  [registers allocated 14]
+  103: report A 0.958 A-kept -0.255 worst A drop 1.000 S 0.958 splits 0  [registers allocated 14]
+  104: report A 0.965 A-kept -0.421 worst A drop 1.000 S 0.847 splits 0  [registers allocated 13]
+  105: report A 0.965 A-kept -0.376 worst A drop 1.000 S 0.951 splits 0  [registers allocated 12]
+  106: report A 0.875 A-kept -0.482 worst A drop 1.000 S 0.951 splits 0  [registers allocated 13]
+  107: report A 0.958 A-kept -0.356 worst A drop 1.000 S 0.979 splits 0  [registers allocated 13]
+  108: report A 0.986 A-kept -0.282 worst A drop 1.000 S 0.903 splits 0  [registers allocated 14]
+
+## similar [sr-resQ-cal]
+  101: report A 0.965 A-kept -0.262 worst A drop 1.000 S 0.868 splits 0  [registers allocated 12]
+  102: report A 0.965 A-kept -0.376 worst A drop 1.000 S 0.972 splits 0  [registers allocated 10]
+  103: report A 0.965 A-kept -0.234 worst A drop 1.000 S 0.806 splits 0  [registers allocated 10]
+  104: report A 0.965 A-kept -0.463 worst A drop 1.000 S 0.896 splits 0  [registers allocated 9]
+  105: report A 0.819 A-kept -0.388 worst A drop 1.000 S 0.958 splits 0  [registers allocated 7]
+  106: report A 0.854 A-kept -0.451 worst A drop 1.000 S 0.944 splits 0  [registers allocated 11]
+  107: report A 0.875 A-kept -0.416 worst A drop 1.000 S 0.965 splits 0  [registers allocated 8]
+  108: report A 0.972 A-kept -0.222 worst A drop 1.000 S 0.965 splits 0  [registers allocated 9]
+
+## similar [v2]
+  101: report A 0.903 A-kept 0.011 worst A drop 0.917 S 0.861 splits 9  [registers allocated 19]
+  102: report A 0.896 A-kept -0.097 worst A drop 1.000 S 0.944 splits 10  [registers allocated 17]
+  103: report A 0.917 A-kept 0.087 worst A drop 1.000 S 0.924 splits 12  [registers allocated 20]
+  104: report A 0.972 A-kept -0.136 worst A drop 1.000 S 0.993 splits 8  [registers allocated 15]
+  105: report A 0.944 A-kept -0.298 worst A drop 1.000 S 0.889 splits 15  [registers allocated 25]
+  106: report A 0.847 A-kept -0.202 worst A drop 1.000 S 0.931 splits 18  [registers allocated 27]
+  107: report A 0.979 A-kept -0.288 worst A drop 1.000 S 0.951 splits 7  [registers allocated 13]
+  108: report A 0.958 A-kept -0.441 worst A drop 1.000 S 1.000 splits 6  [registers allocated 12]
+
+150 failing (suite, variant, seed): [('memorize', 'living', 102), ('memorize', 'living', 103), ('memorize', 'living', 106), ('memorize', 'living', 107), ('memorize', 'lv-resC', 101), ('memorize', 'lv-resC', 103), ('memorize', 'lv-resC', 104), ('memorize', 'lv-resC', 106), ('memorize', 'lv-resC', 107), ('memorize', 'lv-resC-cal', 103), ('memorize', 'lv-resC-cal', 104), ('memorize', 'lv-resC-cal', 106), ('memorize', 'lv-resC-cal', 107), ('memorize', 'lv-resC-cal', 108), ('memorize', 'sr-resC', 101), ('memorize', 'sr-resC', 103), ('memorize', 'sr-resC', 104), ('memorize', 'sr-resC', 105), ('memorize', 'sr-resC', 107), ('memorize', 'sr-resC', 108), ('memorize', 'sr-resC-cal', 105), ('memorize', 'sr-resC-cal', 106), ('memorize', 'sr-resC-cal', 108), ('retain', 'hard', 107), ('retain', 'hard', 108), ('retain', 'living', 101), ('retain', 'living', 103), ('retain', 'living', 104), ('retain', 'living', 105), ('retain', 'living', 106), ('retain', 'living', 108), ('retain', 'lv-resC', 101), ('retain', 'lv-resC', 102), ('retain', 'lv-resC', 103), ('retain', 'lv-resC', 104), ('retain', 'lv-resC', 105), ('retain', 'lv-resC', 106), ('retain', 'lv-resC', 107), ('retain', 'lv-resC', 108), ('retain', 'lv-resC-cal', 101), ('retain', 'lv-resC-cal', 102), ('retain', 'lv-resC-cal', 103), ('retain', 'lv-resC-cal', 104), ('retain', 'lv-resC-cal', 105), ('retain', 'lv-resC-cal', 106), ('retain', 'lv-resC-cal', 107), ('retain', 'lv-resC-cal', 108), ('retain', 'lv-resQ', 101), ('retain', 'lv-resQ', 102), ('retain', 'lv-resQ', 103), ('retain', 'lv-resQ', 104), ('retain', 'lv-resQ', 105), ('retain', 'lv-resQ', 106), ('retain', 'lv-resQ', 107), ('retain', 'lv-resQ', 108), ('retain', 'lv-resQ-cal', 101), ('retain', 'lv-resQ-cal', 102), ('retain', 'lv-resQ-cal', 103), ('retain', 'lv-resQ-cal', 104), ('retain', 'lv-resQ-cal', 105), ('retain', 'lv-resQ-cal', 106), ('retain', 'lv-resQ-cal', 107), ('retain', 'lv-resQ-cal', 108), ('retain', 'soft', 101), ('retain', 'soft', 103), ('retain', 'soft', 104), ('retain', 'soft', 105), ('retain', 'soft', 107), ('retain', 'soft', 108), ('retain', 'sr-resC', 101), ('retain', 'sr-resC', 102), ('retain', 'sr-resC', 103), ('retain', 'sr-resC', 104), ('retain', 'sr-resC', 105), ('retain', 'sr-resC', 106), ('retain', 'sr-resC', 107), ('retain', 'sr-resC', 108), ('retain', 'sr-resC-cal', 101), ('retain', 'sr-resC-cal', 102), ('retain', 'sr-resC-cal', 103), ('retain', 'sr-resC-cal', 104), ('retain', 'sr-resC-cal', 105), ('retain', 'sr-resC-cal', 106), ('retain', 'sr-resC-cal', 107), ('retain', 'sr-resC-cal', 108), ('retain', 'sr-resQ', 101), ('retain', 'sr-resQ', 102), ('retain', 'sr-resQ', 103), ('retain', 'sr-resQ', 104), ('retain', 'sr-resQ', 105), ('retain', 'sr-resQ', 106), ('retain', 'sr-resQ', 107), ('retain', 'sr-resQ', 108), ('retain', 'sr-resQ-cal', 101), ('retain', 'sr-resQ-cal', 102), ('retain', 'sr-resQ-cal', 103), ('retain', 'sr-resQ-cal', 104), ('retain', 'sr-resQ-cal', 105), ('retain', 'sr-resQ-cal', 106), ('retain', 'sr-resQ-cal', 107), ('retain', 'sr-resQ-cal', 108), ('ladder', 'living', 102), ('ladder', 'living', 103), ('ladder', 'living', 105), ('ladder', 'living', 107), ('ladder', 'living', 108), ('ladder', 'lv-resC', 101), ('ladder', 'lv-resC', 102), ('ladder', 'lv-resC', 103), ('ladder', 'lv-resC', 104), ('ladder', 'lv-resC', 105), ('ladder', 'lv-resC', 106), ('ladder', 'lv-resC', 107), ('ladder', 'lv-resC', 108), ('ladder', 'lv-resC-cal', 101), ('ladder', 'lv-resC-cal', 102), ('ladder', 'lv-resC-cal', 103), ('ladder', 'lv-resC-cal', 104), ('ladder', 'lv-resC-cal', 105), ('ladder', 'lv-resC-cal', 106), ('ladder', 'lv-resC-cal', 107), ('ladder', 'lv-resC-cal', 108), ('ladder', 'lv-resQ', 104), ('ladder', 'lv-resQ', 108), ('ladder', 'lv-resQ-cal', 104), ('ladder', 'lv-resQ-cal', 105), ('ladder', 'lv-resQ-cal', 106), ('ladder', 'lv-resQ-cal', 107), ('ladder', 'soft', 108), ('ladder', 'sr-resC', 101), ('ladder', 'sr-resC', 102), ('ladder', 'sr-resC', 103), ('ladder', 'sr-resC', 104), ('ladder', 'sr-resC', 105), ('ladder', 'sr-resC', 106), ('ladder', 'sr-resC', 107), ('ladder', 'sr-resC', 108), ('ladder', 'sr-resC-cal', 101), ('ladder', 'sr-resC-cal', 102), ('ladder', 'sr-resC-cal', 103), ('ladder', 'sr-resC-cal', 104), ('ladder', 'sr-resC-cal', 105), ('ladder', 'sr-resC-cal', 106), ('ladder', 'sr-resC-cal', 107), ('ladder', 'sr-resC-cal', 108), ('ladder', 'sr-resQ', 101), ('ladder', 'sr-resQ', 106), ('ladder', 'sr-resQ-cal', 101), ('ladder', 'sr-resQ-cal', 104), ('ladder', 'sr-resQ-cal', 105)]

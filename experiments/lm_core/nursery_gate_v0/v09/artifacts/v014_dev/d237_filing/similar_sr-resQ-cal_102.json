@@ -1,0 +1,46 @@
+{
+ "A_pre": 0.2638888888888889,
+ "A_after_A": 0.9652777777777778,
+ "A_after_S": 0.0,
+ "S_after_S": 0.9722222222222222,
+ "A_kept": -0.3762376237623763,
+ "A_worst_drop": 1.0,
+ "routing": {
+  "allocated": 10,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": null,
+  "address": {
+   "searches": 288,
+   "resets": 36,
+   "no_accept": 1,
+   "carved_events": 10,
+   "carved": 10,
+   "mean_resets": 0.125,
+   "no_accept_rate": 0.003472222222222222
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 1.7365686351006555,
+    "other_mean": 0.45179024044514254,
+    "leak": 0.2601626168486889,
+    "reads": 576
+   },
+   "train": {
+    "own_mean": 1.2143773117301147,
+    "other_mean": 0.32803694738179007,
+    "leak": 0.2701276977206023,
+    "reads": 398
+   }
+  }
+ },
+ "pass": null,
+ "seconds": 67.9,
+ "code": {
+  "commit": "390d3393a071064970fd0402e9a557ce188360fd",
+  "v15_modified": [
+   "experiments/lm_core/nursery_gate_v0/v15/trace_arms.py"
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "train_success_native": 0.7152777777777778,
+ "native": 0.8333333333333334,
+ "native_per_cue": {
+  "0": 1.0,
+  "1": 1.0,
+  "2": 0.0,
+  "3": 1.0,
+  "4": 1.0,
+  "5": 1.0
+ },
+ "routing_native": {
+  "allocated": 7,
+  "recycled": 0,
+  "prototypes": 7,
+  "splits": 0,
+  "engaged_registers": null,
+  "address": null,
+  "leak": {
+   "eval": {
+    "own_mean": 1.8966797639460427,
+    "other_mean": 0.8371715451191164,
+    "leak": 0.4413879248531554,
+    "reads": 144
+   },
+   "train": {
+    "own_mean": 0.6561905295467386,
+    "other_mean": 0.4318924803831759,
+    "leak": 0.6581815203604114,
+    "reads": 250
+   }
+  }
+ },
+ "frozen": 0.20138888888888887,
+ "frozen_per_cue": {
+  "0": 0.08333333333333333,
+  "1": 0.20833333333333334,
+  "2": 0.125,
+  "3": 0.25,
+  "4": 0.3333333333333333,
+  "5": 0.20833333333333334
+ },
+ "routing_frozen": {
+  "allocated": 0,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": null,
+  "address": null,
+  "leak": {
+   "eval": {
+    "own_mean": 0.0,
+    "other_mean": 0.0,
+    "leak": null,
+    "reads": 144
+   },
+   "train": {
+    "own_mean": 0.0,
+    "other_mean": 0.0,
+    "leak": null,
+    "reads": 0
+   }
+  }
+ },
+ "train_success_shuffled": 0.22916666666666666,
+ "shuffled": 0.20138888888888892,
+ "shuffled_per_cue": {
+  "0": 0.08333333333333333,
+  "1": 0.20833333333333334,
+  "2": 0.125,
+  "3": 0.2916666666666667,
+  "4": 0.25,
+  "5": 0.25
+ },
+ "routing_shuffled": {
+  "allocated": 7,
+  "recycled": 0,
+  "prototypes": 7,
+  "splits": 0,
+  "engaged_registers": null,
+  "address": null,
+  "leak": {
+   "eval": {
+    "own_mean": 0.2488254264473089,
+    "other_mean": 0.06969718973963962,
+    "leak": 0.28010477359474617,
+    "reads": 144
+   },
+   "train": {
+    "own_mean": 0.24997972673286506,
+    "other_mean": 0.06821365811017593,
+    "leak": 0.2728767608545746,
+    "reads": 428
+   }
+  }
+ },
+ "pass": true,
+ "seconds": 55.2,
+ "code": {
+  "commit": "390d3393a071064970fd0402e9a557ce188360fd",
+  "v15_modified": [
+   "experiments/lm_core/nursery_gate_v0/v15/trace_arms.py"
+  ]
+ }
+}

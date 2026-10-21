@@ -330,3 +330,94 @@ class LVAddressQcalLI(_LockInEP, LVAddressQcal):
 @dataclass
 class LVAddressCcalL4LI(_LockInEP, LVAddressCcalL4):
     """lv-resC-cal-L4 with lock-in EP."""
+
+
+# d241 (DESIGN 11.23): the write threshold and maturity, from calibrate_vigilance.json by the rule declared in 11.23
+# before any d241 run: V_WRITE = the midpoint of own-cue p05 and other-cue p99 for 16-presentation keys (0.5833, 0.4960);
+# N_MATURE = the least calibrated n whose own-cue p05 reaches V_WRITE (n = 8: 0.5508; n = 4: 0.4999).
+V_WRITE = 0.540
+N_MATURE = 8
+
+
+class _MatchTracking:
+    """MATCH TRACKING (DESIGN 11.23; ARTMAP's match tracking; OSCILLATORY_BIOLOGY.md Lesson 9). A failed read is either a
+    revision (the same cue, its outcome changed) or a collision (a different cue filed into a register that holds
+    another memory). The key match tells them apart once a key is mature. A failed read on a register that was MATURE
+    before the trial (n_acc >= N_MATURE) and whose key, as it was before the trial, matches the cue below V_WRITE is a
+    collision. The trial's key update is undone, that register is quenched, and the search runs again with the
+    vigilance raised above its match. The correction is written wherever the new search accepts (a fresh register, or
+    one whose key matches better), and that register takes the key update. If none accepts, nothing is written (W1's
+    rule). A failed read on a young register, or on a mature one matching at V_WRITE or above, is corrected in place as
+    before. Everything up to the trial's outcome (search, key update, read) is the base arm's, step for step, and
+    evaluation is unchanged."""
+    v_write = V_WRITE
+    n_mature = N_MATURE
+    mt_eps = 1e-3
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        if learn:
+            self._undo = (self.organism.C.copy(), self.n_acc.copy(), self.carved.copy(),
+                          self.addr_stats["carved_events"], np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel())
+        return _W1Address.find_or_assign_register(self, cue, mask, learn, rng)
+
+    def after_trial(self, reg, cue, mask, success):
+        undo, self._undo = getattr(self, "_undo", None), None
+        if undo is None or success or not self._accepted:
+            return reg
+        C0, n0, carved0, ce0, c, m = undo
+        if not carved0[reg] or n0[reg] < self.n_mature:
+            return reg
+        regs = self._registers()
+        u = np.where(m, np.exp(1j * c), 0.0)
+        K = C0[np.ix_(regs[reg], np.arange(0, 16))]
+        match = float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
+        if match >= self.v_write:
+            return reg
+        st = self.addr_stats
+        st["mt_events"] = st.get("mt_events", 0) + 1
+        self.organism.C, self.n_acc, self.carved = C0, n0, carved0          # undo the trial's key update
+        st["carved_events"] = ce0
+        self.next_register = int(carved0.sum())
+        mu = self._mu_search.copy()
+        mu[regs[reg]] -= self.search_quench
+        vig = max(self.vigilance, match + self.mt_eps)
+        cue2, mask2 = c[None, :], m[None, :]
+        resets = 0
+        w, rec = self._compete(cue2, mask2, mu, None, first=False)
+        while True:
+            win = self._winner(rec)
+            if not self.carved[win] or self.key_match(c, m, regs[win]) >= vig:
+                ok = True
+                break
+            if resets >= self.max_resets:
+                ok = False
+                break
+            mu = mu.copy()
+            mu[regs[win]] -= self.search_quench
+            resets += 1
+            w, rec = self._compete(cue2, mask2, mu, None, first=False)
+        st["resets"] += resets
+        self._mu_search, self._accepted, self._search_out = mu, ok, (w, rec)
+        if not ok:
+            st["mt_no_accept"] = st.get("mt_no_accept", 0) + 1
+            return reg
+        st["carved_events"] += int(not self.carved[win])
+        self._crm(rec, regs[win], win)
+        self.carved[win] = True
+        self.next_register = int(self.carved.sum())
+        return win
+
+
+@dataclass
+class LVAddressCcalL4MT(_MatchTracking, LVAddressCcalL4):
+    """lv-resC-cal-L4 with match tracking."""
+
+
+@dataclass
+class SRAddressCcalL4MT(_MatchTracking, SRAddressCcalL4):
+    """sr-resC-cal-L4 with match tracking."""
+
+
+@dataclass
+class LVAddressQcalMT(_MatchTracking, LVAddressQcal):
+    """lv-resQ-cal with match tracking."""

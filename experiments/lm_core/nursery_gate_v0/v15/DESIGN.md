@@ -3589,6 +3589,45 @@ Reading if P3 holds: the physics routes but cannot keep stores apart with the W1
 switch) is then aimed at the leak. A pass of lv-resC on memorize and retain on >= 6/8 would mean the physics files
 without the scaffold.
 
+- Results (2026-10-21; 360 runs, all 8 seeds, commit 390d3393a; means over seeds; leak = memorize eval leak; carved =
+  registers carved on memorize; scored by analyze_d237.py):
+
+  | arm | memorize native (pass) | leak | carved | retain pass | B after B | A kept | revise pass | A12 (pass) | A24 | similar A kept / S |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | hard | 0.996 (8/8) | 0.07 | - | 6/8 | 0.98 | 0.88 | 8/8 | 0.985 (8/8) | 0.357 | -0.24 / 0.98 |
+  | soft | 0.931 (8/8) | 0.26 | - | 2/8 | 0.67 | 0.88 | 7/8 | 0.844 (7/8) | 0.315 | -0.28 / 0.96 |
+  | living | 0.698 (4/8) | 0.31 | - | 3/8 | 0.61 | 0.95 | 5/8 | 0.662 (3/8) | 0.319 | -0.35 / 0.88 |
+  | sr-resQ | 0.955 (8/8) | 0.25 | 11.5 | 0/8 | 0.68 | 0.39 | 5/8 | 0.741 (6/8) | 0.450 | -0.35 / 0.92 |
+  | sr-resQ-cal | 0.923 (8/8) | 0.22 | 7.6 | 0/8 | 0.88 | 0.24 | 2/8 | 0.751 (5/8) | 0.427 | -0.35 / 0.92 |
+  | lv-resQ | 0.996 (8/8) | 0.26 | 11.5 | 0/8 | 0.63 | 0.53 | 3/8 | 0.782 (6/8) | 0.389 | -0.26 / 0.91 |
+  | lv-resQ-cal | 0.951 (8/8) | 0.23 | 7.8 | 0/8 | 0.83 | 0.12 | 4/8 | 0.754 (4/8) | 0.396 | -0.29 / 0.93 |
+  | sr-resC | 0.608 (2/8) | 0.94 | 11.5 | 0/8 | 0.37 | 0.73 | 0/8 | 0.341 (0/8) | 0.285 | -0.27 / 0.55 |
+  | sr-resC-cal | 0.752 (5/8) | 0.59 | 8.2 | 0/8 | 0.57 | 0.21 | 4/8 | 0.423 (0/8) | 0.283 | -0.34 / 0.68 |
+  | lv-resC | 0.669 (3/8) | 0.83 | 11.2 | 0/8 | 0.33 | 0.73 | 1/8 | 0.372 (0/8) | 0.270 | -0.25 / 0.50 |
+  | lv-resC-cal | 0.659 (3/8) | 0.67 | 8.1 | 0/8 | 0.56 | 0.23 | 2/8 | 0.434 (0/8) | 0.279 | -0.30 / 0.74 |
+
+  Frozen and shuffled controls sit at 0.22-0.29 in every arm.
+- Declared predictions. P1 HOLDS (sr-resQ 8/8 at both vigilances). P2 FAILS: lv-resQ passes as often as sr-resQ (8
+  vs 8 at both vigilances; native 0.996 vs 0.955 at 0.5). Once the read follows a full competition window, continuous
+  operation costs nothing (d239 locates the living table arm's cost). P3 FAILS as stated: the C arms fail memorize on
+  6, 3, 5 and 5 of 8 seeds with eval leak 0.94, 0.59, 0.83 and 0.67. The leak is there, but at the calibrated vigilance
+  fewer runs fail than predicted. P4 HOLDS: at 0.5 every arm carves more than 6 registers on 8/8 seeds, the A12
+  no-accept rate is 0.12-0.15, and 0.401 carves fewer (7.6-8.2 against 11.2-11.5). P5 HOLDS: no Q or C arm passes
+  retain (0/8 each). P6 HOLDS: Spearman(native, eval leak) = -0.79 over 88 memorize runs.
+- Reading.
+  1. The physics can route. With the scaffold's quench for isolation, W1's addressing (competition, vigilance search,
+     CRM keys) memorizes as well as the table (sr-resQ 0.955, lv-resQ 0.996, soft 0.931).
+  2. Competition alone does not isolate at lam 1 (leak 0.6-0.9), and accuracy falls with leak across every arm (P6).
+     d238 tests the derived switch.
+  3. No arm with physical addressing keeps A through B (retain 0/8; A kept 0.12-0.73). At vigilance 0.5 the arms keep
+     more of A (0.39-0.73) and learn B worse (0.33-0.68). At 0.401 B is learned (0.56-0.88) and A is lost (0.12-0.24).
+     This is the calibration's trade (purity against duplicates) showing up as retention. d240 (11.22) traces where A
+     goes.
+  4. The table arms keep A (0.88-0.95), but soft and living learn B poorly (0.61-0.67). The new memory is written past
+     six trained registers whose leak (soft's retain eval leak 0.45) corrupts its reads.
+  5. Near-copies (similar, overlap 0.8) overwrite A in every arm, the coupling gate included (A kept -0.24 to -0.35).
+     This is v0.13's known limit, which filing does not touch.
+
 ### 11.20 The switch for filing, derived; d238 (predictions committed before the run)
 
 The plan of 11.18 was a latch shape fixed by excitation inside a register. Two findings change it.
@@ -3630,6 +3669,23 @@ The plan of 11.18 was a latch shape fixed by excitation inside a register. Two f
   A pass of Q2-Q3 on the living arm would mean the physics files and keeps old memories with no scaffold isolation, at
   the same leak as the coupling gate. The controller would still hold only the vigilance match, the carved flags, the
   write mask and the supervised target.
+- Results (2026-10-21; 128 runs, commit 2e2cd7cba; columns as 11.19):
+
+  | arm | memorize native (pass) | leak | carved | retain pass | B after B | A kept | revise pass | A12 (pass) | A24 | similar A kept / S |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | sr-resC-L4 | 0.975 (8/8) | 0.13 | 10.8 | 1/8 | 0.66 | 0.61 | 5/8 | 0.782 (8/8) | 0.460 | -0.34 / 0.93 |
+  | sr-resC-cal-L4 | 0.971 (8/8) | 0.12 | 8.1 | 0/8 | 0.89 | 0.28 | 7/8 | 0.782 (7/8) | 0.389 | -0.34 / 0.93 |
+  | lv-resC-L4 | 0.916 (8/8) | 0.13 | 10.2 | 1/8 | 0.73 | 0.63 | 4/8 | 0.795 (6/8) | 0.505 | -0.34 / 0.89 |
+  | lv-resC-cal-L4 | 0.907 (8/8) | 0.12 | 7.2 | 1/8 | 0.91 | 0.49 | 4/8 | 0.832 (8/8) | 0.465 | -0.30 / 0.90 |
+
+- Declared predictions. Q1 HOLDS: eval leak 0.12-0.13 against 0.59-0.94 for the lam-1 twins, the coupling gate's level
+  (hard 0.07; smoke 0.10-0.15). Q2 HOLDS: 8/8 and 8/8 (native 0.971 and 0.907). Q3 FAILS: lv-resC-cal-L4 passes retain on
+  1/8 (lam-1 twin 0/8). It learns B (0.91) and loses A (A kept 0.49). Q4 HOLDS: A12 8/8, mean 0.832.
+- Reading. The derived switch does what it was derived for. At lam* = 4, competition alone isolates the read better
+  than the scaffold's quench (leak 0.12 against 0.22-0.26 for the Q arms), and the physics files single memories with
+  no scaffold isolation (memorize 0.91-0.98; A12 0.78-0.83, the best capacity of any physical arm). It does not keep
+  old memories. Retention fails in every physical arm at both lams, and at lam 4 the leak is already at the gate's
+  level, so the cause is not leak. 11.22 finds it.
 
 ### 11.21 d239: why the living substrate costs the table arm, and theta-cycled EP (predictions committed before the run)
 
@@ -3659,3 +3715,123 @@ Declared predictions:
 
 Reading: R1 without R2 means 11.11's explanation, fixed by the theta-cycled write; R2 without R1 means the
 continuous-operation cost is read carry-over, not EP; both means both.
+
+- Results (2026-10-21; commit a09a478dd; memorize and retain on all 8 seeds; living's row from d237):
+
+  | arm | memorize native (pass) | leak | retain pass | B after B | A kept | revise pass |
+  |---|---|---|---|---|---|---|
+  | living (d237) | 0.698 (4/8) | 0.31 | 3/8 | 0.61 | 0.95 | 5/8 |
+  | living-LI | 0.329 (0/8) | 0.30 | 0/8 | 0.28 | (A barely learned) | 0/8 |
+  | living-long | 0.856 (8/8) | 0.24 | 5/8 | 0.80 | 0.91 | 5/8 |
+  | lv-resQ-cal (d237) | 0.951 (8/8) | 0.23 | 0/8 | 0.83 | 0.12 | 4/8 |
+  | lv-resQ-cal-LI | 0.783 (6/8) | 0.24 | 0/8 | 0.58 | 0.36 | 1/8 |
+  | lv-resC-cal-L4 (d238) | 0.907 (8/8) | 0.12 | 1/8 | 0.91 | 0.49 | 4/8 |
+  | lv-resC-cal-L4-LI | 0.764 (6/8) | 0.13 | 0/8 | 0.61 | 0.51 | 7/8 |
+
+  Paired by seed, living-long beats living on 8/8 (0.79-0.98 against 0.52-0.87). living-LI is at chance on every seed
+  (0.24-0.51).
+- Declared predictions. R1 FAILS (living-LI above living on 0/8). R2 HOLDS (8/8). R3 FAILS: lock-in costs the physical
+  arms 0.17 and 0.14 of memorize native.
+- Why lock-in failed (derive_lockin_bandwidth.py, after the result; artifacts/v014_dev/d239_lockin/bandwidth.json).
+  The prediction's design assumed L follows the nudge at its own relaxation rate (mu_io = 1, so 100 steps). It does
+  not. L units are supercritical oscillators of amplitude ~1, and the nudge, (nu/16) exp(i target), turns their phases
+  against the pull of the engaged register's output bonds. So L relaxes at its phase stiffness, not at mu_io. Measured
+  on living-trained organisms (seeds 101-102, 12 cues), the response to a -nu -> +nu switch rises to 63% in a median
+  680 steps (290-830). For a first-order response with that time constant, the lock-in's periodic regime (half-period
+  200, last 50 recorded) captures 0.11 of the steady contrast, and sequential EP (two 800-step windows, last 200
+  recorded) captures 0.52. A five-fold weaker gradient at the same rate gives the chance-level learning seen. Lock-in
+  needs half-periods of several L time constants (>= ~2000 steps), so at this budget it degenerates to sequential EP.
+  The biology note's Lesson 4 is corrected accordingly: a rhythm that gates learning must be slow against the
+  dynamics it gates. Sequential EP itself captures only half the steady contrast, so its windows are short for L too.
+- Reading.
+  1. The living table arm's deficit (11.11) is read carry-over, not EP drift. With the read taken after an extra
+     engaged clamp window, living memorizes at 0.856 (8/8; settle-and-read soft is 0.931).
+  2. **It also keeps old memories: retain 5/8, A kept 0.91, B 0.80, the first retention pass of a living-substrate arm
+     on most seeds.** The longer read gives B's reads time to escape the previous presentation, so the six trained A
+     registers no longer corrupt B's learning (B 0.61 -> 0.80). The table still files, and the quench still isolates.
+  3. Theta-cycled EP is not a free fix in this body: the teaching signal is too weak for L to follow a fast cycle. A
+     stronger nudge or a slower rhythm would be needed, each with its own cost (EP's small-nudge accuracy, time).
+
+### 11.22 d240: where the first memory goes (a diagnosis, no criterion; probe_d240_retain.py)
+
+d237-d238: every arm with physical addressing memorizes and none keeps A through B. Writes are masked to the routed
+register in every arm, so A can be lost in three ways only:
+- COLLISION: B presentations are accepted into A's registers, and their corrections overwrite A.
+- MISROUTE: at evaluation A's cue wins a register other than its home (the register it read from after A).
+- CROSSTALK: A's cue routes home and A's couplings are intact, but other registers corrupt the read.
+
+The probe replays suite_retain_revise up to A_after_B on the same streams (its baseline equals the recorded A_after_B
+on every run checked) and logs each training presentation's register. It then evaluates A after B on copies of the
+organism:
+- restoreA: A's registers' couplings back to their post-A values.
+- removeB: the registers first used in B back to birth.
+- oracle: each A cue read on its home register with the others quenched.
+- both: restoreA and oracle together.
+
+Results (means over seeds; B->A = the fraction of accepted B presentations filed into an A register):
+
+| arm | seeds | A after A | A after B | restoreA | removeB | oracle | both | home share A -> B (restoreA) | B->A |
+|---|---|---|---|---|---|---|---|---|---|
+| hard | 8 | 0.996 | 0.913 | 0.995 | 0.913 | 0.917 | 0.998 | 0.99 -> 0.99 (0.99) | 0.015 (0-4 of 144) |
+| soft | 8 | 0.931 | 0.852 | 0.918 | 0.861 | 0.854 | 0.919 | 0.99 -> 0.99 (0.99) | 0.015 (0-4 of 144) |
+| lv-resQ-cal | 4 (running) | 0.856 | 0.214 | 0.828 | 0.347 | 0.278 | 0.880 | 0.97 -> 0.87 (0.95) | 0.262 (14-51 of 130-144) |
+
+Reading (the remaining physical arms are still running; the table is completed when they finish):
+1. **The first memory is not forgotten. It is overwritten by collisions.** In every arm, restoring A's own couplings
+   brings A back to its post-A level, and neither removing B's registers nor reading on the home register does. The
+   table arms collide rarely (0-4 B presentations of 144, through prototype matches above theta). Each collision
+   still costs up to 0.2 of A. The supersede loop depresses the register's output bonds by half on every failed
+   re-read and rewrites them toward B's answer, so one collision erases that register's memory. Physical addressing at
+   vigilance 0.401 collides 26% of the time. A B cue faces every mature A register in turn, so the chance that one of
+   them accepts it is far above a single key's false-accept rate (6.9%). Through the key updates, collisions also
+   move A's keys, which causes the misroutes (home share 0.97 -> 0.87, back to 0.95 with A restored).
+2. This is Michael's piano picture, confirmed in the organism: the notes hold their tune in the couplings. They are
+   lost only when a different song is written into the same strings. What is missing is the rule that keeps a new
+   song off strings that already hold one.
+
+### 11.23 d241: a mismatched error starts a new memory (match tracking; predictions committed before the run)
+
+Biology (OSCILLATORY_BIOLOGY.md Lesson 9 and section 5) has a rule for exactly this case. A prediction error on a
+weakly matching memory is novelty: the brain encodes a new trace and leaves the old one intact. Extinction is new
+learning, not erasure (Bouton 2004), and the hippocampus compares match against mismatch (Kumaran & Maguire 2007;
+Lisman & Grace 2005). A prediction error on a strongly matching memory reopens that memory for updating:
+reconsolidation needs a prediction error (Sevenster, Beckers & Kindt 2013). ART's match tracking is the same rule in a
+network: on a predictive error, raise vigilance just above the current match and search again (Carpenter, Grossberg &
+Reynolds 1991).
+
+Rule (physical_filing._MatchTracking). Take a failed read on a register that was MATURE before the trial
+(n_acc >= N_MATURE) and whose pre-trial key matches the cue below V_WRITE. The trial's key update is undone, that
+register is quenched, and the search runs again with vigilance max(0.401, match + 0.001). The correction (the trial's
+EP write and the supersede loop) goes to the register that accepts, which takes the key update, or nowhere if none
+accepts. Successes, young registers and strong matches are handled as before (in place: revision). Evaluation is
+unchanged.
+
+Constants from calibrate_vigilance.json (held-out seeds 201-208, no learning). The rule was declared here before any
+d241 run:
+- V_WRITE = the midpoint of own-cue p05 and other-cue p99 for 16-presentation keys = (0.583 + 0.496)/2 = 0.540.
+- N_MATURE = the least calibrated n whose own-cue p05 reaches V_WRITE = 8 (0.551; n = 4 gives 0.500).
+
+Checks before the run:
+- Until the first match-tracking event the arm is its twin, step for step. --quick memorize and retain on seed 101
+  with lv-resC-cal-L4 give identical results.
+- On a held-out seed (201, retain, sr-resC-cal-L4-MT) the rule fires 13 times in 298 searches, twice with no
+  acceptance. Only the mechanism counts of that run were read.
+
+Arms: lv-resC-cal-L4-MT (primary: competition-only isolation at lam* = 4 on the living substrate), sr-resC-cal-L4-MT,
+and lv-resQ-cal-MT. Their twins are lv-resC-cal-L4 and sr-resC-cal-L4 (d238) and lv-resQ-cal (d237). Suites as d237,
+seeds 101-108, plus the d240 probe on the three MT arms (artifacts/v014_dev/d241_match_tracking/probe).
+
+Declared predictions (scored by analyze_d237.py):
+- M1, old memories still play (primary): lv-resC-cal-L4-MT passes retain (R4: B learned, A keeps >= 80%) on >= 5/8
+  seeds (twin 1/8).
+- M2, the mechanism: every MT arm's mean A kept on retain exceeds its twin's by >= 0.25 (twins 0.49, 0.28, 0.12).
+- M3, no cost to filing: every MT arm keeps its twin's memorize native within 0.05 (means) and passes A12 on at least
+  the twin's count minus 1 (twins 8, 7, 4 of 8).
+- M4, revision intact: every MT arm passes revise on at least the twin's count minus 1 (twins 4, 7, 4 of 8).
+- M5, the damage is gone: in the probe of lv-resC-cal-L4-MT, restoring A's couplings adds < 0.10 to A on >= 6/8 seeds.
+
+Reading. M1, M2 and M5 together would mean the physics files and keeps old memories. The controller would then hold
+two thresholds calibrated from the physics without learning (vigilance and write match), the carved flags and counts,
+the write mask and the supervised target. M2 without M1 would mean collisions were the main loss, but another (B's
+learning, or key drift from collisions that happen to share A's answer) remains. Near-copies (similar) match at or
+above V_WRITE and are revised in place, as designed; similar is reported with no prediction.
