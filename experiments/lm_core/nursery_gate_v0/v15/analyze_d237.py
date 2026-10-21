@@ -134,6 +134,8 @@ def main():
     ap.add_argument("--d248-fresh", dest="d248_fresh", default=os.path.join(ART, "d248_two_level", "fresh"))
     ap.add_argument("--d249", default=os.path.join(ART, "d249_merge", "dev"))
     ap.add_argument("--d249-fresh", dest="d249_fresh", default=os.path.join(ART, "d249_merge", "fresh"))
+    ap.add_argument("--d250", default=os.path.join(ART, "d250_evidence_gate", "dev"))
+    ap.add_argument("--d250-fresh", dest="d250_fresh", default=os.path.join(ART, "d250_evidence_gate", "fresh"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -493,6 +495,35 @@ def main():
                   f"{fe_['revise']} -> {'HOLDS' if c3 else 'FAILS'}")
             print(f"C4 FEMS mean A kept >= 0.85 (dev): {fmt(p['kept'], 2)} -> "
                   f"{'HOLDS' if (p['kept'] or 0) >= 0.85 else 'FAILS'}")
+            r50, r50f = load(a.d250), load(a.d250_fresh)
+            if r50:
+                G = "lv-resC-cal-L4-MV583-FEMSG"
+                print("\n== d250 (evidence-gated revision) ==")
+                show(table(r50, [G]))
+                q = stats48(r50, G, SEEDS)
+                ret = [r50[("retain", G, s)] for s in SEEDS if ("retain", G, s) in r50]
+                kept = [r["A_kept"] for r in ret]
+                ad = [(r["routing"].get("address") or {}) for r in ret]
+                print(f"{G}: retain {q['retain']}/{q['n']}, A kept {[round(k, 2) for k in kept]}, B {q['B']}, no-accepts "
+                      f"{q['noacc']}, gate refiled/held/opened {[(d.get('eg_refiled', 0), d.get('eg_held', 0), d.get('eg_opened', 0)) for d in ad]}, "
+                      f"revise {q['revise']}/{q['n']} (new rule {[round(r['revision']['changed_new_rule'], 2) for r in ret]}); "
+                      f"memorize {fmt(q['native'])} carved {q['carved']}; A12 {[round(x, 3) for x in q['a12']]}")
+                e1 = sum(k >= 0.85 for k in kept) >= 7
+                print(f"E1 A kept >= 0.85 on >= 7/8 dev: {sum(k >= 0.85 for k in kept)}/{len(kept)} (FEMS "
+                      f"{sum(r49[('retain', FEMS, s)]['A_kept'] >= 0.85 for s in SEEDS)}) -> {'HOLDS' if e1 else 'FAILS'}")
+                print(f"E2a dev retain >= 7/8: {q['retain']}/{q['n']} -> {'HOLDS' if q['retain'] >= 7 and q['n'] == 8 else 'FAILS'}")
+                if r50f:
+                    qf = stats48(r50f, G, list(range(165, 173)))
+                    print(f"E2b fresh (165-172) retain >= 6/8 with A kept >= 0.90: {qf['retain']}/{qf['n']}, "
+                          f"{fmt(qf['kept'], 2)}, B {qf['B']}, no-accepts {qf['noacc']}, memorize {fmt(qf['native'])} -> "
+                          f"{'HOLDS' if qf['retain'] >= 6 and (qf['kept'] or 0) >= 0.90 and qf['n'] == 8 else 'FAILS'}")
+                print(f"E3 revise >= FEMS - 1: {q['revise']} vs {p['revise']} -> {'HOLDS' if q['revise'] >= p['revise'] - 1 else 'FAILS'}")
+                mb, mbp = float(np.mean(q["B"])), float(np.mean(p["B"]))
+                e4 = None not in (q["native"], p["native"]) and q["native"] >= p["native"] - 0.05 and \
+                    sum(x >= 0.70 for x in q["a12"]) >= 6 and mb >= mbp - 0.05
+                print(f"E4 memorize >= FEMS - 0.05, A12 >= 0.70 on >= 6/8, B >= FEMS - 0.05: {fmt(q['native'])} vs "
+                      f"{fmt(p['native'])}, {sum(x >= 0.70 for x in q['a12'])}/{len(q['a12'])}, B {mb:.3f} vs {mbp:.3f} -> "
+                      f"{'HOLDS' if e4 else 'FAILS'}")
         for name, v, seeds in (("F3b", F, list(range(141, 149))), ("FE3b", FE, list(range(149, 157)))):
             ff = stats48(r48f, v, seeds) if r48f else {"n": 0}
             if ff["n"]:

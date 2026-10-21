@@ -4336,3 +4336,73 @@ Next:
   EvidenceGatedRevision.lean and the v0.10 CUSUM rule. A one-off conflicting presentation would then be filed
   elsewhere, while a real revision (the same cue failing again and again) still rewrites.
 - The first part needs sharper keys (more units per register, or more cue sites).
+
+### 11.32 d250: evidence-gated revision of consolidated registers (predictions committed before the run)
+
+Michael's call (2026-10-21): "lets try the evidence gated revision."
+
+The canon:
+- EvidenceGatedRevision.lean (v10 D39) defines a reset-CUSUM, a Wald SPRT of "the rule changed" against "a stable
+  memory failing at its base rate eps":
+  - a failure of the remembered action adds log(1/eps), and a success resets the statistic;
+  - the memory reopens at log(1/alpha), with alpha = 0.01;
+  - a stable memory opens a given window with probability <= alpha (gate_window_le_alpha).
+- The v10 referee (DESIGN P2-2) found the flaw d249 hit. Laplace eps falls below alpha after about 100 clean trials,
+  so k = 1, and one misrouted failure from a NEW stimulus reopens a mature memory (seeds 52 and 54 lost A cues that
+  way). The proposed fixes, never tested:
+  1. cap the increment at log(1/alpha)/2, so k >= 2;
+  2. attribute evidence only to presentations whose identity matches the memory's stimulus.
+
+**Mechanism** (physical_filing._EvidenceGate, both fixes). It acts when a register that was MATURE before the trial
+reads the wrong answer:
+- **Collision.** The presentation matched the register's pre-trial key below the calibrated own-cue median for its
+  age (OWN_P50; 0.700 at 16 presentations), so it does not look like the memory's own cue.
+  - The trial's key update is undone.
+  - The presentation is filed elsewhere by the two-level search, which may not use this register (_FamiliarityFiling
+    with _exclude). The correction goes there.
+- **Evidence.** The match is at or above the median.
+  - S adds min(log(1/eps), log(1/alpha)/2). Here eps is the register's Laplace rate over its routed own-looking trials
+    since maturity.
+  - A success resets S.
+  - At S >= log(1/alpha) the register is revised in place, as before (the supersede loop).
+  - Below that, the key update is undone and nothing is written (held).
+- Young registers are corrected as before, and evaluation is unchanged. A register's evidence is cleared when it is
+  freed.
+
+**Check on held-out seeds 201-208** (derive_evidence_gate.py; the exact retain + revise suite; expectation committed in
+3b483d20c; a mechanism check, not a test):
+
+| arm | retain | revise | A kept | revised cue on its new rule |
+|---|---|---|---|---|
+| FEMS | 6/8 | 7/8 | 0.74 1.03 0.72 0.80 1.01 1.00 1.00 0.99 | 0.92-1.00 |
+| FEMSG | 8/8 | 6/8 | 1.00 1.01 0.99 1.00 0.98 1.00 1.00 1.00 | 0.54 0.50 0.92 0.71 0.96 1.00 1.00 1.00 |
+
+- Gate events per run: 3-20 collisions refiled, 3-23 own-looking failures held, 0-1 gates opened.
+- Expectations:
+  - "A kept >= FEMS - 0.02 on every seed" FAILS by 0.01 on seed 205 (0.98 against 1.01).
+  - "A kept >= 0.85 on >= 7/8" holds (8/8).
+  - "Revise >= FEMS - 1" holds (6 against 7).
+  - "A gate opens in every passing revision" FAILS. Seeds 206 and 207 revise with no opening: the revised cue's first
+    failure looked like a collision, was refiled into a new register with the new answer, and that register then won
+    the cue.
+- Reading: the gate removes the one-off rewrites (A kept >= 0.98 on every held-out seed). It slows genuine revision,
+  because half of a revised cue's failures look like collisions, and a refiled copy can leave the old register
+  unrevised.
+
+Arm: lv-resC-cal-L4-MV583-FEMSG. Twin: FEMS (d249).
+- Dev seeds 101-108 run retain, memorize and ladder.
+- FRESH seeds 165-172, never used in v15, run retain and memorize.
+
+Declared predictions (analyze_d237.py):
+- E1, protection: A kept >= 0.85 on >= 7/8 dev seeds (FEMS: 5/8, with 0.79-0.80 on three).
+- E2, retention:
+  - E2a: retain >= 7/8 dev.
+  - E2b: retain >= 6/8 fresh with mean A kept >= 0.90.
+- E3, revision cost bounded: revise passes >= FEMS's dev count - 1 (7 - 1 = 6).
+- E4, no cost elsewhere:
+  - memorize native >= FEMS's - 0.05;
+  - A12 >= 0.70 on >= 6/8 dev seeds;
+  - mean B after B >= FEMS's - 0.05 (0.93 - 0.05).
+
+Risk stated in advance: revision. A revised cue's failures are split between held (no write) and refiled (a copy with
+the new answer), so the old register may keep the old answer through the 10 revision episodes.
