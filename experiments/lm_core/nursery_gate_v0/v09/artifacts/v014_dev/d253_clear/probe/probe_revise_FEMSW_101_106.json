@@ -1,0 +1,341 @@
+[
+ {
+  "seed": 101,
+  "cue": 2,
+  "old_home": 14,
+  "old_action": 1,
+  "new_action": 0,
+  "episodes": [
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   },
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   },
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   },
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   },
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   },
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   },
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   },
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   },
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   },
+   {
+    "routed": 14,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 14,
+    "S_old": null
+   }
+  ],
+  "eval_routes": {
+   "14": 22,
+   "0": 2
+  },
+  "new_rule_score": 0.375,
+  "routed_registers": {
+   "14": {
+    "overlap_with_old": 1.0,
+    "answer": 0,
+    "n_acc": 30
+   },
+   "0": {
+    "overlap_with_old": 0.681,
+    "answer": 0,
+    "n_acc": 9
+   }
+  },
+  "collateral": {
+   "cue": 26,
+   "drop": 0.083,
+   "before": 0.333,
+   "after": 0.25,
+   "routes_before": {
+    "2": 23,
+    "7": 1
+   },
+   "routes_after": {
+    "2": 23,
+    "7": 1
+   },
+   "after_routes_written_in_revision": [],
+   "after_answers": {
+    "2": 1,
+    "7": 1
+   },
+   "rule": 1
+  },
+  "b_fail": {
+   "26": {
+    "rule": 1,
+    "routes": {
+     "2": {
+      "n": 23,
+      "answer": 1,
+      "n_acc": 23,
+      "A_cues_homed": {}
+     },
+     "7": {
+      "n": 1,
+      "answer": 1,
+      "n_acc": 2,
+      "A_cues_homed": {}
+     }
+    }
+   }
+  },
+  "eg_old_before": {},
+  "addr_B_phase": {
+   "searches": 144.0,
+   "resets": 14.0,
+   "no_accept": 0.0,
+   "carved_events": 10.0,
+   "familiar": 134.0,
+   "merges": 1.0,
+   "evictions": 4.0
+  }
+ },
+ {
+  "seed": 106,
+  "cue": 2,
+  "old_home": 11,
+  "old_action": 1,
+  "new_action": 0,
+  "episodes": [
+   {
+    "routed": 5,
+    "routed_is_old": false,
+    "success": false,
+    "gate": [],
+    "written_to": 5,
+    "S_old": null
+   },
+   {
+    "routed": 11,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 11,
+    "S_old": null
+   },
+   {
+    "routed": 11,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 11,
+    "S_old": null
+   },
+   {
+    "routed": 11,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 11,
+    "S_old": null
+   },
+   {
+    "routed": 6,
+    "routed_is_old": false,
+    "success": true,
+    "gate": [],
+    "written_to": 6,
+    "S_old": null
+   },
+   {
+    "routed": 11,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 11,
+    "S_old": null
+   },
+   {
+    "routed": 11,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 11,
+    "S_old": null
+   },
+   {
+    "routed": 11,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 11,
+    "S_old": null
+   },
+   {
+    "routed": 11,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 11,
+    "S_old": null
+   },
+   {
+    "routed": 11,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [],
+    "written_to": 11,
+    "S_old": null
+   }
+  ],
+  "eval_routes": {
+   "11": 24
+  },
+  "new_rule_score": 0.08333333333333333,
+  "routed_registers": {
+   "11": {
+    "overlap_with_old": 1.0,
+    "answer": 0,
+    "n_acc": 33
+   }
+  },
+  "collateral": {
+   "cue": 24,
+   "drop": 0.75,
+   "before": 1.0,
+   "after": 0.25,
+   "routes_before": {
+    "5": 23,
+    "6": 1
+   },
+   "routes_after": {
+    "5": 22,
+    "6": 2
+   },
+   "after_routes_written_in_revision": [
+    5,
+    6
+   ],
+   "after_answers": {
+    "5": 1,
+    "6": 0
+   },
+   "rule": 1
+  },
+  "b_fail": {
+   "26": {
+    "rule": 3,
+    "routes": {
+     "5": {
+      "n": 1,
+      "answer": 1,
+      "n_acc": 25,
+      "A_cues_homed": {}
+     },
+     "2": {
+      "n": 22,
+      "answer": 3,
+      "n_acc": 24,
+      "A_cues_homed": {}
+     },
+     "10": {
+      "n": 1,
+      "answer": 2,
+      "n_acc": 24,
+      "A_cues_homed": {
+       "3": 2
+      }
+     }
+    }
+   },
+   "28": {
+    "rule": 0,
+    "routes": {
+     "9": {
+      "n": 22,
+      "answer": 0,
+      "n_acc": 19,
+      "A_cues_homed": {}
+     },
+     "13": {
+      "n": 1,
+      "answer": 0,
+      "n_acc": 1,
+      "A_cues_homed": {}
+     },
+     "11": {
+      "n": 1,
+      "answer": 1,
+      "n_acc": 25,
+      "A_cues_homed": {
+       "2": 1
+      }
+     }
+    }
+   }
+  },
+  "eg_old_before": {},
+  "addr_B_phase": {
+   "searches": 144.0,
+   "resets": 42.0,
+   "no_accept": 2.0,
+   "carved_events": 11.0,
+   "familiar": 131.0,
+   "evictions": 3.0
+  }
+ }
+]

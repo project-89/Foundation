@@ -4846,3 +4846,58 @@ Risks stated in advance:
   the next rewrite.
 
 Order: dev (both W arms), then fresh (all four arms). At most 8 workers.
+
+Results (commit 3bc09f456; run.sh in d253_clear; 112 runs):
+
+| seeds | arm | retain | A kept (min) | B (mean) | revise | gate opened (runs) | memorize | A12 |
+|---|---|---|---|---|---|---|---|---|
+| dev | FEMSG-W | 6/8 | 0.79 | 0.92 | 4/8 (0.88 0.33 0.50 0.92 0.88 0.04 0.79 0.46) | 7/8 | 0.993 | 6/8 |
+| dev | FEMSG | 8/8 | 0.96 | 0.92 | 4/8 | 4/8 | 0.965 | 7/8 |
+| dev | FEMS-W | 5/8 | 0.76 | 0.93 | 5/8 | - | 0.997 | 7/8 |
+| dev | FEMS | 5/8 | 0.79 | 0.93 | 7/8 | - | 0.991 | - |
+| fresh 181-188 | FEMSG-W | 6/8 | 0.78 | 0.87 | **7/8** (0.75 0.83 0.42 0.83 0.79 0.83 0.92 0.83) | 8/8 | 0.998 | - |
+| fresh | FEMSG | 8/8 | 0.97 | 0.94 | 3/8 | 6/8 | 0.998 | - |
+| fresh | FEMS-W | 8/8 | 0.80 | 0.94 | 7/8 | - | 0.989 | - |
+| fresh | FEMS | 7/8 | 0.80 | 0.96 | 8/8 | - | 0.991 | - |
+
+Declared predictions:
+- **K1 FAILS**: dev 4 against FEMS's 7 - 1. Fresh holds: 7 against 8 - 1.
+- **K2 FAILS**: dev 4 against 4. Fresh 7 against 3.
+- **K3 FAILS**: retain 6/8 dev and 6/8 fresh.
+- **K4 FAILS**: A kept >= 0.85 on 6/8 dev and 7/8 fresh.
+- **K5 FAILS** on fresh B: 0.866 against 0.935 - 0.05. Memorize, A12 6/8 and dev B hold.
+- **S1 FAILS**: FEMS-W revises 5 against 7 (dev) and 7 against 8 (fresh).
+- **S2 HOLDS**: FEMS-W retains 5 against 5 (dev) and 8 against 7 (fresh).
+- **M1 HOLDS**: FEMSG-W's gate opens on 7/8 dev runs (FEMSG 4/8) and on 8/8 fresh.
+
+**The clear fails its test.** It does what 11.35-11.36 derived: the old home takes the practice failures, and the gate
+opens on it. Revision then improves on fresh (3/8 to 7/8) but not on dev (4/8 to 4/8), and retention falls to 6/8 on
+both sets.
+
+Why (probe_d250_revise.py on the failing dev seeds, logged after the score; d253_clear/probe/):
+- **FEMSG-W, seeds 102, 103, 106 and 108.** The old home took 9-10 of the 10 practice trials on every seed (before the
+  clear, copies took them). Revision is now limited by the gate's speed:
+  - An opening needs three own-looking failures without a success between them. Two give 4.44-4.55, short of
+    log(1/alpha) = 4.61, because the second increment uses the risen Laplace eps.
+  - Half the failures are refiled. They neither add evidence nor reset it.
+  - FEMSG resets S on opening (11.32's porting error). So each seed got one rewrite, at episode 4-8, and none after.
+    One rewrite of a 23-30-presentation register leaves it reading the new answer 4-50% of the time. On 102 its
+    bond-decoded answer is now neither the old nor the new one (0, against old 1 and new 3).
+- **FEMS-W, seeds 101 and 106.**
+  - On 101 the old home took all 10 trials and was corrected every time. It reads the new answer 38% of the time at
+    test (FEMS without the clear: 1.00).
+  - On 106 two practice presentations routed to OTHER cues' registers (5 and 6). FEMS has no gate, so their
+    corrections wrote the new answer there (worst drop 0.75).
+  - Incumbency was also stabilizing practice: back-to-back presentations of the same cue stayed on the register that
+    won the first. Without it, every presentation is a fresh, noisy key race.
+
+Reading:
+1. **The derivation holds, but the fix is too blunt.** Incumbency does two things:
+   - it lets one refiled copy capture a cue (11.35);
+   - it holds a cue on its register against noisy misroutes during back-to-back presentations.
+   Erasing it between every pair of presentations removes both. What helps (the old home takes its own failures) and
+   what costs (misroutes, collateral, retention) then net to dev 0, fresh +4, and retention -2 on each set.
+2. **With the copy race gone, the next bottleneck on dev is the gate's speed.** This is the porting error 11.32 found
+   and G2 corrected (stay open until a success; every remembered-action failure counts), plus the threshold that needs
+   three own-looking failures.
+3. The clear is not claimed. FEMSG (d250) stays the standing arm.

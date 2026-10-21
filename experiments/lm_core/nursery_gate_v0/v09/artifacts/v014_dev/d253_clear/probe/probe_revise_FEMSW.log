@@ -1,0 +1,30 @@
+seed 101: cue 2 old home 14 (action 1 -> 0); new-rule score 0.38; evaluation routes {14: 22, 0: 2}; {14: {'overlap_with_old': 1.0, 'answer': 0, 'n_acc': 30}, 0: {'overlap_with_old': 0.681, 'answer': 0, 'n_acc': 9}}
+   ep 1: routed 14 (old) success False gate [] written to 14 S_old None
+   ep 2: routed 14 (old) success False gate [] written to 14 S_old None
+   ep 3: routed 14 (old) success False gate [] written to 14 S_old None
+   ep 4: routed 14 (old) success False gate [] written to 14 S_old None
+   ep 5: routed 14 (old) success True gate [] written to 14 S_old None
+   ep 6: routed 14 (old) success True gate [] written to 14 S_old None
+   ep 7: routed 14 (old) success False gate [] written to 14 S_old None
+   ep 8: routed 14 (old) success True gate [] written to 14 S_old None
+   ep 9: routed 14 (old) success False gate [] written to 14 S_old None
+   ep 10: routed 14 (old) success False gate [] written to 14 S_old None
+   old home's evidence state before revision: {}
+   collateral: {'cue': 26, 'drop': 0.083, 'before': 0.333, 'after': 0.25, 'routes_before': {2: 23, 7: 1}, 'routes_after': {2: 23, 7: 1}, 'after_routes_written_in_revision': [], 'after_answers': {2: 1, 7: 1}, 'rule': 1}
+   B cues failing evaluation: {26: {'rule': 1, 'routes': {2: {'n': 23, 'answer': 1, 'n_acc': 23, 'A_cues_homed': {}}, 7: {'n': 1, 'answer': 1, 'n_acc': 2, 'A_cues_homed': {}}}}}
+   gate counters during B training: {}
+seed 106: cue 2 old home 11 (action 1 -> 0); new-rule score 0.08; evaluation routes {11: 24}; {11: {'overlap_with_old': 1.0, 'answer': 0, 'n_acc': 33}}
+   ep 1: routed 5 success False gate [] written to 5 S_old None
+   ep 2: routed 11 (old) success False gate [] written to 11 S_old None
+   ep 3: routed 11 (old) success False gate [] written to 11 S_old None
+   ep 4: routed 11 (old) success True gate [] written to 11 S_old None
+   ep 5: routed 6 success True gate [] written to 6 S_old None
+   ep 6: routed 11 (old) success False gate [] written to 11 S_old None
+   ep 7: routed 11 (old) success True gate [] written to 11 S_old None
+   ep 8: routed 11 (old) success False gate [] written to 11 S_old None
+   ep 9: routed 11 (old) success True gate [] written to 11 S_old None
+   ep 10: routed 11 (old) success False gate [] written to 11 S_old None
+   old home's evidence state before revision: {}
+   collateral: {'cue': 24, 'drop': 0.75, 'before': 1.0, 'after': 0.25, 'routes_before': {5: 23, 6: 1}, 'routes_after': {5: 22, 6: 2}, 'after_routes_written_in_revision': [5, 6], 'after_answers': {5: 1, 6: 0}, 'rule': 1}
+   B cues failing evaluation: {26: {'rule': 3, 'routes': {5: {'n': 1, 'answer': 1, 'n_acc': 25, 'A_cues_homed': {}}, 2: {'n': 22, 'answer': 3, 'n_acc': 24, 'A_cues_homed': {}}, 10: {'n': 1, 'answer': 2, 'n_acc': 24, 'A_cues_homed': {3: 2}}}}, 28: {'rule': 0, 'routes': {9: {'n': 22, 'answer': 0, 'n_acc': 19, 'A_cues_homed': {}}, 13: {'n': 1, 'answer': 0, 'n_acc': 1, 'A_cues_homed': {}}, 11: {'n': 1, 'answer': 1, 'n_acc': 25, 'A_cues_homed': {2: 1}}}}}
+   gate counters during B training: {}

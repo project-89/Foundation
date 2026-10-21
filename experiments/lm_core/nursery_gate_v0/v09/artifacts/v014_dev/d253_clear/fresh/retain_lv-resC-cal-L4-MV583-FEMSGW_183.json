@@ -1,0 +1,76 @@
+{
+ "A_pre": 0.21527777777777776,
+ "train_success_A": 0.8888888888888888,
+ "A_after_A": 1.0,
+ "B_pre": 0.2152777777777778,
+ "train_success_B": 0.5277777777777778,
+ "B_after_B": 0.5972222222222222,
+ "A_after_B": 0.9861111111111112,
+ "A_kept": 0.9823008849557523,
+ "retain_pass": false,
+ "revision": {
+  "cue": 1,
+  "new_action": 1,
+  "train_success_curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "changed_new_rule": 0.4166666666666667,
+  "others_mean_abs_change": 0.037878787878787866,
+  "worst_drop": 0.0
+ },
+ "revise_pass": false,
+ "routing": {
+  "allocated": 16,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": 15,
+  "address": {
+   "searches": 319,
+   "resets": 37,
+   "no_accept": 5,
+   "carved_events": 21,
+   "familiar": 293,
+   "eg_held": 15,
+   "merges": 1,
+   "eg_refiled": 21,
+   "eg_refile_none": 5,
+   "evictions": 4,
+   "eg_opened": 1,
+   "carved": 16,
+   "mean_resets": 0.11598746081504702,
+   "no_accept_rate": 0.01567398119122257
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 1.024899415216019,
+    "other_mean": 0.3468221159184433,
+    "leak": 0.3383962472506078,
+    "reads": 1008
+   },
+   "train": {
+    "own_mean": 0.6240287043374549,
+    "other_mean": 0.39828991146658327,
+    "leak": 0.6382557544199132,
+    "reads": 588
+   }
+  }
+ },
+ "pass": false,
+ "seconds": 97.2,
+ "code": {
+  "commit": "3bc09f45616fa88661f1ddc068b7c1689dc73fdc",
+  "v15_modified": [
+   "experiments/lm_core/nursery_gate_v0/v15/trace_arms.py"
+  ]
+ }
+}
