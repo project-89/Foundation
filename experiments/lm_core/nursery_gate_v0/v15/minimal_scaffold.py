@@ -168,11 +168,13 @@ class MinimalScaffold:
             yield
             return
         org = self.organism
-        C_orig = org.C.copy()
+        C_orig = org.C
+        C_gated = C_orig.copy()          # gate a copy: zeroing org.C in place would corrupt any held reference to it
         for m, units in enumerate(self._registers()):
             if m != register:
-                org.C[units, :] = 0.0
-                org.C[:, units] = 0.0
+                C_gated[units, :] = 0.0
+                C_gated[:, units] = 0.0
+        org.C = C_gated
         try:
             yield
         finally:

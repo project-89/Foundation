@@ -1,0 +1,375 @@
+code: {'commit': '3c393a1bda070481bccb172f82887a3d4639c84a', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done EDGE0      105 (746.9s)
+done EDGE0      103 (747.1s)
+done EDGE0      101 (756.5s)
+done EDGE0      102 (770.0s)
+done EDGE0      106 (771.6s)
+done EDGE0      104 (792.3s)
+done EDGE0      107 (747.0s)
+done EDGE0      108 (761.5s)
+done EDGE0.5    102 (752.5s)
+done EDGE0.5    103 (753.7s)
+done EDGE0.5    101 (799.5s)
+done EDGE0.5    104 (772.3s)
+done EDGE0.5    106 (811.5s)
+done EDGE0.5    105 (830.6s)
+done EDGE0.5    108 (812.2s)
+done EDGE0.9    101 (836.5s)
+done EDGE0.9    102 (830.7s)
+done EDGE0.5    107 (876.0s)
+done EDGE0.9    104 (782.1s)
+done EDGE0.9    103 (786.7s)
+done EDGE0.9    105 (773.2s)
+done EDGE0.9    106 (800.9s)
+done EDGE0.9    108 (800.9s)
+done EDGE0.9    107 (818.3s)
+done EDGE1.6    102 (776.6s)
+done EDGE1.6    103 (781.3s)
+done EDGE1.6    101 (795.3s)
+done EDGE1.6    104 (773.3s)
+done EDGE1.6    106 (763.3s)
+done W1         101 (114.8s)
+done EDGE1.6    105 (828.2s)
+done W1         102 (111.4s)
+done W1         103 (109.6s)
+done W1         104 (118.2s)
+done W1         105 (121.7s)
+done W1         106 (117.3s)
+done W1         107 (119.1s)
+done W1         108 (120.2s)
+done HOPF_sub   101 (123.0s)
+done HOPF_sub   102 (115.8s)
+done HOPF_sub   103 (110.4s)
+done HOPF_sub   104 (117.2s)
+done HOPF_sub   105 (119.4s)
+done HOPF_sub   106 (115.1s)
+done HOPF_sub   107 (114.0s)
+done HOPF_sub   108 (122.2s)
+done EDGE1.6    107 (629.0s)
+done HOPF-0.5   101 (129.4s)
+done EDGE1.6    108 (634.3s)
+done HOPF-0.5   102 (124.4s)
+done HOPF-0.5   103 (123.3s)
+done HOPF-0.5   104 (119.4s)
+done HOPF-0.5   105 (119.1s)
+done HOPF-0.5   107 (118.0s)
+done HOPF-0.5   106 (123.4s)
+done HOPF-0.5   108 (119.8s)
+done HOPF-0.2   101 (117.4s)
+done HOPF-0.2   102 (120.3s)
+done HOPF-0.2   103 (120.1s)
+done HOPF-0.2   104 (118.0s)
+done HOPF-0.2   105 (125.7s)
+done HOPF-0.2   106 (114.2s)
+done HOPF-0.2   107 (114.8s)
+done HOPF-0.2   108 (117.9s)
+done HOPF-0.05  101 (122.6s)
+done HOPF-0.05  102 (121.5s)
+done HOPF-0.05  103 (123.7s)
+done HOPF-0.05  105 (119.3s)
+done HOPF-0.05  104 (122.6s)
+done HOPF-0.05  106 (122.5s)
+done HOPF-0.05  107 (122.6s)
+done HOPF-0.05  108 (128.3s)
+done HOPF0      101 (128.0s)
+done HOPF0      102 (121.6s)
+done HOPF0      103 (119.5s)
+done HOPF0      104 (120.3s)
+done HOPF0      105 (111.5s)
+done HOPF0      106 (117.5s)
+done HOPF0      108 (110.0s)
+done HOPF0      107 (116.1s)
+
+## W1 (8 organisms): <a^2>_H 0.130 beta_eff 0.000 | free A(t) 1/e (own ref) censored (censored 7/8), A(10 tu) 0.590 A(100 tu) 0.564 | engaged 1.00
+  T1 native   H            0.683 0.620 0.501 0.334 0.256
+  T1 native   H_own        0.680 0.601 0.483 0.319 0.247
+  T1 native   H_phase_own  0.561 0.510 0.427 0.303 0.253
+  T1 native   P            0.669 0.636 0.527 0.333 0.257
+  T1 swap     H            0.251 0.240 0.245 0.235 0.244
+  T1 swap     H_own        0.251 0.250 0.250 0.233 0.251
+  T1 p_reset  H_own        0.680 0.265 0.253 0.238 0.245
+  T1 shuffled H_own        0.243 0.245 0.248 0.263 0.239
+  T2 native   H            0.238 0.245 0.255 0.249 0.231 0.235
+  T2 native   H_own        0.251 0.257 0.246 0.259 0.238 0.242
+  T2 native   H_phase_own  0.249 0.247 0.257 0.249 0.227 0.238
+  T2 native   P            0.237 0.230 0.246 0.238 0.245 0.247
+  T2 swap     H            0.243 0.234 0.250 0.252 0.229 0.234
+  T2 swap     H_own        0.247 0.249 0.248 0.259 0.239 0.242
+  T2 p_reset  H_own        0.251 0.250 0.242 0.242 0.253 0.262
+  T2 shuffled H_own        0.257 0.237 0.244 0.246 0.249 0.250
+  T3 native   H            0.512 0.506 0.494 0.522 0.492
+  T3 native   H_own        0.522 0.512 0.477 0.497 0.481
+  T3 native   H_phase_own  0.508 0.493 0.495 0.516 0.493
+  T3 native   P            0.487 0.510 0.494 0.473 0.497
+  T3 swap     H            0.510 0.508 0.481 0.512 0.498
+  T3 swap     H_own        0.517 0.514 0.482 0.499 0.489
+  T3 p_reset  H_own        0.522 0.516 0.517 0.488 0.517
+  T3 shuffled H_own        0.510 0.518 0.500 0.511 0.528
+  T2 retention R(3000:300) H_own: mean -6835937.65 | overtone 0/8 no
+
+## HOPF_sub (8 organisms): <a^2>_H 0.132 beta_eff 0.000 | free A(t) 1/e (own ref) censored (censored 7/8), A(10 tu) 0.590 A(100 tu) 0.564 | engaged 1.00
+  T1 native   H            0.685 0.620 0.501 0.324 0.254
+  T1 native   H_own        0.677 0.605 0.481 0.310 0.245
+  T1 native   H_phase_own  0.558 0.511 0.423 0.304 0.243
+  T1 native   P            0.670 0.632 0.530 0.338 0.255
+  T1 swap     H            0.251 0.243 0.241 0.234 0.250
+  T1 swap     H_own        0.251 0.249 0.249 0.238 0.248
+  T1 p_reset  H_own        0.677 0.270 0.251 0.230 0.249
+  T1 shuffled H_own        0.246 0.253 0.244 0.260 0.237
+  T2 native   H            0.235 0.242 0.254 0.248 0.234 0.234
+  T2 native   H_own        0.250 0.258 0.250 0.256 0.238 0.245
+  T2 native   H_phase_own  0.250 0.247 0.259 0.249 0.229 0.239
+  T2 native   P            0.238 0.229 0.246 0.238 0.248 0.252
+  T2 swap     H            0.244 0.236 0.248 0.247 0.232 0.236
+  T2 swap     H_own        0.248 0.247 0.249 0.259 0.247 0.239
+  T2 p_reset  H_own        0.250 0.251 0.238 0.245 0.246 0.271
+  T2 shuffled H_own        0.255 0.235 0.242 0.253 0.251 0.254
+  T3 native   H            0.512 0.508 0.492 0.529 0.496
+  T3 native   H_own        0.517 0.512 0.478 0.493 0.486
+  T3 native   H_phase_own  0.507 0.496 0.499 0.524 0.491
+  T3 native   P            0.487 0.510 0.489 0.475 0.497
+  T3 swap     H            0.510 0.507 0.483 0.511 0.502
+  T3 swap     H_own        0.518 0.509 0.483 0.497 0.482
+  T3 p_reset  H_own        0.517 0.513 0.519 0.486 0.512
+  T3 shuffled H_own        0.512 0.514 0.500 0.516 0.530
+  T2 retention R(3000:300) H_own: mean -7812500.11 | overtone 0/8 no
+
+## HOPF-0.5 (8 organisms): <a^2>_H 0.160 beta_eff 0.000 | free A(t) 1/e (own ref) 1.0 tu (censored 0/8), A(10 tu) 0.035 A(100 tu) 0.023 | engaged 1.00
+  T1 native   H            0.463 0.400 0.330 0.281 0.253
+  T1 native   H_own        0.356 0.301 0.271 0.258 0.251
+  T1 native   H_phase_own  0.321 0.288 0.271 0.249 0.240
+  T1 native   P            0.633 0.589 0.514 0.330 0.237
+  T1 swap     H            0.243 0.249 0.247 0.246 0.246
+  T1 swap     H_own        0.240 0.246 0.232 0.242 0.244
+  T1 p_reset  H_own        0.356 0.248 0.231 0.249 0.249
+  T1 shuffled H_own        0.243 0.229 0.249 0.252 0.245
+  T2 native   H            0.331 0.256 0.244 0.259 0.244 0.249
+  T2 native   H_own        0.286 0.250 0.226 0.252 0.250 0.260
+  T2 native   H_phase_own  0.274 0.259 0.238 0.241 0.257 0.254
+  T2 native   P            0.244 0.233 0.228 0.248 0.242 0.248
+  T2 swap     H            0.246 0.241 0.236 0.260 0.242 0.254
+  T2 swap     H_own        0.252 0.241 0.224 0.250 0.248 0.258
+  T2 p_reset  H_own        0.286 0.239 0.242 0.250 0.238 0.262
+  T2 shuffled H_own        0.244 0.233 0.249 0.260 0.255 0.239
+  T3 native   H            0.552 0.484 0.492 0.482 0.488
+  T3 native   H_own        0.538 0.509 0.482 0.512 0.484
+  T3 native   H_phase_own  0.518 0.516 0.464 0.503 0.478
+  T3 native   P            0.484 0.524 0.471 0.501 0.525
+  T3 swap     H            0.507 0.480 0.496 0.487 0.490
+  T3 swap     H_own        0.500 0.515 0.483 0.505 0.484
+  T3 p_reset  H_own        0.538 0.512 0.486 0.502 0.501
+  T3 shuffled H_own        0.488 0.495 0.500 0.466 0.488
+  T2 retention R(3000:300) H_own: mean -2197264.92 | overtone 0/8 no
+
+## HOPF-0.2 (8 organisms): <a^2>_H 0.236 beta_eff 0.000 | free A(t) 1/e (own ref) 1.2 tu (censored 0/8), A(10 tu) 0.055 A(100 tu) 0.028 | engaged 1.00
+  T1 native   H            0.461 0.434 0.365 0.287 0.244
+  T1 native   H_own        0.356 0.327 0.301 0.260 0.252
+  T1 native   H_phase_own  0.333 0.312 0.300 0.267 0.233
+  T1 native   P            0.623 0.583 0.515 0.355 0.243
+  T1 swap     H            0.245 0.249 0.237 0.248 0.255
+  T1 swap     H_own        0.240 0.254 0.242 0.246 0.246
+  T1 p_reset  H_own        0.356 0.255 0.241 0.247 0.257
+  T1 shuffled H_own        0.237 0.234 0.249 0.248 0.244
+  T2 native   H            0.407 0.292 0.251 0.250 0.248 0.250
+  T2 native   H_own        0.323 0.274 0.240 0.238 0.243 0.256
+  T2 native   H_phase_own  0.304 0.271 0.234 0.239 0.252 0.250
+  T2 native   P            0.245 0.238 0.233 0.247 0.244 0.254
+  T2 swap     H            0.246 0.243 0.242 0.247 0.236 0.250
+  T2 swap     H_own        0.253 0.237 0.236 0.236 0.237 0.247
+  T2 p_reset  H_own        0.323 0.253 0.241 0.262 0.240 0.253
+  T2 shuffled H_own        0.246 0.235 0.251 0.244 0.242 0.236
+  T3 native   H            0.601 0.506 0.502 0.485 0.486
+  T3 native   H_own        0.543 0.520 0.479 0.509 0.493
+  T3 native   H_phase_own  0.543 0.519 0.479 0.505 0.489
+  T3 native   P            0.488 0.528 0.476 0.485 0.515
+  T3 swap     H            0.489 0.482 0.507 0.478 0.477
+  T3 swap     H_own        0.492 0.487 0.479 0.512 0.503
+  T3 p_reset  H_own        0.543 0.508 0.491 0.510 0.496
+  T3 shuffled H_own        0.473 0.487 0.498 0.469 0.497
+  T2 retention R(3000:300) H_own: mean -2685547.00 | overtone 0/8 no
+
+## HOPF-0.05 (8 organisms): <a^2>_H 0.294 beta_eff 0.000 | free A(t) 1/e (own ref) 1.6 tu (censored 0/8), A(10 tu) 0.076 A(100 tu) 0.034 | engaged 1.00
+  T1 native   H            0.452 0.432 0.363 0.289 0.249
+  T1 native   H_own        0.365 0.342 0.313 0.277 0.264
+  T1 native   H_phase_own  0.351 0.318 0.311 0.278 0.253
+  T1 native   P            0.616 0.579 0.509 0.358 0.249
+  T1 swap     H            0.244 0.250 0.234 0.258 0.252
+  T1 swap     H_own        0.244 0.246 0.233 0.241 0.249
+  T1 p_reset  H_own        0.365 0.270 0.237 0.240 0.251
+  T1 shuffled H_own        0.241 0.231 0.247 0.251 0.252
+  T2 native   H            0.456 0.324 0.257 0.248 0.239 0.241
+  T2 native   H_own        0.356 0.290 0.244 0.239 0.249 0.241
+  T2 native   H_phase_own  0.328 0.291 0.234 0.244 0.250 0.244
+  T2 native   P            0.245 0.238 0.234 0.256 0.244 0.247
+  T2 swap     H            0.238 0.242 0.239 0.246 0.236 0.241
+  T2 swap     H_own        0.252 0.246 0.234 0.232 0.240 0.250
+  T2 p_reset  H_own        0.356 0.270 0.239 0.261 0.243 0.258
+  T2 shuffled H_own        0.249 0.238 0.245 0.244 0.237 0.241
+  T3 native   H            0.599 0.516 0.502 0.479 0.483
+  T3 native   H_own        0.540 0.529 0.489 0.512 0.496
+  T3 native   H_phase_own  0.542 0.511 0.489 0.508 0.487
+  T3 native   P            0.492 0.526 0.480 0.479 0.497
+  T3 swap     H            0.502 0.477 0.489 0.485 0.470
+  T3 swap     H_own        0.483 0.479 0.500 0.508 0.499
+  T3 p_reset  H_own        0.540 0.512 0.481 0.499 0.503
+  T3 shuffled H_own        0.466 0.490 0.497 0.470 0.502
+  T2 retention R(3000:300) H_own: mean 2441406.11 | overtone 0/8 no
+
+## HOPF0 (8 organisms): <a^2>_H 0.317 beta_eff 0.000 | free A(t) 1/e (own ref) 1.8 tu (censored 0/8), A(10 tu) 0.086 A(100 tu) 0.037 | engaged 1.00
+  T1 native   H            0.452 0.435 0.375 0.306 0.256
+  T1 native   H_own        0.355 0.351 0.325 0.281 0.263
+  T1 native   H_phase_own  0.339 0.325 0.321 0.275 0.244
+  T1 native   P            0.622 0.578 0.519 0.362 0.254
+  T1 swap     H            0.248 0.254 0.235 0.246 0.250
+  T1 swap     H_own        0.245 0.241 0.235 0.238 0.245
+  T1 p_reset  H_own        0.355 0.271 0.238 0.235 0.253
+  T1 shuffled H_own        0.242 0.234 0.239 0.244 0.240
+  T2 native   H            0.476 0.341 0.264 0.245 0.233 0.248
+  T2 native   H_own        0.363 0.302 0.243 0.240 0.246 0.254
+  T2 native   H_phase_own  0.335 0.305 0.242 0.245 0.249 0.242
+  T2 native   P            0.248 0.241 0.238 0.253 0.244 0.245
+  T2 swap     H            0.246 0.239 0.240 0.248 0.236 0.244
+  T2 swap     H_own        0.256 0.240 0.236 0.235 0.251 0.254
+  T2 p_reset  H_own        0.363 0.272 0.239 0.259 0.253 0.256
+  T2 shuffled H_own        0.245 0.241 0.244 0.242 0.237 0.234
+  T3 native   H            0.597 0.516 0.504 0.482 0.476
+  T3 native   H_own        0.545 0.518 0.501 0.503 0.499
+  T3 native   H_phase_own  0.545 0.524 0.498 0.511 0.488
+  T3 native   P            0.493 0.526 0.478 0.485 0.516
+  T3 swap     H            0.506 0.474 0.487 0.485 0.470
+  T3 swap     H_own        0.496 0.483 0.503 0.502 0.504
+  T3 p_reset  H_own        0.545 0.515 0.482 0.497 0.496
+  T3 shuffled H_own        0.464 0.496 0.490 0.481 0.504
+  T2 retention R(3000:300) H_own: mean -1464843.88 | overtone 0/8 no
+
+## EDGE0 (8 organisms): <a^2>_H 0.502 beta_eff 0.000 | free A(t) 1/e (own ref) 3.9 tu (censored 0/8), A(10 tu) 0.084 A(100 tu) 0.003 | engaged 1.00
+  T1 native   H            0.271 0.288 0.278 0.264 0.253
+  T1 native   H_own        0.250 0.255 0.242 0.246 0.250
+  T1 native   H_phase_own  0.257 0.263 0.252 0.241 0.257
+  T1 native   P            0.623 0.587 0.518 0.339 0.253
+  T1 native   H_far_own    0.261 0.242 0.257 0.248 0.246
+  T1 swap     H            0.251 0.254 0.247 0.249 0.236
+  T1 swap     H_own        0.238 0.250 0.248 0.240 0.257
+  T1 p_reset  H_own        0.250 0.255 0.246 0.254 0.248
+  T1 p_reset  H_far_own    0.261 0.242 0.257 0.248 0.246
+  T1 shuffled H_own        0.271 0.249 0.256 0.241 0.240
+  T2 native   H            0.318 0.281 0.261 0.243 0.250 0.244
+  T2 native   H_own        0.239 0.239 0.252 0.237 0.235 0.263
+  T2 native   H_phase_own  0.238 0.235 0.238 0.243 0.242 0.255
+  T2 native   P            0.241 0.244 0.260 0.252 0.250 0.238
+  T2 native   H_far_own    0.243 0.252 0.233 0.248 0.242 0.258
+  T2 swap     H            0.253 0.253 0.256 0.241 0.258 0.247
+  T2 swap     H_own        0.258 0.263 0.259 0.256 0.241 0.263
+  T2 p_reset  H_own        0.239 0.237 0.258 0.243 0.232 0.261
+  T2 p_reset  H_far_own    0.243 0.252 0.233 0.248 0.242 0.258
+  T2 shuffled H_own        0.258 0.236 0.247 0.237 0.253 0.267
+  T3 native   H            0.509 0.479 0.494 0.501 0.482
+  T3 native   H_own        0.514 0.498 0.484 0.496 0.515
+  T3 native   H_phase_own  0.491 0.514 0.487 0.491 0.503
+  T3 native   P            0.504 0.509 0.501 0.506 0.499
+  T3 native   H_far_own    0.493 0.510 0.508 0.506 0.507
+  T3 swap     H            0.497 0.502 0.487 0.508 0.497
+  T3 swap     H_own        0.513 0.508 0.492 0.502 0.523
+  T3 p_reset  H_own        0.514 0.499 0.492 0.495 0.524
+  T3 p_reset  H_far_own    0.493 0.510 0.508 0.506 0.507
+  T3 shuffled H_own        0.478 0.490 0.479 0.476 0.487
+  T2 retention R(3000:300) H_own: mean -6835938.93 | overtone 0/8 no
+
+## EDGE0.5 (8 organisms): <a^2>_H 0.516 beta_eff 0.502 | free A(t) 1/e (own ref) 7.8 tu (censored 0/8), A(10 tu) 0.282 A(100 tu) 0.014 | engaged 1.00
+  T1 native   H            0.262 0.266 0.263 0.254 0.266
+  T1 native   H_own        0.248 0.244 0.247 0.248 0.242
+  T1 native   H_phase_own  0.245 0.255 0.239 0.243 0.246
+  T1 native   P            0.632 0.589 0.511 0.332 0.257
+  T1 native   H_far_own    0.251 0.239 0.243 0.255 0.247
+  T1 swap     H            0.259 0.258 0.248 0.263 0.257
+  T1 swap     H_own        0.258 0.241 0.241 0.269 0.262
+  T1 p_reset  H_own        0.248 0.245 0.241 0.253 0.226
+  T1 p_reset  H_far_own    0.251 0.239 0.243 0.247 0.242
+  T1 shuffled H_own        0.253 0.223 0.236 0.233 0.239
+  T2 native   H            0.292 0.279 0.248 0.253 0.255 0.250
+  T2 native   H_own        0.262 0.258 0.253 0.245 0.249 0.242
+  T2 native   H_phase_own  0.247 0.242 0.254 0.264 0.230 0.255
+  T2 native   P            0.242 0.245 0.247 0.242 0.258 0.239
+  T2 native   H_far_own    0.254 0.252 0.250 0.241 0.242 0.237
+  T2 swap     H            0.239 0.237 0.244 0.249 0.234 0.252
+  T2 swap     H_own        0.247 0.243 0.246 0.242 0.241 0.241
+  T2 p_reset  H_own        0.262 0.252 0.248 0.249 0.251 0.243
+  T2 p_reset  H_far_own    0.254 0.252 0.252 0.239 0.239 0.244
+  T2 shuffled H_own        0.250 0.250 0.247 0.269 0.255 0.245
+  T3 native   H            0.488 0.477 0.516 0.508 0.469
+  T3 native   H_own        0.494 0.493 0.503 0.493 0.467
+  T3 native   H_phase_own  0.507 0.497 0.500 0.497 0.490
+  T3 native   P            0.504 0.501 0.495 0.495 0.506
+  T3 native   H_far_own    0.502 0.510 0.498 0.497 0.481
+  T3 swap     H            0.487 0.500 0.480 0.497 0.497
+  T3 swap     H_own        0.487 0.494 0.509 0.480 0.489
+  T3 p_reset  H_own        0.494 0.496 0.509 0.496 0.491
+  T3 p_reset  H_far_own    0.502 0.511 0.500 0.501 0.495
+  T3 shuffled H_own        0.502 0.492 0.508 0.505 0.496
+  T2 retention R(3000:300) H_own: mean -4394531.53 | overtone 0/8 no
+
+## EDGE0.9 (8 organisms): <a^2>_H 0.551 beta_eff 0.895 | free A(t) 1/e (own ref) 52.9 tu (censored 0/8), A(10 tu) 0.589 A(100 tu) 0.308 | engaged 1.00
+  T1 native   H            0.407 0.388 0.362 0.319 0.263
+  T1 native   H_own        0.342 0.333 0.355 0.327 0.268
+  T1 native   H_phase_own  0.352 0.362 0.356 0.336 0.270
+  T1 native   P            0.737 0.723 0.697 0.568 0.321
+  T1 native   H_far_own    0.266 0.250 0.252 0.238 0.260
+  T1 swap     H            0.246 0.238 0.246 0.240 0.244
+  T1 swap     H_own        0.252 0.248 0.250 0.246 0.239
+  T1 p_reset  H_own        0.342 0.292 0.275 0.256 0.257
+  T1 p_reset  H_far_own    0.266 0.250 0.250 0.237 0.254
+  T1 shuffled H_own        0.256 0.264 0.248 0.258 0.248
+  T2 native   H            0.285 0.264 0.250 0.256 0.261 0.254
+  T2 native   H_own        0.284 0.271 0.268 0.242 0.265 0.264
+  T2 native   H_phase_own  0.292 0.286 0.257 0.250 0.241 0.248
+  T2 native   P            0.236 0.243 0.248 0.239 0.245 0.242
+  T2 native   H_far_own    0.245 0.246 0.247 0.239 0.240 0.249
+  T2 swap     H            0.243 0.248 0.247 0.236 0.252 0.254
+  T2 swap     H_own        0.255 0.248 0.246 0.239 0.249 0.246
+  T2 p_reset  H_own        0.284 0.277 0.259 0.243 0.257 0.255
+  T2 p_reset  H_far_own    0.245 0.246 0.248 0.242 0.244 0.255
+  T2 shuffled H_own        0.243 0.250 0.248 0.256 0.254 0.261
+  T3 native   H            0.506 0.506 0.509 0.493 0.474
+  T3 native   H_own        0.486 0.492 0.497 0.483 0.485
+  T3 native   H_phase_own  0.501 0.499 0.488 0.513 0.486
+  T3 native   P            0.509 0.504 0.502 0.495 0.495
+  T3 native   H_far_own    0.497 0.492 0.484 0.504 0.507
+  T3 swap     H            0.474 0.485 0.457 0.485 0.513
+  T3 swap     H_own        0.491 0.474 0.481 0.516 0.499
+  T3 p_reset  H_own        0.486 0.491 0.498 0.472 0.494
+  T3 p_reset  H_far_own    0.497 0.492 0.483 0.506 0.511
+  T3 shuffled H_own        0.480 0.477 0.496 0.478 0.516
+  T2 retention R(3000:300) H_own: mean 1.22 | overtone 0/8 no
+
+## EDGE1.6 (8 organisms): <a^2>_H 0.612 beta_eff 1.593 | free A(t) 1/e (own ref) censored (censored 8/8), A(10 tu) 0.779 A(100 tu) 0.690 | engaged 1.00
+  T1 native   H            0.445 0.403 0.387 0.322 0.259
+  T1 native   H_own        0.381 0.352 0.342 0.296 0.269
+  T1 native   H_phase_own  0.387 0.363 0.353 0.311 0.260
+  T1 native   P            0.855 0.858 0.838 0.669 0.320
+  T1 native   H_far_own    0.245 0.244 0.259 0.239 0.237
+  T1 swap     H            0.260 0.239 0.246 0.246 0.240
+  T1 swap     H_own        0.247 0.244 0.255 0.250 0.236
+  T1 p_reset  H_own        0.381 0.291 0.263 0.237 0.246
+  T1 p_reset  H_far_own    0.245 0.245 0.257 0.233 0.242
+  T1 shuffled H_own        0.250 0.249 0.247 0.256 0.246
+  T2 native   H            0.283 0.256 0.252 0.250 0.252 0.249
+  T2 native   H_own        0.282 0.265 0.254 0.247 0.255 0.253
+  T2 native   H_phase_own  0.274 0.270 0.263 0.259 0.248 0.246
+  T2 native   P            0.238 0.237 0.257 0.245 0.238 0.242
+  T2 native   H_far_own    0.258 0.247 0.231 0.242 0.242 0.247
+  T2 swap     H            0.257 0.251 0.252 0.261 0.242 0.247
+  T2 swap     H_own        0.254 0.250 0.250 0.250 0.249 0.254
+  T2 p_reset  H_own        0.282 0.269 0.254 0.246 0.246 0.245
+  T2 p_reset  H_far_own    0.258 0.247 0.231 0.250 0.242 0.249
+  T2 shuffled H_own        0.257 0.251 0.248 0.254 0.244 0.257
+  T3 native   H            0.514 0.504 0.496 0.501 0.504
+  T3 native   H_own        0.515 0.487 0.514 0.509 0.493
+  T3 native   H_phase_own  0.533 0.521 0.505 0.511 0.494
+  T3 native   P            0.508 0.503 0.496 0.494 0.477
+  T3 native   H_far_own    0.511 0.494 0.509 0.516 0.484
+  T3 swap     H            0.481 0.499 0.502 0.472 0.482
+  T3 swap     H_own        0.507 0.501 0.501 0.480 0.479
+  T3 p_reset  H_own        0.515 0.489 0.516 0.496 0.488
+  T3 p_reset  H_far_own    0.511 0.495 0.512 0.529 0.476
+  T3 shuffled H_own        0.499 0.495 0.491 0.484 0.522
+  T2 retention R(3000:300) H_own: mean 488282.76 | overtone 0/8 no

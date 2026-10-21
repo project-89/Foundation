@@ -1,0 +1,46 @@
+1. W1 hidden unit (mu -0.2, g 1.0, s 1.0): h_on1 = 0.0358; disc = 0.200; an older latch survives load delta/k < 0.050; at that load a rival's switch-on threshold is x1.414
+   delta/k = 0.0000: h_on1(mu - delta/k) = 0.0358 (x1.000)
+   delta/k = 0.0125: h_on1(mu - delta/k) = 0.0393 (x1.098)
+   delta/k = 0.0250: h_on1(mu - delta/k) = 0.0429 (x1.200)
+   delta/k = 0.0375: h_on1(mu - delta/k) = 0.0467 (x1.305)
+   delta/k = 0.0500: h_on1(mu - delta/k) = 0.0506 (x1.414)
+   => the competitive window is nonempty iff key selectivity S = q01(own)/q99(max rival) > 0.707
+
+2. Currents over the register's two units, 8 organisms x 6 cues x 16 presentations
+  birth 0.3  trained      own median  3.266 q01  1.221 | max rival median  3.421 q99  5.597 | S 0.22 race error 0.5430 | window 110.6 < k < 34.1  (EMPTY)
+  birth 0.3  learned_part own median  1.492 q01  0.800 | max rival median  0.897 q99  1.815 | S 0.44 race error 0.1315 | window 35.9 < k < 22.4  (EMPTY)
+  birth 0.3  ideal        own median  6.393 q01  4.379 | max rival median  3.429 q99  5.697 | S 0.77 race error 0.0195 | window 112.6 < k < 122.4
+  birth 0.3  trained_norm own median  3.322 q01  1.210 | max rival median  3.354 q99  5.398 | S 0.22 race error 0.5234 | window 106.7 < k < 33.8  (EMPTY)
+  birth 0.3  ideal_norm   own median  6.426 q01  4.448 | max rival median  3.414 q99  5.603 | S 0.79 race error 0.0091 | window 110.7 < k < 124.3
+  birth 0.3  crm          own median  6.003 q01  3.724 | max rival median  3.441 q99  5.714 | S 0.65 race error 0.0456 | window 112.9 < k < 104.1  (EMPTY)
+  (registers distinct for all six cues: 8/8 organisms)
+  birth 0.03 trained      own median  1.940 q01  1.159 | max rival median  1.071 q99  1.739 | S 0.67 race error 0.0443 | window 34.4 < k < 32.4  (EMPTY)
+  birth 0.03 learned_part own median  1.821 q01  1.115 | max rival median  1.002 q99  1.622 | S 0.69 race error 0.0417 | window 32.0 < k < 31.2  (EMPTY)
+  birth 0.03 ideal        own median  2.101 q01  1.418 | max rival median  1.093 q99  1.822 | S 0.78 race error 0.0104 | window 36.0 < k < 39.6
+  birth 0.03 trained_norm own median  1.969 q01  1.259 | max rival median  1.057 q99  1.708 | S 0.74 race error 0.0195 | window 33.8 < k < 35.2
+  birth 0.03 ideal_norm   own median  2.128 q01  1.497 | max rival median  1.089 q99  1.772 | S 0.84 race error 0.0065 | window 35.0 < k < 41.8
+  birth 0.03 crm          own median  0.616 q01  0.431 | max rival median  0.317 q99  0.522 | S 0.83 race error 0.0091 | window 10.3 < k < 12.0
+  (registers distinct for all six cues: 8/8 organisms)
+
+4. Load trade-off (hold >= 100 tu needs k dV/T >= 5.27; engaged module A = 1.447)
+  delta/k 0.0000: rivals x1.000 (S needed 1.000); loaded barrier 0.00745; k_hold   35.4
+  delta/k 0.0025: rivals x1.019 (S needed 0.981); loaded barrier 0.00690; k_hold   38.2
+  delta/k 0.0050: rivals x1.039 (S needed 0.963); loaded barrier 0.00636; k_hold   41.4
+  delta/k 0.0075: rivals x1.059 (S needed 0.945); loaded barrier 0.00584; k_hold   45.1
+  delta/k 0.0100: rivals x1.078 (S needed 0.927); loaded barrier 0.00533; k_hold   49.4
+  delta/k 0.0125: rivals x1.098 (S needed 0.910); loaded barrier 0.00484; k_hold   54.5
+  delta/k 0.0150: rivals x1.118 (S needed 0.894); loaded barrier 0.00437; k_hold   60.4
+  delta/k 0.0175: rivals x1.139 (S needed 0.878); loaded barrier 0.00391; k_hold   67.5
+  delta/k 0.0200: rivals x1.159 (S needed 0.863); loaded barrier 0.00346; k_hold   76.1
+  delta/k 0.0225: rivals x1.180 (S needed 0.848); loaded barrier 0.00304; k_hold   86.7
+  delta/k 0.0250: rivals x1.200 (S needed 0.833); loaded barrier 0.00264; k_hold  100.1
+  delta/k 0.0275: rivals x1.221 (S needed 0.819); loaded barrier 0.00225; k_hold  117.2
+  delta/k 0.0300: rivals x1.242 (S needed 0.805); loaded barrier 0.00189; k_hold  139.8
+  delta/k 0.0325: rivals x1.263 (S needed 0.792); loaded barrier 0.00154; k_hold  170.9
+  delta/k 0.0350: rivals x1.284 (S needed 0.779); loaded barrier 0.00122; k_hold  215.3
+  delta/k 0.0375: rivals x1.305 (S needed 0.766); loaded barrier 0.00093; k_hold  283.0
+  delta/k 0.0400: rivals x1.327 (S needed 0.754); loaded barrier 0.00067; k_hold  395.5
+  delta/k 0.0425: rivals x1.349 (S needed 0.742); loaded barrier 0.00043; k_hold  609.0
+  delta/k 0.0450: rivals x1.370 (S needed 0.730); loaded barrier 0.00024; k_hold 1118.8
+  CRM keys (S 0.83): least load with a >= 5% window: delta/k = 0.0350 (rivals x1.284); k* = 215.3; lam* = 2.604; CRM key norm B* = 2.210 per unit (window 209.1 < k < 221.6)
+  check by simulation: an isolated latch at k* under that load falls quiet after 26 tu on average

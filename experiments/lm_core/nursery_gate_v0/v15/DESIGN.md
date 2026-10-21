@@ -3404,3 +3404,134 @@ characteristics at near critical dynamics and maybe we are missing that here."
 - Lean integration is pending: LatchWindow.lean and MemoryKernel.lean were checked standalone (`lake env lean` against
   foundation-lean-check's build at c743ffa74) because that worktree carries another session's uncommitted edits; adding
   them to Foundation.lean and the gen_views registry needs that worktree free.
+  (Done later on 2026-10-20 in a fresh detached worktree: 8d65195cc, 4350bdefb, bf86439c2; gen_views 951 nodes,
+  `foundationctl check --strict` PASS, program views re-rendered.)
+
+### 11.17 d236: near-criticality on the living substrate (predictions committed in 3c393a1bd before the run)
+
+Michael (2026-10-20): "lets start with the near criticality test".
+
+- Prior art (read before the design): living_mind_paper Part 5 and TMEM_CAPACITY_2026-07-05. The critical (QLRO) phase
+  of the 2D-XY medium carries a power-law memory kernel (EDGE_MEMORY_V2, CONFIRMED); an exponential kernel gives a
+  bounded horizon and a power law a divergent one (N2), but the total input-reconstruction capacity stays bounded in
+  both (N1: "reallocation, not manufacture"); criticality means a scale-free relaxation spectrum, a strictly stronger
+  claim than one slow mode (rho -> 1). CRITICAL_CARRY (the medium as an EP vehicle's carry) is AMBIGUOUS, and
+  LM-RETENTION-CRITICAL leaves "useful task carry from that window" open. Part 7: the mind as a homeostat at the edge.
+- Two kinds of near-criticality, one probe: single-unit (quiet hidden units moved toward their Hopf point, the test
+  proposed on 2026-10-20) and collective (a 16 x 16 torus of self-sustained phase oscillators as the hidden medium,
+  sparse input from P, at beta 0, 0.5, the certified edge 0.9, and 1.6). Derivation (derive_d236_near_critical.py):
+  (a) THE THERMAL FLOOR: at mu = 0 a quiet unit's Gibbs activity is <|h|^2> = 2 sqrt(T/pi) (0.2525 measured, 0.2523
+  predicted), so its gap does not close: the trace 1/e time only grows 1.25 -> 2.23 tu from mu -0.5 to 0; (b) the canon
+  instrument (edge_memory_v2, verbatim) at L = 16: tau_e 0.84 / 2.2 / 5.4 / >= 1898 canon units at beta 0.5 / 0.8 /
+  0.9 / 1.0, so beta_edge = 0.9 (critical-carry's rule); (c, d) the medium (mu_h 2, g_h -4, h_in 0.1225 from the
+  write/retain balance, K calibrated so the organism's own beta_eff = K <a_i a_j>/T matches: 0.502 / 0.895 / 1.593).
+- Lean (TraceInformation.lean, standard axioms only): `traceInfo_le_inv_delay` (one mode carries at most
+  c^2 tau^2/(2 e T t) about a cue held for tau and read t later, whatever its rate), `modes_traceInfo_le` (NO
+  HERMITIAN MEDIUM BEATS 1/t: summed over normal modes the ceiling is set by input power, not the spectrum),
+  `traceInfo_tendsto_zero_gap` (critical slowing alone loses the trace), `hopf_mean_activity_spine` (the thermal
+  floor on the spine's own Landau site; rooted).
+- Results (8 organisms per arm; ridge decoders as d231; chance 0.25; the free A(t) is the hidden phase autocorrelation
+  in the hidden mean field's frame):
+
+  | arm | free A(t) 1/e | last input (T1) at 0 / 3 / 10 tu | its hidden-held part (p_reset) at 1 / 3 tu | earlier input past a later one (T2) at 0 / 3 tu | overtone |
+  |---|---|---|---|---|---|
+  | W1 | (*) | 0.683 / 0.501 / 0.334 | 0.265 / 0.253 | 0.238 / 0.255 | 0/8 |
+  | HOPF_sub (W1, mu_h -0.05) | (*) | 0.685 / 0.501 / 0.324 | 0.270 / 0.251 | 0.235 / 0.254 | 0/8 |
+  | HOPF mu_h -0.5 | 1.0 tu | 0.463 / 0.330 / 0.281 | 0.248 / 0.231 | 0.331 / 0.244 | 0/8 |
+  | HOPF mu_h -0.2 | 1.2 tu | 0.461 / 0.365 / 0.287 | 0.255 / 0.241 | 0.407 / 0.251 | 0/8 |
+  | HOPF mu_h -0.05 | 1.6 tu | 0.452 / 0.363 / 0.289 | 0.270 / 0.237 | 0.456 / 0.257 | 0/8 |
+  | HOPF mu_h 0 | 1.8 tu | 0.452 / 0.375 / 0.306 | 0.271 / 0.238 | 0.476 / 0.264 | 0/8 |
+  | EDGE beta 0 | 3.9 tu | 0.271 / 0.278 / 0.264 | 0.255 / 0.246 | 0.318 / 0.261 | 0/8 |
+  | EDGE beta 0.5 | 7.8 tu (0.75 canon) | 0.262 / 0.263 / 0.254 | 0.245 / 0.241 | 0.292 / 0.248 | 0/8 |
+  | EDGE beta 0.9 | 52.9 tu (4.8 canon) | 0.407 / 0.362 / 0.319 | 0.292 / 0.275 | 0.285 / 0.250 | 0/8 |
+  | EDGE beta 1.6 | >= 150 tu (censored) | 0.445 / 0.387 / 0.322 | 0.291 / 0.263 | 0.283 / 0.252 | 0/8 |
+
+  (*) In W1 the engaged module dominates the hidden mean field and is locked to it, so this A(t) stays ~0.56 and says
+  nothing about memory (d231 already showed W1's hidden readout mirrors the sensory units). T3 (order) is at chance
+  in every arm except right after Y in the HOPF arms (0.55 at mu_h -0.5 rising to 0.60 toward the Hopf point; gone by
+  100 steps).
+- Declared predictions: P1 (thermal floor: no overtone and no hidden-held trace at 300 in any HOPF arm) HOLDS in all
+  four. P2 (the free kernel ranks with beta, edge >= 3x bulk, uncoupled <= 1/D) HOLDS: 3.9 < 7.8 < 52.9 < >= 150 tu,
+  and the organism's medium matches the pure lattice in canon units (0.75 vs 0.84 at beta 0.5, 4.8 vs 5.4 at 0.9).
+  P3 (the input trace inherits the kernel: retention R(3000:300) >= 0.5 at the edge) FAILS: no arm keeps any trace of
+  the earlier input at 300 steps, so there is nothing to retain. P4 (uncoupled far sites at chance) HOLDS. The
+  aggregation of R (ratio of organism means; undefined without a trace at 300) was fixed after the first EDGE0 and
+  EDGE0.5 organisms and before any edge result.
+- Reading.
+  1. Single-unit near-criticality does what the floor allows and no more: closing the gap lifts the immediate trace
+     of an earlier input past a later one (0.33 -> 0.48 at Y's release) and of order (0.55 -> 0.60), and both are gone
+     within 1-3 tu. Thermal noise sets the gap at T = 0.05; the organism cannot be made critical one unit at a time.
+  2. The collective critical medium carries the canon's third kind of memory in its OWN state (kernel x7 from bulk to
+     edge, censored in the ordered phase) and holds the present input better than off-edge media (0.36-0.39 vs
+     0.26-0.28 at 3 tu), mostly while the sensory units keep re-imposing it. But the medium's long memory does not
+     become memory of a past input: a later input erases the earlier one in every arm. This is the canon's N1/N2 split
+     on the living organism: horizon, not capacity. Sparse random read-in writes an input into fast, local modes
+     (relaxing in ~5 tu); only the slow, smooth modes live long, and by TraceInformation no linear Hermitian medium
+     carries more than input power x tau^2/(2 e T t) about an input anyway.
+  3. No near-critical setting gives the overtone (0/8 in all ten arms). Two derived routes remain: write inputs into
+     the medium's slow modes (a matched read-in, optimal across delays only at criticality, still under the 1/t
+     ceiling; the canon's open trained read-in), or store them nonlinearly in latches, which the ceiling does not bind
+     (11.18).
+
+### 11.18 Key selectivity, derived: competition, formed keys, and the latch shape (derive_latch_competition.py, derive_latch_shape.py; CompetitiveLatch.lean)
+
+Michael (2026-10-20): "lets start with the near criticality test. And then we can try imporving key selectivity".
+
+- Prior art read first. v0.8 (DESIGN A1/A2/A4/A6): with one presentation per episode, kappa 4 and 1/3 masked in 16
+  sites, single-presentation addressing has an irreducible floor; the best-matching CLEAN key is wrong only 0.15%
+  (12 cues) to 0.31% (24 cues), while every absolute threshold (novelty) costs ~3.4%; the v0.7 coupling keys responded
+  broadly; literal prototypes separate only after 8-16 samples. v0.9 D1: a sparse (DG-like) expansion makes addressing
+  worse. The canonical W1 learner already forms keys: `learners_w1.RewardSegEP.crm_key` overwrites a register's P-H
+  rows with the normalized running mean of the settled w_h conj(w_P) (row norm 4 init_ph, Hermitian transpose kept),
+  which the minimal scaffold of d230-d235 never had. CONTENT_K_ENERGY_THEORY_2026-07-17: row-normalizing couplings
+  breaks the energy (EP) picture; a per-hidden-unit key budget does not, since it rescales each P-H bond with its
+  Hermitian partner. Lean: Mouth.wta_clean_winner_iff, TopOneMarginStability.
+- Competition as a shift (CompetitiveLatch.lean, standard axioms only). `load_is_parameter_shift`: a depth-k site
+  under inhibitory load delta is k times a depth-1 site at mu - delta/k. `quiet_persists_under_more_load`: inhibition
+  can only prevent a switch. `coexistence_room`: an engaged latch survives iff delta/k < disc/(4s), which is 0.05 for
+  the W1 unit (mu -0.2, g = s = 1: two-tenths from its fold at -0.25). At that limit a rival's switch-on threshold rises
+  x1.414, so the competitive window (own register writes unloaded, rivals face the winner's load, the race goes to the
+  largest current) is nonempty iff key selectivity S = q01(own) / q99(largest rival) > 0.707.
+- Measured selectivity (derive_latch_competition.py: d230 scaffold, A6, per_cue 24, 8 organisms x 6 cues x 16
+  presentations; per-unit currents, rivals = the other five trained registers):
+
+  | keys | S | wrong winner | window (k) |
+  |---|---|---|---|
+  | W1 birth keys 0.3, trained | 0.22 | 54% | empty |
+  | birth 0.3, learned part only (C - C_birth) | 0.44 | 13% | empty |
+  | birth 0.03, trained | 0.67 | 4.4% | empty (34.4 vs 32.4; d235's write bound was 31.1) |
+  | birth 0.03, trained, rows at one common norm | 0.74 | 2.0% | 33.8-35.2 |
+  | birth 0.03, canon CRM keys | 0.83 | 0.9% | 10.3-12.0 (at row norm 0.12; both edges scale with it) |
+  | birth 0.03, ideal directions, common norm | 0.84 | 0.65% | 35.0-41.8 |
+  | birth 0.3, canon CRM keys | 0.65 | 4.6% | empty |
+
+  With the W1 birth keys the random birth projection dominates (the right register loses the race more often than
+  not); EP's learned part is not cue-selective (it is shaped for the output, not the cue). Equal key strength matters
+  as much as direction (ideal directions at unequal norms still lose 2%). The canon's CRM keys on small birth keys are
+  essentially ideal: KEY SELECTIVITY IS SOLVED IN DIRECTION BY THE CANON'S OWN KEY WRITER.
+- The load trade-off (part 4): inhibition also loads every engaged latch toward its fold. For CRM keys the least
+  load giving a 5% window is delta/k = 0.035, where the engaged barrier is 0.00122 (W1 unloaded 0.00745); the Arrhenius
+  fit then asks for k ~ 215, and a direct simulation at that k and load falls quiet after ~26 tu (the fit does not
+  transfer near the fold, and k ~ 200 is stiff for dt 0.01). Infeasible for the W1 shape.
+- The shape (derive_latch_shape.py, g = s = 1):
+
+  | mu_h | room delta/k | engaged barrier | quiet-side barrier | competition factor at the room limit | CRM design |
+  |---|---|---|---|---|---|
+  | -0.20 (W1) | 0.05 | 0.0075 | 0.0121 | x1.41 | k 178 (too stiff); loaded dwell 32 tu |
+  | -0.15 | 0.10 | 0.0211 | 0.0064 | x2.20 | k 41, lam 0.32: engaged 99% at 300 tu; quiet at rest switches on in 17 tu |
+  | -0.10 | 0.15 | 0.0387 | 0.0027 | x4.08 | quiet stability needs k ~ 98 (too stiff) |
+  | -0.05 | 0.20 | 0.0596 | 0.0006 | x11.7 | hair trigger |
+
+  Moving mu_h toward the Hopf point deepens the engaged side and shallows the quiet side: one parameter cannot give a
+  latch that both holds under load and stays quiet at rest. (The "near criticality shrinks the latch barrier" worry
+  was half right: it is the quiet-side barrier that shrinks.)
+- Fixes during the derivation: the first CRM run read a coupling array the scaffold's hard gate had zeroed in place
+  (gate_settle zeroes the non-engaged registers' rows of the CURRENT org.C and installs a copy afterwards, so any held
+  reference keeps the zeroed array; the derivation now copies; no committed result held such a reference); and
+  currents were first taken per register (two units) where the threshold is per unit (now per unit; the write bound
+  then matches d235's).
+- Reading and next: selectivity in direction is the canon's (CRM keys); what blocks the competitive latch is the
+  hidden unit's shape. Excitation inside a register decouples the two barriers (`excitation_widens_room`): a quiet unit's
+  partner is quiet, so it sees mu_h; an engaged unit's partner is engaged and aligned, so it sees mu_h + J. Derive next:
+  mu_h for quiet stability at rest, J for the engaged depth under the competitive load, the CRM key norm for the
+  window, lam from the room; then d237 on the living substrate against d235.

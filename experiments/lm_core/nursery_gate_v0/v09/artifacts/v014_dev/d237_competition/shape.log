@@ -1,0 +1,43 @@
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_competition.py:82: RuntimeWarning: overflow encountered in multiply
+  w = w + dt * k * (mu + G * a2 - S * a2 * a2) * w + sc * (rng.standard_normal(n) + 1j * rng.standard_normal(n))
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_competition.py:81: RuntimeWarning: overflow encountered in multiply
+  a2 = (w * w.conj()).real
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_competition.py:81: RuntimeWarning: invalid value encountered in multiply
+  a2 = (w * w.conj()).real
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_competition.py:82: RuntimeWarning: invalid value encountered in subtract
+  w = w + dt * k * (mu + G * a2 - S * a2 * a2) * w + sc * (rng.standard_normal(n) + 1j * rng.standard_normal(n))
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_competition.py:82: RuntimeWarning: invalid value encountered in multiply
+  w = w + dt * k * (mu + G * a2 - S * a2 * a2) * w + sc * (rng.standard_normal(n) + 1j * rng.standard_normal(n))
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_shape.py:55: RuntimeWarning: overflow encountered in multiply
+  w = w + DT * k * (mu + G * a2 - S * a2 * a2) * w + sc * (rng.standard_normal(n) + 1j * rng.standard_normal(n))
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_shape.py:54: RuntimeWarning: invalid value encountered in multiply
+  a2 = (w * w.conj()).real
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_shape.py:55: RuntimeWarning: invalid value encountered in subtract
+  w = w + DT * k * (mu + G * a2 - S * a2 * a2) * w + sc * (rng.standard_normal(n) + 1j * rng.standard_normal(n))
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_shape.py:55: RuntimeWarning: invalid value encountered in multiply
+  w = w + DT * k * (mu + G * a2 - S * a2 * a2) * w + sc * (rng.standard_normal(n) + 1j * rng.standard_normal(n))
+/Users/parzival/workspace/foundation-v08/experiments/lm_core/nursery_gate_v0/v15/derive_latch_shape.py:54: RuntimeWarning: overflow encountered in multiply
+  a2 = (w * w.conj()).real
+
+mu_h -0.20: disc 0.20, room delta/k < 0.050, h_on1 0.0358, engaged barrier 0.0075 (x1.0 W1), quiet-side barrier 0.0121, competition factor at the room limit x1.41 (S needed 0.71), A 1.447
+  EP (small birth) S 0.67: no load gives a 5% window
+  CRM              S 0.83: delta/k 0.0330 (rivals x1.27); k_hold 178.5, k_quiet 21.9 -> k 178.5, lam 2.035, stiffness 0.59 (TOO STIFF for dt 0.01)
+    simulated at k 178.5: engaged under load falls after 32 tu; quiet at rest 100% still quiet at 300 tu
+
+mu_h -0.15: disc 0.40, room delta/k < 0.100, h_on1 0.0230, engaged barrier 0.0211 (x2.8 W1), quiet-side barrier 0.0064, competition factor at the room limit x2.20 (S needed 0.45), A 1.632
+  EP (small birth) S 0.67: delta/k 0.0510 (rivals x1.57); k_hold 36.5, k_quiet 41.4 -> k 41.4, lam 0.646, stiffness 0.26
+    simulated at k 41.4: engaged under load 31% still engaged at 300 tu; quiet at rest switches on after 17 tu
+  CRM              S 0.83: delta/k 0.0250 (rivals x1.27); k_hold 19.3, k_quiet 41.4 -> k 41.4, lam 0.317, stiffness 0.35
+    simulated at k 41.4: engaged under load 99% still engaged at 300 tu; quiet at rest switches on after 17 tu
+
+mu_h -0.10: disc 0.60, room delta/k < 0.150, h_on1 0.0124, engaged barrier 0.0387 (x5.2 W1), quiet-side barrier 0.0027, competition factor at the room limit x4.08 (S needed 0.24), A 1.775
+  EP (small birth) S 0.67: delta/k 0.0345 (rivals x1.57); k_hold 10.1, k_quiet 97.7 -> k 97.7, lam 0.950, stiffness 1.12 (TOO STIFF for dt 0.01)
+    simulated at k 97.7: engaged under load 100% still engaged at 300 tu; quiet at rest switches on after 10 tu
+  CRM              S 0.83: delta/k 0.0180 (rivals x1.29); k_hold 8.2, k_quiet 97.7 -> k 97.7, lam 0.496, stiffness 1.23 (TOO STIFF for dt 0.01)
+    simulated at k 97.7: engaged under load 100% still engaged at 300 tu; quiet at rest switches on after 10 tu
+
+mu_h -0.05: disc 0.80, room delta/k < 0.200, h_on1 0.0043, engaged barrier 0.0596 (x8.0 W1), quiet-side barrier 0.0006, competition factor at the room limit x11.66 (S needed 0.09), A 1.894
+  EP (small birth) S 0.67: delta/k 0.0180 (rivals x1.59); k_hold 5.1, k_quiet 407.2 -> k 407.2, lam 1.935, stiffness 6.44 (TOO STIFF for dt 0.01)
+    simulated at k 407.2: engaged under load 83% still engaged at 300 tu; quiet at rest switches on after 5 tu
+  CRM              S 0.83: delta/k 0.0100 (rivals x1.32); k_hold 4.8, k_quiet 407.2 -> k 407.2, lam 1.075, stiffness 6.64 (TOO STIFF for dt 0.01)
+    simulated at k 407.2: engaged under load 85% still engaged at 300 tu; quiet at rest switches on after 5 tu
