@@ -3535,3 +3535,56 @@ Michael (2026-10-20): "lets start with the near criticality test. And then we ca
   partner is quiet, so it sees mu_h; an engaged unit's partner is engaged and aligned, so it sees mu_h + J. Derive next:
   mu_h for quiet stability at rest, J for the engaged depth under the competitive load, the CRM key norm for the
   window, lam from the room; then d237 on the living substrate against d235.
+
+### 11.19 d237: can the physics file? (predictions committed before the run)
+
+Michael (2026-10-20), on the mental model: memories written into the substrate's couplings (the K field) by the coherent
+learning rule stay latent "like notes on a piano hold their tune" and a cue recalls them. That is the program's model
+(the EP coherence write; 11.4: memorize 4/4 with the coupling gate). What 11.4-11.18 leave open for it is FILING. Today the
+scaffold picks the register for each new memory (the prototype table) and keeps the other registers out of every read
+and write (the excitability quench; in hard, the coupling gate). Michael: "yeah lets do that" (aim the next experiment
+at filing: the physics chooses the slots; teach memories one after another and check the old ones still play).
+
+d237 hands filing to the physics one piece at a time. The minimal scaffold's supervised writes stay unchanged. It runs on
+the d230 suites (memorize, retain + revise, ladder, similar; chain skipped: not filing) with dev seeds 101-108.
+- Routing (physical_filing.py) is the W1 learner's addressing, ported from learners_w1.RewardSegEP in its rules. The cue
+  is clamped with every register excitable and the most strongly driven register wins under the body's inhibition.
+  The vigilance search quenches a carved winner whose key does not match (mu -4, at most 8 resets), and the winner's key
+  takes the CRM update on acceptance. If nothing accepts, nothing is written. Evaluation routes by competition alone,
+  as W1's respond. Still done by the controller: the vigilance match computed from the weights, the carved flags and
+  counts, the mask of each write to the routed register's bonds (as W1), and the supervised target.
+- Isolation: Q, the scaffold quenches the other registers (mu -10) for the read and the EP windows, as soft and living
+  do; C, competition only (the body's lam 1 and the search's quench of rejected winners), with the read taken from the
+  competition's end state, as in W1.
+- Operation: sr = settle and read (fresh state per settle, antithetic EP); lv = the living substrate (one trajectory,
+  sequential EP, as living_scaffold.py).
+- Vigilance: W1's 0.5, and 0.401 from calibrate_vigilance.py (held-out seeds 201-208; no learning; its rule was written
+  in its docstring before the numbers). The rule is the midpoint of own-cue p05 for 1-presentation keys and other-cue
+  p99 for 16-presentation keys. A young key matches its own cue's next presentation at median 0.49 (54% below 0.5),
+  and 95% of matches exceed 0.5 only from 4 presentations on. Other cues match at median 0.21 and p99 0.49-0.52. At
+  0.401, own matches at n = 1 fall below it 21% of the time, and other cues at n = 16 reach it 6.9% of the time. There
+  is no clean threshold: 0.5 trades duplicates for purity, 0.401 the reverse. In a per_cue 3 smoke at 0.5, memorize
+  carved 9-10 registers for 6 cues.
+- References (software filing), re-run on all 8 seeds: hard, soft, living.
+- New measurement, LEAK: the output drive on L from every non-routed register relative to the routed register's,
+  as a ratio of sums over reads (MinimalScaffold._measure_leak). It is only a measurement: --quick memorize and retain
+  for hard, soft and living on seed 101 are bit-identical to HEAD. Smoke values (per_cue 3), eval leak: hard 0.10-0.15;
+  soft, living and res-Q 0.27-0.48; res-C 0.67-1.71.
+
+Declared predictions:
+- P1, routing works when the scaffold isolates: sr-resQ memorize passes R2 (>= 0.70 and +0.20 over frozen and
+  shuffled) on >= 6/8 seeds at both vigilances.
+- P2, continuous operation costs: lv-resQ memorize passes on fewer seeds than sr-resQ at each vigilance (11.11's
+  continuous-EP weakness).
+- P3, isolation by competition alone fails in the W1 body: sr-resC and lv-resC memorize fail on >= 6/8 seeds at both
+  vigilances, with eval leak >= 0.6.
+- P4, duplicates: at 0.5 memorize carves more than 6 registers on >= 6/8 seeds, and the A12 no-accept rate exceeds 0.10.
+  At 0.401 both are lower.
+- P5, retention: no Q or C arm passes retain (R4: B learned and A kept >= 80%) on more than 3/8 seeds (soft and living
+  were 1/4 in d230/d232).
+- P6, leak is the mechanism: across all memorize runs (every arm and seed), native accuracy falls with eval leak
+  (Spearman rho <= -0.5).
+
+Reading if P3 holds: the physics routes but cannot keep stores apart with the W1 body's inhibition. d238 (11.20, the
+switch) is then aimed at the leak. A pass of lv-resC on memorize and retain on >= 6/8 would mean the physics files
+without the scaffold.

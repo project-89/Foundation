@@ -108,6 +108,8 @@ class MinimalScaffold:
         self.C0 = self.organism.C.copy()
         self._current_register = 0
         self._absorbed = None
+        self._evaluating = False
+        self.leak_sums = {"eval": [0.0, 0.0, 0], "train": [0.0, 0.0, 0]}
 
     # ---- routing (scaffold) --------------------------------------------------------------------------------------
     def _registers(self) -> list:
@@ -192,6 +194,7 @@ class MinimalScaffold:
     def present(self, cue, cue_mask, register: int | None = None, learn: bool = True, rng=None):
         """Route (or use `register`), settle with that register engaged, read the action. Returns (w, action, register)."""
         cue, cue_mask = np.atleast_2d(cue), np.atleast_2d(cue_mask)
+        self._evaluating = not learn
         reg = self.find_or_assign_register(cue[0], cue_mask[0], learn, rng) if register is None else register
         self._current_register = reg
         w_final, samples = self._settle(reg, cue, cue_mask, rng=rng)
@@ -242,6 +245,29 @@ class MinimalScaffold:
         self.last_coherence = measure_coherence(samples, self.module_idx, self.n_modules)
         self.last_response = measure_response_strength(w_final, self.module_idx, self.n_modules)
         self.last_bonds = measure_bond_strength(self.organism.C, self.module_idx, self.n_modules)
+        self._measure_leak(samples)
+
+    def _measure_leak(self, samples):
+        """LEAK (DESIGN 11.19; a measurement, no decision): the output drive on L from the routed register,
+        |C[L, reg] w_reg|, and from every other register together, |sum_{r != reg} C[L, r] w_r|, time-averaged over the
+        read's recorded samples and summed over reads (eval and train apart); leak = other / own as a ratio of sums."""
+        C, N = self.organism.C, self.organism.N
+        s = samples.reshape(-1, N)
+        Lu, hid = np.arange(16, 32), np.arange(32, N)
+        u = self._registers()[self._current_register]
+        own = s[:, u] @ C[np.ix_(Lu, u)].T
+        rest = s[:, hid] @ C[np.ix_(Lu, hid)].T - own
+        acc = self.leak_sums["eval" if self._evaluating else "train"]
+        acc[0] += float(np.linalg.norm(own, axis=1).mean())
+        acc[1] += float(np.linalg.norm(rest, axis=1).mean())
+        acc[2] += 1
+
+    def leak_summary(self) -> dict:
+        out = {}
+        for k, (o, r, n) in self.leak_sums.items():
+            out[k] = {"own_mean": o / max(n, 1), "other_mean": r / max(n, 1), "leak": (r / o) if o > 1e-12 else None,
+                      "reads": n}
+        return out
 
     def strongest_module(self) -> int:
         return -1 if self.last_response is None else int(np.argmax(self.last_response))

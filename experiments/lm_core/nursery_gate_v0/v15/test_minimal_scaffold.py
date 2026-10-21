@@ -24,7 +24,10 @@ Suites (GATE_SCOPED_v0 thresholds where one exists):
 With the coupling gate and pure routing, R4 and R5 pass by construction (other registers are disconnected during every
 settle and evaluation streams are fixed): there they measure the routing table, not isolation in the substrate.
 Variants: hard (quench + coupling gate), soft (quench only), v2 (V2, coupling gate), living and resonance
-(living_scaffold.py: one continuous trajectory, quench only; resonance also drops the table).
+(living_scaffold.py: one continuous trajectory, quench only; resonance also drops the table); d237 (physical_filing.py):
+sr-resQ, sr-resC, lv-resQ, lv-resC and their -cal twins (the W1 learner's addressing instead of the table; Q the scaffold
+quenches the other registers, C competition only; -cal at the calibrated vigilance 0.401). Every result also reports the
+LEAK (MinimalScaffold._measure_leak) and, for the d237 variants, the addressing statistics.
 usage: test_minimal_scaffold.py [--seeds 101,102,103,104] [--suites ...] [--variants hard,soft] [--per-cue 24]
                                 [--workers 8] [--out DIR] [--quick]
 """
@@ -54,6 +57,8 @@ sys.path[:0] = [HERE, ROOT, os.path.join(ROOT, "v09")]
 from living_scaffold import LivingScaffold, ResonanceScaffold  # noqa: E402
 from minimal_scaffold import W1_BODY, MinimalScaffold, episode  # noqa: E402
 from minimal_scaffold_v2 import MinimalScaffoldV2  # noqa: E402
+from physical_filing import (LVAddressC, LVAddressCcal, LVAddressQ, LVAddressQcal, SRAddressC,  # noqa: E402
+                             SRAddressCcal, SRAddressQ, SRAddressQcal)
 from scipy_free_bessel import iv_ratio  # noqa: E402
 from w1.organism_w1 import L, Body, Organism  # noqa: E402
 from world1 import make_bandit_world, make_chain_world  # noqa: E402
@@ -89,7 +94,14 @@ def similar_world(seed, rho=0.8):
 
 
 VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "v2": (MinimalScaffoldV2, True),
-            "living": (LivingScaffold, False), "resonance": (ResonanceScaffold, False)}
+            "living": (LivingScaffold, False), "resonance": (ResonanceScaffold, False),
+            # d237 (DESIGN 11.19, physical_filing.py): the W1 learner's addressing instead of the table; Q = the scaffold
+            # quenches the other registers, C = competition only; sr = settle and read, lv = the living substrate
+            "sr-resQ": (SRAddressQ, False), "sr-resC": (SRAddressC, False),
+            "lv-resQ": (LVAddressQ, False), "lv-resC": (LVAddressC, False),
+            # the same at the calibrated vigilance 0.401 (calibrate_vigilance.py) instead of W1's 0.5
+            "sr-resQ-cal": (SRAddressQcal, False), "sr-resC-cal": (SRAddressCcal, False),
+            "lv-resQ-cal": (LVAddressQcal, False), "lv-resC-cal": (LVAddressCcal, False)}
 
 
 def make(seed, variant, world, tag=0):
@@ -155,7 +167,9 @@ def evaluate_chain(sc, world, key, reps=None):
 def routing(sc):
     return {"allocated": sc.next_register, "recycled": sc.recycled, "prototypes": len(sc.protos),
             "splits": getattr(sc, "splits", 0),
-            "engaged_registers": len(sc.engaged) if hasattr(sc, "engaged") else None}
+            "engaged_registers": len(sc.engaged) if hasattr(sc, "engaged") else None,
+            "address": sc.extra_routing() if hasattr(sc, "extra_routing") else None,
+            "leak": sc.leak_summary() if hasattr(sc, "leak_summary") else None}
 
 
 # ---------------------------------------------------------------- suites

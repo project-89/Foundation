@@ -1,0 +1,237 @@
+"""Physical filing (d237, DESIGN 11.19): the minimal scaffold's supervised writes with its FILING handed to the physics.
+
+Filing = ROUTING (which register a presentation belongs to) + ISOLATION (what keeps the other registers out of the read
+and the write). The minimal scaffold does both in software: a prototype table routes; an excitability quench of every
+other register (soft, living) and, in hard, a coupling gate with no physical analogue isolate. Here routing is the W1
+learner's addressing, ported in its rules from w1/learners_w1.RewardSegEP (search, crm_key, key_match):
+
+ROUTING   The cue is clamped with every register excitable; inhibition between modules (the body's lam) lets the most
+          strongly driven register win (largest mean hidden amplitude over the recorded samples). A CARVED winner whose
+          key does not match the cue (key_match < vigilance 0.5) is quenched (mu -4) and the competition runs again, up
+          to 8 resets; an uncarved winner is accepted. On acceptance the winner's P -> H key rows take the CRM update
+          (normalized running mean of the settled hidden-sensory correlation, row norm 4 init_ph). With no accepting
+          register the trial is read and nothing is written (W1). Evaluation routes by the competition alone, as W1's
+          respond (no search, no key change). There is no commitment (the minimal scaffold writes every trial), so keys
+          keep their running mean.
+ISOLATION 'quench': after routing, the scaffold quenches every other register (mu -10) for the read and the EP windows,
+          as soft and living do. 'compete': nothing but the body's inhibition between modules and the search's own
+          quench of rejected winners; the read is the competition's own end state, as in W1.
+Variants (test_minimal_scaffold.VARIANTS): sr-resQ, sr-resC (settle and read: every settle from a fresh state, antithetic
+EP, as minimal_scaffold.py) and lv-resQ, lv-resC (the living substrate: one trajectory, never reset, sequential EP, as
+living_scaffold.py). Who decides what, in lv-resC: the physics picks the register and keeps the others out; the
+controller still computes the vigilance match from the weights, keeps the carved flags and key counts, masks each write
+to the routed register's bonds (as W1 and the scaffold do), and supplies the supervised target.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+from living_scaffold import LivingScaffold
+from minimal_scaffold import MinimalScaffold
+from w1.organism_w1 import L, decode, init_state, langevin, project
+
+
+class _W1Address:
+    """Mixin: the W1 learner's addressing on a MinimalScaffold. Fields live on the dataclasses below."""
+
+    def _setup_address(self):
+        n = self.n_registers
+        self.carved = np.zeros(n, dtype=bool)
+        self.n_acc = np.zeros(n, dtype=int)
+        self._mu_search = np.zeros(self.organism.N)
+        self._accepted = True
+        self._search_out = None
+        self.addr_stats = {"searches": 0, "resets": 0, "no_accept": 0, "carved_events": 0}
+
+    # ---- W1 rules (learners_w1.RewardSegEP) -----------------------------------------------------------------------
+    def key_match(self, cue, mask, units):
+        u = np.where(mask, np.exp(1j * cue), 0.0)
+        K = self.organism.C[np.ix_(units, np.arange(0, 16))]
+        return float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
+
+    def _crm(self, samples, units, m):
+        org = self.organism
+        target = 4.0 * org.body.init_ph
+        free = samples.reshape(-1, org.N)
+        wh, wp = free[:, units], free[:, 0:16]
+        sample = (wh.T @ np.conj(wp)) / free.shape[0]
+        sample = sample * (target / np.maximum(np.linalg.norm(sample, axis=1, keepdims=True), 1e-12))
+        n = self.n_acc[m]
+        rows = org.C[np.ix_(units, np.arange(0, 16))]
+        new = sample if n == 0 else (n * rows + sample) / (n + 1)
+        new = new * (target / np.maximum(np.linalg.norm(new, axis=1, keepdims=True), 1e-12))
+        C = org.C.copy()
+        C[np.ix_(units, np.arange(0, 16))] = new
+        C[np.ix_(np.arange(0, 16), units)] = np.conj(new).T
+        org.C = project(C, org.mask, org.body.hermitian, org.phys.entry_cap)
+        self.n_acc[m] = n + 1
+
+    def _winner(self, rec):
+        amp = np.abs(rec[..., 32:]).reshape(-1, self.n_registers, (self.organism.N - 32) // self.n_registers)
+        return int(np.argmax(amp.mean(axis=(0, 2))))
+
+    # ---- routing --------------------------------------------------------------------------------------------------
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        cue2, mask2 = cue[None, :], mask[None, :]
+        regs = self._registers()
+        mu = np.zeros(self.organism.N)
+        resets = 0
+        w, rec = self._compete(cue2, mask2, mu, rng, first=True)
+        while True:
+            win = self._winner(rec)
+            if not learn or not self.carved[win] or self.key_match(cue, mask, regs[win]) >= self.vigilance:
+                ok = True
+                break
+            if resets >= self.max_resets:
+                ok = False
+                break
+            mu = mu.copy()
+            mu[regs[win]] -= self.search_quench
+            resets += 1
+            w, rec = self._compete(cue2, mask2, mu, rng, first=False)
+        self._mu_search, self._accepted, self._search_out = mu, ok, (w, rec)
+        if learn:
+            st = self.addr_stats
+            st["searches"] += 1
+            st["resets"] += resets
+            st["no_accept"] += int(not ok)
+            if ok:
+                st["carved_events"] += int(not self.carved[win])
+                self._crm(rec, regs[win], win)
+                self.carved[win] = True
+                self.next_register = int(self.carved.sum())
+        return win
+
+    def engage(self, register: int) -> np.ndarray:
+        if self.isolation == "quench":
+            return MinimalScaffold.engage(self, register)
+        return self._mu_search.copy()
+
+    def present(self, cue, cue_mask, register: int | None = None, learn: bool = True, rng=None):
+        cue, cue_mask = np.atleast_2d(cue), np.atleast_2d(cue_mask)
+        self._evaluating = not learn
+        if register is None:
+            reg = self.find_or_assign_register(cue[0], cue_mask[0], learn, rng)
+            self._current_register = reg
+            if self.isolation == "compete":
+                w_final, samples = self._search_out
+            else:
+                w_final, samples = self._settle(reg, cue, cue_mask, rng=rng)
+        else:
+            reg = register
+            self._current_register = reg
+            w_final, samples = self._settle(reg, cue, cue_mask, rng=rng)
+        self._observe(w_final, samples)
+        return w_final, int(decode(w_final[:, L], self.codes)[0]), reg
+
+    # ---- writes: nothing is written when no register accepted (W1) ---------------------------------------------------
+    def reward(self, cue, cue_mask, target, success: bool):
+        if self._accepted:
+            super().reward(cue, cue_mask, target, success)
+
+    def depress(self):
+        if self._accepted:
+            super().depress()
+
+    def extra_routing(self) -> dict:
+        st = dict(self.addr_stats)
+        st["carved"] = int(self.carved.sum())
+        st["mean_resets"] = st["resets"] / max(st["searches"], 1)
+        st["no_accept_rate"] = st["no_accept"] / max(st["searches"], 1)
+        return st
+
+
+@dataclass
+class SRAddress(_W1Address, MinimalScaffold):
+    """Settle and read: every competition and every read is a fresh settle (init_state), as minimal_scaffold.py."""
+    vigilance: float = 0.5
+    max_resets: int = 8
+    search_quench: float = 4.0
+    isolation: str = "quench"
+    hard_gate: bool = False
+
+    def __post_init__(self):
+        MinimalScaffold.__post_init__(self)
+        self._setup_address()
+
+    def _compete(self, cue, mask, mu, rng, first):
+        org, phys = self.organism, self.organism.phys
+        rng = org.rng if rng is None else rng
+        return langevin(init_state(rng, cue.shape[0], org.N), org, rng, phys.query_steps, cue, mask,
+                        burn_in=phys.ep_burn_in, samples=phys.ep_samples, stride=phys.ep_stride, mu_extra=mu)
+
+
+@dataclass
+class SRAddressQ(SRAddress):
+    isolation: str = "quench"
+
+
+@dataclass
+class SRAddressC(SRAddress):
+    isolation: str = "compete"
+
+
+@dataclass
+class LVAddress(_W1Address, LivingScaffold):
+    """The living substrate: the competition follows a free gap; resets, reads and EP windows continue the trajectory."""
+    vigilance: float = 0.5
+    max_resets: int = 8
+    search_quench: float = 4.0
+    isolation: str = "quench"
+
+    def __post_init__(self):
+        LivingScaffold.__post_init__(self)
+        self._setup_address()
+
+    def _compete(self, cue, mask, mu, rng, first):
+        if first:
+            self.sub.run(self.gap, rng=rng)
+        self.sub.run(self.window - self.record, cue, mask, mu_extra=mu, rng=rng)
+        rec = self.sub.run(self.record, cue, mask, mu_extra=mu, rng=rng, record_every=4)
+        return self.sub.w.copy(), rec
+
+    def _settle(self, reg, cue, mask, target=None, nudge=0.0, rng=None):
+        """As ResonanceScaffold: the competition already followed the gap, so a read continues the same trajectory."""
+        self.engaged[reg] += 1
+        return self._window(reg, cue, mask, target, nudge, rng)
+
+
+@dataclass
+class LVAddressQ(LVAddress):
+    isolation: str = "quench"
+
+
+@dataclass
+class LVAddressC(LVAddress):
+    isolation: str = "compete"
+
+
+# the calibrated vigilance (calibrate_vigilance.py, held-out seeds 201-208; artifacts/v014_dev/d237_filing/
+# calibrate_vigilance.json: 0.40105): the midpoint of own-cue p05 for 1-presentation keys and other-cue p99 for
+# 16-presentation keys. W1's 0.5 rejects a young key's own cue 54% of the time (duplicates); 0.401 rejects it 21% of
+# the time and lets a different cue into a mature register 6.9% of the time.
+VIGILANCE_CAL = 0.401
+
+
+@dataclass
+class SRAddressQcal(SRAddressQ):
+    vigilance: float = VIGILANCE_CAL
+
+
+@dataclass
+class SRAddressCcal(SRAddressC):
+    vigilance: float = VIGILANCE_CAL
+
+
+@dataclass
+class LVAddressQcal(LVAddressQ):
+    vigilance: float = VIGILANCE_CAL
+
+
+@dataclass
+class LVAddressCcal(LVAddressC):
+    vigilance: float = VIGILANCE_CAL
