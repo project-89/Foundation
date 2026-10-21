@@ -64,6 +64,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FM, LVAddressCcalL4MV583FEM, LVAddressCcalL4MV583FC,
                              LVAddressCcalL4MV583FEC, LVAddressCcalL4MV583FMS, LVAddressCcalL4MV583FEMS,
                              LVAddressCcalL4MV583FS, LVAddressCcalL4MV583FEMSG, LVAddressCcalL4MV583FEMSG2,
+                             LVAddressCcalL4MV583FEMSG3,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -147,7 +148,9 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resC-cal-L4-MV583-FEMSG": (LVAddressCcalL4MV583FEMSG, False),
             # d251 (DESIGN 11.33): the gate kept open through a failure run (the canon), every failure counted, identity
             # deciding only where a failed presentation is written
-            "lv-resC-cal-L4-MV583-FEMSG2": (LVAddressCcalL4MV583FEMSG2, False)}
+            "lv-resC-cal-L4-MV583-FEMSG2": (LVAddressCcalL4MV583FEMSG2, False),
+            # ... plus contradiction evidence: a rewarded different answer on an input a mature register claims as its own
+            "lv-resC-cal-L4-MV583-FEMSG3": (LVAddressCcalL4MV583FEMSG3, False)}
 
 
 def make(seed, variant, world, tag=0):

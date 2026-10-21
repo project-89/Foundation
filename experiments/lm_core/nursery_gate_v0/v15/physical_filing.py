@@ -1014,6 +1014,62 @@ class LVAddressCcalL4MV583FEMSG2(_StaleEviction, _DuplicateMerge, _EvidenceGate2
     """d251: FEMS (d249) with the corrected evidence gate (_EvidenceGate2)."""
 
 
+class _EvidenceGate3(_EvidenceGate2):
+    """d251 (DESIGN 11.33): _EvidenceGate2 plus CONTRADICTION evidence. When a trial's read succeeds in register w, every
+    other register v that was mature before the trial, answers differently from w, and matched the presentation at or
+    above its own-cue median (OWN_P50: the input looks like v's own cue) has been contradicted: an input it claims was
+    rewarded with another answer. That is a failure of v's remembered action, so v's reset-CUSUM takes the same
+    increment as a routed failure. A contradicted register whose gate opens is RETIRED (couplings to their birth values,
+    uncarved): it is not being routed, the register that won holds the cue now, and its slot returns to the pool. This
+    is the evidence-gated form of the canon's revision-time retirement (_retire_stale, v15 DESIGN 4: registers holding
+    the old action for the revised stimulus are retired). Otherwise as _EvidenceGate2."""
+
+    def after_trial(self, reg, cue, mask, success):
+        snap = getattr(self, "_eg_snap", None)
+        out = super().after_trial(reg, cue, mask, success)
+        if snap is None or not success or not self._accepted:
+            return out
+        C0, n0, carved0 = snap
+        regs, C = self._registers(), self.organism.C
+        c, mk = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        u = np.where(mk, np.exp(1j * c), 0.0)
+        aw = bond_answer(C, regs[out], self.codes)
+        h, st = np.log(1.0 / self.alpha_revise), self.addr_stats
+        for v in range(self.n_registers):
+            if v == out or not (carved0[v] and self.carved[v]) or n0[v] < self.n_mature:
+                continue
+            if bond_answer(C, regs[v], self.codes) == aw:
+                continue
+            K = C0[np.ix_(regs[v], np.arange(0, 16))]
+            match = float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
+            if match < max(x for n, x in OWN_P50 if n <= max(int(n0[v]), 1)):
+                continue
+            g = self._eg(v)
+            eps = (g["fails"] + 1.0) / (g["trials"] + 2.0)
+            g["S"] += min(np.log(1.0 / eps), 0.5 * h)
+            g["trials"], g["fails"] = g["trials"] + 1, g["fails"] + 1
+            st["eg_contradicted"] = st.get("eg_contradicted", 0) + 1
+            if g["S"] >= h - 1e-9:
+                st["eg_retired"] = st.get("eg_retired", 0) + 1
+                self._eg_state.pop(v, None)
+                if hasattr(self, "_free"):
+                    self._free(v)
+                else:
+                    u_ = regs[v]
+                    Cn = self.organism.C.copy()
+                    Cn[u_, :] = self.C0[u_, :]
+                    Cn[:, u_] = self.C0[:, u_]
+                    self.organism.C = Cn
+                    self.carved[v], self.n_acc[v] = False, 0
+                    self.next_register = int(self.carved.sum())
+        return out
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSG3(_StaleEviction, _DuplicateMerge, _EvidenceGate3, LVAddressCcalL4MV583FE):
+    """d251: FEMS (d249) with the corrected evidence gate and contradiction evidence (_EvidenceGate3)."""
+
+
 @dataclass
 class LVAddressCcalL4MV583FC(_CoRecognitionMerge, LVAddressCcalL4MV583F):
     """d249: two-level filing (d248 F) with duplicate merging by key overlap or co-recognition."""
