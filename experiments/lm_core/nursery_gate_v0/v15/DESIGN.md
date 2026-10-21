@@ -4036,3 +4036,36 @@ Declared predictions (analyze_d237.py):
 - G4, no cost: memorize native within 0.05 of MV583's, and A12 >= 0.70 on >= 6/8 dev seeds.
 Risk stated in advance: a young key's low bar (0.306) admits other cues more often (other-cue median 0.21, p99 0.49),
 so young registers collide more while A is being learned. Memorize and the ladder measure that cost.
+
+- Results (commit d083f9118). Every prediction FAILS. Dev: carved 9.0 per 6 cues (MV583 8.9; G1), median no-accepts
+  26.5 against 19 (G2), retain 4/8 (G3a), A kept 0.92, B 0.71. Fresh 125-132: retain 2/8 (G3b), A kept 0.81, B 0.76.
+  (G4's ladder is pending.)
+- Where the duplicates come from (seed 101, A training, logged after the result). A graded bar does not reduce
+  duplicates because they are not own-cue rejections by young keys. Of 6 duplicate carvings, 5 (GV) and 5 (MV583)
+  follow a REJECTED first winner. The cue's competition is won by a register that is not its home, that register
+  refuses it (correctly), and the next competition is won by a spare register, which is accepted unchecked. Own-cue
+  routing errors (own -> home 0.92 with recall feedback on, 11.25) make the duplicates.
+
+### 11.28 d247: route, then recall (encoding mode; predictions committed before the run)
+
+11.25 measured that suppressing the L <-> H feedback during the competition raises own -> home from 0.922 to 0.995,
+and 11.27 found that own-cue routing errors make the duplicates that exhaust the registers. Biology runs these two
+operations at different times: acetylcholine suppresses recall feedback while the input selects, then recall runs
+(Hasselmo 1999, 2006; OSCILLATORY_BIOLOGY.md Lesson 3).
+
+Mechanism (physical_filing._RecallWindow). Every competition, both the learning search and evaluation routing, runs
+with every L <-> H coupling scaled by enc_f, a single global gain. The read is then a further clamp window of the
+same trajectory with the full couplings and the search's quench, recording its last 200 steps. EP windows and
+supersede reads are unchanged.
+- enc_f = 0 (lv-resC-cal-L4-MV583-E): the f with the best novel -> spare among those within 0.005 of the best
+  own -> home in 11.25's table. That rule was written after that table was seen, which is recorded here.
+- The twin lv-resC-cal-L4-MV583-R has enc_f = 1 (the extra recall window only), so E against R isolates the feedback
+  switch.
+
+Seeds: dev 101-108 (retain, memorize, ladder; both arms). FRESH 133-140 (retain, memorize; E only), never used in v15.
+
+Declared predictions (analyze_d237.py):
+- E1, fewer duplicates: E's memorize carves at least 1 register fewer than R's on average.
+- E2, allocation: E's median no-accepts per retain run is at most half of R's (dev).
+- E3: E passes retain on >= 6/8 dev seeds (E3a), and on >= 5/8 fresh seeds with mean A kept >= 0.85 (E3b).
+- E4, no cost: E's memorize native within 0.05 of R's, and E's A12 >= 0.70 on >= 6/8 dev seeds.

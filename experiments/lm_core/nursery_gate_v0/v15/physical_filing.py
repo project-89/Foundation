@@ -525,6 +525,50 @@ class LVAddressCcalL4GV(_GradedVigilance, LVAddressCcalL4):
     """d246: lv-resC-cal-L4 with graded vigilance."""
 
 
+class _RecallWindow:
+    """d247 (DESIGN 11.28): ROUTE, THEN RECALL. Every competition (the learning search and evaluation routing) runs with
+    the L <-> H couplings scaled by enc_f; the read is then a further clamp window of the same trajectory with the full
+    couplings and the search's quench (rejected winners stay quenched), recording its last `record` steps. EP windows
+    and supersede reads are unchanged (full couplings). enc_f = 1 is the twin (the extra recall window only); enc_f = 0
+    is ENCODING MODE (Hasselmo's acetylcholine: recall feedback suppressed while the input picks the register;
+    OSCILLATORY_BIOLOGY.md Lesson 3; derive_encoding_feedback.py: own -> home 0.922 -> 0.995)."""
+    enc_f = 1.0
+
+    def _compete(self, cue, mask, mu, rng, first):
+        if self.enc_f == 1.0:
+            return super()._compete(cue, mask, mu, rng, first)
+        C = self.organism.C
+        Lu, H = np.arange(16, 32), np.arange(32, self.organism.N)
+        Ce = C.copy()
+        Ce[np.ix_(Lu, H)] *= self.enc_f
+        Ce[np.ix_(H, Lu)] *= self.enc_f
+        self.organism.C = Ce
+        try:
+            return super()._compete(cue, mask, mu, rng, first)
+        finally:
+            self.organism.C = C
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        win = super().find_or_assign_register(cue, mask, learn, rng)
+        c2, m2 = np.atleast_2d(cue), np.atleast_2d(mask)
+        mu = self._mu_search
+        self.sub.run(self.window - self.record, c2, m2, mu_extra=mu, rng=rng)
+        rec = self.sub.run(self.record, c2, m2, mu_extra=mu, rng=rng, record_every=4)
+        self._search_out = (self.sub.w.copy(), rec)
+        return win
+
+
+@dataclass
+class LVAddressCcalL4MV583R(_RecallWindow, LVAddressCcalL4MV583):
+    """d247 twin: MV583 with the recall window, recall feedback on while routing (enc_f = 1)."""
+
+
+@dataclass
+class LVAddressCcalL4MV583E(_RecallWindow, LVAddressCcalL4MV583):
+    """d247: MV583 in encoding mode (enc_f = 0 while routing) with the recall window."""
+    enc_f = 0.0
+
+
 @dataclass
 class LVAddressCcalL4MV583X(LVAddressCcalL4MV583):
     """d245 (DESIGN 11.26): lv-resC-cal-L4-MV583 with an EXHAUSTIVE search, as ART's: every register may be tried once

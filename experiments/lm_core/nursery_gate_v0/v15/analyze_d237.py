@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Score d237 (DESIGN 11.19, P1-P6), d238 (11.20, Q1-Q4), d239 (11.21, R1-R3), d241 (11.23, M1-M5) and d243 (11.24,
-V1-V5), d245 (11.26, X1-X4) and d246 (11.27, G1-G4) exactly as declared, and tabulate every arm.
+V1-V5), d245 (11.26, X1-X4), d246 (11.27, G1-G4) and d247 (11.28, E1-E4) exactly as declared, and tabulate every
+arm.
 usage: analyze_d237.py [--d237 DIR] [--d238 DIR] [--d239 DIR] [--d241 DIR] [--d241-probe DIR] [--d243 DIR]
                        [--d243-probe DIR]"""
 
@@ -127,6 +128,8 @@ def main():
     ap.add_argument("--d245-fresh", dest="d245_fresh", default=os.path.join(ART, "d245_exhaustive", "fresh"))
     ap.add_argument("--d246", default=os.path.join(ART, "d246_graded", "dev"))
     ap.add_argument("--d246-fresh", dest="d246_fresh", default=os.path.join(ART, "d246_graded", "fresh"))
+    ap.add_argument("--d247", default=os.path.join(ART, "d247_encoding", "dev"))
+    ap.add_argument("--d247-fresh", dest="d247_fresh", default=os.path.join(ART, "d247_encoding", "fresh"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -374,6 +377,41 @@ def main():
         else:
             print(f"G3b fresh retain >= 5/8 with A kept >= 0.85 (mean): {rp}, {np.mean(kept):.2f} -> "
                   f"{'HOLDS' if rp >= 5 and np.mean(kept) >= 0.85 and len(rows) == 8 else 'FAILS'}")
+    r47, r47f = load(a.d247), load(a.d247_fresh)
+    if r47:
+        E, R = "lv-resC-cal-L4-MV583-E", "lv-resC-cal-L4-MV583-R"
+        t47 = table(r47, [E, R])
+        print("\n== d247 (route, then recall; E = encoding mode, R = its twin) ==")
+        show(t47)
+
+        def stats(rows_, v, seeds):
+            ret = [rows_[("retain", v, s)] for s in seeds if ("retain", v, s) in rows_]
+            mem = [rows_[("memorize", v, s)] for s in seeds if ("memorize", v, s) in rows_]
+            lad = [rows_[("ladder", v, s)]["A12"] for s in seeds if ("ladder", v, s) in rows_]
+            return {"retain": sum(bool(r["retain_pass"]) for r in ret), "n": len(ret),
+                    "kept": float(np.mean([r["A_kept"] for r in ret if r["A_kept"] is not None])) if ret else None,
+                    "noacc": [(r["routing"].get("address") or {}).get("no_accept", 0) for r in ret],
+                    "carved": [(m["routing_native"].get("address") or {}).get("carved") for m in mem],
+                    "native": float(np.mean([m["native"] for m in mem])) if mem else None, "a12": lad}
+        e, r_ = stats(r47, E, SEEDS), stats(r47, R, SEEDS)
+        print(f"E: no-accepts {e['noacc']} carved {e['carved']}; R: no-accepts {r_['noacc']} carved {r_['carved']}")
+        e1 = e["carved"] and r_["carved"] and np.mean(e["carved"]) <= np.mean(r_["carved"]) - 1.0
+        print(f"E1 memorize carved (mean) <= R's - 1: {np.mean(e['carved']):.2f} vs {np.mean(r_['carved']):.2f} -> "
+              f"{'HOLDS' if e1 else 'FAILS'}")
+        e2 = e["noacc"] and r_["noacc"] and np.median(e["noacc"]) <= 0.5 * np.median(r_["noacc"])
+        print(f"E2 median retain no-accepts <= half of R's: {np.median(e['noacc'])} vs {np.median(r_['noacc'])} -> "
+              f"{'HOLDS' if e2 else 'FAILS'}")
+        print(f"E3a dev retain >= 6/8: {e['retain']}/{e['n']} (R {r_['retain']}/{r_['n']}), A kept {fmt(e['kept'], 2)} -> "
+              f"{'HOLDS' if e['retain'] >= 6 and e['n'] == 8 else 'FAILS'}")
+        if r47f:
+            f_ = stats(r47f, E, list(range(133, 141)))
+            print(f"E3b fresh (133-140) retain >= 5/8 with A kept >= 0.85: {f_['retain']}/{f_['n']}, {fmt(f_['kept'], 2)}, "
+                  f"no-accepts {f_['noacc']} -> "
+                  f"{'HOLDS' if f_['retain'] >= 5 and (f_['kept'] or 0) >= 0.85 and f_['n'] == 8 else 'FAILS'}")
+        e4 = None not in (e["native"], r_["native"]) and abs(e["native"] - r_["native"]) <= 0.05 and \
+            sum(x >= 0.70 for x in e["a12"]) >= 6
+        print(f"E4 memorize within 0.05 of R and A12 >= 0.70 on >= 6/8: {fmt(e['native'])} vs {fmt(r_['native'])}, "
+              f"{sum(x >= 0.70 for x in e['a12'])}/{len(e['a12'])} -> {'HOLDS' if e4 else 'FAILS'}")
 
 
 if __name__ == "__main__":

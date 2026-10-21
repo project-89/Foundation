@@ -59,7 +59,8 @@ from minimal_scaffold import W1_BODY, MinimalScaffold, episode  # noqa: E402
 from minimal_scaffold_v2 import MinimalScaffoldV2  # noqa: E402
 from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal, LVAddressCcalL4,  # noqa: E402
                              LVAddressCcalL4LI, LVAddressCcalL4MT, LVAddressCcalL4MV, LVAddressCcalL4MV583,
-                             LVAddressCcalL4MV583X, LVAddressCcalL4GV, LVAddressCL4, LVAddressQ, LVAddressQcal,
+                             LVAddressCcalL4MV583X, LVAddressCcalL4GV, LVAddressCcalL4MV583R,
+                             LVAddressCcalL4MV583E, LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
 from scipy_free_bessel import iv_ratio  # noqa: E402
@@ -121,7 +122,10 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             # d245 (DESIGN 11.26): the same with an exhaustive search (max_resets 15)
             "lv-resC-cal-L4-MV583-X": (LVAddressCcalL4MV583X, False),
             # d246 (DESIGN 11.27): the acceptance bar follows the own-cue p05 curve as a register consolidates
-            "lv-resC-cal-L4-GV": (LVAddressCcalL4GV, False)}
+            "lv-resC-cal-L4-GV": (LVAddressCcalL4GV, False),
+            # d247 (DESIGN 11.28): route, then recall; E = encoding mode (recall feedback off while routing), R = its twin
+            "lv-resC-cal-L4-MV583-R": (LVAddressCcalL4MV583R, False),
+            "lv-resC-cal-L4-MV583-E": (LVAddressCcalL4MV583E, False)}
 
 
 def make(seed, variant, world, tag=0):
