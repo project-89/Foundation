@@ -4682,3 +4682,73 @@ What each outcome means:
   - give it the cue at test (succession);
   - or remove the incumbent between practice episodes.
 - X2 failing with X4 failing means the copy wins on a better key. The race is then about key formation, not incumbency.
+
+Results (commit 9bba17bb4; derive_race_part2.json and .log):
+- The command crossed the seed and variant lists, so 10 runs were made where 6 were declared.
+- The four extra runs (FEMSG 173 and 174, FEMSG4 177 and 178) are listed, not scored.
+
+| | declared 6 runs | extra 4 (not scored) |
+|---|---|---|
+| practice races / lost by the old home | 60 / 31 | 40 / 13 |
+| the winner was the incumbent after the gap | 31/31 | 11/13 |
+| rival's static key match / old home's (median) | 0.93 | 0.91 |
+| f* as is / f* fresh (medians) | 1.5 / 1.1 | 1.25 / 1.1 |
+| the old home wins from FRESH | 3/31 | 3/13 |
+
+Declared expectations:
+- **X1 HOLDS**: 60/60 reruns reproduce the actual race.
+- **X2 FAILS by the letter.** (a) 31/31 and (c) 26/31 hold; (b) SWAP gives the old home the race on 24/31 (77%,
+  against 80%). The seven exceptions are of two kinds:
+  - the rival's key was the stronger one (FEMSG 179 ep 2: 0.754 against 0.711; FEMSG4 179 ep 2: 0.812 against 0.711);
+  - the incumbent was weak after the gap (FEMSG 178 eps 9-10: power 0.43-0.45, where an engaged register has 3-5), so
+    swapping moves little.
+- **X3 HOLDS**: median f*(as is)/f*(fresh) 1.33, against part 1's 1.30-1.43, derived from canon parameters with no fit.
+- **X4 HOLDS**: the old home's key was the stronger on 21/31 of the races it lost.
+- **X5 FAILS by the letter**: the old home wins the test race 5/6.
+  - The exception is FEMSG 178. Its revised cue is cue 0, first in the test order, so the first test presentation
+    follows the last practice episode. The copy that won that episode is still engaged (power 3.5), and it wins the
+    test with the weaker key (0.628 against 0.709). The exception is the mechanism itself.
+  - Rival not the incumbent: 5/6, the same run.
+  - Old key the stronger: 5/6. FEMSG4 173 (0.719 against 0.737) is still won by the old home on its current.
+  - g* within a grid step: 6/6.
+
+How each copy got the cue: in all six declared runs (and in 3 of the 4 extra), the copy's first race win came in the
+episode right after one whose correction was written into it. That episode ends with the copy engaged (the correction
+and the supersede re-reads run on it), so it starts the next episode as the incumbent. One refile is enough.
+
+The residual edge (logged after the score; derive_race.py --posthoc; derive_race_posthoc.json; no expectation). From
+FRESH the old home still needed f* 1.1 (median) and won only 3/31, although its key was the stronger on 21/31. FRESH
+resets only the hidden units. FRESH-HP also resets the sensory units P. The replay reproduces part 2's key matches
+exactly.
+
+| start | f* (median) | the old home wins at f = 1 on the 21 races where its key is the stronger |
+|---|---|---|
+| as is | 1.5 | 0/21 |
+| FRESH (hidden reset) | 1.1 | 2/21 |
+| FRESH-HP (hidden and sensory reset) | 1.0 | 19/21 |
+
+f* falls from FRESH to FRESH-HP on 24/31 races (equal on 5, higher on 2).
+
+Reading:
+1. **The race is a property of the driven winner-take-all, and its size is derived.** Whichever register is engaged when
+   a cue arrives keeps it until a rival's drive exceeds its own by about a third: 1.33 measured, 1.30-1.43 derived.
+   The bistability is in the competition the body already has (lam* = 4, 11.20), not in a latch.
+2. **There are two carriers of incumbency:**
+   - the engaged register itself (the hidden units);
+   - the sensory phases, which carry the previous winner's imprint across the 1-tu gap. Through the Hermitian P <-> H
+     bonds the engaged copy pulls P toward its key, and P still rings with it at the next clamp. This is
+     MemoryKernel's neutral phase memory ("the last input rings in the sensory phases", d231).
+   Together they cost the old home about 1.5x in drive (as is). With both cleared, the key decides (19/21).
+3. **Practice and test differ only in what precedes the cue.** Practice presents the revised cue back-to-back, so the
+   last writer is the incumbent. A refile makes the copy the last writer, and the copy keeps every later practice
+   episode. At test the cue follows other cues, so the stronger key wins, and that is the old home's (the copy's key
+   is ~7% weaker, median). When the revised cue opens the test, the practice incumbent wins the test too (FEMSG 178).
+4. **The evidence gate is not what fails.** The old home never sees the practice failures after the copy's first win,
+   so no gate statistic can reopen it. What decides revision is the scaffold's schedule: back-to-back presentations,
+   with a 1-tu gap that neither the latch nor the sensory phases forget in.
+5. **What this says about fixes** (none tested):
+   - clear the incumbent between presentations, so routing goes by key in practice as at test (biology: a stale
+     assembly is not read, 11.21; the gap would have to clear both carriers);
+   - do not let a refiled correction create a new incumbent during a revision run (the protection trade-off, 11.34);
+   - succession, which gives the cue to the practice winner.
+   The first is a timing change, not a new rule.

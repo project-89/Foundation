@@ -201,9 +201,41 @@ def scan(snap, cue, mask, learn, rng, target, noises, start):
     return star, res
 
 
-def job(args):
-    seed, variant, per_cue, eval_reps = args
-    T.CFG["per_cue"], T.CFG["eval_reps"] = per_cue, eval_reps          # spawned workers start from the defaults
+def fresh_hp(seed):
+    """FRESH plus the sensory units: P (clamped and masked sites alike) also replaced by the init_state draw."""
+    def mod(s):
+        w0 = init_state(np.random.default_rng(seed), 1, s.organism.N)
+        s.sub.w[:, 32:] = w0[:, 32:]
+        s.sub.w[:, 0:16] = w0[:, 0:16]
+    return mod
+
+
+def posthoc_job(args):
+    """LOGGED AFTER 11.35's score (no expectation): on the practice races the old home lost, does the copy's residual
+    edge from a FRESH start (hidden units reset) survive resetting the sensory units too?"""
+    seed, variant = args
+    snaps, actual, _, old, _, _, _ = replay(seed, variant)
+    rows = []
+    for i, (snap, cue, mask) in enumerate(snaps):
+        if actual[i]["race_winner"] == old:
+            continue
+        noises = [[seed, i, j] for j in range(DRAWS)]
+        res = {}
+        for f in FACTORS:
+            res[str(f)] = wins(snap, cue, mask, True, None, old, noises,
+                               lambda n, f=f: scale(old, f, fresh_hp(n)))
+        star = next((f for f in FACTORS if res[str(f)] * 3 >= 2 * len(noises)), None)
+        regs = snap._registers()
+        rows.append({"episode": i + 1, "rival": actual[i]["race_winner"],
+                     "km_old": round(snap.key_match(cue, mask, regs[old]), 3),
+                     "km_rival": round(snap.key_match(cue, mask, regs[actual[i]["race_winner"]]), 3),
+                     "f_star_fresh_hp": star, "scan_fresh_hp": res})
+    return {"seed": seed, "variant": variant, "old": old, "rows": rows}
+
+
+def replay(seed, variant):
+    """The suite up to the revised cue's first test presentation, with a snapshot before each practice episode and
+    before that presentation."""
     world = T.make_bandit_world(seed)
     sc = T.make(seed, variant, world)
     rng = np.random.default_rng([seed, 7])
@@ -249,6 +281,13 @@ def job(args):
             sc.present(noisy[k], mask[k], learn=False, rng=dyn)
     won = Counter(a["race_winner"] for a in actual if a["race_winner"] is not None and a["race_winner"] != old)
     carved = [m for m in range(sc.n_registers) if sc.carved[m]]
+    return snaps, actual, test, old, won, carved, c_star
+
+
+def job(args):
+    seed, variant, per_cue, eval_reps = args
+    T.CFG["per_cue"], T.CFG["eval_reps"] = per_cue, eval_reps          # spawned workers start from the defaults
+    snaps, actual, test, old, won, carved, c_star = replay(seed, variant)
     rows = []
     for i, (snap, cue, mask) in enumerate(snaps):
         noises = [[seed, i, j] for j in range(DRAWS)]
@@ -311,14 +350,74 @@ def part2(seeds, variants, workers):
     return res
 
 
+DECLARED = {("lv-resC-cal-L4-MV583-FEMSG4", 173), ("lv-resC-cal-L4-MV583-FEMSG4", 174),
+            ("lv-resC-cal-L4-MV583-FEMSG4", 179), ("lv-resC-cal-L4-MV583-FEMSG", 177),
+            ("lv-resC-cal-L4-MV583-FEMSG", 178), ("lv-resC-cal-L4-MV583-FEMSG", 179)}
+
+
+def score(path):
+    """X1-X5 of DESIGN 11.35 on the declared runs; any other run in the file is listed, not scored."""
+    res = json.load(open(path))["part2"]
+    runs = [r for r in res if (r["variant"], r["seed"]) in DECLARED]
+    extra = [(r["variant"].split("-")[-1], r["seed"]) for r in res if (r["variant"], r["seed"]) not in DECLARED]
+    inf = float("inf")
+    fv = lambda x: inf if x is None else x
+    lost = [p for r in runs for p in r["practice"] if p["actual"]["race_winner"] != r["old"]]
+    ok = [p["reproduces"] for r in runs for p in r["practice"]]
+    print(f"declared runs {len(runs)} (not scored: {extra}); practice races {len(ok)}, lost by the old home {len(lost)}")
+    print(f"X1 reproduction: {sum(ok)}/{len(ok)} -> {'HOLDS' if all(ok) else 'FAILS'}")
+    if lost:
+        a = sum(p["incumbent"] == p["actual"]["race_winner"] for p in lost)
+        b = sum(p["old_wins"]["swap"] * 3 >= 2 * DRAWS for p in lost)
+        c = sum(fv(p["f_star_as_is"]) > fv(p["f_star_fresh"]) for p in lost)
+        n = len(lost)
+        print(f"X2 incumbency: (a) winner = incumbent {a}/{n}, (b) SWAP gives the old home the race {b}/{n}, "
+              f"(c) f* as-is > fresh {c}/{n} -> {'HOLDS' if min(a, b, c) >= 0.8 * n else 'FAILS'}")
+        ratios = [fv(p["f_star_as_is"]) / fv(p["f_star_fresh"]) if p["f_star_fresh"] is not None else float("nan")
+                  for p in lost]
+        med = float(np.nanmedian(ratios)) if any(np.isfinite(x) or x == inf for x in ratios) else float("nan")
+        print(f"X3 margin: f* as-is/fresh {[round(x, 2) for x in ratios]}, median {med:.2f} -> "
+              f"{'HOLDS' if 1.1 <= med <= 1.7 else 'FAILS'}")
+        k = sum(p["km_old"] > p["km_rival"] for p in lost)
+        print(f"X4 not the key: old home's key match above the rival's on {k}/{n} "
+              f"(old {[p['km_old'] for p in lost]}, rival {[p['km_rival'] for p in lost]}) -> "
+              f"{'HOLDS' if 2 * k >= n else 'FAILS'}")
+    else:
+        print("X2-X4: no practice race was lost by the old home in the declared runs (vacuous)")
+    t = [r["test"] for r in runs]
+    grid = lambda g: len(FACTORS) if g is None else FACTORS.index(g)
+    w = sum(x["rerun_winner"] == x["old"] for x in t)
+    i = sum(x["incumbent"] != x["rival"] for x in t)
+    k = sum(x["km_old"] > x["km_rival"] for x in t)
+    s = sum(abs(grid(x["g_star_as_is"]) - grid(x["g_star_fresh"])) <= 1 for x in t)
+    print(f"X5 test: old home wins {w}/{len(t)}, rival not the incumbent {i}/{len(t)}, old key match above the rival's "
+          f"{k}/{len(t)}, g* as-is within a grid step of fresh {s}/{len(t)} -> "
+          f"{'HOLDS' if w == i == k == len(t) and s >= 4 else 'FAILS'}")
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--score", action="store_true", help="score X1-X5 from derive_race_part2.json")
     ap.add_argument("--part", default="both")
     ap.add_argument("--seeds", default="173,174,179")
     ap.add_argument("--variants", default="lv-resC-cal-L4-MV583-FEMSG4")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--quick", action="store_true", help="code smoke: per_cue 3, eval reps 3 (no result)")
+    ap.add_argument("--posthoc", action="store_true",
+                    help="logged after 11.35's score: FRESH-HP (hidden and sensory units reset) on the races lost")
     a = ap.parse_args()
+    if a.score:
+        return score(os.path.join(OUT, "derive_race_part2.json"))
+    if a.posthoc:
+        jobs = sorted((s, v) for v, s in DECLARED)
+        with mp.get_context("spawn").Pool(min(a.workers, 8, len(jobs))) as pool:
+            res = sorted(pool.imap_unordered(posthoc_job, jobs), key=lambda r: (r["variant"], r["seed"]))
+        for r in res:
+            for p in r["rows"]:
+                print(f"{r['variant'].split('-')[-1]} {r['seed']} ep {p['episode']}: key match old {p['km_old']} rival "
+                      f"{p['rival']} {p['km_rival']}; f* fresh-HP {p['f_star_fresh_hp']}")
+        json.dump(res, open(os.path.join(OUT, "derive_race_posthoc.json"), "w"), indent=1)
+        return
     if a.quick:
         T.CFG["per_cue"], T.CFG["eval_reps"] = 3, 3
         a.part = f"{a.part}_quick"
