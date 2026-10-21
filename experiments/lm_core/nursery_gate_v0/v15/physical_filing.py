@@ -955,6 +955,65 @@ class LVAddressCcalL4MV583FEMSG(_StaleEviction, _DuplicateMerge, _EvidenceGate, 
     """d250: FEMS (d249) with evidence-gated revision of mature registers."""
 
 
+class _EvidenceGate2(_EvidenceGate):
+    """d251 (DESIGN 11.33): _EvidenceGate with the canon's reset-CUSUM restored, and identity used for placement only.
+    Every remembered-action failure of a register that was mature before the trial adds min(log(1/eps), log(1/alpha)/2)
+    to its S (eps its Laplace failure rate over its routed trials since maturity); a success resets S. The gate is open
+    while S >= log(1/alpha), so it stays open for the rest of a failure run (opens_iff_run) and a success closes it. The
+    identity test decides only where a failed presentation is written:
+    - matching the register's pre-trial key at or above OWN_P50, it rewrites the register in place while the gate is
+      open, and is held (key update undone, nothing written) while it is closed;
+    - below OWN_P50, it is always filed elsewhere (key update undone; two-level search without this register) and never
+      rewrites the register."""
+
+    def after_trial(self, reg, cue, mask, success):
+        base = super(_EvidenceGate, self).after_trial
+        snap, self._eg_snap = getattr(self, "_eg_snap", None), None
+        if snap is None or not self._accepted:
+            return base(reg, cue, mask, success)
+        C0, n0, carved0 = snap
+        if not carved0[reg] or n0[reg] < self.n_mature:
+            return base(reg, cue, mask, success)
+        g, st = self._eg(reg), self.addr_stats
+        if success:
+            g["S"], g["trials"] = 0.0, g["trials"] + 1
+            return base(reg, cue, mask, success)
+        eps = (g["fails"] + 1.0) / (g["trials"] + 2.0)
+        g["S"] += min(np.log(1.0 / eps), 0.5 * np.log(1.0 / self.alpha_revise))
+        g["trials"], g["fails"] = g["trials"] + 1, g["fails"] + 1
+        is_open = g["S"] >= np.log(1.0 / self.alpha_revise) - 1e-9
+        c, mk = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        u = np.where(mk, np.exp(1j * c), 0.0)
+        K = C0[np.ix_(self._registers()[reg], np.arange(0, 16))]
+        match = float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
+        if match >= max(v for n, v in OWN_P50 if n <= max(int(n0[reg]), 1)):
+            if is_open:
+                st["eg_opened"] = st.get("eg_opened", 0) + 1
+                return base(reg, cue, mask, success)
+            self._eg_undo(C0, n0, carved0)
+            self._accepted = False
+            st["eg_held"] = st.get("eg_held", 0) + 1
+            return reg
+        self._eg_undo(C0, n0, carved0)
+        st["eg_refiled"] = st.get("eg_refiled", 0) + 1
+        self._exclude = {int(reg)}
+        try:
+            new = _FamiliarityFiling.find_or_assign_register(self, cue, mask, True, None)
+        finally:
+            self._exclude = ()
+        if not self._accepted:
+            st["eg_refile_none"] = st.get("eg_refile_none", 0) + 1
+            return reg
+        if hasattr(self, "_last_use"):
+            self._last_use[new] = self._clock
+        return new
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSG2(_StaleEviction, _DuplicateMerge, _EvidenceGate2, LVAddressCcalL4MV583FE):
+    """d251: FEMS (d249) with the corrected evidence gate (_EvidenceGate2)."""
+
+
 @dataclass
 class LVAddressCcalL4MV583FC(_CoRecognitionMerge, LVAddressCcalL4MV583F):
     """d249: two-level filing (d248 F) with duplicate merging by key overlap or co-recognition."""

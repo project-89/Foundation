@@ -8,7 +8,9 @@ its new rule, and the gate's counters (collisions refiled, own-looking failures 
 no register).
 Expected, stated before the run: FEMSG's A kept is >= FEMS's - 0.02 on every seed and >= 0.85 on >= 7/8; FEMSG passes
 revise on at least FEMS's count - 1; at least one gate opens in every run whose revision passes.
-usage: derive_evidence_gate.py [--workers 8]
+--arm g2 (d251): FEMS against lv-resC-cal-L4-MV583-FEMSG2 (the corrected gate). Expected, stated before that run:
+FEMSG2 passes retain on >= 7/8 with A kept >= 0.85 on >= 7/8, and revise on >= FEMS's count - 1 (7 - 1 = 6).
+usage: derive_evidence_gate.py [--workers 8] [--arm g|g2]
 """
 
 from __future__ import annotations
@@ -41,9 +43,14 @@ def job(args):
 
 
 def main():
+    global ARMS, OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--arm", default="g", choices=("g", "g2"))
     a = ap.parse_args()
+    if a.arm == "g2":
+        ARMS = ("lv-resC-cal-L4-MV583-FEMS", "lv-resC-cal-L4-MV583-FEMSG2")
+        OUT = OUT.replace(".json", "_g2.json")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with mp.get_context("spawn").Pool(a.workers) as pool:
         res = sorted(pool.imap_unordered(job, [(s, arm) for arm in ARMS for s in SEEDS]), key=lambda r: (r["arm"], r["seed"]))
@@ -53,7 +60,7 @@ def main():
         print(f"{arm}: retain {sum(r['retain'] for r in rows)}/8, revise {sum(r['revise'] for r in rows)}/8; A kept "
               f"{[round(r['A_kept'], 2) for r in rows]}; B {[round(r['B'], 2) for r in rows]}; new rule "
               f"{[round(r['new_rule'], 2) for r in rows]}; no-accepts {[r['no_accept'] for r in rows]}")
-        if arm.endswith("G"):
+        if arm.endswith(("G", "G2")):
             print("   gate per run (refiled/held/opened/refile-none): "
                   + " ".join(f"{r['gate']['eg_refiled']}/{r['gate']['eg_held']}/{r['gate']['eg_opened']}/"
                              f"{r['gate']['eg_refile_none']}" for r in rows))
@@ -62,8 +69,12 @@ def main():
     k2 = sum(by[(g, s)]["A_kept"] >= 0.85 for s in SEEDS) >= 7
     k3 = sum(by[(g, s)]["revise"] for s in SEEDS) >= sum(by[(f, s)]["revise"] for s in SEEDS) - 1
     k4 = all(by[(g, s)]["gate"]["eg_opened"] >= 1 for s in SEEDS if by[(g, s)]["revise"])
-    print(f"expected: A kept >= FEMS - 0.02 on every seed {k1}; >= 0.85 on >= 7/8 {k2}; revise >= FEMS - 1 {k3}; a gate "
-          f"opens in every passing revision {k4}")
+    if a.arm == "g":
+        print(f"expected: A kept >= FEMS - 0.02 on every seed {k1}; >= 0.85 on >= 7/8 {k2}; revise >= FEMS - 1 {k3}; "
+              f"a gate opens in every passing revision {k4}")
+    else:
+        k5 = sum(by[(g, s)]["retain"] for s in SEEDS) >= 7
+        print(f"expected (g2): retain >= 7/8 {k5}; A kept >= 0.85 on >= 7/8 {k2}; revise >= FEMS - 1 {k3}")
     json.dump(res, open(OUT, "w"), indent=1)
 
 

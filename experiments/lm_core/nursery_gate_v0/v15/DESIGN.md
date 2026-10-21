@@ -4406,3 +4406,38 @@ Declared predictions (analyze_d237.py):
 
 Risk stated in advance: revision. A revised cue's failures are split between held (no write) and refiled (a copy with
 the new answer), so the old register may keep the old answer through the 10 revision episodes.
+
+Results (commit d7b585ab5):
+
+| seeds | retain | A kept | B after B | no-accepts per retain run | revise (new-rule score) | memorize | A12 |
+|---|---|---|---|---|---|---|---|
+| dev 101-108 | **8/8** | 0.96-1.01 | 0.85-0.99 | 0-5 | **4/8** (1.00 0.00 0.71 0.00 1.00 0.79 0.21 0.75) | 0.965 | 7/8 |
+| fresh 165-172 | **8/8** | 0.98 (mean) | 0.91-1.00 | 0-17 | - | 0.990 | - |
+
+Declared predictions:
+- **E1 HOLDS** (A kept >= 0.85 on 8/8; FEMS 5/8).
+- **E2a HOLDS** (dev 8/8). **E2b HOLDS** (fresh 8/8, A kept 0.98).
+- **E3 FAILS** (revise 4/8 against FEMS's 7/8): the risk stated in advance.
+- **E4 HOLDS** (memorize 0.965 against 0.991; A12 7/8; B 0.915 against 0.930).
+
+**For the first time in v15, retention passes on every seed of two independent sets, with physical filing.** The cost
+is revision.
+
+Why revision fails (probe_d250_revise.py, logged after the result; seeds 102, 104, 107):
+- Seeds 102 and 104 (new-rule score 0.00):
+  - The revised cue's failures alternate between held (own-looking) and refiled (collision-looking).
+  - Only the held ones add evidence, and this old register's Laplace eps is high (about 0.2: increments 1.61, then
+    1.39), so S reaches 4.22 and 4.44 and never log(1/alpha) = 4.61.
+  - The refiled copies learn the new answer and win the later training episodes (activity carried over from the
+    previous episode), but at evaluation the old register wins all 24 presentations and gives the old answer.
+- Seed 107 (0.21): the gate opened at episode 5. **_EvidenceGate reset S to 0 on opening**, so the next failure was held
+  again. The canon's reset-CUSUM stays open while the failure run lasts (opens_iff_run): S resets only on a success. The
+  single supersede episode did not overwrite a register with 25 presentations. This is a porting error, not the canon's
+  rule.
+
+Two corrections, for d251:
+1. Keep the gate open until a success (the canon).
+2. Count every remembered-action failure as evidence, as the canon does. The identity test (fix 3) decides only WHERE
+   a failed presentation is written: own-looking presentations may rewrite the register when the gate is open;
+   collision-looking ones are always filed elsewhere and never rewrite it. Collisions in B (when A's cues are absent)
+   can then raise S, but only an own-looking failure rewrites, and A's next success resets S.
