@@ -5024,3 +5024,35 @@ Rule:
 - The eligible candidate with the larger share is chosen if its share is >= 1/3. That candidate then gets a dev and
   fresh test.
 - If neither is chosen, no label-free key gate recovers enough of the oracle's gain, and that is reported.
+
+Results (held-out 201-208; d255_key_gate/heldout and .log; 96 runs):
+
+| arm | retain | revise | B (mean) | memorize | A12 (pass, mean) | A24 | key updates skipped per retain run |
+|---|---|---|---|---|---|---|---|
+| FEMSG | 8/8 | 6/8 | 0.905 | 0.997 | 7/8, 0.900 | 0.402 | - |
+| FEMSG-O (oracle) | 8/8 | 4/8 | 0.973 | 0.980 | 8/8, 0.944 | 0.554 | 9-24 |
+| FEMSG-K50 | 5/8 | 2/8 | 0.767 | 0.964 | 5/8, 0.758 | 0.411 | 108-133 |
+| FEMSG-KGM | 7/8 | 5/8 | 0.909 | 0.986 | 7/8, 0.867 | 0.451 | 26-38 |
+
+**By the rule, neither candidate is chosen, and no test is run.**
+- KG50 is not eligible (retain 5/8).
+- KGM is eligible, but its gain share is -0.21: A12 -0.75 and A24 +0.32 of the oracle's gain. Revise is excluded,
+  because the oracle did not gain on held-out seeds.
+
+Reading:
+1. **What clean keys reliably buy is capacity and new learning, not revision.**
+   - Over two seed sets the oracle gives A24 +0.19 (dev) and +0.15 (held-out), B +0.06 and +0.07, A12 +0.11 and +0.04.
+   - Its revision effect, +3 on dev and -2 here, does not replicate. 11.37's "pure keys bring revision to FEMS's level"
+     was seed-specific and is withdrawn. Revision is not a key problem; 11.35-11.36 locate it.
+2. **One presentation cannot gate a young key.**
+   - KG50 skipped 108-133 key updates per run. A median bar turns half of a key's own presentations away by
+     construction, and more once n_key lags n_acc. That starves the keys (retain 5/8, A12 0.76).
+   - KGM keeps most of a key's own updates. It skips 26-38 per run (the oracle skipped 9-24 foreign ones), but without
+     labels it cannot tell which ones are foreign, and it lands near FEMSG.
+   - This is the information floor for young keys. Own and foreign matches overlap until a key has about 8
+     presentations (calibrate_vigilance.json), which is exactly when the contamination happens (11.37: 118 of 127 foreign
+     updates).
+3. **What the canon says beats that floor is pooling** (v08 A2; part 1 above: two pooled presentations, error 3.3% ->
+   0.16%). A young key could hold an update provisionally and keep it only when a later presentation in the same
+   register agrees. Biology: synaptic tagging and capture. Not built.
+4. FEMSG stays the standing arm. The KG arms and the oracle are not claimed.
