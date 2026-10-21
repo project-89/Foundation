@@ -4791,3 +4791,58 @@ Part 1 (canon parameters, single units, Langevin, 400 draws; derive_clear_part1.
   derive_race.replay.
 
 Part 1 alone gives q = 4. If no q meets the part 2 condition, the clear is not run, and that is reported.
+
+Part 2 (FEMSG on held-out seeds 201-208: 32 practice races lost by the old home; derive_clear_part2.json and .log):
+
+| q | 0.5 | 1 | 2 | 4 | 8 |
+|---|---|---|---|---|---|
+| f*(cleared) within a grid step of f*(FRESH-HP) | 7/32 | 9/32 | 28/32 | 32/32 | 32/32 |
+
+- The incumbent's module power after a cleared gap at q 4 is 0.09-0.58, against 3-5 uncleared, which is about the
+  next register's.
+- q = 2 meets part 2's condition but not part 1's (x1.6, imprint 0.24).
+- **By the rule, q* = 4.** physical_filing.CLEAR_Q is 4.0.
+
+Check: the _gap_mu hook leaves FEMSG bit-identical. Retain seed 101 reproduces d251's twin file in every field,
+including the revision and routing records.
+
+#### d253: the between-item clear on the evidence gate (predictions committed before the run)
+
+Arms (physical_filing.py):
+- **FEMSG-W** (lv-resC-cal-L4-MV583-FEMSGW) is FEMSG (d250, the standing arm) with the clear at q 4. Twin: FEMSG.
+- **FEMS-W** (lv-resC-cal-L4-MV583-FEMSW) is FEMS (d249, no gate) with the clear. Twin: FEMS. This is secondary: it
+  asks what the clear does without the gate.
+
+Seeds:
+- Dev 101-108: both W arms run retain, memorize and ladder.
+  - The retain twins are d251's re-runs (R0: they reproduce d249/d250).
+  - The memorize and ladder twins are d250's (FEMSG) and d249's (FEMS).
+- FRESH seeds 181-188 (never used): all four arms run retain and memorize.
+
+Declared predictions (analyze_d237.py, d253 section):
+- **K1, revision cost removed:** FEMSG-W revises >= FEMS's count - 1, on dev and on fresh.
+- **K2, the clear is what helps:** FEMSG-W revises more seeds than FEMSG, on dev and on fresh.
+- **K3, retention kept:** FEMSG-W retains >= 7/8 dev, and >= 6/8 fresh with mean A kept >= 0.90.
+- **K4, protection kept:** A kept >= 0.85 on >= 7/8 dev and on >= 7/8 fresh.
+- **K5, no cost elsewhere:**
+  - memorize native >= FEMSG's - 0.05, on dev and on fresh;
+  - A12 >= 0.70 on >= 6/8 dev;
+  - mean B after B >= FEMSG's - 0.05, on dev and on fresh.
+- **S1** (secondary): FEMS-W revises >= FEMS, on each set.
+- **S2** (secondary): FEMS-W retains >= FEMS, on each set. The clear also removes incumbency captures during
+  training, where one cue's engaged register takes the next cue.
+- **M1, mechanism:** FEMSG-W's gate opens on >= 6/8 dev runs (FEMSG: 4/8).
+
+What a pass supports: if K1-K5 hold, "with a between-item clear, the evidence gate keeps retention and its revision cost
+disappears (within one seed of the ungated twin)".
+
+Risks stated in advance:
+- The clear acts on every presentation, in training as well as test. Carry-over may have been helping some routing
+  (cues presented in runs), and the masked P sites now start each competition from noise, so memorize or A12 could
+  drop (K5).
+- A copy whose key is the stronger still wins without incumbency: about 1/3 of 11.35's races. Revision can then still
+  fail by key, not by schedule (K1).
+- FEMSG keeps d250's S-reset on opening (11.32). After each opening, two more own-looking failures are needed before
+  the next rewrite.
+
+Order: dev (both W arms), then fresh (all four arms). At most 8 workers.

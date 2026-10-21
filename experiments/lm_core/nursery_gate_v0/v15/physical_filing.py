@@ -1110,6 +1110,40 @@ class LVAddressCcalL4MV583FEMSG4(_StaleEviction, _DuplicateMerge, _EvidenceGate4
     """d251: FEMS (d249) with the evidence gate counting only failures of the remembered action (_EvidenceGate4)."""
 
 
+# d253 (DESIGN 11.36): the clear's depth, by the rule declared before derive_clear.py part 2.
+CLEAR_Q = 4.0
+
+
+class _BetweenItemClear:
+    """BETWEEN-ITEM CLEAR (DESIGN 11.36). During the free gap before every presentation, in learning and evaluation
+    alike, every sensory (P) and hidden (H) unit's excitability is lowered by clear_q: one broadcast signal for two
+    whole layers, timed by the presentation clock and addressed to no register. L is untouched. It erases the two
+    carriers of the previous winner's incumbency that 11.35 measured:
+    - the engaged register (LatchWindow.erased_iff: any quench above disc/(4s) removes the engaged state; at depth 4
+      it is gone within the gap);
+    - the sensory phase memory (P units are supercritical, so their phases forget only by diffusion, MemoryKernel; at
+      depth > mu_io they are subcritical and the imprint decays with their amplitude).
+    Biology: a between-item inhibitory reset; a stale assembly is not read (11.21). Otherwise the base arm, step for
+    step."""
+    clear_q = CLEAR_Q
+
+    def _gap_mu(self):
+        mu = np.zeros(self.organism.N)
+        mu[0:16] -= self.clear_q
+        mu[32:] -= self.clear_q
+        return mu
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGW(_BetweenItemClear, LVAddressCcalL4MV583FEMSG):
+    """d253: FEMSG (d250) with the between-item clear."""
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSW(_BetweenItemClear, LVAddressCcalL4MV583FEMS):
+    """d253: FEMS (d249) with the between-item clear."""
+
+
 @dataclass
 class LVAddressCcalL4MV583FC(_CoRecognitionMerge, LVAddressCcalL4MV583F):
     """d249: two-level filing (d248 F) with duplicate merging by key overlap or co-recognition."""

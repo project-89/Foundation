@@ -138,6 +138,8 @@ def main():
     ap.add_argument("--d250-fresh", dest="d250_fresh", default=os.path.join(ART, "d250_evidence_gate", "fresh"))
     ap.add_argument("--d251", default=os.path.join(ART, "d251_remembered_action", "dev"))
     ap.add_argument("--d251-fresh", dest="d251_fresh", default=os.path.join(ART, "d251_remembered_action", "fresh"))
+    ap.add_argument("--d253", default=os.path.join(ART, "d253_clear", "dev"))
+    ap.add_argument("--d253-fresh", dest="d253_fresh", default=os.path.join(ART, "d253_clear", "fresh"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -583,6 +585,60 @@ def main():
                       f"{fmt(d4['native'])} vs {fmt(fF['native'])}, {fmt(f4['native'])} vs {fmt(fF2['native'])}, "
                       f"{sum(x >= 0.70 for x in d4['a12'])}/{len(d4['a12'])}, B {fmt(d4['mB'])} vs {fmt(dF['mB'])}, "
                       f"{fmt(f4['mB'])} vs {fmt(fF2['mB'])} -> {'HOLDS' if h5 else 'FAILS'}")
+            r53, r53f = load(a.d253), load(a.d253_fresh)
+            if r53:
+                G, GW, FW = "lv-resC-cal-L4-MV583-FEMSG", "lv-resC-cal-L4-MV583-FEMSGW", "lv-resC-cal-L4-MV583-FEMSW"
+                FR3 = list(range(181, 189))
+                print("\n== d253 (the between-item clear) ==")
+                show(table(r53, [GW, FW]))
+
+                def arm53(rows_, v, seeds):
+                    s_ = stats48(rows_, v, seeds)
+                    ret = [rows_[("retain", v, s)] for s in seeds if ("retain", v, s) in rows_]
+                    s_["kept_l"] = [r["A_kept"] for r in ret]
+                    s_["new"] = [round(r["revision"]["changed_new_rule"], 2) for r in ret]
+                    s_["opened"] = [(r["routing"].get("address") or {}).get("eg_opened", 0) for r in ret]
+                    s_["mB"] = float(np.mean(s_["B"])) if s_["B"] else None
+                    return s_
+
+                dGW, dFW = arm53(r53, GW, SEEDS), arm53(r53, FW, SEEDS)
+                dG, dF = arm53(r51, G, SEEDS), arm53(r51, FEMS, SEEDS)       # retain twins, re-run in d251 (R0)
+                mG = arm53(r50, G, SEEDS)                                     # FEMSG memorize and ladder (d250)
+                fGW, fG, fFW, fF = (arm53(r53f, v, FR3) for v in (GW, G, FW, FEMS))
+                for name, s_ in (("FEMSG-W dev", dGW), ("FEMSG dev", dG), ("FEMS-W dev", dFW), ("FEMS dev", dF),
+                                 ("FEMSG-W fresh", fGW), ("FEMSG fresh", fG), ("FEMS-W fresh", fFW), ("FEMS fresh", fF)):
+                    if s_["n"]:
+                        print(f"{name}: retain {s_['retain']}/{s_['n']}, A kept {[round(k, 2) for k in s_['kept_l']]}, "
+                              f"B {s_['B']}, revise {s_['revise']}/{s_['n']} (new rule {s_['new']}), gate opened "
+                              f"{s_['opened']}; memorize {fmt(s_['native'])}; A12 {[round(x, 3) for x in s_['a12']]}")
+                full = all(s_["n"] == 8 for s_ in (dGW, dFW, fGW, fG, fFW, fF))
+                k1 = full and dGW["revise"] >= dF["revise"] - 1 and fGW["revise"] >= fF["revise"] - 1
+                print(f"K1 FEMSG-W revise >= FEMS - 1 on dev and fresh: dev {dGW['revise']} vs {dF['revise']}, fresh "
+                      f"{fGW['revise']} vs {fF['revise']} -> {'HOLDS' if k1 else 'FAILS'}")
+                k2 = full and dGW["revise"] > dG["revise"] and fGW["revise"] > fG["revise"]
+                print(f"K2 FEMSG-W revise > FEMSG on dev and on fresh: dev {dGW['revise']} vs {dG['revise']}, fresh "
+                      f"{fGW['revise']} vs {fG['revise']} -> {'HOLDS' if k2 else 'FAILS'}")
+                k3 = full and dGW["retain"] >= 7 and fGW["retain"] >= 6 and (fGW["kept"] or 0) >= 0.90
+                print(f"K3 FEMSG-W retain >= 7/8 dev, >= 6/8 fresh with mean A kept >= 0.90: {dGW['retain']}/8, "
+                      f"{fGW['retain']}/8, {fmt(fGW['kept'], 2)} -> {'HOLDS' if k3 else 'FAILS'}")
+                kd, kf = sum(k >= 0.85 for k in dGW["kept_l"]), sum(k >= 0.85 for k in fGW["kept_l"])
+                print(f"K4 A kept >= 0.85 on >= 7/8 dev and fresh: {kd}/{dGW['n']}, {kf}/{fGW['n']} -> "
+                      f"{'HOLDS' if full and kd >= 7 and kf >= 7 else 'FAILS'}")
+                vals = (dGW["native"], mG["native"], fGW["native"], fG["native"], dGW["mB"], dG["mB"], fGW["mB"], fG["mB"])
+                k5 = full and None not in vals and dGW["native"] >= mG["native"] - 0.05 and \
+                    fGW["native"] >= fG["native"] - 0.05 and sum(x >= 0.70 for x in dGW["a12"]) >= 6 and \
+                    dGW["mB"] >= dG["mB"] - 0.05 and fGW["mB"] >= fG["mB"] - 0.05
+                print(f"K5 memorize >= FEMSG - 0.05 (dev, fresh), A12 >= 0.70 on >= 6/8, B >= FEMSG - 0.05 (dev, fresh): "
+                      f"{fmt(dGW['native'])} vs {fmt(mG['native'])}, {fmt(fGW['native'])} vs {fmt(fG['native'])}, "
+                      f"{sum(x >= 0.70 for x in dGW['a12'])}/{len(dGW['a12'])}, B {fmt(dGW['mB'])} vs {fmt(dG['mB'])}, "
+                      f"{fmt(fGW['mB'])} vs {fmt(fG['mB'])} -> {'HOLDS' if k5 else 'FAILS'}")
+                print(f"S1 FEMS-W revise >= FEMS on each set: dev {dFW['revise']} vs {dF['revise']}, fresh {fFW['revise']} vs "
+                      f"{fF['revise']} -> {'HOLDS' if full and dFW['revise'] >= dF['revise'] and fFW['revise'] >= fF['revise'] else 'FAILS'}")
+                print(f"S2 FEMS-W retain >= FEMS on each set: dev {dFW['retain']} vs {dF['retain']}, fresh {fFW['retain']} vs "
+                      f"{fF['retain']} -> {'HOLDS' if full and dFW['retain'] >= dF['retain'] and fFW['retain'] >= fF['retain'] else 'FAILS'}")
+                m1 = sum(o >= 1 for o in dGW["opened"])
+                print(f"M1 FEMSG-W's gate opens on >= 6/8 dev runs (FEMSG {sum(o >= 1 for o in dG['opened'])}/8): {m1}/8 -> "
+                      f"{'HOLDS' if m1 >= 6 else 'FAILS'}")
         for name, v, seeds in (("F3b", F, list(range(141, 149))), ("FE3b", FE, list(range(149, 157)))):
             ff = stats48(r48f, v, seeds) if r48f else {"n": 0}
             if ff["n"]:
