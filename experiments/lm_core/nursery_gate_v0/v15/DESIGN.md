@@ -3914,3 +3914,9 @@ Expected failure mode, stated in advance: strong-match collisions (>= V_MATURE) 
 If V5's collision part holds and V1 fails, the remaining loss is strong collisions plus young duplicates. That is the
 limit of a key-match test with these keys, and points at key selectivity (sparser, larger registers) rather than at
 filing rules.
+
+Replication (declared 2026-10-21 after d243's retain results were read and before any fresh-seed run). The secondary
+arm passed its own prediction (V1b: lv-resC-cal-L4-MV583 retain 6/8, A kept 0.96), but it was one of two thresholds
+tried, so it is replicated before anything is claimed. lv-resC-cal-L4-MV583 and its twin lv-resC-cal-L4 run memorize
+and retain on FRESH seeds 109-116 (never used in v15). Test: MV583 passes retain on >= 5/8 fresh seeds, and its
+memorize native is within 0.05 of the twin's.

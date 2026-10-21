@@ -474,6 +474,29 @@ class LVAddressCcalL4MV583(_MaturityVigilance, LVAddressCcalL4):
     v_write = V_OWN
 
 
+class _ExcitableSpares:
+    """EAGER SPARE REGISTERS (DESIGN 11.25; OSCILLATORY_BIOLOGY.md Lesson 1). Every uncarved register's hidden units carry
+    an excitability offset +dmu_spare in all the dynamics the scaffold drives: competitions (search and evaluation),
+    reads and EP windows. A register loses it when carved. A novel cue's competition then tends to be won by a spare
+    register, which is accepted at once (no collision, no reset), while a mature register still wins its own cue.
+    Biology: memories are allocated to the most excitable neurons (CREB; young granule cells). dmu_spare comes from
+    derive_allocation_bias.py (held-out seeds, rule declared in its docstring)."""
+    dmu_spare = 0.0
+
+    def _spare_bias(self):
+        mu = np.zeros(self.organism.N)
+        for m, units in enumerate(self._registers()):
+            if not self.carved[m]:
+                mu[units] += self.dmu_spare
+        return mu
+
+    def _compete(self, cue, mask, mu, rng, first):
+        return super()._compete(cue, mask, mu + self._spare_bias(), rng, first)
+
+    def engage(self, register: int) -> np.ndarray:
+        return super().engage(register) + self._spare_bias()
+
+
 @dataclass
 class LVAddressCcalL4MT(_MatchTracking, LVAddressCcalL4):
     """lv-resC-cal-L4 with match tracking."""
