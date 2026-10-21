@@ -583,6 +583,9 @@ class _FamiliarityFiling:
     Hasselmo 2006). Evaluation is unchanged."""
     branch_quench = 10.0      # MinimalScaffold.quench: the scaffold's declared excitability removal
 
+    def _make_room(self):
+        """A new cue found no spare register: here nothing is freed (d248)."""
+
     def _vig(self, m: int) -> float:
         return self.v_write if self.n_acc[m] >= self.n_mature else self.vigilance
 
@@ -594,6 +597,8 @@ class _FamiliarityFiling:
         regs = self._registers()
         familiar = any(self.carved[m] and self.key_match(cue, mask, regs[m]) >= self._vig(m)
                        for m in range(self.n_registers))
+        if not familiar and self.carved.all():
+            self._make_room()
         open_branch = familiar or not self.carved.all()
         branch = np.zeros(self.organism.N)
         if open_branch:
@@ -790,6 +795,80 @@ class _CoRecognitionMerge(_DuplicateMerge):
                 key = (min(v, win), max(v, win))
                 self._corecog[key] = self._corecog.get(key, 0) + 1
         return win
+
+
+STALE_FLOOR = 8      # learners_v014_dev.V014s.STALE_FLOOR
+
+
+class _StaleEviction:
+    """STALE EVICTION ON DEMAND (DESIGN 11.31; the canon's V014s rule, v09/learners_v014_dev.py:245-270). Every learning
+    search ticks a clock, and each acceptance into a register it already held logs a recurrence interval (the clock
+    since that register's last use). When a NEW cue finds no spare register, the stalest YOUNG register (n_acc <
+    N_MATURE) unused for at least max(STALE_FLOOR, 2 x the median logged interval) is freed (couplings to their birth
+    values, uncarved) and the new cue is filed there. Mature registers are never evicted, and with fewer than 8 logged
+    intervals nothing is. Biology: a trace that is neither consolidated nor reinforced fades, and its cells return to
+    the pool. Otherwise the base arm, step for step."""
+    stale_floor = STALE_FLOOR
+
+    def _stale_init(self):
+        if not hasattr(self, "_clock"):
+            self._clock, self._last_use, self._rec = 0, np.zeros(self.n_registers, dtype=int), []
+
+    def _free(self, v: int):
+        u = self._registers()[v]
+        C = self.organism.C.copy()
+        C[u, :] = self.C0[u, :]
+        C[:, u] = self.C0[:, u]
+        self.organism.C = C
+        self.carved[v] = False
+        self.n_acc[v] = 0
+        self._last_use[v] = 0
+        self.next_register = int(self.carved.sum())
+
+    def _make_room(self):
+        self._stale_init()
+        if len(self._rec) < 8:
+            return
+        k = max(self.stale_floor, int(2 * np.median(self._rec)))
+        young = [m for m in range(self.n_registers)
+                 if self.carved[m] and self.n_acc[m] < self.n_mature and self._clock - self._last_use[m] >= k]
+        if young:
+            v = max(young, key=lambda m: (self._clock - self._last_use[m], -int(self.n_acc[m])))
+            self.addr_stats["evictions"] = self.addr_stats.get("evictions", 0) + 1
+            self._free(v)
+
+    def _merge_pair(self, s: int, d: int):
+        self._stale_init()
+        last = max(self._last_use[s], self._last_use[d])
+        super()._merge_pair(s, d)
+        self._last_use[s], self._last_use[d] = last, 0
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        if not learn:
+            return super().find_or_assign_register(cue, mask, learn, rng)
+        self._stale_init()
+        win = super().find_or_assign_register(cue, mask, learn, rng)
+        self._clock += 1
+        if self._accepted:
+            if self._last_use[win] > 0:
+                self._rec = (self._rec + [int(self._clock - self._last_use[win])])[-256:]
+            self._last_use[win] = self._clock
+        return win
+
+
+@dataclass
+class LVAddressCcalL4MV583FMS(_StaleEviction, _DuplicateMerge, LVAddressCcalL4MV583F):
+    """d249: two-level filing (d248 F) with duplicate merging (key overlap) and stale eviction on demand."""
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMS(_StaleEviction, _DuplicateMerge, LVAddressCcalL4MV583FE):
+    """d249: FE with duplicate merging (key overlap) and stale eviction on demand."""
+
+
+@dataclass
+class LVAddressCcalL4MV583FS(_StaleEviction, LVAddressCcalL4MV583F):
+    """d249: two-level filing (d248 F) with stale eviction on demand only."""
 
 
 @dataclass

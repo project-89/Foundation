@@ -62,7 +62,8 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583X, LVAddressCcalL4GV, LVAddressCcalL4MV583R,
                              LVAddressCcalL4MV583E, LVAddressCcalL4MV583F, LVAddressCcalL4MV583FE,
                              LVAddressCcalL4MV583FM, LVAddressCcalL4MV583FEM, LVAddressCcalL4MV583FC,
-                             LVAddressCcalL4MV583FEC,
+                             LVAddressCcalL4MV583FEC, LVAddressCcalL4MV583FMS, LVAddressCcalL4MV583FEMS,
+                             LVAddressCcalL4MV583FS,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -137,7 +138,11 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resC-cal-L4-MV583-FEM": (LVAddressCcalL4MV583FEM, False),
             # ... and by co-recognition (two presentations both registers match at their own-cue median)
             "lv-resC-cal-L4-MV583-FC": (LVAddressCcalL4MV583FC, False),
-            "lv-resC-cal-L4-MV583-FEC": (LVAddressCcalL4MV583FEC, False)}
+            "lv-resC-cal-L4-MV583-FEC": (LVAddressCcalL4MV583FEC, False),
+            # ... merging by key overlap plus stale eviction on demand (the canon's V014s rule); FS eviction only
+            "lv-resC-cal-L4-MV583-FMS": (LVAddressCcalL4MV583FMS, False),
+            "lv-resC-cal-L4-MV583-FEMS": (LVAddressCcalL4MV583FEMS, False),
+            "lv-resC-cal-L4-MV583-FS": (LVAddressCcalL4MV583FS, False)}
 
 
 def make(seed, variant, world, tag=0):
