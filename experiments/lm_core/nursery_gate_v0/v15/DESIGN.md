@@ -4519,3 +4519,93 @@ Risks stated in advance:
 - Retention (H2a): G4 lost held-out seed 205 on B (B after B 0.667 < 0.70). A kept was >= 0.93 on every held-out seed.
 
 Order: dev FEMSG4, then the dev twins, then fresh. At most 8 workers at a time.
+
+Results (commit 1744bef8b; run.sh in the artifact folder). **R0 holds**: the dev twins reproduce d249 and d250 exactly.
+
+| seeds | arm | retain | A kept (min) | B after B (mean) | revise (new-rule score per seed) | memorize |
+|---|---|---|---|---|---|---|
+| dev 101-108 | FEMS | 5/8 | 0.79 | 0.93 | 7/8 | 0.991 |
+| | FEMSG | 8/8 | 0.96 | 0.92 | 4/8 | 0.965 |
+| | **FEMSG4** | **8/8** | 0.99 | 0.90 | **6/8** (0.88 0.42 1.00 0.92* 1.00 1.00 0.88 0.71) | 0.995 |
+| fresh 173-180 | FEMS | 6/8 | 0.63 | 0.95 | 6/8 (1.00 1.00 1.00 1.00 1.00 1.00 0.00 0.00) | 0.984 |
+| | FEMSG | 8/8 | 0.94 | 0.98 | 4/8 (0.88 0.75 1.00 0.71 0.25 0.00 0.00 0.42) | 0.986 |
+| | **FEMSG4** | **6/8** | 0.80 | 0.89 | **4/8** (0.08 0.25 1.00 0.96 1.00 0.83 0.00 0.04) | 0.993 |
+
+\* Seed 104 relearns its cue but fails on collateral: another cue drops by 0.71. FEMSG4's A12 is 8/8 (mean 0.872).
+
+Declared predictions:
+- **H1 HOLDS**: A kept >= 0.85 on 8/8 dev and 7/8 fresh (seed 176: 0.80).
+- **H2a HOLDS**: dev 8/8.
+- **H2b HOLDS**, at the bar: fresh 6/8, mean A kept 0.97.
+- **H3a HOLDS**: dev 6 against FEMS's 7.
+- **H3b FAILS**: fresh 4 against FEMS's 6. This was the risk stated in advance.
+- **H4 HOLDS** by the letter: dev 6 against 4, fresh 4 against 4, so 10 against 8 in total.
+  - All of the gain is on dev, where the corrections were derived.
+  - On fresh the two gates tie, and they miss complementary seeds: FEMSG misses 177-180; FEMSG4 misses 173, 174, 179 and 180.
+- **H5 FAILS** on fresh B: 0.892 against FEMS's 0.946 - 0.05 = 0.896, because of seeds 176 (0.56) and 180 (0.65).
+  - Memorize holds: 0.995 and 0.993, against 0.991 and 0.984.
+  - A12 holds: 8/8.
+  - Dev B holds: 0.900 against 0.930.
+
+**The claim is not supported.** FEMSG4 keeps the protection. On fresh seeds it revises no better than FEMSG, and it loses two
+seeds of retention that FEMSG keeps.
+
+**FEMSG's retention replicates on a third independent set.** Run here as a twin, it retains 8/8 on 173-180 with A kept
+>= 0.94.
+- Across dev, fresh 165-172, fresh 173-180 and held-out 201-208, FEMSG retains 32/32 seeds.
+- Its revision is 4/8, 5/8 (165-172, read from the d250 files and never predicted), 4/8 and 6/8: 19/32 in all.
+- FEMS revises 7/8, 6/8 and 7/8 on dev, 173-180 and held-out: 20/24.
+
+Why FEMSG4 misses revision on fresh seeds (probe_d250_revise.py with the d251 additions, logged after the score;
+probe/ in the artifact folder; the probe reproduces every suite score):
+- **179** (every arm misses, FEMS too):
+  - The first failure was refiled into a copy (register 13).
+  - The copy won all nine remaining training episodes, on activity carried over from the previous episode, and read the
+    new answer.
+  - At evaluation, all 24 presentations routed to the old home, which still holds the old answer.
+- **173**:
+  - The copy took episodes 4-7.
+  - At episode 8 the cue returned to the old home and succeeded, probably on activity carried over from the copy. That
+    reset S.
+  - S never passed 1.48. Before revision the old home had 9 conflicts in its 15 mature trials, all during A training:
+    presentations whose rewarded answer differed from its stored one, which G2's rule counts as failures. Its eps was
+    therefore 0.59, and each conflict added only about 0.5. The other five old homes traced had 0 failures in 10-16
+    trials.
+- **174**:
+  - The copy took episodes 4-8, and the gate opened only at episode 10.
+  - One rewrite of a 25-presentation register moved its bond-decoded answer to the new one, but it reads the new answer
+    only 25% of the time.
+- **180**:
+  - The gate opened at episode 5 and rewrote the old home once.
+  - Its bonds then decoded the new answer, so the next four failures counted as read errors. S reset each time, and the
+    in-place corrections did not change what the register reads (0.04).
+- **Collateral.** Refiling wrote the revised cue's new answer into another cue's register on 104 (B cue 25: 1.00 to
+  0.29) and on 180 (cue 3: 1.00 to 0.46). This also happens without G4: FEMSG on 104 and 180 (worst drops 0.83 and 0.71)
+  and FEMS on 106 (0.58).
+
+Why FEMSG4 loses retention on 176 and 180 (FEMSG passes both):
+- B cues fail at evaluation on registers whose bonds decode the right answer: cues 25-27 on 176, cues 28 and 29 on 180.
+  These are B registers; no A cue is homed there.
+- During B training, G4 made 29 (176) and 20 (180) in-place read-error corrections. FEMSG holds such failures instead.
+- Seeds 104 and 173 made 10-11 such corrections and kept B, so the corrections are not shown to cause the losses.
+
+Reading:
+1. **G4's premise fails in the living substrate.** G4 defines the remembered action by the register's bond-decoded answer.
+   A register can decode one answer and read another: after a single rewrite (174, 180), and in some B registers (176,
+   180). In the canon, the remembered action is what the memory does, not what its bonds decode.
+2. **Revision under the gate is a race between the old home and a copy.** Carried-over activity makes routing sticky:
+   whichever register wins a cue's first presentation keeps it.
+   - A refiled copy wins the training episodes.
+   - At evaluation the cue arrives after other cues, so the older, stronger key wins and gives the old answer.
+   - The race turns on small differences, which is why the misses move between seeds and between variants.
+3. **The standing arm stays FEMSG (d250).** Retention is solved for these suites. The open cost is revision within 10
+   episodes, and its cause is the race, not the gate's statistics.
+
+Not run; for Michael's choice:
+- How slow is revision under protection? A preregistered characterization: FEMS and FEMSG, with the revised cue's score
+  after 10, 20 and 40 episodes. It tells whether the gate only delays revision, which the canon intends (evidence before
+  change), or whether the race can lock the old answer in.
+- Succession, a new mechanism for the race: a copy that keeps winning a cue's rewarded trials takes the cue over from the
+  old home. This would be derived on held-out seeds, then tested. G3's contradiction retirement was an attempt at this
+  and rarely fired.
+- Sharper keys, the other open limit.

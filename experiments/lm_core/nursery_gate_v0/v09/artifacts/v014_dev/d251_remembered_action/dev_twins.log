@@ -1,0 +1,40 @@
+theta_match calibration: {"theta": 0.55, "same_1proto_p1": 0.503, "same_20proto_p1": 0.733, "other_20proto_p99": 0.615, "same_1proto_below_theta": 0.028, "other_above_theta": 0.033}
+code: {'commit': '1744bef8bb5e63992688bad9b07a94498c6299f8', 'v15_modified': ['experiments/lm_core/nursery_gate_v0/v15/trace_arms.py']}
+done retain   lv-resC-cal-L4-MV583-FEMS 103 pass=True (114.1s)
+done retain   lv-resC-cal-L4-MV583-FEMSG 102 pass=False (114.9s)
+done retain   lv-resC-cal-L4-MV583-FEMS 101 pass=True (115.1s)
+done retain   lv-resC-cal-L4-MV583-FEMSG 101 pass=True (115.9s)
+done retain   lv-resC-cal-L4-MV583-FEMS 102 pass=False (119.1s)
+done retain   lv-resC-cal-L4-MV583-FEMSG 104 pass=False (120.8s)
+done retain   lv-resC-cal-L4-MV583-FEMS 104 pass=True (123.8s)
+done retain   lv-resC-cal-L4-MV583-FEMSG 103 pass=True (126.1s)
+done retain   lv-resC-cal-L4-MV583-FEMSG 105 pass=True (91.3s)
+done retain   lv-resC-cal-L4-MV583-FEMS 106 pass=False (91.5s)
+done retain   lv-resC-cal-L4-MV583-FEMS 105 pass=False (93.0s)
+done retain   lv-resC-cal-L4-MV583-FEMS 107 pass=True (90.0s)
+done retain   lv-resC-cal-L4-MV583-FEMSG 106 pass=False (94.4s)
+done retain   lv-resC-cal-L4-MV583-FEMSG 107 pass=False (95.7s)
+done retain   lv-resC-cal-L4-MV583-FEMS 108 pass=False (93.8s)
+done retain   lv-resC-cal-L4-MV583-FEMSG 108 pass=True (94.0s)
+
+## retain [lv-resC-cal-L4-MV583-FEMS]
+  101: PASS   A 1.000 B 0.556->0.826 A-kept 1.000 | revise new 1.000 others |chg| 0.011 worst drop 0.000  [registers allocated 15, engaged 15]
+  102: FAIL   A 1.000 B 0.250->0.972 A-kept 0.800 | revise new 1.000 others |chg| 0.019 worst drop 0.000  [registers allocated 16, engaged 16]
+  103: PASS   A 1.000 B 0.340->0.965 A-kept 1.000 | revise new 0.958 others |chg| 0.008 worst drop 0.083  [registers allocated 15, engaged 16]
+  104: PASS   A 0.993 B 0.118->0.924 A-kept 1.000 | revise new 0.958 others |chg| 0.008 worst drop 0.000  [registers allocated 16, engaged 16]
+  105: FAIL   A 0.965 B 0.229->0.854 A-kept 0.798 | revise new 1.000 others |chg| 0.008 worst drop 0.042  [registers allocated 15, engaged 16]
+  106: FAIL   A 1.000 B 0.285->0.972 A-kept 0.963 | revise new 1.000 others |chg| 0.068 worst drop 0.583  [registers allocated 16, engaged 16]
+  107: PASS   A 1.000 B 0.146->0.993 A-kept 1.000 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 16, engaged 15]
+  108: FAIL   A 0.903 B 0.160->0.938 A-kept 0.794 | revise new 1.000 others |chg| 0.019 worst drop 0.042  [registers allocated 15, engaged 15]
+
+## retain [lv-resC-cal-L4-MV583-FEMSG]
+  101: PASS   A 1.000 B 0.556->0.854 A-kept 1.000 | revise new 1.000 others |chg| 0.008 worst drop 0.083  [registers allocated 16, engaged 15]
+  102: FAIL   A 1.000 B 0.243->0.993 A-kept 1.000 | revise new 0.000 others |chg| 0.000 worst drop 0.000  [registers allocated 16, engaged 16]
+  103: PASS   A 1.000 B 0.312->0.910 A-kept 1.000 | revise new 0.708 others |chg| 0.023 worst drop 0.000  [registers allocated 16, engaged 16]
+  104: FAIL   A 0.993 B 0.097->0.924 A-kept 1.009 | revise new 0.000 others |chg| 0.080 worst drop 0.833  [registers allocated 16, engaged 16]
+  105: PASS   A 1.000 B 0.340->0.979 A-kept 0.991 | revise new 1.000 others |chg| 0.000 worst drop 0.000  [registers allocated 15, engaged 16]
+  106: FAIL   A 1.000 B 0.354->0.882 A-kept 0.982 | revise new 0.792 others |chg| 0.057 worst drop 0.375  [registers allocated 16, engaged 16]
+  107: FAIL   A 1.000 B 0.153->0.938 A-kept 1.000 | revise new 0.208 others |chg| 0.015 worst drop 0.125  [registers allocated 16, engaged 16]
+  108: PASS   A 0.986 B 0.153->0.847 A-kept 0.965 | revise new 0.750 others |chg| 0.015 worst drop 0.042  [registers allocated 16, engaged 16]
+
+8 failing (suite, variant, seed): [('retain', 'lv-resC-cal-L4-MV583-FEMS', 102), ('retain', 'lv-resC-cal-L4-MV583-FEMS', 105), ('retain', 'lv-resC-cal-L4-MV583-FEMS', 106), ('retain', 'lv-resC-cal-L4-MV583-FEMS', 108), ('retain', 'lv-resC-cal-L4-MV583-FEMSG', 102), ('retain', 'lv-resC-cal-L4-MV583-FEMSG', 104), ('retain', 'lv-resC-cal-L4-MV583-FEMSG', 106), ('retain', 'lv-resC-cal-L4-MV583-FEMSG', 107)]

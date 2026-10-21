@@ -1,0 +1,299 @@
+[
+ {
+  "seed": 176,
+  "cue": 1,
+  "old_home": 13,
+  "old_action": 1,
+  "new_action": 3,
+  "episodes": [
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "held"
+    ],
+    "written_to": null,
+    "S_old": 2.08
+   },
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "refiled",
+     "refile_none"
+    ],
+    "written_to": null,
+    "S_old": 2.08
+   },
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "refiled"
+    ],
+    "written_to": 5,
+    "S_old": 2.08
+   },
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "held"
+    ],
+    "written_to": null,
+    "S_old": 3.81
+   },
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "opened"
+    ],
+    "written_to": 13,
+    "S_old": 0.0
+   },
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 13,
+    "S_old": 0.0
+   },
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "refiled"
+    ],
+    "written_to": 2,
+    "S_old": 0.0
+   },
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 13,
+    "S_old": 0.0
+   },
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 13,
+    "S_old": 0.0
+   },
+   {
+    "routed": 13,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "held"
+    ],
+    "written_to": null,
+    "S_old": 1.48
+   }
+  ],
+  "eval_routes": {
+   "13": 24
+  },
+  "new_rule_score": 0.7083333333333334,
+  "routed_registers": {
+   "13": {
+    "overlap_with_old": 1.0,
+    "answer": 3,
+    "n_acc": 25
+   }
+  },
+  "collateral": {
+   "cue": 0,
+   "drop": 0.042,
+   "before": 0.5,
+   "after": 0.458,
+   "routes_before": {
+    "15": 24
+   },
+   "routes_after": {
+    "15": 24
+   },
+   "after_routes_written_in_revision": [],
+   "after_answers": {
+    "15": 3
+   },
+   "rule": 3
+  },
+  "b_fail": {},
+  "addr_B_phase": {
+   "searches": 155.0,
+   "resets": 36.0,
+   "no_accept": 6.0,
+   "carved_events": 11.0,
+   "familiar": 139.0,
+   "eg_held": 3.0,
+   "eg_refiled": 11.0,
+   "merges": 2.0,
+   "evictions": 4.0,
+   "eg_refile_none": 3.0
+  }
+ },
+ {
+  "seed": 180,
+  "cue": 0,
+  "old_home": 15,
+  "old_action": 1,
+  "new_action": 2,
+  "episodes": [
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "refiled"
+    ],
+    "written_to": 12,
+    "S_old": 0.0
+   },
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "refiled"
+    ],
+    "written_to": 1,
+    "S_old": 0.0
+   },
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "refiled"
+    ],
+    "written_to": 12,
+    "S_old": 0.0
+   },
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "held"
+    ],
+    "written_to": null,
+    "S_old": 2.3
+   },
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "held"
+    ],
+    "written_to": null,
+    "S_old": 4.01
+   },
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "refiled"
+    ],
+    "written_to": 12,
+    "S_old": 4.01
+   },
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "opened"
+    ],
+    "written_to": 15,
+    "S_old": 0.0
+   },
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 15,
+    "S_old": 0.0
+   },
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": false,
+    "gate": [
+     "held"
+    ],
+    "written_to": null,
+    "S_old": 1.25
+   },
+   {
+    "routed": 15,
+    "routed_is_old": true,
+    "success": true,
+    "gate": [],
+    "written_to": 15,
+    "S_old": 0.0
+   }
+  ],
+  "eval_routes": {
+   "15": 24
+  },
+  "new_rule_score": 0.4166666666666667,
+  "routed_registers": {
+   "15": {
+    "overlap_with_old": 1.0,
+    "answer": 2,
+    "n_acc": 30
+   }
+  },
+  "collateral": {
+   "cue": 3,
+   "drop": 0.708,
+   "before": 1.0,
+   "after": 0.292,
+   "routes_before": {
+    "1": 24
+   },
+   "routes_after": {
+    "1": 22,
+    "15": 1,
+    "6": 1
+   },
+   "after_routes_written_in_revision": [
+    1,
+    15
+   ],
+   "after_answers": {
+    "1": 1,
+    "15": 2,
+    "6": 2
+   },
+   "rule": 1
+  },
+  "b_fail": {},
+  "addr_B_phase": {
+   "searches": 151.0,
+   "resets": 27.0,
+   "no_accept": 0.0,
+   "carved_events": 10.0,
+   "familiar": 141.0,
+   "eg_held": 14.0,
+   "eg_refiled": 7.0,
+   "merges": 1.0,
+   "evictions": 1.0
+  }
+ }
+]
