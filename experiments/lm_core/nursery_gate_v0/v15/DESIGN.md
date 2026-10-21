@@ -4069,3 +4069,45 @@ Declared predictions (analyze_d237.py):
 - E2, allocation: E's median no-accepts per retain run is at most half of R's (dev).
 - E3: E passes retain on >= 6/8 dev seeds (E3a), and on >= 5/8 fresh seeds with mean A kept >= 0.85 (E3b).
 - E4, no cost: E's memorize native within 0.05 of R's, and E's A12 >= 0.70 on >= 6/8 dev seeds.
+
+- Results (commit 5f140fb4b):
+
+  | arm | seeds | retain pass | A kept | B after B | no-accepts per retain run | revise | memorize (carved) | A12 (pass) |
+  |---|---|---|---|---|---|---|---|---|
+  | E (enc_f 0) | dev | 5/8 | 0.89 | 0.85 | 9-44 (median 18) | 8/8 | 0.971 (10.0) | 0.859 (7/8) |
+  | R (enc_f 1) | dev | 5/8 | 0.89 | 0.77 | 18-63 (median 32.5) | 7/8 | 0.949 (8.9) | 0.898 (8/8) |
+  | E | fresh 133-140 | 5/8 | 0.94 (0.69-1.01) | 0.78 | 3-46 | 8/8 | 0.960 (9.6) | - |
+
+- Declared predictions. E1 FAILS, in the opposite direction: encoding mode carves MORE registers (10.0 against 8.9).
+  E2 FAILS: no-accepts fall 45% (median 18 against 32.5), short of half. E3a FAILS (5/8; R also 5/8). E3b HOLDS (fresh
+  5/8, A kept 0.94). E4 HOLDS (0.971 against 0.949; A12 7/8).
+- Reading. Encoding mode helps the new set: B is learned better (0.85 against 0.77), revisions pass 8/8, and
+  memorize improves. It does not cut duplicates. The 11.25 measurement (own -> home 0.92 -> 0.995) was made on
+  organisms trained with feedback ON, and an organism trained in encoding mode forms its keys from feedback-free
+  settles. The own-routing gain did not carry over, so the duplicate mechanism of 11.27 is still open.
+
+### 11.29 Where the night leaves filing (2026-10-21, 04:30)
+
+All results on the W1 body (16 registers of 2 units), dev seeds 101-108 plus four sets of fresh seeds, each used once.
+
+- **Michael's picture holds, and is now measured.** Memories live in the couplings and stay latent. When an old memory
+  disappeared, restoring only its register's couplings brought it back intact (d240, every arm).
+- **The physics can file.** Inhibition at the derived lam* = 4 isolates as well as the software gate (leak 0.12), and
+  the W1 addressing with CRM keys memorizes 6 cues at 0.91-0.99 and 12 at 0.78-0.90 with no table and no quench.
+- **Old memories can be protected.** The cause of forgetting under physical filing was collision: new cues were filed
+  into old registers. A consolidated register that accepts only cues typical of its own (maturity vigilance at the
+  own-cue p05, 0.583) kept the old memory at 0.89-0.98 on average on every seed set: dev, 109-116, 117-124 and
+  133-140 (single seeds 0.69-1.09).
+- **What still fails is allocation in a small body.** The full retention test (the new set learned AND the old one
+  kept) passes 4-6 of 8 depending on the arm and seed set. The misses are second sets under-learned because the 16
+  registers run out: the first six cues take 8-12 registers through duplicates. None of three allocation remedies
+  closed it: spare-register excitability, exhaustive search and graded vigilance. Encoding mode helps the new set but
+  not the duplicates.
+- **Next, in order.**
+  1. Merge duplicates. The canon has the tools (DuplicateHygiene.lean; d202, d219 population merge), and it is what
+     systems consolidation does in biology.
+  2. Find why trained registers win novel and familiar competitions they should lose (11.25 point 3, the key-variance
+     test).
+  3. A larger body (32 registers), to separate capacity from filing.
+- **Out of scope tonight, unchanged.** Near-copies still overwrite in every arm (similar suite), the controller still
+  computes key matches against calibrated thresholds, and every write is still masked to the routed register.

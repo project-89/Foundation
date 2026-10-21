@@ -1,0 +1,70 @@
+{
+ "A_pre": 0.2708333333333333,
+ "train_success_A": 0.8194444444444444,
+ "A_after_A": 0.923611111111111,
+ "B_pre": 0.09027777777777778,
+ "train_success_B": 0.4861111111111111,
+ "B_after_B": 0.6458333333333334,
+ "A_after_B": 0.8611111111111112,
+ "A_kept": 0.9042553191489365,
+ "retain_pass": false,
+ "revision": {
+  "cue": 5,
+  "new_action": 3,
+  "train_success_curve": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "changed_new_rule": 1.0,
+  "others_mean_abs_change": 0.030303030303030297,
+  "worst_drop": 0.12499999999999997
+ },
+ "revise_pass": true,
+ "routing": {
+  "allocated": 15,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": 14,
+  "address": {
+   "searches": 298,
+   "resets": 243,
+   "no_accept": 20,
+   "carved_events": 15,
+   "carved": 15,
+   "mean_resets": 0.8154362416107382,
+   "no_accept_rate": 0.06711409395973154
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 1.011894415612736,
+    "other_mean": 0.2751698329933981,
+    "leak": 0.2719353212625188,
+    "reads": 1008
+   },
+   "train": {
+    "own_mean": 0.5629045503381845,
+    "other_mean": 0.39198964631309313,
+    "leak": 0.6963696528613808,
+    "reads": 627
+   }
+  }
+ },
+ "pass": false,
+ "seconds": 101.5,
+ "code": {
+  "commit": "5f140fb4bca6194fdf10ef5fa22debeadc623a09",
+  "v15_modified": [
+   "experiments/lm_core/nursery_gate_v0/v15/OSCILLATORY_BIOLOGY.md",
+   "experiments/lm_core/nursery_gate_v0/v15/trace_arms.py"
+  ]
+ }
+}
