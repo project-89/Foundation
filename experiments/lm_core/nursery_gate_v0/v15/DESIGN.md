@@ -4003,3 +4003,35 @@ Declared predictions (analyze_d237.py):
 - X4, no cost: memorize native within 0.05 of MV583's on dev seeds, and A12 >= 0.70 on >= 6/8 dev seeds.
   The risk stated in advance: own cues refused by their mature register now always find a spare one, so duplicates
   may use up the 16 registers on the 12-cue ladder.
+
+- Results (commit 606328173). Dev: retain 6/8 (X1 HOLDS), A kept 0.98, B 0.76, no-accepts 6-26 per run (X3 FAILS),
+  memorize 0.926 against MV583's 0.937 (ladder pending for X4). Fresh 117-124: retain 3/8 (X2 FAILS), A kept 0.96
+  (0.72-1.01), B 0.66, no-accepts 6-42.
+- Why the exhaustive search did not help (one fresh seed, 118, B phase logged after the result): 33 of 144 B
+  searches end with no accepting register, although each tries 16 winners. A rejected register's -4 quench does not
+  stop it winning again (5-8 repeat wins per failed search, only 8-11 distinct registers). The decisive count is that
+  15 of 16 registers are carved by the end of B: A's six cues alone took 9-10. The spare registers are used up by
+  DUPLICATES, filed while A's keys were young. W1's flat 0.401 rejects a 1-presentation key's own cue 21% of the time.
+  MV583 keeps that flat bar for young keys.
+
+### 11.27 d246: the bar follows the register's own consolidation (graded vigilance; predictions committed before the run)
+
+Every threshold so far was one number for all young keys and one for all mature keys. The calibration gives the whole
+curve. The 5th percentile of a register's own-cue match rises with its presentations: 0.306 (n = 1), 0.413 (2),
+0.500 (4), 0.551 (8), 0.583 (16). Rule (physical_filing._GradedVigilance; declared here before any d246 run): a carved
+register with n_acc presentations accepts a cue iff its match reaches the own-cue p05 of the largest calibrated
+n <= n_acc. A register then accepts its own cue ~95% of the time at every age, so young keys stop filing duplicates,
+and refuses other cues more and more as it consolidates, ending at d243's protective 0.583. Biology: an engram's
+selectivity sharpens as it consolidates. One bar per age replaces the two constants of 11.23-11.24. Search depth is
+W1's (8 resets).
+
+Arm: lv-resC-cal-L4-GV. Reference: lv-resC-cal-L4-MV583 (d243). Seeds: dev 101-108 (retain, memorize, ladder) and
+FRESH 125-132 (retain, memorize), never used in v15.
+
+Declared predictions (analyze_d237.py):
+- G1, fewer duplicates: memorize carves <= 7 registers on average for 6 cues, and fewer than MV583.
+- G2, allocation: the median number of no-accepts per retain run is at most half of MV583's (dev).
+- G3: retain >= 6/8 on dev seeds (G3a) and >= 5/8 on fresh seeds with mean A kept >= 0.85 (G3b).
+- G4, no cost: memorize native within 0.05 of MV583's, and A12 >= 0.70 on >= 6/8 dev seeds.
+Risk stated in advance: a young key's low bar (0.306) admits other cues more often (other-cue median 0.21, p99 0.49),
+so young registers collide more while A is being learned. Memorize and the ladder measure that cost.

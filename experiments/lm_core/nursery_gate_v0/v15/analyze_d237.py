@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Score d237 (DESIGN 11.19, P1-P6), d238 (11.20, Q1-Q4), d239 (11.21, R1-R3), d241 (11.23, M1-M5) and d243 (11.24,
-V1-V5) and d245 (11.26, X1-X4) exactly as declared, and tabulate every arm.
+V1-V5), d245 (11.26, X1-X4) and d246 (11.27, G1-G4) exactly as declared, and tabulate every arm.
 usage: analyze_d237.py [--d237 DIR] [--d238 DIR] [--d239 DIR] [--d241 DIR] [--d241-probe DIR] [--d243 DIR]
                        [--d243-probe DIR]"""
 
@@ -125,6 +125,8 @@ def main():
     ap.add_argument("--d243-probe", dest="d243_probe", default=os.path.join(ART, "d243_maturity_vigilance", "probe"))
     ap.add_argument("--d245", default=os.path.join(ART, "d245_exhaustive", "dev"))
     ap.add_argument("--d245-fresh", dest="d245_fresh", default=os.path.join(ART, "d245_exhaustive", "fresh"))
+    ap.add_argument("--d246", default=os.path.join(ART, "d246_graded", "dev"))
+    ap.add_argument("--d246-fresh", dest="d246_fresh", default=os.path.join(ART, "d246_graded", "fresh"))
     a = ap.parse_args()
     r7 = load(a.d237)
     V7 = ["hard", "soft", "living", "sr-resQ", "sr-resQ-cal", "lv-resQ", "lv-resQ-cal", "sr-resC", "sr-resC-cal",
@@ -335,6 +337,42 @@ def main():
                   f"{'HOLDS' if abs(np.mean(mem) - np.mean(memt)) <= 0.05 and sum(x >= 0.70 for x in lad) >= 6 else 'FAILS'}")
         else:
             print(f"X2 fresh retain >= 5/8 with A kept >= 0.85 (mean): {rp}, {np.mean(kept):.2f} -> "
+                  f"{'HOLDS' if rp >= 5 and np.mean(kept) >= 0.85 and len(rows) == 8 else 'FAILS'}")
+    ref43 = load(os.path.join(ART, "d243_maturity_vigilance"))
+    for label, d, seeds in (("dev", a.d246, SEEDS), ("fresh", a.d246_fresh, list(range(125, 133)))):
+        r46 = load(d)
+        if not r46:
+            continue
+        v, tw = "lv-resC-cal-L4-GV", "lv-resC-cal-L4-MV583"
+        rows = [r46[("retain", v, s)] for s in seeds if ("retain", v, s) in r46]
+        mems = [r46[("memorize", v, s)] for s in seeds if ("memorize", v, s) in r46]
+        na = [(r["routing"].get("address") or {}).get("no_accept", 0) for r in rows]
+        kept = [r["A_kept"] for r in rows if r["A_kept"] is not None]
+        rp = sum(bool(r["retain_pass"]) for r in rows)
+        carved = [(m["routing_native"].get("address") or {}).get("carved") for m in mems]
+        print(f"\n== d246 {label} (graded vigilance) ==\n{v}: retain {rp}/{len(rows)}, A kept {np.mean(kept):.2f} "
+              f"{[round(k, 2) for k in kept]}, B {np.mean([r['B_after_B'] for r in rows]):.2f} "
+              f"{[round(r['B_after_B'], 2) for r in rows]}, no-accepts {na}, revise "
+              f"{sum(bool(r['revise_pass']) for r in rows)}/{len(rows)}; memorize "
+              f"{np.mean([m['native'] for m in mems]):.3f}, carved {carved}")
+        if label == "dev":
+            tr = [ref43[("retain", tw, s)] for s in seeds]
+            tm = [ref43[("memorize", tw, s)] for s in seeds if ("memorize", tw, s) in ref43]
+            tw_na = [(r["routing"].get("address") or {}).get("no_accept", 0) for r in tr]
+            tw_car = [(m["routing_native"].get("address") or {}).get("carved") for m in tm]
+            lad = [r46[("ladder", v, s)]["A12"] for s in seeds if ("ladder", v, s) in r46]
+            g1 = np.mean(carved) <= 7 and np.mean(carved) < np.mean(tw_car)
+            print(f"G1 memorize carved <= 7 (mean) and below MV583's: {np.mean(carved):.2f} vs {np.mean(tw_car):.2f} -> "
+                  f"{'HOLDS' if g1 else 'FAILS'}")
+            g2 = np.median(na) <= 0.5 * np.median(tw_na)
+            print(f"G2 median retain no-accepts <= half of MV583's: {np.median(na)} vs {np.median(tw_na)} -> "
+                  f"{'HOLDS' if g2 else 'FAILS'}")
+            print(f"G3a dev retain >= 6/8: {rp} -> {'HOLDS' if rp >= 6 and len(rows) == 8 else 'FAILS'}")
+            dn = np.mean([m["native"] for m in mems]) - np.mean([m["native"] for m in tm])
+            print(f"G4 memorize within 0.05 of MV583 and A12 >= 0.70 on >= 6/8: {dn:+.3f}, {sum(x >= 0.70 for x in lad)}/"
+                  f"{len(lad)} -> {'HOLDS' if abs(dn) <= 0.05 and sum(x >= 0.70 for x in lad) >= 6 else 'FAILS'}")
+        else:
+            print(f"G3b fresh retain >= 5/8 with A kept >= 0.85 (mean): {rp}, {np.mean(kept):.2f} -> "
                   f"{'HOLDS' if rp >= 5 and np.mean(kept) >= 0.85 and len(rows) == 8 else 'FAILS'}")
 
 

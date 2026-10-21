@@ -474,6 +474,57 @@ class LVAddressCcalL4MV583(_MaturityVigilance, LVAddressCcalL4):
     v_write = V_OWN
 
 
+# d246 (DESIGN 11.27): the acceptance bar follows the register's own consolidation along the calibrated own-cue p05 curve
+# (calibrate_vigilance.json; rule declared in 11.27 before any d246 run): a carved register with n_acc presentations
+# accepts a cue iff its match reaches the 5th percentile of own-cue matches for keys of the largest calibrated n <= n_acc.
+OWN_P05 = ((1, 0.306), (2, 0.413), (4, 0.500), (8, 0.551), (16, 0.583))
+
+
+class _GradedVigilance(_MaturityVigilance):
+    """GRADED VIGILANCE (DESIGN 11.27): a register accepts its own cue ~95% of the time at every age, so young keys stop
+    filing duplicates (W1's flat 0.401 rejects a 1-presentation key's own cue 21% of the time), and the bar rises to the
+    mature 0.583 as the key consolidates."""
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        if not learn:
+            return _W1Address.find_or_assign_register(self, cue, mask, learn, rng)
+        cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        cue2, mask2 = cue[None, :], mask[None, :]
+        regs = self._registers()
+        mu = np.zeros(self.organism.N)
+        resets = 0
+        w, rec = self._compete(cue2, mask2, mu, rng, first=True)
+        while True:
+            win = self._winner(rec)
+            vig = max(v for n, v in OWN_P05 if n <= max(int(self.n_acc[win]), 1))
+            if not self.carved[win] or self.key_match(cue, mask, regs[win]) >= vig:
+                ok = True
+                break
+            if resets >= self.max_resets:
+                ok = False
+                break
+            mu = mu.copy()
+            mu[regs[win]] -= self.search_quench
+            resets += 1
+            w, rec = self._compete(cue2, mask2, mu, rng, first=False)
+        self._mu_search, self._accepted, self._search_out = mu, ok, (w, rec)
+        st = self.addr_stats
+        st["searches"] += 1
+        st["resets"] += resets
+        st["no_accept"] += int(not ok)
+        if ok:
+            st["carved_events"] += int(not self.carved[win])
+            self._crm(rec, regs[win], win)
+            self.carved[win] = True
+            self.next_register = int(self.carved.sum())
+        return win
+
+
+@dataclass
+class LVAddressCcalL4GV(_GradedVigilance, LVAddressCcalL4):
+    """d246: lv-resC-cal-L4 with graded vigilance."""
+
+
 @dataclass
 class LVAddressCcalL4MV583X(LVAddressCcalL4MV583):
     """d245 (DESIGN 11.26): lv-resC-cal-L4-MV583 with an EXHAUSTIVE search, as ART's: every register may be tried once
