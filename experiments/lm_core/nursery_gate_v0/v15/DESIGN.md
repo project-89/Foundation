@@ -5473,3 +5473,59 @@ Learning windows are unchanged (adaptation frozen, no relay). The released beat 
   If none qualifies, the refinement fails as designed; that is reported and nothing is lived.
 - The chosen setting, lived, must meet the same criteria. If it does, it goes to a preregistered gate_life test on
   189-196 and fresh seeds (prereg written after this derivation and before that run). If not, no test.
+
+Part 3 results (commit 664961aca; d258_selfmoving/derive_selfmoving_part3.log; 16 jobs, held-out 201-208, 96 per cue,
+reward-only). Mechanisms off reproduce part 2 exactly: chain direct 0.03-0.52, A 0.981, B 0.681.
+
+| clamp kept + relay | kappa 0 | kappa 0.65 |
+|---|---|---|
+| gain 4 | chain 0.00-0.54, R6-style 0/8, dA +0.001, dB -0.006 | 0/8, dA -0.017, dB -0.049 |
+| gain 6 | 0.00-0.57, 0/8, dA -0.006, dB -0.038 | 0/8, dA -0.028, dB -0.089 |
+| gain 8 | 0.27-0.56, 1/8, dA -0.034, dB -0.100 | **0.43-0.82, 5/8**, dA -0.082, dB -0.164 |
+
+**By the declared rule no setting qualifies, so the refinement fails as designed and nothing was lived.**
+
+Reading:
+1. **The mean field held.** With the clamp kept, the incumbent holds until the relay outweighs the clamp (gains 4 and 6
+   do not chain at all). Chaining starts at gain 8, above the clamp, and adaptation multiplies it (1/8 -> 5/8): the
+   tired x register hands over, as 11.41 part 1 derived.
+2. **The read cost has one cause in both beats.** It is not a rival matching the relayed action code. Above the clamp,
+   the relayed pattern REPLACES the cue on P, so the incumbent loses its own input and any rival can take the state
+   (more so when tired). Chaining and stability then trade on one axis (relay / clamp), and no point on it has both.
+3. **What the organism lacks is a way to tell a thought from a command.** L carries two kinds of content: a motor
+   command (an action code, which MOUTH reads) and a predicted state (o, revealed on L in phase A'). The beat re-enters
+   both. Biology re-enters only what is not self-generated: the reafference principle (von Holst & Mittelstaedt 1950;
+   corollary discharge, Crapse & Sommer 2008) cancels the expected sensory consequence of one's own command, so only
+   news reaches perception **[established]**. Next (11.43): cancel the motor vocabulary on the re-entrant path.
+
+## 11.43 The beat that re-enters thoughts, not commands: reafference cancellation (derive_selfmoving.py --part 4; rule committed before its numbers)
+
+From 11.42's reading 3. Michael (2026-10-22): "always return to biology, physics, and our first principles".
+
+**The mechanism** (physical_filing._SelfMoving.relay_cancel). The re-entrant drive carries L's phasors minus their
+orthogonal projection on the span of the action codes' phasors (the body's fixed motor vocabulary, the codes MOUTH
+reads). The span includes every global rotation, so MOUTH's invariance is respected.
+- A committed answer (L on an action code) re-enters nothing: a rotated code's residual is exactly 0.
+- A predicted state such as o re-enters almost whole: a random 16-site pattern keeps sqrt(12/16) ~0.87 of its norm.
+- It is a fixed linear filter on the re-entrant path (efference-copy cancellation, the reafference principle). There
+  is no threshold, no decision and no learned part. The canon's beat was conditional on a controller test (8.6); this
+  makes the condition a property of the pathway.
+
+**Before the numbers.**
+- Ordinary reads should hold at every setting. An answered cue re-enters nothing, so with the clamp released P only
+  keeps its lingering cue, and with the clamp kept P is driven as before the beat.
+- Chaining should be at least as strong as the uncancelled beat at the same mode and gain. Released gain 4 chained
+  5/8 in 11.41; kept gain 8 with kappa 0.65 chained 5/8 in 11.42. After the hop, L carries a(o), the relay falls
+  silent, and the chained answer is protected by the same filter.
+- The risk is uncertain reads. A partly learned cue's L is off-code, so its residual re-enters. B (0.68 accuracy) is
+  where a cost or a gain would show.
+
+**Part 4 (held-out 201-208, the same organisms).** Copies: relay_cancel with the clamp released or kept, x gain
+{4, 8} x kappa {0, 0.65}, 800 steps. Then the chosen setting, lived from birth.
+
+**Rule (declared before part 4's numbers).**
+- A setting qualifies as in 11.42: R6-style >= 6/8, and seed-mean A and B read changes each >= -0.03.
+- Chosen: the qualifying setting with the most R6-style seeds; ties go to the smaller worst read change
+  max(-dA, -dB), then to the smaller gain.
+- Lived, the chosen setting must meet the same criteria. If it does, a gate_life test is preregistered on 189-196
+  plus fresh seeds before that run. If no setting qualifies, the cancelled beat fails as designed.

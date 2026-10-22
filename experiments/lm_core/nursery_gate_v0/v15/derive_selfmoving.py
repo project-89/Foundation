@@ -20,7 +20,10 @@ PART 3 (DESIGN 11.42; the same held-out seeds and organisms): the beat with the 
 relay gain {4, 6, 8} x adaptation kappa {0, 0.65}, 800 steps, on copies (chain direct against A_ONLY, and the A/B reads
 of life organisms); then the setting the declared rule chooses, LIVED: the mechanisms on from birth, through
 observation, training and every read. The rule is in 11.42 and in part3() below.
-usage: derive_selfmoving.py [--part 1|2|3] [--workers 8]
+PART 4 (DESIGN 11.43; the same seeds and organisms): the beat with the motor vocabulary CANCELLED on the re-entrant path
+(relay_cancel: L's phasors minus their projection on the action codes' span), clamp released or kept x relay gain
+{4, 8} x kappa {0, 0.65}, 800 steps, on copies; then the setting the rule in part4() chooses, lived from birth.
+usage: derive_selfmoving.py [--part 1|2|3|4] [--workers 8]
 """
 
 from __future__ import annotations
@@ -322,13 +325,116 @@ def part3(workers):
     return res
 
 
+# ---- part 4 (11.43): the beat with the motor vocabulary cancelled on the re-entrant path -----------------------------
+SETTINGS4 = [(clamp, g, k) for clamp in (False, True) for g in (4.0, 8.0) for k in (0.0, 0.65)]
+
+
+def set_mech4(sc, clamp, gain, kappa):
+    set_mech(sc, gain, LENGTH3, kappa, clamp)
+    sc.relay_cancel = True
+    return sc
+
+
+def name4(clamp, g, k):
+    return f"{'kept' if clamp else 'released'}_g{g}_k{k}"
+
+
+def job4(args):
+    kind, seed, mech = args
+    out = {}
+    if kind == "chain":
+        world = T.make_chain_world(seed)
+        for tag, arm in enumerate(("chain", "a_only")):
+            sc = T.make(seed, VARIANT, world, 70 + tag)
+            if mech:
+                set_mech4(sc, *mech)
+            rng = np.random.default_rng([seed, 7, 70 + tag])
+            T.observe(sc, world, world.cues("x"), 96, rng)
+            if arm == "chain":
+                GL.train(sc, world, world.cues("o"), 96, rng, "bandit")
+            if mech:
+                out[arm] = {"lived": T.evaluate_chain(copy.deepcopy(sc), world, 0)[0]}
+                continue
+            out[arm] = {"off": T.evaluate_chain(copy.deepcopy(sc), world, 0)[0]}
+            for st in SETTINGS4:
+                out[arm][name4(*st)] = T.evaluate_chain(set_mech4(copy.deepcopy(sc), *st), world, 0)[0]
+    else:
+        world = T.make_bandit_world(seed)
+        sc = T.make(seed, VARIANT, world)
+        if mech:
+            set_mech4(sc, *mech)
+        rng = np.random.default_rng([seed, 7])
+        GL.train(sc, world, world.cues("A"), 96, rng, "bandit")
+        GL.train(sc, world, world.cues("B"), 96, rng, "bandit")
+        if mech:
+            out = {"A_lived": T.evaluate(copy.deepcopy(sc), world, "A", 0)[0],
+                   "B_lived": T.evaluate(copy.deepcopy(sc), world, "B", 1)[0]}
+        else:
+            out = {"A_off": T.evaluate(copy.deepcopy(sc), world, "A", 0)[0],
+                   "B_off": T.evaluate(copy.deepcopy(sc), world, "B", 1)[0]}
+            for st in SETTINGS4:
+                out[f"A_{name4(*st)}"] = T.evaluate(set_mech4(copy.deepcopy(sc), *st), world, "A", 0)[0]
+                out[f"B_{name4(*st)}"] = T.evaluate(set_mech4(copy.deepcopy(sc), *st), world, "B", 1)[0]
+    return kind, seed, out
+
+
+def part4(workers):
+    """11.43's rule: a setting qualifies as in 11.42 (qualifies()); chosen: the qualifying setting with the most R6-style
+    seeds, ties to the smaller worst read change max(-dA, -dB), then to the smaller gain. The chosen setting, lived from
+    birth, must meet the same criteria."""
+    seeds = list(range(201, 209))
+    res = {"copies": {"chain": {}, "life": {}}, "lived": {"chain": {}, "life": {}}, "chosen": None}
+    with mp.get_context("spawn").Pool(min(workers, 8)) as pool:
+        for kind, seed, r in pool.imap_unordered(job4, [(k, s, None) for k in ("life", "chain") for s in seeds]):
+            res["copies"][kind][seed] = r
+            print(f"done copies {kind} {seed}", flush=True)
+        ch, li = res["copies"]["chain"], res["copies"]["life"]
+        print("mechanisms off: chain direct", [round(ch[s]["chain"]["off"], 2) for s in seeds], "A-only",
+              [round(ch[s]["a_only"]["off"], 2) for s in seeds], "A", round(np.mean([li[s]["A_off"] for s in seeds]), 3),
+              "B", round(np.mean([li[s]["B_off"] for s in seeds]), 3), flush=True)
+        table, ranked = {}, []
+        for st in SETTINGS4:
+            s = name4(*st)
+            c, a = [ch[x]["chain"][s] for x in seeds], [ch[x]["a_only"][s] for x in seeds]
+            dA = float(np.mean([li[x][f"A_{s}"] - li[x]["A_off"] for x in seeds]))
+            dB = float(np.mean([li[x][f"B_{s}"] - li[x]["B_off"] for x in seeds]))
+            n, q = qualifies(c, a, dA, dB)
+            table[s] = {"chain": c, "a_only": a, "dA": dA, "dB": dB, "r6_style": n, "qualifies": q}
+            print(f"cancelled beat, clamp {'kept' if st[0] else 'released'}, gain {st[1]}, kappa {st[2]}: chain "
+                  f"{[round(v, 2) for v in c]} A-only {[round(v, 2) for v in a]} R6-style {n}/8; reads dA {dA:+.3f} "
+                  f"dB {dB:+.3f}; {'QUALIFIES' if q else 'no'}", flush=True)
+            if q:
+                ranked.append((-n, max(-dA, -dB), st[1], st))
+        res["copies_table"] = table
+        if not ranked:
+            print("RULE: no setting qualifies on copies; the cancelled beat fails as designed; nothing is lived", flush=True)
+            return res
+        chosen = min(ranked)[3]
+        res["chosen"] = chosen
+        print(f"RULE: chosen {name4(*chosen)}; living it from birth", flush=True)
+        for kind, seed, r in pool.imap_unordered(job4, [(k, s, chosen) for k in ("life", "chain") for s in seeds]):
+            res["lived"][kind][seed] = r
+            print(f"done lived {kind} {seed}", flush=True)
+    lc, ll = res["lived"]["chain"], res["lived"]["life"]
+    c, a = [lc[x]["chain"]["lived"] for x in seeds], [lc[x]["a_only"]["lived"] for x in seeds]
+    dA = float(np.mean([ll[x]["A_lived"] - li[x]["A_off"] for x in seeds]))
+    dB = float(np.mean([ll[x]["B_lived"] - li[x]["B_off"] for x in seeds]))
+    n, q = qualifies(c, a, dA, dB)
+    res["lived_table"] = {"chain": c, "a_only": a, "dA": dA, "dB": dB, "r6_style": n, "qualifies": q}
+    print(f"LIVED {name4(*chosen)}: chain {[round(v, 2) for v in c]} A-only {[round(v, 2) for v in a]} R6-style {n}/8; "
+          f"reads dA {dA:+.3f} dB {dB:+.3f} (against the organism lived with the mechanisms off); "
+          f"{'HOLDS: goes to a preregistered gate_life test' if q else 'DOES NOT HOLD: no test'}", flush=True)
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="1")
     ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    out = part1() if a.part == "1" else part2(a.workers) if a.part == "2" else part3(a.workers)
+    out = {"1": part1, "2": lambda: part2(a.workers), "3": lambda: part3(a.workers),
+           "4": lambda: part4(a.workers)}[a.part]()
     json.dump(out, open(os.path.join(OUT, f"derive_selfmoving_part{a.part}.json"), "w"), indent=1,
               default=lambda o: {str(k): v for k, v in o.items()} if isinstance(o, dict) else str(o))
 
