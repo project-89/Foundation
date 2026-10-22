@@ -666,6 +666,156 @@ def part9():
     return {"S1": s1, "S2": s2, "S3": s3, "supported": ok}
 
 
+# ---- part 10 (11.48 diagnostic, no rule): what the gate did where the Gate test could not explain it -----------------
+D48 = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d262_gate_own_beat")
+
+
+def diag48_job(args):
+    """Re-lives one FEMSGR2 organism of the 11.48 test. The gate and these wrappers draw no random numbers, so it is the
+    test's own organism (checked against its job file). Every gate check records: the phase; the presented cue (P's best
+    world pattern); what L holds (its best world pattern, and how close it is to an action code); the routed register,
+    the cue its key holds and its stored answer; the own and re-entry matches; the register whose key best matches the
+    cancelled residual. Every beat that ran also records where the state went (the register engaged after it) and the
+    answer before and after it. Before each chain test, a table of the registers: the cue each key holds, its age, its
+    stored answer and the world pattern its answer couplings write on L."""
+    import physical_filing as PF
+    from w1.organism_w1 import decode
+    from world1 import make_factor_world
+    bond_answer = PF.bond_answer
+    kind, seed = args
+    cur = {"phase": "birth", "world": None, "n": {}, "pending": None}
+    rows, tables = [], {}
+    o_own, o_beat = PF._SelfMoving._output_own_familiar, PF._SelfMoving._relay_beat
+    full = np.ones(16, dtype=bool)
+
+    def world():
+        if cur["world"] is not None:
+            return cur["world"]
+        return {"life": lambda: T.make_bandit_world(seed), "G1": lambda: make_factor_world(seed, "G1"),
+                "chain": lambda: T.make_chain_world(seed)}[kind]()
+
+    def agree(a, B):
+        return np.abs(np.mean(np.exp(1j * (a[None, :] - B)), axis=1))
+
+    def reg_cue(sc, m, pats):
+        ms = [sc.key_match(c, full, sc._registers()[m]) for c in pats]
+        return [int(np.argmax(ms)), round(float(max(ms)), 3)]
+
+    def engaged(sc, rec):
+        amp = np.abs(rec[..., 32:]).reshape(-1, sc.n_registers, (sc.organism.N - 32) // sc.n_registers)[-50:].mean(axis=(0, 2))
+        top = np.argsort(amp)[::-1]
+        return [int(top[0]), round(float(amp[top[0]]), 3), int(top[1]), round(float(amp[top[1]]), 3)]
+
+    def patched_own(self, learn, win):
+        fired = o_own(self, learn, win)
+        _, _, own, reent = self._beat_log[-1]
+        w, org, regs, pats = self.sub.w[0], self.organism, self._registers(), world().cue_codes
+        p, P = np.angle(w[16:32]), np.angle(w[0:16])
+        d = np.exp(1j * p)
+        Q = np.linalg.qr(np.exp(1j * np.asarray(self.codes)).T)[0]
+        r = d - (d @ np.conj(Q)) @ Q.T
+        best, m_re = 0.0, -1
+        for m in range(self.n_registers):
+            if self.carved[m] and self.n_acc[m] >= self.n_mature:
+                K = org.C[np.ix_(regs[m], np.arange(16))]
+                v = float(np.mean(np.abs(K @ r) / (np.linalg.norm(K, axis=1) * 4.0 + 1e-12)))
+                if v > best:
+                    best, m_re = v, m
+        row = {"phase": cur["phase"], "learn": bool(learn), "fired": bool(fired), "own": own, "reentry": reent,
+               "true_cue": getattr(self, "_true_cue", None) if learn else None,
+               "P_cue": int(np.argmax(agree(P, pats))), "P_agree": round(float(agree(P, pats).max()), 3),
+               "L_pat": int(np.argmax(agree(p, pats))), "L_pat_agree": round(float(agree(p, pats).max()), 3),
+               "L_code": round(float(agree(p, self.codes).max()), 3), "win": int(win),
+               "win_cue": reg_cue(self, win, pats) if self.carved[win] else None, "win_n": int(self.n_acc[win]),
+               "win_answer": bond_answer(org.C, regs[win], self.codes),
+               "m_re": m_re, "m_re_cue": reg_cue(self, m_re, pats) if m_re >= 0 else None,
+               "m_re_answer": bond_answer(org.C, regs[m_re], self.codes) if m_re >= 0 else None,
+               "pre_engaged": engaged(self, self._search_out[1]),
+               "pre_action": int(decode(w[None, 16:32], self.codes)[0])}
+        rows.append(row)
+        cur["pending"] = row if fired else None
+        return fired
+
+    def patched_beat(self, rng, cue=None, mask=None):
+        out = o_beat(self, rng, cue, mask)
+        row, cur["pending"] = cur["pending"], None
+        if row is not None:
+            w, pats = self.sub.w[0], world().cue_codes
+            p = np.angle(w[16:32])
+            row.update({"post_engaged": engaged(self, self._search_out[1]),
+                        "post_action": int(decode(w[None, 16:32], self.codes)[0]),
+                        "post_L_code": round(float(agree(p, self.codes).max()), 3),
+                        "post_L_pat": int(np.argmax(agree(p, pats))), "post_L_pat_agree": round(float(agree(p, pats).max()), 3)})
+        return out
+
+    PF._SelfMoving._output_own_familiar = patched_own
+    PF._SelfMoving._relay_beat = patched_beat
+
+    def table(sc, wd):
+        out = []
+        for m in range(sc.n_registers):
+            if not sc.carved[m]:
+                continue
+            units = sc._registers()[m]
+            rowsL = sc.organism.C[np.ix_(np.arange(16, 32), units)].T
+            ans = np.angle(rowsL[int(np.argmax(np.linalg.norm(rowsL, axis=1)))])
+            out.append({"m": m, "key_cue": reg_cue(sc, m, wd.cue_codes), "n_acc": int(sc.n_acc[m]),
+                        "answer": bond_answer(sc.organism.C, units, sc.codes),
+                        "answer_pat": [int(np.argmax(agree(ans, wd.cue_codes))), round(float(agree(ans, wd.cue_codes).max()), 3)],
+                        "answer_code": round(float(agree(ans, sc.codes).max()), 3),
+                        "answer_strength": round(float(np.linalg.norm(rowsL)), 3)})
+        return out
+
+    def tag(fn, name):
+        def inner(*a, **k):
+            if name == "teach" and cur["phase"].startswith("train"):
+                return fn(*a, **k)
+            wd = next(x for x in list(a) + list(k.values()) if hasattr(x, "cue_codes"))
+            which = next((x for x in a if isinstance(x, str) and x not in ("bandit", "supervised")), "")
+            cur["n"][name] = cur["n"].get(name, 0) + 1
+            prev = (cur["phase"], cur["world"])
+            cur["phase"], cur["world"] = f"{name}{cur['n'][name]}{':' + which if which else ''}", wd
+            if name == "chain_eval":
+                tables[cur["phase"]] = table(a[0], wd)
+            try:
+                return fn(*a, **k)
+            finally:
+                cur["phase"], cur["world"] = prev
+        return inner
+
+    GL.train = tag(GL.train, "train")
+    T.observe = tag(T.observe, "observe")
+    T.evaluate = tag(T.evaluate, "eval")
+    T.evaluate_chain = tag(T.evaluate_chain, "chain_eval")
+    GL.teach_one = tag(GL.teach_one, "teach")
+    GL.r1_decode = tag(GL.r1_decode, "r1")
+    T.CFG["eval_reps"] = 24
+    v = "lv-resC-cal-L4-MV583-FEMSGR2"
+    res = {"life": lambda: GL.part_life(seed, v, "bandit", 96), "chain": lambda: GL.part_chain(seed, v, "bandit", 96),
+           "G1": lambda: GL.part_factor(seed, v, "bandit", 96, "G1")}[kind]()
+    ref = json.load(open(os.path.join(D48, "R", f"bandit_{kind}_{seed}.json")))
+    same = all(json.loads(json.dumps(res[k])) == ref[k] for k in res if k in ref and k != "seconds")
+    return kind, seed, same, rows, tables
+
+
+def part10(workers):
+    jobs = [("life", 223), ("chain", 221), ("chain", 191), ("chain", 189), ("G1", 195), ("G1", 196)]
+    out = {}
+    with mp.get_context("spawn").Pool(min(workers, len(jobs)), maxtasksperchild=1) as pool:
+        for kind, seed, same, rows, tables in pool.imap_unordered(diag48_job, jobs):
+            out[f"{kind}_{seed}"] = {"same": same, "rows": rows, "tables": tables}
+            ph = {}
+            for r in rows:
+                d = ph.setdefault(r["phase"], [0, 0])
+                d[0] += 1
+                d[1] += int(r["fired"])
+            print(f"== {kind} {seed}: re-lived {'identically' if same else 'DIFFERENTLY'} to the 11.48 job; fires by phase "
+                  f"{ {k: f'{v[1]}/{v[0]}' for k, v in ph.items() if v[1]} }", flush=True)
+    json.dump(out, open(os.path.join(D48, "diag48.json"), "w"))
+    print(f"wrote {os.path.join(D48, 'diag48.json')}", flush=True)
+    return {k: {"same": v["same"]} for k, v in out.items()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="1")
@@ -677,7 +827,7 @@ def main():
            "7": lambda: part7(a.workers),
            "8": lambda: part6(os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d261_own_beat"),
                               range(225, 233)),
-           "9": part9}[a.part]()
+           "9": part9, "10": lambda: part10(a.workers)}[a.part]()
     json.dump(out, open(os.path.join(OUT, f"derive_selfmoving_part{a.part}.json"), "w"), indent=1,
               default=lambda o: {str(k): v for k, v in o.items()} if isinstance(o, dict) else str(o))
 

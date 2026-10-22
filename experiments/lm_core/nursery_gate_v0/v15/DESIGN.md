@@ -5970,3 +5970,68 @@ Reading:
 3. **R6 as a rung needs every seed.** What remains is weak links (192, 196, 224), the beat landing wrong (221), and
    A-only margins (195 passed with only 0.22 to spare).
 4. **A new claim needs a new preregistration on new fresh seeds,** with the no-harm criterion written as no loss.
+
+**11.48 diagnostic** (derive_selfmoving.py --part 10, no rule; d262_gate_own_beat/diag48.json). Michael (2026-10-22):
+"yeah lets run a dignaotsic. I would liek to understand what happened".
+- **Setup.** Six FEMSGR2 organisms of the test were re-lived identically to their job files, with every gate check
+  and every beat recorded. The re-lived organisms: chain 191, 189 and 221; G1 195 and 196; life 223.
+- **The counts match the test.** Counting the direct reads alone reproduces the test's chain scores exactly: 191
+  0.958, 189 0.708, 221 0.198.
+
+**1. Where the beat fires but does not chain, x's own register keeps the state.**
+
+| seed, chained cue | fired (of 24) | after the beat: on o's register / still on x's / neither | right |
+|---|---|---|---|
+| 191 x0 | 22 | 6 / 16 / 0 | 21 (o0's pattern reads as a(o0) anyway) |
+| 191 x1, x2, x3 | 24, 24, 23 | 24/0/0, 24/0/0, 22/1/0 | 24, 24, 23 |
+| 189 x0, x2 | 22, 24 | 22/0/0, 24/0/0 | 22, 24 |
+| 189 x1 | 19 | 0 / 18 / 1 | 0 |
+| 189 x3 | 21 | 6 / 15 / 0 | 15 |
+| 221 x0 | 24 | 17 / 1 / 6 | 8 |
+| 221 x1 | 0 | - | - |
+| 221 x2 | 23 | 7 / 15 / 1 | 10 |
+| 221 x3 | 24 | 0 / 24 / 0 | 0 |
+
+- **Where the state reaches o's register, the answer is o's.** When the hand-over completes, o's register is at an
+  amplitude of about 1.6 and the read is a(o).
+- **221 x0 is often still mid-hand-over.** Half of the reads that reach o0's register are still split when the
+  800-step beat ends (about 0.5 against 0.4 on another register). The mouth then reads the half-formed pattern
+  wrongly.
+- **What fails is letting go, not recognition.** On 221 and 189 the cue's own register stays engaged through the
+  beat. A register is bistable, and x's register is plausibly also held by its own loop with L: it drives o's pattern
+  onto L, and L drives it back through the Hermitian answer couplings. This is the loop behind 11.46's intrusions. It
+  is not measured directly here.
+- **Which registers hold on is not explained by any one logged number.** Their answer strengths are 1.61-1.82 on
+  both sides.
+
+**2. One chained cue never fires (221 x1).** Its stored outcome pattern resembles an action code (agreement 0.55,
+against 0.28-0.47 for the other cues). The motor filter removes much of it, and the residual falls below the bar on
+23 of 24 reads.
+
+**3. The stray fires are coincidences near the threshold.** True chained beats match their own register at >= 0.95
+(all 250 fired chained reads on these seeds) and re-enter at about 0.70.
+
+| case | when | own | re-entry | what L held | what followed |
+|---|---|---|---|---|---|
+| life 223 | B training, cue 29 | 0.660 | 0.612 | resembles A cue 4 (0.61) | the beat dispersed the state (no register engaged: 0.46, 0.38); the read became a2, right by chance, and was rewarded; that life then learned B better (0.52 -> 0.83) |
+| G1 195, native | training, cue 3 | 0.654 | 0.602 | resembles cue 12 (0.69) | a hop to cue 12's register; answer a2 -> a3 |
+| G1 196, native | training, cue 9 | 0.630 (young register, n 5) | 0.600 | resembles cue 12 (0.58) | a hop to cue 14's register |
+| A-only 189 | observing x1 | 0.708 | 0.631, on the routed register itself | x1's own cue pattern (0.72) | an echo; answer a1 -> a0 |
+
+On 16 sites, two unrelated patterns agree at >= 0.583 about 0.4% of the time. A Gate test makes tens of thousands of
+such comparisons, and one fire sends a life down another path, in either direction.
+
+Reading:
+1. **The recognized hop works where the hand-over happens.** On 191, 92 of 96 chained reads are right.
+2. **The remaining failures are the organism not letting go.** FEMSG already removes the L <-> H loop while an input
+   chooses its register (encoding mode, Hasselmo), but the beat does not.
+3. **Proposed, not run.** A new derivation on fresh held-out seeds 233-240, then a new preregistered test on new
+   fresh seeds:
+   - **Route the re-entered pattern as every input is routed.** Use encoding mode during the beat (L <-> H off),
+     with the re-entered pattern fixed at the beat's start, then a recall window.
+   - **Cancel only the command being issued** (the nearest action code's component), not the whole action vocabulary,
+     so that an outcome resembling a code survives (221 x1).
+   - **Tighten the gate.** OWN at the register's own-cue median (0.70, the evidence gate's "own-looking" bar), and
+     the hop must lead to a different register.
+   - On these seeds the tightened gate would exclude all four stray fires and keep all 250 fired chained reads, but
+     that is fitted to seen cases.
