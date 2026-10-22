@@ -16,7 +16,11 @@ PART 2 (held-out seeds 201-208; FEMSG trained reward-only, then measured on copi
 - its cost on ordinary reads: A and B accuracy of life organisms (A then B, 96 per cue) with the beat on;
 - adaptation at kappa (part 1's window) on the revision practice of the same life organisms: the changed cue's new-rule
   accuracy after 10 episodes, the others' change, and A/B accuracy with adaptation on.
-usage: derive_selfmoving.py [--part 1|2] [--workers 8]
+PART 3 (DESIGN 11.42; the same held-out seeds and organisms): the beat with the cue clamp KEPT and the relay ADDED, at
+relay gain {4, 6, 8} x adaptation kappa {0, 0.65}, 800 steps, on copies (chain direct against A_ONLY, and the A/B reads
+of life organisms); then the setting the declared rule chooses, LIVED: the mechanisms on from birth, through
+observation, training and every read. The rule is in 11.42 and in part3() below.
+usage: derive_selfmoving.py [--part 1|2|3] [--workers 8]
 """
 
 from __future__ import annotations
@@ -110,8 +114,8 @@ def part1():
 VARIANT = "lv-resC-cal-L4-MV583-FEMSGH"           # FEMSG with the self-moving hooks, both off for training
 
 
-def set_mech(sc, gain=0.0, length=0, kappa=0.0):
-    sc.relay_gain, sc.relay_steps = gain, length
+def set_mech(sc, gain=0.0, length=0, kappa=0.0, clamp=False):
+    sc.relay_gain, sc.relay_steps, sc.relay_clamp = gain, length, clamp
     sc.sub.kappa, sc.sub.mode, sc.sub.tau_a = kappa, "mu", TAU
     sc.sub.a = None
     return sc
@@ -197,13 +201,134 @@ def part2(workers):
     return res
 
 
+# ---- part 3 (11.42): the cue clamp kept, the relay added -------------------------------------------------------------
+GAINS3 = (4.0, 6.0, 8.0)
+KAPPAS3 = (0.0, 0.65)
+LENGTH3 = 800
+
+
+def chain_orgs(seed, mech=None):
+    """Part 2's chain organism and its A_ONLY twin (same seeds and streams); mech = (gain, kappa): on from birth."""
+    world, orgs = T.make_chain_world(seed), {}
+    for tag, arm in enumerate(("chain", "a_only")):
+        sc = T.make(seed, VARIANT, world, 70 + tag)
+        if mech:
+            set_mech(sc, mech[0], LENGTH3, mech[1], True)
+        rng = np.random.default_rng([seed, 7, 70 + tag])
+        T.observe(sc, world, world.cues("x"), 96, rng)
+        if arm == "chain":
+            GL.train(sc, world, world.cues("o"), 96, rng, "bandit")
+        orgs[arm] = sc
+    return world, orgs
+
+
+def life_org(seed, mech=None):
+    world = T.make_bandit_world(seed)
+    sc = T.make(seed, VARIANT, world)
+    if mech:
+        set_mech(sc, mech[0], LENGTH3, mech[1], True)
+    rng = np.random.default_rng([seed, 7])
+    GL.train(sc, world, world.cues("A"), 96, rng, "bandit")
+    GL.train(sc, world, world.cues("B"), 96, rng, "bandit")
+    return world, sc
+
+
+def job3(args):
+    kind, seed, mech = args
+    out = {}
+    if kind == "chain":
+        world, orgs = chain_orgs(seed, mech)
+        for arm, sc in orgs.items():
+            if mech:
+                out[arm] = {"lived": T.evaluate_chain(copy.deepcopy(sc), world, 0)[0]}
+                continue
+            base = T.evaluate_chain(copy.deepcopy(sc), world, 0)
+            out[arm] = {"off": base[0], "hop": base[1]}
+            for g in GAINS3:
+                for k in KAPPAS3:
+                    out[arm][f"g{g}_k{k}"] = T.evaluate_chain(set_mech(copy.deepcopy(sc), g, LENGTH3, k, True), world, 0)[0]
+    else:
+        world, sc = life_org(seed, mech)
+        if mech:
+            out = {"A_lived": T.evaluate(copy.deepcopy(sc), world, "A", 0)[0],
+                   "B_lived": T.evaluate(copy.deepcopy(sc), world, "B", 1)[0]}
+        else:
+            out = {"A_off": T.evaluate(copy.deepcopy(sc), world, "A", 0)[0],
+                   "B_off": T.evaluate(copy.deepcopy(sc), world, "B", 1)[0]}
+            for g in GAINS3:
+                for k in KAPPAS3:
+                    s = f"g{g}_k{k}"
+                    out[f"A_{s}"] = T.evaluate(set_mech(copy.deepcopy(sc), g, LENGTH3, k, True), world, "A", 0)[0]
+                    out[f"B_{s}"] = T.evaluate(set_mech(copy.deepcopy(sc), g, LENGTH3, k, True), world, "B", 1)[0]
+    return kind, seed, out
+
+
+def qualifies(chain, a_only, dA, dB):
+    """11.42's rule for one setting: chain direct >= 0.50 and >= 0.15 above the A_ONLY twin on >= 6/8 seeds, and the
+    seed-mean change of the A reads and of the B reads each >= -0.03 (a gain is no cost)."""
+    ok = sum(c >= 0.50 and c - a >= 0.15 for c, a in zip(chain, a_only))
+    return ok, ok >= 6 and dA >= -0.03 and dB >= -0.03
+
+
+def part3(workers):
+    seeds = list(range(201, 209))
+    res = {"copies": {"chain": {}, "life": {}}, "lived": {"chain": {}, "life": {}}, "chosen": None}
+    with mp.get_context("spawn").Pool(min(workers, 8)) as pool:
+        for kind, seed, r in pool.imap_unordered(job3, [(k, s, None) for k in ("life", "chain") for s in seeds]):
+            res["copies"][kind][seed] = r
+            print(f"done copies {kind} {seed}", flush=True)
+        ch, li = res["copies"]["chain"], res["copies"]["life"]
+        print("mechanisms off: chain direct", [round(ch[s]["chain"]["off"], 2) for s in seeds], "A-only",
+              [round(ch[s]["a_only"]["off"], 2) for s in seeds], "A", round(np.mean([li[s]["A_off"] for s in seeds]), 3),
+              "B", round(np.mean([li[s]["B_off"] for s in seeds]), 3), flush=True)
+        table = {}
+        for g in GAINS3:
+            for k in KAPPAS3:
+                s = f"g{g}_k{k}"
+                c, a = [ch[x]["chain"][s] for x in seeds], [ch[x]["a_only"][s] for x in seeds]
+                dA = float(np.mean([li[x][f"A_{s}"] - li[x]["A_off"] for x in seeds]))
+                dB = float(np.mean([li[x][f"B_{s}"] - li[x]["B_off"] for x in seeds]))
+                n, q = qualifies(c, a, dA, dB)
+                table[s] = {"chain": c, "a_only": a, "dA": dA, "dB": dB, "r6_style": n, "qualifies": q}
+                print(f"clamp kept, relay gain {g}, kappa {k}: chain {[round(v, 2) for v in c]} A-only "
+                      f"{[round(v, 2) for v in a]} R6-style {n}/8; reads dA {dA:+.3f} dB {dB:+.3f}; "
+                      f"{'QUALIFIES' if q else 'no'}", flush=True)
+        res["copies_table"] = table
+        chosen = None
+        for g in GAINS3:
+            if table[f"g{g}_k0.65"]["qualifies"]:
+                chosen = (g, 0.65)
+            elif table[f"g{g}_k0.0"]["qualifies"]:
+                chosen = (g, 0.0)
+            if chosen:
+                break
+        res["chosen"] = chosen
+        if not chosen:
+            print("RULE: no setting qualifies on copies; the refinement fails as designed; nothing is lived", flush=True)
+            return res
+        print(f"RULE: chosen relay gain {chosen[0]}, kappa {chosen[1]}; living it from birth", flush=True)
+        for kind, seed, r in pool.imap_unordered(job3, [(k, s, chosen) for k in ("life", "chain") for s in seeds]):
+            res["lived"][kind][seed] = r
+            print(f"done lived {kind} {seed}", flush=True)
+    lc, ll = res["lived"]["chain"], res["lived"]["life"]
+    c, a = [lc[x]["chain"]["lived"] for x in seeds], [lc[x]["a_only"]["lived"] for x in seeds]
+    dA = float(np.mean([ll[x]["A_lived"] - li[x]["A_off"] for x in seeds]))
+    dB = float(np.mean([ll[x]["B_lived"] - li[x]["B_off"] for x in seeds]))
+    n, q = qualifies(c, a, dA, dB)
+    res["lived_table"] = {"chain": c, "a_only": a, "dA": dA, "dB": dB, "r6_style": n, "qualifies": q}
+    print(f"LIVED at gain {chosen[0]} kappa {chosen[1]}: chain {[round(v, 2) for v in c]} A-only {[round(v, 2) for v in a]} "
+          f"R6-style {n}/8; reads dA {dA:+.3f} dB {dB:+.3f} (against the organism lived with the mechanisms off); "
+          f"{'HOLDS: goes to a preregistered gate_life test' if q else 'DOES NOT HOLD: no test'}", flush=True)
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="1")
     ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    out = part1() if a.part == "1" else part2(a.workers)
+    out = part1() if a.part == "1" else part2(a.workers) if a.part == "2" else part3(a.workers)
     json.dump(out, open(os.path.join(OUT, f"derive_selfmoving_part{a.part}.json"), "w"), indent=1,
               default=lambda o: {str(k): v for k, v in o.items()} if isinstance(o, dict) else str(o))
 

@@ -1300,6 +1300,9 @@ class _SelfMoving:
       This is the canon's re-entrant beat (8.6, d172; StoreIndexRead.lean) made a continuous physical event: no
       decision, no second presentation by the harness.
     Learning stays exact: the EP windows run with adaptation frozen and without the relay (11.15's learning windows).
+    relay_clamp (11.42): the cue clamp stays ON during the beat and the relay is ADDED to it, so each sensory site is
+    driven by the sum of the cue's drive and L's own phase drive; a rival then takes over only if the relayed pattern
+    drives it harder than the cue drives the incumbent.
     With relay_steps 0 and kappa 0 the arm is its base arm, bit for bit."""
     fatigue_kappa = 0.0
     fatigue_tau = 10.0
@@ -1307,6 +1310,7 @@ class _SelfMoving:
     relay_gain = 0.0
     relay_steps = 0
     relay_chunk = 20
+    relay_clamp = False
 
     def __post_init__(self):
         super().__post_init__()
@@ -1317,20 +1321,25 @@ class _SelfMoving:
     def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
         win = super().find_or_assign_register(cue, mask, learn, rng)
         if self.relay_steps > 0 and self.relay_gain > 0.0:
-            self._relay_beat(rng)
+            self._relay_beat(rng, cue, mask)
         return win
 
-    def _relay_beat(self, rng):
+    def _relay_beat(self, rng, cue=None, mask=None):
         from dataclasses import replace
         org = self.organism
         phys = org.phys
         full = np.ones((1, 16), dtype=bool)
         recs = []
-        org.phys = replace(phys, clamp_strength=self.relay_gain)
+        if not self.relay_clamp:
+            org.phys = replace(phys, clamp_strength=self.relay_gain)
         try:
             for _ in range(self.relay_steps // self.relay_chunk):
-                recs.append(self.sub.run(self.relay_chunk, np.angle(self.sub.w[:, 16:32]), full,
-                                         mu_extra=self._mu_search, rng=rng, record_every=4))
+                drive = np.angle(self.sub.w[:, 16:32])
+                if self.relay_clamp:
+                    d = self.relay_gain * np.exp(1j * drive) + phys.clamp_strength * np.where(mask, np.exp(1j * cue), 0.0)
+                    org.phys, drive = replace(phys, clamp_strength=np.abs(d)), np.angle(d)
+                recs.append(self.sub.run(self.relay_chunk, drive, full, mu_extra=self._mu_search, rng=rng,
+                                         record_every=4))
         finally:
             org.phys = phys
         self._search_out = (self.sub.w.copy(), np.concatenate(recs))

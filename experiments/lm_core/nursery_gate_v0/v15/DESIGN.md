@@ -5439,3 +5439,37 @@ drive (P is then driven by the cue and by L's own pattern together), with adapta
   x register hand over to it.
 - This is Fable 5.1's "fatigue plus relay": itinerancy happens only when a strongly driven rival exists.
 - It would need its own held-out derivation (again 201-208) before any test on 189-196 and fresh seeds.
+
+## 11.42 The beat with the cue kept: the relay added to the clamp, derived (derive_selfmoving.py --part 3; rule committed before its numbers)
+
+Michael (2026-10-22): "move right through (or in parallel) to the next steps in our testing and experiments", after
+11.41's refinement was named.
+
+**The mechanism** (physical_filing._SelfMoving.relay_clamp). During the beat each sensory site is driven by the SUM of
+the cue's clamp (strength 6 on the presentation's 11 unmasked sites) and L's own phase drive at relay gain g (all 16
+sites), recomputed every 20 steps. Physically, perception and the organism's own re-entrant signal superpose on P.
+Learning windows are unchanged (adaptation frozen, no relay). The released beat of 11.41 is unchanged and bit for bit.
+
+**Mean field, before the numbers** (11.35's race, two drives on P).
+- On a clamped site P follows the larger drive. For an ordinary cue the relayed pattern is an action code, which
+  matches no key, so the cue's register keeps its input and its answer.
+- For a chained cue the relayed pattern is the outcome o. o's register gets o on the 5 masked sites and a tilt on the
+  11 clamped ones. It can displace the incumbent x register only when h_o/h_x > r_hi: 1.33 without adaptation, ~1.04 at
+  kappa 0.65 (11.41 part 1). That needs g comparable to the clamp.
+- **Predictions:** chaining is small at g 4 and grows with g; kappa 0.65 helps the handover; reads hold at g <= 6;
+  at g 8 the relay outweighs the clamp, and the beat should behave like the released one (read costs return).
+
+**Part 3 (held-out 201-208; the organisms of 11.41 part 2, same seeds and streams).**
+- Copies: relay gain {4, 6, 8} x kappa {0, 0.65}, 800 steps, clamp kept. Chain direct on chain organisms and their
+  A_ONLY twins; A and B reads of the A+B life organisms.
+- Lived: only the setting the rule chooses, with the mechanisms ON FROM BIRTH, through observation, training and
+  every read. Reads are compared with the organism lived with the mechanisms off.
+
+**Rule (declared before part 3's numbers).**
+- A setting qualifies if chain direct >= 0.50 and >= 0.15 above its A_ONLY twin on >= 6/8 seeds, and the seed-mean
+  change of the A reads and of the B reads are each >= -0.03 (a gain is no cost; seed-mean, since one seed's B read
+  moves ~0.05 on evaluation noise alone).
+- Chosen: the least qualifying gain; at that gain kappa 0.65 if it qualifies (the refinement as stated), else kappa 0.
+  If none qualifies, the refinement fails as designed; that is reported and nothing is lived.
+- The chosen setting, lived, must meet the same criteria. If it does, it goes to a preregistered gate_life test on
+  189-196 and fresh seeds (prereg written after this derivation and before that run). If not, no test.
