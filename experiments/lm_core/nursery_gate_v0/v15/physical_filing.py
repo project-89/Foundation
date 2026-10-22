@@ -1326,6 +1326,8 @@ class _SelfMoving:
     def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
         win = super().find_or_assign_register(cue, mask, learn, rng)
         if self.relay_steps > 0 and self.relay_gain > 0.0:
+            so = getattr(self, "_search_out", None)
+            self._pre_beat = None if so is None else so[0].copy()      # instrumentation only (11.43 diagnostic)
             self._relay_beat(rng, cue, mask)
         return win
 

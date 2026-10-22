@@ -23,7 +23,8 @@ observation, training and every read. The rule is in 11.42 and in part3() below.
 PART 4 (DESIGN 11.43; the same seeds and organisms): the beat with the motor vocabulary CANCELLED on the re-entrant path
 (relay_cancel: L's phasors minus their projection on the action codes' span), clamp released or kept x relay gain
 {4, 8} x kappa {0, 0.65}, 800 steps, on copies; then the setting the rule in part4() chooses, lived from birth.
-usage: derive_selfmoving.py [--part 1|2|3|4] [--workers 8]
+PART 5 (11.43 diagnostic, no rule): the B reads of part 4's nearest miss, each with its pre-beat MOUTH margin and action.
+usage: derive_selfmoving.py [--part 1|2|3|4|5] [--workers 8]
 """
 
 from __future__ import annotations
@@ -427,6 +428,58 @@ def part4(workers):
     return res
 
 
+# ---- part 5 (11.43 diagnostic, no rule): which B reads the cancelled beat changes -----------------------------------
+DIAG = (False, 8.0, 0.0)          # 11.43's nearest miss: clamp released, gain 8, kappa 0, motor vocabulary cancelled
+
+
+def diag_job(seed):
+    """The B evaluation of 11.43 part 4 (the same organisms, presentations and noise streams as T.evaluate(.., 'B', 1)),
+    with each read's pre-beat state kept: MOUTH's margin (top minus second agreement) and action before the beat, the
+    action after it, and the cue's rule."""
+    from w1.organism_w1 import L as LSL
+    _, sc = life_org(seed, None)
+    world = T.make_bandit_world(seed)
+    s2 = set_mech4(copy.deepcopy(sc), *DIAG)
+    reps = T.CFG["eval_reps"]
+    rng, dyn = np.random.default_rng([T.EVAL_SEED, 1]), np.random.default_rng([T.EVAL_SEED, 2, 1])
+    rows = []
+    for c in world.cues("B"):
+        noisy, mask = world.present(c, rng, reps)
+        for k in range(reps):
+            _, a, _ = s2.present(noisy[k], mask[k], learn=False, rng=dyn)
+            th = np.angle(s2._pre_beat[0, LSL])
+            sc_ = np.abs(np.mean(np.exp(1j * (th[None, :] - s2.codes)), axis=1))
+            top = np.sort(sc_)[::-1]
+            rows.append({"cue": int(c), "rule": int(world.rule[c]), "pre": int(np.argmax(sc_)), "post": int(a),
+                         "margin": float(top[0] - top[1]), "top": float(top[0])})
+    return seed, rows
+
+
+def part5(workers):
+    seeds = list(range(201, 209))
+    res = {}
+    with mp.get_context("spawn").Pool(min(workers, 8)) as pool:
+        for seed, rows in pool.imap_unordered(diag_job, seeds):
+            res[seed] = rows
+            print(f"done diag {seed}", flush=True)
+    allr = [r for s in seeds for r in res[s]]
+    pre = np.mean([r["pre"] == r["rule"] for r in allr])
+    post = np.mean([r["post"] == r["rule"] for r in allr])
+    print(f"B reads {len(allr)}: correct before the beat {pre:.3f}, after it {post:.3f} (change {post - pre:+.3f})", flush=True)
+    m = np.array([r["margin"] for r in allr])
+    edges = np.quantile(m, [0, 1 / 3, 2 / 3, 1])
+    for b in range(3):
+        sel = [r for r in allr if edges[b] <= r["margin"] <= edges[b + 1] + (1e-12 if b == 2 else -1e-12)]
+        ch = [r for r in sel if r["pre"] != r["post"]]
+        rw = sum(r["pre"] == r["rule"] and r["post"] != r["rule"] for r in ch)
+        wr = sum(r["pre"] != r["rule"] and r["post"] == r["rule"] for r in ch)
+        ww = len(ch) - rw - wr
+        print(f"MOUTH margin tercile {b + 1} [{edges[b]:.3f}, {edges[b + 1]:.3f}]: {len(sel)} reads, {len(ch)} changed "
+              f"({len(ch) / max(len(sel), 1):.1%}): right->wrong {rw}, wrong->right {wr}, wrong->other wrong {ww}; "
+              f"correct before {np.mean([r['pre'] == r['rule'] for r in sel]):.2f}", flush=True)
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="1")
@@ -434,7 +487,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     out = {"1": part1, "2": lambda: part2(a.workers), "3": lambda: part3(a.workers),
-           "4": lambda: part4(a.workers)}[a.part]()
+           "4": lambda: part4(a.workers), "5": lambda: part5(a.workers)}[a.part]()
     json.dump(out, open(os.path.join(OUT, f"derive_selfmoving_part{a.part}.json"), "w"), indent=1,
               default=lambda o: {str(k): v for k, v in o.items()} if isinstance(o, dict) else str(o))
 
