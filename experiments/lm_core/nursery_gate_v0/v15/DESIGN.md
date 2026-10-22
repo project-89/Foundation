@@ -5642,3 +5642,65 @@ Reading (one seed, so a caution, not a result):
    nothing recognizable. Completion of stored patterns on the re-entrant path would do that by construction. So
    would, more simply, a read taken before the beat, with the beat as post-decision thinking. That is a design
    choice for Michael.
+
+## 11.46 The recognized beat: the canon's condition restored, lived from birth (gate_life.py, arm FEMSGR; rule committed before its numbers)
+
+Michael (2026-10-22): "ok lets do the next run experiment", after 11.45 left the choice between a read before the beat
+and completion of stored patterns.
+
+**The choice.**
+- 11.43's diagnostic and 11.45 found the beat harmful exactly where L holds nothing recognizable: uncertain reads, a
+  newborn's reads, and learning under reward. Re-entry carried information only when L held a STORED pattern.
+- The canon's beat was conditional there. StoreIndexRead.lean's `reentrantRead` re-enters the output pattern only when
+  it is familiar (famP: it "drives a committed register to theta"). `reentrantRead_eq_indexRead_of_noHop` proves that
+  without such a pattern the read is unchanged, so the beat changes only chained answers. 11.41-11.43 dropped the
+  condition when they made the beat physical.
+- A read taken before the beat would keep learning safe, but it answers before the hop, so it cannot pass R6 direct.
+- Completion of stored patterns (11.44) would need a new stage. Recognition gating is its minimal form: only a pattern
+  some memory recognizes is re-entered, and the pattern is not cleaned up. Biology: CA3 completes a degraded input only
+  above a similarity threshold and separates below it (Marr 1971; Neunuebel & Knierim 2014) **[established]**.
+
+**The mechanism** (physical_filing._SelfMoving.relay_gate and _output_familiar; arm FEMSGR = FEMSG + the gated beat,
+on from birth).
+- At the end of the recall window, the output pattern p (L's phases) is checked. It is familiar iff some MATURE register
+  (n_acc >= 8) accepts it at its own acceptance bar: FamiliarityGate's keyMatch of p on all 16 sites >= v_write (0.583).
+  This is the canon's theta and "committed register" in FEMSG's own terms, with no new number.
+- Familiar: 11.43's cancelled beat runs at its nearest-miss setting (clamp released, relay gain 8, 800 steps, kappa 0).
+  The read is L after the beat.
+- Not familiar: there is no beat, and the read is the recall window's, as in FEMSG.
+- **One change from the canon.** The canon also required the presentation itself to be unfamiliar (fam < theta),
+  because its observation-written registers were never committed. FEMSG's maturity counts observation, so x's own
+  register is mature. Only the output pattern's familiarity is kept; the no-hop theorem needs only that.
+- **Ledger.** The relay is SUBSTRATE (a drive). The gate is HARNESS: a current threshold computed from the weights and
+  the state, as FEMSG's own familiarity test is.
+- **The gate draws no random numbers.** An organism whose gate never fires lives FEMSG's life bit for bit. Checked
+  with the quick smoke on dev seed 101 (per_cue 3): the chain part is identical in every field. The life is identical
+  in every field before its chain phase, where the gate fired once in 12 x reads.
+
+**Before the numbers.**
+1. **Training.** The gate should almost never fire while the organism learns. A newborn has no mature register. Later,
+   L holds an action code or noise, which match cue keys at about 0.2-0.45 (other-cue p99 0.49). Predicted: under 1%
+   of learning presentations fire. Training success and the life's A/B reads stay within 0.01 (seed mean) of FEMSG.
+2. **The chain test.** On the CHAIN organism, p after x's recall is o's pattern, written by A' observation, and o's
+   mature key should recognize it. Predicted: the gate fires on most x reads (>= 80% on most seeds). A_ONLY and B_ONLY
+   do not fire, since no mature register holds o, and x's L holds no stored pattern. So they read as in FEMSG.
+3. **Where it fires,** chaining as in 11.43's copies at gain 8 (chain direct 0.39-0.97, R6-style 6/8), without their
+   read cost.
+4. **The risk.** L's o-pattern is a noisy copy, and keys are built from masked presentations. If p falls below the bar
+   on some seeds, nothing changes there.
+
+**Derivation (held-out seeds 209-216, never used).** gate_life.py with bandit teaching (the Gate's protocol), 96
+presentations per cue, parts life and chain. Arms: FEMSGR, and FEMSG as the matched control (same seeds and streams).
+32 jobs.
+
+**Rule (declared before the numbers).** FEMSGR qualifies iff all three hold on 209-216:
+- (a) **R6 as gate_life scores it** on >= 6/8 seeds: fresh chain direct >= 0.50, and >= 0.15 above max(A-only, B-only),
+  all from FEMSGR's own organisms.
+- (b) **Life reads.** The seed-mean change against FEMSG of each read (A after A, A after restart, B after B, A after
+  B) is >= -0.03.
+- (c) **R5 and training.** R5's new rule reaches >= 0.70 on at least as many seeds as FEMSG. The training success on A
+  and on B changes by >= -0.03 (seed mean).
+
+If FEMSGR qualifies, a gate_life test follows (all parts, bandit) on the audit seeds 189-196, against d256's FEMSG row,
+and on fresh seeds 217-224 with FEMSG run beside it. That test is preregistered after this derivation and before its
+run. If FEMSGR does not qualify, the recognized beat fails as designed, and that is reported.

@@ -98,6 +98,17 @@ def train(sc, world, cues, per_cue, rng, teach, shuffled_rng=None) -> float:
     return wins / max(len(order), 1)
 
 
+def beat_summary(entries):
+    """11.46 instrumentation: the recognized beat's checks, split into learning and evaluation presentations (how many,
+    how many fired, and the quantiles of the best mature key match of L's pattern). Arms without the gate log nothing."""
+    out = {}
+    for tag, lf in (("learn", True), ("eval", False)):
+        m = np.array([x[2] for x in entries if x[0] == lf])
+        out[tag] = {"checks": int(len(m)), "fired": int(sum(1 for x in entries if x[0] == lf and x[1])),
+                    "match_q10_50_90": [round(float(q), 3) for q in np.quantile(m, [0.1, 0.5, 0.9])] if len(m) else None}
+    return out
+
+
 # ---------------------------------------------------------------- delay, kill and restart
 def delay(sc):
     sc.sub.run(DELAY_STEPS)
@@ -182,7 +193,11 @@ def part_life(seed, variant, teach, per_cue):
     wc = replace(T.make_chain_world(seed), action_codes=world.action_codes)
     T.observe(sc, wc, wc.cues("x"), per_cue, rng)
     train(sc, wc, wc.cues("o"), per_cue, rng, teach)
+    n0 = len(sc._beat_log) if hasattr(sc, "_beat_log") else None
     out["chain_in_life"], out["chain_in_life_hop"], _, _ = T.evaluate_chain(sc, wc, 0)
+    if n0 is not None:                       # every read of evaluate_chain is checked: x's own, then the harness hop's
+        out["beats_life"] = beat_summary(sc._beat_log[:n0])
+        out["beats_chain_in_life_x"] = beat_summary(sc._beat_log[n0::2])
     out["chain_in_life_o"], _ = T.evaluate(sc, wc, "o", 1)
     out["routing"] = T.routing(sc)
     return out
@@ -243,7 +258,12 @@ def part_chain(seed, variant, teach, per_cue):
             T.observe(sc, world, world.cues("x"), per_cue, rng)
         if arm in ("chain", "b_only"):
             train(sc, world, world.cues("o"), per_cue, rng, teach)
+        n0 = len(sc._beat_log) if hasattr(sc, "_beat_log") else None
         out[arm], out[f"{arm}_hop"], _, _ = T.evaluate_chain(sc, world, 0)
+        if n0 is not None:
+            out[f"{arm}_beats_train"] = beat_summary(sc._beat_log[:n0])
+            out[f"{arm}_beats_x"] = beat_summary(sc._beat_log[n0::2])
+            out[f"{arm}_beats_hop"] = beat_summary(sc._beat_log[n0 + 1::2])
     return out
 
 

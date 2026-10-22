@@ -1307,6 +1307,8 @@ class _SelfMoving:
     orthogonal projection onto the span of the action codes' phasors (the body's fixed motor vocabulary, MOUTH's codes,
     every global rotation included). A committed answer then re-enters nothing; a predicted state re-enters almost
     whole. A fixed linear filter on the re-entrant path: no threshold, no decision.
+    relay_gate (11.46, the canon's condition restored): the beat runs only when the output pattern is FAMILIAR
+    (_output_familiar); otherwise there is no beat and the read is the recall window's.
     With relay_steps 0 and kappa 0 the arm is its base arm, bit for bit."""
     fatigue_kappa = 0.0
     fatigue_tau = 10.0
@@ -1316,6 +1318,7 @@ class _SelfMoving:
     relay_chunk = 20
     relay_clamp = False
     relay_cancel = False
+    relay_gate = False
 
     def __post_init__(self):
         super().__post_init__()
@@ -1328,8 +1331,26 @@ class _SelfMoving:
         if self.relay_steps > 0 and self.relay_gain > 0.0:
             so = getattr(self, "_search_out", None)
             self._pre_beat = None if so is None else so[0].copy()      # instrumentation only (11.43 diagnostic)
-            self._relay_beat(rng, cue, mask)
+            if not self.relay_gate or self._output_familiar(learn):
+                self._relay_beat(rng, cue, mask)
         return win
+
+    def _output_familiar(self, learn) -> bool:
+        """THE CANON'S CONDITION ON THE BEAT (11.46; StoreIndexRead.reentrantRead's famP, d172: 'its output pattern is
+        re-entered ... when it drives a committed register to theta'). The output pattern p, L's phases at the end of
+        the recall window, is familiar iff it reaches a MATURE register's acceptance bar: FamiliarityGate's keyMatch of p
+        (all 16 sites) >= v_write, over carved registers with n_acc >= n_mature (FEMSG's consolidated memories stand for
+        the canon's committed ones). A test on the weights and the state computed by the controller, as FEMSG's own
+        familiarity test is (HARNESS in 11.39's ledger). It draws no random numbers, so an organism whose gate never
+        fires lives its base arm's life bit for bit. Each check is logged: (learning?, fired?, best match)."""
+        p = np.angle(self.sub.w[0, 16:32])
+        full = np.ones(16, dtype=bool)
+        regs = self._registers()
+        best = max((self.key_match(p, full, regs[m]) for m in range(self.n_registers)
+                    if self.carved[m] and self.n_acc[m] >= self.n_mature), default=0.0)
+        fired = best >= self.v_write
+        self.__dict__.setdefault("_beat_log", []).append((bool(learn), bool(fired), round(float(best), 4)))
+        return fired
 
     def _relay_beat(self, rng, cue=None, mask=None):
         from dataclasses import replace
@@ -1370,6 +1391,16 @@ class _SelfMoving:
 class LVAddressCcalL4MV583FEMSGH(_SelfMoving, LVAddressCcalL4MV583FEMSG):
     """11.41 derivation arm: FEMSG with the self-moving hooks, both mechanisms off (relay_steps 0, kappa 0), so it is
     FEMSG bit for bit; derive_selfmoving.py switches them on in copies."""
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGR(_SelfMoving, LVAddressCcalL4MV583FEMSG):
+    """11.46: FEMSG with THE RECOGNIZED BEAT on from birth: 11.43's cancelled beat at its nearest-miss setting (cue clamp
+    released, relay gain 8, 800 steps, no adaptation), run only when the output pattern is familiar (_output_familiar)."""
+    relay_gain = 8.0
+    relay_steps = 800
+    relay_cancel = True
+    relay_gate = True
 
 
 @dataclass
