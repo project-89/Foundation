@@ -185,7 +185,7 @@ export class Observatory {
     };
     this.st = {
       energy: mk("energy", "Energy H", "energy"),
-      cohL: mk("cohL", "Mouth coherence", "coherence"),
+      cohL: mk("cohL", "Senses follow the cue", "senses"),
       dec: mk("dec", "Mouth decision", "mouth"),
       eng: mk("eng", "Winner amplitude", "race"),
       reward: mk("reward", "Reward rate", "reward"),
@@ -202,10 +202,18 @@ export class Observatory {
     const s = this.scope, d = s.d;
     if (!d) return;
     const H = this.hist, push = (a, x) => { a.push(x); if (a.length > 240) a.shift(); };
-    push(H.energy, d.energy); push(H.cohL, d.coh.L); push(H.dec, Math.max(...d.mouth)); push(H.eng, d.regAmp[d.winner]);
+    // the senses' agreement with the presented cue (over its clamped sites; null when no cue is clamped)
+    const sg = this.cueSegment(), ph = d.ph;
+    let follow = null;
+    if (sg && sg.cue && sg.mask && s.segment && s.segment.cue) {
+      let x = 0, y = 0, n = 0;
+      for (let j = 0; j < 16; j++) if (sg.mask[j]) { x += Math.cos(ph[j] - sg.cue[j]); y += Math.sin(ph[j] - sg.cue[j]); n++; }
+      follow = n ? Math.hypot(x, y) / n : null;
+    }
+    push(H.energy, d.energy); push(H.cohL, follow); push(H.dec, Math.max(...d.mouth)); push(H.eng, d.regAmp[d.winner]);
     const st = this.st;
     st.energy.v.textContent = fmt(d.energy, 1); spark(st.energy.cv, H.energy, { color: "#82a8ff" });
-    st.cohL.v.textContent = fmt(d.coh.L, 2); spark(st.cohL.cv, H.cohL, { color: MODCSS.L, min: 0, max: 1 });
+    st.cohL.v.textContent = follow == null ? "no cue" : fmt(follow, 2); spark(st.cohL.cv, H.cohL, { color: MODCSS.P, min: 0, max: 1 });
     st.dec.v.textContent = `${fmt(Math.max(...d.mouth), 2)} · a${d.action}`; spark(st.dec.cv, H.dec, { color: MODCSS.L, min: 0, max: 1 });
     st.eng.v.textContent = `${fmt(d.regAmp[d.winner], 2)} · r${d.winner}`; spark(st.eng.cv, H.eng, { color: MODCSS.H, min: 0, max: 1.8 });
     const eps = s.kind === "replay" ? s.episodes.slice(0, s.lastLE(s.episodes, s.frame.t) + 1) : s.episodes;   // no look-ahead

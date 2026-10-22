@@ -171,43 +171,56 @@ function twoCoupled(el) {
   });
 }
 
-// ---------------------------------------------------------------- the race (mean field, the canon's parameters)
+// ---------------------------------------------------------------- the race: derive_race's mean field, its protocol
+// 16 registers (the incumbent, the rival, 14 background), two units each; every presentation drives them for 25 tu,
+// then a drive-free gap of 1 tu, then the next presentation (derive_race.mf_race / derive_selfmoving.mf_run, mode mu).
+// The incumbent starts engaged; the question is who holds the cue after each gap.
 function race(el) {
-  const MU = -0.2, G = 1, S = 1;
+  const MU = -0.2, G = 1, S = 1, NB = 14, EP = 2500, GAP = 100;
   let lam = 4, kappa = 0, ratio = 1.2, T = 0.0, tau = 10;
-  const base = 0.647 * 1.2 * 2 * Math.sqrt(11), bg = 0.21 * 1.2 * 2 * Math.sqrt(11);
-  let x = [0.85, 0.2, 0.2, 0.2], a = [0, 0, 0, 0];
-  const hist = [];
+  const cur = (m) => m * 1.2 * 2 * Math.sqrt(11);
+  const hc = cur(0.647), hb = cur(0.21);
+  let x, a, step, hist, results;
+  const reset = (engaged = true) => {
+    x = [engaged ? 0.851 : 0.2, 0.2, ...new Array(NB).fill(0.2)]; a = new Array(NB + 2).fill(0);
+    step = 0; hist = []; results = [];
+  };
+  reset();
   const { cv, ctl, nt } = shell(el, "The race", "");
   ctl.append(
     slider({ name: "rival / incumbent drive", min: 0.8, max: 1.8, step: 0.01, value: ratio, fmt: (v) => fmt(v, 2), oninput: (v) => (ratio = v) }),
-    slider({ name: "inhibition λ", min: 0, max: 6, step: 0.1, value: lam, fmt: (v) => fmt(v, 1), oninput: (v) => (lam = v) }),
     slider({ name: "adaptation κ", min: 0, max: 1, step: 0.01, value: kappa, fmt: (v) => fmt(v, 2), oninput: (v) => (kappa = v) }),
-    slider({ name: "noise", min: 0, max: 0.2, step: 0.005, value: T, fmt: (v) => fmt(v, 3), oninput: (v) => (T = v) }),
-    h("div", { class: "row" }, h("button", { class: "btn sm", onclick: () => { x = [0.85, 0.2, 0.2, 0.2]; a = [0, 0, 0, 0]; hist.length = 0; } }, "incumbent engaged"),
-      h("button", { class: "btn sm", onclick: () => { x = [0.2, 0.2, 0.2, 0.2]; a = [0, 0, 0, 0]; hist.length = 0; } }, "all quiet")));
+    slider({ name: "inhibition λ", min: 0, max: 6, step: 0.1, value: lam, fmt: (v) => fmt(v, 1), oninput: (v) => (lam = v) }),
+    slider({ name: "noise T", min: 0, max: 0.1, step: 0.002, value: T, fmt: (v) => fmt(v, 3), oninput: (v) => (T = v) }),
+    h("div", { class: "row" }, h("button", { class: "btn sm", onclick: () => reset(true) }, "start: incumbent engaged"),
+      h("button", { class: "btn sm", onclick: () => reset(false) }, "start: all quiet")));
   return animate(cv, () => {
-    const dt = 0.01, hv = [base, ratio * base, bg, bg];
-    for (let s = 0; s < 25; s++) {
+    const dt = 0.01, hv = [hc, ratio * hc, ...new Array(NB).fill(hb)], zero = new Array(NB + 2).fill(0);
+    for (let s = 0; s < 40; s++) {
+      const t = step % (EP + GAP), gap = t >= EP;
+      const h = gap ? zero : hv;
       const P = x.map((v) => 2 * v * v), tot = P.reduce((p, q) => p + q, 0);
-      x = x.map((v, r) => Math.max(0, v + dt * ((MU - kappa * a[r] + G * v * v - S * v ** 4 - 2 * lam * (tot - P[r])) * v + hv[r]) + Math.sqrt(2 * T * dt) * gauss()));
+      x = x.map((v, r) => Math.max(0, v + dt * ((MU - kappa * a[r] + G * v * v - S * v ** 4 - 2 * lam * (tot - P[r])) * v + h[r]) + Math.sqrt(2 * T * dt) * gauss()));
       a = a.map((q, r) => q + (dt / tau) * (x[r] * x[r] - q));
+      if (step % 20 === 0) { let bg = 0; for (let r = 2; r < NB + 2; r++) bg += x[r]; hist.push([x[0], x[1], bg / NB, gap]); if (hist.length > 600) hist.shift(); }
+      if (t === 800 && step > EP) results.push(x[0] > x[1] ? "incumbent" : "rival");   // the race window after a gap
+      step++;
     }
-    hist.push(x.slice()); if (hist.length > 420) hist.shift();
     const { ctx, w: W, h: H } = fitCanvas(cv);
     ctx.fillStyle = "#04050a"; ctx.fillRect(0, 0, W, H);
     const x0 = 34, w0 = W - x0 - 10, Y = (v) => 14 + (H - 40) * (1 - clamp(v / 1.8, 0, 1));
     axes(ctx, x0, 14, w0, H - 40);
-    const cols = [MODCSS.H, MODCSS.P, "rgba(150,165,230,0.5)", "rgba(150,165,230,0.35)"];
-    for (let r = 3; r >= 0; r--) {
-      ctx.beginPath(); hist.forEach((v, i) => { const X = x0 + (i / 420) * w0; i ? ctx.lineTo(X, Y(v[r])) : ctx.moveTo(X, Y(v[r])); });
+    hist.forEach((p, i) => { if (p[3]) { ctx.fillStyle = "rgba(111,123,255,0.18)"; ctx.fillRect(x0 + (i / 600) * w0, 14, w0 / 600 + 0.5, H - 40); } });
+    const cols = [MODCSS.H, MODCSS.P, "rgba(150,165,230,0.45)"];
+    for (let r = 2; r >= 0; r--) {
+      ctx.beginPath(); hist.forEach((p, i) => { const X = x0 + (i / 600) * w0; i ? ctx.lineTo(X, Y(p[r])) : ctx.moveTo(X, Y(p[r])); });
       ctx.strokeStyle = cols[r]; ctx.lineWidth = r < 2 ? 2.2 : 1; ctx.stroke();
     }
     ctx.lineWidth = 1;
-    label(ctx, "violet: the incumbent · amber: the rival · grey: background registers", x0 + 4, 24);
+    label(ctx, "violet: the incumbent · amber: the rival · grey: background (mean) · blue bands: the 1-tu gaps", x0 + 4, 24);
     label(ctx, "1.8", x0 - 4, 14, "#8890a8", "right"); label(ctx, "0", x0 - 4, H - 26, "#8890a8", "right");
-    const win = x[0] > x[1] ? "the incumbent keeps the cue" : "the rival takes it";
-    nt.textContent = `Register amplitude over time (mean field, μ −0.2, g 1, s 1, two units per register). Now: ${win}. Without adaptation the rival needs about 1.35× the incumbent's drive (11.35); adaptation near κ 0.65 lowers that toward 1.04 (11.41), past a fold.`;
+    const last = results[results.length - 1];
+    nt.textContent = `The protocol of derive_race (11.35): 25-tu presentations, a 1-tu drive-free gap, 14 background registers. ${last ? `After the last gap: the ${last} holds the cue.` : "Waiting for the first gap…"} With no noise the rival takes over above a drive ratio of about 1.35 (κ 0; 11.35), and about 1.04 at κ 0.65 (11.41, past a fold near 0.6): the tired incumbent sags in the gap. Without adaptation the gap does not change the margin.`;
   });
 }
 
@@ -333,23 +346,30 @@ function clr(el) {
 // ---------------------------------------------------------------- the evidence gate (reset CUSUM)
 function cusum(el) {
   const alpha = 0.01, bar = Math.log(1 / alpha), cap = 0.5 * Math.log(1 / alpha);
-  let pFail = 0.5, auto = false, S = 0, trials = 0, fails = 0;
+  let pFail = 0.5, auto = false, S = 0, trials = 0, fails = 0, canon = true;
   const seq = [];
   const { cv, ctl, nt } = shell(el, "The evidence gate", "");
+  // canon (EvidenceGatedRevision.lean, opens_iff_run): once S reaches the bar the gate stays open, and every further
+  // failure of the run is a revision, until a success resets S. FEMSG (the standing organism) restarts S on opening:
+  // the porting error DESIGN 11.32 found (FEMSG2 implements the canon's reset).
   const step = (fail) => {
     if (!fail) { S = 0; trials++; seq.push({ S, fail, rev: false }); }
     else {
       const eps = (fails + 1) / (trials + 2);
-      S += Math.min(Math.log(1 / eps), cap); trials++; fails++;
-      let rev = false;
-      if (S >= bar - 1e-9) { rev = true; S = 0; }
-      seq.push({ S: rev ? bar : S, fail, rev });
+      const open = S >= bar - 1e-9;
+      if (!open) S += Math.min(Math.log(1 / eps), cap);
+      trials++; fails++;
+      const rev = S >= bar - 1e-9;
+      seq.push({ S: Math.min(S, bar), fail, rev });
+      if (rev && !canon) S = 0;
     }
     if (seq.length > 80) seq.shift();
   };
+  const modeBtn = h("button", { class: "btn sm on", onclick: () => { canon = !canon; modeBtn.textContent = canon ? "canon: open until a success" : "FEMSG: restart on opening"; } }, "canon: open until a success");
   ctl.append(h("div", { class: "row" }, h("button", { class: "btn sm good", onclick: () => step(false) }, "success"), h("button", { class: "btn sm bad", onclick: () => step(true) }, "failure")),
     slider({ name: "failure rate (auto)", min: 0, max: 1, step: 0.01, value: pFail, fmt: (v) => fmt(v, 2), oninput: (v) => (pFail = v) }),
-    h("div", { class: "row" }, h("button", { class: "btn sm", onclick: () => (auto = !auto) }, "auto on / off"), h("button", { class: "btn sm", onclick: () => { S = 0; trials = 0; fails = 0; seq.length = 0; } }, "reset")));
+    h("div", { class: "row" }, h("button", { class: "btn sm", onclick: () => (auto = !auto) }, "auto on / off"), h("button", { class: "btn sm", onclick: () => { S = 0; trials = 0; fails = 0; seq.length = 0; } }, "reset")),
+    modeBtn);
   let tAcc = 0;
   return animate(cv, (dt) => {
     tAcc += dt;
@@ -366,7 +386,7 @@ function cusum(el) {
       ctx.fillRect(X - 3, Y(s.S), 6, H - 26 - Y(s.S) + 1);
       if (s.rev) label(ctx, "revise", X, Y(bar) - 20, MODCSS.gold, "center");
     });
-    nt.textContent = `S = ${fmt(S, 2)} after ${trials} trials (${fails} failures). Each own-looking failure adds min(log(1/ε), log(1/α)/2), with ε the register's own failure rate; any success resets S. At least two failures in a row are needed to reopen a consolidated memory.`;
+    nt.textContent = `S = ${fmt(S, 2)} after ${trials} trials (${fails} failures). Each own-looking failure adds min(log(1/ε), log(1/α)/2), with ε the register's own failure rate; any success resets S, and at least two failures in a row are needed to reopen a consolidated memory. ${canon ? "Canon: once open, every failure of the run revises until a success." : "FEMSG restarts S on opening, so the next failure is held again (the porting error of 11.32)."}`;
   });
 }
 

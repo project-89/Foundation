@@ -58,7 +58,14 @@ export const EX = {
 
   coherence: { title: "Coherence", html: `
 <p>Phase synchrony of a group of units: <span class="math">R = |(1/n) Σ e<sup>iθ<sub>k</sub></sup>|</span>, 1 when all phases agree and about 1/√n when they are random. This is the Kuramoto order parameter, and the quantity <code>minimal_scaffold.measure_coherence</code> averages.</p>
-<p>Under a clamp the senses follow the cue's phases, which are spread across the circle, so P's coherence is low on purpose. The mouth's coherence rises when it locks to a code, because a code's phases are structured. In the field sound mode, each module's loudness is exactly its amplitude-weighted order parameter.</p>` },
+<p>Under a clamp the senses follow the cue's phases, which are spread across the circle, so P's coherence is low on purpose.</p>
+<p>The mouth's coherence depends on which code it holds, because the codes' base phases are random. In the re-lived seed-191 life its median rises from 0.17 on undecided reads to 0.34 on decided ones, but it is not a decision measure: MOUTH's agreement is.</p>
+<p>In the field sound mode, each module's loudness is exactly its amplitude-weighted order parameter.</p>` },
+
+  senses: { title: "The senses follow the cue", html: `
+<p>How closely the sensory units hold the presented pattern: the agreement</p>
+<span class="eq">A = | mean over the clamped sites of e<sup>i(θ<sub>P,j</sub> − cue<sub>j</sub>)</sup> |</span>
+<p>It ignores any global rotation, as MOUTH does. Under the clamp (strength 6) it sits near 1, and the noise and the couplings from engaged registers pull it down a little. Between presentations the clamp is off, and the senses keep the last pattern only as a slowly diffusing phase memory: a neutral phase forgets as e<sup>−Dt</sup> with D = T/a² (MemoryKernel.lean, 11.14). That lingering pattern is one of the two carriers of incumbency (11.35).</p>` },
 
   keymatch: { title: "Key match", html: `
 <p>How well a presentation fits a register's key, the W1 rule (<code>_W1Address.key_match</code>):</p>
@@ -76,7 +83,7 @@ export const EX = {
 <p>From <code>v03/canon_metrics.py</code> and <code>thesis_capital/quotient_capital.py</code>, evaluated on the read state:</p>
 <ul>
 <li><strong>I_phase</strong> (phase alignment): |Σ σ(a) e<sup>iθ</sup>| / Σ σ(a), with σ(a) = a²/(a²+0.1²).</li>
-<li><strong>N_active</strong> = Σ σ(a). <strong>K̄</strong> = Σ K σσ / N².</li>
+<li><strong>N_active</strong> = Σ σ(a). <strong>K̄</strong> = Σ K σσ / N_active².</li>
 <li><strong>B_fb</strong>: the spectral gap 1 − |λ₂| of the random walk D⁻¹K.</li>
 <li><strong>NPD</strong>: nested phase depth, the depth of coherence-gated clusters within clusters (τ_PLM = 0.3032 = R₀(K_BKT); <code>NestedDepth.lean</code>).</li>
 <li><strong>ρ</strong> = N_active · K̄ · B_fb · (1 + 0.1·NPD), and <strong>capital C = I_phase · ρ</strong> (the product rule is proven; β = 0.1 is a postulate).</li>

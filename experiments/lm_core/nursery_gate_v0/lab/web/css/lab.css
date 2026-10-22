@@ -329,7 +329,7 @@ pre.file { max-height: 60vh; overflow: auto; padding: 12px 14px; border-radius: 
 .learn-hero h1 em { color: var(--H); }
 .learn-hero p { margin: 0; max-width: 720px; font-size: 15.5px; color: var(--text-2); }
 .chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.chapter { display: grid; gap: 8px; padding: 16px 16px 14px; border-radius: 12px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--ink-2), var(--ink-1)); cursor: pointer; text-align: left; color: var(--text); transition: border-color 140ms, transform 140ms; }
+.chapter { display: grid; gap: 8px; align-content: start; padding: 16px 16px 14px; border-radius: 12px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--ink-2), var(--ink-1)); cursor: pointer; text-align: left; color: var(--text); transition: border-color 140ms, transform 140ms; }
 .chapter:hover { border-color: rgba(157, 130, 255, 0.45); transform: translateY(-2px); }
 .chapter .no { font: 500 11px var(--mono); color: var(--faint); }
 .chapter h3 { margin: 0; font: 400 24px/1.1 var(--serif); }
