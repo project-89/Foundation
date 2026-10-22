@@ -9,8 +9,9 @@ Every function reads; none decides anything the organism does.
   -|C_kj| a_k a_j c_kj. The CLR's survival line (CLRBondCollapse.lean): a bond keeps its coupling iff its mean alignment
   exceeds 4/r* = 0.578 (r* = 6.92).
 - canon panel: thesis_capital.quotient_capital.state_panel (I_phase, N_active, K_bar, B_fb, NPD, rho, C on the full
-  graph and on the quotient; I_E). B_fb is 0 on a bipartite graph (P-H-L is one), so rho and C are 0 here: reported
-  as the canon computes them (QC-1, meter v2 DOES_NOT_TRACK).
+  graph and on the quotient; I_E). The P-H-L graph is bipartite at birth (B_fb = rho = C = 0 exactly); learned bonds
+  within registers close odd cycles, so B_fb stays near 0 (about 0.003 trained): reported as the canon computes them
+  (QC-1, meter v2 DOES_NOT_TRACK).
 - structural: the |C| Laplacian's effective rank and NPD_spec (npd.rs).
 - spectra: the eigenvalues of the Hermitian coupling matrix C.
 - jacobian: the relaxation rates (-Re eigenvalues of the deterministic drift's Jacobian in real coordinates) at a state,

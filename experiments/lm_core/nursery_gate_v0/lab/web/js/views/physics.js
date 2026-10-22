@@ -55,7 +55,7 @@ export class PhysicsView {
   onScope(s) {
     this.scope = s; this.prevC = null; this.sigC = -1; this.jacData = null;
     if (this.offJ) this.offJ();
-    if (s.kind === "live") this.offJ = s.on("jacobian", (d) => { this.jacData = d; this.drawJac(); this.jacNote.textContent = `at t = ${fmt(d.t * 0.01, 1)} tu, under the drive in force then`; });
+    if (s.kind === "live") this.offJ = s.on("jacobian", (d) => { this.jacData = d; this.drawJac(); this.jacNote.textContent = `t = ${fmt(d.t * 0.01, 1)} tu, under the drive in force then · ${this.jacSummary}`; });
   }
   show() { this.sigC = -1; }
 
@@ -66,31 +66,45 @@ export class PhysicsView {
       this.jacNote.textContent = "computing…";
       const d = await api(`${s.base}/jacobian?frame=${s.frame.index || 0}`);
       this.jacData = d; this.drawJac();
-      this.jacNote.textContent = `frame ${d.frame} · t = ${fmt(d.t * 0.01, 1)} tu · ${d.phase || ""} · coupling snapshot ${d.snapshot}`;
+      this.jacNote.textContent = `t = ${fmt(d.t * 0.01, 1)} tu · ${d.phase || ""} · snapshot ${d.snapshot} · ${this.jacSummary}`;
     } catch (e) { toast(`Jacobian: ${e.message}`, "bad"); }
   }
+  // the relaxation spectrum as a staircase: every mode's rate, sorted, on a symmetric log axis (a gradient flow has a
+  // real spectrum, so rates are what matter); colour = where the mode lives; red below zero = an unstable direction
   drawJac() {
     const d = this.jacData;
     if (!d) return;
-    const col = (i) => (d.H[i] > 0.5 ? MODCSS.H : d.L[i] > 0.5 ? MODCSS.L : d.P[i] > 0.5 ? MODCSS.P : "#8890a8");
-    this.jpts = d.rates.map((r, i) => ({ x: r, y: d.freqs[i], c: col(i), r: 2.6, i }));
-    scatter(this.jac, this.jpts, { xlab: "relaxation rate −Re λ (per time unit)", ylab: "Im λ", vline: 0 });
+    const col = (i) => (d.rates[i] < -1e-6 ? MODCSS.bad : d.H[i] > 0.5 ? MODCSS.H : d.L[i] > 0.5 ? MODCSS.L : d.P[i] > 0.5 ? MODCSS.P : "#8890a8");
+    const order = d.rates.map((r, i) => i).sort((a, b) => d.rates[a] - d.rates[b]);
+    const sl = (x) => Math.sign(x) * Math.log10(1 + Math.abs(x) / 0.01);
+    const { ctx, w, h: hh } = fitCanvas(this.jac);
+    ctx.clearRect(0, 0, w, hh);
+    const pad = { l: 46, r: 10, t: 10, b: 24 }, W = w - pad.l - pad.r, H = hh - pad.t - pad.b;
+    const ys = d.rates.map(sl), y0 = Math.min(0, ...ys), y1 = Math.max(...ys);
+    const X = (j) => pad.l + ((j + 0.5) / order.length) * W, Y = (v) => pad.t + H - ((v - y0) / (y1 - y0 || 1)) * H;
+    ctx.strokeStyle = "rgba(150,165,230,0.15)"; ctx.strokeRect(pad.l, pad.t, W, H);
+    ctx.fillStyle = "#8890a8"; ctx.font = "10px JetBrains Mono"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (const v of [0, 0.01, 0.1, 1, 10, 100]) {
+      const y = Y(sl(v));
+      if (y < pad.t || y > pad.t + H) continue;
+      ctx.fillText(String(v), pad.l - 4, y);
+      ctx.strokeStyle = v === 0 ? "rgba(255,211,107,0.45)" : "rgba(150,165,230,0.07)"; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + W, y); ctx.stroke();
+    }
+    this.jpts = order.map((i, j) => ({ sx: X(j), sy: Y(sl(d.rates[i])), i }));
+    for (const p of this.jpts) { ctx.fillStyle = col(p.i); ctx.beginPath(); ctx.arc(p.sx, p.sy, 2.6, 0, Math.PI * 2); ctx.fill(); }
+    ctx.textAlign = "center"; ctx.fillText("modes, slowest to fastest  ·  rate −Re λ per time unit (symmetric log)", pad.l + W / 2, hh - 7);
+    const neutral = d.rates.filter((r) => Math.abs(r) < 1e-3).length, unstable = d.rates.filter((r) => r < -1e-3).length;
+    this.jacSummary = `${neutral} neutral mode${neutral === 1 ? "" : "s"}${neutral ? " (with no clamp, the global phase rotation is one)" : " (a clamp breaks the phase symmetry)"}, ${unstable} unstable; slowest stable time constant ${fmt(1 / Math.min(...d.rates.filter((r) => r > 1e-3)), 2)} tu`;
   }
   jacHover(e) {
     const d = this.jacData;
     if (!d || !this.jpts) return;
     const r = this.jac.getBoundingClientRect();
-    const xs = d.rates, ys = d.freqs;
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const W = r.width - 50, H = r.height - 34;
-    const px = 40 + ((e.clientX - r.left - 40) / W) * 0 ;
     let best = -1, bd = 1e9;
-    this.jpts.forEach((p, i) => {
-      const sx = 40 + ((p.x - x0) / (x1 - x0 || 1)) * W, sy = 10 + H - ((p.y - y0) / (y1 - y0 || 1)) * H;
-      const dd = (sx - (e.clientX - r.left)) ** 2 + (sy - (e.clientY - r.top)) ** 2;
-      if (dd < bd) { bd = dd; best = i; }
+    this.jpts.forEach((p) => {
+      const dd = (p.sx - (e.clientX - r.left)) ** 2 + (p.sy - (e.clientY - r.top)) ** 2;
+      if (dd < bd) { bd = dd; best = p.i; }
     });
-    void px;
     if (best >= 0 && bd < 200) {
       tip(`mode ${best}: rate <span class="mono">${fmt(d.rates[best], 4)}</span> (time constant <span class="mono">${d.rates[best] > 1e-6 ? fmt(1 / d.rates[best], 2) : "∞"}</span> tu), rotation <span class="mono">${fmt(d.freqs[best], 3)}</span><br>lives on P ${fmt(d.P[best], 2)} · H ${fmt(d.H[best], 2)} · L ${fmt(d.L[best], 2)}`, e.clientX, e.clientY);
     } else tip(null);
@@ -147,8 +161,15 @@ export class PhysicsView {
       bins[clamp(Math.floor(((d.align[e] + 1) / 2) * 20), 0, 19)]++;
     }
     hist(this.clrH, bins, { range: [-1, 1], line: CLR_LINE, color: "rgba(157,130,255,0.75)", lineLabel: "4/r* = 0.578" });
-    // per-register share above the line (last episode's stored panel)
-    const ep = s.episode || s.episodes[s.episodes.length - 1];
+    // per-register share above the line (the episode's stored panel; a replay fetches the full episode record)
+    let ep = s.episode || s.episodes[s.episodes.length - 1];
+    if (s.kind === "replay" && ep) {
+      if (this._fullK !== ep.k) {
+        this._fullK = ep.k;
+        api(`${s.base}/episode/${ep.k}`).then((full) => { if (this._fullK === full.k) this._full = full; }).catch(() => {});
+      }
+      if (this._full && this._full.k === ep.k) ep = this._full;
+    }
     const clr = ep && ep.obs && ep.obs.clr;
     stems(this.clrR, clr && clr.per_register ? clr.per_register.map((x) => x ?? 0) : [], { color: MODCSS.gold, label: "registers 0–15" });
     // the canon panel
@@ -202,7 +223,7 @@ export class PhysicsView {
     if (!c) { this.canonBox.append(h("div", { class: "widget-note" }, "Appears after the first episode.")); return; }
     const rows = [
       ["I_phase", c.full_I_phase, "phase alignment of the active units"], ["N_active", c.full_N_active, "soft count of active units"],
-      ["K̄", c.full_K_bar, "mean active coupling"], ["B_fb", c.full_B_fb, "spectral gap of the walk (0: bipartite graph)"],
+      ["K̄", c.full_K_bar, "mean active coupling"], ["B_fb", c.full_B_fb, "spectral gap of the walk (≈0: nearly bipartite)"],
       ["NPD", c.full_NPD, "nested phase depth (canon)"], ["ρ", c.full_rho, "N_active · K̄ · B_fb · (1 + 0.1 NPD)"],
       ["C = I_phase · ρ", c.full_C, "coherence capital"], ["Q_I_phase", c.Q_I_phase, "on the quotient (one oscillator per register)"],
       ["Q_NPD", c.Q_NPD, "nested depth on the quotient"], ["I_E", c.I_E, "energy alignment −H/H_max (bonds)"],
@@ -212,6 +233,6 @@ export class PhysicsView {
       h("tbody", {}, ...rows.map(([k, v, note]) => h("tr", {}, h("td", { style: { padding: "4px 8px 4px 0", color: "var(--text)" } }, k),
         h("td", { class: "mono", style: { padding: "4px 8px", textAlign: "right", color: "var(--text)" } }, typeof v === "number" ? fmt(v, 3) : String(v ?? "–")),
         h("td", { style: { padding: "4px 0", color: "var(--dim)" } }, note))))),
-      h("div", { class: "widget-note", style: { marginTop: "8px" } }, "B_fb is 0 on the bipartite P–H–L graph, so ρ and C are identically 0 here: the canon's known blind spot (QC-1; meter v2). See the i button."));
+      h("div", { class: "widget-note", style: { marginTop: "8px" } }, "The P–H–L graph is bipartite at birth (B_fb = ρ = C = 0 exactly); learned bonds within registers close odd cycles, so B_fb stays near 0 and ρ and C with it: the canon's known blind spot (QC-1; meter v2). See the i button."));
   }
 }

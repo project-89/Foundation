@@ -308,12 +308,35 @@ def curve(run_id: str, k: int, points: int = 120):
     return out
 
 
+_EP_INDEX: dict = {}
+
+
 @app.get("/api/runs/{run_id}/t/{k}/episode/{n}")
 def episode(run_id: str, k: int, n: int):
-    for r in store.read_jsonl(store.track_path(run_id, k, "events.jsonl")):
-        if r.get("ev") == "episode" and r.get("k") == n:
-            return r
-    raise HTTPException(404, "no such episode")
+    """One episode's full record (all its observables), found through a byte-offset index of the events file."""
+    try:
+        p = store.track_path(run_id, k, "events.jsonl")
+        mt = os.path.getmtime(p)
+    except Exception as e:                                          # noqa: BLE001
+        _err(e)
+    idx = _EP_INDEX.get((run_id, k))
+    if not idx or idx[0] != mt:
+        offs, pos = {}, 0
+        with open(p, "rb") as f:
+            for line in f:
+                if b'"ev":"episode"' in line:
+                    try:
+                        offs[json.loads(line)["k"]] = pos
+                    except Exception:                               # noqa: BLE001
+                        pass
+                pos += len(line)
+        idx = (mt, offs)
+        _EP_INDEX[(run_id, k)] = idx
+    if n not in idx[1]:
+        raise HTTPException(404, "no such episode")
+    with open(p, "rb") as f:
+        f.seek(idx[1][n])
+        return json.loads(f.readline())
 
 
 @app.get("/api/runs/{run_id}/t/{k}/couplings")

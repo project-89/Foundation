@@ -37,8 +37,16 @@ export class Observatory {
       this.btnGauge = h("button", { class: "btn sm on", title: "Phases relative to the senses' mean phase", onclick: () => this.toggle("gauge") }, "gauge"),
       this.btnEdges = h("button", { class: "btn sm", title: "Threads: all, strong, none", onclick: () => this.toggle("edges") }, "threads: all"),
       this.btnRotate = h("button", { class: "btn sm on", title: "Slow orbit", onclick: () => this.toggle("rotate") }, "orbit"),
+      h("button", { class: "btn sm", title: "Save the loom as a PNG", onclick: () => this.snapshot() }, "save image"),
       infoBtn("Reading the loom", EX.loom.html));
-    this.stage.append(h("div", { class: "hud" }, h("div", { class: "hud-phase" }, this.hudPhase), this.hudClock, this.hudLine), tools, this.answer,
+    this.feed = h("div", { class: "feed" });
+    this.hint = h("div", { class: "onboard", hidden: true },
+      h("div", { class: "onboard-t" }, "A newborn organism"),
+      h("p", {}, "It has never seen a cue. Its keys are random and its mouth says nothing yet. Pick a cue on the right and press ", h("b", {}, "Teach · reward"),
+        " to give it one Gate episode, or ", h("b", {}, "Ask me"), " and be the world yourself. ", h("b", {}, "Train set"), " runs many episodes; raise the speed to watch it learn. Turn on sound (top right) to hear the registers."),
+      h("button", { class: "btn sm", onclick: () => { this.hintClosed = true; this.hint.hidden = true; } }, "Got it"));
+    this.stage.append(this.hint);
+    this.stage.append(h("div", { class: "hud" }, h("div", { class: "hud-phase" }, this.hudPhase), this.hudClock, this.hudLine), tools, this.answer, this.feed,
       h("div", { class: "hud-legend" },
         h("span", {}, h("span", { class: "sw", style: { background: MODCSS.P } }), "senses P"),
         h("span", {}, h("span", { class: "sw", style: { background: MODCSS.H } }), "memory H"),
@@ -49,7 +57,7 @@ export class Observatory {
     this.transport = h("div", { class: "transport" });
     const tl = h("section", { class: "panel obs-timeline" },
       h("div", { class: "panel-h" }, h("h3", {}, "Timeline"), h("span", { class: "sub", id: "tl-sub" }, ""), h("span", { class: "spacer" }), infoBtn(EX.phases.title, EX.phases.html)),
-      h("div", { class: "timeline" }, this.tlCanvas, this.transport));
+      h("div", { class: "timeline" }, this.tlCanvas, this.tlDetail, this.transport));
     this.kymoCv = h("canvas");
     this.kymo = new Kymo(this.kymoCv);
     const kspan = h("div", { class: "seg" }, ...[[2000, "20 tu"], [6000, "60 tu"], [20000, "200 tu"]].map(([v, l]) =>
@@ -96,6 +104,16 @@ export class Observatory {
     else if (e.key === "t") this.toggle("edges");
     else if (e.key === "o") this.toggle("rotate");
     else if (e.key === "Escape") this.lab.select(-1);
+  }
+
+  snapshot() {
+    this.o3d.render();                                  // draw now so the buffer holds this frame
+    const url = this.o3d.renderer.domElement.toDataURL("image/png");
+    const s = this.scope, t = s.frame ? Math.round(s.frame.t) : 0;
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `loom-${s.kind === "replay" ? (s.runId || "run") : "live"}-t${t}.png`;
+    document.body.append(a); a.click(); a.remove();
   }
 
   toggle(what) {
@@ -470,15 +488,47 @@ export class Observatory {
       this.updateStats();
     }
   }
+  updateFeed() {
+    const s = this.scope, now = s.frame.t;
+    this.hint.hidden = this.hintClosed || s.kind !== "live" || s.episodes.length > 0;
+    let i = s.lastLE ? s.lastLE(s.episodes, now) : s.episodes.length - 1;
+    if (i >= 0 && s.episodes[i].t1 > now) i--;
+    const key = `${i}:${s.episodes.length}`;
+    if (key === this._feedKey) return;
+    this._feedKey = key;
+    this.feed.innerHTML = "";
+    for (let j = Math.max(0, i - 5); j <= i; j++) {
+      const e = s.episodes[j];
+      if (!e) continue;
+      const gate = e.gate ? Object.keys(e.gate).map((g) => ({ eg_opened: "memory revised", eg_held: "held by the gate", eg_refiled: "collision refiled", eg_refile_none: "refiled nowhere" }[g] || g)).join(", ") : "";
+      const ev = e.events || [];
+      const extra = [gate, ev.includes("merge") ? "duplicates merged" : "", ev.includes("free") ? "a stale register freed" : ""].filter(Boolean).join(" · ");
+      put(this.feed, h("div", { class: `feed-row ${e.reward == null ? "" : e.reward ? "ok" : "no"}`, style: { opacity: 0.35 + 0.65 * ((j - (i - 5)) / 6) } },
+        h("span", { class: "mono" }, `ep ${e.k}`), h("span", {}, e.mode || ""),
+        e.cue != null ? h("span", {}, `cue ${e.cue}`) : null,
+        e.action != null ? h("span", { style: { color: ACTION_COLORS[e.action] } }, `→ a${e.action}`) : null,
+        e.reward != null ? h("span", { class: "r" }, e.reward ? "✓" : "✗") : null,
+        e.register != null ? h("span", { style: { color: "var(--H)" } }, `r${e.to != null && e.to !== e.register ? `${e.register}→${e.to}` : e.register}`) : null,
+        extra ? h("span", { style: { color: "var(--gold)" } }, extra) : null));
+    }
+  }
   drawCharts() {
     const s = this.scope, f = s.frame, org = s.org;
+    this.updateFeed();
     const now = f.t;
     // timeline
     let t0, t1;
     if (s.kind === "replay") { t0 = s.tStart; t1 = s.tEnd; } else { t1 = Math.max(now, s.ring.last); t0 = Math.max(s.ring.first, t1 - 30000); }
     const segs = s.segments, eps = s.episodes;
     timeline(this.tlCanvas, { segments: segs, episodes: eps, t0, t1, playheadT: now, liveEdge: s.kind === "live" });
-    $("#tl-sub", this.el).textContent = s.kind === "replay" ? `the whole run · ${eps.length} episodes · click to seek` : "the last 300 tu";
+    // the detail ribbon: the episodes around the playhead, where the protocol's phases can be read
+    const ci = s.lastLE(eps, now);
+    const ea = eps[Math.max(0, ci - 2)], eb = eps[Math.min(eps.length - 1, ci + 1)];
+    let d0 = ea ? ea.t0 : now - 6000, d1 = eb && Number.isFinite(eb.t1) ? eb.t1 : now + 1000;
+    if (s.kind === "live") d1 = Math.max(now, s.ring.last);
+    if (d1 - d0 < 2000) d0 = d1 - 2000;
+    timeline(this.tlDetail, { segments: segs.slice(Math.max(0, s.lastLE(segs, d0) - 1), s.lastLE(segs, d1) + 1), episodes: eps.slice(Math.max(0, ci - 3), ci + 3), t0: d0, t1: d1, playheadT: now });
+    $("#tl-sub", this.el).textContent = s.kind === "replay" ? `the whole run · ${eps.length} episodes · click to seek · below: the episodes around the playhead` : "the last 300 tu · below: the current episodes";
     // transport line
     if (s.kind === "replay" && this.playBtn) { this.playBtn.textContent = s.playing ? "Pause" : "Play"; this.drawLearning(); }
     // kymograph
