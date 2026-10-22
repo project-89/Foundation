@@ -1,0 +1,25 @@
+done life 208
+done life 204
+done life 205
+done life 201
+done life 202
+done life 203
+done life 207
+done life 206
+done chain 201
+done chain 207
+done chain 205
+done chain 202
+done chain 203
+done chain 204
+done chain 206
+done chain 208
+chain direct (mechanisms off)  [0.28, 0.03, 0.44, 0.33, 0.52, 0.3, 0.3, 0.07] hop [0.94, 0.96, 0.96, 0.96, 0.52, 0.97, 0.96, 0.93] A-only off [0.3, 0.02, 0.5, 0.52, 0.64, 0.35, 0.25, 0.19]
+beat gain 2.0 length 400: chain [0.25, 0.02, 0.4, 0.27, 0.51, 0.28, 0.36, 0.03] A-only [0.31, 0.0, 0.52, 0.48, 0.56, 0.4, 0.24, 0.19] R6-style 0/8; ordinary reads dA -0.011 dB -0.021
+beat gain 2.0 length 800: chain [0.42, 0.03, 0.54, 0.28, 0.48, 0.47, 0.5, 0.29] A-only [0.28, 0.0, 0.53, 0.48, 0.6, 0.43, 0.25, 0.18] R6-style 1/8; ordinary reads dA -0.029 dB -0.107
+beat gain 4.0 length 400: chain [0.33, 0.38, 0.76, 0.3, 0.5, 0.62, 0.62, 0.46] A-only [0.3, 0.01, 0.52, 0.49, 0.58, 0.38, 0.25, 0.18] R6-style 3/8; ordinary reads dA -0.017 dB -0.065
+beat gain 4.0 length 800: chain [0.48, 0.74, 0.81, 0.55, 0.41, 0.79, 0.75, 0.56] A-only [0.3, 0.0, 0.52, 0.51, 0.69, 0.34, 0.27, 0.22] R6-style 5/8; ordinary reads dA -0.100 dB -0.188
+adaptation kappa 0.0: revise new rule [0.96, 0.0, 0.79, 0.0, 0.04, 0.04, 0.0, 0.0] (>= 0.70: 2/8), others 0.015; A 0.981 B 0.681
+adaptation kappa 0.6: revise new rule [0.96, 0.0, 0.79, 0.0, 0.25, 0.0, 0.08, 1.0] (>= 0.70: 3/8), others 0.012; A 0.978 B 0.661
+adaptation kappa 0.65: revise new rule [0.96, 0.0, 0.96, 0.0, 0.33, 0.0, 0.08, 1.0] (>= 0.70: 3/8), others 0.014; A 0.978 B 0.660
+adaptation kappa 0.7: revise new rule [0.96, 0.0, 0.92, 0.0, 0.25, 0.04, 0.08, 1.0] (>= 0.70: 3/8), others 0.014; A 0.975 B 0.661

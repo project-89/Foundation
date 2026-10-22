@@ -5394,3 +5394,48 @@ then switched on in copies.
 - **Adaptation:** kappa* = 0.65 is kept if it raises the revision count (new rule >= 0.70) by >= 2 seeds over kappa 0
   with A/B reads within 0.03. Otherwise the kappa in the grid that does. If none does, adaptation is reported as not
   helping revision, and only the beat goes to the test.
+
+Part 2 results (commit 0ae3f77c0; d258_selfmoving/derive_selfmoving_part2.log; 16 jobs, held-out 201-208, 96 per cue,
+reward-only).
+
+Mechanisms off: chain direct 0.03-0.52, harness hop 0.52-0.97, A_ONLY 0.02-0.64; life reads A 0.981, B 0.681.
+
+| the beat | chain direct | R6-style (>= 0.50 and >= +0.15 over A_ONLY) | change in A / B reads |
+|---|---|---|---|
+| gain 2, 400 steps | 0.02-0.51 | 0/8 | -0.011 / -0.021 |
+| gain 2, 800 steps | 0.03-0.54 | 1/8 | -0.029 / -0.107 |
+| gain 4, 400 steps | 0.30-0.76 | 3/8 | -0.017 / -0.065 |
+| gain 4, 800 steps | **0.41-0.81** | **5/8** | **-0.100 / -0.188** |
+
+| adaptation kappa | revised (new rule >= 0.70) | others' change | A / B reads |
+|---|---|---|---|
+| 0 | 2/8 | 0.015 | 0.981 / 0.681 |
+| 0.6 | 3/8 | 0.012 | 0.978 / 0.661 |
+| 0.65 | 3/8 | 0.014 | 0.978 / 0.660 |
+| 0.7 | 3/8 | 0.014 | 0.975 / 0.661 |
+
+**By the declared rules, neither mechanism goes to the test as designed.**
+- No beat setting reaches 6/8 within the 0.03 read cost.
+- Adaptation adds one seed, not two. New-rule scores rise on 193 (0.04 to 0.33), 196 (0.00 to 1.00) and 191 (0.79 to
+  0.96), at a B cost of 0.02.
+
+Reading:
+1. **The organism can chain through its own trajectory.** At gain 4 and 800 steps, chain direct reaches 0.41-0.81,
+   near the harness hop on several seeds, with no harness copy and no second presentation. That is the first physical
+   chaining in v0.15.
+2. **The beat as built has no way to stop.** It releases the cue clamp, and an ordinary answer then has nothing
+   holding it. The relayed action pattern and noise move L, and reads fall (B -0.19 at the setting that chains). The
+   canon's beat was CONDITIONAL: beat 2 ran only if p drove a committed register to theta (8.6). An unconditional
+   physical beat needs its own reason to leave a finished answer alone.
+3. **Adaptation frees the old home but does not explore it.** It shifts revision by one seed, consistently and at
+   little cost. Under reward, the evidence gate still writes nothing on held failures (d257), so an old home that gets
+   its trials back still has nothing that makes it try another action.
+
+**Refinement, derived from these numbers and not yet run:** keep the cue clamp ON during the beat and ADD the relay
+drive (P is then driven by the cue and by L's own pattern together), with adaptation.
+- For an ordinary cue, the relayed action pattern matches no key, so the cue's register stays the winner and its
+  answer stands.
+- For a chained cue, the relayed outcome o drives o's register. Adaptation (r_hi ~1.04 at kappa 0.65) lets the tired
+  x register hand over to it.
+- This is Fable 5.1's "fatigue plus relay": itinerancy happens only when a strongly driven rival exists.
+- It would need its own held-out derivation (again 201-208) before any test on 189-196 and fresh seeds.
