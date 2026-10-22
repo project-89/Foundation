@@ -5584,3 +5584,36 @@ Reading:
      (r_hi ~1.04 at kappa 0.65), while an unstructured residual (key match ~1/sqrt(16) = 0.25) cannot.
    - Biology: sensory responses to a held stimulus adapt but do not vanish, so internally generated signals gain
      relative weight over time.
+
+## 11.44 Does sensory adaptation separate a thought from noise? A static check (derive_sensory.py; no organism, no seeds)
+
+From the 11.43 diagnostic's proposal: let the clamp decay to a fraction f during the beat, not to zero.
+- **Model.** Monte Carlo over random W1 patterns. P is at its steady state under the cue's clamp f*6 plus a cancelled
+  relay of gain g (residual magnitude ~0.87). Keys match their own cue at OWN_P50 0.700, and 14 background keys are
+  random.
+- **What it measures.** The drive ratio to the incumbent, read against r_hi (1.35; 1.04 at kappa 0.65): for o's
+  register under a relayed stored o, and for the best background register under a relayed unstructured residual.
+- **Its limit.** It is a STATIC check: steady drives and the race criterion of 11.35, without the race's dynamics.
+
+| relay gain, clamp fraction | P(o takes over) / P(a residual displaces), kappa 0 | same, kappa 0.65 |
+|---|---|---|
+| 4, f 0 (released) | 1.00 / 0.77 | 1.00 / 0.91 |
+| 4, f 0.5 | 0.92 / 0.29 | 1.00 / 0.53 |
+| 4, f 0.6 | 0.62 / 0.10 | 0.95 / 0.32 |
+| 6, f 0.8 | 0.85 / 0.24 | 0.99 / 0.46 |
+| 8, f 0 (11.43's setting) | 1.00 / 0.80 | 1.00 / 0.94 |
+| 8, f 1.0 (kept) | 0.89 / 0.29 | 0.99 / 0.60 |
+
+Reading:
+1. **The clamp level trades handover for false displacement smoothly; it opens no gap.** At every gain, a fraction that
+   lets o through lets a comparable share of residuals through.
+2. **The separation that exists is in the relayed pattern.** A stored pattern drives its own register about twice as
+   hard (median ratio ~4 against ~1.9 released) as an unstructured residual drives the best random register.
+3. **The static picture overpredicts displacement badly, so its absolute numbers are not usable.** At 11.43's setting
+   it predicts 80% false displacement, where the organism changed 11.5% of its least certain reads. The race's dynamics
+   protect the incumbent far more than steady drive ratios say (growth time against inhibition within an 800-step
+   beat).
+4. **So sensory adaptation is not the obvious next step, and it is not proposed for a run.** What the relay carries
+   matters more than how far the clamp yields. A stage that completes stored patterns and rejects unstructured ones
+   would act on that (biology: autoassociative completion on the re-entrant path). This is a new mechanism, left for
+   Michael's call.
