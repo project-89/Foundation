@@ -5901,3 +5901,72 @@ they can be wrong:
 
 Otherwise the claim is NOT supported, and the per-seed numbers are reported as they fall. Reported beside the claims:
 the gate's firing per part and phase, the harness hop, A-only and B-only, and similar.
+
+Results (d262_gate_own_beat: claims.txt, R/score_audit.txt, R/score_fresh.txt, G/score_fresh.txt; 170 jobs).
+- **The null reproduces.** repro189 equals d256's job files in every field d256 recorded. The life file adds the two
+  fields gate_life has recorded since 11.40 (old_rule_before and new_rule_after_more_practice, measured on a side
+  copy). d256 stands as the audit seeds' null.
+
+**Primary: the Gate's frozen criteria** (a rung needs all 8 seeds of a set).
+
+| rung | audit 189-196: FEMSG (d256) -> FEMSGR2 | fresh 217-224: FEMSG -> FEMSGR2 |
+|---|---|---|
+| R1 | 8/8 -> 8/8 | 8/8 -> 8/8 |
+| R2 | 8/8 -> 8/8 | 7/8 -> 7/8 |
+| R3 | 8/8 -> 8/8 | 8/8 -> 8/8 |
+| R4 | 6/8 -> 6/8 | 2/8 -> 3/8 |
+| R5 | 1/8 -> 1/8 | 0/8 -> 0/8 |
+| **R6** | **1/8 -> 6/8** | **0/8 -> 6/8** |
+| R6_life | 0/8 -> 0/8 | 0/8 -> 0/8 |
+| A12 | 8/8 -> 8/8 | 7/8 -> 7/8 |
+| G1 | 7/8 -> 7/8 | 4/8 -> 4/8 |
+| G2 | 0/8 -> 0/8 | 0/8 -> 0/8 |
+
+R6 fails as a rung on both sets, as predicted (audit "about 5/8": 6/8; fresh "about 6/8": 6/8). No Gate sentence is
+earned.
+
+| seed | chain direct FEMSG -> FEMSGR2 | A-only / B-only (FEMSGR2's) | R6 | seed | chain direct | A-only / B-only | R6 |
+|---|---|---|---|---|---|---|---|
+| 189 | 0.42 -> 0.71 | 0.51 / 0.27 | yes | 217 | 0.04 -> 0.65 | 0.14 / 0.35 | yes |
+| 190 | 0.43 -> 0.67 | 0.32 / 0.41 | yes | 218 | 0.24 -> 0.64 | 0.18 / 0.19 | yes |
+| 191 | 0.66 -> 0.96 | 0.63 / 0.20 | yes | 219 | 0.51 -> 0.75 | 0.52 / 0.39 | yes |
+| 192 | 0.14 -> 0.48 | 0.09 / 0.17 | no | 220 | 0.48 -> 0.80 | 0.40 / 0.32 | yes |
+| 193 | 0.10 -> 0.68 | 0.04 / 0.18 | yes | 221 | 0.20 -> 0.20 | 0.20 / 0.21 | no |
+| 194 | 0.61 -> 0.76 | 0.40 / 0.36 | yes | 222 | 0.16 -> 0.73 | 0.11 / 0.17 | yes |
+| 195 | 0.61 -> 0.89 | 0.67 / 0.19 | yes | 223 | 0.22 -> 0.71 | 0.11 / 0.12 | yes |
+| 196 | 0.09 -> 0.38 | 0.10 / 0.29 | no | 224 | 0.31 -> 0.46 | 0.19 / 0.21 | no |
+
+**Secondary: the preregistered mechanism claim.**
+- S1 holds: chain direct rises by >= 0.15 on 13/16 seeds.
+- S2 holds: R6's per-seed criterion holds on 12/16.
+- **S3 FAILS.** R4 passes on 3/8 fresh seeds with the beat, against 2/8 without. The criterion was written as equal
+  counts, so a gain fails it as well; it is not re-read after the fact. Every read change is >= -0.03: G1 held-out
+  -0.026 on the audit set, B after B +0.039 on the fresh set.
+
+**The claim is NOT SUPPORTED as preregistered.**
+
+**What changed outside the chain** (per seed, against the null).
+- **Lives.** 15 of 16 lives are identical to FEMSG's in every read and training success. On fresh seed 223 the gate
+  fired once while the life learned B. From there the life diverged: B after B went from 0.52 to 0.83, and R4 passed.
+- **G1 organisms** (gate_life does not log the gate there) changed on audit seeds 195 (held-out 0.688 -> 0.535) and
+  196 (0.625 -> 0.569). The G1 rung count is unchanged. The gate fires in the factor world, where it was not
+  expected; why is not traced.
+- **Seed 189's A-only organism** changed from 0.31 to 0.51: the gate fired once while it observed.
+- **Seed 221: the beat runs but does not chain.** The gate fired on 71/96 chained reads (own match median 0.975,
+  re-entry 0.688), yet chain direct stayed at 0.20, while FEMSG's harness hop reaches 0.97. The re-entered residual
+  is recognized, but the state lands somewhere other than o's answer; which register takes it is not traced.
+- **The predictions from the hop ratio were rough.** 195 (predicted impossible) passed at 0.89, above its own harness
+  hop of 0.79. 192 (predicted to pass) failed at 0.48.
+
+Reading:
+1. **The organism now carries x -> o -> a through its own trajectory on most seeds.** R6's per-seed criterion holds
+   on 12/16 test seeds, where FEMSG manages 1/16, and chain direct rises by >= 0.15 on 13/16. There is no harness
+   re-presentation, and every other rung's count is unchanged except one R4 gain. Even so, the preregistered claim
+   is not supported, because its no-harm criterion was written as equality and one life diverged. Nothing here is
+   claimed.
+2. **The gate is quiet in learning, not silent.** One fire changes a life (223), and the factor world fires it for
+   reasons not yet understood (G1 on 195 and 196). Before any further claim, these need a diagnostic (no rule): 223's
+   life fire, the G1 fires, 189's A-only fire, and 221's beat that does not land.
+3. **R6 as a rung needs every seed.** What remains is weak links (192, 196, 224), the beat landing wrong (221), and
+   A-only margins (195 passed with only 0.22 to spare).
+4. **A new claim needs a new preregistration on new fresh seeds,** with the no-harm criterion written as no loss.
