@@ -30,6 +30,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from living_scaffold import LivingScaffold
+from living_substrate import LivingSubstrate
 from minimal_scaffold import MinimalScaffold
 from w1.organism_w1 import L, decode, init_state, langevin, pair_moments, project
 
@@ -1233,6 +1234,120 @@ class _KeyGate:
         out = super()._eg_undo(C0, n0, carved0)
         self._n_key = self._kg_snap.copy()
         return out
+
+
+@dataclass
+class FatigueSubstrate(LivingSubstrate):
+    """The living substrate with ADAPTATION on the hidden units (DESIGN 11.41). Each hidden unit carries a slow variable
+    a_i, da_i/dt = (|w_i|^2 - a_i) / tau_a: an engaged register tires and lets go, a quiet one recovers. Two forms:
+    - mode 'mu' (excitability adaptation): mu_i -> mu_i - kappa a_i;
+    - mode 'input' (short-term synaptic depression of the register's input): the unit's sensory couplings C[i, P] and
+      their Hermitian partners C[P, i] are scaled by (1 - kappa a_i / a_ref), clipped at 0, so kappa is the fraction of
+      the input lost at the saturated engaged power a_ref. The stored couplings are never changed; the scaling exists
+      only inside the dynamics.
+    Integrated in chunks (the chunk is a multiple of every recording stride, so recordings land on the same steps).
+    frozen = True holds a_i fixed, so the dynamics are a gradient flow with fixed couplings: the regime where EP is exact
+    (11.15). The organism's writes run in it. kappa 0 is LivingSubstrate, bit for bit."""
+    kappa: float = 0.0
+    tau_a: float = 10.0
+    mode: str = "input"
+    a_ref: float = 2.3
+    chunk: int = 20
+    a: np.ndarray | None = None
+    frozen: bool = False
+
+    def run(self, steps, cue=None, cue_mask=None, target=None, nudge=0.0, mu_extra=None, rng=None, record_every=0):
+        if self.kappa == 0.0 or steps <= 0:
+            return super().run(steps, cue, cue_mask, target, nudge, mu_extra, rng, record_every)
+        org = self.organism
+        H, Pu = np.arange(32, org.N), np.arange(0, 16)
+        if self.a is None:
+            self.a = np.zeros(len(H))
+        recs, done = [], 0
+        while done < steps:
+            n = min(self.chunk, steps - done)
+            C0, mu = org.C, mu_extra
+            if self.mode == "mu":
+                off = np.zeros(org.N)
+                off[H] = -self.kappa * self.a
+                mu = off if mu_extra is None else mu_extra + off
+            else:
+                f = np.clip(1.0 - self.kappa * self.a / self.a_ref, 0.0, 1.0)
+                C = C0.copy()
+                C[np.ix_(H, Pu)] *= f[:, None]
+                C[np.ix_(Pu, H)] *= f[None, :]
+                org.C = C
+            try:
+                rec = super().run(n, cue, cue_mask, target, nudge, mu, rng, record_every)
+            finally:
+                org.C = C0
+            if record_every:
+                recs.append(rec)
+            if not self.frozen:
+                self.a = self.a + (n * org.phys.dt / self.tau_a) * (np.abs(self.w[0, H]) ** 2 - self.a)
+            done += n
+        if record_every and recs:
+            return np.concatenate(recs)
+        return np.empty((0,) + self.w.shape, dtype=np.complex128)
+
+
+class _SelfMoving:
+    """THE SELF-MOVING ORGANISM (DESIGN 11.41; the 11.40 panel's convergent pair, in the canon's legal form).
+    - ADAPTATION (FatigueSubstrate): engaged registers tire (kappa, tau_a), so a settled state lets go by itself.
+    - THE RE-ENTRANT BEAT: after every presentation's recall window, the cue clamp is released and the sensory layer is
+      driven by the output layer's own phases (relay_gain, all 16 sites; a DRIVE, since the body masks every P <-> L
+      coupling) for relay_steps more steps of the same trajectory. The organism's answer is its output AFTER the beat.
+      This is the canon's re-entrant beat (8.6, d172; StoreIndexRead.lean) made a continuous physical event: no
+      decision, no second presentation by the harness.
+    Learning stays exact: the EP windows run with adaptation frozen and without the relay (11.15's learning windows).
+    With relay_steps 0 and kappa 0 the arm is its base arm, bit for bit."""
+    fatigue_kappa = 0.0
+    fatigue_tau = 10.0
+    fatigue_mode = "mu"
+    relay_gain = 0.0
+    relay_steps = 0
+    relay_chunk = 20
+
+    def __post_init__(self):
+        super().__post_init__()
+        s = self.sub
+        self.sub = FatigueSubstrate(organism=s.organism, w=s.w, omega=s.omega, kappa=self.fatigue_kappa,
+                                    tau_a=self.fatigue_tau, mode=self.fatigue_mode)
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        win = super().find_or_assign_register(cue, mask, learn, rng)
+        if self.relay_steps > 0 and self.relay_gain > 0.0:
+            self._relay_beat(rng)
+        return win
+
+    def _relay_beat(self, rng):
+        from dataclasses import replace
+        org = self.organism
+        phys = org.phys
+        full = np.ones((1, 16), dtype=bool)
+        recs = []
+        org.phys = replace(phys, clamp_strength=self.relay_gain)
+        try:
+            for _ in range(self.relay_steps // self.relay_chunk):
+                recs.append(self.sub.run(self.relay_chunk, np.angle(self.sub.w[:, 16:32]), full,
+                                         mu_extra=self._mu_search, rng=rng, record_every=4))
+        finally:
+            org.phys = phys
+        self._search_out = (self.sub.w.copy(), np.concatenate(recs))
+
+    def _contrast(self, cue, mask, target, reg):
+        frozen = self.sub.frozen
+        self.sub.frozen = True
+        try:
+            return super()._contrast(cue, mask, target, reg)
+        finally:
+            self.sub.frozen = frozen
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGH(_SelfMoving, LVAddressCcalL4MV583FEMSG):
+    """11.41 derivation arm: FEMSG with the self-moving hooks, both mechanisms off (relay_steps 0, kappa 0), so it is
+    FEMSG bit for bit; derive_selfmoving.py switches them on in copies."""
 
 
 @dataclass

@@ -5344,3 +5344,53 @@ Reading:
 3. **This sharpens step 2.** What revision needs under reward is exactly what the panel proposed:
    - a settled memory that loosens under REPEATED failure, by fatigue or by error as local temperature (11.40);
    - without being thrown open to every collision.
+
+## 11.41 The self-moving organism, derived (derive_selfmoving.py; part 2's rule committed before its numbers)
+
+Michael (2026-10-21): "yes" (step 2: the self-moving organism on the base kept by d257).
+
+**The mechanisms** (physical_filing._SelfMoving, FatigueSubstrate). The panel's convergent pair, in the canon's legal
+form (reviewer A).
+- **Adaptation.** Each hidden unit carries a_i, da_i/dt = (|w_i|^2 - a_i) / tau_a, so an engaged register tires and
+  lets go by itself.
+- **The re-entrant beat.**
+  - After every presentation's recall window, the cue clamp is released and P is driven by L's own phases (relay_gain,
+    all 16 sites) for relay_steps more steps of the same trajectory.
+  - It is a DRIVE: v05 masks every P <-> L coupling.
+  - The answer is L after the beat. This is 8.6's two-beat read as a continuous physical event, with no decision and no
+    second presentation.
+- **Learning stays exact.** The EP windows run with a_i frozen and without the relay (11.15's learning windows).
+- With both mechanisms off the arm is FEMSG, bit for bit (FEMSGH, the derivation arm).
+
+**Part 1 (derived; derive_race's mean-field race with adaptation; canon parameters; no data).** It reports r_hi, the
+ratio h_old/h_copy above which the old home displaces an engaged copy (11.35: 1.35), after one practice episode and the
+gap, at tau_a = 10 tu.
+
+| kappa | 0.3 | 0.5 | 0.6 | 0.62 | 0.65 | 0.7 | 0.8 | 1.0 |
+|---|---|---|---|---|---|---|---|---|
+| excitability (mu -> mu - kappa a) | 1.35 | 1.19 | 1.08 | 1.07 | ~1.04 | 1.01 | 0.95 | 0.90 |
+| input depression (C[i,P] x (1 - kappa a/a_ref)) | 1.35 | 1.31 | 1.20 | - | - | 1.08 | - | - |
+| inhibitory output depressed | 1.35 | 1.17 | 1.04 | 1.02 | (non-monotone: 0.95-1.10) | 1.02 | 1.10 | 0.85 |
+
+- **A fold, not a gradient.** Below kappa ~0.3 nothing changes. The engaged amplitude is pinned by the unit's own
+  saturation (x ~ h^(1/5)), so moderate fatigue barely changes the inhibition the incumbent exerts. The panel's "cut
+  the drive by more than 25%" is not enough in this regime.
+- **The useful window**, where an engaged register keeps a cue against an equal rival but loses it to a rival at the
+  canon's median old-home/copy key ratio, is 1.0 < r_hi <= 1.075. For excitability adaptation it is kappa ~0.62-0.70.
+  Excitability adaptation is monotone there, and the engaged amplitude stays at 1.40 (1.52 unfatigued).
+- **Derived: excitability adaptation at kappa* = 0.65 (r_hi ~1.04), tau_a = 10 tu.** Above about 0.72 an engaged
+  register loses to WEAKER rivals, and ordinary reads would break.
+
+**Part 2 (to run; held-out seeds 201-208).** FEMSG is trained reward-only (FEMSGH, mechanisms off); the mechanisms are
+then switched on in copies.
+- The beat at relay gain {2, 4} x length {400, 800} steps, on CHAIN organisms (A' observed, B' learned, 96 per cue) and
+  their A_ONLY twins: chain direct, R6-style. Also its cost on A and B reads of A+B life organisms.
+- Adaptation kappa {0, 0.6, 0.65, 0.7} on the revision practice of the same life organisms (10 reward-only episodes):
+  the changed cue's new rule, the others' change, and the A and B reads with adaptation on.
+
+**Rules (declared before part 2's numbers).**
+- **Beat:** the least gain x length with chain direct >= 0.50 and >= 0.15 above its A_ONLY twin on >= 6/8 seeds, with
+  mean |change| of the A and B reads <= 0.03. If none qualifies, the beat as designed fails, and that is reported.
+- **Adaptation:** kappa* = 0.65 is kept if it raises the revision count (new rule >= 0.70) by >= 2 seeds over kappa 0
+  with A/B reads within 0.03. Otherwise the kappa in the grid that does. If none does, adaptation is reported as not
+  helping revision, and only the beat goes to the test.

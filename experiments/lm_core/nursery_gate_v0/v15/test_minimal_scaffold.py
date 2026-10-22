@@ -67,6 +67,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FEMSG3, LVAddressCcalL4MV583FEMSG4,
                              LVAddressCcalL4MV583FEMSGW, LVAddressCcalL4MV583FEMSW, LVAddressCcalL4MV583FEMSGO,
                              LVAddressCcalL4MV583FEMSGK50, LVAddressCcalL4MV583FEMSGKGM,
+                             LVAddressCcalL4MV583FEMSGH,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -162,7 +163,9 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resC-cal-L4-MV583-FEMSGO": (LVAddressCcalL4MV583FEMSGO, False),
             # 11.38 candidates: key plasticity gated by the register's own drive (own-cue median; p05/median midpoint)
             "lv-resC-cal-L4-MV583-FEMSGK50": (LVAddressCcalL4MV583FEMSGK50, False),
-            "lv-resC-cal-L4-MV583-FEMSGKGM": (LVAddressCcalL4MV583FEMSGKGM, False)}
+            "lv-resC-cal-L4-MV583-FEMSGKGM": (LVAddressCcalL4MV583FEMSGKGM, False),
+            # 11.41: the self-moving hooks (adaptation, re-entrant beat), both off: FEMSG bit for bit
+            "lv-resC-cal-L4-MV583-FEMSGH": (LVAddressCcalL4MV583FEMSGH, False)}
 
 
 def make(seed, variant, world, tag=0):

@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""THE SELF-MOVING ORGANISM, derived (DESIGN 11.41): the adaptation strength from the race, and the re-entrant beat's
+gain and length checked on held-out seeds. Part 2's rule is declared in 11.41 before its numbers. No learning outcome.
+
+PART 1 (derived; the mean-field race of derive_race.py with adaptation, canon parameters, no data). Each register's
+units carry a_r with da_r/dt = (x_r^2 - a_r)/tau_a and an excitability lowered by kappa a_r. The living protocol of a
+revision practice episode: the copy is engaged and driven for one episode (25 tu), a 1-tu free gap, then the race (800
+steps; the winner has the larger mean amplitude over the last 200). Reported against kappa: r_hi, the drive ratio
+h_old/h_copy above which the old home displaces the engaged copy (11.35: 1.35 at kappa 0), and the engaged amplitude
+under saturated fatigue (the read's drive on L). The useful window is 1.0 < r_hi <= 1.075: an engaged register keeps a
+cue against an equal or weaker rival (no spontaneous switching), but loses it to a rival with the canon's median
+old-home/copy key ratio (1.075 = 0.700/0.647, OWN_P50 at 16 and 4 presentations).
+PART 2 (held-out seeds 201-208; FEMSG trained reward-only, then measured on copies with the mechanisms switched on):
+- the re-entrant beat on CHAIN organisms (A' observed, B' learned; 96 per cue): chain direct for relay gain x length,
+  against the same beat on A_ONLY organisms (the R6 control) and the harness hop;
+- its cost on ordinary reads: A and B accuracy of life organisms (A then B, 96 per cue) with the beat on;
+- adaptation at kappa (part 1's window) on the revision practice of the same life organisms: the changed cue's new-rule
+  accuracy after 10 episodes, the others' change, and A/B accuracy with adaptation on.
+usage: derive_selfmoving.py [--part 1|2] [--workers 8]
+"""
+
+from __future__ import annotations
+
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
+import argparse  # noqa: E402
+import copy  # noqa: E402
+import json  # noqa: E402
+import multiprocessing as mp  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+import gate_life as GL  # noqa: E402
+import test_minimal_scaffold as T  # noqa: E402
+
+OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d258_selfmoving")
+MU, G, S, LAM, DT = -0.2, 1.0, 1.0, 4.0, 0.01
+GAP, WINDOW, RECORD, EPISODE = 100, 800, 200, 2500
+TAU = 10.0
+KAPPAS = (0.0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7)
+GAINS = (2.0, 4.0)
+LENGTHS = (400, 800)
+KAPPAS2 = (0.0, 0.6, 0.65, 0.7)                  # excitability adaptation around part 1's window
+
+
+# ---- part 1: the mean-field race with adaptation ---------------------------------------------------------------------
+A_REF = 2.3                       # the saturated engaged power per unit (amplitude ~1.52, part 1 at kappa 0)
+
+
+def mf_run(x, a, h, steps, kappa, record=0, frozen=False, mode="input"):
+    rec = []
+    for t in range(steps):
+        P = 2.0 * x * x
+        mu = MU - kappa * a if mode == "mu" else MU
+        he = h * np.clip(1.0 - kappa * a / A_REF, 0.0, 1.0) if mode == "input" else h
+        Pi = P * np.clip(1.0 - kappa * a / A_REF, 0.0, 1.0) if mode == "inhib" else P   # the inhibition each register exerts
+        x = np.maximum(x + DT * ((mu + G * x * x - S * x ** 4 - 2.0 * LAM * (Pi.sum() - Pi)) * x + he), 0.0)
+        if not frozen:
+            a = a + (DT / TAU) * (x * x - a)
+        if record and t >= steps - record:
+            rec.append(x.copy())
+    return x, a, (np.mean(rec, axis=0) if rec else None)
+
+
+def mf_race(r, kappa, start="copy", m_old=0.700, m_copy=0.647, m_rival=0.21, wp=2.0, nb=14, mode="input"):
+    cur = lambda m: m * 1.2 * wp * np.sqrt(11.0)
+    hc, hb = cur(m_copy), cur(m_rival)
+    h = np.array([r * hc, hc] + [hb] * nb)
+    x, a = np.full(2 + nb, 0.2), np.zeros(2 + nb)
+    x[0 if start == "old" else 1] = 0.851
+    x, a, _ = mf_run(x, a, h, EPISODE, kappa, mode=mode)      # the previous episode: the incumbent keeps its cue
+    x, a, _ = mf_run(x, a, np.zeros_like(h), GAP, kappa, mode=mode)   # the free gap
+    _, _, mean = mf_run(x, a, h, WINDOW, kappa, RECORD, mode=mode)
+    return "old" if mean[0] > mean[1] else "copy"
+
+
+def r_hi(kappa, mode="input"):
+    lo, hi = 0.5, 4.0
+    if mf_race(lo, kappa, mode=mode) == mf_race(hi, kappa, mode=mode):
+        return None
+    for _ in range(25):
+        mid = (lo * hi) ** 0.5
+        lo, hi = (lo, mid) if mf_race(mid, kappa, mode=mode) == "old" else (mid, hi)
+    return round(hi, 3)
+
+
+def engaged_amplitude(kappa, mode="input"):
+    cur = lambda m: m * 1.2 * 2.0 * np.sqrt(11.0)
+    h = np.array([cur(0.700)] + [cur(0.21)] * 15)
+    x, a = np.full(16, 0.2), np.zeros(16)
+    x[0] = 0.851
+    x, a, mean = mf_run(x, a, h, 5000, kappa, RECORD, mode=mode)
+    return round(float(mean[0]), 3)
+
+
+def part1():
+    out = {}
+    for mode in ("mu", "input", "inhib"):
+        for k in KAPPAS:
+            out[f"{mode}_{k}"] = {"r_hi": r_hi(k, mode), "engaged_amplitude_saturated": engaged_amplitude(k, mode)}
+            print(f"part 1, {mode} adaptation, kappa {k}: r_hi {out[f'{mode}_{k}']['r_hi']}, engaged amplitude under "
+                  f"saturated fatigue {out[f'{mode}_{k}']['engaged_amplitude_saturated']}")
+    return out
+
+
+# ---- part 2: held-out, full dynamics ---------------------------------------------------------------------------------
+VARIANT = "lv-resC-cal-L4-MV583-FEMSGH"           # FEMSG with the self-moving hooks, both off for training
+
+
+def set_mech(sc, gain=0.0, length=0, kappa=0.0):
+    sc.relay_gain, sc.relay_steps = gain, length
+    sc.sub.kappa, sc.sub.mode, sc.sub.tau_a = kappa, "mu", TAU
+    sc.sub.a = None
+    return sc
+
+
+def chain_job(seed):
+    world = T.make_chain_world(seed)
+    out = {}
+    for tag, arm in enumerate(("chain", "a_only")):
+        sc = T.make(seed, VARIANT, world, 70 + tag)
+        rng = np.random.default_rng([seed, 7, 70 + tag])
+        T.observe(sc, world, world.cues("x"), 96, rng)
+        if arm == "chain":
+            GL.train(sc, world, world.cues("o"), 96, rng, "bandit")
+        base = T.evaluate_chain(copy.deepcopy(sc), world, 0)
+        out[arm] = {"off": base[0], "hop": base[1]}
+        for g in GAINS:
+            for n in LENGTHS:
+                out[arm][f"g{g}_n{n}"] = T.evaluate_chain(set_mech(copy.deepcopy(sc), g, n), world, 0)[0]
+    return out
+
+
+def life_job(seed):
+    world = T.make_bandit_world(seed)
+    sc = T.make(seed, VARIANT, world)
+    rng = np.random.default_rng([seed, 7])
+    GL.train(sc, world, world.cues("A"), 96, rng, "bandit")
+    GL.train(sc, world, world.cues("B"), 96, rng, "bandit")
+    out = {"A_off": T.evaluate(copy.deepcopy(sc), world, "A", 0)[0], "B_off": T.evaluate(copy.deepcopy(sc), world, "B", 1)[0]}
+    for g in GAINS:
+        for n in LENGTHS:
+            out[f"A_g{g}_n{n}"] = T.evaluate(set_mech(copy.deepcopy(sc), g, n), world, "A", 0)[0]
+            out[f"B_g{g}_n{n}"] = T.evaluate(set_mech(copy.deepcopy(sc), g, n), world, "B", 1)[0]
+    crng = np.random.default_rng([seed, 9])
+    c_star = int(crng.choice(world.cues("A")))
+    new_a = int((world.rule[c_star] + 1 + crng.integers(3)) % 4)
+    w2 = world.revise(c_star, new_a)
+    _, beforeA = T.evaluate(copy.deepcopy(sc), world, "A", 0)
+    for k in KAPPAS2:
+        s2 = set_mech(copy.deepcopy(sc), kappa=k)
+        prng = np.random.default_rng([seed, 9, 1])
+        for _ in range(T.REVISE_EPISODES):
+            noisy, mask = w2.present(c_star, prng, 1)
+            GL.teach_one(s2, "bandit", w2, c_star, noisy[0], mask[0])
+        _, pA = T.evaluate(copy.deepcopy(s2), w2, "A", 0)
+        others = [c for c in beforeA if c != c_star]
+        out[f"revise_k{k}"] = {"new_rule": pA[c_star],
+                               "others_change": float(np.mean([abs(pA[c] - beforeA[c]) for c in others]))}
+        out[f"A_k{k}"] = T.evaluate(set_mech(copy.deepcopy(sc), kappa=k), world, "A", 0)[0]
+        out[f"B_k{k}"] = T.evaluate(set_mech(copy.deepcopy(sc), kappa=k), world, "B", 1)[0]
+    return out
+
+
+def job(args):
+    kind, seed = args
+    return kind, seed, (chain_job(seed) if kind == "chain" else life_job(seed))
+
+
+def part2(workers):
+    jobs = [(k, s) for k in ("life", "chain") for s in range(201, 209)]
+    res = {"chain": {}, "life": {}}
+    with mp.get_context("spawn").Pool(min(workers, 8)) as pool:
+        for kind, seed, r in pool.imap_unordered(job, jobs):
+            res[kind][seed] = r
+            print(f"done {kind} {seed}", flush=True)
+    ch, li = res["chain"], res["life"]
+    seeds = sorted(ch)
+    print("chain direct (mechanisms off) ", [round(ch[s]["chain"]["off"], 2) for s in seeds], "hop",
+          [round(ch[s]["chain"]["hop"], 2) for s in seeds], "A-only off", [round(ch[s]["a_only"]["off"], 2) for s in seeds])
+    for g in GAINS:
+        for n in LENGTHS:
+            k = f"g{g}_n{n}"
+            ok = sum(ch[s]["chain"][k] >= 0.50 and ch[s]["chain"][k] - ch[s]["a_only"][k] >= 0.15 for s in seeds)
+            dA = np.mean([li[s][f"A_{k}"] - li[s]["A_off"] for s in seeds])
+            dB = np.mean([li[s][f"B_{k}"] - li[s]["B_off"] for s in seeds])
+            print(f"beat gain {g} length {n}: chain {[round(ch[s]['chain'][k], 2) for s in seeds]} A-only "
+                  f"{[round(ch[s]['a_only'][k], 2) for s in seeds]} R6-style {ok}/8; ordinary reads dA {dA:+.3f} dB {dB:+.3f}")
+    for k in KAPPAS2:
+        rv = [li[s][f"revise_k{k}"] for s in seeds]
+        print(f"adaptation kappa {k}: revise new rule {[round(r['new_rule'], 2) for r in rv]} (>= 0.70: "
+              f"{sum(r['new_rule'] >= 0.70 for r in rv)}/8), others {np.mean([r['others_change'] for r in rv]):.3f}; "
+              f"A {np.mean([li[s][f'A_k{k}'] for s in seeds]):.3f} B {np.mean([li[s][f'B_k{k}'] for s in seeds]):.3f}")
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--part", default="1")
+    ap.add_argument("--workers", type=int, default=8)
+    a = ap.parse_args()
+    os.makedirs(OUT, exist_ok=True)
+    out = part1() if a.part == "1" else part2(a.workers)
+    json.dump(out, open(os.path.join(OUT, f"derive_selfmoving_part{a.part}.json"), "w"), indent=1,
+              default=lambda o: {str(k): v for k, v in o.items()} if isinstance(o, dict) else str(o))
+
+
+if __name__ == "__main__":
+    main()
