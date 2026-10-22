@@ -65,9 +65,12 @@ The browser recomputes the fast ones per frame with the same definitions (`web/j
 
 ## The views
 
-- **Observatory.** The loom: senses, memory registers and mouth in 3D. The timeline of protocol phases, the piano roll
-  of all 64 units, the race, MOUTH, the episode, the observables. Live: play (look, teach, ask me, train, evaluate,
-  rest, restart, revise, kick, physics and mechanisms). Replay: a transport through any stored run.
+- **Observatory.** The loom: senses, memory registers and mouth in 3D, drawn as three columns (a unit's place in its
+  column means nothing: nothing inside a layer is coupled). It opens in a simple view: the loom, a plain-language
+  caption of what is happening now, a scoreboard, and big buttons (teach once, ask me, practice, test). A guided tour
+  (top bar) points at each part. "Show all instruments" adds the timeline of protocol phases, the piano roll of all 64
+  units, the race, MOUTH, the episode, the observables, and every control (look, teach, ask me, train, evaluate, rest,
+  restart, revise, kick, physics and mechanisms, folded into sections). Replay: a transport through any stored run.
 - **Piano.** Every register as a string: its tuning (the key and answer patterns), who plays it, how it was tuned.
   Pressing a key plays it on the live organism.
 - **Physics.** The coupling matrix and its spectrum, the tuning spectrogram, the relaxation spectrum at a moment, the

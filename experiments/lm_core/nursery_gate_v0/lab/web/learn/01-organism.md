@@ -64,7 +64,7 @@ Each harness piece is motivated and some have Lean correspondences, "but all run
 
 ## Reading the loom
 
-The lab draws the organism as three rings on one axis, with information flowing from the senses through the memory registers to the mouth (explain.js, "Reading the loom"):
+The lab draws the organism as three columns, with information flowing left to right from the senses through the memory registers to the mouth (explain.js, "Reading the loom"). A unit's place in its column means nothing: no unit is coupled to the units beside it. The only wiring is the table above (every sense unit to every register, every register to every mouth unit, and one bond inside each register), so there are no rings or neighbourhoods in this body, only the drawing's columns.
 
 - hue is phase, shown relative to the senses' mean phase so the picture does not spin with the global phase (chapter 03);
 - size and glow are amplitude: a quiet register is a faint point, an engaged one a bright pair;
@@ -73,4 +73,4 @@ The lab draws the organism as three rings on one axis, with information flowing 
 
 ## In the lab
 
-The Observatory is this chapter in motion. The loom shows the body, the timeline colours each presentation's phases (gap, race, recall, beat, learn ±, rest), and the piano roll draws all 64 units over time. Pick a cue and press Look for a frozen read with no writes, Teach · reward for one Gate episode, or Teach · answer for a supervised one. Restart kills and restarts the organism: the couplings survive, and the state starts fresh.
+The Observatory is this chapter in motion. It opens in a simple view: the loom, a caption saying what the organism is doing right now, a scoreboard, and a few buttons. Pick a cue and press Teach once for one Gate episode (reward only), Ask me to be the world yourself, Practice ×12 for a dozen lessons, or Test it for frozen reads with no writes. Show all instruments adds the timeline (each presentation's phases: gap, race, recall, beat, learn ±, rest), the piano roll of all 64 units over time, the race, and every control: Look, Teach · answer (supervised), and Restart, which kills and restarts the organism (the couplings survive, the state starts fresh).

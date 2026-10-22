@@ -278,6 +278,7 @@ export function hist(cv, bins, { range = [-1, 1], line = null, color = "#82a8ff"
 export function dial(cv, phases, { amps = null, mask = null, color = null, label = "", ref = 0 } = {}) {
   const { ctx, w, h } = fitCanvas(cv);
   ctx.clearRect(0, 0, w, h);
+  if (Math.min(w, h) < 20) return;                       // hidden (a folded section): nothing to draw
   const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 6;
   ctx.strokeStyle = "rgba(150,165,230,0.18)"; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.arc(cx, cy, R * 0.72, 0, Math.PI * 2); ctx.stroke();

@@ -15,7 +15,8 @@ export const EX = {
 <p>This is a gradient flow on an energy, so its stationary law is Gibbs and equilibrium propagation is a legal learning rule (<code>v05/organism.py</code>). Parameters: T = 0.05, dt = 0.01, λ = 4 (derived in 11.20).</p>` },
 
   loom: { title: "Reading the loom", html: `
-<p>The organism is drawn as three rings on one axis. Information flows left to right: <strong style="color:var(--P)">senses</strong>, then <strong style="color:var(--H)">memory registers</strong>, then <strong style="color:var(--L)">mouth</strong>.</p>
+<p>The organism is drawn as three columns. Information flows left to right: <strong style="color:var(--P)">senses</strong> (16 units), then <strong style="color:var(--H)">memory registers</strong> (16 registers of 2 units, numbered on their left), then <strong style="color:var(--L)">mouth</strong> (16 units).</p>
+<p><strong>A unit's place in its column means nothing.</strong> Nothing inside a column is coupled: there are no neighbours. Every sense unit couples to every register (the keys), every register to every mouth unit (the answers), and the two units of a register to each other. That is all the wiring there is; the columns are only a way to draw it.</p>
 <ul>
 <li><strong>Hue is phase.</strong> The colour wheel is perceptually even (OKLCH). By default phases are shown relative to the senses' mean phase (<em>gauge-fixed</em>, see below), so the picture does not drift as the whole organism rotates.</li>
 <li><strong>Size and glow are amplitude.</strong> A quiet register is a faint point. An engaged one is a bright pair.</li>

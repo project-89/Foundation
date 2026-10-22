@@ -32,7 +32,7 @@ class Lab {
       if (e.ev === "restart") sound.restart();
       if (e.ev === "write" && e.kind === "key" && this._carved != null && e.blocks && e.blocks.length) { /* key writes are quiet */ }
     });
-    this.live.on("ask", (d) => toast(`The organism answers action ${d.action}${d.correct != null ? ` (the world's rule: ${d.correct})` : ""}. Reward it?`, "", 3500));
+    this.live.on("ask", (d) => this.current !== "observatory" && toast(`The organism answers action ${d.action}${d.correct != null ? ` (the world's rule: ${d.correct})` : ""}. Reward it in the Observatory.`, "", 3500));
   }
   episodeSound(e) {
     if (e.mode === "train" && e.reward != null) (e.reward ? sound.reward() : sound.failure());
@@ -85,9 +85,12 @@ class Lab {
     $$(".rail a").forEach((a) => a.classList.toggle("active", a.dataset.view === name));
     $$("main .view").forEach((v) => (v.hidden = v.dataset.view !== name));
     if (!this.views[name]) {
-      const Cls = await VIEWS[name]();
-      this.views[name] = new Cls($(`#view-${name}`), this);
-      this.views[name].onScope && this.views[name].onScope(this.scope);
+      this.loading = this.loading || {};
+      this.loading[name] = this.loading[name] || VIEWS[name]().then((Cls) => {   // one instance even if two callers race
+        this.views[name] = new Cls($(`#view-${name}`), this);
+        this.views[name].onScope && this.views[name].onScope(this.scope);
+      });
+      await this.loading[name];
     }
     if (this.current && this.current !== name) this.views[this.current]?.hide?.();
     this.current = name;
@@ -121,6 +124,11 @@ window.lab = lab;
 wireSoundButton();
 const route = () => lab.show((location.hash || "#observatory").slice(1).split("/")[0]);
 window.addEventListener("hashchange", route);
+$("#tour-btn").addEventListener("click", async () => {
+  if (location.hash !== "#observatory") location.hash = "#observatory";
+  await lab.show("observatory");
+  lab.views.observatory.tour();
+});
 route();
 lab.loop();
 lab.pill();
