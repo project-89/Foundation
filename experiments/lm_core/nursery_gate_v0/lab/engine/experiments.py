@@ -51,7 +51,8 @@ def _parse(ver, path):
         title_ds = sorted({int(x) for x in DNUM.findall(title)})
         eid = f"{ver}:{num or j}"
         e = {"id": eid, "version": ver, "level": level, "num": num, "title": name, "line": i + 1, "lines": end - i,
-             "d": title_ds or ds[:6], "d_all": ds, "parent": parent if level == 3 else None,
+             "d": title_ds, "d_all": ds, "parent": parent if level == 3 else None,
+             "scripts": sorted(set(re.findall(r"([a-z_0-9]+)\.py", title))),
              "words": len(body.split()), "derived": bool(re.search(r"deriv", title, re.I)),
              "preregistered": bool(re.search(r"committed before|prereg|declared before", title + body[:600], re.I)),
              "date": (re.search(r"20\d\d-\d\d-\d\d", title + "\n" + body[:800]) or [None])[0]}
@@ -111,7 +112,17 @@ def entry(eid: str):
     for e in _parse(ver, _design_path(ver)):
         if e["id"] == eid:
             arts = _artifacts()
-            files = _files([p for d in (e["d"] or e["d_all"][:3]) for p in arts.get(d, [])])
+            paths = [p for d in e["d"] for p in arts.get(d, [])]
+            for root in ART_ROOTS:                  # artifacts named after the script the title names
+                if not os.path.isdir(root):
+                    continue
+                for dname in os.listdir(root):
+                    dp = os.path.join(root, dname)
+                    if os.path.isdir(dp) and any(f.startswith(tuple(e["scripts"])) for f in os.listdir(dp)) and e["scripts"]:
+                        paths.append(dp)
+            if not paths:
+                paths = [p for d in e["d_all"][:3] for p in arts.get(d, [])]
+            files = _files(list(dict.fromkeys(paths)))
             return {**{k: v for k, v in e.items() if not k.startswith("_")}, "body": e["_body"], "artifacts": files,
                     "path": os.path.relpath(_design_path(ver), NG)}
     raise KeyError(eid)

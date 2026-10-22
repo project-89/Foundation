@@ -52,9 +52,15 @@ export class PianoView {
   }
 
   // which cues each register has served (from the episode history: true cues routed there)
+  pastEpisodes() {                      // a replay knows its future; the piano shows only what has happened by the playhead
+    const s = this.scope, now = s.frame ? s.frame.t : Infinity;
+    if (s.kind !== "replay") return s.episodes;
+    const i = s.lastLE(s.episodes, now);
+    return s.episodes.slice(0, i + 1).filter((e) => e.t1 <= now + 1e-6 || e.t0 <= now);
+  }
   tenants() {
-    const s = this.scope, out = Array.from({ length: 16 }, () => new Map());
-    for (const e of s.episodes) {
+    const out = Array.from({ length: 16 }, () => new Map());
+    for (const e of this.pastEpisodes()) {
       const r = e.to != null ? e.to : e.register;
       if (r == null || r < 0 || e.cue == null || e.mode !== "train") continue;
       out[r].set(e.cue, (out[r].get(e.cue) || 0) + 1);
@@ -178,15 +184,15 @@ export class PianoView {
       ctx.strokeStyle = "rgba(255,211,107,0.45)"; ctx.setLineDash([3, 3]);
       const y401 = 6 + (H - 26) * (1 - 0.401);
       ctx.beginPath(); ctx.moveTo(26, y401); ctx.lineTo(W, y401); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = "#ffd36b"; ctx.fillText("vigilance 0.401", W - 100, y401 - 4);
+      ctx.fillStyle = "#ffd36b"; ctx.fillText("vigilance 0.401", 30, y401 - 5);
       matches.forEach((m, c) => {
         const x = 28 + c * bw, hh = (H - 26) * clamp(m, 0, 1);
         ctx.fillStyle = ten.has(c) ? MODCSS.P : "rgba(157,130,255,0.45)";
         ctx.fillRect(x, 6 + (H - 26) - hh, Math.max(1, bw - 2), hh);
         if (n <= 40) { ctx.fillStyle = "#5a6178"; ctx.fillText(String(c), x, H - 4); }
       });
-      // tuning history: this register's training episodes
-      const eps = s.episodes.filter((e) => e.mode === "train" && (e.to ?? e.register) === r);
+      // tuning history: this register's training episodes, up to now
+      const eps = this.pastEpisodes().filter((e) => e.mode === "train" && (e.to ?? e.register) === r);
       const pts = eps.map((e, i) => [e.k, e.reward ? 1 : 0, i]);
       const acc = [];
       let sum = 0;

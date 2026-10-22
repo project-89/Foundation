@@ -303,7 +303,7 @@ export function dial(cv, phases, { amps = null, mask = null, color = null, label
 export function curves(cv, series, { yr = [0, 1], xr = null, xlab = "episode", marks = [], cursor = null } = {}) {
   const { ctx, w, h } = fitCanvas(cv);
   ctx.clearRect(0, 0, w, h);
-  const pad = { l: 34, r: 10, t: 8, b: 20 };
+  const pad = { l: 46, r: 10, t: 8, b: 20 };
   const W = w - pad.l - pad.r, H = h - pad.t - pad.b;
   const allX = series.flatMap((s) => s.pts.map((p) => p[0]));
   if (!allX.length) return;

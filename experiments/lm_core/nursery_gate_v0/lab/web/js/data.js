@@ -128,6 +128,18 @@ export class LiveScope extends Scope {
     ws.onmessage = (m) => (typeof m.data === "string" ? this.onJSON(JSON.parse(m.data)) : this.onBinary(m.data));
   }
   send(cmd) { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(cmd)); }
+  // a reloaded page gets the live organism's history from its own record (the live run in the store)
+  async backfill(run) {
+    try {
+      const base = `/api/runs/${encodeURIComponent(run)}/t/0`;
+      const [eps, segs] = await Promise.all([api(`${base}/episodes`), api(`${base}/segments`)]);
+      const k0 = this.episodes.length ? this.episodes[0].k : Infinity;
+      this.episodes = eps.filter((e) => e.k < k0).concat(this.episodes);
+      const t0 = this.segments.length ? this.segments[0].t0 : Infinity;
+      this.segments = segs.filter((s) => s.t0 < t0).slice(-3000).map((s) => ({ ...s, t1: s.t0 + s.steps })).concat(this.segments);
+      this.emit("backfill");
+    } catch { /* a run being created has no files yet */ }
+  }
   onBinary(buf) {
     const tag = String.fromCharCode(...new Uint8Array(buf, 0, 4));
     const dv = new DataView(buf);
@@ -148,6 +160,7 @@ export class LiveScope extends Scope {
       case "session":
         this.session = d; this.ring.clear(); this.episodes = []; this.segments = []; this.events = []; this.snapshots = [];
         this.playhead = 0; this.evals = [];
+        if (d.run) this.backfill(d.run);
         this.emit("session", d); break;
       case "track":
         this.setMeta(d);

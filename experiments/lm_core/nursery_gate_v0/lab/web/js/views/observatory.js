@@ -208,7 +208,7 @@ export class Observatory {
     st.cohL.v.textContent = fmt(d.coh.L, 2); spark(st.cohL.cv, H.cohL, { color: MODCSS.L, min: 0, max: 1 });
     st.dec.v.textContent = `${fmt(Math.max(...d.mouth), 2)} · a${d.action}`; spark(st.dec.cv, H.dec, { color: MODCSS.L, min: 0, max: 1 });
     st.eng.v.textContent = `${fmt(d.regAmp[d.winner], 2)} · r${d.winner}`; spark(st.eng.cv, H.eng, { color: MODCSS.H, min: 0, max: 1.8 });
-    const eps = s.episodes;
+    const eps = s.kind === "replay" ? s.episodes.slice(0, s.lastLE(s.episodes, s.frame.t) + 1) : s.episodes;   // no look-ahead
     const n = eps.length;
     const train = eps.filter((e) => e.mode === "train" && e.reward != null);
     const rr = [];
@@ -316,6 +316,37 @@ export class Observatory {
       h("button", { class: "btn", title: "One Gate episode: reward only (W1 bandit)", onclick: () => act("teach", { teach: "bandit" }) }, "Teach · reward"),
       h("button", { class: "btn", title: "One supervised episode: the correct code is the target", onclick: () => act("teach", { teach: "supervised" }) }, "Teach · answer"),
       h("button", { class: "btn primary", title: "You are the world: it answers, you reward it or not", onclick: () => act("ask") }, "Ask me")), this.askBox);
+    // the cue designer: drag a site's dot around the ring to set its phase; click the centre to toggle a site's mask
+    this.design = { ph: Array.from({ length: 16 }, () => Math.random() * 2 * Math.PI - Math.PI), mask: new Array(16).fill(true) };
+    const dz = h("canvas", { style: { width: "150px", height: "150px", cursor: "grab", flex: "none" } });
+    const drawDesign = () => dial(dz, this.design.ph, { mask: this.design.mask, label: "your cue" });
+    let drag = -1;
+    const siteAt = (e) => {
+      const r = dz.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      const ang = Math.atan2(y, x);
+      return Math.round((((ang + Math.PI / 2) / (2 * Math.PI)) * 16 + 16)) % 16;
+    };
+    dz.addEventListener("pointerdown", (e) => { drag = siteAt(e); dz.setPointerCapture(e.pointerId); });
+    dz.addEventListener("pointermove", (e) => {
+      if (drag < 0) return;
+      const r = dz.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      this.design.ph[drag] = Math.atan2(-y, x);
+      drawDesign();
+    });
+    dz.addEventListener("pointerup", () => (drag = -1));
+    dz.addEventListener("dblclick", (e) => { const j = siteAt(e); this.design.mask[j] = !this.design.mask[j]; drawDesign(); });
+    const sendDesign = (cmd) => s.send({ cmd, phases: this.design.ph, mask: this.design.mask.map((m) => (m ? 1 : 0)) });
+    box.append(h("h4", {}, "Draw a cue"),
+      h("div", { class: "row", style: { flexWrap: "nowrap", alignItems: "flex-start" } }, dz,
+        h("div", { style: { display: "grid", gap: "6px" } },
+          h("div", { class: "widget-note" }, "Drag a dot to set that site's phase; double-click to mask it."),
+          h("div", { class: "row" },
+            h("button", { class: "btn sm", onclick: () => { this.design.ph = this.design.ph.map(() => Math.random() * 2 * Math.PI - Math.PI); drawDesign(); } }, "random"),
+            h("button", { class: "btn sm", title: "Start from the selected cue's pattern", onclick: () => { const w = s.meta && s.meta.world; if (w && this.selCue != null) { this.design.ph = w.cue_codes[this.selCue].slice(); drawDesign(); } } }, "from the cue")),
+          h("div", { class: "row" },
+            h("button", { class: "btn sm", onclick: () => sendDesign("custom") }, "Look"),
+            h("button", { class: "btn sm primary", onclick: () => sendDesign("ask") }, "Ask me")))));
+    requestAnimationFrame(drawDesign);
     // programs
     const setSel = h("select", {}, h("option", {}, "A"));
     const perCue = h("input", { type: "number", value: 12, min: 1, max: 200, style: { width: "64px" } });
