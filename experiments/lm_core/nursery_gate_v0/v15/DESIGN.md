@@ -5306,3 +5306,41 @@ Reading:
   drop it.
 - If only Z2 holds, the gate stays, in its canon form.
 - If none holds, revision under reward needs more than the gate's statistics (the race of 11.35, and adaptation).
+
+Results (commit ea9cc3b69; d257_gate_under_gate/score.txt; 40 jobs, seeds 189-196, reward-only):
+
+| arm | R1 | R2 | R3 | R4 | R5 | B (>= 0.70) | new rule after 10 / 20 / 40 practice episodes (>= 0.70) |
+|---|---|---|---|---|---|---|---|
+| FEMSG (d250) | 8/8 | 8/8 | 8/8 | 6/8 | 1/8 | 6/8 | 1 / 2 / 3 of 8 |
+| FEMS (no gate) | 8/8 | **6/8** | 8/8 | **0/8** | 2/8 | **0/8** (0.26-0.69) | 2 / 4 / 5 of 8 |
+| FEMSG2 (canon gate) | 8/8 | 7/8* | 8/8 | 7/8 | 1/8 | 7/8 | 1 / 1 / 1 of 8 |
+
+\* FEMSG2's R2 fails on seed 195 only by its own shuffled control, which scored A 0.84 (B 0.19; the other arms' shuffled
+A on 195 were 0.29 and 0.49). A random reward carries no information about the rule, so this is taken as a chance draw
+(five of six cues on the right action, about 0.5% per run, roughly 32 such controls run). The letter of the rule stands.
+FEMSG2's A equals FEMSG's on every seed.
+
+Declared predictions:
+- **Z0 HOLDS**: FEMSG reproduces d256 in every scored field.
+- **Z1 FAILS**: FEMS revises 2/8.
+- **Z2 FAILS**: FEMSG2 revises 1/8, as FEMSG does.
+- **Z3 HOLDS**: FEMS keeps >= 80% of its (smaller) A gain on 7/8.
+- **Z4 FAILS badly**: FEMS learns B on 0/8.
+
+Seed 191, the one R5 pass in every gated arm, had its changed cue at 0.50 on the OLD rule before revision. It was
+half-learned, so the gated arms' revision count is effectively 0/8. Reviewer B's suspicion is confirmed.
+
+Reading:
+1. **The evidence gate is not a supervised-only protection.**
+   - Under reward only, an organism without it cannot learn B on any seed, and misses A on two.
+   - The gate's refiling, which gives a colliding cue its own register, is what lets reward learning allocate at all.
+   - Reviewer B's first false-negative candidate is refuted. FEMSG stays the base organism. FEMSG2 is close (R4 7/8),
+     but its revision is no better.
+2. **Under reward, protection and revision genuinely conflict, and practice does not resolve it.**
+   - Without the gate, more practice revises (5/8 by 40 episodes), but nothing else is learned.
+   - With either gate, 40 episodes revise 1-3/8.
+   - The old memory is never explored: held failures write nothing, and refiled ones go elsewhere. The gate's
+     statistics, canon form included, cannot supply exploration of a protected memory.
+3. **This sharpens step 2.** What revision needs under reward is exactly what the panel proposed:
+   - a settled memory that loosens under REPEATED failure, by fatigue or by error as local temperature (11.40);
+   - without being thrown open to every collision.
