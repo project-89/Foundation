@@ -5815,3 +5815,89 @@ chain, FEMSGR2 against FEMSG, 96 per cue, 32 jobs (d261_own_beat). Scored by der
 
 If FEMSGR2 qualifies, a preregistered gate_life test follows (all parts, bandit) on 189-196 and fresh 217-224. If it
 does not, it fails as designed.
+
+Results (d261_own_beat: run.sh, derive_part8.log; held-out 225-232; bandit; 96 per cue; 32 jobs). A-only and B-only
+are identical in both arms.
+
+| seed | FEMSG: chain / harness hop | FEMSGR2: chain | A-only / B-only | R6 (FEMSGR2) |
+|---|---|---|---|---|
+| 225 | 0.62 / 1.00 | 0.75 | 0.11 / 0.30 | yes |
+| 226 | 0.40 / 0.77 | 0.70 | 0.76 / 0.20 | no (A-only 0.76) |
+| 227 | 0.53 / 0.95 | 0.86 | 0.47 / 0.22 | yes |
+| 228 | 0.23 / 0.48 | 0.28 | 0.19 / 0.36 | no (below 0.50) |
+| 229 | 0.51 / 0.90 | 0.72 | 0.15 / 0.43 | yes |
+| 230 | 0.06 / 0.96 | 0.75 | 0.19 / 0.21 | yes |
+| 231 | 0.08 / 0.95 | 0.68 | 0.03 / 0.20 | yes |
+| 232 | 0.28 / 0.92 | 0.74 | 0.40 / 0.15 | yes |
+
+- **(a) holds:** R6 holds on 6/8 seeds (FEMSG 1/8).
+- **(b) holds:** every life read is unchanged to three decimals (+0.000).
+- **(c) holds:** R5 0/8 against 0/8; training success unchanged.
+
+**By the declared rule FEMSGR2 qualifies.**
+
+**The gate's logs, against the predictions.**
+1. **Learning: holds.** CHAIN training fired 0-4 times in 768 presentations, the lives 0-4 in 1930 (in their chain
+   phase), and there were no fires on the lives' A/B evaluations.
+2. **The chain test: holds only in part.** CHAIN x reads fired on 55-89 of 96 (57-93%; >= 80% on only 2/8 seeds).
+   - The own-answer match has a median of 0.90-0.98, but its 10th percentile is 0.42-0.75: on some reads L is not
+     yet x's answer at the bar.
+   - The re-entry match has a median of 0.62-0.76.
+   - A-only and B-only x reads fired 0-1 times in 96.
+3. **Chain direct: holds only in part.** It reaches 0.59-0.91 of FEMSG's harness hop.
+
+Reading:
+1. **Both halves of the canon's condition make the beat a thought that follows the cue.** It leaves learning
+   untouched, and the lives' reads are identical to FEMSG's. It chains on 6/8 held-out seeds, where FEMSG chains on
+   1/8. The organism carries x -> o -> a through its own trajectory, with no harness re-presentation.
+2. **The two R6 failures are of two kinds.**
+   - 226 is the world: x's own outcome pattern decodes as a(o) at 0.76, so A-only leaves no room.
+   - 228 is weak links: FEMSG's own harness hop reaches only 0.48 there.
+3. **Chain direct stays below the harness hop,** because the gate fires on 57-93% of chained reads. Where it does
+   not fire, the read is x's own, close to A-only.
+
+## 11.48 The Gate, lived with the beat that follows the cue (gate_life.py, FEMSGR2; PREREGISTERED before the run)
+
+11.47 qualified on held-out seeds, so the declared protocol calls for the Gate test. Everything below is committed
+before any test job runs.
+
+**Arms and seeds.**
+- **FEMSGR2** (11.47; nothing changed after the derivation) runs through every gate_life part (life, controls,
+  ladder, G1, G2, chain, similar) with bandit teaching (the Gate), 96 per cue. Seeds:
+  - the audit seeds 189-196, never used in deriving the beat or its gate;
+  - fresh seeds 217-224, never used.
+- **The matched null, FEMSG.**
+  - On 189-196 it is d256 (11.39). Its validity under the current code is checked by re-running FEMSG's life and
+    chain on seed 189 (d262_gate_own_beat/repro189). They must equal d256's job files in every field, or the FEMSG
+    baseline is re-run on all eight seeds before anything is scored.
+  - On 217-224 FEMSG runs beside FEMSGR2 (the same parts and seeds).
+- Run: d262_gate_own_beat/run.sh. Score: gate_life.py --score per arm, and derive_selfmoving.py --part 9 for the
+  claims below.
+
+**Primary: the Gate's frozen criteria** (gate_life.score; a rung needs all 8 seeds of a set). Expectations, stated so
+they can be wrong:
+- **R1-R4, A12, G1, G2 and similar: identical to FEMSG** seed by seed. The gate should not fire before a life's chain
+  phase (11.47: none of the lives' learning or evaluation fires were in their A/B phases). d256's row should repeat on
+  189-196: R1-R3 8/8, R4 6/8, R5 1/8, A12 8/8, G1 7/8, G2 0/8.
+- **R6 on 189-196: predicted to FAIL as a rung, at about 5/8.**
+  - The per-seed prediction uses chain direct ~0.8 x d256's harness hop (11.47's median ratio), against d256's
+    max(A-only, B-only).
+  - Predicted to pass: 189, 190, 192, 193, 194.
+  - Borderline: 191 (A-only 0.63 needs chain >= 0.78) and 196 (hop 0.61 gives ~0.49 against the 0.50 bar).
+  - Predicted to fail: 195 (A-only 0.67 needs >= 0.82; hop 0.79).
+  - R6 on 217-224: about 6/8, as in the derivation.
+- **R6_life** (the chain later in the same life): predicted about 0/8 as in d256, since all 16 registers are carved by
+  then.
+- **No Gate sentence can be earned:** R5 stays at about 1/8.
+
+**Secondary, the mechanism claim** (preregistered; pooled over the 16 seeds, against FEMSG on the same seeds).
+"The organism carries a computation through its own trajectory (x -> o -> a)" is SUPPORTED iff all three hold:
+- (S1) chain direct exceeds FEMSG's by >= 0.15 on >= 12/16 seeds;
+- (S2) R6's per-seed criterion holds on >= 12/16 seeds;
+- (S3) no harm:
+  - every other rung (R1-R5, A12, G1, G2) passes on the same number of seeds as FEMSG in each set;
+  - the seed-mean change of each life read (A after A, A after restart, B after B, A after B) and of the G1 and G2
+    held-out reads is >= -0.03 in each set.
+
+Otherwise the claim is NOT supported, and the per-seed numbers are reported as they fall. Reported beside the claims:
+the gate's firing per part and phase, the harness hop, A-only and B-only, and similar.

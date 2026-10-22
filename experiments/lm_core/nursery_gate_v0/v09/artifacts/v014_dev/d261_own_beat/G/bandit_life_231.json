@@ -1,0 +1,88 @@
+{
+ "A_pre": 0.2708333333333333,
+ "train_success_A": 0.7951388888888888,
+ "A_after_A": 1.0,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 1.0,
+ "A_reset_control": 0.2638888888888889,
+ "B_pre": 0.3125,
+ "train_success_B": 0.75,
+ "B_after_B": 0.9861111111111112,
+ "A_after_B": 1.0,
+ "revision": {
+  "cue": 4,
+  "old_action": 1,
+  "new_action": 0,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.0,
+  "others_mean_abs_change": 0.0,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.0,
+  "old_rule_after_restart": 1.0,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.041666666666666664,
+   "40": 0.08333333333333333
+  }
+ },
+ "chain_in_life": 0.2604166666666667,
+ "chain_in_life_hop": 0.13541666666666666,
+ "chain_in_life_o": 0.20833333333333331,
+ "routing": {
+  "allocated": 16,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1990,
+   "resets": 145,
+   "no_accept": 579,
+   "carved_events": 43,
+   "familiar": 1368,
+   "eg_refiled": 60,
+   "eg_held": 86,
+   "merges": 13,
+   "evictions": 14,
+   "eg_refile_none": 14,
+   "eg_opened": 2,
+   "carved": 16,
+   "mean_resets": 0.0728643216080402,
+   "no_accept_rate": 0.29095477386934676
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 2.881825454950523,
+    "other_mean": 0.7852228391221932,
+    "leak": 0.27247411454892373,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 1.7458450167030761,
+    "other_mean": 1.0422160744706985,
+    "leak": 0.5969694128055314,
+    "reads": 1930
+   }
+  }
+ },
+ "seed": 231,
+ "variant": "lv-resC-cal-L4-MV583-FEMSG",
+ "teach": "bandit",
+ "part": "life",
+ "per_cue": 96,
+ "seconds": 254.1
+}

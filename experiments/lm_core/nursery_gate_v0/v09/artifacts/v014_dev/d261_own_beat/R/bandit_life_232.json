@@ -1,0 +1,139 @@
+{
+ "A_pre": 0.2777777777777778,
+ "train_success_A": 0.7829861111111112,
+ "A_after_A": 1.0,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 1.0,
+ "A_reset_control": 0.2638888888888889,
+ "B_pre": 0.2222222222222222,
+ "train_success_B": 0.7100694444444444,
+ "B_after_B": 0.9930555555555557,
+ "A_after_B": 0.9861111111111112,
+ "revision": {
+  "cue": 1,
+  "old_action": 3,
+  "new_action": 0,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "new_rule": 0.0,
+  "others_mean_abs_change": 0.0037878787878787845,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.0,
+  "old_rule_after_restart": 1.0,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.875,
+   "40": 1.0
+  }
+ },
+ "chain_in_life": 0.125,
+ "chain_in_life_hop": 0.1875,
+ "beats_life": {
+  "learn": {
+   "checks": 1930,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.084,
+    0.851,
+    0.972
+   ],
+   "reentry_q10_50_90": [
+    0.086,
+    0.196,
+    0.384
+   ]
+  },
+  "eval": {
+   "checks": 1584,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.0,
+    0.969,
+    0.982
+   ],
+   "reentry_q10_50_90": [
+    0.049,
+    0.099,
+    0.141
+   ]
+  }
+ },
+ "beats_chain_in_life_x": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.283,
+    0.971,
+    0.983
+   ],
+   "reentry_q10_50_90": [
+    0.132,
+    0.351,
+    0.415
+   ]
+  }
+ },
+ "chain_in_life_o": 0.22916666666666669,
+ "routing": {
+  "allocated": 16,
+  "recycled": 0,
+  "prototypes": 0,
+  "splits": 0,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1999,
+   "resets": 155,
+   "no_accept": 510,
+   "carved_events": 48,
+   "familiar": 1442,
+   "eg_refiled": 69,
+   "merges": 15,
+   "eg_held": 100,
+   "evictions": 17,
+   "eg_refile_none": 13,
+   "eg_opened": 1,
+   "carved": 16,
+   "mean_resets": 0.07753876938469234,
+   "no_accept_rate": 0.25512756378189094
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 2.8363108124307868,
+    "other_mean": 0.8295192477881294,
+    "leak": 0.29246415595659325,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 1.7063475854414873,
+    "other_mean": 1.0592384596270987,
+    "leak": 0.6207635939268723,
+    "reads": 1930
+   }
+  }
+ },
+ "seed": 232,
+ "variant": "lv-resC-cal-L4-MV583-FEMSGR2",
+ "teach": "bandit",
+ "part": "life",
+ "per_cue": 96,
+ "seconds": 254.4
+}

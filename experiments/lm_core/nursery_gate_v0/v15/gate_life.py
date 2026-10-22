@@ -298,45 +298,57 @@ def run_job(job):
 
 
 # ---------------------------------------------------------------- scoring (the frozen criteria)
+def load_results(out_dir, teach):
+    """The job files of one teaching protocol, keyed by (part, seed)."""
+    R = {}
+    for f in glob.glob(os.path.join(out_dir, f"{teach}_*.json")):
+        r = json.load(open(f))
+        R[(r["part"], r["seed"])] = r
+    return R
+
+
+def seed_rungs(R, s):
+    """The frozen criteria for one seed, from the job results R keyed by (part, seed): rung -> passes."""
+    out = {}
+    L, C = R.get(("life", s)), R.get(("controls", s))
+    if L and C:
+        out["R1"] = L["R1"]["decode"] - L["R1"]["null"] >= 0.30
+        ctrlA = max(C["frozen_A"], C["shuffled_A"])
+        out["R2"] = L["A_after_A"] >= 0.70 and L["A_after_A"] - ctrlA >= 0.20
+        gain = L["A_after_A"] - L["A_pre"]
+        out["R3"] = (gain > 0 and (L["A_after_restart"] - L["A_pre"]) >= 0.90 * gain
+                     and L["A_reset_control"] <= L["A_pre"] + 0.10)
+        ctrlB = max(C["frozen_B"], C["shuffled_B"])
+        out["R4"] = (L["B_after_B"] >= 0.70 and L["B_after_B"] - ctrlB >= 0.20 and gain > 0
+                     and L["A_after_B"] - L["A_pre"] >= 0.80 * gain)
+        rv = L["revision"]
+        out["R5"] = (rv["new_rule"] >= 0.70 and rv["others_mean_abs_change"] < 0.10
+                     and rv["new_rule_after_restart"] >= 0.70 and C["frozen_new_rule"] < 0.70)
+    ch = R.get(("chain", s))
+    if ch:
+        out["R6"] = ch["chain"] >= 0.50 and ch["chain"] - max(ch["a_only"], ch["b_only"]) >= 0.15
+        if L:
+            out["R6_life"] = L["chain_in_life"] >= 0.50 and L["chain_in_life"] - max(ch["a_only"], ch["b_only"]) >= 0.15
+    la = R.get(("ladder", s))
+    if la:
+        out["A12"] = la["A12"] >= 0.70
+    for g in ("G1", "G2"):
+        gg = R.get((g, s))
+        if gg:
+            out[g] = gg["native_test"] >= 0.40 and gg["native_test"] - max(gg["frozen_test"], gg["shuffled_test"]) >= 0.15
+    return out
+
+
 def score(out_dir, seeds):
     for teach in ("bandit", "supervised"):
-        R = {}
-        for f in glob.glob(os.path.join(out_dir, f"{teach}_*.json")):
-            r = json.load(open(f))
-            R[(r["part"], r["seed"])] = r
+        R = load_results(out_dir, teach)
         if not R:
             continue
         print(f"\n== {teach} ==")
         rows = {k: [] for k in ("R1", "R2", "R3", "R4", "R5", "R6", "R6_life", "A12", "G1", "G2")}
         for s in seeds:
-            L, C = R.get(("life", s)), R.get(("controls", s))
-            if L and C:
-                rows["R1"].append(L["R1"]["decode"] - L["R1"]["null"] >= 0.30)
-                ctrlA = max(C["frozen_A"], C["shuffled_A"])
-                rows["R2"].append(L["A_after_A"] >= 0.70 and L["A_after_A"] - ctrlA >= 0.20)
-                gain = L["A_after_A"] - L["A_pre"]
-                rows["R3"].append(gain > 0 and (L["A_after_restart"] - L["A_pre"]) >= 0.90 * gain
-                                  and L["A_reset_control"] <= L["A_pre"] + 0.10)
-                ctrlB = max(C["frozen_B"], C["shuffled_B"])
-                rows["R4"].append(L["B_after_B"] >= 0.70 and L["B_after_B"] - ctrlB >= 0.20 and gain > 0
-                                  and L["A_after_B"] - L["A_pre"] >= 0.80 * gain)
-                rv = L["revision"]
-                rows["R5"].append(rv["new_rule"] >= 0.70 and rv["others_mean_abs_change"] < 0.10
-                                  and rv["new_rule_after_restart"] >= 0.70 and C["frozen_new_rule"] < 0.70)
-            ch = R.get(("chain", s))
-            if ch:
-                rows["R6"].append(ch["chain"] >= 0.50 and ch["chain"] - max(ch["a_only"], ch["b_only"]) >= 0.15)
-                if L:
-                    rows["R6_life"].append(L["chain_in_life"] >= 0.50 and
-                                           L["chain_in_life"] - max(ch["a_only"], ch["b_only"]) >= 0.15)
-            la = R.get(("ladder", s))
-            if la:
-                rows["A12"].append(la["A12"] >= 0.70)
-            for g in ("G1", "G2"):
-                gg = R.get((g, s))
-                if gg:
-                    rows[g].append(gg["native_test"] >= 0.40 and
-                                   gg["native_test"] - max(gg["frozen_test"], gg["shuffled_test"]) >= 0.15)
+            for k, v in seed_rungs(R, s).items():
+                rows[k].append(v)
         for k, v in rows.items():
             if v:
                 print(f"  {k}: {sum(v)}/{len(v)} seeds pass -> {'PASSES (all seeds)' if all(v) else 'fails'}")

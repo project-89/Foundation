@@ -621,6 +621,51 @@ def part7(workers):
     return out
 
 
+# ---- part 9 (DESIGN 11.48, preregistered): the Gate test's secondary claims S1-S3 ------------------------------------
+def part9():
+    """11.48's mechanism claim on the Gate test, pooled over 16 seeds: FEMSGR2 (d262/R) against FEMSG on the same seeds
+    (d256 for the audit seeds 189-196, d262/G for the fresh seeds 217-224). SUPPORTED iff (S1) chain direct exceeds
+    FEMSG's by >= 0.15 on >= 12/16 seeds; (S2) R6's per-seed criterion holds on >= 12/16; (S3) every other rung (R1-R5,
+    A12, G1, G2) passes on the same number of seeds as FEMSG in each set, and the seed-mean change of each life read
+    and of the G1 and G2 held-out reads is >= -0.03 in each set."""
+    base = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev")
+    d262 = os.path.join(base, "d262_gate_own_beat")
+    Rr = GL.load_results(os.path.join(d262, "R"), "bandit")
+    sets = {"audit 189-196": (list(range(189, 197)), GL.load_results(os.path.join(base, "d256_gate_life"), "bandit")),
+            "fresh 217-224": (list(range(217, 225)), GL.load_results(os.path.join(d262, "G"), "bandit"))}
+    s1 = s2 = 0
+    s3 = True
+    reads = [("life", k) for k in ("A_after_A", "A_after_restart", "B_after_B", "A_after_B")] + \
+            [("G1", "native_test"), ("G2", "native_test")]
+    for name, (seeds, Rg) in sets.items():
+        print(f"== {name}", flush=True)
+        for s in seeds:
+            cr, cg = Rr[("chain", s)], Rg[("chain", s)]
+            up, ok6 = cr["chain"] - cg["chain"] >= 0.15, GL.seed_rungs(Rr, s).get("R6", False)
+            s1 += up
+            s2 += ok6
+            print(f"  {s}: chain direct {cg['chain']:.2f} -> {cr['chain']:.2f} (A-only {cr['a_only']:.2f}, B-only "
+                  f"{cr['b_only']:.2f}, FEMSG hop {cg['chain_hop']:.2f}); +0.15: {'yes' if up else 'no'}; R6: "
+                  f"{'yes' if ok6 else 'no'}", flush=True)
+        for rung in ("R1", "R2", "R3", "R4", "R5", "A12", "G1", "G2", "R6", "R6_life"):
+            nr = sum(GL.seed_rungs(Rr, s).get(rung, False) for s in seeds)
+            ng = sum(GL.seed_rungs(Rg, s).get(rung, False) for s in seeds)
+            same = nr == ng
+            if rung not in ("R6", "R6_life"):
+                s3 = s3 and same
+            print(f"  {rung}: FEMSGR2 {nr}/8, FEMSG {ng}/8{'' if same or rung in ('R6', 'R6_life') else '  <- differs'}",
+                  flush=True)
+        for part, k in reads:
+            d = float(np.mean([Rr[(part, s)][k] - Rg[(part, s)][k] for s in seeds]))
+            s3 = s3 and d >= -0.03
+            print(f"  {part} {k}: seed-mean change {d:+.3f}", flush=True)
+    ok = s1 >= 12 and s2 >= 12 and s3
+    print(f"S1 chain direct up by >= 0.15: {s1}/16 ({'holds' if s1 >= 12 else 'FAILS'}); S2 R6 per seed: {s2}/16 "
+          f"({'holds' if s2 >= 12 else 'FAILS'}); S3 no harm: {'holds' if s3 else 'FAILS'}", flush=True)
+    print(f"CLAIM: {'SUPPORTED' if ok else 'NOT SUPPORTED'}", flush=True)
+    return {"S1": s1, "S2": s2, "S3": s3, "supported": ok}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="1")
@@ -631,7 +676,8 @@ def main():
            "4": lambda: part4(a.workers), "5": lambda: part5(a.workers), "6": part6,
            "7": lambda: part7(a.workers),
            "8": lambda: part6(os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d261_own_beat"),
-                              range(225, 233))}[a.part]()
+                              range(225, 233)),
+           "9": part9}[a.part]()
     json.dump(out, open(os.path.join(OUT, f"derive_selfmoving_part{a.part}.json"), "w"), indent=1,
               default=lambda o: {str(k): v for k, v in o.items()} if isinstance(o, dict) else str(o))
 
