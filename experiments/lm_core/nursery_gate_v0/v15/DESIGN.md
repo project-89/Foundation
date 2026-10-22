@@ -5056,3 +5056,96 @@ Reading:
    0.16%). A young key could hold an update provisionally and keep it only when a later presentation in the same
    register agrees. Biology: synaptic tagging and capture. Not built.
 4. FEMSG stays the standing arm. The KG arms and the oracle are not claimed.
+
+## 11.39 The baseline audit: the Gate, lived by one organism (gate_life.py; criteria and expectations committed before the run)
+
+Michael (2026-10-21):
+- "We need a solid single organism. The individual mechanisms help but we also have to remember this is a unified
+  organism we are building. And while we dont have this here, continuous thinking and computation through trajectories
+  is the final goal, not small individual call response mechanisms."
+- Phase 1 of the plan he approved: run the whole organism through the Gate before changing anything else.
+
+**What the audit corrects.** Since d230, v0.15's suites have been SUPERVISED: the harness gives the correct action's
+code as the target on every trial (test_minimal_scaffold.py says so: "these suites test the mechanism, not the W1
+Gate"). The Gate is a bandit: learning through consequences, reward only, no answer labels (GATE_SCOPED_v0 §2; W1).
+The physical organism has never been run under the Gate's own protocol, and it has never been through R1, R3, G1/G2,
+or R5's resurrection check.
+
+**The organism: FEMSG** (lv-resC-cal-L4-MV583-FEMSG, d250, the standing arm). This is the ledger of who does what.
+
+| mechanism | done by | canon / analogue |
+|---|---|---|
+| routing: which register takes a cue | SUBSTRATE: driven winner-take-all race, lam* 4 | CompetitiveLatch; 11.20; 11.35 (bistable, incumbency 1.33) |
+| isolation of the read | SUBSTRATE: the same competition (leak ~0.12) | 11.20 |
+| memory: keys C[H,P], answers C[L,H] | SUBSTRATE: couplings | EPWriteGrowth; MemoryKernel |
+| carry-over between presentations | SUBSTRATE: one continuous trajectory | 11.21, 11.35 |
+| the read | SUBSTRATE settle + MOUTH decode (an observer) | Mouth.lean |
+| familiar or new (two-level filing) | HARNESS: key match computed from the weights against bars | FamiliarityGate.lean (it is a current threshold) |
+| vigilance bars, maturity counts (n_acc) | HARNESS | calibrate_vigilance; BCM analogy |
+| search reset (quench a rejected winner, race again); branch quench | HARNESS decision, physical quench | ART reset |
+| key writer (CRM, normalized running mean) | HARNESS rule on local correlations | learners_w1.crm_key |
+| answer writes (EP from nudged settles) | SUBSTRATE dynamics, HARNESS-applied contrast | FiniteTempEP; EPWriteGrowth |
+| write mask (only the routed register's bonds) | HARNESS | W1 |
+| depress on failure | HARNESS-applied bond shrink | the W1 failure rule |
+| supersede loop | HARNESS (supervised only; absent under bandit) | |
+| evidence gate (hold / refile / open) | HARNESS | EvidenceGatedRevision (barrier correspondence) |
+| duplicate merge; stale eviction | HARNESS, in the gap | DuplicateHygiene; V014s |
+| encoding mode (L <-> H off while routing) | BROADCAST (one global scale) | Hasselmo |
+| gap, windows, recall window | HARNESS schedule (the presentation clock) | |
+| the teaching signal | WORLD: reward (bandit) or target (supervised) | the Gate: reward only |
+
+**The audit** (gate_life.py), on FRESH seeds 189-196, never used:
+- **The life** (one organism, one continuous trajectory per seed):
+  - R1: after A, the register picked identifies the cue (half-split decode against shuffled labels).
+  - A (R2).
+  - Delay, then KILL AND RESTART from bytes with a fresh dynamical state (R3). The memory-reset control restarts from
+    the pre-learning bytes.
+  - B (R4).
+  - R5: the W1 draw, 10 episodes, then delay + restart, testing the new and the old rule (resurrection).
+  - Later in life, the chain world's cues with this organism's action codes. The DIRECT x -> a(o(x)) is the one-trajectory
+    chain; the hop is reported.
+- **Controls** (separate organisms): frozen and shuffled, through A and B.
+- **Fresh-organism suites** (as the W1 Gate):
+  - ladder A12, A24;
+  - G1 and G2 (factor worlds, 6 held-out combinations; native, frozen, shuffled);
+  - chain (CHAIN, A_ONLY, B_ONLY);
+  - similar (reported).
+- **Two teaching protocols:**
+  - **bandit** is the Gate: 96 presentations per cue; on success, write toward the action taken; on failure, depress the
+    register that read; no supersede.
+  - **supervised** is v0.15's protocol at 24 per cue, reported for comparison.
+
+**Criteria** (frozen; w1/PREREG_W1.md and GATE_SCOPED_v0). A rung needs ALL seeds.
+
+| rung | criterion |
+|---|---|
+| R1 | decode - shuffled null >= 0.30 (the Gate leaves the margin open; set here) |
+| R2 | A >= 0.70 and >= 0.20 above max(frozen, shuffled) |
+| R3 | A after delay and kill-and-restart keeps >= 90% of its gain, and the memory-reset control stays within 0.10 of A_pre |
+| R4 | B >= 0.70 and >= 0.20 above max(frozen B, shuffled B), and A keeps >= 80% of its gain |
+| R5 | new rule >= 0.70 after 10 episodes; others' mean change < 0.10; new rule still >= 0.70 after delay and restart; frozen control < 0.70 |
+| R6 | fresh chain direct >= 0.50 and >= 0.15 above max(A-only, B-only). The in-life chain is scored the same way against the fresh controls |
+| A12 | >= 0.70 (A24 reported) |
+| G1, G2 | held-out >= 0.40 and >= 0.15 above max(frozen, shuffled) held-out (not rungs; reported) |
+
+Earned sentences:
+- R1-R4: "The organism acquires and retains experience, and learns new things without destroying old ones."
+- R5-R6 as well: "...and revises and combines what it has learned. It is capable of cumulative growth."
+
+**Expectations, stated so they can be wrong.**
+- **Supervised:**
+  - R1-R4 pass or nearly (d250: retain 32/32);
+  - R5 fails (~60% revise);
+  - R6 direct fails, because nothing in FEMSG carries L back to P within a trajectory;
+  - G1/G2 fail;
+  - A12 misses the all-seeds bar.
+- **Bandit** (the real Gate) is the open question. The risk, stated in advance: the evidence gate assumes a mature
+  memory is right. Under reward-only learning a register can mature before it has found its cue's action. The gate
+  then holds its own-looking failures, so nothing is depressed and nothing is explored, and a wrong memory is frozen.
+  R2 and R5 are at risk.
+- **R3** should pass wherever R2 does: the memory is in the couplings, and the trajectory is not needed.
+- If R6 direct fails, it is the gap Michael names. The organism cannot yet carry a computation through its own
+  trajectory (x -> o -> a); only the harness hop does.
+
+Run: run.sh in d256_gate_life (one runner, 8 workers; about 1.5 h, bandit first). Score:
+`gate_life.py --score --seeds 189,...,196`.
