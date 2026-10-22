@@ -816,6 +816,93 @@ def part10(workers):
     return {k: {"same": v["same"]} for k, v in out.items()}
 
 
+# ---- part 11 (DESIGN 11.49): the routed beat, lived; scores d263_routed_beat/run.sh's jobs by the declared rule ------
+def part11():
+    """11.49's rule on held-out 233-240: FEMSGR3 (R3/) qualifies against FEMSG (G/) iff (a) R6 (gate_life's scoring) holds
+    on >= 6/8 seeds; (b) the seed-mean change of A after A, A after restart, B after B, A after B and G1's held-out read
+    is each >= -0.03; (c) R5 passes on at least as many seeds as FEMSG's and training success on A and B changes by
+    >= -0.03. FEMSGR2 (R2/) and FEMSGR3F (R3F/) chain scores are reported beside the rule and decide nothing."""
+    d = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d263_routed_beat")
+    seeds = list(range(233, 241))
+    A = {a: GL.load_results(os.path.join(d, a), "bandit") for a in ("R3", "G", "R2", "R3F")}
+    rnd = lambda xs: [round(x, 2) for x in xs]
+    for a, name in (("G", "FEMSG   "), ("R2", "FEMSGR2 "), ("R3F", "FEMSGR3F"), ("R3", "FEMSGR3 ")):
+        ch = [A[a][("chain", s)] for s in seeds]
+        r6 = sum(GL.seed_rungs(A[a], s).get("R6", False) for s in seeds)
+        print(f"{name} chain direct {rnd([c['chain'] for c in ch])} A-only {rnd([c['a_only'] for c in ch])} B-only "
+              f"{rnd([c['b_only'] for c in ch])} hop {rnd([c['chain_hop'] for c in ch])}; R6 {r6}/8", flush=True)
+    R, G = A["R3"], A["G"]
+    n6 = sum(GL.seed_rungs(R, s).get("R6", False) for s in seeds)
+    a_ok = n6 >= 6
+    reads = [("life", k) for k in ("A_after_A", "A_after_restart", "B_after_B", "A_after_B")] + [("G1", "native_test")]
+    dd = {f"{p}:{k}": float(np.mean([R[(p, s)][k] - G[(p, s)][k] for s in seeds])) for p, k in reads}
+    b_ok = all(v >= -0.03 for v in dd.values())
+    r5R = sum(GL.seed_rungs(R, s).get("R5", False) for s in seeds)
+    r5G = sum(GL.seed_rungs(G, s).get("R5", False) for s in seeds)
+    tr = {k: float(np.mean([R[("life", s)][k] - G[("life", s)][k] for s in seeds])) for k in ("train_success_A", "train_success_B")}
+    c_ok = r5R >= r5G and all(v >= -0.03 for v in tr.values())
+    print(f"(a) R6: {n6}/8 -> {'holds' if a_ok else 'FAILS'}", flush=True)
+    print("(b) " + ", ".join(f"{k} {v:+.3f}" for k, v in dd.items()) + f" -> {'holds' if b_ok else 'FAILS'}", flush=True)
+    print(f"(c) R5 {r5R}/8 vs {r5G}/8; training " + ", ".join(f"{k} {v:+.3f}" for k, v in tr.items())
+          + f" -> {'holds' if c_ok else 'FAILS'}", flush=True)
+    ok = a_ok and b_ok and c_ok
+    print(f"RULE: {'FEMSGR3 QUALIFIES: a preregistered Gate test on 241-256 follows' if ok else 'FEMSGR3 does not qualify: the routed beat fails as designed'}",
+          flush=True)
+    fire = lambda b, k: (b[k]["fired"], b[k]["checks"])
+    for s in seeds:
+        Ls, C = R[("life", s)], R[("chain", s)]
+        same = [k for k in ("A_after_A", "B_after_B", "A_after_B") if Ls[k] != G[("life", s)][k]]
+        g1 = (round(G[("G1", s)]["native_test"], 3), round(R[("G1", s)]["native_test"], 3))
+        print(f"  seed {s}: life fires learning {fire(Ls['beats_life'], 'learn')} eval {fire(Ls['beats_life'], 'eval')}; life reads "
+              f"{'identical' if not same else 'differ: ' + str(same)}; G1 held-out {g1}; CHAIN x fired {fire(C['chain_beats_x'], 'eval')} "
+              f"(own {C['chain_beats_x']['eval']['match_q10_50_90']}, re-entry {C['chain_beats_x']['eval'].get('reentry_q10_50_90')}); "
+              f"A-only {fire(C['a_only_beats_x'], 'eval')}; training fires CHAIN/A-only/B-only "
+              f"{C['chain_beats_train']['learn']['fired']}/{C['a_only_beats_train']['learn']['fired']}/{C['b_only_beats_train']['learn']['fired']}",
+              flush=True)
+    return {"r6": n6, "reads": dd, "r5": [r5R, r5G], "train": tr, "qualifies": ok}
+
+
+# ---- part 12 (DESIGN 11.50, preregistered): the Gate test of the routed beat; the mechanism claim S1-S3 ---------------
+def part12():
+    """11.50's mechanism claim, pooled over fresh seeds 241-256: FEMSGR3 (d264/R3) against FEMSG (d264/G). SUPPORTED iff
+    (S1) chain direct exceeds FEMSG's by >= 0.15 on >= 12/16 seeds; (S2) R6's per-seed criterion holds on >= 12/16;
+    (S3) NO LOSS in each half (241-248, 249-256): no rung (R1-R5, A12, G1, G2) passes on fewer seeds than FEMSG, and the
+    seed-mean change of each life read and of the G1 and G2 held-out reads is >= -0.03."""
+    d264 = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d264_gate_routed_beat")
+    Rr = GL.load_results(os.path.join(d264, "R3"), "bandit")
+    Rg = GL.load_results(os.path.join(d264, "G"), "bandit")
+    halves = {"241-248": list(range(241, 249)), "249-256": list(range(249, 257))}
+    reads = [("life", k) for k in ("A_after_A", "A_after_restart", "B_after_B", "A_after_B")] + \
+            [("G1", "native_test"), ("G2", "native_test")]
+    s1 = s2 = 0
+    s3 = True
+    for name, seeds in halves.items():
+        print(f"== {name}", flush=True)
+        for s in seeds:
+            cr, cg = Rr[("chain", s)], Rg[("chain", s)]
+            up, ok6 = cr["chain"] - cg["chain"] >= 0.15, GL.seed_rungs(Rr, s).get("R6", False)
+            s1 += up
+            s2 += ok6
+            print(f"  {s}: chain direct {cg['chain']:.2f} -> {cr['chain']:.2f} (A-only {cr['a_only']:.2f}, B-only "
+                  f"{cr['b_only']:.2f}, FEMSG hop {cg['chain_hop']:.2f}); +0.15: {'yes' if up else 'no'}; R6: "
+                  f"{'yes' if ok6 else 'no'}", flush=True)
+        for rung in ("R1", "R2", "R3", "R4", "R5", "A12", "G1", "G2", "R6", "R6_life"):
+            nr = sum(GL.seed_rungs(Rr, s).get(rung, False) for s in seeds)
+            ng = sum(GL.seed_rungs(Rg, s).get(rung, False) for s in seeds)
+            loss = nr < ng and rung not in ("R6", "R6_life")
+            s3 = s3 and not loss
+            print(f"  {rung}: FEMSGR3 {nr}/8, FEMSG {ng}/8{'  <- LOSS' if loss else ''}", flush=True)
+        for part, k in reads:
+            dlt = float(np.mean([Rr[(part, s)][k] - Rg[(part, s)][k] for s in seeds]))
+            s3 = s3 and dlt >= -0.03
+            print(f"  {part} {k}: seed-mean change {dlt:+.3f}{'  <- below -0.03' if dlt < -0.03 else ''}", flush=True)
+    ok = s1 >= 12 and s2 >= 12 and s3
+    print(f"S1 chain direct up by >= 0.15: {s1}/16 ({'holds' if s1 >= 12 else 'FAILS'}); S2 R6 per seed: {s2}/16 "
+          f"({'holds' if s2 >= 12 else 'FAILS'}); S3 no loss: {'holds' if s3 else 'FAILS'}", flush=True)
+    print(f"CLAIM: {'SUPPORTED' if ok else 'NOT SUPPORTED'}", flush=True)
+    return {"S1": s1, "S2": s2, "S3": s3, "supported": ok}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="1")
@@ -827,7 +914,7 @@ def main():
            "7": lambda: part7(a.workers),
            "8": lambda: part6(os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d261_own_beat"),
                               range(225, 233)),
-           "9": part9, "10": lambda: part10(a.workers)}[a.part]()
+           "9": part9, "10": lambda: part10(a.workers), "11": part11, "12": part12}[a.part]()
     json.dump(out, open(os.path.join(OUT, f"derive_selfmoving_part{a.part}.json"), "w"), indent=1,
               default=lambda o: {str(k): v for k, v in o.items()} if isinstance(o, dict) else str(o))
 

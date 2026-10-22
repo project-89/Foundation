@@ -1,0 +1,203 @@
+{
+ "chain": 0.45833333333333337,
+ "chain_hop": 0.375,
+ "chain_beats_train": {
+  "learn": {
+   "checks": 768,
+   "fired": 1,
+   "match_q10_50_90": [
+    0.149,
+    0.895,
+    0.974
+   ],
+   "reentry_q10_50_90": [
+    0.111,
+    0.251,
+    0.364
+   ]
+  },
+  "eval": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  }
+ },
+ "chain_beats_x": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 40,
+   "match_q10_50_90": [
+    0.568,
+    0.968,
+    0.98
+   ],
+   "reentry_q10_50_90": [
+    0.407,
+    0.495,
+    0.808
+   ]
+  }
+ },
+ "chain_beats_hop": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.0,
+    0.195,
+    0.965
+   ],
+   "reentry_q10_50_90": [
+    0.123,
+    0.276,
+    0.483
+   ]
+  }
+ },
+ "a_only": 0.020833333333333332,
+ "a_only_hop": 0.17708333333333331,
+ "a_only_beats_train": {
+  "learn": {
+   "checks": 384,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.603,
+    0.956,
+    0.977
+   ],
+   "reentry_q10_50_90": [
+    0.15,
+    0.256,
+    0.322
+   ]
+  },
+  "eval": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  }
+ },
+ "a_only_beats_x": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.963,
+    0.975,
+    0.985
+   ],
+   "reentry_q10_50_90": [
+    0.202,
+    0.272,
+    0.314
+   ]
+  }
+ },
+ "a_only_beats_hop": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.0,
+    0.0,
+    0.613
+   ],
+   "reentry_q10_50_90": [
+    0.189,
+    0.278,
+    0.34
+   ]
+  }
+ },
+ "b_only": 0.14583333333333334,
+ "b_only_hop": 0.21875,
+ "b_only_beats_train": {
+  "learn": {
+   "checks": 384,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.0,
+    0.907,
+    0.974
+   ],
+   "reentry_q10_50_90": [
+    0.048,
+    0.132,
+    0.304
+   ]
+  },
+  "eval": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  }
+ },
+ "b_only_beats_x": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.0,
+    0.084,
+    0.976
+   ],
+   "reentry_q10_50_90": [
+    0.066,
+    0.098,
+    0.218
+   ]
+  }
+ },
+ "b_only_beats_hop": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.0,
+    0.191,
+    0.955
+   ],
+   "reentry_q10_50_90": [
+    0.066,
+    0.109,
+    0.204
+   ]
+  }
+ },
+ "seed": 233,
+ "variant": "lv-resC-cal-L4-MV583-FEMSGR2",
+ "teach": "bandit",
+ "part": "chain",
+ "per_cue": 96,
+ "seconds": 185.1
+}

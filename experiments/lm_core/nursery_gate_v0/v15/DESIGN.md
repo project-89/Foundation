@@ -6095,3 +6095,69 @@ FEMSGR2's and FEMSGR3F's chain scores are reported beside the rule and decide no
 The seeds the 11.48 diagnostic examined (189-196 and 217-224) shaped these fixes, so they can no longer test them. The
 test's no-harm criterion will be "no rung passes on fewer seeds than FEMSG", not equality. If FEMSGR3 does not
 qualify, it fails as designed.
+
+Results (d263_routed_beat: run.sh, derive_part11.log; held-out 233-240; bandit; 96 per cue; 64 jobs).
+
+| arm (chain organisms, seeds 233-240) | chain direct | R6 |
+|---|---|---|
+| FEMSG | 0.01, 0.41, 0.25, 0.26, 0.31, 0.32, 0.03, 0.46 | 0/8 |
+| FEMSGR2 (11.47) | 0.46, 0.43, 0.67, 0.33, 0.48, 0.53, 0.67, 0.76 | 3/8 |
+| FEMSGR3F (no encoding mode) | 0.64, 0.46, 0.52, 0.60, 0.43, 0.49, 0.69, 0.96 | 5/8 |
+| **FEMSGR3** | **0.88, 0.76, 0.99, 0.64, 0.71, 0.58, 0.97, 0.94** | **8/8** |
+
+- A-only (0.02-0.51) and B-only are identical across the arms, except FEMSGR2's A-only on 238.
+- FEMSG's harness hop is 0.66-0.98. FEMSGR3's direct read reaches it on most seeds, with no harness.
+- **(a) holds:** R6 holds on 8/8 seeds.
+- **(b) holds:** the four life reads change by +0.000 (identical), and G1 held-out by +0.030 (seed 236 0.292 ->
+  0.562, seed 235 0.375 -> 0.347; the other six identical).
+- **(c) holds:** R5 0/8 against 0/8; training success identical.
+
+**By the declared rule FEMSGR3 qualifies.**
+
+**The gate's logs, against the predictions.**
+1. **Silence outside the chain test: holds.** The lives fired 0-3 times (in their chain phase), and every life read is
+   identical. 6/8 G1 organisms are identical; 2 changed, an untraced stray fire in each.
+2. **Chained x reads fired on 79-93 of 96 (82-97%): holds.** A-only fired 0/96 everywhere; CHAIN training fired 0-2
+   times.
+3. **The routed beat hands over: holds.** FEMSGR3 beats FEMSGR2 on 8/8 seeds. FEMSGR3F falls between them on about
+   5/8; it is below FEMSGR2 on 235, 237 and 238, and above FEMSGR3 on 240.
+4. **R6: 8/8,** above the >= 6/8 predicted.
+
+Reading:
+1. **Letting go was the missing piece.** Routing the re-entered pattern the way the organism routes every input
+   (recall feedback off while the input picks its register, then recall) turns most recognized beats into
+   completed hops. Without encoding mode, the same beat gets 5/8.
+2. **The organism now carries x -> o -> a through its own trajectory as well as the harness hop does.** Nothing
+   outside the chain changes, apart from two G1 organisms.
+
+## 11.50 The Gate with the routed beat (gate_life.py, FEMSGR3; PREREGISTERED before the run)
+
+11.49 qualified, so this test follows. Everything below is committed before any test job runs.
+
+**Arms and seeds.**
+- **FEMSGR3**, exactly as derived in 11.49, and **FEMSG**, the matched null (same seeds and streams).
+- Every gate_life part (life, controls, ladder, G1, G2, chain, similar), bandit teaching, 96 per cue.
+- Seeds: 241-256, 16 fresh seeds never used. They are reported in two halves of 8 (241-248, 249-256) and pooled.
+- The seeds the 11.48 diagnostic examined are not used: they shaped the fixes.
+- Run: d264_gate_routed_beat/run.sh (224 jobs). Scoring: gate_life.py --score per arm and half, and
+  derive_selfmoving.py --part 12 for the claim.
+
+**Primary: the Gate's frozen criteria** (gate_life.score; a rung needs all 8 seeds of a half). Expectations, stated
+so they can be wrong:
+- **Every rung except R6 matches FEMSG's verdict,** seed by seed except where a stray fire diverges an organism (11.49:
+  2 of 8 G1 organisms).
+- **R6 >= 7/8 in each half.** The rung (8/8) passes in at least one half, failing only where A-only is high (>= about
+  0.6) or the links are weak.
+- **R6_life stays about 0/8:** capacity is exhausted late in a life.
+- **No Gate sentence can be earned:** R5 is expected at about 0-1/8.
+
+**Secondary: the mechanism claim** (preregistered; pooled over 16 seeds, against FEMSG on the same seeds). "The
+organism carries a computation through its own trajectory (x -> o -> a)" is SUPPORTED iff all three hold:
+- (S1) chain direct exceeds FEMSG's by >= 0.15 on >= 12/16 seeds;
+- (S2) R6's per-seed criterion holds on >= 12/16 seeds;
+- (S3) **no loss**, in each half:
+  - no rung (R1-R5, A12, G1, G2) passes on FEWER seeds than FEMSG;
+  - the seed-mean change of each life read (A after A, A after restart, B after B, A after B) and of the G1 and G2
+    held-out reads is >= -0.03.
+
+Otherwise the claim is NOT supported, and the per-seed numbers are reported as they fall.
