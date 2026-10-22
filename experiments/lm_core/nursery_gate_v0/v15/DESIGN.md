@@ -5560,3 +5560,27 @@ Reading:
    flips right->wrong and wrong->right. It tests reading 1 directly and spends no new rule on these seeds. A further
    mechanism derivation should wait for Michael and, when it comes, use fresh held-out seeds: 201-208 have now chosen
    among four mechanism families (11.41-11.43).
+
+**11.43 diagnostic** (derive_selfmoving.py --part 5; commit 073a4cb1f; no rule; the B evaluation of part 4's nearest
+miss, released + cancelled at gain 8, kappa 0, with every read's pre-beat state kept; 1152 B reads on 201-208).
+- Correct before the beat 0.674, after it 0.648 (-0.027, consistent with part 4's dB -0.034).
+
+| MOUTH margin before the beat (terciles) | reads changed by the beat | right -> wrong | wrong -> right | wrong -> other wrong | correct before |
+|---|---|---|---|---|---|
+| 0.011-0.787 | 44 / 384 (11.5%) | 26 | 1 | 17 | 0.47 |
+| 0.787-0.863 | 6 / 384 (1.6%) | 5 | 0 | 1 | 0.80 |
+| 0.863-0.966 | 1 / 384 (0.3%) | 1 | 0 | 0 | 0.75 |
+
+Reading:
+1. **The cost sits where 11.43 predicted:** in uncertain reads. A decided answer is protected by the cancellation;
+   the lowest-margin third holds 44 of the 51 changes.
+2. **Re-entering an uncertain answer never helps.** It corrects 1 read and breaks 32. The residual of an off-code mouth
+   pattern is not a stored predicted state; it is unstructured. With the clamp released it replaces the cue on P, the
+   incumbent loses its input, and the state drifts. Re-entry carries information only when L holds a STORED pattern,
+   one that some key recognizes, as o is in the chain world.
+3. **Proposed, not run (Michael's call; fresh held-out seeds 209-216):**
+   - Sensory adaptation instead of release: the clamp decays to a fraction f of its strength, not to zero.
+   - The mean-field window to derive first: the f at which a stored o (key match ~0.7) displaces the tired incumbent
+     (r_hi ~1.04 at kappa 0.65), while an unstructured residual (key match ~1/sqrt(16) = 0.25) cannot.
+   - Biology: sensory responses to a held stimulus adapt but do not vanish, so internally generated signals gain
+     relative weight over time.
