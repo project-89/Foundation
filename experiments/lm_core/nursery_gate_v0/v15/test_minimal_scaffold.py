@@ -68,6 +68,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FEMSGW, LVAddressCcalL4MV583FEMSW, LVAddressCcalL4MV583FEMSGO,
                              LVAddressCcalL4MV583FEMSGK50, LVAddressCcalL4MV583FEMSGKGM,
                              LVAddressCcalL4MV583FEMSGH, LVAddressCcalL4MV583FEMSGR, LVAddressCcalL4MV583FEMSGR2,
+                             LVAddressCcalL4MV583FEMSGR3, LVAddressCcalL4MV583FEMSGR3F,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -169,7 +170,11 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             # 11.46: the recognized beat on from birth (11.43's cancelled beat, run only when L's pattern is familiar)
             "lv-resC-cal-L4-MV583-FEMSGR": (LVAddressCcalL4MV583FEMSGR, False),
             # 11.47: the canon's whole condition (L is the cue's own memory speaking; what re-enters is recognized)
-            "lv-resC-cal-L4-MV583-FEMSGR2": (LVAddressCcalL4MV583FEMSGR2, False)}
+            "lv-resC-cal-L4-MV583-FEMSGR2": (LVAddressCcalL4MV583FEMSGR2, False),
+            # 11.49: the three fixes of 11.48's diagnostic (tightened gate, issued-command cancellation, routed beat),
+            # and its ablation without encoding mode in the routed beat
+            "lv-resC-cal-L4-MV583-FEMSGR3": (LVAddressCcalL4MV583FEMSGR3, False),
+            "lv-resC-cal-L4-MV583-FEMSGR3F": (LVAddressCcalL4MV583FEMSGR3F, False)}
 
 
 def make(seed, variant, world, tag=0):

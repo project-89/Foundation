@@ -6035,3 +6035,63 @@ Reading:
      the hop must lead to a different register.
    - On these seeds the tightened gate would exclude all four stray fires and keep all 250 fired chained reads, but
      that is fitted to seen cases.
+
+## 11.49 The routed beat: 11.48's three fixes, derived lived (arms FEMSGR3 and FEMSGR3F; rule committed before its numbers)
+
+Michael (2026-10-22): "Sure go ahead" (derive the three fixes on fresh held-out seeds, then a new preregistered test on
+new seeds).
+
+**The mechanism** (physical_filing._SelfMoving; FEMSGR3). Each part answers one finding of the 11.48 diagnostic, and
+none adds a number.
+1. **A tightened gate** (_output_own_strict). The beat runs iff both hold:
+   - **Own.** The routed register is MATURE, and L drives it back through its answer couplings at its own-cue MEDIAN
+     for its age (OWN_P50: 0.678 at 8 presentations, 0.700 at 16; the evidence gate's "own-looking" bar).
+   - **A hop.** The re-entering residual drives a mature register OTHER than the routed one at v_write, at full-cue
+     scale.
+   The diagnostic's true chained beats passed own at >= 0.95; the stray fires passed at 0.63-0.71, and one was an echo.
+2. **The efference copy of the command issued** (cancel_one). Only the component along the action code MOUTH reads
+   (every global rotation of it) is cancelled, not the whole vocabulary. A committed answer still re-enters nothing.
+   An outcome that happens to resemble some code keeps more of itself (11.48: 221 x1 never fired). Biology: the
+   efference copy is a copy of the command actually sent (von Holst & Mittelstaedt 1950) **[established]**.
+3. **The routed beat** (_routed_beat). The re-entered pattern is routed as every input is:
+   - It is fixed at the beat's start (the residual at relay gain 8, all 16 sites, the cue clamp released) and drives
+     P like a cue.
+   - First a competition window (800 steps) with L <-> H off: the arm's encoding mode, as in every FEMSG competition.
+     The cue's own register loses its loop with L while the new input picks a register (11.48: x did not let go).
+   - Then a recall window (800 steps) with the full couplings. The read is L after it.
+   - The windows are a presentation's own. This is the canon's beat 2 ("read again") made one continuous trajectory,
+     with no gap and no harness decision.
+- **Ablation FEMSGR3F:** FEMSGR3 with the routed beat's competition at full couplings (no encoding mode). It isolates
+  what the encoding mode adds.
+- **Ledger.** The relay is SUBSTRATE; the gate is HARNESS (currents computed from the weights); encoding mode during
+  the beat is BROADCAST (one global scale).
+- **Smoke.** On dev seed 101 (per_cue 3; nothing mature, so the gate never fires) FEMSGR3 and FEMSGR3F live FEMSG's
+  life and chain parts in every field. A per_cue-12 chain run exercised the routed beat: it fired on 3/12 x reads,
+  without errors.
+
+**Before the numbers.**
+1. **Outside the chain test the gate is silent.** At most 1 learning fire per organism. Lives and G1 organisms are
+   identical to FEMSG's on most seeds.
+2. **Chained x reads fire on >= 80%.**
+3. **The routed beat hands over.** FEMSGR3's chain direct is >= FEMSGR2's on most seeds and approaches FEMSG's harness
+   hop. FEMSGR3F hands over less, so its chain direct falls between FEMSGR2's and FEMSGR3's.
+4. **R6 >= 6/8,** limited by seeds where A-only is high and by weak links.
+
+**Derivation (held-out seeds 233-240, never used; d263_routed_beat).** gate_life with bandit teaching, 96 per cue:
+- FEMSGR3 and FEMSG on parts life, chain and G1;
+- FEMSGR2 and FEMSGR3F on chain only.
+
+That is 64 jobs. Scored by derive_selfmoving.py --part 11.
+
+**Rule (declared before the numbers).** FEMSGR3 qualifies iff all three hold on 233-240:
+- (a) R6 (gate_life's scoring) holds on >= 6/8 seeds;
+- (b) the seed-mean change against FEMSG of A after A, A after restart, B after B, A after B and G1's held-out read
+  is each >= -0.03;
+- (c) R5 passes on at least as many seeds as FEMSG, and training success on A and B changes by >= -0.03.
+
+FEMSGR2's and FEMSGR3F's chain scores are reported beside the rule and decide nothing.
+
+**If FEMSGR3 qualifies,** a Gate test follows (11.50), preregistered before its run, on 16 NEW fresh seeds (241-256).
+The seeds the 11.48 diagnostic examined (189-196 and 217-224) shaped these fixes, so they can no longer test them. The
+test's no-harm criterion will be "no rung passes on fewer seeds than FEMSG", not equality. If FEMSGR3 does not
+qualify, it fails as designed.

@@ -1311,6 +1311,10 @@ class _SelfMoving:
     (_output_familiar); otherwise there is no beat and the read is the recall window's.
     relay_own (11.47, the canon's whole condition): the output pattern must also be the presented cue's own memory
     speaking, and familiarity is judged on what would re-enter (_output_own_familiar).
+    11.49 (from 11.48's diagnostic): gate_strict (_output_own_strict: a mature routed register at its own-cue median,
+    and the hop must lead to ANOTHER register), cancel_one (the efference copy of the command issued: only the
+    nearest action code's component is cancelled), relay_route (_routed_beat: the re-entered pattern is routed as every
+    input is, a competition window in encoding mode, then a recall window).
     With relay_steps 0 and kappa 0 the arm is its base arm, bit for bit."""
     fatigue_kappa = 0.0
     fatigue_tau = 10.0
@@ -1322,6 +1326,10 @@ class _SelfMoving:
     relay_cancel = False
     relay_gate = False
     relay_own = False
+    gate_strict = False
+    cancel_one = False
+    relay_route = False
+    route_enc = None                  # the routed beat's competition coupling scale; None = the arm's own enc_f
 
     def __post_init__(self):
         super().__post_init__()
@@ -1334,10 +1342,86 @@ class _SelfMoving:
         if self.relay_steps > 0 and self.relay_gain > 0.0:
             so = getattr(self, "_search_out", None)
             self._pre_beat = None if so is None else so[0].copy()      # instrumentation only (11.43 diagnostic)
-            if not self.relay_gate or (self._output_own_familiar(learn, win) if self.relay_own
-                                       else self._output_familiar(learn)):
-                self._relay_beat(rng, cue, mask)
+            if self.gate_strict:
+                go = self._output_own_strict(learn, win)
+            else:
+                go = not self.relay_gate or (self._output_own_familiar(learn, win) if self.relay_own
+                                             else self._output_familiar(learn))
+            if go:
+                if self.relay_route:
+                    self._routed_beat(rng)
+                else:
+                    self._relay_beat(rng, cue, mask)
         return win
+
+    def _reentry_residual(self):
+        """L's pattern (unit phasors at the end of the recall window) minus its motor content: with cancel_one only the
+        component along the command MOUTH reads (the nearest action code, every global rotation of it; the efference copy
+        of the command issued), otherwise the projection on the span of all the action codes (11.43)."""
+        d = np.exp(1j * np.angle(self.sub.w[0, 16:32]))
+        c = np.exp(1j * np.asarray(self.codes))
+        if self.cancel_one:
+            ck = c[int(np.argmax(np.abs(np.conj(c) @ d)))]
+            return d - (np.vdot(ck, d) / np.vdot(ck, ck)) * ck
+        Q = np.linalg.qr(c.T)[0]
+        return d - (d @ np.conj(Q)) @ Q.T
+
+    def _output_own_strict(self, learn, win) -> bool:
+        """THE CANON'S CONDITION, TIGHTENED (11.49, from 11.48's diagnostic: true chained beats match their own register at
+        >= 0.95, the stray fires at 0.63-0.71, and one was an echo). The beat runs iff
+        - OWN: the routed register is MATURE and L drives it back through its answer couplings at its own-cue MEDIAN for
+          its age (OWN_P50: 0.678 at 8 presentations, 0.700 at 16; the evidence gate's 'own-looking' bar), and
+        - A HOP: the re-entering residual drives a mature register OTHER than the routed one at its acceptance bar
+          (v_write), at the scale of a full 16-site cue.
+        No new number; no random numbers. Logged: (learning?, fired?, own match, best re-entry match elsewhere)."""
+        org, regs = self.organism, self._registers()
+        Lu, P = np.arange(16, 32), np.arange(0, 16)
+        d = np.exp(1j * np.angle(self.sub.w[0, 16:32]))
+        A = org.C[np.ix_(regs[win], Lu)]
+        own = float(np.mean(np.abs(A @ d) / (np.linalg.norm(A, axis=1) * 4.0 + 1e-12)))
+        r = self._reentry_residual()
+        best = 0.0
+        for m in range(self.n_registers):
+            if m != win and self.carved[m] and self.n_acc[m] >= self.n_mature:
+                K = org.C[np.ix_(regs[m], P)]
+                best = max(best, float(np.mean(np.abs(K @ r) / (np.linalg.norm(K, axis=1) * 4.0 + 1e-12))))
+        n = int(self.n_acc[win])
+        bar = max(v for k, v in OWN_P50 if k <= max(n, 1))
+        fired = bool(self.carved[win]) and n >= self.n_mature and own >= bar and best >= self.v_write
+        self.__dict__.setdefault("_beat_log", []).append((bool(learn), bool(fired), round(own, 4), round(best, 4)))
+        return fired
+
+    def _routed_beat(self, rng):
+        """THE ROUTED BEAT (11.49). The re-entered pattern is routed as every input is. It is fixed at the beat's start
+        (the cancelled residual of L's pattern at relay gain, on all 16 sites, the cue clamp released) and drives P like a
+        cue through a competition window with the L <-> H couplings scaled by route_enc (default: the arm's encoding
+        mode enc_f, as _RecallWindow's competitions; the cue's register loses its loop with L while the new input picks
+        its register), then a recall window with the full couplings. The window lengths are a presentation's. The read
+        is L after the recall window."""
+        from dataclasses import replace
+        org = self.organism
+        phys = org.phys
+        d = self.relay_gain * self._reentry_residual()
+        drive, full = np.angle(d)[None, :], np.ones((1, 16), dtype=bool)
+        enc = self.enc_f if self.route_enc is None else self.route_enc
+        org.phys = replace(phys, clamp_strength=np.abs(d)[None, :])
+        try:
+            C = org.C
+            if enc != 1.0:
+                Lu, H = np.arange(16, 32), np.arange(32, org.N)
+                Ce = C.copy()
+                Ce[np.ix_(Lu, H)] *= enc
+                Ce[np.ix_(H, Lu)] *= enc
+                org.C = Ce
+            try:
+                self.sub.run(self.window, drive, full, mu_extra=self._mu_search, rng=rng)
+            finally:
+                org.C = C
+            self.sub.run(self.window - self.record, drive, full, mu_extra=self._mu_search, rng=rng)
+            rec = self.sub.run(self.record, drive, full, mu_extra=self._mu_search, rng=rng, record_every=4)
+        finally:
+            org.phys = phys
+        self._search_out = (self.sub.w.copy(), rec)
 
     def _output_own_familiar(self, learn, win) -> bool:
         """THE CANON'S WHOLE CONDITION (11.47, from 11.46's diagnostic). The beat runs iff both hold:
@@ -1444,6 +1528,27 @@ class LVAddressCcalL4MV583FEMSGR2(_SelfMoving, LVAddressCcalL4MV583FEMSG):
     relay_cancel = True
     relay_gate = True
     relay_own = True
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGR3(_SelfMoving, LVAddressCcalL4MV583FEMSG):
+    """11.49: the beat with 11.48's three fixes, on from birth: the tightened gate (_output_own_strict), the efference
+    copy of the issued command only (cancel_one), and the re-entered pattern routed as an input (_routed_beat: encoding
+    mode, then recall). Relay gain 8, no adaptation."""
+    relay_gain = 8.0
+    relay_steps = 800                 # only switches the beat on; the routed beat uses a presentation's windows
+    relay_cancel = True
+    relay_gate = True
+    gate_strict = True
+    cancel_one = True
+    relay_route = True
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGR3F(LVAddressCcalL4MV583FEMSGR3):
+    """11.49 ablation: FEMSGR3 with the routed beat's competition at FULL couplings (no encoding mode), so the cue's
+    register keeps its loop with L while the re-entered pattern competes."""
+    route_enc = 1.0
 
 
 @dataclass
