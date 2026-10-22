@@ -480,6 +480,147 @@ def part5(workers):
     return res
 
 
+# ---- part 6 (DESIGN 11.46): the recognized beat, lived; scores d260_recognized_beat/run.sh's jobs by the declared rule
+REC = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d260_recognized_beat")
+
+
+def part6(rec=REC, seeds=tuple(range(209, 217))):
+    """11.46's rule on the lived derivation (held-out 209-216; gate_life bandit, parts life and chain; FEMSGR in R/,
+    FEMSG in G/, the same seeds and streams). FEMSGR qualifies iff (a) R6 as gate_life scores it holds on >= 6/8 seeds;
+    (b) the seed-mean change against FEMSG of A after A, A after restart, B after B and A after B is each >= -0.03;
+    (c) R5's new rule reaches 0.70 on at least as many seeds as FEMSG's, and training success on A and B changes by
+    >= -0.03 (seed mean). The gate's firing is reported beside the rule. 11.47 (part 8) applies the same rule."""
+    seeds = list(seeds)
+    ld = lambda arm, part, s: json.load(open(os.path.join(rec, arm, f"bandit_{part}_{s}.json")))
+    R = {s: (ld("R", "life", s), ld("R", "chain", s)) for s in seeds}
+    G = {s: (ld("G", "life", s), ld("G", "chain", s)) for s in seeds}
+    r6 = lambda ch: ch["chain"] >= 0.50 and ch["chain"] - max(ch["a_only"], ch["b_only"]) >= 0.15
+    nR, nG = sum(r6(R[s][1]) for s in seeds), sum(r6(G[s][1]) for s in seeds)
+    rnd = lambda xs: [round(x, 2) for x in xs]
+    for arm, X in (("FEMSGR", R), ("FEMSG ", G)):
+        print(f"{arm} chain direct {rnd([X[s][1]['chain'] for s in seeds])} A-only {rnd([X[s][1]['a_only'] for s in seeds])} "
+              f"B-only {rnd([X[s][1]['b_only'] for s in seeds])} hop {rnd([X[s][1]['chain_hop'] for s in seeds])}", flush=True)
+    print(f"(a) R6 (gate_life's scoring): FEMSGR {nR}/8 (FEMSG {nG}/8) -> {'holds' if nR >= 6 else 'FAILS'}", flush=True)
+    reads = ("A_after_A", "A_after_restart", "B_after_B", "A_after_B")
+    d = {k: float(np.mean([R[s][0][k] - G[s][0][k] for s in seeds])) for k in reads}
+    print("(b) life reads, seed-mean change against FEMSG: " + ", ".join(f"{k} {v:+.3f}" for k, v in d.items()) +
+          f" -> {'holds' if all(v >= -0.03 for v in d.values()) else 'FAILS'}", flush=True)
+    r5 = lambda L: L["revision"]["new_rule"] >= 0.70
+    r5R, r5G = sum(r5(R[s][0]) for s in seeds), sum(r5(G[s][0]) for s in seeds)
+    tr = {k: float(np.mean([R[s][0][k] - G[s][0][k] for s in seeds])) for k in ("train_success_A", "train_success_B")}
+    print(f"(c) R5 new rule >= 0.70: FEMSGR {r5R}/8, FEMSG {r5G}/8; training success change "
+          + ", ".join(f"{k} {v:+.3f}" for k, v in tr.items())
+          + f" -> {'holds' if r5R >= r5G and all(v >= -0.03 for v in tr.values()) else 'FAILS'}", flush=True)
+    ok = nR >= 6 and all(v >= -0.03 for v in d.values()) and r5R >= r5G and all(v >= -0.03 for v in tr.values())
+    print(f"RULE: {'FEMSGR QUALIFIES: a preregistered gate_life test follows' if ok else 'FEMSGR does not qualify: the recognized beat fails as designed'}",
+          flush=True)
+    fire = lambda b, k: (b[k]["fired"], b[k]["checks"])
+    for s in seeds:
+        L, C = R[s]
+        bl = L.get("beats_life")
+        print(f"  seed {s}: gate fired, life learning {fire(bl, 'learn')} eval {fire(bl, 'eval')}; chain-in-life x "
+              f"{fire(L['beats_chain_in_life_x'], 'eval')}; fresh x reads: CHAIN {fire(C['chain_beats_x'], 'eval')} "
+              f"(match q10/50/90 {C['chain_beats_x']['eval']['match_q10_50_90']}"
+              f"{', re-entry ' + str(C['chain_beats_x']['eval']['reentry_q10_50_90']) if 'reentry_q10_50_90' in C['chain_beats_x']['eval'] else ''}), "
+              f"A-only {fire(C['a_only_beats_x'], 'eval')}, "
+              f"B-only {fire(C['b_only_beats_x'], 'eval')}; training CHAIN {fire(C['chain_beats_train'], 'learn')}", flush=True)
+    return {"r6": [nR, nG], "reads": d, "r5": [r5R, r5G], "train": tr, "qualifies": ok,
+            "per_seed": {s: {"R_chain": R[s][1], "G_chain": G[s][1]} for s in seeds}}
+
+
+# ---- part 7 (11.46 diagnostic, no rule): why the recognized beat's gate fires while the organism learns -------------
+def diag46_job(args):
+    """Re-lives one held-out FEMSGR organism (the gate draws no random numbers and the wrappers only label, so the life is
+    the one d260 recorded) and records, at every gate check: the phase of the protocol, whether it fired, the best mature
+    match and that register, which world cue P holds, which world pattern L holds (cue or outcome, and its agreement),
+    how close L is to an action code, and which world cue the matched register's key resembles."""
+    import physical_filing as PF
+    kind, seed = args
+    cur = {"phase": "birth", "world": None, "n": {}}
+    rows = []
+    orig = PF._SelfMoving._output_familiar
+
+    def agree(a, B):
+        return np.abs(np.mean(np.exp(1j * (a[None, :] - B)), axis=1))
+
+    def patched(self, learn):
+        fired = orig(self, learn)
+        w, regs, full = self.sub.w[0], self._registers(), np.ones(16, dtype=bool)
+        p, P = np.angle(w[16:32]), np.angle(w[0:16])
+        mat = [m for m in range(self.n_registers) if self.carved[m] and self.n_acc[m] >= self.n_mature]
+        ms = [self.key_match(p, full, regs[m]) for m in mat]
+        m = mat[int(np.argmax(ms))] if mat else -1
+        wd = cur["world"] or (T.make_bandit_world(seed) if kind == "life" else T.make_chain_world(seed))
+        pats = wd.cue_codes
+        amp = np.abs(w[32:]).reshape(self.n_registers, -1).mean(axis=1)
+        rows.append({"phase": cur["phase"], "learn": bool(learn), "fired": bool(fired), "match": round(max(ms, default=0.0), 3),
+                     "m": int(m), "engaged": int(np.argmax(amp)), "P_cue": int(np.argmax(agree(P, pats))),
+                     "P_agree": round(float(agree(P, pats).max()), 3), "L_cue": int(np.argmax(agree(p, pats))),
+                     "L_cue_agree": round(float(agree(p, pats).max()), 3), "L_code_agree": round(float(agree(p, self.codes).max()), 3),
+                     "key_m_cue": int(np.argmax([self.key_match(c, full, regs[m]) for c in pats])) if m >= 0 else -1,
+                     "key_m_cue_match": round(float(max(self.key_match(c, full, regs[m]) for c in pats)), 3) if m >= 0 else 0.0})
+        return fired
+
+    PF._SelfMoving._output_familiar = patched
+
+    def tag(fn, name):
+        def inner(*a, **k):
+            if name == "teach" and cur["phase"].startswith("train"):
+                return fn(*a, **k)                                   # a training episode keeps its phase
+            world = next(x for x in list(a) + list(k.values()) if hasattr(x, "cue_codes"))
+            which = next((x for x in a if isinstance(x, str) and x not in ("bandit", "supervised")), "")
+            cur["n"][name] = cur["n"].get(name, 0) + 1
+            prev = (cur["phase"], cur["world"])
+            cur["phase"], cur["world"] = f"{name}{cur['n'][name]}{':' + which if which else ''}", world
+            try:
+                return fn(*a, **k)
+            finally:
+                cur["phase"], cur["world"] = prev
+        return inner
+
+    GL.train = tag(GL.train, "train")
+    T.observe = tag(T.observe, "observe")
+    T.evaluate = tag(T.evaluate, "eval")
+    T.evaluate_chain = tag(T.evaluate_chain, "chain_eval")
+    GL.teach_one = tag(GL.teach_one, "teach")
+    GL.r1_decode = tag(GL.r1_decode, "r1")
+    T.CFG["eval_reps"] = 24
+    variant = "lv-resC-cal-L4-MV583-FEMSGR"
+    res = GL.part_life(seed, variant, "bandit", 96) if kind == "life" else GL.part_chain(seed, variant, "bandit", 96)
+    return kind, seed, res, rows
+
+
+def part7(workers):
+    jobs = [("life", 209), ("life", 211), ("chain", 210), ("chain", 213)]
+    out = {}
+    with mp.get_context("spawn").Pool(min(workers, len(jobs)), maxtasksperchild=1) as pool:   # fresh process per job
+        for kind, seed, res, rows in pool.imap_unordered(diag46_job, jobs):
+            ref = json.load(open(os.path.join(REC, "R", f"bandit_{kind}_{seed}.json")))
+            same = all(json.loads(json.dumps(res[k])) == ref[k] for k in res if k in ref)
+            out[f"{kind}_{seed}"] = rows
+            print(f"== {kind} {seed}: re-lived {'identically' if same else 'DIFFERENTLY'} to d260", flush=True)
+            ph = {}
+            for r in rows:
+                d = ph.setdefault(r["phase"].split("#")[0], [0, 0])
+                d[0] += 1
+                d[1] += int(r["fired"])
+            print("   fires by phase:", {k: f"{v[1]}/{v[0]}" for k, v in ph.items() if v[1]}, flush=True)
+            fr = [r for r in rows if r["fired"]]
+            if fr:
+                same_reg = np.mean([r["m"] == r["engaged"] for r in fr])
+                own_cue = np.mean([r["key_m_cue"] == r["L_cue"] for r in fr])
+                print(f"   fired checks: {len(fr)}; matched register = the engaged one {same_reg:.2f}; L's best world pattern "
+                      f"agreement median {np.median([r['L_cue_agree'] for r in fr]):.2f}, L's best code agreement median "
+                      f"{np.median([r['L_code_agree'] for r in fr]):.2f}; the matched key's cue = L's cue {own_cue:.2f}; "
+                      f"L's cue = P's cue {np.mean([r['L_cue'] == r['P_cue'] for r in fr]):.2f}", flush=True)
+                for r in fr[:6]:
+                    print("    ", r, flush=True)
+            nf = [r for r in rows if not r["fired"]]
+            print(f"   unfired checks: L code agreement median {np.median([r['L_code_agree'] for r in nf]):.2f}, "
+                  f"L world-pattern agreement median {np.median([r['L_cue_agree'] for r in nf]):.2f}", flush=True)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", default="1")
@@ -487,7 +628,10 @@ def main():
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     out = {"1": part1, "2": lambda: part2(a.workers), "3": lambda: part3(a.workers),
-           "4": lambda: part4(a.workers), "5": lambda: part5(a.workers)}[a.part]()
+           "4": lambda: part4(a.workers), "5": lambda: part5(a.workers), "6": part6,
+           "7": lambda: part7(a.workers),
+           "8": lambda: part6(os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d261_own_beat"),
+                              range(225, 233))}[a.part]()
     json.dump(out, open(os.path.join(OUT, f"derive_selfmoving_part{a.part}.json"), "w"), indent=1,
               default=lambda o: {str(k): v for k, v in o.items()} if isinstance(o, dict) else str(o))
 

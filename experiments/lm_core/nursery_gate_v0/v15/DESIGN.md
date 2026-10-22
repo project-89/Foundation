@@ -5704,3 +5704,114 @@ presentations per cue, parts life and chain. Arms: FEMSGR, and FEMSG as the matc
 If FEMSGR qualifies, a gate_life test follows (all parts, bandit) on the audit seeds 189-196, against d256's FEMSG row,
 and on fresh seeds 217-224 with FEMSG run beside it. That test is preregistered after this derivation and before its
 run. If FEMSGR does not qualify, the recognized beat fails as designed, and that is reported.
+
+Results (d260_recognized_beat: run.sh, derive_part6.log, derive_part7.log; held-out 209-216; bandit; 96 per cue;
+32 jobs).
+
+| seed | FEMSG: chain / A-only / B-only | FEMSGR: chain / A-only / B-only | R6 (FEMSGR) |
+|---|---|---|---|
+| 209 | 0.36 / 0.32 / 0.11 | 0.67 / 0.53 / 0.11 | no (margin 0.14) |
+| 210 | 0.06 / 0.20 / 0.25 | 0.68 / 0.20 / 0.23 | yes |
+| 211 | 0.16 / 0.04 / 0.35 | 0.07 / 0.02 / 0.35 | no |
+| 212 | 0.35 / 0.43 / 0.18 | 0.61 / 0.32 / 0.20 | yes |
+| 213 | 0.28 / 0.25 / 0.38 | 0.40 / 0.25 / 0.23 | no |
+| 214 | 0.20 / 0.04 / 0.11 | 0.93 / 0.15 / 0.12 | yes |
+| 215 | 0.62 / 0.50 / 0.32 | 0.79 / 0.71 / 0.30 | no (margin 0.08) |
+| 216 | 0.52 / 0.70 / 0.26 | 0.81 / 0.73 / 0.27 | no (margin 0.08) |
+
+- **(a) fails:** R6 holds on 3/8 seeds (FEMSG 0/8).
+- **(b) fails:** the seed-mean read changes are A after A -0.020, A after restart -0.019, B after B +0.050 and A
+  after B -0.0304, which misses the bar by 0.0004. Per seed, the changes run from -0.40 to +0.52.
+- **(c) holds:** R5 1/8 against 1/8; training success A +0.009, B +0.041.
+
+**By the declared rule, the recognized beat fails as designed.**
+
+**What the gate did (its logs).**
+- **At the test it recognized as designed.** CHAIN x reads fired 90-95 times in 96 on every seed, at a median match
+  of 0.92-0.94 (bar 0.583). A-only x reads fired 0 times in 96 everywhere, B-only 0-5.
+- **Prediction 1 was wrong: the gate fired while the organism learned.**
+  - CHAIN training: 23-146 of 768 presentations (3-19%).
+  - A-only training: 0-3 of 384; B-only training: 0-19 of 384.
+  - The life: 7-235 of 1930 learning presentations and 0-196 of 1584 evaluation presentations.
+- **Every fire changes the trajectory, so the lives diverged.** Where training never fired, the organisms are
+  identical to FEMSG's (A-only on 210 and 213). A few fires changed them: A-only on 209 went from 0.32 to 0.53 after
+  3 training fires.
+
+**Diagnostic** (derive_selfmoving.py --part 7, plus seed 212's life; no rule). Five organisms were re-lived
+identically to d260, with every gate check recorded: the phase of the protocol, the world pattern on P and on L, and
+the register that matched.
+1. **Intrusions** (CHAIN organisms 210 and 213).
+   - Nearly all their training fires came during B' (117/384 and 21/384), as an o_i was presented.
+   - L held ANOTHER stored outcome pattern. Its agreement with the best world pattern had a median of 0.78 and 0.94
+     (about 0.4 by chance); L held the presented cue's own pattern in only 20% and 6% of fires.
+   - That pattern's own register recognized it (93% and 100%), but it was the most active register in only 7% and 4%.
+   - Only A' writes outcome patterns onto L, through x's answers, so an x register was driving L: an output attractor
+     that ignited without the presented cue evoking it. B-only organisms (no A') fired 0-19 times.
+2. **Answers that match a key** (lives 209, 211, 212).
+   - The fires concentrated on particular cues' reads, with L an action code (agreement median 0.94-0.96).
+   - On 212, 131 of the 171 evaluation fires came on cue 3's reads, and one register (7) matched every one of them.
+   - A code can reach a mature key's bar. Seed 214's world has a code-cue pair at 0.642. On 212, register 7's key
+     matches cue 3 at only 0.704 and cue 3's answer code at 0.62-0.68. How that key acquired code-like structure was
+     not traced.
+
+Reading:
+1. **Recognition separates at the test.** A chained thought is recognized (about 0.93 against 0.583), and the control
+   organisms stay silent. Where training was undisturbed, the beat chains: 210 went from 0.06 to 0.68 and 214 from
+   0.20 to 0.93.
+2. **The canon's condition has two halves, and 11.46 kept one.**
+   - The canon's first beat ran with only the presented cue's registers attached (famC), so its output was what the
+     cue evoked.
+   - In one living trajectory every register stays connected. L can then hold another memory's output (an
+     intrusion), or an answer code that happens to match a key.
+   - The gate rightly finds both familiar, and the beat follows them away from the presented cue. In learning, the
+     reward is then credited to the wrong presentation.
+3. **Intrusions are a finding about the organism itself, with or without a beat.** After A', output patterns written
+   strongly onto L form self-exciting loops with their registers through the Hermitian answer couplings. These loops
+   ignite when L is otherwise undriven. Whether they also slow FEMSG's B' learning was not measured.
+4. **Next (11.47): both halves, in terms already used.**
+   - (i) The output must be the presented cue's own memory speaking: the routed register recognizes L through its
+     answer couplings, at its acceptance bar. This excludes intrusions.
+   - (ii) Familiarity is judged on what would re-enter: the cancelled residual, at full-cue scale. Answer codes leave
+     no residual (11.43's reafference filter), so they are excluded.
+   - No new numbers are needed. The derivation uses fresh held-out seeds 225-232; 217-224 stay reserved for a test.
+
+## 11.47 The beat that follows the cue: the canon's whole condition (arm FEMSGR2; rule committed before its numbers)
+
+From 11.46's diagnostic, within the experiment Michael asked for (2026-10-22: "ok lets do the next run experiment").
+
+**The mechanism** (physical_filing._SelfMoving._output_own_familiar; FEMSGR2 = FEMSGR with relay_own). The beat runs
+iff both of these hold:
+- **OWN.** The routed register (the presentation's race winner) is carved, and L's pattern drives it back through its
+  answer couplings at its acceptance bar: mean over its units of |C[u, L] e^{i theta_L}| / (|C[u, L]| 4) >= v_write.
+  This is FamiliarityGate's keyMatch on the L side.
+- **RE-ENTRY RECOGNIZED.** The cancelled residual r of L's pattern drives some mature register at the scale of a full
+  16-site cue: mean over its units of |C[u, P] r| / (|C[u, P]| 4) >= v_write.
+
+The beat itself is unchanged: released, gain 8, 800 steps, cancelled, kappa 0. The gate adds no new number and draws
+no random numbers. A never-firing FEMSGR2 lives FEMSG's life bit for bit: the quick smoke on dev seed 101 matched in
+every field, and 11.46's path re-ran bit for bit.
+
+**Before the numbers.**
+1. **Learning.** Condition (i) excludes intrusions: L is then another register's output, which the routed register
+   does not recognize as its own, and a newly carved register's answers are near zero. Condition (ii) excludes answer
+   codes, whose residual is about 0. Predicted: under 1% of learning presentations fire; most lives are identical to
+   FEMSG's; the read changes stay within 0.01.
+2. **The chain test.** x's register's own answer is o's pattern, written by A', so (i) passes. o's residual keeps about
+   0.87 of its norm, and o's mature key matches it near 0.9 at full scale, so (ii) passes. Predicted: the gate fires
+   on >= 80% of CHAIN x reads, and A-only and B-only stay about 0.
+3. **Chain direct.** Where B' learning is undisturbed, it should come near the harness hop (FEMSG's hop was 0.72-0.98
+   on 209-216). R6 can still fail where A-only is high, that is, where x's own outcome pattern happens to decode as
+   a(o) (0.70 on 216).
+4. **The risk.** The routed register's answer match may fall below the bar on some chained reads, since L is a
+   settled, noisy copy of the answer.
+
+**Derivation (held-out seeds 225-232, never used).** As in 11.46: gate_life with bandit teaching, parts life and
+chain, FEMSGR2 against FEMSG, 96 per cue, 32 jobs (d261_own_beat). Scored by derive_selfmoving.py --part 8.
+
+**Rule (declared before the numbers).** 11.46's rule, unchanged:
+- (a) R6 holds on >= 6/8 seeds;
+- (b) each life read's seed-mean change is >= -0.03;
+- (c) R5 passes on at least as many seeds as FEMSG, and training success changes by >= -0.03.
+
+If FEMSGR2 qualifies, a preregistered gate_life test follows (all parts, bandit) on 189-196 and fresh 217-224. If it
+does not, it fails as designed.

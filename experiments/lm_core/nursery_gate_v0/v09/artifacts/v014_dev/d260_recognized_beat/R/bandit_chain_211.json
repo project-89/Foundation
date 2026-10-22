@@ -1,0 +1,158 @@
+{
+ "chain": 0.07291666666666667,
+ "chain_hop": 0.36458333333333337,
+ "chain_beats_train": {
+  "learn": {
+   "checks": 768,
+   "fired": 146,
+   "match_q10_50_90": [
+    0.239,
+    0.392,
+    0.695
+   ]
+  },
+  "eval": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  }
+ },
+ "chain_beats_x": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 94,
+   "match_q10_50_90": [
+    0.9,
+    0.934,
+    0.951
+   ]
+  }
+ },
+ "chain_beats_hop": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 22,
+   "match_q10_50_90": [
+    0.335,
+    0.452,
+    0.64
+   ]
+  }
+ },
+ "a_only": 0.020833333333333332,
+ "a_only_hop": 0.3020833333333333,
+ "a_only_beats_train": {
+  "learn": {
+   "checks": 384,
+   "fired": 1,
+   "match_q10_50_90": [
+    0.235,
+    0.336,
+    0.471
+   ]
+  },
+  "eval": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  }
+ },
+ "a_only_beats_x": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.255,
+    0.325,
+    0.503
+   ]
+  }
+ },
+ "a_only_beats_hop": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.268,
+    0.408,
+    0.484
+   ]
+  }
+ },
+ "b_only": 0.3541666666666667,
+ "b_only_hop": 0.34375,
+ "b_only_beats_train": {
+  "learn": {
+   "checks": 384,
+   "fired": 19,
+   "match_q10_50_90": [
+    0.193,
+    0.297,
+    0.45
+   ]
+  },
+  "eval": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  }
+ },
+ "b_only_beats_x": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 5,
+   "match_q10_50_90": [
+    0.173,
+    0.297,
+    0.432
+   ]
+  }
+ },
+ "b_only_beats_hop": {
+  "learn": {
+   "checks": 0,
+   "fired": 0,
+   "match_q10_50_90": null
+  },
+  "eval": {
+   "checks": 96,
+   "fired": 0,
+   "match_q10_50_90": [
+    0.241,
+    0.318,
+    0.393
+   ]
+  }
+ },
+ "seed": 211,
+ "variant": "lv-resC-cal-L4-MV583-FEMSGR",
+ "teach": "bandit",
+ "part": "chain",
+ "per_cue": 96,
+ "seconds": 174.2
+}

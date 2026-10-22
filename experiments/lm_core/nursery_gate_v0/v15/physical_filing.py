@@ -1309,6 +1309,8 @@ class _SelfMoving:
     whole. A fixed linear filter on the re-entrant path: no threshold, no decision.
     relay_gate (11.46, the canon's condition restored): the beat runs only when the output pattern is FAMILIAR
     (_output_familiar); otherwise there is no beat and the read is the recall window's.
+    relay_own (11.47, the canon's whole condition): the output pattern must also be the presented cue's own memory
+    speaking, and familiarity is judged on what would re-enter (_output_own_familiar).
     With relay_steps 0 and kappa 0 the arm is its base arm, bit for bit."""
     fatigue_kappa = 0.0
     fatigue_tau = 10.0
@@ -1319,6 +1321,7 @@ class _SelfMoving:
     relay_clamp = False
     relay_cancel = False
     relay_gate = False
+    relay_own = False
 
     def __post_init__(self):
         super().__post_init__()
@@ -1331,9 +1334,38 @@ class _SelfMoving:
         if self.relay_steps > 0 and self.relay_gain > 0.0:
             so = getattr(self, "_search_out", None)
             self._pre_beat = None if so is None else so[0].copy()      # instrumentation only (11.43 diagnostic)
-            if not self.relay_gate or self._output_familiar(learn):
+            if not self.relay_gate or (self._output_own_familiar(learn, win) if self.relay_own
+                                       else self._output_familiar(learn)):
                 self._relay_beat(rng, cue, mask)
         return win
+
+    def _output_own_familiar(self, learn, win) -> bool:
+        """THE CANON'S WHOLE CONDITION (11.47, from 11.46's diagnostic). The beat runs iff both hold:
+        - OWN: L's pattern is the presented cue's own memory speaking. The routed register `win` is carved, and L drives
+          it back through its answer couplings at its acceptance bar: FamiliarityGate's form on the L side,
+          mean over its units of |C[u, L] e^{i theta_L}| / (|C[u, L]| 4) >= v_write. The canon's first beat ran with only
+          the cue's own registers attached (famC); in one living trajectory every register stays connected, and 11.46
+          found other registers' outputs intruding on L. This excludes them.
+        - WHAT RE-ENTERS IS RECOGNIZED: the cancelled residual r of L's pattern (11.43's filter, the part of L outside the
+          motor vocabulary) drives some MATURE register at its acceptance bar, at the scale of a full 16-site cue:
+          mean over its units of |C[u, P] r| / (|C[u, P]| 4) >= v_write. A committed answer leaves r ~ 0 and is never
+          recognized (11.46's answer-key coincidences); a stored outcome keeps ~0.87 of its norm.
+        No new number; no random numbers. Each check is logged: (learning?, fired?, own match, re-entry match)."""
+        org, regs = self.organism, self._registers()
+        Lu, P = np.arange(16, 32), np.arange(0, 16)
+        d = np.exp(1j * np.angle(self.sub.w[0, 16:32]))
+        A = org.C[np.ix_(regs[win], Lu)]
+        own = float(np.mean(np.abs(A @ d) / (np.linalg.norm(A, axis=1) * 4.0 + 1e-12)))
+        Q = np.linalg.qr(np.exp(1j * np.asarray(self.codes)).T)[0]
+        r = d - (d @ np.conj(Q)) @ Q.T
+        best = 0.0
+        for m in range(self.n_registers):
+            if self.carved[m] and self.n_acc[m] >= self.n_mature:
+                K = org.C[np.ix_(regs[m], P)]
+                best = max(best, float(np.mean(np.abs(K @ r) / (np.linalg.norm(K, axis=1) * 4.0 + 1e-12))))
+        fired = bool(self.carved[win]) and own >= self.v_write and best >= self.v_write
+        self.__dict__.setdefault("_beat_log", []).append((bool(learn), bool(fired), round(own, 4), round(best, 4)))
+        return fired
 
     def _output_familiar(self, learn) -> bool:
         """THE CANON'S CONDITION ON THE BEAT (11.46; StoreIndexRead.reentrantRead's famP, d172: 'its output pattern is
@@ -1401,6 +1433,17 @@ class LVAddressCcalL4MV583FEMSGR(_SelfMoving, LVAddressCcalL4MV583FEMSG):
     relay_steps = 800
     relay_cancel = True
     relay_gate = True
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGR2(_SelfMoving, LVAddressCcalL4MV583FEMSG):
+    """11.47: FEMSGR with the canon's whole condition: the beat runs only when L's pattern is the routed register's own
+    output AND its cancelled residual is recognized by a mature register (_output_own_familiar)."""
+    relay_gain = 8.0
+    relay_steps = 800
+    relay_cancel = True
+    relay_gate = True
+    relay_own = True
 
 
 @dataclass

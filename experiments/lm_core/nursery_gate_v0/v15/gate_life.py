@@ -103,9 +103,11 @@ def beat_summary(entries):
     how many fired, and the quantiles of the best mature key match of L's pattern). Arms without the gate log nothing."""
     out = {}
     for tag, lf in (("learn", True), ("eval", False)):
-        m = np.array([x[2] for x in entries if x[0] == lf])
-        out[tag] = {"checks": int(len(m)), "fired": int(sum(1 for x in entries if x[0] == lf and x[1])),
-                    "match_q10_50_90": [round(float(q), 3) for q in np.quantile(m, [0.1, 0.5, 0.9])] if len(m) else None}
+        e = [x for x in entries if x[0] == lf]
+        q = lambda i: [round(float(v), 3) for v in np.quantile([x[i] for x in e], [0.1, 0.5, 0.9])] if e else None
+        out[tag] = {"checks": len(e), "fired": int(sum(1 for x in e if x[1])), "match_q10_50_90": q(2)}
+        if e and len(e[0]) > 3:                  # 11.47 logs (learning?, fired?, own match, re-entry match)
+            out[tag]["reentry_q10_50_90"] = q(3)
     return out
 
 
