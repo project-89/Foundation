@@ -5617,3 +5617,28 @@ Reading:
    matters more than how far the clamp yields. A stage that completes stored patterns and rejects unstructured ones
    would act on that (biology: autoassociative completion on the re-entrant path). This is a new mechanism, left for
    Michael's call.
+
+## 11.45 Lived from birth, the cancelled beat stops reward learning (one seed; a lab recording, not a test)
+
+The lab recorded gate_life.part_chain for audit seed 191 twice.
+- **Plain FEMSG.** A re-live of d256, bit for bit: chain 0.656, hop 0.979, A-only 0.625, B-only 0.198, identical to
+  the original.
+- **FEMSGH with 11.43's nearest miss on from birth.** The cancelled beat, clamp released, gain 8, 800 steps, kappa 0.
+  `lab/runs/20261022-014843-chain-seed-191-with-the-cancelled-beat-11-43*`, recorded with `engine.record --mech`.
+
+| seed 191 chain organism | B' training reward by quarter (o -> a, reward only) | chain direct | harness hop |
+|---|---|---|---|
+| without the beat | 0.55, 0.90, 0.96, 0.93 | 0.656 | 0.979 |
+| with the cancelled beat from birth | 0.33, 0.32, 0.33, 0.41 | 0.354 | 0.302 |
+
+Reading (one seed, so a caution, not a result):
+1. **The beat breaks learning, not only reading.** A newborn's answers are all uncertain, and the 11.43 diagnostic
+   showed the beat damages exactly those. Under reward the action taken is the post-beat one, so successes become
+   near-random and the learning signal is lost. The EP windows also start from the post-beat state.
+2. **11.41-11.43 measured copies.** The mechanism was added after training, and the lived condition was never derived,
+   since no setting qualified. Copies understate the cost. Any further beat must be derived LIVED, from birth through
+   training, on the whole organism (Michael's standing rule: judge the unified organism, gate_life).
+3. **It points the same way as 11.43's diagnostic and 11.44.** A beat should relay nothing when the mouth holds
+   nothing recognizable. Completion of stored patterns on the re-entrant path would do that by construction. So
+   would, more simply, a read taken before the beat, with the beat as post-decision thinking. That is a design
+   choice for Michael.
