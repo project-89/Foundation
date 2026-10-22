@@ -5204,3 +5204,105 @@ Findings:
 3. **Growth:** a register added when none is free (capacity, and room late in life).
 4. **R4's two B seeds:** trace first.
 5. **Generalization (G2):** later. It needs a compositional mechanism, not filing.
+
+## 11.40 A model panel from first principles, and a false-negative review (reviews/2026-10-21_model_panel/)
+
+Michael (2026-10-21) asked for the perspectives of older models (Opus 4.5-4.8, Fable 5, 5.1): "I think we likely are
+just missing something if we think through from first principles." He also said: "We may also want to review and test
+things that previously may have been judged failing, as sometimes we get false negatives as much as false positives."
+
+**Method.**
+- **Round 1:** six pinned, tool-less Claude Code sessions (`claude -p --model <id> --tools ""`), all given the same
+  self-contained brief (organism_brief.md).
+- **Round 2,** with read-only repository access (Read/Grep/Glob):
+  - A: Opus 4.8 stress-tests the proposals against the canon;
+  - B: Fable 5.1 (subagent) reviews false negatives in v0.15;
+  - C: Opus 4.7 reviews false negatives in v09-v14, W1 and the parent repository.
+- The verbatim reports are in reviews/2026-10-21_model_panel/.
+
+**Round 1, unanimous diagnosis:** the organism is a gradient flow that settles once and is read out. Everything that
+needs the state to MOVE (explore, revise, chain, think) was exported to the harness. Fable 5.1: "The harness is not
+scaffolding around the organism. It is the organism's cognition, and the physics is its lookup table."
+
+Convergent proposals:
+1. Close the sensorimotor loop inside the trajectory (6/6).
+2. A slow variable that makes settled states let go: adaptation, giving itinerant or latching dynamics (both Fables).
+3. Error as local temperature: protection is a cold basin, revision a reheat (5/6).
+4. Distributed codes with a softer winner-take-all (6/6, in some form).
+5. Composition as phase multiplication by three-wave couplings (4/6).
+
+Dissents:
+- Reward-only teaching is a cause of failure, not only a constraint (4.7).
+- Memory should live in the trajectory (4.8).
+- A field version will regress before it surpasses (Fable 5).
+- An outcome is a sensation and belongs on P (Fable 5.1).
+
+**Round 2.**
+- **A (design).** Proposals 1 and 2 are the live, canon-legal, unbuilt pair.
+  - The relay must be a DRIVE term: v05/organism.py masks every P <-> L coupling.
+  - Keep lam* = 4 (11.20) and encoding-mode routing (11.28).
+  - Keep EP exact by freezing adaptation and the relay during writes, the learning windows of 11.15.
+  - Proposal 3 has a canon correspondence but no substrate realization. 4 is contradicted by 11.20. 5 was tried as
+    v0.6's T (at chance).
+  - Designed experiment, FEMSG-RA: an output -> sensory relay drive plus per-register adaptation. kappa is set so
+    fatigue cuts the incumbent's drive by > 25% (from the 1.33 margin of 11.35), with tau_a about 2 settles. Predicted
+    R6 direct >= 0.50 and >= +0.15 over max(A-only, B-only) on >= 6/8, with R1-R4 within ±1 seed.
+- **B (v0.15 false negatives).** Ranked re-tests:
+  1. The evidence gate under the Gate. FEMS (no gate) and FEMSG2 (the canon gate) are re-run under bandit. Under bandit
+     the gate fires ~250 times per life (held 121, refiled 122 on 189), freezing registers that matured before reward
+     found their action.
+  2. The clear on the canon gate.
+  3. Birth keys 0.03 with encoding mode (11.20's routing loss came from the L feedback encoding mode removed).
+  4. The register-referenced nudge (d182b; its cost was a conflict with a store FEMSG does not have).
+  5. The triad organ with its write masked (11.2: the unmasked write was never fixed).
+  - Possible FALSE POSITIVES: d250's retention (it protects against a supervised-only failure); bandit R5's single
+    pass (seed 191: the cue was probably never learned under its old rule); encoding mode (thin evidence); R1 (it
+    decodes the routing choice, near-tautological).
+- **C (earlier legs).** Ranked re-tests:
+  1. The triad organ on the living organism (v06-organ ran with the hidden population silenced and no re-entry).
+  2. T depression gated to the routed register's triads (W1 ran it global).
+  3. K_successor (parent journal exp93/exp112: declined, never re-derived; DelayedSuccessorEligibility.lean and
+     RewardCreditAlignment.lean never opened).
+  4. Growth with softer inhibition (v09 D2/D5 confounded by hard WTA and a one-presentation trigger).
+  5. v10's identity reopen gate with adaptation instead of CUSUM.
+- **Disagreements.**
+  - lam: A says 11.20 contradicts softening it; C says growth was confounded by the hard WTA.
+  - The triad: A calls it a negative; B and C call it confounded (the unmasked write, the organ-only arm, no
+    re-entry).
+
+**Plan (Michael to confirm beyond step 1):**
+1. The gate under the Gate (B1). Cheap, and it decides the base organism.
+2. The self-moving organism (A's FEMSG-RA, on the base chosen in step 1).
+3. The cheap false-negative re-tests: birth keys with encoding mode; the register-referenced nudge; the masked triad.
+4. K_successor, derived from the parent repository.
+
+#### d257: the evidence gate under the Gate (step 1; predictions committed before the run)
+
+Arms, run reward-only (bandit) through gate_life:
+- FEMSG (d250, the baseline);
+- FEMS (d249, no gate; never run under the Gate);
+- FEMSG2 (11.33: the canon reset, open until a success, every failure counts).
+
+Setup:
+- Seeds 189-196 (the d256 seeds; the arms are paired).
+- Parts: life and controls. FEMSG's controls are d256's, the same arm.
+- gate_life now also records, without changing the life, a SIDE COPY that continues the revised cue's practice to 20
+  and 40 episodes (the 11.34 characterization), and the changed cue's accuracy on its OLD rule before revision (the
+  seed 191 question). R5 is still scored at 10 episodes, as in d256.
+
+Declared predictions:
+- **Z0, reproduction:** FEMSG's life reproduces d256 in every scored field.
+- **Z1:** FEMS's R5 >= 4/8. Under reward only, failures explore, and with no supersede a collision costs a depress, not
+  a rewrite.
+- **Z2:** FEMSG2's R5 >= FEMSG's + 2.
+- **Z3:** FEMS keeps A, with A after B - A_pre >= 0.80 x gain on >= 7/8. The gate's protection is not needed under
+  reward only.
+- **Z4:** FEMS learns B >= 0.70 on >= 7/8 (FEMSG: 6/8).
+- **Reported:** the new-rule score after 20 and 40 episodes per arm; the old-rule accuracy before revision; the gate
+  counters.
+
+Reading:
+- If Z1, Z3 and Z4 hold, the evidence gate is a supervised-only protection, and the base organism under the Gate should
+  drop it.
+- If only Z2 holds, the gate stays, in its canon form.
+- If none holds, revision under reward needs more than the gate's statistics (the race of 11.35, and adaptation).

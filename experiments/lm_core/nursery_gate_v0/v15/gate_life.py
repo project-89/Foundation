@@ -161,6 +161,14 @@ def part_life(seed, variant, teach, per_cue):
     _, pB = T.evaluate(sc, w2, "B", 1)
     after = {**pA, **pB}
     others = [c for c in before if c != c_star]
+    longer = {}                                  # 11.40: more practice on a COPY; the life itself is unchanged
+    side = pickle.loads(pickle.dumps(sc))
+    srng = np.random.default_rng([seed, 404])
+    for upto in (20, 40):
+        for _ in range(upto - (10 if upto == 20 else 20)):
+            noisy, mask = w2.present(c_star, srng, 1)
+            teach_one(side, teach, w2, c_star, noisy[0], mask[0])
+        longer[str(upto)] = T.evaluate(side, w2, "A", 0)[1][c_star]
     delay(sc)
     sc = restart(sc, [seed, 303, 3])
     _, pA2 = T.evaluate(sc, w2, "A", 0)
@@ -169,7 +177,8 @@ def part_life(seed, variant, teach, per_cue):
                        "new_rule": after[c_star], "others_mean_abs_change": float(np.mean([abs(after[c] - before[c])
                                                                                           for c in others])),
                        "worst_drop": float(max(before[c] - after[c] for c in others)),
-                       "new_rule_after_restart": pA2[c_star], "old_rule_after_restart": pOld[c_star]}
+                       "new_rule_after_restart": pA2[c_star], "old_rule_after_restart": pOld[c_star],
+                       "old_rule_before": perA[c_star], "new_rule_after_more_practice": longer}
     wc = replace(T.make_chain_world(seed), action_codes=world.action_codes)
     T.observe(sc, wc, wc.cues("x"), per_cue, rng)
     train(sc, wc, wc.cues("o"), per_cue, rng, teach)
@@ -317,6 +326,10 @@ def score(out_dir, seeds):
             print(f"        B {np.round(g('life', 'B_after_B'), 2).tolist()} A after B {np.round(g('life', 'A_after_B'), 2).tolist()}")
             print(f"        revise new {[round(x['new_rule'], 2) for x in rv]} others {[round(x['others_mean_abs_change'], 2) for x in rv]} "
                   f"after restart new {[round(x['new_rule_after_restart'], 2) for x in rv]} old {[round(x['old_rule_after_restart'], 2) for x in rv]}")
+            if all("old_rule_before" in x for x in rv):
+                print(f"        changed cue on its OLD rule before revision {[round(x['old_rule_before'], 2) for x in rv]}; "
+                      f"new rule after 20 / 40 practice episodes {[round(x['new_rule_after_more_practice']['20'], 2) for x in rv]} / "
+                      f"{[round(x['new_rule_after_more_practice']['40'], 2) for x in rv]}")
             print(f"        chain in life direct {np.round(g('life', 'chain_in_life'), 2).tolist()} hop "
                   f"{np.round(g('life', 'chain_in_life_hop'), 2).tolist()}; R1 decode "
                   f"{[round(R[('life', s)]['R1']['decode'], 2) for s in seeds if ('life', s) in R]}")
