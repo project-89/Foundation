@@ -5529,3 +5529,34 @@ reads). The span includes every global rotation, so MOUTH's invariance is respec
   max(-dA, -dB), then to the smaller gain.
 - Lived, the chosen setting must meet the same criteria. If it does, a gate_life test is preregistered on 189-196
   plus fresh seeds before that run. If no setting qualifies, the cancelled beat fails as designed.
+
+Part 4 results (commit dd6ffb9b4; d258_selfmoving/derive_selfmoving_part4.log; 16 jobs, held-out 201-208, 96 per cue,
+reward-only). Mechanisms off reproduce parts 2-3 exactly.
+
+| cancelled beat | kappa 0 | kappa 0.65 |
+|---|---|---|
+| released, gain 4 | chain 0.01-0.80, R6-style 2/8, dA -0.003, dB -0.016 | 0.27-0.95, 5/8, dA -0.016, dB -0.043 |
+| released, gain 8 | **0.39-0.97, 6/8, dA +0.000, dB -0.034** | **0.45-0.99, 7/8**, dA -0.021, dB -0.075 |
+| kept, gain 4 | 0/8, dA +0.006, dB +0.001 | 0/8, dA -0.016, dB -0.025 |
+| kept, gain 8 | 0/8, dA +0.003, dB +0.003 | 0/8, dA -0.016, dB -0.029 |
+
+**By the declared rule no setting qualifies, so the cancelled beat fails as designed and nothing was lived.** The
+nearest miss is released gain 8 at kappa 0: R6-style 6/8 with A unchanged, but B -0.034 against the bar of -0.03. The
+rule is not relaxed after the fact.
+
+Reading:
+1. **Cancellation removes most of the read cost, and chaining rises with it.** At the released beat that chains, the
+   B cost falls from -0.19 (11.41, uncancelled gain 4) to -0.034 (cancelled gain 8). A does not move (+0.000), and
+   chaining reaches 6/8 (7/8 with adaptation). A committed answer re-enters nothing, as derived. The remaining cost
+   sits where the prediction put it: B is learned only to 0.68, so its uncertain reads leave an off-code residual,
+   which re-enters.
+2. **With the clamp kept, the cancelled beat never chains.** Its residual (~0.87 g) does not displace the clamped
+   incumbent, as in 11.42 below the clamp. So the kept beat's gain-8 chaining in 11.42 (5/8 at kappa 0.65) needed the
+   motor component: it moved the state by disrupting the incumbent, not by handing it to o. The released clamp is
+   what lets a thought take the senses.
+3. **Adaptation trades reads for chaining here as well** (6/8 -> 7/8 at B -0.034 -> -0.075). With the clamp released,
+   a tired incumbent is easy to displace for every read, not only the chained ones.
+4. **Not run, proposed:** a diagnostic of which B reads the cancelled beat changes: the MOUTH margin before the beat,
+   flips right->wrong and wrong->right. It tests reading 1 directly and spends no new rule on these seeds. A further
+   mechanism derivation should wait for Michael and, when it comes, use fresh held-out seeds: 201-208 have now chosen
+   among four mechanism families (11.41-11.43).
