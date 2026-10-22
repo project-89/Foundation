@@ -229,6 +229,11 @@ export class PhysicsView {
       ["Q_NPD", c.Q_NPD, "nested depth on the quotient"], ["I_E", c.I_E, "energy alignment −H/H_max (bonds)"],
       ["register lock", c.hidden_block_lock, "mean |Σ e^{iθ}| within registers"], ["registers locked", c.hidden_blocks_locked, "lock ≥ τ_PLM = 0.303"],
     ];
+    if (ep && ep.obs && ep.obs.structural) this._st = { k: ep.k, ...ep.obs.structural };   // computed every 8th episode
+    const st = this._st;
+    if (st) rows.push(["NPD_spec", st.full_NPD_spec, `1 + significant eigengaps of the |C| Laplacian (npd.rs; episode ${st.k})`],
+      ["effective rank", st.full_effective_rank, `exp(spectral entropy) of the |C| Laplacian (episode ${st.k})`],
+      ["Q NPD_spec", st.Q_NPD_spec, "the same on the quotient"]);
     this.canonBox.append(h("table", { class: "prose", style: { width: "100%", fontSize: "12px", borderCollapse: "collapse" } },
       h("tbody", {}, ...rows.map(([k, v, note]) => h("tr", {}, h("td", { style: { padding: "4px 8px 4px 0", color: "var(--text)" } }, k),
         h("td", { class: "mono", style: { padding: "4px 8px", textAlign: "right", color: "var(--text)" } }, typeof v === "number" ? fmt(v, 3) : String(v ?? "–")),

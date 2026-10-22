@@ -158,7 +158,8 @@ class Session:
     # -- the organism
     def new_organism(self, cfg):
         if self.run is not None:
-            self.run.close("complete")
+            self.track.close_implicit()
+            self.run.close_or_discard("complete")
         self.cfg.update(cfg)
         c = self.cfg
         seed, variant = int(c["seed"]), c["variant"]
@@ -389,10 +390,10 @@ def session_main(cmd_q, out_q, cfg=None):
     import sys
     s = Session(cmd_q, out_q, cfg)
 
-    def bye(*_):                                    # a stopped server closes the live run cleanly
+    def bye(*_):                                    # a stopped server closes the live run (or drops it if empty)
         if s.run is not None:
             s.track.close_implicit()
-            s.run.close("stopped")
+            s.run.close_or_discard("stopped")
         sys.exit(0)
     signal.signal(signal.SIGTERM, bye)
     s.loop()

@@ -164,6 +164,16 @@ class RunWriter:
             tw.flush()
         self.save()
 
+    def close_or_discard(self, status="complete"):
+        """Close the run, or remove it if it recorded nothing (a live session nobody played with)."""
+        if all(tw.n_episodes == 0 and tw.n_frames == 0 for tw in self.tracks):
+            for tw in self.tracks:
+                tw.close()
+            shutil.rmtree(self.dir, ignore_errors=True)
+            return None
+        self.close(status)
+        return self.id
+
     def close(self, status="complete", results=None, error=None):
         for tw in self.tracks:
             tw.close()
