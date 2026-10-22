@@ -84,4 +84,13 @@ overpredict displacement badly (80% against the 11.5% observed), so it decides o
 
 In the Observatory, grow a FEMSGH organism (A new organism, variant FEMSGH; the chain world is a good choice) to enable the Self-moving (11.41–11.43) controls: Adaptation κ, Relay gain, Beat length, and the clamp kept and cancel motor switches. The timeline shows the beat as its own phase, right after recall.
 
-The Runs view holds a recording of seed 191's chain organisms with the cancelled beat on from birth (gain 8, 800 steps). It is a visualization, not a test. Open the chain organism and step to an evaluation of an x cue. You see x's register win the race, the mouth show o's pattern, the beat relay it to the senses, o's register take over, and the mouth settle on a(o): a chain carried by the trajectory itself. The Experiments view has 11.41–11.44 in full, with their rules and tables.
+The Runs view holds two recordings of seed 191's chain organisms:
+- the plain organism, a bit-for-bit re-live of d256;
+- the same organisms with the cancelled beat on from birth (gain 8, 800 steps). It is a recording, not a test.
+
+Compare them and watch what the beat does to a newborn. Its answers are all uncertain, the beat relays their residual,
+and the post-beat action, the one rewarded or not, is close to random. B' training reward stays at 0.33–0.41 against
+0.55–0.96 without the beat, and chaining is worse, not better: 0.35 against 0.66 (DESIGN 11.45).
+
+The copies of 11.41–11.43, with the beat added after training, had hidden this. The lesson is the program's standing
+rule: judge a mechanism on the whole organism, lived from birth. The Experiments view has 11.41–11.45 in full.
