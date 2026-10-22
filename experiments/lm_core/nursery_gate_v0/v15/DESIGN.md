@@ -5149,3 +5149,58 @@ Earned sentences:
 
 Run: run.sh in d256_gate_life (one runner, 8 workers; about 1.5 h, bandit first). Score:
 `gate_life.py --score --seeds 189,...,196`.
+
+**Results** (commit 7a66af5d8; d256_gate_life/score.txt and the 112 job files). This is the Gate row for the living
+physical organism. A rung needs all 8 seeds.
+
+| rung | bandit (THE GATE) | supervised (v0.15 protocol) |
+|---|---|---|
+| R1 the state identifies the cue | **8/8** (decode 1.00) | 8/8 |
+| R2 learns A | **8/8** (A 0.89-1.00; frozen 0.22-0.31, shuffled 0.10-0.49) | 8/8 |
+| R3 delay, kill and restart from bytes | **8/8** (A identical after restart; reset control 0.20-0.31) | 8/8 |
+| R4 learns B, keeps A | 6/8: B 0.61 and 0.67 on 192 and 195; A after B >= 0.92 everywhere | 7/8 |
+| R5 revises, no resurrection | 1/8: new rule 0.00 on six seeds; after restart the old rule is back (0.58-1.00) on five | 5/8 |
+| R6 chain, fresh organism | 1/8: direct 0.09-0.66, no better than A-only (0.06-0.67); harness hop 0.61-0.98 | 1/8 (hop 0.83-0.97) |
+| R6 chain, later in the same life | 0/8 (all 16 registers carved by then) | 0/8 |
+| A12 | **8/8** (A24 0.33-0.73) | 7/8 (A24 0.27-0.52) |
+| G1 held-out (not a rung) | 7/8 (0.35-0.69) | 6/8 |
+| G2 held-out (not a rung) | 0/8: 0.01-0.15, BELOW chance | 0/8 |
+| near copies, A kept (reported) | 0.47-0.78 | 0.11-0.70 |
+
+- **The highest rung passed on every seed is R3, under both protocols.** Neither earned sentence is earned. v0.13's
+  controller-heavy organism earned sentence 1, narrowed.
+- This organism carries the physics instead: routing, isolation and memory are in the substrate, along one
+  continuous trajectory.
+
+Against the stated expectations:
+- **Supervised:** as expected. R4 one seed short, R5 5/8, R6 direct fails, G2 fails, A12 7/8.
+- **Bandit R2** passed on every seed, so the stated risk did not stop A being learned.
+- **The risk hit revision instead.**
+  - Under reward only, a mature register's own-looking failures are held. Nothing is depressed, so nothing is
+    explored.
+  - The old answer survives all 10 practice episodes (new rule 0.00 on six seeds) and is intact after the restart.
+  - FEMSG's S-reset on opening (11.32) makes it worse: after one opening, the next failures are held again.
+- **R3 passed wherever R2 did.** The memory is in the couplings, and a restart with fresh dynamics changes nothing.
+- **R6 direct fails, as stated.** x's own settle gives only what A' alone gives (direct ~ A-only). The harness hop
+  chains at 0.61-0.98. The organism holds both links and cannot carry x -> o -> a through its own trajectory: the gap
+  Michael names.
+
+Findings:
+1. **The solid floor.** Physical routing, memory in the couplings and one continuous trajectory pass R1-R3 under the
+   Gate's own protocol on every fresh seed, kill-and-restart included.
+2. **R4 fails on two seeds by B learning, not by A's protection** (A kept >= 0.92 everywhere). Not yet traced.
+3. **G2 is answered systematically wrong.** Nearest-key routing gives a held-out combination its nearest trained
+   neighbour's answer, and under a sum rule that answer is wrong. This is v0.9's "dense learners anti-generalize",
+   now in the physical organism.
+4. **Capacity is a growth problem.** There are 16 registers. The life's chain phase needs 20 cues, so it learns its
+   last cues with no room left.
+
+**Phase 2 (one module at a time; each re-runs gate_life on the same seeds):**
+1. **The canon gate: open until a success** (G2, 11.33). The porting error is exactly what blocks reward-only revision:
+   held failures never explore. Expected to move R5, and perhaps R4.
+2. **The re-entrant beat on the living organism.** An L -> P relay and a second beat, in the same trajectory (8.6,
+   d172; StoreIndexRead.lean: `reentrantRead_of_hop`). It is the canon's physical answer to R6, and the first piece of
+   computation carried through the organism's own trajectory.
+3. **Growth:** a register added when none is free (capacity, and room late in life).
+4. **R4's two B seeds:** trace first.
+5. **Generalization (G2):** later. It needs a compositional mechanism, not filing.
