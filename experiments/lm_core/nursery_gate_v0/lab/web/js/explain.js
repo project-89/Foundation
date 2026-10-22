@@ -84,13 +84,15 @@ export const EX = {
 <p><strong>Honest note.</strong> At birth the organism's coupling graph P–H–L is <em>bipartite</em>: the random walk has an eigenvalue −1, and B_fb, ρ and C are exactly 0. Learning writes bonds inside each register, which close odd cycles, so after learning B_fb is small but nonzero (about 0.003 in a trained life), and ρ and C stay near 0. This is the known QC-1 blind spot. Meter v2 found that Q_C does not track learning in this organism. The meters are shown as the canon computes them. The informative ones here are I_phase, NPD, the CLR share, the effective rank and I_E (energy alignment).</p>` },
 
   spectrum: { title: "Eigenvalues of C", html: `
-<p>C is Hermitian, so its 64 eigenvalues are real. Each eigenvector is a collective mode of the coupling energy: a pattern of amplitudes and phases that the bonds reward (positive eigenvalue) or penalize. Learning writes structure into C. The spectrum spreads from a random-matrix bulk (the grown, untrained keys) into outliers, one or two per learned memory. That is a register's key and answer written as a coherent mode.</p>` },
+<p>C is Hermitian, so its 64 eigenvalues are real. Each eigenvector is a collective mode of the coupling energy: a pattern of amplitudes and phases that the bonds reward (positive eigenvalue) or penalize (negative).</p>
+<p>The coupling graph is nearly bipartite (P–H–L), so the spectrum is nearly symmetric about zero, and modes come in ± pairs. Learning writes structure into C. In a trained life (the re-lived d256 seed 191), the outermost pairs grow away from the bulk of the grown, untrained keys as registers are tuned. The tuning spectrogram shows that history.</p>` },
 
   jacobian: { title: "The relaxation spectrum", html: `
-<p>Linearize the deterministic drift around the state at the playhead: δẋ = J δx in real coordinates (128 dimensions, <code>check_memory_kernel.spectrum</code>). Each eigenvalue λ of J is a mode. <strong>Its rate −Re λ</strong> is how fast it decays, and <strong>Im λ</strong> is its rotation.</p>
+<p>Linearize the deterministic drift around the state at the playhead: δẋ = J δx in real coordinates (128 dimensions, <code>check_memory_kernel.spectrum</code>). Each eigenvalue λ of J is a mode, and <strong>its rate −Re λ</strong> is how fast it decays. A gradient flow has a nearly real spectrum, so the lab draws the rates as a staircase: every mode sorted from slowest to fastest, on a symmetric log axis, coloured by where it lives.</p>
 <ul>
-<li>Rate ≈ 0: a neutral mode. The global phase rotation is always one (the U(1) symmetry). Others are near-critical directions, which carry memory longest but also noise.</li>
-<li>Points are coloured by where the mode lives: <span style="color:var(--P)">P</span>, <span style="color:var(--H)">H</span>, <span style="color:var(--L)">L</span>.</li>
+<li>Rate ≈ 0: a neutral mode. Without a clamp, the global phase rotation is one (the U(1) symmetry); a clamp breaks that symmetry and removes it. Other slow modes are near-critical directions, which carry memory longest but also noise.</li>
+<li>A negative rate is an unstable direction: the state is not at a fixed point but on its way somewhere, as in a race or under noise.</li>
+<li>Colours: where the mode lives, <span style="color:var(--P)">P</span>, <span style="color:var(--H)">H</span> or <span style="color:var(--L)">L</span>; <span style="color:var(--bad)">red</span> is unstable.</li>
 </ul>
 <p>The derived memory kernel (<code>MemoryKernel.lean</code>, 11.14) says a neutral phase forgets as e<sup>−Dt</sup> with D = T/a². Passive working memory in a Hermitian medium is capped (thermal floor and 1/t information ceiling, d236).</p>` },
 

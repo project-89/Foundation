@@ -41,7 +41,7 @@ export class PhysicsView {
           box("Tuning spectrogram", "spectrum", "every eigenvalue at every coupling snapshot", this.spec),
           box("Energy", "energy", "potential · bonds · inhibition (per frame)", this.energy))),
       h("div", { class: "grid-2", style: { marginTop: "12px" } },
-        box("Relaxation spectrum", "jacobian", "rate −Re λ vs rotation Im λ, coloured by where the mode lives",
+        box("Relaxation spectrum", "jacobian", "every mode's decay rate, slowest to fastest; colour: where it lives (red: unstable)",
           this.jac, h("div", { class: "row", style: { marginTop: "6px" } }, h("button", { class: "btn primary sm", onclick: () => this.computeJacobian() }, "Compute now"), this.jacNote)),
         box("Phasor constellation", "gauge", "every unit as a point w = a e^{iθ} (gauge-fixed)", this.const)),
       h("div", { class: "grid-2", style: { marginTop: "12px" } },
