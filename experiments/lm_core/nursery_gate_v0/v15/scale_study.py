@@ -45,7 +45,8 @@ from world1 import make_bandit_world  # noqa: E402
 OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d265_scale")
 ARMS = {"G": "lv-resC-cal-L4-MV583-FEMSGF", "I": "lv-resC-cal-L4-MV583-FEMSGI", "IW": "lv-resC-cal-L4-MV583-FEMSGIW",
         "IWS": "lv-resC-cal-L4-MV583-FEMSGIWS", "IWSG": "lv-resC-cal-L4-MV583-FEMSGIWSG",
-        "IWSR3": "lv-resC-cal-L4-MV583-FEMSGIWSR3", "IWSR3off": "lv-resC-cal-L4-MV583-FEMSGIWSR3off"}      # all on FastSubstrate
+        "IWSR3": "lv-resC-cal-L4-MV583-FEMSGIWSR3", "IWSR3off": "lv-resC-cal-L4-MV583-FEMSGIWSR3off",
+        "IWF": "lv-resC-cal-L4-MV583-FEMSGIWF"}      # all on FastSubstrate
 SEEDS = (101, 102, 103, 104)
 PLAN = [("G", 16, "ladder", 12), ("G", 16, "ladder", 24),
         ("G", 64, "ladder", 24), ("G", 64, "ladder", 48), ("G", 64, "ladder", 96), ("G", 64, "life", 0),

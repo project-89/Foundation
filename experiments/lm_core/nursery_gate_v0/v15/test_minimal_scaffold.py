@@ -72,6 +72,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FEMSGF, LVAddressCcalL4MV583FEMSGIW,
                              LVAddressCcalL4MV583FEMSGIWS, LVAddressCcalL4MV583FEMSGIWSG,
                              LVAddressCcalL4MV583FEMSGIWSR3, LVAddressCcalL4MV583FEMSGIWSR3off,
+                             LVAddressCcalL4MV583FEMSGIWF,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -187,7 +188,9 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resC-cal-L4-MV583-FEMSGIWSG": (LVAddressCcalL4MV583FEMSGIWSG, False),
             # 11.54 step 0, the unified organism: the screened organism with the routed beat (and its beat-off twin)
             "lv-resC-cal-L4-MV583-FEMSGIWSR3": (LVAddressCcalL4MV583FEMSGIWSR3, False),
-            "lv-resC-cal-L4-MV583-FEMSGIWSR3off": (LVAddressCcalL4MV583FEMSGIWSR3off, False)}
+            "lv-resC-cal-L4-MV583-FEMSGIWSR3off": (LVAddressCcalL4MV583FEMSGIWSR3off, False),
+            # 11.58 step 1: physical selection (feedforward inhibition, the clear at depth 8), no screen
+            "lv-resC-cal-L4-MV583-FEMSGIWF": (LVAddressCcalL4MV583FEMSGIWF, False)}
 BODY_EXTRA: dict = {}          # 11.51 scaling study: body overrides (n_hidden, modules); empty = the W1 body
 ARM_EXTRA: dict = {}           # 11.52 dev exploration: arm attributes (screen_k, tip_k); empty = the defaults
 

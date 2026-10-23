@@ -2009,6 +2009,42 @@ class LVAddressCcalL4MV583FEMSGIWSR3(_ScreenedBeat, _KernelSub, _RectInhibition,
     relay_route = True
 
 
+class _FFInhibition:
+    """PHYSICAL SELECTION, first form (DESIGN 11.58; FeedforwardScreen.lean): feedforward inhibition in the substrate,
+    every hidden unit decaying at ffi_gain x the summed register drive above ffi_floor (fast_kernel), with the clear
+    at depth 8 (11.52 section 2). One global signal, addressed to no register: the race itself does the screening.
+    In the EP windows the feedforward field is held fixed at its value when they start, added to the lit-only field
+    (_RectInhibition), so EP stays exact (11.15)."""
+    ffi_gain = 1.0
+    ffi_floor = 0.3
+    clear_q = 8.0
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.sub.ffi_gain, self.sub.ffi_floor = self.ffi_gain, self.ffi_floor
+
+    def _contrast(self, cue, mask, target, reg):
+        sub = self.sub
+        extra = sub.ffi_field(sub.w)
+        g, base = sub.ffi_gain, sub.inh_field
+        sub.ffi_gain = 0.0
+        sub.inh_field = lambda w: base(w) + extra
+        try:
+            return super()._contrast(cue, mask, target, reg)
+        finally:
+            sub.ffi_gain = g
+            del sub.inh_field
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGIWF(_FFInhibition, _KernelSub, _RectInhibition, _LocalBook, _BetweenItemClear,
+                                   _StaleEviction, _DuplicateMerge, _EvidenceGate, _RecallWindow, _FamiliarityFiling,
+                                   LVAddressCcalL4MV583):
+    """11.58: IW with physical selection: feedforward inhibition and the clear at depth 8, no screen (every race is the
+    physics', over every register). IWS's bases with _FamiliarityFiling in _ScreenFiling's place."""
+    enc_f = 0.0
+
+
 @dataclass
 class LVAddressCcalL4MV583FEMSGIWSR3off(LVAddressCcalL4MV583FEMSGIWSR3):
     """Step 0's equivalence check: the unified arm with the beat switched off must be IWS bit for bit."""

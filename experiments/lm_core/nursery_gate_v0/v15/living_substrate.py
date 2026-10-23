@@ -147,6 +147,18 @@ class FastSubstrate(LivingSubstrate):
             return np.repeat(2.0 * self.lam_rect * (fA.sum(axis=1, keepdims=True) - fA), size, axis=1)
         return np.repeat(2.0 * b.lam * (A.sum(axis=1, keepdims=True) - A), size, axis=1)
 
+    def ffi_field(self, w):
+        """The feedforward inhibition the kernel applies to every hidden unit at state w (DESIGN 11.58): ffi_gain x the
+        sum over registers of (the register's key match against the sensory state - ffi_floor)+, shape (B, hidden)."""
+        v, R, size = self._geometry()
+        K = self.organism.C[v:, :N_P]
+        wp = w[:, :N_P]
+        cur = np.abs(wp @ K.T) / (np.linalg.norm(K, axis=1)[None, :] * np.linalg.norm(wp, axis=1, keepdims=True)
+                                  + 1e-12)
+        M = cur.reshape(w.shape[0], R, size).mean(axis=2)
+        tot = np.maximum(M - self.ffi_floor, 0.0).sum(axis=1, keepdims=True)
+        return np.repeat(self.ffi_gain * tot, R * size, axis=1)
+
     def run(self, steps: int, cue=None, cue_mask=None, target=None, nudge=0.0, mu_extra=None, rng=None,
             record_every: int = 0) -> np.ndarray:
         if self.kernel:
