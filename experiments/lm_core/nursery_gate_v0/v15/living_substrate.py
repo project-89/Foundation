@@ -127,6 +127,9 @@ class FastSubstrate(LivingSubstrate):
     theta: float = 2 * 0.526 ** 2
     field: np.ndarray | None = None
     exp_inh: bool = False             # integrate the inhibition's decay exactly (w * exp(-dt field)): stable at any size
+    kernel: bool = os.environ.get("NURSERY_KERNEL", "0") == "1"   # the compiled step loop (fast_kernel.py; DESIGN
+    #                                   11.52): the same dynamics, summed in another order (check_fast_kernel.py)
+    active: np.ndarray | None = None  # with kernel: the registers simulated (None = all); the others are silent
 
     def _geometry(self):
         b = self.organism.body
@@ -143,6 +146,10 @@ class FastSubstrate(LivingSubstrate):
 
     def run(self, steps: int, cue=None, cue_mask=None, target=None, nudge=0.0, mu_extra=None, rng=None,
             record_every: int = 0) -> np.ndarray:
+        if self.kernel:
+            import fast_kernel
+            return fast_kernel.run(self, steps, cue, cue_mask, target, nudge, mu_extra, rng, record_every)
+        assert self.active is None, "active sets need the compiled kernel"
         org = self.organism
         rng = org.rng if rng is None else rng
         if steps <= 0:

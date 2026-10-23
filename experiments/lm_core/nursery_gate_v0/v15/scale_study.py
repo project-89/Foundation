@@ -20,6 +20,7 @@ usage: [NURSERY_WIDTH=64] scale_study.py [--plan stage1|stage2] [--workers 8] [-
 from __future__ import annotations
 
 import os
+import re
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -37,7 +38,8 @@ import test_minimal_scaffold as T  # noqa: E402
 from world1 import make_bandit_world  # noqa: E402
 
 OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d265_scale")
-ARMS = {"G": "lv-resC-cal-L4-MV583-FEMSGF", "I": "lv-resC-cal-L4-MV583-FEMSGI", "IW": "lv-resC-cal-L4-MV583-FEMSGIW"}      # both on FastSubstrate
+ARMS = {"G": "lv-resC-cal-L4-MV583-FEMSGF", "I": "lv-resC-cal-L4-MV583-FEMSGI", "IW": "lv-resC-cal-L4-MV583-FEMSGIW",
+        "IWS": "lv-resC-cal-L4-MV583-FEMSGIWS", "IWSG": "lv-resC-cal-L4-MV583-FEMSGIWSG"}      # all on FastSubstrate
 SEEDS = (101, 102, 103, 104)
 PLAN = [("G", 16, "ladder", 12), ("G", 16, "ladder", 24),
         ("G", 64, "ladder", 24), ("G", 64, "ladder", 48), ("G", 64, "ladder", 96), ("G", 64, "life", 0),
@@ -49,6 +51,12 @@ PLAN2 = [("IW", 16, "ladder", 24), ("IW", 16, "ladder", 96),          # after th
          ("IW", 64, "ladder", 24), ("IW", 64, "ladder", 96), ("IW", 64, "life", 0),
          ("IW", 448, "ladder", 24), ("IW", 448, "ladder", 96), ("IW", 448, "life", 0)]
 PLAN_DIAG = [("IW", 16, "ladder", 12), ("IW", 64, "ladder", 24)]       # 11.51 diagnostic: lit-only + the clear
+# 11.52 dev exploration (width 16): screen then race (IWS:k<screen_k>), growth by consolidation (IWSG:k<screen_k>t<tip_k>)
+PLAN3 = [("IW", 64, "ladder", 12),                                     # the reserve alone, with the 16-register load
+         ("IWS:k4", 16, "ladder", 12), ("IWS:k4", 64, "ladder", 12), ("IWSG:k4t4", 64, "ladder", 12),
+         ("IWS:k2", 64, "ladder", 24), ("IWS:k4", 64, "ladder", 24),
+         ("IWSG:k2t4", 64, "ladder", 24), ("IWSG:k4t2", 64, "ladder", 24), ("IWSG:k4t4", 64, "ladder", 24),
+         ("IWSG:k4t8", 64, "ladder", 24)]
 EVAL_REPS = 12
 POOL = 96
 
@@ -64,17 +72,29 @@ def ladder(seed, variant, n, per_cue):
             "address": sc.extra_routing(), "train_seconds": round(time.time() - t0, 1)}
 
 
+def arm_spec(label):
+    """'IWSG:k4t8' -> ('IWSG', {'screen_k': 4, 'tip_k': 8}); a bare arm name has no extras."""
+    base, _, opts = label.partition(":")
+    extra = {name: int(m.group(1)) for key, name in (("k", "screen_k"), ("t", "tip_k"))
+             for m in [re.search(rf"{key}(\d+)", opts)] if m}
+    return base, extra
+
+
 def run_job(job):
     arm, R, part, n, seed, per_cue, eval_reps, out_dir = job
+    base, extra = arm_spec(arm)
     T.BODY_EXTRA.clear()
     T.BODY_EXTRA.update(n_hidden=2 * R, modules=R)
+    T.ARM_EXTRA.clear()
+    T.ARM_EXTRA.update(extra)
     T.CFG["eval_reps"] = eval_reps
     t0 = time.time()
-    res = ladder(seed, ARMS[arm], n, per_cue) if part == "ladder" else GL.part_life(seed, ARMS[arm], "bandit", per_cue)
+    res = ladder(seed, ARMS[base], n, per_cue) if part == "ladder" else GL.part_life(seed, ARMS[base], "bandit", per_cue)
     from w1.organism_w1 import N_L, N_P
     res.update({"arm": arm, "R": R, "oscillators": N_P + N_L + 2 * R, "width": N_P, "part": part, "n": n, "seed": seed,
-                "per_cue": per_cue, "eval_reps": eval_reps, "seconds": round(time.time() - t0, 1)})
-    name = f"{arm}_R{R}_{part}{n if part == 'ladder' else ''}_{seed}.json"
+                "per_cue": per_cue, "eval_reps": eval_reps, "seconds": round(time.time() - t0, 1),
+                "kernel": os.environ.get("NURSERY_KERNEL", "0") == "1"})
+    name = f"{arm.replace(':', '-')}_R{R}_{part}{n if part == 'ladder' else ''}_{seed}.json"
     json.dump(res, open(os.path.join(out_dir, name), "w"), indent=1, default=lambda o: str(o))
     return name, res["seconds"]
 
@@ -83,7 +103,7 @@ def score(out_dir):
     rows = [json.load(open(f)) for f in glob.glob(os.path.join(out_dir, "*.json"))]
     m = lambda xs: f"{np.mean(xs):.2f} [{min(xs):.2f}-{max(xs):.2f}]"
     print("LADDERS (accuracy after learning n cues, chance 0.25; train success; registers carved)")
-    for arm in ("G", "I", "IW"):
+    for arm in sorted({x["arm"] for x in rows}):
         for R in (16, 64, 256, 448):
             for n in (12, 24, 48, 96):
                 r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == "ladder" and x["n"] == n]
@@ -91,7 +111,7 @@ def score(out_dir):
                     print(f"  {arm} R{R:<4d} A{n:<3d}: acc {m([x['acc'] for x in r])}  train {m([x['train_success'] for x in r])}  "
                           f"carved {m([x['carved'] for x in r])}  ({len(r)} seeds)")
     print("LIVES (raw reads)")
-    for arm in ("G", "I", "IW"):
+    for arm in sorted({x["arm"] for x in rows}):
         for R in (16, 64, 256, 448):
             r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == "life"]
             if r:
@@ -107,14 +127,16 @@ def main():
     ap.add_argument("--quick", action="store_true", help="code smoke: per_cue 3, eval reps 2 (no result)")
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--seeds", type=int, default=len(SEEDS), help="the first n dev seeds")
     a = ap.parse_args()
     if a.score:
         return score(a.out)
     out_dir = a.out + ("_quick" if a.quick else "")
     os.makedirs(out_dir, exist_ok=True)
     per_cue, reps = (3, 2) if a.quick else (96, EVAL_REPS)
-    plan = {"stage1": PLAN, "stage2": PLAN2, "diag": PLAN_DIAG}[a.plan]
-    jobs = [(arm, R, part, n, s, per_cue, reps, out_dir) for (arm, R, part, n) in plan for s in SEEDS]
+    plan = {"stage1": PLAN, "stage2": PLAN2, "diag": PLAN_DIAG, "explore": PLAN3}[a.plan]
+    seeds = SEEDS[:a.seeds]
+    jobs = [(arm, R, part, n, s, per_cue, reps, out_dir) for (arm, R, part, n) in plan for s in seeds]
     cost = lambda j: (128 + 2 * j[1]) * (j[3] if j[2] == "ladder" else 14)
     jobs.sort(key=cost, reverse=True)                                    # the longest jobs first
     print("code:", T.code_version(), flush=True)

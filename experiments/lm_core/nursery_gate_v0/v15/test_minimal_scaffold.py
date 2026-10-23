@@ -70,6 +70,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FEMSGH, LVAddressCcalL4MV583FEMSGR, LVAddressCcalL4MV583FEMSGR2,
                              LVAddressCcalL4MV583FEMSGR3, LVAddressCcalL4MV583FEMSGR3F, LVAddressCcalL4MV583FEMSGI,
                              LVAddressCcalL4MV583FEMSGF, LVAddressCcalL4MV583FEMSGIW,
+                             LVAddressCcalL4MV583FEMSGIWS, LVAddressCcalL4MV583FEMSGIWSG,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -179,14 +180,21 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             # 11.51 scaling study: only lit registers inhibit (threshold-linear inhibition)
             "lv-resC-cal-L4-MV583-FEMSGI": (LVAddressCcalL4MV583FEMSGI, False),
             "lv-resC-cal-L4-MV583-FEMSGF": (LVAddressCcalL4MV583FEMSGF, False),
-            "lv-resC-cal-L4-MV583-FEMSGIW": (LVAddressCcalL4MV583FEMSGIW, False)}
+            "lv-resC-cal-L4-MV583-FEMSGIW": (LVAddressCcalL4MV583FEMSGIW, False),
+            # 11.52 the fast large organism: screen then race; growth by consolidation
+            "lv-resC-cal-L4-MV583-FEMSGIWS": (LVAddressCcalL4MV583FEMSGIWS, False),
+            "lv-resC-cal-L4-MV583-FEMSGIWSG": (LVAddressCcalL4MV583FEMSGIWSG, False)}
 BODY_EXTRA: dict = {}          # 11.51 scaling study: body overrides (n_hidden, modules); empty = the W1 body
+ARM_EXTRA: dict = {}           # 11.52 dev exploration: arm attributes (screen_k, tip_k); empty = the defaults
 
 
 def make(seed, variant, world, tag=0):
     org = Organism.grow(Body(**{**W1_BODY, **BODY_EXTRA}), [seed, 101], [seed, 202, tag], triad=False)
     cls, hard = VARIANTS[variant]
-    return cls(organism=org, codes=world.action_codes, hard_gate=hard)
+    sc = cls(organism=org, codes=world.action_codes, hard_gate=hard)
+    for k, v in ARM_EXTRA.items():
+        setattr(sc, k, v)
+    return sc
 
 
 # ---------------------------------------------------------------- train / evaluate
@@ -394,7 +402,8 @@ def code_version():
     """The commit the run starts from, and the tracked files in v15 that differ from it."""
     def git(*args):
         return subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True).stdout.strip()
-    return {"commit": git("rev-parse", "HEAD"), "v15_modified": git("diff", "--name-only", "HEAD", "--", ".").split()}
+    return {"commit": git("rev-parse", "HEAD"), "v15_modified": git("diff", "--name-only", "HEAD", "--", ".").split(),
+            "kernel": os.environ.get("NURSERY_KERNEL", "0") == "1"}
 
 
 def run_job(job):

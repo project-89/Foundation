@@ -595,6 +595,10 @@ class _FamiliarityFiling:
     def _make_room(self):
         """A new cue found no spare register: here nothing is freed (d248)."""
 
+    def _refile_search(self, cue, mask) -> int:
+        """The evidence gate's refiling search (d250): the two-level search alone (no recall window), from the gate."""
+        return _FamiliarityFiling.find_or_assign_register(self, cue, mask, True, None)
+
     def _vig(self, m: int) -> float:
         return self.v_write if self.n_acc[m] >= self.n_mature else self.vigilance
 
@@ -948,7 +952,7 @@ class _EvidenceGate:
         st["eg_refiled"] = st.get("eg_refiled", 0) + 1
         self._exclude = {int(reg)}
         try:
-            new = _FamiliarityFiling.find_or_assign_register(self, cue, mask, True, None)
+            new = self._refile_search(cue, mask)
         finally:
             self._exclude = ()
         if not self._accepted:
@@ -1007,7 +1011,7 @@ class _EvidenceGate2(_EvidenceGate):
         st["eg_refiled"] = st.get("eg_refiled", 0) + 1
         self._exclude = {int(reg)}
         try:
-            new = _FamiliarityFiling.find_or_assign_register(self, cue, mask, True, None)
+            new = self._refile_search(cue, mask)
         finally:
             self._exclude = ()
         if not self._accepted:
@@ -1604,6 +1608,204 @@ class LVAddressCcalL4MV583FEMSGIW(_RectInhibition, _BetweenItemClear, LVAddressC
     """11.51 diagnostic: lit-only inhibition plus the between-item clear (11.36). Stage 1 found lit-only inhibition
     lets the previous item's register stay lit through the next presentation (nothing faint inhibits it, and the new
     cue's register cannot light against it); the clear erases it in the gap."""
+
+
+# DESIGN 11.52, the fast large organism. The race-capacity diagnostic (IW, 64 registers, 24 cues, seed 101): with the
+# race restricted to the k registers the cue drives hardest, recall is 0.94 / 0.95 / 0.85 / 0.65 / 0.54 at k = 1 / 2 /
+# 4 / 8 / 16 and 0.28 with all 57 carved; the cue's own register wins 0.96 / 0.91 / 0.81 / 0.54 / 0.37 / 0.04.
+SCREEN_K = 4        # contestants per race (dev exploration varies it: ARM_EXTRA screen_k)
+TIP_K = 4           # awake spare slots: the slack of the one working organism (16 registers, 12 cues)
+
+
+class _ScreenFiling(_FamiliarityFiling):
+    """SCREEN, THEN RACE (DESIGN 11.52). Every competition (the learning search, the evidence gate's refiling search,
+    evaluation) is run by the screen_k eligible registers the cue drives hardest, ranked by the familiarity read (the
+    current a register's units receive: key_match, FamiliarityGate.lean). Every other register is silent for the
+    presentation: not simulated, held at zero (fast_kernel active sets), and so is every register the search rejects.
+    Eligible: a familiar cue's carved registers, a new cue's spares, every register in evaluation. A rejected winner
+    leaves the race and the next-ranked eligible register joins it, so a search walks down the ranked list (ART's
+    order of search). The race set stays the active set for the recall window and the EP windows. Familiarity,
+    vigilance, maturity, the write, merging, eviction and the evidence gate are FEMSG's. Biology: fast feedforward
+    inhibition lets only the most strongly driven cells reach threshold (sparse activity), and the recurrent race runs
+    among those few. Its physical form would be one broadcast threshold on input current; here the scaffold computes
+    the ranking."""
+    screen_k = SCREEN_K
+
+    def _matches(self, cue, mask) -> np.ndarray:
+        """key_match for every register at once."""
+        u = np.where(mask, np.exp(1j * cue), 0.0)
+        K = self.organism.C[VIS:, :N_P]
+        r = np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)
+        return r.reshape(self.n_registers, -1).mean(axis=1)
+
+    def _awake(self) -> np.ndarray:
+        return np.ones(self.n_registers, dtype=bool)
+
+    def _spares(self, excl) -> list:
+        return [m for m in np.flatnonzero(~self.carved & self._awake()) if m not in excl]
+
+    def _rank(self, pool, M) -> list:
+        return sorted(pool, key=lambda m: (-M[m], m))
+
+    def _compete(self, cue, mask, mu, rng, first):
+        race = getattr(self, "_race_set", None)
+        self.sub.active = None if race is None else np.asarray(race, dtype=np.int64)
+        return super()._compete(cue, mask, mu, rng, first)
+
+    def _refile_search(self, cue, mask) -> int:
+        return _ScreenFiling.find_or_assign_register(self, cue, mask, True, None)
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
+        cue2, mask2 = cue[None, :], mask[None, :]
+        mu = np.zeros(self.organism.N)
+        M = self._matches(cue, mask)
+        if not learn:
+            self._race_set = self._rank(np.flatnonzero(self._awake()), M)[:self.screen_k]
+            w, rec = self._compete(cue2, mask2, mu, rng, first=True)
+            self._mu_search, self._accepted, self._search_out = mu, True, (w, rec)
+            return self._winner(rec)
+        regs = self._registers()
+        excl = set(int(m) for m in getattr(self, "_exclude", ()))
+        carved = [m for m in np.flatnonzero(self.carved) if m not in excl]
+        familiar = any(M[m] >= self._vig(m) for m in carved)
+        if not familiar and not self._spares(excl):
+            self._make_room()
+            M = self._matches(cue, mask)                    # a freed register's key is back at its birth value
+        spares = self._spares(excl)
+        open_branch = familiar or bool(spares)
+        if open_branch:
+            pool = carved if familiar else spares
+        else:                                               # nowhere to file it: the best-driven registers race, unfiled
+            pool = [m for m in np.flatnonzero(self._awake()) if m not in excl]
+        ranked = self._rank(pool, M)
+        rejected, resets, ok = set(), 0, False
+        self._race_set = ranked[:self.screen_k]
+        w, rec = self._compete(cue2, mask2, mu, rng, first=True)
+        win = self._winner(rec)
+        while open_branch:
+            if win in excl:
+                ok = False
+            elif familiar:
+                ok = bool(self.carved[win]) and M[win] >= self._vig(win)
+            else:
+                ok = not self.carved[win]
+            if ok or resets >= self.max_resets:
+                break
+            rejected.add(win)
+            resets += 1
+            self._race_set = [m for m in ranked if m not in rejected][:self.screen_k]
+            if not self._race_set:
+                break
+            w, rec = self._compete(cue2, mask2, mu, rng, first=False)
+            win = self._winner(rec)
+        self._mu_search, self._accepted, self._search_out = mu, ok, (w, rec)
+        st = self.addr_stats
+        st["searches"] += 1
+        st["familiar"] = st.get("familiar", 0) + int(familiar)
+        st["resets"] += resets
+        st["no_accept"] += int(not ok)
+        if ok:
+            st["carved_events"] += int(not self.carved[win])
+            self._crm(rec, regs[win], win)
+            self.carved[win] = True
+            self.next_register = int(self.carved.sum())
+        return win
+
+
+class _GrowthTip(_ScreenFiling):
+    """GROWTH BY CONSOLIDATION (DESIGN 11.52). Registers are DORMANT until grown: not simulated, never in a race, never
+    carved. A TIP of tip_k awake registers that have not graduated is where new memories form: a new cue's search
+    races the tip's spares, and when it has none, the stalest tip memory (carved, not graduated, unused for the V014s
+    window max(8, 2 x the median recurrence)) is freed for it (11.31's eviction, extended to mature tip memories: a
+    mature tip memory is one that has not graduated, i.e. not distinct). A tip memory GRADUATES when it is mature
+    (N_MATURE accepted presentations) and its key overlaps every graduated memory's below THETA_MERGE (the merge rule's
+    bar: no two registers holding different cues reached it in the census); graduated memories are never evicted. Each
+    graduation wakes one dormant register into the tip: that is growth. A graduated memory freed by a merge returns
+    to the reserve. v0.9's condition (v09 DESIGN: growth must be gated by a far stronger signal than one novel
+    presentation): growth here follows a memory's consolidation, not a novel presentation, and a false-novel
+    presentation can only churn the tip. TransactionalGrowthSemantics: a tip memory is an open transaction;
+    graduation commits it, eviction aborts it with an exact restore (the birth couplings). Biology: adult-born
+    neurons, a small pool of excitable young cells that take new memories and survive only if the memory is used."""
+    tip_k = TIP_K
+
+    def _tip_init(self):
+        if getattr(self, "dormant", None) is None:
+            self.dormant = np.ones(self.n_registers, dtype=bool)
+            self.dormant[:self.tip_k] = False
+            self.graduated = np.zeros(self.n_registers, dtype=bool)
+            self.addr_stats.setdefault("graduations", 0)
+            self.addr_stats.setdefault("grown", 0)
+
+    def _awake(self) -> np.ndarray:
+        self._tip_init()
+        return ~self.dormant
+
+    def _tend(self):
+        """Before a learning search: freed graduates go back to the reserve, mature distinct tip memories graduate, and
+        the tip is refilled from the reserve."""
+        self._tip_init()
+        freed = self.graduated & ~self.carved
+        self.graduated[freed] = False
+        self.dormant[freed] = True
+        regs, C = self._registers(), self.organism.C
+        grads = list(np.flatnonzero(self.graduated))
+        for m in np.flatnonzero(self.carved & ~self.graduated):
+            if self.n_acc[m] >= self.n_mature and all(key_overlap(C, regs[m], regs[g]) < THETA_MERGE for g in grads):
+                self.graduated[m] = True
+                grads.append(m)
+                self.addr_stats["graduations"] += 1
+        while int((~self.dormant & ~self.graduated).sum()) < self.tip_k and self.dormant.any():
+            self.dormant[int(np.flatnonzero(self.dormant)[0])] = False
+            self.addr_stats["grown"] += 1
+
+    def _make_room(self):
+        self._stale_init()
+        if len(self._rec) < 8:
+            return
+        k = max(self.stale_floor, int(2 * np.median(self._rec)))
+        tip = [m for m in range(self.n_registers)
+               if self.carved[m] and not self.graduated[m] and self._clock - self._last_use[m] >= k]
+        if tip:
+            v = max(tip, key=lambda m: (self._clock - self._last_use[m], -int(self.n_acc[m])))
+            self.addr_stats["evictions"] = self.addr_stats.get("evictions", 0) + 1
+            self._free(v)
+
+    def find_or_assign_register(self, cue, mask, learn: bool = True, rng=None) -> int:
+        if learn:
+            self._tend()
+        return _ScreenFiling.find_or_assign_register(self, cue, mask, learn, rng)
+
+    def extra_routing(self) -> dict:
+        st = super().extra_routing()
+        self._tip_init()
+        st.update(awake=int((~self.dormant).sum()), graduated=int(self.graduated.sum()))
+        return st
+
+
+class _KernelSub:
+    """First in an arm's bases: once every mixin has built the substrate (_RectInhibition replaces it), switch it to
+    the compiled loop, which active sets need."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.sub.kernel = True
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGIWS(_KernelSub, _RectInhibition, _BetweenItemClear, _StaleEviction, _DuplicateMerge,
+                                   _EvidenceGate, _RecallWindow, _ScreenFiling, LVAddressCcalL4MV583):
+    """11.52: IW (FEMSG, lit-only inhibition, the between-item clear) with every race screened to screen_k. The bases
+    are FEMSGIW's, in FEMSGIW's order, with _ScreenFiling where _FamiliarityFiling acts."""
+    enc_f = 0.0
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGIWSG(_KernelSub, _RectInhibition, _BetweenItemClear, _StaleEviction, _DuplicateMerge,
+                                    _EvidenceGate, _RecallWindow, _GrowthTip, LVAddressCcalL4MV583):
+    """11.52: IWS with growth by consolidation (dormant reserve, a tip of tip_k, graduation wakes a register)."""
+    enc_f = 0.0
+    _make_room = _GrowthTip._make_room          # the tip's eviction, not _StaleEviction's (earlier in the bases)
 
 
 @dataclass
