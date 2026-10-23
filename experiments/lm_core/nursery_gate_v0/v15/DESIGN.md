@@ -6760,8 +6760,26 @@ driven by the sensory pattern.
   - Nulls: the context layer frozen; the context shuffled across sequences; an order-1 learner (no context), which
     must fail the ambiguous continuations.
   - Read out the history depth the trace supports against its time constant.
-- **Lean:** a slow exponential trace separates histories that differ j items back by a margin of order e^{-j/tau}
-  times the item separation (to write).
+- **One time constant is the wrong shape.** It gives exponential recency, a cliff about tau items back
+  (TMEM_CAPACITY Lemma 1: a bounded horizon).
+- **The canon's power-law memory is the right shape.**
+  - Edge-memory v2 (2026-07-05) confirmed a power-law autocorrelation C ~ t^-alpha at the lattice's QLRO edge.
+  - TMEM_CAPACITY derives what that buys: an unbounded persistence horizon growing as T^(1-alpha)
+    (PowerLawMemoryHorizon.lean). A power law is a superposition of exponentials over a scale-free spectrum of
+    relaxation times, which a bank of leaky integrators realizes (its Part B).
+  - So the context layer is a BANK of slow units with log-spaced relaxation rates. Recent items are strong in the
+    fast units, older ones survive in the slow ones, and the pattern across the bank says what came when: graded,
+    power-law recency, as human forgetting is.
+  - A physical candidate: units phase-locked to the sensory pattern with log-spaced weak couplings, each following
+    the input at its own rate. Noise (phase diffusion T/a^2) limits the slowest.
+- **Two canon cautions.**
+  - d236: a critical medium's long memory was memory of its own state, not of past inputs ("horizon not capacity");
+    later inputs overwrote it. The read-in must ADD each input into the slow units, not reset them.
+  - TMEM_CAPACITY 3.3 and TraceInformation: reconstructing past inputs is still bounded by the number of units, and
+    information about one input decays at least as 1/t. A power law buys reach back in time, not unlimited content.
+    Telling these histories apart needs a few items, not many.
+- **Lean:** a bank of traces with log-spaced rates separates histories that differ j items back by a margin falling
+  as a power of j, not exponentially (to write; PowerLawMemoryHorizon gives the horizon side).
 
 **5c. Holding items through a trajectory.** Working-memory latches need the cooperative term
 (CooperativeExcitation.lean: decouples the quiet and engaged sides). Not in the body; later.
