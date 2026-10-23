@@ -6875,6 +6875,86 @@ never stop).
 - **The language organism.** The chain world, then a binary grammar (LANGUAGE-1), then held-out binding and
   multi-hop (LANGUAGE-2). It needs conjunctive memories keyed by context (5b) for composition, which G2 needs too.
 
+### 6c. Organs that specialize (Michael, 2026-10-23: "new layers ... or new organs specializing. Generalization.
+Diversification ... layers could almost learn different things")
+
+**The slot memory cannot generalize, by construction.** It answers a new combination with the nearest stored one.
+G2 held-out is 0.00-0.03 for every current arm (11.55), below chance.
+
+**The canon has organs that did generalize,** in the older W1 organism (v0.8-v0.9.2; MECHANISMS_V014q3k B04):
+- **The triad T**, a shared three-way coupling channel from pairs of senses to the mouth with no register index. It
+  lifted held-out G1 from 0.326 to 0.839 (registered W1, 5/5 seeds).
+- **The consistency organ T_rule** (v0.9.1, learners_v091; probe_d16_sum_organ): action-split clusters written into
+  T from the experience archive at each sleep. It took G2 from chance to 0.858 on dev seeds; v0.9.1's primary passed
+  narrowed.
+- **The CLS arbitration** between the slots and the shared organ decided which one answers.
+- **Neither is in the current body.** In the v15 line T is off.
+
+**Proposed: the organism as organs over one substrate,** each specializing by what it is coupled to and how fast it
+learns:
+1. **the slots** (episodic: fast, one-shot, protected; the hippocampus-like index);
+2. **a shared rule organ** (the triad, slow, written by replay in sleep: what is common across memories, which G1
+   and G2 need);
+3. **the slow context bank** (5b);
+4. **the motor/output layer**, which holds its last answer (11.56). It is a candidate one-item working memory, to
+   use or to clear.
+
+**Diversification** follows from different timescales and different couplings, not different code: the same
+oscillators, the same law, different wiring and rates (the substrate vision).
+
+**Risk, from the canon.** Organs fight when run together (the parent repo's STREAM_INTEGRATION: four always-on
+mechanisms, two FIGHTs). Arbitration must be designed and tested.
+
+**Order.** After 2a (physical selection), port the triad and the consistency organ into the unified organism. Gate it
+on G1 and G2 against the slot-only organism, with no loss elsewhere.
+
+### 6d. Distributed and overlapping memory (Michael: "ways of making overlapping memories using more than 2
+oscillators")
+
+- **What a slot holds today.** A memory lives in its register's couplings to all the sensory sites (the key) and all
+  the mouth sites (the answer): a relative-phase pattern across about 34 oscillators at width 16 (2 x 16 + 2), stored
+  one memory per slot.
+- **Three routes to overlap:**
+  - **sparse sets:** a memory is k co-active slots out of many, shared members carrying shared features. Capacity
+    grows combinatorially; the screen admitting k is half of it;
+  - **whole-network patterns:** in the shared field, Hopfield-style;
+  - **higher-order couplings:** dense associative memory, of which slots are the hidden units.
+- **The canon's capacity rule.** It separates what the network can SHOW (its state space) from what pairwise bonds can
+  KEEP: about 0.14-2 patterns per oscillator. Richer substrates did not raise task capacity (apr-q1 v3).
+- **The recommended architecture** keeps the slots as the index and puts shared, distributed content in the rule
+  organ (6c), linked by replay (CLS).
+
+### 6e. Memory that survives growth and change of shape (Michael: "store things non locally in harmonics that
+doesn't necessarily rely on a non changing substrate configuration ... the substrate could grow and change shape and
+we still maintain memory")
+
+- **Memory is relational.** The organism stores relative phases. Every global phase rotation leaves it unchanged
+  (GaugeRooting.lean, U(1)), so a memory is a relation, not a place. Anything that preserves the relations preserves
+  the memory.
+- **Growth that preserves the landscape exactly** (KuramotoTopologyTransport.lean, in the canon). Split a site into
+  children with the parent's phase, the couplings summing blockwise to the parent's. Then:
+  - mass and coupling are conserved;
+  - the children's energy equals the parent's;
+  - the restricted gradient equals the parent's.
+
+  Growth by refinement is exactly memory-preserving at the moment it happens. Owed (its own scope ceiling): that the
+  dynamics afterwards keep the memories (basin survival, slow-growth continuation).
+- **Topological memory.** A winding number around a ring of phases (CycleWinding.lean) cannot change under any
+  continuous deformation that does not break the ring. Vortices and skyrmions (VortexMarginality.lean; the program's
+  skyrmion hardware target) are such charges. Memory held as topological charge survives reshaping by construction.
+  The open questions are how to write and read it, and its capacity.
+- **Re-expression by replay.** When the structure changes, the memory is replayed and re-written into the new
+  structure (systems consolidation). In a brain, synapses turn over and memories persist because they are re-learned
+  from their own replay.
+- **Tests.**
+  1. Grow an organism mid-life by conservative refinement (split registers or sensory sites) and check A/B memories
+     before and after, against a non-conservative split.
+  2. Then with replay.
+  3. A toy topological memory: write and read a winding number on a ring of oscillators under noise and continuous
+     deformation of the couplings.
+- **Lean:** extend KuramotoTopologyTransport from statics to a slow-growth continuation statement (a gradient
+  flow's basin under a small conservative perturbation); this is the owed piece.
+
 ### 7. The Lean track (alongside, in the waits)
 
 - Done: FeedforwardScreen.lean (2a's admission bounds).
