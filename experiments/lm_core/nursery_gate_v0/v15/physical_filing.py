@@ -1939,6 +1939,7 @@ class LVAddressCcalL4MV583FEMSGIWSG(_KernelSub, _RectInhibition, _LocalBook, _Be
                                     _EvidenceGate, _RecallWindow, _GrowthTip, LVAddressCcalL4MV583):
     """11.52: IWS with growth by consolidation (dormant reserve, a tip of tip_k, graduation wakes a register)."""
     enc_f = 0.0
+    _make_room = _GrowthTip._make_room          # the tip's eviction, not _StaleEviction's (earlier in the bases)
 
 
 class _ScreenedBeat(_SelfMoving):
@@ -2012,7 +2013,6 @@ class LVAddressCcalL4MV583FEMSGIWSR3(_ScreenedBeat, _KernelSub, _RectInhibition,
 class LVAddressCcalL4MV583FEMSGIWSR3off(LVAddressCcalL4MV583FEMSGIWSR3):
     """Step 0's equivalence check: the unified arm with the beat switched off must be IWS bit for bit."""
     relay_steps = 0
-    _make_room = _GrowthTip._make_room          # the tip's eviction, not _StaleEviction's (earlier in the bases)
 
 
 @dataclass
