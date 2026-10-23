@@ -7275,3 +7275,28 @@ memory, read six ways:
   - its allocation is nearer IW's (more duplicates) than IWS's, since filing is unscreened;
   - at width 64, R64 A24, 0.90-0.99 (IWS 0.99).
 
+**The learning twin** (d278_twin16, d278_twin64; dev seeds 101-104; IWF learns and recalls with physical selection
+and no screen, IWS with the scaffold's screen).
+
+| | IWF (physical selection) | IWS (scaffold screen) | IW (neither; 11.51, Stage 2, 11.53) |
+|---|---|---|---|
+| width 16, R16 A12 | 0.95 [0.94-0.97] | 0.99 | 0.94 |
+| width 16, R64 A24 | 0.74 [0.61-0.83]; training 0.51 | 0.99; training 0.75 | 0.37 |
+| **width 64, R64 A24** | **0.96 [0.94-1.00]**; training 0.78; 28.8 carved | 0.99; 24.8 carved | 0.41-0.49 |
+
+1. **At width 64, physical selection learns and recalls almost as well as the scaffold screen:** 0.96 against 0.99,
+   at about 1.2 registers per cue. The race itself, with one global feedforward signal and the deeper clear, files
+   and finds the memories.
+2. **At width 16 with 64 registers it falls short** (0.74; training success 0.51 against 0.75), below the expected
+   0.85-0.97.
+   - The ridge theorem predicts the direction. The window for a lone match exists only when the match's drive M
+     exceeds the crowd's b, and it narrows as b nears M. Width-16 keys are less selective (11.18; about two
+     registers per cue), so the crowd sits closer to the match.
+   - A second suspect, untested: in the familiar/new search, quenched registers still feed the feedforward sum
+     (their drive counts whether or not they may race), which can over-inhibit the spares a new cue needs.
+3. **Next:**
+   - IWF at 448 registers, width 64 (A24, A96; dev seeds), overnight. Without active sets every register races,
+     about 3 hours per A96 run.
+   - Trace the width-16 learning failures: which searches fail, and how much of the inhibition comes from quenched
+     registers.
+
