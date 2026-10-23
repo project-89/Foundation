@@ -6856,3 +6856,30 @@ never stop).
 6. 5b (trajectory memory).
 7. A preregistered Gate of the unified, mostly physical, continuous organism on fresh seeds: the paper's core.
 8. Then 6.
+
+## 11.55 Step 0: the unified organism on the Gate (dev check, no claim; expectations committed before the run)
+
+**Arms.**
+- U = FEMSGIWSR3: IWS with FEMSGR3's routed beat, the re-entered pattern screened as an input (11.54 section 1).
+- S = FEMSGIWS: the screen without the beat.
+- FEMSGR3's results on the same seeds are d264_gate_routed_beat/R3 (11.50).
+- Width 16, R16, screen_k 2 (SCREEN_K now defaults to 11.53's setting; every earlier scale_study run set k
+  explicitly).
+
+**Run.** d274_unified/run.sh.
+1. The equivalence check: FEMSGIWSR3off (beat off) against FEMSGIWS, R16 A12 ladder, seeds 101-102, every recorded
+   field. The Gate runs only if it passes.
+2. The Gate: every gate_life part, bandit, 96 per cue, seeds 241-248 (11.50's first half: used, so dev here).
+
+**Expectations** (FEMSGR3 on 241-248 in brackets, from 11.50):
+- Equivalence: IDENTICAL on both seeds.
+- U:
+  - R1 8/8 [8/8], R2 >= 7/8 [7/8], R3 8/8 [8/8], A12 >= 7/8 [7/8];
+  - R6 >= 7/8 [8/8]: the beat survives the move to the screened body;
+  - R4 2-5/8 [2/8], R5 0-2/8 [0/8]: no switching fix yet;
+  - R6_life 0-1/8 [1/8]: 16 registers run out late in a life;
+  - G1 3-7/8 [4/8], G2 0/8 [0/8].
+- S: the same, except R6 0-2/8 (no beat).
+- If U loses R6 against FEMSGR3, the first suspects:
+  - the beat's screen (the hop's register not among the residual's top 2);
+  - lit-only inhibition with the clear changing what the beat's competition window can light.

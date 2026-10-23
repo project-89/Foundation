@@ -1613,7 +1613,7 @@ class LVAddressCcalL4MV583FEMSGIW(_RectInhibition, _BetweenItemClear, LVAddressC
 # DESIGN 11.52, the fast large organism. The race-capacity diagnostic (IW, 64 registers, 24 cues, seed 101): with the
 # race restricted to the k registers the cue drives hardest, recall is 0.94 / 0.95 / 0.85 / 0.65 / 0.54 at k = 1 / 2 /
 # 4 / 8 / 16 and 0.28 with all 57 carved; the cue's own register wins 0.96 / 0.91 / 0.81 / 0.54 / 0.37 / 0.04.
-SCREEN_K = 4        # contestants per race (dev exploration varies it: ARM_EXTRA screen_k)
+SCREEN_K = 2        # contestants per race (11.53's setting; dev exploration varies it: ARM_EXTRA screen_k)
 TIP_K = 4           # awake spare slots: the slack of the one working organism (16 registers, 12 cues)
 
 
