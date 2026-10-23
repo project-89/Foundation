@@ -6403,7 +6403,9 @@ derivations; until then the screen is a scaffold step (below).
 - **Local bookkeeping** (_LocalBook): EP moments over the visible layers and the routed register; writes, key updates
   and depression in place with project_rows; encoding mode as a scale in the kernel, not a copy of C; the merge scan
   and observations vectorized. d269_explore (without) and d269_explore_local (with): identical in accuracy, training,
-  carving, per-cue scores and every routing statistic on all 10 configurations.
+  carving and every routing statistic on all 10 configurations. (Not per-cue scores: through 11.52 scale_study's
+  ladder files lost them, their "per_cue" field overwritten by the presentations per cue; fixed for 11.53 as
+  acc_per_cue.)
 - Together: **16 ms per learning presentation at 1,024 oscillators, from 2,100 ms.** A 96-cue ladder at 448
   registers takes 256 s; IW's took 37,000 s (Stage 2, d266).
 - Next for size: the dense C is N^2 (1.1 GB at 4,096 registers, width 64); beyond about 4,000 registers it must be
@@ -6477,5 +6479,80 @@ has no beat). IW's life at 448 (Stage 2, 3 seeds): A 0.63, B 0.40, revision 0.00
    (no spare, nothing stale): a capacity signal, not one novel presentation, which meets v0.9's condition. That step
    needs C stored by blocks and is not built.
 6. **Revision at width 64 is slow, with or without the screen** (0.00 after 10 trials for IWS and IW at 448). The
-   evidence gate holds a mature memory until its CUSUM opens, and one in-place write at width 64 moves the answer
-   little. Owed; 11.53 reports it and claims nothing about it.
+   evidence gate lets a mature memory's failures through only when its CUSUM opens (every second or third failure
+   in a run), and an admitted failure only shrinks the memory's output bonds (depress, rho 0.5): the old answer
+   weakens, but nothing proposes a new one, so a new answer waits for noise. Owed; 11.53 reports it and claims
+   nothing about it.
+
+**7. More dev reads** (d271_devnulls, d272_bigworld; dev seeds 101-104; IWS k2, 448 registers, width 64).
+- **The same trained memory read three ways** (A96; scale_study part ladder_reads, the same presentations and noise):
+  with the screen 0.98 [0.97-0.99]; with every register racing (the screen off: IW's recall) 0.58 [0.54-0.66]; by the
+  top key match alone, no race, 1.00 [0.99-1.00]. The screen's gain is 0.33-0.44 per seed. The race between the top
+  two costs 0.01-0.03 against the ranking alone: **in this regime the scaffold's ranking finds the memory, and the
+  physics stores it and gives the answer.**
+- **Rewards that carry no information** (p 0.25 whatever the answer; part ladder_shuffled): 0.25 [0.20-0.30], with
+  about 200 registers carved.
+- **The capacity curve at 1,024 oscillators** (96 presentations per cue):
+
+| cues | 96 | 192 | 384 | 768 (2 seeds) |
+|---|---|---|---|---|
+| accuracy | 0.98 | 0.98 [0.97-0.99] | 0.98 [0.97-0.98] | 0.59 [0.57-0.61] |
+| registers carved (of 448) | 97 | 196 | 395 | 448 |
+| minutes per run | 4 | 10 | 30 | 52 |
+
+  One register per cue, to the last register. Past it, 0.59, below the 0.68 that storing 448 cues whole and guessing
+  the rest would give (training success 0.38). Where the loss falls is not known: these ladder files kept no
+  per-cue scores (section 3's note).
+
+## 11.53 The screen at scale, on fresh seeds (scale_study.py --plan prereg; PREREGISTERED before the run)
+
+11.52's exploration qualifies screen-then-race at the largest size. Everything below is committed before any test job
+runs.
+
+**Arm, seeds, run.**
+- IWS with screen_k 2, exactly as built in 11.52 (FEMSGIWS), width 64, the compiled loop (NURSERY_KERNEL=1; IW is
+  identical with it, d267).
+- Seeds 257-264: 8 fresh seeds never used.
+- Run: `NURSERY_WIDTH=64 NURSERY_KERNEL=1 scale_study.py --plan prereg --workers 8 --out
+  ../v09/artifacts/v014_dev/d273_prereg` (56 jobs). Scoring: `scale_study.py --claims` for the claims, `--score` for
+  every read.
+
+**Reads per seed** (96 presentations per cue, reward only; frozen evaluation, 12 reps per cue; chance 0.25):
+- A96 at 448 registers (1,024 oscillators). The trained memory is read three ways with the same presentations and
+  noise: with the screen (the arm), with the screen off (every register races: IW's recall), and by the top key match
+  alone (no race).
+- The same arm and seed trained with rewards that carry no information (p 0.25 whatever the answer; gate_life's
+  shuffled control).
+- The life at 448 registers (gate_life.part_life).
+- A384 at 448 registers.
+- Reported only: A24 at 448 and at 64 registers; IW (no screen) at 64 registers, A24.
+
+**Claim 1.** "With the screen, the organism's memory scales to 1,024 oscillators: at 448 registers it learns 96 cues
+by reward alone and recalls them; without the screen the same memory is found far less often; and the organism lived
+at that size keeps its memories through a kill and restart and through learning a second set." SUPPORTED iff each of
+these holds on at least 7 of the 8 seeds (a missing seed fails):
+- P1: the arm's frozen accuracy at A96 >= 0.90;
+- P2: that accuracy minus the screen-off read of the same memory >= 0.20;
+- P3: the shuffled-reward organism's frozen accuracy <= 0.35;
+- P4: in the life, A after the kill and restart >= 0.90, and A after learning B >= 0.90.
+
+**Claim 2.** "At 1,024 oscillators the organism learns 384 cues by reward alone." SUPPORTED iff (P5) the A384 frozen
+accuracy is >= 0.90 on at least 7 of the 8 seeds.
+
+**Expectations**, stated so they can be wrong (dev seeds 101-104: d270, d271, d272):
+- P1: 0.96-0.99 per seed, about one register per cue (dev 0.967-0.991, 96-99 carved).
+- P2: screen off 0.50-0.70, a gain of 0.30-0.45 (dev 0.54-0.66, gain 0.33-0.44). The bar sits below the dev range on
+  purpose: the claim is that the screen carries a large part of recall, not a particular size of it.
+- The top key match alone at or above the arm (dev 0.99-1.00 against 0.97-0.99).
+- P3: 0.20-0.30 (dev 0.195-0.299), about 200 registers carved.
+- P4: A after restart 1.00, A after B 0.98-1.00 (dev 1.00 and 0.986-1.00); B 0.80-1.00.
+- P5: 0.96-0.99, about 395 registers carved (dev 0.97-0.98).
+- Reported reads: A24 >= 0.95 at both sizes; IW at 64 registers 0.4-0.6 (Stage 2 at width 64: 0.49 [0.42-0.60]);
+  revision 0.00-0.10 after 10 trials; chain about 0.2 (IW has no beat).
+
+**Scope, stated now.**
+- The claims are the organism's with the scaffold's screen. Ranking the contestants is a scaffold step: the
+  controller reads the physical key couplings. Its physical form is owed (11.52 section 2), and 11.52 section 7 shows
+  the ranking does the finding in this regime.
+- One world (W1 bandit), random-phase cues, reward-only teaching, width 64. Nothing about revision, chains or similar
+  cues.

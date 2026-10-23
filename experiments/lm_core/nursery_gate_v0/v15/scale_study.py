@@ -64,13 +64,14 @@ PLAN3 = [("IW", 64, "ladder", 12),                                     # the res
          ("IWSG:k4t8", 64, "ladder", 24)]
 # 11.53 dev check (width 64, dev seeds 101-104), before the preregistration: the matched reads at the largest size
 PLAN_DEVNULLS = [("IWS:k2", 448, "ladder_reads", 96), ("IWS:k2", 448, "ladder_shuffled", 96)]
-# 11.53, PREREGISTERED (DESIGN 11.53): fresh seeds, width 64; the claim's three reads first, then the reported ones
-PLAN_PREREG = [("IWS:k2", 448, "ladder_reads", 96), ("IWS:k2", 448, "ladder_shuffled", 96),
-               ("IWS:k2", 448, "ladder", 24), ("IWS:k2", 64, "ladder", 24), ("IWS:k2", 448, "life", 0),
-               ("IW", 64, "ladder", 24)]
+# 11.53, PREREGISTERED (DESIGN 11.53): fresh seeds, width 64; claim 1's reads (A96 with its matched reads, the
+# shuffled null, the life), claim 2's (A384), then the reported ones
+PLAN_PREREG = [("IWS:k2", 448, "ladder_reads", 96), ("IWS:k2", 448, "ladder_shuffled", 96), ("IWS:k2", 448, "life", 0),
+               ("IWS:k2", 448, "ladder", 384),
+               ("IWS:k2", 448, "ladder", 24), ("IWS:k2", 64, "ladder", 24), ("IW", 64, "ladder", 24)]
 PREREG_SEEDS = tuple(range(257, 265))
-# DRAFT until DESIGN 11.53 is committed: the bars are set from the dev nulls (d271) in that commit
-PRE_ACC, PRE_GAP, PRE_SHUF, PRE_LIFE, PRE_SEEDS = 0.90, 0.40, 0.35, 0.90, 7   # each must hold on >= PRE_SEEDS of 8
+# the bars, set from the dev reads (d271_devnulls, d270_explore64, d272_bigworld; DESIGN 11.53)
+PRE_ACC, PRE_GAP, PRE_SHUF, PRE_LIFE, PRE_SEEDS = 0.90, 0.20, 0.35, 0.90, 7   # each must hold on >= PRE_SEEDS of 8
 EVAL_REPS = 12
 POOL = 96
 
@@ -83,13 +84,15 @@ def ladder(seed, variant, n, per_cue, reads=False, shuffled=False):
     srng = np.random.default_rng([seed, 8, n]) if shuffled else None
     ts = GL.train(sc, world, world.cues(f"A{n}"), per_cue, rng, "bandit", srng)
     acc, per = T.evaluate(sc, world, f"A{n}", n)
-    out = {"train_success": ts, "acc": acc, "per_cue": per, "carved": int(sc.carved.sum()),
+    # acc_per_cue: through 11.52 this was "per_cue", which run_job's presentations-per-cue field overwrote, so the
+    # 11.51-11.52 ladder files hold no per-cue scores
+    out = {"train_success": ts, "acc": acc, "acc_per_cue": per, "carved": int(sc.carved.sum()),
            "address": sc.extra_routing(), "train_seconds": round(time.time() - t0, 1)}
     if reads:                  # the same memory, the same presentations and noise (evaluate's streams), read twice more
         k0 = sc.screen_k
         for tag, k in (("screen_off", sc.n_registers), ("top1", 1)):
             sc.screen_k = k
-            out[f"acc_{tag}"], out[f"per_cue_{tag}"] = T.evaluate(sc, world, f"A{n}", n)
+            out[f"acc_{tag}"], out[f"acc_per_cue_{tag}"] = T.evaluate(sc, world, f"A{n}", n)
         sc.screen_k = k0
     return out
 
@@ -177,7 +180,14 @@ def claims(out_dir):
     print(f"P2 accuracy - screen off >= {PRE_GAP}: {sum(p2)}/{n} -> {'holds' if ok[1] else 'FAILS'}")
     print(f"P3 shuffled reward <= {PRE_SHUF}: {sum(p3)}/{n} -> {'holds' if ok[2] else 'FAILS'}")
     print(f"P4 life: A after restart and A after B >= {PRE_LIFE}: {sum(p4)}/{n} -> {'holds' if ok[3] else 'FAILS'}")
-    print("CLAIM SUPPORTED" if all(ok) else "CLAIM NOT SUPPORTED")
+    print("CLAIM 1 SUPPORTED" if all(ok) else "CLAIM 1 NOT SUPPORTED")
+    big = {x["seed"]: x for x in rows if x["arm"] == "IWS:k2" and x["R"] == 448 and x["part"] == "ladder"
+           and x["n"] == 384}
+    p5 = [s in big and big[s]["acc"] >= PRE_ACC for s in PREREG_SEEDS]
+    print("A384 at 448 registers: " + "  ".join(f"{s} {big[s]['acc']:.3f} ({big[s]['carved']})" if s in big else
+                                               f"{s} -" for s in PREREG_SEEDS))
+    print(f"P5 A384 accuracy >= {PRE_ACC}: {sum(p5)}/{n} -> "
+          f"{'CLAIM 2 SUPPORTED' if sum(p5) >= PRE_SEEDS else 'CLAIM 2 NOT SUPPORTED'}")
 
 
 def main():
