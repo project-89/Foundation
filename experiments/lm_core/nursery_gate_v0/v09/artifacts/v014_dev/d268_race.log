@@ -1,0 +1,50 @@
+R16 A12: trained in 22s, carved 16
+  trace: accuracy 0.85; winner own 0.81, best key match 0.79, previous winner 0.74; best key match is own 0.96; first light at step 6 (median), first lit wins 0.72; distinct winners 13
+R64 A24: trained in 176s, carved 57
+  census: carvings 90, first 24, duplicates 66: familiarity misses (judged new) 39, evidence-gate refiles (judged familiar) 27; median lesson 598 of 2304
+  trace: accuracy 0.33; winner own 0.04, best key match 0.01, previous winner 0.99; best key match is own 0.96; first light at step 0 (median), first lit wins 0.98; distinct winners 2
+  capacity screen     k  1: accuracy 0.94, own wins 0.96
+  capacity screen     k  2: accuracy 0.95, own wins 0.91
+  capacity screen     k  4: accuracy 0.85, own wins 0.81
+  capacity screen     k  8: accuracy 0.65, own wins 0.54
+  capacity screen     k 16: accuracy 0.54, own wins 0.37
+  capacity screen     k 32: accuracy 0.34, own wins 0.10
+  capacity screen     k 57: accuracy 0.28, own wins 0.04
+  capacity own+random k  1: accuracy 0.68, own wins 0.99
+  capacity own+random k  2: accuracy 0.74, own wins 0.99
+  capacity own+random k  4: accuracy 0.80, own wins 0.88
+  capacity own+random k  8: accuracy 0.83, own wins 0.78
+  capacity own+random k 16: accuracy 0.51, own wins 0.43
+  capacity own+random k 32: accuracy 0.36, own wins 0.17
+  capacity own+random k 57: accuracy 0.25, own wins 0.04
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/diag_race_physics_11_52.py", line 102, in <module>
+    main()
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/diag_race_physics_11_52.py", line 93, in main
+    r = run(sc, w, owner, k, q, lam)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/diag_race_physics_11_52.py", line 71, in run
+    a = sc.present(noisy[r], mask[r], learn=False, rng=dyn)[1]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/physical_filing.py", line 123, in present
+    reg = self.find_or_assign_register(cue[0], cue_mask[0], learn, rng)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/physical_filing.py", line 864, in find_or_assign_register
+    return super().find_or_assign_register(cue, mask, learn, rng)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/physical_filing.py", line 743, in find_or_assign_register
+    return super().find_or_assign_register(cue, mask, learn, rng)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/physical_filing.py", line 912, in find_or_assign_register
+    return super().find_or_assign_register(cue, mask, learn, rng)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/physical_filing.py", line 561, in find_or_assign_register
+    win = super().find_or_assign_register(cue, mask, learn, rng)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/physical_filing.py", line 607, in find_or_assign_register
+    return _W1Address.find_or_assign_register(self, cue, mask, learn, rng)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-parzival-workspace-oneirocom-project89-wayfaring-06-intelligence-coherence-lattice-foundation/1b48d6b8-ccce-464b-a40a-52550c465764/scratchpad/run-42c751a51/experiments/lm_core/nursery_gate_v0/v15/physical_filing.py", line 88, in find_or_assign_register
+    w, rec = self._compete(cue2, mask2, mu, rng, first=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run.<locals>.compete() got an unexpected keyword argument 'first'

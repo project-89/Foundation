@@ -6314,3 +6314,168 @@ Reading:
   when spares are many.
 - **Stage 2** runs IW (with G at 64 as the reference) at width 64: does a wider, more selective sense layer reduce
   the duplicates? Launched 2026-10-23 01:15 (d266_scale64).
+
+## 11.52 The memory is there; the race cannot find it. Screen then race, and a fast large organism (dev seeds 101-104, no claim)
+
+Michael (2026-10-23): "lets design growth. And we should think through what scaling looks like for a fast large
+organism. I suspect we have a lot of places we can optimize". Then: "ok lets do that order".
+
+Everything here is diagnostics and exploration on dev seeds; nothing is claimed. 11.53 preregisters the test.
+
+**1. Diagnostics** (diag_race_11_52.py; d268_race/report.txt, diag.json; dev seed 101). IW (11.51: FEMSG with lit-only
+inhibition and the between-item clear) learns by reward only, 96 presentations per cue, at 16 registers (A12) and at 64
+registers (A24), width 16. The script reproduces the session's first diagnostics number for number.
+
+*Where the duplicates come from.* At 64 registers, 90 carvings for 24 cues. Of the 66 duplicates:
+- 39 were **familiarity misses**: a known cue matched its home's key below the home's bar (young 0.401, mature 0.583),
+  so it was judged new;
+- 27 were **evidence-gate refiles**: a mature register read the wrong answer on a match below the own-cue median, and
+  the gate filed the cue elsewhere (11.32's collision branch).
+
+The median duplicate was carved at lesson 598 of 2,304. At 16 registers the same misses happened, but rarely found a
+spare: v0.9's verdict reproduced (v09 DESIGN: adding registers, pre-allocated or grown, hurts; the bottleneck is churn
+from false-novel addressing).
+
+*Who wins recall* (the frozen evaluation traced; 6 recalls per cue):
+
+| | 16 registers, A12 | 64 registers, A24 |
+|---|---|---|
+| winner is the cue's own register | 0.81 | 0.04 (chance: about 2.4 own of 57 carved) |
+| the best key match is the cue's own register | 0.96 | 0.96 |
+| winner is the best key match | 0.79 | 0.01 |
+| winner was lit before the window began | first light at step 6 (median) | first light at step 0 |
+| distinct winners | 13 | 2 (two registers won all 144 recalls) |
+
+The keys are right. Two registers, lit through the clear, won every recall.
+
+*How many contestants the race resolves.* On the same trained organism, every recall was run with all but k carved
+registers quenched (the familiar branch's quench): either the k the cue drives hardest (the familiarity read,
+label-free), or the cue's own registers plus random others.
+
+| k | 1 | 2 | 4 | 8 | 16 | 32 | 57 (all) |
+|---|---|---|---|---|---|---|---|
+| top k by key match: accuracy | 0.94 | **0.95** | 0.85 | 0.65 | 0.54 | 0.34 | 0.28 |
+| top k: own register wins | 0.96 | 0.91 | 0.81 | 0.54 | 0.37 | 0.10 | 0.04 |
+| own + random: accuracy | 0.68 | 0.74 | 0.80 | 0.83 | 0.51 | 0.36 | 0.25 |
+| own + random: own wins | 0.99 | 0.99 | 0.88 | 0.78 | 0.43 | 0.17 | 0.04 |
+
+**The memory scales; finding it does not.** With the race limited to the two registers the cue drives hardest, the
+64-register organism recalls its 24 cues at 0.95, the 16-register organism's level (11.51: 0.94).
+
+**2. Why the race fails in a crowd** (diag_race_physics_11_52.py; d268_race/race_physics.json). The same trained
+organism, recalled with only the k best-driven registers free, while two of the race's parameters are varied in
+evaluation only: the clear's depth q (11.36 derived 4, for 16 registers under the body's inhibition) and lit-only
+inhibition's strength lam (LAM_STAR 4). Accuracy / own register wins / winner lit when the window opened, at lam 4:
+
+| k | q 4 (as built) | q 8 |
+|---|---|---|
+| 4 | 0.84 / 0.81 / 0.60 | 0.85 / 0.76 / 0.00 |
+| 8 | 0.65 / 0.54 / 0.57 | 0.72 / 0.62 / 0.00 |
+| 16 | 0.54 / 0.37 / 0.63 | 0.76 / 0.60 / 0.00 |
+| 57 (all) | 0.33 / 0.04 / 1.00 | 0.60 / 0.47 / 0.00 |
+
+lam 2 and 8 change these by at most 0.11 either way (race_physics.json). Two losses:
+1. **Incumbency through the clear.** At q 4 the winner was already lit when the window opened in 94-100% of the recalls
+   with all 57 free: the clear is too shallow for lit-only inhibition at this size. At q 8 nothing is lit when the
+   window opens, and recall with all 57 rises from 0.33 to 0.60 (own wins 0.04 -> 0.47).
+2. **Crowding.** With nothing lit at the start, own wins still fall from 0.76 (4 contestants) to 0.47 (57). Close
+   rivals win more often as contestants multiply, whatever the inhibition's strength: the race resolves a few
+   contestants, not dozens (11.51's mean field: lit-only inhibition lit the right register 90% of the time at 496).
+
+So a physical screen needs both: a clear that erases lit registers at this size, and a way to keep weakly-driven
+registers out of the race (one broadcast threshold on input current: fast feedforward inhibition). Both are owed
+derivations; until then the screen is a scaffold step (below).
+
+**3. A fast organism.** Profile (IW, 448 registers, width 64, 1,024 oscillators): 2.1 s per learning presentation,
+82% of it the coupling product computed for all 448 registers while about 35 held memories.
+- **The compiled step loop** (fast_kernel.py; FastSubstrate kernel=True, NURSERY_KERNEL=1; check_fast_kernel.py). The
+  same drift, inhibition, noise and clip in one numba loop per window, the noise drawn in advance from the same
+  generator in the same order. The sensory-sensory and output-output blocks, exactly zero, are skipped.
+  - It agrees with the numpy loop to 3e-14 over 50 steps at widths 16 and 64, 16-448 registers (lit-only and body
+    inhibition, both inhibition steps, the EP windows' fixed field, cue, nudge, mu_extra, records, batch 1 and 2).
+  - Over 1,100 steps one case (448 registers, lit-only) drifts smoothly to O(0.1), growing about 50 per time unit from
+    1e-15 with no jump: a close race amplifying summation order, as a different BLAS would.
+  - d267_kernel_diag: IW at R16 A12 and R64 A24, seeds 101-104, with the kernel is identical to d265_scale_diag in
+    accuracy, training, carving and every routing statistic, 2.8-7.5x faster.
+- **Active sets:** a register outside sub.active is silent (not simulated, held at zero, no coupling, inhibition or
+  noise). 32 us per step with 40 registers active and 12.7 us with 8, against 417 us compiled with all 448 and 798 us
+  in numpy.
+- **Local bookkeeping** (_LocalBook): EP moments over the visible layers and the routed register; writes, key updates
+  and depression in place with project_rows; encoding mode as a scale in the kernel, not a copy of C; the merge scan
+  and observations vectorized. d269_explore (without) and d269_explore_local (with): identical in accuracy, training,
+  carving, per-cue scores and every routing statistic on all 10 configurations.
+- Together: **16 ms per learning presentation at 1,024 oscillators, from 2,100 ms.** A 96-cue ladder at 448
+  registers takes 256 s; IW's took 37,000 s (Stage 2, d266).
+- Next for size: the dense C is N^2 (1.1 GB at 4,096 registers, width 64); beyond about 4,000 registers it must be
+  stored by blocks.
+
+**4. The arms.**
+- **IWS, screen then race** (_ScreenFiling; FEMSGIWS). Every competition (the learning search, the evidence gate's
+  refiling search, evaluation) is run by the screen_k eligible registers the cue drives hardest, ranked by the
+  familiarity read (key_match; FamiliarityGate.lean). Every other register is silent for the presentation, and so is
+  every register the search rejects; a rejected winner leaves the race and the next-ranked joins it (ART's order of
+  search). Eligible: a familiar cue's carved registers, a new cue's spares, every register in evaluation. FEMSG's
+  familiarity, vigilance, maturity, write, merging, eviction and evidence gate are unchanged. **Ledger: the ranking is
+  scaffold** (the controller reads the physical key couplings and picks the contestants), with section 2's physical
+  form owed.
+- **IWSG, growth by consolidation** (_GrowthTip; FEMSGIWSG). Registers are dormant until grown. A tip of tip_k awake
+  registers that have not graduated is where new memories form. A tip memory graduates when mature (N_MATURE) and its
+  key overlaps every graduated key below THETA_MERGE; each graduation wakes one dormant register. Eviction on demand
+  covers the tip, never a graduated memory. v0.9's condition: growth follows consolidation, not a novel presentation.
+
+**5. Exploration** (scale_study.py; dev seeds 101-104; 96 presentations per cue, reward only; frozen evaluation, 12
+reps per cue; chance 0.25).
+
+Width 16 (d269_explore_all):
+
+| arm | registers | cues | accuracy | training | carved |
+|---|---|---|---|---|---|
+| IW (11.51) | 16 | 12 | 0.94 | 0.81 | 16 |
+| IW | 64 | 12 | 0.74 | 0.76 | 25.0 |
+| IW (11.51) | 64 | 24 | 0.37 | 0.64 | 54.5 |
+| IWS k4 | 16 | 12 | 0.98 | 0.81 | 15.8 |
+| IWS k4 | 64 | 12 | 0.98 | 0.76 | 21.8 |
+| **IWS k2** | **64** | **24** | **0.99 [0.98-0.99]** | 0.75 | 46.5 |
+| IWS k4 | 64 | 24 | 0.95 | 0.71 | 52.5 |
+| IWSG k4t4 | 64 | 12 | 0.97 | 0.67 | 18.3 |
+| IWSG k2t4 / k4t2 / k4t4 / k4t8 | 64 | 24 | 0.93 / 0.76 / 0.91 / 0.95 | 0.50 / 0.44 / 0.54 / 0.60 | 38.0 / 30.5 / 40.0 / 43.5 |
+
+Width 64 (d270_explore64; 1,024 oscillators at 448 registers):
+
+| arm | registers | cues | accuracy | training | carved | seconds |
+|---|---|---|---|---|---|---|
+| IWS k2 | 64 | 24 | 0.99 [0.97-1.00] | 0.77 | 24.8 | 40 |
+| IWS k2 | 448 | 24 | 0.99 [0.95-1.00] | 0.77 | 24.5 | 57 |
+| **IWS k2** | **448** | **96** | **0.98 [0.97-0.99]** | 0.78 | 97.3 | 257 |
+| IWS k4 | 448 | 24 | 0.99 [0.97-1.00] | 0.79 | 24.5 | 70 |
+| IWS k4 | 448 | 96 | 0.97 [0.96-0.98] | 0.78 | 98.5 | 318 |
+| IWSG k2t8 | 448 | 96 | 0.27 [0.24-0.29] | 0.26 | 11.5 | 148 |
+| *IW (Stage 2, d266)* | *448* | *24 / 96* | *0.51 / 0.26* | *0.76 / 0.26* | *34.3 / 79.3* | *6,300 / 37,000* |
+
+IWS k2's life at 448 registers (gate_life.part_life; raw reads, 4 seeds): A 1.00, after the kill and restart 1.00, B
+0.92 [0.83-1.00], A after B 0.99; the revision 0.00 (new answer after 10 trials; 0.08-0.42 after 40); chain 0.23 (IW
+has no beat). IW's life at 448 (Stage 2, 3 seeds): A 0.63, B 0.40, revision 0.00.
+
+**6. Reading.**
+1. **The screen removes "more registers hurt."** At width 64, 448 registers learn 96 cues by reward alone and recall
+   them at 0.98, with about one register per cue. IW at the same size: 0.26. The 64-register organism at width 16
+   recalls 24 cues at 0.99 although it holds about two registers per cue: duplicates no longer cost recall when the
+   screen ranks them by key.
+2. **k = 2 is enough and no worse than 4** at either width (width 16, R64 A24: 0.99 against 0.95; width 64, R448 A96:
+   0.98 against 0.97).
+3. **The wider senses fix allocation.** At width 64 the familiarity filing and the merge leave 97 registers for 96
+   cues (515-616 refiles and 165-187 merges per run along the way). At width 16 the same rules leave 46.5 for 24.
+   v0.9's churn was the senses' resolution.
+4. **The growth tip fails, and why.** Concurrently new cues wait for tip_k slots. With 24 cues at width 16 it costs
+   training (0.44-0.60 against IWS's 0.71-0.75) and its overlap test passes same-cue duplicates (27-51 graduations
+   for 24 cues).
+   With 96 interleaved cues at width 64 it thrashes: 646-1,312 evictions, 78-82% of searches end unfiled, 1-10
+   graduations, chance recall. A tip big enough for the cues being learned together is the whole reserve.
+5. **Growth, revised.** Under the screen an unused register costs nothing: it is not simulated and never races unless
+   a new cue's search draws it. So growth is carving from the silent reserve, gated by familiarity (vigilance), with
+   duplicates merged and stale memories evicted. The substrate itself needs to grow only when the reserve runs out
+   (no spare, nothing stale): a capacity signal, not one novel presentation, which meets v0.9's condition. That step
+   needs C stored by blocks and is not built.
+6. **Revision at width 64 is slow, with or without the screen** (0.00 after 10 trials for IWS and IW at 448). The
+   evidence gate holds a mature memory until its CUSUM opens, and one in-place write at width 64 moves the answer
+   little. Owed; 11.53 reports it and claims nothing about it.
