@@ -6161,3 +6161,52 @@ organism carries a computation through its own trajectory (x -> o -> a)" is SUPP
     held-out reads is >= -0.03.
 
 Otherwise the claim is NOT supported, and the per-seed numbers are reported as they fall.
+
+Results (d264_gate_routed_beat: claims.txt, R3/score_*.txt, G/score_*.txt; 224 jobs; fresh seeds 241-256).
+
+**Primary: the Gate's frozen criteria.**
+
+| rung | 241-248: FEMSG -> FEMSGR3 | 249-256: FEMSG -> FEMSGR3 |
+|---|---|---|
+| R1 | 8/8 -> 8/8 | 8/8 -> 8/8 |
+| R2 | 7/8 -> 7/8 | 8/8 -> 8/8 |
+| R3 | 8/8 -> 8/8 | 8/8 -> 8/8 |
+| R4 | 2/8 -> 2/8 | 2/8 -> 2/8 |
+| R5 | 0/8 -> 0/8 | 0/8 -> 0/8 |
+| **R6** | **1/8 -> 8/8: PASSES (all seeds)** | **0/8 -> 7/8** |
+| R6_life | 1/8 -> 1/8 | 0/8 -> 0/8 |
+| A12 | 7/8 -> 7/8 | 7/8 -> 7/8 |
+| G1 | 4/8 -> 4/8 | 7/8 -> 7/8 |
+| G2 | 0/8 -> 0/8 | 0/8 -> 0/8 |
+
+- **R6 passes as a Gate rung on 241-248.** It is the first rung above R3 that the living physical organism passes on
+  every seed of a fresh set under the Gate's own protocol. On 249-256 it misses on one seed: on 249, A-only is 0.66 and
+  chain direct 0.77, a margin of 0.11.
+- **Every other rung's verdict is identical to FEMSG's,** as expected. No Gate sentence is earned (R5 0/8).
+
+| seed | chain direct FEMSG -> FEMSGR3 (FEMSG's harness hop) | seed | chain direct (hop) |
+|---|---|---|---|
+| 241 | 0.08 -> 0.94 (0.96) | 249 | 0.74 -> 0.77 (0.53); A-only 0.66 |
+| 242 | 0.51 -> 0.93 (0.95) | 250 | 0.24 -> 0.85 (0.96) |
+| 243 | 0.30 -> 0.90 (0.96) | 251 | 0.06 -> 0.94 (0.99) |
+| 244 | 0.01 -> 0.50 (0.54) | 252 | 0.54 -> 0.94 (0.98) |
+| 245 | 0.20 -> 0.70 (0.46) | 253 | 0.70 -> 0.95 (0.97) |
+| 246 | 0.06 -> 0.96 (0.97) | 254 | 0.32 -> 0.96 (0.93) |
+| 247 | 0.00 -> 0.93 (0.98) | 255 | 0.28 -> 0.85 (0.82) |
+| 248 | 0.14 -> 0.95 (0.90) | 256 | 0.12 -> 0.72 (0.93) |
+
+**Secondary: the preregistered mechanism claim.**
+- S1 holds: chain direct rises by >= 0.15 on 15/16 seeds.
+- S2 holds: R6's per-seed criterion holds on 15/16.
+- **S3 holds: no loss.** Every rung's count is identical in both halves. Every life read and every G1 and G2 held-out
+  read changes by +0.000.
+
+**CLAIM SUPPORTED, as preregistered:** the organism carries x -> o -> a through its own trajectory.
+
+**Scope of the claim.**
+- **One hop, first-order,** under the Gate's bandit protocol in the W1 chain world, on fresh seeds 241-256.
+- **Ledger:** the relay is a substrate drive, encoding mode during the beat is a broadcast, and the recognition gate is
+  a harness current test.
+- **Untouched:** R4 (2/8), R5 (0/8) and R6_life (capacity: all registers carved late in a life).
+- **Chain direct matches the harness hop** within its noise on most seeds and exceeds it on 245, 249 and 254. The
+  organism now does in its own trajectory what the controller hop did.

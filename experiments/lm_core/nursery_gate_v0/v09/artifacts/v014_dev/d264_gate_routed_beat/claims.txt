@@ -1,0 +1,52 @@
+== 241-248
+  241: chain direct 0.08 -> 0.94 (A-only 0.15, B-only 0.25, FEMSG hop 0.96); +0.15: yes; R6: yes
+  242: chain direct 0.51 -> 0.93 (A-only 0.31, B-only 0.29, FEMSG hop 0.95); +0.15: yes; R6: yes
+  243: chain direct 0.30 -> 0.90 (A-only 0.28, B-only 0.19, FEMSG hop 0.96); +0.15: yes; R6: yes
+  244: chain direct 0.01 -> 0.50 (A-only 0.00, B-only 0.22, FEMSG hop 0.54); +0.15: yes; R6: yes
+  245: chain direct 0.20 -> 0.70 (A-only 0.16, B-only 0.28, FEMSG hop 0.46); +0.15: yes; R6: yes
+  246: chain direct 0.06 -> 0.96 (A-only 0.04, B-only 0.32, FEMSG hop 0.97); +0.15: yes; R6: yes
+  247: chain direct 0.00 -> 0.93 (A-only 0.00, B-only 0.16, FEMSG hop 0.98); +0.15: yes; R6: yes
+  248: chain direct 0.14 -> 0.95 (A-only 0.03, B-only 0.46, FEMSG hop 0.90); +0.15: yes; R6: yes
+  R1: FEMSGR3 8/8, FEMSG 8/8
+  R2: FEMSGR3 7/8, FEMSG 7/8
+  R3: FEMSGR3 8/8, FEMSG 8/8
+  R4: FEMSGR3 2/8, FEMSG 2/8
+  R5: FEMSGR3 0/8, FEMSG 0/8
+  A12: FEMSGR3 7/8, FEMSG 7/8
+  G1: FEMSGR3 4/8, FEMSG 4/8
+  G2: FEMSGR3 0/8, FEMSG 0/8
+  R6: FEMSGR3 8/8, FEMSG 1/8
+  R6_life: FEMSGR3 1/8, FEMSG 1/8
+  life A_after_A: seed-mean change +0.000
+  life A_after_restart: seed-mean change +0.000
+  life B_after_B: seed-mean change +0.000
+  life A_after_B: seed-mean change +0.000
+  G1 native_test: seed-mean change +0.000
+  G2 native_test: seed-mean change +0.000
+== 249-256
+  249: chain direct 0.74 -> 0.77 (A-only 0.66, B-only 0.36, FEMSG hop 0.53); +0.15: no; R6: no
+  250: chain direct 0.24 -> 0.85 (A-only 0.08, B-only 0.11, FEMSG hop 0.96); +0.15: yes; R6: yes
+  251: chain direct 0.06 -> 0.94 (A-only 0.16, B-only 0.22, FEMSG hop 0.99); +0.15: yes; R6: yes
+  252: chain direct 0.54 -> 0.94 (A-only 0.47, B-only 0.20, FEMSG hop 0.98); +0.15: yes; R6: yes
+  253: chain direct 0.70 -> 0.95 (A-only 0.61, B-only 0.24, FEMSG hop 0.97); +0.15: yes; R6: yes
+  254: chain direct 0.32 -> 0.96 (A-only 0.24, B-only 0.25, FEMSG hop 0.93); +0.15: yes; R6: yes
+  255: chain direct 0.28 -> 0.85 (A-only 0.26, B-only 0.16, FEMSG hop 0.82); +0.15: yes; R6: yes
+  256: chain direct 0.12 -> 0.72 (A-only 0.19, B-only 0.16, FEMSG hop 0.93); +0.15: yes; R6: yes
+  R1: FEMSGR3 8/8, FEMSG 8/8
+  R2: FEMSGR3 8/8, FEMSG 8/8
+  R3: FEMSGR3 8/8, FEMSG 8/8
+  R4: FEMSGR3 2/8, FEMSG 2/8
+  R5: FEMSGR3 0/8, FEMSG 0/8
+  A12: FEMSGR3 7/8, FEMSG 7/8
+  G1: FEMSGR3 7/8, FEMSG 7/8
+  G2: FEMSGR3 0/8, FEMSG 0/8
+  R6: FEMSGR3 7/8, FEMSG 0/8
+  R6_life: FEMSGR3 0/8, FEMSG 0/8
+  life A_after_A: seed-mean change +0.000
+  life A_after_restart: seed-mean change +0.000
+  life B_after_B: seed-mean change +0.000
+  life A_after_B: seed-mean change +0.000
+  G1 native_test: seed-mean change +0.000
+  G2 native_test: seed-mean change +0.000
+S1 chain direct up by >= 0.15: 15/16 (holds); S2 R6 per seed: 15/16 (holds); S3 no loss: holds
+CLAIM: SUPPORTED
