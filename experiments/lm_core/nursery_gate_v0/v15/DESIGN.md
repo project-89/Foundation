@@ -7248,3 +7248,30 @@ memory, read six ways:
    2. then the twin that matters: an organism that LEARNS with physical selection (no screen) against IWS, at 64 and
       448 registers. Its EP windows must hold the feedforward field fixed, as the lit-only field already is, for EP
       to stay exact.
+
+**The finer grid** (d277b_ffgrid_101-104; the same reads on four seeds; mean [min]):
+
+| read | recall |
+|---|---|
+| as built | 0.439 [0.351] |
+| clear at depth 8 | 0.780 [0.635] |
+| **scaffold top-2 screen** | **0.975 [0.967]** |
+| **feedforward inhibition, gain 0.6, floor 0.2** | **0.918 [0.887]** |
+| gain 1, floor 0.3 | 0.907 [0.872] |
+| gain 0.3, floor 0.2 / 0.3 / 0.4 | 0.882 / 0.852 / 0.829 |
+| gain 0.6, floor 0.3 / 0.4 | 0.881 / 0.849 |
+| gain 1, floor 0.2 / 0.4 | 0.791 / 0.864 |
+| gain 2, floor 0.2 / 0.3 / 0.4 | 0.474 / 0.722 / 0.888 |
+
+- **The ridge holds:** each gain has its floor, and too much inhibition for the floor shuts the race.
+- **Gain 0.6 at floor 0.2 is the best and the most uniform setting**, 0.057 below the scaffold screen on the same
+  memories (51-57 registers carved for 24 cues: IW's duplicates). It becomes FEMSGIWF's default.
+- **Next: the learning twin.** FEMSGIWF learns with physical selection (no screen) against IWS on the same seeds:
+  - width 16: R16 A12 and R64 A24;
+  - width 64: R64 A24.
+
+  Expectations, before the run:
+  - IWF recalls 0.85-0.97 at width 16 (IWS 0.98-0.99);
+  - its allocation is nearer IW's (more duplicates) than IWS's, since filing is unscreened;
+  - at width 64, R64 A24, 0.90-0.99 (IWS 0.99).
+

@@ -2015,8 +2015,8 @@ class _FFInhibition:
     at depth 8 (11.52 section 2). One global signal, addressed to no register: the race itself does the screening.
     In the EP windows the feedforward field is held fixed at its value when they start, added to the lit-only field
     (_RectInhibition), so EP stays exact (11.15)."""
-    ffi_gain = 1.0
-    ffi_floor = 0.3
+    ffi_gain = 0.6                  # d277b (11.58): the best of the 4-seed grid, recall 0.918 [0.887-0.946]
+    ffi_floor = 0.2
     clear_q = 8.0
 
     def __post_init__(self):
