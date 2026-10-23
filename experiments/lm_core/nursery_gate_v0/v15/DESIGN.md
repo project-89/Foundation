@@ -6559,6 +6559,10 @@ accuracy is >= 0.90 on at least 7 of the 8 seeds.
 
 ## 11.54 The road to the publishable organism (a plan; nothing here is a result)
 
+The organizing picture (Michael, 2026-10-23: a continually ringing substrate with power-law memory, sympathetic
+awakening, learning shaped by what is ringing, the self as a circulating loop) is recorded in RESONANT_ORGANISM.md;
+sections 5b and 5d build it, and its tests are listed there.
+
 Michael (2026-10-23): "My goal is to get our current organism to a place worth publishing and sharing. A small
 organism that has our core stack, and we get to a point where most is in the physics, and where we have continuous
 operation and the trajectory thinking." Then: "plan out the unified organism, the harness transition into physics,
@@ -6780,6 +6784,14 @@ driven by the sensory pattern.
     Telling these histories apart needs a few items, not many.
 - **Lean:** a bank of traces with log-spaced rates separates histories that differ j items back by a margin falling
   as a power of j, not exponentially (to write; PowerLawMemoryHorizon gives the horizon side).
+
+- **Learning in context** (Michael: "different cues are learned with the presence of different degrees of
+  different power law influences"). Because the keys include the bank, what is ringing during a write is bound into
+  the memory.
+  - Test: learn a cue while context X rings; test with X, with Y, and with none; reinstate X alone; check that the
+    cue alone still mostly works (generalization survives).
+  - The priming curve, the first test (exponential today, about 5 time units; a power law with the bank), comes
+    before it.
 
 **5c. Holding items through a trajectory.** Working-memory latches need the cooperative term
 (CooperativeExcitation.lean: decouples the quiet and engaged sides). Not in the body; later.
