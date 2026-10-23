@@ -6943,3 +6943,13 @@ recall, primed against control.
   11.13-11.17), roughly exponentially.
 - 'clear': little or none at any delay; the clear erases the carriers (11.36).
 - The slow bank's job (11.54 section 5b) is a power-law tail here.
+
+**Version 1 was an invalid instrument** (d275_priming, run 2026-10-23 14:55). It drove the race directly, without
+the organism's encoding mode, and one hub register won every cue's full-cue window: register 13 on seed 101,
+register 14 on seed 102. Its reads (primed equal to control everywhere) say nothing about priming and are discarded.
+Version 2 (the same expectations, committed before it runs) changes three things:
+- every prime and probe is the organism's own frozen presentation (sc.present: its gap, encoding-mode competition and
+  recall window);
+- the read is whether a probe on half of the cue's sites, at 0.1, 0.2 or 0.35 of the clamp, answers the cue's rule:
+  P(correct | primed) - P(correct | control);
+- 'ring' sets the clear's depth to 0 for the probe's gap only.
