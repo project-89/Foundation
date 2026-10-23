@@ -1939,6 +1939,79 @@ class LVAddressCcalL4MV583FEMSGIWSG(_KernelSub, _RectInhibition, _LocalBook, _Be
                                     _EvidenceGate, _RecallWindow, _GrowthTip, LVAddressCcalL4MV583):
     """11.52: IWS with growth by consolidation (dormant reserve, a tip of tip_k, graduation wakes a register)."""
     enc_f = 0.0
+
+
+class _ScreenedBeat(_SelfMoving):
+    """THE UNIFIED ORGANISM (DESIGN 11.54 step 0): 11.49's routed beat on the screened organism (IWS).
+    - The re-entered pattern is routed as every input is, so it is SCREENED too: the screen_k registers the relayed
+      residual drives hardest (the familiarity read of what re-enters, _beat_matches) race in the beat's windows, as
+      a cue's would. Without this the register the hop leads to would be silent (outside the cue's race set).
+    - The presentation's race set is restored after the beat, so the EP windows run with the routed register active,
+      as in IWS.
+    - The substrate stays IWS's (compiled loop, lit-only inhibition). FEMSGR3 runs without adaptation (kappa 0), so
+      _SelfMoving's FatigueSubstrate wrapper is not needed; the beat's encoding mode is the kernel's L <-> H scale.
+    The gate (_output_own_strict), the efference-copy cancel (cancel_one) and the relay gain are FEMSGR3's. With the
+    beat never firing, the arm is IWS bit for bit."""
+
+    def __post_init__(self):
+        assert self.fatigue_kappa == 0.0, "the screened beat runs without adaptation, as FEMSGR3"
+        super(_SelfMoving, self).__post_init__()
+
+    def _contrast(self, cue, mask, target, reg):
+        return super(_SelfMoving, self)._contrast(cue, mask, target, reg)
+
+    def _beat_matches(self, r) -> np.ndarray:
+        """key_match of the relayed residual r (a complex drive on every sensory site) for every register."""
+        K = self.organism.C[VIS:, :N_P]
+        m = np.abs(K @ r) / (np.linalg.norm(K, axis=1) * np.linalg.norm(r) + 1e-12)
+        return m.reshape(self.n_registers, -1).mean(axis=1)
+
+    def _routed_beat(self, rng):
+        from dataclasses import replace
+        org, phys = self.organism, self.organism.phys
+        d = self.relay_gain * self._reentry_residual()
+        drive, full = np.angle(d)[None, :], np.ones((1, N_P), dtype=bool)
+        enc = self.enc_f if self.route_enc is None else self.route_enc
+        race0 = getattr(self, "_race_set", None)
+        self._race_set = self._rank(np.flatnonzero(self._awake()), self._beat_matches(d))[:self.screen_k]
+        self.sub.active = np.asarray(self._race_set, dtype=np.int64)
+        org.phys = replace(phys, clamp_strength=np.abs(d)[None, :])
+        try:
+            self.sub.lh_scale = enc
+            try:
+                self.sub.run(self.window, drive, full, mu_extra=self._mu_search, rng=rng)
+            finally:
+                self.sub.lh_scale = 1.0
+            self.sub.run(self.window - self.record, drive, full, mu_extra=self._mu_search, rng=rng)
+            rec = self.sub.run(self.record, drive, full, mu_extra=self._mu_search, rng=rng, record_every=4)
+        finally:
+            org.phys = phys
+            self._race_set = race0
+            self.sub.active = None if race0 is None else np.asarray(race0, dtype=np.int64)
+        self._search_out = (self.sub.w.copy(), rec)
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGIWSR3(_ScreenedBeat, _KernelSub, _RectInhibition, _LocalBook, _BetweenItemClear,
+                                     _StaleEviction, _DuplicateMerge, _EvidenceGate, _RecallWindow, _ScreenFiling,
+                                     LVAddressCcalL4MV583):
+    """11.54 step 0, the unified organism: IWS (screen then race, lit-only inhibition, the between-item clear) with
+    FEMSGR3's routed beat (the tightened gate, the efference copy of the issued command, the re-entered pattern
+    routed and screened as an input). Relay gain 8, no adaptation."""
+    enc_f = 0.0
+    relay_gain = 8.0
+    relay_steps = 800                 # only switches the beat on; the routed beat uses a presentation's windows
+    relay_cancel = True
+    relay_gate = True
+    gate_strict = True
+    cancel_one = True
+    relay_route = True
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGIWSR3off(LVAddressCcalL4MV583FEMSGIWSR3):
+    """Step 0's equivalence check: the unified arm with the beat switched off must be IWS bit for bit."""
+    relay_steps = 0
     _make_room = _GrowthTip._make_room          # the tip's eviction, not _StaleEviction's (earlier in the bases)
 
 

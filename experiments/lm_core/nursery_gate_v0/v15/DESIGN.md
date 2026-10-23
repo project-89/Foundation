@@ -6556,3 +6556,251 @@ accuracy is >= 0.90 on at least 7 of the 8 seeds.
   the ranking does the finding in this regime.
 - One world (W1 bandit), random-phase cues, reward-only teaching, width 64. Nothing about revision, chains or similar
   cues.
+
+## 11.54 The road to the publishable organism (a plan; nothing here is a result)
+
+Michael (2026-10-23): "My goal is to get our current organism to a place worth publishing and sharing. A small
+organism that has our core stack, and we get to a point where most is in the physics, and where we have continuous
+operation and the trajectory thinking." Then: "plan out the unified organism, the harness transition into physics,
+the continuous operations, how we model and maintain the previous trajectories for trajectory thinking ... our goal
+with this is either an LLM hybrid where this is used to do the thinking and reasoning and replaces KV cache ... or an
+organism capable of learning language and reasoning/thinking itself."
+
+Built on two canon searches made for this plan:
+- the harness ledger and its physical candidates (11.39's ledger; v10's allowed controller; OSCILLATORY_BIOLOGY);
+- continuous operation, trajectory memory, and the hybrid line (SH, RR and B series; the living_mind architecture;
+  the parent repo's roadmap).
+
+### 0. What the two end uses need, and a reframing
+
+- **The organism has two memories.**
+  - The COUPLINGS (the K field) hold long-term associations: a key (what lights a register) and a value (what it
+    drives on L). That is the role of a transformer's learned weights (an FFN as a key-value memory), not of its
+    KV cache.
+  - The KV cache is per-context working memory: the record of this context's past, read by content to condition the
+    next step. In the organism that is TRAJECTORY MEMORY, which it barely has. The past survives in the sensory
+    ringing (about 5 time units). Order of two inputs is at chance (11.13-11.17). No store survives a later input
+    (d236). The latch window is empty for W1 keys (LatchWindow.lean; d235).
+  - So "replace the KV cache" means build trajectory memory (section 5). The coupling memory is the organism's
+    weights.
+- **The canon's hybrid record.**
+  - No experiment has put the substrate in the KV-cache role.
+  - Every LLM-plus-substrate run was a text-level relay or a toy bridge. Each tied or lost to a lookup or KV control:
+    - SH06: treatment 48.7%, lookup 100%;
+    - RR02 V2: ties at 64/64;
+    - RR03-B4: bank 6/28, KV 18/28.
+  - The canon's own rule: "A KV tie can establish function but never substrate advantage" (realizable_learning PLAN
+    criterion 4).
+  - A publishable hybrid claim must therefore be about something a KV cache does not do:
+    - constant memory whatever the context length;
+    - recall by content after many distractors, with revision;
+    - learning that persists across sessions;
+    - computation along a trajectory.
+  - Exact recall is not one of these: KV is exact and cheap.
+- **The language organism.** It needs sequences, composition (G2 at chance: phases add and never multiply), and
+  delayed credit (TEMPORAL-2/-3 open). All three rest on trajectory memory and multi-hop thought (sections 4-5).
+- **The first paper is the organism**, not either end use. Small (width 16, 64-160 oscillators; width 64 to show
+  that it scales), the core stack in one body, most of it physical, running continuously, thinking in sequences.
+  The ledger shows exactly what the controller still does.
+
+### 1. The unified organism (step 0; built: FEMSGIWSR3)
+
+- IWS (screen then race, lit-only inhibition, the between-item clear, compiled loop) with FEMSGR3's routed beat
+  (11.49: the tightened gate, the efference copy of the issued command, the re-entered pattern routed as an input).
+  The re-entered pattern is screened as a cue would be. Without that, the register the hop leads to sits outside the
+  cue's race set and is silent. The cue's race set is restored for the EP windows.
+- **Checks, in order:**
+  1. With the beat off (FEMSGIWSR3off), the arm must equal IWS bit for bit.
+  2. The Gate on dev seeds at width 16, R16 (and R64), against FEMSGR3 and IWS.
+  3. Then a preregistered fresh-seed Gate test.
+- **Known open rungs it inherits:** R4 (2/8 at width 16), R5 (0-1/8), R6_life (capacity), G2 (0/8).
+
+### 2. The harness into the physics
+
+**The target, from the canon.**
+- The controller is limited to "I/O, clock and a few broadcast scalars, as neuromodulators are" (v10 DESIGN,
+  2026-10-11).
+- A global scalar that sets a mode is legitimate. An item-specific decision is not: "a lookup table choosing the
+  register, a gate disconnecting particular registers, a controller choosing which register to quench"
+  (OSCILLATORY_BIOLOGY).
+
+**The item-specific harness rows today:**
+- the screen;
+- familiar vs new (with the branch quench);
+- vigilance and the reset loop;
+- the write mask and the depress target;
+- the evidence gate's per-memory counter;
+- merging;
+- stale eviction;
+- the beat's recognition gate;
+- the key writer's bookkeeping (n_acc).
+
+11.52 section 7 shows the scaffold's ranking does the finding at scale: the top key match alone recalls 1.00.
+
+**2a. Physical selection: the keystone.** It replaces the screen, familiar vs new, the reset loop, and the beat's
+gate.
+- Feedforward inhibition: one inhibitory signal, driven by each register's input current above a floor, received by
+  every register.
+- FeedforwardScreen.lean (eefdff635; standard axioms only) proves four properties of the static model:
+  - with gain 1/(k+1) at most k registers are admitted, at any size;
+  - admission reads shares, not cue strength;
+  - inhibition by the total drive is shut by a crowd's baseline (11.51's failure of the body's inhibition);
+  - driven by the drive above a floor, it admits a lone match alone, at any size.
+- A clear deep enough for lit-only inhibition at the organism's size: 11.52 section 2 measured q 8 against the
+  derived 4. The depth is to be derived for size R.
+- "New" becomes "nothing admitted": a global novelty signal that raises the spares' excitability. The earlier
+  excitable-spares bonus reached a spare 1% of the time (11.22), in a regime without the floor; it must be
+  re-derived here.
+- "Familiar": a register is admitted.
+- The recognition gate of the beat becomes "the re-entered residual admits a register".
+- **Test:**
+  1. On the trained d268 organism (minutes), the physical screen against the scaffold's top-k: recall, own wins.
+  2. Twin ladders against IWS at R64 and R448.
+  3. The Gate.
+- **Bar:** within 0.03 of the scaffold screen on dev seeds, then fresh seeds.
+
+**2b. Learning follows activity.** The write and the failure rule act on whatever is lit, gated by the reward
+broadcast (a three-factor rule). Once 2a holds, the routed register is the lit one, so the write mask is no longer a
+decision. Check: equality with the masked write on the twin.
+
+**2c. Each memory keeps its own state.** Three slow variables per register replace the controller's records:
+- **consolidation:** rises with rewarded writes; raises the register's lighting threshold (vigilance) and lowers its
+  plasticity (maturity). BCM-like (OSCILLATORY_BIOLOGY); a physical commit state (PhysicalCommit.lean, d175-d180).
+- **surprise:** rises when the register is lit and the reward fails; reopens its plasticity. This is the evidence
+  gate's CUSUM as a leaky integrator. The canon's "error as local temperature" (11.40); EvidenceGatedRevision.lean
+  (the barrier correspondence, owed as physics).
+- **use:** decays when the register is not lit; when it fades, the couplings relax toward birth and the register is a
+  spare again. This is stale eviction (11.31) as decay (MemoryKernel.lean).
+
+Twin tests against FEMSG's records, rung by rung.
+
+**2d. What stays scaffold for now.**
+- Merging duplicates: a sleep-phase consolidation later. At width 64 duplicates are about 1 per cue after merging.
+- The clock (section 3).
+
+**Ledger target:** the item-specific rows fall to zero or one. What remains is the clock, I/O, reward, novelty,
+encoding mode and the rhythm, all global.
+
+### 3. Switching and adapting faster (inside 2c)
+
+**History.**
+- The revision rung R5 is the program's hardest: 1/8 under reward in the 11.39 Gate, and that one barely. Adaptation
+  lifted it 2/8 -> 3/8 (d258).
+- The limits found:
+  - held failures write nothing and nothing explores;
+  - the guard opens every second or third failure;
+  - the incumbency race: a corrected copy wins practice, the old memory wins the test (11.35);
+  - at width 64, 0.00 after 10 trials (11.52).
+
+**Steps.**
+1. Trace one revision at widths 16 and 64, trial by trial: the reader, the guard, copies, bond size, the decode
+   margin.
+2. Failure explores: the mouth pattern that just failed tires (adaptation on L, not on the register), so the next
+   answer differs.
+3. Surprise raises plasticity (2c), so one or two rewarded trials write the new answer.
+4. Succession, a canon idea never tried (11.35): a copy that keeps winning takes the cue.
+5. Context (section 5b) lets two rule sets coexist, so switching back is not relearning.
+
+**Bar:** the new answer within about 5 trials at both widths, other memories unchanged (mean |change| < 0.03), and R5
+on at least 6 of 8 fresh seeds.
+
+### 4. Continuous operation
+
+**The canon.**
+- The substrate already runs without reset: chunked runs equal one run bit for bit (11.11). What is episodic is the
+  harness schedule: the gap, the windows and the recall are "the presentation clock" (11.39 ledger).
+- The v0.9.2 pacemaker was a phase reference, not a rhythm that sequences items.
+- Lock-in EP failed (d239). The mouth layer follows a nudge in a median of 680 steps (290-830), so a gating rhythm
+  must be slow against what it gates: half-periods of about 2,000 steps or more.
+
+**The design.**
+- The presentation clock becomes one global pacemaker signal, a rhythm with phases, each long against the L
+  relaxation:
+  1. clear (the gap);
+  2. encode (L <-> H off: the encoding mode broadcast, OSCILLATORY_BIOLOGY Lesson 3);
+  3. recall and act;
+  4. learn: the +nu and -nu half-phases of centered EP. The target is the organism's own last answer on L, gated by
+     the reward broadcast.
+- Inputs arrive as a stream sampled at the cycle's onset. Reward arrives when the world gives it.
+- With 2a-2c in place, nothing inside a cycle is an item-specific decision, so the schedule is the rhythm and nothing
+  else.
+
+**Tests.**
+- The Gate run as a stream (no resets; kill and restart at any phase) must match the episodic Gate.
+- A long life (about 10,000 items) checks for drift.
+- With 2c's slow variables, the organism's own state carries what the controller's records did.
+
+**Risks.**
+- EP's exactness needs the field frozen in the learn phases (11.15). Lit-only inhibition is not a gradient term.
+- The cycle is slow: about 4,000-6,000 steps, 2-3 ms of compute per cycle at width 16 with active sets.
+
+### 5. Trajectory thinking, and keeping past trajectories
+
+**5a. Multi-hop.** The routed beat repeated. The answer re-enters, the physical screen admits the next memory (or
+nothing: the trajectory stops by itself), and so on: x -> o1 -> o2 -> a.
+- **Tests:**
+  - chains of 2 and 3 hops (R6 generalized; controls A-only, B-only, broken links);
+  - a stop rate when no continuation is stored.
+- Episodic first, then inside the rhythm (section 4).
+
+**5b. Trajectory memory: the KV-cache analog.** A slow CONTEXT LAYER: a small set of slowly relaxing oscillators
+driven by the sensory pattern.
+- Its state is a fading record of recent items (an exponential trace over several items), and the registers' keys
+  include it (conjunctive keys: item plus context). The same item in different histories then lights different
+  memories.
+- **Canon basis:**
+  - the KV delay-line analysis: a segregated second variable at tau about 30-50 steps; escape from settling needs
+    phase lag (parent repo, 2026-07-27);
+  - the panel's running sensory average (11.40);
+  - OSCILLATORY_BIOLOGY's slow context. Its biology is temporal-context models (inference).
+- It is the organism's per-context working memory: what a KV cache does for a transformer, at constant size
+  whatever the length.
+- **Test: Michael's sequences.** A->B->C->D, Z->A->B->Y and X->B->C->E: predict the next item after B (C or Y needs
+  three items of history) and after B->C (D or E needs two).
+  - Nulls: the context layer frozen; the context shuffled across sequences; an order-1 learner (no context), which
+    must fail the ambiguous continuations.
+  - Read out the history depth the trace supports against its time constant.
+- **Lean:** a slow exponential trace separates histories that differ j items back by a margin of order e^{-j/tau}
+  times the item separation (to write).
+
+**5c. Holding items through a trajectory.** Working-memory latches need the cooperative term
+(CooperativeExcitation.lean: decouples the quiet and engaged sides). Not in the body; later.
+
+**Order:** 5a (episodic) alongside 2a; 5b after 4.
+
+### 6. Toward the two end uses (after 1-5b)
+
+- **LLM hybrid.** The substrate holds the context's trajectory (5b) and the facts the context states (carved
+  memories, revisable, 3). A frozen LLM writes into it through a fixed projection of its hidden states onto the
+  sensory sites, and reads back through a small adapter (a logit bias or cross-attention to the substrate's state).
+  - Claims worth making, with the canon's grid (RR03 PLAN section 4: 16/64/256 facts, 0/64/256 updates, cue
+    overlap, byte-matched KV, retrieval, recurrent and attention arms):
+    - memory that does not grow with the context;
+    - recall after distractors;
+    - revision;
+    - persistence across sessions.
+  - Speed is a gate. 16 ms per lesson at 1,024 oscillators is far from a token rate; batching, active sets and
+    hardware come first.
+- **The language organism.** The chain world, then a binary grammar (LANGUAGE-1), then held-out binding and
+  multi-hop (LANGUAGE-2). It needs conjunctive memories keyed by context (5b) for composition, which G2 needs too.
+
+### 7. The Lean track (alongside, in the waits)
+
+- Done: FeedforwardScreen.lean (2a's admission bounds).
+- Next:
+  - the clear's erasure depth for lit-only inhibition at size R (extending LatchWindow's erasure condition);
+  - the surprise variable as a leaky CUSUM (bridging EvidenceGatedRevision to a physical slow variable);
+  - the context trace's history separation (5b);
+  - the receipts for EP inside a rhythm's phases (4).
+- Integration into Foundation.lean per the procedure, with Michael's go.
+
+### 8. The order
+
+1. 11.53 (running).
+2. Step 0's checks and Gate (1).
+3. 2a with 5a, in parallel.
+4. 2b and 2c with 3's switching fixes.
+5. 4 (continuous operation).
+6. 5b (trajectory memory).
+7. A preregistered Gate of the unified, mostly physical, continuous organism on fresh seeds: the paper's core.
+8. Then 6.
