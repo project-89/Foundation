@@ -96,7 +96,7 @@ def make_bandit_world(seed: int, n_a: int = 6, n_b: int = 6, n_ladder_max: int =
     rule = {c: int(ra[c]) for c in range(n_ladder_max)}
     rule.update({n_ladder_max + i: int(rb[i]) for i in range(n_b)})
     sets = {"A": list(range(n_a)), "B": list(range(n_ladder_max, n_ladder_max + n_b))}
-    for size in (6, 12, 24, 48, 96, 192):        # 48+ exist only for worlds grown with a larger pool (11.51)
+    for size in (6, 12, 24, 48, 96, 192, 384, 768):   # 48+ exist only in worlds with a larger pool (11.51, 11.54)
         if size <= n_ladder_max:
             sets[f"A{size}"] = list(range(size))
     return World1(cue_codes=pool, action_codes=actions, rule=rule, sets=sets)

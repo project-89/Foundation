@@ -64,12 +64,19 @@ PLAN3 = [("IW", 64, "ladder", 12),                                     # the res
          ("IWSG:k4t8", 64, "ladder", 24)]
 # 11.53 dev check (width 64, dev seeds 101-104), before the preregistration: the matched reads at the largest size
 PLAN_DEVNULLS = [("IWS:k2", 448, "ladder_reads", 96), ("IWS:k2", 448, "ladder_shuffled", 96)]
+# 11.53, PREREGISTERED (DESIGN 11.53): fresh seeds, width 64; the claim's three reads first, then the reported ones
+PLAN_PREREG = [("IWS:k2", 448, "ladder_reads", 96), ("IWS:k2", 448, "ladder_shuffled", 96),
+               ("IWS:k2", 448, "ladder", 24), ("IWS:k2", 64, "ladder", 24), ("IWS:k2", 448, "life", 0),
+               ("IW", 64, "ladder", 24)]
+PREREG_SEEDS = tuple(range(257, 265))
+# DRAFT until DESIGN 11.53 is committed: the bars are set from the dev nulls (d271) in that commit
+PRE_ACC, PRE_GAP, PRE_SHUF, PRE_LIFE, PRE_SEEDS = 0.90, 0.40, 0.35, 0.90, 7   # each must hold on >= PRE_SEEDS of 8
 EVAL_REPS = 12
 POOL = 96
 
 
 def ladder(seed, variant, n, per_cue, reads=False, shuffled=False):
-    world = make_bandit_world(seed, n_ladder_max=POOL)
+    world = make_bandit_world(seed, n_ladder_max=max(POOL, n))         # 11.54: a world of n cues when n > 96
     sc = T.make(seed, variant, world, n)
     rng = np.random.default_rng([seed, 7, n])
     t0 = time.time()
@@ -125,7 +132,7 @@ def score(out_dir):
     for arm in sorted({x["arm"] for x in rows}):
         for part, tag in tags.items():
             for R in (16, 64, 256, 448):
-                for n in (12, 24, 48, 96):
+                for n in (12, 24, 48, 96, 192, 384, 768):
                     r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == part and x["n"] == n]
                     if r:
                         more = (f"  screen off {m([x['acc_screen_off'] for x in r])}  top 1 {m([x['acc_top1'] for x in r])}"
@@ -143,12 +150,43 @@ def score(out_dir):
                       f"revise new {m([x['revision']['new_rule'] for x in r])}  chain {m([x['chain_in_life'] for x in r])}  ({len(r)} seeds)")
 
 
+def claims(out_dir):
+    """DESIGN 11.53's preregistered claim, seed by seed (a missing seed fails every criterion)."""
+    rows = [json.load(open(f)) for f in glob.glob(os.path.join(out_dir, "*.json"))]
+    pick = lambda part: {x["seed"]: x for x in rows if x["arm"] == "IWS:k2" and x["R"] == 448 and x["part"] == part
+                         and x["n"] == 96}
+    reads, shuf = pick("ladder_reads"), pick("ladder_shuffled")
+    lives = {x["seed"]: x for x in rows if x["arm"] == "IWS:k2" and x["R"] == 448 and x["part"] == "life"}
+    nan = float("nan")
+    p1, p2, p3, p4 = [], [], [], []
+    print("seed   accuracy  screen off  gap     top 1  carved  shuffled  | life: A after restart  A after B")
+    for s in PREREG_SEEDS:
+        r, sh, lf = reads.get(s), shuf.get(s), lives.get(s)
+        acc, off = (r["acc"], r["acc_screen_off"]) if r else (nan, nan)
+        sha = sh["acc"] if sh else nan
+        ar, ab = (lf["A_after_restart"], lf["A_after_B"]) if lf else (nan, nan)
+        p1.append(bool(r) and acc >= PRE_ACC)
+        p2.append(bool(r) and acc - off >= PRE_GAP)
+        p3.append(bool(sh) and sha <= PRE_SHUF)
+        p4.append(bool(lf) and ar >= PRE_LIFE and ab >= PRE_LIFE)
+        print(f"{s}    {acc:.3f}     {off:.3f}       {acc - off:+.3f}  {r['acc_top1'] if r else nan:.3f}  "
+              f"{r['carved'] if r else '-':>6}  {sha:.3f}     |       {ar:.3f}            {ab:.3f}")
+    n = len(PREREG_SEEDS)
+    ok = [sum(p) >= PRE_SEEDS for p in (p1, p2, p3, p4)]
+    print(f"P1 accuracy >= {PRE_ACC}: {sum(p1)}/{n} -> {'holds' if ok[0] else 'FAILS'}")
+    print(f"P2 accuracy - screen off >= {PRE_GAP}: {sum(p2)}/{n} -> {'holds' if ok[1] else 'FAILS'}")
+    print(f"P3 shuffled reward <= {PRE_SHUF}: {sum(p3)}/{n} -> {'holds' if ok[2] else 'FAILS'}")
+    print(f"P4 life: A after restart and A after B >= {PRE_LIFE}: {sum(p4)}/{n} -> {'holds' if ok[3] else 'FAILS'}")
+    print("CLAIM SUPPORTED" if all(ok) else "CLAIM NOT SUPPORTED")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--plan", default="stage1")
     ap.add_argument("--quick", action="store_true", help="code smoke: per_cue 3, eval reps 2 (no result)")
     ap.add_argument("--score", action="store_true")
+    ap.add_argument("--claims", action="store_true", help="DESIGN 11.53's preregistered claim")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--seeds", type=int, default=len(SEEDS), help="the first n dev seeds")
     ap.add_argument("--seed-list", default="", help="explicit seeds, e.g. 102,103,104")
@@ -156,14 +194,20 @@ def main():
     a = ap.parse_args()
     if a.score:
         return score(a.out)
+    if a.claims:
+        return claims(a.out)
     out_dir = a.out + ("_quick" if a.quick else "")
     os.makedirs(out_dir, exist_ok=True)
     per_cue, reps = (3, 2) if a.quick else (96, EVAL_REPS)
     if a.grid:                                                          # "arm,R,part,n;arm,R,part,n;..."
         plan = [(x[0], int(x[1]), x[2], int(x[3])) for x in (e.split(",") for e in a.grid.split(";") if e)]
     else:
-        plan = {"stage1": PLAN, "stage2": PLAN2, "diag": PLAN_DIAG, "explore": PLAN3, "devnulls": PLAN_DEVNULLS}[a.plan]
-    seeds = [int(x) for x in a.seed_list.split(",")] if a.seed_list else SEEDS[:a.seeds]
+        plan = {"stage1": PLAN, "stage2": PLAN2, "diag": PLAN_DIAG, "explore": PLAN3, "devnulls": PLAN_DEVNULLS,
+                "prereg": PLAN_PREREG}[a.plan]
+    if a.seed_list:
+        seeds = [int(x) for x in a.seed_list.split(",")]
+    else:
+        seeds = list(PREREG_SEEDS) if a.plan == "prereg" else SEEDS[:a.seeds]
     jobs = [(arm, R, part, n, s, per_cue, reps, out_dir) for (arm, R, part, n) in plan for s in seeds]
     cost = lambda j: (128 + 2 * j[1]) * (j[3] if j[2] != "life" else 14)
     jobs.sort(key=cost, reverse=True)                                    # the longest jobs first
