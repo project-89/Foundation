@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RESONANT_ORGANISM test 1, the PRIMING CURVE (DESIGN 11.56; dev seeds, no claim), version 2. Does a memory that was
+"""RESONANT_ORGANISM test 1, the PRIMING CURVE (DESIGN 11.56; dev seeds, no claim), version 3. Does a memory that was
 ringing a moment ago come back more easily under a weak, partial cue, and how does that fade with the delay?
 
 The organism: IW (FEMSG + lit-only inhibition + the between-item clear; no screen, so every race is the physics'),
@@ -7,12 +7,15 @@ The organism: IW (FEMSG + lit-only inhibition + the between-item clear; no scree
 own (sc.present, frozen: its gap, encoding-mode competition and recall window). Version 1 drove the race directly
 without encoding mode, and one hub register won every cue's window: an invalid instrument, its reads discarded.
 For each cue c, prime, delay d and probe strength s:
-  1. the PRIME: the organism presented c (primed) or another cue c' (control), full cue, frozen;
+  1. the PRIME, presented by the organism (full cue, frozen): c itself ('own'), another cue with the SAME answer
+     ('same'), or another cue with a different answer ('diff'). Version 2's control was any other cue, and the mouth
+     holding its last answer carried its effect (11.56);
   2. the DELAY: d free steps;
   3. the PROBE: c presented on a fixed half of its sites at s times the clamp, frozen. Condition 'clear' is the
      organism as it is (the between-item clear in the probe's gap); condition 'ring' sets the clear's depth to 0 for
      the probe's gap only.
-Read: whether the probe answers c's rule. The priming effect is P(correct | primed) - P(correct | control).
+Read: whether the probe answers c's rule. REAWAKENING of the memory = P(own) - P(same); the MOUTH holding its last
+answer = P(same) - P(diff).
 Expectation (MemoryKernel, 11.13-11.17): 'ring' shows an effect fading within about 5 time units (500 steps),
 roughly exponentially; 'clear' little or none. A power law needs the slow bank (RESONANT_ORGANISM.md), not built.
 usage: diag_priming.py [--seeds 101,102] [--out DIR]"""
@@ -39,7 +42,7 @@ ARM = "lv-resC-cal-L4-MV583-FEMSGIW"
 DELAYS = (0, 25, 50, 100, 200, 400, 800, 1600, 3200)
 STRENGTHS = (0.1, 0.2, 0.35)     # the probe's clamp, as a fraction of the organism's
 REPS2 = 3
-OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d275_priming")
+OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d275_priming_v3")
 
 
 def run_seed(seed):
@@ -55,13 +58,16 @@ def run_seed(seed):
     for strength in STRENGTHS:
         for cond in ("ring", "clear"):
             for d in DELAYS:
-                for prime in ("primed", "control"):
+                for prime in ("own", "same", "diff"):
                     for c in cues:
-                        other = cues[(cues.index(c) + 1) % len(cues)]
+                        i = cues.index(c)
+                        same = [x for x in cues[i + 1:] + cues[:i] if world.rule[x] == world.rule[c]][0]
+                        diff = [x for x in cues[i + 1:] + cues[:i] if world.rule[x] != world.rule[c]][0]
+                        pc = {"own": c, "same": same, "diff": diff}[prime]
                         for r in range(REPS2):
-                            rr = np.random.default_rng([seed, 53, int(strength * 100), cond == "clear", d,
-                                                        prime == "primed", c, r])
-                            sc.present(world.cue_codes[c if prime == "primed" else other], full, learn=False, rng=rr)
+                            rr = np.random.default_rng([seed, 59, int(strength * 100), cond == "clear", d,
+                                                        ("own", "same", "diff").index(prime), c, r])
+                            sc.present(world.cue_codes[pc], full, learn=False, rng=rr)
                             if d:
                                 sc.sub.run(d, rng=rr)
                             sc.clear_q = q0 if cond == "clear" else 0.0
@@ -80,13 +86,15 @@ def report(results):
              "  ".join(f"{res['seed']} {res['frozen_accuracy']:.2f}" for res in results)]
     for strength in STRENGTHS:
         for cond in ("ring", "clear"):
-            lines.append(f"probe clamp x{strength}, '{cond}':  delay (steps): P(correct) primed - control [primed, control]")
+            lines.append(f"probe clamp x{strength}, '{cond}':  delay: reawakening own-same, mouth same-diff "
+                         f"[P own, same, diff]")
             for d in DELAYS:
                 g = lambda p: np.array([x["correct"] for res in results for x in res["rows"] if x["strength"] == strength
                                         and x["cond"] == cond and x["delay"] == d and x["prime"] == p], float)
-                p1, p0 = g("primed"), g("control")
-                se = np.sqrt(p1.var() / len(p1) + p0.var() / len(p0))
-                lines.append(f"  {d:5d}: {p1.mean() - p0.mean():+.3f} +- {se:.3f}   [{p1.mean():.2f}, {p0.mean():.2f}]")
+                po, ps, pd = g("own"), g("same"), g("diff")
+                se = lambda a, b: np.sqrt(a.var() / len(a) + b.var() / len(b))
+                lines.append(f"  {d:5d}: {po.mean() - ps.mean():+.3f} +- {se(po, ps):.3f}   {ps.mean() - pd.mean():+.3f} "
+                             f"+- {se(ps, pd):.3f}   [{po.mean():.2f}, {ps.mean():.2f}, {pd.mean():.2f}]")
     return "\n".join(lines)
 
 

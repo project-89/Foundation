@@ -6923,6 +6923,44 @@ never stop).
   - the beat's screen (the hop's register not among the residual's top 2);
   - lit-only inhibition with the clear changing what the beat's competition window can light.
 
+**Results** (d274_unified: equiv.txt, U/score_241-248.txt, S/score_241-248.txt; run 2026-10-23 14:58-15:40;
+FEMSGR3 from d264_gate_routed_beat/R3).
+
+- **Equivalence: IDENTICAL on both seeds.** The beat-off unified arm is IWS bit for bit. It caught one bug first: the
+  11.54 insertion had split IWSG's class body (fixed in 1b38fb0c1, before any Gate job).
+
+| rung (241-248) | U (unified) | S (screen, no beat) | FEMSGR3 |
+|---|---|---|---|
+| R1 | 8/8 | 8/8 | 8/8 |
+| R2 | **8/8** | 8/8 | 7/8 |
+| R3 | 8/8 | 8/8 | 8/8 |
+| R4 | **8/8** | 8/8 | 2/8 |
+| R5 | 0/8 | 0/8 | 0/8 |
+| R6 | **8/8** | 0/8 | 8/8 |
+| R6_life | 2/8 | 0/8 | 1/8 |
+| A12 | **8/8** | 8/8 | 7/8 |
+| G1 | 7/8 | 6/8 | 4/8 |
+| G2 | 0/8 | 0/8 | 0/8 |
+
+- **The best Gate profile in the program so far, on dev seeds.**
+  - Six rungs pass on every seed: R1, R2, R3, R4, R6, A12.
+  - The life's B rises from FEMSGR3's 0.17-0.98 to 0.98-1.00, with A after B at 0.96-1.00. The screen, lit-only
+    inhibition and the clear fix reward learning of a second set; that was R4.
+  - A12 is 0.98-0.99 on every seed (FEMSGR3 0.59-1.00); A24 is 0.61-0.74 (FEMSGR3 0.28-0.46).
+- **The beat survives the move.**
+  - U's fresh chain direct is 0.77-0.92 (S 0.02-0.61, FEMSGR3 0.50-0.96).
+  - U's direct read beats the harness hop on every seed (hop 0.28-0.78). On S the hop is 0.80-0.92 and direct is
+    low: the screened body needs the beat to carry the chain itself.
+- **Revision.** It still fails within 10 episodes (R5 0/8), but it now happens with practice. U's new rule after 20 /
+  40 practice episodes is 0.21-0.67 / 0.71-1.00 on every seed. FEMSGR3 mostly never switches (0.00-1.00, six seeds at
+  or below 0.17 after 40).
+- **G2 held-out is 0.00-0.03 on every arm, below chance**: a slot memory answers a new combination with the nearest
+  stored one, which the addition rule makes wrong. Composition needs shared structure (11.54 section 6b).
+- **Similar cues (reported).** U learns the near copy better (S read 0.80-0.91, FEMSGR3 0.00-0.74), but keeps the
+  original less on two seeds (0.10, 0.16).
+- **Expectations against outcomes.** All held except R4, 8/8 against the expected 2-5/8 (better), and R6_life, 2/8
+  against 0-1/8. The unified organism goes to a preregistered fresh-seed test (11.57).
+
 ## 11.56 Resonant test 1: the priming curve, today's baseline (diag_priming.py; dev seeds 101-102, no claim; expectations committed before the run)
 
 RESONANT_ORGANISM.md's first test, run on today's organism to set the baseline the slow bank must beat.
@@ -6953,3 +6991,53 @@ Version 2 (the same expectations, committed before it runs) changes three things
 - the read is whether a probe on half of the cue's sites, at 0.1, 0.2 or 0.35 of the clamp, answers the cue's rule:
   P(correct | primed) - P(correct | control);
 - 'ring' sets the clear's depth to 0 for the probe's gap only.
+
+**Version 2's result, and why it is not yet the measurement** (d275_priming_v2/report.txt).
+- Primed beat control by +0.49 to +0.78 at EVERY delay to 3,200 steps, in both conditions (primed 0.74-1.00, control
+  0.14-0.39). Those are not the expected fade and the expected erasure.
+- The likely reason: the clear lowers P and H, and L is untouched (11.36). The mouth layer holds its last answer, and
+  a weak probe on half the sites mostly reads that held answer back. The primed condition's held answer is the cue's
+  own; the control's is another cue's, right about a quarter of the time (control is near 0.25).
+- So version 2 measured the mouth holding its answer, a one-item output memory that neither fades over 32 time units
+  nor feels the clear. It did not measure a memory being reawakened. That is a finding of its own about the mouth
+  (11.54 section 4: what the rhythm's clear must touch).
+- **Version 3 separates the two.** Three primes:
+  - the cue itself;
+  - another cue with THE SAME answer;
+  - another cue with a different answer.
+- Reawakening of the memory = P(own) - P(same answer). The mouth holding its answer = P(same answer) - P(different
+  answer).
+- Expectations: the mouth's term carries most of version 2's effect at every delay. The memory term is small, fading
+  within about 5 time units in 'ring' and absent in 'clear'.
+
+## 11.57 The unified organism on the Gate (gate_life.py, FEMSGIWSR3; PREREGISTERED before the run)
+
+11.55 qualifies the unified organism on dev seeds. Everything below is committed before any test job runs.
+
+**Arms and seeds.**
+- U = FEMSGIWSR3, exactly as built (11.54 section 1; 11.55). R3 = FEMSGR3, the matched null: the program's best
+  Gate organism until now (11.50).
+- Every gate_life part, bandit, 96 per cue; width 16, R16; U with screen_k 2.
+- Seeds 265-280: 16 fresh seeds never used, reported in two halves (265-272, 273-280).
+- Run: d276_gate_unified/run.sh. Scoring: gate_life.py --score per arm and half; unified_claims.py for the claim.
+
+**Primary: the Gate's frozen criteria** (a rung passes with all 8 seeds of a half). Expectations, stated so they can
+be wrong:
+- U passes R1, R2, R3, R4, R6 and A12 in at least one half, failing them only on single seeds.
+- U fails R5 (0-1/8; revision needs 20-40 episodes, not 10) and G2 (0/8). R6_life is 0-2/8: 16 registers run out
+  late in a life.
+- FEMSGR3 as in 11.50: R4 about 2/8, A12 and R2 about 7/8, R6 7-8/8.
+- No Gate sentence: R5 fails.
+
+**Secondary: the claim** (unified_claims.py; per-seed verdicts are gate_life.seed_rungs). "The unified organism — the
+screen, lit-only inhibition, the between-item clear and the routed beat in one body — passes the Gate's learning,
+retention, second-set and one-hop-thought rungs together, losing nothing the routed-beat organism had." SUPPORTED iff
+both hold:
+- P1: in each half, R1, R2, R3, R4, R6 and A12 each pass on at least 7 of 8 seeds for U;
+- P2: in each half, no rung (R1-R6, R6_life, A12, G1, G2) passes on more than one seed fewer for U than for FEMSGR3.
+
+Otherwise NOT SUPPORTED, and the per-seed numbers are reported as they fall.
+
+**Scope, stated now.** The screen is a scaffold step (11.52-11.53), as are the beat's recognition gate and FEMSG's
+filing records (11.39's ledger). One world (W1), reward-only, width 16. Nothing about revision, composition (G2) or
+capacity late in a life.
