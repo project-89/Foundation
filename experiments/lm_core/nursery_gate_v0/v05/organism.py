@@ -33,10 +33,11 @@ from dataclasses import asdict, dataclass, field  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-N_P = 16
-N_L = 16
-P = slice(0, 16)
-L = slice(16, 32)
+WIDTH = int(os.environ.get("NURSERY_WIDTH", "16"))   # sites per visible layer (DESIGN 11.51 stage 2); 16 = the W1 body
+N_P = WIDTH
+N_L = WIDTH
+P = slice(0, N_P)
+L = slice(N_P, N_P + N_L)
 VERSION = "nursery-organism-v0.5"
 
 
@@ -82,7 +83,7 @@ class Body:
         idx = np.full(self.n, -1)
         size = self.n_hidden // self.modules
         for m in range(self.modules):
-            idx[32 + m * size:32 + (m + 1) * size] = m
+            idx[N_P + N_L + m * size:N_P + N_L + (m + 1) * size] = m
         return idx
 
 
@@ -141,7 +142,7 @@ def langevin(w0, org, rng, steps, cue=None, cue_mask=None, target=None, nudge=0.
     if cue is not None:
         drive[:, P] = phys.clamp_strength * np.where(cue_mask, np.exp(1j * cue), 0.0)
     if target is not None and nudge != 0.0:
-        drive[:, L] = (nudge / 16.0) * np.exp(1j * target)
+        drive[:, L] = (nudge / float(N_L)) * np.exp(1j * target)
     for step in range(1, steps + 1):
         f = drift(w, C, mu, g, s, b.lam, modidx, b.modules) + drive
         w = w + phys.dt * f + scale * (rng.standard_normal((B, N)) + 1j * rng.standard_normal((B, N)))

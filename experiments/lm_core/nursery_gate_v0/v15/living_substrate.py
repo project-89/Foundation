@@ -18,7 +18,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from w1 import organism_w1 as ow  # noqa: E402
-from w1.organism_w1 import L, P, Organism, init_state, langevin  # noqa: E402
+from w1.organism_w1 import N_L, N_P, L, P, Organism, init_state, langevin  # noqa: E402
 
 
 def detuned_langevin(w0, org, rng, steps, omega, cue=None, cue_mask=None, target=None, nudge=0.0, record_every=0,
@@ -37,7 +37,7 @@ def detuned_langevin(w0, org, rng, steps, omega, cue=None, cue_mask=None, target
     if cue is not None:
         drive[:, P] = phys.clamp_strength * np.where(cue_mask, np.exp(1j * cue), 0.0)
     if target is not None and nudge != 0.0:
-        drive[:, L] = (nudge / 16.0) * np.exp(1j * target)
+        drive[:, L] = (nudge / float(N_L)) * np.exp(1j * target)
     out = []
     for step in range(1, steps + 1):
         f = ow.fast_drift(w, C, mu, g, s, b.lam, onehot) + drive + 1j * omega * w
@@ -130,7 +130,7 @@ class FastSubstrate(LivingSubstrate):
 
     def _geometry(self):
         b = self.organism.body
-        return 32, b.modules, b.n_hidden // b.modules
+        return N_P + N_L, b.modules, b.n_hidden // b.modules
 
     def inh_field(self, w):
         v, R, size = self._geometry()
@@ -150,7 +150,7 @@ class FastSubstrate(LivingSubstrate):
         b, phys = org.body, org.phys
         assert self.omega is None and org.T is None and (self.inh == "body" or b.lam == 0.0)
         v, R, size = self._geometry()
-        K = coupling_blocks(org.C, 16, 16, R, size)
+        K = coupling_blocks(org.C, N_P, N_L, R, size)
         mu, g, s = ow.v05.mu_g_vectors(b)
         if mu_extra is not None:
             mu = mu + mu_extra
@@ -161,7 +161,7 @@ class FastSubstrate(LivingSubstrate):
         if cue is not None:
             drive[:, P] = phys.clamp_strength * np.where(cue_mask, np.exp(1j * cue), 0.0)
         if target is not None and nudge != 0.0:
-            drive[:, L] = (nudge / 16.0) * np.exp(1j * target)
+            drive[:, L] = (nudge / float(N_L)) * np.exp(1j * target)
         lam_on = self.inh == "rect" or b.lam != 0.0
         out = []
         for step in range(1, steps + 1):
@@ -230,7 +230,7 @@ class RectInhSubstrate(LivingSubstrate):
         if cue is not None:
             drive[:, P] = phys.clamp_strength * np.where(cue_mask, np.exp(1j * cue), 0.0)
         if target is not None and nudge != 0.0:
-            drive[:, L] = (nudge / 16.0) * np.exp(1j * target)
+            drive[:, L] = (nudge / float(N_L)) * np.exp(1j * target)
         out = []
         for step in range(1, steps + 1):
             field = self.field if self.field is not None else self.inh_field(w, onehot)

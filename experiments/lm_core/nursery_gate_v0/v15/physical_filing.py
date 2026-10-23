@@ -32,7 +32,11 @@ import numpy as np
 from living_scaffold import LivingScaffold
 from living_substrate import LivingSubstrate
 from minimal_scaffold import MinimalScaffold
-from w1.organism_w1 import L, decode, init_state, langevin, pair_moments, project
+from w1.organism_w1 import N_L, N_P, L, P, decode, init_state, langevin, pair_moments, project
+
+VIS = N_P + N_L                   # the visible units (32 in the W1 body; DESIGN 11.51 stage 2 widens them)
+PU, LU = np.arange(0, N_P), np.arange(N_P, VIS)
+SQ_P, SQ_L = float(np.sqrt(N_P)), float(np.sqrt(N_L))      # norms of a full unit pattern on P and on L (4 at 16)
 
 
 class _W1Address:
@@ -50,28 +54,28 @@ class _W1Address:
     # ---- W1 rules (learners_w1.RewardSegEP) -----------------------------------------------------------------------
     def key_match(self, cue, mask, units):
         u = np.where(mask, np.exp(1j * cue), 0.0)
-        K = self.organism.C[np.ix_(units, np.arange(0, 16))]
+        K = self.organism.C[np.ix_(units, PU)]
         return float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
 
     def _crm(self, samples, units, m):
         org = self.organism
-        target = 4.0 * org.body.init_ph
+        target = SQ_P * org.body.init_ph
         free = samples.reshape(-1, org.N)
-        wh, wp = free[:, units], free[:, 0:16]
+        wh, wp = free[:, units], free[:, P]
         sample = (wh.T @ np.conj(wp)) / free.shape[0]
         sample = sample * (target / np.maximum(np.linalg.norm(sample, axis=1, keepdims=True), 1e-12))
         n = self.n_acc[m]
-        rows = org.C[np.ix_(units, np.arange(0, 16))]
+        rows = org.C[np.ix_(units, PU)]
         new = sample if n == 0 else (n * rows + sample) / (n + 1)
         new = new * (target / np.maximum(np.linalg.norm(new, axis=1, keepdims=True), 1e-12))
         C = org.C.copy()
-        C[np.ix_(units, np.arange(0, 16))] = new
-        C[np.ix_(np.arange(0, 16), units)] = np.conj(new).T
+        C[np.ix_(units, PU)] = new
+        C[np.ix_(PU, units)] = np.conj(new).T
         org.C = project(C, org.mask, org.body.hermitian, org.phys.entry_cap)
         self.n_acc[m] = n + 1
 
     def _winner(self, rec):
-        amp = np.abs(rec[..., 32:]).reshape(-1, self.n_registers, (self.organism.N - 32) // self.n_registers)
+        amp = np.abs(rec[..., VIS:]).reshape(-1, self.n_registers, (self.organism.N - VIS) // self.n_registers)
         return int(np.argmax(amp.mean(axis=(0, 2))))
 
     # ---- routing --------------------------------------------------------------------------------------------------
@@ -374,7 +378,7 @@ class _MatchTracking:
             return reg
         regs = self._registers()
         u = np.where(m, np.exp(1j * c), 0.0)
-        K = C0[np.ix_(regs[reg], np.arange(0, 16))]
+        K = C0[np.ix_(regs[reg], PU)]
         match = float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
         if match >= self.v_write:
             return reg
@@ -543,7 +547,7 @@ class _RecallWindow:
         if self.enc_f == 1.0:
             return super()._compete(cue, mask, mu, rng, first)
         C = self.organism.C
-        Lu, H = np.arange(16, 32), np.arange(32, self.organism.N)
+        Lu, H = LU, np.arange(VIS, self.organism.N)
         Ce = C.copy()
         Ce[np.ix_(Lu, H)] *= self.enc_f
         Ce[np.ix_(H, Lu)] *= self.enc_f
@@ -663,14 +667,14 @@ THETA_MERGE = 0.80
 
 def key_overlap(C, a, b) -> float:
     """Mean over the two registers' unit pairs of |<K_i, K_j>| / (|K_i| |K_j|), K a unit's P -> H coupling row."""
-    Ka, Kb = C[np.ix_(a, np.arange(16))], C[np.ix_(b, np.arange(16))]
+    Ka, Kb = C[np.ix_(a, PU)], C[np.ix_(b, PU)]
     G = np.abs(Ka @ np.conj(Kb).T) / (np.linalg.norm(Ka, axis=1)[:, None] * np.linalg.norm(Kb, axis=1)[None, :] + 1e-12)
     return float(G.mean())
 
 
 def bond_answer(C, units, codes) -> int:
     """MOUTH's reading of a register's output bonds C[L, u] (the unit with the larger output row)."""
-    rows = C[np.ix_(np.arange(16, 32), units)].T
+    rows = C[np.ix_(LU, units)].T
     return int(decode(rows[int(np.argmax(np.linalg.norm(rows, axis=1)))][None, :], codes)[0])
 
 
@@ -687,8 +691,8 @@ class _DuplicateMerge:
 
     def _merge_pair(self, s: int, d: int):
         org, regs = self.organism, self._registers()
-        target = 4.0 * org.body.init_ph
-        us, ud, P = regs[s], regs[d], np.arange(0, 16)
+        target = SQ_P * org.body.init_ph
+        us, ud, P = regs[s], regs[d], PU
         Ks, Kd = org.C[np.ix_(us, P)], org.C[np.ix_(ud, P)]
         ns, nd = int(self.n_acc[s]), int(self.n_acc[d])
         new = np.empty_like(Ks)
@@ -781,7 +785,7 @@ class _CoRecognitionMerge(_DuplicateMerge):
 
     def _pre_match(self, m: int, c, mk) -> float:
         u = np.where(mk, np.exp(1j * c), 0.0)
-        K = self._pre_C[np.ix_(self._registers()[m], np.arange(0, 16))]
+        K = self._pre_C[np.ix_(self._registers()[m], PU)]
         return float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
 
     def _p50(self, m: int) -> float:
@@ -925,7 +929,7 @@ class _EvidenceGate:
             return super().after_trial(reg, cue, mask, success)
         c, mk = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
         u = np.where(mk, np.exp(1j * c), 0.0)
-        K = C0[np.ix_(self._registers()[reg], np.arange(0, 16))]
+        K = C0[np.ix_(self._registers()[reg], PU)]
         match = float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
         p50 = max(v for n, v in OWN_P50 if n <= max(int(n0[reg]), 1))
         if match >= p50:
@@ -989,7 +993,7 @@ class _EvidenceGate2(_EvidenceGate):
         is_open = g["S"] >= np.log(1.0 / self.alpha_revise) - 1e-9
         c, mk = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
         u = np.where(mk, np.exp(1j * c), 0.0)
-        K = C0[np.ix_(self._registers()[reg], np.arange(0, 16))]
+        K = C0[np.ix_(self._registers()[reg], PU)]
         match = float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
         if match >= max(v for n, v in OWN_P50 if n <= max(int(n0[reg]), 1)):
             if is_open:
@@ -1045,7 +1049,7 @@ class _EvidenceGate3(_EvidenceGate2):
                 continue
             if bond_answer(C, regs[v], self.codes) == aw:
                 continue
-            K = C0[np.ix_(regs[v], np.arange(0, 16))]
+            K = C0[np.ix_(regs[v], PU)]
             match = float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
             if match < max(x for n, x in OWN_P50 if n <= max(int(n0[v]), 1)):
                 continue
@@ -1130,8 +1134,8 @@ class _BetweenItemClear:
 
     def _gap_mu(self):
         mu = np.zeros(self.organism.N)
-        mu[0:16] -= self.clear_q
-        mu[32:] -= self.clear_q
+        mu[P] -= self.clear_q
+        mu[VIS:] -= self.clear_q
         return mu
 
 
@@ -1260,7 +1264,7 @@ class FatigueSubstrate(LivingSubstrate):
         if self.kappa == 0.0 or steps <= 0:
             return super().run(steps, cue, cue_mask, target, nudge, mu_extra, rng, record_every)
         org = self.organism
-        H, Pu = np.arange(32, org.N), np.arange(0, 16)
+        H, Pu = np.arange(VIS, org.N), PU
         if self.a is None:
             self.a = np.zeros(len(H))
         recs, done = [], 0
@@ -1358,7 +1362,7 @@ class _SelfMoving:
         """L's pattern (unit phasors at the end of the recall window) minus its motor content: with cancel_one only the
         component along the command MOUTH reads (the nearest action code, every global rotation of it; the efference copy
         of the command issued), otherwise the projection on the span of all the action codes (11.43)."""
-        d = np.exp(1j * np.angle(self.sub.w[0, 16:32]))
+        d = np.exp(1j * np.angle(self.sub.w[0, L]))
         c = np.exp(1j * np.asarray(self.codes))
         if self.cancel_one:
             ck = c[int(np.argmax(np.abs(np.conj(c) @ d)))]
@@ -1375,16 +1379,16 @@ class _SelfMoving:
           (v_write), at the scale of a full 16-site cue.
         No new number; no random numbers. Logged: (learning?, fired?, own match, best re-entry match elsewhere)."""
         org, regs = self.organism, self._registers()
-        Lu, P = np.arange(16, 32), np.arange(0, 16)
-        d = np.exp(1j * np.angle(self.sub.w[0, 16:32]))
+        Lu, P = LU, PU
+        d = np.exp(1j * np.angle(self.sub.w[0, L]))
         A = org.C[np.ix_(regs[win], Lu)]
-        own = float(np.mean(np.abs(A @ d) / (np.linalg.norm(A, axis=1) * 4.0 + 1e-12)))
+        own = float(np.mean(np.abs(A @ d) / (np.linalg.norm(A, axis=1) * SQ_L + 1e-12)))
         r = self._reentry_residual()
         best = 0.0
         for m in range(self.n_registers):
             if m != win and self.carved[m] and self.n_acc[m] >= self.n_mature:
                 K = org.C[np.ix_(regs[m], P)]
-                best = max(best, float(np.mean(np.abs(K @ r) / (np.linalg.norm(K, axis=1) * 4.0 + 1e-12))))
+                best = max(best, float(np.mean(np.abs(K @ r) / (np.linalg.norm(K, axis=1) * SQ_P + 1e-12))))
         n = int(self.n_acc[win])
         bar = max(v for k, v in OWN_P50 if k <= max(n, 1))
         fired = bool(self.carved[win]) and n >= self.n_mature and own >= bar and best >= self.v_write
@@ -1402,13 +1406,13 @@ class _SelfMoving:
         org = self.organism
         phys = org.phys
         d = self.relay_gain * self._reentry_residual()
-        drive, full = np.angle(d)[None, :], np.ones((1, 16), dtype=bool)
+        drive, full = np.angle(d)[None, :], np.ones((1, N_P), dtype=bool)
         enc = self.enc_f if self.route_enc is None else self.route_enc
         org.phys = replace(phys, clamp_strength=np.abs(d)[None, :])
         try:
             C = org.C
             if enc != 1.0:
-                Lu, H = np.arange(16, 32), np.arange(32, org.N)
+                Lu, H = LU, np.arange(VIS, org.N)
                 Ce = C.copy()
                 Ce[np.ix_(Lu, H)] *= enc
                 Ce[np.ix_(H, Lu)] *= enc
@@ -1436,17 +1440,17 @@ class _SelfMoving:
           recognized (11.46's answer-key coincidences); a stored outcome keeps ~0.87 of its norm.
         No new number; no random numbers. Each check is logged: (learning?, fired?, own match, re-entry match)."""
         org, regs = self.organism, self._registers()
-        Lu, P = np.arange(16, 32), np.arange(0, 16)
-        d = np.exp(1j * np.angle(self.sub.w[0, 16:32]))
+        Lu, P = LU, PU
+        d = np.exp(1j * np.angle(self.sub.w[0, L]))
         A = org.C[np.ix_(regs[win], Lu)]
-        own = float(np.mean(np.abs(A @ d) / (np.linalg.norm(A, axis=1) * 4.0 + 1e-12)))
+        own = float(np.mean(np.abs(A @ d) / (np.linalg.norm(A, axis=1) * SQ_L + 1e-12)))
         Q = np.linalg.qr(np.exp(1j * np.asarray(self.codes)).T)[0]
         r = d - (d @ np.conj(Q)) @ Q.T
         best = 0.0
         for m in range(self.n_registers):
             if self.carved[m] and self.n_acc[m] >= self.n_mature:
                 K = org.C[np.ix_(regs[m], P)]
-                best = max(best, float(np.mean(np.abs(K @ r) / (np.linalg.norm(K, axis=1) * 4.0 + 1e-12))))
+                best = max(best, float(np.mean(np.abs(K @ r) / (np.linalg.norm(K, axis=1) * SQ_P + 1e-12))))
         fired = bool(self.carved[win]) and own >= self.v_write and best >= self.v_write
         self.__dict__.setdefault("_beat_log", []).append((bool(learn), bool(fired), round(own, 4), round(best, 4)))
         return fired
@@ -1459,8 +1463,8 @@ class _SelfMoving:
         the canon's committed ones). A test on the weights and the state computed by the controller, as FEMSG's own
         familiarity test is (HARNESS in 11.39's ledger). It draws no random numbers, so an organism whose gate never
         fires lives its base arm's life bit for bit. Each check is logged: (learning?, fired?, best match)."""
-        p = np.angle(self.sub.w[0, 16:32])
-        full = np.ones(16, dtype=bool)
+        p = np.angle(self.sub.w[0, L])
+        full = np.ones(N_P, dtype=bool)
         regs = self._registers()
         best = max((self.key_match(p, full, regs[m]) for m in range(self.n_registers)
                     if self.carved[m] and self.n_acc[m] >= self.n_mature), default=0.0)
@@ -1472,7 +1476,7 @@ class _SelfMoving:
         from dataclasses import replace
         org = self.organism
         phys = org.phys
-        full = np.ones((1, 16), dtype=bool)
+        full = np.ones((1, N_P), dtype=bool)
         recs = []
         if self.relay_cancel:
             Q = np.linalg.qr(np.exp(1j * np.asarray(self.codes)).T)[0]      # (16, n_actions) orthonormal motor basis
@@ -1480,7 +1484,7 @@ class _SelfMoving:
             org.phys = replace(phys, clamp_strength=self.relay_gain)
         try:
             for _ in range(self.relay_steps // self.relay_chunk):
-                drive = np.angle(self.sub.w[:, 16:32])
+                drive = np.angle(self.sub.w[:, L])
                 if self.relay_clamp or self.relay_cancel:
                     d = self.relay_gain * np.exp(1j * drive)
                     if self.relay_cancel:

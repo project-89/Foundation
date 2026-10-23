@@ -22,7 +22,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from living_substrate import LivingSubstrate  # noqa: E402
 from minimal_scaffold import MinimalScaffold  # noqa: E402
-from w1.organism_w1 import pair_moments  # noqa: E402
+from w1.organism_w1 import N_L, N_P, pair_moments  # noqa: E402
 
 
 @dataclass
@@ -61,7 +61,7 @@ class ResonanceScaffold(LivingScaffold):
         self._absorbed = None
         self.sub.run(self.gap, rng=rng)
         _, rec = self._window(None, np.atleast_2d(cue), np.atleast_2d(mask), rng=rng)
-        act = np.abs(rec[:, 0, 32:]).reshape(len(rec), self.n_registers, -1).mean(axis=(0, 2))
+        act = np.abs(rec[:, 0, N_P + N_L:]).reshape(len(rec), self.n_registers, -1).mean(axis=(0, 2))
         return int(np.argmax(act))
 
     def _settle(self, reg, cue, mask, target=None, nudge=0.0, rng=None):

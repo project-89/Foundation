@@ -26,14 +26,15 @@ Truth (rules, codes) lives only here, never in organism state. Cue noise is W0's
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field, replace
 
 import numpy as np
 
 N_ACTIONS = 4
-N_SITES = 16
-QUARTER = np.repeat(np.arange(4), 4)          # output site j -> quarter q(j)
-PAIR = np.tile(np.repeat(np.arange(4), 2), 2)  # sensory site k -> pair index q(k) within its half
+N_SITES = int(os.environ.get("NURSERY_WIDTH", "16"))   # sites per layer (DESIGN 11.51 stage 2); 16 = W1
+QUARTER = np.repeat(np.arange(4), N_SITES // 4)          # output site j -> quarter q(j)
+PAIR = np.tile(np.repeat(np.arange(4), N_SITES // 8), 2)  # sensory site k -> pair index q(k) within its half
 
 
 def fourier_codes(base: np.ndarray, q: np.ndarray) -> np.ndarray:
@@ -106,8 +107,8 @@ def make_factor_world(seed: int, rule_name: str) -> World1:
     rng = np.random.default_rng([20260927, 2, seed])
     actions = _actions(rng)
     alpha = rng.uniform(-np.pi, np.pi, N_SITES)
-    half1 = fourier_codes(alpha[:8], PAIR[:8])      # (4, 8)
-    half2 = fourier_codes(alpha[8:], PAIR[8:])
+    half1 = fourier_codes(alpha[:N_SITES // 2], PAIR[:N_SITES // 2])      # (4, 8)
+    half2 = fourier_codes(alpha[N_SITES // 2:], PAIR[N_SITES // 2:])
     codes = np.stack([np.concatenate([half1[f1], half2[f2]]) for f1 in range(4) for f2 in range(4)])
     act = (lambda f1, f2: f1) if rule_name == "G1" else (lambda f1, f2: (f1 + f2) % 4)
     rule = {4 * f1 + f2: int(act(f1, f2)) for f1 in range(4) for f2 in range(4)}

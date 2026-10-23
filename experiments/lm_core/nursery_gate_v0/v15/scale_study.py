@@ -10,7 +10,10 @@ SIZES  R in {16, 64, 256} registers = {64, 160, 544} oscillators.
 PARTS  ladder A_n: a fresh organism learns n cues of one nested pool (A12 < A24 < A48 < A96; make_bandit_world with a
        96-cue pool), reward only, 96 presentations per cue, then a frozen evaluation (12 reps per cue);
        life: gate_life.part_life (A, delay + kill and restart, B, the revision, the chain phase), reads reported raw.
-usage: scale_study.py [--workers 8] [--quick] | --score
+STAGE 2 (--plan stage2; run with NURSERY_WIDTH=64): the senses and the mouth widened to 64 sites each, so the
+organism is 128 visible units plus 2R hidden: R in {16, 64, 448} = {160, 256, 1024} oscillators. Arm I (only lit
+registers inhibit) throughout, arm G at R 64 for the comparison; ladders A24 and A96, and the life at R 64 and 448.
+usage: [NURSERY_WIDTH=64] scale_study.py [--plan stage1|stage2] [--workers 8] [--quick] | --score
 """
 
 from __future__ import annotations
@@ -40,6 +43,10 @@ PLAN = [("G", 16, "ladder", 12), ("G", 16, "ladder", 24),
         ("I", 16, "ladder", 12), ("I", 16, "ladder", 24), ("I", 16, "life", 0),
         ("I", 64, "ladder", 24), ("I", 64, "ladder", 48), ("I", 64, "ladder", 96), ("I", 64, "life", 0),
         ("I", 256, "ladder", 96), ("I", 256, "life", 0)]
+PLAN2 = [("I", 16, "ladder", 24), ("I", 16, "ladder", 96),
+         ("G", 64, "ladder", 24), ("G", 64, "ladder", 96),
+         ("I", 64, "ladder", 24), ("I", 64, "ladder", 96), ("I", 64, "life", 0),
+         ("I", 448, "ladder", 24), ("I", 448, "ladder", 96), ("I", 448, "life", 0)]
 EVAL_REPS = 12
 POOL = 96
 
@@ -62,7 +69,8 @@ def run_job(job):
     T.CFG["eval_reps"] = eval_reps
     t0 = time.time()
     res = ladder(seed, ARMS[arm], n, per_cue) if part == "ladder" else GL.part_life(seed, ARMS[arm], "bandit", per_cue)
-    res.update({"arm": arm, "R": R, "oscillators": 32 + 2 * R, "part": part, "n": n, "seed": seed,
+    from w1.organism_w1 import N_L, N_P
+    res.update({"arm": arm, "R": R, "oscillators": N_P + N_L + 2 * R, "width": N_P, "part": part, "n": n, "seed": seed,
                 "per_cue": per_cue, "eval_reps": eval_reps, "seconds": round(time.time() - t0, 1)})
     name = f"{arm}_R{R}_{part}{n if part == 'ladder' else ''}_{seed}.json"
     json.dump(res, open(os.path.join(out_dir, name), "w"), indent=1, default=lambda o: str(o))
@@ -74,7 +82,7 @@ def score(out_dir):
     m = lambda xs: f"{np.mean(xs):.2f} [{min(xs):.2f}-{max(xs):.2f}]"
     print("LADDERS (accuracy after learning n cues, chance 0.25; train success; registers carved)")
     for arm in ("G", "I"):
-        for R in (16, 64, 256):
+        for R in (16, 64, 256, 448):
             for n in (12, 24, 48, 96):
                 r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == "ladder" and x["n"] == n]
                 if r:
@@ -82,7 +90,7 @@ def score(out_dir):
                           f"carved {m([x['carved'] for x in r])}  ({len(r)} seeds)")
     print("LIVES (raw reads)")
     for arm in ("G", "I"):
-        for R in (16, 64, 256):
+        for R in (16, 64, 256, 448):
             r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == "life"]
             if r:
                 print(f"  {arm} R{R:<4d}: A {m([x['A_after_A'] for x in r])}  after restart {m([x['A_after_restart'] for x in r])}  "
@@ -93,6 +101,7 @@ def score(out_dir):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--plan", default="stage1")
     ap.add_argument("--quick", action="store_true", help="code smoke: per_cue 3, eval reps 2 (no result)")
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--out", default=OUT)
@@ -102,8 +111,9 @@ def main():
     out_dir = a.out + ("_quick" if a.quick else "")
     os.makedirs(out_dir, exist_ok=True)
     per_cue, reps = (3, 2) if a.quick else (96, EVAL_REPS)
-    jobs = [(arm, R, part, n, s, per_cue, reps, out_dir) for (arm, R, part, n) in PLAN for s in SEEDS]
-    cost = lambda j: (32 + 2 * j[1]) ** 2 * (j[3] if j[2] == "ladder" else 14)
+    plan = PLAN if a.plan == "stage1" else PLAN2
+    jobs = [(arm, R, part, n, s, per_cue, reps, out_dir) for (arm, R, part, n) in plan for s in SEEDS]
+    cost = lambda j: (128 + 2 * j[1]) * (j[3] if j[2] == "ladder" else 14)
     jobs.sort(key=cost, reverse=True)                                    # the longest jobs first
     print("code:", T.code_version(), flush=True)
     with mp.get_context("spawn").Pool(min(a.workers, 8), maxtasksperchild=1) as pool:

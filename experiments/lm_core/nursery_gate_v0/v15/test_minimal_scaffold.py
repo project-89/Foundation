@@ -74,7 +74,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
 from scipy_free_bessel import iv_ratio  # noqa: E402
-from w1.organism_w1 import L, Body, Organism  # noqa: E402
+from w1.organism_w1 import N_P, L, Body, Organism  # noqa: E402
 from world1 import make_bandit_world, make_chain_world  # noqa: E402
 
 EVAL_SEED = 424242
@@ -98,7 +98,7 @@ def similar_world(seed, rho=0.8):
     rng = np.random.default_rng([20261013, 7, seed, int(round(rho * 1000))])
     kap = kappa_for(rho)
     A, base = w.cues("A"), w.cue_codes.shape[0]
-    new = np.stack([(w.cue_codes[c] + rng.vonmises(0.0, kap, size=16) + np.pi) % (2 * np.pi) - np.pi for c in A])
+    new = np.stack([(w.cue_codes[c] + rng.vonmises(0.0, kap, size=N_P) + np.pi) % (2 * np.pi) - np.pi for c in A])
     rule = dict(w.rule)
     for i, c in enumerate(A):
         rule[base + i] = int((w.rule[c] + 1 + (i % 3)) % 4)
@@ -230,7 +230,7 @@ def evaluate_chain(sc, world, key, reps=None):
     HOP score, where the harness presents the settled L phases back on P as a full cue and reads that settle."""
     reps = reps or CFG["eval_reps"]
     rng, dyn = np.random.default_rng([EVAL_SEED, key]), np.random.default_rng([EVAL_SEED, 2, key])
-    full = np.ones(16, dtype=bool)
+    full = np.ones(N_P, dtype=bool)
     direct, hop = {}, {}
     for c in world.cues("x"):
         noisy, mask = world.present(c, rng, reps)

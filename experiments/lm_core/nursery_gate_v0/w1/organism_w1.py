@@ -42,15 +42,16 @@ sys.modules["organism_v05_for_w1"] = v05
 _spec.loader.exec_module(v05)
 
 P, L = v05.P, v05.L
+N_P, N_L = v05.N_P, v05.N_L
 Physics, Body = v05.Physics, v05.Body
 decode, pair_moments, project, init_state = v05.decode, v05.pair_moments, v05.project, v05.init_state
 VERSION = "nursery-organism-v0.6"
-IU, JU = np.triu_indices(16, 1)          # the 120 unordered sensory pairs j < k
+IU, JU = np.triu_indices(N_P, 1)          # the 120 unordered sensory pairs j < k
 
 
 CROSS = (IU < 8) & (JU >= 8)            # pairs that bind the two sensory slots (half 1 x half 2): 64 of 120
-E_I = np.eye(16)[IU]                     # (120, 16) one-hot incidence of the pair's first site
-E_J = np.eye(16)[JU]                     # (120, 16) ... and of its second site
+E_I = np.eye(N_P)[IU]                     # (120, 16) one-hot incidence of the pair's first site
+E_J = np.eye(N_P)[JU]                     # (120, 16) ... and of its second site
 
 
 def triad_drift(w, T):
@@ -101,7 +102,7 @@ def langevin(w0, org, rng, steps, cue=None, cue_mask=None, target=None, nudge=0.
     if cue is not None:
         drive[:, P] = phys.clamp_strength * np.where(cue_mask, np.exp(1j * cue), 0.0)
     if target is not None and nudge != 0.0:
-        drive[:, L] = (nudge / 16.0) * np.exp(1j * target)
+        drive[:, L] = (nudge / float(N_L)) * np.exp(1j * target)
     T = org.T
     for step in range(1, steps + 1):
         f = fast_drift(w, C, mu, g, s, b.lam, onehot) + drive
@@ -142,7 +143,7 @@ class Organism:
     def grow(body: Body, structure_seed, rng_seed, triad: bool = False, t_cap: float = 0.5, t_scope: str = "all",
              phys: Physics | None = None) -> "Organism":
         mask, C = v05.build_structure(body, np.random.default_rng(structure_seed))
-        T = np.zeros((16, len(IU)), dtype=np.complex128) if triad else None
+        T = np.zeros((N_L, len(IU)), dtype=np.complex128) if triad else None
         return Organism(body=body, phys=phys or Physics(), C=C, mask=mask, rng=np.random.default_rng(rng_seed),
                         T=T, t_cap=t_cap, t_scope=t_scope)
 
@@ -185,7 +186,7 @@ class Organism:
             z.real, z.imag = dec(re, "<f8", shape), dec(im, "<f8", shape)
             return z
         C = cplx(s["C_re"], s["C_im"], (N, N))
-        T = None if s["T_re"] is None else cplx(s["T_re"], s["T_im"], (16, len(IU)))
+        T = None if s["T_re"] is None else cplx(s["T_re"], s["T_im"], (N_L, len(IU)))
         return Organism(body=body, phys=Physics(**s["phys"]), C=C, mask=dec(s["mask"], "|b1", (N, N)).astype(bool),
                         rng=rng, T=T, t_cap=s["t_cap"], t_scope=s["t_scope"])
 

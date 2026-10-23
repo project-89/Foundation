@@ -21,11 +21,12 @@ from typing import Callable
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from w1.organism_w1 import (Body, L, Organism, decode, init_state, langevin, pair_moments, project,  # noqa: E402
+from w1.organism_w1 import (N_L, N_P, Body, L, Organism, decode, init_state, langevin, pair_moments, project,  # noqa: E402
                             project_T, triple_moments)
 
 W1_BODY = dict(n_hidden=32, modules=16, mu_h=-0.2, g_h=1.0, s6_h=1.0, lam=1.0, init_ph=0.3)  # = w1/gate_w1.py BODY
-VISIBLE = np.arange(32)
+VIS = N_P + N_L                   # the visible units: sensory P then output L (32 in the W1 body)
+VISIBLE = np.arange(VIS)
 
 
 # =============================================================================
@@ -114,7 +115,7 @@ class MinimalScaffold:
     # ---- routing (scaffold) --------------------------------------------------------------------------------------
     def _registers(self) -> list:
         size = self.organism.body.n_hidden // self.n_registers
-        return [np.arange(32 + m * size, 32 + (m + 1) * size) for m in range(self.n_registers)]
+        return [np.arange(VIS + m * size, VIS + (m + 1) * size) for m in range(self.n_registers)]
 
     def find_or_assign_register(self, cue: np.ndarray, mask: np.ndarray, learn: bool = True, rng=None) -> int:
         """The best-matching prototype's register. Learning: a match >= theta_match absorbs the presentation, otherwise
@@ -234,7 +235,7 @@ class MinimalScaffold:
         """The W1 failure rule (learners_w1.RewardSegEP.depress): shrink the current register's output bonds by rho.
         Not an 'away' contrast: MOUTH is global-phase invariant, and a sign-flipped contrast pushes L toward code + pi,
         the same code rotated, which reinforced the failed action in the W1 dev pilot."""
-        org, u, Lu = self.organism, self._registers()[self._current_register], np.arange(16, 32)
+        org, u, Lu = self.organism, self._registers()[self._current_register], np.arange(N_P, VIS)
         C = org.C.copy()
         C[np.ix_(u, Lu)] *= (1.0 - self.rho)
         C[np.ix_(Lu, u)] *= (1.0 - self.rho)
@@ -253,7 +254,7 @@ class MinimalScaffold:
         read's recorded samples and summed over reads (eval and train apart); leak = other / own as a ratio of sums."""
         C, N = self.organism.C, self.organism.N
         s = samples.reshape(-1, N)
-        Lu, hid = np.arange(16, 32), np.arange(32, N)
+        Lu, hid = np.arange(N_P, VIS), np.arange(VIS, N)
         u = self._registers()[self._current_register]
         own = s[:, u] @ C[np.ix_(Lu, u)].T
         rest = s[:, hid] @ C[np.ix_(Lu, hid)].T - own
@@ -324,15 +325,15 @@ def build(structure_seed, rng_seed, n_actions: int = 4, codes=None, triad: bool 
     organism = Organism.grow(Body(**{**W1_BODY, **body_kwargs}), structure_seed, rng_seed, triad=triad)
     if codes is None:
         from world1 import QUARTER, fourier_codes
-        base = np.random.default_rng([np.atleast_1d(structure_seed)[0], 31]).uniform(-np.pi, np.pi, 16)
+        base = np.random.default_rng([np.atleast_1d(structure_seed)[0], 31]).uniform(-np.pi, np.pi, N_P)
         codes = fourier_codes(base, QUARTER)[:n_actions]
     return MinimalScaffold(organism=organism, codes=np.asarray(codes))
 
 
 if __name__ == "__main__":
     sc = build(structure_seed=101, rng_seed=101)
-    cue = np.random.default_rng(1).uniform(-np.pi, np.pi, 16)
-    mask = np.ones(16, dtype=bool)
+    cue = np.random.default_rng(1).uniform(-np.pi, np.pi, N_P)
+    mask = np.ones(N_P, dtype=bool)
     for i in range(10):
         a, r, rep = episode(sc, cue, mask, lambda act: (float(act == 0), sc.codes[0]))
         print(f"episode {i + 1}: action={a} reward={r:.0f} register={rep['register']}")
