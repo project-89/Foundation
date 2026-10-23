@@ -130,6 +130,7 @@ class FastSubstrate(LivingSubstrate):
     kernel: bool = os.environ.get("NURSERY_KERNEL", "0") == "1"   # the compiled step loop (fast_kernel.py; DESIGN
     #                                   11.52): the same dynamics, summed in another order (check_fast_kernel.py)
     active: np.ndarray | None = None  # with kernel: the registers simulated (None = all); the others are silent
+    lh_scale: float = 1.0             # with kernel: the L <-> H couplings scaled (encoding mode without copying C)
 
     def _geometry(self):
         b = self.organism.body
@@ -149,7 +150,7 @@ class FastSubstrate(LivingSubstrate):
         if self.kernel:
             import fast_kernel
             return fast_kernel.run(self, steps, cue, cue_mask, target, nudge, mu_extra, rng, record_every)
-        assert self.active is None, "active sets need the compiled kernel"
+        assert self.active is None and self.lh_scale == 1.0, "active sets and lh_scale need the compiled kernel"
         org = self.organism
         rng = org.rng if rng is None else rng
         if steps <= 0:

@@ -1783,6 +1783,140 @@ class _GrowthTip(_ScreenFiling):
         return st
 
 
+def project_rows(C, idx, mask, hermitian, cap):
+    """project() on the rows and columns idx of C, in place. When only those entries changed since C was last
+    projected, this equals project() on the whole matrix (the other entries are already masked, Hermitian and capped;
+    a previously capped entry is not re-capped, a last-bit difference)."""
+    idx = np.asarray(idx)
+    row = np.where(mask[idx, :], C[idx, :], 0.0)
+    col = np.where(mask[:, idx], C[:, idx], 0.0)
+    if not hermitian:
+        row, col = np.real(row).astype(np.complex128), np.real(col).astype(np.complex128)
+    new = 0.5 * (row + np.conj(col.T))
+    mag = np.abs(new)
+    over = mag > cap
+    if np.any(over):
+        new = np.where(over, new * (cap / np.maximum(mag, 1e-300)), new)
+    C[idx, :] = new
+    C[:, idx] = np.conj(new.T)
+    C[idx, idx] = 0.0
+
+
+class LocalMoments:
+    """An EP contrast on the units one register's write can touch (the visible layers, then the register's units)."""
+
+    def __init__(self, sel, M):
+        self.sel, self.M = sel, M
+
+    def __mul__(self, a):
+        return LocalMoments(self.sel, self.M * a)
+
+    __rmul__ = __mul__
+
+
+class _LocalBook:
+    """LOCAL BOOKKEEPING (DESIGN 11.52, the fast large organism): the same computations on the rows and columns they
+    touch, instead of the whole N x N coupling matrix per presentation:
+    - the EP contrast's pair moments over the visible units and the routed register only (the write mask is that
+      register's rows and columns against the visible layers and itself), the write and its projection on those rows
+      and columns (project_rows);
+    - the key update (_crm), the failure rule (depress) and the projection in place, on the register's rows and columns;
+    - encoding mode (_RecallWindow, enc_f) as a scale on the substrate's L <-> H blocks instead of a copy of C;
+    - the merge scan's key overlaps in one product (the same pair is chosen: the largest overlap, the first in order);
+    - the observations (coherence, response, bonds) by reshaping instead of a loop over registers.
+    Equal up to floating-point summation order; checked at the organism level (DESIGN 11.52)."""
+
+    def _contrast(self, cue, mask, target, reg):
+        _, s_to = self._window(reg, cue, mask, target, +self.nu)
+        _, s_aw = self._window(reg, cue, mask, target, -self.nu)
+        sel = np.concatenate([np.arange(VIS), self._registers()[reg]])
+
+        def moments(s):
+            w = s.reshape(-1, s.shape[-1])[:, sel]
+            M = (w.T @ np.conj(w)) / w.shape[0]
+            np.fill_diagonal(M, 0.0)
+            return M
+
+        return LocalMoments(sel, (moments(s_to) - moments(s_aw)) / (2.0 * self.nu)), None
+
+    def _write(self, reg, dC, dT=None):
+        if not isinstance(dC, LocalMoments):
+            return super()._write(reg, dC, dT)
+        assert dT is None
+        org = self.organism
+        u = self._registers()[reg]
+        v, pu = np.arange(VIS), np.arange(VIS, VIS + len(u))
+        C = org.C
+        C[np.ix_(u, v)] += dC.M[np.ix_(pu, v)]
+        C[np.ix_(v, u)] += dC.M[np.ix_(v, pu)]
+        C[np.ix_(u, u)] += dC.M[np.ix_(pu, pu)]
+        project_rows(C, u, org.mask, org.body.hermitian, org.phys.entry_cap)
+
+    def depress(self):
+        if not self._accepted:
+            return
+        org, u = self.organism, self._registers()[self._current_register]
+        org.C[np.ix_(u, LU)] *= (1.0 - self.rho)
+        org.C[np.ix_(LU, u)] *= (1.0 - self.rho)
+
+    def _crm(self, samples, units, m):
+        org = self.organism
+        target = SQ_P * org.body.init_ph
+        free = samples.reshape(-1, org.N)
+        wh, wp = free[:, units], free[:, P]
+        sample = (wh.T @ np.conj(wp)) / free.shape[0]
+        sample = sample * (target / np.maximum(np.linalg.norm(sample, axis=1, keepdims=True), 1e-12))
+        n = self.n_acc[m]
+        rows = org.C[np.ix_(units, PU)]
+        new = sample if n == 0 else (n * rows + sample) / (n + 1)
+        new = new * (target / np.maximum(np.linalg.norm(new, axis=1, keepdims=True), 1e-12))
+        C = org.C
+        C[np.ix_(units, PU)] = new
+        C[np.ix_(PU, units)] = np.conj(new).T
+        project_rows(C, units, org.mask, org.body.hermitian, org.phys.entry_cap)
+        self.n_acc[m] = n + 1
+
+    def _compete(self, cue, mask, mu, rng, first):
+        if getattr(self, "enc_f", 1.0) == 1.0 or not self.sub.kernel:
+            return super()._compete(cue, mask, mu, rng, first)
+        self.sub.lh_scale = self.enc_f
+        try:
+            return super(_RecallWindow, self)._compete(cue, mask, mu, rng, first)
+        finally:
+            self.sub.lh_scale = 1.0
+
+    def _consolidate(self):
+        regs = self._registers()
+        while True:
+            carved = np.flatnonzero(self.carved)
+            if len(carved) < 2:
+                return
+            C = self.organism.C
+            ans = np.array([bond_answer(C, regs[m], self.codes) for m in carved])
+            size = len(regs[0])
+            K = C[VIS:, :N_P].reshape(self.n_registers, size, -1)[carved].reshape(len(carved) * size, -1)
+            nrm = np.linalg.norm(K, axis=1)
+            G = np.abs(K @ np.conj(K).T) / (nrm[:, None] * nrm[None, :] + 1e-12)
+            ov = G.reshape(len(carved), size, len(carved), size).mean(axis=(1, 3))
+            ok = np.triu((ans[:, None] == ans[None, :]) & (ov >= self.theta_merge), k=1)
+            if not ok.any():
+                return
+            i, j = np.unravel_index(int(np.argmax(np.where(ok, ov, -np.inf))), ov.shape)
+            v, w = int(carved[i]), int(carved[j])
+            s, d = (v, w) if self.n_acc[v] >= self.n_acc[w] else (w, v)
+            self._merge_pair(s, d)
+
+    def _observe(self, w_final, samples):
+        N, R = self.organism.N, self.n_registers
+        size = (N - VIS) // R
+        z = np.exp(1j * np.angle(samples.reshape(-1, N)[:, VIS:]))
+        self.last_coherence = np.abs(z.reshape(-1, R, size).mean(axis=2)).mean(axis=0)
+        self.last_response = np.abs(np.atleast_2d(w_final)[:, VIS:]).reshape(-1, R, size).mean(axis=(0, 2))
+        idx = VIS + np.arange(R)[:, None] * size + np.arange(size)[None, :]
+        self.last_bonds = np.abs(self.organism.C[idx[:, :, None], idx[:, None, :]]).sum(axis=(1, 2))
+        self._measure_leak(samples)
+
+
 class _KernelSub:
     """First in an arm's bases: once every mixin has built the substrate (_RectInhibition replaces it), switch it to
     the compiled loop, which active sets need."""
@@ -1793,7 +1927,7 @@ class _KernelSub:
 
 
 @dataclass
-class LVAddressCcalL4MV583FEMSGIWS(_KernelSub, _RectInhibition, _BetweenItemClear, _StaleEviction, _DuplicateMerge,
+class LVAddressCcalL4MV583FEMSGIWS(_KernelSub, _RectInhibition, _LocalBook, _BetweenItemClear, _StaleEviction, _DuplicateMerge,
                                    _EvidenceGate, _RecallWindow, _ScreenFiling, LVAddressCcalL4MV583):
     """11.52: IW (FEMSG, lit-only inhibition, the between-item clear) with every race screened to screen_k. The bases
     are FEMSGIW's, in FEMSGIW's order, with _ScreenFiling where _FamiliarityFiling acts."""
@@ -1801,7 +1935,7 @@ class LVAddressCcalL4MV583FEMSGIWS(_KernelSub, _RectInhibition, _BetweenItemClea
 
 
 @dataclass
-class LVAddressCcalL4MV583FEMSGIWSG(_KernelSub, _RectInhibition, _BetweenItemClear, _StaleEviction, _DuplicateMerge,
+class LVAddressCcalL4MV583FEMSGIWSG(_KernelSub, _RectInhibition, _LocalBook, _BetweenItemClear, _StaleEviction, _DuplicateMerge,
                                     _EvidenceGate, _RecallWindow, _GrowthTip, LVAddressCcalL4MV583):
     """11.52: IWS with growth by consolidation (dormant reserve, a tip of tip_k, graduation wakes a register)."""
     enc_f = 0.0

@@ -127,6 +127,8 @@ def run(sub, steps, cue=None, cue_mask=None, target=None, nudge=0.0, mu_extra=No
     PP, LL = np.ascontiguousarray(C[:p, :p]), np.ascontiguousarray(C[p:v, p:v])
     PH, LH = np.ascontiguousarray(C[:p][:, H_idx]), np.ascontiguousarray(C[p:v][:, H_idx])
     HP, HL = np.ascontiguousarray(C[H_idx][:, :p]), np.ascontiguousarray(C[H_idx][:, p:v])
+    if sub.lh_scale != 1.0:                         # encoding mode (_RecallWindow's enc_f) without a copy of C
+        LH, HL = LH * sub.lh_scale, HL * sub.lh_scale
     intra = np.ascontiguousarray(C[Hr[:, :, None], Hr[:, None, :]]).reshape(len(regs), size, size)
     mu, g, s = ow.v05.mu_g_vectors(b)
     if mu_extra is not None:
