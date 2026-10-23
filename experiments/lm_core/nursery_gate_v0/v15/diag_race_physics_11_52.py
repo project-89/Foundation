@@ -34,7 +34,7 @@ def run(sc, w, owner, k, q, lam):
     keep, won, first = [None], [], []
     st = {"in": False}
 
-    def compete(cue, mask, mu, rng_, first_):
+    def compete(cue, mask, mu, rng_, first):           # the callers pass first= by keyword
         if sc._evaluating and keep[0] is not None:
             mu = mu.copy()
             for m, u in enumerate(regs):
@@ -42,7 +42,7 @@ def run(sc, w, owner, k, q, lam):
                     mu[u] -= sc.branch_quench
         st["in"] = sc._evaluating
         try:
-            return orig_c(cue, mask, mu, rng_, first_)
+            return orig_c(cue, mask, mu, rng_, first)
         finally:
             st["in"] = False
 

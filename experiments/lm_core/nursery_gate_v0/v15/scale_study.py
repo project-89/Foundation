@@ -14,7 +14,12 @@ STAGE 2 (--plan stage2; run with NURSERY_WIDTH=64): the senses and the mouth wid
 organism is 128 visible units plus 2R hidden: R in {16, 64, 448} = {160, 256, 1024} oscillators. Arm IW (only lit
 registers inhibit, plus the between-item clear; chosen after the stage 1 diagnostic) throughout, arm G at R 64 for
 the comparison; ladders A24 and A96, and the life at R 64 and 448.
-usage: [NURSERY_WIDTH=64] scale_study.py [--plan stage1|stage2] [--workers 8] [--quick] | --score
+11.52 (--plan explore; --grid): screen then race (IWS:k<screen_k>), growth by consolidation (IWSG:k<screen_k>t<tip_k>).
+11.53 parts: ladder_reads = the ladder plus two matched reads of the same trained memory (the screen off: every
+register races, IW's recall; the top key match alone: no race); ladder_shuffled = the ladder trained with rewards
+that carry no information (p 0.25 whatever the answer; gate_life's shuffled control). --claims scores 11.53.
+usage: [NURSERY_WIDTH=64] scale_study.py [--plan stage1|stage2|explore|devnulls|prereg] [--workers 8] [--quick]
+       | --score | --claims
 """
 
 from __future__ import annotations
@@ -57,19 +62,29 @@ PLAN3 = [("IW", 64, "ladder", 12),                                     # the res
          ("IWS:k2", 64, "ladder", 24), ("IWS:k4", 64, "ladder", 24),
          ("IWSG:k2t4", 64, "ladder", 24), ("IWSG:k4t2", 64, "ladder", 24), ("IWSG:k4t4", 64, "ladder", 24),
          ("IWSG:k4t8", 64, "ladder", 24)]
+# 11.53 dev check (width 64, dev seeds 101-104), before the preregistration: the matched reads at the largest size
+PLAN_DEVNULLS = [("IWS:k2", 448, "ladder_reads", 96), ("IWS:k2", 448, "ladder_shuffled", 96)]
 EVAL_REPS = 12
 POOL = 96
 
 
-def ladder(seed, variant, n, per_cue):
+def ladder(seed, variant, n, per_cue, reads=False, shuffled=False):
     world = make_bandit_world(seed, n_ladder_max=POOL)
     sc = T.make(seed, variant, world, n)
     rng = np.random.default_rng([seed, 7, n])
     t0 = time.time()
-    ts = GL.train(sc, world, world.cues(f"A{n}"), per_cue, rng, "bandit")
+    srng = np.random.default_rng([seed, 8, n]) if shuffled else None
+    ts = GL.train(sc, world, world.cues(f"A{n}"), per_cue, rng, "bandit", srng)
     acc, per = T.evaluate(sc, world, f"A{n}", n)
-    return {"train_success": ts, "acc": acc, "per_cue": per, "carved": int(sc.carved.sum()),
-            "address": sc.extra_routing(), "train_seconds": round(time.time() - t0, 1)}
+    out = {"train_success": ts, "acc": acc, "per_cue": per, "carved": int(sc.carved.sum()),
+           "address": sc.extra_routing(), "train_seconds": round(time.time() - t0, 1)}
+    if reads:                  # the same memory, the same presentations and noise (evaluate's streams), read twice more
+        k0 = sc.screen_k
+        for tag, k in (("screen_off", sc.n_registers), ("top1", 1)):
+            sc.screen_k = k
+            out[f"acc_{tag}"], out[f"per_cue_{tag}"] = T.evaluate(sc, world, f"A{n}", n)
+        sc.screen_k = k0
+    return out
 
 
 def arm_spec(label):
@@ -89,12 +104,15 @@ def run_job(job):
     T.ARM_EXTRA.update(extra)
     T.CFG["eval_reps"] = eval_reps
     t0 = time.time()
-    res = ladder(seed, ARMS[base], n, per_cue) if part == "ladder" else GL.part_life(seed, ARMS[base], "bandit", per_cue)
+    if part == "life":
+        res = GL.part_life(seed, ARMS[base], "bandit", per_cue)
+    else:
+        res = ladder(seed, ARMS[base], n, per_cue, reads=part == "ladder_reads", shuffled=part == "ladder_shuffled")
     from w1.organism_w1 import N_L, N_P
     res.update({"arm": arm, "R": R, "oscillators": N_P + N_L + 2 * R, "width": N_P, "part": part, "n": n, "seed": seed,
                 "per_cue": per_cue, "eval_reps": eval_reps, "seconds": round(time.time() - t0, 1),
                 "kernel": os.environ.get("NURSERY_KERNEL", "0") == "1"})
-    name = f"{arm.replace(':', '-')}_R{R}_{part}{n if part == 'ladder' else ''}_{seed}.json"
+    name = f"{arm.replace(':', '-')}_R{R}_{part}{n if part != 'life' else ''}_{seed}.json"
     json.dump(res, open(os.path.join(out_dir, name), "w"), indent=1, default=lambda o: str(o))
     return name, res["seconds"]
 
@@ -103,13 +121,18 @@ def score(out_dir):
     rows = [json.load(open(f)) for f in glob.glob(os.path.join(out_dir, "*.json"))]
     m = lambda xs: f"{np.mean(xs):.2f} [{min(xs):.2f}-{max(xs):.2f}]"
     print("LADDERS (accuracy after learning n cues, chance 0.25; train success; registers carved)")
+    tags = {"ladder": "", "ladder_reads": " +reads", "ladder_shuffled": " SHUFFLED"}
     for arm in sorted({x["arm"] for x in rows}):
-        for R in (16, 64, 256, 448):
-            for n in (12, 24, 48, 96):
-                r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == "ladder" and x["n"] == n]
-                if r:
-                    print(f"  {arm} R{R:<4d} A{n:<3d}: acc {m([x['acc'] for x in r])}  train {m([x['train_success'] for x in r])}  "
-                          f"carved {m([x['carved'] for x in r])}  ({len(r)} seeds)")
+        for part, tag in tags.items():
+            for R in (16, 64, 256, 448):
+                for n in (12, 24, 48, 96):
+                    r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == part and x["n"] == n]
+                    if r:
+                        more = (f"  screen off {m([x['acc_screen_off'] for x in r])}  top 1 {m([x['acc_top1'] for x in r])}"
+                                if part == "ladder_reads" else "")
+                        print(f"  {arm} R{R:<4d} A{n:<3d}{tag}: acc {m([x['acc'] for x in r])}  "
+                              f"train {m([x['train_success'] for x in r])}  carved {m([x['carved'] for x in r])}{more}  "
+                              f"({len(r)} seeds)")
     print("LIVES (raw reads)")
     for arm in sorted({x["arm"] for x in rows}):
         for R in (16, 64, 256, 448):
@@ -139,10 +162,10 @@ def main():
     if a.grid:                                                          # "arm,R,part,n;arm,R,part,n;..."
         plan = [(x[0], int(x[1]), x[2], int(x[3])) for x in (e.split(",") for e in a.grid.split(";") if e)]
     else:
-        plan = {"stage1": PLAN, "stage2": PLAN2, "diag": PLAN_DIAG, "explore": PLAN3}[a.plan]
+        plan = {"stage1": PLAN, "stage2": PLAN2, "diag": PLAN_DIAG, "explore": PLAN3, "devnulls": PLAN_DEVNULLS}[a.plan]
     seeds = [int(x) for x in a.seed_list.split(",")] if a.seed_list else SEEDS[:a.seeds]
     jobs = [(arm, R, part, n, s, per_cue, reps, out_dir) for (arm, R, part, n) in plan for s in seeds]
-    cost = lambda j: (128 + 2 * j[1]) * (j[3] if j[2] == "ladder" else 14)
+    cost = lambda j: (128 + 2 * j[1]) * (j[3] if j[2] != "life" else 14)
     jobs.sort(key=cost, reverse=True)                                    # the longest jobs first
     print("code:", T.code_version(), flush=True)
     with mp.get_context("spawn").Pool(min(a.workers, 8), maxtasksperchild=1) as pool:
