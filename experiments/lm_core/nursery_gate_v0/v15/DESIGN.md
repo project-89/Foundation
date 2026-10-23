@@ -6784,7 +6784,29 @@ driven by the sensory pattern.
 **5c. Holding items through a trajectory.** Working-memory latches need the cooperative term
 (CooperativeExcitation.lean: decouples the quiet and engaged sides). Not in the body; later.
 
-**Order:** 5a (episodic) alongside 2a; 5b after 4.
+**5d. Circulation: the self-sustaining loop** (Michael, 2026-10-23: consciousness as a self-referential vibration
+that keeps retriggering itself, like phases wrapping a torus with a slight chirality, so they never quite match and
+never stop).
+- **Why the body cannot do it now.** With symmetric (Hermitian) couplings it is a gradient flow and settles.
+  - The canon's way out is chirality: a directed coupling has no scalar potential (NonreciprocalFlow.lean), so the
+    flow can circulate forever.
+  - BoundedNonsettling.lean is the positive control: a bounded current that never settles.
+  - CycleWinding.lean's twisted ring states are phases wrapping a cycle with a set winding.
+- **In the organism.** The routed beat is already one-way: output re-enters as input, the efference copy cancelled. A
+  ring of memories traversed by beats retriggers itself. The slow context bank (5b) drifts underneath at an
+  incommensurate rate: the fast loop through memories and the slow drift of context are the torus's two angles. So
+  each pass differs from the last and the trajectory spirals rather than closing.
+- **Measures** (the parent roadmap's M1/M2):
+  - a cycle current around memory transitions above a dose-matched noise null (transition counts alone are not
+    evidence: detailed balance gives many transitions and zero current);
+  - non-settling with bounded energy;
+  - whether exact repeats occur (closed orbit) or not (quasi-periodic);
+  - whether the circulation carries content: which memories it visits depends on what was learned and seen.
+- **The tension to resolve.** EP learning is exact at equilibrium; circulation is non-equilibrium. Either learning
+  happens in settled phases of the rhythm (section 4) while thought circulates between them, or a learning rule for
+  directed flow is derived (canon: none yet).
+
+**Order:** 5a (episodic) alongside 2a; 5b after 4; 5d after 5a and 5b.
 
 ### 6. Toward the two end uses (after 1-5b)
 
