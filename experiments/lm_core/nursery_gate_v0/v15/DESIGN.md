@@ -7119,6 +7119,22 @@ accuracy 0.95 and 0.90). Pooled over strengths, by delay band:
 
    Both effects matter for 11.54 section 4: what the rhythm's clear must touch, and what it should leave ringing.
 
+**Version 4, the trace's horizon and carrier** (expectations committed before the run). The same probe at clamp 0.2,
+delays 0, 1,000, 3,000, 10,000, 30,000 and 100,000 steps (to 1,000 time units). The probe's gap gets one of five
+clears:
+- none ('ring');
+- the organism's own, P and H ('clear');
+- P only;
+- H only;
+- P, H and L ('PHL').
+
+Expectations:
+- The mouth term dies only under PHL.
+- The reawakening term survives the H-only clear and dies under P-only or PHL, if the carrier is the sensory phase
+  imprint.
+- Without a clear it fades slowly, with a horizon of hundreds of time units (the slowest sensory modes, 8-14 tu,
+  set its scale, with diffusion beyond).
+
 ## 11.57 The unified organism on the Gate (gate_life.py, FEMSGIWSR3; PREREGISTERED before the run)
 
 11.55 qualifies the unified organism on dev seeds. Everything below is committed before any test job runs.

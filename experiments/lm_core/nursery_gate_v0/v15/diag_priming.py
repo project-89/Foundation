@@ -36,11 +36,16 @@ import numpy as np  # noqa: E402
 
 import gate_life as GL  # noqa: E402
 import test_minimal_scaffold as T  # noqa: E402
+from physical_filing import VIS  # noqa: E402
+from w1.organism_w1 import L, P  # noqa: E402
 from world1 import make_bandit_world  # noqa: E402
 
 ARM = "lv-resC-cal-L4-MV583-FEMSGIW"
 DELAYS = (0, 25, 50, 100, 200, 400, 800, 1600, 3200)
 STRENGTHS = (0.1, 0.2, 0.35)     # the probe's clamp, as a fraction of the organism's
+# the probe's gap: 'ring' no clear, 'clear' the organism's (P and H), then version 4's carriers (one layer, or with L)
+CONDS = ("ring", "clear", "P", "H", "PHL")
+RUN_CONDS = ("ring", "clear")
 REPS2 = 3
 OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d275_priming_v3")
 
@@ -63,24 +68,35 @@ def run_seed(seed):
             partner[c] = (same[0], diff[0])
     usable = [c for c in cues if c in partner]
     rows = []
+    gap_mu = sc._gap_mu
+
+    def layered(layers):
+        mu = np.zeros(sc.organism.N)
+        for idx in layers:
+            mu[idx] -= q0
+        return lambda: mu.copy()
+
+    custom = {"P": layered([P]), "H": layered([slice(VIS, None)]), "PHL": layered([P, slice(VIS, None), L])}
     for strength in STRENGTHS:
-        for cond in ("ring", "clear"):
+        for cond in RUN_CONDS:
             for d in DELAYS:
                 for prime in ("own", "same", "diff"):
                     for c in usable:
                         pc = {"own": c, "same": partner[c][0], "diff": partner[c][1]}[prime]
                         for r in range(REPS2):
-                            rr = np.random.default_rng([seed, 59, int(strength * 100), cond == "clear", d,
+                            rr = np.random.default_rng([seed, 59, int(strength * 100), CONDS.index(cond), d,
                                                         ("own", "same", "diff").index(prime), c, r])
                             sc.present(world.cue_codes[pc], full, learn=False, rng=rr)
                             if d:
                                 sc.sub.run(d, rng=rr)
-                            sc.clear_q = q0 if cond == "clear" else 0.0
+                            sc.clear_q = 0.0 if cond == "ring" else q0
+                            if cond in custom:
+                                sc._gap_mu = custom[cond]
                             sc.organism.phys = replace(phys, clamp_strength=phys.clamp_strength * strength)
                             try:
                                 a = sc.present(world.cue_codes[c], half[c], learn=False, rng=rr)[1]
                             finally:
-                                sc.clear_q, sc.organism.phys = q0, phys
+                                sc.clear_q, sc.organism.phys, sc._gap_mu = q0, phys, gap_mu
                             rows.append({"strength": strength, "cond": cond, "delay": d, "prime": prime, "cue": int(c),
                                          "correct": int(a == world.rule[c])})
     return {"seed": seed, "frozen_accuracy": base, "usable_cues": len(usable), "rows": rows}
@@ -91,7 +107,7 @@ def report(results):
              "  ".join(f"{res['seed']} {res['frozen_accuracy']:.2f} ({res['usable_cues']} cues with both partners)"
                        for res in results)]
     for strength in STRENGTHS:
-        for cond in ("ring", "clear"):
+        for cond in RUN_CONDS:
             lines.append(f"probe clamp x{strength}, '{cond}':  delay: reawakening own-same, mouth same-diff "
                          f"[P own, same, diff]")
             for d in DELAYS:
@@ -108,7 +124,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="101,102")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--delays", default="", help="version 4: e.g. 0,1000,3000,10000,30000,100000")
+    ap.add_argument("--strengths", default="")
+    ap.add_argument("--conds", default="", help="among ring, clear, P, H, PHL")
     a = ap.parse_args()
+    global DELAYS, STRENGTHS, RUN_CONDS
+    if a.delays:
+        DELAYS = tuple(int(x) for x in a.delays.split(","))
+    if a.strengths:
+        STRENGTHS = tuple(float(x) for x in a.strengths.split(","))
+    if a.conds:
+        RUN_CONDS = tuple(a.conds.split(","))
     results = [run_seed(int(s)) for s in a.seeds.split(",")]
     os.makedirs(a.out, exist_ok=True)
     json.dump(results, open(os.path.join(a.out, "priming.json"), "w"))
