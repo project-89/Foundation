@@ -7135,6 +7135,33 @@ Expectations:
 - Without a clear it fades slowly, with a horizon of hundreds of time units (the slowest sensory modes, 8-14 tu,
   set its scale, with diffusion beyond).
 
+**Version 4's result** (d275_priming_v4_101/102; clamp 0.2; about 69 trials per cell; standard errors 0.03-0.08).
+
+| clear in the probe's gap | mouth term, delays 0 -> 100,000 steps | reawakening term, same delays |
+|---|---|---|
+| none | +0.83 +0.84 +0.93 +0.81 +0.65 +0.84 | +0.09 +0.03 -0.01 +0.03 +0.19 +0.09 |
+| P and H (the organism's) | +0.84 +0.71 +0.61 +0.65 +0.67 +0.51 | +0.00 -0.03 -0.01 +0.09 -0.01 +0.03 |
+| P only | +0.91 +0.90 +0.90 +0.78 +0.84 +0.84 | +0.00 -0.01 +0.00 +0.06 -0.01 -0.01 |
+| H only | +0.93 +0.91 +0.81 +0.78 +0.96 +0.91 | -0.04 -0.01 +0.13 +0.12 -0.03 -0.07 |
+| P, H and L | +0.65 +0.61 +0.46 +0.48 +0.62 +0.51 | +0.13 +0.06 +0.26 +0.26 +0.06 +0.13 |
+
+**Reading.**
+1. **The mouth's held answer lasts at least 1,000 time units (100,000 steps) and survives every clear tested,** L
+   included. A clear of depth 4 for 100 steps (one time unit) shrinks amplitudes, but the residual amplitude keeps
+   the phase, and the phase regrows when the clear ends. Phase memory survives amplitude collapse. This contradicts
+   the expectation that the mouth term dies under the PHL clear.
+2. **The reawakening of the memory itself is small and not resolved by delay.** It is near zero with P cleared, and
+   largest (+0.06 to +0.26) when L is cleared too, where the mouth's hold is weakest. No fade is visible to 1,000
+   time units, and the carrier is not identified at this resolution.
+3. **So the body already rings for a very long time,** but mostly in the mouth (its last answer), through
+   phase-holding, not through a graded record. The slow bank of 11.54 section 5b is still needed to make the ringing
+   carry history in a usable, graded form. The clear fixes incumbency because incumbency is about amplitude (a lit
+   register), not phase.
+4. **For 11.54 section 4 (the rhythm):**
+   - a clear that only lowers excitability does not erase phase;
+   - erasing the mouth's held answer, if wanted, needs the phase scrambled or held at zero amplitude long enough for
+     noise to take it.
+
 ## 11.57 The unified organism on the Gate (gate_life.py, FEMSGIWSR3; PREREGISTERED before the run)
 
 11.55 qualifies the unified organism on dev seeds. Everything below is committed before any test job runs.
