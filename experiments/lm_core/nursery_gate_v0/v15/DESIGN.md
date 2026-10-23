@@ -7220,3 +7220,31 @@ memory, read six ways:
   recall falls toward chance (the theorem's crowd condition). Too little gain changes nothing (the depth-8 level).
 - This is a first look at whether the physics can carry the screen's job. The kernel's drive includes the free
   (masked) sensory sites' phases, so it is not the scaffold's read of the cue.
+
+**Results** (d277_ffscreen_101/102; frozen recall of A24 at 64 registers; the same trained memory read each way).
+
+| read | seed 101 | seed 102 |
+|---|---|---|
+| as built (clear at depth 4) | 0.401 | 0.616 |
+| clear at depth 8 | 0.635 | 0.852 |
+| **scaffold top-2 screen (reference)** | **0.979** | **0.986** |
+| **feedforward inhibition, gain 1, floor 0.3** | **0.872** | **0.934** |
+| gain 1, floor 0.45 / 0.6 | 0.835 / 0.750 | 0.870 / 0.856 |
+| gain 3, floor 0.3 / 0.45 / 0.6 | 0.427 / 0.812 / 0.800 | 0.689 / 0.920 / 0.858 |
+| gain 10, floor 0.3 / 0.45 / 0.6 | 0.389 / 0.436 / 0.802 | 0.502 / 0.663 / 0.901 |
+| gain 30, floor 0.3 / 0.45 / 0.6 | 0.276 / 0.387 / 0.510 | 0.345 / 0.495 / 0.790 |
+
+1. **The physics closes most of the gap.** Feedforward inhibition plus the deeper clear lifts recall from as built
+   (0.40 / 0.62) to 0.87 / 0.93. The scaffold screen's 0.98 / 0.99 is 0.11 / 0.05 away. It is within the expected
+   0.8-0.95.
+2. **The theorem's shape shows.**
+   - Too much gain against too low a floor shuts every register: gain 30 at floor 0.3 gives 0.28 / 0.35, near
+     chance, the crowd condition (admitted_eq_empty_of_crowd).
+   - Good settings lie on a ridge where a higher floor needs a higher gain: (1, 0.3), (3, 0.45), (10, 0.6) all give
+     0.80-0.93. The inhibition's size, gain x the summed drive above the floor, is what must sit in a window.
+3. **The deeper clear alone is worth a lot** (+0.23 / +0.24), as 11.52 section 2 measured.
+4. **Next:**
+   1. a finer grid around the ridge (gain below 1; floors 0.2-0.45) on 4 seeds;
+   2. then the twin that matters: an organism that LEARNS with physical selection (no screen) against IWS, at 64 and
+      448 registers. Its EP windows must hold the feedforward field fixed, as the lit-only field already is, for EP
+      to stay exact.
