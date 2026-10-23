@@ -128,14 +128,19 @@ def main():
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--seeds", type=int, default=len(SEEDS), help="the first n dev seeds")
+    ap.add_argument("--seed-list", default="", help="explicit seeds, e.g. 102,103,104")
+    ap.add_argument("--grid", default="", help="explicit jobs: 'arm,R,part,n;...' (arm specs as IWS:k2)")
     a = ap.parse_args()
     if a.score:
         return score(a.out)
     out_dir = a.out + ("_quick" if a.quick else "")
     os.makedirs(out_dir, exist_ok=True)
     per_cue, reps = (3, 2) if a.quick else (96, EVAL_REPS)
-    plan = {"stage1": PLAN, "stage2": PLAN2, "diag": PLAN_DIAG, "explore": PLAN3}[a.plan]
-    seeds = SEEDS[:a.seeds]
+    if a.grid:                                                          # "arm,R,part,n;arm,R,part,n;..."
+        plan = [(x[0], int(x[1]), x[2], int(x[3])) for x in (e.split(",") for e in a.grid.split(";") if e)]
+    else:
+        plan = {"stage1": PLAN, "stage2": PLAN2, "diag": PLAN_DIAG, "explore": PLAN3}[a.plan]
+    seeds = [int(x) for x in a.seed_list.split(",")] if a.seed_list else SEEDS[:a.seeds]
     jobs = [(arm, R, part, n, s, per_cue, reps, out_dir) for (arm, R, part, n) in plan for s in seeds]
     cost = lambda j: (128 + 2 * j[1]) * (j[3] if j[2] == "ladder" else 14)
     jobs.sort(key=cost, reverse=True)                                    # the longest jobs first
