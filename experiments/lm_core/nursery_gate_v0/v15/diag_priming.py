@@ -54,16 +54,21 @@ def run_seed(seed):
     full = np.ones(world.cue_codes.shape[1], dtype=bool)
     half = {c: np.random.default_rng([seed, 41, c]).permutation(len(full)) < len(full) // 2 for c in cues}
     q0, phys = sc.clear_q, sc.organism.phys
+    partner = {}                        # a learned cue with the same answer, and one with a different answer
+    for i, c in enumerate(cues):
+        later = cues[i + 1:] + cues[:i]
+        same = [x for x in later if world.rule[x] == world.rule[c]]
+        diff = [x for x in later if world.rule[x] != world.rule[c]]
+        if same and diff:
+            partner[c] = (same[0], diff[0])
+    usable = [c for c in cues if c in partner]
     rows = []
     for strength in STRENGTHS:
         for cond in ("ring", "clear"):
             for d in DELAYS:
                 for prime in ("own", "same", "diff"):
-                    for c in cues:
-                        i = cues.index(c)
-                        same = [x for x in cues[i + 1:] + cues[:i] if world.rule[x] == world.rule[c]][0]
-                        diff = [x for x in cues[i + 1:] + cues[:i] if world.rule[x] != world.rule[c]][0]
-                        pc = {"own": c, "same": same, "diff": diff}[prime]
+                    for c in usable:
+                        pc = {"own": c, "same": partner[c][0], "diff": partner[c][1]}[prime]
                         for r in range(REPS2):
                             rr = np.random.default_rng([seed, 59, int(strength * 100), cond == "clear", d,
                                                         ("own", "same", "diff").index(prime), c, r])
@@ -78,12 +83,13 @@ def run_seed(seed):
                                 sc.clear_q, sc.organism.phys = q0, phys
                             rows.append({"strength": strength, "cond": cond, "delay": d, "prime": prime, "cue": int(c),
                                          "correct": int(a == world.rule[c])})
-    return {"seed": seed, "frozen_accuracy": base, "rows": rows}
+    return {"seed": seed, "frozen_accuracy": base, "usable_cues": len(usable), "rows": rows}
 
 
 def report(results):
     lines = ["frozen A12 accuracy (the organism's own evaluation): " +
-             "  ".join(f"{res['seed']} {res['frozen_accuracy']:.2f}" for res in results)]
+             "  ".join(f"{res['seed']} {res['frozen_accuracy']:.2f} ({res['usable_cues']} cues with both partners)"
+                       for res in results)]
     for strength in STRENGTHS:
         for cond in ("ring", "clear"):
             lines.append(f"probe clamp x{strength}, '{cond}':  delay: reawakening own-same, mouth same-diff "
