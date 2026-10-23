@@ -39,6 +39,7 @@ ARM = "lv-resC-cal-L4-MV583-FEMSGIW"
 DELAYS = (0, 25, 50, 100, 200, 400, 800, 1600, 3200)
 STRENGTHS = (0.1, 0.2, 0.35)     # the probe's clamp, as a fraction of the organism's
 REPS2 = 3
+OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d275_priming")
 
 
 def run_seed(seed):
