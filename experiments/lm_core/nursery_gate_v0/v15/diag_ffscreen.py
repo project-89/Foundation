@@ -89,7 +89,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="101,102")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--gains", default="")
+    ap.add_argument("--floors", default="")
     a = ap.parse_args()
+    global GAINS, FLOORS
+    if a.gains:
+        GAINS = tuple(float(x) for x in a.gains.split(","))
+    if a.floors:
+        FLOORS = tuple(float(x) for x in a.floors.split(","))
     res = [run_seed(int(s)) for s in a.seeds.split(",")]
     os.makedirs(a.out, exist_ok=True)
     json.dump(res, open(os.path.join(a.out, "ffscreen.json"), "w"), indent=1)
