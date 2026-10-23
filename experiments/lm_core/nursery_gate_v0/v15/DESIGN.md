@@ -6557,6 +6557,45 @@ accuracy is >= 0.90 on at least 7 of the 8 seeds.
 - One world (W1 bandit), random-phase cues, reward-only teaching, width 64. Nothing about revision, chains or similar
   cues.
 
+**Results** (d273_prereg: claims.txt, score.txt; 56 jobs; fresh seeds 257-264; run 2026-10-23 13:59-14:54, a rerun
+of the identical preregistered run interrupted by the 13:30 machine crash, whose partial results were never read).
+
+| seed | A96 accuracy | screen off | gain | top key match alone | carved | shuffled | A after restart | A after B | A384 (carved) |
+|---|---|---|---|---|---|---|---|---|---|
+| 257 | 0.985 | 0.635 | +0.351 | 0.985 | 100 | 0.255 | 1.000 | 1.000 | 0.982 (395) |
+| 258 | 0.987 | 0.624 | +0.363 | 0.996 | 100 | 0.238 | 1.000 | 1.000 | 0.978 (397) |
+| 259 | 0.965 | 0.602 | +0.364 | 0.974 | 103 | 0.245 | 1.000 | 1.000 | 0.975 (398) |
+| 260 | 0.979 | 0.571 | +0.408 | 0.990 | 97 | 0.232 | 1.000 | 1.000 | 0.970 (395) |
+| 261 | 0.983 | 0.549 | +0.434 | 0.991 | 97 | 0.233 | 1.000 | 1.000 | 0.980 (398) |
+| 262 | 0.984 | 0.596 | +0.388 | 0.993 | 100 | 0.329 | 1.000 | 0.986 | 0.983 (390) |
+| 263 | 0.989 | 0.604 | +0.385 | 0.992 | 99 | 0.227 | 1.000 | 1.000 | 0.983 (394) |
+| 264 | 0.982 | 0.633 | +0.349 | 0.997 | 98 | 0.253 | 1.000 | 1.000 | 0.979 (391) |
+
+- **P1 holds** on 8/8 (0.965-0.989). **P2 holds** on 8/8 (gain 0.349-0.434). **P3 holds** on 8/8 (0.227-0.329).
+  **P4 holds** on 8/8. **CLAIM 1 SUPPORTED.**
+- **P5 holds** on 8/8 (0.970-0.983, 390-398 registers carved). **CLAIM 2 SUPPORTED.**
+- **Expectations against outcomes.** Every read fell in its stated range except two. The shuffled control on seed
+  262 (0.329) is above the expected 0.20-0.30, though under the bar. IW at 64 registers reached 0.41 [0.24-0.49],
+  with its low end under the expected 0.4-0.6.
+- **Reported reads.**
+  - A24: 0.99 at 448 and at 64 registers.
+  - The life's B: 0.97 [0.86-1.00].
+  - Revision: 0.00 on every seed, as expected (owed: 11.54 section 3).
+  - Chain: 0.27 (IW has no beat).
+  - The top key match alone was at or above the arm on all 8 seeds. The scaffold's ranking does the finding
+    (11.52 section 7).
+
+**THE CLAIMS, AS SUPPORTED.**
+1. With the screen, the organism's memory scales to 1,024 oscillators: at 448 registers it learns 96 cues by reward
+   alone and recalls them; without the screen the same memory is found far less often; lived at that size, the
+   organism keeps its memories through a kill and restart and through learning a second set.
+2. At 1,024 oscillators it learns 384 cues by reward alone, at about one register per cue.
+
+**Scope, as stated before the run.**
+- The screen is a scaffold step. Its physical form is 11.54 section 2a, with FeedforwardScreen.lean's admission
+  bounds.
+- One world (W1 bandit), width 64, reward only. Nothing about revision, chains or similar cues.
+
 ## 11.54 The road to the publishable organism (a plan; nothing here is a result)
 
 The organizing picture (Michael, 2026-10-23: a continually ringing substrate with power-law memory, sympathetic
