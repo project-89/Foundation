@@ -11,8 +11,9 @@ PARTS  ladder A_n: a fresh organism learns n cues of one nested pool (A12 < A24 
        96-cue pool), reward only, 96 presentations per cue, then a frozen evaluation (12 reps per cue);
        life: gate_life.part_life (A, delay + kill and restart, B, the revision, the chain phase), reads reported raw.
 STAGE 2 (--plan stage2; run with NURSERY_WIDTH=64): the senses and the mouth widened to 64 sites each, so the
-organism is 128 visible units plus 2R hidden: R in {16, 64, 448} = {160, 256, 1024} oscillators. Arm I (only lit
-registers inhibit) throughout, arm G at R 64 for the comparison; ladders A24 and A96, and the life at R 64 and 448.
+organism is 128 visible units plus 2R hidden: R in {16, 64, 448} = {160, 256, 1024} oscillators. Arm IW (only lit
+registers inhibit, plus the between-item clear; chosen after the stage 1 diagnostic) throughout, arm G at R 64 for
+the comparison; ladders A24 and A96, and the life at R 64 and 448.
 usage: [NURSERY_WIDTH=64] scale_study.py [--plan stage1|stage2] [--workers 8] [--quick] | --score
 """
 
@@ -43,10 +44,10 @@ PLAN = [("G", 16, "ladder", 12), ("G", 16, "ladder", 24),
         ("I", 16, "ladder", 12), ("I", 16, "ladder", 24), ("I", 16, "life", 0),
         ("I", 64, "ladder", 24), ("I", 64, "ladder", 48), ("I", 64, "ladder", 96), ("I", 64, "life", 0),
         ("I", 256, "ladder", 96), ("I", 256, "life", 0)]
-PLAN2 = [("I", 16, "ladder", 24), ("I", 16, "ladder", 96),
+PLAN2 = [("IW", 16, "ladder", 24), ("IW", 16, "ladder", 96),          # after the diagnostic: IW (lit-only + the clear)
          ("G", 64, "ladder", 24), ("G", 64, "ladder", 96),
-         ("I", 64, "ladder", 24), ("I", 64, "ladder", 96), ("I", 64, "life", 0),
-         ("I", 448, "ladder", 24), ("I", 448, "ladder", 96), ("I", 448, "life", 0)]
+         ("IW", 64, "ladder", 24), ("IW", 64, "ladder", 96), ("IW", 64, "life", 0),
+         ("IW", 448, "ladder", 24), ("IW", 448, "ladder", 96), ("IW", 448, "life", 0)]
 PLAN_DIAG = [("IW", 16, "ladder", 12), ("IW", 64, "ladder", 24)]       # 11.51 diagnostic: lit-only + the clear
 EVAL_REPS = 12
 POOL = 96

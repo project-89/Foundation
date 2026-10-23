@@ -6298,3 +6298,19 @@ Reading:
    - At larger sizes neither rule does: the body's because nothing lights, lit-only because nothing lets go.
    - The organism's between-item clear (11.36: P and H quenched in the gap) erases exactly that carrier.
    - Diagnostic, running: arm IW = lit-only inhibition plus the clear, at R16 A12 and R64 A24.
+
+**Diagnostic** (d265_scale_diag; arm IW = lit-only inhibition plus the between-item clear; dev seeds 101-104).
+
+| | frozen evaluation | training success | registers carved |
+|---|---|---|---|
+| IW, 16 registers, A12 | **0.94** [0.91-0.97] (I: 0.38; G: 0.89) | 0.81 | 16 |
+| IW, 64 registers, A24 | 0.37 [0.28-0.44] (I: 0.36) | 0.64 | 54.5 for 24 cues |
+
+- **The clear fixes the switching:** at 16 registers lit-only inhibition plus the clear evaluates at 0.94. The
+  incumbency reading is confirmed.
+- **At 64 registers the next limit shows: allocation.** 24 cues spread over about 54 registers, about 2.3 per cue.
+  With spares plentiful, a presentation whose young key does not yet pass the familiarity bar is filed as new, so
+  each duplicate gets part of the training. This is the open allocation problem of 11.27-11.31, and it is sharper
+  when spares are many.
+- **Stage 2** runs IW (with G at 64 as the reference) at width 64: does a wider, more selective sense layer reduce
+  the duplicates? Launched 2026-10-23 01:15 (d266_scale64).
