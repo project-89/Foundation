@@ -36,7 +36,7 @@ import test_minimal_scaffold as T  # noqa: E402
 from world1 import make_bandit_world  # noqa: E402
 
 OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d265_scale")
-ARMS = {"G": "lv-resC-cal-L4-MV583-FEMSGF", "I": "lv-resC-cal-L4-MV583-FEMSGI"}      # both on FastSubstrate
+ARMS = {"G": "lv-resC-cal-L4-MV583-FEMSGF", "I": "lv-resC-cal-L4-MV583-FEMSGI", "IW": "lv-resC-cal-L4-MV583-FEMSGIW"}      # both on FastSubstrate
 SEEDS = (101, 102, 103, 104)
 PLAN = [("G", 16, "ladder", 12), ("G", 16, "ladder", 24),
         ("G", 64, "ladder", 24), ("G", 64, "ladder", 48), ("G", 64, "ladder", 96), ("G", 64, "life", 0),
@@ -47,6 +47,7 @@ PLAN2 = [("I", 16, "ladder", 24), ("I", 16, "ladder", 96),
          ("G", 64, "ladder", 24), ("G", 64, "ladder", 96),
          ("I", 64, "ladder", 24), ("I", 64, "ladder", 96), ("I", 64, "life", 0),
          ("I", 448, "ladder", 24), ("I", 448, "ladder", 96), ("I", 448, "life", 0)]
+PLAN_DIAG = [("IW", 16, "ladder", 12), ("IW", 64, "ladder", 24)]       # 11.51 diagnostic: lit-only + the clear
 EVAL_REPS = 12
 POOL = 96
 
@@ -81,7 +82,7 @@ def score(out_dir):
     rows = [json.load(open(f)) for f in glob.glob(os.path.join(out_dir, "*.json"))]
     m = lambda xs: f"{np.mean(xs):.2f} [{min(xs):.2f}-{max(xs):.2f}]"
     print("LADDERS (accuracy after learning n cues, chance 0.25; train success; registers carved)")
-    for arm in ("G", "I"):
+    for arm in ("G", "I", "IW"):
         for R in (16, 64, 256, 448):
             for n in (12, 24, 48, 96):
                 r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == "ladder" and x["n"] == n]
@@ -89,7 +90,7 @@ def score(out_dir):
                     print(f"  {arm} R{R:<4d} A{n:<3d}: acc {m([x['acc'] for x in r])}  train {m([x['train_success'] for x in r])}  "
                           f"carved {m([x['carved'] for x in r])}  ({len(r)} seeds)")
     print("LIVES (raw reads)")
-    for arm in ("G", "I"):
+    for arm in ("G", "I", "IW"):
         for R in (16, 64, 256, 448):
             r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == "life"]
             if r:
@@ -111,7 +112,7 @@ def main():
     out_dir = a.out + ("_quick" if a.quick else "")
     os.makedirs(out_dir, exist_ok=True)
     per_cue, reps = (3, 2) if a.quick else (96, EVAL_REPS)
-    plan = PLAN if a.plan == "stage1" else PLAN2
+    plan = {"stage1": PLAN, "stage2": PLAN2, "diag": PLAN_DIAG}[a.plan]
     jobs = [(arm, R, part, n, s, per_cue, reps, out_dir) for (arm, R, part, n) in plan for s in SEEDS]
     cost = lambda j: (128 + 2 * j[1]) * (j[3] if j[2] == "ladder" else 14)
     jobs.sort(key=cost, reverse=True)                                    # the longest jobs first

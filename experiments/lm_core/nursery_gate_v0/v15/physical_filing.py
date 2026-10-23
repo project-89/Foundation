@@ -1600,6 +1600,13 @@ class LVAddressCcalL4MV583FEMSGF(_FastBody, LVAddressCcalL4MV583FEMSG):
 
 
 @dataclass
+class LVAddressCcalL4MV583FEMSGIW(_RectInhibition, _BetweenItemClear, LVAddressCcalL4MV583FEMSG):
+    """11.51 diagnostic: lit-only inhibition plus the between-item clear (11.36). Stage 1 found lit-only inhibition
+    lets the previous item's register stay lit through the next presentation (nothing faint inhibits it, and the new
+    cue's register cannot light against it); the clear erases it in the gap."""
+
+
+@dataclass
 class LVAddressCcalL4MV583FEMSGK50(_StaleEviction, _DuplicateMerge, _KeyGate, _EvidenceGate, LVAddressCcalL4MV583FE):
     """11.38 candidate KG50: FEMSG with key plasticity gated at the own-cue median for the key's consolidation."""
     kg_bar = "p50"

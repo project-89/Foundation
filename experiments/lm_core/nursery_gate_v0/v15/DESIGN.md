@@ -6264,3 +6264,37 @@ The plan (scale_study.PLAN):
 - A single-window check with a random start lit the right register at R64 under I. At R16 and R256 it lit a different
   one, which shows a stronger first-come incumbency under rect inhibition. The full protocol's gap, encoding mode and
   search decide whether that matters.
+
+**Stage 1 results** (d265_scale/score.txt; 60 jobs; dev seeds 101-104; 96 presentations per cue, reward only; frozen
+evaluation 12 reps per cue; chance 0.25).
+
+| arm, registers | A12 | A24 | A48 | A96 | training success (A12 / A24 / A48 / A96) |
+|---|---|---|---|---|---|
+| G (body inhibition), 16 | **0.89** | 0.49 | | | 0.66 / 0.37 |
+| G, 64 | | 0.26 | 0.26 | 0.24 | - / 0.25 / 0.25 / 0.25 |
+| I (lit-only inhibition), 16 | 0.38 | 0.25 | | | 0.79 / 0.51 |
+| I, 64 | | 0.36 | 0.28 | 0.27 | - / 0.70 / 0.50 / 0.35 |
+| I, 256 | | | | 0.26 | - / - / - / 0.27 |
+
+Lives (raw reads):
+- G at 64: A 0.42, B 0.32.
+- I at 16: A 0.28, B 0.40.
+- I at 64: A 0.31, B 0.33.
+- I at 256: A 0.37, B 0.37.
+
+Reading:
+1. **The body's inhibition learns at 16 registers and nothing at 64,** as the mean field said. No register lights,
+   training success is at chance (0.25), and so nothing is written that a frozen read can use.
+2. **Lit-only inhibition splits training from testing.**
+   - Training is rewarded often: 0.79 at 16 registers, 0.70 at 64 with 24 cues.
+   - The frozen evaluation fails: 0.38 and 0.36.
+   - Reading, to be tested: with lit-only inhibition the previous item's register stays lit through the next
+     presentation. Nothing faint inhibits it, and the new cue's register cannot light against it.
+   - In training the search quenches the wrong incumbent and races again, so the right register answers and is
+     rewarded. The frozen evaluation routes by the competition alone, so the incumbent answers.
+   - Stage 1's single-window check showed the same first-come lighting.
+3. **What fails at scale is switching, not storage.** The race must be able to drop the last item.
+   - At 16 registers the body's graded inhibition does that.
+   - At larger sizes neither rule does: the body's because nothing lights, lit-only because nothing lets go.
+   - The organism's between-item clear (11.36: P and H quenched in the gap) erases exactly that carrier.
+   - Diagnostic, running: arm IW = lit-only inhibition plus the clear, at R16 A12 and R64 A24.

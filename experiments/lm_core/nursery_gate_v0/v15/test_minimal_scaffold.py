@@ -69,7 +69,7 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FEMSGK50, LVAddressCcalL4MV583FEMSGKGM,
                              LVAddressCcalL4MV583FEMSGH, LVAddressCcalL4MV583FEMSGR, LVAddressCcalL4MV583FEMSGR2,
                              LVAddressCcalL4MV583FEMSGR3, LVAddressCcalL4MV583FEMSGR3F, LVAddressCcalL4MV583FEMSGI,
-                             LVAddressCcalL4MV583FEMSGF,
+                             LVAddressCcalL4MV583FEMSGF, LVAddressCcalL4MV583FEMSGIW,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -178,7 +178,8 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             "lv-resC-cal-L4-MV583-FEMSGR3F": (LVAddressCcalL4MV583FEMSGR3F, False),
             # 11.51 scaling study: only lit registers inhibit (threshold-linear inhibition)
             "lv-resC-cal-L4-MV583-FEMSGI": (LVAddressCcalL4MV583FEMSGI, False),
-            "lv-resC-cal-L4-MV583-FEMSGF": (LVAddressCcalL4MV583FEMSGF, False)}
+            "lv-resC-cal-L4-MV583-FEMSGF": (LVAddressCcalL4MV583FEMSGF, False),
+            "lv-resC-cal-L4-MV583-FEMSGIW": (LVAddressCcalL4MV583FEMSGIW, False)}
 BODY_EXTRA: dict = {}          # 11.51 scaling study: body overrides (n_hidden, modules); empty = the W1 body
 
 
