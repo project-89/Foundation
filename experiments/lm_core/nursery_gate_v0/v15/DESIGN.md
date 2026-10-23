@@ -7090,6 +7090,35 @@ Version 2 (the same expectations, committed before it runs) changes three things
 - Expectations: the mouth's term carries most of version 2's effect at every delay. The memory term is small, fading
   within about 5 time units in 'ring' and absent in 'clear'.
 
+**Version 3's result** (d275_priming_v3/report.txt; seeds 101-102, 11-12 cues with both partners; frozen A12
+accuracy 0.95 and 0.90). Pooled over strengths, by delay band:
+
+| condition, delay (steps) | reawakening (own - same) | mouth holds its answer (same - diff) |
+|---|---|---|
+| ring, 0-100 | +0.050 +- 0.013 | +0.845 +- 0.013 |
+| ring, 200-800 | +0.032 +- 0.016 | +0.866 +- 0.014 |
+| ring, 1600-3200 | +0.075 +- 0.019 | +0.807 +- 0.020 |
+| clear, 0-100 | +0.079 +- 0.016 | +0.703 +- 0.017 |
+| clear, 200-800 | +0.110 +- 0.021 | +0.639 +- 0.022 |
+| clear, 1600-3200 | +0.077 +- 0.026 | +0.611 +- 0.027 |
+
+1. **The mouth holds its last answer: a one-item output memory, the dominant effect, as expected.** It does not fade
+   over 32 time units. The clear (which leaves L untouched) reduces it only from about 0.83 to 0.65. Under a weak cue
+   the organism mostly repeats itself.
+2. **Reawakening of the memory itself is real but small: +0.03 to +0.11, 2-5 standard errors above zero.**
+   - Against the expectations, it shows NO fade within 32 time units, in either condition, and the clear does not
+     remove it.
+   - So the body already carries a weak, long-lived trace of the specific cue, beyond the mouth. The likely carrier is
+     the sensory phase imprint: the P units are supercritical and forget their phase only by diffusion (MemoryKernel).
+     The clear shrinks their amplitude for one time unit, but the residual amplitude keeps the phase and regrows.
+   - The resolution here cannot tell its shape (power law or exponential).
+3. **Next, to find the trace's horizon and its carrier:**
+   - delays to about 100,000 steps;
+   - the clear applied to P only, H only, and L too;
+   - more seeds.
+
+   Both effects matter for 11.54 section 4: what the rhythm's clear must touch, and what it should leave ringing.
+
 ## 11.57 The unified organism on the Gate (gate_life.py, FEMSGIWSR3; PREREGISTERED before the run)
 
 11.55 qualifies the unified organism on dev seeds. Everything below is committed before any test job runs.
