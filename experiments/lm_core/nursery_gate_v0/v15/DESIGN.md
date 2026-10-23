@@ -7193,3 +7193,30 @@ Otherwise NOT SUPPORTED, and the per-seed numbers are reported as they fall.
 **Scope, stated now.** The screen is a scaffold step (11.52-11.53), as are the beat's recognition gate and FEMSG's
 filing records (11.39's ledger). One world (W1), reward-only, width 16. Nothing about revision, composition (G2) or
 capacity late in a life.
+
+## 11.58 Step 1: physical selection, first diagnostic (diag_ffscreen.py; dev seeds 101-102, no claim; expectations committed before the run)
+
+11.54 section 2a's keystone, first form: FEEDFORWARD INHIBITION in the substrate.
+- **The mechanism.** Each register's drive from the senses is its key match against the current sensory state (the
+  familiarity read as a current, FamiliarityGate.lean). The part above a floor b0 is summed over registers, and every
+  hidden unit decays at ffi_gain x that sum. It is one global signal, addressed to no register.
+- **In the code:** fast_kernel and FastSubstrate.ffi_gain / ffi_floor. With the gain at 0 the kernel is unchanged
+  (check_fast_kernel PASS at widths 16 and 64, worst 3e-14).
+- **What the Lean says.** FeedforwardScreen.lean proves, for this static form, two things. Fewer than 1/gamma
+  registers are admitted at any size. Driven by the drive above a floor, a lone match is admitted alone at any size.
+
+**The setup.** IW (no screen), 64 registers, width 16, A24 trained by reward; the frozen evaluation of the same
+memory, read six ways:
+- as built;
+- with the clear at depth 8;
+- with the scaffold's top-2 screen (the reference);
+- with the clear at depth 8 plus feedforward inhibition at gains 1, 3, 10, 30 and floors 0.3, 0.45, 0.6.
+
+**Expectations.**
+- As built: about 0.35 (11.51-11.52).
+- Depth 8: about 0.6 (11.52 section 2).
+- Top-2: about 0.95.
+- Feedforward inhibition: the best setting at 0.8-0.95. Too much gain or too low a floor shuts every register:
+  recall falls toward chance (the theorem's crowd condition). Too little gain changes nothing (the depth-8 level).
+- This is a first look at whether the physics can carry the screen's job. The kernel's drive includes the free
+  (masked) sensory sites' phases, so it is not the scaffold's read of the cue.

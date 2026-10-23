@@ -24,7 +24,8 @@ CHUNK = 512          # steps of noise drawn at a time (bounds memory; the draws 
 
 @njit(cache=True)
 def _window(w, PP, PH, LL, LH, HP, HL, intra, use_pp, use_ll, mu, g, s, drive, inh_on, inh_rect, lam2, theta,
-            field, use_field, exp_inh, dt, noise, scale, amp_max, t0, rec_every, rec, n_rec):
+            field, use_field, exp_inh, dt, noise, scale, amp_max, t0, rec_every, rec, n_rec, ffi_gain, ffi_floor,
+            hp_norm):
     B, N = w.shape
     p, l = PP.shape[0], LL.shape[0]
     v = p + l
@@ -84,6 +85,29 @@ def _window(w, PP, PH, LL, LH, HP, HL, intra, use_pp, use_ll, mu, g, s, drive, i
                         tot += a
                     for k in range(H):
                         fld[k] = lam2 * (tot - A[k // size])
+                if ffi_gain > 0.0:
+                    # FEEDFORWARD INHIBITION: each register's drive from the senses (its key match against the
+                    # current sensory state, the familiarity read as a current), the part above the floor summed over
+                    # registers, and every hidden unit inhibited by ffi_gain times that sum
+                    pn = 0.0
+                    for j in range(p):
+                        z = w[b, j]
+                        pn += z.real * z.real + z.imag * z.imag
+                    pn = math.sqrt(pn)
+                    tot_r = 0.0
+                    for m in range(R):
+                        mm = 0.0
+                        for q in range(size):
+                            k = m * size + q
+                            cur = 0j
+                            for j in range(p):
+                                cur += HP[k, j] * w[b, j]
+                            mm += abs(cur) / (hp_norm[k] * pn + 1e-12)
+                        mm = mm / size - ffi_floor
+                        if mm > 0.0:
+                            tot_r += mm
+                    for k in range(H):
+                        fld[k] += ffi_gain * tot_r
             for i in range(v):
                 w[b, i] = w[b, i] + dt * f[i]
             for k in range(H):
@@ -143,12 +167,13 @@ def run(sub, steps, cue=None, cue_mask=None, target=None, nudge=0.0, mu_extra=No
         drive[:, L] = (nudge / float(N_L)) * np.exp(1j * target)
     drive = np.ascontiguousarray(drive[:, units])
     inh_rect = sub.inh == "rect"
-    inh_on = inh_rect or b.lam != 0.0
+    inh_on = inh_rect or b.lam != 0.0 or sub.ffi_gain > 0.0
     lam2 = 2.0 * (sub.lam_rect if inh_rect else b.lam)
     use_field = sub.field is not None
     field = (np.ascontiguousarray(np.broadcast_to(sub.field, (B, N - v))[:, H_idx - v], dtype=np.float64)
              if use_field else np.zeros((B, 1)))
     w = np.ascontiguousarray(sub.w[:, units], dtype=np.complex128)
+    hp_norm = np.ascontiguousarray(np.linalg.norm(HP, axis=1)) if sub.ffi_gain > 0.0 else np.ones(1)
     n_total = steps // record_every if record_every else 0
     rec = np.empty((max(n_total, 1), B, len(units)), dtype=np.complex128)
     scale = math.sqrt(2.0 * phys.T * phys.dt)
@@ -158,7 +183,8 @@ def run(sub, steps, cue=None, cue_mask=None, target=None, nudge=0.0, mu_extra=No
         noise = rng.standard_normal((n, 2, B, len(units)))
         n_rec = _window(w, PP, PH, LL, LH, HP, HL, intra, bool(np.any(PP)), bool(np.any(LL)), mu, g, s, drive,
                         inh_on, inh_rect, lam2, sub.theta, field, use_field, sub.exp_inh, phys.dt, noise, scale,
-                        phys.amp_max, done, record_every, rec, n_rec)
+                        phys.amp_max, done, record_every, rec, n_rec, float(sub.ffi_gain), float(sub.ffi_floor),
+                        hp_norm)
         done += n
     if sub.active is None:
         sub.w = w

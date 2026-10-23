@@ -131,6 +131,8 @@ class FastSubstrate(LivingSubstrate):
     #                                   11.52): the same dynamics, summed in another order (check_fast_kernel.py)
     active: np.ndarray | None = None  # with kernel: the registers simulated (None = all); the others are silent
     lh_scale: float = 1.0             # with kernel: the L <-> H couplings scaled (encoding mode without copying C)
+    ffi_gain: float = 0.0             # with kernel: FEEDFORWARD INHIBITION (DESIGN 11.58; FeedforwardScreen.lean): every
+    ffi_floor: float = 0.4            # hidden unit decays at ffi_gain x the summed register drive above ffi_floor
 
     def _geometry(self):
         b = self.organism.body
@@ -150,7 +152,8 @@ class FastSubstrate(LivingSubstrate):
         if self.kernel:
             import fast_kernel
             return fast_kernel.run(self, steps, cue, cue_mask, target, nudge, mu_extra, rng, record_every)
-        assert self.active is None and self.lh_scale == 1.0, "active sets and lh_scale need the compiled kernel"
+        assert self.active is None and self.lh_scale == 1.0 and self.ffi_gain == 0.0, \
+            "active sets, lh_scale and feedforward inhibition need the compiled kernel"
         org = self.organism
         rng = org.rng if rng is None else rng
         if steps <= 0:
