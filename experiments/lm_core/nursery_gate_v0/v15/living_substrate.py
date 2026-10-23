@@ -86,6 +86,166 @@ class LivingSubstrate:
         self.w = init_state(self.organism.rng if rng is None else rng, self.w.shape[0], self.organism.N)
 
 
+def coupling_blocks(C, n_vis_p, n_vis_l, n_reg, size):
+    """The nonzero blocks of a body's coupling matrix (the mask allows sensory <-> hidden, output <-> hidden, bonds
+    inside a register, and sensory-sensory / output-output, which no write ever fills; it forbids P <-> L and hidden
+    pairs across registers). Returned as dense blocks for the block drift (scaling study, DESIGN 11.51 stage 2)."""
+    p, l = n_vis_p, n_vis_l
+    v = p + l
+    H = slice(v, C.shape[0])
+    idx = v + np.arange(n_reg)[:, None] * size + np.arange(size)[None, :]          # (n_reg, size) unit indices
+    intra = C[idx[:, :, None], idx[:, None, :]]
+    return {"PP": C[:p, :p], "PH": C[:p, H], "LL": C[p:v, p:v], "LH": C[p:v, H], "HP": C[H, :p], "HL": C[H, p:v],
+            "intra": intra, "p": p, "l": l, "size": size, "n_reg": n_reg}
+
+
+def block_coupling(w, K):
+    """w @ C.T for a block-structured C (coupling_blocks), with the cross-register hidden blocks skipped. Equal to the
+    dense product up to floating-point summation order when those blocks are zero (the body's mask)."""
+    p, l = K["p"], K["l"]
+    v = p + l
+    wP, wL, wH = w[:, :p], w[:, p:v], w[:, v:]
+    out = np.empty_like(w)
+    out[:, :p] = wP @ K["PP"].T + wH @ K["PH"].T
+    out[:, p:v] = wL @ K["LL"].T + wH @ K["LH"].T
+    B = w.shape[0]
+    intra = np.einsum("mij,bmj->bmi", K["intra"], wH.reshape(B, K["n_reg"], K["size"])).reshape(B, -1)
+    out[:, v:] = wP @ K["HP"].T + wL @ K["HL"].T + intra
+    return out
+
+
+@dataclass
+class FastSubstrate(LivingSubstrate):
+    """The living substrate's dynamics computed by blocks (the scaling study, DESIGN 11.51): the coupling product by
+    block_coupling (cross-register hidden blocks skipped; the mask makes them zero) and the inhibition between registers
+    from register powers by reshaping (no N x n_registers matrix). Equal to langevin up to floating-point summation
+    order (checked). inh = "body": the body's own inhibition, 2 lam (others' summed power) w; inh = "rect": only lit
+    registers inhibit, 2 lam_rect (sum of max(A - theta, 0) over the others) w, the body's lam then 0, held at `field`
+    while that is set (the EP windows, where a fixed field keeps the dynamics a gradient flow)."""
+    inh: str = "body"
+    lam_rect: float = 4.0
+    theta: float = 2 * 0.526 ** 2
+    field: np.ndarray | None = None
+    exp_inh: bool = False             # integrate the inhibition's decay exactly (w * exp(-dt field)): stable at any size
+
+    def _geometry(self):
+        b = self.organism.body
+        return 32, b.modules, b.n_hidden // b.modules
+
+    def inh_field(self, w):
+        v, R, size = self._geometry()
+        b = self.organism.body
+        A = np.real(w[:, v:] * np.conj(w[:, v:])).reshape(w.shape[0], R, size).sum(axis=2)
+        if self.inh == "rect":
+            fA = np.maximum(A - self.theta, 0.0)
+            return np.repeat(2.0 * self.lam_rect * (fA.sum(axis=1, keepdims=True) - fA), size, axis=1)
+        return np.repeat(2.0 * b.lam * (A.sum(axis=1, keepdims=True) - A), size, axis=1)
+
+    def run(self, steps: int, cue=None, cue_mask=None, target=None, nudge=0.0, mu_extra=None, rng=None,
+            record_every: int = 0) -> np.ndarray:
+        org = self.organism
+        rng = org.rng if rng is None else rng
+        if steps <= 0:
+            return np.empty((0,) + self.w.shape, dtype=np.complex128)
+        b, phys = org.body, org.phys
+        assert self.omega is None and org.T is None and (self.inh == "body" or b.lam == 0.0)
+        v, R, size = self._geometry()
+        K = coupling_blocks(org.C, 16, 16, R, size)
+        mu, g, s = ow.v05.mu_g_vectors(b)
+        if mu_extra is not None:
+            mu = mu + mu_extra
+        w = np.array(self.w, dtype=np.complex128, copy=True)
+        B, N = w.shape
+        scale = math.sqrt(2.0 * phys.T * phys.dt)
+        drive = np.zeros((B, N), dtype=np.complex128)
+        if cue is not None:
+            drive[:, P] = phys.clamp_strength * np.where(cue_mask, np.exp(1j * cue), 0.0)
+        if target is not None and nudge != 0.0:
+            drive[:, L] = (nudge / 16.0) * np.exp(1j * target)
+        lam_on = self.inh == "rect" or b.lam != 0.0
+        out = []
+        for step in range(1, steps + 1):
+            a2 = np.real(w * np.conj(w))
+            f = (mu + g * a2 - s * a2 * a2) * w + block_coupling(w, K) + drive
+            field = None
+            if lam_on:
+                field = self.field if self.field is not None else self.inh_field(w)
+                if not self.exp_inh:
+                    f[:, v:] -= field * w[:, v:]
+            w = w + phys.dt * f
+            if field is not None and self.exp_inh:
+                # the inhibition is a linear decay at rate field (given the powers): integrated exactly over the step.
+                # explicit Euler goes unstable once dt * field > 2, which a large organism reaches (DESIGN 11.51)
+                w[:, v:] *= np.exp(-phys.dt * field)
+            w = w + scale * (rng.standard_normal((B, N)) + 1j * rng.standard_normal((B, N)))
+            a = np.abs(w)
+            over = a > phys.amp_max
+            if over.any():
+                w = np.where(over, w * (phys.amp_max / np.maximum(a, 1e-300)), w)
+            if record_every and step % record_every == 0:
+                out.append(w.copy())
+        self.w = w
+        return np.asarray(out) if out else np.empty((0, B, N), dtype=np.complex128)
+
+
+@dataclass
+class RectInhSubstrate(LivingSubstrate):
+    """THRESHOLD-LINEAR INHIBITION, 'only lit memories inhibit' (the scaling study, DESIGN 11.51). The body's
+    inhibition between registers (lam, a gradient term) must be 0; in its place unit k of register m feels
+    2 lam_rect (sum over m' != m of max(A_m' - theta, 0)) w_k, with A a register's power and theta its power at the
+    bistable threshold amplitude (both units at 0.526). Faintly driven registers then load nobody, and a lit register
+    suppresses every other. Biology: inhibitory interneurons recruited by strongly active cells. With theta = 0 it is
+    the body's own inhibition (checked). It is not a gradient term, so while `field` is set (the EP windows) the
+    field is held fixed, which is one: EP stays exact there (11.15's learning windows, as for adaptation)."""
+    lam_rect: float = 4.0
+    theta: float = 2 * 0.526 ** 2
+    field: np.ndarray | None = None
+
+    def onehot(self):
+        b = self.organism.body
+        modidx = b.module_index()
+        return np.stack([(modidx == m).astype(float) for m in range(b.modules)], axis=1)
+
+    def inh_field(self, w, onehot):
+        A = np.real(w * np.conj(w)) @ onehot
+        fA = np.maximum(A - self.theta, 0.0)
+        return 2.0 * self.lam_rect * ((fA.sum(axis=1, keepdims=True) - fA) @ onehot.T)
+
+    def run(self, steps: int, cue=None, cue_mask=None, target=None, nudge=0.0, mu_extra=None, rng=None,
+            record_every: int = 0) -> np.ndarray:
+        org = self.organism
+        rng = org.rng if rng is None else rng
+        if steps <= 0:
+            return np.empty((0,) + self.w.shape, dtype=np.complex128)
+        b, phys, C = org.body, org.phys, org.C
+        assert self.omega is None and org.T is None and b.lam == 0.0
+        mu, g, s = ow.v05.mu_g_vectors(b)
+        if mu_extra is not None:
+            mu = mu + mu_extra
+        onehot = self.onehot()
+        w = np.array(self.w, dtype=np.complex128, copy=True)
+        B, N = w.shape
+        scale = math.sqrt(2.0 * phys.T * phys.dt)
+        drive = np.zeros((B, N), dtype=np.complex128)
+        if cue is not None:
+            drive[:, P] = phys.clamp_strength * np.where(cue_mask, np.exp(1j * cue), 0.0)
+        if target is not None and nudge != 0.0:
+            drive[:, L] = (nudge / 16.0) * np.exp(1j * target)
+        out = []
+        for step in range(1, steps + 1):
+            field = self.field if self.field is not None else self.inh_field(w, onehot)
+            f = ow.fast_drift(w, C, mu, g, s, 0.0, onehot) - field * w + drive
+            w = w + phys.dt * f + scale * (rng.standard_normal((B, N)) + 1j * rng.standard_normal((B, N)))
+            a = np.abs(w)
+            over = a > phys.amp_max
+            if over.any():
+                w = np.where(over, w * (phys.amp_max / np.maximum(a, 1e-300)), w)
+            if record_every and step % record_every == 0:
+                out.append(w.copy())
+        self.w = w
+        return np.asarray(out) if out else np.empty((0, B, N), dtype=np.complex128)
+
+
 def features(w: np.ndarray, units=slice(None), kind: str = "both", ref: str = "P") -> np.ndarray:
     """Global-phase-invariant features of states w (B, N) on `units`: amplitudes ("amp"), unit phasors relative to a
     reference mean field ("phase"), or amplitudes plus relative phasors ("both"). ref "P": the sensory mean field;

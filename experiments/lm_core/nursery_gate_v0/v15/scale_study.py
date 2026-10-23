@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""THE SCALING STUDY, STAGE 1 (DESIGN 11.51; exploration on dev seeds 101-104, no claim). Does the organism hold up when
+its memory grows? The senses and the mouth are unchanged (16 sites each); only the number of registers R grows.
+
+ARMS   G  FEMSGF, the standing organism computed by blocks: the body's inhibition between every pair of registers (lam* 4, every
+          register's power counts, however faint).
+       I  FEMSGI: only LIT registers inhibit (living_substrate.RectInhSubstrate; held fixed in the EP windows).
+       11.51's mean field: G lights no register at 64 or more; I lights the right one at 64-256.
+SIZES  R in {16, 64, 256} registers = {64, 160, 544} oscillators.
+PARTS  ladder A_n: a fresh organism learns n cues of one nested pool (A12 < A24 < A48 < A96; make_bandit_world with a
+       96-cue pool), reward only, 96 presentations per cue, then a frozen evaluation (12 reps per cue);
+       life: gate_life.part_life (A, delay + kill and restart, B, the revision, the chain phase), reads reported raw.
+usage: scale_study.py [--workers 8] [--quick] | --score
+"""
+
+from __future__ import annotations
+
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
+import argparse  # noqa: E402
+import glob  # noqa: E402
+import json  # noqa: E402
+import multiprocessing as mp  # noqa: E402
+import time  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+import gate_life as GL  # noqa: E402
+import test_minimal_scaffold as T  # noqa: E402
+from world1 import make_bandit_world  # noqa: E402
+
+OUT = os.path.join(T.ROOT, "v09", "artifacts", "v014_dev", "d265_scale")
+ARMS = {"G": "lv-resC-cal-L4-MV583-FEMSGF", "I": "lv-resC-cal-L4-MV583-FEMSGI"}      # both on FastSubstrate
+SEEDS = (101, 102, 103, 104)
+PLAN = [("G", 16, "ladder", 12), ("G", 16, "ladder", 24),
+        ("G", 64, "ladder", 24), ("G", 64, "ladder", 48), ("G", 64, "ladder", 96), ("G", 64, "life", 0),
+        ("I", 16, "ladder", 12), ("I", 16, "ladder", 24), ("I", 16, "life", 0),
+        ("I", 64, "ladder", 24), ("I", 64, "ladder", 48), ("I", 64, "ladder", 96), ("I", 64, "life", 0),
+        ("I", 256, "ladder", 96), ("I", 256, "life", 0)]
+EVAL_REPS = 12
+POOL = 96
+
+
+def ladder(seed, variant, n, per_cue):
+    world = make_bandit_world(seed, n_ladder_max=POOL)
+    sc = T.make(seed, variant, world, n)
+    rng = np.random.default_rng([seed, 7, n])
+    t0 = time.time()
+    ts = GL.train(sc, world, world.cues(f"A{n}"), per_cue, rng, "bandit")
+    acc, per = T.evaluate(sc, world, f"A{n}", n)
+    return {"train_success": ts, "acc": acc, "per_cue": per, "carved": int(sc.carved.sum()),
+            "address": sc.extra_routing(), "train_seconds": round(time.time() - t0, 1)}
+
+
+def run_job(job):
+    arm, R, part, n, seed, per_cue, eval_reps, out_dir = job
+    T.BODY_EXTRA.clear()
+    T.BODY_EXTRA.update(n_hidden=2 * R, modules=R)
+    T.CFG["eval_reps"] = eval_reps
+    t0 = time.time()
+    res = ladder(seed, ARMS[arm], n, per_cue) if part == "ladder" else GL.part_life(seed, ARMS[arm], "bandit", per_cue)
+    res.update({"arm": arm, "R": R, "oscillators": 32 + 2 * R, "part": part, "n": n, "seed": seed,
+                "per_cue": per_cue, "eval_reps": eval_reps, "seconds": round(time.time() - t0, 1)})
+    name = f"{arm}_R{R}_{part}{n if part == 'ladder' else ''}_{seed}.json"
+    json.dump(res, open(os.path.join(out_dir, name), "w"), indent=1, default=lambda o: str(o))
+    return name, res["seconds"]
+
+
+def score(out_dir):
+    rows = [json.load(open(f)) for f in glob.glob(os.path.join(out_dir, "*.json"))]
+    m = lambda xs: f"{np.mean(xs):.2f} [{min(xs):.2f}-{max(xs):.2f}]"
+    print("LADDERS (accuracy after learning n cues, chance 0.25; train success; registers carved)")
+    for arm in ("G", "I"):
+        for R in (16, 64, 256):
+            for n in (12, 24, 48, 96):
+                r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == "ladder" and x["n"] == n]
+                if r:
+                    print(f"  {arm} R{R:<4d} A{n:<3d}: acc {m([x['acc'] for x in r])}  train {m([x['train_success'] for x in r])}  "
+                          f"carved {m([x['carved'] for x in r])}  ({len(r)} seeds)")
+    print("LIVES (raw reads)")
+    for arm in ("G", "I"):
+        for R in (16, 64, 256):
+            r = [x for x in rows if x["arm"] == arm and x["R"] == R and x["part"] == "life"]
+            if r:
+                print(f"  {arm} R{R:<4d}: A {m([x['A_after_A'] for x in r])}  after restart {m([x['A_after_restart'] for x in r])}  "
+                      f"B {m([x['B_after_B'] for x in r])}  A after B {m([x['A_after_B'] for x in r])}  "
+                      f"revise new {m([x['revision']['new_rule'] for x in r])}  chain {m([x['chain_in_life'] for x in r])}  ({len(r)} seeds)")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--quick", action="store_true", help="code smoke: per_cue 3, eval reps 2 (no result)")
+    ap.add_argument("--score", action="store_true")
+    ap.add_argument("--out", default=OUT)
+    a = ap.parse_args()
+    if a.score:
+        return score(a.out)
+    out_dir = a.out + ("_quick" if a.quick else "")
+    os.makedirs(out_dir, exist_ok=True)
+    per_cue, reps = (3, 2) if a.quick else (96, EVAL_REPS)
+    jobs = [(arm, R, part, n, s, per_cue, reps, out_dir) for (arm, R, part, n) in PLAN for s in SEEDS]
+    cost = lambda j: (32 + 2 * j[1]) ** 2 * (j[3] if j[2] == "ladder" else 14)
+    jobs.sort(key=cost, reverse=True)                                    # the longest jobs first
+    print("code:", T.code_version(), flush=True)
+    with mp.get_context("spawn").Pool(min(a.workers, 8), maxtasksperchild=1) as pool:
+        for name, secs in pool.imap_unordered(run_job, jobs):
+            print(f"done {name} ({secs}s)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

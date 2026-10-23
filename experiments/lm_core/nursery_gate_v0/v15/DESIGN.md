@@ -6210,3 +6210,57 @@ Results (d264_gate_routed_beat: claims.txt, R3/score_*.txt, G/score_*.txt; 224 j
 - **Untouched:** R4 (2/8), R5 (0/8) and R6_life (capacity: all registers carved late in a life).
 - **Chain direct matches the harness hop** within its noise on most seeds and exceeds it on 245, 249 and 254. The
   organism now does in its own trajectory what the controller hop did.
+
+## 11.51 Does it scale? Stage 1, the memory (scale_study.py; exploration on dev seeds 101-104, no claim)
+
+Michael (2026-10-22): "Do we want to see how it could hold up at a larger size? Just to see if it scales? Nothing
+crazy. Like 1024 oscillators or similar? More cues?" ... "Yes sure do that plan."
+
+**The plan.**
+- **Stage 1:** the memory grows; the senses and the mouth keep 16 sites each.
+  - Registers R in {16, 64, 256}, that is {64, 160, 544} oscillators.
+  - Cue ladders up to A96 (one nested pool of 96 cues), reward only, 96 presentations per cue, 12 evaluation reps.
+  - The life (gate_life.part_life) at each size.
+- **Stage 2:** a ~1024-oscillator organism with wider senses and mouth. It needs the 16-site assumptions removed and a
+  fast path; the fast path is built here.
+
+**Before any run, two physics findings and one numerical one.**
+1. **Mean field (derive_race's race with R registers; fixed drives).**
+   - The body's inhibition (every register's power, however faint, inhibits every other) lights no register at 64 or
+     more. The right register reaches 0.41 at 64, 0.23 at 256 and 0.19 at 496, against a lit threshold of 0.526: the
+     faint rivals' summed power is an inhibitory load that grows with R.
+   - Inhibition from LIT registers only (threshold-linear) lights the right register: 100% at 64, 97% at 256, 90% at
+     496. At 496 the misses are rivals whose 16-site keys match nearly as well: the senses' resolution.
+   - Weakening lam as 16/R lights the right register only dimly (0.59-0.65), with rivals close behind.
+   - Biology: inhibitory interneurons are recruited by strongly active cells.
+2. **The full organism runs away from 32 registers in the shipped integrator, and the cause is numerical.**
+   - The dense standing organism, unchanged, saturates every hidden unit at the amplitude guard (6.0) within 100
+     steps at R >= 32.
+   - The same organism at dt 0.0025 stays bounded (summed register power 1-2).
+   - Explicit Euler is unstable for the inhibition's decay once dt x 2 lam x (others' summed power) > 2. Random
+     starting states reach that with about 26 registers or more.
+   - Fix: the decay is integrated exactly over each step (w x exp(-dt field)). It is stable at any size, and at R 16
+     it differs from Euler by O((dt field)^2), with dt field about 0.1 there.
+   - Normalizing the senses' wiring (init_ph x sqrt(16/R)) does not cure it.
+3. **The fast path** (living_substrate.FastSubstrate):
+   - The coupling product is computed by blocks (the mask makes cross-register hidden blocks zero), and the
+     inhibition from register powers by reshaping.
+   - Without the exponential step it equals the dense code to about 1e-15 after 500 steps: body inhibition; rect at
+     theta 0 against the body's; rect fast against rect dense.
+   - Cost per step: 31, 42, 74 and 204 us at 64, 160, 544 and 1024 oscillators, against 25, 46, 192 and 1094 us dense.
+
+**Arms**, both on FastSubstrate with the exponential inhibition step:
+- **G = FEMSGF:** the body's inhibition, lam* 4.
+- **I = FEMSGI:** only lit registers inhibit, 2 lam* sum over the others of max(A - theta, 0), theta at the lit
+  threshold. The field is held fixed in the EP windows, so EP stays exact there.
+
+The plan (scale_study.PLAN):
+- G: R16 A12/A24; R64 A24/A48/A96 and the life.
+- I: R16 A12/A24 and the life; R64 A24/A48/A96 and the life; R256 A96 and the life.
+
+**Expectations.**
+- G collapses from R64: few correct reads, since no register lights.
+- I learns at R64 and R256, with the ladder accuracy falling as the cue count nears the senses' resolution.
+- A single-window check with a random start lit the right register at R64 under I. At R16 and R256 it lit a different
+  one, which shows a stronger first-come incumbency under rect inhibition. The full protocol's gap, encoding mode and
+  search decide whether that matters.

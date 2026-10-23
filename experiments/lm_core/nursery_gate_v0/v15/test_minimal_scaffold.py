@@ -68,7 +68,8 @@ from physical_filing import (LivingLockIn, LivingLong, LVAddressC, LVAddressCcal
                              LVAddressCcalL4MV583FEMSGW, LVAddressCcalL4MV583FEMSW, LVAddressCcalL4MV583FEMSGO,
                              LVAddressCcalL4MV583FEMSGK50, LVAddressCcalL4MV583FEMSGKGM,
                              LVAddressCcalL4MV583FEMSGH, LVAddressCcalL4MV583FEMSGR, LVAddressCcalL4MV583FEMSGR2,
-                             LVAddressCcalL4MV583FEMSGR3, LVAddressCcalL4MV583FEMSGR3F,
+                             LVAddressCcalL4MV583FEMSGR3, LVAddressCcalL4MV583FEMSGR3F, LVAddressCcalL4MV583FEMSGI,
+                             LVAddressCcalL4MV583FEMSGF,
                              LVAddressCL4, LVAddressQ, LVAddressQcal,
                              LVAddressQcalLI, LVAddressQcalMT, SRAddressC, SRAddressCcal, SRAddressCcalL4,
                              SRAddressCcalL4MT, SRAddressCcalL4MV, SRAddressCL4, SRAddressQ, SRAddressQcal)
@@ -174,11 +175,15 @@ VARIANTS = {"hard": (MinimalScaffold, True), "soft": (MinimalScaffold, False), "
             # 11.49: the three fixes of 11.48's diagnostic (tightened gate, issued-command cancellation, routed beat),
             # and its ablation without encoding mode in the routed beat
             "lv-resC-cal-L4-MV583-FEMSGR3": (LVAddressCcalL4MV583FEMSGR3, False),
-            "lv-resC-cal-L4-MV583-FEMSGR3F": (LVAddressCcalL4MV583FEMSGR3F, False)}
+            "lv-resC-cal-L4-MV583-FEMSGR3F": (LVAddressCcalL4MV583FEMSGR3F, False),
+            # 11.51 scaling study: only lit registers inhibit (threshold-linear inhibition)
+            "lv-resC-cal-L4-MV583-FEMSGI": (LVAddressCcalL4MV583FEMSGI, False),
+            "lv-resC-cal-L4-MV583-FEMSGF": (LVAddressCcalL4MV583FEMSGF, False)}
+BODY_EXTRA: dict = {}          # 11.51 scaling study: body overrides (n_hidden, modules); empty = the W1 body
 
 
 def make(seed, variant, world, tag=0):
-    org = Organism.grow(Body(**W1_BODY), [seed, 101], [seed, 202, tag], triad=False)
+    org = Organism.grow(Body(**{**W1_BODY, **BODY_EXTRA}), [seed, 101], [seed, 202, tag], triad=False)
     cls, hard = VARIANTS[variant]
     return cls(organism=org, codes=world.action_codes, hard_gate=hard)
 

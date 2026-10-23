@@ -1551,6 +1551,50 @@ class LVAddressCcalL4MV583FEMSGR3F(LVAddressCcalL4MV583FEMSGR3):
     route_enc = 1.0
 
 
+class _RectInhibition:
+    """The scaling study's inhibition (DESIGN 11.51): between registers, only LIT registers inhibit
+    (living_substrate.RectInhSubstrate, at the derived strength LAM_STAR), and the field is held fixed during the EP
+    windows. 11.51's mean field: the body's own inhibition (every register's power, however faint) keeps any register
+    from lighting at 64 registers and more; this one lights the right register at 64-256."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        from dataclasses import replace
+        from living_substrate import FastSubstrate
+        self.organism.body = replace(self.organism.body, lam=0.0)
+        s = self.sub
+        self.sub = FastSubstrate(organism=s.organism, w=s.w, omega=s.omega, inh="rect", lam_rect=LAM_STAR, exp_inh=True)
+
+    def _contrast(self, cue, mask, target, reg):
+        sub = self.sub
+        sub.field = sub.inh_field(sub.w)
+        try:
+            return super()._contrast(cue, mask, target, reg)
+        finally:
+            sub.field = None
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGI(_RectInhibition, LVAddressCcalL4MV583FEMSG):
+    """11.51: FEMSG with threshold-linear inhibition (only lit registers inhibit), for the scaling study (fast blocks)."""
+
+
+class _FastBody:
+    """The scaling study's twin of the standing organism (DESIGN 11.51): FEMSG's own dynamics (the body's inhibition)
+    computed by blocks (living_substrate.FastSubstrate), equal to them up to floating-point summation order."""
+
+    def __post_init__(self):
+        super().__post_init__()
+        from living_substrate import FastSubstrate
+        s = self.sub
+        self.sub = FastSubstrate(organism=s.organism, w=s.w, omega=s.omega, inh="body", exp_inh=True)
+
+
+@dataclass
+class LVAddressCcalL4MV583FEMSGF(_FastBody, LVAddressCcalL4MV583FEMSG):
+    """11.51: FEMSG computed by blocks (the scaling study's as-built arm)."""
+
+
 @dataclass
 class LVAddressCcalL4MV583FEMSGK50(_StaleEviction, _DuplicateMerge, _KeyGate, _EvidenceGate, LVAddressCcalL4MV583FE):
     """11.38 candidate KG50: FEMSG with key plasticity gated at the own-cue median for the key's consolidation."""
