@@ -17,6 +17,9 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
 * `admitted_eq_empty_of_crowd`: if every one of the `R` candidates receives at least a baseline `b` and none more than
   `M`, and `(1 - γ) M ≤ γ (R - 1) b`, no candidate is admitted. Inhibition by the TOTAL drive shuts the race once the
   crowd's baseline load is large enough: 11.51's mean-field failure of the body's inhibition, in this static form.
+* `rect_admitted_eq_singleton_iff_window` (THE RIDGE): one match at `M` in a uniform crowd at `b`, floor `b₀ ≤ b`:
+  exactly the match is admitted iff `b - b₀ ≤ γ S + θ < M - b₀`, with `S` the total drive above the floor. The
+  window scales as `1/S`, and `S` falls as the floor rises: a higher gain needs a higher floor.
 * `rect_admitted_iff_of_floor`, `rect_admitted_eq_singleton`: driven instead by the drive above a floor `b₀`
   (`max (d - b₀) 0`), when every other candidate's drive is at or below the floor, a candidate is admitted iff
   `θ < (1 - γ) max (d i - b₀) 0`, and then it is the only one admitted, whatever the number of candidates.
@@ -147,6 +150,48 @@ theorem rect_admitted_eq_singleton {b₀ γ θ : ℝ} {d : ι → ℝ} {i : ι} 
   · rintro rfl
     exact (rect_admitted_iff_of_floor hfloor).mpr hi
 
+/-- **THE RIDGE: THE GAIN WINDOW FOR A LONE MATCH IN A UNIFORM CROWD.** One candidate `i` driven at `M`, every other
+at `b`, the floor `b₀ ≤ b` (so the crowd is not cut by the floor alone), and at least one other candidate. With
+`S = (M - b₀) + (R - 1)(b - b₀)` the total drive above the floor, the screen admits exactly `{i}` iff
+`b - b₀ ≤ γ S + θ < M - b₀`. Both ends of the window scale as `1/S`, and `S` falls as the floor rises: a higher gain
+needs a higher floor (11.58's grid). -/
+theorem rect_admitted_eq_singleton_iff_window [DecidableEq ι] {b₀ γ θ M b : ℝ} {d : ι → ℝ} {i : ι}
+    (hi : d i = M) (hcrowd : ∀ j, j ≠ i → d j = b) (hfl : b₀ ≤ b) (hbM : b ≤ M) (hother : ∃ j, j ≠ i) :
+    admitted (rect b₀ d) γ θ = {i} ↔
+      (b - b₀ ≤ γ * ((M - b₀) + (((Fintype.card ι : ℕ) : ℝ) - 1) * (b - b₀)) + θ ∧
+        γ * ((M - b₀) + (((Fintype.card ι : ℕ) : ℝ) - 1) * (b - b₀)) + θ < M - b₀) := by
+  have hri : rect b₀ d i = M - b₀ := by
+    unfold rect; rw [hi]; exact max_eq_left (by linarith)
+  have hrj : ∀ j, j ≠ i → rect b₀ d j = b - b₀ := by
+    intro j hj; unfold rect; rw [hcrowd j hj]; exact max_eq_left (by linarith)
+  have hsum : ∑ j, rect b₀ d j = (M - b₀) + (((Fintype.card ι : ℕ) : ℝ) - 1) * (b - b₀) := by
+    rw [← Finset.add_sum_erase Finset.univ (rect b₀ d) (Finset.mem_univ i), hri]
+    congr 1
+    rw [Finset.sum_congr rfl fun j hj => hrj j (Finset.ne_of_mem_erase hj), Finset.sum_const,
+      Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ, nsmul_eq_mul]
+    have hpos : 1 ≤ Fintype.card ι := Fintype.card_pos_iff.mpr ⟨i⟩
+    rw [Nat.cast_sub hpos, Nat.cast_one]
+  set S := (M - b₀) + (((Fintype.card ι : ℕ) : ℝ) - 1) * (b - b₀)
+  constructor
+  · intro h
+    obtain ⟨j, hj⟩ := hother
+    have hin : i ∈ admitted (rect b₀ d) γ θ := by rw [h]; exact Finset.mem_singleton_self i
+    have hout : j ∉ admitted (rect b₀ d) γ θ := by rw [h, Finset.mem_singleton]; exact hj
+    rw [mem_admitted, hsum, hri] at hin
+    rw [mem_admitted, hsum, hrj j hj, not_lt] at hout
+    exact ⟨hout, hin⟩
+  · rintro ⟨hlo, hhi⟩
+    ext j
+    rw [Finset.mem_singleton, mem_admitted, hsum]
+    constructor
+    · intro hj
+      by_contra hne
+      rw [hrj j hne] at hj
+      linarith
+    · rintro rfl
+      rw [hri]
+      exact hhi
+
 /-! ## Bounded theorem-graph surface -/
 
 def node_card_admitted_mul_lt_one : NodeMeta :=
@@ -176,6 +221,12 @@ def node_rect_admitted_iff_of_floor : NodeMeta :=
     imports := ["receipt: 11.51 mean field, lit-only inhibition (power above the lit threshold) lights the right register at 64-496 registers"],
     title := "Inhibition driven by the drive above a floor: with every other candidate at or below the floor, a candidate is admitted iff theta < (1 - gamma) max(d - b0, 0), at any number of candidates",
     paper := "FeedforwardScreen.lean; v15/DESIGN.md 11.51-11.52" }
+
+def node_rect_admitted_eq_singleton_iff_window : NodeMeta :=
+  { decl := ``rect_admitted_eq_singleton_iff_window, rung := 0, kind := .proven, root := .unrooted,
+    imports := ["receipt: d277b (DESIGN 11.58), feedforward inhibition's best settings lie on a gain-floor ridge"],
+    title := "One match at M in a uniform crowd at b, floor b0 <= b: the screen admits exactly the match iff b - b0 <= gamma S + theta < M - b0, S the total drive above the floor; the window scales as 1/S and S falls as the floor rises",
+    paper := "FeedforwardScreen.lean; v15/DESIGN.md 11.58" }
 
 def node_rect_admitted_eq_singleton : NodeMeta :=
   { decl := ``rect_admitted_eq_singleton, rung := 0, kind := .proven, root := .unrooted,
