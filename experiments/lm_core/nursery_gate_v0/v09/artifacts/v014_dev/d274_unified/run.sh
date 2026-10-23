@@ -27,7 +27,7 @@ SEEDS=241,242,243,244,245,246,247,248
 mkdir -p $OUT/U $OUT/S
 $PY gate_life.py --seeds $SEEDS --teach bandit --variant lv-resC-cal-L4-MV583-FEMSGIWSR3 --workers 4 --out $OUT/U \
     > $OUT/U/run.log 2>&1 &
-$PY gate_life.py --seeds $SEEDS --teach bandit --variant lv-resC-cal-L4-MV583-FEMSGIWS --workers 4 --out $OUT/S \
+$PY gate_life.py --seeds $SEEDS --teach bandit --variant lv-resC-cal-L4-MV583-FEMSGIWS --workers 3 --out $OUT/S \
     > $OUT/S/run.log 2>&1 &
 wait
 for ARM in U S; do

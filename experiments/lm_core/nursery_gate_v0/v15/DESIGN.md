@@ -6883,3 +6883,24 @@ never stop).
 - If U loses R6 against FEMSGR3, the first suspects:
   - the beat's screen (the hop's register not among the residual's top 2);
   - lit-only inhibition with the clear changing what the beat's competition window can light.
+
+## 11.56 Resonant test 1: the priming curve, today's baseline (diag_priming.py; dev seeds 101-102, no claim; expectations committed before the run)
+
+RESONANT_ORGANISM.md's first test, run on today's organism to set the baseline the slow bank must beat.
+
+**The setup.** IW (no screen: every race is physics), 16 registers, width 16, trained on A12 by reward. For each cue,
+the organism goes through four steps:
+1. a clean start (its own gap and clear);
+2. a prime: the cue itself, or another cue as the control;
+3. a delay of 0-3,200 steps (0-32 time units), either left alone ('ring') or with the organism's between-item clear
+   at its start ('clear');
+4. a probe: the cue at 0.2 or 0.4 of the clamp on half its sites.
+
+**The reads.** The priming of the step at which the cue's own register lights (control minus primed), and the probe's
+recall, primed against control.
+
+**Expectations.**
+- 'ring': a clear priming effect at delay 0, fading within about 500 steps (5 time units: the sensory ringing,
+  11.13-11.17), roughly exponentially.
+- 'clear': little or none at any delay; the clear erases the carriers (11.36).
+- The slow bank's job (11.54 section 5b) is a power-law tail here.
