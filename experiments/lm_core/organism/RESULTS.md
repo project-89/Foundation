@@ -4,8 +4,13 @@ These are the claims supported on fresh seeds under preregistration, and the dev
 Each points to its DESIGN section (experiments/lm_core/nursery_gate_v0/v15/DESIGN.md) and artifacts
 (nursery_gate_v0/v09/artifacts/v014_dev/).
 - Supported claims were preregistered (prediction and bar committed before any test job), run on fresh seeds never
-  used before, and compared with a matched null.
-- Development results come from dev seeds and are not claims.
+  used before, and compared with a matched null (the same test on a control that should fail, such as an organism
+  given random rewards).
+- Development results come from development seeds and are not claims.
+- A seed is "fresh" only for its first test. After that it becomes a development seed. So seeds 241-256 were fresh
+  for 11.50 and then served as development seeds from 11.55 on; seed 241 is also the README example's.
+- The tests are the Gate's rungs (README, "Words used throughout"). "8/8" means the rung passed on all 8 seeds of a
+  set. A rung PASSES only if it passes on every seed of the set.
 
 ## Supported claims (fresh seeds, preregistered)
 
@@ -14,7 +19,7 @@ Each points to its DESIGN section (experiments/lm_core/nursery_gate_v0/v15/DESIG
 | 11.50 | The organism carries a computation through its own trajectory (x -> o -> a): the routed beat passes R6 as a Gate rung, with no loss elsewhere | 241-256 (R6 8/8 and 7/8) | d264_gate_routed_beat |
 | 11.53, claim 1 | With the screen, the memory scales to 1,024 oscillators: at 448 registers it learns 96 cues by reward alone and recalls them (0.965-0.989). Without the screen the same memory is found far less often (0.55-0.64); with uninformative rewards it stays at chance (0.23-0.33). Lived at that size, it keeps its memories through a kill and restart and through learning a second set | 257-264 (8/8 each) | d273_prereg |
 | 11.53, claim 2 | At 1,024 oscillators it learns 384 cues by reward alone (0.970-0.983, 390-398 registers carved) | 257-264 (8/8) | d273_prereg |
-| 11.57 | The unified organism (screen, lit-only inhibition, the between-item clear and the routed beat in one body) passes the Gate's learning, retention, second-set and one-hop-thought rungs together (R1, R2, R3, R4, A12 as rungs in both halves; R6 in one half, 7/8 in the other), losing nothing the routed-beat organism had | 265-280 | d276_gate_unified |
+| 11.57 | The unified organism (screen, lit-only inhibition, the gap and the routed beat in one body) passes the Gate's learning, retention, second-set and one-hop-thought rungs together: R1, R2, R3, R4 and A12 pass on both seed sets (265-272 and 273-280); R6 passes on 273-280 and reaches 7/8 on 265-272. It loses nothing the routed-beat organism had | 265-280 | d276_gate_unified |
 
 These are the unified organism's own results: `Organism(selection="screen", beat=True)` reproduces v15's
 FEMSGIWSR3 bit for bit (tests/test_twin.py).
@@ -36,12 +41,15 @@ recorded in the v0.10-v0.15 DESIGN files.
 
 - **Revision:** R5, switching when a rule changes. 0/8 within 10 trials; the new answer comes after 20-40 trials of
   practice.
-- **Composition:** G2. Below chance (0.00-0.03), because slots share no structure. The plan's route is a shared rule
-  organ (11.54 section 6c).
-- **Capacity late in a life:** R6_life. 16 registers run out.
+- **Composition:** G2 (answering held-out combinations of two factors). Below chance (0.00-0.03), because memory
+  slots share no structure: each cue is its own register. The plan's route is a shared rule organ (11.54 section 6c).
+- **Capacity late in a life:** R6_life (the chain test taken late in the same organism's life). 16 registers run out.
 - **Multi-hop thought, continuous operation, and trajectory memory:** 11.54 sections 4-5; RESONANT_ORGANISM.md.
 
-## Lean (Foundation/Rung0_Substrate, in the build since 2026-10-23, 980 nodes)
+## Lean proofs (Foundation/Rung0_Substrate, in the build since 2026-10-23)
+
+The program keeps machine-checked proofs (in the Lean language) of the mathematical claims behind its mechanisms.
+The whole proof library had 980 proof nodes after these three files were added.
 
 - **FeedforwardScreen.lean:** physical selection admits at most k at any size, reads shares, and is shut by a crowd;
   driven by the drive above a floor it admits a lone match alone. The ridge: an exact gain window.
@@ -49,3 +57,6 @@ recorded in the v0.10-v0.15 DESIGN files.
   1/(e b (j+1)), within e b of the ceiling no single trace can beat.
 - **LeakySurpriseGate.lean:** a leaky surprise variable keeps the evidence gate's alpha budget, and reopens after a
   change iff its saturation exceeds the threshold.
+- (Older, EvidenceGatedRevision.lean: the evidence gate's CUSUM opens a given stretch between resets with probability
+  at most alpha, for a stable memory failing at a known base rate. LEDGER.md, finding 2, records a weakness of the
+  gate's collision test.)

@@ -1,12 +1,32 @@
-"""The living substrate (v15 living_substrate.FastSubstrate with the compiled kernel, as the organism uses it): one
-continuous trajectory of the body, never reset between inputs. An input is the clamp drive on P held for a number of
-steps; releasing it leaves the sensory units free.
+"""
+THE LIVING SUBSTRATE
+====================
 
-Inhibition between registers is LIT-ONLY (DESIGN 11.51): unit k of register m decays at
-2 LAM_STAR sum_{m' != m} max(A_m' - THETA_LIT, 0), A a register's power, integrated exactly over each step. With
-ffi_gain > 0 every hidden unit also decays at ffi_gain x the summed register drive from the senses above ffi_floor
-(feedforward inhibition, DESIGN 11.58). While `field` is set (the EP windows) the inhibition is held at it, so the
-dynamics are a gradient flow with fixed couplings and EP stays exact (11.15).
+The substrate is the body in motion: the body (body.py) together with its current state, which the dynamics
+(dynamics.py) carry forward in time.
+
+The most important fact about it: IT IS NEVER RESET. From the moment the organism is born in a random state, there is
+one continuous trajectory. Showing a cue does not restart anything. It switches the cue's clamp on for a while, and
+the body moves on from wherever it was. When the clamp is released, the sensory units run free again, and the body
+carries on from there. Everything that happened before is still present in the state, faintly or strongly. (Splitting
+a run into pieces gives exactly the same trajectory as one long run; design record 11.11.)
+
+Two qualifications, so that "never reset" is not read as more than it is:
+  - With selection="screen", registers left out of a run are set to zero at its end (dynamics.py, ACTIVE REGISTERS).
+    The sensory units, the mouth and the simulated registers carry on; the silent registers' state does not.
+  - The couplings (the long-term memory) can be rewound or reset by the filing rules: a trial can be undone, and a
+    register can be returned to its birth couplings (filing.py). That changes the memory, not the trajectory.
+
+Besides the state, the substrate holds the switches the organism flips to shape a run:
+
+    active_registers      which registers are simulated (None = all); the others are silent (dynamics.py)
+    mouth_hidden_scale    1 normally; 0 in "encoding mode", when the mouth <-> register couplings are switched off
+                          while registers compete for a cue (organism.py explains why)
+    frozen_inhibition     None normally; during the learning rule's measurement windows, the inhibition held fixed
+    feedforward_gain      0 = no feedforward inhibition (selection="screen"); above 0 with selection="physical"
+    feedforward_floor     the key match below which a register adds nothing to the feedforward inhibition
+
+and the two methods that compute the inhibition fields the dynamics apply, so that organism.py can freeze them.
 """
 
 from __future__ import annotations
@@ -15,51 +35,76 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import kernel
+from . import dynamics
 from .body import Body
 
-LAM_STAR = 4.0                 # d238 (11.20): the derived inhibition strength (dt * kappa_loser 0.42 <= 0.5)
-THETA_LIT = 2 * 0.526 ** 2     # a register's power at the bistable threshold amplitude (both units at 0.526)
+# The strength of lateral inhibition. It was chosen by a rule declared in advance, on held-out seeds 201-208, with no
+# learning outcome looked at (design record 11.20, derive_filing_switch.py; experiment d238 then tested it): the
+# smallest strength at which the losing registers' answers leak into the mouth at most 0.15 as much as the winner's,
+# while routing stays as good as at strength 1, and that keeps the simulation step stable. Stronger is not better: at
+# 5 the leak rose again, and at 6 the old (non-exact) step failed.
+# Caveat: that derivation used the earlier inhibition law, in which every register's activity counted. When lit-only
+# inhibition replaced it (11.51), the strength was kept at 4, not derived again.
+LATERAL_STRENGTH = 4.0
+
+# A register's power (the sum of |w|^2 over its two units) when both units sit exactly at the switching threshold,
+# amplitude 0.526 (body.py). Above this a register is "lit" and inhibits the others; below it, it adds nothing.
+LIT_THRESHOLD = 2 * 0.526 ** 2
 
 
 @dataclass
 class Substrate:
     body: Body
-    w: np.ndarray                      # (1, N) the current state
-    active: np.ndarray | None = None   # the registers simulated (None = all); the others are silent
-    lh_scale: float = 1.0              # the L <-> H couplings scaled (encoding mode)
-    field: np.ndarray | None = None    # a frozen inhibition field (the EP windows); None = computed every step
-    ffi_gain: float = 0.0              # feedforward inhibition gain (0 = off)
-    ffi_floor: float = 0.4             # ... and the drive floor it counts from
-    lam_rect: float = LAM_STAR
-    theta: float = THETA_LIT
+    state: np.ndarray                          # the current state: shape (1, n_units), complex
+    active_registers: np.ndarray | None = None
+    mouth_hidden_scale: float = 1.0
+    frozen_inhibition: np.ndarray | None = None
+    feedforward_gain: float = 0.0
+    feedforward_floor: float = 0.2
+    lateral_strength: float = LATERAL_STRENGTH
+    lit_threshold: float = LIT_THRESHOLD
 
-    def run(self, steps: int, cue=None, cue_mask=None, target=None, nudge=0.0, mu_extra=None, rng=None,
+    def run(self, steps: int, cue=None, cue_mask=None, target=None, nudge=0.0, excitability_offset=None, rng=None,
             record_every: int = 0, clamp=None) -> np.ndarray:
-        """Advance `steps` steps from the current state (rng None: the body's generator). Returns the states recorded
-        every record_every steps."""
-        return kernel.run(self, steps, cue, cue_mask, target, nudge, mu_extra, rng, record_every, clamp)
+        """Carry the trajectory forward by `steps` steps from wherever it is now, and return the states recorded
+        every `record_every` steps. The arguments are explained in dynamics.run."""
+        return dynamics.run(self, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every,
+                            clamp)
 
-    def _geometry(self):
-        b = self.body
-        return 2 * b.width, b.registers, (b.N - 2 * b.width) // b.registers
+    # --- the inhibition fields, computed the same way the step loop computes them ------------------------------
+    def _register_layout(self):
+        body = self.body
+        return body.first_hidden, body.registers, (body.n_units - body.first_hidden) // body.registers
 
-    def inh_field(self, w):
-        """The lit-only inhibition the kernel applies to every hidden unit at state w, shape (B, hidden)."""
-        v, R, size = self._geometry()
-        A = np.real(w[:, v:] * np.conj(w[:, v:])).reshape(w.shape[0], R, size).sum(axis=2)
-        fA = np.maximum(A - self.theta, 0.0)
-        return np.repeat(2.0 * self.lam_rect * (fA.sum(axis=1, keepdims=True) - fA), size, axis=1)
+    def lateral_inhibition(self, state):
+        """The lit-only lateral inhibition every hidden unit would receive at `state`: 2 * lateral_strength * (the
+        lit power of every register except its own). Shape (copies, hidden units). See dynamics.py."""
+        first_hidden, n_registers, per_register = self._register_layout()
+        power = np.real(state[:, first_hidden:] * np.conj(state[:, first_hidden:])).reshape(
+            state.shape[0], n_registers, per_register).sum(axis=2)
+        lit_power = np.maximum(power - self.lit_threshold, 0.0)
+        return np.repeat(2.0 * self.lateral_strength * (lit_power.sum(axis=1, keepdims=True) - lit_power),
+                         per_register, axis=1)
 
-    def ffi_field(self, w):
-        """The feedforward inhibition the kernel applies to every hidden unit at state w: ffi_gain x the sum over
-        registers of (the register's key match against the sensory state - ffi_floor)+, shape (B, hidden)."""
-        v, R, size = self._geometry()
-        p = self.body.width
-        K = self.body.C[v:, :p]
-        wp = w[:, :p]
-        cur = np.abs(wp @ K.T) / (np.linalg.norm(K, axis=1)[None, :] * np.linalg.norm(wp, axis=1, keepdims=True)
-                                  + 1e-12)
-        M = cur.reshape(w.shape[0], R, size).mean(axis=2)
-        tot = np.maximum(M - self.ffi_floor, 0.0).sum(axis=1, keepdims=True)
-        return np.repeat(self.ffi_gain * tot, R * size, axis=1)
+    def feedforward_inhibition(self, state):
+        """The feedforward inhibition every hidden unit would receive at `state`: feedforward_gain * (the sum over
+        registers of their key match with the sensory state, above feedforward_floor). The same for every hidden
+        unit. Shape (copies, hidden units). See dynamics.py."""
+        first_hidden, n_registers, per_register = self._register_layout()
+        width = self.body.width
+        keys = self.body.C[first_hidden:, :width]
+        sensory_state = state[:, :width]
+        match = np.abs(sensory_state @ keys.T) / (np.linalg.norm(keys, axis=1)[None, :]
+                                                  * np.linalg.norm(sensory_state, axis=1, keepdims=True) + 1e-12)
+        register_match = match.reshape(state.shape[0], n_registers, per_register).mean(axis=2)
+        total = np.maximum(register_match - self.feedforward_floor, 0.0).sum(axis=1, keepdims=True)
+        return np.repeat(self.feedforward_gain * total, n_registers * per_register, axis=1)
+
+    # --- the name the frozen v15 test harnesses use for the state ---------------------------------------------
+    @property
+    def w(self):
+        return self.state
+
+    @w.setter
+    def w(self, value):
+        self.state = value

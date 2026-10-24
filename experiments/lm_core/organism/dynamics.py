@@ -1,0 +1,358 @@
+"""
+THE DYNAMICS: how the body moves in time
+========================================
+
+This file advances the body's state through time, one small step (DT) after another. It is the only place where the
+physics happens. Everything the organism does (recognize a cue, compete, answer, learn) comes down to running these
+steps with different inputs switched on and off.
+
+The body itself (its units, its couplings C, the constants) is described in body.py. Read that first.
+
+
+THE EQUATION OF MOTION
+----------------------
+
+Every unit k has a complex state w_k (amplitude and phase; body.py explains). In each step, every unit feels a
+"push": the rate at which its state wants to change:
+
+    push_k =  (excitability_k + cubic_k * |w_k|^2 - quintic_k * |w_k|^4) * w_k      its own drift (body.py)
+            + sum over j of C[k, j] * w_j                                         what the other units do to it
+            + drive_k                                                             what comes from outside
+
+and the step is
+
+    sensory and mouth units:   w_k  <-  w_k + DT * push_k
+    hidden units:              w_k  <-  (w_k + DT * push_k) * exp(-DT * inhibition_k)
+    then every unit:           w_k  <-  w_k + noise   (a fresh random complex number: standard deviation
+                                                       sqrt(2 * TEMP * DT) in each of its real and imaginary parts)
+    and the safety rail:       any |w_k| above AMP_MAX is shrunk back to AMP_MAX
+
+This is the standard way to simulate a noisy physical system (the Euler-Maruyama method). Because the couplings C are
+Hermitian (body.py, rule 1), the drift and the couplings together roll the state downhill on an energy landscape while
+thermal noise jostles it: left alone with a fixed input, the body settles into a fluctuating equilibrium. The learning
+rule depends on that. One caveat: the inhibition below is NOT part of that energy when it changes with the state (the
+design record says so outright: lit-only inhibition is not a gradient term). That is why the learning rule holds it
+fixed while it measures (A FROZEN INHIBITION FIELD, below).
+
+
+THE TWO KINDS OF DRIVE FROM OUTSIDE
+-----------------------------------
+
+THE CUE CLAMP (on the sensory units). To show the organism a cue, every sensory unit that carries the cue is pushed
+    toward the cue's phase:  drive_k = CLAMP * exp(i * cue_phase_k).  A strength of 6 is strong enough that the sensory
+    phases follow the cue closely whatever the rest of the body is doing. The cue's MASK says which sensory units carry
+    the cue; units outside it get no drive (a noisy world may leave some sites blank).
+
+THE NUDGE (on the mouth units, during learning only). The learning rule needs the mouth pushed gently toward (or
+    away from) the correct answer:  drive_k = (nudge / width) * exp(i * target_phase_k).  See organism.py.
+
+
+THE TWO KINDS OF INHIBITION (hidden units only)
+-----------------------------------------------
+
+Inhibition makes a hidden unit's state shrink: each step it is multiplied by exp(-DT * inhibition), a number a little
+below 1. Its job is to make registers COMPETE, so that one memory wins and answers instead of all of them speaking at
+once.
+
+LATERAL INHIBITION, "lit-only" (always on). Every register that is lit inhibits every OTHER register. A register's
+    power A is the sum of |w|^2 over its two units. Register m's units receive
+
+        inhibition = 2 * LATERAL_STRENGTH * (sum over registers m' other than m of  max(A_m' - LIT_THRESHOLD, 0))
+
+    LIT_THRESHOLD is the power a register has when both its units sit exactly at the switching threshold (amplitude
+    0.526, body.py). So only registers that are actually lit count. Why only lit ones: an earlier version let every
+    register's activity count. On a large body the many quiet registers' small, noisy activity added up to enough
+    inhibition to silence everyone, the right register included. Counting only lit registers makes the competition
+    work the same way at 16 registers or 448 (design record 11.51).
+
+FEEDFORWARD INHIBITION (only with selection="physical"). Every hidden unit receives
+
+        inhibition += FEEDFORWARD_GAIN * (sum over registers m of  max(match_m - FEEDFORWARD_FLOOR, 0))
+
+    where match_m is how well register m's key matches what the sensory units are doing right now (a number from 0 to
+    1: the key match of keys.py, but computed here from the live sensory state, amplitudes included, rather than from
+    the cue's pattern). This inhibition is driven by the INPUT, not by who is lit: the more registers a cue
+    excites, the more everyone is held back, so only a register that matches the cue far better than the crowd can
+    light. It lets the physics itself pick out the right memory among many, a job the "screen" otherwise does by
+    computer (organism.py). The window of gains in which exactly the matching register gets through is proven in
+    FeedforwardScreen.lean (design record 11.58).
+
+WHY "exp(-DT * inhibition)" AND NOT JUST "- DT * inhibition * w": inhibition is pure shrinking, and shrinking over a
+    step of length DT has the exact solution "multiply by exp(-DT * inhibition)". The simpler Euler form multiplies by
+    (1 - DT * inhibition) instead, which turns negative, flipping the unit's state, whenever DT * inhibition > 1. With
+    many lit registers that happened. The exact form never overshoots (design record 11.51).
+
+A FROZEN INHIBITION FIELD. While the learning rule runs its two measurement windows (organism.py), the inhibition must
+    not change with the state: the rule needs the body to be a fixed energy landscape during those windows, and
+    state-dependent inhibition would make the landscape shift under it. So in those windows the inhibition each
+    hidden unit receives is held fixed at its value from the start of the windows (design record 11.15).
+    Note on the code: the step loop below replaces only the LATERAL inhibition by the frozen field; it would still add
+    the feedforward term on top. So the organism, before freezing, folds the feedforward inhibition into the frozen
+    field and sets the feedforward gain to 0 for those windows (organism.py, _equilibrium_propagation).
+
+
+ACTIVE REGISTERS
+----------------
+
+The substrate can be told to simulate only some registers (substrate.active_registers). Then the sensory units, the
+mouth units and those registers are simulated, and every other register is SILENT for the run: it is left out of the
+computation entirely (it pushes nothing, receives nothing, adds nothing to the live inhibition, gets no noise), and
+at the end of the run its state is SET TO ZERO.
+
+With selection="screen", this is how the screen works: only the few registers the screen picked take part in a
+competition. Note what that means: a register outside the race is not quieted by any physics; it is switched off
+by bookkeeping, and zeroing it is the main way the screen clears the body between items. It is also why the cost of
+the step loop does not grow with the number of registers (the filing bookkeeping does grow): a 1,024-oscillator
+organism took 16 ms per learning presentation (design record 11.52).
+
+One more consequence: a frozen inhibition field (above) is computed from the full state, so a register that was lit
+when the field was frozen still counts in it, even if it is silent while the field is in use.
+
+
+SPEED
+-----
+
+The step loop below is compiled to machine code by numba, which is why it is written as plain loops over numbers
+instead of matrix operations. Random noise is drawn in advance, CHUNK steps at a time, from the generator given. The
+order of the draws is exactly the order the v15 code used, so that results are bit-for-bit v15's.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from numba import njit
+
+from .body import AMP_MAX, CLAMP, DT, TEMP
+
+CHUNK = 512          # steps of noise drawn at once: bounds the memory used, without changing the order of the draws
+
+
+@njit(cache=True)
+def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
+           excitability, cubic, quintic, drive, lateral_rate, lit_threshold, frozen_field, field_is_frozen, dt,
+           noise, noise_size, amp_max, steps_before, record_every, records, n_recorded, feedforward_gain,
+           feedforward_floor, key_row_norms):
+    """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
+
+    Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
+    matrix is passed in blocks:
+        sensory_from_hidden[i, k]   how hidden unit k pushes sensory unit i   (C[sensory, hidden])
+        mouth_from_hidden[i, k]     how hidden unit k pushes mouth unit i     (C[mouth, hidden]: the answers)
+        hidden_from_sensory[k, j]   how sensory unit j pushes hidden unit k   (C[hidden, sensory]: the keys)
+        hidden_from_mouth[k, j]     how mouth unit j pushes hidden unit k     (C[hidden, mouth])
+        within_register[m, a, b]    how unit b of simulated register m pushes its unit a
+    The sensory <-> sensory and mouth <-> mouth blocks are always zero (body.py) and are skipped.
+
+    Every `record_every` steps (counted from the start of the run, `steps_before` steps ago) the state is copied into
+    `records`. Returns the number of records written so far."""
+    n_copies, n_units = state.shape
+    n_sensory, n_mouth = sensory_from_hidden.shape[0], mouth_from_hidden.shape[0]
+    first_hidden = n_sensory + n_mouth
+    n_hidden = n_units - first_hidden
+    n_registers = within_register.shape[0]
+    per_register = within_register.shape[1] if n_registers > 0 else 1
+    push = np.empty(n_units, dtype=np.complex128)
+    power_above = np.empty(max(n_registers, 1))           # each register's power above the lit threshold
+    inhibition = np.empty(max(n_hidden, 1))               # each hidden unit's inhibition this step
+    for t in range(noise.shape[0]):
+        for b in range(n_copies):
+            # ---- 1. each unit's own drift, plus the drive from outside --------------------------------------------
+            for i in range(n_units):
+                z = state[b, i]
+                a2 = z.real * z.real + z.imag * z.imag                          # |w|^2
+                push[i] = (excitability[b, i] + cubic[i] * a2 - quintic[i] * a2 * a2) * z + drive[b, i]
+
+            # ---- 2. the couplings: what the other units do to each unit -------------------------------------------
+            for i in range(n_sensory):                                           # hidden -> sensory
+                acc = 0j
+                for k in range(n_hidden):
+                    acc += sensory_from_hidden[i, k] * state[b, first_hidden + k]
+                push[i] += acc
+            for i in range(n_mouth):                                             # hidden -> mouth (the answers)
+                acc = 0j
+                for k in range(n_hidden):
+                    acc += mouth_from_hidden[i, k] * state[b, first_hidden + k]
+                push[n_sensory + i] += acc
+            for k in range(n_hidden):                                            # sensory, mouth and own register
+                acc = 0j                                                         #   -> hidden unit k
+                for j in range(n_sensory):
+                    acc += hidden_from_sensory[k, j] * state[b, j]
+                for j in range(n_mouth):
+                    acc += hidden_from_mouth[k, j] * state[b, n_sensory + j]
+                m = k // per_register                                            # k's register (among the simulated)
+                a = k - m * per_register                                         # k's position inside it
+                for q in range(per_register):
+                    acc += within_register[m, a, q] * state[b, first_hidden + m * per_register + q]
+                push[first_hidden + k] += acc
+
+            # ---- 3. the inhibition each hidden unit receives this step -------------------------------------------
+            if field_is_frozen:
+                # during the learning rule's measurement windows: held at the value given
+                for k in range(n_hidden):
+                    inhibition[k] = frozen_field[b, k]
+            else:
+                # lateral, lit-only: every lit register inhibits every other register
+                total = 0.0
+                for m in range(n_registers):
+                    power = 0.0
+                    for q in range(per_register):
+                        z = state[b, first_hidden + m * per_register + q]
+                        power += z.real * z.real + z.imag * z.imag
+                    power = max(power - lit_threshold, 0.0)
+                    power_above[m] = power
+                    total += power
+                for k in range(n_hidden):
+                    # everyone's lit power except the unit's own register's
+                    inhibition[k] = lateral_rate * (total - power_above[k // per_register])
+            if feedforward_gain > 0.0:
+                # feedforward: driven by how well each register's key matches the present sensory state. match_m is
+                # the mean over m's units of |key row . sensory state| / (|key row| |sensory state|).
+                sensory_size = 0.0
+                for j in range(n_sensory):
+                    z = state[b, j]
+                    sensory_size += z.real * z.real + z.imag * z.imag
+                sensory_size = math.sqrt(sensory_size)
+                total_match = 0.0
+                for m in range(n_registers):
+                    match = 0.0
+                    for q in range(per_register):
+                        k = m * per_register + q
+                        current = 0j
+                        for j in range(n_sensory):
+                            current += hidden_from_sensory[k, j] * state[b, j]
+                        match += abs(current) / (key_row_norms[k] * sensory_size + 1e-12)
+                    match = match / per_register - feedforward_floor
+                    if match > 0.0:
+                        total_match += match
+                for k in range(n_hidden):
+                    inhibition[k] += feedforward_gain * total_match
+
+            # ---- 4. the step itself (inhibition applied exactly, as a shrinking factor) ---------------------------
+            for i in range(first_hidden):
+                state[b, i] = state[b, i] + dt * push[i]
+            for k in range(n_hidden):
+                state[b, first_hidden + k] = ((state[b, first_hidden + k] + dt * push[first_hidden + k])
+                                              * math.exp(-dt * inhibition[k]))
+
+            # ---- 5. thermal noise, then the safety rail ------------------------------------------------------------
+            for i in range(n_units):
+                z = state[b, i] + noise_size * (noise[t, 0, b, i] + 1j * noise[t, 1, b, i])
+                a = abs(z)
+                if a > amp_max:
+                    z = z * (amp_max / max(a, 1e-300))
+                state[b, i] = z
+        if record_every > 0 and (steps_before + t + 1) % record_every == 0:
+            records[n_recorded, :, :] = state[:, :]
+            n_recorded += 1
+    return n_recorded
+
+
+def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excitability_offset=None, rng=None,
+        record_every=0, clamp=None):
+    """Advance the substrate's state by `steps` steps. Returns the states recorded along the way.
+
+    cue, cue_mask     the cue's phases on the sensory units, and which units carry it (None: no cue, the sensory
+                      units run free)
+    clamp             the cue's push strength: CLAMP by default, or one strength per sensory unit (the routed beat
+                      in organism.py re-enters a pattern of varying strength)
+    target, nudge     the learning rule's push on the mouth toward the target phases (nudge > 0) or away (< 0)
+    excitability_offset   a number added to each unit's excitability for this run (one entry per unit): this is how
+                      the organism quiets units for a while (the gap between items, a rejected register)
+    rng               the generator for the noise (None: the body's own)
+    record_every      copy the state into the returned record every this many steps (0: record nothing)
+
+    What the run also reads from the substrate: which registers are active, whether the mouth <-> register couplings
+    are scaled down (encoding mode, organism.py), the frozen inhibition field if one is set, the feedforward gain.
+
+    Returned: an array (records, copies, n_units). Units that were not simulated (silent registers) appear as zeros.
+    """
+    body = substrate.body
+    rng = body.rng if rng is None else rng
+    n_copies, n_units = substrate.state.shape
+    if steps <= 0:
+        return np.empty((0, n_copies, n_units), dtype=np.complex128)
+    n_sensory = n_mouth = body.width
+    first_hidden, n_registers = 2 * n_sensory, body.registers
+    per_register = (n_units - 2 * n_sensory) // body.registers
+    sensory, mouth = slice(0, n_sensory), slice(n_sensory, first_hidden)
+
+    # Which registers take part in this run, and the positions of their hidden units.
+    if substrate.active_registers is None:
+        simulated = np.arange(n_registers)
+    else:
+        simulated = np.unique(np.asarray(substrate.active_registers, dtype=np.int64))
+    hidden_by_register = first_hidden + simulated[:, None] * per_register + np.arange(per_register)[None, :]
+    hidden = hidden_by_register.ravel()
+    units = np.concatenate([np.arange(first_hidden), hidden])
+
+    # The coupling blocks the step loop needs (only those among simulated units).
+    C = body.C
+    assert not (np.any(C[:n_sensory, :n_sensory]) or np.any(C[n_sensory:first_hidden, n_sensory:first_hidden])), \
+        "the step loop skips the sensory-sensory and mouth-mouth blocks, so they must be zero"
+    sensory_from_hidden = np.ascontiguousarray(C[:n_sensory][:, hidden])
+    mouth_from_hidden = np.ascontiguousarray(C[n_sensory:first_hidden][:, hidden])
+    hidden_from_sensory = np.ascontiguousarray(C[hidden][:, :n_sensory])
+    hidden_from_mouth = np.ascontiguousarray(C[hidden][:, n_sensory:first_hidden])
+    if substrate.mouth_hidden_scale != 1.0:          # encoding mode: the mouth <-> register couplings scaled down
+        mouth_from_hidden = mouth_from_hidden * substrate.mouth_hidden_scale
+        hidden_from_mouth = hidden_from_mouth * substrate.mouth_hidden_scale
+    within_register = np.ascontiguousarray(C[hidden_by_register[:, :, None], hidden_by_register[:, None, :]]).reshape(
+        len(simulated), per_register, per_register)
+
+    # Each unit's drift coefficients, with this run's excitability offset added.
+    excitability, cubic, quintic = body.drift_coefficients()
+    if excitability_offset is not None:
+        excitability = excitability + excitability_offset
+    excitability = np.ascontiguousarray(np.broadcast_to(excitability, (n_copies, n_units))[:, units],
+                                        dtype=np.float64)
+    cubic = np.ascontiguousarray(cubic[units], dtype=np.float64)
+    quintic = np.ascontiguousarray(quintic[units], dtype=np.float64)
+
+    # The drive from outside: the cue clamp on the sensory units, the learning nudge on the mouth.
+    drive = np.zeros((n_copies, n_units), dtype=np.complex128)
+    if cue is not None:
+        drive[:, sensory] = (CLAMP if clamp is None else clamp) * np.where(cue_mask, np.exp(1j * cue), 0.0)
+    if target is not None and nudge != 0.0:
+        drive[:, mouth] = (nudge / float(n_mouth)) * np.exp(1j * target)
+    drive = np.ascontiguousarray(drive[:, units])
+
+    # The frozen inhibition field, if the learning rule has set one.
+    field_is_frozen = substrate.frozen_inhibition is not None
+    frozen_field = (np.ascontiguousarray(np.broadcast_to(substrate.frozen_inhibition,
+                                                         (n_copies, n_units - first_hidden))[:, hidden - first_hidden],
+                                         dtype=np.float64)
+                    if field_is_frozen else np.zeros((n_copies, 1)))
+
+    state = np.ascontiguousarray(substrate.state[:, units], dtype=np.complex128)
+    key_row_norms = (np.ascontiguousarray(np.linalg.norm(hidden_from_sensory, axis=1))
+                     if substrate.feedforward_gain > 0.0 else np.ones(1))
+    n_records = steps // record_every if record_every else 0
+    records = np.empty((max(n_records, 1), n_copies, len(units)), dtype=np.complex128)
+    noise_size = math.sqrt(2.0 * TEMP * DT)
+
+    # Run, CHUNK steps of pre-drawn noise at a time.
+    n_recorded, done = 0, 0
+    while done < steps:
+        n = min(CHUNK, steps - done)
+        noise = rng.standard_normal((n, 2, n_copies, len(units)))
+        n_recorded = _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth,
+                            within_register, excitability, cubic, quintic, drive,
+                            2.0 * substrate.lateral_strength, substrate.lit_threshold, frozen_field, field_is_frozen,
+                            DT, noise, noise_size, AMP_MAX, done, record_every, records, n_recorded,
+                            float(substrate.feedforward_gain), float(substrate.feedforward_floor), key_row_norms)
+        done += n
+
+    # Write the new state back (silent registers end the run at zero) and return the records at full size.
+    if substrate.active_registers is None:
+        substrate.state = state
+        return records[:n_recorded] if n_recorded else np.empty((0, n_copies, n_units), dtype=np.complex128)
+    full = np.zeros((n_copies, n_units), dtype=np.complex128)
+    full[:, units] = state
+    substrate.state = full
+    if not n_recorded:
+        return np.empty((0, n_copies, n_units), dtype=np.complex128)
+    out = np.zeros((n_recorded, n_copies, n_units), dtype=np.complex128)
+    out[:, :, units] = records[:n_recorded]
+    return out

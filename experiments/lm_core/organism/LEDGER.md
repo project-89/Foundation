@@ -1,65 +1,113 @@
-# The organism's ledger: what the physics does, and what the controller does
+# The ledger: what the physics does, and what is still computed
 
-The canon's rule (v10 DESIGN, 2026-10-11; OSCILLATORY_BIOLOGY.md) limits the controller to I/O, a clock, and a few
-global signals that reach every unit alike, as neuromodulators do. Any decision about one particular memory should be
-physics. This ledger lists every mechanism in `organism.py`, with its class today and its planned move
-(nursery_gate_v0/v15/DESIGN.md 11.54).
+The program's rule for this organism: the computer that runs it should do only input and output, keep a clock, and
+send a few signals that reach every unit alike, the way a neuromodulator (like acetylcholine) reaches a whole brain
+region. Any decision about one particular memory should be made by the physics: the oscillators and their couplings.
+(The rule comes from the program's earlier design work: v10 DESIGN, 2026-10-11, and OSCILLATORY_BIOLOGY.md.)
 
-**Classes:**
-- **PHYSICS:** substrate dynamics.
-- **BROADCAST:** one global signal, addressed to no register.
-- **CONTROLLER:** an item-specific decision computed digitally, owed to the physics.
+The organism does not meet that rule yet. This ledger lists every mechanism in the package, where it lives, which
+of three kinds it is today, and, for the computed ones, the physical mechanism planned to replace it. The plan's
+sections are in the design record, `experiments/lm_core/nursery_gate_v0/v15/DESIGN.md`, section 11.54.
+
+- **PHYSICS:** the oscillators' own dynamics.
+- **BROADCAST:** one global signal, the same for every unit, addressed to no particular memory.
+- **COMPUTED:** a decision about a particular memory, made by the computer. Owed to the physics.
+
 
 ## Physics
 
 | mechanism | where | notes |
 |---|---|---|
-| Stuart-Landau dynamics of every unit (amplitude and phase, noise, clip) | `kernel.py` | the living substrate runs continuously; chunked runs equal one run bit for bit (11.11) |
-| Memory storage: couplings sensory -> register (the key) and register -> mouth (the answer) | `body.py`, `organism.py` (`_write`, `_crm`) | the K field; relative phases, so global-phase invariant |
-| Lit-only inhibition between registers | `kernel.py` | only registers above the lit threshold inhibit (11.51) |
-| Feedforward inhibition (`selection="physical"`) | `kernel.py`, `substrate.py` | every hidden unit decays at gain x the summed register drive above a floor (11.58; FeedforwardScreen.lean) |
-| The race: which register lights under a cue | `kernel.py` | among the screened few (screen) or all registers (physical) |
-| The EP contrast: the +nu / -nu windows whose moment difference drives every write | `organism.py` (`_contrast`) | the inhibition fields are held fixed in these windows, so EP is exact |
-| The answer: the mouth's phase pattern after the recall window | `organism.py` (`present`) | read by MOUTH (nearest action code, global-phase invariant) |
-| The routed beat's relay: L's pattern, motor content cancelled, re-enters as a drive on P | `organism.py` (`_routed_beat`) | a drive, not a coupling |
+| every unit's motion (drift, couplings, noise, the safety rail) | `dynamics.py` | the trajectory runs continuously; running it in pieces gives exactly the same result as one long run (11.11) |
+| memory storage in the couplings: key (senses -> register) and answer (register -> mouth) | `body.py`; written by `keys.update_key` and `organism._write` | relative phases only, so nothing depends on an absolute phase |
+| lit-only lateral inhibition between registers | `dynamics.py` | only registers above the switching threshold inhibit (11.51) |
+| feedforward inhibition (`selection="physical"`) | `dynamics.py`, `substrate.py` | every hidden unit is inhibited by gain x the summed key drive above a floor (11.58; FeedforwardScreen.lean) |
+| the competition: which register lights under a cue | `dynamics.py` | among the screen's 2 (screen) or among all registers (physical) |
+| the learning rule's two measurement runs (mouth nudged toward / away from the answer) | `organism._equilibrium_propagation` | inhibition held fixed during them; the write is a noisy estimate of the gradient (finite nudge, 50 samples per run) |
+| the answer: the mouth's phase pattern at the end of the recall | `organism.respond` | read by `body.read_mouth` (nearest action, any common rotation allowed) |
+| the beat's re-entry: the mouth's pattern minus the action, driven back onto the senses | `organism._routed_beat` | a drive on the senses, not a new coupling |
+
 
 ## Broadcast
 
 | mechanism | where | notes |
 |---|---|---|
-| The between-item clear: P and H excitability lowered by `clear_q` in the gap | `organism.py` (`_gap_mu`) | erases lit registers (amplitude), not phases (11.56 v4) |
-| Encoding mode: L <-> H couplings scaled to 0 while a competition picks the register | `substrate.lh_scale` | Hasselmo's acetylcholine (11.28) |
-| Reward: whether a write happens, and its sign of correction | `reward`, `depress` | the bandit's only teaching signal |
-| The presentation clock (gap, competition, recall, EP windows) | `organism.py` | to become one pacemaker rhythm (11.54 section 4) |
+| the gap: sensory and hidden excitability lowered by `clear_depth` | `organism._gap_offset` | erases lit registers' amplitude, not phases (11.56). It erases the last winner only because the mouth is disconnected during it (finding 1 below) |
+| encoding mode: mouth <-> register couplings switched off while registers compete | `substrate.mouth_hidden_scale` | acetylcholine's role in Hasselmo's account of encoding (11.28) |
+| reward: whether a write happens | `learn_toward`, `weaken_answer` | reward-only learning's only teaching signal |
+| the trial's timing (gap, competitions, recall, learning runs) | `organism.py` | to become one pacemaker rhythm (11.54 section 4) |
 
-## Controller (owed to the physics)
 
-| mechanism | where | planned physical form (11.54) |
+## Computed (owed to the physics)
+
+The "planned form" column refers to the plan in DESIGN 11.54, sections 2a-2d: 2a selection by physics, 2b learning
+that follows activity, 2c slow variables per register, 2d sleep-phase consolidation.
+
+| mechanism | where | planned physical form |
 |---|---|---|
-| The screen: the controller ranks registers by key match and lets the top `screen_k` race (`selection="screen"`) | `_screen_search` | feedforward inhibition: `selection="physical"`, 0.96 at width 64 vs the screen's 0.99 (11.58) |
-| Familiar vs new, and the quench of the other branch (`selection="physical"`) | `_physical_search` | "new" = nothing admitted, a global novelty signal that raises the spares' excitability (2a) |
-| Vigilance and the reset loop: accept a winner only if its key match reaches its bar; otherwise quench it and race again | `_screen_search`, `_physical_search` | a per-register lighting threshold set by consolidation (2c) |
-| The write mask: the EP write touches the routed register's rows only | `_write` | learning follows activity: whatever is lit is written, gated by reward (2b) |
-| The failure rule's target (depress the routed register's output bonds) | `depress` | the same: activity-gated (2b) |
-| Keys (CRM: the normalized running mean of the sensory -> register coupling) and maturity counts | `_crm`, `n_acc` | a consolidation slow variable per register (2c) |
-| The evidence gate: a reset-CUSUM per mature register; collision refiling | `after_trial` | a leaky surprise variable per register (2c; LeakySurpriseGate.lean proves its alpha budget and liveness) |
-| Duplicate merging (key overlap >= 0.80, same answer) | `_consolidate`, `_merge_pair` | a sleep-phase consolidation (2d) |
-| Stale eviction (free the stalest young register when a new cue finds no spare) | `_make_room`, `_free` | a use slow variable: idle couplings relax toward birth (2c) |
-| The beat's recognition gate (the routed register mature and own-looking; the residual drives another mature register) | `_beat` | "the re-entered residual admits a register" under physical selection (2a) |
+| the screen: rank registers by key match, let the best `race_size` compete, silence (zero) the rest | `organism._screened_search`, `dynamics.py` | feedforward inhibition, `selection="physical"`: 0.96 at width 64 against the screen's 0.99 (11.58) (2a) |
+| familiar or new, and the quench of the wrong side (physical selection) | `organism._physical_search` | "new" = no register driven past the inhibition: a global novelty signal that raises the spares' excitability (2a) |
+| the acceptance test and the reset loop | `organism._screened_search`, `_physical_search`, `filing.acceptance_bar` | a per-register lighting threshold set by a slow consolidation variable (2c) |
+| the write mask: learning touches only the routed register | `organism._write` | learning follows activity: whatever is lit is written, gated by reward (2b) |
+| the failure rule's target | `organism.weaken_answer` | the same: activity-gated (2b) |
+| keys (running average of correlations) and maturity counts | `keys.update_key`, `filing.presentations` | a consolidation slow variable per register (2c) |
+| the evidence gate: CUSUM per mature register; refiling | `filing.evidence_gate`, `organism.apply_evidence_gate` | a leaky surprise variable per register (2c; LeakySurpriseGate.lean proves its false-alarm budget and that it can still reopen) |
+| merging duplicates (key overlap >= 0.80, same answer) | `filing.merge_duplicates` | sleep-phase consolidation (2d) |
+| stale eviction (free the stalest young register when a new cue finds no spare) | `filing.make_room`, `filing.free` | a use slow variable: idle couplings relax back toward birth (2c) |
+| the beat's recognition tests | `organism._beat` | "the re-entered pattern lights a register" under physical selection (2a) |
 
-## Known v15 oddities, kept for bit-identity
 
-These were found while flattening (agent report, 2026-10-23). They are kept so the twin test stays exact, and are
-candidates for deliberate, documented changes.
-- **The free gap.** It runs in encoding mode (L <-> H at 0), with only the last race set simulated, because
-  `lh_scale` and `active` are set before the gap runs.
-- **`gate_life.delay`'s 2,000 idle steps.** They simulate only the last race set; in the physical arm feedforward
-  inhibition stays on.
-- **The supervised protocol's supersede reads.** `present(register=r)` does not engage r. It runs a window under the
-  last search's quench (zero in the screen arms), so r only decides where the write lands.
-- **A trial the evidence gate refiles away** still logs a recurrence interval and a `_last_use` update on the
-  original register.
-- **The snapshot.** `T.observe` never calls `after_trial`, so the evidence gate's snapshot lingers until the next
-  learning search. Harmless.
-- **The screen arms' search quench.** `_mu_search` is always zero there; rejected registers leave the race through
-  the active set instead.
+## Findings from the readable rewrite (2026-10-23)
+
+A newcomer read the package with no other context and checked every comment against the code; the claims below were
+then measured again before being written here. None of them changes the code: it still reproduces v15 bit for bit.
+
+1. **The gap's erasure depends on encoding mode.** The gap runs with the mouth disconnected because v15 set encoding
+   mode before running it. That looked like an accident of ordering, but it is load-bearing: as coded, the last
+   winner ends the gap at amplitude 0.33 (median, 3 seeds, 18 reads; never above the 0.526 threshold). With the mouth
+   connected, its own answer feeds back and it ends at 1.01, still lit in 94% of cases.
+2. **The evidence gate's collision test refiles a register's own cue.** The test calls a cue a collision when its key
+   match is below the register's median own-cue match, and by definition about half of a register's own cue's
+   presentations fall below its median. In a world where nothing changed (the README example, seed 241), all 15
+   refiles were of the register's own most-filed cue, and 18 trials were held. The design record's motivation was a
+   NEW cue's misrouted failure (11.32); a lower bar, or matching against the memory's own presentations, would serve
+   it better.
+3. **A refiled cue's new register gets a key but no answer.** Refiles happen only after wrong answers, so the new
+   register receives the refile search's key update and nothing else. (v15's gate_life docstring says "refiled:
+   nothing written"; the key update is written.) Such answerless registers read as a fixed, meaningless action in
+   the merge test's "same answer" comparison (`filing.stored_answer` on zero couplings).
+4. **A beat during a learning trial leaves a weak write.** The routed register is usually silent during the beat and
+   ends it at zero, and the learning rule's frozen inhibition counts the beat's still-lit winner, so the routed
+   register is held down through both learning runs (constructed probe: frozen inhibition 54, amplitude 0.07). It is
+   rare: in 1,728 ordinary learning trials on 3 seeds the beat never fired while learning.
+5. **An undo is partial.** `filing.undo_trial` rewinds the couplings, presentation counts and in-use flags, but not
+   the clock, the last-use times, the gaps between uses, or the evidence records.
+6. **The competition is not a race of switches.** A hidden unit alone is bistable (0 or 0.85), but under a cue every
+   register is driven far past its threshold. Inhibition decides: a trained winner runs at about 1.7, the others near
+   0.1. This agrees with the design record's 11.20 ("filing is not a latch race").
+7. **The coherence report counts silent registers as perfectly coherent.** It reads the phase of an exact zero as 0
+   (`measurements.py`).
+8. **Two constants were derived under an earlier inhibition law** (every register's activity counted) and kept, not
+   derived again, when lit-only inhibition replaced it (11.51): the lateral strength 4 (11.20) and the gap depth 4
+   (11.36).
+
+
+## Behaviours kept only for bit-identity with v15
+
+They are marked "KEPT FROM V15" in the code. They are candidates for deliberate, measured changes in the organism's
+next version. Finding 1 is a warning that some of them are doing real work.
+
+- **The gap's ordering.** The gap runs in encoding mode with only the NEW race set simulated (screen), because
+  `mouth_hidden_scale` and `active_registers` are set before it runs. See finding 1 before changing this.
+- **The Gate's idle delay.** v15's `gate_life` lets the organism run 2,000 free steps between learning and a
+  kill-and-restart. Those steps simulate only the last race set, and in the physical arm feedforward inhibition stays
+  on.
+- **Supervised re-reads.** `read_on_register(r, ...)` does not make register r compete or light. It runs one more
+  window under the last search's settings, so r only decides where the following write lands.
+- **A refiled or held trial still counts in the clock and last-use records** (finding 5).
+- **The evidence gate's snapshot.** It is taken at the start of every learning presentation. v15's supervised
+  "observe" step, which writes a consequence pattern for the chain test, never runs the evidence gate, so the
+  snapshot lingers until the next learning search. Harmless.
+- **The beat's second step** has no gap before its competition, and leaves a weak write if it fires while learning
+  (finding 4).
+- **The learning rule's two runs** follow one another on the continuing trajectory, not both from the same start.

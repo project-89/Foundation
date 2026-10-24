@@ -7380,3 +7380,54 @@ into one package.
   These are candidates for deliberate, documented changes in the organism's next version.
 - **From here, new mechanisms are built on `Organism`, not on v15's mixins.** Every change that alters behaviour is
   measured against the twin-locked baseline.
+
+**The readable rewrite (2026-10-23 night).** Michael: "Assume the reader knows nothing. So extensive comments. Good
+organization. Clear diction names. Exact descriptions of why's does what."
+- **Split by concept:**
+  - body.py: anatomy and the coupling rules;
+  - dynamics.py: the equation of motion and the compiled step loop (was kernel.py);
+  - substrate.py;
+  - keys.py: the key match and the key update;
+  - organism.py: one trial;
+  - filing.py: the bookkeeping, as a `Filing` object;
+  - measurements.py.
+- **Plain-English names:**
+  - `carved` -> `in_use`, `n_acc` -> `presentations`, `_crm` -> `keys.update_key`, `_vig` -> `acceptance_bar`,
+    `after_trial` -> `apply_evidence_gate`, `reward`/`depress` -> `learn_toward`/`weaken_answer`, `present` ->
+    `respond`/`read_on_register`;
+  - one-call `learn_from_reward` (= gate_life.bandit_episode).
+- **Hidden state removed:** the search returns its read instead of leaving it in `_search_out`; exclusion is a
+  parameter instead of `_exclude`.
+- **Old names kept only in v15_adapter.py,** which renames and nothing else, for the frozen harnesses.
+- **About two characters of explanation per character of code.** Behaviours kept only for bit-identity are marked
+  "KEPT FROM V15" in the code.
+- **The twin test passes all cases, bit for bit, at full settings.** The cases are a, b and d as before, c
+  (physical, width 64), and a new case e: learn_from_reward against gate_life.bandit_episode, for screen with the beat
+  and for physical selection.
+
+**A newcomer's read, and what it found (2026-10-23 night).** A fresh agent with no context read the package as a
+newcomer: it explained a trial back and checked every comment against the code. It found several comments that
+disagreed with the code. The main one: every accepted winner was said to pass a key-match bar, but a new cue goes to
+whichever spare wins, with no bar. All of these comments are corrected. Its claims about the organism's behaviour
+were measured again before being recorded; they are in organism/LEDGER.md, "Findings". The code is unchanged and
+still bit-identical to v15.
+1. **The gap erases the last winner only because it runs in encoding mode.** That was v15's accidental ordering.
+   - As coded, the winner ends the gap at amplitude 0.33 (median, 3 seeds, 18 reads; never above 0.526).
+   - With the mouth connected it ends at 1.01, still lit in 94% of cases.
+   - The "oddity" is load-bearing.
+2. **The evidence gate's median collision bar refiles a register's own cue.** In a stationary world (README example,
+   seed 241), all 15 refiles were of the register's own most-filed cue, and 18 trials were held.
+3. **A refiled cue's new register gets a key update and no answer.** gate_life's "refiled: nothing written" misses the
+   key update. Such answerless registers read as a fixed action in the merge test.
+4. **A beat during learning leaves a near-null write.** The frozen inhibition counts the beat's lit winner. In a
+   constructed case it was 54, and the routed register stayed at amplitude 0.07. It never occurred in 1,728 ordinary
+   learning trials.
+5. **An undo is partial:** the clock and the last-use records are not rewound.
+6. **The competition is a driven soft winner-take-all, not a switch race.** Winner about 1.7, losers about 0.1 (as
+   11.20 said).
+7. **The coherence report scores silent registers as perfectly coherent.**
+8. **Two constants were derived under the old all-register inhibition and kept under lit-only inhibition:** the
+   lateral strength 4 and the gap depth 4.
+
+Items 2-4 are candidate fixes for the organism's next version. Each must be measured against the twin-locked
+baseline.

@@ -1,669 +1,805 @@
-"""The organism: one class, flattened from v15's physical_filing.py arms so that results are bit-for-bit v15's.
+"""
+THE ORGANISM
+============
 
-    selection="screen", beat=True    = v15 lv-resC-cal-L4-MV583-FEMSGIWSR3, the unified organism (DESIGN 11.54-11.57)
-    selection="screen", beat=False   = v15 lv-resC-cal-L4-MV583-FEMSGIWS (and FEMSGIWSR3off), screen then race (11.52)
-    selection="physical"             = v15 lv-resC-cal-L4-MV583-FEMSGIWF, physical selection (11.58)
+This file is the organism: what it does when the world shows it a cue, how it answers, and how it learns from being
+rewarded. If you read one file in this package, read this one. It leans on the others:
 
-A presentation (present) is: a free gap with the between-item clear, then the SEARCH, a competition among registers
-under the cue clamp (screen: only the screen_k registers the cue drives hardest race; physical: every register races,
-under feedforward inhibition), re-run without each rejected winner until a register passes vigilance; then a RECALL
-window (full couplings, the search's quench), whose output phases MOUTH reads as the action; then, with the beat, the
-routed re-entrant beat. Learning is reward-gated equilibrium propagation on the routed register's bonds (reward), the
-failure rule (depress), and the filing records: keys (CRM), maturity, duplicate merging, stale eviction and the
-evidence gate (after_trial).
+    body.py          what the organism is made of (oscillators, couplings, the rules couplings obey)
+    dynamics.py      how the body moves in time (the equation of motion)
+    substrate.py     the body in motion: one continuous trajectory that is never reset
+    keys.py          how a register recognizes a cue, and how its key learns
+    filing.py        the bookkeeping that keeps memories in the right registers
+    measurements.py  instruments for the reports (they change nothing)
 
-Every operation, random draw and rng stream is kept in v15's order. The search, the recall window, the EP windows and
-the substrate's own runs all draw from the body's generator, except evaluation, whose presentations pass their own rng.
-v15 method of origin is named in each docstring (the first class in the arm's MRO that defines it); super() chains are
-written out in MRO order.
+
+WHAT THE ORGANISM LEARNS
+------------------------
+
+The world shows the organism a CUE (a pattern of phases on its sensory units). The organism answers with an ACTION
+(one of a few phase patterns, read off its mouth). The world says only whether the action was right: reward or no
+reward. It never says what the right action would have been. From rewards alone, the organism has to learn a rule:
+for each cue, which action.
+
+A learned rule is stored as one memory per cue: a REGISTER (a pair of hidden oscillators) whose KEY couplings match
+the cue and whose ANSWER couplings put the right action on the mouth (body.py explains these words).
+
+
+FILING IN BRIEF (the full rules are in filing.py)
+-------------------------------------------------
+
+The organism keeps a few records about each register, and this file uses their words throughout:
+
+    in use / spare     a register that has been given a memory / one still free
+    presentations      how many presentations a register has accepted; with 8 or more it is MATURE (an established
+                       memory). Accepted, not answered correctly: the count rises before the outcome is known.
+    familiar / new     a cue is FAMILIAR if some register in use already matches it well enough (its key match,
+                       keys.py, reaches that register's acceptance bar); otherwise it is NEW
+    acceptance bar     for a familiar cue, the key match the winner must reach to be trusted with it: 0.401 for a
+                       young register, 0.583 for a mature one. A new cue has no bar: it goes to whichever spare wins.
+    evidence gate      after a wrong answer from a mature register, decides one of
+                           KEEP    learn from the trial as usual
+                           HOLD    undo the trial and write nothing (not enough evidence that the world changed)
+                           REFILE  undo the trial and file the cue in another register (it seems not to be this one's)
+
+
+ONE TRIAL, FROM START TO FINISH (learn_from_reward)
+--------------------------------------------------
+
+    1. THE GAP. The body runs freely for a moment with every sensory and hidden unit quieted. This erases whichever
+       register was lit by the previous cue, so the previous memory gets no head start. Two things do the erasing.
+       With the screen, every register not in the coming competition is simply set to zero (bookkeeping, dynamics.py).
+       The contestants are quieted by physics: their excitability drops, AND the mouth is disconnected during the gap
+       (encoding mode, below). The second part matters: with the mouth connected, the last winner's own answer feeds
+       back into it and keeps it lit through the gap. Measured on 3 seeds, 18 reads (2026-10-23): as coded, the last
+       winner ends the gap at amplitude 0.33 (median; never above the 0.526 switching threshold); with the mouth
+       connected it ends at 1.01 and is still lit in 94% of cases.
+
+    2. THE SEARCH. First, is the cue familiar or new (FILING IN BRIEF, above)? Then the cue is clamped onto the
+       sensory units and the candidate registers COMPETE: each is driven by the cue through its key, lit registers
+       inhibit each other, and after a while one register is lit far more strongly than the rest: the WINNER (in a
+       trained organism, amplitude about 1.7 against about 0.1 for the others; the cue drives every register well
+       past its switching threshold, so it is the inhibition that decides). During this competition the mouth is
+       disconnected from the registers ("encoding mode"), so the competition is decided by keys alone.
+       For a familiar cue, the winner must then pass its acceptance bar; if it fails, it is taken out of the race and
+       the competition runs again, up to MAX_RESETS times. A new cue's winner, a spare, is accepted as it is.
+       Which registers take part depends on `selection`:
+         "screen"    the organism's computer ranks the candidates by key match and only the top `race_size` (2)
+                     compete; the others are silent. A ranking computed outside the physics, but it keeps the
+                     physics cheap at any size.
+         "physical"  every register competes, and feedforward inhibition (dynamics.py) lets only the best match
+                     light. No computed ranking; slower on a large body.
+
+    3. THE RECALL. The cue stays on, the mouth is reconnected, and the body runs a while longer. The winner, still
+       lit, pushes its answer couplings' pattern onto the mouth. At the end, the mouth is read (body.read_mouth): that
+       is the organism's action.
+
+    4. THE BEAT (only with beat=True). If what is now on the mouth, minus the action itself, looks like the cue of
+       ANOTHER established memory, it is fed back into the senses and the organism takes a second step of thought on
+       it. The answer then comes from the end of that second step.
+
+    5. THE OUTCOME. The world rewards the action or not.
+         rewarded      the register's couplings are changed to make this answer more likely next time
+                       (equilibrium propagation, below)
+         not rewarded  the register's answer couplings are weakened (the failure rule)
+       Before either, the evidence gate (filing.py) may decide that a wrong answer from an established memory should
+       not be written yet, or that the cue belongs to a different register altogether.
+
+
+HOW THE ORGANISM CHANGES ITS COUPLINGS: EQUILIBRIUM PROPAGATION
+---------------------------------------------------------------
+
+The learning rule (Scellier and Bengio, 2017) uses only things each coupling could "see" locally. With the cue still
+on, run the body twice more:
+
+    once with the mouth nudged gently TOWARD the rewarded answer,
+    once with the mouth nudged gently AWAY from it,
+
+and measure, in each run, how strongly each pair of units swung together (their correlation, body.pair_correlations).
+The difference between the two runs, divided by twice the nudge (the distance between the two nudges), says how each
+coupling should change so that the body, left to itself, settles closer to the rewarded answer: closer meaning a
+larger overlap between the mouth's state and the target pattern, which is exactly what the nudge pushes on. For a
+body that rolls downhill on a fixed energy landscape (Hermitian couplings, inhibition held fixed: dynamics.py), this
+difference is an estimate of the gradient, which becomes exact as the nudge shrinks and the averaging grows long.
+Here the nudge is finite and each run gives 50 noisy samples, so each write is a noisy estimate. That is why every
+coupling change keeps C Hermitian and why the inhibition is frozen during these two runs.
+
+The change is written only into the couplings of the register that answered (its key, its answer, and the bonds
+inside it). The rest of the body is left alone, so other memories are not disturbed.
+
+
+A NOTE ON EXACTNESS
+-------------------
+
+This organism reproduces the v15 research code bit for bit: the same seeds give the same couplings, the same state,
+the same random numbers, the same decisions (tests/test_twin.py checks this). Because of that, a few behaviours are
+kept exactly as v15 had them even where a cleaner design would differ; they are marked "KEPT FROM V15" where they
+occur, and LEDGER.md lists them.
+
+Section numbers like (11.31) point into the design record, experiments/lm_core/nursery_gate_v0/v15/DESIGN.md, where
+each mechanism's reasons and measurements are written up.
 """
 
 from __future__ import annotations
 
 from collections import Counter
+from typing import NamedTuple
 
 import numpy as np
 
-from .body import INIT_PH, UNITS, Body, decode, init_state, pair_moments, project, project_rows
+from . import keys
+from .body import Body, enforce_coupling_rules_on, pair_correlations, random_start_state, read_mouth
+from .filing import ACCEPT_BAR_MATURE, HOLD, KEEP, MATURE_AFTER, REFILE, Filing, own_cue_median_match
+from .measurements import Measurements
 from .substrate import Substrate
 
-# --- calibrated constants (values exactly as in v15) ------------------------------------------------------------------
-VIGILANCE = 0.401        # young-key acceptance bar: own-cue p05 (1 presentation) / other-cue p99 (16) midpoint (11.19)
-V_OWN = 0.583            # mature-key acceptance bar (v_write): own-cue p05 for 16-presentation keys (11.24)
-N_MATURE = 8             # presentations after which a key is mature (11.23)
-MAX_RESETS = 8           # rejected winners a search may pass over (W1)
-SEARCH_QUENCH = 4.0      # physical selection: excitability removed from a rejected winner (W1)
-BRANCH_QUENCH = 10.0     # physical selection: two-level filing's quench of the other branch (11.30)
-THETA_MERGE = 0.80       # key overlap at which two same-answer registers are one memory (11.31)
-OWN_P50 = ((1, 0.492), (2, 0.580), (4, 0.647), (8, 0.678), (16, 0.700))   # own-cue median key match by age (11.31)
-ALPHA_REVISE = 0.01      # the evidence gate's false-reopen budget (11.32; EvidenceGatedRevision.lean)
-STALE_FLOOR = 8          # stale eviction's minimum idle window (11.31; the canon's V014s rule)
-CLEAR_Q = {"screen": 4.0, "physical": 8.0}   # between-item clear depth (11.36 derived 4; 11.52 section 2 needs 8)
-SCREEN_K = 2             # contestants per screened race (11.53)
-FFI_GAIN = 0.6           # feedforward inhibition gain (11.58, d277b grid)
-FFI_FLOOR = 0.2          # ... and the drive floor it counts from
-ENC_F = 0.0              # encoding mode: L <-> H couplings scaled to 0 while a competition picks the register (11.28)
-RELAY_GAIN = 8.0         # the routed beat's drive gain (11.46-11.49)
-ETA = 0.05               # EP learning rate
-NU = 1.0                 # EP nudge strength (the estimator is normalized by it)
-FAIL_SCALE = 0.7         # learning-rate factor for a write after a failed trial
-RHO = 0.5                # output-bond depression on a failed read (the W1 failure rule)
-WINDOW = 800             # steps per clamp window
-RECORD = 200             # recorded steps at the end of a window ...
-RECORD_EVERY = 4         # ... every 4 steps (50 samples)
-GAP = 100                # free steps before each presentation
+# ---------------------------------------------------------------------------------------------------------------------
+# TIMING. Every phase of a trial is a fixed number of simulation steps (each step is body.DT = 0.01 time units).
+# ---------------------------------------------------------------------------------------------------------------------
+GAP = 100              # the quiet gap before each presentation
+WINDOW = 800           # one competition, one recall, one learning run: long enough for the body to settle
+RECORD = 200           # of each window, the last 200 steps are recorded (the settled part) ...
+RECORD_EVERY = 4       # ... one sample every 4 steps: 50 samples per window
+
+# ---------------------------------------------------------------------------------------------------------------------
+# THE GAP. During it, every sensory and hidden unit's excitability is lowered by the clear depth. Lit registers and the
+# sensory units fall quiet. The mouth is left alone. Why (11.35-11.36): a register that is still lit from the previous
+# cue starts the next competition far ahead (measured: a 1.33-fold advantage), so without the gap the previous winner
+# tends to win again, whatever the new cue is. Depth 4 was derived in 11.36 for 16 registers, under the earlier
+# inhibition law. With many registers competing (physical selection), depth 4 often left the previous winner still lit
+# when the next competition opened; depth 8 always erased it (11.52 section 2). With the screen only 2 registers
+# compete, and depth 4 is enough.
+# ---------------------------------------------------------------------------------------------------------------------
+CLEAR_DEPTH = {"screen": 4.0, "physical": 8.0}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# THE SEARCH.
+# ---------------------------------------------------------------------------------------------------------------------
+RACE_SIZE = 2          # selection="screen": registers per competition (11.53)
+MAX_RESETS = 8         # rejected winners a search may pass over before giving up
+SEARCH_QUENCH = 4.0    # selection="physical": excitability taken from a rejected winner, so it cannot win again
+BRANCH_QUENCH = 10.0   # selection="physical": excitability taken from the registers on the wrong side of
+#                        "familiar or new" (in use, or spare), so they cannot win this search at all (11.30)
+FEEDFORWARD_GAIN = 0.6     # selection="physical": feedforward inhibition's gain and floor (dynamics.py). Chosen on
+FEEDFORWARD_FLOOR = 0.2    # a grid of gains and floors on development seeds (11.58, experiment d277b)
+
+# ENCODING MODE: during a competition the mouth <-> register couplings are multiplied by this (0: disconnected). Why
+# (11.28): if the mouth stayed connected, whatever answer is on the mouth would feed back into the registers whose
+# answer couplings match it, and the register holding the CURRENT answer would be helped to win, whatever the cue.
+# Disconnecting the mouth makes the competition a question about the cue alone. Brains appear to do the same:
+# acetylcholine turns down feedback pathways while new input is being encoded (Hasselmo).
+ENCODING_SCALE = 0.0
+
+# ---------------------------------------------------------------------------------------------------------------------
+# THE BEAT. The re-entering pattern drives each sensory unit with strength RELAY_GAIN x its size at that unit (the
+# residual's entries are between 0 and 2 in size, so 0 to 16; compare the cue clamp, 6 on every unit; 11.46-11.49).
+# ---------------------------------------------------------------------------------------------------------------------
+RELAY_GAIN = 8.0
+
+# ---------------------------------------------------------------------------------------------------------------------
+# LEARNING.
+# ---------------------------------------------------------------------------------------------------------------------
+LEARNING_RATE = 0.05        # the size of one equilibrium-propagation write
+NUDGE = 1.0                 # how hard the mouth is nudged toward / away from the answer in the two learning runs
+RATE_AFTER_FAILURE = 0.7    # a write that follows a failed trial is made at 0.7 of the rate (supervised teaching
+#                             only: reward-only learning writes after successes only)
+ANSWER_WEAKENING = 0.5      # the failure rule: a wrong register's answer couplings are cut by half
+
+
+class Response(NamedTuple):
+    """What respond() returns."""
+    state: np.ndarray       # the body's state at the moment the mouth was read, shape (1, n_units)
+    action: int             # the action read off the mouth
+    register: int           # the register the cue was routed to (the search's winner)
 
 
 class Organism:
-    """registers: memory registers (2 hidden oscillators each); width: sites per sensory / output layer;
-    selection: "screen" (scaffold ranking, 11.52) or "physical" (feedforward inhibition, 11.58); beat: the routed
-    re-entrant beat (11.49, 11.54; screen only); screen_k: contestants per screened race; ffi_gain / ffi_floor:
-    feedforward inhibition (physical only); clear_q: between-item clear depth (default 4 screen, 8 physical).
-    The body grows from seed exactly as v15's test_minimal_scaffold.make: couplings from [seed, 101], dynamics rng
-    [seed, 202, tag]; or pass a grown Body."""
+    """A living organism: a body, its continuously running substrate, its filing records.
 
-    def __init__(self, codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
-                 screen_k=SCREEN_K, ffi_gain=FFI_GAIN, ffi_floor=FFI_FLOOR, clear_q=None, body=None):
+        action_codes    the world's actions, as phase patterns on the mouth: shape (actions, width)
+        seed, tag       grow the body from these (couplings from [seed, 101], noise from [seed, 202, tag]), or pass
+                        a grown `body` instead
+        registers       number of memory slots
+        width           units in the sensory layer and in the mouth
+        selection       "screen" or "physical" (see THE SEARCH at the top of this file)
+        beat            take the extra step of thought when the answer is itself a known cue (screen only)
+        race_size       registers per competition (screen only)
+        feedforward_gain, feedforward_floor   the feedforward inhibition (physical only)
+        clear_depth     the gap's depth (default: 4 for screen, 8 for physical)
+    """
+
+    def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
+                 race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
+                 clear_depth=None, body=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if beat and selection != "screen":
-            raise ValueError("the routed beat is screened (11.54); physical selection with the beat has no v15 twin")
+            raise ValueError("the beat is only built for selection='screen' (the version with physical selection "
+                             "has not been designed or tested)")
         if body is None:
             if seed is None:
-                raise ValueError("give a seed (or a grown Body)")
+                raise ValueError("give a seed to grow a body from (or pass a grown body)")
             body = Body.grow(width, registers, [seed, 101], [seed, 202, tag])
-        self.codes = np.asarray(codes)
-        if self.codes.shape[1] != body.width:
-            raise ValueError(f"action codes have {self.codes.shape[1]} sites, the body {body.width}")
-        self.selection, self.beat, self.screen_k = selection, bool(beat), screen_k
-        self.clear_q = CLEAR_Q[selection] if clear_q is None else clear_q
-        self.ffi_gain, self.ffi_floor = ffi_gain, ffi_floor
-        self.organism = body                     # the harnesses' name for the body
-        W = body.width
-        self._P, self._L, self._VIS = slice(0, W), slice(W, 2 * W), 2 * W
-        self._PU, self._LU, self._SQ = np.arange(W), np.arange(W, 2 * W), float(np.sqrt(W))
-        self.n_registers = R = body.registers
-        self._regs = [np.arange(2 * W + m * UNITS, 2 * W + (m + 1) * UNITS) for m in range(R)]
-        # bookkeeping read by the harnesses (v15 MinimalScaffold.__post_init__; no prototype table here)
-        self.next_register, self.recycled, self.protos, self.engaged = 0, 0, [], Counter()
-        self.C0 = body.C.copy()                  # birth couplings: what a freed register returns to
-        self._current_register, self._evaluating = 0, False
-        self.leak_sums = {"eval": [0.0, 0.0, 0], "train": [0.0, 0.0, 0]}
-        self.last_coherence = self.last_response = self.last_bonds = None
-        # the living substrate: one trajectory from a random start drawn from the body's rng (LivingScaffold)
-        self.sub = Substrate(body, init_state(body.rng, 1, body.N))
+        self.body = body
+        self.action_codes = np.asarray(action_codes)
+        if self.action_codes.shape[1] != body.width:
+            raise ValueError(f"the action codes have {self.action_codes.shape[1]} sites, the body {body.width}")
+        self.selection = selection
+        self.beat = bool(beat)
+        self.race_size = race_size
+        self.clear_depth = CLEAR_DEPTH[selection] if clear_depth is None else clear_depth
+
+        # The living substrate, born in a random state (drawn from the body's own generator) and never reset.
+        self.substrate = Substrate(body, random_start_state(body.rng, 1, body.n_units))
         if selection == "physical":
-            self.sub.ffi_gain, self.sub.ffi_floor = ffi_gain, ffi_floor
-        # filing records (v15 _W1Address._setup_address, _StaleEviction._stale_init, _EvidenceGate)
-        self.carved = np.zeros(R, dtype=bool)
-        self.n_acc = np.zeros(R, dtype=int)
-        self._mu_search = np.zeros(body.N)
-        self._accepted = True
-        self._search_out = None
-        self.addr_stats = {"searches": 0, "resets": 0, "no_accept": 0, "carved_events": 0}
-        self._race_set, self._exclude = None, ()
-        self._eg_state, self._eg_snap = {}, None
-        self._clock, self._last_use, self._rec = 0, np.zeros(R, dtype=int), []
-        self._trial_target = self._true_cue = None        # set by the harnesses; read by no rule here
+            self.substrate.feedforward_gain = feedforward_gain
+            self.substrate.feedforward_floor = feedforward_floor
 
-    # ================================================================================================ interface
-    def present(self, cue, cue_mask, register=None, learn=True, rng=None):
-        """Route (or use `register`), read the action. Returns (w, action, register). v15: _W1Address.present."""
-        cue, cue_mask = np.atleast_2d(cue), np.atleast_2d(cue_mask)
-        self._evaluating = not learn
-        if register is None:
-            reg = self.find_or_assign_register(cue[0], cue_mask[0], learn, rng)
-            self._current_register = reg
-            w_final, samples = self._search_out
+        self.filing = Filing(body, self.action_codes)
+        self.measurements = Measurements()
+
+        # What the last search left behind. The windows that follow a search (the recall, the learning runs, a read
+        # on a given register) run under these settings, so they are kept until the next search replaces them.
+        self.current_register = 0                       # the register the trial's learning acts on
+        self.last_search_accepted = True                # did the last search accept its winner?
+        self.search_quench = np.zeros(body.n_units)     # excitability taken from rejected winners (physical only)
+        self.race_set = None                            # the last competition's registers (screen only)
+
+        self.beat_log = []          # one entry per beat check: (learning?, fired?, own match, best re-entry match)
+        self.reads_on_given_register = Counter()        # register -> reads made by read_on_register
+
+    # =================================================================================================================
+    # PART 1. THE TRIAL: what the world calls
+    # =================================================================================================================
+    def learn_from_reward(self, cue, mask, is_rewarded):
+        """One reward-only learning trial (steps 1-5 at the top of this file). `is_rewarded(action)` is the world's
+        answer: True or False. Returns (action, rewarded).
+
+        The order matters and is exactly the order the Gate's protocol uses (v15 gate_life.bandit_episode):
+        respond, ask the world, run the evidence gate, then learn.
+
+        WHAT A TRIAL WRITES. One thing happens before the outcome is known: if the search accepted a register, that
+        register's key was updated and its presentation count raised (keys.update_key). After the outcome:
+
+            case                                    what is written                     what the trial leaves undone
+            ------------------------------------    --------------------------------    ---------------------------
+            no register accepted                    nothing                             -
+            rewarded                                the learning write toward the       -
+                                                    action (key, answer, inner bonds)
+            not rewarded, register not mature       the answer couplings halved         -
+            not rewarded, mature, gate opens        the answer couplings halved         -
+            not rewarded, mature, HOLD              nothing                             the key update and count
+            not rewarded, mature, REFILE accepted   the refile search's key update      the original register's key
+                                                    and count, on the new register      update and count
+                                                    (no answer is written there)
+            not rewarded, mature, REFILE found none nothing                             the key update and count
+
+        (The evidence gate only acts on wrong answers: a rewarded trial is always learned as usual.) An undo rewinds
+        only couplings, counts and in-use flags: the clock and last-use records keep the trial (filing.undo_trial).
+        If the beat fired during a learning trial, see _routed_beat: the learning write that follows is weak."""
+        _, action, register = self.respond(cue, mask)
+        rewarded = bool(is_rewarded(action))
+        corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
+        if rewarded:
+            # Make the action just taken more likely: write toward it.
+            self.learn_toward(cue, mask, self.action_codes[action], after_success=True)
+        elif corrected == register:
+            # Make it less likely: weaken the answer. (Not when the evidence gate refiled the cue to another
+            # register: that register gave no answer to weaken.)
+            self.weaken_answer()
+        return action, rewarded
+
+    def respond(self, cue, mask, learn=True, rng=None):
+        """Show the organism a cue and let it answer (steps 1-4). Returns a Response (state, action, register).
+
+        learn=True   a learning presentation: the filing rules run, and the winner's key learns
+        learn=False  an evaluation: nothing is written, nothing is filed, and the search considers every register,
+                     in use or not (with the screen, the best `race_size` of them compete). Pass an `rng` so that
+                     evaluations do not draw on the body's own noise generator (the trajectory still moves on)
+        """
+        cue, mask = np.atleast_2d(cue), np.atleast_2d(mask)
+        register, final_state, samples = self._route(cue[0], mask[0], learn, rng)
+        self.current_register = register
+        self.measurements.record_read(self.body, register, final_state, samples, evaluating=not learn)
+        return Response(final_state, int(read_mouth(final_state[:, self.body.mouth], self.action_codes)[0]), register)
+
+    def read_on_register(self, register, cue, mask, rng=None):
+        """Read the organism's answer to a cue on a given register, without a search (used by supervised teaching,
+        which re-reads the register it is correcting). Returns a Response.
+
+        KEPT FROM V15: this does not make `register` compete or light up. It runs one more window of the cue under
+        whatever the last search left behind (its quench and race set), so `register` only decides where the
+        following learning write lands, not what is read."""
+        cue, mask = np.atleast_2d(cue), np.atleast_2d(mask)
+        self.current_register = register
+        self.reads_on_given_register[register] += 1
+        final_state, samples = self._clamped_window(cue, mask, rng=rng)
+        self.measurements.record_read(self.body, register, final_state, samples, evaluating=False)
+        return Response(final_state, int(read_mouth(final_state[:, self.body.mouth], self.action_codes)[0]), register)
+
+    def apply_evidence_gate(self, register, cue, mask, rewarded):
+        """After the outcome is known: let the evidence gate (filing.py) decide what happens to this trial, and act
+        on its decision. Returns the register the trial's learning should act on (also stored as
+        current_register).
+
+            KEEP    learn on `register` as usual
+            HOLD    the trial was undone; nothing will be written (last_search_accepted becomes False, which makes
+                    learn_toward and weaken_answer do nothing)
+            REFILE  the trial was undone; the cue is searched for again with `register` excluded, and the trial's
+                    learning acts on whichever register that search accepts (if none does: nothing is written).
+                    Refiles only happen after wrong answers, so with reward-only learning the new register gets
+                    only that search's key update; no answer is written there and no answer is weakened.
+        """
+        decision = self.filing.evidence_gate(register, cue, mask, rewarded, self.last_search_accepted)
+        result = register
+        if decision == HOLD:
+            self.last_search_accepted = False
+        elif decision == REFILE:
+            # The search alone: no recall window, no beat. Its winner takes the correction.
+            new = self._search(cue, mask, learn=True, rng=None, exclude={int(register)})
+            if not self.last_search_accepted:
+                self.filing.count_event("eg_refile_none")
+            else:
+                # The refile search did not go through _route, so filing.note_use did not run for it: stamp the new
+                # register's last use here (the clock already counted this trial).
+                self.filing.last_used[new] = self.filing.clock
+                result = new
         else:
-            reg = register
-            self._current_register = reg
-            w_final, samples = self._settle(reg, cue, cue_mask, rng=rng)
-        self._observe(w_final, samples)
-        return w_final, int(decode(w_final[:, self._L], self.codes)[0]), reg
+            assert decision == KEEP
+        self.current_register = result
+        return result
 
-    def find_or_assign_register(self, cue, mask, learn=True, rng=None):
-        """The whole presentation up to the read. v15 chain (FEMSGIWSR3's MRO): _SelfMoving > _StaleEviction >
-        _DuplicateMerge > _EvidenceGate > _RecallWindow > _ScreenFiling (or _FamiliarityFiling), written out."""
-        if learn:
-            self._consolidate()                                         # 11.31: merge duplicates, in the gap
-            for m in [m for m in self._eg_state if not self.carved[m]]:
-                del self._eg_state[m]                                   # 11.32: a freed register's evidence goes
-            self._eg_snap = (self.organism.C.copy(), self.n_acc.copy(), self.carved.copy())
-        win = self._search(cue, mask, learn, rng)
-        # 11.28 route, then recall: a further clamp window of the same trajectory, full couplings, the search's quench
-        c2, m2 = np.atleast_2d(cue), np.atleast_2d(mask)
-        mu = self._mu_search
-        self.sub.run(WINDOW - RECORD, c2, m2, mu_extra=mu, rng=rng)
-        rec = self.sub.run(RECORD, c2, m2, mu_extra=mu, rng=rng, record_every=RECORD_EVERY)
-        self._search_out = (self.sub.w.copy(), rec)
-        if learn:                                                       # 11.31: stale eviction's clock
-            self._clock += 1
-            if self._accepted:
-                if self._last_use[win] > 0:
-                    self._rec = (self._rec + [int(self._clock - self._last_use[win])])[-256:]
-                self._last_use[win] = self._clock
-        if self.beat:
-            self._beat(learn, win, rng)
-        return win
-
-    def after_trial(self, reg, cue, mask, success):
-        """EVIDENCE-GATED REVISION (11.32; EvidenceGatedRevision.lean). A register mature before the trial that reads
-        the wrong answer is not rewritten at once. Below its own-cue median match (OWN_P50) the presentation is a
-        COLLISION: the trial's key update is undone and it is refiled by a search that may not use this register. At
-        or above it, it is EVIDENCE: a reset-CUSUM adds min(log 1/eps, log(1/alpha)/2) and opens at log(1/alpha) (then
-        the register is revised in place); below that the key update is undone and nothing is written (held).
-        Returns the register that takes the correction. v15: _EvidenceGate.after_trial."""
-        snap, self._eg_snap = self._eg_snap, None
-        if snap is None or not self._accepted:
-            return reg
-        C0, n0, carved0 = snap
-        if not carved0[reg] or n0[reg] < N_MATURE:
-            return reg
-        g, st = self._eg(reg), self.addr_stats
-        if success:
-            g["S"], g["trials"] = 0.0, g["trials"] + 1
-            return reg
-        c, mk = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
-        u = np.where(mk, np.exp(1j * c), 0.0)
-        K = C0[np.ix_(self._regs[reg], self._PU)]
-        match = float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
-        p50 = max(v for n, v in OWN_P50 if n <= max(int(n0[reg]), 1))
-        if match >= p50:
-            eps = (g["fails"] + 1.0) / (g["trials"] + 2.0)
-            g["S"] += min(np.log(1.0 / eps), 0.5 * np.log(1.0 / ALPHA_REVISE))
-            g["trials"], g["fails"] = g["trials"] + 1, g["fails"] + 1
-            if g["S"] >= np.log(1.0 / ALPHA_REVISE) - 1e-9:
-                g["S"] = 0.0
-                st["eg_opened"] = st.get("eg_opened", 0) + 1
-                return reg
-            self._eg_undo(C0, n0, carved0)
-            self._accepted = False
-            st["eg_held"] = st.get("eg_held", 0) + 1
-            return reg
-        self._eg_undo(C0, n0, carved0)
-        st["eg_refiled"] = st.get("eg_refiled", 0) + 1
-        self._exclude = {int(reg)}
-        try:
-            new = self._search(cue, mask, True, None)          # the search alone: no recall window, no beat
-        finally:
-            self._exclude = ()
-        if not self._accepted:
-            st["eg_refile_none"] = st.get("eg_refile_none", 0) + 1
-            return reg
-        self._last_use[new] = self._clock
-        return new
-
-    def reward(self, cue, cue_mask, target, success):
-        """EP write toward `target` on the current register (after a failure at FAIL_SCALE of the rate); nothing when
-        no register accepted the presentation. v15: _W1Address.reward > MinimalScaffold.reward."""
-        if not self._accepted:
+    def learn_toward(self, cue, mask, target_code, after_success):
+        """Change the current register's couplings so that this cue makes the mouth settle closer to `target_code`
+        (an action's phase pattern): equilibrium propagation (top of this file). The write is made at
+        LEARNING_RATE, or at RATE_AFTER_FAILURE of it if the trial failed. Nothing happens if the last search
+        accepted no register (there is nowhere trustworthy to write)."""
+        if not self.last_search_accepted:
             return
-        cue, cue_mask, target = np.atleast_2d(cue), np.atleast_2d(cue_mask), np.atleast_2d(target)
-        dM = self._contrast(cue, cue_mask, target, self._current_register)
-        rate = ETA * (1.0 if success else FAIL_SCALE)
-        self._write(self._current_register, dM * rate)
+        cue, mask, target_code = np.atleast_2d(cue), np.atleast_2d(mask), np.atleast_2d(target_code)
+        change = self._equilibrium_propagation(cue, mask, target_code, self.current_register)
+        rate = LEARNING_RATE * (1.0 if after_success else RATE_AFTER_FAILURE)
+        self._write(self.current_register, change * rate)
 
-    def depress(self):
-        """The W1 failure rule: shrink the current register's output bonds C[u, L] by RHO (none if nothing accepted).
-        v15: _LocalBook.depress."""
-        if not self._accepted:
+    def weaken_answer(self):
+        """THE FAILURE RULE: the current register answered wrong, so cut its answer couplings (both directions,
+        keeping C Hermitian) by ANSWER_WEAKENING. Its key is untouched: it still recognizes the cue, it just pushes
+        its old answer less, which leaves room for a different answer to be tried and rewarded. Nothing happens if
+        the last search accepted no register."""
+        if not self.last_search_accepted:
             return
-        C, u = self.organism.C, self._regs[self._current_register]
-        C[np.ix_(u, self._LU)] *= (1.0 - RHO)
-        C[np.ix_(self._LU, u)] *= (1.0 - RHO)
+        C, units, mouth = self.body.C, self.body.register_units(self.current_register), self._mouth_units
+        C[np.ix_(units, mouth)] *= (1.0 - ANSWER_WEAKENING)
+        C[np.ix_(mouth, units)] *= (1.0 - ANSWER_WEAKENING)
 
-    def extra_routing(self) -> dict:
-        """The filing statistics. v15: _W1Address.extra_routing."""
-        st = dict(self.addr_stats)
-        st["carved"] = int(self.carved.sum())
-        st["mean_resets"] = st["resets"] / max(st["searches"], 1)
-        st["no_accept_rate"] = st["no_accept"] / max(st["searches"], 1)
-        return st
+    # --- reports ------------------------------------------------------------------------------------------------
+    def filing_report(self) -> dict:
+        """The filing counters (filing.Filing.stats), plus registers in use, mean resets per search and the share of
+        searches that accepted nobody."""
+        stats = dict(self.filing.stats)
+        stats["carved"] = int(self.filing.in_use.sum())
+        stats["mean_resets"] = stats["resets"] / max(stats["searches"], 1)
+        stats["no_accept_rate"] = stats["no_accept"] / max(stats["searches"], 1)
+        return stats
 
     def leak_summary(self) -> dict:
-        """v15: MinimalScaffold.leak_summary."""
-        out = {}
-        for k, (o, r, n) in self.leak_sums.items():
-            out[k] = {"own_mean": o / max(n, 1), "other_mean": r / max(n, 1), "leak": (r / o) if o > 1e-12 else None,
-                      "reads": n}
-        return out
+        return self.measurements.leak_summary()
 
     def report(self) -> dict:
-        """The last read's observations (minimal_scaffold.episode returns them). v15: MinimalScaffold.report."""
-        strongest = -1 if self.last_response is None else int(np.argmax(self.last_response))
-        coherent = ([] if self.last_coherence is None else
-                    [m for m in range(self.n_registers) if self.last_coherence[m] >= 0.7])
-        return {"coherence": None if self.last_coherence is None else self.last_coherence.tolist(),
-                "response": None if self.last_response is None else self.last_response.tolist(),
-                "bonds": None if self.last_bonds is None else self.last_bonds.tolist(),
-                "strongest": strongest, "coherent": coherent}
+        return self.measurements.report(self.body.registers)
 
-    def _registers(self) -> list:
-        """Each register's hidden unit indices."""
-        return self._regs
+    # =================================================================================================================
+    # PART 2. ONE PRESENTATION, STEP BY STEP
+    # =================================================================================================================
+    def _route(self, cue, mask, learn, rng):
+        """Steps 1-4 of a presentation: (filing housekeeping,) the search, the recall, (the beat). Returns
+        (winner, the state at the read, the read's recorded samples)."""
+        if learn:
+            self.filing.begin_learning_presentation()      # merge duplicates, snapshot for the evidence gate
+        winner = self._search(cue, mask, learn, rng)      # steps 1-2: the gap and the competition(s)
 
-    def _gap_mu(self):
-        """BETWEEN-ITEM CLEAR (11.36): during the free gap before every presentation, every sensory and hidden unit's
-        excitability is lowered by clear_q (one broadcast signal; L untouched). v15: _BetweenItemClear._gap_mu."""
-        mu = np.zeros(self.organism.N)
-        mu[self._P] -= self.clear_q
-        mu[self._VIS:] -= self.clear_q
-        return mu
+        # Step 3, THE RECALL: one more window of the same trajectory, the cue still on, the mouth reconnected.
+        final_state, samples = self._clamped_window(np.atleast_2d(cue), np.atleast_2d(mask), rng=rng)
 
-    # ================================================================================================ the search
-    def _search(self, cue, mask, learn, rng):
+        if learn:
+            self.filing.note_use(winner, self.last_search_accepted)
+        if self.beat:                                       # step 4
+            beat = self._beat(learn, winner, rng)
+            if beat is not None:
+                final_state, samples = beat                 # the answer is read after the second step instead
+        return winner, final_state, samples
+
+    def _search(self, cue, mask, learn, rng, exclude=()):
+        """Find the register for this cue (step 2). Returns the winner. Sets last_search_accepted, search_quench and
+        (screen) race_set. `exclude`: registers that may not be accepted (the evidence gate's refiling)."""
         if self.selection == "screen":
-            return self._screen_search(cue, mask, learn, rng)
-        return self._physical_search(cue, mask, learn, rng)
+            return self._screened_search(cue, mask, learn, rng, exclude)
+        return self._physical_search(cue, mask, learn, rng, exclude)
 
-    def _screen_search(self, cue, mask, learn, rng):
-        """SCREEN, THEN RACE (11.52) with two-level filing (11.30). Every competition is run by the screen_k eligible
-        registers the cue drives hardest, ranked by key match (FamiliarityGate.lean); every other register is silent
-        (the kernel's active set). Eligible: a familiar cue's carved registers (familiar: some carved register passes
-        its vigilance), a new cue's spares, every register in evaluation. A rejected winner leaves the race and the
-        next-ranked joins it. A new cue with no spare frees a stale young register first (_make_room).
-        v15: _ScreenFiling.find_or_assign_register."""
+    def _screened_search(self, cue, mask, learn, rng, exclude):
+        """THE SEARCH WITH THE SCREEN (11.52, with "familiar or new" from 11.30).
+
+        Every competition is run by only `race_size` registers: the candidates whose keys match the cue best. All
+        other registers are silent (dynamics.py, active registers). This ranking is computed by the organism's
+        computer, not by the physics (LEDGER.md).
+
+        EVALUATION (learn=False): the best-matching registers of all compete once; the winner is the answer.
+
+        LEARNING: first decide whether the cue is FAMILIAR: does some register in use already match it well enough
+        to pass its acceptance bar (filing.py)?
+            familiar  only registers in use may compete, and the winner must pass its bar
+            new       only spare registers may compete; whichever wins is given the cue
+        Why decide this first (11.30): if every register competed, a new cue would sometimes win an established
+        register and overwrite it, and a familiar cue would sometimes win a spare and leave a duplicate.
+        A new cue with no spare left first frees a stale young register (filing.make_room).
+        A winner that fails its test is REJECTED: it leaves the race, the next-best match joins, and the competition
+        runs again, up to MAX_RESETS times.
+        If the cue is new and there is still no spare, the best matches compete anyway, unfiled: nothing will be
+        accepted or written."""
         cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
         cue2, mask2 = cue[None, :], mask[None, :]
-        mu = np.zeros(self.organism.N)
-        M = self._matches(cue, mask)
+        quench = np.zeros(self.body.n_units)                # the screen needs no quench: losers simply leave the race
+        filing = self.filing
+        matches = keys.all_key_matches(self.body.C, self.body, keys.cue_pattern(cue, mask))
+
         if not learn:
-            self._race_set = self._rank(np.arange(self.n_registers), M)[:self.screen_k]
-            w, rec = self._compete(cue2, mask2, mu, rng, first=True)
-            self._mu_search, self._accepted, self._search_out = mu, True, (w, rec)
-            return self._winner(rec)
-        excl = set(int(m) for m in self._exclude)
-        carved = [m for m in np.flatnonzero(self.carved) if m not in excl]
-        familiar = any(M[m] >= self._vig(m) for m in carved)
-        if not familiar and not self._spares(excl):
-            self._make_room()
-            M = self._matches(cue, mask)                    # a freed register's key is back at its birth value
-        spares = self._spares(excl)
-        open_branch = familiar or bool(spares)
-        if open_branch:
-            pool = carved if familiar else spares
-        else:                                               # nowhere to file it: the best-driven registers race, unfiled
-            pool = [m for m in np.arange(self.n_registers) if m not in excl]
-        ranked = self._rank(pool, M)
-        rejected, resets, ok = set(), 0, False
-        self._race_set = ranked[:self.screen_k]
-        w, rec = self._compete(cue2, mask2, mu, rng, first=True)
-        win = self._winner(rec)
-        while open_branch:
-            if win in excl:
-                ok = False
+            self.race_set = self._rank(np.arange(self.body.registers), matches)[:self.race_size]
+            _, samples = self._compete(cue2, mask2, quench, rng, first=True)
+            self.search_quench, self.last_search_accepted = quench, True
+            return self._winner(samples)
+
+        # --- Familiar or new? -------------------------------------------------------------------------------------
+        excluded = set(int(m) for m in exclude)
+        in_use = [m for m in np.flatnonzero(filing.in_use) if m not in excluded]
+        familiar = any(matches[m] >= filing.acceptance_bar(m) for m in in_use)
+
+        # --- A new cue with nowhere to go: try to free a stale young register ----------------------------------------
+        if not familiar and not filing.spares(excluded):
+            filing.make_room()
+            # a freed register's key is back at its birth value, so its match has changed
+            matches = keys.all_key_matches(self.body.C, self.body, keys.cue_pattern(cue, mask))
+
+        # --- Who may compete -----------------------------------------------------------------------------------------
+        spares = filing.spares(excluded)
+        can_file = familiar or bool(spares)          # False only for a new cue with no spare even after make_room
+        if can_file:
+            candidates = in_use if familiar else spares
+        else:
+            candidates = [m for m in np.arange(self.body.registers) if m not in excluded]
+        ranked = self._rank(candidates, matches)     # best key match first
+
+        # --- The first competition: the best `race_size` candidates --------------------------------------------------
+        rejected, resets, accepted = set(), 0, False
+        self.race_set = ranked[:self.race_size]
+        _, samples = self._compete(cue2, mask2, quench, rng, first=True)
+        winner = self._winner(samples)
+
+        # --- Test the winner; if it fails, replace it with the next-best candidate and compete again -----------------
+        while can_file:
+            if winner in excluded:
+                accepted = False                     # the evidence gate is refiling the cue away from this register
             elif familiar:
-                ok = bool(self.carved[win]) and M[win] >= self._vig(win)
+                # a familiar cue must land in a register in use whose key really matches it
+                accepted = bool(filing.in_use[winner]) and matches[winner] >= filing.acceptance_bar(winner)
             else:
-                ok = not self.carved[win]
-            if ok or resets >= MAX_RESETS:
+                # a new cue must land in a spare (the competition was among spares, so this normally holds)
+                accepted = not filing.in_use[winner]
+            if accepted or resets >= MAX_RESETS:
                 break
-            rejected.add(win)
+            rejected.add(winner)
             resets += 1
-            self._race_set = [m for m in ranked if m not in rejected][:self.screen_k]
-            if not self._race_set:
-                break
-            w, rec = self._compete(cue2, mask2, mu, rng, first=False)
-            win = self._winner(rec)
-        return self._accept(win, ok, mu, w, rec, resets, familiar)
+            self.race_set = [m for m in ranked if m not in rejected][:self.race_size]
+            if not self.race_set:
+                break                                # every candidate has been tried and rejected
+            _, samples = self._compete(cue2, mask2, quench, rng, first=False)   # no second gap
+            winner = self._winner(samples)
+        # If the loop ended without acceptance, the trial will write nothing (learn_toward and weaken_answer check).
+        return self._finish_search(winner, accepted, quench, samples, resets, familiar)
 
-    def _physical_search(self, cue, mask, learn, rng):
-        """PHYSICAL SELECTION (11.58) with two-level filing (11.30): every register races, under feedforward
-        inhibition. Evaluation is one competition. Learning: a familiar cue's competitions run with every spare
-        quenched by BRANCH_QUENCH and only a carved register passing vigilance is accepted; a new cue's run with every
-        carved register quenched and a spare winner is accepted. A rejected winner is quenched by SEARCH_QUENCH and the
-        competition runs again. v15: _FamiliarityFiling.find_or_assign_register (evaluation: _W1Address's)."""
+    def _physical_search(self, cue, mask, learn, rng, exclude):
+        """THE SEARCH WITH PHYSICAL SELECTION (11.58, with "familiar or new" from 11.30).
+
+        Every register competes in every competition, under feedforward inhibition (dynamics.py): the physics alone
+        decides which register lights.
+
+        EVALUATION (learn=False): one competition; the winner is the answer.
+
+        LEARNING: decide "familiar or new" exactly as in _screened_search. Then, instead of leaving the wrong side out
+        of the race, take BRANCH_QUENCH of excitability from it: familiar cue, the spares are quenched; new cue, the
+        registers in use are quenched (and any excluded register either way). A quenched register cannot reach its
+        switching threshold, so it cannot win.
+        A rejected winner loses SEARCH_QUENCH of excitability (cumulatively, for the rest of this search) and the
+        competition runs again, up to MAX_RESETS times.
+
+        The quench a search leaves behind for the windows that follow (search_quench) contains the rejection quenches
+        only, not the branch quench."""
         cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
         cue2, mask2 = cue[None, :], mask[None, :]
-        regs = self._regs
+        body, filing = self.body, self.filing
+
         if not learn:
-            mu = np.zeros(self.organism.N)
-            w, rec = self._compete(cue2, mask2, mu, rng, first=True)
-            win = self._winner(rec)
-            self._mu_search, self._accepted, self._search_out = mu, True, (w, rec)
-            return win
-        excl = self._exclude
-        familiar = any(self.carved[m] and m not in excl and self.key_match(cue, mask, regs[m]) >= self._vig(m)
-                       for m in range(self.n_registers))
-        if not familiar and self.carved.all():
-            self._make_room()
-        open_branch = familiar or not self.carved.all()
-        branch = np.zeros(self.organism.N)
-        if open_branch:
-            for m, units in enumerate(regs):
-                if bool(self.carved[m]) != familiar or m in excl:   # familiar: quench the spares; new: the carved
-                    branch[units] -= BRANCH_QUENCH
-        mu = np.zeros(self.organism.N)
+            quench = np.zeros(body.n_units)
+            _, samples = self._compete(cue2, mask2, quench, rng, first=True)
+            winner = self._winner(samples)
+            self.search_quench, self.last_search_accepted = quench, True
+            return winner
+
+        # --- Familiar or new? (the same question as with the screen) ------------------------------------------------
+        excluded = exclude
+        familiar = any(filing.in_use[m] and m not in excluded
+                       and keys.key_match(body.C, body.register_units(m), body.width, cue, mask)
+                       >= filing.acceptance_bar(m)
+                       for m in range(body.registers))
+
+        # --- A new cue with nowhere to go: try to free a stale young register ----------------------------------------
+        if not familiar and filing.in_use.all():
+            filing.make_room()
+        can_file = familiar or not filing.in_use.all()
+
+        # --- Quench the side of the body this cue must not land in ---------------------------------------------------
+        # familiar: quench the spares (and any excluded register); new: quench the registers in use
+        branch_quench = np.zeros(body.n_units)
+        if can_file:
+            for m in range(body.registers):
+                if bool(filing.in_use[m]) != familiar or m in excluded:
+                    branch_quench[body.register_units(m)] -= BRANCH_QUENCH
+
+        # --- The first competition: every register, under the branch quench -----------------------------------------
+        quench = np.zeros(body.n_units)              # the rejection quenches, built up below
         resets = 0
-        ok = False
-        w, rec = self._compete(cue2, mask2, mu + branch, rng, first=True)
-        win = self._winner(rec)
-        while open_branch:
-            if win in excl:
-                ok = False
+        accepted = False
+        _, samples = self._compete(cue2, mask2, quench + branch_quench, rng, first=True)
+        winner = self._winner(samples)
+
+        # --- Test the winner; if it fails, quench it and compete again ----------------------------------------------
+        while can_file:
+            if winner in excluded:
+                accepted = False
             elif familiar:
-                ok = bool(self.carved[win]) and self.key_match(cue, mask, regs[win]) >= self._vig(win)
+                accepted = (bool(filing.in_use[winner])
+                            and keys.key_match(body.C, body.register_units(winner), body.width, cue, mask)
+                            >= filing.acceptance_bar(winner))
             else:
-                ok = not self.carved[win]
-            if ok or resets >= MAX_RESETS:
+                accepted = not filing.in_use[winner]
+            if accepted or resets >= MAX_RESETS:
                 break
-            mu = mu.copy()
-            mu[regs[win]] -= SEARCH_QUENCH
+            quench = quench.copy()
+            quench[body.register_units(winner)] -= SEARCH_QUENCH
             resets += 1
-            w, rec = self._compete(cue2, mask2, mu + branch, rng, first=False)
-            win = self._winner(rec)
-        return self._accept(win, ok, mu, w, rec, resets, familiar)
+            _, samples = self._compete(cue2, mask2, quench + branch_quench, rng, first=False)
+            winner = self._winner(samples)
+        return self._finish_search(winner, accepted, quench, samples, resets, familiar)
 
-    def _accept(self, win, ok, mu, w, rec, resets, familiar):
-        """A learning search's end: its records, and on acceptance the winner's key update (CRM) and carving."""
-        self._mu_search, self._accepted, self._search_out = mu, ok, (w, rec)
-        st = self.addr_stats
-        st["searches"] += 1
-        st["familiar"] = st.get("familiar", 0) + int(familiar)
-        st["resets"] += resets
-        st["no_accept"] += int(not ok)
-        if ok:
-            st["carved_events"] += int(not self.carved[win])
-            self._crm(rec, self._regs[win], win)
-            self.carved[win] = True
-            self.next_register = int(self.carved.sum())
-        return win
+    def _finish_search(self, winner, accepted, quench, samples, resets, familiar):
+        """The end of a learning search: update the counters, and if the winner was accepted, run its key update
+        (keys.py) on the last competition's samples and count the presentation (filing.py)."""
+        self.search_quench, self.last_search_accepted = quench, accepted
+        stats = self.filing.stats
+        stats["searches"] += 1
+        stats["familiar"] = stats.get("familiar", 0) + int(familiar)
+        stats["resets"] += resets
+        stats["no_accept"] += int(not accepted)
+        if accepted:
+            stats["carved_events"] += int(not self.filing.in_use[winner])
+            keys.update_key(self.body, self.body.register_units(winner), samples, self.filing.presentations[winner])
+            self.filing.count_acceptance(winner)
+        return winner
 
-    def _compete(self, cue, mask, mu, rng, first):
-        """One competition: (after the free gap, if first) a clamp window in ENCODING MODE (the L <-> H couplings at
-        ENC_F, 11.28), recording its last RECORD steps. Screen: the race set is the active set.
-        v15: _LocalBook._compete > _ScreenFiling._compete > LVAddress._compete."""
-        sub = self.sub
-        sub.lh_scale = ENC_F
+    def _compete(self, cue, mask, quench, rng, first):
+        """ONE COMPETITION. If it is the search's first, the quiet gap comes first (step 1). Then a window with the
+        cue clamped, in encoding mode (the mouth disconnected), under `quench`. With the screen, only the race set
+        is simulated. Returns (the state at the end, the recorded samples of the window's last RECORD steps)."""
+        substrate = self.substrate
+        substrate.mouth_hidden_scale = ENCODING_SCALE
         try:
             if self.selection == "screen":
-                sub.active = None if self._race_set is None else np.asarray(self._race_set, dtype=np.int64)
+                # The race set stays active after the competition, so the recall and learning windows that follow
+                # also simulate only these registers. And the gap below already runs in encoding mode with only the
+                # NEW race set simulated: every other register is zeroed at its end (dynamics.py). This looked like
+                # an accident of v15's ordering, but it is load-bearing: the encoding-mode gap is what lets the clear
+                # erase the last winner (step 1 at the top of this file). Do not change it without measuring.
+                substrate.active_registers = (None if self.race_set is None
+                                              else np.asarray(self.race_set, dtype=np.int64))
             if first:
-                sub.run(GAP, mu_extra=self._gap_mu(), rng=rng)
-            sub.run(WINDOW - RECORD, cue, mask, mu_extra=mu, rng=rng)
-            rec = sub.run(RECORD, cue, mask, mu_extra=mu, rng=rng, record_every=RECORD_EVERY)
-            return sub.w.copy(), rec
+                substrate.run(GAP, excitability_offset=self._gap_offset(), rng=rng)
+            substrate.run(WINDOW - RECORD, cue, mask, excitability_offset=quench, rng=rng)
+            samples = substrate.run(RECORD, cue, mask, excitability_offset=quench, rng=rng,
+                                    record_every=RECORD_EVERY)
+            return substrate.state.copy(), samples
         finally:
-            sub.lh_scale = 1.0
+            substrate.mouth_hidden_scale = 1.0
 
-    def _matches(self, cue, mask):
-        """key_match for every register at once (screen)."""
-        u = np.where(mask, np.exp(1j * cue), 0.0)
-        K = self.organism.C[self._VIS:, :self._P.stop]
-        r = np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)
-        return r.reshape(self.n_registers, -1).mean(axis=1)
+    def _gap_offset(self):
+        """THE GAP's excitability offset: -clear_depth on every sensory and hidden unit, 0 on the mouth. One signal
+        sent to all units alike: it addresses no particular memory (LEDGER.md: a broadcast)."""
+        offset = np.zeros(self.body.n_units)
+        offset[self.body.sensory] -= self.clear_depth
+        offset[self.body.first_hidden:] -= self.clear_depth
+        return offset
 
-    def key_match(self, cue, mask, units):
-        """The current a register's units receive from the cue, normalized (FamiliarityGate.lean; physical)."""
-        u = np.where(mask, np.exp(1j * cue), 0.0)
-        K = self.organism.C[np.ix_(units, self._PU)]
-        return float(np.mean(np.abs(K @ u) / (np.linalg.norm(K, axis=1) * np.linalg.norm(u) + 1e-12)))
+    def _clamped_window(self, cue, mask, target=None, nudge=0.0, rng=None):
+        """One more window of the trajectory with the cue clamped (and, for learning, the mouth nudged toward or away
+        from `target`), under the last search's quench, with the mouth connected. Returns (the state at the end, the
+        recorded samples). The recall window, the learning runs and read_on_register are all such windows."""
+        quench = self.search_quench.copy()
+        self.substrate.run(WINDOW - RECORD, cue, mask, target, nudge, excitability_offset=quench, rng=rng)
+        samples = self.substrate.run(RECORD, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
+                                     record_every=RECORD_EVERY)
+        return self.substrate.state.copy(), samples
 
-    def _vig(self, m):
-        """MATURITY VIGILANCE (11.24): VIGILANCE while young, V_OWN once mature."""
-        return V_OWN if self.n_acc[m] >= N_MATURE else VIGILANCE
-
-    def _spares(self, excl):
-        return [m for m in np.flatnonzero(~self.carved) if m not in excl]
+    # =================================================================================================================
+    # PART 3. SMALL HELPERS OF THE SEARCH
+    # =================================================================================================================
+    def _winner(self, samples):
+        """The competition's winner: the register whose hidden units had the largest average amplitude over the
+        recorded samples (the most strongly lit)."""
+        body = self.body
+        amplitude = np.abs(samples[..., body.first_hidden:]).reshape(
+            -1, body.registers, (body.n_units - body.first_hidden) // body.registers)
+        return int(np.argmax(amplitude.mean(axis=(0, 2))))
 
     @staticmethod
-    def _rank(pool, M):
-        return sorted(pool, key=lambda m: (-M[m], m))
+    def _rank(candidates, matches):
+        """Candidates sorted by key match, best first (ties: lower register number first)."""
+        return sorted(candidates, key=lambda m: (-matches[m], m))
 
-    def _winner(self, rec):
-        """The register with the largest mean hidden amplitude over the recorded samples (W1)."""
-        amp = np.abs(rec[..., self._VIS:]).reshape(-1, self.n_registers, (self.organism.N - self._VIS) // self.n_registers)
-        return int(np.argmax(amp.mean(axis=(0, 2))))
+    @property
+    def _mouth_units(self):
+        return np.arange(self.body.width, 2 * self.body.width)
 
-    def _window(self, cue, mask, target=None, nudge=0.0, rng=None):
-        """A clamp (and nudge) window from the current state with the search's quench, recording its last RECORD
-        steps. v15: LivingScaffold._window (engage = the search's quench: isolation by competition)."""
-        mu = self._mu_search.copy()
-        self.sub.run(WINDOW - RECORD, cue, mask, target, nudge, mu_extra=mu, rng=rng)
-        rec = self.sub.run(RECORD, cue, mask, target, nudge, mu_extra=mu, rng=rng, record_every=RECORD_EVERY)
-        return self.sub.w.copy(), rec
+    # =================================================================================================================
+    # PART 4. THE BEAT: one more step of thought
+    # =================================================================================================================
+    def _beat(self, learn, winner, rng):
+        """THE ROUTED BEAT'S CHECK (11.49): should the organism think one step further?
 
-    def _settle(self, reg, cue, mask, rng=None):
-        """A read on a given register (the supervised supersede loop). v15: LVAddress._settle."""
-        self.engaged[reg] += 1
-        return self._window(cue, mask, rng=rng)
+        After the recall, the mouth holds a pattern. Usually that pattern is an action. But the mouth can be taught
+        other patterns. The Gate's chain test (R6) does this: first, for each cue x, a "consequence" pattern o is
+        written onto the mouth (learn_toward with o as the target instead of an action code: v15
+        test_minimal_scaffold.observe); separately, o shown as a cue is taught to mean action a. Answering a(x) then
+        takes TWO steps: x -> o, then o -> a. The beat is that second step: what is on the mouth, minus the action
+        it reads as, is fed back into the senses as a new cue.
 
-    # ================================================================================================ the beat
-    def _beat(self, learn, win, rng):
-        """THE ROUTED BEAT'S GATE (11.49, _output_own_strict). It fires iff the routed register is MATURE and L drives
-        it back through its answer couplings at its own-cue median (OWN_P50), and the re-entering residual (L's pattern
-        minus the issued command, _reentry_residual) drives a mature register OTHER than the routed one at V_OWN.
-        Every check is logged in _beat_log: (learning?, fired?, own match, best re-entry match elsewhere).
-        v15: _SelfMoving.find_or_assign_register's tail with FEMSGR3's settings."""
-        regs, C, SQ = self._regs, self.organism.C, self._SQ
-        d = np.exp(1j * np.angle(self.sub.w[0, self._L]))
-        A = C[np.ix_(regs[win], self._LU)]
-        own = float(np.mean(np.abs(A @ d) / (np.linalg.norm(A, axis=1) * SQ + 1e-12)))
-        r = self._reentry_residual()
+        It fires only when all three hold:
+          1. the routed register is MATURE (an established memory, not a guess);
+          2. the mouth really carries THAT register's answer: the register's own answer couplings recognize the
+             mouth pattern at least as well as its typical own-cue key match for its age (OWN_CUE_MEDIAN_MATCH; a
+             bar borrowed from the key statistics, chosen in 11.47, not measured for answer couplings);
+          3. the residual (the mouth pattern with the action removed, _reentry_residual) matches the key of ANOTHER
+             mature register at least at the mature acceptance bar.
+        Without these checks the beat fired during learning too, on half-learned patterns, and damaged memories
+        (11.46).
+
+        Both matches are divided by sqrt(width), the size of a full pattern of unit phasors, not by the residual's
+        own size. So a residual that is small (most of the mouth pattern was the action) scores low even if it
+        points the right way: only a substantial, well-aligned residual passes.
+
+        Every check is logged in beat_log. Returns None if the beat did not fire, otherwise the (state, samples) of
+        its second step, from which the answer is read instead."""
+        body, filing, C = self.body, self.filing, self.body.C
+        full_size = float(np.sqrt(body.width))
+        units = body.register_units
+
+        mouth_phasors = np.exp(1j * np.angle(self.substrate.state[0, body.mouth]))
+        answer_couplings = C[np.ix_(units(winner), self._mouth_units)]   # how the mouth drives the routed register
+        own = float(np.mean(np.abs(answer_couplings @ mouth_phasors)
+                            / (np.linalg.norm(answer_couplings, axis=1) * full_size + 1e-12)))
+
+        residual = self._reentry_residual()
         best = 0.0
-        for m in range(self.n_registers):
-            if m != win and self.carved[m] and self.n_acc[m] >= N_MATURE:
-                K = C[np.ix_(regs[m], self._PU)]
-                best = max(best, float(np.mean(np.abs(K @ r) / (np.linalg.norm(K, axis=1) * SQ + 1e-12))))
-        n = int(self.n_acc[win])
-        bar = max(v for k, v in OWN_P50 if k <= max(n, 1))
-        fired = bool(self.carved[win]) and n >= N_MATURE and own >= bar and best >= V_OWN
-        self.__dict__.setdefault("_beat_log", []).append((bool(learn), bool(fired), round(own, 4), round(best, 4)))
+        for m in range(body.registers):
+            if m != winner and filing.in_use[m] and filing.presentations[m] >= MATURE_AFTER:
+                key = C[np.ix_(units(m), np.arange(body.width))]
+                best = max(best, float(np.mean(np.abs(key @ residual)
+                                               / (np.linalg.norm(key, axis=1) * full_size + 1e-12))))
+
+        n = int(filing.presentations[winner])
+        fired = (bool(filing.in_use[winner]) and n >= MATURE_AFTER and own >= own_cue_median_match(n)
+                 and best >= ACCEPT_BAR_MATURE)
+        self.beat_log.append((bool(learn), bool(fired), round(own, 4), round(best, 4)))
         if fired:
-            self._routed_beat(r, rng)
+            return self._routed_beat(residual, rng)
+        return None
 
     def _reentry_residual(self):
-        """L's pattern (unit phasors) minus the component along the command MOUTH reads (the nearest action code, any
-        global rotation of it): the efference copy of the issued command (11.49 cancel_one)."""
-        d = np.exp(1j * np.angle(self.sub.w[0, self._L]))
-        c = np.exp(1j * np.asarray(self.codes))
-        ck = c[int(np.argmax(np.abs(np.conj(c) @ d)))]
-        return d - (np.vdot(ck, d) / np.vdot(ck, ck)) * ck
+        """The mouth's pattern (as unit phasors) with the action removed.
 
-    def _routed_beat(self, r, rng):
-        """THE ROUTED BEAT (11.49, screened 11.54). The cue clamp is released and the residual at RELAY_GAIN drives P
-        like a cue: the screen_k registers it drives hardest race through a competition window in encoding mode, then
-        a recall window with full couplings; the read is L after it. The presentation's race set is restored, so the
-        EP windows run with the routed register active. v15: _ScreenedBeat._routed_beat."""
-        sub = self.sub
-        d = RELAY_GAIN * r
-        drive, full = np.angle(d)[None, :], np.ones((1, self._P.stop), dtype=bool)
-        clamp = np.abs(d)[None, :]
-        race0 = self._race_set
-        self._race_set = self._rank(np.arange(self.n_registers), self._beat_matches(d))[:self.screen_k]
-        sub.active = np.asarray(self._race_set, dtype=np.int64)
+        The action is the action code the mouth reads as, allowing any common rotation of it. Its component is
+        projected out of the mouth pattern. Why remove it: the action is the organism's own command; feeding it back
+        would only re-trigger memories of the command itself. What remains is the rest of the thought. (Brains
+        cancel their own commands from what they sense the same way, with an "efference copy".)"""
+        mouth_phasors = np.exp(1j * np.angle(self.substrate.state[0, self.body.mouth]))
+        codes = np.exp(1j * np.asarray(self.action_codes))
+        command = codes[int(np.argmax(np.abs(np.conj(codes) @ mouth_phasors)))]
+        return mouth_phasors - (np.vdot(command, mouth_phasors) / np.vdot(command, command)) * command
+
+    def _routed_beat(self, residual, rng):
+        """THE SECOND STEP OF THOUGHT (11.49; screened, 11.54).
+
+        The cue's clamp is released, and the residual, scaled by RELAY_GAIN, drives the sensory units in its place:
+        each sensory unit is pushed toward the residual's phase there, as hard as the residual is large there. Then,
+        exactly like a presentation: the `race_size` registers whose keys match it best compete (encoding mode), and
+        a recall window follows (mouth connected). The mouth at the end of that window is the answer.
+
+        Afterwards the presentation's own race set is restored, so that the learning runs that follow simulate the
+        register the cue was routed to, not the one the beat visited.
+
+        KEPT FROM V15:
+          - There is no quiet gap before this competition.
+          - When the beat fires during a LEARNING trial, the write that follows is weak or nothing. The routed
+            register is usually silent during the beat (it is not among the beat's contestants), so it ends the beat
+            at zero; and the learning rule's frozen inhibition is computed from the state at that moment, in which
+            the beat's winner is still lit, so the routed register is held down through both learning windows. (A
+            constructed probe: frozen inhibition 54 on the routed register, which stayed at amplitude 0.07.) It is
+            rare: in 1,728 ordinary learning trials on 3 seeds the beat never fired while learning."""
+        body, substrate = self.body, self.substrate
+        drive = RELAY_GAIN * residual
+        phases, all_sites = np.angle(drive)[None, :], np.ones((1, body.width), dtype=bool)
+        strength = np.abs(drive)[None, :]
+        race_before = self.race_set
+        self.race_set = self._rank(np.arange(body.registers),
+                                   keys.all_key_matches(body.C, body, drive))[:self.race_size]
+        substrate.active_registers = np.asarray(self.race_set, dtype=np.int64)
         try:
-            sub.lh_scale = ENC_F
+            substrate.mouth_hidden_scale = ENCODING_SCALE
             try:
-                sub.run(WINDOW, drive, full, mu_extra=self._mu_search, rng=rng, clamp=clamp)
+                substrate.run(WINDOW, phases, all_sites, excitability_offset=self.search_quench, rng=rng,
+                              clamp=strength)
             finally:
-                sub.lh_scale = 1.0
-            sub.run(WINDOW - RECORD, drive, full, mu_extra=self._mu_search, rng=rng, clamp=clamp)
-            rec = sub.run(RECORD, drive, full, mu_extra=self._mu_search, rng=rng, record_every=RECORD_EVERY,
-                          clamp=clamp)
+                substrate.mouth_hidden_scale = 1.0
+            substrate.run(WINDOW - RECORD, phases, all_sites, excitability_offset=self.search_quench, rng=rng,
+                          clamp=strength)
+            samples = substrate.run(RECORD, phases, all_sites, excitability_offset=self.search_quench, rng=rng,
+                                    record_every=RECORD_EVERY, clamp=strength)
         finally:
-            self._race_set = race0
-            sub.active = None if race0 is None else np.asarray(race0, dtype=np.int64)
-        self._search_out = (sub.w.copy(), rec)
+            self.race_set = race_before
+            substrate.active_registers = None if race_before is None else np.asarray(race_before, dtype=np.int64)
+        return substrate.state.copy(), samples
 
-    def _beat_matches(self, r):
-        """key_match of a complex drive r on every sensory site, for every register."""
-        K = self.organism.C[self._VIS:, :self._P.stop]
-        m = np.abs(K @ r) / (np.linalg.norm(K, axis=1) * np.linalg.norm(r) + 1e-12)
-        return m.reshape(self.n_registers, -1).mean(axis=1)
+    # =================================================================================================================
+    # PART 5. WRITING TO THE COUPLINGS
+    # =================================================================================================================
+    def _equilibrium_propagation(self, cue, mask, target_code, register):
+        """The learning rule's measurement (top of this file): two more windows of the trajectory with the cue still
+        on, the mouth nudged by +NUDGE toward `target_code` and then by -NUDGE (away), and the difference of the pair
+        correlations between them, divided by 2 * NUDGE. Only the visible units (sensory and mouth) and `register`'s
+        units are measured: that is all the write will touch.
 
-    # ================================================================================================ writes
-    def _contrast(self, cue, mask, target, reg):
-        """Sequential centered EP: two further clamp windows of the same trajectory with the L nudge +NU then -NU,
-        the inhibition field held at its value when they start (lit-only, plus the feedforward field for physical
-        selection), pair moments over the visible units and the routed register.
-        v15: (_FFInhibition >) _RectInhibition > _LocalBook._contrast."""
-        sub = self.sub
+        During both windows the inhibition is frozen at its value now (dynamics.py explains why the rule needs
+        this). With physical selection the feedforward inhibition is folded into the frozen field and switched off
+        as a live term, so it too stays fixed.
+
+        KEPT FROM V15: the two windows run one after the other on the one continuing trajectory (the second starts
+        where the first ended), not both from the same starting state."""
+        substrate = self.substrate
         physical = self.selection == "physical"
         if physical:
-            extra = sub.ffi_field(sub.w)
-            gain = sub.ffi_gain
-            sub.ffi_gain = 0.0
-            sub.field = sub.inh_field(sub.w) + extra
+            feedforward = substrate.feedforward_inhibition(substrate.state)
+            gain = substrate.feedforward_gain
+            substrate.feedforward_gain = 0.0
+            substrate.frozen_inhibition = substrate.lateral_inhibition(substrate.state) + feedforward
         else:
-            sub.field = sub.inh_field(sub.w)
+            substrate.frozen_inhibition = substrate.lateral_inhibition(substrate.state)
         try:
-            _, s_to = self._window(cue, mask, target, +NU)
-            _, s_aw = self._window(cue, mask, target, -NU)
+            _, samples_toward = self._clamped_window(cue, mask, target_code, +NUDGE)
+            _, samples_away = self._clamped_window(cue, mask, target_code, -NUDGE)
         finally:
-            sub.field = None
+            substrate.frozen_inhibition = None
             if physical:
-                sub.ffi_gain = gain
-        units = np.concatenate([np.arange(self._VIS), self._regs[reg]])
-        return (pair_moments(s_to, units) - pair_moments(s_aw, units)) / (2.0 * NU)
+                substrate.feedforward_gain = gain
+        units = np.concatenate([np.arange(self.body.first_hidden), self.body.register_units(register)])
+        return (pair_correlations(samples_toward, units) - pair_correlations(samples_away, units)) / (2.0 * NUDGE)
 
-    def _write(self, reg, dM):
-        """Add a local contrast to the register's bonds with the visible layers and itself, then project those rows
-        and columns. v15: _LocalBook._write."""
-        C = self.organism.C
-        u = self._regs[reg]
-        v, pu = np.arange(self._VIS), np.arange(self._VIS, self._VIS + len(u))
-        C[np.ix_(u, v)] += dM[np.ix_(pu, v)]
-        C[np.ix_(v, u)] += dM[np.ix_(v, pu)]
-        C[np.ix_(u, u)] += dM[np.ix_(pu, pu)]
-        project_rows(C, u, self.organism.mask)
+    def _write(self, register, change):
+        """Add a learning change to `register`'s couplings with the visible units and inside itself, then re-impose
+        the coupling rules on those rows and columns (body.py).
 
-    def _crm(self, samples, units, m):
-        """The KEY UPDATE (W1 crm_key): the register's P -> H rows become the normalized running mean of the settled
-        hidden-sensory correlation, at row norm sqrt(width) INIT_PH. v15: _LocalBook._crm."""
-        body = self.organism
-        target = self._SQ * INIT_PH
-        free = samples.reshape(-1, body.N)
-        wh, wp = free[:, units], free[:, self._P]
-        sample = (wh.T @ np.conj(wp)) / free.shape[0]
-        sample = sample * (target / np.maximum(np.linalg.norm(sample, axis=1, keepdims=True), 1e-12))
-        n = self.n_acc[m]
-        rows = body.C[np.ix_(units, self._PU)]
-        new = sample if n == 0 else (n * rows + sample) / (n + 1)
-        new = new * (target / np.maximum(np.linalg.norm(new, axis=1, keepdims=True), 1e-12))
-        C = body.C
-        C[np.ix_(units, self._PU)] = new
-        C[np.ix_(self._PU, units)] = np.conj(new).T
-        project_rows(C, units, body.mask)
-        self.n_acc[m] = n + 1
-
-    # ================================================================================================ filing records
-    def _consolidate(self):
-        """DUPLICATE MERGING (11.31): before each learning search, carved registers whose keys overlap at THETA_MERGE
-        or more and whose output bonds read the same answer are merged, the largest overlap first, until no pair
-        qualifies. v15: _LocalBook._consolidate."""
-        regs, VIS, W = self._regs, self._VIS, self._P.stop
-        while True:
-            carved = np.flatnonzero(self.carved)
-            if len(carved) < 2:
-                return
-            C = self.organism.C
-            ans = np.array([self._bond_answer(C, regs[m]) for m in carved])
-            size = len(regs[0])
-            K = C[VIS:, :W].reshape(self.n_registers, size, -1)[carved].reshape(len(carved) * size, -1)
-            nrm = np.linalg.norm(K, axis=1)
-            G = np.abs(K @ np.conj(K).T) / (nrm[:, None] * nrm[None, :] + 1e-12)
-            ov = G.reshape(len(carved), size, len(carved), size).mean(axis=(1, 3))
-            ok = np.triu((ans[:, None] == ans[None, :]) & (ov >= THETA_MERGE), k=1)
-            if not ok.any():
-                return
-            i, j = np.unravel_index(int(np.argmax(np.where(ok, ov, -np.inf))), ov.shape)
-            v, w = int(carved[i]), int(carved[j])
-            s, d = (v, w) if self.n_acc[v] >= self.n_acc[w] else (w, v)
-            self._merge_pair(s, d)
-
-    def _bond_answer(self, C, units):
-        """MOUTH's reading of a register's output bonds C[L, u] (the unit with the larger output row)."""
-        rows = C[np.ix_(self._LU, units)].T
-        return int(decode(rows[int(np.argmax(np.linalg.norm(rows, axis=1)))][None, :], self.codes)[0])
-
-    def _merge_pair(self, s, d):
-        """Merge register d into s: s's key rows become the presentation-weighted mean of its own unit-norm rows and
-        d's rows phase-aligned to them, at the CRM row norm; s keeps its output bonds and the later use; d returns to
-        its birth couplings, uncarved. v15: _StaleEviction._merge_pair > _DuplicateMerge._merge_pair."""
-        last = max(self._last_use[s], self._last_use[d])
-        body, regs = self.organism, self._regs
-        target = self._SQ * INIT_PH
-        us, ud, P = regs[s], regs[d], self._PU
-        Ks, Kd = body.C[np.ix_(us, P)], body.C[np.ix_(ud, P)]
-        ns, nd = int(self.n_acc[s]), int(self.n_acc[d])
-        new = np.empty_like(Ks)
-        for i, r in enumerate(Ks):
-            al = [k * np.exp(1j * np.angle(np.vdot(k, r))) for k in Kd]      # each freed row, phase-aligned to r
-            kd = np.mean(al, axis=0)
-            m = (ns * r / max(np.linalg.norm(r), 1e-12) + nd * kd / max(np.linalg.norm(kd), 1e-12)) / max(ns + nd, 1)
-            new[i] = m * (target / max(np.linalg.norm(m), 1e-12))
-        C = body.C.copy()
-        C[np.ix_(us, P)] = new
-        C[np.ix_(P, us)] = np.conj(new).T
-        C[ud, :] = self.C0[ud, :]
-        C[:, ud] = self.C0[:, ud]
-        body.C = project(C, body.mask)
-        self.n_acc[s] = ns + nd
-        self.n_acc[d] = 0
-        self.carved[d] = False
-        self.next_register = int(self.carved.sum())
-        self.addr_stats["merges"] = self.addr_stats.get("merges", 0) + 1
-        self._last_use[s], self._last_use[d] = last, 0
-
-    def _free(self, v):
-        """A register back to its birth couplings, uncarved. v15: _StaleEviction._free."""
-        u = self._regs[v]
-        C = self.organism.C.copy()
-        C[u, :] = self.C0[u, :]
-        C[:, u] = self.C0[:, u]
-        self.organism.C = C
-        self.carved[v] = False
-        self.n_acc[v] = 0
-        self._last_use[v] = 0
-        self.next_register = int(self.carved.sum())
-
-    def _make_room(self):
-        """STALE EVICTION ON DEMAND (11.31; the canon's V014s rule): a new cue with no spare register frees the
-        stalest YOUNG register unused for at least max(STALE_FLOOR, 2 x the median recurrence interval), once 8
-        intervals are logged. v15: _StaleEviction._make_room."""
-        if len(self._rec) < 8:
-            return
-        k = max(STALE_FLOOR, int(2 * np.median(self._rec)))
-        young = [m for m in range(self.n_registers)
-                 if self.carved[m] and self.n_acc[m] < N_MATURE and self._clock - self._last_use[m] >= k]
-        if young:
-            v = max(young, key=lambda m: (self._clock - self._last_use[m], -int(self.n_acc[m])))
-            self.addr_stats["evictions"] = self.addr_stats.get("evictions", 0) + 1
-            self._free(v)
-
-    def _eg(self, m) -> dict:
-        return self._eg_state.setdefault(m, {"S": 0.0, "trials": 0, "fails": 0})
-
-    def _eg_undo(self, C0, n0, carved0):
-        self.organism.C, self.n_acc, self.carved = C0.copy(), n0.copy(), carved0.copy()
-        self.next_register = int(self.carved.sum())
-
-    # ================================================================================================ observation
-    def _observe(self, w_final, samples):
-        """Per-register coherence, response and bond strength of the last read (report), and the LEAK.
-        v15: _LocalBook._observe."""
-        N, R, VIS = self.organism.N, self.n_registers, self._VIS
-        size = (N - VIS) // R
-        z = np.exp(1j * np.angle(samples.reshape(-1, N)[:, VIS:]))
-        self.last_coherence = np.abs(z.reshape(-1, R, size).mean(axis=2)).mean(axis=0)
-        self.last_response = np.abs(np.atleast_2d(w_final)[:, VIS:]).reshape(-1, R, size).mean(axis=(0, 2))
-        idx = VIS + np.arange(R)[:, None] * size + np.arange(size)[None, :]
-        self.last_bonds = np.abs(self.organism.C[idx[:, :, None], idx[:, None, :]]).sum(axis=(1, 2))
-        self._measure_leak(samples)
-
-    def _measure_leak(self, samples):
-        """LEAK (11.19; a measurement): the output drive on L from the routed register, |C[L, reg] w_reg|, against
-        every other register's together, time-averaged over the read's samples, summed over reads (eval and train
-        apart). v15: MinimalScaffold._measure_leak."""
-        C, N = self.organism.C, self.organism.N
-        s = samples.reshape(-1, N)
-        Lu, hid = self._LU, np.arange(self._VIS, N)
-        u = self._regs[self._current_register]
-        own = s[:, u] @ C[np.ix_(Lu, u)].T
-        rest = s[:, hid] @ C[np.ix_(Lu, hid)].T - own
-        acc = self.leak_sums["eval" if self._evaluating else "train"]
-        acc[0] += float(np.linalg.norm(own, axis=1).mean())
-        acc[1] += float(np.linalg.norm(rest, axis=1).mean())
-        acc[2] += 1
+        `change` is indexed like the measured units: first every visible unit, then the register's units."""
+        C = self.body.C
+        units = self.body.register_units(register)
+        visible = np.arange(self.body.first_hidden)
+        own = np.arange(self.body.first_hidden, self.body.first_hidden + len(units))   # the register's rows in `change`
+        C[np.ix_(units, visible)] += change[np.ix_(own, visible)]
+        C[np.ix_(visible, units)] += change[np.ix_(visible, own)]
+        C[np.ix_(units, units)] += change[np.ix_(own, own)]
+        enforce_coupling_rules_on(C, units, self.body.allowed_bonds)

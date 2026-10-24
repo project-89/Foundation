@@ -1,87 +1,181 @@
-# organism
+# The organism
 
-A clean, self-contained package for the v0.15 research organism, flattened from the v15 mixin stack so that its
-results are **bit-for-bit** those of the v15 arms (checked by `tests/test_twin.py`).
+A small artificial organism made of oscillators. It is shown cues, answers with actions, and learns which action
+goes with which cue **from reward alone**: the world only ever says "right" or "wrong", never what the right answer
+was. Its memories are stored in the couplings between oscillators, and it runs as one continuous physical process
+that is never reset.
 
-## What it is
+This package is the clean version of the Project 89 nursery organism. It is written to be read by someone who has
+never seen it before: the comments explain what each part does and why, and there are more comments than code.
 
-A network of coupled Stuart-Landau oscillators, run as one continuous trajectory that is never reset: a sensory layer
-P (`width` sites) that a cue clamps, an output layer L ("the mouth", `width` sites) whose phases MOUTH decodes into one
-of 4 actions, and `registers` memory registers of 2 hidden bistable oscillators each, whose couplings to P (keys) and
-to L (answers) hold the memories. A presentation is a free gap with a between-item clear, a search in which registers
-compete under the cue clamp and a winner that fails vigilance is passed over, and a recall window whose output is the
-answer. The organism learns cue -> action rules by reward alone: equilibrium-propagation writes on the routed
-register's bonds, output-bond depression on failure, and a controller's filing records (CRM keys, maturity
-vigilance, duplicate merging, stale eviction, evidence-gated revision). With `beat=True` the read's output, minus the
-issued command, re-enters the senses as a routed, screened input when it is recognized (one internal hop: R6).
+It produces exactly the same results as the research code it came from (v15), down to the last bit. A test checks
+this (see "Checking it" below).
 
-## Use
 
-```python
-import sys; sys.path[:0] = ["experiments", "experiments/lm_core/nursery_gate_v0"]   # run from the repository root
-import numpy as np
-from lm_core.organism import Organism                   # the package is lm_core.organism (see the note below)
-from world1 import make_bandit_world                    # a W1 world (cue codes, action codes, rules, cue noise)
+## How to read it
 
-world = make_bandit_world(241)
-org = Organism(world.action_codes, seed=241, registers=16, width=16, selection="screen", beat=True)
-noisy, masks = world.present(0, np.random.default_rng(7), 1)
-cue, mask = noisy[0], masks[0]
-w, action, register = org.present(cue, mask)            # one learning presentation (rng: the body's)
-ok = world.reward(0, action)
-reg = org.after_trial(register, cue, mask, ok)          # the evidence gate may hold or refile the trial
-org._current_register = reg
-if ok:
-    org.reward(cue, mask, org.codes[action], True)      # EP write toward the action taken
-elif reg == register:
-    org.depress()                                       # the W1 failure rule
-w, action, register = org.present(cue, mask, learn=False, rng=np.random.default_rng(0))   # frozen read
+Read the files in this order. Each one starts with an explanation written for a newcomer.
+
+| order | file | what it teaches you |
+|---|---|---|
+| 1 | `body.py` | What the organism is made of: oscillators (amplitude and phase), the three layers (senses, mouth, memory registers), the couplings that hold memories, and the rules couplings obey. |
+| 2 | `dynamics.py` | How the body moves in time: the equation of motion, the cue's clamp, inhibition (how memories compete). |
+| 3 | `substrate.py` | The body in motion: one trajectory that is never reset, and the switches the organism flips to shape it. |
+| 4 | `keys.py` | How a memory register recognizes a cue (the key match), and how its key learns. |
+| 5 | `organism.py` | **The organism itself**: one trial from start to finish, the search for the right memory, the answer, the extra step of thought, and learning, with a table of exactly what each kind of trial writes. It opens with the filing words in brief, so it can be read before `filing.py`. Start here if you only read one file. |
+| 6 | `filing.py` | The bookkeeping that keeps memories in the right registers, in full: when to trust a winner, merging duplicates, freeing stale registers, the evidence gate, and their known weaknesses. |
+| 7 | `measurements.py` | Instruments for the reports. They change nothing. |
+| - | `v15_adapter.py` | Only renames: lets the frozen v15 test harnesses drive this organism. |
+| - | `tests/test_twin.py` | The check that this organism is bit-for-bit the v15 research code. |
+
+Then `LEDGER.md` (which mechanisms are physics and which are still computed bookkeeping) and `RESULTS.md` (what the
+organism has been shown to do, with the evidence).
+
+
+## The picture
+
+```
+            the world shows a cue                           the world reads an action
+                     |                                                  ^
+                     v                                                  |
+   SENSORY LAYER  o o o o o o o o o o o o o o o o        MOUTH LAYER  o o o o o o o o o o o o o o o o
+   (width units)   \  |  /    \  |  /                    (width units)   ^  ^  ^       ^  ^  ^
+                    keys       keys                                     answers       answers
+                      \         \                                          |             |
+   REGISTERS        [o o]     [o o]     [o o]     [o o]   ...   (each register: two hidden oscillators)
+                   register 0  register 1  ...
 ```
 
-The interface is v15's, so the v15 harnesses drive it unchanged (`gate_life.part_life`, `scale_study.ladder`,
-`test_minimal_scaffold.episode` / `evaluate`): see `tests/test_twin.py`, which patches `test_minimal_scaffold.make`.
-The package must be imported as `lm_core.organism` (or from inside `experiments/lm_core`) when the nursery's
-directories are on `sys.path`: `nursery_gate_v0/organism.py` owns the top-level name `organism` there.
+- Every `o` is an oscillator: something that swings, described by how strongly (its **amplitude**) and where in its
+  swing it is (its **phase**). Information is carried by phase patterns.
+- A **cue** is a pattern of phases pushed onto the sensory units. An **action** is a phase pattern on the mouth.
+- A **register** is one memory slot. Its **key** (couplings from the senses) decides which cue lights it up. Its
+  **answer** (couplings to the mouth) decides what it says when lit.
+- Registers **compete**: a lit register suppresses the others, so one memory answers at a time.
 
-## Parameters
+
+## One trial
+
+1. **Gap.** A moment of quiet erases whatever the last cue lit up.
+2. **Search.** Is the cue familiar (some memory already matches it) or new? The cue is held on the senses and the
+   candidate registers compete; one wins. For a familiar cue, a winner whose key doesn't match well enough to be
+   trusted is set aside and the competition runs again. A new cue goes to whichever free register wins.
+3. **Recall.** The winner, still lit, pushes its answer onto the mouth. The mouth is read: that is the action.
+4. **Beat** (optional). If what's on the mouth, minus the action, is itself a cue the organism knows, it is fed back
+   into the senses for a second step of thought.
+5. **Outcome.** If rewarded, the winner's couplings are adjusted to make that answer more likely (equilibrium
+   propagation). If not, its answer is weakened. An "evidence gate" first protects established memories from being
+   rewritten after a single unlucky trial.
+
+`organism.py` explains each step in full.
+
+
+## Words used throughout
+
+| word | meaning |
+|---|---|
+| oscillator, unit | one swinging element; its state is a complex number (amplitude and phase) |
+| phase | where an oscillator is in its swing: an angle. Only phase *differences* carry information |
+| amplitude | how strongly an oscillator swings. A memory register left alone is a switch, quiet (0) or lit (0.85); under a cue the winner swings at about 1.7 and the others are held near 0.1 |
+| coupling | how strongly, and at what phase offset, one unit pushes another. All couplings: the matrix `C`, the long-term memory |
+| width | units per sensory layer (and per mouth). More width = finer patterns = fewer accidental resemblances |
+| register | a memory slot: two hidden oscillators with their key and answer couplings |
+| key | a register's couplings from the senses; **key match**: how well a key lines up with a cue (0 to 1) |
+| lit | a register whose oscillators are switched on: that memory is active |
+| clamp | pushing the sensory units hard toward a cue's phases |
+| trajectory | the organism's state through time: one continuous trajectory, never restarted (with the screen, registers left out of a competition are set to zero) |
+| competition, winner | registers racing to light under a cue; the most strongly lit one wins |
+| screen | `selection="screen"`: the computer ranks registers by key match and only the best 2 compete |
+| physical selection | `selection="physical"`: all registers compete; feedforward inhibition lets only the best match light |
+| acceptance bar | the key match a familiar cue's winner must reach to be trusted with it ("vigilance" in the design record). A new cue has none |
+| familiar / new | does some register in use already match this cue well enough? |
+| in use / spare | a register holding a memory / one still free ("carved" / uncarved in the design record) |
+| mature | a register that has accepted 8 or more presentations (accepted, not necessarily answered correctly): an established memory |
+| encoding mode | the mouth disconnected from the registers while they compete, so only the cue decides |
+| equilibrium propagation | the learning rule: compare two runs with the mouth nudged toward and away from the answer |
+| evidence gate | the rule that decides whether a wrong answer from a mature register gets written, held, or refiled |
+| beat | the optional second step of thought (the answer, minus the action, re-entered as a cue) |
+| the Gate, rungs | the test battery the organism is judged on, one organism living through it: R1 the routed register identifies the cue; R2 learn a first set of 6 cues (A); R3 keep A through an idle delay and a kill-and-restart; R4 learn a second set (B) and keep A; R5 revise one cue whose rule changed, within 10 trials; R6 a two-step chain x -> o -> a; R6_life the chain later in the same life. Fresh organisms: A12 and A24 learn 12 and 24 cues; G1 and G2 generalize to held-out combinations in two factor worlds |
+| seed | the number a random generator starts from. The same seed grows the same organism, exactly |
+
+
+## Using it
+
+Run from the repository root:
+
+```python
+import sys; sys.path[:0] = ["experiments", "experiments/lm_core/nursery_gate_v0"]
+import numpy as np
+from lm_core.organism import Organism
+from world1 import make_bandit_world
+
+world = make_bandit_world(241)                 # 6 cues in set "A", each with a correct action out of 4
+organism = Organism(world.action_codes, seed=241, selection="screen", beat=True)
+
+# Learning: 48 noisy presentations of each cue, shuffled, reward only.
+noise = np.random.default_rng(7)
+order = [c for c in world.cues("A") for _ in range(48)]
+noise.shuffle(order)
+for c in order:
+    cue, mask = world.present(c, noise, 1)
+    organism.learn_from_reward(cue[0], mask[0], lambda action: world.reward(c, action))
+
+# Evaluation: fresh noisy cues, nothing learned, its own noise generator.
+evaluation = np.random.default_rng(8)
+for c in world.cues("A"):
+    cue, mask = world.present(c, evaluation, 1)
+    response = organism.respond(cue[0], mask[0], learn=False, rng=evaluation)
+    print(f"cue {c}: answered {response.action}, correct {world.rule[c]}, register {response.register}")
+```
+
+This learns all six cues (288 trials, under two seconds on a laptop).
+
+Import it as `lm_core.organism` (with `experiments` on the path): when the nursery's folders are also on the path,
+the plain name `organism` belongs to an older file there.
+
+### Choices you can make
 
 | parameter | default | meaning |
 |---|---|---|
-| `codes` | | the world's action codes on L, shape (4, width) |
-| `seed`, `tag` | | the body grows as v15's `test_minimal_scaffold.make`: couplings from `[seed, 101]`, dynamics rng `[seed, 202, tag]` (or pass `body=Body.grow(...)`) |
-| `registers` | 16 | memory registers (2 hidden oscillators each) |
-| `width` | 16 | sites per sensory / output layer (v15 read it from `NURSERY_WIDTH`; results equal v15's at the same width) |
-| `selection` | `"screen"` | `"screen"`: every race is run by the `screen_k` registers the cue drives hardest, the rest silent (DESIGN 11.52; a scaffold ranking). `"physical"`: every register races under feedforward inhibition (11.58) |
-| `beat` | False | the routed re-entrant beat (11.49, 11.54); screen only |
-| `screen_k` | 2 | contestants per screened race (11.53) |
-| `ffi_gain`, `ffi_floor` | 0.6, 0.2 | feedforward inhibition (physical only; 11.58) |
-| `clear_q` | 4 screen, 8 physical | between-item clear depth (11.36; 11.52 section 2) |
+| `registers` | 16 | memory slots |
+| `width` | 16 | units in the sensory layer and in the mouth (16 or 64 in our experiments) |
+| `selection` | `"screen"` | how competitors are chosen: `"screen"` (a computed ranking; the physics stays cheap at any size) or `"physical"` (feedforward inhibition, all registers compete) |
+| `beat` | `False` | the second step of thought (screen only) |
+| `race_size` | 2 | registers per competition with the screen |
+| `feedforward_gain`, `feedforward_floor` | 0.6, 0.2 | feedforward inhibition (physical only) |
+| `clear_depth` | 4 (screen), 8 (physical) | how deeply the gap quiets the body |
 
-The calibrated constants (vigilance 0.401, V_OWN 0.583, N_MATURE 8, THETA_MERGE 0.80, OWN_P50, ALPHA_REVISE,
-STALE_FLOOR, LAM_STAR, eta, rho, fail_scale, nu, window / record / gap, ...) are named module constants in
-`organism.py`, `substrate.py` and `body.py`, with values exactly as in v15.
+The calibrated constants (acceptance bars, learning rate, window lengths, ...) are named at the top of the file that
+uses them, each with the reason for its value.
 
-| configuration | v15 twin |
-|---|---|
-| `selection="screen", beat=True` | `lv-resC-cal-L4-MV583-FEMSGIWSR3`, the unified organism (11.54-11.57) |
-| `selection="screen", beat=False` | `lv-resC-cal-L4-MV583-FEMSGIWS` (= `FEMSGIWSR3off`) |
-| `selection="physical"` | `lv-resC-cal-L4-MV583-FEMSGIWF` (11.58) |
+### The three configurations with published results
 
-## Files
+| configuration | what it is | v15 name (the twin test compares against it) |
+|---|---|---|
+| `selection="screen", beat=True` | the unified organism (DESIGN 11.54-11.57) | `lv-resC-cal-L4-MV583-FEMSGIWSR3` |
+| `selection="screen", beat=False` | screen, no beat (11.52-11.53) | `lv-resC-cal-L4-MV583-FEMSGIWS` |
+| `selection="physical"` | physical selection (11.58) | `lv-resC-cal-L4-MV583-FEMSGIWF` |
 
-- `body.py` — body constants, coupling growth (`Body.grow`), projection, MOUTH (`decode`), local pair moments.
-- `kernel.py` — the compiled (numba) step loop: lit-only inhibition, frozen EP field, feedforward inhibition, active
-  sets, encoding mode's L <-> H scale.
-- `substrate.py` — the living substrate (`Substrate.run`, the inhibition fields).
-- `organism.py` — the `Organism` class; each method's docstring names its v15 origin and DESIGN section.
-- `tests/test_twin.py` — the bit-for-bit twin against v15:
-  `python3 -m pytest experiments/lm_core/organism/tests -x`, or `python3 experiments/lm_core/organism/tests/test_twin.py`
-  (about 12 minutes, most of it the width-64 physical case; `ORGANISM_TWIN_PER_CUE=8` for a quick smoke).
+
+## Checking it
+
+`tests/test_twin.py` runs this organism and the v15 research code through the **same** v15 experiment code, from
+the same seeds, and requires everything to be identical: every output, every coupling, the oscillators' state, the
+random number generator's state, and every filing record.
+
+```
+python3 -m pytest experiments/lm_core/organism/tests -x              # the whole suite, about 12 minutes
+python3 experiments/lm_core/organism/tests/test_twin.py --case e     # one case
+ORGANISM_TWIN_PER_CUE=8 python3 ...                                  # a quick smoke run
+```
+
+Cases: (a) the unified organism's full Gate life and chain, (b) the screen at 64 registers, (c) physical selection
+at width 64 (runs in a child process with `NURSERY_WIDTH=64`), (d) the supervised protocol, (e) the one-call
+`learn_from_reward` against the Gate's own trial code.
+
 
 ## Where the history lives
 
-v15, frozen as the historical record: `experiments/lm_core/nursery_gate_v0/v15/` (`physical_filing.py` holds the arms
-as mixins; `living_substrate.py`, `fast_kernel.py`, `minimal_scaffold.py`, `living_scaffold.py`, `../w1/organism_w1.py`
-the rest). The design record and every result: `v15/DESIGN.md`, sections 11.19-11.36 (filing), 11.49 (the routed
-beat), 11.51-11.53 (scaling, the screen, the fast organism), 11.54-11.57 (the unified organism on the Gate), 11.58
-(physical selection).
+The v15 research code is frozen as the historical record in `experiments/lm_core/nursery_gate_v0/v15/`. Its design
+record, `v15/DESIGN.md`, holds the reasons and measurements behind every mechanism; the section numbers quoted in
+the comments here (like "11.31") point into it.
