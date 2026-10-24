@@ -7209,6 +7209,41 @@ Otherwise NOT SUPPORTED, and the per-seed numbers are reported as they fall.
 filing records (11.39's ledger). One world (W1), reward-only, width 16. Nothing about revision, composition (G2) or
 capacity late in a life.
 
+**Results** (d276_gate_unified: claims.txt, U/score_*.txt, R3/score_*.txt; 224 jobs; fresh seeds 265-280; run
+2026-10-23 15:53-17:40).
+
+| rung | 265-272: FEMSGR3 -> U | 273-280: FEMSGR3 -> U |
+|---|---|---|
+| R1 | 8/8 -> 8/8 | 8/8 -> 8/8 |
+| R2 | 8/8 -> 8/8 | 8/8 -> 8/8 |
+| R3 | 8/8 -> 8/8 | 8/8 -> 8/8 |
+| **R4** | **4/8 -> 8/8: PASSES** | **3/8 -> 8/8: PASSES** |
+| R5 | 0/8 -> 0/8 | 0/8 -> 0/8 |
+| R6 | 6/8 -> 7/8 | 8/8 -> 8/8 |
+| R6_life | 0/8 -> 0/8 | 0/8 -> 0/8 |
+| A12 | 8/8 -> 8/8 | 7/8 -> 8/8 |
+| G1 | 7/8 -> 7/8 | 6/8 -> 7/8 |
+| G2 | 0/8 -> 0/8 | 0/8 -> 0/8 |
+
+- **P1 holds in both halves** (R1, R2, R3, R4, R6, A12 each on at least 7 of 8 for U). **P2 holds in both halves**
+  (no rung on fewer seeds than FEMSGR3; U is equal or better on every rung). **CLAIM SUPPORTED.**
+- **The Gate's own verdicts for U.**
+  - R1, R2, R3, R4 and A12 PASS as rungs in both halves; R6 passes in 273-280 and misses one seed in 265-272.
+  - R4, learning a second set while keeping the first, passes as a rung on fresh seeds for the first time in v0.15
+    (FEMSGR3 4/8 and 3/8; 11.50 2/8 and 2/8).
+- **Expectations against outcomes.** All held. FEMSGR3 did slightly better on R4 than expected (4 and 3 against
+  about 2) and slightly worse on R6 in the first half (6 against 7-8).
+- **No Gate sentence.** R5 (revision within 10 episodes) is 0/8, as expected. R6_life is 0/8: 16 registers run out
+  late in a life.
+
+**THE CLAIM, AS SUPPORTED.** The unified organism (the screen, lit-only inhibition, the between-item clear and the
+routed beat in one body) passes the Gate's learning, retention, second-set and one-hop-thought rungs together on
+fresh seeds, losing nothing the routed-beat organism had.
+
+**Scope.** The screen, the beat's recognition gate and FEMSG's filing records are scaffold steps (11.39's ledger);
+physical selection (11.58) is the route to moving the first of them into the physics. One world (W1), reward only,
+width 16. Revision, composition and late-life capacity remain open.
+
 ## 11.58 Step 1: physical selection, first diagnostic (diag_ffscreen.py; dev seeds 101-102, no claim; expectations committed before the run)
 
 11.54 section 2a's keystone, first form: FEEDFORWARD INHIBITION in the substrate.
