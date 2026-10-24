@@ -25,8 +25,12 @@ Read the files in this order. Each one starts with an explanation written for a 
 | 5 | `organism.py` | **The organism itself**: one trial from start to finish, the search for the right memory, the answer, the extra step of thought, and learning, with a table of exactly what each kind of trial writes. It opens with the filing words in brief, so it can be read before `filing.py`. Start here if you only read one file. |
 | 6 | `filing.py` | The bookkeeping that keeps memories in the right registers, in full: when to trust a winner, merging duplicates, freeing stale registers, the evidence gate, and their known weaknesses. |
 | 7 | `measurements.py` | Instruments for the reports. They change nothing. |
+| 8 | `worlds.py` | The worlds the organism is tested in: cues, actions and the hidden rules (a bandit world, factor worlds, a chain world, a similar-cues world). |
+| 9 | `gate.py` | The Gate: how an organism is taught and tested, the parts of the battery (a life, controls, ladders, generalization, the chain) and the frozen scoring of the rungs. |
+| 10 | `run_experiments.py` | The runner: many seeds and parts in a few worker processes, one result file per job, resumable. |
 | - | `v15_adapter.py` | Only renames: lets the frozen v15 test harnesses drive this organism. |
 | - | `tests/test_twin.py` | The check that this organism is bit-for-bit the v15 research code. |
+| - | `tests/test_harness_twin.py` | The check that `worlds.py` and `gate.py` give exactly the results of v15's own harness. |
 
 Then `LEDGER.md` (which mechanisms are physics and which are still computed bookkeeping) and `RESULTS.md` (what the
 organism has been shown to do, with the evidence).
@@ -157,6 +161,44 @@ uses them, each with the reason for its value.
 | `selection="physical"` | physical selection (11.58) | `lv-resC-cal-L4-MV583-FEMSGIWF` |
 
 
+## Running experiments
+
+New experiments need only this package (nothing from the v15 folder). Three files do the work:
+
+- `worlds.py` builds the worlds. The width is an argument (`make_bandit_world(seed, width=64)`), not an environment
+  variable.
+- `gate.py` is the Gate. An organism is described by a plain dict of `Organism` arguments (its **config**), and each
+  part of the battery takes `(seed, config, ...)` and returns a plain record of numbers:
+
+```python
+import sys; sys.path[:0] = ["experiments"]
+from lm_core.organism import gate
+
+config = {"selection": "screen", "beat": True}            # the unified organism
+life = gate.part_life(241, config)                         # R1-R6 in one life (a few minutes)
+chain = gate.part_chain(241, config)                       # the chain on fresh organisms
+rungs = gate.seed_rungs({("life", 241): life, ("chain", 241): chain}, 241)   # rung -> passes (needs controls for R1-R5)
+```
+
+- `run_experiments.py` runs many of these at once. A **job** is (config, part, cues, seed); each job writes one JSON
+  file, and a job whose file already exists is skipped, so a stopped run resumes by repeating the command.
+
+```
+python3 experiments/lm_core/organism/run_experiments.py --configs unified --parts life,controls,chain,ladder,G1,G2 \
+    --seeds 241,242,243,244 --workers 2 --out runs/gate          # the Gate on four seeds, two processes at a time
+python3 experiments/lm_core/organism/run_experiments.py --score --configs unified --seeds 241,242,243,244 --out runs/gate
+python3 experiments/lm_core/organism/run_experiments.py --configs screen --registers 64 --parts ladder_n --cues 96 \
+    --seeds 101,102 --eval-reps 12 --out runs/ladder96         # a scaling ladder: learn 96 cues in 64 registers
+```
+
+`--configs` takes `unified`, `screen`, `physical`, or your own (`--config-json '{"mine": {"selection": "screen",
+"race_size": 3}}'`). Use `--per-cue 8 --eval-reps 6` for a quick smoke run (the numbers then mean nothing). The
+worker cap is `--workers` (default 2): the machine is shared, so keep to your share.
+
+Not ported: v15's "supervised" teaching protocol (the Gate is reward-only). The worlds and the Gate give exactly the
+v15 results; `tests/test_harness_twin.py` checks it.
+
+
 ## Checking it
 
 `tests/test_twin.py` runs this organism and the v15 research code through the **same** v15 experiment code, from
@@ -169,7 +211,17 @@ python3 experiments/lm_core/organism/tests/test_twin.py --case e     # one case
 ORGANISM_TWIN_PER_CUE=8 python3 ...                                  # a quick smoke run
 ```
 
-Cases: (a) the unified organism's full Gate life and chain, (b) the screen at 64 registers, (c) physical selection
+`tests/test_harness_twin.py` does the same for the experiment harness: it runs v15's own harness code and `gate.py`
+on the same organism configuration and seeds and requires every result record to be identical (life, chain, factor,
+controls, similar, the ladders at both selections, and width 64), and that `worlds.py` builds the same worlds as
+v15's `world1.py` at widths 16 and 64.
+
+```
+python3 -m pytest experiments/lm_core/organism/tests/test_harness_twin.py -x
+HARNESS_TWIN_PER_CUE=8 python3 experiments/lm_core/organism/tests/test_harness_twin.py --case life    # a quick smoke run
+```
+
+Cases of `test_twin.py`: (a) the unified organism's full Gate life and chain, (b) the screen at 64 registers, (c) physical selection
 at width 64 (runs in a child process with `NURSERY_WIDTH=64`), (d) the supervised protocol, (e) the one-call
 `learn_from_reward` against the Gate's own trial code.
 
