@@ -7431,3 +7431,31 @@ still bit-identical to v15.
 
 Items 2-4 are candidate fixes for the organism's next version. Each must be measured against the twin-locked
 baseline.
+
+### 11.58 addendum: physical selection at 448 registers (d279; dev seeds 101-104; no claim)
+
+The physical-selection organism (FEMSGIWF: feedforward inhibition gain 0.6, floor 0.2, clear at depth 8, no screen)
+was run at width 64 with 448 registers (1,024 oscillators): 96 presentations per cue, 4 workers, from run snapshot
+c8d73313d. Scale_study ladders:
+
+| cues | accuracy | train success | carved | mean resets | searches accepting nobody | merges | refiled / held | hours per job |
+|---|---|---|---|---|---|---|---|---|
+| 24 | 0.79 [0.71-0.86] | 0.73 [0.66-0.78] | 30-37 | 0.87-0.89 | 0.2-0.9% | 35-50 | 203-381 / 89-162 | 0.7 |
+| 96 | 0.26 [0.25-0.27] | 0.25 | 69-91 | 7.25-7.56 | 88-92% | 0-2 | 220-587 / 5-15 | 6.4 |
+
+- **For comparison:** at 64 registers, 24 cues, the same organism gives 0.96 (d278_twin64). The screen at 448
+  registers gives 0.965-0.989 on 96 cues (11.53).
+- **Reading.**
+  - Physical selection degrades with size at 24 cues (0.96 -> 0.79) and collapses at 96 cues: chance accuracy.
+  - At 96 cues, nine searches in ten exhaust their 8 resets without accepting anyone. So the filing fails, not the
+    stored memory.
+  - The failure depends on the number of cues learned (the trained registers), not only on the 448 registers: with
+    the same 448 registers, 24 cues file normally (under 1% unaccepted).
+  - A likely mechanism, untested: the feedforward term sums (key match - floor)+ over every register.
+    - Trained keys match other cues above the 0.2 floor far more often than random keys.
+    - So the crowd term grows with the number of memories, and the ridge window (FeedforwardScreen.lean:
+      b - b0 <= gamma S + theta < M - b0) closes at fixed gain and floor.
+    - Quenched spares still count in it, because the term depends on key match, not on activity.
+- **Next (dev):** measure the crowd term against the number of trained registers, then test a floor or gain that
+  scales with the crowd (or a crowd normalized by its own size). The screen remains the scaling route until physical
+  selection passes at 96 cues.
