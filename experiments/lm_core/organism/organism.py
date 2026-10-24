@@ -193,6 +193,19 @@ GAP_MODES = ("as_built", "decoupled", "spectral")
 SPECTRAL_DECAY = 4.0
 
 # ---------------------------------------------------------------------------------------------------------------------
+# THE ENCODING FEEDBACK GATE (d281 probe, 2026-10-24). With the gap fixed, physical selection at 448 registers still
+# failed on 96 cues: as memories accumulated, more and more registers lit in the same race (1.0 -> 11 by trial 400).
+# The senses' free sites (the third of them the cue does not clamp) are pushed by every register's mirror coupling, so
+# they echo a mixture of keys; every register then matches that echo (in-use registers above the feedforward floor:
+# 10 -> 89 of 105), keys learned from the echo take up its shared part, and the echo grows. The same supercritical
+# sensory <-> register loop as in the gap, inside the race, fed by learning.
+# encoding_feedback < 1 scales down the register -> sensory half of the coupling while registers compete (encoding
+# mode), and leaves the sensory -> register half alone: in Hasselmo's account acetylcholine suppresses feedback and
+# recurrent transmission during encoding while sparing afferent input (11.28 already uses it for the mouth). The
+# recall and learning windows keep the full, symmetric coupling.
+# ---------------------------------------------------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------------------------------------------------
 # THE SEARCH.
 # ---------------------------------------------------------------------------------------------------------------------
 RACE_SIZE = 2          # selection="screen": registers per competition (11.53)
@@ -248,21 +261,24 @@ class Organism:
         clear_depth     the gap's depth (default: 4 for screen, 8 for physical)
         gap             "as_built" (v15), "decoupled" or "spectral" (GAP_MODES at the top of this file)
         gap_every_competition   also run the gap before each re-competition of a search
+        encoding_feedback   scale of the register -> sensory coupling while registers compete (1 = v15)
     """
 
     # Class-level defaults, so organisms pickled before these options existed still load with v15's behaviour.
     gap = "as_built"
     gap_every_competition = False
+    encoding_feedback = 1.0
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
-                 clear_depth=None, body=None, gap="as_built", gap_every_competition=False):
+                 clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
             raise ValueError(f"gap must be one of {GAP_MODES}, not {gap!r}")
         self.gap = gap
         self.gap_every_competition = bool(gap_every_competition)
+        self.encoding_feedback = float(encoding_feedback)
         if beat and selection != "screen":
             raise ValueError("the beat is only built for selection='screen' (the version with physical selection "
                              "has not been designed or tested)")
@@ -652,12 +668,14 @@ class Organism:
                                               else np.asarray(self.race_set, dtype=np.int64))
             if first or self.gap_every_competition:
                 self._run_gap(rng)
+            substrate.sensory_feedback_scale = self.encoding_feedback
             substrate.run(WINDOW - RECORD, cue, mask, excitability_offset=quench, rng=rng)
             samples = substrate.run(RECORD, cue, mask, excitability_offset=quench, rng=rng,
                                     record_every=RECORD_EVERY)
             return substrate.state.copy(), samples
         finally:
             substrate.mouth_hidden_scale = 1.0
+            substrate.sensory_feedback_scale = 1.0
 
     def _run_gap(self, rng):
         """THE GAP (step 1), in the chosen mode (GAP_MODES above). The default runs exactly v15's gap."""

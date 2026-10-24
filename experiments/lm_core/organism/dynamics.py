@@ -302,6 +302,8 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     if substrate.sensory_hidden_scale != 1.0:        # a decoupled gap: the sensory <-> register couplings scaled down
         sensory_from_hidden = sensory_from_hidden * substrate.sensory_hidden_scale
         hidden_from_sensory = hidden_from_sensory * substrate.sensory_hidden_scale
+    if substrate.sensory_feedback_scale != 1.0:      # encoding feedback gate: only the register -> sensory half
+        sensory_from_hidden = sensory_from_hidden * substrate.sensory_feedback_scale
     within_register = np.ascontiguousarray(C[hidden_by_register[:, :, None], hidden_by_register[:, None, :]]).reshape(
         len(simulated), per_register, per_register)
 

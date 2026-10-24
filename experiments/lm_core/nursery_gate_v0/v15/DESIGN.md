@@ -7592,3 +7592,81 @@ physical organism, 0.26 (d279, dev 101-104).
 computed ranking: one global feedforward signal plus a broadcast gate on the sensory couplings between items carry
 it. LEDGER.md would move the screen out of "computed". What it would not mean: the familiar/new decision, the
 acceptance test, the reset loop and the rest of the filing remain computed (LEDGER.md).
+
+
+## 11.61 The echo in the race, and the encoding feedback gate (d281 dev outcome; d282 PREREGISTERED below)
+
+**d281's development wave (11.60), what happened.** The four A24 seeds learned well with the decoupled gap:
+0.951 / 1.000 / 0.993 / 1.000 (as built, d279: 0.71-0.86). In the instrumented seed-101 run the first race went to
+the previous trial's register in 3.4% of searches (as built 64.8%) and to the cue's home in 90.4% (28.6%); no search
+accepted nobody. At 64 registers: 0.934 / 0.941 (as built 0.944 / 1.000 on the same seeds: no gain there, perhaps a
+small cost). But the A96 jobs were running far longer than a clean run would (5.5 hours), so a 500-trial instrumented
+probe was run with the same code, seed and streams. It is the exact first 500 trials of the seed-101 job:
+
+| trials | first race to the previous trial's register | first race to the home | registers lit in the first race | searches accepting nobody | resets per search | live crowd of in-use registers | in-use registers above the floor | feedforward inhibition |
+|---|---|---|---|---|---|---|---|---|
+| 0-125 | 0.01 | 0.40 | 1.00 | 0.00 | 0.02 | 0.54 | 9.6 | 0.70 |
+| 125-250 | 0.01 | 0.68 | 1.32 | 0.02 | 0.34 | 2.94 | 35 | 2.22 |
+| 250-375 | 0.03 | 0.66 | 4.86 | 0.26 | 2.27 | 11.3 | 73 | 7.34 |
+| 375-500 | 0.09 | 0.34 | 11.25 | 0.53 | 4.67 | 21.7 | 89 of 105 | 13.6 |
+
+Incumbency was gone, but as memories accumulated more and more registers lit in the same race. A new failure.
+
+**Why (first principles).** The third of the sensory sites a cue does not clamp are free oscillators, and every
+register pushes them through its mirror coupling. So they ECHO a mixture of the active registers' keys. Every register
+then matches that echo (live best-other match 0.77 against the home's 0.54 by trial 400), while against the clean cue
+codes the keys barely overlap (10.5% above the floor, against 8% for screen-trained keys). Keys are learned from the
+recorded race, echo included, so they take up the echo's shared part, which makes the echo stronger. It is the same
+supercritical sensory <-> register loop as the gap's (11.60, GapClearance.lean), inside the race and fed by learning.
+At 64 registers the loop is weak (s 5.5), at 448 it is not (11.3).
+
+**The remedy: the encoding feedback gate** (organism.py `encoding_feedback`; a broadcast; default 1 keeps v15).
+While registers compete (encoding mode), the register -> sensory half of the coupling is scaled down; the sensory ->
+register half, the cue's drive, is untouched. The recall and learning windows keep the full, symmetric coupling. In
+Hasselmo's account acetylcholine suppresses feedback and recurrent transmission during encoding while sparing
+afferent input; 11.28 already uses it to switch off the mouth <-> register coupling. The same probe with
+`encoding_feedback=0`, same seed and streams:
+
+| trials | first race to the home | registers lit in the first race | searches accepting nobody | resets per search | live crowd of in-use registers | in-use above the floor |
+|---|---|---|---|---|---|---|
+| 0-125 | 0.41 | 1.00 | 0.00 | 0.00 | 0.10 | 3.1 |
+| 125-250 | 0.82 | 1.00 | 0.00 | 0.00 | 0.23 | 6.6 |
+| 250-375 | 0.90 | 1.00 | 0.00 | 0.02 | 0.25 | 7.6 |
+| 375-500 | 0.98 | 1.00 | 0.00 | 0.06 | 0.31 | 9.0 |
+
+Training success at trials 375-500: 0.38 (without the gate 0.30). Run time 326 s against 563 s.
+
+**The d281 arm is abandoned in development** (no claim was at stake; its fresh seeds 281-288 were never run): the
+seed-101 job (fully instrumented) is left to finish for the record; seeds 102-104, the no-feedforward arm and the
+null were stopped at 5.5 hours. d281's gate will report them missing.
+
+### 11.61 d282: physical selection with the decoupled gap AND the encoding feedback gate (PREREGISTERED; written before any full learning run with the feedback gate)
+
+**The organism.** `Organism(selection="physical", registers=448, width=64, gap="decoupled",
+gap_every_competition=True, encoding_feedback=0.0)`; everything else as FEMSGIWF (feedforward inhibition 0.6 / 0.2,
+clear depth 8, no screen, no beat). The only change from d281's arm is the feedback gate, chosen on the 500-trial
+probe above (seed 101, development).
+
+**The protocol.** As d281 (11.60): scale_study's ladder by measure.py train, 96 presentations per cue, reward only,
+frozen evaluation 12 reps per cue (EVAL_SEED streams); the shuffled null from [seed, 8, n]. Scripts `run_d282.sh`,
+`score_d282.py`, from a snapshot of the commit that holds this text.
+
+**Wave 1, development (seeds 101-104; no claim).** A96 on 101-104 (the gate arm); the shuffled null on A96, seed
+101; A24 on 101-102; A96 without feedforward inhibition (gain 0), seed 101. Expectations: A96 0.90-0.99, searches
+accepting nobody under 5%, one register lit in at least 95% of first races; A24 0.95-1.00; the null 0.20-0.35;
+without feedforward within 0.03 of the gate arm.
+
+**The gate.** Wave 2 runs only if wave 1's A96 accuracy is >= 0.90 on at least 3 of the 4 dev seeds
+(`score_d282.py gate`). Otherwise stop and report; nothing is re-seeded.
+
+**Wave 2, the claim (fresh seeds 281-288; named in 11.60 but never run).** The A96 arm and its shuffled null on each
+seed. PASS iff, each on at least 7 of the 8 seeds: C1 accuracy on A96 >= 0.90; C2 the shuffled null <= 0.35;
+C3 accuracy - null >= 0.50 (same seed). Reported, not scored: training success, searches accepting nobody, registers
+in use, hours per job. Comparators, not rerun: the screen at 448 registers on 96 cues 0.965-0.989 (11.53, fresh
+257-264); the as-built physical organism 0.26 (d279).
+
+**What a PASS would mean.** At 448 registers (1,024 oscillators) the choice of which memory answers needs no computed
+ranking: lateral lit-only inhibition (with feedforward inhibition present but, by the reads, inert at width 64) plus
+two broadcast gates on the sensory couplings (both directions during the gap, the feedback half during the race)
+carry it. LEDGER.md would move the screen out of "computed". The familiar/new decision, the acceptance test, the reset
+loop and the rest of the filing remain computed.
