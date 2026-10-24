@@ -7670,3 +7670,22 @@ ranking: lateral lit-only inhibition (with feedforward inhibition present but, b
 two broadcast gates on the sensory couplings (both directions during the gap, the feedback half during the race)
 carry it. LEDGER.md would move the screen out of "computed". The familiar/new decision, the acceptance test, the reset
 loop and the rest of the filing remain computed.
+
+**d282 wave 1, development results** (seeds 101-104; no claim; results/d282dev/).
+
+| run | accuracy | training success | searches accepting nobody | resets per search | registers in use | hours |
+|---|---|---|---|---|---|---|
+| A96, seed 101 | 0.988 | 0.771 | 0 | 0.03 | 140 | 2.29 |
+| A96, seed 102 | 0.903 | 0.722 | 0 | 0.03 | 142 | 2.24 |
+| A96, seed 103 | 0.996 | 0.800 | 0 | 0.02 | 124 | 2.30 |
+| A96, seed 104 | 0.975 | 0.792 | 0 | 0.02 | 124 | 2.28 |
+| A96 without feedforward, seed 101 | 0.998 | 0.800 | 0 | | | 1.99 |
+| A96 shuffled null, seed 101 | 0.251 | 0.253 | 0 | 0.06 | 212 | 1.97 |
+| A24, seed 101 / 102 | 0.965 / 0.955 | 0.779 / 0.713 | 0 | 0.03 | 36 / 34 | 0.58 |
+
+- **The gate opened, 4 of 4** (mean 0.966). For comparison on the same seeds: the as-built physical organism 0.26 (d279), the d281 arm (decoupled gap only) 0.29 on seed 101. The screen at this size: 0.965-0.989 (11.53, fresh seeds).
+- **The race, seed 101 (instrumented):** exactly one register lit in every first race through all 9,216 trials; the first race went to the cue's home in 84-88% early and 95-97% late, to the previous trial's register in about 1%; no search accepted nobody; resets fell to zero; training success rose to 0.97 in the last eighth.
+- **Feedforward inhibition is not needed.** Without it (gain 0) seed 101 learned 96 cues at 0.998 and ran 13% faster. With both sensory gates in place, lit-only lateral inhibition alone selects. (Development, one seed; not part of the claim.)
+- **Seed 102's shortfall is filing, not selection.** Six cues are answered wrong every time; the rest are right. Each of the six is held by a register whose answer couplings are worn down (strength 0.34-0.80, against 1.6-2.2 for perfectly recalled cues), and five of the six have a duplicate register with a nearly equal key match (0.97 against 0.98) storing a different answer. Seed 102 also had the most evidence-gate refiles (1,013) and held 142 registers for 96 cues. This is the duplicate and answer-weakening churn of the filing rules (LEDGER findings 2-3), the next lever after selection.
+- **At 24 cues the feedback gate changes little** (0.965 / 0.955 against 0.951 / 1.000 with the gap alone): the echo runaway needs many stored memories.
+- Wave 2 (fresh seeds 281-288) started at 10:12.
