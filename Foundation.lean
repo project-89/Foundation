@@ -280,4 +280,7 @@ import Foundation.Rung0_Substrate.MemoryKernel
 import Foundation.Rung0_Substrate.TraceInformation
 import Foundation.Rung0_Substrate.CompetitiveLatch
 import Foundation.Rung0_Substrate.CooperativeExcitation
+import Foundation.Rung0_Substrate.FeedforwardScreen
+import Foundation.Rung0_Substrate.PowerLawTraceBank
+import Foundation.Rung0_Substrate.LeakySurpriseGate
 import Foundation.FrozenRootFlags
