@@ -22,6 +22,8 @@ Besides the state, the substrate holds the switches the organism flips to shape 
     active_registers      which registers are simulated (None = all); the others are silent (dynamics.py)
     mouth_hidden_scale    1 normally; 0 in "encoding mode", when the mouth <-> register couplings are switched off
                           while registers compete for a cue (organism.py explains why)
+    sensory_hidden_scale  1 normally; 0 while a DECOUPLED GAP runs (organism.py, gap="decoupled"): the sensory <->
+                          register couplings switched off, so that every unit fades on its own during the gap
     frozen_inhibition     None normally; during the learning rule's measurement windows, the inhibition held fixed
     feedforward_gain      0 = no feedforward inhibition (selection="screen"); above 0 with selection="physical"
     feedforward_floor     the key match below which a register adds nothing to the feedforward inhibition
@@ -58,6 +60,7 @@ class Substrate:
     state: np.ndarray                          # the current state: shape (1, n_units), complex
     active_registers: np.ndarray | None = None
     mouth_hidden_scale: float = 1.0
+    sensory_hidden_scale: float = 1.0
     frozen_inhibition: np.ndarray | None = None
     feedforward_gain: float = 0.0
     feedforward_floor: float = 0.2

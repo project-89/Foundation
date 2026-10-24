@@ -144,6 +144,8 @@ the plain name `organism` belongs to an older file there.
 | `race_size` | 2 | registers per competition with the screen |
 | `feedforward_gain`, `feedforward_floor` | 0.6, 0.2 | feedforward inhibition (physical only) |
 | `clear_depth` | 4 (screen), 8 (physical) | how deeply the gap quiets the body |
+| `gap` | `"as_built"` | `"decoupled"`: the sensory <-> register couplings are switched off during the gap; `"spectral"`: the gap's depth is set from the couplings' strength. Both let the gap clear a large body (organism.py, the gap comment; DESIGN 11.60) |
+| `gap_every_competition` | `False` | also run the gap before each re-competition of a search |
 
 The calibrated constants (acceptance bars, learning rate, window lengths, ...) are named at the top of the file that
 uses them, each with the reason for its value.

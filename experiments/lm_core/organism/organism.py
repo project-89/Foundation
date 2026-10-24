@@ -128,7 +128,8 @@ from typing import NamedTuple
 import numpy as np
 
 from . import keys
-from .body import Body, enforce_coupling_rules_on, pair_correlations, random_start_state, read_mouth
+from .body import (EXCITABILITY_HIDDEN, EXCITABILITY_IO, Body, enforce_coupling_rules_on, pair_correlations,
+                   random_start_state, read_mouth)
 from .filing import ACCEPT_BAR_MATURE, HOLD, KEEP, MATURE_AFTER, REFILE, Filing, own_cue_median_match
 from .measurements import Measurements
 from .substrate import Substrate
@@ -151,6 +152,45 @@ RECORD_EVERY = 4       # ... one sample every 4 steps: 50 samples per window
 # compete, and depth 4 is enough.
 # ---------------------------------------------------------------------------------------------------------------------
 CLEAR_DEPTH = {"screen": 4.0, "physical": 8.0}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# WHY A FIXED-DEPTH GAP FAILS ON A LARGE BODY, AND THE TWO GAPS THAT DO NOT (d280, 2026-10-24).
+#
+# During the gap the senses and the registers are still coupled, through the keys: a register pushes the sensory
+# units toward its key's phases (the Hermitian mirror of the key) and the sensory units push every register through
+# its key. Linearized around quiet, a sensory pattern y and the hidden units x obey
+#
+#     dx/dt = -a x + K y,      dy/dt = -b y + K^H x,      a = clear_depth - EXCITABILITY_HIDDEN,  b = clear_depth - EXCITABILITY_IO
+#
+# with K the key block C[hidden, sensory]. Along K's top singular pair (strength s, the largest singular value) this
+# is the 2x2 system [[-a, s], [s, -b]], whose slower rate is
+#
+#     decay = (a + b)/2 - sqrt(((a - b)/2)^2 + s^2)        and it decays only if  a * b > s^2.
+#
+# s grows with the body: about |key row| * (sqrt(hidden units / width) + 1), since a random key block's top singular
+# value grows that way. Measured at width 64: 4.0 at 16 registers, 5.5 at 64, 11.3 at 448 (birth keys; trained keys
+# 11.65). At depth 8 the decay is +3.5 and +2.1 at 16 and 64 registers, but -3.7 at 448: the gap AMPLIFIES the loop,
+# and lit-only inhibition hands the growing mode to the register that was lit last. Measured on a screen-trained
+# memory read with physical selection at 448 registers (d280): during the gap the previous winner's amplitude grew
+# from 0.27 to 0.9, and every failed read was the first read of a new cue won by the previous cue's register (18 of
+# 18; repeated reads of the same cue: 72 of 72 right). That is FeedforwardScreen's race lost before it starts.
+#
+# The two remedies, both broadcasts (one signal sent to every unit alike, addressed to no memory):
+#   gap="decoupled"  the sensory <-> register couplings are switched off for the gap, exactly as encoding mode
+#                    switches off the mouth <-> register couplings. Then every unit fades on its own at its lowered
+#                    excitability, at any size (GapClearance.lean).
+#   gap="spectral"   the depth is set so that the loop above decays at SPECTRAL_DECAY whatever the body's size:
+#                    depth = SPECTRAL_DECAY + (EXCITABILITY_HIDDEN + EXCITABILITY_IO)/2
+#                            + sqrt(((EXCITABILITY_IO - EXCITABILITY_HIDDEN)/2)^2 + s^2)
+#                    (never shallower than clear_depth). s is measured from the couplings of the registers simulated.
+# gap="as_built" (the default) keeps v15's gap. gap_every_competition=True also runs the gap before each
+# re-competition of a search (by default only the first competition of a search has one).
+#
+# SPECTRAL_DECAY = 4: a lit register (amplitude about 1.8) fades by e^-4 over the gap's 100 steps (one time unit),
+# to about 0.03, the size of the thermal noise floor.
+# ---------------------------------------------------------------------------------------------------------------------
+GAP_MODES = ("as_built", "decoupled", "spectral")
+SPECTRAL_DECAY = 4.0
 
 # ---------------------------------------------------------------------------------------------------------------------
 # THE SEARCH.
@@ -206,13 +246,23 @@ class Organism:
         race_size       registers per competition (screen only)
         feedforward_gain, feedforward_floor   the feedforward inhibition (physical only)
         clear_depth     the gap's depth (default: 4 for screen, 8 for physical)
+        gap             "as_built" (v15), "decoupled" or "spectral" (GAP_MODES at the top of this file)
+        gap_every_competition   also run the gap before each re-competition of a search
     """
+
+    # Class-level defaults, so organisms pickled before these options existed still load with v15's behaviour.
+    gap = "as_built"
+    gap_every_competition = False
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
-                 clear_depth=None, body=None):
+                 clear_depth=None, body=None, gap="as_built", gap_every_competition=False):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
+        if gap not in GAP_MODES:
+            raise ValueError(f"gap must be one of {GAP_MODES}, not {gap!r}")
+        self.gap = gap
+        self.gap_every_competition = bool(gap_every_competition)
         if beat and selection != "screen":
             raise ValueError("the beat is only built for selection='screen' (the version with physical selection "
                              "has not been designed or tested)")
@@ -600,8 +650,8 @@ class Organism:
                 # erase the last winner (step 1 at the top of this file). Do not change it without measuring.
                 substrate.active_registers = (None if self.race_set is None
                                               else np.asarray(self.race_set, dtype=np.int64))
-            if first:
-                substrate.run(GAP, excitability_offset=self._gap_offset(), rng=rng)
+            if first or self.gap_every_competition:
+                self._run_gap(rng)
             substrate.run(WINDOW - RECORD, cue, mask, excitability_offset=quench, rng=rng)
             samples = substrate.run(RECORD, cue, mask, excitability_offset=quench, rng=rng,
                                     record_every=RECORD_EVERY)
@@ -609,12 +659,37 @@ class Organism:
         finally:
             substrate.mouth_hidden_scale = 1.0
 
+    def _run_gap(self, rng):
+        """THE GAP (step 1), in the chosen mode (GAP_MODES above). The default runs exactly v15's gap."""
+        substrate = self.substrate
+        if self.gap == "decoupled":
+            substrate.sensory_hidden_scale = 0.0
+        try:
+            substrate.run(GAP, excitability_offset=self._gap_offset(), rng=rng)
+        finally:
+            substrate.sensory_hidden_scale = 1.0
+
+    def _gap_depth(self):
+        """How far the gap lowers the excitability: clear_depth, or for gap="spectral" the depth at which the
+        sensory <-> register loop decays at SPECTRAL_DECAY (never less than clear_depth)."""
+        if self.gap != "spectral":
+            return self.clear_depth
+        body = self.body
+        registers = (np.arange(body.registers) if self.substrate.active_registers is None
+                     else np.unique(np.asarray(self.substrate.active_registers, dtype=np.int64)))
+        hidden = np.concatenate([body.register_units(m) for m in registers])
+        strength = float(np.linalg.norm(body.C[np.ix_(hidden, np.arange(body.width))], 2))   # top singular value
+        depth = (SPECTRAL_DECAY + (EXCITABILITY_HIDDEN + EXCITABILITY_IO) / 2.0
+                 + np.sqrt(((EXCITABILITY_IO - EXCITABILITY_HIDDEN) / 2.0) ** 2 + strength ** 2))
+        return max(self.clear_depth, float(depth))
+
     def _gap_offset(self):
-        """THE GAP's excitability offset: -clear_depth on every sensory and hidden unit, 0 on the mouth. One signal
+        """THE GAP's excitability offset: -depth on every sensory and hidden unit, 0 on the mouth. One signal
         sent to all units alike: it addresses no particular memory (LEDGER.md: a broadcast)."""
+        depth = self._gap_depth()
         offset = np.zeros(self.body.n_units)
-        offset[self.body.sensory] -= self.clear_depth
-        offset[self.body.first_hidden:] -= self.clear_depth
+        offset[self.body.sensory] -= depth
+        offset[self.body.first_hidden:] -= depth
         return offset
 
     def _clamped_window(self, cue, mask, target=None, nudge=0.0, rng=None):

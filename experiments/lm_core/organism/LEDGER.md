@@ -32,7 +32,9 @@ sections are in the design record, `experiments/lm_core/nursery_gate_v0/v15/DESI
 
 | mechanism | where | notes |
 |---|---|---|
-| the gap: sensory and hidden excitability lowered by `clear_depth` | `organism._gap_offset` | erases lit registers' amplitude, not phases (11.56). It erases the last winner only because the mouth is disconnected during it (finding 1 below) |
+| the gap: sensory and hidden excitability lowered by `clear_depth` | `organism._gap_offset` | erases lit registers' amplitude, not phases (11.56). It erases the last winner only because the mouth is disconnected during it (finding 1 below), and, on a large body, only if the sensory <-> register loop decays: at depth 8 it does at 64 registers and does not at 448 (DESIGN 11.60; GapClearance.lean) |
+| the decoupled gap (`gap="decoupled"`): sensory <-> register couplings switched off for the gap | `substrate.sensory_hidden_scale`, `organism._run_gap` | the same kind of gate as encoding mode; every unit then fades on its own, at any size (11.60) |
+| the spectral gap (`gap="spectral"`): the depth set from the couplings' top singular value | `organism._gap_depth` | a global quantity of the body, not of any memory (11.60) |
 | encoding mode: mouth <-> register couplings switched off while registers compete | `substrate.mouth_hidden_scale` | acetylcholine's role in Hasselmo's account of encoding (11.28) |
 | reward: whether a write happens | `learn_toward`, `weaken_answer` | reward-only learning's only teaching signal |
 | the trial's timing (gap, competitions, recall, learning runs) | `organism.py` | to become one pacemaker rhythm (11.54 section 4) |

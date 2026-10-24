@@ -264,7 +264,8 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     record_every      copy the state into the returned record every this many steps (0: record nothing)
 
     What the run also reads from the substrate: which registers are active, whether the mouth <-> register couplings
-    are scaled down (encoding mode, organism.py), the frozen inhibition field if one is set, the feedforward gain.
+    are scaled down (encoding mode, organism.py), whether the sensory <-> register couplings are (a decoupled gap),
+    the frozen inhibition field if one is set, the feedforward gain.
 
     Returned: an array (records, copies, n_units). Units that were not simulated (silent registers) appear as zeros.
     """
@@ -298,6 +299,9 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     if substrate.mouth_hidden_scale != 1.0:          # encoding mode: the mouth <-> register couplings scaled down
         mouth_from_hidden = mouth_from_hidden * substrate.mouth_hidden_scale
         hidden_from_mouth = hidden_from_mouth * substrate.mouth_hidden_scale
+    if substrate.sensory_hidden_scale != 1.0:        # a decoupled gap: the sensory <-> register couplings scaled down
+        sensory_from_hidden = sensory_from_hidden * substrate.sensory_hidden_scale
+        hidden_from_sensory = hidden_from_sensory * substrate.sensory_hidden_scale
     within_register = np.ascontiguousarray(C[hidden_by_register[:, :, None], hidden_by_register[:, None, :]]).reshape(
         len(simulated), per_register, per_register)
 

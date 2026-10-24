@@ -7459,3 +7459,124 @@ c8d73313d. Scale_study ladders:
 - **Next (dev):** measure the crowd term against the number of trained registers, then test a floor or gain that
   scales with the crowd (or a crowd normalized by its own size). The screen remains the scaling route until physical
   selection passes at 96 cues.
+
+
+## 11.60 Physical selection at size: the gap, not the crowd (d280 measurement, dev; d281 PREREGISTERED below)
+
+The 11.58 addendum's question: why does physical selection (FEMSGIWF; feedforward inhibition 0.6 / 0.2, clear at depth
+8, no screen) collapse at 448 registers with 96 cues (0.26), when it works at 64 registers (0.96)? The addendum's
+suspect was the feedforward crowd. The measurement says otherwise.
+
+**The measurement** (d280: `experiments/lm_core/organism/studies/d280_selection_scale/measure.py`, on the clean
+organism; dev seeds 101-103; width 64, 448 registers; no claim).
+1. *Clean memories read physically.* Organisms trained with the SCREEN (scale_study's ladder streams; screen recall
+   A24 1.000, A96 0.967 / 0.991 / 0.984) were read with physical selection, same couplings, same filing records:
+
+   | memory | physical read, as built | first read of a new cue | repeat reads of the same cue | first-read losses to the previous cue's register |
+   |---|---|---|---|---|
+   | A24, seed 101 | 0.833 | 5 / 24 | 72 / 72 | 18 of 18 |
+   | A96, seed 101 | 0.661 | 0.333 | 0.990 | 73 of 75 |
+   | A96, seed 102 | 0.714 | 0.427 | 1.000 | 75 of 76 |
+   | A96, seed 103 | 0.734 | 0.479 | 0.990 | 66 of 68 |
+
+   When no other register is lit, the physics finds the right memory among 448 (0.99-1.00). The failures are the
+   first read after a different cue, lost to the register that answered that cue: INCUMBENCY (11.35).
+2. *The crowd is small and is not what fails.* The arithmetic crowd (cue patterns, others returned to birth keys)
+   grows from 0.17 at 6 stored memories to 0.41 at 96 (seeds 101-103 agree within 0.04); the live feedforward
+   inhibition is 0.6-0.8 against a home register's drive of about 25 (live match 0.8 x key length 2.4 x sensory size
+   about 13). Trained keys do have a heavier upper tail against other cues than birth keys (8% above the 0.2 floor,
+   against 2.4%: a trained register's two units carry the same picture, so averaging them does not thin the tail),
+   but the sum stays far below any level that could silence the home register. The addendum's suspect is refuted.
+3. *The gap amplifies instead of clearing.* Stepping through the gap after a read (probe_incumbent.py): the previous
+   winner's amplitude GREW during the gap (0.27 -> 0.90, 0.36 -> 0.78, 0.26 -> 0.64; once 0.24 -> 0.26), the senses
+   stayed at amplitude 0.5-1.0, and in three of four probes the incumbent was lit when the next cue's window opened.
+4. *Why (first principles).* During the gap the senses and the registers stay coupled through the keys. Linearized
+   around quiet (organism.py, the gap comment): hidden x and sensory y obey dx/dt = -a x + K y, dy/dt = -b y + K^T x,
+   a = D + 0.2, b = D - 1 at depth D, K the key block. It decays iff a b > s^2, s = K's top singular value. s grows
+   with the body, about |key row| (sqrt(hidden / width) + 1): measured at width 64, 4.0 / 5.5 / 11.3 at 16 / 64 / 448
+   registers (birth keys; 11.65 trained, so storage barely matters). At depth 8 the slowest rate is -3.5 and -2.1 at
+   16 and 64 registers (decays) and +3.7 at 448 (GROWS). Lit-only inhibition then hands the growing mode to the
+   register lit last. This is why physical selection worked at 64 registers and fails at 448, and why the screen
+   never saw it (its silent registers are zeroed, so only 2 registers take part in the loop).
+5. *Why learning collapses with 96 cues and not 24.* At 500 trials of as-built physical learning: 24 cues, 1.2
+   resets per search and 1.5% of searches accepting nobody; 96 cues, 3.9 and 37%. The likely account (not yet traced
+   race by race; the instrumented d280a runs log it): every learning trial follows a different cue, so each search
+   opens with the previous trial's register lit; it is rejected, quenched by 4 and the race rerun WITHOUT a gap, so
+   it often holds on. With 96 cues the registers are younger when they meet this
+   (3.9 presentations each at trial 500, against 9.9 with 24 cues), their keys are nearer the acceptance bar, and the
+   rejections compound until the 8 resets run out.
+
+**Lean.** `Foundation/Rung0_Substrate/GapClearance.lean` (4 theorems, kernel-checked, standard axioms only; checked
+with `lake env lean` against the build mirror, not yet imported into Foundation.lean):
+- `gap_energy_decays`: if the cross terms are bounded by s and s^2 <= (a - c)(b - c), c <= a, b, every state's energy
+  falls at rate at least 2c, at any number of units.
+- `decoupled_gap_decays`: with the sensory <-> register couplings switched off, at least 2 min(a, b), whatever the
+  body.
+- `spectral_depth_decays`: with D = lambda + (e_h + e_s)/2 + sqrt(((e_s - e_h)/2)^2 + s^2), at least 2 lambda,
+  whatever s.
+- `fixed_gap_grows_of_size`: key rows of length r, n hidden and m sensory units, a b m < n r^2: some state's energy
+  grows. A fixed depth must fail once the body is large enough (here beyond about 638 hidden units by this bound;
+  the measured s crosses earlier).
+
+**The remedies** (organism.py `gap=`, both BROADCASTS: one signal to every unit, addressed to no memory; defaults
+unchanged, twin test bit-identical):
+- `gap="decoupled"`: the sensory <-> register couplings are gated off for the gap, exactly as encoding mode gates the
+  mouth <-> register couplings (acetylcholine's role in Hasselmo's account, 11.28). Every unit fades on its own.
+- `gap="spectral"`: the depth is set from s so the loop decays at 4 per time unit whatever the size (depth about 16
+  at 448 registers).
+- `gap_every_competition=True`: the gap also runs before each re-competition of a search, so every race starts
+  clean (by default only the first race of a search has a gap).
+
+**The same clean memories read with the remedies** (physical selection, everything else as built):
+
+| memory | as built | decoupled | decoupled, every race | spectral | spectral, every race | decoupled every race, NO feedforward |
+|---|---|---|---|---|---|---|
+| A24, seed 101 | 0.833 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| A96, seed 101 | 0.661 | 0.990 | 0.990 | 0.990 | 0.990 | 1.000 |
+| A96, seed 102 | 0.714 | 0.995 | 0.995 | 0.995 | 0.995 | 0.995 |
+
+With the gap fixed, physical selection reads 96 memories among 448 registers as well as the screen reads them
+(0.967 / 0.991 on these memories). Every first read of a new cue that failed as built now succeeds (first reads 0.99-1.00).
+Both remedies GapClearance.lean names work equally. And WITHOUT feedforward inhibition the decoupled gap alone gives
+1.000 / 1.000 / 0.995: at width 64, once the gap clears, lit-only lateral inhibition does the selecting, and the
+feedforward term is inert (the first-principles review: about 50 times too weak at width 64 to act as a screen; its
+11.58 gains came from the deeper clear and from width 16, where random keys sit above the floor).
+
+### 11.60 d281: physical selection with the decoupled gap LEARNS at 448 registers? (PREREGISTERED; written before any learning run with the gap)
+
+**The organism.** `Organism(selection="physical", registers=448, width=64, gap="decoupled",
+gap_every_competition=True)`; everything else as FEMSGIWF (feedforward inhibition 0.6 / 0.2, clear depth 8, no
+screen, no beat). Chosen on the reads above (dev memories): "every race" is the form GapClearance.lean speaks to (each
+race opens from quiet) and read the same as the first-race-only form.
+
+**The protocol.** scale_study's ladder, run by measure.py train: a fresh organism learns A_n by reward alone, 96
+presentations per cue, shuffled order from [seed, 7, n]; then the frozen evaluation, 12 reps per cue, EVAL_SEED
+streams (v15 test_minimal_scaffold.evaluate). The shuffled null: the same, with rewards that carry no information
+(p 0.25 whatever the answer, from [seed, 8, n]; scale_study's ladder_shuffled). Script: `run_d281.sh`, scoring
+`score_d281.py`, from a snapshot of the commit that holds this text.
+
+**Wave 1, development (seeds 101-104; no claim).** A96 on seeds 101-104 (the gate arm); A96 WITHOUT feedforward
+inhibition (gain 0) on seed 101, because the reads above suggest that once the gap clears, lit-only lateral inhibition
+alone selects (the first-principles review found the feedforward term about 50 times too weak at width 64 to act as a
+screen); the shuffled null on A96, seed 101; A24 on 101-104; A24 at 64 registers on 101-102 (the size where the
+as-built gap already worked: a regression check). Expectations: A96 0.90-0.99 with under 5% of searches accepting
+nobody (as built: 0.26 and 88-92%); without feedforward, within 0.03 of the gate arm; A24 0.95-1.00 (as built 0.79);
+the null 0.20-0.35; 64 registers about 0.96 (d278_twin64).
+
+**The gate.** Wave 2 runs only if wave 1's A96 accuracy is >= 0.90 on at least 3 of the 4 dev seeds
+(`score_d281.py gate`). Otherwise stop and report; nothing is re-seeded.
+
+**Wave 2, the claim (fresh seeds 281-288, never used before).** The A96 arm and its shuffled null on each seed.
+PASS iff, each on at least 7 of the 8 seeds:
+- C1: accuracy on A96 >= 0.90;
+- C2: the shuffled null <= 0.35;
+- C3: accuracy - null >= 0.50 (same seed).
+
+Reported, not scored: training success, searches accepting nobody, registers in use, hours per job.
+Comparators, not rerun: the screen at 448 registers on 96 cues, 0.965-0.989 (11.53, fresh 257-264); the as-built
+physical organism, 0.26 (d279, dev 101-104).
+
+**What a PASS would mean.** At 448 registers (1,024 oscillators), the choice of which memory answers needs no
+computed ranking: one global feedforward signal plus a broadcast gate on the sensory couplings between items carry
+it. LEDGER.md would move the screen out of "computed". What it would not mean: the familiar/new decision, the
+acceptance test, the reset loop and the rest of the filing remain computed (LEDGER.md).
