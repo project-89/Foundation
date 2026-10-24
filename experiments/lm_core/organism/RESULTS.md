@@ -19,6 +19,7 @@ Each points to its DESIGN section (experiments/lm_core/nursery_gate_v0/v15/DESIG
 | 11.50 | The organism carries a computation through its own trajectory (x -> o -> a): the routed beat passes R6 as a Gate rung, with no loss elsewhere | 241-256 (R6 8/8 and 7/8) | d264_gate_routed_beat |
 | 11.53, claim 1 | With the screen, the memory scales to 1,024 oscillators: at 448 registers it learns 96 cues by reward alone and recalls them (0.965-0.989). Without the screen the same memory is found far less often (0.55-0.64); with uninformative rewards it stays at chance (0.23-0.33). Lived at that size, it keeps its memories through a kill and restart and through learning a second set | 257-264 (8/8 each) | d273_prereg |
 | 11.53, claim 2 | At 1,024 oscillators it learns 384 cues by reward alone (0.970-0.983, 390-398 registers carved) | 257-264 (8/8) | d273_prereg |
+| 11.61 (d282) | Physical selection replaces the screen at 1,024 oscillators: with no computed ranking, the organism at 448 registers (width 64) learns 96 cues by reward alone and recalls them at 0.942-0.990 (mean 0.974); with uninformative rewards it stays at chance (0.194-0.282). The choice of which memory answers is made by lit-only lateral inhibition plus two broadcast gates on the sensory couplings: switched off during the gap between cues, and the register -> sensory half switched off while registers compete. As built (fixed gap, no gates) the same organism recalled 0.26 | 281-288 (8/8 on all three bars) | studies/d280_selection_scale/results/d282fresh |
 | 11.57 | The unified organism (screen, lit-only inhibition, the gap and the routed beat in one body) passes the Gate's learning, retention, second-set and one-hop-thought rungs together: R1, R2, R3, R4 and A12 pass on both seed sets (265-272 and 273-280); R6 passes on 273-280 and reaches 7/8 on 265-272. It loses nothing the routed-beat organism had | 265-280 | d276_gate_unified |
 
 These are the unified organism's own results: `Organism(selection="screen", beat=True)` reproduces v15's
@@ -35,6 +36,8 @@ recorded in the v0.10-v0.15 DESIGN files.
 | 11.52 | The fast organism: the compiled kernel and local bookkeeping give identical results at 16 ms per learning presentation at 1,024 oscillators (from 2,100 ms) |
 | 11.55 | The unified organism on dev seeds 241-248: R1-R4, R6 and A12 all 8/8 (the routed-beat organism had R4 2/8) |
 | 11.56 | The mouth holds its last answer for at least 1,000 time units, through every clear: phase survives amplitude collapse. Reawakening of the memory itself is small (+0.03 to +0.26), with its carrier unresolved |
+| 11.60 | Why physical selection failed at 448 registers: the gap between cues AMPLIFIED instead of clearing. The senses <-> registers loop decays only if the gap's depth beats the key block's top singular value, which grows with size (5.5 at 64 registers, 11.3 at 448); the last cue's register then won the next race (97% of first-read failures). The feedforward crowd, the earlier suspect, stayed small (0.17-0.41). A decoupled gap fixes recall of screen-trained memories (0.66-0.73 to 0.99-1.00) |
+| 11.61 | The second failure, at 96 cues: the senses' free sites echo the registers' keys, and learning amplifies the echo (registers lit per race 1 to 11). The encoding feedback gate (register -> sensory half off while registers compete) keeps one register lit in every race. Without feedforward inhibition the gated organism learns as well (0.998, one dev seed): at width 64 lateral inhibition alone selects |
 | 11.58 | Physical selection (feedforward inhibition plus the clear at depth 8): recalls the same memory at 0.918 against the screen's 0.975 (4 seeds). Learning with it and no screen gives 0.96 at width 64 with 64 registers (the screen gives 0.99), and 0.74 at width 16 (less selective keys narrow the ridge's window) |
 
 ## Open problems (fail at every size)
@@ -45,11 +48,21 @@ recorded in the v0.10-v0.15 DESIGN files.
   slots share no structure: each cue is its own register. The plan's route is a shared rule organ (11.54 section 6c).
 - **Capacity late in a life:** R6_life (the chain test taken late in the same organism's life). 16 registers run out.
 - **Multi-hop thought, continuous operation, and trajectory memory:** 11.54 sections 4-5; RESONANT_ORGANISM.md.
+- **Filing quality:** with physical selection at 96 cues the organism keeps 124-144 registers for 96 cues; the misses
+  are duplicate registers holding worn-down or different answers (11.61, seed 102), the evidence gate's collision
+  rule and the answerless refiles of LEDGER.md findings 2-3.
 
-## Lean proofs (Foundation/Rung0_Substrate, in the build since 2026-10-23)
+## Lean proofs (Foundation/Rung0_Substrate, in the build)
 
 The program keeps machine-checked proofs (in the Lean language) of the mathematical claims behind its mechanisms.
-The whole proof library had 980 proof nodes after these three files were added.
+The whole proof library has 989 proof nodes (2026-10-24).
+
+- **GapClearance.lean** (2026-10-24): the linearized gap clears every state at any size iff its depth beats the
+  coupling (s^2 <= (a - c)(b - c)); a decoupled gap clears any body; a depth set from s clears any body; and a gap of
+  fixed depth must fail once n r^2 > a b m (n hidden units, key rows of length r, m sensory units).
+- **DrivenLighting.lean** (2026-10-24): a driven bistable hidden unit is lit iff its drive exceeds r_th times its
+  decay (the screen's threshold derived from the oscillator); a quench is a decay; why a reset quench of 4 cannot stop
+  a strongly driven register; a lit winner holds out every rival driven below r_th times its lateral inhibition.
 
 - **FeedforwardScreen.lean:** physical selection admits at most k at any size, reads shares, and is shut by a crowd;
   driven by the drive above a floor it admits a lone match alone. The ridge: an exact gain window.

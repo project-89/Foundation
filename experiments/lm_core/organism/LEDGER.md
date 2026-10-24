@@ -48,7 +48,7 @@ that follows activity, 2c slow variables per register, 2d sleep-phase consolidat
 
 | mechanism | where | planned physical form |
 |---|---|---|
-| the screen: rank registers by key match, let the best `race_size` compete, silence (zero) the rest | `organism._screened_search`, `dynamics.py` | feedforward inhibition, `selection="physical"`: 0.96 at width 64 against the screen's 0.99 (11.58) (2a) |
+| the screen: rank registers by key match, let the best `race_size` compete, silence (zero) the rest | `organism._screened_search`, `dynamics.py` | DONE at 448 registers: `selection="physical", gap="decoupled", gap_every_competition=True, encoding_feedback=0` learns 96 cues at 0.942-0.990 on fresh seeds (11.61, d282). Lit-only lateral inhibition plus two broadcast gates select; feedforward inhibition is present but inert at width 64. The screen remains the default configuration (the twin-locked v15 baseline) |
 | familiar or new, and the quench of the wrong side (physical selection) | `organism._physical_search` | "new" = no register driven past the inhibition: a global novelty signal that raises the spares' excitability (2a) |
 | the acceptance test and the reset loop | `organism._screened_search`, `_physical_search`, `filing.acceptance_bar` | a per-register lighting threshold set by a slow consolidation variable (2c) |
 | the write mask: learning touches only the routed register | `organism._write` | learning follows activity: whatever is lit is written, gated by reward (2b) |

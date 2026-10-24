@@ -155,13 +155,14 @@ the plain name `organism` belongs to an older file there.
 The calibrated constants (acceptance bars, learning rate, window lengths, ...) are named at the top of the file that
 uses them, each with the reason for its value.
 
-### The three configurations with published results
+### The configurations with published results
 
 | configuration | what it is | v15 name (the twin test compares against it) |
 |---|---|---|
 | `selection="screen", beat=True` | the unified organism (DESIGN 11.54-11.57) | `lv-resC-cal-L4-MV583-FEMSGIWSR3` |
 | `selection="screen", beat=False` | screen, no beat (11.52-11.53) | `lv-resC-cal-L4-MV583-FEMSGIWS` |
 | `selection="physical"` | physical selection (11.58) | `lv-resC-cal-L4-MV583-FEMSGIWF` |
+| `selection="physical", gap="decoupled", gap_every_competition=True, encoding_feedback=0.0` (`registers=448, width=64`) | physical selection at size: no screen, 96 cues at 0.942-0.990 on fresh seeds (DESIGN 11.61) | none (new; not in v15) |
 
 
 ## Running experiments

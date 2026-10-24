@@ -7689,3 +7689,30 @@ loop and the rest of the filing remain computed.
 - **Seed 102's shortfall is filing, not selection.** Six cues are answered wrong every time; the rest are right. Each of the six is held by a register whose answer couplings are worn down (strength 0.34-0.80, against 1.6-2.2 for perfectly recalled cues), and five of the six have a duplicate register with a nearly equal key match (0.97 against 0.98) storing a different answer. Seed 102 also had the most evidence-gate refiles (1,013) and held 142 registers for 96 cues. This is the duplicate and answer-weakening churn of the filing rules (LEDGER findings 2-3), the next lever after selection.
 - **At 24 cues the feedback gate changes little** (0.965 / 0.955 against 0.951 / 1.000 with the gap alone): the echo runaway needs many stored memories.
 - Wave 2 (fresh seeds 281-288) started at 10:12.
+
+**d282 wave 2, THE CLAIM: PASSES** (fresh seeds 281-288; results/d282fresh/claims_d282.txt, scored by
+score_d282.py exactly as preregistered).
+
+| seed | accuracy (A96) | shuffled null | accuracy - null | training success | registers in use |
+|---|---|---|---|---|---|
+| 281 | 0.951 | 0.223 | 0.73 | 0.742 | 140 |
+| 282 | 0.983 | 0.213 | 0.77 | 0.799 | 128 |
+| 283 | 0.985 | 0.197 | 0.79 | 0.756 | 141 |
+| 284 | 0.977 | 0.196 | 0.78 | 0.774 | 143 |
+| 285 | 0.990 | 0.236 | 0.75 | 0.806 | 136 |
+| 286 | 0.942 | 0.282 | 0.66 | 0.721 | 144 |
+| 287 | 0.978 | 0.194 | 0.78 | 0.808 | 128 |
+| 288 | 0.987 | 0.279 | 0.71 | 0.765 | 143 |
+
+C1 (accuracy >= 0.90) 8/8; C2 (null <= 0.35) 8/8; C3 (gap >= 0.50) 8/8. **CLAIM PASSES.** Mean accuracy 0.974
+(the screen at this size, 11.53: 0.965-0.989; the as-built physical organism, d279: 0.26). No search accepted nobody
+on any seed; resets 0.02-0.03 per search; 2.3 hours per job on 8 workers.
+
+**What is now supported.** At 448 registers (1,024 oscillators, width 64), the choice of which memory answers a cue
+needs no computed ranking. Lit-only lateral inhibition selects, given two broadcast gates on the sensory couplings:
+both directions off during the gap between cues (GapClearance.lean: a fixed-depth gap must fail on a large body), and
+the register -> sensory half off while registers compete (stops the echo). LEDGER.md moves the screen out of
+"computed" for this configuration. **What is not:** the familiar/new decision, the acceptance test, the reset loop,
+merging, eviction and the evidence gate are still computed; filing quality (124-144 registers for 96 cues; duplicates
+with worn-down answers) is the next limit; the claim is for random cues at width 64 and one size; the beat and the
+Gate's life with physical selection are untested.
