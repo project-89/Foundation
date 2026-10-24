@@ -7350,3 +7350,33 @@ and no screen, IWS with the scaffold's screen).
    - Trace the width-16 learning failures: which searches fail, and how much of the inhibition comes from quenched
      registers.
 
+
+## 11.59 The clean organism (experiments/lm_core/organism/; v15 frozen as the record)
+
+Michael (2026-10-23): "cleanup and simplification. Cut a checkpoint. Migrate code into clean files without flags."
+After the checkpoint (nursery-checkpoint-2026-10-23, pushed with main 10b051d9c), the current organism was flattened
+into one package.
+- **The package:** experiments/lm_core/organism/. It has body.py, substrate.py, kernel.py, organism.py (one
+  `Organism` class, 669 lines), tests/test_twin.py, README.md, LEDGER.md (physics / broadcast / controller per
+  mechanism) and RESULTS.md (claims and pointers).
+- **The parameters:** registers, width, `selection = "screen" | "physical"`, `beat`, screen_k, the feedforward
+  inhibition's gain and floor, and the clear's depth. The calibrated constants are named and cite their sections.
+  There are no feature flags.
+- **Bit-for-bit equal to the v15 arms** it came from, driven through the same v15 protocol code. Outputs, couplings,
+  dynamical state, rng state and filing records are all identical:
+  - unified (screen, beat) vs FEMSGIWSR3: part_life and part_chain at 96 per cue, seed 241, width 16, R16;
+  - screen vs FEMSGIWS: ladder A24, R64;
+  - physical vs FEMSGIWF: width 64, R64, ladder A24;
+  - the supervised protocol.
+  The flattening was done by an agent; the twin test was re-run independently, and all four cases pass.
+- **Removed as dead for these arms:** the prototype table, hard gating, the triad, the unrouted beats and fatigue, the
+  older filing and gate variants, the dense duplicates of the local bookkeeping, detuning, the numpy loops and body
+  inhibition.
+- **v15 behaviours found while flattening, kept for bit-identity** (LEDGER.md lists them):
+  - the free gap runs in encoding mode with only the last race set simulated;
+  - gate_life's idle delay simulates only the last race set;
+  - a refiled trial still updates the original register's recurrence record.
+
+  These are candidates for deliberate, documented changes in the organism's next version.
+- **From here, new mechanisms are built on `Organism`, not on v15's mixins.** Every change that alters behaviour is
+  measured against the twin-locked baseline.

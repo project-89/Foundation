@@ -1,0 +1,51 @@
+# What the organism has shown
+
+These are the claims supported on fresh seeds under preregistration, and the development results that are not claims.
+Each points to its DESIGN section (experiments/lm_core/nursery_gate_v0/v15/DESIGN.md) and artifacts
+(nursery_gate_v0/v09/artifacts/v014_dev/).
+- Supported claims were preregistered (prediction and bar committed before any test job), run on fresh seeds never
+  used before, and compared with a matched null.
+- Development results come from dev seeds and are not claims.
+
+## Supported claims (fresh seeds, preregistered)
+
+| DESIGN | claim | seeds | artifacts |
+|---|---|---|---|
+| 11.50 | The organism carries a computation through its own trajectory (x -> o -> a): the routed beat passes R6 as a Gate rung, with no loss elsewhere | 241-256 (R6 8/8 and 7/8) | d264_gate_routed_beat |
+| 11.53, claim 1 | With the screen, the memory scales to 1,024 oscillators: at 448 registers it learns 96 cues by reward alone and recalls them (0.965-0.989). Without the screen the same memory is found far less often (0.55-0.64); with uninformative rewards it stays at chance (0.23-0.33). Lived at that size, it keeps its memories through a kill and restart and through learning a second set | 257-264 (8/8 each) | d273_prereg |
+| 11.53, claim 2 | At 1,024 oscillators it learns 384 cues by reward alone (0.970-0.983, 390-398 registers carved) | 257-264 (8/8) | d273_prereg |
+| 11.57 | The unified organism (screen, lit-only inhibition, the between-item clear and the routed beat in one body) passes the Gate's learning, retention, second-set and one-hop-thought rungs together (R1, R2, R3, R4, A12 as rungs in both halves; R6 in one half, 7/8 in the other), losing nothing the routed-beat organism had | 265-280 | d276_gate_unified |
+
+These are the unified organism's own results: `Organism(selection="screen", beat=True)` reproduces v15's
+FEMSGIWSR3 bit for bit (tests/test_twin.py).
+
+Earlier legs' supported claims (Gate sentence 1, narrowed, v0.13; retention under the evidence gate, 11.32) are
+recorded in the v0.10-v0.15 DESIGN files.
+
+## Development results (no claim)
+
+| DESIGN | result |
+|---|---|
+| 11.52 | The recall race fails in a crowd. The memory is stored, but the race cannot find it: a clear too shallow for lit-only inhibition at size, then crowding. The top-2 screen recovers 0.95 |
+| 11.52 | The fast organism: the compiled kernel and local bookkeeping give identical results at 16 ms per learning presentation at 1,024 oscillators (from 2,100 ms) |
+| 11.55 | The unified organism on dev seeds 241-248: R1-R4, R6 and A12 all 8/8 (the routed-beat organism had R4 2/8) |
+| 11.56 | The mouth holds its last answer for at least 1,000 time units, through every clear: phase survives amplitude collapse. Reawakening of the memory itself is small (+0.03 to +0.26), with its carrier unresolved |
+| 11.58 | Physical selection (feedforward inhibition plus the clear at depth 8): recalls the same memory at 0.918 against the screen's 0.975 (4 seeds). Learning with it and no screen gives 0.96 at width 64 with 64 registers (the screen gives 0.99), and 0.74 at width 16 (less selective keys narrow the ridge's window) |
+
+## Open problems (fail at every size)
+
+- **Revision:** R5, switching when a rule changes. 0/8 within 10 trials; the new answer comes after 20-40 trials of
+  practice.
+- **Composition:** G2. Below chance (0.00-0.03), because slots share no structure. The plan's route is a shared rule
+  organ (11.54 section 6c).
+- **Capacity late in a life:** R6_life. 16 registers run out.
+- **Multi-hop thought, continuous operation, and trajectory memory:** 11.54 sections 4-5; RESONANT_ORGANISM.md.
+
+## Lean (Foundation/Rung0_Substrate, in the build since 2026-10-23, 980 nodes)
+
+- **FeedforwardScreen.lean:** physical selection admits at most k at any size, reads shares, and is shut by a crowd;
+  driven by the drive above a floor it admits a lone match alone. The ridge: an exact gain window.
+- **PowerLawTraceBank.lean:** a log-spaced bank of fading traces separates every lag up to its slowest timescale by
+  1/(e b (j+1)), within e b of the ceiling no single trace can beat.
+- **LeakySurpriseGate.lean:** a leaky surprise variable keeps the evidence gate's alpha budget, and reopens after a
+  change iff its saturation exceeds the threshold.
