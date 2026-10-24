@@ -7499,15 +7499,27 @@ organism; dev seeds 101-103; width 64, 448 registers; no claim).
    register lit last. This is why physical selection worked at 64 registers and fails at 448, and why the screen
    never saw it (its silent registers are zeroed, so only 2 registers take part in the loop).
 5. *Why learning collapses with 96 cues and not 24.* At 500 trials of as-built physical learning: 24 cues, 1.2
-   resets per search and 1.5% of searches accepting nobody; 96 cues, 3.9 and 37%. The likely account (not yet traced
-   race by race; the instrumented d280a runs log it): every learning trial follows a different cue, so each search
-   opens with the previous trial's register lit; it is rejected, quenched by 4 and the race rerun WITHOUT a gap, so
-   it often holds on. With 96 cues the registers are younger when they meet this
+   resets per search and 1.5% of searches accepting nobody; 96 cues, 3.9 and 37%. Traced race by race in the
+   instrumented as-built run (A24, seed 101, 448 registers; recall 0.830, d279's range): the FIRST race of 64.8% of
+   the 2,304 learning searches was won by the previous trial's register (which was also this cue's home in only 5% of
+   those); the home won the first race in 28.6%. After a rejection the same register won the re-race 31.3% of the
+   time (2,868 re-races): a reset quench of 4 is worth about 2 in drive against drives of 3-25 (DrivenLighting.lean,
+   relight_of_strong_drive; 11.26 saw the same). So every learning search opens with the previous trial's register
+   lit, and the rejections pile up. With 96 cues the registers are younger when they meet this
    (3.9 presentations each at trial 500, against 9.9 with 24 cues), their keys are nearer the acceptance bar, and the
    rejections compound until the 8 resets run out.
 
-**Lean.** `Foundation/Rung0_Substrate/GapClearance.lean` (4 theorems, kernel-checked, standard axioms only; checked
-with `lake env lean` against the build mirror, not yet imported into Foundation.lean):
+**Lean.** Two modules, kernel-checked, standard axioms only, imported into Foundation (integration cc67a766d /
+cf3f7da86: registry 989 nodes, gen_views OK, foundationctl check --strict PASS, views current).
+`Foundation/Rung0_Substrate/DrivenLighting.lean`, the bridge from the oscillator to the screen's static model:
+- `lit_iff_drive`: a driven bistable hidden unit under extra decay I > 1/4 is above its switching amplitude r_th iff
+  its drive exceeds r_th I (its steady response is strictly increasing there: phi_strictMono).
+- `lit_iff_drive_quenched`: a quench of q is a decay of q, so a quenched unit lights iff its drive exceeds
+  r_th (I + q).
+- `relight_of_strong_drive`: a rejected register whose drive still beats r_th (I + q) lights again (point 5).
+- `held_out_below`: a unit driven below r_th times its inhibition stays unlit; a lit winner (lateral inhibition
+  about 43 at power 6) holds out every rival driven below about 23 (incumbency, 11.35).
+`Foundation/Rung0_Substrate/GapClearance.lean`:
 - `gap_energy_decays`: if the cross terms are bounded by s and s^2 <= (a - c)(b - c), c <= a, b, every state's energy
   falls at rate at least 2c, at any number of units.
 - `decoupled_gap_decays`: with the sensory <-> register couplings switched off, at least 2 min(a, b), whatever the
