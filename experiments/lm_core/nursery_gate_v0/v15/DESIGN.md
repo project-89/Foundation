@@ -6315,6 +6315,21 @@ Reading:
 - **Stage 2** runs IW (with G at 64 as the reference) at width 64: does a wider, more selective sense layer reduce
   the duplicates? Launched 2026-10-23 01:15 (d266_scale64).
 
+**Stage 2 results** (d266_scale64/score.txt; 40 jobs; dev seeds 101-104; width 64; frozen evaluation, chance 0.25).
+
+| arm, registers | A24 | A96 |
+|---|---|---|
+| G (body inhibition), 64 | 1.00 | 0.25 |
+| IW, 16 | 0.38 | 0.26 |
+| IW, 64 | 0.49 | 0.39 |
+| IW, 448 (1,024 oscillators) | 0.51 | 0.26 |
+
+Lives: IW at 64 registers, A 0.50, B 0.42, revision 0.12; at 448, A 0.67, B 0.39, revision 0.00.
+- **Wider senses do not rescue IW at scale.** With duplicates fewer at width 64, the recall race still fails in a
+  crowd.
+- G holds 24 cues at 64 registers (1.00) and none of 96.
+- 11.52 diagnoses why and fixes it (the screen); 11.53 confirms the fix on fresh seeds.
+
 ## 11.52 The memory is there; the race cannot find it. Screen then race, and a fast large organism (dev seeds 101-104, no claim)
 
 Michael (2026-10-23): "lets design growth. And we should think through what scaling looks like for a fast large
