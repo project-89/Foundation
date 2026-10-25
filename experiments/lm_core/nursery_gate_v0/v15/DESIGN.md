@@ -8215,3 +8215,21 @@ by surprise for the writes that follow an opening (unexpected uncertainty raises
 (the boost acts only after an opening); seed 101's new answer reaches usable strength after its first rewards, so R5's
 thresholds are met on 4 of 4. Caveat recorded now: this is the sixth revision variant tried on the same four dev seeds;
 whatever arm is chosen must be preregistered and tested on fresh seeds before any R5 claim.
+
+**d291 outcome (10:21-10:32): the expectation FAILED.** R1-R4 intact. New rule after 10 trials (rewards in the 10) /
+20 / 40, seeds 101 / 102 / 103 / 104:
+
+| organism (d290's best arm +) | 101 | 102 | 103 | 104 | R5 thresholds |
+|---|---|---|---|---|---|
+| surprise_boost 3 | 0.08 (0) / 0.00 / 0.00 | 1.00 (7) / 1.00 / 1.00 | 0.08 (1) / 0.17 / 1.00 | 0.21 (1) / 0.92 / 1.00 | 1/4 |
+| surprise_boost 5 | 0.08 (0) / 0.00 / 0.00 | 1.00 (7) / 1.00 / 1.00 | 0.00 (1) / 0.12 / 0.96 | 0.04 (2) / 0.00 / 1.00 | 1/4 |
+
+**What this says about R5 and about the method.** Seed 101 never finds the new action within the 10 trials, so a boost
+has nothing to act on. Seeds 103 and 104 swing between 0.75 (d290) and 0.00-0.21 here with a change that only acts
+after a reward: their outcome is decided by whether random exploration hits the new action in the few trials left
+after the gate opens. Within R5's 10 trials the gate needs 2-7 failures to open (more for a register with a history of
+training-time failures), leaving 3-8 trials of exploration at about 1 in 4 per try. **Four dev seeds cannot rank
+revision variants** (d290's 3/4 is within this lottery's spread). From here: (1) score R5 variants on many seeds
+(16 or more per arm: a Gate life at 64 registers costs about 5.5 minutes per seed); (2) structural levers that remove
+the lottery: systematic exploration (the mouth avoids the last failed pattern for a while, e.g. short-term adaptation
+of mouth units, so 4 actions take at most 3 tries) and a faster opening for a cue that fails consistently.
