@@ -8103,3 +8103,26 @@ before d284's training results: the probe found gap 50 and race 200 lossless for
 tuning window (where Hebbian keys learn) nor the recall and learning runs, and d284's T1 runs on seeds 101-102 are the
 matching baseline (Hebbian keys, computed familiarity, same timing). If T1 itself costs accuracy in d284, d285 is
 compared with T1, not with v15 timing.
+
+**d284 wave B, training with shorter windows (06:20-08:07; Hebbian keys, A96, 448 registers; results/training).**
+
+| timing (gap, race, recall, learning runs; rate) | seed 101 | seed 102 | hours per job |
+|---|---|---|---|
+| v15: 100, 800, 800, 800; 0.05 (d283 dev) | 0.997 | 0.965 | 2.48 / 2.44 |
+| T1: 50, 200, 800, 800; 0.05 | 0.967 | 0.973 | 1.67 / 1.68 |
+| T2: 50, 200, 400, 800; 0.05 | 0.891 | 0.890 | 1.23 / 1.20 |
+| T4: 50, 200, 800, 400; 0.10 | 0.722 | 0.691 | 1.19 / 1.19 |
+| T3c: 50, 200, 400, 400; 0.10 | 0.273 | 0.741 | 0.78 / 0.89 |
+
+- **Reading tolerates short windows; learning does not.** The same recall of 400 that read trained bodies losslessly
+  (wave A) costs 0.07-0.11 when the organism must learn with it: a young answer is weak, so it turns the mouth slowly
+  (Adler: time scales as 1/g) and reads during learning fail, which withholds rewards. Shorter learning runs at a
+  doubled rate cost 0.25-0.27, and both together collapse (seed 101: training success rose to 0.555 by the third
+  eighth, then fell to 0.27, with 200 registers in use, 2,718 refiles and 1,922 holds against 136, 638 and 458 at v15
+  timing: failures feed the evidence gate's refiling, which spreads cues over duplicates).
+- **T1 (gap 50, race 200) is 1.48x faster** (with the zero-block skip) and costs -0.030 on seed 101, +0.008 on seed
+  102 (mean -0.011). By the rule set before the runs (within 0.02 on both seeds) it is NOT adopted; d285, launched with
+  T1 before these results, is compared with these T1 runs (0.967, 0.973), as committed at its launch.
+- **What would make learning faster without shortening it:** the windows learning needs are set by weak young answers
+  (recall) and by the finite-time EP response (learning runs). Candidates: run several seeds as copies in one step
+  loop (batching; same physics), or a GPU. The zero-block skip (exact, 21%) is kept.
