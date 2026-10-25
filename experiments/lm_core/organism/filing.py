@@ -78,6 +78,15 @@ ACCEPT_BAR_YOUNG = 0.401
 ACCEPT_BAR_MATURE = 0.583
 MATURE_AFTER = 8                 # presentations after which a register is mature (11.23)
 
+# MATURITY FROM THE TRACE (maturity="trace", 2026-10-25, DESIGN 11.64). With keys learned by the Hebbian trace
+# (keys.py), each accepted presentation adds one hearing to the register's trace, so the trace's size counts them
+# (TraceMaturity.lean). Measured on the four d283 development bodies: trace size and presentation count correlate at
+# 1.000 and a hearing adds a median of 146 (p10 144). A register's EFFECTIVE COUNT is (trace size - birth size) /
+# HEARING_SIZE, and it is mature when that reaches MATURE_AFTER: the separating threshold of 11.64 (young at most
+# 1,142, mature at least 1,233; 8 hearings = 1,170).
+HEARING_SIZE = 146.0
+MATURITIES = ("count", "trace")
+
 # The typical (median) match a register has with ITS OWN cue, by how many presentations it has accepted (11.31). The
 # evidence gate (below) and the routed beat (organism.py) use it to ask "does this cue look like this register's own
 # cue?". For a register with n presentations, the code takes the largest median among the ages not above n; the
@@ -126,6 +135,8 @@ REFILE = "refile"    # the cue was probably never this register's: undo, and fil
 class Filing:
     """The filing records of one organism, and the rules that use them (see the top of this file)."""
 
+    maturity = "count"          # "count": maturity from the presentation count (v15); "trace": from the Hebbian trace
+
     def __init__(self, body, action_codes):
         self.body = body
         self.action_codes = action_codes
@@ -143,8 +154,20 @@ class Filing:
     # =================================================================================================================
     # Simple questions
     # =================================================================================================================
+    def effective_count(self, m, presentations=None, key_weight=None):
+        """How established register m is: its presentation count, or with maturity="trace" the number of hearings its
+        trace holds, (trace size - birth size) / HEARING_SIZE. `presentations` / `key_weight`: read these records
+        instead of the current ones (the evidence gate reads the snapshot from before the trial)."""
+        if self.maturity == "trace":
+            weights = self.body.key_weight if key_weight is None else key_weight
+            units = self.body.register_units(m) - self.body.first_hidden
+            return max(float(np.mean(weights[units])) - birth_trace(self.body.width), 0.0) / HEARING_SIZE
+        return int((self.presentations if presentations is None else presentations)[m])
+
     def acceptance_bar(self, m):
         """The key match register m's winner must reach to be accepted: the young bar, or the mature one."""
+        if self.maturity == "trace":
+            return ACCEPT_BAR_MATURE if self.is_mature(m) else ACCEPT_BAR_YOUNG
         return ACCEPT_BAR_MATURE if self.presentations[m] >= MATURE_AFTER else ACCEPT_BAR_YOUNG
 
     def spares(self, excluded):
@@ -152,6 +175,8 @@ class Filing:
         return [m for m in np.flatnonzero(~self.in_use) if m not in excluded]
 
     def is_mature(self, m):
+        if self.maturity == "trace":
+            return self.effective_count(m) >= MATURE_AFTER
         return self.presentations[m] >= MATURE_AFTER
 
     def count_event(self, name):
@@ -212,7 +237,7 @@ class Filing:
             i, j = np.unravel_index(int(np.argmax(np.where(qualifies, overlap, -np.inf))), overlap.shape)
             a, b = int(in_use[i]), int(in_use[j])
             # the register with more presentations survives; the other is merged into it
-            survivor, merged = (a, b) if self.presentations[a] >= self.presentations[b] else (b, a)
+            survivor, merged = (a, b) if self.effective_count(a) >= self.effective_count(b) else (b, a)
             self._merge(survivor, merged)
 
     def stored_answer(self, C, register_units):
@@ -242,7 +267,10 @@ class Filing:
         units_s, units_m = body.register_units(survivor), body.register_units(merged)
         sensory = np.arange(body.width)
         keys_s, keys_m = body.C[np.ix_(units_s, sensory)], body.C[np.ix_(units_m, sensory)]
-        n_s, n_m = int(self.presentations[survivor]), int(self.presentations[merged])
+        if self.maturity == "trace":
+            n_s, n_m = self.effective_count(survivor), self.effective_count(merged)
+        else:
+            n_s, n_m = int(self.presentations[survivor]), int(self.presentations[merged])
         new = np.empty_like(keys_s)
         for i, row in enumerate(keys_s):
             # each of the merged register's rows, rotated to line up with this row of the survivor's key
@@ -262,7 +290,7 @@ class Filing:
             first = body.first_hidden
             body.key_weight[units_s - first] += body.key_weight[units_m - first].mean()
             body.key_weight[units_m - first] = birth_trace(body.width)
-        self.presentations[survivor] = n_s + n_m
+        self.presentations[survivor] = int(self.presentations[survivor]) + int(self.presentations[merged])
         self.presentations[merged] = 0
         self.in_use[merged] = False
         self.count_event("merges")
@@ -288,10 +316,10 @@ class Filing:
             return
         stale_after = max(STALE_FLOOR, int(2 * np.median(self.recent_intervals)))
         candidates = [m for m in range(self.body.registers)
-                      if self.in_use[m] and self.presentations[m] < MATURE_AFTER
+                      if self.in_use[m] and not self.is_mature(m)
                       and self.clock - self.last_used[m] >= stale_after]
         if candidates:
-            stalest = max(candidates, key=lambda m: (self.clock - self.last_used[m], -int(self.presentations[m])))
+            stalest = max(candidates, key=lambda m: (self.clock - self.last_used[m], -self.effective_count(m)))
             self.count_event("evictions")
             self.free(stalest)
 
@@ -374,7 +402,8 @@ class Filing:
         if snapshot is None or not accepted:
             return KEEP
         C_before, presentations_before, in_use_before = snapshot
-        if not in_use_before[register] or presentations_before[register] < MATURE_AFTER:
+        n_before = self.effective_count(register, presentations_before, getattr(self, "snapshot_key_weight", None))
+        if not in_use_before[register] or n_before < MATURE_AFTER:
             return KEEP                                                     # not mature before this trial
         record = self.evidence.setdefault(register, EvidenceRecord())
         if rewarded:
@@ -382,7 +411,7 @@ class Filing:
             return KEEP
         cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
         match = key_match(C_before, self.body.register_units(register), self.body.width, cue, mask)
-        if match >= own_cue_median_match(presentations_before[register]):
+        if match >= own_cue_median_match(n_before):
             # (b): this looks like the register's own cue. Weigh the evidence.
             eps = (record.failures + 1.0) / (record.trials + 2.0)
             record.surprise += min(np.log(1.0 / eps), 0.5 * np.log(1.0 / FALSE_REVISION_BUDGET))

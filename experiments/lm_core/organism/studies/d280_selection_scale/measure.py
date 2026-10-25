@@ -221,11 +221,21 @@ def crowd_vs_stored(org, world, cues, sizes):
 # =====================================================================================================================
 # TRAIN
 # =====================================================================================================================
+def timing_of(args):
+    """The trial's phase lengths from the command line (organism.Timing; unset = v15's)."""
+    t = O.V15_TIMING
+    return O.Timing(gap=args.gap_steps or t.gap, race=args.race or t.race, recall=args.recall or t.recall,
+                    learn=args.learn or t.learn, record=args.record or t.record,
+                    record_every=args.record_every or t.record_every, tune=args.tune or t.tune)
+
+
 def train(args):
     world = make_bandit_world(args.seed, n_ladder_max=max(POOL, args.cues))
     org = Organism(world.action_codes, seed=args.seed, tag=args.cues, registers=args.registers, width=WIDTH,
                    selection=args.selection, gap=args.gap, gap_every_competition=args.gap_every,
-                   feedforward_gain=args.gain, encoding_feedback=args.feedback, tuning=args.tuning)
+                   feedforward_gain=args.gain, encoding_feedback=args.feedback, tuning=args.tuning,
+                   timing=timing_of(args), familiarity=args.familiarity, maturity=args.maturity,
+                   learning_rate=args.learning_rate or O.LEARNING_RATE)
     # the shuffled null (v15 scale_study.ladder, shuffled=True): rewards that carry no information, p 0.25 whatever
     # the answer, from their own stream
     shuffled = np.random.default_rng([args.seed, 8, args.cues]) if args.shuffled else None
@@ -242,6 +252,10 @@ def train(args):
     tag = (f"{args.selection}" + ("" if args.gap == "as_built" else f"-{args.gap}") + ("-every" if args.gap_every else "")
            + ("" if args.gain == GAIN else f"-g{args.gain:g}") + ("" if args.feedback == 1.0 else f"-fb{args.feedback:g}")
            + {"computed": "", "hebbian": "-hebb", "hebbian_always": "-hebbA"}[args.tuning]
+           + ("" if timing_of(args) == O.V15_TIMING else "-t" + ".".join(str(x) for x in timing_of(args)))
+           + ("" if args.familiarity == "computed" else f"-f{args.familiarity}")
+           + ("" if args.maturity == "count" else f"-m{args.maturity}")
+           + ("" if not args.learning_rate or args.learning_rate == O.LEARNING_RATE else f"-lr{args.learning_rate:g}")
            + ("" if args.registers == REGISTERS else f"_R{args.registers}") + ("_shuffled" if args.shuffled else "")
            + f"_A{args.cues}_{args.seed}")
     os.makedirs(BODIES, exist_ok=True)
@@ -265,6 +279,8 @@ def train(args):
     out = {"seed": args.seed, "cues": args.cues, "selection": args.selection, "registers": args.registers,
            "gap": args.gap, "gap_every_competition": args.gap_every, "shuffled": args.shuffled,
            "feedforward_gain": args.gain, "encoding_feedback": args.feedback, "tuning": args.tuning,
+           "timing": dict(timing_of(args)._asdict()), "familiarity": args.familiarity, "maturity": args.maturity,
+           "learning_rate": args.learning_rate or O.LEARNING_RATE,
            "trials_run": len(order_run),
            "trials_total": len(order), "train_seconds": round(seconds, 1),
            "train_success": float(np.mean([r[1] for r in trials])),
@@ -412,6 +428,11 @@ def main():
     t.add_argument("--feedback", type=float, default=1.0, help="encoding feedback gate (register -> sensory scale)")
     t.add_argument("--tuning", choices=("computed", "hebbian", "hebbian_always"), default="computed",
                    help="how keys learn (organism.py, TUNINGS)")
+    t.add_argument("--familiarity", choices=("computed", "race"), default="computed")
+    t.add_argument("--maturity", choices=("count", "trace"), default="count")
+    t.add_argument("--learning-rate", type=float, default=0.0, help="EP write size (0 = organism.LEARNING_RATE)")
+    for name in ("gap-steps", "race", "recall", "learn", "record", "record-every", "tune"):
+        t.add_argument(f"--{name}", type=int, default=0, help="phase length in steps (organism.Timing; 0 = v15)")
     r = sub.add_parser("read")
     r.add_argument("--body", required=True)
     r.add_argument("--seed", type=int, required=True)

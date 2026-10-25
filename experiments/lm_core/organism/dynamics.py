@@ -152,7 +152,8 @@ CHUNK = 512          # steps of noise drawn at once: bounds the memory used, wit
 def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
            excitability, cubic, quintic, drive, lateral_rate, lit_threshold, frozen_field, field_is_frozen, dt,
            noise, noise_size, amp_max, steps_before, record_every, records, n_recorded, feedforward_gain,
-           feedforward_floor, key_row_norms, plasticity, key_length, key_weight, feedback_scale, tuned):
+           feedforward_floor, key_row_norms, plasticity, key_length, key_weight, feedback_scale, tuned,
+           use_sensory_from_hidden, use_mouth_from_hidden, use_hidden_from_sensory, use_hidden_from_mouth):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -169,7 +170,11 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
 
     With plasticity > 0 (THE HEBBIAN TRACE above), lit hidden units' key rows (hidden_from_sensory) and their mirror
     columns (sensory_from_hidden, times feedback_scale) are changed in place after each step, key_weight holds the
-    trace sizes, and tuned[k] is set for every hidden unit whose key changed."""
+    trace sizes, and tuned[k] is set for every hidden unit whose key changed.
+
+    The four use_* flags say which coupling blocks are switched on in this run. A block switched off (scaled by 0:
+    encoding mode, the encoding feedback gate, a decoupled gap) is all zeros, and its sums are skipped: adding zeros
+    changes nothing, so the result is the same, only faster."""
     n_copies, n_units = state.shape
     n_sensory, n_mouth = sensory_from_hidden.shape[0], mouth_from_hidden.shape[0]
     first_hidden = n_sensory + n_mouth
@@ -189,22 +194,26 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                 push[i] = (excitability[b, i] + cubic[i] * a2 - quintic[i] * a2 * a2) * z + drive[b, i]
 
             # ---- 2. the couplings: what the other units do to each unit -------------------------------------------
-            for i in range(n_sensory):                                           # hidden -> sensory
-                acc = 0j
-                for k in range(n_hidden):
-                    acc += sensory_from_hidden[i, k] * state[b, first_hidden + k]
-                push[i] += acc
-            for i in range(n_mouth):                                             # hidden -> mouth (the answers)
-                acc = 0j
-                for k in range(n_hidden):
-                    acc += mouth_from_hidden[i, k] * state[b, first_hidden + k]
-                push[n_sensory + i] += acc
+            if use_sensory_from_hidden:
+                for i in range(n_sensory):                                       # hidden -> sensory
+                    acc = 0j
+                    for k in range(n_hidden):
+                        acc += sensory_from_hidden[i, k] * state[b, first_hidden + k]
+                    push[i] += acc
+            if use_mouth_from_hidden:
+                for i in range(n_mouth):                                         # hidden -> mouth (the answers)
+                    acc = 0j
+                    for k in range(n_hidden):
+                        acc += mouth_from_hidden[i, k] * state[b, first_hidden + k]
+                    push[n_sensory + i] += acc
             for k in range(n_hidden):                                            # sensory, mouth and own register
                 acc = 0j                                                         #   -> hidden unit k
-                for j in range(n_sensory):
-                    acc += hidden_from_sensory[k, j] * state[b, j]
-                for j in range(n_mouth):
-                    acc += hidden_from_mouth[k, j] * state[b, n_sensory + j]
+                if use_hidden_from_sensory:
+                    for j in range(n_sensory):
+                        acc += hidden_from_sensory[k, j] * state[b, j]
+                if use_hidden_from_mouth:
+                    for j in range(n_mouth):
+                        acc += hidden_from_mouth[k, j] * state[b, n_sensory + j]
                 m = k // per_register                                            # k's register (among the simulated)
                 a = k - m * per_register                                         # k's position inside it
                 for q in range(per_register):
@@ -416,7 +425,10 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
                             DT, noise, noise_size, AMP_MAX, done, record_every, records, n_recorded,
                             float(substrate.feedforward_gain), float(substrate.feedforward_floor), key_row_norms,
                             plasticity, float(substrate.key_length),
-                            key_weight, float(substrate.sensory_feedback_scale), tuned)
+                            key_weight, float(substrate.sensory_feedback_scale), tuned,
+                            bool(substrate.sensory_hidden_scale != 0.0 and substrate.sensory_feedback_scale != 0.0),
+                            bool(substrate.mouth_hidden_scale != 0.0), bool(substrate.sensory_hidden_scale != 0.0),
+                            bool(substrate.mouth_hidden_scale != 0.0))
         done += n
 
     # Write the keys the trace changed back into the couplings (both halves: the mirror is the true conjugate, not the

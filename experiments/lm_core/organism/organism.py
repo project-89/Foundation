@@ -130,7 +130,8 @@ import numpy as np
 from . import keys
 from .body import (EXCITABILITY_HIDDEN, EXCITABILITY_IO, Body, enforce_coupling_rules_on, pair_correlations,
                    random_start_state, read_mouth)
-from .filing import ACCEPT_BAR_MATURE, HOLD, KEEP, MATURE_AFTER, REFILE, Filing, own_cue_median_match
+from .filing import (ACCEPT_BAR_MATURE, HOLD, KEEP, MATURE_AFTER, MATURITIES, REFILE, Filing,
+                     own_cue_median_match)
 from .measurements import Measurements
 from .substrate import Substrate
 
@@ -141,6 +142,27 @@ GAP = 100              # the quiet gap before each presentation
 WINDOW = 800           # one competition, one recall, one learning run: long enough for the body to settle
 RECORD = 200           # of each window, the last 200 steps are recorded (the settled part) ...
 RECORD_EVERY = 4       # ... one sample every 4 steps: 50 samples per window
+
+
+class Timing(NamedTuple):
+    """The length of each phase of a trial, in steps (2026-10-25, DESIGN 11.63). The defaults are v15's.
+        gap      the quiet gap before a competition
+        race     one competition (the search's window)
+        recall   the recall window (and a read on a given register)
+        learn    each of the two learning runs of equilibrium propagation
+        record   the recorded end of every window (must not exceed any window)
+        record_every   one sample every this many steps of the recorded end
+        tune     the tuning window (tuning="hebbian")"""
+    gap: int = 100
+    race: int = 800
+    recall: int = 800
+    learn: int = 800
+    record: int = 200
+    record_every: int = 4
+    tune: int = 200
+
+
+V15_TIMING = Timing()
 
 # ---------------------------------------------------------------------------------------------------------------------
 # THE GAP. During it, every sensory and hidden unit's excitability is lowered by the clear depth. Lit registers and the
@@ -254,6 +276,23 @@ ANSWER_WEAKENING = 0.5      # the failure rule: a wrong register's answer coupli
 # first tuning window (a trace of size about TRACE_RATE x 1.3 x 14 x 2 = 140 at width 64) all but replaces it.
 # ---------------------------------------------------------------------------------------------------------------------
 TUNINGS = ("computed", "hebbian", "hebbian_always")
+
+# ---------------------------------------------------------------------------------------------------------------------
+# FAMILIAR OR NEW: `familiarity` (2026-10-25, DESIGN 11.64; physical selection only).
+#   "computed"  v15: before the race, the computer checks EVERY register in use ("does any key match this cue up to
+#               its acceptance bar?"); familiar: the spares are quenched; new: the registers in use are quenched; then
+#               the race, the acceptance test, and up to MAX_RESETS re-races, each quenching the rejected winner.
+#   "race"      the race asks the question. One race among all registers (nothing quenched but excluded ones); the
+#               winner is the register the cue drives hardest. Familiar iff the winner is in use and passes its own
+#               acceptance bar: then it is accepted. Otherwise the cue is new: if the winner is a spare it is accepted
+#               as the cue's new home; if it is a register in use that falls short of its bar, a NOVELTY broadcast
+#               quenches the registers in use and one more race among the spares picks the home. No scan of the
+#               registers, no reset loop. Still computed: the winner's key match against its bar, and the novelty
+#               quench addressed to the registers in use (with Hebbian keys, the registers whose trace has grown).
+# `maturity` ("count" | "trace", filing.py) says whether a register's maturity comes from its presentation count or
+# from its Hebbian trace's size.
+# ---------------------------------------------------------------------------------------------------------------------
+FAMILIARITIES = ("computed", "race")
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
 TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
 
@@ -282,6 +321,11 @@ class Organism:
         gap_every_competition   also run the gap before each re-competition of a search
         encoding_feedback   scale of the register -> sensory coupling while registers compete (1 = v15)
         tuning          how a key gets its content: "computed" (v15), "hebbian" or "hebbian_always" (TUNINGS above)
+        timing          the length of each phase of a trial (Timing above; default v15's)
+        familiarity     who decides "familiar or new": "computed" (v15) or "race" (FAMILIARITIES above)
+        maturity        a register's maturity from its presentation "count" (v15) or its Hebbian "trace" (filing.py)
+        learning_rate   the size of one equilibrium-propagation write (LEARNING_RATE; with shorter learning runs the
+                        measured response is smaller, DESIGN 11.63)
     """
 
     # Class-level defaults, so organisms pickled before these options existed still load with v15's behaviour.
@@ -289,11 +333,15 @@ class Organism:
     gap_every_competition = False
     encoding_feedback = 1.0
     tuning = "computed"
+    timing = V15_TIMING
+    familiarity = "computed"
+    learning_rate = LEARNING_RATE
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
                  clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0,
-                 tuning="computed"):
+                 tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
+                 learning_rate=LEARNING_RATE):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -304,6 +352,20 @@ class Organism:
         if tuning not in TUNINGS:
             raise ValueError(f"tuning must be one of {TUNINGS}, not {tuning!r}")
         self.tuning = tuning
+        timing = Timing(*timing)
+        if timing.record > min(timing.race, timing.recall, timing.learn) or timing.record < timing.record_every:
+            raise ValueError(f"the recorded end ({timing.record} steps) must fit in every window: {timing}")
+        self.timing = timing
+        if familiarity not in FAMILIARITIES:
+            raise ValueError(f"familiarity must be one of {FAMILIARITIES}, not {familiarity!r}")
+        if familiarity == "race" and selection != "physical":
+            raise ValueError("familiarity='race' needs selection='physical' (the race must include every register)")
+        if maturity not in MATURITIES:
+            raise ValueError(f"maturity must be one of {MATURITIES}, not {maturity!r}")
+        if maturity == "trace" and tuning == "computed":
+            raise ValueError("maturity='trace' needs keys learned by the Hebbian trace (tuning='hebbian')")
+        self.familiarity = familiarity
+        self.learning_rate = float(learning_rate)
         if beat and selection != "screen":
             raise ValueError("the beat is only built for selection='screen' (the version with physical selection "
                              "has not been designed or tested)")
@@ -332,6 +394,7 @@ class Organism:
         self._plastic_search = False                    # tuning="hebbian_always": is a learning search running?
         self._last_competition = None                   # (cue, mask, excitability offset) of the last competition
         self.filing = Filing(body, self.action_codes)
+        self.filing.maturity = maturity
         self.measurements = Measurements()
 
         # What the last search left behind. The windows that follow a search (the recall, the learning runs, a read
@@ -454,7 +517,7 @@ class Organism:
             return
         cue, mask, target_code = np.atleast_2d(cue), np.atleast_2d(mask), np.atleast_2d(target_code)
         change = self._equilibrium_propagation(cue, mask, target_code, self.current_register)
-        rate = LEARNING_RATE * (1.0 if after_success else RATE_AFTER_FAILURE)
+        rate = self.learning_rate * (1.0 if after_success else RATE_AFTER_FAILURE)
         self._write(self.current_register, change * rate)
 
     def weaken_answer(self):
@@ -623,6 +686,8 @@ class Organism:
             winner = self._winner(samples)
             self.search_quench, self.last_search_accepted = quench, True
             return winner
+        if self.familiarity == "race":
+            return self._race_decided_search(cue2, mask2, rng, exclude)
 
         # --- Familiar or new? (the same question as with the screen) ------------------------------------------------
         excluded = exclude
@@ -670,6 +735,39 @@ class Organism:
             winner = self._winner(samples)
         return self._finish_search(winner, accepted, quench, samples, resets, familiar)
 
+    def _race_decided_search(self, cue2, mask2, rng, exclude):
+        """A LEARNING SEARCH WITH familiarity="race" (FAMILIARITIES above): the race decides familiar or new."""
+        body, filing = self.body, self.filing
+        cue, mask = cue2[0], mask2[0]
+        excluded = exclude
+        offset = np.zeros(body.n_units)
+        for m in excluded:
+            offset[body.register_units(m)] -= BRANCH_QUENCH
+        _, samples = self._compete(cue2, mask2, offset, rng, first=True)
+        winner = self._winner(samples)
+        familiar = (bool(filing.in_use[winner]) and winner not in excluded
+                    and keys.key_match(body.C, body.register_units(winner), body.width, cue, mask)
+                    >= filing.acceptance_bar(winner))
+        if familiar:
+            accepted = True
+        elif not filing.in_use[winner] and winner not in excluded:
+            accepted = True                                   # new, and a spare won: the cue's new home
+        else:
+            # new, and a register in use won without passing its bar: the novelty broadcast, then a race of spares
+            filing.count_event("novelty_races")
+            if filing.in_use.all():
+                filing.make_room()
+            if filing.in_use.all():
+                accepted = False
+            else:
+                novelty = offset.copy()
+                for m in np.flatnonzero(filing.in_use):
+                    novelty[body.register_units(m)] -= BRANCH_QUENCH
+                _, samples = self._compete(cue2, mask2, novelty, rng, first=False)
+                winner = self._winner(samples)
+                accepted = not filing.in_use[winner] and winner not in excluded
+        return self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, familiar)
+
     def _finish_search(self, winner, accepted, quench, samples, resets, familiar):
         """The end of a learning search: update the counters, and if the winner was accepted, run its key update
         (keys.py) on the last competition's samples and count the presentation (filing.py)."""
@@ -709,11 +807,12 @@ class Organism:
             self._last_competition = (cue, mask, quench)
             if self._plastic_search:
                 substrate.plasticity = TRACE_RATE
-            substrate.run(WINDOW - RECORD, cue, mask, excitability_offset=quench, rng=rng)
+            t = self.timing
+            substrate.run(t.race - t.record, cue, mask, excitability_offset=quench, rng=rng)
             if self._plastic_search:
                 self._count_tuned(substrate.last_tuned)
-            samples = substrate.run(RECORD, cue, mask, excitability_offset=quench, rng=rng,
-                                    record_every=RECORD_EVERY)
+            samples = substrate.run(t.record, cue, mask, excitability_offset=quench, rng=rng,
+                                    record_every=t.record_every)
             if self._plastic_search:
                 self._count_tuned(substrate.last_tuned)
             return substrate.state.copy(), samples
@@ -733,7 +832,7 @@ class Organism:
         substrate.sensory_feedback_scale = self.encoding_feedback
         substrate.plasticity = TRACE_RATE
         try:
-            substrate.run(TUNE, cue, mask, excitability_offset=quench)
+            substrate.run(self.timing.tune, cue, mask, excitability_offset=quench)
         finally:
             substrate.mouth_hidden_scale = 1.0
             substrate.sensory_feedback_scale = 1.0
@@ -758,7 +857,7 @@ class Organism:
         if self.gap == "decoupled":
             substrate.sensory_hidden_scale = 0.0
         try:
-            substrate.run(GAP, excitability_offset=self._gap_offset(), rng=rng)
+            substrate.run(self.timing.gap, excitability_offset=self._gap_offset(), rng=rng)
         finally:
             substrate.sensory_hidden_scale = 1.0
 
@@ -790,9 +889,11 @@ class Organism:
         from `target`), under the last search's quench, with the mouth connected. Returns (the state at the end, the
         recorded samples). The recall window, the learning runs and read_on_register are all such windows."""
         quench = self.search_quench.copy()
-        self.substrate.run(WINDOW - RECORD, cue, mask, target, nudge, excitability_offset=quench, rng=rng)
-        samples = self.substrate.run(RECORD, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
-                                     record_every=RECORD_EVERY)
+        t = self.timing
+        window = t.learn if target is not None else t.recall
+        self.substrate.run(window - t.record, cue, mask, target, nudge, excitability_offset=quench, rng=rng)
+        samples = self.substrate.run(t.record, cue, mask, target, nudge, excitability_offset=quench, rng=rng,
+                                     record_every=t.record_every)
         return self.substrate.state.copy(), samples
 
     # =================================================================================================================
@@ -911,14 +1012,15 @@ class Organism:
         try:
             substrate.mouth_hidden_scale = ENCODING_SCALE
             try:
-                substrate.run(WINDOW, phases, all_sites, excitability_offset=self.search_quench, rng=rng,
+                substrate.run(self.timing.race, phases, all_sites, excitability_offset=self.search_quench, rng=rng,
                               clamp=strength)
             finally:
                 substrate.mouth_hidden_scale = 1.0
-            substrate.run(WINDOW - RECORD, phases, all_sites, excitability_offset=self.search_quench, rng=rng,
+            t = self.timing
+            substrate.run(t.recall - t.record, phases, all_sites, excitability_offset=self.search_quench, rng=rng,
                           clamp=strength)
-            samples = substrate.run(RECORD, phases, all_sites, excitability_offset=self.search_quench, rng=rng,
-                                    record_every=RECORD_EVERY, clamp=strength)
+            samples = substrate.run(t.record, phases, all_sites, excitability_offset=self.search_quench, rng=rng,
+                                    record_every=t.record_every, clamp=strength)
         finally:
             self.race_set = race_before
             substrate.active_registers = None if race_before is None else np.asarray(race_before, dtype=np.int64)

@@ -7815,3 +7815,106 @@ no re-seeding and no change of metric.
   0.965; whether this is the trace or a different trajectory is not established by one seed.
 - Cost: 2.44-2.48 h per job (computed 2.24-2.30 h): the tuning window adds about 7%.
 - Wave 2 (fresh seeds 289-296: Hebbian, its null, computed control) started 21:37.
+
+## 11.63 How long must each phase of a trial be? (d284; derivation and predictions committed before the probe)
+
+**Why.** A 96-cue run at 448 registers simulates about 28 million steps (2.3-2.5 hours): per learning trial the gap 100,
+the race 800, the tuning window 200, the recall 800 and, after a reward, two learning runs of 800 (seed 281: races
+34% of steps, recalls 27%, learning runs 39%). The windows are v15's, never derived. Michael (2026-10-24): test
+bringing down the steps per cue for the same accuracy. Code: organism.Timing (gap, race, recall, learn, record,
+record_every, tune; defaults v15's) and, separately, the step loop now skips coupling blocks scaled to zero (the mouth
+during races and gaps, the register -> sensory half under the encoding feedback gate, both sensory halves in a
+decoupled gap): same results, fewer sums.
+
+**Derivation (time units; one step is 0.01).**
+- *The gap.* Decoupled, the units fade at their lowered excitability: hidden -8.2, sensory -7. A winner at amplitude 1.7
+  is at 0.03 after 50 steps (the thermal floor at that decay is sqrt(TEMP/7) = 0.085; the switching threshold 0.526).
+  Prediction: a gap of 50 steps loses nothing.
+- *The race.* A sensory unit under the clamp reaches amplitude 2 in about 0.4 (dr/dt = 6 + r - r^3 from 0) and locks
+  its phase at rate CLAMP/r = 3 (Adler, AdlerRelaxation.lean). A register's drive is h = 31.5 x (live match): about 22
+  for the home register, 3.5 for a stranger. As the senses grow (h about 66 t for the home register), the home register
+  crosses the switching amplitude at about t = 0.13, strangers would at about 0.32, by which time the winner (power
+  about 5.8) inhibits every rival by about 42 and holds out any drive below 0.526 x 42 = 22 (DrivenLighting
+  .held_out_below). Prediction: the eventual winner leads every rival by a factor of 2 within 100 steps on at least 99%
+  of cues (median within 50); a race window of 200 steps is ample.
+- *The recall.* The lit register pushes each mouth unit at its answer's phase with a drive of about 0.60 (median over
+  140 in-use registers of the d282 dev seed 101 body; strongest unit's answer row norm 1.46), so a mouth unit (amplitude
+  about 1.1) turns by Adler's law at g = 0.55. The mouth starts where the last answer left it, a different random code,
+  so the per-unit phase errors are spread over the circle: a unit 90 degrees off is within 30 degrees after
+  ln(tan 45 / tan 15) / 0.55 = 2.4 time units, one 170 degrees off after 6.8 (AdlerRelaxation.adler_settled_iff). This
+  matches d239's measurement that the mouth follows in a median of 680 steps (290-830). The read (read_mouth, the best
+  overlap over the 64 units) can be right well before the last unit settles. Predictions: the read settles on its final
+  answer within 300 steps for the median cue and within 700 for 99%; with a recall of 400 the read accuracy drops by
+  at most 0.01; with 200 it drops by several points, first on cues whose answers are weak (the worn-down answers of
+  11.61 have 0.2-0.5 of the drive, so 2-5 times the settling time).
+- *The learning runs.* The nudge on each mouth unit is NUDGE / width = 0.016, far below the answer's drive: the mouth's
+  response to it relaxes at the answer's rate (g about 0.55, 1.8 time units) for an established answer, and grows
+  without relaxing (finite-time response, EPWriteGrowth.firstWrite_lt_equilibrium) for a register with no answer yet.
+  Shortening the unrecorded settle from 600 steps to 200 cuts the response the write measures by about a third for an
+  established answer and by about two thirds for a first write. Prediction: learning runs of 400 steps slow the
+  learning of new memories; whether final accuracy at 96 cues holds is the open question the training runs test.
+
+**The probe (development, no claim; studies/d284_timing/probe.py).** On bodies that have already learned (d282 dev
+seeds 101-104, computed keys; d283 dev seeds 101-104, Hebbian keys): (1) `settle`: one noisy presentation of every cue,
+recording every 10 steps the race (when the winner leads by 2x and stays ahead; when it lights) and the recall (when
+the read settles on its final answer; when the final action's score reaches 90% of its end value); (2) `read`: the
+frozen evaluation with shorter windows: (gap, race, recall) = (50, 800, 800), (100, 200, 800), (100, 100, 800),
+(100, 800, 400), (100, 800, 200), (50, 200, 400), (50, 100, 200).
+
+**Then training (development, seeds 101-102, Hebbian keys, A96, 448 registers):** T1 = gap 50, race 200 (others v15);
+T2 = T1 + recall 400; T3 = T2 + learning runs 400; one more pair chosen from the probe. A setting is adopted for later
+development work only if its accuracy stays within 0.02 of the full-length runs (d283 dev: 0.997, 0.965) on both seeds;
+any claim made with a new timing is preregistered with it.
+
+**Before the probe and the training runs (00:00-00:35, 2026-10-25).**
+- Twin tests against v15, 5/5, after Timing and after the zero-block skip: the defaults are bit-identical. The skip
+  reproduces the Hebbian smoke exactly (success 0.549, 39 registers, 69 resets) in 77 s instead of 97 s.
+- Probe sanity (computed body, seed 101, 8 cues): the eventual winner already leads by 2x and is lit at the first
+  sample, 10 steps into the race (faster than predicted: median 50); the read settles on its final answer by a median
+  of 125 steps (max 240); the final score reaches 90% by a median of 350 (max 490).
+- Smoke tests (seed 101, 64 registers, A24, first 800 trials, Hebbian keys; training success, not accuracy): v15 timing
+  0.549; gap 50 + race 200 + recall 400: 0.456; + learning runs 400: 0.305; the same at learning rate 0.10: 0.475, at
+  0.15: 0.425 (key purity falls to 0.949: equilibrium propagation also writes the keys' rows, and a larger write adds
+  noise to them); recall 800 + learning runs 400 at 0.15: 0.492. Reading: a young answer pulls the mouth weakly, so a
+  shorter recall loses reads during learning (Adler: time scales as 1/g), and a shorter learning run measures a smaller
+  response (finite-time EP); doubling the rate recovers most of the latter. Wave B was therefore changed before any
+  training run to T1 (gap 50, race 200), T2 (T1 + recall 400), T4 (T1 + learning runs 400 at rate 0.10) and T3c (T2 +
+  learning runs 400 at rate 0.10), seeds 101-102.
+
+## 11.64 The next mechanisms into physics: the race decides "familiar or new", and the trace is the maturity (d285 plan)
+
+**What is still computed in a learning search (physical selection, 11.61-11.62).** Before the race the computer scans
+every register in use ("does any key match this cue up to its acceptance bar?") and quenches the wrong side (spares if
+familiar, registers in use if new); after the race it tests the winner against its bar and, if it fails, quenches it
+and re-races (up to 8 times). The bar depends on maturity, a presentation COUNT kept by the computer (8 presentations:
+young bar 0.401, mature bar 0.583; 11.23, 11.38). LEDGER.md lists the scan, the reset loop and the count as owed.
+
+**Maturity is already in the physics.** With Hebbian keys every accepted presentation adds one hearing to the trace, so
+the trace's size counts presentations (TraceMaturity.count_between: n coherent hearings of size at most s_max with a
+component at least a along the cue's direction leave a trace between n a - L and n s_max + L). Measured on the four
+d283 development bodies (448 registers, A96): trace size and presentation count correlate at 1.000 on every body; a
+hearing adds a median 146 (p10 144, p90 228); the largest young trace (7 presentations) is 1,093-1,142 and the smallest
+mature trace (8) is 1,233-1,278. `maturity="trace"` (filing.py): effective count = (trace size - birth size) / 146,
+mature at 8 (a trace of 1,170). It replaces the count everywhere the filing rules read it (the acceptance bar, the
+evidence gate's maturity and its own-cue median, eviction's "young", merging's survivor and weights). The count is
+still kept for the reports.
+
+**The race can ask "familiar or new".** With keys of equal length a register's drive is proportional to its key match
+(FamiliarityGate.lean), so the race lights the best match (11.61: one register lit per race, the home in 95-97% of
+late first races). `familiarity="race"` (organism.py): one race among all registers (only refile-excluded registers
+quenched); familiar iff the winner is in use and passes its own bar (accepted); otherwise new: a spare winner is accepted
+as the cue's home; an in-use winner below its bar triggers a NOVELTY broadcast (the registers in use quenched) and one
+race among the spares. Gone: the scan of every register, the reset loop. RaceFamiliarity.lean: with one bar the two
+rules agree; with two they disagree only when a young register would accept a cue that a mature register matches
+better but below the mature bar (the computed rule files it with the young register after re-racing; the race rule
+files it as new). Still computed: one key match (the winner's) against its bar, and the novelty quench addressed to the
+registers in use (with Hebbian keys, the registers whose trace has grown past birth).
+
+**Smoke test** (seed 101, 64 registers, A24, first 800 trials, Hebbian keys, v15 timing; training success): computed
+familiarity + count 0.549 (key purity 0.975 / 0.966, 39 registers, 69 resets); race + count 0.517 (0.972 / 0.950, 39
+registers, 0 resets, 40 novelty races); race + trace 0.586 (0.974 / 0.960, 37 registers, 0 resets, 42 novelty races).
+
+**d285 plan (development, after d284 picks a timing):** the d283 Hebbian arm with `familiarity="race",
+maturity="trace"`, A96, 448 registers, seeds 101-104 and its shuffled null (seed 101); the race alone with the count
+(seeds 101-102) to separate the two changes. Gate for a fresh-seed claim: accuracy >= 0.90 on 3 of 4 development seeds
+and within 0.02 of the d283 Hebbian arm's mean.
