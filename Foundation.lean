@@ -285,4 +285,5 @@ import Foundation.Rung0_Substrate.PowerLawTraceBank
 import Foundation.Rung0_Substrate.LeakySurpriseGate
 import Foundation.Rung0_Substrate.GapClearance
 import Foundation.Rung0_Substrate.DrivenLighting
+import Foundation.Rung0_Substrate.HebbianTrace
 import Foundation.FrozenRootFlags
