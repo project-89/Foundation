@@ -60,7 +60,13 @@ recorded in the v0.10-v0.15 DESIGN files.
 ## Lean proofs (Foundation/Rung0_Substrate, in the build)
 
 The program keeps machine-checked proofs (in the Lean language) of the mathematical claims behind its mechanisms.
-The whole proof library has 1,000 proof nodes (2026-10-25).
+The whole proof library has 1,005 proof nodes (2026-10-25).
+
+- **ConfidenceGate.lean** (2026-10-25, for 11.74): the evidence gate as two slow variables per register. Confidence
+  (a leaky average of rewards) grades the protection of the answer; surprise (charged by each failure in proportion to
+  confidence, leaked, discharged by reward) detects a change. A proven memory opens after two failures and never after
+  one; an unproven one never opens and keeps learning; a failure keeps at least 1 - beta of the answer; an opening
+  needs a failure run at least as long as the digital gate's.
 
 - **AdlerRelaxation.lean** (2026-10-25, for 11.63): a phase pulled toward a drive by Adler's law, dψ/dt = -g sin ψ, is
   solved exactly by 2 arctan(tan(ψ₀/2) e^{-gt}) and is within ε from t = (1/g) log(|tan(ψ₀/2)|/tan(ε/2)) on: how long
