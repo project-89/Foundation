@@ -330,7 +330,10 @@ MOUTH_GAPS = ("off", "gap", "gap_race")
 # ---------------------------------------------------------------------------------------------------------------------
 FAILURE_RULES = ("halve", "clear_when_open")
 COLLISION_TESTS = ("median", "accept")
-GATE_RULES = ("cusum", "open_until_success")     # the evidence gate's opening rule (filing.py; DESIGN 11.70)     # the evidence gate's collision test (filing.py; DESIGN 11.69)
+GATE_RULES = ("cusum", "open_until_success")
+# SURPRISE-RAISED LEARNING (2026-10-25, DESIGN 11.71): when a register's evidence gate opens (the world changed), its next
+# `boost_writes` rewarded learning writes are made at `surprise_boost` times the learning rate, so that one or two rewards
+# re-establish an answer (unexpected uncertainty raises the learning rate: Yu and Dayan 2005). 1.0 = off (v15).     # the evidence gate's opening rule (filing.py; DESIGN 11.70)     # the evidence gate's collision test (filing.py; DESIGN 11.69)
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
 TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
 
@@ -381,13 +384,15 @@ class Organism:
     write_target = "routed"
     mouth_gap = "off"
     failure_rule = "halve"
+    surprise_boost = 1.0
+    boost_writes = 3
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
                  clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0,
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
                  learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve",
-                 collision_test="median", gate_rule="cusum"):
+                 collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -456,6 +461,8 @@ class Organism:
         if gate_rule not in GATE_RULES:
             raise ValueError(f"gate_rule must be one of {GATE_RULES}, not {gate_rule!r}")
         self.filing.gate_rule = gate_rule
+        self.surprise_boost, self.boost_writes = float(surprise_boost), int(boost_writes)
+        self._boost_left = {}                           # register -> boosted rewarded writes still owed
         self.measurements = Measurements()
 
         # What the last search left behind. The windows that follow a search (the recall, the learning runs, a read
@@ -553,6 +560,10 @@ class Organism:
         opened_before = self.filing.stats.get("eg_opened", 0)
         decision = self.filing.evidence_gate(register, cue, mask, rewarded, self.last_search_accepted)
         self._gate_opened = self.filing.stats.get("eg_opened", 0) > opened_before
+        if self._gate_opened and self.surprise_boost != 1.0:
+            if not hasattr(self, "_boost_left"):
+                self._boost_left = {}
+            self._boost_left[int(register)] = self.boost_writes
         result = register
         if decision == HOLD:
             self.last_search_accepted = False
@@ -580,6 +591,10 @@ class Organism:
             return
         cue, mask, target_code = np.atleast_2d(cue), np.atleast_2d(mask), np.atleast_2d(target_code)
         rate = self.learning_rate * (1.0 if after_success else RATE_AFTER_FAILURE)
+        if self.surprise_boost != 1.0 and getattr(self, "_boost_left", {}).get(int(self.current_register), 0) > 0:
+            rate *= self.surprise_boost
+            self._boost_left[int(self.current_register)] -= 1
+            self.filing.count_event("boosted_writes")
         if self.write_target == "lit":
             targets = self._lit_registers()
             if not targets:

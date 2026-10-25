@@ -8207,3 +8207,11 @@ noise, so reads turned random again; the gate, closed by the success, held the n
 cleared the half-learned answer. **The missing piece is learning fast right after a change:** a learning rate raised
 by surprise for the writes that follow an opening (unexpected uncertainty raises the learning rate: Yu and Dayan
 2005), so that one or two rewards re-establish an answer. Next lever for R5, to be tested the same way.
+
+## 11.71 Surprise-raised learning after a change (d291; expectations committed before the run)
+
+`surprise_boost` (organism.py): when a register's evidence gate opens, its next 3 rewarded learning writes are made at
+3x or 5x the learning rate. Expectation (d290's best arm plus the boost, Gate life, dev seeds 101-104): R1-R4 unchanged
+(the boost acts only after an opening); seed 101's new answer reaches usable strength after its first rewards, so R5's
+thresholds are met on 4 of 4. Caveat recorded now: this is the sixth revision variant tried on the same four dev seeds;
+whatever arm is chosen must be preregistered and tested on fresh seeds before any R5 claim.
