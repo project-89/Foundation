@@ -8319,3 +8319,12 @@ The same signature (many holds) appears in d293's v15 seed 102 (1,489 holds). **
 should mean "has a working answer" (the gate protects only a register that has been rewarded reliably, e.g. a minimum
 number of successes or an estimated success rate above one half), not "has been shown its cue 8 times". To be tested
 on many dev seeds (Gate life and A96) before any new preregistration; d294 itself stands as failed.
+
+## 11.73 The gate protects only established answers (d295; expectations committed before the run)
+
+`gate_protects="established"` (filing.py): the evidence gate acts on a mature register only if its answer is
+established (the strongest of its answer rows has length at least 1.0; well-learned answers measure 1.6-2.2, worn-down
+ones 0.3-0.8, never-rewarded ones 0); otherwise the trial is learned as usual. Expectations (Gate life and controls,
+64 registers, width 64, T1 timing, dev seeds 105-120; the d294 stack with and without it): with it, R4 passes on at
+least 15 of 16 (B cues that mature before learning keep learning); R1-R3 unchanged; R5 at least as often as without
+(an answer cleared or worn below 1.0 is no longer protected, so the revised cue keeps learning).

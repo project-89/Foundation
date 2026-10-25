@@ -87,6 +87,11 @@ MATURE_AFTER = 8                 # presentations after which a register is matur
 HEARING_SIZE = 146.0
 MATURITIES = ("count", "trace")
 
+# An ESTABLISHED answer (gate_protects="established", DESIGN 11.73): the strongest of the register's answer rows (its
+# couplings to the mouth) has length at least this. Measured on a d282 body: well-learned answers 1.6-2.2 (median 1.46
+# over registers in use), worn-down ones 0.34-0.80, never-rewarded ones 0.
+ANSWER_ESTABLISHED = 1.0
+
 # The typical (median) match a register has with ITS OWN cue, by how many presentations it has accepted (11.31). The
 # evidence gate (below) and the routed beat (organism.py) use it to ask "does this cue look like this register's own
 # cue?". For a register with n presentations, the code takes the largest median among the ages not above n; the
@@ -140,6 +145,9 @@ class Filing:
     gate_rule = "cusum"         # "cusum" (v15): every opening needs the surprise rebuilt; "open_until_success": once
     #                             open, the gate stays open (failures are learned) until the register is rewarded
     #                             again: one decision per change of the world (DESIGN 11.70)
+    gate_protects = "mature"    # "mature" (v15): the evidence gate protects every mature register; "established": only one
+    #                             whose answer is established (strongest answer row >= ANSWER_ESTABLISHED), so a register
+    #                             that matured without learning its answer keeps learning (DESIGN 11.73)
     collision_test = "median"   # "median" (v15): refile a mature register's failure if the cue's match is below the
     #                             register's MEDIAN own-cue match (about half of its own cue); "accept": only if below the
     #                             register's acceptance bar, i.e. a cue it would not have accepted (DESIGN 11.69)
@@ -412,6 +420,12 @@ class Filing:
         n_before = self.effective_count(register, presentations_before, getattr(self, "snapshot_key_weight", None))
         if not in_use_before[register] or n_before < MATURE_AFTER:
             return KEEP                                                     # not mature before this trial
+        if self.gate_protects == "established":
+            mouth = np.arange(self.body.width, 2 * self.body.width)
+            rows = C_before[np.ix_(mouth, self.body.register_units(register))]
+            if float(np.linalg.norm(rows, axis=0).max()) < ANSWER_ESTABLISHED:
+                self.count_event("eg_unestablished")
+                return KEEP                                                 # no working answer yet: nothing to protect
         record = self.evidence.setdefault(register, EvidenceRecord())
         if rewarded:
             record.surprise, record.trials = 0.0, record.trials + 1

@@ -392,7 +392,8 @@ class Organism:
                  clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0,
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
                  learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve",
-                 collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3):
+                 collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3,
+                 gate_protects="mature"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -461,6 +462,9 @@ class Organism:
         if gate_rule not in GATE_RULES:
             raise ValueError(f"gate_rule must be one of {GATE_RULES}, not {gate_rule!r}")
         self.filing.gate_rule = gate_rule
+        if gate_protects not in ("mature", "established"):
+            raise ValueError(f"gate_protects must be 'mature' or 'established', not {gate_protects!r}")
+        self.filing.gate_protects = gate_protects
         self.surprise_boost, self.boost_writes = float(surprise_boost), int(boost_writes)
         self._boost_left = {}                           # register -> boosted rewarded writes still owed
         self.measurements = Measurements()
