@@ -8098,7 +8098,7 @@ the computer on acceptance; familiar/new, acceptance, resets, merging, eviction 
 this configuration (11.64-11.65 test the next steps); answers are learned by equilibrium propagation with a computed
 write; random cues, width 64, one size.
 
-**d285 launched (07:05) with timing T1 (gap 50, race 200; recall, learning runs and tuning window as v15).** Chosen
+**d285 launched (06:58) with timing T1 (gap 50, race 200; recall, learning runs and tuning window as v15).** Chosen
 before d284's training results: the probe found gap 50 and race 200 lossless for reading, T1 changes neither the
 tuning window (where Hebbian keys learn) nor the recall and learning runs, and d284's T1 runs on seeds 101-102 are the
 matching baseline (Hebbian keys, computed familiarity, same timing). If T1 itself costs accuracy in d284, d285 is
