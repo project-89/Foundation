@@ -1,0 +1,11 @@
+d283 claims (DESIGN 11.62, preregistered): physical-decoupled-every-fb0-hebb against physical-decoupled-every-fb0, A96, 448 registers, width 64, fresh seeds 289-296; C1-C3 each on >= 7 of 8, C4 on the mean
+  seed 289: Hebbian 0.926  null 0.227  computed 0.966  train 0.771  in use 142  key purity 0.977  | computed: in use 133  key purity 0.973
+  seed 290: Hebbian 0.989  null 0.225  computed 0.981  train 0.782  in use 130  key purity 0.976  | computed: in use 134  key purity 0.972
+  seed 291: Hebbian 0.987  null 0.219  computed 0.990  train 0.787  in use 133  key purity 0.976  | computed: in use 132  key purity 0.973
+  seed 292: Hebbian 0.980  null 0.280  computed 0.993  train 0.808  in use 139  key purity 0.976  | computed: in use 125  key purity 0.971
+  seed 293: Hebbian 0.923  null 0.248  computed 0.933  train 0.727  in use 149  key purity 0.977  | computed: in use 146  key purity 0.973
+  seed 294: Hebbian 0.987  null 0.240  computed 0.997  train 0.774  in use 135  key purity 0.977  | computed: in use 140  key purity 0.972
+  seed 295: Hebbian 0.980  null 0.332  computed 0.997  train 0.770  in use 137  key purity 0.977  | computed: in use 124  key purity 0.971
+  seed 296: Hebbian 0.989  null 0.201  computed 0.984  train 0.785  in use 141  key purity 0.977  | computed: in use 144  key purity 0.973
+  C1 acc >= 0.9: 8/8   C2 null <= 0.35: 8/8   C3 acc - null >= 0.5: 8/8   C4 mean(Hebbian - computed) -0.0100 >= -0.02: yes
+  CLAIM PASSES

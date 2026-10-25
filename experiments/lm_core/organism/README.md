@@ -169,6 +169,7 @@ uses them, each with the reason for its value.
 | `selection="screen", beat=False` | screen, no beat (11.52-11.53) | `lv-resC-cal-L4-MV583-FEMSGIWS` |
 | `selection="physical"` | physical selection (11.58) | `lv-resC-cal-L4-MV583-FEMSGIWF` |
 | `selection="physical", gap="decoupled", gap_every_competition=True, encoding_feedback=0.0` (`registers=448, width=64`) | physical selection at size: no screen, 96 cues at 0.942-0.990 on fresh seeds (DESIGN 11.61) | none (new; not in v15) |
+| the same + `tuning="hebbian"` | keys learned by the Hebbian trace: 96 cues at 0.923-0.989 on fresh seeds, at parity with computed keys (mean difference -0.010; DESIGN 11.62) | none (new; not in v15) |
 
 
 ## Running experiments

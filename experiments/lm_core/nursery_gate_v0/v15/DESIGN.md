@@ -8067,3 +8067,33 @@ under 300; 99% under 700 on 7 of 8 bodies, worst 740).
   units from close to the opposite phase: the Adler worst case. The long race had been randomizing the starting
   phases. The same interaction as 11.67, seen from the read side.
 - Wave B (training: T1, T2, T4, T3c on dev seeds 101-102) started after wave A, 7 workers.
+
+**d283 wave 2, THE CLAIM: PASSES** (fresh seeds 289-296; results/d283fresh/claims_d283.txt, scored by score_d283.py
+exactly as preregistered; finished 06:54, 2026-10-25).
+
+| seed | Hebbian trace | shuffled null | computed keys | Hebbian - computed | key purity, Hebbian / computed |
+|---|---|---|---|---|---|
+| 289 | 0.926 | 0.227 | 0.966 | -0.040 | 0.977 / 0.973 |
+| 290 | 0.989 | 0.225 | 0.981 | +0.008 | 0.976 / 0.972 |
+| 291 | 0.987 | 0.219 | 0.990 | -0.003 | 0.976 / 0.973 |
+| 292 | 0.980 | 0.280 | 0.993 | -0.013 | 0.976 / 0.971 |
+| 293 | 0.923 | 0.248 | 0.933 | -0.010 | 0.977 / 0.973 |
+| 294 | 0.987 | 0.240 | 0.997 | -0.010 | 0.977 / 0.972 |
+| 295 | 0.980 | 0.332 | 0.997 | -0.017 | 0.977 / 0.971 |
+| 296 | 0.989 | 0.201 | 0.984 | +0.005 | 0.977 / 0.973 |
+| mean | 0.970 | 0.247 | 0.980 | -0.010 | |
+
+C1 (accuracy >= 0.90) 8/8; C2 (null <= 0.35) 8/8; C3 (gap >= 0.50) 8/8; C4 (mean difference -0.010 >= -0.02) yes.
+**CLAIM PASSES.** Keys came out purer than computed keys on every seed (as in development); the registers used were
+similar (130-149 against 124-146). The development lead (0.986 against 0.966) did not replicate: on fresh seeds the
+Hebbian arm is at parity, 0.010 behind on average, inside the preregistered margin. (Seed 293's Hebbian job ran 4.3 h:
+its worker was the one paused for the night's short probes; results are unaffected, the run is deterministic.)
+
+**What is now supported.** At 448 registers (1,024 oscillators, width 64), with physical selection, a register's key
+needs no computed write: a local Hebbian law (each key coupling accumulates what its two units do together while the
+register is lit; each unit's key held at the standard length), switched on by a broadcast for a tuning window after
+acceptance, learns keys that recall 96 cues as well as the computed running average, and slightly purer.
+LEDGER.md moves the key's content out of "computed" for this configuration. **What is not:** the window is opened by
+the computer on acceptance; familiar/new, acceptance, resets, merging, eviction and the evidence gate stay computed in
+this configuration (11.64-11.65 test the next steps); answers are learned by equilibrium propagation with a computed
+write; random cues, width 64, one size.
