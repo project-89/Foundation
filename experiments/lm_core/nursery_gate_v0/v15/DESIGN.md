@@ -7963,3 +7963,25 @@ Run while d283's workers were paused (about 30 minutes) so that the 8-worker cap
   seeds: a lead, not a result. A likely reason: under race-decided familiarity a refiled cue goes to a spare as new
   more readily, and a fresh register learns the new rule from scratch (to be checked in the logs).
 - **R6:** the direct chain fails as expected (no beat for physical selection); each hop alone is learned (0.60-1.00).
+
+## 11.67 Why revision stalls, and the quiet mouth (d287; expectations committed before the run)
+
+**The trace (seed 102, 40 revision trials, phys_full and phys_hebb; scratchpad revision_trace.py).** In both organisms
+the revised cue ping-pongs between two registers (the old home and a register the evidence gate refiles it to), the
+gate cycling HOLD, OPEN (the old answer halved) and REFILE. Once the answers are weak the organism does not explore: the
+Hebbian organism answered 3, 2 or 0 on all 40 trials and never tried the new action (1); the full organism happened to
+answer 1 at trial 11, was rewarded, and the new rule took over (all correct from trial 22). Mechanism: nothing quiets
+the mouth between trials, so each recall starts from the previous answer's pattern, and a weakened answer cannot turn
+it: the last action is repeated. Exploration happens only when thermal noise drifts the mouth onto another action.
+
+**The quiet mouth** (`mouth_gap`, organism.py MOUTH_GAPS): the gap's broadcast lowers the mouth's excitability too
+("gap"; the mouth then regrows from noise during the race, at a random phase), or the mouth stays quiet through the
+race as well ("gap_race"; the recall starts from near zero). From first principles: a mouth unit at zero amplitude
+under a drive D grows along the drive (w is about D t e^{iφ}), so a strong answer sets each unit's phase directly
+instead of turning it by Adler's law from the previous answer (faster recall; no 680-step worst case); a weak answer
+leaves the phase to the noise, so an untried action is tried with probability about 1/4 per trial: exploration.
+
+**Expectations for d287** (phys_full + mouth_gap "gap" / "gap_race", Gate life, dev seeds 101-104, v15 timing): R1-R4
+still pass on 4/4; R5's new rule after 10 trials rises above d286's (0.00 / 0.38 / 0.13 / 0.00) and the 40-trial value
+reaches the new rule on more seeds; "gap_race" at least as good as "gap". If R5 passes on 3+ of 4, a fresh-seed test of
+R5 is preregistered next.

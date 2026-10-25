@@ -303,6 +303,21 @@ FAMILIARITIES = ("computed", "race")
 #             write at all (reward, the evidence gate's KEEP / HOLD / REFILE) is unchanged.
 # ---------------------------------------------------------------------------------------------------------------------
 WRITE_TARGETS = ("routed", "lit")
+
+# ---------------------------------------------------------------------------------------------------------------------
+# THE QUIET MOUTH: `mouth_gap` (2026-10-25, DESIGN 11.67). In v15 nothing quiets the mouth: it keeps swinging with the
+# last answer's pattern, so every recall starts from the previous trial's answer and the new answer must turn each mouth
+# unit around (Adler, AdlerRelaxation.lean; up to 680 steps for a unit half a turn off). And when a register's answer
+# has been weakened (the failure rule), the mouth barely moves from where it was: the organism repeats its last action
+# instead of trying another, which is why revision stalls (d286 trace, 11.66).
+#   "off"       v15.
+#   "gap"       the gap lowers the mouth's excitability by the gap's depth too (one broadcast to every unit): the mouth
+#               fades with the rest; during the race (mouth disconnected) it regrows from noise at a random phase.
+#   "gap_race"  also during the race: the recall then starts with the mouth near zero, so a strong answer sets each
+#               unit's phase as the unit grows (no turning around), and a weak answer leaves the phase to the noise:
+#               an untried action gets tried.
+# ---------------------------------------------------------------------------------------------------------------------
+MOUTH_GAPS = ("off", "gap", "gap_race")
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
 TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
 
@@ -337,6 +352,7 @@ class Organism:
         learning_rate   the size of one equilibrium-propagation write (LEARNING_RATE; with shorter learning runs the
                         measured response is smaller, DESIGN 11.63)
         write_target    where the learning write and the failure rule act: "routed" (v15) or "lit" (WRITE_TARGETS)
+        mouth_gap       whether the gap (and the race) quiet the mouth too: "off" (v15), "gap" or "gap_race"
     """
 
     # Class-level defaults, so organisms pickled before these options existed still load with v15's behaviour.
@@ -348,12 +364,13 @@ class Organism:
     familiarity = "computed"
     learning_rate = LEARNING_RATE
     write_target = "routed"
+    mouth_gap = "off"
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
                  clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0,
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
-                 learning_rate=LEARNING_RATE, write_target="routed"):
+                 learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -381,6 +398,9 @@ class Organism:
         if write_target not in WRITE_TARGETS:
             raise ValueError(f"write_target must be one of {WRITE_TARGETS}, not {write_target!r}")
         self.write_target = write_target
+        if mouth_gap not in MOUTH_GAPS:
+            raise ValueError(f"mouth_gap must be one of {MOUTH_GAPS}, not {mouth_gap!r}")
+        self.mouth_gap = mouth_gap
         if beat and selection != "screen":
             raise ValueError("the beat is only built for selection='screen' (the version with physical selection "
                              "has not been designed or tested)")
@@ -845,6 +865,10 @@ class Organism:
             if first or self.gap_every_competition:
                 self._run_gap(rng)
             substrate.sensory_feedback_scale = self.encoding_feedback
+            if self.mouth_gap == "gap_race":
+                # the mouth stays quiet through the race (and the tuning window that continues it)
+                quench = quench.copy()
+                quench[self.body.mouth] -= self._gap_depth()
             self._last_competition = (cue, mask, quench)
             if self._plastic_search:
                 substrate.plasticity = TRACE_RATE
@@ -923,6 +947,8 @@ class Organism:
         offset = np.zeros(self.body.n_units)
         offset[self.body.sensory] -= depth
         offset[self.body.first_hidden:] -= depth
+        if self.mouth_gap != "off":
+            offset[self.body.mouth] -= depth
         return offset
 
     def _clamped_window(self, cue, mask, target=None, nudge=0.0, rng=None):

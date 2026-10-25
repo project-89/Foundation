@@ -235,7 +235,8 @@ def train(args):
                    selection=args.selection, gap=args.gap, gap_every_competition=args.gap_every,
                    feedforward_gain=args.gain, encoding_feedback=args.feedback, tuning=args.tuning,
                    timing=timing_of(args), familiarity=args.familiarity, maturity=args.maturity,
-                   learning_rate=args.learning_rate or O.LEARNING_RATE, write_target=args.write_target)
+                   learning_rate=args.learning_rate or O.LEARNING_RATE, write_target=args.write_target,
+                   mouth_gap=args.mouth_gap)
     # the shuffled null (v15 scale_study.ladder, shuffled=True): rewards that carry no information, p 0.25 whatever
     # the answer, from their own stream
     shuffled = np.random.default_rng([args.seed, 8, args.cues]) if args.shuffled else None
@@ -257,6 +258,7 @@ def train(args):
            + ("" if args.maturity == "count" else f"-m{args.maturity}")
            + ("" if not args.learning_rate or args.learning_rate == O.LEARNING_RATE else f"-lr{args.learning_rate:g}")
            + ("" if args.write_target == "routed" else f"-w{args.write_target}")
+           + ("" if args.mouth_gap == "off" else f"-mg{args.mouth_gap}")
            + ("" if args.registers == REGISTERS else f"_R{args.registers}") + ("_shuffled" if args.shuffled else "")
            + f"_A{args.cues}_{args.seed}")
     os.makedirs(BODIES, exist_ok=True)
@@ -282,6 +284,7 @@ def train(args):
            "feedforward_gain": args.gain, "encoding_feedback": args.feedback, "tuning": args.tuning,
            "timing": dict(timing_of(args)._asdict()), "familiarity": args.familiarity, "maturity": args.maturity,
            "learning_rate": args.learning_rate or O.LEARNING_RATE, "write_target": args.write_target,
+           "mouth_gap": args.mouth_gap,
            "trials_run": len(order_run),
            "trials_total": len(order), "train_seconds": round(seconds, 1),
            "train_success": float(np.mean([r[1] for r in trials])),
@@ -433,6 +436,7 @@ def main():
     t.add_argument("--maturity", choices=("count", "trace"), default="count")
     t.add_argument("--learning-rate", type=float, default=0.0, help="EP write size (0 = organism.LEARNING_RATE)")
     t.add_argument("--write-target", choices=("routed", "lit"), default="routed")
+    t.add_argument("--mouth-gap", choices=("off", "gap", "gap_race"), default="off")
     for name in ("gap-steps", "race", "recall", "learn", "record", "record-every", "tune"):
         t.add_argument(f"--{name}", type=int, default=0, help="phase length in steps (organism.Timing; 0 = v15)")
     r = sub.add_parser("read")
