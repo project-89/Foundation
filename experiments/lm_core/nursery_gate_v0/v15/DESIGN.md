@@ -8270,3 +8270,34 @@ development set (seeds 103-104 and the null at T1; seeds 101-102 at v15 timing, 
 - R5's budget is unchanged (no re-metric). The remaining time goes to the gate's opening delay (2-7 failures) and to
   random exploration; the next structural levers are systematic exploration and a faster opening for a cue that fails
   every time (11.71).
+
+**d293 outcome (11:35-14:10; development set of the full stack + collision accept, A96, 448 registers).** T1 timing:
+seeds 101 / 102 / 103 / 104 = 0.990 / 0.991 / 0.980 / 0.999 (mean 0.990; registers in use 102-105; refiles 0); shuffled
+null (101) 0.258. v15 timing: 1.000 / 0.934 (seed 102: refiles 0, 102 registers, but 1,489 holds and a worst key purity
+of 0.924, suggesting that a cue colliding with another register's memory is now held instead of moved). The dev gate
+(0.90 on 3 of 4; within 0.02 of the Hebbian arm's 0.986) opens at T1 timing, the configuration it was developed in.
+
+## 11.72 d294: the full physical stack (PREREGISTERED; written before any fresh-seed run)
+
+**The arm.** Physical selection (decoupled gap before every competition, encoding feedback 0), Hebbian-trace keys
+(11.62), race-decided familiarity (11.64), maturity from the trace (11.64), writes to the lit register (11.65), the
+collision test "accept" (11.69); T1 timing (gap 50, race 200; recall, learning runs and tuning window as v15).
+**The control:** the d283 Hebbian organism (computed familiarity, presentation counts, routed writes, median collision
+test), same timing. Scored by score_d294.py, driver run_d294.sh, from a snapshot of the commit holding this text.
+
+**Fresh seeds 297-304** (never run under any arm). The claim passes iff all five hold:
+- C1: arm accuracy on A96 at 448 registers >= 0.90 on >= 7 of 8 seeds;
+- C2: the arm's shuffled-reward null <= 0.35 on >= 7 of 8;
+- C3: arm accuracy - its null >= 0.50 (same seed) on >= 7 of 8;
+- C4 (parity): the mean over the 8 seeds of (arm - control, same seed) >= -0.02;
+- C5: the Gate's life with the same stack (64 registers, width 64, same timing, gate.seed_rungs' frozen criteria): R1,
+  R2, R3 and R4 each pass on >= 7 of 8 seeds.
+Descriptive, not part of the claim: registers in use, merges and refiles (expected about 105 against about 136), R5.
+
+**What a pass would support:** at 448 registers, with physical selection and Hebbian keys, the computer no longer
+scans the registers for familiarity, no longer runs a reset loop, keeps no presentation counter for maturity and no
+write address, and refiles nothing; the organism learns 96 cues as well as with all of those, files them in close to
+one register each, and keeps the Gate's first four rungs. **What it would not:** the winner's bar test, the novelty
+quench addressed to the registers in use, the evidence gate's CUSUM, merging, eviction, the plasticity switch's timing
+and the learning rule's write stay computed; random cues, width 64, one size; R5 and R6 open. If the claim fails, it
+is reported as failed; no re-seeding and no change of metric.
