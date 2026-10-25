@@ -1,0 +1,101 @@
+{
+ "A_pre": 0.19444444444444445,
+ "train_success_A": 0.5989583333333334,
+ "A_after_A": 0.9444444444444445,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.9444444444444445,
+ "A_reset_control": 0.20138888888888892,
+ "B_pre": 0.3125,
+ "train_success_B": 0.7465277777777778,
+ "B_after_B": 0.9791666666666666,
+ "A_after_B": 0.9444444444444445,
+ "revision": {
+  "cue": 1,
+  "old_action": 2,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.0,
+  "others_mean_abs_change": 0.0037878787878787845,
+  "worst_drop": 0.04166666666666663,
+  "new_rule_after_restart": 0.0,
+  "old_rule_after_restart": 0.9583333333333334,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.08333333333333333,
+   "40": 0.0
+  }
+ },
+ "chain_in_life": 0.29166666666666663,
+ "chain_in_life_hop": 0.75,
+ "chain_in_life_o": 0.7604166666666666,
+ "routing": {
+  "allocated": 30,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 2161,
+   "resets": 0,
+   "no_accept": 3,
+   "carved_events": 60,
+   "familiar": 2098,
+   "tune_runs": 2158,
+   "tuned_registers": 2158,
+   "lit_writes": 1533,
+   "eg_refiled": 231,
+   "novelty_races": 52,
+   "eg_held": 165,
+   "merges": 30,
+   "eg_refile_none": 2,
+   "eg_opened": 2,
+   "carved": 30,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0013882461823229986
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 5.295771021457497,
+    "other_mean": 0.6596519924533545,
+    "leak": 0.124562030680814,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 4.105218454457398,
+    "other_mean": 0.623824177550249,
+    "leak": 0.1519588261796173,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "full",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 105,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 330.0
+}

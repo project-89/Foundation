@@ -1,0 +1,103 @@
+{
+ "A_pre": 0.2569444444444444,
+ "train_success_A": 0.9184027777777778,
+ "A_after_A": 1.0,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 1.0,
+ "A_reset_control": 0.2638888888888889,
+ "B_pre": 0.2847222222222222,
+ "train_success_B": 0.6232638888888888,
+ "B_after_B": 0.8541666666666666,
+ "A_after_B": 1.0,
+ "revision": {
+  "cue": 2,
+  "old_action": 0,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.0,
+  "others_mean_abs_change": 0.0,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.0,
+  "old_rule_after_restart": 0.0,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.0,
+   "40": 0.0
+  }
+ },
+ "chain_in_life": 0.2604166666666667,
+ "chain_in_life_hop": 0.9479166666666666,
+ "chain_in_life_o": 1.0,
+ "routing": {
+  "allocated": 26,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 2071,
+   "resets": 0,
+   "no_accept": 9,
+   "carved_events": 40,
+   "familiar": 2022,
+   "tune_runs": 2062,
+   "tuned_registers": 2062,
+   "lit_writes": 1678,
+   "novelty_races": 36,
+   "eg_refiled": 141,
+   "eg_held": 107,
+   "merges": 14,
+   "eg_refile_none": 5,
+   "eg_opened": 2,
+   "answers_cleared": 2,
+   "carved": 26,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0043457267020762915
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 6.136462981241822,
+    "other_mean": 0.7580752305340698,
+    "leak": 0.12353618572317368,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 4.590480132574681,
+    "other_mean": 0.6828037654214942,
+    "leak": 0.14874343112308108,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "full_clear",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "failure_rule": "clear_when_open"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 106,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 336.2
+}

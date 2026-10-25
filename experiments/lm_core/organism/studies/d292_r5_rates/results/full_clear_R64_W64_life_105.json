@@ -1,0 +1,103 @@
+{
+ "A_pre": 0.19444444444444445,
+ "train_success_A": 0.5989583333333334,
+ "A_after_A": 0.9444444444444445,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.9444444444444445,
+ "A_reset_control": 0.20138888888888892,
+ "B_pre": 0.3125,
+ "train_success_B": 0.7465277777777778,
+ "B_after_B": 0.9791666666666666,
+ "A_after_B": 0.9444444444444445,
+ "revision": {
+  "cue": 1,
+  "old_action": 2,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.125,
+  "others_mean_abs_change": 0.0037878787878787845,
+  "worst_drop": 0.04166666666666663,
+  "new_rule_after_restart": 0.125,
+  "old_rule_after_restart": 0.375,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.25,
+   "40": 0.7916666666666666
+  }
+ },
+ "chain_in_life": 0.41666666666666663,
+ "chain_in_life_hop": 0.8229166666666666,
+ "chain_in_life_o": 0.78125,
+ "routing": {
+  "allocated": 29,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 2169,
+   "resets": 0,
+   "no_accept": 5,
+   "carved_events": 57,
+   "familiar": 2107,
+   "tune_runs": 2164,
+   "tuned_registers": 2164,
+   "lit_writes": 1515,
+   "eg_refiled": 239,
+   "novelty_races": 50,
+   "eg_held": 176,
+   "merges": 28,
+   "eg_refile_none": 5,
+   "eg_opened": 3,
+   "answers_cleared": 3,
+   "carved": 29,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.002305209774089442
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 5.228536067881286,
+    "other_mean": 0.6575217196158338,
+    "leak": 0.12575637063210995,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 4.051174062630051,
+    "other_mean": 0.6260814777521838,
+    "leak": 0.15454321835426818,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "full_clear",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "failure_rule": "clear_when_open"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 105,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 328.3
+}

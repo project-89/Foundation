@@ -1,0 +1,105 @@
+{
+ "A_pre": 0.24305555555555555,
+ "train_success_A": 0.8055555555555556,
+ "A_after_A": 0.9930555555555555,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.9930555555555555,
+ "A_reset_control": 0.24305555555555555,
+ "B_pre": 0.2222222222222222,
+ "train_success_B": 0.8888888888888888,
+ "B_after_B": 1.0,
+ "A_after_B": 1.0,
+ "revision": {
+  "cue": 2,
+  "old_action": 0,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "new_rule": 0.125,
+  "others_mean_abs_change": 0.0,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.125,
+  "old_rule_after_restart": 0.08333333333333333,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.125,
+   "40": 0.9166666666666666
+  }
+ },
+ "chain_in_life": 0.25,
+ "chain_in_life_hop": 0.84375,
+ "chain_in_life_o": 0.7604166666666667,
+ "routing": {
+  "allocated": 21,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 2,
+   "carved_events": 22,
+   "familiar": 1906,
+   "tune_runs": 1928,
+   "tuned_registers": 1928,
+   "lit_writes": 1685,
+   "novelty_races": 9,
+   "eg_held": 243,
+   "merges": 1,
+   "eg_opened": 3,
+   "answers_cleared": 3,
+   "eg_kept_open": 3,
+   "carved": 21,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0010362694300518134
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 6.091518546444159,
+    "other_mean": 0.6953462748046995,
+    "leak": 0.11414990687512531,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 4.7966711245190465,
+    "other_mean": 0.6583913040192505,
+    "leak": 0.13726004700505,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "full_open_mg",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "collision_test": "accept",
+  "failure_rule": "clear_when_open",
+  "gate_rule": "open_until_success",
+  "mouth_gap": "gap"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 106,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 342.1
+}

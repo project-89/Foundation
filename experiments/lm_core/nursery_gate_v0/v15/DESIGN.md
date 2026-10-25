@@ -8254,3 +8254,19 @@ With the narrow collision test the organism files 96 cues in about 105 registers
 limit (duplicates with worn-down answers), and of seed 102's churn under race-decided familiarity. Key purity is
 unchanged (0.975). This is the candidate for a fresh-seed claim of the full physical stack; d293 completes its
 development set (seeds 103-104 and the null at T1; seeds 101-102 at v15 timing, the timing proposed for the claim).
+
+**d292 outcome (10:33-11:36; 16 dev seeds 105-120 per arm, Gate life and controls, 64 registers, width 64).**
+
+| arm | R1-R4 | R5 (Gate scorer) | new rule >= 0.7 after 10 / 20 / 40 trials | mean new rule at 10 / 20 / 40 | seeds rewarded in R5's 10 |
+|---|---|---|---|---|---|
+| phys_full | 16/16 each | 0/16 | 0 / 0 / 1 of 16 | 0.02 / 0.12 / 0.23 | 0/16 |
+| + clear_when_open | 16/16 each | 1/16 | 1 / 3 / 7 of 16 | 0.16 / 0.29 / 0.47 | 6/16 |
+| + accept + clear + open_until_success + quiet mouth | 16/16 each | 3/16 | 3 / 7 / 14 of 16 | 0.38 / 0.56 / 0.88 | 14/16 |
+
+- **The physical stack keeps R1-R4 on 16 of 16 seeds** in every arm.
+- **Revision now works, but slowly:** with the four changes the organism reaches the new rule within 40 trials on 14 of
+  16 seeds (the plain stack on 1 of 16), and is rewarded for the new action inside the first 10 trials on 14 of 16. It
+  does not yet pass R5's 10-trial budget (3 of 16; d290's 3/4 on four seeds was the lucky end of that rate).
+- R5's budget is unchanged (no re-metric). The remaining time goes to the gate's opening delay (2-7 failures) and to
+  random exploration; the next structural levers are systematic exploration and a faster opening for a cue that fails
+  every time (11.71).
