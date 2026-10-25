@@ -7930,3 +7930,16 @@ number (success 0.549, 39 registers, 69 resets); in 607 writes exactly one regis
 single and routed). The address carried no information the activity did not. d285's main arm therefore runs
 `familiarity="race", maturity="trace", write_target="lit"` together; the counters lit_writes_multi / _none /
 _not_routed report any trial where the activity and the old address would have differed.
+
+## 11.66 The Gate's life with the physical stack (d286, development, no claim)
+
+The unified organism is judged on the Gate's life (R1-R6; feedback: judge changes by the whole organism). Physical
+selection has not lived it. d286 runs part_life and part_controls (gate.py, reward only, 96 presentations per cue,
+24 evaluation presentations) on dev seeds 101-104 for three organisms, all physical selection at 64 registers, width
+64, decoupled gap before every competition, encoding feedback 0, v15 timing: phys_computed (computed keys), phys_hebb
+(Hebbian keys, 11.62), phys_full (Hebbian keys + race-decided familiarity + trace maturity + lit writes, 11.64-11.65).
+Expectations committed before the run: R1-R4 pass on most seeds for all three (they pass for the screen organisms,
+11.57); R5 (revision) is the hardest rung for every organism so far (d256: 1/8 for the Gate row); R6 needs the beat,
+which is built for the screen only, so R6 is expected to fail for all three (its direct hop is reported). The question
+is whether the physical stack keeps the rungs the screen organism has, and whether phys_full differs from phys_hebb.
+Run while d283's workers were paused (about 30 minutes) so that the 8-worker cap held.
