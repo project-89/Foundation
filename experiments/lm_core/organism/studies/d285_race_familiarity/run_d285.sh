@@ -25,6 +25,6 @@ $PY $M $T --familiarity race --seed 101 --cues 96 > logs/d285_r_A96_101.log 2>&1
 $PY $M $T --familiarity race --seed 102 --cues 96 > logs/d285_r_A96_102.log 2>&1
 $PY $M $T --familiarity race --maturity trace --write-target lit --seed 101 --cues 24 > logs/d285_rt_A24_101.log 2>&1
 EOJ
-xargs -P 8 -I{} sh -c '{}' < logs/d285.jobs
+../pool.sh 8 logs/d285.jobs
 echo "$(date '+%F %T') d285 done"
 grep -h ": done " logs/d285_*.log
