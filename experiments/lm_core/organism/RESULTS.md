@@ -55,7 +55,18 @@ recorded in the v0.10-v0.15 DESIGN files.
 ## Lean proofs (Foundation/Rung0_Substrate, in the build)
 
 The program keeps machine-checked proofs (in the Lean language) of the mathematical claims behind its mechanisms.
-The whole proof library has 992 proof nodes (2026-10-24).
+The whole proof library has 1,000 proof nodes (2026-10-25).
+
+- **AdlerRelaxation.lean** (2026-10-25, for 11.63): a phase pulled toward a drive by Adler's law, dψ/dt = -g sin ψ, is
+  solved exactly by 2 arctan(tan(ψ₀/2) e^{-gt}) and is within ε from t = (1/g) log(|tan(ψ₀/2)|/tan(ε/2)) on: how long
+  the recall must be for the mouth to follow its answer (g = drive / amplitude, about 0.55 for a learned answer).
+- **RaceCrossing.lean** (2026-10-25, for 11.63): a hidden unit driven at h under decay I lights within
+  θ / (h - (1/5 + I) θ): the race is decided in a few steps.
+- **TraceMaturity.lean** (2026-10-25, for 11.64): n coherent hearings leave a trace of size between n a - L and
+  n s_max + L, so the trace's size pins the presentation count and maturity can be read from it.
+- **RaceFamiliarity.lean** (2026-10-25, for 11.64): with the best match winning the race, "the winner passes its bar"
+  equals "some register passes its bar" under one bar; with two bars they differ only when a young register would
+  accept a cue a mature one matches better but below its bar.
 
 - **HebbianTrace.lean** (2026-10-24, for 11.62): a key that is the direction of an accumulated Hebbian trace turns
   toward every hearing (the cosine with what was heard never falls); with equal-size hearings it is exactly the
