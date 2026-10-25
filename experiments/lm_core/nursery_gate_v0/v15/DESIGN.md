@@ -8174,3 +8174,13 @@ time. The ping-pong was a symptom; the bottleneck is the CUSUM's own design for 
 built to protect against false revision at a 1% budget, EvidenceGatedRevision.lean). Next lever for R5: the gate's
 evidence rule itself (a leaky surprise with a fixed per-failure weight, LeakySurpriseGate.lean, or opening once per
 change and staying open until a success), not the collision test. Part 2 (A96, seeds 101-102) still running.
+
+## 11.70 One decision per change: the gate stays open until a success (d290; expectations committed before the run)
+
+`gate_rule="open_until_success"` (filing.py): once a mature register's evidence gate opens, it stays open, every
+further failure is learned (KEEP), and it closes at the register's next reward. The CUSUM still decides WHEN the world
+changed (two surprising failures, the 1% false-revision budget unchanged); it no longer has to re-decide it after each
+failure. With clear_when_open the answer is removed at the opening; with the collision test "accept" the cue stays in
+its register; with mouth_gap="gap" each later trial's read starts from noise, so with no answer the action is
+random (a 1-in-4 chance of the new one per trial). Expectations (Gate life, dev seeds 101-104): R1-R4 unchanged; R5's
+new rule after 10 trials above every earlier arm; with the quiet mouth, R5's thresholds met on at least 3 of 4.

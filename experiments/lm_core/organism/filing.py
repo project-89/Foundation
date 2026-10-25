@@ -122,6 +122,7 @@ class EvidenceRecord:
     trials     outcomes seen while mature
     failures   wrong answers among them"""
     surprise: float = 0.0
+    open: bool = False      # gate_rule="open_until_success": opened and not yet rewarded since
     trials: int = 0
     failures: int = 0
 
@@ -136,6 +137,9 @@ class Filing:
     """The filing records of one organism, and the rules that use them (see the top of this file)."""
 
     maturity = "count"          # "count": maturity from the presentation count (v15); "trace": from the Hebbian trace
+    gate_rule = "cusum"         # "cusum" (v15): every opening needs the surprise rebuilt; "open_until_success": once
+    #                             open, the gate stays open (failures are learned) until the register is rewarded
+    #                             again: one decision per change of the world (DESIGN 11.70)
     collision_test = "median"   # "median" (v15): refile a mature register's failure if the cue's match is below the
     #                             register's MEDIAN own-cue match (about half of its own cue); "accept": only if below the
     #                             register's acceptance bar, i.e. a cue it would not have accepted (DESIGN 11.69)
@@ -411,6 +415,11 @@ class Filing:
         record = self.evidence.setdefault(register, EvidenceRecord())
         if rewarded:
             record.surprise, record.trials = 0.0, record.trials + 1
+            record.open = False
+            return KEEP
+        if self.gate_rule == "open_until_success" and getattr(record, "open", False):
+            record.trials, record.failures = record.trials + 1, record.failures + 1
+            self.count_event("eg_kept_open")
             return KEEP
         cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
         match = key_match(C_before, self.body.register_units(register), self.body.width, cue, mask)
@@ -423,6 +432,7 @@ class Filing:
             record.trials, record.failures = record.trials + 1, record.failures + 1
             if record.surprise >= np.log(1.0 / FALSE_REVISION_BUDGET) - 1e-9:
                 record.surprise = 0.0
+                record.open = True
                 self.count_event("eg_opened")
                 return KEEP
             self.undo_trial(snapshot)
