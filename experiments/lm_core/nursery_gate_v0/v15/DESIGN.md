@@ -8036,3 +8036,34 @@ quieted the post-clear reads are random (the carry-over of the old action is gon
   weak drive remains, e.g. the other register's answer).
 - Development, four seeds, no claim. Next lever candidates: clear the answers of every register lit for the cue when
   the gate opens (both homes of the ping-pong); a temporary rise of the mouth's temperature after the clear.
+
+**d284 wave A, the read-side probe (05:58-06:45; results/ in studies/d284_timing).**
+
+*Settling* (one noisy presentation of each of 96 cues, 8 trained bodies: computed and Hebbian keys, seeds 101-104):
+the eventual winner leads by 2x at the first sample (10 steps) for the median cue on every body, within 10-20 steps for
+90%, 20-31 for 99%, and 30-50 at worst; it is lit at 10 steps on every cue of every body. The recall's read settles on
+its final answer at a median of 90-135 steps, 90% within 200-255, 99% within 263-615, worst 380-740 (the Adler worst
+case of 11.63 is 680). Predictions: race (P1) confirmed and faster than predicted; recall (P3) confirmed (median well
+under 300; 99% under 700 on 7 of 8 bodies, worst 740).
+
+*Read accuracy with shorter windows* (the frozen evaluation, Hebbian bodies; full v15 timing 0.997 / 0.965 / 0.993 /
+0.990, mean 0.986):
+
+| (gap, race, recall) | 101 | 102 | 103 | 104 | mean |
+|---|---|---|---|---|---|
+| 50, 800, 800 | 1.000 | 0.961 | 0.990 | 0.987 | 0.985 |
+| 100, 200, 800 | 0.996 | 0.975 | 0.994 | 0.992 | 0.989 |
+| 100, 100, 800 | 0.996 | 0.966 | 0.988 | 0.990 | 0.985 |
+| 100, 800, 400 | 0.997 | 0.967 | 0.989 | 0.984 | 0.984 |
+| 100, 800, 200 | 0.985 | 0.951 | 0.977 | 0.976 | 0.972 |
+| 50, 200, 400 | 0.994 | 0.964 | 0.990 | 0.989 | 0.984 |
+| 50, 100, 200 | 0.940 | 0.938 | 0.938 | 0.925 | 0.935 |
+
+- A gap of 50, a race of 100-200 and a recall of 400 read as well as the full lengths (within 0.002-0.005, the
+  evaluation's own spread). P4 (gap 50 loses nothing) confirmed.
+- A recall of 200 loses about 0.014 (P3: "several points" was an over-estimate for a single shortening).
+- All three short at once (50, 100, 200) loses 0.05: more than the parts. A short race leaves the last answer's
+  pattern on the mouth nearly intact (the free mouth has had only 1 time unit to drift), so a short recall must turn
+  units from close to the opposite phase: the Adler worst case. The long race had been randomizing the starting
+  phases. The same interaction as 11.67, seen from the read side.
+- Wave B (training: T1, T2, T4, T3c on dev seeds 101-102) started after wave A, 7 workers.
