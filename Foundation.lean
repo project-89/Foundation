@@ -286,4 +286,8 @@ import Foundation.Rung0_Substrate.LeakySurpriseGate
 import Foundation.Rung0_Substrate.GapClearance
 import Foundation.Rung0_Substrate.DrivenLighting
 import Foundation.Rung0_Substrate.HebbianTrace
+import Foundation.Rung0_Substrate.AdlerRelaxation
+import Foundation.Rung0_Substrate.TraceMaturity
+import Foundation.Rung0_Substrate.RaceFamiliarity
+import Foundation.Rung0_Substrate.RaceCrossing
 import Foundation.FrozenRootFlags
