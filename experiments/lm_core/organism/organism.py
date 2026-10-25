@@ -238,6 +238,25 @@ RATE_AFTER_FAILURE = 0.7    # a write that follows a failed trial is made at 0.7
 #                             only: reward-only learning writes after successes only)
 ANSWER_WEAKENING = 0.5      # the failure rule: a wrong register's answer couplings are cut by half
 
+# ---------------------------------------------------------------------------------------------------------------------
+# HOW A KEY GETS ITS CONTENT: `tuning` (2026-10-24; keys.py, THE HEBBIAN TRACE, has the law and its derivation).
+#   "computed"        v15: after acceptance, the organism's computer records the competition's correlations and writes
+#                     their running average into the key (keys.update_key).
+#   "hebbian"         the key learns by physics. After acceptance the cue stays on for a TUNING WINDOW of TUNE steps,
+#                     under exactly the competition's conditions (mouth disconnected, the encoding feedback gate, the
+#                     search's quench), with plasticity switched on: every lit register's key couplings accumulate
+#                     the Hebbian trace (dynamics.py) and the key is the trace's direction. Plasticity is a broadcast,
+#                     addressed to no register; the lit test decides who learns. Nothing is recorded or written by
+#                     the computer.
+#   "hebbian_always"  the same law, but plasticity is on during every learning competition (not the gap), and there is
+#                     no tuning window: whoever is lit learns, including a winner the search then rejects.
+# The trace's size per hidden unit is body.key_weight. A newborn key starts with the size of its own length, so the
+# first tuning window (a trace of size about TRACE_RATE x 1.3 x 14 x 2 = 140 at width 64) all but replaces it.
+# ---------------------------------------------------------------------------------------------------------------------
+TUNINGS = ("computed", "hebbian", "hebbian_always")
+TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
+TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
+
 
 class Response(NamedTuple):
     """What respond() returns."""
@@ -262,16 +281,19 @@ class Organism:
         gap             "as_built" (v15), "decoupled" or "spectral" (GAP_MODES at the top of this file)
         gap_every_competition   also run the gap before each re-competition of a search
         encoding_feedback   scale of the register -> sensory coupling while registers compete (1 = v15)
+        tuning          how a key gets its content: "computed" (v15), "hebbian" or "hebbian_always" (TUNINGS above)
     """
 
     # Class-level defaults, so organisms pickled before these options existed still load with v15's behaviour.
     gap = "as_built"
     gap_every_competition = False
     encoding_feedback = 1.0
+    tuning = "computed"
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
-                 clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0):
+                 clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0,
+                 tuning="computed"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -279,6 +301,9 @@ class Organism:
         self.gap = gap
         self.gap_every_competition = bool(gap_every_competition)
         self.encoding_feedback = float(encoding_feedback)
+        if tuning not in TUNINGS:
+            raise ValueError(f"tuning must be one of {TUNINGS}, not {tuning!r}")
+        self.tuning = tuning
         if beat and selection != "screen":
             raise ValueError("the beat is only built for selection='screen' (the version with physical selection "
                              "has not been designed or tested)")
@@ -301,6 +326,11 @@ class Organism:
             self.substrate.feedforward_gain = feedforward_gain
             self.substrate.feedforward_floor = feedforward_floor
 
+        if tuning != "computed" and body.key_weight is None:
+            # every key starts as a trace the size of its own length (keys.py, THE HEBBIAN TRACE)
+            body.key_weight = np.full(body.n_units - body.first_hidden, keys.birth_trace(body.width))
+        self._plastic_search = False                    # tuning="hebbian_always": is a learning search running?
+        self._last_competition = None                   # (cue, mask, excitability offset) of the last competition
         self.filing = Filing(body, self.action_codes)
         self.measurements = Measurements()
 
@@ -478,9 +508,13 @@ class Organism:
     def _search(self, cue, mask, learn, rng, exclude=()):
         """Find the register for this cue (step 2). Returns the winner. Sets last_search_accepted, search_quench and
         (screen) race_set. `exclude`: registers that may not be accepted (the evidence gate's refiling)."""
-        if self.selection == "screen":
-            return self._screened_search(cue, mask, learn, rng, exclude)
-        return self._physical_search(cue, mask, learn, rng, exclude)
+        self._plastic_search = learn and self.tuning == "hebbian_always"
+        try:
+            if self.selection == "screen":
+                return self._screened_search(cue, mask, learn, rng, exclude)
+            return self._physical_search(cue, mask, learn, rng, exclude)
+        finally:
+            self._plastic_search = False
 
     def _screened_search(self, cue, mask, learn, rng, exclude):
         """THE SEARCH WITH THE SCREEN (11.52, with "familiar or new" from 11.30).
@@ -647,7 +681,10 @@ class Organism:
         stats["no_accept"] += int(not accepted)
         if accepted:
             stats["carved_events"] += int(not self.filing.in_use[winner])
-            keys.update_key(self.body, self.body.register_units(winner), samples, self.filing.presentations[winner])
+            if self.tuning == "computed":
+                keys.update_key(self.body, self.body.register_units(winner), samples, self.filing.presentations[winner])
+            elif self.tuning == "hebbian":
+                self._tune(winner)
             self.filing.count_acceptance(winner)
         return winner
 
@@ -669,13 +706,51 @@ class Organism:
             if first or self.gap_every_competition:
                 self._run_gap(rng)
             substrate.sensory_feedback_scale = self.encoding_feedback
+            self._last_competition = (cue, mask, quench)
+            if self._plastic_search:
+                substrate.plasticity = TRACE_RATE
             substrate.run(WINDOW - RECORD, cue, mask, excitability_offset=quench, rng=rng)
+            if self._plastic_search:
+                self._count_tuned(substrate.last_tuned)
             samples = substrate.run(RECORD, cue, mask, excitability_offset=quench, rng=rng,
                                     record_every=RECORD_EVERY)
+            if self._plastic_search:
+                self._count_tuned(substrate.last_tuned)
             return substrate.state.copy(), samples
         finally:
             substrate.mouth_hidden_scale = 1.0
             substrate.sensory_feedback_scale = 1.0
+            substrate.plasticity = 0.0
+
+    def _tune(self, winner):
+        """THE TUNING WINDOW (tuning="hebbian"; TUNINGS above). Continue the trajectory for TUNE steps with the last
+        competition's cue and quench, the mouth disconnected and the encoding feedback gate as in the competition,
+        and plasticity on: every lit register's key follows the Hebbian trace (dynamics.py). `winner` is used only
+        for the counters (which registers learned is decided by the lit test, not by this argument)."""
+        cue, mask, quench = self._last_competition
+        substrate = self.substrate
+        substrate.mouth_hidden_scale = ENCODING_SCALE
+        substrate.sensory_feedback_scale = self.encoding_feedback
+        substrate.plasticity = TRACE_RATE
+        try:
+            substrate.run(TUNE, cue, mask, excitability_offset=quench)
+        finally:
+            substrate.mouth_hidden_scale = 1.0
+            substrate.sensory_feedback_scale = 1.0
+            substrate.plasticity = 0.0
+        tuned = self._count_tuned(substrate.last_tuned)
+        if int(winner) not in tuned:
+            self.filing.count_event("tune_missed_winner")
+
+    def _count_tuned(self, hidden_units):
+        """Count one plastic run in the filing counters: the run, the registers whose keys changed, and runs in which
+        more than one register learned. Returns the set of registers."""
+        registers = {int(m) for m in (np.asarray(hidden_units) - self.body.first_hidden) // len(self.body.register_units(0))}
+        self.filing.count_event("tune_runs")
+        self.filing.stats["tuned_registers"] = self.filing.stats.get("tuned_registers", 0) + len(registers)
+        if len(registers) > 1:
+            self.filing.count_event("tune_multi")
+        return registers
 
     def _run_gap(self, rng):
         """THE GAP (step 1), in the chosen mode (GAP_MODES above). The default runs exactly v15's gap."""

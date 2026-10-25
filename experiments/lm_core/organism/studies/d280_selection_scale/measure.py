@@ -225,7 +225,7 @@ def train(args):
     world = make_bandit_world(args.seed, n_ladder_max=max(POOL, args.cues))
     org = Organism(world.action_codes, seed=args.seed, tag=args.cues, registers=args.registers, width=WIDTH,
                    selection=args.selection, gap=args.gap, gap_every_competition=args.gap_every,
-                   feedforward_gain=args.gain, encoding_feedback=args.feedback)
+                   feedforward_gain=args.gain, encoding_feedback=args.feedback, tuning=args.tuning)
     # the shuffled null (v15 scale_study.ladder, shuffled=True): rewards that carry no information, p 0.25 whatever
     # the answer, from their own stream
     shuffled = np.random.default_rng([args.seed, 8, args.cues]) if args.shuffled else None
@@ -241,6 +241,7 @@ def train(args):
     checkpoints = {int(x) for x in args.checkpoints.split(",") if x} if args.checkpoints else set()
     tag = (f"{args.selection}" + ("" if args.gap == "as_built" else f"-{args.gap}") + ("-every" if args.gap_every else "")
            + ("" if args.gain == GAIN else f"-g{args.gain:g}") + ("" if args.feedback == 1.0 else f"-fb{args.feedback:g}")
+           + {"computed": "", "hebbian": "-hebb", "hebbian_always": "-hebbA"}[args.tuning]
            + ("" if args.registers == REGISTERS else f"_R{args.registers}") + ("_shuffled" if args.shuffled else "")
            + f"_A{args.cues}_{args.seed}")
     os.makedirs(BODIES, exist_ok=True)
@@ -263,7 +264,8 @@ def train(args):
     seconds = time.time() - t0
     out = {"seed": args.seed, "cues": args.cues, "selection": args.selection, "registers": args.registers,
            "gap": args.gap, "gap_every_competition": args.gap_every, "shuffled": args.shuffled,
-           "feedforward_gain": args.gain, "encoding_feedback": args.feedback, "trials_run": len(order_run),
+           "feedforward_gain": args.gain, "encoding_feedback": args.feedback, "tuning": args.tuning,
+           "trials_run": len(order_run),
            "trials_total": len(order), "train_seconds": round(seconds, 1),
            "train_success": float(np.mean([r[1] for r in trials])),
            "trial_columns": ["cue", "rewarded", "resets", "no_accept", "in_use"], "trials": trials,
@@ -408,6 +410,8 @@ def main():
     t.add_argument("--shuffled", action="store_true")
     t.add_argument("--gain", type=float, default=GAIN, help="feedforward gain (physical selection)")
     t.add_argument("--feedback", type=float, default=1.0, help="encoding feedback gate (register -> sensory scale)")
+    t.add_argument("--tuning", choices=("computed", "hebbian", "hebbian_always"), default="computed",
+                   help="how keys learn (organism.py, TUNINGS)")
     r = sub.add_parser("read")
     r.add_argument("--body", required=True)
     r.add_argument("--seed", type=int, required=True)

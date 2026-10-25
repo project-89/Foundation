@@ -7716,3 +7716,78 @@ the register -> sensory half off while registers compete (stops the echo). LEDGE
 merging, eviction and the evidence gate are still computed; filing quality (124-144 registers for 96 cues; duplicates
 with worn-down answers) is the next limit; the claim is for random cues at width 64 and one size; the beat and the
 Gate's life with physical selection are untested.
+
+## 11.62 The key learned by physics: the Hebbian trace (d283 PREREGISTERED below)
+
+**Why.** After 11.61 the choice of which memory answers is physics. The next computed step in learning is the key
+itself: after acceptance the organism's computer records the competition's correlations <w_k conj(w_j)> (register unit
+k, sensory unit j) and writes their running average into the key (keys.update_key, the canon's crm_key, introduced
+2026-09-26 in v0.5 as "the Hebbian direction that aligns unit h with this cue"). LEDGER.md lists it as owed to the
+physics; v14 MECHANISMS_V014q3k.md L03 names the physical counterpart, "Hebbian P-H plasticity at rate 1/(n+1) with norm
+homeostasis". No earlier experiment ran that law (canon search 2026-10-24: EP cannot move keys under cue-lock, d181;
+Oja-type recruitment ran away on all hidden units in v0.5 diag3; pacemaker-referenced key plasticity, D32, was a
+reference-phase variant of the computed write; synaptic scaling of keys by S(1)/S(n) was "mixed, not adopted").
+
+**The law, from first principles** (keys.py THE HEBBIAN TRACE; dynamics.py step 6). Each key coupling carries a trace
+that grows by what its two ends do together while the register is lit:
+
+    d trace_kj / dt = TRACE_RATE * w_k * conj(w_j)        (only while k's register is lit, and plasticity is on)
+    key_k = KEY_LENGTH * trace_k / |trace_k|               (the unit divides its key couplings by their total)
+
+- *The running average comes from the accumulation.* After n hearings the trace is the sum of what each added, so the
+  key is their (size-weighted) mean and the next hearing moves it by about 1/(n+1): the computed rule's schedule with
+  no counter. The trace's size is a per-register consolidation variable, the "consolidation slow variable" of plan 2c
+  (6724-6735): plasticity falls as it grows.
+- *Normalization is per unit, so there is no runaway.* Every key keeps the standard length (a register wins by being
+  aligned, never by being louder), unlike the unnormalized Oja/amplitude laws that ran away (v0.5 diag3;
+  AmplitudeJointCoherenceAscent.lean). A per-hidden-unit key budget is energy-legal (CONTENT_K_ENERGY_THEORY 2026-07-17:
+  it rescales each bond together with its Hermitian partner).
+- *Only lit registers learn,* tested per register (power above LIT_THRESHOLD, lateral inhibition's own test), so a
+  register's two key rows learn together and stay proportional (EPWriteGrowth.crm_keeps_proportional).
+- *The plasticity switch is a broadcast,* thrown for a TUNING WINDOW of 200 steps right after acceptance, under exactly
+  the competition's conditions (cue on, mouth disconnected, encoding feedback gate, the search's quench). The
+  correlation is taken after the race has settled, as the CRM repair required (completion-gated timing; plasticity
+  closed in the transient). Variant `hebbian_always`: plasticity on during every learning competition, no window.
+- *What differs from the computed rule:* each hearing is weighted by its size (amplitude, lit time, and how steadily the
+  register held its phase: a wandering hearing writes less); the birth key keeps the weight of its own length (about 2%
+  after the first window); the key turns during the window, step by step.
+
+**Lean (HebbianTrace.lean, standard axioms only).** `cos_nondecreasing`: a hearing never lowers the key's cosine with
+what was heard. `trace_step_is_running_mean`: with equal-size hearings the trace is a positive multiple of the running-
+mean step (n/(n+1)) mean + (1/(n+1)) new, so the key is exactly the centroid of L1Law.sLaw. `direction_shift_le`: one
+hearing f moves the key's direction by at most 2|f|/|T|, so one foreign hearing moves a key holding n equal hearings by
+at most 2/n: young keys are fragile and mature keys protect themselves (11.37: 118 of 127 foreign updates went into
+registers with fewer than 8 presentations).
+
+**Smoke test** (scratchpad, not a result; seed 101, 64 registers, width 64, A24, the d282 configuration, first 800 of
+2,304 trials): computed keys success 0.529, key purity (each cue's best in-use key match to its clean code) 0.971 mean /
+0.950 min, 43 registers, 79 resets; Hebbian window 0.549, 0.975 / 0.966, 39 registers, 69 resets, exactly one register
+learned per window (905 of 905) and it was always the winner; Hebbian always-on 0.547, 0.972 / 0.945, 41 registers, 6
+resets, but more than one register learned in 580 of 1,836 competition runs (the race's transient). Defaults are
+unchanged (tuning="computed"; the twin tests against v15 are rerun before any wave).
+
+### 11.62 d283: keys learned by the Hebbian trace at 448 registers (PREREGISTERED; written before any full learning run)
+
+**Configuration.** The d282 arm (physical selection, decoupled gap before every competition, encoding feedback 0,
+feedforward gain 0.6), 448 registers, width 64, A96 (96 cues x 96 presentations, reward only), with
+`tuning="hebbian"` (TUNE 200, TRACE_RATE 4). Scored by score_d283.py, driver run_d283.sh, from a snapshot of the
+commit holding this text.
+
+**Wave 1, development (no claim):** the Hebbian arm on seeds 101-104 (A96); its shuffled-reward null on seed 101; the
+always-on variant on seeds 101-102; the Hebbian arm on A24, seed 101. For comparison, d282's computed keys on the same
+seeds: 0.988 / 0.903 / 0.996 / 0.975 (null 0.251). **Gate:** the fresh wave runs only if the Hebbian arm reaches
+accuracy >= 0.90 on at least 3 of the 4 development seeds.
+
+**Wave 2, the claim, fresh seeds 289-296** (never run under any arm): the Hebbian arm, its shuffled-reward null, and
+the computed-key control (the d282 arm) on the same seeds. The claim passes iff all four hold:
+- C1: Hebbian accuracy on A96 >= 0.90 on >= 7 of 8 seeds;
+- C2: the Hebbian arm's shuffled-reward null <= 0.35 on >= 7 of 8 seeds;
+- C3: Hebbian accuracy - its null >= 0.50 (same seed) on >= 7 of 8 seeds;
+- C4 (parity): the mean over the 8 seeds of (Hebbian accuracy - computed accuracy, same seed) >= -0.02.
+
+**What a pass would support:** at 448 registers the key's content needs no computed write: a local Hebbian law with
+per-unit normalization, switched by a broadcast after acceptance, learns keys that recall as well as the computed
+running average. **What it would not:** acceptance, familiar/new, resets, merging, eviction and the evidence gate stay
+computed; the window is opened by the computer on acceptance (a broadcast, but timed by a computed decision); the
+answer is still learned by equilibrium propagation with a computed write. If the claim fails, it is reported as failed;
+no re-seeding and no change of metric.

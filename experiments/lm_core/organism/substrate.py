@@ -30,18 +30,23 @@ Besides the state, the substrate holds the switches the organism flips to shape 
     frozen_inhibition     None normally; during the learning rule's measurement windows, the inhibition held fixed
     feedforward_gain      0 = no feedforward inhibition (selection="screen"); above 0 with selection="physical"
     feedforward_floor     the key match below which a register adds nothing to the feedforward inhibition
+    plasticity            0 normally (the keys stay as they are during a run); above 0 while the organism lets its
+                          keys learn by the Hebbian trace (organism.py, tuning="hebbian"; keys.py, THE HEBBIAN TRACE):
+                          the trace's rate
+    last_tuned            after a run with plasticity on: the hidden units whose keys changed
 
 and the two methods that compute the inhibition fields the dynamics apply, so that organism.py can freeze them.
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
 
 from . import dynamics
-from .body import Body
+from .body import INIT_PH, Body
 
 # The strength of lateral inhibition. It was chosen by a rule declared in advance, on held-out seeds 201-208, with no
 # learning outcome looked at (design record 11.20, derive_filing_switch.py; experiment d238 then tested it): the
@@ -70,6 +75,13 @@ class Substrate:
     feedforward_floor: float = 0.2
     lateral_strength: float = LATERAL_STRENGTH
     lit_threshold: float = LIT_THRESHOLD
+    plasticity: float = 0.0
+    last_tuned: np.ndarray | None = None
+
+    @property
+    def key_length(self) -> float:
+        """The standard length of a key row (keys.py): sqrt(width) * INIT_PH."""
+        return math.sqrt(self.body.width) * INIT_PH
 
     def run(self, steps: int, cue=None, cue_mask=None, target=None, nudge=0.0, excitability_offset=None, rng=None,
             record_every: int = 0, clamp=None) -> np.ndarray:

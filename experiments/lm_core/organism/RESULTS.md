@@ -55,7 +55,12 @@ recorded in the v0.10-v0.15 DESIGN files.
 ## Lean proofs (Foundation/Rung0_Substrate, in the build)
 
 The program keeps machine-checked proofs (in the Lean language) of the mathematical claims behind its mechanisms.
-The whole proof library has 989 proof nodes (2026-10-24).
+The whole proof library has 992 proof nodes (2026-10-24).
+
+- **HebbianTrace.lean** (2026-10-24, for 11.62): a key that is the direction of an accumulated Hebbian trace turns
+  toward every hearing (the cosine with what was heard never falls); with equal-size hearings it is exactly the
+  running mean, 1/(n+1) schedule, with no counter; one hearing f moves it by at most 2|f|/|trace|, so a mature key
+  resists a foreign hearing by its own trace's size.
 
 - **GapClearance.lean** (2026-10-24): the linearized gap clears every state at any size iff its depth beats the
   coupling (s^2 <= (a - c)(b - c)); a decoupled gap clears any body; a depth set from s clears any body; and a gap of

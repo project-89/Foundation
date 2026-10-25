@@ -55,7 +55,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .body import INIT_PH, enforce_coupling_rules, read_mouth
-from .keys import key_match
+from .keys import birth_trace, key_match
 
 # ---------------------------------------------------------------------------------------------------------------------
 # ACCEPTANCE BARS ("vigilance" in the design record, after Grossberg's adaptive resonance theory).
@@ -170,6 +170,7 @@ class Filing:
         for m in [m for m in self.evidence if not self.in_use[m]]:
             del self.evidence[m]
         self.snapshot = (self.body.C.copy(), self.presentations.copy(), self.in_use.copy())
+        self.snapshot_key_weight = None if self.body.key_weight is None else self.body.key_weight.copy()
 
     def merge_duplicates(self):
         """DUPLICATE MERGING (11.31).
@@ -256,6 +257,11 @@ class Filing:
         C[units_m, :] = self.birth_couplings[units_m, :]
         C[:, units_m] = self.birth_couplings[:, units_m]
         body.C = enforce_coupling_rules(C, body.allowed_bonds)
+        if body.key_weight is not None:
+            # the Hebbian trace (keys.py): the survivor's trace takes in the merged register's; the merged one is newborn
+            first = body.first_hidden
+            body.key_weight[units_s - first] += body.key_weight[units_m - first].mean()
+            body.key_weight[units_m - first] = birth_trace(body.width)
         self.presentations[survivor] = n_s + n_m
         self.presentations[merged] = 0
         self.in_use[merged] = False
@@ -296,6 +302,8 @@ class Filing:
         C[units, :] = self.birth_couplings[units, :]
         C[:, units] = self.birth_couplings[:, units]
         self.body.C = C
+        if self.body.key_weight is not None:
+            self.body.key_weight[units - self.body.first_hidden] = birth_trace(self.body.width)
         self.in_use[m] = False
         self.presentations[m] = 0
         self.last_used[m] = 0
@@ -398,3 +406,5 @@ class Filing:
         C_before, presentations_before, in_use_before = snapshot
         self.body.C = C_before.copy()
         self.presentations, self.in_use = presentations_before.copy(), in_use_before.copy()
+        if self.body.key_weight is not None and getattr(self, "snapshot_key_weight", None) is not None:
+            self.body.key_weight = self.snapshot_key_weight.copy()

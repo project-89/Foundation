@@ -109,6 +109,25 @@ One more consequence: a frozen inhibition field (above) is computed from the ful
 when the field was frozen still counts in it, even if it is silent while the field is in use.
 
 
+THE HEBBIAN TRACE (only while substrate.plasticity > 0; keys.py explains the law and why)
+-----------------------------------------------------------------------------------------
+
+With plasticity switched on, the keys move during the run. After each step, every hidden unit k of a LIT register
+(power above LIT_THRESHOLD, the same test lateral inhibition uses) adds to the trace on each of its key couplings what
+its two ends are doing together right now:
+
+    trace_kj  <-  trace_kj + DT * plasticity * w_k * conj(w_j)          (j: every sensory unit)
+
+and its key becomes the trace's direction at the standard key length:  key_k = KEY_LENGTH * trace_k / |trace_k|. The
+trace itself is stored as the key (its direction) and body.key_weight[k] (its size). The mirror coupling, sensory unit
+j <- hidden unit k, is the conjugate (Hermitian symmetry), scaled by the encoding feedback gate while that is on.
+Units of registers that are not lit learn nothing. (The test is per register, not per unit, so that a register's two
+key rows learn together and stay proportional, as they do under the computed rule: EPWriteGrowth.crm_keeps_proportional.) One copy only (one body, one set of couplings), and never
+in a decoupled gap (there the keys are switched off).
+
+At the end of the run the changed keys are written back into C.
+
+
 SPEED
 -----
 
@@ -133,7 +152,7 @@ CHUNK = 512          # steps of noise drawn at once: bounds the memory used, wit
 def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
            excitability, cubic, quintic, drive, lateral_rate, lit_threshold, frozen_field, field_is_frozen, dt,
            noise, noise_size, amp_max, steps_before, record_every, records, n_recorded, feedforward_gain,
-           feedforward_floor, key_row_norms):
+           feedforward_floor, key_row_norms, plasticity, key_length, key_weight, feedback_scale, tuned):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -146,13 +165,18 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     The sensory <-> sensory and mouth <-> mouth blocks are always zero (body.py) and are skipped.
 
     Every `record_every` steps (counted from the start of the run, `steps_before` steps ago) the state is copied into
-    `records`. Returns the number of records written so far."""
+    `records`. Returns the number of records written so far.
+
+    With plasticity > 0 (THE HEBBIAN TRACE above), lit hidden units' key rows (hidden_from_sensory) and their mirror
+    columns (sensory_from_hidden, times feedback_scale) are changed in place after each step, key_weight holds the
+    trace sizes, and tuned[k] is set for every hidden unit whose key changed."""
     n_copies, n_units = state.shape
     n_sensory, n_mouth = sensory_from_hidden.shape[0], mouth_from_hidden.shape[0]
     first_hidden = n_sensory + n_mouth
     n_hidden = n_units - first_hidden
     n_registers = within_register.shape[0]
     per_register = within_register.shape[1] if n_registers > 0 else 1
+    trace = np.empty(n_sensory, dtype=np.complex128)      # one key row's trace, while it is updated
     push = np.empty(n_units, dtype=np.complex128)
     power_above = np.empty(max(n_registers, 1))           # each register's power above the lit threshold
     inhibition = np.empty(max(n_hidden, 1))               # each hidden unit's inhibition this step
@@ -243,6 +267,38 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                 if a > amp_max:
                     z = z * (amp_max / max(a, 1e-300))
                 state[b, i] = z
+
+            # ---- 6. the Hebbian trace (only with plasticity on): lit units' keys follow what they hear -------------
+            if plasticity > 0.0:
+                for k in range(n_hidden):
+                    m = k // per_register
+                    power = 0.0
+                    for q in range(per_register):
+                        z = state[b, first_hidden + m * per_register + q]
+                        power += z.real * z.real + z.imag * z.imag
+                    if power <= lit_threshold:
+                        continue                                                 # register not lit: learns nothing
+                    zk = state[b, first_hidden + k]
+                    row = 0.0
+                    for j in range(n_sensory):
+                        c = hidden_from_sensory[k, j]
+                        row += c.real * c.real + c.imag * c.imag
+                    to_trace = key_weight[k] / max(math.sqrt(row), 1e-300)       # key (direction) -> trace
+                    size = 0.0
+                    for j in range(n_sensory):
+                        v = hidden_from_sensory[k, j] * to_trace + dt * plasticity * zk * state[b, j].conjugate()
+                        trace[j] = v
+                        size += v.real * v.real + v.imag * v.imag
+                    size = math.sqrt(size)
+                    key_weight[k] = size
+                    to_key = key_length / max(size, 1e-300)                      # trace -> key (direction)
+                    for j in range(n_sensory):
+                        c = trace[j] * to_key
+                        hidden_from_sensory[k, j] = c
+                        sensory_from_hidden[j, k] = c.conjugate() * feedback_scale
+                    if key_row_norms.shape[0] == n_hidden:
+                        key_row_norms[k] = key_length
+                    tuned[k] = True
         if record_every > 0 and (steps_before + t + 1) % record_every == 0:
             records[n_recorded, :, :] = state[:, :]
             n_recorded += 1
@@ -334,6 +390,17 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     state = np.ascontiguousarray(substrate.state[:, units], dtype=np.complex128)
     key_row_norms = (np.ascontiguousarray(np.linalg.norm(hidden_from_sensory, axis=1))
                      if substrate.feedforward_gain > 0.0 else np.ones(1))
+
+    # The Hebbian trace (THE HEBBIAN TRACE above), if plasticity is on.
+    plasticity = float(substrate.plasticity)
+    tuned = np.zeros(len(hidden), dtype=np.bool_)
+    if plasticity > 0.0:
+        assert n_copies == 1, "plasticity changes the one body's couplings: run one copy"
+        assert substrate.sensory_hidden_scale == 1.0, "no plasticity while the keys are switched off"
+        assert body.key_weight is not None, "plasticity needs body.key_weight (organism.py, tuning)"
+        key_weight = np.ascontiguousarray(body.key_weight[hidden - first_hidden], dtype=np.float64)
+    else:
+        key_weight = np.ones(1)
     n_records = steps // record_every if record_every else 0
     records = np.empty((max(n_records, 1), n_copies, len(units)), dtype=np.complex128)
     noise_size = math.sqrt(2.0 * TEMP * DT)
@@ -347,8 +414,20 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
                             within_register, excitability, cubic, quintic, drive,
                             2.0 * substrate.lateral_strength, substrate.lit_threshold, frozen_field, field_is_frozen,
                             DT, noise, noise_size, AMP_MAX, done, record_every, records, n_recorded,
-                            float(substrate.feedforward_gain), float(substrate.feedforward_floor), key_row_norms)
+                            float(substrate.feedforward_gain), float(substrate.feedforward_floor), key_row_norms,
+                            plasticity, float(substrate.key_length),
+                            key_weight, float(substrate.sensory_feedback_scale), tuned)
         done += n
+
+    # Write the keys the trace changed back into the couplings (both halves: the mirror is the true conjugate, not the
+    # gated copy the step loop used), and the trace sizes into the body.
+    substrate.last_tuned = hidden[tuned] if plasticity > 0.0 else np.empty(0, dtype=np.int64)
+    if plasticity > 0.0 and tuned.any():
+        rows = hidden[tuned]
+        new_keys = hidden_from_sensory[tuned]
+        C[np.ix_(rows, np.arange(n_sensory))] = new_keys
+        C[np.ix_(np.arange(n_sensory), rows)] = np.conj(new_keys).T
+        body.key_weight[rows - first_hidden] = key_weight[tuned]
 
     # Write the new state back (silent registers end the run at zero) and return the records at full size.
     if substrate.active_registers is None:

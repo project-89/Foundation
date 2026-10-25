@@ -36,6 +36,7 @@ sections are in the design record, `experiments/lm_core/nursery_gate_v0/v15/DESI
 | the decoupled gap (`gap="decoupled"`): sensory <-> register couplings switched off for the gap | `substrate.sensory_hidden_scale`, `organism._run_gap` | the same kind of gate as encoding mode; every unit then fades on its own, at any size (11.60) |
 | the spectral gap (`gap="spectral"`): the depth set from the couplings' top singular value | `organism._gap_depth` | a global quantity of the body, not of any memory (11.60) |
 | the encoding feedback gate (`encoding_feedback`): the register -> sensory half of the coupling scaled down while registers compete | `substrate.sensory_feedback_scale`, `organism._compete` | acetylcholine's suppression of feedback during encoding (Hasselmo); stops the echo of keys in the senses' free sites (11.61) |
+| the plasticity switch (`tuning="hebbian"`): plasticity on for the tuning window after acceptance (or, `"hebbian_always"`, during every learning competition) | `substrate.plasticity`, `organism._tune` | addressed to no register: the lit test decides who learns. Timed by the computed acceptance (11.62) |
 | encoding mode: mouth <-> register couplings switched off while registers compete | `substrate.mouth_hidden_scale` | acetylcholine's role in Hasselmo's account of encoding (11.28) |
 | reward: whether a write happens | `learn_toward`, `weaken_answer` | reward-only learning's only teaching signal |
 | the trial's timing (gap, competitions, recall, learning runs) | `organism.py` | to become one pacemaker rhythm (11.54 section 4) |
@@ -53,7 +54,7 @@ that follows activity, 2c slow variables per register, 2d sleep-phase consolidat
 | the acceptance test and the reset loop | `organism._screened_search`, `_physical_search`, `filing.acceptance_bar` | a per-register lighting threshold set by a slow consolidation variable (2c) |
 | the write mask: learning touches only the routed register | `organism._write` | learning follows activity: whatever is lit is written, gated by reward (2b) |
 | the failure rule's target | `organism.weaken_answer` | the same: activity-gated (2b) |
-| keys (running average of correlations) and maturity counts | `keys.update_key`, `filing.presentations` | a consolidation slow variable per register (2c) |
+| keys (running average of correlations) and maturity counts | `keys.update_key`, `filing.presentations` | a consolidation slow variable per register (2c). IN TEST for the keys: `tuning="hebbian"`, the Hebbian trace (a local law, per-unit normalization; the trace's size is the slow variable; HebbianTrace.lean), d283 preregistered (11.62). Maturity counts stay computed |
 | the evidence gate: CUSUM per mature register; refiling | `filing.evidence_gate`, `organism.apply_evidence_gate` | a leaky surprise variable per register (2c; LeakySurpriseGate.lean proves its false-alarm budget and that it can still reopen) |
 | merging duplicates (key overlap >= 0.80, same answer) | `filing.merge_duplicates` | sleep-phase consolidation (2d) |
 | stale eviction (free the stalest young register when a new cue finds no spare) | `filing.make_room`, `filing.free` | a use slow variable: idle couplings relax back toward birth (2c) |

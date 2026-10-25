@@ -169,12 +169,16 @@ class Body:
     allowed_bonds  True where a coupling may be nonzero (rule 2 above). Same shape as C.
     rng            the body's own random number generator. It drives the thermal noise of every step that is not
                    given a generator of its own (learning presentations use it; evaluations pass their own).
+    key_weight     None, unless the keys learn by the physical Hebbian trace (organism.py, tuning="hebbian"; keys.py,
+                   THE HEBBIAN TRACE). Then one number per hidden unit: the size of the trace its key couplings have
+                   accumulated, of which the key is the direction. Shape (hidden units,).
     """
     width: int
     registers: int
     C: np.ndarray
     allowed_bonds: np.ndarray
     rng: np.random.Generator
+    key_weight: np.ndarray | None = None
 
     # --- the layout of the unit list: [ sensory | mouth | register 0 | register 1 | ... ] -----------------------
     @property

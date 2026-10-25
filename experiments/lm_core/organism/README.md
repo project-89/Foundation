@@ -151,6 +151,7 @@ the plain name `organism` belongs to an older file there.
 | `gap` | `"as_built"` | `"decoupled"`: the sensory <-> register couplings are switched off during the gap; `"spectral"`: the gap's depth is set from the couplings' strength. Both let the gap clear a large body (organism.py, the gap comment; DESIGN 11.60) |
 | `gap_every_competition` | `False` | also run the gap before each re-competition of a search |
 | `encoding_feedback` | `1.0` | scale of the register -> sensory coupling while registers compete; 0 stops the senses' free sites from echoing the registers (DESIGN 11.61) |
+| `tuning` | `"computed"` | how a key gets its content: `"computed"` (v15 running average), `"hebbian"` (the Hebbian trace in a tuning window after acceptance) or `"hebbian_always"` (the trace during every learning competition); keys.py, DESIGN 11.62 |
 
 The calibrated constants (acceptance bars, learning rate, window lengths, ...) are named at the top of the file that
 uses them, each with the reason for its value.

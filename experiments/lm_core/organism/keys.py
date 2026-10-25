@@ -115,3 +115,47 @@ def update_key(body, register_units, samples, presentations_so_far):
     C[np.ix_(register_units, sensory)] = new_key
     C[np.ix_(sensory, register_units)] = np.conj(new_key).T          # the mirror entries (Hermitian symmetry)
     enforce_coupling_rules_on(C, register_units, body.allowed_bonds)
+
+
+# =====================================================================================================================
+# THE HEBBIAN TRACE: the key learned by physics (organism.py, tuning="hebbian"; the step is in dynamics.py)
+#
+# The computed update above records what the register heard (the correlations w_k conj(w_j) between its units and the
+# sensory units) and writes their running average into the key. The physical law does the same thing without recording
+# anything. Each key coupling carries a TRACE that grows by what its two ends do together, while the register is lit:
+#
+#     d trace_kj / dt  =  TRACE_RATE * w_k * conj(w_j)            (only while k's register is lit and plasticity is on)
+#
+# and the hidden unit divides its key couplings by their total, so the key is the trace's direction at the standard
+# length:
+#
+#     key_k  =  KEY_LENGTH * trace_k / |trace_k|
+#
+# WHY THIS IS THE RUNNING AVERAGE. After n hearings the trace is the birth key plus the sum of what each hearing added,
+# so its direction is the average of the hearings (each weighted by its size), and the next hearing moves it by about
+# 1/(n+1) of the way: the 1/(n+1) schedule of the computed rule, with no counter anywhere. The register's plasticity
+# falls as its trace grows. (The canon's stated physical counterpart of the computed rule is "Hebbian P-H plasticity at
+# rate 1/(n+1) with norm homeostasis", v14 MECHANISMS_V014q3k.md L03; here the rate comes from the accumulation.)
+#
+# WHAT DIFFERS FROM THE COMPUTED RULE.
+#   - Each hearing is weighted by its size, |integral of w_k conj(w_j)|: the register's amplitude, the sensory
+#     amplitudes, the time it was lit, and how steadily it held its phase to the senses. A hearing during which the
+#     register's phase wandered writes less (the size of an average is at most the average of the sizes, equal only
+#     when phase-locked). The computed rule gives every hearing the same weight.
+#   - The birth key is not thrown away at the first hearing; it keeps the weight of its own length, about 2% after the
+#     first tuning window at width 64 (organism.py, TRACE_RATE).
+#   - The key changes DURING the window, step by step, so the register hears the cue through a key that is already
+#     turning toward it.
+#
+# WHAT IS LOCAL. Each coupling's trace needs only its own two units. The normalization needs one number per hidden unit:
+# the size of its own trace (heterosynaptic scaling: a unit's total key strength is held fixed, so a register can only
+# win by being better aligned, never by being louder, exactly as with the computed rule). Which registers learn is
+# decided by the lit test (power above LIT_THRESHOLD), per register, so a register's two key rows learn together and
+# stay proportional (EPWriteGrowth.crm_keeps_proportional). The plasticity switch is a broadcast.
+#
+# WHAT IS STILL BOOKKEEPING AROUND IT. The filing rules that rewrite keys directly (merging duplicates, freeing a stale
+# register, undoing a trial) set the trace sizes to match (filing.py).
+# =====================================================================================================================
+def birth_trace(width):
+    """The trace size a newborn key starts with: the standard key length, sqrt(width) * INIT_PH."""
+    return float(np.sqrt(width)) * INIT_PH
