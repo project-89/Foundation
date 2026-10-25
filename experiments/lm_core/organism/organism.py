@@ -329,6 +329,7 @@ MOUTH_GAPS = ("off", "gap", "gap_race")
 #                      the old action), which is why revision stalls (11.67).
 # ---------------------------------------------------------------------------------------------------------------------
 FAILURE_RULES = ("halve", "clear_when_open")
+COLLISION_TESTS = ("median", "accept")     # the evidence gate's collision test (filing.py; DESIGN 11.69)
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
 TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
 
@@ -365,6 +366,7 @@ class Organism:
         write_target    where the learning write and the failure rule act: "routed" (v15) or "lit" (WRITE_TARGETS)
         mouth_gap       whether the gap (and the race) quiet the mouth too: "off" (v15), "gap" or "gap_race"
         failure_rule    "halve" (v15) or "clear_when_open" (FAILURE_RULES above)
+        collision_test  the evidence gate's collision test: "median" (v15) or "accept" (COLLISION_TESTS, filing.py)
     """
 
     # Class-level defaults, so organisms pickled before these options existed still load with v15's behaviour.
@@ -383,7 +385,8 @@ class Organism:
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
                  clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0,
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
-                 learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve"):
+                 learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve",
+                 collision_test="median"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -417,6 +420,8 @@ class Organism:
         if failure_rule not in FAILURE_RULES:
             raise ValueError(f"failure_rule must be one of {FAILURE_RULES}, not {failure_rule!r}")
         self.failure_rule = failure_rule
+        if collision_test not in COLLISION_TESTS:
+            raise ValueError(f"collision_test must be one of {COLLISION_TESTS}, not {collision_test!r}")
         if beat and selection != "screen":
             raise ValueError("the beat is only built for selection='screen' (the version with physical selection "
                              "has not been designed or tested)")
@@ -446,6 +451,7 @@ class Organism:
         self._last_competition = None                   # (cue, mask, excitability offset) of the last competition
         self.filing = Filing(body, self.action_codes)
         self.filing.maturity = maturity
+        self.filing.collision_test = collision_test
         self.measurements = Measurements()
 
         # What the last search left behind. The windows that follow a search (the recall, the learning runs, a read

@@ -136,6 +136,9 @@ class Filing:
     """The filing records of one organism, and the rules that use them (see the top of this file)."""
 
     maturity = "count"          # "count": maturity from the presentation count (v15); "trace": from the Hebbian trace
+    collision_test = "median"   # "median" (v15): refile a mature register's failure if the cue's match is below the
+    #                             register's MEDIAN own-cue match (about half of its own cue); "accept": only if below the
+    #                             register's acceptance bar, i.e. a cue it would not have accepted (DESIGN 11.69)
 
     def __init__(self, body, action_codes):
         self.body = body
@@ -411,7 +414,9 @@ class Filing:
             return KEEP
         cue, mask = np.asarray(cue).ravel(), np.asarray(mask, dtype=bool).ravel()
         match = key_match(C_before, self.body.register_units(register), self.body.width, cue, mask)
-        if match >= own_cue_median_match(n_before):
+        collision_bar = (own_cue_median_match(n_before) if self.collision_test == "median"
+                         else (ACCEPT_BAR_MATURE if n_before >= MATURE_AFTER else ACCEPT_BAR_YOUNG))
+        if match >= collision_bar:
             # (b): this looks like the register's own cue. Weigh the evidence.
             eps = (record.failures + 1.0) / (record.trials + 2.0)
             record.surprise += min(np.log(1.0 / eps), 0.5 * np.log(1.0 / FALSE_REVISION_BUDGET))

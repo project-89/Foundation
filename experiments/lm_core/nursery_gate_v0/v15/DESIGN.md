@@ -8126,3 +8126,34 @@ compared with T1, not with v15 timing.
 - **What would make learning faster without shortening it:** the windows learning needs are set by weak young answers
   (recall) and by the finite-time EP response (learning runs). Candidates: run several seeds as copies in one step
   loop (batching; same physics), or a GPU. The zero-block skip (exact, 21%) is kept.
+
+**d285 outcome (06:58-09:48; T1 timing; results/ in studies/d285_race_familiarity).**
+
+| A96, 448 registers | seed 101 | seed 102 | seed 103 | seed 104 |
+|---|---|---|---|---|
+| Hebbian, computed familiarity, T1 (d284 baseline) | 0.967 | 0.973 | | |
+| race-decided familiarity alone (count, routed writes) | 0.885 | 0.953 | | |
+| race + trace maturity + lit writes (the full stack) | 0.994 | 0.831 | 0.964 | 0.997 |
+
+Shuffled null (full stack, seed 101) 0.202; A24 (full stack, seed 101) 0.990. **The gate for a fresh-seed claim is
+closed:** 3 of 4 seeds reach 0.90 but the mean (0.947) is 0.039 below the Hebbian arm's (0.986, v15 timing), and on
+seeds 101-102 the full stack averages 0.913 against the T1 baseline's 0.970. **Reading:** race-decided familiarity
+makes filing unstable, with large swings in both directions on the same seeds (seed 101: race alone -0.08, full stack
++0.03; seed 102: race alone -0.02, full stack -0.14). The failing runs show the evidence gate's churn, not selection or
+key quality (seed 102, full stack: 1,135 refiles and 856 holds against 693 and 489 at baseline; registers in use and
+key purity equal). Lit writes were identical to routed writes in the smoke tests, so the swings come from the race's
+familiarity decision and its interaction with maturity and the gate.
+
+## 11.69 The evidence gate's collision test is the churn engine (d289; expectations committed before the runs)
+
+The gate refiles a mature register's failure whenever the cue's match falls below the register's MEDIAN own-cue match
+(a weakness LEDGER.md already records: about half of a register's own cue falls below its median). In a world that has
+not changed this sends a memory's own presentations away; in revision (R5) it splits the revised cue between two
+registers (11.67's ping-pong); in d285 it is where the failing runs churn. `collision_test="accept"` (filing.py): refile
+only a cue the register would not have accepted (match below its acceptance bar, 0.583 mature / 0.401 young); every
+cue the register accepted is treated as its own, and its failures go to the evidence count (HOLD until the CUSUM opens).
+Since an accepted winner has passed its bar, this all but removes refiling for accepted trials. Expectations:
+(1) Gate life (64 registers, width 64, dev seeds 101-104), full stack + accept and full stack + accept +
+clear_when_open: R1-R4 unchanged; R5's new rule after 10 trials above d288's, the ping-pong gone (one register keeps
+the cue); (2) A96 at 448 registers (full stack + accept, T1, seeds 101-102): refiles near zero, holds and gate openings
+counted, accuracy at least the T1 baseline's (0.967, 0.973); seed 102 recovers.
