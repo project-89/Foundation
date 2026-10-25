@@ -8037,7 +8037,7 @@ quieted the post-clear reads are random (the carry-over of the old action is gon
 - Development, four seeds, no claim. Next lever candidates: clear the answers of every register lit for the cue when
   the gate opens (both homes of the ping-pong); a temporary rise of the mouth's temperature after the clear.
 
-**d284 wave A, the read-side probe (05:58-06:45; results/ in studies/d284_timing).**
+**d284 wave A, the read-side probe (05:58-06:20; results/ in studies/d284_timing).**
 
 *Settling* (one noisy presentation of each of 96 cues, 8 trained bodies: computed and Hebbian keys, seeds 101-104):
 the eventual winner leads by 2x at the first sample (10 steps) for the median cue on every body, within 10-20 steps for
