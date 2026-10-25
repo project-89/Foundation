@@ -8184,3 +8184,26 @@ failure. With clear_when_open the answer is removed at the opening; with the col
 its register; with mouth_gap="gap" each later trial's read starts from noise, so with no answer the action is
 random (a 1-in-4 chance of the new one per trial). Expectations (Gate life, dev seeds 101-104): R1-R4 unchanged; R5's
 new rule after 10 trials above every earlier arm; with the quiet mouth, R5's thresholds met on at least 3 of 4.
+
+**d290 outcome (10:01-10:12; Gate life, dev seeds 101-104).** R1-R4 intact in both arms (A after B 1.000). Revision,
+new rule after 10 trials (rewards in the 10) / 20 / 40, and R5's thresholds (new rule >= 0.70, others' change < 0.10,
+new rule >= 0.70 after restart):
+
+| organism (full stack + accept + clear_when_open + open_until_success) | 101 | 102 | 103 | 104 | R5 thresholds |
+|---|---|---|---|---|---|
+| mouth not quieted | 0.00 (1) / 0.00 / 0.00 | 0.04 (0) / 0.04 / 1.00 | 0.71 (4) / 1.00 / 1.00 | 0.08 (0) / 0.04 / 0.08 | 1/4 |
+| mouth_gap = "gap" | 0.08 (0) / 0.25 / 0.38 | 1.00 (8) / 1.00 / 1.00 | 0.75 (2) / 0.13 / 1.00 | 0.75 (4) / 1.00 / 1.00 | **3/4** |
+
+The expectation (at least 3 of 4 with the quiet mouth) was met: the four changes together let revision happen inside
+R5's 10 trials on three dev seeds, where every earlier arm managed at most one. Each part matters: the gate must open
+once and stay open (one decision per change), the old answer must be removed (otherwise it keeps deciding the read),
+and the mouth must start from noise (otherwise it repeats its last action and nothing new is tried).
+
+**Seed 101, traced (scratchpad revision_trace.py, this configuration).** The gate held 7 failures before opening
+(the register's history of training-time failures made each new failure less surprising); after the clear the quiet
+mouth explored (actions 1, 2, 0, 2, 0, 1, 2, 2, 1) and found the new action on the 10th try (side trial 18); two
+rewarded writes left the new answer at strength 0.61 (a mature answer is about 1.9), too weak to beat the mouth's
+noise, so reads turned random again; the gate, closed by the success, held the next 8 failures, then reopened and
+cleared the half-learned answer. **The missing piece is learning fast right after a change:** a learning rate raised
+by surprise for the writes that follow an opening (unexpected uncertainty raises the learning rate: Yu and Dayan
+2005), so that one or two rewards re-establish an answer. Next lever for R5, to be tested the same way.
