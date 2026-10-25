@@ -7791,3 +7791,27 @@ running average. **What it would not:** acceptance, familiar/new, resets, mergin
 computed; the window is opened by the computer on acceptance (a broadcast, but timed by a computed decision); the
 answer is still learned by equilibrium propagation with a computed write. If the claim fails, it is reported as failed;
 no re-seeding and no change of metric.
+
+**d283 wave 1, development (no claim; results/d283dev/, scored by score_d283.py):** the gate OPENED, 4 of 4.
+
+| seed (A96, 448 registers) | Hebbian trace | computed keys (d282) | key purity, Hebbian / computed (mean, min) | registers in use, Hebbian / computed |
+|---|---|---|---|---|
+| 101 | 0.997 | 0.988 | 0.976, 0.963 / 0.973, 0.961 | 136 / 140 |
+| 102 | 0.965 | 0.903 | 0.977, 0.961 / 0.973, 0.957 | 133 / 142 |
+| 103 | 0.993 | 0.996 | 0.976, 0.962 / 0.972, 0.954 | 129 / 124 |
+| 104 | 0.990 | 0.975 | 0.977, 0.961 / 0.972, 0.955 | 130 / 124 |
+| mean | 0.986 | 0.966 | | |
+
+- Shuffled-reward null, seed 101: 0.313 (computed: 0.251), under the 0.35 bar; one seed, within the spread a 96-cue
+  readout allows (binomial SD about 0.044 at chance).
+- Always-on variant (plasticity during every learning competition, no window): 0.977 (101), 0.969 (102). It needs no
+  window, but more than one register learns in about 1.5 of every 2 plastic runs (the race's transient: 6,757 and
+  6,185 multi-register runs), and its keys are no purer. Not pursued for the claim.
+- A24, seed 101: 0.958 (computed 0.965).
+- In the windowed arm exactly one register learned per window (the lit test picked the accepted winner every time;
+  one window in seed 103 had two). Keys came out slightly purer than computed keys on every seed (mean 0.976-0.977
+  against 0.972-0.973; worst cue 0.961-0.963 against 0.954-0.961), consistent with the trace's weighting of steady
+  hearings over wandering ones. Seed 102, the computed rule's weakest (duplicates with worn answers, 11.61), reached
+  0.965; whether this is the trace or a different trajectory is not established by one seed.
+- Cost: 2.44-2.48 h per job (computed 2.24-2.30 h): the tuning window adds about 7%.
+- Wave 2 (fresh seeds 289-296: Hebbian, its null, computed control) started 21:37.
