@@ -236,7 +236,8 @@ def train(args):
                    feedforward_gain=args.gain, encoding_feedback=args.feedback, tuning=args.tuning,
                    timing=timing_of(args), familiarity=args.familiarity, maturity=args.maturity,
                    learning_rate=args.learning_rate or O.LEARNING_RATE, write_target=args.write_target,
-                   mouth_gap=args.mouth_gap, failure_rule=args.failure_rule, collision_test=args.collision_test)
+                   mouth_gap=args.mouth_gap, failure_rule=args.failure_rule, collision_test=args.collision_test,
+                   evidence=args.evidence)
     # the shuffled null (v15 scale_study.ladder, shuffled=True): rewards that carry no information, p 0.25 whatever
     # the answer, from their own stream
     shuffled = np.random.default_rng([args.seed, 8, args.cues]) if args.shuffled else None
@@ -261,6 +262,7 @@ def train(args):
            + ("" if args.mouth_gap == "off" else f"-mg{args.mouth_gap}")
            + ("" if args.failure_rule == "halve" else f"-fr{args.failure_rule}")
            + ("" if args.collision_test == "median" else f"-ct{args.collision_test}")
+           + ("" if args.evidence == "cusum" else f"-ev{args.evidence}")
            + ("" if args.registers == REGISTERS else f"_R{args.registers}") + ("_shuffled" if args.shuffled else "")
            + f"_A{args.cues}_{args.seed}")
     os.makedirs(BODIES, exist_ok=True)
@@ -441,6 +443,7 @@ def main():
     t.add_argument("--mouth-gap", choices=("off", "gap", "gap_race"), default="off")
     t.add_argument("--failure-rule", choices=("halve", "clear_when_open"), default="halve")
     t.add_argument("--collision-test", choices=("median", "accept"), default="median")
+    t.add_argument("--evidence", choices=("cusum", "physical"), default="cusum")
     for name in ("gap-steps", "race", "recall", "learn", "record", "record-every", "tune"):
         t.add_argument(f"--{name}", type=int, default=0, help="phase length in steps (organism.Timing; 0 = v15)")
     r = sub.add_parser("read")

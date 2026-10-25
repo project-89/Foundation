@@ -330,7 +330,26 @@ MOUTH_GAPS = ("off", "gap", "gap_race")
 # ---------------------------------------------------------------------------------------------------------------------
 FAILURE_RULES = ("halve", "clear_when_open")
 COLLISION_TESTS = ("median", "accept")
-GATE_RULES = ("cusum", "open_until_success")
+GATE_RULES = ("cusum", "open_until_success")     # the evidence gate's opening rule (filing.py; DESIGN 11.70)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# THE EVIDENCE GATE AS PHYSICS: `evidence` (2026-10-25, DESIGN 11.74; ConfidenceGate.lean).
+#   "cusum"     v15: the computed evidence gate (filing.evidence_gate): HOLD (undo the trial), REFILE, or KEEP.
+#   "physical"  two slow variables per register replace it, updated on every trial the register answers:
+#       confidence  c' = (1 - CONF_RATE) c + CONF_RATE r          (r = 1 rewarded, 0 not): a leaky average of rewards
+#       surprise    s' = SURPRISE_LEAK s + c  on a failure;  s' = 0  on a reward
+#     A failure weakens the register's answer by the fraction FAILURE_CUT (1 - c): protection graded by confidence.
+#     When s' reaches SURPRISE_THRESHOLD the gate OPENS: the answer is cleared and c, s are set to 0, so the register
+#     relearns as new. Nothing is undone and nothing is refiled. The gate's three jobs (protect a proven memory,
+#     detect a change, never block an unproven register) and their proofs are in ConfidenceGate.lean: with these
+#     constants a register of confidence >= 0.80 opens after two failures in a row and never after one, and a register
+#     of confidence <= 0.708 never opens (it keeps learning, halving its answer on failures like a young register).
+# ---------------------------------------------------------------------------------------------------------------------
+EVIDENCE_MODES = ("cusum", "physical")
+CONF_RATE = 0.3
+SURPRISE_LEAK = 0.8
+SURPRISE_THRESHOLD = 1.2
+FAILURE_CUT = 0.5
 # SURPRISE-RAISED LEARNING (2026-10-25, DESIGN 11.71): when a register's evidence gate opens (the world changed), its next
 # `boost_writes` rewarded learning writes are made at `surprise_boost` times the learning rate, so that one or two rewards
 # re-establish an answer (unexpected uncertainty raises the learning rate: Yu and Dayan 2005). 1.0 = off (v15).     # the evidence gate's opening rule (filing.py; DESIGN 11.70)     # the evidence gate's collision test (filing.py; DESIGN 11.69)
@@ -386,6 +405,7 @@ class Organism:
     failure_rule = "halve"
     surprise_boost = 1.0
     boost_writes = 3
+    evidence = "cusum"
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
@@ -393,7 +413,7 @@ class Organism:
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
                  learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve",
                  collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3,
-                 gate_protects="mature"):
+                 gate_protects="mature", evidence="cusum"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -465,6 +485,10 @@ class Organism:
         if gate_protects not in ("mature", "established"):
             raise ValueError(f"gate_protects must be 'mature' or 'established', not {gate_protects!r}")
         self.filing.gate_protects = gate_protects
+        if evidence not in EVIDENCE_MODES:
+            raise ValueError(f"evidence must be one of {EVIDENCE_MODES}, not {evidence!r}")
+        self.evidence = evidence
+        self._phys_cut = None
         self.surprise_boost, self.boost_writes = float(surprise_boost), int(boost_writes)
         self._boost_left = {}                           # register -> boosted rewarded writes still owed
         self.measurements = Measurements()
@@ -561,6 +585,8 @@ class Organism:
                     Refiles only happen after wrong answers, so with reward-only learning the new register gets
                     only that search's key update; no answer is written there and no answer is weakened.
         """
+        if self.evidence == "physical":
+            return self._physical_evidence(register, rewarded)
         opened_before = self.filing.stats.get("eg_opened", 0)
         decision = self.filing.evidence_gate(register, cue, mask, rewarded, self.last_search_accepted)
         self._gate_opened = self.filing.stats.get("eg_opened", 0) > opened_before
@@ -585,6 +611,35 @@ class Organism:
             assert decision == KEEP
         self.current_register = result
         return result
+
+    def _physical_evidence(self, register, rewarded):
+        """THE EVIDENCE GATE AS PHYSICS (evidence="physical"; EVIDENCE_MODES above). Update the register's confidence and
+        surprise from this trial's outcome, decide the size of the failure write, and open (clear the answer, reset the
+        register's slow variables) when the surprise reaches its threshold. Nothing is undone or refiled. Returns the
+        register the trial's learning acts on."""
+        self._gate_opened = False
+        self._phys_cut = None
+        self.filing.snapshot = None                     # the physical gate never undoes a trial
+        if not self.last_search_accepted:
+            return register
+        m = int(register)
+        f = self.filing
+        if f.confidence is None:
+            f.confidence, f.surprise = np.zeros(self.body.registers), np.zeros(self.body.registers)
+        c, s = float(f.confidence[m]), float(f.surprise[m])
+        if rewarded:
+            c_new, s_new = (1.0 - CONF_RATE) * c + CONF_RATE, 0.0
+        else:
+            c_new, s_new = (1.0 - CONF_RATE) * c, SURPRISE_LEAK * s + c
+            self._phys_cut = FAILURE_CUT * (1.0 - c)
+            if s_new >= SURPRISE_THRESHOLD:
+                self._gate_opened = True
+                self._phys_cut = 1.0
+                c_new, s_new = 0.0, 0.0
+                self.filing.count_event("phys_gate_opened")
+        f.confidence[m], f.surprise[m] = c_new, s_new
+        self.current_register = register
+        return register
 
     def learn_toward(self, cue, mask, target_code, after_success):
         """Change the current register's couplings so that this cue makes the mouth settle closer to `target_code`
@@ -623,7 +678,9 @@ class Organism:
             return
         targets = self._lit_registers() if self.write_target == "lit" else [self.current_register]
         cut = ANSWER_WEAKENING
-        if self.failure_rule == "clear_when_open" and getattr(self, "_gate_opened", False):
+        if getattr(self, "evidence", "cusum") == "physical" and getattr(self, "_phys_cut", None) is not None:
+            cut = self._phys_cut
+        elif self.failure_rule == "clear_when_open" and getattr(self, "_gate_opened", False):
             cut = 1.0
             self.filing.count_event("answers_cleared")
         for m in targets:

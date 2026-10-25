@@ -8348,3 +8348,45 @@ least 15 of 16 (B cues that mature before learning keep learning); R1-R3 unchang
   mostly succeeds. A register that matured without learning (failing about 3 times in 4) keeps learning like a young
   one; one that answers right more often than not is protected at once, so its answer can grow. To be tested on 16 dev
   seeds (Gate) together with the timing question, once d294's A96 part frees the cores.
+
+## 11.74 The evidence gate as physics: confidence and surprise (d296; expectations committed before the run)
+
+**Why redesign.** The computed gate (11.32: a reset-CUSUM per mature register, HOLD = undo the trial, REFILE = move
+the cue, a median collision test, maturity by count) does three jobs with one mechanism, and every patch this week
+fixed one and broke another: refiles made duplicates (11.69); without them a register that matured before learning was
+frozen (11.72, d294's R4 failure); protecting only established answers stopped answers growing (11.73). Michael
+(2026-10-25): give the gate a clear physical form and validate the theory in Lean.
+
+**The three jobs.** (1) Protect a proven memory against noise. (2) Detect that the world changed and let the memory be
+relearned. (3) Never block a register that has not yet learned its answer.
+
+**The physical form** (organism.py, `evidence="physical"`; two slow variables per register, updated on every trial
+the register answers, from the register's own activity and the reward broadcast):
+- *Confidence* c, a leaky average of rewards: c' = 0.7 c + 0.3 r (r = 1 rewarded, 0 not). Physically a reward-gated
+  consolidation variable: charged by the reward broadcast while the register is lit, leaking otherwise.
+- *Surprise* s, the leaky surprise of 11.54 / LeakySurpriseGate.lean with its charge weighted by confidence:
+  s' = 0.8 s + c on a failure (a confident memory's failure is surprising), s' = 0 on a reward (the broadcast
+  discharges it).
+- *The failure write* multiplies the answer by 1 - 0.5 (1 - c): full halving for an unproven register (as a young one
+  always had), almost nothing for a proven one. *Opening:* when s' >= 1.2 the answer is cleared and c, s are set to 0:
+  the register relearns as new. Nothing is undone, nothing refiled; maturity no longer enters the gate (it still sets
+  the acceptance bar).
+
+**What Lean proves (ConfidenceGate.lean, standard axioms only).** Confidence stays in [0, 1]; k failures give
+c = 0.7^k c0 and k rewards 1 - c = 0.7^k (1 - c0) (`conf_after_failures`, `conf_after_rewards`); a run of k failures
+leaves s = c0 sum_{j<k} 0.8^(k-1-j) 0.7^j (`surprise_run_eq`) <= c0 / (1 - 0.8) (`surprise_run_le`); JOB 3: if
+c0 / (1 - rho) < theta no run opens the gate (`unproven_never_opens`); JOB 1: with theta > 1 one failure never opens it
+(`one_failure_never_opens`) and a failure keeps at least half of the answer, all of it at c = 1
+(`failure_keeps_fraction`); JOB 2: c0 (rho + a) >= theta opens it after two failures (`proven_opens_after_two`); SAFETY:
+with confidences in [0, 1] the surprise is at most the geometric sum over the current failure run (`opening_needs_run`),
+so an opening needs a run at least as long as the digital gate's and inherits its window bound (EvidenceGatedRevision).
+**With the constants chosen** (rho 0.8, a 0.7, theta 1.2; numeric check): confidence >= 0.80 opens after 2 failures,
+0.75 after 3, <= 0.708 never (the exact peak of a run's surprise is 1.695 c0); false openings of a stable memory track
+the two-failures-in-a-row rate (0.97, 2.3, 7.7 per 1,000 trials at failure rates 0.03, 0.05, 0.10). The trade-off is
+explicit: a higher theta means fewer false clears and slower revision.
+
+**Expectations for d296** (Gate life and controls, 64 registers, width 64, v15 timing, dev seeds 105-120, the full
+stack (race familiarity, trace maturity, lit writes) with evidence="physical"; with and without the quiet mouth):
+R1-R4 pass on at least 15 of 16 in both arms (no frozen registers: job 3); R5 above d292's best arm (3/16) with the
+quiet mouth, because the gate opens after 2 failures instead of 2-7 and an opened register is demoted and relearns;
+revision within 40 trials at least as often as d292's best (14/16).

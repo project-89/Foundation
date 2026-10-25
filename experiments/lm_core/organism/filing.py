@@ -148,6 +148,8 @@ class Filing:
     gate_protects = "mature"    # "mature" (v15): the evidence gate protects every mature register; "established": only one
     #                             whose answer is established (strongest answer row >= ANSWER_ESTABLISHED), so a register
     #                             that matured without learning its answer keeps learning (DESIGN 11.73)
+    confidence = None           # evidence="physical" (organism.py): each register's leaky reward average, and ...
+    surprise = None             # ... its surprise (DESIGN 11.74); reset when the register is freed or merged away
     collision_test = "median"   # "median" (v15): refile a mature register's failure if the cue's match is below the
     #                             register's MEDIAN own-cue match (about half of its own cue); "accept": only if below the
     #                             register's acceptance bar, i.e. a cue it would not have accepted (DESIGN 11.69)
@@ -307,6 +309,8 @@ class Filing:
             body.key_weight[units_m - first] = birth_trace(body.width)
         self.presentations[survivor] = int(self.presentations[survivor]) + int(self.presentations[merged])
         self.presentations[merged] = 0
+        if self.confidence is not None:
+            self.confidence[merged], self.surprise[merged] = 0.0, 0.0
         self.in_use[merged] = False
         self.count_event("merges")
         self.last_used[survivor], self.last_used[merged] = last, 0
@@ -350,6 +354,8 @@ class Filing:
         self.in_use[m] = False
         self.presentations[m] = 0
         self.last_used[m] = 0
+        if self.confidence is not None:
+            self.confidence[m], self.surprise[m] = 0.0, 0.0
 
     # =================================================================================================================
     # 3. On acceptance
