@@ -8233,3 +8233,7 @@ revision variants** (d290's 3/4 is within this lottery's spread). From here: (1)
 (16 or more per arm: a Gate life at 64 registers costs about 5.5 minutes per seed); (2) structural levers that remove
 the lottery: systematic exploration (the mouth avoids the last failed pattern for a while, e.g. short-term adaptation
 of mouth units, so 4 actions take at most 3 tries) and a faster opening for a cue that fails consistently.
+
+**d292 planned: R5 pass rates on 16 dev seeds per arm (105-120), with controls so the Gate's scorer applies R5 in full.**
+Arms: phys_full; + clear_when_open; + accept + clear_when_open + open_until_success + quiet mouth. Expectation: the
+last arm passes R5 more often than phys_full; with 16 seeds a difference of about 0.3 in pass rate is detectable.
