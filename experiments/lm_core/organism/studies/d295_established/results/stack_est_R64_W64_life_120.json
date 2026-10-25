@@ -1,0 +1,111 @@
+{
+ "A_pre": 0.28472222222222227,
+ "train_success_A": 0.546875,
+ "A_after_A": 0.8055555555555557,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.8125,
+ "A_reset_control": 0.27777777777777785,
+ "B_pre": 0.3055555555555555,
+ "train_success_B": 0.5555555555555556,
+ "B_after_B": 0.6666666666666666,
+ "A_after_B": 0.8125,
+ "revision": {
+  "cue": 2,
+  "old_action": 2,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.0,
+  "others_mean_abs_change": 0.0037878787878787845,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.0,
+  "old_rule_after_restart": 1.0,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.0,
+   "40": 0.0
+  }
+ },
+ "chain_in_life": 0.28125,
+ "chain_in_life_hop": 0.5729166666666667,
+ "chain_in_life_o": 0.7395833333333333,
+ "routing": {
+  "allocated": 21,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 5,
+   "carved_events": 22,
+   "familiar": 1903,
+   "tune_runs": 1925,
+   "tuned_registers": 1925,
+   "lit_writes": 1924,
+   "novelty_races": 15,
+   "eg_unestablished": 989,
+   "eg_held": 1,
+   "eg_opened": 1,
+   "merges": 1,
+   "carved": 21,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0025906735751295338
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 3.856806451806211,
+    "other_mean": 0.6023110933919681,
+    "leak": 0.156168348326086,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 3.0395003696037235,
+    "other_mean": 0.5205186898073673,
+    "leak": 0.17125139875381234,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "stack_est",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "collision_test": "accept",
+  "timing": [
+   50,
+   200,
+   800,
+   800,
+   200,
+   4,
+   200
+  ],
+  "gate_protects": "established"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 120,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 263.7
+}

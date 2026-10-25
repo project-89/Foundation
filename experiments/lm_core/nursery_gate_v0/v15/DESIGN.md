@@ -8328,3 +8328,23 @@ ones 0.3-0.8, never-rewarded ones 0); otherwise the trial is learned as usual. E
 64 registers, width 64, T1 timing, dev seeds 105-120; the d294 stack with and without it): with it, R4 passes on at
 least 15 of 16 (B cues that mature before learning keep learning); R1-R3 unchanged; R5 at least as often as without
 (an answer cleared or worn below 1.0 is no longer protected, so the revised cue keeps learning).
+
+**d295 outcome (13:52-14:43; Gate life and controls, dev seeds 105-120, T1 timing): the expectation FAILED badly.**
+
+| organism | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|
+| the d294 stack | 16/16 | 16/16 | 16/16 | 10/16 | 0/16 |
+| + gate_protects = "established" | 16/16 | 7/16 | 16/16 | 1/16 | 0/16 |
+
+- **The d294 stack's R4 problem is real on dev seeds too** (10/16; d294's fresh seeds 6/8). d292's arm with the same
+  collision test (but v15 timing, open_until_success, clearing and the quiet mouth) had R4 16/16, so timing or those
+  rules interact with it; not yet separated.
+- **Protecting only established answers breaks learning**: an answer still being learned is halved on every failure,
+  so it never reaches the threshold, is never protected, and keeps being halved (R2, learning set A, fails on 9 of 16).
+  The gate's protection is what lets a young answer grow; the trouble in d294 is only for a register that matures
+  without ever answering right.
+- **The criterion this points to** is the gate's own statistics, not the answer's size: protect a mature register only
+  while its estimated failure rate eps = (failures + 1)/(trials + 2) is below one half, i.e. while it is a memory that
+  mostly succeeds. A register that matured without learning (failing about 3 times in 4) keeps learning like a young
+  one; one that answers right more often than not is protected at once, so its answer can grow. To be tested on 16 dev
+  seeds (Gate) together with the timing question, once d294's A96 part frees the cores.

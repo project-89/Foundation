@@ -1,0 +1,108 @@
+{
+ "A_pre": 0.24999999999999997,
+ "train_success_A": 0.7916666666666666,
+ "A_after_A": 1.0,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 1.0,
+ "A_reset_control": 0.2638888888888889,
+ "B_pre": 0.3263888888888889,
+ "train_success_B": 0.7673611111111112,
+ "B_after_B": 1.0,
+ "A_after_B": 1.0,
+ "revision": {
+  "cue": 3,
+  "old_action": 0,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.0,
+  "others_mean_abs_change": 0.0,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.0,
+  "old_rule_after_restart": 1.0,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.0,
+   "40": 0.0
+  }
+ },
+ "chain_in_life": 0.125,
+ "chain_in_life_hop": 0.5,
+ "chain_in_life_o": 0.46875,
+ "routing": {
+  "allocated": 22,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 0,
+   "carved_events": 22,
+   "familiar": 1908,
+   "tune_runs": 1930,
+   "tuned_registers": 1930,
+   "lit_writes": 1491,
+   "eg_held": 439,
+   "eg_opened": 3,
+   "novelty_races": 8,
+   "carved": 22,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 5.825765596225759,
+    "other_mean": 0.898679704799286,
+    "leak": 0.15425950288516563,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 4.13649492707832,
+    "other_mean": 0.7849935203143431,
+    "leak": 0.18977262976333395,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "stack",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "collision_test": "accept",
+  "timing": [
+   50,
+   200,
+   800,
+   800,
+   200,
+   4,
+   200
+  ]
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 118,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 281.9
+}
