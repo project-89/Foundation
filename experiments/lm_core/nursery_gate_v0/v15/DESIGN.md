@@ -7943,3 +7943,23 @@ Expectations committed before the run: R1-R4 pass on most seeds for all three (t
 which is built for the screen only, so R6 is expected to fail for all three (its direct hop is reported). The question
 is whether the physical stack keeps the rungs the screen organism has, and whether phys_full differs from phys_hebb.
 Run while d283's workers were paused (about 30 minutes) so that the 8-worker cap held.
+
+**d286 outcome (01:27-01:40; d283's workers paused 13 minutes; results/ in studies/d286_gate_physical).**
+
+| organism (physical, 64 registers, width 64) | R1 | R2 | R3 | R4 | R5 | A after A / after B | chain hop (direct) |
+|---|---|---|---|---|---|---|---|
+| phys_computed (computed keys) | 4/4 | 4/4 | 4/4 | 4/4 | 0/4 | 1.000 / 1.000 | 0.60-1.00 (0.25-0.51) |
+| phys_hebb (Hebbian keys) | 4/4 | 4/4 | 4/4 | 4/4 | 0/4 | 0.993 / 0.997 | 0.76-1.00 (0.21-0.51) |
+| phys_full (+ race familiarity, trace maturity, lit writes) | 4/4 | 4/4 | 4/4 | 4/4 | 0/4 | 0.998 / 0.998 | 0.93-1.00 (0.00-0.62) |
+
+- **The physical stack keeps the Gate's first four rungs** on every dev seed, in all three forms: learning A, keeping
+  it through an idle delay and a kill-and-restart, learning B while keeping A. Frozen controls 0.23-0.26; shuffled
+  controls 0.14-0.51 (6 cues per set, so a shuffled organism lands at 0, 1/6, 2/6 ... per seed).
+- **R5 (revision) fails for all three, as expected** (the Gate row in d256: 1/8). In the rung's 10 trials no organism
+  is rewarded once on the new rule (every curve 0 x 10): the mature register's evidence gate needs failures before it
+  opens, the failure rule halves the old answer, and the new action must then be found by chance and rewarded.
+- **With more practice the full stack revises more often:** the new rule after 40 trials is 0.33 / 1.00 / 0.96 / 0.75
+  for phys_full, against 0.04 / 0.00 / 1.00 / 0.25 (phys_hebb) and 0.17 / 0.83 / 0.08 / 0.00 (phys_computed). Four dev
+  seeds: a lead, not a result. A likely reason: under race-decided familiarity a refiled cue goes to a spare as new
+  more readily, and a fresh register learns the new rule from scratch (to be checked in the logs).
+- **R6:** the direct chain fails as expected (no beat for physical selection); each hop alone is learned (0.60-1.00).
