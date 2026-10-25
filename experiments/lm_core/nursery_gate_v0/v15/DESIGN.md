@@ -8429,3 +8429,80 @@ memory after two failures in a row.
 **Expectations for d298** (Gate life and controls, 64 registers, width 64, v15 timing, dev seeds 105-120; the full stack
 with evidence="physical", protect="chance"; with and without the quiet mouth): R2 16/16 and R4 at least 15/16 in both
 arms (no trapped and no frozen registers); R1, R3 16/16; R5 at least d292's best (3/16) with the quiet mouth.
+
+## 11.76 Registered next mechanism: the slow bank. And pitch: the d299 frequency probe (expectations committed before the run)
+
+### The slow bank is the next mechanism (registered 2026-10-25, Michael)
+
+Once the gate work (11.72-11.75) settles, the organism gets the slow context bank of 11.54 section 5b, the core of
+RESONANT_ORGANISM.md.
+- **What it is.** A small bank of slow units driven ADDITIVELY by the sensory pattern, each fading at its own rate, the
+  rates log-spaced. Recent items ring strongly in the fast units and faintly in the slow ones; the pattern across the
+  bank says what came when (power-law recency). The registers' keys include the bank (conjunctive keys), so whatever
+  is ringing during a write is bound into the memory: context-shaped learning.
+- **Lean basis (integrated).** PowerLawTraceBank (a log-spaced bank separates lag j by at least e^-1/(b(j+1)), within
+  e b of the 1/(j+1) ceiling no single trace beats), PowerLawMemoryHorizon, MemoryKernel (long memory needs a closing
+  gap or a continuum of slow modes), TraceInformation.
+- **Candidate physical form (to derive): damped linear oscillators.** A unit below threshold driven by its input obeys
+  dz/dt = (-lambda + i omega) z + input, so z(t) = integral of input(t') e^((-lambda + i omega)(t - t')) dt': the
+  Laplace transform of the input's history at the complex point s = lambda - i omega. A bank with log-spaced lambda and
+  omega = 0 is the slow bank: Shankar and Howard's (2012) scale-invariant representation of time. Giving the units
+  frequencies samples the same transform off the real axis, which is a clock (below). One primitive for both, as the
+  substrate vision asks. Hidden units at rest are already damped oscillators (rate 0.2).
+- **Cautions.** d236: the read-in must add each input, not reset the bank. Noise sets the slowest usable rate (phase
+  diffusion T/a^2; amplitude noise floor T/lambda). Reconstruction stays bounded by the number of units.
+- **Tests, in order.** (1) The priming curve to 100,000 steps on today's organism: 11.56 version 3's owed follow-up
+  (the trace's horizon, and its carrier: clear P only, H only, L too), the baseline. (2) The bank built; the priming
+  curve again: a power-law tail expected. (3) Michael's sequences (A->B->C->D, Z->A->B->Y, X->B->C->E) with nulls: bank
+  frozen, bank shuffled, an order-1 learner. (4) Learning in context: learn while X rings; test with X, with Y, with
+  none.
+
+### Pitch: the d299 probe (development, no claim; one process; the organism's unit physics with a detuning)
+
+Michael asked whether frequency (pitch) could help the organism, and whether classical harmonic relations help or not.
+Today the organism runs in one rotating frame: every unit at one frequency, information in phase. d299 measures what
+detuning adds, on the organism's own units (hidden: -0.2 + r^2 - r^4, unstable root 0.526; clamped sensory amplitude
+2; key rows of norm 1.2; lit-only inhibition at 4; TEMP 0.05; DT 0.01), each register integrated in its own rotating
+frame with the drive's exact step integral (so large detunings integrate exactly).
+
+**A. Pitch as an address.**
+- A1 (one register, no competitors): a full cue (16 sites) at match m drives each unit with F = 9.6 m. Driven at a
+  detuning D much larger than 0.2, the unit's steady response is about F/D, and at r = 0.526 (where the drift vanishes)
+  exactly F/D. **Expectation:** it lights iff D < F/0.526 = 1.90 F: cutoffs 18.3, 11.0, 9.1 and 4.0 rad per time unit
+  for m = 1, 0.6, 0.5 and 0.22 (within 15%). Frequency selectivity is a filter whose bandwidth is the drive.
+- A2 (the race, N memories in N registers, M bands 12 rad/tu apart, each cue presented at its memory's band frequency;
+  11 of 16 sites shown, phase jitter calibrated on seed 0 so that one band at N = 128 recalls 0.6-0.9; seeds 1-4).
+  **Expectations:** (1) the registers entering the race fall about as 1/M (within 20%); (2) recall rises with M;
+  (3) M bands with N memories recall as well as ONE band with N/M memories, within 0.03: at this spacing, bands are as
+  good as separate organisms.
+
+**B. Harmonics.**
+- B1 (one receiver's response spectrum; emitter at 10 rad/tu, receiver hidden unit swept 2-42 rad/tu; drive 1 at
+  resonance) under three couplings: (i) the organism's complex coupling; (ii) a real wire carrying Re z; (iii) a real
+  wire through a pulse-shaped emitter (von Mises pulse, kappa 4: harmonics 1, 0.66, 0.34, 0.15, ...), each scaled to
+  the same fundamental. **Expectations:** (i) and (ii) light only within 1.9 of 10: harmonic relations do nothing in
+  today's physics. (iii) lights near 10, 20 and 30 (receiver at a harmonic of the emitter) and NOT at 5 (an octave
+  below), 15 (a fifth above), 13.3 (a fourth) or 12.5 (a major third): a single-mode receiver has no overtones of its
+  own.
+- B2 (two mutually coupled oscillators, frequency ratio swept 0.97-2.03; "sine": the organism's case, only first
+  harmonics; "pulse": pulse emitter and phase-windowed receiver, both rich in harmonics, scaled to the same first
+  harmonic; coupling calibrated so the pulse case's 1:1 plateau is 0.02-0.04 wide). The observed frequency ratio
+  against the natural one is a devil's staircase. **Expectations:** sine: one plateau (1:1). Pulse: plateaus at
+  simple ratios, widths falling with p + q (2:1, 3:2, 4:3, 5:3, 5:4, 6:5, ...), the order of classical consonance;
+  none at irrational ratios (golden 1.618, sqrt 2).
+
+**C. A clock from a frequency bank** (6 free sensory-like units, amplitude 1, plus a reference at the frame frequency;
+all reset to phase 0 at t = 0; time decoded from the relative phases by maximum likelihood, the reader knowing the
+frequencies and the diffusion; single units and populations of 16; 200 trials). Sets with matched range 1-6 rad/tu:
+H harmonic {1,...,6} (recurs every 2 pi = 6.28); J just, quarter-integer ratios {1, 1.25, 1.5, 2, 3.75, 6} (a harmonic
+series of a missing fundamental 1/4: recurs every 25.1); E its equal-tempered twin; G log-spaced 6^(k/5); R random.
+A catastrophic error is |t_hat - t| > max(1.5, 0.15 t). **Expectations:** (1) H: catastrophic on at least 80% of
+trials at every t >= 7, in both population sizes (the pattern repeats). (2) J, populations: under 20% for t <= 20, at
+least 80% for t >= 30. (3) E, populations, t = 30-50: between J and G/R (the near-repeat is partly broken). (4) G and
+R, populations: under 20% at every t <= 80; single units: catastrophic above 50% only beyond about t = 20 (the relative
+phase's spread sqrt(4 D t) reaches 2 rad; D = TEMP = 0.05).
+
+**What the answer would be, if these hold.** Simple frequency ratios are what make oscillators interact, so they help
+where interaction is wanted (waking related memories, binding a chord-like compound) and hurt where independence is
+wanted (separate channels, an unambiguous clock). In today's organism (pure sinusoidal units, complex coupling) they do
+nothing at all: only unison interacts.
