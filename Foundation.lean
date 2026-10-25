@@ -290,4 +290,5 @@ import Foundation.Rung0_Substrate.AdlerRelaxation
 import Foundation.Rung0_Substrate.TraceMaturity
 import Foundation.Rung0_Substrate.RaceFamiliarity
 import Foundation.Rung0_Substrate.RaceCrossing
+import Foundation.Rung0_Substrate.ConfidenceGate
 import Foundation.FrozenRootFlags
