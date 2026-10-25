@@ -8157,3 +8157,20 @@ Since an accepted winner has passed its bar, this all but removes refiling for a
 clear_when_open: R1-R4 unchanged; R5's new rule after 10 trials above d288's, the ping-pong gone (one register keeps
 the cue); (2) A96 at 448 registers (full stack + accept, T1, seeds 101-102): refiles near zero, holds and gate openings
 counted, accuracy at least the T1 baseline's (0.967, 0.973); seed 102 recovers.
+
+**d289 part 1, Gate life (09:49-10:01): expectation (1) FAILED for R5.** R1-R4 intact (A after B 1.000 on every seed
+in both arms). Revision, new rule after 10 trials (rewarded trials in the 10) / 20 / 40, seeds 101 / 102 / 103 / 104:
+
+| organism | 10 trials | 20 | 40 | R5 thresholds met |
+|---|---|---|---|---|
+| phys_full + clear_when_open (d288) | 0.25 (0) / 1.00 (8) / 0.33 (2) / 0.21 (1) | 0.12 / 1.00 / 0.96 / 0.17 | 0.25 / 1.00 / 1.00 / 1.00 | 1/4 |
+| phys_full + collision accept | 0.00 (0) / 0.12 (0) / 0.79 (0) / 0.00 (0) | 0.00 / 0.12 / 1.00 / 0.12 | 0.00 / 0.92 / 1.00 / 0.08 | 1/4 |
+| phys_full + accept + clear_when_open | 0.00 (1) / 0.04 (0) / 0.71 (4) / 0.42 (2) | 0.00 / 0.04 / 1.00 / 0.25 | 0.00 / 1.00 / 1.00 / 0.42 | 1/4 |
+
+Removing the refile does not speed revision: with every failure of the revised cue routed to the evidence count, the
+gate opens only after two failures, a success resets the surprise, and each failure adds less as the estimated
+failure rate eps = (failures + 1)/(trials + 2) grows during the revision itself, so the gate reopens more slowly each
+time. The ping-pong was a symptom; the bottleneck is the CUSUM's own design for a memory that must change (it was
+built to protect against false revision at a 1% budget, EvidenceGatedRevision.lean). Next lever for R5: the gate's
+evidence rule itself (a leaky surprise with a fixed per-failure weight, LeakySurpriseGate.lean, or opening once per
+change and staying open until a success), not the collision test. Part 2 (A96, seeds 101-102) still running.

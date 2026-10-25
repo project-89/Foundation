@@ -1,0 +1,99 @@
+{
+ "A_pre": 0.23611111111111108,
+ "train_success_A": 0.8576388888888888,
+ "A_after_A": 1.0,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 1.0,
+ "A_reset_control": 0.23611111111111108,
+ "B_pre": 0.20833333333333334,
+ "train_success_B": 0.7534722222222222,
+ "B_after_B": 1.0,
+ "A_after_B": 1.0,
+ "revision": {
+  "cue": 4,
+  "old_action": 0,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.7916666666666666,
+  "others_mean_abs_change": 0.0,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.7916666666666666,
+  "old_rule_after_restart": 0.20833333333333334,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 1.0,
+   "40": 1.0
+  }
+ },
+ "chain_in_life": 0.25,
+ "chain_in_life_hop": 1.0,
+ "chain_in_life_o": 1.0,
+ "routing": {
+  "allocated": 20,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 4,
+   "carved_events": 20,
+   "familiar": 1906,
+   "tune_runs": 1926,
+   "tuned_registers": 1926,
+   "lit_writes": 1691,
+   "eg_held": 235,
+   "novelty_races": 11,
+   "eg_opened": 4,
+   "carved": 20,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.002072538860103627
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 6.3524366219244985,
+    "other_mean": 0.7059558730429172,
+    "leak": 0.11113150985346545,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 4.836165992970312,
+    "other_mean": 0.6360711517340765,
+    "leak": 0.13152384609185214,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "full_accept",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "collision_test": "accept"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 103,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 330.6
+}
