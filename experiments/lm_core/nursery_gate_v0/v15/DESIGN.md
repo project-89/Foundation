@@ -7918,3 +7918,15 @@ registers, 0 resets, 40 novelty races); race + trace 0.586 (0.974 / 0.960, 37 re
 maturity="trace"`, A96, 448 registers, seeds 101-104 and its shuffled null (seed 101); the race alone with the count
 (seeds 101-102) to separate the two changes. Gate for a fresh-seed claim: accuracy >= 0.90 on 3 of 4 development seeds
 and within 0.02 of the d283 Hebbian arm's mean.
+
+## 11.65 Learning follows activity: the answer is written where the activity is (write_target="lit")
+
+The learning write (equilibrium propagation) and the failure rule acted on `current_register`, the address the search
+kept. `write_target="lit"` (organism.py): they act on every register lit when they run (power above LIT_THRESHOLD, the
+test lateral inhibition and the Hebbian trace use); reward and the evidence gate still decide whether anything is
+written. Smoke test (seed 101, 64 registers, A24, 800 trials, Hebbian keys): identical to the routed write in every
+number (success 0.549, 39 registers, 69 resets); in 607 writes exactly one register was lit and it was the routed one
+(no write with none, several, or another register lit). With race + trace: identical again (0.586; 636 writes, all
+single and routed). The address carried no information the activity did not. d285's main arm therefore runs
+`familiarity="race", maturity="trace", write_target="lit"` together; the counters lit_writes_multi / _none /
+_not_routed report any trial where the activity and the old address would have differed.

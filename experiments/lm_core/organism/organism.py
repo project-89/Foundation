@@ -293,6 +293,16 @@ TUNINGS = ("computed", "hebbian", "hebbian_always")
 # from its Hebbian trace's size.
 # ---------------------------------------------------------------------------------------------------------------------
 FAMILIARITIES = ("computed", "race")
+
+# ---------------------------------------------------------------------------------------------------------------------
+# WHERE THE ANSWER IS WRITTEN: `write_target` (2026-10-25, DESIGN 11.65; plan 2b, "learning follows activity").
+#   "routed"  v15: the learning write (equilibrium propagation) and the failure rule act on the register the search
+#             routed the cue to (current_register), an address the computer keeps.
+#   "lit"     they act on every register that is LIT when they run (power above LIT_THRESHOLD, the test lateral
+#             inhibition and the Hebbian trace use): the write follows the activity, with no address. Whether to
+#             write at all (reward, the evidence gate's KEEP / HOLD / REFILE) is unchanged.
+# ---------------------------------------------------------------------------------------------------------------------
+WRITE_TARGETS = ("routed", "lit")
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
 TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
 
@@ -326,6 +336,7 @@ class Organism:
         maturity        a register's maturity from its presentation "count" (v15) or its Hebbian "trace" (filing.py)
         learning_rate   the size of one equilibrium-propagation write (LEARNING_RATE; with shorter learning runs the
                         measured response is smaller, DESIGN 11.63)
+        write_target    where the learning write and the failure rule act: "routed" (v15) or "lit" (WRITE_TARGETS)
     """
 
     # Class-level defaults, so organisms pickled before these options existed still load with v15's behaviour.
@@ -336,12 +347,13 @@ class Organism:
     timing = V15_TIMING
     familiarity = "computed"
     learning_rate = LEARNING_RATE
+    write_target = "routed"
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
                  clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0,
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
-                 learning_rate=LEARNING_RATE):
+                 learning_rate=LEARNING_RATE, write_target="routed"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -366,6 +378,9 @@ class Organism:
             raise ValueError("maturity='trace' needs keys learned by the Hebbian trace (tuning='hebbian')")
         self.familiarity = familiarity
         self.learning_rate = float(learning_rate)
+        if write_target not in WRITE_TARGETS:
+            raise ValueError(f"write_target must be one of {WRITE_TARGETS}, not {write_target!r}")
+        self.write_target = write_target
         if beat and selection != "screen":
             raise ValueError("the beat is only built for selection='screen' (the version with physical selection "
                              "has not been designed or tested)")
@@ -516,8 +531,20 @@ class Organism:
         if not self.last_search_accepted:
             return
         cue, mask, target_code = np.atleast_2d(cue), np.atleast_2d(mask), np.atleast_2d(target_code)
-        change = self._equilibrium_propagation(cue, mask, target_code, self.current_register)
         rate = self.learning_rate * (1.0 if after_success else RATE_AFTER_FAILURE)
+        if self.write_target == "lit":
+            targets = self._lit_registers()
+            if not targets:
+                return
+            visible = np.arange(self.body.first_hidden)
+            per = len(self.body.register_units(0))
+            units = np.concatenate([visible] + [self.body.register_units(m) for m in targets])
+            change = self._ep_measure(cue, mask, target_code, units) * rate
+            for i, m in enumerate(targets):
+                rows = np.concatenate([np.arange(len(visible)), len(visible) + i * per + np.arange(per)])
+                self._write(m, change[np.ix_(rows, rows)])
+            return
+        change = self._equilibrium_propagation(cue, mask, target_code, self.current_register)
         self._write(self.current_register, change * rate)
 
     def weaken_answer(self):
@@ -527,9 +554,23 @@ class Organism:
         the last search accepted no register."""
         if not self.last_search_accepted:
             return
-        C, units, mouth = self.body.C, self.body.register_units(self.current_register), self._mouth_units
-        C[np.ix_(units, mouth)] *= (1.0 - ANSWER_WEAKENING)
-        C[np.ix_(mouth, units)] *= (1.0 - ANSWER_WEAKENING)
+        targets = self._lit_registers() if self.write_target == "lit" else [self.current_register]
+        for m in targets:
+            C, units, mouth = self.body.C, self.body.register_units(m), self._mouth_units
+            C[np.ix_(units, mouth)] *= (1.0 - ANSWER_WEAKENING)
+            C[np.ix_(mouth, units)] *= (1.0 - ANSWER_WEAKENING)
+
+    def _lit_registers(self):
+        """The registers lit right now (power above LIT_THRESHOLD), counted in the filing counters (write_target="lit")."""
+        first, per = self.body.first_hidden, len(self.body.register_units(0))
+        power = (np.abs(self.substrate.state[0, first:]) ** 2).reshape(-1, per).sum(axis=1)
+        lit = [int(m) for m in np.flatnonzero(power > self.substrate.lit_threshold)]
+        self.filing.count_event("lit_writes")
+        if len(lit) != 1:
+            self.filing.count_event("lit_writes_none" if not lit else "lit_writes_multi")
+        if lit and int(self.current_register) not in lit:
+            self.filing.count_event("lit_writes_not_routed")
+        return lit
 
     # --- reports ------------------------------------------------------------------------------------------------
     def filing_report(self) -> dict:
@@ -1041,6 +1082,12 @@ class Organism:
 
         KEPT FROM V15: the two windows run one after the other on the one continuing trajectory (the second starts
         where the first ended), not both from the same starting state."""
+        units = np.concatenate([np.arange(self.body.first_hidden), self.body.register_units(register)])
+        return self._ep_measure(cue, mask, target_code, units)
+
+    def _ep_measure(self, cue, mask, target_code, units):
+        """The two learning runs of _equilibrium_propagation, and the difference of the pair correlations among `units`
+        between them, divided by 2 * NUDGE."""
         substrate = self.substrate
         physical = self.selection == "physical"
         if physical:
@@ -1057,7 +1104,6 @@ class Organism:
             substrate.frozen_inhibition = None
             if physical:
                 substrate.feedforward_gain = gain
-        units = np.concatenate([np.arange(self.body.first_hidden), self.body.register_units(register)])
         return (pair_correlations(samples_toward, units) - pair_correlations(samples_away, units)) / (2.0 * NUDGE)
 
     def _write(self, register, change):

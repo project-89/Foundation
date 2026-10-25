@@ -155,6 +155,7 @@ the plain name `organism` belongs to an older file there.
 | `familiarity` | `"computed"` | who decides "familiar or new" in a learning search with physical selection: `"computed"` (scan every register, then race, test, re-race) or `"race"` (one race among all; the winner's bar decides; a novelty broadcast if new); DESIGN 11.64 |
 | `maturity` | `"count"` | a register's maturity from its presentation count, or (`"trace"`, with Hebbian keys) from its trace's size; DESIGN 11.64 |
 | `learning_rate` | `0.05` | the size of one equilibrium-propagation write |
+| `write_target` | `"routed"` | where the learning write and the failure rule act: the routed register, or (`"lit"`) every register lit when they run; DESIGN 11.65 |
 | `tuning` | `"computed"` | how a key gets its content: `"computed"` (v15 running average), `"hebbian"` (the Hebbian trace in a tuning window after acceptance) or `"hebbian_always"` (the trace during every learning competition); keys.py, DESIGN 11.62 |
 
 The calibrated constants (acceptance bars, learning rate, window lengths, ...) are named at the top of the file that
