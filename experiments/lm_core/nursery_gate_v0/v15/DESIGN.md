@@ -7985,3 +7985,22 @@ leaves the phase to the noise, so an untried action is tried with probability ab
 still pass on 4/4; R5's new rule after 10 trials rises above d286's (0.00 / 0.38 / 0.13 / 0.00) and the 40-trial value
 reaches the new rule on more seeds; "gap_race" at least as good as "gap". If R5 passes on 3+ of 4, a fresh-seed test of
 R5 is preregistered next.
+
+**d287 outcome (01:56-02:01; d283's workers paused 6 minutes): the expectation FAILED.** R1-R4 held (A after A /
+after B 1.000 / 1.000 for "gap", 0.998 / 0.997 for "gap_race"), but revision did not improve:
+
+| new rule (R5) after 10 / 20 / 40 trials, seeds 101 / 102 / 103 / 104 | 10 | 20 | 40 |
+|---|---|---|---|
+| phys_full, mouth not quieted (d286) | 0.00 / 0.38 / 0.12 / 0.00 | 0.00 / 0.67 / 0.75 / 0.04 | 0.33 / 1.00 / 0.96 / 0.75 |
+| mouth_gap = "gap" | 0.00 / 0.12 / 0.08 / 0.00 | 0.08 / 1.00 / 0.29 / 0.29 | 0.17 / 1.00 / 0.79 / 0.21 |
+| mouth_gap = "gap_race" | 0.00 / 0.00 / 0.04 / 0.00 | 0.00 / 0.12 / 0.25 / 0.00 | 0.04 / 1.00 / 0.38 / 0.08 |
+
+**Why the reasoning was wrong.** A mouth unit growing from zero takes the phase of whatever drive is present, however
+weak, as long as it beats the thermal noise (a halved answer of drive 0.6 / 2^k is still far above the noise for the
+first several halvings). So starting from zero makes a weakened answer MORE decisive, not less; exploration needs the
+answer to fall below the noise, not a clean start. And the carry-over the trace blamed is, with interleaved cues, a
+source of variety: the mouth usually carries another cue's action into the next trial; it repeats only when one cue is
+practised alone, as in R5. **What would explore,** from this: noise that beats the weakened answer (a temporary rise
+of the mouth's temperature after an unexpected failure: the "tonic" exploration mode of the locus coeruleus account,
+Aston-Jones and Cohen 2005), or a failure rule that removes the answer instead of halving it once the evidence gate has
+opened. Not built yet. mouth_gap stays in the code (default "off").
