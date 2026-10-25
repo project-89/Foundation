@@ -8301,3 +8301,21 @@ one register each, and keeps the Gate's first four rungs. **What it would not:**
 quench addressed to the registers in use, the evidence gate's CUSUM, merging, eviction, the plasticity switch's timing
 and the learning rule's write stay computed; random cues, width 64, one size; R5 and R6 open. If the claim fails, it
 is reported as failed; no re-seeding and no change of metric.
+
+**d294 part 1, the Gate on fresh seeds 297-304 (13:35-13:45): C5 FAILS, so the claim fails** (scored with
+gate.seed_rungs as preregistered; the A96 part continues and will be reported for C1-C4). R1 8/8, R2 8/8, R3 8/8,
+**R4 6/8** (needs 7), R5 0/8 (descriptive). Both R4 failures are the same: set B is not learned (B after B: seed 302
+0.368, seed 304 0.535 against shuffled controls 0.229 and 0.500) while A stays perfect (1.000 on every seed).
+
+**Traced (seed 302, scratchpad b_trace.py, the same configuration):** no collisions: each B cue got its own register
+(best clean match of any B cue to any A cue 0.10-0.20). But on 4 of the 6 B cues the evidence gate held 77-86 of the
+96 trials and success stayed at 0.00-0.12; the 2 cues that learned had 0 and 3 holds. **Mechanism:** a register is
+MATURE after 8 accepted presentations whether or not it has learned its answer (with trace maturity, after 8 hearings).
+A register that has not learned its answer by then falls under the evidence gate, whose CUSUM is built to protect a
+proven memory: with a high estimated failure rate each failure adds little surprise, so failures are HELD (nothing
+written), and the answer never forms. Before, the median collision test refiled about half of those failures to a
+fresh young register, an escape hatch that also produced the duplicates; with the narrow test the register stays stuck.
+The same signature (many holds) appears in d293's v15 seed 102 (1,489 holds). **The fix this points to:** maturity
+should mean "has a working answer" (the gate protects only a register that has been rewarded reliably, e.g. a minimum
+number of successes or an estimated success rate above one half), not "has been shown its cue 8 times". To be tested
+on many dev seeds (Gate life and A96) before any new preregistration; d294 itself stands as failed.
