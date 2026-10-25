@@ -8004,3 +8004,15 @@ practised alone, as in R5. **What would explore,** from this: noise that beats t
 of the mouth's temperature after an unexpected failure: the "tonic" exploration mode of the locus coeruleus account,
 Aston-Jones and Cohen 2005), or a failure rule that removes the answer instead of halving it once the evidence gate has
 opened. Not built yet. mouth_gap stays in the code (default "off").
+
+## 11.68 Clearing the answer when the evidence gate opens (d288; expectations committed before the run)
+
+From 11.67: a halved answer of drive D still sets each mouth unit's phase with a spread kappa = D r / T (stationary
+Adler phase under thermal noise T = 0.05); pooled over 64 units the read picks the old action until kappa falls to
+about 0.2, i.e. D below about 0.01: six halvings of a learned answer (0.6), more than R5's 10 trials provide (the gate
+lets every second failure through). `failure_rule="clear_when_open"` (organism.py): on the trial where a mature
+register's evidence gate opens, the answer is removed instead of halved; elsewhere the rule is unchanged. A removed
+answer leaves the mouth to the noise and to whatever it carried over. Expectations (phys_full + clear_when_open, mouth
+not quieted and mouth_gap="gap"; Gate life; dev seeds 101-104): R1-R4 unchanged (the gate opens only for mature
+registers failing repeatedly on their own cue); R5's new rule at 10, 20 and 40 trials above phys_full's; with the mouth
+quieted the post-clear reads are random (the carry-over of the old action is gone), so "gap" should explore more.

@@ -318,6 +318,17 @@ WRITE_TARGETS = ("routed", "lit")
 #               an untried action gets tried.
 # ---------------------------------------------------------------------------------------------------------------------
 MOUTH_GAPS = ("off", "gap", "gap_race")
+
+# ---------------------------------------------------------------------------------------------------------------------
+# THE FAILURE RULE'S SIZE: `failure_rule` (2026-10-25, DESIGN 11.68).
+#   "halve"            v15: a wrong answer's couplings are cut by ANSWER_WEAKENING (half) on every learned failure.
+#   "clear_when_open"  the same, except on the trial where a mature register's evidence gate OPENS (the CUSUM has
+#                      decided the world changed): then the answer is removed altogether, so that the mouth is left to
+#                      the noise and other actions get tried. A halved answer still decides the read for several
+#                      halvings (pooled over 64 mouth units, a phase spread of kappa = D r / T near 1 still points at
+#                      the old action), which is why revision stalls (11.67).
+# ---------------------------------------------------------------------------------------------------------------------
+FAILURE_RULES = ("halve", "clear_when_open")
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
 TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
 
@@ -353,6 +364,7 @@ class Organism:
                         measured response is smaller, DESIGN 11.63)
         write_target    where the learning write and the failure rule act: "routed" (v15) or "lit" (WRITE_TARGETS)
         mouth_gap       whether the gap (and the race) quiet the mouth too: "off" (v15), "gap" or "gap_race"
+        failure_rule    "halve" (v15) or "clear_when_open" (FAILURE_RULES above)
     """
 
     # Class-level defaults, so organisms pickled before these options existed still load with v15's behaviour.
@@ -365,12 +377,13 @@ class Organism:
     learning_rate = LEARNING_RATE
     write_target = "routed"
     mouth_gap = "off"
+    failure_rule = "halve"
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
                  clear_depth=None, body=None, gap="as_built", gap_every_competition=False, encoding_feedback=1.0,
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
-                 learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off"):
+                 learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -401,6 +414,9 @@ class Organism:
         if mouth_gap not in MOUTH_GAPS:
             raise ValueError(f"mouth_gap must be one of {MOUTH_GAPS}, not {mouth_gap!r}")
         self.mouth_gap = mouth_gap
+        if failure_rule not in FAILURE_RULES:
+            raise ValueError(f"failure_rule must be one of {FAILURE_RULES}, not {failure_rule!r}")
+        self.failure_rule = failure_rule
         if beat and selection != "screen":
             raise ValueError("the beat is only built for selection='screen' (the version with physical selection "
                              "has not been designed or tested)")
@@ -524,7 +540,9 @@ class Organism:
                     Refiles only happen after wrong answers, so with reward-only learning the new register gets
                     only that search's key update; no answer is written there and no answer is weakened.
         """
+        opened_before = self.filing.stats.get("eg_opened", 0)
         decision = self.filing.evidence_gate(register, cue, mask, rewarded, self.last_search_accepted)
+        self._gate_opened = self.filing.stats.get("eg_opened", 0) > opened_before
         result = register
         if decision == HOLD:
             self.last_search_accepted = False
@@ -575,10 +593,14 @@ class Organism:
         if not self.last_search_accepted:
             return
         targets = self._lit_registers() if self.write_target == "lit" else [self.current_register]
+        cut = ANSWER_WEAKENING
+        if self.failure_rule == "clear_when_open" and getattr(self, "_gate_opened", False):
+            cut = 1.0
+            self.filing.count_event("answers_cleared")
         for m in targets:
             C, units, mouth = self.body.C, self.body.register_units(m), self._mouth_units
-            C[np.ix_(units, mouth)] *= (1.0 - ANSWER_WEAKENING)
-            C[np.ix_(mouth, units)] *= (1.0 - ANSWER_WEAKENING)
+            C[np.ix_(units, mouth)] *= (1.0 - cut)
+            C[np.ix_(mouth, units)] *= (1.0 - cut)
 
     def _lit_registers(self):
         """The registers lit right now (power above LIT_THRESHOLD), counted in the filing counters (write_target="lit")."""
