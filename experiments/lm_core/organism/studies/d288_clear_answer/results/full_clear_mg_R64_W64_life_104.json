@@ -1,0 +1,104 @@
+{
+ "A_pre": 0.19444444444444445,
+ "train_success_A": 0.8020833333333334,
+ "A_after_A": 1.0,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 1.0,
+ "A_reset_control": 0.19444444444444445,
+ "B_pre": 0.15277777777777776,
+ "train_success_B": 0.7326388888888888,
+ "B_after_B": 1.0,
+ "A_after_B": 1.0,
+ "revision": {
+  "cue": 2,
+  "old_action": 3,
+  "new_action": 1,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.25,
+  "others_mean_abs_change": 0.0,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.25,
+  "old_rule_after_restart": 0.4166666666666667,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.25,
+   "40": 0.08333333333333333
+  }
+ },
+ "chain_in_life": 0.05208333333333333,
+ "chain_in_life_hop": 1.0,
+ "chain_in_life_o": 1.0,
+ "routing": {
+  "allocated": 25,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 2074,
+   "resets": 0,
+   "no_accept": 4,
+   "carved_events": 51,
+   "familiar": 2019,
+   "tune_runs": 2070,
+   "tuned_registers": 2070,
+   "lit_writes": 1700,
+   "novelty_races": 42,
+   "eg_refiled": 144,
+   "eg_held": 85,
+   "merges": 26,
+   "eg_refile_none": 3,
+   "eg_opened": 1,
+   "answers_cleared": 1,
+   "carved": 25,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0019286403085824494
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 6.134840534943297,
+    "other_mean": 0.7078756971773834,
+    "leak": 0.11538616091900197,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 4.594832107824282,
+    "other_mean": 0.6354685166077703,
+    "leak": 0.13830070429029748,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "full_clear_mg",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "failure_rule": "clear_when_open",
+  "mouth_gap": "gap"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 104,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 336.4
+}

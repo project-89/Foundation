@@ -8016,3 +8016,23 @@ answer leaves the mouth to the noise and to whatever it carried over. Expectatio
 not quieted and mouth_gap="gap"; Gate life; dev seeds 101-104): R1-R4 unchanged (the gate opens only for mature
 registers failing repeatedly on their own cue); R5's new rule at 10, 20 and 40 trials above phys_full's; with the mouth
 quieted the post-clear reads are random (the carry-over of the old action is gone), so "gap" should explore more.
+
+**d288 outcome (02:03-02:08; d283's workers paused 6 minutes).** R1-R4 intact (A after A / B 0.998 / 0.998 and 1.000 /
+1.000). Revision, new rule after 10 / 20 / 40 trials (seeds 101 / 102 / 103 / 104), with rewarded trials in R5's 10:
+
+| organism | 10 trials | rewarded in the 10 | 20 | 40 |
+|---|---|---|---|---|
+| phys_full (d286) | 0.00 / 0.38 / 0.12 / 0.00 | 0 / 0 / 0 / 0 | 0.00 / 0.67 / 0.75 / 0.04 | 0.33 / 1.00 / 0.96 / 0.75 |
+| + clear_when_open | 0.25 / 1.00 / 0.33 / 0.21 | 0 / 8 / 2 / 1 | 0.12 / 1.00 / 0.96 / 0.17 | 0.25 / 1.00 / 1.00 / 1.00 |
+| + clear_when_open + mouth_gap "gap" | 0.21 / 0.21 / 0.17 / 0.25 | 0 / 2 / 2 / 0 | 0.21 / 0.17 / 0.46 / 0.25 | 0.96 / 0.12 / 1.00 / 0.08 |
+
+- **Clearing the answer when the gate opens is the first lever that moves revision on every seed:** the 10-trial value
+  rises on all four, new-rule rewards appear inside the rung's budget on three, and seed 102 meets R5's thresholds
+  (new rule 1.00, others unchanged, 1.00 after restart). It does not yet pass R5 on most seeds within 10 trials. What
+  remains (from the trace): the gate needs two failures before it opens, the revised cue ping-pongs between the old home
+  and a refiled register (clearing one leaves the other's old answer), and after clearing the new action is still found
+  by chance.
+- **Quieting the mouth on top makes it worse again,** consistent with 11.67 (a clean start hands the read to whatever
+  weak drive remains, e.g. the other register's answer).
+- Development, four seeds, no claim. Next lever candidates: clear the answers of every register lit for the cue when
+  the gate opens (both homes of the ping-pong); a temporary rise of the mouth's temperature after the clear.
