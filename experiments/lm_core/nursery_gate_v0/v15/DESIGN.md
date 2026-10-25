@@ -8410,3 +8410,22 @@ near 0, so cutting it is right: it frees the mouth to explore), while a right bu
 than chance (1/4). The next criterion: protect any register doing better than chance (failure cut only while confidence
 is below about twice chance), keep the surprise opening for proven memories. The answer's growth and its trap are to be
 worked out in Lean before the next run (ConfidenceGate.lean has the gate's own dynamics; the answer's are missing).
+
+## 11.75 Protect what does better than chance (d298; expectations committed before the run)
+
+**The answer's dynamics (AnswerBalance.lean, standard axioms only).** Over a cycle of rewarded writes (adding D) and
+failure cuts (keeping the fraction q = (1 - kappa)^f), the answer follows a -> q (a + D): its deviation from the
+ceiling q D / (1 - q) shrinks by q each cycle (`cycle_deviation`, `iterate_deviation`); while it keeps being cut it never
+rises above max(start, ceiling), however long it trains (`iterate_le_max`: THE TRAP); a stronger cut lowers the ceiling
+(`ceiling_antitone`); with no cut it grows by D every cycle (`protected_grows`). d296's stalled B registers sit at that
+ceiling; the CUSUM's frozen registers (11.72) are the opposite case, protected with a wrong answer.
+
+**The rule** (`protect="chance"`, organism.py): a failure cuts the answer by half while the register's confidence is
+below 0.4 (1.6 times chance with 4 actions) and not at all above it. A wrong answer is rewarded only when exploration
+hits the right action, so its confidence stays low and it is cut (the mouth is freed to explore); a right but weak answer
+is rewarded more often than chance, so it is protected and grows. The surprise opening (11.74) still clears a proven
+memory after two failures in a row.
+
+**Expectations for d298** (Gate life and controls, 64 registers, width 64, v15 timing, dev seeds 105-120; the full stack
+with evidence="physical", protect="chance"; with and without the quiet mouth): R2 16/16 and R4 at least 15/16 in both
+arms (no trapped and no frozen registers); R1, R3 16/16; R5 at least d292's best (3/16) with the quiet mouth.

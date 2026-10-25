@@ -350,6 +350,13 @@ CONF_RATE = 0.3
 SURPRISE_LEAK = 0.8
 SURPRISE_THRESHOLD = 1.2
 FAILURE_CUT = 0.5
+# `protect` (evidence="physical"): how confidence protects the answer from the failure write (DESIGN 11.74-11.75).
+#   "graded"  the cut is FAILURE_CUT (1 - c): protection in proportion to confidence (11.74; traps weak right answers)
+#   "chance"  the cut is FAILURE_CUT while c < PROTECT_ABOVE and 0 above it: a register doing better than chance keeps
+#             its whole answer, so a right but weak answer can grow (AnswerBalance.lean: a cut answer has a ceiling, a
+#             protected one grows); a wrong answer, rewarded only by exploration, stays below and is cut
+PROTECTS = ("graded", "chance")
+PROTECT_ABOVE = 0.4             # 1.6 x chance with 4 actions
 # SURPRISE-RAISED LEARNING (2026-10-25, DESIGN 11.71): when a register's evidence gate opens (the world changed), its next
 # `boost_writes` rewarded learning writes are made at `surprise_boost` times the learning rate, so that one or two rewards
 # re-establish an answer (unexpected uncertainty raises the learning rate: Yu and Dayan 2005). 1.0 = off (v15).     # the evidence gate's opening rule (filing.py; DESIGN 11.70)     # the evidence gate's collision test (filing.py; DESIGN 11.69)
@@ -406,6 +413,7 @@ class Organism:
     surprise_boost = 1.0
     boost_writes = 3
     evidence = "cusum"
+    protect = "graded"
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
@@ -413,7 +421,7 @@ class Organism:
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
                  learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve",
                  collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3,
-                 gate_protects="mature", evidence="cusum"):
+                 gate_protects="mature", evidence="cusum", protect="graded"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -488,6 +496,9 @@ class Organism:
         if evidence not in EVIDENCE_MODES:
             raise ValueError(f"evidence must be one of {EVIDENCE_MODES}, not {evidence!r}")
         self.evidence = evidence
+        if protect not in PROTECTS:
+            raise ValueError(f"protect must be one of {PROTECTS}, not {protect!r}")
+        self.protect = protect
         self._phys_cut = None
         self.surprise_boost, self.boost_writes = float(surprise_boost), int(boost_writes)
         self._boost_left = {}                           # register -> boosted rewarded writes still owed
@@ -631,7 +642,10 @@ class Organism:
             c_new, s_new = (1.0 - CONF_RATE) * c + CONF_RATE, 0.0
         else:
             c_new, s_new = (1.0 - CONF_RATE) * c, SURPRISE_LEAK * s + c
-            self._phys_cut = FAILURE_CUT * (1.0 - c)
+            if getattr(self, "protect", "graded") == "chance":
+                self._phys_cut = 0.0 if c >= PROTECT_ABOVE else FAILURE_CUT
+            else:
+                self._phys_cut = FAILURE_CUT * (1.0 - c)
             if s_new >= SURPRISE_THRESHOLD:
                 self._gate_opened = True
                 self._phys_cut = 1.0
