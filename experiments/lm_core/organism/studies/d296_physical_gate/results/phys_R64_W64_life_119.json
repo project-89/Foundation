@@ -1,0 +1,98 @@
+{
+ "A_pre": 0.3055555555555556,
+ "train_success_A": 0.7048611111111112,
+ "A_after_A": 0.8402777777777778,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.8402777777777778,
+ "A_reset_control": 0.3055555555555556,
+ "B_pre": 0.27777777777777773,
+ "train_success_B": 0.6388888888888888,
+ "B_after_B": 0.75,
+ "A_after_B": 0.8333333333333334,
+ "revision": {
+  "cue": 5,
+  "old_action": 2,
+  "new_action": 0,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.0,
+  "others_mean_abs_change": 0.007575757575757574,
+  "worst_drop": 0.08333333333333331,
+  "new_rule_after_restart": 0.0,
+  "old_rule_after_restart": 0.0,
+  "old_rule_before": 0.0,
+  "new_rule_after_more_practice": {
+   "20": 0.0,
+   "40": 0.0
+  }
+ },
+ "chain_in_life": 0.0,
+ "chain_in_life_hop": 0.28125,
+ "chain_in_life_o": 0.3333333333333333,
+ "routing": {
+  "allocated": 22,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 0,
+   "carved_events": 22,
+   "familiar": 1908,
+   "tune_runs": 1930,
+   "tuned_registers": 1930,
+   "lit_writes": 1930,
+   "novelty_races": 7,
+   "phys_gate_opened": 1,
+   "carved": 22,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 4.881349488838112,
+    "other_mean": 0.8224397729650947,
+    "leak": 0.16848614811246732,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 3.6026135523085223,
+    "other_mean": 0.6918267910546215,
+    "leak": 0.1920346939824576,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "phys",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 119,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 336.2
+}

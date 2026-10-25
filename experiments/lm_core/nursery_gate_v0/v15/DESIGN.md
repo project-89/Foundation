@@ -8390,3 +8390,23 @@ stack (race familiarity, trace maturity, lit writes) with evidence="physical"; w
 R1-R4 pass on at least 15 of 16 in both arms (no frozen registers: job 3); R5 above d292's best arm (3/16) with the
 quiet mouth, because the gate opens after 2 failures instead of 2-7 and an opened register is demoted and relearns;
 revision within 40 trials at least as often as d292's best (14/16).
+
+**d296 outcome (15:10-16:20; Gate life and controls, dev seeds 105-120, v15 timing): the expectation FAILED.**
+
+| arm | R1 | R2 | R3 | R4 | R5 | B after B (mean, min) | revision >= 0.7 at 10 / 40 trials |
+|---|---|---|---|---|---|---|---|
+| CUSUM stack, d292 best arm (reference) | 16/16 | 16/16 | 16/16 | 16/16 | 3/16 | | 3 / 14 |
+| evidence = physical | 16/16 | 13/16 | 16/16 | 3/16 | 4/16 | 0.583, 0.389 | 4 / 5 |
+| evidence = physical + quiet mouth | 16/16 | 16/16 | 16/16 | 8/16 | 0/16 | 0.733, 0.549 | 0 / 7 |
+
+**Not false openings** (traced, seed 105: 2 openings during A training, 0 during B), yet B's training success stalled
+at 0.40-0.60 while A reached 1.00. **The mirror image of the CUSUM's flaw.** The CUSUM protected every mature register
+unconditionally: a right answer could grow, a wrong one froze (11.72). The confidence gate protects only in proportion
+to success: a right answer that is still weak succeeds about half the time, its confidence sits near 0.5, each failure
+cuts a quarter of it and each success adds one small learning write, so it settles at a size where reads stay noisy: a
+low-success trap (the answer's balance point grows with the success rate, and the success rate grows with the answer).
+**What separates the two cases** is chance: with 4 actions a wrong answer is rewarded only by exploration (confidence
+near 0, so cutting it is right: it frees the mouth to explore), while a right but weak answer is rewarded more often
+than chance (1/4). The next criterion: protect any register doing better than chance (failure cut only while confidence
+is below about twice chance), keep the surprise opening for proven memories. The answer's growth and its trap are to be
+worked out in Lean before the next run (ConfidenceGate.lean has the gate's own dynamics; the answer's are missing).

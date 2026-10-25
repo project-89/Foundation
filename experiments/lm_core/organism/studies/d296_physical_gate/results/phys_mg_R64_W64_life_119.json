@@ -1,0 +1,99 @@
+{
+ "A_pre": 0.2708333333333333,
+ "train_success_A": 0.765625,
+ "A_after_A": 0.9652777777777778,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.9652777777777778,
+ "A_reset_control": 0.2708333333333333,
+ "B_pre": 0.25000000000000006,
+ "train_success_B": 0.7638888888888888,
+ "B_after_B": 0.8541666666666666,
+ "A_after_B": 0.9097222222222222,
+ "revision": {
+  "cue": 5,
+  "old_action": 2,
+  "new_action": 0,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  "new_rule": 0.3333333333333333,
+  "others_mean_abs_change": 0.0,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.3333333333333333,
+  "old_rule_after_restart": 0.2916666666666667,
+  "old_rule_before": 0.4583333333333333,
+  "new_rule_after_more_practice": {
+   "20": 1.0,
+   "40": 1.0
+  }
+ },
+ "chain_in_life": 0.09375,
+ "chain_in_life_hop": 0.5312500000000001,
+ "chain_in_life_o": 0.5520833333333334,
+ "routing": {
+  "allocated": 21,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 0,
+   "carved_events": 21,
+   "familiar": 1909,
+   "tune_runs": 1930,
+   "tuned_registers": 1930,
+   "lit_writes": 1930,
+   "novelty_races": 6,
+   "phys_gate_opened": 3,
+   "carved": 21,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 5.6187234067721405,
+    "other_mean": 0.769346236999415,
+    "leak": 0.13692545108594179,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 4.1698491735471075,
+    "other_mean": 0.6688541329691635,
+    "leak": 0.16040247623637638,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "phys_mg",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "mouth_gap": "gap"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 119,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 319.5
+}

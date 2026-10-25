@@ -1,0 +1,99 @@
+{
+ "A_pre": 0.23611111111111113,
+ "train_success_A": 0.390625,
+ "A_after_A": 0.37500000000000006,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.3819444444444444,
+ "A_reset_control": 0.23611111111111113,
+ "B_pre": 0.34027777777777773,
+ "train_success_B": 0.4340277777777778,
+ "B_after_B": 0.5069444444444445,
+ "A_after_B": 0.3680555555555555,
+ "revision": {
+  "cue": 5,
+  "old_action": 0,
+  "new_action": 2,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.041666666666666664,
+  "others_mean_abs_change": 0.007575757575757575,
+  "worst_drop": 0.08333333333333333,
+  "new_rule_after_restart": 0.041666666666666664,
+  "old_rule_after_restart": 0.041666666666666664,
+  "old_rule_before": 0.041666666666666664,
+  "new_rule_after_more_practice": {
+   "20": 0.041666666666666664,
+   "40": 0.041666666666666664
+  }
+ },
+ "chain_in_life": 0.07291666666666667,
+ "chain_in_life_hop": 0.3229166666666667,
+ "chain_in_life_o": 0.28125,
+ "routing": {
+  "allocated": 22,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 1,
+   "carved_events": 23,
+   "familiar": 1906,
+   "tune_runs": 1929,
+   "tuned_registers": 1929,
+   "lit_writes": 1929,
+   "phys_gate_opened": 5,
+   "novelty_races": 9,
+   "merges": 1,
+   "carved": 22,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0005181347150259067
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 2.6793698804793573,
+    "other_mean": 0.7509804183847963,
+    "leak": 0.2802824738219573,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 2.6761006984675677,
+    "other_mean": 0.5296425545581722,
+    "leak": 0.1979157790517617,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "phys",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 115,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 322.2
+}
