@@ -8237,3 +8237,20 @@ of mouth units, so 4 actions take at most 3 tries) and a faster opening for a cu
 **d292 planned: R5 pass rates on 16 dev seeds per arm (105-120), with controls so the Gate's scorer applies R5 in full.**
 Arms: phys_full; + clear_when_open; + accept + clear_when_open + open_until_success + quiet mouth. Expectation: the
 last arm passes R5 more often than phys_full; with 16 seeds a difference of about 0.3 in pass rate is detectable.
+
+**d289 part 2, A96 at 448 registers (09:49-11:30): expectation (2) CONFIRMED, and it solves the filing-quality problem.**
+
+| seed | organism (T1 timing) | accuracy | registers in use | merges | refiles | holds | last-quarter training success |
+|---|---|---|---|---|---|---|---|
+| 101 | Hebbian, computed familiarity (d284 T1) | 0.967 | 136 | 117 | 726 | 537 | 0.93 |
+| 101 | full stack (d285) | 0.994 | 136 | 117 | 759 | 521 | 0.96 |
+| 101 | full stack + collision accept | 0.990 | 105 | 4 | 0 | 787 | 0.99 |
+| 102 | Hebbian, computed familiarity (d284 T1) | 0.973 | 139 | 129 | 693 | 489 | 0.95 |
+| 102 | full stack (d285) | 0.831 | 139 | 114 | 1,135 | 856 | 0.82 |
+| 102 | full stack + collision accept | 0.991 | 104 | 8 | 0 | 1,159 | 0.96 |
+
+With the narrow collision test the organism files 96 cues in about 105 registers (close to one per cue) instead of
+124-144, and merges almost nothing: **the refiles were the source of the duplicates** that 11.61 named as the next
+limit (duplicates with worn-down answers), and of seed 102's churn under race-decided familiarity. Key purity is
+unchanged (0.975). This is the candidate for a fresh-seed claim of the full physical stack; d293 completes its
+development set (seeds 103-104 and the null at T1; seeds 101-102 at v15 timing, the timing proposed for the claim).
