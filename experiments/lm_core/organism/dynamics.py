@@ -24,7 +24,9 @@ and the step is
     sensory and mouth units:   w_k  <-  w_k + DT * push_k
     hidden units:              w_k  <-  (w_k + DT * push_k) * exp(-DT * inhibition_k)
     then every unit:           w_k  <-  w_k + noise   (a fresh random complex number: standard deviation
-                                                       sqrt(2 * TEMP * DT) in each of its real and imaginary parts)
+                                                       sqrt(2 * TEMP * DT) in each of its real and imaginary parts;
+                                                       the mouth's is scaled by sqrt(substrate.mouth_temperature_scale),
+                                                       1 except in a heated recall: organism.py, explore_heat)
     and the safety rail:       any |w_k| above AMP_MAX is shrunk back to AMP_MAX
 
 This is the standard way to simulate a noisy physical system (the Euler-Maruyama method). Because the couplings C are
@@ -413,12 +415,15 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     n_records = steps // record_every if record_every else 0
     records = np.empty((max(n_records, 1), n_copies, len(units)), dtype=np.complex128)
     noise_size = math.sqrt(2.0 * TEMP * DT)
+    mouth_heat = float(getattr(substrate, "mouth_temperature_scale", 1.0))
 
     # Run, CHUNK steps of pre-drawn noise at a time.
     n_recorded, done = 0, 0
     while done < steps:
         n = min(CHUNK, steps - done)
         noise = rng.standard_normal((n, 2, n_copies, len(units)))
+        if mouth_heat != 1.0:                        # the mouth runs hotter (organism.py, explore_heat)
+            noise[:, :, :, n_sensory:first_hidden] *= math.sqrt(mouth_heat)
         n_recorded = _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth,
                             within_register, excitability, cubic, quintic, drive,
                             2.0 * substrate.lateral_strength, substrate.lit_threshold, frozen_field, field_is_frozen,

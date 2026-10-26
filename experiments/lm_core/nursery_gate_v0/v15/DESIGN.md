@@ -8741,4 +8741,113 @@ from 0.83 to 0.65). With an empty register, a failure has nothing to cut (the di
 register's part along action 1), and no success ever comes, so nothing is written: a closed loop. The whole cut
 escaped this more often only by luck of residual components. **Next: a physical mouth clear** that lets the mouth's
 amplitude collapse between items (excitability below zero for part of the gap), so thermal noise randomizes its phase
-and an empty register explores at chance.
+and an empty register explores at chance. **(Corrected in 11.79: the mouth's phase is random at the recall; the old
+action comes from other registers' leak, and a mouth clear had already failed in d287.)**
+
+## 11.79 Noise that backs off: the exploration heat (d302; expectations committed before the run)
+
+**Correction to the 11.77 trace (2026-10-25 evening; diagnostic on the same life: seed 107, quiet mouth).** Measured
+at each revision recall: (a) the mouth STARTS the recall at a random phase (overlap with each action 0.03-0.29,
+amplitude 1.0): the gap does erase it, so "the mouth holds its last phase" was wrong, and the planned mouth clear would
+have repeated d287 (11.67), which already showed that a cleaner start does not explore. (b) The register IS lit at the
+read (power 9.4-10.6); the trace's "no register lit" was read after the trial ended. (c) After the clear the register's
+push along the old action is 0.00, but its answer keeps a sizeable part along no action code, and partly matching
+registers (62, 52, 56; power 0.02-0.05) each push 0.2-0.3 along action 1, their own learned answer. The read is
+phase-only (body.read_mouth): it follows the coherent leak, not the register's scattered remainder, and reads action 1
+at a score of about 0.2 (random level about 0.11) on almost every trial. The failure write cannot remove the leak (it
+acts on lit registers; the leakers are other cues' memories and must not be cut). The closed loop is: an empty register,
+a coherent leak, a phase read, and a cold mouth.
+
+**The mechanism** (organism.py `explore_heat`, `heat_rule`; substrate.mouth_temperature_scale; ExplorationHeat.lean).
+In the recall window only, the mouth runs at temperature TEMP (1 + H x heat): heat = 1 - c, c the answering register's
+confidence ("confidence": noise backs off as evidence builds), or heat = 1 from the trial after the register's gate
+opens until its next reward ("surprise": the locus coeruleus's tonic mode, Aston-Jones and Cohen 2005). The learning
+runs keep TEMP. One noise level per trial to the mouth: a broadcast. With H = 0 the code path is unchanged (identity
+check against d300 seed 107 run before the launch). **Calibration (no tuning run):** a push F on a unit of amplitude r
+sets its phase with concentration kappa = F r / T; the leak's measured read score 0.2 ~ I1/I0(kappa) gives an
+effective kappa of about 0.4 at TEMP; to bring it to 0.1 needs heat >= 4 (heat_needed), so H = 3. A learned answer
+(push about 6, 0.78 per mouth unit) then still reads at kappa 1.5 or more. **Why graded** (fixed_window_iff): one fixed
+temperature serves both jobs only if the answer is K / eps = 15 times the leak (measured about 12-20: marginal); a heat
+that is high only while the register is unsure meets both (graded_meets_both).
+
+**Smoke traces before this registration** (seed 107's revision only; development, not scored): "surprise", H = 3:
+exploration rises (actions 3 1 1 1 1 2 3 1 0 in trials 4-12), action 0 is rewarded at trial 12, which ends the heat;
+one rewarded write does not beat the leak at the base temperature and the mouth returns to action 1 (new rule 0.12 at
+10 trials, 0.04 at 40). "confidence", H = 3: rewards at trials 7, 10, 13 and 16, then on every trial (new rule 0.21 at
+10, 1.00 at 40; d300: 0.00 and 0.00). A after B 1.000 in both.
+
+**d302** (Gate life and controls, 64 registers, width 64, v15 timing, dev seeds 105-120; base = d300's directional
+config; 7 workers): conf = d300 dir_mg + explore_heat 3, heat_rule "confidence"; conf_nomg = d300 dir (no quiet mouth)
++ the same heat; surp = d300 dir_mg + explore_heat 3, heat_rule "surprise".
+
+Expectations:
+1. conf: R1-R4 16/16 (learned registers reach confidence near 1, where the heat is gone); B after B and A after B
+   >= 0.98 on every seed.
+2. conf: revision >= 0.7 at 40 trials on >= 13/16 (d300 dir_mg: 7/16) and at 20 trials on >= 10/16 (7/16); mean new
+   rule at 40 >= 0.80 (0.48).
+3. conf: R5 (>= 0.70 after 10 trials, restart and others criteria) on >= 5/16 (3/16). Exploring costs trials (the
+   first reward needs about 4 tries at chance after the gate opens at trial 2, then the new answer must outgrow the
+   leak), so 10 trials is tight (smoke: 0.21 at 10).
+4. conf_nomg within 2 seeds of conf on revision at 40 (the heat explores, not the quiet mouth).
+5. surp: revision at 40 on <= 9/16 (the heat ends at the first reward, before the new answer beats the leak cold).
+6. Every arm's controls stay near chance (frozen and shuffled A, B <= 0.40).
+If 2 holds, a fresh-seed test of conf is preregistered next; if it fails, the failing seeds are traced before any change.
+
+## 11.80 Noise in every phase, and what the power law says (theory; d301c expectations committed before the run)
+
+Michael (2026-10-25): consider noise in all phases; does power-law memory need a noise backoff as the signal builds up,
+or a power-law layer interacting with other layers; what is the power law telling us, if memory lives in the
+resonances of a ringing substrate?
+
+**Where noise acts** (one temperature, TEMP 0.05, on every unit; dynamics.py):
+
+| phase | what noise does | measured / derived |
+|---|---|---|
+| birth | random start state: no special initial condition | |
+| gap | the eraser: with excitability lowered, every unit falls to its thermal floor and comes back at a fresh phase | 11.79 (a): mouth phase random after the gap |
+| race | breaks ties; an isolated hidden unit is lit by noise alone (barrier 0.012 << 0.05), so "lit" is held by the cue and inhibition, not by the barrier | d299: lit 89% of the time undriven |
+| read | a contest kappa = F r / T per mouth unit: a learned answer reads reliably, a leak reads systematically when the answer is gone | 11.79; exploration heat |
+| learning (EP) | correlations from 50 samples at T: each write carries sampling noise, a small random walk on the couplings | not limiting so far |
+| keys (Hebbian trace) | keys follow noisy sensory phases | d254: the key floor is contamination, not heat |
+| phase memory | a phase diffuses at T / r^2 | 5-10 tu one unit, ~50 tu 16 locked (d299 C) |
+| slow bank | sets the slowest usable timescale | d301b; below |
+| couplings (long-term store) | none in the simulation (exact numbers); real devices drift | unmodelled: the hardware track |
+
+**One law runs through all of it:** every computation is a contest between a push and the temperature, and the
+amplitude (or mass) is the lever. A large unit is protected (phase diffusion T / r^2), a small one is explorable.
+Slowness by shallowness is hot (a unit of rate lambda with unit mobility has thermal variance T / lambda); slowness by
+mass is quiet. And a signal that accumulates beats noise that only diffuses.
+
+**What the power law says.** (1) No finite gapped substrate produces it: it needs a closing gap or a continuum of slow
+modes (MemoryKernel). (2) No passive (linear, Hermitian) medium carries more than 1/t about a past input, whatever its
+spectrum (TraceInformation), and a log-spaced bank reaches 1/t within the factor e b at every lag (PowerLawTraceBank).
+So a 1/t power law is the signature of an optimal passive resonant memory: power-law forgetting is what a ringing
+medium looks like when it uses every timescale. Beating it needs active elements (latches: the lit registers) or a
+store outside the ringing (the couplings). (3) THE NOISE BACKOFF IS THE READ-IN. The 1/t ceiling holds only if each
+mode's input builds up (additive read-in: dz = (-lambda z + d) dt; deposit d / lambda, noise sqrt(T / lambda)). If
+every mode relaxes TO the drive (normalized: dz = -lambda (z - d) dt, which d301 used to keep amplitudes equal), the
+coupling has shrunk to lambda d, the information falls as 1/t^3 and the reach grows only as T^(-1/3) (ReadInNoise.lean).
+That is d301b's law: 4 -> 16 items over a 64-fold drop in T (64^(1/3) = 4), x1.3-2 per quarter (4^(1/3) = 1.59). A
+thermal-only calculation (sum over units of |deposit|^2 a^(2(j-1)) / (T / lambda), accuracy Phi(sqrt(SNR)/2))
+reproduces d301b's normalized rows: log bank 4 / 8 / 12 / 16 (measured 4 / 8 / 12 / 16), 1/3: 4 / 6 / 6 / 8 (same),
+1/9 and 1/27 within one lag step except 1/27 at TEMP (4 vs 1; measured 0.76 at lag 1, on the threshold). The cost of
+building up is amplitude (energy): a slow additive unit holds about d / lambda, and real oscillators saturate. (4)
+LAYERS. A cascade in which fast resonators feed slower, heavier ones (Benna and Fusi 2016's synaptic chain; the piano's
+double decay, Weinreich 1977: coupled unison strings give a fast prompt sound and a slow aftersound) is still a passive
+medium, so it cannot beat 1/t for the same input power; it can approach the ceiling with fewer driven units, and
+slowness by mass keeps its slow layers quiet. Not tested yet. The registered interaction (11.76 step 4) is the slow
+bank shaping which register wins (context-shaped recall).
+
+**d301c** (probe.py, D301C=1; d301b's separation task, banks, seeds and draws): read-ins "normalized" (d301b),
+"additive" (same coupling for every unit) and "capped" (additive with each unit's amplitude held <= 8 = 4 x the input
+amplitude, as an oscillator saturates).
+
+Expectations (the thermal-only calculation above, for additive):
+1. normalized reproduces d301b exactly (same draws).
+2. additive log bank: horizon >= 48 at every temperature, TEMP 0.05 included (normalized: 4). Calculation: 64 (the
+   grid's end) at all four.
+3. additive single rates at TEMP 0.05: 1/3 at 4-8, 1/9 at 12-24, 1/27 at 32-64 (calculation 6, 16, 48).
+4. capped: no firm expectation. If a saturated unit's phase keeps the information (it diffuses at T / CAP^2, 64 times
+   slower than at amplitude 1), capped approaches additive; if the clip destroys it, capped falls to about normalized.
+   Guess: 8-32 at TEMP 0.05.
+If 2 holds, the slow bank is built additive, and its unit amplitudes (dynamic range) become a design budget.

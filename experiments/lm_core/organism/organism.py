@@ -364,6 +364,25 @@ FAILURE_CUT = 0.5
 #             protected one grows); a wrong answer, rewarded only by exploration, stays below and is cut
 PROTECTS = ("graded", "chance")
 PROTECT_ABOVE = 0.4             # 1.6 x chance with 4 actions
+# ---------------------------------------------------------------------------------------------------------------------
+# THE EXPLORATION HEAT: `explore_heat` and `heat_rule` (2026-10-25, DESIGN 11.79; evidence="physical" only).
+# What stalls revision (d300 trace, corrected in 11.79): once the evidence gate has cleared a register's answer, the
+# mouth is pushed only by the LEAK of registers that partly match the cue (each about 0.2-0.3 along its own answer,
+# against 6 for a learned answer). The read is phase-only, and a weak push F sets a mouth unit of amplitude r with phase
+# concentration kappa = F r / T: the leak's action is read on almost every trial (37 of 38 in the trace), nothing new is
+# tried, and nothing is rewarded. A quiet mouth does not help (11.67: a unit growing from zero follows any push). What
+# explores is noise that beats the leak: the mouth runs hotter while it acts for an unsure register.
+#   explore_heat = H    the mouth's temperature in the recall window is TEMP (1 + H x heat), heat in [0, 1] (0: v15)
+#   heat_rule "surprise"    heat = 1 from the trial after the register's evidence gate opens until its next reward
+#                           (unexpected uncertainty: the locus coeruleus's tonic mode, Aston-Jones and Cohen 2005)
+#             "confidence"  heat = 1 - c, c the answering register's confidence: noise backs off as evidence builds
+# Only the recall window (the act) is heated: the learning runs keep TEMP, so the learning rule's statistics are
+# unchanged. One noise level sent to the mouth per trial, read from the answering register's slow variables: a
+# broadcast. Why a graded heat and not one hotter temperature (ExplorationHeat.lean): one temperature must keep a
+# learned answer readable (kappa >= K) AND drown the leak (kappa <= eps), possible only if the answer is K / eps times
+# the leak; a heat that is high only while the register is unsure meets the two conditions separately.
+# ---------------------------------------------------------------------------------------------------------------------
+HEAT_RULES = ("surprise", "confidence")
 # SURPRISE-RAISED LEARNING (2026-10-25, DESIGN 11.71): when a register's evidence gate opens (the world changed), its next
 # `boost_writes` rewarded learning writes are made at `surprise_boost` times the learning rate, so that one or two rewards
 # re-establish an answer (unexpected uncertainty raises the learning rate: Yu and Dayan 2005). 1.0 = off (v15).     # the evidence gate's opening rule (filing.py; DESIGN 11.70)     # the evidence gate's collision test (filing.py; DESIGN 11.69)
@@ -422,6 +441,8 @@ class Organism:
     evidence = "cusum"
     protect = "graded"
     failure_write = "whole"
+    explore_heat = 0.0
+    heat_rule = "surprise"
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
@@ -429,7 +450,8 @@ class Organism:
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
                  learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve",
                  collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3,
-                 gate_protects="mature", evidence="cusum", protect="graded", failure_write="whole"):
+                 gate_protects="mature", evidence="cusum", protect="graded", failure_write="whole",
+                 explore_heat=0.0, heat_rule="surprise"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -510,6 +532,12 @@ class Organism:
         if failure_write not in FAILURE_WRITES:
             raise ValueError(f"failure_write must be one of {FAILURE_WRITES}, not {failure_write!r}")
         self.failure_write = failure_write
+        if heat_rule not in HEAT_RULES:
+            raise ValueError(f"heat_rule must be one of {HEAT_RULES}, not {heat_rule!r}")
+        if explore_heat < 0.0 or (explore_heat > 0.0 and evidence != "physical"):
+            raise ValueError("explore_heat must be >= 0, and > 0 only with evidence='physical' (it reads its slow variables)")
+        self.explore_heat, self.heat_rule = float(explore_heat), heat_rule
+        self._hot = set()                               # heat_rule="surprise": registers whose gate opened, not yet rewarded
         self._phys_cut = None
         self.surprise_boost, self.boost_writes = float(surprise_boost), int(boost_writes)
         self._boost_left = {}                           # register -> boosted rewarded writes still owed
@@ -652,6 +680,7 @@ class Organism:
         c, s = float(f.confidence[m]), float(f.surprise[m])
         if rewarded:
             c_new, s_new = (1.0 - CONF_RATE) * c + CONF_RATE, 0.0
+            getattr(self, "_hot", set()).discard(m)
         else:
             c_new, s_new = (1.0 - CONF_RATE) * c, SURPRISE_LEAK * s + c
             if getattr(self, "protect", "graded") == "chance":
@@ -663,6 +692,8 @@ class Organism:
                 self._phys_cut = 1.0
                 c_new, s_new = 0.0, 0.0
                 self.filing.count_event("phys_gate_opened")
+                if getattr(self, "explore_heat", 0.0) > 0.0:
+                    self._hot.add(m)
         f.confidence[m], f.surprise[m] = c_new, s_new
         self.current_register = register
         return register
@@ -724,6 +755,21 @@ class Organism:
             C[np.ix_(units, mouth)] *= (1.0 - cut)
             C[np.ix_(mouth, units)] *= (1.0 - cut)
 
+    def _mouth_heat(self, register):
+        """The mouth's temperature for the recall window, in units of TEMP (explore_heat above): 1 + H x heat."""
+        H = getattr(self, "explore_heat", 0.0)
+        if H <= 0.0:
+            return 1.0
+        m = int(register)
+        if self.heat_rule == "confidence":
+            c = 0.0 if self.filing.confidence is None else float(self.filing.confidence[m])
+            heat = 1.0 - c
+        else:
+            heat = 1.0 if m in self._hot else 0.0
+        if heat > 0.0:
+            self.filing.count_event("heated_recalls")
+        return 1.0 + H * heat
+
     def _lit_registers(self):
         """The registers lit right now (power above LIT_THRESHOLD), counted in the filing counters (write_target="lit")."""
         first, per = self.body.first_hidden, len(self.body.register_units(0))
@@ -762,8 +808,13 @@ class Organism:
             self.filing.begin_learning_presentation()      # merge duplicates, snapshot for the evidence gate
         winner = self._search(cue, mask, learn, rng)      # steps 1-2: the gap and the competition(s)
 
-        # Step 3, THE RECALL: one more window of the same trajectory, the cue still on, the mouth reconnected.
-        final_state, samples = self._clamped_window(np.atleast_2d(cue), np.atleast_2d(mask), rng=rng)
+        # Step 3, THE RECALL: one more window of the same trajectory, the cue still on, the mouth reconnected (and, with
+        # explore_heat, the mouth hotter while the answering register is unsure).
+        self.substrate.mouth_temperature_scale = self._mouth_heat(winner)
+        try:
+            final_state, samples = self._clamped_window(np.atleast_2d(cue), np.atleast_2d(mask), rng=rng)
+        finally:
+            self.substrate.mouth_temperature_scale = 1.0
 
         if learn:
             self.filing.note_use(winner, self.last_search_accepted)

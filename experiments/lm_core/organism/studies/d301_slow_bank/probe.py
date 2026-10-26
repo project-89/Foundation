@@ -161,3 +161,70 @@ if __name__ == "__main__" and os.environ.get("D301B"):
                   " ".join(f"{j}:{x:.2f}" for j, x in zip(LAGS, acc)), flush=True)
     with open(os.path.join(HERE, "results", "d301b.json"), "w") as f:
         json.dump(out, f)
+
+
+# ---------------------------------------------------------------------------------- d301c: how the input enters (DESIGN 11.80)
+# "normalized" (d301, d301b): dz = -lam (z - d) dt + noise: every unit relaxes TO the drive, so a slow unit's deposit per
+#              item is about lam P |d| while its thermal spread is sqrt(T / lam): information falls as 1/t^3 (11.80).
+# "additive":  dz = (-lam z + d) dt + noise: the same coupling for every unit, so a slow unit builds up |d| / lam
+#              (TraceInformation.lean: information falls only as 1/t). Amplitudes grow to |d| / lam.
+# "capped":    additive, with each unit's amplitude held at most CAP (an oscillator saturates): the dynamic-range cost.
+CAP = 4 * AMP
+READINS = ("normalized", "additive", "capped")
+
+
+def separation_readin(rates, T, seed, readin, lags=LAGS, prefix=64, n_trials=3000, n_test=1000):
+    """d301b's separation task with the read-in chosen. Same draws as separation() for the same seed."""
+    rng = np.random.default_rng(seed)
+    items = rng.uniform(0, 2 * np.pi, (VOCAB + 2, WIDTH))
+    proj = rng.standard_normal((len(rates), WIDTH)) + 1j * rng.standard_normal((len(rates), WIDTH))
+    proj /= np.linalg.norm(proj, axis=1, keepdims=True)
+    drive = (proj.conj() @ (AMP * np.exp(1j * items)).T).T
+    a = np.exp(-rates * P)
+    gain = (1 - a) if readin == "normalized" else (1 - a) / rates
+    sd = np.sqrt(T / rates * (1 - a * a))
+    shared = rng.integers(0, VOCAB, max(lags))
+    key = rng.integers(0, 2, n_trials)
+    z = np.zeros((n_trials, len(rates)), complex)
+
+    def step(z, which):
+        z = a * z + gain * drive[which] + sd * (rng.standard_normal(z.shape) + 1j * rng.standard_normal(z.shape))
+        if readin == "capped":
+            r = np.abs(z)
+            z = np.where(r > CAP, z * (CAP / np.maximum(r, 1e-300)), z)
+        return z
+
+    for _ in range(prefix):
+        z = step(z, rng.integers(0, VOCAB, n_trials))
+    z = step(z, VOCAB + key)
+    accs = {}
+    for j in range(1, max(lags) + 1):
+        if j > 1:
+            z = step(z, np.full(n_trials, shared[j - 2]))
+        if j in lags:
+            X = np.concatenate([z.real, z.imag, np.ones((n_trials, 1))], 1)
+            y = 2.0 * key - 1
+            tr, te = slice(0, n_trials - n_test), slice(n_trials - n_test, None)
+            mu, sdv = X[tr].mean(0), X[tr].std(0) + 1e-12
+            mu[-1], sdv[-1] = 0.0, 1.0
+            Xs = (X - mu) / sdv
+            best = 0.0
+            for alpha in (1.0, 10.0, 100.0):
+                w = np.linalg.solve(Xs[tr].T @ Xs[tr] + alpha * np.eye(X.shape[1]), Xs[tr].T @ y[tr])
+                best = max(best, float(((Xs[te] @ w > 0) == (y[te] > 0)).mean()))
+            accs[j] = best
+    return np.array([accs[j] for j in lags])
+
+
+if __name__ == "__main__" and os.environ.get("D301C"):
+    out = {"lags": LAGS, "temps": TEMPS, "rows": []}
+    for readin in READINS:
+        for T in TEMPS:
+            for name, rates in BANKS.items():
+                acc = np.mean([separation_readin(rates, T, s, readin) for s in (1, 2)], 0)
+                row = {"readin": readin, "T": T, "bank": name, "acc": acc.tolist(), "horizon": horizon_sep(acc)}
+                out["rows"].append(row)
+                print(f"{readin:10s} T {T:<9.6g} {name:20s} horizon {row['horizon']:>3}   " +
+                      " ".join(f"{j}:{x:.2f}" for j, x in zip(LAGS, acc)), flush=True)
+    with open(os.path.join(HERE, "results", "d301c.json"), "w") as f:
+        json.dump(out, f)

@@ -77,6 +77,7 @@ class Substrate:
     lit_threshold: float = LIT_THRESHOLD
     plasticity: float = 0.0
     last_tuned: np.ndarray | None = None
+    mouth_temperature_scale: float = 1.0       # the mouth's temperature, in units of TEMP (organism.py, explore_heat)
 
     @property
     def key_length(self) -> float:
