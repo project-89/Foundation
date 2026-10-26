@@ -8851,3 +8851,26 @@ Expectations (the thermal-only calculation above, for additive):
    slower than at amplitude 1), capped approaches additive; if the clip destroys it, capped falls to about normalized.
    Guess: 8-32 at TEMP 0.05.
 If 2 holds, the slow bank is built additive, and its unit amplitudes (dynamic range) become a design budget.
+
+**d301c outcome (20:15-20:40; probe.py D301C=1, seeds 1-2, separation accuracy >= 0.75).** Instrument note: the
+d301 naming block also ran first (its guard did not exclude D301C); it rewrote results/d301.json byte-identically
+(same draws), and the guard is fixed.
+
+| horizon at T = 0.05 / T/4 / T/16 / T/64 | normalized (d301b) | additive | capped (amplitude <= 8) | thermal calculation, additive |
+|---|---|---|---|---|
+| log, 16 x 6 rates | 4 / 8 / 12 / 16 | **64 / 64 / 64 / 64** | 16 / 24 / 32 / 32 | 64 / 64 / 64 / 64 |
+| single 1/3 | 4 / 6 / 6 / 8 | 6 / 8 / 8 / 8 | 6 / 8 / 8 / 8 | 6 / 8 / 8 / 8 |
+| single 1/9 | 8 / 8 / 12 / 16 | 16 / 16 / 24 / 24 | 12 / 16 / 16 / 24 | 16 / 16 / 24 / 24 |
+| single 1/27 | 1 / 8 / 16 / 24 | 32 / 48 / 64 / 64 | 16 / 24 / 32 / 32 | 48 / 48 / 64 / 64 |
+
+All four expectations hold: 1 (normalized reproduces d301b row for row), 2 (additive log bank 64 at every temperature;
+accuracy at lag 64 is 0.95 at TEMP 0.05 and 1.00 below), 3 (6, 16, 32 against 4-8, 12-24, 32-64), 4 (capped 16 at
+TEMP 0.05, inside the 8-32 guess). The thermal-only calculation predicts the additive horizons exactly except 1/27 at
+TEMP (48 vs 32): the noise budget is understood. **What it means.** (a) The thermal limit d301b found was the read-in's,
+not the substrate's: when slow units are allowed to build up their signal, a ~100-unit bank at the organism's own
+temperature tells histories apart 64 items back, as far as the test reaches. Michael's "noise backoff as the signal
+builds up" is exactly this, and it is the 1/t ceiling of TraceInformation being reached. (b) The price is dynamic
+range: a cap at 4x the input amplitude cuts the reach to 16 at TEMP (still 4x the normalized bank); a saturated unit's
+phase keeps part of the information. **For the build (11.76 step 2):** the slow bank is additive; its unit amplitudes
+are a budget (reach grows with headroom: 16 at a cap of 4x, 64+ uncapped); rates 1 to 1/243 are all useful now (the
+1/81 and 1/243 units carry the long lags), so the log spacing earns its place.

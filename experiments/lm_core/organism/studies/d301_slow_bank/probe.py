@@ -81,7 +81,7 @@ def horizon(acc, level=0.5):
     return h
 
 
-if __name__ == "__main__" and not os.environ.get("D301B"):
+if __name__ == "__main__" and not os.environ.get("D301B") and not os.environ.get("D301C"):
     out = {"lags": LAGS, "temps": TEMPS, "rows": []}
     for T in TEMPS:
         for name, rates in BANKS.items():
