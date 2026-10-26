@@ -291,4 +291,8 @@ import Foundation.Rung0_Substrate.TraceMaturity
 import Foundation.Rung0_Substrate.RaceFamiliarity
 import Foundation.Rung0_Substrate.RaceCrossing
 import Foundation.Rung0_Substrate.ConfidenceGate
+import Foundation.Rung0_Substrate.AnswerBalance
+import Foundation.Rung0_Substrate.FrequencyChannels
+import Foundation.Rung0_Substrate.ExplorationHeat
+import Foundation.Rung0_Substrate.ReadInNoise
 import Foundation.FrozenRootFlags
