@@ -5,7 +5,9 @@ cues, then a KEY (cue X or cue Y, at random), then the same 32 filler cues every
 recorded: the bank, the senses, the hidden units. A ridge readout (2-fold, alternating events) says from each record
 whether the key was X or Y. The senses and hidden units are the organism's own memory without the bank (the control).
 
-usage: python3 probe.py SEED N_EVENTS OUT.json
+usage: python3 probe.py SEED N_EVENTS OUT.json [clean]
+  clean: every presentation is the cue's exact code with every sensory unit visible (d307b: is the world's presentation
+  noise, a third of the units masked and kappa-4 phase jitter, what limits the bank in situ?)
 """
 import json, sys, time
 import numpy as np
@@ -35,7 +37,7 @@ def decode(X, y):
     return best
 
 
-def main(seed, n_events, out_path):
+def main(seed, n_events, out_path, clean=False):
     world = gate.make_bandit_world(seed, width=64)
     org = gate.make_organism(CFG, world, seed)
     rng = np.random.default_rng([seed, 307])
@@ -51,6 +53,8 @@ def main(seed, n_events, out_path):
     def show(cue):
         nonlocal k
         noisy, mask = world.present(cue, rng, 1)
+        if clean:
+            noisy, mask = world.cue_codes[cue][None, :].copy(), np.ones_like(mask)
         org.respond(noisy[0], mask[0], learn=False, rng=np.random.default_rng([seed, 1307, k]))
         k += 1
 
@@ -70,7 +74,7 @@ def main(seed, n_events, out_path):
         if (e + 1) % 20 == 0:
             print(f"{e + 1}/{n_events} events, {time.time() - t0:.0f}s", flush=True)
     y = np.array(keys, float)
-    out = {"seed": seed, "events": n_events, "lags": LAGS, "acc": {}}
+    out = {"seed": seed, "events": n_events, "lags": LAGS, "clean": clean, "acc": {}}
     for name in rec:
         out["acc"][name] = [decode(np.array(rec[name][j]), y) for j in LAGS]
         print(name.ljust(7), " ".join(f"{j}:{a:.2f}" for j, a in zip(LAGS, out["acc"][name])), flush=True)
@@ -81,4 +85,4 @@ def main(seed, n_events, out_path):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3])
+    main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], clean=len(sys.argv) > 4 and sys.argv[4] == "clean")

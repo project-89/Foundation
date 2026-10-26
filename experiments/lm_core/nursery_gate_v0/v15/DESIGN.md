@@ -9170,3 +9170,27 @@ mouth during the replay). Cost: one extra window per failed trial.
 failure_write "reafferent" instead of "directional"; everything else identical).
 Expectations (written before the run): equivalent within noise: R1-R4 16/16; R5 within 2 seeds of the d306 arm; mean
 revision at 10 and 40 trials within 0.05; A after B and B after B >= 0.98 on every seed; controls <= 0.45.
+
+**d307 outcome (00:43-00:57; seed 105, 300 events).**
+
+| decode the key, lag (items back) | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16 | 24 | 32 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bank (96 units) | 0.91 | 0.86 | 0.82 | 0.79 | 0.73 | 0.71 | 0.67 | 0.67 | 0.61 | 0.65 |
+| senses (64) | 0.52 | 0.50 | 0.55 | 0.54 | 0.54 | 0.52 | 0.50 | 0.53 | 0.48 | 0.46 |
+| hidden units (128) | 0.51 | 0.51 | 0.50 | 0.53 | 0.57 | 0.50 | 0.49 | 0.50 | 0.52 | 0.54 |
+
+Bank amplitude by rate (fast to slow): 0.79, 1.33, 2.84, 6.22, 12.8, 14.5 (cap 16). Expectation 1 FAILS at lag 16 (0.67
+against >= 0.75) and holds at lag 32 (0.65, at the line); expectation 2 holds (the body alone forgets the key by the next
+item: every lag 0.46-0.57); the slow units sit near the cap (3). **The bank gives the organism a memory of what came
+when that its body does not have (0.91 one item back, 0.71 eight back, against chance), but it falls short of the
+standalone prediction.**
+**Not the readout's data** (scratchpad night/matched_readout.py): the standalone bank of 11.85 decoded with the same
+2-fold readout on 300 events separates at 1.00 to lag 32 (0.99 at 32), as with 1,000 and 3,000. **Hypothesis: the
+world's presentation noise.** Each in-situ presentation is a noisy copy of its cue (kappa 4 phase jitter, a third of the
+sensory units masked), so the 32 "shared" fillers deposit a different vector every event, and the slow units add these
+differences up; in the standalone task the fillers were identical every time and cancelled. **d307b** (expectations
+written before the run): the same probe with clean presentations (exact codes, nothing masked). If the hypothesis holds,
+the bank decodes >= 0.95 at every lag to 32; the senses and hidden units stay <= 0.65. If it holds, the design lesson is
+that a bank driven by the raw senses records the world's noise along with its items; driving it from what the organism
+RECOGNIZED (the lit register: the same item, the same deposit) is the retrieved-context design (Howard and Kahana's
+temporal context model, 2002) and the next build step.
