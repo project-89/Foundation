@@ -21,6 +21,12 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
 * `ceiling_antitone`: for D >= 0, the ceiling q D / (1 - q) increases with q: a stronger cut (smaller q) means a lower
   ceiling.
 
+* `dirCut_aligned`, `dirCut_spares_orthogonal` (THE DIRECTIONAL FAILURE WRITE, DESIGN 11.77): cutting only the part
+  of an answer along the produced action's unit pattern c, x - κ⟪c, x⟫ c, scales that part by 1 - κ and leaves every
+  direction orthogonal to c unchanged. So a failure caused by another memory's leak (the mouth produced an action the
+  register does not point at) does not cut a weak right answer: on its own direction the cycle has q = 1 and the
+  answer grows (`protected_grows`) instead of meeting the ceiling.
+
 SCOPE: a deterministic cycle of fixed composition (in the organism the outcomes are random and the success rate itself
 grows with the answer: that feedback makes the trap self-sustaining, and is not modelled here).
 -/
@@ -86,6 +92,31 @@ theorem ceiling_antitone {q₁ q₂ D : ℝ} (hD : 0 ≤ D) (h12 : q₁ ≤ q₂
   rw [div_le_div_iff₀ h1' h2']
   nlinarith [mul_nonneg hD (sub_nonneg.mpr h12)]
 
+section Directional
+
+open scoped InnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+
+/-- The directional cut: remove the fraction κ of `x`'s component along the unit pattern `c`. -/
+noncomputable def dirCut (κ : ℝ) (c x : E) : E := x - ((κ : ℂ) * ⟪c, x⟫_ℂ) • c
+
+/-- **THE ALIGNED PART IS SCALED BY 1 - κ.** -/
+theorem dirCut_aligned {c : E} (hc : ‖c‖ = 1) (κ : ℝ) (x : E) :
+    ⟪c, dirCut κ c x⟫_ℂ = (1 - (κ : ℂ)) * ⟪c, x⟫_ℂ := by
+  unfold dirCut
+  rw [inner_sub_right, inner_smul_right, inner_self_eq_norm_sq_to_K, hc]
+  push_cast
+  ring
+
+/-- **EVERY DIRECTION ORTHOGONAL TO THE PRODUCED PATTERN IS SPARED.** -/
+theorem dirCut_spares_orthogonal {c y : E} (hy : ⟪y, c⟫_ℂ = 0) (κ : ℝ) (x : E) :
+    ⟪y, dirCut κ c x⟫_ℂ = ⟪y, x⟫_ℂ := by
+  unfold dirCut
+  rw [inner_sub_right, inner_smul_right, hy, mul_zero, sub_zero]
+
+end Directional
+
 /-! ## Bounded theorem-graph surface -/
 
 def node_iterate_le_max : NodeMeta :=
@@ -108,6 +139,18 @@ def node_iterate_deviation : NodeMeta :=
 def node_ceiling_antitone : NodeMeta :=
   { decl := ``ceiling_antitone, rung := 0, kind := .proven, root := .mathematics,
     title := "The answer's ceiling q D / (1 - q) increases with the kept fraction q: a stronger failure cut lowers it",
+    paper := "AnswerBalance.lean" }
+
+def node_dirCut_spares_orthogonal : NodeMeta :=
+  { decl := ``dirCut_spares_orthogonal, rung := 0, kind := .proven, root := .unrooted,
+    imports := ["receipt: DESIGN 11.77, d298 trace: stuck cues' wrong actions were other learned cues' answers (seed 112: action 1, B24/B26's rule, on 43 and 59 of the failures of B25 and B27)",
+                "receipt: organism.py failure_write=\"directional\": A <- A - cut c (c^H A)"],
+    title := "Cutting an answer only along the produced action's pattern leaves every orthogonal direction unchanged: a failure caused by another memory's leak spares a weak right answer",
+    paper := "AnswerBalance.lean; v15/DESIGN.md 11.77" }
+
+def node_dirCut_aligned : NodeMeta :=
+  { decl := ``dirCut_aligned, rung := 0, kind := .proven, root := .mathematics,
+    title := "The directional cut scales the answer's component along the produced pattern by 1 - κ",
     paper := "AnswerBalance.lean" }
 
 end Foundation.Rung0.AnswerBalance

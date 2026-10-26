@@ -329,6 +329,13 @@ MOUTH_GAPS = ("off", "gap", "gap_race")
 #                      the old action), which is why revision stalls (11.67).
 # ---------------------------------------------------------------------------------------------------------------------
 FAILURE_RULES = ("halve", "clear_when_open")
+# `failure_write`: what a wrong answer's write removes (DESIGN 11.77).
+#   "whole"        the register's whole answer is cut (the v15 rule)
+#   "directional"  only the part of the answer that points at the action actually produced is cut: A <- A - cut c (c^H A),
+#                  c the produced action's pattern (unit norm). The first-order form of a Hebbian write with the reward's
+#                  sign flipped. A failure caused by another memory's leak leaves a weak right answer untouched
+#                  (AnswerBalance.lean: dirCut_spares_orthogonal); a register's own wrong answer is cut as before
+FAILURE_WRITES = ("whole", "directional")
 COLLISION_TESTS = ("median", "accept")
 GATE_RULES = ("cusum", "open_until_success")     # the evidence gate's opening rule (filing.py; DESIGN 11.70)
 
@@ -414,6 +421,7 @@ class Organism:
     boost_writes = 3
     evidence = "cusum"
     protect = "graded"
+    failure_write = "whole"
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
@@ -421,7 +429,7 @@ class Organism:
                  tuning="computed", timing=V15_TIMING, familiarity="computed", maturity="count",
                  learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve",
                  collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3,
-                 gate_protects="mature", evidence="cusum", protect="graded"):
+                 gate_protects="mature", evidence="cusum", protect="graded", failure_write="whole"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -499,6 +507,9 @@ class Organism:
         if protect not in PROTECTS:
             raise ValueError(f"protect must be one of {PROTECTS}, not {protect!r}")
         self.protect = protect
+        if failure_write not in FAILURE_WRITES:
+            raise ValueError(f"failure_write must be one of {FAILURE_WRITES}, not {failure_write!r}")
+        self.failure_write = failure_write
         self._phys_cut = None
         self.surprise_boost, self.boost_writes = float(surprise_boost), int(boost_writes)
         self._boost_left = {}                           # register -> boosted rewarded writes still owed
@@ -544,6 +555,7 @@ class Organism:
         only couplings, counts and in-use flags: the clock and last-use records keep the trial (filing.undo_trial).
         If the beat fired during a learning trial, see _routed_beat: the learning write that follows is weak."""
         _, action, register = self.respond(cue, mask)
+        self._produced_action = int(action)
         rewarded = bool(is_rewarded(action))
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
         if rewarded:
@@ -697,8 +709,18 @@ class Organism:
         elif self.failure_rule == "clear_when_open" and getattr(self, "_gate_opened", False):
             cut = 1.0
             self.filing.count_event("answers_cleared")
+        directional = getattr(self, "failure_write", "whole") == "directional"
+        if directional:
+            code = np.exp(1j * np.asarray(self.action_codes[self._produced_action], dtype=float))
+            code = code / np.linalg.norm(code)
         for m in targets:
             C, units, mouth = self.body.C, self.body.register_units(m), self._mouth_units
+            if directional:
+                A = C[np.ix_(mouth, units)]
+                A = A - cut * np.outer(code, code.conj() @ A)
+                C[np.ix_(mouth, units)] = A
+                C[np.ix_(units, mouth)] = A.conj().T
+                continue
             C[np.ix_(units, mouth)] *= (1.0 - cut)
             C[np.ix_(mouth, units)] *= (1.0 - cut)
 

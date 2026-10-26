@@ -8618,3 +8618,33 @@ the mouth between items) restores chance-level exploration: R4 6 -> 14.
 **Standing:** the physical gate with the quiet mouth is close to the CUSUM stack (R4 14 vs 16, R5 4 vs 3, revision at
 40 trials 11 vs 14), without its bookkeeping (no HOLD, undo, REFILE or failure-rate estimate). Not a replacement yet.
 Next: trace the two remaining R4 failures (105, 112) under the quiet mouth before choosing a lever.
+
+## 11.77 Blame only what you said: the directional failure write (d300; expectations committed before the run)
+
+**What the d298 traces show (seeds 105 and 112, quiet mouth: the two remaining R4 failures).** Two or three B cues per
+seed never start: success 0.00-0.29 in every quarter, mostly below chance, answer size about 0, cut on 61-92 of 96
+trials. Their wrong actions are other cues' learned answers, not random and not the previous cue's: on seed 112, B25
+(rule 0) and B27 (rule 0) answered action 1, the rule of B24 and B26 (both learned to answer size 1.8), on 43 of 82
+and 59 of 92 failures; B28 (rule 2) answered action 3 (B29's) on 42 of 84. Registers holding strong answers leak into
+the mouth and outvote a register whose own answer is still empty. Each rare success writes a small right answer, and
+the failures that follow (caused by the leak) halve the WHOLE answer, right part included: the AnswerBalance ceiling at
+a success rate near zero. The CUSUM stack escaped this only because it held a mature register's failures (no cut at
+all), which is also what froze wrong answers in d294.
+
+**The rule (organism.py, failure_write="directional").** A wrong answer's write removes only the part of the register's
+answer that points at the action actually produced: A <- A - cut c (c^H A), c the produced action's mouth pattern (unit
+norm), cut as before (the physical gate's). This is the first-order form of a Hebbian write with the reward's sign
+flipped (it weakens the bond between the register and the mouth pattern it was co-active with).
+- A failure caused by another memory's leak leaves a weak right answer untouched (AnswerBalance.lean,
+  `dirCut_spares_orthogonal`: every direction orthogonal to c is unchanged; random action codes overlap 0.05-0.18), so
+  on the right answer's own direction the cycle has q = 1 and the answer grows (`protected_grows`) instead of meeting
+  the ceiling.
+- A register's own wrong answer points at c and is cut as before (`dirCut_aligned`: scaled by 1 - cut): nothing
+  freezes.
+- No new bookkeeping; the surprise opening (11.74) still clears a proven memory's old answer (it points at c).
+
+**Expectations for d300** (Gate life and controls, 64 registers, width 64, v15 timing, dev seeds 105-120; physical
+gate, protect above chance, directional failure write; with and without the quiet mouth):
+1. with the quiet mouth: R1-R4 at least 15/16 each; R5 at least 4/16; revision within 40 trials at least 11/16;
+2. without the quiet mouth: R4 at least 14/16 (blaming only what was said removes the stuck-cue trap even when the
+   mouth reads back its last answer).
