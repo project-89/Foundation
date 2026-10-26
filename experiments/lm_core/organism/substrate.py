@@ -77,6 +77,7 @@ class Substrate:
     lit_threshold: float = LIT_THRESHOLD
     plasticity: float = 0.0
     last_tuned: np.ndarray | None = None
+    temperature_scale: float = 1.0             # the body's temperature, in units of TEMP (organism.py, temperature)
     mouth_temperature_scale: float = 1.0       # the mouth's temperature, in units of TEMP (organism.py, explore_heat)
     mouth_coupling: np.ndarray | None = None   # a transient mouth <-> mouth coupling, (width, width) Hermitian, or None
     #                                            (organism.py, mouth_avoid: the failed actions' modes damped)

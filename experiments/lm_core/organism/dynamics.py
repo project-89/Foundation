@@ -448,7 +448,7 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         key_weight = np.ones(1)
     n_records = steps // record_every if record_every else 0
     records = np.empty((max(n_records, 1), n_copies, len(units)), dtype=np.complex128)
-    noise_size = math.sqrt(2.0 * TEMP * DT)
+    noise_size = math.sqrt(2.0 * TEMP * DT * float(getattr(substrate, "temperature_scale", 1.0)))
     mouth_heat = float(getattr(substrate, "mouth_temperature_scale", 1.0))
     mouth_coupling = getattr(substrate, "mouth_coupling", None)
     use_mouth_from_mouth = mouth_coupling is not None

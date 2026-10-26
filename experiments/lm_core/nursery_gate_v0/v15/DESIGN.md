@@ -9538,3 +9538,43 @@ the deposit's amplitude (2); the organism's BANK_CAP 16 is about 8x its deposit 
 **Design consequence for stage 2 (11.89):** feed the bank per register (each register its own row of slow units, one
 per rate: 64 x 6 = 384 linear units for 64 registers), not through a random mix. Owed: the same comparison in the living
 organism, in a world whose fillers change from event to event.
+
+## 11.94 The slow bank in a changing world: a row per hidden unit against a random mix (d315; expectations committed before the run)
+
+11.93 predicts that the bank as built (every hidden unit mixed into every bank unit through random patterns, amplitude
+capped) loses the record past 16-32 items once different things follow the key, at any temperature, and that a row of
+slow units per item does not. **The build:** `bank_source="registers"`: bank unit (rate q, hidden unit h) is driven by
+hidden unit h alone (a row of 6 per hidden unit, one per rate; 6 x 128 = 768 units for 64 registers); nothing else
+changes (the bank reads, pushes nothing back, own noise generator, cap 16).
+**d315** (development, no claim; studies/d315_bank_rows/probe.py; seed 105; one process per arm): d307c's protocol
+(trained on A and B by reward, noisy presentations, keys = two B cues, prefix and fillers from the other ten trained
+cues), except that each event draws its own 64 fillers (d307c: the same 32 every event); lags 1-64; 300 events. The
+body's life is the same in every arm (the bank pushes nothing back; paired). Arms: mix96 (d307c's bank: 96 units,
+random unit-norm patterns over the hidden units, gain 0.2), mix768 (the same wiring, 768 units), rows768 (768 units,
+one row per hidden unit, gain 1/8: a deposit of about 4 per presentation, the standalone's).
+Expectations (written before the run):
+1. rows768 decodes the key at >= 0.85 at every lag to 32 and >= 0.75 at lag 64.
+2. mix96 falls below 0.75 by lag 64 (standalone, 8x cap, changing fillers: 0.57 at 64), and below rows768 at lags 32-64.
+3. mix768: reported (more units with the same mixing; the cap still binds).
+4. Senses and hidden units <= 0.65 at every lag >= 2. Reported: bank amplitude by rate (mean and the row maxima).
+
+## 11.95 How much noise does the organism need? (d316; expectations committed before the run)
+
+Everywhere it was measured, the body's thermal noise (TEMP 0.05) cost something: noisy writes (11.83), the read under
+heat (11.90), the leak, the bank (11.93). Its jobs: breaking ties in races, exploring (now the avoidance coupling's,
+11.91), and the learning rule's statistics (equilibrium propagation is defined without noise too). **The setting:**
+`Organism(temperature=T)` (None = TEMP, v15: bit-identical, twin tests); every unit's noise scales with T, the mouth's
+heat multiplies on top, the bank's temperature follows. The nudge stays 4 (one change at a time; at lower T the same
+nudge pushes harder relative to the noise: kappa = F r / T).
+**d316** (development, no claim; studies/d316_temperature/run_d316.sh; Gate life and controls, 64 registers, width 64,
+v15 timing, dev seeds 105-120, 5 workers): d312's n4_av3_h0 (= d313's organism: nudge 4, avoidance 3, no heat,
+counted boost) at T = 0.025, 0.0125, 0.003125. Baseline: d312 n4_av3_h0 at T 0.05 on the same seeds (R1-R5 16/16, new
+rule at 10 trials 1.000 on every seed, first reward after the change 3.81 / worst 5, training success A 0.941 / B 0.938,
+A after B 1.000, controls max 0.417).
+Expectations (written before the run):
+1. T 0.025 and 0.0125: R1-R4 16/16, R5 >= 15/16, A after B >= 0.98 on every seed.
+2. Training success over A rises as the noise falls: T 0.025 above 0.941, and T 0.0125 above T 0.025.
+3. T 0.003125: reported. Guess: something the noise now does breaks (a race that cannot break a tie, a mouth that
+   repeats a read, a restart that lands the same way), visible in R3, R5 or the first reward after the change.
+4. Reported: first reward after the change (mean, worst), revision at 10, controls (the avoidance traces still reach
+   the shuffled controls, 11.92).
