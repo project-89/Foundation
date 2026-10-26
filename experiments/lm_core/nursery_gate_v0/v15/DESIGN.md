@@ -8949,3 +8949,21 @@ Expectations:
 Caveat recorded now: this is the fifth revision variant on dev seeds 105-120 (d292, d298, d300, d302, d303); any arm
 taken forward is tested on fresh seeds before a claim. The structural lever still untried for R5's budget is systematic
 exploration (11.71: the mouth avoids the last failed pattern for a while, so 4 actions take at most 3 tries).
+
+**d303 outcome (21:48-22:27; Gate life and controls, dev seeds 105-120): heat + boost revises on every seed.**
+
+| arm | R1-R4 | R5 | revision >= 0.7 at 10 / 20 / 40 | mean new rule at 10 / 20 / 40 | B after B (min) | A after B (min) |
+|---|---|---|---|---|---|---|
+| d300 directional + quiet mouth | 16/16 | 3/16 | 3 / 7 / 7 | 0.23 / 0.44 / 0.48 | 0.996 | 1.000 |
+| d302 conf (heat) | 16/16 | 3/16 | 3 / 6 / 11 | 0.33 / 0.57 / 0.77 | 0.993 | 1.000 |
+| d292 CUSUM stack, best (reference) | 16/16 | 3/16 | 3 / 7 / 14 | 0.38 / 0.56 / 0.88 | | |
+| **conf_boost (heat + boost 5 x 3)** | 16/16 | **6/16** | 6 / 11 / **16** | 0.49 / 0.76 / **0.97** | **1.000** | **1.000** |
+| surp_boost | 16/16 | 6/16 | 6 / 8 / 11 | 0.40 / 0.54 / 0.67 | 0.951 | 1.000 |
+
+Expectations: 1 holds for conf_boost and fails for surp_boost on one seed (B after B 0.951); 2 holds (16/16 at 40,
+11/16 at 20); 3 holds (R5 6/16 in both arms); 4 fails (surp_boost 11/16 at 40 against >= 12). **Exploring while unsure
+and learning fast after a change, together, make revision reliable:** every dev seed reaches the new rule within 40
+trials (the worst at 0.71), with nothing learned lost, and R5's 10-trial budget is met twice as often as before (6/16).
+The confidence-graded heat beats the surprise heat once writes are fast (16 against 11 at 40): keeping some heat until
+the new answer is confirmed matters. R5 stays a lottery of exploration inside 10 trials (11.71). Next, by 11.79's rule:
+conf_boost on fresh seeds (11.82).
