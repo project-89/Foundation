@@ -9369,3 +9369,20 @@ learns sets A and B with 0.968 / 0.967 training success against 0.905 / 0.882 wi
 measure keeping R1-R4 and revision.** It is the harness-to-physics change that pays most tonight; whether it holds
 without avoidance, and on fresh seeds, is the next test. The avoidance coupling's strength (1.0) is a first guess:
 stronger damping (2-4) is the next probe for systematic exploration.
+
+**d306 stopped (03:25), not completed.** It was paused at 7 of 64 jobs while d308 ran; with nudge 4 chosen (11.87) its
+nudge-8 arms answer nothing still open, so its process tree was stopped by PID. Its 7 result files were not read and
+are not reported.
+
+## 11.90 The graded learning rate alone, and a stronger avoidance coupling (d311; expectations committed before the run)
+
+**d311** (development, no claim; Gate life and controls, dev seeds 105-120, 7 workers; after d309b; nudge 4, heat,
+quiet mouth, physical gate, directional write throughout):
+- n4_gr: the boost graded by confidence (5), NO avoidance (is the graded rate's gain in first learning its own?);
+- n4_cb_av3: d310's n4_cb_av with mouth_avoid 3.0 (avoid_keep 0.8) (does stronger damping make exploration systematic?).
+Expectations (written before any d311 run):
+1. Both arms: R1-R4 16/16; A after B and B after B >= 0.98 on every seed; every control accuracy <= 0.45.
+2. n4_gr: training success over A >= 0.95 on average (n4_cb 0.905, n4_gr_av 0.968) and R5 >= 15/16.
+3. n4_cb_av3: the first reward after the change at trial <= 4.3 on average and never after trial 6; R5 >= 15/16.
+If 2 holds, n4_gr goes to fresh seeds 337-352 with the graded rate's first-learning gain and R5 as claims (11.91, written
+before that run). If 3 holds too, n4_cb_av3's exploration speed is tested on the same fresh seeds as a second arm.
