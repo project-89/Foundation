@@ -9558,6 +9558,53 @@ Expectations (written before the run):
 3. mix768: reported (more units with the same mixing; the cap still binds).
 4. Senses and hidden units <= 0.65 at every lag >= 2. Reported: bank amplitude by rate (mean and the row maxima).
 
+**d315 outcome** (2026-10-26 08:20-09:58; run-57ba4932a; seed 105, 300 events; results copied to
+studies/d315_bank_rows/results/):
+
+| arm | 1-16 | 24 | 32 | 48 | 64 | slowest 3 rates: mean amplitude / mean row max (cap 16) |
+|---|---|---|---|---|---|---|
+| mix96 | 1.00-0.99 | 0.96 | 0.87 | 0.84 | 0.70 | 10.6, 13.0, 15.2 / 15.9, 16.0, 16.0 |
+| mix768 | 1.00 | 0.99 | 0.98 | 0.90 | 0.80 | 11.1, 14.7, 15.2 / 16.0, 16.0, 16.0 |
+| rows768 | 1.00-0.99 | 0.97 | 0.92 | 0.85 | 0.80 | 3.2, 5.3, 10.7 / 16.0, 16.0, 16.0 |
+| senses / hidden (every arm; same life) | <= 0.56 / <= 0.58 at every lag | | | | | |
+
+1. HOLDS: rows768 >= 0.92 at every lag to 32, 0.80 at 64.
+2. HOLDS, narrowly at 48: mix96 0.70 at 64; below rows768 at 32 (0.87 / 0.92), 48 (0.84 / 0.85) and 64 (0.70 / 0.80).
+3. mix768 (reported): as good as rows768 or better at every lag (0.98 / 0.90 / 0.80 at 32 / 48 / 64).
+4. HOLDS: the senses and the hidden units alone are at chance from lag 1.
+**Reading:** in the living organism, to lag 64, the rows do not beat a random mix of the same size; the gain over
+d307c's bank comes from the number of units. The standalone's large gap (11.93: rows 256, capped mix 16-32) does not
+appear. Two things differ from the standalone. (a) The rows are not quiet: the slowest rate's MEAN amplitude over all
+128 rows is 10.7 of a cap of 16, although only 12 cues are shown. Each row should hear one hidden unit, but every
+hidden unit seems to respond below threshold to every cue (through its key), so each row hears a little of everything.
+The rows' slow bells then fill and pin like the mix's. (b) The readout fits 1,536 numbers from 150 events per fold.
+**Diagnostic (no claim; studies/d315_bank_rows/row_diag.py, written before it ran):** the same organism (rows768, seed
+105) trained the same way, then 400 presentations from the same 12 cues. Per hidden unit, report the fraction of
+presentations it is lit (|h| > 0.526), its mean |h| when quiet, and how coherent its quiet response to each cue is
+(|mean h| / mean |h| over that cue's presentations); report each row's slowest-rate amplitude for units ever lit vs
+never lit. Expectation: never-lit rows reach well above the noise (> 4, against a noise floor of about 0.3), and quiet
+responses are coherent per cue (> 0.5). If so, a row's bells must be struck only by its unit's LIT state (a threshold
+on the read-in) for the rows to keep one thing each.
+**Diagnostic outcome** (results/row_diag_105.txt): 26 of 128 hidden units were ever lit (13 registers for 12 cues), 2
+per presentation. Quiet units answer every cue weakly (mean |h| 0.059 against 0.851 lit) but coherently (median 0.56
+per cue; 0.56 for never-lit units). Row amplitude by rate, fastest to slowest (cap 16):
+
+| rows | 1 | 1/3 | 1/9 | 1/27 | 1/81 | 1/243 |
+|---|---|---|---|---|---|---|
+| ever lit (26) | 0.85 | 2.05 | 5.89 | 12.24 | 14.73 | 15.67 |
+| never lit (102) | 0.29 | 0.33 | 0.51 | 1.16 | 3.23 | 9.50 |
+
+The expectation holds as written: the quiet units' weak, coherent answers fill the never-lit rows' slowest bells to 9.5
+(noise floor about 0.3), so every row hears a little of every cue. A second cause shows too: the rows of the cues
+that recur (each of the 12 comes back about every 12 presentations) pin their three slowest bells at the cap, so those
+bells cannot record a new strike, and the record rests on the faster bells (time constants up to about 40 items).
+Both are absent from the standalone (11.93: the keys never recurred, and no unit answered below threshold).
+**Design consequence:** for the rows to keep one thing each over long spans they need (1) a read-in struck only by
+the LIT state (a threshold: |h| above 0.526, or a deposit growing with |h|^2 - 0.526^2 above it), and (2) no pinning
+from recurrence: no cap on a bank that pushes nothing back, or strikes that shrink as a bell grows loud. The
+comparison against a same-size mix should be rerun with both, and with more events for the readout (150 training
+events per fold against 1,536 numbers).
+
 ## 11.95 How much noise does the organism need? (d316; expectations committed before the run)
 
 Everywhere it was measured, the body's thermal noise (TEMP 0.05) cost something: noisy writes (11.83), the read under

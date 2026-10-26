@@ -1,0 +1,13 @@
+/Users/parzival/workspace/foundation-organism/experiments/lm_core/organism/studies/d315_bank_rows/row_diag.py:49: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(Hc, 0)
+/Users/parzival/workspace/foundation-organism/experiments/lm_core/organism/studies/d315_bank_rows/row_diag.py:50: RuntimeWarning: Mean of empty slice
+  a = np.nanmean(np.abs(Hc), 0)
+hidden units 128; ever lit 26; mean lit per presentation 2.00
+mean |h| when quiet: 0.059 (ever-lit units 0.070, never-lit 0.056)
+quiet-response coherence per cue (|mean h| / mean |h|): median 0.58, never-lit units 0.56
+rate 1.0000: row amplitude ever-lit 0.85  never-lit 0.29  (cap 16)
+rate 0.3333: row amplitude ever-lit 2.05  never-lit 0.33  (cap 16)
+rate 0.1111: row amplitude ever-lit 5.89  never-lit 0.51  (cap 16)
+rate 0.0370: row amplitude ever-lit 12.24  never-lit 1.16  (cap 16)
+rate 0.0123: row amplitude ever-lit 14.73  never-lit 3.23  (cap 16)
+rate 0.0041: row amplitude ever-lit 15.67  never-lit 9.50  (cap 16)
