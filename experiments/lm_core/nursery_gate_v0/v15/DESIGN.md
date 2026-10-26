@@ -8673,3 +8673,23 @@ horizon grows only by ln 2/(lambda P) items per quarter of T (+3.1 items at 1/9,
 2. Scaling: the log bank's horizon multiplies by 1.3-2.0 per quarter of T; each single-rate bank's grows by a roughly
    constant number of items per quarter.
 3. The thermal floor: at the organism's T = 0.05, the log bank's horizon is under 10 items (96 units).
+
+**d301, first pass (18:05): the expectations were mis-specified; the limit is interference, not temperature.**
+Horizon (accuracy >= 0.5 naming the item j back) is 1 item for the log bank and 0 for every single-rate bank at every
+temperature. Lowering T 64-fold lifts the log bank at lag 1 from 0.73 to 1.00, at lag 8 from 0.17 to 0.28, at lag 16
+from 0.12 to 0.22 (chance 0.125). A single-rate bank encodes only a weighted bag of past items (all its units share
+one kernel), so a linear readout cannot pick out the item one back from under the current one (single 1/3: chance even
+at lag 1). The log bank's six kernels give about six linear time channels (inverting a Laplace transform from six
+points). So expectation 3 holds trivially (horizon 1), and 1 and 2 fail: naming arbitrary past items is limited by the
+other items' interference and by the number of distinct rates (TMEM_CAPACITY 3.3), not by the thermal floor.
+**That task is not the bank's job.** Its job is context: telling apart a few histories that differ j items back, with
+the items in between shared (Michael's sequences: was B preceded by A or by Z?). That is the separation
+PowerLawTraceBank proves.
+
+**d301b (expectations committed before the run): separation.** Each trial: 64 random items, then a key item (A or Z),
+then j - 1 fixed shared items; a ridge readout says A or Z from the bank's state (chance 0.5; 3,000 trials, 1,000 held
+out). Horizon = the largest lag with accuracy >= 0.75. Expectations:
+1. Shape: the log bank declines gradually with j; each single-rate bank holds near its timescale and then falls.
+2. Temperature now matters at short and middle lags (no interference from the shared items), but older random items
+   still interfere with the slow units, so the log bank's horizon grows with lower T and then plateaus.
+3. At the organism's T = 0.05 the log bank's horizon is at least 4 items (Michael's sequences need 2-3).
