@@ -8852,7 +8852,7 @@ Expectations (the thermal-only calculation above, for additive):
    Guess: 8-32 at TEMP 0.05.
 If 2 holds, the slow bank is built additive, and its unit amplitudes (dynamic range) become a design budget.
 
-**d301c outcome (20:15-20:40; probe.py D301C=1, seeds 1-2, separation accuracy >= 0.75).** Instrument note: the
+**d301c outcome (20:28-20:30; probe.py D301C=1, seeds 1-2, separation accuracy >= 0.75).** Instrument note: the
 d301 naming block also ran first (its guard did not exclude D301C); it rewrote results/d301.json byte-identically
 (same draws), and the guard is fixed.
 
@@ -8887,7 +8887,7 @@ Expectations: 1. heavy log bank horizon at TEMP 0.05 in 12-24 (calculation 16; n
 in 16-32. If they hold: slow bank units should be heavy (low mobility) as well as additive, so headroom and friction
 trade against each other.
 
-**d301d outcome (21:00-21:15).** Instrument note: the first launch was stopped by PID within seconds because the d301
+**d301d outcome (20:51-20:53).** Instrument note: the first launch was stopped by PID within seconds because the d301
 naming block's guard did not exclude D301D (nothing was written); guard fixed (any of D301B/C/D), relaunched.
 
 | horizon at T = 0.05 / T/4 / T/16 / T/64 | log, 16 x 6 | single 1/3 | single 1/9 | single 1/27 |
