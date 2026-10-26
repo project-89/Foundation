@@ -78,6 +78,14 @@ class Substrate:
     plasticity: float = 0.0
     last_tuned: np.ndarray | None = None
     mouth_temperature_scale: float = 1.0       # the mouth's temperature, in units of TEMP (organism.py, explore_heat)
+    mouth_coupling: np.ndarray | None = None   # a transient mouth <-> mouth coupling, (width, width) Hermitian, or None
+    #                                            (organism.py, mouth_avoid: the failed actions' modes damped)
+    bank_state: np.ndarray | None = None       # the slow bank's state, (copies, K) complex, or None (organism.py, bank)
+    bank_in: np.ndarray | None = None          # (K, width): how the sensory units drive each bank unit
+    bank_rate: np.ndarray | None = None        # (K,): each bank unit's fading rate, per time unit
+    bank_cap: float = 16.0                     # the bank units' amplitude cap (the headroom budget)
+    bank_temperature: float = 0.05             # the bank's temperature (heavy units: stationary variance T)
+    bank_rng: np.random.Generator | None = None    # the bank's own noise (so the body's noise stream is unchanged)
 
     @property
     def key_length(self) -> float:

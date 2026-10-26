@@ -128,7 +128,7 @@ from typing import NamedTuple
 import numpy as np
 
 from . import keys
-from .body import (EXCITABILITY_HIDDEN, EXCITABILITY_IO, Body, enforce_coupling_rules_on, pair_correlations,
+from .body import (EXCITABILITY_HIDDEN, EXCITABILITY_IO, TEMP, Body, enforce_coupling_rules_on, pair_correlations,
                    random_start_state, read_mouth)
 from .filing import (ACCEPT_BAR_MATURE, HOLD, KEEP, MATURE_AFTER, MATURITIES, REFILE, Filing,
                      own_cue_median_match)
@@ -340,7 +340,16 @@ FAILURE_RULES = ("halve", "clear_when_open")
 #                  c the produced action's pattern (unit norm). The first-order form of a Hebbian write with the reward's
 #                  sign flipped. A failure caused by another memory's leak leaves a weak right answer untouched
 #                  (AnswerBalance.lean: dirCut_spares_orthogonal); a register's own wrong answer is cut as before
-FAILURE_WRITES = ("whole", "directional")
+#   "reafferent"   (11.86) the same cut, MEASURED in the body instead of computed from C: a short window replays the act
+#                  (the mouth held on the produced pattern by a strong drive, the cue still on), and each answer coupling
+#                  A_kr changes by -cut <w_k conj(h_r)> / <|w|^2>, w_k the mouth unit's state, |w|^2 the mouth's total
+#                  power and h_r the field register unit r receives from the mouth (sum_j C_rj w_j). With the mouth on
+#                  w = a e^(i phi) c (c unit norm), h_r = a e^(i phi) conj(c^H A)_r, so the product over the power is
+#                  c_k (c^H A)_r: the directional cut, whatever the mouth's global phase. A local anti-Hebbian rule between a coupling's two ends (the mouth unit's state,
+#                  the register unit's input field), gated by the failure broadcast: the same class as the learning
+#                  write's correlations (equilibrium propagation).
+FAILURE_WRITES = ("whole", "directional", "reafferent")
+REPLAY_DRIVE = 6.0          # the replay window's drive on each mouth unit (as the cue clamp on the senses)
 COLLISION_TESTS = ("median", "accept")
 GATE_RULES = ("cusum", "open_until_success")     # the evidence gate's opening rule (filing.py; DESIGN 11.70)
 
@@ -392,6 +401,37 @@ HEAT_RULES = ("surprise", "confidence")
 # `boost_writes` rewarded learning writes are made at `surprise_boost` times the learning rate, so that one or two rewards
 # re-establish an answer (unexpected uncertainty raises the learning rate: Yu and Dayan 2005). 1.0 = off (v15).
 # With evidence="physical" the boost starts when the physical gate opens (11.81).
+#   boost_rule "count"       (11.71) the next boost_writes rewarded writes after an opening, at surprise_boost x the rate
+#              "confidence"  (11.84) every write at rate x (1 + (surprise_boost - 1)(1 - c)), c the register's
+#                            confidence when it writes: fast while unsure, the base rate when sure. No counter: the same
+#                            slow variable that sets the heat sets the learning rate (Pearce and Hall 1980: associability
+#                            follows uncertainty; a Kalman gain does the same).
+BOOST_RULES = ("count", "confidence")
+# THE AVOIDANCE COUPLING: `mouth_avoid` and `avoid_keep` (2026-10-26, DESIGN 11.84; evidence="physical" only).
+# Heat makes the mouth try something new, but not something DIFFERENT: the leak keeps pulling the reads back to the same
+# few actions (d304 seed 316: after the gate opened, 21 reads gave the old action 10 times and the new one never). After
+# a failure, a short-lived anti-Hebbian coupling among the mouth units, M <- avoid_keep * M - mouth_avoid * c c^H (c the
+# failed action's unit-norm phase pattern), damps exactly that collective mode: the mouth's quadratic form drops by
+# mouth_avoid |c^H w|^2 and every mode orthogonal to c is untouched (ModeDamping.lean), so the failed pattern cannot
+# grow and the read lands on an untried action: with 4 actions, at most 3 tries (inhibition of return, Posner and Cohen
+# 1984; lose-shift). A reward clears it. It is kept per register and switched in during that register's recall while
+# it is unsure (confidence below PROTECT_ABOVE): the coupling itself is physics (a Hermitian mouth-mouth term in the
+# equation of motion, dynamics.py), the switch is the register's slow variable (a broadcast, like the heat).
+# THE SLOW BANK: `bank` and `bank_cap` (2026-10-26, DESIGN 11.85; the registered next mechanism, 11.76). K slow units
+# that listen to the senses and fade, each at its own rate, the rates log-spaced: recent items ring strongly in the fast
+# units and faintly in the slow ones, so the pattern across the bank says what came when (power-law recency,
+# PowerLawTraceBank). Three choices come from the read-in studies (11.78-11.80; ReadInNoise, HeavyReadIn):
+#   ADDITIVE input   dz = (-lambda z + drive) dt: a slow unit lets each input build up (deposit ~ drive x duration),
+#                    so its information about a past input falls as 1/t, the ceiling for a passive medium;
+#   HEAVY noise      by fluctuation-dissipation a unit made slow by friction has thermal variance T, not T / lambda;
+#   a CAP            the amplitude it may build up to (the headroom budget): d301 additive + heavy, TEMP 0.05: cap 4x
+#                    the item's amplitude separates histories 32 items back, 8x: 64 (0.86 at lag 64).
+# The bank reads the senses and pushes nothing back yet (its own noise generator: the body's noise is unchanged).
+# Stage 2 gives the registers' keys bank columns (context-shaped learning).
+BANK_RATES = (1.0, 1 / 3, 1 / 9, 1 / 27, 1 / 81, 1 / 243)  # per presentation
+PRESENTATION_TU = 33.0      # one learning presentation, in time units (v15 timing: 100 + 800 + 800 + 2 x 800 steps)
+BANK_GAIN = 1.0 / 32.0      # input gain: a presentation's clamped 32 time units deposit about the senses' amplitude
+BANK_CAP = 16.0             # 8x a deposit (the senses' amplitude under the clamp is about 2)
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
 TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
 
@@ -450,6 +490,10 @@ class Organism:
     explore_heat = 0.0
     heat_rule = "surprise"
     nudge = NUDGE
+    mouth_avoid = 0.0
+    avoid_keep = 0.8
+    boost_rule = "count"
+    bank = 0
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
@@ -458,7 +502,8 @@ class Organism:
                  learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve",
                  collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3,
                  gate_protects="mature", evidence="cusum", protect="graded", failure_write="whole",
-                 explore_heat=0.0, heat_rule="surprise", nudge=NUDGE):
+                 explore_heat=0.0, heat_rule="surprise", nudge=NUDGE,
+                 mouth_avoid=0.0, avoid_keep=0.8, boost_rule="count", bank=0, bank_cap=BANK_CAP):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -512,6 +557,9 @@ class Organism:
 
         # The living substrate, born in a random state (drawn from the body's own generator) and never reset.
         self.substrate = Substrate(body, random_start_state(body.rng, 1, body.n_units))
+        self.bank = int(bank)
+        if self.bank:
+            self._grow_bank(self.bank, float(bank_cap), seed, tag)
         if selection == "physical":
             self.substrate.feedforward_gain = feedforward_gain
             self.substrate.feedforward_floor = feedforward_floor
@@ -547,6 +595,17 @@ class Organism:
         if nudge <= 0.0:
             raise ValueError("nudge must be > 0")
         self.nudge = float(nudge)
+        if mouth_avoid < 0.0 or (mouth_avoid > 0.0 and evidence != "physical"):
+            raise ValueError("mouth_avoid must be >= 0, and > 0 only with evidence='physical' (it reads the confidence)")
+        if not 0.0 <= avoid_keep <= 1.0:
+            raise ValueError("avoid_keep must be between 0 and 1")
+        self.mouth_avoid, self.avoid_keep = float(mouth_avoid), float(avoid_keep)
+        self._avoid = {}                                # register -> its transient mouth coupling (mouth_avoid)
+        if boost_rule not in BOOST_RULES:
+            raise ValueError(f"boost_rule must be one of {BOOST_RULES}, not {boost_rule!r}")
+        if boost_rule == "confidence" and evidence != "physical":
+            raise ValueError("boost_rule='confidence' needs evidence='physical' (it reads the confidence)")
+        self.boost_rule = boost_rule
         self._hot = set()                               # heat_rule="surprise": registers whose gate opened, not yet rewarded
         self._phys_cut = None
         self.surprise_boost, self.boost_writes = float(surprise_boost), int(boost_writes)
@@ -594,8 +653,11 @@ class Organism:
         If the beat fired during a learning trial, see _routed_beat: the learning write that follows is weak."""
         _, action, register = self.respond(cue, mask)
         self._produced_action = int(action)
+        self._trial_cue = (np.atleast_2d(cue), np.atleast_2d(mask))
         rewarded = bool(is_rewarded(action))
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
+        if getattr(self, "mouth_avoid", 0.0) > 0.0 and self.last_search_accepted:
+            self._note_outcome_for_avoidance(corrected, action, rewarded)
         if rewarded:
             # Make the action just taken more likely: write toward it.
             self.learn_toward(cue, mask, self.action_codes[action], after_success=True)
@@ -719,7 +781,12 @@ class Organism:
             return
         cue, mask, target_code = np.atleast_2d(cue), np.atleast_2d(mask), np.atleast_2d(target_code)
         rate = self.learning_rate * (1.0 if after_success else RATE_AFTER_FAILURE)
-        if self.surprise_boost != 1.0 and getattr(self, "_boost_left", {}).get(int(self.current_register), 0) > 0:
+        if self.surprise_boost != 1.0 and getattr(self, "boost_rule", "count") == "confidence":
+            # graded by the register's uncertainty (BOOST_RULES above): rate x (1 + (boost - 1)(1 - c))
+            c = 0.0 if self.filing.confidence is None else float(self.filing.confidence[int(self.current_register)])
+            rate *= 1.0 + (self.surprise_boost - 1.0) * (1.0 - c)
+            self.filing.count_event("graded_writes")
+        elif self.surprise_boost != 1.0 and getattr(self, "_boost_left", {}).get(int(self.current_register), 0) > 0:
             rate *= self.surprise_boost
             self._boost_left[int(self.current_register)] -= 1
             self.filing.count_event("boosted_writes")
@@ -752,6 +819,9 @@ class Organism:
         elif self.failure_rule == "clear_when_open" and getattr(self, "_gate_opened", False):
             cut = 1.0
             self.filing.count_event("answers_cleared")
+        if getattr(self, "failure_write", "whole") == "reafferent":
+            self._reafferent_cut(targets, cut)
+            return
         directional = getattr(self, "failure_write", "whole") == "directional"
         if directional:
             code = np.exp(1j * np.asarray(self.action_codes[self._produced_action], dtype=float))
@@ -767,6 +837,30 @@ class Organism:
             C[np.ix_(units, mouth)] *= (1.0 - cut)
             C[np.ix_(mouth, units)] *= (1.0 - cut)
 
+    def _reafferent_cut(self, targets, cut):
+        """failure_write="reafferent" (FAILURE_WRITES above): one replay window with the mouth held on the produced
+        action and the cue still on; each target register's answer couplings change by -cut <w_k conj(h_r)> / <|w|^2>
+        (h_r the field register unit r receives from the mouth). Keeps C Hermitian."""
+        if cut <= 0.0 or not targets:
+            return
+        cue, mask = self._trial_cue
+        code = np.atleast_2d(self.action_codes[self._produced_action])
+        width = self.body.width
+        _, samples = self._clamped_window(cue, mask, code, REPLAY_DRIVE * width)
+        mouth = self._mouth_units
+        w = samples[:, 0, :][:, mouth]                               # (time, width): the mouth during the replay
+        power = float(np.mean(np.sum(np.abs(w) ** 2, axis=1)))       # <|w|^2>, the mouth's total power
+        C = self.body.C
+        for m in targets:
+            units = self.body.register_units(m)
+            h = w @ C[np.ix_(mouth, units)].conj()                   # h_r(t) = sum_j C[r, j] w_j (C Hermitian)
+            change = -cut * (w.T @ h.conj()) / (len(w) * power)      # (width, units): <w_k conj(h_r)> / <|w|^2>
+            #   with w = a e^(i phi) sqrt(width) c this is -cut c_k (c^H A)_r: the directional cut
+            A = C[np.ix_(mouth, units)] + change
+            C[np.ix_(mouth, units)] = A
+            C[np.ix_(units, mouth)] = A.conj().T
+        self.filing.count_event("reafferent_cuts")
+
     def _mouth_heat(self, register):
         """The mouth's temperature for the recall window, in units of TEMP (explore_heat above): 1 + H x heat."""
         H = getattr(self, "explore_heat", 0.0)
@@ -781,6 +875,50 @@ class Organism:
         if heat > 0.0:
             self.filing.count_event("heated_recalls")
         return 1.0 + H * heat
+
+    def _note_outcome_for_avoidance(self, register, action, rewarded):
+        """mouth_avoid (THE AVOIDANCE COUPLING above): a reward clears the register's avoidance coupling; a failure
+        fades it by avoid_keep and adds -mouth_avoid * c c^H, c = the failed action's unit-norm phase pattern."""
+        m = int(register)
+        if rewarded:
+            self._avoid.pop(m, None)
+            return
+        code = np.exp(1j * np.asarray(self.action_codes[action], dtype=float))
+        code = code / np.linalg.norm(code)
+        M = self._avoid.get(m)
+        M = np.zeros((len(code), len(code)), dtype=np.complex128) if M is None else M * self.avoid_keep
+        self._avoid[m] = M - self.mouth_avoid * np.outer(code, code.conj())
+        self.filing.count_event("avoid_writes")
+
+    def _mouth_avoidance(self, register):
+        """The transient mouth coupling for the recall window (mouth_avoid), or None: only while the answering
+        register is unsure (confidence below PROTECT_ABOVE) and has failed since its last reward."""
+        if getattr(self, "mouth_avoid", 0.0) <= 0.0:
+            return None
+        M = getattr(self, "_avoid", {}).get(int(register))
+        if M is None:
+            return None
+        c = 0.0 if self.filing.confidence is None else float(self.filing.confidence[int(register)])
+        if c >= PROTECT_ABOVE:
+            return None
+        self.filing.count_event("avoiding_recalls")
+        return M
+
+    def _grow_bank(self, n_units, cap, seed, tag):
+        """THE SLOW BANK (above): n_units bank units, an equal share at each of BANK_RATES (per presentation), each
+        driven by the senses through a fixed random unit-norm pattern at BANK_GAIN; heavy noise at TEMP; capped."""
+        if n_units % len(BANK_RATES):
+            raise ValueError(f"bank must be a multiple of {len(BANK_RATES)} (an equal share per rate)")
+        rng = np.random.default_rng([0 if seed is None else int(seed), 505, int(tag)])
+        width = self.body.width
+        patterns = rng.standard_normal((n_units, width)) + 1j * rng.standard_normal((n_units, width))
+        patterns /= np.linalg.norm(patterns, axis=1, keepdims=True)
+        sub = self.substrate
+        sub.bank_in = BANK_GAIN * patterns.conj()
+        sub.bank_rate = np.repeat(np.asarray(BANK_RATES, float), n_units // len(BANK_RATES)) / PRESENTATION_TU
+        sub.bank_cap, sub.bank_temperature = float(cap), TEMP
+        sub.bank_state = np.zeros((1, n_units), dtype=np.complex128)
+        sub.bank_rng = np.random.default_rng([0 if seed is None else int(seed), 506, int(tag)])
 
     def _lit_registers(self):
         """The registers lit right now (power above LIT_THRESHOLD), counted in the filing counters (write_target="lit")."""
@@ -823,10 +961,12 @@ class Organism:
         # Step 3, THE RECALL: one more window of the same trajectory, the cue still on, the mouth reconnected (and, with
         # explore_heat, the mouth hotter while the answering register is unsure).
         self.substrate.mouth_temperature_scale = self._mouth_heat(winner)
+        self.substrate.mouth_coupling = self._mouth_avoidance(winner)
         try:
             final_state, samples = self._clamped_window(np.atleast_2d(cue), np.atleast_2d(mask), rng=rng)
         finally:
             self.substrate.mouth_temperature_scale = 1.0
+            self.substrate.mouth_coupling = None
 
         if learn:
             self.filing.note_use(winner, self.last_search_accepted)

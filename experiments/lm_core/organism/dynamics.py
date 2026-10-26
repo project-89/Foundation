@@ -27,6 +27,8 @@ and the step is
                                                        sqrt(2 * TEMP * DT) in each of its real and imaginary parts;
                                                        the mouth's is scaled by sqrt(substrate.mouth_temperature_scale),
                                                        1 except in a heated recall: organism.py, explore_heat)
+    (and, only when substrate.mouth_coupling is set, the mouth units also feel sum_j M_kj w_j from a transient
+     Hermitian coupling M among themselves: organism.py, mouth_avoid)
     and the safety rail:       any |w_k| above AMP_MAX is shrunk back to AMP_MAX
 
 This is the standard way to simulate a noisy physical system (the Euler-Maruyama method). Because the couplings C are
@@ -155,7 +157,9 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            excitability, cubic, quintic, drive, lateral_rate, lit_threshold, frozen_field, field_is_frozen, dt,
            noise, noise_size, amp_max, steps_before, record_every, records, n_recorded, feedforward_gain,
            feedforward_floor, key_row_norms, plasticity, key_length, key_weight, feedback_scale, tuned,
-           use_sensory_from_hidden, use_mouth_from_hidden, use_hidden_from_sensory, use_hidden_from_mouth):
+           use_sensory_from_hidden, use_mouth_from_hidden, use_hidden_from_sensory, use_hidden_from_mouth,
+           mouth_from_mouth, use_mouth_from_mouth,
+           bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -165,7 +169,13 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
         hidden_from_sensory[k, j]   how sensory unit j pushes hidden unit k   (C[hidden, sensory]: the keys)
         hidden_from_mouth[k, j]     how mouth unit j pushes hidden unit k     (C[hidden, mouth])
         within_register[m, a, b]    how unit b of simulated register m pushes its unit a
-    The sensory <-> sensory and mouth <-> mouth blocks are always zero (body.py) and are skipped.
+    The sensory <-> sensory and mouth <-> mouth blocks of C are always zero (body.py) and are skipped. One exception
+    lives outside C: mouth_from_mouth, a transient coupling among the mouth units (organism.py, mouth_avoid), used
+    only when use_mouth_from_mouth is set.
+
+    With use_bank, the slow bank (organism.py, THE SLOW BANK) advances each step too, driven by the sensory units:
+        bank_q <- bank_q + dt (-bank_rate_q bank_q + sum_j bank_in[q, j] w_j) + bank_sd_q (noise), clipped at bank_cap.
+    It reads the senses and pushes nothing back (until keys are given bank columns).
 
     Every `record_every` steps (counted from the start of the run, `steps_before` steps ago) the state is copied into
     `records`. Returns the number of records written so far.
@@ -189,6 +199,19 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     inhibition = np.empty(max(n_hidden, 1))               # each hidden unit's inhibition this step
     for t in range(noise.shape[0]):
         for b in range(n_copies):
+            # ---- 0. the slow bank (only with a bank): additive input, heavy noise, an amplitude cap ---------------
+            if use_bank:
+                for q in range(bank_state.shape[1]):
+                    acc = 0j
+                    for j in range(n_sensory):
+                        acc += bank_in[q, j] * state[b, j]
+                    zq = (bank_state[b, q] + dt * (acc - bank_rate[q] * bank_state[b, q])
+                          + bank_sd[q] * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
+                    aq = abs(zq)
+                    if aq > bank_cap:
+                        zq = zq * (bank_cap / max(aq, 1e-300))
+                    bank_state[b, q] = zq
+
             # ---- 1. each unit's own drift, plus the drive from outside --------------------------------------------
             for i in range(n_units):
                 z = state[b, i]
@@ -207,6 +230,12 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                     acc = 0j
                     for k in range(n_hidden):
                         acc += mouth_from_hidden[i, k] * state[b, first_hidden + k]
+                    push[n_sensory + i] += acc
+            if use_mouth_from_mouth:
+                for i in range(n_mouth):                                         # mouth -> mouth (transient)
+                    acc = 0j
+                    for j in range(n_mouth):
+                        acc += mouth_from_mouth[i, j] * state[b, n_sensory + j]
                     push[n_sensory + i] += acc
             for k in range(n_hidden):                                            # sensory, mouth and own register
                 acc = 0j                                                         #   -> hidden unit k
@@ -416,12 +445,31 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     records = np.empty((max(n_records, 1), n_copies, len(units)), dtype=np.complex128)
     noise_size = math.sqrt(2.0 * TEMP * DT)
     mouth_heat = float(getattr(substrate, "mouth_temperature_scale", 1.0))
+    mouth_coupling = getattr(substrate, "mouth_coupling", None)
+    use_mouth_from_mouth = mouth_coupling is not None
+    mouth_from_mouth = (np.ascontiguousarray(mouth_coupling, dtype=np.complex128) if use_mouth_from_mouth
+                        else np.zeros((1, 1), dtype=np.complex128))
+    use_bank = getattr(substrate, "bank_state", None) is not None
+    if use_bank:                                     # the slow bank (organism.py, THE SLOW BANK)
+        bank_state = np.ascontiguousarray(substrate.bank_state, dtype=np.complex128).copy()
+        bank_in = np.ascontiguousarray(substrate.bank_in, dtype=np.complex128)
+        bank_rate = np.ascontiguousarray(substrate.bank_rate, dtype=np.float64)
+        bank_sd = np.sqrt(2.0 * float(substrate.bank_temperature) * bank_rate * DT)   # heavy: stationary variance T
+        bank_cap = float(substrate.bank_cap)
+    else:
+        bank_state = np.zeros((1, 1), dtype=np.complex128)
+        bank_in = np.zeros((1, 1), dtype=np.complex128)
+        bank_rate = bank_sd = np.zeros(1)
+        bank_cap = 1.0
+    no_bank_noise = np.zeros((1, 2, 1, 1))
 
     # Run, CHUNK steps of pre-drawn noise at a time.
     n_recorded, done = 0, 0
     while done < steps:
         n = min(CHUNK, steps - done)
         noise = rng.standard_normal((n, 2, n_copies, len(units)))
+        bank_noise = (substrate.bank_rng.standard_normal((n, 2, n_copies, bank_state.shape[1])) if use_bank
+                      else no_bank_noise)
         if mouth_heat != 1.0:                        # the mouth runs hotter (organism.py, explore_heat)
             noise[:, :, :, n_sensory:first_hidden] *= math.sqrt(mouth_heat)
         n_recorded = _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth,
@@ -433,8 +481,11 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
                             key_weight, float(substrate.sensory_feedback_scale), tuned,
                             bool(substrate.sensory_hidden_scale != 0.0 and substrate.sensory_feedback_scale != 0.0),
                             bool(substrate.mouth_hidden_scale != 0.0), bool(substrate.sensory_hidden_scale != 0.0),
-                            bool(substrate.mouth_hidden_scale != 0.0))
+                            bool(substrate.mouth_hidden_scale != 0.0), mouth_from_mouth, use_mouth_from_mouth,
+                            bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank)
         done += n
+    if use_bank:
+        substrate.bank_state = bank_state
 
     # Write the keys the trace changed back into the couplings (both halves: the mirror is the true conjugate, not the
     # gated copy the step loop used), and the trace sizes into the body.

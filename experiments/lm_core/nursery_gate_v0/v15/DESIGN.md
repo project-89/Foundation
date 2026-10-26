@@ -9068,3 +9068,105 @@ Expectations (written before any d305 run):
    >= 12/16 seeds for n8_cb: cleaner writes learn faster.
 4. n8_plain: reported only (guess: revision at 40 on 8-12/16; heat still needed to find the new action).
 Whatever happens, any arm taken forward goes to fresh seeds before a claim.
+
+## 11.84 Systematic exploration: the avoidance coupling, and a learning rate graded by confidence (smoke; d306 expectations committed before the run)
+
+**The mechanism** (organism.py, THE AVOIDANCE COUPLING; `mouth_avoid`, `avoid_keep`). Heat makes the mouth try
+something new, not something different: on seed 316 (d304) the 21 reads after the gate opened were the old action 10
+times and the new action never (11.83). After each failure of an unsure register, a short-lived anti-Hebbian coupling
+among the mouth units, M <- avoid_keep M - mouth_avoid c c^H (c the failed action's unit-norm phase pattern), damps that
+collective mode and no other: the mouth's quadratic form drops by mouth_avoid |c^H w|^2, every mode orthogonal to c is
+untouched, and the failed pattern is the most damped of all unit patterns (ModeDamping.lean: damp_form,
+damp_orthogonal, damp_drop_le). With 4 actions the mouth then needs at most 3 tries, on average 2 instead of 3
+(expected_without_repetition, expected_with_repetition; systematic_miss_le_random: never behind at any number of
+tries). A reward clears it. The coupling is a Hermitian mouth-mouth term in the equation of motion (dynamics.py,
+mouth_from_mouth); it is kept per register and switched in during that register's recall while it is unsure
+(confidence below PROTECT_ABOVE): the switch is a broadcast from the register's slow variable, like the heat.
+Canon: inhibition of return (Posner and Cohen 1984); lose-shift. 11.71 named it as the untried lever for R5.
+
+**A learning rate graded by confidence** (`boost_rule="confidence"`; harness to physics). The surprise boost (11.71,
+11.81) counts 3 boosted writes after an opening: a counter. The graded rule writes at rate x (1 + (boost - 1)(1 - c)),
+c the register's confidence when it writes: fast while unsure, the base rate when sure. The same slow variable then sets
+both the heat and the learning rate, with no counter (Pearce and Hall 1980: associability follows uncertainty; a
+Kalman gain does the same).
+
+**Smoke** (scratchpad night/smoke_avoid.py; seeds 305, 309, 316 of d304 = the claim's fresh seeds, now spent: these
+are diagnostics, not development data; the d304 stack + mouth_avoid 1.0, avoid_keep 0.8):
+
+| seed (d304 at 10 / 40) | avoid, nudge 1: curve, new rule at 10 / 40 | avoid + nudge 8: curve, new rule at 10 / 40 | training success A (d304 / avoid+n8) |
+|---|---|---|---|
+| 305 (0.04 / 1.00) | 0010011111, 1.00 / 1.00 | 0000111111, 1.00 / 1.00 | 0.905 / 0.943 |
+| 309 (0.08 / 0.12) | 0001100100, 0.17 / 0.21 | 0000001011, 1.00 / 1.00 | 0.865 / 0.927 |
+| 316 (0.12 / 0.67) | 0001100111, 0.42 / 0.67 | 0000111111, 1.00 / 1.00 | 0.865 / 0.899 |
+
+Avoidance alone finds the new action sooner (first rewards at trials 3-4) but its writes do not hold at v15's nudge;
+with the clean writes of nudge 8 all three reach 1.00 within 10 trials, nothing else moves (others <= 0.004, A after B
+1.000), and training success rises on all three.
+
+**d306** (development, no claim; Gate life and controls, 64 registers, width 64, v15 timing, dev seeds 105-120, 7
+workers; after d305; all arms nudge 8 with the d304 stack's heat, quiet mouth, physical gate and directional write):
+- n8_cb_av: + surprise boost 5 x 3 (count) + mouth_avoid 1.0 (avoid_keep 0.8);
+- n8_gr_av: + boost graded by confidence (boost 5) + mouth_avoid 1.0.
+Expectations (written before any d306 run):
+1. Both arms: R1-R4 16/16; A after B and B after B >= 0.98 on every seed; every control accuracy <= 0.45.
+2. n8_cb_av: R5 on >= 12/16 (d303: 6/16); revision at 40 trials >= 0.7 on 16/16.
+3. n8_gr_av: R5 within 2 seeds of n8_cb_av (the counter can be retired) and training success over A no lower on
+   average (graded writes are also fast during first learning).
+If expectation 2 holds, the n8_cb_av stack (or n8_gr_av, if 3 holds) goes to fresh seeds 321-336 with R5 as a claim.
+
+## 11.85 The slow bank, built (step 2 of 11.76; d307 expectations committed before the run)
+
+**The read-in, decided** (scratchpad night/heavyadd_probe.py; d301's separation task, log bank 16 x 6, two seeds). The
+one combination d301c/d left untested: ADDITIVE input with HEAVY noise (variance T), with and without a cap:
+
+| horizon (accuracy >= 0.75), log bank | cap 2x the deposit | 4x | 8x | none |
+|---|---|---|---|---|
+| T = 0.05 (the organism's) | 16 | 32 | 64 (0.86 at lag 64) | 64 (1.00 at 64) |
+| T = 0.2 | 16 | 32 | 64 (0.80 at 64) | 64 (1.00 at 64) |
+
+(d301c/d at T = 0.05: normalized 4, heavy 12, additive capped at 4x 16, additive uncapped 64.) With heavy noise the
+temperature hardly matters; the cap is the budget. HeavyReadIn.lean proves the heavy unit's 1/t^2 law and its T^(-1/2)
+horizon (heavyInfo_le_inv_sq, heavy_horizon); the additive input is what lifts it to 1/t (ReadInNoise).
+
+**The build** (organism.py THE SLOW BANK; `Organism(bank=K, bank_cap=...)`; dynamics.py step 0). K bank units, an
+equal share at each rate 1, 1/3, ..., 1/243 per learning presentation (33 time units), each driven by the sensory units
+through a fixed random unit-norm pattern at gain 1/32 (a presentation's clamped 32 time units deposit about the senses'
+amplitude, 1.8), heavy noise at TEMP (stationary variance T), amplitude cap 16. The bank advances inside the same step
+loop as the body, on its own noise generator, so with bank=0 nothing changes (twin tests) and with a bank the body's
+own trajectory is unchanged too: the bank reads the senses and pushes nothing back. Stage 2 (11.76 tests 3-4) gives
+the registers' keys bank columns. Smoke (seed 105, untrained, frozen presentations): senses 1.82 under the clamp; the
+bank's units build up, slow ones most (0.7 -> 2.5 over six presentations).
+
+**d307** (development, no claim; studies/d307_bank_insitu/probe.py; seed 105; one process). One organism (today's
+stack, untrained, bank 96) lives one continuous trajectory of frozen presentations (its own gap, race and recall;
+nothing written). 300 events, each: 4 random cues of A24, a KEY (cue 24 or 25 at random), then the same 32 fillers every
+time. After filler j the bank, the senses and the hidden units are recorded; a ridge readout (2-fold over alternating
+events) decodes the key. The senses and hidden units are the organism's own memory without the bank (the control).
+Expectations (written before the run):
+1. The bank decodes the key at >= 0.75 at lag 16 and >= 0.65 at lag 32 (standalone: 1.00 at 32 with 2,000 training
+   samples; here 150 per fold, and the in-situ drive has gaps and the senses' own noise).
+2. The senses and the hidden units decode it at <= 0.65 at every lag >= 2 (the gap and the next cue's clamp erase them).
+3. Reported: the bank's amplitude by rate (the slow units are expected at the cap).
+
+## 11.86 Harness to physics: the failure write measured in the body (the reafferent cut; d309 expectations committed before the run)
+
+The directional failure write (11.77) is computed by the harness from the coupling matrix: A <- A - cut c (c^H A). The
+same change can be MEASURED with local quantities. Replay the act: a short window (the learning window's length, the cue
+still on) with the mouth held on the produced action c by a strong drive (6 per unit, the cue clamp's size). Then each
+mouth unit sits at w_k = a e^(i phi) c_k (unit-norm c, any global phase phi), and register unit r receives from the mouth
+the field h_r = sum_j C_rj w_j = a e^(i phi) conj(c^H A)_r. Their product over the mouth's total power,
+<w_k conj(h_r)> / <|w|^2> = c_k (c^H A)_r, is the directional cut's change, and the global phase cancels. So
+`failure_write="reafferent"`: each coupling changes by -cut times the time-averaged product of the mouth unit's state and
+the conjugate of the field its register partner receives, gated by the failure broadcast. A local anti-Hebbian rule
+between a coupling's two ends, the same class as the learning write (equilibrium propagation's correlations): the
+harness applies a product of local measurements instead of projecting the matrix.
+
+Check (seed 105, register 5 given an answer of 2.45 along action 2 and 0.86 along action 1): cut 1.0 takes action 2's
+component to 0.017 (computed: 0.000), action 1's 0.863 -> 0.822 (computed: unchanged); cut 0.5: 2.445 -> 1.226 (computed
+1.222). The difference from the computed cut is 4% of the change (thermal noise and the register's own pull on the
+mouth during the replay). Cost: one extra window per failed trial.
+
+**d309** (development, no claim; after d306; Gate life and controls, dev seeds 105-120; the arm d306 takes forward, with
+failure_write "reafferent" instead of "directional"; everything else identical).
+Expectations (written before the run): equivalent within noise: R1-R4 16/16; R5 within 2 seeds of the d306 arm; mean
+revision at 10 and 40 trials within 0.05; A after B and B after B >= 0.98 on every seed; controls <= 0.45.
