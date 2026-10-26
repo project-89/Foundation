@@ -9443,3 +9443,42 @@ Expectations (written before any d312 run):
 1. Both arms: R1-R4 16/16; A after B and B after B >= 0.98 on every seed.
 2. At least one arm: the first reward after the change at trial <= 4.3 on average and never after trial 6, with R5 >= 15/16.
 3. Reported: controls (avoidance pushed the shuffled controls to 0.451-0.472 in d310-d311; expected again).
+
+**d312 outcome (04:39-05:28; dev seeds 105-120): with strong avoidance the heat is not needed, and exploration becomes
+systematic.**
+
+| arm | R1-R4 | R5 | new rule at 10 trials | first reward after the change: mean / worst | training success A | controls max |
+|---|---|---|---|---|---|---|
+| d305 n4_cb (heat 3, no avoidance) | 16/16 | 16/16 | 0.997 | 5.19 / 8 | 0.905 | 0.431 |
+| d311 n4_cb_av3 (heat 3, avoidance 3) | 16/16 | 16/16 | 0.992 | 4.75 / 7 | 0.933 | 0.472 |
+| n4_av3_h1 (heat 1, avoidance 3) | 16/16 | 16/16 | 1.000 | 4.25 / 6 | 0.940 | 0.458 |
+| **n4_av3_h0 (no heat, avoidance 3)** | 16/16 | **16/16** | **1.000 (every seed)** | **3.81 / 5** | 0.941 | **0.417** |
+
+Expectations: 1 holds (both arms); 2 holds for both (h1 4.25 and 6; h0 3.81 and 5); 3 (reported): h0's controls stay
+<= 0.417, h1 has one frozen_new_rule at 0.458 (seed 110). **Without heat, the avoidance coupling does what 11.84
+designed: the first reward after the change never comes later than trial 5, the bound for trying 3 untried actions
+after the gate opens on trial 2 (ModeDamping.expected_without_repetition: mean 4 at the bound; measured 3.81).** The heat
+was the noise that kept the untried action from standing out (the diagnostic above); the leak it was introduced to drown
+(11.79) is what the coupling now damps, pattern by pattern. One mechanism fewer (no heat), a rule relearned within 10
+trials on every dev seed, and clean controls. By 11.88's logic this arm goes to fresh seeds (11.92).
+
+## 11.92 Fresh-seed test of systematic exploration without heat (d313; claims committed before the run)
+
+**Organism (frozen now):** d312 n4_av3_h0 = physical selection, 64 registers, width 64, decoupled gap every competition,
+encoding feedback 0, Hebbian keys, race familiarity, trace maturity, lit writes, physical evidence gate with protection
+above chance, directional failure write, quiet mouth, NO exploration heat, surprise boost 5x for 3 rewarded writes
+(counted), nudge 4, avoidance coupling 3.0 (avoid_keep 0.8); v15 timing. **Code:** the commit holding this entry
+(snapshot run-<commit>). **Seeds:** fresh 337-352 (checked unused at 02:20: no result files in this worktree,
+foundation-v08, foundation-main or foundation-runs; no DESIGN mention as seeds). Gate life and controls, 7 workers.
+
+Claims (each judged once, on these 16 seeds, with the Gate's scorer and these thresholds; no re-seed, no re-metric):
+- C1: R1, R2, R3 and R4 each pass on >= 15/16 seeds.
+- C2: R5 (Gate-scored) passes on >= 15/16 seeds (dev 16/16).
+- C3 (systematic exploration): the first reward after the change comes by trial 5 on >= 14/16 seeds, and on average by
+  trial 4.3 (dev: every seed by 5, mean 3.81; d308's heat-explored organism on 321-336: 9 of 16 by trial 5, mean 5.31).
+- C4: on every seed the other rules move by < 0.10 on average and A after B >= 0.98.
+- Null: every control accuracy (frozen_A, frozen_B, shuffled_A, shuffled_B, frozen_new_rule) <= 0.45 on every seed.
+- Reported, not claimed: the Gate's all-seeds R5 verdict; training success; revision at 20 and 40.
+If C1-C4 and the null hold: "on fresh seeds, an organism without exploration heat, whose mouth damps each failed action's
+pattern, relearns a changed rule within 10 trials and explores systematically" (development claim). If any fails:
+recorded as failed, traced, no rerun.
