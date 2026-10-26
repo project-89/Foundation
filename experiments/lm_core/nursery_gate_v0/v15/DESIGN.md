@@ -8693,3 +8693,27 @@ out). Horizon = the largest lag with accuracy >= 0.75. Expectations:
 2. Temperature now matters at short and middle lags (no interference from the shared items), but older random items
    still interfere with the slow units, so the log bank's horizon grows with lower T and then plateaus.
 3. At the organism's T = 0.05 the log bank's horizon is at least 4 items (Michael's sequences need 2-3).
+
+**d301b outcome (18:15; seeds 1-2; binary chance 0.5; horizon = largest lag with accuracy >= 0.75).**
+
+| bank (96 units) | T 0.05 (organism) | 0.0125 | 0.003125 | 0.00078 | accuracy at lags 1 / 4 / 8 / 16 / 32, T = 0.05 |
+|---|---|---|---|---|---|
+| log, 16 x 6 rates (1 ... 1/243) | 4 | 8 | 12 | 16 | 1.00 / 0.87 / 0.64 / 0.53 / 0.49 |
+| single 1/3 | 4 | 6 | 6 | 8 | 1.00 / 0.98 / 0.54 / 0.51 / 0.49 |
+| single 1/9 | 8 | 8 | 12 | 16 | 1.00 / 0.96 / 0.78 / 0.53 / 0.50 |
+| single 1/27 | 1 | 8 | 16 | 24 | 0.76 / 0.70 / 0.66 / 0.57 / 0.51 |
+
+1. Shape holds: single rates hold near their timescale and fall to chance (1/3 by lag 12, 1/9 by 24); the log bank
+   declines gradually, with a graded tail at low T (0.68 / 0.61 / 0.53 at lags 24 / 32 / 48).
+2. Temperature matters for separation (it did not for naming items): the log bank's horizon goes 4, 8, 12, 16 per
+   quarter of T (x2.0, 1.5, 1.33: inside the derived 1.3-2.0); no plateau within the range tested.
+3. Holds: at the organism's temperature the log bank separates histories 4 items back (Michael's sequences need 2-3).
+**Not expected:** with equal units, one well-chosen rate beats the log bank at its own lags (1/9 reaches 8 at T = 0.05;
+1/27 reaches 24 at the lowest T, against 4 and 16). The log bank spreads its units over rates that noise makes useless:
+with the normalized drive a unit at rate lambda gets only lambda P of each item against noise sqrt(T/lambda), so at
+T = 0.05 the 1/81 and 1/243 units carry nothing. **Its value is coverage without knowing the lag:** it is the only bank
+at >= 0.87 on lags 1-4 that also keeps a graded tail; a single slow rate is poor at short lags (1/27: 0.76 at lag 1).
+**For the build:** at the organism's temperature use rates from 1 to about 1/27 (timescales up to about 13 items) and
+put more units on the slow ones; reaching further needs quieter bank units (higher amplitude) or many more units (each
+4x units buys what a quarter of T buys). A slow bank of about 100 units gives context about 4-8 items deep: enough for
+the sequence and context tests, not for long trajectories.
