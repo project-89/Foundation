@@ -9749,3 +9749,76 @@ Expectations (written before the run):
    least d315's better arm at every lag >= 32 (d315: 0.98 / 0.90 / 0.80 at 32 / 48 / 64; d317 has no lag 48: 32 and 64).
 5. slots10, readout on all 600 events: >= 0.85 at lag 128.
 6. Reported: both arms on 300 and 600 events at every lag; bell amplitude by rate (mean over rows and row maxima).
+
+**d317 outcome (in the organism; 13:16-13:53, run-5bc8bf27f; logs in results/; the saved bank states, 72 MB, stay in
+the run folder):**
+
+| arm | events | 1-16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| d315 rows768 (ungated, cap) | 300 | 1.00-0.99 | 0.92 | 0.80 | - |
+| d315 mix768 (cap) | 300 | 1.00 | 0.98 | 0.80 | - |
+| **slots6** (channel, 384 units) | 300 | 1.00 | 0.99 | **0.99** | 0.95 |
+| slots6 | 600 | 1.00 | 1.00 | 0.99 | 0.94 |
+| slots10 (640 units) | 300 | 1.00 | 0.99 | 0.98 | 0.90 |
+| **slots10** | 600 | 1.00 | 1.00 | 0.99 | **0.94** |
+
+Bell amplitude by rate at lag 128, slots6 (mean over all 64 rows; row maxima): 0.38 0.57 1.01 1.66 2.27 2.68 / 3.61
+5.37 8.43 11.82 14.19 15.37: about 13 rows ever lit, the rest at the noise floor; no bell past the ceiling (slots10's
+slowest maxima 16.1-16.3: the ceiling plus the noise).
+4. HOLDS: slots6 0.99 at lag 64 on d315's readout size (both d315 arms 0.80), and above d315's better arm at 32 (0.99
+   vs 0.98) and 64.
+5. HOLDS: slots10 0.94 at lag 128 on 600 events.
+**Reading:** in the living organism the lit-gated channel keeps the key's record at 0.94-0.99 to lag 128 with half the
+units of d315's banks, where they fell to 0.80 by 64. To lag 128 the four extra bells add nothing measurable (6 bells
+reach about 350 items); on 300 events slots10's larger readout (1,280 numbers from 150 events) costs 0.05 at lag 128,
+gone at 600 events. The bank is fixed in the organism; stage 2 (11.97) may proceed.
+
+## 11.97 Stage 2 built: context couplings from the bells into the memory slots (spec; d318 expectations committed before the run)
+
+11.89's design, made concrete on the slot bank of 11.96. Built while d317 ran; nothing here runs before d317 confirms
+the bank in the organism.
+**Coupling (physics).** Hidden unit k of slot m receives, besides its sensory key's drive, a context drive
+    sum over bells q of rows OTHER than m's own:  Kb[k, q] x CONTEXT_SCALE x bank_q,      CONTEXT_SCALE = 2 / 16
+(a bell at the ceiling counts like a clamped sensory unit). Never its own row: during learning a memory's own row is
+being struck, so it would learn "my own bells ring" and prime itself (11.35's incumbency); lateral inhibition skips a
+register's own power for the same reason. One-way: the bells read the slots only through the lit-gated channel.
+**Learning (physics).** The Hebbian trace that tunes a lit slot's sensory key (dynamics.py, step 6) tunes its context
+columns in the same steps: trace_kq += DT x plasticity x w_k x conj(CONTEXT_SCALE bank_q), each unit's context row
+normalized to its own length context_weight x KEY_LENGTH (w_b; 0 = today's organism), its size kept as the context
+trace's slow variable. New slots start with no context columns (zero): they gain context only by being lit in one.
+**Recognition.** In the race the context drive simply adds (physics). The acceptance test (still computed) uses the
+combined match (cue_match + w_b ctx_match) / (1 + w_b), ctx_match = the cosine of the slot's context rows with the
+bells of the other rows, averaged over its units; a slot with no context columns yet uses its cue match alone. The same
+cue in another context then falls below the bar and is filed as a new memory (encoding specificity).
+**Held context while learning (broadcast).** The bank is held (not updated) during the learning rule's two measurement
+runs: the context is then a fixed external field for equilibrium propagation, and a learning trial strikes the bells
+no longer than a frozen one.
+**Two changes to the spec, made before any d318 result** (arithmetic during the build; a first smoke run crashed on
+the world's width before learning anything):
+- *Each bell is read through its loss channel:* context_read_q = CONTEXT_SCALE x (1 - e^(-r_q)) / (1 - e^(-1)), r_q
+  per presentation: the bank's normalized trace (PowerLawTraceBank), fast bells loud, slow ones soft, so the context's
+  influence falls with age as a power law. Read by amplitude, the slow bells of recurring memories sit near the
+  ceiling whatever came just before (d317 smoke: 14.1 of 16 at the slowest rate), and "after P" and "after Q" would
+  differ by about 3% in cosine, far too little to file X-after-Q as a new memory.
+- *The context reaches the slots through the same broadcast gate as the senses* (sensory_hidden_scale: off in a
+  decoupled gap), so the bells cannot light a memory between items, before any cue (the hallucination risk; 11.96
+  Lean item 4).
+**Default:** context_weight 0 adds no columns and changes nothing (twin tests; and the slots bank with w_b 0 equals
+11.96's slots bank exactly).
+**d318 (development, no claim; studies/d318_context/): the context world.** Four cues P, Q, X, Y (random phase codes,
+width 64). Trials come in pairs: P or Q at random, then X or Y at random; each presentation is a trial with its own
+reward. Rewarded actions: P -> 0, Q -> 1, and an XOR on the pair: X after P -> 2, X after Q -> 3, Y after P -> 3, Y
+after Q -> 2 (neither the cue nor the context alone predicts the action). Learning: 384 pairs (96 per combination,
+shuffled order of combinations), reward only, the Gate's organism (d313's: physical selection, Hebbian keys, race
+familiarity, trace maturity, lit writes, physical evidence gate, directional failure write, nudge 4, avoidance 3, no
+heat) with bank 384 (slots, 6 bells). Evaluation frozen: 24 fresh pairs per combination. Arms: w_b 0, 0.5, 1. Nulls on
+the w_b 1 organism, at evaluation only: SHUFFLED (the bank's state before each target replaced by one recorded before
+another evaluation target, drawn at random) and FROZEN (the bank's state replaced by its mean over evaluation). Dev
+seeds 105-108.
+Expectations (written before the run):
+1. w_b 0: accuracy on X and Y <= 0.6 (one memory, one answer per cue); on P and Q >= 0.9.
+2. The better of w_b 0.5 and 1: X and Y >= 0.9 on every seed; P and Q >= 0.9.
+3. Its nulls: SHUFFLED and FROZEN X and Y <= 0.6.
+4. Reported: slots used per cue (over-splitting: P and Q should keep about one slot each, X and Y two), training
+   success, the context rows' trace sizes.
+Then (only if 2 and 3 hold): the Gate with the context on, R1-R5 must not move (11.89 test 4).
