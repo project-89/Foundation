@@ -1,0 +1,29 @@
+{
+ "frozen_A": 0.3125,
+ "frozen_B": 0.20833333333333334,
+ "frozen_new_rule": 0.3333333333333333,
+ "shuffled_A": 0.2569444444444445,
+ "shuffled_B": 0.22222222222222224,
+ "name": "dir",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance",
+  "failure_write": "directional"
+ },
+ "part": "controls",
+ "cues": 0,
+ "seed": 119,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 120.4
+}

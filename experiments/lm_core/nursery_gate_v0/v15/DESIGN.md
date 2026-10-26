@@ -8717,3 +8717,28 @@ at >= 0.87 on lags 1-4 that also keeps a graded tail; a single slow rate is poor
 put more units on the slow ones; reaching further needs quieter bank units (higher amplitude) or many more units (each
 4x units buys what a quarter of T buys). A slow bank of about 100 units gives context about 4-8 items deep: enough for
 the sequence and context tests, not for long trajectories.
+
+**d300 outcome (17:41-18:41; Gate life and controls, dev seeds 105-120): learning fixed, revision stuck.**
+
+| arm | R1 | R2 | R3 | R4 | R5 | revision >= 0.7 at 10 / 20 / 40 | mean new rule at 10 / 20 / 40 | B after B | A after B |
+|---|---|---|---|---|---|---|---|---|---|
+| CUSUM stack, d292 best (reference) | 16/16 | 16/16 | 16/16 | 16/16 | 3/16 | 3 / 7 / 14 | 0.38 / 0.56 / 0.88 | | |
+| d298 protect above chance + quiet mouth | 16/16 | 16/16 | 16/16 | 14/16 | 4/16 | 4 / - / 11 | | 0.867 | 0.940 |
+| directional + quiet mouth | 16/16 | 16/16 | 16/16 | 16/16 | 3/16 | 3 / 7 / 7 | 0.23 / 0.44 / 0.48 | 0.996 | 1.000 |
+| directional, no quiet mouth | 16/16 | 16/16 | 16/16 | 16/16 | 1/16 | 1 / 3 / 7 | 0.22 / 0.29 / 0.45 | 1.000 | 1.000 |
+
+Expectations: 1 holds for R1-R4 (16/16 each) and fails for R5 (3/16 against >= 4) and revision at 40 (7/16 against
+>= 11); 2 holds (R4 16/16 without the quiet mouth). **The directional write solves learning:** B is learned almost
+perfectly (0.996-1.000, from 0.867) and A is untouched (1.000), on every seed, in both arms, with no CUSUM bookkeeping.
+
+**Revision now stalls (between 20 and 40 trials nothing moves: 7 and 7).** Trace (seed 107, quiet mouth; cue 5, old
+action 1 -> new 0): trial 1 fails, protected (confidence 0.70, surprise 1.0); trial 2 fails, the gate opens and clears
+the old answer (component on action 1: 1.20 -> 0.00). Then the mouth answers action 1 on 37 of the next 38 trials,
+with the register's answer EMPTY (0.00 on action 1, 0.03 on action 0) and no other register lit. The old answer lives
+on in the mouth itself: its units are supercritical (amplitude 1), so they hold their last phase against noise (phase
+diffusion TEMP / r^2), and the quiet mouth's gap does not erase it (11.56: the clear only lowers the mouth's holding
+from 0.83 to 0.65). With an empty register, a failure has nothing to cut (the directional write removes only the
+register's part along action 1), and no success ever comes, so nothing is written: a closed loop. The whole cut
+escaped this more often only by luck of residual components. **Next: a physical mouth clear** that lets the mouth's
+amplitude collapse between items (excitability below zero for part of the gap), so thermal noise randomizes its phase
+and an empty register explores at chance.
