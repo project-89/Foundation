@@ -1,0 +1,99 @@
+{
+ "A_pre": 0.1875,
+ "train_success_A": 0.6579861111111112,
+ "A_after_A": 0.6666666666666666,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.6736111111111112,
+ "A_reset_control": 0.19444444444444445,
+ "B_pre": 0.40277777777777773,
+ "train_success_B": 0.5138888888888888,
+ "B_after_B": 0.5763888888888888,
+ "A_after_B": 0.6666666666666666,
+ "revision": {
+  "cue": 3,
+  "old_action": 1,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.041666666666666664,
+  "others_mean_abs_change": 0.011363636363636364,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.041666666666666664,
+  "old_rule_after_restart": 0.5833333333333334,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.041666666666666664,
+   "40": 0.08333333333333333
+  }
+ },
+ "chain_in_life": 0.34375,
+ "chain_in_life_hop": 0.5208333333333334,
+ "chain_in_life_o": 0.5,
+ "routing": {
+  "allocated": 22,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 2,
+   "carved_events": 22,
+   "familiar": 1906,
+   "tune_runs": 1928,
+   "tuned_registers": 1928,
+   "lit_writes": 1928,
+   "novelty_races": 6,
+   "phys_gate_opened": 2,
+   "carved": 22,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0010362694300518134
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 4.295303832143088,
+    "other_mean": 0.7664366420993691,
+    "leak": 0.1784359551852622,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 3.6872128748085555,
+    "other_mean": 0.6440660249843805,
+    "leak": 0.17467557389612912,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "chance",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 116,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 303.9
+}

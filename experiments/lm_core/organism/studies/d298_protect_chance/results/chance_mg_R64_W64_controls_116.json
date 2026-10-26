@@ -1,0 +1,29 @@
+{
+ "frozen_A": 0.20138888888888892,
+ "frozen_B": 0.15972222222222224,
+ "frozen_new_rule": 0.20833333333333334,
+ "shuffled_A": 0.2708333333333333,
+ "shuffled_B": 0.2569444444444445,
+ "name": "chance_mg",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance",
+  "mouth_gap": "gap"
+ },
+ "part": "controls",
+ "cues": 0,
+ "seed": 116,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 121.9
+}

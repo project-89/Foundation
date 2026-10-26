@@ -1,0 +1,99 @@
+{
+ "A_pre": 0.3055555555555556,
+ "train_success_A": 0.6493055555555556,
+ "A_after_A": 0.9027777777777777,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.9027777777777777,
+ "A_reset_control": 0.3055555555555556,
+ "B_pre": 0.3055555555555555,
+ "train_success_B": 0.4826388888888889,
+ "B_after_B": 0.5,
+ "A_after_B": 0.888888888888889,
+ "revision": {
+  "cue": 5,
+  "old_action": 2,
+  "new_action": 0,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.0,
+  "others_mean_abs_change": 0.0037878787878787897,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 0.0,
+  "old_rule_after_restart": 0.0,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.0,
+   "40": 0.0
+  }
+ },
+ "chain_in_life": 0.05208333333333333,
+ "chain_in_life_hop": 0.5,
+ "chain_in_life_o": 0.5104166666666666,
+ "routing": {
+  "allocated": 20,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 0,
+   "carved_events": 20,
+   "familiar": 1910,
+   "tune_runs": 1930,
+   "tuned_registers": 1930,
+   "lit_writes": 1930,
+   "phys_gate_opened": 2,
+   "novelty_races": 6,
+   "carved": 20,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 4.517518239272382,
+    "other_mean": 0.794192061526475,
+    "leak": 0.17580273492252513,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 3.508019086028108,
+    "other_mean": 0.6690815400977331,
+    "leak": 0.1907291618687539,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "chance",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 119,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 303.0
+}

@@ -8593,3 +8593,28 @@ specified).
 stays inside one band (bands that do not talk each keep their own landscape).
 **Harmonics are a dial, not a good or a bad:** consonant ratios where oscillators should interact (association,
 binding), inharmonic ratios where they should stay independent (channels, clocks, the slow bank's frequencies).
+
+**d298 outcome (16:27-17:26; Gate life and controls, dev seeds 105-120): R4 FAILS in both arms; the quiet mouth closes
+most of the gap.**
+
+| arm | R1 | R2 | R3 | R4 | R5 | revision >= 0.7 at 10 / 40 trials | B after B (mean, min) | A after B |
+|---|---|---|---|---|---|---|---|---|
+| CUSUM stack, d292 best arm (reference) | 16/16 | 16/16 | 16/16 | 16/16 | 3/16 | 3 / 14 | | |
+| physical, graded (d296) | 16/16 | 13/16 | 16/16 | 3/16 | 4/16 | 4 / 5 | 0.583, 0.389 | |
+| physical, protect above chance | 16/16 | 15/16 | 16/16 | 6/16 | 2/16 | 2 / 5 | 0.640, 0.382 | 0.920 |
+| physical, protect above chance + quiet mouth | 16/16 | 16/16 | 16/16 | 14/16 (105, 112 fail) | 4/16 | 4 / 11 | 0.867, 0.549 | 0.940 |
+
+Expectations: R2 16/16 holds with the quiet mouth only; R4 >= 15/16 fails in both arms (6, 14); R5 >= 3/16 with the
+quiet mouth holds (4/16).
+
+**The trace (seed 105, no quiet mouth) shows a different failure from the one 11.75 targeted.** Four of the six B cues
+learned (success 0.6-0.7 in the first quarter, then 1.0; one slow, 0.08 -> 1.0). Two never started: success 0.04-0.17
+in every quarter, BELOW chance (0.25), answer size 0.00-0.01, confidence 0, cut on 81-90 of 96 trials. With no answer
+the mouth reads back its last answer, another cue's (the one-item output memory, 11.56), so exploration rarely hits the
+right action, and each rare success's write is cut by the failures that follow. Not a weak right answer trapped (the
+AnswerBalance ceiling), but a register that never gets a foothold: an exploration failure. The quiet mouth (clearing
+the mouth between items) restores chance-level exploration: R4 6 -> 14.
+
+**Standing:** the physical gate with the quiet mouth is close to the CUSUM stack (R4 14 vs 16, R5 4 vs 3, revision at
+40 trials 11 vs 14), without its bookkeeping (no HOLD, undo, REFILE or failure-rate estimate). Not a replacement yet.
+Next: trace the two remaining R4 failures (105, 112) under the quiet mouth before choosing a lever.

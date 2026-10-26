@@ -1,0 +1,99 @@
+{
+ "A_pre": 0.19444444444444445,
+ "train_success_A": 0.5711805555555556,
+ "A_after_A": 0.8402777777777778,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.8402777777777778,
+ "A_reset_control": 0.20138888888888892,
+ "B_pre": 0.31249999999999994,
+ "train_success_B": 0.5625,
+ "B_after_B": 0.6875,
+ "A_after_B": 0.8333333333333334,
+ "revision": {
+  "cue": 1,
+  "old_action": 2,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "new_rule": 0.041666666666666664,
+  "others_mean_abs_change": 0.007575757575757577,
+  "worst_drop": 0.041666666666666664,
+  "new_rule_after_restart": 0.041666666666666664,
+  "old_rule_after_restart": 0.7083333333333334,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 0.041666666666666664,
+   "40": 0.041666666666666664
+  }
+ },
+ "chain_in_life": 0.15625,
+ "chain_in_life_hop": 0.6041666666666667,
+ "chain_in_life_o": 0.6354166666666667,
+ "routing": {
+  "allocated": 22,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 1,
+   "carved_events": 22,
+   "familiar": 1907,
+   "tune_runs": 1929,
+   "tuned_registers": 1929,
+   "lit_writes": 1929,
+   "novelty_races": 11,
+   "phys_gate_opened": 5,
+   "carved": 22,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0005181347150259067
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 4.2354556863131645,
+    "other_mean": 0.6569176088136081,
+    "leak": 0.15509962976036587,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 3.14229853691312,
+    "other_mean": 0.5730210575015804,
+    "leak": 0.18235729379949225,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "chance",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance"
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 105,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 302.0
+}
