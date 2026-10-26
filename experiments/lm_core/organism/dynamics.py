@@ -159,7 +159,8 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            feedforward_floor, key_row_norms, plasticity, key_length, key_weight, feedback_scale, tuned,
            use_sensory_from_hidden, use_mouth_from_hidden, use_hidden_from_sensory, use_hidden_from_mouth,
            mouth_from_mouth, use_mouth_from_mouth,
-           bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank, bank_reads_hidden):
+           bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank, bank_reads_hidden,
+           bank_channel, bank_reg, bank_scale, bank_heat):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -177,6 +178,14 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
         bank_q <- bank_q + dt (-bank_rate_q bank_q + sum_j bank_in[q, j] w_j) + bank_sd_q (noise), clipped at bank_cap.
     j runs over the sensory units, or (bank_reads_hidden) over the simulated hidden units. It pushes nothing back
     (until keys are given bank columns).
+    With bank_channel > 0 (organism.py, bank_source "slots") each bank unit q is instead joined to ONE memory slot m
+    (bank_reg[q], its position among the simulated registers; -1: not simulated) by a LIT-GATED CHANNEL:
+        bank_q <- bank_q + dt (-bank_rate_q bank_q + g (bank_scale x phase(sum_u w_(m,u)) - bank_q)) + noise,
+        g = bank_channel x max(A_m - lit_threshold, 0),   A_m = the slot's power (the lit test inhibition uses),
+    and noise of variance bank_sd_q^2 + bank_heat x g (bank_heat = 2 T dt: fluctuation-dissipation for the channel's
+    extra damping). Quiet slots (A_m below the threshold) do not reach the bank at all; while lit, the bell relaxes
+    toward the slot's phase at the ceiling's amplitude (bank_scale), so a strike moves it a fixed fraction of the way
+    there and no bell grows past the ceiling (Lean: SoftCeilingBank). No cap is needed (bank_cap is infinite).
 
     Every `record_every` steps (counted from the start of the run, `steps_before` steps ago) the state is copied into
     `records`. Returns the number of records written so far.
@@ -201,7 +210,30 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     for t in range(noise.shape[0]):
         for b in range(n_copies):
             # ---- 0. the slow bank (only with a bank): additive input, heavy noise, an amplitude cap ---------------
-            if use_bank:
+            if use_bank and bank_channel > 0.0:
+                # the lit-gated channel (docstring above): one memory slot per bank unit
+                for q in range(bank_state.shape[1]):
+                    m = bank_reg[q]
+                    g = 0.0
+                    target = 0j
+                    if m >= 0:
+                        power = 0.0
+                        for u in range(per_register):
+                            w = state[b, first_hidden + m * per_register + u]
+                            power += w.real * w.real + w.imag * w.imag
+                            target += w
+                        if power > lit_threshold:
+                            g = bank_channel * (power - lit_threshold)
+                        target = bank_scale * target / max(abs(target), 1e-300)     # the slot's phase, at the ceiling
+                    zq = bank_state[b, q]
+                    sd = math.sqrt(bank_sd[q] * bank_sd[q] + bank_heat * g)
+                    zq = (zq + dt * (g * (target - zq) - bank_rate[q] * zq)
+                          + sd * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
+                    aq = abs(zq)
+                    if aq > bank_cap:
+                        zq = zq * (bank_cap / max(aq, 1e-300))
+                    bank_state[b, q] = zq
+            elif use_bank:
                 for q in range(bank_state.shape[1]):
                     acc = 0j
                     if bank_reads_hidden:
@@ -463,12 +495,23 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         bank_rate = np.ascontiguousarray(substrate.bank_rate, dtype=np.float64)
         bank_sd = np.sqrt(2.0 * float(substrate.bank_temperature) * bank_rate * DT)   # heavy: stationary variance T
         bank_cap = float(substrate.bank_cap)
+        bank_temperature = float(substrate.bank_temperature)
     else:
         bank_state = np.zeros((1, 1), dtype=np.complex128)
         bank_in = np.zeros((1, 1), dtype=np.complex128)
         bank_rate = bank_sd = np.zeros(1)
         bank_cap = 1.0
         bank_reads_hidden = False
+        bank_temperature = 0.0
+    bank_channel = float(getattr(substrate, "bank_channel", 0.0)) if use_bank else 0.0
+    if bank_channel > 0.0:                           # the lit-gated channel: each bank unit's slot, among the simulated
+        position = np.full(n_registers, -1, dtype=np.int64)
+        position[simulated] = np.arange(len(simulated))
+        bank_reg = np.ascontiguousarray(position[np.asarray(substrate.bank_slot, dtype=np.int64)])
+    else:
+        bank_reg = np.zeros(1, dtype=np.int64)
+    bank_scale = float(getattr(substrate, "bank_scale", 0.0))
+    bank_heat = 2.0 * bank_temperature * DT
     no_bank_noise = np.zeros((1, 2, 1, 1))
 
     # Run, CHUNK steps of pre-drawn noise at a time.
@@ -491,7 +534,7 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
                             bool(substrate.mouth_hidden_scale != 0.0), bool(substrate.sensory_hidden_scale != 0.0),
                             bool(substrate.mouth_hidden_scale != 0.0), mouth_from_mouth, use_mouth_from_mouth,
                             bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank,
-                            bank_reads_hidden)
+                            bank_reads_hidden, bank_channel, bank_reg, bank_scale, bank_heat)
         done += n
     if use_bank:
         substrate.bank_state = bank_state

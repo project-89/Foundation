@@ -122,6 +122,7 @@ each mechanism's reasons and measurements are written up.
 
 from __future__ import annotations
 
+import math
 from collections import Counter
 from typing import NamedTuple
 
@@ -432,10 +433,22 @@ BANK_RATES = (1.0, 1 / 3, 1 / 9, 1 / 27, 1 / 81, 1 / 243)  # per presentation
 PRESENTATION_TU = 33.0      # one learning presentation, in time units (v15 timing: 100 + 800 + 800 + 2 x 800 steps)
 BANK_GAIN = 1.0 / 32.0      # input gain: a presentation's clamped 32 time units deposit about the senses' amplitude
 BANK_CAP = 16.0             # 8x a deposit (the senses' amplitude under the clamp is about 2)
-BANK_SOURCES = ("senses", "hidden", "registers")    # what drives the bank: the raw senses, or the hidden units (what
-#                                        was recognized: the lit register; the same item gives the same deposit; d307b,
-#                                        11.85) through random patterns, or "registers": each hidden unit drives its
-#                                        OWN row of slow units, one per rate, and nothing else (no mixing; 11.93-11.94)
+BANK_SOURCES = ("senses", "hidden", "registers", "slots")    # what drives the bank: the raw senses, or the hidden
+#                                        units (what was recognized: the lit register; the same item gives the same
+#                                        deposit; d307b, 11.85) through random patterns, or "registers": each hidden
+#                                        unit drives its OWN row of slow units, one per rate, and nothing else (no
+#                                        mixing; 11.93-11.94), or "slots": each memory slot (register) has its own row,
+#                                        reached through a LIT-GATED CHANNEL (11.96; dynamics.py): a quiet slot does
+#                                        not reach its row at all, and while lit the row's bells relax toward the
+#                                        slot's vibration scaled to BANK_CEILING, so a strike moves a bell a fixed
+#                                        fraction of the way to the ceiling (soft ceiling, no cap; SoftCeilingBank)
+BANK_CHANNEL = 0.0022       # "slots": the channel's conductance per unit of the slot's power above the lit threshold, per
+#                             time unit. Measured in the trained organism (seed 105): under a cue a lit slot's units
+#                             swing at about 2.27 (power about 10), lit for about 13 time units, so the channel's
+#                             integral is about 131 x the conductance per presentation (0.09-0.21 across cues at 1e-3):
+#                             a strike moves a bell 1 - exp(-0.0022 x 131) = 0.25 of the way to the ceiling, about 4
+#                             on a quiet bell, the deposit of the other read-ins
+BANK_CEILING = 16.0         # "slots": the soft ceiling (the old cap's value)
 BANK_GAIN_HIDDEN = 0.2      # a lit register (two units at about 2.2) projects about 0.28 on a unit-norm pattern over the
 #                             128 hidden units, against about 1.8 from the senses: about 6.6x the senses' gain
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
@@ -501,6 +514,7 @@ class Organism:
     boost_rule = "count"
     bank = 0
     bank_source = "senses"
+    bank_rates = BANK_RATES
     temperature = TEMP
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
@@ -512,7 +526,7 @@ class Organism:
                  gate_protects="mature", evidence="cusum", protect="graded", failure_write="whole",
                  explore_heat=0.0, heat_rule="surprise", nudge=NUDGE,
                  mouth_avoid=0.0, avoid_keep=0.8, boost_rule="count", bank=0, bank_cap=BANK_CAP,
-                 bank_source="senses", bank_gain=None, temperature=None):
+                 bank_source="senses", bank_gain=None, temperature=None, bank_bells=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -575,8 +589,11 @@ class Organism:
         if bank_source not in BANK_SOURCES:
             raise ValueError(f"bank_source must be one of {BANK_SOURCES}, not {bank_source!r}")
         self.bank_source = bank_source
+        # bank_bells: how many log-spaced rates (3^0 ... 3^-(bells-1) per presentation); None: BANK_RATES (6)
+        self.bank_rates = BANK_RATES if bank_bells is None else tuple(3.0 ** -k for k in range(int(bank_bells)))
         if self.bank:
-            gain = (BANK_GAIN_HIDDEN if bank_source == "hidden" else BANK_GAIN) if bank_gain is None else float(bank_gain)
+            default = {"hidden": BANK_GAIN_HIDDEN, "slots": BANK_CHANNEL}.get(bank_source, BANK_GAIN)
+            gain = default if bank_gain is None else float(bank_gain)
             self._grow_bank(self.bank, float(bank_cap), seed, tag, gain)
         if selection == "physical":
             self.substrate.feedforward_gain = feedforward_gain
@@ -925,22 +942,34 @@ class Organism:
     def _grow_bank(self, n_units, cap, seed, tag, gain=None):
         """THE SLOW BANK (above): n_units bank units, an equal share at each of BANK_RATES (per presentation), each
         driven by the senses through a fixed random unit-norm pattern at BANK_GAIN; heavy noise at TEMP; capped."""
-        if n_units % len(BANK_RATES):
-            raise ValueError(f"bank must be a multiple of {len(BANK_RATES)} (an equal share per rate)")
+        rates = getattr(self, "bank_rates", BANK_RATES)
+        if n_units % len(rates):
+            raise ValueError(f"bank must be a multiple of {len(rates)} (an equal share per rate)")
         rng = np.random.default_rng([0 if seed is None else int(seed), 505, int(tag)])
         width = self.body.width if self.bank_source == "senses" else self.body.n_units - self.body.first_hidden
-        if self.bank_source == "registers":
+        sub = self.substrate
+        if self.bank_source == "slots":
+            # one row per memory slot: bank unit (rate q, register m) is joined to m by the lit-gated channel
+            registers = self.body.registers
+            if n_units != len(rates) * registers:
+                raise ValueError(f"bank_source 'slots' needs bank = {len(rates)} x {registers} registers")
+            per_register = width // registers
+            patterns = np.zeros((n_units, width), dtype=np.complex128)   # unused by the channel (kept for shape)
+            sub.bank_channel = BANK_CHANNEL if gain is None else float(gain)
+            sub.bank_slot = np.tile(np.arange(registers), len(rates)).astype(np.int64)
+            sub.bank_scale = BANK_CEILING                     # the target: the slot's phase, at the ceiling
+            cap = math.inf                                    # the ceiling is soft: no cap
+        elif self.bank_source == "registers":
             # one row per hidden unit: bank unit (rate q, hidden unit h) is driven by h alone (rate-major blocks)
-            if n_units != len(BANK_RATES) * width:
-                raise ValueError(f"bank_source 'registers' needs bank = {len(BANK_RATES)} x {width} hidden units")
-            patterns = np.tile(np.eye(width), (len(BANK_RATES), 1)).astype(np.complex128)
+            if n_units != len(rates) * width:
+                raise ValueError(f"bank_source 'registers' needs bank = {len(rates)} x {width} hidden units")
+            patterns = np.tile(np.eye(width), (len(rates), 1)).astype(np.complex128)
         else:
             patterns = rng.standard_normal((n_units, width)) + 1j * rng.standard_normal((n_units, width))
             patterns /= np.linalg.norm(patterns, axis=1, keepdims=True)
-        sub = self.substrate
         sub.bank_in = (BANK_GAIN if gain is None else gain) * patterns.conj()
-        sub.bank_reads_hidden = self.bank_source in ("hidden", "registers")
-        sub.bank_rate = np.repeat(np.asarray(BANK_RATES, float), n_units // len(BANK_RATES)) / PRESENTATION_TU
+        sub.bank_reads_hidden = self.bank_source in ("hidden", "registers", "slots")
+        sub.bank_rate = np.repeat(np.asarray(rates, float), n_units // len(rates)) / PRESENTATION_TU
         sub.bank_cap, sub.bank_temperature = float(cap), float(getattr(self, "temperature", TEMP))
         sub.bank_state = np.zeros((1, n_units), dtype=np.complex128)
         sub.bank_rng = np.random.default_rng([0 if seed is None else int(seed), 506, int(tag)])

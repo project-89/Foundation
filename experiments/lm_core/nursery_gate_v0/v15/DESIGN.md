@@ -9668,3 +9668,84 @@ Each pair of slower rates multiplies the reach by about 9 at the organism's temp
 is the limit at these spans, and the 1/t ceiling (TraceInformation) is not yet binding for a single deposit of about 18x
 the noise's amplitude. What falls with age is the precision of WHEN (a binary key here; naming the exact lag among many
 is the harder task: d301, 11.78).
+
+## 11.96 A lit-gated channel with a soft ceiling: the bank's read-in made physical (code, Lean, d317 standalone; expectations committed before the run)
+
+d315 (11.94) found that a row of bells per hidden unit does not keep one thing per row in the living organism: quiet
+slots whisper every cue into their rows, and recurring cues pin their slow bells at the hard cap. Michael (2026-10-26):
+the bells should hear a slot only when it is confidently vibrating, and a strike should shrink as a bell grows loud;
+both fixes go in before stage 2.
+**The build (bank_source "slots"; organism.py, dynamics.py; default organism unchanged, twin tests):** one row per memory
+slot (register), `bank_bells` log-spaced rates (3^0 ... 3^-(bells-1) per presentation; default 6). Twin tests 15/15 (1,053 s): the default organism is bit-identical. Each bell is joined
+to its slot by a channel whose conductance is g = 0.0022 x max(A - LIT_THRESHOLD, 0), A the slot's power: the SAME lit
+test as lit-only inhibition, the Hebbian trace and lit writes, so a quiet slot does not reach its bells at all. While
+open, the flow is proportional to the difference between the slot's state and the bell's: dz = (g (B phase(slot) - z) -
+lam z) dt, B = 16 (a conductance: heat between two bodies, a capacitor charging toward its supply, Grossberg's shunting
+equation). A strike therefore moves a bell a fixed fraction of the way to the slot's phase at the ceiling: about 0.25
+per presentation (measured: a lit slot's units swing at 2.27 under the cue, lit about 13 time units; the integral of
+(A - threshold) is about 131 per presentation, 0.09-0.21 x 1/conductance across cues), about 4 on a quiet bell, the
+deposit of the other read-ins. No cap. The channel's extra damping comes with its fluctuation-dissipation noise
+(variance 2 T g dt per step), so the bells' stationary variance stays T. Smoke test (seed 105, trained, 300 presentations
+of the 12 cues): never-lit rows sit at the noise floor at every rate (0.25-0.30; d315's ungated rows: 9.5 at the slowest
+rate), ever-lit rows' slowest bells at 14.1 (max 15.5 < 16), none pinned.
+A first version used the slot's raw state as the target (scaled by the lit amplitude 0.851 of the bare unit): under a cue
+the units swing at 2.27, so the target was 2.7x the ceiling (bells to 40) and a strike reset the bell (fraction about
+0.96, erasing its history: d236's caution). The target is now the slot's PHASE at the ceiling.
+**Lean (Foundation/Rung0_Substrate/SoftCeilingBank.lean; compiled against the mirror; 12 theorems, standard axioms only;
+not yet integrated):** the soft ceiling (`orbit_norm_le`: inside the ball of radius B forever, whatever the gates and
+phases); strikes never pin (`strike_sub_target`, `strike_fixed_iff`); the compressive frequency code
+(`strikes_from_rest_norm`: n strikes from rest reach 1 - (1 - h g)^n of the ceiling); the gate (`quiet_slot_only_decays`);
+why the gate must be strict (`whisper_fill_tendsto`: an ungated whisper eps fills a bell to eps / lam = eps tau, in
+proportion to its timescale, so the slowest bells are the most contaminated); the channel's noise
+(`channel_variance_excess_le`: within T h kappa of the bath's T).
+**d317 standalone (studies/d317_slot_bank/standalone.py; diagnostic, no claim):** the d314 world made like the organism's:
+64 slots; 12 cues (2 keys, 10 fillers), each lighting its own slot at amplitude 2 with phase jitter 0.3 rad; every quiet
+slot whispers each cue at 0.026 of a lit slot's amplitude (d315 diagnostic: 0.059 / 2.27), coherence 0.56 (a fixed phase
+per cue and slot, plus incoherent noise); T 0.05; 3,000 lives in parallel, each two events of [4 fillers, KEY, fillers to
+lag 2,048] (the second event's key is decoded; the first gives each life a previous key, as the organism has); ridge
+readout trained on 2,000 lives, tested on 1,000 (best of 4 strengths); horizon = the last lag of [1, 4, 16, 64, 256,
+1,024, 2,048] with accuracy >= 0.75 before the first miss. Read-ins: ADD (a row per slot, additive, ungated, cap 16: d315's
+rows), MIX (a random unit-norm mix over the 64 slots, as many units, cap 16: d315's mix768 form), CHAN (the channel,
+gate, soft ceiling). Bells per row 6, 8, 10.
+Expectations (written before the run):
+1. CHAN's horizon: >= 256 at 6 bells (the standalone's 256 without recurrence or whisper, 11.93), >= 1,024 at 8, and
+   2,048 (the longest lag) at 10.
+2. ADD and MIX: horizon <= 128 at every bell count (in the organism both read 0.80 at 64, d315), and CHAN's horizon
+   above both at every bell count.
+3. Reported: accuracy at each lag for every arm; each arm's mean slowest-bell amplitude over never-lit and key rows.
+
+**d317 standalone outcome** (results/standalone_{ADD,MIX,CHAN}.txt; T 0.05; accuracy at lags 1 / 4 / 16 / 64 / 256 /
+1,024 / 2,048):
+
+| read-in | bells | horizon (>= 0.75) | 64 | 256 | 1,024 | 2,048 | slowest bell: never-lit rows / key rows |
+|---|---|---|---|---|---|---|---|
+| ADD (ungated rows, cap) | 6 | 64 | 1.00 | 0.73 | 0.52 | 0.53 | 2.12 / 1.54 |
+| ADD | 8 | 256 | 1.00 | 0.93 | 0.70 | 0.56 | 13.47 / 14.35 |
+| ADD | 10 | 256 | 1.00 | 0.92 | 0.74 | 0.57 | 15.55 / 15.83 |
+| MIX (random mix, cap) | 6 / 8 / 10 | 16 / 16 / 16 | 0.55 / 0.54 / 0.62 | ~0.5 | ~0.5 | ~0.5 | ~14 / ~14 |
+| CHAN (gated channel, soft ceiling) | 6 | 256 | 1.00 | 0.96 | 0.53 | 0.53 | 0.20 / 0.20 |
+| CHAN | 8 | **2,048** | 1.00 | 1.00 | 1.00 | 0.96 | 0.20 / 0.44 |
+| CHAN | 10 | **2,048** | 1.00 | 1.00 | 1.00 | 1.00 | 0.15 / 2.79 |
+
+(Accuracy 1.00 at lags 1-16 in every arm.)
+1. HOLDS: CHAN reaches 256 at 6 bells, 2,048 at 8 (0.96) and at 10 (1.00): with recurring memories and whispering
+   quiet slots, the channel keeps the reach the standalone had without them (11.93), and adding bells still extends it.
+2. FAILS as written: ADD reaches 256 at 8 and 10 bells (expected <= 128); MIX stays at 16. CHAN is above both at every
+   bell count (256 vs 64 / 16; 2,048 vs 256 / 16 twice).
+**Reading:** the ungated rows gain reach from extra bells only until their slowest bells fill with the whisper and pin
+(13.5-15.8 of 16 at 8-10 bells, `whisper_fill_tendsto`'s eps tau): past that, the added bells add nothing (256 at 8 and
+at 10). Through the channel, never-lit rows stay at the noise floor at every bell count, and the reach grows with the
+slowest bell. The modelled whisper fills the 6-bell ADD row's slowest bell to 2.1, below the organism's 9.5 (d315): the
+organism's quiet slots whisper more coherently across cues than the model's independent phases per cue, so the model
+understates ADD's loss.
+**d317 in the organism (studies/d317_slot_bank/probe.py, decode.py; development, no claim; written before the
+standalone's results were read):** d315's protocol and seed (105), lags to 128, events split into 4 shards of 150 per
+arm (each shard trains the same organism: training matches d315's to the last digit, A 0.925 / B 0.852, so the bank
+does not touch the body; each shard draws its own events), the bank's states saved and pooled. Arms: slots6 (384
+units: 6 bells per slot, the channel) and slots10 (640 units: 10 bells). 8 workers, from a snapshot after the twin
+tests pass.
+Expectations (written before the run):
+4. slots6, readout on the first 300 events (d315's size): >= 0.90 at lag 64 (d315: rows768 0.80, mix768 0.80), and at
+   least d315's better arm at every lag >= 32 (d315: 0.98 / 0.90 / 0.80 at 32 / 48 / 64; d317 has no lag 48: 32 and 64).
+5. slots10, readout on all 600 events: >= 0.85 at lag 128.
+6. Reported: both arms on 300 and 600 events at every lag; bell amplitude by rate (mean over rows and row maxima).

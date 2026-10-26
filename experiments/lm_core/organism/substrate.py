@@ -88,6 +88,11 @@ class Substrate:
     bank_cap: float = 16.0                     # the bank units' amplitude cap (the headroom budget)
     bank_temperature: float = 0.05             # the bank's temperature (heavy units: stationary variance T)
     bank_rng: np.random.Generator | None = None    # the bank's own noise (so the body's noise stream is unchanged)
+    bank_channel: float = 0.0                  # > 0: the bank reads each memory slot through a LIT-GATED CHANNEL
+    #                                            (organism.py, bank_source "slots"): conductance per unit of the slot's
+    #                                            power above the lit threshold; 0: the additive read-in (bank_in)
+    bank_slot: np.ndarray | None = None        # (K,) int: the register each bank unit's channel connects to
+    bank_scale: float = 0.0                    # the channel's target amplitude (the ceiling), at the slot's phase
 
     @property
     def key_length(self) -> float:
