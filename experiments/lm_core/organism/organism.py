@@ -385,7 +385,8 @@ PROTECT_ABOVE = 0.4             # 1.6 x chance with 4 actions
 HEAT_RULES = ("surprise", "confidence")
 # SURPRISE-RAISED LEARNING (2026-10-25, DESIGN 11.71): when a register's evidence gate opens (the world changed), its next
 # `boost_writes` rewarded learning writes are made at `surprise_boost` times the learning rate, so that one or two rewards
-# re-establish an answer (unexpected uncertainty raises the learning rate: Yu and Dayan 2005). 1.0 = off (v15).     # the evidence gate's opening rule (filing.py; DESIGN 11.70)     # the evidence gate's collision test (filing.py; DESIGN 11.69)
+# re-establish an answer (unexpected uncertainty raises the learning rate: Yu and Dayan 2005). 1.0 = off (v15).
+# With evidence="physical" the boost starts when the physical gate opens (11.81).
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
 TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
 
@@ -694,6 +695,8 @@ class Organism:
                 self.filing.count_event("phys_gate_opened")
                 if getattr(self, "explore_heat", 0.0) > 0.0:
                     self._hot.add(m)
+                if getattr(self, "surprise_boost", 1.0) != 1.0:      # surprise-raised learning (11.71; physical: 11.81)
+                    self._boost_left[m] = self.boost_writes
         f.confidence[m], f.surprise[m] = c_new, s_new
         self.current_register = register
         return register

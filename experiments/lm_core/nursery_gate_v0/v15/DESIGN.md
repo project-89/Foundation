@@ -8920,3 +8920,32 @@ temperature:** slow by a weak restoring force with the input normalized (d301b):
 same amplitude: 12; additive with 4x headroom: 16; additive with unbounded headroom: 64+. Information laws 1/t^3, 1/t^2,
 1/t (ReadInNoise, this outcome, TraceInformation). For the build: additive AND heavy slow units; headroom and friction
 are the two budgets, and either buys reach.
+
+## 11.81 Explore AND learn fast after a change: heat with the surprise boost (d303; expectations committed before the run)
+
+**Traces of d302's conf failures** (seeds 106 and 120, same lives; scratchpad mouth_diag.py). The heat does its job:
+the new action is tried and rewarded (seed 120: rewards at trials 3, 9, 10, 17, 35, 37; seed 106: at trial 10). But
+a rewarded write barely moves the answer: the register's push along the new action goes 0.14 -> 0.22 after seed
+106's reward and stays at 0.5-0.6 through seed 120's four early rewards (its remainder from before the change was
+already 0.62). Against it stand the register's remainders along the other actions (0.3-0.9) and other registers' leak
+(0.2-0.3 each), so when the confidence (and with it the heat) has risen a little, the leak wins again: seed 120 goes
+back to the old action on trials 18-34. Exploration now finds the new action; the write does not keep it.
+**The lever that matches:** surprise-raised learning (11.71, `surprise_boost`): the next 3 rewarded writes after a gate
+opens are made at 5x the rate. 11.71 tested it without exploration (CUSUM stack, 4 seeds) and found nothing to boost
+(the new action was rarely found in time); d302 tested exploration without it. Together they are the two halves of the
+unexpected-uncertainty account: tonic noradrenaline raises exploration (Aston-Jones and Cohen 2005) and the learning
+rate (Yu and Dayan 2005). The boost was wired only into the CUSUM gate; it now also starts when the physical gate opens
+(organism.py, _physical_evidence; surprise_boost 1.0 leaves every run unchanged). Size: one write adds about 0.05-0.1
+along the action; 5x over 3 rewards brings the new answer to about 1-1.5, several times the leak.
+
+**d303** (Gate life and controls, 64 registers, width 64, v15 timing, dev seeds 105-120; 7 workers): conf_boost = d302
+conf + surprise_boost 5, boost_writes 3; surp_boost = d302 surp + the same boost.
+
+Expectations:
+1. Both arms: R1-R4 16/16; B after B and A after B >= 0.98 on every seed (the boost acts only after an opening).
+2. conf_boost: revision >= 0.7 at 40 trials on >= 13/16 and at 20 on >= 10/16 (d302 conf: 11 and 6).
+3. At least one arm passes R5 on >= 5/16 (d302: 3 and 4). The 10-trial budget stays a lottery of exploration (11.71).
+4. surp_boost at 40 >= 12/16 (d302 surp: 10).
+Caveat recorded now: this is the fifth revision variant on dev seeds 105-120 (d292, d298, d300, d302, d303); any arm
+taken forward is tested on fresh seeds before a claim. The structural lever still untried for R5's budget is systematic
+exploration (11.71: the mouth avoids the last failed pattern for a while, so 4 actions take at most 3 tries).
