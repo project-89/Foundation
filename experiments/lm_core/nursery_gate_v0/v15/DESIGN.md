@@ -9349,3 +9349,23 @@ three misses are the lottery's variance cannot be told from one seed. **The fair
 failure_write "reafferent", dev seeds 105-120, against d310's n4_cb_av. Expectation: equivalent within noise (R5 within 2
 seeds, mean revision at 10 within 0.05, R1-R4 16/16, controls <= 0.45). If it holds, the failure write moves into the
 body (with avoidance); if not, the replay itself perturbs exploration and needs a form that leaves the mouth unchanged.
+
+**d310 outcome (02:36-03:19; dev seeds 105-120): avoidance speeds exploration only a little; the graded learning rate
+speeds first learning a lot.**
+
+| arm | R1-R4 | R5 | first reward after the change: mean / worst trial | training success A / B | controls max |
+|---|---|---|---|---|---|
+| d305 n4_cb (no avoidance) | 16/16 | 16/16 | 5.19 / 8 | 0.905 / 0.882 | 0.431 |
+| n4_cb_av (+ avoidance) | 16/16 | 16/16 | 4.81 / 9 | 0.931 / 0.918 | 0.458 |
+| n4_gr_av (graded rate, no counter, + avoidance) | 16/16 | 15/16 | 4.56 / 7 | **0.968 / 0.967** | 0.417 |
+
+Expectations: 1 holds for n4_gr_av and fails narrowly for n4_cb_av on the controls (shuffled_B 0.458 on seed 111,
+shuffled_A 0.451 on seed 112; the shuffled controls are organisms with avoidance learning from rewards that carry no
+information); 2 FAILS (mean 4.81 against <= 4.3; worst 9 against <= 6): with mouth_avoid 1.0 the failed patterns are
+still read often, so the avoidance coupling is too weak against the leak and the 4x heat to make exploration
+systematic; 3 holds (R5 15/16; training success 0.968, 0.063 ABOVE n4_cb). By 11.88's rule, no fresh-seed test of
+n4_cb_av. **What d310 found instead: the learning rate graded by confidence (no counter: rate x (1 + 4 (1 - c)))
+learns sets A and B with 0.968 / 0.967 training success against 0.905 / 0.882 with the counted boost, on every
+measure keeping R1-R4 and revision.** It is the harness-to-physics change that pays most tonight; whether it holds
+without avoidance, and on fresh seeds, is the next test. The avoidance coupling's strength (1.0) is a first guess:
+stronger damping (2-4) is the next probe for systematic exploration.
