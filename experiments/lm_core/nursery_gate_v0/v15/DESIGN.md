@@ -8886,3 +8886,18 @@ Expectations: 1. heavy log bank horizon at TEMP 0.05 in 12-24 (calculation 16; n
 2. heavy log bank grows about x2 per quarter of T until the grid's end (T^(-1/2)). 3. heavy single 1/27 at TEMP 0.05
 in 16-32. If they hold: slow bank units should be heavy (low mobility) as well as additive, so headroom and friction
 trade against each other.
+
+**d301d outcome (21:00-21:15).** Instrument note: the first launch was stopped by PID within seconds because the d301
+naming block's guard did not exclude D301D (nothing was written); guard fixed (any of D301B/C/D), relaunched.
+
+| horizon at T = 0.05 / T/4 / T/16 / T/64 | log, 16 x 6 | single 1/3 | single 1/9 | single 1/27 |
+|---|---|---|---|---|
+| heavy (amplitude about \|d\|) | **12 / 24 / 48 / 64** | 6 / 6 / 8 / 8 | 12 / 16 / 16 / 16 | 16 / 32 / 32 / 48 |
+| calculation | 16 / 32 / 64 / 64 | | | 24 / 32 / 32 / 48 |
+
+Expectations 1 (12, in 12-24), 2 (x2 per quarter of T: 12, 24, 48, then the grid's end) and 3 (16, in 16-32) hold;
+the calculation is one lag step optimistic on the log bank. **Three ways to make a slow unit, at the organism's
+temperature:** slow by a weak restoring force with the input normalized (d301b): 4 items; heavy (slow by friction),
+same amplitude: 12; additive with 4x headroom: 16; additive with unbounded headroom: 64+. Information laws 1/t^3, 1/t^2,
+1/t (ReadInNoise, this outcome, TraceInformation). For the build: additive AND heavy slow units; headroom and friction
+are the two budgets, and either buys reach.
