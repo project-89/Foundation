@@ -8874,3 +8874,15 @@ range: a cap at 4x the input amplitude cuts the reach to 16 at TEMP (still 4x th
 phase keeps part of the information. **For the build (11.76 step 2):** the slow bank is additive; its unit amplitudes
 are a budget (reach grows with headroom: 16 at a cap of 4x, 64+ uncapped); rates 1 to 1/243 are all useful now (the
 1/81 and 1/243 units carry the long lags), so the log spacing earns its place.
+
+**d301d (expectations committed before the run): slow by friction, not by weakness.** d301c's price was amplitude: an
+additive slow unit holds |d| / lambda. A unit can be slow in a second way: stiffness 1 and mobility lambda (high
+friction; Benna and Fusi's wide beakers). By fluctuation-dissipation its thermal variance is then T, not T / lambda, and
+its amplitude stays about |d| with no headroom. Its information falls as 1/t^2 (between additive 1/t and normalized
+1/t^3), so its reach grows as T^(-1/2). Read-in "heavy" (probe.py, D301D=1): normalized drive, noise variance T. The
+thermal calculation that predicted d301b and d301c gives, for the log bank at T = 0.05 / T/4 / T/16 / T/64:
+16 / 32 / 64 / 64 (the grid ends at 64), and single 1/27: 24 / 32 / 32 / 48.
+Expectations: 1. heavy log bank horizon at TEMP 0.05 in 12-24 (calculation 16; normalized 4, capped additive 16).
+2. heavy log bank grows about x2 per quarter of T until the grid's end (T^(-1/2)). 3. heavy single 1/27 at TEMP 0.05
+in 16-32. If they hold: slow bank units should be heavy (low mobility) as well as additive, so headroom and friction
+trade against each other.

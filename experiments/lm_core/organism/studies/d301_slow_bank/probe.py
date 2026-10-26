@@ -181,8 +181,10 @@ def separation_readin(rates, T, seed, readin, lags=LAGS, prefix=64, n_trials=300
     proj /= np.linalg.norm(proj, axis=1, keepdims=True)
     drive = (proj.conj() @ (AMP * np.exp(1j * items)).T).T
     a = np.exp(-rates * P)
-    gain = (1 - a) if readin == "normalized" else (1 - a) / rates
-    sd = np.sqrt(T / rates * (1 - a * a))
+    gain = (1 - a) if readin in ("normalized", "heavy") else (1 - a) / rates
+    # "heavy" (d301d): stiffness 1 and mobility lambda (a slow unit made slow by friction, not by a weak restoring force):
+    # by fluctuation-dissipation its thermal variance is T, not T / lambda, and its amplitude stays about |d|
+    sd = np.sqrt((T if readin == "heavy" else T / rates) * (1 - a * a))
     shared = rng.integers(0, VOCAB, max(lags))
     key = rng.integers(0, 2, n_trials)
     z = np.zeros((n_trials, len(rates)), complex)
@@ -216,7 +218,7 @@ def separation_readin(rates, T, seed, readin, lags=LAGS, prefix=64, n_trials=300
     return np.array([accs[j] for j in lags])
 
 
-if __name__ == "__main__" and os.environ.get("D301C"):
+if __name__ == "__main__" and os.environ.get("D301C") and not os.environ.get("D301D"):
     out = {"lags": LAGS, "temps": TEMPS, "rows": []}
     for readin in READINS:
         for T in TEMPS:
@@ -227,4 +229,17 @@ if __name__ == "__main__" and os.environ.get("D301C"):
                 print(f"{readin:10s} T {T:<9.6g} {name:20s} horizon {row['horizon']:>3}   " +
                       " ".join(f"{j}:{x:.2f}" for j, x in zip(LAGS, acc)), flush=True)
     with open(os.path.join(HERE, "results", "d301c.json"), "w") as f:
+        json.dump(out, f)
+
+
+if __name__ == "__main__" and os.environ.get("D301D"):
+    out = {"lags": LAGS, "temps": TEMPS, "rows": []}
+    for T in TEMPS:
+        for name, rates in BANKS.items():
+            acc = np.mean([separation_readin(rates, T, s, "heavy") for s in (1, 2)], 0)
+            row = {"readin": "heavy", "T": T, "bank": name, "acc": acc.tolist(), "horizon": horizon_sep(acc)}
+            out["rows"].append(row)
+            print(f"heavy      T {T:<9.6g} {name:20s} horizon {row['horizon']:>3}   " +
+                  " ".join(f"{j}:{x:.2f}" for j, x in zip(LAGS, acc)), flush=True)
+    with open(os.path.join(HERE, "results", "d301d.json"), "w") as f:
         json.dump(out, f)
