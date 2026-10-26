@@ -9268,3 +9268,24 @@ within 10 trials, specifically, and keeps R1-R4": the R5 rung earned at the deve
 taken forward is d305's n4_cb (11.87), so d309 = n4_cb with failure_write "reafferent", against d305's n4_cb on the same
 dev seeds. The expectations of 11.86 stand, against n4_cb: R1-R4 16/16; R5 within 2 seeds of 16/16 (>= 14/16); mean
 revision at 10 and 40 trials within 0.05 of 0.997 and 1.00; A after B and B after B >= 0.98; controls <= 0.45.
+
+**d308 outcome (01:34-01:56; fresh seeds 321-336, judged once): ALL CLAIMS HOLD.**
+
+| | result | threshold | verdict |
+|---|---|---|---|
+| C1: R1 / R2 / R3 / R4 | 16 / 16 / 16 / 16 of 16 | >= 15 each | holds |
+| C2: R5 (Gate-scored) | **15/16** | >= 14 | holds |
+| C3: revision >= 0.70 within 40 trials | 16/16, mean 1.000 | >= 15, mean >= 0.90 | holds |
+| C4: others move < 0.10, A after B >= 0.98, every seed | every seed (others 0.000, A after B 1.000) | every seed | holds |
+| Null: every control accuracy <= 0.45 | maximum 0.375 | <= 0.45 | holds |
+| reported: the Gate's all-seeds R5 verdict | 15/16: fails by one seed | | not claimed |
+| reported: revision at 10 / 20 trials | 15 / 16 of 16 (means 0.945 / 1.000) | | |
+| reported: training success A / B | 0.892 / 0.877 | | |
+
+New rule after 10 trials per seed: 1.00 1.00 1.00 0.33 1.00 1.00 1.00 1.00 1.00 1.00 1.00 0.79 1.00 1.00 1.00 1.00 (the
+miss is seed 324 at 0.33; it reaches 1.00 by 20 trials). **CLAIM (development, as preregistered): on fresh seeds, the
+physical organism with a clean teaching signal (nudge 4) on the heat + boost stack relearns a changed rule within 10
+trials on 15 of 16 seeds, specifically (nothing else moves), and keeps R1-R4 on every seed.** Against d304 on the same
+stack with v15's nudge (R5 8/16), the one change is the size of the learning nudge. The Gate's own all-seeds R5 verdict
+is missed by one seed (324), so the rung is earned by the claim's threshold, not by the Gate's strictest reading.
+Seed 324 is the case to trace next.
