@@ -9289,3 +9289,26 @@ trials on 15 of 16 seeds, specifically (nothing else moves), and keeps R1-R4 on 
 stack with v15's nudge (R5 8/16), the one change is the size of the learning nudge. The Gate's own all-seeds R5 verdict
 is missed by one seed (324), so the rung is earned by the claim's threshold, not by the Gate's strictest reading.
 Seed 324 is the case to trace next.
+
+## 11.88 Systematic exploration on clean writes (d310; expectations committed before the run)
+
+**Seed 324 traced** (d308's miss; scratchpad night/trace304.py with nudge 4). The gate opens on trial 2 and clears the
+old answer (0.99 -> 0.00). Trials 3-11 read actions 1, 1, 1, 1, 2, 2, 2, 1, 1: the two actions already known to fail,
+nine times; the new action (0) is first tried on trial 12, and from then the clean writes build it at once (its push 0.11,
+0.26, 0.34 over three rewards, then held; every later trial rewarded). The miss is the exploration lottery, the case the
+avoidance coupling (11.84) is built for.
+**Exploration's speed, measured now** (the trial of the first reward after the change, from each life's revision curve;
+11 = none within 10): d305 n4_cb (dev) mean 5.19, worst 8; n8_cb 6.00, worst 11; d308 n4_cb (fresh) 5.31, worst 11 (seed
+324). With the gate opening on trial 2 and 3 untried actions, perfect systematic exploration gives the first reward on
+trial 3, 4 or 5 (mean 4).
+
+**d310** (development, no claim; Gate life and controls, dev seeds 105-120, 7 workers; after d309):
+- n4_cb_av: d305 n4_cb + mouth_avoid 1.0 (avoid_keep 0.8);
+- n4_gr_av: nudge 4, heat, quiet mouth, physical gate, directional write, boost graded by confidence (5), mouth_avoid 1.0.
+Expectations (written before any d310 run):
+1. Both arms: R1-R4 16/16; A after B and B after B >= 0.98 on every seed; every control accuracy <= 0.45.
+2. n4_cb_av: R5 >= 15/16; the first reward after the change comes at trial <= 4.3 on average (n4_cb 5.19) and never
+   later than trial 6 (n4_cb: 8).
+3. n4_gr_av: R5 >= 15/16, and training success over A on average no more than 0.01 below n4_cb's 0.905.
+If 2 holds: n4_cb_av goes to fresh seeds (337-352, to be checked) with R5 and exploration speed as claims.
+d306 (the nudge-8 avoidance arms, paused after 7 of 64 jobs) resumes after d310.
