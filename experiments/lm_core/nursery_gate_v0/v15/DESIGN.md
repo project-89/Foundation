@@ -8648,3 +8648,28 @@ gate, protect above chance, directional failure write; with and without the quie
 1. with the quiet mouth: R1-R4 at least 15/16 each; R5 at least 4/16; revision within 40 trials at least 11/16;
 2. without the quiet mouth: R4 at least 14/16 (blaming only what was said removes the stuck-cue trap even when the
    mouth reads back its last answer).
+
+## 11.78 d301: can a slow bank hold a power-law memory at the organism's temperature? (expectations committed before the run)
+
+A brief standalone probe before the bank is built (11.76 test order: this sizes the bank; the organism's own priming
+baseline still comes first among the organism tests). **The model:** damped linear units driven additively by the
+clamped sensory pattern (amplitude 2 on 16 sites) through fixed random projections r_k (unit norm), each with its own
+rate: dz = (-lambda z + lambda r_k^H z_P) dt + noise at temperature T (the normalized trace of PowerLawTraceBank; steady
+amplitude about 2, sensory-like). A stream of items (8 patterns, random order, 2 time units each); the bank's state at
+each item's end is read by a ridge readout trained to name the item j back (chance 1/8). Exact Ornstein-Uhlenbeck
+transitions per item. Banks of equal size: LOG (16 units at each of 6 rates 1, 1/3, ..., 1/243) and three SINGLE-rate
+banks (96 units at 1/3, 1/9 or 1/27). Temperatures 0.05 (the organism's), 0.0125, 0.003125, 0.00078 (each a quarter of
+the last: the same as 4x more units pooled). Horizon = the largest lag (grid 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64)
+read at accuracy >= 0.5.
+
+**Derivation.** A unit with rate lambda separates an item j back by about lambda P e^(-lambda P j) (normalized drive) against
+noise sqrt(T/lambda); the best rate for lag j (lambda = 3/(2Pj)) gives SNR proportional to j^(-3/2) / sqrt(T): a power law,
+so a log bank's horizon grows as T^(-1/3) (x1.59 per quarter of T). A single rate's SNR falls as e^(-lambda P j), so its
+horizon grows only by ln 2/(lambda P) items per quarter of T (+3.1 items at 1/9, +9.4 at 1/27).
+
+**Expectations.**
+1. Shape: each single-rate bank holds its accuracy to about its timescale (1/(lambda P) = 1.5, 4.5, 13.5 items) and then
+   falls steeply; the log bank declines gradually across its range.
+2. Scaling: the log bank's horizon multiplies by 1.3-2.0 per quarter of T; each single-rate bank's grows by a roughly
+   constant number of items per quarter.
+3. The thermal floor: at the organism's T = 0.05, the log bank's horizon is under 10 items (96 units).
