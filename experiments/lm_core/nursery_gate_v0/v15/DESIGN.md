@@ -9418,3 +9418,17 @@ supercritical mouth's collective mode may not move its per-unit phases the way t
 mouth's projections under avoidance. (c) Avoidance nudges the shuffled controls just over the null's line (0.451-0.472
 on seeds 111-112): its traces persist into the frozen evaluation of an organism whose failures carry no information;
 for any future claim the avoidance traces should be cleared before evaluation, or the null judged accordingly.
+
+**Why avoidance's strength hardly mattered (diagnostic, after d311; scratchpad night/avoid_diag.py).** On every heated
+recall of the revision episode, the same recall was rerun on an exact copy without the coupling (same state, same noise)
+and the read scores |mean exp(i(phase - code))| of the 4 actions compared.
+- The heated mouth reads at the noise floor: every action scores 0.02-0.3 (a random pattern over 64 units scores about
+  1/8 = 0.125), so the read is a lottery among noise-level overlaps.
+- At strength 1 the coupling lowers a failed action's score only slightly (seed 106: 0.13 -> 0.05) and it stays in the
+  lottery: the failed actions keep being read until trial 9.
+- At strength 3 the failed actions sink below the floor (0.02-0.05), and on seed 106 the search is systematic: 2, 1, then
+  the new action on trial 5 (the 3-try bound). But on seeds 105 and 110 the untried action's own score is noise too
+  (seed 105, trial 5: 0.02, below the damped ones at 0.07-0.08), so damping alone cannot make the untried action win.
+**Reading:** avoidance removes the failed patterns; under 4x heat nothing pulls toward the untried one. Since the
+coupling itself damps the patterns the leak pushes (11.79's reason for the heat), the next probe is strong avoidance
+with LESS heat (H 0-1, mouth_avoid 3): the mouth, freed of the failed modes, may settle on what is left.
