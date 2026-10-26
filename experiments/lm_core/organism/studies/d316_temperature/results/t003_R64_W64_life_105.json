@@ -1,0 +1,113 @@
+{
+ "A_pre": 0.3055555555555556,
+ "train_success_A": 0.8576388888888888,
+ "A_after_A": 0.9791666666666666,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 0.9791666666666666,
+ "A_reset_control": 0.3055555555555556,
+ "B_pre": 0.2708333333333333,
+ "train_success_B": 0.9097222222222222,
+ "B_after_B": 1.0,
+ "A_after_B": 0.9791666666666666,
+ "revision": {
+  "cue": 1,
+  "old_action": 2,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "new_rule": 1.0,
+  "others_mean_abs_change": 0.0075757575757575794,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 1.0,
+  "old_rule_after_restart": 0.0,
+  "old_rule_before": 0.9583333333333334,
+  "new_rule_after_more_practice": {
+   "20": 1.0,
+   "40": 1.0
+  }
+ },
+ "chain_in_life": 0.2604166666666667,
+ "chain_in_life_hop": 0.8854166666666667,
+ "chain_in_life_o": 1.0,
+ "routing": {
+  "allocated": 22,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 0,
+   "carved_events": 22,
+   "familiar": 1908,
+   "tune_runs": 1930,
+   "tuned_registers": 1930,
+   "avoid_writes": 185,
+   "lit_writes": 1930,
+   "avoiding_recalls": 133,
+   "novelty_races": 11,
+   "phys_gate_opened": 7,
+   "boosted_writes": 21,
+   "carved": 22,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 0.9302591082517245,
+    "other_mean": 0.09066532569579473,
+    "leak": 0.09746244341126198,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 0.8132903104512663,
+    "other_mean": 0.08447692721208792,
+    "leak": 0.103870568881135,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "t003",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance",
+  "failure_write": "directional",
+  "mouth_gap": "gap",
+  "surprise_boost": 5.0,
+  "boost_writes": 3,
+  "heat_rule": "confidence",
+  "nudge": 4.0,
+  "boost_rule": "count",
+  "mouth_avoid": 3.0,
+  "avoid_keep": 0.8,
+  "explore_heat": 0.0,
+  "temperature": 0.003125
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 105,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 341.3
+}

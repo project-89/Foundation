@@ -9579,6 +9579,33 @@ Expectations (written before the run):
 4. Reported: first reward after the change (mean, worst), revision at 10, controls (the avoidance traces still reach
    the shuffled controls, 11.92).
 
+**d316 outcome** (2026-10-26; run-57ba4932a; results and log copied to studies/d316_temperature/; scored with the same
+script as the baseline, which reproduces it exactly):
+
+| T (x TEMP) | R1-R5 | new rule at 10 | first reward after change (mean / worst) | training success A / B | A after B (min) | B after B (min) | hop in life (range) | controls max |
+|---|---|---|---|---|---|---|---|---|
+| 0.05 (1; d312 baseline) | 16/16 each | 1.000 | 3.81 / 5 | 0.941 / 0.938 | 1.000 | 1.000 | 1.00 | 0.417 |
+| 0.025 (1/2) | 16/16 each | 1.000 | 3.56 / 5 | 0.942 / 0.925 | 1.000 | 1.000 | 0.99-1.00 | 0.521 |
+| 0.0125 (1/4) | 16/16 each | 1.000 | 3.75 / 5 | 0.927 / 0.921 | 1.000 | 1.000 | 1.00 | 0.444 |
+| 0.003125 (1/16) | 16/16 each | 1.000 | 3.94 / 5 | 0.880 / 0.886 | 0.979 | 0.951 | 0.82-0.95 | 0.465 |
+
+1. HOLDS: T 0.025 and 0.0125 pass R1-R5 16/16, A after B 1.000 on every seed.
+2. FAILS: training success over A does not rise as the noise falls. T 0.025 equals the baseline (0.942 vs 0.941) and
+   T 0.0125 is below it (0.927); at 1/16 it falls to 0.880 (per-seed range 0.858-0.911, below the baseline's mean on
+   every seed).
+3. The guess is wrong: nothing breaks at 1/16 of the noise (R1-R5 16/16, revision 1.000, restarts land right). What
+   softens is graded: training success (0.880), retention (A after B min 0.979, B after B min 0.951), and the in-life
+   hop chain (0.82-0.95 against 1.00 on every seed).
+4. Reported in the table. The first reward after the change drifts later as the noise falls (3.56, 3.75, 3.94), within
+   one trial and with the same worst (5); not claimed (the per-seed spread is 3-5). One shuffled control reaches 0.521
+   (T 0.025, seed 117, shuffled A); chance is 0.25, and the baseline's maximum was 0.417.
+**Reading:** at the Gate's scale the body's noise is not what limits the organism: halving or quartering it changes no
+rung, and taking it to 1/16 makes learning and retention slightly worse, not better. The likely job the noise still
+does, with the mouth's heat off: it moves a committed wrong answer and keeps writes and reads from repeating exactly
+(not tested here). The Gate's rungs are at ceiling in every arm, so the sweep can only show harm, and training
+success is the one unsaturated measure. Consequence: keep TEMP 0.05; the costs listed above (noisy writes, heated read,
+leak) are paid in places the Gate does not see, and the bank's limit is its wiring (11.93), not the noise.
+
 **11.93 addendum: how far a per-item bank reaches with slower units** (studies/d314_noise_horizon/scale_horizon.py; the
 orth world, one unit per item per rate, rates 3^0 ... 3^-k per time unit, 2 time units per item; T 0.05; lags to
 16,384; stopped by PID after the T 0.05 rows to keep the worker cap when d315-d316 launched: the T 0.0125 rows and the
