@@ -9263,3 +9263,8 @@ Claims (each judged once, on these 16 seeds, with the Gate's scorer and these th
 If C1-C4 and the null hold, the claim is "on fresh seeds, the physical organism with clean writes relearns a changed rule
 within 10 trials, specifically, and keeps R1-R4": the R5 rung earned at the development level, by the claim's threshold
 (and the Gate's all-seeds verdict reported as it falls). If any fails: recorded as failed, traced, no rerun.
+
+**d309's arm (01:40, before any d309 run):** 11.86 said "the arm d306 takes forward"; by 11.84's selection rule the arm
+taken forward is d305's n4_cb (11.87), so d309 = n4_cb with failure_write "reafferent", against d305's n4_cb on the same
+dev seeds. The expectations of 11.86 stand, against n4_cb: R1-R4 16/16; R5 within 2 seeds of 16/16 (>= 14/16); mean
+revision at 10 and 40 trials within 0.05 of 0.997 and 1.00; A after B and B after B >= 0.98; controls <= 0.45.
