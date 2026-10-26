@@ -9397,3 +9397,24 @@ from the harness into the body: a local anti-Hebbian product measured during a r
 reaf_eq_dir, measured_cut_removes) does what the projection did, on every dev seed, when exploration is helped by the
 avoidance coupling.** Without avoidance (d309) it lost 3 seeds to exploration; why the replay perturbs exploration
 there is owed (one seed traced, no perseveration found).
+
+**d311 outcome (03:41-04:21; dev seeds 105-120): neither expectation holds; no fresh-seed test.**
+
+| arm | R1-R4 | R5 | first reward: mean / worst | training success A / B | controls max |
+|---|---|---|---|---|---|
+| d305 n4_cb (counted boost) | 16/16 | 16/16 | 5.19 / 8 | 0.905 / 0.882 | 0.431 |
+| n4_gr (graded rate, no avoidance) | 16/16 | 13/16 | 5.19 / 11 | 0.959 / 0.948 | 0.417 |
+| d310 n4_gr_av (graded + avoidance 1) | 16/16 | 15/16 | 4.56 / 7 | 0.968 / 0.967 | 0.417 |
+| d310 n4_cb_av (avoidance 1) | 16/16 | 16/16 | 4.81 / 9 | 0.931 / 0.918 | 0.458 |
+| n4_cb_av3 (avoidance 3) | 16/16 | 16/16 | 4.75 / 7 | 0.933 / 0.920 | 0.472 |
+
+Expectations: 1 holds for n4_gr and FAILS for n4_cb_av3 (shuffled_A 0.472 on seed 112); 2 FAILS (n4_gr training success
+0.959 >= 0.95 holds, R5 13/16 < 15 fails); 3 FAILS (mean 4.75 > 4.3, worst 7 > 6). So no fresh-seed test (11.90's rule).
+**Readings.** (a) The graded rate's first-learning gain is its own (0.959 without avoidance, 0.968 with), but alone it
+revises less reliably within 10 trials (13/16): the counter's three strong writes right after an opening are what the
+10-trial budget uses, and the graded rule's first write after an opening is 3.8x, not 5x (GradedRate.graded_first_write).
+(b) Avoidance's strength hardly matters (1.0: 4.81, 3.0: 4.75), so the coupling is not acting as designed: damping a
+supercritical mouth's collective mode may not move its per-unit phases the way the read needs. Owed: a trace of the
+mouth's projections under avoidance. (c) Avoidance nudges the shuffled controls just over the null's line (0.451-0.472
+on seeds 111-112): its traces persist into the frozen evaluation of an organism whose failures carry no information;
+for any future claim the avoidance traces should be cleared before evaluation, or the null judged accordingly.
