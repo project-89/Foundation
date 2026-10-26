@@ -1,0 +1,50 @@
+2026-10-25 22:28:55 d304 starting
+32 jobs, 0 already done, 32 to run, 7 workers
+done conf_boost_R64_W64_controls_307.json (126.8s)
+done conf_boost_R64_W64_controls_310.json (127.0s)
+done conf_boost_R64_W64_controls_308.json (127.1s)
+done conf_boost_R64_W64_controls_305.json (127.1s)
+done conf_boost_R64_W64_controls_311.json (127.5s)
+done conf_boost_R64_W64_controls_309.json (127.9s)
+done conf_boost_R64_W64_controls_306.json (128.4s)
+done conf_boost_R64_W64_controls_314.json (123.0s)
+done conf_boost_R64_W64_controls_316.json (123.5s)
+done conf_boost_R64_W64_controls_315.json (124.0s)
+done conf_boost_R64_W64_controls_318.json (122.8s)
+done conf_boost_R64_W64_controls_312.json (124.9s)
+done conf_boost_R64_W64_controls_313.json (125.1s)
+done conf_boost_R64_W64_controls_317.json (124.4s)
+done conf_boost_R64_W64_controls_319.json (123.8s)
+done conf_boost_R64_W64_controls_320.json (123.8s)
+done conf_boost_R64_W64_life_307.json (334.9s)
+done conf_boost_R64_W64_life_305.json (337.6s)
+done conf_boost_R64_W64_life_309.json (338.2s)
+done conf_boost_R64_W64_life_308.json (338.7s)
+done conf_boost_R64_W64_life_306.json (340.0s)
+done conf_boost_R64_W64_life_311.json (340.4s)
+done conf_boost_R64_W64_life_310.json (341.9s)
+done conf_boost_R64_W64_life_315.json (337.1s)
+done conf_boost_R64_W64_life_314.json (338.0s)
+done conf_boost_R64_W64_life_312.json (343.0s)
+done conf_boost_R64_W64_life_313.json (342.0s)
+done conf_boost_R64_W64_life_316.json (340.4s)
+done conf_boost_R64_W64_life_317.json (334.4s)
+done conf_boost_R64_W64_life_318.json (335.3s)
+done conf_boost_R64_W64_life_319.json (326.2s)
+done conf_boost_R64_W64_life_320.json (327.5s)
+summary (mean [min-max] over seeds):
+  conf_boost controls                16 seeds  frozen_A 0.250 [0.201-0.326]  shuffled_A 0.245 [0.104-0.389]
+  conf_boost life                    16 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+== conf_boost
+== conf_boost ==
+  R1: 16/16 seeds pass -> PASSES (all seeds)
+  R2: 16/16 seeds pass -> PASSES (all seeds)
+  R3: 16/16 seeds pass -> PASSES (all seeds)
+  R4: 16/16 seeds pass -> PASSES (all seeds)
+  R5: 8/16 seeds pass -> fails
+  life: A [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.32, 0.22, 0.23, 0.2, 0.23, 0.28, 0.22, 0.22, 0.3, 0.25, 0.22, 0.25, 0.27, 0.24, 0.33]
+        B [1.0, 1.0, 0.91, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        revise new [0.04, 0.83, 1.0, 1.0, 0.08, 0.25, 0.38, 1.0, 1.0, 0.42, 1.0, 0.12, 0.17, 1.0, 0.58, 1.0] others [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] after restart new [0.04, 0.83, 1.0, 1.0, 0.08, 0.25, 0.38, 1.0, 1.0, 0.42, 1.0, 0.12, 0.17, 1.0, 0.58, 1.0] old [0.58, 0.04, 0.0, 0.0, 0.5, 0.58, 0.04, 0.0, 0.0, 0.0, 0.0, 0.67, 0.5, 0.0, 0.08, 0.0]
+        chain in life direct [0.53, 0.26, 0.28, 0.15, 0.33, 0.17, 0.28, 0.31, 0.07, 0.41, 0.08, 0.05, 0.1, 0.03, 0.26, 0.12] hop [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.32, 0.22, 0.23, 0.2, 0.23, 0.28, 0.22, 0.22, 0.3, 0.25, 0.22, 0.25, 0.27, 0.24, 0.33] shuffled A [0.26, 0.21, 0.19, 0.28, 0.21, 0.19, 0.28, 0.33, 0.21, 0.2, 0.1, 0.33, 0.39, 0.24, 0.24, 0.24] shuffled B [0.22, 0.43, 0.29, 0.19, 0.24, 0.17, 0.24, 0.23, 0.27, 0.28, 0.27, 0.24, 0.17, 0.17, 0.23, 0.2]
+2026-10-25 22:49:52 d304 finished

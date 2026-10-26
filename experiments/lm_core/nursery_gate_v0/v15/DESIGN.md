@@ -8990,3 +8990,21 @@ Clarification committed before any d304 result existed (22:33, 0 result files): 
 frozen_B, shuffled_A, shuffled_B and frozen_new_rule on each seed; the threshold stays 0.45. Dev values for the record
 (d302-d303, 80 control files): A/B controls up to 0.451 (one seed, already just over the line), frozen_new_rule up to
 0.417. So the null can fail by noise alone; if it does, it is reported as failed.
+
+**d304 outcome (22:29-22:50; fresh seeds 305-320, judged once): ALL CLAIMS HOLD.**
+
+| | result | threshold | verdict |
+|---|---|---|---|
+| C1: R1 / R2 / R3 / R4 | 16 / 16 / 16 / 16 of 16 | >= 15 each | holds |
+| C2: revision >= 0.70 within 40 trials | 14/16, mean 0.909 | >= 13, mean >= 0.85 | holds |
+| C3: others move < 0.10 and A after B >= 0.98, every seed | every seed (A after B 1.000 on all) | every seed | holds |
+| Null: every control accuracy <= 0.45 | maximum 0.43 | <= 0.45 | holds |
+| reported: R5 (10-trial budget) | 8/16 | (dev 6/16; expected 3-9) | not claimed |
+| reported: revision >= 0.7 at 10 / 20 trials | 8 / 11 of 16 (means 0.62 / 0.74) | | |
+
+Revision at 40 per seed: 1.00 1.00 1.00 1.00 0.12 0.96 0.79 1.00 1.00 1.00 1.00 0.67 1.00 1.00 1.00 1.00 (misses: 309 at
+0.12, 316 at 0.67). B after B ranges 0.910-1.000 (R4 passes on all 16). **CLAIM (development, narrowed as preregistered):
+on fresh seeds, the physical stack (directional failure write, physical evidence gate with protection above chance,
+quiet mouth, exploration heat graded by confidence, surprise-raised learning) keeps R1-R4 and revises a changed rule
+within 40 trials, specifically.** R5's 10-trial budget is not earned (8/16); the untried lever for it remains systematic
+exploration (11.71). Seed 309 is the case to trace next.
