@@ -8544,3 +8544,52 @@ spread near 1.3 rad, not 2). Populations: H 0.20-0.92, not >= 0.8 throughout (C1
 DISPERSION grows with t and leaks a coarse clock, so the decoder sometimes picks the right alias); J, E, G, R alike,
 0.3 at t = 20 rising to 0.6-0.9: the horizon, not aliasing, decides; J's repeat at 25 lies beyond it (C2, C3 fail as
 specified).
+
+**d299, corrected instruments (17:25-17:35).**
+- **B1 (coherent read; 1 = locked).** Complex coupling and real wire: unison 1.15; every other receiver frequency only
+  the fundamental's off-resonant tail, F/D (5: 0.21, 12.5: 0.41, 13.3: 0.27, 15: 0.20, 20: 0.09, 30: 0.05). Pulse
+  wire: unison 1.14, octave 20: 1.06, 30: 0.84 (locked to the emitter's 2nd and 3rd harmonics), 40: 0.36; the octave
+  below 0.18, the fifth 0.24, the fourth 0.27, the major third 0.43 (the unison tail). **Expectation holds:** harmonic
+  relations do nothing in today's physics; with a pulse-shaped signal a receiver answers at the emitter's harmonics,
+  and a single-mode receiver never at sub-harmonics or intervals.
+- **B2 (in-phase start; K = 0.005, calibrated: pulse unison plateau 0.025; widths at grid 0.0005, the floor about
+  0.0015).** Sine: 1:1 0.0105 (theory 2K = 0.010) and nothing else. Pulse: 1:1 0.0255, 2:1 0.0250, 3:2 0.0125, 4:3
+  0.0055, 5:3 0.0040, 5:4 0.0020; 7:4, 7:5, 8:5, 9:5, 9:8, 15:8 at or under the floor; 6:5 none. **Expectation holds:**
+  widths fall with p + q, the classical consonance order (unison, octave, fifth, fourth, major sixth, major third).
+  Coupled pulse oscillators pull an equal-tempered fifth to an exact 3:2 (1.4983 -> 1.49996) and an equal-tempered
+  fourth to an exact 4:3 (1.3348 -> 1.33334), but not the major third (1.2598) or sixth (1.6818); golden ratio and
+  sqrt 2 stay unlocked (1.6174, 1.4144). Sine coupling locks none of them.
+- **C2 (locked populations of 16).** Catastrophic fraction by t:
+
+  | set | 7 | 9 | 12 | 20 | 25 | 30 | 40 | 50 | 60 | 80 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | H harmonic (repeats at 6.3) | 0.23 | 0.66 | 0.80 | 0.89 | 0.93 | 0.95 | 0.98 | 0.94 | 0.97 | 0.98 |
+  | J just (repeats at 25.1) | 0.01 | 0.02 | 0.01 | 0.03 | 0.03 | 0.39 | 0.73 | 0.86 | 0.92 | 0.99 |
+  | E equal-tempered | 0.01 | 0.01 | 0.03 | 0.03 | 0.03 | 0.28 | 0.51 | 0.70 | 0.74 | 0.88 |
+  | G log-spaced | 0.00 | 0.01 | 0.00 | 0.02 | 0.03 | 0.04 | 0.10 | 0.18 | 0.38 | 0.71 |
+  | R random (drawn clustered, 3.5-5.9) | 0.01 | 0.00 | 0.01 | 0.07 | 0.06 | 0.23 | 0.53 | 0.66 | 0.74 | 0.81 |
+
+  C1 holds from t = 12 (0.23 and 0.66 at t = 7 and 9: the phases' dispersion leaks a coarse clock); C2 holds below
+  (0.03 to t = 25) and from t = 50, not at 30-40 (0.39, 0.73; the same leak); C3 holds against G (E between J and G at
+  30-50), not against R (E about equal to R, whose random draw clustered); C4 fails: G stays under 0.20 to t = 50, not
+  80 (the decoder breaks near 0.9 rad of relative spread), and R fails from t = 30. **The log-spaced bank is the best
+  clock by a wide margin**; repeats from simple ratios alias exactly where the Lean theorem puts them.
+- **Lean: FrequencyChannels.lean** (standard axioms only): `detuned_drive_bounded` (an off-band drive's total push is
+  at most 2 K/|D|, however long), `resonant_drive` (K T at resonance), `forced_response_le` (the F/D law),
+  `harmonic_bank_recurs`, `joint_recurrence_rational`, `irrational_never_recurs`. Not yet integrated (with
+  AnswerBalance, after d298).
+
+**What d299 says.** Pitch helps in three ways and costs one.
+1. **An address.** Frequency bands are a second key dimension: memories in different bands stop competing (A2), at a
+   bandwidth set by the drive (A1, Lean). The cue must carry its band: from the input, or from context (a context
+   rhythm setting the carrier, a candidate bridge to the slow bank).
+2. **A clock.** A bank of detuned units started together encodes elapsed time; log-spaced, inharmonic frequencies are
+   best; the horizon is thermal (single units 5-10 time units, locked populations of 16 about 50).
+3. **Harmonic association, only with overtones.** Simple ratios couple oscillators whose signals are pulse-shaped,
+   in consonance order (B1, B2); today's sinusoidal units with complex coupling ignore them. To use harmonics for
+   sympathetic awakening or chord-like compound memories, the units need a waveform with overtones or a coupling
+   nonlinearity that makes them (Large's gradient-frequency networks are Stuart-Landau oscillators with such terms).
+**The cost:** detuning leaves the single energy landscape equilibrium propagation needs, unless each learning circuit
+stays inside one band (bands that do not talk each keep their own landscape).
+**Harmonics are a dial, not a good or a bad:** consonant ratios where oscillators should interact (association,
+binding), inharmonic ratios where they should stay independent (channels, clocks, the slow bank's frequencies).

@@ -186,7 +186,7 @@ def pulse_coeffs(kappa, nmax):
     return np.array([iv(n, kappa) / iv(1, kappa) for n in range(1, nmax + 1)])
 
 
-def part_b1(seed=0, trials=16, steps=600, K=1.0, emitter=10.0, kappa=4.0):
+def part_b1(seed=0, trials=16, steps=600, K=1.0, emitter=10.0, kappa=4.0, window=300):
     rng = np.random.default_rng(seed)
     omegas = np.arange(2.0, 42.01, 0.25)
     rel = pulse_coeffs(kappa, 8)
@@ -200,16 +200,23 @@ def part_b1(seed=0, trials=16, steps=600, K=1.0, emitter=10.0, kappa=4.0):
         w = cnoise(rng, (len(omegas), trials))
         ds = [(c, n * emitter - omegas[:, None]) for n, c in comps]
         ints = [step_integral(d) for _, d in ds]
+        coh = np.zeros((len(ds), len(omegas)), complex)
         for s in range(steps):
             t = s * DT
             drive = sum(c * np.exp(1j * d * t) * I for (c, d), I in zip(ds, ints))
             w = w + DT * hidden_drift(w) + drive + cnoise(rng, w.shape)
             a = np.abs(w)
             w = np.where(a > AMP_MAX, w * AMP_MAX / np.maximum(a, 1e-12), w)
-        out["lit"][name] = (np.abs(w) > LIT_UNIT).mean(1).tolist()
+            if s >= steps - window:
+                for j, (c, d) in enumerate(ds):
+                    coh[j] += (w * np.exp(-1j * d * t)).mean(1)
+        coh = np.abs(coh / window)                       # coherent response locked to each drive component
+        out["lit"][name] = coh.max(0).tolist()           # (kept under "lit": the strongest locked response)
+        out.setdefault("locked_to", {})[name] = [int(comps[j][0]) for j in coh.argmax(0)]
     probes = {"5 (octave below)": 5.0, "10 (unison)": 10.0, "12.5 (major third)": 12.5, "13.33 (fourth)": 40 / 3,
               "15 (fifth)": 15.0, "20 (octave)": 20.0, "30 (octave + fifth)": 30.0, "40 (two octaves)": 40.0}
     out["at"] = {k: {name: float(np.interp(v, omegas, out["lit"][name])) for name in couplings} for k, v in probes.items()}
+    out["read"] = "coherent response, max over drive components; responds when >= 0.526"
     return out
 
 
@@ -227,13 +234,13 @@ def b2_functions(case, kappa):
     return Z, S
 
 
-def staircase(case, K, rhos, kappa=6.0, D=1e-5, T=2000.0, dt=0.02, burn=200.0, seed=0):
+def staircase(case, K, rhos, kappa=6.0, D=1e-5, T=2500.0, dt=0.02, burn=500.0, seed=0):
     rng = np.random.default_rng(seed)
     Z, S = b2_functions(case, kappa)
     n = len(rhos)
     w1, w2 = 1.0, np.asarray(rhos, float)
-    th1 = rng.uniform(0, 2 * np.pi, n)
-    th2 = rng.uniform(0, 2 * np.pi, n)
+    th1 = np.zeros(n)                       # both set off together by one event (in phase)
+    th2 = np.zeros(n)
     sq = math.sqrt(2 * D * dt)
     nb, steps = int(burn / dt), int(T / dt)
     for s in range(steps):
@@ -249,32 +256,27 @@ def staircase(case, K, rhos, kappa=6.0, D=1e-5, T=2000.0, dt=0.02, burn=200.0, s
 RATIOS = [(1, 1), (2, 1), (3, 2), (4, 3), (5, 3), (5, 4), (6, 5), (7, 4), (7, 5), (8, 5), (9, 5), (9, 8), (15, 8)]
 
 
-def plateaus(rhos, W, tol=4e-4):
+def plateaus(rhos, W, tol=4e-4, reach=0.03):
+    """For each p:q, the longest contiguous run of natural ratios within `reach` of p/q whose observed ratio is p/q."""
     rhos = np.asarray(rhos); W = np.asarray(W)
     step = rhos[1] - rhos[0]
     res = {}
     for p, q in RATIOS:
         r = p / q
-        ok = np.abs(W - r) < tol
-        i0 = int(np.argmin(np.abs(rhos - r)))
-        if not ok[i0]:
-            res[f"{p}:{q}"] = 0.0
-            continue
-        lo = i0
-        while lo > 0 and ok[lo - 1]:
-            lo -= 1
-        hi = i0
-        while hi < len(ok) - 1 and ok[hi + 1]:
-            hi += 1
-        res[f"{p}:{q}"] = float((hi - lo + 1) * step)
+        ok = (np.abs(W - r) < tol) & (np.abs(rhos - r) <= reach)
+        best = run = 0
+        for x in ok:
+            run = run + 1 if x else 0
+            best = max(best, run)
+        res[f"{p}:{q}"] = float(best * step)
     return res
 
 
 def part_b2_calibrate():
     rhos = np.arange(0.95, 1.05, 0.0005)
     rows = []
-    for K in (0.005, 0.01, 0.02, 0.04):
-        W = staircase("pulse", K, rhos, T=1000.0)
+    for K in (0.0025, 0.005, 0.01, 0.02):
+        W = staircase("pulse", K, rhos, T=1500.0)
         rows.append({"K": K, "unison_width": plateaus(rhos, W)["1:1"]})
         print("  B2 calibration", rows[-1], flush=True)
     good = [r for r in rows if 0.02 <= r["unison_width"] <= 0.04]
@@ -308,7 +310,7 @@ CLOCK_SETS = {
 CLOCK_TIMES = [1, 2, 3, 5, 7, 9, 12, 15, 20, 25, 30, 40, 50, 60, 80]
 
 
-def part_c(trials=200, pop=16, seed=0, tmax_grid=100.0):
+def part_c(trials=200, pop=16, seed=0, tmax_grid=100.0, couple=0.0):
     rng = np.random.default_rng(seed)
     names = list(CLOCK_SETS)
     om = np.array([[0.0] + CLOCK_SETS[k] for k in names])                       # (sets, 7): reference first
@@ -318,7 +320,10 @@ def part_c(trials=200, pop=16, seed=0, tmax_grid=100.0):
     phases = {}
     for s in range(1, int(round(max(CLOCK_TIMES) / DT)) + 1):
         a2 = (z * z.conj()).real
-        z = (z + DT * (1 - a2) * z) * rot + cnoise(rng, z.shape)
+        push = (1 - a2) * z
+        if couple:
+            push = push + couple * (z.mean(-1, keepdims=True) - z)              # a locked population
+        z = (z + DT * push) * rot + cnoise(rng, z.shape)
         if s in rec_steps:
             t = rec_steps[s]
             phases[t] = (np.angle(z.mean(-1)), np.angle(z[..., 0]))             # population, single unit
@@ -373,11 +378,16 @@ if __name__ == "__main__":
     if what in ("B1", "all"):
         r = part_b1(); save("B1", r)
         for k, v in r["at"].items():
-            print(f"B1 receiver at {k}: " + "  ".join(f"{n} {x:.2f}" for n, x in v.items()), flush=True)
+            print(f"B1 receiver at {k}: coherent " + "  ".join(f"{n} {x:.2f}" for n, x in v.items()), flush=True)
     if what in ("B2cal", "all"):
         r = part_b2_calibrate(); save("B2cal", r); print("B2 calibration chosen", r["chosen"], flush=True)
     if what in ("B2", "all"):
         save("B2", part_b2(load("B2cal")["chosen"]["K"]))
+    if what in ("C2",):
+        r = part_c(couple=2.0); save("C2", r)
+        for key, rows in r["results"].items():
+            if key.startswith("population"):
+                print(f"C2 {key:28s} " + " ".join(f"{row['t']}:{row['catastrophic']:.2f}" for row in rows), flush=True)
     if what in ("C", "all"):
         r = part_c(); save("C", r)
         for key, rows in r["results"].items():
