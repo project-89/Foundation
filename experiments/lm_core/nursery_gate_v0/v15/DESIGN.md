@@ -9386,3 +9386,14 @@ Expectations (written before any d311 run):
 3. n4_cb_av3: the first reward after the change at trial <= 4.3 on average and never after trial 6; R5 >= 15/16.
 If 2 holds, n4_gr goes to fresh seeds 337-352 with the graded rate's first-learning gain and R5 as claims (11.91, written
 before that run). If 3 holds too, n4_cb_av3's exploration speed is tested on the same fresh seeds as a second arm.
+
+**d309b outcome (03:19-03:41; dev seeds 105-120): with avoidance, the measured failure write is equivalent.**
+n4_cb_av_reaf: R1-R5 16/16 (the Gate's all-seeds R5 verdict passes), new rule at 10 / 20 / 40 trials 1.000 / 1.000 /
+1.000 on every seed, others 0.000, A after B 1.000, B after B >= 0.993, controls <= 0.417, training success 0.929 /
+0.914. Against d310's n4_cb_av (computed cut): R5 16 vs 16, mean at 10 trials 1.000 vs 0.997: the expectation
+(equivalent within noise) HOLDS. Reported, not expected: the first reward after the change came at trial 4.12 on
+average, never after 6 (d310 n4_cb_av: 4.81, worst 9; d305 n4_cb: 5.19, worst 8). **The directional failure write moves
+from the harness into the body: a local anti-Hebbian product measured during a replay of the act (ReafferentCut.lean:
+reaf_eq_dir, measured_cut_removes) does what the projection did, on every dev seed, when exploration is helped by the
+avoidance coupling.** Without avoidance (d309) it lost 3 seeds to exploration; why the replay perturbs exploration
+there is owed (one seed traced, no perseveration found).
