@@ -8986,3 +8986,7 @@ Claims (each judged once, on these 16 seeds, with the Gate's scorer and these th
 - Reported, not claimed: R5 (10-trial budget; dev 6/16, expected 3-9/16), revision at 10 and 20 trials.
 If C1-C3 hold: the claim is "on fresh seeds, the physical stack keeps R1-R4 and revises a changed rule within 40
 trials, specifically", a development claim; R5 is not earned. If any fails: recorded as failed, traced, no rerun.
+Clarification committed before any d304 result existed (22:33, 0 result files): "every control accuracy" means frozen_A,
+frozen_B, shuffled_A, shuffled_B and frozen_new_rule on each seed; the threshold stays 0.45. Dev values for the record
+(d302-d303, 80 control files): A/B controls up to 0.451 (one seed, already just over the line), frozen_new_rule up to
+0.417. So the null can fail by noise alone; if it does, it is reported as failed.
