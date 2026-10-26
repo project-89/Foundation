@@ -9312,3 +9312,25 @@ Expectations (written before any d310 run):
 3. n4_gr_av: R5 >= 15/16, and training success over A on average no more than 0.01 below n4_cb's 0.905.
 If 2 holds: n4_cb_av goes to fresh seeds (337-352, to be checked) with R5 and exploration speed as claims.
 d306 (the nudge-8 avoidance arms, paused after 7 of 64 jobs) resumes after d310.
+
+## 11.89 Stage 2 of the slow bank: keys with context columns (design; nothing run; for 2026-10-26)
+
+What d307c settles: a bank driven by the hidden units (what was recognized) keeps a clean record of what came when, 32
+items back, in the living organism. Stage 2 lets that record shape learning (11.76 tests 3-4; RESONANT_ORGANISM.md's
+"context-shaped learning").
+- **Coupling.** Each register's key gets bank columns: hidden unit k receives sum_q K_b[k, q] bank_q besides its sensory
+  key (a new block hidden_from_bank in the step loop, the bank's state already lives there). The bank stays read-only
+  toward the senses and the mouth.
+- **Learning.** The Hebbian trace that tunes a lit register's sensory key (dynamics.py, THE HEBBIAN TRACE) tunes its bank
+  columns the same way (d trace / dt = rate w_k conj(bank_q), normalized per unit), so a register's key becomes
+  conjunctive: this cue, in this context.
+- **Familiarity.** The race's live match (keys.key_match, familiarity="race") then compares [cue, w_b x bank] with the
+  key: the same cue in a different context matches less, and past the acceptance bar it is NEW, so it gets its own
+  register and its own answer. w_b (the context's weight against the cue) is the design knob: 0 is today's organism.
+- **The loop.** Hidden units drive the bank and the bank drives hidden units: item -> context -> item, Howard and
+  Kahana's temporal context model. The bank's gain must keep this loop below runaway (a gain condition, owed: Lean).
+- **Tests, in order.** (1) w_b = 0 with the columns present: bit-identical behaviour (twin). (2) A context world: cues X,
+  Y whose rewarded action depends on the cue BEFORE them (P or Q); today's organism cannot exceed 0.5 on it (one register,
+  one answer per cue); with context columns, >= 0.9 expected; nulls: bank frozen (no context), bank shuffled across
+  events. (3) Michael's sequences (A->B->C->D, Z->A->B->Y, X->B->C->E) as next-item prediction. (4) The Gate with
+  context columns on: R1-R5 must not move.
