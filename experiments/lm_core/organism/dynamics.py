@@ -159,7 +159,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            feedforward_floor, key_row_norms, plasticity, key_length, key_weight, feedback_scale, tuned,
            use_sensory_from_hidden, use_mouth_from_hidden, use_hidden_from_sensory, use_hidden_from_mouth,
            mouth_from_mouth, use_mouth_from_mouth,
-           bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank):
+           bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank, bank_reads_hidden):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -175,7 +175,8 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
 
     With use_bank, the slow bank (organism.py, THE SLOW BANK) advances each step too, driven by the sensory units:
         bank_q <- bank_q + dt (-bank_rate_q bank_q + sum_j bank_in[q, j] w_j) + bank_sd_q (noise), clipped at bank_cap.
-    It reads the senses and pushes nothing back (until keys are given bank columns).
+    j runs over the sensory units, or (bank_reads_hidden) over the simulated hidden units. It pushes nothing back
+    (until keys are given bank columns).
 
     Every `record_every` steps (counted from the start of the run, `steps_before` steps ago) the state is copied into
     `records`. Returns the number of records written so far.
@@ -203,8 +204,12 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
             if use_bank:
                 for q in range(bank_state.shape[1]):
                     acc = 0j
-                    for j in range(n_sensory):
-                        acc += bank_in[q, j] * state[b, j]
+                    if bank_reads_hidden:
+                        for j in range(n_hidden):
+                            acc += bank_in[q, j] * state[b, first_hidden + j]
+                    else:
+                        for j in range(n_sensory):
+                            acc += bank_in[q, j] * state[b, j]
                     zq = (bank_state[b, q] + dt * (acc - bank_rate[q] * bank_state[b, q])
                           + bank_sd[q] * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
                     aq = abs(zq)
@@ -452,7 +457,9 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     use_bank = getattr(substrate, "bank_state", None) is not None
     if use_bank:                                     # the slow bank (organism.py, THE SLOW BANK)
         bank_state = np.ascontiguousarray(substrate.bank_state, dtype=np.complex128).copy()
-        bank_in = np.ascontiguousarray(substrate.bank_in, dtype=np.complex128)
+        bank_reads_hidden = bool(getattr(substrate, "bank_reads_hidden", False))
+        bank_in = substrate.bank_in[:, hidden - first_hidden] if bank_reads_hidden else substrate.bank_in
+        bank_in = np.ascontiguousarray(bank_in, dtype=np.complex128)
         bank_rate = np.ascontiguousarray(substrate.bank_rate, dtype=np.float64)
         bank_sd = np.sqrt(2.0 * float(substrate.bank_temperature) * bank_rate * DT)   # heavy: stationary variance T
         bank_cap = float(substrate.bank_cap)
@@ -461,6 +468,7 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         bank_in = np.zeros((1, 1), dtype=np.complex128)
         bank_rate = bank_sd = np.zeros(1)
         bank_cap = 1.0
+        bank_reads_hidden = False
     no_bank_noise = np.zeros((1, 2, 1, 1))
 
     # Run, CHUNK steps of pre-drawn noise at a time.
@@ -482,7 +490,8 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
                             bool(substrate.sensory_hidden_scale != 0.0 and substrate.sensory_feedback_scale != 0.0),
                             bool(substrate.mouth_hidden_scale != 0.0), bool(substrate.sensory_hidden_scale != 0.0),
                             bool(substrate.mouth_hidden_scale != 0.0), mouth_from_mouth, use_mouth_from_mouth,
-                            bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank)
+                            bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank,
+                            bank_reads_hidden)
         done += n
     if use_bank:
         substrate.bank_state = bank_state

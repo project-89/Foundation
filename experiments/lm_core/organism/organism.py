@@ -432,6 +432,10 @@ BANK_RATES = (1.0, 1 / 3, 1 / 9, 1 / 27, 1 / 81, 1 / 243)  # per presentation
 PRESENTATION_TU = 33.0      # one learning presentation, in time units (v15 timing: 100 + 800 + 800 + 2 x 800 steps)
 BANK_GAIN = 1.0 / 32.0      # input gain: a presentation's clamped 32 time units deposit about the senses' amplitude
 BANK_CAP = 16.0             # 8x a deposit (the senses' amplitude under the clamp is about 2)
+BANK_SOURCES = ("senses", "hidden")    # what drives the bank: the raw senses, or the hidden units (what was recognized:
+#                                        the lit register; the same item gives the same deposit; d307b, 11.85)
+BANK_GAIN_HIDDEN = 0.2      # a lit register (two units at about 2.2) projects about 0.28 on a unit-norm pattern over the
+#                             128 hidden units, against about 1.8 from the senses: about 6.6x the senses' gain
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
 TRACE_RATE = 4.0            # the Hebbian trace's rate (dynamics.py)
 
@@ -494,6 +498,7 @@ class Organism:
     avoid_keep = 0.8
     boost_rule = "count"
     bank = 0
+    bank_source = "senses"
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
@@ -503,7 +508,8 @@ class Organism:
                  collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3,
                  gate_protects="mature", evidence="cusum", protect="graded", failure_write="whole",
                  explore_heat=0.0, heat_rule="surprise", nudge=NUDGE,
-                 mouth_avoid=0.0, avoid_keep=0.8, boost_rule="count", bank=0, bank_cap=BANK_CAP):
+                 mouth_avoid=0.0, avoid_keep=0.8, boost_rule="count", bank=0, bank_cap=BANK_CAP,
+                 bank_source="senses", bank_gain=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -558,8 +564,12 @@ class Organism:
         # The living substrate, born in a random state (drawn from the body's own generator) and never reset.
         self.substrate = Substrate(body, random_start_state(body.rng, 1, body.n_units))
         self.bank = int(bank)
+        if bank_source not in BANK_SOURCES:
+            raise ValueError(f"bank_source must be one of {BANK_SOURCES}, not {bank_source!r}")
+        self.bank_source = bank_source
         if self.bank:
-            self._grow_bank(self.bank, float(bank_cap), seed, tag)
+            gain = (BANK_GAIN if bank_source == "senses" else BANK_GAIN_HIDDEN) if bank_gain is None else float(bank_gain)
+            self._grow_bank(self.bank, float(bank_cap), seed, tag, gain)
         if selection == "physical":
             self.substrate.feedforward_gain = feedforward_gain
             self.substrate.feedforward_floor = feedforward_floor
@@ -904,17 +914,18 @@ class Organism:
         self.filing.count_event("avoiding_recalls")
         return M
 
-    def _grow_bank(self, n_units, cap, seed, tag):
+    def _grow_bank(self, n_units, cap, seed, tag, gain=None):
         """THE SLOW BANK (above): n_units bank units, an equal share at each of BANK_RATES (per presentation), each
         driven by the senses through a fixed random unit-norm pattern at BANK_GAIN; heavy noise at TEMP; capped."""
         if n_units % len(BANK_RATES):
             raise ValueError(f"bank must be a multiple of {len(BANK_RATES)} (an equal share per rate)")
         rng = np.random.default_rng([0 if seed is None else int(seed), 505, int(tag)])
-        width = self.body.width
+        width = self.body.width if self.bank_source == "senses" else self.body.n_units - self.body.first_hidden
         patterns = rng.standard_normal((n_units, width)) + 1j * rng.standard_normal((n_units, width))
         patterns /= np.linalg.norm(patterns, axis=1, keepdims=True)
         sub = self.substrate
-        sub.bank_in = BANK_GAIN * patterns.conj()
+        sub.bank_in = (BANK_GAIN if gain is None else gain) * patterns.conj()
+        sub.bank_reads_hidden = self.bank_source == "hidden"
         sub.bank_rate = np.repeat(np.asarray(BANK_RATES, float), n_units // len(BANK_RATES)) / PRESENTATION_TU
         sub.bank_cap, sub.bank_temperature = float(cap), TEMP
         sub.bank_state = np.zeros((1, n_units), dtype=np.complex128)

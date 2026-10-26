@@ -5,7 +5,10 @@ cues, then a KEY (cue X or cue Y, at random), then the same 32 filler cues every
 recorded: the bank, the senses, the hidden units. A ridge readout (2-fold, alternating events) says from each record
 whether the key was X or Y. The senses and hidden units are the organism's own memory without the bank (the control).
 
-usage: python3 probe.py SEED N_EVENTS OUT.json [clean]
+usage: python3 probe.py SEED N_EVENTS OUT.json [clean] [hidden]
+  hidden: d307c. The organism first learns sets A and B by reward (the Gate's protocol, 96 presentations per cue); the
+  bank listens to the hidden units (bank_source "hidden": what was recognized); the keys are two B cues and the prefix
+  and fillers come from the other ten trained cues.
   clean: every presentation is the cue's exact code with every sensory unit visible (d307b: is the world's presentation
   noise, a third of the units masked and kappa-4 phase jitter, what limits the bank in situ?)
 """
@@ -37,12 +40,24 @@ def decode(X, y):
     return best
 
 
-def main(seed, n_events, out_path, clean=False):
+def main(seed, n_events, out_path, clean=False, hidden=False):
     world = gate.make_bandit_world(seed, width=64)
-    org = gate.make_organism(CFG, world, seed)
+    cfg = dict(CFG, bank_source="hidden") if hidden else CFG
+    org = gate.make_organism(cfg, world, seed)
     rng = np.random.default_rng([seed, 307])
     vocab = list(range(24))                      # the A24 pool
     X_cue, Y_cue = 24, 25                        # two B cues as the keys
+    trained = None
+    if hidden:
+        trained = {}
+        trng = np.random.default_rng([seed, 7])
+        trained["A"] = gate.train(org, world, world.cues("A"), gate.PER_CUE, trng)
+        trained["B"] = gate.train(org, world, world.cues("B"), gate.PER_CUE, trng)
+        trained["A_after_B"], _ = gate.evaluate(org, world, "A", 0, gate.EVAL_REPS)
+        trained["B_after_B"], _ = gate.evaluate(org, world, "B", 1, gate.EVAL_REPS)
+        print("trained", trained, flush=True)
+        X_cue, Y_cue = world.cues("B")[0], world.cues("B")[1]
+        vocab = world.cues("A") + world.cues("B")[2:]
     fillers = [int(c) for c in rng.choice(vocab, size=max(LAGS))]
     first_hidden = org.body.first_hidden
     rec = {k: {j: [] for j in LAGS} for k in ("bank", "senses", "hidden")}
@@ -74,7 +89,8 @@ def main(seed, n_events, out_path, clean=False):
         if (e + 1) % 20 == 0:
             print(f"{e + 1}/{n_events} events, {time.time() - t0:.0f}s", flush=True)
     y = np.array(keys, float)
-    out = {"seed": seed, "events": n_events, "lags": LAGS, "clean": clean, "acc": {}}
+    out = {"seed": seed, "events": n_events, "lags": LAGS, "clean": clean, "hidden": hidden, "trained": trained,
+           "acc": {}}
     for name in rec:
         out["acc"][name] = [decode(np.array(rec[name][j]), y) for j in LAGS]
         print(name.ljust(7), " ".join(f"{j}:{a:.2f}" for j, a in zip(LAGS, out["acc"][name])), flush=True)
@@ -85,4 +101,4 @@ def main(seed, n_events, out_path, clean=False):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], clean=len(sys.argv) > 4 and sys.argv[4] == "clean")
+    main(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3], clean="clean" in sys.argv[4:], hidden="hidden" in sys.argv[4:])

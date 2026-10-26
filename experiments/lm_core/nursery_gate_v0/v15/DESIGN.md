@@ -9194,3 +9194,15 @@ the bank decodes >= 0.95 at every lag to 32; the senses and hidden units stay <=
 that a bank driven by the raw senses records the world's noise along with its items; driving it from what the organism
 RECOGNIZED (the lit register: the same item, the same deposit) is the retrieved-context design (Howard and Kahana's
 temporal context model, 2002) and the next build step.
+
+**d307b outcome (00:59-01:12; clean presentations): the hypothesis holds.** Bank: 1.00 at lags 1-12, 0.99 at 16, 0.97 at
+24, 0.94 at 32 (expectation ">= 0.95 at every lag" misses at lag 32 by 0.01; recorded as such); senses and hidden units
+0.47-0.58 at every lag. **Built into the living organism, the slow bank separates histories 32 items back, as the
+standalone calculation said; what limited d307 is the world's presentation noise reaching it through the raw senses.**
+
+**d307c** (expectations written before the run; probe.py hidden). Retrieved context: the organism first learns A and B by
+reward (96 presentations per cue), the bank listens to the hidden units (bank_source "hidden", gain 0.2: what was
+recognized, the same item the same deposit), presentations are the world's noisy ones again; keys = two B cues, prefix
+and fillers from the other ten trained cues. Expectations: the bank decodes >= 0.85 at lag 16 and >= 0.75 at lag 32
+(d307, senses-driven with noise: 0.67 and 0.65); the senses and hidden units stay <= 0.65. Reported: the bank's
+amplitude by rate (the gain is a first guess).
