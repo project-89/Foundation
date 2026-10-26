@@ -9206,3 +9206,8 @@ recognized, the same item the same deposit), presentations are the world's noisy
 and fillers from the other ten trained cues. Expectations: the bank decodes >= 0.85 at lag 16 and >= 0.75 at lag 32
 (d307, senses-driven with noise: 0.67 and 0.65); the senses and hidden units stay <= 0.65. Reported: the bank's
 amplitude by rate (the gain is a first guess).
+
+**How the fresh-seed arm is chosen (written 01:15, before any d306 result; d305 partly in: n8_cb R5 14/16, n4_cb 12/12
+of the seeds done).** The arm taken to fresh seeds 321-336 is the d305/d306 arm with the most R5 passes on dev seeds
+105-120; ties go to the simpler organism (fewer mechanisms: no avoidance before avoidance; the counted boost before the
+graded one; nudge 4 before 8 only if equal otherwise). One arm only; its R5 is the primary claim.
