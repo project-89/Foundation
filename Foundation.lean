@@ -295,4 +295,9 @@ import Foundation.Rung0_Substrate.AnswerBalance
 import Foundation.Rung0_Substrate.FrequencyChannels
 import Foundation.Rung0_Substrate.ExplorationHeat
 import Foundation.Rung0_Substrate.ReadInNoise
+import Foundation.Rung0_Substrate.NudgeNoise
+import Foundation.Rung0_Substrate.HeavyReadIn
+import Foundation.Rung0_Substrate.ModeDamping
+import Foundation.Rung0_Substrate.ReafferentCut
+import Foundation.Rung0_Substrate.RetrievedContext
 import Foundation.FrozenRootFlags
