@@ -9578,3 +9578,19 @@ Expectations (written before the run):
    repeats a read, a restart that lands the same way), visible in R3, R5 or the first reward after the change.
 4. Reported: first reward after the change (mean, worst), revision at 10, controls (the avoidance traces still reach
    the shuffled controls, 11.92).
+
+**11.93 addendum: how far a per-item bank reaches with slower units** (studies/d314_noise_horizon/scale_horizon.py; the
+orth world, one unit per item per rate, rates 3^0 ... 3^-k per time unit, 2 time units per item; T 0.05; lags to
+16,384; stopped by PID after the T 0.05 rows to keep the worker cap when d315-d316 launched: the T 0.0125 rows and the
+4-copy row were not run).
+
+| units per row (slowest time constant) | 256 | 1,024 | 4,096 | 16,384 | horizon (>= 0.75) |
+|---|---|---|---|---|---|
+| 6 (122 items: today's rates) | 0.92 | 0.52 | 0.49 | 0.50 | 256 |
+| 8 (1,094 items) | 1.00 | 1.00 | 0.60 | 0.50 | 1,024 |
+| 10 (9,842 items) | 1.00 | 1.00 | 1.00 | 0.99 | >= 16,384 |
+
+Each pair of slower rates multiplies the reach by about 9 at the organism's temperature: the slowest rate, not the noise,
+is the limit at these spans, and the 1/t ceiling (TraceInformation) is not yet binding for a single deposit of about 18x
+the noise's amplitude. What falls with age is the precision of WHEN (a binary key here; naming the exact lag among many
+is the harder task: d301, 11.78).
