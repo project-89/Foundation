@@ -9008,3 +9008,63 @@ on fresh seeds, the physical stack (directional failure write, physical evidence
 quiet mouth, exploration heat graded by confidence, surprise-raised learning) keeps R1-R4 and revises a changed rule
 within 40 trials, specifically.** R5's 10-trial budget is not earned (8/16); the untried lever for it remains systematic
 exploration (11.71). Seed 309 is the case to trace next.
+
+## 11.83 Seed 309, and the teaching signal is mostly noise (trace; write measurement; d305 expectations committed before the run)
+
+**The trace** (d304 organism, seeds 309, 316 and 305; the same lives; scratchpad night/trace304.py). On all three the
+gate opens on the second revision trial and clears the old answer (the register's push along it goes 1.1-1.2 -> 0.0).
+The difference is what a rewarded write does afterwards:
+- 305 (revised, 1.00 at 40): the new action is found at trial 4, and its push grows 0.04 -> 0.17 -> 0.31 -> 0.54 over
+  the following rewards, slowly and unevenly.
+- 309 (0.12 at 40): the new action is found at trial 10 (boosted write) and again at 12, 29 and 31, but the register's
+  push along it goes 0.12 -> 0.05 -> 0.06 -> 0.02 -> 0.04: the rewarded writes land along OTHER actions (trial 10 adds
+  0.10 along action 1 and 0.05 along action 3, and takes 0.07 off the rewarded action 2). Each failure then cuts
+  whatever was written. The answer never forms.
+- 316 (0.67 at 40): no try of the new action until trial 24 (the reads in trials 3-23: old action 3 ten times, 1 six
+  times, 0 four times, 2 never); then the same slow build.
+
+**The rewarded write, measured** (scratchpad night/snr_probe.py). At the first rewarded revision trial, the organism is
+copied just before its write and the equilibrium-propagation measurement is repeated 8 times from that state with
+different noise, at several nudge sizes. Signal = the push the MEAN write adds along the rewarded action (per unit
+learning rate); noise = the rms size of a single write's deviation from that mean.
+
+| seed | nudge | signal along the rewarded action | mean write along the other 3 actions | noise (norm) |
+|---|---|---|---|---|
+| 309 | 1 (v15) | 0.42 | 0.17 0.20 0.24 | 4.90 |
+| 309 | 2 / 4 / 8 / 16 | 0.40 / 0.37 / 0.36 / 0.36 | at nudge 8: 0.05 0.03 0.02 | 2.43 / 1.22 / 0.62 / 0.34 |
+| 316 | 1 (v15) | 0.24 | 0.27 0.30 0.34 | 4.62 |
+| 316 | 8 | 0.33 | 0.04 0.04 0.05 | 0.56 |
+| 305 | 1 (v15) | 0.40 | 0.62 0.14 0.49 | 5.20 |
+| 305 | 8 | 0.35 | 0.10 0.07 0.06 | 0.65 |
+
+**Why** (derivation; Lean owed). The nudge on each mouth unit is NUDGE / width = 1/64. A mouth unit of amplitude r
+about 1 pushed by F at temperature T has the phase law exp(kappa cos phi), kappa = F r / T (ExplorationHeat.kappa):
+kappa = 0.016 / 0.05 = 0.3, so the nudge barely moves the mouth's phase. The two learning runs then differ mainly by
+their thermal noise, and the write divides that difference by 2 NUDGE. While the mouth's response is linear in the nudge
+(small kappa), the signal is independent of NUDGE and the noise falls as 1 / NUDGE: exactly what the table shows
+(4.90, 2.43, 1.22, 0.62, 0.34). The response saturates only mildly by NUDGE 8 (kappa 2.5; signal 0.42 -> 0.36). The
+symmetric pair (toward and away) cancels the estimator's first-order bias, so its bias grows only as NUDGE^2 (Laborieux
+et al. 2021, symmetric nudging); with thermal noise the best nudge is finite, not small: mean squared error = bias^2
+(~ NUDGE^4) + variance (~ 1 / NUDGE^2), minimized where they balance. **At v15's nudge a single write is about 12x more
+noise than signal (norm), and its push along any one wrong action is as large as along the right one.** Every memory
+the organism has made was learned through this noise; averaging over many trials let the signal through. Revision has
+only a few rewarded writes, so one bad write decides it: seed 309. This also predicts part of the leak (11.79): each
+noisy write leaves a random push along every action in every register it touches.
+
+**The setting.** `Organism(nudge=...)` (default 1.0 = v15, bit-identical: twin tests). Nothing else changes.
+
+**d305** (development, no claim; Gate life and controls, 64 registers, width 64, v15 timing, dev seeds 105-120, 7
+workers; the d303 conf_boost runs are the nudge-1 baseline on the same seeds and code):
+- n4_cb: d303 conf_boost + nudge 4;
+- n8_cb: d303 conf_boost + nudge 8;
+- n8_plain: nudge 8 with the physical gate, directional failure write and quiet mouth, but NO heat and NO boost (do
+  clean writes make the heat and boost unnecessary?).
+
+Expectations (written before any d305 run):
+1. n4_cb and n8_cb: R1-R4 16/16; B after B and A after B >= 0.98 on every seed; controls <= 0.45.
+2. n8_cb: revision >= 0.7 at 40 trials on 16/16 (d303: 16) and at 10 trials on >= 8/16 (d303: 6): once the new action
+   is found, every rewarded write now builds it.
+3. Training success over set A (train_success_A, the fraction of rewarded training trials) is higher than d303's on
+   >= 12/16 seeds for n8_cb: cleaner writes learn faster.
+4. n8_plain: reported only (guess: revision at 40 on 8-12/16; heat still needed to find the new action).
+Whatever happens, any arm taken forward goes to fresh seeds before a claim.

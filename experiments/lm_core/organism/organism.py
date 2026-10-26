@@ -256,6 +256,11 @@ RELAY_GAIN = 8.0
 # ---------------------------------------------------------------------------------------------------------------------
 LEARNING_RATE = 0.05        # the size of one equilibrium-propagation write
 NUDGE = 1.0                 # how hard the mouth is nudged toward / away from the answer in the two learning runs
+#                             (the default; Organism(nudge=...) sets it per organism). Each mouth unit feels
+#                             NUDGE / width, so at 1.0 the nudge pins its phase only weakly (kappa = F r / T about 0.3):
+#                             the two runs then differ mostly by thermal noise, which the write divides by 2 NUDGE.
+#                             Measured (DESIGN 11.83): the write's noise falls as 1 / NUDGE while its signal along the
+#                             target holds (0.42 -> 0.36 from 1 to 8), so at 1.0 a write is about 12x more noise than signal.
 RATE_AFTER_FAILURE = 0.7    # a write that follows a failed trial is made at 0.7 of the rate (supervised teaching
 #                             only: reward-only learning writes after successes only)
 ANSWER_WEAKENING = 0.5      # the failure rule: a wrong register's answer couplings are cut by half
@@ -444,6 +449,7 @@ class Organism:
     failure_write = "whole"
     explore_heat = 0.0
     heat_rule = "surprise"
+    nudge = NUDGE
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
@@ -452,7 +458,7 @@ class Organism:
                  learning_rate=LEARNING_RATE, write_target="routed", mouth_gap="off", failure_rule="halve",
                  collision_test="median", gate_rule="cusum", surprise_boost=1.0, boost_writes=3,
                  gate_protects="mature", evidence="cusum", protect="graded", failure_write="whole",
-                 explore_heat=0.0, heat_rule="surprise"):
+                 explore_heat=0.0, heat_rule="surprise", nudge=NUDGE):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -538,6 +544,9 @@ class Organism:
         if explore_heat < 0.0 or (explore_heat > 0.0 and evidence != "physical"):
             raise ValueError("explore_heat must be >= 0, and > 0 only with evidence='physical' (it reads its slow variables)")
         self.explore_heat, self.heat_rule = float(explore_heat), heat_rule
+        if nudge <= 0.0:
+            raise ValueError("nudge must be > 0")
+        self.nudge = float(nudge)
         self._hot = set()                               # heat_rule="surprise": registers whose gate opened, not yet rewarded
         self._phys_cut = None
         self.surprise_boost, self.boost_writes = float(surprise_boost), int(boost_writes)
@@ -1322,13 +1331,14 @@ class Organism:
         else:
             substrate.frozen_inhibition = substrate.lateral_inhibition(substrate.state)
         try:
-            _, samples_toward = self._clamped_window(cue, mask, target_code, +NUDGE)
-            _, samples_away = self._clamped_window(cue, mask, target_code, -NUDGE)
+            nudge = float(getattr(self, "nudge", NUDGE))         # the teaching signal's size (11.83)
+            _, samples_toward = self._clamped_window(cue, mask, target_code, +nudge)
+            _, samples_away = self._clamped_window(cue, mask, target_code, -nudge)
         finally:
             substrate.frozen_inhibition = None
             if physical:
                 substrate.feedforward_gain = gain
-        return (pair_correlations(samples_toward, units) - pair_correlations(samples_away, units)) / (2.0 * NUDGE)
+        return (pair_correlations(samples_toward, units) - pair_correlations(samples_away, units)) / (2.0 * nudge)
 
     def _write(self, register, change):
         """Add a learning change to `register`'s couplings with the visible units and inside itself, then re-impose
