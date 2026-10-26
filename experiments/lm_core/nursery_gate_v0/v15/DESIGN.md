@@ -9503,3 +9503,38 @@ seed), but its preregistered null failed on one seed. No rerun. For a future cla
 with time (a transient coupling should fade between presentations, not only on the register's own failures), so a
 frozen evaluation carries none, and size the null's line to its own noise (80 values at chance: expected maximum about
 0.42-0.47) before the run.
+
+## 11.93 How far back the slow bank separates histories as its noise goes to zero (diagnostic, no claim; 2026-10-26)
+
+Michael asked how far back the bank reaches without noise, and how to clean its signal. Standalone (studies/
+d314_noise_horizon/noise_horizon.py; d301's separation task: log bank, rates 1 ... 1/243 per time unit, 2 time units per
+item, additive read-in, heavy noise of stationary variance T; 3,000 events, ridge readout trained on 2,000 and tested on
+1,000; two seeds; horizon = the last lag of the run of accuracies >= 0.75 from lag 1; lags to 1,024). Three worlds:
+shared (the same fillers after the key in every event: d301, d307), random (each event its own fillers from 8 items),
+orth (random fillers, and each item deposits only on its own units: one unit per item per rate). The cap is in units of
+the deposit's amplitude (2); the organism's BANK_CAP 16 is about 8x its deposit (1.8).
+
+| world, cap | T 0.05 (the organism's) | 0.0125 | 0.003125 | 0 |
+|---|---|---|---|---|
+| shared, none | 256 | 512 | 512 | >= 1,024 |
+| shared, 4x / 8x | 32 / 64 | 32 / 64 | 32 / 64 | 256 / 512 |
+| random, none | 256 | 512 | 512 | 512 |
+| random, 4x / 8x (the bank as built, in a changing world) | **16 / 32** | 16 / 32 | 16 / 32 | **16 / 32** |
+| orth, any cap | **256** | 256 | 512 | >= 1,024 |
+
+- Without noise and without a cap the bank never runs out (1.00 at 1,024, the longest lag tested).
+- The bank as built (every item mixed into the same units through random patterns, amplitude capped) in a world where
+  different things follow the key: 16-32 items at every temperature, zero included. Noise is not its limit. A slow unit
+  pinned at the cap loses the radial part of every difference and shrinks the rest each time new input pushes it over,
+  so the mix of other items becomes loss; d307c's 0.90 at lag 32 was the easy (shared) world.
+- Uncapped, the random fillers cost nothing here: 8 items span 48 of the bank's 96 complex dimensions and the readout
+  projects them out. A vocabulary as large as the bank's dimension would not leave that room.
+- One row of slow units per item (Shankar and Howard 2012: a Laplace transform per input channel) removes both walls:
+  no unit is driven by other items, so the cap never binds and nothing interferes: 256 at the organism's temperature.
+  Past about twice the slowest unit's time constant (121 items here) decay is exponential, so less noise buys little
+  (16x less: 512); slower rates are what extend the reach. Within the bank's range of rates the ceiling is
+  TraceInformation.modes_traceInfo_le (information at lag t <= input power x tau^2 / (2 e T t)); beyond it: input power,
+  one-way couplings, or latches.
+**Design consequence for stage 2 (11.89):** feed the bank per register (each register its own row of slow units, one
+per rate: 64 x 6 = 384 linear units for 64 registers), not through a random mix. Owed: the same comparison in the living
+organism, in a world whose fillers change from event to event.
