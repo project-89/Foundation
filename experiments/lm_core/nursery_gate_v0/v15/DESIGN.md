@@ -8793,6 +8793,25 @@ Expectations:
 6. Every arm's controls stay near chance (frozen and shuffled A, B <= 0.40).
 If 2 holds, a fresh-seed test of conf is preregistered next; if it fails, the failing seeds are traced before any change.
 
+**d302 outcome (20:31-21:40, paused 20:34-20:48 for the Lean integration; Gate life and controls, dev seeds 105-120):
+the heat helps revision by 40 trials but misses every revision expectation.**
+
+| arm | R1-R4 | R5 | revision >= 0.7 at 10 / 20 / 40 | mean new rule at 10 / 20 / 40 | B after B (min) | A after B (min) |
+|---|---|---|---|---|---|---|
+| d300 directional + quiet mouth (no heat) | 16/16 | 3/16 | 3 / 7 / 7 | 0.23 / 0.44 / 0.48 | 0.996 | 1.000 |
+| conf: + confidence heat, H = 3 | 16/16 | 3/16 | 3 / 6 / **11** | 0.33 / 0.57 / **0.77** | 0.993 | 1.000 |
+| conf_nomg: confidence heat, no quiet mouth | 16/16 | 2/16 | 2 / 4 / 6 | 0.30 / 0.39 / 0.50 | 1.000 | 1.000 |
+| surp: + surprise heat, H = 3 | 16/16 | 4/16 | 4 / 7 / 10 | 0.40 / 0.56 / 0.66 | 0.993 | 1.000 |
+
+Expectations: 1 holds (R1-R4 16/16, B and A after B >= 0.993 on every seed: the heat costs learning nothing). 2 fails
+(11/16 at 40 against >= 13, 6/16 at 20 against >= 10, mean 0.77 against 0.80; from 7, 7 and 0.48). 3 fails (R5 3/16).
+4 fails (conf_nomg 6/16 against conf 11/16: without the quiet mouth the heat does not explore; the mouth carries the
+last answer's phase into the recall when one cue is practised alone, and at amplitude 1 that phase resists even a
+heated mouth). 5 fails in the good direction (surp 10/16, and the best 10-trial values: 4/16, mean 0.40). 6 holds
+(controls <= 0.36). Seed 107 behaves as in the smoke traces (conf 1.00, surp 0.04 at 40). Failures at 40: conf 106,
+113, 115, 118, 120; surp 105, 107, 111, 117, 118, 120 (overlap 118, 120). Traces of conf 106 and 120 come next, before
+any change.
+
 ## 11.80 Noise in every phase, and what the power law says (theory; d301c expectations committed before the run)
 
 Michael (2026-10-25): consider noise in all phases; does power-law memory need a noise backoff as the signal builds up,

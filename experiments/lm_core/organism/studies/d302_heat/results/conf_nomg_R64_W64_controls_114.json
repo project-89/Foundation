@@ -1,0 +1,31 @@
+{
+ "frozen_A": 0.27777777777777785,
+ "frozen_B": 0.17361111111111113,
+ "frozen_new_rule": 0.3333333333333333,
+ "shuffled_A": 0.24305555555555558,
+ "shuffled_B": 0.18055555555555555,
+ "name": "conf_nomg",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance",
+  "failure_write": "directional",
+  "explore_heat": 3.0,
+  "heat_rule": "confidence"
+ },
+ "part": "controls",
+ "cues": 0,
+ "seed": 114,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 131.4
+}
