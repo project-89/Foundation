@@ -8506,3 +8506,41 @@ phase's spread sqrt(4 D t) reaches 2 rad; D = TEMP = 0.05).
 where interaction is wanted (waking related memories, binding a chord-like compound) and hurt where independence is
 wanted (separate channels, an unambiguous clock). In today's organism (pure sinusoidal units, complex coupling) they do
 nothing at all: only unison interacts.
+
+**d299, first pass (17:05-17:20): four instrument errors found, recorded before any rerun.**
+1. **An isolated hidden unit is "lit" from noise alone.** The bistable barrier (U(0.526) = 0.012) is a quarter of TEMP;
+   an undriven register's power averages 1.22 against the threshold 0.553 and sits above it 89% of the time. In the
+   organism "lit" is a race outcome held by inhibition, not a threshold crossing in isolation. So A1 and B1 as specified
+   read nothing (every detuning "lit"). Corrected read, same expectations: the COHERENT response, the part of the state
+   locked to the drive, |mean of w e^(-i d t)|, responding when at least 0.526. **A1 corrected (measured):** coherent
+   response x detuning / drive = 1.00 off resonance at every drive (the F/D law exactly), cutoffs 18.0, 11.0, 9.0, 3.5
+   against 18.3, 11.0, 9.1, 4.0 predicted: within 1-13%. **Expectation holds.**
+2. **B2's detector.** Pulse coupling acts only inside a narrow phase window, so a pair started far apart at exactly 1:1
+   takes hundreds of time units to drift in; the detector read that transient as "no lock" and the calibration found
+   nothing to calibrate (unison width 0.003-0.005 at every K). Corrected: both oscillators start in phase (set off by
+   one event), burn-in 500, and a plateau is the longest run of locked ratios within 0.03 of p/q. Recalibrated.
+3. **C's populations were uncoupled.** A population's phase diffuses at D/N only if its units are locked together;
+   uncoupled, the mean field decays as e^(-D t) and the horizon barely grows. The population expectations (C2-C4) are
+   re-tested with each population's 16 units coupled (diffusive, 2 (mean - z)).
+4. **A2's "registers entering the race" counts noise-lit transients** (item 1), in bands and control alike; it fell as
+   0.89, 0.61, 0.41 of one band for M = 2, 4, 8, not 1/M. Expectation A2(1) fails as specified; no rerun.
+
+**A2 (measured; jitter 0.6 calibrated on seed 0: own match 0.71; seeds 1-4):**
+
+| memories | bands | recall | separate one-band organisms (control) | difference |
+|---|---|---|---|---|
+| 64 | 1 / 2 / 4 / 8 | 0.883 / 0.930 / 0.980 / 0.996 | 0.883 / 0.891 / 0.949 / 0.965 | 0 / +0.039 / +0.031 / +0.031 |
+| 128 | 1 / 2 / 4 / 8 | 0.785 / 0.893 / 0.963 / 0.980 | 0.785 / 0.865 / 0.922 / 0.945 | 0 / +0.027 / +0.041 / +0.035 |
+
+A2(2) holds: recall rises with M on every seed. A2(3) fails in the favourable direction: bands BEAT separate organisms
+by 0.03-0.04 everywhere. Likely reason (not tested): off-band registers, noise-lit, still feed the lit-only inhibition,
+so the race is more decisive with them than in a small organism. **Pitch as an address works: 128 memories in 8 bands
+recall 0.98 against 0.785 in one band, at 12 rad/tu spacing.** The cue must carry its band's frequency.
+
+**C, first pass (uncoupled populations; reported, superseded for the population arms by the rerun):** single units:
+H catastrophic 0.41 at t = 7 and 0.94-1.00 from t = 9 (aliasing); G, J, E, R reach 0.5 by t = 9-12 (R at 5): the
+thermal horizon of one unit is about 5-10 time units, shorter than expected (C4 fails: the decoder breaks at a relative
+spread near 1.3 rad, not 2). Populations: H 0.20-0.92, not >= 0.8 throughout (C1 fails as specified: the phases'
+DISPERSION grows with t and leaks a coarse clock, so the decoder sometimes picks the right alias); J, E, G, R alike,
+0.3 at t = 20 rising to 0.6-0.9: the horizon, not aliasing, decides; J's repeat at 25 lies beyond it (C2, C3 fail as
+specified).
