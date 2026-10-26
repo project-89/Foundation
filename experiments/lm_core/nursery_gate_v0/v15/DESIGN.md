@@ -9432,3 +9432,14 @@ and the read scores |mean exp(i(phase - code))| of the 4 actions compared.
 **Reading:** avoidance removes the failed patterns; under 4x heat nothing pulls toward the untried one. Since the
 coupling itself damps the patterns the leak pushes (11.79's reason for the heat), the next probe is strong avoidance
 with LESS heat (H 0-1, mouth_avoid 3): the mouth, freed of the failed modes, may settle on what is left.
+
+## 11.91 Strong avoidance with less heat (d312; expectations committed before the run)
+
+**d312** (development, no claim; Gate life and controls, dev seeds 105-120, 7 workers): d311's n4_cb_av3 (nudge 4,
+counted boost, mouth_avoid 3.0, avoid_keep 0.8) with the exploration heat lowered:
+- n4_av3_h1: explore_heat 1 (the mouth at 2x TEMP while unsure, instead of 4x);
+- n4_av3_h0: explore_heat 0 (no heat: exploration from the leak and the base noise, with the failed modes damped).
+Expectations (written before any d312 run):
+1. Both arms: R1-R4 16/16; A after B and B after B >= 0.98 on every seed.
+2. At least one arm: the first reward after the change at trial <= 4.3 on average and never after trial 6, with R5 >= 15/16.
+3. Reported: controls (avoidance pushed the shuffled controls to 0.451-0.472 in d310-d311; expected again).
