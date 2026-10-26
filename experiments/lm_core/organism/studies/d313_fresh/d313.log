@@ -1,0 +1,50 @@
+2026-10-26 05:20:07 d313 starting
+32 jobs, 0 already done, 32 to run, 7 workers
+done n4_av3_h0_R64_W64_controls_338.json (130.6s)
+done n4_av3_h0_R64_W64_controls_337.json (130.7s)
+done n4_av3_h0_R64_W64_controls_339.json (131.9s)
+done n4_av3_h0_R64_W64_controls_341.json (132.0s)
+done n4_av3_h0_R64_W64_controls_342.json (132.4s)
+done n4_av3_h0_R64_W64_controls_343.json (133.4s)
+done n4_av3_h0_R64_W64_controls_340.json (133.9s)
+done n4_av3_h0_R64_W64_controls_344.json (129.0s)
+done n4_av3_h0_R64_W64_controls_346.json (128.6s)
+done n4_av3_h0_R64_W64_controls_349.json (127.8s)
+done n4_av3_h0_R64_W64_controls_347.json (129.3s)
+done n4_av3_h0_R64_W64_controls_345.json (131.0s)
+done n4_av3_h0_R64_W64_controls_348.json (129.5s)
+done n4_av3_h0_R64_W64_controls_350.json (129.2s)
+done n4_av3_h0_R64_W64_controls_351.json (128.6s)
+done n4_av3_h0_R64_W64_controls_352.json (130.5s)
+done n4_av3_h0_R64_W64_life_339.json (354.1s)
+done n4_av3_h0_R64_W64_life_338.json (355.8s)
+done n4_av3_h0_R64_W64_life_337.json (356.2s)
+done n4_av3_h0_R64_W64_life_340.json (356.7s)
+done n4_av3_h0_R64_W64_life_341.json (355.9s)
+done n4_av3_h0_R64_W64_life_342.json (353.9s)
+done n4_av3_h0_R64_W64_life_343.json (355.0s)
+done n4_av3_h0_R64_W64_life_344.json (356.1s)
+done n4_av3_h0_R64_W64_life_346.json (354.9s)
+done n4_av3_h0_R64_W64_life_345.json (356.1s)
+done n4_av3_h0_R64_W64_life_347.json (355.4s)
+done n4_av3_h0_R64_W64_life_348.json (355.4s)
+done n4_av3_h0_R64_W64_life_349.json (350.2s)
+done n4_av3_h0_R64_W64_life_350.json (349.9s)
+done n4_av3_h0_R64_W64_life_351.json (337.0s)
+done n4_av3_h0_R64_W64_life_352.json (336.6s)
+summary (mean [min-max] over seeds):
+  n4_av3_h0 controls                 16 seeds  frozen_A 0.253 [0.174-0.313]  shuffled_A 0.235 [0.062-0.465]
+  n4_av3_h0 life                     16 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+== n4_av3_h0
+== n4_av3_h0 ==
+  R1: 16/16 seeds pass -> PASSES (all seeds)
+  R2: 16/16 seeds pass -> PASSES (all seeds)
+  R3: 16/16 seeds pass -> PASSES (all seeds)
+  R4: 16/16 seeds pass -> PASSES (all seeds)
+  R5: 16/16 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] reset ctrl [0.28, 0.24, 0.24, 0.26, 0.17, 0.26, 0.28, 0.19, 0.29, 0.25, 0.19, 0.31, 0.3, 0.23, 0.24, 0.31]
+        B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.96, 1.0] others [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.96, 1.0] old [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.28, 0.59, 0.35, 0.28, 0.02, 0.52, 0.07, 0.24, 0.34, 0.04, 0.17, 0.36, 0.11, 0.24, 0.29, 0.25] hop [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.28, 0.24, 0.24, 0.26, 0.17, 0.26, 0.28, 0.19, 0.29, 0.25, 0.19, 0.31, 0.3, 0.23, 0.24, 0.31] shuffled A [0.06, 0.12, 0.28, 0.47, 0.17, 0.39, 0.15, 0.09, 0.17, 0.2, 0.08, 0.31, 0.39, 0.35, 0.38, 0.15] shuffled B [0.24, 0.35, 0.35, 0.19, 0.23, 0.29, 0.26, 0.2, 0.12, 0.18, 0.36, 0.35, 0.38, 0.24, 0.23, 0.17]
+2026-10-26 05:41:57 d313 finished

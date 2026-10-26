@@ -9482,3 +9482,24 @@ Claims (each judged once, on these 16 seeds, with the Gate's scorer and these th
 If C1-C4 and the null hold: "on fresh seeds, an organism without exploration heat, whose mouth damps each failed action's
 pattern, relearns a changed rule within 10 trials and explores systematically" (development claim). If any fails:
 recorded as failed, traced, no rerun.
+
+**d313 outcome (05:20-05:42; fresh seeds 337-352, judged once): C1-C4 HOLD, THE NULL FAILS -> the claim is not made.**
+
+| | result | threshold | verdict |
+|---|---|---|---|
+| C1: R1 / R2 / R3 / R4 | 16 / 16 / 16 / 16 of 16 | >= 15 each | holds |
+| C2: R5 (Gate-scored) | **16/16** (the Gate's all-seeds R5 verdict PASSES) | >= 15 | holds |
+| C3: first reward by trial 5 / mean | **16/16**, mean 3.81 | >= 14, mean <= 4.3 | holds |
+| C4: others < 0.10, A after B >= 0.98, every seed | every seed (others 0.000, A after B 1.000) | every seed | holds |
+| Null: every control <= 0.45 on every seed | shuffled_A **0.465** on seed 340 (all others <= 0.458) | every seed | **FAILS** |
+
+Control means: frozen_A 0.253, frozen_B 0.235, shuffled_A 0.235, shuffled_B 0.260, frozen_new_rule 0.258 (chance 0.25);
+the two values over 0.40 are both on seed 340: shuffled_A 0.465 and frozen_new_rule 0.458. The frozen organism has
+never failed anything, so it carries no avoidance traces: seed 340's controls sit high with and without avoidance (a
+single cue's 24 reads decide frozen_new_rule). As 11.82 warned, a 0.45 line on 80 control values can fail by noise. **By
+the rule, the claim is not made; the result is recorded as it fell:** on fresh seeds the no-heat organism with the
+avoidance coupling passed the Gate's R1-R5 on every seed and explored systematically (first reward by trial 5 on every
+seed), but its preregistered null failed on one seed. No rerun. For a future claim with avoidance: decay its traces
+with time (a transient coupling should fade between presentations, not only on the register's own failures), so a
+frozen evaluation carries none, and size the null's line to its own noise (80 values at chance: expected maximum about
+0.42-0.47) before the run.
