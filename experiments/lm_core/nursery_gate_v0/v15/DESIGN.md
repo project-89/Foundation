@@ -9211,3 +9211,55 @@ amplitude by rate (the gain is a first guess).
 of the seeds done).** The arm taken to fresh seeds 321-336 is the d305/d306 arm with the most R5 passes on dev seeds
 105-120; ties go to the simpler organism (fewer mechanisms: no avoidance before avoidance; the counted boost before the
 graded one; nudge 4 before 8 only if equal otherwise). One arm only; its R5 is the primary claim.
+
+**d307c outcome (01:13-01:32): retrieved context works.** Training: A 0.925, B 0.852 (training success), A after B 1.000,
+B after B 0.986. With the world's noisy presentations, the bank driven by the hidden units decodes the key at 1.00 to
+lag 6, 0.99 at 8 and 12, **0.97 at 16, 0.95 at 24, 0.90 at 32** (senses-driven, d307: 0.67, 0.61, 0.65); senses and hidden
+units 0.48-0.58. Bank amplitude by rate: 0.97, 2.17, 4.39, 10.5, 14.9, 15.7. Both expectations hold with room. **A slow
+bank that listens to what the organism recognized (not to its raw senses) keeps a clean record of what came when,
+32 items back, in the living organism.** This is the bank's form for stage 2 (keys with bank columns: context-shaped
+learning; 11.76 tests 3-4).
+
+**d305 outcome (00:28-01:30; dev seeds 105-120): clean writes earn R5 on every dev seed at nudge 4.**
+
+| arm | R1-R4 | R5 (Gate) | revision >= 0.7 at 10 / 20 / 40 | mean at 10 / 20 / 40 | training success A (vs d303) | controls max |
+|---|---|---|---|---|---|---|
+| d303 conf_boost (nudge 1) | 16/16 | 6/16 | 6 / 11 / 16 | 0.49 / 0.76 / 0.97 | 0.865 | 0.417 |
+| **n4_cb (nudge 4)** | 16/16 | **16/16** | **16 / 16 / 16** | **0.997 / 1.00 / 1.00** | 0.905 (higher on 12/16) | 0.431 |
+| n8_cb (nudge 8) | 16/16 | 14/16 | 14 / 16 / 16 | 0.90 / 1.00 / 1.00 | 0.907 (higher on 14/16) | 0.417 |
+| n8_plain (nudge 8, no heat, no boost) | 16/16 | 7/16 | 7 / 13 / 16 | 0.52 / 0.88 / 1.00 | 0.921 (higher on 14/16) | 0.465 |
+
+Expectations: 1 holds (n4_cb, n8_cb: R1-R4 16/16, A after B 1.000, B after B >= 0.993, controls <= 0.431); 2 holds
+(n8_cb: 16/16 at 40, 14/16 at 10); 3 holds (n8_cb higher on 14/16); 4 (n8_plain, guess 8-12 at 40): 16/16, above the
+guess, and its shuffled-A control reached 0.465 on one seed (over 0.45). **The teaching signal was the bottleneck of
+revision and slowed all learning.** With writes 4x less noisy, the d304 stack relearns a changed rule within 10 trials on
+every dev seed (the Gate's R5 verdict PASSES on dev for the first time), keeps everything else (others 0.000), and
+learns faster from the start. Without heat and boost, clean writes alone revise within 40 trials on every seed but only
+7/16 within 10: exploring while unsure and learning fast after a change are still what buys the 10-trial budget.
+Nudge 4 beats 8 at 10 trials (16 vs 14; the two n8 misses sit at 0.25): the signal's mild saturation at 8 (11.83) or
+noise; the optimal nudge is finite (NudgeNoise.optimal_nudge), not "as large as possible".
+By the rule written at 01:15, n4_cb is the fresh-seed arm (16/16 cannot be beaten; ties go to the simpler organism).
+d306 (nudge 8 + avoidance) was paused after 7 of 64 jobs and resumes after d308; it still answers whether avoidance helps.
+
+## 11.87 Fresh-seed test of clean writes: the R5 rung (d308; claims committed before the run)
+
+**Organism (frozen now):** d305 n4_cb = the d304 stack (physical selection, 64 registers, width 64, decoupled gap every
+competition, encoding feedback 0, Hebbian keys, race familiarity, trace maturity, lit writes, physical evidence gate with
+protection above chance, directional failure write, quiet mouth, exploration heat H = 3 graded by confidence, surprise
+boost 5x for 3 rewarded writes) with **nudge 4**; v15 timing. **Code:** commit 75f07cffc (the code d305 ran; snapshot
+run-75f07cffc), driver studies/d308_fresh/run_d308.sh. **Seeds:** fresh 321-336 (never used: checked against DESIGN,
+every result file in this worktree, foundation-v08, foundation-main and foundation-runs). Gate life and controls, 7
+workers.
+
+Claims (each judged once, on these 16 seeds, with the Gate's scorer and these thresholds; no re-seed, no re-metric):
+- C1 (keeps what it learns): R1, R2, R3 and R4 each pass on >= 15/16 seeds.
+- C2 (relearns a changed rule within 10 trials): R5, as the Gate scores it (new rule >= 0.70 after 10 trials, others
+  move < 0.10 on average, new rule >= 0.70 after delay and restart, frozen control's new rule < 0.70), passes on
+  >= 14/16 seeds (dev: 16/16).
+- C3 (revision completes): the changed rule reaches >= 0.70 within 40 trials on >= 15/16 seeds, mean >= 0.90.
+- C4 (specific): on every seed the other rules move by < 0.10 on average and A after B >= 0.98.
+- Null: every control accuracy (frozen_A, frozen_B, shuffled_A, shuffled_B, frozen_new_rule) <= 0.45 on every seed.
+- Reported, not claimed: the Gate's own R5 verdict (all 16 seeds); training success; revision at 20.
+If C1-C4 and the null hold, the claim is "on fresh seeds, the physical organism with clean writes relearns a changed rule
+within 10 trials, specifically, and keeps R1-R4": the R5 rung earned at the development level, by the claim's threshold
+(and the Gate's all-seeds verdict reported as it falls). If any fails: recorded as failed, traced, no rerun.
