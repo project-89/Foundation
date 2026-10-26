@@ -1,0 +1,110 @@
+{
+ "A_pre": 0.3055555555555556,
+ "train_success_A": 0.9184027777777778,
+ "A_after_A": 1.0,
+ "R1": {
+  "decode": 1.0,
+  "null": 0.3333333333333333
+ },
+ "A_after_restart": 1.0,
+ "A_reset_control": 0.3055555555555556,
+ "B_pre": 0.23611111111111108,
+ "train_success_B": 0.8975694444444444,
+ "B_after_B": 0.9930555555555557,
+ "A_after_B": 1.0,
+ "revision": {
+  "cue": 5,
+  "old_action": 2,
+  "new_action": 0,
+  "curve": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "new_rule": 1.0,
+  "others_mean_abs_change": 0.0037878787878787845,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 1.0,
+  "old_rule_after_restart": 0.0,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 1.0,
+   "40": 1.0
+  }
+ },
+ "chain_in_life": 0.17708333333333334,
+ "chain_in_life_hop": 1.0,
+ "chain_in_life_o": 1.0,
+ "routing": {
+  "allocated": 22,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 0,
+   "carved_events": 23,
+   "heated_recalls": 3802,
+   "familiar": 1907,
+   "tune_runs": 1930,
+   "tuned_registers": 1930,
+   "lit_writes": 1930,
+   "reafferent_cuts": 123,
+   "novelty_races": 7,
+   "phys_gate_opened": 3,
+   "boosted_writes": 9,
+   "merges": 1,
+   "carved": 22,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.0
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 3.8650029514655224,
+    "other_mean": 0.5072990705160473,
+    "leak": 0.13125451051044887,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 2.6579169039647357,
+    "other_mean": 0.42535490014107724,
+    "leak": 0.1600331821911317,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "n4_cb_reaf",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance",
+  "failure_write": "reafferent",
+  "mouth_gap": "gap",
+  "explore_heat": 3.0,
+  "surprise_boost": 5.0,
+  "boost_writes": 3,
+  "heat_rule": "confidence",
+  "nudge": 4.0
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 119,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 337.8
+}

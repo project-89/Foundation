@@ -9334,3 +9334,18 @@ items back, in the living organism. Stage 2 lets that record shape learning (11.
   one answer per cue); with context columns, >= 0.9 expected; nulls: bank frozen (no context), bank shuffled across
   events. (3) Michael's sequences (A->B->C->D, Z->A->B->Y, X->B->C->E) as next-item prediction. (4) The Gate with
   context columns on: R1-R5 must not move.
+
+**d309 outcome (02:13-02:36; dev seeds 105-120): the measured cut is NOT yet equivalent.** n4_cb_reaf: R1-R4 16/16, R5
+**13/16** (n4_cb 16/16), revision >= 0.7 at 10 / 20 / 40 on 13 / 14 / 16 (means 0.862 / 0.906 / 1.000), others <= 0.004, A
+after B 1.000, B after B >= 0.993, controls <= 0.417. Expectations: R1-R4, specificity, controls and revision at 40 hold;
+R5 within 2 seeds (>= 14) FAILS by one, and the mean at 10 trials (0.862 against 0.997 +- 0.05) FAILS.
+**Traced (seed 106, the same life under each cut; night/trace304.py):** the measured cut clears the old answer as the
+computed one does (0.97 -> 0.00 on the gate's opening). With the computed cut the new action is tried on trial 3 and
+rewarded; with the measured cut the 25 reads after the opening never try it (2121110221102111112020100; repeats of the
+last failed action 9 of 24, about chance, so no clear perseveration). The misses are exploration failures; whether the
+replay windows bias exploration (they change the trajectory and hold the mouth on the failed act for 800 steps) or the
+three misses are the lottery's variance cannot be told from one seed. **The fair test removes the lottery first.**
+**d309b** (expectations written before the run; after d306): n4_cb_av (d310's arm: nudge 4 + avoidance) with
+failure_write "reafferent", dev seeds 105-120, against d310's n4_cb_av. Expectation: equivalent within noise (R5 within 2
+seeds, mean revision at 10 within 0.05, R1-R4 16/16, controls <= 0.45). If it holds, the failure write moves into the
+body (with avoidance); if not, the replay itself perturbs exploration and needs a form that leaves the mouth unchanged.
