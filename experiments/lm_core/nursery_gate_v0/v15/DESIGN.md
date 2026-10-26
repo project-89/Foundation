@@ -8967,3 +8967,22 @@ trials (the worst at 0.71), with nothing learned lost, and R5's 10-trial budget 
 The confidence-graded heat beats the surprise heat once writes are fast (16 against 11 at 40): keeping some heat until
 the new answer is confirmed matters. R5 stays a lottery of exploration inside 10 trials (11.71). Next, by 11.79's rule:
 conf_boost on fresh seeds (11.82).
+
+## 11.82 Fresh-seed test of the heat + boost stack (d304; claims committed before the run)
+
+**Organism (frozen now):** d303 conf_boost = physical selection, 64 registers, width 64, decoupled gap every
+competition, encoding feedback 0, Hebbian keys, race familiarity, trace maturity, lit writes, physical evidence gate
+with protection above chance, directional failure write, quiet mouth (mouth_gap "gap"), exploration heat H = 3 graded
+by confidence, surprise boost 5x for 3 rewarded writes; v15 timing. **Seeds:** fresh 305-320 (never used: checked
+against DESIGN and every result file). Gate life and controls (frozen and shuffled organisms), 7 workers.
+
+Claims (each judged once, on these 16 seeds, with the Gate's scorer and these thresholds; no re-seed, no re-metric):
+- C1 (keeps what it learns): R1, R2, R3 and R4 each pass on >= 15/16 seeds.
+- C2 (revises): the changed rule reaches >= 0.70 within 40 trials on >= 13/16 seeds, and the mean new-rule accuracy
+  at 40 trials is >= 0.85 (dev: 16/16, 0.97).
+- C3 (revision is specific): on every seed the other A rules move by < 0.10 on average (others_mean_abs_change) and
+  A after B >= 0.98.
+- Null: the frozen and shuffled controls stay at chance (every control accuracy <= 0.45; dev maximum 0.45).
+- Reported, not claimed: R5 (10-trial budget; dev 6/16, expected 3-9/16), revision at 10 and 20 trials.
+If C1-C3 hold: the claim is "on fresh seeds, the physical stack keeps R1-R4 and revises a changed rule within 40
+trials, specifically", a development claim; R5 is not earned. If any fails: recorded as failed, traced, no rerun.
