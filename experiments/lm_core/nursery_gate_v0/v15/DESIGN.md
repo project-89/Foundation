@@ -11065,3 +11065,22 @@ world, 96 pairs per combination), K = 2, 3, 4, 8. Expectations, written before t
 - **HC** at or below HX at every K (the rows' fixed points above). If HC beats HX, the reasoning above is wrong and is
   traced before anything else.
 - Gate runs for HC only if it beats HX (11.108's S3 Gate result covers the rewarded rows' gain).
+
+**d329 outcome (development; run 16:09-16:39, snapshot run-e00fae730; the rule applied once by choose_d329.py): BOTH
+ARMS QUALIFY; THE RULE CHOSE HA** (mean targets 0.977 against HB's 0.973, within 0.01). Twin tests 15/15 on
+e00fae730.
+
+| | HA (d0 0.4) | HB (d0 0) | d325's organism on the same seeds (d324 Q2) |
+|---|---|---|---|
+| P/Q, min over 105-112 | **1.000** | 1.000 | 0.969 |
+| targets >= 0.85 | **8/8**, mean 0.977 (0.865-1.000) | 8/8, mean 0.973 (0.938-1.000) | 6/8, mean 0.931 |
+| nulls, max | 0.552 | 0.531 | |
+| splits per run | 1-5 | 1-5 | |
+| memories for X and Y | 4-6 | 4-7 | |
+| seed 370 (d325's failure; reported only) | P/Q 1.000, targets 0.927 | P/Q 1.000, targets 0.979 | P/Q 0.927 (d325) |
+| Gate 101-104 | R1-R5 4/4 each; A after B 1.000; hops 1.00; controls <= 0.41 | R1-R5 4/4; A after B 1.000; hops >= 0.98; controls <= 0.40 | |
+
+**Expectations against outcomes:** P/Q held on every seed for both arms, including seed 370 (expected). The targets
+beat my expectation: both arms reached 8/8 and exceeded d325's organism on these seeds (I had doubted 6/8 from the
+half-training smoke). The Gate held for both arms, HB included (I had called HB the riskier). d330 started
+automatically at 16:39 with HA.

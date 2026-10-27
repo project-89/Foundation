@@ -1,0 +1,87 @@
+2026-10-27 16:08:57 d329 starting
+2026-10-27 16:23:11 context world done
+16 jobs, 0 already done, 16 to run, 8 workers
+done HA_R64_W64_controls_101.json (195.4s)
+done HB_R64_W64_controls_104.json (196.2s)
+done HA_R64_W64_controls_104.json (196.4s)
+done HB_R64_W64_controls_102.json (196.7s)
+done HA_R64_W64_controls_103.json (197.1s)
+done HB_R64_W64_controls_103.json (197.8s)
+done HA_R64_W64_controls_102.json (198.4s)
+done HB_R64_W64_controls_101.json (506.9s)
+done HA_R64_W64_life_102.json (512.3s)
+done HA_R64_W64_life_101.json (514.1s)
+done HB_R64_W64_life_102.json (512.1s)
+done HA_R64_W64_life_104.json (513.7s)
+done HA_R64_W64_life_103.json (514.7s)
+done HB_R64_W64_life_101.json (514.2s)
+done HB_R64_W64_life_103.json (513.7s)
+done HB_R64_W64_life_104.json (464.6s)
+summary (mean [min-max] over seeds):
+  HA controls                        4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.293 [0.188-0.410]
+  HA life                            4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+  HB controls                        4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.227 [0.118-0.396]
+  HB life                            4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+== HA
+== HA ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.12, 0.06, 0.18, 0.46] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.33, 0.24, 0.19, 0.41] shuffled B [0.33, 0.16, 0.33, 0.16]
+== HB
+== HB ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.05, 0.14, 0.19, 0.34] hop [1.0, 0.98, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.4, 0.19, 0.2, 0.12] shuffled B [0.1, 0.22, 0.26, 0.12]
+== the choice rule (DESIGN 11.109)
+== HA {'context_mode': 'gain', 'gain_split': 'crossing', 'gain_rule': 'distance', 'imprint': 'recruited', 'context_gain': 0.5, 'context_leak': 0.7, 'gain_dead': 0.4}
+| seed | targets | P/Q | SHUFFLED | FROZEN | splits | X/Y memories |
+|---|---|---|---|---|---|---|
+| 105 | 0.865 | 1.000 | 0.406 | 0.510 | 3 | 5 |
+| 106 | 0.990 | 1.000 | 0.542 | 0.427 | 2 | 5 |
+| 107 | 0.979 | 1.000 | 0.479 | 0.490 | 5 | 6 |
+| 108 | 0.990 | 1.000 | 0.500 | 0.490 | 3 | 6 |
+| 109 | 1.000 | 1.000 | 0.479 | 0.438 | 2 | 4 |
+| 110 | 0.990 | 1.000 | 0.458 | 0.479 | 1 | 4 |
+| 111 | 1.000 | 1.000 | 0.500 | 0.531 | 4 | 4 |
+| 112 | 1.000 | 1.000 | 0.500 | 0.552 | 3 | 4 |
+| 370 (spent fresh seed, reported only) | 0.927 | 1.000 | 0.531 | 0.510 | 4 | 7 |
+targets mean 0.977 (>= 0.85 on 8/8), P/Q min 1.000, nulls max 0.552; Gate R1-R5 [4, 4, 4, 4, 4]/4, A after B min 1.000, hops min 1.000, largest control 0.410
+  C1 targets >= 0.85 on >= 6/8: yes
+  C2 nulls <= 0.70, difference >= 0.25: yes
+  C3 P/Q >= 0.95 on every seed: yes
+  C4 R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85: yes
+  C5 controls <= 0.55: yes
+== HB {'context_mode': 'gain', 'gain_split': 'crossing', 'gain_rule': 'distance', 'imprint': 'recruited', 'context_gain': 0.5, 'context_leak': 0.7, 'gain_dead': 0.0}
+| seed | targets | P/Q | SHUFFLED | FROZEN | splits | X/Y memories |
+|---|---|---|---|---|---|---|
+| 105 | 0.979 | 1.000 | 0.385 | 0.521 | 4 | 5 |
+| 106 | 0.948 | 1.000 | 0.531 | 0.521 | 4 | 6 |
+| 107 | 0.938 | 1.000 | 0.479 | 0.521 | 5 | 7 |
+| 108 | 0.958 | 1.000 | 0.500 | 0.490 | 4 | 6 |
+| 109 | 1.000 | 1.000 | 0.479 | 0.438 | 3 | 5 |
+| 110 | 0.990 | 1.000 | 0.458 | 0.490 | 1 | 4 |
+| 111 | 0.979 | 1.000 | 0.469 | 0.438 | 3 | 4 |
+| 112 | 0.990 | 1.000 | 0.521 | 0.469 | 5 | 6 |
+| 370 (spent fresh seed, reported only) | 0.979 | 1.000 | 0.500 | 0.490 | 2 | 5 |
+targets mean 0.973 (>= 0.85 on 8/8), P/Q min 1.000, nulls max 0.531; Gate R1-R5 [4, 4, 4, 4, 4]/4, A after B min 1.000, hops min 0.979, largest control 0.396
+  C1 targets >= 0.85 on >= 6/8: yes
+  C2 nulls <= 0.70, difference >= 0.25: yes
+  C3 P/Q >= 0.95 on every seed: yes
+  C4 R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85: yes
+  C5 controls <= 0.55: yes
+CHOICE: {"chosen": "HA", "extra": {"context_mode": "gain", "gain_split": "crossing", "gain_rule": "distance", "imprint": "recruited", "context_gain": 0.5, "context_leak": 0.7, "gain_dead": 0.4}, "mean_targets": 0.9765625, "qualifiers": ["HA", "HB"]}
+2026-10-27 16:39:24 d329 finished
