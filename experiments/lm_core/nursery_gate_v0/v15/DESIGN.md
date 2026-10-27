@@ -10585,3 +10585,20 @@ If P2 fails (d323), d324 is replaced before it runs.
 - **The equivalence checks passed (d323):** the default and the lit-addressed organisms are bit-identical to
   c17eccbaf (every outcome found exactly the routed register lit), and a learning trial takes 33 time units, the
   recency unit's assumption.
+
+**d323 outcome** (11.103's calibration; run 2026-10-27 10:01-11:01, snapshot run-6a48493e2; development seeds, no
+claim). Both arms meet every line of 11.99's claims on development seeds, as expected:
+
+| arm | world min / mean | >= 0.85 | nulls max | P/Q min | Gate R1-R5 | A after B | hops | controls max | Gate splits |
+|---|---|---|---|---|---|---|---|---|---|
+| elig_d5 (calibration 15) | 0.938 / 0.966 | 8/8 | 0.542 | 1.000 | 4/4 each | 1.000 | 1.000 | 0.340 | 0 |
+| P1 (lit address, reward-trace recency) | 0.938 / 0.966 | 8/8 | 0.542 | 1.000 | 4/4 each | 1.000 | 1.000 | 0.403 | 0 |
+| P2 (P1 + no outcome records) | 0.906 / 0.974 | 8/8 | 0.521 | 1.000 | 4/4 each | 1.000 | 1.000 | 0.472 | 1 on 101, 1 on 102 |
+
+- **P1** gives the same world targets as elig_d5 on every seed but 107 and 109 (identical means). The routed and
+  the lit addresses never differed (1,530-1,536 outcomes per Gate life, all with exactly the routed register lit).
+  The reward trace protected R5 as the trial counter did.
+- **P2: the split needs no records.** A surprise crossing of a recently rewarded slot splits correctly in the world,
+  and on the Gate R5 holds 4/4 (the reward trace protects it). P2 split once on seeds 101 and 102 without loss.
+  Seed 105 in the world had 6 splits (0.906): more splitting without the cosine, but no cascade.
+- So the split's trigger now lives in the slot: its surprise unit crosses while its reward trace is above e^-1.
