@@ -10062,3 +10062,41 @@ the Gate returns to the context-off baseline on every measure. The context world
 combination (Y after Q 0.12; the other three 0.75-1.00). **Calibration 13 (running):** consistency power 1 instead of 2
 (the square may cut the context more than needed). Twin tests on the final code running (the step loop's signature
 changed).
+
+**Calibration 13 (consistency power 1; dev seeds 101-104):** the Gate R1-R5 4/4, retention 1.000, new rule 1.00, hops
+1.00 / 0.99 / 0.89 / 1.00, controls max 0.340; the context world 0.66 / 0.91 / 0.94 / 0.97 (mean 0.867; nulls 0.487,
+one FROZEN at 0.67). Equivalent to power 2 on average; power 2 kept (its Gate check is cleaner: hops 0.98-1.00).
+
+## 11.99 Fresh-seed test of stage 2: context-shaped learning (d319; claims committed before the run)
+
+**Organism (frozen now):** d313's (physical selection, 64 registers, width 64, decoupled gap every competition,
+encoding feedback 0, Hebbian keys, race familiarity, trace maturity, lit writes, physical evidence gate, protection
+above chance, directional failure write, quiet mouth, no exploration heat, surprise boost 5x for 3 writes, nudge 4,
+avoidance 3.0 / keep 0.8; v15 timing) with the slots bank (384 units: 6 bells per memory slot, lit-gated channel, soft
+ceiling; 11.96) and the context (11.97-11.98): context weight 5, the loss-channel read relative to each bell's slow
+average (adaptation, 100 presentations), the context off in the gap, never a slot's own row; acceptance by the cue
+alone; context born with a memory and written on rewarded trials; splitting at a surprise crossing when cos(S - M, F - M)
+< -0.3 and the memory was rewarded within the last 24 trials (children inherit the parent's key; quench 3x); merging
+only when keys AND contexts match (>= 0.80); context drive scaled by the bias-corrected consistency of the memory's
+success contexts, squared. **Code:** the commit holding this entry (snapshot run-<commit>). **Seeds:** fresh 353-360
+(no result file in this worktree, foundation-v08, foundation-main or foundation-runs; no mention as seeds in DESIGN).
+**Runs (studies/d319_context_fresh/run_d319.sh):** (1) the context world (worlds.make_context_world: P, Q, then X or Y;
+XOR on the pair), 192 presentations per combination, frozen evaluation of 24 pairs per combination, and on the same
+organism the SHUFFLED and FROZEN bank nulls; (2) the Gate's life and controls with the context on (ctx5ac) and off
+(ctx0: the same body and bank, no context) on the same seeds.
+Claims (each judged once, on these 8 seeds; no re-seed, no re-metric):
+- C1 (context-shaped learning): targets (X and Y over all four combinations) >= 0.85 on at least 6 of 8 seeds.
+- C2 (the bells carry the context): SHUFFLED and FROZEN targets <= 0.70 on every seed (the line sized to the nulls'
+  noise: dev values 0.40-0.67, 16 values per run), and the mean of the organism's targets exceeds the mean of the
+  nulls by >= 0.25.
+- C3 (context cues kept): P and Q accuracy >= 0.95 on every seed.
+- C4 (no harm on the Gate): with the context on, R1-R4 pass on 8/8 each; R5 passes on at least 7/8 and on no fewer seeds
+  than with the context off minus one; A after B >= 0.98 on every seed; the chain's single hops in life >= 0.85 on
+  every seed.
+- C5 (Gate null): every control accuracy (frozen_A/B, shuffled_A/B, frozen_new_rule) <= 0.55 on every seed with the
+  context on.
+- Reported, not claimed: the context-off Gate (ctx0), training success, splits, registers per cue, consistency.
+If C1-C5 hold: "On fresh seeds the organism learns that one cue calls for different actions in different contexts:
+the context is carried by its slow bells and read through context couplings, a memory splits when it fails in a
+context unlike its successes', and the Gate's learning, retention, revision and single steps of thought are kept"
+(development claim). If any fails: recorded as it fell, traced, no rerun.
