@@ -1257,6 +1257,14 @@ class Organism:
         eligibility = learn and self.context_weight > 0.0 and getattr(self, "context_learning", "late") == "eligibility"
         if eligibility:
             self._context_tag = self._context_now_vector().copy()     # the tag: the bells at the cue's onset
+        if learn and getattr(self, "evidence_address", "routed") == "lit" and self.body.key_weight is not None:
+            # "in use" is a cache of the slot's own key trace (DESIGN 11.104): the race below reads the flag, so check,
+            # at every learning search, that it says exactly "this slot's key trace has grown past its birth size"
+            body = self.body
+            grown = body.key_weight.reshape(body.registers, -1).max(axis=1) > keys.birth_trace(body.width) + 1e-9
+            self.filing.count_event("in_use_checked")
+            if bool(np.any(grown != self.filing.in_use)):
+                self.filing.count_event("in_use_cache_mismatch")
         winner = self._search(cue, mask, learn, rng)      # steps 1-2: the gap and the competition(s)
         if eligibility:
             self._tag_state = self.substrate.state[0].copy()           # the winner's activity at the end of its race

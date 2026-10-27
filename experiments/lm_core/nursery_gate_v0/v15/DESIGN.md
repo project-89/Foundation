@@ -10572,3 +10572,16 @@ each on the world's 105-112 and the Gate's 101-104:
   perhaps slower to separate after a split (the parent's row moves 15% per reward, not 30%).
 
 If P2 fails (d323), d324 is replaced before it runs.
+
+**Addendum to 11.104, before d324 runs.**
+- **"In use" is the slot's own key trace.** The split's race (and stage 1's familiarity race) quenches "the memories in
+  use", a flag the filing keeps. A check (check_in_use.py, seed 105, 64 per combination, every physical option)
+  compared it, at every learning search, with "the slot's key trace has grown past its birth size". The result: 512
+  searches x 64 slots, 0 mismatches, two splits included, and the smallest grown margin among slots in use was 228,
+  far above the birth size. The flag is a cache of the slot's own synapses, so the novelty quench's target is
+  physical: each slot's response to the novelty broadcast follows its own trace. With `evidence_address="lit"` the
+  organism now checks this at every learning search (`in_use_checked`, `in_use_cache_mismatch`), and d324 and the
+  fresh test report the count.
+- **The equivalence checks passed (d323):** the default and the lit-addressed organisms are bit-identical to
+  c17eccbaf (every outcome found exactly the routed register lit), and a learning trial takes 33 time units, the
+  recency unit's assumption.

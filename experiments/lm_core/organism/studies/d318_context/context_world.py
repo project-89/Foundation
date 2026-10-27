@@ -97,7 +97,7 @@ def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0
         print("shuffled", out["shuffled"], "frozen", out["frozen"], flush=True)
     out["seconds"] = time.time() - t0
     out["time_per_trial"] = time_per_trial
-    out["filing_stats"] = {k: v for k, v in org.filing.stats.items() if k.startswith("outcome_lit")}
+    out["filing_stats"] = {k: v for k, v in org.filing.stats.items() if k.startswith(("outcome_lit", "in_use"))}
     with open(out_path, "w") as f:
         json.dump(out, f)
 
