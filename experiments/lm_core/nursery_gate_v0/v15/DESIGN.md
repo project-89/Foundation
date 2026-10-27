@@ -10100,3 +10100,40 @@ If C1-C5 hold: "On fresh seeds the organism learns that one cue calls for differ
 the context is carried by its slow bells and read through context couplings, a memory splits when it fails in a
 context unlike its successes', and the Gate's learning, retention, revision and single steps of thought are kept"
 (development claim). If any fails: recorded as it fell, traced, no rerun.
+
+**Outcome (d319, run 2026-10-26 20:06-21:00, snapshot run-218082b53; judged once against the claims above):**
+
+| Seed | targets | P/Q | SHUFFLED | FROZEN | splits | memories for X/Y |
+|---|---|---|---|---|---|---|
+| 353 | 0.760 | 1.000 | 0.385 | 0.385 | 8 | 10 |
+| 354 | 0.938 | 1.000 | 0.583 | 0.479 | 2 | 4 |
+| 355 | 0.698 | 1.000 | 0.469 | 0.396 | 7 | 9 |
+| 356 | 0.615 | 1.000 | 0.438 | 0.448 | 6 | 8 |
+| 357 | 0.948 | 1.000 | 0.583 | 0.604 | 4 | 5 |
+| 358 | 0.938 | 1.000 | 0.510 | 0.552 | 2 | 5 |
+| 359 | 0.896 | 1.000 | 0.469 | 0.521 | 2 | 4 |
+| 360 | 0.927 | 1.000 | 0.510 | 0.448 | 4 | 5 |
+
+- C1 **FAILS**: targets >= 0.85 on 5 of 8 seeds (needed 6); mean 0.840 (dev 0.870).
+- C2 passes: every null <= 0.604 (line 0.70); mean targets 0.840 vs mean nulls 0.486 (difference 0.354, line 0.25).
+- C3 passes: P and Q 1.000 on every seed.
+- C4 passes: context on, R1-R5 8/8 each (context off: R1-R5 8/8 each); A after B >= 0.99 on every seed; single hops in
+  life >= 0.99 on every seed.
+- C5 passes: largest control with the context on 0.417 (frozen_new_rule; the same 0.417 with the context off).
+- Reported: training targets 0.52-0.83; merges 0-1 per seed; context-off Gate identical on every rung.
+
+The development sentence is **not earned**. Recorded as it fell; no rerun.
+
+**Trace (no new runs; from the result files).** The three misses are split cascades. On each, one memory keeps
+crossing surprise in the context it does not belong to and splits again: 353 register 39 crosses 7 times (and 54, 8,
+16 three to four times each), 355 register 30 crosses 6 times, 356 register 41 crosses 5 times. Split-bar crossings run
+to the end of training (last at trials 1470, 1414, 1488 of about 1536), versus trial 358-756 on four of the five
+passing seeds (360 has one late crossing, at 1534, with 4 splits in all). The misses end with 8-10 memories for the
+four X/Y situations (passing seeds 4-5), and their youngest children are thin: each miss holds 2-4 X/Y memories with
+context traces of 11-98, while every X/Y memory on the passing seeds has a trace of at least 102. So the parent keeps winning the race in its failure context after it has split, the new
+child starves, and the parent fails and splits again. Two readings, both for the next design and not tested here:
+(a) a memory learns nothing from failing in a context (its context is written only on rewarded trials), so splitting
+does not move it out of that context; a failure-side context write (depression of the couplings from the bells active
+at a failure, the directional failure write's analogue) would; (b) a split always makes a new memory, even when a
+sibling with the same key already holds that context (latent-cause models first try the existing causes); checking
+the siblings before making a new one would cap the cascade. Both go to a new preregistration on new fresh seeds.
