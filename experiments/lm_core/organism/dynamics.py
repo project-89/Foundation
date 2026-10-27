@@ -160,7 +160,8 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            use_sensory_from_hidden, use_mouth_from_hidden, use_hidden_from_sensory, use_hidden_from_mouth,
            mouth_from_mouth, use_mouth_from_mouth,
            bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank, bank_reads_hidden,
-           bank_channel, bank_reg, bank_scale, bank_heat):
+           bank_channel, bank_reg, bank_scale, bank_heat, bank_hold, use_context, hidden_from_bank, context_read,
+           context_trace, context_length, context_plastic):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -186,6 +187,14 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     extra damping). Quiet slots (A_m below the threshold) do not reach the bank at all; while lit, the bell relaxes
     toward the slot's phase at the ceiling's amplitude (bank_scale), so a strike moves it a fixed fraction of the way
     there and no bell grows past the ceiling (Lean: SoftCeilingBank). No cap is needed (bank_cap is infinite).
+    With bank_hold the bank does not move this run (the learning rule's measurement runs, under a context: 11.97).
+    With use_context (stage 2, 11.97) each simulated hidden unit k of slot m also hears the bells of every OTHER slot's
+    row through its context columns: push_k += sum over q with bank_reg[q] != m of hidden_from_bank[k, q] context_read[q]
+    bank_q. Never its own row (it would learn its own ringing and prime itself). context_read[q] reads each bell through
+    its loss channel (its normalized trace: fast bells loud, slow bells soft; organism.py, CONTEXT_SCALE). The Hebbian
+    trace (step 6) tunes these columns with the sensory key, each unit's context row kept at context_length, its size
+    in context_trace, but only with context_plastic: a newborn memory's first tuning window (a memory is born into its
+    context; after that its context is written only on rewarded trials, organism.py).
 
     Every `record_every` steps (counted from the start of the run, `steps_before` steps ago) the state is copied into
     `records`. Returns the number of records written so far.
@@ -204,13 +213,14 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     n_registers = within_register.shape[0]
     per_register = within_register.shape[1] if n_registers > 0 else 1
     trace = np.empty(n_sensory, dtype=np.complex128)      # one key row's trace, while it is updated
+    ctx_trace = np.empty(bank_state.shape[1], dtype=np.complex128)   # one context row's trace (stage 2)
     push = np.empty(n_units, dtype=np.complex128)
     power_above = np.empty(max(n_registers, 1))           # each register's power above the lit threshold
     inhibition = np.empty(max(n_hidden, 1))               # each hidden unit's inhibition this step
     for t in range(noise.shape[0]):
         for b in range(n_copies):
             # ---- 0. the slow bank (only with a bank): additive input, heavy noise, an amplitude cap ---------------
-            if use_bank and bank_channel > 0.0:
+            if use_bank and bank_channel > 0.0 and not bank_hold:
                 # the lit-gated channel (docstring above): one memory slot per bank unit
                 for q in range(bank_state.shape[1]):
                     m = bank_reg[q]
@@ -233,7 +243,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                     if aq > bank_cap:
                         zq = zq * (bank_cap / max(aq, 1e-300))
                     bank_state[b, q] = zq
-            elif use_bank:
+            elif use_bank and not bank_hold:
                 for q in range(bank_state.shape[1]):
                     acc = 0j
                     if bank_reads_hidden:
@@ -286,6 +296,12 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                 a = k - m * per_register                                         # k's position inside it
                 for q in range(per_register):
                     acc += within_register[m, a, q] * state[b, first_hidden + m * per_register + q]
+                if use_context:                                                  # the bells of the other rows
+                    ctx = 0j
+                    for q in range(bank_state.shape[1]):
+                        if bank_reg[q] != m:
+                            ctx += hidden_from_bank[k, q] * context_read[q] * bank_state[b, q]
+                    acc += ctx
                 push[first_hidden + k] += acc
 
             # ---- 3. the inhibition each hidden unit receives this step -------------------------------------------
@@ -375,6 +391,26 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                         sensory_from_hidden[j, k] = c.conjugate() * feedback_scale
                     if key_row_norms.shape[0] == n_hidden:
                         key_row_norms[k] = key_length
+                    if use_context and context_plastic:                          # its context columns (11.97)
+                        row = 0.0
+                        for q in range(bank_state.shape[1]):
+                            c = hidden_from_bank[k, q]
+                            row += c.real * c.real + c.imag * c.imag
+                        to_trace = context_trace[k] / math.sqrt(row) if row > 0.0 else 0.0
+                        size = 0.0
+                        for q in range(bank_state.shape[1]):
+                            if bank_reg[q] == m:
+                                ctx_trace[q] = 0j                                # never its own row
+                                continue
+                            v = (hidden_from_bank[k, q] * to_trace
+                                 + dt * plasticity * zk * (context_read[q] * bank_state[b, q]).conjugate())
+                            ctx_trace[q] = v
+                            size += v.real * v.real + v.imag * v.imag
+                        size = math.sqrt(size)
+                        context_trace[k] = size
+                        to_key = context_length / max(size, 1e-300)
+                        for q in range(bank_state.shape[1]):
+                            hidden_from_bank[k, q] = ctx_trace[q] * to_key
                     tuned[k] = True
         if record_every > 0 and (steps_before + t + 1) % record_every == 0:
             records[n_recorded, :, :] = state[:, :]
@@ -512,6 +548,29 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         bank_reg = np.zeros(1, dtype=np.int64)
     bank_scale = float(getattr(substrate, "bank_scale", 0.0))
     bank_heat = 2.0 * bank_temperature * DT
+    bank_hold = bool(getattr(substrate, "bank_hold", False))
+    context_in = getattr(body, "context_in", None)          # stage 2 (11.97): the context columns, on the body
+    context_length = float(getattr(substrate, "context_length", 0.0))
+    use_context = bool(bank_channel > 0.0 and context_in is not None and context_length > 0.0)
+    if use_context:
+        hidden_from_bank = np.ascontiguousarray(context_in[hidden - first_hidden], dtype=np.complex128)
+        power = float(getattr(substrate, "context_consistency", 0.0))
+        success = getattr(body, "context_success", None)
+        if power > 0.0 and success is not None:
+            # context counts as much as it has predicted (organism.py, context_consistency): |S|^power per register,
+            # S its success-context record (a leaky mean of unit vectors); a register with no success yet: 1
+            size = np.linalg.norm(success, axis=1)
+            consistency = np.where(size > 0.0, size, 1.0) ** power
+            per_unit = np.repeat(consistency, per_register)[hidden - first_hidden]
+            hidden_from_bank = np.ascontiguousarray(hidden_from_bank * per_unit[:, None])
+        context_trace = np.ascontiguousarray(body.context_trace[hidden - first_hidden], dtype=np.float64)
+        # the bells reach the slots through the same broadcast gate as the senses (off in a decoupled gap)
+        context_read = np.ascontiguousarray(substrate.context_read * float(substrate.sensory_hidden_scale),
+                                            dtype=np.float64)
+    else:
+        hidden_from_bank = np.zeros((1, 1), dtype=np.complex128)
+        context_trace = np.zeros(1)
+        context_read = np.zeros(1)
     no_bank_noise = np.zeros((1, 2, 1, 1))
 
     # Run, CHUNK steps of pre-drawn noise at a time.
@@ -534,7 +593,9 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
                             bool(substrate.mouth_hidden_scale != 0.0), bool(substrate.sensory_hidden_scale != 0.0),
                             bool(substrate.mouth_hidden_scale != 0.0), mouth_from_mouth, use_mouth_from_mouth,
                             bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank,
-                            bank_reads_hidden, bank_channel, bank_reg, bank_scale, bank_heat)
+                            bank_reads_hidden, bank_channel, bank_reg, bank_scale, bank_heat, bank_hold,
+                            use_context, hidden_from_bank, context_read, context_trace, context_length,
+                            bool(getattr(substrate, "context_plastic", False)))
         done += n
     if use_bank:
         substrate.bank_state = bank_state
@@ -548,6 +609,9 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         C[np.ix_(rows, np.arange(n_sensory))] = new_keys
         C[np.ix_(np.arange(n_sensory), rows)] = np.conj(new_keys).T
         body.key_weight[rows - first_hidden] = key_weight[tuned]
+        if use_context:                              # the context columns learned with the keys (11.97)
+            body.context_in[rows - first_hidden] = hidden_from_bank[tuned]
+            body.context_trace[rows - first_hidden] = context_trace[tuned]
 
     # Write the new state back (silent registers end the run at zero) and return the records at full size.
     if substrate.active_registers is None:

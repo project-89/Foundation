@@ -9822,3 +9822,171 @@ Expectations (written before the run):
 4. Reported: slots used per cue (over-splitting: P and Q should keep about one slot each, X and Y two), training
    success, the context rows' trace sizes.
 Then (only if 2 and 3 hold): the Gate with the context on, R1-R5 must not move (11.89 test 4).
+
+**d318 WITHDRAWN before its run (2026-10-26).** The crash-check smoke run (w 1, seed 105, one of d318's dev seeds)
+already answered expectation 2: targets 0.48 (by combination 0.71 / 0.00 / 0.21 / 1.00), contexts 1.00, training
+success on targets 0.35; X and Y each kept ONE register (30 and 40), so the context never split a memory, and the
+SHUFFLED and FROZEN nulls gave exactly the same answers (the one register answers the same whatever the bells say).
+Running d318 as written would only repeat this, so it is withdrawn; seed 105 is no longer clean for a context claim.
+**Why no split (diagnosis):** (1) the acceptance bars are low (young 0.401, mature 0.583: cue matches under the
+world's noise are modest), so averaging in the context at weight 1, (cue + ctx) / 2, cannot pull a match below the
+bar; (2) the shuffled combinations interleave from the first trial, so X's one register learns the BLEND of the P and
+Q contexts and matches either about equally; (3) the physical evidence gate only reopens learning on surprise: nothing
+in the physical organism files a cue anew. Context columns alone give TCM's drift and priming, not separate memories.
+**What splitting needs (for the next design, with Michael):** a memory should split when it keeps failing in a context
+unlike the ones it succeeded in, and revise when it fails in its usual context (R5). That suggests (a) context columns
+tuned on REWARDED trials only (a reward-gated write, like the answers), so a memory's context key says where it has been
+right; and (b) on a surprise-threshold crossing, if the current context matches that key poorly, the novelty broadcast
+quenches the failing memory for the next race and a spare becomes the cue's home in this context (error-driven
+remapping, as in latent-cause models of memory); if the context matches well, the rule changed and the memory revises.
+
+## 11.98 Splitting a memory by context (design agreed with Michael 2026-10-26; built; calibration before any claim)
+
+A memory slot holds one answer per cue. When the right answer depends on context, one slot can only flip-flop (d318
+smoke: target training success 0.35). A SPLIT turns it into two memories of the same cue, each in its own slot with its
+own answer, each tied to the context it works in; afterwards the context columns (11.97) choose between them in the
+race. **Built (organism.py):**
+- *A memory is born into its context:* its first tuning window writes its context columns (context_plastic, dynamics).
+- *After that its context is written only on rewarded trials* (one tuning window's worth of the Hebbian trace from the
+  state at the end of the recall; CONTEXT_ETA), so its record means "where my answer works".
+- *The split* (`context_split_bar`; None = never): when the physical evidence gate's surprise crosses its threshold and
+  the bells match the memory's record below the bar, the memory is kept intact (no answer cleared, surprise reset), the
+  novelty broadcast quenches the memories in use for one race, and the spare that wins becomes the cue's memory here
+  (newborn: born into this context). Otherwise the gate opens as before (revision, R5).
+- Logged: the answering memory's context match on every learning trial, with the outcome (context_log).
+**The tension to measure first (R5):** R5 shows the changed cue 10 times in a row, so its failures happen in an unusual
+context (right after itself); a split there would leave the old, now wrong, memory competing with the new one, and R5
+would fail. And with interleaved contexts from the first trial, a memory that flip-flops is rewarded in both contexts at
+different times, so its record may blend. **Calibration (dev seeds 101-102; no claim):** w 1, no splitting, the context
+world and a Gate life (calibrate_life.py): the context match on rewarded vs failed trials, and on R5's 10 trials. The bar
+is set from these, or the criterion changed, before a fresh test is preregistered.
+
+**Calibration 1 (dev seeds 101-102, w 1, no splitting; results/calib_*.json):** the first criterion cannot work. In the
+context world the answering memory's context match was the same on rewarded and failed trials (seed 101: mean 0.714
+vs 0.713, deciles 0.58-0.82 vs 0.60-0.82; seed 102: 0.781 vs 0.774): a memory that flip-flops is rewarded in both
+contexts at different times, so its "where I'm right" record is a blend. Targets 0.41 and 0.34; X and Y one register
+each. The Gate lives (w 1): R5 new rule 0.0 on seed 101 (also after restart), 1.0 on 102; A after B 1.00 on both; no
+context-off baseline on these seeds yet. (The life's log covered accepted trials only, so its phase slices were wrong;
+fixed in calibration 2 with a trial counter.)
+**Revised criterion (built; calibration 2 running):** each memory keeps two slow context records, the bells it hears
+averaged over its rewarded trials (S) and over its failed ones (F) (OUTCOME_CONTEXT_RATE 0.3, unit-length samples).
+Split at a surprise crossing when cos(S, F) is below the bar: failures in contexts unlike the successes' mean a
+different situation; failures in the same blend mean the rule changed. Expected: low cosine at the context world's
+crossings (X holding P's answer fails after Q), high at R5's (the rule changed in every context). Calibration 2: the
+context world (w 1) and Gate lives at w 1 and at w 0 (the baseline), seeds 101-102, the cosine logged on every trial and
+at every surprise crossing.
+
+**Calibration 2 (dev seeds 101-102; results/calib2_*.json):**
+
+| run | R5 new rule / after restart | train A / B | context world targets | S-F cosine (median per trial; at crossings) |
+|---|---|---|---|---|
+| life w 0 (baseline), 101 / 102 | 1.0 / 1.0, 1.0 / 1.0 | 0.967 / 0.931, 0.946 / 0.948 | | |
+| life w 1, 101 / 102 | **0.0 / 0.0**, 1.0 / 1.0 | 0.964 / 0.943, 0.918 / **0.760** | | |
+| context world w 1, 101 / 102 | | | 0.41 / 0.34 (one register per cue) | 0.86, 0.86; 0.74-0.92 (n 4), 0.76-0.89 (n 6) |
+
+Two findings. (1) The raw S-F cosine cannot separate either: about 0.86 in the context world, because the parts of the
+chord common to every context (earlier items, slow bells, the noise floor) swamp the one bell that differs. (2) The
+context in the ACCEPTANCE test does harm on its own (no splitting): seed 101 loses R5 (the baseline passes) and seed
+102's set B learns at 0.760 against 0.948. Most likely R5's block, an unusual context, drags the combined match below
+the bar and files the cue anew: a split by the back door.
+**Revision 2 (built):** "is this a cue I know?" uses the cue match alone; the context acts only in the race (physics)
+and in the split. The split test compares DEVIATIONS from a slow record M of the memory's usual context (rate 0.05):
+cos(S - M, F - M) below the bar. Expected: near -1 in the context world (successes after one context, failures after
+the other), near 0 in R5 (only the failures are unusual). **Calibration 3 (running):** w 3, seeds 101-102, the context
+world and Gate lives, each without splitting and with a provisional bar of -0.3.
+
+**Calibration 3 (w 3, dev seeds 101-102; results/calib3_*.json):** (1) cue-only acceptance removes the harm: the Gate
+lives with the context on and no splitting pass R5 at 1.0 / 1.0 on both seeds, learning normal (A 0.939 / B 0.946,
+0.938 / 0.943). (2) The centred split test separates: at the context world's surprise crossings cos(S - M, F - M) was
+-0.37 to -0.77 (n 8, 5; medians -0.59, -0.62). (3) With a bar of -0.3 the context world split 4 and 6 times, yet every
+cue still answered from one register at evaluation (targets 0.40, 0.33; nulls equal): a newborn split memory has a
+one-presentation key, so the parent's mature key wins every race and the child never learns. (4) The Gate lives with
+the bar lost R5 (0.375, 0.75) and logged no crossings: the calibration followed only the organism object made before
+R3's kill-and-restart (the rebuilt one was not observed), so its zero splits mean nothing.
+**Revision 3 (built):** a split memory INHERITS its parent's key (couplings to and from the senses, and the key trace),
+like a dividing cell: the two hear the cue alike and only their contexts tell them apart. The life calibration now logs
+at the class level (every organism of the life). **Calibration 4 (running):** the context world with the bar at w 3
+and w 5; Gate lives at w 3 with and without the bar.
+
+**Calibration 4 (results/calib4_*.json):** (1) No split produced a memory: the split's race returned no spare (Gate
+lives: splits [(1154, None)]; context world identical to calibration 3), because the parent matches its cue so well
+that the novelty quench left it the winner. (2) R5's surprise crossing had cosines -0.34 (seed 101) and -0.70 (102),
+inside the context world's range (-0.36 to -0.79, w 3 and w 5): R5's block (the changed cue shown after itself) is a
+new context too. The attempted split skipped the revision's gate opening, and R5 fell to 0.375 and 0.75. (3) w 5 made
+cues answer from other cues' registers (P and Y sharing register 52, seed 101): too strong; w 3 kept.
+**Revision 4 (built):** behaviour separates the two cases. A context-dependent memory keeps succeeding in its own
+context while failing in the other (successes and failures interleave); a memory whose rule changed stops working (in
+R5 its last reward came in training, hundreds of trials back). A split now also needs a reward within the last 24
+trials (SPLIT_RECENT). If the old context returns later, the revised memory fails there while succeeding elsewhere, and
+splits then. The split's race quenches the memories in use 3x harder. **Calibration 5 (running):** the context world
+with the bar at w 3, seeds 101-104; Gate lives with the bar, seeds 101-102.
+
+**Calibration 5 (results/calib5_*.json):** (1) The recency condition protects R5: at R5's crossing the memory's last
+reward was 578 / 582 trials back, no split, R5 1.0 / 1.0 on both seeds, A after B 1.00. (2) Splits now make memories
+(4-8 per run) and seed 104 shows the first context effect: targets 0.70 (by combination 1.00 / 0.88 / 0.00 / 0.92)
+against SHUFFLED 0.54 and FROZEN 0.49. Seeds 101-103: 0.28, 0.26, 0.29. (3) But only 4-6 registers were in use at the
+end despite the splits: the duplicate-merging rule (11.31: keys overlap >= 0.80 and the same answer, an empty answer
+read as a fixed action, its known weakness) merged children back into their parents, erasing their contexts.
+**Revision 5 (built):** two memories are duplicates only if they match in cue AND context (context-column overlap >=
+0.80, MERGE_CONTEXT_OVERLAP; a memory with no context record counts as matching). Context-off organisms are unchanged.
+**Calibration 6 (running):** the same six runs.
+
+**Calibration 6 (context-aware merging; results/calib6_*.json):** the context now helps on three of four dev seeds.
+
+| seed | targets | SHUFFLED / FROZEN | registers answering X / Y | splits / merges / in use |
+|---|---|---|---|---|
+| 101 | 0.54 | 0.44 / 0.40 | 2 / 3 | 4 / 0 / 8 |
+| 102 | 0.36 | 0.33 / 0.33 | 1 / 1 | 10 / 4 / 11 |
+| 103 | **0.82** | 0.51 / 0.48 | 2 / 2 | 3 / 1 / 7 |
+| 104 | 0.50 | 0.30 / 0.29 | 1 / 3 | 7 / 3 / 8 |
+
+Gate lives with the bar: R5 1.0 / 1.0 on both seeds (no split: last reward 578 / 582 trials back). Not yet at 0.9.
+Likely limit: two siblings hear their cue almost alike, and at w 3 the context drive is about a sixth of the cue drive,
+so small noisy differences between the siblings' key matches can outweigh it (seed 102: ten splits, but the parent
+wins every evaluation race). **Calibration 7 (running):** w 5 and w 8 with the bar, seeds 101-104; watch for
+cross-talk (calibration 4 at w 5: two cues answered from one register).
+
+**Calibration 7 (the bar at w 5 and w 8, seeds 101-104):** targets by seed (SHUFFLED / FROZEN means):
+
+| w | 101 | 102 | 103 | 104 | mean | nulls |
+|---|---|---|---|---|---|---|
+| 3 (cal. 6) | 0.54 | 0.36 | 0.82 | 0.50 | 0.56 | 0.40 / 0.38 |
+| 5 | 0.57 | 0.73 | 0.61 | 0.74 | **0.66** | 0.44 / 0.46 |
+| 8 | 0.47 | 0.57 | 0.69 | 0.43 | 0.54 | 0.43 / 0.43 |
+
+At w 5 the context helps on every seed (+0.19 to +0.24 over the nulls). At w 8 the context overrides the cue (P and Q
+share registers; contexts fall to 0.92-0.96), and w 5 shows a trace of it (seed 102: one register answers X and Y).
+Target training success stays 0.44-0.58: splits come mid-training, so a child has few trials left to learn its
+answer. **Calibration 8 (running):** w 5 with twice the training (192 per combination), and w 4 at 96, seeds 101-104.
+
+**Calibration 8 (seeds 101-104; results/calib8_*.json):**
+
+| arm | 101 | 102 | 103 | 104 | mean | nulls (mean of SHUFFLED and FROZEN) |
+|---|---|---|---|---|---|---|
+| w 4, 96 per combination | 0.76 | 0.30 | 0.52 | 0.89 | 0.62 | 0.42 |
+| **w 5, 192 per combination** | 0.84 | **0.97** | **0.94** | 0.70 | **0.86** | 0.52 |
+
+With twice the practice the context world works on three of four dev seeds: where X and Y each split into two memories
+(101-103) all four combinations are answered (0.83-1.00 each); on 104 X never split, so X after P fails (0.04) while
+the other three are 0.88-0.96. The shortage was practice: a split memory needs trials to learn its answer. Contexts
+1.00 on every seed. **Next (before a fresh-seed claim):** the Gate's life and controls at this setting (w 5, bar -0.3)
+on dev seeds 101-104 (R1-R5 must not move), and the twin tests on the final code.
+
+**The Gate at this setting (dev seeds 101-104; results/gate; life and controls; ctx0 = the slots bank, no context):**
+
+| | ctx0 | ctx5 (w 5, bar -0.3) |
+|---|---|---|
+| R1-R5 | 4/4 each | 4/4 each |
+| A after A / A after B (mean) | 1.000 / 1.000 | 0.967 / 0.965 (min 0.938) |
+| B after B (min) | 1.000 | 0.958 |
+| new rule at 10 / 40 trials (mean) | 1.000 / 1.000 | 0.958 / 0.969 |
+| chain in life: each hop alone | 1.00 x 4 | 0.76 / 0.72 / 0.85 / 0.75 |
+| controls max | 0.486 | 0.507 |
+
+Every rung passes, at a cost: about 3% on retention and revision, and a quarter of the chain's single hops. Likely
+cause: in the Gate cues come in random order, so each memory's context record is a blend, and at w 5 that blended
+context still pushes in the race; in an evaluation context unlike training it sometimes tips the race to the wrong
+memory (the chain's hops are tested in contexts their memories never saw).
+**Next (revision 6):** context should count only as much as it has predicted. A memory's success record S is a leaky
+mean of unit vectors, so |S| measures how consistent its successful contexts were (near 1: always the same context,
+as for split siblings; small: varied, as for a Gate cue in random order). Scale each memory's context drive by |S|.

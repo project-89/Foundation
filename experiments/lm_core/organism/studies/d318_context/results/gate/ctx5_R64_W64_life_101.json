@@ -1,0 +1,116 @@
+{
+ "A_pre": 0.2291666666666667,
+ "train_success_A": 0.9427083333333334,
+ "A_after_A": 0.986111111111111,
+ "R1": {
+  "decode": 0.9583333333333334,
+  "null": 0.2916666666666667
+ },
+ "A_after_restart": 0.986111111111111,
+ "A_reset_control": 0.2291666666666667,
+ "B_pre": 0.19444444444444442,
+ "train_success_B": 0.9322916666666666,
+ "B_after_B": 0.9583333333333334,
+ "A_after_B": 0.986111111111111,
+ "revision": {
+  "cue": 2,
+  "old_action": 0,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "new_rule": 0.9166666666666666,
+  "others_mean_abs_change": 0.007575757575757569,
+  "worst_drop": 0.08333333333333326,
+  "new_rule_after_restart": 0.875,
+  "old_rule_after_restart": 0.0,
+  "old_rule_before": 0.9166666666666666,
+  "new_rule_after_more_practice": {
+   "20": 0.9166666666666666,
+   "40": 0.9166666666666666
+  }
+ },
+ "chain_in_life": 0.041666666666666664,
+ "chain_in_life_hop": 0.7604166666666666,
+ "chain_in_life_o": 0.9270833333333334,
+ "routing": {
+  "allocated": 20,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 49,
+   "carved_events": 20,
+   "familiar": 1861,
+   "tune_runs": 1881,
+   "tuned_registers": 1881,
+   "avoid_writes": 90,
+   "lit_writes": 1881,
+   "novelty_races": 68,
+   "avoiding_recalls": 81,
+   "phys_gate_opened": 1,
+   "boosted_writes": 3,
+   "carved": 20,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.02538860103626943
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 4.125548906241205,
+    "other_mean": 0.5846725935404136,
+    "leak": 0.14171995213919542,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 2.786988201819363,
+    "other_mean": 0.46476391013914725,
+    "leak": 0.16676206588737855,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "ctx5",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance",
+  "failure_write": "directional",
+  "mouth_gap": "gap",
+  "surprise_boost": 5.0,
+  "boost_writes": 3,
+  "heat_rule": "confidence",
+  "nudge": 4.0,
+  "boost_rule": "count",
+  "mouth_avoid": 3.0,
+  "avoid_keep": 0.8,
+  "explore_heat": 0.0,
+  "bank": 384,
+  "bank_source": "slots",
+  "context_weight": 5.0,
+  "context_split_bar": -0.3
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 101,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 1087.3
+}

@@ -83,6 +83,7 @@ class World1:
     outcome: dict = field(default_factory=dict)   # chain worlds: cue index -> the outcome pattern revealed on the mouth
     kappa: float = 4.0               # cue noise: von Mises concentration (higher = less noise)
     mask_frac: float = 1.0 / 3.0     # the share of sensory units hidden in each presentation
+    context_rule: dict = field(default_factory=dict)  # context worlds: (previous cue, cue) -> the rewarded action
 
     @property
     def width(self) -> int:
@@ -105,6 +106,12 @@ class World1:
 
     def reward(self, cue: int, action: int) -> bool:
         return int(action) == int(self.rule[cue])
+
+    def reward_after(self, previous: int, cue: int, action: int) -> bool:
+        """Context worlds: the reward for `action` on `cue` when `previous` came just before it (context_rule; a cue
+        without a context rule is rewarded by its plain rule)."""
+        key = (int(previous), int(cue))
+        return int(action) == int(self.context_rule[key] if key in self.context_rule else self.rule[cue])
 
     def consequence(self, cue: int) -> np.ndarray:
         """Chain worlds: the outcome pattern revealed on the mouth after this cue."""
@@ -144,6 +151,21 @@ def make_bandit_world(seed: int, n_a: int = 6, n_b: int = 6, n_ladder_max: int =
         if size <= n_ladder_max:
             sets[f"A{size}"] = list(range(size))
     return World1(cue_codes=pool, action_codes=actions, rule=rule, sets=sets)
+
+
+def make_context_world(seed: int, width: int = DEFAULT_WIDTH) -> World1:
+    """Stage 2's test (DESIGN 11.97): four random-phase cues P, Q (the contexts) and X, Y (the targets), shown in pairs
+    (P or Q, then X or Y). P -> action 0, Q -> 1; the targets' action is an XOR on the pair: X after P -> 2, X after Q
+    -> 3, Y after P -> 3, Y after Q -> 2, so neither the cue nor the context alone predicts it. Sets: "context" [P, Q],
+    "target" [X, Y]; cue indices P, Q, X, Y = 0, 1, 2, 3."""
+    rng = np.random.default_rng([20261026, 318, seed])
+    actions = _actions(rng, width)
+    pool = rng.uniform(-np.pi, np.pi, size=(4, width))
+    P, Q, X, Y = 0, 1, 2, 3
+    rule = {P: 0, Q: 1, X: 2, Y: 3}                      # the targets' plain rule is unused (context_rule decides)
+    context_rule = {(P, X): 2, (Q, X): 3, (P, Y): 3, (Q, Y): 2}
+    return World1(cue_codes=pool, action_codes=actions, rule=rule, sets={"context": [P, Q], "target": [X, Y]},
+                  context_rule=context_rule)
 
 
 def make_factor_world(seed: int, rule_name: str, width: int = DEFAULT_WIDTH) -> World1:

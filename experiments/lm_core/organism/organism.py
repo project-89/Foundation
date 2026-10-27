@@ -449,6 +449,51 @@ BANK_CHANNEL = 0.0022       # "slots": the channel's conductance per unit of the
 #                             a strike moves a bell 1 - exp(-0.0022 x 131) = 0.25 of the way to the ceiling, about 4
 #                             on a quiet bell, the deposit of the other read-ins
 BANK_CEILING = 16.0         # "slots": the soft ceiling (the old cap's value)
+# STAGE 2, CONTEXT: `context_weight` (11.97). With a slots bank, each memory slot's hidden units also hear the bells of
+# every OTHER slot's row through context columns (the body's context_in), tuned by the same Hebbian trace as the keys
+# and kept at context_weight x the key length: a memory comes to mean "this cue, in this context". The race hears the
+# context as extra drive; the acceptance test uses (cue match + w ctx match) / (1 + w). The bank is held during the
+# learning rule's measurement runs (the context is then a fixed field). 0: no context (today's organism).
+CONTEXT_SCALE = 2.0 / BANK_CEILING      # a fast bell at the ceiling drives like a clamped sensory unit (about 2)
+# WHEN CONTEXT IS LEARNED (11.98): a memory is BORN into its context (its first tuning window writes its context
+# columns) and after that its context is written only on REWARDED trials (CONTEXT_ETA: one tuning window's worth of the
+# Hebbian trace, from the state at the end of the recall), so its context record means "where my answer works".
+# SPLITTING (`context_split_bar`; None = never): when a memory's surprise crosses its threshold (the physical evidence
+# gate) and the bells now match its context record poorly (combined context match below the bar), the memory is a
+# different situation's, not a changed rule's: it is left intact, the novelty broadcast quenches the memories in use
+# for one race, and the spare that wins becomes the cue's memory in this context (born into it). Otherwise the gate
+# opens as before (revision, R5).
+CONTEXT_ETA = 200 * 0.01 * 4.0          # TUNE steps x DT x TRACE_RATE
+# THE SPLIT'S EVIDENCE (11.98, revised after calibration): each memory keeps two slow context records, the bells (read
+# through the loss channel, other rows, unit length) averaged over its REWARDED trials and over its FAILED ones (rate
+# OUTCOME_CONTEXT_RATE). Failures in a context unlike its successes' mean a different situation (split); failures in
+# the same blend of contexts mean the rule changed (revise). The split test is cos(success record, failure record) below
+# context_split_bar. (The first criterion, the current bells against the context columns, could not tell: in the
+# context world the match was 0.714 on rewarded trials and 0.713 on failed ones, seed 101.)
+OUTCOME_CONTEXT_RATE = 0.3
+# Revised again after calibration 2 (11.98): the raw cosine of S and F was about 0.86 in the context world (the parts of
+# the chord common to every context swamp the one bell that differs), and the acceptance test's combined match filed
+# R5's block anew (an unwanted split: seed 101 lost R5). Now (1) "is this a cue I know?" is the cue match alone (the
+# context acts only in the race and in the split); (2) each memory also keeps a slow record M of its usual context
+# (rate USUAL_CONTEXT_RATE, every outcome), and the split test is the cosine of the DEVIATIONS S - M and F - M:
+# opposite deviations (near -1) mean its successes and failures sit in different contexts.
+USUAL_CONTEXT_RATE = 0.05
+# Revision 4 (after calibration 4): R5's block makes its failures look like a new context too (crossing cosines -0.34,
+# -0.70, inside the context world's -0.36 to -0.79). What tells the two apart is behaviour: a context-dependent memory
+# keeps SUCCEEDING in its own context while it fails in the other (successes and failures interleave); a memory whose
+# rule changed simply stops working (in R5 its last reward came in training, hundreds of trials back). So a split also
+# needs a reward within the last SPLIT_RECENT trials ("I still work elsewhere, now"). The split's race quenches the
+# memories in use harder (SPLIT_QUENCH): the parent matches its cue so well that the novelty quench left it the winner.
+SPLIT_RECENT = 24
+# Revision 6 (after the Gate check at w 5): CONTEXT COUNTS AS MUCH AS IT HAS PREDICTED (`context_consistency`, a power p;
+# 0 = off). A memory's context drive is scaled by |S|^p, S its success-context record: near 1 when its successes came in
+# one context (split siblings), small when they came in varied ones (a Gate cue in random order), so blended contexts
+# stop pushing in the race. A memory with no success yet keeps full context (a newborn sibling can win where it was born).
+SPLIT_QUENCH = 3.0              # x BRANCH_QUENCH
+# Each bell is read through its LOSS CHANNEL: weight (1 - e^-r) / (1 - e^-1) for rate r per presentation, the bank's
+# normalized trace (PowerLawTraceBank: (1 - r) sum r^k x_k). Fast bells speak loudly, slow ones softly, so the context's
+# influence falls with age as a power law. Read by amplitude, the slow bells of recurring memories (near the ceiling,
+# whatever came just before) would swamp the recent past: "after P" and "after Q" would look about 97% alike.
 BANK_GAIN_HIDDEN = 0.2      # a lit register (two units at about 2.2) projects about 0.28 on a unit-norm pattern over the
 #                             128 hidden units, against about 1.8 from the senses: about 6.6x the senses' gain
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
@@ -516,6 +561,9 @@ class Organism:
     bank_source = "senses"
     bank_rates = BANK_RATES
     temperature = TEMP
+    context_weight = 0.0
+    context_split_bar = None
+    context_consistency = 0.0
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
@@ -526,7 +574,8 @@ class Organism:
                  gate_protects="mature", evidence="cusum", protect="graded", failure_write="whole",
                  explore_heat=0.0, heat_rule="surprise", nudge=NUDGE,
                  mouth_avoid=0.0, avoid_keep=0.8, boost_rule="count", bank=0, bank_cap=BANK_CAP,
-                 bank_source="senses", bank_gain=None, temperature=None, bank_bells=None):
+                 bank_source="senses", bank_gain=None, temperature=None, bank_bells=None, context_weight=0.0,
+                 context_split_bar=None, context_consistency=0.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -595,6 +644,26 @@ class Organism:
             default = {"hidden": BANK_GAIN_HIDDEN, "slots": BANK_CHANNEL}.get(bank_source, BANK_GAIN)
             gain = default if bank_gain is None else float(bank_gain)
             self._grow_bank(self.bank, float(bank_cap), seed, tag, gain)
+        self.context_weight = float(context_weight)
+        self.context_split_bar = None if context_split_bar is None else float(context_split_bar)
+        self.context_consistency = float(context_consistency)
+        self.substrate.context_consistency = self.context_consistency
+        self.context_log = []                       # (trial, rewarded, context match, outcome-records cosine)
+        self._trials = 0
+        self._last_rewarded = {}                    # register -> the trial of its last reward (the split's recency)
+        self.crossing_log = []                      # (trial, register, outcome-records cosine) at each surprise crossing
+        if self.context_weight > 0.0:
+            if not (self.bank and bank_source == "slots" and familiarity == "race"):
+                raise ValueError("context_weight > 0 needs a slots bank (bank_source='slots') and familiarity='race'")
+            n_hidden = self.body.n_units - self.body.first_hidden
+            self.body.context_in = np.zeros((n_hidden, self.bank), dtype=np.complex128)   # no context until learned
+            self.body.context_trace = np.zeros(n_hidden)
+            self.body.context_success = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
+            self.body.context_failure = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
+            self.body.context_usual = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
+            self.substrate.context_length = self.context_weight * self.substrate.key_length
+            per_rate = np.repeat(np.asarray(self.bank_rates, float), self.bank // len(self.bank_rates))
+            self.substrate.context_read = CONTEXT_SCALE * (1.0 - np.exp(-per_rate)) / (1.0 - np.exp(-1.0))
         if selection == "physical":
             self.substrate.feedforward_gain = feedforward_gain
             self.substrate.feedforward_floor = feedforward_floor
@@ -690,10 +759,18 @@ class Organism:
         self._produced_action = int(action)
         self._trial_cue = (np.atleast_2d(cue), np.atleast_2d(mask))
         rewarded = bool(is_rewarded(action))
+        self._trials += 1
+        if self.context_weight > 0.0 and self.last_search_accepted:
+            self._note_outcome_context(int(register), rewarded)
+            self.context_log.append((self._trials, rewarded, self._context_now(int(register)),
+                                     self._outcome_cosine(int(register))))
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
         if getattr(self, "mouth_avoid", 0.0) > 0.0 and self.last_search_accepted:
             self._note_outcome_for_avoidance(corrected, action, rewarded)
         if rewarded:
+            if self.context_weight > 0.0 and self.last_search_accepted:
+                self._context_write(corrected)       # its context record: where its answer works (11.98)
+                self._last_rewarded[int(corrected)] = self._trials
             # Make the action just taken more likely: write toward it.
             self.learn_toward(cue, mask, self.action_codes[action], after_success=True)
         elif corrected == register:
@@ -744,7 +821,7 @@ class Organism:
                     only that search's key update; no answer is written there and no answer is weakened.
         """
         if self.evidence == "physical":
-            return self._physical_evidence(register, rewarded)
+            return self._physical_evidence(register, rewarded, cue, mask)
         opened_before = self.filing.stats.get("eg_opened", 0)
         decision = self.filing.evidence_gate(register, cue, mask, rewarded, self.last_search_accepted)
         self._gate_opened = self.filing.stats.get("eg_opened", 0) > opened_before
@@ -770,7 +847,7 @@ class Organism:
         self.current_register = result
         return result
 
-    def _physical_evidence(self, register, rewarded):
+    def _physical_evidence(self, register, rewarded, cue=None, mask=None):
         """THE EVIDENCE GATE AS PHYSICS (evidence="physical"; EVIDENCE_MODES above). Update the register's confidence and
         surprise from this trial's outcome, decide the size of the failure write, and open (clear the answer, reset the
         register's slow variables) when the surprise reaches its threshold. Nothing is undone or refiled. Returns the
@@ -794,6 +871,16 @@ class Organism:
                 self._phys_cut = 0.0 if c >= PROTECT_ABOVE else FAILURE_CUT
             else:
                 self._phys_cut = FAILURE_CUT * (1.0 - c)
+            if s_new >= SURPRISE_THRESHOLD and self.context_weight > 0.0:
+                self.crossing_log.append((self._trials, m, self._outcome_cosine(m)))
+            if s_new >= SURPRISE_THRESHOLD and self._should_split(m):
+                # a different situation, not a changed rule: keep the memory, file the cue anew in this context
+                f.confidence[m], f.surprise[m] = c, 0.0
+                self.filing.count_event("context_splits")
+                self._phys_cut = None
+                new = self._split_search(cue, mask, parent=m)
+                self.current_register = new if new is not None else register
+                return self.current_register
             if s_new >= SURPRISE_THRESHOLD:
                 self._gate_opened = True
                 self._phys_cut = 1.0
@@ -1230,6 +1317,102 @@ class Organism:
                 accepted = not filing.in_use[winner] and winner not in excluded
         return self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, familiar)
 
+    def _context_now(self, m):
+        """Register m's context match with the bells now (0 if it has no context record yet)."""
+        body = self.body
+        rows = body.register_units(m) - body.first_hidden
+        if float(body.context_trace[rows].max()) <= 0.0:
+            return 0.0
+        other = np.asarray(self.substrate.bank_slot) != m
+        return keys.context_match(body.context_in[rows], self.substrate.context_read * self.substrate.bank_state[0],
+                                  other)
+
+    def _bells_seen_by(self, m):
+        """The bells as memory m's context columns hear them (loss-channel read, other rows), at unit length."""
+        sub = self.substrate
+        b = np.where(np.asarray(sub.bank_slot) != m, sub.context_read * sub.bank_state[0], 0.0)
+        n = np.linalg.norm(b)
+        return b / n if n > 0 else b
+
+    def _note_outcome_context(self, m, rewarded):
+        """Update memory m's success or failure context record (OUTCOME_CONTEXT_RATE)."""
+        b = self._bells_seen_by(m)
+        rec = self.body.context_success if rewarded else self.body.context_failure
+        rec[m] = (1.0 - OUTCOME_CONTEXT_RATE) * rec[m] + OUTCOME_CONTEXT_RATE * b
+        usual = self.body.context_usual
+        usual[m] = (1.0 - USUAL_CONTEXT_RATE) * usual[m] + USUAL_CONTEXT_RATE * b
+
+    def _outcome_cosine(self, m):
+        """How alike memory m's success and failure contexts deviate from its usual one: Re<S - M, F - M> / (|S - M|
+        |F - M|), from -1 (opposite: different situations) to 1. 1 if either record is still empty."""
+        S, F, M = self.body.context_success[m], self.body.context_failure[m], self.body.context_usual[m]
+        if np.linalg.norm(S) == 0 or np.linalg.norm(F) == 0:
+            return 1.0
+        s, f = S - M, F - M
+        ns, nf = np.linalg.norm(s), np.linalg.norm(f)
+        if ns == 0 or nf == 0:
+            return 1.0
+        return float(np.real(np.vdot(s, f)) / (ns * nf))
+
+    def _should_split(self, m):
+        """Split only with a context and a split bar, when memory m's failures happen in contexts unlike its successes'
+        (the two outcome records' cosine below the bar)."""
+        if self.context_weight <= 0.0 or self.context_split_bar is None:
+            return False
+        recent = self._trials - self._last_rewarded.get(int(m), -10 ** 9) <= SPLIT_RECENT
+        return recent and self._outcome_cosine(m) < self.context_split_bar
+
+    def _split_search(self, cue, mask, parent=None):
+        """The split's race (11.98): the novelty broadcast quenches every register in use, a race among the spares
+        picks the cue's new home in this context, and it is accepted as newborn (its tuning window writes its key and
+        its context). The new memory then INHERITS its parent's key (couplings to and from the senses, and the key
+        trace), like a dividing cell: the two hear the cue alike, and only their contexts tell them apart in the race.
+        Its answer starts empty. Returns the new register, or None if no spare could be found."""
+        body, filing = self.body, self.filing
+        if filing.in_use.all():
+            filing.make_room()
+        if filing.in_use.all():
+            return None
+        cue2, mask2 = np.atleast_2d(cue), np.atleast_2d(mask)
+        novelty = np.zeros(body.n_units)
+        for r in np.flatnonzero(filing.in_use):
+            novelty[body.register_units(r)] -= SPLIT_QUENCH * BRANCH_QUENCH
+        _, samples = self._compete(cue2, mask2, novelty, None, first=True)
+        winner = self._winner(samples)
+        accepted = not filing.in_use[winner]
+        new = self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, False)
+        if not accepted:
+            return None
+        if parent is not None:
+            units_p, units_n = body.register_units(parent), body.register_units(new)
+            sensory = np.arange(body.width)
+            C = body.C.copy()
+            C[np.ix_(units_n, sensory)] = C[np.ix_(units_p, sensory)]
+            C[np.ix_(sensory, units_n)] = C[np.ix_(sensory, units_p)]
+            body.C = C
+            if body.key_weight is not None:
+                body.key_weight[units_n - body.first_hidden] = body.key_weight[units_p - body.first_hidden]
+        filing.last_used[new] = filing.clock
+        return new
+
+    def _context_write(self, m):
+        """A rewarded trial's context write (11.98): register m's context rows take one tuning window's worth of the
+        Hebbian trace, w_k conj(read x bells of the other rows), from the state at the end of the recall, and are
+        kept at the context length."""
+        body, sub = self.body, self.substrate
+        units = body.register_units(m)
+        rows = units - body.first_hidden
+        other = np.asarray(sub.bank_slot) != m
+        b = np.where(other, sub.context_read * sub.bank_state[0], 0.0)
+        w = sub.state[0, units]
+        cur = body.context_in[rows]
+        norms = np.linalg.norm(cur, axis=1)
+        to_trace = np.where(norms > 0, body.context_trace[rows] / np.maximum(norms, 1e-300), 0.0)
+        trace = cur * to_trace[:, None] + CONTEXT_ETA * w[:, None] * np.conj(b)[None, :]
+        size = np.linalg.norm(trace, axis=1)
+        body.context_trace[rows] = size
+        body.context_in[rows] = trace * (sub.context_length / np.maximum(size, 1e-300))[:, None]
+
     def _finish_search(self, winner, accepted, quench, samples, resets, familiar):
         """The end of a learning search: update the counters, and if the winner was accepted, run its key update
         (keys.py) on the last competition's samples and count the presentation (filing.py)."""
@@ -1241,6 +1424,7 @@ class Organism:
         stats["no_accept"] += int(not accepted)
         if accepted:
             stats["carved_events"] += int(not self.filing.in_use[winner])
+            self._newborn = bool(not self.filing.in_use[winner])
             if self.tuning == "computed":
                 keys.update_key(self.body, self.body.register_units(winner), samples, self.filing.presentations[winner])
             elif self.tuning == "hebbian":
@@ -1297,12 +1481,14 @@ class Organism:
         substrate.mouth_hidden_scale = ENCODING_SCALE
         substrate.sensory_feedback_scale = self.encoding_feedback
         substrate.plasticity = TRACE_RATE
+        substrate.context_plastic = self.context_weight > 0.0 and bool(getattr(self, "_newborn", False))
         try:
             substrate.run(self.timing.tune, cue, mask, excitability_offset=quench)
         finally:
             substrate.mouth_hidden_scale = 1.0
             substrate.sensory_feedback_scale = 1.0
             substrate.plasticity = 0.0
+            substrate.context_plastic = False
         tuned = self._count_tuned(substrate.last_tuned)
         if int(winner) not in tuned:
             self.filing.count_event("tune_missed_winner")
@@ -1524,11 +1710,16 @@ class Organism:
             substrate.frozen_inhibition = substrate.lateral_inhibition(substrate.state) + feedforward
         else:
             substrate.frozen_inhibition = substrate.lateral_inhibition(substrate.state)
+        hold = float(getattr(self, "context_weight", 0.0)) > 0.0
+        if hold:
+            substrate.bank_hold = True                           # the context held as a fixed field (11.97)
         try:
             nudge = float(getattr(self, "nudge", NUDGE))         # the teaching signal's size (11.83)
             _, samples_toward = self._clamped_window(cue, mask, target_code, +nudge)
             _, samples_away = self._clamped_window(cue, mask, target_code, -nudge)
         finally:
+            if hold:
+                substrate.bank_hold = False
             substrate.frozen_inhibition = None
             if physical:
                 substrate.feedforward_gain = gain

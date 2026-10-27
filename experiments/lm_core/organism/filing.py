@@ -100,6 +100,7 @@ OWN_CUE_MEDIAN_MATCH = ((1, 0.492), (2, 0.580), (4, 0.647), (8, 0.678), (16, 0.7
 
 # Duplicate merging: two registers whose keys overlap this much and that give the same answer hold one memory (11.31).
 MERGE_OVERLAP = 0.80
+MERGE_CONTEXT_OVERLAP = 0.80     # with a context (11.98): two memories are duplicates only if their contexts match too
 
 # The evidence gate's budget for false revisions (11.32): the probability that a memory which is still right opens its
 # gate by bad luck. What EvidenceGatedRevision.lean proves is narrower than "ever": a stable memory, failing at a KNOWN
@@ -249,6 +250,18 @@ class Filing:
             unit_overlap = np.abs(keys @ np.conj(keys).T) / (lengths[:, None] * lengths[None, :] + 1e-12)
             overlap = unit_overlap.reshape(len(in_use), per_register, len(in_use), per_register).mean(axis=(1, 3))
             qualifies = np.triu((answers[:, None] == answers[None, :]) & (overlap >= MERGE_OVERLAP), k=1)
+            context_in = getattr(body, "context_in", None)
+            if context_in is not None and qualifies.any():
+                # stage 2 (11.98): duplicates match in cue AND context; siblings of a split differ in context. A memory
+                # with no context record yet (or none to compare) counts as matching.
+                rows = context_in.reshape(body.registers, per_register, -1)[in_use].reshape(
+                    len(in_use) * per_register, -1)
+                norms = np.linalg.norm(rows, axis=1)
+                unit_ctx = np.abs(rows @ np.conj(rows).T) / (norms[:, None] * norms[None, :] + 1e-12)
+                ctx = unit_ctx.reshape(len(in_use), per_register, len(in_use), per_register).mean(axis=(1, 3))
+                empty = norms.reshape(len(in_use), per_register).max(axis=1) == 0
+                same_context = (ctx >= MERGE_CONTEXT_OVERLAP) | empty[:, None] | empty[None, :]
+                qualifies = qualifies & same_context
             if not qualifies.any():
                 return
             i, j = np.unravel_index(int(np.argmax(np.where(qualifies, overlap, -np.inf))), overlap.shape)
@@ -307,6 +320,12 @@ class Filing:
             first = body.first_hidden
             body.key_weight[units_s - first] += body.key_weight[units_m - first].mean()
             body.key_weight[units_m - first] = birth_trace(body.width)
+        if getattr(body, "context_in", None) is not None:      # stage 2: the merged register's context is cleared
+            body.context_in[units_m - body.first_hidden] = 0.0
+            body.context_trace[units_m - body.first_hidden] = 0.0
+            body.context_success[merged] = 0.0
+            body.context_failure[merged] = 0.0
+            body.context_usual[merged] = 0.0
         self.presentations[survivor] = int(self.presentations[survivor]) + int(self.presentations[merged])
         self.presentations[merged] = 0
         if self.confidence is not None:
@@ -351,6 +370,12 @@ class Filing:
         self.body.C = C
         if self.body.key_weight is not None:
             self.body.key_weight[units - self.body.first_hidden] = birth_trace(self.body.width)
+        if getattr(self.body, "context_in", None) is not None:  # stage 2: a freed register has no context
+            self.body.context_in[units - self.body.first_hidden] = 0.0
+            self.body.context_trace[units - self.body.first_hidden] = 0.0
+            self.body.context_success[m] = 0.0
+            self.body.context_failure[m] = 0.0
+            self.body.context_usual[m] = 0.0
         self.in_use[m] = False
         self.presentations[m] = 0
         self.last_used[m] = 0

@@ -55,6 +55,14 @@ def key_match(C, register_units, width, cue, mask):
     return float(np.mean(np.abs(keys @ pattern) / (np.linalg.norm(keys, axis=1) * np.linalg.norm(pattern) + 1e-12)))
 
 
+def context_match(rows, bank, other):
+    """Stage 2 (11.97): how well a register's context columns (`rows`: its units x bank units) line up with the bells
+    now, counting only the bells of OTHER registers' rows (`other`: a boolean per bank unit). From 0 to 1."""
+    b = np.where(other, bank, 0.0)
+    norms = np.linalg.norm(rows, axis=1) * np.linalg.norm(b) + 1e-12
+    return float(np.mean(np.abs(rows @ b) / norms))
+
+
 def all_key_matches(C, body, pattern):
     """The key match of EVERY register with a complex pattern on the sensory units (a cue_pattern, or any drive).
     Returns one number per register."""
