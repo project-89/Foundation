@@ -47,6 +47,7 @@ def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0
                                                     lambda a, c=c, t=t: world.reward_after(c, t, a))[1])
     training = {k: v / len(order) for k, v in wins.items()}
     print(f"trained {training} ({time.time() - t0:.0f}s)", flush=True)
+    time_per_trial = getattr(org.substrate, "elapsed", 0.0) / max(2 * len(order), 1)   # time units (11.103)
 
     erng = np.random.default_rng([seed, 1318])
     pairs = [combo for combo in combos for _ in range(EVAL_PER_COMBO)]
@@ -95,6 +96,8 @@ def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0
                                 for m in np.flatnonzero(org.filing.in_use)}
         print("shuffled", out["shuffled"], "frozen", out["frozen"], flush=True)
     out["seconds"] = time.time() - t0
+    out["time_per_trial"] = time_per_trial
+    out["filing_stats"] = {k: v for k, v in org.filing.stats.items() if k.startswith("outcome_lit")}
     with open(out_path, "w") as f:
         json.dump(out, f)
 

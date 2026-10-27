@@ -46,7 +46,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from . import dynamics
-from .body import INIT_PH, Body
+from .body import DT, INIT_PH, Body
 
 # The strength of lateral inhibition. It was chosen by a rule declared in advance, on held-out seeds 201-208, with no
 # learning outcome looked at (design record 11.20, derive_filing_switch.py; experiment d238 then tested it): the
@@ -93,6 +93,8 @@ class Substrate:
     #                                            power above the lit threshold; 0: the additive read-in (bank_in)
     bank_slot: np.ndarray | None = None        # (K,) int: the register each bank unit's channel connects to
     bank_scale: float = 0.0                    # the channel's target amplitude (the ceiling), at the slot's phase
+    elapsed: float = 0.0                       # the trajectory's age in time units (every run adds steps x DT; read by
+    #                                            slow units that leak in time, organism.py split_recency="unit")
 
     @property
     def key_length(self) -> float:
@@ -103,6 +105,7 @@ class Substrate:
             record_every: int = 0, clamp=None) -> np.ndarray:
         """Carry the trajectory forward by `steps` steps from wherever it is now, and return the states recorded
         every `record_every` steps. The arguments are explained in dynamics.run."""
+        self.elapsed += steps * DT
         return dynamics.run(self, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every,
                             clamp)
 

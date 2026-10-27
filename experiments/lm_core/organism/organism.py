@@ -380,6 +380,29 @@ FAILURE_CUT = 0.5
 PROTECTS = ("graded", "chance")
 PROTECT_ABOVE = 0.4             # 1.6 x chance with 4 actions
 # ---------------------------------------------------------------------------------------------------------------------
+# THE SLOW UNITS' ADDRESS AND THE SPLIT'S CLOCK (2026-10-27, DESIGN 11.103; the stage-closure rule, 11.102).
+#   `evidence_address` "routed" (11.74): the confidence and surprise of the register the computer routed the trial to
+#       move. "lit": every slot LIT when the outcome arrives (power above LIT_THRESHOLD, the test inhibition uses) moves,
+#       and no other. Confidence and surprise are then two slow units of the slot, reached through a lit-gated channel
+#       and driven by the outcome broadcast r (1 reward, 0 failure) for one unit of channel time:
+#           dc/dt = a (r - c);   on a failure ds/dt = beta c - lam s;   on a reward ds/dt = -LAM_R s
+#       a = -ln(1 - CONF_RATE), lam = -ln SURPRISE_LEAK, beta = (lam - a) / (e^-a - e^-lam) = 1.3353, LAM_R large.
+#       Over the window this linear system's exact solution is the law above, digit for digit: c' = (1 - CONF_RATE) c
+#       + CONF_RATE r; on a failure s' = SURPRISE_LEAK s + c (c the value before the window: beta absorbs c's decay
+#       during it); on a reward s' = e^-LAM_R s, 0 in the fast-discharge limit. The organism integrates it in closed form
+#       (exact), so the proven gate (ConfidenceGate, ConfidenceSurpriseGate) holds unchanged; only the address moves
+#       from the computer's routing to the slot's own activity.
+#   `split_recency` "clock" (11.98): a split needs a reward within SPLIT_RECENT trials (a trial counter per memory, kept
+#       by the computer). "unit": a REWARD TRACE per slot, set to 1 when the slot is lit at a reward (a strong strike
+#       through the same channel) and leaking in the trajectory's time with RECENCY_TAU (SPLIT_RECENT presentations); a
+#       split needs it above RECENCY_BAR = e^-1, the trace of a reward one time constant ago.
+#   `split_records` True (11.98): a split also needs cos(S - M, F - M) below context_split_bar, from three outcome
+#       records per memory (computed). False: no records test; a split is a surprise crossing of a recently rewarded
+#       memory (calibration 4, 11.98: what told R5 from the context world was the recency, not the cosine).
+# ---------------------------------------------------------------------------------------------------------------------
+EVIDENCE_ADDRESSES = ("routed", "lit")
+SPLIT_RECENCIES = ("clock", "unit")
+# ---------------------------------------------------------------------------------------------------------------------
 # THE EXPLORATION HEAT: `explore_heat` and `heat_rule` (2026-10-25, DESIGN 11.79; evidence="physical" only).
 # What stalls revision (d300 trace, corrected in 11.79): once the evidence gate has cleared a register's answer, the
 # mouth is pushed only by the LEAK of registers that partly match the cue (each about 0.2-0.3 along its own answer,
@@ -485,6 +508,7 @@ USUAL_CONTEXT_RATE = 0.05
 # needs a reward within the last SPLIT_RECENT trials ("I still work elsewhere, now"). The split's race quenches the
 # memories in use harder (SPLIT_QUENCH): the parent matches its cue so well that the novelty quench left it the winner.
 SPLIT_RECENT = 24
+RECENCY_BAR = math.exp(-1.0)    # split_recency="unit": the reward trace one time constant after a reward
 # Revision 8 (after calibration 10): ADAPTATION. Every bell is read relative to its own slow average (bank_mean, time
 # constant CONTEXT_ADAPT presentations): the context is what is different now. Without it the chord is mostly the same
 # at every moment (the slow bells of every recently active memory), so every memory's contexts looked about 80% alike
@@ -593,6 +617,10 @@ class Organism:
     context_depression = 0.0
     split_inherit = True
     split_recent = SPLIT_RECENT
+    evidence_address = "routed"
+    split_recency = "clock"
+    split_records = True
+    _outcome_slots = None
     _context_tag = None
     _tag_state = None
 
@@ -607,7 +635,8 @@ class Organism:
                  mouth_avoid=0.0, avoid_keep=0.8, boost_rule="count", bank=0, bank_cap=BANK_CAP,
                  bank_source="senses", bank_gain=None, temperature=None, bank_bells=None, context_weight=0.0,
                  context_split_bar=None, context_consistency=0.0, context_learning="late", context_depression=0.0,
-                 split_inherit=True, split_recent=SPLIT_RECENT, merge_context=True):
+                 split_inherit=True, split_recent=SPLIT_RECENT, merge_context=True, evidence_address="routed",
+                 split_recency="clock", split_records=True):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -690,6 +719,15 @@ class Organism:
         # split_recent=None, a split needs no recent reward; merge_context=False, merging ignores the context.
         self.split_inherit = bool(split_inherit)
         self.split_recent = None if split_recent is None else int(split_recent)
+        if evidence_address not in EVIDENCE_ADDRESSES:
+            raise ValueError(f"evidence_address must be one of {EVIDENCE_ADDRESSES}, not {evidence_address!r}")
+        if evidence_address == "lit" and evidence != "physical":
+            raise ValueError("evidence_address='lit' needs evidence='physical' (the slow units)")
+        if split_recency not in SPLIT_RECENCIES:
+            raise ValueError(f"split_recency must be one of {SPLIT_RECENCIES}, not {split_recency!r}")
+        self.evidence_address, self.split_recency, self.split_records = evidence_address, split_recency, bool(split_records)
+        # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
+        self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
         self._trials = 0
         self._last_rewarded = {}                    # register -> the trial of its last reward (the split's recency)
@@ -704,6 +742,8 @@ class Organism:
             self.body.context_failure = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_usual = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_success_n = np.zeros(self.body.registers)
+            self.body.reward_trace = np.zeros(self.body.registers)        # split_recency="unit" (11.103)
+            self.body.reward_trace_t = np.zeros(self.body.registers)      # when each trace was last set (time units)
             self.substrate.context_outcome_rate = OUTCOME_CONTEXT_RATE
             self.substrate.context_length = self.context_weight * self.substrate.key_length
             self.substrate.bank_mean = np.zeros(self.bank, dtype=np.complex128)
@@ -808,23 +848,31 @@ class Organism:
         rewarded = bool(is_rewarded(action))
         self._trials += 1
         accepted = self.last_search_accepted
+        # who the outcome reaches (THE SLOW UNITS' ADDRESS above): the routed register, or every slot lit right now
+        slots = self._outcome_address(int(register)) if accepted else []
+        self._outcome_slots = slots
         if self.context_weight > 0.0 and accepted:
-            self._note_outcome_context(int(register), rewarded)
-            self.context_log.append((self._trials, rewarded, self._context_now(int(register)),
-                                     self._outcome_cosine(int(register))))
+            for m in slots:
+                self._note_outcome_context(m, rewarded)
+                self.context_log.append((self._trials, rewarded, self._context_now(m), self._outcome_cosine(m)))
         conf = getattr(self.filing, "confidence", None)
-        c_before = float(conf[int(register)]) if conf is not None else 0.0
+        c_before = {m: (float(conf[m]) if conf is not None else 0.0) for m in slots}
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
-        if getattr(self, "context_depression", 0.0) > 0.0 and accepted and not rewarded and c_before > 0.0:
-            # failure depression (CONTEXT_LEARNINGS above): the memory that answered moves away from this context
-            self._context_write(int(register), -self.context_depression * c_before)
-            self.filing.count_event("context_depressions")
+        if getattr(self, "context_depression", 0.0) > 0.0 and accepted and not rewarded:
+            for m in slots:
+                if c_before[m] > 0.0:
+                    # failure depression (CONTEXT_LEARNINGS above): the memory that answered moves away from this context
+                    self._context_write(m, -self.context_depression * c_before[m])
+                    self.filing.count_event("context_depressions")
         if getattr(self, "mouth_avoid", 0.0) > 0.0 and self.last_search_accepted:
             self._note_outcome_for_avoidance(corrected, action, rewarded)
         if rewarded:
             if self.context_weight > 0.0 and self.last_search_accepted:
-                self._context_write(corrected)       # its context record: where its answer works (11.98)
-                self._last_rewarded[int(corrected)] = self._trials
+                for m in (slots if self.evidence_address == "lit" else [int(corrected)]):
+                    self._context_write(m)            # its context record: where its answer works (11.98)
+                    self._last_rewarded[m] = self._trials
+                    if self.split_recency == "unit":  # the reward trace's strike (11.103)
+                        self.body.reward_trace[m], self.body.reward_trace_t[m] = 1.0, self.substrate.elapsed
             # Make the action just taken more likely: write toward it.
             self.learn_toward(cue, mask, self.action_codes[action], after_success=True)
         elif corrected == register:
@@ -911,10 +959,23 @@ class Organism:
         self.filing.snapshot = None                     # the physical gate never undoes a trial
         if not self.last_search_accepted:
             return register
-        m = int(register)
         f = self.filing
         if f.confidence is None:
             f.confidence, f.surprise = np.zeros(self.body.registers), np.zeros(self.body.registers)
+        slots = self._outcome_slots if self._outcome_slots is not None else [int(register)]
+        self._outcome_slots = None                      # set by learn_from_reward for this trial only
+        self.current_register = register
+        for m in slots:
+            new = self._slow_units_step(m, rewarded, cue, mask)
+            if new is not None:
+                return new
+        return self.current_register
+
+    def _slow_units_step(self, m, rewarded, cue, mask):
+        """One slot's confidence and surprise through one outcome window (THE EVIDENCE GATE AS PHYSICS; THE SLOW UNITS'
+        ADDRESS). Opens the slot when its surprise crosses, or splits it (stage 2). Returns the newborn register after a
+        split (the trial's learning then acts on it), else None."""
+        f = self.filing
         c, s = float(f.confidence[m]), float(f.surprise[m])
         if rewarded:
             c_new, s_new = (1.0 - CONF_RATE) * c + CONF_RATE, 0.0
@@ -933,8 +994,10 @@ class Organism:
                 self.filing.count_event("context_splits")
                 self._phys_cut = None
                 new = self._split_search(cue, mask, parent=m)
-                self.current_register = new if new is not None else register
-                return self.current_register
+                if new is None:
+                    return None
+                self.current_register = new
+                return new
             if s_new >= SURPRISE_THRESHOLD:
                 self._gate_opened = True
                 self._phys_cut = 1.0
@@ -945,8 +1008,7 @@ class Organism:
                 if getattr(self, "surprise_boost", 1.0) != 1.0:      # surprise-raised learning (11.71; physical: 11.81)
                     self._boost_left[m] = self.boost_writes
         f.confidence[m], f.surprise[m] = c_new, s_new
-        self.current_register = register
-        return register
+        return None
 
     def learn_toward(self, cue, mask, target_code, after_success):
         """Change the current register's couplings so that this cue makes the mouth settle closer to `target_code`
@@ -1114,6 +1176,25 @@ class Organism:
         sub.bank_cap, sub.bank_temperature = float(cap), float(getattr(self, "temperature", TEMP))
         sub.bank_state = np.zeros((1, n_units), dtype=np.complex128)
         sub.bank_rng = np.random.default_rng([0 if seed is None else int(seed), 506, int(tag)])
+
+    def _lit_now(self):
+        """The slots lit right now (power above LIT_THRESHOLD), read without counting."""
+        first, per = self.body.first_hidden, len(self.body.register_units(0))
+        power = (np.abs(self.substrate.state[0, first:]) ** 2).reshape(-1, per).sum(axis=1)
+        return [int(m) for m in np.flatnonzero(power > self.substrate.lit_threshold)]
+
+    def _outcome_address(self, register):
+        """The slots an outcome reaches (THE SLOW UNITS' ADDRESS): [register] when routed; the slots lit now when "lit"
+        (counted: how often that is not exactly the routed register)."""
+        if getattr(self, "evidence_address", "routed") != "lit":
+            return [int(register)]
+        lit = self._lit_now()
+        stats = self.filing
+        stats.count_event("outcome_lit")
+        if lit != [int(register)]:
+            stats.count_event("outcome_lit_none" if not lit else
+                              "outcome_lit_multi" if len(lit) > 1 else "outcome_lit_other")
+        return lit
 
     def _lit_registers(self):
         """The registers lit right now (power above LIT_THRESHOLD), counted in the filing counters (write_target="lit")."""
@@ -1432,8 +1513,15 @@ class Organism:
         (the two outcome records' cosine below the bar)."""
         if self.context_weight <= 0.0 or self.context_split_bar is None:
             return False
-        recent = (self.split_recent is None
-                  or self._trials - self._last_rewarded.get(int(m), -10 ** 9) <= self.split_recent)
+        if self.split_recent is None:
+            recent = True
+        elif getattr(self, "split_recency", "clock") == "unit":     # the reward trace, leaking in time (11.103)
+            age = self.substrate.elapsed - float(self.body.reward_trace_t[m])
+            recent = float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau) > RECENCY_BAR
+        else:
+            recent = self._trials - self._last_rewarded.get(int(m), -10 ** 9) <= self.split_recent
+        if not getattr(self, "split_records", True):
+            return recent
         return recent and self._outcome_cosine(m) < self.context_split_bar
 
     def _split_search(self, cue, mask, parent=None):

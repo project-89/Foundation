@@ -10444,3 +10444,54 @@ fresh seeds):**
 
 Stage status after this entry: **stage 2 EARNED (d321), NOT CLOSED**; stage 2b (reawakening, the power-law priming
 curve) not started; stage 1 open.
+
+## 11.103 Stage 2's computed primaries into the physics, part 1: the slow units' address and the split's clock (built; d323 calibration expectations committed before the run)
+
+The first pieces of closing stage 2 (11.102, plan (a) and part of (b)). All are new options; the defaults are the d321
+organism.
+- **`evidence_address="lit"`.** Confidence and surprise move for every slot LIT when the outcome arrives (power above
+  the lit threshold, the test inhibition uses), not for the register the computer routed the trial to. They are two
+  slow units per slot, reached through a lit-gated channel and driven for one unit of channel time by the outcome
+  broadcast r (1 reward, 0 failure):
+  - dc/dt = a (r - c);
+  - on a failure, ds/dt = beta c - lam s; on a reward, ds/dt = -LAM_R s.
+
+  The rates are a = -ln 0.7, lam = -ln 0.8 and beta = (lam - a) / (e^-a - e^-lam) = 1.3353 (beta absorbs c's decay
+  during the window). The system's exact solution over the window is the proven law digit for digit:
+  - c' = 0.7 c + 0.3 r;
+  - on a failure s' = 0.8 s + c, with c the value before the window;
+  - on a reward s' = 0, in the fast-discharge limit.
+
+  So ConfidenceGate and ConfidenceSurpriseGate hold unchanged, and only the address moves. The context write,
+  failure depression, the outcome records (while they remain) and the split use the same address.
+- **`split_recency="unit"`.** A reward trace per slot replaces the per-memory trial counter. It is set to 1 when the
+  slot is lit at a reward (a strong strike through the same channel) and leaks in the trajectory's own time, with
+  time constant 24 presentations x 33 time units. A split needs it above e^-1, the trace of a reward one time
+  constant ago. The substrate now keeps its age (`Substrate.elapsed`, steps x DT); nothing reads it but this unit.
+  This is the synaptic-tag picture: a reward-tagged trace that fades in time, not a count of trials.
+- **`split_records=False`.** No outcome-records test: a split is a surprise crossing of a recently rewarded slot. The
+  three records per memory and their cosine leave the organism, and with them the last per-memory computed state the
+  split reads. Calibration 4 (11.98) is why this may suffice: what told R5's failures from the context world's was
+  the recency, not the cosine (R5's crossing cosines -0.34 and -0.70 sat inside the context world's -0.36 to -0.79).
+
+**Expectations for the equivalence checks** (context world, seed 105, 24 per combination, the d321 options):
+- the default organism is bit-identical to c17eccbaf;
+- `evidence_address="lit"` is bit-identical too, if every outcome found exactly the routed register lit. Otherwise
+  the count of outcomes where it did not (`outcome_lit_other`, `_multi`, `_none`) is reported, and the difference is
+  small;
+- the time per learning trial is measured and reported (the recency unit assumes about 33).
+
+**d323 (calibration, development seeds; no claim).** Arms, each on the context world's seeds 105-112 and the Gate's
+seeds 101-104, beside calibration 15's `elig_d5`:
+- **P1** = d321's organism + `evidence_address="lit"` + `split_recency="unit"`. Expected: the world >= 0.85 on at least
+  6 of 8 (elig_d5 had 8 of 8, min 0.938), and the Gate R1-R5 4/4 with A after B >= 0.98 and hops >= 0.85, as elig_d5
+  had.
+- **P2** = P1 + `split_records=False`. Expected: the world as P1. On the Gate: R1-R5 4/4 if the recency unit carries
+  R5's protection, as calibration 4 found. The risk is splits of recently rewarded memories whose failures came in
+  their usual contexts, which the cosine used to block. Counted: splits per Gate life, and the world's splits and
+  crossings.
+
+If P2 holds, the split's trigger is wholly the slot's own units (surprise and reward trace) plus the outcome broadcast.
+What still remains for (c) depends on d322's knock-outs: the newborn's key copy, consistency scaling (which reads the
+success record |S|) and context-aware merging. The split's race (a novelty quench of the memories in use) inherits
+stage 1's familiarity mechanism, whose target, the in-use flags, is on stage 1's list.
