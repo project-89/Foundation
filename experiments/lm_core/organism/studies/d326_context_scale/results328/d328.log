@@ -1,0 +1,26 @@
+2026-10-27 14:43:26 d328 starting
+2026-10-27 14:54:46 K-context world done
+8 jobs, 0 already done, 8 to run, 8 workers
+done S3_R64_W64_controls_101.json (181.3s)
+done S3_R64_W64_controls_104.json (183.1s)
+done S3_R64_W64_controls_102.json (183.4s)
+done S3_R64_W64_controls_103.json (183.5s)
+done S3_R64_W64_life_104.json (455.8s)
+done S3_R64_W64_life_103.json (456.0s)
+done S3_R64_W64_life_102.json (456.7s)
+done S3_R64_W64_life_101.json (457.1s)
+summary (mean [min-max] over seeds):
+  S3 controls                        4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.247 [0.167-0.278]
+  S3 life                            4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 0.998 [0.993-1.000]
+== S3 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 0.99, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.04, 0.17, 0.02, 0.55] hop [0.98, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.28, 0.17, 0.26, 0.28] shuffled B [0.16, 0.15, 0.45, 0.33]
+2026-10-27 15:02:24 d328 finished

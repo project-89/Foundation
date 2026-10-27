@@ -103,6 +103,43 @@ theorem organism_quiet_safe (δ r : ℝ) (hδ : δ < 1 / 5) (hfold : -1 / 4 ≤ 
     (hth : r ^ 2 < uThreshold (-1 / 5 + δ)) : f (-1 / 5 + δ) r < 0 :=
   quiet_retreats _ r (by linarith) hfold hr hth
 
+/-! ## The gain's floor (DESIGN 11.109)
+
+The organism applies its context as a gain held in `[1 - g, 1]` on each memory's cue input. The gain must separate two
+memories that recognize the cue about equally (a split's parent and child), but it must never hand a cue to a memory
+that does not recognize it. The second condition is a floor: a memory that recognizes its cue, at the lowest gain,
+must still hear it more than any other memory at the highest. -/
+
+/-- **THE FLOOR KEEPS THE OWNER.** If another memory's cue match `k'` is below `(1 - g)` times the owner's `k`, then
+whatever the gains in `[1 - g, 1]`, the owner hears the cue more. -/
+theorem floor_keeps_owner (g k k' a a' : ℝ) (hg : g < 1) (ha : 1 - g ≤ a) (ha' : a' ≤ 1)
+    (hk' : 0 ≤ k') (hfloor : k' < (1 - g) * k) : a' * k' < a * k := by
+  have hk : 0 < k := by
+    rcases le_or_gt k 0 with h | h
+    · nlinarith
+    · exact h
+  have h1 : a' * k' ≤ k' := by nlinarith
+  have h2 : (1 - g) * k ≤ a * k := by nlinarith
+  linarith
+
+/-- The floor as a bound on the gain's depth: with the owner's match `k > 0`, it holds exactly when
+`g < 1 - k'/k`. -/
+theorem floor_iff (g k k' : ℝ) (hk : 0 < k) : k' < (1 - g) * k ↔ g < 1 - k' / k := by
+  constructor
+  · intro h
+    have : k' / k < 1 - g := by rw [div_lt_iff₀ hk]; linarith
+    linarith
+  · intro h
+    have : k' / k < 1 - g := by linarith
+    rw [div_lt_iff₀ hk] at this
+    linarith
+
+/-- The organism's numbers (d329 smoke trace, seed 105): owners match their cue at 0.65 or more, the best spare at
+0.25 or less. A gain of depth 1/2 keeps the owner (0.25 < 0.325); a depth of 0.95 does not (0.05 x 0.65 < 0.18, a
+spare's typical match), which is what the trace showed: the context cue's own memory, held at its floor, lost to spares. -/
+theorem organism_floor : (0.25 : ℝ) < (1 - 1 / 2) * 0.65 ∧ (1 - 0.95 : ℝ) * 0.65 < 0.18 := by
+  constructor <;> norm_num
+
 /-! ## Bounded theorem-graph surface -/
 
 def node_quiet_retreats : NodeMeta :=
@@ -119,6 +156,11 @@ def node_organism_quiet_safe : NodeMeta :=
   { decl := ``organism_quiet_safe, rung := 0, kind := .proven, root := .unrooted,
     imports := ["receipt: DESIGN 11.106, context as excitability; d325 seed 370 cross-talk"],
     title := "With the organism's hidden units any context offset below 1/5 leaves a memory unlit unless the cue drives it",
+    paper := "ContextGain.lean" }
+
+def node_floor_keeps_owner : NodeMeta :=
+  { decl := ``floor_keeps_owner, rung := 0, kind := .proven, root := .mathematics,
+    title := "With gains held in [1 - g, 1], a memory whose cue match exceeds another's by more than 1/(1 - g) always hears the cue more",
     paper := "ContextGain.lean" }
 
 end Foundation.Rung0.ContextGain

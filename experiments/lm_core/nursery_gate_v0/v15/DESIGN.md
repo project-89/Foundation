@@ -10941,3 +10941,96 @@ already exists.
   from the others from its first trials, before any separation. Recruitment can then fire on the row's mismatch. A
   memory whose contexts are blended (successes and failures spread across them) keeps a short, noisy row and stays
   context-free.
+
+**d328 outcome, Gate half** (finished 15:02; seeds 101-104; development): R1-R5 4/4 each; A after B 0.993-1.000; hops
+in life 0.98-1.00; controls <= 0.45. Against the expectations: all met. A gain that leaves memories born for a new cue
+without a row does not touch the Gate.
+
+**Michael's decision (2026-10-27): (a) first, then (b).**
+
+## 11.109 The hybrid that can close stage 2 at its own scale: the crossing split, the context as a gain, and the gain's floor (built; d329 calibration expectations and d330's claims committed before either run)
+
+**The organism.** d325's physical organism (11.105), with one change: the context acts as a GAIN on each memory's cue
+input (context_mode "gain", 11.106-11.108), not as an added drive, and the crossing split stays (`gain_split="crossing"`,
+organism.py): a memory splits when its surprise unit crosses while its reward trace is fresh, the split's race is the
+novelty broadcast, and the newborn is born into the split's context (a full imprint of its row). A memory born for a
+new cue has no row and grows one only where it is rewarded (`imprint="recruited"`); the gain is the "distance" rule
+(1 - g (|W| - W.a - d0)/(1 - d0), clipped to [1 - g, 1]); no recruitment, no merging, no key copy. Under a gain a
+memory that does not recognize a cue cannot win it through its context: d325's C3 failure (seed 370) is removed by
+construction.
+
+**The smoke test found a second way to lose a context cue (development, seeds 105-106, 48 pairs per combination,
+half the world's training; recorded).** With g = 0.95 (S3's) the context cue Q was answered by 14 memories on seed 105
+(P/Q 0.875) and 9 on seed 106 (0.885). The trace (scratchpad diagnosis; seed 105, leak 0.85): Q's own memory recognized
+Q (key match 0.68-0.73), but it had grown a row from consistent rewards during training, the context drifted (new
+memories' bells), and in evaluation its gain sat at the floor, 0.05-0.2. Spares, which barely recognize Q (0.18-0.25)
+but have no row and so full gain, won the race. The gain can hand a cue to a memory that does not know it, the d325
+failure from the other side.
+
+**The gain's floor (ContextGain.lean, `floor_keeps_owner`, `floor_iff`, `organism_floor`; standard axioms).** With
+gains held in [1 - g, 1], a memory whose cue match k exceeds another's k' by more than the factor 1/(1 - g) always hears
+the cue more: k' < (1 - g) k, i.e. g < 1 - k'/k. With the measured owners (k >= 0.65) and spares (k' <= 0.25), g must
+stay below about 0.6; g = 1/2 keeps the owner (0.25 < 0.325) and g = 0.95 does not (0.05 x 0.65 < 0.18). Two memories
+that recognize the cue about equally (a split's parent and child) are still told apart by any suppression, so the
+floor costs the separation nothing in principle.
+
+Smoke, same conditions, every arm with the crossing split (P/Q, targets):
+
+| arm | g | leak | d0 | 105 | 106 |
+|---|---|---|---|---|---|
+| d325's organism (drive) | - | 0.7 | - | 1.000, 0.625 | 1.000, 0.948 |
+| H1 | 0.95 | 0.85 | 0.4 | 0.875, 0.469 | 1.000, 0.521 |
+| H2 | 0.95 | 0.7 | 0.4 | 1.000, 0.885 | **0.885**, 0.802 |
+| H4 | 0.5 | 0.7 | 0.4 | 1.000, 0.740 | 0.990, 0.750 |
+| H5 | 0.5 | 0.85 | 0.4 | 1.000, 0.323 | 1.000, 0.469 |
+| H6 | 0.6 | 0.7 | 0.4 | 1.000, 0.583 | 1.000, 0.583 |
+| H7 | 0.5 | 0.5 | 0.4 | 1.000, 0.354 | 0.990, 0.750 |
+
+Every arm within the floor keeps P/Q >= 0.99; the arm outside it (H2) does not. At half training the targets are too
+noisy to rank the arms (d325's own organism: 0.63 and 0.95).
+
+**d329 (calibration, development; no claim; studies/d329_hybrid/run_d329.sh).** Two arms within the floor, both
+g = 0.5 and leak 0.7 (d325's leak, chosen by d324's rule): **HA** with the dead zone d0 = 0.4 (S3's), **HB** with none
+(d0 = 0): with the floor protecting owners, suppression can start at any distance. Runs: the context world exactly as
+d325 (192 per combination) on development seeds 105-112, plus seed 370 (d325's spent fresh seed, the traced failure;
+reported only), and each arm on the Gate, seeds 101-104 (life, controls).
+
+Expectations, written before the run:
+- P/Q >= 0.95 on every development seed for both arms (the floor), and on seed 370.
+- Targets: about d325's organism on these seeds (d324's Q2: mean 0.931, 6 of 8 at >= 0.85). HB at or above HA. I am
+  not confident either arm reaches 6 of 8: the half-training smoke gave 0.74-0.75.
+- Gate: R1-R5 4/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55 for HA (S3's gain passed every line, and a
+  shallower gain interferes less). HB is the riskier on the Gate.
+
+**The choice rule (choose_d329.py, committed now; applied once).** An arm qualifies if, on development, it meets d325's
+claim lines: world 105-112, targets >= 0.85 on >= 6 of 8, P/Q >= 0.95 on every seed, nulls <= 0.70 and mean targets -
+mean nulls >= 0.25; Gate 101-104, R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55. Among the
+qualifiers, the higher mean targets (within 0.01: HA). If neither qualifies, d330 does not run and the outcome goes to
+Michael with its trace.
+
+**d330 (the fresh test; frozen now, before d329 runs).**
+- **Organism:** the arm the rule chooses (chosen.json), on the commit holding this entry.
+- **Seeds:** fresh 377-384. None has a result file in this worktree, foundation-v08, foundation-organism-harness or
+  foundation-runs, and none is named as a seed in DESIGN.
+- **Runs** (studies/d329_hybrid/run_d330.sh): the context world exactly as d325; the Gate's life and controls with
+  the context on (ctxH) and off (ctx0).
+- **Judges:** d320's judge.py (C1-C5, unchanged) and judge_c6h.py (C6 with this organism's forms), both committed now.
+- **Claims** (each judged once, on these 8 seeds; no re-seed, no re-metric): C1-C5 as 11.99 and 11.105. C6: every
+  run's configuration has the stage-2 mechanisms in the physical forms above (lit address, recency unit, no records, no
+  key copy, no merging, eligibility, the gain with the crossing split and the "recruited" imprint, consistency gain off),
+  and the in-use flag equals the slots' key traces at every learning search (checks > 0, no mismatch).
+- **If C1-C6 hold, stage 2 is CLOSED** under 11.102's rule, with this sentence: "On fresh seeds the organism learns that
+  one cue calls for different actions in different contexts, with every stage-2 mechanism in the physics:
+  - the context is carried by slow bells and read at the cue's onset as a gain on each memory's input, through couplings
+    that a reward-gated eligibility tag writes and whose own length is their consistency;
+  - a memory splits when its surprise unit crosses while its reward trace is fresh, and the split's race is a novelty
+    broadcast;
+  - the Gate's learning, retention, revision and single steps of thought are kept."
+- Stage 1's own computed mechanisms stay on stage 1's list (11.102). If any claim fails, it is recorded as it fell and
+  traced, with no rerun, and stage 2 stays earned (d321).
+
+**What the gain is, physically (for the closure audit).** At the cue's onset each bell's envelope, relative to its slow
+average (adaptation), passes through the loss channel and a divisive normalization; each slot's row reads it (a
+coupling); the result sets that slot's input gain, a sample-and-hold for the presentation (the same hold as the
+eligibility tag), clipped to [1 - g, 1]. The row's own length is its consistency, so a blended row suppresses nothing.
+The dead zone, if chosen, is a threshold on the row's distance.

@@ -455,11 +455,19 @@ GAIN_RULES = ("usual", "distance")
 #       so the ordinary noise of a memory's own context (distance <= 0.44 at 95% in d327's settled geometry) does not
 #       weaken the right memory;
 #   `imprint` "all" (11.106-11.107): every newborn is born into its context with a full imprint; "recruited": only a
-#       memory born by RECRUITMENT is (it was born because this context is foreign to its cue's memory); a memory born
+#       memory born by RECRUITMENT (or, with gain_split "crossing", by a SPLIT) is (it was born because this context is
+#       foreign to its cue's memory); a memory born
 #       for a new cue starts with no row and acquires one from where it is rewarded, so a memory whose contexts are
 #       blended keeps a short row and stays context-free (d327: full imprints gated every memory and broke the chain);
 #   a row's distance is at most 2|W|, so rows shorter than mismatch_bar / 2 can never recruit: with leak k a blended
 #       row settles near sqrt((1 - k)/(1 + k)) of full length (0.29 at k = 0.85), below a bar of 0.8's half.
+# `gain_split` (context_mode "gain"; 11.109, the hybrid that closes stage 2 at its own scale):
+#   "recruit" (11.106-11.108): a failure in a foreign context (the row's mismatch at the bar) recruits; no crossing split.
+#   "crossing": no recruitment; the crossing split of the drive mode (a surprise crossing while the reward trace is
+#       fresh) files the cue anew, and the newborn is born into the split's context (under imprint "recruited" too: it
+#       was born because this context is foreign to its parent). The context still acts only as a gain on the cue's
+#       input, so a memory that does not recognize a cue cannot win it through its context (d325, seed 370).
+GAIN_SPLITS = ("recruit", "crossing")
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -688,6 +696,7 @@ class Organism:
     gain_rule = "usual"
     gain_dead = 0.0
     imprint = "all"
+    gain_split = "recruit"
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -710,7 +719,7 @@ class Organism:
                  split_recency="clock", split_records=True, context_rule="normalized", merge=True,
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
-                 gain_dead=0.0, imprint="all"):
+                 gain_dead=0.0, imprint="all", gain_split="recruit"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -821,6 +830,9 @@ class Organism:
         if imprint not in ("all", "recruited") or not 0.0 <= gain_dead < 1.0:
             raise ValueError("imprint must be 'all' or 'recruited', and 0 <= gain_dead < 1")
         self.gain_dead, self.imprint = float(gain_dead), imprint
+        if gain_split not in GAIN_SPLITS:
+            raise ValueError(f"gain_split must be one of {GAIN_SPLITS}, not {gain_split!r}")
+        self.gain_split = gain_split
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -1092,6 +1104,7 @@ class Organism:
             else:
                 self._phys_cut = FAILURE_CUT * (1.0 - c)
             if (self.context_weight > 0.0 and getattr(self, "context_mode", "drive") == "gain"
+                    and getattr(self, "gain_split", "recruit") == "recruit"
                     and self._gain_match is not None and self._gain_mismatch(m) >= self.mismatch_bar):
                 # a foreign context (RECRUITMENT): this failure does not count against the slot; another slot takes it
                 self.filing.count_event("context_mismatches")
@@ -1100,7 +1113,8 @@ class Organism:
                     self._phys_cut = None
                     self.current_register = new
                     return new
-            if s_new >= SURPRISE_THRESHOLD and self.context_weight > 0.0 and getattr(self, "context_mode", "drive") != "gain":
+            if (s_new >= SURPRISE_THRESHOLD and self.context_weight > 0.0
+                    and (getattr(self, "context_mode", "drive") != "gain" or getattr(self, "gain_split", "recruit") == "crossing")):
                 self.crossing_log.append((self._trials, m, self._outcome_cosine(m)))
             if s_new >= SURPRISE_THRESHOLD and self._should_split(m):
                 # a different situation, not a changed rule: keep the memory, file the cue anew in this context
@@ -1714,7 +1728,9 @@ class Organism:
     def _should_split(self, m):
         """Split only with a context and a split bar, when memory m's failures happen in contexts unlike its successes'
         (the two outcome records' cosine below the bar)."""
-        if self.context_weight <= 0.0 or self.context_split_bar is None or getattr(self, "context_mode", "drive") == "gain":
+        if self.context_weight <= 0.0 or self.context_split_bar is None:
+            return False
+        if getattr(self, "context_mode", "drive") == "gain" and getattr(self, "gain_split", "recruit") != "crossing":
             return False
         if self.split_recent is None:
             recent = True
@@ -1745,7 +1761,12 @@ class Organism:
         _, samples = self._compete(cue2, mask2, novelty, None, first=True)
         winner = self._winner(samples)
         accepted = not filing.in_use[winner]
-        new = self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, False)
+        # gain mode (gain_split "crossing"): the newborn is born into this context, which is foreign to its parent
+        self._recruiting = getattr(self, "context_mode", "drive") == "gain"
+        try:
+            new = self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, False)
+        finally:
+            self._recruiting = False
         if not accepted:
             return None
         if parent is not None and self.split_inherit:
