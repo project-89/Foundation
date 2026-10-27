@@ -11034,3 +11034,34 @@ average (adaptation), passes through the loss channel and a divisive normalizati
 coupling); the result sets that slot's input gain, a sample-and-hold for the presentation (the same hold as the
 eligibility tag), clipped to [1 - g, 1]. The row's own length is its consistency, so a blended row suppresses nothing.
 The dead zone, if chosen, is a threshold on the row's distance.
+
+## 11.110 Stage 2 at scale, way (b), step 1: the hybrid on the K-context world, and contrastive rows (built; d331 calibration expectations committed before the run)
+
+**A correction to 11.108's (b), from working out the rows' fixed points before any run.** A leaky row W <- k W +
+(1 - k) v settles at the average of what it is written with.
+- The "rewarded" row (11.106-11.109) is written only on rewards, so it settles at the mean of the memory's success
+  contexts, mu_S, whatever the memory's success rate p.
+- A "contrastive" row (`row_rule="contrastive"`, organism.py: a failure writes like a reward with the opposite sign)
+  settles at E[r a] = p mu_S - (1 - p) mu_F. The context is read relative to the bells' slow averages, so contexts
+  average to about zero: p mu_S + (1 - p) mu_F = 0, and the row settles at 2 p mu_S. It points the same way as the
+  rewarded row, at 2p of its length: SHORTER whenever p < 1/2, which is the case for a memory caught among K contexts.
+  Under the distance gain a shorter row suppresses less.
+- So contrastive rows do not break the chicken-and-egg by themselves. The egg is the memory's unstable answer: a memory
+  caught among K contexts keeps changing its answer, and any row conditioned on its outcomes blends. A memory that fails
+  everywhere (a changed rule) keeps a short row under both rules (mu_F = 0 when every context fails).
+
+**The hybrid itself may scale better than CrossingScaling suggests.** CrossingScaling's bound (11.106: at most 20/K^3
+crossings per trial for a memory with distinct answers in each context) assumes the memory is routed trials from all K
+contexts uniformly. Under the gain a memory wins mostly where its row fits, so its confidence reflects its own contexts,
+and a failure in a foreign context finds it confident: the crossing that files the cue anew there is likelier. The
+floor (11.109) keeps parent and child above the spares in a context foreign to both, so a third context is taken by
+one of them and filed by its next crossing, not by a spare.
+
+**d331 (calibration, development seeds 105-108; no claim; studies/d331_hybrid_scale/run_d331.sh).** The arm d329's rule
+chooses (HA if none qualifies) as is (**HX**) and with contrastive rows (**HC**), on the K-context world (d326-d328's
+world, 96 pairs per combination), K = 2, 3, 4, 8. Expectations, written before the run:
+- **HX** about CTRL at K = 2 (0.91) and above CTRL at K = 3, 4, 8 (CTRL 0.63, 0.46, 0.53; ceilings 0.33, 0.25, 0.25),
+  with memories per target near the distinct answers (2, 3, 4, 4) and splits that grow with K. Moderate confidence.
+- **HC** at or below HX at every K (the rows' fixed points above). If HC beats HX, the reasoning above is wrong and is
+  traced before anything else.
+- Gate runs for HC only if it beats HX (11.108's S3 Gate result covers the rewarded rows' gain).

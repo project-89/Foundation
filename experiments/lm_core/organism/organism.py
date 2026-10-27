@@ -468,6 +468,15 @@ GAIN_RULES = ("usual", "distance")
 #       was born because this context is foreign to its parent). The context still acts only as a gain on the cue's
 #       input, so a memory that does not recognize a cue cannot win it through its context (d325, seed 370).
 GAIN_SPLITS = ("recruit", "crossing")
+# `row_rule` (context_mode "gain"; 11.110, stage 2 at scale, way (b)):
+#   "rewarded" (11.106-11.109): the row takes a leaky imprint on a reward; a failure subtracts (1 - leak) d c of one
+#       (the depression, scaled by the confidence before the trial).
+#   "contrastive": a failure writes with the same weight as a reward and the opposite sign, whatever the confidence:
+#       W <- leak W + (1 - leak) r a, r = +1 on a reward, -1 on a failure. The row then points toward the contexts where
+#       the memory's answer works and away from those where it fails from its first trials. With the context read
+#       relative to the bells' slow averages (contexts average to about zero), a memory that fails everywhere (a changed
+#       rule) keeps a short row, and one right in some contexts and wrong in others grows a row toward the first.
+ROW_RULES = ("rewarded", "contrastive")
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -697,6 +706,7 @@ class Organism:
     gain_dead = 0.0
     imprint = "all"
     gain_split = "recruit"
+    row_rule = "rewarded"
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -719,7 +729,7 @@ class Organism:
                  split_recency="clock", split_records=True, context_rule="normalized", merge=True,
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
-                 gain_dead=0.0, imprint="all", gain_split="recruit"):
+                 gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -833,6 +843,9 @@ class Organism:
         if gain_split not in GAIN_SPLITS:
             raise ValueError(f"gain_split must be one of {GAIN_SPLITS}, not {gain_split!r}")
         self.gain_split = gain_split
+        if row_rule not in ROW_RULES or (row_rule == "contrastive" and context_mode != "gain"):
+            raise ValueError(f"row_rule must be one of {ROW_RULES} ('contrastive' needs context_mode='gain')")
+        self.row_rule = row_rule
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -975,7 +988,11 @@ class Organism:
         conf = getattr(self.filing, "confidence", None)
         c_before = {m: (float(conf[m]) if conf is not None else 0.0) for m in slots}
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
-        if getattr(self, "context_depression", 0.0) > 0.0 and accepted and not rewarded:
+        if getattr(self, "row_rule", "rewarded") == "contrastive" and accepted and not rewarded:
+            for m in slots:                       # ROW_RULES above: a failure writes like a reward, with the other sign
+                self._context_write(m, -1.0)
+                self.filing.count_event("context_depressions")
+        elif getattr(self, "context_depression", 0.0) > 0.0 and accepted and not rewarded:
             for m in slots:
                 if c_before[m] > 0.0:
                     # failure depression (CONTEXT_LEARNINGS above): the memory that answered moves away from this context
@@ -1644,7 +1661,7 @@ class Organism:
             if getattr(self, "imprint", "all") == "recruited" and not self._recruiting:
                 return                            # born for a new cue: no row yet (IMPRINT above)
             W = a.copy()
-        elif scale > 0.0:
+        elif scale > 0.0 or getattr(self, "row_rule", "rewarded") == "contrastive":
             W = self.context_leak * W + (1.0 - self.context_leak) * scale * a
         else:
             W = W + (1.0 - self.context_leak) * scale * a
