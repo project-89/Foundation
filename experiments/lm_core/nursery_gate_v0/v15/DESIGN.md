@@ -10595,7 +10595,8 @@ claim). Both arms meet every line of 11.99's claims on development seeds, as exp
 | P1 (lit address, reward-trace recency) | 0.938 / 0.966 | 8/8 | 0.542 | 1.000 | 4/4 each | 1.000 | 1.000 | 0.403 | 0 |
 | P2 (P1 + no outcome records) | 0.906 / 0.974 | 8/8 | 0.521 | 1.000 | 4/4 each | 1.000 | 1.000 | 0.472 | 1 on 101, 1 on 102 |
 
-- **P1** gives the same world targets as elig_d5 on every seed but 107 and 109 (identical means). The routed and
+- **P1** gives exactly elig_d5's world targets and splits on every seed (the reward trace and the trial counter
+  never disagreed on a split there). The routed and
   the lit addresses never differed (1,530-1,536 outcomes per Gate life, all with exactly the routed register lit).
   The reward trace protected R5 as the trial counter did.
 - **P2: the split needs no records.** A surprise crossing of a recently rewarded slot splits correctly in the world,
