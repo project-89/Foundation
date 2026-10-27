@@ -10683,3 +10683,107 @@ that one cue calls for different actions in different contexts, with every stage
 Stage 1's own computed mechanisms remain on stage 1's list (11.102): the acceptance bar test, eviction, and the
 novelty race's familiar-or-new decision. If any claim fails, it is recorded as it fell and traced, with no rerun, and
 stage 2 stays earned (d321), not closed.
+
+**Outcome (d325, run 2026-10-27 12:27-13:26, snapshot run-dd911779c; judged once by judge.py and judge_c6.py against
+the claims above): NOT ALL CLAIMS HOLD. C3 FAILS; C1, C2, C4, C5 and C6 hold.**
+
+| Seed | targets | P/Q | SHUFFLED | FROZEN | splits | X/Y memories |
+|---|---|---|---|---|---|---|
+| 369 | 1.000 | 1.000 | 0.448 | 0.479 | 2 | 4 |
+| 370 | 0.823 | **0.927** | 0.542 | 0.531 | 5 | 7 |
+| 371 | 1.000 | 1.000 | 0.521 | 0.531 | 1 | 4 |
+| 372 | 0.958 | 1.000 | 0.458 | 0.469 | 2 | 4 |
+| 373 | 1.000 | 1.000 | 0.458 | 0.531 | 2 | 4 |
+| 374 | 0.979 | 0.990 | 0.510 | 0.490 | 2 | 4 |
+| 375 | 0.990 | 1.000 | 0.469 | 0.438 | 2 | 4 |
+| 376 | 1.000 | 1.000 | 0.510 | 0.531 | 2 | 4 |
+
+- C1 holds: targets >= 0.85 on 7 of 8 (mean 0.969).
+- C2 holds: nulls <= 0.542; difference 0.474.
+- **C3 fails:** P/Q 0.927 on seed 370 (line 0.95); every other seed >= 0.99.
+- C4 holds: R1-R5 8/8 with the context on (and off); A after B >= 0.986; hops >= 0.906.
+- C5 holds: controls <= 0.444.
+- **C6 holds:** every run's configuration has every stage-2 mechanism in its physical form, and the in-use flag equalled
+  the slots' key traces at every learning search (1,536 checks per world run and 1,930 per Gate life, 0 mismatches).
+
+**Stage 2 is not closed.** It stays earned (d321). The physical organism holds the Gate, the nulls and the audit on
+fresh seeds; one context-cue failure on one seed is the fall. Recorded as it fell, no rerun. The miss on seed 370:
+- in evaluation the context cue Q was answered by registers 1, 8, 14 and 36: 8 and 14 are X's and Y's memories, 36 is
+  P's;
+- X and Y held 7 memories after 5 splits.
+
+The added context drive (context_mode "drive") lets a memory whose context fits win the race for a cue it does not
+recognize. Traced next (trace370.py, diagnosis only, in d326's queue). This failure and the scaling limit lead to
+11.106.
+
+## 11.106 Stage 2 at scale: context as a gain on the cue's input, recruitment on a context mismatch, three proofs (built; d326 calibration expectations committed before the run)
+
+Michael 2026-10-27: battle-test stage 2 (more contexts per cue, more cues and actions, larger networks), and "if we have
+known limitations on contexts per cue we need those to scale ... We need a proof and mechanism which will scale to a lot
+more."
+
+**Two limits of stage 2 as built (11.97-11.105):**
+1. **The split waits for confidence.** A split needs a surprise crossing, and a crossing needs confidence >= 0.708
+   (ConfidenceSurpriseGate). A memory whose cue appears in K contexts wanting different answers is rewarded about 1/K
+   of the time. CrossingScaling.lean proves its confidence can reach the line only with three rewards in its last six
+   trials, a chance of at most 20/K^3 per trial (K = 4: 0.31, K = 8: 0.039), and the K - 1 splits come one at a time.
+   Seed 362 (d321) was the K = 2 case.
+2. **The context adds drive.** A memory whose context fits strongly can win the race for a cue it does not recognize:
+   on d325's fresh seed 370, the context cue Q was answered by X's and Y's memories (registers 8 and 14), and C3 fell
+   (0.927). The number of memories sharing a context grows with the network, so this cross-talk grows with it.
+
+**The mechanism (`context_mode="gain"`, organism.py CONTEXT AS A GAIN):**
+- **The context.** At a cue's onset each bell's envelope is read relative to its slow average amplitude, through its
+  loss channel, and normalized by the whole envelope (a divisive gain). The reading is held for the presentation (the
+  eligibility hold), so the context is computed once per presentation, not at every step. This is also the speed fix
+  for large networks: the old read cost slots^2 per step.
+- **The gain.** Each slot has one real row W (|W| <= 1, its own bells excluded) and a usual match u (a slow unit). Its
+  key's input is multiplied by 1 + g (W.a - u), held in [1 - g, 1 + g], with g = 0.95. With no cue input there is no
+  drive, so the context never lights a memory alone. The context only rescales what the cue already drives:
+  - a memory in its usual context hears its cue at about full strength;
+  - a memory with a consistent context, in a foreign one, at about 1 - g;
+  - a memory with blended contexts (a Gate cue) at about 1 whatever came before;
+  - a newborn is lifted in its birth context.
+- **Learning** (slots lit at the outcome): a full imprint at birth; on a reward W keeps 0.7 and takes 0.3 of a new
+  imprint, and u moves 0.3 toward this trial's match; on a failure, depression; saturation at |W| = 1.
+- **Recruitment** replaces the split. A failure whose match falls 0.3 or more below the slot's usual is a foreign
+  context (ContextCapacity.bar_exact gives the margin). The familiar-or-new race runs again with the failing slot left
+  out: a memory the context fits wins and is accepted, or the novelty broadcast seats a spare, born into this context.
+  No confidence, no record, no count.
+
+**Two first versions failed in smoke tests (seed 105, K = 3, a few dozen pairs; development, recorded):**
+1. **The context as an excitability shift,** bounded by 1/5. That is ContextGain.lean's safe range: it can never
+   light a memory alone. It was not enough to stop the failing memory, because a memory the cue drives hard stays lit
+   below the fold. 6 of 6 recruitment races went back to it.
+2. **A recruitment quench on every memory in use.** This was identical at quench 1 and 4: nothing lit, and the
+   failing memory kept the largest amplitude. A quench strong enough to let a spare light (the novelty race uses 10)
+   would bury the fitting sibling too.
+
+The revised version recruited (2 recruitments, both new memories; targets 0.61 after 24 pairs per combination).
+
+**Lean (standalone-compiled against the mirror; standard axioms only; not integrated):**
+- `ContextGain.lean`: a bounded excitability offset never lights a quiet memory; it lowers or raises the threshold
+  monotonically, and below the fold it vetoes. These are the properties of the input-free unit. The smoke test shows
+  their limit: a driven unit escapes the veto, which is why the design moved to a gain on the input.
+- `CrossingScaling.lean`: the window bound, and the organism's three rewards in six.
+- `ContextCapacity.lean`: the mismatch bar fires on exactly the foreign contexts given overlaps <= mu and noise <= eps
+  (`bar_exact`); the frame identity; the Welch ceiling (`welch`, `welch_max`). Exactly orthogonal contexts number at
+  most D, the number of bells (6 per slot, so they grow with the network). Beyond D the overlaps must grow, slowly.
+
+**d326 (calibration, development seeds 105-108; no claim).** The K-context world (worlds.make_context_world_k: K
+context cues, 2 targets, each target's action set by the context through its own permutation of the 4 actions; 96
+pairs per combination), K = 2, 3, 4, 8, two arms:
+- **CTRL** = d325's organism (the crossing split, the added drive, leaky consistency).
+- **S1** = the gain mode (the same physical address, recency unit and slow units; recruitment instead of the split;
+  no merging, no key copy).
+
+Expectations, written before the run:
+- **CTRL collapses with K.** Targets fall toward a single memory's ceiling as K grows: at most 1/2, 1/3, 1/4, 1/4 of
+  the contexts can share one answer, so a memory ignoring the context scores at most that. Expected: CTRL targets
+  <= 0.6 at K = 4 and 8 on most seeds, and few splits per target at K >= 4.
+- **S1 holds with K.** Targets well above the single-memory ceiling at every K (>= 0.8 at K = 2 and 3, >= 0.7 at
+  K = 4 and 8). Memories per target close to the number of distinct answers (2, 3, 4, 4), recruitments about K - 1
+  per target, and few or no recruitments that return no slot.
+- **The nulls** (shuffled and frozen bells) near the single-memory ceiling for both arms.
+- **S1 on the Gate** (101-104): R1-R5 4/4 and A after B >= 0.98. The context gain of a blended Gate memory stays near
+  1, so the Gate should not notice it.

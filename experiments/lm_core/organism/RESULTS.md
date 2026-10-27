@@ -42,6 +42,7 @@ recorded in the v0.10-v0.15 DESIGN files.
 | 11.72 (d294) | the full physical stack keeps R1-R4 at 448 registers | R4 6/8 (needs 7): a register is mature after 8 hearings whether or not it has learned its answer, and the CUSUM evidence gate then holds its failures, so the answer never forms (fixed by the physical gate, 11.74) | 297-304 |
 | 11.92 (d313) | without heat, the avoidance coupling explores systematically and relearns within 10 trials | R1-R5 16/16 each and first reward by trial 5 on every seed, but the preregistered null failed on one seed (shuffled_A 0.465 against a 0.45 line); the claim is not made | 337-352 |
 | 11.99 (d319) | stage 2: one cue, different actions in different contexts | C1 failed (the context world >= 0.85 on 5 of 8; mean 0.840); the bells carried the context (nulls <= 0.60), contexts 1.000, and the Gate kept R1-R5 8/8. Traced to split cascades, then (trace 3) to a defect that shrank a failing memory's context on every presentation | 353-360 |
+| 11.105 (d325) | stage 2 with every stage-2 mechanism in physics (slow units by the lit test, reward-trace split, leaky context couplings, no records, no merging): C1-C6 | C3: P/Q 0.927 on one seed (line 0.95; the added context drive let X's and Y's memories answer the context cue Q). C1 7/8 (mean 0.969), C2, C4 R1-R5 8/8, C5 and the physical audit C6 held. Stage 2 stays earned (d321), not closed | 369-376 |
 
 ## Development results (no claim)
 

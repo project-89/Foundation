@@ -413,6 +413,37 @@ SPLIT_RECENCIES = ("clock", "unit")
 #       no gain, record or count is read.
 CONTEXT_RULES = ("normalized", "leaky")
 CONTEXT_LEAK = 0.7
+# CONTEXT AS A GAIN: `context_mode` (2026-10-27, DESIGN 11.106; ContextGain.lean, ContextCapacity.lean).
+#   "drive" (11.97-11.105): the context ADDS a drive to a slot's units, so a slot whose context fits strongly can win
+#       the race for a cue it does not recognize (d325, seed 370: Q answered by X's and Y's memories), and the
+#       cross-talk grows with the number of memories that share a context.
+#   "gain": the context SCALES what each slot hears from the senses. At a cue's onset each bell's envelope is read
+#       relative to its slow average amplitude (adaptation, CONTEXT_ADAPT presentations) through its loss channel,
+#       normalized by the whole envelope (a divisive gain): the context a. Each slot has one real row W (unit length
+#       at most, its own bells excluded); its key's input is multiplied by 1 + g (W.a - u), u the slot's usual match
+#       (below), held within [1 - g, 1 + g] (saturation), for the presentation (the eligibility hold; not in tuning
+#       windows). With g = context_gain < 1 the gain stays positive: no cue input, no drive, so the context never
+#       lights a memory alone. In its usual context a memory hears the cue at about full strength; a memory with a
+#       consistent context (u near 1) in a foreign one hears it at about 1 - g; a memory whose contexts are blended (a
+#       Gate cue: u small) hears it at about 1 whatever comes before; a newborn (u = 0) is lifted in its birth context.
+#       (A first version shifted excitability instead, bounded by 1/5: ContextGain.lean's safe range. A smoke test
+#       showed why that is not enough: a memory the cue drives hard stays lit below the fold, so a 0.15 shift could not
+#       stop the failing memory from winning the recruitment race; 6 of 6 recruitments went back to it.) Learning, for the slots lit at the outcome: born with a full imprint (W = a,
+#       own bells zeroed, unit length); on a reward W keeps CONTEXT_LEAK and takes the rest of a new imprint, and the
+#       slot's usual match u (a slow unit) moves USUAL_MATCH_RATE toward this trial's W.a; on a failure depression
+#       subtracts (1 - CONTEXT_LEAK) d c of an imprint; |W| <= 1 (saturation). No drive is added (context length 0).
+#       RECRUITMENT replaces the split: a failure whose match falls mismatch_bar or more below the slot's usual is a
+#       foreign context (ContextCapacity.bar_exact). The race runs again with the failing slot left out (the same
+#       familiar-or-new race as any learning search, stage 1's): a memory the context fits, lifted by its gain, wins
+#       and is accepted as familiar; if none does, the novelty broadcast seats a spare, born into this context. (A
+#       first version quenched every memory in use instead: a quench that lets a spare light buries the fitting
+#       sibling too, and under a weaker one nothing lit and the failing memory kept the largest amplitude.) No
+#       confidence is waited for (CrossingScaling.lean), no record, no count.
+CONTEXT_MODES = ("drive", "gain")
+CONTEXT_GAIN = 0.95
+RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
+MISMATCH_BAR = 0.3
+USUAL_MATCH_RATE = 0.3
 # ---------------------------------------------------------------------------------------------------------------------
 # THE EXPLORATION HEAT: `explore_heat` and `heat_rule` (2026-10-25, DESIGN 11.79; evidence="physical" only).
 # What stalls revision (d300 trace, corrected in 11.79): once the evidence gate has cleared a register's answer, the
@@ -633,6 +664,9 @@ class Organism:
     split_records = True
     context_rule = "normalized"
     context_leak = CONTEXT_LEAK
+    context_mode = "drive"
+    _gain_tag = None
+    _gain_match = None
     _outcome_slots = None
     _context_tag = None
     _tag_state = None
@@ -650,7 +684,8 @@ class Organism:
                  context_split_bar=None, context_consistency=0.0, context_learning="late", context_depression=0.0,
                  split_inherit=True, split_recent=SPLIT_RECENT, merge_context=True, evidence_address="routed",
                  split_recency="clock", split_records=True, context_rule="normalized", merge=True,
-                 context_leak=CONTEXT_LEAK):
+                 context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
+                 recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -747,6 +782,14 @@ class Organism:
                              "needs context_learning='eligibility'")
         self.context_rule = context_rule
         self.context_leak = float(context_leak)            # "leaky": how much of the row a rewarded write keeps
+        if context_mode not in CONTEXT_MODES:
+            raise ValueError(f"context_mode must be one of {CONTEXT_MODES}, not {context_mode!r}")
+        if context_mode == "gain" and (context_learning != "eligibility" or evidence != "physical"
+                                       or not 0.0 < context_gain < 1.0):
+            raise ValueError("context_mode='gain' needs context_learning='eligibility', evidence='physical' and "
+                             "0 < context_gain < 1 (the input gain stays positive)")
+        self.context_mode, self.context_gain = context_mode, float(context_gain)
+        self.recruit_quench, self.mismatch_bar = float(recruit_quench), float(mismatch_bar)
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -763,6 +806,8 @@ class Organism:
             self.body.context_failure = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_usual = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_success_n = np.zeros(self.body.registers)
+            self.body.ctx_w = np.zeros((self.body.registers, self.bank))  # context_mode "gain": one real row per slot
+            self.body.ctx_usual = np.zeros(self.body.registers)           # its usual match on rewarded trials
             self.body.reward_trace = np.zeros(self.body.registers)        # split_recency="unit" (11.103)
             self.body.reward_trace_t = np.zeros(self.body.registers)      # when each trace was last set (time units)
             self.substrate.context_outcome_rate = OUTCOME_CONTEXT_RATE
@@ -771,6 +816,9 @@ class Organism:
             self.substrate.bank_adapt_rate = 1.0 / (CONTEXT_ADAPT * PRESENTATION_TU)
             per_rate = np.repeat(np.asarray(self.bank_rates, float), self.bank // len(self.bank_rates))
             self.substrate.context_read = CONTEXT_SCALE * (1.0 - np.exp(-per_rate)) / (1.0 - np.exp(-1.0))
+            if getattr(self, "context_mode", "drive") == "gain" or context_mode == "gain":
+                self.substrate.context_length = 0.0      # no added drive: the context acts on excitability only
+                self.substrate.amp_mean = np.zeros(self.bank)
         if selection == "physical":
             self.substrate.feedforward_gain = feedforward_gain
             self.substrate.feedforward_floor = feedforward_floor
@@ -873,10 +921,14 @@ class Organism:
         # who the outcome reaches (THE SLOW UNITS' ADDRESS above): the routed register, or every slot lit right now
         slots = self._outcome_address(int(register)) if accepted else []
         self._outcome_slots = slots
-        if self.context_weight > 0.0 and accepted:
+        gain = self.context_weight > 0.0 and getattr(self, "context_mode", "drive") == "gain"
+        if self.context_weight > 0.0 and accepted and not gain:
             for m in slots:
                 self._note_outcome_context(m, rewarded)
                 self.context_log.append((self._trials, rewarded, self._context_now(m), self._outcome_cosine(m)))
+        if gain and accepted and rewarded and self._gain_match is not None:
+            for m in slots:                       # the slot's usual match on rewarded trials (a slow unit)
+                self.body.ctx_usual[m] += USUAL_MATCH_RATE * (float(self._gain_match[m]) - self.body.ctx_usual[m])
         conf = getattr(self.filing, "confidence", None)
         c_before = {m: (float(conf[m]) if conf is not None else 0.0) for m in slots}
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
@@ -1008,7 +1060,17 @@ class Organism:
                 self._phys_cut = 0.0 if c >= PROTECT_ABOVE else FAILURE_CUT
             else:
                 self._phys_cut = FAILURE_CUT * (1.0 - c)
-            if s_new >= SURPRISE_THRESHOLD and self.context_weight > 0.0:
+            if (self.context_weight > 0.0 and getattr(self, "context_mode", "drive") == "gain"
+                    and self._gain_match is not None and self.body.ctx_usual[m] > 0.0
+                    and self.body.ctx_usual[m] - float(self._gain_match[m]) >= self.mismatch_bar):
+                # a foreign context (RECRUITMENT): this failure does not count against the slot; another slot takes it
+                self.filing.count_event("context_mismatches")
+                new = self._recruit(cue, mask, parent=m)
+                if new is not None:
+                    self._phys_cut = None
+                    self.current_register = new
+                    return new
+            if s_new >= SURPRISE_THRESHOLD and self.context_weight > 0.0 and getattr(self, "context_mode", "drive") != "gain":
                 self.crossing_log.append((self._trials, m, self._outcome_cosine(m)))
             if s_new >= SURPRISE_THRESHOLD and self._should_split(m):
                 # a different situation, not a changed rule: keep the memory, file the cue anew in this context
@@ -1255,7 +1317,10 @@ class Organism:
         if learn:
             self.filing.begin_learning_presentation()      # merge duplicates, snapshot for the evidence gate
         eligibility = learn and self.context_weight > 0.0 and getattr(self, "context_learning", "late") == "eligibility"
-        if eligibility:
+        gain = self.context_weight > 0.0 and getattr(self, "context_mode", "drive") == "gain"
+        if gain:
+            self._gain_onset(learn)       # the context read at the cue's onset, held for the presentation (CONTEXT_MODES)
+        elif eligibility:
             self._context_tag = self._context_now_vector().copy()     # the tag: the bells at the cue's onset
         if learn and getattr(self, "evidence_address", "routed") == "lit" and self.body.key_weight is not None:
             # "in use" is a cache of the slot's own key trace (DESIGN 11.104): the race below reads the flag, so check,
@@ -1492,6 +1557,64 @@ class Organism:
         sub = self.substrate
         return sub.context_read * (sub.bank_state[0] - sub.bank_mean)
 
+    def _gain_onset(self, learn):
+        """context_mode "gain" (CONTEXT_MODES above): read the bells' envelopes at the cue's onset, relative to their
+        slow average amplitudes, through the loss channel; normalize by the whole envelope; set every slot's held input
+        gain 1 + context_gain x W.a; move the slow averages. With learning on, the reading is also the trial's
+        eligibility tag."""
+        sub, body = self.substrate, self.body
+        amp = np.abs(sub.bank_state[0])
+        a = sub.context_read * (amp - sub.amp_mean)
+        sub.amp_mean = sub.amp_mean + (amp - sub.amp_mean) / CONTEXT_ADAPT
+        n = float(np.linalg.norm(a))
+        a = a / n if n > 0.0 else a
+        match = body.ctx_w @ a                              # own bells are zero in every row
+        self._gain_match = match
+        g = self.context_gain
+        slot_gain = np.clip(1.0 + g * (match - body.ctx_usual), 1.0 - g, 1.0 + g)
+        gain = np.ones(body.n_units)
+        per = len(body.register_units(0))
+        gain[body.first_hidden:] = np.repeat(slot_gain, per)
+        sub.input_gain = gain
+        if learn:
+            self._gain_tag = a
+            self._context_tag = a
+
+    def _gain_write(self, m, scale=1.0, birth=False):
+        """context_mode "gain": slot m's row learns from the trial's tag (own bells zeroed, unit length): a full imprint
+        at birth, a leaky move on a reward (scale 1), a held subtraction on a failure (scale < 0); |W| <= 1."""
+        body = self.body
+        a = np.where(np.asarray(self.substrate.bank_slot) != m, self._gain_tag, 0.0)
+        n = float(np.linalg.norm(a))
+        if n <= 0.0:
+            return
+        a = a / n
+        W = body.ctx_w[m]
+        if birth:
+            W = a.copy()
+        elif scale > 0.0:
+            W = self.context_leak * W + (1.0 - self.context_leak) * scale * a
+        else:
+            W = W + (1.0 - self.context_leak) * scale * a
+        size = float(np.linalg.norm(W))
+        body.ctx_w[m] = W / size if size > 1.0 else W
+
+    def _recruit(self, cue, mask, parent):
+        """context_mode "gain", RECRUITMENT (CONTEXT_MODES above): the novelty broadcast takes recruit_quench from every
+        slot whose key trace has grown, and the race runs again under the held context offsets. Returns the slot that
+        takes the trial (an existing memory the context supports, or a spare born into this context), or None if the
+        failing slot won again or nothing could be found."""
+        filing = self.filing
+        cue2, mask2 = np.atleast_2d(cue), np.atleast_2d(mask)
+        was_in_use = filing.in_use.copy()
+        winner = self._race_decided_search(cue2, mask2, None, {int(parent)})
+        if not self.last_search_accepted or winner == parent:
+            filing.count_event("recruit_none")
+            return None
+        filing.count_event("recruits_existing" if was_in_use[winner] else "recruits_new")
+        filing.last_used[winner] = filing.clock
+        return winner
+
     def _context_learned_vector(self):
         """The bells as the context LEARNS them (CONTEXT_LEARNINGS above): now ("late"), or the trial's eligibility tag
         (the bells at the cue's onset)."""
@@ -1541,7 +1664,7 @@ class Organism:
     def _should_split(self, m):
         """Split only with a context and a split bar, when memory m's failures happen in contexts unlike its successes'
         (the two outcome records' cosine below the bar)."""
-        if self.context_weight <= 0.0 or self.context_split_bar is None:
+        if self.context_weight <= 0.0 or self.context_split_bar is None or getattr(self, "context_mode", "drive") == "gain":
             return False
         if self.split_recent is None:
             recent = True
@@ -1593,6 +1716,8 @@ class Organism:
         the state now (the end of the recall). "eligibility" (11.100): the trial's tag and the activity at the end of
         the race (birth: the state now, the end of the newborn's own race). scale 1: a rewarded write; < 0: failure
         depression. birth: the row starts from nothing."""
+        if getattr(self, "context_mode", "drive") == "gain":
+            return self._gain_write(m, scale, birth)
         body, sub = self.body, self.substrate
         units = body.register_units(m)
         rows = units - body.first_hidden

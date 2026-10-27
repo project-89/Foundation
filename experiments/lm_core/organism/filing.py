@@ -330,6 +330,9 @@ class Filing:
             body.context_success_n[merged] = 0
             if getattr(body, "reward_trace", None) is not None:
                 body.reward_trace[merged] = 0.0
+            if getattr(body, "ctx_w", None) is not None:
+                body.ctx_w[merged] = 0.0
+                body.ctx_usual[merged] = 0.0
         self.presentations[survivor] = int(self.presentations[survivor]) + int(self.presentations[merged])
         self.presentations[merged] = 0
         if self.confidence is not None:
@@ -383,6 +386,9 @@ class Filing:
             self.body.context_success_n[m] = 0
             if getattr(self.body, "reward_trace", None) is not None:
                 self.body.reward_trace[m] = 0.0
+            if getattr(self.body, "ctx_w", None) is not None:
+                self.body.ctx_w[m] = 0.0
+                self.body.ctx_usual[m] = 0.0
         self.in_use[m] = False
         self.presentations[m] = 0
         self.last_used[m] = 0

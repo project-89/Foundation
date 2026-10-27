@@ -168,6 +168,28 @@ def make_context_world(seed: int, width: int = DEFAULT_WIDTH) -> World1:
                   context_rule=context_rule)
 
 
+def make_context_world_k(seed: int, contexts: int, targets: int = 2, width: int = DEFAULT_WIDTH) -> World1:
+    """Stage 2 at scale (DESIGN 11.106): K context cues (indices 0..K-1, context cue k -> action k mod 4) and T target
+    cues (indices K..K+T-1), shown in pairs (a context, then a target). Each target's action depends on the context
+    through its own random permutation of the four actions: target t after context k -> perm_t[k mod 4]. So for K <= 4
+    every context wants a different action for each target, for K > 4 contexts share actions in groups, and neither the
+    cue nor the context alone predicts the action (the permutations differ between targets). Sets: "context" (0..K-1),
+    "target" (K..K+T-1). K = 2, T = 2 is not make_context_world (a different draw)."""
+    rng = np.random.default_rng([20261027, 326, seed, contexts, targets])
+    actions = _actions(rng, width)
+    pool = rng.uniform(-np.pi, np.pi, size=(contexts + targets, width))
+    rule = {k: k % N_ACTIONS for k in range(contexts)}
+    context_rule = {}
+    for t in range(targets):
+        perm = rng.permutation(N_ACTIONS)
+        rule[contexts + t] = int(perm[0])                   # unused: the context rule decides
+        for k in range(contexts):
+            context_rule[(k, contexts + t)] = int(perm[k % N_ACTIONS])
+    return World1(cue_codes=pool, action_codes=actions, rule=rule,
+                  sets={"context": list(range(contexts)), "target": list(range(contexts, contexts + targets))},
+                  context_rule=context_rule)
+
+
 def make_factor_world(seed: int, rule_name: str, width: int = DEFAULT_WIDTH) -> World1:
     """Compositional cues (f1, f2), cue index 4*f1 + f2. Sets: "train" (10 combinations) and "test" (6 held out).
     The split is drawn so that every value of f1, f2 and of both rules' actions is trained at least twice, and it is

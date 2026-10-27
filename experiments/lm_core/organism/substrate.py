@@ -93,6 +93,9 @@ class Substrate:
     #                                            power above the lit threshold; 0: the additive read-in (bank_in)
     bank_slot: np.ndarray | None = None        # (K,) int: the register each bank unit's channel connects to
     bank_scale: float = 0.0                    # the channel's target amplitude (the ceiling), at the slot's phase
+    input_gain: np.ndarray | None = None       # context_mode "gain": each unit's gain on what it hears from the senses,
+    #                                            held from the cue's onset (organism.py, CONTEXT AS A GAIN)
+    amp_mean: np.ndarray | None = None         # context_mode "gain": each bell's slow average amplitude (adaptation)
     elapsed: float = 0.0                       # the trajectory's age in time units (every run adds steps x DT; read by
     #                                            slow units that leak in time, organism.py split_recency="unit")
 

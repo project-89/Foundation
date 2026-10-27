@@ -24,7 +24,7 @@ computed primaries into the physics is that stage's own work, not a later stage'
 | stage | earned? | closed? | computed primaries still owed |
 |---|---|---|---|
 | 1, the clean baseline (R1-R5 on the physical organism) | R1-R4 and R5 claims on fresh seeds (d304, d308) | no | the acceptance bar test; the evidence gate's slow variables; merging and stale eviction (knock-outs owed) |
-| 2, context-shaped learning | yes (d321) | no | the split's trigger and records; the evidence gate's slow variables (they start the split); the write's address; the newborn's key copy, consistency scaling and context-aware merging if the d322 knock-outs show the claims need them |
+| 2, context-shaped learning | yes (d321) | no: the all-physical organism (d325, fresh) failed C3 on one seed (P/Q 0.927) while C1, C2, C4, C5 and the physical audit C6 held | none in d325's organism (C6); its added context drive must become a gain (DESIGN 11.106) before a new fresh test |
 | 2b, reawakening and the power-law priming curve | not started | no | - |
 
 

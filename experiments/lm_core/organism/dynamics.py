@@ -471,6 +471,12 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     if substrate.sensory_hidden_scale != 1.0:        # a decoupled gap: the sensory <-> register couplings scaled down
         sensory_from_hidden = sensory_from_hidden * substrate.sensory_hidden_scale
         hidden_from_sensory = hidden_from_sensory * substrate.sensory_hidden_scale
+    input_gain = getattr(substrate, "input_gain", None)
+    if input_gain is not None and float(substrate.plasticity) == 0.0:
+        # stage 2 at scale (organism.py, context_mode "gain"): the context held from the cue's onset scales what each
+        # slot hears from the senses (its key's input), never what it hears from anything else, and not while keys
+        # learn (a tuning window hears the cue at unit gain, so the trace writes the key, not the gain)
+        hidden_from_sensory = hidden_from_sensory * np.asarray(input_gain)[hidden][:, None]
     if substrate.sensory_feedback_scale != 1.0:      # encoding feedback gate: only the register -> sensory half
         sensory_from_hidden = sensory_from_hidden * substrate.sensory_feedback_scale
     within_register = np.ascontiguousarray(C[hidden_by_register[:, :, None], hidden_by_register[:, None, :]]).reshape(

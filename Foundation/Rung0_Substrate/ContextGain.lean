@@ -1,0 +1,124 @@
+/-
+Rung 0 (a substrate design, stated over its own representation) — CONTEXT AS A SLOT'S EXCITABILITY: A BOUNDED CONTEXT
+OFFSET CAN LOWER OR RAISE A MEMORY'S LIGHTING THRESHOLD, OR VETO ITS LIT STATE, BUT CAN NEVER LIGHT A QUIET MEMORY BY
+ITSELF. THE CUE MUST STILL DRIVE IT; THE CONTEXT ONLY CHOOSES AMONG THE MEMORIES THE CUE REACHES.
+
+DESIGN 11.106 (stage 2 at scale). A hidden unit's radial drift with no input is `f e r = (e + r² - r⁴) r` (body.py:
+excitability `e`, cubic and quintic coefficients 1; the organism's `e = -1/5`). Stage 2's context so far ADDS a drive to
+the slot's units, and an added drive can push a quiet unit past its threshold: on fresh seed 370 (d325) the context
+cue Q was answered by X's and Y's memories. This module states what a context acting on the slot's EXCITABILITY (an
+offset `δ`) can and cannot do for an input-free unit. Its limit, found in the smoke test of DESIGN 11.106: a unit the
+cue drives hard has a driven lit state below the fold, so the veto does not stop a strongly driven memory. The organism
+therefore applies its context as a GAIN on the cue's input (organism.py, CONTEXT AS A GAIN), where "no cue input, no
+drive" holds by construction; the threshold facts below still describe what a context-supported memory gains.
+
+WHAT IS PROVEN (kernel-checked; Mathlib only):
+* `quiet_rate`: the drift's slope at the quiet state is the excitability: `f' (0) = e`.
+* `quiet_retreats` (BELLS ALONE CANNOT LIGHT A MEMORY): if `e + δ < 0`, every amplitude below the threshold of the
+  offset unit shrinks (`f (e + δ) r < 0`): a context offset that keeps the excitability negative leaves the quiet state
+  attracting, whatever the bells say. With `e = -1/5` any offset below `1/5` qualifies.
+* `veto` (CONTEXT CAN FORBID): if `e + δ < -1/4` there is no lit state at all: `f (e + δ) r < 0` for every `r > 0`.
+* `threshold_anti`, `lit_mono` (CONTEXT FACILITATES): between the fold and zero the lit branch and the threshold are
+  `u = (1 ± √(1 + 4e)) / 2` (squared amplitudes); a larger offset gives a strictly LOWER threshold and a strictly HIGHER
+  lit amplitude, so the cue lights a context-supported memory more easily and it rings louder once lit.
+* `organism_threshold`: at `e = -1/5` the squared threshold and lit amplitudes are `(1 ∓ √(1/5)) / 2`
+  (amplitudes about 0.526 and 0.851, body.py's switching threshold and lit amplitude).
+
+SCOPE: the radial drift of one unit with no input and no noise. The race between memories (lateral inhibition, the cue's
+drive) and thermal escape over the barrier (whose height falls as the offset rises) are left to the experiments; the
+offset's bound keeps the deterministic quiet state attracting, not the noisy escape rate fixed.
+-/
+import Mathlib
+import Foundation.Meta
+
+namespace Foundation.Rung0.ContextGain
+
+open Real Foundation.Meta
+
+/-- A hidden unit's radial drift with no input: excitability `e`, cubic and quintic coefficients 1. -/
+def f (e r : ℝ) : ℝ := (e + r ^ 2 - r ^ 4) * r
+
+/-- The drift's slope at the quiet state is the excitability. -/
+theorem quiet_rate (e : ℝ) : HasDerivAt (f e) e 0 := by
+  have h := (((hasDerivAt_id' (0 : ℝ)).const_mul e).add (hasDerivAt_pow 3 (0 : ℝ))).sub (hasDerivAt_pow 5 (0 : ℝ))
+  have hf : f e = fun r : ℝ => e * r + r ^ 3 - r ^ 5 := by funext r; unfold f; ring
+  rw [hf]
+  exact h.congr_deriv (by norm_num)
+
+/-- The squared threshold amplitude between the fold and zero. -/
+noncomputable def uThreshold (e : ℝ) : ℝ := (1 - √(1 + 4 * e)) / 2
+
+/-- The squared lit amplitude between the fold and zero. -/
+noncomputable def uLit (e : ℝ) : ℝ := (1 + √(1 + 4 * e)) / 2
+
+/-- The drift factor `e + u - u²` (with `u = r²`) is the product `-(u - uThreshold e)(u - uLit e)`. -/
+theorem factor_eq (e u : ℝ) (he : -1 / 4 ≤ e) : e + u - u ^ 2 = -((u - uThreshold e) * (u - uLit e)) := by
+  have hs : √(1 + 4 * e) ^ 2 = 1 + 4 * e := Real.sq_sqrt (by linarith)
+  unfold uThreshold uLit
+  nlinarith [hs]
+
+/-- **BELLS ALONE CANNOT LIGHT A MEMORY.** If the offset keeps the excitability negative, every amplitude below the
+threshold shrinks. -/
+theorem quiet_retreats (e r : ℝ) (_he : e < 0) (hfold : -1 / 4 ≤ e) (hr : 0 < r) (hth : r ^ 2 < uThreshold e) :
+    f e r < 0 := by
+  unfold f
+  have hs0 : 0 ≤ √(1 + 4 * e) := Real.sqrt_nonneg _
+  have hlit : uThreshold e ≤ uLit e := by unfold uThreshold uLit; linarith
+  have hneg : e + r ^ 2 - r ^ 4 < 0 := by
+    have hfac := factor_eq e (r ^ 2) hfold
+    rw [show (r ^ 2) ^ 2 = r ^ 4 by ring] at hfac
+    rw [hfac]
+    have h1 : r ^ 2 - uThreshold e < 0 := by linarith
+    have h2 : r ^ 2 - uLit e < 0 := by linarith
+    have := mul_pos_of_neg_of_neg h1 h2
+    linarith
+  exact mul_neg_of_neg_of_pos hneg hr
+
+/-- Below the fold every amplitude shrinks: `r² - r⁴ ≤ 1/4`. -/
+theorem veto (e r : ℝ) (he : e < -1 / 4) (hr : 0 < r) : f e r < 0 := by
+  unfold f
+  have h : e + r ^ 2 - r ^ 4 < 0 := by nlinarith [sq_nonneg (r ^ 2 - 1 / 2)]
+  exact mul_neg_of_neg_of_pos h hr
+
+/-- **CONTEXT FACILITATES.** A larger excitability gives a strictly lower threshold. -/
+theorem threshold_anti {e₁ e₂ : ℝ} (h₁ : -1 / 4 ≤ e₁) (h : e₁ < e₂) : uThreshold e₂ < uThreshold e₁ := by
+  unfold uThreshold
+  have : √(1 + 4 * e₁) < √(1 + 4 * e₂) := Real.sqrt_lt_sqrt (by linarith) (by linarith)
+  linarith
+
+/-- A larger excitability gives a strictly higher lit amplitude. -/
+theorem lit_mono {e₁ e₂ : ℝ} (h₁ : -1 / 4 ≤ e₁) (h : e₁ < e₂) : uLit e₁ < uLit e₂ := by
+  unfold uLit
+  have : √(1 + 4 * e₁) < √(1 + 4 * e₂) := Real.sqrt_lt_sqrt (by linarith) (by linarith)
+  linarith
+
+/-- The organism's unit (`e = -1/5`): squared threshold and lit amplitudes `(1 ∓ √(1/5)) / 2`. -/
+theorem organism_threshold :
+    uThreshold (-1 / 5) = (1 - √(1 / 5)) / 2 ∧ uLit (-1 / 5) = (1 + √(1 / 5)) / 2 := by
+  unfold uThreshold uLit
+  constructor <;> norm_num
+
+/-- Any context offset below `1/5` keeps the organism's quiet state attracting. -/
+theorem organism_quiet_safe (δ r : ℝ) (hδ : δ < 1 / 5) (hfold : -1 / 4 ≤ -1 / 5 + δ) (hr : 0 < r)
+    (hth : r ^ 2 < uThreshold (-1 / 5 + δ)) : f (-1 / 5 + δ) r < 0 :=
+  quiet_retreats _ r (by linarith) hfold hr hth
+
+/-! ## Bounded theorem-graph surface -/
+
+def node_quiet_retreats : NodeMeta :=
+  { decl := ``quiet_retreats, rung := 0, kind := .proven, root := .mathematics,
+    title := "A bistable unit with negative excitability returns to rest from below its threshold: an excitability offset that keeps it negative cannot light it",
+    paper := "ContextGain.lean" }
+
+def node_threshold_anti : NodeMeta :=
+  { decl := ``threshold_anti, rung := 0, kind := .proven, root := .mathematics,
+    title := "Raising a bistable unit's excitability strictly lowers its lighting threshold",
+    paper := "ContextGain.lean" }
+
+def node_organism_quiet_safe : NodeMeta :=
+  { decl := ``organism_quiet_safe, rung := 0, kind := .proven, root := .unrooted,
+    imports := ["receipt: DESIGN 11.106, context as excitability; d325 seed 370 cross-talk"],
+    title := "With the organism's hidden units any context offset below 1/5 leaves a memory unlit unless the cue drives it",
+    paper := "ContextGain.lean" }
+
+end Foundation.Rung0.ContextGain
