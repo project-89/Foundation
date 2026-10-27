@@ -10137,3 +10137,46 @@ does not move it out of that context; a failure-side context write (depression o
 at a failure, the directional failure write's analogue) would; (b) a split always makes a new memory, even when a
 sibling with the same key already holds that context (latent-cause models first try the existing causes); checking
 the siblings before making a new one would cap the cascade. Both go to a new preregistration on new fresh seeds.
+
+**Trace 2: derivations and an instrumented replay (diagnosis only; the verdict stands).** The replay
+(studies/d319_context_fresh/trace_cascade.py, trace_timing.py; seeds 353 and 356 missed, 354 and 358 passed) reads
+state only and is bit-identical to d319 (same splits, same crossings). Analyses in analysis/, numbers in
+results/trace/summary.txt. The chain, link by link:
+1. *The crossing law* (closed form, the evidence gate). After k straight failures from confidence c0 the surprise is
+   s_k = c0 (0.8^k - 0.7^k) / 0.1, largest at k = 4 (1.695 c0). So a crossing needs c0 >= 0.708 and two straight failures
+   if c0 >= 0.8 (three if 0.71 <= c0 < 0.8). A split keeps the parent's confidence and zeroes its surprise: no refractory
+   period. So every crossing means: a confident memory just won two or three races in a row in its wrong context, and
+   nothing about splitting makes that less likely next time.
+2. *Splits per cue vs q*, the probability that a confident memory wins a wrong-context race (gate toy, 384 presentations
+   of the cue): q 0.05 -> 0.4 crossings, 0.10 -> 1.4, 0.15 -> 2.7, 0.20 -> 4.2, 0.30 -> 7.0, 0.50 -> 11. One split per
+   cue needs q <= about 0.08.
+3. *The race law* (measured, 2,257 races between same-key siblings): P(win) = logistic(context-drive gap / 0.94); gap
+   >= 2: 0.97-0.98; 1-2: 0.83-0.86; |gap| < 0.5: about 0.5. q <= 0.08 needs a gap of at least 2.3.
+4. *The gaps.* Passing lineages: about +-2.3 each way (gap about 4.5; the child takes 93-95% of its context). Missed
+   lineages: 0.3-1.0, or both siblings pushed the same way -> q 0.27-0.42 -> 5-9 crossings predicted by link 2; 5-7
+   observed. The chain closes.
+5. *Why the gaps are small.* Not the consistency factor (g 0.25-0.63 on both kinds of seed) and not phase (95% of the
+   push is in phase with the key's). The missed parents' context push is 0.16-0.59 against 1.9-2.8 on the passing
+   lineages: their rows are nearly orthogonal to what the bells say at the race.
+6. *Why the rows miss: they are learned at the wrong moment.* The context is read during the race, but every context
+   write is made later: rewarded writes and the outcome records at the end of the recall (about 14 time units after the
+   race starts), a newborn's row in its tuning window after the split's own race. By then the context memory's fast
+   bells have decayed and the trial's own strikes have landed. Measured over the first 400 pairs: the share of the
+   bells' power on the race's P-vs-Q direction is 0.21-0.34 at the race and 0.08-0.13 at the write; a row learned from
+   write-time bells gives 0.55-0.63 of the own-vs-other margin of a row learned at the race. At birth it is worse (18
+   splits): the context memory's share of the bells is 0.17-0.56 at the race (median 0.39) and 0.00-0.21 in the newborn
+   row (median 0.04), while the parent's fresh strike takes 0.09-0.51 (median 0.34). This holds on passing seeds too: a
+   child born pointing at its parent sometimes takes the parent's context instead (358: an ownership swap, harmless
+   once the gap is large).
+7. *Noise floor.* At the race the P-vs-Q direction holds only 21-34% of the bells' power; quiet and stale rows hold
+   0.19-0.45. The missed seeds had the lowest race-time share (0.21, 0.28 against 0.32-0.34; four seeds, suggestive).
+   The bell toy without thermal noise (analysis/bell_toy.py) gives a same-context snapshot cosine of 0.69 and a mature
+   row d' of about 11: the bells' own decay laws are not the limit; the noise of about 55 quiet slots and the timing are.
+Design consequences (for a new preregistration on new fresh seeds; none tested): (i) learn the context when it is used:
+a three-factor rule, where the race forms an eligibility trace (the winner's activity times the bells, at the race) and
+the reward converts it into a weight change, a failure into a depression; the newborn takes the trace of the split's
+race (the canon: RewardCreditAlignment.lean's score "observable at the time of the executed action", reward-modulated;
+RewardGatedSuccessorCredit.lean). Predicted: write efficiency 0.55-0.63 -> about 1, signal share at the write 0.08-0.13
+-> 0.21-0.34. (ii) the failure half of (i) moves a parent out of its wrong context directly (link 1's missing change).
+(iii) a context read gated by the bell's own amplitude would cut the quiet slots' noise (link 7) and would scale with
+the number of slots.
