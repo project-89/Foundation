@@ -620,7 +620,10 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         C[np.ix_(rows, np.arange(n_sensory))] = new_keys
         C[np.ix_(np.arange(n_sensory), rows)] = np.conj(new_keys).T
         body.key_weight[rows - first_hidden] = key_weight[tuned]
-        if use_context:                              # the context columns learned with the keys (11.97)
+        if use_context and bool(getattr(substrate, "context_plastic", False)):
+            # the context columns learned with the keys (11.97). Only when they were plastic: otherwise the step loop's
+            # rows are the body's rows times the consistency factor, and writing them back shrank every lit memory's
+            # context by that factor on every presentation, a failure leaving it shrunk (found 2026-10-26, 11.100)
             body.context_in[rows - first_hidden] = hidden_from_bank[tuned]
             body.context_trace[rows - first_hidden] = context_trace[tuned]
 

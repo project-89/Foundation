@@ -10180,3 +10180,50 @@ RewardGatedSuccessorCredit.lean). Predicted: write efficiency 0.55-0.63 -> about
 -> 0.21-0.34. (ii) the failure half of (i) moves a parent out of its wrong context directly (link 1's missing change).
 (iii) a context read gated by the bell's own amplitude would cut the quiet slots' noise (link 7) and would scale with
 the number of slots.
+
+**Trace 3: a defect in the context write-back, and a correction to trace 2's link 5 (diagnosis only; the verdict
+stands; found 2026-10-26 while reading dynamics.run() for the next design).** With context_consistency > 0 the step
+loop's context rows are the body's rows times each memory's consistency factor g, and after every plastic run (every
+accepted presentation's tuning window) the rows of every lit unit were written back into the body still multiplied by
+g, though only a newborn's context is plastic. A rewarded write rescales the row to its full length; a failure leaves it
+shrunk, and straight failures compound (g^k, g 0.25-0.68). Not in the spec (11.98 revision 6 scales the drive in the
+race, not the stored row); present in calibrations 9-13 and d319. A replay (trace_shrink.py, bit-identical, the same
+four seeds; analysis/shrink_analysis.py) separates length from direction: before a target trial, the median row length
+(over the context length) of a candidate memory whose last trial failed is 0.26, 0.25 (missed 353, 356) and 0.44, 0.11
+(passing 354, 358), 1.00 after a success; 43% and 32% of candidate rows on the missed seeds are below half length (11%,
+23% passing). In the split lineages until the parent's next split: missed, median length 0.03-0.48 in 13 of 16 parent
+or child rows (direction, the cosine with the bells in phase with the key, 0.16-0.41); passing, 1.00 in 7 of 8 rows
+(direction 0.34-0.44; the eighth is 358's parent after the ownership swap, length 0.05, harmless). **Correction to link
+5:** the missed lineages' small push is mostly SHORT rows (2-30x shorter), and only partly direction (about 1.5x worse);
+"nearly orthogonal" was wrong. It closes a loop trace 2 missed: a failure shrinks the context, the weaker context loses
+more races in the wrong context, more failures shrink it further, on the parent and the child alike: the cascade's
+engine. Link 6 (timing) still holds but is the smaller factor. The defect is fixed in dynamics.run() (the body takes
+the context rows back only when they were plastic).
+
+## 11.100 Learning the context when it is used: an eligibility tag, failure depression, and the write-back fix (built; calibration 14 expectations committed before the run)
+
+Michael 2026-10-26: build the eligibility-trace context learning and work through the night on what stage 2 needs.
+**Built (organism.py, dynamics.py; options default to today's behaviour):**
+- *The write-back fix* (trace 3), unconditional: the step loop returns context rows to the body only when they were
+  plastic. Context-off organisms are untouched (the twin tests).
+- *`context_learning="eligibility"`* (a three-factor rule; "late" = 11.98). Each bell's output synapses hold their
+  reading from the moment a learning presentation begins (the cue's onset) until its outcome: the ELIGIBILITY TAG (the
+  same hold the learning runs use; canon: DelayedSuccessorEligibility.lean, an eligibility holding the previous item and
+  the cue, pending, consumed once by the outcome; RewardCreditAlignment.lean, a score observable at the time of the
+  action, modulated by reward; TCM's context-to-item association with the context before the item). The post-synaptic
+  factor is the winner's activity at the end of its race (its tuning window). The reward turns tag x activity into the
+  context write; the outcome records S, F, M read the tag; a newborn's row is born from the tag and its own activity at
+  the end of its race (a split's newborn: the tag of the trial that split; nothing from the split race's later bells).
+  Classification: the hold is a broadcast (an onset event shared by all bells' outputs); the write is local.
+- *`context_depression` d* (0 = off): a memory that fails moves its context away from the tag: trace -= d x c x
+  CONTEXT_ETA w conj(tag), c its confidence before the trial (a failure of a memory that is usually right says "not
+  here"; a young memory's failures say nothing about where), the row kept at the context length. At a split it moves the
+  parent out of the context it failed in (trace 2, link 1).
+**Calibration 14 (dev seeds 101-104; the context world, w 5, bar -0.3, 192 per combination, consistency 2; no claim):**
+arms `fix` (late, defect fixed), `elig` (eligibility), `elig_d5`, `elig_d10` (eligibility with depression 0.5, 1.0).
+Expectations (written before the run):
+1. `fix`: fewer splits than calibration 12 (2-6 per seed), targets mean >= 0.87 (calibration 12's).
+2. `elig`: targets >= 0.90 on every dev seed; at most 4 splits per seed; no memory crosses the split bar more than twice.
+3. Depression no worse than `elig` on targets, with fewer crossings.
+Then the best arm's Gate life and controls on 101-104 against ctx0 (R1-R5 4/4, retention, hops, controls), and only
+then a preregistration on fresh seeds.

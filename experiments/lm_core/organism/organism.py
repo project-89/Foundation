@@ -500,6 +500,25 @@ SPLIT_QUENCH = 3.0              # x BRANCH_QUENCH
 # normalized trace (PowerLawTraceBank: (1 - r) sum r^k x_k). Fast bells speak loudly, slow ones softly, so the context's
 # influence falls with age as a power law. Read by amplitude, the slow bells of recurring memories (near the ceiling,
 # whatever came just before) would swamp the recent past: "after P" and "after Q" would look about 97% alike.
+# WHEN THE CONTEXT LEARNS (`context_learning`, 11.100). "late" (11.98, d319): every context write reads the bells when
+# it is made: a rewarded write and the outcome records at the end of the recall, a newborn's row in its tuning window
+# after its race. The race reads them earlier, and by the write the context memory's fast bells have decayed and the
+# trial's own strikes have landed (d319 trace 2: the race's P-vs-Q signal share 0.21-0.34 at the race, 0.08-0.13 at the
+# write; newborn rows took their parent's fresh strike, median 0.34, and their context, median 0.04).
+# "eligibility": a three-factor rule. Each bell's output synapses hold their reading from the moment a learning
+# presentation begins (the cue's onset) until its outcome: the ELIGIBILITY TAG (the same hold the learning runs use;
+# canon DelayedSuccessorEligibility.lean: the eligibility holds the previous item and the cue, pending, consumed once
+# by the outcome; RewardCreditAlignment.lean: a score observable at the time of the action, modulated by reward). The
+# post-synaptic factor is the winner's activity at the end of its race (its tuning window). The reward (third factor)
+# turns tag x activity into the context write; the outcome records read the tag; a newborn's row is born from the tag
+# and its own activity at the end of its race (a split's newborn: the tag of the trial that split). Classification:
+# the hold is a broadcast (an onset event shared by all bells' outputs); the write is local.
+CONTEXT_LEARNINGS = ("late", "eligibility")
+# FAILURE DEPRESSION (`context_depression`, 11.100; 0 = off): a confident memory that fails moves its context away from
+# the tag: trace -= depression x c x CONTEXT_ETA w conj(tag), c its confidence before the trial (a failure of a memory
+# that is usually right says "not here"; a young memory's failures say nothing about where, so c gates it), then the
+# row is kept at the context length (only its direction changes). At a split this moves the parent out of the context
+# it just failed in (d319 trace 2, link 1: nothing else did).
 BANK_GAIN_HIDDEN = 0.2      # a lit register (two units at about 2.2) projects about 0.28 on a unit-norm pattern over the
 #                             128 hidden units, against about 1.8 from the senses: about 6.6x the senses' gain
 TUNE = 200                  # the tuning window, in steps: as long as the competition's recorded end (RECORD)
@@ -570,6 +589,10 @@ class Organism:
     context_weight = 0.0
     context_split_bar = None
     context_consistency = 0.0
+    context_learning = "late"
+    context_depression = 0.0
+    _context_tag = None
+    _tag_state = None
 
     def __init__(self, action_codes, seed=None, tag=0, *, registers=16, width=16, selection="screen", beat=False,
                  race_size=RACE_SIZE, feedforward_gain=FEEDFORWARD_GAIN, feedforward_floor=FEEDFORWARD_FLOOR,
@@ -581,7 +604,7 @@ class Organism:
                  explore_heat=0.0, heat_rule="surprise", nudge=NUDGE,
                  mouth_avoid=0.0, avoid_keep=0.8, boost_rule="count", bank=0, bank_cap=BANK_CAP,
                  bank_source="senses", bank_gain=None, temperature=None, bank_bells=None, context_weight=0.0,
-                 context_split_bar=None, context_consistency=0.0):
+                 context_split_bar=None, context_consistency=0.0, context_learning="late", context_depression=0.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -654,7 +677,12 @@ class Organism:
         self.context_split_bar = None if context_split_bar is None else float(context_split_bar)
         self.context_consistency = float(context_consistency)
         self.substrate.context_consistency = self.context_consistency
-        self.context_log = []                       # (trial, rewarded, context match, outcome-records cosine)
+        if context_learning not in CONTEXT_LEARNINGS:
+            raise ValueError(f"context_learning must be one of {CONTEXT_LEARNINGS}, not {context_learning!r}")
+        if context_depression < 0.0 or (context_depression > 0.0 and (context_weight <= 0.0 or evidence != "physical")):
+            raise ValueError("context_depression must be >= 0, and > 0 only with a context and evidence='physical'")
+        self.context_learning, self.context_depression = context_learning, float(context_depression)
+        self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
         self._trials = 0
         self._last_rewarded = {}                    # register -> the trial of its last reward (the split's recency)
         self.crossing_log = []                      # (trial, register, outcome-records cosine) at each surprise crossing
@@ -770,11 +798,18 @@ class Organism:
         self._trial_cue = (np.atleast_2d(cue), np.atleast_2d(mask))
         rewarded = bool(is_rewarded(action))
         self._trials += 1
-        if self.context_weight > 0.0 and self.last_search_accepted:
+        accepted = self.last_search_accepted
+        if self.context_weight > 0.0 and accepted:
             self._note_outcome_context(int(register), rewarded)
             self.context_log.append((self._trials, rewarded, self._context_now(int(register)),
                                      self._outcome_cosine(int(register))))
+        conf = getattr(self.filing, "confidence", None)
+        c_before = float(conf[int(register)]) if conf is not None else 0.0
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
+        if getattr(self, "context_depression", 0.0) > 0.0 and accepted and not rewarded and c_before > 0.0:
+            # failure depression (CONTEXT_LEARNINGS above): the memory that answered moves away from this context
+            self._context_write(int(register), -self.context_depression * c_before)
+            self.filing.count_event("context_depressions")
         if getattr(self, "mouth_avoid", 0.0) > 0.0 and self.last_search_accepted:
             self._note_outcome_for_avoidance(corrected, action, rewarded)
         if rewarded:
@@ -1107,7 +1142,12 @@ class Organism:
         (winner, the state at the read, the read's recorded samples)."""
         if learn:
             self.filing.begin_learning_presentation()      # merge duplicates, snapshot for the evidence gate
+        eligibility = learn and self.context_weight > 0.0 and getattr(self, "context_learning", "late") == "eligibility"
+        if eligibility:
+            self._context_tag = self._context_now_vector().copy()     # the tag: the bells at the cue's onset
         winner = self._search(cue, mask, learn, rng)      # steps 1-2: the gap and the competition(s)
+        if eligibility:
+            self._tag_state = self.substrate.state[0].copy()           # the winner's activity at the end of its race
 
         # Step 3, THE RECALL: one more window of the same trajectory, the cue still on, the mouth reconnected (and, with
         # explore_heat, the mouth hotter while the answering register is unsure).
@@ -1332,20 +1372,27 @@ class Organism:
         sub = self.substrate
         return sub.context_read * (sub.bank_state[0] - sub.bank_mean)
 
+    def _context_learned_vector(self):
+        """The bells as the context LEARNS them (CONTEXT_LEARNINGS above): now ("late"), or the trial's eligibility tag
+        (the bells at the cue's onset)."""
+        if getattr(self, "context_learning", "late") == "eligibility" and self._context_tag is not None:
+            return self._context_tag
+        return self._context_now_vector()
+
     def _context_now(self, m):
-        """Register m's context match with the bells now (0 if it has no context record yet)."""
+        """Register m's context match with the bells as the context learns them (0 if it has no context record yet)."""
         body = self.body
         rows = body.register_units(m) - body.first_hidden
         if float(body.context_trace[rows].max()) <= 0.0:
             return 0.0
         other = np.asarray(self.substrate.bank_slot) != m
-        return keys.context_match(body.context_in[rows], self._context_now_vector(),
+        return keys.context_match(body.context_in[rows], self._context_learned_vector(),
                                   other)
 
     def _bells_seen_by(self, m):
-        """The bells as memory m's context columns hear them (loss-channel read, other rows), at unit length."""
+        """The bells as memory m's context columns learn them (loss-channel read, other rows), at unit length."""
         sub = self.substrate
-        b = np.where(np.asarray(sub.bank_slot) != m, self._context_now_vector(), 0.0)
+        b = np.where(np.asarray(sub.bank_slot) != m, self._context_learned_vector(), 0.0)
         n = np.linalg.norm(b)
         return b / n if n > 0 else b
 
@@ -1412,20 +1459,25 @@ class Organism:
         filing.last_used[new] = filing.clock
         return new
 
-    def _context_write(self, m):
-        """A rewarded trial's context write (11.98): register m's context rows take one tuning window's worth of the
-        Hebbian trace, w_k conj(read x bells of the other rows), from the state at the end of the recall, and are
-        kept at the context length."""
+    def _context_write(self, m, scale=1.0, birth=False):
+        """A context write: register m's context rows take `scale` x one tuning window's worth of the Hebbian trace,
+        w_k conj(read x bells of the other rows), and are kept at the context length. "late" (11.98): the bells now and
+        the state now (the end of the recall). "eligibility" (11.100): the trial's tag and the activity at the end of
+        the race (birth: the state now, the end of the newborn's own race). scale 1: a rewarded write; < 0: failure
+        depression. birth: the row starts from nothing."""
         body, sub = self.body, self.substrate
         units = body.register_units(m)
         rows = units - body.first_hidden
         other = np.asarray(sub.bank_slot) != m
-        b = np.where(other, self._context_now_vector(), 0.0)
-        w = sub.state[0, units]
+        b = np.where(other, self._context_learned_vector(), 0.0)
+        eligible = getattr(self, "context_learning", "late") == "eligibility" and self._tag_state is not None
+        w = self._tag_state[units] if (eligible and not birth) else sub.state[0, units]
         cur = body.context_in[rows]
         norms = np.linalg.norm(cur, axis=1)
         to_trace = np.where(norms > 0, body.context_trace[rows] / np.maximum(norms, 1e-300), 0.0)
-        trace = cur * to_trace[:, None] + CONTEXT_ETA * w[:, None] * np.conj(b)[None, :]
+        if birth:
+            to_trace = np.zeros_like(to_trace)
+        trace = cur * to_trace[:, None] + scale * CONTEXT_ETA * w[:, None] * np.conj(b)[None, :]
         size = np.linalg.norm(trace, axis=1)
         body.context_trace[rows] = size
         body.context_in[rows] = trace * (sub.context_length / np.maximum(size, 1e-300))[:, None]
@@ -1446,6 +1498,9 @@ class Organism:
                 keys.update_key(self.body, self.body.register_units(winner), samples, self.filing.presentations[winner])
             elif self.tuning == "hebbian":
                 self._tune(winner)
+                if (self._newborn and self.context_weight > 0.0
+                        and getattr(self, "context_learning", "late") == "eligibility" and self._context_tag is not None):
+                    self._context_write(int(winner), birth=True)   # born into the context of its trial's onset
             self.filing.count_acceptance(winner)
         return winner
 
@@ -1498,7 +1553,8 @@ class Organism:
         substrate.mouth_hidden_scale = ENCODING_SCALE
         substrate.sensory_feedback_scale = self.encoding_feedback
         substrate.plasticity = TRACE_RATE
-        substrate.context_plastic = self.context_weight > 0.0 and bool(getattr(self, "_newborn", False))
+        substrate.context_plastic = (self.context_weight > 0.0 and bool(getattr(self, "_newborn", False))
+                                     and getattr(self, "context_learning", "late") == "late")
         try:
             substrate.run(self.timing.tune, cue, mask, excitability_offset=quench)
         finally:

@@ -6,7 +6,8 @@ weight w (0 = today's organism). Learning: 384 pairs, 96 per combination in shuf
 learning off: 24 fresh pairs per combination. For w > 0 also the nulls, on the same organism after the normal
 evaluation: SHUFFLED (the bank's state before each target replaced by one recorded before another evaluation target)
 and FROZEN (replaced by the mean of those states).
-usage: python3 context_world.py SEED W OUT.json [SPLIT_BAR] [PER_COMBO] [CONSISTENCY]
+usage: python3 context_world.py SEED W OUT.json [SPLIT_BAR] [PER_COMBO] [CONSISTENCY] [EXTRA_JSON]
+EXTRA_JSON (11.100): more Organism options as a JSON object (e.g. {"context_learning": "eligibility"}); absent: none.
 """
 import json
 import sys
@@ -28,11 +29,11 @@ P, Q, X, Y = 0, 1, 2, 3
 PER_COMBO, EVAL_PER_COMBO = 96, 24
 
 
-def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0):
+def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0, extra=None):
     t0 = time.time()
     world = make_context_world(seed, width=64)
     org = gate.make_organism(dict(CORE, context_weight=w, context_split_bar=split_bar,
-                                  context_consistency=consistency), world, seed)
+                                  context_consistency=consistency, **(extra or {})), world, seed)
     rng = np.random.default_rng([seed, 318])
     combos = [(c, t) for c in (P, Q) for t in (X, Y)]
     order = [combo for combo in combos for _ in range(per_combo)]
@@ -74,8 +75,9 @@ def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0
         return acc, {str(k): sorted(v) for k, v in registers.items()}, before
 
     normal, registers, before = evaluate()
-    out = {"seed": seed, "w": w, "split_bar": split_bar, "training": training, "eval": normal, "registers": registers,
+    out = {"seed": seed, "w": w, "split_bar": split_bar, "extra": extra or {}, "training": training, "eval": normal, "registers": registers,
            "in_use": int(org.filing.in_use.sum()), "splits": int(org.filing.stats.get("context_splits", 0)), "merges": int(org.filing.stats.get("merges", 0)),
+           "depressions": int(org.filing.stats.get("context_depressions", 0)),
            "context_log": [[int(t), bool(r), float(c), float(o)] for t, r, c, o in getattr(org, "context_log", [])],
            "crossings": [[int(t), int(m), float(o)] for t, m, o in getattr(org, "crossing_log", [])], "seconds": None}
     print("eval", normal, "registers", registers, flush=True)
@@ -99,4 +101,5 @@ def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0
 
 if __name__ == "__main__":
     main(int(sys.argv[1]), float(sys.argv[2]), sys.argv[3], float(sys.argv[4]) if len(sys.argv) > 4 else None,
-         int(sys.argv[5]) if len(sys.argv) > 5 else PER_COMBO, float(sys.argv[6]) if len(sys.argv) > 6 else 0.0)
+         int(sys.argv[5]) if len(sys.argv) > 5 else PER_COMBO, float(sys.argv[6]) if len(sys.argv) > 6 else 0.0,
+         json.loads(sys.argv[7]) if len(sys.argv) > 7 else None)
