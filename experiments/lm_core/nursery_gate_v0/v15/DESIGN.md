@@ -10333,3 +10333,15 @@ successes', and the Gate's learning, retention, revision and single steps of tho
 LEDGER.md: the split decision, the evidence gate's slow variables, the consistency gain, merging, the write's address.)
 **The miss (seed 362, 0.667):** the opposite of d319's: X kept ONE memory that never split (one crossing in the whole
 run, on Y's memory), so X after P stayed at 0.17. Traced next (trace_nosplit.py; diagnosis only).
+**Trace (seed 362; trace_nosplit.py, a replay that reads state only; diagnosis, the verdict stands).** X's memory
+(register 5) won all 384 X races and never crossed the split bar: success 0.34 (0.21 after P, mostly answering 3; 0.46
+after Q); confidence mean 0.33, at or above 0.708 on 8% of its trials; surprise peaked just under the threshold. Its
+answer couplings grew toward 3 (pull 0.87) and then eroded (0.05-0.2 late), so late reads were mostly noise. Splitting
+needs a crossing, and a crossing needs a confident memory (ConfidenceSurpriseGate.lean: below c = 0.708 the gate never
+opens); a memory caught between two contexts is right about half the time at best, so its first crossing waits on a
+lucky streak. Seed 361's first X memory was no more confident (mean 0.28; >= 0.708 on 1% of its first 120 trials) yet
+crossed once, at its 155th trial, and split; on 362 the streak never came. The same mode as calibration 8's seed 104;
+not depression's doing (X had no rival memory). For the next leg (untested): let the evidence that a memory's
+successes and failures sit in different contexts start the split without waiting for confidence (confidence kept per
+context, or the outcome-records test plus recency at any failure), with R5 still protected by recency.
+**Twin tests on this code (c17eccbaf): 15/15** (context-off organisms bit-identical to v15; twin_c17eccbaf.log).

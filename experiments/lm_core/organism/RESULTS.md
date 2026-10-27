@@ -22,12 +22,23 @@ Each points to its DESIGN section (experiments/lm_core/nursery_gate_v0/v15/DESIG
 | 11.61 (d282) | Physical selection replaces the screen at 1,024 oscillators: with no computed ranking, the organism at 448 registers (width 64) learns 96 cues by reward alone and recalls them at 0.942-0.990 (mean 0.974); with uninformative rewards it stays at chance (0.194-0.282). The choice of which memory answers is made by lit-only lateral inhibition plus two broadcast gates on the sensory couplings: switched off during the gap between cues, and the register -> sensory half switched off while registers compete. As built (fixed gap, no gates) the same organism recalled 0.26 | 281-288 (8/8 on all three bars) | studies/d280_selection_scale/results/d282fresh |
 | 11.62 (d283) | The key learned by physics: at 448 registers, with physical selection, keys written by a local Hebbian law (each key coupling accumulates what its two units do together while the register is lit; each unit's key held at the standard length; plasticity switched on by a broadcast for a tuning window after acceptance) learn 96 cues as well as the computed running average: 0.923-0.989 (mean 0.970) against 0.933-0.997 (mean 0.980) on the same seeds, mean difference -0.010 (preregistered margin -0.02); nulls 0.201-0.332; keys purer on every seed | 289-296 (8/8 on C1-C3; C4 met) | studies/d280_selection_scale/results/d283fresh |
 | 11.57 | The unified organism (screen, lit-only inhibition, the gap and the routed beat in one body) passes the Gate's learning, retention, second-set and one-hop-thought rungs together: R1, R2, R3, R4 and A12 pass on both seed sets (265-272 and 273-280); R6 passes on 273-280 and reaches 7/8 on 265-272. It loses nothing the routed-beat organism had | 265-280 | d276_gate_unified |
+| 11.82 (d304) | The physical stack (directional failure write, physical evidence gate with protection above chance, quiet mouth, exploration heat graded by confidence, surprise-raised learning) keeps what it learns (R1-R4 16/16 each) and relearns a changed rule within 40 trials (14/16, mean 0.909), touching nothing else (A after B 1.000); controls at most 0.43. R5's 10-trial budget is not earned (8/16) | 305-320 | studies/d304_fresh |
+| 11.87 (d308) | With a learning nudge of 4 the same organism relearns a changed rule within 10 trials: R5 passes on 15/16 (claim line 14), R1-R4 16/16, revision within 40 trials 16/16 (mean 1.000); controls at most 0.375. The Gate's strictest all-seeds R5 reading is missed by one seed (324) | 321-336 | studies/d308_fresh |
+| 11.101 (d321) | **Stage 2, context-shaped learning:** one cue calls for different actions in different contexts (the context world: the right action for X or Y depends on whether P or Q came just before). The context world >= 0.85 on 7/8 (mean 0.953); the slow bells carry the context (with their state shuffled or frozen: <= 0.58); P and Q 1.000; with the context on, the Gate keeps R1-R5 8/8, retention 1.000 and single hops >= 0.98; controls <= 0.44. The context couplings are learned by a reward-gated eligibility tag (the bells at the cue's onset) with failure depression; a memory splits when it fails in a context unlike its successes'. The split decision and some gains are still computed (LEDGER.md) | 361-368 | studies/d321_context_fresh2 |
 
 These are the unified organism's own results: `Organism(selection="screen", beat=True)` reproduces v15's
 FEMSGIWSR3 bit for bit (tests/test_twin.py).
 
 Earlier legs' supported claims (Gate sentence 1, narrowed, v0.13; retention under the evidence gate, 11.32) are
 recorded in the v0.10-v0.15 DESIGN files.
+
+## Preregistered tests that failed (recorded as they fell, no rerun)
+
+| DESIGN | what was claimed | what fell | seeds |
+|---|---|---|---|
+| 11.72 (d294) | the full physical stack keeps R1-R4 at 448 registers | R4 6/8 (needs 7): a register is mature after 8 hearings whether or not it has learned its answer, and the CUSUM evidence gate then holds its failures, so the answer never forms (fixed by the physical gate, 11.74) | 297-304 |
+| 11.92 (d313) | without heat, the avoidance coupling explores systematically and relearns within 10 trials | R1-R5 16/16 each and first reward by trial 5 on every seed, but the preregistered null failed on one seed (shuffled_A 0.465 against a 0.45 line); the claim is not made | 337-352 |
+| 11.99 (d319) | stage 2: one cue, different actions in different contexts | C1 failed (the context world >= 0.85 on 5 of 8; mean 0.840); the bells carried the context (nulls <= 0.60), contexts 1.000, and the Gate kept R1-R5 8/8. Traced to split cascades, then (trace 3) to a defect that shrank a failing memory's context on every presentation | 353-360 |
 
 ## Development results (no claim)
 
@@ -44,11 +55,15 @@ recorded in the v0.10-v0.15 DESIGN files.
 | 11.67-11.68 | Why revision stalls: the revised cue ping-pongs between two registers and a halved answer still decides the read, so other actions are not tried. Quieting the mouth makes it worse (expectation failed); clearing the answer when the evidence gate opens moves revision on all four dev seeds (10-trial new rule 0.25 / 1.00 / 0.33 / 0.21 against 0.00 / 0.38 / 0.12 / 0.00) |
 | 11.61 | The second failure, at 96 cues: the senses' free sites echo the registers' keys, and learning amplifies the echo (registers lit per race 1 to 11). The encoding feedback gate (register -> sensory half off while registers compete) keeps one register lit in every race. Without feedforward inhibition the gated organism learns as well (0.998, one dev seed): at width 64 lateral inhibition alone selects |
 | 11.58 | Physical selection (feedforward inhibition plus the clear at depth 8): recalls the same memory at 0.918 against the screen's 0.975 (4 seeds). Learning with it and no screen gives 0.96 at width 64 with 64 registers (the screen gives 0.99), and 0.74 at width 16 (less selective keys narrow the ridge's window) |
+| 11.97-11.98 | Stage 2 built and calibrated on dev seeds 101-104: context couplings from the bells of other memories' rows, splitting a memory by context, context-aware merging, adaptation (each bell read against its slow average), consistency scaling. The context world reached 0.87 with the Gate at its context-off baseline |
+| 11.99 (traces) | d319's misses were split cascades. A crossing law and a race law (derived and measured) predicted them from the parents' small context push; replays traced that push to a defect (consistency-scaled context rows written back on every presentation, so each failure shrank a memory's context) and, secondarily, to the context being learned after the race rather than at it |
+| 11.100 | The defect fixed and the context learned when it is used: the dev context world rose from 0.87 to 0.927 (fix alone), 0.969 (eligibility tag) and 0.977 (with failure depression 0.5; lowest of twelve dev seeds 0.938); depression 1.0 breaks (0.583 on one seed) |
 
 ## Open problems (fail at every size)
 
-- **Revision:** R5, switching when a rule changes. 0/8 within 10 trials; the new answer comes after 20-40 trials of
-  practice.
+- **Revision:** no longer open at the development level. R5 (switching within 10 trials when a rule changes) passed
+  15/16 on fresh seeds with the physical stack and a learning nudge of 4 (11.87), and 16/16 without exploration heat
+  (11.92, whose null failed, so no claim). Before those legs it was 0/8.
 - **Composition:** G2 (answering held-out combinations of two factors). Below chance (0.00-0.03), because memory
   slots share no structure: each cue is its own register. The plan's route is a shared rule organ (11.54 section 6c).
 - **Capacity late in a life:** R6_life (the chain test taken late in the same organism's life). 16 registers run out.
@@ -56,6 +71,16 @@ recorded in the v0.10-v0.15 DESIGN files.
 - **Filing quality:** with physical selection at 96 cues the organism keeps 124-144 registers for 96 cues; the misses
   are duplicate registers holding worn-down or different answers (11.61, seed 102), the evidence gate's collision
   rule and the answerless refiles of LEDGER.md findings 2-3.
+
+## Lean proofs compiled but not yet in the build
+
+- **ConfidenceSurpriseGate.lean** (2026-10-27, for 11.99-11.100; builds on ConfidenceGate): the confidence-charged
+  surprise after k straight failures is c0 (rho^k - a^k)/(rho - a); with the organism's constants it peaks at k = 4
+  (1695/1000), so a memory below confidence ~0.708 never opens and four failures open one above it (the exact line);
+  a split that keeps the confidence has no refractory period; failure depression never narrows the gap between two
+  equal-sized contexts.
+- **SoftCeilingBank.lean** (2026-10-26, for 11.96): a bell joined to its slot by a lit-gated channel never passes its
+  ceiling, never pins, hears nothing from a quiet slot; an ungated read-in fills the slowest bells most.
 
 ## Lean proofs (Foundation/Rung0_Substrate, in the build)
 
