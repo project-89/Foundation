@@ -10246,3 +10246,59 @@ ctx0's results in d318_context/results/gate; the context-off organism is untouch
 world on eight more development seeds 105-112 for `elig`, `elig_d3` (d 0.3) and `elig_d5`: how close d 0.5 sits to
 the cliff seen at 1.0. Expectations: (a) both arms R1-R5 4/4, A after B >= 0.98, hops in life >= 0.85, controls <=
 0.55 (the bars of 11.99's C4-C5); (b) `elig_d5` targets >= 0.85 on at least 7 of 8, `elig_d3` no worse.
+
+**Calibration 15 (run-204cfcb5d; results/calib15gate, calib15world):**
+(a) The Gate on dev seeds 101-104 (context-off baseline: ctx0 in d318_context/results/gate, R1-R5 4/4):
+
+| | `elig` | `elig_d5` |
+|---|---|---|
+| R1-R5 | 4/4 each | 4/4 each |
+| A after A / after restart / A after B / B after B | 1.00 / 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 / 1.00 |
+| new rule (10 trials) / after restart / others | 1.00 / 1.00 / 0.00 | 1.00 / 1.00 / 0.00 |
+| single hops in life | 0.98 / 1.00 / 0.92 / 1.00 | 1.00 / 1.00 / 1.00 / 1.00 |
+| largest control | 0.39 | 0.34 |
+
+(b) The context world on development seeds 105-112:
+
+| arm | 105 | 106 | 107 | 108 | 109 | 110 | 111 | 112 | mean | >= 0.85 | nulls |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `elig` | 0.969 | 0.969 | 1.000 | 1.000 | 0.802 | 0.979 | 0.990 | 0.990 | 0.962 | 7/8 | 0.49 |
+| `elig_d3` | 0.958 | 0.969 | 1.000 | 0.896 | 1.000 | 0.969 | 0.958 | 1.000 | 0.969 | 8/8 | 0.49 |
+| **`elig_d5`** | 0.938 | 0.990 | 0.990 | 0.979 | 0.969 | 0.969 | 0.938 | 0.958 | 0.966 | **8/8** | 0.48 |
+
+Both expectations hold: (a) both arms keep the Gate (hops 1.00 everywhere with d 0.5); (b) d 0.5 >= 0.85 on 8/8 and
+d 0.3 no worse on the mean. Over the twelve development seeds 101-112, d 0.5's lowest seed is 0.938 (eligibility
+alone: 0.802, seed 109, 5 splits); splits 1-3 per seed, at most 3 crossings by one memory; contexts 1.00 everywhere.
+d 0.3-0.5 is a plateau and 1.0 the cliff (calibration 14). **Chosen for the fresh test: `elig_d5`.**
+
+## 11.101 Fresh-seed test of stage 2 with the context learned when it is used (d321; claims committed before the run)
+
+A new organism, so a new test: d319's verdict stands (11.99), and this is not a rerun of it. What changed since d319,
+all on development seeds only: the context write-back defect fixed (trace 3), and the context learned at the moment it
+is used (11.100: the eligibility tag, failure depression 0.5), chosen by calibrations 14-15 (dev seeds 101-112).
+**Organism (frozen now):** d319's (11.99) with `context_learning="eligibility"` and `context_depression=0.5`;
+everything else as 11.99 (context weight 5, split bar -0.3, a reward within 24 trials, consistency 2, adaptation 100
+presentations, split quench 3x, context-aware merging 0.80; the Gate's organism and timing). **Code:** the commit
+holding this entry (snapshot run-<commit>). **Seeds:** fresh 361-368 (no result file in this worktree,
+foundation-v08, foundation-main, foundation-organism-harness or foundation-runs; not named as seeds in DESIGN).
+**Runs (studies/d321_context_fresh2/run_d321.sh):** (1) the context world exactly as d319 (192 presentations per
+combination; frozen evaluation of 24 pairs per combination; SHUFFLED and FROZEN nulls on the same organism); (2) the
+Gate's life and controls with the context on (ctxE) and off (ctx0) on the same seeds. **Judge:**
+studies/d320_eligibility/judge.py, committed with this entry (it reproduces d319's recorded verdict from d319's files).
+Claims (11.99's, unchanged; each judged once, on these 8 seeds; no re-seed, no re-metric):
+- C1 (context-shaped learning): targets (X and Y over all four combinations) >= 0.85 on at least 6 of 8 seeds.
+- C2 (the bells carry the context): SHUFFLED and FROZEN targets <= 0.70 on every seed, and the mean of the organism's
+  targets exceeds the mean of the nulls by >= 0.25.
+- C3 (context cues kept): P and Q accuracy >= 0.95 on every seed.
+- C4 (no harm on the Gate): with the context on, R1-R4 pass on 8/8 each; R5 passes on at least 7/8 and on no fewer seeds
+  than with the context off minus one; A after B >= 0.98 on every seed; the chain's single hops in life >= 0.85 on
+  every seed.
+- C5 (Gate null): every control accuracy (frozen_A/B, shuffled_A/B, frozen_new_rule) <= 0.55 on every seed with the
+  context on.
+- Reported, not claimed: splits, split-bar crossings and the most by one memory, memories for X and Y, depressions,
+  training success, the context-off Gate.
+If C1-C5 hold: "On fresh seeds the organism learns that one cue calls for different actions in different contexts:
+the context is carried by its slow bells and read through context couplings learned by a reward-gated eligibility
+tag at the moment the context is used; a memory splits when it fails in a context unlike its successes', and the
+Gate's learning, retention, revision and single steps of thought are kept" (development claim; the computed parts are
+listed in LEDGER.md). If any fails: recorded as it fell, traced, no rerun.

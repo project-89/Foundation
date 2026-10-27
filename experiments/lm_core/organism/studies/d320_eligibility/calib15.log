@@ -1,0 +1,51 @@
+2026-10-26 23:17:06 calib15gate starting: elig,elig_d5
+16 jobs, 0 already done, 16 to run, 8 workers
+done elig_d5_R64_W64_controls_101.json (485.6s)
+done elig_R64_W64_controls_101.json (486.9s)
+done elig_R64_W64_controls_104.json (488.6s)
+done elig_d5_R64_W64_controls_104.json (488.9s)
+done elig_R64_W64_controls_103.json (490.0s)
+done elig_d5_R64_W64_controls_102.json (490.4s)
+done elig_d5_R64_W64_controls_103.json (490.5s)
+done elig_R64_W64_controls_102.json (491.3s)
+done elig_R64_W64_life_102.json (1270.1s)
+done elig_d5_R64_W64_life_104.json (1266.1s)
+done elig_R64_W64_life_101.json (1273.4s)
+done elig_R64_W64_life_103.json (1270.7s)
+done elig_d5_R64_W64_life_102.json (1270.0s)
+done elig_R64_W64_life_104.json (1273.0s)
+done elig_d5_R64_W64_life_103.json (1272.3s)
+done elig_d5_R64_W64_life_101.json (1273.2s)
+summary (mean [min-max] over seeds):
+  elig controls                      4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.280 [0.194-0.389]
+  elig life                          4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+  elig_d5 controls                   4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.220 [0.146-0.340]
+  elig_d5 life                       4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+== elig
+== elig ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.15, 0.24, 0.08, 0.34] hop [0.98, 1.0, 0.92, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.19, 0.31, 0.39, 0.23] shuffled B [0.39, 0.15, 0.15, 0.09]
+== elig_d5
+== elig_d5 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.17, 0.24, 0.11, 0.44] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.16, 0.24, 0.34, 0.15] shuffled B [0.13, 0.24, 0.22, 0.19]
+2026-10-26 23:46:30 calib15gate finished
+2026-10-26 23:46:31 calib15world starting
+2026-10-27 00:23:27 calib15world finished
+2026-10-27 00:23:27 calibration 15 finished

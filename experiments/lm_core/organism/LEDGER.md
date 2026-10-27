@@ -96,6 +96,42 @@ then measured again before being written here. None of them changes the code: it
    (11.36).
 
 
+## Additions since the rewrite (2026-10-24 to 2026-10-27): the physical gate, the slow bank and stage 2
+
+The organism of the latest Gate and stage 2 tests (DESIGN 11.61-11.100): physical selection, Hebbian keys, race
+familiarity, trace maturity, lit writes, the physical evidence gate, the slots bank, and the context. The same three
+kinds as above.
+
+**Physics**
+
+| mechanism | where | notes |
+|---|---|---|
+| the slow bank: one row of six log-spaced bells per memory slot, reached through a lit-gated channel with a soft ceiling | `dynamics.py`, `organism._grow_bank` | a quiet slot does not reach its row; a strike moves a bell a fixed fraction of the way to the ceiling (11.96; SoftCeilingBank.lean) |
+| the context couplings: the bells of every OTHER slot's row drive a slot's hidden units | `dynamics.py` (`body.context_in`) | each bell read through its loss channel and relative to its own slow average (adaptation, 11.98); off in the gap; never a slot's own row (11.97) |
+| the context write: reward x eligibility tag x the winner's activity at its race; failure depression | `organism._context_write` | a local three-factor law (11.100). Its ADDRESS is computed (see below) |
+| the directional failure write: the answer couplings lose only the failed action's direction | `organism.weaken_answer` | 11.77 |
+| the avoidance coupling: a transient Hermitian mouth-mouth term that damps the failed action's mode | `dynamics.py` (`mouth_from_mouth`) | 11.84; ModeDamping.lean. Its switch is a broadcast |
+
+**Broadcast**
+
+| mechanism | where | notes |
+|---|---|---|
+| the bank hold: the bells do not move during the learning rule's two measurement runs | `substrate.bank_hold` | the context is a fixed field for equilibrium propagation (11.97) |
+| the eligibility tag: the bells' outputs hold their reading from the cue's onset to the trial's outcome | `organism._route` (`_context_tag`) | an onset event shared by every bell's output (11.100; canon DelayedSuccessorEligibility.lean) |
+| the exploration heat, the confidence-graded learning rate, the avoidance switch | `organism._mouth_heat`, `learn_toward`, `_mouth_avoidance` | one level per trial, read from the answering register's slow variables (11.79-11.84) |
+
+**Computed (owed to the physics)**
+
+| mechanism | where | planned physical form |
+|---|---|---|
+| the evidence gate's slow variables: confidence and surprise per register, kept as numbers, updated once per trial | `organism._physical_evidence` | an oscillator-level slow variable per register (11.54, 2c). The law is proven (ConfidenceGate.lean, ConfidenceSurpriseGate.lean); its realization is not |
+| the address of the context write and of failure depression: the trial's answering register | `organism.learn_from_reward` | lit-gated, like `write_target="lit"` (in practice one register is lit) |
+| splitting a memory by context: cos(S - M, F - M) below the bar AND a reward within 24 trials, from three outcome records per memory | `organism._should_split`, `_note_outcome_context` | a mismatch signal from the slot's own slow variables (latent-cause inference, 11.98) |
+| the split's race: every memory in use quenched 3x the branch quench; the child COPIES its parent's key | `organism._split_search` | the quench is a novelty broadcast; the copy has no physical form yet |
+| consistency scaling: each memory's context drive times (bias-corrected \|S\|)^2 | `dynamics.run` | a per-slot slow gain |
+| context-aware merging: keys AND contexts overlap >= 0.80 | `filing.merge_duplicates` | sleep-phase consolidation (2d) |
+
+
 ## Behaviours kept only for bit-identity with v15
 
 They are marked "KEPT FROM V15" in the code. They are candidates for deliberate, measured changes in the organism's
