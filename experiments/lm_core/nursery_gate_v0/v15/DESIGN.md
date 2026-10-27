@@ -10845,3 +10845,66 @@ S2 on the Gate (101-104). Expectations:
 - **Targets:** >= 0.8 at K = 2 and 3, >= 0.7 at K = 4 and 8, beating CTRL (d326) at every K.
 - **The Gate:** R1-R5 4/4 and A after B >= 0.98. The risk is a blended row whose cosine with the context turns
   negative (depression), reaching the bar on a Gate failure and recruiting instead of revising (R5).
+
+**d327 outcome** (run 2026-10-27 14:10-14:30, snapshot run-4c7104535; development seeds; no claim).
+
+| K | single-memory ceiling | CTRL (d326) | S1 (d326) | S2 targets per seed | S2 mean | S2 memories for the 2 targets | S2 recruitments new/existing |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.50 | 0.914 | 0.953 | 0.80 0.65 0.80 0.72 | 0.742 | 11-14 | 11-14 / 5-16 |
+| 3 | 0.33 | 0.632 | 0.773 | 0.84 0.65 0.83 0.65 | 0.745 | 14-20 | 16-20 / 27-43 |
+| 4 | 0.25 | 0.460 | 0.508 | 0.64 0.75 0.65 0.71 | 0.689 | 12-23 | 20-31 / 39-67 |
+| 8 | 0.25 | 0.528 | 0.351 | 0.68 0.59 0.45 0.47 | 0.546 | 11-16 | 29-33 / 206-224 |
+
+- **S2 on the Gate (101-104): R1-R4 4/4, R5 1/4.** Revision new rule 0.33, 0.00, 0.04, 0.88; the chain's single hops
+  0.25-0.34 (all other organisms 0.9-1.0); A after B 0.94-0.99.
+- **Expectations against outcomes:** the curve is flatter (0.74 to 0.55 against CTRL's 0.91 to 0.53) but no
+  expectation held:
+  - recruitments were mostly to existing memories;
+  - there were 11-23 memories for the two targets, not 4-8;
+  - K = 2 fell (0.74);
+  - the Gate broke.
+
+**Why (a geometry diagnostic, context_geometry.py; seed 105, K = 4, 48 per combination; the second half of training):**
+the cosine of each context reading at a target's onset with its own context's centroid ("own") and with the other
+centroids ("foreign"). Quantiles are 5%, median, 95%.
+
+| organism | read | own | foreign | largest centroid overlap mu | own 5% minus foreign 95% |
+|---|---|---|---|---|---|
+| CTRL | envelopes relative to their slow averages (the gain mode's) | 0.56 / 0.73 / 0.87 | -0.40 / -0.22 / 0.16 | 0.28 | **+0.40** |
+| CTRL | complex bells (the drive mode's) | 0.51 / 0.65 / 0.79 | -0.33 / -0.14 / 0.20 | 0.20 | +0.31 |
+| CTRL | envelopes, no adaptation | 0.86 / 0.91 / 0.94 | 0.56 / 0.64 / 0.76 | 0.72 | +0.10 |
+| CTRL | fast bells only | -0.20 / 0.55 / 0.83 | -0.59 / 0.05 / 0.60 | 0.88 | -0.80 |
+| S2 | envelopes relative to their slow averages | 0.12 / 0.50 / 0.72 | -0.25 / -0.04 / 0.21 | 0.19 | **-0.09** |
+
+- **The read works:** in a settled organism the adapted envelopes separate the contexts with a clean margin. In
+  ContextCapacity's terms the distance |W| - W.a is at most about 0.44 in the memory's own context (95%) and at
+  least about 0.84 in a foreign one (95%). Adaptation is essential (without it mu = 0.72), and the slow bells matter
+  (the fast ones alone overlap).
+- **S2 destroyed its own margin.** Every recruited memory adds its own bells to the ringing, so the context blurs,
+  so more failures look foreign, so more memories are recruited: a loop. Its bar of 0.5 sat at the noisy edge.
+- **The Gate broke for two reasons:**
+  1. Every newborn got a full context imprint at birth, so every memory became context-gated, including Gate
+     memories that should hear their cue anywhere. A chain memory learned in one setting was suppressed where the
+     chain asked for it, and the hops failed.
+  2. A row's distance is at most 2|W|, so a bar protects only rows shorter than half of it. Blended Gate rows (about
+     0.42 at leak 0.7) can reach 0.5, and the revision block recruited instead of revising (R5).
+
+## 11.108 Stage 2 at scale, third version (S3; d328 calibration expectations committed before the run)
+
+The changes, from d327's geometry and Gate failure (organism.py, the "distance" rule's options):
+- **`imprint="recruited"`:** only a memory born by recruitment is born into its context. A memory born for a new cue
+  starts with no row and acquires one from where it is rewarded: a cue whose contexts are blended keeps a short row
+  and stays context-free; a cue rewarded in one context grows a long one.
+- **`context_leak` 0.85:** a blended row settles near 0.29 of full length.
+- **`mismatch_bar` 0.8:** inside d327's measured gap (own <= 0.44, foreign >= 0.84). Since a row's distance is at most
+  2|W|, rows shorter than 0.4 can never recruit, which covers every blended row (0.29). R5 is protected by
+  construction.
+- **`gain_dead` 0.4:** no suppression below a distance of 0.4, then gain 1 - g (distance - 0.4)/0.6. Own-context noise
+  leaves the right memory at full input.
+
+**d328 (calibration, development seeds 105-108; no claim).** S3 on the K-context world (K = 2, 3, 4, 8, as d326-d327)
+and on the Gate (101-104). Expectations:
+- **World:** targets about CTRL's at K = 2 (>= 0.85) and above CTRL's at K = 3, 4, 8 (CTRL 0.63, 0.46, 0.53).
+  Memories for the two targets at most twice the distinct answers (8, 12, 16, 16). Recruitments mostly new.
+- **Gate:** R1-R5 4/4, A after B >= 0.98, hops >= 0.85. Blended rows cannot recruit, and a memory with no row hears
+  its cue at full strength anywhere.

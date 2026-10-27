@@ -450,6 +450,16 @@ CONTEXT_MODES = ("drive", "gain")
 #       strength, in a foreign one at about 1 - g|W|; a memory with blended contexts (a short row) at about 1 whatever
 #       comes before. Recruitment when |W| - W.a >= mismatch_bar: a short (blended) row can never reach the bar.
 GAIN_RULES = ("usual", "distance")
+# The third version (11.108, after d327's geometry diagnostic; options of the "distance" rule):
+#   `gain_dead` d0: no suppression below a distance d0, then gain 1 - g (distance - d0) / (1 - d0) (clipped at 1 - g),
+#       so the ordinary noise of a memory's own context (distance <= 0.44 at 95% in d327's settled geometry) does not
+#       weaken the right memory;
+#   `imprint` "all" (11.106-11.107): every newborn is born into its context with a full imprint; "recruited": only a
+#       memory born by RECRUITMENT is (it was born because this context is foreign to its cue's memory); a memory born
+#       for a new cue starts with no row and acquires one from where it is rewarded, so a memory whose contexts are
+#       blended keeps a short row and stays context-free (d327: full imprints gated every memory and broke the chain);
+#   a row's distance is at most 2|W|, so rows shorter than mismatch_bar / 2 can never recruit: with leak k a blended
+#       row settles near sqrt((1 - k)/(1 + k)) of full length (0.29 at k = 0.85), below a bar of 0.8's half.
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -676,6 +686,9 @@ class Organism:
     context_leak = CONTEXT_LEAK
     context_mode = "drive"
     gain_rule = "usual"
+    gain_dead = 0.0
+    imprint = "all"
+    _recruiting = False
     _gain_tag = None
     _gain_match = None
     _outcome_slots = None
@@ -696,7 +709,8 @@ class Organism:
                  split_inherit=True, split_recent=SPLIT_RECENT, merge_context=True, evidence_address="routed",
                  split_recency="clock", split_records=True, context_rule="normalized", merge=True,
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
-                 recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual"):
+                 recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
+                 gain_dead=0.0, imprint="all"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -804,6 +818,9 @@ class Organism:
         if gain_rule not in GAIN_RULES:
             raise ValueError(f"gain_rule must be one of {GAIN_RULES}, not {gain_rule!r}")
         self.gain_rule = gain_rule
+        if imprint not in ("all", "recruited") or not 0.0 <= gain_dead < 1.0:
+            raise ValueError("imprint must be 'all' or 'recruited', and 0 <= gain_dead < 1")
+        self.gain_dead, self.imprint = float(gain_dead), imprint
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -1586,7 +1603,9 @@ class Organism:
         g = self.context_gain
         if getattr(self, "gain_rule", "usual") == "distance":
             self._gain_distance = np.linalg.norm(body.ctx_w, axis=1) - match       # |W| - W.a >= 0
-            slot_gain = np.clip(1.0 - g * self._gain_distance, 1.0 - g, 1.0)
+            d0 = getattr(self, "gain_dead", 0.0)
+            excess = np.maximum(self._gain_distance - d0, 0.0) / (1.0 - d0)
+            slot_gain = np.clip(1.0 - g * excess, 1.0 - g, 1.0)
         else:
             slot_gain = np.clip(1.0 + g * (match - body.ctx_usual), 1.0 - g, 1.0 + g)
         gain = np.ones(body.n_units)
@@ -1608,6 +1627,8 @@ class Organism:
         a = a / n
         W = body.ctx_w[m]
         if birth:
+            if getattr(self, "imprint", "all") == "recruited" and not self._recruiting:
+                return                            # born for a new cue: no row yet (IMPRINT above)
             W = a.copy()
         elif scale > 0.0:
             W = self.context_leak * W + (1.0 - self.context_leak) * scale * a
@@ -1632,7 +1653,11 @@ class Organism:
         filing = self.filing
         cue2, mask2 = np.atleast_2d(cue), np.atleast_2d(mask)
         was_in_use = filing.in_use.copy()
-        winner = self._race_decided_search(cue2, mask2, None, {int(parent)})
+        self._recruiting = True
+        try:
+            winner = self._race_decided_search(cue2, mask2, None, {int(parent)})
+        finally:
+            self._recruiting = False
         if not self.last_search_accepted or winner == parent:
             filing.count_event("recruit_none")
             return None
