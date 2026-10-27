@@ -10908,3 +10908,36 @@ and on the Gate (101-104). Expectations:
   Memories for the two targets at most twice the distinct answers (8, 12, 16, 16). Recruitments mostly new.
 - **Gate:** R1-R5 4/4, A after B >= 0.98, hops >= 0.85. Blended rows cannot recruit, and a memory with no row hears
   its cue at full strength anywhere.
+
+**d328 outcome, world half** (run 2026-10-27 14:30-14:55, snapshot run-3be7f0452; development; no claim). The Gate half
+is running.
+
+| K | ceiling | CTRL | S2 | S3 targets per seed | S3 mean | S3 memories for the 2 targets | S3 mismatches |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.50 | 0.914 | 0.742 | 0.65 0.99 0.98 0.98 | 0.898 | 5-7 | 0, 0, 3, 0 |
+| 3 | 0.33 | 0.632 | 0.745 | 0.39 0.28 0.30 0.35 | 0.330 | 2-5 | 0, 0, 0, 1 |
+| 4 | 0.25 | 0.460 | 0.689 | 0.31 0.36 0.23 0.26 | 0.290 | 2-4 | 0 |
+| 8 | 0.25 | 0.528 | 0.546 | 0.25 0.28 0.27 0.36 | 0.290 | 2-4 | 0 |
+
+**Expectations against outcomes:** K = 2 holds (0.90). At K >= 3 S3 sits at the ceiling: it never recruits.
+
+**The chicken-and-egg (the finding of 11.106-11.108).** A memory's context row grows only from rewards in a consistent
+context. Before separation, a memory caught among K contexts is rewarded across several of them, so its row stays
+blended and short, and a short row cannot reach the mismatch bar. At K = 2 new memories still formed: the gain lets a
+spare win the ordinary race where the old memory is suppressed. That is emergent recruitment, but it needs a row that
+already exists.
+- S2 broke the egg with full birth imprints, which gated every memory and broke the Gate.
+- S3 removed the imprints and lost the trigger.
+- The crossing split (CTRL) breaks it through confidence and surprise, which need no row, at the cost CrossingScaling
+  describes.
+
+**Two ways forward (for Michael):**
+- **(a) Close stage 2 at its own scale (K = 2) with a hybrid:** d325's physical organism, with the crossing split and
+  its siblings born into their split context, but the context applied as a GAIN on the cue's input instead of an added
+  drive. That removes d325's C3 failure (seed 370: memories that did not recognize Q won through their context drive)
+  by construction, then gets a fresh test.
+- **(b) Scale (K >= 3): CONTRASTIVE rows.** A memory's row learns from its successes (+) and its failures (-) with equal
+  weight, not gated by confidence. A memory right in one of K contexts then grows a row toward that context and away
+  from the others from its first trials, before any separation. Recruitment can then fire on the row's mismatch. A
+  memory whose contexts are blended (successes and failures spread across them) keeps a short, noisy row and stays
+  context-free.
