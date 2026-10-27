@@ -10227,3 +10227,22 @@ Expectations (written before the run):
 3. Depression no worse than `elig` on targets, with fewer crossings.
 Then the best arm's Gate life and controls on 101-104 against ctx0 (R1-R5 4/4, retention, hops, controls), and only
 then a preregistration on fresh seeds.
+
+**Calibration 14 (dev seeds 101-104; run-572c30041; results/calib14):**
+
+| arm | 101 | 102 | 103 | 104 | mean | splits per seed | most crossings by one memory | nulls |
+|---|---|---|---|---|---|---|---|---|
+| `fix` | 0.917 | 0.854 | 0.958 | 0.979 | 0.927 | 3 / 5 / 3 / 2 | 2 | 0.51 |
+| `elig` | 0.990 | 0.990 | 0.979 | 0.917 | 0.969 | 4 / 4 / 2 / 5 | 4 | 0.50 |
+| **`elig_d5`** | **0.990** | **0.990** | **0.990** | **0.938** | **0.977** | 2 / 3 / 2 / 3 | 3 | 0.51 |
+| `elig_d10` | 0.792 | 0.979 | 1.000 | 0.583 | 0.839 | 4 / 3 / 2 / 1 | 5 | 0.45 |
+
+Against the expectations: (1) holds (the fix alone lifts the mean from 0.87 to 0.927); (2) holds on targets (>= 0.90
+everywhere) but not on cascades (seed 104 split 5 times; one memory crossed 4 times on 102); (3) holds for d 0.5
+(the best arm on every measure: fewest splits, 4-5 memories for X and Y) and fails for d 1.0 (seed 104: one split, a
+depressed memory never wins its context back; Y after Q 0.12). Contexts 1.00 everywhere.
+**Calibration 15 (next):** (a) the Gate's life and controls for `elig` and `elig_d5` on 101-104 (compared with
+ctx0's results in d318_context/results/gate; the context-off organism is untouched by this code); (b) the context
+world on eight more development seeds 105-112 for `elig`, `elig_d3` (d 0.3) and `elig_d5`: how close d 0.5 sits to
+the cliff seen at 1.0. Expectations: (a) both arms R1-R5 4/4, A after B >= 0.98, hops in life >= 0.85, controls <=
+0.55 (the bars of 11.99's C4-C5); (b) `elig_d5` targets >= 0.85 on at least 7 of 8, `elig_d3` no worse.
