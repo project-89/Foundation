@@ -4,25 +4,28 @@ GATE: AFTER k STRAIGHT FAILURES FROM CONFIDENCE c₀ THE SURPRISE IS c₀ (ρᵏ
 CAN CROSS, A SPLIT THAT KEEPS ITS CONFIDENCE HAS NO REFRACTORY PERIOD, AND A FAILURE THAT DEPRESSES THE CONTEXT IT
 FAILED IN NEVER NARROWS THE GAP BETWEEN ITS CONTEXTS.
 
-LeakySurpriseGate.lean proves the gate whose surprise charges a constant `inc` per failure. The organism's physical
-evidence gate (v15/DESIGN.md 11.74; organism.py, evidence "physical") charges by the register's CONFIDENCE instead, and
-the confidence itself decays on every failure: on a failure `c ← a c`, `s ← ρ s + c` (the confidence before the
-failure); on a success `c ← a c + (1 - a)`, `s ← 0`. The organism uses `a = 1 - CONF_RATE = 7/10`, `ρ = SURPRISE_LEAK =
-4/5`, threshold `h = SURPRISE_THRESHOLD = 6/5`. d319's trace 2 (DESIGN 11.99) used this law to read split cascades:
-every crossing means a confident memory just failed two or three times in a row.
+ConfidenceGate.lean proves the organism's physical evidence gate (v15/DESIGN.md 11.74; organism.py, evidence
+"physical"): on a failure `c ← a c`, `s ← ρ s + c` (the confidence before the failure); on a success
+`c ← a c + (1 - a)`, `s ← 0`; its `surpriseRun ρ a c₀ k = c₀ Σ_{j<k} ρ^(k-1-j) a^j`, two failures open a memory with
+`c₀ (ρ + a) ≥ θ`, and a memory with `c₀ / (1 - ρ) < θ` never opens (with the organism's constants: c₀ < 0.24). The
+organism uses `a = 1 - CONF_RATE = 7/10`, `ρ = SURPRISE_LEAK = 4/5`, `θ = SURPRISE_THRESHOLD = 6/5`, and its comments
+and d319's trace 2 (DESIGN 11.99) use the EXACT line, about 0.708, which needs the run's peak. This module adds it, the
+closed form, and two facts about splitting by context (DESIGN 11.98-11.100).
 
-WHAT IS PROVEN (kernel-checked; Mathlib only; self-contained):
-* `run_conf`, `run_surprise_eq` (THE CLOSED FORM): from `(c₀, 0)`, `k` straight failures leave the confidence at `aᵏ c₀`
-  and the surprise at `c₀ · F a ρ k` with `F a ρ k = Σ_{j<k} ρ^(k-1-j) a^j`; `F_eq` gives `(ρᵏ - aᵏ) / (ρ - a)` when
-  `ρ ≠ a`. The surprise is linear in the confidence going in.
-* `F_organism_le` (THE PEAK): for the organism's `a = 7/10`, `ρ = 4/5`, `F k ≤ F 4 = 1695/1000` for every `k`.
-* `no_crossing_below` (ONLY CONFIDENT MEMORIES CROSS): with `h = 6/5`, a run of failures from confidence
-  `c₀ < 6/5 / (1695/1000)` (about 0.708) never brings the surprise to the threshold.
-* `crossing_at_two` (TWO FAILURES SUFFICE): from `c₀ ≥ 4/5`, two straight failures reach the threshold.
+WHAT IS PROVEN (kernel-checked; Mathlib and the canon ConfidenceGate):
+* `failRun_surprise_eq` (THE STATEFUL GATE IS THE CANON'S): from `(c₀, 0)`, `k` straight failures of the stateful gate
+  leave the surprise `surpriseRun ρ a c₀ k`, and `run_conf` the confidence `aᵏ c₀`.
+* `surpriseRun_closed` (THE CLOSED FORM): `surpriseRun ρ a c₀ k = c₀ (ρᵏ - aᵏ) / (ρ - a)` when `ρ ≠ a`.
+* `F_organism_le` (THE PEAK): for `a = 7/10`, `ρ = 4/5` the factor `(ρᵏ - aᵏ) / (ρ - a)` never exceeds its value at
+  `k = 4`, `1695/1000`.
+* `org_never_opens_tight` (THE EXACT LINE): with `θ = 6/5`, a run of failures from `0 ≤ c₀ < (6/5) / (1695/1000)`
+  (about 0.708) never opens the gate; `org_opens_at_four`: from any `c₀` with `c₀ · 1695/1000 ≥ 6/5`, four failures
+  do, so the line is exact.
 * `split_no_refractory` (NO REFRACTORY PERIOD): a split that keeps the confidence and zeroes the surprise leaves the
   memory in the state from which the same failure run crosses again, after the same number of failures.
 * `depression_widens_gap` (FAILURE DEPRESSION): for two contexts of equal size, subtracting a multiple `d ≥ 0` of the
   failure context from a context trace never decreases its gap `⟪r, x_S⟫ - ⟪r, x_F⟫` (real inner product space).
+Two failures from `c₀ ≥ 4/5` opening the gate is ConfidenceGate's `proven_opens_after_two`.
 
 SCOPE: trial-indexed; one memory; failures and successes given, not drawn; the gap lemma is for the trace before it is
 rescaled to the context length (a positive rescaling keeps the gap's sign). The race that decides who answers, the
@@ -30,10 +33,11 @@ noise and the bells' dynamics are left to the experiments (d319, d320; DESIGN 11
 -/
 import Mathlib
 import Foundation.Meta
+import Foundation.Rung0_Substrate.ConfidenceGate
 
 namespace Foundation.Rung0.ConfidenceSurpriseGate
 
-open Foundation.Meta
+open Foundation.Meta Foundation.Rung0.ConfidenceGate
 
 /-- The gate's state: confidence and surprise. -/
 structure GateState where
@@ -60,11 +64,21 @@ theorem run_conf (a ρ c₀ s₀ : ℝ) (k : ℕ) : (failRun a ρ k ⟨c₀, s�
   | zero => simp [failRun]
   | succ k ih => simp [failRun, fail, ih, pow_succ]; ring
 
-/-- **THE CLOSED FORM.** From surprise zero, the surprise after `k` failures is the confidence going in times `F k`. -/
+/-- From surprise zero, the stateful gate's surprise after `k` failures is the confidence going in times `F k`. -/
 theorem run_surprise_eq (a ρ c₀ : ℝ) (k : ℕ) : (failRun a ρ k ⟨c₀, 0⟩).surprise = c₀ * F a ρ k := by
   induction k with
   | zero => simp [failRun, F]
   | succ k ih => simp [failRun, fail, ih, run_conf, F]; ring
+
+/-- The canon's step-by-step run is the confidence going in times `F k`. -/
+theorem stepRun_eq_F (a ρ c₀ : ℝ) (k : ℕ) : surpriseStepRun ρ a c₀ k = c₀ * F a ρ k := by
+  induction k with
+  | zero => simp [surpriseStepRun, F]
+  | succ k ih => simp [surpriseStepRun, F, ih]; ring
+
+/-- **THE STATEFUL GATE IS THE CANON'S.** -/
+theorem failRun_surprise_eq (a ρ c₀ : ℝ) (k : ℕ) : (failRun a ρ k ⟨c₀, 0⟩).surprise = surpriseRun ρ a c₀ k := by
+  rw [run_surprise_eq, ← surprise_run_eq, stepRun_eq_F]
 
 /-- `F` in closed form when the two rates differ. -/
 theorem F_eq {a ρ : ℝ} (hne : ρ ≠ a) (k : ℕ) : F a ρ k = (ρ ^ k - a ^ k) / (ρ - a) := by
@@ -72,6 +86,11 @@ theorem F_eq {a ρ : ℝ} (hne : ρ ≠ a) (k : ℕ) : F a ρ k = (ρ ^ k - a ^ 
   induction k with
   | zero => simp [F]
   | succ k ih => rw [F, ih]; field_simp; ring
+
+/-- **THE CLOSED FORM** of the canon's run. -/
+theorem surpriseRun_closed {a ρ : ℝ} (hne : ρ ≠ a) (c₀ : ℝ) (k : ℕ) :
+    surpriseRun ρ a c₀ k = c₀ * ((ρ ^ k - a ^ k) / (ρ - a)) := by
+  rw [← surprise_run_eq, stepRun_eq_F, F_eq hne]
 
 /-- The organism's surprise factor, `a = 7/10`, `ρ = 4/5`. -/
 theorem F_org_eq (k : ℕ) : F (7 / 10) (4 / 5) k = ((4 / 5 : ℝ) ^ k - (7 / 10) ^ k) * 10 := by
@@ -103,29 +122,29 @@ theorem F_organism_le (k : ℕ) : F (7 / 10) (4 / 5) k ≤ 1695 / 1000 := by
     | base => rw [hpeak]
     | succ n hn ih => exact le_trans (F_org_antitone_from_four n hn) ih
 
-/-- **ONLY CONFIDENT MEMORIES CROSS.** With the organism's rates and threshold `6/5`, a failure run from a nonnegative
-confidence below `(6/5) / (1695/1000)` (about 0.708) never brings the surprise to the threshold. -/
-theorem no_crossing_below {c₀ : ℝ} (h0 : 0 ≤ c₀) (hc : c₀ < (6 / 5) / (1695 / 1000)) (k : ℕ) :
-    (failRun (7 / 10) (4 / 5) k ⟨c₀, 0⟩).surprise < 6 / 5 := by
-  rw [run_surprise_eq]
+/-- **THE EXACT LINE.** With the organism's rates and threshold `6/5`, a failure run from a nonnegative confidence
+below `(6/5) / (1695/1000)` (about 0.708) never opens the gate. -/
+theorem org_never_opens_tight {c₀ : ℝ} (h0 : 0 ≤ c₀) (hc : c₀ < (6 / 5) / (1695 / 1000)) (k : ℕ) :
+    surpriseRun (4 / 5) (7 / 10) c₀ k < 6 / 5 := by
+  rw [← surprise_run_eq, stepRun_eq_F]
   have hF := F_organism_le k
   have : c₀ * (1695 / 1000) < 6 / 5 := by
     have := (lt_div_iff₀ (by norm_num : (0 : ℝ) < 1695 / 1000)).mp hc; linarith
   nlinarith
 
-/-- **TWO FAILURES SUFFICE.** From confidence at least `4/5`, two straight failures reach the threshold `6/5`. -/
-theorem crossing_at_two {c₀ : ℝ} (hc : 4 / 5 ≤ c₀) :
-    6 / 5 ≤ (failRun (7 / 10) (4 / 5) 2 ⟨c₀, 0⟩).surprise := by
-  rw [run_surprise_eq, F_org_eq]; nlinarith
+/-- **THE LINE IS EXACT.** From any confidence with `c₀ · 1695/1000 ≥ 6/5`, four straight failures open the gate. -/
+theorem org_opens_at_four {c₀ : ℝ} (hc : 6 / 5 ≤ c₀ * (1695 / 1000)) :
+    6 / 5 ≤ surpriseRun (4 / 5) (7 / 10) c₀ 4 := by
+  rw [← surprise_run_eq, stepRun_eq_F, F_org_eq]; nlinarith
 
 /-- A split at a crossing (11.98): the memory keeps its confidence and its surprise is set to zero. -/
 def split (g : GateState) : GateState := ⟨g.conf, 0⟩
 
-/-- **NO REFRACTORY PERIOD.** After a split the same failure run gives the same surprise as from any state with that
-confidence and zero surprise: the crossing law applies again at once, with the confidence the split kept. -/
+/-- **NO REFRACTORY PERIOD.** After a split the next failure run gives exactly the canon's run from the confidence the
+split kept: the crossing law applies again at once (with `c ≥ 4/5`, after two more failures). -/
 theorem split_no_refractory (a ρ : ℝ) (g : GateState) (k : ℕ) :
-    (failRun a ρ k (split g)).surprise = g.conf * F a ρ k := by
-  simpa [split] using run_surprise_eq a ρ g.conf k
+    (failRun a ρ k (split g)).surprise = surpriseRun ρ a g.conf k := by
+  simpa [split] using failRun_surprise_eq a ρ g.conf k
 
 /-- **FAILURE DEPRESSION WIDENS THE GAP.** In a real inner product space, for two contexts of equal size, subtracting
 `d ≥ 0` times the failure context from a trace never decreases the trace's gap between the success and failure
@@ -141,20 +160,20 @@ theorem depression_widens_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSp
 
 /-! ## Bounded theorem-graph surface -/
 
-def node_run_surprise_eq : NodeMeta :=
-  { decl := ``run_surprise_eq, rung := 0, kind := .proven, root := .mathematics,
-    title := "A surprise that charges by a confidence decaying a per failure equals the confidence going in times F k = sum rho^(k-1-j) a^j after k straight failures",
-    paper := "ConfidenceSurpriseGate.lean" }
+def node_surpriseRun_closed : NodeMeta :=
+  { decl := ``surpriseRun_closed, rung := 0, kind := .proven, root := .mathematics,
+    title := "The confidence-charged surprise after k straight failures is c0 (rho^k - a^k) / (rho - a)",
+    paper := "ConfidenceSurpriseGate.lean; ConfidenceGate.lean" }
 
 def node_F_organism_le : NodeMeta :=
   { decl := ``F_organism_le, rung := 0, kind := .proven, root := .mathematics,
     title := "For a = 7/10 and rho = 4/5 the surprise factor peaks at k = 4 with 1695/1000",
     paper := "ConfidenceSurpriseGate.lean" }
 
-def node_no_crossing_below : NodeMeta :=
-  { decl := ``no_crossing_below, rung := 0, kind := .proven, root := .unrooted,
+def node_org_never_opens_tight : NodeMeta :=
+  { decl := ``org_never_opens_tight, rung := 0, kind := .proven, root := .unrooted,
     imports := ["receipt: DESIGN 11.99 trace 2, the crossing law used to read d319's split cascades"],
-    title := "With the organism's gate a failure run from confidence below about 0.708 never reaches the surprise threshold 6/5",
+    title := "With the organism's gate a failure run from confidence below about 0.708 never reaches the surprise threshold 6/5, and four failures from above it do",
     paper := "ConfidenceSurpriseGate.lean" }
 
 def node_split_no_refractory : NodeMeta :=
