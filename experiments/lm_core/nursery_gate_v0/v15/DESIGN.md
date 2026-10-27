@@ -10716,6 +10716,16 @@ The added context drive (context_mode "drive") lets a memory whose context fits 
 recognize. Traced next (trace370.py, diagnosis only, in d326's queue). This failure and the scaling limit lead to
 11.106.
 
+**Trace (seed 370; trace370.py; a bit-identical replay, run on cbe705548, which reproduces d325's evaluation exactly:
+7 of 96 context-cue presentations wrong, won by memories 8, 14 and 36; diagnosis only, the verdict stands).** All 7 wrong
+presentations were of Q:
+- **the winner did not recognize Q:** key match with Q 0.04-0.21, against 0.66-0.72 for Q's own memory (1);
+- **its context was loud:** context drive 5.2-7.1, against 2.4-2.8 for memory 1. On the presentations of Q that went
+  right, the same three memories' context drive averaged 2.6-3.2.
+
+The added drive of a memory whose context fits outweighed the cue: the failure the gain design (11.106) removes by
+construction. Under a gain, such a winner hears its cue at 0.04-0.21 of full times at most 1 + g.
+
 ## 11.106 Stage 2 at scale: context as a gain on the cue's input, recruitment on a context mismatch, three proofs (built; d326 calibration expectations committed before the run)
 
 Michael 2026-10-27: battle-test stage 2 (more contexts per cue, more cues and actions, larger networks), and "if we have
