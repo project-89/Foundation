@@ -1,0 +1,120 @@
+{
+ "A_pre": 0.21527777777777776,
+ "train_success_A": 0.9600694444444444,
+ "A_after_A": 0.3888888888888889,
+ "R1": {
+  "decode": 0.9444444444444444,
+  "null": 0.16666666666666666
+ },
+ "A_after_restart": 0.9583333333333335,
+ "A_reset_control": 0.21527777777777776,
+ "B_pre": 0.2986111111111111,
+ "train_success_B": 0.9340277777777778,
+ "B_after_B": 0.42361111111111116,
+ "A_after_B": 0.951388888888889,
+ "revision": {
+  "cue": 4,
+  "old_action": 0,
+  "new_action": 3,
+  "curve": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "new_rule": 1.0,
+  "others_mean_abs_change": 0.29924242424242425,
+  "worst_drop": 0.0,
+  "new_rule_after_restart": 1.0,
+  "old_rule_after_restart": 0.0,
+  "old_rule_before": 1.0,
+  "new_rule_after_more_practice": {
+   "20": 1.0,
+   "40": 1.0
+  }
+ },
+ "chain_in_life": 0.08333333333333334,
+ "chain_in_life_hop": 0.8958333333333334,
+ "chain_in_life_o": 0.96875,
+ "routing": {
+  "allocated": 23,
+  "engaged_registers": 0,
+  "address": {
+   "searches": 1930,
+   "resets": 0,
+   "no_accept": 29,
+   "carved_events": 23,
+   "familiar": 1878,
+   "tune_runs": 1901,
+   "tuned_registers": 1901,
+   "avoid_writes": 93,
+   "lit_writes": 1901,
+   "novelty_races": 47,
+   "avoiding_recalls": 138,
+   "context_depressions": 67,
+   "phys_gate_opened": 1,
+   "boosted_writes": 3,
+   "carved": 23,
+   "mean_resets": 0.0,
+   "no_accept_rate": 0.015025906735751295
+  },
+  "leak": {
+   "eval": {
+    "own_mean": 3.877621700136673,
+    "other_mean": 0.5364253474681004,
+    "leak": 0.13833875219163158,
+    "reads": 1872
+   },
+   "train": {
+    "own_mean": 2.682977878598033,
+    "other_mean": 0.41379826894542915,
+    "leak": 0.15423096561707614,
+    "reads": 1930
+   }
+  }
+ },
+ "name": "ko4",
+ "config": {
+  "selection": "physical",
+  "registers": 64,
+  "width": 64,
+  "gap": "decoupled",
+  "gap_every_competition": true,
+  "encoding_feedback": 0.0,
+  "tuning": "hebbian",
+  "familiarity": "race",
+  "maturity": "trace",
+  "write_target": "lit",
+  "evidence": "physical",
+  "protect": "chance",
+  "failure_write": "directional",
+  "mouth_gap": "gap",
+  "surprise_boost": 5.0,
+  "boost_writes": 3,
+  "heat_rule": "confidence",
+  "nudge": 4.0,
+  "boost_rule": "count",
+  "mouth_avoid": 3.0,
+  "avoid_keep": 0.8,
+  "explore_heat": 0.0,
+  "bank": 384,
+  "bank_source": "slots",
+  "context_weight": 5.0,
+  "context_split_bar": -0.3,
+  "context_learning": "eligibility",
+  "context_depression": 0.5,
+  "context_consistency": 0.0
+ },
+ "part": "life",
+ "cues": 0,
+ "seed": 103,
+ "per_cue": 96,
+ "eval_reps": 24,
+ "seconds": 1181.1
+}

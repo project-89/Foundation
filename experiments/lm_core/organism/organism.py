@@ -402,6 +402,17 @@ PROTECT_ABOVE = 0.4             # 1.6 x chance with 4 actions
 # ---------------------------------------------------------------------------------------------------------------------
 EVIDENCE_ADDRESSES = ("routed", "lit")
 SPLIT_RECENCIES = ("clock", "unit")
+# THE CONTEXT COUPLINGS' OWN LENGTH AS THEIR CONSISTENCY: `context_rule` (2026-10-27, DESIGN 11.104).
+#   "normalized" (11.97-11.100): every context write is followed by rescaling each row to the context length, and the
+#       drive is then scaled by a computed gain, |S|^p bias-corrected by a count of rewards (`context_consistency`).
+#   "leaky": the rows are a LEAKY reward-gated trace with no rescaling. A memory is born into its context with a full
+#       imprint (each lit unit's phase x the tag at unit length, times the context length); each rewarded write keeps
+#       `context_leak` (CONTEXT_LEAK) of the row and adds the rest of a new imprint; failure depression subtracts
+#       (1 - context_leak) d c of one, held at the context length (saturation). Consistent contexts keep the row at
+#       full length; varied ones average out and shorten it, so the drive itself carries the consistency (power 1) and
+#       no gain, record or count is read.
+CONTEXT_RULES = ("normalized", "leaky")
+CONTEXT_LEAK = 0.7
 # ---------------------------------------------------------------------------------------------------------------------
 # THE EXPLORATION HEAT: `explore_heat` and `heat_rule` (2026-10-25, DESIGN 11.79; evidence="physical" only).
 # What stalls revision (d300 trace, corrected in 11.79): once the evidence gate has cleared a register's answer, the
@@ -620,6 +631,8 @@ class Organism:
     evidence_address = "routed"
     split_recency = "clock"
     split_records = True
+    context_rule = "normalized"
+    context_leak = CONTEXT_LEAK
     _outcome_slots = None
     _context_tag = None
     _tag_state = None
@@ -636,7 +649,8 @@ class Organism:
                  bank_source="senses", bank_gain=None, temperature=None, bank_bells=None, context_weight=0.0,
                  context_split_bar=None, context_consistency=0.0, context_learning="late", context_depression=0.0,
                  split_inherit=True, split_recent=SPLIT_RECENT, merge_context=True, evidence_address="routed",
-                 split_recency="clock", split_records=True):
+                 split_recency="clock", split_records=True, context_rule="normalized", merge=True,
+                 context_leak=CONTEXT_LEAK):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -726,6 +740,13 @@ class Organism:
         if split_recency not in SPLIT_RECENCIES:
             raise ValueError(f"split_recency must be one of {SPLIT_RECENCIES}, not {split_recency!r}")
         self.evidence_address, self.split_recency, self.split_records = evidence_address, split_recency, bool(split_records)
+        if context_rule not in CONTEXT_RULES:
+            raise ValueError(f"context_rule must be one of {CONTEXT_RULES}, not {context_rule!r}")
+        if context_rule == "leaky" and (context_consistency != 0.0 or context_learning != "eligibility"):
+            raise ValueError("context_rule='leaky' carries consistency in the rows' length (context_consistency=0) and "
+                             "needs context_learning='eligibility'")
+        self.context_rule = context_rule
+        self.context_leak = float(context_leak)            # "leaky": how much of the row a rewarded write keeps
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -761,6 +782,7 @@ class Organism:
         self._last_competition = None                   # (cue, mask, excitability offset) of the last competition
         self.filing = Filing(body, self.action_codes)
         self.filing.merge_context = bool(merge_context)      # knock-out switch (DESIGN 11.102)
+        self.filing.merge_enabled = bool(merge)               # False: no duplicate merging at all (DESIGN 11.104)
         self.filing.maturity = maturity
         self.filing.collision_test = collision_test
         if gate_rule not in GATE_RULES:
@@ -1571,6 +1593,23 @@ class Organism:
         eligible = getattr(self, "context_learning", "late") == "eligibility" and self._tag_state is not None
         w = self._tag_state[units] if (eligible and not birth) else sub.state[0, units]
         cur = body.context_in[rows]
+        if getattr(self, "context_rule", "normalized") == "leaky":
+            # CONTEXT_RULES above: an imprint at full length; a leaky move on reward; a held subtraction on failure
+            L = sub.context_length
+            nb = np.linalg.norm(b)
+            imprint = (L * (w / np.maximum(np.abs(w), 1e-300))[:, None]
+                       * (np.conj(b) / max(nb, 1e-300))[None, :])
+            if birth:
+                new = imprint
+            elif scale > 0.0:
+                new = self.context_leak * cur + (1.0 - self.context_leak) * scale * imprint
+            else:
+                new = cur + (1.0 - self.context_leak) * scale * imprint
+                size = np.linalg.norm(new, axis=1)
+                new = new * np.minimum(1.0, L / np.maximum(size, 1e-300))[:, None]
+            body.context_in[rows] = new
+            body.context_trace[rows] = np.linalg.norm(new, axis=1)
+            return
         norms = np.linalg.norm(cur, axis=1)
         to_trace = np.where(norms > 0, body.context_trace[rows] / np.maximum(norms, 1e-300), 0.0)
         if birth:

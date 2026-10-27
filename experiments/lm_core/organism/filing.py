@@ -209,7 +209,8 @@ class Filing:
         """Run before every LEARNING search: merge duplicates, drop the evidence of registers that are no longer in
         use (a freed register starts its next memory with a clean record), and snapshot the couplings and records so
         that the evidence gate can undo this trial."""
-        self.merge_duplicates()
+        if getattr(self, "merge_enabled", True):
+            self.merge_duplicates()
         for m in [m for m in self.evidence if not self.in_use[m]]:
             del self.evidence[m]
         self.snapshot = (self.body.C.copy(), self.presentations.copy(), self.in_use.copy())

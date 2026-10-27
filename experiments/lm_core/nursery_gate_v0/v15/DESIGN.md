@@ -10495,3 +10495,80 @@ If P2 holds, the split's trigger is wholly the slot's own units (surprise and re
 What still remains for (c) depends on d322's knock-outs: the newborn's key copy, consistency scaling (which reads the
 success record |S|) and context-aware merging. The split's race (a novelty quench of the memories in use) inherits
 stage 1's familiarity mechanism, whose target, the in-use flags, is on stage 1's list.
+
+## 11.104 The knock-outs' outcome (d322), and the context's consistency as the couplings' own length (built; d324 calibration expectations committed before the run)
+
+**d322 outcome** (run 2026-10-27 08:06-10:01, snapshot run-8eba00806; judge_ko.py; development seeds, no claim). The
+baseline is calibration 15's `elig_d5`: world 0.938-0.990 (8 of 8 >= 0.85); Gate R1-R5 4/4, A after B 1.000, hops
+1.000, controls <= 0.34.
+
+| knock-out | world targets (min, mean) | >= 0.85 | P/Q min | splits | Gate R1/R2/R3/R4/R5 | A after B | hops | primary? |
+|---|---|---|---|---|---|---|---|---|
+| KO-1 no split | 0.333, 0.509 | 0/8 | 1.000 | 0 | - | - | - | **yes** (C1) |
+| KO-2 no key inheritance | 0.625, 0.928 | 7/8 | 1.000 | 2-4 | 4/4/4/4/4 | 1.000 | 1.000 | no |
+| KO-3 no recency guard | 0.938, 0.966 | 8/8 | 1.000 | 1-3 | 4/4/4/4/2 | 1.000 | 0.896 | **yes** (C4: R5) |
+| KO-4 no consistency | 0.750, 0.930 | 6/8 | 0.896 | 2-8 | 4/0/4/0/0 | 0.903 | 0.823 | **yes** (C3, C4) |
+| KO-5 context-blind merging | 0.625, 0.862 | 5/8 | 1.000 | 1-3 | - | - | - | **yes** (C1): see below |
+
+Expectations against outcomes:
+- **KO-1, as expected.** One memory per target cue answers one action: 0.33-0.53.
+- **KO-2, not as expected:** the key copy is not primary. Its one weak seed (107, 0.625: four splits, three memories
+  each for X and Y) shows it buys robustness, but the claims hold without it. It leaves the organism.
+- **KO-3, as expected, on the Gate only.** In the world the guard never blocked a split (identical to the baseline).
+  On the Gate, without it, the revision block's first crossing SPLITS the memory instead of opening it (one split each
+  on seeds 102 and 103), the new rule is learned in a newborn, and R5 fails (new rule 0.71, 0.58). Calibration 4's
+  finding, confirmed.
+- **KO-4, as expected and worse.** C3 fails (P/Q 0.896 on seed 108, where Q's cue spread over five memories) and
+  cascades return (up to 8 splits). On the Gate, R2 and R5 fail on every seed, A after B falls to 0.90 and hops to
+  0.82: the cross-talk of blended contexts (revision 6, 11.98).
+- **KO-5, not as expected:** context-blind merging FAILS C1 (5 of 8). It rejoined split siblings (1-2 merges per run;
+  on the failed seeds X ended with one memory). "The same answer" is read from the couplings, and a young sibling's
+  answer can read as its parent's. Context-aware merging itself rarely acts (0-1 merges per world run, none in the
+  Gate lives), so the open question is whether merging is needed at all.
+
+**Stage 2's computed primaries, so:**
+- the split (its trigger);
+- the recency guard;
+- consistency scaling;
+- the evidence gate's slow variables;
+- and either context-aware merging or no merging.
+
+11.103's P1 and P2 (d323, running) test the physical forms of the trigger, the recency and the slow variables'
+address. The rest:
+
+**Built (new options, defaults unchanged):**
+- **`context_rule="leaky"`, the consistency as the couplings' own length.** The context rows are a LEAKY reward-gated
+  trace with no rescaling:
+  - a memory is born into its context with a full imprint: each lit unit's phase x the tag at unit length, times the
+    context length;
+  - each rewarded write keeps `context_leak` of the row and adds the rest of a new imprint;
+  - failure depression subtracts (1 - context_leak) d c of one, held at the context length (saturation).
+
+  Consistent contexts keep a row at full length; varied ones average out and shorten it, so the drive carries the
+  consistency itself, at power 1. No gain, no success record, no count of rewards. For contexts uncorrelated from
+  write to write, the row's expected length is sqrt((1 - k)/(1 + k)) of full, k the leak: 0.42 at k = 0.7, 0.29 at
+  0.85. The computed rule gave such a memory |S|^2 (about 0.18 at the records' rate 0.3).
+- **`merge=False`:** no duplicate merging at all.
+
+Smoke-tested (60 pairs, seed 105, every option at once): runs, rows from 0.5 to 1.0 of full length.
+
+**Lean: `ConfidenceSurpriseUnits.lean`** (compiled standalone against the mirror; standard axioms only; not
+integrated). It proves:
+- the slow units' closed forms solve their equations, and are the only differentiable solutions;
+- one unit of channel time is the organism's law: `organism_law`, with a = -log 0.7 and lam = -log 0.8, gives
+  c' = 0.7 c, s' = 0.8 s + c on a failure and c' = 0.7 c + 0.3 on a reward;
+- beta > 0;
+- the reward's s' = 0 is a fast-discharge limit.
+
+**d324 (calibration, development seeds; no claim).** Arms built on P2 (lit address, reward-trace recency, no records),
+each on the world's 105-112 and the Gate's 101-104:
+- **Q1** = P2 + no key inheritance + `merge=False` (consistency still computed, power 2). Expected: as P2. Neither
+  piece is needed (KO-2; merging fired at most once per world run and never in the Gate lives).
+- **Q2** = Q1 + `context_rule="leaky"` (leak 0.7), consistency gain off. The fully physical candidate. Expected:
+  world >= 0.85 on at least 6 of 8 with P/Q >= 0.95; Gate R1-R5 4/4, A after B >= 0.98, hops >= 0.85. The risk is
+  power 1 against 2: a blended row keeps 0.42 of its drive, against 0.18. If the Gate's cross-talk returns, it shows
+  as R2/R5 or A after B below the lines, as in KO-4.
+- **Q3** = Q2 with leak 0.85 (a blended row keeps 0.29). Expected: the Gate at least as good as Q2's; the world
+  perhaps slower to separate after a split (the parent's row moves 15% per reward, not 30%).
+
+If P2 fails (d323), d324 is replaced before it runs.

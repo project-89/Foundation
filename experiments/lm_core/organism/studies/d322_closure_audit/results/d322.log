@@ -1,0 +1,71 @@
+2026-10-27 08:05:58 d322 starting
+2026-10-27 09:06:29 context world done
+24 jobs, 0 already done, 24 to run, 8 workers
+done ko2_R64_W64_controls_101.json (454.7s)
+done ko2_R64_W64_controls_104.json (456.2s)
+done ko3_R64_W64_controls_104.json (456.5s)
+done ko3_R64_W64_controls_103.json (457.4s)
+done ko2_R64_W64_controls_102.json (458.3s)
+done ko3_R64_W64_controls_102.json (458.9s)
+done ko2_R64_W64_controls_103.json (459.1s)
+done ko4_R64_W64_controls_101.json (429.9s)
+done ko4_R64_W64_controls_104.json (431.5s)
+done ko4_R64_W64_controls_103.json (433.6s)
+done ko4_R64_W64_controls_102.json (434.1s)
+done ko3_R64_W64_controls_101.json (1205.5s)
+done ko2_R64_W64_life_102.json (1233.7s)
+done ko2_R64_W64_life_101.json (1235.7s)
+done ko2_R64_W64_life_103.json (1235.1s)
+done ko2_R64_W64_life_104.json (1261.7s)
+done ko3_R64_W64_life_103.json (1261.1s)
+done ko3_R64_W64_life_102.json (1263.0s)
+done ko3_R64_W64_life_101.json (1268.8s)
+done ko3_R64_W64_life_104.json (1231.2s)
+done ko4_R64_W64_life_102.json (1181.1s)
+done ko4_R64_W64_life_103.json (1181.1s)
+done ko4_R64_W64_life_101.json (1182.7s)
+done ko4_R64_W64_life_104.json (1127.0s)
+summary (mean [min-max] over seeds):
+  ko2 controls                       4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.210 [0.146-0.340]
+  ko2 life                           4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+  ko3 controls                       4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.255 [0.146-0.354]
+  ko3 life                           4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+  ko4 controls                       4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.311 [0.250-0.389]
+  ko4 life                           4 seeds  A_after_A 0.394 [0.319-0.535]  A_after_B 0.944 [0.903-0.979]
+== ko2
+== ko2 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.17, 0.24, 0.11, 0.44] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.16, 0.19, 0.34, 0.15] shuffled B [0.13, 0.28, 0.18, 0.19]
+== ko3
+== ko3 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 2/4 seeds pass -> fails
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 0.71, 0.58, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 0.67, 0.58, 1.0] old [0.0, 0.04, 0.0, 0.0]
+        chain in life direct [0.17, 0.2, 0.05, 0.44] hop [1.0, 1.0, 0.9, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.35, 0.24, 0.28, 0.15] shuffled B [0.23, 0.4, 0.17, 0.19]
+== ko4
+== ko4 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 0/4 seeds pass -> fails
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 0/4 seeds pass -> fails
+  R5: 0/4 seeds pass -> fails
+  life: A [0.33, 0.32, 0.39, 0.53] after restart [0.99, 0.98, 0.96, 0.93] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [0.65, 0.37, 0.42, 0.4] A after B [0.98, 0.94, 0.95, 0.9]
+        revise new [1.0, 1.0, 1.0, 0.79] others [0.17, 0.32, 0.3, 0.33] after restart new [1.0, 1.0, 1.0, 0.75] old [0.0, 0.0, 0.0, 0.17]
+        chain in life direct [0.05, 0.23, 0.08, 0.43] hop [0.95, 0.82, 0.9, 0.85]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.25, 0.39, 0.31, 0.29] shuffled B [0.24, 0.21, 0.13, 0.15]
+2026-10-27 10:01:05 d322 finished
