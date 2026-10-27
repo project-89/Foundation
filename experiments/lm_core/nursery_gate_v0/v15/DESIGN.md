@@ -10302,3 +10302,34 @@ the context is carried by its slow bells and read through context couplings lear
 tag at the moment the context is used; a memory splits when it fails in a context unlike its successes', and the
 Gate's learning, retention, revision and single steps of thought are kept" (development claim; the computed parts are
 listed in LEDGER.md). If any fails: recorded as it fell, traced, no rerun.
+
+**Outcome (d321, run 2026-10-27 00:24-01:17, snapshot run-8ec0d174d; judged once by judge.py against the claims above):
+ALL CLAIMS HOLD.**
+
+| Seed | targets | P/Q | SHUFFLED | FROZEN | splits | crossings (most by one memory) | memories for X/Y |
+|---|---|---|---|---|---|---|---|
+| 361 | 1.000 | 1.000 | 0.406 | 0.479 | 2 | 2 (1) | 4 |
+| 362 | 0.667 | 1.000 | 0.448 | 0.438 | 1 | 1 (1) | 3 |
+| 363 | 0.990 | 1.000 | 0.417 | 0.583 | 3 | 3 (2) | 4 |
+| 364 | 0.990 | 1.000 | 0.500 | 0.490 | 1 | 2 (2) | 4 |
+| 365 | 0.990 | 1.000 | 0.427 | 0.521 | 3 | 4 (3) | 4 |
+| 366 | 1.000 | 1.000 | 0.469 | 0.510 | 2 | 4 (3) | 4 |
+| 367 | 1.000 | 1.000 | 0.448 | 0.531 | 3 | 4 (2) | 5 |
+| 368 | 0.990 | 1.000 | 0.510 | 0.573 | 4 | 6 (4) | 6 |
+
+- C1 **passes**: targets >= 0.85 on 7 of 8 (needed 6); mean 0.953 (d319: 0.840, 5 of 8).
+- C2 passes: every null <= 0.583 (line 0.70); mean targets 0.953 vs mean nulls 0.484 (difference 0.469, line 0.25).
+- C3 passes: P and Q 1.000 on every seed.
+- C4 passes: context on, R1-R5 8/8 each (context off: 8/8 each); A after B 1.000 on every seed; single hops in life
+  0.98-1.00 (min 0.979).
+- C5 passes: largest control with the context on 0.444 (shuffled_B, seed 363).
+- Reported: splits 1-4 per seed (d319: 2-8), at most 4 crossings by one memory (d319: 6); depressions 43-298; training
+  targets 0.62-0.94; the context-off Gate identical on every rung.
+
+**The development sentence is earned:** on fresh seeds the organism learns that one cue calls for different actions
+in different contexts: the context is carried by its slow bells and read through context couplings learned by a
+reward-gated eligibility tag at the moment the context is used; a memory splits when it fails in a context unlike its
+successes', and the Gate's learning, retention, revision and single steps of thought are kept. (Computed parts in
+LEDGER.md: the split decision, the evidence gate's slow variables, the consistency gain, merging, the write's address.)
+**The miss (seed 362, 0.667):** the opposite of d319's: X kept ONE memory that never split (one crossing in the whole
+run, on Y's memory), so X after P stayed at 0.17. Traced next (trace_nosplit.py; diagnosis only).
