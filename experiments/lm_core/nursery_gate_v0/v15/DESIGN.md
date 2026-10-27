@@ -10797,3 +10797,51 @@ Expectations, written before the run:
 - **The nulls** (shuffled and frozen bells) near the single-memory ceiling for both arms.
 - **S1 on the Gate** (101-104): R1-R5 4/4 and A after B >= 0.98. The context gain of a blended Gate memory stays near
   1, so the Gate should not notice it.
+
+**d326 outcome** (run 2026-10-27 13:27-14:10, snapshot run-cbe705548; development seeds 105-108, no claim). The world
+half ran in full. **The Gate half (S1 on the Gate) was stopped before it ran:** S1 had already failed its world
+expectation and is superseded by 11.107.
+
+| arm | K | targets per seed | mean | nulls max | P/Q-type cues min | memories for the 2 targets | splits (CTRL) or recruitments new/existing (S1) |
+|---|---|---|---|---|---|---|---|
+| CTRL | 2 | 0.91 1.00 1.00 0.75 | 0.914 | 0.54 | 0.990 | 4 4 4 4 | 2 2 2 2 |
+| CTRL | 3 | 0.15 0.74 0.67 0.98 | 0.632 | 0.35 | 1.000 | 4 7 5 6 | 1 5 3 4 |
+| CTRL | 4 | 0.60 0.65 0.21 0.38 | 0.460 | 0.30 | 1.000 | 9 7 5 7 | 7 5 3 3 |
+| CTRL | 8 | 0.58 0.65 0.42 0.46 | 0.528 | 0.28 | 0.997 | 13 17 16 9 | 11 15 12 5 |
+| S1 | 2 | 1.00 0.84 1.00 0.97 | 0.953 | 0.54 | 0.990 | 5 7 4 6 | 3/1 5/3 4/1 4/3 |
+| S1 | 3 | 0.51 1.00 1.00 0.58 | 0.773 | 0.37 | 1.000 | 6 7 6 6 | 4/10 5/5 3/16 5/6 |
+| S1 | 4 | 0.77 0.35 0.40 0.51 | 0.508 | 0.30 | 1.000 | 10 4 5 6 | 7/18 3/9 3/5 5/9 |
+| S1 | 8 | 0.44 0.32 0.27 0.38 | 0.351 | 0.28 | 1.000 | 7 5 5 6 | 5/49 5/16 4/4 5/16 |
+
+The single-memory ceiling is 0.50, 0.33, 0.25 and 0.25 for K = 2, 3, 4 and 8; the nulls sit at it.
+
+**Expectations against outcomes:**
+- **CTRL collapses with K: partly.** It falls from 0.91 to 0.46-0.53 but stays above the ceiling, because it splits
+  freely (5-15 splits at K = 8). The scaling bound assumed every context wanted a different answer. With 4 actions a
+  memory is right at least 1/4 of the time, and 20 p^3 at p = 1/4 allows a crossing on up to 31% of trials. The bound's
+  collapse needs K distinct answers (more actions). The K^3 table in 11.106 holds only for that case.
+- **S1 holds with K: NO.** It is better than CTRL at K = 2 and 3 (0.95, 0.77) and worse at K = 8 (0.35). Its
+  recruitments went mostly to EXISTING memories (up to 49 per run) and few new ones formed (3-7). The cause is the
+  gain's reference: a recruited sibling's usual match u stays 0 until it is rewarded, so in a foreign context its gain
+  is about 1. It beats the spares in the recruitment race and takes the trial, and the memories never separate.
+
+## 11.107 Stage 2 at scale, second version: the gain from the row's distance to the context (S2; d327 calibration expectations committed before the run)
+
+**The change (`gain_rule="distance"`).** A slot's cue input is scaled by 1 - g (|W| - W.a), held in [1 - g, 1]: the
+distance between its row and the context now, scaled by the row's own strength (its synapses' size, present from
+birth).
+- A memory in its own context hears its cue at about full strength.
+- A memory with a consistent context, in a foreign one, hears it at about 1 - g|W|. A newborn's row has full strength
+  from its imprint, so it is suppressed in foreign contexts at once.
+- A memory with blended contexts (a short row) hears it at about 1, whatever came before.
+
+Recruitment fires when |W| - W.a >= 0.5. A row shorter than 0.25 can never reach that (a blended Gate memory's).
+No usual-match unit is needed.
+
+**d327 (calibration, development seeds 105-108; no claim).** S2 on the K-context world at K = 2, 3, 4, 8, as d326;
+S2 on the Gate (101-104). Expectations:
+- **Recruitments mostly new:** new >= K - 1 per target over the run, existing well below d326's.
+- **Memories for the two targets near the distinct answers:** 4, 6, 8, 8 at K = 2, 3, 4, 8.
+- **Targets:** >= 0.8 at K = 2 and 3, >= 0.7 at K = 4 and 8, beating CTRL (d326) at every K.
+- **The Gate:** R1-R5 4/4 and A after B >= 0.98. The risk is a blended row whose cosine with the context turns
+  negative (depression), reaching the bar on a Gate failure and recruiting instead of revising (R5).

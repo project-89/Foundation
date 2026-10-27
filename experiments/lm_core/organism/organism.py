@@ -440,6 +440,16 @@ CONTEXT_LEAK = 0.7
 #       sibling too, and under a weaker one nothing lit and the failing memory kept the largest amplitude.) No
 #       confidence is waited for (CrossingScaling.lean), no record, no count.
 CONTEXT_MODES = ("drive", "gain")
+# `gain_rule` (context_mode "gain"; d326, DESIGN 11.106-11.107):
+#   "usual" (11.106): gain 1 + g (W.a - u), u the slot's usual match on rewarded trials; recruitment when
+#       u - W.a >= mismatch_bar. d326: a recruited sibling has u = 0 until rewarded, so in a foreign context it hears its
+#       cue at about full strength, beats the spares in the recruitment race and takes the trial (recruitments went
+#       mostly to existing memories; K = 4 and 8 fell below the crossing organism).
+#   "distance" (11.107): gain 1 - g (|W| - W.a): the distance between the slot's row and the context now, scaled by the
+#       row's own strength (its synapses' size, from birth). In its own context a memory hears its cue at about full
+#       strength, in a foreign one at about 1 - g|W|; a memory with blended contexts (a short row) at about 1 whatever
+#       comes before. Recruitment when |W| - W.a >= mismatch_bar: a short (blended) row can never reach the bar.
+GAIN_RULES = ("usual", "distance")
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -665,6 +675,7 @@ class Organism:
     context_rule = "normalized"
     context_leak = CONTEXT_LEAK
     context_mode = "drive"
+    gain_rule = "usual"
     _gain_tag = None
     _gain_match = None
     _outcome_slots = None
@@ -685,7 +696,7 @@ class Organism:
                  split_inherit=True, split_recent=SPLIT_RECENT, merge_context=True, evidence_address="routed",
                  split_recency="clock", split_records=True, context_rule="normalized", merge=True,
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
-                 recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR):
+                 recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -790,6 +801,9 @@ class Organism:
                              "0 < context_gain < 1 (the input gain stays positive)")
         self.context_mode, self.context_gain = context_mode, float(context_gain)
         self.recruit_quench, self.mismatch_bar = float(recruit_quench), float(mismatch_bar)
+        if gain_rule not in GAIN_RULES:
+            raise ValueError(f"gain_rule must be one of {GAIN_RULES}, not {gain_rule!r}")
+        self.gain_rule = gain_rule
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -1061,8 +1075,7 @@ class Organism:
             else:
                 self._phys_cut = FAILURE_CUT * (1.0 - c)
             if (self.context_weight > 0.0 and getattr(self, "context_mode", "drive") == "gain"
-                    and self._gain_match is not None and self.body.ctx_usual[m] > 0.0
-                    and self.body.ctx_usual[m] - float(self._gain_match[m]) >= self.mismatch_bar):
+                    and self._gain_match is not None and self._gain_mismatch(m) >= self.mismatch_bar):
                 # a foreign context (RECRUITMENT): this failure does not count against the slot; another slot takes it
                 self.filing.count_event("context_mismatches")
                 new = self._recruit(cue, mask, parent=m)
@@ -1571,7 +1584,11 @@ class Organism:
         match = body.ctx_w @ a                              # own bells are zero in every row
         self._gain_match = match
         g = self.context_gain
-        slot_gain = np.clip(1.0 + g * (match - body.ctx_usual), 1.0 - g, 1.0 + g)
+        if getattr(self, "gain_rule", "usual") == "distance":
+            self._gain_distance = np.linalg.norm(body.ctx_w, axis=1) - match       # |W| - W.a >= 0
+            slot_gain = np.clip(1.0 - g * self._gain_distance, 1.0 - g, 1.0)
+        else:
+            slot_gain = np.clip(1.0 + g * (match - body.ctx_usual), 1.0 - g, 1.0 + g)
         gain = np.ones(body.n_units)
         per = len(body.register_units(0))
         gain[body.first_hidden:] = np.repeat(slot_gain, per)
@@ -1598,6 +1615,14 @@ class Organism:
             W = W + (1.0 - self.context_leak) * scale * a
         size = float(np.linalg.norm(W))
         body.ctx_w[m] = W / size if size > 1.0 else W
+
+    def _gain_mismatch(self, m):
+        """How foreign this trial's context is to slot m (context_mode "gain"): u - W.a ("usual", 0 until the slot has
+        a usual match) or |W| - W.a ("distance")."""
+        if getattr(self, "gain_rule", "usual") == "distance":
+            return float(self._gain_distance[m])
+        u = float(self.body.ctx_usual[m])
+        return u - float(self._gain_match[m]) if u > 0.0 else -1.0
 
     def _recruit(self, cue, mask, parent):
         """context_mode "gain", RECRUITMENT (CONTEXT_MODES above): the novelty broadcast takes recruit_quench from every
