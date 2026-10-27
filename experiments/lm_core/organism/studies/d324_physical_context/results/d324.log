@@ -1,0 +1,71 @@
+2026-10-27 11:01:06 d324 starting: 3 arms
+2026-10-27 11:38:01 context world done
+24 jobs, 0 already done, 24 to run, 8 workers
+done Q2_R64_W64_controls_101.json (464.4s)
+done Q1_R64_W64_controls_101.json (465.4s)
+done Q2_R64_W64_controls_104.json (466.5s)
+done Q1_R64_W64_controls_104.json (469.2s)
+done Q2_R64_W64_controls_103.json (469.2s)
+done Q2_R64_W64_controls_102.json (469.9s)
+done Q1_R64_W64_controls_103.json (470.7s)
+done Q1_R64_W64_controls_102.json (472.6s)
+done Q3_R64_W64_controls_101.json (462.5s)
+done Q3_R64_W64_controls_102.json (468.6s)
+done Q3_R64_W64_controls_103.json (468.2s)
+done Q3_R64_W64_controls_104.json (466.5s)
+done Q1_R64_W64_life_102.json (1262.5s)
+done Q1_R64_W64_life_104.json (1260.6s)
+done Q1_R64_W64_life_103.json (1264.4s)
+done Q1_R64_W64_life_101.json (1266.4s)
+done Q2_R64_W64_life_101.json (1263.3s)
+done Q2_R64_W64_life_102.json (1256.7s)
+done Q2_R64_W64_life_104.json (1255.6s)
+done Q2_R64_W64_life_103.json (1257.5s)
+done Q3_R64_W64_life_104.json (1175.8s)
+done Q3_R64_W64_life_102.json (1179.9s)
+done Q3_R64_W64_life_101.json (1181.9s)
+done Q3_R64_W64_life_103.json (1179.4s)
+summary (mean [min-max] over seeds):
+  Q1 controls                        4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.247 [0.167-0.361]
+  Q1 life                            4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+  Q2 controls                        4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.252 [0.222-0.285]
+  Q2 life                            4 seeds  A_after_A 0.998 [0.993-1.000]  A_after_B 1.000 [1.000-1.000]
+  Q3 controls                        4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.255 [0.188-0.333]
+  Q3 life                            4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+== Q1
+== Q1 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.05, 0.23, 0.11, 0.44] hop [0.99, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.19, 0.17, 0.36, 0.27] shuffled B [0.16, 0.19, 0.31, 0.15]
+== Q2
+== Q2 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 0.99, 1.0, 1.0] after restart [1.0, 0.99, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 0.99, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.21, 0.16, 0.06, 0.27] hop [0.99, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.25, 0.28, 0.25, 0.22] shuffled B [0.13, 0.28, 0.17, 0.15]
+== Q3
+== Q3 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.06, 0.1, 0.09, 0.38] hop [1.0, 1.0, 0.94, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.33, 0.29, 0.19, 0.21] shuffled B [0.25, 0.24, 0.38, 0.16]
+2026-10-27 12:26:37 d324 finished

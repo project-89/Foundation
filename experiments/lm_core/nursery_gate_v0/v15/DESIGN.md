@@ -10613,3 +10613,73 @@ claim). Both arms meet every line of 11.99's claims on development seeds, as exp
 
 Q1 is a control for the two removals (key copy, merging) and is never the fresh test's organism: its consistency is
 still computed.
+
+**d324 outcome** (11.104's calibration; run 2026-10-27 11:01-12:27, snapshot run-69ea5b1d9; development seeds, no
+claim):
+
+| arm | world min / mean | >= 0.85 | nulls max | P/Q min | Gate R1-R5 | A after B | hops | controls max | Gate splits (101-104) | in-use mismatches |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q1 (P2, no key copy, no merging; consistency computed) | 0.948 / 0.980 | 8/8 | 0.542 | 1.000 | 4/4 each | 1.000 | 0.990 | 0.361 | 2, 1, 0, 0 | 0 |
+| Q2 (Q1 + leaky couplings 0.7, no gain) | 0.750 / 0.931 | 6/8 | 0.542 | 0.969 | 4/4 each | 1.000 | 0.990 | 0.333 | 0, 0, 1, 0 | 0 |
+| Q3 (leak 0.85) | 0.719 / 0.932 | 7/8 | 0.562 | 0.990 | 4/4 each | 1.000 | 0.938 | 0.375 | 0, 0, 1, 0 | 0 |
+
+- **Q1, as expected:** the two removals cost nothing (world mean 0.980, the best of any arm).
+- **Q2 and Q3 meet every line, but the world is thinner** than with the computed gain: 6 and 7 of 8 at 0.85, against
+  8 of 8. Q2's misses (105 0.812, 107 0.750) are X's siblings separating poorly (X after P 0.21 on 107). Power 1 is a
+  gentler consistency than the computed power 2.
+- **The Gate is untouched** by the physical consistency: R1-R5 4/4, A after B 1.000. KO-4's cross-talk did not
+  return; the shortened rows of blended contexts are enough.
+- **Every learning search's "in use" flag equalled the slots' key traces:** 0 mismatches over every world run and
+  Gate life.
+- Outcomes with more than one slot lit: 1-10 per run (both lit slots learn, as the lit address says).
+
+**The rule (above) chooses Q2** (leak 0.7) for the fresh test. Q2 sits exactly on C1's line on development seeds,
+so the fresh test is a real risk.
+
+## 11.105 Fresh-seed test of stage 2 with every stage-2 mechanism in its physical form (d325; claims committed before the run)
+
+The test that can close stage 2 under the stage-closure rule (11.102). This is a new organism, so it is a new test,
+not a rerun of d321: d321's verdict stands (stage 2 earned).
+
+**Organism (frozen now):** d321's, with every stage-2 mechanism moved into its physical form (11.103-11.104; chosen
+on development seeds by d322-d324 and 11.104's rule: Q2):
+- confidence and surprise are two slow units per slot, reached through the lit test and driven by the outcome
+  broadcast (`evidence_address="lit"`);
+- a split is the slot's surprise unit crossing its threshold while its reward trace, which leaks in the trajectory's
+  time, is above e^-1 (`split_recency="unit"`, `split_records=False`);
+- the split's race is the novelty broadcast quenching the slots whose key trace has grown, and the newborn keeps the
+  key its own race tuned (`split_inherit=False`);
+- the context couplings are a leaky reward-gated trace whose own length carries their consistency
+  (`context_rule="leaky"`, leak 0.7, consistency gain off);
+- no duplicate merging (`merge=False`);
+- everything else as d321: context weight 5, eligibility tag, failure depression 0.5, adaptation 100 presentations,
+  the Gate's organism and timing.
+
+**Code:** the commit holding this entry (snapshot run-<commit>). **Seeds:** fresh 369-376. None has a result file in
+this worktree, foundation-v08, foundation-organism-harness or foundation-runs, and none is named as a seed in DESIGN.
+
+**Runs** (studies/d325_stage2_physical/run_d325.sh):
+1. the context world exactly as d321 (192 presentations per combination; frozen evaluation; SHUFFLED and FROZEN nulls);
+2. the Gate's life and controls with the context on (ctxP) and off (ctx0), on the same seeds.
+
+**Judges:** d320's judge.py (C1-C5, unchanged) and judge_c6.py (C6), both committed with this entry.
+
+**Claims** (C1-C5 are 11.99's, unchanged; each judged once, on these 8 seeds; no re-seed, no re-metric):
+- C1-C5 as 11.99 (and 11.101).
+- C6 (the physical audit): every run's configuration has the stage-2 mechanisms in the physical forms above, and the
+  filing's "in use" flag, which the novelty race reads, equals "the slot's key trace has grown past its birth size" at
+  every learning search of every context-world run and every Gate life (in_use_checked > 0, no mismatch).
+- Reported, not claimed: splits, crossings, memories for X and Y, depressions, row lengths, outcomes whose lit slot
+  was not exactly the routed register, and the context-off Gate.
+
+**If C1-C6 hold, stage 2 is CLOSED** under 11.102's rule, with this sentence: "On fresh seeds the organism learns
+that one cue calls for different actions in different contexts, with every stage-2 mechanism in the physics:
+- the context is carried by slow bells and read through couplings that a reward-gated eligibility tag writes and
+  whose own length is their consistency;
+- a memory splits when its surprise unit crosses while its reward trace is fresh, and the split's race is a novelty
+  broadcast;
+- the Gate's learning, retention, revision and single steps of thought are kept."
+
+Stage 1's own computed mechanisms remain on stage 1's list (11.102): the acceptance bar test, eviction, and the
+novelty race's familiar-or-new decision. If any claim fails, it is recorded as it fell and traced, with no rerun, and
+stage 2 stays earned (d321), not closed.
