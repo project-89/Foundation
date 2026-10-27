@@ -485,6 +485,12 @@ USUAL_CONTEXT_RATE = 0.05
 # needs a reward within the last SPLIT_RECENT trials ("I still work elsewhere, now"). The split's race quenches the
 # memories in use harder (SPLIT_QUENCH): the parent matches its cue so well that the novelty quench left it the winner.
 SPLIT_RECENT = 24
+# Revision 8 (after calibration 10): ADAPTATION. Every bell is read relative to its own slow average (bank_mean, time
+# constant CONTEXT_ADAPT presentations): the context is what is different now. Without it the chord is mostly the same
+# at every moment (the slow bells of every recently active memory), so every memory's contexts looked about 80% alike
+# (consistency 0.80-0.86 in the Gate, 0.71-1.00 in the context world) and the common part pushed every established
+# memory in every race (the Gate's cross-talk; the chain's new memories lost).
+CONTEXT_ADAPT = 100.0
 # Revision 6 (after the Gate check at w 5): CONTEXT COUNTS AS MUCH AS IT HAS PREDICTED (`context_consistency`, a power p;
 # 0 = off). A memory's context drive is scaled by |S|^p, S its success-context record: near 1 when its successes came in
 # one context (split siblings), small when they came in varied ones (a Gate cue in random order), so blended contexts
@@ -661,7 +667,11 @@ class Organism:
             self.body.context_success = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_failure = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_usual = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
+            self.body.context_success_n = np.zeros(self.body.registers)
+            self.substrate.context_outcome_rate = OUTCOME_CONTEXT_RATE
             self.substrate.context_length = self.context_weight * self.substrate.key_length
+            self.substrate.bank_mean = np.zeros(self.bank, dtype=np.complex128)
+            self.substrate.bank_adapt_rate = 1.0 / (CONTEXT_ADAPT * PRESENTATION_TU)
             per_rate = np.repeat(np.asarray(self.bank_rates, float), self.bank // len(self.bank_rates))
             self.substrate.context_read = CONTEXT_SCALE * (1.0 - np.exp(-per_rate)) / (1.0 - np.exp(-1.0))
         if selection == "physical":
@@ -1317,6 +1327,11 @@ class Organism:
                 accepted = not filing.in_use[winner] and winner not in excluded
         return self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, familiar)
 
+    def _context_now_vector(self):
+        """The bells as the context hears them: through the loss channel, relative to their slow average."""
+        sub = self.substrate
+        return sub.context_read * (sub.bank_state[0] - sub.bank_mean)
+
     def _context_now(self, m):
         """Register m's context match with the bells now (0 if it has no context record yet)."""
         body = self.body
@@ -1324,13 +1339,13 @@ class Organism:
         if float(body.context_trace[rows].max()) <= 0.0:
             return 0.0
         other = np.asarray(self.substrate.bank_slot) != m
-        return keys.context_match(body.context_in[rows], self.substrate.context_read * self.substrate.bank_state[0],
+        return keys.context_match(body.context_in[rows], self._context_now_vector(),
                                   other)
 
     def _bells_seen_by(self, m):
         """The bells as memory m's context columns hear them (loss-channel read, other rows), at unit length."""
         sub = self.substrate
-        b = np.where(np.asarray(sub.bank_slot) != m, sub.context_read * sub.bank_state[0], 0.0)
+        b = np.where(np.asarray(sub.bank_slot) != m, self._context_now_vector(), 0.0)
         n = np.linalg.norm(b)
         return b / n if n > 0 else b
 
@@ -1339,6 +1354,8 @@ class Organism:
         b = self._bells_seen_by(m)
         rec = self.body.context_success if rewarded else self.body.context_failure
         rec[m] = (1.0 - OUTCOME_CONTEXT_RATE) * rec[m] + OUTCOME_CONTEXT_RATE * b
+        if rewarded:
+            self.body.context_success_n[m] += 1
         usual = self.body.context_usual
         usual[m] = (1.0 - USUAL_CONTEXT_RATE) * usual[m] + USUAL_CONTEXT_RATE * b
 
@@ -1403,7 +1420,7 @@ class Organism:
         units = body.register_units(m)
         rows = units - body.first_hidden
         other = np.asarray(sub.bank_slot) != m
-        b = np.where(other, sub.context_read * sub.bank_state[0], 0.0)
+        b = np.where(other, self._context_now_vector(), 0.0)
         w = sub.state[0, units]
         cur = body.context_in[rows]
         norms = np.linalg.norm(cur, axis=1)

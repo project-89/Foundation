@@ -326,6 +326,7 @@ class Filing:
             body.context_success[merged] = 0.0
             body.context_failure[merged] = 0.0
             body.context_usual[merged] = 0.0
+            body.context_success_n[merged] = 0
         self.presentations[survivor] = int(self.presentations[survivor]) + int(self.presentations[merged])
         self.presentations[merged] = 0
         if self.confidence is not None:
@@ -376,6 +377,7 @@ class Filing:
             self.body.context_success[m] = 0.0
             self.body.context_failure[m] = 0.0
             self.body.context_usual[m] = 0.0
+            self.body.context_success_n[m] = 0
         self.in_use[m] = False
         self.presentations[m] = 0
         self.last_used[m] = 0

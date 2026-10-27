@@ -1,0 +1,12 @@
+8 jobs, 0 already done, 8 to run, 8 workers
+done ctx5a_R64_W64_controls_101.json (473.0s)
+done ctx5a_R64_W64_controls_104.json (474.6s)
+done ctx5a_R64_W64_controls_103.json (477.8s)
+done ctx5a_R64_W64_controls_102.json (478.2s)
+done ctx5a_R64_W64_life_102.json (1193.8s)
+done ctx5a_R64_W64_life_104.json (1195.4s)
+done ctx5a_R64_W64_life_101.json (1196.8s)
+done ctx5a_R64_W64_life_103.json (1197.2s)
+summary (mean [min-max] over seeds):
+  ctx5a controls                     4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.280 [0.222-0.313]
+  ctx5a life                         4 seeds  A_after_A 0.977 [0.944-1.000]  A_after_B 0.990 [0.972-1.000]

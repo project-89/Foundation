@@ -9990,3 +9990,75 @@ memory (the chain's hops are tested in contexts their memories never saw).
 **Next (revision 6):** context should count only as much as it has predicted. A memory's success record S is a leaky
 mean of unit vectors, so |S| measures how consistent its successful contexts were (near 1: always the same context,
 as for split siblings; small: varied, as for a Gate cue in random order). Scale each memory's context drive by |S|.
+
+**Calibration 9 (revision 6, context_consistency 2; seeds 101-104):** the Gate's cost is gone, the context world is
+lost.
+
+| | ctx0 | ctx5 | ctx5c (consistency 2) |
+|---|---|---|---|
+| Gate: A after B (min) / B after B (min) | 1.000 / 1.000 | 0.938 / 0.958 | 0.986 / 1.000 |
+| Gate: chain hops in life | 1.00 x 4 | 0.72-0.85 | 0.95-1.00 |
+| Gate: new rule at 10 (mean) / controls max | 1.000 / 0.486 | 0.958 / 0.507 | 0.990 / 0.333 |
+| context world targets (mean; nulls) | - | 0.86 (0.52) | 0.27 (0.25) |
+
+Bug: S is a leaky mean started at zero, so after n successes its length is at most 1 - 0.7^n however consistent the
+contexts (0.30 after one): a newborn sibling's context drive was cut to 0.09 just when it had to win its first races,
+and seeds 103-104 split 15 times as siblings failed to take hold. **Revision 7 (built):** bias-corrected consistency
+|S| / (1 - 0.7^n), n the memory's successes (context_success_n). **Calibration 10 (running):** the same runs.
+
+**Calibration 10 (revision 7, bias-corrected consistency 2; seeds 101-104):** the Gate is protected (R1-R5 4/4; A after
+B min 0.993, B after B 1.000; new rule at 10: 0.990; hops in life 0.97 / 0.89 / 0.99 / 0.95; controls max 0.354), but
+the context world stays low: targets 0.29 / 0.43 / 0.23 / 0.62 (mean 0.39; nulls 0.31). The corrected consistency of
+the context world's memories is 0.71-1.00 for siblings and ordinary memories alike (the context cues' predecessors are
+always targets), so the square scales everyone's context to about 0.6 of w 5: a uniform cut, not a selective one.
+**Next:** measure the Gate's memories' consistency (cues in random order; consistency_life.py, seeds 101-102) and map
+consistency to context through a threshold between the two distributions instead of a power.
+
+**Consistency in the Gate (consistency_life.py, w 5, seeds 101-102):** the bias-corrected consistency of the Gate's
+memories (cues in random order, about 90 successes each) is 0.80-0.86 (deciles 0.796-0.860, 0.801-0.857), inside the
+context world's 0.71-1.00: consistency does not separate the two. Calibrations 9-10 protected the Gate only by cutting
+everyone's context to about two thirds. The cause is the chord itself: at any moment it is mostly the same (the slow
+bells of every recently active memory), so all contexts look about 80% alike, and that common part pushes every
+established memory in every race (the cross-talk; the chain's new memories lose).
+**Revision 8 (built): adaptation.** Every bell is read relative to its own slow average (bank_mean, time constant 100
+presentations, updated after each run while the context is on; held with the bank): the context is what is different
+now. Consistency scaling stays available but off. **Calibration 11 (running):** the context world, 192 per combination,
+w 5 and w 8, seeds 101-104; then the Gate at the better w.
+
+**Calibration 11 (revision 8, adaptation; the context world, 192 per combination, bar -0.3):**
+
+| w | 101 | 102 | 103 | 104 | mean | nulls | contexts |
+|---|---|---|---|---|---|---|---|
+| **5** | **0.95** | **0.99** | **0.95** | **0.96** | **0.96** | 0.50 | 0.97-1.00 |
+| 8 | 0.55 | 0.99 | 0.34 | 0.26 | 0.54 | 0.38 | 0.99-1.00 |
+
+With adaptation the context world works on every dev seed at w 5: every combination 0.92-1.00, SHUFFLED and FROZEN
+0.43-0.54. At w 8 cues share registers and two seeds collapse; w 5 shows a trace of sharing (a register answering two
+cues on 101 and 103) without loss. **Next:** the Gate's life and controls at w 5 with adaptation (ctx5a), dev seeds
+101-104.
+
+**The Gate at w 5 with adaptation (ctx5a; dev seeds 101-104; results/gate11):** R1-R4 4/4; **R5 3/4** (seed 104: new
+rule 0.62 at 10 trials, 0.75 at 20, 0.83 at 40); chain hops in life 1.00 / 0.98 / 0.92 / 1.00 (ctx5: 0.72-0.85); A
+after A min 0.944, A after B min 0.972, B after B min 0.979; controls max 0.368. Adaptation restores the chain's single
+hops but costs R5 on one seed. Likely cause: R5's block is an unusual moment, and with adaptation a loud one (every
+other memory's bells fall below their usual level at once), so the context pushes in the races just when the changed
+cue's memory must win and relearn. **Calibration 12 (running):** adaptation plus bias-corrected consistency (2): with
+the common chord removed, consistency should separate memories whose successes came in varied contexts (the Gate's)
+from split siblings.
+
+**Calibration 12 (adaptation + bias-corrected consistency 2; dev seeds 101-104; results/gate12, calib12_*):**
+
+| | ctx0 | ctx5a | **ctx5ac** |
+|---|---|---|---|
+| Gate R1-R5 | 4/4 each | R5 3/4 | **4/4 each** |
+| new rule at 10 / 40 (mean) | 1.000 / 1.000 | 0.906 / 0.958 | **1.000 / 1.000** |
+| A after A, A after B, B after B (min) | 1.000 | 0.944, 0.972, 0.979 | **1.000, 1.000, 1.000** |
+| chain hops in life | 1.00 | 0.92-1.00 | **0.98-1.00** |
+| controls max | 0.486 | 0.368 | 0.340 |
+| context world targets (nulls) | - | 0.96 (0.50) | **0.87 (0.49)**: 0.88 / 0.95 / 0.96 / 0.70 |
+
+With the common chord removed, consistency now separates (the context world's adapted consistencies 0.46-0.78) and
+the Gate returns to the context-off baseline on every measure. The context world holds at 0.87; seed 104 misses one
+combination (Y after Q 0.12; the other three 0.75-1.00). **Calibration 13 (running):** consistency power 1 instead of 2
+(the square may cut the context more than needed). Twin tests on the final code running (the step loop's signature
+changed).

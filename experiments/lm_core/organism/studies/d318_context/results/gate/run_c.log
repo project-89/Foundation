@@ -3,3 +3,10 @@ done ctx5c_R64_W64_controls_101.json (442.9s)
 done ctx5c_R64_W64_controls_103.json (446.2s)
 done ctx5c_R64_W64_controls_102.json (446.7s)
 done ctx5c_R64_W64_controls_104.json (413.9s)
+done ctx5c_R64_W64_life_101.json (1079.1s)
+done ctx5c_R64_W64_life_102.json (1081.2s)
+done ctx5c_R64_W64_life_103.json (1060.0s)
+done ctx5c_R64_W64_life_104.json (1047.5s)
+summary (mean [min-max] over seeds):
+  ctx5c controls                     4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.276 [0.229-0.319]
+  ctx5c life                         4 seeds  A_after_A 0.998 [0.993-1.000]  A_after_B 0.993 [0.986-1.000]

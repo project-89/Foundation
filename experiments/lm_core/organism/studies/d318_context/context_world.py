@@ -85,7 +85,8 @@ def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0
         out["shuffled"], _, _ = evaluate(lambda i: before[shuffled_idx[i]].copy())
         mean_state = np.mean(np.array(before), axis=0)
         out["frozen"], _, _ = evaluate(lambda i: mean_state.copy())
-        out["consistency"] = {str(m): float(np.linalg.norm(org.body.context_success[m]))
+        out["consistency"] = {str(m): float(np.linalg.norm(org.body.context_success[m])
+                                            / max(1 - 0.7 ** org.body.context_success_n[m], 1e-12))
                               for m in np.flatnonzero(org.filing.in_use)}
         out["context_trace"] = {str(m): float(org.body.context_trace[org.body.register_units(m)
                                                                       - org.body.first_hidden].mean())

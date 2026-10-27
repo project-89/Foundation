@@ -161,7 +161,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            mouth_from_mouth, use_mouth_from_mouth,
            bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank, bank_reads_hidden,
            bank_channel, bank_reg, bank_scale, bank_heat, bank_hold, use_context, hidden_from_bank, context_read,
-           context_trace, context_length, context_plastic):
+           context_trace, context_length, context_plastic, bank_mean):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -300,7 +300,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                     ctx = 0j
                     for q in range(bank_state.shape[1]):
                         if bank_reg[q] != m:
-                            ctx += hidden_from_bank[k, q] * context_read[q] * bank_state[b, q]
+                            ctx += hidden_from_bank[k, q] * context_read[q] * (bank_state[b, q] - bank_mean[q])
                     acc += ctx
                 push[first_hidden + k] += acc
 
@@ -403,7 +403,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                                 ctx_trace[q] = 0j                                # never its own row
                                 continue
                             v = (hidden_from_bank[k, q] * to_trace
-                                 + dt * plasticity * zk * (context_read[q] * bank_state[b, q]).conjugate())
+                                 + dt * plasticity * zk * (context_read[q] * (bank_state[b, q] - bank_mean[q])).conjugate())
                             ctx_trace[q] = v
                             size += v.real * v.real + v.imag * v.imag
                         size = math.sqrt(size)
@@ -559,8 +559,12 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         if power > 0.0 and success is not None:
             # context counts as much as it has predicted (organism.py, context_consistency): |S|^power per register,
             # S its success-context record (a leaky mean of unit vectors); a register with no success yet: 1
-            size = np.linalg.norm(success, axis=1)
-            consistency = np.where(size > 0.0, size, 1.0) ** power
+            # bias-corrected: a leaky mean started at zero, after n successes, has length (1 - (1 - rate)^n) even
+            # when every sample agrees; dividing by that keeps a young memory's consistency honest (11.98)
+            n = getattr(body, "context_success_n", np.zeros(len(success)))
+            rate = float(getattr(substrate, "context_outcome_rate", 0.3))
+            size = np.linalg.norm(success, axis=1) / np.maximum(1.0 - (1.0 - rate) ** n, 1e-12)
+            consistency = np.where(n > 0, np.minimum(size, 1.0), 1.0) ** power
             per_unit = np.repeat(consistency, per_register)[hidden - first_hidden]
             hidden_from_bank = np.ascontiguousarray(hidden_from_bank * per_unit[:, None])
         context_trace = np.ascontiguousarray(body.context_trace[hidden - first_hidden], dtype=np.float64)
@@ -571,6 +575,10 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         hidden_from_bank = np.zeros((1, 1), dtype=np.complex128)
         context_trace = np.zeros(1)
         context_read = np.zeros(1)
+    # the context is read relative to each bell's own slow average (adaptation, 11.98: what is different now)
+    adapt = getattr(substrate, "bank_mean", None)
+    bank_mean = (np.ascontiguousarray(adapt, dtype=np.complex128) if (use_context and adapt is not None)
+                 else np.zeros(max(bank_state.shape[1], 1), dtype=np.complex128))
     no_bank_noise = np.zeros((1, 2, 1, 1))
 
     # Run, CHUNK steps of pre-drawn noise at a time.
@@ -595,10 +603,13 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
                             bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank,
                             bank_reads_hidden, bank_channel, bank_reg, bank_scale, bank_heat, bank_hold,
                             use_context, hidden_from_bank, context_read, context_trace, context_length,
-                            bool(getattr(substrate, "context_plastic", False)))
+                            bool(getattr(substrate, "context_plastic", False)), bank_mean)
         done += n
     if use_bank:
         substrate.bank_state = bank_state
+        if use_context and adapt is not None and not bank_hold:
+            alpha = 1.0 - math.exp(-steps * DT * float(substrate.bank_adapt_rate))
+            substrate.bank_mean = adapt + alpha * (bank_state[0] - adapt)
 
     # Write the keys the trace changed back into the couplings (both halves: the mirror is the true conjugate, not the
     # gated copy the step loop used), and the trace sizes into the body.
