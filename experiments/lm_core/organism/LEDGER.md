@@ -13,6 +13,20 @@ sections are in the design record, `experiments/lm_core/nursery_gate_v0/v15/DESI
 - **BROADCAST:** one global signal, the same for every unit, addressed to no particular memory.
 - **COMPUTED:** a decision about a particular memory, made by the computer. Owed to the physics.
 
+**The stage-closure rule (Michael, 2026-10-27; DESIGN 11.102).** A stage of the roadmap is CLOSED only when both hold:
+- its claims hold on fresh seeds (the stage is then EARNED);
+- every PRIMARY mechanism of the stage is physics or broadcast.
+
+Primary means the claims depend on it. A knock-out on development seeds shows it: without the mechanism, a claim
+fails by its own line. A computed mechanism the claims do not need leaves the stage's organism. Moving a stage's
+computed primaries into the physics is that stage's own work, not a later stage's.
+
+| stage | earned? | closed? | computed primaries still owed |
+|---|---|---|---|
+| 1, the clean baseline (R1-R5 on the physical organism) | R1-R4 and R5 claims on fresh seeds (d304, d308) | no | the acceptance bar test; the evidence gate's slow variables; merging and stale eviction (knock-outs owed) |
+| 2, context-shaped learning | yes (d321) | no | the split's trigger and records; the evidence gate's slow variables (they start the split); the write's address; the newborn's key copy, consistency scaling and context-aware merging if the d322 knock-outs show the claims need them |
+| 2b, reawakening and the power-law priming curve | not started | no | - |
+
 
 ## Physics
 

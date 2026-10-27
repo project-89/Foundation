@@ -591,6 +591,8 @@ class Organism:
     context_consistency = 0.0
     context_learning = "late"
     context_depression = 0.0
+    split_inherit = True
+    split_recent = SPLIT_RECENT
     _context_tag = None
     _tag_state = None
 
@@ -604,7 +606,8 @@ class Organism:
                  explore_heat=0.0, heat_rule="surprise", nudge=NUDGE,
                  mouth_avoid=0.0, avoid_keep=0.8, boost_rule="count", bank=0, bank_cap=BANK_CAP,
                  bank_source="senses", bank_gain=None, temperature=None, bank_bells=None, context_weight=0.0,
-                 context_split_bar=None, context_consistency=0.0, context_learning="late", context_depression=0.0):
+                 context_split_bar=None, context_consistency=0.0, context_learning="late", context_depression=0.0,
+                 split_inherit=True, split_recent=SPLIT_RECENT, merge_context=True):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -682,6 +685,11 @@ class Organism:
         if context_depression < 0.0 or (context_depression > 0.0 and (context_weight <= 0.0 or evidence != "physical")):
             raise ValueError("context_depression must be >= 0, and > 0 only with a context and evidence='physical'")
         self.context_learning, self.context_depression = context_learning, float(context_depression)
+        # KNOCK-OUT SWITCHES (DESIGN 11.102, the stage-closure audit; diagnostics only, the defaults are the organism):
+        # split_inherit=False, the split's newborn keeps the key its own race tuned instead of copying its parent's;
+        # split_recent=None, a split needs no recent reward; merge_context=False, merging ignores the context.
+        self.split_inherit = bool(split_inherit)
+        self.split_recent = None if split_recent is None else int(split_recent)
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
         self._trials = 0
         self._last_rewarded = {}                    # register -> the trial of its last reward (the split's recency)
@@ -712,6 +720,7 @@ class Organism:
         self._plastic_search = False                    # tuning="hebbian_always": is a learning search running?
         self._last_competition = None                   # (cue, mask, excitability offset) of the last competition
         self.filing = Filing(body, self.action_codes)
+        self.filing.merge_context = bool(merge_context)      # knock-out switch (DESIGN 11.102)
         self.filing.maturity = maturity
         self.filing.collision_test = collision_test
         if gate_rule not in GATE_RULES:
@@ -1423,7 +1432,8 @@ class Organism:
         (the two outcome records' cosine below the bar)."""
         if self.context_weight <= 0.0 or self.context_split_bar is None:
             return False
-        recent = self._trials - self._last_rewarded.get(int(m), -10 ** 9) <= SPLIT_RECENT
+        recent = (self.split_recent is None
+                  or self._trials - self._last_rewarded.get(int(m), -10 ** 9) <= self.split_recent)
         return recent and self._outcome_cosine(m) < self.context_split_bar
 
     def _split_search(self, cue, mask, parent=None):
@@ -1447,7 +1457,7 @@ class Organism:
         new = self._finish_search(winner, accepted, np.zeros(body.n_units), samples, 0, False)
         if not accepted:
             return None
-        if parent is not None:
+        if parent is not None and self.split_inherit:
             units_p, units_n = body.register_units(parent), body.register_units(new)
             sensory = np.arange(body.width)
             C = body.C.copy()

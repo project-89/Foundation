@@ -10345,3 +10345,102 @@ not depression's doing (X had no rival memory). For the next leg (untested): let
 successes and failures sit in different contexts start the split without waiting for confidence (confidence kept per
 context, or the outcome-records test plus recency at any failure), with R5 still protected by recency.
 **Twin tests on this code (c17eccbaf): 15/15** (context-off organisms bit-identical to v15; twin_c17eccbaf.log).
+
+## 11.102 The stage-closure rule (Michael, 2026-10-27), and stage 2's audit: earned, not closed
+
+Michael 2026-10-27, after d321 (11.101): push, close stage 2, and "add a stage is only closed when its primary
+mechanisms are physics and not harness".
+
+**The rule.** A stage of the roadmap to the publishable organism is CLOSED only when both hold:
+1. its claims hold on fresh seeds (preregistered, with matched nulls). The stage is then EARNED;
+2. every PRIMARY mechanism of the stage is physics or a broadcast in LEDGER.md's sense. The computer does input and
+   output, keeps a clock, and sends signals that reach every unit alike. It makes no decision about a particular
+   memory.
+
+A stage that is earned but rests on a computed mechanism stays open. Moving that mechanism into the physics is the
+stage's own remaining work; it no longer waits for the roadmap's last stage (stage 5, item 12, "move the remaining
+computed decisions into physics", is now done stage by stage).
+
+**Primary means the claims depend on it, shown by a knock-out.** Remove the mechanism, or put its null in its place,
+and judge the stage's claims on development seeds by their own lines:
+- If a claim fails, the mechanism is primary.
+- If every claim holds without it, it is not primary. It leaves the stage's organism, or stays as a labelled option
+  outside the claimed configuration, so a stage cannot close while carrying an untested computed crutch.
+- A mechanism from an earlier stage counts when this stage's claims depend on it (the evidence gate's surprise
+  crossing starts the split).
+
+**A broadcast counts on the physics side.** This is the program's standing rule (LEDGER.md; v10 DESIGN, 2026-10-11):
+a neuromodulator-like level or event, the same for every unit, carries no address. A decision for Michael: if
+broadcasts must be physics too, the eligibility hold, the gap, the plasticity switch and the reward signal are owed as
+well.
+
+**Stage 1 (the clean baseline) is open too.** It was never closed (its battery and Lean items are outstanding). Under
+the rule its computed primaries must also move:
+- the acceptance bar test;
+- the evidence gate's slow variables (R5's revision);
+- possibly merging and stale eviction (knock-outs owed).
+
+**Stage 2's audit: the d321 organism, mechanism by mechanism.** The class of each mechanism today, and what is known
+about whether it is primary.
+
+| mechanism | class today | primary? | evidence |
+|---|---|---|---|
+| the bells (slots bank; lit-gated channel; soft ceiling) | physics | yes | C2: frozen or shuffled bells take targets to <= 0.58 (d321) |
+| the context couplings (other rows' bells -> a slot's hidden units; loss channel; adaptation; off in the gap) | physics | yes | C2, the same nulls |
+| the context write: reward x eligibility tag x the winner's activity | physics (a local law) | yes | without it a slot has no context row (C2) |
+| failure depression (0.5 x confidence) | physics (a local law) | no | calibration 15: off, 7/8 dev seeds >= 0.85 (C1's line is 6/8) |
+| the address of the context write and of depression (the answering register) | computed | with the write | lit-gated form owed (in practice one register is lit) |
+| the eligibility hold (the bells' outputs hold from cue onset to outcome) | broadcast | not needed | calibration 14: late learning, no hold, 4/4 dev seeds >= 0.85 (min 0.854) |
+| the bank hold during the learning runs | broadcast | - | - |
+| the split's trigger: surprise crossing x cos(S - M, F - M) < -0.3 x a reward within 24 trials | computed (slow variables, three records per memory, a clock) | KO-1, KO-3 | - |
+| the split's race: in-use memories quenched 3x | broadcast (novelty) | - | - |
+| the newborn copies its parent's key | computed | KO-2 | - |
+| consistency scaling (context drive x \|S\|^2) | computed (per-slot gain from a record) | KO-4 | - |
+| context-aware merging (contexts overlap >= 0.80) | computed | KO-5 | - |
+| the evidence gate's slow variables (confidence, surprise) | computed (numbers per register) | yes if the split is | they trigger it; ConfidenceSurpriseGate.lean proves the law, not a realization |
+
+**Knock-outs (d322; development, no claim; written before running).** Arms run on the context world's seeds 105-112
+and the Gate's seeds 101-104. Their baseline is calibration 15's `elig_d5` rows: the same code, run-204cfcb5d, whose
+organism files are identical to d321's c17eccbaf. Each arm is the d321 organism with ONE change, made by the new
+knock-out switches (the defaults are the d321 organism; the equivalence check is below).
+- **KO-1, no split** (bar -2: the cosine cannot go below -1). Expected: C1 fails. One memory per target cue gives one
+  answer, and X after P and X after Q differ, so targets average <= 0.70.
+- **KO-2, no key inheritance** (`split_inherit=False`: the newborn keeps the key its own race tuned). Expected: the
+  child's one-window key is far weaker than its parent's matured key, so the parent keeps winning in the child's
+  context. C1 falls below 6 of 8. Uncertain: a context weight of 5 may carry the child anyway.
+- **KO-3, no recency guard** (`split_recent=None`). Expected: the world's C1 holds. On the Gate, R5 is lost on at
+  least 1 of 4, because R5's block failures look like a new context (calibration 4).
+- **KO-4, no consistency scaling** (power 0). Expected: the Gate's cross-talk returns (revision 6), with hops or A
+  after B below C4's lines on at least 1 of 4. The world changes little.
+- **KO-5, context-blind merging** (`merge_context=False`). Expected: no change, because split siblings give different
+  answers and merging needs the same answer. Not primary.
+
+The readout is C1 (6 of 8 at >= 0.85 on 105-112) for the world, and C4's lines (on 4 of 4: R1-R5, A after B >= 0.98,
+hops >= 0.85) for the Gate arms (KO-2, KO-3, KO-4). C2, C3 and C5 are reported.
+**The equivalence check:** the knock-out switches at their defaults are bit-identical to c17eccbaf. Both ran the
+context world on seed 105 at 24 per combination with the d321 options, a run in which two splits happened, and every
+output field matched.
+
+**What closing stage 2 then needs (plan; each piece calibrated on development seeds, then one new preregistration on
+fresh seeds):**
+- **(a) The evidence gate's slow variables as units of the body.** Each slot gets a confidence unit and a surprise
+  unit, reached through the same lit-gated channel as its bells, and moved by the reward broadcast:
+  - confidence relaxes toward 1 on a reward and toward 0 on a failure;
+  - surprise integrates confidence on a failure and is cleared by a reward;
+  - a crossing is the surprise unit passing its threshold.
+
+  The proven laws (ConfidenceGate, ConfidenceSurpriseGate) become these units' per-trial maps, and the address
+  becomes the lit test.
+- **(b) The split's evidence from a current, not from records.** At a failure, the slot's own context current is its
+  context couplings against the tag:
+  - well below its usual level: "not here". The slot is failing where its context says it does not belong, a
+    different situation, so it splits;
+  - near its usual level: the rule changed, so it revises.
+
+  This would replace the S, F and M records and the cosine, and perhaps the recency guard. It also opens the seed-362
+  path: a context mismatch need not wait for confidence.
+- **(c) Whatever the knock-outs leave primary among KO-2, KO-4 and KO-5:** a physical form. The rest leave the
+  organism.
+
+Stage status after this entry: **stage 2 EARNED (d321), NOT CLOSED**; stage 2b (reawakening, the power-law priming
+curve) not started; stage 1 open.

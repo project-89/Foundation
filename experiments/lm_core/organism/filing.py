@@ -251,7 +251,7 @@ class Filing:
             overlap = unit_overlap.reshape(len(in_use), per_register, len(in_use), per_register).mean(axis=(1, 3))
             qualifies = np.triu((answers[:, None] == answers[None, :]) & (overlap >= MERGE_OVERLAP), k=1)
             context_in = getattr(body, "context_in", None)
-            if context_in is not None and qualifies.any():
+            if context_in is not None and qualifies.any() and getattr(self, "merge_context", True):
                 # stage 2 (11.98): duplicates match in cue AND context; siblings of a split differ in context. A memory
                 # with no context record yet (or none to compare) counts as matching.
                 rows = context_in.reshape(body.registers, per_register, -1)[in_use].reshape(
