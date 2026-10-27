@@ -10603,3 +10603,13 @@ claim). Both arms meet every line of 11.99's claims on development seeds, as exp
   and on the Gate R5 holds 4/4 (the reward trace protects it). P2 split once on seeds 101 and 102 without loss.
   Seed 105 in the world had 6 splits (0.906): more splitting without the cosine, but no cascade.
 - So the split's trigger now lives in the slot: its surprise unit crosses while its reward trace is above e^-1.
+
+**The fresh test's organism is chosen by this rule, written before d324's results:**
+1. Q2 (leak 0.7, the outcome records' own rate) if it meets every line on development seeds (world >= 0.85 on at least
+   6 of 8 with P/Q >= 0.95 on every seed and nulls <= 0.70; Gate R1-R5 4/4, A after B >= 0.98, hops >= 0.85,
+   controls <= 0.55);
+2. otherwise Q3 (leak 0.85), if it meets them;
+3. otherwise no fresh test: the consistency's physical form is redesigned.
+
+Q1 is a control for the two removals (key copy, merging) and is never the fresh test's organism: its consistency is
+still computed.
