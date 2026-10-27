@@ -19,6 +19,10 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
   at a fixed margin μ the ceiling allows contexts far beyond D (random codes reach overlaps about √(log K / D), the
   Johnson-Lindenstrauss regime; not proven here).
 
+* `leaky_closed`, `contrastive_target`, `contrastive_shorter` (THE ROWS' FIXED POINTS, DESIGN 11.110): a leaky row
+  written with `v` closes on `v` as `k ^ n`; with contexts averaging to zero, a contrastive row's target is `2 p μS`, so
+  it is strictly shorter than the rewarded row's `μS` whenever the success rate `p` is below 1/2.
+
 SCOPE: real vectors; a context is identified with its bell pattern (the bells' noise is the `ε`); the race that turns a
 row's reading into a win is left to ContextGain.lean and the experiments.
 -/
@@ -135,6 +139,42 @@ theorem welch_max (x : Fin K → Fin D → ℝ) (hunit : ∀ i, ∑ a, x i a ^ 2
   have hKpos : (0 : ℝ) < K := by linarith
   nlinarith
 
+/-! ## The rows' fixed points (DESIGN 11.110)
+
+A row is a leaky trace: each write keeps `k` of it and adds `1 - k` of what is written. Written with a constant `v`, it
+closes on `v` geometrically. Averaged over trials, the "rewarded" row is written with the mean of the success contexts
+`μS`; a "contrastive" row with `p μS - (1 - p) μF` (`p` the success rate, `μF` the mean failure context). Read relative
+to the bells' slow averages, the contexts average to zero, `p μS + (1 - p) μF = 0`, so the contrastive row closes on
+`2 p μS`: the same direction, `2p` of the length. -/
+
+/-- The leaky trace's closed form: after `n` writes of `v`, the distance to `v` has shrunk by `k ^ n`. -/
+theorem leaky_closed (k v w0 : ℝ) : ∀ n : ℕ,
+    (Nat.rec w0 (fun _ w => k * w + (1 - k) * v) n : ℝ) - v = k ^ n * (w0 - v) := by
+  intro n
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    simp only [pow_succ] at *
+    linear_combination k * ih
+
+/-- **THE CONTRASTIVE ROW'S TARGET.** With contexts averaging to zero, `p μS - (1 - p) μF = 2 p μS`, componentwise. -/
+theorem contrastive_target (p : ℝ) (μS μF : Fin D → ℝ) (hzero : ∀ a, p * μS a + (1 - p) * μF a = 0) (a : Fin D) :
+    p * μS a - (1 - p) * μF a = 2 * p * μS a := by
+  have := hzero a
+  linarith
+
+/-- **SHORTER BELOW ONE HALF.** If `0 ≤ p < 1/2` and the success mean is not zero, the contrastive target `2 p μS` is
+strictly shorter than the rewarded row's target `μS`. -/
+theorem contrastive_shorter (p : ℝ) (μS : Fin D → ℝ) (hp0 : 0 ≤ p) (hp : p < 1 / 2) (hS : 0 < ov μS μS) :
+    ov (fun a => 2 * p * μS a) (fun a => 2 * p * μS a) < ov μS μS := by
+  have h : ov (fun a => 2 * p * μS a) (fun a => 2 * p * μS a) = (2 * p) ^ 2 * ov μS μS := by
+    unfold ov
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun a _ => by ring)
+  rw [h]
+  have h4 : (2 * p) ^ 2 < 1 := by nlinarith
+  nlinarith
+
 /-! ## Bounded theorem-graph surface -/
 
 def node_bar_exact : NodeMeta :=
@@ -150,6 +190,11 @@ def node_welch : NodeMeta :=
 def node_welch_max : NodeMeta :=
   { decl := ``welch_max, rung := 0, kind := .proven, root := .mathematics,
     title := "Among K unit contexts in D bells some pair overlaps by at least (K - D)/(D(K - 1)), squared",
+    paper := "ContextCapacity.lean" }
+
+def node_contrastive_shorter : NodeMeta :=
+  { decl := ``contrastive_shorter, rung := 0, kind := .proven, root := .mathematics,
+    title := "With contexts averaging to zero, a contrastive row settles at 2p of the rewarded row's length: shorter whenever the success rate p is below 1/2",
     paper := "ContextCapacity.lean" }
 
 end Foundation.Rung0.ContextCapacity
