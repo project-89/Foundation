@@ -11448,3 +11448,22 @@ context gain." The stage-2 organism is now FG (context_gain 0.4, gain_up 0.4, fi
 rest as HA). What this does not show: more than 8 contexts per cue on fresh seeds (d338 is the development run at 16
 and 32), more than four actions, or the in-use flag at high split rates (d335 FG seed 106: 8,558 disagreements in
 development; the cause and the "trace" option above; d339).
+
+**d340, active-set simulation (studies/d340_sparse; dynamics.py "ACTIVE-SET RUNS"; opt-in, NOT bit-identical; the
+default path is unchanged: bitwise kernel check, twin suite 15 passed, HX K = 2 seed 105 identical to d331).** Cost is
+linear in registers, but only a few are lit per presentation. A competition is simulated in full until something
+lights, then only an active set:
+- every register above a quarter of the lit threshold, plus the top 8 by power;
+- every unquenched register whose live key match is at least 0.18;
+- any registers the organism names.
+Quiet registers' push on the senses is kept as a mean field. With "reduced", only the simulated units draw noise and
+the quiet bells move in closed form. Measured: 2.0x / 3.1x / 3.9x per training pair at 64 / 128 / 256 registers; 0
+missed race winners in more than 26,000 windows. Trial outcomes agree with exact until a first difference within tens
+of pairs, and short runs sit inside exact's own spread between noise streams.
+**d340 (development, no claim; run_d340.sh, check_d340.py, committed now)** runs FG under "reduced" (FGsr) on d335's FG
+workloads and compares with d335's exact FG. **It is ADOPTED for development runs if:**
+- K = 8: >= 0.85 on 3 of 4, and its mean within 0.03 of FG's 0.977;
+- stage 2's world: >= 0.85 on 3 of 4, its mean within 0.03, and P/Q >= 0.95;
+- the Gate: R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85, and controls <= 0.55.
+This test does not adopt it for claims; a claim states its simulation in its preregistration. d340 runs after d338
+and d339 have finished.
