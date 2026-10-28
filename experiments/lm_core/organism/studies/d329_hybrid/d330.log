@@ -1,0 +1,96 @@
+2026-10-27 16:39:25 d330 starting: {"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false, "context_mode": "gain", "gain_split": "crossing", "gain_rule": "distance", "imprint": "recruited", "context_gain": 0.5, "context_leak": 0.7, "gain_dead": 0.4}
+2026-10-27 16:44:27 context world done
+32 jobs, 0 already done, 32 to run, 8 workers
+done ctx0_R64_W64_controls_382.json (193.8s)
+done ctx0_R64_W64_controls_378.json (194.2s)
+done ctx0_R64_W64_controls_380.json (195.3s)
+done ctx0_R64_W64_controls_383.json (195.3s)
+done ctx0_R64_W64_controls_384.json (195.4s)
+done ctx0_R64_W64_controls_381.json (196.5s)
+done ctx0_R64_W64_controls_379.json (197.0s)
+done ctx0_R64_W64_controls_377.json (197.1s)
+done ctxH_R64_W64_controls_378.json (189.1s)
+done ctxH_R64_W64_controls_377.json (191.2s)
+done ctxH_R64_W64_controls_380.json (189.9s)
+done ctxH_R64_W64_controls_381.json (191.2s)
+done ctxH_R64_W64_controls_382.json (190.3s)
+done ctxH_R64_W64_controls_384.json (190.0s)
+done ctxH_R64_W64_controls_383.json (190.6s)
+done ctxH_R64_W64_controls_379.json (192.5s)
+done ctx0_R64_W64_life_377.json (533.0s)
+done ctx0_R64_W64_life_382.json (532.3s)
+done ctx0_R64_W64_life_379.json (534.4s)
+done ctx0_R64_W64_life_380.json (534.9s)
+done ctx0_R64_W64_life_381.json (535.1s)
+done ctx0_R64_W64_life_383.json (534.5s)
+done ctx0_R64_W64_life_384.json (535.2s)
+done ctx0_R64_W64_life_378.json (539.3s)
+done ctxH_R64_W64_life_377.json (519.6s)
+done ctxH_R64_W64_life_379.json (516.7s)
+done ctxH_R64_W64_life_378.json (517.6s)
+done ctxH_R64_W64_life_380.json (516.2s)
+done ctxH_R64_W64_life_383.json (516.1s)
+done ctxH_R64_W64_life_382.json (517.1s)
+done ctxH_R64_W64_life_381.json (517.7s)
+done ctxH_R64_W64_life_384.json (518.7s)
+summary (mean [min-max] over seeds):
+  ctx0 controls                      8 seeds  frozen_A 0.227 [0.181-0.250]  shuffled_A 0.292 [0.125-0.403]
+  ctx0 life                          8 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+  ctxH controls                      8 seeds  frozen_A 0.227 [0.181-0.250]  shuffled_A 0.221 [0.090-0.354]
+  ctxH life                          8 seeds  A_after_A 0.999 [0.993-1.000]  A_after_B 0.999 [0.993-1.000]
+== ctx0
+== ctx0 ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 8/8 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] reset ctrl [0.24, 0.22, 0.24, 0.23, 0.2, 0.18, 0.25, 0.25]
+        B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.05, 0.2, 0.18, 0.43, 0.28, 0.36, 0.03, 0.3] hop [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.24, 0.22, 0.24, 0.23, 0.2, 0.18, 0.25, 0.25] shuffled A [0.26, 0.37, 0.35, 0.12, 0.2, 0.28, 0.4, 0.35] shuffled B [0.37, 0.31, 0.28, 0.26, 0.16, 0.17, 0.34, 0.17]
+== ctxH
+== ctxH ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 8/8 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0] reset ctrl [0.24, 0.22, 0.24, 0.23, 0.2, 0.18, 0.25, 0.25]
+        B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99] A after B [1.0, 1.0, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.02, 0.29, 0.32, 0.47, 0.25, 0.39, 0.04, 0.28] hop [0.98, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.24, 0.22, 0.24, 0.23, 0.2, 0.18, 0.25, 0.25] shuffled A [0.35, 0.09, 0.21, 0.24, 0.28, 0.17, 0.24, 0.18] shuffled B [0.23, 0.31, 0.28, 0.4, 0.27, 0.15, 0.28, 0.22]
+== judge C1-C5 (DESIGN 11.99's claims)
+| seed | targets | P/Q | SHUFFLED | FROZEN | splits | crossings (max per memory) | X/Y memories |
+|---|---|---|---|---|---|---|---|
+| 377 | 0.990 | 1.000 | 0.427 | 0.438 | 1 | 1 (1) | 5 |
+| 378 | 0.719 | 1.000 | 0.510 | 0.500 | 5 | 5 (2) | 7 |
+| 379 | 1.000 | 1.000 | 0.458 | 0.469 | 3 | 3 (2) | 4 |
+| 380 | 1.000 | 1.000 | 0.542 | 0.490 | 1 | 1 (1) | 4 |
+| 381 | 0.979 | 1.000 | 0.479 | 0.500 | 3 | 3 (2) | 5 |
+| 382 | 0.938 | 1.000 | 0.448 | 0.562 | 3 | 3 (2) | 6 |
+| 383 | 1.000 | 1.000 | 0.542 | 0.521 | 2 | 2 (1) | 4 |
+| 384 | 0.969 | 1.000 | 0.604 | 0.542 | 1 | 1 (1) | 4 |
+
+C1 targets >= 0.85 on 7/8 (need 6); mean 0.949 -> PASSES
+C2 nulls max 0.604 (line 0.70); mean targets 0.949 - mean nulls 0.502 = 0.447 (line 0.25) -> PASSES
+C3 P/Q min 1.000 (line 0.95) -> PASSES
+C4 context on R1-R4 [8, 8, 8, 8]/8, R5 8/8 (off 8/8), A after B min 0.993, hops min 0.979 -> PASSES
+C5 largest control (context on) 0.458 (line 0.55) -> PASSES
+context off: R1-R5 [8, 8, 8, 8, 8]/8
+ALL CLAIMS HOLD
+== judge C6 (the physical audit, 11.109's forms)
+| seed | world: in-use checks / mismatches | Gate life: checks / mismatches | world outcomes lit | |
+|---|---|---|---|---|
+| 377 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 378 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 379 | 1536 / 0 | 1930 / 0 | 1534 (0 not exactly the routed) | ok |
+| 380 | 1536 / 0 | 1930 / 0 | 1535 (0 not exactly the routed) | ok |
+| 381 | 1536 / 0 | 1930 / 0 | 1534 (0 not exactly the routed) | ok |
+| 382 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 383 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 384 | 1536 / 0 | 1930 / 0 | 1535 (0 not exactly the routed) | ok |
+C6 PASSES: every stage-2 mechanism in its physical form, and the in-use flag equal to the slots' own key traces at every learning search
+2026-10-27 17:08:32 d330 finished

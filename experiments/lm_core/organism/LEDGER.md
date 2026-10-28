@@ -24,7 +24,7 @@ computed primaries into the physics is that stage's own work, not a later stage'
 | stage | earned? | closed? | computed primaries still owed |
 |---|---|---|---|
 | 1, the clean baseline (R1-R5 on the physical organism) | R1-R4 and R5 claims on fresh seeds (d304, d308) | no | the acceptance bar test; the evidence gate's slow variables; merging and stale eviction (knock-outs owed) |
-| 2, context-shaped learning | yes (d321) | no: the all-physical organism (d325, fresh) failed C3 on one seed (P/Q 0.927) while C1, C2, C4, C5 and the physical audit C6 held | none in d325's organism (C6); its added context drive must become a gain (DESIGN 11.106) before a new fresh test |
+| 2, context-shaped learning | yes (d321; again d330, fresh 377-384) | **yes (d330, DESIGN 11.109)**, on three readings flagged to Michael: broadcasts count as physics; closure covers what the stage adds or reuses in a new role; the context gain is physics with an onset hold. The earlier all-physical organism (d325) failed C3 through its added context drive | none |
 | 2b, reawakening and the power-law priming curve | not started | no | - |
 
 
@@ -123,6 +123,7 @@ kinds as above.
 | the slow bank: one row of six log-spaced bells per memory slot, reached through a lit-gated channel with a soft ceiling | `dynamics.py`, `organism._grow_bank` | a quiet slot does not reach its row; a strike moves a bell a fixed fraction of the way to the ceiling (11.96; SoftCeilingBank.lean) |
 | the context couplings: the bells of every OTHER slot's row drive a slot's hidden units | `dynamics.py` (`body.context_in`) | each bell read through its loss channel and relative to its own slow average (adaptation, 11.98); off in the gap; never a slot's own row (11.97) |
 | the context write: reward x eligibility tag x the winner's activity at its race; failure depression | `organism._context_write` | a local three-factor law (11.100). Its ADDRESS is computed (see below) |
+| the context as a GAIN (stage 2's closed organism, 11.109): each slot's row reads the bells at the cue's onset; the slot's cue input is multiplied by 1 - g max(|W| - W.a - d0, 0)/(1 - d0), held in [1 - g, 1] for the presentation | `organism._gain_onset`, `dynamics.py` (`input_gain`) | g = 1/2 respects the floor (ContextGain.lean floor_keeps_owner): a memory that recognizes its cue cannot lose it to one that does not. The row is a leaky reward-gated trace whose length is its consistency; a split-born memory is born into its context. No added drive |
 | the directional failure write: the answer couplings lose only the failed action's direction | `organism.weaken_answer` | 11.77 |
 | the avoidance coupling: a transient Hermitian mouth-mouth term that damps the failed action's mode | `dynamics.py` (`mouth_from_mouth`) | 11.84; ModeDamping.lean. Its switch is a broadcast |
 

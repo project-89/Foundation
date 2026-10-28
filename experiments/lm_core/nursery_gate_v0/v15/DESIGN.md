@@ -11084,3 +11084,40 @@ e00fae730.
 beat my expectation: both arms reached 8/8 and exceeded d325's organism on these seeds (I had doubted 6/8 from the
 half-training smoke). The Gate held for both arms, HB included (I had called HB the riskier). d330 started
 automatically at 16:39 with HA.
+
+**d330 outcome (fresh seeds 377-384; run 16:39-17:08 from snapshot run-e00fae730, HA as chosen by d329's rule; judged
+once by judge.py and judge_c6h.py against the claims above): ALL CLAIMS HOLD.**
+
+| Seed | targets | P/Q | SHUFFLED | FROZEN | splits | X/Y memories |
+|---|---|---|---|---|---|---|
+| 377 | 0.990 | 1.000 | 0.427 | 0.438 | 1 | 5 |
+| 378 | 0.719 | 1.000 | 0.510 | 0.500 | 5 | 7 |
+| 379 | 1.000 | 1.000 | 0.458 | 0.469 | 3 | 4 |
+| 380 | 1.000 | 1.000 | 0.542 | 0.490 | 1 | 4 |
+| 381 | 0.979 | 1.000 | 0.479 | 0.500 | 3 | 5 |
+| 382 | 0.938 | 1.000 | 0.448 | 0.562 | 3 | 6 |
+| 383 | 1.000 | 1.000 | 0.542 | 0.521 | 2 | 4 |
+| 384 | 0.969 | 1.000 | 0.604 | 0.542 | 1 | 4 |
+
+- C1 holds: targets >= 0.85 on 7 of 8 (mean 0.949; seed 378 at 0.719, within the line's allowance).
+- C2 holds: nulls <= 0.604; mean targets - mean nulls 0.447.
+- **C3 holds: P/Q 1.000 on every seed** (d325 fell here).
+- C4 holds: with the context on, R1-R5 8/8 each (off: 8/8); A after B >= 0.993; hops in life >= 0.98.
+- C5 holds: controls <= 0.458.
+- C6 holds: every run's configuration has the stage-2 mechanisms in the physical forms of this entry, and the in-use flag
+  equalled the slots' key traces at every learning search (1,536 checks per world run, 1,930 per Gate life, 0
+  mismatches).
+
+**STAGE 2 IS CLOSED** under 11.102's rule, with the sentence committed above. Three readings this rests on, flagged to
+Michael and not yet confirmed by him:
+- broadcasts count as physics (11.102);
+- a stage's closure covers the mechanisms it adds or reuses in a new role, so stage 1's acceptance bar test, eviction
+  and familiar-or-new decision stay on stage 1's list (11.102);
+- the context gain counts as physics with an onset hold: each slot's row reads the bells (a coupling), its own length
+  sets how much it can suppress, the result is clipped and held for the presentation (the eligibility tag's hold), and
+  multiplies the slot's cue input. The read's normalization by the whole envelope is a divisive gain shared by all
+  slots (a broadcast). It is implemented in organism.py as a per-slot multiplier set at onset, not integrated in the
+  dynamics' own time.
+
+Reported, not claimed: seed 378's targets (0.719, the most splits and memories of the set) are untraced; the mean
+targets fell from 0.977 on development to 0.949 fresh.

@@ -13,7 +13,9 @@ Each points to its DESIGN section (experiments/lm_core/nursery_gate_v0/v15/DESIG
   set. A rung PASSES only if it passes on every seed of the set.
 - A roadmap stage is EARNED when its claims hold here, and CLOSED only when every mechanism its claims depend on is
   physics or broadcast (the stage-closure rule, Michael 2026-10-27; LEDGER.md has the stage table, DESIGN 11.102 the
-  audit). Stage 2 is earned (d321), not closed: its split decision is still computed.
+  audit). Stage 2 is CLOSED (d330, DESIGN 11.109): its claims hold on fresh seeds with every stage-2 mechanism in the
+  physics, on three readings flagged to Michael (broadcasts count as physics; closure covers what a stage adds or reuses;
+  the context gain is physics with an onset hold).
 
 ## Supported claims (fresh seeds, preregistered)
 
@@ -27,6 +29,7 @@ Each points to its DESIGN section (experiments/lm_core/nursery_gate_v0/v15/DESIG
 | 11.57 | The unified organism (screen, lit-only inhibition, the gap and the routed beat in one body) passes the Gate's learning, retention, second-set and one-hop-thought rungs together: R1, R2, R3, R4 and A12 pass on both seed sets (265-272 and 273-280); R6 passes on 273-280 and reaches 7/8 on 265-272. It loses nothing the routed-beat organism had | 265-280 | d276_gate_unified |
 | 11.82 (d304) | The physical stack (directional failure write, physical evidence gate with protection above chance, quiet mouth, exploration heat graded by confidence, surprise-raised learning) keeps what it learns (R1-R4 16/16 each) and relearns a changed rule within 40 trials (14/16, mean 0.909), touching nothing else (A after B 1.000); controls at most 0.43. R5's 10-trial budget is not earned (8/16) | 305-320 | studies/d304_fresh |
 | 11.87 (d308) | With a learning nudge of 4 the same organism relearns a changed rule within 10 trials: R5 passes on 15/16 (claim line 14), R1-R4 16/16, revision within 40 trials 16/16 (mean 1.000); controls at most 0.375. The Gate's strictest all-seeds R5 reading is missed by one seed (324) | 321-336 | studies/d308_fresh |
+| 11.109 (d330) | **Stage 2 closed: context-shaped learning with every stage-2 mechanism in the physics.** The context world >= 0.85 on 7/8 (mean 0.949); P and Q 1.000 on every seed; the bells carry the context (shuffled or frozen <= 0.60); with the context on, the Gate keeps R1-R5 8/8, retention >= 0.993 and single hops >= 0.98; controls <= 0.46; the physical audit holds (0 in-use mismatches). The context is read at the cue's onset as a GAIN on each memory's input (g = 1/2, inside the floor that keeps a cue with the memory that recognizes it), through a leaky reward-gated row whose length is its consistency; a memory splits when its surprise unit crosses while its reward trace is fresh, and the split's race is a novelty broadcast | 377-384 | studies/d329_hybrid |
 | 11.101 (d321) | **Stage 2, context-shaped learning:** one cue calls for different actions in different contexts (the context world: the right action for X or Y depends on whether P or Q came just before). The context world >= 0.85 on 7/8 (mean 0.953); the slow bells carry the context (with their state shuffled or frozen: <= 0.58); P and Q 1.000; with the context on, the Gate keeps R1-R5 8/8, retention 1.000 and single hops >= 0.98; controls <= 0.44. The context couplings are learned by a reward-gated eligibility tag (the bells at the cue's onset) with failure depression; a memory splits when it fails in a context unlike its successes'. The split decision and some gains are still computed (LEDGER.md), so stage 2 is earned, not closed (DESIGN 11.102) | 361-368 | studies/d321_context_fresh2 |
 
 These are the unified organism's own results: `Organism(selection="screen", beat=True)` reproduces v15's
