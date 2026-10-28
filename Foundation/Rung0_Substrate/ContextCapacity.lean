@@ -22,6 +22,11 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
 * `leaky_closed`, `contrastive_target`, `contrastive_shorter` (THE ROWS' FIXED POINTS, DESIGN 11.110): a leaky row
   written with `v` closes on `v` as `k ^ n`; with contexts averaging to zero, a contrastive row's target is `2 p μS`, so
   it is strictly shorter than the rewarded row's `μS` whenever the success rate `p` is below 1/2.
+* `group_margin`, `group_separates` (A ROW FOR A GROUP, DESIGN 11.112): when contexts share answers, one memory serves a
+  group of `m` of them and its row is the group's sum. It reads at least `1 - (m - 1) μ` in each member and at most
+  `m μ` elsewhere, so the group is told from the rest whenever `(2m - 1) μ < 1`. With A actions and K contexts in
+  groups of K/A, that is `K < A (1 + μ) / (2 μ)`: grouping trades memories for margin, while one memory per context
+  (m = 1) needs only `μ < 1`.
 
 SCOPE: real vectors; a context is identified with its bell pattern (the bells' noise is the `ε`); the race that turns a
 row's reading into a win is left to ContextGain.lean and the experiments.
@@ -175,6 +180,61 @@ theorem contrastive_shorter (p : ℝ) (μS : Fin D → ℝ) (hp0 : 0 ≤ p) (hp 
   have h4 : (2 * p) ^ 2 < 1 := by nlinarith
   nlinarith
 
+/-! ## A row that serves a group of contexts (DESIGN 11.112)
+
+With A actions and K > A contexts, contexts share answers, and one memory per answer serves a group of m = K/A
+contexts. Its row, written where its answer works, closes on the sum of its group's contexts (up to scale). The margin
+between the group and the rest shrinks with m: the group bar exists only while `(2m - 1) μ < 1`. -/
+
+/-- The sum of a group's contexts. -/
+def groupRow (x : Fin K → Fin D → ℝ) (G : Finset (Fin K)) : Fin D → ℝ := fun a => ∑ j ∈ G, x j a
+
+theorem ov_groupRow (x : Fin K → Fin D → ℝ) (G : Finset (Fin K)) (i : Fin K) :
+    ov (groupRow x G) (x i) = ∑ j ∈ G, ov (x j) (x i) := by
+  unfold ov groupRow
+  simp_rw [Finset.sum_mul]
+  exact Finset.sum_comm
+
+/-- **THE GROUP MARGIN.** Unit contexts whose pairwise overlaps are at most `μ` in size: the sum of a group `G` of `m`
+contexts reads at least `1 - (m - 1) μ` in each member and at most `m μ` in each non-member. -/
+theorem group_margin (x : Fin K → Fin D → ℝ) (G : Finset (Fin K)) (μ : ℝ)
+    (hunit : ∀ i, ov (x i) (x i) = 1) (hμ : ∀ i j, i ≠ j → |ov (x i) (x j)| ≤ μ) :
+    (∀ i ∈ G, 1 - ((G.card : ℝ) - 1) * μ ≤ ov (groupRow x G) (x i)) ∧
+    (∀ i, i ∉ G → ov (groupRow x G) (x i) ≤ (G.card : ℝ) * μ) := by
+  constructor
+  · intro i hi
+    rw [ov_groupRow, ← Finset.add_sum_erase _ _ hi, hunit i]
+    have hlow : ∀ j ∈ G.erase i, -μ ≤ ov (x j) (x i) := fun j hj => by
+      have h := hμ j i (Finset.ne_of_mem_erase hj)
+      linarith [neg_abs_le (ov (x j) (x i))]
+    have hs := Finset.sum_le_sum hlow
+    rw [Finset.sum_const, Finset.card_erase_of_mem hi, nsmul_eq_mul] at hs
+    have hc : (((G.card - 1 : ℕ)) : ℝ) = (G.card : ℝ) - 1 := by
+      rw [Nat.cast_sub (Finset.card_pos.mpr ⟨i, hi⟩)]
+      simp
+    rw [hc] at hs
+    linarith
+  · intro i hi
+    rw [ov_groupRow]
+    have hup : ∀ j ∈ G, ov (x j) (x i) ≤ μ := fun j hj => by
+      have h := hμ j i (fun h => hi (h ▸ hj))
+      linarith [le_abs_self (ov (x j) (x i))]
+    have hs := Finset.sum_le_sum hup
+    rw [Finset.sum_const, nsmul_eq_mul] at hs
+    linarith
+
+/-- **THE GROUP BAR.** If `(2m - 1) μ < 1`, the group's row reads more in every member than in any non-member, so a bar
+between `m μ` and `1 - (m - 1) μ` tells the group from the rest exactly. -/
+theorem group_separates (x : Fin K → Fin D → ℝ) (G : Finset (Fin K)) (μ : ℝ)
+    (hunit : ∀ i, ov (x i) (x i) = 1) (hμ : ∀ i j, i ≠ j → |ov (x i) (x j)| ≤ μ)
+    (hsep : (2 * (G.card : ℝ) - 1) * μ < 1) :
+    ∀ i ∈ G, ∀ k, k ∉ G → ov (groupRow x G) (x k) < ov (groupRow x G) (x i) := by
+  intro i hi k hk
+  obtain ⟨h1, h2⟩ := group_margin x G μ hunit hμ
+  have := h1 i hi
+  have := h2 k hk
+  nlinarith
+
 /-! ## Bounded theorem-graph surface -/
 
 def node_bar_exact : NodeMeta :=
@@ -190,6 +250,11 @@ def node_welch : NodeMeta :=
 def node_welch_max : NodeMeta :=
   { decl := ``welch_max, rung := 0, kind := .proven, root := .mathematics,
     title := "Among K unit contexts in D bells some pair overlaps by at least (K - D)/(D(K - 1)), squared",
+    paper := "ContextCapacity.lean" }
+
+def node_group_separates : NodeMeta :=
+  { decl := ``group_separates, rung := 0, kind := .proven, root := .mathematics,
+    title := "A row summing a group of m unit contexts (overlaps at most mu) reads more in every member than in any other context whenever (2m - 1) mu < 1",
     paper := "ContextCapacity.lean" }
 
 def node_contrastive_shorter : NodeMeta :=
