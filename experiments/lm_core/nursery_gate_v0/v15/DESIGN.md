@@ -11682,3 +11682,35 @@ such a memory sits at gain about 1 in EVERY context, at the sibling ceiling (Sib
 Added expectation H4: at K = 32 before the fill, at least half the co-lit siblings have |W| < 0.6.
 SiblingFold.lean (e6766c269, standalone, standard axioms): sibling_lights_iff, organism_ceiling, fold_owner,
 folded_bank_lights_one, distance_penalizes_fold.
+
+**The fold's options (organism.py, filing.py; defaults bit-identical: FG at K = 8 seed 106, 6 per combination, with
+merge off and with merge on and merge_context off, gives identical JSON before and after).**
+- `gain_rule` "bar" (GAIN_RULES): the gain reads the row's match r = W.a against a bar theta (`gain_bar`, 0.5) in three
+  zones: owner (r >= theta) lifted toward 1 + g+; foreign (r <= -theta) lowered toward 1 - g; unknown in between at
+  the neutral gain n (`gain_neutral`, 0.85, below the sibling ceiling of about 1.01 by about 16%). Home for
+  failure_home: h = (r + theta)/(2 theta), clipped.
+- `row_rule` "delta" (ROW_RULES): a reward moves r toward +1, a failure toward -1, W <- W + eta (target - r) a,
+  eta = `row_rate` 0.5, no length cap; every failure writes (as "contrastive").
+- `merge_rows` "sum" (MERGE_ROWS): a merge's survivor takes the sum of both rows. With merge on and merge_context off,
+  same-key, same-answer siblings fold into one memory owning both groups. For one cue, two memories with the same
+  answer differ only in the contexts they claim, so this fold loses nothing the answer needs.
+
+**d345b (development, no claim; studies/d345_fold/run_d345b.sh, jobs_d345b.txt; active-set simulation).** Arms, all FG
+otherwise:
+- FB: gain_rule "bar" + row_rule "delta" (the physical fold candidate: a row that learns its group and a gain that
+  reads it, no merging);
+- FBM: FB + merge on, merge_context off, merge_rows "sum" (adds the filing's fold, a scaffold);
+- FGM: FG + the same merge fold (control: the fold under the distance gain; SiblingFold.distance_penalizes_fold
+  predicts the folded memories are turned down in their own contexts, so FGM collapses as FG did).
+Runs: K = 32 (128 registers, bank 768), 512 per combination, seeds 105-108, all three arms; K = 8 (64 registers, bank
+384), 384 per combination, seeds 105, 106, 111, 112 (FG's development seeds, exact kernel: 0.982, 0.990, 0.966,
+0.969, mean 0.977), FB and FBM.
+Expectations:
+- K = 32, FB or FBM: no collapse (last eighth of training within 0.10 of the best eighth) on at least 3 of 4;
+  multi-lit outcomes at most 0.05 of all on at least 3 of 4 (FG: 0.15-0.34); targets >= 0.85 on at least 2 of 4;
+  context cues >= 0.95 on at least 3 of 4.
+- K = 32, FBM: memories for the two targets at most 16 on at least 3 of 4 (FG makes about one per pair).
+- K = 32, FGM: collapses (last eighth more than 0.10 below the best) on at least 3 of 4.
+- K = 8, FB and FBM: mean targets within 0.05 of FG's 0.977, and >= 0.85 on at least 3 of 4 (the fold does no harm
+  where FG works).
+A fold that passes here is development only: claims need fresh seeds, the Gate (gate_life) and stage 2's own world.

@@ -331,6 +331,8 @@ class Filing:
             if getattr(body, "reward_trace", None) is not None:
                 body.reward_trace[merged] = 0.0
             if getattr(body, "ctx_w", None) is not None:
+                if getattr(self, "merge_rows", "keep") == "sum":      # a fold (organism.py, MERGED ROWS)
+                    body.ctx_w[survivor] = body.ctx_w[survivor] + body.ctx_w[merged]
                 body.ctx_w[merged] = 0.0
                 body.ctx_usual[merged] = 0.0
         self.presentations[survivor] = int(self.presentations[survivor]) + int(self.presentations[merged])

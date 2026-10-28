@@ -449,7 +449,15 @@ CONTEXT_MODES = ("drive", "gain")
 #       row's own strength (its synapses' size, from birth). In its own context a memory hears its cue at about full
 #       strength, in a foreign one at about 1 - g|W|; a memory with blended contexts (a short row) at about 1 whatever
 #       comes before. Recruitment when |W| - W.a >= mismatch_bar: a short (blended) row can never reach the bar.
-GAIN_RULES = ("usual", "distance")
+GAIN_RULES = ("usual", "distance", "bar")
+# "bar" (11.117, THE FOLD): the gain reads the row's match r = W.a against a bar theta (`gain_bar`), in three zones:
+#   r >= theta, the slot OWNS this context: lifted toward 1 + g+ (reached at r = 1); r <= -theta, the context is
+#   FOREIGN (the slot has failed here): lowered toward 1 - g (reached at r = -1); in between, UNKNOWN: the neutral gain
+#   n (`gain_neutral`). SiblingFold.lean: same-key siblings light iff gain > bar / D, about 1.01 for the organism
+#   (organism_ceiling), so the distance rule's context-free level (gain 1, for every short or blended row) sits at the
+#   ceiling and every such sibling co-lights; n must sit below it. A row that sums a group of contexts reads high in
+#   all of them (fold_owner), which the distance rule penalizes (distance_penalizes_fold). With failure_home, a slot's
+#   home is h = (r + theta) / (2 theta) clipped to [0, 1].
 # The third version (11.108, after d327's geometry diagnostic; options of the "distance" rule):
 #   `gain_dead` d0: no suppression below a distance d0, then gain 1 - g (distance - d0) / (1 - d0) (clipped at 1 - g),
 #       so the ordinary noise of a memory's own context (distance <= 0.44 at 95% in d327's settled geometry) does not
@@ -476,7 +484,11 @@ GAIN_SPLITS = ("recruit", "crossing")
 #       the memory's answer works and away from those where it fails from its first trials. With the context read
 #       relative to the bells' slow averages (contexts average to about zero), a memory that fails everywhere (a changed
 #       rule) keeps a short row, and one right in some contexts and wrong in others grows a row toward the first.
-ROW_RULES = ("rewarded", "contrastive")
+ROW_RULES = ("rewarded", "contrastive", "delta")
+# "delta" (11.117, the fold's row): a reward moves the row's match in this context toward +1, a failure toward -1:
+#   W <- W + eta (target - W.a) a, eta = `row_rate`, no length cap. The row of a memory rewarded in a group of contexts
+#   and failing elsewhere becomes a separator (the least-mean-squares rule on the bank's readings): about +1 in its
+#   group, -1 where it fails, 0 where it has not been. Every failure writes (as "contrastive"), whatever the confidence.
 # FACILITATION (11.111, way (b) step 2; options of the "distance" rule): `gain_up` g+ and `fit_dead` f0. A slot whose
 #   row FITS the context now (W.a above f0) is also lifted: gain 1 - g excess + g+ (W.a - f0)/(1 - f0), held within
 #   [1 - g, 1 + g+]. A blended row (short, W.a small everywhere) is neither suppressed nor lifted. d331's trace (K = 8):
@@ -514,6 +526,10 @@ SPLIT_ROOMS = ("evict", "spare")
 #   for a specialist failing away from home). d342 (K = 32, 128 registers, split_room "spare"): with the bank full,
 #   9,759 split attempts found no room and each halved its parent's answer; the organism collapsed as in d338.
 SPLIT_NO_ROOMS = ("halve", "keep")
+# MERGED ROWS (DESIGN 11.117, option `merge_rows`; with merge on): "keep" (as before): the survivor keeps its own row
+#   and the merged memory's row is cleared. "sum": the survivor's row becomes the sum of both (ContextCapacity.groupRow):
+#   with merge_context False this FOLDS same-key, same-answer siblings into one memory that owns both groups.
+MERGE_ROWS = ("keep", "sum")
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -750,6 +766,9 @@ class Organism:
     in_use_source = "flag"
     split_room = "evict"
     split_no_room = "halve"
+    gain_bar = 0.5
+    gain_neutral = 0.85
+    row_rate = 0.5
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -774,7 +793,7 @@ class Organism:
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
                  gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
-                 split_no_room="halve"):
+                 split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -891,11 +910,12 @@ class Organism:
         if row_rule not in ROW_RULES or (row_rule == "contrastive" and context_mode != "gain"):
             raise ValueError(f"row_rule must be one of {ROW_RULES} ('contrastive' needs context_mode='gain')")
         self.row_rule = row_rule
-        if gain_up < 0.0 or not 0.0 <= fit_dead < 1.0 or (gain_up > 0.0 and gain_rule != "distance"):
-            raise ValueError("gain_up >= 0 (with gain_rule='distance') and 0 <= fit_dead < 1")
+        if gain_up < 0.0 or not 0.0 <= fit_dead < 1.0 or (gain_up > 0.0 and gain_rule not in ("distance", "bar")):
+            raise ValueError("gain_up >= 0 (with gain_rule 'distance' or 'bar') and 0 <= fit_dead < 1")
         self.gain_up, self.fit_dead = float(gain_up), float(fit_dead)
-        if failure_home not in FAILURE_HOMES or (failure_home != "none" and gain_rule != "distance"):
-            raise ValueError(f"failure_home must be one of {FAILURE_HOMES} ('gate', 'gate_split' need gain_rule='distance')")
+        if failure_home not in FAILURE_HOMES or (failure_home != "none" and gain_rule not in ("distance", "bar")):
+            raise ValueError(f"failure_home must be one of {FAILURE_HOMES} ('gate', 'gate_split' need gain_rule "
+                             "'distance' or 'bar')")
         self.failure_home = failure_home
         if in_use_source not in IN_USE_SOURCES:
             raise ValueError(f"in_use_source must be one of {IN_USE_SOURCES}, not {in_use_source!r}")
@@ -906,6 +926,13 @@ class Organism:
         if split_no_room not in SPLIT_NO_ROOMS:
             raise ValueError(f"split_no_room must be one of {SPLIT_NO_ROOMS}, not {split_no_room!r}")
         self.split_no_room = split_no_room
+        if gain_rule == "bar" and (not 0.0 < gain_bar < 1.0 or not 1.0 - context_gain <= gain_neutral <= 1.0 + gain_up):
+            raise ValueError("gain_rule 'bar' needs 0 < gain_bar < 1 and 1 - context_gain <= gain_neutral <= 1 + gain_up")
+        if not 0.0 < row_rate <= 1.0 or (row_rule == "delta" and context_mode != "gain"):
+            raise ValueError("0 < row_rate <= 1; row_rule 'delta' needs context_mode 'gain'")
+        self.gain_bar, self.gain_neutral, self.row_rate = float(gain_bar), float(gain_neutral), float(row_rate)
+        if merge_rows not in MERGE_ROWS:
+            raise ValueError(f"merge_rows must be one of {MERGE_ROWS}, not {merge_rows!r}")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -947,6 +974,7 @@ class Organism:
         self.filing = Filing(body, self.action_codes)
         self.filing.merge_context = bool(merge_context)      # knock-out switch (DESIGN 11.102)
         self.filing.merge_enabled = bool(merge)               # False: no duplicate merging at all (DESIGN 11.104)
+        self.filing.merge_rows = merge_rows                   # MERGED ROWS above (DESIGN 11.117)
         self.filing.maturity = maturity
         self.filing.collision_test = collision_test
         if gate_rule not in GATE_RULES:
@@ -1048,7 +1076,7 @@ class Organism:
         conf = getattr(self.filing, "confidence", None)
         c_before = {m: (float(conf[m]) if conf is not None else 0.0) for m in slots}
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
-        if getattr(self, "row_rule", "rewarded") == "contrastive" and accepted and not rewarded:
+        if getattr(self, "row_rule", "rewarded") in ("contrastive", "delta") and accepted and not rewarded:
             for m in slots:                       # ROW_RULES above: a failure writes like a reward, with the other sign
                 self._context_write(m, -1.0)
                 self.filing.count_event("context_depressions")
@@ -1701,7 +1729,13 @@ class Organism:
         match = body.ctx_w @ a                              # own bells are zero in every row
         self._gain_match = match
         g = self.context_gain
-        if getattr(self, "gain_rule", "usual") == "distance":
+        if getattr(self, "gain_rule", "usual") == "bar":          # THE FOLD (GAIN_RULES above)
+            theta, n, up = self.gain_bar, self.gain_neutral, self.gain_up
+            lift = np.clip((match - theta) / (1.0 - theta), 0.0, 1.0)
+            drop = np.clip((-match - theta) / (1.0 - theta), 0.0, 1.0)
+            slot_gain = n + (1.0 + up - n) * lift - (n - (1.0 - g)) * drop
+            self._gain_home = np.clip((match + theta) / (2.0 * theta), 0.0, 1.0)
+        elif getattr(self, "gain_rule", "usual") == "distance":
             self._gain_distance = np.linalg.norm(body.ctx_w, axis=1) - match       # |W| - W.a >= 0
             d0 = getattr(self, "gain_dead", 0.0)
             excess = np.maximum(self._gain_distance - d0, 0.0) / (1.0 - d0)
@@ -1736,6 +1770,10 @@ class Organism:
             if getattr(self, "imprint", "all") == "recruited" and not self._recruiting:
                 return                            # born for a new cue: no row yet (IMPRINT above)
             W = a.copy()
+        elif getattr(self, "row_rule", "rewarded") == "delta":       # the fold's row (ROW_RULES above), no length cap
+            target = 1.0 if scale > 0.0 else -1.0
+            body.ctx_w[m] = W + self.row_rate * (target - float(W @ a)) * a
+            return
         elif scale > 0.0 or getattr(self, "row_rule", "rewarded") == "contrastive":
             W = self.context_leak * W + (1.0 - self.context_leak) * scale * a
         else:
@@ -1746,7 +1784,11 @@ class Organism:
     def _home(self, m):
         """HOME-GATED FAILURE (FAILURE_HOMES above): how much this trial's context is slot m's home, h = 1 - min(excess,
         1), from the excess held at the cue's onset; 1 without the option."""
-        if getattr(self, "failure_home", "none") == "none" or getattr(self, "_gain_distance", None) is None:
+        if getattr(self, "failure_home", "none") == "none":
+            return 1.0
+        if getattr(self, "gain_rule", "usual") == "bar":
+            return 1.0 if getattr(self, "_gain_home", None) is None else float(self._gain_home[m])
+        if getattr(self, "_gain_distance", None) is None:
             return 1.0
         d0 = getattr(self, "gain_dead", 0.0)
         excess = max(float(self._gain_distance[m]) - d0, 0.0) / (1.0 - d0)
@@ -1757,6 +1799,8 @@ class Organism:
         a usual match) or |W| - W.a ("distance")."""
         if getattr(self, "gain_rule", "usual") == "distance":
             return float(self._gain_distance[m])
+        if getattr(self, "gain_rule", "usual") == "bar":
+            return -float(self._gain_match[m])
         u = float(self.body.ctx_usual[m])
         return u - float(self._gain_match[m]) if u > 0.0 else -1.0
 
