@@ -1,0 +1,50 @@
+== FG_K8_105: K 8, 64 registers, 6144 target trials, bank full at target trial never
+  before the bank fills: 6144 trials, rewarded 0.81, multi-lit 0.000, none-lit 0.000; extra lit slots 0: sibling 0.00, other target 0.00, context cue 0.00, unkeyed 0.00
+    routed slots: gain median 1.11, |W| median 0.77
+  quarter 1: rewarded 0.50, multi-lit 0.000, none-lit 0.001, in use 21
+  quarter 2: rewarded 0.80, multi-lit 0.000, none-lit 0.001, in use 26
+  quarter 3: rewarded 0.95, multi-lit 0.000, none-lit 0.000, in use 27
+  quarter 4: rewarded 0.98, multi-lit 0.000, none-lit 0.000, in use 27
+  bank readings (per-context means): |overlap| between contexts max 0.136, p99 0.136, mean -0.117; same class mean -0.117, other class mean -0.117; mean length of the per-context means 0.70 (1 = every trial the same)
+  ContextCapacity group bar for groups of 2: (2m - 1) mu = 0.41 (needs < 1)
+  measured group-row margins by class (min member read - max non-member read): +1.09 +1.10 +1.07 +1.10
+  single trials: overlap with own context's mean median 0.71, with the best other context's median 0.14; own above every other on 1.00
+== FG_K16_105: K 16, 64 registers, 12288 target trials, bank full at target trial never
+  before the bank fills: 12288 trials, rewarded 0.59, multi-lit 0.002, none-lit 0.000; extra lit slots 24: sibling 1.00, other target 0.00, context cue 0.00, unkeyed 0.00
+    siblings: gain >= 1.0 0.25 (median 0.89); |W| < 0.6 0.33 (median 0.63); W.a median 0.13; answer right for the pair 0.79
+    routed slots: gain median 1.00, |W| median 0.62
+  quarter 1: rewarded 0.30, multi-lit 0.000, none-lit 0.001, in use 35
+  quarter 2: rewarded 0.51, multi-lit 0.000, none-lit 0.000, in use 49
+  quarter 3: rewarded 0.75, multi-lit 0.003, none-lit 0.000, in use 50
+  quarter 4: rewarded 0.79, multi-lit 0.004, none-lit 0.000, in use 54
+  bank readings (per-context means): |overlap| between contexts max 0.075, p99 0.067, mean -0.054; same class mean -0.055, other class mean -0.053; mean length of the per-context means 0.71 (1 = every trial the same)
+  ContextCapacity group bar for groups of 4: (2m - 1) mu = 0.52 (needs < 1)
+  measured group-row margins by class (min member read - max non-member read): +1.02 +0.96 +0.99 +0.98
+  single trials: overlap with own context's mean median 0.73, with the best other context's median 0.21; own above every other on 1.00
+== FG_K32_105: K 32, 128 registers, 24576 target trials, bank full at target trial never
+  before the bank fills: 24576 trials, rewarded 0.39, multi-lit 0.009, none-lit 0.000; extra lit slots 320: sibling 0.80, other target 0.00, context cue 0.20, unkeyed 0.00
+    siblings: gain >= 1.0 0.18 (median 0.93); |W| < 0.6 0.65 (median 0.50); W.a median -0.00; answer right for the pair 0.30
+    routed slots: gain median 1.00, |W| median 0.46
+  quarter 1: rewarded 0.27, multi-lit 0.000, none-lit 0.000, in use 68
+  quarter 2: rewarded 0.35, multi-lit 0.001, none-lit 0.000, in use 76
+  quarter 3: rewarded 0.43, multi-lit 0.004, none-lit 0.000, in use 83
+  quarter 4: rewarded 0.49, multi-lit 0.031, none-lit 0.000, in use 94
+  bank readings (per-context means): |overlap| between contexts max 0.091, p99 0.046, mean -0.024; same class mean -0.022, other class mean -0.024; mean length of the per-context means 0.67 (1 = every trial the same)
+  ContextCapacity group bar for groups of 8: (2m - 1) mu = 1.36 (needs < 1)
+  measured group-row margins by class (min member read - max non-member read): +0.96 +0.96 +0.84 +0.89
+  single trials: overlap with own context's mean median 0.71, with the best other context's median 0.23; own above every other on 0.97
+== FG_K32_106: K 32, 128 registers, 24576 target trials, bank full at target trial 21796
+  before the bank fills: 21796 trials, rewarded 0.46, multi-lit 0.020, none-lit 0.002; extra lit slots 5098: sibling 0.52, other target 0.44, context cue 0.04, unkeyed 0.00
+    siblings: gain >= 1.0 0.35 (median 0.97); |W| < 0.6 0.84 (median 0.49); W.a median 0.03; answer right for the pair 0.26
+    routed slots: gain median 1.00, |W| median 0.47
+  after: 2780 trials, rewarded 0.25, multi-lit 0.737, none-lit 0.058; extra lit slots 27386: sibling 0.69, other target 0.31, context cue 0.00, unkeyed 0.00
+    siblings: gain >= 1.0 0.39 (median 0.98); |W| < 0.6 0.97 (median 0.46); W.a median 0.03; answer right for the pair 0.26
+    routed slots: gain median 1.00, |W| median 0.45
+  quarter 1: rewarded 0.32, multi-lit 0.000, none-lit 0.000, in use 71
+  quarter 2: rewarded 0.47, multi-lit 0.000, none-lit 0.000, in use 88
+  quarter 3: rewarded 0.55, multi-lit 0.021, none-lit 0.000, in use 95
+  quarter 4: rewarded 0.41, multi-lit 0.385, none-lit 0.034, in use 127
+  bank readings (per-context means): |overlap| between contexts max 0.040, p99 0.035, mean -0.025; same class mean -0.026, other class mean -0.025; mean length of the per-context means 0.72 (1 = every trial the same)
+  ContextCapacity group bar for groups of 8: (2m - 1) mu = 0.59 (needs < 1)
+  measured group-row margins by class (min member read - max non-member read): +0.96 +0.99 +0.99 +0.96
+  single trials: overlap with own context's mean median 0.73, with the best other context's median 0.23; own above every other on 1.00

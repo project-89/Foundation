@@ -11714,3 +11714,34 @@ Expectations:
 - K = 8, FB and FBM: mean targets within 0.05 of FG's 0.977, and >= 0.85 on at least 3 of 4 (the fold does no harm
   where FG works).
 A fold that passes here is development only: claims need fresh seeds, the Gate (gate_life) and stage 2's own world.
+
+**d345a outcome, four of five traces (run-55cec4951; the exact K = 32 run is still going; report in
+studies/d345_fold/d345a_report.txt; the traces, 3.7-5.9 MB JSON and 18 MB npz each, stay in the snapshot).** The runs
+paused while the Mac was on battery (10:09-13:44) and ran after.
+
+| trace | target trials rewarded | bank full at | multi-lit before / after the fill | winners: gain, \|W\| (medians) |
+|---|---|---|---|---|
+| K = 8, 105 | 0.81 | never | 0.000 / - | 1.11, 0.77 |
+| K = 16, 105 | 0.59 | never | 0.002 / - | 1.00, 0.62 |
+| K = 32, 105 | 0.39 | never (94 of 128 at the end) | 0.009 / - | 1.00, 0.46 |
+| K = 32, 106 | 0.46 before, 0.25 after | target trial 21,796 of 24,576 | 0.020 / 0.737 | 1.00, 0.47 |
+
+Against the expectations (K = 32, before the fill):
+- H1, extra lit slots that are same-target siblings: 0.80 (105), 0.52 (106: 0.44 keyed to the OTHER target). Met on
+  one of two.
+- H2, siblings at onset gain >= 1.0: 0.18 and 0.35 (medians 0.93, 0.97). NOT MET.
+- H3, multi-lit >= 0.05 before the fill: 0.009 and 0.020. NOT MET. At K = 8 it stays below 0.01 (0.000): met.
+- H4, co-lit siblings with |W| < 0.6: 0.65 and 0.84. Met.
+
+The bank's readings: overlaps between different contexts' mean readings are small (p99 0.035-0.067, max 0.04-0.14;
+the smoke test's 0.47 was the slow averages not yet adapted). A single trial's reading is closest to its own context's
+mean on 97-100% of trials. Group rows by class separate with measured margins +0.84 to +1.10 at K = 32 (the worst-case
+bound (2m - 1) mu is 0.59 on seed 106 and 1.36 on 105, which has one outlying pair).
+
+**Reading.** The sibling hypothesis as preregistered is NOT supported: before the bank fills, co-lighting is rare
+(1-2% of outcomes). It explodes after the fill (seed 106: 74% of outcomes), so it is how the collapse spreads, not
+what starts it. What differs before the fill is specialization. At K = 32 the winning memories carry short rows
+(median |W| 0.46) at gain 1.00, context-free, and learning is slow (39-46% rewarded over 384 per combination, against
+81% at K = 8, where winners have |W| 0.77 and gain 1.11). The context is in the bank (clean, separable readings); FG's
+leaky rows and distance gain do not turn it into specialists when each memory meets many contexts. That is the change
+d345b tests: delta rows learn group membership from the same readings, and the bar gain reads it.
