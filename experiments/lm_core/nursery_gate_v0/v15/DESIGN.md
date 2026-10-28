@@ -11295,6 +11295,15 @@ stage 2's world, met. **New at K = 16: the physical audit's in-use check failed 
 both, so another path grows a spare's key trace without filing it (the leading suspect: a tuning window tunes every
 lit slot, a lit spare included). Traced next (inuse_probe.py). It matters for any claim at K >= 16: there the flag the
 novelty race reads would no longer be the slots' own physics.
+**Traced (inuse_probe.py, HX K = 8 seed 106, d333's run replayed bit for bit):** the first disagreement is at pair 4784,
+a split: the split's tuning window tuned five slots at once (tune_multi), and one of them, slot 32, a spare the race
+did not file, had its key trace grown from its birth size 2.4 to 217 while its flag stayed "not in use". The tuning
+window writes every LIT slot's key (the physics: the Hebbian trace has no address), but the filing marks only the
+race's winner; a novelty race among spares can leave several lit. So the flag is a harness cache that misses
+physically written keys. d335 shows it at K = 8 too (FG seed 106: 8,558 of its checks; FGS: 0). The faithful
+reading is the key trace itself ("in use" = the trace has grown), which would also file the accidental copies (a
+mechanism change, to be tested on its own). d336's preregistered C6 audits stage 2's world and the Gate, where no
+disagreement has appeared; its K-context runs' counts are reported as an observation.
 
 **d334 traces (development, diagnosis; studies/d334_k16/trace, onset.py, stall_probe.py).** Bit-identical replays of F2
 at K = 8, 384 per combination: seed 111 (0.68, slow start) and 109 (0.99). In both, most children stay in their birth
@@ -11361,3 +11370,43 @@ CrossingScaling's 20 p^3 without the gate). `gate_between`: the gated law lies b
 ungated law. Note for the physical audit: the implementation's (1 - eta h) c equals the units' flow with the channel
 open for time h ((1 - eta)^h c, ConfidenceSurpriseUnits) at h = 0 and 1 and is within 0.014 c of it between; d335 and
 d336 run the implementation's form as committed.
+
+## 11.115 Speed, and stage 2 at 16 and 32 contexts per cue (d337 done; d338 expectations committed before the run)
+
+**d337, speed (studies/d337_speed; dynamics.py).** The step loop's sums were reorganized so the compiler vectorizes
+them, with every sum still accumulated term by term in the same order. The coupling blocks are transposed and split
+into real and imaginary parts, the inner loops run over the receiving units, answer columns that are exactly zero are
+skipped, clip tests use a safe squared bound, and the bank gate is computed once per slot. The results are bit for
+bit the same (974 kernel calls compared bitwise, the twin suite 15 passed, HX K = 2 seed 105 identical to d331) and
+about 2.2x faster per training pair (0.22 -> 0.10 s at 64 registers; 0.18 s at 128, 0.35 s at 256: linear in
+registers). An opt-in reassociating kernel gains only 6-15% more, so it is not used. Window timing (K = 8 F2): the
+race's eventual winner leads for good by about step 10 of its window, and about 42% of all training steps come after
+their window's outcome is fixed: a reaction-time window (stop when the outcome is settled) is the next lever, a model
+change to be tested on its own. d336 runs from a snapshot that includes this kernel: same results, half the time.
+
+**d338 (development, no claim; studies/d338_scale/run_d338.sh).** The arm d335's rule chose, on the K-context world:
+K = 16 with 64 registers, 768 pairs per combination (as d334's F2); K = 32 with 128 registers (bank 768), 512 per
+combination. Seeds 105-108. The question: does home-gated failure keep the pairs per combination to criterion flat
+as K grows (HomeGatedFailure: a specialist's split rate no longer depends on K), or do they keep doubling (F2: 134,
+253 at K = 4, 8; 630-695 where reached at K = 16)? Expectations:
+- K = 16: >= 0.85 on at least 3 of 4; pairs per combination to 0.9 below F2's at K = 16 on every seed that reaches it
+  (F2: 630, 695, never, never), and within 2x of the arm's own K = 8 values (d335).
+- K = 32: >= 0.85 on at least 3 of 4 within 512; memories for the targets about 2K (about 64); slots in use below 128.
+- If pairs per combination keep doubling, K = 32 falls below 0.85 at 512 with its curve still rising.
+- Reported: in-use mismatches (d334 found them at K = 16 with 64 registers nearly full), nulls, context cues.
+
+**d335 outcome (development; run-8be1086f3, 23:09-00:31; the rule applied once, choose_d335.py).**
+
+| arm | K = 8 targets (105, 106, 111, 112) | mean | pairs per combination to 0.9 | stage 2's world (105-108) | Gate 101-104 | qualifies |
+|---|---|---|---|---|---|---|
+| F2 | 0.984 0.992 0.682 0.839 | 0.874 | 245, 258, never, never | 0.990 0.823 0.969 0.948 | R1-R5 4/4, controls <= 0.39 | no (K = 8 2/4) |
+| FG | 0.982 0.990 0.966 0.969 | 0.977 | 220, 130, 239, 294 | 0.969 0.948 0.969 0.885 | R1-R5 4/4, A after B 1.000, hops 1.000, controls <= 0.33 | **yes** |
+| FGS | 0.984 0.995 0.844 0.982 | 0.951 | 171, 124, 260, 216 | the same as FG | R1-R4 4/4, **R5 2/4** | no (Gate R5) |
+
+**The rule chose FG** (failure_home "gate"). Against the expectations: FG and FGS reach 0.85 on the slow seeds (FG
+both, FGS 112 only: 111 at 0.844, over-splitting, 38 slots in use), met for FG; fewer pairs to 0.9 than F2 on every
+seed, met for both; FGS at least as fast as FG, met on three of four seeds; stage 2's world and the Gate about F2's,
+met for FG, NOT for FGS (R5 2/4: splitting on a foreign crossing without the recency guard costs the Gate's R5,
+which 11.104's knock-outs named the recency guard's job). FG and FGS give identical results on stage 2's world (the
+foreign split never fired there). In-use disagreements in the K-context runs: FG seed 106 8,558, the others 0 (cause
+above, d334's trace). d336 runs FG from a snapshot that includes d337's kernel (bit-identical).

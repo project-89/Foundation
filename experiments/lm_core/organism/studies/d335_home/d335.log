@@ -1,0 +1,72 @@
+2026-10-27 23:08:57 d335 starting
+2026-10-28 00:13:15 worlds done
+16 jobs, 0 already done, 16 to run, 7 workers
+done FGS_R64_W64_controls_101.json (174.6s)
+done FG_R64_W64_controls_101.json (175.0s)
+done FGS_R64_W64_controls_103.json (175.8s)
+done FG_R64_W64_controls_103.json (176.0s)
+done FG_R64_W64_controls_104.json (176.7s)
+done FG_R64_W64_controls_102.json (176.8s)
+done FGS_R64_W64_controls_102.json (176.9s)
+done FGS_R64_W64_controls_104.json (171.8s)
+done FG_R64_W64_life_102.json (458.1s)
+done FG_R64_W64_life_103.json (458.8s)
+done FG_R64_W64_life_101.json (460.3s)
+done FGS_R64_W64_life_102.json (458.5s)
+done FG_R64_W64_life_104.json (459.1s)
+done FGS_R64_W64_life_101.json (459.7s)
+done FGS_R64_W64_life_103.json (451.0s)
+done FGS_R64_W64_life_104.json (435.3s)
+summary (mean [min-max] over seeds):
+  FG controls                        4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.285 [0.243-0.319]
+  FG life                            4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+  FGS controls                       4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.253 [0.194-0.319]
+  FGS life                           4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+== FG
+== FG ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.12, 0.11, 0.11, 0.58] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.24, 0.32, 0.26, 0.32] shuffled B [0.29, 0.28, 0.28, 0.24]
+== FGS
+== FGS ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 2/4 seeds pass -> fails
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 0.21, 0.25, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 0.29, 0.29, 1.0] old [0.0, 0.29, 0.21, 0.0]
+        chain in life direct [0.12, 0.04, 0.06, 0.58] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.24, 0.19, 0.26, 0.32] shuffled B [0.29, 0.36, 0.19, 0.24]
+== the choice rule (DESIGN 11.114)
+== F2
+  K = 8 targets 0.984 0.992 0.682 0.839 (mean 0.874); pairs per combination to 0.9 245 258 never never
+  world targets 0.990 0.823 0.969 0.948, P/Q min 1.000, nulls max 0.552
+  Gate R1-R5 [4, 4, 4, 4, 4]/4, A after B min 1.000, hops min 1.000, largest control 0.389
+    K = 8 targets >= 0.85 on >= 3/4: NO
+    world targets >= 0.85 on >= 3/4, P/Q >= 0.95 every seed, nulls <= 0.70: yes
+    Gate R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55: yes
+== FG
+  K = 8 targets 0.982 0.990 0.966 0.969 (mean 0.977); pairs per combination to 0.9 220 130 239 294
+  world targets 0.969 0.948 0.969 0.885, P/Q min 1.000, nulls max 0.510
+  Gate R1-R5 [4, 4, 4, 4, 4]/4, A after B min 1.000, hops min 1.000, largest control 0.333
+    K = 8 targets >= 0.85 on >= 3/4: yes
+    world targets >= 0.85 on >= 3/4, P/Q >= 0.95 every seed, nulls <= 0.70: yes
+    Gate R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55: yes
+== FGS
+  K = 8 targets 0.984 0.995 0.844 0.982 (mean 0.951); pairs per combination to 0.9 171 124 260 216
+  world targets 0.969 0.948 0.969 0.885, P/Q min 1.000, nulls max 0.510
+  Gate R1-R5 [4, 4, 4, 4, 2]/4, A after B min 1.000, hops min 1.000, largest control 0.361
+    K = 8 targets >= 0.85 on >= 3/4: yes
+    world targets >= 0.85 on >= 3/4, P/Q >= 0.95 every seed, nulls <= 0.70: yes
+    Gate R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55: NO
+CHOICE: {"chosen": "FG", "extra": {"context_mode": "gain", "gain_split": "crossing", "gain_rule": "distance", "imprint": "recruited", "context_gain": 0.4, "context_leak": 0.7, "gain_dead": 0.4, "gain_up": 0.4, "fit_dead": 0.3, "failure_home": "gate"}, "k8_mean": 0.9765625, "pairs_to_0.9": 220.703125, "qualifiers": ["FG"]}
+2026-10-28 00:31:06 d335 finished
