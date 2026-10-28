@@ -101,6 +101,19 @@ class Substrate:
     kernel: str | None = None                  # which step loop runs: None = dynamics.KERNEL ("exact" unless the
     #                                            environment sets ORGANISM_KERNEL); "fast" is NOT bit-identical
     #                                            (dynamics.py, KERNEL)
+    sparse: bool | None = None                 # active-set runs (dynamics.py, ACTIVE-SET RUNS; NOT bit-identical):
+    #                                            None = dynamics.SPARSE (off unless ORGANISM_SPARSE=1)
+    sparse_top: int = 8                        # ... the active set: the registers with the most power, this many,
+    sparse_power: float = 0.25                 # every register with power above this x lit_threshold,
+    sparse_match: float = 0.18                 # every unquenched register whose key matches the senses this well,
+    sparse_answered: bool = False              # every register with an answer (if True),
+    sparse_keep: np.ndarray | None = None      # and these registers
+    sparse_segment: int = 16                   # steps per piece while a competition is undecided (all simulated)
+    sparse_mean_field: bool = True             # the quiet registers' push on the senses as a mean field
+    sparse_noise: str | None = None            # None = dynamics.SPARSE_NOISE; "aligned": every unit's noise drawn
+    #                                            (streams as the plain run); "reduced": fewer draws, quiet bells in
+    #                                            closed form (dynamics.py, ACTIVE-SET RUNS)
+    sparse_log: list | None = None             # after an active-set run: (step, registers simulated) per piece
 
     @property
     def key_length(self) -> float:

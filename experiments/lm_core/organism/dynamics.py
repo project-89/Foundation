@@ -139,6 +139,41 @@ The step loop below is compiled to machine code by numba, which is why it is wri
 instead of matrix operations. Random noise is drawn in advance, CHUNK steps at a time, from the generator given. The
 order of the draws is exactly the order the v15 code used, so that results are bit-for-bit v15's.
 
+ACTIVE-SET RUNS (opt-in: substrate.sparse, or ORGANISM_SPARSE=1; off by default; NOT bit-identical; 2026-10-28)
+---------------------------------------------------------------------------------------------------------------
+In a presentation only a few registers are lit, yet every register is simulated every step, so the cost grows with
+the number of registers. An active-set run simulates every register only until a competition is decided, and then
+only an ACTIVE SET of registers:
+  - runs without a cue, or with the senses decoupled (the gaps), simulate every register, as the plain run does: they
+    are short, and they reset the registers' states the way the plain path does;
+  - a run with a cue simulates every register, substrate.sparse_segment steps at a time, for as long as no register
+    is lit; from the first moment one is lit (at once, in recalls and learning runs, which begin with the winner
+    lit), it simulates only the active set for the rest of the run:
+        every register with power above sparse_power x LIT_THRESHOLD,
+        the sparse_top registers with the most power,
+        every register whose key matches the present sensory state at least sparse_match (the key match the
+          feedforward inhibition uses; its floor is 0.2, so registers outside the set add (almost) no feedforward
+          inhibition), unless quenched (excitability offset <= SPARSE_QUENCHED),
+        with sparse_answered, every register with an answer (nonzero couplings to the mouth),
+        the registers in substrate.sparse_keep, if given.
+Registers outside the set are QUIET. They are not simulated, cannot light (if one would have won, the run differs: a
+MISSED WINNER), add no feedforward inhibition (registers below the match floor add none anyway) and do not push the
+mouth (a quiet register with an answer would leak a little onto it; sparse_answered keeps such registers simulated);
+their bells see a closed channel (g = 0), which is what an unlit slot sees anyway. Their push on the senses is kept,
+as a MEAN FIELD (_quiet_field; sparse_mean_field, on by default): it is many small pushes that add up, and the senses
+a cue leaves blank take their phases from it. Each quiet unit is taken to sit at the fixed point of its own linear
+step under its key's drive, the senses feel the sum of those units' pushes (a fixed width x width matrix per piece),
+and at the end of the piece the quiet units are set to those fixed points (otherwise they keep their state: they are
+not zeroed). The noise of every unit is still drawn (and the quiet units' draws discarded), so the generators'
+streams are the same as in the plain path: an active-set run differs from the plain run only by these
+approximations.
+With substrate.sparse_noise = "reduced" the run also draws less: only the simulated units' noise, no bank noise while
+the bank is held (the learning rule's measurement runs), and the bells of quiet slots are advanced in closed form, once
+per piece (z <- a^n z + noise of the summed variance, a = 1 - dt rate: exact in distribution, since they see g = 0).
+And the gaps (decoupled runs) simulate only the registers with power: every other register is on its own there, and is
+redrawn at the gap's end from a lone unit's stationary distribution (_thermalize).
+The generators' streams then differ from the plain path's: such a run can only agree with it statistically.
+
 The loop's sums are organized for speed without changing a bit of their arithmetic (_steps, HOW THE SUMS ARE
 ORGANIZED; 2026-10-27: about 2.2 times faster per learning trial of the F2 context world, the same results bit for
 bit). Two switches, both off by default: KERNEL = "fast" (a reassociating build of the same loop, NOT bit-identical)
@@ -156,7 +191,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from numba import njit
 
-from .body import AMP_MAX, CLAMP, DT, TEMP
+from .body import AMP_MAX, CLAMP, DT, EXCITABILITY_HIDDEN, TEMP
 
 CHUNK = 512          # steps of noise drawn at once: bounds the memory used, without changing the order of the draws
 
@@ -176,6 +211,14 @@ FAST_MATH = {"contract", "reassoc", "nsz", "arcp"}
 NOISE_THREAD = os.environ.get("ORGANISM_NOISE_THREAD", "0") == "1"
 NOISE_THREAD_CHUNK = 64
 
+# Active-set runs (ACTIVE-SET RUNS above): the defaults for substrates whose `sparse` / `sparse_noise` are None. Off by
+# default; ORGANISM_SPARSE=1 (or "aligned") switches them on, ORGANISM_SPARSE=reduced on with sparse_noise "reduced".
+SPARSE = os.environ.get("ORGANISM_SPARSE", "0") in ("1", "aligned", "reduced")
+SPARSE_NOISE = "reduced" if os.environ.get("ORGANISM_SPARSE", "0") == "reduced" else "aligned"
+QUIET_RELAX = 0.05         # the quiet registers' mean field counts only units that settle within about 20 steps
+SPARSE_QUENCHED = -4.0     # an excitability offset at or below this (a rejected or branch-quenched register) cannot
+#                            light: the key-match rule does not add such a register to the active set
+
 
 @njit(cache=True, nogil=True)
 def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
@@ -188,7 +231,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            bank_channel, bank_reg, bank_scale, bank_heat, bank_hold, use_context, hidden_from_bank, context_read,
            context_trace, context_length, context_plastic, bank_mean,
            sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t, mouth_from_mouth_t,
-           answer_columns, answer_rows):
+           answer_columns, answer_rows, sensory_from_sensory_t, use_sensory_from_sensory):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -241,6 +284,8 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
         hidden_from_sensory_t[0 or 1, j, k]   ... of hidden_from_sensory[k, j]
         hidden_from_mouth_t[0 or 1, j, r]     ... of hidden_from_mouth[answer_rows[r], j]
         mouth_from_mouth_t[0 or 1, j, i]      ... of mouth_from_mouth[i, j]
+    With use_sensory_from_sensory (active-set runs only: run, ACTIVE-SET RUNS) the sensory units also feel
+    sum_j E[i, j] w_j, E the quiet registers' mean field (sensory_from_sensory_t[0 or 1, j, i]: E[i, j]'s parts).
     The two answer blocks keep only the hidden units whose answer couplings are not all zero (answer_columns: the
     columns of mouth_from_hidden, answer_rows: the rows of hidden_from_mouth). A register has no answer until it has
     learned one (body.py, BIRTH), and an exact zero coupling adds an exact zero to a sum, which never changes it (a
@@ -361,6 +406,20 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                         ci = sensory_from_hidden_t[1, k, i]
                         sum_re[i] += cr * hr - ci * hi
                         sum_im[i] += cr * hi + ci * hr
+                for i in range(n_sensory):
+                    push[i] += complex(sum_re[i], sum_im[i])
+            if use_sensory_from_sensory:                                         # quiet registers' mean field
+                for i in range(n_sensory):
+                    sum_re[i] = 0.0
+                    sum_im[i] = 0.0
+                for j in range(n_sensory):
+                    sr = state[b, j].real
+                    si = state[b, j].imag
+                    for i in range(n_sensory):
+                        cr = sensory_from_sensory_t[0, j, i]
+                        ci = sensory_from_sensory_t[1, j, i]
+                        sum_re[i] += cr * sr - ci * si
+                        sum_im[i] += cr * si + ci * sr
                 for i in range(n_sensory):
                     push[i] += complex(sum_re[i], sum_im[i])
             if use_mouth_from_hidden:                                            # hidden -> mouth (the answers)
@@ -593,13 +652,198 @@ def _noise_worker():
     return _noise_pool
 
 
-def _draw_noise(rng, bank_rng, n, n_copies, n_units, n_bank, mouth, mouth_scale):
-    """n steps of the run's noise, drawn exactly as the run's loop draws them (see run)."""
+def _draw_noise(rng, bank_rng, n, n_copies, n_units, n_bank, mouth, mouth_scale, columns=None):
+    """n steps of the run's noise, drawn exactly as the run's loop draws them (see run). With `columns`, the noise of
+    n_units units is drawn and only those columns are kept (_run, draw_all)."""
     noise = rng.standard_normal((n, 2, n_copies, n_units))
     bank_noise = bank_rng.standard_normal((n, 2, n_copies, n_bank)) if bank_rng is not None else None
     if mouth_scale != 1.0:
         noise[:, :, :, mouth] *= mouth_scale
+    if columns is not None:
+        noise = np.ascontiguousarray(noise[:, :, :, columns])
     return noise, bank_noise
+
+
+def _adapt_bank_mean(substrate, steps, adapt):
+    """The bells' slow averages after a run of `steps` steps (stage 2's adaptation, 11.98)."""
+    alpha = 1.0 - math.exp(-steps * DT * float(substrate.bank_adapt_rate))
+    substrate.bank_mean = adapt + alpha * (substrate.bank_state[0] - adapt)
+
+
+def _sparse_on(substrate):
+    flag = getattr(substrate, "sparse", None)
+    return SPARSE if flag is None else bool(flag)
+
+
+def _register_power(substrate):
+    """Each register's power (the sum of |w|^2 over its units), from the substrate's state (first copy)."""
+    body = substrate.body
+    hidden = substrate.state[0, body.first_hidden:]
+    return (hidden.real ** 2 + hidden.imag ** 2).reshape(body.registers, -1).sum(axis=1)
+
+
+def _active_set(substrate, excitability_offset, cue_drive=True):
+    """The registers an active-set run simulates from now on (ACTIVE-SET RUNS above), sorted."""
+    body = substrate.body
+    n_registers, first_hidden, width = body.registers, body.first_hidden, body.width
+    per_register = (body.n_units - first_hidden) // n_registers
+    power = _register_power(substrate)
+    active = power > float(getattr(substrate, "sparse_power", 0.25)) * substrate.lit_threshold
+    top = int(getattr(substrate, "sparse_top", 8))
+    if top > 0:
+        active[np.argsort(-power, kind="stable")[:top]] = True
+    floor = float(getattr(substrate, "sparse_match", 0.18))
+    if cue_drive and substrate.sensory_hidden_scale != 0.0 and floor < 1.0:
+        senses = substrate.state[0, :width]
+        keys = body.C[first_hidden:, :width]
+        match = (np.abs(keys @ senses) / (np.linalg.norm(keys, axis=1) * np.linalg.norm(senses) + 1e-12)).reshape(
+            n_registers, per_register).mean(axis=1)
+        quenched = (np.zeros(n_registers, dtype=bool) if excitability_offset is None else
+                    np.asarray(excitability_offset)[first_hidden::per_register][:n_registers] <= SPARSE_QUENCHED)
+        active |= (match >= floor) & ~quenched
+    if getattr(substrate, "sparse_answered", False):
+        answers = body.C[width:first_hidden, first_hidden:]
+        active |= np.any(answers != 0, axis=0).reshape(n_registers, per_register).any(axis=1)
+    keep = getattr(substrate, "sparse_keep", None)
+    if keep is not None:
+        active[np.asarray(keep, dtype=np.int64)] = True
+    return np.flatnonzero(active)
+
+
+def _thermalize(substrate, simulated, excitability_offset, steps, rng):
+    """After a decoupled run (a gap) in a reduced active-set run: each hidden unit of a register that was not simulated
+    is redrawn from the stationary distribution of a lone unit at its excitability (the linear part of its drift):
+    a complex normal with variance T / kappa in each part, kappa = -(EXCITABILITY_HIDDEN + offset), if the run was
+    long enough to forget where it started (kappa x duration >= 4: e^-4 of the old state left); otherwise the unit
+    keeps its state. (Left out: the cubic and quintic terms, |w|^2 of order T / kappa, and any coupling inside the
+    register.) Draws from `rng` (the stream differs from the plain run's anyway in reduced runs)."""
+    body = substrate.body
+    first_hidden, n_registers = body.first_hidden, body.registers
+    per_register = (body.n_units - first_hidden) // n_registers
+    quiet = np.ones(n_registers, dtype=bool)
+    quiet[np.asarray(simulated, dtype=np.int64)] = False
+    units = (first_hidden + np.flatnonzero(quiet)[:, None] * per_register + np.arange(per_register)[None, :]).ravel()
+    if units.size == 0:
+        return
+    offset = np.zeros(units.size) if excitability_offset is None else np.asarray(excitability_offset)[units]
+    kappa = -(EXCITABILITY_HIDDEN + offset)
+    forgets = kappa * steps * DT >= 4.0
+    units, kappa = units[forgets], kappa[forgets]
+    temperature = TEMP * float(getattr(substrate, "temperature_scale", 1.0))
+    draw = rng.standard_normal((2, units.size))
+    state = substrate.state.copy()
+    state[0, units] = np.sqrt(temperature / kappa) * (draw[0] + 1j * draw[1])
+    substrate.state = state
+
+
+def _quiet_field(substrate, simulated, excitability_offset):
+    """THE QUIET REGISTERS' MEAN FIELD (active-set runs; ACTIVE-SET RUNS above). A quiet register's units are strongly
+    inhibited once a register is lit (dt x inhibition of order 0.4: they settle within a few steps), so each sits near
+    the fixed point of its own linear step, driven by its key:
+        h_k = c_k (key_k . senses),   c_k = dt q / (1 - (1 + dt a_k) q),   q = exp(-dt inh_k)
+    (a_k: its excitability with this run's offset; inh_k: the frozen field if one is set, otherwise the lateral and
+    feedforward inhibition at the present state; the cubic and quintic terms, of order |h|^2 ~ 0.01, the noise and the
+    within-register bonds are left out; so are the mouth's terms: a quiet register with an answer pushes the mouth,
+    which is left out unless sparse_answered keeps such registers simulated). Only units that settle fast count: a unit
+    whose step shrinks it by less than QUIET_RELAX (1 - (1 + dt a) q < QUIET_RELAX: a time constant above about 20
+    steps, as when the first winner has only just lit and inhibits little) is left out of E and keeps its state.
+    Returns (E, units, coefficient, keys) for the quiet units that settle fast, from the present state: E = sum over
+    them of (their push on the senses) c_k (their key), the (width, width) matrix the step loop adds to the senses'
+    push (None without feedback), and what is needed to set them at their fixed points."""
+    body = substrate.body
+    n_registers, first_hidden, width = body.registers, body.first_hidden, body.width
+    per_register = (body.n_units - first_hidden) // n_registers
+    quiet = np.ones(n_registers, dtype=bool)
+    quiet[np.asarray(simulated, dtype=np.int64)] = False
+    units = (first_hidden + np.flatnonzero(quiet)[:, None] * per_register + np.arange(per_register)[None, :]).ravel()
+    if units.size == 0:
+        return None, units, None, None
+    state = substrate.state
+    if substrate.frozen_inhibition is not None:
+        inhibition = np.broadcast_to(substrate.frozen_inhibition, (1, body.n_units - first_hidden))[0]
+    else:
+        inhibition = substrate.lateral_inhibition(state)[0]
+        if substrate.feedforward_gain > 0.0:
+            inhibition = inhibition + substrate.feedforward_inhibition(state)[0]
+    inhibition = inhibition[units - first_hidden]
+    offset = np.zeros(units.size) if excitability_offset is None else np.asarray(excitability_offset)[units]
+    a = EXCITABILITY_HIDDEN + offset
+    q = np.exp(-DT * inhibition)
+    relax = 1.0 - (1.0 + DT * a) * q
+    fast = relax >= QUIET_RELAX
+    units, q, relax = units[fast], q[fast], relax[fast]
+    if units.size == 0:
+        return None, units, None, None
+    coefficient = DT * q / relax
+    keys = body.C[units, :width] * substrate.sensory_hidden_scale
+    gain = getattr(substrate, "input_gain", None)
+    if gain is not None and float(substrate.plasticity) == 0.0:
+        keys = keys * np.asarray(gain)[units][:, None]
+    feedback = substrate.sensory_hidden_scale * substrate.sensory_feedback_scale
+    E = None
+    if feedback != 0.0:
+        E = (body.C[:width, units] * (feedback * coefficient)[None, :]) @ keys
+    return E, units, coefficient, keys
+
+
+def _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp):
+    """An ACTIVE-SET RUN (above). Same arguments and result as run."""
+    body = substrate.body
+    n_copies, n_units = substrate.state.shape
+    rng = body.rng if rng is None else rng
+    args = (cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp)
+    mode = getattr(substrate, "sparse_noise", None) or SPARSE_NOISE
+    if mode not in ("aligned", "reduced"):
+        raise ValueError(f"sparse_noise must be 'aligned' or 'reduced', not {mode!r}")
+    reduced = mode == "reduced"
+    decoupled = substrate.sensory_hidden_scale == 0.0 and substrate.mouth_hidden_scale == 0.0
+    if reduced and decoupled and cue is None and n_copies == 1 and steps > 0:
+        # a gap (reduced only): the registers with power are simulated; every other register is on its own (no
+        # coupling reaches it), so at the end it is redrawn from its stationary distribution (_thermalize)
+        simulated = _active_set(substrate, excitability_offset, cue_drive=False)
+        records = _run(substrate, steps, *args, simulated=simulated, hold_silent=True, step_offset=0, reduced=True)
+        _thermalize(substrate, simulated, excitability_offset, steps, rng)
+        substrate.sparse_log = [(0, len(simulated))]
+        return records
+    if steps <= 0 or cue is None or substrate.sensory_hidden_scale == 0.0 or n_copies != 1:
+        return _run(substrate, steps, *args)              # gaps and free runs: every register, as the plain run
+    adapt = getattr(substrate, "bank_mean", None)
+    everyone = np.arange(body.registers)
+    segment = max(int(getattr(substrate, "sparse_segment", 16)), 1)
+    mean_field = bool(getattr(substrate, "sparse_mean_field", True))
+    pieces, tuned, done, sets = [], [], 0, []
+    while done < steps:
+        field = None
+        if np.any(_register_power(substrate) > substrate.lit_threshold):
+            n, simulated = steps - done, _active_set(substrate, excitability_offset)
+            if mean_field:
+                field = _quiet_field(substrate, simulated, excitability_offset)
+        else:
+            n, simulated = min(segment, steps - done), everyone    # undecided: every register, a segment at a time
+        sets.append((done, len(simulated)))
+        pieces.append(_run(substrate, n, *args, simulated=simulated, hold_silent=True, draw_all=not reduced,
+                           step_offset=done, adapt_bank_mean=False, reduced=reduced,
+                           effective_sensory=None if field is None else field[0]))
+        tuned.append(substrate.last_tuned)
+        if field is not None:
+            # the quiet units that settle fast end the piece at their fixed points, under the inhibition and the
+            # senses as they are now
+            _, units, coefficient, keys = _quiet_field(substrate, simulated, excitability_offset)
+            if units.size:
+                state = substrate.state.copy()
+                state[0, units] = coefficient * (keys @ state[0, :body.width])
+                substrate.state = state
+        done += n
+    substrate.last_tuned = np.concatenate(tuned)
+    substrate.sparse_log = sets                           # (step, registers simulated) of each piece (diagnostics)
+    use_context = (float(getattr(substrate, "bank_channel", 0.0)) > 0.0
+                   and getattr(body, "context_in", None) is not None
+                   and float(getattr(substrate, "context_length", 0.0)) > 0.0)
+    if (getattr(substrate, "bank_state", None) is not None and use_context and adapt is not None
+            and not bool(getattr(substrate, "bank_hold", False))):
+        _adapt_bank_mean(substrate, steps, adapt)          # once, for the whole run (as the plain run does)
+    records = [p for p in pieces if p.shape[0]]
+    return np.concatenate(records) if records else np.empty((0, n_copies, n_units), dtype=np.complex128)
 
 
 def _split_transposed(block):
@@ -630,7 +874,32 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     the frozen inhibition field if one is set, the feedforward gain.
 
     Returned: an array (records, copies, n_units). Units that were not simulated (silent registers) appear as zeros.
+
+    With substrate.sparse (opt-in; ACTIVE-SET RUNS below) only an active set of registers is simulated once a
+    competition is decided. Off by default, and then this is exactly the reference path.
     """
+    if substrate.active_registers is None and _sparse_on(substrate):
+        return _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every,
+                           clamp)
+    return _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp)
+
+
+def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp,
+         simulated=None, hold_silent=False, draw_all=False, step_offset=0, adapt_bank_mean=True, reduced=False,
+         effective_sensory=None):
+    """run's body. The keyword options are for active-set runs (_run_sparse); their defaults are the plain run:
+        simulated        the registers to simulate (None: substrate.active_registers, or all)
+        hold_silent      registers not simulated keep their state (False: set to zero at the end, as with the screen)
+        draw_all         draw the noise of every unit and use the simulated units' (the generator's stream is then
+                         the same as when every register is simulated)
+        step_offset      this call continues a run that is step_offset steps old (the records' timing)
+        adapt_bank_mean  apply the bells' slow-average adaptation at the end (the caller does it once otherwise)
+        reduced          (sparse_noise="reduced") the bells of slots not simulated are left out of the step loop and
+                         advanced in closed form at the end (they see g = 0 throughout: z <- a^n z + sd_n (normal),
+                         a = 1 - dt rate, exact in distribution), and no bank noise is drawn while the bank is held.
+                         Fewer numbers are drawn from the bank's generator: its stream differs from the plain run's
+        effective_sensory  a (width, width) matrix E: the sensory units also feel E @ (sensory state) (the quiet
+                         registers' mean field, _quiet_field)"""
     body = substrate.body
     rng = body.rng if rng is None else rng
     n_copies, n_units = substrate.state.shape
@@ -642,10 +911,13 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     sensory, mouth = slice(0, n_sensory), slice(n_sensory, first_hidden)
 
     # Which registers take part in this run, and the positions of their hidden units.
-    if substrate.active_registers is None:
+    if simulated is not None:
+        simulated = np.unique(np.asarray(simulated, dtype=np.int64))
+    elif substrate.active_registers is None:
         simulated = np.arange(n_registers)
     else:
         simulated = np.unique(np.asarray(substrate.active_registers, dtype=np.int64))
+    everyone = len(simulated) == n_registers
     hidden_by_register = first_hidden + simulated[:, None] * per_register + np.arange(per_register)[None, :]
     hidden = hidden_by_register.ravel()
     units = np.concatenate([np.arange(first_hidden), hidden])
@@ -655,7 +927,7 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     C = body.C
     assert not (np.any(C[:n_sensory, :n_sensory]) or np.any(C[n_sensory:first_hidden, n_sensory:first_hidden])), \
         "the step loop skips the sensory-sensory and mouth-mouth blocks, so they must be zero"
-    columns = slice(first_hidden, n_units) if substrate.active_registers is None else hidden
+    columns = slice(first_hidden, n_units) if everyone else hidden
     # A block scaled by exactly 0 (switched off: encoding mode, a decoupled gap, the encoding feedback gate) is all
     # zeros: it is made as zeros, without copying C. (The step loop skips its sums; the keys' zeros still feed the
     # feedforward match in a gap, where every |key row . sensory state| is exactly 0 either way.)
@@ -733,7 +1005,7 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         key_weight = np.ascontiguousarray(body.key_weight[hidden - first_hidden], dtype=np.float64)
     else:
         key_weight = np.ones(1)
-    n_records = steps // record_every if record_every else 0
+    n_records = (step_offset + steps) // record_every - step_offset // record_every if record_every else 0
     records = np.empty((max(n_records, 1), n_copies, len(units)), dtype=np.complex128)
     noise_size = math.sqrt(2.0 * TEMP * DT * float(getattr(substrate, "temperature_scale", 1.0)))
     mouth_heat = float(getattr(substrate, "mouth_temperature_scale", 1.0))
@@ -802,6 +1074,17 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     bank_mean = (np.ascontiguousarray(adapt, dtype=np.complex128) if (use_context and adapt is not None)
                  else np.zeros(max(bank_state.shape[1], 1), dtype=np.complex128))
     no_bank_noise = np.zeros((1, 2, 1, 1))
+    bank_rng = substrate.bank_rng if use_bank else None
+    quiet_bells = None
+    if reduced and use_bank and bank_channel > 0.0 and not use_context:
+        if bank_hold:
+            bank_rng = None                          # a held bank does not move: its noise is not drawn
+        elif not np.all(bank_reg >= 0):
+            loud_bells, quiet_bells = np.flatnonzero(bank_reg >= 0), np.flatnonzero(bank_reg < 0)
+            all_bells, all_rates, all_sd = bank_state, bank_rate, bank_sd
+            bank_state = np.ascontiguousarray(all_bells[:, loud_bells])
+            bank_rate, bank_sd = all_rates[loud_bells], all_sd[loud_bells]
+            bank_reg = np.ascontiguousarray(bank_reg[loud_bells])
 
     # The blocks the step loop sums over, transposed and split into real and imaginary parts (_steps, HOW THE SUMS ARE
     # ORGANIZED); only those switched on in this run
@@ -820,6 +1103,9 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     hidden_from_sensory_t = (_split_transposed(hidden_from_sensory)
                              if use_hidden_from_sensory or float(substrate.feedforward_gain) > 0.0 else unused)
     mouth_from_mouth_t = _split_transposed(mouth_from_mouth) if use_mouth_from_mouth else unused
+    use_sensory_from_sensory = effective_sensory is not None
+    sensory_from_sensory_t = (_split_transposed(np.asarray(effective_sensory, dtype=np.complex128))
+                              if use_sensory_from_sensory else unused)
 
     # Run, CHUNK steps of pre-drawn noise at a time (NOISE_THREAD: drawn ahead on a helper thread, in smaller chunks).
     kernel = getattr(substrate, "kernel", None) or KERNEL
@@ -828,9 +1114,10 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     step_loop = STEP_LOOPS[kernel]
     chunk = NOISE_THREAD_CHUNK if NOISE_THREAD else CHUNK
     sizes = [min(chunk, steps - done) for done in range(0, steps, chunk)]
-    draw_args = (rng, substrate.bank_rng if use_bank else None, n_copies, len(units), bank_state.shape[1],
-                 slice(n_sensory, first_hidden), math.sqrt(mouth_heat) if mouth_heat != 1.0 else 1.0)
-    #                                                the mouth runs hotter (organism.py, explore_heat)
+    mouth_scale = math.sqrt(mouth_heat) if mouth_heat != 1.0 else 1.0     # the mouth runs hotter (explore_heat)
+    draw_args = (rng, bank_rng, n_copies, n_units if draw_all else len(units),
+                 bank_state.shape[1], slice(n_sensory, first_hidden), mouth_scale,
+                 units if (draw_all and not everyone) else None)
     ahead = deque()
     if NOISE_THREAD and len(sizes) > 1:
         # one worker: the chunks are drawn one after another, in order, from each generator
@@ -845,7 +1132,7 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
         n_recorded = step_loop(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth,
                                within_register, excitability, cubic, quintic, drive,
                                2.0 * substrate.lateral_strength, substrate.lit_threshold, frozen_field, field_is_frozen,
-                               DT, noise, noise_size, AMP_MAX, done, record_every, records, n_recorded,
+                               DT, noise, noise_size, AMP_MAX, step_offset + done, record_every, records, n_recorded,
                                float(substrate.feedforward_gain), float(substrate.feedforward_floor), key_row_norms,
                                plasticity, float(substrate.key_length),
                                key_weight, float(substrate.sensory_feedback_scale), tuned,
@@ -856,13 +1143,26 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
                                use_context, hidden_from_bank, context_read, context_trace, context_length,
                                bool(getattr(substrate, "context_plastic", False)), bank_mean,
                                sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t,
-                               mouth_from_mouth_t, answer_columns, answer_rows)
+                               mouth_from_mouth_t, answer_columns, answer_rows, sensory_from_sensory_t,
+                               use_sensory_from_sensory)
         done += n
     if use_bank:
+        if quiet_bells is not None:                  # reduced: the quiet slots' bells, in closed form
+            all_bells[:, loud_bells] = bank_state
+            a = 1.0 - DT * all_rates[quiet_bells]
+            a_n = a ** steps
+            spread = np.where(np.abs(1.0 - a * a) > 1e-15, (1.0 - a_n * a_n) / np.where(a * a == 1.0, 1.0, 1.0 - a * a),
+                              float(steps))
+            draw = substrate.bank_rng.standard_normal((2, len(quiet_bells)))
+            all_bells[0, quiet_bells] = (a_n * all_bells[0, quiet_bells]
+                                         + all_sd[quiet_bells] * np.sqrt(spread) * (draw[0] + 1j * draw[1]))
+            if math.isfinite(bank_cap):
+                size = np.abs(all_bells[0, quiet_bells])
+                all_bells[0, quiet_bells] *= np.minimum(1.0, bank_cap / np.maximum(size, 1e-300))
+            bank_state = all_bells
         substrate.bank_state = bank_state
-        if use_context and adapt is not None and not bank_hold:
-            alpha = 1.0 - math.exp(-steps * DT * float(substrate.bank_adapt_rate))
-            substrate.bank_mean = adapt + alpha * (bank_state[0] - adapt)
+        if adapt_bank_mean and use_context and adapt is not None and not bank_hold:
+            _adapt_bank_mean(substrate, steps, adapt)
 
     # Write the keys the trace changed back into the couplings (both halves: the mirror is the true conjugate, not the
     # gated copy the step loop used), and the trace sizes into the body.
@@ -880,11 +1180,12 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
             body.context_in[rows - first_hidden] = hidden_from_bank[tuned]
             body.context_trace[rows - first_hidden] = context_trace[tuned]
 
-    # Write the new state back (silent registers end the run at zero) and return the records at full size.
-    if substrate.active_registers is None:
+    # Write the new state back (silent registers end the run at zero, or keep their state with hold_silent) and
+    # return the records at full size.
+    if everyone:
         substrate.state = state
         return records[:n_recorded] if n_recorded else np.empty((0, n_copies, n_units), dtype=np.complex128)
-    full = np.zeros((n_copies, n_units), dtype=np.complex128)
+    full = substrate.state.copy() if hold_silent else np.zeros((n_copies, n_units), dtype=np.complex128)
     full[:, units] = state
     substrate.state = full
     if not n_recorded:
