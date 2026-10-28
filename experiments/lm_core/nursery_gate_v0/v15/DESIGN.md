@@ -11592,3 +11592,9 @@ also keeps the counters in_use_from_trace, split_no_room, split_kept_cut and evi
 - targets mean >= 0.6, and >= 0.85 on at least 1 of 4;
 - split_kept_cut > 0 on every seed (the bank fills).
 If it still collapses, the full bank has another destructive path, to be traced.
+
+**d342, the spare-only arm complete (FGSP, 128 registers, K = 32; 06:01).** Targets 0.245 0.237 0.306 0.291, context
+cues 0.29-0.41. Training by eighths rose to 0.43-0.49 and then fell to chance, as d338's FG. Split attempts were
+5,338-9,759 with the bank full (128 of 128). Against the expectations: no storm, NOT MET; context cues, NOT MET;
+targets, NOT MET. The failed-split halving above explains it: with spare-only splits, every attempt in a full bank
+fails and halves its parent's answer. d344 tests the fix; d342's 256-register arm tests headroom.
