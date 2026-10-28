@@ -11121,3 +11121,22 @@ Michael and not yet confirmed by him:
 
 Reported, not claimed: seed 378's targets (0.719, the most splits and memories of the set) are untraced; the mean
 targets fell from 0.977 on development to 0.949 fresh.
+
+**d331 outcome** (run 17:08-17:30, snapshot run-34f4857d6, HX = HA; development; no claim):
+
+| K | ceiling | CTRL (d326) | HX targets per seed | HX mean | HX memories / splits | HC mean |
+|---|---|---|---|---|---|---|
+| 2 | 0.50 | 0.914 | 0.98 1.00 1.00 0.98 | **0.990** | 4-5 / 1-3 | 0.688 |
+| 3 | 0.33 | 0.632 | 0.76 0.46 0.79 0.73 | **0.686** | 5-7 / 3-5 | 0.420 |
+| 4 | 0.25 | 0.460 | 0.81 0.40 0.51 0.42 | **0.534** | 5-9 / 4-9 | 0.262 |
+| 8 | 0.25 | **0.528** | 0.26 0.39 0.33 0.40 | 0.342 | 6-7 / 5-9 | 0.275 |
+
+Context cues >= 0.99 in every run; nulls at the ceilings.
+
+**Expectations against outcomes:**
+- HX above CTRL at K = 2, 3 and 4: met. **At K = 8: not met** (0.34 against CTRL's 0.53). HX made fewer splits and
+  memories than CTRL at K = 8 (CTRL 9-17 memories, 5-15 splits).
+- HC at or below HX at every K: met, by a wide margin (the rows' fixed points above).
+
+On seed 105 at K = 8, target X is right after contexts 0 and 4 (0.88, 0.92; they share an answer) and near zero after
+the others: one answer group got a memory, the other three did not. A trace comes next (development).
