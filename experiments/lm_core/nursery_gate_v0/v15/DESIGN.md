@@ -11673,3 +11673,12 @@ Measured and reported, no expectation:
   read minus the maximum non-member read. If it is <= 0, folding by class cannot separate on this bank, and the fold
   must use smaller groups or a sharper bank.
 - the exact and active-set runs of seed 105 side by side.
+
+**d345a, amended before any trial ran (10:40; the first launch was stopped while paused on battery at trial 0).** The
+trace also records each lit slot's row length |W|. Reason, from the code: imprint "recruited" gives a memory born for a
+new cue no row (W = 0), and rows written by rewards are leaky averages (W <- 0.7 W + 0.3 a), so a memory rewarded in
+several contexts keeps a short blended row. The distance gain reads |W| - W.a, which is small for every short row, so
+such a memory sits at gain about 1 in EVERY context, at the sibling ceiling (SiblingFold.organism_ceiling: 1.01-1.02).
+Added expectation H4: at K = 32 before the fill, at least half the co-lit siblings have |W| < 0.6.
+SiblingFold.lean (e6766c269, standalone, standard axioms): sibling_lights_iff, organism_ceiling, fold_owner,
+folded_bank_lights_one, distance_penalizes_fold.

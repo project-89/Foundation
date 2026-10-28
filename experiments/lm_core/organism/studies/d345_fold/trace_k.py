@@ -5,8 +5,8 @@ evaluation. The trace is output only: it reads the organism after each step and 
 
 Per learning trial (context and target presentations alike):
   kind ("c" or "t"), pair index, context, target, rewarded, the routed register, slots in use, and for every slot lit
-  at the outcome: the cue its key matches best and that match, its stored answer, its onset gain and context match W.a
-  (target trials), and whether its answer is the right one for this pair.
+  at the outcome: the cue its key matches best and that match, its stored answer, its onset gain, context match W.a and
+  row length |W| (target trials), and whether its answer is the right one for this pair.
 Per target onset: the context reading a (the unit vector the gain reads): per-context sums over all trials, and every
   SAMPLE_EVERY-th vector with its context.
 
@@ -37,7 +37,7 @@ def main(seed, K, prefix, per_combo, extra, T=2):
     full = np.ones(body.width, bool)
     patterns = [cue_pattern(world.cue_codes[q], full) for q in range(K + T)]
 
-    onset = {"gain": None, "match": None, "a": None}
+    onset = {"gain": None, "match": None, "a": None, "rowlen": None}
     orig_onset = org._gain_onset
 
     def traced_onset(learn):
@@ -46,6 +46,7 @@ def main(seed, K, prefix, per_combo, extra, T=2):
         onset["gain"] = np.asarray(org.substrate.input_gain)[body.first_hidden::per][:body.registers].copy()
         onset["match"] = None if org._gain_match is None else np.asarray(org._gain_match).copy()
         onset["a"] = None if getattr(org, "_gain_tag", None) is None else np.asarray(org._gain_tag).copy()
+        onset["rowlen"] = np.linalg.norm(body.ctx_w, axis=1)
 
     org._gain_onset = traced_onset
 
@@ -80,9 +81,10 @@ def main(seed, K, prefix, per_combo, extra, T=2):
                 ans = int(filing.stored_answer(C, body.register_units(m)))
                 g = onset["gain"][m] if (kind == "t" and onset["gain"] is not None) else None
                 w = onset["match"][m] if (kind == "t" and onset["match"] is not None) else None
+                n = onset["rowlen"][m] if (kind == "t" and onset["rowlen"] is not None) else None
                 rows.append([int(m), int(np.argmax(km[:, j])), round(float(km[:, j].max()), 3), ans,
                              None if g is None else round(float(g), 3), None if w is None else round(float(w), 3),
-                             int(ans == right)])
+                             int(ans == right), None if n is None else round(float(n), 3)])
         events.append([kind, i, c, t, int(ok), reg, int(filing.in_use.sum()), rows])
 
     for i, (c, t) in enumerate(order):
@@ -92,7 +94,7 @@ def main(seed, K, prefix, per_combo, extra, T=2):
         describe("c", i, c, -1, ok, int(world.rule[c]))
         noisy, mask = world.present(t, rng, 1)
         seen["lit"] = None
-        onset.update(gain=None, match=None, a=None)
+        onset.update(gain=None, match=None, a=None, rowlen=None)
         ok = int(org.learn_from_reward(noisy[0], mask[0], lambda a, c=c, t=t: world.reward_after(c, t, a))[1])
         if onset["a"] is not None:
             a = onset["a"].astype(float)
@@ -111,7 +113,7 @@ def main(seed, K, prefix, per_combo, extra, T=2):
                                                               for c, t in combos},
            "rule": {str(q): int(world.rule[q]) for q in contexts},
            "fields": ["kind", "i", "context", "target", "rewarded", "routed", "in_use",
-                      "lit: [slot, best cue, its match, stored answer, onset gain, W.a, answer right]"],
+                      "lit: [slot, best cue, its match, stored answer, onset gain, W.a, answer right, |W|]"],
            "events": events, "stats": {k: v for k, v in filing.stats.items() if isinstance(v, (int, float))},
            "seconds": time.time() - t0}
     with open(prefix + ".json", "w") as f:
