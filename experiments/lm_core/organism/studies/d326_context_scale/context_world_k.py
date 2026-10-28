@@ -38,12 +38,17 @@ def main(seed, K, out_path, per_combo, extra, T=2):
     order = [combo for combo in combos for _ in range(per_combo)]
     rng.shuffle(order)
     wins = {"context": 0, "target": 0}
-    for c, t in order:
+    curve, split_trials = [], []          # output only (d333): each training target's outcome; the trials that split
+    for i, (c, t) in enumerate(order):
         noisy, mask = world.present(c, rng, 1)
         wins["context"] += int(org.learn_from_reward(noisy[0], mask[0], lambda a, c=c: world.reward(c, a))[1])
         noisy, mask = world.present(t, rng, 1)
-        wins["target"] += int(org.learn_from_reward(noisy[0], mask[0],
-                                                    lambda a, c=c, t=t: world.reward_after(c, t, a))[1])
+        splits_before = org.filing.stats.get("context_splits", 0)
+        ok = int(org.learn_from_reward(noisy[0], mask[0], lambda a, c=c, t=t: world.reward_after(c, t, a))[1])
+        wins["target"] += ok
+        curve.append(ok)
+        if org.filing.stats.get("context_splits", 0) > splits_before:
+            split_trials.append(i)
     training = {k: v / len(order) for k, v in wins.items()}
     print(f"trained {training} ({time.time() - t0:.0f}s)", flush=True)
     stats_after_training = dict(org.filing.stats)
@@ -87,6 +92,7 @@ def main(seed, K, out_path, per_combo, extra, T=2):
            "memories_per_target": {str(t): len(registers[str(t)]) for t in targets},
            "in_use": int(org.filing.in_use.sum()),
            "stats": {k: v for k, v in stats_after_training.items() if k in keep},
+           "train_curve": curve, "split_trials": split_trials,
            "seconds": time.time() - t0}
     print("eval", normal, "shuffled", shuffled["target"], "frozen", frozen["target"], flush=True)
     with open(out_path, "w") as f:

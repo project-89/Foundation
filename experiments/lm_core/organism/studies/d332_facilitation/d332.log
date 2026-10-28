@@ -1,0 +1,60 @@
+2026-10-27 17:54:11 d332 starting
+2026-10-27 18:48:28 worlds done
+16 jobs, 0 already done, 16 to run, 8 workers
+done F2_R64_W64_controls_101.json (181.1s)
+done F1_R64_W64_controls_101.json (181.3s)
+done F1_R64_W64_controls_104.json (182.3s)
+done F2_R64_W64_controls_104.json (182.4s)
+done F2_R64_W64_controls_103.json (182.9s)
+done F2_R64_W64_controls_102.json (183.0s)
+done F1_R64_W64_controls_103.json (183.2s)
+done F1_R64_W64_controls_102.json (183.3s)
+done F1_R64_W64_life_102.json (490.9s)
+done F1_R64_W64_life_104.json (490.5s)
+done F1_R64_W64_life_101.json (491.9s)
+done F2_R64_W64_life_102.json (490.5s)
+done F1_R64_W64_life_103.json (492.3s)
+done F2_R64_W64_life_104.json (491.5s)
+done F2_R64_W64_life_103.json (492.1s)
+done F2_R64_W64_life_101.json (492.4s)
+summary (mean [min-max] over seeds):
+  F1 controls                        4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.281 [0.208-0.431]
+  F1 life                            4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+  F2 controls                        4 seeds  frozen_A 0.220 [0.194-0.243]  shuffled_A 0.259 [0.201-0.389]
+  F2 life                            4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+== F1
+== F1 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.07, 0.16, 0.19, 0.43] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.28, 0.21, 0.21, 0.43] shuffled B [0.28, 0.15, 0.22, 0.24]
+== F2
+== F2 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.23, 0.24, 0.22, 0.19]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.12, 0.11, 0.11, 0.57] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.23, 0.24, 0.22, 0.19] shuffled A [0.39, 0.2, 0.21, 0.24] shuffled B [0.22, 0.22, 0.23, 0.25]
+== K-context world
+| arm | K | ceiling | targets per seed | mean | nulls (shuffled/frozen, mean) | context cues min | memories for the targets | splits |
+|---|---|---|---|---|---|---|---|---|
+| F1 | 2 | 0.50 | 0.98 1.00 1.00 0.92 | 0.974 | 0.49/0.48 | 1.00 | [4, 4, 5, 4] | [2, 2, 3, 3] |
+| F1 | 3 | 0.33 | 0.65 0.88 0.83 0.65 | 0.750 | 0.30/0.35 | 1.00 | [4, 6, 5, 7] | [2, 3, 2, 5] |
+| F1 | 4 | 0.25 | 0.58 0.56 0.27 0.34 | 0.439 | 0.26/0.24 | 1.00 | [7, 5, 5, 6] | [7, 3, 3, 5] |
+| F1 | 8 | 0.25 | 0.35 0.43 0.47 0.31 | 0.392 | 0.23/0.23 | 1.00 | [6, 10, 10, 7] | [4, 11, 10, 6] |
+| F2 | 2 | 0.50 | 0.98 1.00 1.00 0.96 | 0.984 | 0.49/0.48 | 1.00 | [4, 4, 4, 4] | [2, 2, 2, 2] |
+| F2 | 3 | 0.33 | 0.83 0.67 0.76 0.65 | 0.726 | 0.27/0.32 | 1.00 | [6, 7, 7, 5] | [4, 6, 5, 3] |
+| F2 | 4 | 0.25 | 0.35 0.98 0.50 0.31 | 0.536 | 0.23/0.24 | 1.00 | [7, 8, 6, 5] | [7, 5, 4, 3] |
+| F2 | 8 | 0.25 | 0.53 0.52 0.68 0.39 | 0.531 | 0.25/0.25 | 1.00 | [9, 12, 13, 8] | [7, 10, 13, 6] |
+2026-10-27 18:59:44 d332 finished

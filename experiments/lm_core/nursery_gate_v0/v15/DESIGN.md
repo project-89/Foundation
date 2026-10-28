@@ -11175,3 +11175,57 @@ combination), stage 2's own world (d318, 192 per combination, seeds 105-108) and
 - Stage 2's world: about HA (P/Q 1.000, targets >= 0.85 on most seeds).
 - Gate: R1-R5 4/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55 (blended rows get no lift).
 - F2 (the larger lift, the smaller depth) should separate better at K = 8; F1 is the closer to HA.
+
+**d332 outcome (development, no claim; run-d69cd568a, paused 28 min on battery by the power guard, finished 18:59).**
+The K-context world, targets (mean over seeds 105-108; CTRL from d326, HX from d331):
+
+| arm | K = 2 | K = 3 | K = 4 | K = 8 |
+|---|---|---|---|---|
+| CTRL (d325's organism) | 0.914 | 0.632 | 0.460 | 0.528 |
+| HX (the closed stage-2 organism) | 0.990 | 0.686 | 0.534 | 0.342 |
+| F1 (g 0.5, g+ 0.25) | 0.974 | 0.750 | 0.439 | 0.392 |
+| F2 (g 0.4, g+ 0.4) | 0.984 | 0.726 | 0.536 | 0.531 |
+
+Per seed at K = 8: F2 0.53 0.52 0.68 0.39 against HX 0.26 0.39 0.33 0.40 (above on three seeds, level on 108). At
+K = 4: F2 0.35 0.98 0.50 0.31 against HX 0.81 0.40 0.51 0.42 (seeds swing by up to 0.6; no arm separates). Context
+cues 1.00 everywhere. Stage 2's own world (192 per combination): F1 targets 0.740 0.990 0.990 0.990 (mean 0.928), F2
+0.990 0.823 0.969 0.948 (0.933), HA on the same seeds 0.865 0.990 0.979 0.990 (0.956); P/Q >= 0.990; nulls <= 0.552.
+Gate 101-104: both arms R1-R5 4/4, A after B 1.000, hops 1.000, largest control 0.43 (F1), 0.39 (F2).
+
+Against the expectations: K = 8 above HX, met by both; K = 8 at or above CTRL, met by F2 only (0.531, level);
+**K = 4 above HX, NOT MET** (F1 below, F2 level); K = 2 >= 0.95 and context cues >= 0.95, met; stage 2's world about
+HA, met on P/Q, a little below on targets (one seed under 0.85 per arm, HA none); Gate, met; F2 separates better at
+K = 8, met. Facilitation brings K = 8 to CTRL's level and no further; it is not adopted (the closed organism is
+unchanged).
+
+**The d331 traces' training curves** (trial_log, target accuracy by eighths of training, 96 per combination): HX K = 4
+seed 105: 0.31 0.31 0.32 0.44 0.25 0.40 0.50 0.69 (eval 0.807); K = 8 seed 105: 0.28 0.26 0.23 0.22 0.27 0.23 0.27
+0.28 (eval 0.26); K = 8 seed 106: 0.28 0.28 0.23 0.22 0.21 0.26 0.34 0.34 (eval 0.385). At K = 4 the organism was
+still learning when training stopped; at K = 8 it barely started. The K >= 4 numbers may measure learning time at 96
+pairs per combination, not capacity. d333 asks which.
+
+## 11.112 Stage 2 at scale: learning time or capacity? (d333 expectations committed before the run)
+
+**The question.** At 96 pairs per combination the hybrid's K = 4 runs were still learning when training stopped and
+its K = 8 runs barely started (11.111, the d331 traces' curves). If the shortfall is learning time, more pairs per
+combination close it and the scale question becomes a rate (pairs to criterion against K). If it is capacity or
+routing, more pairs leave it where it is and the next mechanism must change routing.
+
+**What the trace predicts.** Splits were not scarce at K = 8 (5-9 per run against the 6 that two targets with four
+answers need; CrossingScaling's 20 p^3 bound with p about 1/4 here, since four actions give a parent its answer in
+about a quarter of the contexts, allows a crossing on up to 0.31 of trials). The d331 trace found the tie instead: a
+split's parent keeps a blended, short row, so the distance gain leaves it at about 1, and its children, at most 1,
+can only tie it on an equal key match. More pairs cannot break a tie the gain's range forbids, so HX should plateau.
+F2's lift (up to 1.4 for a row that fits the context) can break it, so F2 should keep rising if time was all it lacked.
+
+**d333 (development, no claim; studies/d333_learning_time/run_d333.sh).** HX (the closed stage-2 organism) and F2
+(11.111) on the K-context world at 384 pairs per combination (4x), K = 8 and 4, seeds 105-108. context_world_k.py now
+also records each training target's outcome and the trials that split (output only; d333's check: HX K = 2 seed 105
+at 96 per combination reproduces d331's evaluation exactly). curve.py prints the evaluation, training accuracy and
+splits by eighths, beside the same run at 96. Expectations:
+- HX at K = 8: <= 0.55 on at least 3 of 4 seeds, its training accuracy over the second half within 0.10 (a plateau).
+- F2 at K = 8: >= 0.70 on at least 3 of 4 seeds, its training accuracy still rising (last eighth above the fourth).
+- K = 4, both arms: >= 0.85 on at least 3 of 4 seeds (the K = 4 shortfall at 96 was time).
+Readings: if F2 meets its line and HX meets its plateau, the tie is the limit and the lift removes it; the scale
+question becomes pairs to criterion against K, which needs a world with more actions than four. If both plateau at
+K = 8, routing is the limit for both and time does not fix it. If both rise, the tie was not the limit at 384.
