@@ -11598,3 +11598,39 @@ cues 0.29-0.41. Training by eighths rose to 0.43-0.49 and then fell to chance, a
 5,338-9,759 with the bank full (128 of 128). Against the expectations: no storm, NOT MET; context cues, NOT MET;
 targets, NOT MET. The failed-split halving above explains it: with spare-only splits, every attempt in a full bank
 fails and halves its parent's answer. d344 tests the fix; d342's 256-register arm tests headroom.
+
+**d344 outcome (FGSPK, 128 registers, K = 32; run-5d4e6ca93, finished about 08:20).** It collapsed on every seed:
+
+| seed | targets | context cues | training by eighths | last minus best | split_kept_cut | outcomes multi-lit / none-lit |
+|---|---|---|---|---|---|---|
+| 105 | 0.261 | 0.347 | 0.25 0.34 0.38 0.46 0.27 0.25 0.26 0.24 | -0.22 | 7,245 | 0.31 / 0.16 |
+| 106 | 0.249 | 0.311 | 0.27 0.32 0.37 0.43 0.46 0.48 0.37 0.26 | -0.23 | 5,804 | 0.15 / 0.07 |
+| 107 | 0.290 | 0.372 | 0.28 0.35 0.41 0.43 0.49 0.38 0.30 0.30 | -0.19 | 10,805 | 0.22 / 0.11 |
+| 108 | 0.277 | 0.334 | 0.26 0.33 0.35 0.41 0.48 0.47 0.29 0.26 | -0.22 | 5,389 | 0.17 / 0.09 |
+
+Against the expectations: no collapse, NOT MET (0 of 4); context cues, NOT MET; targets, NOT MET; split_kept_cut > 0,
+met. Nulls 0.24-0.26. The failed-split halving is fixed (the cut is kept on 98-99% of attempts) and the curve is the
+same as FGSP's to within the seed spread: halving was not the cause. As the preregistration says, the full bank has
+another destructive path.
+
+**d342 outcome, the 256-register arm (FG, bank 1536; run-241137c5a, finished about 08:40).** Targets 0.255 0.258
+0.264 0.255; context cues 0.249-0.267; training peaked at 0.34-0.37 (the 128-register runs reached 0.43-0.49) and fell
+to chance by the fifth or sixth eighth; slots in use 255-256; split attempts 2,882-9,468; multi-lit outcomes 0.25-0.34
+of all, none-lit 0.12-0.20. Every expectation NOT MET. Twice the room learns LESS and collapses sooner. At K = 32 the
+context cues' own answers also fall to chance, so the collapse reaches memories outside the target pairs.
+
+**d343 outcome (seeds 109-112; check_d343.py as committed): the active-set simulation is ADOPTED for development
+runs.** K = 8: FG 0.967, FGx1 0.959, FGsr 0.990 (means); d_sr 0.031 against d_x1 0.038. Stage 2's world: FG 0.977,
+FGx1 1.000, FGsr 0.987; d_sr 0.010 against d_x1 0.023. Both within the rule. Time per run: 974 s exact against 442 s
+reduced (K = 8), 127 s against 55 s (stage 2's world). Claims stay on the exact kernel.
+
+**Reading of the night (11.116).** Ruled out as the cause of the K = 32 collapse: bank room (256 registers fail
+sooner), eviction (spare-only splits fail alike), the failed-split halving (fixed, no change), and cue cross-talk
+(the 34 cue codes: own match 0.71, nearest other 0.40, the same at K = 8, 16, 32). What rises with K and with
+registers is co-lighting: outcomes reaching more than one lit memory are under 0.004 at K = 8, 0.01-0.03 at K = 16,
+0.15-0.34 at K = 32. Candidate mechanism, from DrivenLighting.held_out_below: a lit winner holds out rivals driven
+below about 23; a same-cue sibling's drive is about 31.5 x 0.71 x gain, about 22 at gain 1 (a blended row) and about
+31 at gain 1.4 (a fitting row), so siblings at gain >= 1 are not held out. Each target has about one sibling per
+context, all sharing one key, and only the context gain (0.6-1.4) separates them. To check: a K = 32 trace of the lit
+sets per outcome (same-target siblings? before the bank fills?) and a Lean statement of the sibling hold-out
+condition.
