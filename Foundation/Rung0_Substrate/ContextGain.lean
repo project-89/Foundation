@@ -24,6 +24,11 @@ WHAT IS PROVEN (kernel-checked; Mathlib only):
 * `organism_threshold`: at `e = -1/5` the squared threshold and lit amplitudes are `(1 ∓ √(1/5)) / 2`
   (amplitudes about 0.526 and 0.851, body.py's switching threshold and lit amplitude).
 
+* `floor_keeps_owner`, `floor_iff`, `organism_floor` (THE GAIN'S FLOOR, DESIGN 11.109) and `floor_two_sided`,
+  `organism_two_sided` (11.111): with gains held in `[lo, hi]`, a memory whose cue match exceeds another's by more than
+  `hi / lo` always hears the cue more, so a context gain can reorder siblings but never hand a cue to a memory that
+  does not recognize it.
+
 SCOPE: the radial drift of one unit with no input and no noise. The race between memories (lateral inhibition, the cue's
 drive) and thermal escape over the barrier (whose height falls as the offset rises) are left to the experiments; the
 offset's bound keeps the deterministic quiet state attracting, not the noisy escape rate fixed.
@@ -140,6 +145,24 @@ spare's typical match), which is what the trace showed: the context cue's own me
 theorem organism_floor : (0.25 : ℝ) < (1 - 1 / 2) * 0.65 ∧ (1 - 0.95 : ℝ) * 0.65 < 0.18 := by
   constructor <;> norm_num
 
+/-- **THE FLOOR, TWO-SIDED (DESIGN 11.111).** With every gain in `[lo, hi]` (`0 < lo`), a memory whose cue match `k`
+exceeds another's `k'` by more than the factor `hi / lo` always hears the cue more. Facilitation (`hi > 1`) is safe
+exactly as far as this ratio allows. -/
+theorem floor_two_sided (lo hi k k' a a' : ℝ) (hlo : 0 < lo) (ha : lo ≤ a) (ha' : a' ≤ hi) (ha'0 : 0 ≤ a')
+    (hk' : 0 ≤ k') (hfloor : hi * k' < lo * k) : a' * k' < a * k := by
+  have hk : 0 < k := by
+    rcases le_or_gt k 0 with h | h
+    · nlinarith [mul_nonneg (le_trans ha'0 ha') hk']
+    · exact h
+  have h1 : a' * k' ≤ hi * k' := by nlinarith
+  have h2 : lo * k ≤ a * k := by nlinarith
+  linarith
+
+/-- The organism's arms (d332): owners match at 0.65 or more, others at 0.25 or less; F1 (lo 1/2, hi 5/4) and F2
+(lo 3/5, hi 7/5) both keep the owner. -/
+theorem organism_two_sided : (5 / 4 : ℝ) * 0.25 < 1 / 2 * 0.65 ∧ (7 / 5 : ℝ) * 0.25 < 3 / 5 * 0.65 := by
+  constructor <;> norm_num
+
 /-! ## Bounded theorem-graph surface -/
 
 def node_quiet_retreats : NodeMeta :=
@@ -161,6 +184,11 @@ def node_organism_quiet_safe : NodeMeta :=
 def node_floor_keeps_owner : NodeMeta :=
   { decl := ``floor_keeps_owner, rung := 0, kind := .proven, root := .mathematics,
     title := "With gains held in [1 - g, 1], a memory whose cue match exceeds another's by more than 1/(1 - g) always hears the cue more",
+    paper := "ContextGain.lean" }
+
+def node_floor_two_sided : NodeMeta :=
+  { decl := ``floor_two_sided, rung := 0, kind := .proven, root := .mathematics,
+    title := "With gains held in [lo, hi], a memory whose cue match exceeds another's by more than hi/lo always hears the cue more",
     paper := "ContextGain.lean" }
 
 end Foundation.Rung0.ContextGain
