@@ -485,6 +485,16 @@ ROW_RULES = ("rewarded", "contrastive")
 #   12. With g+ > 0 a child in its own context outweighs such a parent. THE FLOOR, two-sided (ContextGain.lean): a cue
 #   stays with the memory that recognizes it if (1 + g+)/(1 - g) is below the ratio of its match to any other's.
 #   g+ = 0 is the "distance" rule exactly.
+# HOME-GATED FAILURE (11.114; options of the "distance" rule): `failure_home`. A failure reaches each slot's confidence
+#   and answer through h = 1 - min(excess, 1), the same held excess that sets its gain: a failure where the slot's row
+#   points elsewhere (a long row, foreign here) neither lowers its confidence nor cuts its answer, and a failure at home
+#   (or for a slot with a short row: h = 1) does both as before. Surprise still grows by the confidence at every
+#   failure. d334's trace (K = 8, seed 111): a child that had become a clean specialist (16 of 16 at home, confidence
+#   0.92, its row on its context) won a few races in foreign contexts; those failures drained its confidence below the
+#   protection line, its answer was cut and flipped, foreign successes rewrote its row, and it was a generalist again.
+#   "none": as before. "gate": confidence and cut scaled by h. "gate_split": also, a crossing with h < 1/2 splits
+#   (the row is the evidence of a different situation, in place of the recency guard); otherwise as before.
+FAILURE_HOMES = ("none", "gate", "gate_split")
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -717,6 +727,7 @@ class Organism:
     row_rule = "rewarded"
     gain_up = 0.0
     fit_dead = 0.0
+    failure_home = "none"
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -740,7 +751,7 @@ class Organism:
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
                  gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
-                 gain_up=0.0, fit_dead=0.0):
+                 gain_up=0.0, fit_dead=0.0, failure_home="none"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -860,6 +871,9 @@ class Organism:
         if gain_up < 0.0 or not 0.0 <= fit_dead < 1.0 or (gain_up > 0.0 and gain_rule != "distance"):
             raise ValueError("gain_up >= 0 (with gain_rule='distance') and 0 <= fit_dead < 1")
         self.gain_up, self.fit_dead = float(gain_up), float(fit_dead)
+        if failure_home not in FAILURE_HOMES or (failure_home != "none" and gain_rule != "distance"):
+            raise ValueError(f"failure_home must be one of {FAILURE_HOMES} ('gate', 'gate_split' need gain_rule='distance')")
+        self.failure_home = failure_home
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -1125,15 +1139,16 @@ class Organism:
         split (the trial's learning then acts on it), else None."""
         f = self.filing
         c, s = float(f.confidence[m]), float(f.surprise[m])
+        h = self._home(m)
         if rewarded:
             c_new, s_new = (1.0 - CONF_RATE) * c + CONF_RATE, 0.0
             getattr(self, "_hot", set()).discard(m)
         else:
-            c_new, s_new = (1.0 - CONF_RATE) * c, SURPRISE_LEAK * s + c
+            c_new, s_new = (1.0 - CONF_RATE * h) * c, SURPRISE_LEAK * s + c
             if getattr(self, "protect", "graded") == "chance":
-                self._phys_cut = 0.0 if c >= PROTECT_ABOVE else FAILURE_CUT
+                self._phys_cut = (0.0 if c >= PROTECT_ABOVE else FAILURE_CUT) * h
             else:
-                self._phys_cut = FAILURE_CUT * (1.0 - c)
+                self._phys_cut = FAILURE_CUT * (1.0 - c) * h
             if (self.context_weight > 0.0 and getattr(self, "context_mode", "drive") == "gain"
                     and getattr(self, "gain_split", "recruit") == "recruit"
                     and self._gain_match is not None and self._gain_mismatch(m) >= self.mismatch_bar):
@@ -1147,7 +1162,8 @@ class Organism:
             if (s_new >= SURPRISE_THRESHOLD and self.context_weight > 0.0
                     and (getattr(self, "context_mode", "drive") != "gain" or getattr(self, "gain_split", "recruit") == "crossing")):
                 self.crossing_log.append((self._trials, m, self._outcome_cosine(m)))
-            if s_new >= SURPRISE_THRESHOLD and self._should_split(m):
+            foreign = getattr(self, "failure_home", "none") == "gate_split" and h < 0.5 and self.context_weight > 0.0
+            if s_new >= SURPRISE_THRESHOLD and (foreign or self._should_split(m)):
                 # a different situation, not a changed rule: keep the memory, file the cue anew in this context
                 f.confidence[m], f.surprise[m] = c, 0.0
                 self.filing.count_event("context_splits")
@@ -1687,6 +1703,15 @@ class Organism:
             W = W + (1.0 - self.context_leak) * scale * a
         size = float(np.linalg.norm(W))
         body.ctx_w[m] = W / size if size > 1.0 else W
+
+    def _home(self, m):
+        """HOME-GATED FAILURE (FAILURE_HOMES above): how much this trial's context is slot m's home, h = 1 - min(excess,
+        1), from the excess held at the cue's onset; 1 without the option."""
+        if getattr(self, "failure_home", "none") == "none" or getattr(self, "_gain_distance", None) is None:
+            return 1.0
+        d0 = getattr(self, "gain_dead", 0.0)
+        excess = max(float(self._gain_distance[m]) - d0, 0.0) / (1.0 - d0)
+        return 1.0 - min(excess, 1.0)
 
     def _gain_mismatch(self, m):
         """How foreign this trial's context is to slot m (context_mode "gain"): u - W.a ("usual", 0 until the slot has

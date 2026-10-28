@@ -11278,3 +11278,60 @@ fresh-seed claim for F2 could follow without another calibration. Expectations:
 - K = 16: context cues >= 0.95; nulls <= 0.35.
 - Seeds 109-112: K = 8 at 384 >= 0.85 on at least 3 of 4; stage 2's world targets >= 0.85 on at least 3 of 4, P/Q
   >= 0.95 on every seed, nulls <= 0.70.
+
+**d334 traces (development, diagnosis; studies/d334_k16/trace, onset.py, stall_probe.py).** Bit-identical replays of F2
+at K = 8, 384 per combination: seed 111 (0.68, slow start) and 109 (0.99). In both, most children stay in their birth
+context (0-1 foreign wins in the 300 trials after birth). The slow seed's difference is a stall: after its first two
+splits (trials 301, 370) it made none for 1,412 trials, while every target memory stayed a generalist right about a
+quarter of the time (confidence 0.1-0.5), the CrossingScaling regime (a crossing needs about three rewards in six). The
+stall probe (snapshots every 250 trials) shows why the specialists do not last: memory 45 (target 8, born in context 0)
+was by trials 750-999 a clean specialist (16 of 16 at home, answer 2 with margin +0.66, confidence 0.92, row 0.83 on
+its context); in trials 1000-1249 it won races in foreign contexts, those failures drained its confidence below the
+protection line (0.4), its answer was cut and flipped (answer 1, +0.07), foreign successes rewrote its row (fit at home
+0.78 -> 0.06), and it was a generalist again (7 of 27). Memory 32 (target 9) did the same in trials 1250-1749 (a
+specialist in context 2, then captured by context 3). Specialists are made and then hijacked.
+
+## 11.114 Home-gated failure, and the fresh test of stage 2 at 8 contexts per cue (built; d335 calibration and d336's claims committed before either run)
+
+**The mechanism** (organism.py, HOME-GATED FAILURE, option `failure_home`; default "none", bit-identical to before:
+HX K = 2 seed 105 reproduces d331 exactly). A failure reaches each slot's confidence and answer through
+h = 1 - min(excess, 1), the same excess (|W| - W.a past the dead zone, held from the cue's onset) that sets the slot's
+gain. A failure where the slot's row points elsewhere neither lowers its confidence nor cuts its answer; at home, or for
+a slot with a short row (h = 1: every slot at first, and the Gate's context-free cues, whose rows stay blended), it
+does both as before. Surprise still grows by the confidence at every failure, so a specialist that keeps its confidence
+crosses after two foreign failures (0.8 c + c >= 1.2 for c >= 0.67). "gate": confidence and cut scaled by h.
+"gate_split": also, a crossing with h < 1/2 splits (the row is the evidence of a different situation, in place of the
+recency guard); otherwise as before. Physically: the outcome reaches each slot through the same held gain as its input
+(the gain's reading, 11.109), and the split decision reads the same held excess.
+
+What it should do: the specialist keeps its answer and its row, so the success sets stay consistent, rows grow, and the
+split rate stops depending on the global success rate (CrossingScaling's 20 p^3), which falls with more contexts and
+more actions. On stage 2's own world and the Gate (rows short or blended) it should change little.
+
+**d335 (calibration, development; no claim; studies/d335_home/run_d335.sh).** Arms FG (F2 + "gate") and FGS (F2 +
+"gate_split"). (1) The K-context world, K = 8, 384 per combination, seeds 105, 106, 111, 112 (two fast and the two slow
+seeds of F2). (2) Stage 2's own world (192 per combination), seeds 105-108. (3) The Gate, seeds 101-104 (life,
+controls). F2's results on the same seeds are d333's, d334's and d332's (the same code path; failure_home "none").
+**The preregistered choice rule** (choose_d335.py, committed now). An arm QUALIFIES if
+- K = 8 (105, 106, 111, 112): targets >= 0.85 on at least 3 of 4;
+- stage 2's world (105-108): targets >= 0.85 on at least 3 of 4, P/Q >= 0.95 on every seed, nulls <= 0.70;
+- the Gate (101-104): R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, single hops >= 0.85, every control <= 0.55.
+Among the qualifiers the one with the highest K = 8 mean is chosen; within 0.01, the one with the fewer mean pairs per
+combination to 0.9 (a run that never reaches it counts 400). F2 on these seeds: K = 8 0.984 0.992 0.682 0.839 (2 of 4),
+so F2 does not qualify. If no arm qualifies, chosen.json says so and d336 does not run.
+
+Expectations: FGS and FG reach 0.85 on the slow seeds 111 and 112 (no stall: splits keep coming while specialists hold),
+with fewer pairs to 0.9 than F2 on every seed (F2: 245, 258, never, never); FGS at least as fast as FG. Stage 2's world
+and the Gate about F2's.
+
+**d336 (FRESH seeds 385-392; studies/d335_home/run_d336.sh; runs only if d335's rule chose an arm).** The chosen arm:
+(1) the K-context world at K = 8, 384 per combination; (2) stage 2's own world exactly as d330 (192 per combination);
+(3) the Gate's life and controls with the context on (ctxH) and off (ctx0). **Claims** (each judged once on these 8
+seeds; no re-seed, no re-metric):
+- S1 (8 contexts per cue): K = 8 targets >= 0.85 on at least 6 of 8 seeds; SHUFFLED and FROZEN targets <= 0.40 on
+  every seed; context cues >= 0.95 on every seed (judge_s1.py, committed now).
+- C1-C5 as 11.99, 11.105 and 11.109 (d320's judge.py, unchanged).
+- C6: judge_c6h.py (11.109's physical forms; the new option is a reading of the same held excess, listed above).
+If S1 and C1-C6 hold, stage 2 is re-closed with this organism and the sentence of 11.109 gains: "and it learns eight
+contexts per cue, each with its own memory, a failure reaching a memory through its held context gain." If any claim
+fails it is recorded as it fell and traced, with no rerun; the closed organism stays HA (d330).
