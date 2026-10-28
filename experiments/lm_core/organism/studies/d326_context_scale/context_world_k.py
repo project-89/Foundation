@@ -88,7 +88,8 @@ def main(seed, K, out_path, per_combo, extra, T=2):
     frozen, _, _ = evaluate(lambda i: mean_state.copy())
     keep = ("context_splits", "context_mismatches", "recruits_new", "recruits_existing", "recruit_none",
             "context_depressions", "phys_gate_opened", "in_use_checked", "in_use_cache_mismatch", "outcome_lit",
-            "outcome_lit_other", "outcome_lit_multi", "outcome_lit_none", "merges")
+            "outcome_lit_other", "outcome_lit_multi", "outcome_lit_none", "merges",
+            "in_use_from_trace", "split_no_room", "split_kept_cut", "evictions")
     out = {"seed": seed, "K": K, "T": T, "per_combo": per_combo, "extra": extra, "training": training,
            "eval": normal, "shuffled": shuffled, "frozen": frozen, "registers": registers,
            "memories_per_target": {str(t): len(registers[str(t)]) for t in targets},

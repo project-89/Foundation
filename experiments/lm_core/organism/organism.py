@@ -508,6 +508,12 @@ IN_USE_SOURCES = ("flag", "trace")
 #   seen once in 64 trials, so its young memory looks stale), their contexts failed again and split again: 4,069
 #   splits, and the organism fell to chance, its context cues included.
 SPLIT_ROOMS = ("evict", "spare")
+# NO ROOM (DESIGN 11.116, option `split_no_room`): what a failure does to the parent when its split finds no spare.
+#   "halve" (as before): the split attempt had already cleared the failure's own cut, so the answer write falls back
+#   to ANSWER_WEAKENING (halved). "keep": the failure stays what it was before the attempt (its home-gated cut: none
+#   for a specialist failing away from home). d342 (K = 32, 128 registers, split_room "spare"): with the bank full,
+#   9,759 split attempts found no room and each halved its parent's answer; the organism collapsed as in d338.
+SPLIT_NO_ROOMS = ("halve", "keep")
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -743,6 +749,7 @@ class Organism:
     failure_home = "none"
     in_use_source = "flag"
     split_room = "evict"
+    split_no_room = "halve"
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -766,7 +773,8 @@ class Organism:
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
                  gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
-                 gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict"):
+                 gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
+                 split_no_room="halve"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -895,6 +903,9 @@ class Organism:
         if split_room not in SPLIT_ROOMS:
             raise ValueError(f"split_room must be one of {SPLIT_ROOMS}, not {split_room!r}")
         self.split_room = split_room
+        if split_no_room not in SPLIT_NO_ROOMS:
+            raise ValueError(f"split_no_room must be one of {SPLIT_NO_ROOMS}, not {split_no_room!r}")
+        self.split_no_room = split_no_room
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -1188,9 +1199,13 @@ class Organism:
                 # a different situation, not a changed rule: keep the memory, file the cue anew in this context
                 f.confidence[m], f.surprise[m] = c, 0.0
                 self.filing.count_event("context_splits")
+                cut_before = self._phys_cut
                 self._phys_cut = None
                 new = self._split_search(cue, mask, parent=m)
                 if new is None:
+                    if getattr(self, "split_no_room", "halve") == "keep":     # NO ROOM above
+                        self._phys_cut = cut_before
+                        self.filing.count_event("split_kept_cut")
                     return None
                 self.current_register = new
                 return new

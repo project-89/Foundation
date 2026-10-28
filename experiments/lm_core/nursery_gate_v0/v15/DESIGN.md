@@ -11573,3 +11573,22 @@ d339 against its expectations:
   winner, stays the candidate.
 
 d338's K = 16 line (>= 0.85 on 3 of 4) met 4 of 4.
+
+**d342, first result and a bug found (05:51).** FGSP seed 105 (spare-only splits, 128 registers) collapsed exactly
+as d338's FG did: the same curve until the bank filled, then chance (eval 0.245, context cues 0.307). It made 9,759
+split attempts (FG 4,069), most finding no room. The code shows why. A split attempt first clears the failure's own
+answer cut (_slow_units_step); when the split finds no spare it returns, and the answer write falls back to
+ANSWER_WEAKENING, which halves the parent's answer. In a full bank every foreign crossing is a failed split, and every
+failed split halves a specialist's answer: exactly the memories home-gated failure protects. Splits that evict (d338)
+and splits that cannot (d342) both end there. **Option `split_no_room`** (default "halve", bit-identical): "keep"
+leaves the failure's home-gated cut in place when no room is found (counted as split_kept_cut). context_world_k.py now
+also keeps the counters in_use_from_trace, split_no_room, split_kept_cut and evictions (output only).
+
+**d344 (development, no claim; studies/d344_noroom; exact kernel; its own cap file so it runs beside d342's
+256-register runs; d343 waits until those finish).** FGSPK = FG + split_room "spare" + split_no_room "keep", K = 32,
+128 registers, 512 per combination, seeds 105-108. Expectations:
+- no collapse: training in the last eighth within 0.10 of the run's best eighth, on at least 3 of 4;
+- context cues >= 0.95 on at least 3 of 4;
+- targets mean >= 0.6, and >= 0.85 on at least 1 of 4;
+- split_kept_cut > 0 on every seed (the bank fills).
+If it still collapses, the full bank has another destructive path, to be traced.
