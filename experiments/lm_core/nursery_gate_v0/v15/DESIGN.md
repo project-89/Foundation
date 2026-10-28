@@ -11543,3 +11543,33 @@ not run (109-112), on the K-context world (K = 8, 384 per combination) and stage
 Rule (check_d343.py): with d_sr the mean over seeds of |FGsr - FG| and d_x1 the mean of |FGx1 - FG|, the active-set
 simulation is ADOPTED for development runs if d_sr <= d_x1 + 0.02 on both workloads (the Gate held under it in d340).
 It is not adopted for claims by this test.
+
+**d338 and d339 complete (development; d338 finished 04:22, d339 04:20).** At K = 16 (64 registers, 768 per
+combination):
+
+| seed | FG (the flag) | FGT (the trace) |
+|---|---|---|
+| 105 | 0.924 | 0.924 |
+| 106 | 0.957 | 0.957 |
+| 107 | 0.986 | 0.986 |
+| 108 | 0.960 | 0.861 |
+| mean | 0.957 | 0.932 |
+
+Other figures:
+- Pairs per combination to 0.9 (FG): 401, 584, 305, 569.
+- Slots in use 63 of 64 everywhere; splits 46-63.
+- Nulls 0.24-0.28.
+
+Where no disagreement occurred (seeds 105-107) the two runs are bit-identical, as they must be. On seed 108 FG's
+flag parted from the traces and stayed parted (30,918 of its 49,152 checks). FGT reset it twice (2 disagreements,
+each corrected at once; the in_use_from_trace count is dropped by context_world_k.py's stats filter) and ended 0.10
+lower.
+
+d339 against its expectations:
+- FGT within 0.05 of FG's mean (-0.025): met.
+- Corrections where FG disagrees: met.
+- Slots in use no higher (both 63): met.
+- One seed shows the filed copies can cost (-0.10). The cleaner physical fix, a tuning window that writes only the
+  winner, stays the candidate.
+
+d338's K = 16 line (>= 0.85 on 3 of 4) met 4 of 4.
