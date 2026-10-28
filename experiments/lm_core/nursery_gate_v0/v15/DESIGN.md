@@ -11532,3 +11532,14 @@ Expectations, as d341's:
 - at 512 per combination, targets >= 0.85 on at least 1 of 4 per arm (d338's runs were still rising at 0.41-0.49 at
   the halfway point);
 - FG at 256: slots in use below 256.
+
+**d343 (development, no claim; studies/d343_equivalence; committed before the run): a matched-control test of the
+active-set simulation.** d340 lacked a control for how far two exact runs differ. d343 runs three arms on seeds FG has
+not run (109-112), on the K-context world (K = 8, 384 per combination) and stage 2's own world (192 per combination):
+- FG exact (noise tag 0);
+- FGx1: FG exact on another noise stream (noise tag 1: the same body and world sequence, different internal noise;
+  context_world_k.py and context_world.py take "noise_tag", default 0, output unchanged);
+- FGsr: FG under "reduced".
+Rule (check_d343.py): with d_sr the mean over seeds of |FGsr - FG| and d_x1 the mean of |FGx1 - FG|, the active-set
+simulation is ADOPTED for development runs if d_sr <= d_x1 + 0.02 on both workloads (the Gate held under it in d340).
+It is not adopted for claims by this test.

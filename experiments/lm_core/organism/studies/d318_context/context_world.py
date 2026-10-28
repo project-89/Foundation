@@ -32,8 +32,10 @@ PER_COMBO, EVAL_PER_COMBO = 96, 24
 def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0, extra=None):
     t0 = time.time()
     world = make_context_world(seed, width=64)
+    extra = dict(extra or {})
+    noise_tag = int(extra.pop("noise_tag", 0))          # d343: another noise stream for the same body (0: as before)
     org = gate.make_organism(dict(CORE, context_weight=w, context_split_bar=split_bar,
-                                  context_consistency=consistency, **(extra or {})), world, seed)
+                                  context_consistency=consistency, **extra), world, seed, noise_tag)
     rng = np.random.default_rng([seed, 318])
     combos = [(c, t) for c in (P, Q) for t in (X, Y)]
     order = [combo for combo in combos for _ in range(per_combo)]
@@ -102,6 +104,8 @@ def main(seed, w, out_path, split_bar=None, per_combo=PER_COMBO, consistency=0.0
     out["time_per_trial"] = time_per_trial
     out["consistency_power"] = consistency
     out["filing_stats"] = {k: v for k, v in org.filing.stats.items() if k.startswith(("outcome_lit", "in_use"))}
+    if noise_tag:
+        out["noise_tag"] = noise_tag
     with open(out_path, "w") as f:
         json.dump(out, f)
 

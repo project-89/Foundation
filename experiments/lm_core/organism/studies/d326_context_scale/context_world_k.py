@@ -31,7 +31,9 @@ EVAL_PER_COMBO = 24
 def main(seed, K, out_path, per_combo, extra, T=2):
     t0 = time.time()
     world = make_context_world_k(seed, K, T, width=64)
-    org = gate.make_organism(dict(CORE, **extra), world, seed)
+    extra = dict(extra)
+    noise_tag = int(extra.pop("noise_tag", 0))          # d343: another noise stream for the same body (0: as before)
+    org = gate.make_organism(dict(CORE, **extra), world, seed, noise_tag)
     rng = np.random.default_rng([seed, 326])
     contexts, targets = list(range(K)), list(range(K, K + T))
     combos = [(c, t) for c in contexts for t in targets]
@@ -95,6 +97,8 @@ def main(seed, K, out_path, per_combo, extra, T=2):
            "train_curve": curve, "split_trials": split_trials,
            "seconds": time.time() - t0}
     print("eval", normal, "shuffled", shuffled["target"], "frozen", frozen["target"], flush=True)
+    if noise_tag:
+        out["noise_tag"] = noise_tag
     with open(out_path, "w") as f:
         json.dump(out, f)
 
