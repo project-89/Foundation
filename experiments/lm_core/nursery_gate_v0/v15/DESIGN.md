@@ -11419,3 +11419,32 @@ pairs per combination, seeds 105-108, against d338's FG at the same K. Expectati
 mean; in_use_from_trace events where FG shows disagreements; slots in use at most a few more than FG's (the accidental
 copies filed). If FGT costs more than 0.05, the accidental copies matter and the next step is a tuning window that
 writes only the winner (a quench on the losers through the window).
+
+**d336 outcome (FRESH seeds 385-392; FG; run-82e7a0801, 00:31-01:07; judged once by judge_s1.py, judge.py and
+judge_c6h.py as committed): ALL CLAIMS HOLD.**
+
+| seed | K = 8 targets | nulls (max) | stage 2's world targets | P/Q | world nulls (max) |
+|---|---|---|---|---|---|
+| 385 | 0.964 | 0.245 | 1.000 | 1.000 | 0.521 |
+| 386 | 0.997 | 0.271 | 1.000 | 1.000 | 0.510 |
+| 387 | 0.990 | 0.253 | 0.969 | 1.000 | 0.521 |
+| 388 | 0.995 | 0.266 | 1.000 | 1.000 | 0.562 |
+| 389 | 0.956 | 0.276 | 1.000 | 1.000 | 0.479 |
+| 390 | 0.987 | 0.260 | 0.990 | 1.000 | 0.490 |
+| 391 | 0.977 | 0.297 | 0.979 | 1.000 | 0.562 |
+| 392 | 0.990 | 0.224 | 1.000 | 1.000 | 0.521 |
+
+- S1 holds: K = 8 targets >= 0.85 on 8 of 8 (mean 0.982); nulls <= 0.297; context cues 1.000 on every seed. Memories
+  for the targets 17-20 (about one per (context, target) pair), slots in use 26-33 of 64; pairs per combination to 0.9
+  70-301 (median about 140; F2 in development: 178-330 where reached).
+- C1 holds: 8 of 8 (mean 0.992; d330's closed organism 0.949). C2 holds: nulls <= 0.562, difference 0.504. C3 holds:
+  P/Q 1.000. C4 holds: with the context on, R1-R5 8/8 (off 8/8), A after B 1.000, hops 1.000. C5 holds: largest control
+  0.431. C6 holds: 0 in-use mismatches in every world run and Gate life.
+- Reported, not claimed: the K-context runs also had 0 in-use mismatches (12,288 checks each).
+
+**STAGE 2 IS RE-CLOSED with FG** under 11.102's rule and Michael's confirmed readings, with 11.109's sentence and this
+addition: "and it learns eight contexts per cue, each with its own memory, a failure reaching a memory through its held
+context gain." The stage-2 organism is now FG (context_gain 0.4, gain_up 0.4, fit_dead 0.3, failure_home "gate"; the
+rest as HA). What this does not show: more than 8 contexts per cue on fresh seeds (d338 is the development run at 16
+and 32), more than four actions, or the in-use flag at high split rates (d335 FG seed 106: 8,558 disagreements in
+development; the cause and the "trace" option above; d339).
