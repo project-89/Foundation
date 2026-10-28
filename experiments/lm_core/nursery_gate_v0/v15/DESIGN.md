@@ -11229,3 +11229,52 @@ splits by eighths, beside the same run at 96. Expectations:
 Readings: if F2 meets its line and HX meets its plateau, the tie is the limit and the lift removes it; the scale
 question becomes pairs to criterion against K, which needs a world with more actions than four. If both plateau at
 K = 8, routing is the limit for both and time does not fix it. If both rise, the tie was not the limit at 384.
+
+**d333 outcome (development, no claim; run-4835bcba1, 20:12-21:15).** The K-context world at 384 pairs per
+combination; evaluation (learning off), beside the same arm and seed at 96:
+
+| arm | K | eval at 96 (seeds 105-108) | eval at 384 | mean at 384 | pairs per combination to 0.9 (training) | memories for the targets |
+|---|---|---|---|---|---|---|
+| HX | 4 | 0.81 0.40 0.51 0.42 | 0.97 0.78 0.85 0.93 | 0.885 | 202, never, 257, 330 | 10-13 |
+| HX | 8 | 0.26 0.39 0.33 0.40 | 0.51 0.54 0.55 0.54 | 0.534 | never on any seed | 13-18 |
+| F2 | 4 | 0.35 0.98 0.50 0.31 | 1.00 0.97 0.98 0.99 | 0.987 | 160, 133, 95, 149 | 8-11 |
+| F2 | 8 | 0.53 0.52 0.68 0.39 | 0.98 0.99 1.00 0.99 | 0.991 | 245, 258, 330, 178 | 17-19 |
+
+(Pairs to 0.9: the first point where training target accuracy, averaged over a sixteenth of training, reaches 0.9.)
+Context cues 1.000 everywhere; nulls at chance (SHUFFLED 0.19-0.29, FROZEN 0.20-0.30), so every arm reads the
+context. F2's splits stop once it has learned (none in the last two eighths on 7 of 8 runs); HX keeps splitting at
+K = 8 (25-31 splits, 38-43 slots in use, against F2's 17-21 and 27-32).
+
+Against the expectations: HX at K = 8 <= 0.55 on 3 of 4 (0.508, 0.537, 0.552, 0.539), met; its plateau line (second
+half within 0.10) **NOT MET**: spreads 0.10-0.25, still rising (+0.12 to +0.21 from the fourth eighth to the last), so
+the tie is a strong slowdown, not a wall. F2 at K = 8 >= 0.70 on 3 of 4 and still rising, met (4 of 4, 0.98-1.00).
+K = 4 >= 0.85 on 3 of 4, met by both (HX 3, F2 4).
+
+Reading. The preregistered "both rise" case, with a large difference in rate: at 96 pairs per combination the K >= 4
+numbers measured learning time. The lift removes the tie's slowdown: F2 learns 8 contexts per cue to 0.99 within 384
+pairs per combination, HX gets to 0.53. F2 ends with about one memory per (context, target) pair (17-19 for 16 pairs),
+not one per shared answer, which is the regime ContextCapacity's group_separates says scales (m = 1 needs only
+mu < 1). The cost is time: F2's pairs per combination to 0.9 roughly double from K = 4 (mean 134) to K = 8 (mean 253),
+so total training grows about as K^2 if the trend holds. Two limits remain to measure: that rate, and slots (F2 uses
+27-32 of 64 at K = 8; about K + 2K + spares at K = 16 would come near 64).
+
+## 11.113 Stage 2 at scale: 16 contexts per cue, the rate and the slots (d334 expectations committed before the run)
+
+**The question.** d333: with facilitation (F2) the organism learns 8 contexts per cue to 0.99, with about one memory
+per (context, target) pair, but its pairs per combination to criterion roughly doubled from K = 4 to K = 8. Two limits
+are left for "a lot more" contexts: the rate (does it keep doubling, or grow faster?) and the slots (K context
+memories + 2K target memories + spares, against 64 registers). The world has four actions, so K = 16 groups contexts
+four to an answer; the organism's one-memory-per-pair habit keeps it in group_separates' m = 1 regime regardless.
+
+**d334 (development, no claim; studies/d334_k16/run_d334.sh).** (1) F2 on the K-context world, K = 16, 768 pairs per
+combination (24,576 pairs, about 2.3 h at 0.33 s per pair), seeds 105-108. (2) F2's remaining development seeds,
+109-112: the K-context world at K = 8, 384 per combination, and stage 2's own world (192 per combination), so that a
+fresh-seed claim for F2 could follow without another calibration. Expectations:
+- K = 16, slots: memories for the targets about 2K (32-40), slots in use <= 64 at the end. If slots run out (64 in use
+  and the training curve flat over its second half), slots are the limit and the next step is more registers.
+- K = 16, rate: if pairs per combination to 0.9 keep doubling per doubling of K (means 134 at K = 4, 253 at K = 8),
+  K = 16 needs about 500 (350-700): evaluation >= 0.85 on at least 3 of 4 within 768. If they grow faster, evaluation
+  < 0.85 with the curve still rising at the end.
+- K = 16: context cues >= 0.95; nulls <= 0.35.
+- Seeds 109-112: K = 8 at 384 >= 0.85 on at least 3 of 4; stage 2's world targets >= 0.85 on at least 3 of 4, P/Q
+  >= 0.95 on every seed, nulls <= 0.70.
