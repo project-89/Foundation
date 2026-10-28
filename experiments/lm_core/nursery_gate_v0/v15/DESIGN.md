@@ -11410,3 +11410,12 @@ met for FG, NOT for FGS (R5 2/4: splitting on a foreign crossing without the rec
 which 11.104's knock-outs named the recency guard's job). FG and FGS give identical results on stage 2's world (the
 foreign split never fired there). In-use disagreements in the K-context runs: FG seed 106 8,558, the others 0 (cause
 above, d334's trace). d336 runs FG from a snapshot that includes d337's kernel (bit-identical).
+
+**In use from the trace (organism.py, option `in_use_source`; default "flag", bit-identical).** "trace": at every
+learning search the in-use flag is set from the key traces (a slot is in use when its trace has grown past its birth
+size), after the disagreement is counted; a lit spare that a tuning window wrote becomes a memory, as its couplings say.
+**d339 (development, no claim; studies/d339_inuse/run_d339.sh):** FG with "trace" (FGT) at K = 16, 64 registers, 768
+pairs per combination, seeds 105-108, against d338's FG at the same K. Expectations: FGT's targets within 0.05 of FG's
+mean; in_use_from_trace events where FG shows disagreements; slots in use at most a few more than FG's (the accidental
+copies filed). If FGT costs more than 0.05, the accidental copies matter and the next step is a tuning window that
+writes only the winner (a quench on the losers through the window).

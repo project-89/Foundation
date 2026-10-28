@@ -495,6 +495,13 @@ ROW_RULES = ("rewarded", "contrastive")
 #   "none": as before. "gate": confidence and cut scaled by h. "gate_split": also, a crossing with h < 1/2 splits
 #   (the row is the evidence of a different situation, in place of the recency guard); otherwise as before.
 FAILURE_HOMES = ("none", "gate", "gate_split")
+# IN USE FROM THE TRACE (DESIGN 11.115, option `in_use_source`): "flag" (as before): the filing's in-use flag, set when
+#   the race files a cue, checked against the key traces at every learning search (in_use_cache_mismatch). "trace":
+#   at every learning search the flag is SET from the key traces (a slot is in use when its trace has grown past its
+#   birth size), after the check is counted. d334's trace: a split's tuning window writes every lit slot's key, a lit
+#   spare included, while the filing marks only the race's winner; with "trace" such a slot is a memory, as its
+#   couplings say.
+IN_USE_SOURCES = ("flag", "trace")
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -728,6 +735,7 @@ class Organism:
     gain_up = 0.0
     fit_dead = 0.0
     failure_home = "none"
+    in_use_source = "flag"
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -751,7 +759,7 @@ class Organism:
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
                  gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
-                 gain_up=0.0, fit_dead=0.0, failure_home="none"):
+                 gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -874,6 +882,9 @@ class Organism:
         if failure_home not in FAILURE_HOMES or (failure_home != "none" and gain_rule != "distance"):
             raise ValueError(f"failure_home must be one of {FAILURE_HOMES} ('gate', 'gate_split' need gain_rule='distance')")
         self.failure_home = failure_home
+        if in_use_source not in IN_USE_SOURCES:
+            raise ValueError(f"in_use_source must be one of {IN_USE_SOURCES}, not {in_use_source!r}")
+        self.in_use_source = in_use_source
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -1421,6 +1432,9 @@ class Organism:
             self.filing.count_event("in_use_checked")
             if bool(np.any(grown != self.filing.in_use)):
                 self.filing.count_event("in_use_cache_mismatch")
+                if getattr(self, "in_use_source", "flag") == "trace":    # IN USE FROM THE TRACE above
+                    self.filing.count_event("in_use_from_trace")
+                    self.filing.in_use[:] = grown
         winner = self._search(cue, mask, learn, rng)      # steps 1-2: the gap and the competition(s)
         if eligibility:
             self._tag_state = self.substrate.state[0].copy()           # the winner's activity at the end of its race
