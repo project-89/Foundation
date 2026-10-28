@@ -11335,3 +11335,12 @@ seeds; no re-seed, no re-metric):
 If S1 and C1-C6 hold, stage 2 is re-closed with this organism and the sentence of 11.109 gains: "and it learns eight
 contexts per cue, each with its own memory, a failure reaching a memory through its held context gain." If any claim
 fails it is recorded as it fell and traced, with no rerun; the closed organism stays HA (d330).
+
+**Lean (HomeGatedFailure.lean; standalone-compiled, standard axioms, not integrated).** `gated_never_falls`: through
+rewards and foreign failures a slot's confidence never falls. `organism_specialist_crosses`: with the organism's
+constants (eta 3/10, lambda 4/5, theta 6/5), a slot of confidence at least 2/3 crosses at the second of any two
+consecutive foreign failures, a rate set by its own failures, not by the number of contexts or actions (against
+CrossingScaling's 20 p^3 without the gate). `gate_between`: the gated law lies between keeping the confidence and the
+ungated law. Note for the physical audit: the implementation's (1 - eta h) c equals the units' flow with the channel
+open for time h ((1 - eta)^h c, ConfidenceSurpriseUnits) at h = 0 and 1 and is within 0.014 c of it between; d335 and
+d336 run the implementation's form as committed.
