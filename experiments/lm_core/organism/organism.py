@@ -502,6 +502,12 @@ FAILURE_HOMES = ("none", "gate", "gate_split")
 #   spare included, while the filing marks only the race's winner; with "trace" such a slot is a memory, as its
 #   couplings say.
 IN_USE_SOURCES = ("flag", "trace")
+# SPLIT ROOM (DESIGN 11.116, option `split_room`): "evict" (as before): a split in a full bank first asks the filing for
+#   room (stale eviction, filing.make_room, a computed stage-1 rule). "spare": a split takes a spare or does not happen.
+#   d338 (K = 32, 128 registers): once the bank filled, splits evicted young memories (each (context, target) pair is
+#   seen once in 64 trials, so its young memory looks stale), their contexts failed again and split again: 4,069
+#   splits, and the organism fell to chance, its context cues included.
+SPLIT_ROOMS = ("evict", "spare")
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -736,6 +742,7 @@ class Organism:
     fit_dead = 0.0
     failure_home = "none"
     in_use_source = "flag"
+    split_room = "evict"
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -759,7 +766,7 @@ class Organism:
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
                  gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
-                 gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag"):
+                 gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -885,6 +892,9 @@ class Organism:
         if in_use_source not in IN_USE_SOURCES:
             raise ValueError(f"in_use_source must be one of {IN_USE_SOURCES}, not {in_use_source!r}")
         self.in_use_source = in_use_source
+        if split_room not in SPLIT_ROOMS:
+            raise ValueError(f"split_room must be one of {SPLIT_ROOMS}, not {split_room!r}")
+        self.split_room = split_room
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -1826,9 +1836,11 @@ class Organism:
         trace), like a dividing cell: the two hear the cue alike, and only their contexts tell them apart in the race.
         Its answer starts empty. Returns the new register, or None if no spare could be found."""
         body, filing = self.body, self.filing
-        if filing.in_use.all():
+        if filing.in_use.all() and getattr(self, "split_room", "evict") == "evict":
             filing.make_room()
         if filing.in_use.all():
+            if getattr(self, "split_room", "evict") != "evict":
+                filing.count_event("split_no_room")
             return None
         cue2, mask2 = np.atleast_2d(cue), np.atleast_2d(mask)
         novelty = np.zeros(body.n_units)

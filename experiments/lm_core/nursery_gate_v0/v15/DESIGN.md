@@ -11467,3 +11467,45 @@ workloads and compares with d335's exact FG. **It is ADOPTED for development run
 - the Gate: R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85, and controls <= 0.55.
 This test does not adopt it for claims; a claim states its simulation in its preregistration. d340 runs after d338
 and d339 have finished.
+
+**d338 outcome (development; run-82e7a0801, 01:07-03:28; K = 16 seed 108 still running, reported later).**
+
+| run | targets (seeds 105, 106, 107, 108) | pairs per combination to 0.9 | splits (all) | slots in use | in-use disagreements |
+|---|---|---|---|---|---|
+| FG, K = 16, 64 registers, 768 per combination | 0.924 0.957 0.986 (108 pending) | 401, 584, 305 | 46-63 | 63 of 64 | 0 |
+| FG, K = 32, 128 registers, 512 per combination | 0.258 0.288 0.295 0.252 | never | 3,471-6,534 | 127-128 of 128 | 3,690-16,131 |
+
+- **K = 16, met:** >= 0.85 on 3 of 3 so far. Pairs to 0.9 were below F2's on both seeds it shares (401 vs 630, 584 vs
+  695), but not within 2x of FG's own K = 8 values (d335: 130-294), so that line is NOT MET. The bank was full (63 of 64)
+  without a storm.
+- **K = 32, NOT MET: every seed collapsed.** Training rose to 0.41-0.49 by the run's middle, still rising. When the bank
+  filled (127-128 of 128), splits exploded (3,471-6,534, most on the context cues' own trials), and the organism fell
+  to chance: targets 0.25-0.30, and the context cues too (0.26-0.38).
+- **The reading: a split-and-evict storm.** In a full bank a split asks the filing for room (filing.make_room, stage
+  1's computed stale eviction). With 32 contexts each (context, target) pair comes once in 64 trials, so a young memory
+  looks stale and is evicted. Its context then fails again, a specialist crosses after two foreign failures
+  (HomeGatedFailure), and it splits again. FG's fast splitting, which removed the K = 8 stall, feeds the storm once
+  capacity runs out.
+- The physical audit's flag also disagrees in the storm, which is the lit-spare tuning above.
+- So 8 contexts per cue is earned, 16 holds in development at the edge of capacity, and 32 needs (a) capacity headroom
+  and (b) splits that do not evict. d341 tests each.
+
+## 11.116 Thirty-two contexts per cue: capacity and splits that do not evict (d341 expectations committed before the run)
+
+**The option** (organism.py, SPLIT ROOM, `split_room`; default "evict", bit-identical): "spare": a split takes a spare
+slot or does not happen; it never asks the filing to evict (counted as split_no_room). Stale eviction stays for a NEW
+cue (stage 1's own use). This also takes stage 1's computed eviction out of a stage-2 role.
+
+**d341 (development, no claim; studies/d341_scale64/run_d341.sh; jobs.txt).** It runs only if d340 adopted the
+active-set simulation, under ORGANISM_SPARSE=reduced. The K-context world at K = 32, 768 pairs per combination,
+seeds 105-108:
+- FGSP: FG with split_room "spare", 128 registers (bank 768). Does stopping split evictions stop the storm?
+- FG at 256 registers (bank 1536). Does headroom alone stop it?
+
+Expectations:
+- Neither arm storms: all splits below 1,000 per run (d338: 3,471-6,534).
+- Context cues >= 0.95 on every seed.
+- Targets rise past d338's pre-collapse level: training in the last eighth above 0.49 on at least 3 of 4.
+- Targets >= 0.85 on at least 2 of 4 seeds of each arm, if pairs per combination to 0.9 grow no faster than about
+  2x per doubling of K (K = 16: 305-584). If they grow faster, targets end below 0.85 with the curve still rising.
+- FG at 256: slots in use stay below 256, and the in-use disagreements stay rare (no storm).
