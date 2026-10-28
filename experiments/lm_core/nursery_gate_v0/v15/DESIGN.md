@@ -11140,3 +11140,38 @@ Context cues >= 0.99 in every run; nulls at the ceilings.
 
 On seed 105 at K = 8, target X is right after contexts 0 and 4 (0.88, 0.92; they share an answer) and near zero after
 the others: one answer group got a memory, the other three did not. A trace comes next (development).
+
+**d331 trace** (trace_k8.py, development, diagnosis only; seeds 105 and 106 at K = 8 and 105 at K = 4, each a
+bit-identical replay of d331; trace/):
+- **The context signal is clean.** The 8 contexts' mean onset reads overlap by about -0.08 (the simplex limit for 8 is
+  -0.14); children's rows point at their own context (cosine 0.93-0.95).
+- **Children do concentrate** (the 11.110 hypothesis holds for them): each wins mostly in its own context.
+- **Parents do not.** A split's parent keeps winning in every context (seed 105: memory 5 won 92-96 of 96 in each of the
+  8 contexts). Its answer drifts across the four answer groups, so its row is blended and short (seed 106: memory 38,
+  length 0.51, cosines -0.34 to 0.39), and the distance rule cannot suppress a blended row (by design: that is what
+  keeps the Gate's context-free cues safe).
+- **So in a child's own context the race is a tie.** Siblings recognize the target about equally (key matches
+  0.65-0.74), the child is at full gain and so is the blended parent: seed 106, context 5, memories 38 and 55 each won
+  12 of 24. With an added drive (d325's organism) the child was LIFTED in its context, which is why CTRL kept up at
+  K = 8. A gain that can only suppress cannot lift.
+
+## 11.111 Stage 2 at scale, way (b) step 2: facilitation within a two-sided floor (built; d332 calibration expectations committed before the run)
+
+**The change** (organism.py, FACILITATION; options of the "distance" rule). A slot whose row fits the context now is
+also lifted: gain 1 - g excess + g+ (W.a - f0)/(1 - f0), held in [1 - g, 1 + g+]. A blended row (short, W.a small in
+every context) is neither suppressed nor lifted, so the Gate's context-free cues are untouched; a child in its own
+context (W.a about 0.6-0.8) is lifted over a blended parent. g+ = 0 is the distance rule exactly (the closed stage-2
+organism is unchanged).
+
+**The floor, two-sided.** With gains in [lo, hi], a memory that recognizes its cue keeps it against one that matches
+k' < (lo / hi) k (the one-sided floor_keeps_owner with hi = 1). With the measured k / k' of about 2.6 (owners >= 0.65,
+spares and strangers <= 0.25), hi / lo must stay below 2.6: F1 (lo 0.5, hi 1.25) 2.5; F2 (lo 0.6, hi 1.4) 2.33.
+
+**d332 (calibration, development; no claim; studies/d332_facilitation/run_d332.sh).** Arms F1 (g 0.5, g+ 0.25, f0 0.3)
+and F2 (g 0.4, g+ 0.4, f0 0.3), both otherwise HA. The K-context world (K = 2, 3, 4, 8; seeds 105-108; 96 per
+combination), stage 2's own world (d318, 192 per combination, seeds 105-108) and the Gate (101-104). Expectations:
+- K-world: above HX at K = 4 and 8 (HX 0.53, 0.34), and at K = 8 at or above CTRL (0.53); K = 2 >= 0.95. Context cues
+  >= 0.95 everywhere (the two-sided floor).
+- Stage 2's world: about HA (P/Q 1.000, targets >= 0.85 on most seeds).
+- Gate: R1-R5 4/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55 (blended rows get no lift).
+- F2 (the larger lift, the smaller depth) should separate better at K = 8; F1 is the closer to HA.

@@ -477,6 +477,14 @@ GAIN_SPLITS = ("recruit", "crossing")
 #       relative to the bells' slow averages (contexts average to about zero), a memory that fails everywhere (a changed
 #       rule) keeps a short row, and one right in some contexts and wrong in others grows a row toward the first.
 ROW_RULES = ("rewarded", "contrastive")
+# FACILITATION (11.111, way (b) step 2; options of the "distance" rule): `gain_up` g+ and `fit_dead` f0. A slot whose
+#   row FITS the context now (W.a above f0) is also lifted: gain 1 - g excess + g+ (W.a - f0)/(1 - f0), held within
+#   [1 - g, 1 + g+]. A blended row (short, W.a small everywhere) is neither suppressed nor lifted. d331's trace (K = 8):
+#   a split's parent whose answer drifted across the contexts keeps a blended row, so suppression cannot reach it, and
+#   its children, at full gain in their own contexts, only tie it (equal key matches): context 5 of seed 106 went 12 to
+#   12. With g+ > 0 a child in its own context outweighs such a parent. THE FLOOR, two-sided (ContextGain.lean): a cue
+#   stays with the memory that recognizes it if (1 + g+)/(1 - g) is below the ratio of its match to any other's.
+#   g+ = 0 is the "distance" rule exactly.
 CONTEXT_GAIN = 0.95
 RECRUIT_QUENCH = 0.0            # unused (the recruitment race leaves out the failing slot only)
 MISMATCH_BAR = 0.3
@@ -707,6 +715,8 @@ class Organism:
     imprint = "all"
     gain_split = "recruit"
     row_rule = "rewarded"
+    gain_up = 0.0
+    fit_dead = 0.0
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -729,7 +739,8 @@ class Organism:
                  split_recency="clock", split_records=True, context_rule="normalized", merge=True,
                  context_leak=CONTEXT_LEAK, context_mode="drive", context_gain=CONTEXT_GAIN,
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
-                 gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded"):
+                 gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
+                 gain_up=0.0, fit_dead=0.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -846,6 +857,9 @@ class Organism:
         if row_rule not in ROW_RULES or (row_rule == "contrastive" and context_mode != "gain"):
             raise ValueError(f"row_rule must be one of {ROW_RULES} ('contrastive' needs context_mode='gain')")
         self.row_rule = row_rule
+        if gain_up < 0.0 or not 0.0 <= fit_dead < 1.0 or (gain_up > 0.0 and gain_rule != "distance"):
+            raise ValueError("gain_up >= 0 (with gain_rule='distance') and 0 <= fit_dead < 1")
+        self.gain_up, self.fit_dead = float(gain_up), float(fit_dead)
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -1636,7 +1650,13 @@ class Organism:
             self._gain_distance = np.linalg.norm(body.ctx_w, axis=1) - match       # |W| - W.a >= 0
             d0 = getattr(self, "gain_dead", 0.0)
             excess = np.maximum(self._gain_distance - d0, 0.0) / (1.0 - d0)
-            slot_gain = np.clip(1.0 - g * excess, 1.0 - g, 1.0)
+            up = getattr(self, "gain_up", 0.0)
+            if up > 0.0:                                    # FACILITATION above (11.111)
+                f0 = getattr(self, "fit_dead", 0.0)
+                fit = np.maximum(match - f0, 0.0) / (1.0 - f0)
+                slot_gain = np.clip(1.0 - g * excess + up * fit, 1.0 - g, 1.0 + up)
+            else:
+                slot_gain = np.clip(1.0 - g * excess, 1.0 - g, 1.0)
         else:
             slot_gain = np.clip(1.0 + g * (match - body.ctx_usual), 1.0 - g, 1.0 + g)
         gain = np.ones(body.n_units)
