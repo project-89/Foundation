@@ -11634,3 +11634,42 @@ below about 23; a same-cue sibling's drive is about 31.5 x 0.71 x gain, about 22
 context, all sharing one key, and only the context gain (0.6-1.4) separates them. To check: a K = 32 trace of the lit
 sets per outcome (same-target siblings? before the bank fills?) and a Lean statement of the sibling hold-out
 condition.
+
+## 11.117 Folding contexts: the trace, the bank's overlap, Lean, the fold (d345; committed before the runs)
+
+**Why (Michael, 10-28: can contexts be combined, folded and unfolded as in the geometric KV work, in a hierarchy, with
+sympathetic resonance?).** In the K-context world, contexts fall into 4 classes (k mod 4), and every context in a
+class wants the same answer for each target (worlds.make_context_world_k). FG keeps about one memory per (context,
+target) pair (11.114: m = 1), so at K = 32 each target cue has about 32 same-key siblings where 4 would do. The organism
+unfolds (splits on a foreign failure) but never folds:
+- filing.merge_duplicates merges only memories that match in cue AND context (merge_context), and FG runs with merge
+  off;
+- the distance gain (organism.py, _gain_onset) penalizes a row that covers several contexts. Rows are capped at unit
+  length, so a row equal to the normalized mean of m orthogonal member readings reads 1/sqrt(m) in each member. At
+  m = 8: distance 0.65, gain about 0.87 in its own contexts, against 1.4 for a one-context row at home and 0.6 for a
+  stranger.
+ContextCapacity.group_separates gives when a folded row can work: it separates its m members from the rest iff
+(2m - 1) mu < 1, with mu the overlap between the bank's readings of different contexts. For m = 8, mu < 1/15. The
+bank's mu has never been measured. The KV work's principle (journal 2026-05-11): fold in the bulk, where contexts
+agree; keep exact near caustics, where a context flips the answer. Here, a split is an unfold at a caustic.
+
+**d345a, the trace (development, no claim; studies/d345_fold/trace_k.py, run_d345a.sh).** The world, order and
+organism of context_world_k.py with FG (11.114's options, merge off), learning only. Output only: lit slots at every
+outcome with each one's best-matching cue, stored answer, onset gain and W.a; the context reading a at every target
+onset. Runs, 384 per combination:
+- K = 32 (128 registers, bank 768): seed 105 exact; seeds 105 and 106 under the active-set simulation (adopted for
+  development runs, 11.116);
+- K = 16 and K = 8 (64 registers, bank 384): seed 105, active-set.
+
+Expectations (the sibling hypothesis, 11.116's reading), at K = 32, over target trials before the bank first fills:
+- H1: at least 60% of the extra lit slots (lit, not routed) at target outcomes are keyed to the same target cue;
+- H2: at least half of those siblings had onset gain >= 1.0;
+- H3: the multi-lit share of target outcomes is already >= 0.05 before the fill; at K = 8 it stays below 0.01.
+If H1 fails, the sibling hypothesis is wrong, and the co-lit slots' identities say what to chase.
+
+Measured and reported, no expectation:
+- mu between different contexts' mean readings (max, p99), within and between classes;
+- the group-row margin by class: rows are the normalized sums of the member means; the margin is the minimum member
+  read minus the maximum non-member read. If it is <= 0, folding by class cannot separate on this bank, and the fold
+  must use smaller groups or a sharper bank.
+- the exact and active-set runs of seed 105 side by side.
