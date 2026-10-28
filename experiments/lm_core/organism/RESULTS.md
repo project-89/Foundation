@@ -14,7 +14,7 @@ Each points to its DESIGN section (experiments/lm_core/nursery_gate_v0/v15/DESIG
 - A roadmap stage is EARNED when its claims hold here, and CLOSED only when every mechanism its claims depend on is
   physics or broadcast (the stage-closure rule, Michael 2026-10-27; LEDGER.md has the stage table, DESIGN 11.102 the
   audit). Stage 2 is CLOSED (d330, DESIGN 11.109): its claims hold on fresh seeds with every stage-2 mechanism in the
-  physics, on three readings flagged to Michael (broadcasts count as physics; closure covers what a stage adds or reuses;
+  physics, on three readings Michael confirmed (broadcasts count as physics; closure covers what a stage adds or reuses;
   the context gain is physics with an onset hold).
 
 ## Supported claims (fresh seeds, preregistered)

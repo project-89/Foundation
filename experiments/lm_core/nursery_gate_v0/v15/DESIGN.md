@@ -11109,7 +11109,7 @@ once by judge.py and judge_c6h.py against the claims above): ALL CLAIMS HOLD.**
   mismatches).
 
 **STAGE 2 IS CLOSED** under 11.102's rule, with the sentence committed above. Three readings this rests on, flagged to
-Michael and not yet confirmed by him:
+Michael and CONFIRMED by him (2026-10-27, night):
 - broadcasts count as physics (11.102);
 - a stage's closure covers the mechanisms it adds or reuses in a new role, so stage 1's acceptance bar test, eviction
   and familiar-or-new decision stay on stage 1's list (11.102);

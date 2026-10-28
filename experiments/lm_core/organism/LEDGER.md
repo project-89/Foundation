@@ -24,7 +24,7 @@ computed primaries into the physics is that stage's own work, not a later stage'
 | stage | earned? | closed? | computed primaries still owed |
 |---|---|---|---|
 | 1, the clean baseline (R1-R5 on the physical organism) | R1-R4 and R5 claims on fresh seeds (d304, d308) | no | the acceptance bar test; the evidence gate's slow variables; merging and stale eviction (knock-outs owed) |
-| 2, context-shaped learning | yes (d321; again d330, fresh 377-384) | **yes (d330, DESIGN 11.109)**, on three readings flagged to Michael: broadcasts count as physics; closure covers what the stage adds or reuses in a new role; the context gain is physics with an onset hold. The earlier all-physical organism (d325) failed C3 through its added context drive | none |
+| 2, context-shaped learning | yes (d321; again d330, fresh 377-384) | **yes (d330, DESIGN 11.109)**, on three readings Michael confirmed (2026-10-27): broadcasts count as physics; closure covers what the stage adds or reuses in a new role; the context gain is physics with an onset hold. The earlier all-physical organism (d325) failed C3 through its added context drive | none |
 | 2b, reawakening and the power-law priming curve | not started | no | - |
 
 
