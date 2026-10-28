@@ -1,0 +1,30 @@
+2026-10-27 21:17:06 d334 starting
+2026-10-27 23:17:23 worlds done
+| arm | K | ceiling | targets per seed | mean | nulls (shuffled/frozen, mean) | context cues min | memories for the targets | splits |
+|---|---|---|---|---|---|---|---|---|
+| F2 | 8 | 0.25 | 0.99 0.97 0.68 0.84 | 0.870 | 0.25/0.23 | 1.00 | [17, 16, 14, 15] | [15, 15, 13, 16] |
+| F2 | 16 | 0.25 | 0.94 0.94 0.89 0.83 | 0.899 | 0.26/0.25 | 0.99 | [33, 34, 32, 28] | [41, 49, 43, 37] |
+| arm | K | seed | eval at 96 | eval at 384 | training by eighths | splits by eighths | memories |
+|---|---|---|---|---|---|---|---|
+| F2 | 8 | 109 | nan | 0.99 | 0.25 0.36 0.59 0.82 0.90 0.93 0.92 0.96 | 1 7 4 2 0 0 1 0 | 17 |
+| F2 | 8 | 110 | nan | 0.97 | 0.29 0.37 0.56 0.68 0.88 0.97 0.97 0.95 | 6 2 0 3 4 0 0 0 | 16 |
+| F2 | 8 | 111 | nan | 0.68 | 0.27 0.30 0.28 0.43 0.50 0.58 0.63 0.66 | 2 0 4 3 2 2 0 0 | 14 |
+| F2 | 8 | 112 | nan | 0.84 | 0.24 0.25 0.28 0.46 0.61 0.68 0.75 0.85 | 3 3 2 1 3 3 1 0 | 15 |
+| F2 | 16 | 105 | nan | 0.94 | 0.32 0.46 0.59 0.66 0.71 0.79 0.91 0.94 | 18 4 4 3 5 2 4 0 | 33 |
+| F2 | 16 | 106 | nan | 0.94 | 0.26 0.40 0.53 0.62 0.74 0.82 0.86 0.92 | 10 8 7 10 3 5 2 3 | 34 |
+| F2 | 16 | 107 | nan | 0.89 | 0.33 0.49 0.61 0.71 0.78 0.82 0.83 0.89 | 18 6 5 3 3 3 3 1 | 32 |
+| F2 | 16 | 108 | nan | 0.83 | 0.27 0.41 0.51 0.62 0.63 0.70 0.83 0.82 | 13 6 6 0 1 4 4 3 | 28 |
+
+F2 K=8: eval 0.99 0.97 0.68 0.84 (mean 0.870); >= 0.85 on 2/4, >= 0.70 on 3/4, <= 0.55 on 0/4; second-half spread 0.06 0.09 0.16 0.25; last eighth minus fourth +0.14 +0.28 +0.23 +0.39
+F2 K=16: eval 0.94 0.94 0.89 0.83 (mean 0.899); >= 0.85 on 3/4, >= 0.70 on 4/4, <= 0.55 on 0/4; second-half spread 0.23 0.18 0.12 0.19; last eighth minus fourth +0.28 +0.30 +0.18 +0.20
+| seed | targets | P/Q | SHUFFLED | FROZEN | splits |
+|---|---|---|---|---|---|
+| 109 | 0.979 | 1.000 | 0.479 | 0.479 | 3 |
+| 110 | 1.000 | 1.000 | 0.458 | 0.438 | 1 |
+| 111 | 0.927 | 1.000 | 0.521 | 0.500 | 6 |
+| 112 | 1.000 | 1.000 | 0.510 | 0.531 | 2 |
+results/kworld/F2_K16_105.json in use 60 memories for the targets 33 splits 41 made room {'in_use_checked': 49152, 'outcome_lit': 49143, 'context_depressions': 8133, 'context_splits': 41, 'phys_gate_opened': 90, 'outcome_lit_multi': 501, 'outcome_lit_other': 170, 'in_use_cache_mismatch': 9840}
+results/kworld/F2_K16_106.json in use 63 memories for the targets 34 splits 49 made room {'in_use_checked': 49152, 'outcome_lit': 49143, 'context_depressions': 8630, 'phys_gate_opened': 113, 'context_splits': 49, 'outcome_lit_multi': 742, 'outcome_lit_other': 81, 'in_use_cache_mismatch': 18010}
+results/kworld/F2_K16_107.json in use 60 memories for the targets 32 splits 43 made room {'in_use_checked': 49152, 'outcome_lit': 49144, 'context_depressions': 7930, 'phys_gate_opened': 98, 'context_splits': 43, 'outcome_lit_multi': 464, 'outcome_lit_other': 224}
+results/kworld/F2_K16_108.json in use 54 memories for the targets 28 splits 37 made room {'in_use_checked': 49152, 'outcome_lit': 49148, 'context_depressions': 9977, 'context_splits': 37, 'phys_gate_opened': 77, 'outcome_lit_multi': 414, 'outcome_lit_other': 97}
+2026-10-27 23:17:23 d334 finished

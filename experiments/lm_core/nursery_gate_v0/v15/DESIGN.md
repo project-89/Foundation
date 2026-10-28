@@ -11279,6 +11279,23 @@ fresh-seed claim for F2 could follow without another calibration. Expectations:
 - Seeds 109-112: K = 8 at 384 >= 0.85 on at least 3 of 4; stage 2's world targets >= 0.85 on at least 3 of 4, P/Q
   >= 0.95 on every seed, nulls <= 0.70.
 
+**d334 outcome (development, no claim; run-d9f1b3ef8, 21:17-23:17).** (1) F2 at K = 16, 768 pairs per combination:
+targets 0.94 0.94 0.89 0.83 (mean 0.899; >= 0.85 on 3 of 4), nulls 0.25/0.26, context cues >= 0.99; memories for the
+targets 28-34 (about 2K), slots in use 54-63 of 64, splits 37-49; pairs per combination to 0.9: 630, 695, never,
+never (training still rising +0.18 to +0.30 over the second half on every seed). (2) Seeds 109-112: K = 8 at 384
+0.987 0.971 0.682 0.839 (2 of 4 >= 0.85; 111 and 112 still rising, +0.23 and +0.39); stage 2's world 0.979 1.000
+0.927 1.000, P/Q 1.000, nulls <= 0.531.
+
+Against the expectations: K = 16 slots, met (memories about 2K, at most 63 of 64 in use: close to full); K = 16 rate:
+>= 0.85 on 3 of 4 within 768, met, though pairs to 0.9 (630-695 where reached) are above the doubling line's 500
+(350-700 band: at its top); context cues and nulls, met. Seeds 109-112: K = 8 >= 0.85 on 3 of 4, NOT MET (2 of 4);
+stage 2's world, met. **New at K = 16: the physical audit's in-use check failed on two seeds** (in_use_cache_mismatch
+9,840 and 18,010 of 49,152 checks, seeds 105 and 106; 0 on 107 and 108; among all K <= 8 runs only d333's HX K = 8 seed
+106 shows any, 166). The flag and the key traces part somewhere in the high-split, nearly full regime; free() resets
+both, so another path grows a spare's key trace without filing it (the leading suspect: a tuning window tunes every
+lit slot, a lit spare included). Traced next (inuse_probe.py). It matters for any claim at K >= 16: there the flag the
+novelty race reads would no longer be the slots' own physics.
+
 **d334 traces (development, diagnosis; studies/d334_k16/trace, onset.py, stall_probe.py).** Bit-identical replays of F2
 at K = 8, 384 per combination: seed 111 (0.68, slow start) and 109 (0.99). In both, most children stay in their birth
 context (0-1 foreign wins in the 300 trials after birth). The slow seed's difference is a stall: after its first two
