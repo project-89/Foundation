@@ -11509,3 +11509,26 @@ Expectations:
 - Targets >= 0.85 on at least 2 of 4 seeds of each arm, if pairs per combination to 0.9 grow no faster than about
   2x per doubling of K (K = 16: 305-584). If they grow faster, targets end below 0.85 with the curve still rising.
 - FG at 256: slots in use stay below 256, and the in-use disagreements stay rare (no storm).
+
+**d340 outcome (development; run-f5849794a, 03:18-03:37; check_d340.py as committed): the active-set simulation is
+NOT adopted.**
+- K = 8: FGsr 0.987 0.969 0.992 0.995 (mean 0.986) against exact FG's 0.977: within 0.03, met. Runs took 404-432 s
+  against about 1,050 s exact under the same load.
+- Stage 2's world: FGsr 1.000 0.958 1.000 1.000 (mean 0.990) against exact FG's 0.943 (one seed at 0.885). The
+  difference, 0.047, is outside the symmetric 0.03, so NOT MET, although in the favorable direction.
+- Gate: R1-R5 4/4, A after B 1.000, hops 1.000, controls <= 0.354, met.
+- Recorded as it fell. The test lacked a matched control, exact FG's own spread between noise streams on these
+  workloads, so it cannot say whether 0.047 is the approximation or noise. A future equivalence test needs that control
+  in its preregistration. d341, conditioned on adoption, did not run.
+
+**d342 (development, no claim; studies/d342_scale32/run_d342.sh, jobs.txt; replaces d341 on the exact kernel).** K =
+32, 512 pairs per combination (as d338), seeds 105-108:
+- FGSP: FG with split_room "spare", 128 registers.
+- FG at 256 registers (bank 1536).
+Expectations, as d341's:
+- no storm: all splits below 1,000 per run;
+- context cues >= 0.95;
+- training in the last eighth above 0.49 on at least 3 of 4;
+- at 512 per combination, targets >= 0.85 on at least 1 of 4 per arm (d338's runs were still rising at 0.41-0.49 at
+  the halfway point);
+- FG at 256: slots in use below 256.

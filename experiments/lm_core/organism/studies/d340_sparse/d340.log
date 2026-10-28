@@ -1,0 +1,33 @@
+2026-10-28 03:18:28 d340 starting (ORGANISM_SPARSE=reduced): {"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false, "context_mode": "gain", "gain_split": "crossing", "gain_rule": "distance", "imprint": "recruited", "context_gain": 0.4, "context_leak": 0.7, "gain_dead": 0.4, "gain_up": 0.4, "fit_dead": 0.3, "failure_home": "gate"}
+2026-10-28 03:34:40 worlds done
+8 jobs, 0 already done, 8 to run, 4 workers
+done FGsr_R64_W64_controls_101.json (35.0s)
+done FGsr_R64_W64_controls_103.json (35.2s)
+done FGsr_R64_W64_controls_104.json (35.5s)
+done FGsr_R64_W64_controls_102.json (35.6s)
+done FGsr_R64_W64_life_101.json (91.0s)
+done FGsr_R64_W64_life_103.json (90.8s)
+done FGsr_R64_W64_life_102.json (91.2s)
+done FGsr_R64_W64_life_104.json (91.0s)
+summary (mean [min-max] over seeds):
+  FGsr controls                      4 seeds  frozen_A 0.262 [0.250-0.292]  shuffled_A 0.266 [0.146-0.354]
+  FGsr life                          4 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]
+== FGsr ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.26, 0.3, 0.24, 0.23]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.09, 0.07, 0.04, 0.54] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.25, 0.25, 0.26, 0.29] shuffled A [0.26, 0.15, 0.31, 0.35] shuffled B [0.31, 0.26, 0.25, 0.23]
+K = 8   FG 0.982 0.990 0.966 0.969 (mean 0.977);  FGsr 0.987 0.969 0.992 0.995 (mean 0.986); seconds per run FGsr 404 432 431 409
+world   FG 0.969 0.948 0.969 0.885 (mean 0.943);  FGsr 1.000 0.958 1.000 1.000 (mean 0.990); P/Q min 1.000
+Gate    FGsr R1-R5 [4, 4, 4, 4, 4]/4, A after B min 1.000, hops min 1.000, largest control 0.354
+  K = 8 >= 0.85 on 3/4, mean within 0.03: yes
+  world >= 0.85 on 3/4, mean within 0.03, P/Q >= 0.95: NO
+  Gate R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55: yes
+ACTIVE-SET SIMULATION NOT adopted
+2026-10-28 03:36:48 d340 finished
