@@ -138,11 +138,20 @@ SPEED
 The step loop below is compiled to machine code by numba, which is why it is written as plain loops over numbers
 instead of matrix operations. Random noise is drawn in advance, CHUNK steps at a time, from the generator given. The
 order of the draws is exactly the order the v15 code used, so that results are bit-for-bit v15's.
+
+The loop's sums are organized for speed without changing a bit of their arithmetic (_steps, HOW THE SUMS ARE
+ORGANIZED; 2026-10-27: about 2.2 times faster per learning trial of the F2 context world, the same results bit for
+bit). Two switches, both off by default: KERNEL = "fast" (a reassociating build of the same loop, NOT bit-identical)
+and NOISE_THREAD (the same noise, drawn ahead on a helper thread: bit-identical, uses a second core).
 """
 
 from __future__ import annotations
 
 import math
+import os
+import types
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from numba import njit
@@ -151,8 +160,24 @@ from .body import AMP_MAX, CLAMP, DT, TEMP
 
 CHUNK = 512          # steps of noise drawn at once: bounds the memory used, without changing the order of the draws
 
+# Which step loop runs (SPEED above). "exact", the default: bit for bit the reference results. "fast": the same step
+# loop compiled with floating-point reassociation and fused multiply-adds allowed (numba fastmath, without the
+# no-NaN / no-infinity assumptions). It solves the same equations with the same noise draws but rounds differently, so
+# its results are NOT bit for bit the reference results. Measured 2026-10-27 (F2 context world, K = 2 and 8, seeds
+# 105-106, 96 training pairs each): the state difference stayed between 1e-16 and 1e-12, and every action, reward and
+# routed register matched; a near tie could still flip an outcome. Its gain over "exact" was small: 5-10% of the step
+# loop's time. A substrate's own `kernel` attribute, when set, overrides this.
+KERNEL = os.environ.get("ORGANISM_KERNEL", "exact")
+FAST_MATH = {"contract", "reassoc", "nsz", "arcp"}
 
-@njit(cache=True)
+# Draw each run's noise on a helper thread, NOISE_THREAD_CHUNK steps at a time, while the step loop runs. The draws
+# are the same numbers in the same order (a generator's stream does not depend on how it is cut into chunks), so the
+# results and the generators' final states are exactly the same; it only uses a second core. Off by default.
+NOISE_THREAD = os.environ.get("ORGANISM_NOISE_THREAD", "0") == "1"
+NOISE_THREAD_CHUNK = 64
+
+
+@njit(cache=True, nogil=True)
 def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
            excitability, cubic, quintic, drive, lateral_rate, lit_threshold, frozen_field, field_is_frozen, dt,
            noise, noise_size, amp_max, steps_before, record_every, records, n_recorded, feedforward_gain,
@@ -161,7 +186,9 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            mouth_from_mouth, use_mouth_from_mouth,
            bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank, bank_reads_hidden,
            bank_channel, bank_reg, bank_scale, bank_heat, bank_hold, use_context, hidden_from_bank, context_read,
-           context_trace, context_length, context_plastic, bank_mean):
+           context_trace, context_length, context_plastic, bank_mean,
+           sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t, mouth_from_mouth_t,
+           answer_columns, answer_rows):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -205,46 +232,101 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
 
     The four use_* flags say which coupling blocks are switched on in this run. A block switched off (scaled by 0:
     encoding mode, the encoding feedback gate, a decoupled gap) is all zeros, and its sums are skipped: adding zeros
-    changes nothing, so the result is the same, only faster."""
+    changes nothing, so the result is the same, only faster.
+
+    HOW THE SUMS ARE ORGANIZED (speed, 2026-10-27; the arithmetic is unchanged, bit for bit). The four big coupling
+    blocks are also passed TRANSPOSED, with real and imaginary parts split (the *_t arguments, built by run):
+        sensory_from_hidden_t[0 or 1, k, i]   the real or imaginary part of sensory_from_hidden[i, k]
+        mouth_from_hidden_t[0 or 1, c, i]     ... of mouth_from_hidden[i, answer_columns[c]]
+        hidden_from_sensory_t[0 or 1, j, k]   ... of hidden_from_sensory[k, j]
+        hidden_from_mouth_t[0 or 1, j, r]     ... of hidden_from_mouth[answer_rows[r], j]
+        mouth_from_mouth_t[0 or 1, j, i]      ... of mouth_from_mouth[i, j]
+    The two answer blocks keep only the hidden units whose answer couplings are not all zero (answer_columns: the
+    columns of mouth_from_hidden, answer_rows: the rows of hidden_from_mouth). A register has no answer until it has
+    learned one (body.py, BIRTH), and an exact zero coupling adds an exact zero to a sum, which never changes it (a
+    sum started at +0 is never -0, and a sum of doubles never rounds to zero), so leaving those terms out gives the
+    same sums.
+    Each unit's coupling sum is still accumulated term by term in the same order, starting from 0, with the same
+    complex products (re = a c - b d, im = a d + b c), so every sum is the same number as before. What changes is
+    which loop is inside: the inner loop now runs over the RECEIVING units, whose sums are independent of each other,
+    instead of along one unit's sum, where each addition had to wait for the previous one. (The plastic step keeps
+    the transposed copies equal to the blocks it changes.) Three other savings that cannot change a result:
+      - the feedforward match reuses each hidden unit's sensory sum (it is the same sum, computed the same way);
+      - the bank channel's gate and target depend only on the slot, so they are computed once per slot per step,
+        not once per bell;
+      - the safety rail and the bell cap first compare |w|^2 (computed in floating point) with a bound safely below
+        the rail; only when that test cannot rule a clip out is |w| computed exactly and compared as before (an
+        infinite bell cap is never compared at all: nothing exceeds it)."""
     n_copies, n_units = state.shape
     n_sensory, n_mouth = sensory_from_hidden.shape[0], mouth_from_hidden.shape[0]
     first_hidden = n_sensory + n_mouth
     n_hidden = n_units - first_hidden
     n_registers = within_register.shape[0]
     per_register = within_register.shape[1] if n_registers > 0 else 1
+    n_bank = bank_state.shape[1]
     trace = np.empty(n_sensory, dtype=np.complex128)      # one key row's trace, while it is updated
-    ctx_trace = np.empty(bank_state.shape[1], dtype=np.complex128)   # one context row's trace (stage 2)
+    ctx_trace = np.empty(n_bank, dtype=np.complex128)     # one context row's trace (stage 2)
     push = np.empty(n_units, dtype=np.complex128)
     power_above = np.empty(max(n_registers, 1))           # each register's power above the lit threshold
     inhibition = np.empty(max(n_hidden, 1))               # each hidden unit's inhibition this step
+    sum_re = np.empty(max(n_hidden, n_sensory, 1))        # coupling sums being accumulated (real, imaginary parts)
+    sum_im = np.empty(max(n_hidden, n_sensory, 1))
+    key_re = np.empty(max(n_hidden, 1))                   # each hidden unit's sensory sum (its key's current)
+    key_im = np.empty(max(n_hidden, 1))
+    row_re = np.empty(max(answer_rows.shape[0], 1))       # the answer rows' sums, while the mouth's terms are added
+    row_im = np.empty(max(answer_rows.shape[0], 1))
+    slot_g = np.empty(max(n_registers, 1))                # the bank channel's conductance per slot, this step
+    slot_target = np.empty(max(n_registers, 1), dtype=np.complex128)   # and its target
+    feedforward = feedforward_gain > 0.0
+    need_key_sums = use_hidden_from_sensory or feedforward
+    # |w|^2 at or below this cannot be clipped by the rail: fl(re^2 + im^2) <= (amp_max (1 - 1e-9))^2 implies |w| (and
+    # its computed value) is below amp_max, whatever the rounding (relative errors of a few 1e-16)
+    rail_safe = (amp_max * (1.0 - 1e-9)) ** 2
+    cap_finite = bank_cap < math.inf
+    cap_safe = (bank_cap * (1.0 - 1e-9)) ** 2 if cap_finite else 0.0
+    quiet_sd = np.empty(n_bank)                          # a bell's noise size while its slot is quiet (g = 0)
+    if use_bank and bank_channel > 0.0:
+        for q in range(n_bank):
+            quiet_sd[q] = math.sqrt(bank_sd[q] * bank_sd[q] + bank_heat * 0.0)
     for t in range(noise.shape[0]):
         for b in range(n_copies):
             # ---- 0. the slow bank (only with a bank): additive input, heavy noise, an amplitude cap ---------------
             if use_bank and bank_channel > 0.0 and not bank_hold:
-                # the lit-gated channel (docstring above): one memory slot per bank unit
-                for q in range(bank_state.shape[1]):
+                # the lit-gated channel (docstring above): one memory slot per bank unit. The gate g and the target
+                # depend only on the slot: computed once per slot
+                for m in range(n_registers):
+                    power = 0.0
+                    target = 0j
+                    for u in range(per_register):
+                        w = state[b, first_hidden + m * per_register + u]
+                        power += w.real * w.real + w.imag * w.imag
+                        target += w
+                    g = 0.0
+                    if power > lit_threshold:
+                        g = bank_channel * (power - lit_threshold)
+                    slot_g[m] = g
+                    slot_target[m] = bank_scale * target / max(abs(target), 1e-300)   # the slot's phase, at the ceiling
+                for q in range(n_bank):
                     m = bank_reg[q]
                     g = 0.0
                     target = 0j
                     if m >= 0:
-                        power = 0.0
-                        for u in range(per_register):
-                            w = state[b, first_hidden + m * per_register + u]
-                            power += w.real * w.real + w.imag * w.imag
-                            target += w
-                        if power > lit_threshold:
-                            g = bank_channel * (power - lit_threshold)
-                        target = bank_scale * target / max(abs(target), 1e-300)     # the slot's phase, at the ceiling
+                        g = slot_g[m]
+                        target = slot_target[m]
                     zq = bank_state[b, q]
-                    sd = math.sqrt(bank_sd[q] * bank_sd[q] + bank_heat * g)
+                    if g == 0.0:
+                        sd = quiet_sd[q]                                 # the same number, computed once
+                    else:
+                        sd = math.sqrt(bank_sd[q] * bank_sd[q] + bank_heat * g)
                     zq = (zq + dt * (g * (target - zq) - bank_rate[q] * zq)
                           + sd * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
-                    aq = abs(zq)
-                    if aq > bank_cap:
-                        zq = zq * (bank_cap / max(aq, 1e-300))
+                    if cap_finite and not (zq.real * zq.real + zq.imag * zq.imag <= cap_safe):
+                        aq = abs(zq)
+                        if aq > bank_cap:
+                            zq = zq * (bank_cap / max(aq, 1e-300))
                     bank_state[b, q] = zq
             elif use_bank and not bank_hold:
-                for q in range(bank_state.shape[1]):
+                for q in range(n_bank):
                     acc = 0j
                     if bank_reads_hidden:
                         for j in range(n_hidden):
@@ -254,9 +336,10 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                             acc += bank_in[q, j] * state[b, j]
                     zq = (bank_state[b, q] + dt * (acc - bank_rate[q] * bank_state[b, q])
                           + bank_sd[q] * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
-                    aq = abs(zq)
-                    if aq > bank_cap:
-                        zq = zq * (bank_cap / max(aq, 1e-300))
+                    if cap_finite and not (zq.real * zq.real + zq.imag * zq.imag <= cap_safe):
+                        aq = abs(zq)
+                        if aq > bank_cap:
+                            zq = zq * (bank_cap / max(aq, 1e-300))
                     bank_state[b, q] = zq
 
             # ---- 1. each unit's own drift, plus the drive from outside --------------------------------------------
@@ -266,39 +349,96 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                 push[i] = (excitability[b, i] + cubic[i] * a2 - quintic[i] * a2 * a2) * z + drive[b, i]
 
             # ---- 2. the couplings: what the other units do to each unit -------------------------------------------
-            if use_sensory_from_hidden:
-                for i in range(n_sensory):                                       # hidden -> sensory
-                    acc = 0j
+            if use_sensory_from_hidden:                                          # hidden -> sensory
+                for i in range(n_sensory):
+                    sum_re[i] = 0.0
+                    sum_im[i] = 0.0
+                for k in range(n_hidden):
+                    hr = state[b, first_hidden + k].real
+                    hi = state[b, first_hidden + k].imag
+                    for i in range(n_sensory):
+                        cr = sensory_from_hidden_t[0, k, i]
+                        ci = sensory_from_hidden_t[1, k, i]
+                        sum_re[i] += cr * hr - ci * hi
+                        sum_im[i] += cr * hi + ci * hr
+                for i in range(n_sensory):
+                    push[i] += complex(sum_re[i], sum_im[i])
+            if use_mouth_from_hidden:                                            # hidden -> mouth (the answers)
+                for i in range(n_mouth):
+                    sum_re[i] = 0.0
+                    sum_im[i] = 0.0
+                for c in range(answer_columns.shape[0]):                     # only units with an answer
+                    k = answer_columns[c]
+                    hr = state[b, first_hidden + k].real
+                    hi = state[b, first_hidden + k].imag
+                    for i in range(n_mouth):
+                        cr = mouth_from_hidden_t[0, c, i]
+                        ci = mouth_from_hidden_t[1, c, i]
+                        sum_re[i] += cr * hr - ci * hi
+                        sum_im[i] += cr * hi + ci * hr
+                for i in range(n_mouth):
+                    push[n_sensory + i] += complex(sum_re[i], sum_im[i])
+            if use_mouth_from_mouth:                                             # mouth -> mouth (transient)
+                for i in range(n_mouth):
+                    sum_re[i] = 0.0
+                    sum_im[i] = 0.0
+                for j in range(n_mouth):
+                    mr = state[b, n_sensory + j].real
+                    mi = state[b, n_sensory + j].imag
+                    for i in range(n_mouth):
+                        cr = mouth_from_mouth_t[0, j, i]
+                        ci = mouth_from_mouth_t[1, j, i]
+                        sum_re[i] += cr * mr - ci * mi
+                        sum_im[i] += cr * mi + ci * mr
+                for i in range(n_mouth):
+                    push[n_sensory + i] += complex(sum_re[i], sum_im[i])
+            # sensory, mouth and own register -> hidden unit k
+            for k in range(n_hidden):
+                sum_re[k] = 0.0
+                sum_im[k] = 0.0
+            if need_key_sums:
+                # the keys' sums (also what the feedforward inhibition reads in step 3)
+                for j in range(n_sensory):
+                    sr = state[b, j].real
+                    si = state[b, j].imag
                     for k in range(n_hidden):
-                        acc += sensory_from_hidden[i, k] * state[b, first_hidden + k]
-                    push[i] += acc
-            if use_mouth_from_hidden:
-                for i in range(n_mouth):                                         # hidden -> mouth (the answers)
-                    acc = 0j
+                        cr = hidden_from_sensory_t[0, j, k]
+                        ci = hidden_from_sensory_t[1, j, k]
+                        sum_re[k] += cr * sr - ci * si
+                        sum_im[k] += cr * si + ci * sr
+                if feedforward:
                     for k in range(n_hidden):
-                        acc += mouth_from_hidden[i, k] * state[b, first_hidden + k]
-                    push[n_sensory + i] += acc
-            if use_mouth_from_mouth:
-                for i in range(n_mouth):                                         # mouth -> mouth (transient)
-                    acc = 0j
-                    for j in range(n_mouth):
-                        acc += mouth_from_mouth[i, j] * state[b, n_sensory + j]
-                    push[n_sensory + i] += acc
-            for k in range(n_hidden):                                            # sensory, mouth and own register
-                acc = 0j                                                         #   -> hidden unit k
-                if use_hidden_from_sensory:
-                    for j in range(n_sensory):
-                        acc += hidden_from_sensory[k, j] * state[b, j]
-                if use_hidden_from_mouth:
-                    for j in range(n_mouth):
-                        acc += hidden_from_mouth[k, j] * state[b, n_sensory + j]
+                        key_re[k] = sum_re[k]
+                        key_im[k] = sum_im[k]
+                if not use_hidden_from_sensory:
+                    for k in range(n_hidden):
+                        sum_re[k] = 0.0
+                        sum_im[k] = 0.0
+            if use_hidden_from_mouth and answer_rows.shape[0] > 0:             # only units with an answer
+                n_rows = answer_rows.shape[0]
+                for r in range(n_rows):
+                    row_re[r] = sum_re[answer_rows[r]]
+                    row_im[r] = sum_im[answer_rows[r]]
+                for j in range(n_mouth):
+                    mr = state[b, n_sensory + j].real
+                    mi = state[b, n_sensory + j].imag
+                    for r in range(n_rows):
+                        cr = hidden_from_mouth_t[0, j, r]
+                        ci = hidden_from_mouth_t[1, j, r]
+                        row_re[r] += cr * mr - ci * mi
+                        row_im[r] += cr * mi + ci * mr
+                for r in range(n_rows):
+                    sum_re[answer_rows[r]] = row_re[r]
+                    sum_im[answer_rows[r]] = row_im[r]
+            for k in range(n_hidden):
+                acc = complex(sum_re[k], sum_im[k])
                 m = k // per_register                                            # k's register (among the simulated)
                 a = k - m * per_register                                         # k's position inside it
                 for q in range(per_register):
                     acc += within_register[m, a, q] * state[b, first_hidden + m * per_register + q]
                 if use_context:                                                  # the bells of the other rows
                     ctx = 0j
-                    for q in range(bank_state.shape[1]):
+                    for q in range(n_bank):
                         if bank_reg[q] != m:
                             ctx += hidden_from_bank[k, q] * context_read[q] * (bank_state[b, q] - bank_mean[q])
                     acc += ctx
@@ -323,7 +463,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                 for k in range(n_hidden):
                     # everyone's lit power except the unit's own register's
                     inhibition[k] = lateral_rate * (total - power_above[k // per_register])
-            if feedforward_gain > 0.0:
+            if feedforward:
                 # feedforward: driven by how well each register's key matches the present sensory state. match_m is
                 # the mean over m's units of |key row . sensory state| / (|key row| |sensory state|).
                 sensory_size = 0.0
@@ -336,9 +476,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                     match = 0.0
                     for q in range(per_register):
                         k = m * per_register + q
-                        current = 0j
-                        for j in range(n_sensory):
-                            current += hidden_from_sensory[k, j] * state[b, j]
+                        current = complex(key_re[k], key_im[k])
                         match += abs(current) / (key_row_norms[k] * sensory_size + 1e-12)
                     match = match / per_register - feedforward_floor
                     if match > 0.0:
@@ -349,16 +487,21 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
             # ---- 4. the step itself (inhibition applied exactly, as a shrinking factor) ---------------------------
             for i in range(first_hidden):
                 state[b, i] = state[b, i] + dt * push[i]
+            last_inhibition = math.nan
+            shrink = 1.0
             for k in range(n_hidden):
-                state[b, first_hidden + k] = ((state[b, first_hidden + k] + dt * push[first_hidden + k])
-                                              * math.exp(-dt * inhibition[k]))
+                if not (inhibition[k] == last_inhibition):                       # a register's units share it
+                    last_inhibition = inhibition[k]
+                    shrink = math.exp(-dt * last_inhibition)
+                state[b, first_hidden + k] = (state[b, first_hidden + k] + dt * push[first_hidden + k]) * shrink
 
             # ---- 5. thermal noise, then the safety rail ------------------------------------------------------------
             for i in range(n_units):
                 z = state[b, i] + noise_size * (noise[t, 0, b, i] + 1j * noise[t, 1, b, i])
-                a = abs(z)
-                if a > amp_max:
-                    z = z * (amp_max / max(a, 1e-300))
+                if not (z.real * z.real + z.imag * z.imag <= rail_safe):
+                    a = abs(z)
+                    if a > amp_max:
+                        z = z * (amp_max / max(a, 1e-300))
                 state[b, i] = z
 
             # ---- 6. the Hebbian trace (only with plasticity on): lit units' keys follow what they hear -------------
@@ -388,17 +531,24 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                     for j in range(n_sensory):
                         c = trace[j] * to_key
                         hidden_from_sensory[k, j] = c
-                        sensory_from_hidden[j, k] = c.conjugate() * feedback_scale
+                        mirror = c.conjugate() * feedback_scale
+                        sensory_from_hidden[j, k] = mirror
+                        if need_key_sums:                                        # keep the transposed copies equal
+                            hidden_from_sensory_t[0, j, k] = c.real
+                            hidden_from_sensory_t[1, j, k] = c.imag
+                        if use_sensory_from_hidden:
+                            sensory_from_hidden_t[0, k, j] = mirror.real
+                            sensory_from_hidden_t[1, k, j] = mirror.imag
                     if key_row_norms.shape[0] == n_hidden:
                         key_row_norms[k] = key_length
                     if use_context and context_plastic:                          # its context columns (11.97)
                         row = 0.0
-                        for q in range(bank_state.shape[1]):
+                        for q in range(n_bank):
                             c = hidden_from_bank[k, q]
                             row += c.real * c.real + c.imag * c.imag
                         to_trace = context_trace[k] / math.sqrt(row) if row > 0.0 else 0.0
                         size = 0.0
-                        for q in range(bank_state.shape[1]):
+                        for q in range(n_bank):
                             if bank_reg[q] == m:
                                 ctx_trace[q] = 0j                                # never its own row
                                 continue
@@ -409,13 +559,56 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                         size = math.sqrt(size)
                         context_trace[k] = size
                         to_key = context_length / max(size, 1e-300)
-                        for q in range(bank_state.shape[1]):
+                        for q in range(n_bank):
                             hidden_from_bank[k, q] = ctx_trace[q] * to_key
                     tuned[k] = True
         if record_every > 0 and (steps_before + t + 1) % record_every == 0:
             records[n_recorded, :, :] = state[:, :]
             n_recorded += 1
     return n_recorded
+
+
+def _fast_variant(dispatcher):
+    """The same step loop compiled with FAST_MATH. It gets its own name, because numba's on-disk cache files are named
+    after the function (a second dispatcher of the same function would share, and could load, the exact one's code)."""
+    py_func = dispatcher.py_func
+    fast = types.FunctionType(py_func.__code__, py_func.__globals__, py_func.__name__ + "_fast",
+                              py_func.__defaults__, py_func.__closure__)
+    fast.__qualname__ = py_func.__qualname__ + "_fast"
+    return njit(cache=True, nogil=True, fastmath=FAST_MATH)(fast)
+
+
+_steps_fast = _fast_variant(_steps)        # compiled on first use only
+STEP_LOOPS = {"exact": _steps, "fast": _steps_fast}
+
+
+_noise_pool = None
+
+
+def _noise_worker():
+    """The helper thread that draws noise ahead (NOISE_THREAD): one, so that chunks are drawn in order."""
+    global _noise_pool
+    if _noise_pool is None:
+        _noise_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="organism-noise")
+    return _noise_pool
+
+
+def _draw_noise(rng, bank_rng, n, n_copies, n_units, n_bank, mouth, mouth_scale):
+    """n steps of the run's noise, drawn exactly as the run's loop draws them (see run)."""
+    noise = rng.standard_normal((n, 2, n_copies, n_units))
+    bank_noise = bank_rng.standard_normal((n, 2, n_copies, n_bank)) if bank_rng is not None else None
+    if mouth_scale != 1.0:
+        noise[:, :, :, mouth] *= mouth_scale
+    return noise, bank_noise
+
+
+def _split_transposed(block):
+    """block.T with its real and imaginary parts split: out[0] = block.real.T, out[1] = block.imag.T (exact copies),
+    contiguous. The layout the step loop's sums read (_steps, HOW THE SUMS ARE ORGANIZED)."""
+    out = np.empty((2, block.shape[1], block.shape[0]))
+    out[0] = block.real.T
+    out[1] = block.imag.T
+    return out
 
 
 def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excitability_offset=None, rng=None,
@@ -457,28 +650,48 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     hidden = hidden_by_register.ravel()
     units = np.concatenate([np.arange(first_hidden), hidden])
 
-    # The coupling blocks the step loop needs (only those among simulated units).
+    # The coupling blocks the step loop needs (only those among simulated units). With every register simulated the
+    # hidden units are one contiguous stretch, and a slice copies only the block itself.
     C = body.C
     assert not (np.any(C[:n_sensory, :n_sensory]) or np.any(C[n_sensory:first_hidden, n_sensory:first_hidden])), \
         "the step loop skips the sensory-sensory and mouth-mouth blocks, so they must be zero"
-    sensory_from_hidden = np.ascontiguousarray(C[:n_sensory][:, hidden])
-    mouth_from_hidden = np.ascontiguousarray(C[n_sensory:first_hidden][:, hidden])
-    hidden_from_sensory = np.ascontiguousarray(C[hidden][:, :n_sensory])
-    hidden_from_mouth = np.ascontiguousarray(C[hidden][:, n_sensory:first_hidden])
-    if substrate.mouth_hidden_scale != 1.0:          # encoding mode: the mouth <-> register couplings scaled down
-        mouth_from_hidden = mouth_from_hidden * substrate.mouth_hidden_scale
-        hidden_from_mouth = hidden_from_mouth * substrate.mouth_hidden_scale
-    if substrate.sensory_hidden_scale != 1.0:        # a decoupled gap: the sensory <-> register couplings scaled down
-        sensory_from_hidden = sensory_from_hidden * substrate.sensory_hidden_scale
-        hidden_from_sensory = hidden_from_sensory * substrate.sensory_hidden_scale
-    input_gain = getattr(substrate, "input_gain", None)
-    if input_gain is not None and float(substrate.plasticity) == 0.0:
-        # stage 2 at scale (organism.py, context_mode "gain"): the context held from the cue's onset scales what each
-        # slot hears from the senses (its key's input), never what it hears from anything else, and not while keys
-        # learn (a tuning window hears the cue at unit gain, so the trace writes the key, not the gain)
-        hidden_from_sensory = hidden_from_sensory * np.asarray(input_gain)[hidden][:, None]
-    if substrate.sensory_feedback_scale != 1.0:      # encoding feedback gate: only the register -> sensory half
-        sensory_from_hidden = sensory_from_hidden * substrate.sensory_feedback_scale
+    columns = slice(first_hidden, n_units) if substrate.active_registers is None else hidden
+    # A block scaled by exactly 0 (switched off: encoding mode, a decoupled gap, the encoding feedback gate) is all
+    # zeros: it is made as zeros, without copying C. (The step loop skips its sums; the keys' zeros still feed the
+    # feedforward match in a gap, where every |key row . sensory state| is exactly 0 either way.)
+    mouth_on = substrate.mouth_hidden_scale != 0.0
+    sensory_on = substrate.sensory_hidden_scale != 0.0
+    feedback_on = sensory_on and substrate.sensory_feedback_scale != 0.0
+    n_simulated = len(hidden)
+    if mouth_on:
+        mouth_from_hidden = np.ascontiguousarray(C[n_sensory:first_hidden, columns])
+        hidden_from_mouth = np.ascontiguousarray(C[columns, n_sensory:first_hidden])
+        if substrate.mouth_hidden_scale != 1.0:      # encoding mode: the mouth <-> register couplings scaled down
+            mouth_from_hidden = mouth_from_hidden * substrate.mouth_hidden_scale
+            hidden_from_mouth = hidden_from_mouth * substrate.mouth_hidden_scale
+    else:
+        mouth_from_hidden = np.zeros((n_mouth, n_simulated), dtype=np.complex128)
+        hidden_from_mouth = np.zeros((n_simulated, n_mouth), dtype=np.complex128)
+    if sensory_on:
+        hidden_from_sensory = np.ascontiguousarray(C[columns, :n_sensory])
+        if substrate.sensory_hidden_scale != 1.0:    # a decoupled gap: the sensory <-> register couplings scaled down
+            hidden_from_sensory = hidden_from_sensory * substrate.sensory_hidden_scale
+        input_gain = getattr(substrate, "input_gain", None)
+        if input_gain is not None and float(substrate.plasticity) == 0.0:
+            # stage 2 at scale (organism.py, context_mode "gain"): the context held from the cue's onset scales what
+            # each slot hears from the senses (its key's input), never what it hears from anything else, and not while
+            # keys learn (a tuning window hears the cue at unit gain, so the trace writes the key, not the gain)
+            hidden_from_sensory = hidden_from_sensory * np.asarray(input_gain)[hidden][:, None]
+    else:
+        hidden_from_sensory = np.zeros((n_simulated, n_sensory), dtype=np.complex128)
+    if feedback_on:
+        sensory_from_hidden = np.ascontiguousarray(C[:n_sensory, columns])
+        if substrate.sensory_hidden_scale != 1.0:
+            sensory_from_hidden = sensory_from_hidden * substrate.sensory_hidden_scale
+        if substrate.sensory_feedback_scale != 1.0:  # encoding feedback gate: only the register -> sensory half
+            sensory_from_hidden = sensory_from_hidden * substrate.sensory_feedback_scale
+    else:
+        sensory_from_hidden = np.zeros((n_sensory, n_simulated), dtype=np.complex128)
     within_register = np.ascontiguousarray(C[hidden_by_register[:, :, None], hidden_by_register[:, None, :]]).reshape(
         len(simulated), per_register, per_register)
 
@@ -532,8 +745,11 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     if use_bank:                                     # the slow bank (organism.py, THE SLOW BANK)
         bank_state = np.ascontiguousarray(substrate.bank_state, dtype=np.complex128).copy()
         bank_reads_hidden = bool(getattr(substrate, "bank_reads_hidden", False))
-        bank_in = substrate.bank_in[:, hidden - first_hidden] if bank_reads_hidden else substrate.bank_in
-        bank_in = np.ascontiguousarray(bank_in, dtype=np.complex128)
+        if float(getattr(substrate, "bank_channel", 0.0)) > 0.0:
+            bank_in = np.zeros((1, 1), dtype=np.complex128)     # the lit-gated channel does not read it (_steps)
+        else:
+            bank_in = substrate.bank_in[:, hidden - first_hidden] if bank_reads_hidden else substrate.bank_in
+            bank_in = np.ascontiguousarray(bank_in, dtype=np.complex128)
         bank_rate = np.ascontiguousarray(substrate.bank_rate, dtype=np.float64)
         bank_sd = np.sqrt(2.0 * float(substrate.bank_temperature) * bank_rate * DT)   # heavy: stationary variance T
         bank_cap = float(substrate.bank_cap)
@@ -587,29 +803,60 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
                  else np.zeros(max(bank_state.shape[1], 1), dtype=np.complex128))
     no_bank_noise = np.zeros((1, 2, 1, 1))
 
-    # Run, CHUNK steps of pre-drawn noise at a time.
+    # The blocks the step loop sums over, transposed and split into real and imaginary parts (_steps, HOW THE SUMS ARE
+    # ORGANIZED); only those switched on in this run
+    use_sensory_from_hidden, use_mouth_hidden = bool(feedback_on), bool(mouth_on)
+    use_hidden_from_sensory = bool(sensory_on)
+    unused = np.zeros((2, 1, 1))
+    sensory_from_hidden_t = _split_transposed(sensory_from_hidden) if use_sensory_from_hidden else unused
+    if use_mouth_hidden:                             # only the hidden units with an answer (_steps)
+        answer_columns = np.flatnonzero(np.any(mouth_from_hidden != 0, axis=0))
+        answer_rows = np.flatnonzero(np.any(hidden_from_mouth != 0, axis=1))
+        mouth_from_hidden_t = _split_transposed(mouth_from_hidden[:, answer_columns])
+        hidden_from_mouth_t = _split_transposed(hidden_from_mouth[answer_rows])
+    else:
+        answer_columns = answer_rows = np.empty(0, dtype=np.int64)
+        mouth_from_hidden_t = hidden_from_mouth_t = unused
+    hidden_from_sensory_t = (_split_transposed(hidden_from_sensory)
+                             if use_hidden_from_sensory or float(substrate.feedforward_gain) > 0.0 else unused)
+    mouth_from_mouth_t = _split_transposed(mouth_from_mouth) if use_mouth_from_mouth else unused
+
+    # Run, CHUNK steps of pre-drawn noise at a time (NOISE_THREAD: drawn ahead on a helper thread, in smaller chunks).
+    kernel = getattr(substrate, "kernel", None) or KERNEL
+    if kernel not in STEP_LOOPS:
+        raise ValueError(f"kernel must be one of {sorted(STEP_LOOPS)}, not {kernel!r}")
+    step_loop = STEP_LOOPS[kernel]
+    chunk = NOISE_THREAD_CHUNK if NOISE_THREAD else CHUNK
+    sizes = [min(chunk, steps - done) for done in range(0, steps, chunk)]
+    draw_args = (rng, substrate.bank_rng if use_bank else None, n_copies, len(units), bank_state.shape[1],
+                 slice(n_sensory, first_hidden), math.sqrt(mouth_heat) if mouth_heat != 1.0 else 1.0)
+    #                                                the mouth runs hotter (organism.py, explore_heat)
+    ahead = deque()
+    if NOISE_THREAD and len(sizes) > 1:
+        # one worker: the chunks are drawn one after another, in order, from each generator
+        ahead.extend(_noise_worker().submit(_draw_noise, draw_args[0], draw_args[1], n, *draw_args[2:])
+                     for n in sizes)
     n_recorded, done = 0, 0
-    while done < steps:
-        n = min(CHUNK, steps - done)
-        noise = rng.standard_normal((n, 2, n_copies, len(units)))
-        bank_noise = (substrate.bank_rng.standard_normal((n, 2, n_copies, bank_state.shape[1])) if use_bank
-                      else no_bank_noise)
-        if mouth_heat != 1.0:                        # the mouth runs hotter (organism.py, explore_heat)
-            noise[:, :, :, n_sensory:first_hidden] *= math.sqrt(mouth_heat)
-        n_recorded = _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth,
-                            within_register, excitability, cubic, quintic, drive,
-                            2.0 * substrate.lateral_strength, substrate.lit_threshold, frozen_field, field_is_frozen,
-                            DT, noise, noise_size, AMP_MAX, done, record_every, records, n_recorded,
-                            float(substrate.feedforward_gain), float(substrate.feedforward_floor), key_row_norms,
-                            plasticity, float(substrate.key_length),
-                            key_weight, float(substrate.sensory_feedback_scale), tuned,
-                            bool(substrate.sensory_hidden_scale != 0.0 and substrate.sensory_feedback_scale != 0.0),
-                            bool(substrate.mouth_hidden_scale != 0.0), bool(substrate.sensory_hidden_scale != 0.0),
-                            bool(substrate.mouth_hidden_scale != 0.0), mouth_from_mouth, use_mouth_from_mouth,
-                            bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank,
-                            bank_reads_hidden, bank_channel, bank_reg, bank_scale, bank_heat, bank_hold,
-                            use_context, hidden_from_bank, context_read, context_trace, context_length,
-                            bool(getattr(substrate, "context_plastic", False)), bank_mean)
+    for n in sizes:
+        noise, bank_noise = ahead.popleft().result() if ahead else _draw_noise(draw_args[0], draw_args[1], n,
+                                                                                *draw_args[2:])
+        if bank_noise is None:
+            bank_noise = no_bank_noise
+        n_recorded = step_loop(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth,
+                               within_register, excitability, cubic, quintic, drive,
+                               2.0 * substrate.lateral_strength, substrate.lit_threshold, frozen_field, field_is_frozen,
+                               DT, noise, noise_size, AMP_MAX, done, record_every, records, n_recorded,
+                               float(substrate.feedforward_gain), float(substrate.feedforward_floor), key_row_norms,
+                               plasticity, float(substrate.key_length),
+                               key_weight, float(substrate.sensory_feedback_scale), tuned,
+                               use_sensory_from_hidden, use_mouth_hidden, use_hidden_from_sensory, use_mouth_hidden,
+                               mouth_from_mouth, use_mouth_from_mouth,
+                               bank_state, bank_in, bank_rate, bank_sd, bank_cap, bank_noise, use_bank,
+                               bank_reads_hidden, bank_channel, bank_reg, bank_scale, bank_heat, bank_hold,
+                               use_context, hidden_from_bank, context_read, context_trace, context_length,
+                               bool(getattr(substrate, "context_plastic", False)), bank_mean,
+                               sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t,
+                               mouth_from_mouth_t, answer_columns, answer_rows)
         done += n
     if use_bank:
         substrate.bank_state = bank_state

@@ -98,6 +98,9 @@ class Substrate:
     amp_mean: np.ndarray | None = None         # context_mode "gain": each bell's slow average amplitude (adaptation)
     elapsed: float = 0.0                       # the trajectory's age in time units (every run adds steps x DT; read by
     #                                            slow units that leak in time, organism.py split_recency="unit")
+    kernel: str | None = None                  # which step loop runs: None = dynamics.KERNEL ("exact" unless the
+    #                                            environment sets ORGANISM_KERNEL); "fast" is NOT bit-identical
+    #                                            (dynamics.py, KERNEL)
 
     @property
     def key_length(self) -> float:
