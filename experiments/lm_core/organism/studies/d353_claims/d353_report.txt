@@ -1,0 +1,115 @@
+2026-10-29 01:58:27 d353 starting
+2026-10-29 01:58:27 started TW FS9R_CB15 same 421
+2026-10-29 01:58:29 started TW FS9R same 421
+2026-10-29 01:58:31 started TW FS9R_CB15 other 421
+2026-10-29 01:58:33 started TW FS9R other 421
+2026-10-29 01:58:35 started TW FS9R_CB15 same 422
+2026-10-29 01:58:37 started TW FS9R same 422
+2026-10-29 02:03:50 started TW FS9R_CB15 other 422
+2026-10-29 02:04:03 started TW FS9R other 422
+2026-10-29 02:04:05 started TW FS9R_CB15 same 423
+2026-10-29 02:04:07 started TW FS9R same 423
+2026-10-29 02:04:09 started TW FS9R_CB15 other 423
+2026-10-29 02:04:11 started TW FS9R other 423
+2026-10-29 02:07:03 started TW FS9R_CB15 same 424
+2026-10-29 02:07:05 started TW FS9R same 424
+2026-10-29 02:09:08 started TW FS9R_CB15 other 424
+2026-10-29 02:09:20 started TW FS9R other 424
+2026-10-29 02:09:22 started TW FS9R_CB15 same 425
+2026-10-29 02:09:24 started TW FS9R same 425
+2026-10-29 02:09:36 started TW FS9R_CB15 other 425
+2026-10-29 02:15:10 started TW FS9R other 425
+2026-10-29 02:15:12 started TW FS9R_CB15 same 426
+2026-10-29 02:15:14 started TW FS9R same 426
+2026-10-29 02:15:16 started TW FS9R_CB15 other 426
+2026-10-29 02:15:18 started TW FS9R other 426
+2026-10-29 02:20:31 started TW FS9R_CB15 same 427
+2026-10-29 02:20:54 started TW FS9R same 427
+2026-10-29 02:20:56 started TW FS9R_CB15 other 427
+2026-10-29 02:20:58 started TW FS9R other 427
+2026-10-29 02:21:00 started TW FS9R_CB15 same 428
+2026-10-29 02:25:53 started TW FS9R same 428
+2026-10-29 02:26:15 started TW FS9R_CB15 other 428
+2026-10-29 02:26:27 started TW FS9R other 428
+2026-10-29 02:31:37 transfer done
+32 jobs, 0 already done, 32 to run, 5 workers
+done FS9R_CB15_R64_W64_controls_423.json (36.6s)
+done FS9R_CB15_R64_W64_controls_421.json (36.8s)
+done FS9R_CB15_R64_W64_controls_424.json (37.2s)
+done FS9R_CB15_R64_W64_controls_422.json (37.5s)
+done FS9R_CB15_R64_W64_controls_425.json (37.8s)
+done FS9R_CB15_R64_W64_controls_426.json (36.5s)
+done FS9R_CB15_R64_W64_controls_428.json (36.7s)
+done FS9R_CB15_R64_W64_controls_427.json (37.2s)
+done FS9R_R64_W64_controls_421.json (36.7s)
+done FS9R_R64_W64_controls_422.json (37.3s)
+done FS9R_R64_W64_controls_423.json (36.3s)
+done FS9R_R64_W64_controls_426.json (36.3s)
+done FS9R_R64_W64_controls_424.json (36.6s)
+done FS9R_R64_W64_controls_425.json (37.0s)
+done FS9R_R64_W64_controls_427.json (36.7s)
+done FS9R_R64_W64_controls_428.json (36.7s)
+done FS9R_CB15_R64_W64_life_421.json (93.0s)
+done FS9R_CB15_R64_W64_life_423.json (93.5s)
+done FS9R_CB15_R64_W64_life_422.json (94.1s)
+done FS9R_CB15_R64_W64_life_424.json (95.3s)
+done FS9R_CB15_R64_W64_life_425.json (94.2s)
+done FS9R_CB15_R64_W64_life_426.json (93.7s)
+done FS9R_CB15_R64_W64_life_428.json (94.0s)
+done FS9R_CB15_R64_W64_life_427.json (95.1s)
+done FS9R_R64_W64_life_421.json (94.7s)
+done FS9R_R64_W64_life_422.json (93.8s)
+done FS9R_R64_W64_life_423.json (96.2s)
+done FS9R_R64_W64_life_425.json (95.1s)
+done FS9R_R64_W64_life_424.json (96.0s)
+done FS9R_R64_W64_life_426.json (94.1s)
+done FS9R_R64_W64_life_427.json (92.2s)
+done FS9R_R64_W64_life_428.json (89.5s)
+summary (mean [min-max] over seeds):
+  FS9R controls                      8 seeds  frozen_A 0.238 [0.125-0.285]  shuffled_A 0.255 [0.146-0.431]
+  FS9R life                          8 seeds  A_after_A 0.943 [0.889-0.986]  A_after_B 0.991 [0.979-1.000]
+  FS9R_CB15 controls                 8 seeds  frozen_A 0.238 [0.125-0.285]  shuffled_A 0.250 [0.181-0.403]
+  FS9R_CB15 life                     8 seeds  A_after_A 0.983 [0.938-1.000]  A_after_B 0.999 [0.993-1.000]
+== FS9R_CB15
+== FS9R_CB15 ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 0/8 seeds pass -> fails
+  life: A [1.0, 0.95, 1.0, 1.0, 0.99, 0.98, 0.94, 1.0] after restart [1.0, 0.98, 0.99, 0.99, 1.0, 1.0, 1.0, 0.98] reset ctrl [0.15, 0.24, 0.21, 0.2, 0.22, 0.22, 0.28, 0.26]
+        B [0.88, 1.0, 0.99, 1.0, 1.0, 0.99, 1.0, 0.95] A after B [1.0, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        revise new [0.0, 0.67, 1.0, 0.29, 0.0, 0.0, 1.0, 0.54] others [0.06, 0.0, 0.01, 0.0, 0.0, 0.01, 0.0, 0.03] after restart new [0.0, 0.67, 0.46, 0.38, 0.88, 1.0, 0.0, 0.83] old [1.0, 0.08, 0.0, 0.29, 0.5, 1.0, 0.0, 0.58]
+        chain in life direct [0.03, 0.34, 0.26, 0.22, 0.18, 0.56, 0.1, 0.26] hop [0.75, 0.77, 0.77, 0.66, 0.56, 0.77, 0.99, 0.69]
+  controls: frozen A [0.28, 0.21, 0.24, 0.28, 0.12, 0.26, 0.28, 0.23] shuffled A [0.22, 0.25, 0.24, 0.18, 0.4, 0.27, 0.18, 0.26] shuffled B [0.25, 0.08, 0.15, 0.24, 0.28, 0.35, 0.22, 0.19]
+== FS9R
+== FS9R ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 6/8 seeds pass -> fails
+  life: A [0.93, 0.99, 0.89, 0.97, 0.97, 0.89, 0.97, 0.94] after restart [0.98, 0.98, 0.96, 0.96, 0.96, 0.97, 0.97, 0.99] reset ctrl [0.15, 0.24, 0.21, 0.2, 0.22, 0.22, 0.28, 0.26]
+        B [0.94, 0.91, 0.98, 0.83, 0.97, 0.99, 0.88, 0.99] A after B [0.98, 0.99, 0.99, 0.99, 1.0, 0.99, 1.0, 1.0]
+        revise new [1.0, 0.0, 0.62, 0.75, 0.96, 1.0, 0.83, 1.0] others [0.04, 0.08, 0.03, 0.08, 0.02, 0.01, 0.06, 0.02] after restart new [1.0, 0.96, 0.54, 0.79, 1.0, 1.0, 0.83, 1.0] old [1.0, 0.0, 0.04, 0.04, 0.0, 0.0, 0.04, 0.0]
+        chain in life direct [0.02, 0.33, 0.26, 0.16, 0.14, 0.45, 0.22, 0.2] hop [0.95, 0.84, 0.83, 0.88, 0.71, 0.77, 0.65, 0.86]
+  controls: frozen A [0.28, 0.21, 0.24, 0.28, 0.12, 0.26, 0.28, 0.23] shuffled A [0.21, 0.25, 0.2, 0.38, 0.15, 0.43, 0.28, 0.15] shuffled B [0.22, 0.33, 0.27, 0.37, 0.15, 0.2, 0.18, 0.2]
+== the claims (DESIGN 11.125)
+== the transfer world, K = 8, seeds [421, 422, 423, 424, 425, 426, 427, 428]
+  FS9R_CB15 same: A 0.938 0.760 0.938 0.990 0.979 0.927 0.979 0.979; B trained 0.958 0.990 0.979 0.990 0.979 0.979 1.000 0.979; B held 0.615 0.635 0.604 0.854 0.812 0.594 0.885 0.917
+  FS9R_CB15 other: A 0.995 0.953 0.979 0.995 0.932 0.958 0.865 0.984; B trained 0.990 0.927 0.990 0.990 0.979 1.000 0.948 0.969; B held 0.198 0.135 0.156 0.146 0.156 0.156 0.219 0.094
+  FS9R same: A 0.969 0.974 0.990 0.948 0.984 0.984 0.984 0.979; B trained 1.000 0.990 1.000 0.938 0.979 0.990 1.000 0.990; B held 0.354 0.333 0.312 0.354 0.354 0.271 0.292 0.448
+  FS9R other: A 0.984 0.979 0.964 0.958 0.984 0.901 0.995 0.958; B trained 0.979 0.990 0.979 0.958 0.979 0.979 0.938 0.969; B held 0.260 0.229 0.250 0.250 0.146 0.260 0.271 0.271
+  claim arm same nulls on B held: shuffled 0.24 0.25 0.24 0.23 0.28 0.25 0.27 0.28, frozen 0.25 0.22 0.22 0.27 0.24 0.25 0.26 0.25
+  same - other: +0.42 +0.50 +0.45 +0.71 +0.66 +0.44 +0.67 +0.82; mean other 0.158; claim - without: +0.26 +0.30 +0.29 +0.50 +0.46 +0.32 +0.59 +0.47
+== the Gate, the same seeds
+  FS9R_CB15: R1-R5 [8, 8, 8, 8, 0]/8, A after B min 0.993, hops min 0.562, largest control 0.403
+  FS9R: R1-R5 [8, 8, 8, 8, 6]/8, A after B min 0.979, hops min 0.646, largest control 0.431
+    C1 same B held >= 0.60 on >= 6/8: HOLDS
+    C2 same - other >= 0.30 on >= 6/8, mean other < 0.25: HOLDS
+    C3 same A >= 0.95 and B trained >= 0.90 on >= 7/8: FAILS
+    C4 same shuffled and frozen B held <= 0.40 every seed: HOLDS
+    C5 claim - without, same B held >= 0.20 on >= 7/8: HOLDS
+    C6 Gate no harm: FAILS
+ALL CLAIMS DO NOT ALL HOLD
+2026-10-29 02:39:43 d353 finished

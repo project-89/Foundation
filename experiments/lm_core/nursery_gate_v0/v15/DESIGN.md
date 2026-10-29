@@ -12485,3 +12485,32 @@ If all hold, stage 2 is re-closed with FS4R and the sentence of 11.109 gains: "a
 each context class handed to its own memory by a sibling search that a recent reward licenses." If any fails, it is
 recorded as it fell and traced, with no rerun; the closed organism stays FG (d336).
 Expected (from d346b): S32, S8, C1-C6 hold; S32's collapse line and C4's R5 (7 of 8 needed) are the ones at risk.
+
+**d353 OUTCOME (FRESH seeds 421-428; 02:40; judged once by judge_d353.py as committed): C1, C2, C4, C5 HOLD; C3 and C6
+FAIL. The full claim does not hold.**
+
+| seed | 421 | 422 | 423 | 424 | 425 | 426 | 427 | 428 |
+|---|---|---|---|---|---|---|---|---|
+| claim bells "same" B held out | 0.615 | 0.635 | 0.604 | 0.854 | 0.812 | 0.594 | 0.885 | 0.917 |
+| without "same" B held out | 0.354 | 0.333 | 0.312 | 0.354 | 0.354 | 0.271 | 0.292 | 0.448 |
+| claim bells "other" B held out | 0.198 | 0.135 | 0.156 | 0.146 | 0.156 | 0.156 | 0.219 | 0.094 |
+| claim bells A ("same") | 0.938 | 0.760 | 0.938 | 0.990 | 0.979 | 0.927 | 0.979 | 0.979 |
+
+- C1 (transfer) HOLDS: >= 0.60 on 7 of 8 (mean 0.74). C2 (A's classes) HOLDS: same - other +0.42 to +0.82 on 8 of 8,
+  mean other 0.158. C4 (the context) HOLDS: nulls 0.22-0.28. C5 (the cause) HOLDS: +0.26 to +0.59 over the same
+  organism without claim bells on 8 of 8.
+- C3 (no harm) FAILS: A >= 0.95 with B trained >= 0.90 on 4 of 8 (A 0.76-0.94 on four seeds; without: 0.95-0.99). A's
+  misses are context-specific (seed 422: 0.29 and 0.38 in two contexts), not split by whether B was trained there.
+- C6 (the Gate) FAILS: with claim bells R1-R4 8/8 but R5 0/8, against R5 6/8 without on the same seeds (revision after
+  10 trials 0.00-1.00, the old answer back after restart on three seeds); A after B 0.993 (0.979 without); hops 0.562
+  (0.646 without); controls <= 0.431.
+**Reading.** On seeds never seen, a physical shared state (one fast bell per memory, struck by its confidence and its own
+row's lift) carries one cue's classes to another, causally (C5) and through the context (C4), with the control
+partition below chance (C2). It is not yet free: it perturbs the teacher cue's own answers on some seeds and, in the
+Gate's world, where there are no context classes to carry, it breaks revision. Candidate cause (untested): claims are
+struck by every confident, proven memory after every presentation, so in a world without classes they become a loud
+chord common to every reading (11.98's common-mode failure) that shifts the proven/unproven judgments the sibling search
+and the recency guard rest on. Candidate repairs, for Michael: a claim only when the memory's lift is SPECIFIC (its row
+proves this context and not most others), a claim channel read only by the gain and not by the sibling search's "proven"
+test, or a claim strength set by a broadcast that falls in worlds where claims do not predict reward. The computed echo
+(11.122) has no fresh-seed or Gate test yet.
