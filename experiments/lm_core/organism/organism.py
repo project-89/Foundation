@@ -529,6 +529,16 @@ AWAKEN_STRIKE = 0.25        # a lit slot's strike moves its bells about this far
 #   learns on them by its own rule. It asks: if contexts of a class shared a perfect chord, would the rows, gains and
 #   race carry one cue's classes to another (SharedContextSpan.chord_share_transfer)? 0 (as built): no chord.
 CLASS_CHORD_N = 4
+# `readiness_echo` b (11.122; context_mode "gain", gain_rule "bar"): A LEARNED SHARED STATE, the cheapest one. At every
+#   onset each slot's READINESS is its confidence times its lift on the raw reading (clip((W.a - bar) / ramp, 0, 1),
+#   the bank's and any chord's coordinates only): how sure it is of its answer and how proven it is HERE. The reading
+#   gains one coordinate per slot, b x readiness, and is renormalized; every row has these coordinates (its own one
+#   zeroed, as its own bells) and learns on them by its own rule. A cue whose memories have folded (one per class) then
+#   rings its class into every other cue's reading: target B's class memory, trained where A's class memory was ready,
+#   reads A's readiness in a context B has never seen. The echo is computed from the raw reading and never written into
+#   the bank, so it cannot feed back on itself (awaken's collapse). Physics: a slot's readiness is its sub-threshold
+#   rise under its own row as a drive; other slots read it through slot-to-slot couplings (here computed: a scaffold of
+#   that dynamics). 0 (as built): no echo.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -820,6 +830,7 @@ class Organism:
     awaken = 0.0
     class_chord = 0.0
     oracle_class = None
+    readiness_echo = 0.0
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -846,7 +857,7 @@ class Organism:
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
                  split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
                  gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
-                 class_chord=0.0):
+                 class_chord=0.0, readiness_echo=0.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1004,6 +1015,9 @@ class Organism:
             raise ValueError("class_chord needs context_mode 'gain' and no awaken")
         self.class_chord = float(class_chord)
         self.oracle_class = None
+        if readiness_echo and (context_mode != "gain" or gain_rule != "bar" or awaken):
+            raise ValueError("readiness_echo needs context_mode 'gain', gain_rule 'bar' and no awaken")
+        self.readiness_echo = float(readiness_echo)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1022,7 +1036,8 @@ class Organism:
             self.body.context_failure = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_usual = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_success_n = np.zeros(self.body.registers)
-            self.body.ctx_w = np.zeros((self.body.registers, self.bank + (CLASS_CHORD_N if self.class_chord > 0.0 else 0)))
+            self.body.ctx_w = np.zeros((self.body.registers, self.bank + (CLASS_CHORD_N if self.class_chord > 0.0 else 0)
+                                        + (self.body.registers if self.readiness_echo > 0.0 else 0)))
             #                                                               context_mode "gain": one real row per slot
             self.body.ctx_usual = np.zeros(self.body.registers)           # its usual match on rewarded trials
             self.body.reward_trace = np.zeros(self.body.registers)        # split_recency="unit" (11.103)
@@ -1842,6 +1857,15 @@ class Organism:
             a = np.concatenate([a, u])
             n = float(np.linalg.norm(a))
             a = a / n if n > 0.0 else a
+        if getattr(self, "readiness_echo", 0.0) > 0.0:      # `readiness_echo` above (11.122)
+            raw = body.ctx_w[:, :len(a)] @ a                # the rows on the raw reading (bank, chord)
+            ramp = 1.0 - self.gain_bar if getattr(self, "gain_ramp", None) is None else self.gain_ramp
+            conf = self.filing.confidence if self.filing.confidence is not None else np.zeros(body.registers)
+            ready = np.asarray(conf, float) * np.clip((raw - self.gain_bar) / ramp, 0.0, 1.0)
+            self._readiness = ready
+            a = np.concatenate([a, self.readiness_echo * ready])
+            n = float(np.linalg.norm(a))
+            a = a / n if n > 0.0 else a
         match = body.ctx_w @ a                              # own bells are zero in every row
         self._gain_match = match
         g = self.context_gain
@@ -1895,8 +1919,13 @@ class Organism:
         at birth, a leaky move on a reward (scale 1), a held subtraction on a failure (scale < 0); |W| <= 1."""
         body = self.body
         slot_of = np.asarray(self.substrate.bank_slot)
-        if len(self._gain_tag) > len(slot_of):              # class_chord's coordinates belong to no slot
-            slot_of = np.concatenate([slot_of, -np.ones(len(self._gain_tag) - len(slot_of), dtype=slot_of.dtype)])
+        if len(self._gain_tag) > len(slot_of):              # class_chord's coordinates belong to no slot; the echo's
+            pads = []                                       # coordinate m belongs to slot m (zeroed in its own row)
+            if getattr(self, "class_chord", 0.0) > 0.0:
+                pads.append(-np.ones(CLASS_CHORD_N, dtype=slot_of.dtype))
+            if getattr(self, "readiness_echo", 0.0) > 0.0:
+                pads.append(np.arange(body.registers, dtype=slot_of.dtype))
+            slot_of = np.concatenate([slot_of] + pads)
         a = np.where(slot_of != m, self._gain_tag, 0.0)
         n = float(np.linalg.norm(a))
         if n <= 0.0:
