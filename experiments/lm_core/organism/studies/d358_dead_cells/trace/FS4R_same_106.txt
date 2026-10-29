@@ -1,0 +1,54 @@
+replay equals the stored run: True
+seed 106 same: A 0.990 B trained 0.750 B held 0.375
+  B context 1 (class 1): eval 1.00 by [13]; training by quarters 0.70 0.89 0.95 0.97; answered by {13: 364, 18: 18, 38: 2}, last quarter {13: 96}
+    48 failures; (sure, unproven, recent) on failures {(False, True, False): 2, (False, True, True): 1, (True, False, True): 13, (False, False, True): 9, (False, False, False): 21, (True, False, False): 2}; events {'context_depressions': 13, 'phys_gate_opened': 1}
+  B context 4 (class 0): eval 1.00 by [38]; training by quarters 0.17 0.28 0.10 0.77; answered by {38: 152, 18: 146, 13: 86}, last quarter {38: 93, 18: 3}
+    257 failures; (sure, unproven, recent) on failures {(False, True, False): 27, (False, False, True): 13, (False, False, False): 32, (True, False, False): 4, (True, False, True): 12, (True, True, True): 110, (False, True, True): 10, (True, True, False): 49}; events {'context_depressions': 122, 'sibling_failures': 110, 'sibling_existing': 110, 'recruits_existing': 110, 'phys_gate_opened': 11}
+  B context 6 (class 2): eval 1.00 by [18]; training by quarters 0.17 0.66 0.99 1.00; answered by {18: 331, 13: 48, 38: 5}, last quarter {18: 96}
+    114 failures; (sure, unproven, recent) on failures {(False, True, True): 8, (False, True, False): 22, (False, False, False): 10, (True, False, True): 7, (True, True, False): 18, (True, True, True): 41, (False, False, True): 5, (True, False, False): 3}; events {'context_depressions': 48, 'sibling_failures': 41, 'sibling_existing': 40, 'recruits_existing': 40, 'phys_gate_opened': 7, 'sibling_none': 1, 'recruit_none': 1}
+  B context 7 (class 3): eval 0.00 by [13, 18, 38]; training by quarters 0.31 0.19 0.81 0.14; answered by {38: 178, 18: 150, 13: 56}, last quarter {38: 62, 18: 19, 13: 15}
+    245 failures; (sure, unproven, recent) on failures {(False, False, True): 14, (False, True, True): 14, (True, False, True): 24, (False, False, False): 36, (False, True, False): 20, (True, False, False): 9, (True, True, False): 39, (True, True, True): 89}; events {'context_depressions': 112, 'phys_gate_opened': 11, 'sibling_failures': 88, 'sibling_existing': 87, 'recruits_existing': 87, 'sibling_none': 1, 'recruit_none': 1}
+  DEAD context 7: first 40 training trials (m ok conf r gain sure/unproven/recent age events):
+    #   19 m  18-> 18 ok 1 conf +0.00 r +0.00 gain +0.85 .Y. age   29.5 {}
+    #   22 m  18-> 18 ok 0 conf +0.30 r +0.37 gain +1.40 ..Y age    4.9 {}
+    #   30 m  18-> 18 ok 0 conf +0.08 r +0.29 gain +1.35 ..Y age   17.4 {}
+    #   32 m  18-> 18 ok 0 conf +0.05 r +0.10 gain +0.85 .YY age   20.2 {}
+    #   34 m  18-> 18 ok 1 conf +0.04 r +0.10 gain +0.85 .YY age   23.0 {}
+    #   56 m  18-> 18 ok 0 conf +0.26 r +0.38 gain +1.40 ..Y age   23.5 {}
+    #   80 m  18-> 18 ok 1 conf +0.09 r +0.40 gain +1.40 ... age   62.5 {}
+    #   89 m  18-> 18 ok 1 conf +0.26 r +0.25 gain +1.20 ..Y age   14.7 {}
+    #   95 m  18-> 18 ok 0 conf +0.48 r +0.49 gain +1.40 Y.Y age   10.8 {'context_depressions': 1}
+    #  106 m  18-> 18 ok 0 conf +0.33 r +0.62 gain +1.40 ... age   31.2 {}
+    #  109 m  18-> 18 ok 0 conf +0.16 r +0.03 gain +0.85 .Y. age   35.6 {}
+    #  114 m  18-> 18 ok 0 conf +0.13 r +0.59 gain +1.40 ... age   44.8 {}
+    #  137 m  18-> 18 ok 0 conf +0.01 r +0.67 gain +1.40 ... age   83.2 {}
+    #  143 m  18-> 18 ok 0 conf +0.01 r +0.66 gain +1.40 ... age   93.5 {}
+    #  196 m  18-> 18 ok 0 conf +0.00 r +0.60 gain +1.40 ... age  184.5 {}
+    #  199 m  18-> 18 ok 0 conf +0.00 r +0.51 gain +1.40 ... age  189.7 {}
+    #  200 m  18-> 18 ok 0 conf +0.00 r +0.14 gain +0.85 .Y. age  191.3 {}
+    #  208 m  18-> 18 ok 1 conf +0.30 r +0.19 gain +0.99 ..Y age    8.3 {}
+    #  217 m  18-> 18 ok 0 conf +0.51 r +0.54 gain +1.40 Y.Y age   16.5 {'context_depressions': 1}
+    #  220 m  18-> 18 ok 0 conf +0.38 r +0.23 gain +1.16 ..Y age    3.8 {}
+    #  225 m  18-> 18 ok 1 conf +0.27 r +0.18 gain +0.95 ..Y age   11.9 {}
+    #  239 m  18-> 18 ok 1 conf +0.49 r +0.35 gain +1.40 Y.. age   24.5 {}
+    #  250 m  18-> 18 ok 0 conf +0.64 r +0.42 gain +1.40 Y.Y age   21.6 {'context_depressions': 1}
+    #  274 m  18-> 18 ok 0 conf +0.45 r +0.73 gain +1.40 Y.. age   67.4 {'phys_gate_opened': 1}
+    #  275 m  18-> 18 ok 1 conf +0.00 r +0.26 gain +1.26 ... age   69.0 {}
+    #  291 m  18-> 18 ok 0 conf +0.21 r +0.82 gain +1.40 ... age   27.0 {}
+    #  312 m  18-> 18 ok 1 conf +0.58 r +0.98 gain +1.40 Y.Y age   16.7 {}
+    #  332 m  18-> 18 ok 0 conf +0.00 r +1.13 gain +1.40 ... age   36.9 {}
+    #  343 m  13-> 13 ok 0 conf +0.99 r +0.08 gain +0.85 YY. age   65.5 {}
+    #  374 m  18-> 18 ok 0 conf +0.61 r +0.77 gain +1.40 Y.Y age    7.5 {'context_depressions': 1}
+    #  383 m  18-> 18 ok 0 conf +0.60 r +0.24 gain +1.17 Y.Y age   12.8 {'context_depressions': 1}
+    #  405 m  18-> 18 ok 0 conf +0.80 r +0.33 gain +1.40 Y.Y age   15.5 {'context_depressions': 1}
+    #  416 m  13-> 18 ok 0 conf +0.94 r -0.07 gain +0.85 YYY age   22.4 {'sibling_failures': 1, 'sibling_existing': 1, 'context_depressions': 1, 'recruits_existing': 1}
+    #  437 m  13-> 13 ok 0 conf +0.96 r -0.26 gain +0.66 YY. age   33.8 {}
+    #  454 m  18-> 18 ok 0 conf +0.12 r -0.08 gain +0.85 .Y. age   47.6 {}
+    #  468 m  18-> 18 ok 0 conf +0.38 r +0.10 gain +0.85 .YY age   14.5 {}
+    #  483 m  18-> 18 ok 0 conf +0.35 r -0.06 gain +0.85 .YY age   13.4 {}
+    #  484 m  18-> 18 ok 0 conf +0.32 r -0.21 gain +0.74 .YY age   15.0 {}
+    #  510 m  13-> 13 ok 1 conf +0.15 r +0.06 gain +0.85 .Y. age   64.6 {}
+    #  514 m  13-> 13 ok 0 conf +0.28 r -0.68 gain +0.60 .YY age    7.0 {}
+    memory 38: answers [(('B', 7), 178), (('B', 4), 152), (('B', 6), 5), (('B', 1), 2)]
+    memory 18: answers [(('B', 6), 331), (('B', 7), 150), (('B', 4), 146), (('B', 1), 18)]
+    memory 13: answers [(('B', 1), 364), (('B', 4), 86), (('B', 7), 56), (('B', 6), 48)]

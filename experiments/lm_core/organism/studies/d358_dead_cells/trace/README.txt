@@ -1,0 +1,1 @@
+Per-trial JSONs (about 1 MB each) are in ~/workspace/foundation-runs/trace-archive/d358/; regenerate with ORGANISM_SPARSE=reduced trace_dead.py SEED same EXTRA_JSON OUT (EXTRA = the stored result's 'extra').

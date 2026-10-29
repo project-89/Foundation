@@ -559,6 +559,24 @@ CLASS_CHORD_N = 4
 CLAIM_CENTERS = ("slot", "population")
 CLAIM_RATE = 3.0            # per presentation: a claim made at the end of one presentation is e^-3 of itself a
 #                             presentation later, so the previous pair's claims barely reach the next read
+# `recruit_exclude` (d358; gain_split "sibling" only): "none" (as built): the recruitment race leaves out the failing
+#   slot only, so a sibling whose row has marked this context foreign still races at its held gain (FS4's floor
+#   1 - g = 0.6), beats the spares on its key and takes the trial. d358's trace (the transfer world, FS4R, three seeds):
+#   in every dead class the sibling search fired about 100 times and recruited an existing sibling every time; no spare
+#   was born, so the class never got a memory (SiblingSearch.lean's ideal assumes "the marked sibling no longer answers
+#   there"). "marked": during a recruitment race each slot's excitability falls by BRANCH_QUENCH x its drop (the bar
+#   rule's drop = clip((-W.a - bar) / ramp, 0, 1) at this cue's onset), so a sibling marked foreign here sits the race
+#   out and, once every sibling has failed here, a spare is born into the context. In a world whose readings never
+#   repeat (the Gate's), no row stays marked from one reading to the next, and the option does nothing. Physics: the
+#   race's own quench, applied to each slot by its own row's output while the recruitment broadcast lasts; local.
+RECRUIT_EXCLUDES = ("none", "marked")
+# `deep_floor` f (d358; gain_rule "bar" only; None as built): EXTINCTION DEEPENS WITH REPEATED ERRORS. Past the floor's
+#   corner the gain keeps falling with the row's evidence: deep = clip((-W.a - deep_bar) / deep_ramp, 0, 1) takes it
+#   from 1 - g toward f. With the delta row (rate 0.5) one failure write from a neutral row reads W.a = -0.5, and the gain
+#   stays at 1 - g (FS4: 0.6; a single error is forgiven); a second reads -0.75 and a third -0.875 (deep_bar 0.6,
+#   deep_ramp 0.2: gain about 0.22, then f). A success in between lifts the row back. A sibling that keeps failing in a
+#   context thus stops answering there, as the sibling search's ideal assumes, where FS9's floor silences it after one
+#   error. Physics: the slot's own monotone gain curve of its own row output, with a second segment; local.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -853,6 +871,8 @@ class Organism:
     readiness_echo = 0.0
     claim_bells = 0.0
     claim_center = "slot"
+    recruit_exclude = "none"
+    deep_floor = None
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -879,7 +899,8 @@ class Organism:
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
                  split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
                  gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
-                 class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot"):
+                 class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot",
+                 recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1047,6 +1068,15 @@ class Organism:
         if claim_center not in CLAIM_CENTERS:
             raise ValueError(f"claim_center must be one of {CLAIM_CENTERS}, not {claim_center!r}")
         self.claim_center = claim_center
+        if recruit_exclude not in RECRUIT_EXCLUDES or (recruit_exclude != "none" and gain_split != "sibling"):
+            raise ValueError(f"recruit_exclude must be one of {RECRUIT_EXCLUDES} ('marked' needs gain_split 'sibling')")
+        self.recruit_exclude = recruit_exclude
+        if deep_floor is not None:
+            corner = gain_bar + (1.0 - gain_bar if gain_ramp is None else gain_ramp)
+            if gain_rule != "bar" or not 0.0 < deep_floor < 1.0 - context_gain or deep_bar < corner or deep_ramp <= 0.0:
+                raise ValueError("deep_floor needs gain_rule 'bar', 0 < deep_floor < 1 - context_gain, deep_bar at or "
+                                 "past the floor's corner (gain_bar + ramp) and deep_ramp > 0")
+            self.deep_floor, self.deep_bar, self.deep_ramp = float(deep_floor), float(deep_bar), float(deep_ramp)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1838,14 +1868,17 @@ class Organism:
             winner = self._winner(samples)
         return self._finish_search(winner, accepted, quench, samples, resets, familiar)
 
-    def _race_decided_search(self, cue2, mask2, rng, exclude):
-        """A LEARNING SEARCH WITH familiarity="race" (FAMILIARITIES above): the race decides familiar or new."""
+    def _race_decided_search(self, cue2, mask2, rng, exclude, extra=None):
+        """A LEARNING SEARCH WITH familiarity="race" (FAMILIARITIES above): the race decides familiar or new. `extra`:
+        more excitability offsets for this race (recruit_exclude "marked")."""
         body, filing = self.body, self.filing
         cue, mask = cue2[0], mask2[0]
         excluded = exclude
         offset = np.zeros(body.n_units)
         for m in excluded:
             offset[body.register_units(m)] -= BRANCH_QUENCH
+        if extra is not None:
+            offset = offset + extra
         _, samples = self._compete(cue2, mask2, offset, rng, first=True)
         winner = self._winner(samples)
         familiar = (bool(filing.in_use[winner]) and winner not in excluded
@@ -1923,6 +1956,10 @@ class Organism:
             lift = np.clip((match - theta) / w, 0.0, 1.0)
             drop = np.clip((-match - theta) / w, 0.0, 1.0)
             slot_gain = n + (1.0 + up - n) * lift - (n - (1.0 - g)) * drop
+            if getattr(self, "deep_floor", None) is not None:       # `deep_floor` above (d358)
+                deep = np.clip((-match - self.deep_bar) / self.deep_ramp, 0.0, 1.0)
+                slot_gain = slot_gain - ((1.0 - g) - self.deep_floor) * deep
+            self._gain_drop = drop                                   # read by `recruit_exclude` (d358)
             self._gain_home = np.clip((match + theta) / (2.0 * theta), 0.0, 1.0)
         elif getattr(self, "gain_rule", "usual") == "distance":
             self._gain_distance = np.linalg.norm(body.ctx_w, axis=1) - match       # |W| - W.a >= 0
@@ -2049,9 +2086,14 @@ class Organism:
         filing = self.filing
         cue2, mask2 = np.atleast_2d(cue), np.atleast_2d(mask)
         was_in_use = filing.in_use.copy()
+        extra = None
+        if getattr(self, "recruit_exclude", "none") == "marked" and getattr(self, "_gain_drop", None) is not None:
+            body = self.body                          # `recruit_exclude` above (d358): the marked sit the race out
+            extra = np.zeros(body.n_units)
+            extra[body.first_hidden:] = -BRANCH_QUENCH * np.repeat(self._gain_drop, len(body.register_units(0)))
         self._recruiting = True
         try:
-            winner = self._race_decided_search(cue2, mask2, None, {int(parent)})
+            winner = self._race_decided_search(cue2, mask2, None, {int(parent)}, extra=extra)
         finally:
             self._recruiting = False
         if not self.last_search_accepted or winner == parent:
