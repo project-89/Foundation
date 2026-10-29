@@ -12432,3 +12432,19 @@ Against d348's FS9R without (0.28-0.40) and d349's oracle (1.000 on every seed):
 oracle's transfer (FS4R_E10 within about 0.1 on average), and the control partition is below chance on average in
 every arm (the oracle's too) but not <= 0.15 on 3 of 4. The echo also lifts FS4R's own learning of B in this world
 (B trained 1.000 on three seeds, against 0.42-0.75 without and 0.55-0.75 with k = 0.1 claim bells).
+
+## 11.126 Transfer at scale: 16 and 32 contexts (d354; committed before the run)
+
+**Why.** At K = 8 the transfer world gives B one trained context per class: B must take a class from a single context's
+chord. At K = 16 and 32, B is trained after 2 and 4 contexts of each class and tested after the other 2 and 4: more of
+each class's chord is seen, and the class layer of other cues has to hold for 4 and 8 contexts per class. This asks
+whether the physical shared state scales with the number of contexts.
+
+**d354 (development, no claim; studies/d354_scale/run_d354.sh, judge_d354.py, arms.txt; seeds 105-108; starts when
+d353 ends).** The transfer world at K = 16 (64 registers, bank 384) and K = 32 (128 registers, bank 768), 384 pairs per
+trained combination, both partitions. Arms: FS9R_CB15 (claim bells k = 0.15, d351b's choice) and FS9R without. The
+rule, per K: X1 claim arm "same" B held out >= 0.70 on at least 3 of 4; X2 claim minus without >= 0.30 on at least 3 of
+4; X3 claim arm "same" minus "other" >= 0.40 on at least 3 of 4; X4 claim arm A >= 0.90 and B trained >= 0.85 on at least
+3 of 4. Expected: X1-X4 at K = 16 (more trained contexts per class make B's rows read the class chord more than any one
+context); at K = 32 X2 and X3 likely, X1 and X4 at risk (FS9R alone reaches 0.77-0.96 on its targets at K = 32 in 512 per
+combination, d346b; here A gets 384).
