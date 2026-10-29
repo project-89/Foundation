@@ -1,0 +1,15 @@
+0/6144 in_use 2 splits 0 merges 0 (5s)
+2000/6144 in_use 55 splits 45 merges 0 (130s)
+4000/6144 in_use 64 splits 2696 merges 0 (342s)
+6000/6144 in_use 64 splits 6425 merges 0 (559s)
+trained {'context': 0.9368489583333334, 'target': 0.37451171875} (574s)
+== seed 111, K 8, per combo 384: trained {'context': 0.9368489583333334, 'target': 0.37451171875}
+  quarter 1: rewarded 0.34, multi-lit 0.000, none-lit 0.000, in use 49, splits 38, merges 0
+  quarter 2: rewarded 0.37, multi-lit 0.281, none-lit 0.080, in use 63, splits 1116, merges 0
+  quarter 3: rewarded 0.41, multi-lit 0.496, none-lit 0.174, in use 63, splits 2596, merges 0
+  quarter 4: rewarded 0.37, multi-lit 0.513, none-lit 0.191, in use 64, splits 2904, merges 0
+  splits 6654 (target trials 6226, context trials 428); bank full at the split 0.09; no newborn 0.93
+    parent's r: foreign (<= -0.5) 0.32, unknown 0.54, owner (>= 0.5) 0.14; quantiles 10/50/90 -0.82 -0.28 +0.73
+    parent's h median 0.22, confidence median 0.70, age median 3058 trials
+    another register already owns this (cue, class): 0.21; the parent itself had been rewarded for this (cue, class): 0.44
+    distinct parents 42; most splits from one parent: 1: 340, 2: 261, 8: 243

@@ -1,0 +1,18 @@
+0/6144 in_use 2 splits 0 merges 0 (5s)
+2000/6144 in_use 13 splits 91 merges 91 (112s)
+4000/6144 in_use 18 splits 186 merges 176 (212s)
+6000/6144 in_use 16 splits 279 merges 266 (310s)
+trained {'context': 0.9923502604166666, 'target': 0.3751627604166667} (317s)
+== seed 105, K 8, per combo 384: trained {'context': 0.9923502604166666, 'target': 0.3751627604166667}
+  quarter 1: rewarded 0.37, multi-lit 0.000, none-lit 0.001, in use 22, splits 75, merges 66
+  quarter 2: rewarded 0.32, multi-lit 0.000, none-lit 0.001, in use 26, splits 69, merges 62
+  quarter 3: rewarded 0.40, multi-lit 0.000, none-lit 0.002, in use 16, splits 67, merges 73
+  quarter 4: rewarded 0.41, multi-lit 0.000, none-lit 0.001, in use 18, splits 79, merges 74
+  splits 290 (target trials 289, context trials 1); bank full at the split 0.00; no newborn 0.04
+    parent's r: foreign (<= -0.5) 0.41, unknown 0.51, owner (>= 0.5) 0.08; quantiles 10/50/90 -1.05 -0.43 +0.32
+    parent's h median 0.07, confidence median 0.72, age median 568 trials
+    another register already owns this (cue, class): 0.02; the parent itself had been rewarded for this (cue, class): 0.86
+    distinct parents 25; most splits from one parent: 30: 47, 45: 39, 38: 33
+  merges 275: merged register never rewarded 0.42; both rewarded, different (cue, class) 0.41; both rewarded, same (cue, class) 0.17; survivor never rewarded 0.00
+    survivor rewarded in two or more classes (a generalist) 0.96; wrong (never rewarded, or into a generalist, or different (cue, class)) 0.97
+    merged register's age at the merge: median 114 trials, at most 2 trials 0.00

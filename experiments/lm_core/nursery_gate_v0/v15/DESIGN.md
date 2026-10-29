@@ -11824,3 +11824,16 @@ Runs: FG, K = 32, seed 106, 128 per combination; FG, K = 8, seed 105, 384 (the r
 - H8 (at K = 32, failures revise instead of splitting): in FG at K = 32, at least half of the routed target failures
   and at least half of the answer rewrites happen at h >= 0.5, and rewrites per 1,000 target trials are at least 3x
   those of FG at K = 8 over the whole run.
+
+**d345b complete (17:55; studies/d345_fold/d345b_report.txt, results_d345b/).** FBM K = 32 seed 108: targets 0.271,
+context cues 0.988, 6 memories for the targets, 913 merges and 983 splits; it never learned (best eighth 0.39, last
+0.28, which the 0.10 rule counts as a collapse). FGM (FG + the merge fold), K = 32: targets 0.257, 0.259, 0.258, 0.282;
+context cues 0.976-1.000; 6-14 memories for the targets; 387-486 merges against 394-483 splits; every eighth 0.25-0.29.
+- K = 32, FBM over all four: no collapse 3 of 4, multi-lit <= 0.05 4 of 4, targets >= 0.85 0 of 4 (NOT MET), context
+  cues >= 0.95 4 of 4, memories <= 16 3 of 4.
+- K = 32, FGM collapses on 3 of 4: NOT MET, and not for the reason SiblingFold.distance_penalizes_fold gave. FGM never
+  rose above chance, so there was nothing to collapse: as in FBM, the merge folds each split's newborn back (merges
+  about equal splits) and the targets stay with generalists. The control did not test the distance gain against folded
+  memories, because the merge never folded the right memories.
+Verdict on d345b: the fold as built FAILS every target expectation at K = 32 and harms K = 8 (FB on one seed in four;
+FBM on all four). Development only; no claim was at stake.
