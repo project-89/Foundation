@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 HERE = __import__("os").path.abspath(__file__ + "/..")
-sys.path[:0] = [__import__("os").path.abspath(HERE + "/../../..")]
+sys.path[:0] = [__import__("os").path.abspath(HERE + "/../../../..")]
 sys.path[:0] = [HERE + "/../d348_transfer", HERE + "/../d326_context_scale"]
 from lm_core.organism import gate  # noqa: E402
 from lm_core.organism import organism as O  # noqa: E402
