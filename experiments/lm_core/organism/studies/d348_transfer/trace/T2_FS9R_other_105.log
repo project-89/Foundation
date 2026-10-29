@@ -1,0 +1,9 @@
+seed 105 other: A registers [12, 30, 34, 42, 47, 62]; A owner per context {0: 62, 1: 34, 2: 47, 3: 42, 4: 62, 5: 34, 6: 47, 7: 42}
+  learn B onsets after none                   n=   1: mass on A's owner +0.110, on other A registers +0.117
+  learn B onsets after prev A other class     n= 752: mass on A's owner -0.092, on other A registers +0.028
+  learn B onsets after prev A same ctx-class  n= 258: mass on A's owner +0.300, on other A registers -0.041
+  learn B onsets after prev B                 n= 525: mass on A's owner -0.118, on other A registers -0.107
+  eval B onsets after none                   n=   1: mass on A's owner -0.264, on other A registers -0.086
+  eval B onsets after prev A other class     n=  74: mass on A's owner -0.146, on other A registers +0.060
+  eval B onsets after prev A same ctx-class  n=  24: mass on A's owner +0.351, on other A registers -0.027
+  eval B onsets after prev B                 n=  93: mass on A's owner -0.135, on other A registers -0.087
