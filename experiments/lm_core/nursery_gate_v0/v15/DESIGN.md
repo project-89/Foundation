@@ -12208,3 +12208,69 @@ Expectations (with reasons):
   the last quarter) and FS4R near 0.9-0.96. The gap is the most a learned shared state could buy at K = 32.
 If the oracle passes, the next step is a LEARNED shared state, registered before it runs and judged against this
 ceiling, on the panel's ranking: the consequence-trained class layer first, tamed awakening as the cheaper baseline.
+
+**Puzzle traces, continued (recorded as they fell; diagnosis only; one seed, FS9R 105).** The same ablations during
+LEARNING as well: A's registers held neutral at every B onset: same 0.375 / other 0.281 at a normal evaluation (gap
+0.09; 0.302 / 0.198 with the evaluation ablated too); A's bells removed from every B reading: same 0.281 / other 0.229
+(gap 0.05, from 0.17). So the small lean of 11.120 was laid down in learning and runs mostly through A's bells in B's
+readings; one seed, within the noise of a single run, and not pursued further: the oracle and the echo below make the
+question moot.
+
+**d349, first results as they fell (seed 105; the full run continues).** Oracle chord, "same": B held out 1.000 at
+s = 0.5 and at s = 1.0 (A 1.000, B trained 1.000; nulls 0.19-0.24); "other": 0.104 (s = 0.5) and 0.156 (s = 1.0),
+below chance. A perfect shared chord is enough: the rows, gains and race carry it to contexts B never saw.
+
+## 11.122 The readiness echo: a learned shared state from the organism's own folded memories (d350; committed before the run)
+
+**Why.** 11.121's oracle says a shared class chord is enough. Opus 4.8 (11.121's panel): once one cue has folded, its
+four class memories ALREADY are a class representation that every other cue could read. The echo makes that
+readable, in the tamed form the panel asked for (Fables 5 and 5.1, Opus 4.6 and 4.8): only memories SURE of their
+answer and PROVEN in the current context ring; they ring sub-threshold, after the raw read, and into a separate channel
+that is never written into the bank, so nothing feeds back (awaken's collapse, 11.120).
+
+**The mechanism (organism.py `readiness_echo` b; default 0, the code as built).** At every onset each slot's readiness
+is its confidence times its lift on the raw reading, conf_m x clip((W_m.a - bar) / ramp, 0, 1), from the bank's (and
+any chord's) coordinates only. The reading gains one coordinate per slot, b x readiness, and is renormalized; every row
+has these coordinates (its own zeroed, as its own bells) and learns on them by its own delta rule. In a context B has
+never seen, A's class memory is ready (A was rewarded there), and B's class memory, trained where A's was ready, reads
+it: SharedContextSpan.chord_share_transfer with A's readiness as the chord.
+Physics classification: a slot's readiness is its sub-threshold rise under its own row acting as a drive (substrate
+dynamics: the row is the bank-to-slot coupling); other slots read it through slot-to-slot couplings learned by the same
+local delta rule (local plasticity). Here both are COMPUTED from the slots' state each onset: a scaffold of that
+dynamics, to be replaced by the simulated drive and couplings if the function holds.
+Defaults bit-identical (FG and FS4 on the K-context harness at 9122ecb70: identical JSON).
+
+**Smoke (development, SEEN before these expectations; seed 101, K = 8, FS9R, b = 1.0; snapshot run-9122ecb70,
+d350_echo/smoke).** "same": B held out 0.948 (FS9R without the echo on these seeds: about 0.27-0.40), A 0.979, B
+trained 1.000, context cues 1.000, SHUFFLED and FROZEN B held 0.29 and 0.25. "other": B held out 0.0625 (below chance),
+B trained 0.990, A 1.000. b = 0.5 pending (recorded as it falls).
+
+**d350 (development, no claim; studies/d350_echo/run_d350.sh, judge_d350.py, arms_transfer.txt, arms_newcue.txt,
+arms_k32.txt; active-set simulation; seeds 105-108, d348's and d349's development seeds).**
+- Part A, the transfer world (K = 8, 384 per trained combination, both partitions): FS9R_E10 (b = 1.0), FS9R_E05
+  (b = 0.5), FS4R_E10. The rule per arm: E1 "same" B held out >= 0.85 on at least 3 of 4; E2 "other" B held out <= 0.15
+  on at least 3 of 4; E3 "same" A >= 0.95, B trained >= 0.90, context cues >= 0.95, every seed; E4 "same" SHUFFLED and
+  FROZEN B trained <= 0.40, every seed (d349's lines).
+- Part C, a NEW cue (newcue_world.py; K = 8, FREE context answers, three targets with pairwise different answers in
+  every class): stage 1 learns A and B after every context (256 per combination); stage 2 brings in C, new, in 12 blocks
+  of one pair per context (A and B interleaved at the same rate); after each block C, A and B are evaluated with
+  learning off (6 pairs per context and target) and the organism's state is restored, so evaluation never changes the
+  life. Arms FS9R and FS4R, without and with the echo (b = 1.0). N1: with the echo, C after 2 blocks (2 trials per
+  context) is at least 0.20 above the same arm without it, on at least 3 of 4; N2: with the echo, A and B after the last
+  block >= 0.90 on every seed. Reported: C's whole curve.
+- Part B, the K-context world (K = 32, 128 registers, bank 768, 128 per combination): FS4R_E10 and FS9R_E10. K1:
+  targets >= 0.85 on at least 3 of 4. Reported beside d349's chord 0 and chord 1.0 at the same length: the first eighth
+  at >= 0.85, memories per target, registers in use.
+Expectations (with reasons):
+- Part A: E1-E4 hold for FS9R_E10 (the smoke; and A folds cleanly at K = 8, so A's readiness is a near-perfect chord).
+  FS9R_E05: E1 likely (a smaller echo share, still past the bar if A's class memory is fully ready). FS4R_E10: E2-E4
+  likely; E1 uncertain (FS4R under-learned B in this world without the echo, B trained 0.42-0.75, 11.120's trace 1).
+- Part C: N1 and N2 hold: a mature organism's classes are shared, so C needs about one trial per class, not one search
+  per context. Without the echo C must find its classes context by context (up to 3 wrong tries per context, the Lean
+  bound), slower by blocks.
+- Part B: the echo speeds K = 32 when one target's memories have proven a context before the other's (each context is
+  then learned by one cue for both), between d349's chord 0 and chord 1.0. K1 likely for FS4R_E10, uncertain for
+  FS9R_E10.
+- How it could fail: readiness is read from the rows' bank part while the rows also learn on the echo; if the bank part
+  thins, readiness (and the echo) fades (watch A's and B's late curves); and a duplicate A memory splits the chord.
+If Part A and Part C hold, the fresh-seed claims (d351) are written and committed before they run.
