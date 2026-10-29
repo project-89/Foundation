@@ -12555,3 +12555,19 @@ GSEEDS = 441-448).** The claims are d353's C1-C6 on 8 seeds, as written in 11.12
 hold: on seeds never seen, a physical shared state (claim bells with the common chord removed) carries one cue's
 classes to another, causally and through the context, without costing the teacher cue's answers or the Gate's rungs.
 If any fails, it is recorded as it fell.
+
+**d355 OUTCOME (04:06; recorded as it fell; development; studies/d355_repair/results, d355_report.txt): C1, C2, C4,
+C5 HOLD; C3 and C6 FAIL; so d356 (the fresh claims) DID NOT RUN, as preregistered (chain-d356.log).**
+- Transfer (105-108): FS9R_CBP "same" B held out 0.833, 0.792, 0.771, 0.771 against 0.396, 0.354, 0.385, 0.281 without
+  (+0.39 to +0.49); "other" mean 0.203; nulls 0.20-0.31. C1, C2, C4, C5 hold.
+- C3 fails on one count: A >= 0.95 on 4 of 4 (0.995, 0.984, 0.953, 0.969: the repair removed d351b's A cost at
+  k = 0.15, seed 107's A 0.844), but B trained 0.844 on seed 107 (the line needs both on all 4 of 4 development seeds).
+- C6 fails on the hop line only: R1-R5 8, 8, 8, 8, 6 with claim bells against 8, 8, 8, 8, 6 without (R5 restored from
+  d353's 0/8; revision after 10 trials 1.0 on six seeds, 0.71 and 0.0 on two, against 1.0, 0.0, 0.62, 0.75, 0.96, 1.0,
+  0.83, 1.0 without); A after B 1.000 (0.979 without); controls <= 0.375; hops min 0.542 against 0.646 without (means
+  0.778 and 0.811; with claim bells higher on three seeds, lower on five; the arm without misses 0.85 too).
+**Reading.** The common-chord repair did what the trace said: the teacher's answers and the Gate's revision rung are
+back to the organism's level without claim bells, and the transfer stays (0.77-0.83, +0.39 to +0.49). What remains:
+one seed where B learns its trained contexts less well (0.844), and a small, mixed shortfall in the chain's single hops
+(-0.03 on average). Neither is traced. The fresh-seed claim for the repaired claim bells waits for Michael (fresh seeds
+441-448 unspent).
