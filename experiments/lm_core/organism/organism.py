@@ -550,6 +550,13 @@ CLASS_CHORD_N = 4
 #   its context (A's class memory) strike their claim bells before the target arrives, and the target's rows read the
 #   class from them. Physics: a linear oscillator struck through a gate set by the slot's own confidence unit and its
 #   own row's drive; all local. 0 (as built): no claim bells.
+# `claim_center` (11.125's repair; claim_bells only): "slot" (as built): each claim bell is read relative to its own slow
+#   average. "population": also relative to the mean claim deviation of the slots IN USE at that read (the in-use flag is
+#   each slot's own key trace; unused slots have no claims to inhibit), one global inhibition proportional to the total
+#   claim activity (a broadcast), so a chord common to every memory's claims cancels and only
+#   claims SPECIFIC to the current context stay in the reading (11.98's common-chord repair, in the claim channel;
+#   d353's trace: in the Gate's world every memory read as proven through the common claim chord).
+CLAIM_CENTERS = ("slot", "population")
 CLAIM_RATE = 3.0            # per presentation: a claim made at the end of one presentation is e^-3 of itself a
 #                             presentation later, so the previous pair's claims barely reach the next read
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
@@ -845,6 +852,7 @@ class Organism:
     oracle_class = None
     readiness_echo = 0.0
     claim_bells = 0.0
+    claim_center = "slot"
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -871,7 +879,7 @@ class Organism:
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
                  split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
                  gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
-                 class_chord=0.0, readiness_echo=0.0, claim_bells=0.0):
+                 class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1036,6 +1044,9 @@ class Organism:
             raise ValueError("claim_bells needs context_mode 'gain', gain_rule 'bar', and none of awaken, class_chord, "
                              "readiness_echo")
         self.claim_bells = float(claim_bells)
+        if claim_center not in CLAIM_CENTERS:
+            raise ValueError(f"claim_center must be one of {CLAIM_CENTERS}, not {claim_center!r}")
+        self.claim_center = claim_center
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1878,7 +1889,12 @@ class Organism:
         sub.amp_mean = sub.amp_mean + (amp - sub.amp_mean) / CONTEXT_ADAPT
         if getattr(self, "claim_bells", 0.0) > 0.0:         # `claim_bells` above (11.123): the claim bells are bells
             self._claim_decay()
-            a = np.concatenate([a, self._claim_read * (self._claim - self._claim_mean)])
+            dev = self._claim - self._claim_mean
+            if getattr(self, "claim_center", "slot") == "population":
+                used = np.asarray(self.filing.in_use, bool)      # `claim_center` above: the common claim chord of
+                if used.any():                                    # the slots in use cancels (a global inhibition)
+                    dev = np.where(used, dev - float(dev[used].mean()), dev)
+            a = np.concatenate([a, self._claim_read * dev])
             self._claim_mean = self._claim_mean + (self._claim - self._claim_mean) / CONTEXT_ADAPT
         n = float(np.linalg.norm(a))
         a = a / n if n > 0.0 else a
