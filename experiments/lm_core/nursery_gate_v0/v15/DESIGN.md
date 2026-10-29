@@ -13123,3 +13123,24 @@ judged against that lottery. The next mechanism is the duplicates themselves: co
 (cue, class) into one (canon: DuplicateHygiene.lean; d202, d219, d222, d249's merges), so that 32 contexts per cue,
 and beyond, is stable rather than lucky. Owed before designing: the canon's merge results re-read, and which of the
 duplicates are siblings the X race seated, which are splits, and which are race births.
+
+## 11.136 The old cue under born open and first sure, on more seeds (d365; development; committed before it runs)
+
+**Why.** d362's CBP_OS halved a new cue's errors and learned every new cue, but it failed the old-cue line on 2 of 4
+seeds. The archived traces show the same late drift in the baseline (11.134's old-cue paragraph), and four seeds
+cannot separate a mechanism cost from that drift. This is owed before CBP_OS is reconsidered for any battery.
+
+**d365 (studies/d365_old_cue: run_d365.sh, arms.txt, judge_d365.py).** d352's many-cues world through d361's trace
+(K = 16, T = 6, 64 registers, bank 384). Development seeds 109-116, not run in this world before. Three arms on the
+same seeds: FS4RX_CBP (the baseline), CBP_O and CBP_OS.
+
+**Reported:** errors and their ratio to the baseline; target 0's final accuracy and its paired difference from the
+baseline (mean, range, and seeds losing more than 0.05); the targets 1-5 final mean; and the new targets reaching 0.9.
+
+**The reading, written before the run.** CBP_OS's old-cue cost is no larger than the baseline's own drift if its mean
+paired target-0 difference is at least -0.03 AND at most 2 of 8 seeds lose more than 0.05. If so, CBP_OS is the gap's
+arm for the next battery, after the duplicates mechanism (11.135's d363 reading). If not, the old-cue cost is real,
+and the next design must protect old cues.
+
+**Expected.** CBP_O's errors are about 0.75 of the baseline's, with target 0 kept. CBP_OS's errors are about 0.5 of
+the baseline's; on the old cue, an even chance of either reading.
