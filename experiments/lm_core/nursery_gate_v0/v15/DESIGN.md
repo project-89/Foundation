@@ -12571,3 +12571,16 @@ back to the organism's level without claim bells, and the transfer stays (0.77-0
 one seed where B learns its trained contexts less well (0.844), and a small, mixed shortfall in the chain's single hops
 (-0.03 on average). Neither is traced. The fresh-seed claim for the repaired claim bells waits for Michael (fresh seeds
 441-448 unspent).
+
+## 11.129 The shared state in the chosen organism: FS4R with repaired claim bells (d357; committed before the run)
+
+**Why.** d346b chose FS4R for stage 2 at 32 contexts (d347 tests it on fresh seeds). The shared state should live in
+that organism. Claim bells at k = 0.1 did not lift FS4R's own learning of B in the transfer world (B trained 0.55-0.75,
+d351), where the computed echo did (1.000 on three seeds, d350): this asks whether the repaired claim bells at k = 0.15
+do, and whether FS4R's strong Gate (d346b: R1-R5 4/4, hops 1.000) survives them.
+
+**d357 (development, no claim; studies/d357_fs4r_shared/run_d357.sh: d355's runner with FS4R arms; judge_d353.py with
+seed arguments).** Arms FS4R_CBP (claim bells k = 0.15, claim_center "population") and FS4R. The transfer world on
+105-108 (both partitions); the Gate on 101-104 (d346b's development seeds). The lines are d353's C1-C6, scaled to 4
+seeds. Expected: C4-C6 hold (FS4R's Gate is strong; the repair removed the common chord); C1, C2, C5 depend on whether
+FS4R learns B with claim bells (k = 0.1 did not); C3 at risk for the same reason.
