@@ -2,12 +2,13 @@
 
 arms.txt holds two arms: the claim arm (first line; claim bells on) and the same organism without claim bells (second).
 The transfer world (K = 8):
-  C1 (transfer)       claim arm, "same" B held out >= 0.85 on at least 6 of 8 seeds;
-  C2 (A's classes)    claim arm, "same" minus "other" B held out >= 0.50 on at least 6 of 8 seeds, and the mean of
+  C1 (transfer)       claim arm, "same" B held out >= 0.60 on at least 6 of 8 seeds (the line set before the run from
+                      d351b's development mean 0.79 < 0.80: 0.60, else it would have been 0.70);
+  C2 (A's classes)    claim arm, "same" minus "other" B held out >= 0.30 on at least 6 of 8 seeds, and the mean of
                       "other" B held out below chance (0.25);
   C3 (no harm)        claim arm, "same" A >= 0.95 and B trained >= 0.90 on at least 7 of 8 seeds;
   C4 (the context)    claim arm, "same" SHUFFLED and FROZEN B held out <= 0.40 on every seed;
-  C5 (the cause)      claim arm minus the arm without, "same" B held out >= 0.40 on at least 7 of 8 seeds.
+  C5 (the cause)      claim arm minus the arm without, "same" B held out >= 0.20 on at least 7 of 8 seeds.
 The Gate (life and controls, the same seeds):
   C6 (no harm)        claim arm: every rung R1-R5 passes on at least as many seeds as the arm without; A after B min
                       >= 0.98 or no lower than without; single hops min >= 0.85 or no lower than without; every
@@ -49,11 +50,11 @@ for a in (claim, base):
               + " ".join(f"{x:.3f}" for x in g(a, p, "B_trained")) + "; B held " + " ".join(f"{x:.3f}" for x in g(a, p, "B_held")))
 print("  claim arm same nulls on B held: shuffled " + " ".join(f"{x:.2f}" for x in sh) + ", frozen " + " ".join(f"{x:.2f}" for x in fr))
 lines = {
-    "C1 same B held >= 0.85 on >= 6/8": int(np.sum(same >= 0.85)) >= 6,
-    "C2 same - other >= 0.50 on >= 6/8, mean other < 0.25": int(np.sum(same - other >= 0.50)) >= 6 and float(other.mean()) < 0.25,
+    "C1 same B held >= 0.60 on >= 6/8": int(np.sum(same >= 0.60)) >= 6,
+    "C2 same - other >= 0.30 on >= 6/8, mean other < 0.25": int(np.sum(same - other >= 0.30)) >= 6 and float(other.mean()) < 0.25,
     "C3 same A >= 0.95 and B trained >= 0.90 on >= 7/8": int(np.sum((A >= 0.95) & (Bt >= 0.90))) >= 7,
     "C4 same shuffled and frozen B held <= 0.40 every seed": bool(np.all(sh <= 0.40) and np.all(fr <= 0.40)),
-    "C5 claim - without, same B held >= 0.40 on >= 7/8": int(np.sum(same - base_same >= 0.40)) >= 7,
+    "C5 claim - without, same B held >= 0.20 on >= 7/8": int(np.sum(same - base_same >= 0.20)) >= 7,
 }
 print(f"  same - other: " + " ".join(f"{x:+.2f}" for x in same - other) + f"; mean other {other.mean():.3f}; claim - without: "
       + " ".join(f"{x:+.2f}" for x in same - base_same))

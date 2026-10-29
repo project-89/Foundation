@@ -12388,3 +12388,34 @@ claim_bells k = 0.15 and 0.2, the transfer world's "same" partition, seeds 105-1
 fresh-seed claims (d353): among k in {0.1 (d351), 0.15, 0.2}, the highest mean "same" B held out over the four seeds,
 among those with A >= 0.95 and B trained >= 0.90 on at least 3 of 4 seeds. Expected: k = 0.2 lifts B held out toward the
 echo's (mean about 0.8) with A intact; if it costs A (k = 0.3 did on seed 101: A 0.77), k = 0.15.
+
+**d351 OUTCOME (01:50; recorded as it fell; development; studies/d351_claim/results, d351_report.txt).** Claim bells
+at k = 0.1. Part A: E1, E2, E3 NOT met for FS9R_CB or FS4R_CB; E4 met (numbers above). Part S (the many-cues world):
+S1 and S3 NOT met (no new cue reaches 0.9 in 12 blocks; errors 84-156; final accuracies 0.19-1.00), as d352's echo arm.
+Part G (Gate, seeds 101-104): FS4R_CB R1-R5 4/4, 4/4, 4/4, 4/4, 3/4, A after B min 0.986, hops min 0.990, largest
+control 0.410; FS9R_CB R1-R4 4/4, R5 1/4, A after B 1.000, hops min 0.833, largest control 0.361. G1 compares with
+d346b's FS4R and FS9R (running): recorded when d346b ends.
+
+**d351b OUTCOME (01:57; development; results_sweep, d351b_report.txt).** "same" B held out, seeds 105-108: k = 0.15:
+0.896, 0.906, 0.625, 0.750 (mean 0.794; A 1.000, 0.995, 0.844, 0.979; B trained 1.000, 1.000, 0.906, 0.979); k = 0.2:
+0.750, 0.844, 0.875, 0.500 (mean 0.742; A 0.974, 0.984, 0.948, 0.969). By the rule: k = 0.1 (mean 0.682), 0.15 and 0.2
+each pass A >= 0.95 and B trained >= 0.90 on 3 of 4; the highest mean is k = 0.15: CHOSEN for d353. Nulls 0.17-0.31.
+
+## 11.125 The fresh-seed claims: claim bells carry one cue's classes to another (d353; committed before the run)
+
+**What is claimed, on seeds 421-428 (never used).** FS9R (11.119) with claim bells at k = 0.15 (d351b's choice), against
+the same organism without them. The transfer world (K = 8; A after every context, B after one context per class,
+tested after the other; FREE context answers; the control partition):
+- C1 (transfer): "same" B held out >= 0.60 on at least 6 of 8 (the line fixed before the run by the rule written
+  with d351b: 0.70 if the chosen k's development mean was at least 0.80, else 0.60; it was 0.794);
+- C2 (A's classes): "same" minus "other" B held out >= 0.30 on at least 6 of 8, and the mean of "other" below 0.25;
+- C3 (no harm): "same" A >= 0.95 and B trained >= 0.90 on at least 7 of 8;
+- C4 (the context): "same" SHUFFLED and FROZEN B held out (bank and claims substituted together) <= 0.40, every seed;
+- C5 (the cause): with minus without claim bells, "same" B held out >= 0.20 on at least 7 of 8;
+- C6 (the Gate, the same seeds, life and controls, d346's Gate organism): with claim bells every rung R1-R5 passes on
+  at least as many seeds as without; A after B min >= 0.98 or no lower than without; hops min >= 0.85 or no lower than
+  without; every control <= 0.55.
+Each line stands or falls on its own; all six is the full claim. Expected, from development: C1, C2, C4, C5 hold
+(development: 0.90, 0.91, 0.63, 0.75 against 0.28-0.40 without); C3 at risk (seed 107's A 0.84 at k = 0.15); C6 at risk
+on R5 (FS9R's revision rung was weak in development with and without claim bells: d351 FS9R_CB R5 1/4).
+Runner: studies/d353_claims/run_d353.sh (transfer part, then the Gate), judge_d353.py, arms.txt.

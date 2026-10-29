@@ -1,0 +1,101 @@
+2026-10-29 00:58:25 d351 starting
+2026-10-29 00:58:25 started TW FS9R_CB same 105
+2026-10-29 01:04:18 started TW FS4R_CB same 105
+2026-10-29 01:08:51 started TW FS9R_CB other 105
+2026-10-29 01:09:23 started TW FS4R_CB other 105
+2026-10-29 01:14:16 started TW FS9R_CB same 106
+2026-10-29 01:14:28 started TW FS4R_CB same 106
+2026-10-29 01:17:51 started TW FS9R_CB other 106
+2026-10-29 01:17:53 started TW FS4R_CB other 106
+2026-10-29 01:19:36 started TW FS9R_CB same 107
+2026-10-29 01:19:38 started TW FS4R_CB same 107
+2026-10-29 01:23:00 started TW FS9R_CB other 107
+2026-10-29 01:23:22 started TW FS4R_CB other 107
+2026-10-29 01:24:45 started TW FS9R_CB same 108
+2026-10-29 01:24:57 started TW FS4R_CB same 108
+2026-10-29 01:28:19 started TW FS9R_CB other 108
+2026-10-29 01:28:32 started TW FS4R_CB other 108
+2026-10-29 01:30:04 started SQ FS4R_CB - 105
+2026-10-29 01:30:06 started SQ FS4R_CB - 106
+2026-10-29 01:33:39 started SQ FS4R_CB - 107
+2026-10-29 01:33:41 started SQ FS4R_CB - 108
+2026-10-29 01:43:14 worlds done
+16 jobs, 0 already done, 16 to run, 3 workers
+done FS4R_CB_R64_W64_controls_101.json (40.5s)
+done FS4R_CB_R64_W64_controls_102.json (41.5s)
+done FS4R_CB_R64_W64_controls_103.json (41.7s)
+done FS4R_CB_R64_W64_controls_104.json (39.9s)
+done FS9R_CB_R64_W64_controls_101.json (40.1s)
+done FS9R_CB_R64_W64_controls_102.json (41.0s)
+done FS9R_CB_R64_W64_controls_103.json (41.3s)
+done FS9R_CB_R64_W64_controls_104.json (41.7s)
+done FS4R_CB_R64_W64_life_101.json (101.2s)
+done FS4R_CB_R64_W64_life_103.json (93.5s)
+done FS4R_CB_R64_W64_life_102.json (98.1s)
+done FS4R_CB_R64_W64_life_104.json (94.3s)
+done FS9R_CB_R64_W64_life_101.json (95.7s)
+done FS9R_CB_R64_W64_life_102.json (96.1s)
+done FS9R_CB_R64_W64_life_103.json (94.6s)
+done FS9R_CB_R64_W64_life_104.json (92.6s)
+summary (mean [min-max] over seeds):
+  FS4R_CB controls                   4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.248 [0.167-0.389]
+  FS4R_CB life                       4 seeds  A_after_A 0.993 [0.979-1.000]  A_after_B 0.993 [0.986-1.000]
+  FS9R_CB controls                   4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.219 [0.125-0.361]
+  FS9R_CB life                       4 seeds  A_after_A 0.977 [0.965-0.993]  A_after_B 1.000 [1.000-1.000]
+== FS4R_CB
+== FS4R_CB ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 3/4 seeds pass -> fails
+  life: A [1.0, 0.99, 1.0, 0.98] after restart [0.99, 0.99, 0.96, 0.99] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [1.0, 0.99, 0.97, 1.0] A after B [0.99, 0.99, 0.99, 1.0]
+        revise new [1.0, 0.92, 1.0, 0.54] others [0.0, 0.0, 0.02, 0.0] after restart new [1.0, 1.0, 1.0, 0.83] old [0.0, 0.04, 0.0, 0.25]
+        chain in life direct [0.19, 0.03, 0.1, 0.39] hop [1.0, 1.0, 1.0, 0.99]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.39, 0.17, 0.21, 0.23] shuffled B [0.22, 0.41, 0.22, 0.4]
+== FS9R_CB
+== FS9R_CB ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 1/4 seeds pass -> fails
+  life: A [0.97, 0.99, 0.99, 0.97] after restart [0.95, 0.97, 0.99, 1.0] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [0.91, 1.0, 0.99, 0.99] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [0.67, 0.5, 0.0, 0.96] others [0.06, 0.0, 0.01, 0.01] after restart new [0.58, 1.0, 0.0, 0.96] old [0.0, 0.54, 0.79, 0.0]
+        chain in life direct [0.11, 0.07, 0.14, 0.48] hop [0.97, 0.83, 0.94, 0.93]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.19, 0.36, 0.12, 0.19] shuffled B [0.23, 0.26, 0.25, 0.26]
+== the rule (DESIGN 11.123)
+== Part A: the transfer world, K = 8
+== FS9R_CB
+  same: A 0.984 0.995 0.990 0.922; B trained 1.000 0.979 0.990 0.990; B held 0.802 0.771 0.510 0.646; context 0.997 0.997 1.000 0.997
+  other: A 0.979 0.990 0.979 0.974; B trained 0.885 0.948 0.990 1.000; B held 0.219 0.062 0.312 0.188; context 0.997 1.000 0.995 0.997
+  same nulls on B trained: shuffled 0.24 0.27 0.27 0.26, frozen 0.25 0.25 0.26 0.25
+    E1 same B held >= 0.85 on >= 3/4: NO
+    E2 other B held <= 0.15 on >= 3/4: NO
+    E3 same A >= 0.95, B trained >= 0.90, context >= 0.95 every seed: NO
+    E4 same shuffled and frozen B trained <= 0.40 every seed: yes
+== FS4R_CB
+  same: A 0.995 0.990 0.990 0.984; B trained 0.552 0.750 0.750 0.750; B held 0.594 0.490 0.677 0.729; context 1.000 1.000 1.000 1.000
+  other: A 0.969 0.995 0.979 0.969; B trained 0.635 0.969 0.750 0.740; B held 0.240 0.083 0.208 0.219; context 1.000 0.997 1.000 1.000
+  same nulls on B trained: shuffled 0.24 0.19 0.22 0.29, frozen 0.23 0.24 0.25 0.25
+    E1 same B held >= 0.85 on >= 3/4: NO
+    E2 other B held <= 0.15 on >= 3/4: NO
+    E3 same A >= 0.95, B trained >= 0.90, context >= 0.95 every seed: NO
+    E4 same shuffled and frozen B trained <= 0.40 every seed: yes
+== Part S: many cues in sequence (K = 16, T = 6), against d352's FS4R without the echo
+  seed 105: FS4R_CB blocks to 0.9 [13, 13, 13, 13, 13], errors [149, 149, 142, 127, 115], first block [0.17, 0.23, 0.31, 0.28, 0.31]
+    final every target [0.97, 0.19, 0.36, 0.47, 0.39, 0.61]
+  seed 106: FS4R_CB blocks to 0.9 [13, 13, 13, 13, 13], errors [140, 139, 156, 131, 134], first block [0.23, 0.25, 0.28, 0.23, 0.3]
+    final every target [1.0, 0.36, 0.47, 0.23, 0.22, 0.33]
+  seed 107: FS4R_CB blocks to 0.9 [13, 13, 13, 13, 13], errors [134, 123, 151, 141, 137], first block [0.25, 0.19, 0.12, 0.27, 0.3]
+    final every target [0.55, 0.48, 0.38, 0.47, 0.28, 0.59]
+  seed 108: FS4R_CB blocks to 0.9 [13, 13, 13, 13, 13], errors [106, 130, 120, 128, 84], first block [0.28, 0.2, 0.11, 0.3, 0.2]
+    final every target [0.97, 0.61, 0.42, 0.52, 0.45, 0.73]
+    S1 mean blocks to 0.9 over targets 2-5 <= 2 on >= 3/4: NO ([False, False, False, False])
+    S3 every target's final accuracy >= 0.85 on >= 3/4: NO ([False, False, False, False])
+== Part G: the Gate (seeds 101-104), against the same organism without claim bells (d346b)
+  FS4R_CB: R1-R5 [4, 4, 4, 4, 3]/4, A after B min 0.986, hops min 0.990, largest control 0.410
+  FS9R_CB: R1-R5 [4, 4, 4, 4, 1]/4, A after B min 1.000, hops min 0.833, largest control 0.361
+2026-10-29 01:50:02 d351 finished
