@@ -12843,6 +12843,32 @@ with every Gate rung intact. The one line missed is the narrow one d357 also mis
 of A after B, 0.972. Untraced. Recorded as it fell, with no rerun: the shared-context claim is not earned. If it is
 taken up again, the next fresh test needs an arm that changes the retention, not a new seed draw.
 
+**d360 OUTCOME, Part S (the stage-2 re-closure; FRESH seeds 451-458; 11:21-13:15; judged once as committed). S32, S8,
+C1-C3, C5 and C6 HOLD; C4 FAILS. Stage 2 is NOT re-closed with FS4RX; the closed organism stays FS4R (d347).**
+
+| seed | 451 | 452 | 453 | 454 | 455 | 456 | 457 | 458 |
+|---|---|---|---|---|---|---|---|---|
+| K = 32 targets | 0.939 | 0.850 | 0.938 | 0.911 | 0.863 | 0.943 | 0.847 | 0.911 |
+| K = 8 targets | 0.987 | 1.000 | 0.984 | 1.000 | 0.992 | 0.992 | 0.997 | 0.987 |
+| Gate (context on) A after B | 0.993 | 0.979 | 0.986 | 1.000 | 0.993 | 1.000 | 1.000 | 0.993 |
+| Gate (context on) A after restart | 0.993 | 0.986 | 0.986 | 1.000 | 0.965 | 0.979 | 1.000 | 1.000 |
+
+- S32 HOLDS: 7 of 8 at or above 0.85 (mean 0.900; 6 needed). Nulls are at most 0.258, context cues at least 0.996,
+  no collapse, and at most 9 memories per target. Physical gate openings run 148-336 per K = 32 run, X's cost from
+  d359, but no late wipe sank a seed below 0.84.
+- S8 HOLDS: 8 of 8 (mean 0.993).
+- C1, C2, C3 and C5 HOLD: stage 2's world scores 0.999, with nulls at most 0.562, P/Q 1.000 and controls at most 0.375.
+- C6 HOLDS: the physical audit with FS4RX's forms finds 0 mismatches.
+- C4 FAILS on two narrow lines with the context on. R3 holds on 7 of 8 seeds and needs every seed: seed 455's A after
+  restart is 0.965. And A after B has min 0.979 (seed 452) against 0.98 on every seed. R5 holds 8/8, hops have min
+  0.979, and with the context off all of R1-R5 hold 8/8.
+
+**Reading.** X keeps 32 contexts per cue on fresh seeds, and its dead-class fix holds everywhere it was aimed. What
+fails is retention in the Gate's life, by hundredths: A after B (0.979 here, 0.972 in Part C, 0.979 in d357) and A
+after restart (0.965). This is now the recurring narrow miss of the FS4R family with the context on. Untraced; the
+next arm to claim stage 2 must carry its retention evidence in development (E8's lines) with margin, not at the line.
+Recorded as it fell, with no rerun.
+
 ## 11.133 The gap: where a new cue's errors go (d361; a trace, development; committed before it runs)
 
 **Why.** Michael (10-29): "push and then transfer and then the gap". In d352's many-cues world (11.124), no new cue
