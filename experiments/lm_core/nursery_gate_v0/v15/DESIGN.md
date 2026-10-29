@@ -12316,3 +12316,46 @@ Expectations: S1-S3 hold. Without the echo a new cue needs several blocks (its m
 by one, about 3-6 blocks at 1 trial per context); with it the first block already sees the classes through the earlier
 cues' ready memories, and blocks to 0.9 fall to 1-2 from target 2 on. If S2 fails while S1 holds, the cues are cheap for
 another reason (traced). If S3 fails, sharing costs old memories, and that is the next problem.
+
+## 11.123 Claim bells: the readiness echo as physics (d351; committed before the run)
+
+**Why.** The readiness echo (11.122) is computed: each onset, the organism reads every slot's readiness and appends it
+to the reading. The program's rule for closure is that the primary mechanisms be physics or broadcast. The research
+swarm's code map (reviews/2026-10-28_context_sharing/research_swarm.md, scope "code") named the physical form: a bell
+driven by a row's output, not by lighting.
+
+**The mechanism (organism.py `claim_bells` k; default 0, the code as built).** Each slot has one more bell, its CLAIM
+bell, a fast linear oscillator (CLAIM_RATE 3 per presentation, ringing down in closed form between strikes, as the
+active-set simulation treats quiet bells) that is never struck by lighting. At the END of every presentation the bank's
+bells are read afresh and each slot's claim bell is struck through a second gate of conductance k x confidence x lift
+(lift on that reading by the row's bank part, as the echo's readiness): it moves 1 - exp(-k conf lift) of the way to the
+ceiling. At every onset the claim bells join the reading like any bell (relative to their own slow average, at their
+rate's read weight); every row reads them (its own zeroed) and learns on them. A context cue thus makes the memories
+that own its context strike their claim bells before the target comes, and the target's rows read the class there.
+Physics classification: a linear oscillator (substrate dynamics) struck through a gate set by the slot's own confidence
+unit and its own row's drive (local); nothing computed about other slots. Defaults bit-identical (FG and FS4, 153dfe42f).
+The harnesses' nulls now substitute the claim states with the bank state (9c3ad1218; bit-identical without claims).
+
+**Smokes (development, SEEN; seed 101, FS9R; recorded in 11.122's notes and here).** k = 1.0 and 0.3 swamp the reading
+(A 0.62 and 0.77). k = 0.1: "same" A 1.000, B trained 0.990, B held 0.9375 (old harness: nulls invalid); "other" A
+0.958, B trained 0.990, B held 0.156 (below chance). k = 0.03 (valid nulls): "same" B held 0.510 (nulls 0.28, 0.24),
+"other" 0.240. So k = 0.1 matches the computed echo (seed 101: 0.948 / 0.0625) and k = 0.03 is too weak. The k = 0.1 runs
+with valid nulls are running (recorded as they fall).
+
+**d351 (development, no claim; studies/d351_claim/run_d351.sh, judge_d351.py, arms_transfer.txt, arms_seq.txt,
+arms_gate.txt; active-set simulation).** Claim bells at k = 0.1.
+- Part A, the transfer world (K = 8, seeds 105-108, both partitions): FS9R_CB, FS4R_CB. Rule (d350's lines): E1 "same"
+  B held out >= 0.85 on at least 3 of 4; E2 "other" B held out <= 0.15 on at least 3 of 4; E3 "same" A >= 0.95, B
+  trained >= 0.90, context cues >= 0.95 every seed; E4 "same" SHUFFLED and FROZEN B trained <= 0.40 every seed.
+- Part S, many cues in sequence (d352's world, K = 16, T = 6, seeds 105-108): FS4R_CB against d352's FS4R. Rule
+  (d352's lines): S1 mean blocks to 0.9 over targets 2-5 <= 2 on at least 3 of 4; S2 first-block accuracy (targets
+  2-5) at least 0.20 above FS4R on at least 3 of 4; S3 every target's final accuracy >= 0.85 on at least 3 of 4.
+- Part G, the Gate (life and controls, seeds 101-104; d346's Gate organism): FS4R_CB and FS9R_CB against d346b's FS4R
+  and FS9R. Rule: G1 (no harm) every rung R1-R5 passes on at least as many seeds as without; A after B min >= 0.98 or no
+  lower than without; single hops min >= 0.85 or no lower than without; every control <= 0.55.
+Expectations: E1, E3, E4 hold for FS9R_CB (the smoke and the echo's dev seeds 0.83 and 0.96 at b = 1); FS4R_CB likely
+(the echo lifted FS4R's B learning in this world, 0.885 on seed 105). E2 uncertain (the oracle itself missed it on 2 of
+4 seeds; the smoke's 0.156 sits on the line). Part S as d352's echo arm. Part G: G1 expected (a context-free bandit
+gives the claims no class to carry; their only effect is a small extra term in every reading), with R5 the rung to
+watch (claims of the old answer's memory during the revision).
+If Parts A and G hold, the fresh-seed claims (d353) are written and committed before they run.

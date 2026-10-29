@@ -5,9 +5,9 @@ Part A, the transfer world (K = 8), per arm in arms_transfer.txt, seeds 105-108 
   E1 "same" B held out >= 0.85 on at least 3 of 4; E2 "other" B held out <= 0.15 on at least 3 of 4;
   E3 "same" A >= 0.95, B trained >= 0.90, context cues >= 0.95, every seed; E4 "same" SHUFFLED and FROZEN B trained
   <= 0.40, every seed.
-Part C, a new cue (K = 8), per claim arm X_CB in arms_newcue.txt against d350's X without (../d350_echo/results):
-  N1 C after 2 blocks >= the arm without + 0.20 on at least 3 of 4; N2 A and B after the last block >= 0.90 every seed.
-Part B, the K-context world (K = 32, 128 per combination), per arm in arms_k32.txt: K1 targets >= 0.85 on >= 3 of 4.
+Part S, many cues in sequence (K = 16, T = 6; d352's world), per arm in arms_seq.txt against d352's FS4R (without):
+  S1 mean blocks to 0.9 over targets 2-5 <= 2 on at least 3 of 4; S2 first-block accuracy (targets 2-5) at least 0.20
+  above the arm without on at least 3 of 4; S3 every target's final accuracy >= 0.85 on at least 3 of 4 (d352's lines).
 Part G, the Gate (seeds 101-104), per arm in arms_gate.txt against the same organism without claim bells in d346b
   (../d346_sibling/results_d346b/gate, FS4R or FS9R):
   G1 (no harm) every rung R1-R5 passes on at least as many seeds as without, A after B min >= 0.98 or no lower than
@@ -59,36 +59,44 @@ for arm in arms("arms_transfer.txt"):
     for k, v in lines.items():
         print(f"    {k}: {'yes' if v else 'NO'}")
 
-print("== Part C: a new cue (K = 8)")
-d350 = os.path.join(here, "../d350_echo/results/newcue")
-for arm in arms("arms_newcue.txt"):
-    base = arm.rsplit("_CB", 1)[0]
-    try:
-        R0 = {s: load(d350, f"{base}_{s}.json") for s in SEEDS}
-    except FileNotFoundError:
-        print(f"  {arm}: the arm without ({base}) not found in d350")
-        continue
-    R1 = {s: load(rdir, "newcue", f"{arm}_{s}.json") for s in SEEDS}
-    at = lambda R, s, b, k="C": next(x[k] for x in R[s]["curve"] if x["block"] == b)
-    last = max(x["block"] for x in R1[SEEDS[0]]["curve"])
-    gain2 = np.array([at(R1, s, 2) - at(R0, s, 2) for s in SEEDS])
-    old = np.array([min(at(R1, s, last, "A"), at(R1, s, last, "B")) for s in SEEDS])
-    for s in SEEDS:
-        print(f"  seed {s}: C by block, {base} " + " ".join(f"{x['C']:.2f}" for x in R0[s]["curve"])
-              + f" | {arm} " + " ".join(f"{x['C']:.2f}" for x in R1[s]["curve"]))
-    print(f"    N1 C after 2 blocks >= without + 0.20 on >= 3/4: {'yes' if int(np.sum(gain2 >= 0.20)) >= 3 else 'NO'}"
-          + " (gains " + " ".join(f"{x:+.2f}" for x in gain2) + ")")
-    print(f"    N2 A and B after the last block >= 0.90 every seed: {'yes' if bool(np.all(old >= 0.90)) else 'NO'}"
-          + " (" + " ".join(f"{x:.2f}" for x in old) + ")")
+print("== Part S: many cues in sequence (K = 16, T = 6), against d352's FS4R without the echo")
+d352 = os.path.join(here, "../d352_sequence/results")
 
-print("== Part B: the K-context world, K = 32, 128 per combination")
-for arm in arms("arms_k32.txt"):
-    R = {s: load(rdir, "k32", f"{arm}_{s}.json") for s in SEEDS}
-    t = np.array([R[s]["eval"]["target"] for s in SEEDS])
-    mem = [max(R[s]["memories_per_target"].values()) for s in SEEDS]
-    print(f"  {arm}: targets " + " ".join(f"{x:.3f}" for x in t) + f" (mean {t.mean():.3f}); memories/target "
-          + " ".join(str(int(x)) for x in mem) + "; in use " + " ".join(str(R[s]["in_use"]) for s in SEEDS))
-    print(f"    K1 targets >= 0.85 on >= 3/4: {'yes' if int(np.sum(t >= 0.85)) >= 3 else 'NO'}")
+
+def blocks(r):
+    return [13 if x["blocks_to_0.9"] is None else x["blocks_to_0.9"] for x in r["targets"]]
+
+
+def first(r):
+    return [x["curve"][1] if len(x["curve"]) > 1 else x["curve"][0] for x in r["targets"]]
+
+
+for arm in arms("arms_seq.txt"):
+    try:
+        R1 = {s: load(rdir, "seq", f"{arm}_{s}.json") for s in SEEDS}
+    except FileNotFoundError:
+        print(f"  {arm}: not found")
+        continue
+    try:
+        R0 = {s: load(d352, f"FS4R_{s}.json") for s in SEEDS}
+    except FileNotFoundError:
+        R0 = None
+    s1, s2, s3 = [], [], []
+    for s in SEEDS:
+        b1, f1 = blocks(R1[s]), first(R1[s])
+        line = f"  seed {s}: {arm} blocks to 0.9 {b1}, errors {[x['errors'] for x in R1[s]['targets']]}, first block {[round(x, 2) for x in f1]}"
+        if R0 is not None:
+            b0, f0 = blocks(R0[s]), first(R0[s])
+            line += f" | FS4R blocks {b0}, first block {[round(x, 2) for x in f0]}"
+            s2.append(float(np.mean(f1[1:]) - np.mean(f0[1:])) >= 0.20)
+        print(line)
+        print(f"    final every target {[round(v, 2) for v in R1[s]['final'].values()]}")
+        s1.append(float(np.mean(b1[1:])) <= 2.0)
+        s3.append(min(R1[s]["final"].values()) >= 0.85)
+    print(f"    S1 mean blocks to 0.9 over targets 2-5 <= 2 on >= 3/4: {'yes' if sum(s1) >= 3 else 'NO'} ({s1})")
+    if R0 is not None:
+        print(f"    S2 first-block accuracy (targets 2-5) >= without + 0.20 on >= 3/4: {'yes' if sum(s2) >= 3 else 'NO'} ({s2})")
+    print(f"    S3 every target's final accuracy >= 0.85 on >= 3/4: {'yes' if sum(s3) >= 3 else 'NO'} ({s3})")
 
 print("== Part G: the Gate (seeds 101-104), against the same organism without claim bells (d346b)")
 gdir = os.path.join(rdir, "gate")

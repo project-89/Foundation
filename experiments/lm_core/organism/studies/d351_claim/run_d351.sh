@@ -2,10 +2,9 @@
 # d351 (DESIGN 11.123): claim bells (the readiness echo as physics), development; no claim. Arms in arms_*.txt.
 # Part A: the transfer world (../d348_transfer/transfer_world.py), K = 8, 384 per trained combination, both partitions,
 #   seeds 105-108, arms_transfer.txt.
-# Part C: a new cue (../d350_echo/newcue_world.py), K = 8, stage 1 256 per combination, 12 blocks, seeds 105-108,
-#   arms_newcue.txt.
-# Part B: the K-context world (../d326_context_scale/context_world_k.py), K = 32, 128 registers, bank 768, 128 per
-#   combination, seeds 105-108, arms_k32.txt.
+# Part S: many cues in sequence (../d352_sequence/sequence_world.py), K = 16, T = 6, target 0 256 per context, then
+#   blocks of one pair per context (at most 12 per target), seeds 105-108, arms_seq.txt (d352's FS4R is the arm
+#   without).
 # Part G: the Gate's life and controls (../../run_experiments.py), seeds 101-104, arms_gate.txt, with d346's Gate
 #   organism (CORE below, context on).
 # Then judge_d351.py. Worker cap: the number in $CAPF (default 3), counted over this script's own children.
@@ -14,24 +13,22 @@ export ORGANISM_SPARSE=reduced
 PY=/Users/parzival/.pyenv/versions/3.11.2/bin/python3
 TW=../d348_transfer/transfer_world.py
 KW=../d326_context_scale/context_world_k.py
-NC=../d350_echo/newcue_world.py
+SQ=../d352_sequence/sequence_world.py
 CAPF=${CAPF:-/Users/parzival/workspace/foundation-runs/cap-d351}
 cap() { c=$(cat "$CAPF" 2>/dev/null); echo "${c:-3}"; }
 busy() { jobs -rp | wc -l | tr -d ' '; }
 BASE='"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false'
-mkdir -p results/transfer results/k32 results/newcue results/gate
+mkdir -p results/transfer results/seq results/gate
 echo "$(date '+%F %T') d351 starting"
 todo=()
 for s in 105 106 107 108; do for p in same other; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("TW|$arm|$s|$extra|$p"); done < arms_transfer.txt; done; done
-for s in 105 106 107 108; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("NC|$arm|$s|$extra|-"); done < arms_newcue.txt; done
-for s in 105 106 107 108; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("K32|$arm|$s|$extra|-"); done < arms_k32.txt; done
+for s in 105 106 107 108; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("SQ|$arm|$s|$extra|-"); done < arms_seq.txt; done
 for j in "${todo[@]}"; do
   IFS='|' read -r kind arm s extra p <<< "$j"
   while [ "$(busy)" -ge "$(cap)" ]; do sleep 10; done
   case $kind in
     TW)  $PY $TW $s 8 results/transfer/${arm}_${p}_$s.json 384 "{$BASE, $extra, \"registers\": 64, \"bank\": 384}" $p > results/transfer/${arm}_${p}_$s.log 2>&1 & ;;
-    NC)  $PY $NC $s 8 results/newcue/${arm}_$s.json 256 12 "{$BASE, $extra, \"registers\": 64, \"bank\": 384}" > results/newcue/${arm}_$s.log 2>&1 & ;;
-    K32) $PY $KW $s 32 results/k32/${arm}_$s.json 128 "{$BASE, $extra, \"registers\": 128, \"bank\": 768}" > results/k32/${arm}_$s.log 2>&1 & ;;
+    SQ)  $PY $SQ $s 16 6 results/seq/${arm}_$s.json 256 12 "{$BASE, $extra, \"registers\": 64, \"bank\": 384}" > results/seq/${arm}_$s.log 2>&1 & ;;
   esac
   echo "$(date '+%F %T') started $kind $arm $p $s"
   sleep 2
