@@ -12608,3 +12608,31 @@ HOLD; C3, C5, C6 FAIL.**
 **Reading.** In the chosen organism the repaired shared state leaves the Gate whole (every rung, hops 0.99) and carries
 B's classes into contexts it never saw, up to B's own learning; FS4R's weak learning of B in this world (one trained
 context per class) is the limit, not the shared state.
+
+**d347 OUTCOME (11.127; FRESH seeds 431-438; 04:43; judged once as committed; studies/d346_sibling/results347,
+d347_report.txt): S32, S8, C1-C5 and C6 ALL HOLD. STAGE 2 IS RE-CLOSED WITH FS4R.**
+- S32 (32 contexts per cue): targets 0.882, 0.950, 0.861, 0.912, 0.919, 0.952, 0.916, 0.945 (>= 0.85 on 8 of 8; mean
+  0.917); SHUFFLED and FROZEN <= 0.266; context cues >= 0.997; no collapse (last eighth 0.86-0.94); memories per target
+  <= 8 (line 16); slots in use 78-84 of 128.
+- S8 (8 contexts per cue, d336's S1): 1.000, 1.000, 0.995, 0.870, 0.818, 0.997, 0.872, 1.000 (>= 0.85 on 7 of 8; mean
+  0.944); nulls <= 0.286; context cues 1.000.
+- C1-C5 (stage 2's own world and the Gate, context on against off): targets and P/Q 1.000 on 8 of 8; nulls <= 0.583
+  (line 0.70); the Gate with the context on R1-R4 8/8 and R5 7/8 (seed 433: revision 0.00, the old answer back at 0.96
+  after restart), A after B min 0.993, hops min 0.979; context off R1-R5 8/8; largest control 0.493 (line 0.55).
+- C6 (the physical audit with FS4R's forms): 0 mismatches in 1,536 world checks and 1,930 Gate-life checks on every seed.
+**Reading.** As 11.127 committed: stage 2 is re-closed with FS4R, every primary mechanism physical or broadcast, and the
+sentence of 11.109 gains "and it learns thirty-two contexts per cue, each context class handed to its own memory by a
+sibling search that a recent reward licenses." The lines at risk were the expected ones: C4's R5 met exactly (7 of 8),
+no collapse at 32. S8 has one seed below 0.85 (435: 0.818), inside the rule. This supersedes FG (d336) as the closed
+organism.
+
+**d349 completed as it fell (11.121; Part A judged in full; Part B STOPPED, partial; studies/d349_oracle/results,
+judge_partA.txt, d349_report.txt).**
+- Part A (all 16 runs): O1, O3, O4 met for both s = 0.5 and s = 1.0 ("same" B held out 1.000 on 4 of 4; A, B trained,
+  context cues >= 0.969; nulls on B trained <= 0.34); O2 NOT met for either (above).
+- Part B: no run started after 01:31 (its worker cap went to 0 at 01:34, for the fresh claims d353 and the repair), and
+  the idle driver was stopped at 07:28; 6 of 16 runs finished, so P1 (3 of 4 seeds) is not judged. As they fell: FS4R
+  without the chord 0.947 and 0.941 (seeds 105, 106; the first eighth at >= 0.85: the 4th and 6th; 5 memories per
+  target), with it 1.000 and 1.000 (the 2nd and 3rd; 4 and 5); FS9R without 0.683 (105; never; 8), with it 1.000 (the
+  1st; 4). On the seeds run, a perfect class chord makes both organisms learn all 32 contexts, about twice as fast, with
+  P2's line (<= 8 memories per target) met on every run: the ceiling a learned shared state could reach at 32.

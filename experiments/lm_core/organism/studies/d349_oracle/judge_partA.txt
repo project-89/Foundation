@@ -1,0 +1,27 @@
+== Part A: the transfer world, K = 8
+  FS9R chord 0 (d348): same B held 0.396 0.354 0.385 0.281; other B held 0.229 0.229 0.292 0.229
+== FS9R_C05
+  same: A 1.000 1.000 1.000 1.000; B trained 1.000 1.000 1.000 1.000; B held 1.000 1.000 1.000 1.000; context 0.997 1.000 1.000 1.000
+  other: A 1.000 1.000 1.000 1.000; B trained 0.990 0.990 0.990 1.000; B held 0.104 0.156 0.271 0.094; context 1.000 1.000 0.997 1.000
+  same nulls on B trained: shuffled 0.25 0.25 0.26 0.28, frozen 0.29 0.27 0.32 0.26
+    seed 105 same, B's training by eighths: chord 0.53 0.91 0.95 0.97 0.99 0.99 0.99 1.00 | chord 0 0.33 0.83 0.92 0.99 0.99 0.99 0.99 0.99
+    seed 106 same, B's training by eighths: chord 0.56 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | chord 0 0.36 0.51 0.78 0.96 0.97 0.93 0.94 0.96
+    seed 107 same, B's training by eighths: chord 0.23 0.68 0.99 1.00 1.00 1.00 1.00 1.00 | chord 0 0.37 0.58 0.78 0.93 0.92 0.94 0.98 0.96
+    seed 108 same, B's training by eighths: chord 0.31 0.65 0.94 0.98 1.00 1.00 1.00 1.00 | chord 0 0.58 0.86 1.00 1.00 0.99 0.99 1.00 1.00
+    O1 same B held >= 0.85 on >= 3/4: yes
+    O2 other B held <= 0.15 on >= 3/4: NO
+    O3 same A >= 0.95, B trained >= 0.90, context >= 0.95 every seed: yes
+    O4 same shuffled and frozen B trained <= 0.40 every seed: yes
+== FS9R_C10
+  same: A 1.000 1.000 1.000 1.000; B trained 1.000 1.000 1.000 1.000; B held 1.000 1.000 1.000 1.000; context 1.000 0.997 1.000 0.997
+  other: A 1.000 1.000 1.000 1.000; B trained 1.000 0.969 0.979 1.000; B held 0.156 0.135 0.219 0.052; context 1.000 1.000 1.000 0.997
+  same nulls on B trained: shuffled 0.25 0.25 0.26 0.28, frozen 0.26 0.34 0.31 0.23
+    seed 105 same, B's training by eighths: chord 0.49 0.95 1.00 1.00 1.00 1.00 1.00 1.00 | chord 0 0.33 0.83 0.92 0.99 0.99 0.99 0.99 0.99
+    seed 106 same, B's training by eighths: chord 0.74 1.00 1.00 1.00 1.00 1.00 1.00 1.00 | chord 0 0.36 0.51 0.78 0.96 0.97 0.93 0.94 0.96
+    seed 107 same, B's training by eighths: chord 0.60 0.98 1.00 1.00 1.00 1.00 1.00 1.00 | chord 0 0.37 0.58 0.78 0.93 0.92 0.94 0.98 0.96
+    seed 108 same, B's training by eighths: chord 0.58 0.85 1.00 1.00 1.00 1.00 1.00 1.00 | chord 0 0.58 0.86 1.00 1.00 0.99 0.99 1.00 1.00
+    O1 same B held >= 0.85 on >= 3/4: yes
+    O2 other B held <= 0.15 on >= 3/4: NO
+    O3 same A >= 0.95, B trained >= 0.90, context >= 0.95 every seed: yes
+    O4 same shuffled and frozen B trained <= 0.40 every seed: yes
+== Part B: the K-context world, K = 32, 128 per combination
