@@ -13209,3 +13209,63 @@ where the leak must not slow a changed rule) and the stage-2 battery (where it m
 
 **Expected.** Gate openings on target 0's trials fall, R1 and R2 hold, and the errors ratios stay near d365's (0.75,
 0.55). CBP_T's old cue is a little better than the baseline's.
+
+**d366 OUTCOME (15:00-15:26; run-4a0757b14; traces archived in trace-archive/d366). R1 and R2 HOLD: the leak removes
+born open's old-cue cost and keeps the new cues' gains.**
+
+| arm (seeds 109-116) | errors / baseline (mean) | new cues reaching 0.9 (of 40) | target 0, paired difference (range) | seeds losing > 0.05 | gate openings on target 0's trials | targets 1-5 final, gain |
+|---|---|---|---|---|---|---|
+| FS4RX_CBP (d365) | 1 | 1 | - | - | 15 | - |
+| CBP_O (d365) | 0.75 | 21 | -0.117 (-0.58 to +0.28) | 5/8 | 16 | +0.129 |
+| CBP_OS (d365) | 0.55 | 30 | -0.098 (-0.28 to +0.20) | 4/8 | 13 | +0.239 |
+| CBP_T (the leak alone) | 1.04 | 3 | -0.041 (-0.66 to +0.27) | 1/8 | 2 | -0.089 |
+| CBP_OT | 0.69 (0.50-0.83) | 22 | +0.057 (-0.03 to +0.30) | 0/8 | 0 | +0.185 |
+| CBP_OST | 0.56 (0.39-0.71) | 28 | +0.055 (-0.06 to +0.25) | 1/8 | 1 | +0.236 |
+
+**Readings.**
+- With the surprise unit leaking in time, the oldest cue's gate never opens on its trials under born open (0 and 1
+  openings, against 16 and 13). Target 0 ends at 0.91-1.00, above the baseline's 0.70-0.97.
+- The new cues keep their gains. CBP_OST learns 28 of 40 new cues to 0.9 within 12 blocks (the baseline 1), at 0.56 of
+  the baseline's errors.
+- The leak alone does nothing for the baseline's new cues. On one seed (115) the baseline arm with the leak lost target
+  0 (0.28) with only 2 gate openings: a second way to lose an old cue, which born open does not trigger. Untraced.
+
+The gap is now closed in development by three local mechanisms together:
+- born open (a newborn is in the opened state and learns at its boosted rate);
+- first sure (a surprising reward counts more), optional;
+- the time-leaking surprise (sporadic failures do not add up to a wipe).
+
+Both arms go to the stage-2 battery (11.138).
+
+## 11.138 Born open and the leaking surprise through the battery, then fresh claims (d367 battery; d368 fresh claims; committed before either runs)
+
+**d367 (development; studies/d367_battery: run_d367.sh, run_C.sh, arms_E.txt, C_<arm>).** Arms:
+- FS4RXOT: FS4RX plus born_open and surprise_tau 8.
+- FS4RXOST: the same plus first_sure.
+All are local physics: the opened state, the slot's own reward trace gating its own confidence, and the slot's own
+leaky surprise unit.
+- Part E: 11.118's E1-E8 by judge_d346.py, with d346's runner, parts and seeds unchanged (as d359 and d363). E8 holds
+  the Gate's revision rung (R5), where the leak must not slow a changed rule.
+- Part C: d353's C1-C6 on 4 seeds with d355's protocol, each arm with the repaired claim bells against itself
+  without.
+- Caps: cap-d367E and cap-d367C, 8 together.
+
+**The rule.** An arm QUALIFIES if E1-E8 hold. The CHOSEN arm: among the qualifiers that also meet C1-C6, the one with
+the lower d366 errors ratio (FS4RXOST's 0.56 before FS4RXOT's 0.69). If no qualifier meets C1-C6, the lower-ratio
+qualifier is chosen for Parts S and G only. If none qualifies, nothing goes fresh, and the outcome is recorded and
+traced.
+
+**d368, FRESH claims for the chosen arm**, on the seeds reserved for d364, which never ran: S 461-468, C 471-478,
+G 481-488. The claims are 11.135's, unchanged:
+- Part S: 11.127's S32, S8, C1-C5, and C6 with the arm's physical forms.
+- Part C: d353's C1-C6 on 8 seeds.
+- Part G: the arm with claim bells against FS4RX_CBP in d352's many-cues world. G1: mean errors at most 0.8 of the
+  control's, and below the control on at least 7 of 8. G2: target 0 within 0.05 of the control on at least 7 of 8.
+  G3: targets 1-5 final at least the control's plus 0.10 on average.
+
+**Expected.**
+- E1-E8: the K = 32 lines are the ones to watch. The leak may calm the late dips, which come from failures that add up
+  across duplicates' turns; the duplicates themselves remain.
+- E8's R5: holds. A changed rule fails on consecutive trials, 1-2 presentations apart, where the leak takes about 0.1
+  of the surprise.
+- C1-C6: as d363's FS4RXO, all hold.

@@ -1,0 +1,47 @@
+2026-10-29 15:00:34 d366 starting
+2026-10-29 15:00:34 started CBP_T 109
+2026-10-29 15:00:36 started CBP_OT 109
+2026-10-29 15:00:38 started CBP_OST 109
+2026-10-29 15:00:40 started CBP_T 110
+2026-10-29 15:00:42 started CBP_OT 110
+2026-10-29 15:00:44 started CBP_OST 110
+2026-10-29 15:00:46 started CBP_T 111
+2026-10-29 15:00:48 started CBP_OT 111
+2026-10-29 15:07:52 started CBP_OST 111
+2026-10-29 15:08:24 started CBP_T 112
+2026-10-29 15:08:36 started CBP_OT 112
+2026-10-29 15:08:48 started CBP_OST 112
+2026-10-29 15:08:50 started CBP_T 113
+2026-10-29 15:09:22 started CBP_OT 113
+2026-10-29 15:09:24 started CBP_OST 113
+2026-10-29 15:09:56 started CBP_T 114
+2026-10-29 15:16:00 started CBP_OT 114
+2026-10-29 15:16:32 started CBP_OST 114
+2026-10-29 15:17:04 started CBP_T 115
+2026-10-29 15:17:06 started CBP_OT 115
+2026-10-29 15:17:08 started CBP_OST 115
+2026-10-29 15:17:10 started CBP_T 116
+2026-10-29 15:17:22 started CBP_OT 116
+2026-10-29 15:18:44 started CBP_OST 116
+== the readings (DESIGN 11.137)
+== FS4RX_CBP (d365 baseline): errors ratio 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 (mean 1.00); reached 0.9 1 0 0 0 0 0 0 0 (sum 1/40)
+    target 0 final 0.97 0.94 0.97 0.94 0.88 0.84 0.94 0.70; paired difference from the baseline mean +0.000 (range +0.00 to +0.00); seeds losing more than 0.05: 0/8; target-0 gate openings 15
+    targets 1-5 final, paired difference from the baseline mean +0.000
+== CBP_O (d365): errors ratio 0.89 0.94 0.53 0.61 0.80 0.87 0.70 0.66 (mean 0.75); reached 0.9 3 1 4 4 1 1 2 5 (sum 21/40)
+    target 0 final 0.39 0.80 0.70 0.86 0.83 0.95 0.72 0.98; paired difference from the baseline mean -0.117 (range -0.58 to +0.28); seeds losing more than 0.05: 5/8; target-0 gate openings 16
+    targets 1-5 final, paired difference from the baseline mean +0.129
+== CBP_OS (d365): errors ratio 0.60 0.60 0.45 0.43 0.54 0.67 0.37 0.70 (mean 0.55); reached 0.9 4 4 4 3 3 4 5 3 (sum 30/40)
+    target 0 final 0.92 0.89 0.80 0.91 0.59 0.59 0.78 0.91; paired difference from the baseline mean -0.098 (range -0.28 to +0.20); seeds losing more than 0.05: 4/8; target-0 gate openings 13
+    targets 1-5 final, paired difference from the baseline mean +0.239
+== CBP_T: errors ratio 1.04 0.98 1.03 1.18 0.98 1.06 1.01 1.06 (mean 1.04); reached 0.9 3 0 0 0 0 0 0 0 (sum 3/40)
+    target 0 final 1.00 0.95 0.92 0.97 0.94 0.81 0.28 0.97; paired difference from the baseline mean -0.041 (range -0.66 to +0.27); seeds losing more than 0.05: 1/8; target-0 gate openings 2
+    targets 1-5 final, paired difference from the baseline mean -0.089
+== CBP_OT: errors ratio 0.63 0.70 0.74 0.82 0.50 0.83 0.73 0.57 (mean 0.69); reached 0.9 5 2 3 2 3 2 2 3 (sum 22/40)
+    target 0 final 0.94 0.95 0.97 0.91 0.92 0.98 0.95 1.00; paired difference from the baseline mean +0.057 (range -0.03 to +0.30); seeds losing more than 0.05: 0/8; target-0 gate openings 0
+    targets 1-5 final, paired difference from the baseline mean +0.185
+== CBP_OST: errors ratio 0.59 0.39 0.54 0.71 0.63 0.61 0.45 0.54 (mean 0.56); reached 0.9 5 4 3 2 3 3 4 4 (sum 28/40)
+    target 0 final 0.91 0.98 0.97 0.92 0.95 0.95 0.97 0.95; paired difference from the baseline mean +0.055 (range -0.06 to +0.25); seeds losing more than 0.05: 1/8; target-0 gate openings 1
+    targets 1-5 final, paired difference from the baseline mean +0.236
+    R1 CBP_OT: mean target-0 difference +0.057 (>= -0.03), losing seeds 0 (<= 2), errors ratio 0.69 (<= 0.8): HOLDS: the leak removes the old-cue cost
+    R2 CBP_OST: mean target-0 difference +0.055 (>= -0.03), losing seeds 1 (<= 2), errors ratio 0.56 (<= 0.8): HOLDS: the leak removes the old-cue cost
+2026-10-29 15:26:38 d366 finished
