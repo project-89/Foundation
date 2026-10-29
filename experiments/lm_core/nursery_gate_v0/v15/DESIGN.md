@@ -12359,3 +12359,18 @@ Expectations: E1, E3, E4 hold for FS9R_CB (the smoke and the echo's dev seeds 0.
 gives the claims no class to carry; their only effect is a small extra term in every reading), with R5 the rung to
 watch (claims of the old answer's memory during the revision).
 If Parts A and G hold, the fresh-seed claims (d353) are written and committed before they run.
+
+**d352 OUTCOME (2026-10-29 01:17; recorded as it fell; development, no claim; studies/d352_sequence/results,
+d352_report.txt). S1, S2, S3 all FAIL: no new cue reaches 0.9 within 12 blocks (12 trials per context), with or
+without the echo, on any seed.** Blocks to 0.9: 13 (never) for every target 1-5, both arms, all four seeds. First-block
+accuracy over targets 2-5 is chance in both arms (echo 0.12-0.34, without 0.14-0.28). What the echo does change:
+errors while a new cue is learned fall on two seeds (105: 142, 146, 126, 123, 107 against 152, 143, 136, 145, 148;
+107: 101, 130, 148, 122, 120 against 157, 149, 139, 147, 135); final accuracies are higher (target 0 kept at 0.58-0.97
+against 0.72-0.81; later targets 0.30-0.97 against 0.20-0.52). Even target 0 alone reaches only 0.72-1.00 after 256
+trials per context at K = 16.
+**Reading.** The shared class state carries WHICH CONTEXTS BELONG TOGETHER (d349, d350, d351), but a new cue must
+still find its answer in each class from reward alone, and this organism needs dozens of rewarded trials per answer
+(bandit learning through births, sure lines and equilibrium-propagation writes), against the ideal search's 3 n = 12
+wrong tries (SharedSearchCost). The bottleneck for few-shot learning of new cues is answer learning, not context
+sharing. A transformer's in-context learning binds new answers in its activity (induction heads); the organism's
+analogue would be its working memory (the bank and the routed beat), not its slow writes. Next problem, not tonight's.

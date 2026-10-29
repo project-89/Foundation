@@ -1,0 +1,34 @@
+2026-10-29 00:41:29 d352 starting
+2026-10-29 00:41:29 started FS4R 105
+2026-10-29 00:41:31 started FS4R_E 105
+2026-10-29 00:50:45 started FS4R 106
+2026-10-29 00:51:07 started FS4R_E 106
+2026-10-29 00:59:31 started FS4R 107
+2026-10-29 01:00:03 started FS4R_E 107
+2026-10-29 01:08:17 started FS4R 108
+2026-10-29 01:08:59 started FS4R_E 108
+== the rule (DESIGN 11.124)
+seed 105: target 0 last quarter echo 1.00 / without 0.99
+  blocks to 0.9 (targets 1-5): echo [13, 13, 13, 13, 13] | without [13, 13, 13, 13, 13]
+  errors while learning:       echo [142, 146, 126, 123, 107] | without [152, 143, 136, 145, 148]
+  after the first block:       echo [0.17, 0.19, 0.23, 0.12, 0.28] | without [0.2, 0.2, 0.17, 0.22, 0.28]
+  final, every target:         echo [0.84, 0.88, 0.5, 0.62, 0.53, 0.7] | without [0.72, 0.44, 0.34, 0.47, 0.25, 0.28]
+seed 106: target 0 last quarter echo 0.99 / without 1.00
+  blocks to 0.9 (targets 1-5): echo [13, 13, 13, 13, 13] | without [13, 13, 13, 13, 13]
+  errors while learning:       echo [124, 143, 148, 127, 129] | without [144, 149, 149, 148, 128]
+  after the first block:       echo [0.42, 0.09, 0.16, 0.34, 0.22] | without [0.23, 0.27, 0.23, 0.23, 0.2]
+  final, every target:         echo [0.86, 0.48, 0.41, 0.3, 0.47, 0.52] | without [0.77, 0.45, 0.33, 0.3, 0.3, 0.48]
+seed 107: target 0 last quarter echo 1.00 / without 0.99
+  blocks to 0.9 (targets 1-5): echo [13, 13, 13, 13, 13] | without [13, 13, 13, 13, 13]
+  errors while learning:       echo [101, 130, 148, 122, 120] | without [157, 149, 139, 147, 135]
+  after the first block:       echo [0.27, 0.22, 0.2, 0.3, 0.22] | without [0.23, 0.14, 0.2, 0.2, 0.25]
+  final, every target:         echo [0.97, 0.77, 0.48, 0.36, 0.48, 0.38] | without [0.75, 0.39, 0.2, 0.39, 0.34, 0.36]
+seed 108: target 0 last quarter echo 1.00 / without 0.73
+  blocks to 0.9 (targets 1-5): echo [13, 13, 13, 13, 13] | without [13, 13, 13, 13, 13]
+  errors while learning:       echo [125, 114, 141, 113, 140] | without [138, 139, 140, 137, 134]
+  after the first block:       echo [0.3, 0.22, 0.27, 0.19, 0.27] | without [0.25, 0.22, 0.25, 0.28, 0.2]
+  final, every target:         echo [0.58, 0.97, 0.86, 0.48, 0.66, 0.3] | without [0.81, 0.33, 0.3, 0.41, 0.33, 0.52]
+S1 with the echo, mean blocks to 0.9 over targets 2-5 <= 2 on >= 3/4: NO ([False, False, False, False])
+S2 with the echo, first-block accuracy (targets 2-5) >= without + 0.20 on >= 3/4: NO ([False, False, False, False])
+S3 with the echo, every target's final accuracy >= 0.85 on >= 3/4: NO ([False, False, False, False])
+2026-10-29 01:17:30 d352 finished
