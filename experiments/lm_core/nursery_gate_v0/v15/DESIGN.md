@@ -12530,3 +12530,28 @@ then left to keys and noise. This is 11.98's common-mode chord again, in a new c
 the common chord ("with the common chord removed, consistency now separates"). The physical form here: the claim bells
 read relative to the population's mean claim (one global inhibition proportional to the total claim activity, a
 broadcast), so only claims SPECIFIC to the current context survive in the reading. Next test, for Michael; not run.
+
+## 11.128 The repaired claim bells: the common claim chord removed (d355 development, d356 fresh claims; committed before either runs)
+
+**Why.** d353's fresh claims split: claim bells carry one cue's classes to another (C1, C2, C4, C5), but they cost the
+teacher cue's own answers on some seeds (C3) and break the Gate's revision rung (C6: R5 0/8 against 6/8 without). The
+trace (11.125) found the claims forming a chord common to every reading in the Gate's world. The repair
+(organism.py `claim_center` "population", 88e11b6dc; default "slot", bit-identical): each claim bell is read relative
+to the mean claim of the slots in use at that read, one global inhibition proportional to the total claim activity (a
+broadcast), so only claims SPECIFIC to the current context stay in the reading.
+
+**Repair smoke (development, SEEN; run-88e11b6dc, d353_claims/repair).** The Gate's R5 trace on seed 421 (d353's, now
+seen): revision new 1.00, after restart new 1.00, old 0.00 (without the repair: 0.00, 0.00, old back at 1.00). The
+transfer world, seeds 105 and 106: "same" B held out 0.833 and 0.792 (A 0.995 and 0.984, B trained 0.990 and 1.000; nulls 0.20-0.31), "other" 0.135 and
+0.188 (B trained 0.72 and 0.96). The unrepaired k = 0.15 on the same seeds: 0.896 and 0.906 (d351b).
+
+**d355 (development, no claim; studies/d355_repair/run_d355.sh, judge_d353.py with seed arguments, arms.txt).** Arms:
+FS9R_CBP (claim bells k = 0.15, claim_center "population") and FS9R without. The transfer world on 105-108 (both
+partitions) and the Gate on 421-428 (d353's fresh seeds, now seen: the seeds where the unrepaired claims broke R5).
+The lines are d353's C1-C6 (counts scaled to 4 transfer seeds: 3 of 4 for "6 of 8", 4 of 4 for "7 of 8"). Expected:
+C1, C2, C4, C5 as d351b (k = 0.15, unrepaired: transfer 0.63-0.91); C3 and C6 restored by the repair.
+**d356 (FRESH claims; seeds 441-448, never used; runs only if d355's C1-C6 all hold; the same runner with TSEEDS and
+GSEEDS = 441-448).** The claims are d353's C1-C6 on 8 seeds, as written in 11.125, for FS9R_CBP against FS9R. If all six
+hold: on seeds never seen, a physical shared state (claim bells with the common chord removed) carries one cue's
+classes to another, causally and through the context, without costing the teacher cue's answers or the Gate's rungs.
+If any fails, it is recorded as it fell.
