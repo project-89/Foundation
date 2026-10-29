@@ -12815,6 +12815,34 @@ answers, the learner's trained answers, or the Gate's rungs. If any line fails, 
   restore in time. The candidate is a cut graded by the gate's own evidence instead of 1.0 (search the canon first).
   That work is in development, before "the gap" (11.124's answer binding), which follows d360 either way.
 
+**d360 OUTCOME, Part C (the shared context; FRESH seeds 441-448; 11:21-12:40; run-d7155f3ec; judged once by
+judge_d353.py as committed). C1-C5 HOLD; C6 FAILS on one line, A after B. The full claim does not hold.** Part S is
+still running (recorded when it ends).
+
+| seed | 441 | 442 | 443 | 444 | 445 | 446 | 447 | 448 |
+|---|---|---|---|---|---|---|---|---|
+| claim bells "same" B held out | 0.896 | 0.760 | 0.781 | 0.760 | 0.802 | 0.802 | 0.844 | 0.844 |
+| without "same" B held out | 0.344 | 0.469 | 0.365 | 0.427 | 0.396 | 0.500 | 0.458 | 0.344 |
+| claim bells "other" B held out | 0.083 | 0.177 | 0.083 | 0.094 | 0.135 | 0.042 | 0.188 | 0.188 |
+| claim bells A ("same") | 0.990 | 0.943 | 1.000 | 0.990 | 0.990 | 0.990 | 0.990 | 0.969 |
+| claim bells B trained ("same") | 1.000 | 1.000 | 0.990 | 1.000 | 0.990 | 1.000 | 0.979 | 0.990 |
+
+- C1 (transfer) HOLDS: 8 of 8 at or above 0.60 (mean 0.81).
+- C2 (A's classes) HOLDS: same minus other +0.58 to +0.81 on 8 of 8; mean other 0.124.
+- C3 (no harm) HOLDS: A >= 0.95 with B trained >= 0.90 on 7 of 8 (seed 442's A is 0.943).
+- C4 (the context) HOLDS: nulls 0.18-0.38.
+- C5 (the cause) HOLDS: +0.29 to +0.55 over the same organism without claim bells, on 8 of 8.
+- C6 (the Gate) FAILS on A after B alone. With claim bells R1-R5 pass 8/8 (as without), single hops min 1.000 (0.938
+  without) and controls <= 0.375. But A after B has min 0.972 (seed 443; mean 0.996), against the 0.98 line and
+  0.986 without.
+
+**Reading.** On seeds never seen, the organism's physical shared state carries one cue's context classes to another
+cue: B's held-out classes score 0.76-0.90 against 0.34-0.50 without, and the control partition sits below chance. It
+does so causally and through the context, without costing the teacher's answers or the learner's trained answers, and
+with every Gate rung intact. The one line missed is the narrow one d357 also missed (0.979 there): one seed's retention
+of A after B, 0.972. Untraced. Recorded as it fell, with no rerun: the shared-context claim is not earned. If it is
+taken up again, the next fresh test needs an arm that changes the retention, not a new seed draw.
+
 ## 11.133 The gap: where a new cue's errors go (d361; a trace, development; committed before it runs)
 
 **Why.** Michael (10-29): "push and then transfer and then the gap". In d352's many-cues world (11.124), no new cue
@@ -12854,3 +12882,110 @@ One worker, inside the 8 (d360's Part S cap lowered by one while this runs).
 - Search. Most failures are search: newborns exploring, about 3 wrong tries per newborn. If so, the cost is in the
   number of newborns (one per context instead of one per class), and the split's key is the place to look.
 No claim. Whatever design follows is preregistered with its own screen.
+
+**d361 OUTCOME (11:27-12:49; run-12bd7984d; studies/d361_gap: d361_report.txt, trace/*.log; per-trial traces archived
+in foundation-runs/trace-archive/d361). The replay check holds: FS4R's trace equals d352's stored run. The prediction
+holds: a new cue's errors are GENERALIST THRASH, on every seed and in every arm.**
+
+| arm | seed | errors (of 960) | search | carried | overwritten | lost | sure at failure | sibling new / existing | gates | registers per target | classes bound | target 0 final |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| FS4R | 105 | 724 | 9% | 14% | 55% | 22% | 34% | 6 / 87 | 18 | 3.0 | 1/20 | 0.72 |
+| FS4RX | 105 | 710 | 9% | 24% | 45% | 22% | 30% | 14 / 49 | 13 | 3.8 | 0/20 | 0.86 |
+| FS4RX | 106 | 743 | 6% | 17% | 56% | 21% | 29% | 10 / 64 | 11 | 3.6 | 1/20 | 0.61 |
+| FS4RX | 107 | 696 | 7% | 16% | 54% | 23% | 34% | 12 / 72 | 15 | 3.8 | 2/20 | 0.66 |
+| FS4RX | 108 | 738 | 6% | 20% | 53% | 21% | 29% | 9 / 66 | 12 | 3.2 | 0/20 | 0.95 |
+| FS4RX_CBP | 105 | 637 | 10% | 24% | 41% | 25% | 36% | 13 / 65 | 10 | 3.6 | 9/20 | 0.86 |
+| FS4RX_CBP | 106 | 546 | 9% | 21% | 40% | 30% | 48% | 11 / 88 | 9 | 4.2 | 14/20 | 0.80 |
+| FS4RX_CBP | 107 | 739 | 8% | 24% | 38% | 29% | 24% | 12 / 46 | 6 | 3.6 | 3/20 | 0.88 |
+| FS4RX_CBP | 108 | 648 | 8% | 26% | 38% | 27% | 28% | 12 / 52 | 9 | 3.8 | 9/20 | 0.75 |
+
+("classes bound": the class's evaluation reaches 0.75 and stays there to the end of the target's 12 blocks.)
+First-block accuracy over targets 2-5 is at chance in every run (0.18-0.27).
+
+**Readings.**
+- Carried plus overwritten failures are 70-73% without claim bells and 62-64% with them. Lost failures are 21-30%, and
+  search failures 6-10%.
+- A new target is held by 3-4 registers. The two that answer most are rewarded in all four classes, and their one
+  answer is rewritten class by class.
+- 24-48% of failures come from a sure register. Most are unsure: their failures write nothing to the row and open no
+  sibling search.
+- The sibling search, when it fires, mostly hands the context to an existing sibling (46-88 existing, 9-14 new).
+- Failed actions copy target 0's answer only a little above chance (41-42% on target 1, against 33%), so old answers
+  are not what drives the failures.
+- Claim bells lower errors on every seed (by 4-21%) and bind 3-14 classes in 20 (0-2 without), so the shared state
+  is used, but not from the first rewards.
+- The probe (probe_readings.py, seed 105) shows why a young row cannot generalize. With each context presented as a
+  learning presentation:
+  - The reading at a target's onset has a large common part: the bank part's cosine is 0.42 between any two contexts,
+    whatever their classes.
+  - With claim bells the claim part takes 0.83 of the reading's norm and carries the class (cosine 0.62 within a
+    class, 0.37 across classes), on top of the common part.
+  - The same probe with contexts presented as evaluations reads a larger common part (0.46-0.51). The evaluation's
+    timing differs, so only learning-time reads describe the life.
+  - In the traces, a new cue's register reads only about 0.6 of the match its row should give in the very context it
+    was rewarded in (0.26-0.29 against about 0.47). Its own bells, rung on every trial it answers, are zeroed in its
+    row but count in the reading's norm.
+- The common part is the generalist's root. A row written only by rewards takes the common part and proves every
+  context. Only failure writes cancel the common part, and a young memory makes none until it is sure. Hence the next
+  design (11.134).
+
+## 11.134 Born open, first sure: a new cue's memory commits on its first reward (d362; a screen, development; committed before it runs)
+
+**Why (d361's trace, 11.133, seed 105; the other seeds are recorded with d361's outcome).** In the many-cues world, a
+new cue's errors are generalist thrash, as predicted:
+- Overwritten plus carried failures are 65-69% of all failures in every arm (FS4R, FS4RX, FS4RX with claim bells).
+  Lost failures are 22-25%, and search failures 9-10%.
+- Each new target is held by 3-4 registers, and the two that answer most are rewarded in all four classes. Their one
+  answer is rewritten class by class.
+- The replay check held: the FS4R trace equals d352's stored run.
+
+Claim bells lower the errors (637 against 710 over five targets) and bind 9 of 20 classes, against none without them,
+but they leave the thrash in place.
+
+The probe of the reading (probe_readings.py, seed 105, contexts presented as learning presentations) says why:
+- The reading at a target's onset has a large common part. Its bank part has cosine 0.42 between any two contexts,
+  whatever their classes: the slow bells carry the recent history.
+- The claim part carries the class (cosine 0.62 within a class, 0.37 across classes), but on top of that common part.
+- A row written only by rewards takes the common part and proves every context. A new cue's memory is unsure after
+  one reward (confidence 0.3 against the 0.4 sure line), so its failures write nothing to its row and open no
+  sibling search. That is the generalist.
+- Its own bells, rung on every trial it answers, also take about 40% of its reading (its match after a reward is
+  0.26-0.29 in the same context, against 0.47 if they did not).
+
+The cure the canon names is credit by sureness. A failure is the context's fault only if the memory is sure of its
+answer (11.118). One reward can make that sure only if one reward binds the answer, so one-shot binding makes one-shot
+sureness valid, and that makes one-shot splitting valid.
+
+**The options** (organism.py; defaults bit-identical: a tiny run of the many-cues world, old against new code, equal):
+- `born_open` (O): every newborn owes the boosted writes that an opening of the physical gate leaves (×5 for 3
+  rewarded writes). A newborn is in the state an opening leaves (confidence 0, surprise 0), and the boost belongs to that
+  state (11.71, 11.81; GradedRate.lean).
+- `first_sure` (S): on a reward, the confidence moves by CONF_RATE + (sure line − CONF_RATE)(1 − ρ) of the way to 1,
+  where ρ is the slot's reward trace just before the reward. A first reward takes a slot from 0 to the sure line, and a
+  reward soon after another moves it by 0.3, as built. This is associability following surprise (Pearce and Hall 1980),
+  as in the graded rate.
+
+Both are local physics: O is the slot's own slow-unit state, and S is the slot's own reward trace gating its own
+confidence unit.
+
+**d362 (development, no claim; studies/d362_born_open: run_d362.sh, arms.txt, judge_d362.py).**
+- The world: d352's many-cues world through d361's trace (K = 16, T = 6, 64 registers, bank 384), seeds 105-108.
+- Arms: CBP_O, CBP_S and CBP_OS (FS4RX with the repaired claim bells, plus O, S or both), and X_OS (FS4RX plus both,
+  without claim bells: does the shared state matter once the split can start?).
+- The baseline is d361's FS4RX_CBP traces. A trace reproduces sequence_world.py's run, so no rerun is needed.
+
+**The rule.** An arm IMPROVES if, on at least 3 of 4 seeds, its new targets' errors are at most 0.8 of the baseline's,
+and target 0's final accuracy is no more than 0.05 below the baseline's. O and S change learning in every world, so an
+improving arm goes next to the full development battery (stage 2's E1-E8 and the shared context's C1-C6, as d359),
+written and committed before it runs; only then come fresh claims.
+
+**Expected.**
+- O alone: lost failures fall, and errors fall a little (under 20%).
+- S alone: the split starts after one reward, so carried failures fall. The risk is the one 11.118 recorded for a lower
+  sure line: early slips mark contexts foreign and spawn spurious siblings (newborns up, maybe a context cue's memory
+  split).
+- OS improves (O makes S's sureness valid): errors at most 0.8 of the baseline, first-block accuracy above chance on
+  some seeds.
+- X_OS improves less than CBP_OS, since without the claim part the rows have only the context to read.
+- Not expected yet: blocks to 0.9 of 1-2 (the ideal). The common part of the reading still makes one row write prove
+  every context, and only the delta rule's failure writes can cancel it, a few trials per class.

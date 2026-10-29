@@ -1,0 +1,257 @@
+2026-10-29 11:27:09 d361 starting
+2026-10-29 11:27:09 started FS4R 105
+2026-10-29 11:36:03 started FS4RX 105
+2026-10-29 11:45:07 started FS4RX_CBP 105
+2026-10-29 11:54:11 started FS4RX 106
+2026-10-29 12:03:25 started FS4RX_CBP 106
+2026-10-29 12:12:29 started FS4RX 107
+2026-10-29 12:21:33 started FS4RX_CBP 107
+2026-10-29 12:30:57 started FS4RX 108
+2026-10-29 12:39:41 started FS4RX_CBP 108
+== replay check: FS4R 105 against d352's stored run
+REPLAY EQUAL {'0': 0.71875, '1': 0.4375, '2': 0.34375, '3': 0.46875, '4': 0.25, '5': 0.28125} {'0': 0.71875, '1': 0.4375, '2': 0.34375, '3': 0.46875, '4': 0.25, '5': 0.28125}
+== read_seq
+== FS4R_105.json: seed 105, target 0 last quarter 0.994, final 0:0.72 1:0.44 2:0.34 3:0.47 4:0.25 5:0.28, in use 41
+  target 1: errors 152/192, curve 0.20 0.20 0.20 0.11 0.14 0.16 0.16 0.34 0.41 0.41 0.19 0.34 0.19
+    failures: search 13 (9%), carried 17 (11%), overwritten 84 (55%), lost 38 (25%), none 0 (0%); sure 34 (22%) [proven/recent 16, proven/stale 3, unproven/recent 13, unproven/stale 2]
+    failure events: context_splits 1, phys_gate_opened 5, sibling_existing 12, sibling_new 1
+    registers answering: 3; (register, classes rewarded, trials): (33 0123 96) (5 0123 80) (43 03 16)
+    first success (trial) {0: 42, 1: 13, 2: 12, 3: 10}; successes per class {0: 6, 1: 9, 2: 15, 3: 10}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.25 1:0.12 2:0.31 3:0.06
+  target 2: errors 143/192, curve 0.23 0.20 0.19 0.20 0.22 0.19 0.19 0.31 0.19 0.28 0.22 0.33 0.33
+    failures: search 16 (11%), carried 16 (11%), overwritten 85 (59%), lost 25 (17%), none 1 (1%); sure 53 (37%) [proven/recent 22, proven/stale 5, unproven/recent 22, unproven/stale 4]
+    failure events: phys_gate_opened 7, sibling_existing 16, sibling_new 2, sibling_none 2
+    registers answering: 4; (register, classes rewarded, trials): (20 0123 94) (60 0123 79) (53 012 18) (41 - 1)
+    first success (trial) {0: 26, 1: 24, 2: 6, 3: 12}; successes per class {0: 9, 1: 10, 2: 10, 3: 20}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.62 1:0.00 2:0.06 3:0.62
+  target 3: errors 136/192, curve 0.30 0.17 0.23 0.20 0.22 0.28 0.28 0.28 0.33 0.36 0.28 0.47 0.44
+    failures: search 6 (4%), carried 25 (18%), overwritten 68 (50%), lost 37 (27%), none 0 (0%); sure 52 (38%) [proven/recent 27, proven/stale 4, unproven/recent 15, unproven/stale 6]
+    failure events: context_splits 2, phys_gate_opened 1, sibling_existing 14, sibling_new 1
+    registers answering: 3; (register, classes rewarded, trials): (45 0123 92) (21 0123 86) (28 01 14)
+    first success (trial) {0: 30, 1: 1, 2: 12, 3: 16}; successes per class {0: 9, 1: 13, 2: 10, 3: 24}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: 21}; last eval by class 0:0.44 1:0.38 2:0.19 3:0.75
+  target 4: errors 145/192, curve 0.14 0.22 0.19 0.23 0.25 0.34 0.14 0.31 0.39 0.23 0.31 0.20 0.36
+    failures: search 11 (8%), carried 26 (18%), overwritten 80 (55%), lost 28 (19%), none 0 (0%); sure 64 (44%) [proven/recent 19, proven/stale 6, unproven/recent 34, unproven/stale 5]
+    failure events: phys_gate_opened 2, sibling_existing 33, sibling_new 1
+    registers answering: 2; (register, classes rewarded, trials): (11 0123 113) (19 012 79)
+    first success (trial) {0: 10, 1: 22, 2: 25, 3: 7}; successes per class {0: 8, 1: 18, 2: 15, 3: 6}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.19 1:0.38 2:0.44 3:0.44
+  target 5: errors 148/192, curve 0.20 0.28 0.25 0.30 0.39 0.17 0.17 0.12 0.25 0.33 0.45 0.34 0.20
+    failures: search 19 (13%), carried 20 (14%), overwritten 79 (53%), lost 29 (20%), none 1 (1%); sure 40 (27%) [proven/recent 19, proven/stale 4, unproven/recent 13, unproven/stale 4]
+    failure events: context_splits 1, phys_gate_opened 3, sibling_existing 12, sibling_new 1
+    registers answering: 3; (register, classes rewarded, trials): (25 0123 102) (35 0123 76) (12 1 14)
+    first success (trial) {0: 22, 1: 11, 2: 6, 3: 14}; successes per class {0: 13, 1: 9, 2: 10, 3: 12}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.38 1:0.19 2:0.19 3:0.06
+  ALL new targets: errors 724/960; search 9%, carried 14%, overwritten 55%, lost 22%, none 0%; sure at failure 34%; sibling new/existing/none 6/87/2, splits 4, gates 18; registers per target 3.0; classes bound 1/20, successes to bind (mean over bound) 21.0
+== FS4RX_105.json: seed 105, target 0 last quarter 0.979, final 0:0.86 1:0.53 2:0.16 3:0.44 4:0.36 5:0.34, in use 57
+  target 1: errors 145/192, curve 0.11 0.30 0.25 0.09 0.08 0.16 0.20 0.20 0.20 0.28 0.30 0.22 0.23
+    failures: search 5 (3%), carried 50 (34%), overwritten 57 (39%), lost 33 (23%), none 0 (0%); sure 38 (26%) [proven/recent 19, proven/stale 6, unproven/recent 10, unproven/stale 3]
+    failure events: phys_gate_opened 2, sibling_existing 7, sibling_new 3
+    registers answering: 4; (register, classes rewarded, trials): (13 0123 101) (25 0123 55) (5 13 27) (36 3 9)
+    first success (trial) {0: 1, 1: 9, 2: 49, 3: 59}; successes per class {0: 15, 1: 9, 2: 12, 3: 11}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.19 1:0.38 2:0.19 3:0.19
+  target 2: errors 158/192, curve 0.22 0.08 0.17 0.28 0.19 0.34 0.11 0.22 0.19 0.09 0.22 0.19 0.16
+    failures: search 21 (13%), carried 28 (18%), overwritten 79 (50%), lost 30 (19%), none 0 (0%); sure 27 (17%) [proven/recent 10, proven/stale 2, unproven/recent 7, unproven/stale 8]
+    failure events: phys_gate_opened 3, sibling_existing 5, sibling_new 2
+    registers answering: 3; (register, classes rewarded, trials): (52 0123 96) (53 0123 81) (9 013 15)
+    first success (trial) {0: 22, 1: 42, 2: 20, 3: 12}; successes per class {0: 10, 1: 8, 2: 6, 3: 10}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.12 1:0.25 2:0.25 3:0.00
+  target 3: errors 148/192, curve 0.14 0.19 0.33 0.36 0.17 0.19 0.28 0.27 0.22 0.39 0.27 0.30 0.42
+    failures: search 16 (11%), carried 26 (18%), overwritten 65 (44%), lost 41 (28%), none 0 (0%); sure 38 (26%) [proven/recent 17, proven/stale 4, unproven/recent 14, unproven/stale 3]
+    failure events: phys_gate_opened 1, sibling_existing 11, sibling_new 3
+    registers answering: 4; (register, classes rewarded, trials): (0 0123 73) (45 0123 65) (7 012 45) (17 - 9)
+    first success (trial) {0: 7, 1: 2, 2: 10, 3: 16}; successes per class {0: 9, 1: 15, 2: 17, 3: 3}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.31 1:0.50 2:0.50 3:0.38
+  target 4: errors 131/192, curve 0.09 0.20 0.12 0.39 0.25 0.25 0.16 0.31 0.33 0.25 0.33 0.25 0.33
+    failures: search 6 (5%), carried 43 (33%), overwritten 53 (40%), lost 29 (22%), none 0 (0%); sure 41 (31%) [proven/recent 21, proven/stale 4, unproven/recent 9, unproven/stale 7]
+    failure events: phys_gate_opened 5, sibling_existing 6, sibling_new 3
+    registers answering: 4; (register, classes rewarded, trials): (11 0123 79) (33 0123 63) (19 3 26) (54 01 24)
+    first success (trial) {0: 13, 1: 3, 2: 12, 3: 31}; successes per class {0: 5, 1: 12, 2: 26, 3: 18}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.69 1:0.06 2:0.12 3:0.44
+  target 5: errors 128/192, curve 0.23 0.23 0.30 0.28 0.31 0.22 0.36 0.25 0.30 0.16 0.39 0.39 0.28
+    failures: search 15 (12%), carried 22 (17%), overwritten 66 (52%), lost 25 (20%), none 0 (0%); sure 71 (55%) [proven/recent 30, proven/stale 10, unproven/recent 24, unproven/stale 7]
+    failure events: context_splits 1, phys_gate_opened 2, sibling_existing 20, sibling_new 3, sibling_none 1
+    registers answering: 4; (register, classes rewarded, trials): (37 0123 79) (14 0123 75) (28 0123 35) (60 - 3)
+    first success (trial) {0: 3, 1: 35, 2: 1, 3: 4}; successes per class {0: 9, 1: 19, 2: 18, 3: 18}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.06 1:0.62 2:0.12 3:0.31
+  ALL new targets: errors 710/960; search 9%, carried 24%, overwritten 45%, lost 22%, none 0%; sure at failure 30%; sibling new/existing/none 14/49/1, splits 1, gates 13; registers per target 3.8; classes bound 0/20, successes to bind (mean over bound) 0.0
+== FS4RX_106.json: seed 106, target 0 last quarter 0.991, final 0:0.61 1:0.38 2:0.30 3:0.31 4:0.22 5:0.30, in use 57
+  target 1: errors 148/192, curve 0.12 0.28 0.11 0.28 0.28 0.22 0.34 0.28 0.25 0.33 0.30 0.25 0.34
+    failures: search 12 (8%), carried 29 (20%), overwritten 77 (52%), lost 29 (20%), none 1 (1%); sure 44 (30%) [proven/recent 22, proven/stale 2, unproven/recent 17, unproven/stale 3]
+    failure events: phys_gate_opened 2, sibling_existing 14, sibling_new 3
+    registers answering: 4; (register, classes rewarded, trials): (18 0123 82) (35 0123 54) (43 023 48) (6 0 8)
+    first success (trial) {0: 2, 1: 10, 2: 8, 3: 15}; successes per class {0: 15, 1: 9, 2: 9, 3: 11}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.69 1:0.56 2:0.12 3:0.00
+  target 2: errors 140/192, curve 0.16 0.19 0.25 0.25 0.25 0.27 0.19 0.25 0.22 0.27 0.25 0.27 0.31
+    failures: search 14 (10%), carried 26 (19%), overwritten 71 (51%), lost 29 (21%), none 0 (0%); sure 56 (40%) [proven/recent 26, proven/stale 6, unproven/recent 18, unproven/stale 6]
+    failure events: context_splits 1, phys_gate_opened 2, sibling_existing 16, sibling_new 2
+    registers answering: 4; (register, classes rewarded, trials): (28 0123 77) (10 0123 67) (0 013 46) (60 - 2)
+    first success (trial) {0: 6, 1: 18, 2: 1, 3: 20}; successes per class {0: 21, 1: 14, 2: 8, 3: 9}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.56 1:0.50 2:0.06 3:0.12
+  target 3: errors 152/192, curve 0.31 0.28 0.25 0.16 0.17 0.22 0.27 0.16 0.14 0.16 0.23 0.31 0.33
+    failures: search 5 (3%), carried 27 (18%), overwritten 89 (59%), lost 30 (20%), none 1 (1%); sure 38 (25%) [proven/recent 16, proven/stale 2, unproven/recent 15, unproven/stale 5]
+    failure events: context_splits 2, phys_gate_opened 2, sibling_existing 13, sibling_new 1, sibling_none 1
+    registers answering: 3; (register, classes rewarded, trials): (62 0123 105) (56 0123 82) (50 23 5)
+    first success (trial) {0: 19, 1: 12, 2: 4, 3: 23}; successes per class {0: 10, 1: 11, 2: 8, 3: 11}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.31 1:0.50 2:0.06 3:0.44
+  target 4: errors 147/192, curve 0.34 0.33 0.30 0.22 0.30 0.33 0.27 0.34 0.34 0.36 0.31 0.39 0.34
+    failures: search 12 (8%), carried 14 (10%), overwritten 90 (61%), lost 30 (20%), none 1 (1%); sure 39 (27%) [proven/recent 17, proven/stale 6, unproven/recent 14, unproven/stale 2]
+    failure events: phys_gate_opened 2, sibling_existing 11, sibling_new 3
+    registers answering: 4; (register, classes rewarded, trials): (20 0123 101) (49 0123 71) (59 23 14) (47 0 6)
+    first success (trial) {0: 14, 1: 1, 2: 7, 3: 4}; successes per class {0: 11, 1: 11, 2: 7, 3: 16}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.25 1:0.56 2:0.31 3:0.25
+  target 5: errors 156/192, curve 0.14 0.30 0.16 0.19 0.19 0.27 0.33 0.22 0.22 0.23 0.30 0.20 0.31
+    failures: search 1 (1%), carried 32 (21%), overwritten 87 (56%), lost 35 (22%), none 1 (1%); sure 37 (24%) [proven/recent 15, proven/stale 5, unproven/recent 12, unproven/stale 5]
+    failure events: context_splits 1, phys_gate_opened 3, sibling_existing 10, sibling_new 1, sibling_none 1
+    registers answering: 3; (register, classes rewarded, trials): (25 0123 107) (41 0123 84) (14 - 1)
+    first success (trial) {0: 3, 1: 70, 2: 17, 3: 11}; successes per class {0: 14, 1: 5, 2: 7, 3: 10}; successes to bind (eval >= 0.75 to the end) {0: 14, 1: None, 2: None, 3: None}; last eval by class 0:0.81 1:0.25 2:0.19 3:0.00
+  ALL new targets: errors 743/960; search 6%, carried 17%, overwritten 56%, lost 21%, none 1%; sure at failure 29%; sibling new/existing/none 10/64/2, splits 4, gates 11; registers per target 3.6; classes bound 1/20, successes to bind (mean over bound) 14.0
+== FS4RX_107.json: seed 107, target 0 last quarter 0.963, final 0:0.66 1:0.42 2:0.41 3:0.27 4:0.36 5:0.27, in use 54
+  target 1: errors 138/192, curve 0.22 0.17 0.19 0.22 0.20 0.17 0.34 0.33 0.27 0.38 0.39 0.38 0.39
+    failures: search 9 (7%), carried 16 (12%), overwritten 77 (56%), lost 36 (26%), none 0 (0%); sure 44 (32%) [proven/recent 24, proven/stale 4, unproven/recent 13, unproven/stale 3]
+    failure events: context_splits 1, phys_gate_opened 1, sibling_existing 11, sibling_new 2
+    registers answering: 4; (register, classes rewarded, trials): (40 0123 81) (63 0123 74) (34 02 29) (33 1 8)
+    first success (trial) {0: 20, 1: 5, 2: 7, 3: 11}; successes per class {0: 10, 1: 22, 2: 9, 3: 13}; successes to bind (eval >= 0.75 to the end) {0: None, 1: 16, 2: None, 3: None}; last eval by class 0:0.12 1:0.94 2:0.50 3:0.00
+  target 2: errors 138/192, curve 0.17 0.20 0.16 0.22 0.20 0.20 0.27 0.25 0.25 0.14 0.31 0.33 0.33
+    failures: search 5 (4%), carried 29 (21%), overwritten 66 (48%), lost 38 (28%), none 0 (0%); sure 51 (37%) [proven/recent 16, proven/stale 10, unproven/recent 21, unproven/stale 4]
+    failure events: phys_gate_opened 3, sibling_existing 14, sibling_new 3, sibling_none 3
+    registers answering: 4; (register, classes rewarded, trials): (53 0123 63) (26 013 62) (10 013 39) (52 02 28)
+    first success (trial) {0: 5, 1: 1, 2: 13, 3: 19}; successes per class {0: 12, 1: 11, 2: 19, 3: 12}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.06 1:0.31 2:0.62 3:0.31
+  target 3: errors 144/192, curve 0.17 0.23 0.28 0.19 0.06 0.19 0.25 0.22 0.27 0.30 0.25 0.23 0.20
+    failures: search 15 (10%), carried 12 (8%), overwritten 91 (63%), lost 25 (17%), none 1 (1%); sure 42 (29%) [proven/recent 14, proven/stale 3, unproven/recent 17, unproven/stale 8]
+    failure events: phys_gate_opened 3, sibling_existing 14, sibling_new 2, sibling_none 1
+    registers answering: 3; (register, classes rewarded, trials): (4 0123 85) (2 0123 84) (25 13 23)
+    first success (trial) {0: 12, 1: 4, 2: 22, 3: 13}; successes per class {0: 12, 1: 9, 2: 13, 3: 14}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.00 1:0.19 2:0.06 3:0.56
+  target 4: errors 127/192, curve 0.16 0.22 0.20 0.22 0.09 0.23 0.23 0.41 0.31 0.48 0.39 0.44 0.38
+    failures: search 5 (4%), carried 28 (22%), overwritten 63 (50%), lost 31 (24%), none 0 (0%); sure 59 (46%) [proven/recent 20, proven/stale 8, unproven/recent 24, unproven/stale 7]
+    failure events: context_splits 1, phys_gate_opened 4, sibling_existing 18, sibling_new 3, sibling_none 2
+    registers answering: 5; (register, classes rewarded, trials): (12 012 71) (49 0123 69) (48 0123 49) (0 3 2) (54 0 1)
+    first success (trial) {0: 1, 1: 19, 2: 3, 3: 65}; successes per class {0: 26, 1: 14, 2: 15, 3: 10}; successes to bind (eval >= 0.75 to the end) {0: 26, 1: None, 2: None, 3: None}; last eval by class 0:0.88 1:0.12 2:0.19 3:0.31
+  target 5: errors 149/192, curve 0.23 0.30 0.11 0.22 0.36 0.27 0.34 0.19 0.20 0.30 0.25 0.38 0.31
+    failures: search 16 (11%), carried 29 (19%), overwritten 76 (51%), lost 28 (19%), none 0 (0%); sure 40 (27%) [proven/recent 13, proven/stale 4, unproven/recent 19, unproven/stale 4]
+    failure events: context_splits 1, phys_gate_opened 4, sibling_existing 15, sibling_new 2, sibling_none 2
+    registers answering: 3; (register, classes rewarded, trials): (58 0123 82) (32 0123 70) (9 0123 40)
+    first success (trial) {0: 31, 1: 8, 2: 21, 3: 15}; successes per class {0: 8, 1: 13, 2: 17, 3: 5}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.38 1:0.00 2:0.69 3:0.19
+  ALL new targets: errors 696/960; search 7%, carried 16%, overwritten 54%, lost 23%, none 0%; sure at failure 34%; sibling new/existing/none 12/72/8, splits 3, gates 15; registers per target 3.8; classes bound 2/20, successes to bind (mean over bound) 21.0
+== FS4RX_108.json: seed 108, target 0 last quarter 0.994, final 0:0.95 1:0.34 2:0.22 3:0.25 4:0.22 5:0.38, in use 52
+  target 1: errors 153/192, curve 0.17 0.12 0.22 0.27 0.23 0.14 0.23 0.28 0.25 0.28 0.22 0.30 0.27
+    failures: search 13 (8%), carried 23 (15%), overwritten 84 (55%), lost 33 (22%), none 0 (0%); sure 31 (20%) [proven/recent 9, proven/stale 5, unproven/recent 10, unproven/stale 7]
+    failure events: phys_gate_opened 5, sibling_existing 9, sibling_new 1
+    registers answering: 3; (register, classes rewarded, trials): (13 0123 106) (57 0123 73) (0 1 13)
+    first success (trial) {0: 35, 1: 15, 2: 14, 3: 18}; successes per class {0: 12, 1: 9, 2: 10, 3: 8}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.00 1:0.19 2:0.38 3:0.50
+  target 2: errors 151/192, curve 0.12 0.09 0.25 0.19 0.25 0.30 0.28 0.16 0.27 0.17 0.27 0.27 0.27
+    failures: search 16 (11%), carried 35 (23%), overwritten 63 (42%), lost 37 (25%), none 0 (0%); sure 47 (31%) [proven/recent 26, proven/stale 1, unproven/recent 16, unproven/stale 4]
+    failure events: sibling_existing 12, sibling_new 3, sibling_none 1
+    registers answering: 4; (register, classes rewarded, trials): (6 0123 97) (40 0123 52) (49 0123 41) (46 3 2)
+    first success (trial) {0: 15, 1: 100, 2: 22, 3: 4}; successes per class {0: 18, 1: 4, 2: 9, 3: 10}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.50 1:0.25 2:0.06 3:0.25
+  target 3: errors 150/192, curve 0.17 0.25 0.17 0.19 0.17 0.38 0.22 0.33 0.30 0.20 0.23 0.25 0.23
+    failures: search 9 (6%), carried 38 (25%), overwritten 71 (47%), lost 32 (21%), none 0 (0%); sure 44 (29%) [proven/recent 16, proven/stale 2, unproven/recent 19, unproven/stale 7]
+    failure events: phys_gate_opened 4, sibling_existing 18, sibling_new 1
+    registers answering: 3; (register, classes rewarded, trials): (44 023 96) (41 0123 69) (32 0123 27)
+    first success (trial) {0: 32, 1: 2, 2: 12, 3: 37}; successes per class {0: 12, 1: 9, 2: 14, 3: 7}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.25 1:0.25 2:0.25 3:0.19
+  target 4: errors 151/192, curve 0.19 0.27 0.22 0.17 0.20 0.19 0.20 0.25 0.38 0.25 0.19 0.30 0.08
+    failures: search 8 (5%), carried 25 (17%), overwritten 93 (62%), lost 25 (17%), none 0 (0%); sure 38 (25%) [proven/recent 21, proven/stale 5, unproven/recent 11, unproven/stale 1]
+    failure events: phys_gate_opened 1, sibling_existing 9, sibling_new 2
+    registers answering: 3; (register, classes rewarded, trials): (10 0123 104) (9 0123 56) (5 0123 32)
+    first success (trial) {0: 9, 1: 27, 2: 14, 3: 39}; successes per class {0: 7, 1: 11, 2: 12, 3: 11}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.00 1:0.19 2:0.12 3:0.00
+  target 5: errors 133/192, curve 0.31 0.30 0.27 0.33 0.20 0.31 0.31 0.36 0.31 0.17 0.33 0.31 0.34
+    failures: search 1 (1%), carried 24 (18%), overwritten 79 (59%), lost 28 (21%), none 1 (1%); sure 52 (39%) [proven/recent 20, proven/stale 4, unproven/recent 22, unproven/stale 6]
+    failure events: phys_gate_opened 2, sibling_existing 18, sibling_new 2, sibling_none 2
+    registers answering: 3; (register, classes rewarded, trials): (33 0123 87) (53 0123 60) (55 0123 45)
+    first success (trial) {0: 3, 1: 2, 2: 21, 3: 9}; successes per class {0: 18, 1: 19, 2: 9, 3: 13}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.38 1:0.31 2:0.31 3:0.38
+  ALL new targets: errors 738/960; search 6%, carried 20%, overwritten 53%, lost 21%, none 0%; sure at failure 29%; sibling new/existing/none 9/66/3, splits 0, gates 12; registers per target 3.2; classes bound 0/20, successes to bind (mean over bound) 0.0
+== FS4RX_CBP_105.json: seed 105, target 0 last quarter 0.943, final 0:0.86 1:0.61 2:0.38 3:0.67 4:0.34 5:0.59, in use 54
+  target 1: errors 121/192, curve 0.17 0.28 0.17 0.28 0.23 0.39 0.38 0.38 0.41 0.42 0.53 0.55 0.69
+    failures: search 25 (21%), carried 24 (20%), overwritten 53 (44%), lost 18 (15%), none 1 (1%); sure 47 (39%) [proven/recent 20, proven/stale 5, unproven/recent 16, unproven/stale 6]
+    failure events: phys_gate_opened 1, sibling_existing 13, sibling_new 3
+    registers answering: 4; (register, classes rewarded, trials): (33 0123 96) (1 123 49) (14 0123 25) (47 01 22)
+    first success (trial) {0: 33, 1: 23, 2: 47, 3: 40}; successes per class {0: 15, 1: 9, 2: 28, 3: 19}; successes to bind (eval >= 0.75 to the end) {0: 10, 1: None, 2: 7, 3: 19}; last eval by class 0:1.00 1:0.00 2:0.94 3:0.81
+  target 2: errors 150/192, curve 0.22 0.09 0.20 0.33 0.36 0.41 0.17 0.20 0.06 0.36 0.47 0.34 0.38
+    failures: search 17 (11%), carried 44 (29%), overwritten 46 (31%), lost 43 (29%), none 0 (0%); sure 36 (24%) [proven/recent 8, proven/stale 5, unproven/recent 17, unproven/stale 6]
+    failure events: phys_gate_opened 3, sibling_existing 12, sibling_new 2, sibling_none 2
+    registers answering: 3; (register, classes rewarded, trials): (10 013 92) (35 012 69) (32 012 31)
+    first success (trial) {0: 22, 1: 68, 2: 27, 3: 17}; successes per class {0: 8, 1: 7, 2: 6, 3: 21}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: 21}; last eval by class 0:0.56 1:0.19 2:0.00 3:0.75
+  target 3: errors 113/192, curve 0.22 0.16 0.33 0.33 0.14 0.38 0.25 0.30 0.44 0.50 0.53 0.62 0.75
+    failures: search 4 (4%), carried 27 (24%), overwritten 51 (45%), lost 31 (27%), none 0 (0%); sure 56 (50%) [proven/recent 24, proven/stale 4, unproven/recent 22, unproven/stale 6]
+    failure events: phys_gate_opened 2, sibling_existing 17, sibling_new 3, sibling_none 2
+    registers answering: 4; (register, classes rewarded, trials): (52 0123 88) (17 012 54) (63 02 35) (60 23 15)
+    first success (trial) {0: 7, 1: 1, 2: 24, 3: 16}; successes per class {0: 26, 1: 18, 2: 20, 3: 15}; successes to bind (eval >= 0.75 to the end) {0: 15, 1: None, 2: None, 3: 15}; last eval by class 0:0.88 1:0.50 2:0.69 3:0.94
+  target 4: errors 148/192, curve 0.16 0.22 0.12 0.11 0.14 0.14 0.34 0.25 0.19 0.22 0.25 0.34 0.39
+    failures: search 14 (9%), carried 31 (21%), overwritten 69 (47%), lost 34 (23%), none 0 (0%); sure 29 (20%) [proven/recent 14, proven/stale 5, unproven/recent 10]
+    failure events: phys_gate_opened 2, sibling_existing 8, sibling_new 2
+    registers answering: 3; (register, classes rewarded, trials): (49 0123 119) (11 13 44) (57 12 29)
+    first success (trial) {0: 13, 1: 24, 2: 61, 3: 8}; successes per class {0: 10, 1: 7, 2: 8, 3: 19}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: 19}; last eval by class 0:0.12 1:0.25 2:0.25 3:0.94
+  target 5: errors 105/192, curve 0.34 0.27 0.41 0.44 0.34 0.36 0.42 0.30 0.22 0.50 0.55 0.55 0.55
+    failures: search 4 (4%), carried 24 (23%), overwritten 44 (42%), lost 33 (31%), none 0 (0%); sure 59 (56%) [proven/recent 26, proven/stale 7, unproven/recent 19, unproven/stale 7]
+    failure events: phys_gate_opened 2, sibling_existing 15, sibling_new 3, sibling_none 1
+    registers answering: 4; (register, classes rewarded, trials): (44 123 80) (40 013 75) (21 23 26) (13 3 11)
+    first success (trial) {0: 16, 1: 12, 2: 1, 3: 8}; successes per class {0: 31, 1: 19, 2: 22, 3: 15}; successes to bind (eval >= 0.75 to the end) {0: 9, 1: 19, 2: None, 3: None}; last eval by class 0:0.94 1:0.88 2:0.00 3:0.38
+  ALL new targets: errors 637/960; search 10%, carried 24%, overwritten 41%, lost 25%, none 0%; sure at failure 36%; sibling new/existing/none 13/65/5, splits 0, gates 10; registers per target 3.6; classes bound 9/20, successes to bind (mean over bound) 14.9
+== FS4RX_CBP_106.json: seed 106, target 0 last quarter 0.945, final 0:0.80 1:0.78 2:0.92 3:0.88 4:0.92 5:0.64, in use 58
+  target 1: errors 131/192, curve 0.16 0.20 0.22 0.39 0.22 0.33 0.25 0.44 0.27 0.25 0.38 0.44 0.52
+    failures: search 7 (5%), carried 28 (21%), overwritten 53 (40%), lost 43 (33%), none 0 (0%); sure 45 (34%) [proven/recent 22, proven/stale 4, unproven/recent 14, unproven/stale 5]
+    failure events: context_splits 3, phys_gate_opened 1, sibling_existing 12, sibling_new 2
+    registers answering: 4; (register, classes rewarded, trials): (53 0123 71) (35 023 66) (41 0123 52) (4 - 3)
+    first success (trial) {0: 1, 1: 9, 2: 8, 3: 7}; successes per class {0: 8, 1: 35, 2: 8, 3: 10}; successes to bind (eval >= 0.75 to the end) {0: 7, 1: None, 2: None, 3: None}; last eval by class 0:0.88 1:0.62 2:0.56 3:0.00
+  target 2: errors 98/192, curve 0.16 0.17 0.30 0.27 0.19 0.33 0.45 0.69 0.61 0.70 0.73 0.77 0.86
+    failures: search 9 (9%), carried 27 (28%), overwritten 34 (35%), lost 28 (29%), none 0 (0%); sure 49 (50%) [proven/recent 15, proven/stale 7, unproven/recent 24, unproven/stale 3]
+    failure events: phys_gate_opened 1, sibling_existing 21, sibling_new 2, sibling_none 1
+    registers answering: 4; (register, classes rewarded, trials): (18 0123 71) (60 012 68) (11 03 29) (10 013 24)
+    first success (trial) {0: 6, 1: 3, 2: 47, 3: 11}; successes per class {0: 21, 1: 29, 2: 30, 3: 14}; successes to bind (eval >= 0.75 to the end) {0: 21, 1: 7, 2: 10, 3: 14}; last eval by class 0:0.88 1:0.88 2:0.81 3:0.88
+  target 3: errors 120/192, curve 0.14 0.19 0.20 0.41 0.23 0.16 0.36 0.30 0.30 0.50 0.55 0.75 0.73
+    failures: search 13 (11%), carried 21 (18%), overwritten 52 (43%), lost 34 (28%), none 0 (0%); sure 49 (41%) [proven/recent 23, proven/stale 6, unproven/recent 15, unproven/stale 5]
+    failure events: context_splits 2, phys_gate_opened 1, sibling_existing 13, sibling_new 2
+    registers answering: 4; (register, classes rewarded, trials): (56 013 80) (31 0123 63) (12 02 44) (22 1 5)
+    first success (trial) {0: 28, 1: 25, 2: 3, 3: 6}; successes per class {0: 14, 1: 13, 2: 28, 3: 17}; successes to bind (eval >= 0.75 to the end) {0: 10, 1: None, 2: 12, 3: 15}; last eval by class 0:0.88 1:0.31 2:0.88 3:0.88
+  target 4: errors 92/192, curve 0.27 0.42 0.23 0.27 0.41 0.36 0.41 0.34 0.50 0.75 0.72 0.78 0.91
+    failures: search 8 (9%), carried 10 (11%), overwritten 44 (48%), lost 30 (33%), none 0 (0%); sure 58 (63%) [proven/recent 24, proven/stale 10, unproven/recent 20, unproven/stale 4]
+    failure events: context_splits 1, phys_gate_opened 3, sibling_existing 18, sibling_new 2
+    registers answering: 4; (register, classes rewarded, trials): (49 0123 67) (57 013 65) (50 123 43) (59 13 17)
+    first success (trial) {0: 6, 1: 24, 2: 7, 3: 4}; successes per class {0: 39, 1: 27, 2: 17, 3: 17}; successes to bind (eval >= 0.75 to the end) {0: 8, 1: 12, 2: 17, 3: 17}; last eval by class 0:1.00 1:0.94 2:0.75 3:0.94
+  target 5: errors 105/192, curve 0.16 0.17 0.19 0.39 0.38 0.48 0.61 0.56 0.50 0.58 0.66 0.53 0.64
+    failures: search 14 (13%), carried 28 (27%), overwritten 33 (31%), lost 29 (28%), none 1 (1%); sure 62 (59%) [proven/recent 22, proven/stale 4, unproven/recent 28, unproven/stale 8]
+    failure events: context_splits 1, phys_gate_opened 3, sibling_existing 24, sibling_new 3, sibling_none 1
+    registers answering: 5; (register, classes rewarded, trials): (51 023 73) (48 013 65) (16 023 38) (45 0 15) (24 - 1)
+    first success (trial) {0: 22, 1: 28, 2: 12, 3: 9}; successes per class {0: 10, 1: 29, 2: 14, 3: 34}; successes to bind (eval >= 0.75 to the end) {0: None, 1: 17, 2: None, 3: 34}; last eval by class 0:0.00 1:1.00 2:0.62 3:0.94
+  ALL new targets: errors 546/960; search 9%, carried 21%, overwritten 40%, lost 30%, none 0%; sure at failure 48%; sibling new/existing/none 11/88/2, splits 7, gates 9; registers per target 4.2; classes bound 14/20, successes to bind (mean over bound) 14.4
+== FS4RX_CBP_107.json: seed 107, target 0 last quarter 1.000, final 0:0.88 1:0.42 2:0.55 3:0.39 4:0.36 5:0.31, in use 54
+  target 1: errors 152/192, curve 0.06 0.11 0.14 0.16 0.23 0.28 0.25 0.28 0.16 0.16 0.16 0.11 0.39
+    failures: search 3 (2%), carried 47 (31%), overwritten 51 (34%), lost 51 (34%), none 0 (0%); sure 25 (16%) [proven/recent 12, proven/stale 3, unproven/recent 9, unproven/stale 1]
+    failure events: phys_gate_opened 1, sibling_existing 7, sibling_new 2
+    registers answering: 3; (register, classes rewarded, trials): (49 0123 104) (38 03 49) (33 0123 39)
+    first success (trial) {0: 4, 1: 14, 2: 28, 3: 58}; successes per class {0: 9, 1: 12, 2: 13, 3: 6}; successes to bind (eval >= 0.75 to the end) {0: None, 1: 12, 2: None, 3: None}; last eval by class 0:0.19 1:0.88 2:0.50 3:0.00
+  target 2: errors 148/192, curve 0.16 0.22 0.25 0.16 0.17 0.22 0.14 0.23 0.28 0.23 0.12 0.23 0.28
+    failures: search 7 (5%), carried 31 (21%), overwritten 67 (45%), lost 43 (29%), none 0 (0%); sure 38 (26%) [proven/recent 19, proven/stale 3, unproven/recent 10, unproven/stale 6]
+    failure events: sibling_existing 7, sibling_new 3
+    registers answering: 4; (register, classes rewarded, trials): (18 0123 92) (10 013 85) (1 12 14) (2 - 1)
+    first success (trial) {0: 5, 1: 15, 2: 57, 3: 9}; successes per class {0: 11, 1: 13, 2: 6, 3: 14}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.12 1:0.12 2:0.31 3:0.56
+  target 3: errors 141/192, curve 0.14 0.19 0.28 0.27 0.25 0.47 0.31 0.30 0.34 0.30 0.23 0.33 0.42
+    failures: search 25 (18%), carried 27 (19%), overwritten 43 (30%), lost 45 (32%), none 1 (1%); sure 42 (30%) [proven/recent 21, proven/stale 6, unproven/recent 13, unproven/stale 2]
+    failure events: context_splits 1, phys_gate_opened 2, sibling_existing 10, sibling_new 3
+    registers answering: 4; (register, classes rewarded, trials): (46 0123 87) (6 12 51) (15 23 40) (42 13 14)
+    first success (trial) {0: 19, 1: 28, 2: 15, 3: 21}; successes per class {0: 16, 1: 12, 2: 18, 3: 5}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: 18, 3: None}; last eval by class 0:0.25 1:0.56 2:0.81 3:0.06
+  target 4: errors 162/192, curve 0.17 0.12 0.19 0.25 0.23 0.23 0.30 0.17 0.28 0.23 0.31 0.30 0.41
+    failures: search 8 (5%), carried 39 (24%), overwritten 70 (43%), lost 44 (27%), none 1 (1%); sure 24 (15%) [proven/recent 11, proven/stale 2, unproven/recent 8, unproven/stale 3]
+    failure events: phys_gate_opened 2, sibling_existing 6, sibling_new 2
+    registers answering: 3; (register, classes rewarded, trials): (7 0123 91) (54 0123 69) (47 01 32)
+    first success (trial) {0: 9, 1: 13, 2: 15, 3: 70}; successes per class {0: 6, 1: 9, 2: 8, 3: 7}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: 8, 3: None}; last eval by class 0:0.25 1:0.56 2:0.75 3:0.06
+  target 5: errors 136/192, curve 0.27 0.42 0.28 0.25 0.22 0.30 0.36 0.38 0.38 0.34 0.44 0.39 0.30
+    failures: search 16 (12%), carried 33 (24%), overwritten 53 (39%), lost 34 (25%), none 0 (0%); sure 47 (35%) [proven/recent 16, proven/stale 6, unproven/recent 19, unproven/stale 6]
+    failure events: phys_gate_opened 1, sibling_existing 16, sibling_new 2, sibling_none 1
+    registers answering: 4; (register, classes rewarded, trials): (48 0123 82) (13 023 50) (34 01 46) (58 03 14)
+    first success (trial) {0: 16, 1: 8, 2: 5, 3: 85}; successes per class {0: 13, 1: 29, 2: 10, 3: 4}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.00 1:0.62 2:0.50 3:0.06
+  ALL new targets: errors 739/960; search 8%, carried 24%, overwritten 38%, lost 29%, none 0%; sure at failure 24%; sibling new/existing/none 12/46/1, splits 1, gates 6; registers per target 3.6; classes bound 3/20, successes to bind (mean over bound) 12.7
+== FS4RX_CBP_108.json: seed 108, target 0 last quarter 0.996, final 0:0.75 1:0.38 2:0.44 3:0.91 4:0.50 5:0.69, in use 53
+  target 1: errors 130/192, curve 0.17 0.19 0.19 0.17 0.23 0.33 0.33 0.38 0.47 0.38 0.38 0.50 0.44
+    failures: search 18 (14%), carried 25 (19%), overwritten 64 (49%), lost 23 (18%), none 0 (0%); sure 39 (30%) [proven/recent 16, proven/stale 2, unproven/recent 17, unproven/stale 4]
+    failure events: phys_gate_opened 1, sibling_existing 15, sibling_new 2
+    registers answering: 3; (register, classes rewarded, trials): (0 0123 120) (19 123 61) (53 123 11)
+    first success (trial) {0: 11, 1: 31, 2: 25, 3: 39}; successes per class {0: 31, 1: 7, 2: 6, 3: 18}; successes to bind (eval >= 0.75 to the end) {0: 11, 1: None, 2: None, 3: 18}; last eval by class 0:0.81 1:0.06 2:0.06 3:0.81
+  target 2: errors 153/192, curve 0.23 0.20 0.09 0.09 0.28 0.31 0.27 0.25 0.28 0.30 0.19 0.41 0.17
+    failures: search 1 (1%), carried 32 (21%), overwritten 75 (49%), lost 45 (29%), none 0 (0%); sure 25 (16%) [proven/recent 17, proven/stale 3, unproven/recent 5]
+    failure events: phys_gate_opened 1, sibling_existing 3, sibling_new 2
+    registers answering: 3; (register, classes rewarded, trials): (57 0123 112) (27 23 60) (24 3 20)
+    first success (trial) {0: 15, 1: 32, 2: 3, 3: 1}; successes per class {0: 7, 1: 9, 2: 11, 3: 12}; successes to bind (eval >= 0.75 to the end) {0: None, 1: None, 2: None, 3: None}; last eval by class 0:0.06 1:0.00 2:0.25 3:0.38
+  target 3: errors 133/192, curve 0.14 0.28 0.27 0.16 0.22 0.22 0.12 0.20 0.23 0.47 0.50 0.61 0.58
+    failures: search 9 (7%), carried 51 (38%), overwritten 35 (26%), lost 38 (29%), none 0 (0%); sure 40 (30%) [proven/recent 18, proven/stale 6, unproven/recent 12, unproven/stale 4]
+    failure events: context_splits 1, phys_gate_opened 2, sibling_existing 9, sibling_new 3
+    registers answering: 4; (register, classes rewarded, trials): (44 0123 85) (30 12 66) (29 013 37) (60 3 4)
+    first success (trial) {0: 57, 1: 2, 2: 12, 3: 22}; successes per class {0: 7, 1: 21, 2: 24, 3: 7}; successes to bind (eval >= 0.75 to the end) {0: None, 1: 9, 2: 13, 3: None}; last eval by class 0:0.38 1:0.88 2:0.81 3:0.25
+  target 4: errors 111/192, curve 0.34 0.31 0.28 0.42 0.48 0.39 0.38 0.33 0.47 0.50 0.50 0.64 0.67
+    failures: search 5 (5%), carried 28 (25%), overwritten 35 (32%), lost 42 (38%), none 1 (1%); sure 35 (32%) [proven/recent 15, proven/stale 3, unproven/recent 15, unproven/stale 2]
+    failure events: phys_gate_opened 2, sibling_existing 12, sibling_new 2, sibling_none 1
+    registers answering: 5; (register, classes rewarded, trials): (32 123 77) (3 13 67) (22 0 46) (53 - 1) (0 0 1)
+    first success (trial) {0: 45, 1: 11, 2: 12, 3: 2}; successes per class {0: 24, 1: 5, 2: 44, 3: 8}; successes to bind (eval >= 0.75 to the end) {0: 8, 1: None, 2: 8, 3: None}; last eval by class 0:1.00 1:0.00 2:1.00 3:0.69
+  target 5: errors 121/192, curve 0.25 0.27 0.22 0.28 0.20 0.20 0.20 0.45 0.53 0.52 0.56 0.64 0.73
+    failures: search 17 (14%), carried 33 (27%), overwritten 40 (33%), lost 28 (23%), none 3 (2%); sure 42 (35%) [proven/recent 17, proven/stale 2, unproven/recent 17, unproven/stale 6]
+    failure events: phys_gate_opened 3, sibling_existing 13, sibling_new 3, sibling_none 1
+    registers answering: 4; (register, classes rewarded, trials): (25 0123 97) (42 012 57) (40 2 32) (5 3 6)
+    first success (trial) {0: 26, 1: 2, 2: 45, 3: 19}; successes per class {0: 28, 1: 30, 2: 9, 3: 4}; successes to bind (eval >= 0.75 to the end) {0: 9, 1: 27, 2: 9, 3: None}; last eval by class 0:0.94 1:0.88 2:0.88 3:0.25
+  ALL new targets: errors 648/960; search 8%, carried 26%, overwritten 38%, lost 27%, none 1%; sure at failure 28%; sibling new/existing/none 12/52/2, splits 1, gates 9; registers per target 3.8; classes bound 9/20, successes to bind (mean over bound) 12.4
+2026-10-29 12:49:18 d361 finished

@@ -577,6 +577,18 @@ RECRUIT_EXCLUDES = ("none", "marked")
 #   deep_ramp 0.2: gain about 0.22, then f). A success in between lifts the row back. A sibling that keeps failing in a
 #   context thus stops answering there, as the sibling search's ideal assumes, where FS9's floor silences it after one
 #   error. Physics: the slot's own monotone gain curve of its own row output, with a second segment; local.
+# `born_open` (d362; False as built): A NEWBORN IS AN OPENED SLOT. Every slot the filing takes into use (a new cue's
+#   newborn, a sibling search's or a split's newborn) owes the boosted rewarded writes that an opening of the physical
+#   gate leaves (surprise_boost x the rate for boost_writes writes; boost_rule "count"): a newborn's slow units are in the
+#   state an opening leaves (confidence 0, surprise 0), and the boost belongs to that state (11.71, 11.81). d361's trace
+#   (many cues, 11.133): a new cue's first answer, written at the base rate, is a lottery at the next read.
+# `first_sure` (d362; False as built): A SURPRISING REWARD COUNTS MORE. On a reward, the confidence unit moves by
+#   CONF_RATE + (sure_line - CONF_RATE)(1 - rho) of the way to 1, rho the slot's reward trace just before the reward
+#   (split_recency "unit"; leaking with the recency time constant): a first reward (rho = 0) takes a slot from 0 to the
+#   sure line, a reward soon after another moves it by CONF_RATE as built. Pearce and Hall (1980): associability follows
+#   surprise, as the graded rate (GradedRate.lean). d361's trace: the sibling search needs a sure slot (two rewards in a
+#   row), so a new cue's first memory answers every class unsure, its failures stay its own, and its row, written only
+#   by rewards, takes the reading's common part and proves every context (the generalist).
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -873,6 +885,8 @@ class Organism:
     claim_center = "slot"
     recruit_exclude = "none"
     deep_floor = None
+    born_open = False
+    first_sure = False
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -900,7 +914,8 @@ class Organism:
                  split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
                  gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
                  class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot",
-                 recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2):
+                 recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
+                 first_sure=False):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1077,6 +1092,12 @@ class Organism:
                 raise ValueError("deep_floor needs gain_rule 'bar', 0 < deep_floor < 1 - context_gain, deep_bar at or "
                                  "past the floor's corner (gain_bar + ramp) and deep_ramp > 0")
             self.deep_floor, self.deep_bar, self.deep_ramp = float(deep_floor), float(deep_bar), float(deep_ramp)
+        if born_open and (surprise_boost == 1.0 or boost_rule != "count"):
+            raise ValueError("born_open needs a surprise boost (surprise_boost != 1) with boost_rule 'count'")
+        self.born_open = bool(born_open)
+        if first_sure and (split_recency != "unit" or split_recent is None):
+            raise ValueError("first_sure needs split_recency 'unit' and a split_recent time (the slot's reward trace)")
+        self.first_sure = bool(first_sure)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1391,7 +1412,12 @@ class Organism:
         c, s = float(f.confidence[m]), float(f.surprise[m])
         h = self._home(m)
         if rewarded:
-            c_new, s_new = (1.0 - CONF_RATE) * c + CONF_RATE, 0.0
+            rate = CONF_RATE
+            if getattr(self, "first_sure", False):          # `first_sure` above (d362): the reward's surprise
+                age = self.substrate.elapsed - float(self.body.reward_trace_t[m])
+                rho = min(1.0, float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau))
+                rate = CONF_RATE + (self.sure_line - CONF_RATE) * (1.0 - rho)
+            c_new, s_new = (1.0 - rate) * c + rate, 0.0
             getattr(self, "_hot", set()).discard(m)
         else:
             c_new, s_new = (1.0 - CONF_RATE * h) * c, SURPRISE_LEAK * s + c
@@ -2260,6 +2286,9 @@ class Organism:
         if accepted:
             stats["carved_events"] += int(not self.filing.in_use[winner])
             self._newborn = bool(not self.filing.in_use[winner])
+            if self._newborn and getattr(self, "born_open", False):      # `born_open` above (d362)
+                self._boost_left[int(winner)] = self.boost_writes
+                self.filing.count_event("born_open")
             if self.tuning == "computed":
                 keys.update_key(self.body, self.body.register_units(winner), samples, self.filing.presentations[winner])
             elif self.tuning == "hebbian":
