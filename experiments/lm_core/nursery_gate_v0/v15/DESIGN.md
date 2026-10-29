@@ -12274,3 +12274,45 @@ Expectations (with reasons):
 - How it could fail: readiness is read from the rows' bank part while the rows also learn on the echo; if the bank part
   thins, readiness (and the echo) fades (watch A's and B's late curves); and a duplicate A memory splits the chord.
 If Part A and Part C hold, the fresh-seed claims (d351) are written and committed before they run.
+
+**d349 Part A as it fell (the transfer world, all four seeds; Part B continues).** "same" B held out 1.000 on 4 of 4
+seeds at s = 0.5 and at s = 1.0 (A 1.000, B trained 1.000): O1 met for both. "other": s = 0.5: 0.104, 0.156, 0.271,
+0.094; s = 1.0: 0.156, 0.135, 0.219, 0.052: below chance on every seed (mean 0.16 and 0.14), but <= 0.15 on only 2 of 4:
+O2 NOT met for either, narrowly (0.156 twice). Recorded as it fell; the judge prints the rest after Part B.
+
+**Claim-bell smokes (11.123's physical echo; development, seen; seed 101, FS9R; snapshot run-153dfe42f).** k = 1.0:
+"same" A 0.62, B trained 0.69, B held 0.45; "other" A 0.56, B trained 0.59, B held 0.23: the claims swamp the reading
+(a full-confidence strike reaches about 10 of the ceiling 16, several times a bell's deviation). k = 0.3: "same" A 0.77,
+B trained 0.85, B held 0.57; "other" A 0.91, B trained 0.93, B held 0.094 (below chance: the class is carried). Both
+smokes' nulls were INVALID for claim bells (the nulls replaced the bank but not the claims; same nulls 0.53 / 0.57 at
+k = 0.3): the harnesses now substitute the claim states with the bank state (9c3ad1218; bit-identical without claims).
+Smaller k (0.1, 0.03) running.
+
+## 11.124 Many cues, one shared structure: does each new cue get cheaper? (d352; committed before the run)
+
+**Why (Michael: "move towards what transformers have").** A transformer amortizes: what it learned from earlier data
+makes each new thing cheap to learn. SharedSearchCost.lean says what a shared class state should buy here: a cue that
+reads the classes from the organism's other memories searches per class (at most 3 n = 12 wrong tries at n = 4),
+where a cue on its own searches per context (3 K = 48 at K = 16). The transfer test (d348-d350) asks it with one teacher
+cue; this asks it as a life: cues arriving one after another.
+
+**The world (studies/d352_sequence/sequence_world.py).** K = 16 context cues (classes k mod 4; FREE context answers,
+balanced within each class) and T = 6 targets, each with its own permutation of the 4 actions over the classes (the
+first four a Latin square: no two share an answer in any class; targets 4 and 5 as different from the earlier ones as
+the 24 permutations allow). Target 0 is learned first, with the contexts (256 pairs per context). Then targets 1-5
+arrive one at a time: each in blocks of one pair per context (shuffled), one pair per context of an earlier target
+interleaved (cycling), until it reaches 0.9 or 12 blocks; after each block the new target is evaluated with learning
+off (4 pairs per context; the state is restored, so evaluation never changes the life). At the end every target is
+evaluated. A harness check (seed 101, K = 8, T = 3, tiny) ran end to end.
+
+**d352 (development, no claim; run_d352.sh, judge_d352.py, arms.txt; seeds 105-108).** Arms: FS4R (11.119) without
+and with the readiness echo (b = 1.0). The rule:
+- S1 (cheap new cues): with the echo, the mean blocks to 0.9 over targets 2-5 is <= 2 on at least 3 of 4 seeds;
+- S2 (sharing is the cause): with the echo, a new cue's accuracy after its FIRST block (one trial per context),
+  averaged over targets 2-5, is at least 0.20 above the arm without, on at least 3 of 4;
+- S3 (old cues live): with the echo, every target's final accuracy >= 0.85 on at least 3 of 4.
+Reported: blocks and errors per target, both arms (errors against the ideal bounds 12 and 48).
+Expectations: S1-S3 hold. Without the echo a new cue needs several blocks (its memories must find the 16 contexts one
+by one, about 3-6 blocks at 1 trial per context); with it the first block already sees the classes through the earlier
+cues' ready memories, and blocks to 0.9 fall to 1-2 from target 2 on. If S2 fails while S1 holds, the cues are cheap for
+another reason (traced). If S3 fails, sharing costs old memories, and that is the next problem.
