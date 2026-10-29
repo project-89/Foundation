@@ -12514,3 +12514,19 @@ and the recency guard rest on. Candidate repairs, for Michael: a claim only when
 proves this context and not most others), a claim channel read only by the gain and not by the sibling search's "proven"
 test, or a claim strength set by a broadcast that falls in worlds where claims do not predict reward. The computed echo
 (11.122) has no fresh-seed or Gate test yet.
+
+**Trace of C6 (diagnosis only; the verdict stands; studies/d353_claims/trace_r5c.py, trace/; fresh seed 421, d353's Gate
+config).** The 10 revision trials of R5, with and without claim bells:
+- Without (FS9R; R5 passes): the revised cue's memory starts NEUTRAL (onset match -0.08, gain 0.85), is rewarded from
+  trial 2, its match and gain rise with its rewards (r +0.25, gain 1.20 by trial 9), and the evaluation then gives the new
+  answer (1.00; after restart 1.00).
+- With claim bells (FS9R_CB15; R5 fails): the revised cue's memory is LIFTED to full gain from the first trial (r +0.78,
+  gain 1.40), keeps answering, is rewarded from trial 3 (7 of 10), yet the evaluation gives the old answer (new 0.00;
+  after restart old 1.00).
+Reading: in the Gate's world every confident, proven memory strikes its claim bell after every presentation, so claims
+form a chord common to every reading and every row matches it (r about +0.7 everywhere): every memory reads as proven
+and fully lifted, and the gain no longer tells one memory of a cue from another; which one answers in the evaluation is
+then left to keys and noise. This is 11.98's common-mode chord again, in a new channel. 11.98's repair was to remove
+the common chord ("with the common chord removed, consistency now separates"). The physical form here: the claim bells
+read relative to the population's mean claim (one global inhibition proportional to the total claim activity, a
+broadcast), so only claims SPECIFIC to the current context survive in the reading. Next test, for Michael; not run.
