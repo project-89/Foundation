@@ -13093,3 +13093,33 @@ nothing goes fresh, and the outcome is recorded and traced.
 - E1-E8: O changes first learning everywhere, so likely, but K = 32's gate openings are the line to watch.
 - C1-C6: C6 is at risk on the retention line again.
 - G1-G3 hold. G1's per-seed line is the narrowest (dev 4 of 4 below the control, ratios up to 0.88).
+
+**d363 OUTCOME (13:25-14:17; run-7365207f7; judged once as committed). FS4RXO does NOT QUALIFY: E4 (no collapse at
+K = 32) fails on seed 106. Every other line holds, and Part C's C1-C6 all hold. By the rule, nothing goes fresh: d364
+does not run.**
+- Part E: K = 32 targets 0.889 0.841 0.858 0.878 (mean 0.866; FS4RX 0.847, FS4R 0.918).
+  - E1 holds: 3 of 4 at 0.85 or above.
+  - E4 fails: seed 106's eighths run 0.71 0.92 0.93 0.96 0.92 0.93 0.93, then 0.86 last, at the line's edge (best minus
+    0.10).
+  - K = 8 is 1.000 on all four seeds, and stage 2's world 1.000.
+  - The Gate passes E8: R1-R4 4/4, R5 3/4, A after B min 0.993 (FS4RX 0.986), hops min 1.000, controls at most 0.292.
+- Part C: FS4RXO with claim bells, "same" B held out 0.823 0.917 0.979 0.656, against 0.281-0.510 without. Other
+  0.156-0.281. A 0.990-1.000, B trained 0.990-1.000. The Gate: R1-R5 4/4 each, A after B min 0.993, hops 1.000.
+  ALL CLAIMS HOLD, with the retention line that failed fresh in d360 now at 0.993.
+
+**The collapse, from the diagnostic run (seed 106 itself; archived in trace-archive/d363):**
+- Target 33's class 1 is served by three registers (53, 26, 27) through the whole last 6,000 trials, routed in turns.
+- Its accuracy swings 0.68-1.00 in windows of about 25 trials, and the last dip (0.32, then 0.48) falls in the final
+  400 trials, where the evaluation sees it.
+- This is chronic, not one wipe. The seed-106 diagnostics of FS4R (d346b), FS4RX (d359) and FS4RXO show the same
+  structure in all three: 6-9 registers answer each target, 6-8 memories are rewarded per target (about two per
+  (cue, class)), and the co-lit share is 0.11-0.20 in the later quarters.
+- Born open raises co-lighting somewhat: 5,992 multi-lit outcomes against 4,822 (FS4R) and 4,315 (FS4RX).
+
+**Reading.** At 32 contexts per cue the organism keeps about two memories per (cue, class), and they take turns
+answering. Accuracy is therefore a chronic fluctuation, and a fresh or development line on the last eighth catches
+it by lottery: FS4RX's seed 107 in d359, FS4RXO's seed 106 here, d360's narrow C4. Each new mechanism (X, O) is
+judged against that lottery. The next mechanism is the duplicates themselves: consolidating two memories of one
+(cue, class) into one (canon: DuplicateHygiene.lean; d202, d219, d222, d249's merges), so that 32 contexts per cue,
+and beyond, is stable rather than lucky. Owed before designing: the canon's merge results re-read, and which of the
+duplicates are siblings the X race seated, which are splits, and which are race births.
