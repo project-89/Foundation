@@ -1,12 +1,16 @@
 """d348 trace 3 (diagnosis only; DESIGN 11.120): which pathway carries A's classes to B in held-out contexts?
 
-Trains exactly as transfer_world.py, then evaluates the same organism three times (learning off), each with its own
+Trains exactly as transfer_world.py, then evaluates the same organism four times (learning off), each with its own
 fresh evaluation noise streams as transfer_world's (the bank's state carries over between evaluations, as the nulls'):
 - "normal";
 - "lift": at every B onset, A's registers' input gains are set to the neutral gain after the onset read (no A register
   is lifted or dropped during B's race);
 - "bells": at every B onset, A's registers' bells are read as their slow averages (they contribute nothing to the
-  reading, so to no row's match), and restored afterwards.
+  reading, so to no row's match), and restored afterwards;
+- "echo" (readiness_echo or claim_bells organisms): at every B onset, A's registers' confidence is read as 0, so their
+  readiness is 0 and nothing of A reaches B's reading through the echo; restored afterwards. (For claim_bells this
+  removes the claims A would strike at the end of B's own presentations, not those struck after the context cue: use
+  it with readiness_echo.)
 A's registers: those routed for A in the last quarter of learning. Reports A, B trained and B held out per mode.
 With TRAIN_MODE "lift" or "bells" the same ablation also acts at every B onset during LEARNING (A's registers then
 tracked online: those routed for A so far, at least 5 times).
@@ -49,6 +53,12 @@ def main(seed, K, partition, per_combo, extra, out_path, train_mode="none"):
 
     def onset(learn):
         a_regs, a_bells = state["a_regs"], state["a_bells"]
+        if mode["b_onset"] and mode["m"] == "echo" and len(a_regs) and org.filing.confidence is not None:
+            saved_c = org.filing.confidence[a_regs].copy()
+            org.filing.confidence[a_regs] = 0.0
+            out = orig_onset(learn)
+            org.filing.confidence[a_regs] = saved_c
+            return out
         if mode["b_onset"] and mode["m"] == "bells" and len(a_bells):
             saved = sub.bank_state[0, a_bells].copy()
             z = sub.bank_state[0, a_bells]
@@ -88,7 +98,7 @@ def main(seed, K, partition, per_combo, extra, out_path, train_mode="none"):
     presentations = [(world.present(c, erng, 1), world.present(t, erng, 1)) for c, t in pairs]
     out = {"seed": seed, "partition": partition, "a_regs": a_regs, "held_b": held_b, "trained_b": trained_b,
            "train_mode": train_mode}
-    for m in ("normal", "lift", "bells"):
+    for m in ("normal", "lift", "bells", "echo"):
         mode["m"] = m
         right = collections.defaultdict(list)
         for i, ((c, t), ((cn, cm), (tn, tm))) in enumerate(zip(pairs, presentations)):

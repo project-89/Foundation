@@ -62,7 +62,10 @@ def main(seed, K, out_path, per_combo, extra, T=2):
     erng.shuffle(pairs)
     presentations = [(world.present(c, erng, 1), world.present(t, erng, 1)) for c, t in pairs]
 
-    def evaluate(replace_bank=None, chord_class=lambda i: pairs[i][0] % 4):
+    claims = getattr(org, "claim_bells", 0.0) > 0.0
+    claim_before = []
+
+    def evaluate(replace_bank=None, chord_class=lambda i: pairs[i][0] % 4, replace_claim=None):
         right = {"context": [], "target": [], "by_combo": {f"{c}_{t}": [] for c, t in combos}}
         registers = {cue: set() for cue in contexts + targets}
         before = []
@@ -72,8 +75,13 @@ def main(seed, K, out_path, per_combo, extra, T=2):
             right["context"].append(world.reward(c, r.action))
             registers[c].add(int(r.register))
             before.append(org.substrate.bank_state.copy())
+            if claims:                                    # claim_bells (11.123): the claim bells are bells too
+                org._claim_decay()
+                claim_before.append(org._claim.copy())
             if replace_bank is not None:
                 org.substrate.bank_state = replace_bank(i)
+                if claims:
+                    org._claim = replace_claim(i)
             org.oracle_class = chord_class(i)
             r = org.respond(tn[0], tm[0], learn=False, rng=np.random.default_rng([seed, 2326, i, 1]))
             ok = world.reward_after(c, t, r.action)
@@ -87,9 +95,13 @@ def main(seed, K, out_path, per_combo, extra, T=2):
     normal, registers, before = evaluate()
     srng = np.random.default_rng([seed, 3326])
     shuffled_idx = srng.permutation(len(before))
-    shuffled, _, _ = evaluate(lambda i: before[shuffled_idx[i]].copy(), lambda i: pairs[shuffled_idx[i]][0] % 4)
+    normal_claims = list(claim_before)
+    shuffled, _, _ = evaluate(lambda i: before[shuffled_idx[i]].copy(), lambda i: pairs[shuffled_idx[i]][0] % 4,
+                              (lambda i: normal_claims[shuffled_idx[i]].copy()) if claims else None)
     mean_state = np.mean(np.array(before), axis=0)
-    frozen, _, _ = evaluate(lambda i: mean_state.copy(), lambda i: None)
+    mean_claim = np.mean(np.array(normal_claims), axis=0) if claims else None
+    frozen, _, _ = evaluate(lambda i: mean_state.copy(), lambda i: None,
+                            (lambda i: mean_claim.copy()) if claims else None)
     keep = ("context_splits", "context_mismatches", "recruits_new", "recruits_existing", "recruit_none",
             "context_depressions", "phys_gate_opened", "in_use_checked", "in_use_cache_mismatch", "outcome_lit",
             "outcome_lit_other", "outcome_lit_multi", "outcome_lit_none", "merges",

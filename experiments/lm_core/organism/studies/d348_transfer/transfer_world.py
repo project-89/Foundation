@@ -100,7 +100,10 @@ def main(seed, K, out_path, per_combo, extra, partition):
     erng.shuffle(pairs)
     presentations = [(world.present(c, erng, 1), world.present(t, erng, 1)) for c, t in pairs]
 
-    def evaluate(replace_bank=None, chord_class=lambda i: pairs[i][0] % 4):
+    claims = getattr(org, "claim_bells", 0.0) > 0.0
+    claim_before = []
+
+    def evaluate(replace_bank=None, chord_class=lambda i: pairs[i][0] % 4, replace_claim=None):
         by = {f"{c}_{t}": [] for c, t in combos}
         ctx, before, regs = [], [], {"A": set(), "B_trained": set(), "B_held": set()}
         for i, ((c, t), ((cn, cm), (tn, tm))) in enumerate(zip(pairs, presentations)):
@@ -108,8 +111,13 @@ def main(seed, K, out_path, per_combo, extra, partition):
             r = org.respond(cn[0], cm[0], learn=False, rng=np.random.default_rng([seed, 2348, i, 0]))
             ctx.append(world.reward(c, r.action))
             before.append(org.substrate.bank_state.copy())
+            if claims:                                    # claim_bells (11.123): the claim bells are bells too
+                org._claim_decay()
+                claim_before.append(org._claim.copy())
             if replace_bank is not None:
                 org.substrate.bank_state = replace_bank(i)
+                if claims:
+                    org._claim = replace_claim(i)
             org.oracle_class = chord_class(i)
             r = org.respond(tn[0], tm[0], learn=False, rng=np.random.default_rng([seed, 2348, i, 1]))
             by[f"{c}_{t}"].append(world.reward_after(c, t, r.action))
@@ -122,9 +130,13 @@ def main(seed, K, out_path, per_combo, extra, partition):
 
     normal, regs, before = evaluate()
     idx = np.random.default_rng([seed, 3348]).permutation(len(before))
-    shuffled, _, _ = evaluate(lambda i: before[idx[i]].copy(), lambda i: pairs[idx[i]][0] % 4)
+    normal_claims = list(claim_before)
+    shuffled, _, _ = evaluate(lambda i: before[idx[i]].copy(), lambda i: pairs[idx[i]][0] % 4,
+                              (lambda i: normal_claims[idx[i]].copy()) if claims else None)
     mean_state = np.mean(np.array(before), axis=0)
-    frozen, _, _ = evaluate(lambda i: mean_state.copy(), lambda i: None)
+    mean_claim = np.mean(np.array(normal_claims), axis=0) if claims else None
+    frozen, _, _ = evaluate(lambda i: mean_state.copy(), lambda i: None,
+                            (lambda i: mean_claim.copy()) if claims else None)
     out = {"seed": seed, "K": K, "partition": partition, "per_combo": per_combo, "extra": extra,
            "trained_b": trained_b, "held_b": held_b, "training": training, "eval": normal,
            "shuffled": {k: v for k, v in shuffled.items() if k != "by_combo"},
