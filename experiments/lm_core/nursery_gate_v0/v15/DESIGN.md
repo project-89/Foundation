@@ -12584,3 +12584,14 @@ seed arguments).** Arms FS4R_CBP (claim bells k = 0.15, claim_center "population
 105-108 (both partitions); the Gate on 101-104 (d346b's development seeds). The lines are d353's C1-C6, scaled to 4
 seeds. Expected: C4-C6 hold (FS4R's Gate is strong; the repair removed the common chord); C1, C2, C5 depend on whether
 FS4R learns B with claim bells (k = 0.1 did not); C3 at risk for the same reason.
+
+**d354 OUTCOME (PARTIAL; stopped at 04:07 after 9 of 32 runs, all at K = 32; recorded as it fell; studies/d354_scale/
+results, d354_report.txt).** New launches were held at 03:12 so the CPU could go to the claim-bell repair (11.128), and
+the driver was stopped once the repair superseded the unrepaired claim bells it tests; its rule is not applied (the K =
+16 part and most seeds never ran). What ran, K = 32 (B trained after 4 contexts of each class, tested after the other
+4), unrepaired claim bells k = 0.15: "same" B held out 0.497, 0.490, 0.294 (seeds 105, 106, 107) against 0.302 and 0.305
+without (105, 106); "other" 0.214 and 0.245 against 0.224 and 0.195; nulls 0.24-0.28. A with claim bells 0.824, 0.874 and
+0.302 (seed 107: A collapsed) against 0.745 and 0.936 without. So at K = 32 the unrepaired claims still carry the class
+(+0.19 on two seeds) but the teacher's own learning is fragile (A itself reaches only 0.75-0.94 at 384 per combination,
+and the unrepaired claims broke it on one seed), the common-chord harm of 11.125 at scale. The repaired form at scale is
+untested.
