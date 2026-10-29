@@ -11837,3 +11837,27 @@ context cues 0.976-1.000; 6-14 memories for the targets; 387-486 merges against 
   memories, because the merge never folded the right memories.
 Verdict on d345b: the fold as built FAILS every target expectation at K = 32 and harms K = 8 (FB on one seed in four;
 FBM on all four). Development only; no claim was at stake.
+
+**d345c, the rest (run-c9f446761, run-f338baa7e; logs in studies/d345_fold/results_d345c/).**
+- FB, K = 32, seed 106, 128 per combination: the bank fills in the first quarter (124 of 128 in use after 94 splits;
+  the 34 cue memories plus the split newborns), then 0.82 of split attempts find no newborn and 2,331 evictions churn
+  it; 13,537 split attempts in all. H6 NOT MET (another owner at 0.27), H7 NOT MET (foreign parent 0.24).
+- H8 PARTLY MET. FG, K = 32: every routed target failure (5,769) and every answer rewrite (581) happened at h >= 0.5
+  (median h 0.97): met. Rewrites per 1,000 target trials 70.9 against 31.4 at K = 8: 2.3x, not the 3x expected: NOT MET.
+  The difference is in time, not in rate: at K = 8 the rewrites fall 158, 27, 8, 0 by quarter (the memories settle);
+  at K = 32 they stay at 204, 156, 120, 101 (still about half the first quarter's rate at the end of 128 per
+  combination). At K = 8, 0.93 of failures also count as home (median h 0.91), and FG learns anyway: it settles before
+  the rewrites spread.
+- HomeDilution.lean (15c316513, standalone, standard axioms) gives the mechanism: a capped row spread over orthogonal
+  contexts, none holding more than share p, has length at most √p, so a foreign failure counts as home at least
+  1 - (√p - d0)/(1 - d0); spread evenly over 7 or more contexts (an 8-context class at K = 32) it counts fully as home.
+  With the measured same-context overlap of single readings (0.46-0.52), the d345a winners' row lengths (0.77, 0.62,
+  0.46) fit one context per memory at K = 8, two at K = 16, and eight or more at K = 32.
+
+**Reading of d345 as a whole.** At K = 32 the home cannot say "abroad": each failure counts as home and revises the
+answer, so the memories stay generalists whose answers follow the latest reward. The fold failed because it took
+specialists as given: the delta rows did not make them (FB filed one-context newborns until the bank filled), and the
+merge folded the newborns back into the generalists. The bank's context signal is not the limit (clean, separable),
+so bands or chords would not address it. Next candidate (not yet registered): a sibling search. A failure in a context a
+memory has not proven drops its gain there to the floor, so a sibling answers next; a newborn only when no sibling
+lights; the fold is then siblings winning in the contexts of their class, with no merge.
