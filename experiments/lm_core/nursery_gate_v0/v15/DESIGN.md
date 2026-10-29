@@ -12595,3 +12595,16 @@ without (105, 106); "other" 0.214 and 0.245 against 0.224 and 0.195; nulls 0.24-
 (+0.19 on two seeds) but the teacher's own learning is fragile (A itself reaches only 0.75-0.94 at 384 per combination,
 and the unrepaired claims broke it on one seed), the common-chord harm of 11.125 at scale. The repaired form at scale is
 untested.
+
+**d357 OUTCOME (04:32; recorded as it fell; development; studies/d357_fs4r_shared/results, d357_report.txt): C1, C2, C4
+HOLD; C3, C5, C6 FAIL.**
+- Transfer: FS4R_CBP "same" B held out 0.583, 0.729, 0.708, 0.635 against 0.302, 0.375, 0.354, 0.490 without (+0.28,
+  +0.35, +0.35, +0.15: C5 fails on seed 108 by 0.05); "other" mean 0.232; nulls 0.20-0.31.
+- C3 fails on B trained: 0.698, 0.750, 0.708, 0.594 with claim bells and 0.750, 0.750, 0.750, 0.688 without: FS4R learns
+  B poorly in this world either way (A 0.969-0.995 with claim bells; 0.719-1.000 without). B held out is nearly as good
+  as B trained with claim bells: the transfer is near complete relative to what B learned.
+- The Gate (101-104): R1-R5 4/4 on every rung with claim bells, as without; hops min 0.990 (1.000 without); controls
+  <= 0.410; A after B min 0.979 against 0.986 without: C6 fails on that line by 0.001.
+**Reading.** In the chosen organism the repaired shared state leaves the Gate whole (every rung, hops 0.99) and carries
+B's classes into contexts it never saw, up to B's own learning; FS4R's weak learning of B in this world (one trained
+context per class) is the limit, not the shared state.

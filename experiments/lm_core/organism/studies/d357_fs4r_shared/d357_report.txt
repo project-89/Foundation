@@ -1,0 +1,83 @@
+2026-10-29 04:07:55 d357 starting
+2026-10-29 04:07:55 started TW FS4R_CBP same 105
+2026-10-29 04:07:57 started TW FS4R same 105
+2026-10-29 04:07:59 started TW FS4R_CBP other 105
+2026-10-29 04:08:01 started TW FS4R other 105
+2026-10-29 04:08:03 started TW FS4R_CBP same 106
+2026-10-29 04:13:06 started TW FS4R same 106
+2026-10-29 04:13:08 started TW FS4R_CBP other 106
+2026-10-29 04:13:10 started TW FS4R other 106
+2026-10-29 04:13:12 started TW FS4R_CBP same 107
+2026-10-29 04:13:24 started TW FS4R same 107
+2026-10-29 04:18:07 started TW FS4R_CBP other 107
+2026-10-29 04:18:10 started TW FS4R other 107
+2026-10-29 04:18:12 started TW FS4R_CBP same 108
+2026-10-29 04:18:14 started TW FS4R same 108
+2026-10-29 04:18:26 started TW FS4R_CBP other 108
+2026-10-29 04:23:09 started TW FS4R other 108
+2026-10-29 04:27:45 transfer done
+16 jobs, 0 already done, 16 to run, 5 workers
+done FS4R_R64_W64_controls_101.json (36.3s)
+done FS4R_CBP_R64_W64_controls_101.json (36.5s)
+done FS4R_CBP_R64_W64_controls_104.json (37.2s)
+done FS4R_CBP_R64_W64_controls_103.json (37.3s)
+done FS4R_CBP_R64_W64_controls_102.json (38.3s)
+done FS4R_R64_W64_controls_103.json (37.0s)
+done FS4R_R64_W64_controls_102.json (37.3s)
+done FS4R_R64_W64_controls_104.json (36.7s)
+done FS4R_CBP_R64_W64_life_101.json (93.4s)
+done FS4R_CBP_R64_W64_life_102.json (94.9s)
+done FS4R_CBP_R64_W64_life_103.json (93.7s)
+done FS4R_R64_W64_life_101.json (93.5s)
+done FS4R_CBP_R64_W64_life_104.json (94.0s)
+done FS4R_R64_W64_life_102.json (91.2s)
+done FS4R_R64_W64_life_103.json (92.7s)
+done FS4R_R64_W64_life_104.json (89.3s)
+summary (mean [min-max] over seeds):
+  FS4R controls                      4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.194 [0.118-0.271]
+  FS4R life                          4 seeds  A_after_A 0.993 [0.986-1.000]  A_after_B 0.993 [0.986-1.000]
+  FS4R_CBP controls                  4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.288 [0.167-0.410]
+  FS4R_CBP life                      4 seeds  A_after_A 0.984 [0.972-1.000]  A_after_B 0.993 [0.979-1.000]
+== FS4R_CBP
+== FS4R_CBP ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [0.98, 0.99, 0.97, 1.0] after restart [0.99, 0.99, 0.97, 1.0] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [0.99, 1.0, 0.99, 0.96] A after B [1.0, 0.98, 1.0, 0.99]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.01, 0.01, 0.01, 0.02] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.1, 0.05, 0.11, 0.39] hop [1.0, 1.0, 1.0, 0.99]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.41, 0.31, 0.17, 0.26] shuffled B [0.12, 0.24, 0.16, 0.22]
+== FS4R
+== FS4R ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [0.99, 0.99, 0.99, 1.0] after restart [1.0, 0.97, 0.99, 1.0] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [0.99, 1.0, 0.99, 0.96] A after B [0.99, 0.99, 1.0, 0.99]
+        revise new [1.0, 1.0, 1.0, 0.83] others [0.02, 0.0, 0.01, 0.02] after restart new [1.0, 1.0, 1.0, 0.92] old [0.0, 0.0, 0.0, 0.12]
+        chain in life direct [0.06, 0.05, 0.19, 0.31] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.14, 0.27, 0.12, 0.25] shuffled B [0.19, 0.35, 0.32, 0.28]
+== the rule (DESIGN 11.129)
+== the transfer world, K = 8, seeds [105, 106, 107, 108]
+  FS4R_CBP same: A 0.969 0.984 0.984 0.995; B trained 0.698 0.750 0.708 0.594; B held 0.583 0.729 0.708 0.635
+  FS4R_CBP other: A 0.979 0.604 0.745 0.995; B trained 0.750 0.979 0.708 0.594; B held 0.177 0.240 0.177 0.333
+  FS4R same: A 0.719 0.990 1.000 0.984; B trained 0.750 0.750 0.750 0.688; B held 0.302 0.375 0.354 0.490
+  FS4R other: A 0.984 1.000 1.000 0.740; B trained 1.000 1.000 0.750 0.750; B held 0.260 0.177 0.344 0.167
+  claim arm same nulls on B held: shuffled 0.22 0.27 0.23 0.20, frozen 0.28 0.24 0.31 0.29
+  same - other: +0.41 +0.49 +0.53 +0.30; mean other 0.232; claim - without: +0.28 +0.35 +0.35 +0.15
+== the Gate, the same seeds
+  FS4R_CBP: R1-R5 [4, 4, 4, 4, 4]/4, A after B min 0.979, hops min 0.990, largest control 0.410
+  FS4R: R1-R5 [4, 4, 4, 4, 4]/4, A after B min 0.986, hops min 1.000, largest control 0.347
+    C1 same B held >= 0.60 on >= 3/4: HOLDS
+    C2 same - other >= 0.30 on >= 3/4, mean other < 0.25: HOLDS
+    C3 same A >= 0.95 and B trained >= 0.90 on >= 4/4: FAILS
+    C4 same shuffled and frozen B held <= 0.40 every seed: HOLDS
+    C5 claim - without, same B held >= 0.20 on >= 4/4: FAILS
+    C6 Gate no harm: FAILS
+ALL CLAIMS DO NOT ALL HOLD
+2026-10-29 04:32:03 d357 finished
