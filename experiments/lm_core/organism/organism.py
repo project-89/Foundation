@@ -539,6 +539,19 @@ CLASS_CHORD_N = 4
 #   the bank, so it cannot feed back on itself (awaken's collapse). Physics: a slot's readiness is its sub-threshold
 #   rise under its own row as a drive; other slots read it through slot-to-slot couplings (here computed: a scaffold of
 #   that dynamics). 0 (as built): no echo.
+# `claim_bells` k (11.123; context_mode "gain", gain_rule "bar"; not with class_chord, readiness_echo or awaken): THE ECHO
+#   AS PHYSICS. Each slot has one more bell, its CLAIM bell: a fast linear oscillator (rate CLAIM_RATE per presentation,
+#   decaying in closed form between strikes, as the active-set simulation treats quiet bells), never struck by
+#   lighting. At the END of every presentation the bank's bells are read afresh, and each slot's claim bell is struck
+#   through a second gate of conductance k x confidence x lift (lift = clip((W.a - bar) / ramp, 0, 1) on that reading,
+#   the row's bank part): the strike moves it 1 - exp(-k conf lift) of the way to the ceiling. At every onset the claim
+#   bells join the reading like any bell (relative to their own slow average, at their rate's read weight), and every
+#   row reads them (its own zeroed) and learns on them by its own rule. A context cue thus makes the memories that own
+#   its context (A's class memory) strike their claim bells before the target arrives, and the target's rows read the
+#   class from them. Physics: a linear oscillator struck through a gate set by the slot's own confidence unit and its
+#   own row's drive; all local. 0 (as built): no claim bells.
+CLAIM_RATE = 3.0            # per presentation: a claim made at the end of one presentation is e^-3 of itself a
+#                             presentation later, so the previous pair's claims barely reach the next read
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -831,6 +844,7 @@ class Organism:
     class_chord = 0.0
     oracle_class = None
     readiness_echo = 0.0
+    claim_bells = 0.0
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -857,7 +871,7 @@ class Organism:
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
                  split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
                  gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
-                 class_chord=0.0, readiness_echo=0.0):
+                 class_chord=0.0, readiness_echo=0.0, claim_bells=0.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1018,6 +1032,10 @@ class Organism:
         if readiness_echo and (context_mode != "gain" or gain_rule != "bar" or awaken):
             raise ValueError("readiness_echo needs context_mode 'gain', gain_rule 'bar' and no awaken")
         self.readiness_echo = float(readiness_echo)
+        if claim_bells and (context_mode != "gain" or gain_rule != "bar" or awaken or class_chord or readiness_echo):
+            raise ValueError("claim_bells needs context_mode 'gain', gain_rule 'bar', and none of awaken, class_chord, "
+                             "readiness_echo")
+        self.claim_bells = float(claim_bells)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1037,7 +1055,13 @@ class Organism:
             self.body.context_usual = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_success_n = np.zeros(self.body.registers)
             self.body.ctx_w = np.zeros((self.body.registers, self.bank + (CLASS_CHORD_N if self.class_chord > 0.0 else 0)
-                                        + (self.body.registers if self.readiness_echo > 0.0 else 0)))
+                                        + (self.body.registers if self.readiness_echo > 0.0 else 0)
+                                        + (self.body.registers if self.claim_bells > 0.0 else 0)))
+            if self.claim_bells > 0.0:                                      # `claim_bells` above (11.123)
+                self._claim = np.zeros(self.body.registers)
+                self._claim_mean = np.zeros(self.body.registers)
+                self._claim_t = 0.0
+                self._claim_read = CONTEXT_SCALE * (1.0 - math.exp(-CLAIM_RATE)) / (1.0 - math.exp(-1.0))
             #                                                               context_mode "gain": one real row per slot
             self.body.ctx_usual = np.zeros(self.body.registers)           # its usual match on rewarded trials
             self.body.reward_trace = np.zeros(self.body.registers)        # split_recency="unit" (11.103)
@@ -1194,6 +1218,8 @@ class Organism:
             # Make it less likely: weaken the answer. (Not when the evidence gate refiled the cue to another
             # register: that register gave no answer to weaken.)
             self.weaken_answer()
+        if getattr(self, "claim_bells", 0.0) > 0.0:
+            self._claim_strike()                          # `claim_bells` (11.123): the end of a presentation
         return action, rewarded
 
     def respond(self, cue, mask, learn=True, rng=None):
@@ -1208,6 +1234,8 @@ class Organism:
         register, final_state, samples = self._route(cue[0], mask[0], learn, rng)
         self.current_register = register
         self.measurements.record_read(self.body, register, final_state, samples, evaluating=not learn)
+        if not learn and getattr(self, "claim_bells", 0.0) > 0.0:
+            self._claim_strike()                          # `claim_bells` (11.123): the end of an evaluation presentation
         return Response(final_state, int(read_mouth(final_state[:, self.body.mouth], self.action_codes)[0]), register)
 
     def read_on_register(self, register, cue, mask, rng=None):
@@ -1848,6 +1876,10 @@ class Organism:
         amp = np.abs(sub.bank_state[0])
         a = sub.context_read * (amp - sub.amp_mean)
         sub.amp_mean = sub.amp_mean + (amp - sub.amp_mean) / CONTEXT_ADAPT
+        if getattr(self, "claim_bells", 0.0) > 0.0:         # `claim_bells` above (11.123): the claim bells are bells
+            self._claim_decay()
+            a = np.concatenate([a, self._claim_read * (self._claim - self._claim_mean)])
+            self._claim_mean = self._claim_mean + (self._claim - self._claim_mean) / CONTEXT_ADAPT
         n = float(np.linalg.norm(a))
         a = a / n if n > 0.0 else a
         if getattr(self, "class_chord", 0.0) > 0.0:         # `class_chord` above (11.121; oracle scaffold)
@@ -1897,6 +1929,29 @@ class Organism:
             self._gain_tag = a
             self._context_tag = a
 
+    def _claim_decay(self):
+        """`claim_bells` (11.123): the claim bells ring down in closed form since their last update."""
+        dt = float(self.substrate.elapsed) - self._claim_t
+        if dt > 0.0:
+            self._claim = self._claim * math.exp(-CLAIM_RATE * dt / PRESENTATION_TU)
+            self._claim_t = float(self.substrate.elapsed)
+
+    def _claim_strike(self):
+        """`claim_bells` (11.123): at the end of a presentation, each slot's claim bell is struck through a gate of
+        conductance k x confidence x lift, the lift read on the bank's bells now (the rows' bank part)."""
+        self._claim_decay()
+        sub, body = self.substrate, self.body
+        a = sub.context_read * (np.abs(sub.bank_state[0]) - sub.amp_mean)
+        n = float(np.linalg.norm(a))
+        if n <= 0.0:
+            return
+        raw = body.ctx_w[:, :len(a)] @ (a / n)
+        ramp = 1.0 - self.gain_bar if getattr(self, "gain_ramp", None) is None else self.gain_ramp
+        conf = self.filing.confidence if self.filing.confidence is not None else np.zeros(body.registers)
+        g = self.claim_bells * np.asarray(conf, float) * np.clip((raw - self.gain_bar) / ramp, 0.0, 1.0)
+        self._claim = self._claim + (1.0 - np.exp(-g)) * (BANK_CEILING - self._claim)
+        self.filing.stats["claim_strikes"] = self.filing.stats.get("claim_strikes", 0) + int(np.sum(g > 0.0))
+
     def _awaken_owners(self):
         """`awaken` (11.120; scaffold): the slots whose rows match the bells now strike their own bells, by
         awaken x (W.a - bar) / (1 - bar) of a lit slot's strike, each bell keeping its phase."""
@@ -1923,7 +1978,7 @@ class Organism:
             pads = []                                       # coordinate m belongs to slot m (zeroed in its own row)
             if getattr(self, "class_chord", 0.0) > 0.0:
                 pads.append(-np.ones(CLASS_CHORD_N, dtype=slot_of.dtype))
-            if getattr(self, "readiness_echo", 0.0) > 0.0:
+            if getattr(self, "readiness_echo", 0.0) > 0.0 or getattr(self, "claim_bells", 0.0) > 0.0:
                 pads.append(np.arange(body.registers, dtype=slot_of.dtype))
             slot_of = np.concatenate([slot_of] + pads)
         a = np.where(slot_of != m, self._gain_tag, 0.0)
