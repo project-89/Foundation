@@ -458,6 +458,9 @@ GAIN_RULES = ("usual", "distance", "bar")
 #   ceiling and every such sibling co-lights; n must sit below it. A row that sums a group of contexts reads high in
 #   all of them (fold_owner), which the distance rule penalizes (distance_penalizes_fold). With failure_home, a slot's
 #   home is h = (r + theta) / (2 theta) clipped to [0, 1].
+#   `gain_ramp` w (11.118): the lift and the drop reach full over r in [theta, theta + w] and [-theta - w, -theta];
+#   None: w = 1 - theta (as built, full at r = +-1). With a narrow ramp one delta write is enough to move a slot to the
+#   floor or the lift (one write moves the next reading's r by about eta x the same-context overlap, 0.25).
 # The third version (11.108, after d327's geometry diagnostic; options of the "distance" rule):
 #   `gain_dead` d0: no suppression below a distance d0, then gain 1 - g (distance - d0) / (1 - d0) (clipped at 1 - g),
 #       so the ordinary noise of a memory's own context (distance <= 0.44 at 95% in d327's settled geometry) does not
@@ -475,7 +478,18 @@ GAIN_RULES = ("usual", "distance", "bar")
 #       fresh) files the cue anew, and the newborn is born into the split's context (under imprint "recruited" too: it
 #       was born because this context is foreign to its parent). The context still acts only as a gain on the cue's
 #       input, so a memory that does not recognize a cue cannot win it through its context (d325, seed 370).
-GAIN_SPLITS = ("recruit", "crossing")
+#   "sibling" (11.118, THE SIBLING SEARCH; gain_rule "bar" only): the crossing split as above, and one more rule. A slot
+#       SURE of its answer (confidence before the trial at least `sure_line`, by default PROTECT_ABOVE, the line that
+#       already protects its answer) that fails in a context its row has NOT PROVEN (r = W.a below gain_bar) does not
+#       count the failure as its own: its confidence, surprise and answer are untouched, and only its row learns the
+#       failure (row_rule "delta": r moves toward -1, so the gain there falls toward the floor). If that slot answered (the routed
+#       register), the race runs again with it left out (the recruitment race): a sibling the context does not exclude
+#       wins and takes the trial, or, if none lights, a spare wins and is born into this context. A slot still unsure
+#       of its answer revises as before wherever it fails. d345c (HomeDilution.lean): with the distance home, a memory
+#       spread over seven or more contexts counted every foreign failure as home and revised its answer, so the
+#       memories stayed generalists at K = 32. Here a memory widens only where it is rewarded, and the fold is siblings
+#       winning in the contexts of their class, with no merge.
+GAIN_SPLITS = ("recruit", "crossing", "sibling")
 # `row_rule` (context_mode "gain"; 11.110, stage 2 at scale, way (b)):
 #   "rewarded" (11.106-11.109): the row takes a leaky imprint on a reward; a failure subtracts (1 - leak) d c of one
 #       (the depression, scaled by the confidence before the trial).
@@ -489,6 +503,16 @@ ROW_RULES = ("rewarded", "contrastive", "delta")
 #   W <- W + eta (target - W.a) a, eta = `row_rate`, no length cap. The row of a memory rewarded in a group of contexts
 #   and failing elsewhere becomes a separator (the least-mean-squares rule on the bank's readings): about +1 in its
 #   group, -1 where it fails, 0 where it has not been. Every failure writes (as "contrastive"), whatever the confidence.
+# `row_fail` (11.118; row_rule "contrastive" or "delta"): which failures write the row. "all" (as built): every failure
+#   of every slot in the outcome address. "sure": only a slot sure of its answer (confidence before the trial at least
+#   sure_line): an unsure slot's failure is about its answer, not about the context, so its row keeps the context as
+#   it was (d346 smoke: with "all", a context cue's memory still learning its answer marked each context it failed in
+#   as foreign, spares won those contexts, and the 32 context cues held 92 memories).
+ROW_FAILS = ("all", "sure")
+# `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
+#   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
+#   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
+#   been rewarded in each, and its early slips there marked those contexts foreign and searched for siblings.
 # FACILITATION (11.111, way (b) step 2; options of the "distance" rule): `gain_up` g+ and `fit_dead` f0. A slot whose
 #   row FITS the context now (W.a above f0) is also lifted: gain 1 - g excess + g+ (W.a - f0)/(1 - f0), held within
 #   [1 - g, 1 + g+]. A blended row (short, W.a small everywhere) is neither suppressed nor lifted. d331's trace (K = 8):
@@ -769,6 +793,9 @@ class Organism:
     gain_bar = 0.5
     gain_neutral = 0.85
     row_rate = 0.5
+    gain_ramp = None
+    row_fail = "all"
+    sure_line = PROTECT_ABOVE
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -793,7 +820,8 @@ class Organism:
                  recruit_quench=RECRUIT_QUENCH, mismatch_bar=MISMATCH_BAR, gain_rule="usual",
                  gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
-                 split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep"):
+                 split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
+                 gain_ramp=None, row_fail="all", sure_line=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -933,6 +961,15 @@ class Organism:
         self.gain_bar, self.gain_neutral, self.row_rate = float(gain_bar), float(gain_neutral), float(row_rate)
         if merge_rows not in MERGE_ROWS:
             raise ValueError(f"merge_rows must be one of {MERGE_ROWS}, not {merge_rows!r}")
+        if gain_ramp is not None and not 0.0 < gain_ramp <= 1.0 - gain_bar:
+            raise ValueError("gain_ramp is None or 0 < gain_ramp <= 1 - gain_bar")
+        self.gain_ramp = None if gain_ramp is None else float(gain_ramp)
+        if row_fail not in ROW_FAILS:
+            raise ValueError(f"row_fail must be one of {ROW_FAILS}, not {row_fail!r}")
+        self.row_fail = row_fail
+        self.sure_line = PROTECT_ABOVE if sure_line is None else float(sure_line)
+        if gain_split == "sibling" and gain_rule != "bar":
+            raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
         self._recency_tau = None if self.split_recent is None else self.split_recent * PRESENTATION_TU
         self.context_log = []                     # (trial, rewarded, context match, outcome-records cosine)
@@ -1078,6 +1115,8 @@ class Organism:
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
         if getattr(self, "row_rule", "rewarded") in ("contrastive", "delta") and accepted and not rewarded:
             for m in slots:                       # ROW_RULES above: a failure writes like a reward, with the other sign
+                if getattr(self, "row_fail", "all") == "sure" and c_before[m] < self.sure_line:
+                    continue                      # ROW_FAILS above: an unsure slot's failure leaves its row
                 self._context_write(m, -1.0)
                 self.filing.count_event("context_depressions")
         elif getattr(self, "context_depression", 0.0) > 0.0 and accepted and not rewarded:
@@ -1187,11 +1226,33 @@ class Organism:
         slots = self._outcome_slots if self._outcome_slots is not None else [int(register)]
         self._outcome_slots = None                      # set by learn_from_reward for this trial only
         self.current_register = register
+        sibling = not rewarded and getattr(self, "gain_split", "recruit") == "sibling" and self._gain_match is not None
+        routed_sibling = False
         for m in slots:
+            if sibling and self._sibling_failure(m):
+                # THE SIBLING SEARCH (GAIN_SPLITS above): not this slot's failure; its slow units and answer stay
+                self.filing.count_event("sibling_failures")
+                routed_sibling = routed_sibling or m == int(register)
+                continue
             new = self._slow_units_step(m, rewarded, cue, mask)
             if new is not None:
                 return new
+        if routed_sibling:
+            self._phys_cut = 0.0                        # the routed answer is not cut
+            new = self._recruit(cue, mask, parent=int(register))
+            if new is None:
+                self.filing.count_event("sibling_none")
+                return self.current_register
+            self.filing.count_event("sibling_new" if self._newborn else "sibling_existing")
+            self.current_register = new
+            return new
         return self.current_register
+
+    def _sibling_failure(self, m):
+        """gain_split "sibling": slot m is sure of its answer (confidence at least sure_line) and its row has not
+        proven this context (the onset match below gain_bar)."""
+        return (float(self.filing.confidence[m]) >= self.sure_line
+                and float(self._gain_match[m]) < self.gain_bar)
 
     def _slow_units_step(self, m, rewarded, cue, mask):
         """One slot's confidence and surprise through one outcome window (THE EVIDENCE GATE AS PHYSICS; THE SLOW UNITS'
@@ -1220,7 +1281,8 @@ class Organism:
                     self.current_register = new
                     return new
             if (s_new >= SURPRISE_THRESHOLD and self.context_weight > 0.0
-                    and (getattr(self, "context_mode", "drive") != "gain" or getattr(self, "gain_split", "recruit") == "crossing")):
+                    and (getattr(self, "context_mode", "drive") != "gain"
+                         or getattr(self, "gain_split", "recruit") in ("crossing", "sibling"))):
                 self.crossing_log.append((self._trials, m, self._outcome_cosine(m)))
             foreign = getattr(self, "failure_home", "none") == "gate_split" and h < 0.5 and self.context_weight > 0.0
             if s_new >= SURPRISE_THRESHOLD and (foreign or self._should_split(m)):
@@ -1731,8 +1793,9 @@ class Organism:
         g = self.context_gain
         if getattr(self, "gain_rule", "usual") == "bar":          # THE FOLD (GAIN_RULES above)
             theta, n, up = self.gain_bar, self.gain_neutral, self.gain_up
-            lift = np.clip((match - theta) / (1.0 - theta), 0.0, 1.0)
-            drop = np.clip((-match - theta) / (1.0 - theta), 0.0, 1.0)
+            w = 1.0 - theta if getattr(self, "gain_ramp", None) is None else self.gain_ramp
+            lift = np.clip((match - theta) / w, 0.0, 1.0)
+            drop = np.clip((-match - theta) / w, 0.0, 1.0)
             slot_gain = n + (1.0 + up - n) * lift - (n - (1.0 - g)) * drop
             self._gain_home = np.clip((match + theta) / (2.0 * theta), 0.0, 1.0)
         elif getattr(self, "gain_rule", "usual") == "distance":
@@ -1875,7 +1938,7 @@ class Organism:
         (the two outcome records' cosine below the bar)."""
         if self.context_weight <= 0.0 or self.context_split_bar is None:
             return False
-        if getattr(self, "context_mode", "drive") == "gain" and getattr(self, "gain_split", "recruit") != "crossing":
+        if getattr(self, "context_mode", "drive") == "gain" and getattr(self, "gain_split", "recruit") not in ("crossing", "sibling"):
             return False
         if self.split_recent is None:
             recent = True

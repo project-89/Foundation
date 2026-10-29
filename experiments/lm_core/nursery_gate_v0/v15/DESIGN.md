@@ -11861,3 +11861,81 @@ merge folded the newborns back into the generalists. The bank's context signal i
 so bands or chords would not address it. Next candidate (not yet registered): a sibling search. A failure in a context a
 memory has not proven drops its gain there to the floor, so a sibling answers next; a newborn only when no sibling
 lights; the fold is then siblings winning in the contexts of their class, with no merge.
+
+## 11.118 The sibling search (built; d346 expectations committed before the run)
+
+**Why (Michael, 10-28: "yes do it", after 11.117's reading).** d345 showed that at K = 32 the distance home calls
+every failure home (HomeDilution.lean), so a memory revises its answer where it should hand the context to another
+memory, and the memories stay generalists. The sibling search changes what a failure means for a memory SURE of its
+answer: in a context its row has not proven, the failure marks the context foreign for that memory and leaves its
+answer alone, and another memory takes the context.
+
+**The mechanism (organism.py; every option's default is the code as built).**
+- `gain_split` "sibling" (GAIN_SPLITS; needs gain_rule "bar"): the crossing split as before, plus the sibling search.
+  A slot whose confidence before the trial is at least `sure_line` and whose onset match r = W.a is below `gain_bar`
+  (not proven here) does not count a failure as its own: its confidence, surprise and answer are untouched; its row
+  learns the failure (row_rule "delta": r toward -1). If that slot answered (the routed register), the recruitment
+  race runs with it left out: a sibling that lights wins and takes the trial, or a spare wins and is born into this
+  context (imprint, as a split's newborn). A slot below sure_line revises wherever it fails, as before.
+- `gain_ramp` (bar rule): the lift and the drop reach full over a ramp of this width past +-gain_bar (None: 1 - bar, as
+  built). With bar 0.15 and ramp 0.15 one delta write (next reading r about +-0.25 at eta 0.5 and same-context overlap
+  0.5) moves a slot most of the way to the floor or the lift.
+- `row_fail` "sure": a failure writes the row only for a slot at or above sure_line (as built: "all").
+- `sure_line`: the confidence line of the two rules above (default PROTECT_ABOVE, 0.4, the line that already protects
+  an answer from the cut under protect "chance").
+Physics: the row is each slot's own coupling to the bank (a local delta rule on its own reading); "sure" is the slot's
+confidence unit against a fixed line; "not proven" is its held onset match against a fixed bar; the race is the
+recruitment race of 11.106 (the novelty broadcast with the failing slot quenched). No count, no record, no list.
+Defaults bit-identical (FG and FB, K = 8, seed 106, 6 per combination, the commit before vs this code: identical JSON,
+checked twice, the second time with every option above in place).
+
+**Lean (SiblingSearch.lean; standalone, standard axioms).** The IDEAL search (sure memories keep their answers; a
+memory is marked foreign only where its answer is wrong; a newborn learns its context's answer): `fold_bound`, a cue
+keeps at most (number of answers) memories whatever K; `search_cost`, a context marks at most (answers - 1) siblings
+before the right one answers; `organism_bounds`: 4 answers give at most 4 memories per target cue (FG: about K) and at
+most 3K sibling-search failures per cue in a run of any length. The organism falls short of the ideal where memories are
+born while answers are still unsure (duplicates) and where a foreign mark outlives a later change of answer.
+
+**Smoke tests (development, seen BEFORE these expectations were written; seed 105 at K = 32 and K = 8; studies/
+d346_sibling/diag_sib.py; logs in ~/workspace/foundation-runs/bitid-d346).** Not blind for seed 105.
+- First version (row_fail "all", context gain 0.9), K = 32, 64 per combination: targets by quarter 0.26, 0.29, 0.35,
+  0.40 against FG's 0.26, 0.28, 0.28, 0.33 on the same run; but 102 of 127 registers held context cues (32 cues): a
+  context cue's memory still learning its answer marked each context it failed in as foreign, and spares won there
+  (births ledger: 95 race births for context cues, 0.68 of them for a cue that already had a memory). Hence row_fail.
+- With row_fail "sure" (= arm FS9 below), K = 32: 64 per combination, targets by quarter 0.38, 0.40, 0.46, 0.59;
+  128 per combination, 0.35, 0.56, 0.76, 0.88, the target memories owning a median of 8 contexts each (one class),
+  purity 1.00; 18 target memories (ideal 8); context cues still 98 memories, 118 of 128 registers in use.
+  K = 8, 96 per combination: 0.38, 0.59, 0.68, 0.79.
+- sure_line 0.7 or 0.85 (K = 32, 64 per combination): targets stay at chance (0.25-0.27): target memories are right
+  only in their class's contexts and seldom reach the line, so the search never runs (1-12 searches). sure_line stays
+  at 0.4.
+- Context gain 0.4 instead of 0.9 (floor 0.6 instead of 0.1; = arm FS4): about half the context-cue duplicates (34 vs
+  62, 77 registers in use against 111) and the same learning curve at 64 per combination (Q4 0.58 vs 0.59), with more
+  repeated searches (610 vs 331: a foreign sibling at 0.6 still wins its context again).
+- Neutral gain 0.85, 0.95, 1.0 (K = 32, 16 per combination): duplicates 48, 49, 43: not the cause.
+
+**d346 (development, no claim; studies/d346_sibling/run_d346.sh, judge_d346.py, arms.txt; active-set simulation;
+committed before the run).** Arms (BASE as d345 plus): FS9 = FG with gain_rule "bar", row_rule "delta",
+gain_split "sibling", gain_bar 0.15, gain_ramp 0.15, row_fail "sure", context gain 0.9; FS4 = the same with context
+gain 0.4. Parts: (1) K = 32, 128 registers, bank 768, 512 per combination (d345b's length), seeds 105-108; (2)
+diag_sib.py on K = 32 seed 106 (the same run as (1)'s, with the records); (3) K = 8, 64 registers, 384 per
+combination, seeds 105, 106, 111, 112; (4) stage 2's own world, 192 per combination, seeds 105-108; (5) the Gate's life
+and controls, seeds 101-104, context on.
+**The preregistered rule** (judge_d346.py). An arm QUALIFIES if
+- E1: K = 32 targets >= 0.85 on at least 3 of 4 seeds (d345b: FB, FBM, FGM 0 of 12 above 0.30; FG collapsed at K = 32
+  in d338-d344);
+- E2: at K = 32, SHUFFLED and FROZEN targets <= 0.40 on every seed whose targets are >= 0.85 (the context does the work);
+- E3: at K = 32, memories per target in the evaluation <= 16 on every seed (FG keeps about one per context, 32; the
+  ideal is 4);
+- E4: at K = 32, no collapse (last eighth of training >= best eighth - 0.10) on any seed;
+- E5: at K = 32, context cues >= 0.95 on every seed;
+- E6: K = 8 targets >= 0.85 on at least 3 of 4 (FG on these seeds: 0.982 0.990 0.966 0.969);
+- E7: stage 2's world as d335 (targets >= 0.85 on at least 3 of 4, P/Q >= 0.95 every seed, nulls <= 0.70);
+- E8: the Gate as d335 (R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, single hops >= 0.85, controls <= 0.55). The Gate is
+  where the sibling search could do harm: R5 revises a sure memory's answer in the context it learned it in, which the
+  search leaves to revision only while the row still reads that context as proven.
+Among qualifiers, the highest K = 32 mean; within 0.01, fewer registers in use at K = 32. If an arm is chosen, its
+fresh-seed test (d347) is written and committed before it runs; if none is, the failure is recorded as it fell and
+traced.
+Measured, no expectation: at K = 32 seed 106, sibling-search failures on target trials per target cue against the ideal
+3K = 96, memories per target against 4, owned contexts per memory and their class purity, the births by path.
