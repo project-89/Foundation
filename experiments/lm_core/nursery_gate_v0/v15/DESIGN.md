@@ -12111,3 +12111,27 @@ for B, so the control should fall below chance: the signature that separates tra
 the row as a drive (the bank-to-memory coupling already in the body) and the lit-gated channel already in dynamics.py;
 nothing computed. First a feasibility check (does awakening the owners of a context during the context cue lift B held
 out in "same" and not in "other"), then the physical form.
+
+**d348 OUTCOME (2026-10-28 22:59; recorded as it fell; development, no claim; studies/d348_transfer/results,
+d348_report.txt).** T1-T4 HOLD for both arms: today's organisms learn what they are taught and, by the rule, carry
+nothing to the held-out contexts.
+
+| arm | same: A | same: B trained | same: B held | other: B held | same - other (mean) |
+|---|---|---|---|---|---|
+| FG | 1.000 0.995 0.990 0.807 | 1.000 0.990 0.990 1.000 | 0.302 0.281 0.229 0.333 | 0.302 0.250 0.188 0.250 | +0.039 |
+| FS9R | 0.990 0.938 0.948 0.948 | 1.000 0.990 0.969 1.000 | 0.396 0.354 0.385 0.281 | 0.229 0.229 0.292 0.229 | +0.109 |
+
+Nulls on B trained 0.17-0.31 (T4). Context cues >= 0.997. The registers that answer B in held-out contexts are B's own
+memories (the same set as in trained contexts), so a held-out context is answered by one of B's class memories.
+**Not expected: FS9R's "same" sits above its "other" on all four seeds** (+0.17, +0.13, +0.09, +0.05), below the T1
+line but in the direction of transfer; FG's does not (+0.04). Unexplained; traced before any mechanism is judged.
+
+**The awaken feasibility smoke (development, seen; seeds 101 and 102, FS4R, K = 8; studies/d348_transfer/feas,
+feas_awaken.sh; scaffold code at 1c7cd6e25).** At awaken 1.0 (a full strike at a perfect match, at every onset)
+learning collapses: A 0.32-0.39 against 0.99-1.00 without it, B trained 0.27-0.44, B held 0.21-0.29 in both partitions.
+The awakened bells swamp the reading the rows learn from. Without awakening FS4R shows the same unexplained sign as
+FS9R, larger: B held "same" 0.40 and 0.42 against "other" 0.30 and 0.10 (seed 102's 0.10 is below chance, the
+signature a learner carrying A's classes over would give), with B trained lower in "other" (0.42, 0.50) than in
+"same" (0.75, 0.74). Reading (untested): something in the sibling organisms already links B's memories to A's
+classes, helping where B's classes are A's and hurting where they are not. Next: trace it (which bells carry the
+class into B's rows), then a weak awakening (0.1-0.3, or at the target's onset only), if the trace leaves room for it.

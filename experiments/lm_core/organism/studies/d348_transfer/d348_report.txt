@@ -1,0 +1,43 @@
+2026-10-28 22:16:00 d348 starting
+2026-10-28 22:16:00 started FG same 105
+2026-10-28 22:16:02 started FS9R same 105
+2026-10-28 22:21:45 started FG other 105
+2026-10-28 22:21:57 started FS9R other 105
+2026-10-28 22:27:21 started FG same 106
+2026-10-28 22:27:23 started FS9R same 106
+2026-10-28 22:32:36 started FG other 106
+2026-10-28 22:32:38 started FS9R other 106
+2026-10-28 22:37:51 started FG same 107
+2026-10-28 22:37:53 started FS9R same 107
+2026-10-28 22:43:16 started FG other 107
+2026-10-28 22:43:18 started FS9R other 107
+2026-10-28 22:48:41 started FG same 108
+2026-10-28 22:48:53 started FS9R same 108
+2026-10-28 22:54:06 started FG other 108
+2026-10-28 22:54:19 started FS9R other 108
+== the rule (DESIGN 11.120)
+== FG
+  same: A 1.000 0.995 0.990 0.807; B trained 1.000 0.990 0.990 1.000; B held 0.302 0.281 0.229 0.333; context 1.000 1.000 1.000 1.000
+  other: A 1.000 0.995 0.990 0.943; B trained 1.000 1.000 0.990 0.990; B held 0.302 0.250 0.188 0.250; context 1.000 1.000 1.000 1.000
+  same - other, B held: mean +0.039; nulls on B trained: shuffled 0.25 0.22 0.31 0.28, frozen 0.27 0.26 0.26 0.28
+    seed 105 same: B held by class 0.17 0.25 0.25 0.54; registers answering B held [4, 26, 38, 44], B trained [4, 26, 38, 44]; in use 24
+    seed 106 same: B held by class 0.33 0.12 0.29 0.38; registers answering B held [13, 14, 18, 45], B trained [13, 14, 18, 45]; in use 24
+    seed 107 same: B held by class 0.38 0.00 0.29 0.25; registers answering B held [13, 21, 35, 49], B trained [13, 21, 35, 49]; in use 24
+    seed 108 same: B held by class 0.21 0.33 0.46 0.33; registers answering B held [11, 27, 28, 33], B trained [11, 27, 28, 33]; in use 28
+    T1 same B held <= 0.40 every seed: yes
+    T2 other B held <= 0.40 every seed: yes
+    T3 same A and B trained >= 0.85 on >= 3/4: yes
+    T4 shuffled and frozen B trained <= 0.40 where B trained >= 0.85: yes
+== FS9R
+  same: A 0.990 0.938 0.948 0.948; B trained 1.000 0.990 0.969 1.000; B held 0.396 0.354 0.385 0.281; context 0.997 1.000 1.000 0.997
+  other: A 0.979 1.000 0.979 0.974; B trained 1.000 0.990 0.979 0.969; B held 0.229 0.229 0.292 0.229; context 1.000 1.000 1.000 1.000
+  same - other, B held: mean +0.109; nulls on B trained: shuffled 0.26 0.17 0.22 0.31, frozen 0.26 0.28 0.31 0.25
+    seed 105 same: B held by class 0.46 0.29 0.46 0.38; registers answering B held [0, 7, 18, 45, 56], B trained [0, 7, 18, 45, 56]; in use 32
+    seed 106 same: B held by class 0.54 0.17 0.42 0.29; registers answering B held [13, 18, 42, 50, 52, 54], B trained [13, 18, 42, 50, 52, 54]; in use 39
+    seed 107 same: B held by class 0.58 0.54 0.17 0.25; registers answering B held [30, 35, 37, 38, 58], B trained [30, 35, 37, 38, 58]; in use 39
+    seed 108 same: B held by class 0.25 0.38 0.21 0.29; registers answering B held [15, 32, 42, 57], B trained [15, 32, 42, 57]; in use 32
+    T1 same B held <= 0.40 every seed: yes
+    T2 other B held <= 0.40 every seed: yes
+    T3 same A and B trained >= 0.85 on >= 3/4: yes
+    T4 shuffled and frozen B trained <= 0.40 where B trained >= 0.85: yes
+2026-10-28 22:59:41 d348 finished
