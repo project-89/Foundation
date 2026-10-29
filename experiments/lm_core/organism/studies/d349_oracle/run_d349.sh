@@ -19,8 +19,8 @@ BASE='"context_learning": "eligibility", "context_depression": 0.5, "evidence_ad
 mkdir -p results/transfer results/k32
 echo "$(date '+%F %T') d349 starting"
 todo=()
-for s in 105 106 107 108; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("K32|$arm|$s|$extra|-"); done < arms_k32.txt; done
 for s in 105 106 107 108; do for p in same other; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("TW|$arm|$s|$extra|$p"); done < arms_transfer.txt; done; done
+for s in 105 106 107 108; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("K32|$arm|$s|$extra|-"); done < arms_k32.txt; done
 for j in "${todo[@]}"; do
   IFS='|' read -r kind arm s extra p <<< "$j"
   while [ "$(busy)" -ge "$(cap)" ]; do sleep 10; done
