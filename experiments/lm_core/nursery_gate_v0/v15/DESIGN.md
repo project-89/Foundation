@@ -13044,6 +13044,17 @@ an early split) halves a new cue's cost and learns every new cue, but it costs t
 stability-plasticity price, traced next from the archived traces (target 0's interleaved trials are in them). Per the
 rule, CBP_O goes to the development battery (11.135).
 
+**The old cue under CBP_OS (from the archived traces; target 0's interleaved trials).** Target 0 holds at 0.95-1.00
+while targets 1-4 are learned. It falls only while target 5 is learned: 0.54 on seed 106 and 0.74 on 107. Those failures
+come from target 0's own memories, not from new-target registers intruding. The baseline shows the same late slide on
+some seeds (seed 106 at target 5: 0.71; seed 107 at target 4: 0.58).
+
+By target 5, target 0 is rehearsed about 3 times per block (the interleaving cycles through all earlier targets), so
+late drift of the oldest cue is general to this world. With both options it may be a little larger: target 0's final
+mean is 0.80, against the baseline's 0.82. Four seeds cannot tell that from noise. CBP_OS stays out of the battery by
+the rule. Owed before it is reconsidered: the old-cue effect measured on more development seeds, against the matched
+baseline.
+
 ## 11.135 Born open through the battery, then fresh claims (d363 development battery; d364 fresh claims; committed before either runs)
 
 **d363 (development; studies/d363_battery: run_d363.sh, run_C.sh, arms_E.txt, C_FS4RXO).** The arm is FS4RXO, which is
