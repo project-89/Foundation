@@ -9,6 +9,8 @@ Per split: the trial, its kind and pair, the parent, the parent's row match r = 
 confidence and surprise before the step, whether another register already owns this context for this cue (r >= the
 bar and rewarded for this (cue, class)), whether the bank was full, and the newborn.
 Per merge: both registers' records, stored answers and ages.
+Per target trial (amendment, d345c H8): the routed register's home h at this onset, and whether its stored answer
+changed in the trial (an answer rewrite; a register born in the trial does not count).
 
 usage: python3 diag_k.py SEED K OUT_PREFIX PER_COMBO EXTRA_JSON   ->  OUT_PREFIX.json, summary on stdout
 """
@@ -112,12 +114,13 @@ def main(seed, K, prefix, per_combo, extra, T=2):
     order = [combo for combo in combos for _ in range(per_combo)]
     rng.shuffle(order)
 
-    trials = []                                  # target trials: [i, rewarded, lit count, in use]
+    trials = []                  # target trials: [i, rewarded, lit count, in use, routed h, answer rewritten]
     wins = {"context": 0, "target": 0}
 
     def step(kind, i, c, t, cue, reward_fn):
         now.update(i=i, kind=kind, c=c, t=t, cue=cue)
         before = filing.in_use.copy()
+        C_before = body.C.copy() if kind == "t" else None
         seen["reg"], seen["lit"] = None, []
         noisy, mask = world.present(cue, rng, 1)
         ok = int(org.learn_from_reward(noisy[0], mask[0], reward_fn)[1])
@@ -131,14 +134,20 @@ def main(seed, K, prefix, per_combo, extra, T=2):
             if seen["reg"] not in rec:
                 fresh(seen["reg"])
             (rec[seen["reg"]]["won"] if ok else rec[seen["reg"]]["lost"])[(cue, c % 4)] += 1
-        return ok, len(seen["lit"])
+        h, flip = -1.0, 0
+        m = seen["reg"]
+        if kind == "t" and m is not None and before[m] and filing.in_use[m]:
+            h = float(org._home(m))
+            units = body.register_units(m)
+            flip = int(filing.stored_answer(C_before, units) != filing.stored_answer(body.C, units))
+        return ok, len(seen["lit"]), h, flip
 
     for i, (c, t) in enumerate(order):
-        ok, _ = step("c", i, c, -1, c, lambda a, c=c: world.reward(c, a))
+        ok = step("c", i, c, -1, c, lambda a, c=c: world.reward(c, a))[0]
         wins["context"] += ok
-        ok, nlit = step("t", i, c, t, t, lambda a, c=c, t=t: world.reward_after(c, t, a))
+        ok, nlit, h, flip = step("t", i, c, t, t, lambda a, c=c, t=t: world.reward_after(c, t, a))
         wins["target"] += ok
-        trials.append([i, ok, nlit, int(filing.in_use.sum())])
+        trials.append([i, ok, nlit, int(filing.in_use.sum()), round(h, 3), flip])
         if i % 2000 == 0:
             print(f"{i}/{len(order)} in_use {int(filing.in_use.sum())} splits {len(splits)} merges {len(merges)} "
                   f"({time.time() - t0:.0f}s)", flush=True)
@@ -170,6 +179,14 @@ def summary(o):
         n_mg = sum(1 for m in mg if k * q <= m["i"] < (k + 1) * q)
         print(f"  quarter {k + 1}: rewarded {part[:, 1].mean():.2f}, multi-lit {(part[:, 2] > 1).mean():.3f}, "
               f"none-lit {(part[:, 2] == 0).mean():.3f}, in use {part[-1, 3]}, splits {n_sp}, merges {n_mg}")
+    if tr.shape[1] >= 6:
+        known = tr[:, 4] >= 0
+        fail = known & (tr[:, 1] == 0)
+        flips = tr[:, 5] == 1
+        print(f"  routed failures {fail.sum()}: at h >= 0.5 {np.mean(tr[fail, 4] >= 0.5):.2f} (counted as home), "
+              f"h median {np.median(tr[fail, 4]):.2f}; answer rewrites {flips.sum()} "
+              f"({1000 * flips.mean():.1f} per 1000 target trials), at h >= 0.5 {np.mean(tr[flips, 4] >= 0.5):.2f}; "
+              f"by quarter " + " ".join(f"{int(flips[k * q:(k + 1) * q].sum())}" for k in range(4)))
     if sp:
         with_r = [s for s in sp if "r" in s]
         r = np.array([s["r"] for s in with_r])

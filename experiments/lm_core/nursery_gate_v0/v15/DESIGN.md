@@ -11804,3 +11804,23 @@ Expectations:
   context as foreign (r <= -0.5, so h = 0: the failure leaves its confidence whole, and the surprise still rises by
   that confidence; organism.py _slow_units_step).
 - In FB K = 8 seed 105: splits at most 50 (d345b: 38).
+
+**d345c, the three K = 8 runs (run-c9f446761).** Each reproduces d345b's training numbers exactly (0.3752, 0.3745,
+0.8133).
+- H5 MET: of FBM's 275 merges, 0.97 are wrong; 0.96 fold into a generalist; 0.42 fold a register never rewarded.
+- H6 NOT MET: in the seed 111 storm (6,654 splits), another register already owned the (cue, class) at 0.21 of them.
+- H7 NOT MET: the parent read the context as foreign (r <= -0.5) at 0.32 (unknown zone 0.54).
+- What the storm is: 0.93 of seed 111's split attempts find no newborn (63-64 of 64 registers in use from the second
+  quarter; the split's race picks a register in use and the attempt is dropped, so it repeats). The parents are old
+  (median 3,058 trials), and 0.44 of the splits come from a parent once rewarded for this same (cue, class); in the
+  healthy seed 105, 0.97 (38 splits, all early). FB holds 47-49 of 64 registers by the first quarter even when healthy.
+Reading: the memories that fail and split or get merged are GENERALISTS, one per target, rewarded in several classes,
+their stored answer moving with the last reward. Revision, not context, is what they do with a failure.
+
+**d345c amendment (before the runs below; diag_k.py also records, per target trial, the routed register's home h and
+whether its stored answer changed, an answer rewrite).** The FG smoke test (K = 8, seed 105, 24 per combination; seen
+before this was written) put every routed failure at h >= 0.5 (median 1.00) and 200 rewrites per 1,000 target trials.
+Runs: FG, K = 32, seed 106, 128 per combination; FG, K = 8, seed 105, 384 (the reference).
+- H8 (at K = 32, failures revise instead of splitting): in FG at K = 32, at least half of the routed target failures
+  and at least half of the answer rewrites happen at h >= 0.5, and rewrites per 1,000 target trials are at least 3x
+  those of FG at K = 8 over the whole run.
