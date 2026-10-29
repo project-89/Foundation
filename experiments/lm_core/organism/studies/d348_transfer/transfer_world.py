@@ -81,8 +81,10 @@ def main(seed, K, out_path, per_combo, extra, partition):
     n = {"A": 0, "B": 0}
     curve = []
     for c, t in order:
+        org.oracle_class = None                       # class_chord (11.121, oracle scaffold): no chord at a context
         noisy, mask = world.present(c, rng, 1)
         wins["context"] += int(org.learn_from_reward(noisy[0], mask[0], lambda a, c=c: world.reward(c, a))[1])
+        org.oracle_class = c % 4                      # A's class of this pair's context (read only with class_chord)
         noisy, mask = world.present(t, rng, 1)
         ok = int(org.learn_from_reward(noisy[0], mask[0], lambda a, c=c, t=t: world.reward_after(c, t, a))[1])
         key = "A" if t == A else "B"
@@ -98,15 +100,17 @@ def main(seed, K, out_path, per_combo, extra, partition):
     erng.shuffle(pairs)
     presentations = [(world.present(c, erng, 1), world.present(t, erng, 1)) for c, t in pairs]
 
-    def evaluate(replace_bank=None):
+    def evaluate(replace_bank=None, chord_class=lambda i: pairs[i][0] % 4):
         by = {f"{c}_{t}": [] for c, t in combos}
         ctx, before, regs = [], [], {"A": set(), "B_trained": set(), "B_held": set()}
         for i, ((c, t), ((cn, cm), (tn, tm))) in enumerate(zip(pairs, presentations)):
+            org.oracle_class = None
             r = org.respond(cn[0], cm[0], learn=False, rng=np.random.default_rng([seed, 2348, i, 0]))
             ctx.append(world.reward(c, r.action))
             before.append(org.substrate.bank_state.copy())
             if replace_bank is not None:
                 org.substrate.bank_state = replace_bank(i)
+            org.oracle_class = chord_class(i)
             r = org.respond(tn[0], tm[0], learn=False, rng=np.random.default_rng([seed, 2348, i, 1]))
             by[f"{c}_{t}"].append(world.reward_after(c, t, r.action))
             regs["A" if t == A else ("B_trained" if c in trained_b else "B_held")].add(int(r.register))
@@ -118,9 +122,9 @@ def main(seed, K, out_path, per_combo, extra, partition):
 
     normal, regs, before = evaluate()
     idx = np.random.default_rng([seed, 3348]).permutation(len(before))
-    shuffled, _, _ = evaluate(lambda i: before[idx[i]].copy())
+    shuffled, _, _ = evaluate(lambda i: before[idx[i]].copy(), lambda i: pairs[idx[i]][0] % 4)
     mean_state = np.mean(np.array(before), axis=0)
-    frozen, _, _ = evaluate(lambda i: mean_state.copy())
+    frozen, _, _ = evaluate(lambda i: mean_state.copy(), lambda i: None)
     out = {"seed": seed, "K": K, "partition": partition, "per_combo": per_combo, "extra": extra,
            "trained_b": trained_b, "held_b": held_b, "training": training, "eval": normal,
            "shuffled": {k: v for k, v in shuffled.items() if k != "by_combo"},

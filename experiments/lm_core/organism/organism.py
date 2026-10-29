@@ -523,6 +523,12 @@ ROW_FAILS = ("all", "sure")
 #   The physical form: the row as a drive on the slot during the bells' ringing, the lit-gated channel doing the strike.
 #   0 (as built): nothing is struck.
 AWAKEN_STRIKE = 0.25        # a lit slot's strike moves its bells about this far toward the ceiling (BANK_CHANNEL)
+# `class_chord` s (11.121; context_mode "gain"; an ORACLE SCAFFOLD for a sufficiency test, never a mechanism): the reading
+#   gains CLASS_CHORD_N extra coordinates, s on the class the harness names in `oracle_class` (None: all 0), and is
+#   renormalized, so the chord holds s^2 / (1 + s^2) of the reading's power. Every row has these coordinates too and
+#   learns on them by its own rule. It asks: if contexts of a class shared a perfect chord, would the rows, gains and
+#   race carry one cue's classes to another (SharedContextSpan.chord_share_transfer)? 0 (as built): no chord.
+CLASS_CHORD_N = 4
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -812,6 +818,8 @@ class Organism:
     sure_line = PROTECT_ABOVE
     sibling_recency = False
     awaken = 0.0
+    class_chord = 0.0
+    oracle_class = None
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -837,7 +845,8 @@ class Organism:
                  gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
                  split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
-                 gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None):
+                 gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
+                 class_chord=0.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -991,6 +1000,10 @@ class Organism:
             raise ValueError("awaken needs context_mode 'gain' (the rows)")
         self.awaken = float(awaken)
         self.awaken_bar = None if awaken_bar is None else float(awaken_bar)
+        if class_chord and (context_mode != "gain" or awaken):
+            raise ValueError("class_chord needs context_mode 'gain' and no awaken")
+        self.class_chord = float(class_chord)
+        self.oracle_class = None
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1009,7 +1022,8 @@ class Organism:
             self.body.context_failure = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_usual = np.zeros((self.body.registers, self.bank), dtype=np.complex128)
             self.body.context_success_n = np.zeros(self.body.registers)
-            self.body.ctx_w = np.zeros((self.body.registers, self.bank))  # context_mode "gain": one real row per slot
+            self.body.ctx_w = np.zeros((self.body.registers, self.bank + (CLASS_CHORD_N if self.class_chord > 0.0 else 0)))
+            #                                                               context_mode "gain": one real row per slot
             self.body.ctx_usual = np.zeros(self.body.registers)           # its usual match on rewarded trials
             self.body.reward_trace = np.zeros(self.body.registers)        # split_recency="unit" (11.103)
             self.body.reward_trace_t = np.zeros(self.body.registers)      # when each trace was last set (time units)
@@ -1821,6 +1835,13 @@ class Organism:
         sub.amp_mean = sub.amp_mean + (amp - sub.amp_mean) / CONTEXT_ADAPT
         n = float(np.linalg.norm(a))
         a = a / n if n > 0.0 else a
+        if getattr(self, "class_chord", 0.0) > 0.0:         # `class_chord` above (11.121; oracle scaffold)
+            u = np.zeros(CLASS_CHORD_N)
+            if self.oracle_class is not None:
+                u[int(self.oracle_class)] = self.class_chord
+            a = np.concatenate([a, u])
+            n = float(np.linalg.norm(a))
+            a = a / n if n > 0.0 else a
         match = body.ctx_w @ a                              # own bells are zero in every row
         self._gain_match = match
         g = self.context_gain
@@ -1873,7 +1894,10 @@ class Organism:
         """context_mode "gain": slot m's row learns from the trial's tag (own bells zeroed, unit length): a full imprint
         at birth, a leaky move on a reward (scale 1), a held subtraction on a failure (scale < 0); |W| <= 1."""
         body = self.body
-        a = np.where(np.asarray(self.substrate.bank_slot) != m, self._gain_tag, 0.0)
+        slot_of = np.asarray(self.substrate.bank_slot)
+        if len(self._gain_tag) > len(slot_of):              # class_chord's coordinates belong to no slot
+            slot_of = np.concatenate([slot_of, -np.ones(len(self._gain_tag) - len(slot_of), dtype=slot_of.dtype)])
+        a = np.where(slot_of != m, self._gain_tag, 0.0)
         n = float(np.linalg.norm(a))
         if n <= 0.0:
             return

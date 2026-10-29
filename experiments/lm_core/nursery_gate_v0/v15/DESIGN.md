@@ -12135,3 +12135,76 @@ signature a learner carrying A's classes over would give), with B trained lower 
 "same" (0.75, 0.74). Reading (untested): something in the sibling organisms already links B's memories to A's
 classes, helping where B's classes are A's and hurting where they are not. Next: trace it (which bells carry the
 class into B's rows), then a weak awakening (0.1-0.3, or at the target's onset only), if the trace leaves room for it.
+
+## 11.121 Cracking context sharing: the panel, the span lemma, the puzzle, and the oracle chord (d349; committed before the run)
+
+**Why (Michael, 10-28 night: "Lets crack this context sharing"; "really nail the shared context so we can move towards
+what transformers have"; max effort, a Sonnet research swarm across this repo and the parent repo, and the older
+models for ideation, their ideas then tested rigorously).**
+
+**The panel (reviews/2026-10-28_context_sharing: brief.md, panel.sh, round1/; Opus 4.5, 4.6, 4.7, 4.8, Fable 5, 5.1,
+tool-less, one brief).**
+- Diagnosis, 6 of 6: each row is a PRIVATE readout over a bank coded by context IDENTITY (readings of different
+  contexts nearly orthogonal), so a class learned by one cue's rows is stored where no other cue can read it. The missing
+  thing is a SHARED class or state representation that every cue reads. Fable 5 and Opus 4.8 add the decisive
+  constraint: in this world same-class contexts share nothing on the input side, so no clustering of readings can find
+  the classes; the class can only be minted from OUTCOMES (acquired equivalence), on the write side of the bank.
+- Mechanism families: a shared class/state layer of a few WTA oscillators trained by outcomes (5 of 6 rank it first or
+  as the destination: Fable 5 "class cells" in their own band with a two-beat onset, Opus 4.8 a consequence bank lit by
+  the rewarded action, Opus 4.7 "state cells", Opus 4.6 an "integration pool", Opus 4.5 "templates"); tamed awakening
+  (sure, lifted registers strike sub-threshold, after the raw read, gated by confidence, into a separate echo channel;
+  4 of 6); equivalence couplings between context registers or reward-gated Hebbian binding among bells (3 of 6); a
+  global phase bus or shared "context heads" (2 of 6).
+- Discriminating predictions: a learner that carries A's classes puts B BELOW chance in the control world; integrative
+  binding smears and leaves it AT chance (Fable 5). A shared layer should show class-blocked reading overlaps after A
+  alone, before B is trained (Fable 5.1). Both Fables: first an ORACLE (the class supplied by lookup) to split
+  sufficiency from learnability.
+
+**Lean (SharedContextSpan.lean; standalone; standard axioms only).** `deltaRun_mem_span` (a delta-rule row from 0 lies
+in the span of its training readings); `no_transfer_orthogonal` (a context orthogonal to every training reading gets
+match 0: nothing learned elsewhere reaches it); `match_only_shared_part`; `chord_share_transfer` (a shared component u
+carries the trained match scaled by u's share: <W, b> |a1|^2 = <W, a1> |u|^2); `overlap_bound` (|<W, b>| <= mu sum |c_i|).
+So rows over the bank transfer exactly through what same-class readings share, and as built they share almost nothing.
+
+**The puzzle (d348's FS9R and FS4R lean toward transfer; diagnosis only; studies/d348_transfer/trace_*.py, trace/).**
+- Trace 1 (FS4R, seeds 101-102): B's rows hold weight on A's class registers' bells and on other contexts' bells; in
+  FS4R B is under-learned here (3 B registers, B trained 0.42-0.75).
+- Trace 2 (FS9R, seed 105, every target onset): A's class register's bells reach B's onset only through the previous
+  pair (reading mass +0.43 after an A trial in a context of the same class, -0.15 after one of another class; learning
+  and evaluation alike); no lighting of A's registers during the context cue was seen. That channel carries the
+  previous context's class, not the current one's. Yet the right B register does win held-out contexts above chance in
+  "same" (context 0: 11 of 24; context 3: 9 of 24).
+- Trace 3, ablations at evaluation (FS9R, seed 105): normal same 0.396 / other 0.229 (d348's numbers, reproduced);
+  A's registers held at the neutral gain during B's races: 0.375 / 0.208; A's bells removed from B's reading: 0.365 /
+  0.208. Neither evaluation-time pathway carries the gap; the same ablations during learning are running (recorded
+  below as they fall).
+
+**d349, the oracle chord (development, no claim; a SCAFFOLD: the harness names the class; studies/d349_oracle/
+run_d349.sh, judge_d349.py, arms_transfer.txt, arms_k32.txt; active-set simulation).** `class_chord` s (organism.py):
+the reading at each TARGET's onset gains 4 coordinates, s on the class the harness names (context mod 4, A's class in
+both partitions; nothing at a context cue's onset), renormalized, so the chord holds s^2/(1+s^2) of the reading's
+power; every row has these coordinates and learns on them by its own delta rule. In the nulls the chord follows the
+substituted bank state (SHUFFLED: that pair's class; FROZEN: none). Defaults bit-identical (FG and FS4 on the K-context
+harness, FS4R on the transfer harness; ~/workspace/foundation-runs/bitid-d346b).
+- Part A, the transfer world (K = 8, 64 registers, 384 per trained combination, seeds 105-108, both partitions):
+  FS9R with s = 0.5 (share 0.2) and s = 1.0 (share 0.5); s = 0 is d348's FS9R. The rule, per arm:
+  O1 (sufficiency) "same" B held out >= 0.85 on at least 3 of 4; O2 (the signature) "other" B held out <= 0.15 on at
+  least 3 of 4; O3 (no harm) "same" A >= 0.95, B trained >= 0.90, context cues >= 0.95, every seed; O4 (nulls) "same"
+  SHUFFLED and FROZEN B trained <= 0.40, every seed.
+- Part B, the K-context world (K = 32, 128 registers, bank 768, 128 per combination, seeds 105-108): FS4R and FS9R,
+  with s = 0 and s = 1.0. P1: with the chord, targets >= 0.85 on at least 3 of 4; P2: with the chord, memories per target
+  <= 8 on every seed. Reported: the first eighth of training at >= 0.85, registers in use, context cues.
+Expectations (with reasons):
+- s = 1.0 meets O1-O4: by chord_share_transfer a converged row (trained match about 1) reads about +0.5 in a held-out
+  context of its class, past the full lift (bar 0.15 + ramp 0.15), and the siblings marked foreign in that class read
+  about -0.5, at the floor; B then answers held-out contexts as it answers trained ones. In "other" the chord lifts the
+  B register trained after a context of the same A class, which wants another answer: B held out near 0.
+- s = 0.5 (share 0.2): a third of the lift and of the drop (about 1.03 against 0.60 for FS9R): O1 and O2 expected,
+  with less margin.
+- If O1 fails at s = 1.0, a perfect shared chord is not enough for the rows, gains and race, and no learned shared
+  layer could transfer: the mechanism work would turn to the race and the gain map first.
+- Part B: with the chord both arms reach >= 0.85 within 128 per combination and keep about 4-6 memories per target
+  (a class-lifted register needs no context-by-context search); without it FS9R stays lower (smoke seed 105: 0.62 in
+  the last quarter) and FS4R near 0.9-0.96. The gap is the most a learned shared state could buy at K = 32.
+If the oracle passes, the next step is a LEARNED shared state, registered before it runs and judged against this
+ceiling, on the panel's ranking: the consequence-trained class layer first, tamed awakening as the cheaper baseline.
