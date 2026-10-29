@@ -1,0 +1,70 @@
+2026-10-29 08:48:18 part C C_FS4RD starting
+2026-10-29 08:48:18 started TW FS4RD_CBP same 105
+2026-10-29 08:48:20 started TW FS4RD same 105
+2026-10-29 08:48:22 started TW FS4RD_CBP other 105
+2026-10-29 08:53:56 started TW FS4RD other 105
+2026-10-29 08:53:58 started TW FS4RD_CBP same 106
+2026-10-29 08:54:10 started TW FS4RD same 106
+2026-10-29 08:59:23 started TW FS4RD_CBP other 106
+2026-10-29 08:59:25 started TW FS4RD other 106
+2026-10-29 09:01:17 started TW FS4RD_CBP same 107
+2026-10-29 09:04:50 started TW FS4RD same 107
+2026-10-29 09:04:52 started TW FS4RD_CBP other 107
+2026-10-29 09:06:34 started TW FS4RD other 107
+2026-10-29 09:10:07 started TW FS4RD_CBP same 108
+2026-10-29 09:10:09 started TW FS4RD same 108
+2026-10-29 09:11:51 started TW FS4RD_CBP other 108
+2026-10-29 09:15:24 started TW FS4RD other 108
+16 jobs, 0 already done, 16 to run, 3 workers
+done FS4RD_CBP_R64_W64_controls_101.json (36.4s)
+done FS4RD_CBP_R64_W64_controls_103.json (37.1s)
+done FS4RD_CBP_R64_W64_controls_102.json (37.1s)
+done FS4RD_CBP_R64_W64_controls_104.json (36.6s)
+done FS4RD_R64_W64_controls_101.json (36.0s)
+done FS4RD_R64_W64_controls_102.json (37.5s)
+done FS4RD_R64_W64_controls_104.json (36.6s)
+done FS4RD_R64_W64_controls_103.json (37.0s)
+done FS4RD_CBP_R64_W64_life_101.json (94.2s)
+done FS4RD_CBP_R64_W64_life_102.json (91.1s)
+done FS4RD_CBP_R64_W64_life_103.json (94.7s)
+done FS4RD_CBP_R64_W64_life_104.json (93.5s)
+done FS4RD_R64_W64_life_101.json (95.2s)
+done FS4RD_R64_W64_life_102.json (95.0s)
+done FS4RD_R64_W64_life_103.json (93.2s)
+done FS4RD_R64_W64_life_104.json (90.5s)
+summary (mean [min-max] over seeds):
+  FS4RD controls                     4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.208 [0.160-0.243]
+  FS4RD life                         4 seeds  A_after_A 0.983 [0.958-1.000]  A_after_B 0.998 [0.993-1.000]
+  FS4RD_CBP controls                 4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.304 [0.243-0.375]
+  FS4RD_CBP life                     4 seeds  A_after_A 0.997 [0.986-1.000]  A_after_B 1.000 [1.000-1.000]
+== FS4RD_CBP
+== FS4RD_CBP ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 2/4 seeds pass -> fails
+  life: A [1.0, 0.99, 1.0, 1.0] after restart [1.0, 0.99, 0.98, 1.0] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [1.0, 1.0, 0.96, 0.83] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [0.46, 1.0, 1.0, 0.0] others [0.0, 0.01, 0.03, 0.09] after restart new [0.42, 1.0, 1.0, 0.0] old [0.0, 0.0, 0.12, 1.0]
+        chain in life direct [0.07, 0.15, 0.11, 0.5] hop [0.71, 0.89, 0.9, 0.6]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.24, 0.26, 0.38, 0.33] shuffled B [0.19, 0.15, 0.24, 0.26]
+== FS4RD
+== FS4RD ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 2/4 seeds pass -> fails
+  life: A [0.96, 0.99, 0.98, 1.0] after restart [0.99, 1.0, 0.97, 0.99] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [1.0, 0.92, 0.95, 0.94] A after B [1.0, 1.0, 0.99, 1.0]
+        revise new [1.0, 0.58, 0.96, 0.75] others [0.01, 0.05, 0.03, 0.03] after restart new [0.0, 0.71, 0.96, 1.0] old [0.0, 0.67, 0.0, 0.0]
+        chain in life direct [0.12, 0.08, 0.05, 0.39] hop [0.77, 0.58, 0.65, 0.62]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.22, 0.16, 0.21, 0.24] shuffled B [0.21, 0.11, 0.21, 0.24]
+== the rule (DESIGN 11.131, d353's lines)
+Traceback (most recent call last):
+  File "/Users/parzival/workspace/foundation-runs/run-b4e919e1c/experiments/lm_core/organism/studies/d359_battery/C_FS4RD/judge_d353.py", line 28, in <module>
+    from lm_core.organism import gate  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'lm_core'
+2026-10-29 09:26:53 part C C_FS4RD finished

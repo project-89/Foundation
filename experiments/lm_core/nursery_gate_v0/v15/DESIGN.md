@@ -12723,3 +12723,94 @@ context: d353's C1-C6 on 8 seeds, on 441-448.
 Expected: E1-E8 hold for all three (X does nothing where readings never repeat, as in the Gate; D needs repeated
 failures in a repeated reading); K = 32 means above FS4R's 0.918 (d347's weak K = 32 cells look like the same defect);
 in Part C, C3 and C5 now hold, and C6's narrow line (A after B >= 0.98) is the one at risk.
+
+**d359 OUTCOME (development; 08:48-11:15; run-b4e919e1c; studies/d359_battery: E.log, results_E, C_<arm>/; judged once
+as committed). FS4RX is the only arm that QUALIFIES (E1-E8), and it meets C1-C6: CHOSEN (chosen_d359.json).** Part C's
+judge failed in the run on its import path (its copy sits one folder deeper than the original, so `lm_core` was not
+on the path; the transfer and Gate results were all written). It was rerun once, unchanged, with PYTHONPATH set
+(C_<arm>/judge.out); the chooser reads C.log and judge.out, and d360's runner sets the path for its own copy.
+
+Part E (11.118's E1-E8; K = 32 and the Gate on the same seeds as d346b's FS4R):
+
+| arm | K = 32 targets 105-108 (mean) | K = 8 | world | Gate R5 | hops min | E1-E8 |
+|---|---|---|---|---|---|---|
+| FS4R (d346b) | 0.898 0.885 0.963 0.928 (0.918) | 0.966-1.000 | 1.000 | 4/4 | 1.000 | all held |
+| FS4RX | 0.880 0.894 0.719 0.896 (0.847) | 0.990-0.997 | 1.000 | 4/4 | 0.979 | ALL HOLD |
+| FS4RD | 0.888 0.934 0.947 0.932 (0.925) | 0.995-1.000 | 1.000 | 2/4 | 0.583 | E8 fails |
+| FS4RXD | 0.832 0.846 0.866 0.853 (0.849) | 0.940-1.000 | 1.000 | 3/4 | 0.542 | E1, E8 fail |
+
+All arms: K = 32 shuffled and frozen 0.23-0.27, context cues >= 0.996, memories per target <= 9, no collapse by E4's
+line; R1-R4 4/4; A after B >= 0.986; controls <= 0.354.
+
+Part C (d353's C1-C6, d355's protocol: the transfer world 105-108, the Gate 101-104; "same" B held out):
+
+| arm | claim bells | without | "other" mean | claim - without | B trained (claim) | Gate R5 (claim / without) | C1-C6 |
+|---|---|---|---|---|---|---|---|
+| FS4RX | 0.958 0.531 0.865 0.771 | 0.240-0.354 | 0.174 | +0.26 to +0.62 | 0.979-1.000 | 4/4 / 4/4 | ALL HOLD |
+| FS4RD | 0.938 0.896 0.802 0.927 | 0.292-0.385 | 0.174 | +0.51 to +0.56 | 0.990-1.000 | 2/4 / 2/4 | ALL HOLD |
+| FS4RXD | 0.750 0.823 0.885 0.896 | 0.302-0.427 | 0.182 | +0.40 to +0.59 | 0.969-1.000 | 2/4 / 3/4 | C6 FAILS |
+
+FS4RX with claim bells: A 0.974-0.984; nulls on B held out 0.17-0.28; Gate A after B 0.993, hops 0.948, largest control
+0.319. FS4R (d357) had failed C3 (B trained 0.59-0.75), C5 and C6.
+
+**Reading.**
+- The dead-class fix carries into the transfer world. B learns its trained classes in every arm (0.97-1.00, FS4R
+  0.59-0.75), and with that the claim bells' transfer stands clear of the organism without them. C3 and C5, which failed
+  for FS4R, hold in all three arms.
+- "E1-E8 hold for all three" was WRONG: D costs the Gate. FS4RD's R5 is 2/4 and its single hops fall to 0.583 (FS4RX
+  0.979). Untraced. Candidate: the Gate's hop and revision rungs repeat a reading, so a second failure there now deepens
+  the drop to about 0.22. That is the cost FS9 paid in d346, now paid on the second failure instead of the first.
+- "K = 32 above FS4R's 0.918" was WRONG for X (FS4RX 0.847; FS4RD 0.925). X raises, per K = 32 run:
+  - newborns: 16-20, against FS4R's 7-12;
+  - the physical failure gate's openings: 231-309, against FS4R's 142-192.
+
+  Seed 107 ends its training in a wipe. Its last four windows of 256 trials score 0.89, 0.91, 0.81, 0.71 (FS4R's last 512 there:
+  0.97). In the evaluation, 14 cells of target 33 fall to 0.5 or below: all eight class-0 contexts, five of the eight
+  class-2 contexts, and one class-1 context. One memory's answer was cut by a gate in the last ~500 trials, with no time
+  to relearn.
+
+  Reading: with X, a sibling marked foreign by one unlucky failure (or by a wipe) sits out the next recruitment race even
+  in its own home. A spare is born there, and the spare's learning failures feed the stale-failure gate, whose cut wipes
+  answers (d358's 8-11 gates per transfer run). The gate's cut predates X; X feeds it.
+- The choice, by the rule: FS4RX (the only qualifier; it meets C1-C6). The dev evidence puts S32 at risk on fresh seeds:
+  3 of 4 development seeds clear 0.85, the late wipe is one gate event, and X feeds that gate.
+
+## 11.132 FS4RX on fresh seeds: stage 2 at 32 contexts per cue, and the shared context (d360; committed before the run)
+
+**The arm:** FS4RX (chosen_d359.json, by 11.131's rule): FS4R (11.119) plus recruit_exclude "marked" (11.130). In a
+recruitment race each slot's excitability falls by BRANCH_QUENCH times its own row's drop at this onset. This is local
+physics: the race's own quench, taken by each slot from its own coupling row while the recruitment broadcast lasts.
+Runner: studies/d360_fresh/run_d360.sh. Part S runs with caps cap-d360S plus Part C's cap-d360C (8 together). Part S
+takes all 8 once Part C finishes.
+
+**Part S, the stage-2 re-closure, on FRESH seeds 451-458 (never used).** 11.127's claims, exactly as d347:
+- S32: the K-context world at K = 32 (128 registers, bank 768, 512 per combination). Judged by judge_s32.py: targets
+  >= 0.85 on at least 6 of 8; SHUFFLED and FROZEN <= 0.40 on every seed; context cues >= 0.95 on every seed; no collapse
+  on any seed; memories per target <= 16 on every seed.
+- S8: d336's S1 unchanged (d335_home/judge_s1.py).
+- C1-C5: stage 2's own world and the Gate with the context on against off (d320's judge.py, unchanged).
+- C6: the physical audit (judge_c6x.py). This is d347's audit with FS4RX's forms required: FS4R's, plus recruit_exclude
+  "marked". The in-use flag must equal the slots' key traces at every learning search.
+
+If all hold, stage 2 is re-closed with FS4RX. If any fails, it is recorded as it fell and traced, with no rerun. The
+closed organism then stays FS4R (d347).
+
+**Part C, the shared context, on FRESH seeds 441-448** (reserved for d356, which did not run; never used). d353's C1-C6
+as written in 11.125, with d353's counts on 8 seeds (judge_d353.py). FS4RX with the repaired claim bells (k = 0.15,
+claim_center "population", 11.128) against FS4RX without. The transfer world (K = 8, both partitions) and the Gate's life
+and controls run on the same seeds.
+
+If all six hold: on seeds never seen, a physical shared state (claim bells with the common chord removed) carries one
+cue's context classes to another cue. It does so causally and through the context, without costing the teacher cue's
+answers, the learner's trained answers, or the Gate's rungs. If any line fails, it is recorded as it fell.
+
+**Expected** (from d359, development):
+- Part C: C1-C6 hold.
+  - C1 (>= 0.60 on 6 of 8) is the line at risk: development had 3 of 4, with seed 106 at 0.531.
+  - C3 (7 of 8) had A at 0.974-0.984 and B trained at 0.979-1.000 in development.
+  - C5's development margins were +0.26 to +0.62.
+- Part S: S8, C1-C5 and C6 hold. S32 is at risk, roughly even odds: development had 3 of 4 above 0.85, and one late
+  wipe (seed 107) is enough to fail a seed.
+- If S32 fails and Part C holds, the next mechanism is the gate's cut: the stale-failure gate wipes an answer it cannot
+  restore in time. The candidate is a cut graded by the gate's own evidence instead of 1.0 (search the canon first).
+  That work is in development, before "the gap" (11.124's answer binding), which follows d360 either way.

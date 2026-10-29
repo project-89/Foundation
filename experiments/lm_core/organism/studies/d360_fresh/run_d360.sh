@@ -47,7 +47,7 @@ partC() {
   $PY ../../run_experiments.py --config-json "$CJ" --configs $names --parts life,controls --seeds ${CSEEDS// /,} --workers "$(cap)" --out C/results/gate
   for a in ${names//,/ }; do echo "== $a"; $PY ../../run_experiments.py --config-json "$CJ" --score --configs $a --seeds ${CSEEDS// /,} --out C/results/gate; done
   echo "== the rule (DESIGN 11.132 Part C: d353's C1-C6 on 8 seeds)"
-  $PY C/judge_d353.py C/results "$CSEEDS" "$CSEEDS"
+  PYTHONPATH=$(cd ../../../.. && pwd) $PY C/judge_d353.py C/results "$CSEEDS" "$CSEEDS"
   echo "$(date '+%F %T') part C finished"
 }
 

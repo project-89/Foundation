@@ -1,0 +1,17 @@
+== the transfer world, K = 8, seeds [105, 106, 107, 108]
+  FS4RX_CBP same: A 0.984 0.984 0.984 0.974; B trained 1.000 0.979 1.000 0.990; B held 0.958 0.531 0.865 0.771
+  FS4RX_CBP other: A 0.969 1.000 0.979 0.979; B trained 0.990 1.000 1.000 1.000; B held 0.229 0.156 0.198 0.115
+  FS4RX same: A 0.995 0.990 0.990 0.995; B trained 0.990 1.000 1.000 0.990; B held 0.344 0.271 0.240 0.354
+  FS4RX other: A 0.990 0.995 0.979 0.974; B trained 0.979 1.000 0.979 0.938; B held 0.302 0.208 0.333 0.250
+  claim arm same nulls on B held: shuffled 0.20 0.23 0.25 0.17, frozen 0.25 0.24 0.28 0.23
+  same - other: +0.73 +0.38 +0.67 +0.66; mean other 0.174; claim - without: +0.61 +0.26 +0.62 +0.42
+== the Gate, the same seeds
+  FS4RX_CBP: R1-R5 [4, 4, 4, 4, 4]/4, A after B min 0.993, hops min 0.948, largest control 0.319
+  FS4RX: R1-R5 [4, 4, 4, 4, 4]/4, A after B min 0.986, hops min 0.979, largest control 0.347
+    C1 same B held >= 0.60 on >= 3/4: HOLDS
+    C2 same - other >= 0.30 on >= 3/4, mean other < 0.25: HOLDS
+    C3 same A >= 0.95 and B trained >= 0.90 on >= 4/4: HOLDS
+    C4 same shuffled and frozen B held <= 0.40 every seed: HOLDS
+    C5 claim - without, same B held >= 0.20 on >= 4/4: HOLDS
+    C6 Gate no harm: HOLDS
+ALL CLAIMS HOLD
