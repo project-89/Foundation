@@ -1,0 +1,21 @@
+0/6144 in_use 2 sibling searches 0 splits 0 (0s)
+2000/6144 in_use 26 sibling searches 72 splits 3 (113s)
+4000/6144 in_use 26 sibling searches 72 splits 3 (231s)
+6000/6144 in_use 26 sibling searches 72 splits 3 (346s)
+trained {'context': 0.98828125, 'target': 0.9358723958333334} (354s)
+== seed 111, K 8, per combo 384: trained {'context': 0.98828125, 'target': 0.9358723958333334}, in use 26
+  quarter 1: rewarded 0.74, multi-lit 0.000, none-lit 0.000, in use 26, splits 3, sibling searches 72 (newborn 8, existing 64, none 0), answer rewrites 68
+  quarter 2: rewarded 1.00, multi-lit 0.002, none-lit 0.000, in use 26, splits 0, sibling searches 0 (newborn 0, existing 0, none 0), answer rewrites 0
+  quarter 3: rewarded 1.00, multi-lit 0.013, none-lit 0.000, in use 26, splits 0, sibling searches 0 (newborn 0, existing 0, none 0), answer rewrites 0
+  quarter 4: rewarded 1.00, multi-lit 0.011, none-lit 0.000, in use 26, splits 0, sibling searches 0 (newborn 0, existing 0, none 0), answer rewrites 0
+  existing siblings found: rewarded for this (cue, class) before 0.72, failed it before 0.92, own r here median -0.00
+  routed r at a sibling search: quantiles 10/50/90 -0.19 -0.04 +0.12; by kind: target 69, context 3
+  routed target failures 392: sibling searches 69; of the rest, confident (>= 0.4) 0.42
+  target 8: last quarter rewarded 1.00, answered by 5 registers (per class 0: 1, 1: 1, 2: 2, 3: 1); memories rewarded for it 5
+    owned contexts per memory: median 2, max 2; purity (owned in one class) median 1.00, min 1.00; row length median 3.73
+  target 9: last quarter rewarded 1.00, answered by 5 registers (per class 0: 1, 1: 1, 2: 2, 3: 2); memories rewarded for it 5
+    owned contexts per memory: median 2, max 2; purity (owned in one class) median 1.00, min 1.00; row length median 3.69
+  births by race: 23 (target cue 7, context cue 16); the cue already had a memory 0.57
+  births by split: 3 (target cue 3, context cue 0); the cue already had a memory 1.00
+  registers in use by their main cue: context 16, target 10
+  counters: sibling_failures 72, sibling_new 8, sibling_existing 64, sibling_none 0, context_splits 3, evictions 0, outcome_lit_multi 83, outcome_lit_none 0

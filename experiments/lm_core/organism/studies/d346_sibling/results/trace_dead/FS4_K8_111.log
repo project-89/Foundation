@@ -1,0 +1,20 @@
+0/6144 in_use 2 sibling searches 0 splits 0 (0s)
+2000/6144 in_use 23 sibling searches 558 splits 1 (104s)
+4000/6144 in_use 23 sibling searches 1035 splits 1 (215s)
+6000/6144 in_use 23 sibling searches 1543 splits 1 (330s)
+trained {'context': 0.9884440104166666, 'target': 0.6764322916666666} (338s)
+== seed 111, K 8, per combo 384: trained {'context': 0.9884440104166666, 'target': 0.6764322916666666}, in use 23
+  quarter 1: rewarded 0.53, multi-lit 0.000, none-lit 0.001, in use 20, splits 1, sibling searches 464 (newborn 9, existing 452, none 3), answer rewrites 55
+  quarter 2: rewarded 0.69, multi-lit 0.047, none-lit 0.000, in use 23, splits 0, sibling searches 355 (newborn 1, existing 354, none 0), answer rewrites 30
+  quarter 3: rewarded 0.74, multi-lit 0.123, none-lit 0.000, in use 23, splits 0, sibling searches 374 (newborn 0, existing 373, none 1), answer rewrites 2
+  quarter 4: rewarded 0.75, multi-lit 0.173, none-lit 0.000, in use 23, splits 0, sibling searches 386 (newborn 0, existing 386, none 0), answer rewrites 0
+  existing siblings found: rewarded for this (cue, class) before 0.87, failed it before 1.00, own r here median -0.81
+  routed r at a sibling search: quantiles 10/50/90 -1.16 -0.82 -0.24; by kind: target 1571, context 8
+  routed target failures 1982: sibling searches 1571; of the rest, confident (>= 0.4) 0.41
+  target 8: last quarter rewarded 0.73, answered by 4 registers (per class 0: 1, 1: 2, 2: 4, 3: 1); memories rewarded for it 4
+    owned contexts per memory: median 2, max 2; purity (owned in one class) median 1.00, min 1.00; row length median 4.43
+  target 9: last quarter rewarded 0.76, answered by 5 registers (per class 0: 4, 1: 4, 2: 5, 3: 2); memories rewarded for it 5
+    owned contexts per memory: median 2, max 2; purity (owned in one class) median 1.00, min 1.00; row length median 4.15
+  births by race: 23 (target cue 9, context cue 14); the cue already had a memory 0.57
+  registers in use by their main cue: context 14, target 9
+  counters: sibling_failures 1679, sibling_new 10, sibling_existing 1565, sibling_none 4, context_splits 1, evictions 0, outcome_lit_multi 580, outcome_lit_none 0

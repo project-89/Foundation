@@ -12010,3 +12010,104 @@ So on the Gate the recency guard that keeps FG's R5 (d335; calibration 5 of 11.9
 failure back into a revision and left most learning searches alone. Candidate for the next arm (not registered): the
 sibling search requires the recency guard, as the split does. Unmeasured: how many K-context searches a recency guard
 would block (memories rewarded every ~12 trials should stay recent; early learning may not).
+
+## 11.119 The sibling search asks for a recent reward (d346b; committed before the run)
+
+**Why (Michael, 10-28: "work on those two", after 11.118's R5 trace).** On the Gate the sibling search took the
+changed rule of R5 for a new context: the sure memory kept its old answer, siblings took the trials, and the old answer
+came back after the restart. None of the 40 revision-phase sibling failures had a recent reward; 28 of 34 learning-phase
+ones did. The split already asks for a recent reward (11.103), which is why FG keeps R5. In the latent-cause picture:
+a memory that has been right lately and now fails is somewhere new; one that has not been right for a long time and now
+fails has met a changed world.
+
+**The mechanism (organism.py; default False, the code as built).** `sibling_recency` (needs split_recency "unit"): a
+sure slot's failure is about the context only while its reward trace is recent (above e^-1, as the split's guard). Then
+it may count as a sibling failure (the search runs) and its row may learn the failure. Otherwise the failure is the
+slot's own: its slow units take it as before (revision) and its row is left as it was. The helper `_reward_recent` is
+now shared with the split's guard (the same arithmetic). Physics: the reward trace is each slot's synaptic tag, struck
+at a reward and leaking in the trajectory's own time (11.103); no count, no record.
+Defaults bit-identical: FG and FS4 (option off), K = 8, seed 106, 6 per combination, 93f22a1b0's snapshot against this
+code: identical JSON (~/workspace/foundation-runs/bitid-d346b).
+
+**Smoke tests (development, seen BEFORE these expectations; not blind for the seeds named; logs in studies/d346_sibling/smoke_d346b, records in ~/workspace/foundation-runs/smoke-d346b).**
+- The Gate, the two seeds where d346's R5 failed (trace_r5.py): FS4R revision 1.00 and 0.83 after 10 trials, after the
+  restart new 1.00 and 0.92, old 0.00 and 0.12 (d346 FS4: 0.00 and 0.00, old back at 1.00); FS9R 0.21 and 1.00 (after
+  the restart new 1.00 on both). No sibling failure in any revision phase.
+- K = 32, seed 105, 128 per combination (diag_sib.py): FS4R targets by quarter 0.44, 0.84, 0.92, 0.96; 5 memories per
+  target (ideal 4), each owning 8 contexts of one class; 76 registers in use (65 hold context cues); 177 sibling
+  failures (the ideal's bound: 3K = 96 per target, 192 for the two). FS9R 0.27, 0.39, 0.48, 0.62; 7 and 8 memories per
+  target; 106 in use. FS9 without the guard (11.118's smoke, the same run length): 0.35, 0.56, 0.76, 0.88. The guard
+  helps FS4 and slows FS9.
+- K = 8, seed 111 (FS4's dead cells in d346; trace results/trace_dead: 1,571 routed sibling searches, the sibling found had always failed there,
+  own r -0.81, no newborn after the first half, so a marked sibling at 0.6 kept winning): FS4R by quarter 0.56, 0.85,
+  0.94, 1.00, exactly 4 memories per target (the Lean ideal), 377 sibling failures; FER (below) 0.74, 1.00, 1.00, 1.00,
+  5 per target, 72 sibling failures, none after the first quarter.
+
+**d346b (development, no claim; run_d346.sh with ARMS=arms_d346b.txt RES=results_d346b; judge_d346.py with the arms
+file; the rule, parts and seeds of d346 unchanged).** Arms (d346's BASE plus):
+- FS4R = FS4 + sibling_recency;
+- FS9R = FS9 + sibling_recency;
+- FER = FS9 + sibling_recency with gain_ramp 0.5: the drop comes in with the evidence (one delta write reads about
+  r -0.25 here, about 0.2 of the drop, gain 0.70; full at r <= -0.65, after several failures). Extinction deepens
+  with repeated errors; the arm asks whether a deep floor reached only by repeated failure keeps FS9's clean classes
+  with fewer memories. No K = 32 smoke for FER.
+The rule is 11.118's E1-E8 and its choice (highest K = 32 mean; within 0.01 fewer registers in use). If an arm is
+chosen, its fresh-seed test (d347) is written and committed before it runs; if none is, the failure is recorded as it
+fell and traced.
+Expectations beyond the rule: FS4R qualifies (R5 >= 3/4, K = 32 >= 0.85 on at least 3 of 4, K = 8 at least 3 of 4,
+in use about 80 at K = 32). FS9R's K = 32 mean below FS9's (0.895). FER: no dead cells (K = 8 >= 0.85 on 4 of 4) and
+fewer registers in use at K = 32 than FS9 (118-123). Measured, no expectation: at K = 32 seed 106, sibling failures
+against the ideal bound, memories per target, births by path (diag_sib.py, every arm).
+
+## 11.120 The transfer test: does one cue's learning about the contexts carry to another? (d348; committed before the run)
+
+**Why (Michael and Claude, 10-28 evening; 11.118's Reading, point 3).** The sibling search folds each target cue's
+memories into one per class, but every target cue discovers the classes on its own: target A's memories learn that
+contexts 2, 6, 10 ... belong together, and target B's learn it again. Learning then costs about contexts x cues; a
+learner that found the classes once and shared them would pay about contexts + cues. The brain shares them: stimuli
+that lead to the same outcomes come to be treated as equivalent, and what is learned about one transfers to the others
+(acquired equivalence, Honey & Hall 1989; hippocampus-dependent in people, Myers et al. 2003); orbitofrontal cortex
+holds a map of hidden task states (Wilson, Takahashi, Schoenbaum & Niv 2014); recalling an overlapping memory while
+learning a new one links them (integrative encoding, Shohamy & Wagner 2008). This section builds the test that says
+whether the organism shares, and measures today's organisms on it. The mechanism comes after.
+
+**The world (studies/d348_transfer/transfer_world.py).** The K-context world (make_context_world_k) with two changes:
+- FREE context answers: a context cue's own answer is drawn balanced within each class, so a context's own answer says
+  nothing about its class (in make_context_world_k context k answers k mod 4, which would let a learner group contexts
+  by what it said, a shortcut this test must not offer). Only the targets make contexts of a class "the same".
+- Target A is trained after every context; target B only after HALF the contexts of each of its classes (drawn per
+  seed), and is tested after the other half (B held out). B never wants A's answer in the same class (a derangement of
+  A's permutation), so copying A's answer cannot pass for transfer.
+- PARTITION "same": B's classes are A's. "other" (the control): B's classes are (k mod 4 + k div 4) mod 4, a partition
+  that mixes A's classes evenly, so nothing trained predicts B's held-out answers; a learner that carries A's classes
+  over is pushed below chance there.
+In a held-out context every B memory is unproven (its row has never read that context), so a learner whose memories
+learn each context separately should answer B there near chance. Learning: 384 pairs per trained combination, shuffled,
+reward only; evaluation with learning off, 24 pairs per combination, held-out ones included; nulls SHUFFLED and FROZEN as
+d326. A harness check (seed 101, K = 8, 4 per combination; not a result) ran end to end.
+
+**d348 (development, no claim; run_d348.sh, judge_d348.py, arms.txt; active-set simulation).** K = 8 (64 registers,
+bank 384, 384 pairs per trained combination, as d346's K = 8; at K = 16 FG needs about 700 pairs, d334): each class has
+2 contexts, so B is trained after one context of each class and tested after the other. PARTITION same and other,
+seeds 105-108 (new to this world). Arms: FG (the closed stage-2 organism, d336)
+and FS9R (11.119's sibling search with the recency guard, context gain 0.9). The rule, per arm:
+- T1 (no transfer today): "same" B held out <= 0.40 on every seed;
+- T2 (the control): "other" B held out <= 0.40 on every seed;
+- T3 (the test can speak): "same" A >= 0.85 and B trained >= 0.85 on at least 3 of 4 seeds;
+- T4 (B trained uses the context): "same" SHUFFLED and FROZEN B trained <= 0.40 wherever B trained >= 0.85.
+Expected: T1-T4 hold for both arms: today's organisms learn what they are taught and carry nothing to the held-out
+contexts. If T1 fails while T2 holds, an organism already shares something across cues, and that is traced before any
+mechanism is built. If T3 fails, the test cannot speak for that arm at K = 8.
+Reported, no rule: mean ("same" - "other") B held out; B held out by class; the registers answering B held out.
+
+**The mechanism to test next (not registered; for Michael).** The slots bank already makes the context "what is still
+ringing": each memory has its own row of bells, and the reading at a target's onset is which memories rang lately
+(11.96). Each memory's row W is its learned coupling FROM those bells. If that coupling also gently drives the memory
+while a context cue rings (sympathetic awakening), context 6 awakens target A's class-2 memory, whose own bells then
+ring into context 6's reading. B's class-2 memory, trained after contexts 2 and 14 where A's class-2 memory also rang,
+has bells of A's memory in its row, so it reads context 6 as its own without ever being trained there: the class
+becomes a chord shared by the cues. In the "other" partition the same awakening carries A's classes, which are wrong
+for B, so the control should fall below chance: the signature that separates transfer from a lucky shortcut. Physics:
+the row as a drive (the bank-to-memory coupling already in the body) and the lit-gated channel already in dynamics.py;
+nothing computed. First a feasibility check (does awakening the owners of a context during the context cue lift B held
+out in "same" and not in "other"), then the physical form.

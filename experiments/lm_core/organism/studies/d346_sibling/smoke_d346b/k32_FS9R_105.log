@@ -1,0 +1,22 @@
+0/8192 in_use 2 sibling searches 0 splits 0 (0s)
+2000/8192 in_use 90 sibling searches 93 splits 7 (140s)
+4000/8192 in_use 99 sibling searches 123 splits 12 (284s)
+6000/8192 in_use 102 sibling searches 146 splits 18 (438s)
+8000/8192 in_use 106 sibling searches 160 splits 20 (596s)
+trained {'context': 0.954833984375, 'target': 0.438720703125} (612s)
+== seed 105, K 32, per combo 128: trained {'context': 0.954833984375, 'target': 0.438720703125}, in use 106
+  quarter 1: rewarded 0.27, multi-lit 0.000, none-lit 0.000, in use 90, splits 7, sibling searches 94 (newborn 13, existing 80, none 1), answer rewrites 196
+  quarter 2: rewarded 0.39, multi-lit 0.000, none-lit 0.000, in use 99, splits 5, sibling searches 29 (newborn 1, existing 28, none 0), answer rewrites 113
+  quarter 3: rewarded 0.48, multi-lit 0.000, none-lit 0.000, in use 102, splits 6, sibling searches 25 (newborn 0, existing 25, none 0), answer rewrites 57
+  quarter 4: rewarded 0.62, multi-lit 0.000, none-lit 0.000, in use 106, splits 2, sibling searches 13 (newborn 0, existing 13, none 0), answer rewrites 58
+  existing siblings found: rewarded for this (cue, class) before 0.82, failed it before 0.93, own r here median -0.00
+  routed r at a sibling search: quantiles 10/50/90 -0.14 +0.00 +0.12; by kind: target 146, context 15
+  routed target failures 4593: sibling searches 146; of the rest, confident (>= 0.4) 0.33
+  target 32: last quarter rewarded 0.64, answered by 7 registers (per class 0: 7, 1: 7, 2: 7, 3: 7); memories rewarded for it 7
+    owned contexts per memory: median 7, max 8; purity (owned in one class) median 1.00, min 0.40; row length median 6.19
+  target 33: last quarter rewarded 0.60, answered by 9 registers (per class 0: 9, 1: 8, 2: 8, 3: 8); memories rewarded for it 8
+    owned contexts per memory: median 6, max 9; purity (owned in one class) median 1.00, min 0.33; row length median 5.75
+  births by race: 101 (target cue 13, context cue 88); the cue already had a memory 0.66
+  births by split: 5 (target cue 5, context cue 0); the cue already had a memory 1.00
+  registers in use by their main cue: context 88, target 17, none 1
+  counters: sibling_failures 161, sibling_new 14, sibling_existing 146, sibling_none 1, context_splits 20, evictions 0, outcome_lit_multi 2, outcome_lit_none 0

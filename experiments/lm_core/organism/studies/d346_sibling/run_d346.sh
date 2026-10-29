@@ -13,24 +13,26 @@ PY=/Users/parzival/.pyenv/versions/3.11.2/bin/python3
 KW=../d326_context_scale/context_world_k.py
 W=../d318_context/context_world.py
 CAPF=${CAPF:-/Users/parzival/workspace/foundation-runs/cap-d346}
+ARMS=${ARMS:-arms.txt}      # d346b: ARMS=arms_d346b.txt RES=results_d346b
+RES=${RES:-results}
 cap() { c=$(cat "$CAPF" 2>/dev/null); echo "${c:-6}"; }
 busy() { jobs -rp | wc -l | tr -d ' '; }
 BASE='"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false'
-mkdir -p results/kworld results/world results/gate results/diag
-echo "$(date '+%F %T') d346 starting"
+mkdir -p $RES/kworld $RES/world $RES/gate $RES/diag
+echo "$(date '+%F %T') d346 starting ($ARMS -> $RES)"
 todo=()
-for s in 105 106 107 108; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("K32|$arm|$s|$extra"); done < arms.txt; done
-while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("D32|$arm|106|$extra"); done < arms.txt
-for s in 105 106 111 112; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("K8|$arm|$s|$extra"); done < arms.txt; done
-for s in 105 106 107 108; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("W|$arm|$s|$extra"); done < arms.txt; done
+for s in 105 106 107 108; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("K32|$arm|$s|$extra"); done < "$ARMS"; done
+while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("D32|$arm|106|$extra"); done < "$ARMS"
+for s in 105 106 111 112; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("K8|$arm|$s|$extra"); done < "$ARMS"; done
+for s in 105 106 107 108; do while IFS='|' read -r arm extra; do [ -n "$arm" ] && todo+=("W|$arm|$s|$extra"); done < "$ARMS"; done
 for j in "${todo[@]}"; do
   IFS='|' read -r kind arm s extra <<< "$j"
   while [ "$(busy)" -ge "$(cap)" ]; do sleep 10; done
   case $kind in
-    K32) $PY $KW $s 32 results/kworld/${arm}_K32_$s.json 512 "{$BASE, $extra, \"registers\": 128, \"bank\": 768}" > results/kworld/${arm}_K32_$s.log 2>&1 & ;;
-    D32) $PY diag_sib.py $s 32 results/diag/${arm}_K32_$s 512 "{$BASE, $extra, \"registers\": 128, \"bank\": 768}" > results/diag/${arm}_K32_$s.log 2>&1 & ;;
-    K8)  $PY $KW $s 8 results/kworld/${arm}_K8_$s.json 384 "{$BASE, $extra, \"registers\": 64, \"bank\": 384}" > results/kworld/${arm}_K8_$s.log 2>&1 & ;;
-    W)   $PY $W $s 5.0 results/world/${arm}_$s.json -0.3 192 0.0 "{$BASE, $extra}" > results/world/${arm}_$s.log 2>&1 & ;;
+    K32) $PY $KW $s 32 $RES/kworld/${arm}_K32_$s.json 512 "{$BASE, $extra, \"registers\": 128, \"bank\": 768}" > $RES/kworld/${arm}_K32_$s.log 2>&1 & ;;
+    D32) $PY diag_sib.py $s 32 $RES/diag/${arm}_K32_$s 512 "{$BASE, $extra, \"registers\": 128, \"bank\": 768}" > $RES/diag/${arm}_K32_$s.log 2>&1 & ;;
+    K8)  $PY $KW $s 8 $RES/kworld/${arm}_K8_$s.json 384 "{$BASE, $extra, \"registers\": 64, \"bank\": 384}" > $RES/kworld/${arm}_K8_$s.log 2>&1 & ;;
+    W)   $PY $W $s 5.0 $RES/world/${arm}_$s.json -0.3 192 0.0 "{$BASE, $extra}" > $RES/world/${arm}_$s.log 2>&1 & ;;
   esac
   echo "$(date '+%F %T') started $kind $arm $s"
   sleep 2
@@ -43,13 +45,13 @@ while IFS='|' read -r arm extra; do
   [ -z "$arm" ] && continue
   CJ="$CJ\"$arm\": {$CORE, \"context_weight\": 5.0, \"context_split_bar\": -0.3, \"context_consistency\": 0.0, $BASE, $extra},"
   names="$names$arm,"
-done < arms.txt
+done < "$ARMS"
 CJ="${CJ%,}}"; names="${names%,}"
-echo "$CJ" > results/gate.config.json
-$PY ../../run_experiments.py --config-json "$CJ" --configs $names --parts life,controls --seeds 101,102,103,104 --workers "$(cap)" --out results/gate
-for a in ${names//,/ }; do echo "== $a"; $PY ../../run_experiments.py --config-json "$CJ" --score --configs $a --seeds 101,102,103,104 --out results/gate; done
+echo "$CJ" > $RES/gate.config.json
+$PY ../../run_experiments.py --config-json "$CJ" --configs $names --parts life,controls --seeds 101,102,103,104 --workers "$(cap)" --out $RES/gate
+for a in ${names//,/ }; do echo "== $a"; $PY ../../run_experiments.py --config-json "$CJ" --score --configs $a --seeds 101,102,103,104 --out $RES/gate; done
 echo "== the diagnostic records (K = 32, seed 106)"
-$PY diag_sib.py --summary results/diag/*_K32_106.json
+$PY diag_sib.py --summary $RES/diag/*_K32_106.json
 echo "== the rule (DESIGN 11.118)"
-$PY judge_d346.py results
+$PY judge_d346.py $RES "$ARMS"
 echo "$(date '+%F %T') d346 finished"

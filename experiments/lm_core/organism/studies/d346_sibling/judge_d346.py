@@ -14,7 +14,7 @@ Arms FS9 and FS4 (arms.txt). For each arm:
 An arm QUALIFIES if E1-E8 all hold. Among the qualifiers the one with the highest K = 32 mean target is chosen; within
 0.01, the one with the fewer registers in use at K = 32 (mean over seeds). If none qualifies, chosen.json says so.
 Reported, no rule: the multi-lit share of outcomes at K = 32, registers in use, the K = 8 and world means.
-usage: python3 judge_d346.py RESULTS_DIR"""
+usage: python3 judge_d346.py RESULTS_DIR [ARMS_FILE]   (d346b: arms_d346b.txt; the rule is unchanged)"""
 import json
 import os
 import sys
@@ -27,7 +27,7 @@ from lm_core.organism import gate  # noqa: E402
 rdir = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
 arms = []
-for line in open(os.path.join(here, "arms.txt")):
+for line in open(os.path.join(here, sys.argv[2] if len(sys.argv) > 2 else "arms.txt")):
     if line.strip():
         name, extra = line.rstrip("\n").split("|", 1)
         arms.append((name, json.loads("{" + extra + "}")))

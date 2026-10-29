@@ -509,6 +509,12 @@ ROW_RULES = ("rewarded", "contrastive", "delta")
 #   it was (d346 smoke: with "all", a context cue's memory still learning its answer marked each context it failed in
 #   as foreign, spares won those contexts, and the 32 context cues held 92 memories).
 ROW_FAILS = ("all", "sure")
+# `sibling_recency` (11.119; needs split_recency "unit"): a sure slot's failure is about the CONTEXT only while its
+#   reward trace is still recent (the split's recency guard of 11.103: above e^-1, the trace of a reward one time
+#   constant ago). Then it may count as a sibling failure and may write its row. Without a recent reward the failure is
+#   the slot's OWN (the rule changed): its slow units take it as before (revision), and its row is left as it was.
+#   d346's trace of the Gate's R5: none of 40 revision-phase sibling failures had a recent reward, 28 of 34 learning-
+#   phase ones did. False (as built): the sibling search and the row ignore the reward trace.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -796,6 +802,7 @@ class Organism:
     gain_ramp = None
     row_fail = "all"
     sure_line = PROTECT_ABOVE
+    sibling_recency = False
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -821,7 +828,7 @@ class Organism:
                  gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
                  split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
-                 gain_ramp=None, row_fail="all", sure_line=None):
+                 gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -968,6 +975,9 @@ class Organism:
             raise ValueError(f"row_fail must be one of {ROW_FAILS}, not {row_fail!r}")
         self.row_fail = row_fail
         self.sure_line = PROTECT_ABOVE if sure_line is None else float(sure_line)
+        if sibling_recency and split_recency != "unit":
+            raise ValueError("sibling_recency needs split_recency 'unit' (the reward trace)")
+        self.sibling_recency = bool(sibling_recency)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1117,6 +1127,8 @@ class Organism:
             for m in slots:                       # ROW_RULES above: a failure writes like a reward, with the other sign
                 if getattr(self, "row_fail", "all") == "sure" and c_before[m] < self.sure_line:
                     continue                      # ROW_FAILS above: an unsure slot's failure leaves its row
+                if getattr(self, "sibling_recency", False) and not self._reward_recent(m):
+                    continue                      # sibling_recency above: no recent reward, the failure is its own
                 self._context_write(m, -1.0)
                 self.filing.count_event("context_depressions")
         elif getattr(self, "context_depression", 0.0) > 0.0 and accepted and not rewarded:
@@ -1252,7 +1264,13 @@ class Organism:
         """gain_split "sibling": slot m is sure of its answer (confidence at least sure_line) and its row has not
         proven this context (the onset match below gain_bar)."""
         return (float(self.filing.confidence[m]) >= self.sure_line
-                and float(self._gain_match[m]) < self.gain_bar)
+                and float(self._gain_match[m]) < self.gain_bar
+                and (not getattr(self, "sibling_recency", False) or self._reward_recent(m)))
+
+    def _reward_recent(self, m):
+        """Slot m's reward trace (split_recency "unit", 11.103), leaking in the trajectory's time, is above e^-1."""
+        age = self.substrate.elapsed - float(self.body.reward_trace_t[m])
+        return float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau) > RECENCY_BAR
 
     def _slow_units_step(self, m, rewarded, cue, mask):
         """One slot's confidence and surprise through one outcome window (THE EVIDENCE GATE AS PHYSICS; THE SLOW UNITS'
@@ -1943,8 +1961,7 @@ class Organism:
         if self.split_recent is None:
             recent = True
         elif getattr(self, "split_recency", "clock") == "unit":     # the reward trace, leaking in time (11.103)
-            age = self.substrate.elapsed - float(self.body.reward_trace_t[m])
-            recent = float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau) > RECENCY_BAR
+            recent = self._reward_recent(m)
         else:
             recent = self._trials - self._last_rewarded.get(int(m), -10 ** 9) <= self.split_recent
         if not getattr(self, "split_records", True):
