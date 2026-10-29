@@ -12374,3 +12374,17 @@ still find its answer in each class from reward alone, and this organism needs d
 wrong tries (SharedSearchCost). The bottleneck for few-shot learning of new cues is answer learning, not context
 sharing. A transformer's in-context learning binds new answers in its activity (induction heads); the organism's
 analogue would be its working memory (the bank and the routed beat), not its slow writes. Next problem, not tonight's.
+
+**d351 Part A as it fell (claim bells k = 0.1; the judge prints the full rule when d351 ends).** FS9R_CB "same" B held
+out 0.802, 0.771, 0.510, 0.646 (mean 0.68; FS9R without, d348: 0.396, 0.354, 0.385, 0.281), "other" 0.219, 0.063,
+0.313, 0.188 (mean 0.20); A 0.92-0.99, B trained 0.95-1.00; nulls 0.17-0.27. FS4R_CB "same" 0.594, 0.490, 0.677, 0.729
+with B trained only 0.55-0.75 (FS4R learns B poorly in this world without the computed echo). E1 fails for both (no
+seed >= 0.85). The physical echo transfers (+0.13 to +0.42 over the same organism without it) but less than the
+computed echo (d350 FS9R_E10: 0.833, 0.958, 0.771) and the oracle (1.000). Reading: at k = 0.1 the claims hold about a
+fifth of the reading's power, against about a third to a half for the echo at b = 1.
+
+**d351b (development, no claim; committed before the run; run_d351b.sh, arms_sweep.txt).** The strength sweep: FS9R +
+claim_bells k = 0.15 and 0.2, the transfer world's "same" partition, seeds 105-108. The rule that picks the k for the
+fresh-seed claims (d353): among k in {0.1 (d351), 0.15, 0.2}, the highest mean "same" B held out over the four seeds,
+among those with A >= 0.95 and B trained >= 0.90 on at least 3 of 4 seeds. Expected: k = 0.2 lifts B held out toward the
+echo's (mean about 0.8) with A intact; if it costs A (k = 0.3 did on seed 101: A 0.77), k = 0.15.
