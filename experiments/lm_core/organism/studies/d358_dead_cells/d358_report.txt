@@ -1,0 +1,48 @@
+2026-10-29 08:26:29 d358 starting
+2026-10-29 08:26:29 started T FS4RX 105
+2026-10-29 08:26:31 started T FS4RX 106
+2026-10-29 08:26:33 started T FS4RX 107
+2026-10-29 08:26:35 started T FS4RX 108
+2026-10-29 08:26:37 started K FS4RX 431
+2026-10-29 08:26:39 started K FS4RX 434
+2026-10-29 08:26:41 started K FS4RX 435
+2026-10-29 08:26:43 started K FS4RX 437
+2026-10-29 08:31:46 started T FS4RD 105
+2026-10-29 08:31:48 started T FS4RD 106
+2026-10-29 08:32:00 started T FS4RD 107
+2026-10-29 08:32:12 started T FS4RD 108
+2026-10-29 08:33:24 started K FS4RD 431
+2026-10-29 08:33:26 started K FS4RD 434
+2026-10-29 08:33:28 started K FS4RD 435
+2026-10-29 08:33:40 started K FS4RD 437
+2026-10-29 08:37:03 started T FS4RXD 105
+2026-10-29 08:37:05 started T FS4RXD 106
+2026-10-29 08:37:17 started T FS4RXD 107
+2026-10-29 08:37:29 started T FS4RXD 108
+2026-10-29 08:40:02 started K FS4RXD 431
+2026-10-29 08:40:04 started K FS4RXD 434
+2026-10-29 08:40:16 started K FS4RXD 435
+2026-10-29 08:40:18 started K FS4RXD 437
+2026-10-29 08:46:50 runs done
+== the rule (DESIGN 11.130)
+FS4R (d357, d347): T B trained 0.750 0.750 0.750 0.688; A 0.719 0.990 1.000 0.984; K8 1.000 0.870 0.818 0.872
+== FS4RX
+  T: B trained 0.990 1.000 1.000 0.990; A 0.995 0.990 0.990 0.995; B held 0.344 0.271 0.240 0.354; B memories [4, 4, 5, 5]; dead B cells {105: [], 106: [], 107: [], 108: []}
+  K: targets 1.000 0.995 0.997 1.000; dead cells {431: [], 434: [], 435: [], 437: []}; memories per target max [6, 5, 5, 6]
+    T (B trained >= 0.90 and A >= 0.95 on >= 3/4): yes
+    K (targets >= 0.95 on >= 3/4, no dead cell): yes
+    FS4RX: PASSES
+== FS4RD
+  T: B trained 0.979 1.000 1.000 1.000; A 0.990 0.990 0.995 0.984; B held 0.385 0.333 0.292 0.385; B memories [4, 4, 4, 4]; dead B cells {105: [], 106: [], 107: [], 108: []}
+  K: targets 0.997 1.000 1.000 0.995; dead cells {431: [], 434: [], 435: [], 437: []}; memories per target max [6, 5, 5, 6]
+    T (B trained >= 0.90 and A >= 0.95 on >= 3/4): yes
+    K (targets >= 0.95 on >= 3/4, no dead cell): yes
+    FS4RD: PASSES
+== FS4RXD
+  T: B trained 1.000 1.000 1.000 0.990; A 0.969 0.974 0.995 0.984; B held 0.354 0.427 0.385 0.302; B memories [4, 5, 4, 5]; dead B cells {105: [], 106: [], 107: [], 108: []}
+  K: targets 0.995 0.995 0.997 0.984; dead cells {431: [], 434: [], 435: [], 437: []}; memories per target max [5, 6, 5, 8]
+    T (B trained >= 0.90 and A >= 0.95 on >= 3/4): yes
+    K (targets >= 0.95 on >= 3/4, no dead cell): yes
+    FS4RXD: PASSES
+passing arms: ['FS4RX', 'FS4RD', 'FS4RXD']
+2026-10-29 08:46:50 d358 finished

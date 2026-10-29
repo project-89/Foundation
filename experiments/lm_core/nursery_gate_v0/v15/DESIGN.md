@@ -12687,3 +12687,39 @@ Expected: X and XD pass (the ping-pong ends after at most 3 sibling failures per
 newborn takes the class); D passes more slowly (each sibling must fail twice in the context first). The risk for X
 alone: the newborn may keep losing ROUTING to the marked siblings at 0.6, so a spare is seated but the class stays dead;
 then T stays low with X and rises with D and XD.
+
+**d358 OUTCOME (08:46; development; judged once as committed; studies/d358_dead_cells/results, d358_report.txt): ALL
+THREE ARMS PASS.**
+
+| arm | T: B trained (105-108) | T: A | T: B memories | K = 8 (431, 434, 435, 437) | dead cells |
+|---|---|---|---|---|---|
+| FS4R (d357, d347) | 0.750 0.750 0.750 0.688 | 0.719 0.990 1.000 0.984 | 3 3 3 4 | 1.000 0.870 0.818 0.872 | one per seed but 431 |
+| FS4RX | 0.990 1.000 1.000 0.990 | 0.995 0.990 0.990 0.995 | 4 4 5 5 | 1.000 0.995 0.997 1.000 | none |
+| FS4RD | 0.979 1.000 1.000 1.000 | 0.990 0.990 0.995 0.984 | 4 4 4 4 | 0.997 1.000 1.000 0.995 | none |
+| FS4RXD | 1.000 1.000 1.000 0.990 | 0.969 0.974 0.995 0.984 | 4 5 4 5 | 0.995 0.995 0.997 0.984 | none |
+
+**Reading.** The dead classes were the recruitment race's. With marked siblings sitting it out (X) or silenced after
+repeated failures (D), every class gets its own memory (B keeps 4-5, one per class, against SiblingSearch's bound 4),
+B learns every trained context, and the dead cells of d347's fresh K = 8 seeds are gone. B held out without claim bells
+stays near chance (0.24-0.43): the fix restores learning, not sharing.
+
+## 11.131 The fixed sibling search, the full development battery (d359; committed before the run)
+
+**Arms:** d358's three (FS4RX, FS4RD, FS4RXD). Both options are local physics (X: the recruitment race's own quench,
+taken by each slot by its own row's drop while the recruitment broadcast lasts; D: the slot's own gain curve).
+**Part E (stage 2):** 11.118's E1-E8 by judge_d346.py, d346's runner, parts and seeds unchanged (K = 32 on 105-108 and
+the diagnostic run on 106; K = 8 on 105, 106, 111, 112; stage 2's world 105-108; the Gate 101-104). FS4R (d346b): K = 32
+0.898, 0.885, 0.963, 0.928; K = 8 0.966-1.000; world 1.000; Gate R1-R5 4/4, hops 1.000.
+**Part C (the shared context):** d353's C1-C6 by judge_d353.py on 4 seeds, d355's protocol (the transfer world 105-108,
+both partitions; the Gate 101-104), each arm with the repaired claim bells (k 0.15, claim_center "population") against
+itself without. FS4R (d357): C1, C2, C4 held; C3 (B trained 0.59-0.75), C5 (+0.15 on seed 108) and C6 (A after B
+0.979 against the 0.98 line) failed.
+**The rule.** An arm QUALIFIES if E1-E8 hold. The CHOSEN arm: among the qualifiers that also meet C1-C6, the highest
+K = 32 mean (within 0.01, the fewer registers in use, as 11.118). If no qualifier meets C1-C6, the highest-K = 32
+qualifier is chosen for stage 2 alone, and the shared-context claims wait (recorded as they fell, traced).
+**Then (written and committed before they run): d360, FRESH claims with the chosen arm.** Part S, the stage-2
+re-closure: 11.127's claims (S32, S8, C1-C5, C6 with the arm's physical forms) on seeds 451-458. Part C, the shared
+context: d353's C1-C6 on 8 seeds, on 441-448.
+Expected: E1-E8 hold for all three (X does nothing where readings never repeat, as in the Gate; D needs repeated
+failures in a repeated reading); K = 32 means above FS4R's 0.918 (d347's weak K = 32 cells look like the same defect);
+in Part C, C3 and C5 now hold, and C6's narrow line (A after B >= 0.98) is the one at risk.
