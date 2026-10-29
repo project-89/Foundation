@@ -12419,3 +12419,16 @@ Each line stands or falls on its own; all six is the full claim. Expected, from 
 (development: 0.90, 0.91, 0.63, 0.75 against 0.28-0.40 without); C3 at risk (seed 107's A 0.84 at k = 0.15); C6 at risk
 on R5 (FS9R's revision rung was weak in development with and without claim bells: d351 FS9R_CB R5 1/4).
 Runner: studies/d353_claims/run_d353.sh (transfer part, then the Gate), judge_d353.py, arms.txt.
+
+**d350 OUTCOME, Part A (01:51; recorded as it fell; development; studies/d350_echo/results/transfer). Parts B and C
+were NOT run:** at 00:40 the driver was set to stop after its transfer part (stop-d350-after-tw.log), so that the CPU
+went to the physical form (d351, 11.123) and to the many-cues world (d352, 11.124), which measure the same questions;
+the one newcue job that had started was killed at once. The computed echo (b = 1.0 unless named):
+- FS9R_E10: "same" B held out 0.833, 0.958, 0.771, 0.771; "other" 0.240, 0.135, 0.208, 0.021. E1 NO, E2 NO, E3 yes, E4 yes.
+- FS9R_E05: "same" 0.781, 0.792, 0.792, 0.958; "other" 0.208, 0.167, 0.292, 0.156. E1 NO, E2 NO, E3 yes, E4 yes.
+- FS4R_E10: "same" 0.885, 0.969, 0.771, 0.990 (mean 0.90); "other" 0.115, 0.188, 0.365, 0.083; B trained 1.000, 1.000,
+  0.812, 1.000. E1 YES, E2 NO, E3 NO (B trained 0.812 on 107), E4 yes.
+Against d348's FS9R without (0.28-0.40) and d349's oracle (1.000 on every seed): the learned echo recovers most of the
+oracle's transfer (FS4R_E10 within about 0.1 on average), and the control partition is below chance on average in
+every arm (the oracle's too) but not <= 0.15 on 3 of 4. The echo also lifts FS4R's own learning of B in this world
+(B trained 1.000 on three seeds, against 0.42-0.75 without and 0.55-0.75 with k = 0.1 claim bells).
