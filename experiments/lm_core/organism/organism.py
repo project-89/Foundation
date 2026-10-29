@@ -515,6 +515,14 @@ ROW_FAILS = ("all", "sure")
 #   the slot's OWN (the rule changed): its slow units take it as before (revision), and its row is left as it was.
 #   d346's trace of the Gate's R5: none of 40 revision-phase sibling failures had a recent reward, 28 of 34 learning-
 #   phase ones did. False (as built): the sibling search and the row ignore the reward trace.
+# `awaken` (11.120; context_mode "gain"; SCAFFOLD for a feasibility test, not physics yet): before each onset read,
+#   every slot whose row matches the bells ringing now (W.a above `awaken_bar`, default gain_bar) strikes its OWN bells,
+#   a fraction awaken x (W.a - bar) / (1 - bar) of a lit slot's strike (AWAKEN_STRIKE of the way to the ceiling, each
+#   bell keeping its phase). The owners of a context then ring into that context's reading, so contexts where the same
+#   memories answer come to read alike (the class as a chord shared by the cues; sympathetic awakening, reinstatement).
+#   The physical form: the row as a drive on the slot during the bells' ringing, the lit-gated channel doing the strike.
+#   0 (as built): nothing is struck.
+AWAKEN_STRIKE = 0.25        # a lit slot's strike moves its bells about this far toward the ceiling (BANK_CHANNEL)
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -803,6 +811,7 @@ class Organism:
     row_fail = "all"
     sure_line = PROTECT_ABOVE
     sibling_recency = False
+    awaken = 0.0
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -828,7 +837,7 @@ class Organism:
                  gain_dead=0.0, imprint="all", gain_split="recruit", row_rule="rewarded",
                  gain_up=0.0, fit_dead=0.0, failure_home="none", in_use_source="flag", split_room="evict",
                  split_no_room="halve", gain_bar=0.5, gain_neutral=0.85, row_rate=0.5, merge_rows="keep",
-                 gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False):
+                 gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -978,6 +987,10 @@ class Organism:
         if sibling_recency and split_recency != "unit":
             raise ValueError("sibling_recency needs split_recency 'unit' (the reward trace)")
         self.sibling_recency = bool(sibling_recency)
+        if awaken and context_mode != "gain":
+            raise ValueError("awaken needs context_mode 'gain' (the rows)")
+        self.awaken = float(awaken)
+        self.awaken_bar = None if awaken_bar is None else float(awaken_bar)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1801,6 +1814,8 @@ class Organism:
         gain 1 + context_gain x W.a; move the slow averages. With learning on, the reading is also the trial's
         eligibility tag."""
         sub, body = self.substrate, self.body
+        if getattr(self, "awaken", 0.0) > 0.0:
+            self._awaken_owners()                           # `awaken` above (11.120; scaffold)
         amp = np.abs(sub.bank_state[0])
         a = sub.context_read * (amp - sub.amp_mean)
         sub.amp_mean = sub.amp_mean + (amp - sub.amp_mean) / CONTEXT_ADAPT
@@ -1836,6 +1851,23 @@ class Organism:
         if learn:
             self._gain_tag = a
             self._context_tag = a
+
+    def _awaken_owners(self):
+        """`awaken` (11.120; scaffold): the slots whose rows match the bells now strike their own bells, by
+        awaken x (W.a - bar) / (1 - bar) of a lit slot's strike, each bell keeping its phase."""
+        sub, body = self.substrate, self.body
+        amp = np.abs(sub.bank_state[0])
+        a = sub.context_read * (amp - sub.amp_mean)
+        n = float(np.linalg.norm(a))
+        a = a / n if n > 0.0 else a
+        bar = self.gain_bar if self.awaken_bar is None else self.awaken_bar
+        s = np.clip((body.ctx_w @ a - bar) / (1.0 - bar), 0.0, 1.0) * self.awaken
+        if not np.any(s > 0.0):
+            return
+        self.filing.stats["awakenings"] = self.filing.stats.get("awakenings", 0) + int(np.sum(s > 0.0))
+        z = sub.bank_state[0]
+        target = BANK_CEILING * z / np.maximum(np.abs(z), 1e-300)
+        sub.bank_state[0] = z + (s[np.asarray(sub.bank_slot)] * AWAKEN_STRIKE) * (target - z)
 
     def _gain_write(self, m, scale=1.0, birth=False):
         """context_mode "gain": slot m's row learns from the trial's tag (own bells zeroed, unit length): a full imprint
