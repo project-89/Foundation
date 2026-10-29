@@ -11745,3 +11745,62 @@ what starts it. What differs before the fill is specialization. At K = 32 the wi
 81% at K = 8, where winners have |W| 0.77 and gain 1.11). The context is in the bank (clean, separable readings); FG's
 leaky rows and distance gain do not turn it into specialists when each memory meets many contexts. That is the change
 d345b tests: delta rows learn group membership from the same readings, and the bar gain reads it.
+
+**d345a, the fifth trace (K = 32, seed 105, exact kernel; finished 17:19).** The same picture as the active-set run of
+seed 105, larger in size: rewarded 0.37 before the fill; the bank fills at target trial 24,009 of 24,576 (the active-set
+run never filled: 92-94 of 128 in use at the end); before the fill, multi-lit 0.035 (active set 0.009), extra lit slots
+0.99 same-target siblings (H1 met), siblings at gain >= 1.0 0.33 (H2 not met), |W| < 0.6 0.91 (H4 met); routed slots
+gain 1.00, |W| 0.45. Bank readings: p99 overlap 0.047, own context closest on 0.97 of trials, class margins +0.78 to
++0.93. Quarter 4: multi-lit 0.164 exact, 0.031 active set. The active-set simulation keeps the reading but understates
+co-lighting late in training by about 4x on this seed; claims stay on the exact kernel (11.116).
+
+**d345b outcome (run-52b14e06d; judged by studies/d345_fold/judge_d345b.py; FBM K = 32 seed 108 and the four FGM runs
+still going).**
+
+| arm | targets | context cues | multi-lit / none-lit | memories for targets | splits / merges |
+|---|---|---|---|---|---|
+| FB, K = 32 (105-108) | 0.250, 0.251, 0.298, 0.250 | 0.26-0.29 | 0.54-0.61 / 0.20-0.26 | 50-52 (bank full) | 63,854-77,584 / 0 |
+| FBM, K = 32 (105-107) | 0.290, 0.273, 0.263 | 0.963-0.993 | 0.003-0.023 / 0 | 20, 8, 15 | 1,121-2,028 / 1,029-1,329 |
+| FB, K = 8 (105, 106, 111, 112) | 0.977, 0.992, 0.357, 0.992 | 1.0, 1.0, 0.84, 1.0 | 111: 0.26 / 0.08 | 10-12; 111: 50 | 28-47; 111: 6,654 / 0 |
+| FBM, K = 8 | 0.326, 0.326, 0.414, 0.299 | 1.0 | 0 / 0 | 9-11 | 252-323 / 222-296 |
+
+Against the expectations:
+- K = 32, no collapse on 3 of 4: FB 1 of 4 (NOT MET); FBM 3 of 3, but flat near chance from the start (0.35 in the
+  first eighth at best): it never learned, so there was nothing to collapse.
+- K = 32, multi-lit <= 0.05 on 3 of 4: FB 0 of 4 (NOT MET); FBM 3 of 3.
+- K = 32, targets >= 0.85 on 2 of 4: FB 0 of 4, FBM 0 of 3. NOT MET.
+- K = 32, context cues >= 0.95 on 3 of 4: FB 0 of 4 (NOT MET); FBM 3 of 3.
+- K = 32, FBM memories <= 16 on 3 of 4: 2 of 3 so far.
+- K = 8, no harm (mean within 0.05 of 0.977 and >= 0.85 on 3 of 4): FB mean 0.829, 3 of 4 (NOT MET: seed 111 storms);
+  FBM mean 0.341, 0 of 4 (NOT MET: the merge breaks K = 8).
+- FGM: pending.
+
+**Reading so far.** The fold as built FAILS. Two separate failures:
+- FB (delta rows + bar gain, no merge) storms: 64,000-78,000 splits at K = 32 (FG: 2,882-9,468 at 256 registers,
+  11.116), the bank fills, and context cues and targets both fall to chance. At K = 8 it matches FG on three seeds
+  (0.977-0.992) and storms on the fourth.
+- FBM's merge undoes every unfold. The smoke test of the diagnostic below (K = 8, seed 105, 24 per combination; seen
+  BEFORE this was written, so what follows is not blind) shows why: of 15 merges, 13 fold a register into a GENERALIST,
+  one memory per target rewarded in every class, whose stored answer is whatever it was last rewarded for (one
+  survivor's stored answer read 2, 2, 0, 3 at successive merges). The merge's same-answer test reads that momentary
+  answer, so a newborn specialist is folded back into the generalist whenever their answers happen to agree, and the
+  summed row then claims the newborn's contexts for the generalist. 11.117's design note ("two memories with the same
+  answer differ only in the contexts they claim") is false for a generalist. Wrong merges in the smoke test: 0.93.
+
+**d345c, the diagnosis (development, no claim; studies/d345_fold/diag_k.py, run_d345c.sh; active-set simulation;
+committed before the runs).** context_world_k.py's world, order and organism, learning only, with every split and
+merge recorded and each register's record of rewards and failures by (cue, class) since its birth. The wrappers read
+and never write: the smoke test's training numbers equal context_world_k.py's exactly. Runs, same seeds and lengths as
+d345b where noted, so each must reproduce d345b's training numbers:
+- FBM, K = 8, seed 105, 384 per combination (d345b trained target 0.3752);
+- FB, K = 8, seed 111, 384 (the storm; 0.3745); FB, K = 8, seed 105, 384 (the healthy reference; 0.8133);
+- FB, K = 32, seed 106, 128 per combination (the storm's onset; a different order from d345b's, so no match expected).
+Expectations:
+- H5 (the merge): at least half of FBM's merges are wrong: the merged register never rewarded, or the survivor a
+  generalist (rewarded in two or more classes of its cue), or the two rewarded for different (cue, class).
+- H6 (the storm repeats unfolds): in FB K = 8 seed 111 and FB K = 32, at least half the splits happen where another
+  register already owns this (cue, class) (row match >= the bar and rewarded for it).
+- H7 (the home gate feeds surprise): in the same runs, at least half the splits come from a parent whose row reads the
+  context as foreign (r <= -0.5, so h = 0: the failure leaves its confidence whole, and the surprise still rises by
+  that confidence; organism.py _slow_units_step).
+- In FB K = 8 seed 105: splits at most 50 (d345b: 38).
