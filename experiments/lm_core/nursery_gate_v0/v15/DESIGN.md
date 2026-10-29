@@ -12636,3 +12636,54 @@ judge_partA.txt, d349_report.txt).**
   target), with it 1.000 and 1.000 (the 2nd and 3rd; 4 and 5); FS9R without 0.683 (105; never; 8), with it 1.000 (the
   1st; 4). On the seeds run, a perfect class chord makes both organisms learn all 32 contexts, about twice as fast, with
   P2's line (<= 8 memories per target) met on every run: the ceiling a learned shared state could reach at 32.
+
+## 11.130 Dead classes: the recruitment race never seats a spare (d358: trace, then a screen committed before it runs)
+
+**Why.** Michael (10-29 morning): "push and then transfer and then the gap". d357: FS4R, the closed organism, learns B
+poorly in the transfer world (B trained 0.59-0.75 with or without claim bells), which caps its transfer. The same
+defect is in d347's fresh results: at K = 8 the three seeds below 0.995 (434, 435, 437: 0.870, 0.818, 0.872) each have
+exactly one dead (class, target) cell, and at K = 32 the residual error sits in a few weak cells (seed 433: class 0 of
+target 33 at 0.42).
+
+**Trace (diagnosis; studies/d358_dead_cells/trace_dead.py, read_dead.py, trace/).** The transfer world replayed trial
+by trial (with ORGANISM_SPARSE=reduced, as the runners: the replays equal the stored d357/d355 runs exactly), FS4R
+"same" on 105, 106, 107 and FS9R "same" on 106:
+- Every FS4R dead class has NO memory of its own: B ends with 3 memories for 4 classes. In the dead context the sibling
+  search fired 88-102 times (on sure, unproven, recent failures) and recruited an EXISTING sibling every time (87-101;
+  newborns there: 0). The three siblings took turns failing in the fourth class.
+- The stale failures there (sure, unproven, no recent reward: 39-59 per dead context) went to the slow units and opened
+  8-11 gates per run, wiping answers the siblings had right in their own classes (seed 107: B's context 2 trained at
+  0.93 in the second quarter, 0.52 and 0.35 in the last two).
+- FS9R (seed 106): one failure write takes a marked sibling's gain to 0.1, the recruitment race seats spares (1-2
+  newborns per context), B keeps 6 memories and learns every trained context (0.99).
+**Reading.** SiblingSearch.lean's ideal assumes "the marked sibling no longer answers there"; FS4's floor (1 - g = 0.6)
+breaks it in both races: in the recruitment race a marked sibling still beats the spares on its key, and in routing it
+still answers. This answers 11.118's open question ("in FS4's dead cells, is there a right sibling that loses, or
+none?"): none, and no spare is ever seated. FS9 and FER honor the assumption but lost the Gate's R5 (d346b), where a
+single failure costs a full drop.
+
+**Built (organism.py, 3e2696011; defaults bit-identical, checked on the stored FS4R transfer run (105, "same") and K = 8 run (434): evaluation and training curve equal).**
+- `recruit_exclude` "marked" (X): during a recruitment race each slot's excitability falls by BRANCH_QUENCH x its drop
+  (the bar rule's drop at this cue's onset), so siblings marked foreign here sit the race out and, once every sibling has
+  failed here, a spare is born into the context. Routing is unchanged. In a world whose readings never repeat (the
+  Gate's), no row stays marked from reading to reading, so X should do nothing there.
+- `deep_floor` (D; 0.1, deep_bar 0.6, deep_ramp 0.2): past the floor's corner the gain keeps falling with the row's
+  evidence. One failure write from a neutral row (W.a = -0.5) keeps FS4's 0.6 (a single error forgiven); two (-0.75)
+  give about 0.22; three (-0.875) 0.1; a success in between lifts the row back. Extinction deepening with repeated errors
+  (11.118's suppression-depth note), on the drop side only (FER also widened the lift).
+
+**d358 screen (development, no claim; studies/d358_dead_cells/run_d358.sh, judge_d358.py, arms.txt).** Arms: FS4RX
+(FS4R + X), FS4RD (FS4R + D), FS4RXD (both).
+- Part T: the transfer world "same", K = 8, 384 per trained combination, seeds 105-108, no claim bells (FS4R: B trained
+  0.750, 0.750, 0.750, 0.688; A 0.719, 0.990, 1.000, 0.984).
+- Part K: the K-context world, K = 8 (64 registers, bank 384, 384 per combination), seeds 431, 434, 435, 437 (d347's
+  fresh seeds, now seen: three with a dead cell, 431 without; FS4R: 1.000, 0.870, 0.818, 0.872).
+The rule: an arm PASSES if (T) B trained >= 0.90 and A >= 0.95 on at least 3 of 4, and (K) targets >= 0.95 on at least
+3 of 4 with no dead (class, target) cell (cell mean <= 0.25) on any seed. Every passing arm goes to the full development
+battery (d359, written and committed before it runs: K = 32, the Gate, stage 2's world, and the transfer world with the
+repaired claim bells), whose rule picks one for the fresh-seed claims. If none passes, it is recorded as it fell and
+traced.
+Expected: X and XD pass (the ping-pong ends after at most 3 sibling failures per context, SiblingSearch's bound, and the
+newborn takes the class); D passes more slowly (each sibling must fail twice in the context first). The risk for X
+alone: the newborn may keep losing ROUTING to the marked siblings at 0.6, so a spare is seated but the class stays dead;
+then T stays low with X and rises with D and XD.
