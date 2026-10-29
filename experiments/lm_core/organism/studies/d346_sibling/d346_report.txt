@@ -1,0 +1,146 @@
+2026-10-28 19:54:53 d346 starting
+2026-10-28 19:54:53 started K32 FS9 105
+2026-10-28 19:54:55 started K32 FS4 105
+2026-10-28 19:54:57 started K32 FS9 106
+2026-10-28 19:54:59 started K32 FS4 106
+2026-10-28 19:55:01 started K32 FS9 107
+2026-10-28 19:55:03 started K32 FS4 107
+2026-10-28 20:39:20 started K32 FS9 108
+2026-10-28 20:40:52 started K32 FS4 108
+2026-10-28 20:43:35 started D32 FS9 106
+2026-10-28 20:44:07 started D32 FS4 106
+2026-10-28 20:46:59 started K8 FS9 105
+2026-10-28 20:49:11 started K8 FS4 105
+2026-10-28 20:53:44 started K8 FS9 106
+2026-10-28 20:55:26 started K8 FS4 106
+2026-10-28 21:00:49 started K8 FS9 111
+2026-10-28 21:02:11 started K8 FS4 111
+2026-10-28 21:07:33 started K8 FS9 112
+2026-10-28 21:08:36 started K8 FS4 112
+2026-10-28 21:14:18 started W FS9 105
+2026-10-28 21:15:00 started W FS4 105
+2026-10-28 21:15:12 started W FS9 106
+2026-10-28 21:15:54 started W FS4 106
+2026-10-28 21:16:07 started W FS9 107
+2026-10-28 21:16:49 started W FS4 107
+2026-10-28 21:17:01 started W FS9 108
+2026-10-28 21:17:43 started W FS4 108
+2026-10-28 21:28:03 worlds done
+16 jobs, 0 already done, 16 to run, 6 workers
+done FS4_R64_W64_controls_101.json (35.0s)
+done FS9_R64_W64_controls_101.json (35.3s)
+done FS9_R64_W64_controls_104.json (36.0s)
+done FS4_R64_W64_controls_102.json (36.3s)
+done FS9_R64_W64_controls_102.json (36.4s)
+done FS9_R64_W64_controls_103.json (36.7s)
+done FS4_R64_W64_controls_103.json (35.7s)
+done FS4_R64_W64_controls_104.json (35.5s)
+done FS9_R64_W64_life_101.json (90.0s)
+done FS9_R64_W64_life_104.json (89.8s)
+done FS9_R64_W64_life_102.json (94.0s)
+done FS9_R64_W64_life_103.json (94.9s)
+done FS4_R64_W64_life_101.json (89.0s)
+done FS4_R64_W64_life_102.json (89.7s)
+done FS4_R64_W64_life_103.json (85.4s)
+done FS4_R64_W64_life_104.json (85.3s)
+summary (mean [min-max] over seeds):
+  FS4 controls                       4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.255 [0.201-0.340]
+  FS4 life                           4 seeds  A_after_A 0.984 [0.958-1.000]  A_after_B 0.998 [0.993-1.000]
+  FS9 controls                       4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.292 [0.215-0.354]
+  FS9 life                           4 seeds  A_after_A 0.943 [0.896-0.986]  A_after_B 0.983 [0.958-1.000]
+== FS9
+== FS9 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 0/4 seeds pass -> fails
+  life: A [0.9, 0.94, 0.95, 0.99] after restart [0.91, 0.98, 0.99, 0.98] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [0.96, 0.94, 0.94, 0.88] A after B [0.99, 0.98, 0.96, 1.0]
+        revise new [0.21, 0.5, 0.62, 0.0] others [0.04, 0.03, 0.05, 0.07] after restart new [0.21, 0.33, 0.54, 1.0] old [0.42, 0.21, 0.25, 1.0]
+        chain in life direct [0.26, 0.06, 0.08, 0.44] hop [0.8, 0.8, 0.54, 0.5]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.26, 0.22, 0.33, 0.35] shuffled B [0.17, 0.26, 0.44, 0.28]
+== FS4
+== FS4 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 1/4 seeds pass -> fails
+  life: A [0.99, 0.99, 0.96, 1.0] after restart [1.0, 0.97, 0.97, 0.99] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [0.99, 1.0, 0.99, 0.99] A after B [1.0, 0.99, 1.0, 1.0]
+        revise new [0.12, 0.79, 0.0, 0.0] others [0.01, 0.02, 0.03, 0.01] after restart new [0.29, 0.75, 0.0, 0.0] old [0.62, 0.04, 1.0, 1.0]
+        chain in life direct [0.04, 0.02, 0.03, 0.42] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.21, 0.2, 0.27, 0.34] shuffled B [0.17, 0.24, 0.28, 0.12]
+== the diagnostic records (K = 32, seed 106)
+== seed 106, K 32, per combo 512: trained {'context': 0.99066162109375, 'target': 0.918731689453125}, in use 84
+  quarter 1: rewarded 0.76, multi-lit 0.032, none-lit 0.000, in use 83, splits 13, sibling searches 741 (newborn 23, existing 713, none 5), answer rewrites 166
+  quarter 2: rewarded 0.98, multi-lit 0.169, none-lit 0.000, in use 83, splits 1, sibling searches 4 (newborn 0, existing 4, none 0), answer rewrites 10
+  quarter 3: rewarded 0.97, multi-lit 0.166, none-lit 0.000, in use 83, splits 1, sibling searches 3 (newborn 0, existing 3, none 0), answer rewrites 28
+  quarter 4: rewarded 0.97, multi-lit 0.181, none-lit 0.001, in use 84, splits 0, sibling searches 19 (newborn 0, existing 19, none 0), answer rewrites 43
+  existing siblings found: rewarded for this (cue, class) before 0.91, failed it before 0.97, own r here median -0.27
+  routed r at a sibling search: quantiles 10/50/90 -0.72 -0.13 +0.08; by kind: target 712, context 55
+  routed target failures 2659: sibling searches 754; of the rest, confident (>= 0.4) 0.58
+  target 32: last quarter rewarded 0.96, answered by 8 registers (per class 0: 6, 1: 7, 2: 7, 3: 8); memories rewarded for it 7
+    owned contexts per memory: median 8, max 8; purity (owned in one class) median 1.00, min 0.57; row length median 8.06
+  target 33: last quarter rewarded 0.98, answered by 6 registers (per class 0: 5, 1: 5, 2: 6, 3: 3); memories rewarded for it 5
+    owned contexts per memory: median 8, max 8; purity (owned in one class) median 1.00, min 1.00; row length median 8.19
+  births by race: 77 (target cue 5, context cue 72); the cue already had a memory 0.56
+  births by split: 7 (target cue 7, context cue 0); the cue already had a memory 1.00
+  registers in use by their main cue: context 71, target 12, none 1
+  counters: sibling_failures 814, sibling_new 23, sibling_existing 739, sibling_none 5, context_splits 15, evictions 0, outcome_lit_multi 6325, outcome_lit_none 0
+== seed 106, K 32, per combo 512: trained {'context': 0.985809326171875, 'target': 0.857025146484375}, in use 118
+  quarter 1: rewarded 0.62, multi-lit 0.007, none-lit 0.000, in use 112, splits 10, sibling searches 420 (newborn 47, existing 361, none 12), answer rewrites 368
+  quarter 2: rewarded 0.92, multi-lit 0.182, none-lit 0.000, in use 116, splits 4, sibling searches 22 (newborn 0, existing 21, none 1), answer rewrites 64
+  quarter 3: rewarded 0.95, multi-lit 0.256, none-lit 0.000, in use 118, splits 2, sibling searches 7 (newborn 1, existing 5, none 1), answer rewrites 35
+  quarter 4: rewarded 0.95, multi-lit 0.244, none-lit 0.000, in use 118, splits 4, sibling searches 2 (newborn 0, existing 2, none 0), answer rewrites 58
+  existing siblings found: rewarded for this (cue, class) before 0.82, failed it before 0.93, own r here median -0.02
+  routed r at a sibling search: quantiles 10/50/90 -0.13 -0.02 +0.10; by kind: target 359, context 92
+  routed target failures 4676: sibling searches 395; of the rest, confident (>= 0.4) 0.57
+  target 32: last quarter rewarded 0.95, answered by 11 registers (per class 0: 9, 1: 9, 2: 10, 3: 11); memories rewarded for it 10
+    owned contexts per memory: median 8, max 8; purity (owned in one class) median 1.00, min 0.60; row length median 8.64
+  target 33: last quarter rewarded 0.95, answered by 9 registers (per class 0: 9, 1: 9, 2: 9, 3: 9); memories rewarded for it 9
+    owned contexts per memory: median 8, max 8; purity (owned in one class) median 1.00, min 0.62; row length median 8.30
+  births by race: 115 (target cue 17, context cue 98); the cue already had a memory 0.70
+  births by split: 3 (target cue 3, context cue 0); the cue already had a memory 1.00
+  registers in use by their main cue: context 97, target 20, none 1
+  counters: sibling_failures 493, sibling_new 48, sibling_existing 389, sibling_none 14, context_splits 20, evictions 0, outcome_lit_multi 7008, outcome_lit_none 0
+== the rule (DESIGN 11.118)
+== FS9
+  K = 32 targets 0.770 0.958 0.903 0.950 (mean 0.895); shuffled 0.24 0.25 0.25 0.25; frozen 0.25 0.26 0.24 0.25
+    memories per target (max of the two) 13 10 11 9; context cues 0.998 0.999 0.995 0.999; in use 123 118 121 123; multi-lit 0.093 0.107 0.099 0.090
+    seed 105 eighths 0.42 0.77 0.86 0.84 0.90 0.90 0.89 0.79 COLLAPSE
+    seed 106 eighths 0.45 0.78 0.90 0.94 0.93 0.96 0.94 0.96
+    seed 107 eighths 0.52 0.78 0.88 0.89 0.90 0.91 0.92 0.91
+    seed 108 eighths 0.40 0.73 0.86 0.87 0.91 0.93 0.92 0.94
+  K = 8 targets 0.995 0.995 0.992 0.995 (mean 0.994)
+  world targets 1.000 1.000 1.000 1.000, P/Q min 1.000, nulls max 0.510
+  Gate R1-R5 [4, 4, 4, 4, 0]/4, A after B min 0.958, hops min 0.500, largest control 0.444
+    E1 K = 32 targets >= 0.85 on >= 3/4: yes
+    E2 K = 32 shuffled and frozen <= 0.40 where targets >= 0.85: yes
+    E3 K = 32 memories per target <= 16 every seed: yes
+    E4 K = 32 no collapse: NO
+    E5 K = 32 context cues >= 0.95 every seed: yes
+    E6 K = 8 targets >= 0.85 on >= 3/4: yes
+    E7 world targets >= 0.85 on >= 3/4, P/Q >= 0.95 every seed, nulls <= 0.70: yes
+    E8 Gate R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55: NO
+== FS4
+  K = 32 targets 0.872 0.988 0.958 0.954 (mean 0.943); shuffled 0.24 0.25 0.25 0.25; frozen 0.25 0.25 0.25 0.25
+    memories per target (max of the two) 8 7 6 7; context cues 1.000 1.000 1.000 0.999; in use 84 84 81 81; multi-lit 0.104 0.097 0.076 0.089
+    seed 105 eighths 0.53 0.91 0.96 0.97 0.98 0.96 0.98 0.96
+    seed 106 eighths 0.64 0.88 0.97 0.98 0.97 0.97 0.96 0.98
+    seed 107 eighths 0.72 0.98 0.99 0.99 0.97 0.99 0.99 0.99
+    seed 108 eighths 0.62 0.95 0.98 0.99 0.98 0.98 0.98 0.95
+  K = 8 targets 0.862 0.992 0.742 0.836 (mean 0.858)
+  world targets 1.000 1.000 1.000 1.000, P/Q min 1.000, nulls max 0.521
+  Gate R1-R5 [4, 4, 4, 4, 1]/4, A after B min 0.993, hops min 1.000, largest control 0.340
+    E1 K = 32 targets >= 0.85 on >= 3/4: yes
+    E2 K = 32 shuffled and frozen <= 0.40 where targets >= 0.85: yes
+    E3 K = 32 memories per target <= 16 every seed: yes
+    E4 K = 32 no collapse: yes
+    E5 K = 32 context cues >= 0.95 every seed: yes
+    E6 K = 8 targets >= 0.85 on >= 3/4: NO
+    E7 world targets >= 0.85 on >= 3/4, P/Q >= 0.95 every seed, nulls <= 0.70: yes
+    E8 Gate R1-R4 4/4, R5 >= 3/4, A after B >= 0.98, hops >= 0.85, controls <= 0.55: NO
+CHOICE: {"chosen": null, "qualifiers": []}
+2026-10-28 21:31:37 d346 finished

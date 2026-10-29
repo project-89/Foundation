@@ -11939,3 +11939,74 @@ fresh-seed test (d347) is written and committed before it runs; if none is, the 
 traced.
 Measured, no expectation: at K = 32 seed 106, sibling-search failures on target trials per target cue against the ideal
 3K = 96, memories per target against 4, owned contexts per memory and their class purity, the births by path.
+
+**d346 OUTCOME (2026-10-28 21:31; recorded as it fell): NO ARM QUALIFIES (chosen.json: none). Development; no claim.**
+studies/d346_sibling/results (snapshot run-93f22a1b0), d346_report.txt.
+
+| | K = 32 targets (105-108) | mem/target | in use | K = 8 targets (105, 106, 111, 112) | world | Gate | fails |
+|---|---|---|---|---|---|---|---|
+| FS9 | 0.770 0.958 0.903 0.950 (0.895) | 13 10 11 9 | 123 118 121 123 | 0.995 0.995 0.992 0.995 | 1.000 x4, nulls <= 0.51 | R1-R4 4/4, R5 0/4, A after B min 0.958, hops min 0.50 | E4, E8 |
+| FS4 | 0.872 0.988 0.958 0.954 (0.943) | 8 7 6 7 | 84 84 81 81 | 0.862 0.992 0.742 0.836 | 1.000 x4, nulls <= 0.52 | R1-R4 4/4, R5 1/4, A after B min 0.993, hops 1.000 | E6, E8 |
+
+- E1, E2, E3, E5, E7 met by both arms. K = 32 shuffled and frozen 0.24-0.26 on every seed; context cues >= 0.995.
+  First learning at K = 32 in v15 (d345b 0 of 12 above 0.30; FG collapsed in d338-d344).
+- E4 (FS9): seed 105 (the seed seen in the smoke tests) eighths 0.42 0.77 0.86 0.84 0.90 0.90 0.89 0.79: the last
+  eighth 0.111 below the best (line 0.10). The other three seeds rise to the end.
+- E6 (FS4): each miss is one whole (class, target) cell left wrong while the rest are near 1: K = 8 seed 111 class 2 at
+  0 for both targets, seed 112 contexts 3 and 7 (class 3) at 0 for target 8, seed 105 contexts 2 and 6 at 0.04/0.00 for
+  target 8; at K = 32 seed 105 class 2 of target 33 at 0.14 (the 0.872), seed 107 class 3 of target 32 at 0.74. FS9
+  has no such cells (K = 8 0.99 on all four). Reading (untested): FS4's floor of 0.6 lets a memory marked foreign keep
+  winning its class, which breaks the Lean ideal's assumption that a marked sibling no longer answers there.
+- E8 (both): R5 is the failure the preregistration named. The revised cue's new answer after 10 trials: FS9 0.21 0.50
+  0.62 0.00, FS4 0.12 0.79 0.00 0.00 (FG 4/4 on these seeds, d335). With more practice it is learned (after 40:
+  FS9 0.92 0.62 0.88 0.96, FS4 0.96 0.96 0.96 1.00), but after delay and restart the OLD answer returns where the new
+  one was not yet learned (FS4 103 and 104: old 1.00, new 0.00; FS9 104 both 1.00). The search treats the changed rule
+  as a new context: the sure memory keeps its answer, a sibling takes the trials (Gate lives: 4-24 sibling failures,
+  1-13 newborns), and the old memory comes back after the restart, the shape of extinction and spontaneous recovery
+  (OSCILLATORY_BIOLOGY Lesson 11; Bouton 2004). Same family as FGS's R5 2/4 (d335: splitting on a foreign crossing
+  without the recency guard). Others' change 0.011-0.072 (unharmed). FS9 also misses A after B (0.958) and the hop
+  line (0.50-0.80); FS4 holds both.
+- Measured, no expectation (K = 32 seed 106, diag_sib.py):
+  - FS4: target memories 7 and 5 (ideal 4); every target memory owns a median of 8 contexts (one class), purity median
+    1.00 (min 0.57); routed target sibling searches 712 against the ideal 3K = 96 per cue (192 for the two), 741 of
+    them in the first quarter; the existing sibling found had been rewarded for that (cue, class) before in 0.91 of
+    searches; registers by main cue: context cues 71, targets 12; race births 77 (72 for context cues, 0.56 for a cue
+    that already had a memory).
+  - FS9: target memories 10 and 9; owned median 8, purity median 1.00 (min 0.60); routed target sibling searches 359;
+    the sibling found had been rewarded there before in 0.82; registers by main cue: context cues 97, targets 20; race
+    births 115 (98 for context cues, 0.70 for a cue that already had a memory). Answer rewrites in the last quarter 58
+    (FS4 43).
+  - Both arms fold as the Lean ideal says the search should (one class per target memory), at 1.3-2.5 times its memory
+    count and about 2-4 times its search cost; the bank's pressure comes from context cues (71 and 97 registers for 32
+    cues), not targets.
+
+**Reading (Michael and Claude, 10-28 evening; for the next design, nothing registered).** The sibling search is the
+brain's exception memory: a contradicted sure memory is kept and a context-bound sibling takes over (extinction,
+latent-cause models), and the organism now shows both of that rule's signatures: it learns K = 32, and on the Gate a
+changed rule behaves like extinction, with the old answer returning after a restart. Three things follow.
+1. The open question is the latent-cause one: is a failure a NEW CONTEXT (search for a sibling) or a CHANGED RULE
+   (revise in place)? "Row not proven here" answers it for the K-context world but not for the Gate, where the bank's
+   reading varies from trial to trial and seldom reads as proven. A cue for "rule changed": failures where the memory
+   HAS been right (its proven contexts) should revise; failures only where it has not should search.
+2. Suppression depth: FS4's dead cells say a marked memory must stop answering; FS9's duplicates say a single failure
+   should not cost a full drop. Extinction deepens with repeated errors; a wide gain_ramp (a light drop on the first
+   failure, full after repeats) is the existing knob for it. Trace first: in FS4's dead cells, is there a right
+   sibling that loses, or none?
+3. Scaling: each target cue rediscovers the class structure, so cost grows as contexts x cues; the brain shares it
+   across cues (acquired equivalence; task-state maps). The oscillator form: a memory's ringing feeds back into the
+   bank, so contexts where the same memories answer come to ring alike and the class becomes a shared chord
+   (reinstatement, integrative encoding). Test: train target B in half of each class's contexts and test it in the
+   other half (the current organism should sit near chance there; a shared-state organism should transfer).
+
+**Trace R5 (diagnosis only; the verdict stands; studies/d346_sibling/trace_r5.py, results/trace_r5; worktree code at
+93f22a1b0, active-set simulation).** gate.part_life for FS4 and FS9, seeds 103 and 104, with every sibling failure
+logged by phase and with the split's recency guard (11.103: reward trace above e^-1) evaluated but not applied. The
+runs reproduce d346's lives (FS4 103 and 104: new 0.00, after restart old 1.00).
+- In the revision (the 10 trials and the 20/40 practice copies): FS4 16 and 15 sibling failures, FS9 7 and 2, NONE
+  with a recent reward trace (0 of 40); the failing memory's onset match r median -0.56 and -0.63 for FS4 (its own
+  delta row, written by the first failures, now reads the Gate's context as foreign), confidence median 0.70-1.00.
+- In learning (A and B): FS4 6 of 8 recent, FS9 22 of 27 recent.
+So on the Gate the recency guard that keeps FG's R5 (d335; calibration 5 of 11.98) would have turned every revision
+failure back into a revision and left most learning searches alone. Candidate for the next arm (not registered): the
+sibling search requires the recency guard, as the split does. Unmeasured: how many K-context searches a recency guard
+would block (memories rewarded every ~12 trials should stay recent; early learning may not).
