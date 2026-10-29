@@ -589,6 +589,21 @@ RECRUIT_EXCLUDES = ("none", "marked")
 #   surprise, as the graded rate (GradedRate.lean). d361's trace: the sibling search needs a sure slot (two rewards in a
 #   row), so a new cue's first memory answers every class unsure, its failures stay its own, and its row, written only
 #   by rewards, takes the reading's common part and proves every context (the generalist).
+# `boost_scope` (d366; "lit" as built): WHOSE PLASTICITY THE BOOST RAISES. "lit": with write_target "lit" a rewarded
+#   write goes to every lit register at one rate, and the counted boost is decided by the routed register alone, so a
+#   register that owes boosted writes (after its gate opened, or born open) raises the write of every register lit with
+#   it, old memories included (counted as "boost_spill"). "own": each lit register's share of the write is boosted only
+#   if that register itself owes boosted writes (and only its own count falls). The boost is a property of a slot's own
+#   slow-unit state (the opened state), so it scales that slot's own plasticity. d365: born open costs the oldest cue
+#   (its own registers' answers rewritten while later cues are learned); the spill is the candidate (11.137).
+BOOST_SCOPES = ("lit", "own")
+# `surprise_tau` (d366; None as built): THE SURPRISE UNIT LEAKS IN TIME. As built the surprise unit leaks per event
+#   (s -> 0.8 s + c at each failure, 0 at a reward), so two failures of a sure slot open its gate (1.0 + 0.8 > 1.2) however
+#   far apart they come. With surprise_tau (in presentations), the unit also decays as exp(-dt / tau) over the
+#   trajectory's time since the slot's last outcome, like the reward trace: failures in quick succession (a changed
+#   rule, the Gate's revision) still open the gate; sporadic failures many presentations apart do not add up. d365's
+#   trace: the oldest cue is lost when its sure memories, rehearsed less than once per block late in the life, fail twice
+#   sporadically (median 29-38 recorded trials apart under born open) and the gate wipes them past relearning.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -887,6 +902,8 @@ class Organism:
     deep_floor = None
     born_open = False
     first_sure = False
+    boost_scope = "lit"
+    surprise_tau = None
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -915,7 +932,7 @@ class Organism:
                  gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
                  class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot",
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
-                 first_sure=False):
+                 first_sure=False, boost_scope="lit", surprise_tau=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1098,6 +1115,12 @@ class Organism:
         if first_sure and (split_recency != "unit" or split_recent is None):
             raise ValueError("first_sure needs split_recency 'unit' and a split_recent time (the slot's reward trace)")
         self.first_sure = bool(first_sure)
+        if boost_scope not in BOOST_SCOPES or (boost_scope == "own" and boost_rule != "count"):
+            raise ValueError(f"boost_scope must be one of {BOOST_SCOPES} ('own' needs boost_rule 'count')")
+        self.boost_scope = boost_scope
+        if surprise_tau is not None and (evidence != "physical" or not surprise_tau > 0.0):
+            raise ValueError("surprise_tau needs evidence 'physical' and a positive time (in presentations)")
+        self.surprise_tau = None if surprise_tau is None else float(surprise_tau)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1410,6 +1433,12 @@ class Organism:
         split (the trial's learning then acts on it), else None."""
         f = self.filing
         c, s = float(f.confidence[m]), float(f.surprise[m])
+        if getattr(self, "surprise_tau", None) is not None:      # `surprise_tau` above (d366): the unit leaks in time
+            if getattr(self, "_surprise_t", None) is None:
+                self._surprise_t = np.full(self.body.registers, float(self.substrate.elapsed))
+            dt = float(self.substrate.elapsed) - float(self._surprise_t[m])
+            s *= math.exp(-max(dt, 0.0) / (self.surprise_tau * PRESENTATION_TU))
+            self._surprise_t[m] = float(self.substrate.elapsed)
         h = self._home(m)
         if rewarded:
             rate = CONF_RATE
@@ -1475,15 +1504,19 @@ class Organism:
             return
         cue, mask, target_code = np.atleast_2d(cue), np.atleast_2d(mask), np.atleast_2d(target_code)
         rate = self.learning_rate * (1.0 if after_success else RATE_AFTER_FAILURE)
+        own = getattr(self, "boost_scope", "lit") == "own" and self.write_target == "lit"   # `boost_scope` above
+        boosted = False
         if self.surprise_boost != 1.0 and getattr(self, "boost_rule", "count") == "confidence":
             # graded by the register's uncertainty (BOOST_RULES above): rate x (1 + (boost - 1)(1 - c))
             c = 0.0 if self.filing.confidence is None else float(self.filing.confidence[int(self.current_register)])
             rate *= 1.0 + (self.surprise_boost - 1.0) * (1.0 - c)
             self.filing.count_event("graded_writes")
-        elif self.surprise_boost != 1.0 and getattr(self, "_boost_left", {}).get(int(self.current_register), 0) > 0:
+        elif (not own and self.surprise_boost != 1.0
+              and getattr(self, "_boost_left", {}).get(int(self.current_register), 0) > 0):
             rate *= self.surprise_boost
             self._boost_left[int(self.current_register)] -= 1
             self.filing.count_event("boosted_writes")
+            boosted = True
         if self.write_target == "lit":
             targets = self._lit_registers()
             if not targets:
@@ -1494,7 +1527,14 @@ class Organism:
             change = self._ep_measure(cue, mask, target_code, units) * rate
             for i, m in enumerate(targets):
                 rows = np.concatenate([np.arange(len(visible)), len(visible) + i * per + np.arange(per)])
-                self._write(m, change[np.ix_(rows, rows)])
+                block = change[np.ix_(rows, rows)]
+                if own and self.surprise_boost != 1.0 and self._boost_left.get(int(m), 0) > 0:
+                    block = block * self.surprise_boost          # this register's own opened state
+                    self._boost_left[int(m)] -= 1
+                    self.filing.count_event("boosted_writes")
+                elif boosted and int(m) != int(self.current_register):
+                    self.filing.count_event("boost_spill")       # boost_scope "lit": the routed register's boost
+                self._write(m, block)
             return
         change = self._equilibrium_propagation(cue, mask, target_code, self.current_register)
         self._write(self.current_register, change * rate)

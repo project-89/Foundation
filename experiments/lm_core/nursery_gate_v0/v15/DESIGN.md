@@ -13144,3 +13144,68 @@ and the next design must protect old cues.
 
 **Expected.** CBP_O's errors are about 0.75 of the baseline's, with target 0 kept. CBP_OS's errors are about 0.5 of
 the baseline's; on the old cue, an even chance of either reading.
+
+**d365 OUTCOME (14:21-14:50; run-774798692; traces archived in trace-archive/d365). The reading: CBP_OS's old-cue cost
+is REAL. So is CBP_O's.**
+
+| arm (seeds 109-116) | errors / baseline (mean) | new cues reaching 0.9 (of 40) | target 0 final, paired difference mean (range) | seeds losing > 0.05 | targets 1-5 final, mean gain |
+|---|---|---|---|---|---|
+| FS4RX_CBP (baseline; target 0 0.70-0.97, mean 0.896) | 1 | 1 | - | - | - |
+| CBP_O | 0.75 (0.53-0.94) | 21 | -0.117 (-0.58 to +0.28) | 5/8 | +0.129 |
+| CBP_OS | 0.55 (0.37-0.70) | 30 | -0.098 (-0.28 to +0.20) | 4/8 | +0.239 |
+
+- d362's "CBP_O keeps target 0 on 4 of 4" was luck on four seeds: here born open alone loses the old cue on 5 of 8.
+- The new cues' gains replicate: errors about 0.75 and 0.55 of the baseline, and 21 and 30 of 40 new cues reaching
+  0.9, against 1.
+- Where the old cue breaks (CBP_O, seed 109: final 0.39, against 0.97 in the baseline): target 0 holds at 0.95-0.96
+  while targets 1-3 are learned. It falls to 0.66 while target 4 is learned and 0.34 while target 5 is. Every failing
+  target-0 trial is answered by target 0's own registers, with no new-target intrusions. Its memories' answers were
+  rewritten.
+- Hypothesis (from the code): boosted writes spill. With write_target "lit", a rewarded write goes to every lit
+  register at one rate, and the boost is decided by the routed register alone. When a newborn owes its born-open
+  writes, every register lit with it, old memories included, takes a ×5 write toward the new cue's action. The
+  gate-opening boost has the same reach, but it fires rarely. Born open adds three boosted writes for every birth
+  (85 per K = 32 run).
+
+## 11.137 How the old cue is lost, and the surprise unit leaking in time (d365 trace; d366 screen, development; committed before it runs)
+
+**The spill hypothesis (11.136's outcome) is refuted for this world.** In d352's many-cues world (K = 16, 64 registers)
+exactly one register is lit at every learning write. A mid-size run (seed 105, K = 16, T = 3) counted 2,494 lit writes
+and no multi-lit write, so a boosted write cannot reach an old memory. The option built for it, `boost_scope` "own" (a
+lit register's share boosted only by its own opened state; default "lit", bit-identical), is kept for worlds where
+writes are co-lit (K = 32: 4,315-5,992 multi-lit outcomes per run) and is untested.
+
+**What the traces show (d365, archived).** On seed 109 under CBP_O:
+- Target 0's five memories (18, 25, 27, 44, 60) never answer a new target's trial or another old target's trial: no
+  capture.
+- Their wrong answers copy neither the target being learned (30-34%, chance about 33%, the same in the baseline) nor
+  the trial's context cue (33-37%).
+- While target 4 is learned they begin failing in their own proven homes while sure (confidence 0.7-1.0, match
+  0.3-0.9). Two failures without a reward between them push the surprise to 1.8, past 1.2. The gate opens three times
+  and wipes them (confidence 0), and with target 0 rehearsed about 3 times per block across its 4 classes, they never
+  relearn.
+- Across the 8 seeds, the gate openings on target 0's trials are about as many with born open as without (16, 13 and
+  15). But under born open the two failures that opened a gate were far apart: median 38 recorded trials (CBP_O) and 29
+  (CBP_OS), against 12 in the baseline. As built, the surprise unit forgets only per event (s -> 0.8 s + c), so
+  sporadic failures any distance apart add up to a wipe.
+
+**The option** (organism.py `surprise_tau`; None as built, bit-identical: a mid-size run with born open, old against new
+code, equal). The surprise unit also decays as exp(-dt / tau) over the trajectory's time since the slot's last outcome,
+like the reward trace. Failures in quick succession (a changed rule, the Gate's revision) still open the gate, and
+sporadic failures many presentations apart do not add up. This is local physics: a slot's own leaky integrator. With
+tau = 8 presentations, a second failure 30 presentations after the first finds the surprise at about 0.02 of its value.
+
+**d366 (studies/d366_surprise_leak: run_d366.sh, arms.txt, judge_d366.py).** d365's world and seeds (109-116), with
+surprise_tau 8 added to the baseline, to CBP_O and to CBP_OS (arms CBP_T, CBP_OT, CBP_OST). The comparators are d365's
+runs (archived).
+
+**The readings, written before the run.**
+- R1, the leak removes born open's old-cue cost: CBP_OT's mean paired target-0 difference from the baseline is at least
+  -0.03, at most 2 of 8 seeds lose more than 0.05, and its mean errors ratio is at most 0.8.
+- R2: the same for CBP_OST.
+- R3: the leak alone (CBP_T) is reported, with no line.
+If R1 or R2 holds, that arm is the gap's candidate. Its next tests, written then, are the Gate's revision rung (R5,
+where the leak must not slow a changed rule) and the stage-2 battery (where it may also calm K = 32's late dips).
+
+**Expected.** Gate openings on target 0's trials fall, R1 and R2 hold, and the errors ratios stay near d365's (0.75,
+0.55). CBP_T's old cue is a little better than the baseline's.

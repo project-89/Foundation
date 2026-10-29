@@ -150,6 +150,7 @@ out["final"] = evaluate(targets, tag)
 out["in_use"] = int(org.filing.in_use.sum())
 out["seconds"] = time.time() - t0
 out["rows"], out["evals"] = rows, evals
+out["stats"] = {k: v for k, v in org.filing.stats.items() if isinstance(v, (int, float))}
 print("final " + " ".join(f"{k}:{v:.2f}" for k, v in out["final"].items()) + f" ({out['seconds']:.0f}s)", flush=True)
 with open(out_path, "w") as f:
     json.dump(out, f)
