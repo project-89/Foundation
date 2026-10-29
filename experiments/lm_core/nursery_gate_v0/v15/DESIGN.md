@@ -13015,3 +13015,70 @@ written and committed before it runs; only then come fresh claims.
 - X_OS improves less than CBP_OS, since without the claim part the rows have only the context to read.
 - Not expected yet: blocks to 0.9 of 1-2 (the ideal). The common part of the reading still makes one row write prove
   every context, and only the delta rule's failure writes can cancel it, a few trials per class.
+
+**d362 OUTCOME (12:50-13:24; run-c3a9d5b83; judged once by judge_d362.py as committed; per-trial traces archived in
+foundation-runs/trace-archive/d362). By the rule, ONE arm IMPROVES: CBP_O (born open). CBP_OS has the largest gain but
+fails the old-cue line on 2 seeds.**
+
+| arm | errors 105-108 (of 960 at most) | errors / baseline | first block (t2-5) | new cues reaching 0.9 | target 0 final | targets 1-5 final (mean) |
+|---|---|---|---|---|---|---|
+| FS4RX_CBP (baseline) | 637 546 739 648 | 1 | 0.18-0.27 | 0 1 0 0 | 0.86 0.80 0.88 0.75 | 0.52 0.83 0.41 0.58 |
+| CBP_O | 497 481 452 430 | 0.78 0.88 0.61 0.66 | 0.27-0.34 | 1 2 3 2 | 0.86 0.91 0.95 0.89 | 0.78 0.79 0.81 0.92 |
+| CBP_S | 591 586 642 576 | 0.93 1.07 0.87 0.89 | 0.16-0.26 | 0 0 1 1 | 0.67 0.47 0.89 0.97 | 0.73 0.59 0.66 0.78 |
+| CBP_OS | 339 234 371 315 | 0.53 0.43 0.50 0.49 | 0.29-0.34 | 5 5 4 4 | 0.84 0.66 0.77 0.91 | 0.93 0.92 0.92 0.90 |
+| X_OS (no claim bells) | 736 710 687 678 | 1.16 1.30 0.93 1.05 | 0.18-0.32 | 0 0 0 0 | 0.75 0.97 0.97 0.98 | 0.43 0.43 0.53 0.47 |
+
+- CBP_O IMPROVES on 3 of 4 seeds: errors are at most 0.8 of the baseline on 105, 107 and 108 (106: 0.88), and target 0
+  is kept on all four (0.86-0.95, against 0.75-0.88). Lost failures fall a little (24%, against 28%). The gain is in
+  binding: classes bind with about 8 successes instead of 15.
+- CBP_OS does not improve by the rule. Its errors are about half the baseline's on every seed, 18 of 20 new cues reach
+  0.9 within 12 blocks (none did in d352; 1 of 20 in the baseline), and the new cues end at 0.90-0.93. But target 0
+  ends 0.14 and 0.11 below the baseline on seeds 106 and 107: the old-cue line fails on 2 of 4.
+- CBP_S does not improve, and it costs target 0 (0.47 and 0.67 on two seeds), as 11.118's note on an early sure line
+  warned. Born open is what makes early sureness pay, but with both, the oldest cue pays on some seeds.
+- X_OS does nothing (errors 0.93-1.30 of the baseline). Without the claim bells' class signal an early split has no class
+  to split on: the shared state is the precondition.
+
+**Reading.** The gap closes in two steps. Born open (binding) is a clean gain. Born open with first sure (binding plus
+an early split) halves a new cue's cost and learns every new cue, but it costs the oldest cue on some seeds: a
+stability-plasticity price, traced next from the archived traces (target 0's interleaved trials are in them). Per the
+rule, CBP_O goes to the development battery (11.135).
+
+## 11.135 Born open through the battery, then fresh claims (d363 development battery; d364 fresh claims; committed before either runs)
+
+**d363 (development; studies/d363_battery: run_d363.sh, run_C.sh, arms_E.txt, C_FS4RXO).** The arm is FS4RXO, which is
+FS4RX (11.132) plus `born_open`. It is local physics: a newborn's slow units are in the opened state, and the boost
+belongs to that state.
+- Part E is 11.118's E1-E8 by judge_d346.py, with d346's runner, parts and seeds unchanged (as d359): K = 32 on
+  105-108 plus the diagnostic run on 106, K = 8 on 105/106/111/112, stage 2's world 105-108, and the Gate 101-104.
+  FS4RX for comparison (d359): K = 32 0.880 0.894 0.719 0.896; Gate R1-R5 4/4 each; hops 0.979.
+- Part C is d353's C1-C6 by judge_d353.py on 4 seeds, with d355's protocol (the transfer world 105-108 in both
+  partitions, the Gate 101-104): FS4RXO with the repaired claim bells against FS4RXO without.
+- Caps: cap-d363E and cap-d363C, 8 together.
+- Planned with the battery, because development has already sent the chosen arm through Part E's Gate lines
+  narrowly (d360): the Gate's retention lines (A after B, A after restart) are reported with their margins, as the
+  rung those claims fell on.
+
+**The rule.** FS4RXO QUALIFIES if E1-E8 hold. If it also meets C1-C6, it goes to fresh claims (d364) in all three
+parts below. If it qualifies but misses C1-C6, it goes to fresh claims in Parts S and G only. If it does not qualify,
+nothing goes fresh, and the outcome is recorded and traced.
+
+**d364, FRESH claims (seeds never used: S 461-468, C 471-478, G 481-488).**
+- Part S (stage 2): 11.127's claims as d347 and d360 (S32, S8, C1-C5, and C6 with FS4RXO's physical forms: FS4RX's
+  plus born_open). If all hold, stage 2 is re-closed with FS4RXO.
+- Part C (the shared context): d353's C1-C6 on 8 seeds, FS4RXO with claim bells against FS4RXO without.
+- Part G (the gap): d352's many-cues world through d361's trace, CBP_O (FS4RXO with claim bells) against a matched
+  control, FS4RX_CBP, on the same 8 seeds. The lines, set now from d362 (dev errors / baseline 0.78 0.88 0.61 0.66;
+  mean 0.72):
+  - G1 (cheaper new cues): CBP_O's mean errors over the 8 seeds are at most 0.8 of the control's, and its errors are
+    below the control's on at least 7 of 8.
+  - G2 (the old cue kept): target 0's final accuracy is at least the control's minus 0.05 on at least 7 of 8.
+  - G3 (new cues learned): the mean final accuracy of targets 1-5 is at least the control's plus 0.10, on average over
+    the 8 seeds.
+  If all three hold: on seeds never seen, a newborn memory that learns at the opened state's rate makes each new cue
+  cheaper to learn in a world of shared classes, without costing the cues already learned.
+
+**Expected.**
+- E1-E8: O changes first learning everywhere, so likely, but K = 32's gate openings are the line to watch.
+- C1-C6: C6 is at risk on the retention line again.
+- G1-G3 hold. G1's per-seed line is the narrowest (dev 4 of 4 below the control, ratios up to 0.88).
