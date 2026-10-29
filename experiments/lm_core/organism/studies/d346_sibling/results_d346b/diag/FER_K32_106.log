@@ -1,0 +1,34 @@
+0/32768 in_use 2 sibling searches 0 splits 0 (0s)
+2000/32768 in_use 87 sibling searches 120 splits 5 (147s)
+4000/32768 in_use 91 sibling searches 194 splits 10 (300s)
+6000/32768 in_use 91 sibling searches 223 splits 10 (458s)
+8000/32768 in_use 91 sibling searches 230 splits 10 (616s)
+10000/32768 in_use 91 sibling searches 234 splits 11 (778s)
+12000/32768 in_use 91 sibling searches 239 splits 11 (941s)
+14000/32768 in_use 91 sibling searches 242 splits 11 (1100s)
+16000/32768 in_use 92 sibling searches 242 splits 11 (1258s)
+18000/32768 in_use 92 sibling searches 243 splits 11 (1415s)
+20000/32768 in_use 92 sibling searches 244 splits 11 (1575s)
+22000/32768 in_use 92 sibling searches 246 splits 11 (1735s)
+24000/32768 in_use 92 sibling searches 246 splits 11 (1901s)
+26000/32768 in_use 92 sibling searches 246 splits 11 (2066s)
+28000/32768 in_use 92 sibling searches 246 splits 12 (2230s)
+30000/32768 in_use 92 sibling searches 246 splits 12 (2392s)
+32000/32768 in_use 92 sibling searches 246 splits 12 (2556s)
+trained {'context': 0.98944091796875, 'target': 0.87445068359375} (2619s)
+== seed 106, K 32, per combo 512: trained {'context': 0.98944091796875, 'target': 0.87445068359375}, in use 92
+  quarter 1: rewarded 0.62, multi-lit 0.001, none-lit 0.000, in use 91, splits 10, sibling searches 230 (newborn 12, existing 217, none 1), answer rewrites 333
+  quarter 2: rewarded 0.94, multi-lit 0.052, none-lit 0.000, in use 92, splits 1, sibling searches 12 (newborn 0, existing 12, none 0), answer rewrites 93
+  quarter 3: rewarded 0.96, multi-lit 0.063, none-lit 0.000, in use 92, splits 0, sibling searches 4 (newborn 0, existing 4, none 0), answer rewrites 78
+  quarter 4: rewarded 0.98, multi-lit 0.076, none-lit 0.001, in use 92, splits 1, sibling searches 0 (newborn 0, existing 0, none 0), answer rewrites 26
+  existing siblings found: rewarded for this (cue, class) before 0.85, failed it before 0.94, own r here median +0.00
+  routed r at a sibling search: quantiles 10/50/90 -0.15 -0.02 +0.11; by kind: target 237, context 9
+  routed target failures 4111: sibling searches 295; of the rest, confident (>= 0.4) 0.42
+  target 32: last quarter rewarded 0.99, answered by 8 registers (per class 0: 5, 1: 4, 2: 4, 3: 6); memories rewarded for it 7
+    owned contexts per memory: median 8, max 8; purity (owned in one class) median 1.00, min 0.75; row length median 7.43
+  target 33: last quarter rewarded 0.97, answered by 8 registers (per class 0: 5, 1: 5, 2: 4, 3: 4); memories rewarded for it 7
+    owned contexts per memory: median 8, max 9; purity (owned in one class) median 1.00, min 0.38; row length median 6.98
+  births by race: 84 (target cue 8, context cue 76); the cue already had a memory 0.60
+  births by split: 8 (target cue 8, context cue 0); the cue already had a memory 1.00
+  registers in use by their main cue: context 76, target 15, none 1
+  counters: sibling_failures 305, sibling_new 12, sibling_existing 233, sibling_none 1, context_splits 12, evictions 0, outcome_lit_multi 1927, outcome_lit_none 0

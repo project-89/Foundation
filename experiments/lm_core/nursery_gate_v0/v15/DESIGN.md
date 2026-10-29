@@ -12448,3 +12448,40 @@ rule, per K: X1 claim arm "same" B held out >= 0.70 on at least 3 of 4; X2 claim
 3 of 4. Expected: X1-X4 at K = 16 (more trained contexts per class make B's rows read the class chord more than any one
 context); at K = 32 X2 and X3 likely, X1 and X4 at risk (FS9R alone reaches 0.77-0.96 on its targets at K = 32 in 512 per
 combination, d346b; here A gets 384).
+
+**d346b OUTCOME (02:06; recorded as it fell; development; studies/d346_sibling/results_d346b, d346b_report.txt):
+FS4R QUALIFIES (E1-E8 all met; the only qualifier) and is CHOSEN (chosen.json).**
+
+| arm | K = 32 targets (105-108) | K = 8 | stage 2's world | Gate R1-R5 | A after B min | hops min | E |
+|---|---|---|---|---|---|---|---|
+| FS4R | 0.898 0.885 0.963 0.928 (0.918), no collapse, 6-8 memories/target, 78-84 in use | 0.966 1.000 1.000 1.000 | 1.000 x4 | 4 4 4 4 4 | 0.986 | 1.000 | all met |
+| FS9R | 0.795 0.891 0.867 0.883 (0.859) | 0.935 0.990 0.958 0.977 | 1.000 x4 | 4 4 4 4 1 | 0.931 | 0.750 | E8 not met |
+| FER | 0.967 0.934 0.975 0.974 (0.963) | 0.995 1.000 1.000 0.990 | 1.000 x4 | 4 4 4 4 1 | 0.993 | 0.562 | E8 not met |
+
+Against 11.119's expectations: FS4R qualifies, met; FS9R's K = 32 mean below FS9's 0.895, met; FER no dead cells (K = 8
+4 of 4), met, and fewer registers in use than FS9 (87-95 against 118-123), met; but FER fails the Gate's revision rung
+and the hop line. The recency guard did what 11.118's trace predicted for FS4R: R5 4/4 (d346 FS4: 1/4). FS4's dead cells
+at K = 8 are gone (seed 111: 1.000). The rule's sentence applies: FS4R's fresh-seed test (d347) is written below and
+committed before it runs.
+
+**d351 Part G against d346b (G1, recorded as it fell).** FS4R_CB R1-R5 4,4,4,4,3 against FS4R's 4,4,4,4,4: G1 NOT met
+(claim bells at k = 0.1 cost one R5 seed; A after B 0.986 and 0.986, hops 0.990 and 1.000). FS9R_CB 4,4,4,4,1 against
+FS9R's 4,4,4,4,1, A after B 1.000 against 0.931, hops 0.833 against 0.750: G1 met.
+
+## 11.127 FS4R on fresh seeds: stage 2 at 32 contexts per cue (d347; committed before the run)
+
+**What is claimed, on FRESH seeds 431-438 (never used), as d336's form** (studies/d346_sibling/run_d347.sh; the arm read
+from results_d346b/chosen.json: FS4R, 11.119):
+- S32 (32 contexts per cue): the K-context world at K = 32 (128 registers, bank 768, 512 per combination): targets
+  >= 0.85 on at least 6 of 8; SHUFFLED and FROZEN <= 0.40 on every seed; context cues >= 0.95 on every seed; no collapse
+  on any seed; memories per target <= 16 on every seed (judge_s32.py).
+- S8 (8 contexts per cue): d336's S1 unchanged (d335_home/judge_s1.py).
+- C1-C5 (stage 2's own world and the Gate with the context on, against off): d320's judge.py, unchanged.
+- C6 (the physical audit): judge_c6s.py, d330's audit with FS4R's physical forms (gain_split "sibling", gain_rule "bar",
+  row_rule "delta", row_fail "sure", sibling_recency true, imprint "recruited", eligibility, no merge or records; and the
+  in-use flag equal to the slots' key traces at every learning search). The forms were classified as physics in 11.118
+  and 11.119 before d346 ran.
+If all hold, stage 2 is re-closed with FS4R and the sentence of 11.109 gains: "and it learns thirty-two contexts per cue,
+each context class handed to its own memory by a sibling search that a recent reward licenses." If any fails, it is
+recorded as it fell and traced, with no rerun; the closed organism stays FG (d336).
+Expected (from d346b): S32, S8, C1-C6 hold; S32's collapse line and C4's R5 (7 of 8 needed) are the ones at risk.
