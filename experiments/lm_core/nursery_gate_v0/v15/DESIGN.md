@@ -12814,3 +12814,43 @@ answers, the learner's trained answers, or the Gate's rungs. If any line fails, 
 - If S32 fails and Part C holds, the next mechanism is the gate's cut: the stale-failure gate wipes an answer it cannot
   restore in time. The candidate is a cut graded by the gate's own evidence instead of 1.0 (search the canon first).
   That work is in development, before "the gap" (11.124's answer binding), which follows d360 either way.
+
+## 11.133 The gap: where a new cue's errors go (d361; a trace, development; committed before it runs)
+
+**Why.** Michael (10-29): "push and then transfer and then the gap". In d352's many-cues world (11.124), no new cue
+reached 0.9 within 12 blocks (12 trials per context), with or without the echo. A new target made 101-157 errors in
+its 192 trials, near chance (0.75), and target 0 itself ended at 0.72-1.00 after 256 trials per context. The ideal
+search with the classes shared costs 12 wrong tries (SharedSearchCost.lean). d352 ran FS4R, which carried the
+dead-class defect (11.130). So the first questions are whether the fixed arm changes the picture, and where the errors
+go.
+
+**The trace** (studies/d361_gap: trace_seq.py, read_seq.py, run_d361.sh). sequence_world.main is replayed exactly with
+a read-only probe, as in d358's trace.
+- Arms: FS4RX (11.132's arm) and FS4RX_CBP (the same organism with the repaired claim bells), at K = 16, T = 6, 64
+  registers, bank 384. Seeds 105-108 (d352's, seen).
+- The replay check comes first: FS4R on 105 must reproduce d352's stored FS4R_105 (curves, errors, final).
+- Each failed learning trial of a new target is classed by the answering register's own history on that target:
+  - search: no reward on this target yet;
+  - carried: latest reward in another class, never rewarded in this one;
+  - overwritten: latest reward in another class, after one in this class;
+  - lost: latest reward in this class;
+  - none: no register answered.
+- Recorded with each failure: the sibling search's three conditions and what the failure did (sibling search,
+  split, or gate).
+- Recorded per (target, class): the rewarded trials before its evaluation reaches 0.75 and stays there.
+One worker, inside the 8 (d360's Part S cap lowered by one while this runs).
+
+**Readings, written before it runs.**
+- Generalist thrash (the prediction). Most failures are carried or overwritten, made by one or two registers per new
+  target that are unsure when they fail. A register rewarded in one class of four sits at confidence 0.2-0.45 around
+  the 0.4 sure line, so the sibling search seldom fires. The class split that the shared structure should make cheap
+  never happens, and the surprise gate opens and cuts instead. If so, the binding mechanism to design is a class split
+  that does not wait for "sure". Candidates: the claim bells' class in the recruitment race, or a sure line that a
+  newborn sets from its own short history (search the canon first).
+- Slow binding. Most failures are lost: registers do split by class, but each needs many rewards before it answers
+  stably (the 0.05 equilibrium-propagation write, the directional cuts, the avoidance coupling). If so, the mechanism
+  is a strong first write: a newborn's first reward written large, like the boost the gate already gives after it
+  opens.
+- Search. Most failures are search: newborns exploring, about 3 wrong tries per newborn. If so, the cost is in the
+  number of newborns (one per context instead of one per class), and the split's key is the place to look.
+No claim. Whatever design follows is preregistered with its own screen.
