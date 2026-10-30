@@ -13871,7 +13871,7 @@ training ended. Twice the training (per_combo 768):
 | DEPTH 8, seed 106 | 0.242 | 0.641 | 0.44 |
 | DEPTH 6, seed 105, row_center 32 | 0.297 | 0.435 | 0.41 |
 
-Every null at most 0.25. Training at 8 back was still rising at the end. Running at the time of writing: DEPTH 6 at 4x
+Every null at most 0.27. Training at 8 back was still rising at the end. Running at the time of writing: DEPTH 6 at 4x
 (seeds 105, 106) and 2x (107, 108); DEPTH 8 at 4x (105, 106) and 8x (106).
 
 **A reading (to be tested, not a result).** The deciding item's share of the reading falls with depth (d371: 0.066,
