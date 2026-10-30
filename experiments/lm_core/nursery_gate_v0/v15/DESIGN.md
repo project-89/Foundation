@@ -13390,3 +13390,84 @@ What is known:
   decider and a filler: A->B->C->D, Z->A->B->Y) and the generative run: given only A, the organism runs A->B->C->D on its
   own answers re-entering (R6's beat repeated).
 - If the horizon is short: a trace of the rows' weight on the bank's rates, before any new mechanism.
+
+**d369 OUTCOME (19:02-20:08; run-3d168a59e; judged once as committed; studies/d369_history: results/, check/,
+judge.out, d369.log). H1 HOLDS: Michael's case is learned. H2: the horizon is 4.**
+- Step 0: DEPTH 1 reproduces context_world_k.py exactly.
+
+| DEPTH | targets, seeds 105-108 | mean | nulls (max) | training targets | slots in use | seeds meeting the lines |
+|---|---|---|---|---|---|---|
+| 1 | 0.97 1.00 1.00 1.00 | 0.993 | 0.29 | 0.97 | 20-23 | 4/4 |
+| 2 | 0.99 0.99 0.98 0.99 | 0.986 | 0.27 | 0.94-0.96 | 20-24 | 4/4 |
+| 3 | 0.96 0.91 0.94 0.97 | 0.943 | 0.28 | 0.84-0.91 | 22-26 | 4/4 |
+| 4 | 0.98 0.77 0.93 0.94 | 0.904 | 0.27 | 0.76-0.84 | 22-31 | 3/4 |
+| 6 | 0.57 0.43 0.77 0.69 | 0.614 | 0.25 | 0.47-0.54 | 37-60 | 0/4 |
+| 8 | 0.28 0.24 0.42 0.44 | 0.345 | 0.25 | 0.29-0.30 | 42-60 | 0/4 |
+
+- The no-history learner at DEPTH 2: targets 0.25-0.26 on all four seeds.
+  - Its contexts are 1.00 on three seeds. On seed 106 every cue engaged one slot (45) at evaluation: contexts 0.25,
+    against 0.93 in training. That learner collapsed late in training. Its targets are at chance on the three seeds
+    without the collapse too.
+- The contexts and the fillers are 0.99-1.00 at every depth, and there are no context splits at any depth.
+
+**Readings.**
+- Michael's case is learned. At DEPTH 2 the targets are 0.98-0.99, the nulls 0.22-0.27, and the learner without the
+  history sits at chance.
+- The horizon, 4, is the top of the expected 2-4. Seed 106 misses at DEPTH 4 (0.77).
+- Past it the targets fall toward 1/4: 0.61 at DEPTH 6 and 0.35 at DEPTH 8. Seeds 107-108 stay above the nulls at DEPTH
+  8 (0.42-0.44).
+- The fall is in learning, not only in recall: the training targets fall in step, and the slots in use double at
+  DEPTH 6-8.
+- The horizon matches d301b's readout of the bank (two histories: 4 back 0.87, 8 back 0.64).
+
+## 11.140 Michael's sequences on fresh seeds, and what sets the horizon (d370 fresh, claims; d371 a trace, development; committed before they run)
+
+**d370 (studies/d370_fresh: run_d370.sh, judge_d370.py): d369 again on fresh seeds 491-498.**
+- The same world (history_world.py), organism (d367's FS4RXOST, without claim bells) and evaluation.
+- DEPTH 2 and DEPTH 4, and the no-history learner at DEPTH 2: 24 runs at cap 5, under the power guard.
+
+**The claims, written before the run.**
+- F1, Michael's case (DEPTH 2): the targets reach 0.85 on at least 6 of 8 seeds; SHUFFLED and FROZEN are at most 0.40
+  on every seed; the no-history learner is at most 0.40 on every seed.
+- F2, four back (DEPTH 4): the targets reach 0.85 on at least 6 of 8 seeds; SHUFFLED and FROZEN are at most 0.40 on
+  every seed.
+- A missing run counts as a miss. DEPTH 3 is not run fresh, so the claim is "2 and 4 hold", not every depth between.
+
+**Expected.** F1 holds (development 4/4 at 0.98-0.99). F2 is near its line (development 3/4, seed 106 at 0.77): 5-7 of
+8.
+
+**d371 (studies/d371_horizon: trace_d371.py, run_d371.sh, analyze_d371.py): what sets the horizon? A read-only trace of
+d369's runs (development; seeds 105-106 at DEPTH 2 4 6 8; cap 2).**
+- Each run is d369's run again, with read-only hooks:
+  - at the onset of every evaluation item, the bank's reading before it is normalized (the bells' envelopes relative
+    to their slow average, through the loss channel) and every slot's match;
+  - after every evaluation answer, the slot and the action;
+  - at the end, the rows, the slots in use and the bank's layout.
+- Each run must reproduce d369's JSON exactly (every key but the time).
+
+**The readings (development; reported, no lines).**
+- T1, the composition: at the targets' onsets, the share of the reading's power on the bells of the current context's
+  slots, the other contexts' slots, the fillers' slots, the targets' slots and the rest, by rate.
+- T2, the information: two linear readouts of the class (context mod 4) from the normalized reading, nearest centroid
+  and ridge, fit on the even evaluation trials and tested on the odd (and the reverse). Also from the contexts' bells
+  alone, and from each rate alone.
+- T3, the rows: for the slots that served the targets, the rows' weight on each group of bells and each rate; the
+  match at the slot's home class against the other classes; and how often the answering slot's match is above the gain
+  bar (0.15).
+
+**The estimate, written before the trace.**
+- Every slot has its own six bells, so the context's trace and the fillers' strikes sit on different bells.
+- But the reading is normalized by its whole length. The loss channel reads the six rates at 1, 0.45, 0.17, 0.06, 0.02
+  and 0.006, so the fillers' recent strikes ring loudest, while the context's trace survives only in the slower bells.
+- With a strike decaying as e^(-n r) after n presentations, the context's share of the reading's power at the target's
+  onset is about 0.26 at DEPTH 2, 0.07 at 4, 0.03 at 6 and 0.016 at 8. That allows a unit row a margin of at most
+  about 0.51, 0.26, 0.17 and 0.13, against the bar's 0.15. The delta rule also learns along that part at a rate
+  proportional to its share.
+- Expected: T1's share falls about as estimated. T2 on the contexts' bells alone stays well above T2 on the whole
+  reading at DEPTH 6-8. T3's margins fall under the bar at DEPTH 6-8.
+- If T2 is low on the contexts' bells alone too, the bank itself has lost the history (d301b's limit), and the lever is
+  the bank (its rates and noise), not the reading.
+
+**What follows.**
+- After d370: the literal sequences and the generative run (11.139).
+- From T1-T3: one mechanism for the horizon, searched in the canon first and preregistered on its own.
