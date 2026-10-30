@@ -13913,3 +13913,54 @@ find when register 46 began to win every race and why. DEPTH 8 4x (105, 106) and
 DEPTH 6 4x seed 106 (08:26): 0.680, below its 2x (0.823; nulls 0.27, 0.23). Training peaked at 0.83 in the ninth
 sixteenth and drifted to 0.71-0.79; 60 in use, 73 recruitments with no room, no takeover, no flag-trace mismatch. At
 DEPTH 6 both 4x runs score below their 2x: more training past 2x loses ground on both seeds tried.
+
+DEPTH 8 at 4x (09:01, 09:14): seed 105 0.544 (2x 0.495; still rising, 59 in use, 43 with no room); seed 106 0.354
+(2x 0.641; flat from mid-training at 0.35-0.41, 64 in use, 621 with no room). Nulls at most 0.28.
+
+**Seed 107's collapse traced: a numerical trap of the active-set simulation, not learning (09:00-09:50).** Three
+replays of k_base768_d6_107, each reproducing it exactly (trace_mono.py: every presentation; trace_lock.py: every
+substrate run and competition at learning presentations 42,840-42,890; trace_dump.py: the substrate pickled before
+each run of presentation 42,870, re-run offline to the next dump bit for bit; blowup_offline.py; all in
+studies/d374_center/probes):
+- At learning presentation 42,870 (filler 11) a 600-step cue run began with an active set of 25 registers that did
+  not include register 46 (its key's match to the senses at the start was below sparse_match 0.18). As the clamp
+  carried the senses to the cue, 46's key came to match them at 0.90, with input gain 1.37 and |key . senses| 54.5,
+  while it stayed quiet. At the end of each piece the active-set path sets a quiet register at its linear fixed
+  point h = c (key . senses), c = DT q / (1 - (1 + DT a) q) <= DT / QUIET_RELAX = 0.2, the cubic and quintic left out
+  (dynamics.py: valid while |h|^2 ~ 0.01). It set 46's two units at |w| = 5.16; the physical lit amplitude is ~1.
+- The next run simulated 46 from there. Above r* = 3.83 (DT (r^4 - r^2 + 0.2) > 2 at DT 0.01) the explicit step of
+  the hidden drift overshoots (at r = 6 by a factor |1 - 0.01 x 1260| = 11.6) and the safety rail (AMP_MAX 6) holds
+  the unit at 6, its phase flipping each step: a trap. 46's power reads 72.000 (2 units x 36) from then on; an
+  excitability offset of -10 does not move it; its mean race amplitude is 6.000 against ~2 for a lit winner, so it
+  wins every race from presentation 42,871 to the end of the run (contexts, fillers and targets at chance).
+- Offline, the same run under 6 other noise draws: the active-set path at DT puts 46 above 1 in 2 of 6 (5.17, 1.52);
+  at DT/2 0.59-0.64, DT/4 0.63-0.64; the exact (plain) path 0.28-0.64, at DT/2 0.65-0.71. The exact dynamics never
+  take it there.
+So seed 107's 2x result is void (an artifact), and the account above ("the failing runs share: the bank fills")
+holds only as an observation on the runs that did not collapse (105 and 106 at 4x); it does not explain 107.
+
+**Every stored result scanned for the signature (one register the home of every cue): 4 of 895.** k_base768_d6_107
+(traced above), k_sr84_d6_105 (tonight), d369's no-history control O1 at DEPTH 2 seed 106 (contexts 0.25 where its
+other seeds are 1.00; its targets are at chance by design, so H1 is unaffected), and d372's X0 at K = 32 seed 107
+(X0 fails K = 32 on all four seeds; seed 107's contexts at chance on top; the verdict is unaffected). The last three
+are not replayed. **Correction to the recency-window paragraph above: "ruled out as tried" is withdrawn.** Its run
+has the trap's signature, so split_recent 84 is untested, not ruled out. Running on the exact kernel
+(scratchpad knob_exact.sh, ORGANISM_SPARSE=0): split_recent 84 at DEPTH 6 seed 105 (1x), and seed 107 at 2x.
+
+**A deviation from the recorded rule, found while tracing.** 11.116 (d343 outcome): "the active-set simulation is
+ADOPTED for development runs ... Claims stay on the exact kernel." The fresh-seed claim runners since then set
+ORGANISM_SPARSE=reduced (d347 run_d347.sh from cfdd3610c, d353, d360, d368, d370), and their sections (11.127,
+11.125, 11.132, 11.138, 11.140) do not say so. Their verdicts stand as run, on the active-set simulation; none of the
+four collapses is in a claim run; d343's equivalence test covered K = 8 and stage 2's world, not K = 32 (where d345a
+saw co-lighting differ about 4x between the two kernels on one seed). Owed: either the claims re-run on the exact
+kernel, or a recorded decision (Michael's) that claims may run on the active-set simulation once the trap is fixed.
+
+**Fix options (none applied; each changes active-set runs, so none is bit-identical with the runs above):**
+(a) the approximation checks its own assumption: a quiet register whose fixed point leaves the small-amplitude range
+(|h|^2 well above 0.01), or whose key match rises past sparse_match during a run, joins the active set (simulated)
+instead of being set; (b) the hidden units' own drift integrated exactly in amplitude (as the inhibition is since
+11.51), so that no step can overshoot; (c) a rail for hidden units below r*. (a) repairs the cause; (b) and (c)
+remove the trap whatever sets a large amplitude. How often the quiet fixed point leaves the physical range without
+reaching r* (a smaller distortion) in ordinary active-set runs is not measured. The speed prototype (scale/kernel.py,
+kernel_mps.py, event.py) steps the hidden drift the same explicit way under the same rail, so (b) or (c) belongs
+there too before it carries long runs.
