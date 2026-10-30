@@ -13964,3 +13964,43 @@ remove the trap whatever sets a large amplitude. How often the quiet fixed point
 reaching r* (a smaller distortion) in ordinary active-set runs is not measured. The speed prototype (scale/kernel.py,
 kernel_mps.py, event.py) steps the hidden drift the same explicit way under the same rail, so (b) or (c) belongs
 there too before it carries long runs.
+
+## 11.145 The numerics: the rate step and the active-set check (built; the validation committed before it runs)
+
+**Why.** 11.144's trace: in an active-set run a register outside the active set came to match the clamped senses at
+0.90, was set at its linear fixed point |h| = 5.16 (the physical lit amplitude is about 1), and the explicit step of
+the hidden drift, which overshoots above |w| = 3.83 at DT = 0.01, then held it at the rail, where it won every race.
+Michael (10-30 morning): fix it first; the claims are re-run on the full simulation once the fix is at a good point.
+
+**Built (organism options; the defaults are the steps every earlier run used, bit for bit).**
+- `drift_step` "rate" (dynamics.py, THE RATE STEP): the hidden units' own drift g(|w|^2) w is applied as a factor
+  w <- w exp(DT g), g at the step's start; couplings and drive are added as before, the inhibition's exact shrinking
+  after. The factor never changes sign, so a unit pushed high falls back instead of being trapped at the rail; at
+  ordinary amplitudes the two steps differ by about (DT g)^2 / 2 per step. It applies on both paths (the trap is a
+  property of the explicit step, wherever a large amplitude comes from).
+- `sparse_recheck` N (dynamics.py, THE ACTIVE-SET CHECK; active-set runs only): once a register is lit the run goes on
+  in pieces of N steps, the active set chosen afresh at each; a quiet register is simulated when one of its units has
+  a fixed point or a state outside the small-amplitude range (|h|^2 or |w|^2 > QUIET_SMALL = 0.05, where the cubic
+  term the fixed point leaves out reaches a quarter of the linear one); and a fixed point outside that range is never
+  set (the unit keeps its state and joins the next piece).
+
+**Offline, on the dumped run (scratchpad fix_offline.py; the defaults reproduce the dump exactly).** Register 46's
+power at the end of the blow-up run, 6 noise draws: defaults 0.02, 0.02, 53.5, 4.6, 0.18, 0.04; check (N = 50) 0.06-1.24
+(46 joins the set as its key comes to match: 25 -> 28 registers simulated over the first 150 steps); rate step alone
+0.03-52.9 (the set value is still wrong, but the next run no longer traps it: from 46 at 5.16 the explicit step ends
+at 72.000, the rate step at 0.22); both 0.34-1.65 (the lit range). The exact path's own runs: 46 at |w| 0.28-0.64.
+
+**The validation (development, dev seeds; d369's world and evaluation as 11.144's probes; scratchpad knob.sh with
+the fragment "drift_step": "rate", "sparse_recheck": 50; ORGANISM_SPARSE=reduced as the probes).**
+- F1, the trap: the two runs that collapsed, DEPTH 6 seed 107 at 2x and split_recent 84 seed 105 at 1x, must not:
+  at least two distinct homes, and contexts and fillers at least 0.95 in evaluation.
+- F2, healthy runs: DEPTH 2 and DEPTH 4 at 1x, seeds 105-108, against d369's stored runs (H_d2, H_d4): contexts and
+  fillers at least 0.95, and the mean over the four seeds of |target - stored target| at most 0.06 at each depth
+  (the scale of a different noise draw: d343 measured 0.038 between two exact runs at K = 8). If F2 fails, the options
+  change more than the trap, and adoption waits for the exact-kernel comparison.
+- F3, reported only: DEPTH 6 at 1x, seeds 105-108, against d369 (0.573, 0.430, 0.766, 0.688): does the horizon
+  picture move once the numerics are sound?
+- Also reported: seconds per run against the stored runs (the check's cost), and the exact-kernel probes already
+  running (11.144: seed 107 at 2x and split_recent 84) as a third reference for F1.
+If F1 and F2 hold, both options join the organism's configuration for development runs (recorded with the next
+decision), and the claims' re-runs on the full simulation (owed, 11.144) use drift_step "rate".

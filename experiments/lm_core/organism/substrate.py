@@ -119,6 +119,11 @@ class Substrate:
     #                                            (streams as the plain run); "reduced": fewer draws, quiet bells in
     #                                            closed form (dynamics.py, ACTIVE-SET RUNS)
     sparse_log: list | None = None             # after an active-set run: (step, registers simulated) per piece
+    sparse_recheck: int = 0                    # THE ACTIVE-SET CHECK (dynamics.py; 11.145): once lit, pieces of this
+    #                                            many steps, the active set chosen afresh and the quiet approximation
+    #                                            checked at each; 0 = off (one piece, as before)
+    drift_step: str = "euler"                  # THE RATE STEP (dynamics.py; 11.145): "rate" applies the hidden units'
+    #                                            own drift as a factor exp(dt g); "euler" = the explicit step (as before)
 
     @property
     def key_length(self) -> float:

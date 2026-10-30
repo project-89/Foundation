@@ -735,6 +735,14 @@ BOOST_RULES = ("count", "confidence")
 #   traces: at DEPTH 6 the target registers' answers wander while unsure (each gave its most common action on 0.35-0.70
 #   of its wins) and siblings duplicate answers; offline with learned answers, "family" reached 0.76-0.85 at DEPTH 6
 #   where the as-built exploration collapsed to 0.23-0.26.
+# THE NUMERICS (DESIGN 11.145): `drift_step` and `sparse_recheck` change how the trajectory is computed, not the
+#   organism. drift_step "rate" applies the hidden units' own drift as a factor exp(dt g) (dynamics.py, THE RATE
+#   STEP); "euler" is the explicit step every earlier run used, which overshoots above |w| = 3.83 into a trap at the
+#   rail. sparse_recheck N > 0 (active-set runs only) re-chooses the active set every N steps once a register is lit and
+#   simulates any quiet register the quiet approximation does not hold for (dynamics.py, THE ACTIVE-SET CHECK); 0 is
+#   the one-piece run every earlier active-set run used. 11.144: d374's 2x probe on seed 107 collapsed when a quiet
+#   register was set at |h| = 5.16 and the explicit step then held it at the rail, where it won every race.
+DRIFT_STEPS = ("euler", "rate")
 # THE SLOW BANK: `bank` and `bank_cap` (2026-10-26, DESIGN 11.85; the registered next mechanism, 11.76). K slow units
 # that listen to the senses and fade, each at its own rate, the rates log-spaced: recent items ring strongly in the fast
 # units and faintly in the slow ones, so the pattern across the bank says what came when (power-law recency,
@@ -989,7 +997,7 @@ class Organism:
                  class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot",
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
-                 strike_recovery=50.0, row_center=0.0, avoid_scope="unsure"):
+                 strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1043,6 +1051,14 @@ class Organism:
 
         # The living substrate, born in a random state (drawn from the body's own generator) and never reset.
         self.substrate = Substrate(body, random_start_state(body.rng, 1, body.n_units))
+        # THE NUMERICS (DESIGN 11.145; dynamics.py, THE RATE STEP and THE ACTIVE-SET CHECK): how the trajectory is
+        # computed, not what the organism does. "euler" and 0 are the steps every run before 11.145 used.
+        if drift_step not in DRIFT_STEPS:
+            raise ValueError(f"drift_step must be one of {DRIFT_STEPS}, not {drift_step!r}")
+        if int(sparse_recheck) < 0:
+            raise ValueError(f"sparse_recheck must be >= 0, not {sparse_recheck!r}")
+        self.drift_step, self.sparse_recheck = drift_step, int(sparse_recheck)
+        self.substrate.drift_step, self.substrate.sparse_recheck = self.drift_step, self.sparse_recheck
         # THE TEMPERATURE (DESIGN 11.95): None is v15's TEMP. Every unit's thermal noise scales with it; the mouth's heat
         # (explore_heat) multiplies on top, and the slow bank's own temperature follows it.
         self.temperature = TEMP if temperature is None else float(temperature)

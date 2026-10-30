@@ -39,6 +39,16 @@ design record says so outright: lit-only inhibition is not a gradient term). Tha
 fixed while it measures (A FROZEN INHIBITION FIELD, below).
 
 
+THE RATE STEP (opt-in: substrate.drift_step = "rate"; 11.145; "euler" = the step above). The hidden units' own drift
+g(|w|^2) w, g = excitability + cubic |w|^2 - quintic |w|^4, is applied as a factor, w <- w exp(DT g) (g at the step's
+start), with the couplings and the drive added as before and the inhibition's exact shrinking after. The explicit
+form w + DT g w overshoots once DT |g| > 2: for a hidden unit (cubic 1, quintic 1) above |w| = 3.83 at DT = 0.01, each
+step then flips the unit's phase and grows it, and the rail (AMP_MAX 6) holds it there for good: a numerical trap the
+continuous dynamics do not have (11.144: one register held at the rail won every race for the rest of a run). The
+factor never changes sign, so a unit pushed that high falls back. At ordinary amplitudes (|DT g| below about 0.01)
+the two steps differ by about (DT g)^2 / 2 per step.
+
+
 THE TWO KINDS OF DRIVE FROM OUTSIDE
 -----------------------------------
 
@@ -173,6 +183,13 @@ per piece (z <- a^n z + noise of the summed variance, a = 1 - dt rate: exact in 
 And the gaps (decoupled runs) simulate only the registers with power: every other register is on its own there, and is
 redrawn at the gap's end from a lone unit's stationary distribution (_thermalize).
 The generators' streams then differ from the plain path's: such a run can only agree with it statistically.
+THE ACTIVE-SET CHECK (opt-in: substrate.sparse_recheck = N > 0; 11.145; 0 = as above). Once a register is lit, the
+run goes on in pieces of N steps instead of one, the active set chosen afresh at the start of each (so a register
+whose key comes to match the clamped senses joins), and the quiet approximation is checked: a quiet register with a
+unit whose linear fixed point, or whose state, leaves the small-amplitude range (|h|^2 or |w|^2 > QUIET_SMALL) is
+simulated too, and at the end of a piece a unit whose fixed point leaves that range keeps its state instead of being
+set there. Why (11.144): without it, a register outside the set came to match the senses at 0.90 during a 600-step
+run, was set at |h| = 5.16 (the physical lit amplitude is about 1), and the explicit step then held it at the rail.
 
 The loop's sums are organized for speed without changing a bit of their arithmetic (_steps, HOW THE SUMS ARE
 ORGANIZED; 2026-10-27: about 2.2 times faster per learning trial of the F2 context world, the same results bit for
@@ -216,6 +233,9 @@ NOISE_THREAD_CHUNK = 64
 SPARSE = os.environ.get("ORGANISM_SPARSE", "0") in ("1", "aligned", "reduced")
 SPARSE_NOISE = "reduced" if os.environ.get("ORGANISM_SPARSE", "0") == "reduced" else "aligned"
 QUIET_RELAX = 0.05         # the quiet registers' mean field counts only units that settle within about 20 steps
+QUIET_SMALL = 0.05         # THE ACTIVE-SET CHECK (substrate.sparse_recheck > 0; 11.145): a quiet unit's linear fixed point
+#                            h is trusted only while |h|^2 <= this (the cubic term then under a quarter of the linear
+#                            one); a register with a unit above it is simulated instead
 SPARSE_QUENCHED = -4.0     # an excitability offset at or below this (a rejected or branch-quenched register) cannot
 #                            light: the key-match rule does not add such a register to the active set
 
@@ -236,8 +256,10 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            context_trace, context_length, context_plastic, bank_mean,
            sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t, mouth_from_mouth_t,
            answer_columns, answer_rows, sensory_from_sensory_t, use_sensory_from_sensory,
-           bank_resource=_NO_RESOURCE, use_resource=False, resource_use=0.0):
+           bank_resource=_NO_RESOURCE, use_resource=False, resource_use=0.0, drift_rate=False):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
+    drift_rate (THE RATE STEP, substrate.drift_step "rate"; 11.145): the hidden units' own drift is applied as a rate,
+    w <- w exp(dt g) with g = excitability + cubic |w|^2 - quintic |w|^4 at the step's start, instead of w + dt g w.
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
     matrix is passed in blocks:
@@ -566,7 +588,16 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                 if not (inhibition[k] == last_inhibition):                       # a register's units share it
                     last_inhibition = inhibition[k]
                     shrink = math.exp(-dt * last_inhibition)
-                state[b, first_hidden + k] = (state[b, first_hidden + k] + dt * push[first_hidden + k]) * shrink
+                if drift_rate:
+                    # THE RATE STEP: the own drift as a growth or decay factor (never below zero, so no overshoot);
+                    # the rest of the push (couplings and drive) as before. push was built from this same state.
+                    z = state[b, first_hidden + k]
+                    a2 = z.real * z.real + z.imag * z.imag
+                    i = first_hidden + k
+                    g = excitability[b, i] + cubic[i] * a2 - quintic[i] * a2 * a2
+                    state[b, i] = (z * math.exp(dt * g) + dt * (push[i] - g * z)) * shrink
+                else:
+                    state[b, first_hidden + k] = (state[b, first_hidden + k] + dt * push[first_hidden + k]) * shrink
 
             # ---- 5. thermal noise, then the safety rail ------------------------------------------------------------
             for i in range(n_units):
@@ -800,6 +831,32 @@ def _quiet_field(substrate, simulated, excitability_offset):
     return E, units, coefficient, keys
 
 
+def _join_unsettled(substrate, simulated, excitability_offset):
+    """THE ACTIVE-SET CHECK (substrate.sparse_recheck > 0; 11.145). The active set `simulated`, plus every quiet
+    register for which the quiet approximation does not hold: one of its units has a linear fixed point outside the
+    small-amplitude range under the present senses and inhibition (|h|^2 > QUIET_SMALL; the cubic and quintic terms the
+    fixed point leaves out are no longer small), or already sits outside it (|w|^2 > QUIET_SMALL). Such a register is
+    simulated instead. Sorted. (d374 trace, 11.144: a register outside the active set came to match the clamped senses
+    at 0.90 during a 600-step run and was set at |h| = 5.16, where the explicit step overshoots into the rail.)"""
+    body = substrate.body
+    first_hidden = body.first_hidden
+    per_register = (body.n_units - first_hidden) // body.registers
+    join = set()
+    _, units, coefficient, keys = _quiet_field(substrate, simulated, excitability_offset)
+    if coefficient is not None and units.size:
+        h = coefficient * (keys @ substrate.state[0, :body.width])
+        big = (h.real ** 2 + h.imag ** 2) > QUIET_SMALL
+        join.update(((units[big] - first_hidden) // per_register).tolist())
+    quiet = np.ones(body.registers, dtype=bool)
+    quiet[np.asarray(simulated, dtype=np.int64)] = False
+    hidden = substrate.state[0, first_hidden:].reshape(body.registers, per_register)
+    loud = quiet & ((hidden.real ** 2 + hidden.imag ** 2).max(axis=1) > QUIET_SMALL)
+    join.update(np.flatnonzero(loud).tolist())
+    if not join:
+        return simulated
+    return np.union1d(np.asarray(simulated, dtype=np.int64), np.array(sorted(join), dtype=np.int64))
+
+
 def _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp):
     """An ACTIVE-SET RUN (above). Same arguments and result as run."""
     body = substrate.body
@@ -825,11 +882,15 @@ def _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_off
     everyone = np.arange(body.registers)
     segment = max(int(getattr(substrate, "sparse_segment", 16)), 1)
     mean_field = bool(getattr(substrate, "sparse_mean_field", True))
+    recheck = int(getattr(substrate, "sparse_recheck", 0))     # THE ACTIVE-SET CHECK (11.145); 0 = off (as before)
     pieces, tuned, done, sets = [], [], 0, []
     while done < steps:
         field = None
         if np.any(_register_power(substrate) > substrate.lit_threshold):
             n, simulated = steps - done, _active_set(substrate, excitability_offset)
+            if recheck > 0:
+                n = min(recheck, steps - done)
+                simulated = _join_unsettled(substrate, simulated, excitability_offset)
             if mean_field:
                 field = _quiet_field(substrate, simulated, excitability_offset)
         else:
@@ -845,7 +906,13 @@ def _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_off
             _, units, coefficient, keys = _quiet_field(substrate, simulated, excitability_offset)
             if units.size:
                 state = substrate.state.copy()
-                state[0, units] = coefficient * (keys @ state[0, :body.width])
+                h = coefficient * (keys @ state[0, :body.width])
+                if recheck > 0:
+                    # THE ACTIVE-SET CHECK: a fixed point outside the small-amplitude range is not trusted; the
+                    # unit keeps its state, and its register is simulated in the next piece (_join_unsettled)
+                    small = (h.real ** 2 + h.imag ** 2) <= QUIET_SMALL
+                    units, h = units[small], h[small]
+                state[0, units] = h
                 substrate.state = state
         done += n
     substrate.last_tuned = np.concatenate(tuned)
@@ -1182,7 +1249,8 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
                                bool(getattr(substrate, "context_plastic", False)), bank_mean,
                                sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t,
                                mouth_from_mouth_t, answer_columns, answer_rows, sensory_from_sensory_t,
-                               use_sensory_from_sensory, resource_sim, use_resource, resource_use)
+                               use_sensory_from_sensory, resource_sim, use_resource, resource_use,
+                               getattr(substrate, "drift_step", "euler") == "rate")
         done += n
     if use_resource:                                 # the simulated slots' resources, used up by their strikes
         substrate.bank_resource[simulated] = resource_sim
