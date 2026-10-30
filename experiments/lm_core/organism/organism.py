@@ -509,6 +509,7 @@ ROW_RULES = ("rewarded", "contrastive", "delta")
 #   it was (d346 smoke: with "all", a context cue's memory still learning its answer marked each context it failed in
 #   as foreign, spares won those contexts, and the 32 context cues held 92 memories).
 ROW_FAILS = ("all", "sure")
+WRITE_GATES = (None, "successor")
 # `sibling_recency` (11.119; needs split_recency "unit"): a sure slot's failure is about the CONTEXT only while its
 #   reward trace is still recent (the split's recency guard of 11.103: above e^-1, the trace of a reward one time
 #   constant ago). Then it may count as a sibling failure and may write its row. Without a recent reward the failure is
@@ -623,6 +624,16 @@ BOOST_SCOPES = ("lit", "own")
 #   1/4, ..., the least-mean-squares fit with a falling step (a running average), down to the floor f, which keeps a
 #   window of about 1/f writes. Plasticity that slows with a slot's own experience (consolidation; local: the slot's
 #   own count). A newborn, freed or merged row starts again.
+# `write_gate` "successor" (11.146; None as built; needs a bank, no strike_depression): THE PREDICTABLE DO NOT WRITE.
+#   Each slot keeps a successor row T[i] (a running estimate, rate `succ_rate`, of which home follows a presentation
+#   homed in i). Before each presentation's runs every slot m's channel into the bank conducts max(`write_floor`,
+#   1 - T[prev, m]) of its strength, prev the last presentation's home: an item that always follows its predecessor
+#   (the shared middle of a sequence) stops striking, a surprising one strikes in full. GatedWriteReading.lean: with
+#   the predictable items silent the deciding item's reading is no longer crowded, only its own decay against the
+#   noise is left. 11.146's oracle (the fillers not writing) doubled DEPTH 8 at a quarter of the training and freed
+#   half the slots. In a stream of cues in random order every T stays small and the gate stays open (as built).
+#   Classification: SCAFFOLD for the test (a computed pointer to the last home); the physical form is a learned
+#   coupling from the bank's most recent strike to each slot's channel (expectation suppression).
 # `read_exponent` (11.141; 1 as built): HOW LOUD EACH BELL IS HEARD. As built each bell is read through its loss
 #   channel, (1 - e^(-r)) / (1 - e^(-1)) for a bell of rate r per presentation (d318: fast bells loud, slow ones soft,
 #   so the context's influence falls with age as 1/age). With read_exponent a, each bell is read at that weight to the
@@ -982,6 +993,10 @@ class Organism:
     surprise_tau = None
     recency_period = None
     row_average = None
+    write_gate = None
+    succ_rate = 0.2
+    write_floor = 0.0
+    _prev_home = None
     read_exponent = 1.0
     strike_depression = 0.0
     strike_recovery = 50.0
@@ -1019,7 +1034,7 @@ class Organism:
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
-                 recency_period=None, row_average=None):
+                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1224,6 +1239,12 @@ class Organism:
         if row_average is not None and (row_rule != "delta" or not 0.0 < row_average <= row_rate):
             raise ValueError("row_average needs row_rule 'delta' and 0 < row_average <= row_rate (the floor of the step)")
         self.row_average = None if row_average is None else float(row_average)
+        if write_gate not in WRITE_GATES or (write_gate is not None and (not bank or strike_depression > 0.0
+                                                                          or not 0.0 < succ_rate <= 1.0
+                                                                          or not 0.0 <= write_floor <= 1.0)):
+            raise ValueError(f"write_gate must be one of {WRITE_GATES} (a bank, no strike_depression, 0 < succ_rate <= 1, "
+                             "0 <= write_floor <= 1)")
+        self.write_gate, self.succ_rate, self.write_floor = write_gate, float(succ_rate), float(write_floor)
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
@@ -1456,12 +1477,39 @@ class Organism:
                      evaluations do not draw on the body's own noise generator (the trajectory still moves on)
         """
         cue, mask = np.atleast_2d(cue), np.atleast_2d(mask)
+        if getattr(self, "write_gate", None) is not None:      # `write_gate` above: each slot's write, before the runs
+            self._set_write_gate()
         register, final_state, samples = self._route(cue[0], mask[0], learn, rng)
         self.current_register = register
+        if getattr(self, "write_gate", None) is not None:
+            self._note_successor(int(register), learn)
         self.measurements.record_read(self.body, register, final_state, samples, evaluating=not learn)
         if not learn and getattr(self, "claim_bells", 0.0) > 0.0:
             self._claim_strike()                          # `claim_bells` (11.123): the end of an evaluation presentation
         return Response(final_state, int(read_mouth(final_state[:, self.body.mouth], self.action_codes)[0]), register)
+
+    def _set_write_gate(self):
+        """write_gate "successor": before a presentation's runs every slot m's channel into the bank conducts
+        max(write_floor, 1 - T[prev, m]) of its strength, T[prev, m] the learned chance that m's cue follows the last
+        presentation's home `prev` (substrate.bank_resource, the strike-depression hook, with no use and no recovery)."""
+        prev = self._prev_home
+        succ = getattr(self.body, "succ", None)
+        if prev is None or succ is None:
+            self.substrate.bank_resource = None
+        else:
+            self.substrate.bank_resource = np.maximum(1.0 - succ[prev], self.write_floor)
+
+    def _note_successor(self, home, learn):
+        """write_gate: in learning, the last home's successor row moves toward this presentation's home at rate
+        succ_rate (a running estimate of what follows it); then this home becomes the last one."""
+        if getattr(self.body, "succ", None) is None:
+            self.body.succ = np.zeros((self.body.registers, self.body.registers))
+        prev = self._prev_home
+        if learn and prev is not None:
+            row = self.body.succ[prev]
+            row *= 1.0 - self.succ_rate
+            row[home] += self.succ_rate
+        self._prev_home = home
 
     def read_on_register(self, register, cue, mask, rng=None):
         """Read the organism's answer to a cue on a given register, without a search (used by supervised teaching,

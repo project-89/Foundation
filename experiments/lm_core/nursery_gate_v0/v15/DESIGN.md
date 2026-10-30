@@ -14203,3 +14203,13 @@ DEPTH 8 (the targets double and half the slots are freed), but not all of it: DE
 GatedWriteReading's reading: with the crowding gone, what is left is the deciding item's own decay over 8
 presentations against the noise and the rows' learning of it. Next, the same quarter-budget probe with row_average
 0.02, alone and with the oracle gate (scratchpad run_oracle2.sh), to separate the rows' share of the limit.
+
+**11.146, built: `write_gate` "successor" (organism.py; None as built; filing.py resets).** The learned form of the
+oracle: each slot keeps a successor row T[i] (a running estimate at rate succ_rate 0.2 of which home follows a
+presentation homed in i, learned in learning presentations only); before each presentation's runs every slot m's
+channel into the bank conducts max(write_floor, 1 - T[prev, m]), prev the last presentation's home (the strike-
+depression hook, no use, no recovery). In d369's world the fillers become predictable (gate toward 0), the targets
+half (two follow the last filler), the contexts barely (1 - 1/8); in a stream of cues in random order every T stays
+small. SCAFFOLD for the test (a computed pointer to the last home); the physical form would be a learned coupling
+from the bank's most recent strike to each slot's channel (expectation suppression). Committed with the twin suite
+and a smoke (studies/d376_recency/smoke_wgate.py) running beside the first probes; recorded below as they fall.
