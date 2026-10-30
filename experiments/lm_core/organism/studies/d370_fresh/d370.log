@@ -1,0 +1,40 @@
+2026-10-29 20:21:27 d370 starting {"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false, "context_mode": "gain", "gain_split": "sibling", "gain_rule": "bar", "imprint": "recruited", "context_gain": 0.4, "context_leak": 0.7, "gain_dead": 0.4, "gain_up": 0.4, "fit_dead": 0.3, "failure_home": "gate", "row_rule": "delta", "gain_bar": 0.15, "gain_ramp": 0.15, "row_fail": "sure", "sibling_recency": true, "recruit_exclude": "marked", "born_open": true, "first_sure": true, "surprise_tau": 8.0, "registers": 64, "bank": 384}
+2026-10-29 20:21:27 started H depth 4 seed 491
+2026-10-29 20:21:29 started H depth 4 seed 492
+2026-10-29 20:21:31 started H depth 4 seed 493
+2026-10-29 20:21:33 started H depth 4 seed 494
+2026-10-29 20:21:35 started H depth 4 seed 495
+2026-10-29 20:38:00 started H depth 4 seed 496
+2026-10-29 20:38:12 started H depth 4 seed 497
+2026-10-29 20:38:54 started H depth 4 seed 498
+2026-10-29 20:39:06 started H depth 2 seed 491
+2026-10-29 20:39:38 started H depth 2 seed 492
+2026-10-29 20:49:31 started H depth 2 seed 493
+2026-10-29 20:49:33 started H depth 2 seed 494
+2026-10-29 20:54:06 started H depth 2 seed 495
+2026-10-29 20:54:18 started H depth 2 seed 496
+2026-10-29 20:54:50 started H depth 2 seed 497
+2026-10-29 20:59:12 started H depth 2 seed 498
+2026-10-29 20:59:35 started O1 depth 2 seed 491
+2026-10-29 21:03:47 started O1 depth 2 seed 492
+2026-10-29 21:03:49 started O1 depth 2 seed 493
+2026-10-29 21:04:31 started O1 depth 2 seed 494
+2026-10-29 21:08:54 started O1 depth 2 seed 495
+2026-10-29 21:08:56 started O1 depth 2 seed 496
+2026-10-29 21:12:49 started O1 depth 2 seed 497
+2026-10-29 21:12:51 started O1 depth 2 seed 498
+== d370, d367's organism (FS4RXOST), K = 8, FRESH seeds 491 492 493 494 495 496 497 498
+DEPTH 2: targets 0.96 0.99 1.00 0.99 0.97 0.99 1.00 0.99 (mean 0.984); shuffled 0.28 0.21 0.28 0.22 0.27 0.24 0.29 0.25; frozen 0.23 0.25 0.24 0.22 0.25 0.25 0.24 0.25
+    contexts 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; fillers 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; training targets 0.90 0.95 0.95 0.92 0.93 0.93 0.93 0.93
+    memories per target (max) 7 5 4 5 6 5 5 5; in use 25 21 23 25 23 20 22 23; context splits 0 0 0 0 0 0 0 0
+    targets >= 0.85 on 8/8 (need 6); both nulls <= 0.40 on every seed: yes
+DEPTH 4: targets 0.89 0.97 0.94 0.79 0.77 0.71 0.90 0.92 (mean 0.860); shuffled 0.27 0.20 0.27 0.22 0.25 0.21 0.27 0.24; frozen 0.24 0.25 0.23 0.25 0.21 0.22 0.21 0.25
+    contexts 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; fillers 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; training targets 0.79 0.81 0.76 0.77 0.74 0.81 0.68 0.80
+    memories per target (max) 5 6 5 5 6 5 6 5; in use 29 30 31 29 32 27 25 29; context splits 0 0 0 0 0 0 0 0
+    targets >= 0.85 on 5/8 (need 6); both nulls <= 0.40 on every seed: yes
+no-history learner, DEPTH 2: targets 0.26 0.26 0.24 0.26 0.25 0.23 0.27 0.26; contexts 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; fillers 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+    at most 0.40 on every seed: yes
+F1 Michael's case (DEPTH 2): HOLDS
+F2 four back (DEPTH 4): DOES NOT HOLD
+NOT ALL CLAIMS HOLD
+2026-10-29 21:21:32 d370 finished

@@ -13471,3 +13471,17 @@ d369's runs (development; seeds 105-106 at DEPTH 2 4 6 8; cap 2).**
 **What follows.**
 - After d370: the literal sequences and the generative run (11.139).
 - From T1-T3: one mechanism for the horizon, searched in the canon first and preregistered on its own.
+
+**d370 OUTCOME (20:21-21:21; run-c93ca73a7; FRESH seeds 491-498; judged once as committed; studies/d370_fresh:
+results/, judge.out, d370.log). F1 HOLDS: Michael's case is earned on fresh seeds. F2 DOES NOT HOLD (5 of 8, need 6).**
+- F1 (DEPTH 2): the targets are 0.96-1.00 on 8 of 8 (mean 0.984), the nulls at most 0.29, and the no-history learner
+  0.23-0.27 on every seed (its contexts 1.00 on all eight: no collapse this time).
+- F2 (DEPTH 4): the targets are 0.89 0.97 0.94 0.79 0.77 0.71 0.90 0.92 (mean 0.860), so 5 of 8 reach 0.85. Seeds 494,
+  495 and 496 miss (0.79, 0.77, 0.71). The nulls are at most 0.27.
+- The contexts and fillers are 1.00 on every seed at both depths, with no context splits.
+
+**What this earns.** The organism tells two sequences apart by the item two back (A->B->C from X->B->C) on fresh seeds,
+with every null at chance.
+
+**Not earned.** Four back is a near miss on fresh seeds (5/8, mean 0.86); with development's 3/4, 8 of 12 seeds reach
+0.85 at DEPTH 4. The horizon claimed is 2.
