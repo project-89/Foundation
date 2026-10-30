@@ -13797,3 +13797,46 @@ that centering does not reach.
 **What follows.** If C32 qualifies: the battery (E1-E8, C1-C6, the Gate) and then fresh claims, including the horizon at
 the depth reached and Michael's case (DEPTH 2). If not: the filing (the emulation files perfectly; the organism holds
 7-11 target slots where 8 are needed, with ties at the full lift), and tau 128.
+
+**d374 OUTCOME (02:51-04:41; run-1981cf70b; development; judged as committed; studies/d374_center: results/, check/,
+judge.out, d374.log; post/ for the post hoc readings). C32 DOES NOT QUALIFY: R1 fails (horizon 2); R2 and R3 hold.**
+
+| | DEPTH 1 | DEPTH 2 | DEPTH 4 | DEPTH 6 | DEPTH 8 | K = 32 |
+|---|---|---|---|---|---|---|
+| as built (d369; d367's K = 32) | 0.993 | 0.986 | 0.98 0.77 0.93 0.94 (0.904) | 0.57 0.43 0.77 0.69 (0.614) | 0.345 | 0.88 0.98 0.99 0.94 (0.945) |
+| C32 (row_center 32) | 0.997 | 0.984 | 0.29 0.46 0.85 0.65 (0.562) | 0.30 0.29 0.30 0.30 (0.298) | 0.251 | 0.91 0.94 0.97 0.91 (0.931) |
+
+- Step 0: row_center 0 reproduces d369's step-0 run exactly. Every null at most 0.30.
+- Centering costs every depth past 2 (4 back 0.904 -> 0.562, 6 back 0.614 -> 0.298, 8 back at chance); K = 32 holds
+  within its spread (4/4); DEPTH 1-2 unchanged. Fewer slots in use at depth (37-42 against 42-60 as built).
+- The offline emulation's prediction (11.143) failed. Its filing was perfect and its siblings' answers fixed; the
+  organism's are neither.
+- A defect found during the run, recorded as found: a newborn's centered tag was not replaced at its birth, so a write
+  later in its birth presentation used its old (spare's) average. Fixed in 1883633ab (after the snapshot); a
+  row_center 32 run (DEPTH 4, per_combo 16) differs with the fix, so the case occurs. It touches one write per birth
+  and is not taken to explain the result; the post hoc traces below use the fixed code.
+
+**Post hoc (development; seed 105, DEPTH 6, the working tree; post/trace_*.out, trace_rc.py; the traces' arrays in
+trace-archive/d374post).** Every learning and evaluation presentation's routed register, action, reward and matches.
+- As built (0.57 in d369): the two targets' trials went to 27 and 20 registers. Most were tried for a few dozen trials
+  and retired (their rows driven to -0.4 to -0.8 in every class, so they are never lifted again). By the last quarter
+  four registers per target held four distinct answers, each produced on 0.80-0.99 of its wins, and the reward rate
+  had risen from 0.24 to 0.71 over training, still rising when training ended.
+- C32 (0.27 in this run): the trials went to 6 and 5 registers. Their answers never settled: each produced its most
+  common action on only 0.35-0.70 of its wins, two registers per target shared an answer, and some answers were held
+  by none. The reward rate stayed at 0.26-0.32 throughout.
+- So at depth the organism finds its four answers by recruiting and retiring registers, and an unsure register's answer
+  wanders (mouth avoidance acts while its confidence is under 0.4, which at depth is most of the time). Centering cut
+  the recruitment, and the answers never sorted out.
+- Offline (post/emulate_explore*.py, d371's readings, oracle filing but LEARNED answers; accuracy, distinct answers of
+  4): with the as-built exploration (avoid the failed action while unsure) the emulation collapses past DEPTH 2 like
+  the organism (DEPTH 4 0.34-0.36, 6 0.23-0.26, 8 0.23-0.25). A sibling that explores only until its first reward and
+  avoids the answers its family already holds ("family") reaches 0.88-0.93 at DEPTH 4, 0.76-0.77 at 6 and 0.64-0.68 at
+  8; on centered readings 0.83-0.95, 0.77-0.85 and 0.74-0.78. Exploring until the first reward without the family's
+  answers: 0.61-0.65 at 6 (duplicates).
+
+**What follows.** The range is limited by how the organism explores at weak context signals, not only by the reading.
+Development probes next (no claims): the learning curve as built (2x and 4x training at DEPTH 6 and 8: is the horizon
+partly the training budget?); the recency window (split_recent 24 presentations is 12 trials at DEPTH 1 but 3.4 at
+DEPTH 6, so at depth almost every failure counts against the answer); and family-aware exploration (a young sibling
+avoids the answers its family holds, and keeps its answer after its first reward).

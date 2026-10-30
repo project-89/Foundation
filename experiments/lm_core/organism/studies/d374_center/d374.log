@@ -1,0 +1,53 @@
+2026-10-30 02:50:56 d374 starting {"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false, "context_mode": "gain", "gain_split": "sibling", "gain_rule": "bar", "imprint": "recruited", "context_gain": 0.4, "context_leak": 0.7, "gain_dead": 0.4, "gain_up": 0.4, "fit_dead": 0.3, "failure_home": "gate", "row_rule": "delta", "gain_bar": 0.15, "gain_ramp": 0.15, "row_fail": "sure", "sibling_recency": true, "recruit_exclude": "marked", "born_open": true, "first_sure": true, "surprise_tau": 8.0} + row_center
+step 0: row_center 0 reproduces d369's step-0 run exactly
+2026-10-30 02:51:35 started C32 K32 seed 105
+2026-10-30 02:51:37 started C32 K32 seed 106
+2026-10-30 02:51:39 started C32 K32 seed 107
+2026-10-30 02:51:41 started C32 K32 seed 108
+2026-10-30 02:51:43 started C32 depth 8 seed 105
+2026-10-30 02:51:45 started C32 depth 8 seed 106
+2026-10-30 02:51:47 started C32 depth 8 seed 107
+2026-10-30 03:24:47 started C32 depth 8 seed 108
+2026-10-30 03:24:59 started C32 depth 6 seed 105
+2026-10-30 03:34:54 started C32 depth 6 seed 106
+2026-10-30 03:53:41 started C32 depth 6 seed 107
+2026-10-30 03:55:54 started C32 depth 6 seed 108
+2026-10-30 03:59:07 started C32 depth 4 seed 105
+2026-10-30 03:59:39 started C32 depth 4 seed 106
+2026-10-30 04:03:12 started C32 depth 4 seed 107
+2026-10-30 04:12:06 started C32 depth 4 seed 108
+2026-10-30 04:14:09 started C32 depth 2 seed 105
+2026-10-30 04:25:35 started C32 depth 2 seed 106
+2026-10-30 04:25:37 started C32 depth 2 seed 107
+2026-10-30 04:28:00 started C32 depth 2 seed 108
+2026-10-30 04:28:12 started C32 depth 1 seed 105
+2026-10-30 04:28:34 started C32 depth 1 seed 106
+2026-10-30 04:30:57 started C32 depth 1 seed 107
+2026-10-30 04:34:19 started C32 depth 1 seed 108
+step 0: row_center 0 reproduces d369's step-0 run exactly
+== baseline, read exponent 1 (d369's runs; d367's K = 32 runs)
+  DEPTH 1: targets 0.97 1.00 1.00 1.00 (mean 0.993); nulls max 0.24 0.26 0.29 0.25; training 0.97 0.97 0.97 0.97; in use 22 20 21 23; meeting the line 4/4
+  DEPTH 2: targets 0.99 0.99 0.98 0.99 (mean 0.986); nulls max 0.23 0.27 0.27 0.24; training 0.96 0.94 0.94 0.95; in use 20 24 21 23; meeting the line 4/4
+  DEPTH 4: targets 0.98 0.77 0.93 0.94 (mean 0.904); nulls max 0.24 0.23 0.27 0.25; training 0.84 0.76 0.83 0.83; in use 31 26 23 22; meeting the line 3/4
+  DEPTH 6: targets 0.57 0.43 0.77 0.69 (mean 0.614); nulls max 0.24 0.24 0.25 0.23; training 0.47 0.48 0.54 0.49; in use 60 45 37 53; meeting the line 0/4
+  DEPTH 8: targets 0.28 0.24 0.42 0.44 (mean 0.345); nulls max 0.25 0.24 0.24 0.24; training 0.29 0.30 0.30 0.30; in use 54 52 60 42; meeting the line 0/4
+  K = 32: targets 0.88 0.98 0.99 0.94 (mean 0.945); nulls max 0.24 0.26 0.25 0.25; meeting the line 4/4
+  horizon 4
+== reference, no line: d372's X5 (read exponent 0.5, no strike depression)
+  DEPTH 1: targets 1.00 0.96 1.00 1.00 (mean 0.990); nulls max 0.25 0.26 0.29 0.25; training 0.92 0.95 0.93 0.96; in use 24 24 29 22; meeting the line 4/4
+  DEPTH 2: targets 0.98 0.99 1.00 0.96 (mean 0.984); nulls max 0.25 0.26 0.28 0.24; training 0.91 0.94 0.95 0.91; in use 21 23 21 23; meeting the line 4/4
+  DEPTH 4: targets 0.94 0.91 0.94 0.87 (mean 0.915); nulls max 0.27 0.25 0.27 0.23; training 0.84 0.70 0.78 0.82; in use 26 29 27 29; meeting the line 4/4
+  DEPTH 6: targets 0.90 0.86 0.78 0.72 (mean 0.816); nulls max 0.21 0.26 0.26 0.23; training 0.74 0.71 0.74 0.55; in use 23 28 29 31; meeting the line 2/4
+  DEPTH 8: targets 0.65 0.70 0.59 0.46 (mean 0.601); nulls max 0.21 0.25 0.23 0.23; training 0.45 0.46 0.53 0.45; in use 31 30 30 31; meeting the line 0/4
+  K = 32: targets 0.77 0.90 0.94 0.84 (mean 0.863); nulls max 0.25 0.27 0.25 0.25; meeting the line 2/4
+  horizon 4
+== C32, row_center 32 (read exponent 1)
+  DEPTH 1: targets 1.00 0.99 1.00 1.00 (mean 0.997); nulls max 0.25 0.26 0.29 0.27; training 0.96 0.94 0.95 0.96; in use 27 27 29 26; meeting the line 4/4
+  DEPTH 2: targets 0.98 1.00 0.97 0.99 (mean 0.984); nulls max 0.23 0.26 0.28 0.25; training 0.89 0.95 0.82 0.93; in use 31 28 30 29; meeting the line 4/4
+  DEPTH 4: targets 0.29 0.46 0.85 0.65 (mean 0.562); nulls max 0.23 0.24 0.28 0.21; training 0.27 0.35 0.68 0.43; in use 38 35 31 31; meeting the line 1/4
+  DEPTH 6: targets 0.30 0.29 0.30 0.30 (mean 0.298); nulls max 0.25 0.30 0.24 0.23; training 0.33 0.27 0.38 0.26; in use 39 40 40 41; meeting the line 0/4
+  DEPTH 8: targets 0.30 0.24 0.22 0.24 (mean 0.251); nulls max 0.27 0.28 0.27 0.24; training 0.27 0.26 0.25 0.26; in use 37 39 39 42; meeting the line 0/4
+  K = 32: targets 0.91 0.94 0.97 0.91 (mean 0.931); nulls max 0.24 0.25 0.27 0.25; meeting the line 4/4
+  horizon 2
+  R1 horizon >= 6: no (2); R2 DEPTH 1-2 on 4/4: yes; R3 K = 32 on >= 3/4: yes -> C32 DOES NOT QUALIFY
+2026-10-30 04:41:25 d374 finished
