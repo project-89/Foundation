@@ -1,0 +1,30 @@
+# post hoc readings (after d371's trace; development). Inputs: trace-archive/d371/*.npz
+== post_ties.py: per trial, misses and ties at the full lift
+T_d2_105.npz: targets 0.99; target slots fully lifted per trial: mean 1.14 (0: 0.00, 1: 0.86, 2+: 0.14); a right slot fully lifted on 1.00 (yet answered wrong on 0.01); no right slot lifted on 0.00
+T_d2_106.npz: targets 0.99; target slots fully lifted per trial: mean 1.26 (0: 0.00, 1: 0.75, 2+: 0.25); a right slot fully lifted on 1.00 (yet answered wrong on 0.01); no right slot lifted on 0.00
+T_d4_105.npz: targets 0.98; target slots fully lifted per trial: mean 1.03 (0: 0.00, 1: 0.97, 2+: 0.03); a right slot fully lifted on 1.00 (yet answered wrong on 0.02); no right slot lifted on 0.00
+T_d4_106.npz: targets 0.77; target slots fully lifted per trial: mean 1.50 (0: 0.00, 1: 0.57, 2+: 0.43); a right slot fully lifted on 0.87 (yet answered wrong on 0.11); no right slot lifted on 0.13
+T_d6_105.npz: targets 0.57; target slots fully lifted per trial: mean 1.31 (0: 0.12, 1: 0.48, 2+: 0.40); a right slot fully lifted on 0.75 (yet answered wrong on 0.19); no right slot lifted on 0.25
+T_d6_106.npz: targets 0.43; target slots fully lifted per trial: mean 1.35 (0: 0.10, 1: 0.47, 2+: 0.43); a right slot fully lifted on 0.50 (yet answered wrong on 0.11); no right slot lifted on 0.50
+T_d8_105.npz: targets 0.28; target slots fully lifted per trial: mean 0.41 (0: 0.59, 1: 0.41, 2+: 0.00); a right slot fully lifted on 0.13 (yet answered wrong on 0.01); no right slot lifted on 0.87
+T_d8_106.npz: targets 0.24; target slots fully lifted per trial: mean 0.53 (0: 0.55, 1: 0.36, 2+: 0.09); a right slot fully lifted on 0.13 (yet answered wrong on 0.03); no right slot lifted on 0.87
+== post_offline_bands.py: the class's share B of candidate readings
+DEPTH seed targets | today | alpha 0.5 | alpha 0.0 | per-band | today centered
+    2 105 0.99    | 0.155 | 0.125 | 0.072 | 0.086 | 0.188
+    2 106 0.99    | 0.147 | 0.116 | 0.063 | 0.078 | 0.179
+    4 105 0.98    | 0.068 | 0.090 | 0.076 | 0.073 | 0.118
+    4 106 0.77    | 0.064 | 0.087 | 0.068 | 0.069 | 0.130
+    6 105 0.57    | 0.022 | 0.056 | 0.086 | 0.075 | 0.093
+    6 106 0.43    | 0.023 | 0.057 | 0.083 | 0.072 | 0.092
+    8 105 0.28    | 0.010 | 0.035 | 0.086 | 0.074 | 0.059
+    8 106 0.24    | 0.009 | 0.030 | 0.071 | 0.061 | 0.056
+== post_offline_readings.py: centered and emulated strike depression
+DEPTH seed tgt  | today | today centered | today depressed | a0.5 | a0.5 centered | a0.5 depressed | flat | flat centered | flat depressed
+    2 105 0.99 | 0.155 | 0.188 | 0.143 | 0.125 | 0.138 | 0.114 | 0.072 | 0.074 | 0.064
+    2 106 0.99 | 0.147 | 0.179 | 0.137 | 0.116 | 0.128 | 0.106 | 0.063 | 0.065 | 0.055
+    4 105 0.98 | 0.068 | 0.118 | 0.052 | 0.090 | 0.117 | 0.076 | 0.076 | 0.080 | 0.071
+    4 106 0.77 | 0.064 | 0.130 | 0.087 | 0.087 | 0.120 | 0.096 | 0.068 | 0.072 | 0.063
+    6 105 0.57 | 0.022 | 0.093 | 0.056 | 0.056 | 0.127 | 0.098 | 0.086 | 0.102 | 0.094
+    6 106 0.43 | 0.023 | 0.092 | 0.056 | 0.057 | 0.124 | 0.097 | 0.083 | 0.098 | 0.091
+    8 105 0.28 | 0.010 | 0.059 | 0.032 | 0.035 | 0.115 | 0.081 | 0.086 | 0.118 | 0.108
+    8 106 0.24 | 0.009 | 0.056 | 0.030 | 0.030 | 0.101 | 0.073 | 0.071 | 0.094 | 0.089

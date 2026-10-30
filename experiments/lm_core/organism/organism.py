@@ -604,6 +604,12 @@ BOOST_SCOPES = ("lit", "own")
 #   rule, the Gate's revision) still open the gate; sporadic failures many presentations apart do not add up. d365's
 #   trace: the oldest cue is lost when its sure memories, rehearsed less than once per block late in the life, fail twice
 #   sporadically (median 29-38 recorded trials apart under born open) and the gate wipes them past relearning.
+# `read_exponent` (11.141; 1 as built): HOW LOUD EACH BELL IS HEARD. As built each bell is read through its loss
+#   channel, (1 - e^(-r)) / (1 - e^(-1)) for a bell of rate r per presentation (d318: fast bells loud, slow ones soft,
+#   so the context's influence falls with age as 1/age). With read_exponent a, each bell is read at that weight to the
+#   power a: a 0.5 reads the six rates at 1, 0.67, 0.41, 0.24, 0.14, 0.08 (influence falling as 1/sqrt(age)); a 0
+#   reads every bell alike. d371: the history sits in the 1/3 and 1/9 bells at DEPTH 6-8 while the fast bells, read
+#   loudest, hold the shared middle items, so the deciding item's share of the reading falls to 0.02.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -904,6 +910,7 @@ class Organism:
     first_sure = False
     boost_scope = "lit"
     surprise_tau = None
+    read_exponent = 1.0
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -932,7 +939,7 @@ class Organism:
                  gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
                  class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot",
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
-                 first_sure=False, boost_scope="lit", surprise_tau=None):
+                 first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1121,6 +1128,9 @@ class Organism:
         if surprise_tau is not None and (evidence != "physical" or not surprise_tau > 0.0):
             raise ValueError("surprise_tau needs evidence 'physical' and a positive time (in presentations)")
         self.surprise_tau = None if surprise_tau is None else float(surprise_tau)
+        if not read_exponent >= 0.0:
+            raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
+        self.read_exponent = float(read_exponent)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1157,6 +1167,9 @@ class Organism:
             self.substrate.bank_adapt_rate = 1.0 / (CONTEXT_ADAPT * PRESENTATION_TU)
             per_rate = np.repeat(np.asarray(self.bank_rates, float), self.bank // len(self.bank_rates))
             self.substrate.context_read = CONTEXT_SCALE * (1.0 - np.exp(-per_rate)) / (1.0 - np.exp(-1.0))
+            if self.read_exponent != 1.0:              # `read_exponent` above (11.141): the loss channel's weight to a power
+                self.substrate.context_read = CONTEXT_SCALE * (((1.0 - np.exp(-per_rate)) / (1.0 - np.exp(-1.0)))
+                                                               ** self.read_exponent)
             if getattr(self, "context_mode", "drive") == "gain" or context_mode == "gain":
                 self.substrate.context_length = 0.0      # no added drive: the context acts on excitability only
                 self.substrate.amp_mean = np.zeros(self.bank)

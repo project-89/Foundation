@@ -13485,3 +13485,94 @@ with every null at chance.
 
 **Not earned.** Four back is a near miss on fresh seeds (5/8, mean 0.86); with development's 3/4, 8 of 12 seeds reach
 0.85 at DEPTH 4. The horizon claimed is 2.
+
+**d371 OUTCOME (20:21-21:38; run-c93ca73a7; development; every run reproduces d369's JSON exactly; studies/d371_horizon:
+analysis.out, trace/, post.out; the arrays archived in trace-archive/d371). The bank keeps the history; the reading
+drowns it.**
+
+| DEPTH | targets (105, 106) | T1: the context's share | the fillers' share | T2: whole reading (NC / ridge) | T2: contexts' bells alone | T3: margin (home - best other) |
+|---|---|---|---|---|---|---|
+| 2 | 0.99, 0.99 | 0.33 | 0.18-0.20 | 0.97-0.99 / 1.00 | 0.98-0.99 / 1.00 | +1.04, +1.11 |
+| 4 | 0.98, 0.77 | 0.12 | 0.26, 0.49 | 0.98 / 1.00 | 0.99 / 0.99-1.00 | +1.13, +0.98 |
+| 6 | 0.57, 0.43 | 0.04 | 0.73-0.76 | 0.98 / 0.96-0.97 | 0.98-1.00 / 0.99-1.00 | +0.84, +0.83 |
+| 8 | 0.28, 0.24 | 0.02 | 0.83-0.84 | 0.92-0.93 / 0.89-0.94 | 0.93-0.98 / 0.98-0.99 | +0.33, -0.01 |
+
+- T2: a linear readout finds the class at every depth, 0.89-1.00. By rate at DEPTH 8, the fastest bells have lost it
+  (chance), the 1/3 and 1/9 bells hold it (0.86-0.92), and the slowest blur it (0.45-0.68).
+- T1: the estimate's shape holds (estimated 0.26, 0.07, 0.03, 0.016; measured 0.33, 0.12, 0.04, 0.02). At DEPTH 8 the
+  fillers hold 0.83 of the reading's power, 0.69-0.70 of it in the fastest bells.
+- T3: the rows follow the history into slower bells as the depth grows (their context part at rate 1/3: 0.28-0.29 at
+  DEPTH 2, 0.76-0.79 at 4, 0.59-0.66 at 6) and grow longer (|W| 2.6-2.8 at DEPTH 2, 5.0-5.9 at 6). At DEPTH 8 a third
+  of their weight sits on slots that served nothing at evaluation, and the home match falls under the bar (0.12, 0.26).
+- So the horizon is set by the reading, not the bank: the estimate's case.
+
+**Post hoc (after the trace; development; post.out, post_*.py).**
+- Two ways to fail, per trial:
+  - misses: no slot with the right action reaches the full lift (match >= bar + ramp, 0.30). None at DEPTH 2 or on
+    4/105; 0.13 of trials on 4/106, 0.25-0.50 at DEPTH 6, 0.87 at 8;
+  - ties: two or more of the target's slots at the full lift (0.40-0.43 of trials on 4/106 and at DEPTH 6), where a
+    fully lifted right slot then loses the race on 0.11-0.19 of trials. The bar rule lifts every match above 0.30
+    alike, so it cannot rank two slots that both clear it.
+- Offline, the class's share B of the normalized reading (its between-class power) under other readings. Today's
+  reading works at B about 0.065 (DEPTH 4) and fails at 0.022 (DEPTH 6).
+
+| DEPTH | today | read exponent 0.5 | flat (0) | per-rate normalization | today, centered | 0.5, centered | 0.5, strike depression (emulated) |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.15 | 0.12 | 0.07 | 0.08 | 0.18 | 0.13 | 0.11 |
+| 4 | 0.066 | 0.09 | 0.07 | 0.07 | 0.12 | 0.12 | 0.08-0.10 |
+| 6 | 0.022 | 0.056 | 0.085 | 0.074 | 0.09 | 0.125 | 0.10 |
+| 8 | 0.010 | 0.03 | 0.08 | 0.07 | 0.057 | 0.10-0.115 | 0.07-0.08 |
+
+  - "Centered": the mean target-onset reading removed. It is not physical: it removes the shared fillers' constant part.
+  - "Strike depression (emulated)": each slot's bells scaled by a resource 1/(1 + U f tau) for its strike frequency f
+    (U 0.5, tau 50 presentations), so frequent slots strike softer.
+
+## 11.141 The read exponent: hearing the slow bells (d372; a screen, development; committed before it runs)
+
+**Why.** d371: the history is in the bank at every depth swept, and the reading drowns it.
+- The loss channel reads each bell in proportion to its loss. d318 chose it for two reasons: the context's influence
+  should fall with age as a power law; and, read by amplitude, the slow bells of recurring memories sat near the
+  ceiling whatever came last.
+- Since the context became a gain (context_mode "gain"), the reading is relative to each bell's slow average, which
+  removes the second reason.
+- Searched before this design: the bank and trace Lean files (PowerLawTraceBank, TraceInformation, SoftCeilingBank,
+  ContextGain; d301c's ReadInNoise), DESIGN, docs and the parent repo. The canon has no other reading of the bank, and
+  no strike depression of frequent items.
+
+**The change: one option, `read_exponent` a (organism.py; 1 = as built).** Each bell is read at its loss-channel
+weight to the power a.
+- a 0.5 reads the six rates at 1, 0.67, 0.41, 0.24, 0.14 and 0.08: the context's influence falls with age as
+  1/sqrt(age).
+- a 0 reads every bell alike.
+- Offline (the table above), a 0.5 lifts the share at DEPTH 4-6 and keeps most of DEPTH 2's; a 0 levels it near the
+  working edge at every depth.
+
+**d372 (studies/d372_read: run_d372.sh, judge_d372.py).**
+- Arms: X5 (a 0.5) and X0 (a 0), each d367's organism (FS4RXOST, no claim bells) plus the option.
+- The baselines are runs already made: d369 (the same world and seeds) and d367's K = 32 runs (the E battery, seeds
+  105-108).
+- d369's world at DEPTH 1 2 4 6 8 on seeds 105-108 (per_combo 384), and the K = 32 world as d367 and d368 ran it
+  (context_world_k.py, 128 registers, bank 768, per_combo 512) on seeds 105-108. The nulls are d369's.
+- Step 0: the organism with read_exponent 1 given explicitly reproduces d369's step-0 run (DEPTH 1, per_combo 4)
+  exactly.
+- 48 runs at cap 8, under the power guard, about 2.6 hours.
+
+**The readings, written before the run (development).**
+- R1, the horizon: for each arm, the largest DEPTH such that it and every smaller DEPTH swept have targets >= 0.85 with
+  both nulls <= 0.40 on at least 3 of 4 seeds (d369's line; today's horizon is 4).
+- R2, no harm near: DEPTH 1 and DEPTH 2 meet that line on 4 of 4 seeds, as in d369.
+- R3, no harm at K = 32: targets >= 0.85 with nulls <= 0.40 on at least 3 of 4 seeds (d367's arm: 4 of 4,
+  0.876-0.986).
+- An arm QUALIFIES if R1 >= 6 and R2 and R3 hold. Reported with no line: the training targets, the slots in use, and
+  the K = 32 means against d367's.
+
+**Expected.**
+- X5: the horizon reaches 6 at best (offline 0.056 at DEPTH 6, just under today's working edge). DEPTH 1-2 hold. K = 32
+  is uncertain.
+- X0: the share is level near the working edge at every depth, so DEPTH 6-8 may pass on some seeds while DEPTH 1-2 and
+  K = 32 may slip.
+- If neither qualifies, the next candidate is the shared items' constant part, by strike depression of frequent slots
+  (the canon is silent; offline it lifts a 0.5's share to 0.07-0.10 at DEPTH 6-8), built and preregistered on its own.
+
+**What follows.** A qualifying arm goes to the battery (E1-E8, C1-C6, the Gate) and then fresh claims, where Michael's
+case (DEPTH 2) is rechecked.
