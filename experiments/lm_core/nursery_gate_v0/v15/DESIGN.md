@@ -13885,7 +13885,7 @@ would need about 2-3x and DEPTH 8 about 4-7x. The 2x runs agree in direction (DE
 | | 1x (d369) | 2x | 4x | training's last eighth (2x / 4x) |
 |---|---|---|---|---|
 | DEPTH 6, seed 105 | 0.573 | 0.586 | 0.417 | 0.78 / 0.47 |
-| DEPTH 6, seed 106 | 0.430 | 0.823 | running | 0.79 / - |
+| DEPTH 6, seed 106 | 0.430 | 0.823 | 0.680 | 0.79 / 0.75 |
 | DEPTH 6, seed 107 | 0.766 | 0.242 (collapsed) | - | 0.24 / - |
 | DEPTH 6, seed 108 | 0.688 | 0.703 | - | 0.79 / - |
 
@@ -13908,5 +13908,8 @@ reading. The flag-trace mismatch (in_use_cache_mismatch) is not the cause: it is
 
 In progress: a bit-identical replay of seed 107 at 2x with read-only hooks on every presentation (scratchpad
 trace_mono.py; the routed register, the item, the in-use flags, key-trace sizes, context-row norms and confidence), to
-find when register 46 began to win every race and why. DEPTH 6 4x seed 106, DEPTH 8 4x (105, 106) and 8x (106) are
-still running.
+find when register 46 began to win every race and why. DEPTH 8 4x (105, 106) and 8x (106) are still running.
+
+DEPTH 6 4x seed 106 (08:26): 0.680, below its 2x (0.823; nulls 0.27, 0.23). Training peaked at 0.83 in the ninth
+sixteenth and drifted to 0.71-0.79; 60 in use, 73 recruitments with no room, no takeover, no flag-trace mismatch. At
+DEPTH 6 both 4x runs score below their 2x: more training past 2x loses ground on both seeds tried.
