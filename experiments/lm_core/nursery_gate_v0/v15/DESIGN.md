@@ -14152,3 +14152,32 @@ hears as its own, or anything about learning; d376 tests that.
   not d376's X1): 0.880, 0.820, 0.872, 0.875 (mean 0.862; >= 0.85 on 3 of 4) against X0 0.505, 0.695, 0.648, 0.641
   (mean 0.622): +0.375, +0.125, +0.224, +0.234. Nulls <= 0.27, contexts and fillers 1.00 on every run; training's
   last eighth 0.72-0.89.
+
+**11.146, d376 first results as they fell (13:21; X1 at DEPTH 6, the judged arm).** Seed 105: 0.880 (X0 0.505;
+split_recent 84 0.880); seed 106: 0.919 (X0 0.695; split_recent 84 0.820). Nulls <= 0.24, contexts and fillers 1.00;
+slots in use 61 and 63 of 64, sibling searches 418 and 392, with no room 90 and 99 (the bank near full, as under
+split_recent 84). Seeds 107 and 108 at about 13:55.
+
+**Toward far longer contexts (Michael, 13:00: Lean work and mechanisms; canon searched first: BankReadingHorizon,
+TraceInformation, PowerLawTraceBank, MemoryKernel, LatchWindow; nothing on gated writes or averaging rows in DESIGN).**
+The canon already says why the passive bank cannot go far: one trace separates lag j by at most 1/(j+1)
+(PowerLawTraceBank), no energy-conserving linear medium beats 1/t (TraceInformation), and the normalized reading
+crowds the deciding item by the items after it (BankReadingHorizon: 0.33, 0.12, 0.04, 0.02 of the power at DEPTH 2, 4,
+6, 8). TraceInformation names the ways past 1/t: more input power for what matters, non-normal amplification (excluded
+by EP), nonlinear attractors (latches; LatchWindow). Two new modules (standalone; Mathlib only; standard axioms):
+- GatedWriteReading.lean: with the predictable items writing at gate eps, the deciding item's ratio is
+  w^2/(eps^2 S + sigma^2); it falls as the gate opens (snr_antitone); at a closed gate it is w^2/sigma^2 at every
+  depth (snr_closed_gate: the crowding is gone, only the item's own decay against the noise is left); at gate eps the
+  reach in items grows as 1/eps^2 (crowding_free_depth).
+- RowAveraging.lean: a row written by a fixed step eta keeps noise eta sigma^2/(2 - eta) (varStep_iterate_tendsto), so
+  its resting SNR is s^2 (2 - eta)/(eta sigma^2) whatever the training (snr_fixed: 3 s^2/sigma^2 at eta = 1/2); a row
+  that averages (step 1/n) holds sigma^2/n (avg_var_eq), unbounded SNR (snr_avg_unbounded); with the share D^-2a the
+  fixed step's reach is a constant, the averaging row's grows as ((n+1)/(rho sigma^2))^(1/(2a)): the reach grows as a
+  POWER OF THE EXPERIENCE (reach_fixed_iff, reach_avg_iff). Check against 11.145's measured row cosines (0.64, 0.30,
+  0.13, about 0 at DEPTH 2-8): the model's resting cosine at eta = 1/2 with the measured shares is 0.77, 0.54, 0.33,
+  0.24: the same fall, the model optimistic.
+Next (development): an ORACLE write gate first (scratchpad probe_oracle.py: while a filler is presented every slot's
+bank channel conducts eps g, through the strike-depression hook with no use and no recovery; the oracle knows the
+fillers), DEPTH 8, seed 105, X1, a quarter of the training (PER_COMBO 96), eps 0 against eps 1 (identical to X1):
+if the shared middle not writing does not make DEPTH 8 learn fast, a learned surprise gate is moot. Running from the
+snapshot run-4cf0c3960 as slots free (cap-d376 at 6 meanwhile).
