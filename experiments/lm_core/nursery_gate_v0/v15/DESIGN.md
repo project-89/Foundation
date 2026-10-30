@@ -14117,3 +14117,14 @@ suite, on the exact kernel (which is also 11.144's owed re-run). If P1 holds and
 first. If P1 fails, the window is not the range's lever and the next candidate is the surprise unit's leak
 (surprise_tau, d366: 8 presentations, the same fixed time that becomes a fraction of a trial at depth). The
 split_recent 84 runs at seeds 107 and 108 (11.144's probes, launched 11:49) are reported beside the screen.
+
+**11.146, Lean (12:35; Foundation/Rung0_Substrate/CueTimeWindow.lean, standalone like CenteredReading; Mathlib only,
+standard axioms, checked with #print axioms).** The window's properties, as the organism builds them: the trace is
+above e^-1 exactly while the age is below N usual gaps (trace_recent_iff); under a steady gap the usual gap converges
+to it from any start (est_const_tendsto); stretching every gap, the start and the reward's age by any c > 0 leaves
+every recency decision unchanged (recent_stretch: the window has no time scale of its own, while a fixed window
+holds W/g of the cue's own presentations, strictly fewer as the gap grows: fixed_window_presentations_strictAnti);
+the usual gap is a convex average of its start and its gaps (est_le_of_le, est_ge_of_ge, est_pos); and a break is
+still seen: with the start and every gap at most M, a reward of age at least N M is stale (break_stale; the Gate's
+R5, about 576 presentations against N M = 36 for a cue that came every 6). Not shown: which presentations a slot
+hears as its own, or anything about learning; d376 tests that.
