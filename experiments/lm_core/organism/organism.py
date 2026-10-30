@@ -615,6 +615,14 @@ BOOST_SCOPES = ("lit", "own")
 #   the break before R5's revision (B's learning, about 576 presentations), so a changed rule still meets a stale
 #   trace (d346: that guard is what keeps R5's revision failures from counting as the context's). A pure count of own
 #   presentations would not see that break. Starts at the as-built window; a freed or merged slot starts again.
+# `row_average` f (11.146; None as built; row_rule "delta"): THE ROW AVERAGES. As built each write moves the row by the
+#   fixed step row_rate (0.5), so a row remembers about its last two readings and rests at a signal-to-noise ratio
+#   s^2 (2 - eta)/(eta sigma^2) whatever the training (RowAveraging.lean, snr_fixed): a direction holding 2% of the
+#   reading (DEPTH 8) is never learned (11.145: the rows' cosine to their ideal falls to about 0). With f the slot's
+#   n-th write since birth moves it by max(f, 1 / (n + 1/row_rate)): row_rate at the first write (as built), then 1/3,
+#   1/4, ..., the least-mean-squares fit with a falling step (a running average), down to the floor f, which keeps a
+#   window of about 1/f writes. Plasticity that slows with a slot's own experience (consolidation; local: the slot's
+#   own count). A newborn, freed or merged row starts again.
 # `read_exponent` (11.141; 1 as built): HOW LOUD EACH BELL IS HEARD. As built each bell is read through its loss
 #   channel, (1 - e^(-r)) / (1 - e^(-1)) for a bell of rate r per presentation (d318: fast bells loud, slow ones soft,
 #   so the context's influence falls with age as 1/age). With read_exponent a, each bell is read at that weight to the
@@ -973,6 +981,7 @@ class Organism:
     boost_scope = "lit"
     surprise_tau = None
     recency_period = None
+    row_average = None
     read_exponent = 1.0
     strike_depression = 0.0
     strike_recovery = 50.0
@@ -1010,7 +1019,7 @@ class Organism:
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
-                 recency_period=None):
+                 recency_period=None, row_average=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1212,6 +1221,9 @@ class Organism:
             raise ValueError("recency_period needs split_recency 'unit', a split_recent time, context_weight > 0 and a "
                              "positive number of periods")
         self.recency_period = None if recency_period is None else float(recency_period)
+        if row_average is not None and (row_rule != "delta" or not 0.0 < row_average <= row_rate):
+            raise ValueError("row_average needs row_rule 'delta' and 0 < row_average <= row_rate (the floor of the step)")
+        self.row_average = None if row_average is None else float(row_average)
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
@@ -1262,6 +1274,8 @@ class Organism:
                 self._claim_read = CONTEXT_SCALE * (1.0 - math.exp(-CLAIM_RATE)) / (1.0 - math.exp(-1.0))
             #                                                               context_mode "gain": one real row per slot
             self.body.ctx_usual = np.zeros(self.body.registers)           # its usual match on rewarded trials
+            if self.row_average is not None:                              # `row_average` above: writes since birth
+                self.body.row_writes = np.zeros(self.body.registers)
             self.body.reward_trace = np.zeros(self.body.registers)        # split_recency="unit" (11.103)
             self.body.reward_trace_t = np.zeros(self.body.registers)      # when each trace was last set (time units)
             if self.recency_period is not None:                           # `recency_period` above
@@ -2324,6 +2338,8 @@ class Organism:
             a = self._row_x[m]
         W = body.ctx_w[m]
         if birth:
+            if getattr(self, "row_average", None) is not None:     # `row_average` above: a newborn row starts again
+                body.row_writes[m] = 0.0
             if center:
                 if self._recruiting and self._row_family is not None:
                     before, after, seen = self._row_family      # a newborn sibling starts from its family's average
@@ -2341,7 +2357,11 @@ class Organism:
             W = a.copy()
         elif getattr(self, "row_rule", "rewarded") == "delta":       # the fold's row (ROW_RULES above), no length cap
             target = 1.0 if scale > 0.0 else -1.0
-            body.ctx_w[m] = W + self.row_rate * (target - float(W @ a)) * a
+            rate = self.row_rate
+            if getattr(self, "row_average", None) is not None:     # `row_average` above: the step falls with the writes
+                rate = max(self.row_average, 1.0 / (float(body.row_writes[m]) + 1.0 / self.row_rate))
+                body.row_writes[m] += 1.0
+            body.ctx_w[m] = W + rate * (target - float(W @ a)) * a
             return
         elif scale > 0.0 or getattr(self, "row_rule", "rewarded") == "contrastive":
             W = self.context_leak * W + (1.0 - self.context_leak) * scale * a

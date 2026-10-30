@@ -14186,3 +14186,10 @@ snapshot run-4cf0c3960 as slots free (cap-d376 at 6 meanwhile).
 0.891 (>= 0.85 on 4 of 4; mean 0.888) against X0 0.505, 0.695, 0.648, 0.641 (mean 0.622): +0.266; nulls <= 0.26,
 contexts and fillers 1.00 on every run. The cue-time window does at least as well as split_recent 84 (mean 0.862) on
 the same seeds. The guards (DEPTH 2, 4; K = 32, 8; the Gate) and DEPTH 8 are running.
+
+**11.146, built: `row_average` f (organism.py; None as built; row_rule "delta"; filing.py resets).** The slot's n-th row
+write since birth moves it by max(f, 1/(n + 1/row_rate)): 0.5 at the first write (as built), then 1/3, 1/4, ..., to the
+floor f; a newborn, freed or merged row starts again (RowAveraging.lean: a fixed step's SNR is capped, an averaging
+row's reach grows as a power of its writes). Twin suite with the option off: 15 passed (946 s). Smoke
+(studies/d376_recency/smoke_rowavg.py, DEPTH 4, X1 + row_average 0.02, 128 trials): runs; the median slot made 15 row
+writes (its step 0.059), the most 126. Screened after d376, preregistered then.
