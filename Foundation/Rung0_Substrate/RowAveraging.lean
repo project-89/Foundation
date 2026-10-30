@@ -23,6 +23,10 @@ WHAT IS PROVEN (kernel-checked; Mathlib only; no new axiom, no sorry):
 * `reach_fixed_iff`, `reach_avg_iff`: WITH `s² = D^{-2a}`, the depths a row reads at SNR at least `ρ` are, for the
   fixed step, `D ≤ (ρ η σ² / (2 - η))^{-1/(2a)}`, a constant; for the averaging row after `n` writes,
   `D ≤ (n / (ρ σ²))^{1/(2a)}`: the reach grows as a POWER OF THE EXPERIENCE.
+* `avgAfter_closer_old_iff`, `fixedAfter_half_closer_new`: THE PRICE. That reach needs a stationary target. After
+  `n` readings of one target and `m` of a changed one, an averaging row stays at least as close to the old target
+  exactly while `m ≤ n`; the fixed step `1/2` is closer to the new one after two writes (DESIGN 11.146: with
+  averaging rows the sibling search, which reassigns homes, kept re-recruiting slots whose rows no longer moved).
 
 SCOPE (what is NOT shown): the variance recursion is the model (it holds for independent noise; not derived from a
 probability space here); one direction and one row; the readings' share is taken from BankReadingHorizon's bound as an
@@ -182,6 +186,57 @@ theorem reach_avg_iff {σ2 ρ a D : ℝ} (hσ : 0 < σ2) (hρ : 0 < ρ) (ha : 0 
   rw [hrw]
   exact share_ge_iff ha hD hc
 
+/-! ## The price: an averaging row follows a changed target only as fast as it has learned
+
+DESIGN 11.146 (d376 probes): with the averaging rows the organism's sibling search kept re-recruiting slots whose rows
+no longer moved, and DEPTH 8 fell to chance. The premise of the reach above is a STATIONARY target; when the target
+moves (a home reassigned to another context), the averaging row's experience is what holds it back. -/
+
+/-- The averaging row's mean after `n` readings of an old target `a` and then `m` of a changed one `b`. -/
+noncomputable def avgAfter (a b : ℝ) (n m : ℕ) : ℝ := (n * a + m * b) / (n + m)
+
+/-- **AN AVERAGING ROW FOLLOWS A CHANGE ONLY AS FAST AS IT HAS LEARNED.** After `n` readings of `a` and `m` of a changed
+target `b ≠ a`, it is at least as close to the old target as to the new one exactly while `m ≤ n`. -/
+theorem avgAfter_closer_old_iff {a b : ℝ} (hab : a ≠ b) {n m : ℕ} (hnm : 0 < n + m) :
+    |avgAfter a b n m - a| ≤ |avgAfter a b n m - b| ↔ m ≤ n := by
+  unfold avgAfter
+  have hpos : (0 : ℝ) < n + m := by exact_mod_cast hnm
+  have hne : (n : ℝ) + m ≠ 0 := hpos.ne'
+  have e1 : (n * a + m * b) / (n + m) - a = m * (b - a) / (n + m) := by
+    rw [eq_div_iff hne, sub_mul, div_mul_cancel₀ _ hne]; ring
+  have e2 : (n * a + m * b) / (n + m) - b = n * (a - b) / (n + m) := by
+    rw [eq_div_iff hne, sub_mul, div_mul_cancel₀ _ hne]; ring
+  have hd : 0 < |a - b| := abs_pos.2 (sub_ne_zero.2 hab)
+  rw [e1, e2, abs_div, abs_div, abs_of_pos hpos, abs_mul, abs_mul, abs_sub_comm b a,
+    Nat.abs_cast m, Nat.abs_cast n]
+  constructor
+  · intro h
+    have h' : (m : ℝ) * |a - b| ≤ n * |a - b| := (div_le_div_iff_of_pos_right hpos).1 h
+    exact_mod_cast le_of_mul_le_mul_right h' hd
+  · intro h
+    apply (div_le_div_iff_of_pos_right hpos).2
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast h) hd.le
+
+/-- The fixed-step row's mean `m` writes after its target changed from `a` to `b` (from rest at `a`). -/
+noncomputable def fixedAfter (η a b : ℝ) (m : ℕ) : ℝ := b + (a - b) * (1 - η) ^ m
+
+/-- **A FIXED-STEP ROW FOLLOWS AT ONCE.** At the organism's step `η = 1/2` the row is strictly closer to the new target
+after two writes, however long it had learned the old one. -/
+theorem fixedAfter_half_closer_new {a b : ℝ} (hab : a ≠ b) {m : ℕ} (hm : 2 ≤ m) :
+    |fixedAfter (1 / 2) a b m - b| < |fixedAfter (1 / 2) a b m - a| := by
+  unfold fixedAfter
+  have e1 : b + (a - b) * (1 - 1 / 2) ^ m - b = (a - b) * (1 / 2) ^ m := by ring
+  have e2 : b + (a - b) * (1 - 1 / 2) ^ m - a = (a - b) * ((1 / 2) ^ m - 1) := by ring
+  have hd : 0 < |a - b| := abs_pos.2 (sub_ne_zero.2 hab)
+  have hp : (1 / 2 : ℝ) ^ m ≤ 1 / 4 := by
+    calc (1 / 2 : ℝ) ^ m ≤ (1 / 2) ^ 2 := pow_le_pow_of_le_one (by norm_num) (by norm_num) hm
+      _ = 1 / 4 := by norm_num
+  have hp0 : 0 < (1 / 2 : ℝ) ^ m := by positivity
+  have hneg : (1 / 2 : ℝ) ^ m - 1 < 0 := by linarith
+  rw [e1, e2, abs_mul, abs_mul, abs_of_pos hp0, abs_of_neg hneg]
+  apply mul_lt_mul_of_pos_left _ hd
+  linarith
+
 /-! ## Bounded theorem-graph surface -/
 
 def node_snr_fixed : NodeMeta :=
@@ -198,5 +253,10 @@ def node_reach_avg_iff : NodeMeta :=
   { decl := ``reach_avg_iff, rung := 0, kind := .proven, root := .mathematics,
     title := "THE REACH GROWS AS A POWER OF EXPERIENCE: with the deciding item's share D^(-2a), an averaging row reads every depth up to ((n+1)/(rho sigma^2))^(1/(2a)); a fixed step's reach is a constant",
     paper := "RowAveraging.lean; DESIGN 11.146" }
+
+def node_avgAfter_closer_old_iff : NodeMeta :=
+  { decl := ``avgAfter_closer_old_iff, rung := 0, kind := .proven, root := .mathematics,
+    title := "THE PRICE OF AVERAGING: after n readings of one target and m of a changed one, an averaging row stays at least as close to the old target exactly while m <= n (a fixed step of 1/2 follows in two writes)",
+    paper := "RowAveraging.lean; DESIGN 11.146 (the averaging rows fail at DEPTH 8)" }
 
 end Foundation.Rung0.RowAveraging
