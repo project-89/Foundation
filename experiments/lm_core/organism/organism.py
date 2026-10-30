@@ -724,6 +724,17 @@ BOOST_RULES = ("count", "confidence")
 # 1984; lose-shift). A reward clears it. It is kept per register and switched in during that register's recall while
 # it is unsure (confidence below PROTECT_ABOVE): the coupling itself is physics (a Hermitian mouth-mouth term in the
 # equation of motion, dynamics.py), the switch is the register's slow variable (a broadcast, like the heat).
+# `avoid_scope` (11.144; "unsure" as built; development): WHICH REGISTERS EXPLORE THEIR ANSWER. "unsure": the avoidance
+#   coupling acts while the answering register's confidence is under PROTECT_ABOVE (as built). "young": only while its
+#   answer is young: since its birth, or since its evidence gate last opened (a changed rule), until its next reward; a
+#   register that has been rewarded keeps its answer and its failures are left to the rows and the sibling search.
+#   "family": "young", and a young register also avoids the answers its family holds (the registers in use that
+#   recognize the cue, key match at their acceptance bar, whose answers are not young), so siblings spread over the
+#   answers. The family's answers are read from a record of each register's last rewarded action (bookkeeping; the
+#   physical form would be inhibition between the answer couplings of registers that share a key). d374's post hoc
+#   traces: at DEPTH 6 the target registers' answers wander while unsure (each gave its most common action on 0.35-0.70
+#   of its wins) and siblings duplicate answers; offline with learned answers, "family" reached 0.76-0.85 at DEPTH 6
+#   where the as-built exploration collapsed to 0.23-0.26.
 # THE SLOW BANK: `bank` and `bank_cap` (2026-10-26, DESIGN 11.85; the registered next mechanism, 11.76). K slow units
 # that listen to the senses and fade, each at its own rate, the rates log-spaced: recent items ring strongly in the fast
 # units and faintly in the slow ones, so the pattern across the bank says what came when (power-law recency,
@@ -890,6 +901,10 @@ class Organism:
     nudge = NUDGE
     mouth_avoid = 0.0
     avoid_keep = 0.8
+    avoid_scope = "unsure"
+    _answer_young = None
+    _held_action = None
+    _family_keys = None
     boost_rule = "count"
     bank = 0
     bank_source = "senses"
@@ -974,7 +989,7 @@ class Organism:
                  class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot",
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
-                 strike_recovery=50.0, row_center=0.0):
+                 strike_recovery=50.0, row_center=0.0, avoid_scope="unsure"):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1179,6 +1194,12 @@ class Organism:
             raise ValueError("row_center must be 0 or >= 1 onsets (> 0 needs context_mode 'gain', without class_chord, "
                              "readiness_echo or awaken)")
         self.row_center = float(row_center)
+        if avoid_scope not in ("unsure", "young", "family") or (avoid_scope != "unsure" and not mouth_avoid > 0.0):
+            raise ValueError("avoid_scope must be 'unsure', 'young' or 'family' (the last two need mouth_avoid > 0)")
+        self.avoid_scope = avoid_scope
+        if avoid_scope != "unsure":                     # `avoid_scope` above (11.144)
+            self._answer_young = np.ones(self.body.registers, dtype=bool)
+            self._held_action = np.full(self.body.registers, -1, dtype=np.int64)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1351,6 +1372,9 @@ class Organism:
                     self.filing.count_event("context_depressions")
         if getattr(self, "mouth_avoid", 0.0) > 0.0 and self.last_search_accepted:
             self._note_outcome_for_avoidance(corrected, action, rewarded)
+        if rewarded and self._answer_young is not None and self.last_search_accepted:
+            for m in (slots if self.evidence_address == "lit" else [int(corrected)]):
+                self._answer_young[m], self._held_action[m] = False, int(action)   # `avoid_scope` above (11.144)
         if rewarded:
             if self.context_weight > 0.0 and self.last_search_accepted:
                 for m in (slots if self.evidence_address == "lit" else [int(corrected)]):
@@ -1549,6 +1573,8 @@ class Organism:
                 self._phys_cut = 1.0
                 c_new, s_new = 0.0, 0.0
                 self.filing.count_event("phys_gate_opened")
+                if self._answer_young is not None:          # `avoid_scope` above (11.144): a changed rule
+                    self._answer_young[m], self._held_action[m] = True, -1
                 if getattr(self, "explore_heat", 0.0) > 0.0:
                     self._hot.add(m)
                 if getattr(self, "surprise_boost", 1.0) != 1.0:      # surprise-raised learning (11.71; physical: 11.81)
@@ -1691,6 +1717,23 @@ class Organism:
         if getattr(self, "mouth_avoid", 0.0) <= 0.0:
             return None
         M = getattr(self, "_avoid", {}).get(int(register))
+        scope = getattr(self, "avoid_scope", "unsure")
+        if scope != "unsure":                               # `avoid_scope` above (11.144)
+            m = int(register)
+            if not self._answer_young[m]:
+                return None
+            if scope == "family" and self._family_keys is not None:
+                for j in np.flatnonzero(self._family_keys):
+                    if j == m or self._answer_young[j] or self._held_action[j] < 0:
+                        continue
+                    code = np.exp(1j * np.asarray(self.action_codes[int(self._held_action[j])], dtype=float))
+                    code = code / np.linalg.norm(code)
+                    M = (np.zeros((len(code), len(code)), dtype=np.complex128) if M is None else M) \
+                        - self.mouth_avoid * np.outer(code, code.conj())
+            if M is None:
+                return None
+            self.filing.count_event("avoiding_recalls")
+            return M
         if M is None:
             return None
         c = 0.0 if self.filing.confidence is None else float(self.filing.confidence[int(register)])
@@ -1813,6 +1856,10 @@ class Organism:
         # Step 3, THE RECALL: one more window of the same trajectory, the cue still on, the mouth reconnected (and, with
         # explore_heat, the mouth hotter while the answering register is unsure).
         self.substrate.mouth_temperature_scale = self._mouth_heat(winner)
+        if getattr(self, "avoid_scope", "unsure") == "family":       # `avoid_scope` above (11.144)
+            k = keys.all_key_matches(self.body.C, self.body, keys.cue_pattern(np.ravel(cue), np.ravel(mask).astype(bool)))
+            self._family_keys = np.array([bool(self.filing.in_use[m]) and k[m] >= self.filing.acceptance_bar(m)
+                                          for m in range(self.body.registers)])
         self.substrate.mouth_coupling = self._mouth_avoidance(winner)
         try:
             final_state, samples = self._clamped_window(np.atleast_2d(cue), np.atleast_2d(mask), rng=rng)
@@ -2446,6 +2493,8 @@ class Organism:
         if accepted:
             stats["carved_events"] += int(not self.filing.in_use[winner])
             self._newborn = bool(not self.filing.in_use[winner])
+            if self._newborn and self._answer_young is not None:    # `avoid_scope` above (11.144)
+                self._answer_young[int(winner)], self._held_action[int(winner)] = True, -1
             if self._newborn and getattr(self, "born_open", False):      # `born_open` above (d362)
                 self._boost_left[int(winner)] = self.boost_writes
                 self.filing.count_event("born_open")
