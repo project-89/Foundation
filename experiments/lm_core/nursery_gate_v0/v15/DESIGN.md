@@ -14027,3 +14027,14 @@ studies/d374_center/offline_rows).**
   normalization holds about 0.07 at every depth (d371) but halves DEPTH 2's share, the trade that failed d372 at
   K = 32. No fixed reading escapes the trade; the limit at depth is the learning (rows and recruitment), as 11.143's
   traces said.
+
+**11.144, the withdrawn recency window on the exact kernel (10:37; knob_exact.sh, ORGANISM_SPARSE=0; development).**
+split_recent 84 (12 trials at DEPTH 6), DEPTH 6, seed 105, 1x: targets 0.880 (nulls 0.198, 0.177), contexts and
+fillers 1.00, 61 in use, 70 recruitments with no room; training by eighth 0.26, 0.39, 0.58, 0.68, 0.77, 0.84, 0.85,
+0.89, still rising. As built on this seed (active-set) 0.573. 11.143's hypothesis reads it: 24 presentations are 12
+trials at DEPTH 1 but 3.4 at DEPTH 6, so at depth a sure slot's failures stop counting as the context's and its
+answer is revised instead. One seed, and the as-built control on the same footing is still running (d375 F3,
+fx_d6_105, the fixed active-set path; fx_sr84_d6_105 is the same pairing there). Next, launched now: the same
+probe on seed 106 on the exact kernel. If it holds on the development seeds, the principled form is a window that
+counts the cue's own presentations (12 of them at every depth: 24 at DEPTH 1 exactly as built), preregistered with
+K = 32 and DEPTH 1-4 as guards before any claim.
