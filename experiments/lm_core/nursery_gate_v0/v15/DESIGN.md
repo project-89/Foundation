@@ -14224,3 +14224,16 @@ rows no longer move: a row that has made 50 writes steps 0.02, and the row's tar
 search reassigns homes (RowAveraging's scope: a stationary target; the theorem is not wrong, its premise is false
 here). Not pursued in this form; the learned gate + row_average probe (wgra) was stopped at launch as moot
 (stop_wgra.sh). A later form would restart a row's count when its home's assignment changes, not only at birth.
+
+**11.146, Lean: OscillatorReach (16:40; standalone, Mathlib + Foundation.Meta, TraceInformation's model restated word for
+word; standard axioms only).** The scaling question (millions of oscillators: what do they buy for memory?), asked in
+the crowding-free case GatedWriteReading leaves. reach_le_power / reach_le_count: a medium of N independent modes
+(couplings at most c0) reads a cue at delay t with Fisher information I only if t <= N c0^2 tau^2/(2 e T I), whatever
+its spectrum: the reach is at most linear in the oscillators. traceInfo_ge_resonant, logspaced_covers_real,
+bankInfo_ge, bank_reads_of_le: n independent copies of a log-spaced bank (M + 1 rates b^-m) read every delay in its
+range up to n c^2 tau^2 e^-2/(2 b T I); bank_reach_le: and none past n (M + 1) c^2 tau^2/(2 e T I). So the copied bank's
+reach is linear in its N = n (M + 1) oscillators within the factor e b (M + 1), and the rates it needs grow only as the
+logarithm of the reach: reach ~ N/log N. For the organism: once the predictable items stop writing, more bells per
+slot at the same rates (copies, independent noise) should lengthen the reach in proportion; with the items writing,
+the share (BankReadingHorizon), not the power, sets it, and more oscillators do not help. Scope: an ideal reader of a
+scalar amplitude, independent noise per mode; the learned rows are a separate limit (RowAveraging).
