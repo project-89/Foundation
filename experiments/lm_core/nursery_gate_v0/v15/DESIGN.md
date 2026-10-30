@@ -14004,3 +14004,26 @@ the fragment "drift_step": "rate", "sparse_recheck": 50; ORGANISM_SPARSE=reduced
   running (11.144: seed 107 at 2x and split_recent 84) as a third reference for F1.
 If F1 and F2 hold, both options join the organism's configuration for development runs (recorded with the next
 decision), and the claims' re-runs on the full simulation (owed, 11.144) use drift_step "rate".
+
+**11.145, the speed kernels (10:25).** THE RATE STEP is also in scale/ (torch Net.drift_rate, Metal ip[18], event.py
+--drift-rate; off by default). validate.py's new scenario R (the rate step on the plain path of a learned d369
+organism): torch float64 matches numba to 7e-15 over 21/21 calls, MPS float32 to 4e-6; scenarios A-D unchanged
+(results/validate_rate_step.json). The first launch of the validation failed at once on every run (git archive leaves
+out the empty results directory; no run was made); relaunched 10:12 with the directory, the runner marking "done"
+only when a result file exists.
+
+**Offline, while the validation runs (development, post hoc; d371's evaluation traces with their learned rows;
+studies/d374_center/offline_rows).**
+- Each row's match normalized over its own receptive field (its top-F connections, F 6-96) instead of the whole
+  reading: no gain at DEPTH 2-6; DEPTH 8 seed 105 0.26 -> 0.38-0.40 on a best-candidate proxy (which reads the
+  organism's own result back at DEPTH 2-4: 1.00, 0.87 against 0.99, 0.77-0.98). The learned rows are the limit.
+- The learned rows against the class averages they would hold if they summarized their rewarded readings: cosine
+  0.63-0.66 at DEPTH 2, 0.28-0.33 at 4, 0.13-0.14 at 6, -0.12 to -0.04 at 8. With those ideal rows on the slots that
+  exist (leave-one-out), the proxy reaches 0.97-0.99 at DEPTH 2-4, 0.97 / 0.57 at 6, 0.56 / 0.37 at 8: at DEPTH 8 the
+  rows do not learn the history (the delta rule's step 0.5 on a direction holding 2% of the reading) and the slots
+  that would answer each class are not all there.
+- Per-bell gain adaptation (each bell divided by its spread across presentations): the class share falls at every
+  depth (0.024 at DEPTH 2 against today's 0.15): the silent bells' noise is raised with the rest. Per-rate
+  normalization holds about 0.07 at every depth (d371) but halves DEPTH 2's share, the trade that failed d372 at
+  K = 32. No fixed reading escapes the trade; the limit at depth is the learning (rows and recruitment), as 11.143's
+  traces said.
