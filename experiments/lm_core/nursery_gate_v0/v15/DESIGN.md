@@ -14252,3 +14252,19 @@ siblings, so the last filler does not predict which one). Twin suite with the op
 twin_wgate.log). Next (development, no claim): seeds 106-108 at DEPTH 8 with X1 at the same budget beside them;
 DEPTH 16 and 32 in d378's long world (MAX_FILLERS 31) with and without the gate; bank_copies (OscillatorReach) once
 built. The gate stays SCAFFOLD (a computed pointer to the last home) until its physical form is built.
+
+**11.146, built: `bank_copies` n (organism.py; None as built; bank_source "slots").** Each slot keeps n bells at each
+rate (bank = n x rates x registers; rate-major blocks, the slots cycling n times in each), each with its own noise; the
+read, the rows and the write gate act per bell and per slot as before. OscillatorReach: once the predictable items stop
+writing, the reach should grow with the copies; while they write, copies should not help (the share sets the reach).
+Smoke: copies 2 at 64 registers (bank 768): every (slot, rate) pair twice, rows 768 wide, 6 presentations run; a bank
+that does not match is refused. Twin suite with the option off: the first job of batch 4.
+
+**11.146, development batch 4 (committed before it runs; no claim; probes/run_batch4.sh from the snapshot of this
+commit; exact kernel; 3 slots, cap-d376 5 meanwhile).** (A) DEPTH 8, d369's world, PER_COMBO 96, 64 registers: X1 +
+write_gate "successor" and X1 alone on seeds 106, 107, 108; read: each seed's targets with the gate against without
+(105: 0.719 against 0.266). (B) DEPTH 16, d378's long world (studies/d378_long/history_world_long.py, MAX_FILLERS 31;
+its fillers are new draws, so it is not d369's world), PER_COMBO 96, 64 registers, seed 105: X1 + gate, X1 alone, X1 +
+gate + bank_copies 2 (bank 768). (C) DEPTH 32, the long world, PER_COMBO 96, 128 registers, seed 105: X1 + gate (bank
+768) and X1 + gate + bank_copies 2 (bank 1536). Nothing here is a claim. If (A) holds on the three seeds, the gate gets
+a screen with d376's guards (DEPTH 2-8, K = 32, K = 8, the Gate) before any claim.

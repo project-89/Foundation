@@ -634,6 +634,12 @@ BOOST_SCOPES = ("lit", "own")
 #   half the slots. In a stream of cues in random order every T stays small and the gate stays open (as built).
 #   Classification: SCAFFOLD for the test (a computed pointer to the last home); the physical form is a learned
 #   coupling from the bank's most recent strike to each slot's channel (expectation suppression).
+# `bank_copies` n (11.146; None as built = 1; bank_source "slots"): MORE BELLS AT THE SAME RATES. Each slot keeps n
+#   bells at each rate (bank = n x rates x registers; rate-major blocks, the slots cycling n times in each), each
+#   with its own noise, all reached through the slot's lit-gated channel. OscillatorReach.lean: an ideal reader's
+#   reach is at most linear in the oscillators, and n copies of a log-spaced bank reach that law; with the items in
+#   between writing, the share (BankReadingHorizon), not the power, sets the reach, so copies should help only
+#   once the predictable items stop writing. Physical: more oscillators per slot (the scale question).
 # `read_exponent` (11.141; 1 as built): HOW LOUD EACH BELL IS HEARD. As built each bell is read through its loss
 #   channel, (1 - e^(-r)) / (1 - e^(-1)) for a bell of rate r per presentation (d318: fast bells loud, slow ones soft,
 #   so the context's influence falls with age as 1/age). With read_exponent a, each bell is read at that weight to the
@@ -994,6 +1000,7 @@ class Organism:
     recency_period = None
     row_average = None
     write_gate = None
+    bank_copies = None
     succ_rate = 0.2
     write_floor = 0.0
     _prev_home = None
@@ -1034,7 +1041,8 @@ class Organism:
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
-                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0):
+                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0,
+                 bank_copies=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1107,6 +1115,9 @@ class Organism:
         self.bank_source = bank_source
         # bank_bells: how many log-spaced rates (3^0 ... 3^-(bells-1) per presentation); None: BANK_RATES (6)
         self.bank_rates = BANK_RATES if bank_bells is None else tuple(3.0 ** -k for k in range(int(bank_bells)))
+        if bank_copies is not None and (bank_source != "slots" or int(bank_copies) < 1):
+            raise ValueError("bank_copies needs bank_source 'slots' and at least 1 copy")
+        self.bank_copies = None if bank_copies is None else int(bank_copies)   # `bank_copies` above (11.146)
         if self.bank:
             default = {"hidden": BANK_GAIN_HIDDEN, "slots": BANK_CHANNEL}.get(bank_source, BANK_GAIN)
             gain = default if bank_gain is None else float(bank_gain)
@@ -1878,12 +1889,13 @@ class Organism:
         if self.bank_source == "slots":
             # one row per memory slot: bank unit (rate q, register m) is joined to m by the lit-gated channel
             registers = self.body.registers
-            if n_units != len(rates) * registers:
-                raise ValueError(f"bank_source 'slots' needs bank = {len(rates)} x {registers} registers")
+            copies = getattr(self, "bank_copies", None) or 1     # `bank_copies` above (11.146)
+            if n_units != copies * len(rates) * registers:
+                raise ValueError(f"bank_source 'slots' needs bank = {copies} x {len(rates)} x {registers} registers")
             per_register = width // registers
             patterns = np.zeros((n_units, width), dtype=np.complex128)   # unused by the channel (kept for shape)
             sub.bank_channel = BANK_CHANNEL if gain is None else float(gain)
-            sub.bank_slot = np.tile(np.arange(registers), len(rates)).astype(np.int64)
+            sub.bank_slot = np.tile(np.arange(registers), copies * len(rates)).astype(np.int64)
             sub.bank_scale = BANK_CEILING                     # the target: the slot's phase, at the ceiling
             cap = math.inf                                    # the ceiling is soft: no cap
         elif self.bank_source == "registers":
