@@ -13682,3 +13682,118 @@ horizon at the depth reached and Michael's case (DEPTH 2). If neither qualifies,
 normalizing its reading by the bells it listens to (a local divisive gain instead of the whole envelope's broadcast;
 the canon has none: with rows capped at |W| = 1, the whole envelope's growth is what pushes the home match under the
 bar, d371's misses); and the ties of the bar rule (11.140, post hoc). Each preregistered on its own.
+
+**d373 OUTCOME (00:39-02:50; run-ef2aee10a; development; judged as committed on the runs made; studies/d373_depression:
+results/, check/, judge.out, d373.log). NEITHER QUALIFIES: both arms fail R3 (K = 32), so the screen was decided once
+the K = 32 runs were in (02:09). The DEPTH 8 runs, already running, finished; DEPTH 6, 4, 2 and 1 were not run (the
+queue was held at 02:38 and stopped at 02:50) and the CPU went to 11.143.**
+
+| arm | K = 32 targets (105-108) | mean | line | DEPTH 8 targets | mean | in use at DEPTH 8 |
+|---|---|---|---|---|---|---|
+| d367's FS4RXOST and d369's runs (a 1) | 0.88 0.98 0.99 0.94 | 0.945 | 4/4 | 0.28 0.24 0.42 0.44 | 0.345 | 42-60 |
+| d372's X5 (a 0.5; reference) | 0.77 0.90 0.94 0.84 | 0.863 | 2/4 | 0.65 0.70 0.59 0.46 | 0.601 | 30-31 |
+| S75 (a 0.75, SD 0.5, tau 50) | 0.58 0.71 0.73 0.78 | 0.697 | 0/4 | 0.25 0.36 0.35 0.32 | 0.320 | 25-27 |
+| S1 (a 1, SD 0.5, tau 50) | 0.73 0.69 0.76 0.63 | 0.706 | 0/4 | 0.27 0.29 0.31 0.31 | 0.295 | 24-25 |
+
+- Step 0: strike_depression 0 given reproduces d369's step-0 run exactly. Every null at most 0.28.
+- K = 32: depression costs the learning, not the filing. Training targets 0.71-0.79 (d367's 0.93 on seed 105); the
+  context cues 0.99-1.00 on every run; memories per target 7-10 (d367's 6-7); slots in use 88-96 (87); 2-14 context
+  splits. Depression alone (S1, at the built exponent) costs as much as with a 0.75: the depression is the cost.
+- DEPTH 8: no gain. Training stays at chance (0.26-0.30) and the organism files fewer memories (24-27 slots against
+  42-60 as built); S75 at 0.32 is below d372's undepressed a 0.5 (0.60). DepressedReading's horizon gain did not appear.
+- A reading (post hoc, not tested): depression quiets the context too. A context recurs every 64 presentations on
+  average at K = 32, at random gaps, so its slot's resource at a strike ranges from about 0.5 (struck again soon) to 1
+  (long rested): the same context rings at a different loudness each time, a variance the rows cannot learn away.
+  And in d369's world the contexts' slots strike at resource 0.44 (the probe, 11.142), so against the bells' fixed
+  noise the deciding item's power falls to about a fifth: the contrast DepressedReading counts is bought with signal.
+  The emulation that motivated 11.142 scaled each slot by its mean frequency, with no noise and no such variance.
+
+**What this means.** Strike depression in this form is not a lever for range: it costs K = 32 and does not reach 8
+back. DepressedReading.lean stands as a statement about the share of a noiseless reading; d373 says the share was not
+the binding limit once the signal itself is quieted.
+
+## 11.143 The rows hear the context relative to their usual one (d374; a screen, development; committed before it runs)
+
+**Why.** d373 (11.142 OUTCOME above): strike depression cost the K = 32 world its learning and did not reach 8 back.
+d371 had already said where the range is lost:
+- the history is in the reading at every depth (a linear readout finds the class at 0.89-1.00 even 8 back), and
+- what drowns it is the part of the reading that is the SAME on every trial: the shared fillers, in the same order
+  every time, hold 0.73-0.84 of the reading's power at DEPTH 6-8.
+11.140's post hoc table removed the mean target-onset reading (the harness's centering, not physical) and the class's
+share at DEPTH 8 rose from 0.010 to 0.057, about today's readable DEPTH 4 (0.066).
+- The law (CenteredReading.lean, standalone-compiled, standard axioms; a model of the normalized reading, not of the
+  rows or the race):
+  - removing a part shared by every trial multiplies the deciding item's share by 1/(1 - sigma), sigma that part's
+    share of the reading. From the fillers' measured share it predicts x1.22-1.25, 1.35-1.96, 3.7-4.2 and 5.9-6.3 at
+    DEPTH 2, 4, 6 and 8; the post hoc centering measured x1.21-1.22, 1.7-2.0, 4.0-4.2 and 5.7-6.2;
+  - with the shared middle removed, a power-law reading above the critical exponent is SCALE-FREE: the past trials'
+    contexts sit at lags proportional to the depth, so the deciding context keeps at least (2a - 1)/(2a) of the
+    reading at every depth (1/2 as built, a = 1);
+  - the horizon is then set by the noise floor nu alone: as built, at the line 1/25, readable when nu D^2 <= 23 and
+    only when nu D^2 <= 25 (between sqrt(23/nu) and 5/sqrt(nu)). Without centering the share is at most D^(-2a)
+    however small the noise (the drowning law).
+- Offline (development, post hoc; studies/d374_center/offline: emulate_*.py and offline.out, on d371's traces).
+  Oracle filing (one virtual slot per target and class), the delta rule at row_rate 0.5, the bar gain, trained on the
+  first 2/3 of the evaluation readings and tested frozen on the rest, 12 passes, 3 random tie-breaks:
+
+| rule | DEPTH 4 | DEPTH 6 | DEPTH 8 |
+|---|---|---|---|
+| as built (only the winner writes) | 0.95 | 0.81-0.85 | 0.70-0.73 |
+| centered on the cue's running average, tau 32 (not renormalized) | 0.99-1.00 | 0.97 | 0.89 |
+| centered and renormalized (the option below), tau 8 | 0.96-0.99 | 0.90-0.91 | 0.81-0.85 |
+| the same, tau 32 | 0.98-0.99 | 0.93-0.95 | 0.89-0.90 |
+| the same, tau 128 | 0.98-0.99 | 0.94-0.97 | 0.86-0.89 |
+| an oracle teacher (every sibling told its own +-1 on every trial; not centered) | 0.99-1.00 | 0.98 | 0.88-0.95 |
+
+  The organism itself reached 0.43-0.57 at DEPTH 6 and 0.24-0.28 at 8 on these seeds: the emulation files perfectly,
+  so its levels are a ceiling; the comparison is between rows. Also tried and weaker: the race's losers writing -1 on
+  the winner's reward (the rows fall under the bar: misses on 0.69-0.75 of trials at DEPTH 6), a graded race without
+  the bar's saturation (0.70-0.75 at DEPTH 6, 3 passes), slower rows (worse: the right sibling rarely wins to learn).
+- Searched before this design: the canon has no per-memory adaptation of the reading. CONTEXT_ADAPT (amp_mean) is one
+  average of the bells' amplitudes over every onset, not per memory; 11.140's centering was the harness's. The physics
+  is the presynaptic term of the covariance rule (Sejnowski 1977).
+
+**The change: one option (organism.py; 0 = as built).** `row_center` tau (onsets).
+- Each slot keeps a slow average abar of the onset readings it is engaged at. Its row reads and learns the reading
+  minus that average, renormalized, its own bells zeroed: r = W . unit(a - abar) (as built r = W . a).
+- A slot is engaged by its key's match k with the cue above the feedforward floor (the match the feedforward
+  inhibition reads): e = clip((k - floor) / (1 - floor), 0, 1). Its average moves e / min(tau, n) of the way to a, n
+  its engagement so far (a running mean at first). The averages keep moving during evaluation (it is physics, like
+  amp_mean).
+- The siblings of a cue are engaged at all its onsets, so they hold its usual reading; other cues' slots barely move.
+- A slot born into its cue's family (a recruited or split sibling) starts from the family's average (the engaged slots
+  in use, weighted by e), so its imprint is centered like its siblings' rows: bookkeeping at birth, like the imprint.
+  A slot born for a new cue starts from nothing.
+- Bit-identical when off: d369's step-0 runs (history world DEPTH 1, and context_world_k K = 8, per_combo 4)
+  reproduce exactly with the option absent and with row_center 0 given.
+- Smoke (development; seed 105, DEPTH 6, per_combo 48, the first eighth of a screen run's training): it runs; targets
+  0.30 in training and evaluation, nulls 0.22-0.24, 8 memories for the two targets. As built, the first eighth of
+  d369's DEPTH 6 training is at 0.24-0.30 too, so the smoke cannot tell the arms apart.
+
+**d374 (studies/d374_center: run_d374.sh, judge_d374.py).**
+- One arm, C32: d367's organism (FS4RXOST, no claim bells) with row_center 32, at the built read exponent (1). tau 8
+  is the weakest offline; tau 128 is within the run-to-run spread of tau 32 offline and is not run, so the screen takes
+  half the time.
+- Worlds, seeds, per_combo and the step-0 check as d372 and d373: d369's world at DEPTH 1 2 4 6 8 and the K = 32
+  world, seeds 105-108. 24 runs at cap 7 (one worker is the scale study's), under the power guard.
+
+**The readings, written before the run (development; d372's and d373's).**
+- R1, the horizon: the largest DEPTH such that it and every smaller DEPTH swept have targets >= 0.85 with both nulls
+  <= 0.40 on at least 3 of 4 seeds.
+- R2, no harm near: DEPTH 1 and DEPTH 2 meet that line on 4 of 4 seeds.
+- R3, no harm at K = 32: targets >= 0.85 with nulls <= 0.40 on at least 3 of 4 seeds.
+- C32 QUALIFIES if R1 >= 6 and R2 and R3 hold. Reported with no line: training targets, slots in use, the K = 32 mean
+  against d367's, and d372's X5 as a reference.
+
+**Expected.** The horizon 6, perhaps 8. The emulation's ceiling is 0.93-0.95 at DEPTH 6 and 0.89-0.90 at 8, but the
+organism files imperfectly: as built it reached 0.43-0.57 at DEPTH 6 where the emulation's as-built rows reach
+0.81-0.85, a loss of about 0.3 (7-11 target slots where 8 are needed; ties at the full lift on 0.40-0.43 of trials).
+Centering should cut the ties as well as the misses (a sharper separation), so DEPTH 6 above the line on 3 of 4
+seeds, and DEPTH 8 between 0.6 and 0.85. K = 32 at or near d367's 0.945: there the context is one item back, the
+cue's usual reading is the average over its 32 contexts, and removing it leaves each context's own part. DEPTH 1-2
+unchanged. The risks: a newborn sibling's row before its family's average settles (tau onsets of its cue), and ties
+that centering does not reach.
+
+**What follows.** If C32 qualifies: the battery (E1-E8, C1-C6, the Gate) and then fresh claims, including the horizon at
+the depth reached and Michael's case (DEPTH 2). If not: the filing (the emulation files perfectly; the organism holds
+7-11 target slots where 8 are needed, with ties at the full lift), and tau 128.

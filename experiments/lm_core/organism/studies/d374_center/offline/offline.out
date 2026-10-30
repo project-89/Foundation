@@ -1,0 +1,51 @@
+# Offline emulations (development, post hoc, before d374; inputs: foundation-runs/trace-archive/d371/*.npz).
+# Oracle filing (four virtual slots per target, one per class); the delta rule (row_rate 0.5); the bar gain (bar 0.15,
+# ramp 0.15, neutral 0.85, up 0.4, floor 0.6); the race = the largest gain, ties broken at random.
+
+== emulate_rows.py (3 epochs on the first 2/3, frozen test on the last 1/3; 5 tie-break seeds): acc ties miss
+trace           organism | W: acc ties miss | L: acc ties miss | O: acc ties miss | G: acc ties miss | LG: acc ties miss
+T_d2_105.npz    0.99     | W: 0.99 0.02 0.00 | L: 1.00 0.00 0.02 | O: 1.00 0.00 0.02 | G: 1.00 0.00 0.00 | LG: 1.00 0.00 0.02
+T_d2_106.npz    0.99     | W: 0.99 0.01 0.00 | L: 1.00 0.00 0.01 | O: 1.00 0.00 0.01 | G: 1.00 0.00 0.00 | LG: 1.00 0.00 0.01
+T_d4_105.npz    0.98     | W: 0.92 0.16 0.00 | L: 1.00 0.00 0.06 | O: 1.00 0.00 0.05 | G: 0.98 0.00 0.00 | LG: 1.00 0.00 0.09
+T_d4_106.npz    0.77     | W: 0.93 0.12 0.00 | L: 1.00 0.01 0.07 | O: 0.99 0.00 0.05 | G: 0.97 0.00 0.00 | LG: 0.97 0.00 0.20
+T_d6_105.npz    0.57     | W: 0.77 0.37 0.13 | L: 0.79 0.13 0.69 | O: 0.97 0.02 0.35 | G: 0.70 0.00 0.41 | LG: 0.58 0.00 0.68
+T_d6_106.npz    0.43     | W: 0.81 0.24 0.19 | L: 0.84 0.14 0.75 | O: 0.95 0.05 0.31 | G: 0.75 0.00 0.30 | LG: 0.65 0.00 0.69
+T_d8_105.npz    0.28     | W: 0.52 0.25 0.96 | L: 0.30 0.50 0.96 | O: 0.80 0.09 0.71 | G: 0.51 0.00 0.80 | LG: 0.35 0.00 0.88
+T_d8_106.npz    0.24     | W: 0.36 0.31 0.91 | L: 0.30 0.72 0.95 | O: 0.69 0.12 0.82 | G: 0.53 0.00 0.90 | LG: 0.34 0.00 0.89
+(W only the winner writes, as built; L also the losers write -1 on a reward; O an oracle teacher, every sibling its
+own +-1 every trial; G W with a graded race, no saturation; LG L graded.)
+
+== emulate_rows2.py (as emulate_rows; LT the lifted losers only, LH the losers at a third of the rate, L0 toward 0)
+trace           organism | W: acc ties miss | O: acc ties miss | LT: acc ties miss | LH: acc ties miss | L0: acc ties miss | LTG: acc ties miss
+T_d2_105.npz    0.99     | W: 0.99 0.02 0.00 | O: 1.00 0.00 0.02 | LT: 1.00 0.00 0.00 | LH: 1.00 0.00 0.02 | L0: 0.99 0.02 0.00 | LTG: 1.00 0.00 0.00
+T_d2_106.npz    0.99     | W: 0.99 0.01 0.00 | O: 1.00 0.00 0.01 | LT: 1.00 0.00 0.00 | LH: 1.00 0.00 0.00 | L0: 0.99 0.02 0.00 | LTG: 1.00 0.00 0.00
+T_d4_105.npz    0.98     | W: 0.92 0.16 0.00 | O: 1.00 0.00 0.05 | LT: 0.98 0.03 0.00 | LH: 1.00 0.00 0.04 | L0: 0.94 0.10 0.00 | LTG: 1.00 0.00 0.00
+T_d4_106.npz    0.77     | W: 0.93 0.12 0.00 | O: 0.99 0.00 0.05 | LT: 1.00 0.02 0.01 | LH: 0.99 0.01 0.07 | L0: 0.94 0.11 0.00 | LTG: 1.00 0.00 0.01
+T_d6_105.npz    0.57     | W: 0.77 0.37 0.13 | O: 0.97 0.02 0.35 | LT: 0.85 0.11 0.22 | LH: 0.82 0.07 0.45 | L0: 0.80 0.33 0.08 | LTG: 0.68 0.00 0.48
+T_d6_106.npz    0.43     | W: 0.81 0.24 0.19 | O: 0.95 0.05 0.31 | LT: 0.81 0.16 0.30 | LH: 0.88 0.09 0.59 | L0: 0.80 0.34 0.05 | LTG: 0.73 0.00 0.39
+T_d8_105.npz    0.28     | W: 0.52 0.25 0.96 | O: 0.80 0.09 0.71 | LT: 0.51 0.21 0.89 | LH: 0.40 0.58 0.98 | L0: 0.53 0.20 0.73 | LTG: 0.50 0.00 0.89
+T_d8_106.npz    0.24     | W: 0.36 0.31 0.91 | O: 0.69 0.12 0.82 | LT: 0.35 0.39 0.95 | LH: 0.36 0.45 0.95 | L0: 0.46 0.39 0.90 | LTG: 0.49 0.00 0.92
+
+== emulate_eta.py (12 epochs; 3 tie-break seeds): accuracy; W.x only the winner writes at row rate x; O.x the oracle
+teacher; FS.05 a fast row (0.5) plus a slow row (0.05), the gain read on their sum
+trace          org  |   W.5   W.2   W.1  W.05  W.02   O.5  O.05 FS.05
+T_d2_105.npz   0.99 |  0.99  0.96  0.94  0.90  0.96  1.00  1.00  0.99
+T_d2_106.npz   0.99 |  0.99  0.97  0.96  0.95  0.94  1.00  1.00  0.99
+T_d4_105.npz   0.98 |  0.94  0.89  0.78  0.76  0.75  1.00  0.99  0.96
+T_d4_106.npz   0.77 |  0.96  0.88  0.81  0.78  0.70  0.99  0.99  0.95
+T_d6_105.npz   0.57 |  0.82  0.82  0.65  0.62  0.38  0.98  0.92  0.90
+T_d6_106.npz   0.43 |  0.88  0.83  0.72  0.62  0.39  0.98  0.98  0.85
+T_d8_105.npz   0.28 |  0.68  0.61  0.55  0.38  0.38  0.88  0.74  0.71
+T_d8_106.npz   0.24 |  0.68  0.65  0.70  0.43  0.34  0.95  0.73  0.69
+
+== emulate_center.py (12 epochs; 3 tie-break seeds): accuracy; W as built; Wc<tau> centered on the cue's running mean
+(rate 1/tau), n = renormalized (the option row_center); Oc32n the oracle teacher, centered
+trace          org  |      W   Wc32  Wc32n   Wc8n Wc128n  Oc32n
+T_d2_105.npz   0.99 |   0.98   1.00   1.00   0.99   1.00   0.98
+T_d2_106.npz   0.99 |   0.99   0.99   1.00   0.98   1.00   0.98
+T_d4_105.npz   0.98 |   0.95   1.00   0.99   0.99   0.99   0.94
+T_d4_106.npz   0.77 |   0.95   0.99   0.98   0.96   0.98   0.93
+T_d6_105.npz   0.57 |   0.81   0.97   0.93   0.90   0.94   0.84
+T_d6_106.npz   0.43 |   0.85   0.97   0.95   0.91   0.97   0.81
+T_d8_105.npz   0.28 |   0.70   0.89   0.89   0.81   0.86   0.77
+T_d8_106.npz   0.24 |   0.73   0.89   0.90   0.85   0.89   0.82

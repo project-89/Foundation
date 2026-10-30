@@ -621,6 +621,19 @@ BOOST_SCOPES = ("lit", "own")
 #   the reading's power; offline, scaling each slot's bells by 1 / (1 + U f tau) (f its strike frequency) lifted the
 #   context's share at DEPTH 6-8 to 0.07-0.10 under read_exponent 0.5. The physics is short-term synaptic depression
 #   (a resource used by transmission, recovering in time): local to the slot, no world knowledge.
+# `row_center` tau (11.143; 0 as built): THE ROWS HEAR THE CONTEXT RELATIVE TO THEIR USUAL ONE. Each slot keeps a slow
+#   average abar of the onset readings it is engaged at, and its row reads and learns the reading minus that average,
+#   renormalized, its own bells zeroed: r = W . unit(a - abar) (as built r = W . a). A slot is engaged at an onset by
+#   its key's match k with the cue above the feedforward floor (the match the feedforward inhibition reads):
+#   e = clip((k - floor) / (1 - floor), 0, 1); its average moves e / min(tau, n) of the way to a (n: its engagement
+#   so far, so the average starts as a running mean). The siblings of a cue are engaged at all its onsets and so hold
+#   its usual reading; other cues' slots barely move. A slot born into its cue's family (a recruited or split sibling)
+#   starts from the family's average (the engaged slots in use, weighted by e): bookkeeping at birth, like the
+#   imprint; a slot born for a new cue starts from nothing (n = 0). d371: at DEPTH 6-8 the shared middle items, the same on every trial, hold 0.73-0.84 of the reading's power,
+#   a part common to every class; relative to the cue's usual reading only the part that varies with the history is
+#   left (the class's share of the reading at DEPTH 8: 0.010 -> 0.057; 11.140's post hoc table, "today, centered").
+#   The physics is the presynaptic term of the covariance rule (Sejnowski 1977): each synapse subtracts its own slow
+#   average input, the average moving only while its slot is driven by its cue.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -926,6 +939,10 @@ class Organism:
     read_exponent = 1.0
     strike_depression = 0.0
     strike_recovery = 50.0
+    row_center = 0.0
+    _row_mean = None
+    _row_x = None
+    _row_family = None
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -955,7 +972,7 @@ class Organism:
                  class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot",
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
-                 strike_recovery=50.0):
+                 strike_recovery=50.0, row_center=0.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1155,6 +1172,12 @@ class Organism:
             self.substrate.bank_resource = np.ones(self.body.registers)
             self.substrate.resource_use = -math.log(1.0 - self.strike_depression) / STRIKE_INTEGRAL
             self.substrate.resource_tau = self.strike_recovery * PRESENTATION_TU
+        if not (row_center == 0.0 or row_center >= 1.0) or (row_center > 0.0 and (
+                context_mode != "gain" or claim_bells > 0.0 or class_chord > 0.0 or readiness_echo > 0.0
+                or awaken > 0.0)):
+            raise ValueError("row_center must be 0 or >= 1 onsets (> 0 needs context_mode 'gain', without claim_bells, "
+                             "class_chord, readiness_echo or awaken)")
+        self.row_center = float(row_center)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)
@@ -1768,7 +1791,7 @@ class Organism:
         eligibility = learn and self.context_weight > 0.0 and getattr(self, "context_learning", "late") == "eligibility"
         gain = self.context_weight > 0.0 and getattr(self, "context_mode", "drive") == "gain"
         if gain:
-            self._gain_onset(learn)       # the context read at the cue's onset, held for the presentation (CONTEXT_MODES)
+            self._gain_onset(learn, cue, mask)   # the context read at the cue's onset, held for the presentation
         elif eligibility:
             self._context_tag = self._context_now_vector().copy()     # the tag: the bells at the cue's onset
         if learn and getattr(self, "evidence_address", "routed") == "lit" and self.body.key_weight is not None:
@@ -2012,11 +2035,11 @@ class Organism:
         sub = self.substrate
         return sub.context_read * (sub.bank_state[0] - sub.bank_mean)
 
-    def _gain_onset(self, learn):
+    def _gain_onset(self, learn, cue=None, mask=None):
         """context_mode "gain" (CONTEXT_MODES above): read the bells' envelopes at the cue's onset, relative to their
         slow average amplitudes, through the loss channel; normalize by the whole envelope; set every slot's held input
         gain 1 + context_gain x W.a; move the slow averages. With learning on, the reading is also the trial's
-        eligibility tag."""
+        eligibility tag. With `row_center` each row reads the reading relative to its usual one (_centered_match)."""
         sub, body = self.substrate, self.body
         if getattr(self, "awaken", 0.0) > 0.0:
             self._awaken_owners()                           # `awaken` above (11.120; scaffold)
@@ -2050,7 +2073,10 @@ class Organism:
             a = np.concatenate([a, self.readiness_echo * ready])
             n = float(np.linalg.norm(a))
             a = a / n if n > 0.0 else a
-        match = body.ctx_w @ a                              # own bells are zero in every row
+        if getattr(self, "row_center", 0.0) > 0.0:         # `row_center` above (11.143)
+            match = self._centered_match(a, cue, mask, learn)
+        else:
+            match = body.ctx_w @ a                          # own bells are zero in every row
         self._gain_match = match
         g = self.context_gain
         if getattr(self, "gain_rule", "usual") == "bar":          # THE FOLD (GAIN_RULES above)
@@ -2084,6 +2110,37 @@ class Organism:
         if learn:
             self._gain_tag = a
             self._context_tag = a
+
+    def _centered_match(self, a, cue, mask, learn):
+        """`row_center` (11.143): every slot's match on the reading relative to its usual one, r_m = W_m . unit(a -
+        abar_m) with slot m's own bells zeroed; then the averages of the slots the cue engages (key match above the
+        feedforward floor) move toward a. Also kept for the trial's writes: the centered readings (the tags) and the
+        engaged family's average before and after the move (a newborn sibling starts from it)."""
+        body, R = self.body, self.body.registers
+        if cue is None or mask is None:
+            raise ValueError("row_center needs the cue at the onset")
+        if self._row_mean is None:
+            self._row_mean = np.zeros((R, len(a)))
+            self._row_seen = np.zeros(R)
+            self._row_own = np.asarray(self.substrate.bank_slot)[None, :] == np.arange(R)[:, None]
+        X = np.where(self._row_own, 0.0, a[None, :] - self._row_mean)
+        size = np.linalg.norm(X, axis=1, keepdims=True)
+        X = np.divide(X, size, out=np.zeros_like(X), where=size > 0.0)
+        match = np.einsum("ij,ij->i", body.ctx_w, X)
+        floor = float(getattr(self.substrate, "feedforward_floor", FEEDFORWARD_FLOOR))
+        k = keys.all_key_matches(body.C, body, keys.cue_pattern(np.ravel(cue), np.ravel(mask).astype(bool)))
+        e = np.clip((k - floor) / (1.0 - floor), 0.0, 1.0)
+        fam = e * np.asarray(self.filing.in_use, float)
+        w = float(fam.sum())
+        family_before = (fam @ self._row_mean) / w if w > 0.0 else None
+        self._row_seen = self._row_seen + e
+        step = e / np.minimum(self.row_center, np.maximum(self._row_seen, 1.0))
+        self._row_mean = self._row_mean + step[:, None] * (a[None, :] - self._row_mean)
+        if learn:
+            self._row_x = X
+            self._row_family = None if w <= 0.0 else (family_before, (fam @ self._row_mean) / w,
+                                                       float(fam @ self._row_seen) / w)
+        return match
 
     def _claim_decay(self):
         """`claim_bells` (11.123): the claim bells ring down in closed form since their last update."""
@@ -2142,10 +2199,24 @@ class Organism:
         if n <= 0.0:
             return
         a = a / n
+        center = getattr(self, "row_center", 0.0) > 0.0
+        if center and not birth:                            # `row_center` above (11.143): the slot's centered tag
+            a = self._row_x[m]
         W = body.ctx_w[m]
         if birth:
+            if center:
+                if self._recruiting and self._row_family is not None:
+                    before, after, seen = self._row_family      # a newborn sibling starts from its family's average
+                    x = np.where(self._row_own[m], 0.0, self._gain_tag - before)
+                    nx = float(np.linalg.norm(x))
+                    a = x / nx if nx > 0.0 else x
+                    self._row_mean[m], self._row_seen[m] = after, seen
+                else:                                           # a newborn of a new cue starts from nothing
+                    self._row_mean[m], self._row_seen[m] = 0.0, 0.0
             if getattr(self, "imprint", "all") == "recruited" and not self._recruiting:
                 return                            # born for a new cue: no row yet (IMPRINT above)
+            if center and not np.any(a):
+                return
             W = a.copy()
         elif getattr(self, "row_rule", "rewarded") == "delta":       # the fold's row (ROW_RULES above), no length cap
             target = 1.0 if scale > 0.0 else -1.0
