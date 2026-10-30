@@ -14237,3 +14237,18 @@ logarithm of the reach: reach ~ N/log N. For the organism: once the predictable 
 slot at the same rates (copies, independent noise) should lengthen the reach in proportion; with the items writing,
 the share (BankReadingHorizon), not the power, sets it, and more oscillators do not help. Scope: an ideal reader of a
 scalar amplitude, independent noise per mode; the learned rows are a separate limit (RowAveraging).
+
+**11.146, THE LEARNED WRITE GATE AT DEPTH 8 (16:33; development, one seed; probes/wg_d8_105.json).** The same
+quarter-budget probe (DEPTH 8, seed 105, X1, PER_COMBO 96, exact) with write_gate "successor" (succ_rate 0.2,
+write_floor 0): targets 0.719 (training 0.618; by eighth 0.34, 0.56, 0.67, 0.73, 0.60, 0.72, 0.63, 0.70), contexts
+0.997, fillers 1.00, nulls 0.234 (shuffled) and 0.177 (frozen); 30 slots in use. Against X1 alone 0.266 (training
+0.275) and the oracle 0.557 (training 0.456) on the same seed and budget. On this seed the learned gate does at least
+what the oracle did; "more than the oracle" is not read from one seed (per-seed outcomes at depth move by up to 0.18
+under any change, 11.145). Not yet understood: outcomes credited with more than one slot lit rose (outcome_lit_multi
+429, outcome_lit_other 402, against 67/58 for the oracle and 93/49 for X1). Smoke (smoke_wgate.log; DEPTH 4, 160
+trials): the gate is read there after the presentation's own successor update, so it shows 0.8 (1 - T): contexts 0.71
+(1 - T = 0.89; expected 0.875), fillers 0.01 (closed), targets 0.73 (1 - T = 0.91: the targets' homes are per-context
+siblings, so the last filler does not predict which one). Twin suite with the option off: 15 passed (833 s;
+twin_wgate.log). Next (development, no claim): seeds 106-108 at DEPTH 8 with X1 at the same budget beside them;
+DEPTH 16 and 32 in d378's long world (MAX_FILLERS 31) with and without the gate; bank_copies (OscillatorReach) once
+built. The gate stays SCAFFOLD (a computed pointer to the last home) until its physical form is built.
