@@ -14193,3 +14193,13 @@ floor f; a newborn, freed or merged row starts again (RowAveraging.lean: a fixed
 row's reach grows as a power of its writes). Twin suite with the option off: 15 passed (946 s). Smoke
 (studies/d376_recency/smoke_rowavg.py, DEPTH 4, X1 + row_average 0.02, 128 trials): runs; the median slot made 15 row
 writes (its step 0.059), the most 126. Screened after d376, preregistered then.
+
+**11.146, the oracle write gate (14:23; development, one seed; studies/d376_recency/probes/probe_oracle.py).** DEPTH 8,
+seed 105, X1, a quarter of the training (PER_COMBO 96), exact kernel: with the fillers not writing (eps 0) the targets
+reach 0.557 (training 0.456, by eighth 0.30, 0.39, 0.44, 0.48, 0.52, 0.54, 0.44, 0.54: still rising), 31 slots in use;
+with them writing (eps 1, identical to X1) 0.266 (training flat at 0.26-0.30), all 64 slots in use. Contexts and
+fillers 0.99-1.00 and nulls <= 0.24 in both. So the crowding by the predictable middle is a large part of the limit at
+DEPTH 8 (the targets double and half the slots are freed), but not all of it: DEPTH 2 reaches 0.9 within this budget.
+GatedWriteReading's reading: with the crowding gone, what is left is the deciding item's own decay over 8
+presentations against the noise and the rows' learning of it. Next, the same quarter-budget probe with row_average
+0.02, alone and with the oracle gate (scratchpad run_oracle2.sh), to separate the rows' share of the limit.
