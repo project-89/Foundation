@@ -14181,3 +14181,8 @@ bank channel conducts eps g, through the strike-depression hook with no use and 
 fillers), DEPTH 8, seed 105, X1, a quarter of the training (PER_COMBO 96), eps 0 against eps 1 (identical to X1):
 if the shared middle not writing does not make DEPTH 8 learn fast, a learned surprise gate is moot. Running from the
 snapshot run-4cf0c3960 as slots free (cap-d376 at 6 meanwhile).
+
+**d376 P1 HOLDS (13:58, judge_d376.py on the partial results; development).** X1 at DEPTH 6: 0.880, 0.919, 0.862,
+0.891 (>= 0.85 on 4 of 4; mean 0.888) against X0 0.505, 0.695, 0.648, 0.641 (mean 0.622): +0.266; nulls <= 0.26,
+contexts and fillers 1.00 on every run. The cue-time window does at least as well as split_recent 84 (mean 0.862) on
+the same seeds. The guards (DEPTH 2, 4; K = 32, 8; the Gate) and DEPTH 8 are running.
