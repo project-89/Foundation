@@ -13840,3 +13840,42 @@ Development probes next (no claims): the learning curve as built (2x and 4x trai
 partly the training budget?); the recency window (split_recent 24 presentations is 12 trials at DEPTH 1 but 3.4 at
 DEPTH 6, so at depth almost every failure counts against the answer); and family-aware exploration (a young sibling
 avoids the answers its family holds, and keeps its answer after its first reward).
+
+## 11.144 What limits the range: development probes after d374 (no claims; results as they fell)
+
+Single runs on development seeds (105-108), d369's world and evaluation, d367's organism (FS4RXOST, no claim bells) as
+built unless named. Runner: scratchpad knob.sh (history_world.py with an options fragment and PER_COMBO); the working
+tree at 1883633ab-113753b8d. The JSONs are kept in studies/d374_center/probes/. No line is applied; these choose what
+to preregister next.
+
+**The recency window (split_recent; 24 presentations as built).** Hypothesis from 11.143's outcome: 24 presentations
+are 12 trials at DEPTH 1 but 3.4 at DEPTH 6, so at depth a register's failures count against its answer. split_recent
+84 (12 trials at DEPTH 6), seed 105, DEPTH 6: the organism broke everywhere, not only at the targets: the context and
+filler cues fell to 0.41 in training (as built 0.99), all 64 registers in use, 233 recruitments found no room; targets
+0.26. The window also sets the split's recency guard, so it is not a free knob. Ruled out as tried (seed 106 stopped).
+
+**Who explores the answer (avoid_scope, 113753b8d).** DEPTH 6 targets (training's last eighth in brackets):
+- as built 0.573 (0.71); "young" 0.518 (0.53); "family" 0.586 (0.54); "family" with row_center 32: 0.305 (0.29).
+- "family" at DEPTH 4: 0.875 (as built 0.98).
+The emulation's gain (11.143 OUTCOME) does not appear in the organism; centering stays at chance with the family's
+exploration, so its cost is not only the exploration.
+
+**The training budget (as built; per_combo 384 = 1x).** The as-built trace (11.143 OUTCOME) was still learning when
+training ended. Twice the training (per_combo 768):
+
+| | 1x (d369) | 2x | 2x training's last eighth |
+|---|---|---|---|
+| DEPTH 6, seed 105 | 0.573 | 0.586 | 0.78 |
+| DEPTH 6, seed 106 | 0.430 | 0.823 | 0.79 |
+| DEPTH 8, seed 105 | 0.281 | 0.495 | 0.41 |
+| DEPTH 8, seed 106 | 0.242 | 0.641 | 0.44 |
+| DEPTH 6, seed 105, row_center 32 | 0.297 | 0.435 | 0.41 |
+
+Every null at most 0.25. Training at 8 back was still rising at the end. Running at the time of writing: DEPTH 6 at 4x
+(seeds 105, 106) and 2x (107, 108); DEPTH 8 at 4x (105, 106) and 8x (106).
+
+**A reading (to be tested, not a result).** The deciding item's share of the reading falls with depth (d371: 0.066,
+0.022 and 0.010 at DEPTH 4, 6 and 8; at most D^(-2a), BankReadingHorizon) and a delta rule's learning time grows as the
+inverse of its signal's share, so the training a depth needs should grow about as D^(2a) (as the measured shares:
+x3 from DEPTH 4 to 6, x6.6 to 8; as D^2: x2.25 and x4). DEPTH 4 reaches the line at 1x on 3 of 4 seeds: so DEPTH 6
+would need about 2-3x and DEPTH 8 about 4-7x. The 2x runs agree in direction (DEPTH 6 seed 106 at 0.82 with 2x).
