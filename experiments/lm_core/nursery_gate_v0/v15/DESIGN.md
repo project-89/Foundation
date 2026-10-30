@@ -13302,3 +13302,34 @@ at most 0.573); the Gate's hops 1.000 and controls at most 0.410. Part C (claim 
 - Part C: the claim bells transfer in both arms, as in d363.
 
 Next: d368 as written above, on seeds never run (S 461-468, C 471-478, G 481-488), one queue at cap-d368.
+
+**d368 OUTCOME (17:12-18:58; run-cd1353473; FRESH seeds; judged once as committed; studies/d368_fresh: S/, C/, S.log,
+C.log, G.log, d368.log, G/trace/*.log; the gap's traces archived in trace-archive/d368). ALL THREE PARTS HOLD for
+FS4RXOST.**
+- **Part S (461-468): STAGE 2 RE-CLOSED with FS4RXOST at 32 contexts per cue.**
+  - S32 8/8 (need 6): 0.850-0.973, mean 0.923. Nulls at most 0.269, no collapse, at most 9 memories per target.
+  - S8 8/8 (mean 0.995).
+  - C1-C5 all hold. C4: R1-R5 8/8 with the context on, A after B min 0.986, hops min 0.990 (FS4RX missed C4 in d360
+    at 0.979).
+  - C6, the physical audit with the arm's forms, passes with no mismatch.
+- **Part C (471-478): the shared context holds on fresh seeds.** With the claim bells, "same" B held out is
+  0.802-0.969 (mean 0.903), against 0.344-0.594 (0.432) without. Other is 0.052-0.229 (mean 0.130). C1-C6 all hold.
+  The Gate's A after B is 0.993 in both arms (d360's C6 failed at 0.972).
+- **Part G (481-488): the gap closes on fresh seeds.** Against FS4RX_CBP:
+  - errors 316 against 604 (ratio 0.524), below the control on 8 of 8;
+  - target 0 kept on 7 of 8 (need 7; seed 487 at 0.88 against 0.95);
+  - targets 1-5 final +0.225;
+  - new cues reaching 0.9 within 12 blocks: 33 of 40, against 1.
+- At the line: S32's seed 467 (0.850) and G2 (7 of 8).
+
+**What this earns.** One organism holds all three on fresh seeds:
+- stage 2 at 32 contexts per cue, with every stage-2 mechanism in its physical form (C6);
+- transfer of a shared context to a new cue's held-out contexts;
+- new cues learned at about half the errors without losing the old one.
+The organism is FS4R plus the marked race exclusion, born open, first sure and the time-leaking surprise, with claim
+bells for the shared context.
+
+**Not earned.**
+- One-shot learning: a new cue's first block is 0.30-0.39 (chance 0.25; the control 0.15-0.29).
+- Stable duplicates: 7-9 memories per target remain at 32 contexts, and the last-quarter drifts (seed 463: 0.93 to
+  0.89) are the lottery's.

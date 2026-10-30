@@ -1,0 +1,42 @@
+== FS4RXOST_CBP
+== FS4RXOST_CBP ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 7/8 seeds pass -> fails
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 8/8 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 0.99, 0.99, 1.0, 1.0, 0.99] after restart [1.0, 0.99, 1.0, 1.0, 1.0, 1.0, 0.99, 0.99] reset ctrl [0.33, 0.2, 0.3, 0.22, 0.33, 0.22, 0.28, 0.21]
+        B [0.98, 0.99, 1.0, 1.0, 1.0, 0.99, 0.98, 0.99] A after B [0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99]
+        revise new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] others [0.01, 0.01, 0.0, 0.0, 0.0, 0.01, 0.01, 0.01] after restart new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.32, 0.33, 0.25, 0.36, 0.27, 0.25, 0.28, 0.15] hop [1.0, 1.0, 0.99, 1.0, 1.0, 0.99, 1.0, 1.0]
+  controls: frozen A [0.24, 0.24, 0.17, 0.23, 0.31, 0.23, 0.28, 0.26] shuffled A [0.27, 0.2, 0.29, 0.17, 0.28, 0.18, 0.28, 0.15] shuffled B [0.35, 0.16, 0.35, 0.36, 0.33, 0.1, 0.18, 0.29]
+== FS4RXOST
+== FS4RXOST ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 7/8 seeds pass -> fails
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 8/8 seeds pass -> PASSES (all seeds)
+  life: A [0.98, 1.0, 0.99, 1.0, 0.99, 1.0, 1.0, 0.97] after restart [0.99, 0.99, 0.99, 1.0, 0.99, 1.0, 1.0, 0.97] reset ctrl [0.33, 0.2, 0.3, 0.22, 0.33, 0.22, 0.28, 0.21]
+        B [0.99, 0.99, 1.0, 1.0, 0.99, 0.99, 0.98, 0.99] A after B [1.0, 0.99, 1.0, 0.99, 1.0, 0.99, 1.0, 1.0]
+        revise new [0.83, 1.0, 1.0, 1.0, 0.92, 1.0, 0.96, 1.0] others [0.01, 0.0, 0.01, 0.0, 0.01, 0.01, 0.01, 0.02] after restart new [0.88, 1.0, 1.0, 1.0, 0.79, 1.0, 0.92, 1.0] old [0.12, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0]
+        chain in life direct [0.36, 0.29, 0.22, 0.43, 0.26, 0.25, 0.11, 0.28] hop [0.99, 1.0, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.24, 0.24, 0.17, 0.23, 0.31, 0.23, 0.28, 0.26] shuffled A [0.49, 0.19, 0.17, 0.27, 0.15, 0.21, 0.26, 0.16] shuffled B [0.19, 0.37, 0.23, 0.21, 0.38, 0.46, 0.18, 0.37]
+== the rule (DESIGN 11.138 Part C: d353's C1-C6 on 8 seeds)
+== the transfer world, K = 8, seeds [471, 472, 473, 474, 475, 476, 477, 478]
+  FS4RXOST_CBP same: A 1.000 1.000 0.990 1.000 0.964 0.995 0.990 1.000; B trained 1.000 1.000 0.990 0.979 1.000 1.000 1.000 1.000; B held 0.906 0.938 0.844 0.938 0.865 0.802 0.969 0.958
+  FS4RXOST_CBP other: A 0.984 0.984 0.990 1.000 0.974 0.984 0.995 0.969; B trained 1.000 1.000 0.990 0.979 1.000 1.000 0.990 1.000; B held 0.146 0.115 0.062 0.052 0.135 0.156 0.146 0.229
+  FS4RXOST same: A 1.000 1.000 1.000 0.990 0.995 1.000 0.995 0.995; B trained 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000; B held 0.594 0.396 0.344 0.385 0.406 0.344 0.510 0.479
+  FS4RXOST other: A 1.000 1.000 1.000 0.990 0.969 1.000 0.984 1.000; B trained 1.000 1.000 1.000 1.000 0.990 1.000 1.000 1.000; B held 0.188 0.260 0.250 0.208 0.229 0.208 0.146 0.292
+  claim arm same nulls on B held: shuffled 0.32 0.21 0.31 0.25 0.27 0.28 0.19 0.24, frozen 0.22 0.26 0.25 0.26 0.25 0.24 0.26 0.26
+  same - other: +0.76 +0.82 +0.78 +0.89 +0.73 +0.65 +0.82 +0.73; mean other 0.130; claim - without: +0.31 +0.54 +0.50 +0.55 +0.46 +0.46 +0.46 +0.48
+== the Gate, the same seeds
+  FS4RXOST_CBP: R1-R5 [8, 8, 7, 8, 8]/8, A after B min 0.993, hops min 0.990, largest control 0.375
+  FS4RXOST: R1-R5 [8, 8, 7, 8, 8]/8, A after B min 0.993, hops min 0.990, largest control 0.493
+    C1 same B held >= 0.60 on >= 6/8: HOLDS
+    C2 same - other >= 0.30 on >= 6/8, mean other < 0.25: HOLDS
+    C3 same A >= 0.95 and B trained >= 0.90 on >= 7/8: HOLDS
+    C4 same shuffled and frozen B held <= 0.40 every seed: HOLDS
+    C5 claim - without, same B held >= 0.20 on >= 7/8: HOLDS
+    C6 Gate no harm: HOLDS
+ALL CLAIMS HOLD

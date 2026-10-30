@@ -1,0 +1,80 @@
+== ctx0
+== ctx0 ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 8/8 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] reset ctrl [0.24, 0.25, 0.22, 0.3, 0.23, 0.26, 0.27, 0.24]
+        B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.48, 0.41, 0.24, 0.28, 0.45, 0.11, 0.25, 0.36] hop [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.26, 0.28, 0.24, 0.29, 0.24, 0.24, 0.22, 0.24] shuffled A [0.11, 0.25, 0.15, 0.18, 0.28, 0.46, 0.3, 0.49] shuffled B [0.23, 0.23, 0.19, 0.19, 0.3, 0.24, 0.2, 0.34]
+== ctxH
+== ctxH ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 8/8 seeds pass -> PASSES (all seeds)
+  life: A [0.98, 0.99, 0.99, 1.0, 0.99, 0.99, 0.99, 0.99] after restart [1.0, 1.0, 0.99, 1.0, 0.94, 0.99, 0.97, 0.99] reset ctrl [0.23, 0.24, 0.19, 0.21, 0.28, 0.33, 0.27, 0.22]
+        B [0.97, 1.0, 0.99, 0.98, 1.0, 1.0, 1.0, 0.97] A after B [1.0, 0.99, 1.0, 1.0, 0.99, 0.99, 0.99, 0.99]
+        revise new [1.0, 0.96, 1.0, 0.75, 0.96, 0.96, 1.0, 1.0] others [0.02, 0.01, 0.01, 0.01, 0.0, 0.01, 0.0, 0.02] after restart new [1.0, 0.96, 1.0, 0.79, 1.0, 0.96, 1.0, 1.0] old [0.0, 0.0, 0.08, 0.0, 0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.49, 0.34, 0.21, 0.24, 0.38, 0.3, 0.25, 0.3] hop [0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.29, 0.19, 0.28, 0.25, 0.24, 0.26, 0.27, 0.28] shuffled A [0.16, 0.39, 0.33, 0.31, 0.26, 0.28, 0.19, 0.13] shuffled B [0.3, 0.25, 0.28, 0.19, 0.3, 0.16, 0.08, 0.24]
+== judge S32 (DESIGN 11.127's claims, 11.138)
+| seed | targets | SHUFFLED | FROZEN | context cues | memories per target (max) | slots in use | eighths |
+|---|---|---|---|---|---|---|---|
+| 461 | 0.909 | 0.260 | 0.246 | 0.999 | 7 | 82 | 0.80 0.95 0.95 0.97 0.94 0.96 0.95 0.93 |
+| 462 | 0.949 | 0.247 | 0.249 | 0.999 | 8 | 83 | 0.79 0.95 0.93 0.90 0.93 0.91 0.88 0.92 |
+| 463 | 0.922 | 0.255 | 0.250 | 0.999 | 7 | 83 | 0.74 0.94 0.92 0.93 0.92 0.88 0.88 0.89 |
+| 464 | 0.918 | 0.269 | 0.262 | 1.000 | 6 | 79 | 0.79 0.95 0.93 0.93 0.93 0.91 0.92 0.95 |
+| 465 | 0.973 | 0.252 | 0.247 | 0.999 | 8 | 87 | 0.60 0.93 0.96 0.98 0.99 0.97 0.98 0.98 |
+| 466 | 0.910 | 0.244 | 0.239 | 0.999 | 9 | 88 | 0.63 0.86 0.94 0.95 0.94 0.94 0.94 0.92 |
+| 467 | 0.850 | 0.240 | 0.255 | 0.999 | 9 | 85 | 0.61 0.85 0.87 0.91 0.87 0.89 0.87 0.88 |
+| 468 | 0.956 | 0.258 | 0.255 | 0.999 | 8 | 87 | 0.72 0.93 0.94 0.94 0.95 0.96 0.95 0.95 |
+S32 targets >= 0.85 on 8/8 (need 6; mean 0.923); nulls max 0.269 (line 0.40); context cues min 0.999 (line 0.95); collapses 0; memories per target max 9 (line 16) -> PASSES
+== judge S8 (d336's S1)
+| seed | targets | SHUFFLED | FROZEN | context cues | memories for the targets | splits | slots in use |
+|---|---|---|---|---|---|---|---|
+| 461 | 1.000 | 0.240 | 0.250 | 1.000 | 10 | 0 | 21 |
+| 462 | 1.000 | 0.250 | 0.247 | 1.000 | 10 | 0 | 24 |
+| 463 | 0.990 | 0.266 | 0.253 | 1.000 | 11 | 0 | 23 |
+| 464 | 0.974 | 0.250 | 0.276 | 1.000 | 12 | 0 | 26 |
+| 465 | 1.000 | 0.271 | 0.245 | 1.000 | 8 | 0 | 20 |
+| 466 | 1.000 | 0.258 | 0.258 | 1.000 | 10 | 0 | 22 |
+| 467 | 1.000 | 0.237 | 0.221 | 1.000 | 10 | 0 | 22 |
+| 468 | 1.000 | 0.221 | 0.250 | 1.000 | 11 | 0 | 19 |
+S1 targets >= 0.85 on 8/8 (need 6; mean 0.995); nulls max 0.276 (line 0.40); context cues min 1.000 (line 0.95) -> PASSES
+== judge C1-C5 (DESIGN 11.99's claims)
+| seed | targets | P/Q | SHUFFLED | FROZEN | splits | crossings (max per memory) | X/Y memories |
+|---|---|---|---|---|---|---|---|
+| 461 | 1.000 | 1.000 | 0.438 | 0.552 | 0 | 0 (0) | 4 |
+| 462 | 1.000 | 1.000 | 0.542 | 0.510 | 0 | 0 (0) | 4 |
+| 463 | 1.000 | 1.000 | 0.562 | 0.573 | 0 | 0 (0) | 4 |
+| 464 | 1.000 | 1.000 | 0.562 | 0.500 | 0 | 0 (0) | 4 |
+| 465 | 1.000 | 1.000 | 0.479 | 0.500 | 0 | 0 (0) | 4 |
+| 466 | 1.000 | 1.000 | 0.521 | 0.438 | 0 | 0 (0) | 4 |
+| 467 | 1.000 | 1.000 | 0.458 | 0.500 | 0 | 1 (1) | 6 |
+| 468 | 1.000 | 1.000 | 0.396 | 0.490 | 0 | 0 (0) | 4 |
+
+C1 targets >= 0.85 on 8/8 (need 6); mean 1.000 -> PASSES
+C2 nulls max 0.573 (line 0.70); mean targets 1.000 - mean nulls 0.501 = 0.499 (line 0.25) -> PASSES
+C3 P/Q min 1.000 (line 0.95) -> PASSES
+C4 context on R1-R4 [8, 8, 8, 8]/8, R5 8/8 (off 8/8), A after B min 0.986, hops min 0.990 -> PASSES
+C5 largest control (context on) 0.389 (line 0.55) -> PASSES
+context off: R1-R5 [8, 8, 8, 8, 8]/8
+ALL CLAIMS HOLD
+== judge C6 (the physical audit with the arm's forms)
+required forms: {'evidence_address': 'lit', 'split_recency': 'unit', 'split_records': False, 'split_inherit': False, 'merge': False, 'context_learning': 'eligibility', 'context_mode': 'gain', 'gain_split': 'sibling', 'gain_rule': 'bar', 'imprint': 'recruited', 'row_rule': 'delta', 'row_fail': 'sure', 'sibling_recency': True, 'recruit_exclude': 'marked', 'born_open': True, 'first_sure': True, 'surprise_tau': 8.0}
+| seed | world: in-use checks / mismatches | Gate life: checks / mismatches | world outcomes lit | |
+|---|---|---|---|---|
+| 461 | 1536 / 0 | 1930 / 0 | 1535 (0 not exactly the routed) | ok |
+| 462 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 463 | 1536 / 0 | 1930 / 0 | 1535 (0 not exactly the routed) | ok |
+| 464 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 465 | 1536 / 0 | 1930 / 0 | 1535 (0 not exactly the routed) | ok |
+| 466 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 467 | 1536 / 0 | 1930 / 0 | 1533 (14 not exactly the routed) | ok |
+| 468 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+C6 PASSES: every stage-2 mechanism in its physical form, and the in-use flag equal to the slots' own key traces at every learning search

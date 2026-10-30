@@ -1,0 +1,8 @@
+== the rule (DESIGN 11.138 Part G)
+== the gap, seeds [481, 482, 483, 484, 485, 486, 487, 488]
+  FS4RXOST_CBP: errors  258  367  405  252  252  350  290  356; target 0 final 0.98 0.95 0.97 1.00 0.97 0.91 0.88 0.97; targets 1-5 final 0.97 0.93 0.75 0.93 0.91 0.86 0.91 0.90; reached 0.9 5 5 2 5 5 3 4 4; first block (t2-5) 0.32 0.30 0.32 0.31 0.32 0.30 0.39 0.30
+  FS4RX_CBP (control): errors  550  612  580  631  604  617  586  651; target 0 final 0.98 1.00 0.98 0.97 0.94 0.78 0.95 0.80; targets 1-5 final 0.73 0.78 0.68 0.55 0.68 0.68 0.62 0.62; reached 0.9 1 0 0 0 0 0 0 0; first block (t2-5) 0.29 0.26 0.20 0.23 0.21 0.29 0.21 0.15
+    G1 mean errors 316.2 vs 603.9 (ratio 0.524, line 0.8); below the control on 8/8 (need 7): HOLDS
+    G2 target 0 kept (>= control - 0.05) on 7/8 (need 7): HOLDS
+    G3 targets 1-5 final, mean gain over the control +0.225 (line +0.10): HOLDS
+ALL CLAIMS HOLD
