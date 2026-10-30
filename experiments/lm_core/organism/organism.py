@@ -629,7 +629,9 @@ BOOST_SCOPES = ("lit", "own")
 #   so far, so the average starts as a running mean). The siblings of a cue are engaged at all its onsets and so hold
 #   its usual reading; other cues' slots barely move. A slot born into its cue's family (a recruited or split sibling)
 #   starts from the family's average (the engaged slots in use, weighted by e): bookkeeping at birth, like the
-#   imprint; a slot born for a new cue starts from nothing (n = 0). d371: at DEPTH 6-8 the shared middle items, the same on every trial, hold 0.73-0.84 of the reading's power,
+#   imprint; a slot born for a new cue starts from nothing (n = 0). With claim bells their coordinates are centered too
+#   (coordinate m belongs to slot m), and the claim strike reads the rows' bank part on the centered bank reading.
+#   d371: at DEPTH 6-8 the shared middle items, the same on every trial, hold 0.73-0.84 of the reading's power,
 #   a part common to every class; relative to the cue's usual reading only the part that varies with the history is
 #   left (the class's share of the reading at DEPTH 8: 0.010 -> 0.057; 11.140's post hoc table, "today, centered").
 #   The physics is the presynaptic term of the covariance rule (Sejnowski 1977): each synapse subtracts its own slow
@@ -1173,10 +1175,9 @@ class Organism:
             self.substrate.resource_use = -math.log(1.0 - self.strike_depression) / STRIKE_INTEGRAL
             self.substrate.resource_tau = self.strike_recovery * PRESENTATION_TU
         if not (row_center == 0.0 or row_center >= 1.0) or (row_center > 0.0 and (
-                context_mode != "gain" or claim_bells > 0.0 or class_chord > 0.0 or readiness_echo > 0.0
-                or awaken > 0.0)):
-            raise ValueError("row_center must be 0 or >= 1 onsets (> 0 needs context_mode 'gain', without claim_bells, "
-                             "class_chord, readiness_echo or awaken)")
+                context_mode != "gain" or class_chord > 0.0 or readiness_echo > 0.0 or awaken > 0.0)):
+            raise ValueError("row_center must be 0 or >= 1 onsets (> 0 needs context_mode 'gain', without class_chord, "
+                             "readiness_echo or awaken)")
         self.row_center = float(row_center)
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
@@ -2122,7 +2123,10 @@ class Organism:
         if self._row_mean is None:
             self._row_mean = np.zeros((R, len(a)))
             self._row_seen = np.zeros(R)
-            self._row_own = np.asarray(self.substrate.bank_slot)[None, :] == np.arange(R)[:, None]
+            slot_of = np.asarray(self.substrate.bank_slot)
+            if len(a) > len(slot_of):                       # claim bells: coordinate m belongs to slot m
+                slot_of = np.concatenate([slot_of, np.arange(R, dtype=slot_of.dtype)])
+            self._row_own = slot_of[None, :] == np.arange(R)[:, None]
         X = np.where(self._row_own, 0.0, a[None, :] - self._row_mean)
         size = np.linalg.norm(X, axis=1, keepdims=True)
         X = np.divide(X, size, out=np.zeros_like(X), where=size > 0.0)
@@ -2158,7 +2162,14 @@ class Organism:
         n = float(np.linalg.norm(a))
         if n <= 0.0:
             return
-        raw = body.ctx_w[:, :len(a)] @ (a / n)
+        if getattr(self, "row_center", 0.0) > 0.0 and self._row_mean is not None:
+            nb = len(a)                                     # `row_center` (11.143): the rows' bank part, centered
+            X = np.where(self._row_own[:, :nb], 0.0, (a / n)[None, :] - self._row_mean[:, :nb])
+            size = np.linalg.norm(X, axis=1, keepdims=True)
+            X = np.divide(X, size, out=np.zeros_like(X), where=size > 0.0)
+            raw = np.einsum("ij,ij->i", body.ctx_w[:, :nb], X)
+        else:
+            raw = body.ctx_w[:, :len(a)] @ (a / n)
         ramp = 1.0 - self.gain_bar if getattr(self, "gain_ramp", None) is None else self.gain_ramp
         conf = self.filing.confidence if self.filing.confidence is not None else np.zeros(body.registers)
         g = self.claim_bells * np.asarray(conf, float) * np.clip((raw - self.gain_bar) / ramp, 0.0, 1.0)
@@ -2213,6 +2224,7 @@ class Organism:
                     self._row_mean[m], self._row_seen[m] = after, seen
                 else:                                           # a newborn of a new cue starts from nothing
                     self._row_mean[m], self._row_seen[m] = 0.0, 0.0
+                self._row_x[m] = a                              # its tag for the rest of this presentation
             if getattr(self, "imprint", "all") == "recruited" and not self._recruiting:
                 return                            # born for a new cue: no row yet (IMPRINT above)
             if center and not np.any(a):
