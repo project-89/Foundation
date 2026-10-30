@@ -369,6 +369,20 @@ def main(out_path=None):
                "mean_field_calls": sum(int(r["E"]) for r in rowsD)})
     report["D_active_set_float64_per_call"] = sD
     print("D active-set per call:", {k: v for k, v in sD.items() if k != "outcomes"}, flush=True)
+
+    # ---- R: THE RATE STEP (dynamics.py; DESIGN 11.145), the same organism on the plain path, then float32 on MPS -----
+    org.substrate.drift_step = "rate"
+    callsR, outcomesR, refR = capture_plain(org, world, rng, n_learn=1, n_eval=1)
+    org.substrate.drift_step = "euler"
+    mineR, secsR = replay_states(callsR, torch.device("cpu"), torch.float64)
+    sR = summarize(compare(callsR, mineR))
+    sR.update({"rate_calls": f"{sum(int(bool(c['before']['drift_rate'])) for c in callsR)}/{len(callsR)}",
+               "outcomes": outcomesR, "torch_cpu_seconds": secsR})
+    if torch.backends.mps.is_available():
+        mineR32, _ = replay_states(callsR, torch.device("mps"), torch.float32)
+        sR["mps32_vs_numba_final_units"] = _maxdiff(mineR32[-1]["units"], callsR[-1]["after"]["state"])
+    report["R_rate_step_float64"] = sR
+    print("R rate step:", {k: v for k, v in sR.items() if k != "outcomes"}, flush=True)
     report["seconds"] = time.time() - t_all
     if out_path:
         with open(out_path, "w") as f:

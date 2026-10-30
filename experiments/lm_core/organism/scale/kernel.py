@@ -164,6 +164,7 @@ class Net:
     key_weight: torch.Tensor | None = None   # (H,)
     plastic_fb_scale: float = 0.0
     record_every: int = 0
+    drift_rate: bool = False                 # THE RATE STEP (dynamics.py; DESIGN 11.145): hidden own drift as exp(dt x)
 
     @property
     def H(self):
@@ -388,8 +389,18 @@ class Kernel:
 
         # ---- 4. the step, 5. noise and the rail ------------------------------------------------------------------------
         shrink = torch.cat([self.unit_shrink_ones, torch.exp((-dt) * inh)], 1)          # 1 on senses and mouth
-        nr = (ur + dt * p_r) * shrink + net.noise_size * nz_r
-        ni = (ui + dt * p_i) * shrink + net.noise_size * nz_i
+        if net.drift_rate:
+            # THE RATE STEP (dynamics.py; DESIGN 11.145): the hidden units' own drift x w as a factor exp(dt x), the
+            # rest of their push (couplings) added as before; the senses and the mouth step as before
+            xh = x[:, W2:]
+            eh = torch.exp(dt * xh)
+            sr = torch.cat([ur[:, :W2] + dt * p_r[:, :W2], ur[:, W2:] * eh + dt * (p_r[:, W2:] - xh * ur[:, W2:])], 1)
+            si = torch.cat([ui[:, :W2] + dt * p_i[:, :W2], ui[:, W2:] * eh + dt * (p_i[:, W2:] - xh * ui[:, W2:])], 1)
+            nr = sr * shrink + net.noise_size * nz_r
+            ni = si * shrink + net.noise_size * nz_i
+        else:
+            nr = (ur + dt * p_r) * shrink + net.noise_size * nz_r
+            ni = (ui + dt * p_i) * shrink + net.noise_size * nz_i
         a2 = nr * nr + ni * ni
         over = ~(a2 <= self.rail_safe)
         if not self.check_rail or bool(over.any()):
@@ -553,7 +564,8 @@ def net_from_steps_args(a: dict, device, dtype):
               noise_size=float(a["noise_size"]), mouth_noise_scale=1.0, amp_max=float(a["amp_max"]), dt=float(a["dt"]),
               bank=bank, ctx=ctx, plasticity=plasticity, key_length=float(a["key_length"]),
               key_weight=T(a["key_weight"]) if plasticity > 0.0 else None,
-              plastic_fb_scale=float(a["feedback_scale"]), record_every=int(a["record_every"]))
+              plastic_fb_scale=float(a["feedback_scale"]), record_every=int(a["record_every"]),
+              drift_rate=bool(a.get("drift_rate", False)))
     st = State(ur=T(state.real), ui=T(state.imag),
                zr=T(z.real) if z is not None else None, zi=T(z.imag) if z is not None else None,
                resource=resource, tuned=torch.zeros(H, dtype=torch.bool, device=device))

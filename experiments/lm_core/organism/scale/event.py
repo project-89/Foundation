@@ -88,6 +88,8 @@ NUDGE = 4.0
 LATERAL_RATE = 2.0 * K.LATERAL_STRENGTH
 LIT = K.LIT_THRESHOLD
 FF_GAIN, FF_FLOOR = K.FEEDFORWARD_GAIN, K.FEEDFORWARD_FLOOR
+DRIFT_RATE = False      # THE RATE STEP (dynamics.py; DESIGN 11.145): the hidden units' own drift as a factor;
+#                        False = the explicit step every earlier run used (--drift-rate sets it)
 SPARSE_TOP, SPARSE_POWER, SPARSE_MATCH = 8, 0.25, 0.18
 QUIET_RELAX = 0.05
 CONTEXT_ADAPT = 100.0
@@ -381,7 +383,7 @@ def run(eo, regs, steps, ph: Phase, gains, cue=None, mask=None, target=None, E=N
              lateral_rate=LATERAL_RATE, lit_threshold=LIT,
              frozen_field=(np.ascontiguousarray(frozen[units][None, :]) if frozen is not None else np.zeros((1, 1))),
              field_is_frozen=frozen is not None, dt=DT, noise=None, noise_size=NOISE_SIZE, amp_max=AMP_MAX,
-             steps_before=steps_before, record_every=record_every, records=records, n_recorded=0,
+             drift_rate=DRIFT_RATE, steps_before=steps_before, record_every=record_every, records=records, n_recorded=0,
              feedforward_gain=ff, feedforward_floor=ff_floor,
              key_row_norms=np.linalg.norm(hfs, axis=1) if ff > 0.0 else np.ones(1),
              plasticity=float(ph.plasticity), key_length=math.sqrt(W) * INIT_PH, key_weight=key_weight,
@@ -483,7 +485,7 @@ def gpu_dense_window(eo, steps, ph, gains, cue, mask, target, record_every, froz
                 win_r=T(eo.within.real), win_i=T(eo.within.imag), E_cat=None, MM_cat=None,
                 lateral_rate=LATERAL_RATE, lit=LIT, frozen=T(frozen[None, :]) if frozen is not None else None,
                 ff_gain=FF_GAIN if (keys_on and frozen is None) else 0.0, ff_floor=ff_floor, noise_size=NOISE_SIZE,
-                mouth_noise_scale=1.0, amp_max=AMP_MAX, dt=DT, bank=bank, ctx=None)
+                mouth_noise_scale=1.0, amp_max=AMP_MAX, dt=DT, bank=bank, ctx=None, drift_rate=DRIFT_RATE)
     st = K.State(ur=T(eo.state.real[None, :]), ui=T(eo.state.imag[None, :]), zr=T(eo.bells.real[None, :]),
                  zi=T(eo.bells.imag[None, :]))
     fused = kernel_mps.Fused(net, st, seed=int(eo.rng.integers(1 << 31)))
@@ -1033,7 +1035,10 @@ def main():
     ap.add_argument("--variants", default=",".join(VARIANTS))
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--dense-max-R", type=int, default=4096)
+    ap.add_argument("--drift-rate", action="store_true", help="THE RATE STEP (DESIGN 11.145)")
     args = ap.parse_args()
+    global DRIFT_RATE
+    DRIFT_RATE = bool(args.drift_rate)
     if args.what == "agree":
         agree(args.out, seeds=args.seeds)
     elif args.what == "gpu":

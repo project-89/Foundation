@@ -41,7 +41,8 @@ using namespace metal;
 // fp: 0 dt, 1 noise_size, 2 amp_max, 3 lit, 4 lateral_rate, 5 ff_gain, 6 ff_floor, 7 fb_scale, 8 bank_channel,
 //     9 bank_scale, 10 bank_heat, 11 mouth_noise_scale, 12..17 bell rate per group, 18..23 bell sd^2 per group
 // ip: 0 W, 1 R, 2 H, 3 n, 4 Q, 5 A, 6 F, 7 keys_on, 8 mouth_on, 9 bank_on (not held), 10 use_frozen, 11 use_ctx,
-//     12 fed_noise, 13 groups (threadgroups of pass_hidden), 14 seed_lo, 15 seed_hi, 16 bells_per_slot, 17 key_gain
+//     12 fed_noise, 13 groups (threadgroups of pass_hidden), 14 seed_lo, 15 seed_hi, 16 bells_per_slot, 17 key_gain,
+//     18 drift_rate (THE RATE STEP, DESIGN 11.145: the hidden units' own drift as a factor exp(dt x))
 
 inline uint4 philox10(uint4 c, uint2 k) {
     const uint M0 = 0xD2511F53u, M1 = 0xCD9E8D57u, W0 = 0x9E3779B9u, W1 = 0xBB67AE85u;
@@ -233,7 +234,8 @@ kernel void units(device const float2* U [[buffer(0)]], device float2* Un [[buff
         inh += fp[5] * totals[2 * b + 1];
         shrink = exp(-dt * inh);
     }
-    float2 wn = (w + dt * p) * shrink;
+    float2 wn = (hidden && ip[18]) ? (w * exp(dt * x) + dt * (p - x * w)) * shrink   // THE RATE STEP (11.145)
+                                   : (w + dt * p) * shrink;
     float2 nz;
     if (ip[12]) nz = float2(fed[i], fed[n + i]);
     else nz = gauss2(philox10(uint4(i, uint(step), 0u, 0u), uint2(uint(ip[14]), uint(ip[15]))));
@@ -325,7 +327,8 @@ class Fused:
         self.fp = fp.to(dev)
         ip = torch.tensor([W, R, H, n, Q, A, F, int(net.key_on and net.key_cat is not None), int(A > 0),
                            int(not b.hold), int(net.frozen is not None), int(F > 0), int(fed_noise), self.groups,
-                           seed & 0xFFFFFFFF, (seed >> 32) & 0x7FFFFFFF, bpr, int(net.key_gain is not None)],
+                           seed & 0xFFFFFFFF, (seed >> 32) & 0x7FFFFFFF, bpr, int(net.key_gain is not None),
+                           int(getattr(net, "drift_rate", False))],
                           dtype=torch.int32)
         self.ip = ip.to(dev)
         self.fed = torch.zeros(1, **f32)
@@ -401,7 +404,7 @@ def noise_check(n=1 << 20, seed=1):
     fp = torch.zeros(24, device=dev)
     fp[0] = 1.0
     fp[18:24] = 1.0                                          # sd^2 = 1 for every group: z = the normals
-    ip = torch.tensor([64, Q, 2 * Q, 2 * Q, Q, 0, 0, 0, 0, 1, 0, 0, 0, 1, seed, 0, 1, 0], dtype=torch.int32,
+    ip = torch.tensor([64, Q, 2 * Q, 2 * Q, Q, 0, 0, 0, 0, 1, 0, 0, 0, 1, seed, 0, 1, 0, 0], dtype=torch.int32,
                       device=dev)
     lib.bank(Z, torch.zeros(Q, device=dev), torch.zeros(Q, 2, device=dev), fp, ip, torch.zeros(1, device=dev), 3,
              threads=Q)
