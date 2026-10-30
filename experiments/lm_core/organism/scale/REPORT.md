@@ -124,6 +124,16 @@ memory won with the right action, peak memory 6.2 GB; the fused benchmark ran 29
 (The trained organism's answers measure about 0.07 per coupling; the first synthetic answers were 8x stronger, which
 made memories light through the mouth; at the trained strength that effect is negligible.)
 
+4. **The onset reading's noise floor grows with the bank** (added by the orchestrator; measured on d371's traces,
+   projected beyond). The context reading is normalized over every bell, so the thermal noise of quiet bells enters its
+   length. In the trained R = 64 organisms of d371, the bells of the 36-45 slots that served nothing at evaluation hold
+   6-10% of the reading's power (31% on one trace); their read noise is 0.018 per fast bell, 0.008 per 1/3 bell. That
+   power grows with the number of quiet slots: about 60% of the reading at R ~ 1,000 and nearly all of it at
+   R = 125,000, where the deciding memory's bells would be a vanishing share. The synthetic organisms above had no
+   learned context rows, so they could not show it. A million-oscillator organism needs a sparse reading: a bell is
+   read only when its deviation is well above its own noise (a rectifying threshold, like the lit threshold), so quiet
+   bells contribute exactly zero. Projected; not built.
+
 ## Measured, derived, synthetic, projected
 
 - Measured: everything in the tables. The CPU was shared with 6-7 experiment workers throughout (load 10-18 for the
