@@ -610,6 +610,17 @@ BOOST_SCOPES = ("lit", "own")
 #   power a: a 0.5 reads the six rates at 1, 0.67, 0.41, 0.24, 0.14, 0.08 (influence falling as 1/sqrt(age)); a 0
 #   reads every bell alike. d371: the history sits in the 1/3 and 1/9 bells at DEPTH 6-8 while the fast bells, read
 #   loudest, hold the shared middle items, so the deciding item's share of the reading falls to 0.02.
+# `strike_depression` U and `strike_recovery` tau (11.142; 0 as built): A SLOT THAT STRIKES OFTEN STRIKES SOFTER. Each
+#   memory slot has a resource x in (0, 1] that scales its bells' channel (conductance g x instead of g; dynamics.py).
+#   While the channel is open the resource is used up in proportion to the channel's flow, calibrated so that one
+#   typical strike (the channel's integral of (power - lit threshold), STRIKE_INTEGRAL, about 131 per presentation;
+#   BANK_CHANNEL above) leaves x (1 - U); between strikes it recovers toward 1 with time constant tau presentations.
+#   A slot struck every P presentations settles at x* = (1 - e^(-P/tau)) / (1 - (1 - U) e^(-P/tau)) just before its
+#   strike (StrikeDepression.lean), so items that recur in every situation (the shared middle items of a sequence)
+#   ring their bells softer than the items that tell situations apart. d371: at DEPTH 8 the shared items hold 0.83 of
+#   the reading's power; offline, scaling each slot's bells by 1 / (1 + U f tau) (f its strike frequency) lifted the
+#   context's share at DEPTH 6-8 to 0.07-0.10 under read_exponent 0.5. The physics is short-term synaptic depression
+#   (a resource used by transmission, recovering in time): local to the slot, no world knowledge.
 # `sure_line` (11.118): the confidence at which a slot counts as sure of its answer, for the sibling search and for
 #   row_fail "sure" (default PROTECT_ABOVE, 0.4: two rewards in a row from nothing). d346 smoke: at 0.4 a context cue's
 #   memory, whose answer does not depend on the context, is in an "unproven" context on most presentations until it has
@@ -729,6 +740,8 @@ BANK_CHANNEL = 0.0022       # "slots": the channel's conductance per unit of the
 #                             a strike moves a bell 1 - exp(-0.0022 x 131) = 0.25 of the way to the ceiling, about 4
 #                             on a quiet bell, the deposit of the other read-ins
 BANK_CEILING = 16.0         # "slots": the soft ceiling (the old cap's value)
+STRIKE_INTEGRAL = 131.0     # `strike_depression` (11.142): a typical strike's integral of (slot power - lit threshold)
+#                             over a presentation, in time units (the measurement in BANK_CHANNEL's note above)
 # STAGE 2, CONTEXT: `context_weight` (11.97). With a slots bank, each memory slot's hidden units also hear the bells of
 # every OTHER slot's row through context columns (the body's context_in), tuned by the same Hebbian trace as the keys
 # and kept at context_weight x the key length: a memory comes to mean "this cue, in this context". The race hears the
@@ -911,6 +924,8 @@ class Organism:
     boost_scope = "lit"
     surprise_tau = None
     read_exponent = 1.0
+    strike_depression = 0.0
+    strike_recovery = 50.0
     _recruiting = False
     _gain_tag = None
     _gain_match = None
@@ -939,7 +954,8 @@ class Organism:
                  gain_ramp=None, row_fail="all", sure_line=None, sibling_recency=False, awaken=0.0, awaken_bar=None,
                  class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot",
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
-                 first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0):
+                 first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
+                 strike_recovery=50.0):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1131,6 +1147,14 @@ class Organism:
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
+        if not (0.0 <= strike_depression < 1.0) or not strike_recovery > 0.0 or (
+                strike_depression > 0.0 and not (self.bank and bank_source == "slots")):
+            raise ValueError("strike_depression must be in [0, 1) (> 0 only with a slots bank) and strike_recovery > 0")
+        self.strike_depression, self.strike_recovery = float(strike_depression), float(strike_recovery)
+        if self.strike_depression > 0.0:                # `strike_depression` above (11.142): every slot starts full
+            self.substrate.bank_resource = np.ones(self.body.registers)
+            self.substrate.resource_use = -math.log(1.0 - self.strike_depression) / STRIKE_INTEGRAL
+            self.substrate.resource_tau = self.strike_recovery * PRESENTATION_TU
         if gain_split == "sibling" and gain_rule != "bar":
             raise ValueError("gain_split 'sibling' needs gain_rule 'bar' (the proven bar is gain_bar)")
         # the recency unit's time constant: SPLIT_RECENT presentations of the trajectory's time (None: no guard)

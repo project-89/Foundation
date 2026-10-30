@@ -96,6 +96,11 @@ class Substrate:
     input_gain: np.ndarray | None = None       # context_mode "gain": each unit's gain on what it hears from the senses,
     #                                            held from the cue's onset (organism.py, CONTEXT AS A GAIN)
     amp_mean: np.ndarray | None = None         # context_mode "gain": each bell's slow average amplitude (adaptation)
+    bank_resource: np.ndarray | None = None    # STRIKE DEPRESSION (organism.py, strike_depression; 11.142): each memory
+    #                                            slot's resource (registers,), which scales its bells' channel and is
+    #                                            used up by its strikes (dynamics.py); None = off
+    resource_use: float = 0.0                  # ... used per unit of (slot power - lit threshold) x time
+    resource_tau: float = math.inf             # ... its recovery time toward 1, in time units
     elapsed: float = 0.0                       # the trajectory's age in time units (every run adds steps x DT; read by
     #                                            slow units that leak in time, organism.py split_recency="unit")
     kernel: str | None = None                  # which step loop runs: None = dynamics.KERNEL ("exact" unless the

@@ -219,6 +219,10 @@ QUIET_RELAX = 0.05         # the quiet registers' mean field counts only units t
 SPARSE_QUENCHED = -4.0     # an excitability offset at or below this (a rejected or branch-quenched register) cannot
 #                            light: the key-match rule does not add such a register to the active set
 
+# STRIKE DEPRESSION (organism.py, strike_depression; 11.142; off unless substrate.bank_resource is set). The step loop's
+# default for the slots' resources when the caller passes none (callers from before 11.142 pass none: unchanged).
+_NO_RESOURCE = np.ones(1)
+
 
 @njit(cache=True, nogil=True)
 def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, hidden_from_mouth, within_register,
@@ -231,7 +235,8 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            bank_channel, bank_reg, bank_scale, bank_heat, bank_hold, use_context, hidden_from_bank, context_read,
            context_trace, context_length, context_plastic, bank_mean,
            sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t, mouth_from_mouth_t,
-           answer_columns, answer_rows, sensory_from_sensory_t, use_sensory_from_sensory):
+           answer_columns, answer_rows, sensory_from_sensory_t, use_sensory_from_sensory,
+           bank_resource=_NO_RESOURCE, use_resource=False, resource_use=0.0):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
 
     Only the simulated units are passed in, in the order [sensory | mouth | simulated hidden units], and the coupling
@@ -257,6 +262,11 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     extra damping). Quiet slots (A_m below the threshold) do not reach the bank at all; while lit, the bell relaxes
     toward the slot's phase at the ceiling's amplitude (bank_scale), so a strike moves it a fixed fraction of the way
     there and no bell grows past the ceiling (Lean: SoftCeilingBank). No cap is needed (bank_cap is infinite).
+    STRIKE DEPRESSION (only with use_resource; organism.py, strike_depression, 11.142): each simulated slot m also has
+    a resource x_m in (0, 1] (bank_resource, indexed like the slots), and its channel conducts g x_m instead of g. While
+    the channel is open the resource is used up, x_m <- x_m exp(-dt resource_use (A_m - lit_threshold)) after the slot's
+    gate is read, so a slot that strikes often strikes softer. It recovers toward 1 with time (run, in closed form over
+    each run: not here). One copy only.
     With bank_hold the bank does not move this run (the learning rule's measurement runs, under a context: 11.97).
     With use_context (stage 2, 11.97) each simulated hidden unit k of slot m also hears the bells of every OTHER slot's
     row through its context columns: push_k += sum over q with bank_reg[q] != m of hidden_from_bank[k, q] context_read[q]
@@ -349,6 +359,10 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                     g = 0.0
                     if power > lit_threshold:
                         g = bank_channel * (power - lit_threshold)
+                        if use_resource:                     # STRIKE DEPRESSION (docstring): the slot's resource
+                            g = g * bank_resource[m]
+                            bank_resource[m] = bank_resource[m] * math.exp(-dt * resource_use
+                                                                           * (power - lit_threshold))
                     slot_g[m] = g
                     slot_target[m] = bank_scale * target / max(abs(target), 1e-300)   # the slot's phase, at the ceiling
                 for q in range(n_bank):
@@ -879,9 +893,24 @@ def run(substrate, steps, cue=None, cue_mask=None, target=None, nudge=0.0, excit
     competition is decided. Off by default, and then this is exactly the reference path.
     """
     if substrate.active_registers is None and _sparse_on(substrate):
-        return _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every,
-                           clamp)
-    return _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp)
+        out = _run_sparse(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every,
+                          clamp)
+    else:
+        out = _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp)
+    _recover_resource(substrate, steps)
+    return out
+
+
+def _recover_resource(substrate, steps):
+    """STRIKE DEPRESSION (_steps; organism.py, strike_depression): after a run of `steps` steps, every slot's resource
+    recovers toward 1 with time constant substrate.resource_tau (time units), in closed form over the whole run:
+    x <- 1 - (1 - x) exp(-steps dt / tau). The strikes inside the run used it up first (the step loop); taking the
+    recovery after them is an operator split, off by at most the recovery over one run (about 2% at tau = 50
+    presentations). Nothing happens when substrate.bank_resource is None (off)."""
+    x = getattr(substrate, "bank_resource", None)
+    if x is None or steps <= 0:
+        return
+    substrate.bank_resource = 1.0 - (1.0 - x) * math.exp(-steps * DT / float(substrate.resource_tau))
 
 
 def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rng, record_every, clamp,
@@ -1043,6 +1072,15 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
     bank_scale = float(getattr(substrate, "bank_scale", 0.0))
     bank_heat = 2.0 * bank_temperature * DT
     bank_hold = bool(getattr(substrate, "bank_hold", False))
+    resource = getattr(substrate, "bank_resource", None)    # STRIKE DEPRESSION (_steps): the simulated slots' resources
+    use_resource = bool(bank_channel > 0.0 and resource is not None)
+    if use_resource:
+        if n_copies != 1:
+            raise ValueError("strike depression (substrate.bank_resource) needs a single copy")
+        resource_sim = np.ascontiguousarray(np.asarray(resource, dtype=np.float64)[simulated])
+    else:
+        resource_sim = _NO_RESOURCE
+    resource_use = float(getattr(substrate, "resource_use", 0.0))
     context_in = getattr(body, "context_in", None)          # stage 2 (11.97): the context columns, on the body
     context_length = float(getattr(substrate, "context_length", 0.0))
     use_context = bool(bank_channel > 0.0 and context_in is not None and context_length > 0.0)
@@ -1144,8 +1182,10 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
                                bool(getattr(substrate, "context_plastic", False)), bank_mean,
                                sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t,
                                mouth_from_mouth_t, answer_columns, answer_rows, sensory_from_sensory_t,
-                               use_sensory_from_sensory)
+                               use_sensory_from_sensory, resource_sim, use_resource, resource_use)
         done += n
+    if use_resource:                                 # the simulated slots' resources, used up by their strikes
+        substrate.bank_resource[simulated] = resource_sim
     if use_bank:
         if quiet_bells is not None:                  # reduced: the quiet slots' bells, in closed form
             all_bells[:, loud_bells] = bank_state
