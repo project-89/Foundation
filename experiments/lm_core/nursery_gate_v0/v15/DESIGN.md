@@ -13576,3 +13576,109 @@ weight to the power a.
 
 **What follows.** A qualifying arm goes to the battery (E1-E8, C1-C6, the Gate) and then fresh claims, where Michael's
 case (DEPTH 2) is rechecked.
+
+**d372 OUTCOME (21:51-00:37; run-f580ac459; development; step 0: read_exponent 1 reproduces d369's step-0 run exactly;
+studies/d372_read: results/, check/, judge.out, d372.log). NEITHER ARM QUALIFIES: both fail R3 (K = 32), and X5's
+horizon stays 4 (R1). The read exponent trades one interference for the other.**
+
+| arm | DEPTH 1 | DEPTH 2 | DEPTH 4 | DEPTH 6 | DEPTH 8 | K = 32 (slots in use) |
+|---|---|---|---|---|---|---|
+| a 1, as built (d369; d367's K = 32) | 0.99 (4/4) | 0.99 (4/4) | 0.90 (3/4) | 0.61 (0/4) | 0.35 (0/4) | 0.945 (4/4; 82-87) |
+| X5, a 0.5 | 0.99 (4/4) | 0.98 (4/4) | 0.92 (4/4) | 0.82 (2/4) | 0.60 (0/4) | 0.863 (2/4; 87-92) |
+| X0, a 0 | 0.63 (0/4) | 0.65 (0/4) | 0.70 (0/4) | 0.56 (0/4) | 0.33 (0/4) | 0.259 (0/4; 117-128) |
+
+(Mean targets, seeds 105-108; in brackets the seeds meeting d369's line: targets >= 0.85, both nulls <= 0.40.)
+- X5 reaches further back where the shared items drowned the context: DEPTH 4 on 4/4 (0.87-0.94; as built 3/4, seed
+  106 at 0.77), DEPTH 6 0.72-0.90 (as built 0.43-0.77), DEPTH 8 0.46-0.70 (0.24-0.44). DEPTH 1-2 are kept. But K = 32
+  slips to 2/4 (0.77, 0.90, 0.94, 0.84), with more slots in use (87-92). Horizon 4, as built.
+- X0 fails everywhere, even at DEPTH 1 (0.56-0.71), where nothing sits between the context and the target. The K = 32
+  world collapses: targets at chance (0.24-0.28), the context cues themselves at 0.46-0.51, 117-128 of 128 slots in
+  use (the split storm).
+- The reading (BankReadingHorizon.lean, below): a reading that falls as lag^-a lets the older items of the same kind
+  add up without bound when a <= 1/2 (proactive), and the D - 1 recent items drown the oldest as D^-2a (retroactive).
+  - a 1 (as built) is safe against the past and short: horizon 4.
+  - a 0.5 is the critical exponent, logarithmic on both sides: DEPTH 6-8 gain 0.2-0.25, while K = 32 (32 contexts,
+    each recurring within the slow bells' reach) loses 0.08.
+  - a 0 is all past: every earlier trial's items ring as loud as this trial's, even at DEPTH 1.
+- So the exponent alone cannot buy range. 11.142 (preregistered in 11.141: "if neither qualifies ... strike
+  depression") goes after the recent shared items instead, at exponents above 1/2.
+
+## 11.142 Strike depression: the shared items strike softer (d373; a screen, development; committed before it runs)
+
+**Why.** d372: the read exponent alone cannot buy range (11.141 OUTCOME above).
+- Lowering the exponent lets every older item of the same kind back into the reading. a 0 put the K = 32 world at
+  chance (0.24-0.28): every context within the slowest bell's reach rings as loud as the current one. a 0.5 slipped
+  at K = 32 (2/4 seeds, mean 0.863 against 0.945) while it lifted DEPTH 8 from 0.35 to 0.60.
+- The law behind it (BankReadingHorizon.lean, standalone-compiled, standard axioms; a model of the normalized
+  reading, not of the rows): a reading that falls as lag^-a gives the oldest of D items at most D^-2a of the
+  reading's power (any non-increasing reading at most 1/D: flat is the best case), and the older items of the same
+  kind, at lags P n, add up to a bounded amount only when a > 1/2 (their sum diverges for a <= 1/2). a = 1/2 is the
+  critical exponent.
+- So the range must come from making the shared middle items quieter, not from flattening the reading: an exponent
+  above 1/2 keeps the old contexts bounded, and something else must quiet the recent shared items.
+- Searched before this design (again): the canon has no strike depression, habituation or use-dependent resource on
+  the bank (11.141). It is new physics: short-term synaptic depression, a resource used by transmission that recovers
+  in time, local to each slot.
+- Offline on d371's traces (scratchpad offline_sd.py; class share B of the normalized reading; today's reading works
+  at about 0.065 and fails at 0.022, and d372's X5 at DEPTH 8 had about 0.03 and reached 0.60):
+
+| DEPTH | a 1 (today) | a 1 + SD 0.5 | a 0.75 | a 0.75 + SD 0.5 | a 0.5 | a 0.5 + SD 0.5 |
+|---|---|---|---|---|---|---|
+| 2 | 0.147-0.155 | 0.137-0.143 | 0.135-0.144 | 0.125-0.132 | 0.116-0.125 | 0.106-0.114 |
+| 4 | 0.064-0.068 | 0.052-0.087 | 0.078-0.081 | 0.065-0.096 | 0.087-0.090 | 0.076-0.096 |
+| 6 | 0.022-0.023 | 0.056 | 0.035-0.037 | 0.077-0.078 | 0.056-0.057 | 0.097-0.098 |
+| 8 | 0.009-0.010 | 0.030-0.032 | 0.016-0.018 | 0.048-0.052 | 0.030-0.035 | 0.073-0.081 |
+
+  (SD 0.5 emulated as each slot's bells scaled by 1 / (1 + U f tau), U 0.5, tau 50 presentations, f its strikes per
+  presentation; U 0.75 gave nothing more.)
+
+- Probe before this design (development; scratchpad sd/resource_probe.py, strike_probe.py; S75's options, seed 105,
+  DEPTH 4, per_combo 48, the native organism read at the end): the contexts' slots end at resource 0.44, the fillers'
+  at 0.26, the targets' at 0.75 (each target cue has several slots), unused slots 1.00. So the contrast is about 1.7,
+  weaker than the emulation's 3.7: items are shorter than PRESENTATION_TU, so the resource recovers less per item than
+  designed (the strike counts per slot fit the per-item equilibrium: contexts predicted 0.42). The gains of the
+  offline table are therefore an upper reading.
+- DepressedReading.lean (standalone, standard axioms): depressing the recent items by a contrast d multiplies the
+  readable depth by d^(-1/a), from both sides (constants within c_a^(1/2a), c_a = 2a/(2a - 1)). With d = 3/5 and the
+  line B = 1/25 on the idealized kernel: a 1 is readable to DEPTH 5 (3 undepressed), a 0.75 to DEPTH 7 (4).
+
+**The change: two options (organism.py, dynamics.py; 0 = as built).** `strike_depression` U and `strike_recovery` tau
+(presentations).
+- Each memory slot has a resource x in (0, 1], 1 at birth. Its bells' channel conducts g x instead of g.
+- While the channel is open, x is used up in proportion to the channel's flow, x <- x exp(-dt k (A - lit threshold)),
+  with k set so that a typical strike (STRIKE_INTEGRAL, about 131 time units of power above the threshold) leaves
+  x (1 - U).
+- Between strikes x recovers toward 1 with time constant tau (closed form over each run).
+- A slot struck every P presentations settles at x* = (1 - e^(-P/tau)) / (1 - (1 - U) e^(-P/tau)) before each strike
+  (StrikeDepression.lean: the unique fixed point, reached from any start, rising strictly with P). With U 0.5,
+  tau 50: the DEPTH 8 fillers (P 9) 0.28, the contexts (P about 72) 0.86; DEPTH 2: 0.11 and 0.55.
+- Bit-identical when off: d369's step-0 runs (history world DEPTH 1, and context_world_k K = 8, per_combo 4) reproduce
+  exactly with the option absent and with strike_depression 0 given.
+
+**d373 (studies/d373_depression: run_d373.sh, judge_d373.py).**
+- Arms: S75 (read_exponent 0.75, strike_depression 0.5, strike_recovery 50) and S1 (read_exponent 1, the same
+  depression), each d367's organism (FS4RXOST, no claim bells).
+  - S75 is the candidate: an exponent above 1/2, so the old contexts stay bounded, with the shared items depressed.
+  - S1 is depression alone at the built exponent.
+  - The 0.5 + depression arm is not run: by the law above it keeps d372's K = 32 slip (depression does not change how
+    loud the older contexts are relative to the current one: all contexts are equally frequent).
+- Worlds, seeds, per_combo and the step-0 check as d372: d369's world at DEPTH 1 2 4 6 8 and the K = 32 world, seeds
+  105-108. 48 runs at cap 8, under the power guard.
+
+**The readings, written before the run (development; d372's).**
+- R1, the horizon: the largest DEPTH such that it and every smaller DEPTH swept have targets >= 0.85 with both nulls
+  <= 0.40 on at least 3 of 4 seeds.
+- R2, no harm near: DEPTH 1 and DEPTH 2 meet that line on 4 of 4 seeds.
+- R3, no harm at K = 32: targets >= 0.85 with nulls <= 0.40 on at least 3 of 4 seeds.
+- An arm QUALIFIES if R1 >= 6 and R2 and R3 hold. If both qualify, the larger horizon is chosen; at equal horizons, the
+  higher K = 32 mean. Reported with no line: training targets, slots in use, the K = 32 means against d367's, and
+  d372's X5 as a reference.
+
+**Expected.** S75: the horizon 6 (offline 0.078 at DEPTH 6), DEPTH 8 near the line (0.05); K = 32 near d367's. S1: the
+horizon 4 or 6 (0.056 at DEPTH 6). Both could lose a little at DEPTH 2 (0.13-0.14 against 0.15), well above the edge.
+
+**What follows.** A qualifying arm goes to the battery (E1-E8, C1-C6, the Gate) and then fresh claims, including the
+horizon at the depth reached and Michael's case (DEPTH 2). If neither qualifies, the next candidates are: each memory
+normalizing its reading by the bells it listens to (a local divisive gain instead of the whole envelope's broadcast;
+the canon has none: with rows capped at |W| = 1, the whole envelope's growth is what pushes the home match under the
+bar, d371's misses); and the ties of the bar rule (11.140, post hoc). Each preregistered on its own.

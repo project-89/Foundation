@@ -1,0 +1,27 @@
+step 0: read_exponent 1 reproduces d369's step-0 run exactly
+== baseline, read exponent 1 (d369's runs; d367's K = 32 runs)
+  DEPTH 1: targets 0.97 1.00 1.00 1.00 (mean 0.993); nulls max 0.24 0.26 0.29 0.25; training 0.97 0.97 0.97 0.97; in use 22 20 21 23; meeting the line 4/4
+  DEPTH 2: targets 0.99 0.99 0.98 0.99 (mean 0.986); nulls max 0.23 0.27 0.27 0.24; training 0.96 0.94 0.94 0.95; in use 20 24 21 23; meeting the line 4/4
+  DEPTH 4: targets 0.98 0.77 0.93 0.94 (mean 0.904); nulls max 0.24 0.23 0.27 0.25; training 0.84 0.76 0.83 0.83; in use 31 26 23 22; meeting the line 3/4
+  DEPTH 6: targets 0.57 0.43 0.77 0.69 (mean 0.614); nulls max 0.24 0.24 0.25 0.23; training 0.47 0.48 0.54 0.49; in use 60 45 37 53; meeting the line 0/4
+  DEPTH 8: targets 0.28 0.24 0.42 0.44 (mean 0.345); nulls max 0.25 0.24 0.24 0.24; training 0.29 0.30 0.30 0.30; in use 54 52 60 42; meeting the line 0/4
+  K = 32: targets 0.88 0.98 0.99 0.94 (mean 0.945); nulls max 0.24 0.26 0.25 0.25; meeting the line 4/4
+  horizon 4
+== X5, read exponent 0.5
+  DEPTH 1: targets 1.00 0.96 1.00 1.00 (mean 0.990); nulls max 0.25 0.26 0.29 0.25; training 0.92 0.95 0.93 0.96; in use 24 24 29 22; meeting the line 4/4
+  DEPTH 2: targets 0.98 0.99 1.00 0.96 (mean 0.984); nulls max 0.25 0.26 0.28 0.24; training 0.91 0.94 0.95 0.91; in use 21 23 21 23; meeting the line 4/4
+  DEPTH 4: targets 0.94 0.91 0.94 0.87 (mean 0.915); nulls max 0.27 0.25 0.27 0.23; training 0.84 0.70 0.78 0.82; in use 26 29 27 29; meeting the line 4/4
+  DEPTH 6: targets 0.90 0.86 0.78 0.72 (mean 0.816); nulls max 0.21 0.26 0.26 0.23; training 0.74 0.71 0.74 0.55; in use 23 28 29 31; meeting the line 2/4
+  DEPTH 8: targets 0.65 0.70 0.59 0.46 (mean 0.601); nulls max 0.21 0.25 0.23 0.23; training 0.45 0.46 0.53 0.45; in use 31 30 30 31; meeting the line 0/4
+  K = 32: targets 0.77 0.90 0.94 0.84 (mean 0.863); nulls max 0.25 0.27 0.25 0.25; meeting the line 2/4
+  horizon 4
+  R1 horizon >= 6: no (4); R2 DEPTH 1-2 on 4/4: yes; R3 K = 32 on >= 3/4: no -> X5 DOES NOT QUALIFY
+== X0, read exponent 0.0
+  DEPTH 1: targets 0.56 0.66 0.60 0.71 (mean 0.632); nulls max 0.24 0.28 0.28 0.25; training 0.47 0.62 0.46 0.54; in use 34 31 34 31; meeting the line 0/4
+  DEPTH 2: targets 0.38 0.77 0.80 0.64 (mean 0.646); nulls max 0.24 0.26 0.26 0.26; training 0.34 0.56 0.73 0.51; in use 35 30 27 33; meeting the line 0/4
+  DEPTH 4: targets 0.68 0.78 0.67 0.68 (mean 0.702); nulls max 0.26 0.25 0.24 0.24; training 0.52 0.62 0.52 0.58; in use 26 26 28 27; meeting the line 0/4
+  DEPTH 6: targets 0.59 0.60 0.57 0.48 (mean 0.561); nulls max 0.24 0.26 0.26 0.24; training 0.53 0.61 0.46 0.44; in use 27 27 30 28; meeting the line 0/4
+  DEPTH 8: targets 0.34 0.29 0.36 0.31 (mean 0.326); nulls max 0.24 0.23 0.28 0.26; training 0.32 0.35 0.33 0.36; in use 29 27 32 27; meeting the line 0/4
+  K = 32: targets 0.28 0.26 0.24 0.25 (mean 0.259); nulls max 0.26 0.25 0.24 0.25; meeting the line 0/4
+  horizon 0
+  R1 horizon >= 6: no (0); R2 DEPTH 1-2 on 4/4: no; R3 K = 32 on >= 3/4: no -> X0 DOES NOT QUALIFY
