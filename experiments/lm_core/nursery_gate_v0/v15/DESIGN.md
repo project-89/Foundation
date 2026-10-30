@@ -14128,3 +14128,23 @@ the usual gap is a convex average of its start and its gaps (est_le_of_le, est_g
 still seen: with the start and every gap at most M, a reward of age at least N M is stale (break_stale; the Gate's
 R5, about 576 presentations against N M = 36 for a cue that came every 6). Not shown: which presentations a slot
 hears as its own, or anything about learning; d376 tests that.
+
+**11.146, development notes while d376 runs (12:55; none of this is judged).**
+- X0 on the exact kernel at DEPTH 6, 1x (11.144's probes, the as-built controls; copied into d376's results as
+  X0_H6): 0.505, 0.695, 0.648, 0.641 (seeds 105-108; mean 0.622; d369 on the active-set path 0.614). Nulls <= 0.25,
+  contexts and fillers 1.00. Paired with split_recent 84 on the same kernel: 105 0.505 -> 0.880, 106 0.695 -> 0.820.
+- What the longer window changes (filing counts, exact kernel; X0 -> split_recent 84): sibling searches 145 -> 299
+  (105) and 249 -> 508 (106); searches that found no room 19 -> 70 and 47 -> 138; slots in use 49 -> 61 and 57 -> 63
+  of 64; context depressions 1306 -> 1558 and 1075 -> 2113; gate openings 1-4 either way. As designed, a sure slot's
+  failure in a foreign context now counts as the context's, so the sibling search runs about twice as often; the
+  bank then runs near full. Capacity is the expected limit at DEPTH 8 and the thing to read in K = 32 (memories per
+  target <= 16: seed 106's second target already holds 18 at K = 8 under split_recent 84; X0 seed 108 holds 12).
+- The Gate, one seed early (X1, seed 105, life only, exact kernel; scratchpad gate_probe.sh): A 1.00, after the
+  restart 1.00, B 0.96, A after B 1.00; R5's revision: new rule 0.96, other cues' change 0.02, after the restart
+  new 0.96 and old 0.00. The longer windows do not break the revision on this seed. (d376's G3 is the judged one.)
+- Where the exact kernel's time goes (cProfile, DEPTH 6, 80 trials, 40 s): the step loop 56% (dynamics._steps), the
+  noise draws 34% (dynamics._draw_noise: numpy's generator, one normal per unit per step), everything else in the
+  organism about 10%. So no large bit-identical saving is left in the Python; the levers are the noise (drawn inside
+  the compiled loop, a different stream: not bit-identical) and 11.115's reaction-time window (about 42% of steps
+  come after the race is settled; a model change). Both would be new kernels, validated in distribution, since a
+  seed's outcome at depth is not reproducible under any numerics change (11.145).
