@@ -14038,3 +14038,82 @@ fx_d6_105, the fixed active-set path; fx_sr84_d6_105 is the same pairing there).
 probe on seed 106 on the exact kernel. If it holds on the development seeds, the principled form is a window that
 counts the cue's own presentations (12 of them at every depth: 24 at DEPTH 1 exactly as built), preregistered with
 K = 32 and DEPTH 1-4 as guards before any claim.
+
+**11.144, the recency window on the exact kernel, seed 106 (11:44; development).** split_recent 84, DEPTH 6, seed
+106, 1x: targets 0.820 (nulls 0.240, 0.167), contexts and fillers 1.00; training by eighth 0.26, 0.34, 0.38, 0.46,
+0.55, 0.61, 0.66, 0.72, still rising. As built on this seed (d369, active-set) 0.430. The exact kernel's seed 107 at
+2x (as built): 0.810 (the active-set run of this pairing collapsed, 11.144's trace), contexts and fillers 1.00. DEPTH 8
+seed 106 at 8x (active-set, before any fix): 0.505, its training flat at about 0.5 from the sixth eighth (the same
+seed at 1x 0.242, 2x 0.641, 4x 0.354): the training budget is not the lever at DEPTH 8 either. Correction to the paragraph above:
+"12 of them" is wrong. A target cue comes once every 2 trials in this world (two targets), so 24 presentations at
+DEPTH 1 are 6 of the cue's own presentations, and 84 at DEPTH 6 are 6 of them too. 11.146 builds the window that way.
+
+**11.145, the validation judged (judge_d375.py on the snapshot's results, now in studies/d375_numerics/results).**
+- F1, the trap: HOLDS. DEPTH 6 seed 107 at 2x: 0.906, 21 homes, contexts and fillers 1.00 (the active-set run
+  collapsed; exact 0.810); split_recent 84 seed 105: 0.768, 26 homes, contexts and fillers 1.00 (active-set
+  collapsed; exact 0.880).
+- F2, healthy runs: FAILS. DEPTH 2: mean |target - d369| 0.015 (0.997, 0.971, 0.992, 0.971 against 0.987, 0.992,
+  0.979, 0.987). DEPTH 4: 0.110 (0.828, 0.945, 0.839, 0.964 against 0.979, 0.766, 0.927, 0.943), over the line 0.06.
+  The means over the seeds hardly move (DEPTH 4: 0.894 against 0.904; DEPTH 2: 0.983 against 0.986), the single
+  seeds do, by up to 0.18 in both directions. At DEPTH 4 a seed's outcome is not reproducible under any change of
+  the numerics; d343's 0.038 between two exact runs was measured at K = 8, DEPTH 1. As preregistered, adoption waits.
+- F3: stopped at 11:47 (the four runs 12-29 minutes in), for the reason below; no result.
+- Seconds: the fixed runs took 2.3x d369's (1405 s against 612 s at DEPTH 2, 2376 s against 1096 s at DEPTH 4).
+**The speed of the run modes (studies/d375_numerics/bench_modes.py: the six dumped calls of 11.144's trace, each mode three
+times, interleaved in one process under the same load):** exact 26.8 us/step (1.00); exact with the rate step 1.01;
+active-set as built 0.56; with the rate step 0.59; with the check (N = 50) 1.06; with both 1.21. The check re-chooses
+the set and computes the quiet field every 50 steps, and joins most quiet registers to the simulated set (their
+fixed points are above QUIET_SMALL): it costs more than it saves. Same order in the full runs: split_recent 84 seed
+105 took 1.08 h fixed, 1.02 h exact, side by side.
+**Decision (development; recorded for Michael):** the active-set simulation is retired. Development and claims run
+on the exact kernel (ORGANISM_SPARSE=0), as 11.116 meant for claims. The numerics options stay in the code, off:
+the exact kernel never sets a large amplitude, so its explicit step meets no trap, and the rate step is not needed
+there (it would change every trajectory for nothing). The cost: development runs take 1.8x what the active-set ones
+did. The claims re-run owed by 11.144 is done on the exact kernel with the organism the next decision chooses
+(11.146).
+
+## 11.146 The recency window in the cue's own time (d376; built; a development screen committed before it runs)
+
+**Why.** 11.144: split_recent 84 (12 trials at DEPTH 6) took DEPTH 6 from 0.573 and 0.430 (as built, active-set) to
+0.880 and 0.820 (exact kernel, seeds 105 and 106). The window is the reward trace's leak time (split_recency "unit",
+11.103): a sure slot whose last reward is younger than it treats a failure as the context's (the sibling search,
+its row written), an older one as its own (its answer revised). A fixed time is 12 trials at DEPTH 1 and 3.4 at
+DEPTH 6. A fixed 84 is not the answer either: it would be 9.3 trials at DEPTH 8 and is a number fitted to one depth.
+What the guard asks is whether the slot still works NOW, in its cue's own time. It cannot simply count the cue's
+presentations: the Gate's R5 changes a rule after a long break (B's learning, about 576 presentations), and d346
+found that the stale trace is what keeps R5's revision failures from counting as the context's; a count would not
+see the break.
+
+**Built (organism.py `recency_period` N; None as built, every earlier run unchanged; filing.py resets).** Each slot
+keeps a slow unit, its USUAL GAP: at every learning presentation the slots in use that hear the cue as their own
+(key match at or above their acceptance bar) take the time since their cue's last presentation into an average at
+rate 1/N. The reward trace then leaks with time constant N usual gaps. A new slot starts at the as-built window (its
+gap set to SPLIT_RECENT / N presentations); a freed or merged slot starts again. N = 6: in d369's world a target cue
+recurs every 2 trials, so the window is 24 presentations at DEPTH 1 (as built, on average) and 84 at DEPTH 6
+(split_recent 84); in the Gate it stays well under R5's break. Smoke (studies/d376_recency/smoke_period.py, exact kernel, seed
+105): DEPTH 6, 128 trials: target slots' usual gap 14.6 presentations (expected 14; window 88), fillers 7.1 (7),
+contexts 48 (56; still converging); DEPTH 1, 384 trials: targets 3.9 (4; window 23), contexts 13.9 (16; window 84,
+where as built it is 24). The context cues' slots get a longer window than as built at every depth (they recur once
+in K trials): the K = 32 guard below is where that would show. Classification: a slow unit of the slot gated by its
+key's drive (substrate-ready; computed here, like the other slow units). With the option off the twin suite passes
+(tests/test_twin.py and test_harness_twin.py: 15 passed, 855 s): every earlier run is unchanged.
+
+**The screen (d376, development; studies/d376_recency: run_d376.sh from a snapshot, judge_d376.py; exact kernel,
+dev seeds 105-108).** X0 = d367's organism (FS4RXOST) as built; X1 = X0 + recency_period 6. X0's DEPTH 6 runs are
+11.144's probes (scratchpad knob_x.sh from b803b3f85, launched 11:49, copied in when done; the option's default is
+bit-identical, twin suite below). Every other run is made by run_d376.sh: X1 at DEPTH 6; both arms at DEPTH 8, 4
+and 2 (1x), at K = 32 (stage 2's world, PER_COMBO 512, 128 registers, bank 768) and K = 8; then the Gate (life and
+controls, d368's Gate configuration with each arm). The criteria (judge_d376.py, written now):
+- P1 (DEPTH 6): X1's targets >= 0.85 on at least 3 of 4 seeds, and X1's mean at least X0's + 0.10; on every X1 run
+  SHUFFLED and FROZEN <= 0.40, contexts and fillers >= 0.95.
+- P2 (DEPTH 8): reported.
+- G1: DEPTH 2: X1's targets >= 0.85 on 4 of 4; DEPTH 4: X1's mean at least X0's - 0.05; nulls, contexts and fillers
+  as P1 on every X1 run.
+- G2: K = 32, S32's lines on four seeds (targets >= 0.85 on 3 of 4, nulls <= 0.40, context cues >= 0.95, no
+  collapse, memories per target <= 16); K = 8, S8's lines (3 of 4). Judged on X1; X0 reported.
+- G3: the Gate: on each rung R1-R5, X1 passes on at least as many seeds as X0.
+A missing run is a miss. If P1 and G1-G3 hold, X1 goes to fresh seeds: the claims at DEPTH 6 and 8, and the stage-2
+suite, on the exact kernel (which is also 11.144's owed re-run). If P1 holds and a guard fails, the failure is traced
+first. If P1 fails, the window is not the range's lever and the next candidate is the surprise unit's leak
+(surprise_tau, d366: 8 presentations, the same fixed time that becomes a fraction of a trial at depth). The
+split_recent 84 runs at seeds 107 and 108 (11.144's probes, launched 11:49) are reported beside the screen.

@@ -1,0 +1,20 @@
+F1, the trap:
+  fx_base768_d6_107: homes 21, contexts 1.000, fillers 1.000, targets 0.906 -> holds
+  fx_sr84_d6_105: homes 26, contexts 1.000, fillers 1.000, targets 0.768 -> holds
+F1 HOLDS
+F2, DEPTH 2: mean |target - d369| 0.015 over 4 seeds
+    seed 105: target 0.997 (d369 0.987, |d| 0.010); contexts 1.000 fillers 1.000; seconds 1405 (d369 612)
+    seed 106: target 0.971 (d369 0.992, |d| 0.021); contexts 0.997 fillers 1.000; seconds 1389 (d369 601)
+    seed 107: target 0.992 (d369 0.979, |d| 0.013); contexts 1.000 fillers 1.000; seconds 1403 (d369 586)
+    seed 108: target 0.971 (d369 0.987, |d| 0.016); contexts 0.997 fillers 1.000; seconds 1425 (d369 604)
+F2, DEPTH 4: mean |target - d369| 0.110 over 4 seeds
+    seed 105: target 0.828 (d369 0.979, |d| 0.151); contexts 1.000 fillers 1.000; seconds 2376 (d369 1096)
+    seed 106: target 0.945 (d369 0.766, |d| 0.180); contexts 1.000 fillers 1.000; seconds 2337 (d369 1014)
+    seed 107: target 0.839 (d369 0.927, |d| 0.089); contexts 1.000 fillers 1.000; seconds 2306 (d369 985)
+    seed 108: target 0.964 (d369 0.943, |d| 0.021); contexts 1.000 fillers 1.000; seconds 2319 (d369 965)
+F3 (reported), DEPTH 6: mean |target - d369| nan over 0 seeds
+    seed 105: not run
+    seed 106: not run
+    seed 107: not run
+    seed 108: not run
+F2 FAILS

@@ -604,6 +604,17 @@ BOOST_SCOPES = ("lit", "own")
 #   rule, the Gate's revision) still open the gate; sporadic failures many presentations apart do not add up. d365's
 #   trace: the oldest cue is lost when its sure memories, rehearsed less than once per block late in the life, fail twice
 #   sporadically (median 29-38 recorded trials apart under born open) and the gate wipes them past relearning.
+# `recency_period` N (11.146; None as built): THE RECENCY WINDOW IN THE CUE'S OWN TIME. As built the reward trace leaks
+#   with a fixed time constant, SPLIT_RECENT presentations: 12 trials at DEPTH 1 of d369's history world but 3.4 at
+#   DEPTH 6, so at depth a sure slot's failure in a foreign context no longer counts as the context's and its answer is
+#   revised instead (11.144: split_recent 84 = 12 trials at DEPTH 6 took seed 105 from 0.573 to 0.880, 106 from 0.430
+#   to 0.820, exact kernel). With N, each slot keeps a slow unit, its USUAL GAP: the time between presentations of its
+#   own cue (a presentation whose key match reaches the slot's acceptance bar), averaged at rate 1/N; the trace leaks
+#   with time constant N usual gaps. In d369's world (two targets) a target cue recurs every 2 trials, so N = 6 gives
+#   24 presentations at DEPTH 1 (as built, on average) and 84 at DEPTH 6; in the Gate the window stays far shorter than
+#   the break before R5's revision (B's learning, about 576 presentations), so a changed rule still meets a stale
+#   trace (d346: that guard is what keeps R5's revision failures from counting as the context's). A pure count of own
+#   presentations would not see that break. Starts at the as-built window; a freed or merged slot starts again.
 # `read_exponent` (11.141; 1 as built): HOW LOUD EACH BELL IS HEARD. As built each bell is read through its loss
 #   channel, (1 - e^(-r)) / (1 - e^(-1)) for a bell of rate r per presentation (d318: fast bells loud, slow ones soft,
 #   so the context's influence falls with age as 1/age). With read_exponent a, each bell is read at that weight to the
@@ -961,6 +972,7 @@ class Organism:
     first_sure = False
     boost_scope = "lit"
     surprise_tau = None
+    recency_period = None
     read_exponent = 1.0
     strike_depression = 0.0
     strike_recovery = 50.0
@@ -997,7 +1009,8 @@ class Organism:
                  class_chord=0.0, readiness_echo=0.0, claim_bells=0.0, claim_center="slot",
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
-                 strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0):
+                 strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
+                 recency_period=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1194,6 +1207,11 @@ class Organism:
         if surprise_tau is not None and (evidence != "physical" or not surprise_tau > 0.0):
             raise ValueError("surprise_tau needs evidence 'physical' and a positive time (in presentations)")
         self.surprise_tau = None if surprise_tau is None else float(surprise_tau)
+        if recency_period is not None and (split_recency != "unit" or split_recent is None
+                                           or not recency_period > 0.0 or not context_weight > 0.0):
+            raise ValueError("recency_period needs split_recency 'unit', a split_recent time, context_weight > 0 and a "
+                             "positive number of periods")
+        self.recency_period = None if recency_period is None else float(recency_period)
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
@@ -1246,6 +1264,11 @@ class Organism:
             self.body.ctx_usual = np.zeros(self.body.registers)           # its usual match on rewarded trials
             self.body.reward_trace = np.zeros(self.body.registers)        # split_recency="unit" (11.103)
             self.body.reward_trace_t = np.zeros(self.body.registers)      # when each trace was last set (time units)
+            if self.recency_period is not None:                           # `recency_period` above
+                # each slot's usual gap between its cue's presentations (time units), first the as-built window / N
+                self.body.cue_period_init = self.split_recent * PRESENTATION_TU / self.recency_period
+                self.body.cue_period = np.full(self.body.registers, self.body.cue_period_init)
+                self.body.cue_heard_t = np.full(self.body.registers, np.nan)   # its cue's last presentation (time)
             self.substrate.context_outcome_rate = OUTCOME_CONTEXT_RATE
             self.substrate.context_length = self.context_weight * self.substrate.key_length
             self.substrate.bank_mean = np.zeros(self.bank, dtype=np.complex128)
@@ -1357,6 +1380,8 @@ class Organism:
         self._trial_cue = (np.atleast_2d(cue), np.atleast_2d(mask))
         rewarded = bool(is_rewarded(action))
         self._trials += 1
+        if self.recency_period is not None:                 # `recency_period` above: before any reading of the trace
+            self._hear_own_cue(cue, mask)
         accepted = self.last_search_accepted
         # who the outcome reaches (THE SLOW UNITS' ADDRESS above): the routed register, or every slot lit right now
         slots = self._outcome_address(int(register)) if accepted else []
@@ -1526,7 +1551,28 @@ class Organism:
     def _reward_recent(self, m):
         """Slot m's reward trace (split_recency "unit", 11.103), leaking in the trajectory's time, is above e^-1."""
         age = self.substrate.elapsed - float(self.body.reward_trace_t[m])
-        return float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau) > RECENCY_BAR
+        return float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau_of(m)) > RECENCY_BAR
+
+    def _recency_tau_of(self, m):
+        """The reward trace's time constant for slot m (time units): SPLIT_RECENT presentations as built; with
+        recency_period N, N of the slot's usual gaps between its cue's presentations."""
+        if self.recency_period is None:
+            return self._recency_tau
+        return self.recency_period * float(self.body.cue_period[m])
+
+    def _hear_own_cue(self, cue, mask):
+        """recency_period: every slot in use that hears the presented cue as its own (its key match at or above its
+        acceptance bar) updates its usual gap: the time since its cue's last presentation, averaged at rate 1 / N."""
+        f, body, now = self.filing, self.body, float(self.substrate.elapsed)
+        k = keys.all_key_matches(body.C, body, keys.cue_pattern(np.ravel(cue), np.ravel(mask).astype(bool)))
+        rate = 1.0 / self.recency_period
+        for m in np.flatnonzero(f.in_use):
+            if k[m] < f.acceptance_bar(int(m)):
+                continue
+            last = body.cue_heard_t[m]
+            if not np.isnan(last) and now > last:
+                body.cue_period[m] += rate * ((now - last) - body.cue_period[m])
+            body.cue_heard_t[m] = now
 
     def _slow_units_step(self, m, rewarded, cue, mask):
         """One slot's confidence and surprise through one outcome window (THE EVIDENCE GATE AS PHYSICS; THE SLOW UNITS'
@@ -1545,7 +1591,7 @@ class Organism:
             rate = CONF_RATE
             if getattr(self, "first_sure", False):          # `first_sure` above (d362): the reward's surprise
                 age = self.substrate.elapsed - float(self.body.reward_trace_t[m])
-                rho = min(1.0, float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau))
+                rho = min(1.0, float(self.body.reward_trace[m]) * math.exp(-age / self._recency_tau_of(m)))
                 rate = CONF_RATE + (self.sure_line - CONF_RATE) * (1.0 - rho)
             c_new, s_new = (1.0 - rate) * c + rate, 0.0
             getattr(self, "_hot", set()).discard(m)

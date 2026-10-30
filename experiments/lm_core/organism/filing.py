@@ -330,6 +330,8 @@ class Filing:
             body.context_success_n[merged] = 0
             if getattr(body, "reward_trace", None) is not None:
                 body.reward_trace[merged] = 0.0
+            if getattr(body, "cue_period", None) is not None:          # organism.py, recency_period
+                body.cue_period[merged], body.cue_heard_t[merged] = body.cue_period_init, np.nan
             if getattr(body, "ctx_w", None) is not None:
                 if getattr(self, "merge_rows", "keep") == "sum":      # a fold (organism.py, MERGED ROWS)
                     body.ctx_w[survivor] = body.ctx_w[survivor] + body.ctx_w[merged]
@@ -388,6 +390,8 @@ class Filing:
             self.body.context_success_n[m] = 0
             if getattr(self.body, "reward_trace", None) is not None:
                 self.body.reward_trace[m] = 0.0
+            if getattr(self.body, "cue_period", None) is not None:     # organism.py, recency_period: a new cue's gap
+                self.body.cue_period[m], self.body.cue_heard_t[m] = self.body.cue_period_init, np.nan
             if getattr(self.body, "ctx_w", None) is not None:
                 self.body.ctx_w[m] = 0.0
                 self.body.ctx_usual[m] = 0.0
