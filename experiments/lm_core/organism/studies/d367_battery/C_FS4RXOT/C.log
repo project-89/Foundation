@@ -1,0 +1,82 @@
+2026-10-29 16:05:40 part C C_FS4RXOT starting
+2026-10-29 16:05:40 started TW FS4RXOT_CBP same 105
+2026-10-29 16:05:42 started TW FS4RXOT same 105
+2026-10-29 16:05:44 started TW FS4RXOT_CBP other 105
+2026-10-29 16:10:57 started TW FS4RXOT other 105
+2026-10-29 16:10:59 started TW FS4RXOT_CBP same 106
+2026-10-29 16:11:01 started TW FS4RXOT same 106
+2026-10-29 16:16:25 started TW FS4RXOT_CBP other 106
+2026-10-29 16:16:37 started TW FS4RXOT other 106
+2026-10-29 16:16:39 started TW FS4RXOT_CBP same 107
+2026-10-29 16:21:52 started TW FS4RXOT same 107
+2026-10-29 16:22:04 started TW FS4RXOT_CBP other 107
+2026-10-29 16:22:06 started TW FS4RXOT other 107
+2026-10-29 16:27:19 started TW FS4RXOT_CBP same 108
+2026-10-29 16:27:21 started TW FS4RXOT same 108
+2026-10-29 16:27:33 started TW FS4RXOT_CBP other 108
+2026-10-29 16:32:36 started TW FS4RXOT other 108
+16 jobs, 0 already done, 16 to run, 3 workers
+done FS4RXOT_CBP_R64_W64_controls_103.json (47.2s)
+done FS4RXOT_CBP_R64_W64_controls_102.json (47.5s)
+done FS4RXOT_CBP_R64_W64_controls_101.json (49.4s)
+done FS4RXOT_R64_W64_controls_101.json (43.8s)
+done FS4RXOT_CBP_R64_W64_controls_104.json (44.6s)
+done FS4RXOT_R64_W64_controls_102.json (44.7s)
+done FS4RXOT_R64_W64_controls_104.json (44.3s)
+done FS4RXOT_R64_W64_controls_103.json (45.2s)
+done FS4RXOT_CBP_R64_W64_life_101.json (112.7s)
+done FS4RXOT_CBP_R64_W64_life_103.json (103.2s)
+done FS4RXOT_CBP_R64_W64_life_102.json (104.3s)
+done FS4RXOT_CBP_R64_W64_life_104.json (95.8s)
+done FS4RXOT_R64_W64_life_101.json (97.5s)
+done FS4RXOT_R64_W64_life_102.json (100.0s)
+done FS4RXOT_R64_W64_life_103.json (97.5s)
+done FS4RXOT_R64_W64_life_104.json (90.8s)
+summary (mean [min-max] over seeds):
+  FS4RXOT controls                   4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.219 [0.167-0.257]
+  FS4RXOT life                       4 seeds  A_after_A 0.995 [0.979-1.000]  A_after_B 0.998 [0.993-1.000]
+  FS4RXOT_CBP controls               4 seeds  frozen_A 0.243 [0.215-0.278]  shuffled_A 0.269 [0.215-0.306]
+  FS4RXOT_CBP life                   4 seeds  A_after_A 0.991 [0.986-0.993]  A_after_B 0.998 [0.993-1.000]
+== FS4RXOT_CBP
+== FS4RXOT_CBP ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [0.99, 0.99, 0.99, 0.99] after restart [0.99, 0.99, 0.99, 1.0] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [0.99, 1.0, 0.98, 1.0] A after B [1.0, 1.0, 1.0, 0.99]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.01, 0.02, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.01, 0.04, 0.14, 0.45] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.26, 0.31, 0.29, 0.22] shuffled B [0.17, 0.33, 0.15, 0.24]
+== FS4RXOT
+== FS4RXOT ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 3/4 seeds pass -> fails
+  life: A [1.0, 0.98, 1.0, 1.0] after restart [0.98, 0.98, 0.99, 1.0] reset ctrl [0.26, 0.24, 0.19, 0.19]
+        B [1.0, 1.0, 0.99, 0.99] A after B [1.0, 1.0, 1.0, 0.99]
+        revise new [1.0, 0.0, 1.0, 0.96] others [0.0, 0.0, 0.01, 0.01] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.5, 0.0, 0.0]
+        chain in life direct [0.22, 0.03, 0.14, 0.58] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.25, 0.22, 0.23, 0.28] shuffled A [0.17, 0.26, 0.21, 0.24] shuffled B [0.23, 0.22, 0.25, 0.19]
+== the rule (DESIGN 11.138, d353's lines)
+== the transfer world, K = 8, seeds [105, 106, 107, 108]
+  FS4RXOT_CBP same: A 0.984 1.000 0.995 0.995; B trained 0.979 1.000 1.000 0.990; B held 0.917 0.969 0.927 0.729
+  FS4RXOT_CBP other: A 0.995 0.984 0.958 0.984; B trained 0.990 1.000 0.990 1.000; B held 0.125 0.198 0.188 0.094
+  FS4RXOT same: A 0.995 1.000 1.000 1.000; B trained 0.990 1.000 1.000 1.000; B held 0.333 0.292 0.354 0.385
+  FS4RXOT other: A 0.990 0.990 0.995 0.995; B trained 1.000 1.000 0.979 1.000; B held 0.260 0.250 0.260 0.240
+  claim arm same nulls on B held: shuffled 0.21 0.30 0.24 0.24, frozen 0.23 0.27 0.28 0.26
+  same - other: +0.79 +0.77 +0.74 +0.64; mean other 0.151; claim - without: +0.58 +0.68 +0.57 +0.34
+== the Gate, the same seeds
+  FS4RXOT_CBP: R1-R5 [4, 4, 4, 4, 4]/4, A after B min 0.993, hops min 1.000, largest control 0.326
+  FS4RXOT: R1-R5 [4, 4, 4, 4, 3]/4, A after B min 0.993, hops min 1.000, largest control 0.292
+    C1 same B held >= 0.60 on >= 3/4: HOLDS
+    C2 same - other >= 0.30 on >= 3/4, mean other < 0.25: HOLDS
+    C3 same A >= 0.95 and B trained >= 0.90 on >= 4/4: HOLDS
+    C4 same shuffled and frozen B held <= 0.40 every seed: HOLDS
+    C5 claim - without, same B held >= 0.20 on >= 4/4: HOLDS
+    C6 Gate no harm: HOLDS
+ALL CLAIMS HOLD
+2026-10-29 16:45:15 part C C_FS4RXOT finished

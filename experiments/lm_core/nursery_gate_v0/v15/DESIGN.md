@@ -13269,3 +13269,36 @@ G 481-488. The claims are 11.135's, unchanged:
 - E8's R5: holds. A changed rule fails on consecutive trials, 1-2 presentations apart, where the leak takes about 0.1
   of the surprise.
 - C1-C6: as d363's FS4RXO, all hold.
+
+**d367 OUTCOME (15:27-17:09; run-106c58ac4; judged once as committed; studies/d367_battery: E.log, d367.log, results_E,
+C_<arm>/; the seed-106 diagnostic traces archived in trace-archive/d367). BOTH ARMS QUALIFY: E1-E8 hold for FS4RXOT
+and FS4RXOST, and both meet C1-C6. By the rule FS4RXOST is CHOSEN (studies/d368_fresh/decision_d367.json, "shared":
+true), so d368 runs Parts S, C and G.**
+
+| arm (seeds 105-108) | K = 32 targets (mean) | first, last eighth (means) | largest last-eighth drop from best (E4's line 0.10) | memories per target; multi-lit share | Gate R1-R5; A after B min |
+|---|---|---|---|---|---|
+| FS4RX (d359) | 0.880 0.894 0.719 0.896 (0.847) | 0.50, 0.88 | 0.09 (seed 106) | 7-9; 0.06-0.07 | 4 4 4 4 4; 0.986 |
+| FS4RXO (d363) | 0.889 0.841 0.858 0.878 (0.866) | 0.57, 0.89 | 0.10 (seed 106; E4 fails) | 8-9; 0.07-0.13 | 4 4 4 4 3; 0.993 |
+| FS4RXOT | 0.938 0.923 0.721 0.896 (0.870) | 0.68, 0.91 | 0.08 (seed 107) | 7-9; 0.10-0.11 | 4 4 4 4 3; 0.993 |
+| FS4RXOST | 0.876 0.979 0.986 0.939 (0.945) | 0.74, 0.95 | 0.07 (seed 105) | 7-9; 0.10-0.13 | 4 4 4 4 4; 0.993 |
+
+Every other line holds with room: K = 32 nulls 0.23-0.26; K = 8 0.971-1.000; stage 2's world 1.000 (P/Q 1.000, nulls
+at most 0.573); the Gate's hops 1.000 and controls at most 0.410. Part C (claim bells against the arm without):
+- FS4RXOST: same B held out 0.865 0.875 0.875 0.917 against 0.323-0.469 without; other 0.125-0.229 (mean 0.177). Both
+  Gates R1-R5 4/4, A after B min 1.000 and 0.993.
+- FS4RXOT: same B held out 0.917 0.969 0.927 0.729 against 0.292-0.385 without; other 0.094-0.198 (mean 0.151). Gate
+  R1-R5 4/4, A after B min 0.993.
+
+**Readings.**
+- At 32 contexts per cue FS4RXOST is the best arm of the X family on these seeds. It learns faster (first eighth 0.74
+  against FS4RX's 0.50) and ends higher (last eighth 0.95 against 0.88), every last eighth within 0.07 of its best.
+- The duplicates remain: 7-9 memories per target, as before. Born open's higher co-lighting stays (multi-lit 0.10-0.13
+  against FS4RX's 0.06-0.07). The largest dips (0.07, 0.08) are below FS4RXO's 0.10, which on four seeds is within
+  noise. The lottery is a fresh question: d368's S32.
+- The Gate's revision rung holds with the leak, as expected: R5 4/4 (FS4RXOST) and 3/4 (FS4RXOT, as FS4RXO without
+  it).
+- Retention: A after B is at least 0.993 in Part E and 0.993-1.000 in Part C's Gates. FS4RX had 0.986 here, and the
+  fresh runs missed narrowly (d360: C6 0.972, C4 0.979). Development only.
+- Part C: the claim bells transfer in both arms, as in d363.
+
+Next: d368 as written above, on seeds never run (S 461-468, C 471-478, G 481-488), one queue at cap-d368.
