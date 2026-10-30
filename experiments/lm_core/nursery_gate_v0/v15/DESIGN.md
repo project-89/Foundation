@@ -14213,3 +14213,14 @@ half (two follow the last filler), the contexts barely (1 - 1/8); in a stream of
 small. SCAFFOLD for the test (a computed pointer to the last home); the physical form would be a learned coupling
 from the bank's most recent strike to each slot's channel (expectation suppression). Committed with the twin suite
 and a smoke (studies/d376_recency/smoke_wgate.py) running beside the first probes; recorded below as they fall.
+
+**11.146, the averaging rows FAIL (16:09; development, one seed; probes/ra_*.json, run_oracle2.sh).** The same
+quarter-budget probe (DEPTH 8, seed 105, X1, PER_COMBO 96, exact) with row_average 0.02: with the oracle gate (eps 0)
+the targets reach 0.286 (by eighth 0.25, 0.23, 0.22, 0.24, 0.27, 0.29, 0.26, 0.31) against 0.557 without averaging;
+without the gate 0.247 against 0.266. Contexts and fillers 1.00, nulls <= 0.245 in both. The averaging erases the
+oracle's gain. What changed with it: recruits of existing slots 119 -> 340 (oracle) and 55 -> 430 (no gate), new
+recruits 9 -> 4 and 43 -> 3, slots in use 31 -> 24 and 64 -> 23. The sibling search keeps re-recruiting slots whose
+rows no longer move: a row that has made 50 writes steps 0.02, and the row's target is not stationary while the
+search reassigns homes (RowAveraging's scope: a stationary target; the theorem is not wrong, its premise is false
+here). Not pursued in this form; the learned gate + row_average probe (wgra) was stopped at launch as moot
+(stop_wgra.sh). A later form would restart a row's count when its home's assignment changes, not only at birth.
