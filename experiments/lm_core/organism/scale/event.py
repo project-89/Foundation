@@ -279,13 +279,17 @@ def bring_bells(eo, ids=None):
     eo.bell_clock[ids] = eo.bank_clock
 
 
-def onset_gains(eo):
+def onset_gains(eo, read_floor=None):
     """organism._gain_onset, gain_rule "bar": every slot's held input gain from the bells at the cue's onset. Returns the
-    per-unit gains (H,) and the slots whose gain is not neutral."""
+    per-unit gains (H,) and the slots whose gain is not neutral. read_floor (None: as built): an option of
+    thresholds.py, a (Q,) floor in reading units; each bell's reading is soft-thresholded at it before the
+    normalization (a bell within its floor reads exactly 0)."""
     bring_bells(eo)                                            # O(bank): every bell up to date
     amp = np.abs(eo.bells)
     a = eo.context_read * (amp - eo.amp_mean)
     eo.amp_mean = eo.amp_mean + (amp - eo.amp_mean) / CONTEXT_ADAPT
+    if read_floor is not None:                                 # thresholds.py, option (c)
+        a = np.sign(a) * np.maximum(np.abs(a) - read_floor, 0.0)
     norm = float(np.linalg.norm(a))
     a = a / norm if norm > 0.0 else a
     match = np.zeros(eo.R)
@@ -322,9 +326,10 @@ RECALL_PHASE = Phase()
 
 
 def run(eo, regs, steps, ph: Phase, gains, cue=None, mask=None, target=None, E=None, frozen=None, ff_gain=FF_GAIN,
-        record_every=0, steps_before=0, ff_floor=FF_FLOOR):
+        record_every=0, steps_before=0, ff_floor=FF_FLOOR, stepper=None):
     """Run `steps` steps of the step loop on registers `regs` (sorted), every other register and its bells untouched.
-    Returns the records (records, n_units of the run) and the tuned hidden units (global indices)."""
+    Returns the records (records, n_units of the run) and the tuned hidden units (global indices). stepper (None:
+    dynamics._steps): a callable with _steps' keyword arguments and result (thresholds.py's gated feedback)."""
     W, P, R = eo.W, eo.P, eo.R
     regs = np.asarray(regs, dtype=np.int64)
     Rs = regs.size
@@ -409,7 +414,7 @@ def run(eo, regs, steps, ph: Phase, gains, cue=None, mask=None, target=None, E=N
         a["noise"] = eo.rng.standard_normal((c, 2, 1, n_s))
         a["bank_noise"] = (eo.bank_rng.standard_normal((c, 2, 1, Qs)) if not ph.hold else np.zeros((1, 2, 1, 1)))
         a["steps_before"], a["n_recorded"] = steps_before + done, n_recorded
-        n_recorded = dynamics._steps(**a)
+        n_recorded = (dynamics._steps if stepper is None else stepper)(**a)
         done += c
     eo.state[sim] = a["state"][0]
     if not ph.hold:
@@ -548,10 +553,12 @@ class Presenter:
     (SPARSE_MATCH by default; at large R a scale-aware floor keeps chance matches out, see REPORT.md)."""
 
     def __init__(self, eo: EventOrganism, mode="event", floor=SPARSE_MATCH, top=SPARSE_TOP, ff_floor=FF_FLOOR,
-                 mean_field=True, probe=False):
+                 mean_field=True, probe=False, stepper=None, read_floor=None):
         self.eo, self.mode, self.floor, self.top, self.ff_floor = eo, mode, floor, top, ff_floor
         self.mean_field = mean_field          # False: the quiet registers do not push the senses (sparse_mean_field)
         self.probe = probe                    # record the senses' amplitude, E and the powered count per window
+        self.stepper = stepper                # thresholds.py's options (None, None: as built): the step loop called
+        self.read_floor = read_floor          # by run, and the onset reading's per-bell floor (onset_gains)
         self.probe_log = []
         self.log = []
         self.timers = {}
@@ -666,7 +673,7 @@ class Presenter:
         if self.mode == "dense":
             regs = np.arange(eo.R)
             recs, sim, changed = run(eo, regs, steps, ph, gains, cue, mask, target, frozen=frozen,
-                                     record_every=record_every, ff_floor=self.ff_floor)
+                                     record_every=record_every, ff_floor=self.ff_floor, stepper=self.stepper)
             self._t("stepping", t0)
             self.log.append((steps, eo.R))
             if self.probe:
@@ -682,7 +689,7 @@ class Presenter:
             regs = self._active(None)
             t1 = time.perf_counter()
             recs, sim, changed = run(eo, regs, steps, ph, gains, cue, mask, target, frozen=frozen,
-                                     record_every=record_every, ff_floor=self.ff_floor)
+                                     record_every=record_every, ff_floor=self.ff_floor, stepper=self.stepper)
             self._t("stepping", t1)
             self._thermalize(regs, steps)
             self.prev_quiet = None
@@ -707,7 +714,7 @@ class Presenter:
             self._t("quiet", t1)
             t1 = time.perf_counter()
             recs, sim, changed = run(eo, regs, steps, ph, gains, cue, mask, target, E=E, frozen=frozen,
-                                     record_every=record_every, ff_floor=self.ff_floor)
+                                     record_every=record_every, ff_floor=self.ff_floor, stepper=self.stepper)
             self._t("stepping", t1)
             quiet = np.ones(eo.H, dtype=bool)
             quiet[units] = False
@@ -748,7 +755,7 @@ class Presenter:
         self.n_passes = 0
         self.prev_quiet = None
         t1 = time.perf_counter()
-        gains, deviating = onset_gains(eo)
+        gains, deviating = onset_gains(eo, read_floor=self.read_floor)
         self._t("onset", t1)
         self.window(GAP, GAP_PHASE, gains, deviating, None, None)
         self.race_start = True
