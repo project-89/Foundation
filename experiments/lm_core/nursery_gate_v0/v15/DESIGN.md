@@ -13333,3 +13333,60 @@ bells for the shared context.
 - One-shot learning: a new cue's first block is 0.30-0.39 (chance 0.25; the control 0.15-0.29).
 - Stable duplicates: 7-9 memories per target remain at 32 contexts, and the last-quarter drifts (seed 463: 0.93 to
   0.89) are the lottery's.
+
+## 11.139 Michael's sequences: how far back can the deciding item be? (d369; a sweep, development; committed before it runs)
+
+**The question (Michael, 2026-10-29): "How long of a sequence can it do? And can it differentiate A=>B=>C=>D from
+X=>B=>C=>Y?"** There are two lengths.
+- Chain length: stepping through stored memories, each answer cueing the next. The Gate's R6 has two steps (hops 1.000
+  in d367 and d368). Longer chains are untested.
+- History depth: how far back two sequences can differ and still be told apart. Every world so far asks for one item
+  back (stage 2: a context, then the target). Michael's example asks for two: at C the item before is B in both
+  sequences, and only A or X, two back, decides.
+
+What is known:
+- The bank can hold that history. In d301b a trained linear readout told two histories apart from the log bank at the
+  organism's temperature 4 items back at 0.87 (8 back 0.64, 16 back chance).
+- Whether the organism's learning uses it, through rows keyed by the bank (5b's conjunctive keys, which stage 2's
+  context gain is), is untested past one item.
+5b's test ("Michael's sequences") runs here as a sweep over the depth.
+
+**d369 (studies/d369_history: history_world.py, run_d369.sh, judge_d369.py).**
+- The world: d326's K = 8 world with DEPTH - 1 shared fillers between the context and the target: context, s_1, ...,
+  s_{DEPTH-1}, target. The K = 8 world has contexts k -> class k mod 4 and T = 2 targets, each with its own permutation
+  of the actions over the classes.
+  - The fillers are the same items in the same order on every trial, each with its own fixed action. So the target's
+    answer depends on the item DEPTH back and on nothing nearer.
+  - DEPTH 2 is Michael's case: A, B, then C's answer set by A.
+- DEPTH 1 2 3 4 6 8 on seeds 105-108, PER_COMBO 384 (the battery's K = 8 line), every item learned from reward.
+- The organism: d367's chosen arm (FS4RXOST, decision_d367.json), without claim bells, as the battery's K = 8 line.
+- The nulls:
+  - at evaluation, d326's two: SHUFFLED (the bank's state before each target replaced by one recorded before another
+    target) and FROZEN (their mean);
+  - the no-history learner at DEPTH 2: the organism without the context (context_weight 0), and so without every option
+    that rides on it, keeping the arm's two mechanisms that need none (born open, the leak). The context options read
+    the context's own state: first sure and the sibling recency read the reward trace, and the failure row writes a
+    gain row. A memory per target that ignores the history scores at most 1/4.
+- Step 0: DEPTH 1 must reproduce context_world_k.py exactly (a short run, per_combo 4). Tested before commit: the
+  world builds at each depth, and short runs at DEPTH 3 (the arm) and DEPTH 2 (the no-history learner) complete.
+- Cap 8, under the power guard, about an hour.
+
+**The readings, written before the run.**
+- H1, Michael's case: at DEPTH 2 the targets reach 0.85 on at least 3 of 4 seeds, with SHUFFLED and FROZEN at most
+  0.40 on each of those seeds, and the no-history learner at most 0.40 on every seed.
+- H2, the horizon: the largest DEPTH such that it and every smaller DEPTH swept meet H1's organism lines. Reported, with
+  no line.
+
+**Expected.**
+- DEPTH 1: as the battery (0.97-1.00; nulls about 0.25).
+- DEPTH 2: holds. A's trace sits in the 1/3 and slower bells (exp(-2/3) and exp(-2/9) of a strike), and the filler adds
+  the same part on every trial.
+- The horizon: 2-4. d301b's readout reached 4 for two histories. Here the learner must tell four classes apart, and
+  the shared fillers add a common part to every reading that the rows may soak up (the gap's generalist thrash, 11.133).
+  Past the horizon the targets fall toward 1/4.
+
+**What follows.**
+- If H1 holds: a fresh-seed run of DEPTH 2 and the horizon depth. Then the literal sequences (an item that is both a
+  decider and a filler: A->B->C->D, Z->A->B->Y) and the generative run: given only A, the organism runs A->B->C->D on its
+  own answers re-entering (R6's beat repeated).
+- If the horizon is short: a trace of the rows' weight on the bank's rates, before any new mechanism.
