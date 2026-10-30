@@ -14118,7 +14118,7 @@ first. If P1 fails, the window is not the range's lever and the next candidate i
 (surprise_tau, d366: 8 presentations, the same fixed time that becomes a fraction of a trial at depth). The
 split_recent 84 runs at seeds 107 and 108 (11.144's probes, launched 11:49) are reported beside the screen.
 
-**11.146, Lean (12:35; Foundation/Rung0_Substrate/CueTimeWindow.lean, standalone like CenteredReading; Mathlib only,
+**11.146, Lean (12:15; Foundation/Rung0_Substrate/CueTimeWindow.lean, standalone like CenteredReading; Mathlib only,
 standard axioms, checked with #print axioms).** The window's properties, as the organism builds them: the trace is
 above e^-1 exactly while the age is below N usual gaps (trace_recent_iff); under a steady gap the usual gap converges
 to it from any start (est_const_tendsto); stretching every gap, the start and the reward's age by any c > 0 leaves
