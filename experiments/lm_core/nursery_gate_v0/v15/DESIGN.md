@@ -14225,7 +14225,7 @@ search reassigns homes (RowAveraging's scope: a stationary target; the theorem i
 here). Not pursued in this form; the learned gate + row_average probe (wgra) was stopped at launch as moot
 (stop_wgra.sh). A later form would restart a row's count when its home's assignment changes, not only at birth.
 
-**11.146, Lean: OscillatorReach (16:40; standalone, Mathlib + Foundation.Meta, TraceInformation's model restated word for
+**11.146, Lean: OscillatorReach (16:19; standalone, Mathlib + Foundation.Meta, TraceInformation's model restated word for
 word; standard axioms only).** The scaling question (millions of oscillators: what do they buy for memory?), asked in
 the crowding-free case GatedWriteReading leaves. reach_le_power / reach_le_count: a medium of N independent modes
 (couplings at most c0) reads a cue at delay t with Fisher information I only if t <= N c0^2 tau^2/(2 e T I), whatever
