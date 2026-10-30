@@ -14148,3 +14148,7 @@ hears as its own, or anything about learning; d376 tests that.
   the compiled loop, a different stream: not bit-identical) and 11.115's reaction-time window (about 42% of steps
   come after the race is settled; a model change). Both would be new kernels, validated in distribution, since a
   seed's outcome at depth is not reproducible under any numerics change (11.145).
+- split_recent 84 at DEPTH 6, exact kernel, all four development seeds (11.144's probes; the reference beside d376,
+  not d376's X1): 0.880, 0.820, 0.872, 0.875 (mean 0.862; >= 0.85 on 3 of 4) against X0 0.505, 0.695, 0.648, 0.641
+  (mean 0.622): +0.375, +0.125, +0.224, +0.234. Nulls <= 0.27, contexts and fillers 1.00 on every run; training's
+  last eighth 0.72-0.89.
