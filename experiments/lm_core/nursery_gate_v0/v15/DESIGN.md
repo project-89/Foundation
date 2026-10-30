@@ -13879,3 +13879,34 @@ Every null at most 0.27. Training at 8 back was still rising at the end. Running
 inverse of its signal's share, so the training a depth needs should grow about as D^(2a) (as the measured shares:
 x3 from DEPTH 4 to 6, x6.6 to 8; as D^2: x2.25 and x4). DEPTH 4 reaches the line at 1x on 3 of 4 seeds: so DEPTH 6
 would need about 2-3x and DEPTH 8 about 4-7x. The 2x runs agree in direction (DEPTH 6 seed 106 at 0.82 with 2x).
+
+**Results that fell after the writing above (07:23-07:47).**
+
+| | 1x (d369) | 2x | 4x | training's last eighth (2x / 4x) |
+|---|---|---|---|---|
+| DEPTH 6, seed 105 | 0.573 | 0.586 | 0.417 | 0.78 / 0.47 |
+| DEPTH 6, seed 106 | 0.430 | 0.823 | running | 0.79 / - |
+| DEPTH 6, seed 107 | 0.766 | 0.242 (collapsed) | - | 0.24 / - |
+| DEPTH 6, seed 108 | 0.688 | 0.703 | - | 0.79 / - |
+
+Nulls at most 0.26. The reading above is not borne out at DEPTH 6: twice the training lifts one seed of four (106),
+leaves two where they were (105, 108: the training curve reaches 0.78-0.79 but the frozen evaluation stays at 1x's
+level), and breaks one (107); four times the training is worse than 1x on seed 105 (0.417; its curve rose to 0.52 in
+the first quarter and then swung between 0.29 and 0.50).
+
+What the failing runs share: the bank fills. Seed 107 at 2x: training rose to 0.49 by the fourth eighth, then every
+cue (contexts, fillers and targets) fell to chance at once; at the end ONE register (46) is the home of all 15 cues,
+63 of 64 registers are in use, 229 recruitments found no room, no register was ever freed (no evictions; merge off in
+this world). The same signature as split_recent 84 above (one home for every cue, 62 in use, 233 with no room). Seed
+105 at 4x: 64 in use, 1,736 recruitments with no room, no takeover (contexts 1.00) but no convergence. avoid_scope
+"family" on seed 106 (1x): 0.495 (as built 0.430), 63 in use, 179 with no room. At 1x as built the bank is not full:
+37-60 in use (seed 105: 60, with 81 recruitments finding no room). The exploration at depth (11.143 OUTCOME: 20-27 registers tried per target) recruits
+registers it never gives back, and more training spends more of them. So the training budget is not an independent
+lever while the bank only fills; the next question is the bank's economy (freeing the explorers that lost), not the
+reading. The flag-trace mismatch (in_use_cache_mismatch) is not the cause: it is also high in runs that stayed healthy
+(2x seed 105: 45,682 of 86,016 checks; DEPTH 8 seed 106: 79,542), and zero at DEPTH 1-4.
+
+In progress: a bit-identical replay of seed 107 at 2x with read-only hooks on every presentation (scratchpad
+trace_mono.py; the routed register, the item, the in-use flags, key-trace sizes, context-row norms and confidence), to
+find when register 46 began to win every race and why. DEPTH 6 4x seed 106, DEPTH 8 4x (105, 106) and 8x (106) are
+still running.
