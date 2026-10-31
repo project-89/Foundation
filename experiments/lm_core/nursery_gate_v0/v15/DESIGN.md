@@ -15512,3 +15512,11 @@ precursor. K = 32 seed 105 (11.159) is a different signature: training holds 0.9
 probe_trace.py: every home checked against B8's) saves the whole organism at trials 4100, 4140 and 4149 position 6, so
 the lock-in can be dissected presentation by presentation and fixes tried from that state (a saved organism continues
 exactly: tested).
+
+**11.155 (c), B7: seed 106's full training holds (16:47; development).** write_gate "bells", X1 + POOL, DEPTH 16, seed
+106, PER_COMBO 384: 0.883 (nulls 0.224, 0.242); training by eighths 0.60, 0.80, 0.78, 0.78, 0.88, 0.88, 0.81, 0.88
+(no fall); no lock-in (no trial with three or fewer distinct homes). By 11.155 (c)'s lines (fall at most 0.10, the
+evaluation at least 0.80) B7 PASSES. So the physical gate's long training: seed 105 holds (B6, 0.917), seed 106
+holds (B7, 0.883), seed 107 locks in at trial 4149 (B8, 11.155 (d)). The place-judge run J1 (seed 105, full) shows
+no lock-in either. The lock-in is one event in one of three seeds; its mechanism is being dissected from the
+checkpoint.
