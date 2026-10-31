@@ -15367,3 +15367,27 @@ theorem for EP with a moving (unheld) bank; whether the bells could join the ene
 exchange: then EP and a CLR-like rule could train the context memory itself); the bank's information under repeated
 strikes with per-band habit clocks; the pooled reading's efficiency against the bank's total information; and a
 thermodynamic account of memory (free energy spent per bit kept).
+
+## 11.162 Bells that ring: a phase clock in every slot (design; built as options, off by default; 14:24)
+
+**Why.** 11.161: between strikes the bells do not rotate, so a strike's age is held in amplitude only (log
+resolution), and the last item's echo and the one before it look alike. 11.155's B5 fails at DEPTH 32 on exactly that
+aliasing (the fast-bell expectation cannot tell lag 1 from lag 2, every filler leaks about 0.07, and 31 fillers swamp
+the context). An oscillator's natural clock is its phase.
+
+**The design.** Each bell gets a frequency: dz/dt = (-r_b + i omega_b) z + g (v - z) + noise (`bell_omega`, one angular
+frequency per band in radians per time unit; the rotation applied exactly, z <- z e^{i omega_b dt}, after each step;
+held with the bank during the EP windows; the reading, which uses |z|, is unchanged). A strike pulls every bell of the
+slot toward the same phase (v, the slot's phase at the ceiling), so afterwards two bells of the same slot with
+different frequencies drift apart in phase exactly as (omega_0 - omega_1) tau: each slot carries its own clock, with no
+external reference. The physical gate's expectation (`gate_phase`) then reads complex features q_i = f_i e^{i(arg
+z_0,i - arg z_1,i)} (the fastest bell's excess, turned by the slot's own phase clock): with a quarter turn per
+presentation of free time, lag 1 and lag 2 arrive in quadrature, and the delta rule on the complex coupling S
+(expectation Re(q S), step S <- S + rate conj(q) (e_home - Re(q S))) can predict the next item from the last echo
+without the previous one's interference. Physics: the bells become true underdamped oscillators (substrate); the
+gate's coupling stays a plastic bell-to-channel coupling.
+
+**Plan.** Kernel option (bit-identical when off; the twin suite), a smoke, then the test that matters: DEPTH 32 with
+the phase-told gate against B5 (0.302) and the scaffold (0.693), after 11.158 (b)'s S1 has reported. Owed in Lean: the
+relative phase law (two bells struck together drift apart as (omega_0 - omega_1) tau) and its diffusion limit
+(MemoryKernel's D = T/|z|^2 integrated over the fading amplitude).
