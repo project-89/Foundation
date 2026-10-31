@@ -510,7 +510,9 @@ ROW_RULES = ("rewarded", "contrastive", "delta")
 #   as foreign, spares won those contexts, and the 32 context cues held 92 memories).
 ROW_FAILS = ("all", "sure")
 WRITE_GATES = (None, "successor", "successor_distinct", "bells")
-PLACE_JUDGES = (None, "answer", "all")
+PLACE_JUDGES = (None, "answer", "all", "relative")
+FAILURE_CREDITS = (None, "winner", "race")
+PLACE_MARGIN = 0.10       # place_judge "relative" (11.160): how much better another answerer's place must match
 PLACE_RATE = 0.1          # `place_judge` (11.156): the place prototype's and usual cosine's step per success
 PLACE_MIN = 8             # ... successes before a slot is judged (and can recognize a place)
 PLACE_SD_FLOOR = 0.05     # ... the smallest spread of the usual cosine it divides by
@@ -658,6 +660,20 @@ BOOST_SCOPES = ("lit", "own")
 #   loudest echo (the last home) leads and the previous-but-one home's echo stops sharing the prediction (11.155:
 #   at the first filler that sharing, with the previous target's echo also predicting a random context, left the
 #   channel at 0.24-0.28). q -> infinity is the successor rule exactly.
+# `failure_credit` (11.160; None as built; evidence_address "lit", row_rule "delta"): WHO A FAILURE CHARGES. As built a
+#   failure reaches every slot lit at the outcome: each one's confidence and surprise, the answer cut (write_target
+#   "lit"), and with row_rule "delta" each sure, recently rewarded slot's row is driven toward -1 on the trial's reading.
+#   The race's runner-up is often still lit, and when another home stole its trial that reading is its own place: one
+#   step at row_rate 0.5 takes a row match of +0.8 to about -0.1, so the owner loses its next own trial twice as often
+#   (11.156 (c): losses beget losses). "winner": a failure charges only the routed winner (its slow units, its row, its
+#   answer); the other lit slots are left as they were. "race": also each other lit slot m moves toward +1 on the
+#   reading by its share p_m of the lit slots' power, W_m <- W_m + row_rate p_m (1 - W_m.a) a: the race's own credit
+#   rule (REINFORCE: the log-probability gradient of the chosen slot is 1[m won] - p_m, times a negative reward), so a
+#   stolen trial repairs the victim instead of wounding it. Rewards are as built. Physics: the reward broadcast acts on
+#   each slot's eligibility, its share of the race at the outcome.
+# place_judge "relative" (11.160): at the winner's failure, spared (h_place 0) when a judged slot of the cue's family
+#   matches the reading better than the winner by PLACE_MARGIN (cosines to the place prototypes): someone else's place,
+#   by comparison rather than by the winner's own spread; otherwise charged as built.
 # `place_judge` (11.156; None as built; needs context_mode "gain" and evidence "physical"): THE FAILURE'S PLACE, JUDGED
 #   APART FROM THE ROW. 11.114's home-gated failure judges whether a failure happened at the slot's home by the same row
 #   that chose the slot, so a fooled row (the slot won another class's trial because its row matched there) is judged at
@@ -1083,6 +1099,7 @@ class Organism:
     write_gate = None
     place_judge = None
     gate_sharpness = None
+    failure_credit = None
     bank_copies = None
     succ_rate = 0.2
     write_floor = 0.0
@@ -1133,7 +1150,7 @@ class Organism:
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
-                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None, gate_sharpness=None,
+                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None, gate_sharpness=None, failure_credit=None,
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
                  read_value="hard", read_pool_prior=0.0, recency_break=None):
         if selection not in ("screen", "physical"):
@@ -1359,6 +1376,9 @@ class Organism:
         if gate_sharpness is not None and (write_gate != "bells" or not float(gate_sharpness) > 0.0):
             raise ValueError("gate_sharpness needs write_gate 'bells' and a positive exponent")
         self.gate_sharpness = None if gate_sharpness is None else float(gate_sharpness)
+        if failure_credit not in FAILURE_CREDITS or (failure_credit is not None and evidence_address != "lit"):
+            raise ValueError(f"failure_credit must be one of {FAILURE_CREDITS} (needs evidence_address 'lit')")
+        self.failure_credit = failure_credit
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
@@ -1550,6 +1570,15 @@ class Organism:
         accepted = self.last_search_accepted
         # who the outcome reaches (THE SLOW UNITS' ADDRESS above): the routed register, or every slot lit right now
         slots = self._outcome_address(int(register)) if accepted else []
+        losers, shares = [], {}
+        if getattr(self, "failure_credit", None) is not None and accepted and not rewarded:   # (11.160)
+            losers = [m for m in slots if m != int(register)]
+            if self.failure_credit == "race" and losers:
+                first, per = self.body.first_hidden, len(self.body.register_units(0))
+                power = (np.abs(self.substrate.state[0, first:]) ** 2).reshape(-1, per).sum(axis=1)
+                total = float(sum(power[m] for m in slots)) or 1.0
+                shares = {m: float(power[m]) / total for m in losers}
+            slots = [int(register)]
         self._outcome_slots = slots
         gain = self.context_weight > 0.0 and getattr(self, "context_mode", "drive") == "gain"
         if self.context_weight > 0.0 and accepted and not gain:
@@ -1578,6 +1607,10 @@ class Organism:
                     # failure depression (CONTEXT_LEARNINGS above): the memory that answered moves away from this context
                     self._context_write(m, -self.context_depression * c_before[m])
                     self.filing.count_event("context_depressions")
+        if shares:                                          # `failure_credit` "race" above (11.160)
+            for m in losers:
+                self._gain_write(m, 1.0, rate_scale=shares[m])
+                self.filing.count_event("loser_repairs")
         if getattr(self, "recency_break", None) == "clip" and self._recency_pending:   # `recency_break` above (11.152)
             self._apply_recency_pending()
         if getattr(self, "mouth_avoid", 0.0) > 0.0 and self.last_search_accepted:
@@ -1818,6 +1851,17 @@ class Organism:
         judged = body.place_n >= PLACE_MIN
         if c is None or not judged[m] or float(np.linalg.norm(a)) == 0.0:
             return 1.0
+        if self.place_judge == "relative":               # (11.160): spared when another answerer's place fits better
+            others = judged.copy()
+            others[m] = False
+            if cue is not None:
+                k = keys.all_key_matches(body.C, body, keys.cue_pattern(np.ravel(cue), np.ravel(mask).astype(bool)))
+                others &= np.array([bool(self.filing.in_use[j]) and k[j] >= self.filing.acceptance_bar(j)
+                                    for j in range(body.registers)])
+            if others.any() and float(cos[others].max()) > c + PLACE_MARGIN:
+                self.filing.count_event("place_foreign")
+                return 0.0
+            return 1.0
         updates = np.maximum(body.place_n - 2.0, 1.0)     # the variance's leaky updates so far (from the third success)
         var = np.maximum(body.place_var, 0.0) / (1.0 - (1.0 - PLACE_RATE) ** updates)
         sd = np.maximum(np.sqrt(var), PLACE_SD_FLOOR)
@@ -2009,6 +2053,8 @@ class Organism:
         if not self.last_search_accepted:
             return
         targets = self._lit_registers() if self.write_target == "lit" else [self.current_register]
+        if getattr(self, "failure_credit", None) is not None:      # `failure_credit` above (11.160): the winner only
+            targets = [self.current_register]
         cut = ANSWER_WEAKENING
         if getattr(self, "evidence", "cusum") == "physical" and getattr(self, "_phys_cut", None) is not None:
             cut = self._phys_cut
@@ -2663,7 +2709,7 @@ class Organism:
         target = BANK_CEILING * z / np.maximum(np.abs(z), 1e-300)
         sub.bank_state[0] = z + (s[np.asarray(sub.bank_slot)] * AWAKEN_STRIKE) * (target - z)
 
-    def _gain_write(self, m, scale=1.0, birth=False):
+    def _gain_write(self, m, scale=1.0, birth=False, rate_scale=1.0):
         """context_mode "gain": slot m's row learns from the trial's tag (own bells zeroed, unit length): a full imprint
         at birth, a leaky move on a reward (scale 1), a held subtraction on a failure (scale < 0); |W| <= 1."""
         body = self.body
@@ -2710,6 +2756,8 @@ class Organism:
                 body.row_writes[m] += 1.0
             if getattr(self, "row_rpe", False):           # `row_rpe` above (11.151): the slot's surprise sets the step
                 rate = rate * min(1.0, abs(float(self._rpe.get(m, 1.0))))
+            if rate_scale != 1.0:                         # `failure_credit` "race" (11.160): the loser's share
+                rate = rate * rate_scale
             body.ctx_w[m] = W + rate * (target - float(W @ a)) * a
             return
         elif scale > 0.0 or getattr(self, "row_rule", "rewarded") == "contrastive":

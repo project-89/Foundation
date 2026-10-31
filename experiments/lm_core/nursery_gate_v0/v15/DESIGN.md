@@ -15171,3 +15171,38 @@ coupling (built for revision, 11.84), the victim loop through the rows (11.156 (
 training. With D2 (confounded, above), 11.156 (b) is complete: the next step changes whom a failure charges and keeps
 the avoidance for young answers and changed rules only (avoid_scope "young", 11.144: switched on only since a slot's
 birth or its evidence gate's last opening, until its next reward).
+
+## 11.160 Who a failure charges (development; committed before it runs; 12:51)
+
+**Why.** 11.156 (c): the cascade has two loops. The victim loop: a failure reaches every slot lit at the outcome, and
+with row_rule "delta" each sure, recently rewarded lit slot's row is driven toward -1 on the trial's reading; when
+another home stole the trial, the lit runner-up is the right owner and the reading is its own place, so one step at
+row_rate 0.5 takes its row match from about +0.8 to about -0.1, and the owner loses its next own trial twice as often
+(P2: 0.297 against 0.126). The answer loop: the thief's confidence falls under 0.4, its stored avoidance of its own
+right answer switches on and its answer is cut (wrong after a stolen win 14.7% against 4.3% in P2). D2 showed the
+outcome's address cannot simply be switched to the winner (stage 2's filing rides on it), so only whom a FAILURE
+charges is changed here.
+
+**Built (organism.py; off by default; the doc block at `failure_credit`).** failure_credit "winner": a failure charges
+only the routed winner (its confidence and surprise, its row's failure write, its answer cut); the other lit slots are
+left as they were; rewards and the lit address's filing as built. "race": also each other lit slot m moves its row
+toward +1 on the reading by its share p_m of the lit slots' power (REINFORCE for the race: a loser's departure from
+the outcome, -p_m, times a negative reward). place_judge "relative": the winner's failure is spared when a judged
+slot of the cue's family matches the reading better than the winner by PLACE_MARGIN (0.10) (cosines to the place
+prototypes), otherwise charged as built.
+
+**Runs (P2's configuration: X1 + the successor gate + POOL; DEPTH 16, the long world; seed 105; a quarter; 64
+registers, bank 384; probe_trace2 through run_probe.py from a snapshot of this commit).**
+- the twin suite (options off) and a smoke (failure_credit "race", PER_COMBO 24);
+- J3: failure_credit "winner"; J4: failure_credit "race"; J5: failure_credit "race" + avoid_scope "young" (the
+  avoidance only since a slot's birth or its gate's last opening: 11.156 (b)'s D1 found the answer loop and the "echo"
+  running largely through the avoidance coupling); each against P2 (0.763; victim loop 2.35; stolen-to-right ratio
+  3.39; largest fall 0.28) and D1 (0.818; avoidance off). place_judge "relative" is built and left for later.
+Read (cascade.py): a run breaks the victim loop if the owners' lost-after-loss is at most 1.5 times their lost-after-a-
+right-win (P2 2.35); the answer loop if the stolen-to-right ratio is at most 1.5 (P2 3.39); and the long training's
+worry if the largest fall is at most 0.10 (P2 0.28); it must keep the evaluation at least 0.713 (P2's less 0.05).
+Development, one seed: a positive goes to the physical gate's configuration (XPB), the full training, more seeds and
+the Gate (the revision rung: when the rule really changes the winner is still charged in full, by construction).
+Checks before the runs: the smoke (failure_credit "race", PER_COMBO 24, the worktree) trained without error (targets
+0.508, contexts 0.948, fillers 0.994; its counters at exit); the twin suite runs when a lane frees and is recorded
+here (the option's paths are all guarded; off, the code is as before).
