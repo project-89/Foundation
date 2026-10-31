@@ -15104,3 +15104,13 @@ at 0.28-0.34 with clean homes (one role each), likely where the previous-but-one
 sharp pattern trusts it fully. Not clearly better than q = 1, which already beats the scaffold (11.155); parked. If
 the leak matters later, a pattern that weighs echoes by their age as well as their loudness (the fast band's own
 decay makes the newest echo the loudest only when strikes are equal) is the physical fix to try.
+
+**11.155 (b), B3 and B4: four of four seeds (12:00; development, no claim).** B3 (seed 107): 0.818 (nulls 0.237,
+0.234) against the scaffold's 0.719; fillers' channel 0.071, contexts 0.891 in the evaluation; largest fall 0.08 (the
+scaffold 0.25). B4 (seed 108): 0.693 (nulls 0.224, 0.250) against 0.659; fillers 0.085, contexts 0.907; largest fall
+0.22 (the scaffold 0.12). Both meet every 11.155 line. Over seeds 105-108 at DEPTH 16 (a quarter of the training): the
+physical gate 0.812, 0.880, 0.818, 0.693 (mean 0.801) against the scaffold 0.763, 0.859, 0.719, 0.659 (mean 0.750):
+higher on four of four; every line met on three, and on B1 all but the fillers' channel (0.102 against 0.10). Training
+is steadier on three of four (largest falls 0.15, 0.05, 0.08, 0.22 against 0.28, 0.20, 0.25, 0.12). The cascade is
+present in all (a home's next own-class answer after a stolen win wrong 13.7-27.3% against 2.9-4.3%), the place
+judge's and 11.156 (b)'s question. DEPTH 32 (B5) and the full training (B6) are still running.
