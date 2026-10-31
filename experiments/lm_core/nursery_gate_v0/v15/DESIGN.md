@@ -14742,7 +14742,7 @@ noise stream falling on the wrong side of the recency bug's coin flip, not the g
 p1152c/run_1152c.sh, the snapshot run-08dd4814e, probe_trace2), the rule above. Read as P1 (0.40 with nulls at most
 0.30), and for capacity (in_use, recruit_none, homes per target) and the target homes' row matches.
 
-**11.152, the late wobble is the echo (04:44; from the saved traces, no new run).** Training targets split by whether
+**11.152, the late wobble is the echo (04:40; from the saved traces, no new run).** Training targets split by whether
 the previous trial's context needs the same answer class (class = context mod 4) or a different one; a confusion of
 the current context with the previous one costs only in the second case. S1 (floor): same/different by quarter 0.59/0.55,
 0.81/0.79, 0.80/0.68, 0.78/0.64: the gap grows from 0.02-0.04 to 0.12-0.14 as learning proceeds, and it carries the
