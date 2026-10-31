@@ -14871,3 +14871,67 @@ The echo is not the rows' noise to average away; it is the previous target's str
 strike side (the gate's physical form closing the target family's channel, or the target's strike quieted once its
 trial has ended) or in slot identity (rows that learn the previous target's bells to zero without slowing everything).
 All development runs are done; cap-d377 back to 8 (09:35).
+
+## 11.155 The gate's physical form (development; committed before it runs)
+
+**Why (first principles; 10:14).** Only departures from equilibrium may act. The floor and the pools (11.150, 11.152)
+apply it to reading; on the write side an expected arrival carries no news, so it should not strike the slow bells.
+The scaffold write gate (11.146, "successor") does this through a pointer to the last home. P1 and P1b show it is needed
+at DEPTH 16: without it the fillers' fresh strikes take 88% of the pooled reading (0.398, 0.349); with it 0.763, and
+P2's trace has the fillers' homes' channels at 0.001 from the first quarter, the contexts' at 0.88, the targets' at
+0.87. Physically the pointer is not needed: what just struck is still ringing in the fastest bells (e-fold about two
+presentations), so a learned coupling from the fast bells to each slot's channel can carry the expectation.
+
+**Built (organism.py, dynamics.py, substrate.py, filing.py; off by default; the doc block at write_gate).** write_gate
+"bells" (needs context_mode "gain" and bank_source "slots"):
+- at each onset f: each slot's fastest bell's deviation from its slow average in thermal units, the excess over the
+  barrier read_floor (3 if unset), the loudest slot = 1; p = f / sum f (a pooled inhibition);
+- slot m's five slower bells conduct max(write_floor, 1 - (pS)_m); its fastest bell is always open (dynamics, OPEN
+  BANDS: a per-bell exemption from the slot's resource, bit-identical when off). The fast bell is the sensory echo of
+  what just struck: gating it too would silence the strike that predicts the next item (the patch's first form gated
+  all six bells; caught in reading, before any run);
+- in learning S moves by the delta rule toward the home, S <- S + succ_rate p (e_home - pS). With only the last home
+  above the barrier (p one-hot) this is "successor"'s update and gate exactly; when the home before it still rings,
+  the delta rule shares the prediction (in a fixed chain both predict the same next item);
+- filing: a recycled slot's S row and column are cleared (as succ's).
+Physics: S is a plastic coupling from the fast bells to the channels into the slow bells (expectation suppression), the
+pooled division a broadcast; no pointer to any home. The same coupling is a sequence model held in the bells: a chain
+of expectations replayed through it is a route to trajectories (a later world; nothing here tests it).
+
+**The long run's dips, read from its trace (11.153's full training; no new run).** The training's 1,258 errors: 775
+a wrong owner of the same target cue chosen (the rows confused), 348 the right home chosen but answering wrong, 135
+stray homes (born from the 23 context splits; first used at trials 2,538, 3,883 and 3,893, inside the dips). The
+owners never change (the same eight homes own the eight (class, target) pairs throughout) and between dips the rows
+separate them well (the right owner's row match beats the best wrong cue-mate by 0.6-1.0 on average, falls behind on
+2-14% of the recorded onsets; an error follows 83% of those, 7% of onsets with a margin above 0.5). The cascade: after a
+home's win is stolen (it answers another class's trial), its next own-class answer is wrong 10.7% of the time, against
+3.2% after a right own-class answer; after a wrong own-class answer, 48%. Own-class wrong answers surge in exactly the
+dips (66, 54 and 43 per sixteenth in the fifth, tenth and sixteenth, against 2-22 elsewhere). So the oscillation is a
+credit-assignment cascade, not memory: a routing error is charged to the winning home's answer (the graded cut 0.5 (1 -
+c), confidence c falling 30% per failure), the damaged answer fails its own class, and the answer and confidence
+rebuild slowly. The foreign-context check that would charge the place instead (recruitment, mismatch_bar) is off in X1
+(gain_split "sibling"), and the sibling route files strays when surprise crosses. In the language of first principles,
+a failure's work is done on the wrong coupling. Candidates for after 11.155, each to keep the Gate's revision rung: a
+failure in a foreign context cuts the row, not the answer (the slot's success-context record as the judge); or a
+confidence held on several clocks (a power-law memory of success), so sporadic failures cannot erode a mature answer
+while sustained ones still revise it. This is 11.113's hijack ("specialists are made and then hijacked") one level
+down: 11.114's home-gated failure judges the place by the same row that chose the slot (the bar rule: h = clip((W.a +
+0.15)/0.30)), so when the row itself is fooled the stolen home is judged at home (h = 1) and its answer is cut. The judge
+must be independent of the decision. Offline (the evaluation readings saved by probe_trace2; owners from the training's
+last quarter; leave-one-out prototypes of each owner's right answers): the reading's cosine to the winner's success
+prototype is 0.46-0.48 (sd 0.11-0.15) when the owner wins and 0.13-0.28 when a wrong home wins (P2 and 11.153's seeds
+105-108 at a quarter); a bar one sd below the owner's mean flags 78-100% of the wrong winners and 15-18% of the owners'
+own trials (two sd: 35-84% and 2-6%). In the full training's last dip the separation narrows (0.60 against 0.43).
+
+**Runs (development; exact kernel; the long world, DEPTH 16; X1 + POOL as 11.153; 64 registers, bank 384; PER_COMBO
+96; probe_trace2 from a snapshot of this commit; cap-d377 lowered so the machine stays at 8).**
+- the twin suite (options off) and a smoke (seed 105, PER_COMBO 12, the worktree): the smoke must show the fillers'
+  homes' channels closing (at most 0.2 in its last training quarter) with the contexts' open (at least 0.7), or the B
+  runs wait for a fix;
+- B1: X1 + POOL + write_gate "bells", seed 105: against P2 (the scaffold gate, 0.763) and P1 (no gate, 0.398);
+- B2: the same on seed 106: against 0.859 (11.153).
+Read: the gate's physical form replaces the scaffold at DEPTH 16 if B1 and B2 each reach the scaffold's value less 0.10
+(0.663 and 0.759) with nulls at most 0.30, and the fillers' homes' channels are at most 0.10 in the evaluation with the
+contexts' at least 0.70. Between P1 and that line the traces decide (the fast band's fillers in the reading, or the
+lag-2 sharing). One seed pair at a quarter: a positive goes to DEPTH 32, the full training and the guards (DEPTH 2-8,
+K = 32, the Gate) before any claim.

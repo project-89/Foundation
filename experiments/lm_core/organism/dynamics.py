@@ -242,6 +242,8 @@ SPARSE_QUENCHED = -4.0     # an excitability offset at or below this (a rejected
 # STRIKE DEPRESSION (organism.py, strike_depression; 11.142; off unless substrate.bank_resource is set). The step loop's
 # default for the slots' resources when the caller passes none (callers from before 11.142 pass none: unchanged).
 _NO_RESOURCE = np.ones(1)
+# OPEN BANDS (organism.py, write_gate "bells"; 11.155): the step loop's default when no bell is exempt from the resource
+_NO_OPEN = np.zeros(1)
 
 
 @njit(cache=True, nogil=True)
@@ -256,7 +258,8 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            context_trace, context_length, context_plastic, bank_mean,
            sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t, mouth_from_mouth_t,
            answer_columns, answer_rows, sensory_from_sensory_t, use_sensory_from_sensory,
-           bank_resource=_NO_RESOURCE, use_resource=False, resource_use=0.0, drift_rate=False):
+           bank_resource=_NO_RESOURCE, use_resource=False, resource_use=0.0, drift_rate=False,
+           bank_open=_NO_OPEN, use_open=False):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
     drift_rate (THE RATE STEP, substrate.drift_step "rate"; 11.145): the hidden units' own drift is applied as a rate,
     w <- w exp(dt g) with g = excitability + cubic |w|^2 - quintic |w|^4 at the step's start, instead of w + dt g w.
@@ -289,6 +292,9 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     the channel is open the resource is used up, x_m <- x_m exp(-dt resource_use (A_m - lit_threshold)) after the slot's
     gate is read, so a slot that strikes often strikes softer. It recovers toward 1 with time (run, in closed form over
     each run: not here). One copy only.
+    OPEN BANDS (only with use_open and use_resource; organism.py, write_gate "bells", 11.155): a bell q with
+    bank_open[q] > 0 hears its slot through the channel before the resource (g, not g x_m): the slot's resource gates
+    only its other bells (the write gate's fast bell is the sensory echo of what just struck: always open).
     With bank_hold the bank does not move this run (the learning rule's measurement runs, under a context: 11.97).
     With use_context (stage 2, 11.97) each simulated hidden unit k of slot m also hears the bells of every OTHER slot's
     row through its context columns: push_k += sum over q with bank_reg[q] != m of hidden_from_bank[k, q] context_read[q]
@@ -353,6 +359,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     row_re = np.empty(max(answer_rows.shape[0], 1))       # the answer rows' sums, while the mouth's terms are added
     row_im = np.empty(max(answer_rows.shape[0], 1))
     slot_g = np.empty(max(n_registers, 1))                # the bank channel's conductance per slot, this step
+    slot_g_open = np.empty(max(n_registers, 1))           # ... before the slot's resource (OPEN BANDS)
     slot_target = np.empty(max(n_registers, 1), dtype=np.complex128)   # and its target
     feedforward = feedforward_gain > 0.0
     need_key_sums = use_hidden_from_sensory or feedforward
@@ -379,8 +386,10 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                         power += w.real * w.real + w.imag * w.imag
                         target += w
                     g = 0.0
+                    slot_g_open[m] = 0.0
                     if power > lit_threshold:
                         g = bank_channel * (power - lit_threshold)
+                        slot_g_open[m] = g
                         if use_resource:                     # STRIKE DEPRESSION (docstring): the slot's resource
                             g = g * bank_resource[m]
                             bank_resource[m] = bank_resource[m] * math.exp(-dt * resource_use
@@ -392,7 +401,10 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                     g = 0.0
                     target = 0j
                     if m >= 0:
-                        g = slot_g[m]
+                        if use_open and bank_open[q] > 0.0:      # OPEN BANDS (docstring)
+                            g = slot_g_open[m]
+                        else:
+                            g = slot_g[m]
                         target = slot_target[m]
                     zq = bank_state[b, q]
                     if g == 0.0:
@@ -1148,6 +1160,9 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
     else:
         resource_sim = _NO_RESOURCE
     resource_use = float(getattr(substrate, "resource_use", 0.0))
+    open_bells = getattr(substrate, "bank_open", None)  # OPEN BANDS (_steps): bells the slot's resource does not gate
+    use_open = bool(use_resource and open_bells is not None)
+    bank_open = np.ascontiguousarray(np.asarray(open_bells, dtype=np.float64)) if use_open else _NO_OPEN
     context_in = getattr(body, "context_in", None)          # stage 2 (11.97): the context columns, on the body
     context_length = float(getattr(substrate, "context_length", 0.0))
     use_context = bool(bank_channel > 0.0 and context_in is not None and context_length > 0.0)
@@ -1190,6 +1205,8 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
             bank_state = np.ascontiguousarray(all_bells[:, loud_bells])
             bank_rate, bank_sd = all_rates[loud_bells], all_sd[loud_bells]
             bank_reg = np.ascontiguousarray(bank_reg[loud_bells])
+            if use_open:
+                bank_open = np.ascontiguousarray(bank_open[loud_bells])
 
     # The blocks the step loop sums over, transposed and split into real and imaginary parts (_steps, HOW THE SUMS ARE
     # ORGANIZED); only those switched on in this run
@@ -1250,7 +1267,7 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
                                sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t,
                                mouth_from_mouth_t, answer_columns, answer_rows, sensory_from_sensory_t,
                                use_sensory_from_sensory, resource_sim, use_resource, resource_use,
-                               getattr(substrate, "drift_step", "euler") == "rate")
+                               getattr(substrate, "drift_step", "euler") == "rate", bank_open, use_open)
         done += n
     if use_resource:                                 # the simulated slots' resources, used up by their strikes
         substrate.bank_resource[simulated] = resource_sim

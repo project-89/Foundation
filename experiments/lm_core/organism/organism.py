@@ -509,7 +509,7 @@ ROW_RULES = ("rewarded", "contrastive", "delta")
 #   it was (d346 smoke: with "all", a context cue's memory still learning its answer marked each context it failed in
 #   as foreign, spares won those contexts, and the 32 context cues held 92 memories).
 ROW_FAILS = ("all", "sure")
-WRITE_GATES = (None, "successor", "successor_distinct")
+WRITE_GATES = (None, "successor", "successor_distinct", "bells")
 # `sibling_recency` (11.119; needs split_recency "unit"): a sure slot's failure is about the CONTEXT only while its
 #   reward trace is still recent (the split's recency guard of 11.103: above e^-1, the trace of a reward one time
 #   constant ago). Then it may count as a sibling failure and may write its row. Without a recent reward the failure is
@@ -639,6 +639,17 @@ BOOST_SCOPES = ("lit", "own")
 #   (11.147): with "successor", the Gate's revision (one cue presented 10 times in a row, gate.py REVISE_EPISODES)
 #   taught T[i, i] toward 1 - 0.8^10 and the revising cue stopped writing the context it was revised in; seed 106
 #   lost its revision. Physical form: no self-coupling (a slot's strike does not suppress its own next strike).
+#   "bells" (11.155; needs context_mode "gain"): THE GATE'S PHYSICAL FORM. No pointer to the last home: each slot's
+#   recent strike is read from its fastest bell at the onset (above the thermal barrier, in thermal units, the loudest
+#   slot = 1: f; p = f / sum f, a pooled inhibition), and a learned coupling S from those bells to every slot's
+#   channel carries the expectation: slot m's five slower bells conduct max(write_floor, 1 - (p S)_m), while its
+#   fastest bell is always open (dynamics, OPEN BANDS: the fast bell is the sensory echo of what just struck, so
+#   the next onset always knows it; gating it too would silence the very strike that predicts the next item). In
+#   learning S moves by the delta rule toward this presentation's home: S <- S + succ_rate p (e_home - p S) (pre: the
+#   fast bells' pattern; post: the home's arrival less its expectation). With only the last home ringing this is
+#   "successor"'s T[prev, m] exactly; with two ringing the delta rule shares the prediction between them instead
+#   of averaging two successor rows. Physics: a plastic coupling from the fast bells to the slots' channels into the
+#   slow bells (expectation suppression: the expected arrival is not written); the bank stays a read-only channel.
 # `bank_copies` n (11.146; None as built = 1; bank_source "slots"): MORE BELLS AT THE SAME RATES. Each slot keeps n
 #   bells at each rate (bank = n x rates x registers; rate-major blocks, the slots cycling n times in each), each
 #   with its own noise, all reached through the slot's lit-gated channel. OscillatorReach.lean: an ideal reader's
@@ -1309,6 +1320,9 @@ class Organism:
             raise ValueError(f"write_gate must be one of {WRITE_GATES} (a bank, no strike_depression, 0 < succ_rate <= 1, "
                              "0 <= write_floor <= 1)")
         self.write_gate, self.succ_rate, self.write_floor = write_gate, float(succ_rate), float(write_floor)
+        if write_gate == "bells" and (context_mode != "gain" or bank_source != "slots"):
+            raise ValueError("write_gate 'bells' reads each slot's bells against their slow averages: it needs context_mode "
+                             "'gain' and bank_source 'slots'")
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
@@ -1573,9 +1587,28 @@ class Organism:
         return Response(final_state, int(read_mouth(final_state[:, self.body.mouth], self.action_codes)[0]), register)
 
     def _set_write_gate(self):
-        """write_gate "successor": before a presentation's runs every slot m's channel into the bank conducts
+        """write_gate "bells" (11.155): the expectation from the fast bells' recent strikes through the learned coupling
+        (_fast_strikes, body.sup): with p = f / sum f, slot m's slower bells conduct max(write_floor, 1 - (p S)_m);
+        its fastest bell is always open (substrate.bank_open).
+        write_gate "successor": before a presentation's runs every slot m's channel into the bank conducts
         max(write_floor, 1 - T[prev, m]) of its strength, T[prev, m] the learned chance that m's cue follows the last
         presentation's home `prev` (substrate.bank_resource, the strike-depression hook, with no use and no recovery)."""
+        if self.write_gate == "bells":
+            sub = self.substrate
+            if sub.bank_open is None:                      # the fastest band: always open (dynamics, OPEN BANDS)
+                n = np.asarray(sub.bank_state).shape[1]
+                sub.bank_open = np.zeros(n)
+                sub.bank_open[: n // len(self.bank_rates)] = 1.0
+            f = self._fast_strikes()
+            total = float(f.sum())
+            self._gate_p = f / total if total > 0.0 else None
+            S = getattr(self.body, "sup", None)
+            if S is None or self._gate_p is None:
+                sub.bank_resource = None
+            else:
+                expect = np.clip(self._gate_p @ S, 0.0, 1.0)
+                sub.bank_resource = np.maximum(1.0 - expect, self.write_floor)
+            return
         prev = self._prev_home
         succ = getattr(self.body, "succ", None)
         if prev is None or succ is None:
@@ -1583,10 +1616,38 @@ class Organism:
         else:
             self.substrate.bank_resource = np.maximum(1.0 - succ[prev], self.write_floor)
 
+    def _fast_strikes(self):
+        """write_gate "bells" (11.155): each slot's recent strike as its fast bells hear it at this onset: the fastest
+        band's deviation from its slow average in thermal units (_thermal_sd), what exceeds the barrier read_floor (3
+        if unset), the largest over the slot's copies, scaled so the loudest slot reads 1. The last presentation's home
+        reads near 1, the ones before it less (the fast bell's e-fold is about two presentations): a decaying record of
+        what just struck, with no pointer to any home."""
+        sub, R = self.substrate, self.body.registers
+        amp = np.abs(sub.bank_state[0])
+        nb = amp.size // len(self.bank_rates)
+        u = (amp[:nb] - sub.amp_mean[:nb]) / float(self._thermal_sd()[0])
+        k = 3.0 if getattr(self, "read_floor", None) is None else float(self.read_floor)
+        e = np.maximum(u - k, 0.0)
+        f = np.zeros(R)
+        np.maximum.at(f, np.asarray(sub.bank_slot)[:nb], e)
+        top = float(f.max())
+        return f / top if top > 0.0 else f
+
     def _note_successor(self, home, learn):
         """write_gate: in learning, the last home's successor row moves toward this presentation's home at rate
         succ_rate (a running estimate of what follows it); then this home becomes the last one. "successor_distinct":
         a repetition (home == prev) is not learned."""
+        if self.write_gate == "bells":                       # 11.155: pre (the fast bells) x post (the home)
+            if getattr(self.body, "sup", None) is None:
+                self.body.sup = np.zeros((self.body.registers, self.body.registers))
+            p = getattr(self, "_gate_p", None)
+            if learn and p is not None:                    # the delta rule: S <- S + rate p (home - p S)
+                S = self.body.sup
+                err = -(p @ S)
+                err[home] += 1.0
+                S += self.succ_rate * np.outer(p, err)
+            self._prev_home = home
+            return
         if getattr(self.body, "succ", None) is None:
             self.body.succ = np.zeros((self.body.registers, self.body.registers))
         prev = self._prev_home

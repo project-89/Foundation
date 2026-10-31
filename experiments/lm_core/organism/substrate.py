@@ -100,6 +100,8 @@ class Substrate:
     #                                            slot's resource (registers,), which scales its bells' channel and is
     #                                            used up by its strikes (dynamics.py); None = off
     resource_use: float = 0.0                  # ... used per unit of (slot power - lit threshold) x time
+    bank_open: np.ndarray | None = None        # OPEN BANDS (organism.py, write_gate "bells"; 11.155): (K,) > 0 for the
+    #                                            bells the slot's resource does not gate (dynamics.py); None = all gated
     resource_tau: float = math.inf             # ... its recovery time toward 1, in time units
     elapsed: float = 0.0                       # the trajectory's age in time units (every run adds steps x DT; read by
     #                                            slow units that leak in time, organism.py split_recency="unit")

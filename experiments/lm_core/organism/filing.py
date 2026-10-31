@@ -332,6 +332,8 @@ class Filing:
                 body.reward_trace[merged] = 0.0
             if getattr(body, "succ", None) is not None:                # organism.py, write_gate
                 body.succ[merged, :], body.succ[:, merged] = 0.0, 0.0
+            if getattr(body, "sup", None) is not None:                 # organism.py, write_gate "bells"
+                body.sup[merged, :], body.sup[:, merged] = 0.0, 0.0
             if getattr(body, "row_writes", None) is not None:          # organism.py, row_average
                 body.row_writes[merged] = 0.0
             if getattr(body, "cue_period", None) is not None:          # organism.py, recency_period
@@ -396,6 +398,8 @@ class Filing:
                 self.body.reward_trace[m] = 0.0
             if getattr(self.body, "succ", None) is not None:           # organism.py, write_gate: no successors yet
                 self.body.succ[m, :], self.body.succ[:, m] = 0.0, 0.0
+            if getattr(self.body, "sup", None) is not None:            # organism.py, write_gate "bells": no couplings yet
+                self.body.sup[m, :], self.body.sup[:, m] = 0.0, 0.0
             if getattr(self.body, "row_writes", None) is not None:     # organism.py, row_average: a new row
                 self.body.row_writes[m] = 0.0
             if getattr(self.body, "cue_period", None) is not None:     # organism.py, recency_period: a new cue's gap
