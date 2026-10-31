@@ -15498,3 +15498,17 @@ decided (seed 105's collapse fails it), so XPB's K = 32 runs on seeds 107 and 10
 gate) and KB = X1 + write_gate "bells" (no POOL), against X1's 0.865 there (d376; no collapse) and XPB's 0.710 (a late
 collapse). Read: the half whose run collapses late (the last eighth more than 0.10 below the best) carries the collapse;
 both or neither say it needs the pair. XPB's K = 32 seed 106, the K = 8 runs and XPB's Gate run on as planned.
+
+**11.155 (d), B8's collapse is one event: a lock-in (16:43; development, from B8's trace).** Up to trial 4148 every
+home is normal (the context's, fifteen fillers' each its own, the target's). At trial 4149, position 8, the filler cue
+17 (home 23) lands in register 43, the home of the cue just before it (16), and from there every presentation of every
+cue lands in 43 to the end of training (29,376 of 29,376 presentations from part 23). no_accept counts it: 33,311 of
+104,542 searches, almost exactly every search from the onset on (B6, seed 105, 536). So with familiarity "race" the
+incumbent wins the race, fails its bar, and wins the novelty race of spares too (in-use registers quenched by
+BRANCH_QUENCH 10): nothing is accepted, nothing is written, and the lock-in cannot repair itself. The parts-22 numbers
+of 11.155 (c) (second homes, gate leak, context channels falling) are this onset mixed into the part, not a slow
+precursor. K = 32 seed 105 (11.159) is a different signature: training holds 0.93-0.99 to about trial 29,100 of
+32,768, then 0.65-0.86 (above chance), a partial break, not a lock-in. Next: a bit-identical replay of B8 (ckpt/
+probe_trace.py: every home checked against B8's) saves the whole organism at trials 4100, 4140 and 4149 position 6, so
+the lock-in can be dissected presentation by presentation and fixes tried from that state (a saved organism continues
+exactly: tested).
