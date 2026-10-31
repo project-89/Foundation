@@ -15443,3 +15443,9 @@ or re-metric. Sixteen back is not in d380 (the long world at the full training: 
 ROTATION: each bell turns by an exact e^{i omega dt} after each step it runs, the quiet bells' closed form turning their
 deterministic part, held with the bank; substrate.bank_omega). Twin suite (options off): 15 passed (956 s). The DEPTH 32
 smoke (band 0 a quarter turn per presentation, omega_0 = 0.0952 per time unit, gate_phase) is running.
+
+**11.158 (b), S2: the sharper pattern at DEPTH 16 (15:35; development, no claim).** gate_sharpness 4, seed 105, a quarter:
+0.828 (nulls 0.201, 0.268) against B1's 0.812: S2's line (no more than 0.05 below B1) holds. The fillers' channels in
+the evaluation 0.023 (B1 0.102; 1% of filler presentations above 0.2): positions 1-15 at 0.00-0.03 except the third at
+0.10 (the smoke's two leaking positions did not recur). Training by sixteenths 0.23 ... 0.80 (largest fall 0.17).
+The aliasing's leak is gone at 16 back without cost; S1 (DEPTH 32) decides whether it was B5's cause.
