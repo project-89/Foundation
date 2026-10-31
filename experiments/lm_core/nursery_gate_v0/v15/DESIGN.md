@@ -14741,3 +14741,15 @@ noise stream falling on the wrong side of the recency bug's coin flip, not the g
 **11.152 (c), committed before it runs (04:38).** P1b: P1 at 128 registers and bank 768 (scratchpad
 p1152c/run_1152c.sh, the snapshot run-08dd4814e, probe_trace2), the rule above. Read as P1 (0.40 with nulls at most
 0.30), and for capacity (in_use, recruit_none, homes per target) and the target homes' row matches.
+
+**11.152, the late wobble is the echo (04:44; from the saved traces, no new run).** Training targets split by whether
+the previous trial's context needs the same answer class (class = context mod 4) or a different one; a confusion of
+the current context with the previous one costs only in the second case. S1 (floor): same/different by quarter 0.59/0.55,
+0.81/0.79, 0.80/0.68, 0.78/0.64: the gap grows from 0.02-0.04 to 0.12-0.14 as learning proceeds, and it carries the
+late drift. P2 (pooled): 0.81/0.64, 0.93/0.85, 0.83/0.68, 0.86/0.76 (gap 0.08-0.17 throughout). The gate alone: no
+learning and no gap (0.22-0.33 both ways). The temporal lens predicted this ("learning creates its own echo"): once the
+target homes become class-specific, the previous trial's target strike (lag 17) and the previous context carry the
+previous class next to the deciding context (lag 16), and no reading separates adjacent lags; only slot identity or
+silence can. Round 3's full training shows whether it settles or grows. Candidate remedies, later: rows that learn the
+previous target's bells to zero (they predict the previous class, not the current one), or a target strike that the
+gate closes once the trial has ended.
