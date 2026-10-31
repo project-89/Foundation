@@ -15456,3 +15456,16 @@ life and controls, seeds 105-108: R1-R5 pass on 4 of 4. Life: A 1.00, 1.00, 1.00
 old 0.00; the chain's hop 1.00. Controls at chance (frozen A 0.24-0.29, shuffled 0.13-0.38). The GATE line of 11.163's
 decision holds (the rung X1 failed in d377 on the recency bug's route revises cleanly here). XPB's own Gate (without the
 fix) runs later in 11.159's queue and is reported beside it.
+
+**11.162, the smoke: the phase-told gate leaks more, not less (16:15; development).** DEPTH 32, seed 105, PER_COMBO 12,
+bell_omega band 0 at a quarter turn per presentation, gate_phase: trained and evaluated without error (0.247 at this
+length; nulls 0.247, 0.237), but the fillers' channels rose: 0.350, 0.267, 0.250, 0.262 by training quarter, 0.258 in
+the evaluation (45% of filler presentations above 0.2), against the real-valued gate's 0.04-0.07 at DEPTH 32 (B5).
+Read: the clock is not clean as built. While a slot is lit its fast bell is pulled toward the slot's phase and turns at
+once, so the relative phase at the strike's end carries an offset set by the strike's strength and duration (g and the
+lit time vary from trial to trial), and a clock with a random starting phase cannot tell lag 1 from lag 2; the turning
+bell's strike is also weaker (its steady amplitude falls as g B / |g + r - i omega|). The design's premise (two bells
+struck together drift apart from zero) holds only for an instantaneous strike (PhaseClock's scope). The measured test
+at DEPTH 32 is not run on this form. Next for the clock, if pursued: rotation only after the strike (between the slot's
+presentations), or a clock read against the slot's own phase at its last strike; 11.158 (b)'s S1 still tests the
+aliasing reading of B5.
