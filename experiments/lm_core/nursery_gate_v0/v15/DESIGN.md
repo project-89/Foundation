@@ -14773,3 +14773,14 @@ physical reading (a temperature-set floor and one shunting pool per band: physic
 gate and does better, as the physics lens's proxy said ("the slow average plus one pool per band does on the read side
 what the write gate does on the write side": the fillers recur every trial and sit at their habit in the slow bands).
 At DEPTH 16 without the gate (P1) the registers ran out; P1b (128 registers) is running.
+
+**11.152, Lean: PooledReading (05:06; Foundation/Rung0_Substrate/PooledReading.lean, standalone, Mathlib +
+Foundation.Meta; lake env lean in foundation-lean-check; #print axioms: propext, Classical.choice, Quot.sound).** What
+one pool per band buys, against ThermalReading's share law (the globally normalized reading's share falls as the quiet
+bells grow in number). pooled_norm_le_one: a band pooled with semi-saturation sigma >= 0 has norm E/(sigma + E) <= 1;
+pooled_power_le_card: so B pooled bands carry total power at most B, whatever the number of bells in them;
+pooled_share_ge, pooled_share_ge_alone: a deciding bell of value v in a band of norm e keeps at least
+(v/(sigma + e))^2 / B of the pooled reading's power (alone in its band: (v/(sigma + v))^2 / B, about 1/B once v is large
+against sigma): the share is set by the number of bands (logarithmic in the depth reached), not by the number of bells.
+With ThermalReading's universal floor this is the scaling argument for the pooled reading at millions of oscillators.
+Scope: which bells pass the floor and whether the rows learn are not shown here.
