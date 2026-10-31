@@ -14694,3 +14694,30 @@ read_floor 3, no gate): 0.263, nulls 0.27 and 0.26, all 64 slots in use, trainin
 help without the gate, as 11.149 and both lenses predicted (the fillers' strikes pass it). Against 11.150's line (S1
 at least 0.40 with nulls at most 0.30): S1 passes it. Next: the pooled reading (P1-P3, running), the rows on surprise
 (P2r, running), then S1's form or the better one on seeds 106-108 and at the full training, and DEPTH 32.
+
+**11.152, P2 and P2r (04:19; development, no claim).** P2 (X1 + gate + POOL with prior 0.5, DEPTH 16, seed 105, a
+quarter of the training): 0.763 in the frozen evaluation, nulls 0.234 and 0.289, contexts 0.896, 40 slots in use.
+Training by eighths 0.49, 0.88, 0.89, 0.85, 0.79, 0.65, 0.81, 0.76: it learns within the first quarter, with the late
+wobble again. The pooled reading (probe_trace2 now records the organism's own) carries the context at 0.90 (as built
+0.44); the target home's row match +0.50, +0.80, +0.68, +0.71 by quarter; the top other row is still a filler home's
+(76-93% of target onsets, at +0.75 to +0.85), so the filler rows are real but not decisive. P2r (P2 + row_rpe): 0.341
+(nulls 0.279, 0.268), training flat at 0.30-0.42, re-recruitments of existing slots 196 (P2: 50): the rows on surprise
+as built stop the targets' learning at this budget (the learning lens's toy warned of 1.5-2x slower learning) and add
+churn. row_rpe is set aside. The routes and P1, P3 are still running.
+
+## 11.153 The free-energy reading on more seeds, at the full training and at DEPTH 32 (development; committed before it runs)
+
+**Why.** At DEPTH 16 (seed 105, a quarter of the training) the floor (S1, 0.703) and the pooled reading (P2, 0.763)
+both open what was closed (the gate alone 0.294). One seed at a quarter of the training is not a result.
+
+**The runs (scratchpad p1153/run_1153.sh, copied here; the snapshot run-08dd4814e; X1 + gate + POOL = read_pool 2,
+read_floor 3, read_floor_source "thermal", read_value "hard", read_pool_prior 0.5; probe_trace2; three lanes beside
+d377 at cap 5).** DEPTH 16 at PER_COMBO 96 on seeds 106, 107 and 108; DEPTH 16 at the full training (PER_COMBO 384) on
+seed 105, to see whether the late wobble settles, grows or collapses; DEPTH 32 at PER_COMBO 96 with 128 registers and
+bank 768 on seed 105 (batch 4's gate alone: 0.253).
+
+**Read.** The pooled reading holds at DEPTH 16 if at least 2 of the 3 new seeds reach 0.40 with nulls at most 0.30, and
+every one beats its own nulls by at least 0.10. The full training settles if its last eighth is at least its best
+eighth minus 0.10 and its evaluation is at least 0.713 (the quarter's 0.763 less 0.05). DEPTH 32 opens if it reaches
+0.40 with nulls at most 0.30. None of this is a claim: a claim needs d376's guards (DEPTH 2-8 in d369's world, K = 32,
+K = 8, the Gate) and fresh seeds, because the pooled reading changes every match.
