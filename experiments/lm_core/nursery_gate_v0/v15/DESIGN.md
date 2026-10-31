@@ -14505,3 +14505,22 @@ averages decode better than the raw amplitudes (0.66 against 0.49), so the slow 
 here. The bank's thermal noise is flat across rates by construction (dynamics: per-step sd sqrt(2 T rate dt), the
 stationary variance T in every band; the trace's quiet bands 0.28 and 0.32), so no band is crowded by its own noise
 scaling. Twin suite: 11.150's lane A runs it on the working tree, which then holds read_floor and row_rpe.
+
+**11.150, Lean: ThermalReading (02:10; Foundation/Rung0_Substrate/ThermalReading.lean, standalone, Mathlib +
+Foundation.Meta; checked with lake env lean in foundation-lean-check; #print axioms on the four headline theorems:
+propext, Classical.choice, Quot.sound).** Why only energy above the thermal floor should act, and what a floor buys.
+share_le_of: with the struck bells' power at most P and the quiet bells' at least Q > 0, the struck bells hold at
+most P/(P + Q) of the reading's power; share_bound_tendsto_zero: with the quiet bells' power growing with their number
+(n q^2) that bound goes to 0: in a normalized reading MORE QUIET BELLS DROWN THE SAME STRIKES. floor_quiet_silent,
+floor_share_one: a floor theta >= 0 that every quiet bell stays under, with one struck bell above it, leaves the
+struck bells all of the floored reading's power, whatever the number of quiet bells. false_pass_le (a union bound,
+any dependence) and false_pass_le_delta: with a Gaussian-type tail exp(-theta^2/(2 sigma^2)) per quiet bell, the floor
+sigma sqrt(2 ln(N/delta)) lets some quiet bell pass with probability at most delta (universal_floor: the arithmetic),
+so the floor grows only as sqrt(ln N): 2.9 sigma for a band's 64 bells at delta 1, 5.8 sigma for a million at 0.01.
+mul_exp_neg_le, strike_read_le: a bell of rate gamma read through a weight w <= gamma (the loss channel) hears a strike
+of amplitude A made D presentations ago at w A e^(-gamma D) <= A/(e D), in every band; strike_share_le: so with k
+struck bells and the quiet bells' power at least P0 > 0 (the fast bands' thermal noise, independent of D) the strikes
+hold at most k A^2/(e^2 D^2 P0): IT FALLS AS 1/D^2 (the model panel's Fable 5 derived the same law; the trace's 2% at
+DEPTH 8 without the gate and 3.5% at DEPTH 16 with it are of this kind). Scope: the Gaussian-type tail is assumed, not
+derived for the organism's bells; learning (RowAveraging) and whether a floored reading makes the rows learn (11.150's
+probes) are not shown.
