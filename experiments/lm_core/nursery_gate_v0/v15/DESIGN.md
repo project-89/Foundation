@@ -14753,3 +14753,13 @@ previous class next to the deciding context (lag 16), and no reading separates a
 silence can. Round 3's full training shows whether it settles or grows. Candidate remedies, later: rows that learn the
 previous target's bells to zero (they predict the previous class, not the current one), or a target strike that the
 gate closes once the trial has ended.
+
+**11.152, seed 106's revision explained (04:42; probes_1152/routes_*).** The revised cue's routes in the frozen
+evaluations after the revision: X1 as built: one slot (27, the old home) answers it in every presentation, the rule
+revised in place (new 1.00, old 0.00 after the restart). X2 as built: two slots answer it, 27 (the old home, the old
+answer) and 63 (a newborn, the new answer), and correctness follows 63's share (0.54-0.62 in each evaluation; after
+the restart 0.54 of presentations still go to 63 and 0.46 back to the old answer). So the recency bug filed the first
+revision failure as a sibling failure, a newborn learned the new rule, the old home's evidence gate never opened, and the
+frozen test splits between the two holders (canon d252, item 4). X2's R5 fragility lives: tags 10, 20 and 30 all pass
+(the evidence gate opened on each). With the fix (X2c-106) the old home revises in place. The gate did not break R5;
+the recency bug did, on one noise stream of four.
