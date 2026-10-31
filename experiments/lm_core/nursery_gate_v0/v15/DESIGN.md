@@ -15149,3 +15149,12 @@ is 1[i won] - p_i): on a failure the losers' rows RISE by their shares, which re
 decisive wrong win (p_w near 1) barely corrects the thief. A hybrid (the winner keeps the full delta correction; the
 losers move toward the reading by their shares instead of away) is the candidate once 11.156 (b) (D2: outcomes to the
 winner only) has measured the victim channel's weight.
+
+**11.156 (b), D2: outcomes to the winner only breaks the organism, a confounded diagnostic (12:30).** P2 with
+evidence_address "routed": 0.310 (nulls 0.229, 0.273). Training as P2's until the eighth sixteenth (0.85), then a
+steady collapse to 0.31 (largest fall 0.61); cascade ratio 3.95 (P2 3.39). Not a clean test of the victim channel: the
+lit address carries more than the failure's charge in X1. With "routed" the in-use cache check stops (in_use_checked 0
+against 26,112), sibling failures rise 71 -> 271, recruitments of existing slots 43 -> 195 (none found: 1 -> 41),
+avoidance writes 526 -> 1,269 and avoiding recalls 303 -> 2,257: stage 2's filing was built on the lit address
+(11.104). So D2 does not separate the channels; it says the address cannot simply be switched. The targeted test keeps
+the lit address for rewards and filing and changes only whom a failure charges (11.160).
