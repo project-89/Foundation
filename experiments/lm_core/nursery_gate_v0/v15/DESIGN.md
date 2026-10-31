@@ -14851,3 +14851,11 @@ echo split (same-class versus different previous) does not grow here (0.72-0.88 
 reading opens DEPTH 16 quickly, but long training is unstable; stabilizing it (the co-lighting from always-rewarded
 rows, the duplicate homes, the gate's physical form) comes before any guard or claim. A frozen evaluation taken once at
 the end of an oscillating run is a snapshot, not a level: later runs should evaluate at several points of the training.
+
+**11.153, DEPTH 32 learns (08:30; development, no claim).** X1 + gate + POOL, the long world at its deepest (31
+fillers), seed 105, a quarter of the training, 128 registers, bank 768: 0.693 in the frozen evaluation, nulls 0.224 and
+0.250, contexts 0.896, fillers 1.00, 63 of 128 slots in use; training by eighths 0.36, 0.67, 0.79, 0.72, 0.76, 0.53,
+0.54, 0.72 (the wobble again); multi-lit outcomes 578. Against batch 4's gate alone at DEPTH 32: 0.253. 11.153's line
+for DEPTH 32 (0.40 with nulls at most 0.30) is met. Round 3 complete: DEPTH 16 on four of four seeds (0.763, 0.859,
+0.719, 0.659) and DEPTH 32 on one (0.693), all at a quarter of the training; the full training is unstable (0.513 after
+a dip, oscillating at 0.81-0.89 in training). 11.154 (the rows' step) started at 08:31.
