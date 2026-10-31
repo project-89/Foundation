@@ -14785,7 +14785,7 @@ against sigma): the share is set by the number of bands (logarithmic in the dept
 With ThermalReading's universal floor this is the scaling argument for the pooled reading at millions of oscillators.
 Scope: which bells pass the floor and whether the rows learn are not shown here.
 
-**11.152, where the pooled reading's power goes (05:17; P2's and P1's traces, evaluation targets).** With the gate
+**11.152, where the pooled reading's power goes (05:10; P2's and P1's traces, evaluation targets).** With the gate
 (P2): the current context's home 41.1%, the previous trial's TARGET home 27.1%, the previous context's home 3.3%, the
 fillers' homes 12.4%, everything else 16.1%. So the echo has one main channel: the previous target's home, two thirds
 as loud as the deciding context and class-specific once the target homes have learned (its identity carries the
