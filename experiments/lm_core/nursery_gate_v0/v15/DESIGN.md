@@ -15391,3 +15391,13 @@ gate's coupling stays a plastic bell-to-channel coupling.
 the phase-told gate against B5 (0.302) and the scaffold (0.693), after 11.158 (b)'s S1 has reported. Owed in Lean: the
 relative phase law (two bells struck together drift apart as (omega_0 - omega_1) tau) and its diffusion limit
 (MemoryKernel's D = T/|z|^2 integrated over the fading amplitude).
+
+**11.162, the phase clock in Lean (PhaseClock.lean, standard axioms; 14:40).** conj_bell; relative_phase_law: two bells
+struck to the same phase satisfy z_0 conj(z_1) = A_0 A_1 e^{-(r_0 + r_1) tau} e^{i (omega_0 - omega_1) tau}, the strike's
+phase cancels, so their relative phase is a clock of the time since the strike; quadrature, quadrature_quarter_turn:
+features turned by e^{i theta k} at neighbouring ages have real inner product cos theta, zero at a quarter turn per
+step; phase_variance_integral, phase_variance_le_iff: a fading bell's phase diffusion (T/|z|^2 = (T/A^2) e^{2 r s},
+MemoryKernel) accumulates to (T/(2 r A^2)) (e^{2 r tau} - 1), so the clock stays within a phase variance v exactly while
+tau <= log(1 + 2 r A^2 v / T)/(2 r): its horizon grows with the log of the strike's energy over the temperature. The
+code (bell_omega, gate_phase; dynamics ROTATION) is built off by default; its twin suite and a DEPTH 32 smoke are
+queued; committed when the twin passes.
