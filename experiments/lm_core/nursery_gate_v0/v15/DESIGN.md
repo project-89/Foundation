@@ -15229,3 +15229,14 @@ controls, run_experiments with 2 workers; probes_1159/gate.config.json = d376's 
 0.935, 0.927, 0.878 on seeds 105-108 (mean 0.924; nulls at most 0.310) against X1's 0.880, 0.919, 0.862, 0.891 (mean
 0.888): at least 0.85 on 4 of 4, within 0.05 of X1 on every seed (worst -0.013, seed 108). The DEPTH 6 half of the
 EXTENDS line holds (X1's fresh claim at 6 back failed at 5 of 8); DEPTH 8, 2 and 4, the K worlds and the Gate follow.
+
+**11.156, J2: the judge over the full training (13:31; development, no claim).** place_judge "answer" on 11.153's full-
+training configuration, seed 105, PER_COMBO 384 (paused 11:40-11:51 for another session's render): 0.799 (nulls
+0.242, 0.237) against 11.153's 0.513. Training by sixteenths 0.66, 0.85, 0.82, 0.88, 0.81, 0.74, 0.83, 0.89, 0.80,
+0.83, 0.81, 0.74, 0.77, 0.76, 0.74, 0.75: shallower dips (largest fall 0.16 against 0.26) but a slow slide through the
+second half. The judge spoke 819 times (place_partial 703, place_foreign 116). Right homes answering wrong 240 against
+348 (after a right own win 2.1% against 3.2%; after a stolen win 8.1% against 10.7%); the victim loop untouched (lost
+after a loss 0.364 against 0.152 after a right win, 2.40; 11.153 1.95). By 11.156's lines: (i) the ratio 3.79 FAILS,
+(ii) the fall 0.16 FAILS, (iii) 0.799 against 0.713 HOLDS. Read: over the long training the judge spares answers and
+softens the dips, and the final evaluation is far higher, partly because 11.153's was taken in a dip; it does not touch
+the victim loop, which 11.160 addresses.
