@@ -14738,6 +14738,6 @@ curve 0001010011, gate 0, old 0.04 after the restart); X1c-107: gate opened, new
 each); X2 (the gate, as built) passes on tags 10 and 20 (tag 30 running): the gate's d379 failure on this seed was one
 noise stream falling on the wrong side of the recency bug's coin flip, not the gate.
 
-**11.152 (c), committed before it runs (04:39).** P1b: P1 at 128 registers and bank 768 (scratchpad
+**11.152 (c), committed before it runs (04:38).** P1b: P1 at 128 registers and bank 768 (scratchpad
 p1152c/run_1152c.sh, the snapshot run-08dd4814e, probe_trace2), the rule above. Read as P1 (0.40 with nulls at most
 0.30), and for capacity (in_use, recruit_none, homes per target) and the target homes' row matches.
