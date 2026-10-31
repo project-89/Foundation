@@ -14829,3 +14829,12 @@ all younger than the context, so no reading can set them aside as habit; at DEPT
 context leave room. So the pooled reading replaces the write gate at DEPTH 8, not at DEPTH 16: for long range the
 predictable middle must stop striking, which makes the gate's physical form (expectation suppression, a learned
 coupling from the bank's most recent strike to each slot's channel) the missing physics, as the temporal critique said.
+
+**11.153, seed 108 (06:49).** 0.659, nulls 0.232 and 0.250. The pooled reading with the gate at DEPTH 16, a quarter of
+the training: 105 0.763, 106 0.859, 107 0.719, 108 0.659: four of four seeds learn (mean 0.750; every one at least 0.40
+above its nulls), against the gate alone 0.294 (seed 105). Seed 108 was also the gate's weakest at DEPTH 8 (0.281 at
+a quarter in batch 4). The full training on 105 and DEPTH 32 are still running.
+
+**d377 note while it runs (06:49): H3 (DEPTH 6, claimed) cannot hold.** X1 on fresh seeds 551-558: 0.917, 0.789, 0.919,
+0.807, 0.917, 0.875, 0.828, 0.852 (mean 0.863): 5 of 8 at 0.85 or more against the line's 6 of 8. Recorded with
+d377's judge when it finishes.
