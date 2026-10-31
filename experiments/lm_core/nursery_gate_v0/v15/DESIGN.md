@@ -14811,3 +14811,13 @@ with row_rate 0.2 and 0.1 (as built 0.5).
 **Read.** Against P2: the same-versus-different-class gap in the last two training quarters (P2: 0.15 and 0.10), the
 previous target home's weight in the target homes' rows, the training curve over the eighths, the frozen evaluation.
 A smaller step answers the echo if the late gap falls below 0.05 without losing more than 0.05 of P2's 0.763.
+
+**11.153, the pooled reading holds on three seeds (06:02; development, no claim).** X1 + gate + POOL, DEPTH 16, the
+long world, a quarter of the training: seed 106 0.859 (nulls 0.266 and 0.286; contexts 0.966, fillers 1.00, 38 slots
+in use; training by eighths 0.46, 0.71, 0.89, 0.91, 0.86, 0.85, 0.79, 0.79); seed 107 0.719 (nulls 0.255 and 0.258;
+contexts and fillers 1.00, 47 in use; 0.41, 0.54, 0.70, 0.56, 0.68, 0.62, 0.51, 0.68); with seed 105 (P2) 0.763:
+mean 0.780 over three seeds, against the gate alone 0.294 (seed 105). 11.153's line (2 of the 3 new seeds at 0.40 or
+more with nulls at most 0.30, each beating its nulls by 0.10) is met with seed 108 still running. The late wobble
+appears on both new seeds (the echo, 11.152). Seed 108, the full training on 105 and DEPTH 32 are running. Still
+development: a claim needs d376's guards (DEPTH 2-8, K = 32, K = 8, the Gate) and fresh seeds, because the pooled
+reading changes every match.
