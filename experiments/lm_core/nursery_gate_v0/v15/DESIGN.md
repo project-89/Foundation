@@ -15259,3 +15259,18 @@ race's own candidates). The victim exists but is a minority. A right rule has to
 slot driving the produced (failed) action is charged, one driving another action is spared (the three-factor rule's
 eligibility: the slot's answer coupling projected on the mouth's actual pattern). As built, failure_write
 "directional" already does this for the answer cut; the row's failure write and the confidence drop do not.
+
+**11.155 (b), B6: with the physical gate the full training is steady (13:49; development, no claim; one seed).**
+write_gate "bells", X1 + POOL, DEPTH 16, seed 105, PER_COMBO 384 (paused 11:40-11:51 for another session's render):
+0.917 (nulls 0.234, 0.260), against the scaffold's full training 0.513 (11.153) and the judge's 0.799 (J2). Training
+by sixteenths 0.35, 0.47, 0.58, 0.69, 0.71, 0.71, 0.77, 0.78, 0.83, 0.79, 0.82, 0.82, 0.83, 0.81, 0.83, 0.87: slower to
+start, then a steady climb with no dip (largest fall below an earlier best 0.04, against 0.26). Channels in the
+evaluation: fillers 0.081, contexts 0.890, targets 0.900. The multi-lit outcomes stay low: 2,917 against 24,662 in
+11.153's full training (context splits 0 against 23); right homes answering wrong fall to 0 per sixteenth by the end
+(38 at the start). The cascade's statistics are still there in the early, slow-learning part (the stolen-to-right ratio
+5.17; the victim loop 4.10, dominated by the first sixteenths, when owners are not yet settled), but they do not
+compound into dips. Read: both cascade loops feed on co-lit outcomes (the lit runner-up's row write; the accomplices'
+charges), and the scaffold gate's long training multiplies them eightfold while the physical gate does not. The
+physical gate, a physics mechanism, replaces the scaffold at DEPTH 16 and steadies the long training on this seed;
+the credit rules of 11.156 and 11.160 were treating a symptom that the gate's physical form largely removes. Owed:
+the full training on more seeds (106, 107) before any claim, and why the scaffold multiplies co-lit outcomes.
