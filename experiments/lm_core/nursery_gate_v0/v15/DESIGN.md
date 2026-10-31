@@ -15281,3 +15281,15 @@ Read: the physical gate steadies the long training if, on each, from the third s
 0.10 below an earlier best and the evaluation is at least 0.80 with nulls at most 0.30 (B6: 0.04, 0.917). With B6, a
 pass on both makes three of three seeds steady at the full training: the configuration (XPB at DEPTH 16) then goes to
 fresh-seed claims beside 11.159's guards. The guard launchers are paused until B7 and B8 hold lanes.
+
+**11.155 (b), why the scaffold multiplies co-lit outcomes (13:58; the full trainings' traces; no new run).** At the
+target onsets recorded through training (every 4th trial), slots whose row match is above the gain bar (0.15, a lifted
+gain): 24.9-28.6 per onset with the scaffold (11.153's full training; 16.8-20.7 above 0.5) against 12.3-13.9 with the
+physical gate (B6; 9.5-10.8 above 0.5), though the physical gate's best matches are higher (1.42-1.51 against 1.06-
+1.12). The readings: 24.3 bells above the floor per evaluation reading with the scaffold, 30.9 with the physical gate
+(the fast band's echo of the last items). Read: with every band of a predicted filler silent, the onsets of the always-
+rewarded slots (fillers, contexts) share only the slow bands' context, so their rows learn the average context and
+match at every target onset too: about twice as many slots are lifted there, they co-activate, and the outcomes are
+multi-lit (24,662 against 2,917), which feeds both cascade loops. With the fast bell open, each onset carries the echo
+of what just came, a sharp feature specific to the position, and the rows learn it and stay specific. The immediate
+past, held in the fastest bell, is what keeps each slot's row its own (a mechanism reading from one seed's traces).
