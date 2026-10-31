@@ -14664,3 +14664,17 @@ context at 0.94 from the 1/9 partner alone, with its errors no longer the previo
 absence decides trial 1's route only; R5 is decided by who wins trials 2-3 (the old home: its gate opens; a recruit: the
 revision lives in a copy); the reordered recency_break is not inert in other worlds (every own presentation reads N
 p_old instead of (N - 1) p_old + g), so X1's battery would need re-running before adopting it.
+
+**11.152 (b), committed before it runs (03:29; the workflow's synthesis, 03:25, ranked the night's options: the pooled
+reading first, then the rows on surprise, then the recency fix; duplicate hygiene and each band's own habit clock
+later).** 11.150's lane drivers were stopped (S1 and S3 run on to completion under their own power guards); S2 and S4
+are dropped (the synthesis: S4 lets too much through at k 2, S2 only if a slot idles). Added in one more lane
+(scratchpad p1152b/run_1152b.sh, the same snapshot): P2r, DEPTH 16, X1 + gate + POOL + row_rpe (probe_trace2), against
+P2, read for the best other row at the target (1.1 as built; predicted 0.4 or less), outcome_lit_multi (988 with the
+gate; predicted toward 100) and the duplicate fillers' alternation; then 11.150's R5 fragility lives (seed 106, X1
+and X2, native noise tags 10, 20, 30), which never ran in their stopped lane. The synthesis's predictions, recorded
+before the runs: P2 0.40-0.60, P1 0.30-0.45 if the registers hold (X1 at DEPTH 16 ended with 63 of 64 in use and
+recruit_none 51; if P1's in_use is 60 or more or its recruit_none 20 or more, the next run is at 128 registers), P3
+0.45-0.65, S1 0.30-0.40, S3 0.27 or less. A correction to the amendment above: the partner bells' coupling (dz = i J p
+dt) is a conservative exchange, a non-gradient flow outside the energy like the bank itself, not a Hermitian coupling in
+the organism's gradient convention, where a real symmetric J would make one mode grow once J exceeds the damping.
