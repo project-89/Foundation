@@ -15307,3 +15307,11 @@ sharper pattern removed most of it: 0.01-0.02). At DEPTH 16 the 15 fillers leak 
 the slow bands where a 32-back context's strike has faded most. So the gate's physical form holds at 16 back, not yet
 at 32: it needs echoes told apart by age rather than loudness (a phase advancing with time in the fast bells, the
 panel's suggestion, separates lag 1 from lag 2 exactly; or a sharper pattern with a guard against a louder older echo).
+
+**11.158 (b), the sharper pattern against the aliasing (committed before it runs; 13:55).** write_gate "bells" with
+gate_sharpness 4 (11.158; twin passed), X1 + POOL, seed 105, a quarter, from a snapshot of this commit, through
+run_probe.py: S1 at DEPTH 32 (128 registers, bank 768) against B5 (0.302) and the scaffold (0.693); S2 at DEPTH 16
+(64, 384) against B1 (0.812). Read: the aliasing explains B5 if S1 learns (at least 0.593 with nulls at most 0.30)
+with the fillers' channels at most 0.03 in the evaluation; S2 must not fall more than 0.05 below B1. A pass sends a
+sharper (or age-told) echo to more seeds and the guards; the brittle positions of 11.158's smoke are read from S1's
+trace.
