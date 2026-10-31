@@ -15063,3 +15063,29 @@ place judge on the scaffold) it separates the two remedies. Development: claims 
 
 **11.156, the twin on the refined judge (11:17).** The twin suite on the committed refined judge (5e06b2e62's code,
 options off): 15 passed (878 s). J1 and J2 run on exactly this code.
+
+**11.156, J1: the judge fires but does not break the cascade (11:43; development, no claim).** place_judge "answer" on
+P2's configuration, seed 105, a quarter, from run-5e06b2e62 (restarted 10:49 through run_probe.py): 0.703 (nulls
+0.263, 0.281) against P2's 0.763. The judge spoke 127 times in training (place_partial 104, place_foreign 23). Training
+by sixteenths 0.35, 0.64, 0.82, 0.93 (identical to P2 until slots are judged), 0.86, 0.91, 0.89, 0.89, 0.83, 0.85,
+0.83, 0.80, 0.67, 0.53, 0.78, 0.76. 11.156's lines: (i) the stolen-to-right ratio 2.89 (P2 3.39; line 1.5) FAILS;
+(ii) the largest fall 0.40 (P2 0.28; line 0.10) FAILS; (iii) 0.703 against 0.713 FAILS. The late echo gap shrank
+(+0.17, +0.05, +0.03, -0.01 against P2's +0.17, +0.08, +0.15, +0.10), and the dip moved later and deeper. Not as
+claimed: 127 verdicts against about 270 stolen wins (many stolen failures fall within one spread of the winner's
+usual place, and partial verdicts leave most of the confidence drop), and the cascade has wider channels than the
+answer cut. Read in the code: the base configuration (context_world_k.CORE) has protect "chance" (no cut while the
+confidence is at least 0.4), write_target "lit" and evidence_address "lit" (a failure reaches every lit slot: 1,651
+multi-lit outcomes in J1's training), and mouth_avoid 3.0: every failure writes an avoidance of the produced action for
+the routed slot (526 writes), switched on during that slot's recall once its confidence is under 0.4 (303 avoiding
+recalls) and cleared by a reward. So the hub is the confidence: a stolen failure (and, for a lit bystander, someone
+else's failure) lowers it 30%; under 0.4 the stored avoidance of the slot's own right answer switches on (inhibition
+of return, built for revision, 11.84), the next own-class answer goes wrong (the 48% persistence: each failure adds
+avoidance until a reward clears it), and the answer cut starts. The judge scales only the winner's drop and only when
+the reading is clearly foreign. Next, diagnostics before any new mechanism (11.156 (b)).
+
+**11.156 (b), diagnostics of the cascade's channel (committed before they run; 11:43).** P2's configuration exactly
+(the scaffold gate + POOL, seed 105, a quarter; from run-5e06b2e62), one change each: D1 mouth_avoid 0 (no avoidance
+coupling); D2 evidence_address "routed" (the outcome reaches only the routed slot). Read against P2: the change names
+the cascade's main channel if the stolen-to-right ratio falls to at most 1.5 and the largest fall to at most 0.10.
+Neither is a proposal: the avoidance coupling was adopted for revision (11.84) and the lit address for the physical
+address (11.104), so each would need the Gate and the guards.
