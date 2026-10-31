@@ -15158,3 +15158,16 @@ against 26,112), sibling failures rise 71 -> 271, recruitments of existing slots
 avoidance writes 526 -> 1,269 and avoiding recalls 303 -> 2,257: stage 2's filing was built on the lit address
 (11.104). So D2 does not separate the channels; it says the address cannot simply be switched. The targeted test keeps
 the lit address for rewards and filing and changes only whom a failure charges (11.160).
+
+**11.156 (b), D1: without the avoidance coupling the organism scores higher (12:43; development, no claim).** P2 with
+mouth_avoid 0: 0.818 (nulls 0.237, 0.229) against P2's 0.763. Right homes answering wrong 71 (P2 110; after a right
+own win 1.5% against 4.3%; after a stolen win 9.7% against 14.7%: the stolen-to-right ratio reads 6.26 only because
+the base fell further); the echo gap vanished (+0.00, -0.06, +0.03, -0.02 by quarter against P2's +0.17, +0.08, +0.15,
++0.10): much of the "echo" was the lose-shift coupling's trial-to-trial dependence, not the previous target's strike;
+but a damaged answer now stays wrong longer (wrong again after a wrong own answer 64.8% against 40.7%: no exploration
+to find it again). The victim loop is untouched (lost after a loss 0.357 against 0.152 after a right win, 2.35, as
+P2), and the dips remain (largest fall 0.24, P2 0.28). Read: the answer loop runs largely through the avoidance
+coupling (built for revision, 11.84), the victim loop through the rows (11.156 (c)); neither alone settles the long
+training. With D2 (confounded, above), 11.156 (b) is complete: the next step changes whom a failure charges and keeps
+the avoidance for young answers and changed rules only (avoid_scope "young", 11.144: switched on only since a slot's
+birth or its evidence gate's last opening, until its next reward).
