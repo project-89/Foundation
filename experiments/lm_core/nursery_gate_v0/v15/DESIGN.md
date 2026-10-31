@@ -14838,3 +14838,16 @@ a quarter in batch 4). The full training on 105 and DEPTH 32 are still running.
 **d377 note while it runs (06:49): H3 (DEPTH 6, claimed) cannot hold.** X1 on fresh seeds 551-558: 0.917, 0.789, 0.919,
 0.807, 0.917, 0.875, 0.828, 0.852 (mean 0.863): 5 of 8 at 0.85 or more against the line's 6 of 8. Recorded with
 d377's judge when it finishes.
+
+**11.153, the full training: unstable (07:16; development, no claim).** P2's configuration on seed 105 at PER_COMBO 384
+(four times the training): 0.513 in the frozen evaluation, nulls 0.240 and 0.279, contexts 0.984, fillers 0.996, 50
+slots in use. 11.153's line for the full training (the last eighth at least the best eighth less 0.10, the evaluation
+at least 0.713) FAILS. It is not a slow collapse: training by sixteenths 0.66, 0.85, 0.84, 0.84, 0.72, 0.81, 0.85,
+0.83, 0.83, 0.66, 0.77, 0.83, 0.89, 0.88, 0.85, 0.63: mostly 0.81-0.89 with dips to 0.72, 0.66 and 0.63, and the frozen
+evaluation was taken just after the last dip. The learning oscillates. The plainest sign: outcomes credited with more
+than one slot lit reach 24,662 (the quarter run: 946; four times the training would give about 3,800): the always-
+rewarded rows keep growing, more slots light at each outcome and the credit spreads; context depressions 2,822. The
+echo split (same-class versus different previous) does not grow here (0.72-0.88 both ways by eighth). So the pooled
+reading opens DEPTH 16 quickly, but long training is unstable; stabilizing it (the co-lighting from always-rewarded
+rows, the duplicate homes, the gate's physical form) comes before any guard or claim. A frozen evaluation taken once at
+the end of an oscillating run is a snapshot, not a level: later runs should evaluate at several points of the training.
