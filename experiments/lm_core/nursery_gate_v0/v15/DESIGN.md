@@ -15402,6 +15402,6 @@ tau <= log(1 + 2 r A^2 v / T)/(2 r): its horizon grows with the log of the strik
 code (bell_omega, gate_phase; dynamics ROTATION) is built off by default; its twin suite and a DEPTH 32 smoke are
 queued; committed when the twin passes.
 
-**11.159, DEPTH 8 and 2 so far (14:48).** XPB at DEPTH 8: 0.896 on seed 105 (X1 0.714; nulls 0.221, 0.237) and 0.945 on
+**11.159, DEPTH 8 and 2 so far (14:57).** XPB at DEPTH 8: 0.896 on seed 105 (X1 0.714; nulls 0.221, 0.237) and 0.945 on
 seed 106 (X1 0.464; nulls 0.268, 0.240): both above 0.85, where X1's fresh claim at 8 back had 0 of 8. DEPTH 2: 0.992
 on seed 105 (X1 0.958). Seeds 107 and 108 at DEPTH 8, the rest of DEPTH 2, DEPTH 4, the K worlds and the Gate follow.
