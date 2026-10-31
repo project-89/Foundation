@@ -15469,3 +15469,15 @@ struck together drift apart from zero) holds only for an instantaneous strike (P
 at DEPTH 32 is not run on this form. Next for the clock, if pursued: rotation only after the strike (between the slot's
 presentations), or a clock read against the slot's own phase at its last strike; 11.158 (b)'s S1 still tests the
 aliasing reading of B5.
+
+**11.155 (c), B8: seed 107's full training collapses (16:16; development, no claim).** write_gate "bells", X1 + POOL,
+DEPTH 16, seed 107, PER_COMBO 384: 0.250 with both nulls 0.250, contexts 0.250, fillers 0.267. Training by sixteenths
+0.36, 0.58, 0.67, 0.73, 0.78, 0.81, 0.78, 0.83, 0.78, 0.87, 0.67, 0.24, 0.26, 0.27, 0.26, 0.26. In the 22nd of 32 parts
+fillers began to take second homes (homes per filler position 1.0 -> 1.9), the gate leaked (fillers' channels 0.07 ->
+0.24) and the contexts' channels fell (0.89 -> 0.77); from the 23rd every presentation, context, filler and target, went
+to one home, and a third of all searches accepted no register (no_accept 33,311 of 104,542). Each target cue ended
+with one home. No NaN anywhere in the trace (readings, bells, row matches finite): a dynamical collapse of the search,
+not a numerical one. By 11.155 (c)'s line B8 FAILS. So the physical gate's steady full training is not general: seed
+105 steady (B6, 0.917), seed 107 collapsed (B8), seed 106 (B7) still running. Owed: a replay with the search's quench
+and acceptance traced to the collapse point (trial about 4,200); the d369-world guards (55k presentations per run, 4 of
+4 at DEPTH 6 and 8) stopped short of this run's collapse point (about 70k).
