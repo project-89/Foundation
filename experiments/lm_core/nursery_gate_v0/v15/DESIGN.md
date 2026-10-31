@@ -15405,3 +15405,9 @@ queued; committed when the twin passes.
 **11.159, DEPTH 8 and 2 so far (14:57).** XPB at DEPTH 8: 0.896 on seed 105 (X1 0.714; nulls 0.221, 0.237) and 0.945 on
 seed 106 (X1 0.464; nulls 0.268, 0.240): both above 0.85, where X1's fresh claim at 8 back had 0 of 8. DEPTH 2: 0.992
 on seed 105 (X1 0.958). Seeds 107 and 108 at DEPTH 8, the rest of DEPTH 2, DEPTH 4, the K worlds and the Gate follow.
+
+**11.159, DEPTH 8 complete: the EXTENDS line holds (15:09; development, no claim).** XPB at DEPTH 8, d369's history world,
+the full training: 0.896, 0.945, 0.911, 0.885 on seeds 105-108 (mean 0.909; nulls at most 0.268) against X1's 0.714,
+0.464, 0.435, 0.482 (mean 0.523): at least 0.85 on 4 of 4. With DEPTH 6 (4 of 4 at least 0.85, mean 0.924) the
+preregistered EXTENDS line (DEPTH 6 on 4 of 4 and DEPTH 8 on at least 3 of 4) holds: 6 and 8 back go to fresh-seed
+claims with XPB once the KEEP guards (DEPTH 2 and 4, the K worlds, the Gate) have reported.
