@@ -1,7 +1,8 @@
 """TRACE AT DEPTH, second form (development probe; no claim; DESIGN 11.150): probe_trace.py plus, at every target onset
 of every 4th training trial and of the normal evaluation, the whole row-match vector (which slots' rows answer the
 reading) with the trial's homes (context, fillers, target), and at the evaluation targets the bells' complex states
-and slow averages (the phase test; whether the slow average cancels the context). The rest as in probe_trace.py: why nothing learns at DEPTH 16, with the write gate or
+and slow averages (the phase test; whether the slow average cancels the context). The reading recorded is the
+organism's own (_read_bells: with read_floor or read_pool as configured). The rest as in probe_trace.py: why nothing learns at DEPTH 16, with the write gate or
 without. d378's long world, run exactly as history_world.main, with read-only hooks on the organism's respond and
 learn_from_reward (the run's own JSON is written as usual and its numbers are unchanged; the trace goes to
 OUT.trace.npz):
@@ -61,7 +62,10 @@ def make(config, world, s, tag):
             ch = state["ctx_home"]
             others = [m for m in range(R) if m != ch and m not in state["fill_homes"]]
             fh = sorted(state["fill_homes"] - {ch})
-            reading = sub.context_read * (amp - sub.amp_mean)
+            if hasattr(org, "_read_bells"):              # the organism's own reading (11.152: read_floor, read_pool)
+                reading = org._read_bells(amp)
+            else:
+                reading = sub.context_read * (amp - sub.amp_mean)
             z_now, m_now = sub.bank_state[0].astype(np.complex64), np.asarray(sub.amp_mean, np.float32).copy()
             nrm = float(np.linalg.norm(reading))
             onset = {"amp_ctx": A[:, ch].tolist() if ch >= 0 else [np.nan] * nr,

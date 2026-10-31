@@ -14524,3 +14524,112 @@ hold at most k A^2/(e^2 D^2 P0): IT FALLS AS 1/D^2 (the model panel's Fable 5 de
 DEPTH 8 without the gate and 3.5% at DEPTH 16 with it are of this kind). Scope: the Gaussian-type tail is assumed, not
 derived for the organism's bells; learning (RowAveraging) and whether a floored reading makes the rows learn (11.150's
 probes) are not shown.
+
+**11.149, the three traces (00:56-02:12; scratchpad trace/, copied to studies/d378_long/traces when the night's
+probes are recorded).** All three reproduce their runs' numbers (the hooks change nothing). Seed 105, PER_COMBO 96, the
+long world:
+
+| | DEPTH 16 + gate | DEPTH 16, X1 | DEPTH 8 + gate |
+|---|---|---|---|
+| targets (nulls) | 0.294 (0.289, 0.260) | 0.221 (0.234, 0.234) | 0.471 (0.214, -) |
+| context home's share of the reading | 3.5% | 0.4% | 7.9% |
+| power in the two fastest bands | 89% | 97% | 81% |
+| the evaluation reading carries the context (8-way, chance 0.125) | 0.44 | 0.68 | 0.85 |
+| best single band | 1/27: 0.79 | 1/9: 0.99 | 1/9: 0.89 |
+| the same reading cut at 3 band spreads | 0.89 | 0.41 | - |
+| target home's row match, first to last quarter | +0.10 to +0.26 | +0.16 to +0.02 | +0.13 to +0.40 |
+| best other row's match | +1.1 | +1.2 | +1.1 to +1.4 |
+| homes used (contexts / targets, last quarter) | 15 / 11 | 10 / 34 | 12 / 11 |
+
+Readings: (1) the learning tracks the deciding share: at DEPTH 8 with the gate (7.9%) the target homes' rows learn and
+the targets reach 0.47 at a quarter of the training; at DEPTH 16 (3.5%) they barely move; without the gate (0.4%) not
+at all. (2) Without the gate the fillers write every trial and dominate the bells (their homes' 1/243 bells 14.2
+against the context home's 9.6), but they are the same on every trial, so the bands still carry the context (1/9
+0.99), and a floor cannot help there (the fillers' bells pass it: 0.41). With the gate the per-band information is
+lower (0.74, 0.79) because the contexts' homes move more (15 homes for 8 contexts, against 10; the gate's runs
+re-recruit existing slots far more, 134 against 18): the gate costs some stability of the contexts' homes. (3) In all
+three a slot other than the target's home matches the target's reading best (+1.1 to +1.4; the smoke in 11.151 says
+a filler home's). So the floor (11.150) is the first step and the rows (11.151) the second.
+
+**Canon checked (the workflow's canon search, 02:00; recorded in full with the night's review).** The floor was
+anticipated: DESIGN 11.99 (iii) ("a context read gated by the bell's own amplitude ... would scale with the number of
+slots"), scale/REPORT.md point 4 and THRESHOLDS.md (c), which built a thermal-model floor in the scale prototype and
+found the deciding share at DEPTH 2 falling 0.33, 0.044, 0.002 as built at R = 64, 4,096, 125,000 but staying
+0.49-0.53 floored: the depth wall and the scale wall are the same wall. Rows relearned under a floored reading were
+never tested (THRESHOLDS: "Not checked"; its offline test kept rows written under the unfloored reading, which says
+nothing either way). On the saved DEPTH 16 readings the 4-class share (the class the target's answer needs) rises from
+0.015 as built (below d371's failing line, 0.022) to 0.054-0.065 floored (about its working line at DEPTH 4, 0.065):
+expect marginal learning from the floor alone, so the rows matter. The data-driven band spread in read_floor (mean
+|d|) is inflated by strikes in the slow bands: k = 3 is safe (0.85 decoding), k = 4 is not (0.70-0.73); a thermal-model
+floor (signal-independent) reaches 0.91 at k = 3. Correction to 11.139-11.140: "the depth-4 horizon matches d301b's
+readout of the bank" compares against the normalized read-in that d301c (additive) and d317 (the organism's own
+bank: the key decoded at 0.99 at lag 64, 0.95 at 128) superseded; the bank is not bounded near 4-8 items.
+
+## 11.152 The free-energy reading, and a recency bug (development probes; committed before they run)
+
+**The workflow's designs (02:30; three lenses with adversarial critiques; recorded in full with the night's review).**
+Offline on 11.149's saved DEPTH 16 readings, with rows relearned from scratch (the bank frozen as recorded; ideal
+sibling answers; the organism's fold and delta rule at step 0.5; held-out halves): the as-built reading reaches
+0.42-0.45, floored 0.83-0.90 (read_floor k 3 as built: 0.83-0.85; a temperature floor: 0.86-0.90), and floored with
+one divisive pool per rate band 0.87-0.90 WITH THE GATE OR WITHOUT IT (0.89-0.90), DEPTH 8 0.91, DEPTH 4 0.95-0.98.
+As built 64-85% of each learned row's |W|^2 sits in the two fastest bands, which hold only noise: the rows are
+memories of thermal noise, and the fixed-step cap binds through the reading, not the step (on floored readings step
+0.5 learns as well as 0.1 and better than averaging). The +1.1 rows are reproduced exactly: a row rewarded at every
+presentation grows to |W| about 1/|mean reading| = 3.9, matching held-out target onsets at +0.83 on average and +1.10
+at best (the fillers'; row_rpe cleans them, but slowed the targets' learning 1.5-2x in a joint toy). With the gate the
+context cues fragment (4 of 8 answered by 2-4 homes, born while the gate learned; homes switch on 23-27% of
+presentations against 0-7% without it), and the strongest above-floor interferer at DEPTH 16 is the previous trial's
+TARGET home (lag 17), which slot identity separates. Without the gate read_floor keeps the fillers' strikes (98% of
+the reading; offline 0.35), so S3 should fail, while the pooled reading reads the context without the gate (offline
+0.84): the slow average plus one pool per band does on the read side what the write gate does on the write side.
+Past DEPTH 100 a trap: one slow-average clock (CONTEXT_ADAPT 100 presentations) in every band makes each band a
+recency window whose single-strike deviation crosses zero at about 25, 49, 91 and 151 presentations (1/9 to 1/243),
+whatever bells are added; adaptation on each band's own clock is the later fix. A Hermitian bell-to-bell cascade
+cannot help (a coupling from a fast bell drains the slow one into the fast one's loss: it delivers at most
+gamma_m/gamma_0 of a strike to band m), and phase adds only the slot's identity here (struck phases reproducible,
+resultant 0.99-1.00); detuned bells (a phase clock) give new information only for same-slot timing, a later world.
+
+**A bug found (the learning lens; checked in the code).** recency_period's usual gap takes the gap just ended BEFORE
+the reward trace is read (learn_from_reward: _hear_own_cue, then apply_evidence_gate, _sibling_failure,
+_reward_recent), so at the first presentation after a long break (the Gate's R5, about 1,300 presentations) the window
+is tau = N p_new = (N - 1) p_old + gap, at least the trace's age: a stale trace reads as recent, against
+CueTimeWindow.break_stale's hypothesis (every gap at most M). In the stored lives: X1 makes exactly one more failure row
+write than X0 on seeds 105, 106 and 108; on 108 (and 107) X1's R5 took the sibling route (phys_gate_opened 1 -> 0,
+sibling_failures 0 -> 1) where X0 opened the evidence gate, so two of X1's four R5 passes in d376 came through a newborn
+sibling with the old answer never cleared (both still passed the frozen test); X2's seed-106 failure is the same route
+failing (its old home's onset match under the bar, so the first revision failure filed as a sibling failure; the old
+home keeps the old answer and races the newborn: new rule 0.50, after the restart old 0.46). d377's Gate (X1, fresh
+seeds) carries the same exposure; its R5 stands as measured and is read with this in mind.
+
+**Built (organism.py; all off by default; the doc blocks there).** `read_pool` sigma_p with `read_floor_source`
+"thermal", `read_value` and `read_pool_prior`: THE FREE-ENERGY READING (each bell's deviation in units of its thermal
+spread, from the temperature alone; passed above the barrier read_floor; divided by sigma_p plus its band's total, one
+pool per band; then the global norm; the loss-channel weights only as an optional prior). `recency_break` "clip": the
+reward trace's verdict from the usual gap as it stood; the gap folded in after the evidence gate and the failure
+writes, clipped at recency_period usual gaps (counted: recency_clips). Smoke below.
+
+**The probes (scratchpad p1152/run_1152.sh, copied here after; from a snapshot of this commit; exact kernel;
+PER_COMBO 96; seed 105 in the history worlds; beside 11.150's lanes, cap-d377 5 meanwhile; 11.150's parent driver
+stopped so that one driver owns the cap; its lanes run on). POOL = read_pool 2, read_floor 3, source "thermal",
+value "hard".**
+- twin suite (11.152's options off);
+- P1: DEPTH 16, the long world, X1 + POOL WITHOUT the gate (probe_trace2): against X1 (0.221) and S3;
+- P2: DEPTH 16, X1 + gate + POOL (probe_trace2): against the gate alone (0.294) and S1;
+- P3: DEPTH 8, d369's world, X1 + POOL without the gate: against X1 at a quarter (0.266) and the gate (0.719);
+- R5 with recency_break clip, the Gate's life with the revised cue's routes (r5_routes.py): X2-106, X1-108, X1-107;
+  then the routes of X1-106 and X2-106 as built.
+Read: the pooled reading opens DEPTH 16 if P1 or P2 reaches 0.40 with nulls at most 0.30 and the trace shows the target
+home's row match rising above the best other row; P3 at least X1's 0.266 at DEPTH 8. The recency fix works if X1-108
+opens the evidence gate (phys_gate_opened at least 1) with no R5 sibling failure and X2-106 revises (new rule at least
+0.9, old rule after the restart at most 0.1). One seed at a quarter of the training: positives go to more seeds, the
+full training and d376's guards (DEPTH 2-8, K = 32, the Gate) before any claim, because the pooled reading changes
+every match.
+Smoke (02:55; a live organism in the long world at DEPTH 8, 40 trials, every answer rewarded): the pooled reading is
+sparse (45 of 384 bells nonzero) with each band's share equalized (band norms 0.91-0.97 before the global norm); the
+thermal spreads by band 0.146, 0.144, 0.140, 0.130, 0.109, 0.079 (the physics lens's derivation, within 3-15% of
+THRESHOLDS' measured quiet bells). recency_break: 16 clips in those 40 trials, a birth transient (a new slot's usual
+gap starts at SPLIT_RECENT / N = 4 presentations and the contexts recur every 72, so their first few gaps are clipped
+until the usual gap catches up): the fix is not inert in the history world early in life. A probe flaw found by the
+smoke: probe_trace.py (and probe_trace2.py until now) recompute the reading by the as-built formula, not the
+organism's own, so 11.150's S1, S3 and S4 traces show the as-built reading's decoding (their row matches and outcomes
+are the organism's own); probe_trace2.py now records org._read_bells (the reading as configured).

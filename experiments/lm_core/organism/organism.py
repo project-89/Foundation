@@ -672,6 +672,23 @@ BOOST_SCOPES = ("lit", "own")
 #   filler home's in 94-100% of onsets) and lift the fillers there, where the outcome then reaches them (evidence
 #   address "lit"). With row_rpe a confident slot's routine reward writes almost nothing and a failure it did not
 #   expect writes in full. Physical form: a three-factor rule, the slot's own slow unit against the reward broadcast.
+# `read_pool` sigma_p, `read_floor_source`, `read_value`, `read_pool_prior` (11.152; None / "band" / "hard" / 0 as
+#   built): THE FREE-ENERGY READING. Each bell's deviation from its slow average in units of its thermal spread
+#   (from the temperature alone: the Rayleigh spread of a bell holding variance T per component, less what the slow
+#   average follows; _thermal_sd), passed only above the barrier read_floor ("hard": at its value; "excess": what
+#   exceeds it), then divided by sigma_p plus its band's total: one divisive pool per rate band, so no band (the fast
+#   ones, read loudest as built) sets the scale for the others; the loss-channel weights only as an optional prior
+#   min(1, (w_r/w_2)^a); then the global norm as before. read_floor_source "thermal" alone gives read_floor this
+#   temperature floor instead of the band's current spread (which strikes in the slow bands inflate). The model
+#   panel and the workflow (11.152): only energy above the bath can act on a reader, a barrier near sqrt(2 ln N) of
+#   the thermal spread keeps the many quiet bells from acting, and the pools let each timescale carry its own share;
+#   offline on 11.149's saved readings with relearned rows, 0.87-0.90 at DEPTH 16 with the gate or without it.
+#   Physical form: a rectifying read synapse biased by the temperature, and one shunting pool per band (broadcast).
+# `recency_break` "clip" (11.152; None as built; with recency_period): A BREAK IS JUDGED BY THE WINDOW BEFORE IT. As
+#   built the usual gap takes the gap just ended before the reward trace is read, so the first presentation after a
+#   long break (the Gate's R5) stretches the window by the break itself and a stale trace reads as recent, against
+#   CueTimeWindow.break_stale's hypothesis. With "clip" the verdict uses the usual gap as it stood; the gap is folded
+#   in after the evidence gate and the failure writes, clipped at recency_period usual gaps (counted: recency_clips).
 # `strike_depression` U and `strike_recovery` tau (11.142; 0 as built): A SLOT THAT STRIKES OFTEN STRIKES SOFTER. Each
 #   memory slot has a resource x in (0, 1] that scales its bells' channel (conductance g x instead of g; dynamics.py).
 #   While the channel is open the resource is used up in proportion to the channel's flow, calibrated so that one
@@ -1034,6 +1051,12 @@ class Organism:
     read_floor = None
     row_rpe = False
     _rpe = {}
+    read_floor_source = "band"
+    read_pool = None
+    read_value = "hard"
+    read_pool_prior = 0.0
+    recency_break = None
+    _recency_pending = None
     strike_depression = 0.0
     strike_recovery = 50.0
     row_center = 0.0
@@ -1071,7 +1094,8 @@ class Organism:
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
                  recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0,
-                 bank_copies=None, read_floor=None, row_rpe=False):
+                 bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
+                 read_value="hard", read_pool_prior=0.0, recency_break=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1294,6 +1318,16 @@ class Organism:
         if row_rpe and row_rule != "delta":
             raise ValueError("row_rpe needs row_rule 'delta'")
         self.row_rpe = bool(row_rpe)                                          # `row_rpe` above (11.151)
+        if (read_floor_source not in ("band", "thermal") or read_value not in ("hard", "excess")
+                or not read_pool_prior >= 0.0 or (read_pool is not None and (not read_pool > 0.0 or not bank))):
+            raise ValueError("read_floor_source 'band' or 'thermal'; read_value 'hard' or 'excess'; read_pool > 0 with a "
+                             "bank; read_pool_prior >= 0")
+        self.read_floor_source, self.read_value = read_floor_source, read_value   # `read_pool` above (11.152)
+        self.read_pool = None if read_pool is None else float(read_pool)
+        self.read_pool_prior = float(read_pool_prior)
+        if recency_break not in (None, "clip") or (recency_break is not None and recency_period is None):
+            raise ValueError("recency_break must be None or 'clip' (with recency_period)")
+        self.recency_break = recency_break                                     # `recency_break` above (11.152)
         if not (0.0 <= strike_depression < 1.0) or not strike_recovery > 0.0 or (
                 strike_depression > 0.0 and not (self.bank and bank_source == "slots")):
             raise ValueError("strike_depression must be in [0, 1) (> 0 only with a slots bank) and strike_recovery > 0")
@@ -1462,7 +1496,7 @@ class Organism:
         rewarded = bool(is_rewarded(action))
         self._trials += 1
         if self.recency_period is not None:                 # `recency_period` above: before any reading of the trace
-            self._hear_own_cue(cue, mask)
+            self._hear_own_cue(cue, mask)                   # (`recency_break` above: the gaps held until after them)
         accepted = self.last_search_accepted
         # who the outcome reaches (THE SLOW UNITS' ADDRESS above): the routed register, or every slot lit right now
         slots = self._outcome_address(int(register)) if accepted else []
@@ -1494,6 +1528,8 @@ class Organism:
                     # failure depression (CONTEXT_LEARNINGS above): the memory that answered moves away from this context
                     self._context_write(m, -self.context_depression * c_before[m])
                     self.filing.count_event("context_depressions")
+        if getattr(self, "recency_break", None) == "clip" and self._recency_pending:   # `recency_break` above (11.152)
+            self._apply_recency_pending()
         if getattr(self, "mouth_avoid", 0.0) > 0.0 and self.last_search_accepted:
             self._note_outcome_for_avoidance(corrected, action, rewarded)
         if rewarded and self._answer_young is not None and self.last_search_accepted:
@@ -1682,8 +1718,25 @@ class Organism:
                 continue
             last = body.cue_heard_t[m]
             if not np.isnan(last) and now > last:
-                body.cue_period[m] += rate * ((now - last) - body.cue_period[m])
+                if getattr(self, "recency_break", None) == "clip":     # `recency_break` above (11.152): held
+                    if self._recency_pending is None:
+                        self._recency_pending = []
+                    self._recency_pending.append((int(m), now - last))
+                else:
+                    body.cue_period[m] += rate * ((now - last) - body.cue_period[m])
             body.cue_heard_t[m] = now
+
+    def _apply_recency_pending(self):
+        """`recency_break` "clip" (11.152): after the trace's verdicts, each hearing slot folds its gap into its usual
+        gap, clipped at recency_period usual gaps (a break no longer stretches the window it is judged by)."""
+        body, rate = self.body, 1.0 / self.recency_period
+        for m, g in self._recency_pending:
+            p = float(body.cue_period[m])
+            clipped = min(g, self.recency_period * p)
+            if clipped < g:
+                self.filing.count_event("recency_clips")
+            body.cue_period[m] = p + rate * (clipped - p)
+        self._recency_pending = []
 
     def _slow_units_step(self, m, rewarded, cue, mask):
         """One slot's confidence and surprise through one outcome window (THE EVIDENCE GATE AS PHYSICS; THE SLOW UNITS'
@@ -2266,8 +2319,41 @@ class Organism:
         if k is None:
             return d
         D = d.reshape(len(self.bank_rates), -1)
-        s = 1.2533 * np.mean(np.abs(D), axis=1, keepdims=True)
+        if getattr(self, "read_floor_source", "band") == "thermal":        # `read_pool` above (11.152)
+            s = self._thermal_sd()[:, None]
+        else:
+            s = 1.2533 * np.mean(np.abs(D), axis=1, keepdims=True)
         return np.where(D > k * s, D, 0.0).ravel()
+
+    def _thermal_sd(self):
+        """`read_pool` (11.152): each band's thermal spread of a quiet bell's deviation |z| - m, from the medium alone:
+        the Rayleigh amplitude spread sqrt((4 - pi)/2) sqrt(T) of a bell whose components each hold variance T
+        (dynamics: per-step noise sqrt(2 T rate dt)), less what the slow average m (CONTEXT_ADAPT presentations)
+        follows of a fluctuation of correlation time 1/rate: x sqrt(CONTEXT_ADAPT / (CONTEXT_ADAPT + 1/rate))."""
+        T = float(getattr(self, "temperature", TEMP))
+        r = np.asarray(self.bank_rates, float)
+        return math.sqrt((4.0 - math.pi) / 2.0) * math.sqrt(T) * np.sqrt(CONTEXT_ADAPT / (CONTEXT_ADAPT + 1.0 / r))
+
+    def _read_bells(self, amp):
+        """The bells as the rows hear them (before the global norm). As built: the loss-channel weights times each
+        bell's deviation from its slow average (`read_floor` cuts it). With `read_pool` sigma_p (11.152): THE
+        FREE-ENERGY READING: the deviation in units of the bell's thermal spread, passed above the barrier read_floor
+        ("hard": at its value; "excess": what exceeds the barrier), divided by sigma_p plus its band's total (one
+        pool per rate band), times the optional prior min(1, (w_r / w_2)^a) on the loss-channel weights."""
+        sub = self.substrate
+        d = amp - sub.amp_mean
+        pool = getattr(self, "read_pool", None)
+        if pool is None:
+            return sub.context_read * self._squelch(d)
+        nr = len(self.bank_rates)
+        U = d.reshape(nr, -1) / self._thermal_sd()[:, None]
+        k = getattr(self, "read_floor", None) or 0.0
+        E = np.maximum(U - k, 0.0) if self.read_value == "excess" else np.where(U > k, U, 0.0)
+        R = E / (pool + np.linalg.norm(E, axis=1, keepdims=True))
+        if self.read_pool_prior > 0.0:
+            w = np.asarray(sub.context_read, float).reshape(nr, -1)[:, 0]
+            R = R * np.minimum(1.0, (w / w[min(2, nr - 1)]) ** self.read_pool_prior)[:, None]
+        return R.ravel()
 
     def _gain_onset(self, learn, cue=None, mask=None):
         """context_mode "gain" (CONTEXT_MODES above): read the bells' envelopes at the cue's onset, relative to their
@@ -2278,7 +2364,7 @@ class Organism:
         if getattr(self, "awaken", 0.0) > 0.0:
             self._awaken_owners()                           # `awaken` above (11.120; scaffold)
         amp = np.abs(sub.bank_state[0])
-        a = sub.context_read * self._squelch(amp - sub.amp_mean)       # `read_floor` above (11.150)
+        a = self._read_bells(amp)                                   # `read_floor` (11.150), `read_pool` (11.152) above
         sub.amp_mean = sub.amp_mean + (amp - sub.amp_mean) / CONTEXT_ADAPT
         if getattr(self, "claim_bells", 0.0) > 0.0:         # `claim_bells` above (11.123): the claim bells are bells
             self._claim_decay()
@@ -2391,7 +2477,7 @@ class Organism:
         conductance k x confidence x lift, the lift read on the bank's bells now (the rows' bank part)."""
         self._claim_decay()
         sub, body = self.substrate, self.body
-        a = sub.context_read * self._squelch(np.abs(sub.bank_state[0]) - sub.amp_mean)
+        a = self._read_bells(np.abs(sub.bank_state[0]))
         n = float(np.linalg.norm(a))
         if n <= 0.0:
             return
@@ -2414,7 +2500,7 @@ class Organism:
         awaken x (W.a - bar) / (1 - bar) of a lit slot's strike, each bell keeping its phase."""
         sub, body = self.substrate, self.body
         amp = np.abs(sub.bank_state[0])
-        a = sub.context_read * self._squelch(amp - sub.amp_mean)
+        a = self._read_bells(amp)
         n = float(np.linalg.norm(a))
         a = a / n if n > 0.0 else a
         bar = self.gain_bar if self.awaken_bar is None else self.awaken_bar
