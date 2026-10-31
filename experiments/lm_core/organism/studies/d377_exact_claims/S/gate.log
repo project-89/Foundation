@@ -1,0 +1,38 @@
+32 jobs, 0 already done, 32 to run, 4 workers
+done ctx0_R64_W64_controls_524.json (78.1s)
+done ctx0_R64_W64_controls_523.json (79.8s)
+done ctx0_R64_W64_controls_522.json (80.0s)
+done ctx0_R64_W64_controls_521.json (80.5s)
+done ctx0_R64_W64_controls_527.json (81.5s)
+done ctx0_R64_W64_controls_526.json (81.7s)
+done ctx0_R64_W64_controls_525.json (83.9s)
+done ctx0_R64_W64_controls_528.json (84.6s)
+done FS4RXOSTP_R64_W64_controls_522.json (79.8s)
+done FS4RXOSTP_R64_W64_controls_521.json (80.1s)
+done FS4RXOSTP_R64_W64_controls_523.json (80.2s)
+done FS4RXOSTP_R64_W64_controls_524.json (79.7s)
+done FS4RXOSTP_R64_W64_controls_526.json (78.7s)
+done FS4RXOSTP_R64_W64_controls_525.json (79.6s)
+done FS4RXOSTP_R64_W64_controls_527.json (79.7s)
+done FS4RXOSTP_R64_W64_controls_528.json (79.2s)
+done ctx0_R64_W64_life_522.json (216.2s)
+done ctx0_R64_W64_life_524.json (218.5s)
+done ctx0_R64_W64_life_521.json (226.1s)
+done ctx0_R64_W64_life_523.json (226.9s)
+done ctx0_R64_W64_life_526.json (218.9s)
+done ctx0_R64_W64_life_525.json (224.8s)
+done ctx0_R64_W64_life_528.json (218.5s)
+done ctx0_R64_W64_life_527.json (228.8s)
+done FS4RXOSTP_R64_W64_life_521.json (218.2s)
+done FS4RXOSTP_R64_W64_life_522.json (218.7s)
+done FS4RXOSTP_R64_W64_life_523.json (217.1s)
+done FS4RXOSTP_R64_W64_life_524.json (219.0s)
+done FS4RXOSTP_R64_W64_life_526.json (224.7s)
+done FS4RXOSTP_R64_W64_life_525.json (226.8s)
+done FS4RXOSTP_R64_W64_life_527.json (226.3s)
+done FS4RXOSTP_R64_W64_life_528.json (225.3s)
+summary (mean [min-max] over seeds):
+  FS4RXOSTP controls                 8 seeds  frozen_A 0.238 [0.188-0.319]  shuffled_A 0.283 [0.125-0.507]
+  FS4RXOSTP life                     8 seeds  A_after_A 0.989 [0.965-1.000]  A_after_B 0.997 [0.993-1.000]
+  ctx0 controls                      8 seeds  frozen_A 0.238 [0.188-0.319]  shuffled_A 0.209 [0.097-0.417]
+  ctx0 life                          8 seeds  A_after_A 1.000 [1.000-1.000]  A_after_B 1.000 [1.000-1.000]

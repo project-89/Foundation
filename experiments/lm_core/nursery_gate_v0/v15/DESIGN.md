@@ -15011,3 +15011,41 @@ Its counters show no place_foreign or place_partial, but the history world's JSO
 recorded. J1 and J2 (started 10:30 and 10:36) were stopped unread and restarted at 10:49 from the same snapshot through
 a wrapper (probes_1156/run_probe.py) that runs probe_trace2 unchanged and dumps every organism's full counters at exit
 (RUN.stats.json), so the verdicts are counted. Nothing else changed.
+
+**11.155, B1 and B2: the physical gate beats the scaffold (11:06; development, no claim).** write_gate "bells", X1 +
+POOL, DEPTH 16, a quarter of the training, from run-a1c74ae88. B1 (seed 105): 0.812 (nulls 0.216, 0.258) against the
+scaffold's 0.763 (P2); B2 (seed 106): 0.880 (nulls 0.242, 0.240) against 0.859. The channels at the homes in the
+evaluation: fillers 0.102 (B1; 13% of filler presentations above 0.2) and 0.086 (B2; 9%), contexts 0.895 and 0.888,
+targets 0.881 and 0.887 (the scaffold: 0.001, 0.88, 0.87). Training by sixteenths: B1 0.27, 0.32, 0.33, 0.50, 0.55,
+0.54, 0.59, 0.73, 0.58, 0.70, 0.74, 0.84, 0.83, 0.86, 0.83, 0.88 (slower to start than the scaffold's 0.35, 0.64,
+0.82, 0.93, then still rising at the end); B2 0.29 ... 0.92, 0.95, 0.90. The largest fall below an earlier best from
+the third sixteenth on: 0.15 and 0.05, against the scaffold's 0.28 (P2) and 0.20 (11.153's seed 106). By 11.155's
+rule: the evaluations, the nulls and the contexts' channels meet the line on both seeds, and the fillers' channels on
+B2 (0.086); on B1 the fillers' channel is 0.102 against the 0.10 bar, so as written the line is NOT met on B1 (by
+0.002; the first filler's leak, 11.155's smoke). Read: the gate's physical form does the scaffold's work at DEPTH 16
+with a better evaluation on both seeds and steadier training; the closure is looser than the pointer's (the first
+filler, which follows eight different context homes, and a residual from the previous target's fast bell sharing the
+prediction). The cascade is untouched by the gate (stolen-to-right ratio 5.0 on both, against 3.4 and 4.3 for the
+scaffold: a home's next own-class answer after a stolen win is wrong 14.7-14.9% of the time against 2.9-3.0%), as
+expected: it is the place judge's question (11.156). Owed before any claim: the first filler's leak (a sharper fast-
+bell pattern, so the loudest echo dominates, reduces the delta rule to the successor rule exactly), more seeds, DEPTH
+32, the full training, and the guards.
+
+**d377 COMPLETE: X1 on the exact kernel, fresh seeds (11:03; judge.out; preregistered 11.148).** The arm chosen by
+choose_d377 (decision_d377.json): FS4RXOSTP (X1). Stage 2 at 32 contexts per cue (11.127's claims): targets at least
+0.85 on 8 of 8 (mean 0.891; nulls at most 0.253; context cues at least 0.991; no collapse; at most 8 memories per
+target): PASSES. Stage 2 at 8 contexts (d336's S1): 8 of 8, mean 1.000: PASSES. The context world's claims (11.99):
+C1, C2, C3, C5 pass, C4 FAILS (the Gate with the context on: R1-R4 8 of 8, R5 6 of 8; with it off 8 of 8): not all
+hold. The physical audit (C6): PASSES. The transfer world (d353's C1-C6, with the claim bells): ALL HOLD (same minus
+other +0.51 to +0.88; the Gate no harm). The gap (G1-G3): ALL HOLD (errors 0.607 of the control's; targets 1-5 +0.291).
+Sequences (Part H, seeds 551-558): DEPTH 2 8 of 8 at least 0.85 with the no-history learner at chance on every seed
+(0.22-0.27): H1 HOLDS; DEPTH 4 8 of 8 (0.91-0.97): H2 HOLDS; DEPTH 6 5 of 8 (0.79-0.92, mean 0.863): H3 FAILS; DEPTH 8
+0 of 8 (mean 0.51): H4 FAILS (reported only). X1's own Gate: R1-R4 8 of 8, R5 6 of 8 (seeds 521-528) and 5 of 8
+(531-538): the revision rung fails. The recency bug (11.152) was declared before the run as this Gate's exposure: in 4
+of the 7 failing lives (527; 537; with the claim bells 534, 537) the evidence gate never opened in the whole life and a
+newborn sibling took the revision (the bug's route: the old home keeps the old answer and races, or the revision does
+not survive the restart); the other three opened once somewhere in the life (the counters are life-wide, so R5 cannot
+be separated from the other phases). Earned on the exact kernel: stage 2 at 8 and 32 contexts, the transfer, the gap,
+and sequences 2 and 4 back; not earned: the context world's C4 and X1's R5 (both the revision rung), sequences 6 and 8
+back. The recency fix (recency_break "clip"; 3 of 3 development lives) is the candidate for the revision rung;
+adopting it means re-running X1's battery.

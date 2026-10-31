@@ -1,0 +1,140 @@
+== ctx0
+== ctx0 ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 8/8 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] after restart [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] reset ctrl [0.25, 0.32, 0.23, 0.19, 0.23, 0.24, 0.23, 0.22]
+        B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0, 0.96, 1.0, 1.0, 0.96] others [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0, 0.96, 1.0, 1.0, 0.96] old [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.4, 0.34, 0.05, 0.0, 0.32, 0.02, 0.55, 0.3] hop [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.25, 0.32, 0.23, 0.19, 0.23, 0.24, 0.23, 0.22] shuffled A [0.22, 0.13, 0.14, 0.23, 0.1, 0.28, 0.16, 0.42] shuffled B [0.19, 0.28, 0.15, 0.12, 0.4, 0.3, 0.32, 0.21]
+== FS4RXOSTP
+== FS4RXOSTP ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 6/8 seeds pass -> fails
+  life: A [1.0, 0.99, 0.99, 0.97, 0.97, 1.0, 0.99, 1.0] after restart [1.0, 1.0, 0.98, 0.96, 0.96, 1.0, 0.98, 1.0] reset ctrl [0.25, 0.32, 0.23, 0.19, 0.23, 0.24, 0.23, 0.22]
+        B [0.99, 0.99, 0.99, 1.0, 0.99, 0.98, 1.0, 0.99] A after B [1.0, 0.99, 0.99, 1.0, 0.99, 1.0, 1.0, 0.99]
+        revise new [1.0, 1.0, 0.96, 0.62, 0.92, 0.92, 0.88, 0.88] others [0.01, 0.01, 0.01, 0.02, 0.02, 0.01, 0.01, 0.01] after restart new [1.0, 0.96, 0.96, 0.54, 1.0, 0.88, 0.38, 0.83] old [0.0, 0.0, 0.0, 0.04, 0.0, 0.08, 0.21, 0.12]
+        chain in life direct [0.29, 0.32, 0.03, 0.0, 0.24, 0.09, 0.35, 0.33] hop [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 1.0]
+  controls: frozen A [0.25, 0.32, 0.23, 0.19, 0.23, 0.24, 0.23, 0.22] shuffled A [0.2, 0.36, 0.12, 0.51, 0.19, 0.25, 0.35, 0.27] shuffled B [0.26, 0.29, 0.26, 0.3, 0.08, 0.24, 0.17, 0.27]
+== judge S32 (DESIGN 11.127's claims)
+| seed | targets | SHUFFLED | FROZEN | context cues | memories per target (max) | slots in use | eighths |
+|---|---|---|---|---|---|---|---|
+| 521 | 0.859 | 0.249 | 0.250 | 0.999 | 7 | 90 | 0.71 0.90 0.93 0.92 0.91 0.91 0.90 0.89 |
+| 522 | 0.866 | 0.244 | 0.249 | 0.997 | 7 | 84 | 0.74 0.93 0.90 0.90 0.90 0.89 0.88 0.88 |
+| 523 | 0.948 | 0.236 | 0.253 | 0.999 | 8 | 79 | 0.64 0.87 0.93 0.95 0.95 0.96 0.95 0.95 |
+| 524 | 0.892 | 0.242 | 0.249 | 0.998 | 7 | 86 | 0.79 0.90 0.90 0.92 0.91 0.90 0.92 0.90 |
+| 525 | 0.858 | 0.250 | 0.249 | 0.998 | 8 | 80 | 0.69 0.93 0.93 0.93 0.90 0.90 0.90 0.88 |
+| 526 | 0.870 | 0.240 | 0.253 | 0.999 | 8 | 90 | 0.66 0.83 0.88 0.85 0.87 0.87 0.88 0.87 |
+| 527 | 0.951 | 0.243 | 0.249 | 0.999 | 7 | 85 | 0.57 0.86 0.91 0.93 0.95 0.95 0.95 0.96 |
+| 528 | 0.887 | 0.249 | 0.245 | 0.991 | 8 | 90 | 0.65 0.92 0.94 0.93 0.92 0.93 0.92 0.89 |
+S32 targets >= 0.85 on 8/8 (need 6; mean 0.891); nulls max 0.253 (line 0.40); context cues min 0.991 (line 0.95); collapses 0; memories per target max 8 (line 16) -> PASSES
+== judge S8 (d336's S1)
+| seed | targets | SHUFFLED | FROZEN | context cues | memories for the targets | splits | slots in use |
+|---|---|---|---|---|---|---|---|
+| 521 | 1.000 | 0.258 | 0.266 | 1.000 | 10 | 0 | 22 |
+| 522 | 1.000 | 0.211 | 0.250 | 1.000 | 9 | 0 | 19 |
+| 523 | 1.000 | 0.279 | 0.250 | 1.000 | 10 | 0 | 21 |
+| 524 | 1.000 | 0.245 | 0.253 | 1.000 | 8 | 0 | 17 |
+| 525 | 0.997 | 0.255 | 0.247 | 1.000 | 10 | 0 | 22 |
+| 526 | 1.000 | 0.276 | 0.240 | 1.000 | 8 | 0 | 19 |
+| 527 | 1.000 | 0.198 | 0.247 | 1.000 | 11 | 0 | 24 |
+| 528 | 1.000 | 0.232 | 0.284 | 1.000 | 9 | 0 | 21 |
+S1 targets >= 0.85 on 8/8 (need 6; mean 1.000); nulls max 0.284 (line 0.40); context cues min 1.000 (line 0.95) -> PASSES
+== judge C1-C5 (DESIGN 11.99's claims)
+| seed | targets | P/Q | SHUFFLED | FROZEN | splits | crossings (max per memory) | X/Y memories |
+|---|---|---|---|---|---|---|---|
+| 521 | 1.000 | 1.000 | 0.500 | 0.500 | 0 | 0 (0) | 4 |
+| 522 | 0.979 | 1.000 | 0.510 | 0.458 | 0 | 0 (0) | 5 |
+| 523 | 1.000 | 1.000 | 0.500 | 0.458 | 1 | 1 (1) | 4 |
+| 524 | 1.000 | 1.000 | 0.438 | 0.458 | 0 | 0 (0) | 4 |
+| 525 | 1.000 | 1.000 | 0.542 | 0.562 | 0 | 0 (0) | 5 |
+| 526 | 1.000 | 1.000 | 0.417 | 0.510 | 0 | 0 (0) | 5 |
+| 527 | 1.000 | 1.000 | 0.479 | 0.542 | 0 | 0 (0) | 4 |
+| 528 | 1.000 | 1.000 | 0.500 | 0.490 | 0 | 0 (0) | 4 |
+
+C1 targets >= 0.85 on 8/8 (need 6); mean 0.997 -> PASSES
+C2 nulls max 0.562 (line 0.70); mean targets 0.997 - mean nulls 0.492 = 0.506 (line 0.25) -> PASSES
+C3 P/Q min 1.000 (line 0.95) -> PASSES
+C4 context on R1-R4 [8, 8, 8, 8]/8, R5 6/8 (off 8/8), A after B min 0.993, hops min 0.990 -> FAILS
+C5 largest control (context on) 0.507 (line 0.55) -> PASSES
+context off: R1-R5 [8, 8, 8, 8, 8]/8
+NOT ALL CLAIMS HOLD
+== judge C6 (the physical audit with the arm's forms)
+required forms: {'evidence_address': 'lit', 'split_recency': 'unit', 'split_records': False, 'split_inherit': False, 'merge': False, 'context_learning': 'eligibility', 'context_mode': 'gain', 'gain_split': 'sibling', 'gain_rule': 'bar', 'imprint': 'recruited', 'row_rule': 'delta', 'row_fail': 'sure', 'sibling_recency': True, 'recruit_exclude': 'marked', 'born_open': True, 'first_sure': True, 'surprise_tau': 8.0, 'recency_period': 6}
+| seed | world: in-use checks / mismatches | Gate life: checks / mismatches | world outcomes lit | |
+|---|---|---|---|---|
+| 521 | 1536 / 0 | 1930 / 0 | 1535 (0 not exactly the routed) | ok |
+| 522 | 1536 / 0 | 1930 / 0 | 1536 (23 not exactly the routed) | ok |
+| 523 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 524 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 525 | 1536 / 0 | 1930 / 0 | 1535 (0 not exactly the routed) | ok |
+| 526 | 1536 / 0 | 1930 / 0 | 1534 (24 not exactly the routed) | ok |
+| 527 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+| 528 | 1536 / 0 | 1930 / 0 | 1536 (0 not exactly the routed) | ok |
+C6 PASSES: every stage-2 mechanism in its physical form, and the in-use flag equal to the slots' own key traces at every learning search
+== FS4RXOSTP_CBP
+== FS4RXOSTP_CBP ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 6/8 seeds pass -> fails
+  life: A [1.0, 0.99, 0.99, 1.0, 0.99, 1.0, 1.0, 1.0] after restart [0.99, 0.99, 0.99, 0.99, 0.99, 1.0, 1.0, 1.0] reset ctrl [0.24, 0.31, 0.22, 0.27, 0.31, 0.29, 0.24, 0.25]
+        B [0.97, 0.99, 1.0, 0.99, 0.99, 0.95, 0.99, 1.0] A after B [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        revise new [0.96, 1.0, 0.96, 0.79, 0.96, 0.83, 1.0, 1.0] others [0.02, 0.01, 0.0, 0.02, 0.02, 0.03, 0.01, 0.0] after restart new [0.92, 1.0, 1.0, 0.17, 0.92, 0.75, 0.04, 1.0] old [0.04, 0.0, 0.0, 0.21, 0.04, 0.12, 0.0, 0.0]
+        chain in life direct [0.01, 0.31, 0.17, 0.42, 0.06, 0.3, 0.32, 0.32] hop [0.88, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.97]
+  controls: frozen A [0.24, 0.31, 0.22, 0.27, 0.31, 0.29, 0.24, 0.25] shuffled A [0.33, 0.31, 0.22, 0.29, 0.16, 0.22, 0.17, 0.42] shuffled B [0.26, 0.14, 0.26, 0.2, 0.19, 0.48, 0.2, 0.15]
+== FS4RXOSTP
+== FS4RXOSTP ==
+  R1: 8/8 seeds pass -> PASSES (all seeds)
+  R2: 8/8 seeds pass -> PASSES (all seeds)
+  R3: 8/8 seeds pass -> PASSES (all seeds)
+  R4: 8/8 seeds pass -> PASSES (all seeds)
+  R5: 5/8 seeds pass -> fails
+  life: A [0.99, 1.0, 1.0, 1.0, 0.99, 1.0, 1.0, 1.0] after restart [0.99, 0.99, 1.0, 0.99, 0.99, 1.0, 1.0, 1.0] reset ctrl [0.24, 0.31, 0.22, 0.27, 0.31, 0.29, 0.24, 0.25]
+        B [0.99, 1.0, 1.0, 0.99, 0.99, 1.0, 0.99, 1.0] A after B [1.0, 0.99, 1.0, 0.99, 0.99, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 0.17, 1.0, 0.92, 0.58, 0.96, 1.0] others [0.01, 0.0, 0.0, 0.01, 0.01, 0.01, 0.0, 0.0] after restart new [1.0, 1.0, 0.0, 1.0, 0.92, 0.21, 0.25, 0.96] old [0.0, 0.0, 0.83, 0.0, 0.08, 0.58, 0.0, 0.0]
+        chain in life direct [0.06, 0.34, 0.02, 0.28, 0.07, 0.39, 0.41, 0.3] hop [1.0, 1.0, 1.0, 0.99, 0.98, 1.0, 1.0, 1.0]
+  controls: frozen A [0.24, 0.31, 0.22, 0.27, 0.31, 0.29, 0.24, 0.25] shuffled A [0.42, 0.24, 0.23, 0.17, 0.31, 0.34, 0.33, 0.16] shuffled B [0.27, 0.27, 0.44, 0.18, 0.27, 0.11, 0.32, 0.12]
+== the rule (d353's C1-C6 on 8 seeds)
+== the transfer world, K = 8, seeds [531, 532, 533, 534, 535, 536, 537, 538]
+  FS4RXOSTP_CBP same: A 0.995 1.000 0.984 1.000 0.990 0.995 1.000 0.990; B trained 1.000 0.990 1.000 1.000 1.000 1.000 1.000 0.990; B held 0.875 0.719 0.896 0.865 1.000 0.896 0.927 0.844
+  FS4RXOSTP_CBP other: A 0.984 0.990 0.990 0.984 0.958 0.979 0.984 1.000; B trained 1.000 1.000 0.990 0.979 1.000 1.000 0.990 1.000; B held 0.177 0.208 0.104 0.240 0.125 0.271 0.188 0.146
+  FS4RXOSTP same: A 0.995 0.995 1.000 1.000 1.000 0.995 1.000 0.990; B trained 1.000 0.979 1.000 0.969 1.000 1.000 1.000 1.000; B held 0.354 0.375 0.375 0.469 0.365 0.354 0.417 0.292
+  FS4RXOSTP other: A 1.000 0.979 0.995 1.000 0.995 1.000 0.974 1.000; B trained 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000; B held 0.302 0.188 0.198 0.260 0.208 0.281 0.219 0.208
+  claim arm same nulls on B held: shuffled 0.23 0.17 0.24 0.20 0.32 0.24 0.20 0.31, frozen 0.27 0.26 0.21 0.22 0.22 0.19 0.27 0.23
+  same - other: +0.70 +0.51 +0.79 +0.62 +0.88 +0.62 +0.74 +0.70; mean other 0.182; claim - without: +0.52 +0.34 +0.52 +0.40 +0.64 +0.54 +0.51 +0.55
+== the Gate, the same seeds
+  FS4RXOSTP_CBP: R1-R5 [8, 8, 8, 8, 6]/8, A after B min 1.000, hops min 0.875, largest control 0.479
+  FS4RXOSTP: R1-R5 [8, 8, 8, 8, 5]/8, A after B min 0.986, hops min 0.979, largest control 0.444
+    C1 same B held >= 0.60 on >= 6/8: HOLDS
+    C2 same - other >= 0.30 on >= 6/8, mean other < 0.25: HOLDS
+    C3 same A >= 0.95 and B trained >= 0.90 on >= 7/8: HOLDS
+    C4 same shuffled and frozen B held <= 0.40 every seed: HOLDS
+    C5 claim - without, same B held >= 0.20 on >= 7/8: HOLDS
+    C6 Gate no harm: HOLDS
+ALL CLAIMS HOLD
+== the rule (Part G)
+== the gap, seeds [541, 542, 543, 544, 545, 546, 547, 548]
+  FS4RXOSTP_CBP: errors  423  438  363  383  495  495  276  461; target 0 final 0.95 0.92 0.95 0.92 0.95 0.91 0.97 0.92; targets 1-5 final 0.78 0.78 0.90 0.80 0.78 0.70 0.93 0.75; reached 0.9 3 0 4 4 2 1 3 1; first block (t2-5) 0.39 0.28 0.33 0.31 0.31 0.36 0.39 0.35
+  FS4RX_CBP (control): errors  672  667  720  716  696  670  703  646; target 0 final 0.94 0.88 0.91 0.81 0.94 0.70 0.94 0.95; targets 1-5 final 0.38 0.60 0.45 0.48 0.58 0.39 0.54 0.68; reached 0.9 0 0 0 0 0 0 0 0; first block (t2-5) 0.24 0.30 0.27 0.26 0.25 0.29 0.24 0.22
+    G1 mean errors 416.8 vs 686.2 (ratio 0.607, line 0.8); below the control on 8/8 (need 7): HOLDS
+    G2 target 0 kept (>= control - 0.05) on 8/8 (need 7): HOLDS
+    G3 targets 1-5 final, mean gain over the control +0.291 (line +0.10): HOLDS
+ALL CLAIMS HOLD
+== d377 Part H, FS4RXOSTP, FRESH seeds 551-558, exact kernel
+DEPTH 2: targets 0.98 0.99 0.99 0.93 0.96 0.99 0.98 0.99 | >= 0.85 on 8/8 | nulls max 0.25 0.26 0.26 0.24 0.26 0.27 0.24 0.23 | contexts/fillers min 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+no-history learner, DEPTH 2: 0.27 0.27 0.24 0.25 0.26 0.22 0.24 0.25
+H1 HOLDS
+DEPTH 4: targets 0.97 0.96 0.93 0.92 0.96 0.92 0.91 0.93 | >= 0.85 on 8/8 | nulls max 0.27 0.24 0.26 0.24 0.25 0.25 0.23 0.23 | contexts/fillers min 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+H2 HOLDS
+DEPTH 6: targets 0.92 0.79 0.92 0.81 0.92 0.88 0.83 0.85 | >= 0.85 on 5/8 | nulls max 0.23 0.22 0.25 0.20 0.22 0.24 0.23 0.20 | contexts/fillers min 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+H3 FAILS
+DEPTH 8: targets 0.68 0.32 0.69 0.62 0.42 0.42 0.29 0.61 | >= 0.85 on 0/8 | nulls max 0.24 0.23 0.23 0.23 0.26 0.22 0.26 0.21 | contexts/fillers min 1.00 1.00 1.00 1.00 1.00 1.00 0.96 1.00
+H4 FAILS (reported only: DEPTH 8 not claimed by d379's rule)
