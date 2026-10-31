@@ -14784,3 +14784,14 @@ pooled_share_ge, pooled_share_ge_alone: a deciding bell of value v in a band of 
 against sigma): the share is set by the number of bands (logarithmic in the depth reached), not by the number of bells.
 With ThermalReading's universal floor this is the scaling argument for the pooled reading at millions of oscillators.
 Scope: which bells pass the floor and whether the rows learn are not shown here.
+
+**11.152, where the pooled reading's power goes (05:17; P2's and P1's traces, evaluation targets).** With the gate
+(P2): the current context's home 41.1%, the previous trial's TARGET home 27.1%, the previous context's home 3.3%, the
+fillers' homes 12.4%, everything else 16.1%. So the echo has one main channel: the previous target's home, two thirds
+as loud as the deciding context and class-specific once the target homes have learned (its identity carries the
+previous trial's class, independent of the current one). Without the gate (P1, DEPTH 16): the fillers' homes 88.4%,
+the context's home 6.8%: the fillers' fresh strikes, not thermal noise, crowd the pooled reading at DEPTH 16 (at DEPTH
+8, P3, fewer fillers and a younger context leave room). Next candidates: rows that average the previous target's
+bells to zero (its identity is uncorrelated with the current answer; a fixed step of 0.5 jerks the weight toward each
+outcome instead: a smaller row_rate, or a step that anneals per coordinate), or a gate that predicts the cue's family
+(the targets as a family follow the last filler with certainty, which closes their channels to about 0.5).
