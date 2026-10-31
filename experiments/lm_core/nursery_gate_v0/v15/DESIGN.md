@@ -15481,3 +15481,13 @@ not a numerical one. By 11.155 (c)'s line B8 FAILS. So the physical gate's stead
 105 steady (B6, 0.917), seed 107 collapsed (B8), seed 106 (B7) still running. Owed: a replay with the search's quench
 and acceptance traced to the collapse point (trial about 4,200); the d369-world guards (55k presentations per run, 4 of
 4 at DEPTH 6 and 8) stopped short of this run's collapse point (about 70k).
+
+**11.159, K = 32 on seed 105: a late collapse (16:33; development).** XPB in the K = 32 world (PER_COMBO 512, 128
+registers): 0.710 (nulls 0.234, 0.248), context cues 0.825, at most 9 memories per target, 80 slots in use; training
+by eighths 0.75, 0.93, 0.97, 0.96, 0.98, 0.97, 0.96, 0.75 against X1's 0.865 (d376). It fails d376's G2 line on three
+counts (targets under 0.85, context cues under 0.95, and the collapse: the last eighth more than 0.10 below the best),
+and the line forbids a collapse on any seed, so the KEEP line for K = 32 fails whatever seeds 106-108 give: by 11.163's
+rule d380 does not go (choose_d380 records it when the guards are complete). With B8 (seed 107's full training at DEPTH
+16 collapsing at about two thirds), a late collapse in long runs is now the central open problem of the pooled reading
+with the physical gate; the remaining K worlds run on for its frequency, and a replay of B8 with the search's log is
+queued to find what moves first.
