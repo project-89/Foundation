@@ -1,0 +1,22 @@
+16 jobs, 0 already done, 16 to run, 5 workers
+done X0_R64_W64_controls_107.json (77.6s)
+done X0_R64_W64_controls_108.json (78.0s)
+done X0_R64_W64_controls_106.json (78.3s)
+done X0_R64_W64_controls_105.json (78.4s)
+done X1_R64_W64_controls_105.json (78.5s)
+done X1_R64_W64_controls_107.json (77.4s)
+done X1_R64_W64_controls_106.json (78.1s)
+done X1_R64_W64_controls_108.json (77.4s)
+done X0_R64_W64_life_106.json (205.7s)
+done X0_R64_W64_life_105.json (207.0s)
+done X0_R64_W64_life_108.json (203.7s)
+done X0_R64_W64_life_107.json (206.0s)
+done X1_R64_W64_life_105.json (207.3s)
+done X1_R64_W64_life_106.json (200.8s)
+done X1_R64_W64_life_107.json (202.0s)
+done X1_R64_W64_life_108.json (195.8s)
+summary (mean [min-max] over seeds):
+  X0 controls                        4 seeds  frozen_A 0.262 [0.243-0.292]  shuffled_A 0.125 [0.049-0.250]
+  X0 life                            4 seeds  A_after_A 0.997 [0.993-1.000]  A_after_B 0.997 [0.986-1.000]
+  X1 controls                        4 seeds  frozen_A 0.262 [0.243-0.292]  shuffled_A 0.266 [0.181-0.389]
+  X1 life                            4 seeds  A_after_A 0.997 [0.993-1.000]  A_after_B 0.997 [0.986-1.000]

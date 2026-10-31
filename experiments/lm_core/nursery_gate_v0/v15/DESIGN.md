@@ -14268,3 +14268,72 @@ its fillers are new draws, so it is not d369's world), PER_COMBO 96, 64 register
 gate + bank_copies 2 (bank 768). (C) DEPTH 32, the long world, PER_COMBO 96, 128 registers, seed 105: X1 + gate (bank
 768) and X1 + gate + bank_copies 2 (bank 1536). Nothing here is a claim. If (A) holds on the three seeds, the gate gets
 a screen with d376's guards (DEPTH 2-8, K = 32, K = 8, the Gate) before any claim.
+
+**11.146, batch 4 results (21:55; development, no claim; probes/batch4_summary.txt and the JSONs beside it).** Twin
+suite with bank_copies off: 15 passed (854 s; twin_copies.log). (A) DEPTH 8, a quarter of the training (PER_COMBO 96),
+X1 + gate against X1 alone: seed 106 0.549 against 0.245 (training's last eighth 0.55 against 0.32; slots in use 28
+against 60); 107 0.544 against 0.375 (0.59 against 0.30; 30 against 63); 108 0.281 against 0.266 (0.30 against 0.24;
+33 against 63). With 105 (0.719 against 0.266) the gate lifts three of four seeds: mean 0.523 against 0.288; nulls
+<= 0.27, contexts >= 0.98 and fillers 1.00 on every run. (A) does NOT hold on all three seeds as the text above asked:
+108 stays at chance with the gate although half its slots are freed as on the others. At a quarter of the training
+the gate's mean equals X1's at the full training (d376's P2 below: 0.523). (B) DEPTH 16, the long world, seed 105, a
+quarter: gate 0.294 (nulls 0.289 and 0.260), X1 0.221, gate + bank_copies 2 0.245 (0.289, 0.263); training flat at
+0.23-0.29 in all three; the gate still frees slots (45 and 41 in use against 63). (C) DEPTH 32, 128 registers: gate
+0.253, gate + copies 2 0.292 (nulls 0.276, 0.279). Nothing learns past DEPTH 8 at this budget, with the gate or
+without, so whether copies lengthen the reach (OscillatorReach) cannot show here; what is left at a closed gate is the
+deciding item's own trace over 16 presentations against the noise and the rows' learning of it (GatedWriteReading's
+closed-gate case), not yet tested.
+
+**d376 COMPLETE (20:38; judge_d376.py on every run; results/judge_d376.txt): P1, G1, G2 and G3 HOLD -> X1 goes to
+fresh seeds.** P1 (DEPTH 6) as recorded above: X1 0.880, 0.919, 0.862, 0.891 (mean 0.888) against X0 0.622. P2
+(DEPTH 8, reported): X1 0.714, 0.464, 0.435, 0.482 (mean 0.523; >= 0.85 on 0 of 4) against X0 0.367, 0.297, 0.359,
+0.240 (mean 0.316). G1: DEPTH 2 X1 0.958, 0.984, 0.992, 0.969 (4 of 4); DEPTH 4 X1's mean 0.932 against X0's 0.728
+(X0's seed 108 failed whole: targets 0.250, contexts 0.25, fillers 0.67; X1's 0.901); clean on every X1 run. G2:
+K = 32 X1 >= 0.85 on 4 of 4 (mean 0.903; memories per target 7-8; 87-93 of 128 slots in use) against X0 3 of 4 (0.886;
+75-84 in use); K = 8 X1 1.000 on all four (X0 0.999). G3: R1-R5 pass on 4 of 4 seeds in both arms; the life numbers
+match except R5's revision (X1: new rule 0.96, 1.00, 0.96, 1.00, the old rule after the restart 0.00, 0.00, 0.04,
+0.04; X0 0.00 on all); X1's shuffled controls sit higher (A 0.28, 0.22, 0.18, 0.39; B 0.47, 0.22, 0.12, 0.34; X0's A
+0.05-0.25, B 0.19-0.35; the controls are the baselines R2, R4 and R5 are judged against, and every rung passes on
+every seed); the chain's hop 1.00 on every seed in both arms, direct 0.00-0.38. By 11.146's rule X1 goes to the claims
+on fresh seeds (d377). Michael (22:05): push (done: main 2dbe59f56, the 63 commits since 3ce4ebd58), then the second of
+the two options offered: screen X1 + the write gate with d376's guards before the claims, so that they can include
+DEPTH 8 (11.147).
+
+## 11.147 The learned write gate through d376's battery (d379; a development screen; committed before it runs)
+
+**Why.** The write gate "successor" (11.146) lifts DEPTH 8 at a quarter of the training on 3 of 4 development seeds
+(0.719, 0.549, 0.544, 0.281 against X1's 0.266, 0.245, 0.375, 0.266) and does nothing at 16 or 32. d376 sent X1 to the
+claims; Michael (22:05) chose to screen X1 + the gate first, so that the claims re-run can include DEPTH 8. Seed 108's
+miss is carried into the screen, not explained away: the screen runs at the full training, where X1 itself goes from
+0.288 (a quarter) to 0.523.
+
+**The arm.** X2 = X1 + write_gate "successor" (succ_rate 0.2, write_floor 0; organism.py as at 2dbe59f56). The gate is
+SCAFFOLD: a computed pointer to the last presentation's home; its physical form (a learned coupling from the bank's most
+recent strike to each slot's channel, expectation suppression) is not built. Under the closure rule a result earned
+with X2 is earned, not closed, until the gate is physical. In stage 2's worlds (pairs, a context then a target, in
+shuffled order) a context follows nothing predictable (its gate stays near open) and a target follows its context half
+the time (its gate near one half); the K = 32 and K = 8 guards check that this does no harm.
+
+**The comparator.** d376's X1 runs: the same seeds (105-108), worlds and budgets (DEPTH 2-8 at 1x, PER_COMBO 384;
+K = 32 at PER_COMBO 512, 128 registers, bank 768; K = 8; the Gate with d368's configuration). Every change to the
+organism since d376's snapshot (4cf0c3960) is behind an option that defaults to None, and X1 run from both snapshots
+(DEPTH 2, PER_COMBO 8, seed 105) gives identical output on every key but the time (d376_recency/probes/bitid_x1.sh and
+bitid_x1.txt). X1 is not re-run.
+
+**The run (studies/d379_write_gate: run_d379.sh from a snapshot of this commit; exact kernel; dev seeds 105-108; cap
+8).** The Gate first (life and controls, X2; workers = the cap), then X2 at K = 32, DEPTH 8, 6, 4, 2 and K = 8, longest
+first: about 28 CPU-hours, 4 hours at 8 workers. Smoke (scratchpad, 22:20): X2 runs in the K = 32 and K = 8 worlds
+(PER_COMBO 2 and 4). The criteria (judge_d379.py, written now; a missing run is a miss):
+- P (DEPTH 8): X2's mean at least X1's + 0.10 (X1 0.523); on every X2 run SHUFFLED and FROZEN <= 0.40, contexts and
+  fillers >= 0.95. P+ (the claim line): X2's targets >= 0.85 on at least 3 of 4.
+- G0 (DEPTH 6): X2 >= 0.85 on at least 3 of 4 and its mean at least X1's - 0.05 (X1 0.888); clean.
+- G1: DEPTH 2: X2 >= 0.85 on 4 of 4; DEPTH 4: X2's mean at least X1's - 0.05 (X1 0.932); clean.
+- G2: K = 32, S32's lines (>= 0.85 on 3 of 4, nulls <= 0.40, context cues >= 0.95, no collapse, memories per target
+  <= 16); K = 8, S8's lines. Judged on X2.
+- G3: the Gate: on each rung R1-R5, X2 passes on at least as many seeds as X1 (4 of 4 each); and on every seed the
+  chain's hop in life at least X1's - 0.05 (X1 1.00 on every seed): the gate shuts the channel of a cue that follows
+  another predictably, and the hop is where that would show.
+If P and G0-G3 hold, the claims re-run (d377) uses X2, and DEPTH 8 is claimed there (d370's line: >= 0.85 on 6 of 8
+fresh seeds, nulls <= 0.40, contexts and fillers >= 0.95) only if P+ also holds; otherwise DEPTH 8 is reported. If P
+or a guard fails, the claims run on X1 (d376's decision) and the failure is recorded; a failing guard is traced
+afterwards, not before the claims. The judge writes verdict_d379.json, which d377's chooser reads.
