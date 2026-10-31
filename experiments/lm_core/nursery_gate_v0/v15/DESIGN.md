@@ -15217,3 +15217,8 @@ effect; J3 started 13:03.
 
 **11.159, DEPTH 6 so far (13:03).** XPB 0.958 on seed 105 (X1 0.880; nulls 0.240, 0.224) and 0.927 on seed 107 (X1
 0.862; nulls 0.310, 0.253).
+
+**11.159, the second half launched (13:07).** probes_1159/run_1159b.sh from run-c8deae831: XPB in the K = 32 world
+(PER_COMBO 512, 128 registers, bank 768) and the K = 8 world (384, 64, 384) on seeds 105-108, then the Gate (life and
+controls, run_experiments with 2 workers; probes_1159/gate.config.json = d376's X1 Gate config plus POOL and write_gate
+"bells"). The history guards resumed (DEPTH 8, then 2 and 4). Against d376's X1 values and lines as preregistered.
