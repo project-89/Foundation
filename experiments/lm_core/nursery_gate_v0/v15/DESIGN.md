@@ -14665,7 +14665,7 @@ absence decides trial 1's route only; R5 is decided by who wins trials 2-3 (the 
 revision lives in a copy); the reordered recency_break is not inert in other worlds (every own presentation reads N
 p_old instead of (N - 1) p_old + g), so X1's battery would need re-running before adopting it.
 
-**11.152 (b), committed before it runs (03:29; the workflow's synthesis, 03:25, ranked the night's options: the pooled
+**11.152 (b), committed before it runs (03:28; the workflow's synthesis, 03:25, ranked the night's options: the pooled
 reading first, then the rows on surprise, then the recency fix; duplicate hygiene and each band's own habit clock
 later).** 11.150's lane drivers were stopped (S1 and S3 run on to completion under their own power guards); S2 and S4
 are dropped (the synthesis: S4 lets too much through at k 2, S2 only if a slot idles). Added in one more lane
