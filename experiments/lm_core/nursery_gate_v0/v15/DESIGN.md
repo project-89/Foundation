@@ -15240,3 +15240,22 @@ after a loss 0.364 against 0.152 after a right win, 2.40; 11.153 1.95). By 11.15
 (ii) the fall 0.16 FAILS, (iii) 0.799 against 0.713 HOLDS. Read: over the long training the judge spares answers and
 softens the dips, and the final evaluation is far higher, partly because 11.153's was taken in a dip; it does not touch
 the victim loop, which 11.160 addresses.
+
+**11.160, J3-J5: all three are worse than P2 (13:48; development, no claim).** P2's configuration, seed 105, a quarter,
+from run-43565183e:
+| run | evaluation (nulls) | largest fall | victim loop | stolen-to-right | right home wrong | notes |
+|---|---|---|---|---|---|---|
+| P2 (as built) | 0.763 (0.23/0.29) | 0.28 | 2.35 | 3.39 | 110 | |
+| J3 winner | 0.534 (0.23/0.29) | 0.50 | 2.27 | 3.83 | 105 | avoiding recalls 711 (J1 303); row depressions 272 (487) |
+| J4 race | 0.609 (0.24/0.24) | 0.38 | 2.40 | 3.11 | 101 | loser repairs 414; avoiding recalls 859 |
+| J5 race + young | 0.547 (0.24/0.29) | 0.26 | 3.35 | 2.30 | 63 | loser repairs 408; non-owner homes win 174 errors |
+Every run follows P2 exactly for about eight sixteenths (multi-lit failures are rare early) and then falls lower. By
+11.160's lines all three FAIL (none breaks the victim loop; all lose more than 0.05). Read: charging the other lit
+slots at a failure was protective. Most of them are not victims but ACCOMPLICES (duplicates or co-active homes driving
+the same wrong action); spared ("winner") they keep stealing, more failures reach the winner and its avoidance switches
+on (avoiding recalls 711 against 303). Lifting them ("race") teaches the wrong slots the context (in J5, non-owner homes
+win 174 errors; the implementation lifts every lit loser by its power share, but REINFORCE's logic covers only the
+race's own candidates). The victim exists but is a minority. A right rule has to tell them apart by contribution: a lit
+slot driving the produced (failed) action is charged, one driving another action is spared (the three-factor rule's
+eligibility: the slot's answer coupling projected on the mouth's actual pattern). As built, failure_write
+"directional" already does this for the answer cut; the row's failure write and the confidence drop do not.
