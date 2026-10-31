@@ -15060,3 +15060,6 @@ Read: B3-B5 as B1-B2 (the scaffold's value less 0.10, nulls at most 0.30, the fi
 contexts' at least 0.70 in the evaluation). B6 tells whether the physical gate alone steadies the long training: from
 the third sixteenth no fall of more than 0.10 below an earlier best, and the evaluation at least 0.713; with J2 (the
 place judge on the scaffold) it separates the two remedies. Development: claims follow only after the guards.
+
+**11.156, the twin on the refined judge (11:17).** The twin suite on the committed refined judge (5e06b2e62's code,
+options off): 15 passed (878 s). J1 and J2 run on exactly this code.
