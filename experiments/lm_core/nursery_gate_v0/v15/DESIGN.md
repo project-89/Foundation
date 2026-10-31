@@ -14678,3 +14678,19 @@ recruit_none 51; if P1's in_use is 60 or more or its recruit_none 20 or more, th
 0.45-0.65, S1 0.30-0.40, S3 0.27 or less. A correction to the amendment above: the partner bells' coupling (dz = i J p
 dt) is a conservative exchange, a non-gradient flow outside the energy like the bank itself, not a Hermitian coupling in
 the organism's gradient convention, where a real symmetric J would make one mode grow once J exceeds the damping.
+
+**11.150, S1 and S3 (03:35; studies/d378_long/probes_1150; one seed at a quarter of the training, development, no
+claim): DEPTH 16 LEARNS WITH THE GATE AND THE FLOOR.** S1 (X1 + gate + read_floor 3, the long world, seed 105, PER_COMBO
+96): targets 0.703 in the frozen evaluation, nulls 0.253 (shuffled) and 0.271 (frozen), contexts 0.98, fillers 1.00,
+38 slots in use; against the gate alone 0.294 on the same seed and budget (and 0.719 for the gate at DEPTH 8 in d369's
+world). Training by eighths 0.41, 0.72, 0.82, 0.77, 0.68, 0.73, 0.74, 0.61: it learns within the first quarter, then
+drifts down (the last eighth 0.61); whether the drift continues or recovers needs the full training. Per combination
+0.38-0.96. The trace (its reading field is the as-built formula; the matches are the organism's own): the target
+home's row match rises +0.38, +0.68, +0.64, +0.68 by quarter (the gate alone: +0.10 to +0.26), the best other row
++0.95 to +1.04 (still above it); the fillers' channels close fully (0.00-0.02, against 0.06-0.07 with the gate alone);
+homes: contexts 11 (15 with the gate alone), targets 10; re-recruitments of existing slots 58 (134), multi-lit outcomes
+532 (988): the floor also calms the filing, as the physics lens predicted (the noisy reading drove the churn). S3 (X1 +
+read_floor 3, no gate): 0.263, nulls 0.27 and 0.26, all 64 slots in use, training flat (0.20-0.30): the floor cannot
+help without the gate, as 11.149 and both lenses predicted (the fillers' strikes pass it). Against 11.150's line (S1
+at least 0.40 with nulls at most 0.30): S1 passes it. Next: the pooled reading (P1-P3, running), the rows on surprise
+(P2r, running), then S1's form or the better one on seeds 106-108 and at the full training, and DEPTH 32.
