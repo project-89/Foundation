@@ -15392,7 +15392,7 @@ the phase-told gate against B5 (0.302) and the scaffold (0.693), after 11.158 (b
 relative phase law (two bells struck together drift apart as (omega_0 - omega_1) tau) and its diffusion limit
 (MemoryKernel's D = T/|z|^2 integrated over the fading amplitude).
 
-**11.162, the phase clock in Lean (PhaseClock.lean, standard axioms; 14:40).** conj_bell; relative_phase_law: two bells
+**11.162, the phase clock in Lean (PhaseClock.lean, standard axioms; 14:31).** conj_bell; relative_phase_law: two bells
 struck to the same phase satisfy z_0 conj(z_1) = A_0 A_1 e^{-(r_0 + r_1) tau} e^{i (omega_0 - omega_1) tau}, the strike's
 phase cancels, so their relative phase is a clock of the time since the strike; quadrature, quadrature_quarter_turn:
 features turned by e^{i theta k} at neighbouring ages have real inner product cos theta, zero at a quarter turn per
