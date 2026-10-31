@@ -14935,3 +14935,12 @@ Read: the gate's physical form replaces the scaffold at DEPTH 16 if B1 and B2 ea
 contexts' at least 0.70. Between P1 and that line the traces decide (the fast band's fillers in the reading, or the
 lag-2 sharing). One seed pair at a quarter: a positive goes to DEPTH 32, the full training and the guards (DEPTH 2-8,
 K = 32, the Gate) before any claim.
+
+**11.155, the twin and the smoke (10:15).** Twin suite (options off): 15 passed (858 s). Smoke (write_gate "bells", seed
+105, PER_COMBO 12, the worktree): the channels at the homes by training quarter: fillers 0.313, 0.083, 0.070, 0.062
+(evaluation 0.090; 9% of filler presentations above 0.2), contexts 0.960, 0.933, 0.931, 0.931 (evaluation 0.924),
+targets 0.707, 0.746, 0.743, 0.862 (evaluation 0.840); against the scaffold in P2 (fillers 0.001, contexts 0.88,
+targets 0.87). The smoke's line holds (fillers 0.062 at most 0.2, contexts 0.931 at least 0.7): the expectation read
+from the fast bells closes the predictable middle without a pointer, though less tightly than the scaffold so far.
+Evaluation 0.339 (nulls 0.229, 0.268) after 1/32 of the full training. B1 started 10:15 from the snapshot
+run-a1c74ae88; B2 when d377 releases a lane.
