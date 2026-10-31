@@ -14821,3 +14821,11 @@ more with nulls at most 0.30, each beating its nulls by 0.10) is met with seed 1
 appears on both new seeds (the echo, 11.152). Seed 108, the full training on 105 and DEPTH 32 are running. Still
 development: a claim needs d376's guards (DEPTH 2-8, K = 32, K = 8, the Gate) and fresh seeds, because the pooled
 reading changes every match.
+
+**11.152 (c), P1b: capacity was not P1's limit (06:05; development, no claim).** P1 at 128 registers (bank 768):
+0.349, nulls 0.234 and 0.245; 88 of 128 slots in use, recruit_none 17; training flat at 0.22-0.32. The pooled reading:
+the context's home 6.8%, the fillers' homes 88.4% (as P1). Without the gate the 15 fillers strike fresh in every trial,
+all younger than the context, so no reading can set them aside as habit; at DEPTH 8 (P3) seven fillers and a younger
+context leave room. So the pooled reading replaces the write gate at DEPTH 8, not at DEPTH 16: for long range the
+predictable middle must stop striking, which makes the gate's physical form (expectation suppression, a learned
+coupling from the bank's most recent strike to each slot's channel) the missing physics, as the temporal critique said.
