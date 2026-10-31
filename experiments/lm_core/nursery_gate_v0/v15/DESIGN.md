@@ -15114,3 +15114,17 @@ higher on four of four; every line met on three, and on B1 all but the fillers' 
 is steadier on three of four (largest falls 0.15, 0.05, 0.08, 0.22 against 0.28, 0.20, 0.25, 0.12). The cascade is
 present in all (a home's next own-class answer after a stolen win wrong 13.7-27.3% against 2.9-4.3%), the place
 judge's and 11.156 (b)'s question. DEPTH 32 (B5) and the full training (B6) are still running.
+
+## 11.159 The guard screen for the pooled reading with the physical gate (development; committed before it runs; 12:02)
+
+XPB = X1 + POOL (11.152: read_pool 2, read_floor 3, thermal, hard, prior 0.5) + write_gate "bells" (11.155), from a
+snapshot of this commit (the place judge and gate_sharpness off: XPB's code paths are run-a1c74ae88's). d376's protocol
+on the development seeds 105-108, the exact kernel, against X1's d376 values:
+- the history world (d369's), PER_COMBO 384, 64 registers, bank 384: DEPTH 6 (X1 0.880, 0.919, 0.862, 0.891) and
+  DEPTH 8 (X1 0.714, 0.464, 0.435, 0.482) first; then DEPTH 2 (X1 0.958, 0.984, 0.992, 0.969) and DEPTH 4 (0.961,
+  0.943, 0.924, 0.901);
+- then the K = 32 and K = 8 context worlds (X1 0.865, 0.956, 0.903, 0.885; 1.000 x 4) and the Gate (life and
+  controls; X1 R1-R5 4 of 4), as lanes allow.
+Read: XPB KEEPS X1's ground if at DEPTH 2, 4 and 6 no seed falls more than 0.05 below X1's and the K worlds and the
+Gate pass d376's G1-G3 lines; it EXTENDS it if DEPTH 6 reaches 0.85 on 4 of 4 and DEPTH 8 on at least 3 of 4 (then the
+sequence claims at 6 and 8 back go to fresh seeds with XPB, and 16 back after the cascade is settled).
