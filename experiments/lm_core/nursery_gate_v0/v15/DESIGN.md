@@ -15449,3 +15449,10 @@ smoke (band 0 a quarter turn per presentation, omega_0 = 0.0952 per time unit, g
 the evaluation 0.023 (B1 0.102; 1% of filler presentations above 0.2): positions 1-15 at 0.00-0.03 except the third at
 0.10 (the smoke's two leaking positions did not recur). Training by sixteenths 0.23 ... 0.80 (largest fall 0.17).
 The aliasing's leak is gone at 16 back without cost; S1 (DEPTH 32) decides whether it was B5's cause.
+
+**11.159 (b), the Gate with the recency fix: R1-R5 on 4 of 4 (16:02; development).** XPBC (XPB + recency_break "clip"),
+life and controls, seeds 105-108: R1-R5 pass on 4 of 4. Life: A 1.00, 1.00, 1.00, 0.99 and 1.00 after the restart; B
+1.00; A after B 1.00; the revision: new rule 1.00 on every seed, others' change 0.00, after the restart new 1.00 and
+old 0.00; the chain's hop 1.00. Controls at chance (frozen A 0.24-0.29, shuffled 0.13-0.38). The GATE line of 11.163's
+decision holds (the rung X1 failed in d377 on the recency bug's route revises cleanly here). XPB's own Gate (without the
+fix) runs later in 11.159's queue and is reported beside it.

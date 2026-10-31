@@ -1,0 +1,11 @@
+== XPBC ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 4/4 seeds pass -> PASSES (all seeds)
+  life: A [1.0, 1.0, 1.0, 0.99] after restart [1.0, 1.0, 1.0, 1.0] reset ctrl [0.29, 0.24, 0.24, 0.27]
+        B [1.0, 1.0, 1.0, 1.0] A after B [1.0, 1.0, 1.0, 1.0]
+        revise new [1.0, 1.0, 1.0, 1.0] others [0.0, 0.0, 0.0, 0.0] after restart new [1.0, 1.0, 1.0, 1.0] old [0.0, 0.0, 0.0, 0.0]
+        chain in life direct [0.29, 0.25, 0.01, 0.2] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.29, 0.24, 0.24, 0.27] shuffled A [0.25, 0.18, 0.24, 0.19] shuffled B [0.38, 0.13, 0.22, 0.15]
