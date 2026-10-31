@@ -15274,3 +15274,10 @@ charges), and the scaffold gate's long training multiplies them eightfold while 
 physical gate, a physics mechanism, replaces the scaffold at DEPTH 16 and steadies the long training on this seed;
 the credit rules of 11.156 and 11.160 were treating a symptom that the gate's physical form largely removes. Owed:
 the full training on more seeds (106, 107) before any claim, and why the scaffold multiplies co-lit outcomes.
+
+**11.155 (c), the full training on two more seeds (committed before it runs; 13:51).** B6's configuration and snapshot
+(run-a1c74ae88: write_gate "bells", X1 + POOL, DEPTH 16, PER_COMBO 384), through run_probe.py: B7 seed 106, B8 seed 107.
+Read: the physical gate steadies the long training if, on each, from the third sixteenth no sixteenth falls more than
+0.10 below an earlier best and the evaluation is at least 0.80 with nulls at most 0.30 (B6: 0.04, 0.917). With B6, a
+pass on both makes three of three seeds steady at the full training: the configuration (XPB at DEPTH 16) then goes to
+fresh-seed claims beside 11.159's guards. The guard launchers are paused until B7 and B8 hold lanes.
