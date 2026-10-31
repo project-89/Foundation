@@ -14429,3 +14429,54 @@ trials' contexts).
 **The runs (run_slot8.sh, copied here after the run; from a snapshot of this commit; the 8th slot while d377 runs at
 cap 7; exact kernel; seed 105, PER_COMBO 96):** the twin suite for successor_distinct, then DEPTH 16 X1 + gate, DEPTH 16
 X1 and DEPTH 8 X1 + gate (the long world), one at a time (about 2 hours); then cap-d377 back to 8.
+
+**11.149, the first trace (00:56; DEPTH 16, X1 + gate, seed 105, PER_COMBO 96; scratchpad trace/tr_wg_d16.json and
+.trace.npz, copied here when the slot is done).** It reproduces batch 4 exactly (targets 0.294, nulls 0.289 and
+0.260): the hooks change nothing. Twin suite for successor_distinct with the option off: 15 passed (872 s). The gate
+works as built: the fillers' channels sit at 0.06-0.07 from the first quarter on, the contexts' at 0.88, the targets'
+at 0.81-0.92. The context IS in the bells at the target's onset; its home's bells against the other slots' mean (and
+max), by rate: 1/9 1.6 against 0.32 (1.3); 1/27 3.2 against 0.6 (3.2); 1/81 5.1 against 1.4 (6.3); 1/243 8.1 against
+3.0 (10.2): the slow bands also hold earlier trials' contexts, as loud as the current one. The reading the rows get
+carries it badly: the context home's own bells hold 3.5% of the reading's power; the two fastest bands hold 89% (70%
+and 19%) and carry nothing (decoding 0.15 and 0.15; chance 0.125); the whole reading decodes the context at 0.44, the
+1/9 band alone at 0.74, the 1/27 band at 0.79. Offline, on the same saved readings: keeping only positive deviations
+0.63; also cutting below 2 and 3 band spreads 0.83 and 0.89; each band normalized on its own 0.78 (the 1/9 and 1/27
+bands together 0.87). The rows do not find the context: the target home's row matches the reading at +0.10 rising to
++0.28 over training, while the best other row matches it at +1.1 (likely the fillers' rows: rewarded on almost every
+presentation, they learn the trial's reading, which with the gate is nearly the same at every presentation of a
+trial; to be checked). So at DEPTH 16 with the gate the limit is the reading and the rows, not the bells' memory.
+
+## 11.150 Reading only above the thermal floor (read_floor; development probes; committed before they run)
+
+**Built: `read_floor` k (organism.py; None as built; the doc block there).** In each rate band (the bells of one rate,
+every slot) a bell is read only while its deviation from its slow average exceeds k x the band's fluctuation (1.2533
+x mean |d|, the spread the many quiet bells show), at its deviation; the others read 0; then the reading is
+normalized as before. It applies to the gain match and the rows' learning tag (both use the onset reading), and to
+the claim and awaken reads. Physical form: one inhibitory pool per band sets the floor (a broadcast within the band);
+each bell's read synapse passes only what exceeds it. Twin suite with the option off: the first job below.
+
+**First principles.** Only energy above the thermal floor can do work, so a bell that holds only thermal noise should
+exert no force on the slots. As built, thermal fluctuations act, and the normalization makes them dominate as the bank
+grows: with N bells of which k hold strikes of size s against thermal spread sigma, the strikes' share of the
+normalized reading is about k s^2 / (k s^2 + N sigma^2), falling as 1/N; a million-bell bank read this way would
+drown any memory. A floor near sigma sqrt(2 ln N) (the expected largest of N thermal fluctuations: 2.9 for the 64
+bells of a band) keeps the false passes near one per band at any N. (Lean owed: the share law with and without a floor.)
+
+**The probes (scratchpad p1150/run_1150.sh, copied here after the run; from a snapshot of this commit; exact kernel;
+PER_COMBO 96; two slots once 11.149's traces are done, cap-d377 6 meanwhile):**
+- S1: DEPTH 16, the long world, X1 + gate + read_floor 3, seed 105, with the trace; against the gate alone (0.294).
+- S2: DEPTH 8, d369's world, X1 + gate + read_floor 3, seed 105; against the gate alone (0.719).
+- S3: DEPTH 16, X1 + read_floor 3 without the gate (trace); against X1 (0.221).
+- S4: DEPTH 16, X1 + gate + read_floor 2 (trace).
+- R5 fragility (d379_write_gate/probes/r5_fragility.py): the Gate's life on seed 106 with the native organism's noise
+  stream moved (tags 10, 20, 30), X1 and X2. Does X1's revision survive other noise streams, and does X2's fail on
+  them? Seed 106's routing records: X1's revision went through the evidence gate opening once (phys_gate_opened 1, a
+  sibling recruited from an existing slot); X2's and X2D's sibling searches ended "recruit_none" (1 and 2) and the
+  evidence gate never opened, so their 10 trials' correct answers were likely the avoidance of failed actions, not a
+  revised memory.
+Read: the floor helps at DEPTH 16 if S1's targets reach 0.40 with nulls at most 0.30 (or its training rises over the
+eighths where the gate alone stays flat), with the trace showing the reading carrying the context above 0.6 and the
+target home's row match rising; it must not cost DEPTH 8 more than 0.05 (S2 at least 0.67). One seed at a quarter of
+the training: a positive sends read_floor to more seeds and the full training; a negative is traced (S1's trace)
+first. A model panel (six older models on a self-contained brief; v15/reviews/2026-10-31_depth_panel when copied) and
+a workflow (canon search, three lenses, adversarial critiques, a synthesis) review the diagnosis meanwhile.

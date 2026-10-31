@@ -651,6 +651,18 @@ BOOST_SCOPES = ("lit", "own")
 #   power a: a 0.5 reads the six rates at 1, 0.67, 0.41, 0.24, 0.14, 0.08 (influence falling as 1/sqrt(age)); a 0
 #   reads every bell alike. d371: the history sits in the 1/3 and 1/9 bells at DEPTH 6-8 while the fast bells, read
 #   loudest, hold the shared middle items, so the deciding item's share of the reading falls to 0.02.
+# `read_floor` k (11.150; None as built; needs a bank): THE BELLS ARE HEARD ONLY ABOVE THEIR BAND'S NOISE. As built
+#   the reading is every bell's envelope relative to its slow average, normalized over the whole bank, so a bell
+#   holding only thermal noise is heard like one holding a strike, and the fast bells, read loudest, dominate the
+#   norm. 11.149's trace (DEPTH 16, write gate): the context home's own bells hold 3.5% of the reading's power and
+#   the two fastest bands 89% (pure noise once the fillers are silent); the reading carries the context at 0.44
+#   (chance 0.125) while the 1/9 and 1/27 bands alone carry it at 0.74 and 0.79, and the same reading cut below 3
+#   of its band's spreads carries it at 0.89. With k, in each rate band a bell is read only while its deviation
+#   exceeds k x the band's fluctuation (1.2533 x mean |d|, the spread of the many quiet bells), at its deviation;
+#   the rest read 0; then the reading is normalized as before (gain match, learning tag, claim and awaken reads).
+#   First principle: only energy above the thermal floor can do work, so only bells holding more than thermal
+#   energy act on the slots. Physical form: one inhibitory pool per rate band sets the floor (a broadcast within
+#   the band) and each bell's read synapse passes only what exceeds it.
 # `strike_depression` U and `strike_recovery` tau (11.142; 0 as built): A SLOT THAT STRIKES OFTEN STRIKES SOFTER. Each
 #   memory slot has a resource x in (0, 1] that scales its bells' channel (conductance g x instead of g; dynamics.py).
 #   While the channel is open the resource is used up in proportion to the channel's flow, calibrated so that one
@@ -1010,6 +1022,7 @@ class Organism:
     write_floor = 0.0
     _prev_home = None
     read_exponent = 1.0
+    read_floor = None
     strike_depression = 0.0
     strike_recovery = 50.0
     row_center = 0.0
@@ -1047,7 +1060,7 @@ class Organism:
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
                  recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0,
-                 bank_copies=None):
+                 bank_copies=None, read_floor=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1264,6 +1277,9 @@ class Organism:
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
+        if read_floor is not None and (not read_floor > 0.0 or not bank):
+            raise ValueError("read_floor needs a bank and k > 0 (None: every bell heard, as built)")
+        self.read_floor = None if read_floor is None else float(read_floor)   # `read_floor` above (11.150)
         if not (0.0 <= strike_depression < 1.0) or not strike_recovery > 0.0 or (
                 strike_depression > 0.0 and not (self.bank and bank_source == "slots")):
             raise ValueError("strike_depression must be in [0, 1) (> 0 only with a slots bank) and strike_recovery > 0")
@@ -2225,6 +2241,18 @@ class Organism:
         sub = self.substrate
         return sub.context_read * (sub.bank_state[0] - sub.bank_mean)
 
+    def _squelch(self, d):
+        """`read_floor` k (11.150; None as built: d unchanged): THE BELLS ARE HEARD ONLY ABOVE THEIR BAND'S NOISE. d is
+        each bell's amplitude relative to its slow average. In each rate band (the bells of one rate, every slot and
+        copy) the band's fluctuation s = 1.2533 x mean |d| (the thermal spread most bells show, since most hold no
+        recent strike); a bell is read only while d > k s, at d, else 0."""
+        k = getattr(self, "read_floor", None)
+        if k is None:
+            return d
+        D = d.reshape(len(self.bank_rates), -1)
+        s = 1.2533 * np.mean(np.abs(D), axis=1, keepdims=True)
+        return np.where(D > k * s, D, 0.0).ravel()
+
     def _gain_onset(self, learn, cue=None, mask=None):
         """context_mode "gain" (CONTEXT_MODES above): read the bells' envelopes at the cue's onset, relative to their
         slow average amplitudes, through the loss channel; normalize by the whole envelope; set every slot's held input
@@ -2234,7 +2262,7 @@ class Organism:
         if getattr(self, "awaken", 0.0) > 0.0:
             self._awaken_owners()                           # `awaken` above (11.120; scaffold)
         amp = np.abs(sub.bank_state[0])
-        a = sub.context_read * (amp - sub.amp_mean)
+        a = sub.context_read * self._squelch(amp - sub.amp_mean)       # `read_floor` above (11.150)
         sub.amp_mean = sub.amp_mean + (amp - sub.amp_mean) / CONTEXT_ADAPT
         if getattr(self, "claim_bells", 0.0) > 0.0:         # `claim_bells` above (11.123): the claim bells are bells
             self._claim_decay()
@@ -2347,7 +2375,7 @@ class Organism:
         conductance k x confidence x lift, the lift read on the bank's bells now (the rows' bank part)."""
         self._claim_decay()
         sub, body = self.substrate, self.body
-        a = sub.context_read * (np.abs(sub.bank_state[0]) - sub.amp_mean)
+        a = sub.context_read * self._squelch(np.abs(sub.bank_state[0]) - sub.amp_mean)
         n = float(np.linalg.norm(a))
         if n <= 0.0:
             return
@@ -2370,7 +2398,7 @@ class Organism:
         awaken x (W.a - bar) / (1 - bar) of a lit slot's strike, each bell keeping its phase."""
         sub, body = self.substrate, self.body
         amp = np.abs(sub.bank_state[0])
-        a = sub.context_read * (amp - sub.amp_mean)
+        a = sub.context_read * self._squelch(amp - sub.amp_mean)
         n = float(np.linalg.norm(a))
         a = a / n if n > 0.0 else a
         bar = self.gain_bar if self.awaken_bar is None else self.awaken_bar
