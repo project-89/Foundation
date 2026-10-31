@@ -15411,3 +15411,10 @@ the full training: 0.896, 0.945, 0.911, 0.885 on seeds 105-108 (mean 0.909; null
 0.464, 0.435, 0.482 (mean 0.523): at least 0.85 on 4 of 4. With DEPTH 6 (4 of 4 at least 0.85, mean 0.924) the
 preregistered EXTENDS line (DEPTH 6 on 4 of 4 and DEPTH 8 on at least 3 of 4) holds: 6 and 8 back go to fresh-seed
 claims with XPB once the KEEP guards (DEPTH 2 and 4, the K worlds, the Gate) have reported.
+
+**11.159 (b), the Gate with the recency fix (committed before it runs; 15:10).** Beside 11.159's Gate guard (XPB), the same
+Gate (life and controls, seeds 105-108, run_experiments with 2 workers) with XPB + recency_break "clip" (XPBC; 11.152:
+the fix restored the evidence-gate route on 3 of 3 development lives; d377's revision failures followed the bug's route
+in 4 of 7). Read: if XPB's R5 fails and XPBC's passes (R1-R5 4 of 4, as X1 in d376), the fresh-seed claims run uses
+XPBC (which is the re-run of the battery that adopting the fix requires); if both pass, XPBC still, the fix being
+correct by construction; if XPBC fails R5, the claims run waits.
