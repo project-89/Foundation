@@ -14506,7 +14506,7 @@ here. The bank's thermal noise is flat across rates by construction (dynamics: p
 stationary variance T in every band; the trace's quiet bands 0.28 and 0.32), so no band is crowded by its own noise
 scaling. Twin suite: 11.150's lane A runs it on the working tree, which then holds read_floor and row_rpe.
 
-**11.150, Lean: ThermalReading (02:10; Foundation/Rung0_Substrate/ThermalReading.lean, standalone, Mathlib +
+**11.150, Lean: ThermalReading (02:05; Foundation/Rung0_Substrate/ThermalReading.lean, standalone, Mathlib +
 Foundation.Meta; checked with lake env lean in foundation-lean-check; #print axioms on the four headline theorems:
 propext, Classical.choice, Quot.sound).** Why only energy above the thermal floor should act, and what a floor buys.
 share_le_of: with the struck bells' power at most P and the quiet bells' at least Q > 0, the struck bells hold at
