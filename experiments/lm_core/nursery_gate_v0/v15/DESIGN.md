@@ -14859,3 +14859,15 @@ fillers), seed 105, a quarter of the training, 128 registers, bank 768: 0.693 in
 for DEPTH 32 (0.40 with nulls at most 0.30) is met. Round 3 complete: DEPTH 16 on four of four seeds (0.763, 0.859,
 0.719, 0.659) and DEPTH 32 on one (0.693), all at a quarter of the training; the full training is unstable (0.513 after
 a dip, oscillating at 0.81-0.89 in training). 11.154 (the rows' step) started at 08:31.
+
+**11.154, the rows' step does not answer the echo (09:35; development, no claim).** P2's configuration with row_rate
+0.2: 0.643 (nulls 0.229 and 0.247); training by eighths 0.30, 0.54, 0.64, 0.59, 0.67, 0.67, 0.61, 0.63; the same-
+versus-different gap by quarter +0.15, -0.03, +0.07, +0.08; re-recruitments 115, multi-lit 1,020. row_rate 0.1: 0.633
+(nulls 0.271 and 0.268); 0.28, 0.45, 0.64, 0.75, 0.64, 0.53, 0.68, 0.64; gap +0.01, +0.09, +0.05, +0.05;
+re-recruitments 165, multi-lit 1,323. Against P2 at 0.5: 0.763; gap +0.17, +0.08, +0.15, +0.10; re-recruitments 50,
+multi-lit 946. 11.154's line (the late gap under 0.05 without losing more than 0.05 of 0.763) fails on both: a smaller
+step shrinks the echo somewhat but learns more slowly and churns more (the sibling search reads slow rows as unproven).
+The echo is not the rows' noise to average away; it is the previous target's strike itself, so the remedy belongs on the
+strike side (the gate's physical form closing the target family's channel, or the target's strike quieted once its
+trial has ended) or in slot identity (rows that learn the previous target's bells to zero without slowing everything).
+All development runs are done; cap-d377 back to 8 (09:35).
