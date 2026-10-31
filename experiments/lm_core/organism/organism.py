@@ -509,7 +509,7 @@ ROW_RULES = ("rewarded", "contrastive", "delta")
 #   it was (d346 smoke: with "all", a context cue's memory still learning its answer marked each context it failed in
 #   as foreign, spares won those contexts, and the 32 context cues held 92 memories).
 ROW_FAILS = ("all", "sure")
-WRITE_GATES = (None, "successor")
+WRITE_GATES = (None, "successor", "successor_distinct")
 # `sibling_recency` (11.119; needs split_recency "unit"): a sure slot's failure is about the CONTEXT only while its
 #   reward trace is still recent (the split's recency guard of 11.103: above e^-1, the trace of a reward one time
 #   constant ago). Then it may count as a sibling failure and may write its row. Without a recent reward the failure is
@@ -634,6 +634,11 @@ BOOST_SCOPES = ("lit", "own")
 #   half the slots. In a stream of cues in random order every T stays small and the gate stays open (as built).
 #   Classification: SCAFFOLD for the test (a computed pointer to the last home); the physical form is a learned
 #   coupling from the bank's most recent strike to each slot's channel (expectation suppression).
+#   "successor_distinct" (11.149): the same, except that a repetition (this presentation homed where the last one was)
+#   is not learned as a succession, so T[i, i] stays 0 and a slot never shuts its own channel by repeating. d379
+#   (11.147): with "successor", the Gate's revision (one cue presented 10 times in a row, gate.py REVISE_EPISODES)
+#   taught T[i, i] toward 1 - 0.8^10 and the revising cue stopped writing the context it was revised in; seed 106
+#   lost its revision. Physical form: no self-coupling (a slot's strike does not suppress its own next strike).
 # `bank_copies` n (11.146; None as built = 1; bank_source "slots"): MORE BELLS AT THE SAME RATES. Each slot keeps n
 #   bells at each rate (bank = n x rates x registers; rate-major blocks, the slots cycling n times in each), each
 #   with its own noise, all reached through the slot's lit-gated channel. OscillatorReach.lean: an ideal reader's
@@ -1512,11 +1517,12 @@ class Organism:
 
     def _note_successor(self, home, learn):
         """write_gate: in learning, the last home's successor row moves toward this presentation's home at rate
-        succ_rate (a running estimate of what follows it); then this home becomes the last one."""
+        succ_rate (a running estimate of what follows it); then this home becomes the last one. "successor_distinct":
+        a repetition (home == prev) is not learned."""
         if getattr(self.body, "succ", None) is None:
             self.body.succ = np.zeros((self.body.registers, self.body.registers))
         prev = self._prev_home
-        if learn and prev is not None:
+        if learn and prev is not None and not (self.write_gate == "successor_distinct" and home == prev):
             row = self.body.succ[prev]
             row *= 1.0 - self.succ_rate
             row[home] += self.succ_rate

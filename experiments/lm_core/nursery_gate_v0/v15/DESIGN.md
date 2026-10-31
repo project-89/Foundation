@@ -14382,3 +14382,50 @@ FRESH seeds, none used before; machine-wide cap 8, shared with d379's four DEPTH
 Each claim stands or falls on its own and is recorded as it fell. Stage 2 stays closed on the exact kernel if S holds
 (S32, S8, C1-C6); Parts C and G re-establish d368's two other results; H1-H2 d370's; H3 is new. Expected cost: about
 70 CPU-hours on the exact kernel (K = 32 2.9 h a run, DEPTH 8 1.4 h, 6 1.1 h, 4 0.7 h, 2 0.4 h), about 9-10 hours.
+
+**11.147, DEPTH 8 at the full training (23:53; development; results/X2_H8_*.json, judge_d379_final.txt).** X2 0.721,
+0.891, 0.539, 0.620 (mean 0.693) against X1's 0.714, 0.464, 0.435, 0.482 (mean 0.523): P's gain holds (+0.17; at least
+X1's on every seed: +0.007, +0.427, +0.104, +0.138); nulls <= 0.25, contexts 1.00, fillers >= 0.99; 30-40 slots in use
+against X1's 63-64. P+ fails (>= 0.85 on 1 of 4). At a quarter of the training the gate had 0.719, 0.549, 0.544,
+0.281: seed 105 does not move with four times the training (0.719 -> 0.721, while X1 goes 0.266 -> 0.714 and reaches
+it), 106 and 108 keep rising, 107 does not. The verdict stands (G3): the claims run on X1. The gate's gain at DEPTH 8
+holds at the full training too, which makes the R5 failure worth tracing.
+
+**11.147, the candidate repair fails on the one seed (23:05; probes/run_r5fix.sh, X2D_R64_W64_life_106.json,
+r5fix_score.txt).** Built write_gate "successor_distinct" (organism.py: a repetition, home == prev, is not learned as a
+succession, so T[i, i] stays 0). The Gate's life on seed 106 with it: the revised cue's new rule 0.33 (X2 0.50, X1
+1.00), after the restart 0.17, the old rule back at 0.67. The self-succession suspect is ruled out. What the three
+lives share (life JSONs, "revision"): the 10 revision trials go the same way in all three (rewards 0001111111: the new
+answer is found after three misses and kept), but the frozen evaluation after them does not see it with either gate (X2
+0.50, X2D 0.33; X1 1.00), and more practice on a copy does not mend it (20 and 40 trials: X2 0.25 and 0.58, X2D 0.04
+and 0.42; X1 1.00 and 1.00). On seeds 105, 107 and 108 the gate's revision matches X1's at 10, 20 and 40 trials
+(0.88-0.96). So on seed 106 the revision is learned where the evaluation does not look; the next suspect is a memory
+keyed to the bank's state during the repeats (a sibling read only in that state), for a trace after the claims. Twin
+suite with the option off: the first job in 11.149's slot.
+
+## 11.149 Why nothing learns at DEPTH 16: a trace (development; no claim; committed before it runs)
+
+**Why.** Batch 4 (11.146): at DEPTH 16 and 32 in the long world nothing learns at a quarter of the training, with the
+write gate or without, with doubled bells or not, while at DEPTH 8 the gate lifts 3 of 4 seeds at the same budget. The
+bank's slowest bells keep most of the deciding item's strike over 16 presentations (rate 1/243 per presentation:
+e^(-16/243) = 0.94; 1/81: 0.82; 1/27: 0.55), so the bells' own decay is not the limit. Two other things change with the
+gate: outcomes credited with more than one slot lit (988 at DEPTH 16 against X1's 61; 1776 at DEPTH 32) and many more
+re-recruitments of existing slots (134 against 18): the gate changes the filing as well as the reading. (The channel is
+one way, dynamics._steps: a slot's power sets its bells' drive and nothing flows back, so the extra lit slots come
+through the reading's gains, not from slots left undrained.) The question: at the target, is the context still in the
+bells (the information), and do the rows learn to read it (the learning)?
+
+**The probe (studies/d378_long/probe_trace.py: read-only hooks on respond and learn_from_reward, so the run's own
+numbers are unchanged and DEPTH 16 with the gate must reproduce batch 4's lw_wg_d16_105 exactly; analyze_trace.py).**
+Every presentation: its place in the trial, its cue, its home, its home's channel into the bank; every target onset: the
+context home's bells by rate against the other slots' and the fillers' homes', the onset reading (the rows' input), the
+target home's row match against the best other row, the reward. Read: the gate by place over training; the context
+bells' margin by rate; whether the evaluation reading carries the context (nearest class mean, leave one out over the 8
+contexts; chance 0.125), whole and by rate block; the rows' match; the homes used. Smoke (DEPTH 4, PER_COMBO 2): the
+later fillers' channels close within the first quarter (0.23 by the last, 0.15 in the evaluation); the reading carries
+the context at 0.99 (by rate 1 to 1/243: 0.58, 0.99, 0.81, 0.53, 0.38, 0.31; the slowest bells also hold the earlier
+trials' contexts).
+
+**The runs (run_slot8.sh, copied here after the run; from a snapshot of this commit; the 8th slot while d377 runs at
+cap 7; exact kernel; seed 105, PER_COMBO 96):** the twin suite for successor_distinct, then DEPTH 16 X1 + gate, DEPTH 16
+X1 and DEPTH 8 X1 + gate (the long world), one at a time (about 2 hours); then cap-d377 back to 8.
