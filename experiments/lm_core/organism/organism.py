@@ -510,6 +510,10 @@ ROW_RULES = ("rewarded", "contrastive", "delta")
 #   as foreign, spares won those contexts, and the 32 context cues held 92 memories).
 ROW_FAILS = ("all", "sure")
 WRITE_GATES = (None, "successor", "successor_distinct", "bells")
+PLACE_JUDGES = (None, "answer", "all")
+PLACE_RATE = 0.1          # `place_judge` (11.156): the place prototype's and usual cosine's step per success
+PLACE_MIN = 8             # ... successes before a slot is judged (and can recognize a place)
+PLACE_SD_FLOOR = 0.05     # ... the smallest spread of the usual cosine it divides by
 # `sibling_recency` (11.119; needs split_recency "unit"): a sure slot's failure is about the CONTEXT only while its
 #   reward trace is still recent (the split's recency guard of 11.103: above e^-1, the trace of a reward one time
 #   constant ago). Then it may count as a sibling failure and may write its row. Without a recent reward the failure is
@@ -650,6 +654,25 @@ BOOST_SCOPES = ("lit", "own")
 #   "successor"'s T[prev, m] exactly; with two ringing the delta rule shares the prediction between them instead
 #   of averaging two successor rows. Physics: a plastic coupling from the fast bells to the slots' channels into the
 #   slow bells (expectation suppression: the expected arrival is not written); the bank stays a read-only channel.
+# `place_judge` (11.156; None as built; needs context_mode "gain" and evidence "physical"): THE FAILURE'S PLACE, JUDGED
+#   APART FROM THE ROW. 11.114's home-gated failure judges whether a failure happened at the slot's home by the same row
+#   that chose the slot, so a fooled row (the slot won another class's trial because its row matched there) is judged at
+#   home and the innocent slot's confidence and answer are cut: at DEPTH 16 such stolen wins triple the slot's next own-
+#   class failures and drive the long run's dips (11.155). Here each slot also keeps a PLACE PROTOTYPE: a slow trace
+#   (PLACE_RATE) of the onset reading (what the rows read) at its own successes as the trial's winner, with its usual
+#   cosine to that trace (a leaky mean and variance). At a failure every judged slot's departure from its usual place is
+#   read, z_j = (mean_j - c_j) / max(sd_j, PLACE_SD_FLOOR), c_j the reading's cosine to slot j's prototype; the failure
+#   is charged to the failing slot m only as far as the place is its own: h_place = 1 - f_m r, with f_m = clip(z_m - 1,
+#   0, 1) (the reading within one spread of m's usual place: 0; two or more out: 1) and r = max over the other judged
+#   slots of the cue's family (in use, keys at their acceptance bar: the slots that answer this cue) of clip(2 - z_j,
+#   0, 1) (the reading is another answerer's usual place). The variance is bias-corrected for its start at zero (1 -
+#   (1 - PLACE_RATE)^(n - 2) after n successes). A reading that is no answerer's place (after a
+#   long break, or a new context) charges m as built, so a changed rule is still revised. Judged slots: PLACE_MIN
+#   successes or more. The failure's confidence drop and answer cut use min(h_home, h_place). "answer": as said; "all":
+#   the surprise's growth (and so the splits that file strays) is scaled by h_place too. The row is still depressed as
+#   built (it did err). Physics: each prototype is a Hebbian trace of the bells' pattern held by its slot; the verdict
+#   is a resonance test against each slot's own fluctuation (a departure from equilibrium) and a comparison across
+#   slots (a broadcast); the gating is the failure signal's eligibility.
 # `bank_copies` n (11.146; None as built = 1; bank_source "slots"): MORE BELLS AT THE SAME RATES. Each slot keeps n
 #   bells at each rate (bank = n x rates x registers; rate-major blocks, the slots cycling n times in each), each
 #   with its own noise, all reached through the slot's lit-gated channel. OscillatorReach.lean: an ideal reader's
@@ -1054,6 +1077,7 @@ class Organism:
     recency_period = None
     row_average = None
     write_gate = None
+    place_judge = None
     bank_copies = None
     succ_rate = 0.2
     write_floor = 0.0
@@ -1104,7 +1128,7 @@ class Organism:
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
-                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0,
+                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None,
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
                  read_value="hard", read_pool_prior=0.0, recency_break=None):
         if selection not in ("screen", "physical"):
@@ -1323,6 +1347,10 @@ class Organism:
         if write_gate == "bells" and (context_mode != "gain" or bank_source != "slots"):
             raise ValueError("write_gate 'bells' reads each slot's bells against their slow averages: it needs context_mode "
                              "'gain' and bank_source 'slots'")
+        if place_judge not in PLACE_JUDGES or (place_judge is not None and (context_mode != "gain"
+                                                                         or evidence != "physical")):
+            raise ValueError(f"place_judge must be one of {PLACE_JUDGES} (needs context_mode 'gain', evidence 'physical')")
+        self.place_judge = place_judge
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
@@ -1749,6 +1777,54 @@ class Organism:
             return new
         return self.current_register
 
+    def _place_h(self, m, rewarded, cue=None, mask=None):
+        """`place_judge` (11.156): slot m's share of this outcome's blame, 1 (its own place, or nobody's) to 0 (someone
+        else's place). A success of the trial's winner moves its usual cosine and its prototype toward this onset
+        reading (and returns 1)."""
+        a = getattr(self, "_onset_a", None)
+        if a is None:
+            return 1.0
+        body = self.body
+        if getattr(body, "place_proto", None) is None or body.place_proto.shape[1] != a.size:
+            body.place_proto = np.zeros((body.registers, a.size))
+            body.place_mean, body.place_var = np.zeros(body.registers), np.zeros(body.registers)
+            body.place_n = np.zeros(body.registers)
+        P = body.place_proto
+        norms = np.linalg.norm(P, axis=1)
+        cos = np.where(norms > 0.0, (P @ a) / np.where(norms > 0.0, norms, 1.0), 0.0)
+        c = float(cos[m]) if norms[m] > 0.0 else None
+        if rewarded:
+            if m == int(self.current_register):
+                n = float(body.place_n[m])
+                if c is not None and n == 1.0:
+                    body.place_mean[m], body.place_var[m] = c, 0.0
+                elif c is not None and n >= 2.0:
+                    d = c - float(body.place_mean[m])
+                    body.place_mean[m] += PLACE_RATE * d
+                    body.place_var[m] += PLACE_RATE * (d * d - float(body.place_var[m]))
+                body.place_proto[m] = a.copy() if c is None else (1.0 - PLACE_RATE) * P[m] + PLACE_RATE * a
+                body.place_n[m] = n + 1.0
+            return 1.0
+        judged = body.place_n >= PLACE_MIN
+        if c is None or not judged[m] or float(np.linalg.norm(a)) == 0.0:
+            return 1.0
+        updates = np.maximum(body.place_n - 2.0, 1.0)     # the variance's leaky updates so far (from the third success)
+        var = np.maximum(body.place_var, 0.0) / (1.0 - (1.0 - PLACE_RATE) ** updates)
+        sd = np.maximum(np.sqrt(var), PLACE_SD_FLOOR)
+        z = (body.place_mean - cos) / sd                   # each slot's departure from its usual place, in spreads
+        foreign = min(1.0, max(0.0, float(z[m]) - 1.0))
+        others = judged.copy()
+        if cue is not None:                                # only the cue's family can claim the place
+            k = keys.all_key_matches(body.C, body, keys.cue_pattern(np.ravel(cue), np.ravel(mask).astype(bool)))
+            others &= np.array([bool(self.filing.in_use[j]) and k[j] >= self.filing.acceptance_bar(j)
+                                for j in range(body.registers)])
+        others[m] = False
+        recognized = float(np.clip(2.0 - z[others], 0.0, 1.0).max()) if others.any() else 0.0
+        hp = 1.0 - foreign * recognized
+        if hp < 1.0:
+            self.filing.count_event("place_foreign" if hp == 0.0 else "place_partial")
+        return hp
+
     def _sibling_failure(self, m):
         """gain_split "sibling": slot m is sure of its answer (confidence at least sure_line) and its row has not
         proven this context (the onset match below gain_bar)."""
@@ -1812,6 +1888,8 @@ class Organism:
             s *= math.exp(-max(dt, 0.0) / (self.surprise_tau * PRESENTATION_TU))
             self._surprise_t[m] = float(self.substrate.elapsed)
         h = self._home(m)
+        hp = self._place_h(m, rewarded, cue, mask) if getattr(self, "place_judge", None) is not None else 1.0
+        h = min(h, hp)                                     # `place_judge` above (11.156)
         if rewarded:
             rate = CONF_RATE
             if getattr(self, "first_sure", False):          # `first_sure` above (d362): the reward's surprise
@@ -1821,7 +1899,7 @@ class Organism:
             c_new, s_new = (1.0 - rate) * c + rate, 0.0
             getattr(self, "_hot", set()).discard(m)
         else:
-            c_new, s_new = (1.0 - CONF_RATE * h) * c, SURPRISE_LEAK * s + c
+            c_new, s_new = (1.0 - CONF_RATE * h) * c, SURPRISE_LEAK * s + c * (hp if self.place_judge == "all" else 1.0)
             if getattr(self, "protect", "graded") == "chance":
                 self._phys_cut = (0.0 if c >= PROTECT_ABOVE else FAILURE_CUT) * h
             else:
@@ -2459,6 +2537,8 @@ class Organism:
         else:
             match = body.ctx_w @ a                          # own bells are zero in every row
         self._gain_match = match
+        if getattr(self, "place_judge", None) is not None:      # `place_judge` above (11.156): the trial's place
+            self._onset_a = np.array(a, dtype=float)
         g = self.context_gain
         if getattr(self, "gain_rule", "usual") == "bar":          # THE FOLD (GAIN_RULES above)
             theta, n, up = self.gain_bar, self.gain_neutral, self.gain_up

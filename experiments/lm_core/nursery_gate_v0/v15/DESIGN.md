@@ -14944,3 +14944,61 @@ targets 0.87). The smoke's line holds (fillers 0.062 at most 0.2, contexts 0.931
 from the fast bells closes the predictable middle without a pointer, though less tightly than the scaffold so far.
 Evaluation 0.339 (nulls 0.229, 0.268) after 1/32 of the full training. B1 started 10:15 from the snapshot
 run-a1c74ae88; B2 when d377 releases a lane.
+
+## 11.156 The failure's place, judged apart from the row (development; committed before it runs)
+
+**Why (10:29).** 11.155's reading of the full training: the long run's dips are a credit-assignment cascade. A routing
+error (a home wins another class's trial because its row was fooled) is charged to the winning home's answer, because
+11.114's home-gated failure judges the place by that same row; the damaged answer then fails its own class (10.7%
+after a stolen win against 3.2%; 48% after a wrong own-class answer), and the dips are those failures (66, 54, 43 per
+sixteenth). From first principles: a failure's work must be done on the coupling that erred. The judge of whose place a
+reading is must be independent of the decision that chose the slot. Offline, a slot's success prototype of the pooled
+reading separates the wrong winners (cosine 0.13-0.28) from the owners' own trials (0.46-0.48, sd 0.11-0.15).
+
+**Built (organism.py, filing.py; off by default; the doc block at `place_judge`).** Each slot keeps a place prototype
+(a slow trace, PLACE_RATE 0.1, of the onset reading at its successes as the trial's winner) and its usual cosine to it
+(leaky mean and variance). At a failure, slot m is charged only as far as the reading is its own place: h_place = 1 -
+f_m r, f_m = clip(z_m - 1, 0, 1) with z_m = (usual_m - c_m) / max(sd_m, 0.05) (how many spreads the reading falls from
+m's usual place; the spread bias-corrected for its start at zero), r = the largest clip(2 - z_j, 0, 1) over the other
+judged slots of the cue's family (in use, keys at their acceptance bar: the slots that answer this cue; whether the
+reading is another answerer's usual place). A reading that is no answerer's place (a long break, a new context)
+charges m as built, so a changed rule is still revised; only the family may claim a place, so a context home or a
+filler home with a broad prototype cannot shelter a failure. Judged: PLACE_MIN (8) successes. h = min(h_home, h_place) scales the confidence drop and the answer cut; "all" also
+scales the surprise's growth (the splits that file strays). The row is depressed as built.
+
+**Runs (development; exact kernel; the long world, DEPTH 16; 11.153's full-training configuration: X1 + successor
+gate + POOL; 64 registers, bank 384; probe_trace2 from a snapshot of this commit).**
+- the twin suite (options off) and a smoke (seed 105, PER_COMBO 12);
+- J1: place_judge "answer", seed 105, PER_COMBO 96 (a quarter): against P2 (0.763; training by sixteenths peaking at
+  0.93 and falling to 0.65; the cascade ratio 3.39, own-class wrong answers 0 per sixteenth in the 3rd-6th, 9-17 in the 9th-12th);
+- J2: the same at PER_COMBO 384 (the full training): against 11.153's full training (0.513 after a dip; by sixteenths
+  0.66 ... 0.63; the largest fall below an earlier best 0.26; the cascade ratio 3.32).
+Read, for each: the judge breaks the cascade if (i) a home's next own-class answer after a stolen win is wrong at most
+1.5 times as often as after a right own-class answer, and (ii) from the third sixteenth on no sixteenth falls more than
+0.10 below the best before it (P2 0.28, 11.153 0.26), and (iii) the evaluation is at least the baseline's less 0.05 for
+J1 (0.713) and at least 0.713 for J2 (11.153's settle line). (cascade.py computes all three from the trace.)
+Development, one seed: a positive goes to the quarter-budget seeds 106-108 (paired with 0.859, 0.719, 0.659), the
+Gate (R5 must still revise: the judge must not shelter a changed rule) and the guards before any claim.
+Checks before the runs: the twin suite (options off) passed 15 (852 s) on the judge before its refinement (the cue's
+family as the only claimants, the spread's bias correction), which touches only the option's own path; a unit test
+with mock slots (six slots, three answering the cue): a failure at the slot's own place is charged (h 1), at a family
+mate's place not (h 0), at a non-answerer's place or at nobody's place charged as built (h 1). The smoke (PER_COMBO 24,
+the judge before the refinement) is still running and is read with J1. The twin is rerun on the refined code when a
+lane frees.
+
+## 11.157 The habit clock's limit (Lean HabitClock; no run; 10:29)
+
+The reading subtracts each bell's slow average (amp_mean: one clock, CONTEXT_ADAPT = 100 presentations, for every
+band). After one strike of size A on a quiet bell of rate r, with the average adapting at rate alpha, the deviation the
+reading sees is d(t) = A/(alpha - r) (alpha e^{-alpha t} - r e^{-rt}) (dev_eq; the average solves m' = alpha (A e^{-rt}
+- m), slowAvg_hasDerivAt). It is an excess until t* = log(alpha/r)/(alpha - r) (dev_pos_before) and crosses zero there
+(dev_crossing); after it the strike reads as a deficit, which the floor and the pools do not read. With the shared
+clock (alpha = 1/100 per presentation) and the bells' effective e-folds 2, 6, 18, 54, 162 and 486 presentations: t* =
+8, 18, 38, 72, 126 and 199 presentations. Slower bells buy only logarithmically more span (crossing_shared_le: t* <= 2
+log(alpha/r)/alpha once r <= alpha/2). With a clock per band (alpha = kappa r) t* = log kappa/((kappa - 1) r), a fixed
+multiple of the band's own time (crossing_per_band): kappa = 1/3 gives 1.65 times the band's e-fold, about 800
+presentations for the slowest band. So memory past about 100 back needs each band's habit on its own clock; then log-
+spaced bands cover log-spaced spans, the scale-invariant (power-law-like) memory the bank was built for. Noise ends the
+readable span earlier (where d falls under the floor's k sigma). This replaces 11.152's numerical estimate (25, 49, 91,
+151) with the closed form. Mechanism owed once DEPTH 32 is closed: adaptation per band (one slow average per band, each
+on its band's clock).
