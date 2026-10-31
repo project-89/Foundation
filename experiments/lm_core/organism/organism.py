@@ -660,6 +660,17 @@ BOOST_SCOPES = ("lit", "own")
 #   loudest echo (the last home) leads and the previous-but-one home's echo stops sharing the prediction (11.155:
 #   at the first filler that sharing, with the previous target's echo also predicting a random context, left the
 #   channel at 0.24-0.28). q -> infinity is the successor rule exactly.
+# `bell_omega` (11.162; None as built; bank_source "slots"): BELLS THAT RING. One angular frequency per rate band (radians
+#   per time unit): each bell turns by e^{i omega_b dt} every step it runs (dynamics, ROTATION), an underdamped oscillator
+#   whose phase is a clock of the time since it was struck; held with the bank in the EP windows; the reading (|z|) is
+#   unchanged. Two bells of one slot are struck toward the same phase, so afterwards they drift apart as
+#   (omega_0 - omega_1) tau: every slot carries its own clock, with no external reference.
+# `gate_phase` (11.162; False as built; write_gate "bells", bell_omega, one bank copy): THE PHASE-TOLD GATE. The
+#   expectation's features are complex, q_i = f_i e^{i(arg z_0,i - arg z_1,i)} (the fastest bell's excess turned by the
+#   slot's own clock), p = q / sum f; slot m's slower bells conduct max(write_floor, 1 - clip(Re(p S)_m, 0, 1)); the
+#   coupling S is complex and learns by the delta rule on the real prediction, S <- S + succ_rate conj(p) (e_home -
+#   Re(p S)). With a quarter turn per presentation of free time between the two bands, the last item's echo and the one
+#   before arrive in quadrature, so one coupling row no longer has to predict two different items (11.155's B5).
 # `failure_credit` (11.160; None as built; evidence_address "lit", row_rule "delta"): WHO A FAILURE CHARGES. As built a
 #   failure reaches every slot lit at the outcome: each one's confidence and surprise, the answer cut (write_target
 #   "lit"), and with row_rule "delta" each sure, recently rewarded slot's row is driven toward -1 on the trial's reading.
@@ -1100,6 +1111,8 @@ class Organism:
     place_judge = None
     gate_sharpness = None
     failure_credit = None
+    bell_omega = None
+    gate_phase = False
     bank_copies = None
     succ_rate = 0.2
     write_floor = 0.0
@@ -1150,7 +1163,7 @@ class Organism:
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
-                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None, gate_sharpness=None, failure_credit=None,
+                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None, gate_sharpness=None, failure_credit=None, bell_omega=None, gate_phase=False,
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
                  read_value="hard", read_pool_prior=0.0, recency_break=None):
         if selection not in ("screen", "physical"):
@@ -1228,6 +1241,9 @@ class Organism:
         if bank_copies is not None and (bank_source != "slots" or int(bank_copies) < 1):
             raise ValueError("bank_copies needs bank_source 'slots' and at least 1 copy")
         self.bank_copies = None if bank_copies is None else int(bank_copies)   # `bank_copies` above (11.146)
+        if bell_omega is not None and (bank_source != "slots" or len(bell_omega) != len(self.bank_rates)):
+            raise ValueError("bell_omega needs bank_source 'slots' and one frequency per rate band")
+        self.bell_omega = None if bell_omega is None else tuple(float(w) for w in bell_omega)   # (11.162)
         if self.bank:
             default = {"hidden": BANK_GAIN_HIDDEN, "slots": BANK_CHANNEL}.get(bank_source, BANK_GAIN)
             gain = default if bank_gain is None else float(bank_gain)
@@ -1379,6 +1395,9 @@ class Organism:
         if failure_credit not in FAILURE_CREDITS or (failure_credit is not None and evidence_address != "lit"):
             raise ValueError(f"failure_credit must be one of {FAILURE_CREDITS} (needs evidence_address 'lit')")
         self.failure_credit = failure_credit
+        if gate_phase and (write_gate != "bells" or bell_omega is None or (bank_copies or 1) != 1):
+            raise ValueError("gate_phase needs write_gate 'bells', bell_omega and one bank copy")
+        self.gate_phase = bool(gate_phase)
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
@@ -1673,11 +1692,16 @@ class Organism:
                 f = f ** self.gate_sharpness
             total = float(f.sum())
             self._gate_p = f / total if total > 0.0 else None
+            if getattr(self, "gate_phase", False) and self._gate_p is not None:   # `gate_phase` above (11.162)
+                z = np.asarray(sub.bank_state[0])
+                R = self.body.registers
+                clock = np.angle(z[:R]) - np.angle(z[R:2 * R])     # the slot's own phase clock (bands 0 and 1)
+                self._gate_p = self._gate_p * np.exp(1j * clock)
             S = getattr(self.body, "sup", None)
             if S is None or self._gate_p is None:
                 sub.bank_resource = None
             else:
-                expect = np.clip(self._gate_p @ S, 0.0, 1.0)
+                expect = np.clip(np.real(self._gate_p @ S), 0.0, 1.0)
                 sub.bank_resource = np.maximum(1.0 - expect, self.write_floor)
             return
         prev = self._prev_home
@@ -1710,13 +1734,14 @@ class Organism:
         a repetition (home == prev) is not learned."""
         if self.write_gate == "bells":                       # 11.155: pre (the fast bells) x post (the home)
             if getattr(self.body, "sup", None) is None:
-                self.body.sup = np.zeros((self.body.registers, self.body.registers))
+                self.body.sup = np.zeros((self.body.registers, self.body.registers),
+                                         dtype=np.complex128 if getattr(self, "gate_phase", False) else np.float64)
             p = getattr(self, "_gate_p", None)
             if learn and p is not None:                    # the delta rule: S <- S + rate p (home - p S)
                 S = self.body.sup
-                err = -(p @ S)
+                err = -np.real(p @ S)
                 err[home] += 1.0
-                S += self.succ_rate * np.outer(p, err)
+                S += self.succ_rate * np.outer(np.conj(p), err)
             self._prev_home = home
             return
         if getattr(self.body, "succ", None) is None:
@@ -2195,6 +2220,8 @@ class Organism:
         sub.bank_in = (BANK_GAIN if gain is None else gain) * patterns.conj()
         sub.bank_reads_hidden = self.bank_source in ("hidden", "registers", "slots")
         sub.bank_rate = np.repeat(np.asarray(rates, float), n_units // len(rates)) / PRESENTATION_TU
+        if getattr(self, "bell_omega", None) is not None:      # `bell_omega` above (11.162): bells that ring
+            sub.bank_omega = np.repeat(np.asarray(self.bell_omega, float), n_units // len(rates))
         sub.bank_cap, sub.bank_temperature = float(cap), float(getattr(self, "temperature", TEMP))
         sub.bank_state = np.zeros((1, n_units), dtype=np.complex128)
         sub.bank_rng = np.random.default_rng([0 if seed is None else int(seed), 506, int(tag)])

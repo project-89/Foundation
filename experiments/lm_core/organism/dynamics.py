@@ -244,6 +244,8 @@ SPARSE_QUENCHED = -4.0     # an excitability offset at or below this (a rejected
 _NO_RESOURCE = np.ones(1)
 # OPEN BANDS (organism.py, write_gate "bells"; 11.155): the step loop's default when no bell is exempt from the resource
 _NO_OPEN = np.zeros(1)
+# ROTATION (organism.py, bell_omega; 11.162): the step loop's default when the bells do not rotate
+_NO_ROT = np.ones(1, dtype=np.complex128)
 
 
 @njit(cache=True, nogil=True)
@@ -259,7 +261,7 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
            sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t, mouth_from_mouth_t,
            answer_columns, answer_rows, sensory_from_sensory_t, use_sensory_from_sensory,
            bank_resource=_NO_RESOURCE, use_resource=False, resource_use=0.0, drift_rate=False,
-           bank_open=_NO_OPEN, use_open=False):
+           bank_open=_NO_OPEN, use_open=False, bank_rot=_NO_ROT, use_rot=False):
     """Advance `state` in place by one step per row of `noise` (the equation of motion at the top of this file).
     drift_rate (THE RATE STEP, substrate.drift_step "rate"; 11.145): the hidden units' own drift is applied as a rate,
     w <- w exp(dt g) with g = excitability + cubic |w|^2 - quintic |w|^4 at the step's start, instead of w + dt g w.
@@ -295,6 +297,9 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
     OPEN BANDS (only with use_open and use_resource; organism.py, write_gate "bells", 11.155): a bell q with
     bank_open[q] > 0 hears its slot through the channel before the resource (g, not g x_m): the slot's resource gates
     only its other bells (the write gate's fast bell is the sensory echo of what just struck: always open).
+    ROTATION (only with use_rot; organism.py, bell_omega, 11.162): after each step bell q turns by bank_rot[q] =
+    e^{i omega_q dt} (an exact rotation: the bell is an underdamped oscillator, its phase a clock of the time since it
+    was struck; the amplitude, which the reading uses, is untouched).
     With bank_hold the bank does not move this run (the learning rule's measurement runs, under a context: 11.97).
     With use_context (stage 2, 11.97) each simulated hidden unit k of slot m also hears the bells of every OTHER slot's
     row through its context columns: push_k += sum over q with bank_reg[q] != m of hidden_from_bank[k, q] context_read[q]
@@ -413,6 +418,8 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                         sd = math.sqrt(bank_sd[q] * bank_sd[q] + bank_heat * g)
                     zq = (zq + dt * (g * (target - zq) - bank_rate[q] * zq)
                           + sd * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
+                    if use_rot:                              # ROTATION (docstring)
+                        zq = zq * bank_rot[q]
                     if cap_finite and not (zq.real * zq.real + zq.imag * zq.imag <= cap_safe):
                         aq = abs(zq)
                         if aq > bank_cap:
@@ -429,6 +436,8 @@ def _steps(state, sensory_from_hidden, mouth_from_hidden, hidden_from_sensory, h
                             acc += bank_in[q, j] * state[b, j]
                     zq = (bank_state[b, q] + dt * (acc - bank_rate[q] * bank_state[b, q])
                           + bank_sd[q] * (bank_noise[t, 0, b, q] + 1j * bank_noise[t, 1, b, q]))
+                    if use_rot:                              # ROTATION (docstring)
+                        zq = zq * bank_rot[q]
                     if cap_finite and not (zq.real * zq.real + zq.imag * zq.imag <= cap_safe):
                         aq = abs(zq)
                         if aq > bank_cap:
@@ -1163,6 +1172,11 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
     open_bells = getattr(substrate, "bank_open", None)  # OPEN BANDS (_steps): bells the slot's resource does not gate
     use_open = bool(use_resource and open_bells is not None)
     bank_open = np.ascontiguousarray(np.asarray(open_bells, dtype=np.float64)) if use_open else _NO_OPEN
+    omega = getattr(substrate, "bank_omega", None) if use_bank else None   # ROTATION (_steps)
+    use_rot = bool(omega is not None and np.any(np.asarray(omega) != 0.0))
+    bank_rot = (np.ascontiguousarray(np.exp(1j * np.asarray(omega, dtype=np.float64) * DT)) if use_rot
+                else _NO_ROT)
+    rot_all = bank_rot
     context_in = getattr(body, "context_in", None)          # stage 2 (11.97): the context columns, on the body
     context_length = float(getattr(substrate, "context_length", 0.0))
     use_context = bool(bank_channel > 0.0 and context_in is not None and context_length > 0.0)
@@ -1207,6 +1221,8 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
             bank_reg = np.ascontiguousarray(bank_reg[loud_bells])
             if use_open:
                 bank_open = np.ascontiguousarray(bank_open[loud_bells])
+            if use_rot:
+                bank_rot = np.ascontiguousarray(bank_rot[loud_bells])
 
     # The blocks the step loop sums over, transposed and split into real and imaginary parts (_steps, HOW THE SUMS ARE
     # ORGANIZED); only those switched on in this run
@@ -1267,7 +1283,8 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
                                sensory_from_hidden_t, mouth_from_hidden_t, hidden_from_sensory_t, hidden_from_mouth_t,
                                mouth_from_mouth_t, answer_columns, answer_rows, sensory_from_sensory_t,
                                use_sensory_from_sensory, resource_sim, use_resource, resource_use,
-                               getattr(substrate, "drift_step", "euler") == "rate", bank_open, use_open)
+                               getattr(substrate, "drift_step", "euler") == "rate", bank_open, use_open,
+                               bank_rot, use_rot)
         done += n
     if use_resource:                                 # the simulated slots' resources, used up by their strikes
         substrate.bank_resource[simulated] = resource_sim
@@ -1279,6 +1296,8 @@ def _run(substrate, steps, cue, cue_mask, target, nudge, excitability_offset, rn
             spread = np.where(np.abs(1.0 - a * a) > 1e-15, (1.0 - a_n * a_n) / np.where(a * a == 1.0, 1.0, 1.0 - a * a),
                               float(steps))
             draw = substrate.bank_rng.standard_normal((2, len(quiet_bells)))
+            if use_rot:                              # ROTATION: the deterministic part turns; the noise is isotropic
+                all_bells[0, quiet_bells] = all_bells[0, quiet_bells] * rot_all[quiet_bells] ** steps
             all_bells[0, quiet_bells] = (a_n * all_bells[0, quiet_bells]
                                          + all_sd[quiet_bells] * np.sqrt(spread) * (draw[0] + 1j * draw[1]))
             if math.isfinite(bank_cap):

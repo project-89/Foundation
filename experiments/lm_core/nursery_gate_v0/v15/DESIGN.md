@@ -15438,3 +15438,8 @@ C6 (the physical audit: XPBC's forms required, the pooled reading and write_gate
 d353's C1-C6 (transfer), G1-G3 (the gap), H1 (DEPTH 2 with the no-history control), H2 (DEPTH 4), H3 (DEPTH 6), and H4
 (DEPTH 8, claimed if decision_d380.json says depth8_claimed). Each holds or fails as preregistered; no re-run, re-seed
 or re-metric. Sixteen back is not in d380 (the long world at the full training: 11.155 (c) and a later run).
+
+**11.162, the code and its twin (15:20).** Built (organism.py bell_omega and gate_phase with their doc block; dynamics.py
+ROTATION: each bell turns by an exact e^{i omega dt} after each step it runs, the quiet bells' closed form turning their
+deterministic part, held with the bank; substrate.bank_omega). Twin suite (options off): 15 passed (956 s). The DEPTH 32
+smoke (band 0 a quarter turn per presentation, omega_0 = 0.0952 per time unit, gate_phase) is running.
