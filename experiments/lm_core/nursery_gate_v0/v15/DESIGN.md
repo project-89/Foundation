@@ -15315,3 +15315,55 @@ run_probe.py: S1 at DEPTH 32 (128 registers, bank 768) against B5 (0.302) and th
 with the fillers' channels at most 0.03 in the evaluation; S2 must not fall more than 0.05 below B1. A pass sends a
 sharper (or age-told) echo to more seeds and the guards; the brittle positions of 11.158's smoke are read from S1's
 trace.
+
+## 11.161 How a memory moves back through the bells (Lean BellTransport; no run; 14:11)
+
+Michael's question: is there a derivation for the movement back through time in the bells, and how does it relate to
+oscillation, coupling, entropy, thermal noise, EP and CLR? The map, with what is proven and what is open.
+
+**The motion (BellTransport.lean, standard axioms).** Between strikes a bell relaxes to the bath: a strike of size A
+leaves the mean amplitude A e^{-r tau} at age tau, the Laplace transform of the strike at s = r (the bank holds
+F(s, t) = sum of past strikes e^{-s (t - t')}, with dF/dt = input - s F). Aging by a factor c is reading a c-times
+faster bell (trace_age_scale): in log coordinates the profile over log-rate translates rigidly as log-age grows, at
+unit speed. On the log-spaced bank (rates in ratio rho = 3) band b+1 at age rho tau reads as band b at age tau
+(logspaced_shift): the memory moves back one band per tripling of its age, d(band)/d(log age) = 1/log rho. The bank
+therefore represents age on a log scale (Weber's law), and the readable front recedes by the same law (readable_iff:
+a band is readable while tau <= log(A/theta)/r; horizon_logspaced: the next band's horizon is rho times longer). The
+derivative in the other variable answers WHEN: the difference of two neighbouring bands is a bump peaking at tau* =
+log(rf/rs)/(rf - rs) = log rho/((rho - 1) rs) (timecell_peak, timecell_peak_logspaced), proportional to the slow
+band's timescale, so the bumps tile log-age (the discrete inverse Laplace transform, as in the "time cells" of
+Laplace-domain memory models); its slope is HabitClock's deviation, so the habit clock's zero crossing is the bump's
+peak. The rows read the bank linearly with signed weights, so they can form these differences; whether the delta rule
+finds them is open. The bells' clock is held during the EP windows, so tau counts free-running time (effective e-folds
+2, 6, 18, 54, 162, 486 presentations).
+
+**Thermal noise and entropy (proven here and in the canon).** A struck bell is a displaced Gaussian over the bath
+(variance T per component); its relative entropy to equilibrium is |mu|^2/(2T) nats and its excess free energy T
+times that, |mu|^2/2 (FiniteNonequilibriumFreeEnergy: excess free energy is relative entropy in thermal units), which
+dissipates as e^{-2 r tau} (excess_free_decay): memory is free energy held above the bath; forgetting is its
+dissipation into entropy, at twice the band's rate, and forgetting one strike produces its whole initial relative
+entropy. The thermal floor on the amplitude, sigma sqrt(2L), is exactly L nats (floor_iff_nats), so ThermalReading's
+universal floor sigma sqrt(2 log(N/delta)) says a bell is read only when it holds at least log(N/delta) nats, the log
+of the number of bells that could fake it. With equal strikes in every band, the readable bands fall by one per
+tripling of age (a logarithmic forgetting curve by count); the read exponent sets the power law of forgetting
+(BankReadingHorizon), and long memory needs a closing gap or a continuum of slow modes (MemoryKernel).
+
+**Oscillation.** The bells are oscillators, but in the slot's frame they do not rotate between strikes, so age is held
+in amplitude only (log resolution: 16 and 17 back look alike). With a frequency omega_b the Laplace variable becomes
+complex (s = r - i omega), the phase advances omega_b tau and gives linear age resolution until it diffuses
+(MemoryKernel: a phase diffuses with D = T/|z|^2, faster as the bell fades, so phase age lasts about as long as the
+amplitude stays readable). This is the panel's suggestion and the principled fix for 11.155's lag-1/lag-2 aliasing.
+
+**Coupling, EP and CLR (what the canon says; what is open).** The slot writes its bells through a lit-gated
+conductance (SoftCeilingBank); the write gate scales that conductance by expectation (11.155); the rows read the bank
+linearly (a learned kernel over age, a sum of the bands' exponentials), trained by the delta rule on reward, not by EP
+or CLR. The bank is a one-way channel (slot -> bell strike, bell -> slot gain): not reciprocal, so outside the energy
+whose gradient EP computes (FiniteTempEP's identity holds for a Gibbs ensemble of a symmetric energy). That is why the
+bank and its gain are held during the EP measurement windows (EPAlternation: directed gain zero in every measurement
+slot): EP sees the bank as a fixed field, and its gradient for the couplings is exact given it. CLR (the K field's
+coherence rule, a gradient flow on the von Mises potential, CLR.lean) governs the slot-slot couplings, the long-term
+memory; the bells are a separate, intermediate layer (context), linked to the K field only through the rows. Open: no
+theorem for EP with a moving (unheld) bank; whether the bells could join the energy (reciprocal partner bells, an iJ
+exchange: then EP and a CLR-like rule could train the context memory itself); the bank's information under repeated
+strikes with per-band habit clocks; the pooled reading's efficiency against the bank's total information; and a
+thermodynamic account of memory (free energy spent per bit kept).
