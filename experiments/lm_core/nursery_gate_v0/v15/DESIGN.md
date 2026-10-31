@@ -14795,3 +14795,19 @@ the context's home 6.8%: the fillers' fresh strikes, not thermal noise, crowd th
 bells to zero (its identity is uncorrelated with the current answer; a fixed step of 0.5 jerks the weight toward each
 outcome instead: a smaller row_rate, or a step that anneals per coordinate), or a gate that predicts the cue's family
 (the targets as a family follow the last filler with certainty, which closes their channels to about 0.5).
+
+## 11.154 The echo against the rows' step (development; committed before it runs)
+
+**Why.** The pooled reading opens DEPTH 16 (P2, 0.763), but the previous trial's target home holds 27% of it and the
+current-versus-previous confusions grow as learning proceeds (11.152: the late wobble). That home's identity is
+uncorrelated with the current answer, so a row that averaged over trials would weight it near zero; the delta rule's
+fixed step of 0.5 instead jerks each weight toward the latest outcome (RowAveraging's fixed-step noise, now on a
+coordinate that carries no signal).
+
+**The runs (scratchpad p1154/run_1154.sh, copied to studies/d378_long/probes_1153; the snapshot run-08dd4814e; they
+start when 11.153 is done).** P2's configuration (X1 + gate + POOL, DEPTH 16, seed 105, PER_COMBO 96, probe_trace2)
+with row_rate 0.2 and 0.1 (as built 0.5).
+
+**Read.** Against P2: the same-versus-different-class gap in the last two training quarters (P2: 0.15 and 0.10), the
+previous target home's weight in the target homes' rows, the training curve over the eighths, the frozen evaluation.
+A smaller step answers the echo if the late gap falls below 0.05 without losing more than 0.05 of P2's 0.763.
