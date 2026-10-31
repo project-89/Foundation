@@ -15222,3 +15222,5 @@ effect; J3 started 13:03.
 (PER_COMBO 512, 128 registers, bank 768) and the K = 8 world (384, 64, 384) on seeds 105-108, then the Gate (life and
 controls, run_experiments with 2 workers; probes_1159/gate.config.json = d376's X1 Gate config plus POOL and write_gate
 "bells"). The history guards resumed (DEPTH 8, then 2 and 4). Against d376's X1 values and lines as preregistered.
+
+**11.160, the twin (13:17).** The twin suite on 11.160's code (43565183e, options off): 15 passed (900 s).
