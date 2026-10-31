@@ -15089,3 +15089,18 @@ coupling); D2 evidence_address "routed" (the outcome reaches only the routed slo
 the cascade's main channel if the stolen-to-right ratio falls to at most 1.5 and the largest fall to at most 0.10.
 Neither is a proposal: the avoidance coupling was adopted for revision (11.84) and the lit address for the physical
 address (11.104), so each would need the Gate and the guards.
+
+## 11.158 A sharper fast-bell pattern (built; smoke; parked)
+
+**Built (organism.py; off by default; the note under write_gate "bells").** `gate_sharpness` q: the fast bells' pattern
+p = f^q / sum f^q, a steeper competition among the echoes, so the loudest (normally the last home) leads; q -> infinity
+is the successor rule. Twin suite (options off): 15 passed (1,293 s, under another session's render load).
+
+**Smoke (q = 4, seed 105, PER_COMBO 12, 11:41).** The fillers' channels by position in the last training quarter: 1:
+0.13, 2-12: 0.01-0.02, 13: 0.28, 14: 0.34, 15: 0.00 (q = 1: 1: 0.28, 2-15: 0.04-0.08); evaluation mean 0.065 (q = 1:
+0.090); evaluation 0.315 (nulls 0.250, 0.253; q = 1: 0.339). As derived, the previous-but-one echo stops sharing the
+prediction (fillers 2-12 near the scaffold's closure) and the first filler's leak halves; but two positions now leak
+at 0.28-0.34 with clean homes (one role each), likely where the previous-but-one echo is sometimes the louder one and a
+sharp pattern trusts it fully. Not clearly better than q = 1, which already beats the scaffold (11.155); parked. If
+the leak matters later, a pattern that weighs echoes by their age as well as their loudness (the fast band's own
+decay makes the newest echo the loudest only when strikes are equal) is the physical fix to try.

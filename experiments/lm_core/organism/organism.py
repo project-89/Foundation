@@ -654,6 +654,10 @@ BOOST_SCOPES = ("lit", "own")
 #   "successor"'s T[prev, m] exactly; with two ringing the delta rule shares the prediction between them instead
 #   of averaging two successor rows. Physics: a plastic coupling from the fast bells to the slots' channels into the
 #   slow bells (expectation suppression: the expected arrival is not written); the bank stays a read-only channel.
+#   `gate_sharpness` q (11.158; None as built): p = f^q / sum f^q, a steeper competition among the fast bells, so the
+#   loudest echo (the last home) leads and the previous-but-one home's echo stops sharing the prediction (11.155:
+#   at the first filler that sharing, with the previous target's echo also predicting a random context, left the
+#   channel at 0.24-0.28). q -> infinity is the successor rule exactly.
 # `place_judge` (11.156; None as built; needs context_mode "gain" and evidence "physical"): THE FAILURE'S PLACE, JUDGED
 #   APART FROM THE ROW. 11.114's home-gated failure judges whether a failure happened at the slot's home by the same row
 #   that chose the slot, so a fooled row (the slot won another class's trial because its row matched there) is judged at
@@ -1078,6 +1082,7 @@ class Organism:
     row_average = None
     write_gate = None
     place_judge = None
+    gate_sharpness = None
     bank_copies = None
     succ_rate = 0.2
     write_floor = 0.0
@@ -1128,7 +1133,7 @@ class Organism:
                  recruit_exclude="none", deep_floor=None, deep_bar=0.6, deep_ramp=0.2, born_open=False,
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
-                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None,
+                 recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None, gate_sharpness=None,
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
                  read_value="hard", read_pool_prior=0.0, recency_break=None):
         if selection not in ("screen", "physical"):
@@ -1351,6 +1356,9 @@ class Organism:
                                                                          or evidence != "physical")):
             raise ValueError(f"place_judge must be one of {PLACE_JUDGES} (needs context_mode 'gain', evidence 'physical')")
         self.place_judge = place_judge
+        if gate_sharpness is not None and (write_gate != "bells" or not float(gate_sharpness) > 0.0):
+            raise ValueError("gate_sharpness needs write_gate 'bells' and a positive exponent")
+        self.gate_sharpness = None if gate_sharpness is None else float(gate_sharpness)
         if not read_exponent >= 0.0:
             raise ValueError("read_exponent must be >= 0 (1: the loss channel as built)")
         self.read_exponent = float(read_exponent)
@@ -1628,6 +1636,8 @@ class Organism:
                 sub.bank_open = np.zeros(n)
                 sub.bank_open[: n // len(self.bank_rates)] = 1.0
             f = self._fast_strikes()
+            if getattr(self, "gate_sharpness", None) is not None:   # `gate_sharpness` (11.158): the loudest echo leads
+                f = f ** self.gate_sharpness
             total = float(f.sum())
             self._gate_p = f / total if total > 0.0 else None
             S = getattr(self.body, "sup", None)
