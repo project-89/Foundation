@@ -14633,3 +14633,34 @@ until the usual gap catches up): the fix is not inert in the history world early
 smoke: probe_trace.py (and probe_trace2.py until now) recompute the reading by the as-built formula, not the
 organism's own, so 11.150's S1, S3 and S4 traces show the as-built reading's decoding (their row matches and outcomes
 are the organism's own); probe_trace2.py now records org._read_bells (the reading as configured).
+
+**11.152, amended before any of its runs (03:05; the workflow's critiques landed after the commit and before a job
+started; the driver was stopped and relaunched).** POOL adds read_pool_prior 0.5: the loss-channel weights' square
+root, capped at the 1/9 band, as a prior on each band's pooled voice. The physics critic's proxies (rows relearned on
+the saved readings): with a = 0.5 against a = 0, DEPTH 16 with the gate 0.95 against 0.90, without it 0.91 against
+0.89, d371's DEPTH 8 (no gate, full training, eight archived traces) 0.98-0.99 against 0.92-0.95, and DEPTH 2 kept
+(0.93; a = 0 slow early, 0.78-0.80 against 0.96 at 96 trials) because with every band's voice equal the two slowest
+bands take 57% of the reading and earlier trials' homes sit nearly as loud there as the deciding context. Also from
+the critiques, to be recorded in full with the night's review: (1) the bells run at about half their nominal rate:
+the bank is held during both EP windows (context_weight > 0), so a learning presentation advances it 17 of its 33 time
+units and the effective e-folds are about 2, 6, 18, 54, 162 and 486 presentations (11.149's e^(-16/243) arithmetic is
+off by about 2); (2) RowAveraging's cap does not describe the organism's rows: the delta rule on unit readings of
+about 380 dimensions is normalized least mean squares, whose match noise is the misadjustment eta/(2 - eta) of the
+residual; the share sets the convergence time, about 1/(eta s^2) of a row's own consistent writes (about 130 as built,
+35 floored); offline, online delta rows learn DEPTH 16's class from the AS-BUILT reading at 0.86 when each row is
+written consistently; the organism's rows are under-written because their homes churn, not capped (11.146's use of
+the theorem overstated it); (3) the gate leaks through duplicated homes: two fillers each split between two homes at
+random each trial, so their successor estimates split and their channels stay near 0.5, and the 11 target siblings
+strike at 0.92: together about half of a floored reading is above-thermal nuisance varying from trial to trial, the
+next ceiling on the class share (a gate that predicts the cue's family, or a successor learned on key engagement,
+would close them); (4) one-way cascades of bells lose the strike in transit (offline: a log-spaced chain struck at its
+first bell reads the DEPTH 16 context at chance, a passive same-rate chain 0.49; only gain rescues them and its later
+stages blow past the ceiling): striking every timescale in parallel, as built, is right, and the panel's cascade was a
+false positive in this noise regime; a Hermitian PARTNER bell (same damping, reciprocal energy exchange J, the strike's
+energy sloshing between the pair: an age clock without a reference phase, gain-free and inside the 1/t bound) read the
+context at 0.94 from the 1/9 partner alone, with its errors no longer the previous trial's context (14% against 73%);
+(5) beyond DEPTH 100 one slow-average clock (CONTEXT_ADAPT) is a hard wall (offline DEPTH 256: 0.10 with every reading,
+0.85-0.95 with each band's baseline on its own clock); (6) R5: the window stretch at the first presentation after an
+absence decides trial 1's route only; R5 is decided by who wins trials 2-3 (the old home: its gate opens; a recruit: the
+revision lives in a copy); the reordered recency_break is not inert in other worlds (every own presentation reads N
+p_old instead of (N - 1) p_old + g), so X1's battery would need re-running before adopting it.

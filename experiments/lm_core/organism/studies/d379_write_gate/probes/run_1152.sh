@@ -5,7 +5,7 @@
 #     P3 DEPTH 8 d369 world X1 + POOL (no gate)
 #  B: P2 DEPTH 16 X1 + gate + POOL (probe_trace2); the recency fix (recency_break clip) on the Gate lives X2-106,
 #     X1-108, X1-107 (r5_routes.py: routes of the revised cue); then the routes of X1-106 and X2-106 as built
-# POOL = read_pool 2, read_floor 3, read_floor_source thermal, read_value hard. 11.150's parent driver was stopped
+# POOL = read_pool 2, read_floor 3, read_floor_source thermal, read_value hard, read_pool_prior 0.5. 11.150's parent driver was stopped
 # (its two lanes, 58503 and 58504, run on) so that this driver alone owns cap-d377: back to 8 once no development job
 # is left.
 SNAP=$1
@@ -21,7 +21,7 @@ gate_slot() { until [ "$(total)" -lt 8 ]; do sleep 15; done; }
 EXTRA=$($PY -c "import json; print(json.dumps(json.load(open('$O/d368_fresh/decision_d367.json'))['extra'])[1:-1])")
 BASE='"context_learning": "eligibility", "context_depression": 0.5, "evidence_address": "lit", "split_recency": "unit", "split_records": false, "split_inherit": false, "merge": false'
 X1="$BASE, $EXTRA, \"recency_period\": 6"
-POOL='"read_pool": 2.0, "read_floor": 3.0, "read_floor_source": "thermal", "read_value": "hard"'
+POOL='"read_pool": 2.0, "read_floor": 3.0, "read_floor_source": "thermal", "read_value": "hard", "read_pool_prior": 0.5'
 CORE='"selection": "physical", "registers": 64, "width": 64, "gap": "decoupled", "gap_every_competition": true, "encoding_feedback": 0.0, "tuning": "hebbian", "familiarity": "race", "maturity": "trace", "write_target": "lit", "evidence": "physical", "protect": "chance", "failure_write": "directional", "mouth_gap": "gap", "surprise_boost": 5.0, "boost_writes": 3, "heat_rule": "confidence", "nudge": 4.0, "boost_rule": "count", "mouth_avoid": 3.0, "avoid_keep": 0.8, "explore_heat": 0.0, "bank": 384, "bank_source": "slots"'
 CTX='"context_weight": 5.0, "context_split_bar": -0.3, "context_consistency": 0.0'
 G='"write_gate": "successor"'
