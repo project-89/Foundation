@@ -15206,3 +15206,14 @@ the Gate (the revision rung: when the rule really changes the winner is still ch
 Checks before the runs: the smoke (failure_credit "race", PER_COMBO 24, the worktree) trained without error (targets
 0.508, contexts 0.948, fillers 0.994; its counters at exit); the twin suite runs when a lane frees and is recorded
 here (the option's paths are all guarded; off, the code is as before).
+
+**11.160, the smoke (13:03).** failure_credit "race", P2's configuration, seed 105, PER_COMBO 24: 0.836 (nulls 0.276,
+0.279). The option barely acted: 6 multi-lit outcomes in 6,522 learning presentations, no loser repairs (the outcome's
+lit set is the winner alone almost always this early). So this smoke is, in effect, P2's configuration at PER_COMBO 24,
+and 11.156's smoke (the judge, same seed and length: 0.732) reads as the judge costing about 0.10 there. Multi-lit
+outcomes grow with training (6 here; 946-1,651 at a quarter; 24,662 in 11.153's full training): the victim's channel
+widens as training goes on, consistent with long training dipping harder. J3-J5 (a quarter) will show the option's
+effect; J3 started 13:03.
+
+**11.159, DEPTH 6 so far (13:03).** XPB 0.958 on seed 105 (X1 0.880; nulls 0.240, 0.224) and 0.927 on seed 107 (X1
+0.862; nulls 0.310, 0.253).
