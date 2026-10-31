@@ -14763,3 +14763,13 @@ revision failure as a sibling failure, a newborn learned the new rule, the old h
 frozen test splits between the two holders (canon d252, item 4). X2's R5 fragility lives: tags 10, 20 and 30 all pass
 (the evidence gate opened on each). With the fix (X2c-106) the old home revises in place. The gate did not break R5;
 the recency bug did, on one noise stream of four.
+
+**11.152, P3: at DEPTH 8 the pooled reading does the write gate's work (05:03; development, no claim).** P3 (X1 + POOL
+WITHOUT the gate, DEPTH 8, d369's world, seed 105, a quarter of the training): 0.758, nulls 0.232 and 0.250, contexts
+and fillers 1.00, 51 slots in use; against X1 alone 0.266 and X1 + the write gate 0.719 on the same seed and budget.
+Training by eighths 0.30, 0.30, 0.32, 0.49, 0.55, 0.64, 0.74, 0.73: a slower start than with the gate, then a steady
+rise with no late wobble, still rising at the end; multi-lit outcomes 43 (the gated runs: about 950). So at DEPTH 8 a
+physical reading (a temperature-set floor and one shunting pool per band: physics and broadcast) replaces the scaffold
+gate and does better, as the physics lens's proxy said ("the slow average plus one pool per band does on the read side
+what the write gate does on the write side": the fillers recur every trial and sit at their habit in the slow bands).
+At DEPTH 16 without the gate (P1) the registers ran out; P1b (128 registers) is running.
