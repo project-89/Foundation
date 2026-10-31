@@ -15049,3 +15049,14 @@ be separated from the other phases). Earned on the exact kernel: stage 2 at 8 an
 and sequences 2 and 4 back; not earned: the context world's C4 and X1's R5 (both the revision rung), sequences 6 and 8
 back. The recency fix (recency_break "clip"; 3 of 3 development lives) is the candidate for the revision rung;
 adopting it means re-running X1's battery.
+
+**11.155 (b), the physical gate's follow-ups (committed before they run; 11:06).** The same configuration and snapshot
+(run-a1c74ae88: write_gate "bells", X1 + POOL), probe_trace2 through run_probe.py (the full counters):
+- B3, B4: DEPTH 16, seeds 107 and 108, a quarter: against 11.153's scaffold values 0.719 and 0.659;
+- B5: DEPTH 32, seed 105, a quarter, 128 registers, bank 768: against the scaffold's 0.693 (11.153);
+- B6: DEPTH 16, seed 105, the full training (PER_COMBO 384): against 11.153's full training (0.513; the largest fall
+  below an earlier best 0.26; the cascade ratio 3.32).
+Read: B3-B5 as B1-B2 (the scaffold's value less 0.10, nulls at most 0.30, the fillers' channels at most 0.10 and the
+contexts' at least 0.70 in the evaluation). B6 tells whether the physical gate alone steadies the long training: from
+the third sixteenth no fall of more than 0.10 below an earlier best, and the evaluation at least 0.713; with J2 (the
+place judge on the scaffold) it separates the two remedies. Development: claims follow only after the guards.
