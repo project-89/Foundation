@@ -15520,3 +15520,15 @@ evaluation at least 0.80) B7 PASSES. So the physical gate's long training: seed 
 holds (B7, 0.883), seed 107 locks in at trial 4149 (B8, 11.155 (d)). The place-judge run J1 (seed 105, full) shows
 no lock-in either. The lock-in is one event in one of three seeds; its mechanism is being dissected from the
 checkpoint.
+
+**Speed: where an XPB trial's time goes (16:50; measurement).** B8's organism (64 registers of 16 units at width 64,
+384 slots x 6 bells), 20 learning trials under cProfile, no noise thread: 82 ms per presentation, of which the compiled
+step kernel (dynamics._steps) 57%, drawing the noise (_draw_noise) 34%, everything in Python (filing, reading, gate,
+learning rules) 8%. The noise thread (bit-identical) moves the 34% to a second core. The bells are two thirds of the
+units (2,304 of about 3,450), and most of them are quiet in any run: a quiet bell between strikes is a linear
+Ornstein-Uhlenbeck oscillator, whose state after n steps is exactly z e^{(-r + i omega) n dt} plus ONE Gaussian draw of
+variance T (1 - e^{-2 r n dt}) per component, so drawing quiet bells' noise once per run instead of once per step would
+remove most of the noise cost (exact in distribution, not bit-identical: a new stream, to be validated as a change of
+noise). The kernel's own cost is dense: each hidden unit reads all 64 sensory units every step. Scaling to millions of
+oscillators needs the same law on a vectorized array (float32, GPU or SIMD) with the register blocks kept sparse; not
+started (the lock-in comes first).
