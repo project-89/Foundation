@@ -15224,3 +15224,8 @@ controls, run_experiments with 2 workers; probes_1159/gate.config.json = d376's 
 "bells"). The history guards resumed (DEPTH 8, then 2 and 4). Against d376's X1 values and lines as preregistered.
 
 **11.160, the twin (13:17).** The twin suite on 11.160's code (43565183e, options off): 15 passed (900 s).
+
+**11.159, DEPTH 6 complete (13:29; development, no claim).** XPB in d369's history world at the full training: 0.958,
+0.935, 0.927, 0.878 on seeds 105-108 (mean 0.924; nulls at most 0.310) against X1's 0.880, 0.919, 0.862, 0.891 (mean
+0.888): at least 0.85 on 4 of 4, within 0.05 of X1 on every seed (worst -0.013, seed 108). The DEPTH 6 half of the
+EXTENDS line holds (X1's fresh claim at 6 back failed at 5 of 8); DEPTH 8, 2 and 4, the K worlds and the Gate follow.
