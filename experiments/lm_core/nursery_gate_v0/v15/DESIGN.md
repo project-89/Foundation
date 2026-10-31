@@ -15491,3 +15491,10 @@ rule d380 does not go (choose_d380 records it when the guards are complete). Wit
 16 collapsing at about two thirds), a late collapse in long runs is now the central open problem of the pooled reading
 with the physical gate; the remaining K worlds run on for its frequency, and a replay of B8 with the search's log is
 queued to find what moves first.
+
+**11.159 (c), a change of plan: which half collapses (committed before it runs; 16:34).** The K = 32 KEEP line is already
+decided (seed 105's collapse fails it), so XPB's K = 32 runs on seeds 107 and 108 are replaced by two diagnostics on seed
+105 in the same world and budget (PER_COMBO 512, 128 registers, bank 768), from run-c8deae831: KP = X1 + POOL (no write
+gate) and KB = X1 + write_gate "bells" (no POOL), against X1's 0.865 there (d376; no collapse) and XPB's 0.710 (a late
+collapse). Read: the half whose run collapses late (the last eighth more than 0.10 below the best) carries the collapse;
+both or neither say it needs the pair. XPB's K = 32 seed 106, the K = 8 runs and XPB's Gate run on as planned.
