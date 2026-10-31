@@ -15418,3 +15418,23 @@ the fix restored the evidence-gate route on 3 of 3 development lives; d377's rev
 in 4 of 7). Read: if XPB's R5 fails and XPBC's passes (R1-R5 4 of 4, as X1 in d376), the fresh-seed claims run uses
 XPBC (which is the re-run of the battery that adopting the fix requires); if both pass, XPBC still, the fix being
 correct by construction; if XPBC fails R5, the claims run waits.
+
+## 11.163 d380: the fresh-seed claims with the pooled reading and the physical gate (committed before it runs; 15:18)
+
+**The arm and the decision.** XPBC = X1 (decision_d377's extra) + POOL (11.152) + write_gate "bells" (11.155) +
+recency_break "clip" (11.152). studies/d380_xpb_claims/choose_d380.py applies 11.159's and 11.159 (b)'s lines to the
+guard screen and writes decision_d380.json; run_d380.sh exits unless it says go (KEEP: DEPTH 2, 4, 6 within 0.05 of X1
+on every development seed, the K worlds pass d376's G2 lines; GATE: XPBC passes R1-R5 on 4 of 4; EXTENDS decides
+whether DEPTH 8 is claimed). Run from a snapshot of the commit that holds the decision, on the exact kernel.
+
+**The protocol: d377's, unchanged, on FRESH seeds never used before.** Part S (701-708): K = 32 (128 registers,
+PER_COMBO 512) and K = 8 context worlds, d318's world, the Gate (context on and off). Part C (711-718): d355's transfer
+protocol with the claim bells and without. Part G (721-728): the gap (d361's trace), the arm against its control (the
+same arm without born_open, first_sure, surprise_tau, recency_period and recency_break; files named FS4RX_CBP as before).
+Part H (731-738): DEPTH 2, 4, 6, 8 (d369's world, PER_COMBO 384) and the no-history learner at DEPTH 2.
+
+**The claims (d377's lines; judge_d380.sh).** S32 (11.127), S8 (d336's S1), C1-C5 (11.99, the Gate's R1-R5 among them),
+C6 (the physical audit: XPBC's forms required, the pooled reading and write_gate "bells" counted as physical),
+d353's C1-C6 (transfer), G1-G3 (the gap), H1 (DEPTH 2 with the no-history control), H2 (DEPTH 4), H3 (DEPTH 6), and H4
+(DEPTH 8, claimed if decision_d380.json says depth8_claimed). Each holds or fails as preregistered; no re-run, re-seed
+or re-metric. Sixteen back is not in d380 (the long world at the full training: 11.155 (c) and a later run).
