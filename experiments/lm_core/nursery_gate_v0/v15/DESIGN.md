@@ -14721,3 +14721,23 @@ every one beats its own nulls by at least 0.10. The full training settles if its
 eighth minus 0.10 and its evaluation is at least 0.713 (the quarter's 0.763 less 0.05). DEPTH 32 opens if it reaches
 0.40 with nulls at most 0.30. None of this is a claim: a claim needs d376's guards (DEPTH 2-8 in d369's world, K = 32,
 K = 8, the Gate) and fresh seeds, because the pooled reading changes every match.
+
+**11.152, P1 and the R5 lives (04:38; development, no claim).** P1 (X1 + POOL WITHOUT the gate, DEPTH 16, seed 105, a
+quarter of the training, 64 registers): 0.398, nulls 0.253 and 0.255, contexts 1.00, fillers 1.00 (X1 alone 0.221; S3,
+the floor without the gate, 0.263). The pooled reading carries the context at 0.98 even with the fillers striking, but
+the registers ran out (63 of 64 in use, recruit_none 61, 38 target homes: 15 and 23 memories per target) and the
+target homes' rows did not learn (match +0.17 falling to -0.27; the context homes' rows match the target's reading at
++1.2 to +1.3). Training stays near 0.21-0.33. By 11.152 (b)'s rule (in_use 60 or more, or recruit_none 20 or more) P1
+is rerun at 128 registers below. The recency fix (recency_break "clip"), the Gate's life with the revised cue's
+routes: X2c-106 (the gate + the fix): new rule 1.00, after the restart new 1.00 and old 0.00, more practice 1.00 and
+1.00, the evidence gate opened, the revised cue answered by one slot (27) after the revision; X1c-108: the same, now
+X0's path exactly (curve 0000011111, gate opened, no sibling failure, no recruit; X1 as built went the sibling route:
+curve 0001010011, gate 0, old 0.04 after the restart); X1c-107: gate opened, new 1.00, old 0.00 (as built: gate 0,
+0.958 and 0.042). The bug is the cause and the fix restores the evidence-gate route on all three lives. R5 fragility
+(seed 106, the native noise stream moved): X1 passes on tags 10, 20 and 30 (new rule 1.00, the evidence gate opened on
+each); X2 (the gate, as built) passes on tags 10 and 20 (tag 30 running): the gate's d379 failure on this seed was one
+noise stream falling on the wrong side of the recency bug's coin flip, not the gate.
+
+**11.152 (c), committed before it runs (04:39).** P1b: P1 at 128 registers and bank 768 (scratchpad
+p1152c/run_1152c.sh, the snapshot run-08dd4814e, probe_trace2), the rule above. Read as P1 (0.40 with nulls at most
+0.30), and for capacity (in_use, recruit_none, homes per target) and the target homes' row matches.
