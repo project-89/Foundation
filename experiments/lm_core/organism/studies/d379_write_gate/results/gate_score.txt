@@ -1,0 +1,12 @@
+== X2
+== X2 ==
+  R1: 4/4 seeds pass -> PASSES (all seeds)
+  R2: 4/4 seeds pass -> PASSES (all seeds)
+  R3: 4/4 seeds pass -> PASSES (all seeds)
+  R4: 4/4 seeds pass -> PASSES (all seeds)
+  R5: 3/4 seeds pass -> fails
+  life: A [1.0, 0.99, 0.99, 1.0] after restart [1.0, 0.98, 0.99, 0.99] reset ctrl [0.29, 0.24, 0.24, 0.27]
+        B [0.99, 0.97, 0.92, 0.99] A after B [1.0, 0.99, 1.0, 0.99]
+        revise new [0.92, 0.5, 0.96, 0.92] others [0.0, 0.02, 0.05, 0.02] after restart new [0.92, 0.21, 0.96, 0.88] old [0.08, 0.46, 0.04, 0.04]
+        chain in life direct [0.26, 0.21, 0.05, 0.22] hop [1.0, 1.0, 1.0, 1.0]
+  controls: frozen A [0.29, 0.24, 0.24, 0.27] shuffled A [0.35, 0.31, 0.24, 0.33] shuffled B [0.3, 0.31, 0.26, 0.18]

@@ -1,0 +1,14 @@
+2026-10-30 22:25:33 d379 starting (cap 8); the Gate first
+2026-10-30 22:29:10 the Gate done: 4 of 5 rungs pass on every seed
+2026-10-30 22:29:10 started X2 K32 105
+2026-10-30 22:29:13 started X2 K32 106
+2026-10-30 22:29:16 started X2 K32 107
+2026-10-30 22:29:19 started X2 K32 108
+2026-10-30 22:29:22 started X2 H8 105
+2026-10-30 22:29:25 started X2 H8 106
+2026-10-30 22:29:28 started X2 H8 107
+2026-10-30 22:29:31 started X2 H8 108
+run_d379.sh: line 17: 85381 Terminated: 15          $PY $KW $s 32 $out 512 "{$X2, \"registers\": 128, \"bank\": 768}" > ${out%.json}.log 2>&1
+run_d379.sh: line 17: 85398 Terminated: 15          $PY $KW $s 32 $out 512 "{$X2, \"registers\": 128, \"bank\": 768}" > ${out%.json}.log 2>&1
+run_d379.sh: line 17: 85471 Terminated: 15          $PY $KW $s 32 $out 512 "{$X2, \"registers\": 128, \"bank\": 768}" > ${out%.json}.log 2>&1
+run_d379.sh: line 17: 85486 Terminated: 15          $PY $KW $s 32 $out 512 "{$X2, \"registers\": 128, \"bank\": 768}" > ${out%.json}.log 2>&1

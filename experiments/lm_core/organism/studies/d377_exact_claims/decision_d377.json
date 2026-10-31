@@ -1,0 +1,41 @@
+{
+ "arm": "FS4RXOSTP",
+ "x1_goes": true,
+ "x2_goes": false,
+ "depth8_claimed": false,
+ "scaffold": [],
+ "d379_verdict": {
+  "P": false,
+  "P_plus": false,
+  "G0": false,
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "x2_goes_on": false,
+  "depth8_claimed": false,
+  "arm": "X1"
+ },
+ "extra": {
+  "context_mode": "gain",
+  "gain_split": "sibling",
+  "gain_rule": "bar",
+  "imprint": "recruited",
+  "context_gain": 0.4,
+  "context_leak": 0.7,
+  "gain_dead": 0.4,
+  "gain_up": 0.4,
+  "fit_dead": 0.3,
+  "failure_home": "gate",
+  "row_rule": "delta",
+  "gain_bar": 0.15,
+  "gain_ramp": 0.15,
+  "row_fail": "sure",
+  "sibling_recency": true,
+  "recruit_exclude": "marked",
+  "born_open": true,
+  "first_sure": true,
+  "surprise_tau": 8.0,
+  "recency_period": 6
+ },
+ "source": "judge_d376.py (DESIGN 11.146) and judge_d379.py (11.147)"
+}

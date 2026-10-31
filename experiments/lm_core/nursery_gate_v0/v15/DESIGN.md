@@ -14337,3 +14337,48 @@ If P and G0-G3 hold, the claims re-run (d377) uses X2, and DEPTH 8 is claimed th
 fresh seeds, nulls <= 0.40, contexts and fillers >= 0.95) only if P+ also holds; otherwise DEPTH 8 is reported. If P
 or a guard fails, the claims run on X1 (d376's decision) and the failure is recorded; a failing guard is traced
 afterwards, not before the claims. The judge writes verdict_d379.json, which d377's chooser reads.
+
+**11.147, G3 FAILS at the screen's first job (22:29; results/gate_score.txt; judge_d379.py on the runs so far:
+results/judge_d379_at_gate.txt, verdict_d379.json).** The Gate with X2: R1-R4 pass on 4 of 4 seeds; R5 on 3 of 4
+(X1 4 of 4): seed 106's revised cue reaches 0.50 on its new rule after the 10 revision trials (X1 1.00), 0.21 after the
+restart, with the old rule back at 0.46 (X1 0.00); on 105, 107, 108 the revision is within 0.08 of X1's. The rest of
+the life matches X1 (A 0.99-1.00, after the restart 0.98-1.00, B 0.92-0.99, A after B 0.99-1.00); the hop 1.00 on
+every seed; shuffled controls 0.18-0.35. By 11.147's rule a failing guard sends the claims to X1, whatever P shows: X2
+does not go on, and DEPTH 8 is not claimed. The remaining guard runs (K = 32, DEPTH 6, 4, 2, K = 8) cannot change that
+and would hold slots the claims need: stopped at 22:31 (the four K = 32 runs killed after 2 minutes; the driver held by
+cap-d379 0, so the power guard stays on the rest). DEPTH 8 (P) is kept running as development information, since
+whether the gate helps at the full training decides whether it is worth repairing; the judge counts the runs not made as
+misses, so the P, G0, G1 and G2 lines in judge_d379_at_gate.txt are "not run", not failures. The leading suspect, to be
+traced after the claims as the rule says: R5 presents the revised cue 10 times in a row (gate.py, REVISE_EPISODES), so
+its home follows itself, its successor row learns T[i, i] (1 - 0.8^k after k repetitions) and its own channel into the
+bank closes (0.11 after 10): the gate treats a repetition as predictable (repetition suppression) and the revising cue
+stops writing the context it is revised in. Candidate repair: no self-succession (T[i, i] not learned).
+
+## 11.148 The claims on the exact kernel (d377; committed before it runs)
+
+**Why.** 11.144: the claims since d347 ran on the active-set simulation, contrary to 11.116; 11.145 retired it (slower
+than exact once checked; per-seed outcomes at depth not reproducible under any numerics change). Michael (10-30): fix
+first, then re-run the full simulation at a good point. d376 (11.146) sent X1 = FS4RXOSTP (d367's FS4RXOST +
+recency_period 6) to fresh seeds; d379 (11.147) was to decide whether X1 + the write gate replaces it, and its G3 failed,
+so the arm is X1.
+
+**The arm (decision_d377.json, written by choose_d377.py from judge_d376.txt and verdict_d379.json before the run).**
+FS4RXOSTP: X1, every mechanism as in d376; no scaffold present.
+
+**The run (studies/d377_exact_claims: run_d377.sh from a snapshot of this commit; the exact kernel, ORGANISM_SPARSE=0;
+FRESH seeds, none used before; machine-wide cap 8, shared with d379's four DEPTH 8 runs until they end).**
+- Part S, stage 2 (as d368, 521-528): K = 32 (PER_COMBO 512, 128 registers, bank 768), K = 8, d318's world, the Gate
+  (life and controls; context on = the arm, context off = ctx0). Judges unchanged: S32 (judge_s32.py), S8
+  (judge_s1.py), C1-C5 (d320's judge.py), C6 (judge_c6p.py = judge_c6o.py with the arm's forms from
+  decision_d377.json, recency_period among them; a scaffold, had one been present, reported and not counted).
+- Part C, the shared context (d355's protocol as d368, 531-538): the arm with claim bells against itself; judge_d353.py
+  with d353's counts on 8 seeds.
+- Part G, the gap (d361's trace as d368, 541-548): the arm with claim bells against FS4RX_CBP (d368's matched control:
+  the arm without born_open, first_sure, surprise_tau and recency_period); judge_g.py G1-G3.
+- Part H, the history world (551-558; judge_h377.py, written now): H1 DEPTH 2 (d370's F1: targets >= 0.85 on 6 of 8,
+  nulls <= 0.40, the no-history learner <= 0.40); H2 DEPTH 4 (d370's F2: 6 of 8, nulls <= 0.40); H3 DEPTH 6 (claimed:
+  the arm has the cue-time window; 6 of 8, nulls <= 0.40, contexts and fillers >= 0.95); H4 DEPTH 8 reported (d379 did
+  not send X2 on).
+Each claim stands or falls on its own and is recorded as it fell. Stage 2 stays closed on the exact kernel if S holds
+(S32, S8, C1-C6); Parts C and G re-establish d368's two other results; H1-H2 d370's; H3 is new. Expected cost: about
+70 CPU-hours on the exact kernel (K = 32 2.9 h a run, DEPTH 8 1.4 h, 6 1.1 h, 4 0.7 h, 2 0.4 h), about 9-10 hours.

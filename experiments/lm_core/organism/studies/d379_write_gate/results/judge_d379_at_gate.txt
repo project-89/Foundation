@@ -1,0 +1,23 @@
+DEPTH 8:
+  X1: mean 0.523 over 4 | 105 0.714 (nulls 0.23/0.15, ctx 1.00, fill 1.00, in use 63); 106 0.464 (nulls 0.24/0.24, ctx 1.00, fill 1.00, in use 64); 107 0.435 (nulls 0.23/0.25, ctx 1.00, fill 0.99, in use 64); 108 0.482 (nulls 0.22/0.21, ctx 0.99, fill 1.00, in use 64)
+  X2: mean nan over 0 | 105 -; 106 -; 107 -; 108 -
+P: means X2 0.000 vs X1 0.523 (need +0.10); clean False -> FAILS; P+: X2 >= 0.85 on 0/4 (need 3) -> FAILS
+DEPTH 6:
+  X1: mean 0.888 over 4 | 105 0.880 (nulls 0.21/0.20, ctx 1.00, fill 1.00, in use 61); 106 0.919 (nulls 0.24/0.22, ctx 1.00, fill 1.00, in use 63); 107 0.862 (nulls 0.26/0.21, ctx 1.00, fill 1.00, in use 61); 108 0.891 (nulls 0.22/0.18, ctx 1.00, fill 1.00, in use 61)
+  X2: mean nan over 0 | 105 -; 106 -; 107 -; 108 -
+G0: X2 >= 0.85 on 0/4 (need 3); means X2 0.000 vs X1 0.888 (X2 >= X1 - 0.05); clean False -> FAILS
+DEPTH 2:
+  X1: mean 0.976 over 4 | 105 0.958 (nulls 0.22/0.24, ctx 1.00, fill 1.00, in use 24); 106 0.984 (nulls 0.27/0.25, ctx 1.00, fill 1.00, in use 25); 107 0.992 (nulls 0.29/0.22, ctx 1.00, fill 1.00, in use 24); 108 0.969 (nulls 0.24/0.24, ctx 1.00, fill 1.00, in use 22)
+  X2: mean nan over 0 | 105 -; 106 -; 107 -; 108 -
+DEPTH 4:
+  X1: mean 0.932 over 4 | 105 0.961 (nulls 0.22/0.23, ctx 1.00, fill 0.99, in use 40); 106 0.943 (nulls 0.26/0.24, ctx 1.00, fill 0.98, in use 31); 107 0.924 (nulls 0.29/0.21, ctx 1.00, fill 1.00, in use 38); 108 0.901 (nulls 0.22/0.25, ctx 1.00, fill 1.00, in use 37)
+  X2: mean nan over 0 | 105 -; 106 -; 107 -; 108 -
+G1: DEPTH 2 X2 >= 0.85 on 4/4 False; DEPTH 4 means X2 0.000 vs X1 0.932 (X2 >= X1 - 0.05: False); clean False -> FAILS
+G2, stage 2's worlds:
+  K = 32 X1: >= 0.85 on 4/4, mean 0.903 -> passes | 105 0.865 (nulls 0.25, ctx 0.996, mem 8, in use 93); 106 0.956 (nulls 0.26, ctx 0.997, mem 8, in use 90); 107 0.903 (nulls 0.25, ctx 0.999, mem 7, in use 87); 108 0.885 (nulls 0.26, ctx 0.998, mem 8, in use 93)
+  K = 32 X2: >= 0.85 on 0/4, mean nan -> fails | 105 -; 106 -; 107 -; 108 -
+  K = 8 X1: >= 0.85 on 4/4, mean 1.000 -> passes | 105 1.000 (nulls 0.24, ctx 1.000, mem 5, in use 21); 106 1.000 (nulls 0.27, ctx 1.000, mem 5, in use 17); 107 1.000 (nulls 0.29, ctx 1.000, mem 5, in use 21); 108 1.000 (nulls 0.26, ctx 1.000, mem 4, in use 18)
+  K = 8 X2: >= 0.85 on 0/4, mean nan -> fails | 105 -; 106 -; 107 -; 108 -
+G2 -> FAILS (X1: K32 passes, K8 passes)
+G3, the Gate: R1 X2 4 vs X1 4; R2 X2 4 vs X1 4; R3 X2 4 vs X1 4; R4 X2 4 vs X1 4; R5 X2 3 vs X1 4; hop X2 [1.0, 1.0, 1.0, 1.0] vs X1 [1.0, 1.0, 1.0, 1.0] -> FAILS
+d379: P fails (P+ fails), G0 fails, G1 fails, G2 fails, G3 fails -> the claims run on X1
