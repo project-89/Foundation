@@ -14480,3 +14480,28 @@ target home's row match rising; it must not cost DEPTH 8 more than 0.05 (S2 at l
 the training: a positive sends read_floor to more seeds and the full training; a negative is traced (S1's trace)
 first. A model panel (six older models on a self-contained brief; v15/reviews/2026-10-31_depth_panel when copied) and
 a workflow (canon search, three lenses, adversarial critiques, a synthesis) review the diagnosis meanwhile.
+
+## 11.151 The rows learn from surprise (row_rpe; built; tested after 11.150)
+
+**Built: `row_rpe` (organism.py; False as built; row_rule "delta"; the doc block there).** Each row write of an outcome
+moves the row by row_rate x |r - c|, c the slot's confidence (its leaky reward average) just before the outcome, r 1
+for a reward and 0 for a failure (births and recruit imprints unchanged). Why: the delta rule moves a rewarded row
+toward +1 on whatever reading it gets, so a slot rewarded on nearly every presentation (a filler) learns the trial's
+reading; with the write gate that reading is nearly the same at every presentation of a trial, so the fillers' rows
+match the target's reading best and lift the fillers there, where the target's outcome then reaches them (evidence
+address "lit": every slot lit at the outcome); with row_rpe a confident slot's routine reward writes almost nothing
+and a failure it did not expect writes in full. Physical form: a three-factor rule (the slot's own slow unit against
+the reward broadcast).
+
+**Built: probe_trace2.py and analyze_trace2.py (studies/d378_long; read-only hooks as probe_trace.py).** Also recorded:
+the whole row-match vector at every 4th training target and every evaluation target, with each slot's role in the
+trial (context home, filler homes, target home); the bells' complex states and slow averages at the evaluation
+targets (the phase test; whether the slow average cancels the context). Smoke (DEPTH 4, PER_COMBO 2, X1 + gate +
+read_floor 3; scratchpad trace/smoke2.json; nothing is read from a run this short except that the tools work): the top
+other row at the target is a filler home's at 94-100% of onsets (mean match by role: filler homes +0.2 to +0.58,
+context homes 0.0-0.19, other slots about 0); decoding the context from the complex states equals decoding from the
+amplitudes (0.49 and 0.49): with each context in its own slot, the phase adds little; the amplitudes less their slow
+averages decode better than the raw amplitudes (0.66 against 0.49), so the slow average does not cancel the context
+here. The bank's thermal noise is flat across rates by construction (dynamics: per-step sd sqrt(2 T rate dt), the
+stationary variance T in every band; the trace's quiet bands 0.28 and 0.32), so no band is crowded by its own noise
+scaling. Twin suite: 11.150's lane A runs it on the working tree, which then holds read_floor and row_rpe.

@@ -663,6 +663,15 @@ BOOST_SCOPES = ("lit", "own")
 #   First principle: only energy above the thermal floor can do work, so only bells holding more than thermal
 #   energy act on the slots. Physical form: one inhibitory pool per rate band sets the floor (a broadcast within
 #   the band) and each bell's read synapse passes only what exceeds it.
+# `row_rpe` (11.151; False as built; row_rule "delta"): A ROW LEARNS FROM ITS SLOT'S SURPRISE. Each row write of an
+#   outcome moves the row by row_rate x |r - c|, c the slot's confidence (its leaky reward average) just before this
+#   outcome and r = 1 for a reward, 0 for a failure (births and recruit imprints unchanged). As built the delta rule
+#   moves a rewarded row toward +1 on whatever reading it gets, so a slot rewarded on nearly every presentation (a
+#   filler) learns the trial's reading; with the write gate that reading is nearly the same at every presentation,
+#   so the fillers' rows match the target's reading best (11.150's smoke: the top other row at the target is a
+#   filler home's in 94-100% of onsets) and lift the fillers there, where the outcome then reaches them (evidence
+#   address "lit"). With row_rpe a confident slot's routine reward writes almost nothing and a failure it did not
+#   expect writes in full. Physical form: a three-factor rule, the slot's own slow unit against the reward broadcast.
 # `strike_depression` U and `strike_recovery` tau (11.142; 0 as built): A SLOT THAT STRIKES OFTEN STRIKES SOFTER. Each
 #   memory slot has a resource x in (0, 1] that scales its bells' channel (conductance g x instead of g; dynamics.py).
 #   While the channel is open the resource is used up in proportion to the channel's flow, calibrated so that one
@@ -1023,6 +1032,8 @@ class Organism:
     _prev_home = None
     read_exponent = 1.0
     read_floor = None
+    row_rpe = False
+    _rpe = {}
     strike_depression = 0.0
     strike_recovery = 50.0
     row_center = 0.0
@@ -1060,7 +1071,7 @@ class Organism:
                  first_sure=False, boost_scope="lit", surprise_tau=None, read_exponent=1.0, strike_depression=0.0,
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
                  recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0,
-                 bank_copies=None, read_floor=None):
+                 bank_copies=None, read_floor=None, row_rpe=False):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1280,6 +1291,9 @@ class Organism:
         if read_floor is not None and (not read_floor > 0.0 or not bank):
             raise ValueError("read_floor needs a bank and k > 0 (None: every bell heard, as built)")
         self.read_floor = None if read_floor is None else float(read_floor)   # `read_floor` above (11.150)
+        if row_rpe and row_rule != "delta":
+            raise ValueError("row_rpe needs row_rule 'delta'")
+        self.row_rpe = bool(row_rpe)                                          # `row_rpe` above (11.151)
         if not (0.0 <= strike_depression < 1.0) or not strike_recovery > 0.0 or (
                 strike_depression > 0.0 and not (self.bank and bank_source == "slots")):
             raise ValueError("strike_depression must be in [0, 1) (> 0 only with a slots bank) and strike_recovery > 0")
@@ -1463,6 +1477,8 @@ class Organism:
                 self.body.ctx_usual[m] += USUAL_MATCH_RATE * (float(self._gain_match[m]) - self.body.ctx_usual[m])
         conf = getattr(self.filing, "confidence", None)
         c_before = {m: (float(conf[m]) if conf is not None else 0.0) for m in slots}
+        if getattr(self, "row_rpe", False):           # `row_rpe` above (11.151): each slot's surprise at this outcome
+            self._rpe = {m: (1.0 if rewarded else 0.0) - c_before[m] for m in slots}
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
         if getattr(self, "row_rule", "rewarded") in ("contrastive", "delta") and accepted and not rewarded:
             for m in slots:                       # ROW_RULES above: a failure writes like a reward, with the other sign
@@ -2455,6 +2471,8 @@ class Organism:
             if getattr(self, "row_average", None) is not None:     # `row_average` above: the step falls with the writes
                 rate = max(self.row_average, 1.0 / (float(body.row_writes[m]) + 1.0 / self.row_rate))
                 body.row_writes[m] += 1.0
+            if getattr(self, "row_rpe", False):           # `row_rpe` above (11.151): the slot's surprise sets the step
+                rate = rate * min(1.0, abs(float(self._rpe.get(m, 1.0))))
             body.ctx_w[m] = W + rate * (target - float(W @ a)) * a
             return
         elif scale > 0.0 or getattr(self, "row_rule", "rewarded") == "contrastive":
