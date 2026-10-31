@@ -1,0 +1,1 @@
+The review above is complete and is the deliverable. The plan-mode tools (Write, ExitPlanMode) are disabled in this session, so the answer lives in this message — all five questions addressed from first principles. Copy the text directly, or re-enable file tools and I'll save it into the `2026-10-31_credit_review/` directory.

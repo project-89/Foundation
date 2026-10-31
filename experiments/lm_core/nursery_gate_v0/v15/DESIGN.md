@@ -15128,3 +15128,24 @@ on the development seeds 105-108, the exact kernel, against X1's d376 values:
 Read: XPB KEEPS X1's ground if at DEPTH 2, 4 and 6 no seed falls more than 0.05 below X1's and the K worlds and the
 Gate pass d376's G1-G3 lines; it EXTENDS it if DEPTH 6 reaches 0.85 on 4 of 4 and DEPTH 8 on at least 3 of 4 (then the
 sequence claims at 6 and 8 back go to fresh seeds with XPB, and 16 back after the cascade is settled).
+
+**11.156 (c), a panel on the cascade, and the victim's channel (12:23; v15/reviews/2026-10-31_credit_review).** Three
+older models answered one self-contained brief (credit_brief.md) without tools; Fable 5.1 and Opus 4.6 answered (Opus
+4.8's session misfired and returned no review). Both: the confidence hub amplifies; the credit should be routed by what
+the race itself computes (Fable 5.1: each slot's departure from the race's outcome, delta row_i = eta R (1[i won] -
+p_i) reading with p_i its share at the race's collapse, the answer charged only in the winner, scaled by p_w; Opus 4.6:
+the race's margin rho = (g - g*)/(g + g*), the answer charged by rho and the row by 1 - rho); both are against
+confidence on several clocks as the fix (a low-pass filter on an unattributed signal; slower revision after a real rule
+change); both point to phase for time (underdamped bells: lag 16 against 17 as a phase difference). Fable 5.1 named a
+channel the analysis had not measured: the VICTIM. The right owner, lit as the race's runner-up when another home steals
+its trial, is charged at its own place. Checked in the code: with row_rule "delta" and row_fail "sure" every lit, sure,
+recently rewarded slot's row is written away from the failure's reading (_context_write(m, -1)), so the victim's row is
+pushed off its own context. Checked in the traces (owners' own-class trials in order): after an owner LOSES its own
+trial to another home, its next own trial is lost 26.3% of the time against 13.5% after a right win (11.153's full
+training; P2 29.7% against 12.6%) and answered wrong 8.5% against 2.7% (P2 14.1% against 3.5%). So the cascade has two
+loops: losses beget losses (the routing loop; the victim's row) and wrong answers beget wrong answers (30-38%; the
+confidence and avoidance loop). Fable's rule is REINFORCE for the race (the log-probability gradient of the chosen slot
+is 1[i won] - p_i): on a failure the losers' rows RISE by their shares, which repairs the victim; its weakness is that a
+decisive wrong win (p_w near 1) barely corrects the thief. A hybrid (the winner keeps the full delta correction; the
+losers move toward the reading by their shares instead of away) is the candidate once 11.156 (b) (D2: outcomes to the
+winner only) has measured the victim channel's weight.
