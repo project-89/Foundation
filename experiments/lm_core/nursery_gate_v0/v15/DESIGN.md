@@ -15293,3 +15293,17 @@ match at every target onset too: about twice as many slots are lifted there, the
 multi-lit (24,662 against 2,917), which feeds both cascade loops. With the fast bell open, each onset carries the echo
 of what just came, a sharp feature specific to the position, and the rows learn it and stay specific. The immediate
 past, held in the fastest bell, is what keeps each slot's row its own (a mechanism reading from one seed's traces).
+
+**11.155 (b), B5: at DEPTH 32 the physical gate does not learn (13:53; development, no claim).** write_gate "bells",
+X1 + POOL, DEPTH 32, seed 105, a quarter, 128 registers, bank 768: 0.302 (nulls 0.260, 0.260) against the scaffold's
+0.693 (11.153) on the same seed and setup. The gate works as a gate (channels in the evaluation: fillers 0.074, contexts
+0.903, targets 0.868), but training stays flat at 0.23-0.34 for the whole run; non-owner homes win most errors (794 of
+1,095) and the targets hold 9 homes each (the scaffold: 5 and 4). By 11.155 (b)'s line (0.593, the scaffold less 0.10)
+B5 FAILS. Read: the fast-bell pattern mixes the last item's echo (p about 0.8) with the previous one's (about 0.2), and
+in a fixed chain one coupling row then has to predict two different items (what follows a slot, and what follows it two
+later), so the linear expectation cannot reach 1 and every filler leaks about 0.07 into the slow bells (11.158's
+sharper pattern removed most of it: 0.01-0.02). At DEPTH 16 the 15 fillers leak about one strike's worth, which the
+16-back context survives (four of four seeds above the scaffold); at DEPTH 32 the 31 fillers leak more than two, into
+the slow bands where a 32-back context's strike has faded most. So the gate's physical form holds at 16 back, not yet
+at 32: it needs echoes told apart by age rather than loudness (a phase advancing with time in the fast bells, the
+panel's suggestion, separates lag 1 from lag 2 exactly; or a sharper pattern with a guard against a louder older echo).
