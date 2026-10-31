@@ -14634,7 +14634,7 @@ smoke: probe_trace.py (and probe_trace2.py until now) recompute the reading by t
 organism's own, so 11.150's S1, S3 and S4 traces show the as-built reading's decoding (their row matches and outcomes
 are the organism's own); probe_trace2.py now records org._read_bells (the reading as configured).
 
-**11.152, amended before any of its runs (03:05; the workflow's critiques landed after the commit and before a job
+**11.152, amended before any of its runs (02:57; the workflow's critiques landed after the commit and before a job
 started; the driver was stopped and relaunched).** POOL adds read_pool_prior 0.5: the loss-channel weights' square
 root, capped at the 1/9 band, as a prior on each band's pooled voice. The physics critic's proxies (rows relearned on
 the saved readings): with a = 0.5 against a = 0, DEPTH 16 with the gate 0.95 against 0.90, without it 0.91 against
