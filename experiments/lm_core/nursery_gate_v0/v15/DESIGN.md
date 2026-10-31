@@ -15002,3 +15002,12 @@ spaced bands cover log-spaced spans, the scale-invariant (power-law-like) memory
 readable span earlier (where d falls under the floor's k sigma). This replaces 11.152's numerical estimate (25, 49, 91,
 151) with the closed form. Mechanism owed once DEPTH 32 is closed: adaptation per band (one slow average per band, each
 on its band's clock).
+
+**11.156, the smoke and a restart (10:49).** The smoke (the judge before its refinement, seed 105, PER_COMBO 24):
+0.732 (nulls 0.260, 0.279), contexts and fillers 1.00. Not readable as the judge's effect: there is no matched
+baseline at this length, and a short training stops near the pre-dip peak (P2's training was 0.93 at the same point).
+Its counters show no place_foreign or place_partial, but the history world's JSON keeps only a fixed list of counters
+(history_world.py, keep), which omits the judge's events and the sibling events, so whether the judge fired is not
+recorded. J1 and J2 (started 10:30 and 10:36) were stopped unread and restarted at 10:49 from the same snapshot through
+a wrapper (probes_1156/run_probe.py) that runs probe_trace2 unchanged and dumps every organism's full counters at exit
+(RUN.stats.json), so the verdicts are counted. Nothing else changed.
