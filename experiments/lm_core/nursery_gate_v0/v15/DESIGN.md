@@ -15865,3 +15865,38 @@ hidden units + 384 bells = 640 oscillators (scale/REPORT.md's d369 row), and the
 thousand (8,192 key + 8,192 answer + 64 inner). The afternoon speed entry's "64 registers of 16 units" and the second
 correction's "1,024 hidden units" were wrong; the bells are 60% of the oscillators. 11.155 (e)'s inner-loop numbers
 were right as measured (each J_m is a 2 x 2 block, which is why its top eigenvalue equals its largest entry).
+
+## 11.169 A failure at another home's place writes the row (development; committed before it runs; 01:05)
+
+**Why.** 11.164's DEPTH 16 seed 105 dip (0.729): a young home for target 8 (register 43) took target 8's trials from
+the home it displaced (register 4: 0.91 right on 80 presentations in 4,800-5,400) from about trial 5,400, failing
+there (right 0.49, 0.42, then 0.20), and never gave them back. With row_fail "sure" an unsure slot's failure leaves
+its row (d346: a context cue's memory still learning its answer otherwise marked each context it failed in as
+foreign), so the row that wins it those trials is never told "not here". From first principles (11.156): a failure's
+work must be done on the coupling that erred. When the onset reading is another home's usual place, recognized by a
+judged answerer of the same cue, the failure is about the context, whoever's answer it was; when the reading is no
+other answerer's place, an unsure slot's failure is about its answer and its row is kept, as now.
+
+**Built (organism.py; off by default; the ROW_FAILS doc).** row_fail "sure_place": as "sure", and at a failure an
+unsure lit slot m whose onset reading is recognized as a judged family mate's usual place writes its row toward -1 at
+the row rate times the recognition rec (the largest clip(2 - z_j, 0, 1) over the cue's other judged answerers j, z_j
+the reading's departure from j's usual cosine to its place prototype in spreads: place_judge's measure, 11.156). The
+place prototypes are kept as place_judge keeps them (the trial winner's successes, PLACE_RATE 0.1, judged after
+PLACE_MIN 8), whether or not place_judge acts. Counter: place_row_writes. Needs context_mode "gain". Off, the code
+path is unchanged (getattr guards only).
+
+**Runs (development, one seed; XPSR as run_1164.sh; the replay's saved states of DEPTH 16 seed 105, l16ckpt, from
+run-93e686910).**
+- the twin suite on this code (options off), and a smoke: XPSR + row_fail "sure_place", seed 105, PER_COMBO 24;
+- C0: from t5000 (learning call 85,000), as built, to the end of training and the evaluation (the same path: it
+  should reproduce the dip, 0.729, and register 43's takeover);
+- C1: from t5000, row_fail "sure_place" (prototypes start empty there and fill from successes; register 4 is judged
+  after 8 wins, well before trial 5,400);
+- C2: from t5000, as built, on other noise streams (body and bank generators reseeded), for how contingent the dip
+  is on this path (11.159 (c)).
+Read: C1 breaks this cascade if register 43's share of target 8's presentations in the last 400 trials is at most half
+of C0's, target 8 is answered right at least 0.80 there, the evaluation is at least 0.80 (the DEPTH 16 line), and no
+other target falls more than 0.05 below C0. A positive is a dissection, not a claim: it goes to full trainings
+(DEPTH 16 seeds 105-107, DEPTH 32 at a quarter) and to the Gate, whose R5 rung must still revise. The risk there: if
+a changed rule is learned by a new home at the old owner's place, that home is unsure while it learns, and its
+failures there are now written to its row; R5 says whether revision survives that.

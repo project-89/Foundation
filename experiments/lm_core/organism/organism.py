@@ -508,7 +508,13 @@ ROW_RULES = ("rewarded", "contrastive", "delta")
 #   sure_line): an unsure slot's failure is about its answer, not about the context, so its row keeps the context as
 #   it was (d346 smoke: with "all", a context cue's memory still learning its answer marked each context it failed in
 #   as foreign, spares won those contexts, and the 32 context cues held 92 memories).
-ROW_FAILS = ("all", "sure")
+#   "sure_place" (11.169): as "sure", and an unsure slot's failure still writes its row, scaled by recognition, where the
+#   onset reading is a judged family mate's usual place (the place prototypes of `place_judge`, kept here on the trial
+#   winner's successes whether or not place_judge acts): a failure at another home's place is about the context, not
+#   the answer. 11.164's DEPTH 16 seed 105 dip: a young home for target 8 kept winning trials at the place of the home
+#   it displaced, failing there, and never gave them back, because "sure" leaves an unsure slot's row as it was.
+#   Needs context_mode "gain".
+ROW_FAILS = ("all", "sure", "sure_place")
 WRITE_GATES = (None, "successor", "successor_distinct", "bells")
 PLACE_JUDGES = (None, "answer", "all", "relative")
 FAILURE_CREDITS = (None, "winner", "race")
@@ -1324,6 +1330,8 @@ class Organism:
         self.gain_ramp = None if gain_ramp is None else float(gain_ramp)
         if row_fail not in ROW_FAILS:
             raise ValueError(f"row_fail must be one of {ROW_FAILS}, not {row_fail!r}")
+        if row_fail == "sure_place" and context_mode != "gain":
+            raise ValueError("row_fail 'sure_place' needs context_mode 'gain' (the places are the gain's onset readings)")
         self.row_fail = row_fail
         self.sure_line = PROTECT_ABOVE if sure_line is None else float(sure_line)
         if sibling_recency and split_recency != "unit":
@@ -1614,7 +1622,15 @@ class Organism:
         corrected = self.apply_evidence_gate(register, cue, mask, rewarded)
         if getattr(self, "row_rule", "rewarded") in ("contrastive", "delta") and accepted and not rewarded:
             for m in slots:                       # ROW_RULES above: a failure writes like a reward, with the other sign
-                if getattr(self, "row_fail", "all") == "sure" and c_before[m] < self.sure_line:
+                if getattr(self, "row_fail", "all") in ("sure", "sure_place") and c_before[m] < self.sure_line:
+                    if self.row_fail == "sure_place":       # ROW_FAILS above (11.169): unless it is another home's place
+                        rec = self._place_recognized(m, *self._trial_cue)
+                        if rec > 0.0:
+                            if gain:
+                                self._gain_write(m, -1.0, rate_scale=rec)
+                            else:
+                                self._context_write(m, -rec)
+                            self.filing.count_event("place_row_writes")
                     continue                      # ROW_FAILS above: an unsure slot's failure leaves its row
                 if getattr(self, "sibling_recency", False) and not self._reward_recent(m):
                     continue                      # sibling_recency above: no recent reward, the failure is its own
@@ -1904,6 +1920,30 @@ class Organism:
             self.filing.count_event("place_foreign" if hp == 0.0 else "place_partial")
         return hp
 
+    def _place_recognized(self, m, cue, mask):
+        """`row_fail` "sure_place" (11.169): how far this onset reading is a judged family mate's usual place, 0 to 1, as
+        place_judge measures it: the largest clip(2 - z_j, 0, 1) over the cue's other judged answerers j, z_j the
+        reading's departure from j's usual cosine to its place prototype, in spreads."""
+        a = getattr(self, "_onset_a", None)
+        body = self.body
+        P = getattr(body, "place_proto", None)
+        if a is None or P is None or P.shape[1] != a.size or float(np.linalg.norm(a)) == 0.0:
+            return 0.0
+        norms = np.linalg.norm(P, axis=1)
+        cos = np.where(norms > 0.0, (P @ a) / np.where(norms > 0.0, norms, 1.0), 0.0)
+        others = body.place_n >= PLACE_MIN
+        others[m] = False
+        k = keys.all_key_matches(body.C, body, keys.cue_pattern(np.ravel(cue), np.ravel(mask).astype(bool)))
+        others &= np.array([bool(self.filing.in_use[j]) and k[j] >= self.filing.acceptance_bar(j)
+                            for j in range(body.registers)])
+        if not others.any():
+            return 0.0
+        updates = np.maximum(body.place_n - 2.0, 1.0)
+        var = np.maximum(body.place_var, 0.0) / (1.0 - (1.0 - PLACE_RATE) ** updates)
+        sd = np.maximum(np.sqrt(var), PLACE_SD_FLOOR)
+        z = (body.place_mean - cos) / sd
+        return float(np.clip(2.0 - z[others], 0.0, 1.0).max())
+
     def _sibling_failure(self, m):
         """gain_split "sibling": slot m is sure of its answer (confidence at least sure_line) and its row has not
         proven this context (the onset match below gain_bar)."""
@@ -1968,6 +2008,8 @@ class Organism:
             self._surprise_t[m] = float(self.substrate.elapsed)
         h = self._home(m)
         hp = self._place_h(m, rewarded, cue, mask) if getattr(self, "place_judge", None) is not None else 1.0
+        if rewarded and getattr(self, "place_judge", None) is None and getattr(self, "row_fail", "all") == "sure_place":
+            self._place_h(m, True)                         # `row_fail` "sure_place" (11.169): places kept as the judge keeps them
         h = min(h, hp)                                     # `place_judge` above (11.156)
         if rewarded:
             rate = CONF_RATE
@@ -2620,8 +2662,8 @@ class Organism:
         else:
             match = body.ctx_w @ a                          # own bells are zero in every row
         self._gain_match = match
-        if getattr(self, "place_judge", None) is not None:      # `place_judge` above (11.156): the trial's place
-            self._onset_a = np.array(a, dtype=float)
+        if getattr(self, "place_judge", None) is not None or getattr(self, "row_fail", "all") == "sure_place":
+            self._onset_a = np.array(a, dtype=float)        # `place_judge` (11.156), row_fail "sure_place": the place
         g = self.context_gain
         if getattr(self, "gain_rule", "usual") == "bar":          # THE FOLD (GAIN_RULES above)
             theta, n, up = self.gain_bar, self.gain_neutral, self.gain_up
