@@ -15815,3 +15815,14 @@ fall 0.014, no lock-in (B7 under the explicit step 0.883). So DEPTH 16 with the 
 the obvious candidate is set aside by its own record: row_rpe (11.151: a row write scaled by |r - c|) stopped the
 targets' learning at DEPTH 16 (P2r 0.341, churn up); the dissection comes from the saved state (run_l16ckpt.sh: XPSR
 DEPTH 16 seed 105 replayed, saved at trials 5,000, 5,300 and 5,400).
+
+## 11.166 Overnight development runs with XPSR (no claim; committed before they run; 23:14)
+
+d381 waits (11.164's DEPTH 16 line). The night's free lanes go to the long range, with XPSR from run-93e686910, the
+noise thread, through run_probe.py (traces and counters), after 11.164's last job has started:
+- (a) DEPTH 32, a quarter (PER_COMBO 96, 128 registers, bank 768), seeds 105-107: S1's protocol with the rate step.
+  Lines, S1's per seed: at least 0.593 with nulls at most 0.30; the fillers' channel at most 0.03 in the evaluation.
+  Read: does the rate step change 11.158 (c)'s seed fragility (0.669, 0.677, 0.453 under the explicit step)?
+- (b) DEPTH 16, full (B6's protocol), seed 108: the fourth development seed; reported (the cascade's rate: 1 of 3 so
+  far).
+- (c) DEPTH 32 at half the training (PER_COMBO 192), seed 105: reported (how far 32 back goes with twice the budget).
