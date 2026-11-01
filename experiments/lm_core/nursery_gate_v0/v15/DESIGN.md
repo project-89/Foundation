@@ -15781,3 +15781,7 @@ target 32 (0.58-0.83 over its contexts: the family where the old path's cascade 
 0.966 (nulls 0.254, 0.241), contexts 0.999, at most 7 memories, no fall. DEPTH 4 seed 105: 0.951 (nulls 0.234, 0.250),
 no fall (0.004). So the four runs that failed under the explicit step (DEPTH 4 seeds 106 and 108, DEPTH 16 seed 107,
 K = 32 seed 105) all hold with XPSR, and STABLE holds on every run so far (7 of 7).
+
+**11.164, DEPTH 4 complete (21:55).** XPSR: 0.951, 0.969, 0.948, 0.974 (seeds 105-108; nulls 0.23-0.27), mean 0.960 (the
+line: at least 0.90; X1 0.932; XPB under the explicit step 0.977, 0.844, 0.956, 0.250); falls 0.004, 0.005, 0.035,
+0.030. The DEPTH 4 part of HISTORY holds; DEPTH 2, 6 and 8 to come.
