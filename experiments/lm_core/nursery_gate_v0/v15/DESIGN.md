@@ -15630,3 +15630,34 @@ same point: recall 90% 3.30 (max 3.68), EP 90% 3.24 (max 3.66). So both run half
 2.55, and XPB's tail sits about 0.2 nearer the escape (3.83): consistent with XPB trapping and X1 not on these seeds,
 and X1 is not far from the edge either (longer runs or other seeds could trap it). The trap is the kernel's, not
 XPB's; XPB only brings the late tail nearer to it.
+
+## 11.164 The re-screen with sound numerics (development; committed before it runs; 18:06)
+
+**Why.** 11.155 (e): XPB's late failures include 11.145's trap, a unit held at the rail by the explicit step, which
+the exact kernel reaches late in long training; the rate step removes it (from the saved state: 0.917 against 0.20).
+Michael (10-30): fix the numerics first, then re-run the claims on the full simulation. The rate step changes every
+trajectory, and 11.145 measured single seeds moving by up to 0.18 under a change of numerics with the means unchanged,
+so the lines below are levels and stability, not per-seed matches to X1's explicit-step values.
+
+**The arm.** XPSR = X1 + POOL + write_gate "bells" + gate_sharpness 4 (11.158: S1, S2) + recency_break "clip" (11.159
+(b)) + drift_step "rate", from a snapshot of this commit (every later option off: bit-identical paths, twin 15/15),
+the exact kernel, the noise thread. Development seeds; the protocols of 11.159 and 11.155: the history world (d369)
+DEPTH 2, 4, 6, 8, seeds 105-108, full training (PER_COMBO 384, 64 registers, bank 384); the long world at DEPTH 16, full
+training, seeds 105-107 (B6-B8's protocol); the K = 32 and K = 8 worlds (d376's G2), seeds 105-108; the Gate (life and
+controls, 2 workers), seeds 105-108. Order: the four runs that failed under the explicit step first (DEPTH 4 seeds 106
+and 108, DEPTH 16 seed 107, K = 32 seed 105), then the rest.
+
+**Lines.**
+- STABLE (every run): no lock-in (no trial in which three or fewer homes serve all presentations, read from the
+  history worlds' traces where they exist) and no late fall (the last eighth of training within 0.10 of the best
+  eighth). This is the line the numerics must earn.
+- HISTORY: the mean over seeds at least 0.95 at DEPTH 2 and 0.90 at DEPTH 4 (X1: 0.976, 0.932); at least 0.85 on 4 of 4
+  at DEPTH 6 and on 3 of 4 at DEPTH 8 (XPB: 4 of 4 at both).
+- DEPTH 16, full: at least 0.80 on 3 of 3.
+- K = 32 and K = 8: d376's G2 lines (targets at least 0.85 on 3 of 4, nulls at most 0.40, contexts at least 0.95, at
+  most 16 memories per target).
+- GATE: R1-R5 on 4 of 4.
+Read: all hold, XPSR is the arm for the fresh-seed claims (a new d380, its lines carried over from 11.163 with the
+rate step); STABLE fails anywhere, the trap is not the whole story and that run is dissected from a saved state; a
+performance line fails with STABLE holding, the rate step costs something there, reported against X1 under the same
+step if needed.
