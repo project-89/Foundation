@@ -16040,3 +16040,10 @@ accuracy there is at least 0.10 higher, and no pair's evaluation is lower by mor
 place_row_writes. If as built does not dip on any of the four paths, the pairs cannot read the cascade and only
 observe2 and C3 are reported. A positive goes to the Gate (R5 must still revise), DEPTH 16's full training (seeds
 105-108) and the K = 32 guard before any claim.
+
+**11.171, the smoke (14:45; recorded 14:45; a smoke, no line).** XPSR + row_tie "slow", DEPTH 16, seed 105, PER_COMBO 24:
+0.885 (nulls 0.201, 0.260). The same seed, depth and budget without the tie (11.169's smoke, whose rule hardly acts):
+0.688. In the traces (analyze_trace2), the target home's row match by quarter is +0.12, +0.35, +0.66, +0.62 (+0.71 in the
+evaluation) tied against +0.08, +0.20, +0.23, +0.33 (+0.55) untied; 9 target homes in the last quarter against 14; the
+targets rewarded in training 0.38, 0.53, 0.80, 0.72 against 0.28, 0.42, 0.40, 0.54. One seed at a sixteenth of the
+budget: a reason to expect the preregistered runs to move, not a result.
