@@ -16047,3 +16047,11 @@ observe2 and C3 are reported. A positive goes to the Gate (R5 must still revise)
 evaluation) tied against +0.08, +0.20, +0.23, +0.33 (+0.55) untied; 9 target homes in the last quarter against 14; the
 targets rewarded in training 0.38, 0.53, 0.80, 0.72 against 0.28, 0.42, 0.40, 0.54. One seed at a sixteenth of the
 budget: a reason to expect the preregistered runs to move, not a result.
+
+**11.171, the Lean basis (14:47).** Foundation/Rung0_Substrate/TiedReadout.lean (standalone, like EulerTrap; standard axioms
+only, checked with #print axioms; not yet in the CI build): with BellTransport's transport law (one ratio of age moves a
+memory one band slower), `tied_transport`: the equal-weight sum of the transported profile, over one more band at the
+slow end, is the fastest band's new value plus the sum before; `transport_invariant_iff_tied`: a per-band readout hears
+every profile the same after one step of the transport (fastest band empty) if and only if its weights are equal on
+neighbouring bands, i.e. the tied readout. Scope: the bare trace, not the pooled, floored, normalized reading; the
+experiment is 11.171's runs.
