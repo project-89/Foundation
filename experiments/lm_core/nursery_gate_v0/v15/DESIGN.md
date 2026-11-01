@@ -15852,3 +15852,9 @@ The comparison is 11.166 (a), XPSR at DEPTH 32 from scratch on the same seeds an
 presentations, all at DEPTH 8). Lines: CURR's evaluation above the from-scratch run's on at least 2 of 3 seeds, and seed
 107 (the late starter) at least 0.593. Read: both hold, the curriculum helps deep contexts learn; otherwise it does not
 at this budget.
+
+**Speed, a second correction (23:56).** The afternoon's speed entry miscounted the bank: bank 384 with bank_source "slots"
+is 64 registers x 6 rates x 1 copy (organism.py _grow_bank: bank = copies x len(rates) x registers), so each register
+owns six bells, one per rate, and the organism is about 1,536 oscillators (64 senses, 64 mouth units, 1,024 hidden
+units, 384 bells), not "2,304 of about 3,450". The bells are a quarter of the units, so drawing quiet bells' noise in
+closed form would save less than that entry said; scale/ already does it on the event-driven path.
