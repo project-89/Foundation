@@ -1,0 +1,33 @@
+{
+ "ckpt": "t4100.pkl",
+ "change": "rate_step",
+ "note": "drift_step rate from the checkpoint",
+ "from_call": 69700,
+ "trials": 400,
+ "lock_in_at_call": null,
+ "longest_same_home_run": 1,
+ "target_acc_by_20": [
+  0.8,
+  0.9,
+  0.95,
+  0.75,
+  1.0,
+  0.75,
+  0.75,
+  0.85,
+  0.8,
+  0.95,
+  0.75,
+  0.75,
+  0.85,
+  0.75,
+  0.85,
+  0.65,
+  0.75,
+  0.8,
+  0.85,
+  0.95
+ ],
+ "target_acc": 0.823,
+ "no_accept": 328
+}

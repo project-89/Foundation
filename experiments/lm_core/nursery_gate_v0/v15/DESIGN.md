@@ -15661,3 +15661,14 @@ Read: all hold, XPSR is the arm for the fresh-seed claims (a new d380, its lines
 rate step); STABLE fails anywhere, the trap is not the whole story and that run is dissected from a saved state; a
 performance line fails with STABLE holding, the rate step costs something there, reported against X1 under the same
 step if needed.
+
+**11.155 (e), B8 is the same trap (18:23).** B8 replayed bit-identically to trial 4,170 (ckpt/probe_trace.py: every home as
+B8's; the organism saved at trials 4,100, 4,140 and 4,149 position 6). The onset presentation (trial 4,149, position 7,
+filler cue 16, home 43), register 43 after each run: explicit step, the race 2.08, the recall window 2.41-2.45, the
+first EP window one unit at the rail 6.00 (mean 4.24), held there through every later window; rate step from the same
+state, the race 2.10, recall 3.87-3.92, EP 3.75-3.82, never the rail. Continued 400 trials from trial 4,100 with the
+rate step: no lock-in, targets 0.823 (blocks of 20: 0.65-1.00), B8's level before its onset (training 0.83-0.87),
+where the explicit step fell to 0.25. So both lock-ins are the trap and the rate step removes both from their saved
+states. K = 32 seed 105's captured class is not of that shape (a capture of every presentation would follow from a
+trapped register) and is dissected from its own snapshot next. 11.164 (the re-screen with the rate step) launched at
+18:12 from run-93e686910.
