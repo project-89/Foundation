@@ -16010,7 +16010,7 @@ run reproduces C0 exactly (the same target log; 0.729). Register 43 served 129 o
 5,400 and failed 81: 12 were unsure failures at a judged family mate's place (recognition 1.00 at every one), 1 was a
 sure failure written as built, and 68 reached no row write at all. XPSR runs row_fail "sure" with sibling_recency, so a
 sure slot whose reward trace is no longer recent leaves its row ("the failure is its own"): the 68 are that exemption
-(confirmed by 11.172's observe2). By 11.170 (d)'s read, 11.169's rule is set aside as built (it reaches 12 of 81); the
+(the likely reading; 11.172's observe2 logs each failure's reason and checks it). By 11.170 (d)'s read, 11.169's rule is set aside as built (it reaches 12 of 81); the
 place recognition itself is not: wherever it was computed, the reading was another home's place.
 
 ## 11.172 Every unwritten failure at another home's place writes the row (development; committed before it runs; 14:24)
