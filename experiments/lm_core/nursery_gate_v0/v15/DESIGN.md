@@ -15829,3 +15829,26 @@ noise thread, through run_probe.py (traces and counters), after 11.164's last jo
 
 **11.164, DEPTH 6 complete: 4 of 4 (23:27).** XPSR: 0.911, 0.906, 0.971, 0.979 (seeds 105-108; nulls at most 0.28; X1
 0.880, 0.919, 0.862, 0.891; XPB 0.958, 0.935, 0.927, 0.878): the DEPTH 6 part of HISTORY holds. DEPTH 8 to come.
+
+## 11.167 Shorter read windows with sound numerics (development; committed before it runs; 23:48)
+
+d284 (11.63, wave A) found a gap of 50, a race of 100-200 and a recall of 400 read as well as v15's lengths on trained
+bodies; the timing was never adopted, and the rate step (11.164) has since removed the stiffness that held the windows'
+dynamics near the edge. Arm TSHORT = XPSR + timing [gap 50, race 200, recall 400, learn 800, record 200, every 4,
+tune 200]: a learning presentation of 2,450 steps against 3,500 (30% fewer; the two learning windows unchanged).
+d369's history world, DEPTH 4 and DEPTH 8, seeds 105-108, full training, run-<this commit>, the noise thread.
+Lines: the mean over seeds within 0.03 of XPSR's own (11.164) at each depth, and STABLE on every run (no fall above
+0.10); reported: the seconds per run against 11.164's. Read: both hold, the read windows shrink for every later run
+(and the learning windows are tested next); otherwise the full lengths stay.
+
+## 11.168 A curriculum for 32 back (development; committed before it runs; 23:48)
+
+11.158 (c): 32 back is seed-fragile at a quarter (0.669, 0.677, 0.453; the late starter churned, a target holding 11
+homes). The homes, the gate's successor rows and the context rows hardly depend on the depth, so learning them where
+the context is easy may carry over. Arm CURR = XPSR trained first at DEPTH 8 (PER_COMBO 48, the DEPTH 32 world's first
+seven fillers, which are DEPTH 8's; studies/d382_speed_curriculum/curriculum_world.py), then history_world's DEPTH 32
+training (PER_COMBO 96, as S1) and evaluation unchanged on the same organism; seeds 105-107; 128 registers, bank 768.
+The comparison is 11.166 (a), XPSR at DEPTH 32 from scratch on the same seeds and budget (the curriculum adds 13% more
+presentations, all at DEPTH 8). Lines: CURR's evaluation above the from-scratch run's on at least 2 of 3 seeds, and seed
+107 (the late starter) at least 0.593. Read: both hold, the curriculum helps deep contexts learn; otherwise it does not
+at this budget.
