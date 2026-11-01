@@ -15672,3 +15672,16 @@ where the explicit step fell to 0.25. So both lock-ins are the trap and the rate
 states. K = 32 seed 105's captured class is not of that shape (a capture of every presentation would follow from a
 trapped register) and is dissected from its own snapshot next. 11.164 (the re-screen with the rate step) launched at
 18:12 from run-93e686910.
+
+**Speed, a correction (18:25).** This afternoon's speed entry said scaling to millions of oscillators was "not started"
+and proposed drawing quiet bells' noise in closed form. Both are wrong: organism/scale/REPORT.md (the night of 10-29/30)
+measured fused Metal kernels at 5.1 ms per step for 10,000,128 oscillators on this laptop's GPU (2.0e9 updates per
+second; 0.62 ms at 1M), validated against the numba loop to 4e-15 in float64, and an event-driven presentation with
+quiet bells advanced exactly in closed form (QuietBellClosedForm.lean): 135 ms per evaluation and 239 ms per learning
+presentation at 1M oscillators. Its limits at scale are physics, not compute: chance key matches above fixed floors,
+the quiet registers' summed feedback onto the senses (the senses on the rail from R ~ 65k), the dense C and ctx_w, and
+(its item 4) the onset reading's noise floor growing with the bank, for which it asked for "a sparse reading: a bell is
+read only when its deviation is well above its own noise". That is the pooled free-energy reading with the thermal
+floor (11.150-11.152), built and now in every XPB arm: item 4 is answered. The rate step is in scale/ too (torch,
+Metal). The report's next steps stand (scale-aware floors and a bounded quiet feedback, a physics decision for
+Michael; block storage instead of the dense C; the event-driven path as production).
