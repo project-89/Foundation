@@ -15733,3 +15733,13 @@ the other. Running: three other noise streams from the same state, each with the
 (run_k32seeds.sh): if the explicit step breaks on most streams and the rate step on none, the mild inaccuracy of the
 explicit step (half the recall and EP windows above 2.55, where it is unstable about a lit amplitude) feeds the
 learning writes; if both break sometimes, it is the cascade (11.156-11.160), seed-contingent.
+
+**11.158 (c), S1 on two more seeds: seed-fragile at a quarter (20:31; development).** Seed 106: 0.677 (nulls 0.229,
+0.260), training by eighths 0.33, 0.42, 0.53, 0.50, 0.54, 0.64, 0.53, 0.58; the fillers' channel 0.061 in the
+evaluation, over its 0.03 line, all of it from two fillers split between homes (position 4 among three homes, 0.68;
+position 3 between two, 0.50; every other filler at most 0.08): the duplicate-home leak noted on 10-31's night page,
+a filing defect (merge is off in X1), not the gate. Seed 107: 0.453 (nulls 0.240, 0.245), training 0.24, 0.31, 0.28,
+0.28, 0.33, 0.30, 0.30, 0.49: near chance for seven eighths, then the start of learning; target 9 held 11 homes (churn);
+the fillers' channel 0.041 (one duplicate filler). By 11.158 (c)'s read, one or both failing: the sharpened gate's
+32 back is seed-fragile at a quarter of the training (0.669, 0.677, 0.453). All three ran with the explicit step;
+whether the rate step or a longer budget moves the late starter is open.
