@@ -15743,3 +15743,15 @@ a filing defect (merge is off in X1), not the gate. Seed 107: 0.453 (nulls 0.240
 the fillers' channel 0.041 (one duplicate filler). By 11.158 (c)'s read, one or both failing: the sharpened gate's
 32 back is seed-fragile at a quarter of the training (0.669, 0.677, 0.453). All three ran with the explicit step;
 whether the rate step or a longer budget moves the late starter is open.
+
+**11.159 (c), the captured class is a chance cascade, not the numerics (20:33; development).** From K = 32 seed 105's
+saved state at trial 29,000, 1,000 trials on three other noise streams (body and bank generators reseeded) with each
+step (run_k32seeds.sh): explicit step 0.980, 0.977, 0.973; rate step 0.977, 0.991, 0.975; the worst class and target
+over the last 400 trials 0.89-0.98 in all six. Only the run's own path broke (0.819; classes 0 and 1 at 0.30 and 0.36
+on targets 33 and 32). So the capture is a rare cascade set off on one noise path (1 of 4 explicit-step paths, 0 of 4
+rate-step paths from this state: no difference at this size), not the explicit step; the rate step's one clean
+continuation (0.985) was a different path, not a repair. The cascade (11.156-11.160: wrong-class wins whose failures
+write into homes that were right) stays a live risk for the long K = 32 runs; the re-screen's four K = 32 runs and
+d381's eight measure its rate with the rate step. Also from 11.159 (c): KP (X1 + POOL, explicit step) at K = 32 seed
+105: 0.977 (nulls 0.235, 0.249; X1 0.865), training 0.77 to 0.99 without a fall: the pooled reading alone is not the
+half that broke there; KB (the physical gate alone) reports next.
