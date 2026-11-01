@@ -16055,3 +16055,16 @@ slow end, is the fastest band's new value plus the sum before; `transport_invari
 every profile the same after one step of the transport (fastest band empty) if and only if its weights are equal on
 neighbouring bands, i.e. the tied readout. Scope: the bare trace, not the pooled, floored, normalized reading; the
 experiment is 11.171's runs.
+
+**11.172, observe2: its line holds, and most of the dip is outside the failure writes (16:17; recorded 16:19).** observe2
+reproduces C0 exactly (0.729; the same target log). Of register 43's 81 failures on target 8 from trial 5,400, the
+row-write loop saw 22: 1 written as built, 12 unsure and 9 stale (sure without a recent reward), and all 21 unwritten ones
+at a recognized place (recognition above 0.5): the line (two thirds) holds, so "place" acts where the loop reaches. But 59
+of the 81 never reach the loop. The loop runs only for accepted searches; filing's no_accept counter is 217 at t5000,
+266 at t5400 and 393 at the end, so 127 presentations after trial 5,400 were not accepted, enough to hold the 59. If they
+are 43's, the dip runs mostly through presentations where 43 wins the race but is not accepted as the cue's home, and
+nothing learns (no key update, no row write, no answer change): no row rule can reach that channel. Added, a diagnostic
+before any fix (committed before it runs): observe3, from t5300 on the dip path (the path unchanged), logging at every
+target presentation whether the search accepted, register 43's key match to the target against its acceptance bar, its
+row match at the onset and whether it is in use. Read: the share of 43's failures on target 8 from trial 5,400 that are
+not accepted, and why (key below its bar, or in use and turned away).
