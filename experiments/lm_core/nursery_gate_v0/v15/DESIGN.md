@@ -15716,3 +15716,20 @@ locked in at trial 5,528 (0.250). Seed 106: 0.969 (nulls 0.263, 0.271), eighths 
 0.95, 0.98; the last 600 trials 0.94-1.00, where XPB declined to 0.84-0.90 (0.844). STABLE holds on both. (One
 trajectory each: the rate step changes the path, so this shows the fixed organism stable on these seeds, not the same
 path repaired; the saved-state continuations of 11.155 (e) show the repair.)
+
+**11.159 (c), K = 32 seed 105's captured class, from its saved state (19:24; development).** Replayed bit-identically to
+trial 30,100 (k32ckpt/probe_trace.py: every target outcome as the run's curve), saved at trials 29,000, 29,500 and
+29,700. Continued 1,000 trials from trial 29,000 with the explicit step (ckpt/continue_from.py; every outcome again
+the run's): targets 0.819, with no lock-in (no_accept 15, no run of one home) and no unit near the rail: a different
+failure from 11.155 (e)'s. It is a spreading loss of answers among target 32's and 33's homes: register 114 (class 0's
+home for target 32) falls first (1.00 to 0.29 over trials 29,200-29,300, then 0.76-0.90); register 5 (class 3's home,
+which also wins some class-0 trials and fails them) slides 1.00, 0.90, 1.00, 0.94, 0.85, 0.64; register 15 (class 3's
+second home) holds until about 29,850, then 0.67; by the last 400 trials classes 0 and 1 on targets 33 and 32 are at
+0.30 and 0.36. The explicit step's peaks there stay low (recall and EP median 2.52-2.54, max 2.83; none above 3.31,
+where the step starts flipping a unit's phase, none at the rail). The same 1,000 trials with the rate step from the same
+state: 0.985, every class and target at least 0.92 in the last 400 trials. One path each, so not yet the cause: the
+rate step changes the path, and the cascade that broke the explicit step's path may simply not have been set off on
+the other. Running: three other noise streams from the same state, each with the explicit step and with the rate step
+(run_k32seeds.sh): if the explicit step breaks on most streams and the rate step on none, the mild inaccuracy of the
+explicit step (half the recall and EP windows above 2.55, where it is unstable about a lit amplitude) feeds the
+learning writes; if both break sometimes, it is the cascade (11.156-11.160), seed-contingent.

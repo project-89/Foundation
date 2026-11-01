@@ -40,4 +40,5 @@ for w in ("race", "tune", "recall", "ep", "gap"):
     p = np.array(peaks.get(w, []))
     if p.size:
         print(f"   {w:7s} runs {p.size:5d}  median {np.median(p):.2f}  90% {np.quantile(p, 0.9):.2f}  max {p.max():.2f}  "
-              f"above 2.55: {np.mean(p > 2.55):.3f}  at the rail: {int((p >= 6.0 - 1e-9).sum())}")
+              f"above 2.55: {np.mean(p > 2.55):.3f}  above 3.31 (sign flips): {np.mean(p > 3.31):.3f}  "
+              f"at the rail: {int((p >= 6.0 - 1e-9).sum())}")

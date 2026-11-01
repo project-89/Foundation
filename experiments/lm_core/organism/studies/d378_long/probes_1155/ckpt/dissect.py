@@ -16,14 +16,27 @@ import numpy as np
 SEED = int(os.environ.get("DISSECT_SEED", 107))
 DEPTH = int(os.environ.get("DISSECT_DEPTH", 16))
 LONG = os.environ.get("DISSECT_LONG", "1") == "1"
-K, T, PER_COMBO = 8, 2, 384
-L = DEPTH + 1
+KWORLD = os.environ.get("DISSECT_KWORLD", "0") == "1"           # d326's context world (no fillers): DISSECT_K contexts
+K = int(os.environ.get("DISSECT_K", 8))
+T = 2
+PER_COMBO = int(os.environ.get("DISSECT_PER_COMBO", 384))
+L = 2 if KWORLD else DEPTH + 1
+
+
+class _KWorldMaker:
+    """make_history_world's signature for d326's context world: (world, no fillers)."""
+    def make_history_world(self, seed, k, depth, t, width=64):
+        from lm_core.organism.worlds import make_context_world_k
+        return make_context_world_k(seed, k, t, width=width), []
 
 
 def setup(studies):
     sys.path.insert(0, os.path.abspath(os.path.join(studies, "../../..")))
     for d in ("d378_long", "d369_history", "d326_context_scale"):
         sys.path.insert(0, os.path.join(studies, d))
+    if KWORLD:
+        os.chdir(os.path.join(studies, "d326_context_scale"))
+        return _KWorldMaker()
     os.chdir(os.path.join(studies, "d378_long" if LONG else "d369_history"))
     if LONG:
         import history_world_long  # noqa: F401  (installs the long world)

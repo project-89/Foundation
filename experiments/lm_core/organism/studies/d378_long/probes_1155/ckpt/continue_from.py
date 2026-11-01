@@ -59,8 +59,26 @@ def change_rate_step(org):
     return "drift_step rate from the checkpoint"
 
 
+def _reseed(org):
+    tag = int(os.environ.get("RESEED", "1"))
+    org.body.rng = np.random.default_rng([20261031, tag, 1])
+    org.substrate.bank_rng = np.random.default_rng([20261031, tag, 2])
+    return f"noise streams reseeded (tag {tag})"
+
+
+def change_reseed(org):
+    """Another noise stream from the same state (units and bells), the explicit step."""
+    return _reseed(org)
+
+
+def change_rate_reseed(org):
+    """Another noise stream from the same state, with the rate step."""
+    return _reseed(org) + "; " + change_rate_step(org)
+
+
 CHANGES = {"none": change_none, "zero_state": change_zero_state, "reset_43": change_reset_43,
-           "scrub_nan": change_scrub_nan, "rate_step": change_rate_step}
+           "scrub_nan": change_scrub_nan, "rate_step": change_rate_step, "reseed": change_reseed,
+           "rate_reseed": change_rate_reseed}
 
 
 def main():
@@ -113,11 +131,21 @@ def main():
             run = 1
         best = max(best, run)
     acc = [round(float(np.mean(rewards[i:i + 20])), 2) for i in range(0, len(rewards), 20)]
+    first_diff = None
+    if os.environ.get("REF_CURVE"):                  # the original run's training curve: where does this run differ?
+        ref = json.load(open(os.environ["REF_CURVE"]))["train_curve"]
+        for j, r in enumerate(rewards):
+            if t0 + j < len(ref) and int(ref[t0 + j]) != r:
+                first_diff = t0 + j
+                break
     res = {"ckpt": os.path.basename(ckpt), "change": change, "note": note, "from_call": k0, "trials": n_trials,
            "lock_in_at_call": lock, "longest_same_home_run": int(best), "target_acc_by_20": acc,
            "target_acc": round(float(np.mean(rewards)), 3) if rewards else None,
-           "no_accept": int(org.filing.stats.get("no_accept", 0))}
+           "no_accept": int(org.filing.stats.get("no_accept", 0)), "first_diff_from_ref_trial": first_diff}
     print(json.dumps(res))
+    if os.environ.get("DUMP_HOMES"):                 # every presentation's call, cue, home; each target's reward
+        np.savez_compressed(os.environ["DUMP_HOMES"], calls=np.arange(k0, k0 + len(h)), cues=q, homes=h,
+                            rewards=np.array(rewards))
     if out:
         json.dump(res, open(out, "w"), indent=1)
 
