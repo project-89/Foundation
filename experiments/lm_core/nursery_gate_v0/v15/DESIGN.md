@@ -15902,3 +15902,77 @@ a changed rule is learned by a new home at the old owner's place, that home is u
 failures there are now written to its row; R5 says whether revision survives that.
 
 **11.165, the decision (02:25; choose_d381.py, automatic).** STABLE: True HISTORY: True (DEPTH 2 mean 0.969, DEPTH 4 mean 0.960, DEPTH 6 [0.911, 0.906, 0.971, 0.979], DEPTH 8 [0.956, 0.924, 0.977, 0.909]) DEPTH 16: False ([0.729, 0.852, 0.841]) K = 32: True (targets [0.954, 0.966, 0.972, 0.973], nulls max 0.25, contexts min 0.999, memories max 8) K = 8: True (targets [0.979, 0.992, 0.99, 0.992], nulls max 0.29, contexts min 1.000, memories max 7) GATE: True ({'R1': 4, 'R2': 4, 'R3': 4, 'R4': 4, 'R5': 4}) -> go False, arm XPSR, depth8_claimed True 
+
+**11.164 complete: every line but DEPTH 16 holds (the runs ended 02:25; recorded 13:37).** XPSR at DEPTH 8: 0.956, 0.924,
+0.977, 0.909 (seeds 105-108; nulls at most 0.297), mean 0.941 (XPB 0.909). K = 8: 0.979, 0.992, 0.990, 0.992 (nulls at
+most 0.286). The Gate (2 workers): R1-R5 each 4 of 4 seeds (revise: new 1.00, 1.00, 1.00, 0.79, after a restart 1.00,
+1.00, 1.00, 0.83, the old answer 0.00-0.08); R6's direct chain 0.25, 0.24, 0.01, 0.21 with the hop at 1.00, as before.
+The DEPTH 8 and K = 8 runs are STABLE (the last eighth within 0.06 of the best; no lock-in). By 11.164's lines STABLE,
+HISTORY (DEPTH 2, 4, 6, 8), K = 32 and the Gate hold, and DEPTH 16 fails on seed 105's late cascade; d381 did not go
+(80bb8dff2).
+
+**11.166 complete (the runs ended 06:41; recorded 13:37; development, no claim).** (a) XPSR at DEPTH 32, a quarter: 0.581,
+0.503, 0.419 (seeds 105-107; nulls at most 0.255; contexts 0.98-1.00; the fillers' channel in the evaluation 0.02 on
+105): below S1's line (0.593) on all three, against S1's 0.669, 0.677, 0.453 under the explicit step; still climbing at
+the end (last eighths 0.55, 0.40, 0.42), no fall. (b) DEPTH 16 seed 108: 0.818 (nulls 0.229, 0.263; last eighth within
+0.05 of the best), so XPSR at DEPTH 16 is 0.729, 0.852, 0.841, 0.818: 3 of 4 at least 0.80. (c) DEPTH 32 at half the
+training, seed 105: 0.568 (eighths 0.22 rising to 0.45; 15 and 11 memories per target): twice the budget did not lift it.
+The trace of (a) seed 105 (analyze_trace2): the bells carry the context at the evaluation targets (decoded 0.96 from
+the whole reading; the 1/27, 1/81 and 1/243 bands 0.94, 0.91, 0.79 less their slow averages) and the gate is clean, but
+the target home's row matches the reading at +0.16, +0.15, +0.24, +0.34 by quarter (+0.30 in the evaluation) while the
+best other row matches at +1.0 to +1.6, and that row is "other" 98-99% of the time (not a filler home, not the trial's
+context home: the other contexts' homes and the target's sibling homes); 18 target homes in the last quarter. At 32 back
+the information is in the bells and the readout does not learn it: every home of a target has the same key, so homes
+separate by context only through their rows, and with the context in the quiet slow bands the rows barely separate.
+
+**11.167 FAILS: the read windows stay at full length (the runs ended 06:32; recorded 13:37).** TSHORT at DEPTH 4: 0.854,
+0.883, 0.742, 0.857 (mean 0.834 against XPSR's 0.960: -0.126); DEPTH 8: 0.711, 0.870, 0.844, 0.820 (mean 0.811 against
+0.941: -0.130). STABLE on all 8; the shorter windows learn slower (first eighths 0.38-0.61 against XPSR's 0.60-0.71).
+Seconds 1,888-1,983 at DEPTH 4 (XPSR's 2,548-3,012 ran under a heavier load) and 2,725-3,041 at DEPTH 8. Shortening the
+race and the recall costs about 0.13 at both depths; speed has to come from elsewhere (scale/'s event-driven path).
+
+**11.168 HOLDS: the curriculum helps 32 back (the runs ended 07:19; recorded 13:37; development).** CURR: 0.583, 0.693,
+0.880 (seeds 105-107; nulls at most 0.255; contexts 0.96-1.00) against XPSR from scratch 0.581, 0.503, 0.419: above on 3
+of 3, seed 107 at 0.880 (the line 0.593). The DEPTH 32 phase starts higher (first eighths 0.33, 0.54, 0.43 against 0.24,
+0.28, 0.25) with fewer homes on 106 and 107 (5 and 5, 4 and 6 per target, against 9 and 10, 6 and 7); STABLE on all three
+(107 dips to 0.70 in its seventh eighth and ends at 0.81). Seed 105 is the exception (+0.002).
+
+**11.169: every line holds, but the rule hardly acted, so this is not a positive (the runs ended 05:03; recorded 13:37).** The
+twin on 40deede27 (options off): 15 passed (1,486 s). The smoke (PER_COMBO 24) trains (targets 0.409 in training, 0.688
+in the evaluation; nulls 0.221, 0.247). C0 (as built from t5000) reproduces the original run exactly: 0.729 (nulls
+0.216, 0.253); in the last 400 trials register 43 serves 38% of target 8's presentations and target 8 is right 0.648. C1
+(sure_place): 0.940 (nulls 0.219, 0.255); register 43 14%, target 8 0.883, target 9 0.951 (C0 0.917): every line of
+11.169 holds. But place_row_writes is 3 in 1,144 trials, and C2 (as built, other noise streams) also avoids the dip:
+0.938 (register 43 13%, target 8 0.745, target 9 0.926). The dip belongs to one noise path and any small change leaves
+it, so C1's recovery cannot be credited to the rule. Owed: whether the rule's condition (an unsure failure at a judged
+family mate's place) even occurs on the dip path (11.170 (d)).
+
+## 11.170 The curriculum, traced and stepped; and whether 11.169's rule meets the dip (development; committed before it runs; 13:37)
+
+**Why.** 11.168: learning DEPTH 8 first lifts 32 back (0.583, 0.693, 0.880 against 0.581, 0.503, 0.419). 11.166's trace:
+at 32 back the bells carry the context (0.96) but the target homes' rows do not learn to read it (+0.30 against +1.6
+for other homes' rows). Every home of a target has the same key, so homes separate by context only through their rows;
+the curriculum lets them separate while the context still sits in the louder, faster bands. The context's echo moves one
+band slower per tripling of its age (BellTransport, 11.161), so a row learned at 8 back reads a band that is quiet at 32;
+a stepped curriculum (8, then 16, then 32) moves the rows across the bands gradually.
+
+**Built.** studies/d383_curriculum/probe_trace.py: STAGES of (DEPTH, PER) trained on the same organism before d378's
+probe_trace2 runs the final DEPTH's training and evaluation with its read-only trace. "8:48" is 11.168's CURR exactly
+(the same fillers, cue stream and shuffle); "8:48,16:48" adds a DEPTH 16 stage (the first 15 fillers; default_rng([seed,
+382, 16])); "" is the from-scratch baseline. The scratchpad continuation tool of 11.169 gains "observe": row_fail
+"sure_place" with its recognition computed and logged at every unsure failure but never written (it returns 0), and
+every sure slot's failure write logged, so the dip path is unchanged.
+
+**Runs (XPSR; DEPTH 32 at a quarter: PER_COMBO 96, 128 registers, bank 768; run-<this commit>; the noise thread).**
+- (a) seed 108: CURR ("8:48") and from scratch ("");
+- (b) CURR traced on seeds 105 and 107 (it should reproduce 11.168's 0.583 and 0.880 exactly: the hooks only read);
+- (c) CURR3 ("8:48,16:48") on seeds 105-107 (about 23% more presentations than CURR);
+- (d) observe from t5000 on the dip path (it should reproduce C0's 0.729 exactly).
+Lines and reads:
+- (a) 11.168's line extended: CURR above from scratch on seed 108 (then 4 of 4 development seeds).
+- (b) reproduction, exact; reported: the target homes' row match by quarter against 11.166 (a)'s (+0.16 ... +0.34 on 105).
+- (c) CURR3 helps if its evaluation is at least CURR's on 2 of 3 seeds and its mean is at least CURR's + 0.05 (0.769).
+- (d) If most of register 43's failures in trials 5,400-6,143 on the dip path are unsure failures with recognition above
+  0.5, the rule targets the cascade and goes to a paired multi-path test (as built against sure_place on the same
+  reseeded streams from t5300); if few are, the cascade runs through another channel (43 sure, or the reading nobody
+  else's place) and 11.169's rule is set aside.
