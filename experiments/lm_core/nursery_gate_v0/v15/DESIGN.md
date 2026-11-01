@@ -15785,3 +15785,8 @@ K = 32 seed 105) all hold with XPSR, and STABLE holds on every run so far (7 of 
 **11.164, DEPTH 4 complete (21:55).** XPSR: 0.951, 0.969, 0.948, 0.974 (seeds 105-108; nulls 0.23-0.27), mean 0.960 (the
 line: at least 0.90; X1 0.932; XPB under the explicit step 0.977, 0.844, 0.956, 0.250); falls 0.004, 0.005, 0.035,
 0.030. The DEPTH 4 part of HISTORY holds; DEPTH 2, 6 and 8 to come.
+
+**11.164, DEPTH 2 complete; K = 32 seed 107 (22:20).** DEPTH 2: 0.948, 0.995, 0.940, 0.995 (nulls 0.23-0.28), mean 0.970
+(the line: at least 0.95; X1 0.976); falls 0.021, 0.009, 0.063, small. K = 32 seed 107: 0.972 (nulls 0.251, 0.250),
+contexts 1.000, at most 7 memories per target, no fall (X1 0.903). HISTORY's DEPTH 2 and 4 parts hold; K = 32 three of
+four above 0.85 already (0.954, 0.966, 0.972). STABLE 12 of 12 so far.
