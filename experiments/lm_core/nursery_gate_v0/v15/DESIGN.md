@@ -15567,3 +15567,17 @@ Change of plan (11.159 (c)): XPB's own Gate run is dropped (XPBC passed; the fix
 are stopped two minutes in (K = 8 seeds 105-106 run on), and a bit-identical replay of K = 32 seed 105 (k32ckpt/
 probe_trace.py, every target outcome checked against the run's curve) saves the organism at trials 29,000, 29,500 and
 29,700, so the captured class can be stepped through like B8's lock-in.
+
+**11.158 (b), S1: the sharper gate learns 32 back; the aliasing was B5's cause (17:29; development, no claim).**
+write_gate "bells" with gate_sharpness 4, X1 + POOL, DEPTH 32, seed 105, 128 registers, a quarter of the training:
+0.669 (nulls 0.203, 0.245) against B5's 0.302 (the unsharpened physical gate) and the scaffold's 0.693; contexts
+0.997, fillers 1.000. The fillers' channel 0.031, 0.012, 0.013, 0.012 by training quarter and 0.025 in the evaluation,
+with no filler presentation above 0.2 (B5: 0.04-0.07 by position); contexts' channel 0.89, targets' 0.87-0.89.
+Training by eighths 0.26, 0.38, 0.36, 0.42, 0.45, 0.59, 0.55, 0.74: still rising at the end of the quarter. By 11.158
+(b)'s lines (at least 0.593 with nulls at most 0.30; fillers at most 0.03) S1 PASSES on both: the lag-1/lag-2 echoes
+sharing one successor row were what broke DEPTH 32, and sharpening the fast bells' pattern (p proportional to f^4)
+removes the leak at 16 back (S2) and 32 back (S1) without cost. The long-run stability of every XPB form waits on the
+lock-in (11.155 (d)), so no claim follows yet.
+
+**11.159, K = 8 seeds 105-106 hold (17:29).** XPB, d376's protocol: 0.992 (nulls 0.224, 0.193) and 0.990 (0.258, 0.237),
+contexts 1.000, at most 5 memories per target, no collapse (X1 1.000 each). Seeds 107-108 were stopped (11.159 (c)).
