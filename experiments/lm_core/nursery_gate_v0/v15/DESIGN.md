@@ -15762,3 +15762,7 @@ seed 105: 0.932 (nulls 0.245, 0.251), contexts 0.995, at most 7 memories per tar
 collapse in this world on its own, and the noise streams put XPB's own break down to one chance path: the read of
 11.159 (c)'s design ("the half whose run collapses late carries the collapse; both or neither say it needs the pair")
 is neither, and the pair's single break is the cascade's contingency, not a property of the pair.
+
+**11.165, a correction before it runs (20:50).** The Gate's context-off reference (ctx0) in run_d381.sh was CORE alone, so it
+would have run the explicit step beside the arm's rate step; it now carries drift_step "rate" too (one numerics for
+every run, as 11.165 states).

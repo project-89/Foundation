@@ -57,7 +57,7 @@ for s in $SS; do go sh -c "$PY $KW $s 8 S/kworld/${ARM}_K8_$s.json 384 '{$PHYS, 
 for s in $SS; do go sh -c "$PY $W $s 5.0 S/world/${ARM}_$s.json -0.3 192 0.0 '{$PHYS}' > S/world/${ARM}_$s.log 2>&1"; echo "$(date '+%F %T') started W $s"; done
 wait
 echo "$(date '+%F %T') queue done; the Gates"
-CJ="{\"ctx0\": {$CORE}, \"$ARM\": {$CORE, \"context_weight\": 5.0, \"context_split_bar\": -0.3, \"context_consistency\": 0.0, $PHYS}}"
+CJ="{\"ctx0\": {$CORE, \"drift_step\": \"rate\"}, \"$ARM\": {$CORE, \"context_weight\": 5.0, \"context_split_bar\": -0.3, \"context_consistency\": 0.0, $PHYS}}"
 echo "$CJ" > S/gate.config.json
 $PY ../../run_experiments.py --config-json "$CJ" --configs ctx0,$ARM --parts life,controls --seeds ${SS// /,} --workers "$(cap)" --out S/gate > S/gate.log 2>&1
 CC="{"; names=""
