@@ -15790,3 +15790,7 @@ line: at least 0.90; X1 0.932; XPB under the explicit step 0.977, 0.844, 0.956, 
 (the line: at least 0.95; X1 0.976); falls 0.021, 0.009, 0.063, small. K = 32 seed 107: 0.972 (nulls 0.251, 0.250),
 contexts 1.000, at most 7 memories per target, no fall (X1 0.903). HISTORY's DEPTH 2 and 4 parts hold; K = 32 three of
 four above 0.85 already (0.954, 0.966, 0.972). STABLE 12 of 12 so far.
+
+**11.164, K = 32 complete: d376's G2 line holds (22:52).** XPSR: 0.954, 0.966, 0.972, 0.973 (seeds 105-108; X1 0.865, 0.956,
+0.903, 0.885; XPB under the explicit step 0.710 and 0.987 on 105-106), nulls at most 0.254, contexts at least 0.999,
+at most 8 memories per target, falls 0.010, 0.037, 0.002, 0.022. Every seed above X1's. STABLE 13 of 13.
