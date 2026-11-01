@@ -16004,3 +16004,39 @@ Lines: RT helps 32 back if its evaluation is above XPSR from scratch (11.166 (a)
 scratch +0.16 ... +0.34 on 105). The guards hold if DEPTH 8 is within 0.05 of XPSR's own on each seed (0.956, 0.924)
 and the Gate's R1-R5 pass on 4 of 4 seeds. Read: both hold, RT goes with the curriculum and to DEPTH 16's full training
 (seeds 105-108); RT fails, the band shift is not the readout's obstacle and the rows' credit is.
+
+**11.170 (d): the dip runs mostly through the recency exemption, not the unsure one (14:22; recorded 14:24).** The observe
+run reproduces C0 exactly (the same target log; 0.729). Register 43 served 129 of target 8's presentations from trial
+5,400 and failed 81: 12 were unsure failures at a judged family mate's place (recognition 1.00 at every one), 1 was a
+sure failure written as built, and 68 reached no row write at all. XPSR runs row_fail "sure" with sibling_recency, so a
+sure slot whose reward trace is no longer recent leaves its row ("the failure is its own"): the 68 are that exemption
+(confirmed by 11.172's observe2). By 11.170 (d)'s read, 11.169's rule is set aside as built (it reaches 12 of 81); the
+place recognition itself is not: wherever it was computed, the reading was another home's place.
+
+## 11.172 Every unwritten failure at another home's place writes the row (development; committed before it runs; 14:24)
+
+**Why.** 11.170 (d): the young home's failures at the displaced home's place are skipped twice: while it is unsure (row_fail
+"sure") and, once sure, while its reward is not recent (sibling_recency). Both exemptions rest on the same guess: such a
+failure is about the slot's answer. Where the reading is recognized as another answerer's usual place, the failure is about
+the context, and the row is what erred (11.156's first principle: a failure's work is done on the coupling that erred).
+
+**Built (organism.py; off by default; the ROW_FAILS doc).** row_fail "place": failures the built rules write are written
+as built; every failure they leave unwritten (unsure, or sure without a recent reward under sibling_recency) writes the
+row toward -1 at the row rate times the recognition where the onset reading is a judged family mate's usual place
+(_place_recognized, 11.169). The failure loop was restructured to compute each failure's exemption once; the paths of
+"all", "sure" and "sure_place" are unchanged (the twin runs first and must pass). A probe hook (_row_fail_log, a list,
+absent as built) logs each failure's reason.
+
+**Runs (development; XPSR; the l16ckpt states of DEPTH 16 seed 105; run-<this commit>; the noise thread).**
+- the twin on this commit (options off; must pass before anything else);
+- observe2 from t5000 on the dip path (row_fail "place" with its recognition computed and never written; every failure's
+  reason logged): it must reproduce C0 exactly;
+- C3: row_fail "place" from t5000 on the original noise streams;
+- paired paths from t5300: as built and row_fail "place" on the same reseeded streams, tags 11-14 (eight runs).
+Lines: "place" meets the cascade if on observe2 at least two thirds of register 43's unwritten failures on target 8 from
+trial 5,400 are at a recognized place (recognition above 0.5). It reduces the cascade if over the four pairs register
+43's mean share of target 8's presentations in the last 400 trials is at most half of as built's, target 8's mean
+accuracy there is at least 0.10 higher, and no pair's evaluation is lower by more than 0.05; C3 is reported with its
+place_row_writes. If as built does not dip on any of the four paths, the pairs cannot read the cascade and only
+observe2 and C3 are reported. A positive goes to the Gate (R5 must still revise), DEPTH 16's full training (seeds
+105-108) and the K = 32 guard before any claim.
