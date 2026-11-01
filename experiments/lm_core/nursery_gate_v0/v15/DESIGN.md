@@ -15694,3 +15694,17 @@ the rail whenever |1 + DT g(A)| A >= A, and at A = 6 the factor is 11.602 (rail_
 factor exp(DT g) is positive and below 1 wherever g < 0, so it never flips a unit and only lets a high amplitude fall
 (rate_step_pos, rate_step_shrinks). With 11.155 (e)'s measurements this closes the Lean-sim gap for the lock-ins:
 the kernel's explicit step has an absorbing state the law does not; the rate step removes it.
+
+## 11.165 d381: the fresh-seed claims with XPSR (committed before 11.164 reports; 18:57)
+
+d380 (11.163) never ran (its KEEP line failed, 11.159), so its fresh seed blocks are unused and carried over whole:
+Part S (stage 2: K = 32 and K = 8 worlds, d318's world, the Gate with context on and off) 701-708; Part C (the shared
+context, d355's protocol) 711-718; Part G (the gap, d361's trace; the control the arm without the gap's mechanisms)
+721-728; Part H (the history world: DEPTH 2, 4, 6, 8 and the no-history learner at DEPTH 2) 731-738. The arm is XPSR
+(11.164) with the rate step everywhere, the controls and the null learner included (one numerics for every run); the
+noise thread (bit-identical); the exact kernel. The judges are d380's, unchanged except: the physical audit (judge_c6p381)
+counts gate_sharpness as part of the physical gate and requires drift_step "rate" as numerics, not as a mechanism;
+Part H's H4 (DEPTH 8) is claimed only if 11.164's EXTENDS holds (DEPTH 6 at least 0.85 on 4 of 4 and DEPTH 8 on 3 of
+4 on the development seeds). The go rule: choose_d381.py applies 11.164's five lines (STABLE, HISTORY, DEPTH 16, K = 32
+and K = 8, GATE); auto_d381.sh waits for every 11.164 run, writes the verdict here, commits it, and launches d381 from a
+snapshot of that commit only on go. Files: studies/d381_xpsr_claims.
