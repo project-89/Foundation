@@ -15581,3 +15581,9 @@ lock-in (11.155 (d)), so no claim follows yet.
 
 **11.159, K = 8 seeds 105-106 hold (17:29).** XPB, d376's protocol: 0.992 (nulls 0.224, 0.193) and 0.990 (0.258, 0.237),
 contexts 1.000, at most 5 memories per target, no collapse (X1 1.000 each). Seeds 107-108 were stopped (11.159 (c)).
+
+**11.158 (c), S1 on two more seeds (committed before it runs; 17:30).** S1's configuration exactly (run-43565183e,
+run_probe.py, DEPTH 32, 128 registers, bank 768, PER_COMBO 96, gate_sharpness 4) on seeds 106 and 107, with the
+noise thread (bit-identical). Lines, S1's, per seed: the evaluation at least 0.593 with nulls at most 0.30, and the
+fillers' channel at most 0.03 in the evaluation. Read: both pass, the sharpened gate's 32 back replicates (development;
+still no claim while the lock-in is open); one fails, it is seed-fragile at this budget.
