@@ -15794,3 +15794,16 @@ four above 0.85 already (0.954, 0.966, 0.972). STABLE 12 of 12 so far.
 **11.164, K = 32 complete: d376's G2 line holds (22:52).** XPSR: 0.954, 0.966, 0.972, 0.973 (seeds 105-108; X1 0.865, 0.956,
 0.903, 0.885; XPB under the explicit step 0.710 and 0.987 on 105-106), nulls at most 0.254, contexts at least 0.999,
 at most 8 memories per target, falls 0.010, 0.037, 0.002, 0.022. Every seed above X1's. STABLE 13 of 13.
+
+**11.164, DEPTH 16 seed 105 dips at the end: the DEPTH 16 line fails (23:11; development).** XPSR, B6's protocol: 0.729
+(nulls 0.216, 0.253), contexts and fillers 1.000; training by sixteenths 0.43, 0.61, 0.74, 0.84, 0.86, 0.79, 0.83, 0.91,
+0.89, 0.89, 0.88, 0.84, 0.89, 0.90, 0.86, 0.78; the last 400 trials by 50: 0.88, 0.88, 0.82, 0.78, 0.72, 0.68, 0.76, 0.76.
+No lock-in, no duplicate filler, the gate clean (fillers 0.028 in the evaluation), no_accept 393: the explicit step's
+trap is absent. Every failing combination is on target 8 (0.21-0.50): a new home for target 8 (register 43) appears
+about trial 5,400 and takes a growing share of its presentations (47 of 112 in 5,400-5,700; 44 of the last 99), right
+only 0.49, 0.42, then 0.20, while the home it displaces (register 4: 0.91 right on 80 presentations in 4,800-5,400)
+serves 14. The stolen-win cascade of 11.156-11.160, on a target's homes: a young home that keeps winning and keeps
+failing is not pushed out (row_fail "sure": an unsure slot's failure leaves its row), so it never gives the trials
+back. By eighths the fall is 0.08 (inside STABLE's 0.10), but the evaluation lands in the dip, and the DEPTH 16 line
+(at least 0.80 on 3 of 3) FAILS: by 11.165's rule d381 does not go, whatever the rest gives. B6 (the same seed, the
+explicit step) stayed at 0.917; the trajectories differ, and the cascade is seed- and path-contingent (11.159 (c)).
