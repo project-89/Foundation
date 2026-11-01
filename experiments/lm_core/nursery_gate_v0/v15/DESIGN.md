@@ -15612,3 +15612,13 @@ Owed before any adoption: the same check on B8 (seed 107, DEPTH 16, trial 4,149)
 class (trial about 29,800); the X1 control (X1 on the same protocol, saved at trial 5,300) for how near X1's registers
 run to the same edge; then a re-screen with drift_step "rate" (Michael, 10-30: fix the numerics first, then re-run the
 claims on the full simulation).
+
+**11.155 (e), a correction and the edge measured (18:02).** "The Euler amplitudes 3.3-3.5 are themselves inflated: the
+rate step gives 2.6" holds for register 27 at that one presentation, not in general. Over 500 learning calls from
+trial 5,300 (before the onset; ckpt/peaks.py, the largest hidden |z| at the end of each run): explicit step, race peaks
+median 2.06 (max 2.19), recall 2.58 (90% 3.30, max 3.68), EP windows 2.54 (90% 3.24, max 3.66), gaps 0.26, no run at
+the rail; rate step: race 2.09, recall 2.70 (90% 3.31, max 3.80), EP 2.70 (max 3.79), gaps 0.26, no run at the rail.
+So half the recall and EP windows already run above 2.55, where the explicit step is unstable about a lit amplitude,
+without trapping, and the late-training peaks reach 3.66-3.68, against the escape near 3.83 that 11.145 measured (a
+unit above it overshoots past the rail and is held there): the edge is the escape, not the local instability, and late
+in training the recall and EP windows run within a few percent of it. The rate step has no escape at any amplitude.
