@@ -15622,3 +15622,11 @@ So half the recall and EP windows already run above 2.55, where the explicit ste
 without trapping, and the late-training peaks reach 3.66-3.68, against the escape near 3.83 that 11.145 measured (a
 unit above it overshoots past the rail and is held there): the edge is the escape, not the local instability, and late
 in training the recall and EP windows run within a few percent of it. The rate step has no escape at any amplitude.
+
+**11.155 (e), the X1 control (18:06).** X1 (no POOL, no write gate) on the same protocol (DEPTH 4, seed 108, run-c8deae831,
+h4x1ckpt/probe_trace.py), saved at trial 5,300, the same 500 calls surveyed (explicit step): race peaks median 2.02
+(max 2.19), recall 2.57 (90% 3.09, max 3.40), EP 2.54 (90% 3.07, max 3.50), gaps 0.26, none at the rail. XPB at the
+same point: recall 90% 3.30 (max 3.68), EP 90% 3.24 (max 3.66). So both run half their recall and EP windows above
+2.55, and XPB's tail sits about 0.2 nearer the escape (3.83): consistent with XPB trapping and X1 not on these seeds,
+and X1 is not far from the edge either (longer runs or other seeds could trap it). The trap is the kernel's, not
+XPB's; XPB only brings the late tail nearer to it.
