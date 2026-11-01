@@ -15858,3 +15858,10 @@ is 64 registers x 6 rates x 1 copy (organism.py _grow_bank: bank = copies x len(
 owns six bells, one per rate, and the organism is about 1,536 oscillators (64 senses, 64 mouth units, 1,024 hidden
 units, 384 bells), not "2,304 of about 3,450". The bells are a quarter of the units, so drawing quiet bells' noise in
 closed form would save less than that entry said; scale/ already does it on the event-driven path.
+
+**Speed, a third correction (00:18; found by a fidelity review of the explainer film's script).** A register is a PAIR of
+hidden oscillators (body.py: UNITS_PER_REGISTER = 2), not sixteen: B8's organism is 64 senses + 64 mouth units + 128
+hidden units + 384 bells = 640 oscillators (scale/REPORT.md's d369 row), and the couplings number about sixteen
+thousand (8,192 key + 8,192 answer + 64 inner). The afternoon speed entry's "64 registers of 16 units" and the second
+correction's "1,024 hidden units" were wrong; the bells are 60% of the oscillators. 11.155 (e)'s inner-loop numbers
+were right as measured (each J_m is a 2 x 2 block, which is why its top eigenvalue equals its largest entry).
