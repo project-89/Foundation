@@ -15708,3 +15708,11 @@ Part H's H4 (DEPTH 8) is claimed only if 11.164's EXTENDS holds (DEPTH 6 at leas
 4 on the development seeds). The go rule: choose_d381.py applies 11.164's five lines (STABLE, HISTORY, DEPTH 16, K = 32
 and K = 8, GATE); auto_d381.sh waits for every 11.164 run, writes the verdict here, commits it, and launches d381 from a
 snapshot of that commit only on go. Files: studies/d381_xpsr_claims.
+
+**11.164, the first two: DEPTH 4 seeds 106 and 108 hold (19:02; development).** XPSR (the rate step on), d369's
+protocol, full training. Seed 108: 0.974 (nulls 0.242, 0.253), contexts and fillers 1.000, training by eighths 0.71,
+0.97, 0.95, 0.93, 0.96, 0.95, 0.92, 0.94; trials 5,300-6,144 by 50 hold 0.86-1.00, where XPB under the explicit step
+locked in at trial 5,528 (0.250). Seed 106: 0.969 (nulls 0.263, 0.271), eighths 0.66, 0.96, 0.97, 0.91, 0.98, 0.97,
+0.95, 0.98; the last 600 trials 0.94-1.00, where XPB declined to 0.84-0.90 (0.844). STABLE holds on both. (One
+trajectory each: the rate step changes the path, so this shows the fixed organism stable on these seeds, not the same
+path repaired; the saved-state continuations of 11.155 (e) show the repair.)
