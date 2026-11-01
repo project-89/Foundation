@@ -15773,3 +15773,11 @@ every run, as 11.165 states).
 lock-in trial; no_accept 3,076 (B6 536, B8 33,311). Where B8 locked in at trial 4,149 under the explicit step (0.250).
 The fillers' channel 0.064 in the evaluation (11% of filler presentations above 0.2): some leak, to be read against
 duplicates. DEPTH 16 line so far 1 of 1.
+
+**11.164, the four that failed now all hold; K = 32 seeds 105-106 (21:52; development).** K = 32 seed 105 (XPB under the
+explicit step: 0.710, the captured class): 0.954 (nulls 0.234, 0.247), contexts 1.000, at most 7 memories per target,
+training by eighths 0.80, 0.95, 0.98, 0.97, 0.99, 0.99, 0.98, 0.98 (no fall); the weakest combinations are class 0 on
+target 32 (0.58-0.83 over its contexts: the family where the old path's cascade began, held here). K = 32 seed 106:
+0.966 (nulls 0.254, 0.241), contexts 0.999, at most 7 memories, no fall. DEPTH 4 seed 105: 0.951 (nulls 0.234, 0.250),
+no fall (0.004). So the four runs that failed under the explicit step (DEPTH 4 seeds 106 and 108, DEPTH 16 seed 107,
+K = 32 seed 105) all hold with XPSR, and STABLE holds on every run so far (7 of 7).
