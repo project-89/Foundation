@@ -15900,3 +15900,5 @@ other target falls more than 0.05 below C0. A positive is a dissection, not a cl
 (DEPTH 16 seeds 105-107, DEPTH 32 at a quarter) and to the Gate, whose R5 rung must still revise. The risk there: if
 a changed rule is learned by a new home at the old owner's place, that home is unsure while it learns, and its
 failures there are now written to its row; R5 says whether revision survives that.
+
+**11.165, the decision (02:25; choose_d381.py, automatic).** STABLE: True HISTORY: True (DEPTH 2 mean 0.969, DEPTH 4 mean 0.960, DEPTH 6 [0.911, 0.906, 0.971, 0.979], DEPTH 8 [0.956, 0.924, 0.977, 0.909]) DEPTH 16: False ([0.729, 0.852, 0.841]) K = 32: True (targets [0.954, 0.966, 0.972, 0.973], nulls max 0.25, contexts min 0.999, memories max 8) K = 8: True (targets [0.979, 0.992, 0.99, 0.992], nulls max 0.29, contexts min 1.000, memories max 7) GATE: True ({'R1': 4, 'R2': 4, 'R3': 4, 'R4': 4, 'R5': 4}) -> go False, arm XPSR, depth8_claimed True 
