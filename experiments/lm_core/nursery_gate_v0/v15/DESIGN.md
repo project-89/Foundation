@@ -15807,3 +15807,11 @@ failing is not pushed out (row_fail "sure": an unsure slot's failure leaves its 
 back. By eighths the fall is 0.08 (inside STABLE's 0.10), but the evaluation lands in the dip, and the DEPTH 16 line
 (at least 0.80 on 3 of 3) FAILS: by 11.165's rule d381 does not go, whatever the rest gives. B6 (the same seed, the
 explicit step) stayed at 0.917; the trajectories differ, and the cascade is seed- and path-contingent (11.159 (c)).
+
+**11.164, DEPTH 16 complete: 2 of 3 (23:13).** Seed 106: 0.852 (nulls 0.240, 0.240), training by sixteenths 0.31 ... 0.86,
+fall 0.014, no lock-in (B7 under the explicit step 0.883). So DEPTH 16 with the rate step: 0.729, 0.852, 0.841 (seeds
+105-107), no lock-in on any (B6-B8: 0.917, 0.883, 0.250 locked in); the line needs 3 of 3 at 0.80 and fails on seed
+105's late cascade. DEPTH 6 seeds 105-106: 0.911, 0.906 (nulls 0.22-0.28; X1 0.880, 0.919). For the cascade's repair,
+the obvious candidate is set aside by its own record: row_rpe (11.151: a row write scaled by |r - c|) stopped the
+targets' learning at DEPTH 16 (P2r 0.341, churn up); the dissection comes from the saved state (run_l16ckpt.sh: XPSR
+DEPTH 16 seed 105 replayed, saved at trials 5,000, 5,300 and 5,400).
