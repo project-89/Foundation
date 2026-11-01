@@ -15755,3 +15755,10 @@ write into homes that were right) stays a live risk for the long K = 32 runs; th
 d381's eight measure its rate with the rate step. Also from 11.159 (c): KP (X1 + POOL, explicit step) at K = 32 seed
 105: 0.977 (nulls 0.235, 0.249; X1 0.865), training 0.77 to 0.99 without a fall: the pooled reading alone is not the
 half that broke there; KB (the physical gate alone) reports next.
+
+**11.159 (c), KB: the physical gate alone holds too (20:49).** X1 + write_gate "bells" (no POOL), explicit step, K = 32
+seed 105: 0.932 (nulls 0.245, 0.251), contexts 0.995, at most 7 memories per target, training by eighths 0.71, 0.90,
+0.91, 0.88, 0.91, 0.91, 0.94, 0.93 (no fall); worst combinations 0.71-0.88. With KP (0.977), neither half carries a
+collapse in this world on its own, and the noise streams put XPB's own break down to one chance path: the read of
+11.159 (c)'s design ("the half whose run collapses late carries the collapse; both or neither say it needs the pair")
+is neither, and the pair's single break is the cascade's contingency, not a property of the pair.
