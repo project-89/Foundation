@@ -15976,3 +15976,31 @@ Lines and reads:
   0.5, the rule targets the cascade and goes to a paired multi-path test (as built against sure_place on the same
   reseeded streams from t5300); if few are, the cascade runs through another channel (43 sure, or the reading nobody
   else's place) and 11.169's rule is set aside.
+
+## 11.171 Depth-invariant rows: a register's slow bells heard as one (development; committed before it runs; 13:41)
+
+**Why.** 11.166's trace at 32 back: the context is in the bells (0.96) and the target homes' rows do not learn to read it
+(+0.30 against +1.6). A row has one weight per (register, band), and a context's echo moves one band slower per tripling
+of its age (BellTransport, 11.161): what a row learns in one band at one depth is in another band at another depth, and at
+32 back the context's evidence is spread over the three slowest, quietest bands. 11.168's curriculum helps by learning
+where the context is loud; a row that hears a register's slow bells as one input would read the context at any age
+without being taught the band, and learn from every band's evidence at once. Physically: a dendrite summing one
+register's lingering ring.
+
+**Built (organism.py; off by default; the ROW_TIES doc).** row_tie "slow": in the bells' reading (_read_bells), each
+register's four slow bands (1/9 down to 1/243) are summed into one input, held in the place of the 1/9 band (the other
+slow places read zero); the two fast bands stay apart (the immediate past keeps each slot's row its own, 11.155 (b)).
+Every reader of the reading inherits it (the onset match, the learning tag, the place prototypes). "all" sums every
+band. Off, the reading is returned unchanged (checked on a mock reading: fast bands untouched, slow bands summed).
+
+**Runs (development; run-<this commit>; the noise thread; when lanes free after 11.170).**
+- the twin on this commit (options off) and a smoke: XPSR + row_tie "slow", DEPTH 16, seed 105, PER_COMBO 24;
+- RT: XPSR + row_tie "slow", DEPTH 32 at a quarter (PER_COMBO 96, 128 registers, bank 768), seeds 105-107, traced
+  (studies/d383_curriculum/probe_trace.py, STAGES "");
+- guards: DEPTH 8 (d369's world, full training, 64 registers, bank 384) seeds 105-106; the Gate (XPSR's 11.164 config
+  plus row_tie "slow", life and controls, seeds 105-108).
+Lines: RT helps 32 back if its evaluation is above XPSR from scratch (11.166 (a): 0.581, 0.503, 0.419) on at least 2 of
+3 seeds and its mean is at least 0.60 (from scratch 0.501); reported: the target home's row match by quarter (from
+scratch +0.16 ... +0.34 on 105). The guards hold if DEPTH 8 is within 0.05 of XPSR's own on each seed (0.956, 0.924)
+and the Gate's R1-R5 pass on 4 of 4 seeds. Read: both hold, RT goes with the curriculum and to DEPTH 16's full training
+(seeds 105-108); RT fails, the band shift is not the readout's obstacle and the rows' credit is.

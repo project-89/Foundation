@@ -515,6 +515,15 @@ ROW_RULES = ("rewarded", "contrastive", "delta")
 #   it displaced, failing there, and never gave them back, because "sure" leaves an unsure slot's row as it was.
 #   Needs context_mode "gain".
 ROW_FAILS = ("all", "sure", "sure_place")
+# `row_tie` (11.171; None as built): DEPTH-INVARIANT ROWS. "slow": the rows hear each register's slow bells (the rates
+#   from 1/9 down) as one input, their pooled readings summed, in the place of the first slow band (the other slow
+#   bands' places read zero); the two fast bands stay apart (the immediate past, which keeps each slot's row its own,
+#   11.155 (b)). "all": every band summed. A context's echo moves one band slower per tripling of its age
+#   (BellTransport, 11.161), so a row with one weight per (register, band) learned at one depth reads a band that is
+#   quiet at another; one weight per register hears the register's lingering ring at any age (a dendrite summing a
+#   register's bells). 11.166's trace: at 32 back the bells carry the context (0.96) while the target homes' rows match
+#   the reading at +0.30 and other homes' rows at +1.6. Needs a bank.
+ROW_TIES = (None, "slow", "all")
 WRITE_GATES = (None, "successor", "successor_distinct", "bells")
 PLACE_JUDGES = (None, "answer", "all", "relative")
 FAILURE_CREDITS = (None, "winner", "race")
@@ -1131,6 +1140,7 @@ class Organism:
     read_pool = None
     read_value = "hard"
     read_pool_prior = 0.0
+    row_tie = None
     recency_break = None
     _recency_pending = None
     strike_depression = 0.0
@@ -1171,7 +1181,7 @@ class Organism:
                  strike_recovery=50.0, row_center=0.0, avoid_scope="unsure", drift_step="euler", sparse_recheck=0,
                  recency_period=None, row_average=None, write_gate=None, succ_rate=0.2, write_floor=0.0, place_judge=None, gate_sharpness=None, failure_credit=None, bell_omega=None, gate_phase=False,
                  bank_copies=None, read_floor=None, row_rpe=False, read_floor_source="band", read_pool=None,
-                 read_value="hard", read_pool_prior=0.0, recency_break=None):
+                 read_value="hard", read_pool_prior=0.0, recency_break=None, row_tie=None):
         if selection not in ("screen", "physical"):
             raise ValueError(f"selection must be 'screen' or 'physical', not {selection!r}")
         if gap not in GAP_MODES:
@@ -1422,6 +1432,9 @@ class Organism:
         self.read_floor_source, self.read_value = read_floor_source, read_value   # `read_pool` above (11.152)
         self.read_pool = None if read_pool is None else float(read_pool)
         self.read_pool_prior = float(read_pool_prior)
+        if row_tie not in ROW_TIES or (row_tie is not None and not bank):
+            raise ValueError(f"row_tie must be one of {ROW_TIES} (with a bank)")
+        self.row_tie = row_tie                                                 # `row_tie` above (11.171)
         if recency_break not in (None, "clip") or (recency_break is not None and recency_period is None):
             raise ValueError("recency_break must be None or 'clip' (with recency_period)")
         self.recency_break = recency_break                                     # `recency_break` above (11.152)
@@ -2608,7 +2621,7 @@ class Organism:
         d = amp - sub.amp_mean
         pool = getattr(self, "read_pool", None)
         if pool is None:
-            return sub.context_read * self._squelch(d)
+            return self._tie_rows(sub.context_read * self._squelch(d))
         nr = len(self.bank_rates)
         U = d.reshape(nr, -1) / self._thermal_sd()[:, None]
         k = getattr(self, "read_floor", None) or 0.0
@@ -2617,6 +2630,22 @@ class Organism:
         if self.read_pool_prior > 0.0:
             w = np.asarray(sub.context_read, float).reshape(nr, -1)[:, 0]
             R = R * np.minimum(1.0, (w / w[min(2, nr - 1)]) ** self.read_pool_prior)[:, None]
+        return self._tie_rows(R.ravel())
+
+    def _tie_rows(self, a):
+        """`row_tie` above (11.171): each register's slow bells (or every band) summed into one input per register,
+        held in the place of the first tied band; the other tied bands' places read zero. As built: unchanged."""
+        tie = getattr(self, "row_tie", None)
+        if tie is None:
+            return a
+        nr = len(self.bank_rates)
+        first = 2 if tie == "slow" else 0
+        if first >= nr:
+            return a
+        R = np.array(a, dtype=float).reshape(nr, -1)
+        S = R[first:].sum(axis=0)
+        R[first:] = 0.0
+        R[first] = S
         return R.ravel()
 
     def _gain_onset(self, learn, cue=None, mask=None):
