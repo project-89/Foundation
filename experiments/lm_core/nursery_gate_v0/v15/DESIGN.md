@@ -15542,3 +15542,11 @@ dead combo), a gap X1 does not show. So the KEEP line now fails on two counts (K
 seed 106's evaluation), and d380 does not go on either. Owed: why XPB's frozen evaluation trails its training at
 DEPTH 4 on seed 106 (the evaluation's own noise streams, learn=False paths that skip the gate's or the reading's
 updates, or a real loss of what training used online). DEPTH 4 seeds 107-108 and K = 8 run on.
+
+**11.159, DEPTH 4 seed 106 read further (17:02).** Not an evaluation artifact: training declined at its end (blocks of 50
+trials over the last 600: 0.98, 1.00, 0.96, 0.98, 0.96, 0.94, 0.90, 0.94, 0.84, 0.92, 0.88, 0.90), so the frozen
+evaluation (0.844) caught a late decline that the last-eighth mean (0.945) blurs. Every other history guard's
+evaluation sits within -0.05 to +0.04 of its last eighth. So XPB shows three late instabilities in long runs: B8's
+lock-in (DEPTH 16, seed 107, trial 4149), K = 32 seed 105's break (about trial 29,100 of 32,768), and this decline
+(DEPTH 4, seed 106, from about trial 5,800 of 6,144). Whether they share a cause is open; the lock-in is the one that
+can be stepped through from a saved state.
