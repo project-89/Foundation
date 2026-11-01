@@ -15685,3 +15685,12 @@ read only when its deviation is well above its own noise". That is the pooled fr
 floor (11.150-11.152), built and now in every XPB arm: item 4 is answered. The rate step is in scale/ too (torch,
 Metal). The report's next steps stand (scale-aware floors and a bounded quiet feedback, a physics decision for
 Michael; block storage instead of the dense C; the event-driven path as production).
+
+**11.155 (e), the trap in Lean (18:29).** Foundation/Rung0_Substrate/EulerTrap.lean (57c2a5a25; standalone, standard
+axioms, seven theorems): for the hidden drift's radial map under the explicit step, once 1 + DT g(r) < 0 the next
+amplitude exceeds r iff DT (r^4 - r^2 - mu) > 2 (euler_grows_iff); that holds iff r^2 > (1 + sqrt(1 + 4(2/DT + mu)))/2
+(escape_sq), between 3.82 and 3.83 at DT 0.01, mu -0.2 (escape_numbers: 11.145's 3.83, derived); the clipped step holds
+the rail whenever |1 + DT g(A)| A >= A, and at A = 6 the factor is 11.602 (rail_holds, rail_numbers); the rate step's
+factor exp(DT g) is positive and below 1 wherever g < 0, so it never flips a unit and only lets a high amplitude fall
+(rate_step_pos, rate_step_shrinks). With 11.155 (e)'s measurements this closes the Lean-sim gap for the lock-ins:
+the kernel's explicit step has an absorbing state the law does not; the rate step removes it.
