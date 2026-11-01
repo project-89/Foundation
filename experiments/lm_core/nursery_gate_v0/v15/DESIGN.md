@@ -15766,3 +15766,10 @@ is neither, and the pair's single break is the cascade's contingency, not a prop
 **11.165, a correction before it runs (20:50).** The Gate's context-off reference (ctx0) in run_d381.sh was CORE alone, so it
 would have run the explicit step beside the arm's rate step; it now carries drift_step "rate" too (one numerics for
 every run, as 11.165 states).
+
+**11.164, DEPTH 16 seed 107 trains through (21:13; development).** XPSR, B8's protocol (the long world, full training):
+0.841 (nulls 0.253, 0.250), contexts and fillers 1.000; training by sixteenths 0.35, 0.63, 0.74, 0.72, 0.87, 0.86,
+0.88, 0.74, 0.80, 0.86, 0.90, 0.85, 0.81, 0.87, 0.89, 0.85 (one dip that recovers; the last eighth at the best); no
+lock-in trial; no_accept 3,076 (B6 536, B8 33,311). Where B8 locked in at trial 4,149 under the explicit step (0.250).
+The fillers' channel 0.064 in the evaluation (11% of filler presentations above 0.2): some leak, to be read against
+duplicates. DEPTH 16 line so far 1 of 1.
