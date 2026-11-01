@@ -15587,3 +15587,28 @@ run_probe.py, DEPTH 32, 128 registers, bank 768, PER_COMBO 96, gate_sharpness 4)
 noise thread (bit-identical). Lines, S1's, per seed: the evaluation at least 0.593 with nulls at most 0.30, and the
 fillers' channel at most 0.03 in the evaluation. Read: both pass, the sharpened gate's 32 back replicates (development;
 still no claim while the lock-in is open); one fails, it is seed-fragile at this budget.
+
+**11.155 (e), the lock-in is 11.145's numerical trap, which the exact kernel does reach (18:00; development).** DEPTH 4
+seed 108 (XPB) replayed bit-identically to trial 5,600 (h4ckpt/probe_trace.py: every target outcome as the run's), the
+organism saved at trial 5,300, and continued from it (ckpt/continue_from.py): the lock-in recurs at learning call
+27,642 (trial 5,528, position 2, filler cue 11, home 27). Stepped through (ckpt/windows.py, register 27 after each
+run of that presentation): the gap leaves it at 0.07; it wins its own race at 2.10 (normal); the recall window takes it
+to 3.30-3.54; the first EP window (mouth nudged toward the answer) sends one unit to 6.00, the safety rail (AMP_MAX),
+the register's mean to 4.52, and there it stays: the next gaps leave it at 3.0, it wins every race, also the novelty
+race under the quench of 10, and nothing is accepted again. The hidden drift (mu + |z|^2 - |z|^4) z under the explicit
+step at DT 0.01 is unstable about a lit amplitude above about 2.55 (|1 + DT g'(r)| > 1, g' = mu + 3r^2 - 5r^4): the
+step overshoots, and a unit pushed far enough is held at the rail, exactly 11.145's trap (found there on active-set
+runs). Inner bonds are not the cause: every register's inner loop gain at trial 5,300 is at most 0.43 (median 0.04;
+ckpt/inner_loops.py; Lean GapBonds, 5f7348023, says what such bonds would do, and they are far from it).
+The same presentation from the same state with THE RATE STEP (drift_step "rate", 11.145: the own drift applied as
+exp(DT g), which never changes sign): register 27 holds 2.55-2.72 through the recall and EP windows, no rail. Continued
+300 trials from trial 5,300 with the rate step: no lock-in (no two consecutive presentations of different cues in one
+register), targets 0.917 (blocks of 20: 1.00, 0.85, 1.00, 0.95, 0.95, 0.90, 0.95, 0.70, 0.85, 0.95, 0.95, 0.95, 0.85,
+0.95, 0.95); unchanged, the same 300 trials end at 0.20.
+So 11.145's decision rested on a premise now falsified: "the exact kernel never sets a large amplitude, so its explicit
+step meets no trap". It does, late in long training, where a mature register's learned answer bonds feed back hard
+enough in the recall and EP windows (the Euler amplitudes 3.3-3.5 are themselves inflated: the rate step gives 2.6).
+Owed before any adoption: the same check on B8 (seed 107, DEPTH 16, trial 4,149) and on K = 32 seed 105's captured
+class (trial about 29,800); the X1 control (X1 on the same protocol, saved at trial 5,300) for how near X1's registers
+run to the same edge; then a re-screen with drift_step "rate" (Michael, 10-30: fix the numerics first, then re-run the
+claims on the full simulation).

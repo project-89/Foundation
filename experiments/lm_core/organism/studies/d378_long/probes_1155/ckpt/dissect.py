@@ -12,15 +12,21 @@ import sys
 
 import numpy as np
 
-SEED, K, DEPTH, T, PER_COMBO, L = 107, 8, 16, 2, 384, 17
+# The world: B8's by default; DISSECT_SEED, DISSECT_DEPTH and DISSECT_LONG=0 (d369's short filler pool) select another.
+SEED = int(os.environ.get("DISSECT_SEED", 107))
+DEPTH = int(os.environ.get("DISSECT_DEPTH", 16))
+LONG = os.environ.get("DISSECT_LONG", "1") == "1"
+K, T, PER_COMBO = 8, 2, 384
+L = DEPTH + 1
 
 
 def setup(studies):
     sys.path.insert(0, os.path.abspath(os.path.join(studies, "../../..")))
     for d in ("d378_long", "d369_history", "d326_context_scale"):
         sys.path.insert(0, os.path.join(studies, d))
-    os.chdir(os.path.join(studies, "d378_long"))
-    import history_world_long  # noqa: F401  (installs the long world)
+    os.chdir(os.path.join(studies, "d378_long" if LONG else "d369_history"))
+    if LONG:
+        import history_world_long  # noqa: F401  (installs the long world)
     import history_world as hw
     return hw
 
@@ -107,7 +113,7 @@ def main():
     org, world, k0 = blob["org"], blob["world"], blob["k"]
     _, fillers = hw.make_history_world(SEED, K, DEPTH, T, width=64)
     ins = all_inputs(world, fillers, k0 // L + n // L + 2)
-    rec = pickle.load(open(recorded, "rb"))
+    rec = pickle.load(open(recorded, "rb")) if recorded != "none" else []
     same = all(np.array_equal(ins[r[0]][2], r[1]) and np.array_equal(ins[r[0]][3], r[2]) for r in rec)
     print(f"checkpoint at learning call {k0} (trial {k0 // L}, position {k0 % L}); regenerated inputs match the "
           f"recorded ones: {same} ({len(rec)} compared)")
