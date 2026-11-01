@@ -15550,3 +15550,20 @@ evaluation sits within -0.05 to +0.04 of its last eighth. So XPB shows three lat
 lock-in (DEPTH 16, seed 107, trial 4149), K = 32 seed 105's break (about trial 29,100 of 32,768), and this decline
 (DEPTH 4, seed 106, from about trial 5,800 of 6,144). Whether they share a cause is open; the lock-in is the one that
 can be stepped through from a saved state.
+
+**11.159, DEPTH 4 complete: a second lock-in; and K = 32's break is a captured class (17:06; development).** DEPTH 4
+seed 107: 0.956 (X1 0.924), within the line. Seed 108: 0.250 with both nulls 0.250 (X1 0.901): training held 0.91-0.98
+to about trial 5,450 of 6,144 (blocks of 50: 0.98, 0.96, 0.92, 0.84, 0.92), then 0.68, 0.30, 0.24, 0.26, 0.20; the
+evaluation answers one action for everything (contexts 0.25, targets 0.25): a lock-in like B8's. So XPB now has four
+late failures in long runs where X1 has none on the same seeds and protocols: lock-ins at DEPTH 16 seed 107 (trial
+4,149) and DEPTH 4 seed 108 (about 5,500), DEPTH 4 seed 106's decline (from about 5,800), and K = 32 seed 105's break.
+That break, read by combination (the trial order regenerated from default_rng([105, 326])): every one of the eight
+contexts of class 3 (3, 7, ..., 31) fails on target 32 (seven at 0.00 in the evaluation) and several of class 1 fail on
+target 33; the failing combinations fall from 0.80-0.95 to 0.12 between trials 29,720 and 29,925 and never recover
+(about 350 more presentations each). A local lock-in: one class's answer for one target was captured or overwritten,
+and the failures that followed wrote nothing that repaired it. The common shape of all four is a state in which
+failure produces no corrective write.
+Change of plan (11.159 (c)): XPB's own Gate run is dropped (XPBC passed; the fix will be adopted), K = 8 seeds 107-108
+are stopped two minutes in (K = 8 seeds 105-106 run on), and a bit-identical replay of K = 32 seed 105 (k32ckpt/
+probe_trace.py, every target outcome checked against the run's curve) saves the organism at trials 29,000, 29,500 and
+29,700, so the captured class can be stepped through like B8's lock-in.
