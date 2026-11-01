@@ -15826,3 +15826,6 @@ noise thread, through run_probe.py (traces and counters), after 11.164's last jo
 - (b) DEPTH 16, full (B6's protocol), seed 108: the fourth development seed; reported (the cascade's rate: 1 of 3 so
   far).
 - (c) DEPTH 32 at half the training (PER_COMBO 192), seed 105: reported (how far 32 back goes with twice the budget).
+
+**11.164, DEPTH 6 complete: 4 of 4 (23:27).** XPSR: 0.911, 0.906, 0.971, 0.979 (seeds 105-108; nulls at most 0.28; X1
+0.880, 0.919, 0.862, 0.891; XPB 0.958, 0.935, 0.927, 0.878): the DEPTH 6 part of HISTORY holds. DEPTH 8 to come.
