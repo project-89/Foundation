@@ -15532,3 +15532,13 @@ remove most of the noise cost (exact in distribution, not bit-identical: a new s
 noise). The kernel's own cost is dense: each hidden unit reads all 64 sensory units every step. Scaling to millions of
 oscillators needs the same law on a vectorized array (float32, GPU or SIMD) with the register blocks kept sparse; not
 started (the lock-in comes first).
+
+**11.159, guards: K = 32 seed 106 holds; DEPTH 4 splits (17:01; development).** XPB, X1's protocol. K = 32 seed 106:
+0.987 (nulls 0.251, 0.244; X1 0.956), contexts 1.000, at most 7 memories per target, training by eighths 0.68 ... 0.98
+(no collapse): passes. DEPTH 4 seed 105: 0.977 (X1 0.961): within the line. DEPTH 4 seed 106: 0.844 (nulls 0.268, 0.224;
+X1 0.943), 0.099 below X1: OUTSIDE the line, though training held 0.91-0.98 to the end (last eighth 0.95; training
+target 0.931): the frozen evaluation sits about 0.1 under training, with errors spread over the combos (0.67-0.96, no
+dead combo), a gap X1 does not show. So the KEEP line now fails on two counts (K = 32 seed 105's late break; DEPTH 4
+seed 106's evaluation), and d380 does not go on either. Owed: why XPB's frozen evaluation trails its training at
+DEPTH 4 on seed 106 (the evaluation's own noise streams, learn=False paths that skip the gate's or the reading's
+updates, or a real loss of what training used online). DEPTH 4 seeds 107-108 and K = 8 run on.
