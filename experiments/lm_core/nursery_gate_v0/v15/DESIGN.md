@@ -16267,3 +16267,15 @@ back and with lit_routed at 16 back.
 
 **11.174, the Gate holds with "race" (21:23; recorded 21:43).** XPSRA: R1-R5 4 of 4, identical to XPSR's again. The DEPTH 16
 full trainings are running.
+
+**11.174, DEPTH 16 seed 105: "race" collapses everything, and the line fails (22:31; recorded 22:31).** XPSR + evidence_address
+"race", full training: 0.245 (nulls 0.237, 0.240), contexts 0.38 and fillers 0.54 in the evaluation (both 1.00 under XPSR);
+by sixteenths 0.43, 0.56, 0.44, 0.37, then 0.25-0.30 to the end. All 64 registers in use; no_accept 4,673; sibling
+failures 2,348; 40 new homes; avoiding recalls 2,861; the race-end set was the routed register alone almost always
+(several registers 20 times). Below 0.80, so 11.174's line (4 of 4) fails whatever 106-108 give. Read with 11.173: the
+"lit" address is load-bearing in more than the sibling search. The answer writes still reach the registers lit at the
+outcome (write_target "lit"), the protection and avoidance of each answer follow its slot's slow units, and all were
+calibrated together with the lit outcome; moving only the outcome's address (to the winner, or to the race's
+participants) unbalances them, and here even the fillers' and contexts' answers fail. Credit assignment has to be
+redesigned as one piece (who is charged, whose answer is written, when a new home is made), not switched address by
+address.
