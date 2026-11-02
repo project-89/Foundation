@@ -16218,3 +16218,14 @@ acts there. The DEPTH 16 full trainings (seeds 105-108) are running.
 spread over six homes (4, 14, 19, 24, 63, 57); target 9 0.922. Training by hundreds 0.86, 0.90, 0.76, 0.79, 0.74, 0.74,
 0.80, 0.73, 0.75, 0.83, 0.72, 0.955 (unsettled after the switch, as C4 and C5). Counters: the race-end set held other or
 several registers 352 and 934 times in 19,448 presentations. One path; the full trainings are the read.
+
+**11.173, DEPTH 16 seed 105: lit_routed collapses, and the line fails (21:08; recorded 21:08).** XPSR + lit_routed, full
+training: 0.383 (nulls 0.237, 0.253; contexts 0.93), against XPSR's 0.729: below 0.80, so 11.173's line (4 of 4) fails
+whatever 106-108 give. By sixteenths 0.43, 0.61, 0.48, 0.51, 0.68, 0.72, 0.73, 0.68, 0.65, 0.42, 0.28, 0.26, 0.27, 0.27,
+0.29, 0.34 (XPSR: 0.43 ... 0.91 ... 0.78). The counters say how: the routed register was added to the outcome 11,477
+times; sibling_failures 11,654; 38 new homes recruited; all 64 registers in use by the end; no_accept 5,307 (XPSR 393).
+Every failure of a sure winner in a context its row has not proven now starts a sibling search (gain_split "sibling"),
+where under "lit" most failures went to the fillers' homes (sure in proven contexts: no search). The register pool fills,
+new cues find no room and are turned away, and the body collapses. The lit address's leak was load-bearing: the filing's
+sibling machinery (11.118-11.119) was calibrated with failures reaching the fillers' homes. Charging the answering register
+needs the sibling trigger recalibrated (evidence that the context is readable before a search), not the address alone.
