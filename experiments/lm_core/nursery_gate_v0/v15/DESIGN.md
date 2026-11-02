@@ -16353,3 +16353,14 @@ training order unchanged), so XPSR itself can be rerun on other paths.
 seed 106 with noise_tag 1 and 2. **Read** (no line; a calibration): the spread of XPSR's own evaluations on each seed. If
 seed 105's other paths fall well below 0.956, the guards' 0.05 on one path is too tight and they need several tags per
 seed (and 11.171's, 11.176's seed-105 misses are read against the spread); if they stay near 0.956, the misses stand.
+
+**11.177: a DEPTH 8 run moves by about 0.1 between noise paths (the runs ended 01:46; recorded 01:46).** XPSR, d369's world
+at DEPTH 8, full training: seed 105 on noise tags 0-3: 0.956, 0.888, 0.938, 0.977 (mean 0.940, range 0.089); seed 106 on
+tags 0-2: 0.924, 0.966, 0.854 (mean 0.915, range 0.112); nulls at most 0.26. So a single path's evaluation carries about
++-0.05 of luck, the size of the guards' tolerance. Read against the spread: on seed 106 every change tried lands inside
+XPSR's range (SOFT2 0.878, SOFT3 0.927, tied rows 0.909, TSHORT 0.870); on seed 105 every change lands below all four
+of XPSR's paths (TSHORT 0.711, SOFT2 0.820, SOFT3 0.852, tied rows 0.857; the lowest XPSR path 0.888), so the costs there
+look real but smaller than the one-path comparisons said (SOFT3 0.036 under XPSR's worst path, SOFT2 0.068). From here a
+guard compares each arm's paths with XPSR's paths on the same seeds (at least three noise tags each), not one path with
+one. The soft gap's question (does depth 2 or 3 cost context memory, beside its gain in direct chaining at depth 2) is
+open at this resolution: it needs SOFT arms on several tags.
