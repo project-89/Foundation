@@ -16308,3 +16308,10 @@ clear_depth 2: residue ~0.16, head start ~1.065) and SOFT3 (clear_depth 3: ~0.05
 Lines: a soft gap is safe if the Gate's R1-R5 pass on 4 of 4 (R5's revision is where incumbency hurt, 11.35) and DEPTH 8
 is within 0.05 of XPSR's own on each seed (0.956, 0.924). It carries the moment forward if R6's direct chain (XPSR 0.25,
 0.24, 0.01, 0.21; the hop 1.00) rises on at least 3 of 4 seeds. Reported: every rung's numbers against XPSR's.
+
+**11.176, the Gate with SOFT2 (23:38; recorded 23:38).** XPSR + clear_depth 2: R1-R5 each pass on 4 of 4. R6's direct chain
+0.25, 0.35, 0.07, 0.51 against XPSR's 0.25, 0.24, 0.01, 0.21 (higher on 3 of 4, equal on 105; mean 0.30 against 0.18): the
+continuity line holds for this arm, pending DEPTH 8 for the safety line. The hop 0.96, 0.94, 0.99, 0.83 against 1.00 on
+every seed: the residue competes a little with the re-entrant beat. Revise: new 1.00 on every seed before and after a
+restart, the old answer 0.00 (XPSR on 108: 0.79, 0.83 and 0.08); A 1.00 on every seed. Controls: frozen A 0.22-0.29,
+shuffled A 0.21-0.38, shuffled B 0.15-0.33.
